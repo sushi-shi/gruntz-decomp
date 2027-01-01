@@ -221,6 +221,8 @@ b32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u
     memcpy(m_rleData, src->m_pixels, m_rleLen);
 
     if (m_srcBpp == PIXEL16_BYTES_PER_PIXEL) {
+        // Retail bug: a picture that brings no palette of its own has m_palette NULL here, and the
+        // encoder reads its colors through it.
         u8* remapped = EncodeRle16(m_rleData);
         delete[] m_rleData;
         m_rleData = remapped;
@@ -465,6 +467,8 @@ inline void CDDrawShadeBlit::CopyRow(u8* dst, u8* src, i32 bytes) {
 RVA(0x00149950, 0x3a1)
 void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip) {
     i32 pitch = surf->m_ddsd.lPitch;
+    // Retail bug: a lock that fails is not noticed, and with a lost surface the rows are written
+    // through NULL. BuildFromSurface asks.
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
     i32 pos = 0;
@@ -546,6 +550,8 @@ void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT*
                     );
                 }
             }
+            // Retail bug: this branch does not look at clip->right, so a picture that is clipped on
+            // both sides is drawn past the right one.
             if (x < m_width) {
                 if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
                     x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
@@ -575,6 +581,8 @@ void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT*
                 x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                 pos++;
             } else {
+                // Retail bug: right is the last column and is to be drawn, but the run is cut in
+                // front of it, so a picture clipped on this side loses its last visible column.
                 if (x + m_rleData[pos] >= clip->right) {
                     CopyRow(
                         base + x * m_dstBpp,
@@ -618,6 +626,8 @@ inline void CDDrawShadeBlit::CopyRowMirrored(u8* dst, u8* src, i32 bytes) {
 RVA(0x00149d00, 0x4f8)
 void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip) {
     i32 pitch = surf->m_ddsd.lPitch;
+    // Retail bug: a lock that fails is not noticed, and with a lost surface the rows are written
+    // through NULL.
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
     i32 pos = 0;
@@ -650,6 +660,9 @@ void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT
     }
 
     if (clip->left == 0 && clip->right == m_width - 1) {
+        // Retail bug: x is the column behind the picture and the first pixel goes there. Every
+        // mirrored picture stands one pixel too far right and writes a column outside dst; the rows
+        // have to begin at m_width - 1.
         x = m_width;
 
         while (row <= clip->bottom) {
@@ -685,6 +698,8 @@ void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT
                 x += SHADE_RLE_TRANSPARENT_FLAG - m_rleData[pos];
                 pos++;
             } else {
+                // Retail bug: this branch does not look at clip->right, so a picture that is
+                // clipped on both sides is drawn past the right one.
                 if (x - m_rleData[pos] <= clip->left) {
                     CopyRowMirrored(
                         base + (x - clip->left) * m_dstBpp,
