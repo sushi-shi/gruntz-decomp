@@ -229,7 +229,6 @@ b32 CDDrawZBufferSurface::CreateZBuffer(
     i32 unused,
     i32 zBufferBitDepth
 ) {
-    static_cast<void>(unused);
     DDSURFACEDESC desc;
     memset(&desc, 0, sizeof(desc));
     desc.ddsCaps.dwCaps = extraCaps | caps | DDSCAPS_ZBUFFER;

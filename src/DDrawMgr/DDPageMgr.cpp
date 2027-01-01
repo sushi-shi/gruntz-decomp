@@ -31,12 +31,12 @@
 #undef s64
 
 RVA(0x0017c040, 0x25d)
-i32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
-    if (m_initialized != false) {
-        return 0;
+b32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
+    if (m_initialized) {
+        return false;
     }
     if (window == NULL) {
-        return 0;
+        return false;
     }
 
     DDModeInfo info;
@@ -49,51 +49,42 @@ i32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
     }
 
     m_borrowedDisplayResources = false;
-    if (DirectDrawCreate(NULL, &m_directDraw, NULL) != 0) {
-        return 0;
+    if (DirectDrawCreate(NULL, &m_directDraw, NULL) != DD_OK) {
+        return false;
     }
-    ComOutRef<IDirectDraw2> ddOut;
-    ddOut.m_asTyped = &m_directDraw2;
-    if (m_directDraw->QueryInterface(IID_IDirectDraw2, ddOut.m_asVoid) != 0) {
-        return 0;
+    if (m_directDraw->QueryInterface(IID_IDirectDraw2, PtrOut(&m_directDraw2)) != DD_OK) {
+        return false;
     }
-    if (m_directDraw2->SetCooperativeLevel(static_cast<HWND>(window), coopFlags) != 0) {
+    if (m_directDraw2->SetCooperativeLevel(window, coopFlags) != DD_OK) {
         HandleError();
-        return 0;
+        return false;
     }
-    if (m_directDraw2->SetDisplayMode(info.m_width, info.m_height, IDX(info.m_bpp), 0, 0) != 0) {
+    if (m_directDraw2->SetDisplayMode(info.m_width, info.m_height, IDX(info.m_bpp), 0, 0)
+        != DD_OK) {
         HandleError();
-        return 0;
+        return false;
     }
 
     memset(&m_primaryDesc, 0, sizeof(m_primaryDesc));
     m_primaryDesc.dwSize = sizeof(DDSURFACEDESC);
     m_primaryDesc.dwFlags = DDSD_CAPS;
     m_primaryDesc.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
-    if (m_directDraw2->CreateSurface(&m_primaryDesc, &m_primaryRaw, NULL) != 0) {
+    if (m_directDraw2->CreateSurface(&m_primaryDesc, &m_primaryRaw, NULL) != DD_OK) {
         HandleError();
-        return 0;
+        return false;
     }
 
-    ComOutRef<IDirectDrawSurface> primOut;
-    primOut.m_asTyped = &m_primary;
-    HRESULT hr = m_primaryRaw->QueryInterface(IID_IDirectDrawSurface3, primOut.m_asVoid);
-    if (hr != 0) {
-        return 0;
+    HRESULT hr = m_primaryRaw->QueryInterface(IID_IDirectDrawSurface3, PtrOut(&m_primary));
+    if (hr != DD_OK) {
+        return false;
     }
 
-    Snapshot(static_cast<HWND>(window));
+    Snapshot(window);
 
     if (mode->m_bpp == BPP_PALETTED_8) {
-        if (m_directDraw2->CreatePalette(
-                DDPCAPS_8BIT,
-                static_cast<LPPALETTEENTRY>(m_palEntries),
-                &m_palette,
-                NULL
-            )
-            != 0) {
+        if (m_directDraw2->CreatePalette(DDPCAPS_8BIT, m_palEntries, &m_palette, NULL) != DD_OK) {
             HandleError();
-            return 0;
+            return false;
         }
         m_primary->SetPalette(m_palette);
         m_smackBufMode = 0;
@@ -101,12 +92,12 @@ i32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
 
     if (mode->m_bpp == BPP_RGB_24) {
         HandleError();
-        return 0;
+        return false;
     }
     if (mode->m_bpp == BPP_RGB_16) {
-        if (SelectSmackBufferFormat16() == 0) {
+        if (!SelectSmackBufferFormat16()) {
             HandleError();
-            return 0;
+            return false;
         }
     }
 
@@ -120,7 +111,7 @@ i32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
     ShowCursor(false);
     m_initialized = true;
     FreeAll();
-    return 1;
+    return true;
 }
 
 // @dead-code
@@ -129,7 +120,7 @@ RVA(0x0017c2a0, 0x14e)
 int CSmackMgr::CreateVideoWindow(DDModeInfo* mode, u32 coopFlags) {
     CString cls(AfxRegisterWndClass(CS_HREDRAW | CS_VREDRAW, NULL, NULL, NULL));
     if (m_videoWnd != NULL) {
-        return 0;
+        return false;
     }
     m_videoWnd = new CWnd;
     if (!m_videoWnd->CreateEx(
@@ -145,7 +136,7 @@ int CSmackMgr::CreateVideoWindow(DDModeInfo* mode, u32 coopFlags) {
             NULL,
             NULL
         )) {
-        return 0;
+        return false;
     }
     m_videoWnd->SetFocus();
 
@@ -153,7 +144,7 @@ int CSmackMgr::CreateVideoWindow(DDModeInfo* mode, u32 coopFlags) {
 }
 
 RVA(0x0017c3f0, 0x120)
-i32 CSmackMgr::InitMode(
+b32 CSmackMgr::InitMode(
     HWND wnd,
     IDirectDraw2* dd2,
     IDirectDrawSurface* primary,
@@ -161,7 +152,7 @@ i32 CSmackMgr::InitMode(
     IDirectSound* dsound
 ) {
     if (!wnd || !dd2 || !primary) {
-        return 0;
+        return false;
     }
     m_directDraw2 = dd2;
     m_borrowedDisplayResources = true;
@@ -169,21 +160,21 @@ i32 CSmackMgr::InitMode(
     Snapshot(wnd);
     ColorDepth bpp = static_cast<ColorDepth>(desc.ddpfPixelFormat.dwRGBBitCount);
     if (bpp == BPP_PALETTED_8) {
-        if (m_directDraw2->CreatePalette(DDPCAPS_8BIT, m_palEntries, &m_palette, NULL)) {
+        if (m_directDraw2->CreatePalette(DDPCAPS_8BIT, m_palEntries, &m_palette, NULL) != DD_OK) {
             HandleError();
-            return 0;
+            return false;
         }
         m_primary->SetPalette(m_palette);
         m_smackBufMode = 0;
     }
     if (bpp == BPP_RGB_24) {
         HandleError();
-        return 0;
+        return false;
     }
     if (bpp == BPP_RGB_16) {
         if (!SelectSmackBufferFormat16()) {
             HandleError();
-            return 0;
+            return false;
         }
     }
     m_screenWidth = desc.dwWidth;
@@ -197,7 +188,7 @@ i32 CSmackMgr::InitMode(
     ShowCursor(false);
     m_initialized = true;
     FreeAll();
-    return 1;
+    return true;
 }
 
 RVA(0x0017c510, 0x5e)
@@ -219,7 +210,7 @@ void CSmackMgr::Teardown() {
 }
 
 RVA(0x0017c570, 0xc0)
-i32 CSmackMgr::OpenLo(
+b32 CSmackMgr::OpenLo(
     const char* src,
     MovieLayout mode,
     MovieOpenFlags openFlags,
@@ -227,7 +218,7 @@ i32 CSmackMgr::OpenLo(
     RECT* rect
 ) {
     if (!m_initialized) {
-        return 0;
+        return false;
     }
 
     m_blitMode = mode;
@@ -235,7 +226,7 @@ i32 CSmackMgr::OpenLo(
 
     u32 smackOpenFlags = 0;
     if (openFlags == MOVIE_OPEN_INTERLACED) {
-        m_interlaced = IDX(openFlags);
+        m_interlaced = true;
         smackOpenFlags = SMACKYINTERLACE;
     } else {
         m_interlaced = false;
@@ -243,20 +234,20 @@ i32 CSmackMgr::OpenLo(
     smackOpenFlags |= SMACKTRACKS;
     m_smackHandle = SmackOpen(src, smackOpenFlags, SMACKAUTOEXTRA);
     if (!m_smackHandle) {
-        return 0;
+        return false;
     }
     m_streamOpen = true;
-    i32 r = Configure(mode, openFlags, origin, rect);
-    if (!r) {
+    b32 opened = Configure(mode, openFlags, origin, rect);
+    if (!opened) {
         SAFE_RELEASE(m_srcSurf);
         SAFE_RELEASE(m_srcSurfRaw);
         CloseSmacker();
     }
-    return r;
+    return opened;
 }
 
 RVA(0x0017c630, 0xc0)
-i32 CSmackMgr::OpenHi(
+b32 CSmackMgr::OpenHi(
     i32 srcHandle,
     MovieLayout mode,
     MovieOpenFlags openFlags,
@@ -264,7 +255,7 @@ i32 CSmackMgr::OpenHi(
     RECT* rect
 ) {
     if (!m_initialized) {
-        return 0;
+        return false;
     }
 
     m_blitMode = mode;
@@ -273,7 +264,7 @@ i32 CSmackMgr::OpenHi(
     u32 smackOpenFlags = 0;
     if (openFlags == MOVIE_OPEN_INTERLACED) {
         smackOpenFlags = SMACKYINTERLACE;
-        m_interlaced = IDX(openFlags);
+        m_interlaced = true;
     } else {
         m_interlaced = false;
     }
@@ -283,20 +274,20 @@ i32 CSmackMgr::OpenHi(
     src.m_handle = srcHandle;
     m_smackHandle = SmackOpen(src.m_path, smackOpenFlags, SMACKAUTOEXTRA);
     if (!m_smackHandle) {
-        return 0;
+        return false;
     }
     m_streamOpen = true;
-    i32 r = Configure(mode, openFlags, origin, rect);
-    if (!r) {
+    b32 opened = Configure(mode, openFlags, origin, rect);
+    if (!opened) {
         SAFE_RELEASE(m_srcSurf);
         SAFE_RELEASE(m_srcSurfRaw);
         CloseSmacker();
     }
-    return r;
+    return opened;
 }
 
 RVA(0x0017c6f0, 0x9c)
-i32 CSmackMgr::Open(
+b32 CSmackMgr::Open(
     const char* path,
     i32 entryId,
     MovieLayout mode,
@@ -304,26 +295,26 @@ i32 CSmackMgr::Open(
     POINT* origin,
     RECT* rect
 ) {
-    if (m_initialized == false) {
-        return 0;
+    if (!m_initialized) {
+        return false;
     }
     if (!m_decodeStore.Init()) {
-        return 0;
+        return false;
     }
     if (!m_decodeStore.ReadArchive(path)) {
         m_decodeStore.Close();
-        return 0;
+        return false;
     }
-    i32 hi = m_decodeStore.Lookup(static_cast<unsigned int>(entryId));
-    if (!hi) {
+    i32 handle = m_decodeStore.Lookup(entryId);
+    if (handle == 0) {
         m_decodeStore.Close();
-        return 0;
+        return false;
     }
-    if (!OpenHi(hi, mode, openFlags, origin, rect)) {
+    if (!OpenHi(handle, mode, openFlags, origin, rect)) {
         m_decodeStore.Close();
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0017c790, 0x14a)
@@ -374,62 +365,58 @@ MoviePlaybackResult CSmackMgr::Pump(MoviePumpFlags pumpFlags, i32 count) {
 }
 
 RVA(0x0017c8e0, 0xca)
-i32 CSmackMgr::Advance(IDirectDrawSurface* target, i32 loops) {
+b32 CSmackMgr::Advance(IDirectDrawSurface* target, i32 loops) {
     if (!target || !m_initialized || loops < -1 || loops == 0) {
-        return 0;
+        return false;
     }
-    i32 result = 1;
+    b32 result = true;
     if (m_loopCount == 0) {
-        m_loopCount = result;
+        m_loopCount = 1;
     }
     if (SmackWait(m_smackHandle) == 0) {
-        IDirectDrawSurface* saved = m_primary;
+        IDirectDrawSurface* primary = m_primary;
         m_primary = target;
         result = Frame();
-        if (result == 0) {
+        if (!result) {
             if (loops == -1 || ++m_loopCount <= loops) {
                 SmackSoundOnOff(m_smackHandle, 0);
                 SmackGoto(m_smackHandle, 1);
                 SmackSoundOnOff(m_smackHandle, 1);
-                result = 1;
+                result = true;
             }
         }
-        m_primary = saved;
+        m_primary = primary;
     }
-    if (result == 0) {
+    if (!result) {
         m_loopCount = 0;
     }
     return result;
 }
 
 RVA(0x0017c9b0, 0x5b)
-i32 CSmackMgr::CloseSmacker() {
+b32 CSmackMgr::CloseSmacker() {
     if (!m_streamOpen) {
-        return 0;
+        return false;
     }
     m_decodeStore.Close();
     if (!m_smackHandle) {
-        return 0;
+        return false;
     }
     SmackClose(m_smackHandle);
     m_smackHandle = NULL;
     SAFE_DELETE(m_destRect);
     m_streamOpen = false;
-    return 1;
+    return true;
 }
 
 RVA(0x0017ca10, 0x49)
 void CSmackMgr::UploadPalette() {
     u8* src = m_smackHandle->Palette;
-    u8* p = &m_palEntries[0].peGreen;
-    i32 n = PALETTE_ENTRY_COUNT;
-    do {
-        p[-1] = *src++;
-        p[0] = *src++;
-        p[1] = *src++;
-        p += 4;
-        --n;
-    } while (n != 0);
+    for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
+        m_palEntries[i].peRed = *src++;
+        m_palEntries[i].peGreen = *src++;
+        m_palEntries[i].peBlue = *src++;
+    }
     m_palette->SetEntries(0, 0, PALETTE_ENTRY_COUNT, m_palEntries);
 }
 
@@ -444,7 +431,7 @@ void CSmackMgr::ResetPalette() {
 }
 
 RVA(0x0017caa0, 0x13b)
-i32 CSmackMgr::Frame() {
+b32 CSmackMgr::Frame() {
     if (m_smackHandle->NewPalette && m_bpp == BPP_PALETTED_8) {
         UploadPalette();
     }
@@ -463,32 +450,30 @@ i32 CSmackMgr::Frame() {
     }
     Smack* s = m_smackHandle;
     if (s->FrameNum == s->Frames - 1) {
-        return 0;
+        return false;
     }
     SmackNextFrame(s);
-    return 1;
+    return true;
 }
 
 RVA(0x0017cbe0, 0x97)
-i32 CSmackMgr::CheckGrid() {
+b32 CSmackMgr::CheckGrid() {
     memset(&m_srcDesc, 0, sizeof(m_srcDesc));
     m_srcDesc.dwSize = sizeof(m_srcDesc);
     m_srcDesc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
     m_srcDesc.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | DDSCAPS_SYSTEMMEMORY;
     m_srcDesc.dwHeight = m_smackHandle->Height;
     m_srcDesc.dwWidth = m_smackHandle->Width;
-    if (m_directDraw2->CreateSurface(&m_srcDesc, &m_srcSurfRaw, NULL) != 0) {
-        return 0;
+    if (m_directDraw2->CreateSurface(&m_srcDesc, &m_srcSurfRaw, NULL) != DD_OK) {
+        return false;
     }
-    ComOutRef<IDirectDrawSurface> srcOut;
-    srcOut.m_asTyped = &m_srcSurf;
-    if (m_srcSurfRaw->QueryInterface(IID_IDirectDrawSurface3, srcOut.m_asVoid) != 0) {
-        return 0;
+    if (m_srcSurfRaw->QueryInterface(IID_IDirectDrawSurface3, PtrOut(&m_srcSurf)) != DD_OK) {
+        return false;
     }
     if (m_bpp == BPP_PALETTED_8) {
         m_srcSurf->SetPalette(m_palette);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0017cc80, 0x109)
@@ -499,19 +484,9 @@ void CSmackMgr::HandleError() {
         ResetPalette();
     }
     if (m_primary) {
-        DDBLTFX fx;
-        memset(&fx, 0, sizeof(fx));
-        fx.dwSize = sizeof(fx);
-        fx.dwROP = BLACKNESS;
-        HRESULT rc = m_primary->Blt(NULL, NULL, NULL, DDBLT_WAIT | DDBLT_ROP, &fx);
-        if (rc) {
-            memset(&fx, 0, sizeof(fx));
-            fx.dwSize = sizeof(fx);
-            fx.dwFillColor = 0;
-            m_primary->Blt(NULL, NULL, NULL, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
-        }
+        ClearPrimary();
     }
-    if (m_borrowedDisplayResources == false) {
+    if (!m_borrowedDisplayResources) {
         SAFE_RELEASE(m_palette);
         SAFE_RELEASE(m_primary);
         SAFE_RELEASE(m_primaryRaw);
@@ -538,9 +513,9 @@ void CSmackMgr::Snapshot(HWND hWnd) {
 }
 
 RVA(0x0017cdf0, 0x1c6)
-i32 CSmackMgr::BlitRegion(i32 col, i32 row, i32 nCols, i32 nRows) {
+i32 CSmackMgr::BlitRegion(i32 x, i32 y, i32 w, i32 h) {
     RECT dst, src;
-    if (m_destRect) {
+    if (m_destRect != NULL) {
         SET_RECT_COMPONENTS(
             dst,
             m_destRect->left,
@@ -551,55 +526,53 @@ i32 CSmackMgr::BlitRegion(i32 col, i32 row, i32 nCols, i32 nRows) {
     } else {
         SET_RECT_COMPONENTS(
             dst,
-            col * m_tilesAcross + m_originX,
-            row * m_tilesDown + m_originY,
-            nCols * m_tilesAcross + dst.left,
-            nRows * m_tilesDown + dst.top
+            x * m_tilesAcross + m_originX,
+            y * m_tilesDown + m_originY,
+            w * m_tilesAcross + dst.left,
+            h * m_tilesDown + dst.top
         );
     }
-    SET_RECT_COMPONENTS(src, col, row, col + nCols, row + nRows);
+    SET_RECT_COMPONENTS(src, x, y, x + w, y + h);
 
     for (;;) {
-        i32 hr;
+        HRESULT hr;
         if (m_tilesAcross == 1 && m_tilesDown == 1 && m_destRect == NULL) {
             hr = m_primary->BltFast(dst.left, dst.top, m_srcSurf, &src, DDBLTFAST_WAIT);
-            if (hr != static_cast<i32>(DDERR_SURFACELOST)) {
+            if (hr != DDERR_SURFACELOST) {
                 return hr;
             }
-            if (m_primary->IsLost() == static_cast<i32>(DDERR_SURFACELOST)
-                && m_primary->Restore() == 0) {
+            if (m_primary->IsLost() == DDERR_SURFACELOST && m_primary->Restore() == DD_OK) {
                 if (m_bpp == BPP_PALETTED_8) {
                     m_primary->SetPalette(m_palette);
                     UploadPalette();
                 }
             } else {
                 hr = m_srcSurf->IsLost();
-                if (hr != static_cast<i32>(DDERR_SURFACELOST)) {
+                if (hr != DDERR_SURFACELOST) {
                     return hr;
                 }
                 hr = m_srcSurf->Restore();
-                if (hr != 0) {
+                if (hr != DD_OK) {
                     return hr;
                 }
             }
         } else {
             hr = m_primary->Blt(&dst, m_srcSurf, &src, DDBLT_WAIT, NULL);
-            if (hr != static_cast<i32>(DDERR_SURFACELOST)) {
+            if (hr != DDERR_SURFACELOST) {
                 return hr;
             }
-            if (m_primary->IsLost() == static_cast<i32>(DDERR_SURFACELOST)
-                && m_primary->Restore() == 0) {
+            if (m_primary->IsLost() == DDERR_SURFACELOST && m_primary->Restore() == DD_OK) {
                 if (m_bpp == BPP_PALETTED_8) {
                     m_primary->SetPalette(m_palette);
                     UploadPalette();
                 }
             } else {
                 hr = m_srcSurf->IsLost();
-                if (hr != static_cast<i32>(DDERR_SURFACELOST)) {
+                if (hr != DDERR_SURFACELOST) {
                     return hr;
                 }
                 hr = m_srcSurf->Restore();
-                if (hr != 0) {
+                if (hr != DD_OK) {
                     return hr;
                 }
             }
@@ -608,37 +581,37 @@ i32 CSmackMgr::BlitRegion(i32 col, i32 row, i32 nCols, i32 nRows) {
 }
 
 RVA(0x0017cfc0, 0x2f0)
-i32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* origin, RECT* rect) {
+b32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* origin, RECT* rect) {
     if (origin) {
         if (origin->x > m_screenWidth) {
-            return 0;
+            return false;
         }
         if (origin->y > m_screenHeight) {
-            return 0;
+            return false;
         }
     }
     if (rect) {
         if (rect->left > rect->right) {
-            return 0;
+            return false;
         }
         if (rect->top > rect->bottom) {
-            return 0;
+            return false;
         }
         if (static_cast<u32>(rect->right) > m_screenWidth) {
-            return 0;
+            return false;
         }
         if (static_cast<u32>(rect->bottom) > m_screenHeight) {
-            return 0;
+            return false;
         }
     }
     if (m_smackHandle->Width > m_screenWidth) {
-        return 0;
+        return false;
     }
     if (m_smackHandle->Height > m_screenHeight) {
-        return 0;
+        return false;
     }
     if (!CheckGrid()) {
-        return 0;
+        return false;
     }
 
     switch (mode) {
@@ -647,7 +620,7 @@ i32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
             m_tilesDown = m_screenHeight / m_smackHandle->Height;
             if (HAS(openFlags, MOVIE_OPEN_USE_ORIGIN)) {
                 if (!origin) {
-                    return 0;
+                    return false;
                 }
                 m_originX = origin->x;
                 m_originY = origin->y;
@@ -661,7 +634,7 @@ i32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
             m_tilesDown = 1;
             if (HAS(openFlags, MOVIE_OPEN_USE_ORIGIN)) {
                 if (!origin) {
-                    return 0;
+                    return false;
                 }
                 m_originX = origin->x;
                 m_originY = origin->y;
@@ -677,7 +650,7 @@ i32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
                 m_tilesDown = m_screenHeight / m_smackHandle->Height;
                 if (HAS(openFlags, MOVIE_OPEN_USE_ORIGIN)) {
                     if (!origin) {
-                        return 0;
+                        return false;
                     }
                     m_originX = origin->x;
                     m_originY = origin->y;
@@ -698,33 +671,31 @@ i32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
                 m_blitMode = MOVIE_DEST_RECT;
             }
             break;
-        case MOVIE_DEST_RECT: {
+        case MOVIE_DEST_RECT:
             m_tilesAcross = 1;
             m_tilesDown = 1;
             m_originX = 0;
             m_originY = 0;
             if (!rect) {
-                return 0;
+                return false;
             }
-            RECT* r = new RECT;
-            m_destRect = r;
-            SET_RECT_COMPONENTS(*r, rect->left, rect->top, rect->right, rect->bottom);
+            m_destRect = new RECT;
+            *m_destRect = *rect;
             break;
-        }
         default:
-            return 0;
+            return false;
     }
 
-    if (m_forceSingleRow != false) {
+    if (m_interlaced) {
         m_tilesDown = 1;
     }
     m_frameDecoded = false;
     m_loopCount = 0;
-    return 1;
+    return true;
 }
 
 RVA(0x0017d2b0, 0xe4)
-i32 CSmackMgr::SelectSmackBufferFormat16() {
+b32 CSmackMgr::SelectSmackBufferFormat16() {
     i32 r = 0;
     i32 g = 0;
     i32 b = 0;
@@ -734,8 +705,8 @@ i32 CSmackMgr::SelectSmackBufferFormat16() {
 
     memset(&desc, 0, sizeof(desc));
     desc.dwSize = sizeof(desc);
-    if (m_directDraw2->GetDisplayMode(&desc) != 0) {
-        return 0;
+    if (m_directDraw2->GetDisplayMode(&desc) != DD_OK) {
+        return false;
     }
 
     m = desc.ddpfPixelFormat.dwRBitMask;
@@ -762,19 +733,19 @@ i32 CSmackMgr::SelectSmackBufferFormat16() {
 
     if (r == RGB555_CHANNEL_BITS && g == RGB555_CHANNEL_BITS && b == RGB555_CHANNEL_BITS) {
         m_smackBufMode = SMACKBUFFER555;
-        return 1;
+        return true;
     }
     if (r == RGB555_CHANNEL_BITS && g == RGB565_GREEN_BITS && b == RGB555_CHANNEL_BITS) {
         m_smackBufMode = SMACKBUFFER565;
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017d3a0, 0x259)
-i32 CSmackMgr::AddToPlaylist(
+b32 CSmackMgr::AddToPlaylist(
     const char* src,
     i32 openArg,
     MovieLayout mode,
@@ -785,10 +756,10 @@ i32 CSmackMgr::AddToPlaylist(
     i32 count
 ) {
     if (!m_initialized) {
-        return 0;
+        return false;
     }
     if (src == NULL) {
-        return 0;
+        return false;
     }
 
     PLAYLISTINFOSTRUCT* rec = new PLAYLISTINFOSTRUCT;
@@ -812,16 +783,16 @@ i32 CSmackMgr::AddToPlaylist(
     rec->m_pumpFlags = pumpFlags;
     rec->m_count = count;
     m_playlist.Add(rec);
-    return 1;
+    return true;
 }
 
 RVA(0x0017d600, 0xad)
-i32 CSmackMgr::RemoveAt(i32 idx) {
+b32 CSmackMgr::RemoveAt(i32 idx) {
     if (!m_initialized) {
-        return 0;
+        return false;
     }
     if (m_playlist.GetSize() < idx) {
-        return 0;
+        return false;
     }
 
     PLAYLISTINFOSTRUCT* rec = m_playlist[idx - 1];
@@ -831,23 +802,23 @@ i32 CSmackMgr::RemoveAt(i32 idx) {
 
     m_playlist.RemoveAt(idx - 1);
     delete rec;
-    return 1;
+    return true;
 }
 
 RVA(0x0017d6b0, 0x70)
-i32 CSmackMgr::FreeAll() {
+b32 CSmackMgr::FreeAll() {
     if (!m_initialized) {
-        return 0;
+        return false;
     }
     i32 count = m_playlist.GetSize();
     for (i32 i = 0; i < count; i++) {
         if (!RemoveAt(1)) {
-            return 0;
+            return false;
         }
     }
 
     m_playlist.RemoveAll();
-    return 1;
+    return true;
 }
 
 // @dead-code
@@ -865,49 +836,34 @@ MoviePlaybackResult CSmackMgr::PlayList(i32 loops) {
                 return MOVIE_RESULT_ERROR;
             }
             if (clip->m_openArg == 0) {
-                if (OpenLo(
+                if (!OpenLo(
                         clip->m_src,
                         clip->m_blitMode,
                         clip->m_openFlags,
                         clip->m_origin,
                         clip->m_rect
-                    )
-                    == 0) {
+                    )) {
                     return MOVIE_RESULT_ERROR;
                 }
             } else {
-                if (Open(
+                if (!Open(
                         clip->m_src,
                         clip->m_openArg,
                         clip->m_blitMode,
                         clip->m_openFlags,
                         clip->m_origin,
                         clip->m_rect
-                    )
-                    == 0) {
+                    )) {
                     return MOVIE_RESULT_ERROR;
                 }
             }
-            PLAYLISTINFOSTRUCT* c2 = m_playlist[i];
-            MoviePlaybackResult result = Pump(c2->m_pumpFlags, c2->m_count);
+            MoviePlaybackResult result = Pump(m_playlist[i]->m_pumpFlags, m_playlist[i]->m_count);
             if (result != MOVIE_RESULT_FINISHED) {
                 CloseSmacker();
                 return result;
             }
             if (m_primary != NULL) {
-                DDBLTFX fx;
-                memset(&fx, 0, sizeof(fx));
-                fx.dwSize = sizeof(fx);
-                fx.dwROP = BLACKNESS;
-                i32 hr = (static_cast<IDirectDrawSurface*>(m_primary))
-                             ->Blt(NULL, NULL, NULL, DDBLT_WAIT | DDBLT_ROP, &fx);
-                if (hr != 0) {
-                    memset(&fx, 0, sizeof(fx));
-                    fx.dwSize = sizeof(fx);
-                    fx.dwFillColor = 0;
-                    (static_cast<IDirectDrawSurface*>(m_primary))
-                        ->Blt(NULL, NULL, NULL, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
-                }
+                ClearPrimary();
             }
             CloseSmacker();
         }

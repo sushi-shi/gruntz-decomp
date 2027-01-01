@@ -15,14 +15,14 @@
 #undef s64
 
 inline void CSmackMgr::DecodeFrame() {
-    i32 hr = m_srcSurf->Lock(NULL, &m_srcDesc, DDLOCK_WAIT, NULL);
-    while (hr == static_cast<i32>(DDERR_SURFACELOST)) {
-        if (m_srcSurf->Restore() != 0) {
+    HRESULT hr = m_srcSurf->Lock(NULL, &m_srcDesc, DDLOCK_WAIT, NULL);
+    while (hr == DDERR_SURFACELOST) {
+        if (m_srcSurf->Restore() != DD_OK) {
             return;
         }
         hr = m_srcSurf->Lock(NULL, &m_srcDesc, DDLOCK_WAIT, NULL);
     }
-    if (hr == 0) {
+    if (hr == DD_OK) {
         SmackToBuffer(
             m_smackHandle,
             0,
@@ -35,6 +35,20 @@ inline void CSmackMgr::DecodeFrame() {
         SmackDoFrame(m_smackHandle);
         m_frameDecoded = true;
         m_srcSurf->Unlock(m_srcDesc.lpSurface);
+    }
+}
+
+inline void CSmackMgr::ClearPrimary() {
+    DDBLTFX fx;
+    memset(&fx, 0, sizeof(fx));
+    fx.dwSize = sizeof(fx);
+    fx.dwROP = BLACKNESS;
+    HRESULT hr = m_primary->Blt(NULL, NULL, NULL, DDBLT_WAIT | DDBLT_ROP, &fx);
+    if (hr != DD_OK) {
+        memset(&fx, 0, sizeof(fx));
+        fx.dwSize = sizeof(fx);
+        fx.dwFillColor = 0;
+        m_primary->Blt(NULL, NULL, NULL, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
     }
 }
 

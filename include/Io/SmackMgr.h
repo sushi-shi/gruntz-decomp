@@ -66,6 +66,7 @@ typedef CArray<PLAYLISTINFOSTRUCT*, PLAYLISTINFOSTRUCT*> CMoviePlaylist;
 
 class CSmackMgr {
     inline void DecodeFrame();
+    inline void ClearPrimary();
 
 public:
     CSmackMgr() {
