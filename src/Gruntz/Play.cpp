@@ -1973,11 +1973,12 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (g_gruntCreation == false) {
                 return true;
             }
-            CPlayerSlot* player = &g_gameReg->GetPlayer(g_curPlayer);
+            i32 playerIndex = g_curPlayer;
+            CPlayerSlot* player = &g_gameReg->GetPlayer(playerIndex);
             if (player == NULL) {
                 return true;
             }
-            if (g_gameReg->GetGruntMgr()->m_unitCountByPlayer[g_curPlayer]
+            if (g_gameReg->GetGruntMgr()->m_unitCountByPlayer[playerIndex]
                 >= player->GetMaxGruntz()) {
                 return true;
             }
@@ -1985,7 +1986,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (!::PtInRect(&viewport, m_cursorX, m_cursorY)) {
                 return true;
             }
-            m_mgr->GetCommandMgr()->AddCommand(true, g_curPlayer, m_cursorX, m_cursorY, 0);
+            m_mgr->GetCommandMgr()->AddCommand(true, playerIndex, m_cursorX, m_cursorY, 0);
             return true;
         }
 
