@@ -184,6 +184,8 @@ void CVirtPage::DrawCross(i32 x, i32 y) {
     if (bits == NULL) {
         return;
     }
+    // Retail bug: the loops below count bytes as pixels, so on a 16-bit screen the arms of the
+    // cross are half as long and of the wrong color. DrawBox tells the two depths apart.
     i32 offset = m_surface->PixelOffset(x, y);
     i32 i;
     for (i = 1; i <= 3; i++) {

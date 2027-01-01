@@ -62,6 +62,8 @@ void CAniAdvanceCursor::SetAnimation(CAni* animation) {
     m_currentRecord = animation->RecordAt(0);
     m_recordDurationRemaining = 0;
     m_finished = false;
+    // Retail bug: an animation without records gives NULL above, and this goes through it.
+    // RestartAtSecond asks.
     i32 eventCode = m_currentRecord->m_eventCode;
     m_pendingEventCode = eventCode;
     m_currentEventCode = eventCode;
@@ -370,6 +372,9 @@ b32 CAniAdvanceCursor::Deserialize(CArchiver* ar) {
             m_currentRecord = m_animation->RecordAt(0);
         }
         if (m_currentRecord != NULL) {
+            // Retail bug: this undoes what has just been read. An animation that had finished, or
+            // stood in the middle of a record, runs that record once more after a game is loaded,
+            // with its sound.
             m_finished = false;
             m_recordDurationRemaining = 0;
             m_currentEventCode = m_pendingEventCode;

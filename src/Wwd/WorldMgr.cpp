@@ -377,6 +377,8 @@ b32 CWorldMgr::RemovePlane(i32 index) {
     }
     b32 wasMain = HAS(static_cast<WwdPlaneFlags>(plane->m_flags), WWD_PLANE_FLAG_MAIN_PLANE);
     delete plane;
+    // Retail bug: the planes behind move down by one, but m_mainIndex stays when the main plane is
+    // one of them.
     m_planes.RemoveAt(index);
     if (wasMain) {
         i32 last = m_planes.GetUpperBound();
@@ -403,6 +405,8 @@ b32 CWorldMgr::MovePlane(i32 from, i32 to) {
         if (plane != NULL) {
             m_planes.RemoveAt(from);
             m_planes.InsertAt(to, plane);
+            // Retail bug: m_mainIndex is changed only when the main plane itself is moved, not when
+            // another one is carried past it.
             if (plane == m_mainPlane) {
                 m_mainIndex = to;
             }
@@ -817,6 +821,8 @@ i32 CWorldMgr::StopAtCeiling(CDynamic* object, i32 destX, i32 destY, i32 moveFla
         if (x == right) {
             x++;
         } else {
+            // Retail bug: x is not held at the right edge as y is in ResolveRightCollision, so the
+            // last pixels of the object are never tested.
             x += object->m_moveResX;
         }
     }
@@ -846,6 +852,8 @@ i32 CWorldMgr::CheckFooting(CDynamic* object, i32 destX, i32 destY, i32 moveFlag
         if (x == right) {
             x++;
         } else {
+            // Retail bug: x is not held at the right edge, so an object that has only its last
+            // pixels on a ledge falls off it.
             x += object->m_moveResX;
         }
     }
@@ -885,6 +893,8 @@ i32 CWorldMgr::ResolveFloorCollision(CDynamic* object, i32 destX, i32 destY, i32
         if (x == right) {
             x++;
         } else {
+            // Retail bug: x is not held at the right edge, so the last pixels of the object are
+            // never tested.
             x += object->m_moveResX;
         }
     }
@@ -918,6 +928,8 @@ i32 CWorldMgr::ResolveCeilingCollision(CDynamic* object, i32 destX, i32 destY, i
     for (i32 x = left; x <= right;) {
         if (GetTileAttribute(x, y) == TILEKIND_SOLID) {
             i32 ceilingY;
+            // Retail bug: the search goes up at the left edge and not at x, where the solid tile
+            // was found. ResolveFloorCollision hands over x.
             if (FindCeiling(object, left, y, &ceilingY)) {
                 object->SetMoveMode(MOVE_FALLING);
                 return ceilingY;
@@ -926,6 +938,8 @@ i32 CWorldMgr::ResolveCeilingCollision(CDynamic* object, i32 destX, i32 destY, i
         if (x == right) {
             x++;
         } else {
+            // Retail bug: x is not held at the right edge, so the last pixels of the object are
+            // never tested.
             x += object->m_moveResX;
         }
     }
@@ -1095,6 +1109,8 @@ b32 CWorldMgr::CanLandOnPlatform(
     i32* landingY,
     i32 moveFlags
 ) {
+    // Retail bug: a rectangle that is not set has COORD_UNSET on the left and not -1, so it is not
+    // recognised, and one that begins at -1 is refused.
     if (platform->m_hitRect.left != -1 && object->m_moveRect.left != -1
         && object->GetScreenY() <= destY) {
         i32 platformLeft = platform->m_hitRect.left + platform->GetScreenX();
@@ -1143,6 +1159,8 @@ b32 CWorldMgr::IsOnPlatform(
     if (platform->m_objectType != WWD_OBJECT_TYPE_SPECIAL) {
         return false;
     }
+    // Retail bug: here and below a rectangle that is not set has COORD_UNSET on the left and not
+    // -1.
     if (platform->m_hitRect.left == -1) {
         return false;
     }

@@ -82,6 +82,8 @@ i32 CWorldMgr::MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_RIGHT);
+            // Retail bug: the last row that is blocked decides and not the one with the nearest
+            // wall, so the object can end up inside the wall of an earlier row.
             x = ResolveRightX(t, xEnd, yLo);
             if (x == t->GetScreenX()) {
                 *px = t->GetScreenX();
@@ -116,6 +118,8 @@ i32 CWorldMgr::MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_LEFT);
+            // Retail bug: as in MoveStepXHi, the last blocked row decides and not the one with the
+            // nearest wall.
             x = ResolveLeftX(t, xEnd, yLo);
             if (x == t->GetScreenX()) {
                 *px = t->GetScreenX();
@@ -150,6 +154,8 @@ i32 CWorldMgr::MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_BOTTOM);
+            // Retail bug: as in MoveStepXHi, the last blocked column decides and not the one with
+            // the nearest wall.
             y = ResolveBottomY(t, col, fixedY);
             if (y == t->GetScreenY()) {
                 *py = t->GetScreenY();
@@ -184,6 +190,8 @@ i32 CWorldMgr::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_TOP);
+            // Retail bug: as in MoveStepXHi, the last blocked column decides and not the one with
+            // the nearest wall.
             y = ResolveTopY(t, col, fixedY);
             if (y == t->GetScreenY()) {
                 *py = t->GetScreenY();
@@ -283,6 +291,8 @@ b32 CWorldMgr::BroadPhase(CDynamic* t, i32 candX, i32 candY) {
                         stopped = true;
                     }
                     if (stopped) {
+                        // Retail bug: it is obj's turn, but its mask is not asked. The mask of t is
+                        // tested once more, and that is set already.
                         if (t->BumpBits(obj) && obj->m_bumpLogic != NULL) {
                             obj->NotifyBump(t);
                         }

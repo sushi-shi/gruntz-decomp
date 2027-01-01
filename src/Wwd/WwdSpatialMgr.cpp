@@ -170,6 +170,9 @@ i32 CWwdSpatialMgr::DeactivateOutside(i32 centerX, i32 centerY) {
         POSITION cur = pos;
         CDynamic* obj = m_activeGroup->GetNextObject(pos);
         if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_DELETE_IF_VIEW_OUTSIDE_LEVEL)) {
+            // Retail bug: this tests the middle of the view and not the object. The view never
+            // leaves the level by that much, so an object with this flag that flies off the map is
+            // never deleted.
             if (centerX < m_levelBounds.left - OUTSIDE_LEVEL_MARGIN_X
                 || centerX > m_levelBounds.right + OUTSIDE_LEVEL_MARGIN_X
                 || centerY < m_levelBounds.top - OUTSIDE_LEVEL_MARGIN_Y

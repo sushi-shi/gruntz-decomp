@@ -98,6 +98,8 @@ CDDrawPaletteRegistry::LoadPaletteFromTrailingData(CRezItm* src, const char* key
     i32 length = static_cast<i32>(src->GetSize());
     CDDrawPaletteResource* palette =
         new CDDrawPaletteResource(m_palettesByName.GetCount(), m_world);
+    // Retail bug: neither here nor after the success below is the file given back with UnLoad, as
+    // LoadPalette does, so it stays in memory.
     if (!palette->CreatePaletteFromTrailingData(data, length, flags)) {
         if (palette != NULL) {
             delete palette;

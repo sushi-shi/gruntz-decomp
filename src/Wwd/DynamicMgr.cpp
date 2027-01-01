@@ -103,6 +103,8 @@ CDotObject* CDynamicMgr::CreateNamedDotObject(
     int dotColor,
     int objectFlags
 ) {
+    // Retail bug: a name that is not registered gives a NULL logic, and the setup goes through it.
+    // CreateSprite returns NULL.
     return CreateDotObject(
         id,
         x,
@@ -134,6 +136,8 @@ CDynamicMgr::CreateDeferredObject(int id, int sortKey, CLogic* logicTemplate, in
 RVA(0x001595b0, 0x44)
 CDeferredObject*
 CDynamicMgr::CreateNamedDeferredObject(int id, int sortKey, const char* name, int objectFlags) {
+    // Retail bug: a name that is not registered gives a NULL logic, and the setup goes through it.
+    // CreateSprite returns NULL.
     return CreateDeferredObject(
         id,
         sortKey,
@@ -781,6 +785,8 @@ i32 CDynamicMgr::ComputeChecksum() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CDynamic* obj = GetNextObject(pos);
+        // Retail bug: i is 0 for the first object of the list, which therefore adds nothing to the
+        // checksum.
         sum += i * (obj->m_screenX + obj->GetSortKey() + obj->m_screenY + obj->m_id);
         ++i;
     }

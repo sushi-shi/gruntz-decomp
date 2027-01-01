@@ -94,6 +94,8 @@ b32 CPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect
 
     if (m_flags & IDX(WWD_PLANE_FLAG_AUTO_TILE_SIZE)) {
         CImageSet* set = (m_imageSets.GetSize() > 0) ? ImageSetAt(0) : NULL;
+        // Retail bug: a plane without an image set, or with one that is not loaded, gives NULL
+        // here, and the callee goes through it.
         SetTileSizeFromImageSet(set);
     } else {
         SetTileSize(pd->m_tilePixelWidth, pd->m_tilePixelHeight);
@@ -170,6 +172,8 @@ b32 CPlane::InitGeometry(
     m_viewHalfHeight = m_viewportHeight / 2;
     i32 v;
     TILE_SHIFT_INTO(m_shiftX, v, tileWidthPx);
+    // Retail bug: the shift of the rows is taken from the width of a tile and not from its height,
+    // so a plane with tiles that are not square is drawn and searched wrong.
     TILE_SHIFT_INTO(m_shiftY, v, tileWidthPx);
     if (planeName != NULL) {
         strcpy(m_planeName, planeName);
@@ -192,6 +196,8 @@ RVA(0x00161bf0, 0x5e)
 void CPlane::Term() {
     Prune();
     CWwdSpatialMgr* g = m_spatialMgr;
+    // Retail bug: m_spatialMgr keeps the deleted object, and the destructor clears and deletes it
+    // once more.
     delete g;
     if (m_tileHandles != NULL) {
         delete[] m_tileHandles;
@@ -266,6 +272,8 @@ void CPlane::UpdatePlaneViewRect() {
     m_planeViewRect.right = m_viewportWidth + m_planeViewRect.left - 1;
     m_planeViewRect.bottom = m_viewportHeight + m_planeViewRect.top - 1;
     if (m_planeViewRect.right >= m_planePixelWidth && !(m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING))) {
+        // Retail bug: a plane that is narrower than the view is moved to a negative left edge, and
+        // Draw reads tiles from in front of the map. The same holds for the height below.
         i32 over = m_planeViewRect.right - m_planePixelWidth + 1;
         m_planeViewRect.right -= over;
         m_planeViewRect.left -= over;
@@ -301,6 +309,8 @@ void CPlane::SetTileSize(i32 tileWidthPx, i32 tileHeightPx) {
     m_planePixelHeight = m_tileRows * tileHeightPx;
     i32 v;
     TILE_SHIFT_INTO(m_shiftX, v, tileWidthPx);
+    // Retail bug: as in InitGeometry, the shift of the rows is taken from the width of a tile and
+    // not from its height.
     TILE_SHIFT_INTO(m_shiftY, v, tileWidthPx);
 }
 
