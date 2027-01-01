@@ -237,8 +237,8 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                     return true;
                 }
                 goal = unit->DefenderPosition();
-                i32 dx = abs(baseTile.m_x - unit->GetTileX());
-                i32 dy = abs(baseTile.m_y - unit->GetTileY());
+                i32 dx = abs(baseTile.m_x - unit->GetScreenTile().m_x);
+                i32 dy = abs(baseTile.m_y - unit->GetScreenTile().m_y);
                 i32 currentDistanceSquared = SquaredDistance(dx, dy);
                 dx = abs(baseTile.m_x - goal.m_x);
                 dy = abs(baseTile.m_y - goal.m_y);
@@ -274,15 +274,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                 i32 blockedMask = unit->GetRouteBlockedMask();
                 i32 passableMask = unit->GetRoutePassableMask();
                 ADD_BATTLEZ_TRAVERSAL_FLAGS(unit, passableMask);
-                Coord routeTarget = unit->DefenderPosition();
-                if (unit->MoveToTile(
-                        routeTarget.m_x,
-                        routeTarget.m_y,
-                        0,
-                        blockedMask,
-                        0,
-                        passableMask
-                    )
+                if (unit->MoveToTile(unit->DefenderPosition(), 0, blockedMask, 0, passableMask)
                     == 0) {
                     i32 previousMask = unit->GetRoutePassableMask();
                     if (previousMask == g_battlezRoutePassableMask) {
@@ -308,8 +300,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                 i32 passableMask = unit->GetRoutePassableMask();
                 ADD_BATTLEZ_TRAVERSAL_FLAGS(unit, passableMask);
                 if (unit->MoveToTile(
-                        baseTile.m_x,
-                        baseTile.m_y,
+                        baseTile,
                         0,
                         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH),
                         1,
