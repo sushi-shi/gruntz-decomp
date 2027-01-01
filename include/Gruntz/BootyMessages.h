@@ -19,6 +19,4 @@ class CString;
 
 extern const Coord g_bootyLetterCoords[16];
 
-extern const float g_secretRatioScale;
-
 #endif // GRUNTZ_GRUNTZ_BOOTYMESSAGES_H

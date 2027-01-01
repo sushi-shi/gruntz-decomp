@@ -22,7 +22,7 @@ class CBootyState : public CState {
 public:
     CBootyState() {
         m_completionHintHandled = false;
-        m_sequencePhase = BOOTYSEQ_WARP_CUE;
+        m_sequencePhase = BOOTYSEQ_START;
         m_statRowIndex = 0;
         m_warpLetterIndex = 0;
         m_letterRevealStarted = false;
@@ -75,7 +75,7 @@ public:
     i32 InitWarpstonez();
 
     i32 UpdateWarpstonez();
-    void UpdateRunningGruntz();
+    b32 UpdateRunningGruntz();
     i32 InitRunningGruntz();
     i32 InitPerfect();
 
@@ -126,7 +126,7 @@ class CMultiBootyState : public CState {
 public:
     CMultiBootyState() {
         m_reserved1b4 = 0;
-        m_sequenceState = BOOTYSEQ_WARP_CUE;
+        m_sequenceState = BOOTYSEQ_START;
     }
 
     virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
