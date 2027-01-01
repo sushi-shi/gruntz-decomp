@@ -360,8 +360,10 @@ public:
         if (m_selectedUnitIds.GetCount() != 1) {
             return NULL;
         }
-        const Coord& identity = *FirstSelectedUnitId();
-        return UnitAt(identity.m_x, identity.m_y);
+        Coord* identity = FirstSelectedUnitId();
+        i32 player = identity->m_x;
+        i32 unit = identity->m_y;
+        return UnitAt(player, unit);
     }
     CActionOptions* m_actionOptionsMenu;
     CByteArray m_collectedWarpStoneFragments;
