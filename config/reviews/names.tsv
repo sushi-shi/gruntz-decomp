@@ -4489,7 +4489,7 @@ method:CGruntzMapMgr::ReleaseCellOccupancy	method	CGruntzMapMgr::ReleaseCellOccu
 method:CGruntzMapMgr::Term	method	CGruntzMapMgr::Term	include/Gruntz/GruntzMapMgr.h	3	ours			fits	6bcbcf7bc36a	proven	jump table: 11 of 11, the family Term (was Reset)
 method:CGruntzMapMgr::TileIdAt	method	CGruntzMapMgr::TileIdAt	include/Gruntz/GruntzMapMgr.h	4	ours			not judged: no retail address	6bcbcf7bc36a	keep	tile id of a cell; body in MapCellInline.h
 file:GruntzMgr.h	file	GruntzMgr.h	include/Gruntz/GruntzMgr.h	103	ours				213553d1227b	keep	the class CGruntzMgr
-class:CGruntzMgr	class	CGruntzMgr	include/Gruntz/GruntzMgr.h	248	rtti	RTTI class CGruntzMgr		fits	c07a61f84caf	auto:rtti	
+class:CGruntzMgr	class	CGruntzMgr	include/Gruntz/GruntzMgr.h	249	rtti	RTTI class CGruntzMgr		fits	c07a61f84caf	auto:rtti	
 field:CGruntzMgr::m_ambientSoundMgr	field	CGruntzMgr::m_ambientSoundMgr	include/Gruntz/GruntzMgr.h	37	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_worldSounds. proposal: a CAmbientSoundMgr
 field:CGruntzMgr::m_chatMgr	field	CGruntzMgr::m_chatMgr	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_chatLog. proposal, in the inline body of ChatLog(): a CChatMgr
 field:CGruntzMgr::m_cheatMgr	field	CGruntzMgr::m_cheatMgr	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	fits every reader and writer
@@ -8530,12 +8530,12 @@ method:CUserLogic::Create	method	CUserLogic::Create	include/Gruntz/UserLogic.h	6
 method:CUserLogic::Deactivate	method	CUserLogic::Deactivate	include/Gruntz/UserLogic.h	68	ours			fits	8cd747b7efcb	proven	jump table: 1 slot (was OnLeaveActiveRegion)
 method:CUserLogic::FinalizeStep	method	CUserLogic::FinalizeStep	include/Gruntz/UserLogic.h	2	ours			out	8cd747b7efcb	pending	
 method:CUserLogic::GetAnimationActName	method	CUserLogic::GetAnimationActName	include/Gruntz/UserLogic.h	55	ours			not judged: no retail address	8cd747b7efcb	pending	
-method:CUserLogic::GetOwnObject	method	CUserLogic::GetOwnObject	include/Gruntz/UserLogic.h	12	ours			not judged: no retail address	8cd747b7efcb	pending	
+method:CUserLogic::GetOwnObject	method	CUserLogic::GetOwnObject	include/Gruntz/UserLogic.h	14	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CUserLogic::GetScreenPos	method	CUserLogic::GetScreenPos	include/Gruntz/UserLogic.h	5	ours			out	8cd747b7efcb	todo	an inline that returns a CPoint by value (0x29a50 leaves the hidden pointer in eax, reads y before x as the arguments of a constructor); body cost 58; see the proposals
 method:CUserLogic::GetScreenTile	method	CUserLogic::GetScreenTile	include/Gruntz/UserLogic.h	124	ours			out	8cd747b7efcb	todo	one member with ScanCell and GetTilePos, returns a CPoint by value; 0x31c70 is its kept copy
 method:CUserLogic::GetSpriteObject	method	CUserLogic::GetSpriteObject	include/Gruntz/UserLogic.h	187	ours			not judged: no retail address	8cd747b7efcb	pending	
-method:CUserLogic::GetTileX	method	CUserLogic::GetTileX	include/Gruntz/UserLogic.h	8	ours			not judged: no retail address	8cd747b7efcb	pending	
-method:CUserLogic::GetTileY	method	CUserLogic::GetTileY	include/Gruntz/UserLogic.h	7	ours			not judged: no retail address	8cd747b7efcb	pending	
+method:CUserLogic::GetTileX	method	CUserLogic::GetTileX	include/Gruntz/UserLogic.h	7	ours			not judged: no retail address	8cd747b7efcb	pending	
+method:CUserLogic::GetTileY	method	CUserLogic::GetTileY	include/Gruntz/UserLogic.h	6	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CUserLogic::GetUserClassType	method	CUserLogic::GetUserClassType	include/Gruntz/UserLogic.h	1	ours			fits	8cd747b7efcb	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CUserLogic::Hit	method	CUserLogic::Hit	include/Gruntz/UserLogic.h	1	ours			fits	8cd747b7efcb	proven	jump table: 2 of 2 (was AdvanceAnimation)
 method:CUserLogic::IsAnimationAct	method	CUserLogic::IsAnimationAct	include/Gruntz/UserLogic.h	96	ours			not judged: no retail address	8cd747b7efcb	pending	
@@ -9235,7 +9235,7 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	246	ours				147c9098506d	pending	
 typedef:b32	typedef	b32	include/Ints.h	3749	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	10161	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	10163	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	582	ours				384d2ce2574b	pending	
@@ -10496,7 +10496,7 @@ enumerator:SCREEN_W_PX	enumerator	SCREEN_W_PX	include/Wap32/ScreenGeometry.h	46	
 file:TileGeometry.h	file	TileGeometry.h	include/Wap32/TileGeometry.h	139	ours				94298d828130	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:TILE_HALF_PX	enumerator	TILE_HALF_PX	include/Wap32/TileGeometry.h	229	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:TILE_MASK_PX	enumerator	TILE_MASK_PX	include/Wap32/TileGeometry.h	66	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:TILE_SHIFT_PX	enumerator	TILE_SHIFT_PX	include/Wap32/TileGeometry.h	422	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:TILE_SHIFT_PX	enumerator	TILE_SHIFT_PX	include/Wap32/TileGeometry.h	424	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:TILE_SIZE_PX	enumerator	TILE_SIZE_PX	include/Wap32/TileGeometry.h	276	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 function:SquaredDistance	function	SquaredDistance	include/Wap32/TileGeometry.h	15	lineage	reassess-sqr-tile-geometry		not judged: no retail address	ac3fd946a593	auto:lineage	
 macro:CLAMP_UPPER_INPLACE	macro	CLAMP_UPPER_INPLACE	include/Wap32/TileGeometry.h	11	ours				835b602f7db2	keep	our name; no native witness, fits its uses
@@ -10912,8 +10912,8 @@ field:WwdDirtyRect::m_size	field	WwdDirtyRect::m_size	include/Wwd/RenderState.h	
 macro:SET_DRAW_FILL_FRACTION	macro	SET_DRAW_FILL_FRACTION	include/Wwd/RenderState.h	8	ours				566074adb284	pending	
 macro:SET_DRAW_FILL_MODE	macro	SET_DRAW_FILL_MODE	include/Wwd/RenderState.h	3	ours				566074adb284	pending	
 macro:SET_DRAW_FILL_SPLIT	macro	SET_DRAW_FILL_SPLIT	include/Wwd/RenderState.h	1	ours				566074adb284	pending	
-method:CRenderState::GetScreenX	method	CRenderState::GetScreenX	include/Wwd/RenderState.h	84	ours			not judged: no retail address	fe1259dc2959	keep	accessor; GameLevel and GameLevelMove are exact with the calls
-method:CRenderState::GetScreenY	method	CRenderState::GetScreenY	include/Wwd/RenderState.h	74	ours			not judged: no retail address	fe1259dc2959	keep	accessor; GameLevel and GameLevelMove are exact with the calls
+method:CRenderState::GetScreenX	method	CRenderState::GetScreenX	include/Wwd/RenderState.h	85	ours			not judged: no retail address	fe1259dc2959	keep	accessor; GameLevel and GameLevelMove are exact with the calls
+method:CRenderState::GetScreenY	method	CRenderState::GetScreenY	include/Wwd/RenderState.h	75	ours			not judged: no retail address	fe1259dc2959	keep	accessor; GameLevel and GameLevelMove are exact with the calls
 method:CRenderState::GetShadeMode	method	CRenderState::GetShadeMode	include/Wwd/RenderState.h	7	ours			not judged: no retail address	fe1259dc2959	pending	
 method:CRenderState::Hide	method	CRenderState::Hide	include/Wwd/RenderState.h	59	ours			not judged: no retail address	fe1259dc2959	pending	
 method:CRenderState::Init	method	CRenderState::Init	include/Wwd/RenderState.h	2	ours			not judged: library object	fe1259dc2959	pending	

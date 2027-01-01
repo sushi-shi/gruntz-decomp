@@ -3342,7 +3342,6 @@ call:c:@S@CGruntMgr@F@OnAction#I#I#I#I#I#I#I#:argument:7	call	call CGruntMgr::On
 call:c:@S@CMiniMap@F@SetTileColor#l#s#:argument:1	call	call CMiniMap::SetTileColor(unsigned long, u16):argument:1	unsigned long	90,91,199,257,258,259,260,263,264,265,266,301	98	src/Gruntz/MiniMap.cpp	1		0	633af7ee1afa	keep	tile ids of the tile sets; the local that holds the colour names the kind of tile, checked against the tile attributes of nine demo levels
 call:c:@S@CMiniMap@F@SetTileColors#l#l#s#:argument:1	call	call CMiniMap::SetTileColors(unsigned long, unsigned long, u16):argument:1	unsigned long	1,9,17,39,40,77,92,102,104,114,116,117,+35	322	src/Gruntz/MiniMap.cpp	1		0	7c33975419eb	keep	tile ids of the tile sets; the local that holds the colour names the kind of tile, checked against the tile attributes of nine demo levels
 call:c:@S@CMiniMap@F@SetTileColors#l#l#s#:argument:2	call	call CMiniMap::SetTileColors(unsigned long, unsigned long, u16):argument:2	unsigned long	8,16,36,73,74,84,95,113,115,118,121,123,+33	322	src/Gruntz/MiniMap.cpp	1		0	ea678d929d11	keep	tile ids of the tile sets; the local that holds the colour names the kind of tile, checked against the tile attributes of nine demo levels
-operand(>):c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@height	operand(>)	operand(>) DrawBorderRaw::height	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	080124815215	auto:sign-test	
 operand(>):c:MiniMap.cpp@S@CMiniMap@F@ScreenPointToCell#I#I#*$@S@Coord#I#@snapMargin	operand(>)	operand(>) ScreenPointToCell::snapMargin	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	4d4dfd593bd0	auto:sign-test	
 value:c:@S@CMiniMap@FI@m_cellScale	value	value CMiniMap::m_cellScale	i32	1	2	src/Gruntz/MiniMap.cpp	1		0	bcc6f8ca7769	keep	one pixel per cell
 value:c:@S@CMiniMap@FI@m_refreshRemaining	value	value CMiniMap::m_refreshRemaining	i32	0	5	src/Gruntz/MiniMap.cpp	2		0	8de5544ae7b3	keep	zero is the number: an empty count, mask, clock or result test
@@ -3363,9 +3362,9 @@ value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@width
 value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@y	value	value DrawBorder::y	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	14714740eaae	auto:loop-counter	
 value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@bottomX	value	value DrawBorderRaw::bottomX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	fde4115172ba	auto:loop-counter	
 value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@height/via:+[1]	value	value DrawBorderRaw::height via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	81597b6afaff	arithmetic	inclusive edges, halves or one pixel
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@rowsRemaining	value	value DrawBorderRaw::rowsRemaining	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	19f3d8d03861	auto:zero-count-compare	
 value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@topX	value	value DrawBorderRaw::topX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	864dd2fe20a3	auto:loop-counter	
 value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@width/via:+[1]	value	value DrawBorderRaw::width via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	46a59673f8e7	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@y	value	value DrawBorderRaw::y	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	25e82eeca14b	auto:loop-counter	
 value:c:MiniMap.cpp@S@CMiniMap@F@GetTileColor#I#&s#@color	value	value GetTileColor::color	u16 &	0	1	src/Gruntz/MiniMap.cpp	1		0	6cb711b45267	keep	zero is the number: an empty count, mask, clock or result test
 value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@arrow	value	value SetTileSet1Colors::arrow	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	4ce629c27eff	keep	red, green and blue of a map colour, named by its local
 value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@blackPyramid	value	value SetTileSet1Colors::blackPyramid	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	ea52b3e8d157	keep	red, green and blue of a map colour, named by its local
@@ -4517,6 +4516,7 @@ value:c:Utils.cpp@F@TimeToString#l#@nHours/via:/[1]	value	value TimeToString::nH
 value:c:Utils.cpp@F@TimeToString#l#@nMinutes/via:/[1]	value	value TimeToString::nMinutes via /[1]	int	60000	1	src/Gruntz/Utils.cpp	1		0	b97cb489b184	pending	
 value:c:Utils.cpp@F@TimeToString#l#@nSeconds/via:/[1]	value	value TimeToString::nSeconds via /[1]	int	1000	1	src/Gruntz/Utils.cpp	1		0	9e6db4ef3f8e	pending	
 call:c:@S@CAniAdvanceCursor@F@RestartAnimation#I#:argument:1	call	call CAniAdvanceCursor::RestartAnimation(b32):argument:1	b32	1	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	a53f52010cc3	keep	from the first frame
+call:c:@S@CRenderState@F@SetScreenX#I#:argument:1/via:+[1]//[1]	call	call CRenderState::SetScreenX(i32):argument:1 via +[1]//[1]	i32	2	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	06b50be1fb41	pending	
 return:c:@F@GameIconFlashEffect#*$@S@CDynamic#	return	return GameIconFlashEffect(CDynamic *)	i32	1	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	ae22ee7e8e90	keep	a dispatcher returns 1
 return:c:@S@CAniCycle@F@Wait#	return	return CAniCycle::Wait()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	b6db702e6982	keep	renamed from return CAniCycle::AdvanceAnim(). a state handler returns 0 and nothing reads it
 return:c:@S@CBehindCandyAni@F@Wait#	return	return CBehindCandyAni::Wait()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	821db9966711	keep	renamed from return CBehindCandyAni::AdvanceAnim(). a state handler returns 0 and nothing reads it
@@ -4528,8 +4528,7 @@ return:c:@S@CSingleAnimation@F@Idle#	return	return CSingleAnimation::Idle()	i32	
 return:c:@S@CSingleFrameMessage@F@Wait#	return	return CSingleFrameMessage::Wait()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	30082fff59b1	keep	renamed from return CSingleFrameMessage::AdvanceAnim(). a state handler returns 0 and nothing reads it
 value:c:@S@CDynamic@F@GetSortKey#1	value	value CDynamic::GetSortKey()	i32 &	0	2	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	e5fbf0c3d3ec	keep	the level gave no sort key
 value:c:@S@CLogic@FI@m_sparkleDelay	value	value CLogic::m_sparkleDelay	i32	0	2	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	272108bdd3eb	keep	delay run out
-value:c:@S@tagSIZE@FI@cx/via:/[1]	value	value tagSIZE::cx via /[1]	LONG	2	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	5f713bef49ca	arithmetic	half of the view
-value:c:@S@tagSIZE@FI@cy/via:/[1]	value	value tagSIZE::cy via /[1]	LONG	2	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	999fe44e7f40	arithmetic	half of the view
+value:c:VisualAndMarkerLogic.cpp@S@CSingleFrameMessage@F@CSingleFrameMessage#*$@S@CDynamic#@centerY/via:+[1]//[1]	value	value CSingleFrameMessage::centerY via +[1]//[1]	i32	2	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	0afd9615b62d	pending	
 value:c:VisualAndMarkerLogic.cpp@s_maxSparkleDelayMs	value	value s_maxSparkleDelayMs	i32	5000	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	6e680a01b129	auto:named-definition	
 value:c:VisualAndMarkerLogic.cpp@s_minSparkleDelayMs	value	value s_minSparkleDelayMs	i32	1000	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	a341f4933977	auto:named-definition	
 call:c:@S@CDirectSoundBuffer@F@SetVolumePercent#I#:argument:1/via:/[1]	call	call CDirectSoundBuffer::SetVolumePercent(i32):argument:1 via /[1]	i32	2	12	src/Gruntz/VoiceMgr.cpp	1		0	70d8ab34f92c	arithmetic	part of the computation

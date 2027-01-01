@@ -112,3 +112,5 @@ rva	unit	function	lost_max	cur	cause
 0x05f310	gruntbehavior	?Move@CGrunt@@UAEXXZ	98.0032	97.6015	the count: m_arrivalTargetPx and its neighbours are POINT, the score is the one it had before the edit; 98.00 and 97.60 alternate with the names in front
 0x159f00	dynamicmgr	?CollideBroadcast@CDynamicMgr@@UAEXXZ	99.9286	99.8571	edited: the second object of a pair is a local of its loop; exact at 8 of the first 64 counts, where the old text was 99.93 at every count
 0x14e540	shadetablecache	?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z	88.8303	87.5300	edited: three integer channels and each product in parentheses, so that no constant is negated, as in retail's pool; 99.54 at counts 14, 15, 46, 47, 62, 63
+0x0b1ee0	hazardlogic	?Stop@CSpotLight@@QAEHXZ	91.8427	64.0449	the rotation is right now: 100 with 8237 names more in front, where Idle is exact too; the table of counts ends at 511
+0x0a3a20	minimap	?DrawBorderRaw@CMiniMap@@QAEXPAUtagRECT@@PADG@Z	98.4483	88.8851	the loop is right now: 100 with 6145 names more in front, and the code of 1.01 with none; the table of counts ends at 511
