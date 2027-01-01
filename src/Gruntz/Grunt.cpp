@@ -893,215 +893,225 @@ b32 CGrunt::MoveTo(
 }
 
 // @early-stop
-// The exit for an empty route stands at the end of the function in retail, and the
-// direction and the next tile are kept in other registers.
+// The blocks stand as in retail. The row of the detour's first tile, the four
+// coordinates of the spring's step and the flags are kept in other registers, and two of
+// the equal exits are shared with each other's partner.
 RVA(0x0004c170, 0xbe7)
 b32 CGrunt::StepGruntMovement() {
     Coord destination = DestinationPx();
-    if (m_tilePx.m_x == destination.m_x && m_tilePx.m_y == destination.m_y) {
-        return true;
-    }
-    if (m_aiType == AI_BATTLEZ_PATH) {
-        CCompConAI* ai = g_gameReg->GetPlayer(m_playerIndex).GetCompConAI();
-        if (ai != NULL && ai->ValidateUnitPath(this) == false) {
-            StopGrunt(true, true);
-            return false;
-        }
-    }
-    if (CoordsEmpty()) {
-        StopGrunt(true, true);
-        return false;
-    }
-
-    Coord step;
-    if (m_aiType != AI_BATTLEZ_PATH) {
-        Coord* head = RemoveHeadCoord();
-        step = *head;
-        g_coordPool.Push(head);
-    } else {
-        step = *GetHeadCoord();
-    }
-
-    Coord current = ScreenTile(this);
-    CDirection direction;
-    direction = MovementDirection(current, step);
-    Coord target(
-        (step.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
-        (step.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
-    );
-    i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
-        target.m_x >> TILE_SHIFT_PX,
-        target.m_y >> TILE_SHIFT_PX
-    );
-
-    b32 testCell = true;
-    if (m_aiType == AI_OBJECTGUARD) {
-        if ((m_defenderPx.m_x >> TILE_SHIFT_PX) == (target.m_x >> TILE_SHIFT_PX)
-            && (m_defenderPx.m_y >> TILE_SHIFT_PX) == (target.m_y >> TILE_SHIFT_PX)) {
-            testCell = false;
-        }
-    }
-    if (testCell == false || (flags & BRICKZ_CELL_OCCUPIED)
-        || !CAN_ENTER_CELL(flags, m_blockedMask, m_passableMask)) {
-        if (m_busy == false
-            && !(
-                g_gameReg->GetMapMgr()
-                    ->CellFlagsAt(m_tilePx.m_x >> TILE_SHIFT_PX, m_tilePx.m_y >> TILE_SHIFT_PX)
-                & IDX(CELL_FLAG_ARROW)
-            )) {
-            if (m_aiType == AI_BATTLEZ_PATH || CoordsEmpty()
-                || !CAN_ENTER_CELL(flags, m_blockedMask, m_passableMask)) {
-                SetDirection(1000, direction);
+    if (m_tilePx != destination) {
+        if (m_aiType == AI_BATTLEZ_PATH) {
+            CCompConAI* ai = g_gameReg->GetPlayer(m_playerIndex).GetCompConAI();
+            if (ai != NULL && ai->ValidateUnitPath(this) == false) {
                 StopGrunt(true, true);
                 return false;
             }
-            if (flags & BRICKZ_CELL_OCCUPIED) {
-                Coord* blocked = g_coordPool.Pop();
-                blocked->Set(target.m_x >> TILE_SHIFT_PX, target.m_y >> TILE_SHIFT_PX);
-                AddHeadCoord(blocked);
-                if (FindDetour() == false) {
-                    SetDirection(1000, direction);
-                    StopGrunt(true, false);
-                    return false;
+        }
+        if (!CoordsEmpty()) {
+            Coord step;
+            if (m_aiType != AI_BATTLEZ_PATH) {
+                Coord* head = RemoveHeadCoord();
+                step = *head;
+                g_coordPool.Push(head);
+            } else {
+                step = *GetHeadCoord();
+            }
+
+            Coord current = ScreenTile(this);
+            CDirection direction;
+            direction = MovementDirection(current, step);
+            Coord target(
+                (step.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
+                (step.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
+            );
+            i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
+                target.m_x >> TILE_SHIFT_PX,
+                target.m_y >> TILE_SHIFT_PX
+            );
+
+            b32 testCell = true;
+            if (m_aiType == AI_OBJECTGUARD) {
+                if ((m_defenderPx.m_x >> TILE_SHIFT_PX) == (target.m_x >> TILE_SHIFT_PX)
+                    && (m_defenderPx.m_y >> TILE_SHIFT_PX) == (target.m_y >> TILE_SHIFT_PX)) {
+                    testCell = false;
                 }
-                if (CoordsEmpty()) {
+            }
+            if (testCell == false || (flags & BRICKZ_CELL_OCCUPIED)
+                || !CAN_ENTER_CELL(flags, m_blockedMask, m_passableMask)) {
+                if (m_busy == false
+                    && !(
+                        g_gameReg->GetMapMgr()->CellFlagsAt(
+                            m_tilePx.m_x >> TILE_SHIFT_PX,
+                            m_tilePx.m_y >> TILE_SHIFT_PX
+                        )
+                        & IDX(CELL_FLAG_ARROW)
+                    )) {
+                    if (m_aiType == AI_BATTLEZ_PATH) {
+                        SetDirection(1000, direction);
+                        StopGrunt(true, true);
+                        return false;
+                    }
+                    if (CoordsEmpty()) {
+                        SetDirection(1000, direction);
+                        StopGrunt(true, true);
+                        return false;
+                    }
+                    if (!CAN_ENTER_CELL(flags, m_blockedMask, m_passableMask)) {
+                        SetDirection(1000, direction);
+                        StopGrunt(true, true);
+                        return false;
+                    }
+                    if (flags & BRICKZ_CELL_OCCUPIED) {
+                        Coord* blocked = g_coordPool.Pop();
+                        blocked->Set(target.m_x >> TILE_SHIFT_PX, target.m_y >> TILE_SHIFT_PX);
+                        AddHeadCoord(blocked);
+                        if (FindDetour() == false) {
+                            SetDirection(1000, direction);
+                            StopGrunt(true, false);
+                            return false;
+                        }
+                        if (!CoordsEmpty()) {
+                            Coord* head = GetHeadCoord();
+                            target.Set(
+                                (head->m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
+                                (head->m_y << TILE_SHIFT_PX) + TILE_HALF_PX
+                            );
+                            current = ScreenTile(this);
+                            direction = MovementDirection(current, *head);
+                            if (g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(head->m_x, head->m_y)
+                                & BRICKZ_CELL_OCCUPIED) {
+                                SetDirection(1000, direction);
+                                StopGrunt(true, false);
+                                return false;
+                            }
+                            g_coordPool.Push(RemoveHeadCoord());
+                        } else {
+                            SetDirection(1000, direction);
+                            StopGrunt(true, true);
+                            return false;
+                        }
+                    }
+                } else if ((flags & BRICKZ_CELL_OCCUPIED) && !(flags & IDX(CELL_FLAG_ARROW))) {
+                    i32 occupant = g_gameReg->GetMapMgr()->OccupantAt(
+                        target.m_x >> TILE_SHIFT_PX,
+                        target.m_y >> TILE_SHIFT_PX
+                    );
+                    m_gruntMgr->RemoveGrunt(
+                        GruntIdentity::UnpackPlayerIndex(occupant),
+                        GruntIdentity::UnpackUnitIndex(occupant),
+                        DEATH_SQUASH,
+                        m_playerIndex
+                    );
+                }
+            }
+
+            if (m_aiType == AI_BATTLEZ_PATH && !CoordsEmpty()) {
+                g_coordPool.Push(RemoveHeadCoord());
+            }
+            if (flags & IDX(CELL_FLAG_ARROW)) {
+                m_busy = true;
+            } else if (GetAnimationActName() != "L") {
+                m_busy = false;
+            }
+
+            b32 usingToob = false;
+            b32 usingWingz = false;
+            b32 usingSpring = false;
+            if (m_activePickupType == PICKUP_TOOB) {
+                usingToob = true;
+            } else if (m_activePickupType == PICKUP_WINGZ) {
+                usingWingz = true;
+            } else if (m_activePickupType == PICKUP_SPRING) {
+                usingSpring = true;
+            }
+            if (usingSpring != false
+                && ((flags & IDX(CELL_FLAG_SPIKES | CELL_FLAG_WATER_CROSSING))
+                    || (flags & IDX(CELL_FLAG_DEATH)))) {
+                if (target == DestinationPx()) {
+                    if (flags & BRICKZ_BLOCKED_MASK) {
+                        SetDirection(1000, direction);
+                        StopGrunt(true, true);
+                        return false;
+                    }
+                } else {
+                    Coord beyond(target.m_x * 2 - m_tilePx.m_x, target.m_y * 2 - m_tilePx.m_y);
+                    if (!(g_gameReg->GetMapMgr()->CellFlagsAt(
+                              (beyond.m_x >> TILE_SHIFT_PX),
+                              (beyond.m_y >> TILE_SHIFT_PX)
+                          )
+                          & (BRICKZ_CELL_OCCUPIED | BRICKZ_BLOCKED_MASK))) {
+                        if (!CoordsEmpty() && m_aiType != AI_BATTLEZ_PATH) {
+                            Coord* head = RemoveHeadCoord();
+                            if (head->m_x == (beyond.m_x >> TILE_SHIFT_PX)
+                                && head->m_y == (beyond.m_y >> TILE_SHIFT_PX)) {
+                                g_coordPool.Push(head);
+                            } else {
+                                AddHeadCoord(head);
+                            }
+                        }
+                        PlayGruntVoiceInView(GRUNT_VOICE_ITEM);
+                        target = beyond;
+                    } else {
+                        SetDirection(1000, direction);
+                        StopGrunt(true, true);
+                        return false;
+                    }
+                }
+                Coord from = ScreenTile(TilePx());
+                Coord to = ScreenTile(target);
+                if (g_gameReg->GetMapMgr()->CanStepBetween(
+                        from.m_x,
+                        from.m_y,
+                        to.m_x,
+                        to.m_y,
+                        m_blockedMask,
+                        m_passableMask
+                    )
+                    == false) {
                     SetDirection(1000, direction);
                     StopGrunt(true, true);
                     return false;
                 }
-                Coord* head = GetHeadCoord();
-                i32 headX = head->m_x;
-                i32 headY = head->m_y;
-                target.Set(
-                    (headX << TILE_SHIFT_PX) + TILE_HALF_PX,
-                    (headY << TILE_SHIFT_PX) + TILE_HALF_PX
-                );
-                current = ScreenTile(this);
-                direction = MovementDirection(current, *head);
-                if (g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(headX, headY)
-                    & BRICKZ_CELL_OCCUPIED) {
-                    SetDirection(1000, direction);
-                    StopGrunt(true, false);
-                    return false;
-                }
-                g_coordPool.Push(RemoveHeadCoord());
             }
-        } else if ((flags & BRICKZ_CELL_OCCUPIED) && !(flags & IDX(CELL_FLAG_ARROW))) {
-            i32 occupant = g_gameReg->GetMapMgr()->OccupantAt(
-                target.m_x >> TILE_SHIFT_PX,
-                target.m_y >> TILE_SHIFT_PX
-            );
-            m_gruntMgr->RemoveGrunt(
-                GruntIdentity::UnpackPlayerIndex(occupant),
-                GruntIdentity::UnpackUnitIndex(occupant),
-                DEATH_SQUASH,
-                m_playerIndex
-            );
-        }
-    }
 
-    if (m_aiType == AI_BATTLEZ_PATH && !CoordsEmpty()) {
-        g_coordPool.Push(RemoveHeadCoord());
-    }
-    if (flags & IDX(CELL_FLAG_ARROW)) {
-        m_busy = true;
-    } else if (GetAnimationActName() != "L") {
-        m_busy = false;
-    }
-
-    b32 usingToob = false;
-    b32 usingWingz = false;
-    b32 usingSpring = false;
-    if (m_activePickupType == PICKUP_TOOB) {
-        usingToob = true;
-    } else if (m_activePickupType == PICKUP_WINGZ) {
-        usingWingz = true;
-    } else if (m_activePickupType == PICKUP_SPRING) {
-        usingSpring = true;
-    }
-    if (usingSpring != false
-        && ((flags & IDX(CELL_FLAG_SPIKES | CELL_FLAG_WATER_CROSSING))
-            || (flags & IDX(CELL_FLAG_DEATH)))) {
-        if (target.m_x == m_destinationPx.m_x && target.m_y == m_destinationPx.m_y) {
-            if (flags & BRICKZ_BLOCKED_MASK) {
-                SetDirection(1000, direction);
-                StopGrunt(true, true);
-                return false;
+            m_reserved210 = 0;
+            m_gruntMgr->StepOffTile(this, m_tilePx);
+            m_coordRetryCount = 0;
+            SetDirection(1000, direction);
+            m_previousTilePx = m_tilePx;
+            i32 oldX = m_tilePx.m_x >> TILE_SHIFT_PX;
+            i32 oldY = m_tilePx.m_y >> TILE_SHIFT_PX;
+            i32 newX = target.m_x >> TILE_SHIFT_PX;
+            i32 newY = target.m_y >> TILE_SHIFT_PX;
+            g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
+            g_gameReg->GetMapMgr()->AcquireCellOccupancy(newX, newY, m_playerIndex, m_unitIndex);
+            m_tilePx = target;
+            CalcSpeed(1.0);
+            m_betweenTiles = true;
+            if (usingToob) {
+                if (flags & IDX(CELL_FLAG_WATER)) {
+                    if (m_toobWaterMode == false) {
+                        SetUsingItem(newX, newY);
+                    }
+                } else if (m_toobWaterMode != false) {
+                    SetUsingItem(newX, newY);
+                }
+            } else if (usingWingz) {
+                if ((flags
+                     & IDX(
+                         CELL_FLAG_DEATH | CELL_FLAG_WATER | CELL_FLAG_SPIKES
+                         | CELL_FLAG_SINK_HAZARD
+                     ))
+                    && m_wingzEnabled == false) {
+                    SetWingz(true);
+                }
+            } else if (usingSpring) {
+                SetAni(m_poseWalk, false);
             }
         } else {
-            Coord beyond(target.m_x * 2 - m_tilePx.m_x, target.m_y * 2 - m_tilePx.m_y);
-            if (g_gameReg->GetMapMgr()
-                    ->CellFlagsAt((beyond.m_x >> TILE_SHIFT_PX), (beyond.m_y >> TILE_SHIFT_PX))
-                & (BRICKZ_CELL_OCCUPIED | BRICKZ_BLOCKED_MASK)) {
-                SetDirection(1000, direction);
-                StopGrunt(true, true);
-                return false;
-            }
-            if (!CoordsEmpty() && m_aiType != AI_BATTLEZ_PATH) {
-                Coord* head = RemoveHeadCoord();
-                if (head->m_x == (beyond.m_x >> TILE_SHIFT_PX)
-                    && head->m_y == (beyond.m_y >> TILE_SHIFT_PX)) {
-                    g_coordPool.Push(head);
-                } else {
-                    AddHeadCoord(head);
-                }
-            }
-            PlayGruntVoiceInView(GRUNT_VOICE_ITEM);
-            target = beyond;
-        }
-        if (g_gameReg->GetMapMgr()->CanStepBetween(
-                m_tilePx.m_x >> TILE_SHIFT_PX,
-                m_tilePx.m_y >> TILE_SHIFT_PX,
-                target.m_x >> TILE_SHIFT_PX,
-                target.m_y >> TILE_SHIFT_PX,
-                m_blockedMask,
-                m_passableMask
-            )
-            == false) {
-            SetDirection(1000, direction);
             StopGrunt(true, true);
             return false;
         }
-    }
-
-    m_reserved210 = 0;
-    m_gruntMgr->StepOffTile(this, m_tilePx);
-    m_coordRetryCount = 0;
-    SetDirection(1000, direction);
-    m_previousTilePx = m_tilePx;
-    g_gameReg->GetMapMgr()->ReleaseCellOccupancy(
-        m_tilePx.m_x >> TILE_SHIFT_PX,
-        m_tilePx.m_y >> TILE_SHIFT_PX
-    );
-    g_gameReg->GetMapMgr()->AcquireCellOccupancy(
-        target.m_x >> TILE_SHIFT_PX,
-        target.m_y >> TILE_SHIFT_PX,
-        m_playerIndex,
-        m_unitIndex
-    );
-    m_tilePx = target;
-    CalcSpeed(1.0);
-    m_betweenTiles = true;
-    if (usingToob) {
-        if (flags & IDX(CELL_FLAG_WATER)) {
-            if (m_toobWaterMode == false) {
-                SetUsingItem(target.m_x >> TILE_SHIFT_PX, target.m_y >> TILE_SHIFT_PX);
-            }
-        } else if (m_toobWaterMode != false) {
-            SetUsingItem(target.m_x >> TILE_SHIFT_PX, target.m_y >> TILE_SHIFT_PX);
-        }
-        return true;
-    }
-    if (usingWingz) {
-        if ((flags
-             & IDX(CELL_FLAG_DEATH | CELL_FLAG_WATER | CELL_FLAG_SPIKES | CELL_FLAG_SINK_HAZARD))
-            && m_wingzEnabled == false) {
-            SetWingz(true);
-        }
-        return true;
-    }
-    if (usingSpring) {
-        SetAni(m_poseWalk, false);
     }
     return true;
 }
