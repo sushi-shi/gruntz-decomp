@@ -1,4 +1,4 @@
-#include <StdAfx.h>
+#include <DibMgr/StdAfx.h>
 
 #include <rva.h>
 
