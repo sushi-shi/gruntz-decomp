@@ -40,7 +40,7 @@ b32 CSBI_WarlordHead::Init(
     if (!CSBI_ImageSet::Init(owner, world, cmd, tab, rc, key, frameIndex, unused)) {
         return false;
     }
-    SetDisplayState(IDX(WARLORD_HEAD_NORMAL));
+    SetState(IDX(WARLORD_HEAD_NORMAL));
     return true;
 }
 
@@ -67,7 +67,7 @@ b32 CSBI_WarlordHead::SetHeadShading(ShadeMode shadeMode, CShadeTable* shadeTabl
 }
 
 RVA(0x000eb830, 0x31)
-b32 CSBI_WarlordHead::SetDisplayState(i32 state) {
+b32 CSBI_WarlordHead::SetState(i32 state) {
     if (state == IDX(WARLORD_HEAD_NORMAL) || state == IDX(WARLORD_HEAD_VIEWED)) {
         m_displayState = state;
         m_frameIndex = WARLORD_HEAD_FRAME_NORMAL;
@@ -114,12 +114,7 @@ b32 CSBI_WarlordHead::Draw() {
 }
 
 RVA(0x000eb970, 0x72)
-b32 CSBI_WarlordHead::SerializeFields(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+b32 CSBI_WarlordHead::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
@@ -134,7 +129,7 @@ b32 CSBI_WarlordHead::SerializeFields(
             ar->Write(&m_displayState, sizeof(m_displayState));
             break;
     }
-    if (!CSBI_ImageSet::SerializeFields(ar, mode, typeId, payload)) {
+    if (!CSBI_ImageSet::Archive(ar, mode, typeId, payload)) {
         return false;
     }
     return true;

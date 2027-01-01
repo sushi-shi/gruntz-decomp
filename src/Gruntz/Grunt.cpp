@@ -1304,8 +1304,8 @@ i32 CGrunt::ShowHealthSprite() {
 
     CLogic* record = m_healthSprite->GetLogicRecord();
     CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
-    GruntIdentity identity = {m_playerIndex, m_unitIndex};
-    if (!logic->BindToGrunt(identity, m_health)) {
+    CPoint identity(m_playerIndex, m_unitIndex);
+    if (!logic->Init(identity, m_health)) {
         logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_healthSprite = NULL;
         return 0;
@@ -1331,8 +1331,8 @@ i32 CGrunt::ShowToySprite() {
 
     CLogic* record = m_toySprite->GetLogicRecord();
     CGruntToySprite* logic = static_cast<CGruntToySprite*>(record->UserLogic());
-    GruntIdentity identity = {m_playerIndex, m_unitIndex};
-    if (!logic->BindToGrunt(identity)) {
+    CPoint identity(m_playerIndex, m_unitIndex);
+    if (!logic->Init(identity)) {
         logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_toySprite = NULL;
         return 0;
@@ -1358,8 +1358,8 @@ i32 CGrunt::ShowStaminaSprite() {
 
     CLogic* record = m_staminaSprite->GetLogicRecord();
     CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
-    GruntIdentity identity = {m_playerIndex, m_unitIndex};
-    if (!logic->BindToGrunt(identity, m_stamina)) {
+    CPoint identity(m_playerIndex, m_unitIndex);
+    if (!logic->Init(identity, m_stamina)) {
         logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_staminaSprite = NULL;
         return 0;
@@ -1388,8 +1388,8 @@ i32 CGrunt::ShowToyTimeSprite() {
 
     CLogic* record = m_toyTimeSprite->GetLogicRecord();
     CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
-    GruntIdentity identity = {m_playerIndex, m_unitIndex};
-    if (!logic->BindToGrunt(identity, m_toyTime)) {
+    CPoint identity(m_playerIndex, m_unitIndex);
+    if (!logic->Init(identity, m_toyTime)) {
         logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_toyTimeSprite = NULL;
         return 0;
@@ -1417,8 +1417,8 @@ i32 CGrunt::ShowWingzTimeSprite() {
 
     CLogic* record = m_wingzTimeSprite->GetLogicRecord();
     CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
-    GruntIdentity identity = {m_playerIndex, m_unitIndex};
-    if (!logic->BindToGrunt(identity, m_wingzTime)) {
+    CPoint identity(m_playerIndex, m_unitIndex);
+    if (!logic->Init(identity, m_wingzTime)) {
         logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_wingzTimeSprite = NULL;
         return 0;
@@ -1444,8 +1444,8 @@ i32 CGrunt::CreatePowerupSprite(i32 powerupId) {
 
     CLogic* record = m_powerupSprite->GetLogicRecord();
     CGruntPowerupSprite* logic = static_cast<CGruntPowerupSprite*>(record->UserLogic());
-    GruntIdentity identity = {m_playerIndex, m_unitIndex};
-    if (!logic->BindToGrunt(identity, powerupId)) {
+    CPoint identity(m_playerIndex, m_unitIndex);
+    if (!logic->Init(identity, powerupId)) {
         logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_powerupSprite = NULL;
         return 0;
@@ -1471,8 +1471,8 @@ i32 CGrunt::ShowSelectedSprite() {
 
     CLogic* record = m_selectedSprite->GetLogicRecord();
     CGruntSelectedSprite* logic = static_cast<CGruntSelectedSprite*>(record->UserLogic());
-    GruntIdentity identity = {m_playerIndex, m_unitIndex};
-    if (!logic->BindToGrunt(identity)) {
+    CPoint identity(m_playerIndex, m_unitIndex);
+    if (!logic->Init(identity)) {
         logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_selectedSprite = NULL;
         return 0;
@@ -3068,19 +3068,14 @@ applyTail:
 }
 
 RVA(0x00053b80, 0x340)
-i32 CGrunt::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+i32 CGrunt::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {
         return 0;
     }
 
     SERIALIZE_USER_LOGIC_OR_RETURN(ar, mode, typeId, object)
 
-    if (CWapX::SerializeAnimationState(ar, mode, typeId, object) == 0) {
+    if (CWapX::Archive(ar, mode, typeId, object) == 0) {
         return 0;
     }
     switch (mode) {
@@ -3092,7 +3087,7 @@ i32 CGrunt::SerializeDispatch(
             break;
         case SERIAL_LOAD:
 
-            if (LoadStateRecord(ar) == 0) {
+            if (Load(ar) == 0) {
                 return 0;
             }
             break;
@@ -3100,21 +3095,21 @@ i32 CGrunt::SerializeDispatch(
             m_triggerMgr = g_gameReg->GetTriggerMgr();
             break;
     }
-    m_facing.Serialize(ar, mode, typeId, object);
-    m_toyTiming.Serialize(ar, mode, typeId, object);
-    m_idleDelayTiming.Serialize(ar, mode, typeId, object);
-    m_idleWindowTiming.Serialize(ar, mode, typeId, object);
-    m_entranceTiming.Serialize(ar, mode, typeId, object);
-    m_flashTiming.Serialize(ar, mode, typeId, object);
-    m_attackTiming.Serialize(ar, mode, typeId, object);
-    m_combatTiming.Serialize(ar, mode, typeId, object);
-    m_hudRetireTiming.Serialize(ar, mode, typeId, object);
-    m_wingzTiming.Serialize(ar, mode, typeId, object);
-    m_powerupTiming.Serialize(ar, mode, typeId, object);
-    m_shimmerTiming.Serialize(ar, mode, typeId, object);
-    m_walkVoiceTiming.Serialize(ar, mode, typeId, object);
-    m_arrivalRerollTiming.Serialize(ar, mode, typeId, object);
-    m_holdTiming.Serialize(ar, mode, typeId, object);
+    m_facing.Archive(ar, mode, typeId, object);
+    m_toyTiming.Archive(ar, mode, typeId, object);
+    m_idleDelayTiming.Archive(ar, mode, typeId, object);
+    m_idleWindowTiming.Archive(ar, mode, typeId, object);
+    m_entranceTiming.Archive(ar, mode, typeId, object);
+    m_flashTiming.Archive(ar, mode, typeId, object);
+    m_attackTiming.Archive(ar, mode, typeId, object);
+    m_combatTiming.Archive(ar, mode, typeId, object);
+    m_hudRetireTiming.Archive(ar, mode, typeId, object);
+    m_wingzTiming.Archive(ar, mode, typeId, object);
+    m_powerupTiming.Archive(ar, mode, typeId, object);
+    m_shimmerTiming.Archive(ar, mode, typeId, object);
+    m_walkVoiceTiming.Archive(ar, mode, typeId, object);
+    m_arrivalRerollTiming.Archive(ar, mode, typeId, object);
+    m_holdTiming.Archive(ar, mode, typeId, object);
     return 1;
 }
 
@@ -3355,7 +3350,7 @@ i32 CGrunt::Save(CArchiver* ar) {
 }
 
 RVA(0x000555e0, 0x12f8)
-i32 CGrunt::LoadStateRecord(CArchiver* ar) {
+i32 CGrunt::Load(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }

@@ -568,12 +568,7 @@ void CProjectile::ScanTargets(b32 returned) {
 }
 
 RVA(0x000e0d40, 0x6c2)
-b32 CProjectile::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CProjectile::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     CWap* world = g_gameReg->World();
     if (world == NULL) {
         return false;
@@ -658,22 +653,17 @@ b32 CProjectile::SerializeDispatch(
         }
     }
 
-    if (!CMovingLogic::SerializeDispatch(ar, mode, typeId, object)) {
+    if (!CMovingLogic::Archive(ar, mode, typeId, object)) {
         return false;
     }
-    if (!SerializeAnimationState(ar, mode, typeId, object)) {
+    if (!CWapX::Archive(ar, mode, typeId, object)) {
         return false;
     }
     return true;
 }
 
 RVA(0x000e15d0, 0x155)
-b32 CBoomerang::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CBoomerang::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (g_gameReg->World() == NULL) {
         return false;
     }
@@ -699,7 +689,7 @@ b32 CBoomerang::SerializeDispatch(
             ar->Write(&m_returning, sizeof(m_returning));
             break;
     }
-    return CProjectile::SerializeDispatch(ar, mode, typeId, object) != false;
+    return CProjectile::Archive(ar, mode, typeId, object) != false;
 }
 
 RVA_DYNINIT(0x000e1790, 0xa, CActRegPool<CTimeBomb>::s_table)
@@ -781,16 +771,11 @@ i32 CTimeBomb::Idle() {
 }
 
 RVA(0x000e2080, 0xc1)
-b32 CTimeBomb::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CTimeBomb::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (g_gameReg->World() == NULL) {
         return false;
     }
-    m_phaseTimer.Serialize(ar, mode, typeId, object);
+    m_phaseTimer.Archive(ar, mode, typeId, object);
     switch (mode) {
         case SERIAL_LOAD:
             ar->Read(&m_fastPhase, sizeof(m_fastPhase));

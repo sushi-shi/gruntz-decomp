@@ -39,7 +39,7 @@ public:
 
     virtual ~CGruntzCommand() {}
 
-    virtual b32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) = 0;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) = 0;
 
     virtual b32 Save(CArchiver* s) = 0;
     virtual b32 Load(CArchiver* s) = 0;
@@ -79,7 +79,7 @@ public:
         u8 pickupType
     );
 
-    virtual b32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual b32 Save(CArchiver* s) OVERRIDE;
     virtual b32 Load(CArchiver* s) OVERRIDE;
     virtual b32 Term() OVERRIDE;
@@ -109,7 +109,7 @@ public:
         u8* unitIndices
     );
 
-    virtual b32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual b32 Save(CArchiver* s) OVERRIDE;
     virtual b32 Load(CArchiver* s) OVERRIDE;
     virtual b32 Term() OVERRIDE;

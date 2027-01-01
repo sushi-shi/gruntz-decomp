@@ -50,11 +50,11 @@ public:
 
     void AddCommand(b32 isLocalCommand, CGruntzCommand* command);
 
-    b32 Serialize(CArchiver* stream, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 Archive(CArchiver* stream, i32 mode, u32 typeId, long payload);
 
-    b32 CanSaveCommands(CArchiver* stream);
+    b32 Save(CArchiver* stream);
 
-    b32 CanLoadCommands(CArchiver* stream);
+    b32 Load(CArchiver* stream);
 
     void EnqueuePlaceGruntAtScreenPoint(
         b32 isLocalCommand,

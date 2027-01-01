@@ -259,8 +259,8 @@ public:
         m_loadingSaveGame = loading;
     }
 
-    i32 SaveState(CArchiver* ar);
-    i32 LoadState(CArchiver* ar);
+    i32 Save(CArchiver* ar);
+    i32 Load(CArchiver* ar);
 
     RECT* GetViewRect(RECT* out);
 
@@ -273,7 +273,7 @@ public:
     );
     void UpdateStats();
 
-    i32 SerializeGameState(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
     void RecomputeViewScale();
 
     i32 MakeRezPath();

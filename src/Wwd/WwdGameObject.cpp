@@ -186,16 +186,11 @@ b32 CSprite::IntersectsViewport() {
 }
 
 RVA(0x00150a70, 0x89)
-b32 CSprite::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {
         return false;
     }
-    if (m_animationCursor.SerializeDispatch(ar, mode, typeId, object) == 0) {
+    if (m_animationCursor.Archive(ar, mode, typeId, object) == 0) {
         return false;
     }
     switch (mode) {
@@ -210,7 +205,7 @@ b32 CSprite::SerializeDispatch(
             }
             break;
     }
-    return CDynamic::SerializeDispatch(ar, mode, typeId, object) != 0;
+    return CDynamic::Archive(ar, mode, typeId, object) != 0;
 }
 
 RVA(0x00150b00, 0x12b)
@@ -402,12 +397,7 @@ void CDynamic::AddLogicBump(char* key) {
 
 // @early-stop
 RVA(0x00151150, 0x190)
-b32 CDynamic::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CDynamic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {
         return false;
     }
@@ -460,7 +450,7 @@ b32 CDynamic::SerializeDispatch(
             break;
         }
     }
-    return m_logicRecord->SerializeDispatch(ar, mode, typeId, object) != 0;
+    return m_logicRecord->Archive(ar, mode, typeId, object) != 0;
 }
 
 // @dead-code

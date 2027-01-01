@@ -4111,9 +4111,9 @@ i32 CPlay::ExecuteCommand(
             if (r == -1) {
                 if (m_world->SoundRegistry()->IsSilent() == false) {
                     CSound* cue =
-                        static_cast<CSound*>(m_world->SoundRegistry()->Lookup("GAME_BADSELECT"));
+                        static_cast<CSound*>(m_world->SoundRegistry()->GetSound("GAME_BADSELECT"));
                     if (cue != NULL) {
-                        cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+                        cue->Play(g_soundVolumePercent, 0, 0, false);
                     }
                 }
                 return 0;
@@ -5930,21 +5930,26 @@ i32 CPlay::InitProgressBar() {
 }
 
 RVA(0x000d7520, 0x3b9)
-i32 CPlay::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+i32 CPlay::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return 0;
     }
-    if (!SerializeHeader(ar, mode, typeId, payload)) {
+    if (!SerializeHeader(
+            ar,
+            static_cast<SerialMode>(mode),
+            static_cast<LogicTypeId>(typeId),
+            payload
+        )) {
         return 0;
     }
     switch (mode) {
         case SERIAL_SAVE:
-            if (!SavePlayState(ar)) {
+            if (!Save(ar)) {
                 return 0;
             }
             break;
         case SERIAL_LOAD:
-            if (!LoadPlayState(ar)) {
+            if (!Load(ar)) {
                 return 0;
             }
             break;
@@ -5972,28 +5977,28 @@ i32 CPlay::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId,
         }
     }
 
-    SerializeClockPair(ar, mode, &m_syncTiming);
-    if (!m_statusBar->SerializeDispatch(ar, mode, typeId, payload)) {
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_syncTiming);
+    if (!m_statusBar->Archive(ar, mode, typeId, payload)) {
         return 0;
     }
-    if (!m_levelTimer->SerializeDispatch(ar, mode, typeId, payload)) {
+    if (!m_levelTimer->Archive(ar, mode, typeId, payload)) {
         return 0;
     }
-    SerializeClockPair(ar, mode, &m_messageBlinkTimer);
-    if (!m_tileTriggers->Serialize(ar, mode, typeId, payload)) {
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_messageBlinkTimer);
+    if (!m_tileTriggers->Archive(ar, mode, typeId, payload)) {
         return 0;
     }
-    SerializeClockPair(ar, mode, &m_tinyViewportCurseTimer);
-    SerializeClockPair(ar, mode, &m_darknessCurseTimer);
-    SerializeClockPair(ar, mode, &m_defeatCountdownTiming);
-    SerializeClockPair(ar, mode, &m_monitorCurseTimer);
-    SerializeClockPair(ar, mode, &m_randomColorsCurseTimer);
-    SerializeClockPair(ar, mode, &m_carriedGruntVoiceTimer);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_tinyViewportCurseTimer);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_darknessCurseTimer);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_defeatCountdownTiming);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_monitorCurseTimer);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_randomColorsCurseTimer);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_carriedGruntVoiceTimer);
     return 1;
 }
 
 RVA(0x000d79d0, 0x537)
-i32 CPlay::SavePlayState(CArchiver* s) {
+i32 CPlay::Save(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }
@@ -6126,7 +6131,7 @@ i32 CPlay::SavePlayState(CArchiver* s) {
 }
 
 RVA(0x000d8060, 0x6ce)
-i32 CPlay::LoadPlayState(CArchiver* ar) {
+i32 CPlay::Load(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }

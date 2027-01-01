@@ -151,11 +151,11 @@ void CAniCycle::ProcessState(u32 id) {
 
 RVA(0x000ab0e0, 0x18d)
 void CAniCycle::BuildStateMap() {
-    REGISTER_ACT(m_stateMap, "A", &CAniCycle::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CAniCycle::Wait);
 }
 
 RVA(0x000ab2e0, 0x17)
-i32 CAniCycle::AdvanceAnim() {
+i32 CAniCycle::Wait() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     return 0;
 }
@@ -195,11 +195,11 @@ void CSingleFrameMessage::ProcessState(u32 id) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000ab710, 0x18d)
 void CSingleFrameMessage::BuildStateMap() {
-    REGISTER_ACT(m_stateMap, "A", &CSingleFrameMessage::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CSingleFrameMessage::Wait);
 }
 
 RVA(0x000ab910, 0x12)
-i32 CSingleFrameMessage::AdvanceAnim() {
+i32 CSingleFrameMessage::Wait() {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     return 0;
 }
@@ -227,11 +227,11 @@ void CSimpleAnimation::ProcessState(u32 id) {
 
 RVA(0x000abd70, 0x18d)
 void CSimpleAnimation::BuildStateMap() {
-    REGISTER_ACT(CSimpleAnimation::m_stateMap, "A", &CSimpleAnimation::AdvanceAnim);
+    REGISTER_ACT(CSimpleAnimation::m_stateMap, "A", &CSimpleAnimation::Wait);
 }
 
 RVA(0x000abf70, 0x17)
-i32 CSimpleAnimation::AdvanceAnim() {
+i32 CSimpleAnimation::Wait() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     return 0;
 }
@@ -291,11 +291,11 @@ void CEyeCandyAni::ProcessState(u32 id) {
 
 RVA(0x000acd10, 0x18d)
 void CEyeCandyAni::BuildStateMap() {
-    REGISTER_ACT(m_stateMap, "A", &CEyeCandyAni::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CEyeCandyAni::Wait);
 }
 
 RVA(0x000acf10, 0x17)
-i32 CEyeCandyAni::AdvanceAnim() {
+i32 CEyeCandyAni::Wait() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     return 0;
 }
@@ -323,11 +323,11 @@ void CFrontCandyAni::ProcessState(u32 id) {
 
 RVA(0x000ad310, 0x18d)
 void CFrontCandyAni::BuildStateMap() {
-    REGISTER_ACT(m_stateMap, "A", &CFrontCandyAni::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CFrontCandyAni::Wait);
 }
 
 RVA(0x000ad510, 0x17)
-i32 CFrontCandyAni::AdvanceAnim() {
+i32 CFrontCandyAni::Wait() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     return 0;
 }
@@ -356,11 +356,11 @@ void CBehindCandyAni::ProcessState(u32 id) {
 
 RVA(0x000ad9b0, 0x18d)
 void CBehindCandyAni::BuildStateMap() {
-    REGISTER_ACT(m_stateMap, "A", &CBehindCandyAni::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CBehindCandyAni::Wait);
 }
 
 RVA(0x000adbb0, 0x17)
-i32 CBehindCandyAni::AdvanceAnim() {
+i32 CBehindCandyAni::Wait() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     return 0;
 }
@@ -395,16 +395,11 @@ void CMenuSparkle::ProcessState(u32 id) {
 
 RVA(0x000adfc0, 0x18d)
 void CMenuSparkle::BuildStateMap() {
-    REGISTER_ACT(CMenuSparkle::m_stateMap, "A", &CMenuSparkle::AdvanceAnim);
+    REGISTER_ACT(CMenuSparkle::m_stateMap, "A", &CMenuSparkle::Wait);
 }
 
 RVA(0x000ae1c0, 0xae)
-b32 CMenuSparkle::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CMenuSparkle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {
         return false;
     }
@@ -426,7 +421,7 @@ b32 CMenuSparkle::SerializeDispatch(
 }
 
 RVA(0x000ae2a0, 0x8e)
-i32 CMenuSparkle::AdvanceAnim() {
+i32 CMenuSparkle::Wait() {
     u32 delta = g_frameDelta;
     if (delta >= m_logicRecord->m_sparkleDelay) {
         m_logicRecord->m_sparkleDelay = 0;

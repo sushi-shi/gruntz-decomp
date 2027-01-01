@@ -83,7 +83,7 @@ public:
         return m_hwnd;
     }
 
-    b32 CreateAndShow(CREATESTRUCTA* pParams, CGameApp* pOwner);
+    b32 Init(CREATESTRUCT* pParams, CGameApp* pOwner);
     void Destroy();
 
     void DiscardMessages(u32 filterMsg, i32 count);

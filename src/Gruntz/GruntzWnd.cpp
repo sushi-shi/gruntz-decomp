@@ -26,8 +26,8 @@ CGruntzWnd::~CGruntzWnd() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00094720, 0x18)
-b32 CGruntzWnd::CreateAndShow(CREATESTRUCTA* params, CGameApp* owner) {
-    if (!CGameWnd::CreateAndShow(params, owner)) {
+b32 CGruntzWnd::Init(CREATESTRUCT* params, CGameApp* owner) {
+    if (!CGameWnd::Init(params, owner)) {
         return false;
     }
     return true;

@@ -19,7 +19,7 @@ public:
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_STATICHAZARD;
     }
-    virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
+    virtual b32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     CStaticHazard() {}
     CStaticHazard(CDynamic* obj);
     static void BuildStateMap();

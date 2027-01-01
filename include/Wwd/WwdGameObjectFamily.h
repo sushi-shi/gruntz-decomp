@@ -78,8 +78,7 @@ public:
     virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) = 0;
     virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) = 0;
 
-    virtual b32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object);
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
 
     void Notify(CDynamic* p);
     i32 NotifyCollision(CDynamic* other) {
@@ -355,9 +354,7 @@ public:
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
     virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
     virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
-    virtual b32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
-        OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
 
     CAniAdvanceCursor& GetAnimationCursor() {
         return m_animationCursor;

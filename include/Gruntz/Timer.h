@@ -21,9 +21,9 @@ public:
     i32 Draw(CVirtPage* target, b32 forceVisible);
     void SetTime(i32 minutes, i32 seconds);
     void AddTime(i32 minutes, i32 seconds);
-    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    i32 Serialize(CArchiver* ar);
-    i32 Deserialize(CArchiver* ar);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    i32 Save(CArchiver* ar);
+    i32 Load(CArchiver* ar);
 
     void Start() {
         m_stamp.m_interval = 0xffffffff;

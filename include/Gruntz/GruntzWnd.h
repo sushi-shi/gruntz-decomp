@@ -12,7 +12,7 @@ public:
     CGruntzWnd();
     virtual ~CGruntzWnd() OVERRIDE;
 
-    b32 CreateAndShow(CREATESTRUCTA* params, CGameApp* owner);
+    b32 Init(CREATESTRUCT* params, CGameApp* owner);
     void Term();
 
     virtual b32 OnMessage(UINT msg, WPARAM wParam, LPARAM lParam) OVERRIDE;

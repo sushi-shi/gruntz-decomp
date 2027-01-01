@@ -1882,7 +1882,7 @@ void CGruntzMgr::DisplayMessage(const char* msg) {
     }
 
     m_modalBusy = true;
-    static_cast<CGruntzApp*>(app)->ShowMessage(msg, m_gameWnd->GetHwnd());
+    static_cast<CGruntzApp*>(app)->DisplayMessage(msg, m_gameWnd->GetHwnd());
     NetLobby::g_curDlg = NULL;
     m_modalBusy = false;
     if (shown <= 0) {
@@ -3702,24 +3702,19 @@ i32 CGruntzMgr::UpdateBattlez() {
 }
 
 RVA(0x00093460, 0x15c)
-i32 CGruntzMgr::SerializeGameState(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+i32 CGruntzMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return 0;
     }
     switch (mode) {
         case SERIAL_SAVE:
 
-            if (SaveState(ar) == 0) {
+            if (Save(ar) == 0) {
                 return 0;
             }
             break;
         case SERIAL_LOAD:
-            if (LoadState(ar) == 0) {
+            if (Load(ar) == 0) {
                 return 0;
             }
             VoiceMgr()->ClearVoiceSprites();
@@ -3729,34 +3724,40 @@ i32 CGruntzMgr::SerializeGameState(
     i32 i;
     CPlayerSlot* player;
     for (i = 0, player = m_players; i < 4; i++) {
-        if (player == NULL || player->Serialize(ar, mode, typeId, payload) == 0) {
+        if (player == NULL || player->Archive(ar, mode, typeId, payload) == 0) {
             return 0;
         }
         player++;
     }
 
-    if (m_triggerMgr->Serialize(ar, mode, typeId, payload) == 0) {
+    if (m_triggerMgr->Archive(ar, mode, typeId, payload) == 0) {
         return 0;
     }
-    if (FindPlayState()->SerializeDispatch(ar, mode, typeId, payload) == 0) {
+    if (FindPlayState()->Archive(ar, mode, typeId, payload) == 0) {
         return 0;
     }
-    if (m_commandMgr->Serialize(ar, mode, typeId, payload) == 0) {
-        return 0;
-    }
-
-    if (m_tileGrid->SerializeDispatch(ar, mode, typeId, payload) == 0) {
+    if (m_commandMgr->Archive(ar, mode, typeId, payload) == 0) {
         return 0;
     }
 
-    if (SerializeScrollState(ar, mode, typeId, payload) == 0) {
+    if (m_tileGrid->Archive(ar, mode, typeId, payload) == 0) {
+        return 0;
+    }
+
+    if (SerializeScrollState(
+            ar,
+            static_cast<SerialMode>(mode),
+            static_cast<LogicTypeId>(typeId),
+            payload
+        )
+        == 0) {
         return 0;
     }
     return m_gameStats->Archive(ar, mode, typeId, payload) != 0;
 }
 
 RVA(0x00093620, 0x254)
-i32 CGruntzMgr::SaveState(CArchiver* ar) {
+i32 CGruntzMgr::Save(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
@@ -3804,7 +3805,7 @@ i32 CGruntzMgr::SaveState(CArchiver* ar) {
 }
 
 RVA(0x00093920, 0x22f)
-i32 CGruntzMgr::LoadState(CArchiver* ar) {
+i32 CGruntzMgr::Load(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }

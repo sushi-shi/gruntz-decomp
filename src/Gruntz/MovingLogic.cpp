@@ -153,12 +153,7 @@ double CMotionMgr::ArrivalVelY(double target) {
 }
 
 RVA(0x0016f4a0, 0x1da)
-i32 CMovingLogic::SerializeDispatch(
-    CArchiver* arc,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+i32 CMovingLogic::Archive(CArchiver* arc, i32 mode, u32 typeId, long object) {
     if (arc == NULL) {
         return 0;
     }
@@ -195,5 +190,5 @@ i32 CMovingLogic::SerializeDispatch(
             break;
         }
     }
-    return CUserLogic::SerializeDispatch(arc, mode, typeId, object) != 0;
+    return CUserLogic::Archive(arc, mode, typeId, object) != 0;
 }

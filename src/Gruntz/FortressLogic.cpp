@@ -214,12 +214,7 @@ CGruntCreationPoint::CGruntCreationPoint(CDynamic* obj)
 }
 
 RVA(0x0003e7a0, 0xd7)
-b32 CGruntCreationPoint::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CGruntCreationPoint::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode != SERIAL_SAVE && mode == SERIAL_POSTLOAD) {
         i32 idx;
@@ -310,12 +305,7 @@ CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_B
 
 // @early-stop
 RVA(0x0003f040, 0x147)
-b32 CExitTrigger::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CExitTrigger::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     CArchiver* arc = ar;
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM_OR_RETURN(ar, arc, mode, typeId, object)
 
@@ -543,12 +533,7 @@ CWormhole::CWormhole(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), 
 }
 
 RVA(0x0003fed0, 0xa9)
-b32 CWormhole::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CWormhole::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode == SERIAL_POSTLOAD) {
         i32 kind = m_object->GetSmarts();
@@ -711,12 +696,7 @@ i32 CGruntPuddle::Idle() {
 }
 
 RVA(0x00040e50, 0x170)
-b32 CGruntPuddle::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CGruntPuddle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {
         case SERIAL_SAVE:
@@ -795,14 +775,9 @@ b32 CTeleporter::SetOpen() {
 }
 
 RVA(0x00041350, 0xee)
-b32 CTeleporter::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CTeleporter::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
-    m_openTimer.Serialize(ar, mode, typeId, object);
+    m_openTimer.Archive(ar, mode, typeId, object);
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_armed, sizeof(m_armed));
@@ -1172,7 +1147,7 @@ CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CW
 }
 
 RVA(0x00043670, 0xc20)
-b32 CWarlord::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* obj) {
+b32 CWarlord::Archive(CArchiver* ar, i32 mode, u32 typeId, long obj) {
 
     char buf[SERIAL_NAME_LEN];
     char hdr[SERIAL_NAME_LEN];
@@ -1187,9 +1162,11 @@ b32 CWarlord::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId type
         case SERIAL_LOAD: {
             ar->Read(hdr, SERIAL_NAME_LEN);
             ar->Read(m_blob, sizeof(m_blob));
-            m_gameObject = obj;
-            m_wwdObject = static_cast<CSprite*>(obj);
-            m_ownerLogicRecord = obj->GetLogicRecord();
+            // proven: the payload of Archive is a long; the engine passes the object in it.
+            CDynamic* dynamic = reinterpret_cast<CDynamic*>(obj);
+            m_gameObject = dynamic;
+            m_wwdObject = static_cast<CSprite*>(dynamic);
+            m_ownerLogicRecord = dynamic->GetLogicRecord();
             if (strlen(hdr) == 0) {
                 m_previousAnimation = NULL;
             } else {
@@ -1281,8 +1258,8 @@ b32 CWarlord::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId type
         }
     }
 
-    m_cooldownTimer.Serialize(ar, mode, typeId, obj);
-    m_notifyTimer.Serialize(ar, mode, typeId, obj);
+    m_cooldownTimer.Archive(ar, mode, typeId, obj);
+    m_notifyTimer.Archive(ar, mode, typeId, obj);
     return true;
 fail:
     return false;
@@ -1659,12 +1636,7 @@ i32 CFortressFlag::Idle() {
 }
 
 RVA(0x00046410, 0x92)
-b32 CFortressFlag::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CFortressFlag::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode == SERIAL_POSTLOAD) {
         i32 idx = IDX(g_gameReg->GetPlayer(m_object->GetSmarts()).GetColor());

@@ -212,12 +212,7 @@ i32 CStaticHazard::UpdateActiveState() {
 }
 
 RVA(0x000fc5b0, 0xf5)
-b32 CStaticHazard::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CStaticHazard::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_pulseEpoch, sizeof(m_pulseEpoch));

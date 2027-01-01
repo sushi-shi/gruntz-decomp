@@ -476,15 +476,10 @@ i32 CToyPeek::Idle() {
 }
 
 RVA(0x000983e0, 0x98)
-b32 CToyPeek::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CToyPeek::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
 
-    m_countdownTiming.Serialize(ar, mode, typeId, object);
+    m_countdownTiming.Archive(ar, mode, typeId, object);
     return true;
 }
 
@@ -559,7 +554,7 @@ b32 CInGameIcon::TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex) {
                         m_object->m_screenX,
                         m_object->m_screenY
                     )) {
-                    m_pickupSoundCue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+                    m_pickupSoundCue->Play(g_soundVolumePercent, 0, 0, false);
                 }
                 ClearTileBit(g_gameReg, m_object);
                 m_wwdObject->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);
@@ -589,7 +584,7 @@ b32 CInGameIcon::TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex) {
                         m_object->m_screenX,
                         m_object->m_screenY
                     )) {
-                    m_pickupSoundCue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+                    m_pickupSoundCue->Play(g_soundVolumePercent, 0, 0, false);
                 }
                 ClearTileBit(g_gameReg, m_object);
                 if (m_wwdObject->m_damage > 0) {
@@ -639,19 +634,14 @@ i32 CInGameIcon::UpdateRespawn() {
 }
 
 RVA(0x00098c90, 0x382)
-b32 CInGameIcon::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CInGameIcon::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {
         return false;
     }
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
 
-    m_respawnTimer.Serialize(ar, mode, typeId, object);
-    m_colorCycleTimer.Serialize(ar, mode, typeId, object);
+    m_respawnTimer.Archive(ar, mode, typeId, object);
+    m_colorCycleTimer.Archive(ar, mode, typeId, object);
 
     switch (mode) {
         case SERIAL_SAVE: {
@@ -783,12 +773,7 @@ i32 CInGameText::Idle() {
 }
 
 RVA(0x00099a30, 0xaa)
-b32 CInGameText::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CInGameText::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {
         return false;
     }

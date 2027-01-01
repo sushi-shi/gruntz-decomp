@@ -1629,7 +1629,7 @@ i32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             if (cue == NULL) {
                 break;
             }
-            cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+            cue->Play(g_soundVolumePercent, 0, 0, false);
             break;
         }
 
@@ -1965,7 +1965,7 @@ void CMulti::ApplyPlayerDrop(i32 playerId) {
         CMultiPlayer* slot = Session()->FindSlotByPlayerId(playerId);
         if (slot != NULL) {
             slot->Drop();
-            slot->ClearSyncState();
+            slot->Reset();
             slot->m_state = NETSLOT_DONE;
             slot->GetPlayer()->m_dropped = true;
         }
@@ -2718,7 +2718,7 @@ i32 CMulti::CreateSession() {
                 state = NETSLOT_REMOTE;
             }
         }
-        if (Session()->CreateSlot(i, state) == NULL) {
+        if (Session()->AddPlayer(i, state) == NULL) {
             return 0;
         }
     }

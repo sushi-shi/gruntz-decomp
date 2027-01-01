@@ -270,7 +270,7 @@ void CActionOptions::Deactivate() {
 
 // @early-stop
 RVA(0x00009810, 0x2df)
-i32 CActionOptions::Serialize(CArchiver* ar) {
+i32 CActionOptions::Save(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
@@ -338,7 +338,7 @@ i32 CActionOptions::Serialize(CArchiver* ar) {
 }
 
 RVA(0x00009bb0, 0x367)
-i32 CActionOptions::Deserialize(CArchiver* s) {
+i32 CActionOptions::Load(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }

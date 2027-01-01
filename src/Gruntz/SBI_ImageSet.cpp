@@ -93,12 +93,7 @@ void CSBI_ImageSet::SetFrameIndex(i32 frameIndex) {
 }
 
 RVA(0x000e74f0, 0x152)
-b32 CSBI_ImageSet::SerializeFields(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+b32 CSBI_ImageSet::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
@@ -118,7 +113,7 @@ b32 CSBI_ImageSet::SerializeFields(
             break;
     }
 
-    if (!CSBI_Image::SerializeFields(ar, mode, typeId, payload)) {
+    if (!CSBI_Image::Archive(ar, mode, typeId, payload)) {
         return false;
     }
     return true;

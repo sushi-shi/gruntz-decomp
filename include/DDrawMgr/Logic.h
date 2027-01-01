@@ -52,7 +52,7 @@ public:
 
     i32 Consume(i32 amount);
 
-    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
     i32 CacheTargetId(void* context);
     i32 Save(CArchiver* archive);
     i32 Load(CArchiver* archive);

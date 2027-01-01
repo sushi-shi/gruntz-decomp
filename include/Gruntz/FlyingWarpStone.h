@@ -21,7 +21,7 @@ public:
     i32 Update(unsigned long dt);
     i32 Draw();
 
-    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
     WarpStoneFragment m_fragment;
     i32 m_targetX;

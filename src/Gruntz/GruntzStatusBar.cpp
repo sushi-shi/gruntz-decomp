@@ -2006,11 +2006,11 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                         shadeTable =
                             g_gameReg->GruntPalettes()->GetShadeTable(IDX(player->GetColor()), 0);
                         if (playerIndex == m_multiplayerPlayerIndex) {
-                            (*headButtonSlot)->SetDisplayState(1);
+                            (*headButtonSlot)->SetState(1);
                         }
                     } else {
                         shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(1, 0);
-                        (*headButtonSlot)->SetDisplayState(2);
+                        (*headButtonSlot)->SetState(2);
                     }
 
                     (*headButtonSlot)->SetHeadShading(SHADE_PAL_16, shadeTable);
@@ -3402,23 +3402,18 @@ i32 CGruntzStatusBar::QueuePickupReward(i32 pickupValue, i32 score) {
 
 // @early-stop
 RVA(0x001084d0, 0x96c)
-i32 CGruntzStatusBar::SerializeDispatch(
-    CArchiver* s,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+i32 CGruntzStatusBar::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) {
     if (s == NULL) {
         return 0;
     }
     switch (mode) {
         case SERIAL_SAVE:
-            if (Serialize(s) == 0) {
+            if (Save(s) == 0) {
                 return 0;
             }
             break;
         case SERIAL_LOAD:
-            if (Deserialize(s) == 0) {
+            if (Load(s) == 0) {
                 return 0;
             }
             break;
@@ -3451,21 +3446,21 @@ i32 CGruntzStatusBar::SerializeDispatch(
     }
 
     if (m_warpStoneFly != NULL) {
-        if (m_warpStoneFly->SerializeDispatch(s, mode, typeId, payload) == 0) {
+        if (m_warpStoneFly->Archive(s, mode, typeId, payload) == 0) {
             return 0;
         }
     }
 
-    SerializeClockPair(s, mode, &m_resourceDeliveryClock);
-    SerializeClockPair(s, mode, &m_grinderClock);
-    SerializeClockPair(s, mode, &m_rightMachine.m_clock);
-    SerializeClockPair(s, mode, &m_leftMachine.m_clock);
-    SerializeClockPair(s, mode, &m_destructWarningClock);
+    SerializeClockPair(s, static_cast<SerialMode>(mode), &m_resourceDeliveryClock);
+    SerializeClockPair(s, static_cast<SerialMode>(mode), &m_grinderClock);
+    SerializeClockPair(s, static_cast<SerialMode>(mode), &m_rightMachine.m_clock);
+    SerializeClockPair(s, static_cast<SerialMode>(mode), &m_leftMachine.m_clock);
+    SerializeClockPair(s, static_cast<SerialMode>(mode), &m_destructWarningClock);
 
     GruntOvenSlot* p = m_gruntOvenSlots;
     i32 n = 5;
     do {
-        SerializeClockPair(s, mode, &p->m_cookingClock);
+        SerializeClockPair(s, static_cast<SerialMode>(mode), &p->m_cookingClock);
         p++;
         n--;
     } while (n != 0);
@@ -3473,7 +3468,7 @@ i32 CGruntzStatusBar::SerializeDispatch(
     n = 3;
     StatusBarResourceSlot* r = m_conveyorSlots;
     do {
-        SerializeClockPair(s, mode, &r->m_clock);
+        SerializeClockPair(s, static_cast<SerialMode>(mode), &r->m_clock);
         r++;
         n--;
     } while (n != 0);
@@ -3483,15 +3478,15 @@ i32 CGruntzStatusBar::SerializeDispatch(
     do {
         n = 4;
         do {
-            SerializeClockPair(s, mode, &g->m_clock);
+            SerializeClockPair(s, static_cast<SerialMode>(mode), &g->m_clock);
             g++;
             n--;
         } while (n != 0);
         outer--;
     } while (outer != 0);
 
-    SerializeClockPair(s, mode, &m_reserved2a0);
-    SerializeClockPair(s, mode, &m_reserved2b0);
+    SerializeClockPair(s, static_cast<SerialMode>(mode), &m_reserved2a0);
+    SerializeClockPair(s, static_cast<SerialMode>(mode), &m_reserved2b0);
     if (mode == SERIAL_LOAD && m_position != STATUSBAR_HIDDEN) {
         AddAllItems();
     }
@@ -3580,7 +3575,7 @@ i32 CGruntzStatusBar::SerializeDispatch(
 }
 
 RVA(0x001090a0, 0x38f)
-i32 CGruntzStatusBar::Serialize(CArchiver* s) {
+i32 CGruntzStatusBar::Save(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }
@@ -3673,7 +3668,7 @@ i32 CGruntzStatusBar::Serialize(CArchiver* s) {
 }
 
 RVA(0x00109520, 0x44c)
-i32 CGruntzStatusBar::Deserialize(CArchiver* ar) {
+i32 CGruntzStatusBar::Load(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
@@ -3845,12 +3840,7 @@ i32 CFlyingWarpStone::Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 frag
 }
 
 RVA(0x00109e00, 0x245)
-i32 CFlyingWarpStone::SerializeDispatch(
-    CArchiver* arc,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+i32 CFlyingWarpStone::Archive(CArchiver* arc, i32 mode, u32 typeId, long payload) {
     if (arc == NULL) {
         return 0;
     }

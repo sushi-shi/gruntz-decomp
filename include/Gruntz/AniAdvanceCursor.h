@@ -66,8 +66,7 @@ public:
     i32 Deserialize(CArchiver* archive);
     i32 CanDeserialize(CArchiver* archive);
 
-    i32
-    SerializeDispatch(CArchiver* archive, SerialMode mode, LogicTypeId typeId, CDynamic* object);
+    i32 Archive(CArchiver* archive, i32 mode, u32 typeId, long object);
     i32 Advance(u32 elapsedMs);
     inline void AdvanceToNextRecord();
 

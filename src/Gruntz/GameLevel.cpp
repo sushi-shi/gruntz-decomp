@@ -1677,7 +1677,7 @@ void CGameLevel::NotifyAllPlanes() {
 }
 
 RVA(0x00160f70, 0x120)
-i32 CGameLevel::SerializeDispatch(CArchiver* s, SerialMode mode, LogicTypeId typeId, i32 payload) {
+i32 CGameLevel::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) {
     if (s == NULL) {
         return 0;
     }
@@ -1710,7 +1710,7 @@ tail:
     if (m_mainPlane == NULL) {
         return 0;
     }
-    return m_mainPlane->SerializeDispatch(s, mode, typeId, payload) != 0 ? 1 : 0;
+    return m_mainPlane->Archive(s, mode, typeId, payload) != 0 ? 1 : 0;
 }
 
 // @dead-code

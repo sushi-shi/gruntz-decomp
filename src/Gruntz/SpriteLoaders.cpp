@@ -211,38 +211,33 @@ void CLevelTimer::AddTime(i32 minutes, i32 seconds) {
 }
 
 RVA(0x0009c1c0, 0xdb)
-i32 CLevelTimer::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+i32 CLevelTimer::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return 0;
     }
     switch (mode) {
         case SERIAL_SAVE: {
-            if (Serialize(ar) == 0) {
+            if (Save(ar) == 0) {
                 return 0;
             }
             break;
         }
         case SERIAL_LOAD: {
-            if (Deserialize(ar) == 0) {
+            if (Load(ar) == 0) {
                 return 0;
             }
             break;
         }
     }
 
-    SerializeClockPair(ar, mode, &m_countdown);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_countdown);
 
-    SerializeClockPair(ar, mode, &m_stamp);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_stamp);
     return 1;
 }
 
 RVA(0x0009c2e0, 0x2b6)
-i32 CLevelTimer::Serialize(CArchiver* ar) {
+i32 CLevelTimer::Save(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }

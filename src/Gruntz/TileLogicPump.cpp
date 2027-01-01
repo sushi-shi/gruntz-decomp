@@ -352,9 +352,9 @@ i32 CCheckpointTrigger::Unset() {
     }
 
     CSound* cue =
-        static_cast<CSound*>(m_wwdObject->GetWorld()->SoundRegistry()->Lookup("GAME_FLAGRISE"));
+        static_cast<CSound*>(m_wwdObject->GetWorld()->SoundRegistry()->GetSound("GAME_FLAGRISE"));
     if (cue != NULL) {
-        cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+        cue->Play(g_soundVolumePercent, 0, 0, false);
     }
     g_gameReg->DoCheckpointDialog();
 
@@ -409,12 +409,7 @@ i32 CCheckpointTrigger::Set() {
 }
 
 RVA(0x0010f9a0, 0x8f)
-i32 CCheckpointTrigger::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+i32 CCheckpointTrigger::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_LOAD:
             ar->Read(m_switchKeys, sizeof(m_switchKeys));

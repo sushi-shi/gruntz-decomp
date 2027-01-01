@@ -15,12 +15,7 @@
 #include <stddef.h>
 
 RVA(0x00082430, 0x161)
-i32 CGruntzMapMgr::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+i32 CGruntzMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return 0;
     }
@@ -61,7 +56,7 @@ i32 CGruntzMapMgr::SerializeDispatch(
         }
     }
 
-    return CMapMgr::SerializeDispatch(ar, mode, typeId, payload) != 0;
+    return CMapMgr::Archive(ar, mode, typeId, payload) != 0;
 }
 
 RVA(0x00082600, 0x73)

@@ -17,16 +17,14 @@ public:
     static CActReg m_stateMap;
 
     static void BuildStateMap();
-    i32 AdvanceAnim();
+    i32 Wait();
 
     RVA(0x00010030, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_BEHINDCANDYANI;
     }
     RVA(0x00010050, 0x47)
-    virtual i32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
-        OVERRIDE {
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
 };

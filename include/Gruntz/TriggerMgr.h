@@ -140,12 +140,12 @@ public:
         i32 requiredPickupType
     );
 
-    i32 Serialize(CArchiver* archive, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Archive(CArchiver* archive, i32 mode, u32 typeId, long payload);
 
     void* DeserializeLogic(CArchiver* archive, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    i32 LoadInitialized(CArchiver* archive);
-    i32 SaveInitialized(CArchiver* archive);
+    i32 Load(CArchiver* archive);
+    i32 Save(CArchiver* archive);
 
     void RemoveAll();
 

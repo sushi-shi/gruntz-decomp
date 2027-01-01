@@ -36,7 +36,6 @@ public:
 private:
     void RemoveSurface();
 
-private:
     i32 CreateSurface();
 
 public:
@@ -53,25 +52,18 @@ public:
 private:
     i32 SetTileSet1Colors();
 
-private:
     i32 SetTileSet2Colors();
 
-private:
     i32 SetTileSet3Colors();
 
-private:
     i32 SetTileSet4Colors();
 
-private:
     i32 SetTileSet5Colors();
 
-private:
     i32 SetTileSet6Colors();
 
-private:
     i32 SetTileSet7Colors();
 
-private:
     i32 SetTileSet8Colors();
 
 public:

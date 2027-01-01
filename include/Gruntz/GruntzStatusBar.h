@@ -156,7 +156,7 @@ public:
 
     void ResetConveyorBelts();
 
-    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
     i32 GetNextItem();
     i32 AddSideTab(i32 unitIndex, i32 sampleMode);
@@ -177,8 +177,8 @@ public:
     i32 SetGameTabContent(GameTabContent content, b32 forceReload);
     i32 ClearButtonHighlights(StatusBarTab idx);
     i32 HitTestSideTabs(i32 screenX, i32 screenY);
-    i32 Serialize(CArchiver* s);
-    i32 Deserialize(CArchiver* s);
+    i32 Save(CArchiver* s);
+    i32 Load(CArchiver* s);
 
     i32 OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY);
 

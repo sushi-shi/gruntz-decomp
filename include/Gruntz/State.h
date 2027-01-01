@@ -120,8 +120,8 @@ public:
         return 1;
     }
 
-    i32 HeaderWrite(CArchiver* ar);
-    i32 HeaderRead(CArchiver* ar);
+    i32 Save(CArchiver* ar);
+    i32 Load(CArchiver* ar);
 
     void ShadeBackBuffer(i32 brightnessPercent);
 

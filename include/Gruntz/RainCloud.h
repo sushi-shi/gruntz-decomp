@@ -9,7 +9,7 @@
 
 class CRainCloud : public CPathHazard {
 public:
-    virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
+    virtual b32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x000132f0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_RAINCLOUD;

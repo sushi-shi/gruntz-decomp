@@ -597,7 +597,7 @@ void CMapMgr::UnlinkClosedNode(BrickzNode* node, i32 recycleSearchNode) {
 }
 
 RVA(0x0009f7f0, 0x3b)
-i32 CMapMgr::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+i32 CMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return 0;
     }

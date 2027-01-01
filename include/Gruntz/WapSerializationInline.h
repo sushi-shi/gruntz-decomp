@@ -36,12 +36,7 @@
     } while (0)
 
 RVA(0x00008c00, 0x152)
-inline b32 CWapX::SerializeAnimationState(
-    CArchiver* archive,
-    SerialMode mode,
-    LogicTypeId unusedTypeId,
-    CDynamic* object
-) {
+inline b32 CWapX::Archive(CArchiver* archive, i32 mode, u32 unusedTypeId, long object) {
     if (archive == NULL) {
         return false;
     }
@@ -50,9 +45,11 @@ inline b32 CWapX::SerializeAnimationState(
             char name[SERIAL_NAME_LEN];
             archive->Read(name, SERIAL_NAME_LEN);
             archive->Read(m_blob, sizeof(m_blob));
-            m_gameObject = object;
-            m_wwdObject = static_cast<CSprite*>(object);
-            m_ownerLogicRecord = object->GetLogicRecord();
+            // proven: the payload of Archive is a long; the engine passes the object in it.
+            CDynamic* dynamic = reinterpret_cast<CDynamic*>(object);
+            m_gameObject = dynamic;
+            m_wwdObject = static_cast<CSprite*>(dynamic);
+            m_ownerLogicRecord = dynamic->GetLogicRecord();
             if (strlen(name) == 0) {
                 m_previousAnimation = NULL;
             } else {

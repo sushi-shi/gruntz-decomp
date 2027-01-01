@@ -28,7 +28,7 @@ public:
     CStatusBarItem();
     virtual ~CStatusBarItem();
 
-    virtual b32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
     virtual b32 Init(
         CGruntzStatusBar* owner,

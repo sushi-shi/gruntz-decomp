@@ -214,7 +214,7 @@ i32 FillDifficultyCombo(HWND hDlg, i32 nID, i32 curSel) {
 }
 
 RVA(0x000dace0, 0x239)
-i32 CPlayerSlot::Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+i32 CPlayerSlot::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     char tmp[SERIAL_NAME_LEN];
 
     if (mode != SERIAL_SAVE) {

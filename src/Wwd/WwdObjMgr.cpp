@@ -999,7 +999,12 @@ i32 CDynamicMgr::DispatchSerializationToObjects(
                 static_cast<WwdGameObjectFlags>(val->m_flags),
                 WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION
             )) {
-            val->SerializeDispatch(ar, mode, typeId, val);
+            val->Archive(
+                ar,
+                mode,
+                typeId,
+                reinterpret_cast<long>(val)
+            ); // proven: the payload of Archive is a long
         }
     }
     return 1;
@@ -1174,7 +1179,8 @@ i32 CDynamicMgr::SerializeObjects(CArchiver* ar, LogicTypeId typeId) {
             )) {
             i32 objectId = val->GetObjectId();
             ar->Write(&objectId, sizeof(objectId));
-            if (val->SerializeDispatch(ar, SERIAL_SAVE, typeId, val) == 0) {
+            if (val->Archive(ar, SERIAL_SAVE, typeId, reinterpret_cast<long>(val))
+                == 0) { // proven: a long payload
                 return 0;
             }
         }
@@ -1203,7 +1209,8 @@ i32 CDynamicMgr::DeserializeObjects(CArchiver* ar, u32 count, LogicTypeId typeId
         if ((typeId & 1) != LOGIC_UNSET) {
             TRACE("%s\n", static_cast<LPCTSTR>(CString(obj->m_name)));
         }
-        if (obj->SerializeDispatch(ar, SERIAL_LOAD, typeId, obj) == 0) {
+        if (obj->Archive(ar, SERIAL_LOAD, typeId, reinterpret_cast<long>(obj))
+            == 0) { // proven: a long payload
             return 0;
         }
     }

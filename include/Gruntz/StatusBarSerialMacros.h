@@ -3,7 +3,7 @@
 
 #define SER(field)                                                                                 \
     if (field) {                                                                                   \
-        if ((field)->SerializeFields(s, mode, typeId, payload) == 0)                               \
+        if ((field)->Archive(s, mode, typeId, payload) == 0)                                       \
             return 0;                                                                              \
     }
 

@@ -132,7 +132,7 @@ i32 CPreviewState::OnRestore() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de340, 0x56)
-i32 CPreviewState::RedrawPreview() {
+i32 CPreviewState::OnRebuild() {
     if (IsValid() == 0) {
         return 0;
     }

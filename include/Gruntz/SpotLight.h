@@ -21,7 +21,7 @@ GZ_ENUM_CONST_END(SpotLightDirection)
 class CSpotLight : public CUserLogic, public CWapX {
 public:
     static void BuildStateMap();
-    virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
+    virtual b32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
 
     RVA(0x00012ff0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {

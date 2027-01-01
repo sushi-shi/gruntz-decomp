@@ -10,8 +10,7 @@
 
 class CGruntPowerupSprite : public CUserLogic, public CWapX {
 public:
-public:
-    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
+    virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x00012320, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTPOWERUPSPRITE;
@@ -22,7 +21,7 @@ public:
     virtual void ProcessState(u32 id) OVERRIDE;
     static void BuildStateMap();
 
-    i32 BindToGrunt(GruntIdentity identity, i32 powerupId);
+    i32 Init(CPoint identity, i32 powerupId);
     i32 Idle();
 
     GruntIdentity m_gruntIdentity;

@@ -13,8 +13,7 @@ public:
     CVoiceTrigger(CDynamic* obj);
 
     RVA(0x000134e0, 0x47)
-    virtual i32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     RVA(0x00013550, 0x6)

@@ -131,12 +131,7 @@ void CSBI_GruntMachine::SetFrames(i32 leftFrameIndex, i32 rightFrameIndex) {
 }
 
 RVA(0x000e8e00, 0x41a)
-b32 CSBI_GruntMachine::SerializeFields(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+b32 CSBI_GruntMachine::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
@@ -164,7 +159,7 @@ b32 CSBI_GruntMachine::SerializeFields(
             break;
     }
 
-    if (!CStatusBarItem::SerializeFields(ar, mode, typeId, payload)) {
+    if (!CStatusBarItem::Archive(ar, mode, typeId, payload)) {
         return false;
     }
     return true;

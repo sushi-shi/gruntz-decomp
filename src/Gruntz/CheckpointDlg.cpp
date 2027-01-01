@@ -25,11 +25,11 @@ void CCheckpointDlg::DoDataExchange(CDataExchange* pDX) {
 RVA(0x00023570, 0x6)
 DATA_MESSAGE_MAP(0x001e94b8, 0x001e94c0)
 BEGIN_MESSAGE_MAP(CCheckpointDlg, CDialog)
-    ON_BN_CLICKED(IDC_CHECKPOINT_DO_NOT_ASK, CCheckpointDlg::OnToggleCheckpointPrompts)
+    ON_BN_CLICKED(IDC_CHECKPOINT_DO_NOT_ASK, CCheckpointDlg::OnAgain)
 END_MESSAGE_MAP()
 
 RVA(0x00023590, 0x31)
-void CCheckpointDlg::OnToggleCheckpointPrompts() {
+void CCheckpointDlg::OnAgain() {
     CButton* doNotAsk = static_cast<CButton*>(GetDlgItem(IDC_CHECKPOINT_DO_NOT_ASK));
     i32 checked = doNotAsk->GetCheck();
     CGruntzMgr* gameManager = g_gameReg;

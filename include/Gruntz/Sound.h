@@ -30,7 +30,7 @@ public:
     i32 LoadFromFile(char* path);
     i32 LoadFromSource(CRezItm* source);
 
-    i32 PlayIfElapsed(i32 volumePercent, i32 panPercent, i32 frequencyOffsetPercent, b32 looping);
+    i32 Play(i32 volumePercent, i32 panPercent, i32 frequencyOffsetPercent, b32 looping);
 
     i32 PlaySpatialized(i32 sourceX, i32 listenerX, i32 maxPanOffsetPx, i32 fullPanOffsetPx);
 

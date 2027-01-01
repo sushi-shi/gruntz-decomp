@@ -15,7 +15,7 @@
 #include <Io/FileMem.h>
 
 RVA(0x0009c650, 0x372)
-i32 CLevelTimer::Deserialize(CArchiver* s) {
+i32 CLevelTimer::Load(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }

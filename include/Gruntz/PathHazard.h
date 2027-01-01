@@ -28,7 +28,7 @@ GZ_ENUM_CONST_END(RainCloudShade)
 class CPathHazard : public CUserLogic, public CWapX {
 public:
     static void BuildStateMap();
-    virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
+    virtual b32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
 
     virtual void ProcessState(u32 id) OVERRIDE;
 

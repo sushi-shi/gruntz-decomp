@@ -39,10 +39,10 @@ public:
     i32 OnMouseMove(i32 mx, i32 my);
     i32 GetAction(i32 mx, i32 my);
     void Deactivate();
-    i32 Serialize(CArchiver* ar);
+    i32 Save(CArchiver* ar);
     i32 Init();
 
-    int Deserialize(CArchiver* s);
+    int Load(CArchiver* s);
 
     b32 IsActive() const {
         return m_active;

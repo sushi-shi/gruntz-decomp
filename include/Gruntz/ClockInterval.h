@@ -69,7 +69,7 @@ public:
         return left < 0 ? 0 : static_cast<u32>(left);
     }
 
-    i32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
 };
 
 #endif // GRUNTZ_CLOCKINTERVAL_H

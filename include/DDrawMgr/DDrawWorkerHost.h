@@ -108,7 +108,7 @@ public:
     i32 ValidateTiles(char* errOut);
     void ResolveColorKey();
 
-    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
     i32 CanSave(CArchiver* s);
     i32 Save(CArchiver* s);
     i32 Load(CArchiver* s);

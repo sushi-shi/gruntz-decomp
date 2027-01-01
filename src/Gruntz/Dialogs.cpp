@@ -122,18 +122,18 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
 
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             if (i != 0) {
-                GetPlayerTypeControl(i)->AddString("None");
-                GetPlayerTypeControl(i)->AddString("Computer (easy)");
-                GetPlayerTypeControl(i)->AddString("Computer (normal)");
-                GetPlayerTypeControl(i)->AddString("Computer (difficult)");
+                GetTypeComboBox(i)->AddString("None");
+                GetTypeComboBox(i)->AddString("Computer (easy)");
+                GetTypeComboBox(i)->AddString("Computer (normal)");
+                GetTypeComboBox(i)->AddString("Computer (difficult)");
             } else {
-                GetPlayerTypeControl(i)->AddString("Human");
+                GetTypeComboBox(i)->AddString("Human");
             }
         }
-        SetPlayerTypeSelection(0, 0);
-        SetPlayerTypeSelection(1, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
-        SetPlayerTypeSelection(2, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
-        SetPlayerTypeSelection(3, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
+        SetType(0, 0);
+        SetType(1, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
+        SetType(2, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
+        SetType(3, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
 
         if (g_battlezResetOptions) {
             m_gameManager->GetPlayer(1).m_difficulty = BZDIFF_NORMAL;
@@ -142,26 +142,26 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         } else {
             for (i = 1; i < PLAYER_SLOT_COUNT; i++) {
                 if (g_lastDiffs[i] != s_noComputerPlayer) {
-                    SetPlayerTypeSelection(i, g_lastDiffs[i] + IDX(MULTI_PLAYER_COMPUTER_EASY));
+                    SetType(i, g_lastDiffs[i] + IDX(MULTI_PLAYER_COMPUTER_EASY));
                     m_gameManager->GetPlayer(i).m_difficulty =
                         static_cast<BattlezDifficulty>(g_lastDiffs[i]);
                 } else {
-                    SetPlayerTypeSelection(i, IDX(MULTI_PLAYER_SLOT_CLOSED));
+                    SetType(i, IDX(MULTI_PLAYER_SLOT_CLOSED));
                 }
             }
         }
 
-        SetPlayerName(0, "Player");
-        SetPlayerName(1, "Zed");
-        SetPlayerName(2, "Serra");
-        SetPlayerName(3, "Jebediah");
-        SetMaxGruntzSelection(0, defaultMax);
-        SetMaxGruntzSelection(1, defaultMax);
-        SetMaxGruntzSelection(2, defaultMax);
-        SetMaxGruntzSelection(3, defaultMax);
+        SetName(0, "Player");
+        SetName(1, "Zed");
+        SetName(2, "Serra");
+        SetName(3, "Jebediah");
+        SetMaxGruntz(0, defaultMax);
+        SetMaxGruntz(1, defaultMax);
+        SetMaxGruntz(2, defaultMax);
+        SetMaxGruntz(3, defaultMax);
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             if (!g_battlezResetOptions) {
-                SetMaxGruntzSelection(i, g_lastMaxGruntz[i]);
+                SetMaxGruntz(i, g_lastMaxGruntz[i]);
                 m_gameManager->GetPlayer(i).m_maxGruntz = g_lastMaxGruntz[i];
             }
             CPlayerSlot* player = &m_gameManager->GetPlayer(i);
@@ -170,7 +170,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             }
         }
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-            CEdit* nameControl = GetPlayerNameControl(i);
+            CEdit* nameControl = GetNameEditCtrl(i);
             if (nameControl != NULL) {
                 nameControl->LimitText(9);
             }
@@ -184,16 +184,16 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         CWnd* cancelButton = GetDlgItem(IDCANCEL);
         cancelButton->EnableWindow(true);
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-            CComboBox* typeControl = GetPlayerTypeControl(i);
-            CEdit* nameControl = GetPlayerNameControl(i);
+            CComboBox* typeControl = GetTypeComboBox(i);
+            CEdit* nameControl = GetNameEditCtrl(i);
             CWnd* colorControl = GetPlayerColorControl(i);
-            CComboBox* maxGruntzControl = GetMaxGruntzControl(i);
+            CComboBox* maxGruntzControl = GetMaxGruntzComboBox(i);
             nameControl->EnableWindow(true);
             nameControl->SetReadOnly(false);
             colorControl->EnableWindow(true);
             typeControl->EnableWindow(true);
             maxGruntzControl->EnableWindow(true);
-            if (GetPlayerTypeSelection(i) == IDX(MULTI_PLAYER_SLOT_CLOSED)) {
+            if (GetType(i) == IDX(MULTI_PLAYER_SLOT_CLOSED)) {
                 nameControl->EnableWindow(false);
                 if (i != 0) {
                     colorControl->EnableWindow(false);
@@ -203,7 +203,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                 }
             }
         }
-        if (GetPlayerTypeSelection(1) || GetPlayerTypeSelection(2) || GetPlayerTypeSelection(3)) {
+        if (GetType(1) || GetType(2) || GetType(3)) {
             GetDlgItem(IDOK)->EnableWindow(true);
         } else {
             GetDlgItem(IDOK)->EnableWindow(false);
@@ -239,20 +239,20 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             CString trainingWorld;
             if (trainingWorld.LoadString(IDS_TRAINING_WORLD_NAME)) {
                 edit->SetWindowTextA(trainingWorld);
-                SetMaxGruntzSelection(0, 15);
-                SetMaxGruntzSelection(1, 1);
-                SetMaxGruntzSelection(2, 1);
-                SetMaxGruntzSelection(3, 1);
+                SetMaxGruntz(0, 15);
+                SetMaxGruntz(1, 1);
+                SetMaxGruntz(2, 1);
+                SetMaxGruntz(3, 1);
                 m_gameManager->GetPlayer(0).m_maxGruntz = 15;
                 m_gameManager->GetPlayer(1).m_maxGruntz = 1;
                 m_gameManager->GetPlayer(2).m_maxGruntz = 1;
                 m_gameManager->GetPlayer(3).m_maxGruntz = 1;
                 for (i = 1; i < PLAYER_SLOT_COUNT; i++) {
-                    SetPlayerTypeSelection(i, IDX(MULTI_PLAYER_COMPUTER_EASY));
-                    GetPlayerNameControl(i)->EnableWindow(true);
-                    GetPlayerTypeControl(i)->EnableWindow(true);
+                    SetType(i, IDX(MULTI_PLAYER_COMPUTER_EASY));
+                    GetNameEditCtrl(i)->EnableWindow(true);
+                    GetTypeComboBox(i)->EnableWindow(true);
                     GetPlayerColorControl(i)->EnableWindow(true);
-                    GetMaxGruntzControl(i)->EnableWindow(true);
+                    GetMaxGruntzComboBox(i)->EnableWindow(true);
                 }
             }
             m_usesCustomMap = false;
@@ -267,7 +267,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         reg->Set("CustomMap", m_usesCustomMap);
 
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-            CEdit* nameControl = GetPlayerNameControl(i);
+            CEdit* nameControl = GetNameEditCtrl(i);
             if (nameControl != NULL) {
                 CString name;
                 nameControl->GetWindowTextA(name);
@@ -275,7 +275,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             }
         }
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-            i32 selection = GetPlayerTypeControl(i)->GetCurSel();
+            i32 selection = GetTypeComboBox(i)->GetCurSel();
             if (selection != IDX(MULTI_PLAYER_SLOT_CLOSED)) {
                 m_gameManager->GetPlayer(i).m_active = true;
                 m_gameManager->GetPlayer(i).m_difficulty =
@@ -292,7 +292,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         g_buteMgr.GetDword("Battlez", "DefaultMaxGruntz", 8);
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             sprintf(text, "LastMaxGruntz%d", i);
-            settings->Set(text, GetMaxGruntzSelection(i));
+            settings->Set(text, GetMaxGruntz(i));
             sprintf(text, "LastDiff%d", i);
             if (m_gameManager->GetPlayer(i).IsActive()) {
                 settings->Set(text, IDX(m_gameManager->GetPlayer(i).GetDifficulty()));
@@ -320,35 +320,35 @@ static LRESULT CALLBACK BattlezMapComboEditProc(HWND hWnd, UINT msg, WPARAM wPar
 RVA(0x00015aa0, 0x6)
 DATA_MESSAGE_MAP(0x001e88b0, 0x001e88b8)
 BEGIN_MESSAGE_MAP(CBattlezDlg, CDialog)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE0, CBattlezDlg::OnPlayerTypeSelection0)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE1, CBattlezDlg::OnPlayerTypeSelection1)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE2, CBattlezDlg::OnPlayerTypeSelection2)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE3, CBattlezDlg::OnPlayerTypeSelection3)
+    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE0, CBattlezDlg::OnSelChangeType1)
+    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE1, CBattlezDlg::OnSelChangeType2)
+    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE2, CBattlezDlg::OnSelChangeType3)
+    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE3, CBattlezDlg::OnSelChangeType4)
     ON_WM_MEASUREITEM()
     ON_WM_DRAWITEM()
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR0, CBattlezDlg::OnPlayerColor0)
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR1, CBattlezDlg::OnPlayerColor1)
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR2, CBattlezDlg::OnPlayerColor2)
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR3, CBattlezDlg::OnPlayerColor3)
-    ON_BN_CLICKED(IDC_MULTI_CUSTOM_WORLD, CBattlezDlg::OnCustomWorld)
-    ON_CBN_SELCHANGE(IDC_MULTI_WORLD, CBattlezDlg::OnWorldSelectionChange)
-    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME0, CBattlezDlg::OnPlayerNameKillFocus0)
-    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME1, CBattlezDlg::OnPlayerNameKillFocus1)
-    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME2, CBattlezDlg::OnPlayerNameKillFocus2)
-    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME3, CBattlezDlg::OnPlayerNameKillFocus3)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME1, CBattlezDlg::OnPlayerNameChange1)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME0, CBattlezDlg::OnPlayerNameChange0)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME2, CBattlezDlg::OnPlayerNameChange2)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME3, CBattlezDlg::OnPlayerNameChange3)
+    ON_BN_CLICKED(CTRL_PLAYER_COLOR0, CBattlezDlg::OnColor1)
+    ON_BN_CLICKED(CTRL_PLAYER_COLOR1, CBattlezDlg::OnColor2)
+    ON_BN_CLICKED(CTRL_PLAYER_COLOR2, CBattlezDlg::OnColor3)
+    ON_BN_CLICKED(CTRL_PLAYER_COLOR3, CBattlezDlg::OnColor4)
+    ON_BN_CLICKED(IDC_MULTI_CUSTOM_WORLD, CBattlezDlg::OnLoadCustom)
+    ON_CBN_SELCHANGE(IDC_MULTI_WORLD, CBattlezDlg::OnSelchangeMaplist)
+    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME0, CBattlezDlg::OnKillfocusName1)
+    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME1, CBattlezDlg::OnKillfocusName2)
+    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME2, CBattlezDlg::OnKillfocusName3)
+    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME3, CBattlezDlg::OnKillfocusName4)
+    ON_EN_CHANGE(CTRL_PLAYER_NAME1, CBattlezDlg::OnChangeName2)
+    ON_EN_CHANGE(CTRL_PLAYER_NAME0, CBattlezDlg::OnChangeName1)
+    ON_EN_CHANGE(CTRL_PLAYER_NAME2, CBattlezDlg::OnChangeName3)
+    ON_EN_CHANGE(CTRL_PLAYER_NAME3, CBattlezDlg::OnChangeName4)
     ON_WM_PAINT()
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ0, CBattlezDlg::OnMaxGruntzSelection0)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ1, CBattlezDlg::OnMaxGruntzSelection1)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ2, CBattlezDlg::OnMaxGruntzSelection2)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ3, CBattlezDlg::OnMaxGruntzSelection3)
+    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ0, CBattlezDlg::OnSelchangeMaxgruntz1)
+    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ1, CBattlezDlg::OnSelchangeMaxgruntz2)
+    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ2, CBattlezDlg::OnSelchangeMaxgruntz3)
+    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ3, CBattlezDlg::OnSelchangeMaxgruntz4)
 END_MESSAGE_MAP()
 
 RVA(0x00015ac0, 0x60)
-CComboBox* CBattlezDlg::GetPlayerTypeControl(i32 slot) {
+CComboBox* CBattlezDlg::GetTypeComboBox(i32 slot) {
     CComboBox* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
@@ -368,7 +368,7 @@ CComboBox* CBattlezDlg::GetPlayerTypeControl(i32 slot) {
 }
 
 RVA(0x00015b40, 0x60)
-CEdit* CBattlezDlg::GetPlayerNameControl(i32 slot) {
+CEdit* CBattlezDlg::GetNameEditCtrl(i32 slot) {
     CEdit* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
@@ -388,7 +388,7 @@ CEdit* CBattlezDlg::GetPlayerNameControl(i32 slot) {
 }
 
 RVA(0x00015bc0, 0x60)
-CComboBox* CBattlezDlg::GetMaxGruntzControl(i32 slot) {
+CComboBox* CBattlezDlg::GetMaxGruntzComboBox(i32 slot) {
     CComboBox* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
@@ -428,40 +428,40 @@ CWnd* CBattlezDlg::GetPlayerColorControl(i32 slot) {
 }
 
 RVA(0x00015cc0, 0x23)
-i32 CBattlezDlg::SetPlayerTypeSelection(i32 slot, i32 selection) {
-    CComboBox* control = GetPlayerTypeControl(slot);
-    return control->SetCurSel(selection);
+void CBattlezDlg::SetType(i32 slot, i32 selection) {
+    CComboBox* control = GetTypeComboBox(slot);
+    control->SetCurSel(selection);
 }
 
 RVA(0x00015d00, 0x20)
-i32 CBattlezDlg::GetPlayerTypeSelection(i32 slot) {
-    CComboBox* control = GetPlayerTypeControl(slot);
+i32 CBattlezDlg::GetType(i32 slot) {
+    CComboBox* control = GetTypeComboBox(slot);
     return control->GetCurSel();
 }
 
 RVA(0x00015d30, 0x21)
-i32 CBattlezDlg::GetMaxGruntzSelection(i32 slot) {
-    CComboBox* control = GetMaxGruntzControl(slot);
+i32 CBattlezDlg::GetMaxGruntz(i32 slot) {
+    CComboBox* control = GetMaxGruntzComboBox(slot);
     return control->GetCurSel() + 1;
 }
 
 RVA(0x00015d70, 0x24)
-i32 CBattlezDlg::SetMaxGruntzSelection(i32 slot, i32 count) {
-    CComboBox* control = GetMaxGruntzControl(slot);
-    return control->SetCurSel(count - 1);
+void CBattlezDlg::SetMaxGruntz(i32 slot, i32 count) {
+    CComboBox* control = GetMaxGruntzComboBox(slot);
+    control->SetCurSel(count - 1);
 }
 
 RVA(0x00015db0, 0x19)
-void CBattlezDlg::SetPlayerName(i32 slot, const char* name) {
-    CEdit* control = GetPlayerNameControl(slot);
+void CBattlezDlg::SetName(i32 slot, char* name) {
+    CEdit* control = GetNameEditCtrl(slot);
     control->SetWindowTextA(name);
 }
 
 RVA(0x00015de0, 0x5f)
-void CBattlezDlg::OnPlayerTypeSelection0() {
+void CBattlezDlg::OnSelChangeType1() {
     UpdatePlayerSlotEnabled(0);
     OnPlayerOptionsChanged();
-    if (GetPlayerTypeSelection(1) || GetPlayerTypeSelection(2) || GetPlayerTypeSelection(3)) {
+    if (GetType(1) || GetType(2) || GetType(3)) {
         GetDlgItem(IDOK)->EnableWindow(true);
     } else {
         GetDlgItem(IDOK)->EnableWindow(false);
@@ -469,10 +469,10 @@ void CBattlezDlg::OnPlayerTypeSelection0() {
 }
 
 RVA(0x00015e60, 0x5f)
-void CBattlezDlg::OnPlayerTypeSelection1() {
+void CBattlezDlg::OnSelChangeType2() {
     UpdatePlayerSlotEnabled(1);
     OnPlayerOptionsChanged();
-    if (GetPlayerTypeSelection(1) || GetPlayerTypeSelection(2) || GetPlayerTypeSelection(3)) {
+    if (GetType(1) || GetType(2) || GetType(3)) {
         GetDlgItem(IDOK)->EnableWindow(true);
     } else {
         GetDlgItem(IDOK)->EnableWindow(false);
@@ -480,10 +480,10 @@ void CBattlezDlg::OnPlayerTypeSelection1() {
 }
 
 RVA(0x00015ee0, 0x5f)
-void CBattlezDlg::OnPlayerTypeSelection2() {
+void CBattlezDlg::OnSelChangeType3() {
     UpdatePlayerSlotEnabled(2);
     OnPlayerOptionsChanged();
-    if (GetPlayerTypeSelection(1) || GetPlayerTypeSelection(2) || GetPlayerTypeSelection(3)) {
+    if (GetType(1) || GetType(2) || GetType(3)) {
         GetDlgItem(IDOK)->EnableWindow(true);
     } else {
         GetDlgItem(IDOK)->EnableWindow(false);
@@ -491,10 +491,10 @@ void CBattlezDlg::OnPlayerTypeSelection2() {
 }
 
 RVA(0x00015f60, 0x5f)
-void CBattlezDlg::OnPlayerTypeSelection3() {
+void CBattlezDlg::OnSelChangeType4() {
     UpdatePlayerSlotEnabled(3);
     OnPlayerOptionsChanged();
-    if (GetPlayerTypeSelection(1) || GetPlayerTypeSelection(2) || GetPlayerTypeSelection(3)) {
+    if (GetType(1) || GetType(2) || GetType(3)) {
         GetDlgItem(IDOK)->EnableWindow(true);
     } else {
         GetDlgItem(IDOK)->EnableWindow(false);
@@ -503,10 +503,10 @@ void CBattlezDlg::OnPlayerTypeSelection3() {
 
 RVA(0x00015fe0, 0xbe)
 void CBattlezDlg::UpdatePlayerSlotEnabled(i32 slot) {
-    CComboBox* typeControl = GetPlayerTypeControl(slot);
-    CEdit* nameControl = GetPlayerNameControl(slot);
+    CComboBox* typeControl = GetTypeComboBox(slot);
+    CEdit* nameControl = GetNameEditCtrl(slot);
     CWnd* colorControl = GetPlayerColorControl(slot);
-    CComboBox* maxGruntzControl = GetMaxGruntzControl(slot);
+    CComboBox* maxGruntzControl = GetMaxGruntzComboBox(slot);
     if (slot == 0) {
         return;
     }
@@ -622,10 +622,10 @@ void CBattlezDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
 }
 
 RVA(0x00016cd0, 0x98)
-void CBattlezDlg::OnPlayerColor0() {
+void CBattlezDlg::OnColor1() {
     CBattlezDlgColors dlg(m_gameManager, 0, false, NULL);
     if (dlg.DoModal() == IDOK) {
-        if (SetPlayerColor(0, dlg.m_pickedColor)) {
+        if (ChangeColor(0, dlg.m_pickedColor)) {
             OnPlayerOptionsChanged();
             GetDlgItem(CTRL_PLAYER_COLOR0)->InvalidateRect(NULL, true);
         }
@@ -634,10 +634,10 @@ void CBattlezDlg::OnPlayerColor0() {
 RVA_COMPGEN(0x00016da0, 0x5, ??1CBattlezDlgColors@@UAE@XZ)
 
 RVA(0x00016dc0, 0x97)
-void CBattlezDlg::OnPlayerColor1() {
+void CBattlezDlg::OnColor2() {
     CBattlezDlgColors dlg(m_gameManager, 1, false, NULL);
     if (dlg.DoModal() == IDOK) {
-        if (SetPlayerColor(1, dlg.m_pickedColor)) {
+        if (ChangeColor(1, dlg.m_pickedColor)) {
             OnPlayerOptionsChanged();
             GetDlgItem(CTRL_PLAYER_COLOR1)->InvalidateRect(NULL, true);
         }
@@ -645,10 +645,10 @@ void CBattlezDlg::OnPlayerColor1() {
 }
 
 RVA(0x00016e90, 0x98)
-void CBattlezDlg::OnPlayerColor2() {
+void CBattlezDlg::OnColor3() {
     CBattlezDlgColors dlg(m_gameManager, 2, false, NULL);
     if (dlg.DoModal() == IDOK) {
-        if (SetPlayerColor(2, dlg.m_pickedColor)) {
+        if (ChangeColor(2, dlg.m_pickedColor)) {
             OnPlayerOptionsChanged();
             GetDlgItem(CTRL_PLAYER_COLOR2)->InvalidateRect(NULL, true);
         }
@@ -656,10 +656,10 @@ void CBattlezDlg::OnPlayerColor2() {
 }
 
 RVA(0x00016f60, 0x98)
-void CBattlezDlg::OnPlayerColor3() {
+void CBattlezDlg::OnColor4() {
     CBattlezDlgColors dlg(m_gameManager, 3, false, NULL);
     if (dlg.DoModal() == IDOK) {
-        if (SetPlayerColor(3, dlg.m_pickedColor)) {
+        if (ChangeColor(3, dlg.m_pickedColor)) {
             OnPlayerOptionsChanged();
             GetDlgItem(CTRL_PLAYER_COLOR3)->InvalidateRect(NULL, true);
         }
@@ -667,7 +667,7 @@ void CBattlezDlg::OnPlayerColor3() {
 }
 
 RVA(0x00017030, 0xc1)
-void CBattlezDlg::OnCustomWorld() {
+void CBattlezDlg::OnLoadCustom() {
     CBattlezDlgCustom dlg(NULL);
     if (dlg.DoModal() == IDOK) {
         if (!dlg.m_customName.IsEmpty()) {
@@ -685,7 +685,7 @@ void CBattlezDlg::OnCustomWorld() {
 RVA_COMPGEN(0x00017140, 0x47, ??1CBattlezDlgCustom@@UAE@XZ)
 
 RVA(0x000171b0, 0xca)
-void CBattlezDlg::OnWorldSelectionChange() {
+void CBattlezDlg::OnSelchangeMaplist() {
     CComboBox* mapCombo = static_cast<CComboBox*>(GetDlgItem(IDX(IDC_MULTI_WORLD)));
     if (mapCombo == NULL) {
         return;
@@ -706,29 +706,29 @@ void CBattlezDlg::OnWorldSelectionChange() {
 }
 
 RVA(0x000172c0, 0x8)
-void CBattlezDlg::OnPlayerNameKillFocus0() {
-    ReadPlayerName(0);
+void CBattlezDlg::OnKillfocusName1() {
+    HandleNameKillfocus(0);
 }
 
 RVA(0x000172e0, 0x8)
-void CBattlezDlg::OnPlayerNameKillFocus1() {
-    ReadPlayerName(1);
+void CBattlezDlg::OnKillfocusName2() {
+    HandleNameKillfocus(1);
 }
 
 RVA(0x00017300, 0x8)
-void CBattlezDlg::OnPlayerNameKillFocus2() {
-    ReadPlayerName(2);
+void CBattlezDlg::OnKillfocusName3() {
+    HandleNameKillfocus(2);
 }
 
 RVA(0x00017320, 0x8)
-void CBattlezDlg::OnPlayerNameKillFocus3() {
-    ReadPlayerName(3);
+void CBattlezDlg::OnKillfocusName4() {
+    HandleNameKillfocus(3);
 }
 
 RVA(0x00017340, 0x73)
-void CBattlezDlg::ReadPlayerName(i32 slot) {
+void CBattlezDlg::HandleNameKillfocus(i32 slot) {
     CString name;
-    GetPlayerNameControl(slot)->GetWindowText(name);
+    GetNameEditCtrl(slot)->GetWindowText(name);
     if (strlen(name) == 0) {
         return;
     }
@@ -759,8 +759,8 @@ i32 CBattlezDlg::UnusedMsgHandler() {
 }
 
 RVA(0x00017460, 0x22)
-b32 CBattlezDlg::SetPlayerColor(i32 slot, ColorTint color) {
-    m_gameManager->GetPlayer(slot).m_color = color;
+b32 CBattlezDlg::ChangeColor(i32 slot, i32 color) {
+    m_gameManager->GetPlayer(slot).m_color = static_cast<ColorTint>(color);
     return true;
 }
 
@@ -770,44 +770,44 @@ void CBattlezDlg::OnOK() {
 }
 
 RVA(0x000174c0, 0x8)
-void CBattlezDlg::OnPlayerNameChange0() {
-    HandlePlayerNameChange(0);
+void CBattlezDlg::OnChangeName1() {
+    HandleNameChange(0);
 }
 
 RVA(0x000174e0, 0x8)
-void CBattlezDlg::OnPlayerNameChange1() {
-    HandlePlayerNameChange(1);
+void CBattlezDlg::OnChangeName2() {
+    HandleNameChange(1);
 }
 
 RVA(0x00017500, 0x8)
-void CBattlezDlg::OnPlayerNameChange2() {
-    HandlePlayerNameChange(2);
+void CBattlezDlg::OnChangeName3() {
+    HandleNameChange(2);
 }
 
 RVA(0x00017520, 0x8)
-void CBattlezDlg::OnPlayerNameChange3() {
-    HandlePlayerNameChange(3);
+void CBattlezDlg::OnChangeName4() {
+    HandleNameChange(3);
 }
 
 RVA(0x00017540, 0x3)
-void CBattlezDlg::HandlePlayerNameChange(i32) {}
+void CBattlezDlg::HandleNameChange(i32) {}
 
 RVA(0x00017560, 0x28)
-void CBattlezDlg::OnMaxGruntzSelection0() {
-    g_gameReg->GetPlayer(0).m_maxGruntz = GetMaxGruntzControl(0)->GetCurSel() + 1;
+void CBattlezDlg::OnSelchangeMaxgruntz1() {
+    g_gameReg->GetPlayer(0).m_maxGruntz = GetMaxGruntzComboBox(0)->GetCurSel() + 1;
 }
 
 RVA(0x000175a0, 0x28)
-void CBattlezDlg::OnMaxGruntzSelection1() {
-    g_gameReg->GetPlayer(1).m_maxGruntz = GetMaxGruntzControl(1)->GetCurSel() + 1;
+void CBattlezDlg::OnSelchangeMaxgruntz2() {
+    g_gameReg->GetPlayer(1).m_maxGruntz = GetMaxGruntzComboBox(1)->GetCurSel() + 1;
 }
 
 RVA(0x000175e0, 0x28)
-void CBattlezDlg::OnMaxGruntzSelection2() {
-    g_gameReg->GetPlayer(2).m_maxGruntz = GetMaxGruntzControl(2)->GetCurSel() + 1;
+void CBattlezDlg::OnSelchangeMaxgruntz3() {
+    g_gameReg->GetPlayer(2).m_maxGruntz = GetMaxGruntzComboBox(2)->GetCurSel() + 1;
 }
 
 RVA(0x00017620, 0x28)
-void CBattlezDlg::OnMaxGruntzSelection3() {
-    g_gameReg->GetPlayer(3).m_maxGruntz = GetMaxGruntzControl(3)->GetCurSel() + 1;
+void CBattlezDlg::OnSelchangeMaxgruntz4() {
+    g_gameReg->GetPlayer(3).m_maxGruntz = GetMaxGruntzComboBox(3)->GetCurSel() + 1;
 }

@@ -254,7 +254,7 @@ i32 CWap::SaveSnapshot(
     if (!m_childGroup->DispatchSerializationToObjects(&archive, SERIAL_PRESAVE, typeId)) {
         return 0;
     }
-    if (!this->GetLevel()->SerializeDispatch(&archive, SERIAL_PRESAVE, LOGIC_UNSET, 0)) {
+    if (!this->GetLevel()->Archive(&archive, SERIAL_PRESAVE, LOGIC_UNSET, 0)) {
         return 0;
     }
     if (!InvokeSerializationCallback(&archive, SERIAL_SAVE, LOGIC_UNSET, NULL)) {
@@ -263,7 +263,7 @@ i32 CWap::SaveSnapshot(
     if (!m_childGroup->SerializeObjects(&archive, typeId)) {
         return 0;
     }
-    if (!this->GetLevel()->SerializeDispatch(&archive, SERIAL_SAVE, LOGIC_UNSET, 0)) {
+    if (!this->GetLevel()->Archive(&archive, SERIAL_SAVE, LOGIC_UNSET, 0)) {
         return 0;
     }
     if (!InvokeSerializationCallback(&archive, SERIAL_POSTSAVE, LOGIC_UNSET, NULL)) {
@@ -272,7 +272,7 @@ i32 CWap::SaveSnapshot(
     if (!m_childGroup->DispatchSerializationToObjects(&archive, SERIAL_POSTSAVE, typeId)) {
         return 0;
     }
-    if (!this->GetLevel()->SerializeDispatch(&archive, SERIAL_POSTSAVE, LOGIC_UNSET, 0)) {
+    if (!this->GetLevel()->Archive(&archive, SERIAL_POSTSAVE, LOGIC_UNSET, 0)) {
         return 0;
     }
 
@@ -313,7 +313,7 @@ i32 CWap::LoadSnapshot(WorldSerializationCallback callback, char* path, LogicTyp
     if (!m_childGroup->DispatchSerializationToObjects(&archive, SERIAL_PRELOAD, typeId)) {
         return 0;
     }
-    if (!this->GetLevel()->SerializeDispatch(&archive, SERIAL_PRELOAD, LOGIC_UNSET, 0)) {
+    if (!this->GetLevel()->Archive(&archive, SERIAL_PRELOAD, LOGIC_UNSET, 0)) {
         return 0;
     }
     if (!InvokeSerializationCallback(&archive, SERIAL_LOAD, typeId, &header)) {
@@ -322,7 +322,7 @@ i32 CWap::LoadSnapshot(WorldSerializationCallback callback, char* path, LogicTyp
     if (!m_childGroup->DeserializeObjects(&archive, header.m_childCount, typeId)) {
         return 0;
     }
-    if (!this->GetLevel()->SerializeDispatch(&archive, SERIAL_LOAD, LOGIC_UNSET, 0)) {
+    if (!this->GetLevel()->Archive(&archive, SERIAL_LOAD, LOGIC_UNSET, 0)) {
         return 0;
     }
     if (!InvokeSerializationCallback(&archive, SERIAL_POSTLOAD, typeId, &header)) {
@@ -331,7 +331,7 @@ i32 CWap::LoadSnapshot(WorldSerializationCallback callback, char* path, LogicTyp
     if (!m_childGroup->DispatchSerializationToObjects(&archive, SERIAL_POSTLOAD, typeId)) {
         return 0;
     }
-    if (!this->GetLevel()->SerializeDispatch(&archive, SERIAL_POSTLOAD, LOGIC_UNSET, 0)) {
+    if (!this->GetLevel()->Archive(&archive, SERIAL_POSTLOAD, LOGIC_UNSET, 0)) {
         return 0;
     }
 

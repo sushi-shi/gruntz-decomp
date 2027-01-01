@@ -134,7 +134,7 @@ b32 CSBI_SideTab::Draw() {
 }
 
 RVA(0x000e9a30, 0x31e)
-b32 CSBI_SideTab::SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+b32 CSBI_SideTab::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
@@ -170,7 +170,7 @@ b32 CSBI_SideTab::SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId ty
             break;
     }
 
-    if (!CStatusBarItem::SerializeFields(ar, mode, typeId, payload)) {
+    if (!CStatusBarItem::Archive(ar, mode, typeId, payload)) {
         return false;
     }
     return true;

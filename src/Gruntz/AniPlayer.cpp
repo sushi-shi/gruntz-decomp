@@ -83,8 +83,7 @@ i32 CAniPlayer::Serialize(CArchiver* arc, SerialMode mode, LogicTypeId typeId, i
         return 0;
     }
 
-    if (CSBI_ImageSetAni::SerializeFields(static_cast<CArchiver*>(arc), mode, typeId, payload)
-        == 0) {
+    if (CSBI_ImageSetAni::Archive(static_cast<CArchiver*>(arc), mode, typeId, payload) == 0) {
         return 0;
     }
     SerializeClockPair(arc, mode, &m_toggleTimer);

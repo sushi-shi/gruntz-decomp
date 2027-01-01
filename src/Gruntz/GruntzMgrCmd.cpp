@@ -345,10 +345,11 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                         break;
                     case CHEAT_WAWA:
                         if (m_world->SoundRegistry()->IsSilent() == false) {
-                            CSound* cue =
-                                static_cast<CSound*>(m_world->SoundRegistry()->Lookup("GAME_WAWA"));
+                            CSound* cue = static_cast<CSound*>(
+                                m_world->SoundRegistry()->GetSound("GAME_WAWA")
+                            );
                             if (cue) {
-                                cue->PlayIfElapsed(VOLUME_PCT_MAX, 0, 0, false);
+                                cue->Play(VOLUME_PCT_MAX, 0, 0, false);
                             }
                         }
                         AppendChatMessage("WA WA WA WA WA WA!");

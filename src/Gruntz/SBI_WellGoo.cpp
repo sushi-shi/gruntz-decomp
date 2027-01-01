@@ -133,7 +133,7 @@ b32 CSBI_WellGoo::Draw() {
 }
 
 RVA(0x000e64c0, 0x3e7)
-b32 CSBI_WellGoo::SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+b32 CSBI_WellGoo::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
@@ -142,7 +142,7 @@ b32 CSBI_WellGoo::SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId ty
         return false;
     }
 
-    if (!CSBI_Image::SerializeFields(ar, mode, typeId, payload)) {
+    if (!CSBI_Image::Archive(ar, mode, typeId, payload)) {
         return false;
     }
     switch (mode) {

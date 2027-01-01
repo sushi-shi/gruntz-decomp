@@ -111,17 +111,12 @@ b32 CActionArea::Init(i32 color) {
 }
 
 RVA(0x00008600, 0xcd)
-b32 CActionArea::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CActionArea::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {
         return false;
     }
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
-    m_pulseTimer.Serialize(ar, mode, typeId, object);
+    m_pulseTimer.Archive(ar, mode, typeId, object);
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_dimming, sizeof(m_dimming));

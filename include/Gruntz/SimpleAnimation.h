@@ -17,14 +17,13 @@ public:
         return LOGIC_SIMPLEANIMATION;
     }
     RVA(0x0000f930, 0x47)
-    virtual i32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     CSimpleAnimation()
         : CUserLogic(CUserLogic::INLINE_BASE) {}
     CSimpleAnimation(CDynamic* obj);
-    i32 AdvanceAnim();
+    i32 Wait();
 
     virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;

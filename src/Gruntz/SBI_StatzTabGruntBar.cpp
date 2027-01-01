@@ -308,12 +308,7 @@ b32 CSBI_StatzTabGruntBar::UpdateIcons() {
 }
 
 RVA(0x000ea990, 0xa72)
-b32 CSBI_StatzTabGruntBar::SerializeFields(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+b32 CSBI_StatzTabGruntBar::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
@@ -365,7 +360,7 @@ b32 CSBI_StatzTabGruntBar::SerializeFields(
             break;
     }
 
-    if (!CStatusBarItem::SerializeFields(ar, mode, typeId, payload)) {
+    if (!CStatusBarItem::Archive(ar, mode, typeId, payload)) {
         return false;
     }
     return true;

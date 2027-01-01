@@ -233,7 +233,7 @@ public:
 
     void CollectLevelWarpStone(i32 worldX, i32 worldY);
 
-    b32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId unusedTypeId, i32 unusedPayload);
+    b32 Archive(CArchiver* ar, i32 mode, u32 unusedTypeId, long unusedPayload);
 
     b32 Save(CArchiver* ar);
 

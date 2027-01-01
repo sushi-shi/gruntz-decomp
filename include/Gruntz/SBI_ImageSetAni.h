@@ -22,8 +22,7 @@ public:
 
     virtual ~CSBI_ImageSetAni() OVERRIDE;
 
-    virtual b32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
-        OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual b32 Update(unsigned long deltaMs) OVERRIDE;
     virtual b32 Draw() OVERRIDE;
 

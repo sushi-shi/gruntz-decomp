@@ -534,12 +534,7 @@ i32 CRenderState::Init(
 }
 
 RVA(0x00164830, 0xec)
-i32 CLogic::SerializeDispatch(
-    CArchiver* archive,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+i32 CLogic::Archive(CArchiver* archive, i32 mode, u32 typeId, long object) {
     if (archive == NULL) {
         return 0;
     }
@@ -574,7 +569,7 @@ i32 CLogic::SerializeDispatch(
             break;
     }
     if (m_userLogic) {
-        if (m_userLogic->SerializeDispatch(archive, mode, typeId, object) == 0) {
+        if (m_userLogic->Archive(archive, mode, typeId, object) == 0) {
             return 0;
         }
     }

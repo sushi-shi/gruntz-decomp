@@ -482,12 +482,12 @@ b32 CPlay::SerializeHeader(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i
     }
     switch (mode) {
         case SERIAL_SAVE:
-            if (!HeaderWrite(ar)) {
+            if (!Save(ar)) {
                 return false;
             }
             break;
         case SERIAL_LOAD:
-            if (!HeaderRead(ar)) {
+            if (!Load(ar)) {
                 return false;
             }
             break;
@@ -496,7 +496,7 @@ b32 CPlay::SerializeHeader(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i
 }
 
 RVA(0x000faff0, 0x163)
-b32 CState::HeaderWrite(CArchiver* ar) {
+b32 CState::Save(CArchiver* ar) {
     if (!ar) {
         return false;
     }
@@ -528,7 +528,7 @@ b32 CState::HeaderWrite(CArchiver* ar) {
 }
 
 RVA(0x000fb1c0, 0x168)
-b32 CState::HeaderRead(CArchiver* ar) {
+b32 CState::Load(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }

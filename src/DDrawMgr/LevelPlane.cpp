@@ -914,7 +914,7 @@ void CLevelPlane::ResolveColorKey() {
 }
 
 RVA(0x00163710, 0x60)
-i32 CLevelPlane::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId, i32) {
+i32 CLevelPlane::Archive(CArchiver* ar, i32 mode, u32, long) {
     if (!ar) {
         return 0;
     }

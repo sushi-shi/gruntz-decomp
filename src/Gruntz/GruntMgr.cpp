@@ -1166,7 +1166,7 @@ b32 CGruntMgr::StartPlayerDefeatSequence(i32 playerSelector) {
 }
 
 RVA(0x0007a5e0, 0x121)
-b32 CGruntMgr::Serialize(CArchiver* ar, SerialMode mode, LogicTypeId, i32) {
+b32 CGruntMgr::Archive(CArchiver* ar, i32 mode, u32, long) {
     if (ar == NULL) {
         return false;
     }
@@ -1183,9 +1183,9 @@ b32 CGruntMgr::Serialize(CArchiver* ar, SerialMode mode, LogicTypeId, i32) {
         }
     }
 
-    SerializeClockPair(ar, mode, &m_finishDelayTiming);
-    SerializeClockPair(ar, mode, &m_gooTimer);
-    SerializeClockPair(ar, mode, &m_resourceTimer);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_finishDelayTiming);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_gooTimer);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_resourceTimer);
     return true;
 }
 
@@ -1265,7 +1265,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
     hasOv = m_actionOptionsMenu != NULL;
     ar->Write(&hasOv, sizeof(hasOv));
     if (m_actionOptionsMenu != NULL) {
-        if (m_actionOptionsMenu->Serialize(ar) == false) {
+        if (m_actionOptionsMenu->Save(ar) == false) {
             return false;
         }
     }
@@ -1412,7 +1412,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
     ar->Read(&hasMenu, sizeof(hasMenu));
     if (hasMenu != false) {
         m_actionOptionsMenu = new CActionOptions;
-        if (m_actionOptionsMenu->Deserialize(ar) == false) {
+        if (m_actionOptionsMenu->Load(ar) == false) {
             return false;
         }
     }

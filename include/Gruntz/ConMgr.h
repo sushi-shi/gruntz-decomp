@@ -55,19 +55,14 @@ public:
 private:
     CConInfo* AddCon(const char* name, unsigned long cmdDelay, unsigned long resendDelay);
 
-private:
     b32 AddIpxCons();
 
-private:
     b32 AddTcpIpCons();
 
-private:
     b32 AddModemCons();
 
-private:
     b32 AddSerialCons();
 
-private:
     b32 AddOtherCons();
 
 public:

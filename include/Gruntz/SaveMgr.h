@@ -61,7 +61,6 @@ public:
 private:
     void Clear();
 
-private:
     b32 Load();
 
 public:
@@ -70,7 +69,6 @@ public:
 private:
     b32 Encode();
 
-private:
     b32 Decode();
 
 public:
@@ -94,10 +92,8 @@ public:
     }
     b32 CheckMagic();
 
-public:
     void SetMagic();
 
-public:
     CString m_saveDirectory;
     CString m_progressFilePath;
 

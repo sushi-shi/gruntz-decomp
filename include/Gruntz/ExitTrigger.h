@@ -19,9 +19,7 @@ public:
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_EXITTRIGGER;
     }
-    virtual b32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
-        OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
 
     virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;

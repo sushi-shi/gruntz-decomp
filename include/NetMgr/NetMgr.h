@@ -164,8 +164,8 @@ public:
     GruntRec* FindRecord(i32 sequence);
     void ClearRecords();
     void Drop();
-    void ClearSyncState();
-    void ClearDrainAcks();
+    void Reset();
+    void Clear();
     CString GetName();
     i32 Init(CMulti* owner, CPlayerSlot* player, i32 state);
     i32 ProcessPacket(i32 playerId, char* packet, i32 packetSize);
@@ -254,7 +254,7 @@ public:
     void RecordSequenceForAllSlots(i32 sequence);
     void RecordPeerWindowForAllSlots(i32 sequence);
     i32 AllActiveLatenciesWithin(i32 latencyLimit);
-    CMultiPlayer* CreateSlot(i32 index, NetSlotState state);
+    CMultiPlayer* AddPlayer(i32 index, i32 state);
     i32 VerifyChecksums();
     void InitializeFields();
     void Reset();

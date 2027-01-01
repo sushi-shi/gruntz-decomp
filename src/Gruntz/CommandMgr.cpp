@@ -511,7 +511,7 @@ void CGruntzMultiCommand::FreeAll() {
 }
 
 RVA(0x000244d0, 0x3b)
-b32 CGruntzSingleCommand::Serialize(CArchiver* s, SerialMode mode, LogicTypeId, i32) {
+b32 CGruntzSingleCommand::Archive(CArchiver* s, i32 mode, u32, long) {
     if (!s) {
         return false;
     }
@@ -569,7 +569,7 @@ b32 CGruntzSingleCommand::Load(CArchiver* s) {
 }
 
 RVA(0x000246c0, 0x3b)
-b32 CGruntzMultiCommand::Serialize(CArchiver* s, SerialMode mode, LogicTypeId, i32) {
+b32 CGruntzMultiCommand::Archive(CArchiver* s, i32 mode, u32, long) {
     if (!s) {
         return false;
     }
@@ -625,13 +625,13 @@ b32 CGruntzMultiCommand::Load(CArchiver* s) {
 }
 
 RVA(0x00024890, 0x18d)
-b32 CCommandMgr::Serialize(CArchiver* stream, SerialMode mode, LogicTypeId typeId, i32 payload) {
+b32 CCommandMgr::Archive(CArchiver* stream, i32 mode, u32 typeId, long payload) {
     if (!stream) {
         return false;
     }
     switch (mode) {
         case SERIAL_SAVE: {
-            if (!CanSaveCommands(stream)) {
+            if (!Save(stream)) {
                 return false;
             }
             i32 count = m_queuedCommands.GetCount();
@@ -643,14 +643,19 @@ b32 CCommandMgr::Serialize(CArchiver* stream, SerialMode mode, LogicTypeId typeI
                     static_cast<CGruntzCommand*>(m_queuedCommands.GetNext(pos));
                 i32 type = command->GetType();
                 stream->Write(&type, sizeof(type));
-                if (!command->Serialize(stream, SERIAL_SAVE, typeId, payload)) {
+                if (!command->Archive(
+                        stream,
+                        SERIAL_SAVE,
+                        static_cast<LogicTypeId>(typeId),
+                        payload
+                    )) {
                     return false;
                 }
             }
             break;
         }
         case SERIAL_LOAD: {
-            if (!CanLoadCommands(stream)) {
+            if (!Load(stream)) {
                 return false;
             }
             ClearCommands();
@@ -662,12 +667,22 @@ b32 CCommandMgr::Serialize(CArchiver* stream, SerialMode mode, LogicTypeId typeI
                 CGruntzCommand* command;
                 if (type == IDX(COMMAND_RECORD_SINGLE)) {
                     command = CGruntzSingleCommand::GetFreeCommand();
-                    if (!command->Serialize(stream, SERIAL_LOAD, typeId, payload)) {
+                    if (!command->Archive(
+                            stream,
+                            SERIAL_LOAD,
+                            static_cast<LogicTypeId>(typeId),
+                            payload
+                        )) {
                         return false;
                     }
                 } else if (type == IDX(COMMAND_RECORD_MULTI)) {
                     command = CGruntzMultiCommand::GetFreeCommand();
-                    if (!command->Serialize(stream, SERIAL_LOAD, typeId, payload)) {
+                    if (!command->Archive(
+                            stream,
+                            SERIAL_LOAD,
+                            static_cast<LogicTypeId>(typeId),
+                            payload
+                        )) {
                         return false;
                     }
                 } else {
@@ -682,7 +697,7 @@ b32 CCommandMgr::Serialize(CArchiver* stream, SerialMode mode, LogicTypeId typeI
 }
 
 RVA(0x00024a90, 0x20)
-b32 CCommandMgr::CanSaveCommands(CArchiver* stream) {
+b32 CCommandMgr::Save(CArchiver* stream) {
     if (!stream) {
         return false;
     }
@@ -690,7 +705,7 @@ b32 CCommandMgr::CanSaveCommands(CArchiver* stream) {
 }
 
 RVA(0x00024ac0, 0x20)
-b32 CCommandMgr::CanLoadCommands(CArchiver* stream) {
+b32 CCommandMgr::Load(CArchiver* stream) {
     if (stream == NULL) {
         return false;
     }

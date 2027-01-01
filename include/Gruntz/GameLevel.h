@@ -186,7 +186,7 @@ public:
 
     void VisitVisible(CVirtPage* visitor, CDynamicMgr* ctx);
 
-    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
     i32 SaveName(CArchiver* sink);
     i32 LoadName(CArchiver* sink);

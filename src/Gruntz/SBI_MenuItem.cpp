@@ -152,12 +152,7 @@ b32 CSBI_MenuItem::ClearHighlight() {
 }
 
 RVA(0x000e8520, 0x152)
-b32 CSBI_MenuItem::SerializeFields(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+b32 CSBI_MenuItem::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
@@ -177,7 +172,7 @@ b32 CSBI_MenuItem::SerializeFields(
             break;
     }
 
-    if (!CSBI_Image::SerializeFields(ar, mode, typeId, payload)) {
+    if (!CSBI_Image::Archive(ar, mode, typeId, payload)) {
         return false;
     }
     return true;

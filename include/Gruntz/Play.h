@@ -67,8 +67,10 @@ public:
         return static_cast<QuestLevel>(m_levelIndex);
     }
 
+protected:
     void DrawCustomLevelBanner();
 
+public:
     void DrawDebugStatsFull();
 
     CPlay();
@@ -143,7 +145,6 @@ public:
 protected:
     virtual i32 LoadMusic(i32);
 
-protected:
     virtual i32 LoadWorld(i32);
 
 public:
@@ -278,22 +279,16 @@ public:
 protected:
     i32 LoadLevelTiles(i32 force);
 
-public:
     i32 LoadLevelSounds(i32 force);
     i32 LoadLevelImages(i32 force);
     i32 LoadGameImages(i32 force);
     i32 LoadGameSounds(i32 force);
-
-protected:
     i32 LoadGameAnis(i32 force);
 
-protected:
     i32 LoadGruntzSounds(CMulti* multiplayerSession);
 
-protected:
     i32 LoadGruntzImages(CMulti* multiplayerSession);
 
-protected:
     i32 LoadGruntzAnis(CMulti* multiplayerSession);
 
 public:
@@ -312,11 +307,11 @@ public:
 
     i32 LoadRequiredCharacterAssets(CMulti* multiplayerSession, i32* loadedAssetGroups);
 
-    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
     i32 SerializeHeader(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    i32 SavePlayState(CArchiver* ar);
-    i32 LoadPlayState(CArchiver* ar);
+    i32 Save(CArchiver* ar);
+    i32 Load(CArchiver* ar);
 
     // @identity-TODO: only CString construction/destruction identifies this member;
     // the following unaccessed word preserves m_returnToMenuOnComplete's retail offset.

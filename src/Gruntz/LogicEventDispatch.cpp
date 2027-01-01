@@ -57,12 +57,7 @@ DATA(0x002bf650)
 zDArray<CString> g_typeColl(0x7d0, 0x7da);
 
 RVA(0x0016e7f0, 0x1cf)
-i32 CUserLogic::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+i32 CUserLogic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {
         return 0;
     }
@@ -80,9 +75,11 @@ i32 CUserLogic::SerializeDispatch(
             ar->Read(&m_reserved2c, sizeof(m_reserved2c));
             ar->Read(&g_logicTypesRegistered, sizeof(g_logicTypesRegistered));
             ar->Read(&m_previousAnimationActId, sizeof(m_previousAnimationActId));
-            m_logicObject = object;
-            m_object = static_cast<CSprite*>(object);
-            m_logicRecord = object->GetLogicRecord();
+            // proven: the payload of Archive is a long; the engine passes the object in it.
+            CDynamic* dynamic = reinterpret_cast<CDynamic*>(object);
+            m_logicObject = dynamic;
+            m_object = static_cast<CSprite*>(dynamic);
+            m_logicRecord = dynamic->GetLogicRecord();
             m_deferredCallback = NULL;
             m_gatedCallback = NULL;
             m_gatedCallbackCode = IDX(ACT_NONE);

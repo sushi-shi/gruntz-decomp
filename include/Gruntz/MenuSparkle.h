@@ -11,9 +11,7 @@
 class CMenuSparkle : public CUserLogic, public CWapX {
 public:
     static void BuildStateMap();
-    virtual b32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
-        OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00010160, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_MENUSPARKLE;
@@ -26,7 +24,7 @@ public:
     virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
 
-    i32 AdvanceAnim();
+    i32 Wait();
 };
 
 #endif // GRUNTZ_CMENUSPARKLE_H

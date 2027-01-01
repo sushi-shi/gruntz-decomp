@@ -122,9 +122,9 @@ public:
         i32 dutyOffSpan
     );
 
-    b32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    b32 Serialize(CArchiver* s);
-    b32 Deserialize(CArchiver* s);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    b32 Save(CArchiver* s);
+    b32 Load(CArchiver* s);
 
     const i32* GetLinkKeys() const {
         return m_linkKeys;
@@ -187,9 +187,9 @@ public:
 
     b32 BreakRock();
 
-    b32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    b32 SaveRockFields(CArchiver* s);
-    b32 LoadRockFields(CArchiver* s);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    b32 Save(CArchiver* s);
+    b32 Load(CArchiver* s);
 
     i32 m_replacementTiles[9];
     PickupType m_pickupType;
@@ -224,7 +224,6 @@ class CTileSecretTriggerLogic : public CTileTriggerLogic {
 public:
     virtual b32 Toggle() OVERRIDE;
 
-public:
     CTileSecretTriggerLogic();
 };
 

@@ -79,11 +79,11 @@ public:
 
     b32 AddBrick(i32 brick, i32 playerSlot);
 
-    b32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
-    b32 DeserializeFields(CArchiver* ar);
+    b32 Load(CArchiver* ar);
 
-    b32 SerializeFields(CArchiver* ar);
+    b32 Save(CArchiver* ar);
 
     BrickTileId m_brickTile;
     i32 m_tileX;

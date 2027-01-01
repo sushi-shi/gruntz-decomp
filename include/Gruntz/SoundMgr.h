@@ -40,7 +40,7 @@ public:
         return m_silentMode;
     }
 
-    i32 PlayCueIfElapsed(const char* key);
+    i32 PlaySound(const char* key);
 
     CSound* FindCue(const char* key) {
         return MapFind<CSound>(m_cues, key);
@@ -50,7 +50,7 @@ public:
         if (!m_silentMode) {
             CSound* found = MapFind<CSound>(m_cues, key);
             if (found != NULL) {
-                found->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+                found->Play(g_soundVolumePercent, 0, 0, false);
             }
         }
     }
@@ -62,7 +62,7 @@ public:
 
     i32 LoadFromTree(CRezDir* tree, const char* prefix, const char* separator);
 
-    CObject* Lookup(const char* key);
+    CSound* GetSound(const char* key);
     i32 RemoveWithPrefix(const char* prefix, const char* separator);
     i32 SumAudioBytes(const char* prefix);
     CSound* GetFirstCue();

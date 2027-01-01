@@ -398,9 +398,9 @@ b32 CGrunt::ApplyCombatHitEffects(
             CSoundMgr* registry =
                 (static_cast<CWap*>(m_ownerLogicRecord->GetWorld()))->SoundRegistry();
             if (registry->IsSilent() == false) {
-                CSound* cue = static_cast<CSound*>(registry->Lookup("GAME_CONVERSIONHIT"));
+                CSound* cue = static_cast<CSound*>(registry->GetSound("GAME_CONVERSIONHIT"));
                 if (cue != NULL) {
-                    cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+                    cue->Play(g_soundVolumePercent, 0, 0, false);
                 }
             }
             return false;
@@ -749,8 +749,8 @@ CGrunt* CGrunt::TryAttackRememberedTarget(b32 requireTargetAtTile) {
 }
 
 RVA(0x0005b7e0, 0x23)
-CObject* CSoundMgr::Lookup(const char* key) {
+CSound* CSoundMgr::GetSound(const char* key) {
     CObject* value = NULL;
     MapLookup(m_cues, key, value);
-    return value;
+    return static_cast<CSound*>(value);
 }

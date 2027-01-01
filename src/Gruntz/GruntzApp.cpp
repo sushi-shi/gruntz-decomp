@@ -97,7 +97,7 @@ void CGruntzApp::ShowError() {
 }
 
 RVA(0x00080c00, 0x48)
-void CGruntzApp::ShowMessage(const char* msg, HWND hParent) {
+void CGruntzApp::DisplayMessage(const char* msg, HWND hParent) {
     strcpy(g_errorText, msg);
     DialogBoxA(m_hInstance, "MESSAGE", hParent, ErrorDialogProc);
 }

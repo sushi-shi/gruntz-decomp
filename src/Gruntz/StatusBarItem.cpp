@@ -15,12 +15,7 @@ RVA(0x0010bfa0, 0x1)
 void CStatusBarItem::Term() {}
 
 RVA(0x0010bfc0, 0xe8)
-b32 CStatusBarItem::SerializeFields(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+b32 CStatusBarItem::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }

@@ -574,7 +574,7 @@ i32 CTriggerMgr::RemoveBrickz(CBrickzLogic* event) {
 }
 
 RVA(0x00117280, 0x2ec)
-i32 CTriggerMgr::Serialize(CArchiver* archive, SerialMode mode, LogicTypeId typeId, i32 payload) {
+i32 CTriggerMgr::Archive(CArchiver* archive, i32 mode, u32 typeId, long payload) {
     if (archive == NULL) {
         return 0;
     }
@@ -587,7 +587,14 @@ i32 CTriggerMgr::Serialize(CArchiver* archive, SerialMode mode, LogicTypeId type
             while (pos != NULL) {
                 CTileTriggerSwitchLogic* logic =
                     static_cast<CTileTriggerSwitchLogic*>(m_switchLogics.GetNext(pos));
-                if (SerializeSwitchLogic(archive, SERIAL_SAVE, typeId, payload, logic) == 0) {
+                if (SerializeSwitchLogic(
+                        archive,
+                        SERIAL_SAVE,
+                        static_cast<LogicTypeId>(typeId),
+                        payload,
+                        logic
+                    )
+                    == 0) {
                     return 0;
                 }
             }
@@ -597,7 +604,14 @@ i32 CTriggerMgr::Serialize(CArchiver* archive, SerialMode mode, LogicTypeId type
             while (pos != NULL) {
                 CTileTriggerLogic* logic =
                     static_cast<CTileTriggerLogic*>(m_idleLogics.GetNext(pos));
-                if (SerializeTriggerLogic(archive, SERIAL_SAVE, typeId, payload, logic) == 0) {
+                if (SerializeTriggerLogic(
+                        archive,
+                        SERIAL_SAVE,
+                        static_cast<LogicTypeId>(typeId),
+                        payload,
+                        logic
+                    )
+                    == 0) {
                     return 0;
                 }
             }
@@ -607,7 +621,14 @@ i32 CTriggerMgr::Serialize(CArchiver* archive, SerialMode mode, LogicTypeId type
             while (pos != NULL) {
                 CTileTriggerLogic* logic =
                     static_cast<CTileTriggerLogic*>(m_timedLogics.GetNext(pos));
-                if (SerializeTriggerLogic(archive, SERIAL_SAVE, typeId, payload, logic) == 0) {
+                if (SerializeTriggerLogic(
+                        archive,
+                        SERIAL_SAVE,
+                        static_cast<LogicTypeId>(typeId),
+                        payload,
+                        logic
+                    )
+                    == 0) {
                     return 0;
                 }
             }
@@ -616,11 +637,11 @@ i32 CTriggerMgr::Serialize(CArchiver* archive, SerialMode mode, LogicTypeId type
             pos = m_brickStacks.GetHeadPosition();
             while (pos != NULL) {
                 CBrickzLogic* event = static_cast<CBrickzLogic*>(m_brickStacks.GetNext(pos));
-                if (event->Serialize(archive, SERIAL_SAVE, typeId, payload) == 0) {
+                if (event->Archive(archive, SERIAL_SAVE, typeId, payload) == 0) {
                     return 0;
                 }
             }
-            if (SaveInitialized(archive) == 0) {
+            if (Save(archive) == 0) {
                 return 0;
             }
             break;
@@ -631,9 +652,13 @@ i32 CTriggerMgr::Serialize(CArchiver* archive, SerialMode mode, LogicTypeId type
             u32 i;
             archive->Read(&n, sizeof(n));
             for (i = 0; i < n; i++) {
-                CTileTriggerSwitchLogic* logic = static_cast<CTileTriggerSwitchLogic*>(
-                    DeserializeLogic(archive, SERIAL_LOAD, typeId, payload)
-                );
+                CTileTriggerSwitchLogic* logic =
+                    static_cast<CTileTriggerSwitchLogic*>(DeserializeLogic(
+                        archive,
+                        SERIAL_LOAD,
+                        static_cast<LogicTypeId>(typeId),
+                        payload
+                    ));
                 if (logic == NULL) {
                     return 0;
                 }
@@ -641,9 +666,12 @@ i32 CTriggerMgr::Serialize(CArchiver* archive, SerialMode mode, LogicTypeId type
             }
             archive->Read(&n, sizeof(n));
             for (i = 0; i < n; i++) {
-                CTileTriggerLogic* logic = static_cast<CTileTriggerLogic*>(
-                    DeserializeLogic(archive, SERIAL_LOAD, typeId, payload)
-                );
+                CTileTriggerLogic* logic = static_cast<CTileTriggerLogic*>(DeserializeLogic(
+                    archive,
+                    SERIAL_LOAD,
+                    static_cast<LogicTypeId>(typeId),
+                    payload
+                ));
                 if (logic == NULL) {
                     return 0;
                 }
@@ -651,9 +679,12 @@ i32 CTriggerMgr::Serialize(CArchiver* archive, SerialMode mode, LogicTypeId type
             }
             archive->Read(&n, sizeof(n));
             for (i = 0; i < n; i++) {
-                CTileTriggerLogic* logic = static_cast<CTileTriggerLogic*>(
-                    DeserializeLogic(archive, SERIAL_LOAD, typeId, payload)
-                );
+                CTileTriggerLogic* logic = static_cast<CTileTriggerLogic*>(DeserializeLogic(
+                    archive,
+                    SERIAL_LOAD,
+                    static_cast<LogicTypeId>(typeId),
+                    payload
+                ));
                 if (logic == NULL) {
                     return 0;
                 }
@@ -662,13 +693,13 @@ i32 CTriggerMgr::Serialize(CArchiver* archive, SerialMode mode, LogicTypeId type
             archive->Read(&n, sizeof(n));
             for (i = 0; i < n; i++) {
                 CBrickzLogic* event = new CBrickzLogic;
-                if (event->Serialize(archive, SERIAL_LOAD, typeId, payload) == 0) {
+                if (event->Archive(archive, SERIAL_LOAD, typeId, payload) == 0) {
                     return 0;
                 }
                 event->m_owner = this;
                 m_brickStacks.AddTail(event);
             }
-            if (LoadInitialized(archive) == 0) {
+            if (Load(archive) == 0) {
                 return 0;
             }
             break;
@@ -695,43 +726,43 @@ i32 CTriggerMgr::SerializeSwitchLogic(
     switch (tag) {
         case TRIGID_SWITCH_1:
 
-            if (logic->SerializeDispatch(archive, mode, typeId, payload)) {
+            if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_SWITCH_2:
-            if (logic->SerializeDispatch(archive, mode, typeId, payload)) {
+            if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_MULTI_SWITCH_3:
-            if (logic->SerializeDispatch(archive, mode, typeId, payload)) {
+            if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_EXCLUSIVE_SWITCH_4:
-            if (logic->SerializeDispatch(archive, mode, typeId, payload)) {
+            if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_SWITCH_5:
-            if (logic->SerializeDispatch(archive, mode, typeId, payload)) {
+            if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_SECRET_SWITCH_6:
-            if (logic->SerializeDispatch(archive, mode, typeId, payload)) {
+            if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_TIME_SWITCH_7:
-            if (logic->SerializeDispatch(archive, mode, typeId, payload)) {
+            if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_CHECKPOINT_SWITCH_8:
 
-            if (logic->SerializeDispatch(archive, mode, typeId, payload) == 0) {
+            if (logic->Archive(archive, mode, typeId, payload) == 0) {
                 return 0;
             }
             break;
@@ -757,33 +788,32 @@ i32 CTriggerMgr::SerializeTriggerLogic(
 
     switch (tag) {
         case TRIGID_GIANT_ROCK_22:
-            if ((static_cast<CGiantRockLogic*>(logic))
-                    ->SerializeDispatch(archive, mode, typeId, payload)) {
+            if ((static_cast<CGiantRockLogic*>(logic))->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_TILE_TRIGGER_21:
-            if (logic->SerializeDispatch(archive, mode, typeId, payload)) {
+            if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_TIME_TRIGGER_23:
-            if (logic->SerializeDispatch(archive, mode, typeId, payload)) {
+            if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_TILE_TRIGGER_24:
-            if (logic->SerializeDispatch(archive, mode, typeId, payload)) {
+            if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_SECRET_TRIGGER_25:
-            if (logic->SerializeDispatch(archive, mode, typeId, payload)) {
+            if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
         case TRIGID_COVERED_POWERUP_26:
-            if (logic->SerializeDispatch(archive, mode, typeId, payload) == 0) {
+            if (logic->Archive(archive, mode, typeId, payload) == 0) {
                 return 0;
             }
             break;
@@ -796,7 +826,7 @@ i32 CTriggerMgr::SerializeTriggerLogic(
 #define DESERIALIZE_TRIGGER_LOGIC(base, derived)                                                   \
     {                                                                                              \
         base* obj = new derived;                                                                   \
-        if (obj->SerializeDispatch(reader, SERIAL_LOAD, typeId, payload) == 0) {                   \
+        if (obj->Archive(reader, SERIAL_LOAD, typeId, payload) == 0) {                             \
             return NULL;                                                                           \
         }                                                                                          \
         obj->SetOwner(this);                                                                       \
@@ -838,7 +868,7 @@ void* CTriggerMgr::DeserializeLogic(
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerSwitchLogic, CCheckpointTriggerSwitchLogic);
         case TRIGID_TILE_TRIGGER_21: {
             CTileTriggerLogic* obj = new CTileTriggerLogic;
-            if (obj->SerializeDispatch(reader, SERIAL_LOAD, typeId, payload) == 0) {
+            if (obj->Archive(reader, SERIAL_LOAD, typeId, payload) == 0) {
                 return NULL;
             }
             obj->SetOwner(this);
@@ -868,7 +898,7 @@ void* CTriggerMgr::DeserializeLogic(
 }
 
 RVA(0x00117e20, 0x36)
-i32 CTriggerMgr::SaveInitialized(CArchiver* archive) {
+i32 CTriggerMgr::Save(CArchiver* archive) {
     if (archive == NULL) {
         return 0;
     }
@@ -880,7 +910,7 @@ i32 CTriggerMgr::SaveInitialized(CArchiver* archive) {
 }
 
 RVA(0x00117e70, 0x36)
-i32 CTriggerMgr::LoadInitialized(CArchiver* archive) {
+i32 CTriggerMgr::Load(CArchiver* archive) {
     if (archive == NULL) {
         return 0;
     }

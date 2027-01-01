@@ -22,9 +22,7 @@ public:
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_FORTRESSFLAG;
     }
-    virtual b32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
-        OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
 };
 
 #endif // GRUNTZ_CFORTRESSFLAG_H

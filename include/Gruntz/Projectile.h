@@ -15,9 +15,7 @@ class CDirectSoundBuffer;
 
 class CProjectile : public CMovingLogic, public CWapX {
 public:
-    virtual b32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
-        OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00012960, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_PROJECTILE;

@@ -101,7 +101,7 @@ b32 CGameApp::InitInstance(
         return false;
     }
 
-    if (!m_gameWnd->CreateAndShow(&m_createStruct, this)) {
+    if (!m_gameWnd->Init(&m_createStruct, this)) {
         delete m_gameWnd;
         m_gameWnd = NULL;
         return false;

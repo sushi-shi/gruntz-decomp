@@ -74,10 +74,12 @@ public:
 
     CBattlezDlg(class CGruntzMgr* gameManager, CWnd* pParent);
 
+protected:
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
     virtual BOOL OnInitDialog() OVERRIDE;
     virtual void OnOK() OVERRIDE;
 
+public:
     class CGruntzMgr* m_gameManager;
     // @identity-TODO: unaccessed span required by m_usesCustomMap's retail offset;
     // dialog initialization and data exchange do not identify its members.
@@ -85,64 +87,70 @@ public:
     b32 m_usesCustomMap;
     CString m_worldName;
 
-    CComboBox* GetPlayerTypeControl(i32 slot);
-    CEdit* GetPlayerNameControl(i32 slot);
-    CComboBox* GetMaxGruntzControl(i32 slot);
+    CComboBox* GetTypeComboBox(i32 slot);
+    CEdit* GetNameEditCtrl(i32 slot);
+    CComboBox* GetMaxGruntzComboBox(i32 slot);
     CWnd* GetPlayerColorControl(i32 slot);
 
-    i32 SetPlayerTypeSelection(i32 slot, i32 selection);
-    i32 GetPlayerTypeSelection(i32 slot);
-    i32 GetMaxGruntzSelection(i32 slot);
-    i32 SetMaxGruntzSelection(i32 slot, i32 count);
+    void SetType(i32 slot, i32 selection);
+    i32 GetType(i32 slot);
+    i32 GetMaxGruntz(i32 slot);
+    void SetMaxGruntz(i32 slot, i32 count);
 
-    void OnMaxGruntzSelection0();
-    void OnMaxGruntzSelection1();
-    void OnMaxGruntzSelection2();
-    void OnMaxGruntzSelection3();
+protected:
+    void OnSelchangeMaxgruntz1();
+    void OnSelchangeMaxgruntz2();
+    void OnSelchangeMaxgruntz3();
+    void OnSelchangeMaxgruntz4();
 
-    void SetPlayerName(i32 slot, const char* name);
+public:
+    void SetName(i32 slot, char* name);
 
-    b32 SetPlayerColor(i32 slot, ColorTint color);
+    b32 ChangeColor(i32 slot, i32 color);
 
-    void ReadPlayerName(i32 slot);
+    void HandleNameKillfocus(i32 slot);
 
     void PaintPlayerColorControls();
 
-    void OnCustomWorld();
+protected:
+    void OnLoadCustom();
 
+public:
     void UpdatePlayerSlotEnabled(i32 slot);
     void OnPlayerOptionsChanged();
 
-    void OnPlayerTypeSelection0();
-    void OnPlayerTypeSelection1();
-    void OnPlayerTypeSelection2();
-    void OnPlayerTypeSelection3();
-
-    void OnPlayerColor0();
-    void OnPlayerColor1();
-    void OnPlayerColor2();
-    void OnPlayerColor3();
-
-    void OnWorldSelectionChange();
-
+protected:
+    void OnSelChangeType1();
+    void OnSelChangeType2();
+    void OnSelChangeType3();
+    void OnSelChangeType4();
+    void OnColor1();
+    void OnColor2();
+    void OnColor3();
+    void OnColor4();
+    void OnSelchangeMaplist();
     void OnMeasureItem(i32 nIDCtl, MEASUREITEMSTRUCT* lpmis);
-
     void OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis);
 
+public:
     i32 UnusedMsgHandler();
 
-    void OnPlayerNameChange0();
-    void OnPlayerNameChange1();
-    void OnPlayerNameChange2();
-    void OnPlayerNameChange3();
+protected:
+    void OnChangeName1();
+    void OnChangeName2();
+    void OnChangeName3();
+    void OnChangeName4();
 
-    void HandlePlayerNameChange(i32 slot);
+public:
+    void HandleNameChange(i32 slot);
 
-    void OnPlayerNameKillFocus0();
-    void OnPlayerNameKillFocus1();
-    void OnPlayerNameKillFocus2();
-    void OnPlayerNameKillFocus3();
+protected:
+    void OnKillfocusName1();
+    void OnKillfocusName2();
+    void OnKillfocusName3();
+    void OnKillfocusName4();
 
+public:
     void OnPaint();
 
     MFC_MESSAGE_MAP_CLASS(CBattlezDlg)
@@ -157,8 +165,10 @@ public:
 
     CBattlezDlgCustom(CWnd* pParent);
 
+protected:
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
 
+public:
     void OnDblclkCustomMapList();
 
     CString m_customName;
@@ -174,11 +184,12 @@ public:
 
     CBattlezDlgColors(class CGruntzMgr* gameManager, i32 slotIndex, b32 networked, CWnd* pParent);
 
+protected:
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
-
     void OnMeasureItem(i32 nIDCtl, MEASUREITEMSTRUCT* lpmis);
     void OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis);
 
+public:
     void OnOkCommand();
 
     class CGruntzMgr* m_gameManager;
@@ -286,10 +297,11 @@ public:
 
     CCheckpointDlg(CWnd* pParent);
 
+protected:
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
+    void OnAgain();
 
-    void OnToggleCheckpointPrompts();
-
+public:
     DECLARE_MESSAGE_MAP()
 };
 

@@ -58,9 +58,9 @@ public:
     b32 AreMultiSwitchLinksActive();
     b32 AreCheckpointSwitchLinksActive();
 
-    b32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    b32 SaveState(CArchiver* s);
-    b32 LoadState(CArchiver* s);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    b32 Save(CArchiver* s);
+    b32 Load(CArchiver* s);
 
     i32 GetTileX() const {
         return m_tileX;
@@ -112,7 +112,6 @@ class CTileExclusiveTriggerSwitchLogic : public CTileTriggerSwitchLogic {
 public:
     virtual b32 SetDown() OVERRIDE;
 
-public:
     CTileExclusiveTriggerSwitchLogic();
 };
 
@@ -120,7 +119,6 @@ class CTileSecretTriggerSwitchLogic : public CTileTriggerSwitchLogic {
 public:
     virtual b32 SetDown() OVERRIDE;
 
-public:
     CTileSecretTriggerSwitchLogic();
 };
 
@@ -128,10 +126,8 @@ class CTileTimeTriggerSwitchLogic : public CTileTriggerSwitchLogic {
 public:
     virtual b32 SetDown() OVERRIDE;
 
-public:
     virtual b32 SetUp() OVERRIDE;
 
-public:
     CTileTimeTriggerSwitchLogic();
 };
 
@@ -139,10 +135,8 @@ class CCheckpointTriggerSwitchLogic : public CTileTriggerSwitchLogic {
 public:
     virtual b32 SetDown() OVERRIDE;
 
-public:
     virtual b32 SetUp() OVERRIDE;
 
-public:
     CCheckpointTriggerSwitchLogic();
 
     virtual b32 BuildSmall(

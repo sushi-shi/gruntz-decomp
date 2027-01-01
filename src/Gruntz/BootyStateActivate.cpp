@@ -2430,12 +2430,7 @@ i32 CMultiBootyState::OnKeyDown(i32, long) {
 }
 
 RVA(0x0001f940, 0x4c)
-i32 CSound::PlayIfElapsed(
-    i32 volumePercent,
-    i32 panPercent,
-    i32 frequencyOffsetPercent,
-    b32 looping
-) {
+i32 CSound::Play(i32 volumePercent, i32 panPercent, i32 frequencyOffsetPercent, b32 looping) {
     return PlaySoundCueIfElapsed(this, volumePercent, panPercent, frequencyOffsetPercent, looping);
 }
 

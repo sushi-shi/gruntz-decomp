@@ -15,7 +15,7 @@ CGameWnd::CGameWnd() {
 }
 
 RVA(0x0013cf20, 0x8f)
-b32 CGameWnd::CreateAndShow(CREATESTRUCTA* pParams, CGameApp* pOwner) {
+b32 CGameWnd::Init(CREATESTRUCTA* pParams, CGameApp* pOwner) {
     if (!pParams) {
         return false;
     }

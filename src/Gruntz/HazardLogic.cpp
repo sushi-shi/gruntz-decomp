@@ -514,15 +514,10 @@ i32 CRollingBall::Idle() {
 }
 
 RVA(0x000b0fe0, 0x1ab)
-b32 CRollingBall::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CRollingBall::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
 
-    m_lifeTimer.Serialize(ar, mode, typeId, object);
+    m_lifeTimer.Archive(ar, mode, typeId, object);
 
     switch (mode) {
         case SERIAL_SAVE:
@@ -708,12 +703,7 @@ i32 CSpotLight::UpdateHolding() {
 }
 
 RVA(0x000b2050, 0x295)
-b32 CSpotLight::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CSpotLight::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     CGruntzMgr* reg = g_gameReg;
     CWap* world = reg->World();
@@ -908,12 +898,7 @@ i32 CKitchenSlime::Idle() {
 }
 
 RVA(0x000b2ff0, 0x11b)
-b32 CKitchenSlime::SerializeDispatch(
-    CArchiver* stream,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CKitchenSlime::Archive(CArchiver* stream, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_SAVE:
             stream->Write(&m_speed, sizeof(m_speed));
@@ -1360,8 +1345,8 @@ CUFO::CUFO(CDynamic* obj) : CPathHazard(obj) {
 }
 
 RVA(0x000b4c40, 0x4b)
-b32 CUFO::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object) {
-    if (!CPathHazard::SerializeDispatch(ar, mode, typeId, object)) {
+b32 CUFO::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+    if (!CPathHazard::Archive(ar, mode, typeId, object)) {
         return false;
     }
     if (mode == SERIAL_POSTLOAD) {
@@ -1372,13 +1357,8 @@ b32 CUFO::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, 
 }
 
 RVA(0x000b4cb0, 0x56)
-b32 CRainCloud::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
-    if (!CPathHazard::SerializeDispatch(ar, mode, typeId, object)) {
+b32 CRainCloud::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+    if (!CPathHazard::Archive(ar, mode, typeId, object)) {
         return false;
     }
     if (mode == SERIAL_POSTLOAD) {
@@ -1389,15 +1369,10 @@ b32 CRainCloud::SerializeDispatch(
 }
 
 RVA(0x000b4d30, 0x287)
-b32 CPathHazard::SerializeDispatch(
-    CArchiver* stream,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CPathHazard::Archive(CArchiver* stream, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(stream, mode, typeId, object)
-    m_waypointPauseTimer.Serialize(stream, mode, typeId, object);
-    m_flashTimer.Serialize(stream, mode, typeId, object);
+    m_waypointPauseTimer.Archive(stream, mode, typeId, object);
+    m_flashTimer.Archive(stream, mode, typeId, object);
     switch (mode) {
         case SERIAL_SAVE: {
             stream->Write(&m_speed, sizeof(m_speed));

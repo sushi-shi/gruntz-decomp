@@ -24,13 +24,12 @@ public:
 
     virtual void Term() OVERRIDE;
 
-    virtual i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
-        OVERRIDE;
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
 
     i32 BuildCellAttributes(i32 width, i32 height);
 
     CPtrArray m_arr;
-    // @identity-TODO: BuildCellAttributes zeroes this word and SerializeDispatch
+    // @identity-TODO: BuildCellAttributes zeroes this word and Archive
     // streams it; cell lookup and occupancy operations never consume it.
     i32 m_reserved90;
 };

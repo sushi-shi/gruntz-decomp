@@ -11,7 +11,7 @@
 
 class CTimeBomb : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
+    virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x00012a20, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_TIMEBOMB;

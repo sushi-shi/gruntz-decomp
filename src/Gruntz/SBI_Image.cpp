@@ -78,7 +78,7 @@ b32 CSBI_Image::Draw() {
 }
 
 RVA(0x000e6e40, 0x17c)
-b32 CSBI_Image::SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+b32 CSBI_Image::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
@@ -96,7 +96,7 @@ b32 CSBI_Image::SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId type
             break;
     }
 
-    if (!CStatusBarItem::SerializeFields(ar, mode, typeId, payload)) {
+    if (!CStatusBarItem::Archive(ar, mode, typeId, payload)) {
         return false;
     }
     return true;

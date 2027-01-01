@@ -16,8 +16,7 @@ public:
         return LOGIC_CURSORSNAPSPRITE;
     }
     RVA(0x00011880, 0x47)
-    virtual b32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     CCursorSnapSprite() {}

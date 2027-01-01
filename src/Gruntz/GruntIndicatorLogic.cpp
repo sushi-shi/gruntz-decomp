@@ -108,8 +108,9 @@ void CGruntSelectedSprite::BuildStateMap() {
 }
 
 RVA(0x0007e9c0, 0x16)
-b32 CGruntSelectedSprite::BindToGrunt(GruntIdentity identity) {
-    m_gruntIdentity = identity;
+b32 CGruntSelectedSprite::Init(CPoint identity) {
+    m_gruntIdentity.m_playerIndex = identity.x;
+    m_gruntIdentity.m_unitIndex = identity.y;
     return true;
 }
 
@@ -125,12 +126,7 @@ i32 CGruntSelectedSprite::Idle() {
 }
 
 RVA(0x0007ea70, 0x6f)
-i32 CGruntSelectedSprite::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+i32 CGruntSelectedSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_gruntIdentity, sizeof(m_gruntIdentity));
@@ -181,8 +177,9 @@ void CGruntHealthSprite::BuildStateMap() {
 }
 
 RVA(0x0007f0d0, 0x6e)
-b32 CGruntHealthSprite::BindToGrunt(GruntIdentity identity, i32 displayedValue) {
-    m_gruntIdentity = identity;
+b32 CGruntHealthSprite::Init(CPoint identity, i32 displayedValue) {
+    m_gruntIdentity.m_playerIndex = identity.x;
+    m_gruntIdentity.m_unitIndex = identity.y;
     m_object->SetImageFrame(MeterFrame(displayedValue));
     m_displayedValue = displayedValue;
     return true;
@@ -213,12 +210,7 @@ i32 CGruntHealthSprite::Idle() {
 }
 
 RVA(0x0007f270, 0xa3)
-i32 CGruntHealthSprite::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+i32 CGruntHealthSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_gruntIdentity, sizeof(m_gruntIdentity));
@@ -264,8 +256,9 @@ void CGruntToySprite::BuildStateMap() {
 }
 
 RVA(0x0007f920, 0x21)
-b32 CGruntToySprite::BindToGrunt(GruntIdentity identity) {
-    m_gruntIdentity = identity;
+b32 CGruntToySprite::Init(CPoint identity) {
+    m_gruntIdentity.m_playerIndex = identity.x;
+    m_gruntIdentity.m_unitIndex = identity.y;
     m_wwdObject->Show();
     return true;
 }
@@ -290,12 +283,7 @@ i32 CGruntToySprite::Idle() {
 }
 
 RVA(0x0007fa20, 0x89)
-i32 CGruntToySprite::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+i32 CGruntToySprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_gruntIdentity, sizeof(m_gruntIdentity));
@@ -380,8 +368,9 @@ void CGruntPowerupSprite::BuildStateMap() {
 }
 
 RVA(0x00080380, 0x6c)
-b32 CGruntPowerupSprite::BindToGrunt(GruntIdentity identity, i32 powerupId) {
-    m_gruntIdentity = identity;
+b32 CGruntPowerupSprite::Init(CPoint identity, i32 powerupId) {
+    m_gruntIdentity.m_playerIndex = identity.x;
+    m_gruntIdentity.m_unitIndex = identity.y;
     m_powerupId = powerupId;
     CShadeTable* shadeTable = g_gameReg->GetLightFxMgr()->GetShadeTable(powerupId);
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, shadeTable);
@@ -405,12 +394,7 @@ i32 CGruntPowerupSprite::Idle() {
 }
 
 RVA(0x00080490, 0xbe)
-i32 CGruntPowerupSprite::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+i32 CGruntPowerupSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {
         case SERIAL_SAVE:

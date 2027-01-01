@@ -30,7 +30,7 @@ public:
         return false;
     }
 
-    void ShowMessage(const char* msg, HWND hParent);
+    void DisplayMessage(const char* msg, HWND hParent);
     virtual CGameMgr* OnCreateGameManager() OVERRIDE;
     static BOOL CALLBACK ErrorDialogProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 };

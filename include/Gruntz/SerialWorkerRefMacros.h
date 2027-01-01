@@ -80,7 +80,7 @@
     if (strlen(buf) != 0) {                                                                        \
         i32 i = idx;                                                                               \
         out = 0;                                                                                   \
-        reg->GetImageRegistry()->m_imageSetsByName.Lookup(buf, out);                               \
+        reg->GetImageRegistry()->m_imageSetsByName.GetSound(buf, out);                             \
         CImageSet* gm = static_cast<CImageSet*>(out);                                              \
         CImage* r = gm != 0 ? gm->GetAt(i) : 0;                                                    \
         field = r;                                                                                 \
@@ -93,7 +93,7 @@
     s->Read(buf, SERIAL_NAME_LEN);                                                                 \
     if (strlen(buf) != 0) {                                                                        \
         out = 0;                                                                                   \
-        reg->GetImageRegistry()->m_imageSetsByName.Lookup(buf, out);                               \
+        reg->GetImageRegistry()->m_imageSetsByName.GetSound(buf, out);                             \
         field = static_cast<CImageSet*>(out);                                                      \
     } else {                                                                                       \
         field = 0;                                                                                 \

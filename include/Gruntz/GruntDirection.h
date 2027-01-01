@@ -26,7 +26,7 @@ GZ_ENUM_FORWARD(LogicTypeId);
 
 class CDirection {
 public:
-    i32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
 
     i32 m_row;
     i32 m_column;

@@ -235,9 +235,7 @@ public:
     virtual ~CGrunt() OVERRIDE {
         Term();
     }
-    virtual i32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
-        OVERRIDE;
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x0000f2a0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNT;
@@ -766,7 +764,7 @@ public:
     i32 UsingScroll();
     i32 Save(CArchiver* ar);
 
-    i32 LoadStateRecord(CArchiver* ar);
+    i32 Load(CArchiver* ar);
     i32 Select();
     void StopVehicleLoopSound();
     void StopPowerupLoopSound();

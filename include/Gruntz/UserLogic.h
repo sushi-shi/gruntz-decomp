@@ -34,7 +34,7 @@ class CUserBase {
 public:
     virtual ~CUserBase() {}
     RVA(0x000087d0, 0x8)
-    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) {
+    virtual i32 Archive(CArchiver*, i32, u32, long) {
         return 1;
     }
     RVA(0x000087f0, 0x3)
@@ -53,7 +53,7 @@ public:
     CUserLogic(EInlineBase) {}
     CUserLogic(CDynamic* obj);
     CUserLogic(CDynamic* obj, EInlineBase);
-    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
+    virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x00008840, 0x4)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_NONE;
@@ -194,25 +194,25 @@ typedef i32 (CUserLogic::*CActHandler)();
     m_object->m_area.bottom = 0;
 
 #define SERIALIZE_USER_LOGIC_OR_RETURN(ar, mode, typeId, object)                                   \
-    if (!CUserLogic::SerializeDispatch(ar, mode, typeId, object)) {                                \
+    if (!CUserLogic::Archive(ar, mode, typeId, object)) {                                          \
         return 0;                                                                                  \
     }
 
 #define SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)                         \
     SERIALIZE_USER_LOGIC_OR_RETURN(ar, mode, typeId, object)                                       \
-    return SerializeAnimationState(ar, mode, typeId, object) != 0;
+    return CWapX::Archive(ar, mode, typeId, object) != 0;
 
 #define SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)               \
     SERIALIZE_USER_LOGIC_OR_RETURN(ar, mode, typeId, object)                                       \
-    if (!SerializeAnimationState(ar, mode, typeId, object)) {                                      \
+    if (!CWapX::Archive(ar, mode, typeId, object)) {                                               \
         return 0;                                                                                  \
     }
 
 #define SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM(baseAr, stateAr, mode, typeId, object)       \
-    if (!CUserLogic::SerializeDispatch(baseAr, mode, typeId, object)) {                            \
+    if (!CUserLogic::Archive(baseAr, mode, typeId, object)) {                                      \
         return 0;                                                                                  \
     }                                                                                              \
-    return SerializeAnimationState(stateAr, mode, typeId, object) != 0;
+    return CWapX::Archive(stateAr, mode, typeId, object) != 0;
 
 #define SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM_OR_RETURN(                                   \
     baseAr,                                                                                        \
@@ -221,10 +221,10 @@ typedef i32 (CUserLogic::*CActHandler)();
     typeId,                                                                                        \
     object                                                                                         \
 )                                                                                                  \
-    if (!CUserLogic::SerializeDispatch(baseAr, mode, typeId, object)) {                            \
+    if (!CUserLogic::Archive(baseAr, mode, typeId, object)) {                                      \
         return 0;                                                                                  \
     }                                                                                              \
-    if (!SerializeAnimationState(stateAr, mode, typeId, object)) {                                 \
+    if (!CWapX::Archive(stateAr, mode, typeId, object)) {                                          \
         return 0;                                                                                  \
     }
 
@@ -273,12 +273,7 @@ public:
     RVA(0x00008be0, 0x1)
     ~CWapX() {}
 
-    i32 SerializeAnimationState(
-        CArchiver* archive,
-        SerialMode mode,
-        LogicTypeId unusedTypeId,
-        CDynamic* object
-    );
+    i32 Archive(CArchiver* archive, i32 mode, u32 unusedTypeId, long object);
 
     void SetAni(class CAni* animation, i32 advanceImmediately);
 
@@ -333,9 +328,7 @@ public:
         return LOGIC_TILETRIGGER;
     }
     RVA(0x000111f0, 0x47)
-    virtual i32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
-        OVERRIDE {
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
 

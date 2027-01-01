@@ -105,7 +105,7 @@ rva	size	name	owner	class
 0x00229e68	0xc	?s_gruntDirSouthEast_229e68@@3UGruntDirectionCell@@A	customleveldlg	copy
 0x00229e78	0xc	?s_gruntDirCenter_229e78@@3UGruntDirectionCell@@A	customleveldlg	copy
 0x00229e88	0xc	?s_gruntDirSouthWest_229e88@@3UGruntDirectionCell@@A	customleveldlg	copy
-0x00229e94	0x1	_?$S@?4??DoDataExchange@CBattlezDlgCustom@@UAEXPAVCDataExchange@@@Z@4EA$S	customleveldlg	copy
+0x00229e94	0x1	_?$S@?4??DoDataExchange@CBattlezDlgCustom@@MAEXPAVCDataExchange@@@Z@4EA$S	customleveldlg	copy
 0x00229eb8	0xc	?s_gruntDirEast_229eb8@@3UGruntDirectionCell@@A	bootystateactivate	copy
 0x00229ec8	0xc	?s_gruntDirNorth_229ec8@@3UGruntDirectionCell@@A	bootystateactivate	copy
 0x00229ed8	0xc	?s_gruntDirSouth_229ed8@@3UGruntDirectionCell@@A	bootystateactivate	copy

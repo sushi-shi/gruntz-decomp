@@ -19,7 +19,7 @@ public:
     virtual i32 OnEnter(i32 unused) OVERRIDE;
     virtual i32 OnExit(i32 unused) OVERRIDE;
     virtual i32 OnRestore() OVERRIDE;
-    i32 RedrawPreview();
+    virtual i32 OnRebuild() OVERRIDE;
     virtual i32 OnKeyDown(i32 virtualKey, long unused) OVERRIDE;
     virtual i32 OnLButtonDown(u16 unused, i32 x, i32 y) OVERRIDE;
 

@@ -221,15 +221,10 @@ i32 CObjectDropper::Idle() {
 }
 
 RVA(0x000c6680, 0x1b4)
-b32 CObjectDropper::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CObjectDropper::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
 
-    m_dropTiming.Serialize(ar, mode, typeId, object);
+    m_dropTiming.Archive(ar, mode, typeId, object);
 
     switch (mode) {
         case SERIAL_SAVE:
@@ -373,12 +368,7 @@ i32 CDroppedObject::Hit() {
 }
 
 RVA(0x000c73a0, 0xb5)
-b32 CDroppedObject::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CDroppedObject::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {
         case SERIAL_SAVE:
@@ -448,12 +438,7 @@ i32 CDroppedObjectShadow::Idle() {
 }
 
 RVA(0x000c7b40, 0x76)
-b32 CDroppedObjectShadow::SerializeDispatch(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+b32 CDroppedObjectShadow::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode == SERIAL_POSTLOAD) {
         m_object->SetDrawFill(

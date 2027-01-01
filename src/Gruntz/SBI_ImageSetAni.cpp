@@ -157,12 +157,7 @@ void CSBI_ImageSetAni::SetRange(i32 start, i32 end, i32 frameStep, b32 looping, 
 }
 
 RVA(0x000e7cd0, 0xf8)
-b32 CSBI_ImageSetAni::SerializeFields(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+b32 CSBI_ImageSetAni::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
@@ -187,7 +182,7 @@ b32 CSBI_ImageSetAni::SerializeFields(
             ar->Write(&m_frameStart, sizeof(m_frameStart));
             break;
     }
-    if (!CSBI_ImageSet::SerializeFields(ar, mode, typeId, payload)) {
+    if (!CSBI_ImageSet::Archive(ar, mode, typeId, payload)) {
         return false;
     }
     return true;

@@ -66,7 +66,7 @@ void CMultiPlayer::Term() {
 }
 
 RVA(0x000c0c20, 0x3f)
-void CMultiPlayer::ClearSyncState() {
+void CMultiPlayer::Reset() {
     m_isDraining = false;
     m_drainSequence = 0;
     m_latency = 0;

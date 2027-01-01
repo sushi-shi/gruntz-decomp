@@ -18,9 +18,7 @@ public:
         return LOGIC_ANICYCLE;
     }
     RVA(0x0000f470, 0x47)
-    virtual i32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
-        OVERRIDE {
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
 
@@ -29,7 +27,7 @@ public:
 
     static void BuildStateMap();
 
-    i32 AdvanceAnim();
+    i32 Wait();
 };
 
 #endif // GRUNTZ_CANICYCLE_H

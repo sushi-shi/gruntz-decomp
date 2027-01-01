@@ -11,9 +11,7 @@ class CArchiver;
 
 class CDroppedObjectShadow : public CUserLogic, public CWapX {
 public:
-    virtual b32
-    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
-        OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00012620, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_DROPPEDOBJECTSHADOW;

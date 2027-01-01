@@ -477,7 +477,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             } else {
                 CSound* soundCue = cueRecord->PickCue();
                 if (soundCue != NULL) {
-                    soundCue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+                    soundCue->Play(g_soundVolumePercent, 0, 0, false);
                 }
             }
         }
@@ -621,12 +621,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
 }
 
 RVA(0x0015c900, 0x5c)
-i32 CAniAdvanceCursor::SerializeDispatch(
-    CArchiver* archive,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CDynamic* object
-) {
+i32 CAniAdvanceCursor::Archive(CArchiver* archive, i32 mode, u32 typeId, long object) {
     if (archive == NULL) {
         return 0;
     }

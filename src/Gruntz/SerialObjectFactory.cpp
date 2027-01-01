@@ -366,8 +366,7 @@ i32 __cdecl GameSerializationCallback(
     }
 
     // byte-evidenced: the reconstructed serializer family uses an i32 payload slot.
-    return g_gameReg->SerializeGameState(archive, mode, typeId, reinterpret_cast<i32>(payload))
-           != 0;
+    return g_gameReg->Archive(archive, mode, typeId, reinterpret_cast<i32>(payload)) != 0;
 }
 
 RVA_COMPGEN(0x0000f2c0, 0x1e, ??_GCGrunt@@UAEPAXI@Z)

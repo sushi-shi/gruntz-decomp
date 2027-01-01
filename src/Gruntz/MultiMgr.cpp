@@ -81,7 +81,7 @@ void CMultiMgr::Term() {
         slot->m_peerWindowBase = 0;
         slot->m_owner = NULL;
         slot->ClearRecords();
-        slot->ClearDrainAcks();
+        slot->Clear();
         slot->ClearSequenceSet(slot->ReceivedAhead());
         slot->ClearSequenceSet(slot->PeerReceivedAhead());
     }
@@ -104,7 +104,7 @@ void CMultiMgr::Term() {
 }
 
 RVA(0x000bf120, 0x11)
-void CMultiPlayer::ClearDrainAcks() {
+void CMultiPlayer::Clear() {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         m_drainAckFlags[i] = 0;
     }
@@ -117,7 +117,7 @@ void CMultiMgr::Reset() {
     m_sequence = 0;
     i32 i;
     for (i = 0; i < 4; i++) {
-        m_slots[i].ClearSyncState();
+        m_slots[i].Reset();
     }
 
     for (i = 0; i < 0x80; i++) {
@@ -482,7 +482,7 @@ i32 CMultiMgr::SendRecord(CMultiPlayer* slot, i32 sequence) {
 }
 
 RVA(0x000bfff0, 0x5d)
-CMultiPlayer* CMultiMgr::CreateSlot(i32 index, NetSlotState state) {
+CMultiPlayer* CMultiMgr::AddPlayer(i32 index, i32 state) {
     if (index < 0 || index >= PLAYER_SLOT_COUNT) {
         return NULL;
     }
@@ -537,7 +537,7 @@ void CMultiMgr::CheckDroppedPlayers() {
         i32 slotsRemaining = 4;
         do {
             if (slot && slot->m_state == NETSLOT_ACTIVE) {
-                slot->ClearSyncState();
+                slot->Reset();
                 CPlayerSlot* player = slot->GetPlayer();
                 slot->m_state = NETSLOT_DONE;
                 player->m_dropped = true;
@@ -550,7 +550,7 @@ void CMultiMgr::CheckDroppedPlayers() {
         do {
             if (slot && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() != false
                 && m_sequence > slot->m_drainSequence + 2) {
-                slot->ClearSyncState();
+                slot->Reset();
                 CPlayerSlot* player = slot->GetPlayer();
                 slot->m_state = NETSLOT_DONE;
                 player->m_dropped = true;

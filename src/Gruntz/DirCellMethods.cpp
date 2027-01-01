@@ -110,7 +110,7 @@ void GruntDirectionCell::RotateCounterclockwise(i32 steps) {
 }
 
 RVA(0x0003c8f0, 0x76)
-b32 CDirection::Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object) {
+b32 CDirection::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_row, sizeof(m_row));

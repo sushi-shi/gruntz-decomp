@@ -45,8 +45,7 @@ public:
         Term();
     }
 
-    virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
-        OVERRIDE;
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual i32 Draw() OVERRIDE;
 
     virtual i32 Init(
@@ -62,7 +61,7 @@ public:
 
     i32 SetHeadShading(ShadeMode shadeMode, CShadeTable* shadeTable);
 
-    i32 SetDisplayState(i32 state);
+    i32 SetState(i32 state);
 
     i32 m_displayState;
 };
@@ -94,8 +93,7 @@ public:
         Term();
     }
 
-    virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
-        OVERRIDE;
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual void Term() OVERRIDE;
     virtual i32 Update(unsigned long deltaMs) OVERRIDE;
     virtual i32 Draw() OVERRIDE;
@@ -151,8 +149,7 @@ public:
         Term();
     }
 
-    virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
-        OVERRIDE;
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual i32 Init(
         CGruntzStatusBar* owner,
         CWap* host,
@@ -200,8 +197,7 @@ public:
         Term();
     }
 
-    virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
-        OVERRIDE;
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual void Term() OVERRIDE;
     virtual i32 Update(unsigned long deltaMs) OVERRIDE;
     virtual i32 Draw() OVERRIDE;
