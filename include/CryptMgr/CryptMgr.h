@@ -1,8 +1,7 @@
-#ifndef GRUNTZ_CRYPTO_CRYPTMGR_H
-#define GRUNTZ_CRYPTO_CRYPTMGR_H
+#if !defined(_CRYPTMGR_H_)
+#define _CRYPTMGR_H_
 
-class istream;
-class ostream;
+#include <iostream.h>
 
 class CCryptMgr {
 public:
@@ -10,9 +9,13 @@ public:
     CCryptMgr(char* key);
     ~CCryptMgr();
 
-    void SetKey(const char* key);
+    void SetKey(const char* key); // Max of 56 characters
+
+    // if using fstreams be sure to open them in binary mode
     void Encrypt(istream& is, ostream& os);
+
+    // if using fstreams be sure to open them in binary mode
     void Decrypt(istream& is, ostream& os);
 };
 
-#endif // GRUNTZ_CRYPTO_CRYPTMGR_H
+#endif

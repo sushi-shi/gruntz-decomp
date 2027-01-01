@@ -1,0 +1,60 @@
+list	key	verdict	note
+globals	0x0021aeb0	ok	renamed to bf_P, the name of the surviving file and of NOLF's CryptMgr.lib
+globals	0x0021aef8	ok	renamed to bf_S, the name of the surviving file and of NOLF's CryptMgr.lib
+globals	0x0021bef8	ok	renamed to bf_P_Orig, the name of the surviving file and of NOLF's CryptMgr.lib
+globals	0x0021bf40	ok	renamed to bf_S_Orig, the name of the surviving file and of NOLF's CryptMgr.lib
+names	file:Blowfish.h	proven	lineage src-libs-cryptmgr-blowfish-h: the surviving header, word for word
+names	function:Blowfish_decipher	proven	surviving blowfish.cpp and the symbols of NOLF's and AVP2's CryptMgr.lib (?Blowfish_encipher@@YAXPAK0@Z)
+names	function:Blowfish_encipher	proven	surviving blowfish.cpp and the symbols of NOLF's and AVP2's CryptMgr.lib (?Blowfish_encipher@@YAXPAK0@Z)
+names	function:InitializeBlowfish	proven	surviving blowfish.cpp and the symbol ?InitializeBlowfish@@YAFQAEF@Z of NOLF's and AVP2's CryptMgr.lib; the const char* key was our own guess
+names	file:BlowfishApi.h	todo	deleted: nothing included it, and BitStreamBlowfishEncode, its one own declaration, exists nowhere
+names	file:BlowfishPi.h	todo	deleted: the tables stand in blowfish.cpp, as the surviving file has them
+names	macro:BF_PI_P_INIT	rename:bf_P	applied: our macro for the table the surviving file writes out twice
+names	macro:BF_PI_S_INIT	rename:bf_S	applied: our macro for the table the surviving file writes out twice
+names	file:CryptMgr.h	proven	lineage src-libs-cryptmgr-cryptmgr-h: the surviving header, word for word
+names	method:CCryptMgr::SetKey	proven	surviving cryptmgr.h; symbol ?SetKey@CCryptMgr@@QAEXPBD@Z in NOLF's CryptMgr.lib
+names	file:Blowfish.cpp	proven	lineage src-libs-cryptmgr-blowfish-cpp; NOLF's debug library names C:\\proj\\NOLF\\lt2\\lithshared\\cryptmgr\\blowfish.cpp
+names	field:aword::m_byte0@Blowfish.cpp	rename:byte0	applied: the surviving text has byte[4] and byte0 to byte3 without m_
+names	field:aword::m_byte1@Blowfish.cpp	rename:byte1	applied: the surviving text has byte[4] and byte0 to byte3 without m_
+names	field:aword::m_byte2@Blowfish.cpp	rename:byte2	applied: the surviving text has byte[4] and byte0 to byte3 without m_
+names	field:aword::m_byte3@Blowfish.cpp	rename:byte3	applied: the surviving text has byte[4] and byte0 to byte3 without m_
+names	field:aword::m_byte@Blowfish.cpp	rename:byte	applied: the surviving text has byte[4] and byte0 to byte3 without m_
+names	field:aword::m_word@Blowfish.cpp	rename:word	applied: the surviving text
+names	field:aword@Blowfish.cpp	rename:w	applied: the bit fields stand in the member w of the surviving union
+names	global:s_bf_P@Blowfish.cpp	rename:bf_P	applied: surviving text, and _bf_P in NOLF's CryptMgr.lib
+names	global:s_bf_P_Orig@Blowfish.cpp	rename:bf_P_Orig	applied: surviving text, and _bf_P_Orig in NOLF's CryptMgr.lib
+names	global:s_bf_S@Blowfish.cpp	rename:bf_S	applied: surviving text, and _bf_S in NOLF's CryptMgr.lib
+names	global:s_bf_S_Orig@Blowfish.cpp	rename:bf_S_Orig	applied: surviving text, and _bf_S_Orig in NOLF's CryptMgr.lib
+names	macro:S@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
+names	macro:bf_N@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
+names	union:aword@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
+names	file:CryptMgr.cpp	proven	lineage src-libs-cryptmgr-cryptmgr-cpp; NOLF's debug library names C:\\proj\\NOLF\\lt2\\lithshared\\cryptmgr\\CryptMgr.cpp
+constants	unparsed:BlowfishPi.h	keep	the digits of pi of Blowfish's initial tables; they stand in blowfish.cpp now
+constants	extent:c:@U@aword@FI@m_byte	keep	surviving blowfish.cpp, word for word
+constants	extent:c:Blowfish.cpp@s_bf_P/via:+[1]	keep	surviving blowfish.cpp, word for word
+constants	extent:c:Blowfish.cpp@s_bf_P_Orig/via:+[1]	keep	surviving blowfish.cpp, word for word
+constants	extent:c:Blowfish.cpp@s_bf_S	keep	surviving blowfish.cpp, word for word
+constants	extent:c:Blowfish.cpp@s_bf_S_Orig	keep	surviving blowfish.cpp, word for word
+constants	index:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@key/via:%[0]/+[1]	keep	surviving blowfish.cpp, word for word
+constants	index:c:Blowfish.cpp@s_bf_P	keep	surviving blowfish.cpp, word for word
+constants	index:c:Blowfish.cpp@s_bf_P/via:+[1]	keep	surviving blowfish.cpp, word for word
+constants	nodest:Blowfish.cpp:InitializeBlowfish(const char *, i16):trivial-function-literal	keep	surviving blowfish.cpp, word for word
+constants	operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@i	keep	surviving blowfish.cpp, word for word
+constants	operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@i/via:+[1]	keep	surviving blowfish.cpp, word for word
+constants	operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j	keep	surviving blowfish.cpp, word for word
+constants	preprocessor:Blowfish.cpp	keep	surviving blowfish.cpp, word for word
+constants	return:c:@F@InitializeBlowfish#*1C#S#	keep	surviving blowfish.cpp, word for word
+constants	value:c:@U@aword@FI@m_word	keep	surviving blowfish.cpp, word for word
+constants	value:c:@U@aword@S@Blowfish.cpp@486@FI@m_byte0	keep	surviving blowfish.cpp, word for word
+constants	value:c:@U@aword@S@Blowfish.cpp@486@FI@m_byte1	keep	surviving blowfish.cpp, word for word
+constants	value:c:@U@aword@S@Blowfish.cpp@486@FI@m_byte2	keep	surviving blowfish.cpp, word for word
+constants	value:c:@U@aword@S@Blowfish.cpp@486@FI@m_byte3	keep	surviving blowfish.cpp, word for word
+constants	value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@i/via:+=	keep	surviving blowfish.cpp, word for word
+constants	value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j/via:%[0]/+[1]	keep	surviving blowfish.cpp, word for word
+constants	value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j/via:+=	keep	surviving blowfish.cpp, word for word
+constants	extent:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@buf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+constants	extent:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@tbuf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+constants	extent:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#@buf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+constants	index:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@buf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+constants	index:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#@buf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+constants	value:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@n	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes

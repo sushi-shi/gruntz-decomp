@@ -1,10 +1,12 @@
-#ifndef GRUNTZ_UTILS_BLOWFISH_H
-#define GRUNTZ_UTILS_BLOWFISH_H
+#if !defined(_BLOWFISH_H_)
+#define _BLOWFISH_H_
 
-#include <Ints.h>
+#define UWORD_32bits unsigned long
+#define UWORD_16bits unsigned short
+#define UBYTE_08bits unsigned char
 
-void Blowfish_encipher(u32* xl, u32* xr);
-void Blowfish_decipher(u32* xl, u32* xr);
-i16 InitializeBlowfish(const char* key, i16 keybytes);
+short InitializeBlowfish(UBYTE_08bits key[], short keybytes);
+void Blowfish_encipher(UWORD_32bits* xl, UWORD_32bits* xr);
+void Blowfish_decipher(UWORD_32bits* xl, UWORD_32bits* xr);
 
-#endif // GRUNTZ_UTILS_BLOWFISH_H
+#endif
