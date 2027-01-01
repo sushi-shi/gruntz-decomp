@@ -1961,8 +1961,8 @@ i32 CGruntMgr::GruntUsingItem(
 
     TileCollisionKind cellType = grid->LookupTile(tileX, tileY);
 
-    i32 px = tileX * TILE_SIZE_PX + TILE_HALF_PX;
     i32 py = tileY * TILE_SIZE_PX + TILE_HALF_PX;
+    i32 px = tileX * TILE_SIZE_PX + TILE_HALF_PX;
 
     switch (toolType) {
         case PICKUP_SHOVEL:
@@ -2477,10 +2477,8 @@ CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
     }
     RECT rc = AttackTileNeighborhood(w);
     if (best) {
-        Coord bestPos = ScreenPosition(best->GetSpriteObject());
-        POINT pt;
-        pt.x = bestPos.m_x >> TILE_SHIFT_PX;
-        pt.y = bestPos.m_y >> TILE_SHIFT_PX;
+        Coord tile = best->GetScreenTile();
+        CPoint pt(tile.m_x, tile.m_y);
         if (!PtInRect(&rc, pt)) {
             best = NULL;
         }
@@ -2502,8 +2500,8 @@ CGrunt* CGruntMgr::GetClosestFriendlyGrunt(CGrunt* g) {
     for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
         CGrunt* candidate = units[unitIndex];
         if (candidate != NULL) {
-            i32 dx = candidate->GetScreenTileX() - tx;
-            i32 dy = candidate->GetScreenTileY() - ty;
+            i32 dx = candidate->GetTileX() - tx;
+            i32 dy = candidate->GetTileY() - ty;
             i32 d = SquaredDistance(dx, dy);
             if (d < bestDist && d < g->GetDefenderRadius() * 2) {
                 best = candidate;
