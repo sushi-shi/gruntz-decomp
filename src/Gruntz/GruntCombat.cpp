@@ -131,9 +131,6 @@ static const u8 s_toolDamage[IDX(PICKUP_EQUIPPABLE_END)][IDX(PICKUP_EQUIPPABLE_E
     {5, 100, 30, 20, 40, 25, 5, 10, 15, 50, 5, 40, 5, 30, 25, 20, 50, 100, 10, 0, 100, 100, 10},
 };
 
-// @early-stop
-// Retail keeps the unit index of the lookup in esi; every later difference is
-// the scratch registers turned by that one choice.
 RVA(0x00059230, 0x450)
 b32 CGrunt::HandleCombatContact(
     i32 otherPxX,
@@ -179,8 +176,7 @@ b32 CGrunt::HandleCombatContact(
         i32 arrivalAction = m_arrivalAction;
         if ((arrivalAction == ARRIVAL_ACTION_USE_TOY || arrivalAction == ARRIVAL_ACTION_USE_TOOL)
             && m_actionTargetsGrunt != false) {
-            Coord targetId = ArrivalCell();
-            CGrunt* target = m_gruntMgr->UnitAt(targetId.m_x, targetId.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
             if (target != NULL) {
                 CDynamic* sprite = target->GetSpriteObject();
                 i32 screenX = sprite->m_screenX;
