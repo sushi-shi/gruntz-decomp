@@ -280,6 +280,27 @@ class LinkLine(unittest.TestCase):
         self.assertNotIn('pch', by_name['adler32'])
         self.assertTrue(any(unit.get('pch') == 'auto' for unit in by_name.values()))
 
+    def test_profiles_headers_and_libraries_are_the_configurations(self):
+        """What changes there reaches the project without a change here."""
+        units = self.files['config/units.toml'].decode()
+        row = 'unit = "regmgr"\nsource = "src/RegMgr/RegMgr.cpp"\nflags = "cpp"'
+        self.assertEqual(units.count(row), 1)
+        units = (units.replace('[flags]\n', '[flags]\nsmall = ["/nologo", "/c", "/O1"]\n', 1)
+                 .replace(row, row.replace('"cpp"', '"small"') + '\npch = "lib"', 1)
+                 + '\n[pch.lib]\nheader = "StdAfx.h"\nsource = "src/Gruntz/StdAfx.cpp"\n')
+        archives = self.files['config/link_archives.tsv'].decode()
+        self.assertEqual(archives.count('\nRegMgr.lib\t'), 1)
+        project = json.loads(generate({
+            **self.files, 'config/units.toml': units.encode(),
+            'config/link_archives.tsv': archives.replace('\nRegMgr.lib\t', '\nRegistry.lib\t')
+            .encode()})['build.json'])
+        unit = next(unit for unit in project['units'] if unit['name'] == 'regmgr')
+        self.assertEqual((unit['flags'], unit['pch']), (['/nologo', '/c', '/O1'], 'lib'))
+        self.assertEqual(project['pch']['lib']['object'], 'lib.StdAfx')
+        self.assertEqual([library['members'] for library in project['link']['libraries']
+                          if library['name'] == 'Registry.lib'], [['regmgr']])
+        self.assertNotIn('lib.StdAfx', project['link']['objects'])      # nothing places it
+
     def test_a_told_unit_brings_the_compiler_that_counts(self):
         shipped = 'scripts/gruntzbuild/names_in_front.py'
         header, body = self.files[NAMES_IN_FRONT].decode().split('unit\t', 1)
