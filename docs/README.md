@@ -11,7 +11,7 @@ Start with the root [README](../README.md) for setup and the build loop.
 - [The number of names in front](tooling/names-in-front.md): the count the compiler is told for a unit, and [what it turns on VC5](vc5/names-in-front.md).
 - [Match tracking](matching/match-status.md), [permuter](tooling/permuter.md), [inline trace and solver](tooling/inline-solver.md), [pattern sweeps](tooling/pattern-sweeps.md), and the small [compiler-pattern reference](vc5/patterns/INDEX.md).
 - [Level-editor labels](oracles/level-editor-labels.md): the names Monolith's WAP editors and the GruntzEdit help give WWD flags, types and ids.
-- [Data attribution](matching/data-attribution.md), [linked-image comparison](tooling/image-diff.md), [cleanliness](cleanup/cleanliness-metrics.md), and [source markers](matching/comment-markers.md).
+- [Data attribution](matching/data-attribution.md), [linked-image comparison](tooling/image-diff.md), [the exact link](tooling/exact-link.md), [cleanliness](cleanup/cleanliness-metrics.md), and [source markers](matching/comment-markers.md).
 - [Cleanup lanes and review lists](cleanup/README.md): the globals, names and bare-number lists, how a worker takes rows and records verdicts; [constant review](cleanup/constant-review.md).
 - [Const-cast contracts](cleanup/const-casts/README.md): every remaining cast, the declarations that require it, provenance, and GitHub comparisons.
 - [Reinterpret-cast contracts](cleanup/reinterpret-casts/README.md): pointer, record, callback and SDK boundaries, including repaired sites.

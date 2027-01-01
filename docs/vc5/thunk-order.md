@@ -108,4 +108,6 @@ static and never have a jump.
 - The table says nothing about names that leave the decorated name alone:
   parameter names, locals, fields, macros.
 - A function whose name cannot be found keeps its semantic name. The table is
-  no reason to invent one that hashes right.
+  no reason to invent one that hashes right: the
+  [exact link](../tooling/exact-link.md) tells the linker a stand-in, in copies
+  of the objects.

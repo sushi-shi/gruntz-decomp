@@ -9,7 +9,7 @@ Inside `nix develop`:
 gruntz link
 gruntz verify link-tier
 gruntz verify link-tier --census
-gruntz verify link-tier --segments [--tsv DIR] [--top N]
+gruntz verify link-tier --segments [--exact] [--tsv DIR] [--top N]
 ```
 
 ## The gate
@@ -149,7 +149,13 @@ keeps its unit and its `link_order.tsv` class.
 
 The summary gives, per segment, the size delta and the share of retail bytes
 (table entries for the last three segments) that is paired, in order, and
-equal.
+equal. The distance table behind it gives the bytes that differ, once at the
+same place of each segment and once thing by thing, with their cause
+([how to read it](exact-link.md#reading-the-distance)).
+
+`--exact` reads the image of `gruntz link --exact`, whose objects were told an
+order ([the exact link](exact-link.md)). Its stand-in names are shown as the
+names they stand for.
 
 ### How items are paired
 

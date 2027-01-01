@@ -44,6 +44,8 @@ gruntz.res
 - **`/OPT:NOREF /OPT:NOICF`** are the incremental defaults, spelled out.
   `/OPT:REF` disables incremental linking (LNK4075).
 
+`--exact` links copies of the objects that a generated table has told retail's
+order, into an image of its own ([the exact link](../tooling/exact-link.md)).
 `--flat` keeps the library units on the command line after the game's
 objects. `--order F` and `--obj` link exactly the objects given, in that
 order, without archives. `--plan F` reads another library plan.

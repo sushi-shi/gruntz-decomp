@@ -6,6 +6,12 @@ What still separates the linked candidate from retail, by cause. Measure with
 built is in [candidate linking](../vc5/linker-flags.md). Remove an item when
 the report no longer shows it.
 
+What only a name or chance decides is told to a second link,
+`gruntz link --exact`, by a generated table
+([the exact link](../tooling/exact-link.md)). This page is about the source:
+every item here that is recovered takes rows out of that table.
+`gruntz exact marks --source` lists, per object, what no row can say.
+
 ## Link line
 
 - Three archive boundaries of `config/link_archives.tsv` are marked weak, and
@@ -41,13 +47,8 @@ goes through it.
   `SetupImage` and `Setup` of the status bar items. The last table of the
   summary has the present list, and `--signatures F --names words.txt` tries a
   word list on all classes at once.
-- Names that cannot be found would have to be told to the linker, as
-  `names-in-front.tsv` tells the compiler: a generated table (function,
-  bucket) applied to copies of the objects, whose symbol tables get a spelling
-  that hashes right. Nothing of a function's name is stored in the image, so
-  the link would still do all layout. Not tried. Only symbols defined in
-  command-line objects may be renamed, and the order of each symbol table has
-  to stay, because the library search follows it.
+- A function whose name does not fit has a `thunk` row in
+  `config/exact/link-marks.tsv`. The row goes away with the name.
 
 ## External symbols
 
@@ -56,6 +57,9 @@ more (`gruntz verify thunk-order --externals`). The library members are the
 same and every function of the command-line objects has its jump, so the
 surplus is data, or functions of the archived objects.
 
+- While we have more, our table has more buckets than retail's and a few
+  proven names stand in another slot (`why` `retail's number of external
+  symbols` in the exact link's table).
 - 105 globals have external linkage although no header declares them and only
   their own file uses them (`linkage` `extern`, `declared` `0` in
   `config/reviews/globals.tsv`; `cheatmgr`, `videoconfig`,
@@ -191,55 +195,67 @@ an MFC application with `/Yu"stdafx.h"`, both with
     difference shows inside single objects (112 of 289 paired `??_G` are out
     of retail's order), so the open question is where cl emits `??_G`, not
     which file holds the functions.
-- `.bss`: storage retail keeps that no retail instruction reads or writes,
-  so no global can be given to it:
-  * `multi`: `0x2477e0..0x2487e0` behind `g_netChatPacket` (the size of four
-    more wire buffers), `0x2487e1..0x248ce0` behind the byte
-    `NetDlgSessionStop` clears, and about 130 bytes behind
-    `g_ackThrottleDeadline`;
-  * `netsessionmgr`: `0x24a4a8..0x24a8a8` before `g_netGruntRecMsg` and about
-    1,160 bytes behind `s_freeList` of `CPtrListPool<GruntRec>`;
-  * `netcmdslot`: `g_sequenceListBuffer` has `0x480` bytes to the next global
-    (ours is `0x40`), and about 130 bytes follow the unit's last global;
-  * about 100 bytes at the end of the block of `attractstate`,
-    `checkpointdlg`, `tilescan`, `gruntcombat`, `brickzload`, `multihelpdlg`,
-    `hazardlogic` and `droppedobject`, which `utils`, `tiletriggercontainer`
-    and `gruntvoice` do not have.
+- Files that are one object in retail, by what stands inside one another and by
+  `.bss` blocks that follow without the free fifth link.exe leaves behind each
+  object:
+  * `savefrontbuffershot`, `chainforward`, `savescreenshot` and `glyphstr` stand
+    behind the initializers of `fonts` and in front of its functions;
+  * `triggermgrgrid` and `goowellmgr` stand between the initializers and the
+    functions of `triggermgrhittest`, and the one variable of `triggermgr`
+    follows its statics directly. `g_curPlayer` (`statusbarmgr`) stands among
+    those statics;
+  * the variables of `attract` follow those of `gameassetnamespaces` directly.
+- A file that is three objects in retail: `dircellmethods`. Its header statics
+  are one block of 140 bytes, `g_attribsLength` and `g_attribsText` a second
+  one of 65,544, `g_dwRectsText` and `g_dwRectsLength` a third, each with its
+  free fifth behind it.
+- Variables defined in another object than retail's: among those of `gruntzmgr`
+  stand the nine frame-time globals of `gruntzmgrtick`, `g_cfgWord` and
+  `g_battlezTurnPlayerIndex` (`multi`), `g_logFile` (`levelrezpath`),
+  `NetLobby::g_curDlg`, `g_joystickDevices` (`menustate`), `g_cdPromptResult`
+  (`startupprompt`), `g_levelBias100` (`play`), `g_traitorMode` (`grunt`),
+  `g_screenShakeAmplitudeX` and `Y` (`cmdscrollapply`); `g_backView`
+  (`cmdscrollapply`) stands in `play`, `g_playerColorAvailable` (`play`) in
+  `gruntzplayer`, `g_engineFrameDelta` and `g_engineTimeMs` (`play`) in
+  `wwdobjmgr`, `g_logicTypesRegistered` (`wwdgameobject`) in `butemgr` or
+  `buteglobals`. `g_movingSeed` (`grunt`) is in no object of retail.
+- Variables longer than retail's: `g_sfDeviceRatings` has 15 to 20 bytes, not
+  344 (the rest is the free fifth of its object); `s_registryHelper` of
+  `advancedoptions` has 537 to 543, not 544.
+- `.bss`: storage retail keeps that no retail instruction reads or writes, so
+  no global can be given to it. `gruntz exact marks --source` lists it with
+  the number of bytes, which the free fifth of each object gives to within
+  six: 4 KB behind `g_netChatPacket` (the size of four more wire buffers) and
+  1,276 bytes behind the byte `NetDlgSessionStop` clears (`multi`), 1,024
+  before `g_netGruntRecMsg` and about 1,160 behind `s_freeList` of
+  `CPtrListPool<GruntRec>` (`netsessionmgr`), 1,088 behind
+  `g_sequenceListBuffer` (`netcmdslot`), about 128 at the end of
+  `gruntbehavior`, `netcmdslot`, `multi` and `gruntzplayer`, and about 104 at
+  the end of `winapicdrom`, `attractstate`, `checkpointdlg`, `tilescan`,
+  `gruntcombat`, `brickzload`, `multihelpdlg`, `hazardlogic` and `play`.
 
-  An object's block is its size plus a fifth (link 5.10's incremental
-  allotment), which gives the sizes above. Several globals stand in another
-  object's block than the unit that defines them (`NetLobby::g_curDlg`,
-  `g_cfgWord` and `g_logFile` in `gruntzmgr`'s). Order inside an object:
-  `gruntz verify bss-order`; the nine `GruntDirectionCell` header statics are
-  out of retail's order in every unit, so their names are not the original
-  ones.
-
-  That storage is the whole difference in the size of `.data`. cl 5.0 keeps
-  the storage of a `static` that nothing uses and drops only its symbol, so
-  unused statics of the original leave exactly this. The other builds of the
-  game can say what they were. Without such a witness the storage can be told
-  to the linker: a generated table with the length of each object's `.bss`
-  section and the offsets of its symbols, applied to copies of the objects.
-  No row may become a fake global in the source.
+  cl 5.0 keeps the storage of a `static` that nothing uses and drops only its
+  symbol, so unused statics of the original leave exactly this. The other
+  builds of the game can say what they were. Until then the lengths are told
+  as `room` rows; no row may become a fake global in the source.
+- Order inside an object: `gruntz verify bss-order`. The nine
+  `GruntDirectionCell` header statics are out of retail's order in every unit,
+  so their names are not the original ones.
 
 ## Not started
 
-- **A forced link as a diagnostic.** Copies of the objects with their COMDAT
-  sections and `.bss` symbols in retail's order, linked beside the candidate.
-  What still differs then is content, not order. The rows are generated from
-  the segment report, never written by hand, and nothing of it enters the
-  candidate.
 - **The stock linker.** The candidate is linked by a copy of `link.exe` whose
   `qsort` import is bound to LIBCMT's. The untouched file on the MSVCRT.DLL of
   its time, selected for that one program in the Wine prefix, would give the
   same tables.
 - **Banked link figures.** The segment report gates nothing. The counts that
   are right already (header fields, `Rich` counts, imports, resources, the
-  number of jumps) could be held by the link tier.
+  number of jumps) could be held by the link tier, and so could the two
+  numbers of the exact link: rows told, bytes that differ thing by thing.
 - **An exact target in the clean source tree.** Its build is a plain
   `/INCREMENTAL:NO` link with every library unit on the command line. It has
   the import libraries of the candidate; the link line, the archives, the
-  clock and the bound `qsort` are missing.
+  clock, the bound `qsort` and the exact link's table are missing.
 
 ## Wrong referents behind equal bytes
 

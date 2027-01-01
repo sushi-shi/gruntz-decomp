@@ -23,6 +23,8 @@ The loop is one directed graph, emitted into `build/build.ninja` and run by
 | `gruntz match` | `gruntz.graph.verbs` | without units: the full build, then the compare summary for the units whose **objects changed** |
 | `gruntz names-in-front [--write] [--state-drops] [UNIT...]` | `gruntz.names_in_front` | the count of names the compiler is told in front of a unit: `--write` tries the counts and makes `config/exact/names-in-front.tsv` (resumable; `--units-from FILE`), bare checks every row, with units shows what each function allows, `--state-drops` says which lost scores of `docs/todos/` a count brings back ([names in front](names-in-front.md)) |
 | `gruntz link` | `gruntz.graph.link` | PHASE 2, opt-in: base objs (+ `.res`) → `GRUNTZ.candidate.EXE` + `.map`, on retail's link line ([candidate linking](../vc5/linker-flags.md)) |
+| `gruntz link --exact [--kinds K]` | `gruntz.graph.link`, `gruntz.exact.apply` | the same link of copies of the objects, told the table `config/exact/link-marks.tsv`, to `GRUNTZ.exact.EXE` ([the exact link](exact-link.md)) |
+| `gruntz exact marks [--write] [--source]` | `gruntz.exact.marks` | that table: check that every row is right, needed and none missing (rc 1), make it again, or list what no row can say (things retail has in another object, lengths, unread storage) |
 | `python3 -m gruntz.graph.archives` | `gruntz.graph.archives` | replay the linker's library search for `config/link_archives.tsv` without a linker: the units that leave retail's arrival order, the predicted import tables; `--rename UNIT:OLD:NEW` asks what another reference would change |
 | `gruntz labels` | `gruntz.retail_labels.source` | `src/` label macros → per-unit claim fragments + the tree-wide completeness sweep |
 | `gruntz model` | `gruntz.model` | THE join: claims × censuses × providers → `build/gen/bindings.tsv` + violations |
@@ -65,10 +67,11 @@ all read).
 | **full** — binary evidence | `vtables` `alloc-size` `assert-relocs` `caller-callee` |
 | **link** — the candidate image | `link-tier` (link defects + section census + reloc-masked image diff) |
 
-`gruntz verify link-tier --segments [--tsv DIR]` is a report, not a gate: per
-segment of the linked candidate against retail, the symbol accounting, order
-and masked content, plus the thunk, import, resource and relocation tables
-(see [candidate-image checks](image-diff.md)).
+`gruntz verify link-tier --segments [--exact] [--tsv DIR]` is a report, not a
+gate: per segment of the linked candidate (or of the exact link's image)
+against retail, the symbol accounting, order and masked content, plus the
+thunk, import, resource and relocation tables, and in how many bytes the two
+images differ and why (see [candidate-image checks](image-diff.md)).
 
 `fast,normal` is the default and is what the graph's `verify_check` edge runs
 (`gruntz build verify`, merge preparation only);
