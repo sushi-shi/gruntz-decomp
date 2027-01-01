@@ -873,6 +873,7 @@ flags = "cpp"
 unit = "wwdspatialmgr"
 source = "src/Wwd/WwdSpatialMgr.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "wwdgrid"

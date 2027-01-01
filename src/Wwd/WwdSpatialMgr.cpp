@@ -4,16 +4,91 @@
 
 #include <Wwd/WwdSpatialMgr.h>
 
+#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/WwdGameObject.h>
 #include <Gruntz/WwdGrid.h>
 #include <Gruntz/WwdGridIter.h>
+#include <RectMacros.h>
 #include <SafeDelete.h>
 #include <Wap32/Object.h>
 #include <Wwd/LogicRecordEvent.h>
+#include <Wwd/WwdGridShell.h>
 #include <Wwd/WwdSpatialMgrInline.h>
 
 RVA_COMPGEN(0x00163a20, 0x1e, ??_GCWwdGridIter@@UAEPAXI@Z)
+
+RVA(0x00168060, 0x18)
+void CObjectActivationGrid::OnFound(WwdRegion* r) {
+    CDynamic* obj = r->m_object;
+    obj->GetWorld()->ChildGroup()->InsertSorted(obj, 1);
+}
+
+RVA(0x00168080, 0x1f6)
+b32 CWwdSpatialMgr::Init(
+    CDynamicMgr* owner,
+    RECT* levelBounds,
+    i32* defaultGridCellSize,
+    i32* largeGridCellSize,
+    i32* smallGridCellSize,
+    i32* defaultRegionSize,
+    i32* largeRegionSize,
+    i32* smallRegionSize
+) {
+    if (owner) {
+        m_defaultRegionGrid = new CObjectActivationGrid;
+        m_largeRegionGrid = new CObjectActivationGrid;
+        m_smallRegionGrid = new CObjectActivationGrid;
+        if (m_defaultRegionGrid && m_largeRegionGrid && m_smallRegionGrid
+            && m_defaultRegionGrid
+                   ->Setup(*levelBounds, defaultGridCellSize[0], defaultGridCellSize[1])
+            && m_largeRegionGrid->Setup(*levelBounds, largeGridCellSize[0], largeGridCellSize[1])
+            && m_smallRegionGrid->Setup(*levelBounds, smallGridCellSize[0], smallGridCellSize[1])) {
+            SET_RECT_COMPONENTS(
+                m_defaultRegionRect,
+                0,
+                0,
+                defaultRegionSize[0] - 1,
+                defaultRegionSize[1] - 1
+            );
+            m_defaultRegionHalfWidth = defaultRegionSize[0] / 2;
+            m_defaultRegionHalfHeight = defaultRegionSize[1] / 2;
+            SET_RECT_COMPONENTS(
+                m_largeRegionRect,
+                0,
+                0,
+                largeRegionSize[0] - 1,
+                largeRegionSize[1] - 1
+            );
+            m_largeRegionHalfWidth = largeRegionSize[0] / 2;
+            m_largeRegionHalfHeight = largeRegionSize[1] / 2;
+            SET_RECT_COMPONENTS(
+                m_smallRegionRect,
+                0,
+                0,
+                smallRegionSize[0] - 1,
+                smallRegionSize[1] - 1
+            );
+            m_smallRegionHalfWidth = smallRegionSize[0] / 2;
+            m_smallRegionHalfHeight = smallRegionSize[1] / 2;
+            m_activeGroup = owner;
+            SetRect(
+                &m_levelBounds,
+                levelBounds->left,
+                levelBounds->top,
+                levelBounds->right,
+                levelBounds->bottom
+            );
+            SetActiveCenter(-22222, -22222);
+            return true;
+        }
+    }
+    return false;
+}
+
+RVA_COMPGEN(0x00168280, 0x1e, ??_GCObjectActivationGrid@@UAEPAXI@Z)
+RVA_COMPGEN(0x001682a0, 0x46, ??1CObjectActivationGrid@@UAE@XZ)
+
 RVA(0x001682f0, 0x4a)
 void CWwdSpatialMgr::FreeGrids() {
     SAFE_DELETE(m_defaultRegionGrid);
@@ -321,3 +396,6 @@ CDynamic* CWwdSpatialMgr::GetNextObject() {
     m_iterationGrid = NULL;
     return NULL;
 }
+
+RVA_COMPGEN(0x00168bf0, 0x1e, ??_GCWwdGrid@@UAEPAXI@Z)
+RVA_COMPGEN(0x00168c10, 0x46, ??1CWwdGrid@@UAE@XZ)

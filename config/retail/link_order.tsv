@@ -204,8 +204,8 @@
 202	imageset2	0x00166990	0x00166d36	lib	Gruntz	9	position	interleaves:imageset3g
 203	imageset1	0x00166d40	0x00166d64	lib	Gruntz	1	position	interleaves:imageset3g
 204	imageset3	0x00166e00	0x00166ea8	lib	Image	2	position	interleaves:imageset3g
-205	gamelevelmove	0x00167130	0x00168276	lib	Wwd	13	position
-206	wwdspatialmgr	0x001682f0	0x00168be5	lib	Wwd	13	position
+205	gamelevelmove	0x00167130	0x00168059	lib	Wwd	11	position
+206	wwdspatialmgr	0x00168060	0x00168be5	lib	Wwd	15	position
 207	anirecord	0x00168c60	0x00168ff4	lib	DDrawMgr	9	position
 208	typekeycoll	0x0016cdd0	0x0016d189	lib	Gruntz	2	position,xcu:1486
 209	ptlook	0x0016d190	0x0016d291	lib	ZTools	1	position
