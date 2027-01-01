@@ -84,6 +84,10 @@ def repeated(units: dict[str, tuple[list[Variable], Places]]) -> dict[str, int]:
             if v.name in places and not _numbered(v.name):
                 homes[v.name].add(unit)
     shared = {name for name, found in homes.items() if len(found) > 1}
+    # where every object of a group stands right as it is, nothing is told
+    wrong = {unit for unit, found in units.items() if order(unit, *found, {})[0]}
+    shared = {name for names in _together({n: homes[n] for n in shared})
+              if any(homes[n] & wrong for n in names) for name in names}
     while True:
         told: dict[str, int] = {}
         for names in _together({name: homes[name] for name in shared}):

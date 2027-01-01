@@ -24,6 +24,7 @@ from gruntz.exact.sections import Move
 from gruntz.exact.table import BSS, EVERY, MENTION, ORDER, THUNK, Mark
 from gruntz.exact.variables import Told, Variable
 from gruntz.verify import link_segments, thunk_order
+from gruntz.verify.bss_order import bucket
 from gruntz.verify.test_link_segments import coff, compared
 
 CODE, DATA, BSS_ = 0x60501020, 0xC0301040, 0xC0400080
@@ -417,6 +418,19 @@ print(storage.plan(units, [(u, 4, None) for u in units], set()))
                                    "PYTHONPATH": str(Path(storage.__file__).parents[2])}
                                ).stdout for seed in range(6)}
         self.assertEqual(len(said), 1)
+
+
+class InitialisedStatics(unittest.TestCase):
+    def test_statics_in_the_order_of_their_definitions_need_no_row(self):
+        # zero initialisers: the names fall, the order is the definitions'
+        names = ["s_logEnabled", "s_msgBoxEnabled", "s_beepEnabled",
+                 "s_traceEnabled"]
+        have = [Variable(name, 4 * k, 4, 4, bucket(name))
+                for k, name in enumerate(names)]
+        units = {unit: (have, {name: 0x1000 * n + 4 * k
+                               for k, name in enumerate(names)})
+                 for n, unit in enumerate(("one", "two"), 1)}
+        self.assertEqual(storage.repeated(units), {})
 
 
 class Places(unittest.TestCase):
