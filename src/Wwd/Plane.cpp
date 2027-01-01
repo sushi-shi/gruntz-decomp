@@ -208,14 +208,9 @@ void CPlane::SetImageSetByName(char index, const char* key) {
     m_imageSets.SetAtGrow(index, GetWorld()->FindImageSet(key));
 }
 
-// @early-stop
 RVA(0x00161c90, 0x1e4)
 void CPlane::UpdatePlaneViewRect() {
-    WwdPlaneFlags flags = static_cast<WwdPlaneFlags>(m_flags);
-    i32 wrapX, wrapY;
-    wrapX = HAS(flags, WWD_PLANE_FLAG_X_WRAPPING);
-
-    if (wrapX) {
+    if (m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
         while (m_scrollCenterX < 0.0f) {
             m_scrollCenterX += static_cast<float>(m_planePixelWidth);
         }
@@ -230,8 +225,7 @@ void CPlane::UpdatePlaneViewRect() {
         }
     }
 
-    wrapY = HAS(flags, WWD_PLANE_FLAG_Y_WRAPPING);
-    if (wrapY) {
+    if (m_flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
         while (m_scrollCenterY < 0.0f) {
             m_scrollCenterY += static_cast<float>(m_planePixelHeight);
         }
@@ -247,41 +241,38 @@ void CPlane::UpdatePlaneViewRect() {
     }
 
     m_scrollPixelX = static_cast<i32>(m_scrollCenterX);
-    i32 iy = static_cast<i32>(m_scrollCenterY);
-    m_scrollPixelY = iy;
+    m_scrollPixelY = static_cast<i32>(m_scrollCenterY);
 
     m_planeViewRect.left = m_scrollPixelX - m_viewHalfWidth;
     if (m_planeViewRect.left < 0) {
-        if (wrapX) {
-            m_planeViewRect.left = m_planePixelWidth + m_planeViewRect.left;
+        if (m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
+            m_planeViewRect.left += m_planePixelWidth;
         } else {
             m_planeViewRect.left = 0;
         }
     }
 
-    i32 oy = iy - m_viewHalfHeight;
-    m_planeViewRect.top = oy;
-    if (oy < 0) {
-        if (wrapY) {
-            m_planeViewRect.top = m_planePixelHeight + oy;
+    m_planeViewRect.top = m_scrollPixelY - m_viewHalfHeight;
+    if (m_planeViewRect.top < 0) {
+        if (m_flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
+            m_planeViewRect.top += m_planePixelHeight;
         } else {
             m_planeViewRect.top = 0;
         }
     }
 
-    i32 ex = m_viewportWidth + m_planeViewRect.left - 1;
-    i32 ey = m_viewportHeight + m_planeViewRect.top - 1;
-    m_planeViewRect.right = ex;
-    m_planeViewRect.bottom = ey;
-    if (ex >= m_planePixelWidth && wrapX == 0) {
-        i32 over = ex - m_planePixelWidth + 1;
-        m_planeViewRect.right = ex - over;
-        m_planeViewRect.left = m_planeViewRect.left - over;
+    m_planeViewRect.right = m_viewportWidth + m_planeViewRect.left - 1;
+    m_planeViewRect.bottom = m_viewportHeight + m_planeViewRect.top - 1;
+    if (m_planeViewRect.right >= m_planePixelWidth && !(m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING))) {
+        i32 over = m_planeViewRect.right - m_planePixelWidth + 1;
+        m_planeViewRect.right -= over;
+        m_planeViewRect.left -= over;
     }
-    if (ey >= m_planePixelHeight && wrapY == 0) {
-        i32 over = ey - m_planePixelHeight + 1;
-        m_planeViewRect.bottom = ey - over;
-        m_planeViewRect.top = m_planeViewRect.top - over;
+    if (m_planeViewRect.bottom >= m_planePixelHeight
+        && !(m_flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING))) {
+        i32 over = m_planeViewRect.bottom - m_planePixelHeight + 1;
+        m_planeViewRect.bottom -= over;
+        m_planeViewRect.top -= over;
     }
 }
 
@@ -761,7 +752,6 @@ void CPlane::UpdateActiveRegionSizes() {
     m_spatialMgr->ForgetActiveCenter();
 }
 
-// @early-stop
 RVA(0x00163510, 0x156)
 b32 CPlane::ValidateTiles(char* errOut) {
     if (!IsValid()) {
@@ -793,8 +783,7 @@ b32 CPlane::ValidateTiles(char* errOut) {
                 }
                 continue;
             }
-            i32 tile = handle & WWD_TILE_IMAGE_SET_INDEX_MASK;
-            CImage* resolved = frame->GetAt(tile);
+            CImage* resolved = frame->GetAt(handle & WWD_TILE_IMAGE_SET_INDEX_MASK);
             if (resolved == NULL) {
                 result = false;
                 if (errOut != NULL) {
@@ -802,7 +791,7 @@ b32 CPlane::ValidateTiles(char* errOut) {
                         msg,
                         "Plane %s: Bad map tile value (%i) at %i,%i\n",
                         m_planeName,
-                        tile,
+                        handle & WWD_TILE_IMAGE_SET_INDEX_MASK,
                         col,
                         row
                     );
