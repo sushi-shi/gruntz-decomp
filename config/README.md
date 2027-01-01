@@ -7,9 +7,10 @@ the owning tool's merge/update rule.
 ## Root build, matching, and audit contracts
 
 - **`units.toml`** — THE per-TU manifest: unit → source path + compile-flags
-  profile (`[flags]`: `c` vendor C /O2 /MT, `cpp` /O2 /MT /GX,
-  `cpp-rtti` +/GR (the Gruntz project), `cpp-rtti-noeh` /GR without /GX —
-  recovered from the retail bytes, not chosen). Read by everything via
+  profile (`[flags]`: `c` vendor C /O2 /MT, `cpp` /O2 /MT /GX, `cpp-ob2` +/Ob2
+  (the world framework), `cpp-noeh` without /GX (the logic library), `cpp-rtti`
+  +/GR (the Gruntz project) — recovered from the retail bytes, not chosen: see
+  `docs/vc5/project-settings.md`). Read by everything via
   `gruntz.core.manifest`. Add a TU = add an `[[unit]]` block.
 - **`link_archives.tsv`** is the library side of `gruntz link`: every
   library of retail's link line in search order. An archive row names the

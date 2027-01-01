@@ -209,9 +209,9 @@ platform  = "win32"
 [flags]
 c             = ["/nologo", "/c", "/O2", "/MT"]                        # vendor C (zlib)
 cpp           = ["/nologo", "/c", "/O2", "/MT", "/GX"]                 # the engine libs
+cpp-ob2       = ["/nologo", "/c", "/O2", "/Ob2", "/MT", "/GX"]         # the world framework
+cpp-noeh      = ["/nologo", "/c", "/O2", "/MT"]                        # the logic library
 cpp-rtti      = ["/nologo", "/c", "/O2", "/MT", "/GX", "/GR"]          # the Gruntz project
-cpp-rtti-noeh = ["/nologo", "/c", "/O2", "/MT", "/GR"]                 # movinglogic
-cpp-noeh      = ["/nologo", "/c", "/O2", "/MT"]                        # the logic registry's dyninit TU
 
 [[unit]]
 unit   = "adler32"                  # stem; obj is <unit>.obj, target <unit>.c.obj
@@ -221,18 +221,11 @@ flags  = "c"
 
 Every profile is **recovered from the retail bytes, not chosen**:
 
-- `/O2` already forces function-level COMDAT packaging (no `/Gy` needed);
-  deflate excludes packing below 4 while default `/Zp8` matches; `/GF` is off
-  because retail literals use writable `.data` COMDATs. Calibrated against the
-  exact witness panels — see [`docs/vc5/compiler-flags.md`](../vc5/compiler-flags.md) and
-  [`https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/zlib-matching.md`](https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/zlib-matching.md).
-- `/GR` is on for the Gruntz project only: retail's Gruntz vtables carry a
-  Complete Object Locator at `[-4]`, the engine libs' do not.
-- `cpp-rtti-noeh` exists because retail's `movinglogic` unit has zero EH frames
-  while every sibling has them.
-- `cpp-noeh` exists because the logic registry's two zTools container globals have their ctor/dtor
-  bodies INLINE in the `$E` dynamic-init helper, which cl 5.0 only does without
-  `/GX` (`https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/patterns/gx-blocks-ctor-inlining-into-e-helper.md`).
+- `/O2` holds `/Gy` (function-level COMDAT packaging), `/Gf` and `/Ob1`. Retail's
+  literals use writable `.data` COMDATs, so `/GF` is off; `/Zp8` is the default.
+- A profile belongs to one or more of retail's projects, and all units of a
+  project share it. What shows each project's options, unit by unit, is in
+  [`docs/vc5/project-settings.md`](../vc5/project-settings.md).
 
 ### A project's precompiled header
 

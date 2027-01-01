@@ -6,7 +6,7 @@ Start with the root [README](../README.md) for setup and the build loop.
 - [Worktrees and lanes](tooling/worktrees.md), [landing lanes](tooling/land.md) and [what the tools cost](tooling/performance.md): several workers at once, and putting their branches on `main`.
 - [Standalone source export](tooling/clean-source.md): generate and build the C++ base without matching tools.
 - [Branches and `gruntz ripple`](tooling/ripple.md): the decomp, source, engine and new-world roles, where a change starts, and how it is carried downstream.
-- [Compiler profiles](vc5/compiler-flags.md), [linking](vc5/linker-flags.md), [toolchain setup](vc5/toolchain-vc50-sp3.md), and [compiler identification](vc5/compiler-detection.md).
+- [Compiler profiles](vc5/compiler-flags.md), [the settings of retail's projects](vc5/project-settings.md), [linking](vc5/linker-flags.md), [toolchain setup](vc5/toolchain-vc50-sp3.md), and [compiler identification](vc5/compiler-detection.md).
 - [Data layout](vc5/data-layout.md): how cl 5.0 orders a unit's globals, and the `.bss` order as a test of their names.
 - [The jump table](vc5/thunk-order.md): how link 5.10 orders the incremental jumps by decorated name, and retail's order as a test of function names and signatures.
 - [The order of COMDATs](vc5/comdat-order.md): in which order cl writes inline functions, vtables and type records into an object, and what retail's order says.

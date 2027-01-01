@@ -1,18 +1,23 @@
 # Compiler profiles
 
 [config/units.toml](../../config/units.toml) is the executable manifest for compiler
-profiles and per-TU selections. Inspect it before changing flags.
+profiles and per-TU selections. Inspect it before changing flags. Which of
+retail's projects a unit belongs to, and what shows the project's options, is in
+[the settings of retail's projects](project-settings.md).
 
 The standard profiles use MSVC 5.0 SP3:
 
 ```text
-C:                /O2 /MT
-C++:              /O2 /MT /GX
-C++ with RTTI:    /O2 /MT /GX /GR
+c          C:                     /O2 /MT
+cpp        static libraries:      /O2 /MT /GX
+cpp-ob2    the world framework:   /O2 /Ob2 /MT /GX
+cpp-noeh   the logic library:     /O2 /MT
+cpp-rtti   the game:              /O2 /MT /GX /GR
 ```
 
-The manifest also has explicit no-EH profiles. Do not infer a project-wide switch
-from one function's prologue or change flags solely to improve a local score.
+A profile belongs to a project: change it for all units of the project or not at
+all. Do not infer a project-wide switch from one function's prologue or change
+flags solely to improve a local score.
 
 Compile-profile compatibility is not recovery of the original IDE command line.
 Multiple options can produce identical output on a selected witness. Historical
