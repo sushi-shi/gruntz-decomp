@@ -2404,8 +2404,6 @@ b32 CGrunt::IsPtInToyAA(i32 x, i32 y) {
     return false;
 }
 
-// @early-stop
-// The default arms reload the start position from the stack in retail, row first.
 RVA(0x00051c00, 0xd20)
 b32 CGrunt::StepToyMovement() {
     Coord tile = TilePx();
@@ -2414,6 +2412,7 @@ b32 CGrunt::StepToyMovement() {
     b32 found = false;
     Coord next;
     CDirection facing;
+    i32 index;
 
     if (g_gameReg->GetMapMgr()->CellFlagsAt(lastTileX, lastTileY) & IDX(CELL_FLAG_ARROW)) {
 
@@ -2472,16 +2471,10 @@ b32 CGrunt::StepToyMovement() {
                         next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
                         facing = NW;
                         break;
-                    default:
-                        next = Coord(tile.m_x, tile.m_y);
-                        break;
                 }
                 break;
-            default:
-                next = Coord(tile.m_x, tile.m_y);
-                break;
         }
-        Coord nextTile = ScreenTile(next);
+        Coord nextTile(next.m_x >> TILE_SHIFT_PX, next.m_y >> TILE_SHIFT_PX);
         i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(nextTile.m_x, nextTile.m_y);
         if ((flags & BRICKZ_CELL_OCCUPIED) && !(flags & IDX(CELL_FLAG_ARROW))) {
 
@@ -2547,11 +2540,8 @@ b32 CGrunt::StepToyMovement() {
                         next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
                         facing = NW;
                         break;
-                    default:
-                        next = Coord(tile.m_x, tile.m_y);
-                        break;
                 }
-                Coord targetCell = ScreenTile(next);
+                Coord targetCell(next.m_x >> TILE_SHIFT_PX, next.m_y >> TILE_SHIFT_PX);
                 if (g_gameReg->GetMapMgr()->CanStepBetween(
                         lastTileX,
                         lastTileY,
@@ -2566,11 +2556,8 @@ b32 CGrunt::StepToyMovement() {
                     m_toyTileIndex = 0;
                 }
             } else {
-                next = Coord(tile.m_x, tile.m_y);
                 m_toyTileIndex = 0;
             }
-        } else {
-            next = Coord(tile.m_x, tile.m_y);
         }
         if (found == false) {
             CByteArray directions;
@@ -2583,7 +2570,7 @@ b32 CGrunt::StepToyMovement() {
             directions.Add(IDX(DIR_WEST));
             directions.Add(IDX(DIR_NORTHWEST));
             while (found == false && directions.GetSize() > 0) {
-                i32 index = GetRandom(0, directions.GetUpperBound());
+                index = GetRandom(0, directions.GetUpperBound());
                 i32 direction = directions.GetAt(index);
                 switch (static_cast<GruntDirection>(direction)) {
                     case DIR_NORTH:
@@ -2619,7 +2606,7 @@ b32 CGrunt::StepToyMovement() {
                         facing = NW;
                         break;
                 }
-                Coord targetCell = ScreenTile(next);
+                Coord targetCell(next.m_x >> TILE_SHIFT_PX, next.m_y >> TILE_SHIFT_PX);
                 if (g_gameReg->GetMapMgr()->CanStepBetween(
                         lastTileX,
                         lastTileY,
