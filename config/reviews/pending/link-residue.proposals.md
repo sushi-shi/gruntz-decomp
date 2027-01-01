@@ -741,12 +741,14 @@ those headers stand first in any prelude:
 | `gruntzmgr` | `CRgn::~CRgn` (77,172) | `CState::~CState`, in a header | 36,958 | 77,172 | 40,214 | 242 |
 
 So no row is evidence about the length of a file: no number of comment and
-blank lines comes near. What is missing is 40 to 55 KB of inline bodies in the
+blank lines comes near. Of all rows that name a function of the prelude the
+nearest is `PlaySelectionVoice` in `grunt`, 1,889 bytes away with 242 that lines
+can give, and there ours has too much in front. What is missing is 40 to 55 KB of inline bodies in the
 headers these three units read behind the prelude, some thousand one-line
 members' worth, and it is the same amount in all of them. Two things can be:
 headers that we keep in the prelude were read by the units (what stands behind
-MFC's headers in our prelude takes some 115 KB), or a header they all read had more inline code. The rows of
-change 8 that take `CTileTrigger`, `Coord` and the grunt accessors out of the
+MFC's headers in our prelude takes some 115 KB), or a header they all read had
+more inline code. The rows of change 8 that take `CTileTrigger`, `Coord` and the grunt accessors out of the
 prelude speak for the first.
 
 The rows of the other units compare with functions of our own headers in the

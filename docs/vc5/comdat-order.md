@@ -169,6 +169,21 @@ So a header, a macro or a path that no class depends on can exchange the
 records of two classes, and a unit with many classes has practically another
 order after each edit in front of them.
 
+## The symbols an object mentions
+
+link.exe asks the libraries for an object's undefined symbols in the order of its
+symbol table ([the search](linker-flags.md#how-link-510-searches-libraries)), so
+their order decides when a library member or an import arrives.
+
+- cl writes an undefined symbol down with the first function that names it,
+  behind the function's own symbol.
+- Of one function's the one it names **last** for the first time comes first:
+  the run is in falling order of first mention. 1,273 of 1,275 neighbours in the
+  runs of our 264 objects are; the other two are `__ftol`, which comes last.
+- The members of a vtable that is written behind a function stand in front of
+  the records of its class, class by class in the order of the records. So that
+  order is the chance of the rule above.
+
 ## The proof
 
 - **The addresses were read while cl ran**, by a copy of `c1xx.dll` with a hook
