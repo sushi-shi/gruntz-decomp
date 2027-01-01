@@ -1066,8 +1066,14 @@ flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
-unit = "transientitems"
-source = "src/Wwd/TransientItems.cpp"
+unit = "transientpixel"
+source = "src/Wwd/TransientPixel.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "transientimage"
+source = "src/Wwd/TransientImage.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 

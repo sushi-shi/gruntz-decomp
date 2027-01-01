@@ -2,20 +2,13 @@
 
 #include <rva.h>
 
-#include <Wwd/TransientItems.h>
-
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
 #include <Image/CImage.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
+#include <Wwd/TransientItems.h>
 #include <Wwd/VirtPage.h>
-
-RVA(0x00165fa0, 0x93)
-void CTransientPixel::Render(CVirtPage* backBuffer, CVirtPage* overlay) {
-    overlay->GetSurface()->PutPixel(m_screenX, m_screenY, m_pixelValue);
-    backBuffer->GetSurface()->PutPixel(m_screenX, m_screenY, m_pixelValue);
-}
 
 RVA(0x00166040, 0x66)
 b32 CTransientImage::SetImageByName(const char* imageSetName, i32 frameIndex) {
