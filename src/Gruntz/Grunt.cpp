@@ -148,8 +148,8 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
     m_startingItemId = m_object->m_powerup;
     m_recordedFrameTick = g_frameTicks;
     m_object->SetMoveMode(MOVE_GROUNDED);
-    m_reserved430 = 0;
-    m_reserved42c = 0;
+    m_unusedSound2 = 0;
+    m_unusedSound1 = 0;
 
     m_poseWalk = NULL;
     memset(m_poseAttack, 0, sizeof(m_poseAttack));
@@ -190,7 +190,7 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
     m_selectedSprite = NULL;
     m_toySprite = NULL;
     m_powerupSprite = NULL;
-    m_reserved210 = 0;
+    m_unusedStep = 0;
     m_attackWindupActive = false;
     m_attackQueued = false;
     m_actionTargetsGrunt = false;
@@ -235,8 +235,8 @@ void CGrunt::Term() {
 
 RVA(0x00048400, 0x47)
 void CGrunt::SetAttributes() {
-    m_reserved18c = 0;
-    m_reserved418 = 0;
+    m_unusedAttribute1 = 0;
+    m_unusedAttribute2 = 0;
 
     m_timePerTile =
         g_ButeMgr.GetDword(static_cast<const char*>(m_animSetName), "TimePerTile", 1000);
@@ -1065,7 +1065,7 @@ b32 CGrunt::SetCurrentDestination() {
                 }
             }
 
-            m_reserved210 = 0;
+            m_unusedStep = 0;
             m_gruntMgr->StepOffTile(this, m_tilePx);
             m_coordRetryCount = 0;
             SetDirection(1000, direction);
@@ -1109,7 +1109,7 @@ b32 CGrunt::SetCurrentDestination() {
 
 RVA(0x0004d060, 0x98)
 void CGrunt::StopGrunt(b32 clearArrivalState, b32 recycleRoute) {
-    m_reserved210 = 0;
+    m_unusedStep = 0;
     m_destinationPx = m_tilePx;
     if (clearArrivalState) {
         m_arrivalAction = ARRIVAL_ACTION_NONE;
@@ -2903,7 +2903,7 @@ b32 CGrunt::Save(CArchiver* ar) {
     SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseItem, GRUNT_ITEM1));
     SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseItem, GRUNT_ITEM2));
     SERIAL_WRITE_ANIMATION(ar, world, name, m_pickupAnimation);
-    ar->Write(&m_reserved18c, sizeof(m_reserved18c));
+    ar->Write(&m_unusedAttribute1, sizeof(m_unusedAttribute1));
     ar->Write(&m_toyVariantThreshold, sizeof(m_toyVariantThreshold));
     ar->Write(&m_brickPickupType, sizeof(m_brickPickupType));
     ar->Write(&m_activePickupType, sizeof(m_activePickupType));
@@ -2911,15 +2911,15 @@ b32 CGrunt::Save(CArchiver* ar) {
     ar->Write(&m_savedToolType, sizeof(m_savedToolType));
     ar->Write(&m_pendingPickupType, sizeof(m_pendingPickupType));
     ar->Write(&m_helpMessageId, sizeof(m_helpMessageId));
-    ar->Write(&m_reserved1a8, sizeof(m_reserved1a8));
-    ar->Write(&m_reserved1ac, sizeof(m_reserved1ac));
-    ar->Write(&m_reserved1b0, sizeof(m_reserved1b0));
-    ar->Write(&m_reserved1b4, sizeof(m_reserved1b4));
+    ar->Write(&m_unusedSaved1, sizeof(m_unusedSaved1));
+    ar->Write(&m_unusedSaved2, sizeof(m_unusedSaved2));
+    ar->Write(&m_unusedSaved3, sizeof(m_unusedSaved3));
+    ar->Write(&m_unusedSaved4, sizeof(m_unusedSaved4));
     ar->Write(&m_selected, sizeof(m_selected));
     ar->Write(&m_destinationPx, sizeof(m_destinationPx));
     ar->Write(&m_tilePx, sizeof(m_tilePx));
     ar->Write(&m_previousTilePx, sizeof(m_previousTilePx));
-    ar->Write(&m_reserved1dc, sizeof(m_reserved1dc));
+    ar->Write(&m_unusedPx, sizeof(m_unusedPx));
     ar->Write(&m_busy, sizeof(m_busy));
     ar->Write(&m_betweenTiles, sizeof(m_betweenTiles));
     ar->Write(&m_playerIndex, sizeof(m_playerIndex));
@@ -2929,7 +2929,7 @@ b32 CGrunt::Save(CArchiver* ar) {
     ar->Write(&m_entranceCommitted, sizeof(m_entranceCommitted));
     ar->Write(&m_attackTarget, sizeof(m_attackTarget));
     ar->Write(&m_attackTargetPx, sizeof(m_attackTargetPx));
-    ar->Write(&m_reserved210, sizeof(m_reserved210));
+    ar->Write(&m_unusedStep, sizeof(m_unusedStep));
     ar->Write(&m_attackPose, sizeof(m_attackPose));
     ar->Write(&m_attackWindupActive, sizeof(m_attackWindupActive));
     ar->Write(&m_attackQueued, sizeof(m_attackQueued));
@@ -2947,9 +2947,9 @@ b32 CGrunt::Save(CArchiver* ar) {
     ar->Write(&m_toyTime, sizeof(m_toyTime));
     ar->Write(&m_wingzTime, sizeof(m_wingzTime));
     ar->Write(&m_moveSpeed, sizeof(m_moveSpeed));
-    ar->Write(&m_reserved418, sizeof(m_reserved418));
-    ar->Write(&m_reserved42c, sizeof(m_reserved42c));
-    ar->Write(&m_reserved430, sizeof(m_reserved430));
+    ar->Write(&m_unusedAttribute2, sizeof(m_unusedAttribute2));
+    ar->Write(&m_unusedSound1, sizeof(m_unusedSound1));
+    ar->Write(&m_unusedSound2, sizeof(m_unusedSound2));
     ar->Write(&m_startingItemId, sizeof(m_startingItemId));
     ar->Write(&m_recordedFrameTick, sizeof(m_recordedFrameTick));
     ar->Write(&m_aiType, sizeof(m_aiType));
@@ -2964,13 +2964,13 @@ b32 CGrunt::Save(CArchiver* ar) {
     ar->Write(&m_toolConfigured, sizeof(m_toolConfigured));
     ar->Write(&m_neighborScanEnabled, sizeof(m_neighborScanEnabled));
     ar->Write(&m_tileMoveCommitted, sizeof(m_tileMoveCommitted));
-    ar->Write(&m_reserved3dc, sizeof(m_reserved3dc));
+    ar->Write(&m_unusedSavedPair, sizeof(m_unusedSavedPair));
     ar->Write(&m_toolTargetTile, sizeof(m_toolTargetTile));
     ar->Write(&m_arrivalAction, sizeof(m_arrivalAction));
     ar->Write(&m_timePerTile, sizeof(m_timePerTile));
     ar->Write(&m_movePosX, sizeof(m_movePosX));
     ar->Write(&m_movePosY, sizeof(m_movePosY));
-    ar->Write(&m_reserved8d0, sizeof(m_reserved8d0));
+    ar->Write(&m_unusedSaved5, sizeof(m_unusedSaved5));
     ar->Write(&m_toobWaterMode, sizeof(m_toobWaterMode));
     ar->Write(&m_wingzEnabled, sizeof(m_wingzEnabled));
     ar->Write(&m_freezeDelayDone, sizeof(m_freezeDelayDone));
@@ -3077,7 +3077,7 @@ b32 CGrunt::Load(CArchiver* ar) {
     SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseItem, GRUNT_ITEM2));
     SERIAL_READ_ANIMATION(ar, world, buf, m_pickupAnimation);
 
-    ar->Read(&m_reserved18c, sizeof(m_reserved18c));
+    ar->Read(&m_unusedAttribute1, sizeof(m_unusedAttribute1));
     ar->Read(&m_toyVariantThreshold, sizeof(m_toyVariantThreshold));
     ar->Read(&m_brickPickupType, sizeof(m_brickPickupType));
     ar->Read(&m_activePickupType, sizeof(m_activePickupType));
@@ -3085,15 +3085,15 @@ b32 CGrunt::Load(CArchiver* ar) {
     ar->Read(&m_savedToolType, sizeof(m_savedToolType));
     ar->Read(&m_pendingPickupType, sizeof(m_pendingPickupType));
     ar->Read(&m_helpMessageId, sizeof(m_helpMessageId));
-    ar->Read(&m_reserved1a8, sizeof(m_reserved1a8));
-    ar->Read(&m_reserved1ac, sizeof(m_reserved1ac));
-    ar->Read(&m_reserved1b0, sizeof(m_reserved1b0));
-    ar->Read(&m_reserved1b4, sizeof(m_reserved1b4));
+    ar->Read(&m_unusedSaved1, sizeof(m_unusedSaved1));
+    ar->Read(&m_unusedSaved2, sizeof(m_unusedSaved2));
+    ar->Read(&m_unusedSaved3, sizeof(m_unusedSaved3));
+    ar->Read(&m_unusedSaved4, sizeof(m_unusedSaved4));
     ar->Read(&m_selected, sizeof(m_selected));
     ar->Read(&m_destinationPx, sizeof(m_destinationPx));
     ar->Read(&m_tilePx, sizeof(m_tilePx));
     ar->Read(&m_previousTilePx, sizeof(m_previousTilePx));
-    ar->Read(&m_reserved1dc, sizeof(m_reserved1dc));
+    ar->Read(&m_unusedPx, sizeof(m_unusedPx));
     ar->Read(&m_busy, sizeof(m_busy));
     ar->Read(&m_betweenTiles, sizeof(m_betweenTiles));
     ar->Read(&m_playerIndex, sizeof(m_playerIndex));
@@ -3103,7 +3103,7 @@ b32 CGrunt::Load(CArchiver* ar) {
     ar->Read(&m_entranceCommitted, sizeof(m_entranceCommitted));
     ar->Read(&m_attackTarget, sizeof(m_attackTarget));
     ar->Read(&m_attackTargetPx, sizeof(m_attackTargetPx));
-    ar->Read(&m_reserved210, sizeof(m_reserved210));
+    ar->Read(&m_unusedStep, sizeof(m_unusedStep));
     ar->Read(&m_attackPose, sizeof(m_attackPose));
     ar->Read(&m_attackWindupActive, sizeof(m_attackWindupActive));
     ar->Read(&m_attackQueued, sizeof(m_attackQueued));
@@ -3121,9 +3121,9 @@ b32 CGrunt::Load(CArchiver* ar) {
     ar->Read(&m_toyTime, sizeof(m_toyTime));
     ar->Read(&m_wingzTime, sizeof(m_wingzTime));
     ar->Read(&m_moveSpeed, sizeof(m_moveSpeed));
-    ar->Read(&m_reserved418, sizeof(m_reserved418));
-    ar->Read(&m_reserved42c, sizeof(m_reserved42c));
-    ar->Read(&m_reserved430, sizeof(m_reserved430));
+    ar->Read(&m_unusedAttribute2, sizeof(m_unusedAttribute2));
+    ar->Read(&m_unusedSound1, sizeof(m_unusedSound1));
+    ar->Read(&m_unusedSound2, sizeof(m_unusedSound2));
     ar->Read(&m_startingItemId, sizeof(m_startingItemId));
     ar->Read(&m_recordedFrameTick, sizeof(m_recordedFrameTick));
     ar->Read(&m_aiType, sizeof(m_aiType));
@@ -3138,13 +3138,13 @@ b32 CGrunt::Load(CArchiver* ar) {
     ar->Read(&m_toolConfigured, sizeof(m_toolConfigured));
     ar->Read(&m_neighborScanEnabled, sizeof(m_neighborScanEnabled));
     ar->Read(&m_tileMoveCommitted, sizeof(m_tileMoveCommitted));
-    ar->Read(&m_reserved3dc, sizeof(m_reserved3dc));
+    ar->Read(&m_unusedSavedPair, sizeof(m_unusedSavedPair));
     ar->Read(&m_toolTargetTile, sizeof(m_toolTargetTile));
     ar->Read(&m_arrivalAction, sizeof(m_arrivalAction));
     ar->Read(&m_timePerTile, sizeof(m_timePerTile));
     ar->Read(&m_movePosX, sizeof(m_movePosX));
     ar->Read(&m_movePosY, sizeof(m_movePosY));
-    ar->Read(&m_reserved8d0, sizeof(m_reserved8d0));
+    ar->Read(&m_unusedSaved5, sizeof(m_unusedSaved5));
     ar->Read(&m_toobWaterMode, sizeof(m_toobWaterMode));
     ar->Read(&m_wingzEnabled, sizeof(m_wingzEnabled));
     ar->Read(&m_freezeDelayDone, sizeof(m_freezeDelayDone));

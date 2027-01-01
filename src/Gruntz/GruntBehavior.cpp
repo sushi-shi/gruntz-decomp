@@ -207,8 +207,8 @@ void CGrunt::Create() {
     m_previousTilePx.y = screenY;
     m_tilePx.y = screenY;
     m_destinationPx.y = screenY;
-    m_reserved1dc.x = 0;
-    m_reserved1dc.y = 0;
+    m_unusedPx.x = 0;
+    m_unusedPx.y = 0;
     m_health = HEALTH_FULL;
     m_stamina = STAMINA_FULL;
     m_toyTime = 0;

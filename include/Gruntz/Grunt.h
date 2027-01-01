@@ -611,19 +611,17 @@ public:
     CPoint m_destinationPx;
     CPoint m_tilePx;
     CPoint m_previousTilePx;
-    // @identity-TODO: reserved members in this layout are save-streamed, with
-    // some also reset during initialization; no gameplay read identifies their roles.
-    i32 m_reserved18c;
+    i32 m_unusedAttribute1;
     i32 m_toyVariantThreshold;
     PickupType m_brickPickupType;
     PickupType m_carriedToyType;
     PickupType m_savedToolType;
     PickupType m_pendingPickupType;
     i32 m_helpMessageId;
-    i32 m_reserved1a8;
-    i32 m_reserved1ac;
-    i32 m_reserved1b0;
-    i32 m_reserved1b4;
+    i32 m_unusedSaved1;
+    i32 m_unusedSaved2;
+    i32 m_unusedSaved3;
+    i32 m_unusedSaved4;
     CSprite* m_selectedSprite;
     CSprite* m_toySprite;
     CString m_animSetName;
@@ -633,7 +631,7 @@ public:
     CSprite* m_wingzTimeSprite;
     CSprite* m_powerupSprite;
     b32 m_selected;
-    POINT m_reserved1dc;
+    POINT m_unusedPx;
     b32 m_busy;
     b32 m_betweenTiles;
     i32 m_playerIndex;
@@ -643,7 +641,7 @@ public:
     b32 m_entranceCommitted;
     CPoint m_attackTarget;
     CPoint m_attackTargetPx;
-    i32 m_reserved210;
+    i32 m_unusedStep;
     i32 m_attackPose;
     b32 m_attackWindupActive;
     b32 m_attackQueued;
@@ -808,7 +806,7 @@ public:
     CAni* m_poseItem[2];
 
     CAni* m_pickupAnimation;
-    i32 m_reserved3dc[2];
+    i32 m_unusedSavedPair[2];
     POINT m_toolTargetTile;
     i32 m_health;
     i32 m_stamina;
@@ -818,13 +816,13 @@ public:
     double m_moveSpeed;
     double m_movePosX;
     double m_movePosY;
-    i32 m_reserved418;
+    i32 m_unusedAttribute2;
     u32 m_timePerTile;
     b32 m_guarding;
     CDirectSoundBuffer* m_vehicleLoopSound;
     CDirectSoundBuffer* m_powerupLoopSound;
-    i32 m_reserved42c;
-    i32 m_reserved430;
+    i32 m_unusedSound1;
+    i32 m_unusedSound2;
     i32 m_startingItemId;
     i32 m_recordedFrameTick;
     CDirection m_facing;
@@ -858,7 +856,7 @@ public:
     CTimer m_powerupTiming;
     CTimer m_shimmerTiming;
     CTimer m_walkVoiceTiming;
-    i32 m_reserved8d0;
+    i32 m_unusedSaved5;
 
     CGrunt() {}
     CGrunt(CDynamic* owner);
