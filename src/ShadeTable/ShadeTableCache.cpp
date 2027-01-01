@@ -381,10 +381,11 @@ CShadeTable* CShadeTableCache::BrightenTable(float scale) {
             for (i32 ng = 0; ng < PIXEL_NIBBLE_VALUE_COUNT; ng++) {
                 i32 b = PIXEL_NIBBLE_MIDPOINT;
                 for (i32 nb = 0; nb < PIXEL_NIBBLE_VALUE_COUNT; nb++) {
+                    float f = static_cast<float>(v);
                     u8 rc = static_cast<u8>(min(r, PIXEL_BYTE_MASK));
                     u8 gc = static_cast<u8>(min(g, PIXEL_BYTE_MASK));
                     u8 bc = static_cast<u8>(min(b, PIXEL_BYTE_MASK));
-                    float f = v * scale;
+                    f *= scale;
                     f /= 255.0f;
                     f += 1.0f;
                     u8 rn = static_cast<u8>(min(static_cast<float>(rc) * f, 255.0f));
