@@ -704,7 +704,6 @@ b32 FillPolygon(ClipVtx* verts, i32 count, CDirectDrawSurface* surf, i16 color) 
     return true;
 }
 
-// @early-stop
 RVA(0x001471d0, 0x1b4)
 b32 ProjectWallQuad(
     CDirectDrawSurface* surface,
@@ -716,32 +715,28 @@ b32 ProjectWallQuad(
     i16 color,
     RECT clip
 ) {
-    i32 dx = x1 - x0;
-    i32 dy = y1 - y0;
-    float adx = static_cast<float>(fabs(static_cast<float>(dx)));
-    float ady = static_cast<float>(fabs(static_cast<float>(dy)));
+    float adx = static_cast<float>(fabs(static_cast<float>(x1 - x0)));
+    float ady = static_cast<float>(fabs(static_cast<float>(y1 - y0)));
     float len = static_cast<float>(sqrt(SQR(adx) + SQR(ady)));
-    float xLeft = -(width * DATA_COMPGEN(0x001efb20, 0.5f));
-    s_clipEven[0].m_x = xLeft;
+    s_clipEven[0].m_x = -(width * 0.5f);
     s_clipEven[0].m_y = len;
-    float xRight = xLeft + width;
-    s_clipEven[1].m_x = xRight;
+    s_clipEven[1].m_x = s_clipEven[0].m_x + width;
     s_clipEven[1].m_y = len;
-    s_clipEven[2].m_x = xRight;
+    s_clipEven[2].m_x = s_clipEven[0].m_x + width;
     s_clipEven[2].m_y = 0.0f;
-    s_clipEven[3].m_x = xLeft;
+    s_clipEven[3].m_x = -(width * 0.5f);
     s_clipEven[3].m_y = 0.0f;
 
-    // The pool holds the addend negated: VC5 subtracts it.
-    float turn = static_cast<float>(atan2(static_cast<double>(dx), static_cast<double>(dy)))
-                 - DATA_COMPGEN(0x001efb24, -3.1415927f);
+    float turn =
+        static_cast<float>(atan2(static_cast<double>(x1 - x0), static_cast<double>(y1 - y0)))
+        + 3.1415927f;
     double s = sin(turn);
     double c = cos(turn);
     for (i32 i = 0; i < 4; i++) {
         float bx = s_clipEven[i].m_x;
         float by = -s_clipEven[i].m_y;
-        double rx = by * s - bx * c;
-        double ry = by * c + bx * s;
+        double rx = (by * s) - (bx * c);
+        double ry = (bx * s) + (by * c);
         s_clipEven[i].m_x = static_cast<float>(rx);
         s_clipEven[i].m_y = static_cast<float>(ry);
     }
