@@ -103,12 +103,12 @@ inline i32 CGrunt::GetScreenTileY() const {
     return m_object->m_screenY >> TILE_SHIFT_PX;
 }
 
-inline i32 CGrunt::GetTileDistance(CGrunt* other) {
+inline i32 CGrunt::GetSquaredTileDistance(CGrunt* other) {
     Coord from = GetScreenTile();
     Coord to = other->GetScreenTile();
     i32 dx = abs(to.m_x - from.m_x);
     i32 dy = abs(to.m_y - from.m_y);
-    return static_cast<i32>(sqrt(static_cast<double>(SquaredDistance(dx, dy))));
+    return dx * dx + dy * dy;
 }
 
 inline void CGrunt::SetBusyAndDeselect() {

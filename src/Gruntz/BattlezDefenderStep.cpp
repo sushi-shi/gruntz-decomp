@@ -66,16 +66,17 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                     defender->GetScreenTile().m_x + 5,
                     defender->GetScreenTile().m_y + 5
                 );
-                CMapMgr* grid = m_tileGrid;
                 blockedMask |= BRICKZ_CELL_OCCUPIED;
-                grid->Clip(&searchBounds);
+                m_tileGrid->Clip(&searchBounds);
             }
-            Coord targetTile;
-            target->GetScreenTile(&targetTile);
-            if (defender->MoveToTile(targetTile.m_x, targetTile.m_y, 0, blockedMask, 0, 0)) {
-                defender->SetAiState(AISTATE_ATTACK);
-                SetAssignedEnemy(defender, target);
-                defender->ResetDwell();
+            {
+                Coord targetTile;
+                target->GetScreenTile(&targetTile);
+                if (defender->MoveToTile(targetTile.m_x, targetTile.m_y, 0, blockedMask, 0, 0)) {
+                    defender->SetAiState(AISTATE_ATTACK);
+                    SetAssignedEnemy(defender, target);
+                    defender->ResetDwell();
+                }
             }
             if (manhattanDistance <= 10) {
                 m_tileGrid->Clip(NULL);
@@ -96,7 +97,10 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                 }
                 defender->SetAiState(AISTATE_SEEK);
             } else {
-                if (defender->GetTileDistance(target) > m_defenderTargetMaxDistance) {
+                if (static_cast<i32>(
+                        sqrt(static_cast<double>(defender->GetSquaredTileDistance(target)))
+                    )
+                    > m_defenderTargetMaxDistance) {
                     if (GetAttackWaypointCount() != 0) {
                         Coord* attackWaypoint =
                             GetAttackWaypoint(rand() % GetAttackWaypointCount());
@@ -128,15 +132,22 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                             defender->GetScreenTile().m_x + 5,
                             defender->GetScreenTile().m_y + 5
                         );
-                        CMapMgr* grid = m_tileGrid;
                         blockedMask |= BRICKZ_CELL_OCCUPIED;
-                        grid->Clip(&searchBounds);
+                        m_tileGrid->Clip(&searchBounds);
                     }
-                    Coord targetTile;
-                    target->GetScreenTile(&targetTile);
-                    if (!defender
-                             ->MoveToTile(targetTile.m_x, targetTile.m_y, 0, blockedMask, 0, 0)) {
-                        ClearAssignedEnemy(defender);
+                    {
+                        Coord targetTile;
+                        target->GetScreenTile(&targetTile);
+                        if (!defender->MoveToTile(
+                                targetTile.m_x,
+                                targetTile.m_y,
+                                0,
+                                blockedMask,
+                                0,
+                                0
+                            )) {
+                            ClearAssignedEnemy(defender);
+                        }
                     }
                     if (manhattanDistance <= 10) {
                         m_tileGrid->Clip(NULL);

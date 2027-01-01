@@ -898,7 +898,7 @@ public:
         b32 clearEndpointFlags,
         i32 extraPassableMask
     );
-    inline i32 GetTileDistance(CGrunt* other);
+    inline i32 GetSquaredTileDistance(CGrunt* other);
 
     b32 SetCarriedToy(PickupType toyType);
 

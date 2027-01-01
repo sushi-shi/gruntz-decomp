@@ -125,7 +125,9 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
         if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_targetRerouteDelay)) {
             return true;
         }
-        if (unit->GetTileDistance(target) > m_assignedTargetMaxDistance) {
+        i32 distance =
+            static_cast<i32>(sqrt(static_cast<double>(unit->GetSquaredTileDistance(target))));
+        if (distance > m_assignedTargetMaxDistance) {
             unit->RecycleCoords();
             unit->SetArrivalCell(Coord(-1, -1));
             unit->SetAiState(AISTATE_SEEK);
