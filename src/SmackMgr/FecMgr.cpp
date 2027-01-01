@@ -78,6 +78,7 @@ b32 CFecMgr::OpenArchive(const char* name) {
     }
 
     char buf[256];
+    // Retail bug: a path of more than 238 characters runs over buf, which nobody reads.
     sprintf(buf, "Opened FEC File %s\n", name);
     sprintf(
         buf,
@@ -224,6 +225,8 @@ b32 CFecMgr::AddFile(const char* name, b32* pCancel, void* pProgress) {
         }
 
         if (*pCancel) {
+            // Retail bug: the entry stays half written in the archive, and m_nextIndex is not taken
+            // back as above.
             return false;
         }
         u32 chunk;
@@ -294,6 +297,8 @@ b32 CFecMgr::ExtractArchive(const char* dir, b32* pCancel, void* pProgress) {
                 }
             }
             if (*pCancel) {
+                // Retail bug: the working directory is not put back to cwd as on the other ways
+                // out.
                 return false;
             }
             u32 chunk;

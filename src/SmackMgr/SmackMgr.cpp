@@ -52,6 +52,7 @@ b32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
         return false;
     }
     if (m_directDraw->QueryInterface(IID_IDirectDraw2, PtrOut(&m_directDraw2)) != DD_OK) {
+        // Retail bug: the DirectDraw object is kept; the failures below go through ReleaseDisplay.
         return false;
     }
     if (m_directDraw2->SetCooperativeLevel(window, coopFlags) != DD_OK) {
@@ -80,6 +81,8 @@ b32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
 
     InitPalette(window);
 
+    // Retail bug: here and below mode is read although it may be NULL. The default mode was put
+    // into info for that case.
     if (mode->m_bpp == BPP_PALETTED_8) {
         if (m_directDraw2->CreatePalette(DDPCAPS_8BIT, m_palEntries, &m_palette, NULL) != DD_OK) {
             ReleaseDisplay();
@@ -224,6 +227,8 @@ b32 CSmackMgr::Open(
     SmackSoundUseDirectSound(m_directSound);
 
     u32 smackOpenFlags = 0;
+    // Retail bug: the flags are compared as a whole, so an interlaced movie with an origin of its
+    // own is opened as a plain one. Configure tests the single bit.
     if (openFlags == MOVIE_OPEN_INTERLACED) {
         m_interlaced = true;
         smackOpenFlags = SMACKYINTERLACE;
@@ -261,6 +266,7 @@ b32 CSmackMgr::Open(
     SmackSoundUseDirectSound(m_directSound);
 
     u32 smackOpenFlags = 0;
+    // Retail bug: as above, an interlaced movie with an origin of its own is opened as a plain one.
     if (openFlags == MOVIE_OPEN_INTERLACED) {
         smackOpenFlags = SMACKYINTERLACE;
         m_interlaced = true;
@@ -344,6 +350,8 @@ MoviePlaybackResult CSmackMgr::Play(MoviePumpFlags pumpFlags, i32 count) {
                 }
                 continue;
             }
+            // Retail bug: WM_QUIT is taken out of the queue here and lost, so when the window is
+            // closed during a movie the game goes on without one and never ends.
             TranslateMessage(&msg);
             DispatchMessageA(&msg);
         } else {
@@ -401,6 +409,8 @@ b32 CSmackMgr::CloseSmacker() {
     if (!m_smackHandle) {
         return false;
     }
+    // Retail bug: the source surface of the movie is not released here, and the next Open puts
+    // another one in its place.
     SmackClose(m_smackHandle);
     m_smackHandle = NULL;
     SAFE_DELETE(m_destRect);
@@ -479,12 +489,16 @@ RVA(0x0017cc80, 0x109)
 void CSmackMgr::ReleaseDisplay() {
     SAFE_RELEASE(m_srcSurf);
     SAFE_RELEASE(m_srcSurfRaw);
+    // Retail bug: the first Init has not set m_bpp yet when it fails and comes here, and
+    // ResetPalette goes through m_palette without asking.
     if (m_bpp == BPP_PALETTED_8) {
         ResetPalette();
     }
     if (m_primary) {
         ClearPrimary();
     }
+    // Retail bug: m_palette is never borrowed. Init makes one for a borrowed screen too, and that
+    // one is leaked.
     if (!m_borrowedDisplayResources) {
         SAFE_RELEASE(m_palette);
         SAFE_RELEASE(m_primary);
@@ -866,6 +880,8 @@ MoviePlaybackResult CSmackMgr::PlayList(i32 loops) {
             }
             CloseSmacker();
         }
+        // Retail bug: loops may be -1, which means without end in Play, but here the list is then
+        // played once.
         iter++;
     } while (iter <= loops);
     return MOVIE_RESULT_FINISHED;
