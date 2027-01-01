@@ -3,7 +3,7 @@
 
 #include <Gruntz/SerialRefLookup.h>
 
-#define SERIALREF(field)                                                                           \
+#define SERIAL_READ_OBJECT(field)                                                                  \
     do {                                                                                           \
         i32 id;                                                                                    \
         ++g_syncCount;                                                                             \
@@ -15,7 +15,7 @@
         }                                                                                          \
     } while (0)
 
-#define READCSTR(field)                                                                            \
+#define SERIAL_READ_STRING(field)                                                                  \
     do {                                                                                           \
         ++g_syncCount;                                                                             \
         ar->Read(buf, SERIAL_NAME_LEN);                                                            \

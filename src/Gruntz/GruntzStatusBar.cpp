@@ -3559,7 +3559,7 @@ b32 CGruntzStatusBar::Load(CArchiver* ar) {
     ar->Read(&m_position, sizeof(m_position));
     ar->Read(&m_restorePosition, sizeof(m_restorePosition));
 
-    SERIALREF(m_collapsedSprite);
+    SERIAL_READ_OBJECT(m_collapsedSprite);
 
     ar->Read(&m_barRect, sizeof(m_barRect));
     ar->Read(&m_redrawFrames, sizeof(m_redrawFrames));

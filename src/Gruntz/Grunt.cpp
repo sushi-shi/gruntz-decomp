@@ -3052,9 +3052,9 @@ b32 CGrunt::Load(CArchiver* ar) {
     SERIAL_READ_OBJECT_REF(ar, world, m_wingzTimeSprite);
     SERIAL_READ_OBJECT_REF(ar, world, m_powerupSprite);
 
-    READCSTR(m_animSetName);
-    READCSTR(m_frameSetName);
-    READCSTR(m_deathFrameSetName);
+    SERIAL_READ_STRING(m_animSetName);
+    SERIAL_READ_STRING(m_frameSetName);
+    SERIAL_READ_STRING(m_deathFrameSetName);
 
     SERIAL_READ_ANIMATION(ar, world, buf, m_poseWalk);
     SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseAttack, GRUNT_ATTACK1));
