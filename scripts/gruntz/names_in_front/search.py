@@ -3,12 +3,12 @@
 What to try next and what to tell, from what is known: `Function`, pure. And
 the run of it over a unit: `Search`.
 
-A point is (so many names more in front, so many made more) than the function
-has in our unit. The code of a function is a digest; only distinct ones are
-compared with retail. What the back end compares are the low 16 bits of a key:
-the nine lowest against each other, the rest against the keys of other names
-(docs/vc5/names-in-front.md). So 512 counts in a row are a window, and the
-windows are 128.
+A point is (so many names more in front, so many made more, the names of the
+headers so much higher) than the function has in our unit. The code of a
+function is a digest; only distinct ones are compared with retail. The back end
+compares the low 16 bits of a key: the nine lowest against each other, the rest
+against the keys of other names (docs/vc5/names-in-front.md). So 512 counts in
+a row are a window, and the windows are 128.
 
     1  each kind of count alone: 120 counts of our window, and one of every other.
        A function that none of them changes is done: the counts are not its
@@ -16,14 +16,21 @@ windows are 128.
     2  every count of our window, for a kind that changes it there
     3  nothing exact yet: the counts that gave other code inside the window in
        each window that gave other code, then every code that one kind gives
-       with every code that the other gives
-    4  an exact point: the two whole windows around it, which shows the runs
-       and lets the told counts stand in their middle
+       with every code that another gives
+    4  an exact point: the whole windows around it, which shows the runs and
+       lets the told counts stand in their middle
+
+The third kind is never told. Names of headers have no count of their own: they
+stand anywhere in front of the function, and a name that comes or goes moves
+those behind it. Where the function looks at one, step 4 says how far they
+can move until the row does not fit any more.
 """
 
 from __future__ import annotations
 
+import itertools
 import sys
+import time
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 
@@ -31,22 +38,35 @@ from gruntz.names_in_front import table
 from gruntz.names_in_front.compiler import Count
 from gruntz.names_in_front.table import EXACT, PERIOD, SCREEN, WINDOWS
 
-Point = tuple[int, int]
+Point = tuple[int, int, int]
+NAMES, MADE, HEADERS = range(3)
+OURS: Point = (0, 0, 0)
 #: One count of every window but ours.
 FAR = [PERIOD * number for number in range(1, WINDOWS)]
 #: The most points of one part of step 3 for one function.
 PRODUCTS = 400
+#: Seconds between two lines about one round.
+PAUSE = 20
 
 
-def line(kind: int, at: int, counts) -> list[Point]:
-    """The points whose other kind is `at`."""
-    return [(n, at) if kind == 0 else (at, n) for n in counts]
+def line(kind: int, at: Point, counts) -> list[Point]:
+    """The points that differ from `at` in one kind of count."""
+    return [(*at[:kind], n, *at[kind + 1:]) for n in counts]
 
 
-def window(number: int) -> range:
-    """The counts of the window that holds this one."""
-    first = number - number % PERIOD
+def window(kind: int, number: int) -> range:
+    """The counts of the window that holds this one. Names come to the headers
+    and go from them, so theirs has our own count in the middle."""
+    half = PERIOD // 2 if kind == HEADERS else 0
+    first = number - (number + half) % PERIOD
     return range(first, first + PERIOD)
+
+
+def screen(kind: int) -> list[int]:
+    """Step 1."""
+    first = window(kind, 0)[0]
+    return sorted({0, *(first + n for n in SCREEN), *(FAR if kind != HEADERS else ()),
+                   *(range(-32, 32) if kind == HEADERS else ())})
 
 
 @dataclass
@@ -57,29 +77,31 @@ class Function:
 
     @property
     def kinds(self) -> tuple[int, ...]:
-        """A function without a name of its own has no count in front."""
-        return (0, 1) if self.count.names else (1,)
+        """What can be told. A function without a name of its own has no count
+        in front."""
+        return (NAMES, MADE) if self.count.names else (MADE,)
 
     def told(self, point: Point) -> Count:
-        return Count(self.count.names and self.count.names + point[0],
-                     self.count.made + point[1])
+        return Count(self.count.names and self.count.names + point[NAMES],
+                     self.count.made + point[MADE], point[HEADERS])
 
     def _missing(self, points: list[Point]) -> list[Point]:
         return [point for point in points if point not in self.points]
 
-    def codes(self, kind: int, at: int = 0, counts=None) -> dict[str, list[int]]:
-        """{digest: counts of this kind}, where the other kind is `at`."""
+    def codes(self, kind: int, at: Point = OURS, counts=None) -> dict[str, list[int]]:
+        """{digest: counts of this kind}, where the others are those of `at`."""
         found: dict[str, list[int]] = {}
         for point, digest in sorted(self.points.items()):
-            if point[1 - kind] == at and (counts is None or point[kind] in counts):
+            if all(point[k] == at[k] for k in (NAMES, MADE, HEADERS) if k != kind) \
+                    and (counts is None or point[kind] in counts):
                 found.setdefault(digest, []).append(point[kind])
         return found
 
-    def moves(self, kind: int, at: int = 0, counts=None) -> bool:
+    def moves(self, kind: int, at: Point = OURS, counts=None) -> bool:
         return len(self.codes(kind, at, counts)) > 1
 
-    def exact(self, kind: int, at: int, counts=None) -> list[int]:
-        """The counts of this kind that make it exact, where the other is `at`."""
+    def exact(self, kind: int, at: Point, counts=None) -> list[int]:
+        """The counts of this kind that make it exact, the others as in `at`."""
         return sorted(n for digest, found in self.codes(kind, at, counts).items()
                       if self.scores.get(digest, 0.0) >= EXACT for n in found)
 
@@ -92,73 +114,69 @@ class Function:
         return found
 
     def start(self) -> Point | None:
-        """An exact point: with one kind of count changed if that is enough, in
-        our window if that is enough."""
-        for counts in (window(0), None):
+        """An exact point that can be told: with one kind of count changed if
+        that is enough, in our window if that is enough."""
+        for near in (True, False):
             for kind in self.kinds:
-                if fits := self.exact(kind, 0, counts):
-                    run = table.longest(fits) if counts else (fits[0], fits[0])
-                    return line(kind, 0, [table.middle(run)])[0]
+                if fits := self.exact(kind, OURS, window(kind, 0) if near else None):
+                    number = table.middle(table.longest(fits)) if near else fits[0]
+                    return line(kind, OURS, [number])[0]
         both = [point for point, digest in self.points.items()
-                if self.scores.get(digest, 0.0) >= EXACT]
+                if not point[HEADERS] and self.scores.get(digest, 0.0) >= EXACT]
         return min(both, key=lambda point: (sum(point), point), default=None)
 
     def settled(self) -> Point | None:
         """The point to tell: from the start to the middle of the run of names
         that fit there, then to the middle of the run of made ones that fit
         with that. A count that is ours already stays."""
-        start = self.start()
-        if start is None:
-            return None
-        names, made = start
-        if names:
-            names = table.middle(table.around(names, self.exact(0, made, window(names))))
-        if made and (names, made) in self.points:
-            made = table.middle(table.around(made, self.exact(1, names, window(made))))
-        return names, made
+        point = self.start()
+        for kind in (NAMES, MADE) if point else ():
+            if point[kind] and point in self.points:
+                fits = self.exact(kind, point, window(kind, point[kind]))
+                point = line(kind, point, [table.middle(table.around(point[kind], fits))])[0]
+        return point
 
     def _base(self) -> list[Point]:
         return self._missing([point for kind in self.kinds
-                              for point in line(kind, 0, [*SCREEN, *FAR])])
+                              for point in line(kind, OURS, screen(kind))])
 
     def _ours(self) -> list[Point]:
         return self._missing([point for kind in self.kinds
-                              if self.moves(kind, 0, window(0))
-                              for point in line(kind, 0, window(0))])
+                              if self.moves(kind, OURS, window(kind, 0))
+                              for point in line(kind, OURS, window(kind, 0))])
 
     def _windows(self) -> list[Point]:
         """Every code of our window, looked for in the windows that gave others."""
         found = []
         for kind in self.kinds:
-            inside = [counts[0] for counts in self.codes(kind, 0, window(0)).values()]
-            others = [counts[0] for counts in self.codes(kind, 0, {0, *FAR}).values()]
-            found += line(kind, 0, [far + near for far in others for near in inside][:PRODUCTS])
+            inside = [counts[0] for counts in self.codes(kind, OURS, window(kind, 0)).values()]
+            others = [counts[0] for counts in self.codes(kind, OURS, {0, *FAR}).values()]
+            found += line(kind, OURS, [far + near for far in others for near in inside][:PRODUCTS])
         return self._missing(found)
 
     def _products(self) -> list[Point]:
         """Every code of the one kind with every code of the other."""
         if len(self.kinds) < 2:
             return []
-        plain = self.points[0, 0]
+        plain = self.points[OURS]
         names, made = ([counts[0] for digest, counts in self.codes(kind).items()
-                        if digest != plain] for kind in (0, 1))
-        return self._missing([(n, m) for n in names for m in made][:PRODUCTS])
+                        if digest != plain] for kind in (NAMES, MADE))
+        return self._missing([(n, m, 0) for n, m in itertools.product(names, made)][:PRODUCTS])
 
     def _around(self) -> list[Point]:
-        """What is missing of the two windows around the point to tell. A kind
-        that changes nothing beside our own count may do so there."""
-        names, made = self.settled()
-        for kind, number, at in ((0, names, made), (1, made, names)):
-            counts = window(number) if self.tells(kind, (names, made)) else [*SCREEN, *FAR]
-            if kind in self.kinds and (points := self._missing(line(kind, at, counts))):
+        """What is missing around the point to tell. A kind that changes
+        nothing beside our own count may do so there."""
+        point = self.settled()
+        for kind in (*self.kinds, HEADERS):
+            counts = window(kind, point[kind]) if self.tells(kind, point) else screen(kind)
+            if points := self._missing(line(kind, point, counts)):
                 return points
         return []
 
     def tells(self, kind: int, point: Point) -> bool:
-        """Whether a row has to say this kind of count: where it is not ours, or
-        where another would change the function."""
-        return kind in self.kinds and bool(
-            point[kind] or self.moves(kind) or self.moves(kind, point[1 - kind]))
+        """Whether a row has to say this kind: where it is not ours, or where
+        another would change the function."""
+        return bool(point[kind] or self.moves(kind) or self.moves(kind, point))
 
     def wanted(self) -> list[Point]:
         """The points to try next; none when nothing is left to learn from the
@@ -172,14 +190,14 @@ class Function:
         return self._windows() or self._products()
 
     def without(self) -> float:
-        return self.scores[self.points[0, 0]]
+        return self.scores[self.points[OURS]]
 
     def best(self) -> tuple[float, Point]:
         """The best score, and the point nearest to ours that gives it."""
         most = max(self.scores.values())
         return most, min((point for point, digest in self.points.items()
                           if self.scores[digest] >= most - table.EPS),
-                         key=lambda point: (sum(point), point))
+                         key=lambda point: (sum(map(abs, point)), point))
 
 
 def row(rva: int, unit: str, name: str, function: Function) -> table.Row | None:
@@ -189,15 +207,16 @@ def row(rva: int, unit: str, name: str, function: Function) -> table.Row | None:
     if point is None or function.without() >= EXACT:
         return None
     tell = function.told(point)
-    told, fits = [0, 0], [None, None]
-    for kind in function.kinds:
+    told, fits = [0, 0], [None, None, None]
+    for kind in (*function.kinds, HEADERS):
         if function.tells(kind, point):
-            told[kind] = tell[kind]
             ours = tell[kind] - point[kind]
             first, last = table.around(point[kind], function.exact(
-                kind, point[1 - kind], window(point[kind])))
+                kind, point, window(kind, point[kind])))
             fits[kind] = (ours + first, ours + last)
-    return table.Row(rva, unit, name, Count(*told), fits[0], fits[1], function.without())
+            if kind != HEADERS:
+                told[kind] = tell[kind]
+    return table.Row(rva, unit, name, Count(*told), *fits, function.without())
 
 
 # --------------------------------------------------------------------------- #
@@ -207,10 +226,10 @@ class Search:
     """Units tried with other counts. What is found is saved as it comes in
     build/told/trial/<unit>.json: a search that is stopped goes on from there,
     as long as the unit's source, headers, flags and retail object are the
-    same."""
+    same. `tell` gets a line for each round of trials as it begins."""
 
-    def __init__(self, jobs: int):
-        self.jobs = jobs
+    def __init__(self, jobs: int, tell=lambda line: None):
+        self.jobs, self.tell = jobs, tell
         self.pool: ProcessPoolExecutor | None = None
 
     def __enter__(self) -> "Search":
@@ -244,7 +263,7 @@ class Search:
         below = [name for name, pct in scores.items() if pct < EXACT]
         for name in sorted(set(below) - front.counts.keys()):
             print(f"{front.unit}: the back end has no function {name}", file=sys.stderr)
-        return {name: Function(front.counts[name], {(0, 0): codes[name]},
+        return {name: Function(front.counts[name], {OURS: codes[name]},
                                {codes[name]: scores[name]})
                 for name in below if name in front.counts}
 
@@ -274,7 +293,18 @@ class Search:
         def work(rounds):
             return [(front, {name: functions[name].told(point) for name, point in told.items()},
                      list(told)) for told in rounds]
-        for told, codes in zip(tasks[False], self.pool.map(trial.digests, work(tasks[False]))):
+        for kind, rounds in tasks.items():
+            if rounds:
+                self.tell(f"{front.unit}: {len(rounds)} "
+                          + ("codes compared with retail" if kind else "counts tried")
+                          + f" for {len(rounds[0])} function(s)")
+        started = said = time.monotonic()
+        for number, (told, codes) in enumerate(
+                zip(tasks[False], self.pool.map(trial.digests, work(tasks[False]))), 1):
+            if time.monotonic() - said > PAUSE:
+                said = time.monotonic()
+                self.tell(f"{front.unit}: {number} of {len(tasks[False])} after "
+                          f"{said - started:.0f} s")
             for name, point in told.items():
                 functions[name].points[point] = codes[name]
         for told, (codes, scores) in zip(tasks[True], self.pool.map(trial.scored, work(tasks[True]))):
@@ -297,6 +327,6 @@ def loaded(data: dict | None, key: str | None) -> dict[str, Function] | None:
     """What was saved, if it is of this key (None: of any)."""
     if data is None or key not in (None, data.get("key")):
         return None
-    return {name: Function(Count(*f["count"]), {(n, m): digest for n, m, digest in f["points"]},
+    return {name: Function(Count(*f["count"]), {tuple(point): digest for *point, digest in f["points"]},
                            dict(f["scores"]))
             for name, f in data["functions"].items()}

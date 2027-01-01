@@ -152,7 +152,7 @@ def key(unit: str) -> str:
     digest.update(" ".join(flag_profiles()[spec["flags"]]).encode() + b"\0")
     target = target_object(REPO / graph.TARGET_DIR, unit)
     digest.update(target.read_bytes() if target is not None else b"no target")
-    digest.update((compiler.SHA256 + compiler.CODE).encode())
+    digest.update(compiler.SHA256.encode() + compiler.patch())
     return digest.hexdigest()
 
 

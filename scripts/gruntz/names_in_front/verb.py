@@ -109,8 +109,12 @@ def rows_of(unit: str, functions: dict[str, search.Function], where: dict,
 
 def fits(function: search.Function, count: Count) -> bool:
     """Whether a count was tried and made the function exact."""
-    point = tuple(told - own if told else 0 for told, own in zip(count, function.count))
-    return function.scores.get(function.points.get(point), 0.0) >= table.EXACT
+    point = tuple(told - own if told else 0 for told, own in zip(count[:2], function.count))
+    return function.scores.get(function.points.get((*point, 0)), 0.0) >= table.EXACT
+
+
+def progress(text: str) -> None:
+    print(f"{TAG}     {text}", flush=True)
 
 
 # --------------------------------------------------------------------------- #
@@ -127,8 +131,9 @@ def write(given: list[str], from_file: str | None, jobs: int) -> int:
     kept = [row for row in before if row.unit not in asked and row.unit in units]
     print(f"{TAG} {len(asked)} unit(s), {jobs} compiles at a time", flush=True)
     made = []
-    with search.Search(jobs) as tries:
+    with search.Search(jobs, progress) as tries:
         for number, unit in enumerate(asked, 1):
+            print(f"{TAG} {number}/{len(asked)} {unit}", flush=True)
             functions = tries.unit(unit)
             rows = rows_of(unit, functions, where,
                            {row.function: row for row in before if row.unit == unit})
@@ -184,14 +189,20 @@ def check(jobs: int) -> int:
                 lines_.append(f"{unit}: {name} is "
                               + (f"{today[1]} of {today[0]} now" if today else "gone"))
             elif scores[name] < table.EXACT:
-                lines_.append(f"{unit}: {scores[name]:.2f} and not exact with {told_as(row.count)}: "
-                              f"{name}")
+                lines_.append(f"{unit}: {scores[name]:.2f} and not exact with {told_as(row.count)}"
+                              + (", and it looks at a header's name, which may have moved"
+                                 if row.headers_fit else "") + f": {name}")
             elif without[name] >= table.EXACT:
                 lines_.append(f"{unit}: not needed, exact without the row: {name}")
         if others := [name for name in objects.differences(plain, data) if name not in told]:
             lines_.append(f"{unit}: the rows change more than their functions: {' '.join(others)}")
     for text in lines_:
         print(f"{TAG} {text}")
+    if loose := [row for row in rows if row.headers_fit]:
+        print(f"{TAG} {len(loose)} row(s) also hang on a header's name, and fit while it moves by "
+              "no more than")
+        for row in loose:
+            print(f"{TAG}     {table.spelled_run(row.headers_fit)}: {row.unit} {row.function}")
     print(f"{TAG} {len(rows)} function(s) are told a count"
           + ("; `gruntz names-in-front --write UNIT` makes the rows of a unit again" if lines_
              else ", all of them right and needed" if rows else ""))
@@ -201,7 +212,7 @@ def check(jobs: int) -> int:
 def show(given: list[str], jobs: int) -> int:
     """What the counts do to each function that is below 100 without a row."""
     where = addresses()
-    with search.Search(jobs) as tries:
+    with search.Search(jobs, progress) as tries:
         for unit in asked_units(given):
             functions = tries.unit(unit)
             rows = {name: search.row(where.get((unit, name), 0), unit, name, function)
@@ -212,7 +223,9 @@ def show(given: list[str], jobs: int) -> int:
                 count, row = function.count, rows[name]
                 print(f"        in our unit {told_as(count)}"
                       + (f"; exact with {table.spelled_run(row.names_fit)} names" if row and row.names_fit else "")
-                      + (f"; exact with {table.spelled_run(row.made_fit)} made" if row and row.made_fit else ""))
+                      + (f"; exact with {table.spelled_run(row.made_fit)} made" if row and row.made_fit else "")
+                      + (f"; while the headers' names move by {table.spelled_run(row.headers_fit)}"
+                         if row and row.headers_fit else ""))
     return 0
 
 
@@ -224,14 +237,14 @@ def show_counts(given: list[str], more: list[int], jobs: int) -> int:
         with search.Search(jobs) as tries:
             known = tries.unit(unit, {})
             functions = tries.unit(unit, {name: [point for kind in function.kinds
-                                                 for point in search.line(kind, 0, more)]
+                                                 for point in search.line(kind, search.OURS, more)]
                                           for name, function in known.items()})
         print(f"{unit}: with so many more than in our unit\n    "
               + " ".join(f"{number:>7}" for number in more))
         for name, function in functions.items():
             for kind in function.kinds:
                 scores = [function.scores[function.points[point]]
-                          for point in search.line(kind, 0, more)]
+                          for point in search.line(kind, search.OURS, more)]
                 print("    " + " ".join(f"{score:7.2f}" for score in scores)
                       + f"  {Count._fields[kind]:<5} {name}")
     return 0
@@ -289,7 +302,7 @@ def state_drops(given: list[str], jobs: int) -> int:
     the score it lost. Writes nothing."""
     rows, strangers = dropped(given)
     tally = {"back": 0, "told": 0, "no": 0}
-    with search.Search(jobs) as tries:
+    with search.Search(jobs, progress) as tries:
         for number, (unit, lost) in enumerate(sorted(rows.items()), 1):
             functions = tries.unit(unit)
             found = {name: regained(functions.get(name), score) for name, score in lost.items()}

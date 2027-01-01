@@ -54,9 +54,12 @@ TEMPORARY = 0x3F0000
 
 
 class Count(NamedTuple):
-    """What one function is told; 0 leaves a count as it is."""
+    """What one function is told; 0 leaves a count as it is. `headers` is no
+    count but what the keys of the names declared in front of the function are
+    read higher by: a search asks with it whether the function looks at them."""
     names: int = 0
     made: int = 0
+    headers: int = 0
 
 
 IMAGE_BASE = 0x400000
@@ -87,16 +90,18 @@ CODE = """
 told_names: 00000000   told_made: 00000000      # of the function in work
 first:      00000000                            # the key of its first own name
 add_names:  00000000   add_made:  00000000      # what is added to a key
+add_front:  00000000
 begin:    60  8b0d =function  8b6918            # pushad; ecx = function; ebp = its name
           bb =table                             # ebx = table
-next:     8b3b  85ff  74 >plain                 # edi = [ebx]; none: every other function
+next:     8b3b  85ff  74 >found                 # edi = [ebx]; the last row: all zero
           8bf5                                  # esi = ebp
 same:     8a06  3a07  75 >other                 # the same byte?
           46  47  84c0  75 >same                # up to the end of both names
-          8b4304  8b5308  eb >found             # eax, edx = the function's two counts
-other:    83c30c  eb >next
-plain:    33c0  33d2                            # eax = edx = 0
-found:    a3 =told_names  8915 =told_made
+          eb >found
+other:    83c310  eb >next
+found:    8b4304  a3 =told_names                # ebx = the function's row
+          8b430c  a3 =add_front
+          8b5308  8915 =told_made
           85d2  74 >made_done                   # made: what is missing to the told count
           2b15 =counter
 made_done: 8915 =add_made
@@ -120,8 +125,9 @@ own_done: a3 =add_names
 own_end:  61  8b0d =stream  e9 >>own_on
 key:      3d 00003f00  73 >key_done             # eax = a key: a temporary's stays
           3b05 =declared  73 >key_made
-          3b05 =first  72 >key_done             # so does one declared in front
+          3b05 =first  72 >key_front
           0305 =add_names  c3
+key_front: 0305 =add_front  c3                  # zero but in a search
 key_made: 0305 =add_made
 key_done: c3
 hash1:    8b4228  e8 >>key  8bf0  e9 >>hash1_on
@@ -170,14 +176,19 @@ def _section(base: int, counts: dict[str, Count], log: bool) -> tuple[bytes, dic
     code = CODE.replace("LOG", LOG if log else "")
     size = len(assembled(code, base, {**known, "table": 0, "format": 0})[0])
     known["table"] = base + size
-    text = known["table"] + 12 * len(counts) + 4
+    text = known["table"] + 16 * (len(counts) + 1)
     rows, strings = bytearray(), bytearray()
     for name, count in sorted(counts.items()):
-        rows += struct.pack("<III", text + len(strings), *count)
+        rows += struct.pack("<IIIi", text + len(strings), *count)
         strings += name.encode("latin-1") + b"\0"
     known["format"] = text + len(strings)
     body, labels = assembled(code, base, known)
-    return body + rows + bytes(4) + strings + (FORMAT if log else b""), labels
+    return body + rows + bytes(16) + strings + (FORMAT if log else b""), labels
+
+
+def patch() -> bytes:
+    """The code of an empty table: what two searches must have alike."""
+    return _section(IMAGE_BASE, {}, False)[0]
 
 
 def back_end(stock: bytes, counts: dict[str, Count], log: bool = False) -> bytes:
@@ -186,7 +197,7 @@ def back_end(stock: bytes, counts: dict[str, Count], log: bool = False) -> bytes
         raise ValueError("this c2.exe is not the one of Visual C++ 5.0 SP3 "
                          "that gruntz.names_in_front.compiler knows")
     for name, count in counts.items():
-        if not all(0 <= number < TEMPORARY for number in count):
+        if not all(0 <= number < TEMPORARY for number in count[:2]):
             raise ValueError(f"{name}: {tuple(count)} are no counts of names")
     data = bytearray(stock)
     pe = struct.unpack_from("<I", data, 0x3C)[0]

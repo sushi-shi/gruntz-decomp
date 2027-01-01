@@ -18,10 +18,13 @@ from gruntz.names_in_front.search import FAR, Function
 OURS = Count(40000, 50000)
 
 
-def tried(code, count: Count = OURS, exact=(), score=99.0) -> Function:
-    """A function searched to the end. `code(names, made)` is its code; the
-    codes in `exact` are retail's."""
-    function = Function(count, {(0, 0): code(0, 0)})
+def tried(code, count: Count = OURS, exact=(), score=99.0, headers=None) -> Function:
+    """A function searched to the end. `code(names, made)` is its code, followed
+    by what `headers(shift)` gives; the codes in `exact` are retail's."""
+    two, headers = code, headers or (lambda shift: "")
+    def code(names, made, shift):
+        return two(names, made) + headers(shift)
+    function = Function(count, {(0, 0, 0): code(0, 0, 0)})
     for _round in range(20):
         points = function.wanted()
         for point in points:
@@ -59,7 +62,7 @@ class Searching(unittest.TestCase):
         self.assertEqual(len(function.points), 2 * len([*table.SCREEN, *FAR]) - 1)
         self.assertIsNone(function.settled())
         self.assertIsNone(search.row(1, "unit", "f", function))
-        self.assertEqual(function.best(), (99.0, (0, 0)))
+        self.assertEqual(function.best(), (99.0, (0, 0, 0)))
 
     def test_names_in_front(self):
         function = tried(lambda names, made: "b" if 24 <= names % 256 < 152 else "a", exact="b")
@@ -67,6 +70,14 @@ class Searching(unittest.TestCase):
         self.assertEqual(row.count, Count(40000 + (24 + 151) // 2, 0))
         self.assertEqual((row.names_fit, row.made_fit), ((40024, 40151), None))
         self.assertEqual(row.without, 99.0)
+
+    def test_how_far_a_header_s_name_may_move(self):
+        function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b",
+                         headers=lambda shift: "" if -12 <= shift <= 37 else "!")
+        row = search.row(0x1000, "unit", "f", function)
+        self.assertEqual((row.count, row.headers_fit), (Count(40383, 0), (-12, 37)))
+        function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b")
+        self.assertIsNone(search.row(0x1000, "unit", "f", function).headers_fit)
 
     def test_made_names(self):
         function = tried(lambda names, made: "b" if made >= 400 else "a", exact="b")
@@ -109,7 +120,7 @@ class Searching(unittest.TestCase):
             return "b" if 10 <= names < 40 and (made < 5 or made >= names) else "a"
         function = tried(code, exact="b")
         point = function.settled()
-        self.assertEqual(code(*point), "b")
+        self.assertEqual(code(*point[:2]), "b")
         row = search.row(1, "unit", "f", function)
         for names in range(row.names_fit[0], row.names_fit[1] + 1):
             self.assertEqual(code(names - 40000, point[1]), "b")
@@ -125,7 +136,7 @@ class Searching(unittest.TestCase):
         function = tried(lambda names, made: "b" if names >= 256 else "a")
         function.scores["b"] = 99.9
         self.assertIsNone(search.row(1, "unit", "f", function))
-        self.assertEqual(function.best(), (99.9, (256, 0)))
+        self.assertEqual(function.best(), (99.9, (256, 0, 0)))
         self.assertEqual(verb.said("f", function, None),
                          "99.00, never exact, at most 99.90 with 40256 names in front and "
                          "50000 made: f")
@@ -146,19 +157,20 @@ class Searching(unittest.TestCase):
                 return [work(task) for task in tasks]
         seen, search_ = [], search.Search(1)
         search_.pool = Pool()
-        functions = {"f": Function(OURS, {(0, 0): "a"}), "g": Function(OURS, {(0, 0): "a"})}
+        functions = {name: Function(OURS, {(0, 0, 0): "a"}) for name in "fg"}
         with mock.patch.object(trial, "digests",
                                lambda task: {name: str(count) for name, count in task[1].items()}):
-            search_._try(None, functions, {"f": [(1, 0), (2, 0)], "g": [(0, 7)]})
+            search_._try(mock.Mock(unit="unit"), functions, {"f": [(1, 0, 0), (2, 0, 0)], "g": [(0, 7, 0)]})
         self.assertEqual([task[1] for task in seen],
                          [{"f": Count(40001, 50000), "g": Count(40000, 50007)},
                           {"f": Count(40002, 50000)}])
-        self.assertEqual(functions["g"].points[0, 7], str(Count(40000, 50007)))
+        self.assertEqual(functions["g"].points[0, 7, 0], str(Count(40000, 50007)))
 
 
 class Table(unittest.TestCase):
-    ROWS = [table.Row(0x2000, "zeta", "?f@@YAXXZ", Count(7, 0), (5, 9), None, 99.5),
-            table.Row(0x1000, "alpha", "?g@@YAXXZ", Count(200, 300), (100, 300), (300, 300), 40.0)]
+    ROWS = [table.Row(0x2000, "zeta", "?f@@YAXXZ", Count(7, 0), (5, 9), None, None, 99.5),
+            table.Row(0x1000, "alpha", "?g@@YAXXZ", Count(200, 300), (100, 300), (300, 300),
+                      (-12, 37), 40.0)]
 
     def test_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -211,7 +223,7 @@ class Lines(unittest.TestCase):
 
     def test_a_row_that_still_fits_stays_as_it_is(self):
         function = tried(lambda names, made: "b" if 24 <= names < 152 else "a", exact="b")
-        old = table.Row(0x1000, "unit", "f", Count(40030, 0), (40024, 40151), None, 98.0)
+        old = table.Row(0x1000, "unit", "f", Count(40030, 0), (40024, 40151), None, None, 98.0)
         where = {("unit", "f"): 0x1000}
         self.assertEqual(verb.rows_of("unit", {"f": function}, where, {"f": old}),
                          [old._replace(without=99.0)])

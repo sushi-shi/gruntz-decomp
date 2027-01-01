@@ -68,11 +68,12 @@ def _told(task: tuple[trial.Front, str, int, dict[str, str]]) -> tuple[str, list
 def counts_of(unit: str, name: str) -> tuple[int, ...]:
     """The numbers of names to prove a function with: some that change it, as a
     search found them, and NAMES."""
-    from gruntz.names_in_front.search import loaded, window
+    from gruntz.names_in_front.search import NAMES as IN_FRONT, OURS, loaded, window
     function = (loaded(trial.saved(unit), trial.key(unit)) or {}).get(name)
-    if function is None or not function.moves(0):
+    if function is None or not function.moves(IN_FRONT):
         return NAMES
-    found = [counts[len(counts) // 2] for counts in function.codes(0, 0, window(0)).values()]
+    found = [counts[len(counts) // 2]
+             for counts in function.codes(IN_FRONT, OURS, window(IN_FRONT, 0)).values()]
     return tuple(sorted({*NAMES, *found} - {0}))[:8]
 
 
