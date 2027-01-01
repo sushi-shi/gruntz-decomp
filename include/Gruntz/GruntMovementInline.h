@@ -22,8 +22,8 @@ inline void CGrunt::CancelToolAnimationEffects() {
     m_gruntMgr->GruntUsingItem(
         GetPlayerIndex(),
         GetUnitIndex(),
-        m_toolTargetTile.m_x,
-        m_toolTargetTile.m_y,
+        m_toolTargetTile.x,
+        m_toolTargetTile.y,
         m_activePickupType,
         ANIM_EVENT_NO_ANIMATION
     );

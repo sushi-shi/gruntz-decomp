@@ -605,7 +605,8 @@ b32 CGrunt::MoveTo(
         if (blockedMask == -1) {
             blockedMask = m_blockedMask;
         }
-        m_arrivalTargetPx.Set(pxX, pxY);
+        m_arrivalTargetPx.x = pxX;
+        m_arrivalTargetPx.y = pxY;
         i32 passableMask = extraPassableMask | m_passableMask;
         b32 startWalking;
         i32 stepCount;
@@ -764,7 +765,8 @@ b32 CGrunt::MoveTo(
                     StopGrunt(true, true);
                     return true;
                 }
-                m_arrivalTargetPx.Set(pxX, pxY);
+                m_arrivalTargetPx.x = pxX;
+                m_arrivalTargetPx.y = pxY;
             }
 
             if (rerouted != false) {
@@ -1328,7 +1330,8 @@ b32 CGrunt::Init(
             m_blockedMask = BLOCKED_MASK_PLAYER_QUESTZ;
         }
     }
-    m_arrivalTargetPx.Set(-1, -1);
+    m_arrivalTargetPx.x = -1;
+    m_arrivalTargetPx.y = -1;
     m_defenderPx.Set(-1, -1);
     m_powerupDuration = 0;
     m_enemyDetectVoicePending = true;

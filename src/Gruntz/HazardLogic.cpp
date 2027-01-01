@@ -1030,7 +1030,7 @@ CPathHazard::CPathHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
-    SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_posX, m_posY)
+    SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_pos.m_x, m_pos.m_y)
     m_object->SetSortKey(SORTKEY_ACTOR);
 
     m_waypoints[0].x = m_object->m_screenX;
@@ -1171,8 +1171,8 @@ i32 CPathHazard::Moving() {
     }
 
     if (m_object->m_screenX == m_target.m_x && m_object->m_screenY == m_target.m_y) {
-        m_posX = m_target.m_x;
-        m_posY = m_target.m_y;
+        m_pos.m_x = m_target.m_x;
+        m_pos.m_y = m_target.m_y;
         AdvanceWaypoint();
         i32 pauseMs = m_object->GetDamage();
         if (pauseMs > 0) {
@@ -1184,22 +1184,22 @@ i32 CPathHazard::Moving() {
         return 0;
     }
 
-    m_posX += g_frameDelta * m_unitX * m_speed;
-    m_posY += g_frameDelta * m_unitY * m_speed;
-    i32 newX = static_cast<i32>(m_posX + m_roundBiasX);
-    i32 newY = static_cast<i32>(m_posY + m_roundBiasY);
+    m_pos.m_x += g_frameDelta * m_unit.m_x * m_speed;
+    m_pos.m_y += g_frameDelta * m_unit.m_y * m_speed;
+    i32 newX = static_cast<i32>(m_pos.m_x + m_roundBias.m_x);
+    i32 newY = static_cast<i32>(m_pos.m_y + m_roundBias.m_y);
 
-    if (m_unitX > 0.0) {
+    if (m_unit.m_x > 0.0) {
         CLAMP_UPPER_INPLACE(newX, m_target.m_x);
-    } else if (m_unitX < 0.0) {
+    } else if (m_unit.m_x < 0.0) {
         if (newX < m_target.m_x) {
             newX = m_target.m_x;
         }
     }
 
-    if (m_unitY > 0.0) {
+    if (m_unit.m_y > 0.0) {
         CLAMP_UPPER_INPLACE(newY, m_target.m_y);
-    } else if (m_unitY < 0.0) {
+    } else if (m_unit.m_y < 0.0) {
         if (newY < m_target.m_y) {
             newY = m_target.m_y;
         }
@@ -1274,13 +1274,13 @@ b32 CPathHazard::StartWaypointMovement() {
     double uy = dy / length;
 
     m_speed = 1.0 / (m_object->GetLogicRecord()->GetSpeed() / 32.0);
-    m_posX = m_object->m_screenX;
-    m_posY = m_object->m_screenY;
-    m_unitX = ux;
-    m_unitY = uy;
+    m_pos.m_x = m_object->m_screenX;
+    m_pos.m_y = m_object->m_screenY;
+    m_unit.m_x = ux;
+    m_unit.m_y = uy;
 
-    ROUND_BIAS_FOR_SIGN(m_roundBiasX, ux);
-    ROUND_BIAS_FOR_SIGN(m_roundBiasY, uy);
+    ROUND_BIAS_FOR_SIGN(m_roundBias.m_x, ux);
+    ROUND_BIAS_FOR_SIGN(m_roundBias.m_y, uy);
     return true;
 }
 
@@ -1358,12 +1358,12 @@ b32 CPathHazard::Archive(CArchiver* stream, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_SAVE: {
             stream->Write(&m_speed, sizeof(m_speed));
-            stream->Write(&m_posX, sizeof(m_posX));
-            stream->Write(&m_posY, sizeof(m_posY));
-            stream->Write(&m_unitX, sizeof(m_unitX));
-            stream->Write(&m_unitY, sizeof(m_unitY));
-            stream->Write(&m_roundBiasX, sizeof(m_roundBiasX));
-            stream->Write(&m_roundBiasY, sizeof(m_roundBiasY));
+            stream->Write(&m_pos.m_x, sizeof(m_pos.m_x));
+            stream->Write(&m_pos.m_y, sizeof(m_pos.m_y));
+            stream->Write(&m_unit.m_x, sizeof(m_unit.m_x));
+            stream->Write(&m_unit.m_y, sizeof(m_unit.m_y));
+            stream->Write(&m_roundBias.m_x, sizeof(m_roundBias.m_x));
+            stream->Write(&m_roundBias.m_y, sizeof(m_roundBias.m_y));
             for (i32 i = 0; i < PATHHAZARD_WAYPOINT_COUNT; i++) {
                 stream->Write(&m_waypoints[i], sizeof(m_waypoints[i]));
             }
@@ -1376,12 +1376,12 @@ b32 CPathHazard::Archive(CArchiver* stream, i32 mode, u32 typeId, long object) {
         }
         case SERIAL_LOAD: {
             stream->Read(&m_speed, sizeof(m_speed));
-            stream->Read(&m_posX, sizeof(m_posX));
-            stream->Read(&m_posY, sizeof(m_posY));
-            stream->Read(&m_unitX, sizeof(m_unitX));
-            stream->Read(&m_unitY, sizeof(m_unitY));
-            stream->Read(&m_roundBiasX, sizeof(m_roundBiasX));
-            stream->Read(&m_roundBiasY, sizeof(m_roundBiasY));
+            stream->Read(&m_pos.m_x, sizeof(m_pos.m_x));
+            stream->Read(&m_pos.m_y, sizeof(m_pos.m_y));
+            stream->Read(&m_unit.m_x, sizeof(m_unit.m_x));
+            stream->Read(&m_unit.m_y, sizeof(m_unit.m_y));
+            stream->Read(&m_roundBias.m_x, sizeof(m_roundBias.m_x));
+            stream->Read(&m_roundBias.m_y, sizeof(m_roundBias.m_y));
             for (i32 i = 0; i < PATHHAZARD_WAYPOINT_COUNT; i++) {
                 stream->Read(&m_waypoints[i], sizeof(m_waypoints[i]));
             }

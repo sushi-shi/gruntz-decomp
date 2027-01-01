@@ -7,6 +7,7 @@
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/CoordNode.h>
+#include <Gruntz/DoubleVector.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -63,12 +64,9 @@ public:
     i32 HandlePauseAct();
 
     double m_speed;
-    double m_posX;
-    double m_posY;
-    double m_unitX;
-    double m_unitY;
-    double m_roundBiasX;
-    double m_roundBiasY;
+    DoubleVector2 m_pos;
+    DoubleVector2 m_unit;
+    DoubleVector2 m_roundBias;
     POINT m_waypoints[PATHHAZARD_WAYPOINT_COUNT];
     i32 m_waypointIndex;
     Coord m_target;

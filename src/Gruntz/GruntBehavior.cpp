@@ -213,7 +213,8 @@ void CGrunt::Create() {
     m_previousTilePx.m_y = screenY;
     m_tilePx.m_y = screenY;
     m_destinationPx.m_y = screenY;
-    m_reserved1dc.Set(0, 0);
+    m_reserved1dc.x = 0;
+    m_reserved1dc.y = 0;
     m_health = HEALTH_FULL;
     m_stamina = STAMINA_FULL;
     m_toyTime = 0;
@@ -677,8 +678,7 @@ void CGrunt::StepBehavior(char*) {
     }
 
     if (m_pendingTrigger != false && m_stamina >= STAMINA_FULL) {
-        m_gruntMgr
-            ->UseTool(m_playerIndex, m_unitIndex, m_pendingTriggerPx.m_x, m_pendingTriggerPx.m_y);
+        m_gruntMgr->UseTool(m_playerIndex, m_unitIndex, m_pendingTriggerPx.x, m_pendingTriggerPx.y);
         m_pendingTrigger = false;
     }
 }
@@ -868,8 +868,8 @@ void CGrunt::Move() {
                                 targetPxX = last.m_x;
                                 targetPxY = last.m_y;
                             } else {
-                                targetPxX = m_arrivalTargetPx.m_x;
-                                targetPxY = m_arrivalTargetPx.m_y;
+                                targetPxX = m_arrivalTargetPx.x;
+                                targetPxY = m_arrivalTargetPx.y;
                             }
                             result =
                                 m_gruntMgr
@@ -881,8 +881,8 @@ void CGrunt::Move() {
                         result = m_gruntMgr->UseTool(
                             m_playerIndex,
                             m_unitIndex,
-                            m_arrivalTargetPx.m_x,
-                            m_arrivalTargetPx.m_y
+                            m_arrivalTargetPx.x,
+                            m_arrivalTargetPx.y
                         );
                     }
                 } else if (m_arrivalAction == ARRIVAL_ACTION_USE_TOY) {
@@ -919,8 +919,8 @@ void CGrunt::Move() {
                                 targetPxX = last.m_x;
                                 targetPxY = last.m_y;
                             } else {
-                                targetPxX = m_arrivalTargetPx.m_x;
-                                targetPxY = m_arrivalTargetPx.m_y;
+                                targetPxX = m_arrivalTargetPx.x;
+                                targetPxY = m_arrivalTargetPx.y;
                             }
                             result = m_gruntMgr
                                          ->UseToy(m_playerIndex, m_unitIndex, targetPxX, targetPxY);
@@ -931,8 +931,8 @@ void CGrunt::Move() {
                         result = m_gruntMgr->UseToy(
                             m_playerIndex,
                             m_unitIndex,
-                            m_arrivalTargetPx.m_x,
-                            m_arrivalTargetPx.m_y
+                            m_arrivalTargetPx.x,
+                            m_arrivalTargetPx.y
                         );
                     }
                 }
@@ -2230,8 +2230,8 @@ i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
     }
 
     FaceTowardTile(tileX, tileY);
-    m_toolTargetTile.m_x = tileX;
-    m_toolTargetTile.m_y = tileY;
+    m_toolTargetTile.x = tileX;
+    m_toolTargetTile.y = tileY;
     FinishCombat();
 
     GruntItemPose pose = GRUNT_ITEM1;
@@ -2312,8 +2312,8 @@ i32 CGrunt::UsingItem() {
         m_gruntMgr->GruntUsingItem(
             m_playerIndex,
             m_unitIndex,
-            m_toolTargetTile.m_x,
-            m_toolTargetTile.m_y,
+            m_toolTargetTile.x,
+            m_toolTargetTile.y,
             m_activePickupType,
             cue
         );
@@ -2333,8 +2333,8 @@ i32 CGrunt::FinishToobMoveAnimation() {
         m_gruntMgr->GruntUsingItem(
             m_playerIndex,
             m_unitIndex,
-            m_toolTargetTile.m_x,
-            m_toolTargetTile.m_y,
+            m_toolTargetTile.x,
+            m_toolTargetTile.y,
             m_activePickupType,
             cue
         );
@@ -3016,8 +3016,8 @@ i32 CGrunt::StartBombGruntRun() {
     tileX += m_object->m_screenX >> TILE_SHIFT_PX;
     tileY += m_object->m_screenY >> TILE_SHIFT_PX;
     FaceTowardTile(tileX, tileY);
-    m_toolTargetTile.m_x = tileX;
-    m_toolTargetTile.m_y = tileY;
+    m_toolTargetTile.x = tileX;
+    m_toolTargetTile.y = tileY;
     SET_ANIMATION_ACT("M");
     m_timePerTile = g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100);
     m_bombRunStarting = true;

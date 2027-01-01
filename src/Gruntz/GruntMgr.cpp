@@ -1232,8 +1232,8 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
             GruntUsingItem(                                                                        \
                 (player),                                                                          \
                 (index),                                                                           \
-                (unit)->ToolTargetTile().m_x,                                                      \
-                (unit)->ToolTargetTile().m_y,                                                      \
+                (unit)->ToolTargetTile().x,                                                        \
+                (unit)->ToolTargetTile().y,                                                        \
                 (unit)->m_activePickupType,                                                        \
                 ANIM_EVENT_NO_ANIMATION                                                            \
             );                                                                                     \
@@ -2395,10 +2395,10 @@ i32 CGruntMgr::GruntUsingItem(
                     == NULL) {
                     return 0;
                 }
-                unit->m_pendingTriggerPx.m_x = px;
+                unit->m_pendingTriggerPx.x = px;
                 unit->m_brickPickupType = PICKUP_BROWNBRICK;
                 unit->m_pendingPickupType = PICKUP_INVALID;
-                unit->m_pendingTriggerPx.m_y = py;
+                unit->m_pendingTriggerPx.y = py;
                 unit->m_pendingTrigger = true;
                 return 1;
             }
@@ -2411,7 +2411,8 @@ i32 CGruntMgr::GruntUsingItem(
                 unit->m_brickPickupType = PICKUP_BROWNBRICK;
                 unit->m_pendingPickupType = PICKUP_INVALID;
                 if (cellType == TILEKIND_GAUNTLET_BRICK_A) {
-                    unit->m_pendingTriggerPx.Set(px, py);
+                    unit->m_pendingTriggerPx.x = px;
+                    unit->m_pendingTriggerPx.y = py;
                     unit->m_pendingTrigger = true;
                 }
                 return 1;
