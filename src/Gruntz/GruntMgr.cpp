@@ -1223,6 +1223,11 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     }
 }
 
+static inline Coord TileCenterAt(i32 x, i32 y) {
+    Coord center((x & ~TILE_MASK_PX) + TILE_HALF_PX, (y & ~TILE_MASK_PX) + TILE_HALF_PX);
+    return center;
+}
+
 #define CANCEL_UNIT_TOOL_EFFECTS(unit, player, index)                                              \
     {                                                                                              \
         if ((unit)->IsAnimationAct("I")) {                                                         \
@@ -1375,15 +1380,8 @@ b32 CGruntMgr::MoveUnitTo(
     }
     CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
     grunt->m_coordRetryCount = 0;
-    return grunt->MoveTo(
-               (worldX & ~TILE_MASK_PX) + TILE_HALF_PX,
-               (worldY & ~TILE_MASK_PX) + TILE_HALF_PX,
-               arrivalAction,
-               -1,
-               1,
-               0
-           )
-           != false;
+    Coord target = TileCenterAt(worldX, worldY);
+    return grunt->MoveTo(target.m_x, target.m_y, arrivalAction, -1, 1, 0) != false;
 }
 
 RVA(0x0006ea00, 0x125)
