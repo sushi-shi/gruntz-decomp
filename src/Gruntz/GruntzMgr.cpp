@@ -1336,8 +1336,8 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
         case CHEAT_CHEATELSON:
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
             if (m_saveMgr) {
-                m_saveMgr->UpdateMaxLevel(QUESTLEVEL_CAMPAIGN_LAST);
-                m_saveMgr->SetCampaignComplete();
+                GetSaveMgr()->UpdateMaxLevel(QUESTLEVEL_CAMPAIGN_LAST);
+                GetSaveMgr()->SetCampaignComplete();
             }
             AddChatText(
                 "They should call you Cheat Cheatelson from "
@@ -1356,32 +1356,32 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
         case CHEAT_WARP_TROPICZ:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to Trouble in the Tropicz activated!");
-            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA2_STAGE4);
+            GetSaveMgr()->UpdateMaxLevel(QUESTLEVEL_AREA2_STAGE4);
             return true;
         case CHEAT_WARP_SWEETZ:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to High on Sweetz activated!");
-            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA3_STAGE4);
+            GetSaveMgr()->UpdateMaxLevel(QUESTLEVEL_AREA3_STAGE4);
             return true;
         case CHEAT_WARP_ROLLERZ:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to High Rollerz activated!");
-            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA4_STAGE4);
+            GetSaveMgr()->UpdateMaxLevel(QUESTLEVEL_AREA4_STAGE4);
             return true;
         case CHEAT_WARP_HONEY_SHRUNK:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to Honey, I Shrunk the Gruntz activated!");
-            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA5_STAGE4);
+            GetSaveMgr()->UpdateMaxLevel(QUESTLEVEL_AREA5_STAGE4);
             return true;
         case CHEAT_WARP_MINIATURE_MASTERZ:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to The Miniature Masterz activated!");
-            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA6_STAGE4);
+            GetSaveMgr()->UpdateMaxLevel(QUESTLEVEL_AREA6_STAGE4);
             return true;
         case CHEAT_WARP_GRUNTZ_IN_SPACE:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to Gruntz in Space activated!");
-            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA7_STAGE4);
+            GetSaveMgr()->UpdateMaxLevel(QUESTLEVEL_AREA7_STAGE4);
             return true;
         case CHEAT_EXPLOSIONZ:
             g_explosionz ^= 1;
