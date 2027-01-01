@@ -6324,7 +6324,7 @@ function:ResetNetCmdSlotCommandWindow	function	ResetNetCmdSlotCommandWindow	incl
 file:NetLobby.h	file	NetLobby.h	include/Gruntz/NetLobby.h	13	ours				f1e02ea87384	pending	
 global:NetLobby::g_curDlg	global	NetLobby::g_curDlg	include/Gruntz/NetLobby.h	27	ours				c82a2cc6b061	pending	
 global:NetLobby::g_sessionFlag	global	NetLobby::g_sessionFlag	include/Gruntz/NetLobby.h	2	ours				c82a2cc6b061	pending	
-namespace:NetLobby	namespace	NetLobby	include/Gruntz/NetLobby.h	30	ours				fe0db67499cf	keep	gone from this header: retail's jump table has all twenty functions at global scope; g_curDlg and g_sessionFlag in NetLobby.h follow, see proposals
+namespace:NetLobby	namespace	NetLobby	include/Gruntz/NetLobby.h	29	ours				fe0db67499cf	keep	gone from this header: retail's jump table has all twenty functions at global scope; g_curDlg and g_sessionFlag in NetLobby.h follow, see proposals
 file:NetLobbyCtrlId.h	file	NetLobbyCtrlId.h	include/Gruntz/NetLobbyCtrlId.h	4	ours				4e61c17691d2	pending	
 enum:NetLobbyCtrlId	enum	NetLobbyCtrlId	include/Gruntz/NetLobbyCtrlId.h	6	ours				385b87093f43	pending	
 enumerator:NetLobbyCtrlId::IDC_NETCHAT_SEND	enumerator	NetLobbyCtrlId::IDC_NETCHAT_SEND	include/Gruntz/NetLobbyCtrlId.h	8	ours				7a4e34ad73b0	pending	
