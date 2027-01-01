@@ -9,6 +9,8 @@
 #include <Gruntz/FaderInit.h>
 #include <Ints.h>
 
+#include <mmsystem.h>
+
 GZ_ENUM_FORWARD(FaderMode);
 
 class CDirectDrawSurface;
