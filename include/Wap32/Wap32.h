@@ -105,10 +105,16 @@ public:
     }
     virtual b32 Setup(CGameWnd* pGameWnd, char* szCmdLine);
     virtual void Term();
-    virtual b32 IsValid();
+    RVA(0x00085560, 0xb)
+    virtual b32 IsValid() {
+        return m_gameWnd != NULL;
+    }
 
     virtual b32 OnUpdate();
-    virtual b32 OnCommand(u16, u32, long);
+    RVA(0x00085580, 0x5)
+    virtual b32 OnCommand(u16, u32, long) {
+        return false;
+    }
 
     CGameWnd* const& GetGameWindow() const {
         return m_gameWnd;

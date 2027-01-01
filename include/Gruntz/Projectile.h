@@ -16,12 +16,12 @@ class CProjectile : public CMovingLogic, public CWapX {
 public:
     static CActReg m_stateMap;
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    RVA(0x000126e0, 0x1fc)
+    CProjectile() {}
     RVA(0x00012960, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_PROJECTILE;
     }
-    RVA(0x000126e0, 0x1fc)
-    CProjectile() {}
     CProjectile(CDynamic* owner);
     virtual ~CProjectile() OVERRIDE;
 

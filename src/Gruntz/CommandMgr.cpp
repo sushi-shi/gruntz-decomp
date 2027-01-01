@@ -429,28 +429,8 @@ CGruntzSingleCommand* CGruntzSingleCommand::GetFreeCommand() {
     return new CGruntzSingleCommand;
 }
 
-RVA(0x00024260, 0x6)
-b32 CGruntzSingleCommand::Term() {
-    return true;
-}
-
-RVA(0x00024280, 0x3)
-u8 CGruntzSingleCommand::GetType() {
-    return IDX(COMMAND_RECORD_SINGLE);
-}
-
-RVA(0x000242a0, 0xc)
-void CGruntzSingleCommand::Free() {
-    s_freeList.AddHead(this);
-}
-
 RVA_COMPGEN(0x000242c0, 0x1e, ??_GCGruntzSingleCommand@@UAEPAXI@Z)
 RVA_COMPGEN(0x000242f0, 0x7, ??1CGruntzSingleCommand@@UAE@XZ)
-
-RVA(0x00024310, 0x6)
-b32 CGruntzCommand::Term() {
-    return true;
-}
 
 RVA_COMPGEN(0x00024330, 0x20, ??_GCGruntzCommand@@UAEPAXI@Z)
 
@@ -460,21 +440,6 @@ CGruntzMultiCommand* CGruntzMultiCommand::GetFreeCommand() {
         return static_cast<CGruntzMultiCommand*>(s_freeList.RemoveTail());
     }
     return new CGruntzMultiCommand;
-}
-
-RVA(0x000243a0, 0x6)
-b32 CGruntzMultiCommand::Term() {
-    return true;
-}
-
-RVA(0x000243c0, 0x3)
-u8 CGruntzMultiCommand::GetType() {
-    return IDX(COMMAND_RECORD_MULTI);
-}
-
-RVA(0x000243e0, 0xc)
-void CGruntzMultiCommand::Free() {
-    s_freeList.AddHead(this);
 }
 
 RVA_COMPGEN(0x00024400, 0x1e, ??_GCGruntzMultiCommand@@UAEPAXI@Z)

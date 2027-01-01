@@ -55,7 +55,10 @@ public:
         u16 targetXOrPlayerIndex,
         u16 targetYOrUnitIndex
     );
-    virtual b32 Term();
+    RVA(0x00024310, 0x6)
+    virtual b32 Term() {
+        return true;
+    }
 
     virtual u8 GetType() = 0;
 
@@ -86,12 +89,21 @@ public:
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual b32 Save(CArchiver* s) OVERRIDE;
     virtual b32 Load(CArchiver* s) OVERRIDE;
-    virtual b32 Term() OVERRIDE;
-    virtual u8 GetType() OVERRIDE;
+    RVA(0x00024260, 0x6)
+    virtual b32 Term() OVERRIDE {
+        return true;
+    }
+    RVA(0x00024280, 0x3)
+    virtual u8 GetType() OVERRIDE {
+        return IDX(COMMAND_RECORD_SINGLE);
+    }
     virtual unsigned long In(u8* data, unsigned long length) OVERRIDE;
     virtual unsigned long Out(u8* data, unsigned long capacity) OVERRIDE;
     virtual b32 Process(CPlay* play) OVERRIDE;
-    virtual void Free() OVERRIDE;
+    RVA(0x000242a0, 0xc)
+    virtual void Free() OVERRIDE {
+        s_freeList.AddHead(this);
+    }
     static CGruntzSingleCommand* GetFreeCommand();
     static void FreeAll();
 
@@ -115,12 +127,21 @@ public:
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual b32 Save(CArchiver* s) OVERRIDE;
     virtual b32 Load(CArchiver* s) OVERRIDE;
-    virtual b32 Term() OVERRIDE;
-    virtual u8 GetType() OVERRIDE;
+    RVA(0x000243a0, 0x6)
+    virtual b32 Term() OVERRIDE {
+        return true;
+    }
+    RVA(0x000243c0, 0x3)
+    virtual u8 GetType() OVERRIDE {
+        return IDX(COMMAND_RECORD_MULTI);
+    }
     virtual unsigned long In(u8* data, unsigned long length) OVERRIDE;
     virtual unsigned long Out(u8* data, unsigned long capacity) OVERRIDE;
     virtual b32 Process(CPlay* play) OVERRIDE;
-    virtual void Free() OVERRIDE;
+    RVA(0x000243e0, 0xc)
+    virtual void Free() OVERRIDE {
+        s_freeList.AddHead(this);
+    }
     static CGruntzMultiCommand* GetFreeCommand();
     static void FreeAll();
 

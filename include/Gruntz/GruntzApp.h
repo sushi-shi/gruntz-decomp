@@ -25,10 +25,7 @@ public:
     ) OVERRIDE;
     virtual void ShowError() OVERRIDE;
 
-    RVA(0x00080aa0, 0x5)
-    virtual b32 OnCommand(u16 notifyCode, u32 cmdId, long lParam) OVERRIDE {
-        return false;
-    }
+    virtual b32 OnCommand(u16 notifyCode, u32 cmdId, long lParam) OVERRIDE;
 
     void DisplayMessage(const char* msg, HWND hParent);
     virtual CGameMgr* OnCreateGameManager() OVERRIDE;

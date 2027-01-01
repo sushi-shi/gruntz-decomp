@@ -886,16 +886,6 @@ CString CGruntzMgr::GetRezPath() {
 
 RVA_COMPGEN(0x00085540, 0xb, ??1CGameMgr@@UAE@XZ)
 
-RVA(0x00085560, 0xb)
-b32 CGameMgr::IsValid() {
-    return m_gameWnd != NULL;
-}
-
-RVA(0x00085580, 0x5)
-b32 CGameMgr::OnCommand(u16, u32, long) {
-    return false;
-}
-
 RVA_COMPGEN(0x000855a0, 0x24, ??_GCGameMgr@@UAEPAXI@Z)
 
 RVA(0x000855e0, 0x448)

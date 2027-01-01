@@ -16,7 +16,10 @@ GZ_ENUM_CONST_END(ObjectKeyPrefix)
 
 class CInitLevel {
 public:
-    CInitLevel();
+    RVA(0x00099ba0, 0x29)
+    CInitLevel() {
+        m_currentLevelIndex = 0;
+    }
     ~CInitLevel();
 
     b32 Init(i32 index);

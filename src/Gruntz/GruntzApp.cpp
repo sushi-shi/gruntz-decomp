@@ -69,6 +69,11 @@ CGameMgr* CGruntzApp::OnCreateGameManager() {
     return new CGruntzMgr;
 }
 
+RVA(0x00080aa0, 0x5)
+b32 CGruntzApp::OnCommand(u16 notifyCode, u32 cmdId, long lParam) {
+    return false;
+}
+
 RVA(0x00080ac0, 0xf3)
 void CGruntzApp::ShowError() {
     i32 id = m_errorCode;

@@ -34,11 +34,6 @@ RVA_DYNINIT(0x00099c00, 0xa, g_initLevel)
 DATA(0x002459b0)
 CInitLevel g_initLevel;
 
-RVA(0x00099ba0, 0x29)
-CInitLevel::CInitLevel() {
-    m_currentLevelIndex = 0;
-}
-
 RVA(0x00099c20, 0x5f)
 CInitLevel::~CInitLevel() {
     Clear();

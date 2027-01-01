@@ -16,6 +16,8 @@ class CGruntHealthSprite : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
     virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
+    RVA(0x00011ef0, 0x4b)
+    CGruntHealthSprite() {}
     RVA(0x00011f60, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTHEALTHSPRITE;
@@ -30,8 +32,6 @@ protected:
     virtual i32 GetValue(CGrunt* grunt);
 
 public:
-    RVA(0x00011ef0, 0x4b)
-    CGruntHealthSprite() {}
     CGruntHealthSprite(CDynamic* obj);
 
     GruntIdentity m_gruntIdentity;
