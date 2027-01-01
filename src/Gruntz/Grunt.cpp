@@ -2395,8 +2395,8 @@ b32 CGrunt::IsPtInToyAA(i32 x, i32 y) {
 RVA(0x00051c00, 0xd20)
 b32 CGrunt::StepToyMovement() {
     Coord tile = TilePx();
-    i32 lastTileX = tile.m_x >> TILE_SHIFT_PX;
-    i32 lastTileY = tile.m_y >> TILE_SHIFT_PX;
+    i32 lastTileX = m_tilePx.m_x >> TILE_SHIFT_PX;
+    i32 lastTileY = m_tilePx.m_y >> TILE_SHIFT_PX;
     b32 found = false;
     Coord next;
     CDirection facing;
