@@ -34,6 +34,11 @@ Rules of use:
   `@early-stop`; an unproven identity is `@identity-TODO`. (`@stub`, with its
   `@confidence:`/`@source:` tags, died with its campaign — zero `@stub` sites
   remain in `src/`.)
+- One heading is prose with a fixed wording, so that a search finds them all:
+  `// Retail bug: ...`, directly above a statement that reproduces a mistake of
+  the original game (`grep -rn "Retail bug:" src include`). One or two
+  sentences: what the game does, what it evidently should do. Never in a file
+  taken word for word, and never for a fault of our own.
 - Anything else you are tempted to tag — a TODO, a recovered identity, an
   orphan note, a naming conflict — is PROSE. Write the fact in words. The
   vocabulary is meant to stay this size: 99 times out of 100 the answer to the

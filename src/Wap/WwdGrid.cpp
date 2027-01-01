@@ -185,7 +185,8 @@ WwdRegion* CWwdGridIter::GetNext() {
         while (m_cur != NULL) {
             m_next = static_cast<WwdRegion*>(m_cur->Next());
             if (!m_cur->IsInside(m_rect)) {
-                // Unreachable era bug: a rejected region repeats without advancing m_cur.
+                // Retail bug: m_cur stays where it is, so a region outside the rectangle
+                // would be tested forever instead of skipped. Nothing reaches this.
                 continue;
             }
             if (m_remove) {

@@ -168,6 +168,10 @@ Matching rules that are easy to get wrong:
 - `docs/vc5/patterns/` is a small mechanism reference; follow its README.
 - C++ comments are operational only: markers, ABI/codegen constraints,
   unsafe-seam explanations. No history, addresses, scores, or banners.
+- A mistake of the original game that our source reproduces gets a comment
+  directly above the statement that starts `Retail bug:` and says what the
+  game does and what it evidently should do. A fault of our reconstruction is
+  corrected, not marked.
 - Keep every gate green. Preserve concurrent changes; stage only your unit
   of work. Commit messages like `match: reconstruct CThing::Method` or
   `tools: verify relocation targets`. Never commit build state.

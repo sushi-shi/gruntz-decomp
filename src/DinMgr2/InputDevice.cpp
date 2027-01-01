@@ -85,7 +85,8 @@ DIDEVICEINSTANCEA* CInputDevice::GetDeviceInfo() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00134e30, 0x36)
 DIDEVCAPS* CInputDevice::GetCapabilities() {
-    // Preserved bug: the size of the device information makes this query fail.
+    // Retail bug: this is the size of the device information, not of the
+    // capabilities, and DirectInput refuses the query.
     m_caps.dwSize = sizeof(m_deviceInfo);
     HRESULT hr = m_device2->GetCapabilities(&m_caps);
     if (hr != DI_OK) {
@@ -99,7 +100,8 @@ DIDEVCAPS* CInputDevice::GetCapabilities() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00134e70, 0x3f)
 DIPROPHEADER* CInputDevice::GetProperty(REFGUID rguid) {
-    // Preserved bug: the size of the device information, as in GetCapabilities.
+    // Retail bug: this is the size of the device information, not of the
+    // property, and DirectInput refuses the query.
     m_prop.dwSize = sizeof(m_deviceInfo);
     HRESULT hr = m_device2->GetProperty(rguid, &m_prop);
     if (hr != DI_OK) {

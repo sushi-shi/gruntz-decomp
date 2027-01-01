@@ -170,6 +170,10 @@ workers own other units and may be editing them right now.
 - Keep a 100% match even when its source breaks a project rule; write the
   function, the rule and the deviation into your proposals file for
   `docs/todos/rule-exceptions.tsv`.
+- Where retail itself does something its author cannot have meant, mark the
+  statement with a `// Retail bug:` comment
+  ([comment-markers.md](comment-markers.md)). Mark what you meet; do not go
+  looking for it.
 - When the evidence runs out, write down exactly what still differs (which
   instructions, which decision) in a short comment marker as
   [comment-markers.md](comment-markers.md) defines, mark a complete body whose
