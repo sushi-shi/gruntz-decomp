@@ -46,3 +46,70 @@ tree, the named units were compiled, and it was taken out again.
 - `NETCONN_GENERIC` (5) of `NetConnectionType.h` stands where the library's
   kind 5 is Engage. `MultiStartDlg.cpp` uses it for "none of the four", so it
   keeps its name unless another use turns up.
+
+## Dsndmgr
+
+The May 1998 debug build of this library (`softsound.dll`) agrees with retail
+report line for report line up to line 661 of `DSNDMGR.CPP`; after that
+retail's 8-bit option shifts it by 18, 35, 36 and 70 lines. Every helper is a
+call there, which gives the following.
+
+- **The list of a sample's instances is a class of its own** (measured: all of
+  `dsndmgr`, `dsndmgsr`, `dsmstrm` stays exact and the other readers of the
+  header do not move). `m_instances` is not a `CLTList<SoundBufferNode>`: the
+  debug build calls `InsertFirst`, `InsertLast` and `Delete` of the list with
+  the buffer, and each calls an accessor of the buffer that returns its node
+  (`this + 0x44`). In `DirectSoundBuffer.h`:
+
+  ```cpp
+  class SoundInstanceList : public CBaseList {
+  public:
+      SoundBufferNode* GetFirst() {
+          return static_cast<SoundBufferNode*>(CBaseList::GetFirst());
+      }
+      void InsertFirst(CDirectSoundBuffer* buffer) {
+          CBaseList::InsertFirst(buffer->GetInstanceNode());
+      }
+      ...
+  };
+  ```
+
+  with `GetInstanceNode()` in `CDirectSoundBuffer`, `SoundInstanceList
+  m_instances;` in `SoundSample`, the five calls of `DSndMgr.cpp` passing the
+  buffer, and `??1SoundInstanceList@@QAE@XZ` on the `RVA_COMPGEN` of 0x135ba0.
+- **`SoundDevice.h`: `m_reserved` is `DSCAPS m_dscaps`.** The unread span after
+  `m_device` is 0x60 bytes, exactly `sizeof(DSCAPS)`, and the surviving
+  DirectX 8 sound system, which took functions over from this library, keeps
+  a `DSCAPS m_dscaps` of its own. Inferred: no build reads it.
+- **Names in `DirectSoundBuffer.h` that say the wrong thing.** What is called a
+  sample count and a sample rate is bytes and bytes per second: `CreateBuffer`
+  sets them from the buffer's size and from `nAvgBytesPerSec`, and the duration
+  is their quotient. `m_sampleCount` is `m_bufferBytes`, `m_sampleRate` is
+  `m_bytesPerSecond`, `m_baseSampleRate` is `m_baseBytesPerSecond`, and their
+  accessors follow. `DDrawSubMgr.cpp` reads the first as the memory a sound
+  takes.
+- **`SoundStream::InitializeDevice` and `ShutdownStreams`** are `Init` and
+  `Term`: they wrap `CDirectSoundMgr::Init` and `Term`, renamed in this lane
+  after the library's stream class, whose two Shogo quotes.
+  `DDrawSurfaceMgr.cpp` calls them.
+- **Typed times**: `u32` for `TickVolumeRamps`, `TickStreams`,
+  `m_lastRampTickMs` and the duration of `RampVolumeTo`. The debug build
+  compares them unsigned; the callers are in the game, so the decorated names
+  move. `Tick`, `PrimeBuffer` and `Init` of the stream and the ramp are done.
+- **`LoadSample(RiffWaveHeader*)` and `ReloadRiff`** take a `void*`: the parser
+  steps a `DWORD` pointer and is the DirectX SDK's `DSParseWaveResource` nearly
+  word for word. With it the casts of `LoadSampleFile`, `ReloadFile` and of the
+  three loaders in `DDrawSubMgr.cpp` go away, and `RiffWave.h` with them.
+  Measured for the parser only, which is declared so now.
+- **Spelling**: `BOOL` for the results and flags declared `i32` and `b32` in
+  `DirectSoundBuffer.h`, `SoundDevice.h`, `SoundStream.h`, `SoundTask.h`,
+  `StreamFeeder.h` and `StreamVoice.h`. The definitions say `BOOL`, `TRUE` and
+  `FALSE` now, as the surviving source does. Same type, same bytes.
+- **`SOUND_LOAD_8BIT`** stands in `DSndMgr.cpp` because only it tests the bit.
+  The three callers in `DDrawSubMgr.cpp` pass 0 for it and 0x100ea for the
+  buffer flags: `DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_CTRLDEFAULT |
+  DSBCAPS_STATIC | DSBCAPS_LOCSOFTWARE`.
+- **`filelength`**: `exact-link.md` counts three unsigned objects fewer than
+  retail and names three old CRT spellings that would add them. In this file it
+  is `_filelength(_fileno(file))`, twice. Spelled `filelength`, the referent
+  takes the old name, which the comparison would report; not tried.

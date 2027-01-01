@@ -1,4 +1,9 @@
 list	key	verdict	note
+globals	0x00253c4c	relink	done: file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits
+globals	0x00253c50	relink	done: file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits
+globals	0x00253c54	relink	done: file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits
+globals	0x00253c58	relink	done: file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits
+globals	0x00253ab8	relink	done: file static s_volumeTable; no other object refers to it
 globals	0x00224d58	ok	the library's own copy of the SDK provider GUID; written once in NetMgr.cpp, read by NetMgrNodes.cpp through NetGuids.h
 globals	0x00224d68	ok	the library's own copy of the SDK provider GUID; written once in NetMgr.cpp, read by NetMgrNodes.cpp through NetGuids.h
 globals	0x00224d78	ok	the library's own copy of the SDK provider GUID; written once in NetMgr.cpp, read by NetMgrNodes.cpp through NetGuids.h
@@ -13,6 +18,21 @@ globals	0x002bf6f8	relink	done: file static, its only readers are the two functi
 globals	0x002bf6fc	ok	read by Multi.cpp; proposed name in devices.proposals.md
 globals	0x002bf700	ok	initialised to "": with that retail's order of the unit fits, 8 of 8
 globals	0x002bf740	relink	done: file static s_szMsg, initialised to ""; the external name g_szMsg is free again
+names	file:DSndErr.h	keep	named for what it holds
+names	function:ConfigureSoundErrorReporting	rename:SetDSoundReportModes	done; the setters of the three sister reporters are named so
+names	function:ReportSoundError	keep	fits: every caller reports a DirectSound result with it
+names	global:g_dsoundDebugLog	rename:s_logEnabled	done: file static
+names	global:g_dsoundErrorBeeps	rename:s_beepEnabled	done: file static
+names	global:g_dsoundErrorDialogs	rename:s_msgBoxEnabled	done: file static
+names	global:g_dsoundFormatErrors	rename:s_traceEnabled	done: file static; only the guard reads it, in the debug build too
+names	file:SoundVolumeRamp.h	keep	named for what it holds
+names	field:SoundVolumeRamp::m_initialVolumePct	keep	fits the constructor, Tick and Stop
+names	field:SoundVolumeRamp::m_rampDurationMs	keep	fits the constructor, Tick and Stop
+names	field:SoundVolumeRamp::m_rampStartTime	keep	fits the constructor, Tick and Stop
+names	field:SoundVolumeRamp::m_targetVolumePct	keep	fits the constructor, Tick and Stop
+names	method:SoundVolumeRamp::Stop	keep	the one task of the manager: it moves a buffer's volume to a target over a time
+names	method:SoundVolumeRamp::Tick	keep	the one task of the manager: it moves a buffer's volume to a target over a time
+names	struct:SoundVolumeRamp	keep	the one task of the manager: it moves a buffer's volume to a target over a time
 names	file:DPlaySessionFlags.h	todo	gone: the SDK's dplay.h defines all four flags
 names	file:NetGuids.h	keep	named for what it holds
 names	global:g_directPlayIpxProviderGuid	keep	the service provider it holds: same bytes as the SDK's DPSPGUID
@@ -29,6 +49,11 @@ names	file:NetProviderFindKind.h	keep	named for what it holds
 names	enumerator:NETPROVIDER_FIND_GENERIC	rename:NETPROVIDER_FIND_ENGAGE	done; Claw 1.3 passes 5 for the Engage provider
 names	enumerator:NETPROVIDER_FIND_IPX	keep	FindProvider tests this kind of provider for it
 names	enumerator:NETPROVIDER_FIND_TCPIP	keep	FindProvider tests this kind of provider for it
+names	file:DSMStrm.cpp	proven	softsound.dll of the May 1998 dev pack quotes C:\proj\DSndMgr\DSMStrm.cpp
+names	file:DSndErr.cpp	proven	softsound.dll of the May 1998 dev pack quotes C:\proj\DSndMgr\dsnderr.cpp
+names	macro:DSNDMGSR_FILE@DSndMgSR.cpp	proven	retail quotes the path
+names	global:g_volumeTable@DSndMgr.cpp	rename:s_volumeTable	done: file static
+names	macro:DSNDMGR_FILE@DSndMgr.cpp	proven	retail quotes the path
 names	function:PlayerIdOf@NetMgr.cpp	keep	the id of a player that may be NULL; five calls
 names	macro:NETMGR_FILE@NetMgr.cpp	proven	retail quotes the path
 names	file:NetMgrNodes.cpp	keep	our name for a retail object; no string quotes one
@@ -39,6 +64,158 @@ names	global:g_hr@NetMgrReportError.cpp	rename:s_hr	done: file static
 names	global:g_logEnabled@NetMgrReportError.cpp	rename:s_logEnabled	done: file static
 names	global:g_msgBoxEnabled@NetMgrReportError.cpp	rename:s_msgBoxEnabled	done: file static
 constants	preprocessor:DPlaySessionFlags.h	keep	gone with the file: the SDK's dplay.h defines the flags
+constants	call:c:@S@CDirectSoundBuffer@F@Lock#i#i#**c#*l#S0_#S2_#i#:argument:7	keep	SDK: no lock flags
+constants	call:c:@S@CDirectSoundBuffer@F@SetCurrentPosition#i#:argument:1	keep	the start of the buffer
+constants	call:c:@S@CDirectSoundMgrStream@F@Term#I#:argument:1	keep	BOOL now: FALSE and TRUE
+constants	nodest:DSMStrm.cpp:Tick(i32):arithmetic	named	STREAM_TICK_INTERVAL_MS
+constants	operand(>):c:@S@tWAVEFORMATEX@FI@wBitsPerSample	arithmetic	bits of a sample: silence is 0x80 up to 8 and 0 above
+constants	return:c:@S@CDirectSoundMgrStream@F@FillBuffer#i#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgrStream@F@Init#*$@S@CDirectSoundMgr#*$@S@tWAVEFORMATEX#i#i#*$@S@CDirectSoundBuffer#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgrStream@F@Pause#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgrStream@F@PrimeBuffer#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgrStream@F@ResetSource#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgrStream@F@Resume#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgrStream@F@Tick#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	value:c:@S@CDirectSoundBuffer@F@Lock#i#i#**c#*l#S0_#S2_#i#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundMgrStream@F@Feed#*c#i#*i#S0_#i#S1_#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundMgrStream@F@PrimeBuffer#I#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundMgrStream@F@ResetSource#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundMgrStream@FI@m_lastTickMs	count/size	a time or a number of bytes
+constants	value:c:@S@CDirectSoundMgrStream@FI@m_silenceByte	keep	silence: 0x80 in unsigned 8-bit samples, 0 in signed 16-bit ones
+constants	value:c:@S@CDirectSoundMgrStream@FI@m_silenceBytes	count/size	a time or a number of bytes
+constants	value:c:@S@CDirectSoundMgrStream@FI@m_writeCursor	count/size	a time or a number of bytes
+constants	value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@Pause#@result	keep	BOOL result, tested with ! now
+constants	value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@PrimeBuffer#I#@timestampMs/via:UNARY_OPERATOR	keep	BOOL result, tested with ! now
+constants	value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@Resume#@result	keep	BOOL result, tested with ! now
+constants	value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@Tick#I#@timestampMs/via:UNARY_OPERATOR	keep	BOOL result, tested with ! now
+constants	extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#I#@szCode	count/size	text buffer
+constants	extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#I#@szLine	count/size	text buffer
+constants	extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#I#@szMsg	count/size	text buffer
+constants	call:c:@S@CDirectSoundMgr@F@Initialize#*$@S@HWND__#i#i#:argument:3	keep	no extra flags for the primary buffer
+constants	call:c:@S@CDirectSoundMgrStream@F@Init#*$@S@CDirectSoundMgr#*$@S@tWAVEFORMATEX#i#i#*$@S@CDirectSoundBuffer#I#:argument:6/via:UNARY_OPERATOR	keep	-1 asks for timeGetTime(); the debug build passes and tests it the same way
+constants	call:c:@S@CDirectSoundMgrStream@F@PrimeBuffer#I#:argument:1/via:UNARY_OPERATOR	keep	-1 asks for timeGetTime(); the debug build passes and tests it the same way
+constants	call:c:@S@CRezItm@F@Read#*v#l#l#:argument:3/via:UNARY_OPERATOR	keep	gone: the default argument of Read
+constants	call:c:@S@CRezItm@F@Seek#l#:argument:1	keep	the start of the file
+constants	call:c:@S@CRezItm@F@Seek#l#:argument:1/via:+[1]	arithmetic	RIFF chunks are padded to an even length
+constants	nodest:DSndMgSR.cpp:ParseWave(CRezItm *, WAVEFORMATEX *, u32 *, u32 *):trivial-function-literal	arithmetic	the odd byte of a RIFF chunk
+constants	operand(&):c:@S@CRezItm@F@GetSeekPos#	arithmetic	RIFF chunks are padded to an even length
+constants	return:c:@S@SoundStream@F@ParseWave#*$@S@CRezItm#*$@S@tWAVEFORMATEX#*i#S4_#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@SoundStream@F@TickStreams#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@StreamVoice@F@Configure#I#I#I#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@StreamVoice@F@SetSource#*$@S@CRezItm#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@StreamVoiceFeeder@F@Feed#*c#i#*i#S0_#i#S1_#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@StreamVoiceFeeder@F@ResetSource#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@StreamVoiceFeeder@F@SeedWindow#*$@S@CRezItm#i#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	value:c:@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundBuffer@F@SetPanPercent#I#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundBuffer@F@SetVolumePercent#I#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundMgrStream@F@Init#*$@S@CDirectSoundMgr#*$@S@tWAVEFORMATEX#i#i#*$@S@CDirectSoundBuffer#I#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundMgrStream@F@Resume#	keep	BOOL result, tested with ! now
+constants	value:c:@S@SoundStream@F@ParseWave#*$@S@CRezItm#*$@S@tWAVEFORMATEX#*i#S4_#	keep	BOOL result, tested with ! now
+constants	value:c:@S@tWAVEFORMATEX@FI@cbSize	count/size	no extra format bytes
+constants	value:c:DSndMgSR.cpp@S@SoundStream@F@ParseWave#*$@S@CRezItm#*$@S@tWAVEFORMATEX#*i#S4_#@foundData	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgSR.cpp@S@SoundStream@F@ParseWave#*$@S@CRezItm#*$@S@tWAVEFORMATEX#*i#S4_#@foundFormat	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgSR.cpp@S@SoundStream@F@PlayStream#*$@S@CRezItm#I#I#I#@voice	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgSR.cpp@S@SoundStream@F@TickStreams#I#@timestampMs/via:UNARY_OPERATOR	keep	BOOL result, tested with ! now
+constants	call:c:@F@ReportSoundError#*C#I#I#:argument:2	keep	the __LINE__ of the original statement
+constants	call:c:@F@fread:argument:3	count/size	one record of the whole size
+constants	call:c:@S@CDirectSoundBuffer@F@SetSampleRate#i#:argument:1/via:+[0]//[1]	arithmetic	a percentage
+constants	call:c:@S@IDirectSoundBuffer@F@Lock#l#l#**v#*l#S0_#S2_#l#:argument:1	keep	the start of the buffer
+constants	call:c:@S@IDirectSoundBuffer@F@Play#l#l#l#:argument:1	keep	SDK: reserved, zero
+constants	call:c:@S@IDirectSoundBuffer@F@Play#l#l#l#:argument:2	keep	SDK: reserved, zero
+constants	call:c:@S@IDirectSoundBuffer@F@SetCurrentPosition#l#:argument:1	keep	the start of the buffer
+constants	call:c:@S@SoundVolumeRamp@F@SoundVolumeRamp#I#I#I#*$@S@CDirectSoundBuffer#I#I#:argument:6/via:UNARY_OPERATOR	keep	-1 asks for timeGetTime(); the debug build passes and tests it the same way
+constants	extent:c:@g_volumeTable/via:+[1]	count/size	0 to 100 per cent
+constants	nodest:DSndMgr.cpp:LoadSample(RiffWaveHeader *, u32, u32):trivial-function-literal	named	SOUND_LOAD_8BIT; the shifts halve the sizes of a 16-bit sample
+constants	nodest:DSndMgr.cpp:LockConvert(u8 *, u32, b32):arithmetic	arithmetic	a signed 16-bit sample to an unsigned 8-bit one
+constants	nodest:DSndMgr.cpp:LockConvert(u8 *, u32, b32):bitwise-or-packing	arithmetic	a signed 16-bit sample to an unsigned 8-bit one
+constants	nodest:DSndMgr.cpp:ReloadRiff(CDirectSoundBuffer *, RiffWaveHeader *, u32):trivial-function-literal	named	SOUND_LOAD_8BIT; the shifts halve the sizes of a 16-bit sample
+constants	operand(&):c:DSndMgr.cpp@S@CDirectSoundMgr@F@LoadSample#*$@S@RiffWaveHeader#i#i#@loadOptions	named	SOUND_LOAD_8BIT
+constants	operand(&):c:DSndMgr.cpp@S@CDirectSoundMgr@F@ReloadRiff#*$@S@CDirectSoundBuffer#*$@S@RiffWaveHeader#i#@loadOptions	named	SOUND_LOAD_8BIT
+constants	return:c:@F@ParseWaveChunks#*$@S@RiffWaveHeader#**$@S@tWAVEFORMATEX#**c#*i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@ApplyAndPlay#I#I#I#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@GetBaseFrequency#	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+constants	return:c:@S@CDirectSoundBuffer@F@GetCurrentPosition#*l#S0_#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@GetFormat#*$@S@tWAVEFORMATEX#i#*l#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@GetFrequency#	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+constants	return:c:@S@CDirectSoundBuffer@F@GetPan#	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+constants	return:c:@S@CDirectSoundBuffer@F@GetPanPercent#	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+constants	return:c:@S@CDirectSoundBuffer@F@GetVolume#	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+constants	return:c:@S@CDirectSoundBuffer@F@GetVolumePercent#	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+constants	return:c:@S@CDirectSoundBuffer@F@IsBufferLost#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@IsInHardware#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@IsLoopingEnabled#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@IsPlaying#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@LoadFromFile#*$@S@_iobuf#i#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@Lock#i#i#**c#*l#S0_#S2_#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@LockConvert#*c#i#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@Play#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@RampVolumeTo#I#I#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@ReacquireBuffer#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@Restore#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@SetCurrentPosition#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@SetFrequency#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@SetPan#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@SetPanPercent#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@SetVolume#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@SetVolumePercent#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@Stop#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundBuffer@F@Unlock#*c#i#S0_#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@ClearVolumeRamps#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@Compact#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@CreatePrimaryBuffer#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@Initialize#*$@S@HWND__#i#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@ReacquireViaCallback#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@ReloadFile#*$@S@CDirectSoundBuffer#*C#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@ReloadResource#*$@S@CDirectSoundBuffer#*1C#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@ReloadRiff#*$@S@CDirectSoundBuffer#*$@S@RiffWaveHeader#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@ReturnFalse#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@SetCooperativeLevel#*$@S@HWND__#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@SetPrimaryFormat#*$@S@tWAVEFORMATEX#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@StartPrimaryBuffer#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@TickVolumeRamps#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@CDirectSoundMgr@F@ValidateRestore#*$@S@CDirectSoundBuffer#*$@S@tWAVEFORMATEX#i#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@SoundSample@F@AcquireAndPlay#I#I#I#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@SoundSample@F@Play#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@SoundVolumeRamp@F@Stop#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	return:c:@S@SoundVolumeRamp@F@Tick#I#	keep	BOOL now: FALSE and TRUE, as the surviving DirectX 8 source writes its functions
+constants	value:c:@F@ParseWaveChunks#*$@S@RiffWaveHeader#**$@S@tWAVEFORMATEX#**c#*i#	keep	BOOL result, tested with ! now
+constants	value:c:@F@fread	count/size	one record of the whole size
+constants	value:c:@S@CDirectSoundBuffer@F@IsBufferLost#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundBuffer@F@LockConvert#*c#i#I#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundBuffer@F@Play#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundBuffer@FI@m_baseSampleRate	count/size	nothing set yet
+constants	value:c:@S@CDirectSoundBuffer@FI@m_caps	keep	capabilities unknown: none of the control flags
+constants	value:c:@S@CDirectSoundBuffer@FI@m_durationMs	count/size	nothing set yet
+constants	value:c:@S@CDirectSoundBuffer@FI@m_dwPlayFlags	keep	SDK: no play flags
+constants	value:c:@S@CDirectSoundBuffer@FI@m_reacquireArg	count/size	nothing set yet
+constants	value:c:@S@CDirectSoundBuffer@FI@m_reacquireCb	keep	NULL
+constants	value:c:@S@CDirectSoundBuffer@FI@m_sampleRate	count/size	nothing set yet
+constants	value:c:@S@CDirectSoundMgr@F@CreatePrimaryBuffer#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundMgr@F@ValidateRestore#*$@S@CDirectSoundBuffer#*$@S@tWAVEFORMATEX#i#	keep	BOOL result, tested with ! now
+constants	value:c:@S@CDirectSoundMgr@FI@m_bufferFlags	keep	not initialised: no flags, and none of the DSSCL levels
+constants	value:c:@S@CDirectSoundMgr@FI@m_cooperativeLevel	keep	not initialised: no flags, and none of the DSSCL levels
+constants	value:c:@S@CDirectSoundMgr@FI@m_lastRampTickMs	keep	no tick yet
+constants	value:c:@S@IDirectSoundBuffer@F@GetCaps#*$@S@_DSBCAPS#	sdk:DS_OK	compared with DS_OK
+constants	value:c:@S@SoundTask@F@Tick#I#	keep	BOOL result, tested with ! now
+constants	value:c:@S@tWAVEFORMATEX@FI@wBitsPerSample	arithmetic	bits of a sample
+constants	value:c:@U@RecordBytes>#$@S@RiffWaveHeader@FI@m_bytes/via:+=	arithmetic	gone: the parser steps a DWORD pointer, as the SDK sample it comes from
+constants	value:c:@U@RecordBytes>#$@S@RiffWaveHeader@FI@m_bytes/via:+=/&[0]/+[1]	arithmetic	gone: the parser steps a DWORD pointer, as the SDK sample it comes from
+constants	value:c:@U@RecordBytes>#$@S@RiffWaveHeader@FI@m_bytes/via:+=/&[1]/UNARY_OPERATOR	arithmetic	gone: the parser steps a DWORD pointer, as the SDK sample it comes from
+constants	value:c:DSndMgr.cpp@F@ConvertVolumeToPercent#I#@attenuation	keep	silence, full volume or the centre: both ends of the scale are special cases
+constants	value:c:DSndMgr.cpp@F@ConvertVolumeToPercent#I#@decibels/via:CXX_STATIC_CAST_EXPR//[1]	arithmetic	hundredths of a decibel; a percentage; the first value inside DirectSound's open range
+constants	value:c:DSndMgr.cpp@F@ParseWaveChunks#*$@S@RiffWaveHeader#**$@S@tWAVEFORMATEX#**c#*i#@end/via:-[1]	arithmetic	gone: the parser steps a DWORD pointer, as the SDK sample it comes from
+constants	value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@GetPanPercent#@pan	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LoadFromFile#*$@S@_iobuf#i#I#@hResult	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LoadFromFile#*$@S@_iobuf#i#I#@offset/via:UNARY_OPERATOR	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@RampVolumeTo#I#I#I#@durationMs	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#@frequency/via:+[0]//[1]	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#@frequency/via:+[1]	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#@frequency/via:-[1]	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@TickVolumeRamps#I#@timestampMs/via:UNARY_OPERATOR	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@VolumeToAttenuation#I#S@volumePct	keep	BOOL result, tested with ! now
+constants	value:c:DSndMgr.cpp@S@SoundVolumeRamp@F@SoundVolumeRamp#I#I#I#*$@S@CDirectSoundBuffer#I#I#@startTime/via:UNARY_OPERATOR	keep	-1 asks for timeGetTime(); the debug build passes and tests it the same way
 constants	call:c:@S@CNetMgr@F@AddPlayer#l#*1C#S0_#l#:argument:4	keep	DPNAME flags: none are defined
 constants	call:c:@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S:argument:2	keep	the __LINE__ of the original statement
 constants	call:c:@S@IDirectPlay4@F@CreatePlayer#*l#*$@SA@DPNAME#*v#S3_#l#l#:argument:5	keep	SDK: the size of no player data, and no flags
@@ -102,3 +279,204 @@ constants	extent:c:@g_szMsg	count/size	text buffer
 constants	extent:c:NetMgrReportError.cpp@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S@szLine	count/size	text buffer
 constants	value:c:@g_code	keep	no error yet
 constants	value:c:@g_hr	sdk:DP_OK	no error yet
+names	class:SoundBufferInstance	keep	named for what it is; no build or source names it
+names	class:SoundSample	keep	named for what it is; no build or source names it
+names	field:CDirectSoundBuffer::m_baseFrequency	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundBuffer::m_baseSampleRate	rename:m_baseBytesPerSecond	not applied; CreateBuffer sets it from nAvgBytesPerSec
+names	field:CDirectSoundBuffer::m_caps	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundBuffer::m_durationMs	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundBuffer::m_dwPlayFlags	proven	member of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	field:CDirectSoundBuffer::m_frequency	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundBuffer::m_instanceNode	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundBuffer::m_owner	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundBuffer::m_pDSBuffer	proven	member of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	field:CDirectSoundBuffer::m_pan	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundBuffer::m_reacquireArg	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundBuffer::m_reacquireCb	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundBuffer::m_restoreSource	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundBuffer::m_reusable	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundBuffer::m_sampleCount	rename:m_bufferBytes	not applied; CreateBuffer sets it from the size of the buffer
+names	field:CDirectSoundBuffer::m_sampleRate	rename:m_bytesPerSecond	not applied; CreateBuffer sets it from nAvgBytesPerSec
+names	field:CDirectSoundBuffer::m_volume	keep	read with every reader and writer in the library; the name fits
+names	field:SoundBufferNode::m_buffer	keep	read with every reader and writer in the library; the name fits
+names	field:SoundSample::m_instances	keep	fits; its type is a list class of its own, see the proposals
+names	function:ConvertVolumeToPercent	keep	read with every reader and writer in the library; the name fits
+names	function:ParseWaveChunks	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::ApplyAndPlay	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::GetBaseFrequency	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::GetBaseSampleRate	rename:GetBaseBytesPerSecond	not applied; with its member
+names	method:CDirectSoundBuffer::GetCurrentPosition	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	method:CDirectSoundBuffer::GetDurationMs	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::GetFormat	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::GetFrequency	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::GetPan	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::GetPanPercent	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::GetReacquireArg	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::GetReacquireCallback	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::GetSampleCount	rename:GetBufferBytes	not applied; with its member
+names	method:CDirectSoundBuffer::GetSampleRate	rename:GetBytesPerSecond	not applied; with its member
+names	method:CDirectSoundBuffer::GetVolume	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::GetVolumePercent	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::IsAvailable	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::IsBufferLost	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::IsInHardware	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::IsLoopingEnabled	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::IsPlaying	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	method:CDirectSoundBuffer::LoadFromFile	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::Lock	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	method:CDirectSoundBuffer::LockConvert	rename:LoadFromMemory	done; the twin of LoadFromFile: it locks the buffer, fills it from memory and unlocks it
+names	method:CDirectSoundBuffer::Play	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	method:CDirectSoundBuffer::RampVolumeTo	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::ReacquireBuffer	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::Restore	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::SetBaseSampleRate	rename:SetBaseBytesPerSecond	not applied; with its member
+names	method:CDirectSoundBuffer::SetCurrentPosition	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	method:CDirectSoundBuffer::SetFrequency	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::SetFrequencyOffsetPercent	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::SetLooping	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	method:CDirectSoundBuffer::SetPan	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::SetPanPercent	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::SetReacquireArg	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::SetReacquireCallback	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::SetReusable	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::SetSampleCount	rename:SetBufferBytes	not applied; with its member
+names	method:CDirectSoundBuffer::SetSampleRate	rename:SetBytesPerSecond	not applied; with its member
+names	method:CDirectSoundBuffer::SetVolume	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::SetVolumePercent	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundBuffer::Stop	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	method:CDirectSoundBuffer::Unlock	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	method:CDirectSoundBuffer::UpdateDuration	keep	read with every reader and writer in the library; the name fits
+names	method:SoundBufferNode::Next	keep	read with every reader and writer in the library; the name fits
+names	method:SoundSample::AcquireAndPlay	keep	read with every reader and writer in the library; the name fits
+names	method:SoundSample::AcquireInstance	keep	read with every reader and writer in the library; the name fits
+names	method:SoundSample::CreateInstance	keep	read with every reader and writer in the library; the name fits
+names	method:SoundSample::DestroyInstance	keep	read with every reader and writer in the library; the name fits
+names	method:SoundSample::Play	keep	read with every reader and writer in the library; the name fits
+names	method:SoundSample::StopAllInstances	keep	read with every reader and writer in the library; the name fits
+names	struct:SoundBufferNode	keep	named for what it is; no build or source names it
+names	typedef:SoundReacquireCallback	keep	named for what it is; no build or source names it
+names	file:RiffWave.h	keep	named for what it is; no build or source names it
+names	field:RiffChunkHeader::m_data	keep	read with every reader and writer in the library; the name fits
+names	field:RiffChunkHeader::m_id	keep	read with every reader and writer in the library; the name fits
+names	field:RiffChunkHeader::m_size	keep	read with every reader and writer in the library; the name fits
+names	field:RiffWaveHeader::m_chunks	keep	read with every reader and writer in the library; the name fits
+names	field:RiffWaveHeader::m_riffSize	keep	read with every reader and writer in the library; the name fits
+names	field:RiffWaveHeader::m_riffTag	keep	read with every reader and writer in the library; the name fits
+names	field:RiffWaveHeader::m_waveTag	keep	read with every reader and writer in the library; the name fits
+names	struct:RiffChunkHeader	keep	named for what it is; no build or source names it
+names	struct:RiffWaveHeader	keep	named for what it is; no build or source names it
+names	file:SoundDevice.h	keep	named for what it is; no build or source names it
+names	class:CDirectSoundMgr	keep	named for what it is; no build or source names it
+names	field:CDirectSoundMgr::m_bufferFlags	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgr::m_cooperativeLevel	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgr::m_device	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgr::m_force8Bit	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgr::m_initialized	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgr::m_lastRampTickMs	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgr::m_primaryBuffer	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgr::m_reacquireProc	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgr::m_reserved	rename:m_dscaps	not applied; 0x60 bytes after the device are sizeof(DSCAPS), and the DirectX 8 system has a DSCAPS m_dscaps; inferred
+names	field:CDirectSoundMgr::m_samples	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgr::m_volumeRamps	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::BuildVolumeTable	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::ClearVolumeRamps	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::Compact	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::CreateBuffer	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	method:CDirectSoundMgr::CreatePrimaryBuffer	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::DestroyBuffer	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+names	method:CDirectSoundMgr::GetDirectSound	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::GetPrimary	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::Initialize	rename:Init	done; inferred: the library's stream has Init and Term (Shogo quotes both), and so has the DirectX 8 system that took its functions over
+names	method:CDirectSoundMgr::IsInitialized	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::LoadSample	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::LoadSampleFile	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::LoadSampleResource	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::ReacquireViaCallback	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::ReloadFile	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::ReloadResource	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::ReloadRiff	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::ReturnFalse	todo	returns FALSE on both paths and nothing calls it; the debug build has the same body
+names	method:CDirectSoundMgr::SetCooperativeLevel	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::SetPrimaryFormat	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::Shutdown	rename:Term	done; inferred, with Init
+names	method:CDirectSoundMgr::StartPrimaryBuffer	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::StopAllBuffers	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::TickVolumeRamps	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgr::ValidateRestore	rename:RestoreBuffer	done; the twin of CreateBuffer with the same checks, it restores a lost buffer
+names	method:CDirectSoundMgr::VolumeToAttenuation	keep	read with every reader and writer in the library; the name fits
+names	file:SoundStream.h	keep	named for what it is; no build or source names it
+names	class:SoundStream	keep	named for what it is; no build or source names it
+names	field:SoundStream::m_voices	keep	read with every reader and writer in the library; the name fits
+names	method:SoundStream::CreateStreamVoice	keep	read with every reader and writer in the library; the name fits
+names	method:SoundStream::DestroyVoice	keep	read with every reader and writer in the library; the name fits
+names	method:SoundStream::InitializeDevice	rename:Init	not applied, DDrawSurfaceMgr.cpp calls it; inferred, with CDirectSoundMgr::Init, which it wraps
+names	method:SoundStream::OpenStream	keep	read with every reader and writer in the library; the name fits
+names	method:SoundStream::ParseWave	keep	read with every reader and writer in the library; the name fits
+names	method:SoundStream::PlayStream	keep	read with every reader and writer in the library; the name fits
+names	method:SoundStream::ShutdownStreams	rename:Term	not applied, DDrawSurfaceMgr.cpp calls it; inferred, with CDirectSoundMgr::Term, which it ends with
+names	method:SoundStream::StopAllStreams	keep	read with every reader and writer in the library; the name fits
+names	method:SoundStream::TickStreams	keep	read with every reader and writer in the library; the name fits
+names	file:SoundTask.h	keep	named for what it is; no build or source names it
+names	enumerator:SOUND_TASK_TAG_ALL	keep	read with every reader and writer in the library; the name fits
+names	enumerator:SOUND_TASK_TAG_VOLUME_RAMP	keep	read with every reader and writer in the library; the name fits
+names	field:SoundTask::m_buffer	keep	read with every reader and writer in the library; the name fits
+names	field:SoundTask::m_stopAndRewind	keep	read with every reader and writer in the library; the name fits
+names	field:SoundTask::m_tag	keep	read with every reader and writer in the library; the name fits
+names	method:SoundTask::GetBuffer	keep	read with every reader and writer in the library; the name fits
+names	method:SoundTask::GetStopAndRewind	keep	read with every reader and writer in the library; the name fits
+names	method:SoundTask::GetTag	keep	read with every reader and writer in the library; the name fits
+names	method:SoundTask::Next	keep	read with every reader and writer in the library; the name fits
+names	method:SoundTask::Stop	keep	read with every reader and writer in the library; the name fits
+names	method:SoundTask::Tick	keep	read with every reader and writer in the library; the name fits
+names	method:SoundTaskList::RemoveMatching	keep	read with every reader and writer in the library; the name fits
+names	struct:SoundTask	keep	named for what it is; no build or source names it
+names	struct:SoundTaskList	keep	named for what it is; no build or source names it
+names	file:StreamFeeder.h	keep	named for what it is; no build or source names it
+names	class:CDirectSoundMgrStream	keep	named for what it is; no build or source names it
+names	field:CDirectSoundMgrStream::m_buffer	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgrStream::m_bufferBytes	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgrStream::m_initialized	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgrStream::m_lastTickMs	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgrStream::m_owner	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgrStream::m_playing	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgrStream::m_refillThresholdBytes	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgrStream::m_silenceByte	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgrStream::m_silenceBytes	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectSoundMgrStream::m_writeCursor	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgrStream::Feed	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgrStream::FillBuffer	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgrStream::Init	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgrStream::OnReset	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgrStream::Pause	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgrStream::PrimeBuffer	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgrStream::ResetSource	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgrStream::Resume	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgrStream::Term	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectSoundMgrStream::Tick	keep	read with every reader and writer in the library; the name fits
+names	file:StreamVoice.h	keep	named for what it is; no build or source names it
+names	field:StreamVoice::m_destroyWhenIdle	keep	read with every reader and writer in the library; the name fits
+names	field:StreamVoice::m_feeder	keep	read with every reader and writer in the library; the name fits
+names	field:StreamVoice::m_reprimeWhenIdle	keep	read with every reader and writer in the library; the name fits
+names	field:StreamVoice::m_wasPlaying	keep	read with every reader and writer in the library; the name fits
+names	field:StreamVoiceFeeder::m_looping	keep	read with every reader and writer in the library; the name fits
+names	field:StreamVoiceFeeder::m_source	keep	read with every reader and writer in the library; the name fits
+names	field:StreamVoiceFeeder::m_sourceOffset	keep	read with every reader and writer in the library; the name fits
+names	field:StreamVoiceFeeder::m_windowEnd	keep	read with every reader and writer in the library; the name fits
+names	field:StreamVoiceFeeder::m_windowLength	keep	read with every reader and writer in the library; the name fits
+names	field:StreamVoiceFeeder::m_windowStart	keep	read with every reader and writer in the library; the name fits
+names	method:StreamVoice::Configure	keep	read with every reader and writer in the library; the name fits
+names	method:StreamVoice::GetDurationMs	keep	read with every reader and writer in the library; the name fits
+names	method:StreamVoice::PlaySource	keep	read with every reader and writer in the library; the name fits
+names	method:StreamVoice::SetSource	keep	read with every reader and writer in the library; the name fits
+names	method:StreamVoiceFeeder::ConfigureWindow	keep	read with every reader and writer in the library; the name fits
+names	method:StreamVoiceFeeder::Feed	keep	read with every reader and writer in the library; the name fits
+names	method:StreamVoiceFeeder::OnReset	keep	read with every reader and writer in the library; the name fits
+names	method:StreamVoiceFeeder::ResetSource	keep	read with every reader and writer in the library; the name fits
+names	method:StreamVoiceFeeder::SeedWindow	keep	read with every reader and writer in the library; the name fits
+names	struct:StreamVoice	keep	named for what it is; no build or source names it
+names	struct:StreamVoiceFeeder	keep	named for what it is; no build or source names it
+names	file:VolumeScale.h	keep	named for what it is; no build or source names it
+names	enumerator:MIDI_VOLUME_MAX	keep	read with every reader and writer in the library; the name fits
+names	enumerator:VOLUME_PCT_MAX	keep	read with every reader and writer in the library; the name fits
+names	function:MidiVolumeToPercent	keep	read with every reader and writer in the library; the name fits
+names	function:PercentToMidiVolume	keep	read with every reader and writer in the library; the name fits

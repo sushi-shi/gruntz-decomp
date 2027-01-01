@@ -15,9 +15,9 @@
 #define DSNDMGSR_FILE "C:\\Proj\\Dsndmgr\\DSndMgSR.cpp"
 
 RVA(0x00137340, 0x33)
-i32 StreamVoiceFeeder::SeedWindow(CRezItm* source, u32 offset, u32 bytes) {
+BOOL StreamVoiceFeeder::SeedWindow(CRezItm* source, u32 offset, u32 bytes) {
     if (source == NULL) {
-        return 0;
+        return FALSE;
     }
     m_source = source;
     m_windowLength = bytes;
@@ -25,11 +25,11 @@ i32 StreamVoiceFeeder::SeedWindow(CRezItm* source, u32 offset, u32 bytes) {
     m_sourceOffset = offset;
     m_windowEnd = offset + bytes;
     PrimeBuffer(-1);
-    return 1;
+    return TRUE;
 }
 
 RVA(0x00137380, 0x10e)
-i32 StreamVoiceFeeder::Feed(
+BOOL StreamVoiceFeeder::Feed(
     u8* dst1,
     u32 bytes1,
     u32* filled1,
@@ -44,7 +44,7 @@ i32 StreamVoiceFeeder::Feed(
         }
         *filled1 = m_source->Read(dst1, requestedBytes, m_sourceOffset);
         m_sourceOffset += *filled1;
-        while (*filled1 < bytes1 && m_looping != false) {
+        while (*filled1 < bytes1 && m_looping) {
             m_sourceOffset = m_windowStart;
             requestedBytes = bytes1;
             if (m_windowStart + bytes1 > m_windowEnd) {
@@ -61,7 +61,7 @@ i32 StreamVoiceFeeder::Feed(
         }
         *filled2 = m_source->Read(dst2, requestedBytes, m_sourceOffset);
         m_sourceOffset += *filled2;
-        while (*filled2 < bytes2 && m_looping != false) {
+        while (*filled2 < bytes2 && m_looping) {
             m_sourceOffset = m_windowStart;
             requestedBytes = bytes2;
             if (m_windowStart + bytes2 > m_windowEnd) {
@@ -71,55 +71,54 @@ i32 StreamVoiceFeeder::Feed(
             m_sourceOffset += *filled2;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 RVA(0x00137490, 0x14)
-i32 StreamVoiceFeeder::ResetSource() {
+BOOL StreamVoiceFeeder::ResetSource() {
     m_sourceOffset = m_windowStart;
     m_windowEnd = m_windowStart + m_windowLength;
-    return 1;
+    return TRUE;
 }
 
 RVA(0x001374b0, 0x1)
 void StreamVoiceFeeder::OnReset() {}
 
 RVA(0x001374c0, 0x5d)
-i32 StreamVoice::SetSource(CRezItm* source) {
+BOOL StreamVoice::SetSource(CRezItm* source) {
     if (source == NULL) {
-        return 0;
+        return FALSE;
     }
     WAVEFORMATEX format;
     u32 dataOffset;
     u32 dataBytes;
 
-    if ((static_cast<SoundStream*>(m_owner))->ParseWave(source, &format, &dataOffset, &dataBytes)
-        == 0) {
-        return 0;
+    if (!static_cast<SoundStream*>(m_owner)->ParseWave(source, &format, &dataOffset, &dataBytes)) {
+        return FALSE;
     }
     m_feeder.SeedWindow(source, dataOffset, dataBytes);
-    return 1;
+    return TRUE;
 }
 
 RVA(0x00137520, 0x6e)
-i32 StreamVoice::Configure(i32 volumePct, i32 panPct, i32 frequencyOffsetPct, b32 looping) {
+BOOL StreamVoice::Configure(i32 volumePct, i32 panPct, i32 frequencyOffsetPct, BOOL looping) {
     if (!m_owner->IsInitialized()) {
-        return 0;
+        return FALSE;
     }
 
-    b32 ok = true;
-    if (SetVolumePercent(volumePct) == 0) {
-        ok = false;
+    BOOL ok = TRUE;
+    if (!SetVolumePercent(volumePct)) {
+        ok = FALSE;
     }
-    if (SetPanPercent(panPct) == 0) {
-        ok = false;
+    if (!SetPanPercent(panPct)) {
+        ok = FALSE;
     }
-    if (SetFrequencyOffsetPercent(frequencyOffsetPct) == 0) {
-        ok = false;
+    if (!SetFrequencyOffsetPercent(frequencyOffsetPct)) {
+        ok = FALSE;
     }
     m_feeder.m_looping = looping;
-    if (m_feeder.Resume() == 0) {
-        ok = false;
+    if (!m_feeder.Resume()) {
+        ok = FALSE;
     }
     return ok;
 }
@@ -133,21 +132,21 @@ RVA(0x001375b0, 0x77)
 StreamVoice::StreamVoice(
     IDirectSoundBuffer* buffer,
     SoundStream* owner,
-    i32 reprimeWhenIdle,
-    i32 destroyWhenIdle
+    BOOL reprimeWhenIdle,
+    BOOL destroyWhenIdle
 )
     : SoundSample(buffer, owner) {
 
     m_reprimeWhenIdle = reprimeWhenIdle;
     m_destroyWhenIdle = destroyWhenIdle;
-    m_wasPlaying = false;
+    m_wasPlaying = FALSE;
 }
 
 RVA_COMPGEN(0x00137630, 0x1e, ??_GStreamVoice@@UAEPAXI@Z)
 
 RVA(0x00137650, 0x64)
 StreamVoice::~StreamVoice() {
-    m_feeder.Term(0);
+    m_feeder.Term(FALSE);
 }
 
 RVA_COMPGEN(0x001376c0, 0x5, ??1StreamVoiceFeeder@@QAE@XZ)
@@ -161,8 +160,8 @@ RVA(0x00137710, 0xb)
 SoundStream::~SoundStream() {}
 
 RVA(0x00137720, 0x14)
-i32 SoundStream::InitializeDevice(HWND hwnd, i32 cooperativeLevel) {
-    return CDirectSoundMgr::Initialize(hwnd, cooperativeLevel, 0);
+BOOL SoundStream::InitializeDevice(HWND hwnd, i32 cooperativeLevel) {
+    return CDirectSoundMgr::Init(hwnd, cooperativeLevel, 0);
 }
 
 RVA(0x00137740, 0x3e)
@@ -170,7 +169,7 @@ void SoundStream::ShutdownStreams() {
     for (StreamVoice* voice = m_voices.GetFirst(); voice != NULL; voice = m_voices.GetFirst()) {
         DestroyVoice(voice);
     }
-    Shutdown();
+    Term();
 }
 
 RVA(0x00137780, 0x171)
@@ -178,8 +177,8 @@ StreamVoice* SoundStream::CreateStreamVoice(
     WAVEFORMATEX* format,
     u32 bufferBytes,
     i32 dsFlags,
-    i32 reprimeWhenIdle,
-    i32 destroyWhenIdle
+    BOOL reprimeWhenIdle,
+    BOOL destroyWhenIdle
 ) {
     if (!IsInitialized()) {
         return NULL;
@@ -230,8 +229,8 @@ StreamVoice* SoundStream::OpenStream(
     i32 bufferBytes,
     i32 refillThresholdBytes,
     i32 dsFlags,
-    i32 reprimeWhenIdle,
-    i32 destroyWhenIdle
+    BOOL reprimeWhenIdle,
+    BOOL destroyWhenIdle
 ) {
     if (source == NULL) {
         return NULL;
@@ -239,7 +238,7 @@ StreamVoice* SoundStream::OpenStream(
     WAVEFORMATEX format;
     u32 dataOffset;
     u32 dataBytes;
-    if (ParseWave(source, &format, &dataOffset, &dataBytes) == 0) {
+    if (!ParseWave(source, &format, &dataOffset, &dataBytes)) {
         return NULL;
     }
     StreamVoice* voice =
@@ -250,7 +249,7 @@ StreamVoice* SoundStream::OpenStream(
     StreamVoiceFeeder* feeder = &voice->m_feeder;
     feeder->ConfigureWindow(source, dataOffset, dataBytes);
 
-    if (feeder->Init(this, &format, bufferBytes, refillThresholdBytes, voice, -1) == 0) {
+    if (!feeder->Init(this, &format, bufferBytes, refillThresholdBytes, voice, -1)) {
         DestroyVoice(voice);
         return NULL;
     }
@@ -262,7 +261,7 @@ void SoundStream::DestroyVoice(StreamVoice* voice) {
     if (!IsInitialized()) {
         return;
     }
-    voice->m_feeder.Term(0);
+    voice->m_feeder.Term(FALSE);
     m_volumeRamps.RemoveMatching(voice, SOUND_TASK_TAG_ALL);
     voice->m_pDSBuffer->Release();
     voice->m_pDSBuffer = NULL;
@@ -275,11 +274,12 @@ void SoundStream::DestroyVoice(StreamVoice* voice) {
 RVA(0x00137a30, 0x4b)
 StreamVoice*
 SoundStream::PlayStream(CRezItm* source, i32 bufferBytes, i32 refillThresholdBytes, i32 dsFlags) {
-    StreamVoice* voice = OpenStream(source, bufferBytes, refillThresholdBytes, dsFlags, 0, 1);
+    StreamVoice* voice =
+        OpenStream(source, bufferBytes, refillThresholdBytes, dsFlags, FALSE, TRUE);
     if (voice == NULL) {
         return NULL;
     }
-    if (voice->m_feeder.Resume() != 0) {
+    if (voice->m_feeder.Resume()) {
         return voice;
     }
     DestroyVoice(voice);
@@ -297,7 +297,7 @@ void SoundStream::StopAllStreams() {
 }
 
 RVA(0x00137ac0, 0xa2)
-i32 SoundStream::TickStreams(i32 timestampMs) {
+BOOL SoundStream::TickStreams(i32 timestampMs) {
     if (timestampMs == -1) {
         timestampMs = static_cast<i32>(timeGetTime());
     }
@@ -305,12 +305,12 @@ i32 SoundStream::TickStreams(i32 timestampMs) {
     while (voice) {
         StreamVoice* next = static_cast<StreamVoice*>(voice->Next());
         voice->m_feeder.Tick(timestampMs);
-        b32 isPlaying = voice->m_feeder.m_buffer->IsPlaying();
-        if (isPlaying == false && voice->m_wasPlaying != false) {
-            if (voice->m_reprimeWhenIdle != false) {
+        BOOL isPlaying = voice->m_feeder.m_buffer->IsPlaying();
+        if (!isPlaying && voice->m_wasPlaying) {
+            if (voice->m_reprimeWhenIdle) {
                 voice->m_feeder.PrimeBuffer(-1);
             }
-            if (voice->m_destroyWhenIdle != false) {
+            if (voice->m_destroyWhenIdle) {
                 DestroyVoice(voice);
                 voice = NULL;
             }
@@ -320,31 +320,31 @@ i32 SoundStream::TickStreams(i32 timestampMs) {
         }
         voice = next;
     }
-    return 1;
+    return TRUE;
 }
 
 RVA(0x00137b70, 0x159)
-i32 SoundStream::ParseWave(
+BOOL SoundStream::ParseWave(
     CRezItm* source,
     WAVEFORMATEX* outFormat,
     u32* outDataOffset,
     u32* outDataBytes
 ) {
-    i32 foundFormat = 0;
-    i32 foundData = 0;
+    BOOL foundFormat = FALSE;
+    BOOL foundData = FALSE;
     source->Seek(0);
 
     u32 riffTag;
     u32 chunkId;
     u32 chunkSize;
-    source->Read(&riffTag, sizeof(riffTag), -1);
-    source->Read(&chunkSize, sizeof(chunkSize), -1);
-    source->Read(&chunkId, sizeof(chunkId), -1);
+    source->Read(&riffTag, sizeof(riffTag));
+    source->Read(&chunkSize, sizeof(chunkSize));
+    source->Read(&chunkId, sizeof(chunkId));
     if (riffTag != mmioFOURCC('R', 'I', 'F', 'F')) {
-        return 0;
+        return FALSE;
     }
     if (chunkId != mmioFOURCC('W', 'A', 'V', 'E')) {
-        return 0;
+        return FALSE;
     }
 
     u32 riffEnd = source->GetSeekPos() + chunkSize - sizeof(chunkId);
@@ -352,27 +352,28 @@ i32 SoundStream::ParseWave(
         riffEnd = source->GetSize();
     }
     while (source->GetSeekPos() < riffEnd) {
-        source->Read(&chunkId, sizeof(chunkId), -1);
-        source->Read(&chunkSize, sizeof(chunkSize), -1);
+        source->Read(&chunkId, sizeof(chunkId));
+        source->Read(&chunkSize, sizeof(chunkSize));
         if (chunkId == mmioFOURCC('f', 'm', 't', ' ')) {
-            i32 nextChunk = source->GetSeekPos() + chunkSize;
-
+            u32 nextChunk = source->GetSeekPos() + chunkSize;
             u32 formatBytes = sizeof(*outFormat);
-            formatBytes = min(chunkSize, formatBytes);
-            source->Read(outFormat, static_cast<i32>(formatBytes), -1);
+            if (chunkSize < formatBytes) {
+                formatBytes = chunkSize;
+            }
+            source->Read(outFormat, formatBytes);
             source->Seek(nextChunk);
-            foundFormat = 1;
+            foundFormat = TRUE;
         } else if (chunkId == mmioFOURCC('d', 'a', 't', 'a')) {
             *outDataOffset = source->GetSeekPos();
             *outDataBytes = chunkSize;
-            foundData = 1;
+            foundData = TRUE;
         }
         if (foundFormat && foundData) {
-            return 1;
+            return TRUE;
         }
         if ((source->GetSeekPos() & 1) == 1) {
             source->Seek(source->GetSeekPos() + 1);
         }
     }
-    return 0;
+    return FALSE;
 }

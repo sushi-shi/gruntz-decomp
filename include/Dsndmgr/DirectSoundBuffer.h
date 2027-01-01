@@ -92,23 +92,23 @@ public:
         return m_sampleRate;
     }
     void UpdateDuration();
-    i32 Unlock(u8* audioPtr1, u32 audioBytes1, u8* audioPtr2, u32 audioBytes2);
+    i32 Unlock(void* pChunk1, DWORD dwChunkSize1, void* pChunk2, DWORD dwChunkSize2);
 
     i32 GetCurrentPosition(unsigned long* playCursor, unsigned long* writeCursor);
-    i32 SetCurrentPosition(u32 position);
+    i32 SetCurrentPosition(DWORD dwStartOffset);
     i32 GetFormat(WAVEFORMATEX* outFormat, u32 formatBytes, unsigned long* writtenBytes);
     i32 LoadFromFile(FILE* file, u32 bytes, i32 offset);
-    i32 LockConvert(u8* sourceAudio, u32 lockBytes, b32 convert16To8);
+    i32 LoadFromMemory(u8* sourceAudio, u32 lockBytes, b32 convert16To8);
     i32 Play();
     i32 ApplyAndPlay(i32 volumePct, i32 panPct, i32 frequencyOffsetPct, b32 looping);
     i32 Lock(
-        u32 offset,
-        u32 bytes,
-        u8** audioPtr1,
-        unsigned long* audioBytes1,
-        u8** audioPtr2,
-        unsigned long* audioBytes2,
-        u32 flags
+        DWORD dwStartOffset,
+        DWORD dwLockAmount,
+        void** ppChunk1,
+        DWORD* pdwChunkSize1,
+        void** ppChunk2,
+        DWORD* pdwChunkSize2,
+        DWORD dwFlags
     );
 
     IDirectSoundBuffer* m_pDSBuffer;
@@ -160,12 +160,7 @@ public:
     CLTList<SoundBufferNode> m_instances;
 };
 
-i32 ParseWaveChunks(
-    RiffWaveHeader* riff,
-    WAVEFORMATEX** outFormat,
-    u8** outData,
-    u32* outDataBytes
-);
+i32 ParseWaveChunks(void* data, WAVEFORMATEX** outFormat, u8** outData, u32* outDataBytes);
 
 i32 ConvertVolumeToPercent(i32 attenuation);
 #endif // DSNDMGR_DIRECTSOUNDBUFFER_H

@@ -38,16 +38,16 @@ public:
         u32 bufferBytes,
         u32 refillThresholdBytes,
         CDirectSoundBuffer* buffer,
-        i32 initialTickMs
+        u32 initialTickMs
     );
     void Term(i32 destroyBuffer);
     i32 Resume();
     i32 Pause();
     i32 FillBuffer(u32 writePos, u32 bytes);
 
-    i32 Tick(i32 timestampMs);
+    i32 Tick(u32 timestampMs);
 
-    i32 PrimeBuffer(i32 timestampMs);
+    i32 PrimeBuffer(u32 timestampMs);
 };
 
 #endif // DSNDMGR_STREAMFEEDER_H

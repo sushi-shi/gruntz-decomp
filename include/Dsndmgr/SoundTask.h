@@ -14,7 +14,7 @@ GZ_ENUM_CONST_END(SoundTaskTag)
 class CDirectSoundBuffer;
 
 struct SoundTask : public CBaseListItem {
-    virtual i32 Tick(i32 timestampMs) = 0;
+    virtual i32 Tick(u32 timestampMs) = 0;
     virtual i32 Stop() = 0;
 
     SoundTask* Next() {
