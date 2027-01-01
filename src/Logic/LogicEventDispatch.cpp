@@ -1,4 +1,4 @@
-#include <StdAfx.h>
+#include <Logic/StdAfx.h>
 
 #include <rva.h>
 
