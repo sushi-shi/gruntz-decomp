@@ -1016,8 +1016,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
         return false;
     }
 
-    Coord* first = static_cast<Coord*>(coordList->GetHead());
-    BrickzCell firstCell = m_mapMgr->CellAt(first->m_x, first->m_y);
+    BrickzCell firstCell = m_mapMgr->CellAt(unit->GetHeadCoord()->m_x, unit->GetHeadCoord()->m_y);
     if (coordList->IsEmpty()) {
         return false;
     }
@@ -1045,23 +1044,17 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
 
     if (unit->GetEquippedToolType() == PICKUP_TIMEBOMB && unit->CoordCount() >= 2) {
         POSITION node = unit->CoordHead();
-        Coord* ca = unit->GetCoordAt(node);
-        POSITION nn = node;
-        unit->GetNextCoord(nn);
-        i32 ax = ca->m_x;
-        Coord* cb = unit->GetCoordAt(nn);
-        i32 ay = ca->m_y;
-        i32 bx = cb->m_x;
-        i32 by = cb->m_y;
-        i32 secondCellFlags = m_mapMgr->CellFlagsAt(bx, by);
+        Coord first = *unit->GetNextCoord(node);
+        Coord second = *unit->GetCoordAt(node);
+        i32 secondCellFlags = m_mapMgr->CellFlagsAt(second.m_x, second.m_y);
         if (secondCellFlags & IDX(CELL_FLAG_BREAKABLE)) {
-            i32 firstCellFlags = m_mapMgr->CellFlagsAt(ax, ay);
+            i32 firstCellFlags = m_mapMgr->CellFlagsAt(first.m_x, first.m_y);
             if (!(firstCellFlags & IDX(CELL_FLAG_DEATH))) {
                 m_gruntMgr->UseTool(
                     unit->GetPlayerIndex(),
                     unit->GetUnitIndex(),
-                    ax * TILE_SIZE_PX + TILE_HALF_PX,
-                    ay * TILE_SIZE_PX + TILE_HALF_PX
+                    first.m_x * TILE_SIZE_PX + TILE_HALF_PX,
+                    first.m_y * TILE_SIZE_PX + TILE_HALF_PX
                 );
                 return false;
             }
@@ -1093,9 +1086,9 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             if (n != NULL) {
                 while (n != NULL) {
                     POSITION cur = n;
-                    coordList->GetNext(n);
-                    if (coordList->GetAt(cur) != NULL) {
-                        g_coordPool.Push(coordList->GetAt(cur));
+                    Coord* coord = static_cast<Coord*>(coordList->GetNext(n));
+                    if (coord != NULL) {
+                        g_coordPool.Push(coord);
                         coordList->RemoveAt(cur);
                     }
                 }
@@ -1110,16 +1103,14 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
         }
     }
     if (pathHeadFlags & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)) {
-        i32 wingzOrToobGate = pathHeadFlags & IDX(CELL_FLAG_WATER);
-        if (wingzOrToobGate) {
+        if (pathHeadFlags & IDX(CELL_FLAG_WATER)) {
             PickupType er = unit->GetActivePickupType();
             if (unit->ResolveEquippedToolType(er) == PICKUP_WINGZ
                 || unit->ResolveEquippedToolType(er) == PICKUP_TOOB) {
                 return true;
             }
         }
-        i32 wingzGate = pathHeadFlags & IDX(CELL_FLAG_DEATH);
-        if (wingzGate) {
+        if (pathHeadFlags & IDX(CELL_FLAG_DEATH)) {
             if (unit->GetEquippedToolType() == PICKUP_WINGZ) {
                 return true;
             }
@@ -1129,14 +1120,14 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
                 || (currentCell.m_flags & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE))) {
                 return false;
             }
-            if (wingzOrToobGate && unit->GetAiState() != AISTATE_RETURN) {
+            if ((pathHeadFlags & IDX(CELL_FLAG_WATER)) && unit->GetAiState() != AISTATE_RETURN) {
                 if (GetRandom(4)) {
                     QueueForTool(unit, PICKUP_TOOB);
                 } else {
                     QueueForTool(unit, PICKUP_WINGZ);
                 }
             }
-            if (wingzGate) {
+            if (pathHeadFlags & IDX(CELL_FLAG_DEATH)) {
                 if (unit->GetAiState() == AISTATE_RETURN) {
                     return false;
                 }
@@ -2934,9 +2925,8 @@ b32 CCompConAI::AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32, i32) 
         if (assign == false) {
             continue;
         }
-        unit->m_arrivalCell.m_x = target.m_x;
         unit->SetBattlezTask(BZTASK_ASSIGNED_TARGET);
-        unit->m_arrivalCell.m_y = target.m_y;
+        unit->SetArrivalCell(target);
         unit->SetAiState(AISTATE_ATTACK);
         unit->SetRouteBlockedMask(
             BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES)
