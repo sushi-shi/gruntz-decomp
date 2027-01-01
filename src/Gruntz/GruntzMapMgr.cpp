@@ -311,9 +311,9 @@ i32 CMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
                     BrickzCell* left = NULL;
                     BrickzCell* up = NULL;
                     BrickzCell* ur = NULL;
-                    BrickzCell* ul = NULL;
                     BrickzCell* dr = NULL;
                     BrickzCell* dl = NULL;
+                    BrickzCell* ul = NULL;
                     if (r != 0) {
                         up = cell - m_width;
                     }

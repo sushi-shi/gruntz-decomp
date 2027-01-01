@@ -7,9 +7,9 @@
     BrickzCell* right = NULL;                                                                      \
     BrickzCell* left = NULL;                                                                       \
     BrickzCell* ur = NULL;                                                                         \
-    BrickzCell* ul = NULL;                                                                         \
     BrickzCell* dr = NULL;                                                                         \
     BrickzCell* dl = NULL;                                                                         \
+    BrickzCell* ul = NULL;                                                                         \
     if ((y) > 0) {                                                                                 \
         up = (cell) - m_width;                                                                     \
     }                                                                                              \
