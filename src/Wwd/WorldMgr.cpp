@@ -1283,14 +1283,11 @@ Bytef* CWorldMgr::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
 
     Bytef* body = static_cast<Bytef*>(memcpy(dest, src, src->m_headerSize));
     body += src->m_headerSize;
+
+    // Byte-forced view of packed WWD storage.
+    const Bytef* compressed = reinterpret_cast<const Bytef*>(src) + src->m_headerSize;
     uLongf outLen = destLen - src->m_headerSize;
-    if (uncompress(
-            body,
-            &outLen,
-            reinterpret_cast<const Bytef*>(src) + src->m_headerSize,
-            src->m_mainBlockLength
-        )
-        != Z_OK) {
+    if (uncompress(body, &outLen, compressed, src->m_mainBlockLength) != Z_OK) {
         return NULL;
     }
     return outLen == src->m_mainBlockLength ? dest : NULL;
