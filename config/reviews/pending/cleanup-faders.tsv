@@ -1,0 +1,387 @@
+list	key	verdict	note
+names	file:Fader.h	keep	holds CFader; proposal: move to include/DDrawMgr with the library
+names	class:CFader	keep	inferred: CFaderMgr (quoted by retail) is its manager and CArray<CFader*> its container; no RTTI, the library is compiled without /GR
+names	field:CFader::m_cache	keep	the shade-table cache every fader builds its ramp in
+names	field:CFader::m_deviceManager	keep	holds the CDirectDrawMgr that SetDeviceManager stores
+names	field:CFader::m_measuredFps	keep	RunFade stores loops over elapsed seconds; nothing reads it
+names	field:CFader::m_ownsTable	keep	true when the cache built the table, false when the init structure brought it; the destructor tests it
+names	field:CFader::m_previousFrame	keep	every RenderFrame stores its frame here and reads the last one
+names	field:CFader::m_primarySurface	rename:m_defaultTarget	done: SelectTarget uses it when the init structure names no target
+names	field:CFader::m_secondarySurface	rename:m_defaultSource	done: SelectSource uses it when the init structure names no source
+names	field:CFader::m_table	rename:m_shadeTable	done: a CShadeTable*, the name the init structures already use
+names	function:IsPrime	keep	trial division, returns whether n is prime; result b32
+names	function:ScatterSamples	keep	writes start..end-1 in a scattered order by powers of a generator modulo a prime
+names	method:CFader::BeginFade	keep	RunFade calls it before the first frame; CFaderLight copies the target in it
+names	method:CFader::EndFade	keep	RunFade calls it after the last frame; CFaderLight releases the copy in it
+names	method:CFader::GetFrameCount	keep	RunFade reads the number of frames from it; result u32, CFaderMesh converts it as unsigned
+names	method:CFader::RenderFrame	keep	draws one frame; parameter u32: mesh, radial, sine and shape convert or compare it as unsigned
+names	method:CFader::RunFade	keep	runs the frames over a duration in ms; last parameter b32 waitVBlank
+names	method:CFader::RunFadeStepped	keep	runs the frames by a fixed step; no caller in retail
+names	method:CFader::SelectSource	keep	source of the init structure or the default one; expanded in all six init methods
+names	method:CFader::SelectTarget	keep	target of the init structure or the default one; expanded in all six init methods
+names	method:CFader::SetDefaultSurfaces	keep	stores the two default surfaces
+names	method:CFader::SetDeviceManager	keep	stores the CDirectDrawMgr
+names	method:CFader::Wait	keep	busy-waits delayMs milliseconds
+names	file:FaderBufferInline.h	keep	the two byte loops the sine, light and shape faders expand
+names	function:ClearBytes	keep	count-down loop that stores zero bytes; its compare of count against 0 is in retail at each site
+names	function:ClearSample	todo	gone: the sine fader clears a pixel with the plain loop of its copy arm, which is what retail holds
+names	function:CopyBytes	keep	count-down byte copy loop expanded at 13 sites
+names	file:FaderConfig.h	rename:FaderInit.h	proposal, file not in this lane: with the classes
+names	class:CFaderConfig	rename:CFaderInit	proposal, file not in this lane: retail calls the argument pInit and the object an init class with derived classes
+names	class:CFlatFaderConfig	rename:CFaderFlatInit	proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
+names	class:CLightFaderConfig	rename:CFaderLightInit	proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
+names	class:CMeshFaderConfig	rename:CFaderMeshInit	proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
+names	class:CRadialFaderConfig	rename:CFaderRadialInit	proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
+names	class:CSineFaderConfig	rename:CFaderSineInit	proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
+names	field:CFaderConfig::m_kind	keep	tag of the derived class, compared by CFaderMgr::Add
+names	field:CFaderConfig::m_sourceSurface	keep	read by SelectSource
+names	field:CFaderConfig::m_targetSurface	keep	read by SelectTarget
+names	field:CFlatFaderConfig::m_durationPercent	rename:m_bandPercent	proposal, file not in this lane: as CFaderFlat: a share of the height, not a time
+names	field:CFlatFaderConfig::m_splitPercent	keep	as in CFaderFlat
+names	field:CFlatFaderConfig::m_unusedOption	keep	copied, read by nothing
+names	field:CLightFaderConfig::m_center	keep	centre of the circle
+names	field:CLightFaderConfig::m_clearMode	rename:m_clearToBlack	proposal, file not in this lane: as CFaderLight and the sine structure; Attract.cpp writes it
+names	field:CLightFaderConfig::m_palette	keep	palette the ramp is built from
+names	field:CLightFaderConfig::m_shadeTable	keep	ready shade table
+names	field:CLightFaderConfig::m_spanCount	rename:m_edgeWidth	proposal, file not in this lane: as CFaderLight
+names	field:CMeshFaderConfig::m_cols	keep	columns of the grid
+names	field:CMeshFaderConfig::m_flipTarget	keep	surface flipped after each frame
+names	field:CMeshFaderConfig::m_primeSource	rename:m_backgroundSurface	proposal, file not in this lane: as CFaderMesh
+names	field:CMeshFaderConfig::m_reverseOrder	rename:m_disperse	proposal, file not in this lane: as CFaderMesh
+names	field:CMeshFaderConfig::m_rows	keep	rows of the grid
+names	field:CMeshFaderConfig::m_unusedOption	keep	copied, read by nothing
+names	field:CRadialFaderConfig::m_palette	keep	palette the ramp is built from
+names	field:CRadialFaderConfig::m_shadeTable	keep	ready shade table
+names	field:CRadialFaderConfig::m_unusedOption	keep	1, read by nothing
+names	field:CSineFaderConfig::m_clearToBlack	keep	as in CFaderSine
+names	field:CSineFaderConfig::m_intensityPercent	rename:m_bandPercent	proposal, file not in this lane: as CFaderSine; Attract.cpp writes it and its callers pass it on
+names	file:FaderConfigKind.h	rename:FaderInitType.h	proposal, file not in this lane: with the enum
+names	enum:FaderConfigKind	rename:FaderInitType	proposal, file not in this lane: tag of the init classes; values are FaderKind plus one, 0 is the untagged base
+names	enumerator:FaderConfigKind::FADER_CONFIG_FLAT	rename:FADER_INIT_FLAT	proposal, file not in this lane: with the enum
+names	enumerator:FaderConfigKind::FADER_CONFIG_LIGHT	rename:FADER_INIT_LIGHT	proposal, file not in this lane: with the enum
+names	enumerator:FaderConfigKind::FADER_CONFIG_MESH	rename:FADER_INIT_MESH	proposal, file not in this lane: with the enum
+names	enumerator:FaderConfigKind::FADER_CONFIG_RADIAL	rename:FADER_INIT_RADIAL	proposal, file not in this lane: with the enum
+names	enumerator:FaderConfigKind::FADER_CONFIG_SHAPE	rename:FADER_INIT_SHAPE	proposal, file not in this lane: with the enum
+names	enumerator:FaderConfigKind::FADER_CONFIG_SINE	rename:FADER_INIT_SINE	proposal, file not in this lane: with the enum
+names	enumerator:FaderConfigKind::FADER_CONFIG_UNTAGGED	rename:FADER_INIT_UNTAGGED	proposal, file not in this lane: with the enum
+names	file:FaderCopyMacros.h	todo	gone: its only user, the shape fader, is exact with plain loops
+names	macro:COPY_PIXEL_OP	todo	gone: RenderPartialRoll is exact with plain loops, as RenderRoll already had them
+names	macro:COPY_PIXEL_OP_INNER	todo	gone: RenderPartialRoll is exact with plain loops, as RenderRoll already had them
+names	macro:COPY_STRAIGHT16	todo	gone: RenderPartialRoll is exact with plain loops, as RenderRoll already had them
+names	macro:COPY_STRAIGHT24	todo	gone: RenderPartialRoll is exact with plain loops, as RenderRoll already had them
+names	macro:COPY_STRAIGHT8	todo	gone: RenderPartialRoll is exact with plain loops, as RenderRoll already had them
+names	macro:COPY_WARP16	todo	gone: RenderPartialRoll is exact with plain loops, as RenderRoll already had them
+names	macro:COPY_WARP24	todo	gone: RenderPartialRoll is exact with plain loops, as RenderRoll already had them
+names	macro:COPY_WARP8	todo	gone: RenderPartialRoll is exact with plain loops, as RenderRoll already had them
+names	macro:COPY_WARP_SEGMENTS	todo	gone: RenderPartialRoll is exact with plain loops, as RenderRoll already had them
+names	file:FaderKind.h	rename:FaderType.h	proposal, file not in this lane: with the enum
+names	enum:FaderKind	rename:FaderType	proposal, file not in this lane: retail calls CFaderMgr::Add's argument nFaderType
+names	enumerator:FaderKind::FADERKIND_COUNT	rename:FADER_TYPE_COUNT	proposal, file not in this lane: with the enum
+names	enumerator:FaderKind::FADERKIND_FLAT	rename:FADER_TYPE_FLAT	proposal, file not in this lane: with the enum
+names	enumerator:FaderKind::FADERKIND_LIGHT	rename:FADER_TYPE_LIGHT	proposal, file not in this lane: with the enum
+names	enumerator:FaderKind::FADERKIND_MESH	rename:FADER_TYPE_MESH	proposal, file not in this lane: with the enum
+names	enumerator:FaderKind::FADERKIND_RADIAL	rename:FADER_TYPE_RADIAL	proposal, file not in this lane: with the enum
+names	enumerator:FaderKind::FADERKIND_SHAPE	rename:FADER_TYPE_SHAPE	proposal, file not in this lane: with the enum
+names	enumerator:FaderKind::FADERKIND_SINE	rename:FADER_TYPE_SINE	proposal, file not in this lane: with the enum
+names	file:FaderLightInline.h	todo	gone: one translation unit used it; its function and macros are in FaderLight.cpp
+names	macro:FADER_SHADE_PIXEL	keep	one lookup in the shade table through an int temporary; RenderFrame loses 0.3 without the temporary; now in FaderLight.cpp
+names	file:FaderMgr.h	keep	holds CFaderMgr; proposal: move to include/DDrawMgr with the library
+names	class:CFaderMgr	proven	retail quotes CFaderMgr::Add in three messages
+names	field:CFaderMgr::m_active	rename:m_initialized	done: false in the constructor, true in SetDefaults, false in Term
+names	field:CFaderMgr::m_arr	rename:m_faders	done: the array of faders Add fills
+names	field:CFaderMgr::m_deviceManager	keep	passed to every fader it creates
+names	field:CFaderMgr::m_primarySurface	rename:m_defaultTarget	done: with CFader
+names	field:CFaderMgr::m_secondarySurface	rename:m_defaultSource	done: with CFader
+names	field:CFaderMgr::m_traceEnabled	keep	only its setter and the constructor write it; stands in front of Trace, whose release body is empty
+names	method:CFaderMgr::DeleteAll	keep	deletes every fader and empties the array
+names	method:CFaderMgr::FreeAll	rename:Term	done, inferred: the destructor calls it and it takes back what SetDefaults set; the game's classes pair Init with Term (jump-table-names.md)
+names	method:CFaderMgr::Remove	keep	finds the fader, takes it out of the array and deletes it
+names	method:CFaderMgr::SetDefaults	rename:Init	proposal, file not in this lane: inferred: sets the initialized flag and returns true, GruntzMgr.cpp:604 tests it right after new and ends in an error; Term is its pair
+names	method:CFaderMgr::SetTraceEnabled	keep	no caller in retail; stands directly in front of Trace
+names	method:CFaderMgr::Trace	keep	Add passes its three messages to it; empty in release
+names	typedef:CFaderArray	keep	CArray<CFader*, CFader*>
+names	file:FaderMode.h	keep	the shape fader's modes
+names	enum:FaderMode	keep	ShapeFaderConfig::m_mode: which way the roll moves
+names	enumerator:FaderMode::FADER_COUNT	keep	one past the last mode; Init refuses modes from it on
+names	enumerator:FaderMode::FADER_INVALID	keep	Init refuses modes up to it
+names	enumerator:FaderMode::FADER_SPLIT_FROM_CENTER	keep	draws both directions from the middle column
+names	enumerator:FaderMode::FADER_SWEEP_FORWARD	keep	the roll's column grows with the frame
+names	enumerator:FaderMode::FADER_SWEEP_REVERSE	keep	the roll's column shrinks with the frame
+names	file:FaderSubtypes.h	keep	the six fader classes; proposal: move to include/DDrawMgr with the library
+names	class:CFaderFlat	keep	inferred: two halves of each row slide in, all even rows one way and odd rows the other; its init structure has the matching tag
+names	class:CFaderLight	keep	inferred: a circle of light opens or closes; its init structure has the matching tag
+names	class:CFaderMesh	keep	inferred: a grid of tiles flies apart or together; its init structure has the matching tag
+names	class:CFaderRadial	keep	inferred: pixels stream out from the centre; its init structure has the matching tag
+names	class:CFaderShape	keep	inferred: a roll moves over the screen; its init structure has the matching tag
+names	class:CFaderSine	keep	inferred: a band of scattered pixels follows a sine; its init structure has the matching tag
+names	field:CFaderFlat::m_dstSurface	rename:m_targetSurface	done: one name for the surface drawn on, in all six classes
+names	field:CFaderFlat::m_durationPercent	rename:m_bandPercent	done: percent of the height that is in motion at once; RenderFrame and GetFrameCount turn it into rows, not time
+names	field:CFaderFlat::m_rowStates	keep	one int a row, zeroed by Init and read by nothing
+names	field:CFaderFlat::m_splitPercent	keep	moves the column where the rows part away from the middle
+names	field:CFaderFlat::m_srcSurface	rename:m_sourceSurface	done: one name for the surface faded to, in all six classes
+names	field:CFaderFlat::m_unusedOption	keep	copied from the init structure, read by nothing
+names	field:CFaderLight::m_center	keep	centre of the circle
+names	field:CFaderLight::m_clearMode	rename:m_clearToBlack	done: true closes the circle over black, false opens it over the source; the sine fader's name for the same choice
+names	field:CFaderLight::m_frameCount	keep	GetFrameCount stores the distance to the farthest corner
+names	field:CFaderLight::m_height	keep	target height
+names	field:CFaderLight::m_overlay	rename:m_targetCopy	done: BeginFade copies the target into it; RenderFrame takes the edge's pixels from it
+names	field:CFaderLight::m_palette	keep	palette the shade ramp is built from
+names	field:CFaderLight::m_restoreBits	rename:m_sourceBits	done: locked bits of the source surface
+names	field:CFaderLight::m_restoreSurface	rename:m_sourceSurface	done: one name for the surface faded to, in all six classes
+names	field:CFaderLight::m_spanCount	rename:m_edgeWidth	done: width in pixels of the shaded edge, one shade a pixel; not a count of spans
+names	field:CFaderLight::m_spanEnds	keep	right end of each row's span that is not yet changed
+names	field:CFaderLight::m_spanStarts	keep	left end of each row's span that is not yet changed
+names	field:CFaderLight::m_targetBits	keep	locked bits of the target surface
+names	field:CFaderLight::m_targetSurface	keep	one name for the surface drawn on, in all six classes
+names	field:CFaderLight::m_width	keep	target width
+names	field:CFaderMesh::m_cols	keep	columns of the tile grid
+names	field:CFaderMesh::m_dstSurface	rename:m_targetSurface	done: one name for the surface drawn on, in all six classes
+names	field:CFaderMesh::m_flipTarget	keep	flipped after each frame
+names	field:CFaderMesh::m_primeSurface	rename:m_backgroundSurface	done: blitted to the target before the tiles of each frame
+names	field:CFaderMesh::m_reverseOrder	rename:m_disperse	done: true lets the tiles fly from their places outwards; it orders nothing
+names	field:CFaderMesh::m_rows	keep	rows of the tile grid
+names	field:CFaderMesh::m_sourceSurface	keep	one name for the surface faded to, in all six classes
+names	field:CFaderMesh::m_tiles	keep	one record a tile
+names	field:CFaderMesh::m_unusedOption	keep	copied from the init structure, read by nothing
+names	field:CFaderRadial::m_cells	keep	one cell a source pixel
+names	field:CFaderRadial::m_centerX	keep	middle column; two ints, a CPoint assigned whole compiles differently
+names	field:CFaderRadial::m_centerY	keep	middle row
+names	field:CFaderRadial::m_dstSurface	rename:m_targetSurface	done: one name for the surface drawn on, in all six classes
+names	field:CFaderRadial::m_fadeDivisor	keep	half the width; Init and RenderFrame divide the radius by it
+names	field:CFaderRadial::m_maxRadius	keep	largest distance from the centre times 10000, also the frame count
+names	field:CFaderRadial::m_srcSurface	rename:m_sourceSurface	done: one name for the surface faded to, in all six classes
+names	field:CFaderRadial::m_unusedOne	keep	the constructor stores 1, nothing reads it
+names	field:CFaderRadial::m_unusedZero	keep	the constructor stores 0, nothing reads it
+names	field:CFaderRadialCell::m_pixel	keep	colour index of the pixel
+names	field:CFaderRadialCell::m_radius	keep	distance still to go
+names	field:CFaderRadialCell::m_vx	keep	horizontal offset scaled by the fade
+names	field:CFaderRadialCell::m_vy	keep	vertical offset scaled by the fade
+names	field:CFaderShape::m_dstBase	rename:m_targetBits	done: locked bits of the target, named as in the other faders
+names	field:CFaderShape::m_gatherBase	rename:m_warpBits	done: locked bits of the warp surface
+names	field:CFaderShape::m_halfWidth	keep	half the width of the roll
+names	field:CFaderShape::m_lineBuf	keep	one line, built here and copied to the target
+names	field:CFaderShape::m_mode	keep	FaderMode
+names	field:CFaderShape::m_pad78	rename:m_unusedBuffer	done: 1024 bytes nothing reads or writes; written as bytes, not as a span of offsets
+names	field:CFaderShape::m_shadeRamp	keep	shade of each column of the roll
+names	field:CFaderShape::m_sourceHeight	rename:m_sourceSize	done: cy of a CSize; retail stores height before width and compares a copy in registers, which is CSize(w, h) and CSize::operator!=
+names	field:CFaderShape::m_sourceRowOffsets	keep	byte offset of each row of that surface
+names	field:CFaderShape::m_sourceSurface	keep	one name for the surface faded to, in all six classes
+names	field:CFaderShape::m_sourceWidth	rename:m_sourceSize	done: cx of a CSize; retail stores height before width and compares a copy in registers, which is CSize(w, h) and CSize::operator!=
+names	field:CFaderShape::m_straightBase	rename:m_sourceBits	done: locked bits of the source, named as in the other faders
+names	field:CFaderShape::m_stripCopy	keep	copies the source into the strip behind the roll, or clears the strip
+names	field:CFaderShape::m_targetHeight	rename:m_targetSize	done: cy of a CSize; retail stores height before width and compares a copy in registers, which is CSize(w, h) and CSize::operator!=
+names	field:CFaderShape::m_targetRowOffsets	keep	byte offset of each row of that surface
+names	field:CFaderShape::m_targetSurface	keep	one name for the surface drawn on, in all six classes
+names	field:CFaderShape::m_targetWidth	rename:m_targetSize	done: cx of a CSize; retail stores height before width and compares a copy in registers, which is CSize(w, h) and CSize::operator!=
+names	field:CFaderShape::m_unusedTail	keep	last word of the 0x494 bytes CFaderMgr::Add allocates, never used
+names	field:CFaderShape::m_useLut	rename:m_useShadeTable	done: shades the roll through m_shadeTable
+names	field:CFaderShape::m_warpHeight	rename:m_warpSize	done: cy of a CSize; retail stores height before width and compares a copy in registers, which is CSize(w, h) and CSize::operator!=
+names	field:CFaderShape::m_warpRowOffsets	keep	byte offset of each row of that surface
+names	field:CFaderShape::m_warpSourceSurface	rename:m_warpSurface	done: named as m_warpSize, m_warpRowOffsets and m_warpBits
+names	field:CFaderShape::m_warpTable	keep	source column of each column of the roll, by acos
+names	field:CFaderShape::m_warpWidth	rename:m_warpSize	done: cx of a CSize; retail stores height before width and compares a copy in registers, which is CSize(w, h) and CSize::operator!=
+names	field:CFaderSine::m_appliedCounts	keep	samples already drawn in each row
+names	field:CFaderSine::m_clearToBlack	keep	clears the samples instead of copying the source
+names	field:CFaderSine::m_fadeRowCount	rename:m_bandRows	done: rows in the band, from m_bandPercent
+names	field:CFaderSine::m_fractionalCounts	keep	fractions of samples carried to the next frame
+names	field:CFaderSine::m_height	keep	target height
+names	field:CFaderSine::m_intensityPercent	rename:m_bandPercent	done: percent of the height the band covers; Init turns it into m_bandRows
+names	field:CFaderSine::m_restoreBits	rename:m_sourceBits	done: locked bits of the source surface
+names	field:CFaderSine::m_restoreSurface	rename:m_sourceSurface	done: one name for the surface faded to, in all six classes
+names	field:CFaderSine::m_sampleCursors	keep	position of each row in m_sampleOrder
+names	field:CFaderSine::m_sampleOrder	keep	columns in the order ScatterSamples gives
+names	field:CFaderSine::m_targetBits	keep	locked bits of the target surface
+names	field:CFaderSine::m_targetSurface	keep	one name for the surface drawn on, in all six classes
+names	field:CFaderSine::m_width	keep	target width
+names	field:FaderMeshTile::m_endRect	keep	place at the last frame
+names	field:FaderMeshTile::m_reserved20	rename:m_startTime	done: a float: retail stores 0 as an immediate and the pool holds 0.0f between -50.0f and 1.0f; inferred from the pair start rect, end rect, 0.0f, 1.0f
+names	field:FaderMeshTile::m_scale	rename:m_endTime	done: 1.0f, the partner of m_startTime; inferred
+names	field:FaderMeshTile::m_startRect	keep	place at frame 0
+names	macro:FADER_LIGHT_SPAN_CAPACITY	keep	extent of the two span arrays
+names	method:CFaderFlat::ApplyInit	rename:Init	done, inferred: CFaderMgr::Add calls its argument pInit and the structure an init class in retail's messages, and the house name is Init; result b32
+names	method:CFaderFlat::FinishFrame	keep	empty and uncalled in retail; the marker stays
+names	method:CFaderFlat::GetFrameCount	keep	override of CFader::GetFrameCount
+names	method:CFaderFlat::PrepareFrame	keep	empty and uncalled in retail; the marker stays
+names	method:CFaderFlat::RenderFrame	keep	override of CFader::RenderFrame
+names	method:CFaderLight::ApplyInit	rename:Init	done, inferred: CFaderMgr::Add calls its argument pInit and the structure an init class in retail's messages, and the house name is Init; result b32
+names	method:CFaderLight::BeginFade	keep	override of CFader::BeginFade
+names	method:CFaderLight::ComputeSpan	todo	gone: its statements are in both arms of RenderFrame; as a helper RenderFrame is lower
+names	method:CFaderLight::EndFade	keep	override of CFader::EndFade
+names	method:CFaderLight::GetFrameCount	keep	override of CFader::GetFrameCount
+names	method:CFaderLight::ReleaseBuffers	rename:Term	done, inferred: empty, called only by the destructor, the partner of Init
+names	method:CFaderLight::Render	rename:RenderEdgeRow	done: shades one row of the circle's edge
+names	method:CFaderLight::RenderFrame	keep	override of CFader::RenderFrame
+names	method:CFaderMesh::ApplyInit	rename:Init	done, inferred: CFaderMgr::Add calls its argument pInit and the structure an init class in retail's messages, and the house name is Init; result b32
+names	method:CFaderMesh::GetFrameCount	keep	override of CFader::GetFrameCount
+names	method:CFaderMesh::RenderFrame	keep	override of CFader::RenderFrame
+names	method:CFaderRadial::ApplyInit	rename:Init	done, inferred: CFaderMgr::Add calls its argument pInit and the structure an init class in retail's messages, and the house name is Init; result b32
+names	method:CFaderRadial::FreeBuffer	rename:Term	done, inferred: frees the cells, called only by the destructor, the partner of Init
+names	method:CFaderRadial::GetFrameCount	keep	override of CFader::GetFrameCount; the fade has one frame for each unit of the largest radius
+names	method:CFaderRadial::RenderFrame	keep	override of CFader::RenderFrame
+names	method:CFaderShape::ApplyInit	rename:Init	done, inferred: CFaderMgr::Add calls its argument pInit and the structure an init class in retail's messages, and the house name is Init; result b32
+names	method:CFaderShape::GetFrameCount	keep	override of CFader::GetFrameCount
+names	method:CFaderShape::RenderFrame	keep	override of CFader::RenderFrame
+names	method:CFaderShape::RenderTile	rename:RenderRoll	done: draws the whole roll at one column; there are no tiles
+names	method:CFaderShape::RenderWarpTile	rename:RenderPartialRoll	done: draws a roll of which one part is flat
+names	method:CFaderSine::AccumulateSampleCount	todo	gone: written out in both arms: retail keeps its integer part in one variable of the whole function, and RenderFrame is exact so
+names	method:CFaderSine::AdvanceSampleCursor	todo	gone: written out in both arms, beside the statements above
+names	method:CFaderSine::ApplyInit	rename:Init	done, inferred: CFaderMgr::Add calls its argument pInit and the structure an init class in retail's messages, and the house name is Init; result b32
+names	method:CFaderSine::GetFrameCount	keep	override of CFader::GetFrameCount
+names	method:CFaderSine::RenderFrame	keep	override of CFader::RenderFrame
+names	struct:CFaderRadialCell	keep	one pixel of the radial fader
+names	struct:FaderMeshTile	keep	one tile of the mesh fader; the marker stays
+names	typedef:FaderMeshTileArray	keep	CArray<FaderMeshTile, const FaderMeshTile&>
+names	file:ShapeFaderConfig.h	rename:FaderShapeInit.h	proposal: with the class
+names	class:CShapeFaderConfig	rename:CFaderShapeInit	proposal, with its base and five siblings in FaderConfig.h: retail says init class and pInit
+names	field:CShapeFaderConfig::m_halfWidth	keep	half the width of the roll, 50
+names	field:CShapeFaderConfig::m_mode	keep	FaderMode
+names	field:CShapeFaderConfig::m_palette	keep	palette the shade table is built from
+names	field:CShapeFaderConfig::m_shadeTable	keep	ready shade table
+names	field:CShapeFaderConfig::m_shadeTablePath	keep	shade table file, tried with access
+names	field:CShapeFaderConfig::m_stripCopy	keep	as in CFaderShape
+names	field:CShapeFaderConfig::m_useLut	rename:m_useShadeTable	done: with CFaderShape
+names	field:CShapeFaderConfig::m_warpSourceSurface	rename:m_warpSurface	done: with CFaderShape
+names	file:Fader.cpp	keep	one retail object, named for its class
+names	file:FaderFlat.cpp	keep	one retail object, named for its class
+names	file:FaderLight.cpp	keep	one retail object, named for its class
+names	file:FaderMesh.cpp	keep	one retail object, named for its class
+names	file:FaderMgr.cpp	keep	one retail object, named for its class
+names	file:FaderRadial.cpp	keep	one retail object, named for its class
+names	file:FaderShape.cpp	keep	one retail object, named for its class
+names	file:FaderSine.cpp	keep	one retail object, named for its class
+names	file:ScatterSamples.cpp	keep	one retail object, byte for byte in every Claw and Get Medieval build, directly behind the faders; proposal: move to src/DDrawMgr
+constants	unparsed:Fader.h	keep	the = 0 of the two pure virtuals
+constants	nodest:FaderBufferInline.h:ClearBytes(u8 *, i32):trivial-function-literal	keep	the loop test count-- > 0 and the zero byte stored
+constants	nodest:FaderBufferInline.h:CopyBytes(u8 *, const u8 *, i32):trivial-function-literal	keep	the loop test count-- > 0 and the zero byte stored
+constants	unparsed:FaderCopyMacros.h	arithmetic	gone with the header; the factors 2 and 3 are bytes a pixel in the plain loops
+constants	nodest:FaderLightInline.h:Render(i32, i32, i32, u8 *, u8 *, u8 *):trivial-function-literal	keep	no edge to draw when the width is 0
+constants	operand(<):c:@S@CFaderLight@FI@m_width/via:-[0]/*[0]	arithmetic	mirror of x about the centre: 2 * cx - x
+constants	unparsed:FaderLightInline.h	keep	do while (0) of a macro
+constants	value:c:FaderLightInline.h@S@CFaderLight@F@Render#I#I#I#*c#S0_#S0_#@mid/via:/[1]	arithmetic	half the height
+constants	value:c:FaderLightInline.h@S@CFaderLight@F@Render#I#I#I#*c#S0_#S0_#@mirCol/via:*[0]	arithmetic	rows between a row and its mirror
+constants	value:c:FaderLightInline.h@S@CFaderLight@F@Render#I#I#I#*c#S0_#S0_#@row/via:+[1]	arithmetic	first column inside the circle
+constants	value:c:FaderLightInline.h@S@CFaderLight@F@Render#I#I#I#*c#S0_#S0_#@rowRdst/via:+=/*[0]	arithmetic	mirror of x about the centre: 2 * cx - x
+constants	value:c:FaderLightInline.h@S@CFaderLight@F@Render#I#I#I#*c#S0_#S0_#@rowRsrc/via:+=/*[0]	arithmetic	mirror of x about the centre: 2 * cx - x
+constants	extent:c:@S@CFaderShape@FI@m_pad78/via:-[0]	count/size	now one extent, 1024 bytes between m_warpSize and m_warpTable
+constants	extent:c:@S@CFaderShape@FI@m_pad78/via:-[1]	count/size	now one extent, 1024 bytes between m_warpSize and m_warpTable
+constants	extent:c:@S@CFaderSine@FI@m_appliedCounts	named	FADER_SINE_CAPACITY
+constants	extent:c:@S@CFaderSine@FI@m_fractionalCounts	named	FADER_SINE_CAPACITY
+constants	extent:c:@S@CFaderSine@FI@m_sampleCursors	named	FADER_SINE_CAPACITY
+constants	extent:c:@S@CFaderSine@FI@m_sampleOrder	named	FADER_SINE_CAPACITY
+constants	preprocessor:FaderSubtypes.h	named	the definition of FADER_LIGHT_SPAN_CAPACITY
+constants	call:c:@S@CFader@F@RenderFrame#I#:argument:1	keep	the first frame
+constants	operand(<):c:Fader.cpp@S@CFader@F@RunFade#i#I#I#@count	keep	nothing to run without a frame
+constants	operand(<):c:Fader.cpp@S@CFader@F@RunFadeStepped#I#I#I#@count	keep	nothing to run without a frame
+constants	value:c:@S@CFlatFaderConfig@FI@m_durationPercent	keep	default of the percentage, written 25
+constants	value:c:@S@CFlatFaderConfig@FI@m_splitPercent	keep	default of the percentage
+constants	value:c:@S@CFlatFaderConfig@FI@m_unusedOption	keep	default of an option nothing reads
+constants	value:c:@S@CLightFaderConfig@FI@m_spanCount	keep	no shaded edge by default
+constants	value:c:@S@CMeshFaderConfig@FI@m_cols	keep	the caller has to set the grid
+constants	value:c:@S@CMeshFaderConfig@FI@m_rows	keep	the caller has to set the grid
+constants	value:c:@S@CMeshFaderConfig@FI@m_unusedOption	keep	default of an option nothing reads
+constants	value:c:@S@CRadialFaderConfig@FI@m_unusedOption	keep	default of an option nothing reads
+constants	value:c:@S@CShapeFaderConfig@FI@m_halfWidth	keep	default in pixels, written 50
+constants	value:c:@S@CSineFaderConfig@FI@m_intensityPercent	keep	default of the percentage, written 15
+constants	value:c:Fader.cpp@S@CFader@F@RunFadeStepped#I#I#I#@frame	keep	the frame after the first
+constants	call:c:@F@memcpy:argument:1/via:+[1]//[1]	arithmetic	pitch bytes to 16-bit pixels
+constants	call:c:@F@memcpy:argument:1/via:-[0]/+[0]/+[1]//[1]	arithmetic	pitch bytes to 16-bit pixels
+constants	call:c:@F@memcpy:argument:2/via:+[0]/+[1]//[1]	arithmetic	pitch bytes to 16-bit pixels
+constants	call:c:@F@memcpy:argument:2/via:+[1]//[1]	arithmetic	pitch bytes to 16-bit pixels
+constants	call:c:@F@memcpy:argument:2/via:-[0]/+[0]/+[1]//[1]	arithmetic	pitch bytes to 16-bit pixels
+constants	nodest:FaderFlat.cpp:ApplyInit(CFaderConfig *):trivial-function-literal	keep	zero start values of arrays and the test for an edge
+constants	return:c:@S@CFaderFlat@F@ApplyInit#*$@S@CFaderConfig#	named	true and false; the result is b32
+constants	return:c:@S@CFaderFlat@F@GetFrameCount#/via:+[1]//[1]	arithmetic	percent
+constants	value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@base/via:-[1]	arithmetic	last row minus the frame
+constants	value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@half/via:+[0]//[0]//[1]	arithmetic	percent
+constants	value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@half/via:+[0]//[1]	arithmetic	halves of the width
+constants	value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@half/via:+[1]//[1]	arithmetic	halves of the width
+constants	value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@lastRow/via:-[1]	arithmetic	last row of the screen
+constants	value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@span/via:/[1]	arithmetic	percent
+constants	call:c:@S@CFaderLight@F@ComputeSpan#I#I#I#&I#S0_#:argument:3	arithmetic	gone with the helper; the left end is one pixel inside or outside the circle
+constants	call:c:@S@CFaderLight@F@ComputeSpan#I#I#I#&I#S0_#:argument:3/via:UNARY_OPERATOR	arithmetic	gone with the helper; the left end is one pixel inside or outside the circle
+constants	call:c:@S@CShadeTableCache@F@HueRampTable#*$@S@tagPALETTEENTRY#I#I#:argument:3	keep	the ramp goes to colour 0, black
+constants	nodest:FaderLight.cpp:ApplyInit(CFaderConfig *):trivial-function-literal	keep	zero start values of arrays and the test for an edge
+constants	operand(<=):c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#I#@row/via:-[1]	arithmetic	one row inside the circle
+constants	operand(>=):c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#I#@row/via:+[1]	arithmetic	one row inside the circle
+constants	return:c:@S@CFaderLight@F@ApplyInit#*$@S@CFaderConfig#	named	true and false; the result is b32
+constants	value:c:FaderLight.cpp@S@CFaderLight@F@ApplyInit#*$@S@CFaderConfig#@rect	keep	origin of the target's rectangle
+constants	value:c:FaderLight.cpp@S@CFaderLight@F@BeginFade#@h	keep	no further caps
+constants	value:c:FaderLight.cpp@S@CFaderLight@F@BeginFade#@h/via:UNARY_OPERATOR	keep	-1 is the absent colour key of CreateOffscreenSurface; the name is a question for DirectDrawMgr.h and already proposed by the ddraw lane
+constants	value:c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#I#@rad/via:-[1]	arithmetic	outermost row of the edge
+constants	call:c:@S@CDDSurface@F@Clear#I#:argument:1	keep	false for the parameter white, which is still i32 in DDSurface.h
+constants	return:c:@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#	named	true and false; the result is b32
+constants	return:c:@S@CFaderMesh@F@GetFrameCount#	count/size	500 frames
+constants	value:c:@S@FaderMeshTile@FI@m_reserved20	keep	start time 0.0f of the tile; the member is a float
+constants	value:c:FaderMesh.cpp@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#@assembledRect	keep	origin of the cell rectangle, now built once in front of the loops
+constants	value:c:FaderMesh.cpp@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#@dispersedRect	keep	origin of the cell rectangle, now built once in front of the loops
+constants	value:c:FaderMesh.cpp@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#@halfH/via:/[1]	arithmetic	centre of the target
+constants	value:c:FaderMesh.cpp@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#@halfW/via:/[1]	arithmetic	centre of the target
+constants	operand(<=):c:FaderMgr.cpp@S@CFaderMgr@F@Remove#*$@S@CFader#@i/via:-[1]	arithmetic	gone: the loop runs to GetUpperBound()
+constants	return:c:@S@CFaderMgr@F@SetDefaults#*$@S@CDDSurface#S0_#*$@S@CDirectDrawMgr#	named	true; the result is b32
+constants	value:c:@S@CFaderFlat@F@ApplyInit#*$@S@CFaderConfig#	named	the b32 result is tested with !
+constants	value:c:@S@CFaderLight@F@ApplyInit#*$@S@CFaderConfig#	named	the b32 result is tested with !
+constants	value:c:@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#	named	the b32 result is tested with !
+constants	value:c:@S@CFaderRadial@F@ApplyInit#*$@S@CFaderConfig#	named	the b32 result is tested with !
+constants	value:c:@S@CFaderShape@F@ApplyInit#*$@S@CFaderConfig#	named	the b32 result is tested with !
+constants	value:c:@S@CFaderSine@F@ApplyInit#*$@S@CFaderConfig#	named	the b32 result is tested with !
+constants	call:c:@S@CShadeTableCache@F@HueRampTable#*$@S@tagPALETTEENTRY#I#I#:argument:2	count/size	16 shades
+constants	return:c:@S@CFaderRadial@F@ApplyInit#*$@S@CFaderConfig#	named	true and false; the result is b32
+constants	value:c:@S@CFaderRadial@FI@m_centerX/via:/[1]	arithmetic	centre of the source
+constants	value:c:@S@CFaderRadial@FI@m_centerY/via:/[1]	arithmetic	centre of the source
+constants	value:c:@S@CFaderRadial@FI@m_maxRadius	keep	start value of the constructor
+constants	value:c:@S@CFaderRadial@FI@m_unusedOne	keep	value of a member nothing reads
+constants	value:c:@S@CFaderRadial@FI@m_unusedZero	keep	value of a member nothing reads
+constants	call:c:@F@access:argument:2	keep	mode 0 asks for existence; VC5's io.h has no name for it
+constants	call:c:@S@CFaderShape@F@RenderTile#I#I#:argument:1/via:+[0]//[1]	arithmetic	the middle column
+constants	call:c:@S@CFaderShape@F@RenderTile#I#I#:argument:1/via:-[0]/-[0]//[1]	arithmetic	the middle column
+constants	call:c:@S@CFaderShape@F@RenderWarpTile#I#I#:argument:1/via:+[0]//[1]	arithmetic	the middle column
+constants	call:c:@S@CFaderShape@F@RenderWarpTile#I#I#:argument:1/via:-[0]/-[0]/-[1]//[1]	arithmetic	the middle column
+constants	index:c:@S@CFaderShape@FI@m_lineBuf/via:*[1]	arithmetic	bytes of a 16-bit or 24-bit pixel
+constants	index:c:@S@CFaderShape@FI@m_lineBuf/via:+[0]/*[1]	arithmetic	bytes of a 16-bit or 24-bit pixel
+constants	index:c:@S@CFaderShape@FI@m_lineBuf/via:+[1]	arithmetic	bytes of a 16-bit or 24-bit pixel
+constants	index:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@lut/via:+[0]/<<[1]	arithmetic	64 shades a colour: 32 dark and 32 bright steps of FlashTable
+constants	index:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@warpRow/via:*[1]	arithmetic	bytes of a 16-bit or 24-bit pixel
+constants	index:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@warpRow/via:+[0]/*[1]	arithmetic	bytes of a 16-bit or 24-bit pixel
+constants	index:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@warpRow/via:+[1]	arithmetic	bytes of a 16-bit or 24-bit pixel
+constants	index:c:FaderShape.cpp@S@CFaderShape@F@RenderWarpTile#I#I#@lut/via:+[1]/*[1]	arithmetic	64 shades a colour: 32 dark and 32 bright steps of FlashTable
+constants	nodest:FaderShape.cpp:ApplyInit(CFaderConfig *):arithmetic	arithmetic	middle of the 64 shades, from which the sine rises by 32
+constants	operand(<):c:FaderShape.cpp@S@CFaderShape@F@ApplyInit#*$@S@CFaderConfig#@i/via:*[0]	arithmetic	the roll is two half widths wide
+constants	return:c:@S@CFaderShape@F@ApplyInit#*$@S@CFaderConfig#	named	true and false; the result is b32
+constants	return:c:@S@CFaderShape@F@GetFrameCount#	keep	no frames in an unknown mode
+constants	return:c:@S@CFaderShape@F@GetFrameCount#/via:-[1]/*[1]	arithmetic	width less one or two rolls, halved for two directions
+constants	return:c:@S@CFaderShape@F@GetFrameCount#/via:/[0]/-[1]/*[1]	arithmetic	width less one or two rolls, halved for two directions
+constants	return:c:@S@CFaderShape@F@GetFrameCount#/via:/[1]	arithmetic	width less one or two rolls, halved for two directions
+constants	value:c:@F@access	keep	0 is the C runtime's success
+constants	value:c:@S@CFader@FI@m_previousFrame	keep	no frame drawn yet
+constants	value:c:@S@CFaderShape@FI@m_warpTable/via:*[1]	arithmetic	the roll is two half widths wide
+constants	value:c:FaderShape.cpp@S@CFaderShape@F@ApplyInit#*$@S@CFaderConfig#@m/via:<<[1]	arithmetic	the roll is two half widths wide
+constants	value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#I#@frame	keep	the first frame copies the source
+constants	value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#I#@seam/via:/[1]	arithmetic	the middle column
+constants	value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#I#@stride/via:*[1]	arithmetic	the roll is two half widths wide
+constants	value:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@stride/via:*[1]	arithmetic	the roll is two half widths wide
+constants	value:c:FaderShape.cpp@S@CFaderShape@F@RenderWarpTile#I#I#@stride/via:*[1]	arithmetic	the roll is two half widths wide
+constants	call:c:@F@ScatterSamples#*I#I#I#I#:argument:2	keep	the order starts at column 0
+constants	call:c:@F@ScatterSamples#*I#I#I#I#:argument:4	keep	start value of the sequence
+constants	call:c:GameRand.h@aN@F@GetRandomNumber#I#I#:argument:1	keep	first column
+constants	call:c:GameRand.h@aN@F@GetRandomNumber#I#I#:argument:2/via:-[1]	arithmetic	last column
+constants	nodest:FaderSine.cpp:AdvanceSampleCursor(i32):trivial-function-literal	keep	the cursor wraps to 0; the helper is gone, its statements are in RenderFrame
+constants	nodest:FaderSine.cpp:ApplyInit(CFaderConfig *):trivial-function-literal	keep	zero start values of arrays and the test for an edge
+constants	operand(<):c:FaderSine.cpp@S@CFaderSine@F@ApplyInit#*$@S@CFaderConfig#@i	named	FADER_SINE_CAPACITY
+constants	operand(>):c:FaderSine.cpp@S@CFaderSine@F@ApplyInit#*$@S@CFaderConfig#@p	keep	bounds of a percentage
+constants	return:c:@S@CFaderSine@F@ApplyInit#*$@S@CFaderConfig#	named	true and false; the result is b32
+constants	value:c:@S@CFaderSine@FI@m_height	keep	start value of the constructor
+constants	value:c:@S@CFaderSine@FI@m_width	keep	start value of the constructor
+constants	value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@done/via:-[1]	arithmetic	last row of the screen
+constants	value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@frame	keep	frame 0 draws nothing
+constants	value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@pick	keep	first column
+constants	value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@pick/via:-[1]	arithmetic	last column
+constants	index:c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@used/via:-[1]	arithmetic	the sequence runs from 1
+constants	nodest:ScatterSamples.cpp:IsPrime(i32):trivial-function-literal	keep	remainder of a divisor
+constants	nodest:ScatterSamples.cpp:ScatterSamples(i32 *, i32, i32, i32):trivial-function-literal	named	the flags are b32 with true and false
+constants	operand(<):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@k/via:-[1]	arithmetic	the sequence has one element less than the prime
+constants	operand(<):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@probe	count/size	largest number the search for a prime tries
+constants	operand(<):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@s/via:-[1]	arithmetic	the sequence has one element less than the prime
+constants	operand(<=):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@span/via:-[1]	arithmetic	the sequence runs from 1
+constants	return:c:@F@IsPrime#I#	named	true and false; the result is b32
+constants	value:c:ScatterSamples.cpp@F@IsPrime#I#@d	keep	first divisor
+constants	value:c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@v/via:-[1]	arithmetic	the sequence runs from 1

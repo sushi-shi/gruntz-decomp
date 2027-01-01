@@ -81,7 +81,6 @@ void CFaderLight::Term() {}
 #define FADER_DISTANCE(x, center, dySquared)                                                       \
     static_cast<i32>(sqrt(static_cast<double>(SQR((x) - (center)) + (dySquared))))
 
-RVA(0x00180fb0, 0x534)
 inline void CFaderLight::RenderEdgeRow(
     i32 y,
     i32 radiusSq,
@@ -322,6 +321,8 @@ void CFaderLight::RenderFrame(u32 frame) {
         m_sourceSurface->Unlock();
     }
 }
+
+RVA_COMPGEN(0x00180fb0, 0x534, ?RenderEdgeRow@CFaderLight@@QAEXHHHPAE00@Z)
 
 RVA(0x001814f0, 0x16d)
 u32 CFaderLight::GetFrameCount() {
