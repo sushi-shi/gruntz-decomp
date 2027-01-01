@@ -3,8 +3,9 @@
 Two things have to hold, and together they are the candidate image:
 
 * the project compiles every unit to the object the reconstruction compiles,
-  but for the order of type records, vtables and their thunks, which cl takes
-  from addresses of its own (gruntz.clean.objects);
+  but for the order of type records, vtables and their thunks, and the places of
+  a precompiled header's inline functions among the unit's own, which cl takes
+  from addresses and offsets of its own (gruntz.clean.objects);
 * the project's own link of the reconstruction's objects is the candidate byte
   for byte.
 
@@ -92,15 +93,16 @@ def compare_order(ours, theirs):
 def compare_objects(project, repo):
     """(why the objects are not the same, the units written in another order)."""
     wrong, moved = [], []
-    units = [unit['name'] for unit in json.loads((project / 'build.json').read_text())['units']]
-    for unit in units:
+    units = {unit['name']: 'pch' in unit
+             for unit in json.loads((project / 'build.json').read_text())['units']}
+    for unit, precompiled in units.items():
         paths = (project / PROJECT_OBJECTS / f'{unit}.obj', repo / OBJECTS / f'{unit}.obj')
         absent = [path for path in paths if not path.is_file()]
         if absent:
             wrong.append(f'there is no {absent[0]}')
             continue
         ours, theirs = (path.read_bytes() for path in paths)
-        why = objects.difference(ours, theirs)
+        why = objects.difference(ours, theirs, precompiled)
         if why:
             wrong.append(f'{unit}: {why}')
         elif objects.emission(ours) != objects.emission(theirs):

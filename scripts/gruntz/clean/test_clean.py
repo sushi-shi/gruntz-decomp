@@ -398,7 +398,7 @@ def coff(functions, path='C:\\a\\x.cpp1234'):
 def linked(jumps, text, records, data, owners=None):
     """(image, map) of things laid out in the order given: (name, bytes, [(offset,
     'abs' or 'rel', the thing it names)]). A jump `>f` leads to `f`; `owners` says
-    which things are not own.obj's."""
+    whose the other things are, behind the map's flag for an inline function."""
     sections = [('.text', 0x1000, [(f'>{name}', b'\xe9\0\0\0\0', [(1, 'rel', name)])
                                    for name in jumps] + text),
                 ('.rdata', 0x2000, records), ('.data', 0x3000, data)]
@@ -409,7 +409,7 @@ def linked(jumps, text, records, data, owners=None):
             places[name] = at
             if name[0] != '>':
                 lines.append(f' {number:04x}:{at - start:08x}       {name:26} '
-                             f'{0x400000 + at:08x} f   {(owners or {}).get(name, "own.obj")}')
+                             f'{0x400000 + at:08x} f {(owners or {}).get(name, "  own.obj")}')
             at += len(body)
     for section, start, things in sections:
         raw = bytearray()
@@ -466,6 +466,11 @@ class ImageOrder(unittest.TestCase):
         self.assertEqual(why, '')
         self.assertEqual({what: len(names) for what, names in found.items()},
                          {'type record': 1, 'vtable thunk': 1, 'jump': 1})
+        code = [('?i@C@@QAEXXZ', b'\xc3\x90\x90\x90', []), *self.CODE]
+        owners = {'?i@C@@QAEXXZ': 'i own.obj'}
+        self.assertEqual(images.compare(*(images.Image(*self.made(code=line, owners=owners))
+                                          for line in (code, [code[1], code[0], *code[2:]]))),
+                         ('', {'inline function': ['?i@C@@QAEXXZ']}))
         self.assertRegex(images.report(found), r'^1 type record \(\?\?_R4.@@6B@\), 1 vtable thunk ')
 
     def test_nothing_else_may(self):
@@ -490,8 +495,8 @@ class ImageOrder(unittest.TestCase):
     def test_library_members_may_arrive_in_another_order(self):
         f, g, thunk = self.CODE
         more = [(f'?{name}@@YAXXZ', b'\xc3\x90\x90\x90', []) for name in 'hijk']
-        owners = {'?h@@YAXXZ': 'Own:a.obj', '?i@@YAXXZ': 'Own:a.obj',
-                  '?j@@YAXXZ': 'Own:b.obj', '?k@@YAXXZ': 'Own:b.obj'}
+        owners = {'?h@@YAXXZ': '  Own:a.obj', '?i@@YAXXZ': '  Own:a.obj',
+                  '?j@@YAXXZ': '  Own:b.obj', '?k@@YAXXZ': '  Own:b.obj'}
 
         def order(*wanted, owners=owners):
             code = {name[1]: row for row in more for name in [row[0]]}
@@ -505,11 +510,11 @@ class ImageOrder(unittest.TestCase):
                           or str(images.compare(other, plain)[1]))
         self.assertIn('another order', images.compare(order(*'jkhi', owners={}),
                                                       order(*'hijk', owners={}))[0])
-        other = {**owners, '?h@@YAXXZ': 'Own:b.obj'}
+        other = {**owners, '?h@@YAXXZ': '  Own:b.obj'}
         self.assertEqual(images.compare(order(*'ijkh', owners=other), plain),
                          ('', {'shared thing kept from another member': ['?h@@YAXXZ']}))
         self.assertIn('another object', images.compare(
-            order(*'hijk', owners={**owners, '?h@@YAXXZ': 'own.obj'}), plain)[0])
+            order(*'hijk', owners={**owners, '?h@@YAXXZ': '  own.obj'}), plain)[0])
 
     def test_a_changed_header_or_relocation_table_is_no_order(self):
         image, text = self.made()
@@ -548,6 +553,16 @@ class Candidate(unittest.TestCase):
             plain, coff([thunk, self.OWN[0], record, self.OWN[1], inline, other])), '')
         self.assertIn('another order', objects.difference(
             plain, coff([*self.OWN, other, inline, record, thunk])))
+
+    def test_a_precompiled_header_s_functions_float_among_the_unit_s_own(self):
+        (a, b), (i, j) = self.OWN, self.INLINE
+        text = ('??_C@_03@abc?$AA@', 2, b'\0\0\0\0\0', '_puts')
+        plain = coff([a, i, b, j])
+        self.assertIn('another order', objects.difference(coff([a, b, i, j]), plain))
+        self.assertEqual(objects.difference(coff([a, b, i, j]), plain, True), '')
+        for other in ([b, i, a, j], [a, j, b, i]):
+            self.assertIn('another order', objects.difference(coff(other), plain, True))
+        self.assertNotEqual(objects.difference(coff([a, b, i, text]), plain, True), '')
 
     def test_bytes_referents_and_sections_count(self):
         plain = coff(self.OWN + self.INLINE)

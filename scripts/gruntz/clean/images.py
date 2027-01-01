@@ -2,7 +2,9 @@
 
 cl 5.0 orders type records, vtables and the thunks of vtables by addresses in
 its own memory, and its symbol table mentions names in the same order
-(docs/vc5/comdat-order.md). link.exe takes two orders from the mentions: that
+(docs/vc5/comdat-order.md). The inline functions of a precompiled header, and
+with them the strings they name, have no fixed place among a unit's own functions
+(gruntz.clean.objects). link.exe takes two orders from the mentions: that
 of the jumps to functions whose names share a bucket (docs/vc5/thunk-order.md),
 and that in which the members of the libraries arrive (docs/vc5/linker-flags.md).
 `compare` proves that nothing else tells two images apart. Each link's map cuts
@@ -13,8 +15,8 @@ the incremental linker's table. Then
 * a thing has the same bytes in both, where an address counts as the thing it
   leads to. Every absolute address is in the relocation table, and that table
   has to name the same places;
-* inside an object's share of the image only things of these four kinds change
-  their place, and only the shares of library members change theirs;
+* inside an object's share of the image only things of these kinds change their
+  place, and only the shares of library members change theirs;
 * headers, imports and resources are the same bytes.
 """
 
@@ -28,9 +30,11 @@ from typing import NamedTuple
 from gruntz.clean.objects import RECORD, THUNK, VTABLE, kind
 from gruntz.exact.sections import longest
 
-#: The fourth kind: an entry of the incremental linker's table. Behind the
-#: kinds of things, what the order of the libraries' members changes.
-JUMP, MEMBER, KEPT = 'jump', 'library member', 'shared thing kept from another member'
+#: More kinds of things: what several objects can share, and an entry of the
+#: incremental linker's table. Then what the order of the libraries' members
+#: changes.
+INLINE, STRING, JUMP = 'inline function', 'string', 'jump'
+MEMBER, KEPT = 'library member', 'shared thing kept from another member'
 _GROUP = re.compile(r'^ ([0-9a-f]{4}):([0-9a-f]{8}) [0-9a-f]{8}H (\S+)')
 _PUBLIC = re.compile(r'^ [0-9a-f]{4}:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8})(.*)$')
 #: The opcodes in front of a relative address: call, jmp, the long jcc.
@@ -45,7 +49,7 @@ class Thing(NamedTuple):
     key: tuple                  # its names, and which one of these it is
     start: int
     end: int
-    kind: str | None            # one of the four that may move
+    kind: str | None            # one of those that may move
     part: tuple                 # the group of sections it is in and its object, ''
                                 # where it has none: an object's share of the link
 
@@ -120,8 +124,8 @@ class Image:
         return sorted(found.items())
 
     def _names(self, text):
-        """{address: [(name, object)]} of the map's symbols. A static one goes
-        by its object as well."""
+        """{address: [(name, object, is it inline)]} of the map's symbols. A
+        static one goes by its object as well."""
         names, static = defaultdict(list), False
         for line in text.splitlines():
             static |= line.strip() == 'Static symbols'
@@ -129,19 +133,22 @@ class Image:
             if symbol:
                 owner = symbol[3][5:].strip()
                 names[int(symbol[2], 16) - self.base].append(
-                    (f'{symbol[1]} of {owner}' if static else symbol[1], owner))
+                    (f'{symbol[1]} of {owner}' if static else symbol[1], owner,
+                     'i' in symbol[3][:5]))
         return names
 
     def _things(self, names):
         addresses = set(self.addresses)
         records = {at for at, known in names.items()
-                   if any(name.startswith('??_R4') for name, _owner in known)}
+                   if any(name.startswith('??_R4') for name, *_rest in known)}
         starts = {}             # first address: (its names, kind, section, object)
         for section, (first, last, _data) in self.sections.items():
             starts[first] = ((section,), None, section, '')
             for at in [at for at in names if first <= at < last]:
-                known, start = tuple(sorted({name for name, _owner in names[at]})), at
-                what = kind(known, self.read(at, at + 7) if section == '.text' else b'')
+                known, start = tuple(sorted({name for name, *_rest in names[at]})), at
+                what = (kind(known, self.read(at, at + 7) if section == '.text' else b'')
+                        or (STRING if known[0].startswith('??_C@') else None)
+                        or (INLINE if names[at][0][2] else None))
                 if (what == VTABLE and at - 4 in addresses and at - 4 not in names
                         and self._pointer(at - 4) in records):
                     start -= 4              # the locator belongs to the vtable
@@ -168,7 +175,7 @@ class Image:
         table = at
         while at + 5 <= last and data[at - first] == 0xE9 and at not in names:
             target = at + 5 + struct.unpack_from('<i', data, at - first + 1)[0]
-            leads = sorted(name for name, _owner in names.get(target, [(f'0x{target:x}', '')]))
+            leads = sorted(name for name, *_rest in names.get(target, [(f'0x{target:x}',)]))
             starts[at] = ((JUMP, *leads), JUMP, '.text', '')
             at += 5
         if at > table and at < last and at not in starts:
@@ -313,8 +320,8 @@ def moved(ours, theirs, kept=()):
     found[MEMBER] = sorted({owner for _section, owner in outside(
         parts, [part for part in members(theirs) if part in set(parts)])})
     found[KEPT] = [_named(key) for key in kept]
-    return {what: found[what] for what in (RECORD, VTABLE, THUNK, JUMP, MEMBER, KEPT)
-            if found[what]}
+    return {what: found[what] for what in (RECORD, VTABLE, THUNK, INLINE, STRING, JUMP,
+                                           MEMBER, KEPT) if found[what]}
 
 
 def report(found):

@@ -99,27 +99,36 @@ in another order. The object's symbol table follows, and the linker takes two
 more orders from it: that of jumps whose names share a bucket, and that in which
 members of the libraries arrive.
 
+Lines count as well, in a unit with a precompiled header. cl merges the header's
+inline functions with the unit's own by their offsets in two streams, and those
+of the unit grow with the numbers of its lines. Without its comments a unit can
+have such a function one place later.
+
 `--verify` therefore checks three things, in the project's own Nix shell. It
 builds the project and runs `gruntz link` here, and then:
 
 1. **The objects.** Every object has to be the reconstruction's: the same
-   sections, bytes, relocations with their referents, and symbols. Only type
-   records, vtables and adjusting thunks may stand in another order; functions,
-   strings and data keep theirs (`gruntz.clean.objects`).
+   sections, bytes, relocations with their referents, and symbols. Type records,
+   vtables and adjusting thunks may stand in another order. In a unit with a
+   precompiled header its shared inline functions may stand elsewhere among the
+   unit's own, and both keep their order. Everything else keeps its place
+   (`gruntz.clean.objects`).
 2. **The link.** The project links the reconstruction's objects
    (`build.py --objects build/objdiff/base`), and that image has to be
    `GRUNTZ.candidate.EXE` byte for byte.
 3. **The image.** The project's own image has to be the candidate, or the same
-   things in another order of these five kinds (`gruntz.clean.images`).
+   things in another order that these causes explain (`gruntz.clean.images`).
 
 For the third the maps of the two links cut both images into things: what
 stands from one symbol to the next, and each jump of the linker's table. Both
 images need the same things; each thing needs the same bytes, with every
-address counted as the thing it leads to; and everything but type records,
-vtables, thunks, jumps and whole library members has to stand in the same order.
-The relocation table names every absolute address, so none is missed. Headers,
-imports and resources have to be the same bytes. The report counts what moved,
-and names it where it is little.
+address counted as the thing it leads to. The functions and data that belong to
+one object have to stand in the same order; type records, vtables, thunks,
+shared inline functions and strings, jumps and whole library members may not.
+The relocation table names every absolute address, so none is missed. Imports,
+resources and the headers have to be the same bytes, but for the lengths of the
+sections, which the padding between two things moves. The report counts what
+moved, and names it where it is little.
 
 The files exported have to be those of the checkout: a clean one at `--ref`, or
 `--working-tree`. It does not launch the game or claim gameplay verification.

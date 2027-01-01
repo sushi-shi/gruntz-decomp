@@ -53,8 +53,8 @@ the cause there, fix it in the decomp source or in `scripts/gruntz/clean`, land
 that on decomp and export again.
 
 The last check also prints whether the clone's own `GRUNTZ.EXE` is the
-candidate byte for byte, and if not, how many type records, jumps and library
-members stand in another order. That is not a failure
+candidate byte for byte, and if not, how many type records, jumps and other
+things of a few named kinds stand in another order. That is not a failure
 ([why](../../../docs/tooling/clean-source.md#the-image)); report the line.
 Anything else that differs between the two images fails the check.
 

@@ -4,8 +4,11 @@ cl 5.0 writes type records, vtables and the thunks of vtables in an order that
 follows the addresses of its own allocations (docs/vc5/comdat-order.md). Every
 macro and every path in front of a class moves it, so the object of a cleaned
 source can hold the same sections in another order, and its symbol table names
-them in another one. `contributions` is an object without any order; `steady`
-is the order that is the source's own, that of everything else.
+them in another one. In a unit with a precompiled header one thing more moves:
+cl places the header's inline functions among the unit's own by an offset that
+grows with the numbers of the source's lines, so a comment less can put one
+behind the next function. `contributions` is an object without any order;
+`steady` is the order that is the source's own, that of everything else.
 
 The name of an unnamed namespace holds the path of the source and the time of
 the compile; both are left out.
@@ -16,7 +19,7 @@ import re
 import struct
 
 _STATIC, _FILE, _WEAK = 3, 103, 105
-_COMDAT, _ASSOCIATIVE = 0x1000, 5
+_COMDAT, _ANY, _ASSOCIATIVE = 0x1000, 2, 5
 _UNNAMED = re.compile(r'\?%[^@]*@')
 #: What cl orders by addresses, and how to say it.
 RECORD, VTABLE, THUNK = 'type record', 'vtable', 'vtable thunk'
@@ -118,16 +121,25 @@ def contributions(data):
     return Counter(parts), Counter(names)
 
 
-def steady(data):
-    """The sections cl writes in the order of the source: all but the three
-    kinds and what belongs to one of them."""
-    def moves(identity, content):
-        name, symbols, parent = identity
-        return kind([symbol for _value, symbol in symbols],
-                    content if name == '.text' else b'') or parent and moves(parent, b'')
+def steady(data, precompiled=False):
+    """The sections cl writes in the order of the source, in lines that each
+    keep their order: all but the three kinds and what belongs to one of them.
+    That is one line, and two with a `precompiled` header: the unit's own
+    sections, and the inline functions it shares with others. The strings of
+    those go where they go and are in neither."""
     parts, _names = _parts(data)
-    return [identity for identity, _selection, _flags, content, _relocations in parts
-            if not moves(identity, content)]
+    free = {identity for identity, _selection, _flags, content, _relocations in parts
+            if kind([symbol for _value, symbol in identity[1]],
+                    content if identity[0] == '.text' else b'')}
+    shared = {identity for identity, selection, *_rest in parts if selection == _ANY}
+
+    def among(identity, known):
+        return identity is not None and (identity in known or among(identity[2], known))
+    line = [identity for identity, *_rest in parts if not among(identity, free)]
+    if not precompiled:
+        return [line]
+    return [[identity for identity in line if not among(identity, shared)],
+            [identity for identity in line if identity in shared and identity[0] == '.text']]
 
 
 def emission(data):
@@ -135,8 +147,9 @@ def emission(data):
     return _parts(data)
 
 
-def difference(ours, theirs):
-    """Why two objects are not the same contributions, or ''."""
+def difference(ours, theirs, precompiled=False):
+    """Why two objects of a unit are not the same contributions in an order that
+    cl's addresses and offsets explain, or ''."""
     for mine, other, what in zip(contributions(ours), contributions(theirs),
                                  ('section', 'symbol')):
         extra, lost = list((mine - other).elements()), list((other - mine).elements())
@@ -146,7 +159,8 @@ def difference(ours, theirs):
                 [first[0], *(symbol for _value, symbol in first[1][:1])])
             return (f'{len(extra)} {what}(s) of its own and {len(lost)} missing, the first '
                     f'{name}')
-    for mine, other in zip(steady(ours), steady(theirs)):
-        if mine != other:
-            return f'{mine[0]} {mine[1][0][1] if mine[1] else ""} stands in another order'
+    for lines in zip(steady(ours, precompiled), steady(theirs, precompiled)):
+        for mine, other in zip(*lines):
+            if mine != other:
+                return f'{mine[0]} {mine[1][0][1] if mine[1] else ""} stands in another order'
     return ''
