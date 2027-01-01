@@ -15,11 +15,6 @@
 #include <math.h>
 #include <string.h>
 
-DATA(0x001efb20)
-static const float s_half = 0.5f;
-DATA(0x001efb24)
-static const float s_negativePi = -3.1415927f;
-
 DATA(0x002856f0)
 static i32 s_texU = 0;
 DATA(0x002856f4)
@@ -722,7 +717,7 @@ b32 ProjectWallQuad(
     float adx = static_cast<float>(fabs(static_cast<float>(dx)));
     float ady = static_cast<float>(fabs(static_cast<float>(dy)));
     float len = static_cast<float>(sqrt(SQR(adx) + SQR(ady)));
-    float xLeft = -(width * s_half);
+    float xLeft = -(width * DATA_COMPGEN(0x001efb20, 0.5f));
     s_clipEven[0].m_x = xLeft;
     s_clipEven[0].m_y = len;
     float xRight = xLeft + width;
@@ -733,8 +728,9 @@ b32 ProjectWallQuad(
     s_clipEven[3].m_x = xLeft;
     s_clipEven[3].m_y = 0.0f;
 
-    float turn =
-        static_cast<float>(atan2(static_cast<double>(dx), static_cast<double>(dy))) - s_negativePi;
+    // The pool holds the addend negated: VC5 subtracts it.
+    float turn = static_cast<float>(atan2(static_cast<double>(dx), static_cast<double>(dy)))
+                 - DATA_COMPGEN(0x001efb24, -3.1415927f);
     double s = sin(turn);
     double c = cos(turn);
     for (i32 i = 0; i < 4; i++) {
