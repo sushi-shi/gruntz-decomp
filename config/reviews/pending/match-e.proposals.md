@@ -92,7 +92,40 @@ This replaces the paragraph "The constructor of `CStatusBarItem` costs ..." of
 | `CGruntzStatusBar::OnLButtonDown` | 99.71 | as `status-bar.md` says. Setters for the warning state and the button frame, apart or as one, change nothing or lose (97.18) |
 | `CActionOptions::Draw` | 94.48 | every scratch register behind `WorldToViewport` is one further: one request that leaves no trace |
 | `CInGameIcon` | 99.99 | base and index of two addresses in `SetObjectIdAt` |
-| `SetTileSet1Colors`, `SetTileSet3Colors` | 99.38 | operands of an `or`; no count of names tried brings them above 99.38, while their siblings reach 100 |
+| `DrawBorderRaw` | 98.45 | retail adds the pixels to the right offset first and turns the pixels themselves into the left pointer (`add edi, edx`, `add edx, esi`), ours makes two new pointers; 26 forms |
+| `CWarlord::SetBattleCry` | 99.90 | the animation is loaded into ecx, ours into the index's edi. The index is coloured first with priority 38 against 36; retail has it at 36 or less. It was 100 from 2026-08-11 to 2026-09-07 and fell in `0335a5365`, where the only edit of the body is `rand() % 3` to `GetRandom(0, 2)`; that edit taken back gives 99.90 now, so a header moved as well |
+| `CProjectile::Init` | 99.94 | 99.96 until `c0f76b092`, which did not touch its body: an inline it calls changed there |
+
+## The count of names in front
+
+Scanned with `gruntz names-in-front`. Every count from 0 to 511 for
+`sbi_warlordhead`, `minimap`, `fortresslogic` and `hazardlogic`; for the other units
+0 to 15, 32, 64, 96, 128, 192, 256 and 384. The sources were those in front of the
+last rename landing, so the numbers shift with the headers; that a count exists does not.
+
+Exact at a count with the source as it is, so the source is right:
+
+| function | counts |
+| :-- | :-- |
+| `CSBI_WarlordHead::Draw` 0x0eb880 (99.84) | 20 to 23, 52 to 55, 116 to 119, 148 to 151, 180 to 183, 244 to 247, and the same again 256 later |
+
+Changes with the count and is exact at none, so something is wrong in the source:
+
+| function | best | at |
+| :-- | --: | :-- |
+| `CSpotLight::Idle` 0x0b1af0 | 98.75 | 0 and every count that is a multiple of 4 up to 12 |
+| `CSpotLight::Stop` 0x0b1ee0 | 91.84 | 90.72 at 64 to 256 in the quick look |
+| `CMiniMap::DrawBorderRaw` 0x0a3a20 | 98.45 | 0 |
+
+Does not change with any count tried: `CGruntCreationPoint`, `SetBattleCry`,
+`CRollingBall::Idle`, `CBoomerang::Init`, `CProjectile::Init`, `CInGameIcon`,
+`CSingleFrameMessage`, `CActionOptions::Draw`, `CGruntzStatusBar::Init`,
+`OnLButtonDown`, `AddSelectedTabItems`, `GameSerializationCallback`.
+
+The scan is also a way to find the source: at count 68 four palettes of the small
+map were exact together and `SetTileSet1Colors`, `3` and `5` at none of 512. Read
+at that count their differences were six instructions and one stack slot, and all
+three are exact now. They had been taken for compiler state.
 
 ## Ledgers
 
