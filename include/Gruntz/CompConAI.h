@@ -97,6 +97,7 @@ public:
     b32 AdvanceToEnemyBase(CGrunt* unit);
 
     b32 ResolveArrival(CGrunt* g);
+    inline void UseToolAt(CGrunt* unit, const Coord& tile);
     b32 PursueNearbyEnemy(CGrunt* unit);
     b32 StepDefenderUnit(CGrunt* grunt);
 
