@@ -398,6 +398,10 @@ public:
     void RecycleHeadCoord();
     b32 IsPtInToyAA(i32 x, i32 y);
     void SetAttackTargetIdentity(i32 playerIndex, i32 unitIndex);
+    void SetAttackTargetPx(i32 x, i32 y) {
+        m_attackTargetPx.m_x = x;
+        m_attackTargetPx.m_y = y;
+    }
     b32 AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY);
     CGrunt* TryAttackRememberedTarget(b32 requireTargetAtTile);
 

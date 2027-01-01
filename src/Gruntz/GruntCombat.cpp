@@ -684,7 +684,7 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
     HandleCombatContact(targetPxX, targetPxY, true, targetPlayerIndex, targetUnitIndex);
     i32 stamina = m_stamina;
     SetAttackTargetIdentity(targetPlayerIndex, targetUnitIndex);
-    m_attackTargetPx = Coord(targetPxX, targetPxY);
+    SetAttackTargetPx(targetPxX, targetPxY);
     if (stamina < STAMINA_FULL || m_busy != false) {
         m_attackQueued = true;
         return true;
@@ -714,7 +714,7 @@ b32 CGrunt::BeginAttack(i32 targetPxX, i32 targetPxY) {
 
         ArmCombatTimeout();
         m_neighborScanEnabled = true;
-        m_attackTargetPx.Set(targetPxX, targetPxY);
+        SetAttackTargetPx(targetPxX, targetPxY);
         StartRangedAttackAnimation();
         return true;
     }
