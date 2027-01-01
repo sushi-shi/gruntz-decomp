@@ -1836,17 +1836,16 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             return true;
         }
         case CMD_TOGGLE_SOUND: {
-            if (m_world == NULL) {
-                return true;
-            }
-            m_world->GetSoundMgr()->StopAllStreams();
-            m_soundEnabled ^= 1;
-            g_soundEnabled = IsSoundEnabled();
-            b32 enabled = IsSoundEnabled();
-            if (enabled) {
-                m_ambientSoundMgr->Restart();
-            } else {
-                m_ambientSoundMgr->StopAll();
+            if (m_world != NULL) {
+                m_world->GetSoundMgr()->StopAllStreams();
+                m_soundEnabled ^= 1;
+                g_soundEnabled = IsSoundEnabled();
+                b32 enabled = IsSoundEnabled();
+                if (enabled) {
+                    m_ambientSoundMgr->Restart();
+                } else {
+                    m_ambientSoundMgr->StopAll();
+                }
             }
             return true;
         }
