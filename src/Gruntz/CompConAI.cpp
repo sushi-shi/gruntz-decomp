@@ -565,26 +565,6 @@ static inline void DelayOrdersAfterEscape(CGrunt* unit) {
     unit->m_arrivalRerollTiming.Start(8000);
 }
 
-inline bool CCompConAI::CheckUnitContact(CGrunt* unit) {
-    for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
-        if (player != m_playerIndex) {
-            for (i32 i = 0; i < TM_UNITS_PER_PLAYER; ++i) {
-                CGrunt* other = m_gruntMgr->UnitAt(player, i);
-                if (other != NULL
-                    && unit->IsPtInToolAA(
-                        other->GetSpriteObject()->m_screenX,
-                        other->GetSpriteObject()->m_screenY
-                    )
-                    && unit->GetPowerupType() != PICKUP_GHOST && other->IsInCombat() == false
-                    && HandleUnitContact(unit, other)) {
-                    return true;
-                }
-            }
-        }
-    }
-    return false;
-}
-
 inline bool CCompConAI::IsEnemyInRect(const CRect& rect) {
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
         if (player != m_playerIndex) {
@@ -605,15 +585,14 @@ inline bool CCompConAI::IsEnemyInRect(const CRect& rect) {
 RVA(0x000267c0, 0x2850)
 b32 CCompConAI::UpdateAllGruntz() {
     m_roundRobinTick++;
-    Coord tile;
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
         CGrunt* unit = m_gruntMgr->UnitAt(m_playerIndex, i);
         if (unit != NULL && unit->IsHoldPending()) {
             return true;
         }
         if (unit != NULL && !unit->CoordsEmpty()) {
-            tile = *unit->GetHeadCoord();
-            tile.m_x = m_mapMgr->GetWidth();
+            Coord tile = *unit->GetHeadCoord();
+            i32 flags = m_mapMgr->CellFlagsAt(tile.m_x, tile.m_y);
         }
         if (unit != NULL && !unit->IsArrivalRerollPending()) {
             RouteToNearbyPickup(unit);
@@ -637,15 +616,10 @@ b32 CCompConAI::UpdateAllGruntz() {
                 unit->RecycleCoords();
             }
 
-            if (unit->IsAtSavedScreenPos() != 0 && unit->IsEntranceCommitted() != false
-                && unit->IsDeathAnimationStarted() == false && unit->IsBusy() == false
-                && unit->IsInCombat() == false) {
-                if (BattlezActDiffersFromIGLPJCR(unit)) {
-                    if (unit->GetEquippedToolType() == PICKUP_BRICK
-                        && unit->GetAiType() == AI_DEFENDER
-                        && unit->GetAiState() == AISTATE_BATTLEZ_ROUTE_TARGET) {
-                        unit->BeginPickupAnimation(PICKUP_NONE, 1, 0, 0, 1);
-                    }
+            if (CanIssueAiOrders(unit)) {
+                if (unit->GetEquippedToolType() == PICKUP_BRICK && unit->GetAiType() == AI_DEFENDER
+                    && unit->GetAiState() == AISTATE_BATTLEZ_ROUTE_TARGET) {
+                    unit->BeginPickupAnimation(PICKUP_NONE, 1, 0, 0, 1);
                 }
             }
             if (unit->GetBattlezTask() == BZTASK_SEEK_SWITCH) {
@@ -712,23 +686,22 @@ b32 CCompConAI::UpdateAllGruntz() {
                 );
                 m_mapMgr->Clip(&box);
                 for (i32 row = scan.top; row < scan.bottom; row++) {
-                    CMapMgr* grid = m_mapMgr;
                     for (i32 col = scan.left; col < scan.right; col++) {
-                        if (static_cast<u32>(col) >= grid->GetWidth()
-                            || static_cast<u32>(row) >= grid->GetHeight()
-                            || !(grid->CellFlagsAtUnchecked(col, row) & IDX(CELL_FLAG_TIME_BOMB))) {
+                        if (static_cast<u32>(col) >= m_mapMgr->GetWidth()
+                            || static_cast<u32>(row) >= m_mapMgr->GetHeight()
+                            || !(
+                                m_mapMgr->CellFlagsAtUnchecked(col, row) & IDX(CELL_FLAG_TIME_BOMB)
+                            )) {
                             continue;
                         }
-                        i32 probeX = unit->GetScreenTile().m_x - 2;
-                        unit->GetScreenTile(&tile);
-                        while (probeX < tile.m_x + 3) {
-                            Coord top;
-                            unit->GetScreenTile(&top);
-                            top.m_y -= 2;
-                            if (static_cast<u32>(probeX) < m_mapMgr->GetWidth()
+                        for (i32 probeX = unit->GetScreenTile().m_x - 2;
+                             probeX < unit->GetScreenTile().m_x + 3;
+                             probeX++) {
+                            Coord top(probeX, unit->GetScreenTile().m_y - 2);
+                            if (static_cast<u32>(top.m_x) < m_mapMgr->GetWidth()
                                 && static_cast<u32>(top.m_y) < m_mapMgr->GetHeight()
                                 && unit->MoveToTile(
-                                       probeX,
+                                       top.m_x,
                                        top.m_y,
                                        0,
                                        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)
@@ -740,13 +713,11 @@ b32 CCompConAI::UpdateAllGruntz() {
                                 m_mapMgr->Clip(NULL);
                                 return true;
                             }
-                            Coord bottom;
-                            unit->GetScreenTile(&bottom);
-                            bottom.m_y += 2;
-                            if (static_cast<u32>(probeX) < m_mapMgr->GetWidth()
+                            Coord bottom(probeX, unit->GetScreenTile().m_y + 2);
+                            if (static_cast<u32>(bottom.m_x) < m_mapMgr->GetWidth()
                                 && static_cast<u32>(bottom.m_y) < m_mapMgr->GetHeight()
                                 && unit->MoveToTile(
-                                       probeX,
+                                       bottom.m_x,
                                        bottom.m_y,
                                        0,
                                        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)
@@ -758,12 +729,10 @@ b32 CCompConAI::UpdateAllGruntz() {
                                 m_mapMgr->Clip(NULL);
                                 return true;
                             }
-                            probeX++;
-                            unit->GetScreenTile(&tile);
                         }
-                        i32 probeY = unit->GetScreenTile().m_y - 2;
-                        unit->GetScreenTile(&tile);
-                        while (probeY < tile.m_y + 3) {
+                        for (i32 probeY = unit->GetScreenTile().m_y - 2;
+                             probeY < unit->GetScreenTile().m_y + 3;
+                             probeY++) {
                             i32 left = unit->GetScreenTile().m_x - 2;
                             if (static_cast<u32>(left) < m_mapMgr->GetWidth()
                                 && static_cast<u32>(probeY) < m_mapMgr->GetHeight()
@@ -797,8 +766,6 @@ b32 CCompConAI::UpdateAllGruntz() {
                                 m_mapMgr->Clip(NULL);
                                 return true;
                             }
-                            probeY++;
-                            unit->GetScreenTile(&tile);
                         }
                         m_mapMgr->Clip(NULL);
                         return true;
@@ -836,12 +803,21 @@ b32 CCompConAI::UpdateAllGruntz() {
                 }
             }
 
-            if (unit->IsAtSavedScreenPos() != 0 && unit->IsEntranceCommitted() != false
-                && unit->IsDeathAnimationStarted() == false && unit->IsBusy() == false
-                && unit->IsInCombat() == false) {
-                if (BattlezActDiffersFromIGLPJCR(unit)) {
-                    if (CheckUnitContact(unit)) {
-                        return true;
+            if (CanIssueAiOrders(unit)) {
+                for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
+                    if (player != m_playerIndex) {
+                        for (i32 j = 0; j < TM_UNITS_PER_PLAYER; ++j) {
+                            CGrunt* other = m_gruntMgr->UnitAt(player, j);
+                            if (other != NULL
+                                && unit->IsPtInToolAA(
+                                    other->GetSpriteObject()->m_screenX,
+                                    other->GetSpriteObject()->m_screenY
+                                )
+                                && unit->GetPowerupType() != PICKUP_GHOST
+                                && other->IsInCombat() == false && HandleUnitContact(unit, other)) {
+                                return true;
+                            }
+                        }
                     }
                 }
             }
@@ -861,9 +837,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 routed = true;
             }
         }
-        if (unit == NULL || !IsGruntAtSavedScreenPos(unit) || unit->IsEntranceCommitted() == false
-            || unit->IsDeathAnimationStarted() != false || unit->IsBusy() != false
-            || unit->IsInCombat() != false || !BattlezActDiffersFromIGLPJCR(unit)
+        if (!CanIssueAiOrders(unit)
             || static_cast<u32>(m_roundRobinTick) % TM_UNITS_PER_PLAYER != static_cast<u32>(i)) {
             continue;
         }
@@ -871,8 +845,14 @@ b32 CCompConAI::UpdateAllGruntz() {
             && rand() % g_battlezWandUseChanceDenominator == 0) {
             i32 radius = g_buteMgr.GetInt("Spellz", "SpellRadius", 8);
             CDynamic* sprite = unit->GetSpriteObject();
-            Coord upperLeft = ScreenTile(sprite);
-            Coord lowerRight = ScreenTile(sprite);
+            Coord upperLeft;
+            upperLeft.m_x = sprite->m_screenX;
+            upperLeft.m_y = sprite->m_screenY;
+            ScreenTile(&upperLeft);
+            Coord lowerRight;
+            lowerRight.m_x = sprite->m_screenX;
+            lowerRight.m_y = sprite->m_screenY;
+            ScreenTile(&lowerRight);
             CRect spell(
                 upperLeft.m_x - radius,
                 upperLeft.m_y - radius,
@@ -894,19 +874,21 @@ b32 CCompConAI::UpdateAllGruntz() {
             return true;
         }
         if (unit->CoordsEmpty() && unit->GetAiState() == AISTATE_COOLDOWN) {
-            UNSET_COORD(unit->m_unusedBattleCell);
             unit->SetAiState(AISTATE_SEEK);
+            UNSET_COORD(unit->m_unusedBattleCell);
         }
         if (unit->GetAnimationActName() != "D") {
             ResolveArrival(unit);
         }
 
-        if (!IsGruntAtSavedScreenPos(unit) || unit->IsEntranceCommitted() == false
-            || unit->IsDeathAnimationStarted() != false || unit->IsBusy() != false
-            || unit->IsInCombat() != false || !BattlezActDiffersFromIGLPJCR(unit)) {
+        if (!CanIssueAiOrders(unit)) {
             continue;
         }
         m_mapMgr->Clip(NULL);
+        b32 hasWingz = false;
+        if (EQUIPPED_TOOL_TERNARY_GT(unit) == PICKUP_WINGZ) {
+            hasWingz = true;
+        }
         if (!routed) {
             switch (unit->GetBattlezTask()) {
                 case BZTASK_DEFEND:
@@ -942,14 +924,14 @@ b32 CCompConAI::UpdateAllGruntz() {
         }
         if (!unit->CoordsEmpty() && unit->IsAnimationAct("A")) {
             Coord next = *unit->GetHeadCoord();
-            i32 dx = abs(next.m_x - unit->GetScreenTileX());
-            i32 dy = abs(next.m_y - unit->GetScreenTileY());
+            Coord current = ScreenTile(unit);
+            i32 dy = abs(next.m_y - current.m_y);
+            i32 dx = abs(next.m_x - current.m_x);
             if (dx >= 2 || dy >= 2) {
                 unit->RecycleCoords();
                 continue;
             }
 
-            Coord* destination;
             i32 cell = m_mapMgr->CellFlagsAtUnchecked(next.m_x, next.m_y);
             if (CanEnterCell(cell, unit->GetBlockedMask(), unit->GetPassableMask())
                 && !(cell & BRICKZ_CELL_OCCUPIED) && !(cell & IDX(CELL_FLAG_REVEALED_POWERUP))) {
@@ -971,7 +953,13 @@ b32 CCompConAI::UpdateAllGruntz() {
                 if (!allowed) {
                     return true;
                 }
-                destination = unit->GetTailCoord();
+                Coord goal = *unit->GetTailCoord();
+                unit->SetDestinationPx(
+                    (goal.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
+                    (goal.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
+                );
+                unit->SetMoving();
+                return true;
             } else {
                 if (unit->GetEquippedToolType() != PICKUP_WINGZ) {
                     continue;
@@ -982,22 +970,17 @@ b32 CCompConAI::UpdateAllGruntz() {
                 if (cell & BRICKZ_CELL_OCCUPIED) {
                     continue;
                 }
-                destination = unit->GetTailCoord();
+                Coord goal = *unit->GetTailCoord();
+                unit->SetDestinationPx(
+                    (goal.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
+                    (goal.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
+                );
+                unit->SetMoving();
+                return true;
             }
-            unit->SetDestinationPx(
-                TileCenterPixel(destination->m_x),
-                TileCenterPixel(destination->m_y)
-            );
-            unit->SetMoving();
-            return true;
         }
     }
     return true;
-}
-
-RVA(0x00029a80, 0x29)
-i32 CGrunt::IsAtSavedScreenPos() {
-    return IsGruntAtSavedScreenPos(this);
 }
 
 RVA(0x00029af0, 0x3b)

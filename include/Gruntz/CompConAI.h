@@ -78,7 +78,6 @@ public:
     CGrunt* FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH);
     CGrunt* FindNearbyEnemy(CGrunt* unit);
     i32 ChooseOpponent() const;
-    bool CheckUnitContact(CGrunt* unit);
     bool IsEnemyInRect(const CRect& rect);
     b32 HandleUnitContact(CGrunt* actor, CGrunt* other);
     b32 RouteToNearbyPickup(CGrunt* unit);

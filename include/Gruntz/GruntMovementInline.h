@@ -18,6 +18,11 @@ inline i32 IsGruntAtSavedScreenPos(CGrunt* grunt) {
            && grunt->GetSpriteObject()->m_screenY == grunt->m_tilePx.m_y;
 }
 
+RVA(0x00029a80, 0x29)
+inline b32 CGrunt::IsAtSavedScreenPos() {
+    return m_object->m_screenX == m_tilePx.m_x && m_object->m_screenY == m_tilePx.m_y;
+}
+
 inline void CGrunt::CancelToolAnimationEffects() {
     m_gruntMgr->GruntUsingItem(
         GetPlayerIndex(),

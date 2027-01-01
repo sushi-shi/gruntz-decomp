@@ -29,11 +29,6 @@ static inline void SetAssignedEnemy(CGrunt* unit, CGrunt* target) {
     unit->SetArrivalCell(Coord(target->GetPlayerIndex(), target->GetUnitIndex()));
 }
 
-static inline void ClearAssignedEnemy(CGrunt* unit) {
-    unit->SetArrivalCell(Coord(-1, -1));
-    unit->SetAiState(AISTATE_SEEK);
-}
-
 // @early-stop
 RVA(0x00033520, 0xbc3)
 b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
@@ -89,10 +84,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
             if (defender->IsPtInToolAA(targetSprite->m_screenX, targetSprite->m_screenY)) {
                 defender->RecycleCoords();
                 defender->SetArrivalCell(Coord(-1, -1));
-                if (defender != NULL && defender->IsAtSavedScreenPos()
-                    && defender->IsEntranceCommitted() != false
-                    && defender->IsDeathAnimationStarted() == false && defender->IsBusy() == false
-                    && defender->IsInCombat() == false && BattlezActDiffersFromIGLPJCR(defender)) {
+                if (CanIssueAiOrders(defender)) {
                     HandleUnitContact(defender, target);
                 }
                 defender->SetAiState(AISTATE_SEEK);
@@ -146,7 +138,8 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                                 0,
                                 0
                             )) {
-                            ClearAssignedEnemy(defender);
+                            defender->SetArrivalCell(Coord(-1, -1));
+                            defender->SetAiState(AISTATE_SEEK);
                         }
                     }
                     if (manhattanDistance <= 10) {
@@ -156,7 +149,8 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                 defender->ResetDwell();
             }
         } else {
-            ClearAssignedEnemy(defender);
+            defender->SetArrivalCell(Coord(-1, -1));
+            defender->SetAiState(AISTATE_SEEK);
             defender->RecycleCoords();
         }
     }
