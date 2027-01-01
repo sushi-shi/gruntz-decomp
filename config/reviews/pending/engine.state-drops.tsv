@@ -1,0 +1,6 @@
+rva	unit	function	lost_max	cur	cause
+0x15a210	dynamicmgr	?DrawObjectDebugGeometry@CDynamicMgr@@QAEXXZ	97.8145	95.5362	compiler state: with the same statements it was at 97.81 in this lane and went down when other functions of the file changed; registers and the order of loads differ, no call
+0x15aaf0	dynamicmgr	?ComputeChecksum@CDynamicMgr@@QAEHXZ	100.0000	99.9259	compiler state: renamed (was SumWeighted) and its list object is a CDynamic; it goes between 99.85 and 100 with every edit in front of it, 27 of 27 instructions are the same
+0x163300	levelplane	?ActivateVisibleObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	compiler state: one order of two loads, goes between 99.93 and 100 with every edit in front of it; names-in-front.md measures it exact for 8 of 16 counts
+0x163370	levelplane	?DeactivateDistantObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	compiler state: the same order of two loads as in ActivateVisibleObjects, its twin
+0x163780	levelplane	?Save@CLevelPlane@@QAEHPAVCArchiver@@@Z	100.0000	99.9833	compiler state: the operands of one product, goes between 99.98 and 100 with every edit in front of it; only its results became b32
