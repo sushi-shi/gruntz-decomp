@@ -92,7 +92,6 @@ void CLevelTimer::Term() {
     RESET_TIMER_SPRITES;
 }
 
-// @early-stop
 RVA(0x0009bca0, 0x25d)
 i32 CLevelTimer::Update(unsigned long elapsedMs) {
     static_cast<void>(elapsedMs);
@@ -100,9 +99,8 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
         return 1;
     }
 
-    // Preserve subtraction before the start addition; Remaining reassociates this caller.
-    i64 rem =
-        m_countdown.GetInterval() - static_cast<u32>(g_frameTime) + m_countdown.GetStartTime();
+    const CTimer& timer = m_countdown; // byte-evidenced: a second name for the interval
+    i64 rem = timer.GetInterval() - g_frameTime + m_countdown.GetStartTime();
     i32 v = static_cast<i32>(max(0, rem));
     m_remainingMs = v;
 
