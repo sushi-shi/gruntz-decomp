@@ -4771,6 +4771,21 @@ b32 CPlay::AddObjects() {
             }
         }
     }
+
+    // Retail keeps the unwind state of a CString in code that the compiler removed here, and
+    // nothing else reads the two counts. The text of the report is not known.
+    if (0) {
+        CString s;
+        s.Format(
+            "%d %d %d %d %d",
+            validCount,
+            guardPointCounts[PLAYER_SLOT_0],
+            guardPointCounts[PLAYER_SLOT_1],
+            guardPointCounts[PLAYER_SLOT_2],
+            guardPointCounts[PLAYER_SLOT_3]
+        );
+        g_gameReg->DisplayMessage(s);
+    }
     return true;
 }
 
