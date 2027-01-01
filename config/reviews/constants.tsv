@@ -284,7 +284,7 @@ value:c:@g_curPlayer	value	value g_curPlayer	i32	0	2	include/Gruntz/GruntMgr.h	2
 call:c:@S@CGruntMgr@F@DeselectGrunt#I#I#I#:argument:3	call	call CGruntMgr::DeselectGrunt(i32, i32, b32):argument:3	b32	1	1	include/Gruntz/GruntMovementInline.h	1		0	e3ef990f0085	auto:proven-replacement	
 unparsed:GruntMovementInline.h	unparsed	include/Gruntz/GruntMovementInline.h		0,1	9	include/Gruntz/GruntMovementInline.h	1		0	50f2a6ccbd5b	pending	
 unparsed:GruntMovementMacros.h	unparsed	include/Gruntz/GruntMovementMacros.h		0,1,16	28	include/Gruntz/GruntMovementMacros.h	1		0	7039f69c7311	pending	
-value:c:@S@tagRECT@FI@bottom/via:+[1]	value	value tagRECT::bottom via +[1]	LONG	1,2,5,7,12,15,96	10	include/Gruntz/GruntNeighborhoodInline.h	9	GRUNT_BODY_HALF_PX=7	2	89c0acf2968d	pending	
+value:c:@S@tagRECT@FI@bottom/via:+[1]	value	value tagRECT::bottom via +[1]	LONG	1,5,7,12,15,96	9	include/Gruntz/GruntNeighborhoodInline.h	9	GRUNT_BODY_HALF_PX=7	2	b91c141b0bcf	pending	
 value:c:GruntNeighborhoodInline.h@F@AttackTileNeighborhood#*$@S@CGrunt#@halfBox/via:+[1]	value	value AttackTileNeighborhood::halfBox via +[1]	i32	1	1	include/Gruntz/GruntNeighborhoodInline.h	1		0	c472e5e9845e	pending	
 unparsed:GruntRandomPointMacros.h	unparsed	include/Gruntz/GruntRandomPointMacros.h		0	8	include/Gruntz/GruntRandomPointMacros.h	1		0	f2123b84a7c5	pending	
 return:c:GruntRouteInline.h@F@CanEnterCell#I#I#I#/via:||[1]/!=[1]	return	return CanEnterCell(i32, i32, i32) via ||[1]/!=[1]	b32	0	1	include/Gruntz/GruntRouteInline.h	1		0	c6e39c77ae81	pending	
@@ -2625,7 +2625,7 @@ value:c:@S@CGruntMgr@FI@m_targetingCursorId	value	value CGruntMgr::m_targetingCu
 value:c:@S@CTileTriggerSwitchLogic@FI@m_requiredPickupType	value	value CTileTriggerSwitchLogic::m_requiredPickupType	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	ef97384d0ca2	enum:PickupType	0 is PICKUP_NONE; the member is an i32 in TileTriggerSwitchLogic.h, see the retype proposal
 value:c:@S@CTriggerMgr@F@RevealTileContents#I#I#I#	value	value CTriggerMgr::RevealTileContents(i32, i32, i32)	i32	0	4	src/Gruntz/GruntMgr.cpp	1		0	3b0c92c8aff1	pending	
 value:c:@S@tagRECT@FI@bottom/via:+[1]/*[1]	value	value tagRECT::bottom via +[1]/*[1]	LONG	2,18	3	src/Gruntz/GruntMgr.cpp	2		1	a5c7a74f7bb1	pending	
-value:c:@S@tagRECT@FI@left/via:-[1]	value	value tagRECT::left via -[1]	LONG	1,5,7,12,15,28,96	10	src/Gruntz/GruntMgr.cpp	8	GRUNT_BODY_HALF_PX=7;HAZARD_AREA_HALF_PX=7;GRUNT_PICK_HALF_PX=15	4	3c7a50f2ef38	pending	reopened (was keep; changed: values) LONG edges of unrelated rectangles; the grunt boxes of this lane use GRUNT_PICK_HALF_PX and GRUNT_BODY_HALF_PX
+value:c:@S@tagRECT@FI@left/via:-[1]	value	value tagRECT::left via -[1]	LONG	1,5,7,12,15,28,96	9	src/Gruntz/GruntMgr.cpp	7	GRUNT_BODY_HALF_PX=7;HAZARD_AREA_HALF_PX=7;GRUNT_PICK_HALF_PX=15	4	3c7a50f2ef38	pending	reopened (was keep; changed: values) LONG edges of unrelated rectangles; the grunt boxes of this lane use GRUNT_PICK_HALF_PX and GRUNT_BODY_HALF_PX
 value:c:@S@tagRECT@FI@right/via:+[1]/*[1]	value	value tagRECT::right via +[1]/*[1]	LONG	2	2	src/Gruntz/GruntMgr.cpp	1		1	dd3f3a1c24ec	pending	
 value:c:@g_defaultGruntColorIndex	value	value g_defaultGruntColorIndex	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	70572c6db3ed	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@AddCameraSprite#@spr	value	value AddCameraSprite::spr	CSprite *	0	1	src/Gruntz/GruntMgr.cpp	1		2	588bb86ef8f4	keep	CreateSprite: object id 0 lets the group assign one; 0 as sort key is a placeholder the logic replaces
@@ -2673,6 +2673,7 @@ value:c:GruntMgr.cpp@S@CGruntMgr@F@GetGroup#I#I#@groupIndex	value	value GetGroup
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GetGroup#I#I#@marker	value	value GetGroup::marker	i32	0	2	src/Gruntz/GruntMgr.cpp	1		0	f28cf55d705f	keep	0: the unit is in no group
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@col	value	value GruntUsingItem::col	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	09c7e1927600	auto:loop-counter	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@gaugePoints	value	value GruntUsingItem::gaugePoints	i32	25	1	src/Gruntz/GruntMgr.cpp	1		0	28ca4d982d19	pending	
+value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@left/via:-[1]	value	value GruntUsingItem::left via -[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	97b2ae3ba3af	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@objectId	value	value GruntUsingItem::objectId	i32	0	4	src/Gruntz/GruntMgr.cpp	1		0	d25c3e91d028	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@particle	value	value GruntUsingItem::particle	CSprite *	0	1	src/Gruntz/GruntMgr.cpp	1	NULL=0	3	b81e8dcd6edd	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@peek	value	value GruntUsingItem::peek	CSprite *	0	4	src/Gruntz/GruntMgr.cpp	1	NULL=0	4	174fb49180d1	pending	
@@ -2680,13 +2681,11 @@ value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@recovered/via:-[1
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@removed	value	value GruntUsingItem::removed	i32	0,1	4	src/Gruntz/GruntMgr.cpp	1		0	2b45cf18e2ee	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@ring	value	value GruntUsingItem::ring	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	55708758e28c	auto:loop-counter	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@row	value	value GruntUsingItem::row	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	c95db54b7f11	auto:loop-counter	
-value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@span	value	value GruntUsingItem::span	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	1fbb12cf4c19	auto:loop-counter	
-value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@span/via:+=	value	value GruntUsingItem::span via +=	i32	2	1	src/Gruntz/GruntMgr.cpp	1		0	930f52339882	pending	
+value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@span/via:+[0]/*[1]	value	value GruntUsingItem::span via +[0]/*[1]	i32	2	1	src/Gruntz/GruntMgr.cpp	1		0	16bfa9306bcf	pending	
+value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@span/via:+[1]	value	value GruntUsingItem::span via +[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	074ec90b7579	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@splash	value	value GruntUsingItem::splash	CSprite *	0	1	src/Gruntz/GruntMgr.cpp	1	NULL=0	3	afba07d4b3ee	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@uncovered/via:+[1]	value	value GruntUsingItem::uncovered via +[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	a2af8a2116eb	pending	
-value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@x/via:+[0]/-[1]	value	value GruntUsingItem::x via +[0]/-[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	d1f2eee4e296	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@x/via:+[1]	value	value GruntUsingItem::x via +[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	9ae23fcfc2de	pending	
-value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@x/via:-[1]	value	value GruntUsingItem::x via -[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	8701bf1c33c2	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@y/via:+[1]	value	value GruntUsingItem::y via +[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	b909b9fa85ba	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@y/via:-[1]	value	value GruntUsingItem::y via -[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	7560835853db	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@HasWarpStone#I#@fragmentIndex	value	value HasWarpStone::fragmentIndex	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	36ef2a21e8b0	auto:loop-counter	
@@ -3100,7 +3099,7 @@ value:c:@S@CGruntzStatusBar@FI@m_multiplayerPlayerIndex	value	value CGruntzStatu
 value:c:@S@CGruntzStatusBar@FI@m_nextItemTargetX	value	value CGruntzStatusBar::m_nextItemTargetX	i32	29,69,109	3	src/Gruntz/GruntzStatusBar.cpp	1		0	e1fe518b5571	keep	renamed from value CGruntzStatusBar::m_deliveryTargetX. left edge of the column the item travels to
 value:c:@S@CGruntzStatusBar@FI@m_pendingItemCount	value	value CGruntzStatusBar::m_pendingItemCount	i32	0	2	src/Gruntz/GruntzStatusBar.cpp	1		0	e3935dc76831	arithmetic	renamed from value CGruntzStatusBar::m_pendingResourceDeliveries. counter
 value:c:@S@tagRECT@FI@bottom/via:+[0]	value	value tagRECT::bottom via +[0]	LONG	217	1	src/Gruntz/GruntzStatusBar.cpp	1		0	d51479838aab	pending	
-value:c:@S@tagRECT@FI@right/via:+[1]	value	value tagRECT::right via +[1]	LONG	1,2,5,7,12,15,23,28,96	12	src/Gruntz/GruntzStatusBar.cpp	9	GRUNT_BODY_HALF_PX=7	2	719aba8ea71e	pending	
+value:c:@S@tagRECT@FI@right/via:+[1]	value	value tagRECT::right via +[1]	LONG	1,5,7,12,15,23,28,96	11	src/Gruntz/GruntzStatusBar.cpp	9	GRUNT_BODY_HALF_PX=7	2	9ff652aa6cd5	pending	
 value:c:@S@tagRECT@FI@top/via:+[0]	value	value tagRECT::top via +[0]	LONG	200	1	src/Gruntz/GruntzStatusBar.cpp	1		0	d7ec21797462	pending	
 value:c:@S@tagRECT@FI@top/via:+[1]/*[1]	value	value tagRECT::top via +[1]/*[1]	LONG	18	1	src/Gruntz/GruntzStatusBar.cpp	1		0	8ec90b29b591	pending	
 value:c:GruntzStatusBar.cpp@S@CFlyingWarpStone@F@Archive#*$@S@CArchiver#I#i#L#@index	value	value Archive::index	i32	0	1	src/Gruntz/GruntzStatusBar.cpp	1		0	ef5e595424fd	auto:local-zero-init	
@@ -3977,7 +3976,7 @@ value:c:@S@tagRECT@FI@bottom/via:+[1]/-[0]//[1]	value	value tagRECT::bottom via 
 value:c:@S@tagRECT@FI@left	value	value tagRECT::left	LONG	0,1,109,150	73	src/Gruntz/Play.cpp	28	CLEAR_OBJECT_AREA=0	3	8c3b37bc28f8	keep	coordinates of many functions
 value:c:@S@tagRECT@FI@left/via:-[1]//[1]	value	value tagRECT::left via -[1]//[1]	LONG	2	1	src/Gruntz/Play.cpp	1		0	daaf31442b7e	keep	distance in pixels from the edge or the centre
 value:c:@S@tagRECT@FI@right/via:+[1]/-[0]//[1]	value	value tagRECT::right via +[1]/-[0]//[1]	LONG	2	1	src/Gruntz/Play.cpp	1		0	434202180914	keep	distance in pixels from the edge or the centre
-value:c:@S@tagRECT@FI@top/via:-[1]	value	value tagRECT::top via -[1]	LONG	1,5,7,12,15,28,96	11	src/Gruntz/Play.cpp	8	GRUNT_BODY_HALF_PX=7;HAZARD_AREA_HALF_PX=7;GRUNT_PICK_HALF_PX=15	4	6ec42e8f3264	keep	distance in pixels from the edge or the centre
+value:c:@S@tagRECT@FI@top/via:-[1]	value	value tagRECT::top via -[1]	LONG	1,5,7,12,15,28,96	10	src/Gruntz/Play.cpp	7	GRUNT_BODY_HALF_PX=7;HAZARD_AREA_HALF_PX=7;GRUNT_PICK_HALF_PX=15	4	6ec42e8f3264	keep	distance in pixels from the edge or the centre
 value:c:@g_warpX/via:UNARY_OPERATOR	value	value g_warpX via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Play.cpp	1		0	e920ac8a9f55	keep	-1: no warp
 value:c:@g_warpY/via:UNARY_OPERATOR	value	value g_warpY via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Play.cpp	1		0	33e892c863c4	keep	-1: no warp
 value:c:Play.cpp@S@CPlay@F@AddGruntz#@placedCount	value	value AddGruntz::placedCount	i32	0	1	src/Gruntz/Play.cpp	1		0	dceff4daf0c5	auto:local-zero-init	
