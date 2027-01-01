@@ -2856,7 +2856,6 @@ void CPlay::DisplayDebugInfo() {
     surface->GetDirectDrawSurface()->ReleaseDC(hdc);
 }
 
-// @early-stop
 RVA(0x000cf770, 0x35e)
 void CPlay::DrawDebugStats() {
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_SUPPRESS)) {
@@ -2864,18 +2863,20 @@ void CPlay::DrawDebugStats() {
     }
 
     char line[512];
-    char text[64];
     line[0] = 0;
 
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_FRAME_RATE)) {
+        char text[32];
         sprintf(text, "Fps = %i ", m_mgr->m_fps);
         strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_OBJECT_COUNT)) {
+        char text[32];
         sprintf(text, " Objs = %i ", m_world->GetDynamicMgr()->GetCount());
         strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_WORLD_POSITION)) {
+        char text[32];
         CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
         sprintf(text, " Pos = %i,%i", mainPlane->GetScrollPixelX(), mainPlane->GetScrollPixelY());
         strcat(line, text);
@@ -2890,6 +2891,7 @@ void CPlay::DrawDebugStats() {
         time += " ";
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_NETWORK_COUNTERS)) {
+        char text[64];
         sprintf(
             text,
             " Sent = %i, Rcvd = %i, Frame = %i Counter = %lu",
