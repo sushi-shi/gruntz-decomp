@@ -54,10 +54,10 @@ Logic.lib	archive	0x16e4c0-0x16f680	order	the act dispatch of the logic objects 
 CryptMgr.lib	archive	0x16f680-0x170210	inferred	CCryptMgr
 ButeMgr.lib	archive	0x170210-0x174e90	inferred	CButeMgr
 dibmgr.lib	archive	0x174e90-0x177660	inferred	CDibMgr
+oldnames.lib	toolchain		position	after ButeMgr: where its aliases are loaded decides when chdir, strupr and access arrive; before dplayx: an alias leaves an empty section aligned to 16, and in the second round nothing lies between the stubs of dplayx and kernel32 (0x1937c6, 0x1937cc)
 dplayx.lib	toolchain		position	one stub between dibmgr and NetMgr
 NetMgr.lib	archive	0x177660-0x179700	path	C:\Proj\NetMgr\NetMgr.cpp
 Font.lib	archive	0x179700-0x17b510	order	Font, FontRenderer
-oldnames.lib	toolchain		position	after ButeMgr and before FaderMgr: where its aliases are loaded decides when chdir, strupr and access arrive
 SmackMgr.lib	archive	0x17b510-0x17d8b0	order	CFecMgr, CSmackMgr
 smackw32.lib	toolchain		position	ten stubs between SmackMgr and FaderMgr
 FaderMgr.lib	archive	0x17d8b0-0x182ab0	order	CFaderMgr and the faders

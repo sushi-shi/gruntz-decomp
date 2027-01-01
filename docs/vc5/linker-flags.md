@@ -117,9 +117,12 @@ objects and names every archived unit that leaves retail's arrival order.
   elsewhere.
 - **Toolchain libraries by position.** `kernel32` to `shell32` deliver before
   MFC and in the order of the IDE's default library line. `oldnames` stands
-  between `ButeMgr` and the fader archive: its aliases for `chdir` and
-  `strupr` are loaded after the last CRT request of `ButeMgr`, and the one
-  for `access` only in the second round.
+  between `ButeMgr` and `dplayx`: its aliases for `chdir` and `strupr` are
+  loaded after the last CRT request of `ButeMgr`, and the one for `access`
+  only in the second round. There an alias shows its place: its object has an
+  empty `.text` section aligned to 16, which an import stub behind it would
+  have to start at. Retail's stub of `SetCurrentDirectoryA` (0x1937cc) follows
+  `dplayx`'s (0x1937c6) without a gap, so no alias arrived between them.
 - **No `dxguid.lib`.** Retail defines its DirectX GUIDs in three objects,
   each block in SDK header order at the head of the object's `.rdata`:
   `DinMgr2.cpp` (`dinput.h`), `DDRAWMGR.CPP` (`ddraw.h`, then `d3d.h`) and
