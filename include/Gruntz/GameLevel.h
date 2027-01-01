@@ -70,6 +70,39 @@ GZ_ENUM_CONST_END(LevelPlaneLayout)
 
 class CGameLevel : public CWapObj {
 public:
+    CGameLevel(CWap* owner, i32 id, i32 flags);
+    virtual ~CGameLevel() OVERRIDE;
+
+    RVA(0x00161190, 0x1f)
+    virtual b32 IsValid() OVERRIDE {
+        if (m_viewportRect.left != COORD_UNSET && m_world != NULL && m_id != WAPOBJ_ID_NONE) {
+            return true;
+        }
+        return false;
+    }
+    virtual void Unload() OVERRIDE;
+    RVA(0x001611b0, 0x6)
+    virtual unsigned long GetType() OVERRIDE {
+        return CLASSID_GAMELEVEL;
+    }
+
+    virtual b32 LoadWwdWithViewport(WwdHeader* hdr, LevelCoordRect* viewport);
+    virtual b32 LoadSourceWithViewport(CRezItm* source, LevelCoordRect* viewport);
+    virtual b32 LoadFileWithViewport(const char* path, LevelCoordRect* viewport);
+    virtual b32 SetViewportRect(LevelCoordRect* viewport);
+    virtual b32 SetViewportSize(i32 w, i32 h);
+    virtual b32 LoadWwd(WwdHeader* hdr);
+    virtual b32 LoadFromSource(CRezItm* source);
+    virtual b32 LoadFromFile(const char* path);
+    virtual void ReleaseChildren();
+
+    b32 IsValidWwd(const char* path, WwdHeader* header);
+    b32 ReadWwdHeaderName(const char* path, char* name);
+    Bytef* InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen);
+    u32 DeflateMainBlock(const Bytef* src, u32 srcLen, Bytef* dest, u32 destLen);
+
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+
     CPoint ViewportToWorld(const CPoint& point) const {
         const RECT* planeView = m_mainPlane->GetPlaneViewRect();
         return CPoint(
@@ -82,171 +115,134 @@ public:
         return m_viewportRect;
     }
 
+    b32 SetViewportSizeAndUpdatePlanes(i32 w, i32 h);
+    void UpdatePlaneViewports(LevelCoordRect* viewport);
+
+    void SetScrollPosition(i32 x, i32 y) {
+        m_mainPlane->SetScrollPosition(x, y);
+
+        i32 scrollX = m_mainPlane->GetScrollPixelX();
+        i32 scrollY = m_mainPlane->GetScrollPixelY();
+        for (i32 i = 0; i < m_planes.GetSize(); i++) {
+            if (i != m_mainIndex) {
+                static_cast<CLevelPlane*>(m_planes[i])->SetScrollPosition(scrollX, scrollY);
+            }
+        }
+    }
+
+    CLevelPlane* ReadObjectPlane(
+        i32 tileColumns,
+        i32 tileRows,
+        i32 tileWidthPx,
+        i32 tileHeightPx,
+        i32 movementXPercent,
+        i32 movementYPercent,
+        const char* name
+    );
+    CLevelPlane* FindPlaneByName(const char* name);
+    CLevelPlane* GetPlane(i32 index) {
+        return (index >= 0 && index < m_planes.GetSize())
+                   ? static_cast<CLevelPlane*>(m_planes[index])
+                   : NULL;
+    }
+
+    void VisitVisible(CVirtPage* target, CDynamicMgr* objects);
+    void NotifyAllPlanes();
+    b32 ValidateAllPlanes(char* errorText);
+
+    void SetSpatialDefaults();
+    void MainPlaneNotify();
+    i32 ActivateVisibleObjectsOnMainPlane();
+    i32 DeactivateDistantObjectsOnMainPlane();
+
+    TileCollisionKind LookupTile(i32 x, i32 y);
+
     CTileImageSet* TileImageAt(i32 handle) const {
         return static_cast<CTileImageSet*>(
             m_imageSets.GetAt(handle & WWD_TILE_IMAGE_SET_INDEX_MASK)
         );
     }
 
-    TileCollisionKind CollisionAtHandle(i32 cell, i32 x, i32 y) {
-        if (cell == WWD_TILE_FILLED || cell == s_tileInvisible) {
+    TileCollisionKind CollisionAtHandle(i32 handle, i32 x, i32 y) {
+        if (handle == WWD_TILE_FILLED || handle == s_tileInvisible) {
             return TILEKIND_CLEAR;
         }
-        return TileImageAt(cell)->GetCollisionAt(x, y);
+        return TileImageAt(handle)->GetCollisionAt(x, y);
     }
 
-    i32 IsValidWwd(const char* name, WwdHeader* headerBuf);
+    static b32 PointInBounds(const LevelCoordRect* r, i32 x, i32 y);
 
-    i32 ReadWwdHeaderName(const char* name, char* nameOut);
+    i32 MoveToward(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
 
-    Bytef* InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen);
-
-    virtual ~CGameLevel() OVERRIDE;
-    virtual i32 IsValid() OVERRIDE;
-
-    virtual void Unload() OVERRIDE;
-    RVA(0x001611b0, 0x6)
-    virtual unsigned long GetType() OVERRIDE {
-        return CLASSID_GAMELEVEL;
-    }
-    virtual i32 LoadWwdWithCoords(WwdHeader* hdr, LevelCoordRect* coords);
-    virtual i32 LoadSourceWithCoords(CRezItm* src, LevelCoordRect* coords);
-    virtual i32 LoadFileWithCoords(const char* path, LevelCoordRect* coords);
-    virtual i32 SetViewportRect(LevelCoordRect* coords);
-    virtual i32 SetViewportSize(i32 w, i32 h);
-    virtual i32 LoadWwd(WwdHeader* hdr);
-    virtual i32 LoadFromSource(CRezItm* source);
-    virtual i32 LoadFromFile(const char* path);
-    virtual void ReleaseChildren();
-
-    CGameLevel(class CWap* owner, i32 id, i32 flags);
-
-    void SetSpatialDefaults() {
-        m_defaultActiveGridCellSize[0] = 500;
-        m_defaultActiveGridCellSize[1] = 250;
-        m_largeActiveGridCellSize[0] = 1000;
-        m_largeActiveGridCellSize[1] = 1000;
-        m_smallActiveGridCellSize[0] = 250;
-        m_smallActiveGridCellSize[1] = 125;
-        m_defaultActiveRegionSize.m_w = 1600;
-        m_defaultActiveRegionSize.m_h = 1200;
-        m_largeActiveRegionSize.m_w = 2560;
-        m_largeActiveRegionSize.m_h = 1920;
-        m_smallActiveRegionSize.m_w = 768;
-        m_smallActiveRegionSize.m_h = 576;
-    }
-
-    void ResetSpatialDefaults();
-
-    static i32 PointInBounds(const LevelCoordRect* r, i32 x, i32 y);
-
-    TileCollisionKind LookupTile(i32 x, i32 y);
-
-    i32 ActivateVisibleObjectsOnMainPlane();
-    i32 DeactivateDistantObjectsOnMainPlane();
-    void MainPlaneNotify();
-
-    void UpdatePlaneViewports(LevelCoordRect* coords);
-
-    i32 ValidateAllPlanes(char* errOut);
-
-    i32 SetViewportSizeAndUpdatePlanes(i32 w, i32 h);
-
-    void SyncToMainIndex(CVirtPage* visitor);
-
-    void SyncAfterMainIndex(CVirtPage* visitor);
-
-    void ResetMainPlane();
-
-    i32 DispatchMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags);
-
-    i32 MoveGrounded(CDynamic* target, i32 destX, i32 destY, i32 moveFlags);
-    i32 MoveRising(CDynamic* target, i32 destX, i32 destY, i32 moveFlags);
-    i32 MoveFalling(CDynamic* target, i32 destX, i32 destY, i32 moveFlags);
-    i32 MoveClimbing(CDynamic* target, i32 destX, i32 destY, i32 moveFlags);
-
-    CLevelPlane* FindPlaneByName(const char* name);
-
-    i32 MoveToward(CDynamic* target, i32 destX, i32 destY, i32 moveFlags);
-
-    TileCollisionKind ProbeColumn(CDynamic* target, i32 dx);
-
-    i32 WalkColumnDown(CDynamic* target, i32 unused);
-
-    i32 ProbeHeadSoft(CDynamic* target, i32 dy);
-
-    TileCollisionKind ProbeFeetKind(CDynamic* target, i32 dx);
-
-    i32 ProbeSpanHard(CDynamic* target, i32 x, i32 off);
-
-    void NotifyAllPlanes();
-
-    i32 CanSaveName(CArchiver* s);
-    i32 CanLoadName(CArchiver* s);
-
-    void VisitVisible(CVirtPage* visitor, CDynamicMgr* ctx);
-
-    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
-
-    i32 SaveName(CArchiver* sink);
-    i32 LoadName(CArchiver* sink);
-
-    i32 MoveAxisAligned(CDynamic* t, i32 x, i32 y, i32 flags);
-    i32 ApplyMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags);
-
-    i32 MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags);
-    i32 MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags);
-    i32 MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags);
-    i32 MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags);
-
-    i32 BroadPhase(CDynamic* t, i32 candX, i32 candY);
-
-public:
-    CLevelPlane*
-    ReadObjectPlane(i32 w, i32 h, i32 tileW, i32 tileH, i32 depthX, i32 depthY, const char* name);
+    TileCollisionKind GetTileAtFeet(CDynamic* object, i32 deltaX);
+    TileCollisionKind GetTileAtHead(CDynamic* object, i32 deltaX);
+    b32 IsOnGround(CDynamic* object, i32 deltaX);
+    b32 IsOnFloor(CDynamic* object, i32 deltaX);
+    b32 IsSolidAbove(CDynamic* object, i32 deltaY);
+    b32 IsRowClear(i32 startX, i32 y, i32 endX, i32 step);
+    b32 DropToFloor(CDynamic* object, i32 unused);
 
 private:
-    CLevelPlane* ReadPlane(const WwdPlaneHeader* planeData, const char* blockBase, RECT* bounds);
+    b32 CanSave(CArchiver* ar);
+    b32 Save(CArchiver* ar);
+    b32 Load(CArchiver* ar);
+    b32 CanLoad(CArchiver* ar);
 
+    CLevelPlane* ReadPlane(const WwdPlaneHeader* header, const char* block, RECT* unused);
+    i32 ReadImageSets(const WwdTileDescTable* table, char* cursor);
     CTileImageSet* ReadImageSet(WwdTileImageRecord* record);
 
-    i32 StepAxisLo(CDynamic* t, i32 destX, i32 destY, i32* outX, i32 moveFlags);
-    i32 StepAxisHi(CDynamic* t, i32 destX, i32 destY, i32* outX, i32 moveFlags);
-    i32 ResolveCeilingCollision(CDynamic* t, i32 destX, i32 destY, i32 moveFlags);
-    i32 ClampSpan(i32 lo, i32 hi, i32* outLo, i32* outHi);
-    i32 HoldMove(CDynamic* t, CDynamic* carrier, i32 destX, i32 destY, i32 moveFlags);
-    i32 FreeMove(CDynamic* t, i32 destX, i32 destY, i32 moveFlags);
-    i32 TryLandOnPlatform(CDynamic* object, i32 destX, i32 destY, i32* outLandingY, i32 moveFlags);
-    i32 ResolveFloorCollision(CDynamic* t, i32 destX, i32 destY, i32 moveFlags);
-    i32 SpanCheck(i32 x, i32 yEndExclusive, i32 yBegin, i32* outY);
-    TileCollisionKind AxisProbe(i32 coord, i32 limit);
+    b32 RemovePlane(i32 index);
+    b32 MovePlane(i32 from, i32 to);
+    void ResetMainPlane();
 
-    i32 CanLandOnPlatform(
+    void DrawThroughMainPlane(CVirtPage* target);
+    void DrawAfterMainPlane(CVirtPage* target);
+
+    TileCollisionKind AxisProbe(i32 x, i32 y);
+    b32 GetTileSpan(i32 x, i32 y, i32* left, i32* right);
+
+    i32 DispatchMove(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
+    i32 MoveGrounded(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
+    i32 MoveRising(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
+    i32 MoveFalling(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
+    i32 MoveClimbing(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
+
+    i32 ResolveRightCollision(CDynamic* object, i32 destX, i32 destY, i32* x, i32 moveFlags);
+    i32 ResolveLeftCollision(CDynamic* object, i32 destX, i32 destY, i32* x, i32 moveFlags);
+    i32 ResolveFloorCollision(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
+    i32 ResolveCeilingCollision(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
+    b32 FindFloor(CDynamic* object, i32 x, i32 y, i32* floorY);
+    b32 FindCeiling(CDynamic* object, i32 x, i32 y, i32* ceilingY);
+    i32 StopAtCeiling(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
+    i32 CheckFooting(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
+
+    i32 ClimbUp(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
+    i32 ClimbDown(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
+    b32 IsTouchingClimb(CDynamic* object, i32 x, i32 y);
+    b32 IsClimbTop(i32 x, i32 y);
+    b32 FindClimbTop(i32 x, i32 endY, i32 startY, i32* topY);
+    b32 FindClimbAbove(CDynamic* object, i32 x, i32 y, i32* climbX, i32 moveFlags);
+    b32 FindClimbBelow(CDynamic* object, i32 x, i32 y, i32* climbX, i32 moveFlags);
+
+    b32 TryLandOnPlatform(CDynamic* object, i32 destX, i32 destY, i32* landingY, i32 moveFlags);
+    b32 CanLandOnPlatform(
         CDynamic* object,
         CDynamic* platform,
         i32 destX,
         i32 destY,
-        i32* outLandingY,
+        i32* landingY,
         i32 moveFlags
     );
+    b32 IsOnPlatform(CDynamic* object, CDynamic* platform, i32 destX, i32 destY, i32 moveFlags);
 
-    i32 ReadImageSets(const u32* dir, char* cursor);
-
-    i32 RemovePlane(i32 index);
-
-    i32 MovePlane(i32 from, i32 to);
-
-    i32 ScanSpanTop(CDynamic* t, i32 x, i32 y, i32 unused);
-    i32 SnapFloorDown(CDynamic* t, i32 x, i32 y, i32* out);
-    i32 SnapCeilUp(CDynamic* t, i32 x, i32 y, i32* out);
-    i32 ResolveMoveDown(CDynamic* t, i32 x, i32 y, i32 flags);
-    i32 ResolveMoveUp(CDynamic* t, i32 x, i32 y, i32 flags);
-    i32 StepGroundDown(CDynamic* t, i32 x, i32 y, i32* out, i32 flags);
-    i32 StepGroundUp(CDynamic* t, i32 x, i32 y, i32* out, i32 flags);
-    i32 ProbeStepEdge(i32 x, i32 y);
-    i32 ProbeFootSoft(CDynamic* t, i32 dx);
-    i32 ProbeFootBlocked(CDynamic* t, i32 dx);
-    i32 ScanRowSpan(i32 x0, i32 y, i32 x1, i32 step);
+    i32 ApplyMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags);
+    i32 MoveAxisAligned(CDynamic* t, i32 x, i32 y, i32 flags);
+    i32 MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags);
+    i32 MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags);
+    i32 MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags);
+    i32 MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags);
+    b32 BroadPhase(CDynamic* t, i32 candX, i32 candY);
 
     i32 ResolveRightX(CDynamic* t, i32 x, i32 y);
     i32 ResolveLeftX(CDynamic* t, i32 x, i32 y);
@@ -258,21 +254,16 @@ private:
     i32 BacktrackTopY(CDynamic* t, i32 x, i32 y);
 
 public:
-    CLevelPlane* GetPlane(i32 index) {
-        return (index >= 0 && index < m_planes.GetSize())
-                   ? static_cast<CLevelPlane*>(m_planes[index])
-                   : NULL;
-    }
-
     LevelCoordRect m_viewportRect;
-    CObArray m_array20;
+    // @identity-TODO: constructed and destroyed with the level; nothing fills or reads it.
+    CObArray m_unusedArray;
     CObArray m_planes;
     CObArray m_imageSets;
     CLevelPlane* m_mainPlane;
     i32 m_mainIndex;
     i32 m_maxStepX;
     i32 m_maxStepY;
-    char m_levelName[0xac - 0x6c];
+    char m_levelName[64];
     u32 m_checksum;
 
     i32 m_defaultActiveGridCellSize[2];
@@ -285,31 +276,16 @@ public:
     WwdHeader m_header;
 };
 
-#define DRAW_PLANES_THROUGH_MAIN(visitor, index)                                                   \
-    i32 index = 0;                                                                                 \
-    if (m_mainIndex >= 0) {                                                                        \
-        do {                                                                                       \
-            (static_cast<CLevelPlane*>(m_planes.GetAt(index)))->Draw(visitor);                     \
-            ++index;                                                                               \
-        } while (index <= m_mainIndex);                                                            \
-    }
+RVA(0x000d53a0, 0x19)
+inline i32 CLevelPlane::GetTileHandle(i32 tileX, i32 tileY) {
+    i32 index = m_tileRowOffsets[tileY] + tileX;
+    return m_tileHandles[index];
+}
 
-#define DRAW_PLANES_AFTER_MAIN(visitor, index)                                                     \
-    i32 index = m_mainIndex + 1;                                                                   \
-    if (index < m_planes.GetSize()) {                                                              \
-        do {                                                                                       \
-            (static_cast<CLevelPlane*>(m_planes.GetAt(index)))->Draw(visitor);                     \
-            ++index;                                                                               \
-        } while (index < m_planes.GetSize());                                                      \
-    }
-
-#define RESET_MAIN_PLANE_SELECTION(index)                                                          \
-    m_mainIndex = -1;                                                                              \
-    m_mainPlane = NULL;                                                                            \
-    for (i32 index = 0; index < m_planes.GetSize(); index++) {                                     \
-        static_cast<CLevelPlane*>(m_planes.GetAt(index))                                           \
-            ->ClearFlags(IDX(WWD_PLANE_FLAG_MAIN_PLANE));                                          \
-    }
+RVA(0x001611e0, 0x82)
+inline CGameLevel::~CGameLevel() {
+    Unload();
+}
 
 #define RELEASE_LEVEL_CHILDREN                                                                     \
     i32 i;                                                                                         \

@@ -4885,11 +4885,6 @@ b32 CPlay::AddObjects() {
     return true;
 }
 
-RVA(0x000d53a0, 0x19)
-i32 CLevelPlane::GetTileHandle(i32 tileX, i32 tileY) {
-    return m_tileHandles[m_tileRowOffsets[tileY] + tileX];
-}
-
 RVA(0x000d53d0, 0x466)
 b32 CPlay::BuildRockAndCoveredPowerupLogics() {
     CObList* objects = m_world->ChildGroup()->GetList();

@@ -23,6 +23,10 @@ platform = "win32"
 [flags]
 c        = ["/nologo", "/c", "/O2", "/MT"]
 cpp      = ["/nologo", "/c", "/O2", "/MT", "/GX"]
+# Retail's gamelevel unit holds an uncalled body of each small function that its
+# callers expand (ClimbUp, FindFloor, IsTouchingClimb, Save, Load, ...): cl 5.0
+# expands functions not marked inline, and still emits them, only under /Ob2.
+cpp-ob2  = ["/nologo", "/c", "/O2", "/Ob2", "/MT", "/GX"]
 cpp-rtti = ["/nologo", "/c", "/O2", "/MT", "/GX", "/GR"]
 # Retail's movinglogic unit has ZERO EH frames while every sibling has them:
 # it was compiled with RTTI but without /GX (proven by insn_count --eh).
@@ -409,7 +413,7 @@ pch = "gruntz"
 [[unit]]
 unit = "gamelevel"
 source = "src/Gruntz/GameLevel.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]

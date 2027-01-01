@@ -1,0 +1,3 @@
+rva	unit	function	lost_max	cur	cause
+0x160080	gamelevel	?IsOnGround@CGameLevel@@QAEHPAVCDynamic@@H@Z	100.0000	99.9863	edited: calls of the tile probe in place of its macro; same bytes as before the edit, which was at 99.9863: two loads in the other order
+0x160450	gamelevel	?IsSolidAbove@CGameLevel@@QAEHPAVCDynamic@@H@Z	100.0000	99.9770	edited: one call of the tile probe in place of its macro; same bytes as before the edit, which was at 99.9770: two loads in the other order

@@ -34,19 +34,71 @@
 RVA(0x0015ccd0, 0x118)
 CGameLevel::CGameLevel(CWap* owner, i32 id, i32 flags)
     : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
+    m_viewportRect.left = COORD_UNSET;
+    m_mainPlane = NULL;
+    m_mainIndex = -1;
+    m_maxStepX = 64;
+    m_maxStepY = 64;
+    m_checksum = 0;
+    SetSpatialDefaults();
+}
 
-    m_maxStepX = 0x40;
-    m_maxStepY = 0x40;
+RVA(0x0015cdf0, 0xb8)
+b32 CGameLevel::LoadFileWithViewport(const char* path, LevelCoordRect* viewport) {
+    m_viewportRect = *viewport;
+    SetSpatialDefaults();
+    if (!LoadFromFile(path)) {
+        Unload();
+        return false;
+    }
+    return true;
+}
+
+RVA(0x0015ceb0, 0xb8)
+b32 CGameLevel::LoadSourceWithViewport(CRezItm* source, LevelCoordRect* viewport) {
+    m_viewportRect = *viewport;
+    SetSpatialDefaults();
+    if (!LoadFromSource(source)) {
+        Unload();
+        return false;
+    }
+    return true;
+}
+
+RVA(0x0015cf70, 0xb8)
+b32 CGameLevel::LoadWwdWithViewport(WwdHeader* hdr, LevelCoordRect* viewport) {
+    m_viewportRect = *viewport;
+    SetSpatialDefaults();
+    if (!LoadWwd(hdr)) {
+        Unload();
+        return false;
+    }
+    return true;
+}
+
+RVA(0x0015d030, 0x92)
+b32 CGameLevel::SetViewportSize(i32 w, i32 h) {
+    SetLevelViewport(&m_viewportRect, w, h);
+    SetSpatialDefaults();
+    return true;
+}
+
+RVA(0x0015d0d0, 0x99)
+b32 CGameLevel::SetViewportRect(LevelCoordRect* viewport) {
+    m_viewportRect = *viewport;
+    SetSpatialDefaults();
+    return true;
+}
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x0015d170, 0x73)
+void CGameLevel::SetSpatialDefaults() {
+    m_defaultActiveGridCellSize[0] = 500;
     m_defaultActiveGridCellSize[1] = 250;
     m_largeActiveGridCellSize[0] = 1000;
     m_largeActiveGridCellSize[1] = 1000;
     m_smallActiveGridCellSize[0] = 250;
-
-    m_viewportRect.left = COORD_UNSET;
-    m_mainPlane = NULL;
-    m_mainIndex = -1;
-    m_checksum = 0;
-    m_defaultActiveGridCellSize[0] = 500;
     m_smallActiveGridCellSize[1] = 125;
     m_defaultActiveRegionSize.m_w = 1600;
     m_defaultActiveRegionSize.m_h = 1200;
@@ -54,60 +106,6 @@ CGameLevel::CGameLevel(CWap* owner, i32 id, i32 flags)
     m_largeActiveRegionSize.m_h = 1920;
     m_smallActiveRegionSize.m_w = 768;
     m_smallActiveRegionSize.m_h = 576;
-}
-
-RVA(0x0015cdf0, 0xb8)
-i32 CGameLevel::LoadFileWithCoords(const char* path, LevelCoordRect* coords) {
-    m_viewportRect = *coords;
-    SetSpatialDefaults();
-    if (LoadFromFile(path) == 0) {
-        Unload();
-        return 0;
-    }
-    return 1;
-}
-
-RVA(0x0015ceb0, 0xb8)
-i32 CGameLevel::LoadSourceWithCoords(CRezItm* src, LevelCoordRect* coords) {
-    m_viewportRect = *coords;
-    SetSpatialDefaults();
-    if (LoadFromSource(src) == 0) {
-        Unload();
-        return 0;
-    }
-    return 1;
-}
-
-RVA(0x0015cf70, 0xb8)
-i32 CGameLevel::LoadWwdWithCoords(WwdHeader* hdr, LevelCoordRect* coords) {
-    m_viewportRect = *coords;
-    SetSpatialDefaults();
-    if (LoadWwd(hdr) == 0) {
-        Unload();
-        return 0;
-    }
-    return 1;
-}
-
-RVA(0x0015d030, 0x92)
-i32 CGameLevel::SetViewportSize(i32 w, i32 h) {
-    SetLevelViewport(&m_viewportRect, w, h);
-    SetSpatialDefaults();
-    return 1;
-}
-
-RVA(0x0015d0d0, 0x99)
-i32 CGameLevel::SetViewportRect(LevelCoordRect* coords) {
-    m_viewportRect = *coords;
-    SetSpatialDefaults();
-    return 1;
-}
-
-// @dead-code
-// Zero-ref: retail has no caller or address-taking reference.
-RVA(0x0015d170, 0x73)
-void CGameLevel::ResetSpatialDefaults() {
-    SetSpatialDefaults();
 }
 
 RVA(0x0015d1f0, 0x87)
@@ -121,156 +119,106 @@ void CGameLevel::Unload() {
 
 // @early-stop
 RVA(0x0015d280, 0x279)
-i32 CGameLevel::LoadWwd(WwdHeader* hdr) {
+b32 CGameLevel::LoadWwd(WwdHeader* hdr) {
     ReleaseChildren();
 
-    WwdHeader* source = hdr;
-    if (source->m_headerSize > sizeof(*source)) {
-        return 0;
+    WwdHeader* header = hdr;
+    if (header->m_headerSize > sizeof(*header)) {
+        return false;
     }
 
-    m_header = *source;
+    m_header = *header;
 
-    // Byte-forced view of packed WWD storage.
-    char* block = reinterpret_cast<char*>(source);
-    Bytef* ehAlloc = NULL;
-
-    u32* pflags = &source->m_flags;
-
-    if (*pflags & IDX(WWD_FLAG_COMPRESS)) {
-        u32 capacity = source->m_mainBlockLength + source->m_headerSize + 0x20;
-        Bytef* buf = new Bytef[capacity + 0x20];
-        if (buf == NULL) {
-            return 0;
+    Bytef* inflated = NULL;
+    u32* flags = &header->m_flags;
+    if (*flags & IDX(WWD_FLAG_COMPRESS)) {
+        u32 size = header->m_mainBlockLength + header->m_headerSize + 32;
+        Bytef* buffer = new Bytef[size + 32];
+        if (buffer == NULL) {
+            return false;
         }
 
         // Byte-forced view of packed WWD storage.
-        hdr = reinterpret_cast<WwdHeader*>(InflateMainBlock(source, buf, capacity));
+        hdr = reinterpret_cast<WwdHeader*>(InflateMainBlock(header, buffer, size));
         if (hdr == NULL) {
-            delete[] buf;
-            return 0;
+            delete[] buffer;
+            return false;
         }
-        // Byte-forced view of packed WWD storage.
-        block = reinterpret_cast<char*>(hdr);
-        ehAlloc = buf;
+        inflated = buffer;
     }
 
-    strcpy(m_levelName, source->m_levelName);
-    m_flags = *pflags;
-    m_checksum = source->m_checksum;
-
-    i32 result = 0;
+    strcpy(m_levelName, header->m_levelName);
+    m_flags = *flags;
+    m_checksum = header->m_checksum;
 
     // Byte-forced view of packed WWD storage.
-    const WwdPlaneHeader* planeData =
-        reinterpret_cast<const WwdPlaneHeader*>(block + source->m_planesOffset);
-
-    for (u32 i = 0; i < source->m_numPlanes; ++i, ++planeData) {
-        if (ReadPlane(planeData, block, &m_viewportRect) == NULL) {
-            goto fail;
-        }
-    }
-
-    if (source->m_tileDescriptionsOffset > 0) {
-
-        WwdTileDescTable* rec = // Byte-forced view of packed WWD storage.
-            reinterpret_cast<WwdTileDescTable*>(block + source->m_tileDescriptionsOffset);
-        char* elem = rec->m_descriptors;
-        if (elem == NULL) {
-            result = -1;
-        } else if (rec == NULL) {
-            result = -1;
-        } else {
-            i32 n = 0;
-            i32 j = 0;
-            while (static_cast<u32>(j) < rec->m_count) {
-                RecordBytes<WwdTileImageRecord> record;
-                record.m_chars = elem;
-                CTileImageSet* set = ReadImageSet(record.m_rec);
-                if (set == NULL) {
-                    result = -1;
-                    goto check_result;
-                }
-                ++n;
-                elem += set->GetStride();
-                m_imageSets.SetAtGrow(j, static_cast<CObject*>(set));
-                ++j;
+    char* block = reinterpret_cast<char*>(hdr);
+    const WwdPlaneHeader* planeHeader =
+        reinterpret_cast<const WwdPlaneHeader*>(block + header->m_planesOffset);
+    for (u32 i = 0; i < header->m_numPlanes; i++, planeHeader++) {
+        if (ReadPlane(planeHeader, block, &m_viewportRect) == NULL) {
+            if (inflated != NULL) {
+                delete[] inflated;
             }
-            result = n;
-        }
-    check_result:
-        if (result < 0) {
-            goto fail;
+            return false;
         }
     }
 
-    {
-        i32 startX = source->m_startX;
-        i32 startY = source->m_startY;
-        CLevelPlane* mp = m_mainPlane;
-        mp->SetScrollPosition(startX, startY);
-
-        i32 ox = m_mainPlane->GetScrollPixelX();
-        i32 oy = m_mainPlane->GetScrollPixelY();
-        i32 i2 = 0;
-        while (i2 < m_planes.GetSize()) {
-            if (i2 != m_mainIndex) {
-                CLevelPlane* p = static_cast<CLevelPlane*>(m_planes[i2]);
-                p->SetScrollPosition(ox, oy);
+    if (header->m_tileDescriptionsOffset > 0) {
+        // Byte-forced view of packed WWD storage.
+        WwdTileDescTable* table =
+            reinterpret_cast<WwdTileDescTable*>(block + header->m_tileDescriptionsOffset);
+        if (ReadImageSets(table, table->m_descriptors) < 0) {
+            if (inflated != NULL) {
+                delete[] inflated;
             }
-            ++i2;
+            return false;
         }
     }
 
-    if (ehAlloc != NULL) {
-        delete[] ehAlloc;
-    }
-    return 1;
+    SetScrollPosition(header->m_startX, header->m_startY);
 
-fail:
-    if (ehAlloc != NULL) {
-        delete[] ehAlloc;
+    if (inflated != NULL) {
+        delete[] inflated;
     }
-    return 0;
+    return true;
 }
 
 RVA(0x0015d500, 0x127)
-i32 CGameLevel::LoadFromFile(const char* path) {
+b32 CGameLevel::LoadFromFile(const char* path) {
     CFile file;
-
-    if (!file.Open(path, CFile::modeRead, NULL)) {
-        return 0;
+    if (!file.Open(path, CFile::modeRead)) {
+        return false;
     }
 
-    RecordBytes<WwdHeader> fileData;
-    fileData.m_bytes = new u8[file.GetLength()];
-    if (!fileData.m_bytes) {
-        return 0;
+    RecordBytes<WwdHeader> data;
+    data.m_bytes = new u8[file.GetLength()];
+    if (data.m_bytes == NULL) {
+        return false;
     }
 
-    file.Read(fileData.m_bytes, file.GetLength());
-    if (LoadWwd(fileData.m_rec) == 0) {
-        delete[] fileData.m_bytes;
-        return 0;
+    file.Read(data.m_bytes, file.GetLength());
+    if (!LoadWwd(data.m_rec)) {
+        delete[] data.m_bytes;
+        return false;
     }
-    delete[] fileData.m_bytes;
-    return 1;
+    delete[] data.m_bytes;
+    return true;
 }
 
 RVA(0x0015d630, 0x41)
-i32 CGameLevel::LoadFromSource(CRezItm* source) {
-    u8* handle = source->Load();
-    if (handle == NULL) {
-        return 0;
+b32 CGameLevel::LoadFromSource(CRezItm* source) {
+    void* data = source->Load();
+    if (data == NULL) {
+        return false;
     }
 
-    // Byte-forced view of packed WWD storage.
-    if (LoadWwd(static_cast<WwdHeader*>(static_cast<void*>(handle))) == 0) {
+    if (!LoadWwd(static_cast<WwdHeader*>(data))) {
         source->UnLoad();
-        return 0;
+        return false;
     }
     source->UnLoad();
-    return 1;
+    return true;
 }
 
 RVA(0x0015d680, 0x71)
@@ -281,51 +229,44 @@ void CGameLevel::ReleaseChildren() {
 }
 
 RVA(0x0015d700, 0x81)
-i32 CGameLevel::SetViewportSizeAndUpdatePlanes(i32 w, i32 h) {
+b32 CGameLevel::SetViewportSizeAndUpdatePlanes(i32 w, i32 h) {
     if (w <= 0) {
-        return 0;
+        return false;
     }
     if (h <= 0) {
-        return 0;
+        return false;
     }
-    i32 maxX = w - 1;
-    i32 maxY = h - 1;
-    LevelCoordRect rect;
-    SET_RECT_COMPONENTS(rect, 0, 0, maxX, maxY);
-    m_viewportRect = rect;
-    i32 i = 0;
-    if (m_planes.GetSize() > 0) {
-        do {
-            (static_cast<CLevelPlane*>(m_planes.GetAt(i)))->SetViewportRect(&rect);
-            ++i;
-        } while (i < m_planes.GetSize());
-    }
-    return 1;
+    i32 right = w - 1;
+    i32 bottom = h - 1;
+    LevelCoordRect viewport;
+    SET_RECT_COMPONENTS(viewport, 0, 0, right, bottom);
+    UpdatePlaneViewports(&viewport);
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015d790, 0x8b)
-i32 CGameLevel::ReadImageSets(const u32* dir, char* cursor) {
+i32 CGameLevel::ReadImageSets(const WwdTileDescTable* table, char* cursor) {
     if (cursor == NULL) {
         return -1;
     }
-    if (dir == NULL) {
+    if (table == NULL) {
         return -1;
     }
-    i32 n = 0;
-    for (i32 i = 0; static_cast<u32>(i) < dir[2]; i++) {
+    i32 count = 0;
+    for (u32 i = 0; i < table->m_count; i++) {
         RecordBytes<WwdTileImageRecord> record;
         record.m_chars = cursor;
         CTileImageSet* set = ReadImageSet(record.m_rec);
         if (set == NULL) {
             return -1;
         }
-        n++;
+        count++;
         cursor += set->GetStride();
-        m_imageSets.SetAtGrow(i, static_cast<CObject*>(set));
+        m_imageSets.SetAtGrow(i, set);
     }
-    return n;
+    return count;
 }
 
 RVA(0x0015d820, 0xa3)
@@ -348,684 +289,605 @@ CTileImageSet* CGameLevel::ReadImageSet(WwdTileImageRecord* record) {
             return NULL;
     }
 
-    if (set->Parse(record) == 0) {
-        if (set != NULL) {
-            delete set;
-        }
+    if (!set->Parse(record)) {
+        delete set;
         return NULL;
     }
     return set;
 }
 
 RVA(0x0015d8d0, 0xc3)
-CLevelPlane* CGameLevel::ReadPlane(const WwdPlaneHeader* planeData, const char* blockBase, RECT*) {
+CLevelPlane* CGameLevel::ReadPlane(const WwdPlaneHeader* header, const char* block, RECT*) {
     CLevelPlane* plane = new CLevelPlane(GetWorld(), m_planes.GetSize(), 0);
-
-    if (plane->Read(planeData, blockBase, &m_viewportRect) == 0) {
-        if (plane) {
-            delete plane;
-        }
+    if (!plane->Read(header, block, &m_viewportRect)) {
+        delete plane;
         return NULL;
     }
 
-    // Keep the size read at the call site; Add's local changes register lifetimes.
-    m_planes.SetAtGrow(m_planes.GetSize(), static_cast<CObject*>(plane));
-
+    m_planes.SetAtGrow(m_planes.GetSize(), plane);
     if (HAS(static_cast<WwdPlaneFlags>(plane->m_flags), WWD_PLANE_FLAG_MAIN_PLANE)) {
         m_mainPlane = plane;
         m_mainIndex = m_planes.GetUpperBound();
     }
-
     return plane;
 }
 
 RVA(0x0015d9a0, 0xdc)
 CLevelPlane* CGameLevel::ReadObjectPlane(
-    i32 w,
-    i32 h,
-    i32 tileW,
-    i32 tileH,
-    i32 depthX,
-    i32 depthY,
+    i32 tileColumns,
+    i32 tileRows,
+    i32 tileWidthPx,
+    i32 tileHeightPx,
+    i32 movementXPercent,
+    i32 movementYPercent,
     const char* name
 ) {
     CLevelPlane* plane = new CLevelPlane(GetWorld(), m_planes.GetSize(), 0);
-
-    if (plane->InitGeometry(w, h, tileW, tileH, depthX, depthY, &m_viewportRect, name) == 0) {
-        if (plane) {
-            delete plane;
-        }
+    if (!plane->InitGeometry(
+            tileColumns,
+            tileRows,
+            tileWidthPx,
+            tileHeightPx,
+            movementXPercent,
+            movementYPercent,
+            &m_viewportRect,
+            name
+        )) {
+        delete plane;
         return NULL;
     }
 
-    // Keep the size read at the call site; Add's local changes register lifetimes.
-    m_planes.SetAtGrow(m_planes.GetSize(), static_cast<CObject*>(plane));
-
+    m_planes.SetAtGrow(m_planes.GetSize(), plane);
     if (HAS(static_cast<WwdPlaneFlags>(plane->m_flags), WWD_PLANE_FLAG_MAIN_PLANE)) {
         m_mainPlane = plane;
         m_mainIndex = m_planes.GetUpperBound();
     }
-
     return plane;
 }
 
 RVA(0x0015da80, 0x47)
-void CGameLevel::UpdatePlaneViewports(LevelCoordRect* coords) {
-    m_viewportRect = *coords;
+void CGameLevel::UpdatePlaneViewports(LevelCoordRect* viewport) {
+    m_viewportRect = *viewport;
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
-        (static_cast<CLevelPlane*>(m_planes[i]))->SetViewportRect(coords);
+        static_cast<CLevelPlane*>(m_planes[i])->SetViewportRect(viewport);
     }
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015dad0, 0x2c)
-void CGameLevel::SyncToMainIndex(CVirtPage* visitor){DRAW_PLANES_THROUGH_MAIN(visitor, i)}
+void CGameLevel::DrawThroughMainPlane(CVirtPage* target) {
+    for (i32 i = 0; i <= m_mainIndex; i++) {
+        static_cast<CLevelPlane*>(m_planes[i])->Draw(target);
+    }
+}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015db00, 0x2e)
-void CGameLevel::SyncAfterMainIndex(CVirtPage* visitor){DRAW_PLANES_AFTER_MAIN(visitor, i)}
+void CGameLevel::DrawAfterMainPlane(CVirtPage* target) {
+    for (i32 i = m_mainIndex + 1; i < m_planes.GetSize(); i++) {
+        static_cast<CLevelPlane*>(m_planes[i])->Draw(target);
+    }
+}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015db30, 0xae)
-i32 CGameLevel::RemovePlane(i32 index) {
-    CLevelPlane* p = GetPlane(index);
-    if (p == NULL) {
-        return 0;
+b32 CGameLevel::RemovePlane(i32 index) {
+    CLevelPlane* plane = GetPlane(index);
+    if (plane == NULL) {
+        return false;
     }
-    b32 wasMain = HAS(static_cast<WwdPlaneFlags>(p->m_flags), WWD_PLANE_FLAG_MAIN_PLANE);
-    delete p;
-    m_planes.RemoveAt(index, 1);
+    b32 wasMain = HAS(static_cast<WwdPlaneFlags>(plane->m_flags), WWD_PLANE_FLAG_MAIN_PLANE);
+    delete plane;
+    m_planes.RemoveAt(index);
     if (wasMain) {
         i32 last = m_planes.GetUpperBound();
-        CLevelPlane* lp = GetPlane(last);
-        if (lp != NULL) {
-            RESET_MAIN_PLANE_SELECTION(i)
+        plane = GetPlane(last);
+        if (plane != NULL) {
+            ResetMainPlane();
             m_mainIndex = last;
-            m_mainPlane = lp;
-            lp->AddFlags(IDX(WWD_PLANE_FLAG_MAIN_PLANE));
+            m_mainPlane = plane;
+            plane->AddFlags(IDX(WWD_PLANE_FLAG_MAIN_PLANE));
         }
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015dbe0, 0x70)
-i32 CGameLevel::MovePlane(i32 from, i32 to) {
+b32 CGameLevel::MovePlane(i32 from, i32 to) {
     if (from >= 0 && to < m_planes.GetSize()) {
         if (from == to) {
-            return 1;
+            return true;
         }
-        CLevelPlane* el = GetPlane(from);
-        if (el != NULL) {
-            m_planes.RemoveAt(from, 1);
-            m_planes.InsertAt(to, static_cast<CObject*>(el), 1);
-            if (el == m_mainPlane) {
+        CLevelPlane* plane = GetPlane(from);
+        if (plane != NULL) {
+            m_planes.RemoveAt(from);
+            m_planes.InsertAt(to, plane);
+            if (plane == m_mainPlane) {
                 m_mainIndex = to;
             }
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015dc50, 0x33)
-void CGameLevel::ResetMainPlane(){RESET_MAIN_PLANE_SELECTION(i)}
+void CGameLevel::ResetMainPlane() {
+    m_mainIndex = -1;
+    m_mainPlane = NULL;
+    for (i32 i = 0; i < m_planes.GetSize(); i++) {
+        static_cast<CLevelPlane*>(m_planes[i])->ClearFlags(IDX(WWD_PLANE_FLAG_MAIN_PLANE));
+    }
+}
 
 RVA(0x0015dc90, 0x141)
-void CGameLevel::VisitVisible(CVirtPage* visitor, CDynamicMgr* ctx) {
+void CGameLevel::VisitVisible(CVirtPage* target, CDynamicMgr* objects) {
+    CObList* list = objects->GetList();
 
-    CObList* chain = ctx->GetList();
+    if ((m_flags & IDX(WWD_FLAG_USE_Z_COORDS)) && list != NULL && GetPlane(0) != NULL) {
+        GetPlane(0)->Draw(target);
+        POSITION pos = list->GetHeadPosition();
 
-    if ((m_flags & IDX(WWD_FLAG_USE_Z_COORDS)) && chain != NULL && GetPlane(0) != NULL) {
-        GetPlane(0)->Draw(visitor);
-        POSITION pos = chain->GetHeadPosition();
-
-        i32 i = 1;
-        if (m_planes.GetSize() > i) {
-            do {
-                CLevelPlane* p = GetPlane(i);
-                i32 zBound = p->m_zCoord;
-                i32 blocked = 0;
-                while (pos != NULL && blocked == 0) {
-                    POSITION cur = pos;
-                    CDynamic* pl = ctx->NextChild(pos);
-                    if (pl->GetSortKey() < zBound) {
-                        pl->Render(visitor);
-                    } else {
-                        pos = cur;
-                        blocked = 1;
-                    }
+        for (i32 i = 1; i < m_planes.GetSize(); i++) {
+            i32 planeZ = GetPlane(i)->m_zCoord;
+            b32 reachedPlane = false;
+            while (pos != NULL && !reachedPlane) {
+                POSITION current = pos;
+                CDynamic* object = objects->NextChild(pos);
+                if (object->GetSortKey() < planeZ) {
+                    object->Render(target);
+                } else {
+                    pos = current;
+                    reachedPlane = true;
                 }
-
-                GetPlane(i)->Draw(visitor);
-                ++i;
-            } while (i < m_planes.GetSize());
+            }
+            GetPlane(i)->Draw(target);
         }
 
         while (pos != NULL) {
-            ctx->NextChild(pos)->Render(visitor);
+            objects->NextChild(pos)->Render(target);
         }
         return;
     }
 
-    DRAW_PLANES_THROUGH_MAIN(visitor, idx)
-    ctx->RenderChildren(visitor);
-    DRAW_PLANES_AFTER_MAIN(visitor, j)
+    DrawThroughMainPlane(target);
+    objects->RenderChildren(target);
+    DrawAfterMainPlane(target);
 }
 
 RVA(0x0015dde0, 0x5c)
 CLevelPlane* CGameLevel::FindPlaneByName(const char* name) {
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
-        CLevelPlane* p = GetPlane(i);
-        if (stricmp(name, p->m_planeName) == 0) {
-            return static_cast<CLevelPlane*>(p);
+        CLevelPlane* plane = GetPlane(i);
+        if (stricmp(name, plane->m_planeName) == 0) {
+            return plane;
         }
     }
     return NULL;
 }
 
 RVA(0x0015de40, 0x164)
-i32 CGameLevel::MoveToward(CDynamic* target, i32 destX, i32 destY, i32 moveFlags) {
-    i32 step = m_maxStepX;
-
-    i32 flags;
-    if (IsWithinStep(target->m_screenX, destX, step)
-        && IsWithinStep(target->m_screenY, destY, m_maxStepY)) {
-        flags = DispatchMove(target, destX, destY, moveFlags);
-    } else if (target->m_flags & IDX(WWD_GAME_OBJECT_FLAG_ON_CARRIER)) {
-        flags = DispatchMove(target, destX, destY, moveFlags);
-    } else {
-        MoveMode kind = target->GetMoveMode();
-        if (kind == MOVE_DIRECT) {
-            flags = DispatchMove(target, destX, destY, moveFlags);
-        } else {
-            b32 ok = true;
-            i32 goalX = destX;
-            destX = SignedStepToward(target->m_screenX, goalX, step);
-            step = SignedStepToward(target->m_screenY, destY, m_maxStepY);
-            do {
-                i32 nx = StepTowardGoal(target->m_screenX, destX, goalX);
-                i32 ny = StepTowardGoal(target->m_screenY, step, destY);
-
-                flags = DispatchMove(target, nx, ny, moveFlags);
-
-                if (target->GetMoveMode() != kind) {
-                    ok = false;
-                } else if ((flags & IDX(MOVE_RESULT_TILE_COLLISION)) != 0) {
-                    ok = false;
-                } else if (target->m_screenX == goalX && target->m_screenY == destY) {
-                    ok = false;
-                } else if ((flags & IDX(MOVE_RESULT_NO_POSITION_CHANGE)) != 0) {
-                    ok = false;
-                }
-            } while (ok != false);
-        }
+i32 CGameLevel::MoveToward(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+    if (abs(ScreenX(object) - destX) <= m_maxStepX && abs(ScreenY(object) - destY) <= m_maxStepY) {
+        return DispatchMove(object, destX, destY, moveFlags);
     }
-    return flags;
+    if (object->m_flags & IDX(WWD_GAME_OBJECT_FLAG_ON_CARRIER)) {
+        return DispatchMove(object, destX, destY, moveFlags);
+    }
+    MoveMode mode = object->GetMoveMode();
+    if (mode == MOVE_DIRECT) {
+        return DispatchMove(object, destX, destY, moveFlags);
+    }
+
+    i32 result;
+    b32 moving = true;
+    i32 goalX = destX;
+    i32 goalY = destY;
+    i32 stepX = m_maxStepX;
+    i32 stepY = m_maxStepY;
+    if (ScreenX(object) > goalX) {
+        stepX = -stepX;
+    }
+    if (ScreenY(object) > goalY) {
+        stepY = -stepY;
+    }
+    do {
+        destX = ScreenX(object) + stepX;
+        if (stepX > 0) {
+            if (destX > goalX) {
+                destX = goalX;
+            }
+        } else if (destX < goalX) {
+            destX = goalX;
+        }
+        destY = ScreenY(object) + stepY;
+        if (stepY > 0) {
+            if (destY > goalY) {
+                destY = goalY;
+            }
+        } else if (destY < goalY) {
+            destY = goalY;
+        }
+        result = DispatchMove(object, destX, destY, moveFlags);
+        if (object->GetMoveMode() != mode) {
+            moving = false;
+        } else if (result & IDX(MOVE_RESULT_TILE_COLLISION)) {
+            moving = false;
+        } else if (ScreenX(object) == goalX && ScreenY(object) == goalY) {
+            moving = false;
+        } else if (result & IDX(MOVE_RESULT_NO_POSITION_CHANGE)) {
+            moving = false;
+        }
+    } while (moving);
+    return result;
 }
 
 RVA(0x0015dfb0, 0x180)
-i32 CGameLevel::DispatchMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::DispatchMove(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     if (m_flags & 4) {
-        return ApplyMove(target, destX, destY, moveFlags);
+        return ApplyMove(object, destX, destY, moveFlags);
     }
 
     i32 result = 0;
-    MoveMode moveMode = target->GetMoveMode();
-    i32 prevX = target->m_screenX;
-    i32 prevY = target->m_screenY;
+    MoveMode mode = object->GetMoveMode();
+    i32 prevX = ScreenX(object);
+    i32 prevY = ScreenY(object);
 
-    switch (moveMode) {
+    switch (mode) {
         case MOVE_GROUNDED:
         case MOVE_GROUNDED_2:
         case MOVE_GROUNDED_5:
-            result = MoveGrounded(target, destX, destY, moveFlags);
+            result = MoveGrounded(object, destX, destY, moveFlags);
             break;
         case MOVE_RISING:
-            result = MoveRising(target, destX, destY, moveFlags);
-            if (target->GetMoveMode() == MOVE_FALLING) {
+            result = MoveRising(object, destX, destY, moveFlags);
+            if (object->GetMoveMode() == MOVE_FALLING) {
                 result |= IDX(MOVE_RESULT_TILE_TOP);
             }
             break;
         case MOVE_FALLING:
-            result = MoveFalling(target, destX, destY, moveFlags);
-            if (target->GetMoveMode() == MOVE_GROUNDED) {
+            result = MoveFalling(object, destX, destY, moveFlags);
+            if (object->GetMoveMode() == MOVE_GROUNDED) {
                 result |= IDX(MOVE_RESULT_TILE_BOTTOM);
             }
             break;
         case MOVE_AUTO_VERTICAL:
             if (destY < prevY) {
-                result = MoveRising(target, destX, destY, moveFlags);
-                if (target->GetMoveMode() == MOVE_FALLING) {
+                result = MoveRising(object, destX, destY, moveFlags);
+                if (object->GetMoveMode() == MOVE_FALLING) {
                     result |= IDX(MOVE_RESULT_TILE_TOP);
-                    target->SetMoveMode(MOVE_AUTO_VERTICAL);
+                    object->SetMoveMode(MOVE_AUTO_VERTICAL);
                 }
             } else {
-                result = MoveFalling(target, destX, destY, moveFlags);
-                if (target->GetMoveMode() == MOVE_GROUNDED) {
+                result = MoveFalling(object, destX, destY, moveFlags);
+                if (object->GetMoveMode() == MOVE_GROUNDED) {
                     result |= IDX(MOVE_RESULT_TILE_BOTTOM);
                 }
             }
             break;
         case MOVE_CLIMBING:
-            result = MoveClimbing(target, destX, destY, moveFlags);
+            result = MoveClimbing(object, destX, destY, moveFlags);
             break;
         case MOVE_DIRECT:
-            SET_SCREEN_POS(target, destX, destY);
+            SetScreenX(object, destX);
+            SetScreenY(object, destY);
             break;
     }
 
     if (result & IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_TOP | MOVE_RESULT_TILE_BOTTOM)) {
         result |= IDX(MOVE_RESULT_TILE_COLLISION);
     }
-    u32 objectFlags = target->m_flags;
+    u32 objectFlags = object->m_flags;
     if (objectFlags & IDX(WWD_GAME_OBJECT_FLAG_TOUCHED_DEATH_TILE)) {
         result |= IDX(MOVE_RESULT_DEATH_TILE);
     }
-    if (objectFlags & 0x10) {
+    if (objectFlags & IDX(WWD_GAME_OBJECT_FLAG_ON_CARRIER)) {
         result |= IDX(MOVE_RESULT_ON_CARRIER);
     }
-    if (target->m_screenX == prevX && target->m_screenY == prevY) {
+    if (ScreenX(object) == prevX && ScreenY(object) == prevY) {
         result |= IDX(MOVE_RESULT_NO_POSITION_CHANGE);
     }
     return result;
 }
 
 RVA(0x0015e130, 0x1bb)
-i32 CGameLevel::MoveGrounded(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::MoveGrounded(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
 
-    if (destX > t->m_screenX) {
-        result = StepAxisLo(t, destX, destY, &destX, moveFlags);
-    } else if (destX < t->m_screenX) {
-        result = StepAxisHi(t, destX, destY, &destX, moveFlags);
+    if (destX > ScreenX(object)) {
+        result = ResolveRightCollision(object, destX, destY, &destX, moveFlags);
+    } else if (destX < ScreenX(object)) {
+        result = ResolveLeftCollision(object, destX, destY, &destX, moveFlags);
     }
 
-    if (destY < t->m_screenY) {
-        destY = ResolveCeilingCollision(t, destX, destY, moveFlags);
+    if (destY < ScreenY(object)) {
+        destY = ResolveCeilingCollision(object, destX, destY, moveFlags);
     }
-
-    i32 bracket;
-    i32 mid;
 
     if (moveFlags & IDX(MOVE_REQUEST_PROBE_TOP)) {
-        i32 col = destX;
-        i32 limit = t->m_extent.top + destY - 1;
-        if (AxisProbe(destX, limit) == TILEKIND_CLIMB) {
-            bracket = moveFlags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB);
-            if (bracket != 0) {
-                i32 lo = col;
-                i32 hi = col;
-                mid = col;
-                if (ClampSpan(col, limit, &lo, &hi) != 0) {
-                    mid = (hi + lo) / 2;
-                }
-            } else {
-                mid = destX;
+        i32 climbX;
+        if (FindClimbAbove(object, destX, destY, &climbX, moveFlags)) {
+            if (moveFlags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB)) {
+                destX = climbX;
             }
-            goto rebracket;
+            object->SetMoveMode(MOVE_CLIMBING);
+            goto done;
         }
     } else if (moveFlags & IDX(MOVE_REQUEST_PROBE_BOTTOM)) {
-        i32 col = destX;
-        i32 limit = t->m_extent.bottom + destY + 2;
-        if (AxisProbe(destX, limit) == TILEKIND_CLIMB) {
-            bracket = moveFlags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB);
-            if (bracket != 0) {
-                i32 lo = col;
-                i32 hi = col;
-                mid = col;
-                if (ClampSpan(col, limit, &lo, &hi) != 0) {
-                    mid = (hi + lo) / 2;
-                }
-            } else {
-                mid = destX;
+        i32 climbX;
+        if (FindClimbBelow(object, destX, destY, &climbX, moveFlags)) {
+            if (moveFlags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB)) {
+                destX = climbX;
             }
-            goto rebracket;
+            object->SetMoveMode(MOVE_CLIMBING);
+            goto done;
         }
     }
 
-    if (t->m_flags & IDX(WWD_GAME_OBJECT_FLAG_ON_CARRIER)) {
-        if (HoldMove(t, t->m_carrier, destX, destY, moveFlags) == 0) {
-            t->SetMoveMode(MOVE_FALLING);
+    if (object->m_flags & IDX(WWD_GAME_OBJECT_FLAG_ON_CARRIER)) {
+        if (!IsOnPlatform(object, object->m_carrier, destX, destY, moveFlags)) {
+            object->SetMoveMode(MOVE_FALLING);
         }
     } else {
-        destY = FreeMove(t, destX, destY, moveFlags);
+        destY = CheckFooting(object, destX, destY, moveFlags);
     }
-    goto commit;
-
-rebracket:
-    if (bracket != 0) {
-        destX = mid;
-    }
-    t->SetMoveMode(MOVE_CLIMBING);
-
-commit:
-    SET_SCREEN_POS(t, destX, destY);
+done:
+    SetScreenX(object, destX);
+    SetScreenY(object, destY);
     return result;
 }
 
 RVA(0x0015e2f0, 0x1b7)
-i32 CGameLevel::MoveFalling(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
-    i32 savedDestX = destX;
+i32 CGameLevel::MoveFalling(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+    i32 requestedX = destX;
     i32 result = 0;
 
-    if (destX > t->m_screenX) {
-        result = StepAxisLo(t, destX, destY, &destX, moveFlags);
-    } else if (destX < t->m_screenX) {
-        result = StepAxisHi(t, destX, destY, &destX, moveFlags);
+    if (destX > ScreenX(object)) {
+        result = ResolveRightCollision(object, destX, destY, &destX, moveFlags);
+    } else if (destX < ScreenX(object)) {
+        result = ResolveLeftCollision(object, destX, destY, &destX, moveFlags);
     }
 
     if (moveFlags & IDX(MOVE_REQUEST_LAND_ON_PLATFORM)) {
-        i32 outY;
-        if (TryLandOnPlatform(t, destX, destY, &outY, moveFlags) != 0) {
-            destY = outY;
+        i32 landingY;
+        if (TryLandOnPlatform(object, destX, destY, &landingY, moveFlags)) {
+            destY = landingY;
         }
     }
 
-    if (t->GetMoveMode() != MOVE_GROUNDED) {
-        destY = ResolveFloorCollision(t, destX, destY, moveFlags);
+    if (object->GetMoveMode() != MOVE_GROUNDED) {
+        destY = ResolveFloorCollision(object, destX, destY, moveFlags);
     }
 
     if (moveFlags & IDX(MOVE_REQUEST_PROBE_TOP)) {
-        i32 coord = destX;
-        i32 limit = t->m_extent.top + destY - 1;
-        if (AxisProbe(coord, limit) == TILEKIND_CLIMB) {
+        i32 climbX;
+        if (FindClimbAbove(object, destX, destY, &climbX, moveFlags)) {
             if (moveFlags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB)) {
-                i32 lo = coord;
-                i32 hi = coord;
-                if (ClampSpan(coord, limit, &lo, &hi) != 0) {
-                    coord = (hi + lo) / 2;
-                }
-            } else {
-                coord = destX;
+                destX = climbX;
             }
-            if (moveFlags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB)) {
-                destX = coord;
-                t->SetMoveMode(MOVE_CLIMBING);
-            } else {
-                t->SetMoveMode(MOVE_CLIMBING);
-            }
+            object->SetMoveMode(MOVE_CLIMBING);
         }
     }
 
-    if (t->GetMoveMode() == MOVE_GROUNDED && destX != savedDestX) {
+    if (object->GetMoveMode() == MOVE_GROUNDED && destX != requestedX) {
         if (result & IDX(MOVE_RESULT_AXIS_BLOCKED)) {
             result &=
                 ~IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_RIGHT | MOVE_RESULT_TILE_LEFT);
-            if (destX > t->m_screenX) {
-                result |= StepAxisLo(t, destX, destY, &destX, moveFlags);
-            } else if (destX < t->m_screenX) {
-                result |= StepAxisHi(t, destX, destY, &destX, moveFlags);
+            if (destX > ScreenX(object)) {
+                result |= ResolveRightCollision(object, destX, destY, &destX, moveFlags);
+            } else if (destX < ScreenX(object)) {
+                result |= ResolveLeftCollision(object, destX, destY, &destX, moveFlags);
             }
         }
     }
 
-    SET_SCREEN_POS(t, destX, destY);
+    SetScreenX(object, destX);
+    SetScreenY(object, destY);
     return result;
 }
 
 RVA(0x0015e4b0, 0xf7)
-i32 CGameLevel::MoveRising(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::MoveRising(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
 
-    if (destX > t->m_screenX) {
-        result = StepAxisLo(t, destX, destY, &destX, moveFlags);
-    } else if (destX < t->m_screenX) {
-        result = StepAxisHi(t, destX, destY, &destX, moveFlags);
+    if (destX > ScreenX(object)) {
+        result = ResolveRightCollision(object, destX, destY, &destX, moveFlags);
+    } else if (destX < ScreenX(object)) {
+        result = ResolveLeftCollision(object, destX, destY, &destX, moveFlags);
     }
 
-    destY = ResolveCeilingCollision(t, destX, destY, moveFlags);
+    destY = ResolveCeilingCollision(object, destX, destY, moveFlags);
 
     if (moveFlags & IDX(MOVE_REQUEST_PROBE_TOP)) {
-        i32 coord = destX;
-        i32 limit = t->m_extent.top + destY - 1;
-        if (AxisProbe(coord, limit) == TILEKIND_CLIMB) {
+        i32 climbX;
+        if (FindClimbAbove(object, destX, destY, &climbX, moveFlags)) {
             if (moveFlags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB)) {
-                i32 lo = coord;
-                i32 hi = coord;
-                if (ClampSpan(coord, limit, &lo, &hi) != 0) {
-                    coord = (hi + lo) / 2;
-                }
-            } else {
-                coord = destX;
+                destX = climbX;
             }
-            if (moveFlags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB)) {
-                destX = coord;
-            }
-            t->SetMoveMode(MOVE_CLIMBING);
+            object->SetMoveMode(MOVE_CLIMBING);
         }
     }
 
-    SET_SCREEN_POS(t, destX, destY);
+    SetScreenX(object, destX);
+    SetScreenY(object, destY);
     return result;
 }
 
-// @early-stop
 RVA(0x0015e5b0, 0x162)
-i32 CGameLevel::MoveClimbing(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::MoveClimbing(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
-    i32 cursor;
 
-    if (t->m_screenY < destY) {
-        cursor = ResolveFloorCollision(t, destX, destY, moveFlags);
-        if (t->GetMoveMode() != MOVE_GROUNDED) {
-            i32 hi = t->m_extent.bottom + cursor + 1;
-            i32 lo = t->m_extent.top + cursor - 1;
-            if (AxisProbe(destX, lo) != TILEKIND_CLIMB && AxisProbe(destX, hi) != TILEKIND_CLIMB) {
-                t->SetMoveMode(MOVE_FALLING);
-            }
-        }
+    if (ScreenY(object) < destY) {
+        destY = ClimbDown(object, destX, destY, moveFlags);
     } else {
-        cursor = ResolveCeilingCollision(t, destX, destY, moveFlags);
-        i32 hi = t->m_extent.bottom + cursor + 1;
-        i32 lo = t->m_extent.top + cursor - 1;
-        if (AxisProbe(destX, lo) != TILEKIND_CLIMB && AxisProbe(destX, hi) != TILEKIND_CLIMB) {
-
-            i32 probe;
-            i32 top = t->m_extent.bottom + cursor + 1;
-            if (SpanCheck(destX, top - cursor + t->m_screenY, top, &probe) != 0 && probe > cursor) {
-                t->SetMoveMode(MOVE_GROUNDED);
-                cursor = probe - t->m_extent.bottom - 1;
-            }
-        }
+        destY = ClimbUp(object, destX, destY, moveFlags);
     }
 
-    i32 coord = destX;
-    if (coord > t->m_screenX) {
-        result = StepAxisLo(t, coord, cursor, &coord, moveFlags);
-    } else if (coord < t->m_screenX) {
-        result = StepAxisHi(t, coord, cursor, &coord, moveFlags);
+    if (destX > ScreenX(object)) {
+        result = ResolveRightCollision(object, destX, destY, &destX, moveFlags);
+    } else if (destX < ScreenX(object)) {
+        result = ResolveLeftCollision(object, destX, destY, &destX, moveFlags);
     }
 
-    SET_SCREEN_POS(t, coord, cursor);
+    SetScreenX(object, destX);
+    SetScreenY(object, destY);
     return result;
 }
 
 RVA(0x0015e720, 0x14c)
-i32 CGameLevel::StepAxisLo(CDynamic* t, i32 destX, i32 destY, i32* outX, i32 moveFlags) {
+i32 CGameLevel::ResolveRightCollision(
+    CDynamic* object,
+    i32 destX,
+    i32 destY,
+    i32* outX,
+    i32 moveFlags
+) {
     RECT bounds;
-    t->ExtentAt(destX, destY, bounds);
-    i32 mid = bounds.right;
-    i32 lo = bounds.top;
-    i32 hi = bounds.bottom;
-    i32 cur = lo;
+    object->ExtentAt(destX, destY, bounds);
+    i32 x = bounds.right;
+    i32 bottom = bounds.bottom;
+    i32 result = 0;
 
-    while (cur <= hi) {
-        TileCollisionKind result;
-        PROBE_TILE(this, mid, cur, result);
-        if (result == TILEKIND_SOLID) {
-            *outX = t->m_screenX;
-            return 0x60000;
+    for (i32 y = bounds.top; y <= bottom;) {
+        if (AxisProbe(x, y) == TILEKIND_SOLID) {
+            result |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_RIGHT);
+            *outX = ScreenX(object);
+            return result;
         }
-        if (cur == hi) {
-            ++cur;
+        if (y == bottom) {
+            y++;
         } else {
-            cur += t->m_strideY;
-            cur = min(hi, cur);
+            y += object->m_strideY;
+            y = min(bottom, y);
         }
     }
 
     *outX = destX;
-    return 0;
+    return result;
 }
 
 RVA(0x0015e870, 0x14c)
-i32 CGameLevel::StepAxisHi(CDynamic* t, i32 destX, i32 destY, i32* outX, i32 moveFlags) {
+i32 CGameLevel::ResolveLeftCollision(
+    CDynamic* object,
+    i32 destX,
+    i32 destY,
+    i32* outX,
+    i32 moveFlags
+) {
     RECT bounds;
-    t->ExtentAt(destX, destY, bounds);
-    i32 mid = bounds.left;
-    i32 lo = bounds.top;
-    i32 hi = bounds.bottom;
-    i32 cur = lo;
+    object->ExtentAt(destX, destY, bounds);
+    i32 x = bounds.left;
+    i32 bottom = bounds.bottom;
+    i32 result = 0;
 
-    while (cur <= hi) {
-        TileCollisionKind result;
-        PROBE_TILE(this, mid, cur, result);
-        if (result == TILEKIND_SOLID) {
-            *outX = t->m_screenX;
-            return 0xa0000;
+    for (i32 y = bounds.top; y <= bottom;) {
+        if (AxisProbe(x, y) == TILEKIND_SOLID) {
+            result |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_LEFT);
+            *outX = ScreenX(object);
+            return result;
         }
-        if (cur == hi) {
-            ++cur;
+        if (y == bottom) {
+            y++;
         } else {
-            cur += t->m_strideY;
-            cur = min(hi, cur);
+            y += object->m_strideY;
+            y = min(bottom, y);
         }
     }
 
     *outX = destX;
-    return 0;
+    return result;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015e9c0, 0x139)
-i32 CGameLevel::ScanSpanTop(CDynamic* t, i32 x, i32 y, i32 unused) {
+i32 CGameLevel::StopAtCeiling(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     RECT bounds;
-    t->ExtentAt(x, y, bounds);
-    i32 hiX = bounds.right;
-    i32 fixedY = bounds.top;
-    i32 col = bounds.left;
-    while (col <= hiX) {
-        TileCollisionKind result;
-        PROBE_TILE(this, col, fixedY, result);
-        if (result == TILEKIND_SOLID) {
-            return t->m_screenY;
+    object->ExtentAt(destX, destY, bounds);
+    i32 right = bounds.right;
+    i32 top = bounds.top;
+    for (i32 x = bounds.left; x <= right;) {
+        if (AxisProbe(x, top) == TILEKIND_SOLID) {
+            return ScreenY(object);
         }
-        if (col == hiX) {
-            col++;
+        if (x == right) {
+            x++;
         } else {
-            col += t->m_strideX;
+            x += object->m_strideX;
         }
     }
-    return y;
+    return destY;
 }
 
-// @early-stop
 RVA(0x0015eb00, 0x2d2)
-i32 CGameLevel::FreeMove(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::CheckFooting(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     RECT bounds;
-    t->ExtentAt(destX, destY, bounds);
-    i32 mid = bounds.right;
-    i32 cur = bounds.left;
-    i32 hiY = bounds.bottom + 1;
+    object->ExtentAt(destX, destY, bounds);
+    i32 right = bounds.right;
+    i32 y = bounds.bottom + 1;
 
-    if (cur <= mid) {
-        do {
-            TileCollisionKind result;
-            PROBE_TILE(this, cur, hiY, result);
-            if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
-
-                TileCollisionKind r2;
-                PROBE_TILE(this, cur, hiY - 1, r2);
-                if (r2 != TILEKIND_SOLID) {
-                    TileCollisionKind r3;
-                    PROBE_TILE_VIA_HANDLE(this, cur, hiY - 1, r3);
-                    if (r3 != TILEKIND_GROUND) {
-                        return destY;
-                    }
-                }
-            } else if (t->GetMoveMode() != MOVE_CLIMBING && result == TILEKIND_CLIMB) {
-                if (AxisProbe(cur, hiY) == TILEKIND_CLIMB) {
-                    if (AxisProbe(cur, hiY - 1) != TILEKIND_CLIMB) {
-                        return destY;
-                    }
-                }
+    for (i32 x = bounds.left; x <= right;) {
+        TileCollisionKind kind = AxisProbe(x, y);
+        if (kind == TILEKIND_SOLID || kind == TILEKIND_GROUND) {
+            if (AxisProbe(x, y - 1) != TILEKIND_SOLID && AxisProbe(x, y - 1) != TILEKIND_GROUND) {
+                return destY;
             }
-            if (cur == mid) {
-                ++cur;
-            } else {
-                cur += t->m_strideX;
+        } else if (object->GetMoveMode() != MOVE_CLIMBING && kind == TILEKIND_CLIMB) {
+            if (AxisProbe(x, y) == TILEKIND_CLIMB && AxisProbe(x, y - 1) != TILEKIND_CLIMB) {
+                return destY;
             }
-        } while (cur <= mid);
+        }
+        if (x == right) {
+            x++;
+        } else {
+            x += object->m_strideX;
+        }
     }
 
-    t->SetMoveMode(MOVE_FALLING);
+    object->SetMoveMode(MOVE_FALLING);
     return destY;
 }
 
 RVA(0x0015ede0, 0x2a7)
-i32 CGameLevel::ResolveFloorCollision(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::ResolveFloorCollision(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     RECT bounds;
-    t->ExtentAt(destX, destY, bounds);
-    i32 lo = bounds.left;
-    i32 mid = bounds.right;
-    i32 hiY = bounds.bottom + 1;
+    object->ExtentAt(destX, destY, bounds);
+    i32 left = bounds.left;
+    i32 right = bounds.right;
+    i32 y = bounds.bottom + 1;
 
-    TileCollisionKind first;
-    PROBE_TILE(this, destX, hiY, first);
-    if (first == TILEKIND_DEATH) {
-        t->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_TOUCHED_DEATH_TILE));
+    if (AxisProbe(destX, y) == TILEKIND_DEATH) {
+        object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_TOUCHED_DEATH_TILE));
     }
-    i32 base = destY - t->m_screenY;
+    i32 deltaY = destY - ScreenY(object);
 
-    i32 cur = lo;
-    if (cur <= mid) {
-        do {
-            TileCollisionKind result;
-            PROBE_TILE(this, cur, hiY, result);
-            if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
-                i32 floor = t->m_screenY + t->m_extent.bottom;
-                if (hiY >= floor) {
-                    i32 y = hiY;
-                    do {
-                        TileCollisionKind g = AxisProbe(cur, y);
-                        if (g != TILEKIND_SOLID && g != TILEKIND_GROUND) {
-                            t->SetMoveMode(MOVE_GROUNDED);
-                            return y - t->m_extent.bottom;
-                        }
-                        --y;
-                    } while (y >= floor);
-                }
-            } else if (t->GetMoveMode() != MOVE_CLIMBING && result == TILEKIND_CLIMB) {
-                i32 floor = hiY - base;
-                i32 hi = hiY;
-                if (hi > floor) {
-                    i32 y = hi - 1;
-                    if (y >= floor) {
-                        do {
-                            if (AxisProbe(cur, y) != TILEKIND_CLIMB) {
-                                t->SetMoveMode(MOVE_GROUNDED);
-                                return hi - t->m_extent.bottom - 1;
-                            }
-                            hi = y;
-                            --y;
-                        } while (y >= floor);
-                    }
-                }
+    for (i32 x = left; x <= right;) {
+        TileCollisionKind kind = AxisProbe(x, y);
+        if (kind == TILEKIND_SOLID || kind == TILEKIND_GROUND) {
+            i32 floorY;
+            if (FindFloor(object, x, y, &floorY)) {
+                object->SetMoveMode(MOVE_GROUNDED);
+                return floorY;
             }
-            if (cur == mid) {
-                ++cur;
-            } else {
-                cur += t->m_strideX;
+        } else if (object->GetMoveMode() != MOVE_CLIMBING && kind == TILEKIND_CLIMB) {
+            i32 climbTop;
+            if (FindClimbTop(x, y, y - deltaY, &climbTop)) {
+                object->SetMoveMode(MOVE_GROUNDED);
+                return climbTop - object->m_extent.bottom - 1;
             }
-        } while (cur <= mid);
+        }
+        if (x == right) {
+            x++;
+        } else {
+            x += object->m_strideX;
+        }
     }
 
     return destY;
@@ -1034,53 +896,39 @@ i32 CGameLevel::ResolveFloorCollision(CDynamic* t, i32 destX, i32 destY, i32 mov
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f090, 0x127)
-i32 CGameLevel::SnapFloorDown(CDynamic* t, i32 x, i32 y, i32* out) {
-    i32 limit = t->m_screenY + t->m_extent.bottom;
+b32 CGameLevel::FindFloor(CDynamic* object, i32 x, i32 y, i32* floorY) {
+    i32 limit = ScreenY(object) + object->m_extent.bottom;
     for (i32 row = y; row >= limit; row--) {
-        TileCollisionKind result;
-        PROBE_TILE(this, x, row, result);
-        if (result != TILEKIND_SOLID && result != TILEKIND_GROUND) {
-            *out = row - t->m_extent.bottom;
-            return 1;
+        TileCollisionKind kind = AxisProbe(x, row);
+        if (kind != TILEKIND_SOLID && kind != TILEKIND_GROUND) {
+            *floorY = row - object->m_extent.bottom;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
-// @early-stop
 RVA(0x0015f1c0, 0x171)
-i32 CGameLevel::ResolveCeilingCollision(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::ResolveCeilingCollision(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     RECT bounds;
-    t->ExtentAt(destX, destY, bounds);
-    i32 startCol = bounds.left;
-    i32 mid = bounds.right;
-    i32 ceil = bounds.top - 1;
-    i32 cur = startCol;
+    object->ExtentAt(destX, destY, bounds);
+    i32 left = bounds.left;
+    i32 right = bounds.right;
+    i32 y = bounds.top - 1;
 
-    if (cur <= mid) {
-        do {
-            TileCollisionKind result;
-            PROBE_TILE(this, cur, ceil, result);
-            if (result == TILEKIND_SOLID) {
-                i32 floor = t->m_screenY + t->m_extent.top - 1;
-                if (ceil <= floor) {
-                    i32 y = ceil;
-                    do {
-
-                        if (AxisProbe(startCol, y) != TILEKIND_SOLID) {
-                            t->SetMoveMode(MOVE_FALLING);
-                            return y - t->m_extent.top;
-                        }
-                        ++y;
-                    } while (y <= floor);
-                }
+    for (i32 x = left; x <= right;) {
+        if (AxisProbe(x, y) == TILEKIND_SOLID) {
+            i32 ceilingY;
+            if (FindCeiling(object, left, y, &ceilingY)) {
+                object->SetMoveMode(MOVE_FALLING);
+                return ceilingY;
             }
-            if (cur == mid) {
-                ++cur;
-            } else {
-                cur += t->m_strideX;
-            }
-        } while (cur <= mid);
+        }
+        if (x == right) {
+            x++;
+        } else {
+            x += object->m_strideX;
+        }
     }
 
     return destY;
@@ -1089,178 +937,137 @@ i32 CGameLevel::ResolveCeilingCollision(CDynamic* t, i32 destX, i32 destY, i32 m
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f340, 0x124)
-i32 CGameLevel::SnapCeilUp(CDynamic* t, i32 x, i32 y, i32* out) {
-    i32 limit = t->m_screenY + t->m_extent.top - 1;
+b32 CGameLevel::FindCeiling(CDynamic* object, i32 x, i32 y, i32* ceilingY) {
+    i32 limit = ScreenY(object) + object->m_extent.top - 1;
     for (i32 row = y; row <= limit; row++) {
-        TileCollisionKind result;
-        PROBE_TILE(this, x, row, result);
-        if (result != TILEKIND_SOLID) {
-            *out = row - t->m_extent.top;
-            return 1;
+        TileCollisionKind kind = AxisProbe(x, row);
+        if (kind != TILEKIND_SOLID) {
+            *ceilingY = row - object->m_extent.top;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f470, 0x193)
-i32 CGameLevel::ProbeSpanHard(CDynamic* t, i32 x, i32 off) {
-    i32 py2 = t->m_extent.bottom + off + 1;
-    i32 py1 = t->m_extent.top + off - 1;
-    TileCollisionKind r1;
-    PROBE_TILE(this, x, py1, r1);
-    if (r1 == TILEKIND_CLIMB) {
-        return 1;
+b32 CGameLevel::IsTouchingClimb(CDynamic* object, i32 x, i32 y) {
+    i32 below = object->m_extent.bottom + y + 1;
+    i32 above = object->m_extent.top + y - 1;
+    if (AxisProbe(x, above) == TILEKIND_CLIMB) {
+        return true;
     }
-    TileCollisionKind r2;
-    PROBE_TILE(this, x, py2, r2);
-    return r2 == TILEKIND_CLIMB;
+    if (AxisProbe(x, below) == TILEKIND_CLIMB) {
+        return true;
+    }
+    return false;
 }
 
-// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f610, 0x191)
-i32 CGameLevel::ResolveMoveDown(CDynamic* t, i32 x, i32 y, i32 flags) {
-    y = ResolveCeilingCollision(t, x, y, flags);
-    i32 headRow = t->m_extent.bottom + y + 1;
-    i32 footRow = t->m_extent.top + y - 1;
-    if (AxisProbe(x, footRow) == TILEKIND_CLIMB) {
-        goto done;
-    }
-    if (AxisProbe(x, headRow) == TILEKIND_CLIMB) {
-        goto done;
-    }
-    {
-
-        i32 head2 = t->m_extent.bottom + y + 1;
-        i32 b = head2 - y + t->m_screenY;
-        if (b > head2) {
-            i32 cur = b - 1;
-            while (cur >= head2) {
-                TileCollisionKind result;
-                PROBE_TILE(this, x, cur, result);
-                if (result != TILEKIND_CLIMB) {
-
-                    ++cur;
-                    if (cur > y) {
-                        y = cur - t->m_extent.bottom - 1;
-                        t->SetMoveMode(MOVE_GROUNDED);
-                    }
-                    goto done;
-                }
-                --cur;
+i32 CGameLevel::ClimbUp(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+    destY = ResolveCeilingCollision(object, destX, destY, moveFlags);
+    if (!IsTouchingClimb(object, destX, destY)) {
+        i32 below = object->m_extent.bottom + destY + 1;
+        i32 climbTop;
+        if (FindClimbTop(destX, below - destY + ScreenY(object), below, &climbTop)) {
+            if (climbTop > destY) {
+                destY = climbTop - object->m_extent.bottom - 1;
+                object->SetMoveMode(MOVE_GROUNDED);
             }
         }
     }
-done:
-    return y;
+    return destY;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f7b0, 0x11f)
-i32 CGameLevel::ResolveMoveUp(CDynamic* t, i32 x, i32 y, i32 flags) {
-    y = ResolveFloorCollision(t, x, y, flags);
-    if (t->GetMoveMode() == MOVE_GROUNDED) {
-        return y;
+i32 CGameLevel::ClimbDown(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+    destY = ResolveFloorCollision(object, destX, destY, moveFlags);
+    if (object->GetMoveMode() == MOVE_GROUNDED) {
+        return destY;
     }
-    i32 headRow = t->m_extent.bottom + y + 1;
-    i32 footRow = t->m_extent.top + y - 1;
-    TileCollisionKind result;
-    PROBE_TILE(this, x, footRow, result);
-    if (result != TILEKIND_CLIMB) {
-        if (AxisProbe(x, headRow) != TILEKIND_CLIMB) {
-            t->SetMoveMode(MOVE_FALLING);
-        }
+    if (!IsTouchingClimb(object, destX, destY)) {
+        object->SetMoveMode(MOVE_FALLING);
     }
-    return y;
+    return destY;
 }
 
 RVA(0x0015f8d0, 0x113)
-i32 CGameLevel::SpanCheck(i32 x, i32 yEndExclusive, i32 yBegin, i32* outY) {
-    if (yEndExclusive <= yBegin) {
-        return 0;
+b32 CGameLevel::FindClimbTop(i32 x, i32 endY, i32 startY, i32* topY) {
+    if (endY <= startY) {
+        return false;
     }
-    i32 y = yEndExclusive - 1;
-    while (y >= yBegin) {
-        TileCollisionKind result;
-        PROBE_TILE(this, x, y, result);
-        if (result != TILEKIND_CLIMB) {
-            *outY = y + 1;
-            return 1;
+    for (i32 y = endY - 1; y >= startY; y--) {
+        if (AxisProbe(x, y) != TILEKIND_CLIMB) {
+            *topY = y + 1;
+            return true;
         }
-        --y;
     }
-
-    return 0;
+    return false;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f9f0, 0x11a)
-i32 CGameLevel::StepGroundDown(CDynamic* t, i32 x, i32 y, i32* out, i32 flags) {
-    i32 footY = t->m_extent.bottom + y + 1;
-    TileCollisionKind result;
-    PROBE_TILE(this, x, footY + 1, result);
-    if (result != TILEKIND_CLIMB) {
-        return 0;
+b32 CGameLevel::FindClimbBelow(CDynamic* object, i32 x, i32 y, i32* climbX, i32 moveFlags) {
+    i32 below = object->m_extent.bottom + y + 1;
+    if (AxisProbe(x, below + 1) != TILEKIND_CLIMB) {
+        return false;
     }
-    if (flags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB)) {
-        i32 lo = x, hi = x;
-        *out = x;
-        if (ClampSpan(x, footY + 1, &lo, &hi) != 0) {
-            *out = (lo + hi) / 2;
+    if (moveFlags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB)) {
+        i32 left = x;
+        i32 right = x;
+        *climbX = x;
+        if (GetTileSpan(x, below + 1, &left, &right)) {
+            *climbX = (left + right) / 2;
         }
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015fb10, 0x119)
-i32 CGameLevel::StepGroundUp(CDynamic* t, i32 x, i32 y, i32* out, i32 flags) {
-    i32 probeY = t->m_extent.top + y - 1;
-    TileCollisionKind result;
-    PROBE_TILE(this, x, probeY, result);
-    if (result != TILEKIND_CLIMB) {
-        return 0;
+b32 CGameLevel::FindClimbAbove(CDynamic* object, i32 x, i32 y, i32* climbX, i32 moveFlags) {
+    i32 probeY = object->m_extent.top + y - 1;
+    if (AxisProbe(x, probeY) != TILEKIND_CLIMB) {
+        return false;
     }
-    if (flags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB)) {
-        i32 lo = x, hi = x;
-        *out = x;
-        if (ClampSpan(x, probeY, &lo, &hi) != 0) {
-            *out = (lo + hi) / 2;
+    if (moveFlags & IDX(MOVE_REQUEST_CENTER_ON_CLIMB)) {
+        i32 left = x;
+        i32 right = x;
+        *climbX = x;
+        if (GetTileSpan(x, probeY, &left, &right)) {
+            *climbX = (left + right) / 2;
         }
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015fc30, 0x17f)
-i32 CGameLevel::ProbeStepEdge(i32 x, i32 y) {
-    TileCollisionKind r1;
-    PROBE_TILE(this, x, y, r1);
-    if (r1 != TILEKIND_CLIMB) {
-        return 0;
+b32 CGameLevel::IsClimbTop(i32 x, i32 y) {
+    if (AxisProbe(x, y) != TILEKIND_CLIMB) {
+        return false;
     }
-    TileCollisionKind r2;
-    PROBE_TILE(this, x, y - 1, r2);
-    return r2 != TILEKIND_CLIMB;
+    return AxisProbe(x, y - 1) != TILEKIND_CLIMB;
 }
 
 RVA(0x0015fdb0, 0x8a)
-i32 CGameLevel::TryLandOnPlatform(
+b32 CGameLevel::TryLandOnPlatform(
     CDynamic* object,
     i32 destX,
     i32 destY,
-    i32* outLandingY,
+    i32* landingY,
     i32 moveFlags
 ) {
     if ((moveFlags & IDX(MOVE_REQUEST_LAND_ON_PLATFORM)) == 0) {
-        return 0;
+        return false;
     }
 
     CDynamicMgr* children = GetWorld()->ChildGroup();
@@ -1268,255 +1075,200 @@ i32 CGameLevel::TryLandOnPlatform(
     while (pos != NULL) {
         CDynamic* platform = children->NextChild(pos);
         if (platform->m_objectType == WWD_OBJECT_TYPE_SPECIAL) {
-            if (CanLandOnPlatform(object, platform, destX, destY, outLandingY, moveFlags) != 0) {
+            if (CanLandOnPlatform(object, platform, destX, destY, landingY, moveFlags) != false) {
                 object->SetMoveMode(MOVE_GROUNDED);
                 object->m_carrier = platform;
                 object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_ON_CARRIER));
-                return 1;
+                return true;
             }
         }
     }
-    return 0;
+    return false;
 }
 
 // @early-stop
 RVA(0x0015fe40, 0xd4)
-i32 CGameLevel::CanLandOnPlatform(
+b32 CGameLevel::CanLandOnPlatform(
     CDynamic* object,
     CDynamic* platform,
     i32 destX,
     i32 destY,
-    i32* outLandingY,
+    i32* landingY,
     i32 moveFlags
 ) {
-
-    if (platform->m_area.left == -1) {
-        goto fail;
-    }
-    if (object->m_extent.left == -1) {
-        goto fail;
-    }
-    {
-        i32 sy = object->m_screenY;
-        if (sy > destY) {
-            goto fail;
+    if (platform->m_area.left != -1 && object->m_extent.left != -1 && ScreenY(object) <= destY) {
+        i32 platformLeft = platform->m_area.left + ScreenX(platform);
+        i32 platformRight = platform->m_area.right + ScreenX(platform);
+        i32 platformTop = platform->m_area.top + ScreenY(platform);
+        RECT bounds;
+        object->ExtentAt(destX, destY, bounds);
+        i32 left = bounds.left;
+        i32 right = bounds.right;
+        i32 bottom = bounds.bottom;
+        i32 previousBottom = bottom - destY + ScreenY(object);
+        i32 deltaY = platform->m_deltaY;
+        if (deltaY > 0) {
+            deltaY = 0;
         }
-
-        i32 boxL = platform->m_area.left + platform->m_screenX;
-        i32 boxR = platform->m_area.right + platform->m_screenX;
-        i32 boxT = platform->m_screenY + platform->m_area.top;
-        i32 tLoA = object->m_extent.left + destX;
-        i32 tMid = object->m_extent.right + destX;
-        i32 bottom = object->m_extent.bottom;
-        i32 tHi = bottom + destY;
-        i32 cmpHi = tHi - destY + sy;
-
-        i32 over = platform->m_deltaY;
-        CLAMP_UPPER_INPLACE(over, 0);
-        i32 ceil = boxT - over;
-        if (cmpHi > ceil) {
-            goto fail;
-        }
-        if (tMid < boxL) {
-            goto fail;
-        }
-        if (tLoA > boxR) {
-            goto fail;
-        }
-
-        i32 stand = boxT - 1;
-        if (cmpHi == tHi) {
-            if (tHi != stand) {
-                goto fail;
-            }
-        } else {
-            if (tHi < stand) {
-                goto fail;
+        if (previousBottom <= platformTop - deltaY && right >= platformLeft
+            && left <= platformRight) {
+            if (previousBottom == bottom) {
+                if (bottom == platformTop - 1) {
+                    *landingY = platformTop - object->m_extent.bottom - 1;
+                    return true;
+                }
+            } else if (bottom >= platformTop - 1) {
+                *landingY = platformTop - object->m_extent.bottom - 1;
+                return true;
             }
         }
-
-        *outLandingY = boxT - bottom - 1;
-        return 1;
     }
-fail:
-    return 0;
+    return false;
 }
 
 RVA(0x0015ff20, 0xc0)
-i32 CGameLevel::HoldMove(CDynamic* et, CDynamic* p, i32 destX, i32 destY, i32 moveFlags) {
-    if (p == NULL) {
-        return 0;
+b32 CGameLevel::IsOnPlatform(
+    CDynamic* object,
+    CDynamic* platform,
+    i32 destX,
+    i32 destY,
+    i32 moveFlags
+) {
+    if (platform == NULL) {
+        return false;
     }
     if ((moveFlags & IDX(MOVE_REQUEST_LAND_ON_PLATFORM)) == 0) {
-        return 0;
+        return false;
     }
-    if (p->m_objectType != WWD_OBJECT_TYPE_SPECIAL) {
-        return 0;
+    if (platform->m_objectType != WWD_OBJECT_TYPE_SPECIAL) {
+        return false;
     }
-    if (p->m_area.left == -1) {
-        return 0;
+    if (platform->m_area.left == -1) {
+        return false;
     }
-    if (et->m_extent.left == -1) {
-        return 0;
+    if (object->m_extent.left == -1) {
+        return false;
     }
 
-    i32 ox = p->m_screenX;
-    i32 boxL = ox + p->m_area.left;
-    i32 boxR = ox + p->m_area.right;
-    i32 boxT = p->m_screenY + p->m_area.top;
-    i32 tMid = et->m_extent.right + destX;
-    i32 tLoA = et->m_extent.left + destX;
-
-    i32 hi = et->m_extent.bottom + destY;
-    if (tMid < boxL) {
-        return 0;
+    i32 platformLeft = platform->m_area.left + ScreenX(platform);
+    i32 platformRight = platform->m_area.right + ScreenX(platform);
+    i32 platformTop = platform->m_area.top + ScreenY(platform);
+    i32 right = object->m_extent.right + destX;
+    i32 left = object->m_extent.left + destX;
+    i32 bottom = object->m_extent.bottom + destY;
+    if (right < platformLeft) {
+        return false;
     }
-    if (tLoA > boxR) {
-        return 0;
+    if (left > platformRight) {
+        return false;
     }
-    return hi == boxT - 1;
+    return bottom == platformTop - 1;
 }
 
 RVA(0x0015ffe0, 0x99)
-i32 CGameLevel::ClampSpan(i32 x, i32 y, i32* outLo, i32* outHi) {
+b32 CGameLevel::GetTileSpan(i32 x, i32 y, i32* left, i32* right) {
     CLAMP_PIXEL_TO_PLANE(x, y, m_mainPlane);
-    CLevelPlane* pl = m_mainPlane;
-    i32 qx = x >> pl->m_shiftX;
-    i32 alignedX = qx << pl->m_shiftX;
-    i32 qy = y >> pl->m_shiftY;
-    i32 idx = pl->m_tileRowOffsets[qy] + qx;
-    i32 tile = pl->m_tileHandles[idx];
+    CLevelPlane* plane = m_mainPlane;
+    i32 tileX = x >> plane->m_shiftX;
+    i32 tileY = y >> plane->m_shiftY;
+    i32 tileLeft = tileX << plane->m_shiftX;
+    i32 tile = plane->GetTileHandle(tileX, tileY);
     if (tile == WWD_TILE_FILLED || tile == s_tileInvisible) {
-        return 0;
+        return false;
     }
-    CTileImageSet* set = TileImageAt(tile);
-    *outLo = alignedX;
-    *outHi = alignedX + set->m_width - 1;
-    return 1;
+    CTileImageSet* image = TileImageAt(tile);
+    *left = tileLeft;
+    *right = tileLeft + image->m_width - 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160080, 0x187)
-i32 CGameLevel::ProbeFootSoft(CDynamic* t, i32 dx) {
-    i32 row = t->m_screenY + t->m_extent.bottom + 1;
-
-    TileCollisionKind r1;
-    PROBE_TILE(this, dx + t->m_screenX, row, r1);
-    if (r1 != TILEKIND_SOLID) {
-        TileCollisionKind r2;
-        PROBE_TILE(this, dx + t->m_screenX, row, r2);
-        if (r2 != TILEKIND_GROUND) {
-            return 0;
-        }
-    }
-    return 1;
+b32 CGameLevel::IsOnGround(CDynamic* object, i32 deltaX) {
+    i32 y = ScreenY(object) + object->m_extent.bottom + 1;
+    return AxisProbe(ScreenX(object) + deltaX, y) == TILEKIND_SOLID
+           || AxisProbe(ScreenX(object) + deltaX, y) == TILEKIND_GROUND;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160210, 0x234)
-i32 CGameLevel::ProbeFootBlocked(CDynamic* t, i32 dx) {
-    i32 row = t->m_screenY + t->m_extent.bottom + 1;
-
-    TileCollisionKind r1;
-    PROBE_TILE(this, dx + t->m_screenX, row, r1);
-    if (r1 != TILEKIND_SOLID) {
-        TileCollisionKind r2;
-        PROBE_TILE(this, dx + t->m_screenX, row, r2);
-        if (r2 != TILEKIND_GROUND) {
-            TileCollisionKind r3;
-            PROBE_TILE(this, dx + t->m_screenX, row, r3);
-            if (r3 != TILEKIND_CLIMB) {
-                return 0;
-            }
-        }
-    }
-    return 1;
+b32 CGameLevel::IsOnFloor(CDynamic* object, i32 deltaX) {
+    i32 y = ScreenY(object) + object->m_extent.bottom + 1;
+    return AxisProbe(ScreenX(object) + deltaX, y) == TILEKIND_SOLID
+           || AxisProbe(ScreenX(object) + deltaX, y) == TILEKIND_GROUND
+           || AxisProbe(ScreenX(object) + deltaX, y) == TILEKIND_CLIMB;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160450, 0xd6)
-i32 CGameLevel::ProbeHeadSoft(CDynamic* t, i32 dy) {
-    i32 px = t->m_screenX;
-    i32 py = t->m_screenY + t->m_extent.top + dy;
-    TileCollisionKind result;
-    PROBE_TILE(this, px, py, result);
-    return result == TILEKIND_SOLID;
+b32 CGameLevel::IsSolidAbove(CDynamic* object, i32 deltaY) {
+    return AxisProbe(ScreenX(object), ScreenY(object) + object->m_extent.top + deltaY)
+           == TILEKIND_SOLID;
 }
 
 RVA(0x00160530, 0x125)
-i32 CGameLevel::IsValidWwd(const char* name, WwdHeader* headerBuf) {
-    if (name == NULL) {
-        return 0;
+b32 CGameLevel::IsValidWwd(const char* path, WwdHeader* header) {
+    if (path == NULL) {
+        return false;
     }
-    if (headerBuf == NULL) {
-        return 0;
-    }
-
-    CFile stream;
-
-    if (stream.Open(name, CFile::modeRead, NULL) == false) {
-        return 0;
+    if (header == NULL) {
+        return false;
     }
 
-    if (stream.Read(headerBuf, sizeof(WwdHeader)) != sizeof(WwdHeader)) {
-        return 0;
+    CFile file;
+    if (!file.Open(path, CFile::modeRead)) {
+        return false;
     }
-
-    if (headerBuf->m_headerSize > sizeof(WwdHeader)) {
-        return 0;
+    if (file.Read(header, sizeof(*header)) != sizeof(*header)) {
+        return false;
     }
-
-    return 1;
+    if (header->m_headerSize > sizeof(*header)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00160660, 0x12b)
-i32 CGameLevel::ReadWwdHeaderName(const char* name, char* nameOut) {
+b32 CGameLevel::ReadWwdHeaderName(const char* path, char* name) {
     WwdHeader header;
-
+    if (path == NULL) {
+        return false;
+    }
     if (name == NULL) {
-        return 0;
-    }
-    if (nameOut == NULL) {
-        return 0;
+        return false;
     }
 
-    CFile stream;
-
-    if (stream.Open(name, CFile::modeRead, NULL) == false) {
-        return 0;
+    CFile file;
+    if (!file.Open(path, CFile::modeRead)) {
+        return false;
     }
-
-    if (stream.Read(&header, sizeof(header)) != sizeof(header)) {
-        return 0;
+    if (file.Read(&header, sizeof(header)) != sizeof(header)) {
+        return false;
     }
-
     if (header.m_headerSize > sizeof(header)) {
-        return 0;
+        return false;
     }
 
-    strcpy(nameOut, header.m_levelName);
-    return 1;
+    strcpy(name, header.m_levelName);
+    return true;
 }
 
 // @early-stop
 RVA(0x00160790, 0xd2)
 Bytef* CGameLevel::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
-    uLongf outLen;
-
     if (src == NULL) {
         return NULL;
     }
     if (dest == NULL) {
         return NULL;
     }
-
     if (src->m_headerSize > sizeof(*src)) {
         return NULL;
     }
-    if ((src->m_flags & IDX(WWD_FLAG_COMPRESS)) == 0) {
+    if (!(src->m_flags & IDX(WWD_FLAG_COMPRESS))) {
         return NULL;
     }
     if (src->m_mainBlockLength == 0) {
@@ -1527,123 +1279,95 @@ Bytef* CGameLevel::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
     }
 
     memcpy(dest, src, src->m_headerSize);
-    outLen = static_cast<uLongf>((destLen - src->m_headerSize));
-    if (uncompress(
-            dest + src->m_headerSize,
-            &outLen,
 
-            // Byte-forced view of packed WWD storage.
-            reinterpret_cast<Bytef*>(src) + src->m_headerSize,
-            src->m_mainBlockLength
-        )
-        != 0) {
+    // Byte-forced view of packed WWD storage.
+    const Bytef* compressed = reinterpret_cast<const Bytef*>(src) + src->m_headerSize;
+    uLongf outLen = destLen - src->m_headerSize;
+    if (uncompress(dest + src->m_headerSize, &outLen, compressed, src->m_mainBlockLength) != Z_OK) {
         return NULL;
     }
-
     return outLen == src->m_mainBlockLength ? dest : NULL;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160870, 0x43)
-i32 __stdcall WwdFile_CompressMainBlock(
-    unsigned char* src,
-    unsigned long srcLen,
-    unsigned char* dest,
-    unsigned long destCap
-) {
+u32 CGameLevel::DeflateMainBlock(const Bytef* src, u32 srcLen, Bytef* dest, u32 destLen) {
     if (src == NULL) {
         return 0;
     }
     if (dest == NULL) {
         return 0;
     }
-    unsigned long outLen = destCap;
-    return compress(dest, &outLen, src, srcLen) == 0 ? static_cast<i32>(outLen) : 0;
+    uLongf outLen = destLen;
+    if (compress(dest, &outLen, src, srcLen) != Z_OK) {
+        return 0;
+    }
+    return outLen;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001608c0, 0xc0)
-TileCollisionKind CGameLevel::ProbeFeetKind(CDynamic* t, i32 dx) {
-    i32 px = t->m_screenX + dx;
-    i32 py = t->m_extent.bottom + t->m_screenY;
-    TileCollisionKind result;
-    PROBE_TILE(this, px, py, result);
-    return result;
+TileCollisionKind CGameLevel::GetTileAtFeet(CDynamic* object, i32 deltaX) {
+    return AxisProbe(ScreenX(object) + deltaX, object->m_extent.bottom + ScreenY(object));
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160980, 0xc0)
-TileCollisionKind CGameLevel::ProbeColumn(CDynamic* t, i32 dx) {
-    i32 px = t->m_screenX + dx;
-    i32 py = t->m_extent.top + t->m_screenY;
-    TileCollisionKind result;
-    PROBE_TILE(this, px, py, result);
-    return result;
+TileCollisionKind CGameLevel::GetTileAtHead(CDynamic* object, i32 deltaX) {
+    return AxisProbe(ScreenX(object) + deltaX, object->m_extent.top + ScreenY(object));
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160a40, 0x201)
-i32 CGameLevel::WalkColumnDown(CDynamic* t, i32 unused) {
-    if (!t->HasMovementBounds()) {
-        return 0;
+b32 CGameLevel::DropToFloor(CDynamic* object, i32 unused) {
+    if (!object->HasMovementBounds()) {
+        return false;
     }
     if (m_mainPlane == NULL) {
-        return 0;
+        return false;
     }
 
-    i32 px = t->m_screenX;
-    i32 row = t->m_extent.bottom + t->m_screenY;
+    i32 x = ScreenX(object);
+    i32 y = object->m_extent.bottom + ScreenY(object);
+    TileCollisionKind kind = AxisProbe(x, y);
 
-    TileCollisionKind result;
-    PROBE_TILE(this, px, row, result);
-
-    i32 startRow = row;
-    i32 wrapH = m_mainPlane->GetPlanePixelHeight();
-    while (result != TILEKIND_SOLID) {
-        if (result == TILEKIND_GROUND || result == TILEKIND_CLIMB) {
-            break;
+    i32 startY = y;
+    i32 planeHeight = m_mainPlane->GetPlanePixelHeight();
+    while (kind != TILEKIND_SOLID && kind != TILEKIND_GROUND && kind != TILEKIND_CLIMB) {
+        y++;
+        if (y >= planeHeight) {
+            return false;
         }
-        ++row;
-        if (row >= wrapH) {
-            return 0;
-        }
-        PROBE_TILE(this, px, row, result);
+        kind = AxisProbe(x, y);
     }
 
-    i32 final = row - startRow - 1;
-    t->m_screenY += final;
-    return 1;
+    SetScreenY(object, ScreenY(object) + y - startY - 1);
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160c50, 0x289)
-i32 CGameLevel::ScanRowSpan(i32 x0, i32 y, i32 x1, i32 step) {
-    i32 col = x0;
-    if (x1 > x0) {
-        for (; col <= x1; col += step) {
-            TileCollisionKind r;
-            PROBE_TILE(this, col, y, r);
-            if (r == TILEKIND_SOLID) {
-                return 0;
+b32 CGameLevel::IsRowClear(i32 startX, i32 y, i32 endX, i32 step) {
+    i32 x = startX;
+    if (endX > startX) {
+        for (; x <= endX; x += step) {
+            if (AxisProbe(x, y) == TILEKIND_SOLID) {
+                return false;
             }
         }
     } else {
-        for (; col >= x1; col -= step) {
-            TileCollisionKind r;
-            PROBE_TILE(this, col, y, r);
-            if (r == TILEKIND_SOLID) {
-                return 0;
+        for (; x >= endX; x -= step) {
+            if (AxisProbe(x, y) == TILEKIND_SOLID) {
+                return false;
             }
         }
     }
-    TileCollisionKind rf;
-    PROBE_TILE(this, x1, y, rf);
-    return rf != TILEKIND_SOLID;
+    return AxisProbe(endX, y) != TILEKIND_SOLID;
 }
 
 RVA(0x00160ee0, 0xd)
@@ -1656,146 +1380,105 @@ void CGameLevel::MainPlaneNotify() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160ef0, 0x42)
-i32 CGameLevel::ValidateAllPlanes(char* errOut) {
-    b32 ok = true;
-    if (errOut != NULL) {
-        *errOut = 0;
+b32 CGameLevel::ValidateAllPlanes(char* errorText) {
+    b32 valid = true;
+    if (errorText != NULL) {
+        *errorText = '\0';
     }
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
-        if ((static_cast<CLevelPlane*>(m_planes[i]))->ValidateTiles(errOut) == 0) {
-            ok = false;
+        if (!static_cast<CLevelPlane*>(m_planes[i])->ValidateTiles(errorText)) {
+            valid = false;
         }
     }
-    return ok;
+    return valid;
 }
 
 RVA(0x00160f40, 0x23)
 void CGameLevel::NotifyAllPlanes() {
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
-        (static_cast<CLevelPlane*>(m_planes[i]))->ResolveColorKey();
+        static_cast<CLevelPlane*>(m_planes[i])->ResolveColorKey();
     }
 }
 
 RVA(0x00160f70, 0x120)
-i32 CGameLevel::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) {
-    if (s == NULL) {
-        return 0;
+b32 CGameLevel::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
+    if (ar == NULL) {
+        return false;
     }
-
-    char buf[SERIAL_NAME_LEN];
 
     switch (mode) {
         case SERIAL_PRESAVE:
+            if (!CanSave(ar)) {
+                return false;
+            }
             break;
         case SERIAL_SAVE:
-            memset(buf, 0, sizeof(buf));
-            strcpy(buf, m_levelName);
-            s->Write(buf, SERIAL_NAME_LEN);
-            break;
-        case SERIAL_POSTSAVE:
-            break;
-        case SERIAL_PRELOAD:
+            if (!Save(ar)) {
+                return false;
+            }
             break;
         case SERIAL_LOAD:
-            s->Read(buf, SERIAL_NAME_LEN);
-            strcpy(m_levelName, buf);
+            if (!Load(ar)) {
+                return false;
+            }
             break;
         case SERIAL_POSTLOAD:
+            if (!CanLoad(ar)) {
+                return false;
+            }
             break;
-        default:
-            goto tail;
     }
 
-tail:
     if (m_mainPlane == NULL) {
-        return 0;
+        return false;
     }
-    return m_mainPlane->Archive(s, mode, typeId, payload) != 0 ? 1 : 0;
+    return m_mainPlane->Archive(ar, mode, typeId, payload) != 0;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161090, 0xe)
-i32 CGameLevel::CanSaveName(CArchiver* s) {
-    return s != NULL;
+b32 CGameLevel::CanSave(CArchiver* ar) {
+    return ar != NULL;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001610a0, 0x70)
-i32 CGameLevel::SaveName(CArchiver* s) {
-    if (s == NULL) {
-        return 0;
+b32 CGameLevel::Save(CArchiver* ar) {
+    if (ar == NULL) {
+        return false;
     }
 
-    char buf[SERIAL_NAME_LEN];
-    memset(buf, 0, sizeof(buf));
-    strcpy(buf, m_levelName);
-    s->Write(buf, SERIAL_NAME_LEN);
-    return 1;
+    char name[SERIAL_NAME_LEN];
+    memset(name, 0, sizeof(name));
+    strcpy(name, m_levelName);
+    ar->Write(name, sizeof(name));
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161110, 0x64)
-i32 CGameLevel::LoadName(CArchiver* s) {
-    if (s == NULL) {
-        return 0;
+b32 CGameLevel::Load(CArchiver* ar) {
+    if (ar == NULL) {
+        return false;
     }
 
-    char buf[SERIAL_NAME_LEN];
-    s->Read(buf, SERIAL_NAME_LEN);
-    strcpy(m_levelName, buf);
-    return 1;
+    char name[SERIAL_NAME_LEN];
+    ar->Read(name, sizeof(name));
+    strcpy(m_levelName, name);
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161180, 0xe)
-i32 CGameLevel::CanLoadName(CArchiver* s) {
-    return s != NULL;
-}
-
-RVA(0x00161190, 0x1f)
-i32 CGameLevel::IsValid() {
-    if (m_viewportRect.left == COORD_UNSET) {
-        goto fail;
-    }
-    if (m_world == NULL) {
-        goto fail;
-    }
-    if (m_id != -1) {
-        return 1;
-    }
-
-fail:
-    return 0;
+b32 CGameLevel::CanLoad(CArchiver* ar) {
+    return ar != NULL;
 }
 
 RVA_COMPGEN(0x001611c0, 0x1e, ??_GCGameLevel@@UAEPAXI@Z)
-
-RVA(0x001611e0, 0x82)
-CGameLevel::~CGameLevel() {
-    Unload();
-}
-
-RVA(0x00161270, 0xb2)
-TileCollisionKind CGameLevel::AxisProbe(i32 coord, i32 limit) {
-
-    i32 px = coord;
-    CLAMP_TO_EXTENT(px, m_mainPlane->GetPlanePixelWidth());
-    i32 py = limit;
-    CLAMP_TO_EXTENT(py, m_mainPlane->GetPlanePixelHeight());
-    CLevelPlane* pl = m_mainPlane;
-    i32 qx = px >> pl->m_shiftX;
-    i32 qy = py >> pl->m_shiftY;
-    i32 col = qx;
-    i32 subX = px - (qx << pl->m_shiftX);
-    i32 idx = pl->m_tileRowOffsets[qy] + col;
-    i32 subY = py - (qy << pl->m_shiftY);
-    i32 tile = pl->m_tileHandles[idx];
-    return CollisionAtHandle(tile, subX, subY);
-}
 
 RVA_COMPGEN(0x00161350, 0x1e, ??_GCUniformTileImageSet@@UAEPAXI@Z)
 RVA_COMPGEN(0x00161370, 0x7, ??1CUniformTileImageSet@@UAE@XZ)
