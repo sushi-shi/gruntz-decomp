@@ -72,8 +72,14 @@ This replaces the paragraph "The constructor of `CStatusBarItem` costs ..." of
   y before x, as for the arguments of a call.
 - `SetPlayerOf(object, player)` in `FortressLogic.cpp`: `CExitTrigger` needs a
   removed test of the new sprite between the load of the player and its store.
-- `GetScreenPos()` returned by value is `ScreenPos(m_object)` in this lane's
-  constructors; replace it when `CUserLogic::GetScreenPos` changes.
+- Positions and tiles, measured with the settled accessors of `CUserLogic`. In use:
+  `CInGameIcon` (constructor, `Idle`, the last store of `WaitingToRespawn`),
+  `CToyPeek::Idle`, the wingz case of `CProjectile::Init`, `CRollingBall::Idle`.
+  Retail reads the object itself in `CGruntPuddle::Init` (79.26 with
+  `GetTileX`/`GetTileY`), `CTimeBomb::Idle` (91.17), `GiveToGrunt` (81.85) and the
+  first tile of `WaitingToRespawn` (86.24). The constructors of `CStaticHazard`
+  (90.32), `CToobSpikez` (96.50) and `CTimeBomb` (97.59 with `GetScreenTile`) want
+  the position returned by value or built by its constructor, not the pointer form.
 - `CWarlord` numbers the warlords from 1 in its constructor: `owner + 1` is kept
   from in front of the colour look-up to the switch. `WarlordOwner` may have
   started at 1.
@@ -83,12 +89,12 @@ This replaces the paragraph "The constructor of `CStatusBarItem` costs ..." of
 | function | score | what differs |
 | :-- | --: | :-- |
 | `CGruntCreationPoint` | 94.10 | retail works the player's index out twice, for the active test and for the colour. Any removed test between the two gives that (96.87); eax and ecx are then swapped between the game manager and the index. A helper that returns the colour through a pointer changes nothing |
-| `CSingleFrameMessage` | 96.36 | retail loads the object between the two halves of the centre, y done and x not; about 60 forms load it in front of both or behind both |
+| `CSingleFrameMessage` | 96.36 | retail loads the object between the two halves of the centre, y done and x not; about 70 forms load it in front of both or behind both |
 | `CBoomerang::Init` | 90.28 | order of x87 instructions: retail loads the launch point before it stores the centre; 13 forms |
 | `CSpotLight::Idle`, `Stop` | 98.75, 91.84 | order of the four products of the rotation. `Stop` keeps the cosine and the second offset in slots of their own (frame 0x20, ours 0x18). Six ways to write the rotation as a helper or without locals lower both |
 | `CRollingBall::Idle` | 99.37 | tile y stands in edx from its first use to `LookupTile`, ours copies it; the old direction is kept on the stack as well |
-| `CGruntzStatusBar::Init` | 99.13 | edi and ebx swapped: in retail the zero comes before the screen width in the allocator's queue |
-| `CGruntzStatusBar::OnLButtonDown` | 99.71 | as `status-bar.md` says |
+| `CGruntzStatusBar::Init` | 99.13 | edi and ebx swapped: in retail the zero comes before the screen width in the allocator's queue. Setters for the dock, the collapsed sprite, the redraw count and the overlay flags change nothing; the two sizes as expressions give 95.63 or less |
+| `CGruntzStatusBar::OnLButtonDown` | 99.71 | as `status-bar.md` says. Setters for the warning state and the button frame, apart or as one, change nothing or lose (97.18) |
 | `CActionOptions::Draw` | 94.48 | every scratch register behind `WorldToViewport` is one further: one request that leaves no trace |
 | `CInGameIcon` | 99.99 | base and index of two addresses in `SetObjectIdAt` |
 | `SetTileSet1Colors`, `SetTileSet3Colors` | 99.38 | operands of an `or`; no count of names tried brings them above 99.38, while their siblings reach 100 |
