@@ -23,10 +23,10 @@ struct CUniformTileImageSet : public CTileImageSet {
         return TILE_IMAGESET_SINGLE;
     }
     virtual TileCollisionKind GetCollisionAt(i32 x, i32 y) OVERRIDE;
-    virtual i32 GetStride() OVERRIDE;
+    virtual i32 GetRecordSize() OVERRIDE;
 
-    virtual i32 ScanRunLeft(i32 x, i32 y, i32* outX, i32* outValue);
-    virtual i32 ScanRunLeftForValue(i32 x, i32 y, i32 value, i32* outX);
+    virtual i32 ScanLeft(i32 x, i32 y, i32* outX, i32* outValue);
+    virtual i32 ScanLeftForValue(i32 x, i32 y, i32 value, i32* outX);
     virtual i32 ScanUp(i32 x, i32 y, i32* outY, i32* outValue);
     virtual i32 ScanUpForValue(i32 x, i32 y, i32 value, i32* outY);
     virtual i32 ScanRight(i32 x, i32 y, i32* outX, i32* outValue);
@@ -34,21 +34,21 @@ struct CUniformTileImageSet : public CTileImageSet {
     virtual i32 ScanDown(i32 x, i32 y, i32* outY, i32* outValue);
     virtual i32 ScanDownForValue(i32 x, i32 y, i32 value, i32* outY);
 
-    i32 m_collisionValue;
+    i32 m_attribute;
 };
 
 RVA(0x00161380, 0x6)
 inline TileCollisionKind CUniformTileImageSet::GetCollisionAt(i32, i32) {
-    return static_cast<TileCollisionKind>(m_collisionValue);
+    return static_cast<TileCollisionKind>(m_attribute);
 }
 
 RVA(0x00161390, 0x5)
-inline i32 CUniformTileImageSet::ScanRunLeft(i32, i32, i32*, i32*) {
+inline i32 CUniformTileImageSet::ScanLeft(i32, i32, i32*, i32*) {
     return 0;
 }
 
 RVA(0x001613a0, 0x5)
-inline i32 CUniformTileImageSet::ScanRunLeftForValue(i32, i32, i32, i32*) {
+inline i32 CUniformTileImageSet::ScanLeftForValue(i32, i32, i32, i32*) {
     return 0;
 }
 
@@ -83,7 +83,7 @@ inline i32 CUniformTileImageSet::ScanDownForValue(i32, i32, i32, i32*) {
 }
 
 RVA(0x00161410, 0x6)
-inline i32 CUniformTileImageSet::GetStride() {
+inline i32 CUniformTileImageSet::GetRecordSize() {
     return sizeof(WwdTileImageRecord);
 }
 
@@ -100,10 +100,10 @@ struct CRectTileImageSet : public CTileImageSet {
         return TILE_IMAGESET_DOUBLE;
     }
     virtual TileCollisionKind GetCollisionAt(i32 x, i32 y) OVERRIDE;
-    virtual i32 GetStride() OVERRIDE;
+    virtual i32 GetRecordSize() OVERRIDE;
 
-    virtual i32 ScanRunLeft(i32 x, i32 y, i32* outX, i32* outValue);
-    virtual i32 ScanRunLeftForValue(i32 x, i32 y, i32 value, i32* outX);
+    virtual i32 ScanLeft(i32 x, i32 y, i32* outX, i32* outValue);
+    virtual i32 ScanLeftForValue(i32 x, i32 y, i32 value, i32* outX);
     virtual i32 ScanUp(i32 x, i32 y, i32* outY, i32* outValue);
     virtual i32 ScanUpForValue(i32 x, i32 y, i32 value, i32* outY);
     virtual i32 ScanRight(i32 x, i32 y, i32* outX, i32* outValue);
@@ -111,8 +111,8 @@ struct CRectTileImageSet : public CTileImageSet {
     virtual i32 ScanDown(i32 x, i32 y, i32* outY, i32* outValue);
     virtual i32 ScanDownForValue(i32 x, i32 y, i32 value, i32* outY);
 
-    i32 m_outsideValue;
-    i32 m_insideValue;
+    i32 m_outsideAttribute;
+    i32 m_insideAttribute;
     i32 m_left;
     i32 m_top;
     i32 m_right;
@@ -122,13 +122,13 @@ struct CRectTileImageSet : public CTileImageSet {
 RVA(0x00161470, 0x2c)
 inline TileCollisionKind CRectTileImageSet::GetCollisionAt(i32 x, i32 y) {
     if (x < m_left || x > m_right || y < m_top || y > m_bottom) {
-        return static_cast<TileCollisionKind>(m_outsideValue);
+        return static_cast<TileCollisionKind>(m_outsideAttribute);
     }
-    return static_cast<TileCollisionKind>(m_insideValue);
+    return static_cast<TileCollisionKind>(m_insideAttribute);
 }
 
 RVA(0x001614a0, 0x6)
-inline i32 CRectTileImageSet::GetStride() {
+inline i32 CRectTileImageSet::GetRecordSize() {
     return offsetof(WwdTileImageRecord, m_collisionData) + 6 * sizeof(i32);
 }
 
@@ -152,10 +152,10 @@ struct CPixelTileImageSet : public CTileImageSet {
         return TILE_IMAGESET_MASK;
     }
     virtual TileCollisionKind GetCollisionAt(i32 x, i32 y) OVERRIDE;
-    virtual i32 GetStride() OVERRIDE;
+    virtual i32 GetRecordSize() OVERRIDE;
 
-    virtual i32 ScanRunLeft(i32 x, i32 y, i32* outX, i32* outValue);
-    virtual i32 ScanRunLeftForValue(i32 x, i32 y, i32 value, i32* outX);
+    virtual i32 ScanLeft(i32 x, i32 y, i32* outX, i32* outValue);
+    virtual i32 ScanLeftForValue(i32 x, i32 y, i32 value, i32* outX);
     virtual i32 ScanUp(i32 x, i32 y, i32* outY, i32* outValue);
     virtual i32 ScanUpForValue(i32 x, i32 y, i32 value, i32* outY);
     virtual i32 ScanRight(i32 x, i32 y, i32* outX, i32* outValue);
@@ -180,7 +180,7 @@ inline TileCollisionKind CPixelTileImageSet::GetCollisionAt(i32 x, i32 y) {
 }
 
 RVA(0x00161590, 0xb)
-inline i32 CPixelTileImageSet::GetStride() {
+inline i32 CPixelTileImageSet::GetRecordSize() {
     return m_height * m_width + offsetof(WwdTileImageRecord, m_collisionData);
 }
 

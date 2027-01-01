@@ -29,7 +29,7 @@ public:
     virtual i32 GetKind();
 
     virtual TileCollisionKind GetCollisionAt(i32 x, i32 y);
-    virtual i32 GetStride();
+    virtual i32 GetRecordSize();
 
     i32 m_width;
     i32 m_height;

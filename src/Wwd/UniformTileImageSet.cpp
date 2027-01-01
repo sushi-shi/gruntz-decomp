@@ -12,6 +12,6 @@ i32 CUniformTileImageSet::Parse(WwdTileImageRecord* record) {
     cursor++;
     m_width = *cursor++;
     m_height = *cursor++;
-    m_collisionValue = *cursor++;
+    m_attribute = *cursor++;
     return 1;
 }

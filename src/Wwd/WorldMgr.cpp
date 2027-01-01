@@ -259,7 +259,7 @@ i32 CWorldMgr::ReadImageSets(const WwdTileDescTable* table, char* cursor) {
             return -1;
         }
         count++;
-        cursor += set->GetStride();
+        cursor += set->GetRecordSize();
         m_imageSets.SetAtGrow(i, set);
     }
     return count;
