@@ -3013,13 +3013,11 @@ i32 CGrunt::StartBombGruntRun() {
     return 0;
 }
 
-// @early-stop
-// The result of the first animation look-up is cleared in front of one push in retail.
 RVA(0x00068880, 0x67c)
 b32 CGrunt::SetWingz(b32 enable) {
     if (enable != false) {
         m_wingzEnabled = true;
-        m_wingzTiming.Start(static_cast<i32>(static_cast<double>(m_wingzTime) * 100.0 - (-0.5)));
+        m_wingzTiming.Start(static_cast<i32>((m_wingzTime * 100.0) - (-0.5)));
         ShowWingzTimeSprite();
 
         m_directionData[0].IdleName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_ITEM";
