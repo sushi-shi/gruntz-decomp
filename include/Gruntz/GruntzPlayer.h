@@ -27,6 +27,8 @@ struct PlayerLatency {
 };
 
 class CPlayerSlot {
+    inline void Clear();
+
 public:
     CPlayerSlot();
     RVA(0x00083260, 0x57)
@@ -34,18 +36,18 @@ public:
         Term();
     }
 
-    i32 Init(i32 index);
+    b32 Init(i32 index);
     void Term();
-    i32 Reset();
+    b32 Reset();
 
-    i32 ChangeColor(i32 color);
-    i32 ClearRoundState();
+    b32 ChangeColor(i32 color);
+    b32 ClearRoundState();
     RVA(0x0001f450, 0x20)
     CString GetName() {
         return m_name;
     }
-    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
-    i32 Deactivate();
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    b32 Deactivate();
     CString GetDefaultPlayerName(i32);
 
     b32 IsHumanControlled() const {
@@ -140,20 +142,5 @@ public:
 
     PlayerLatency m_latency;
 };
-
-#define CLEAR_GRUNTZ_PLAYER                                                                        \
-    m_playerIndex = -1;                                                                            \
-    m_networkPlayerId = -2;                                                                        \
-    m_active = false;                                                                              \
-    m_humanControlled = true;                                                                      \
-    m_name = "";                                                                                   \
-    m_color = TINT_ORANGE;                                                                         \
-    m_difficulty = BZDIFF_EASY;                                                                    \
-    m_focusX = 0;                                                                                  \
-    m_focusY = 0;                                                                                  \
-    m_maxGruntz = 0xf;                                                                             \
-    m_dropped = false;                                                                             \
-    m_optionsPresenceCounted = false;                                                              \
-    m_latency.Clear()
 
 #endif

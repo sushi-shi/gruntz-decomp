@@ -20,6 +20,7 @@ constants	call:c:@S@CMenuPage@F@AddItem#*1C#S0_#I#I#I#S0_#I#:argument:5	keep	no 
 constants	call:c:@S@CMenuPage@F@AddItem#*1C#S0_#I#S0_#I#:argument:3	enum:GruntzCommandId	done: every command has its enumerator; 0 sends none
 constants	call:c:@S@CMenuTree@F@ConfigureCursorAnimations#*1C#i#I#:argument:2	keep	100 ms a frame, 32 pixels beside the item
 constants	call:c:@S@CMenuTree@F@ConfigureCursorAnimations#*1C#i#I#:argument:3	keep	100 ms a frame, 32 pixels beside the item
+constants	call:c:@S@CPlayerSlot@F@GetDefaultPlayerName#I#:argument:1	keep	the parameter has no reader
 constants	call:c:@S@CString@F@GetBufferSetLength#I#:argument:1/via:-[1]	arithmetic	drops the last character
 constants	call:c:@S@CString@F@SetAt#I#C#:argument:2/via:CXX_STATIC_CAST_EXPR/+[1]	named	done: s_codeOffset
 constants	extent:c:@S@CCheatMgr@FI@m_pendingCode/via:-[0]	count/size	done: char[256]
@@ -72,6 +73,8 @@ constants	nodest:State.h:CState():trivial-function-literal	keep	ends the empty t
 constants	operand(&):c:@S@CheatEntry@FI@m_nonCheat	enum:CheatEntryFlags	done
 constants	operand(<):c:@S@CString@F@GetLength#1	named	done: s_maxInputLength
 constants	operand(<):c:CustomWorldDialog.cpp@S@WwdFile@F@GetMapBaseName#$@S@CString#S@length	count/size	4 is the length of the extension .WWD, 5 the shortest name with one, 1 a name without it
+constants	operand(<):c:GruntzPlayer.cpp@F@FillColorCombo#*$@S@HWND__#I#I#@i	named	done: TINT_COUNT
+constants	operand(<):c:GruntzPlayer.cpp@F@FillDifficultyCombo#*$@S@HWND__#I#I#@i	enum:BattlezDifficulty	done: up to BZDIFF_HARD
 constants	operand(<=):c:CustomWorldDialog.cpp@S@WwdFile@F@GetMapBaseName#$@S@CString#S@pathLength	count/size	4 is the length of the extension .WWD, 5 the shortest name with one, 1 a name without it
 constants	operand(<=):c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@mv	keep	a percentage is at most 100
 constants	operand(<=):c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@pv	keep	a percentage is at most 100
@@ -119,17 +122,24 @@ constants	return:c:@S@CState@F@OnUpdate#	keep	done: boolean results, b32 with tr
 constants	return:c:@S@CState@F@Pause#	keep	done: boolean results, b32 with true/false
 constants	return:c:@S@CState@F@UnPause#	keep	done: boolean results, b32 with true/false
 constants	return:c:@S@CState@F@UnusedStateAction#	keep	done: boolean results, b32 with true/false
+constants	unparsed:GruntzPlayer.h	keep	done: the macro is the member Clear; the numbers are s_noNetworkPlayer, s_defaultMaxGruntz and the initial zeros
 constants	value:c:@S@CChatMgr@FI@m_inputElapsedMs	keep	the time starts again
 constants	value:c:@S@CChatMgr@FI@m_messageElapsedMs	keep	the time starts again
 constants	value:c:@S@CChatMgr@FI@m_reserved34	keep	nothing reads it
 constants	value:c:@S@CCheatMgr@FI@m_pendingCodeLength	keep	no characters
 constants	value:c:@S@CGruntPaletteTable@F@BuildToolToyColorTable#*$@S@CRezMgr#	keep	done: tested with !
+constants	value:c:@S@CPlayerSlot@FI@m_focusX	keep	no focus yet
+constants	value:c:@S@CPlayerSlot@FI@m_focusY	keep	no focus yet
+constants	value:c:@S@CPlayerSlot@FI@m_networkPlayerId/via:UNARY_OPERATOR	named	done: s_noNetworkPlayer
+constants	value:c:@S@CPlayerSlot@FI@m_playerIndex/via:UNARY_OPERATOR	keep	-1: no player
 constants	value:c:@S@CState@FI@m_cursorX	keep	the corner of the screen
 constants	value:c:@S@CState@FI@m_cursorY	keep	the corner of the screen
 constants	value:c:@S@CState@FI@m_reserved14c	keep	nothing reads it
 constants	value:c:@S@CState@FI@m_reserved38	keep	nothing reads it
 constants	value:c:@S@CState@FI@m_reserved44/via:UNARY_OPERATOR	keep	nothing reads it
 constants	value:c:@S@CState@FI@m_reserved48/via:UNARY_OPERATOR	keep	nothing reads it
+constants	value:c:@S@PlayerLatency@FI@m_averageRoundTripMs	keep	no samples
+constants	value:c:@S@PlayerLatency@FI@m_sampleCount	keep	no samples
 constants	value:c:@S@tagRECT@FI@bottom	keep	coordinates; the 64 of the cursor is CURSOR_SAVE_SIZE now
 constants	value:c:@S@tagRECT@FI@right	keep	coordinates; the 64 of the cursor is CURSOR_SAVE_SIZE now
 constants	value:c:@S@tagSCROLLINFO@FI@nMin	keep	the lowest position
@@ -226,6 +236,7 @@ globals	0x0022bdf0	rename	done: named for the control of Gruntz.rc it holds (g_h
 globals	0x0022bdf4	rename	done: named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order
 globals	0x00245cc8	relink	done: s_rcVersion, static in MainMenuBuilder.h; the two copies stand first in their units' blocks and no other code builds the rectangle
 globals	0x00245d88	relink	done: the copy of s_rcVersion in MainMenuBuilder.cpp, which does not read it
+globals	0x0024c3f0	ok	one definition, set and read through the five functions of this unit; its header extern stands in Play.h (see play-state). The .bss order refutes the name: bucket 87 to 385
 globals	0x0024c814	rename	to g_pDibMgr; done; fits the .bss order; external linkage is proven: a static makes "delete" test ecx where retail tests esi
 names	class:CCheatMgr	proven	jump table: Init(HWND), Term and the destructor fit
 names	enum:AdvancedOptionsDlgId@AdvancedOptions.cpp	rename:AdvancedDlgId	done: after the procedure Mgr_AdvancedDlg
@@ -345,6 +356,24 @@ names	field:CMenuState::m_menuMusicCue	keep	says what the member holds
 names	field:CMenuState::m_menuTree	keep	says what the member holds
 names	field:CMultiStartDlg::m_latencyList	keep	the connection settings the host chooses from, a CConMgr
 names	field:CMultiStartDlg::m_mapName	keep	the map the host chose
+names	field:CPlayerSlot::m_active	keep	says what the member holds
+names	field:CPlayerSlot::m_battlezAiController	rename:m_compConAI	cross-file with GetBattlezAiController: the class is CCompConAI, as retail's jump table proves
+names	field:CPlayerSlot::m_color	keep	says what the member holds
+names	field:CPlayerSlot::m_difficulty	keep	says what the member holds
+names	field:CPlayerSlot::m_dropped	keep	says what the member holds
+names	field:CPlayerSlot::m_eliminated	keep	says what the member holds
+names	field:CPlayerSlot::m_focusX	keep	says what the member holds
+names	field:CPlayerSlot::m_focusY	keep	says what the member holds
+names	field:CPlayerSlot::m_humanControlled	keep	says what the member holds
+names	field:CPlayerSlot::m_joined	keep	says what the member holds
+names	field:CPlayerSlot::m_latency	keep	says what the member holds
+names	field:CPlayerSlot::m_maxGruntz	keep	says what the member holds
+names	field:CPlayerSlot::m_name	keep	says what the member holds
+names	field:CPlayerSlot::m_networkPlayerId	keep	says what the member holds
+names	field:CPlayerSlot::m_optionsPresenceCounted	keep	says what the member holds
+names	field:CPlayerSlot::m_playerIndex	keep	says what the member holds
+names	field:CPlayerSlot::m_ready	keep	says what the member holds
+names	field:CPlayerSlot::m_warlordObjectId	keep	says what the member holds
 names	field:CState::m_cursorBufferIndex	keep	says what the member holds
 names	field:CState::m_cursorSavedRects	keep	says what the member holds
 names	field:CState::m_cursorSavedSurfaceValid	keep	says what the member holds
@@ -379,6 +408,8 @@ names	field:CheatEntry::m_nonCheat	rename:CheatEntry::m_flags	done: CheckCode te
 names	field:GameTextMessage::m_colorTint	keep	says what the member holds
 names	field:GameTextMessage::m_flags	keep	says what the member holds
 names	field:GameTextMessage::m_text	keep	says what the member holds
+names	field:PlayerLatency::m_averageRoundTripMs	keep	ours: the average round trip and its samples; the destructor refutes the name as the original
+names	field:PlayerLatency::m_sampleCount	keep	ours: the average round trip and its samples; the destructor refutes the name as the original
 names	field:SaveGameProgress::m_campaignCompleteMagic	keep	0x42a once the campaign is won
 names	field:SaveGameProgress::m_completedLevel	keep	the last campaign level won
 names	field:SaveSlot::m_levelChecksum	keep	what GetLevelCRC gave for the level when the game was saved
@@ -388,6 +419,8 @@ names	file:CheatMgr.cpp	keep	our name, after its class
 names	file:CheatMgr.h	keep	our name, after its class
 names	file:FontConfig.cpp	todo	rename to ChatMgr: the files hold the class CChatMgr, whose name the jump table proves, and no font configuration; the link order puts the unit between ChatBoxOwner.cpp and CheatMgr.cpp, where ChatMgr stands
 names	file:FontConfig.h	todo	rename to ChatMgr: the files hold the class CChatMgr, whose name the jump table proves, and no font configuration; the link order puts the unit between ChatBoxOwner.cpp and CheatMgr.cpp, where ChatMgr stands
+names	file:GruntzPlayer.cpp	todo	the files hold CPlayerSlot, whose name the jump table proves: PlayerSlot, which an enum header has already; see proposals
+names	file:GruntzPlayer.h	todo	the files hold CPlayerSlot, whose name the jump table proves: PlayerSlot, which an enum header has already; see proposals
 names	file:MainMenuBuilder.cpp	keep	our name; the original file name is not known
 names	file:MainMenuBuilder.h	keep	our name; the original file name is not known
 names	file:SaveSlotCtrlId.h	keep	our name; the control ids of the save and load dialogs, which two units share. Retail had them in resource.h, whose symbols are lost
@@ -401,7 +434,9 @@ names	function:BattlezNoOpArg@Dialogs.cpp	rename:CBattlezDlg::UpdatePlayers	done
 names	function:BuildMainMenuTree	rename:BuildMainMenu	done: inferred. BuildMainMenu(CMenuPageMgr*, int) fits the slot; the name of CMenuTree is not found, so it stays out of place
 names	function:ConfigureDialogScrollBar	rename:InitScrollBar	done: proven with SetScrollBarPos
 names	function:DialogInit	rename:Display_FillDialog	done: proven, the same verbs as Audio_FillDialog and Audio_ReadDialog fit both slots of VideoOptions.cpp
+names	function:FillColorCombo@GruntzPlayer.cpp	keep	ours: dead code; no pair of names from 30,000 fits both
 names	function:FillCustomLevelList	rename:InitDialog	done: proven with InitDialog of AdvancedOptions.cpp; both it and ReadDialog fit their slots here (0.10% each)
+names	function:FillDifficultyCombo@GruntzPlayer.cpp	keep	ours: dead code; no pair of names from 30,000 fits both
 names	function:FillGameInfoDialog	rename:Info_InitDialog	done: inferred from Save_InitDialog and Load_InitDialog; not testable while the name of SaveSlot is unknown
 names	function:FillLevelInfoDialog	rename:InitInfo	done: inferred. One slot (0.17%), the only one of 1,300 verb and noun pairs that fits, and the sister of InitDialog; it fills the info fields of the selected level
 names	function:FillLoadDialog	rename:Load_InitDialog	done: proven with Save_InitDialog
@@ -485,6 +520,7 @@ names	global:s_loadDlgSaveGame@LoadGameMenu.cpp	keep	the save manager the load d
 names	global:s_noComputerPlayer@Dialogs.cpp	keep	the saved difficulty of a slot without a player
 names	global:s_previewBmpBytes@SaveGameDialogs.cpp	keep	the size of the picture at the end of a save file
 names	global:s_registryHelper@AdvancedOptions.cpp	keep	the settings of the machine, opened for this dialog only; fits the .bss order
+names	macro:CLEAR_GRUNTZ_PLAYER	todo	delete: done; the inline member CPlayerSlot::Clear of GruntzPlayer.cpp, which Term and Reset call; the code is the same
 names	method:CBattlezDlg::GetPlayerColorControl	rename:CBattlezDlg::GetColourButton	done: proven, CMultiStartDlg has the same member; CButton* GetColourButton(int) fits both slots
 names	method:CBattlezDlg::OnPaint	todo	delete: done. The dialog declares none; ON_WM_PAINT names MFC's inline CWnd::OnPaint, whose copy this is (?OnPaint@CWnd@@IAEXXZ fits the slot)
 names	method:CBattlezDlg::PaintPlayerColorControls	rename:CBattlezDlg::UpdateButtonColours	done: proven, CMultiStartDlg has the same member; fits both slots, void here
@@ -577,6 +613,26 @@ names	method:CMultiStartDlg::UpdateMapControls	keep	fits the jump table as it st
 names	method:CMultiStartDlg::UpdateNetControls	keep	fits the jump table as it stands, like 59 of the class's 62 members
 names	method:CMultiStartDlg::UpdatePlayers	proven	jump table: the name fits its slot here and in CBattlezDlg
 names	method:CPlay::SerializeHeader	rename:CState::Archive	cross-file (Play.h, Play.cpp): proven, the function every class has, int Archive(CArchiver*, int, unsigned int, long); fits its slot, and it stands in the object of State.cpp. Compiled with these types and a call CState::Archive(...) in CPlay::Archive it is 100 (99.52 now)
+names	method:CPlayerSlot::ClearRoundState	keep	ours: says what it does; none of 2,800 names fits with a reason (DeactivateCompCon fits Deactivate's slot, a lead)
+names	method:CPlayerSlot::Deactivate	keep	ours: says what it does; none of 2,800 names fits with a reason (DeactivateCompCon fits Deactivate's slot, a lead)
+names	method:CPlayerSlot::GetBattlezAiController	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::GetColor	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::GetDifficulty	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::GetFocusX	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::GetFocusY	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::GetMaxGruntz	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::GetNetworkPlayerId	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::GetPlayerIndex	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::GetWarlordObjectId	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::HasDropped	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::HasJoinedRound	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::IsActive	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::IsEliminated	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::IsHumanControlled	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::Reset	keep	ours: says what it does; none of 2,800 names fits with a reason (DeactivateCompCon fits Deactivate's slot, a lead)
+names	method:CPlayerSlot::SetEliminated	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::SetHumanControlled	keep	ours: an inline accessor, no address in retail
+names	method:CPlayerSlot::SetWarlordObjectId	keep	ours: an inline accessor, no address in retail
 names	method:CPreviewState::LoadPreviewImage	rename:CState::LoadPreviewImage	done: it stands in State.cpp's object and uses only CState members; the name is ours
 names	method:CSaveMgr::CheckMagic	rename:CSaveMgr::IsCampaignComplete	done: true once the last campaign level is won; unlocks the final movie
 names	method:CSaveMgr::ComputeLevelChecksum	keep	the checksum of the slot's level; no name fits while SaveSlot's is unknown
@@ -601,8 +657,10 @@ names	method:CState::ShadeBackBuffer	keep	ours: says what it does; no name of se
 names	method:CState::StateResources	keep	ours: an inline accessor, no address in retail
 names	method:CState::UnusedStateAction	keep	ours: a virtual that returns 0, no override, no caller. int UpdateMenu() fits its slot, a lead: Claw and Get Medieval carry a menu resource
 names	method:CState::World	keep	ours: an inline accessor, no address in retail
+names	method:PlayerLatency::Clear	keep	ours: the average round trip and its samples; the destructor refutes the name as the original
 names	struct:CheatEntry	keep	a code's command and its flag; the key NonCheat of the attributes file names the flag
 names	struct:GameTextMessage	keep	ours: one line of the message list; the destructor refutes the name as the original
+names	struct:PlayerLatency	keep	ours: the average round trip and its samples; the destructor refutes the name as the original
 names	typedef:AdvancedOptionsDlgId@AdvancedOptions.cpp	rename:AdvancedDlgId	done: after the procedure Mgr_AdvancedDlg
 names	typedef:GameTextFlags	keep	the flags of AddMessage
 names	typedef:TextColorRef@FontConfig.cpp	todo	delete: done; 15 of the 17 colors had no use, the two others are RGB(0, 0, 0) and RGB(255, 255, 255)

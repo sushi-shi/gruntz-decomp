@@ -107,7 +107,8 @@
 #include <string.h>
 #include <windowsx.h>
 
-class CImage;
+static const i32 s_noNetworkPlayer = -2;
+static const i32 s_defaultMaxGruntz = 15;
 
 DATA(0x0024c3f0)
 b32 g_playerColorAvailable[TINT_COUNT];
@@ -115,7 +116,7 @@ b32 g_playerColorAvailable[TINT_COUNT];
 RVA(0x000da790, 0xb0)
 CPlayerSlot::CPlayerSlot() {
     m_playerIndex = -1;
-    m_networkPlayerId = -2;
+    m_networkPlayerId = s_noNetworkPlayer;
     m_active = false;
     m_joined = false;
     m_humanControlled = true;
@@ -124,105 +125,138 @@ CPlayerSlot::CPlayerSlot() {
     m_difficulty = BZDIFF_EASY;
     m_focusX = 0;
     m_focusY = 0;
-    m_maxGruntz = 0xf;
+    m_maxGruntz = s_defaultMaxGruntz;
     m_dropped = false;
     m_optionsPresenceCounted = false;
     m_latency.Clear();
 }
 
 RVA(0x000da870, 0xb8)
-i32 CPlayerSlot::Init(i32 index) {
+b32 CPlayerSlot::Init(i32 index) {
     m_playerIndex = index;
-    m_networkPlayerId = -2;
+    m_networkPlayerId = s_noNetworkPlayer;
     m_active = false;
     m_joined = false;
     m_humanControlled = true;
     m_name = "";
-
     m_color = static_cast<ColorTint>(index);
     m_difficulty = BZDIFF_EASY;
     m_focusX = 0;
     m_focusY = 0;
-    m_maxGruntz = 0xf;
+    m_maxGruntz = s_defaultMaxGruntz;
     m_dropped = false;
     m_optionsPresenceCounted = false;
     m_name = GetDefaultPlayerName(0);
     m_latency.Clear();
-    return 1;
+    return true;
+}
+
+inline void CPlayerSlot::Clear() {
+    m_playerIndex = -1;
+    m_networkPlayerId = s_noNetworkPlayer;
+    m_active = false;
+    m_humanControlled = true;
+    m_name = "";
+    m_color = TINT_ORANGE;
+    m_difficulty = BZDIFF_EASY;
+    m_focusX = 0;
+    m_focusY = 0;
+    m_maxGruntz = s_defaultMaxGruntz;
+    m_dropped = false;
+    m_optionsPresenceCounted = false;
+    m_latency.Clear();
 }
 
 RVA(0x000da960, 0x5b)
 void CPlayerSlot::Term() {
-    CLEAR_GRUNTZ_PLAYER;
+    Clear();
 }
 
 RVA(0x000da9e0, 0x60)
-i32 CPlayerSlot::Reset() {
-    CLEAR_GRUNTZ_PLAYER;
-    return 1;
+b32 CPlayerSlot::Reset() {
+    Clear();
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000daa60, 0x24)
-i32 CPlayerSlot::ClearRoundState() {
+b32 CPlayerSlot::ClearRoundState() {
     m_active = true;
     m_ready = false;
     m_dropped = false;
     m_optionsPresenceCounted = false;
     m_latency.Clear();
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000daaa0, 0xd3)
-i32 FillColorCombo(HWND hDlg, i32 nID, i32 curSel) {
+b32 FillColorCombo(HWND hDlg, i32 nID, i32 curSel) {
     if (hDlg == NULL) {
-        return 0;
+        return false;
     }
     HWND cb = GetDlgItem(hDlg, nID);
     if (cb == NULL) {
-        return 0;
+        return false;
     }
     ComboBox_ResetContent(cb);
-    for (i32 i = 0; i < 0x11; i++) {
+    for (i32 i = 0; i < TINT_COUNT; i++) {
         ComboBox_AddString(cb, static_cast<const char*>(GetColorName(i, false)));
     }
     if (curSel >= 0) {
         ComboBox_SetCurSel(cb, curSel);
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000dabc0, 0xd3)
-i32 FillDifficultyCombo(HWND hDlg, i32 nID, i32 curSel) {
+b32 FillDifficultyCombo(HWND hDlg, i32 nID, i32 curSel) {
     if (hDlg == NULL) {
-        return 0;
+        return false;
     }
     HWND cb = GetDlgItem(hDlg, nID);
     if (cb == NULL) {
-        return 0;
+        return false;
     }
     ComboBox_ResetContent(cb);
-    for (i32 i = 0; i < 3; i++) {
+    for (i32 i = 0; i < IDX(BZDIFF_HARD) + 1; i++) {
         ComboBox_AddString(cb, static_cast<const char*>(GetDifficultyName(i, false)));
     }
     if (curSel >= 0) {
         ComboBox_SetCurSel(cb, curSel);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000dace0, 0x239)
-i32 CPlayerSlot::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
-    char tmp[SERIAL_NAME_LEN];
+b32 CPlayerSlot::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
+    char name[SERIAL_NAME_LEN];
 
-    if (mode != SERIAL_SAVE) {
-        if (mode == SERIAL_LOAD) {
-
+    switch (mode) {
+        case SERIAL_SAVE:
+            ar->Write(&m_playerIndex, sizeof(m_playerIndex));
+            ar->Write(&m_color, sizeof(m_color));
+            ar->Write(&m_warlordObjectId, sizeof(m_warlordObjectId));
+            ar->Write(&m_difficulty, sizeof(m_difficulty));
+            ar->Write(&m_humanControlled, sizeof(m_humanControlled));
+            ar->Write(&m_networkPlayerId, sizeof(m_networkPlayerId));
+            ar->Write(&m_ready, sizeof(m_ready));
+            ar->Write(&m_active, sizeof(m_active));
+            ar->Write(&m_joined, sizeof(m_joined));
+            ar->Write(&m_eliminated, sizeof(m_eliminated));
+            g_serialCounter++;
+            memset(name, 0, sizeof(name));
+            strcpy(name, static_cast<const char*>(m_name));
+            ar->Write(name, SERIAL_NAME_LEN);
+            ar->Write(&m_focusX, sizeof(m_focusX));
+            ar->Write(&m_focusY, sizeof(m_focusY));
+            ar->Write(&m_maxGruntz, sizeof(m_maxGruntz));
+            break;
+        case SERIAL_LOAD:
             ar->Read(&m_playerIndex, sizeof(m_playerIndex));
             ar->Read(&m_color, sizeof(m_color));
             ar->Read(&m_warlordObjectId, sizeof(m_warlordObjectId));
@@ -234,38 +268,18 @@ i32 CPlayerSlot::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             ar->Read(&m_joined, sizeof(m_joined));
             ar->Read(&m_eliminated, sizeof(m_eliminated));
             g_serialCounter++;
-            ar->Read(tmp, SERIAL_NAME_LEN);
-            m_name = tmp;
+            ar->Read(name, SERIAL_NAME_LEN);
+            m_name = name;
             ar->Read(&m_focusX, sizeof(m_focusX));
             ar->Read(&m_focusY, sizeof(m_focusY));
             ar->Read(&m_maxGruntz, sizeof(m_maxGruntz));
-        }
-    } else {
-
-        ar->Write(&m_playerIndex, sizeof(m_playerIndex));
-        ar->Write(&m_color, sizeof(m_color));
-        ar->Write(&m_warlordObjectId, sizeof(m_warlordObjectId));
-        ar->Write(&m_difficulty, sizeof(m_difficulty));
-        ar->Write(&m_humanControlled, sizeof(m_humanControlled));
-        ar->Write(&m_networkPlayerId, sizeof(m_networkPlayerId));
-        ar->Write(&m_ready, sizeof(m_ready));
-        ar->Write(&m_active, sizeof(m_active));
-        ar->Write(&m_joined, sizeof(m_joined));
-        ar->Write(&m_eliminated, sizeof(m_eliminated));
-        g_serialCounter++;
-        memset(tmp, 0, sizeof(tmp));
-        strcpy(tmp, static_cast<const char*>(m_name));
-        ar->Write(tmp, SERIAL_NAME_LEN);
-        ar->Write(&m_focusX, sizeof(m_focusX));
-        ar->Write(&m_focusY, sizeof(m_focusY));
-        ar->Write(&m_maxGruntz, sizeof(m_maxGruntz));
+            break;
     }
-    return GetBattlezAiController()->Archive(ar, mode, typeId, payload) != 0;
+    return GetBattlezAiController()->Archive(ar, mode, typeId, payload) != false;
 }
 
 RVA(0x000dafb0, 0x71)
 CString CPlayerSlot::GetDefaultPlayerName(i32) {
-
     CString name("Player");
     return name;
 }
@@ -298,17 +312,17 @@ void ResetPlayerColorAvailability() {
 }
 
 RVA(0x000db200, 0x51)
-i32 CPlayerSlot::ChangeColor(i32 color) {
+b32 CPlayerSlot::ChangeColor(i32 color) {
     if (m_color == color) {
-        return 1;
+        return true;
     }
     if (IsPlayerColorAvailable(static_cast<ColorTint>(color))) {
         SetPlayerColorAvailable(m_color, true);
         SetPlayerColorAvailable(static_cast<ColorTint>(color), false);
         m_color = static_cast<ColorTint>(color);
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 RVA(0x000db280, 0x1b)
@@ -327,20 +341,20 @@ void SetPlayerColorAvailable(ColorTint color, b32 available) {
 }
 
 RVA(0x000db2d0, 0xc)
-i32 IsPlayerColorAvailable(ColorTint color) {
+b32 IsPlayerColorAvailable(ColorTint color) {
     return g_playerColorAvailable[IDX(color)];
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000db2f0, 0x2b)
-i32 CPlayerSlot::Deactivate() {
+b32 CPlayerSlot::Deactivate() {
     if (m_active == false) {
-        return 0;
+        return false;
     }
     if (m_humanControlled == false) {
         GetBattlezAiController()->Deactivate();
     }
     m_active = false;
-    return 1;
+    return true;
 }
