@@ -928,7 +928,8 @@ void CDDrawShadeBlit::BlitShadedMirrored(
     i32 pitch = surf->m_ddsd.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
-    i32 pos = 0, row = 0, x = 0;
+    u32 pos = 0;
+    i32 row = 0, x = 0;
 
     if (clip->top != 0) {
         while (row < clip->top) {
