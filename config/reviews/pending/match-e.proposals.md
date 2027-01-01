@@ -87,16 +87,17 @@ This replaces the paragraph "The constructor of `CStatusBarItem` costs ..." of
 
 ## The count of names in front
 
-Scanned with `gruntz names-in-front`. Every count from 0 to 511 for
-`sbi_warlordhead`, `minimap`, `fortresslogic` and `hazardlogic`; for the other units
-0 to 15, 32, 64, 96, 128, 192, 256 and 384. The sources were those in front of the
-last rename landing, so the numbers shift with the headers; that a count exists does not.
+Scanned with `gruntz names-in-front`: every count from 0 to 511 for
+`sbi_warlordhead`, `minimap`, `fortresslogic` and `hazardlogic`, before the last rename
+landing; for the other units 0 to 15, 32, 64, 96, 128, 192, 256 and 384. The counts in
+the first table are of today's tree, where 0 to 71 were tried.
 
 Exact at a count with the source as it is, so the source is right:
 
-| function | counts |
-| :-- | :-- |
-| `CSBI_WarlordHead::Draw` 0x0eb880 (99.84) | 20 to 23, 52 to 55, 116 to 119, 148 to 151, 180 to 183, 244 to 247, and the same again 256 later |
+| function | now | counts |
+| :-- | --: | :-- |
+| `CSBI_WarlordHead::Draw` 0x0eb880 | 96.42 (best 99.84) | 22 to 25, 54 to 57 |
+| `SetTileSet5Colors` 0x0a67d0 | 99.97 | 4, 12, 20, 36, 44, 52, 68; with 4, 20, 36, 52 and 68 all eight palettes are exact |
 
 Changes with the count and is exact at none, so something is wrong in the source:
 
