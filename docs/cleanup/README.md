@@ -17,7 +17,13 @@ The first three share one contract, implemented in
 [ledger.py](../../scripts/gruntz/verify/ledger.py). `enum-reuse.tsv` has its
 own schema; see [constant review](constant-review.md).
 
-Run everything inside `nix develop` with `GRUNTZ_DIR` set to the worktree.
+Run everything inside `nix develop`, in the worktree.
+
+Lanes that run beside each other do not edit the lists: each writes
+`config/reviews/pending/<lane>.tsv` with the columns `list key verdict note`,
+and [`gruntz land`](../tooling/land.md) puts it in. What a worker needs for
+that is in [the lane brief](lane-brief.md). Editing a list itself, as described
+below, is for one person working alone.
 
 ## Taking rows
 
@@ -51,8 +57,8 @@ the row reopens with the old verdict kept in its note; confirm the new state
 and set the final verdict. Commit the list with the source change.
 
 Do not edit mechanical columns, do not add or delete rows by hand, and do not
-resolve a merge conflict in a list by taking one side: merge the verdict and
-note columns per row, then run `--extend-ledger` on the merged tree.
+resolve a merge conflict in a list by taking one side: `gruntz verify
+merge-lists` merges it per row, then run `--extend-ledger` on the merged tree.
 
 ## What the tool does to a list
 
@@ -128,7 +134,9 @@ The lists parse every translation unit through
 `build/clangd/compile_commands.json`. A database written for another checkout
 lends only its flags; the unit list comes from `config/units.toml`, and the
 tool prints each file the two disagree on. The parse is cached under
-`build/gen/reviews/` until a source file changes.
+`build/gen/reviews/` until a source file changes, and each unit's part of it in
+[the store](../tooling/worktrees.md#the-store) until something that unit
+includes does.
 
 ## Globals
 
@@ -244,5 +252,5 @@ See [constant review](constant-review.md).
    on a global is also a `rename:<new>` on its name row.
 2. Run `--extend-ledger` for every list a source change touches before
    committing; a rename moves rows in all three.
-3. The integrator runs the three `--gate` checks after each merge and
-   `--extend-ledger` when they fail.
+3. `gruntz land` regenerates the three lists, applies the lane's verdicts and
+   runs the three `--gate` checks for every lane it lands.

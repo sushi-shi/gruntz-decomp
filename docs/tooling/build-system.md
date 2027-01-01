@@ -119,6 +119,8 @@ that has a claim (declaring all ~311 would re-run the whole delink on every
 build), and `normalize` writes a variable pair of copies per unit. Both drivers
 are keyed on content upstream, so a stamp only moves when something real did.
 `gruntz build --force-delink` drops the delink stamp when you want it anyway.
+A target object whose bytes did not change keeps its time stamp, so a new delink
+normalizes again only the units it changed.
 
 `gruntz build` records its wall clock in `build/gen/build_times.tsv`
 (gitignored, per-worktree).
@@ -212,11 +214,17 @@ rule cl
 `gruntz.tool.cl` is the Linux→Wine bridge. For each TU it resolves `CL.EXE`
 under `$MSVC_DIR/bin` (case-insensitively), keeps a persistent `wineserver -p`
 alive so `ninja -j` does not pay a cold wineserver start per object, translates
-the paths with `winepath -w`, runs `wine cl.exe <flags> /Fo<obj.w> <src.w>`, and
+the paths by the prefix's drive letters (the `winepath` program would start
+three Wine processes for each of nine paths), runs `wine cl.exe <flags> /Fo<obj.w> <src.w>`, and
 treats **"the `.obj` exists"** as the success signal — Wine spews unrelated
 driver noise and can return a non-cl exit code. Objects are written **with the
 COFF timestamp stabilised and only if the content changed**, which is what makes
 `gruntz match`'s "which units moved?" question answerable by hash.
+
+The edge driver, `gruntz.graph.cc`, first digests everything the object is made
+from (`gruntz.graph.inputs`) and takes the object from
+[the store](worktrees.md#the-store) when any worktree has compiled the same
+inputs. `GRUNTZ_STORE=off gruntz build` always compiles.
 
 ## Labels → claims → the Model
 

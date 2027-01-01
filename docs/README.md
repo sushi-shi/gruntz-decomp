@@ -3,6 +3,7 @@
 Start with the root [README](../README.md) for setup and the build loop.
 
 - [Build system](tooling/build-system.md) and [tooling map](tooling/tooling-map.md): commands and pipeline ownership.
+- [Worktrees and lanes](tooling/worktrees.md), [landing lanes](tooling/land.md) and [what the tools cost](tooling/performance.md): several workers at once, and putting their branches on `main`.
 - [Standalone source export](tooling/clean-source.md): generate and build the C++ base without matching tools.
 - [Branches and `gruntz ripple`](tooling/ripple.md): the decomp, source, engine and new-world roles, where a change starts, and how it is carried downstream.
 - [Compiler profiles](vc5/compiler-flags.md), [linking](vc5/linker-flags.md), [toolchain setup](vc5/toolchain-vc50-sp3.md), and [compiler identification](vc5/compiler-detection.md).
@@ -12,7 +13,7 @@ Start with the root [README](../README.md) for setup and the build loop.
 - [Match tracking](matching/match-status.md), [permuter](tooling/permuter.md), [inline trace and solver](tooling/inline-solver.md), [pattern sweeps](tooling/pattern-sweeps.md), and the small [compiler-pattern reference](vc5/patterns/INDEX.md).
 - [Level-editor labels](oracles/level-editor-labels.md): the names Monolith's WAP editors and the GruntzEdit help give WWD flags, types and ids.
 - [Data attribution](matching/data-attribution.md), [linked-image comparison](tooling/image-diff.md), [the exact link](tooling/exact-link.md), [cleanliness](cleanup/cleanliness-metrics.md), and [source markers](matching/comment-markers.md).
-- [Cleanup lanes and review lists](cleanup/README.md): the globals, names and bare-number lists, how a worker takes rows and records verdicts; [constant review](cleanup/constant-review.md).
+- [Cleanup lanes and review lists](cleanup/README.md): the globals, names and bare-number lists, how a worker takes rows and records verdicts; [the brief of one lane](cleanup/lane-brief.md); [constant review](cleanup/constant-review.md).
 - [Const-cast contracts](cleanup/const-casts/README.md): every remaining cast, the declarations that require it, provenance, and GitHub comparisons.
 - [Reinterpret-cast contracts](cleanup/reinterpret-casts/README.md): pointer, record, callback and SDK boundaries, including repaired sites.
 - [clangd](tooling/clangd.md) and [runtime DLLs](vc5/runtime-dlls.md).
