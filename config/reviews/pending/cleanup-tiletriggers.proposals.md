@@ -117,13 +117,18 @@ outside (0x77dc0, 0xd53a0, 0x82600, 0x111ec0), behind a function that uses it.
 They replace `SetMainPlaneTile` (`MapCellInline.h`),
 `LookupTileOriginCollision` and `LookupTileOriginCollisionDirect`
 (`LevelCollisionInline.h`) and the definitions in `BrickzCellFlags.cpp`,
-`Play.cpp`, `GruntzMapMgr.cpp` and `TileTriggerSwitchLogic.cpp`. Compiled with the lane's source: all 50 functions of `tileswitchlogic`
-are exact, `Tick` among them (99.63 without it, a state drop).
-Functions that mix a macro with a call fall and want the same pass: `CGameLevel::CanLandOnPlatform` 89.5 to 77.4, `FreeMove` 96.7 to 93.6
-(`PROBE_TILE` beside `PROBE_TILE_VIA_HANDLE`, which are one lookup by pixel),
-`CGruntzMapMgr::BuildCellAttributes` 97.6 to 85.0 (retail calls `LookupTile`
-there, its budget is spent), `HandleToolAnimationCue` 87.8 to 84.3,
-`HandleTargetSelection` 99.9 to 90.8.
+`Play.cpp`, `GruntzMapMgr.cpp` and `TileTriggerSwitchLogic.cpp`.
+
+- With them in the headers and this lane's source, all 50 functions of
+  `tileswitchlogic` are exact, `Tick` among them (99.63 without them, a state
+  drop).
+- The whole tree was compiled with them on the source before this lane. These
+  fell and want the same pass, because they mix a macro with a call:
+  `CGameLevel::CanLandOnPlatform` 89.5 to 77.4, `FreeMove` 96.7 to 93.6
+  (`PROBE_TILE` beside `PROBE_TILE_VIA_HANDLE`, which are one lookup by pixel),
+  `CGruntzMapMgr::BuildCellAttributes` 97.6 to 85.0 (retail calls `LookupTile`
+  there), `HandleToolAnimationCue` 87.8 to 84.3, `HandleTargetSelection` 99.9
+  to 90.8 and `HandleActionOptionsPointer` 100 to 95.8.
 
 ## The random number of `CGruntzMgr`
 
@@ -132,9 +137,10 @@ there, its budget is spent), `HandleToolAnimationCue` 87.8 to 84.3,
   both inline in the class, the first with the generator and its static in its
   own body. `CCheckpointTrigger::Unset` shows it: with that the line
   `m_switchKeys[g_gameReg->RandRange(0, m_switchCount - 1)]` compiles to
-  retail's code, the first use expanded and the second called, and the
-  function goes from 98.36 to 99.89. With a wrapper around the free
-  `GetRandomNumber()` both are expanded (78.1). Now the function has the
+  retail's code, the first use expanded and the second called: measured
+  98.25 and 99.89 in two forms of the rest of the function, 98.36 as it is.
+  With a wrapper around the free `GetRandomNumber()` the first is called and
+  the second expanded (78.1). Now the function has the
   expansion written out.
 - All 54 references to the static are expansions of this one function, so the
   free `GetRandomNumber()` of `GameRand.h`, the two `RandRange` there and in
