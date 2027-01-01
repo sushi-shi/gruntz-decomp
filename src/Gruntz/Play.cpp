@@ -4913,8 +4913,10 @@ b32 CPlay::AddEnemyGruntz() {
 // @early-stop
 RVA(0x000d5b20, 0xbb)
 b32 CPlay::OnStatusBarMove(i32 dock, i32) {
-    i32 timerX = m_mgr->m_modeSize.cx;
-    i32 timerY = m_mgr->m_modeSize.cy;
+    SIZE
+    modeSize = m_mgr->GetModeSize();
+    i32 timerX = modeSize.cx;
+    i32 timerY = modeSize.cy;
     if (dock == STATUSBAR_DOCK_LEFT) {
         m_chatBox->SetPos(CHATBOX_WITH_LEFT_STATUSBAR);
         CLevelTimer* timer = m_levelTimer;
