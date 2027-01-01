@@ -312,7 +312,7 @@ class LinkLine(unittest.TestCase):
         self.assertIn(b'def flag(counts', output[shipped])
         self.assertEqual({unit['name']: unit['names_in_front'] for unit in
                           json.loads(output['build.json'])['units'] if 'names_in_front' in unit},
-                         {'gruntzmapmgr': {'?f@@YAXXZ': [7, 0, [['?g@@3HA', 5]]]}})
+                         {'gruntzmapmgr': {'?f@@YAXXZ': [7, 0, [['?g@@3HA', 5]], 0]}})
 
     def test_a_changed_rva_header_is_not_exported_over(self):
         for change in ({'include/rva.h': b'#include <Ints.h>\n'}, {'include/ProjectInts.h': b''}):

@@ -56,17 +56,23 @@ TEMPORARY = 0x3F0000
 
 
 class Count(NamedTuple):
-    """What one function is told; 0 leaves a count as it is."""
+    """What one function is told; 0 leaves a count as it is.
+
+    The functions of one `group` are told one number together. The first that
+    is compiled has it, as its `names`. By as much as that differs from ours,
+    all names count more for the whole group: the own ones, the made ones and
+    those in front. That is what names in front of everything would do."""
     names: int = 0
     made: int = 0
     headers: tuple[tuple[str, int], ...] = ()       # (a name in front, its key)
     shift: int = 0              # only a search: every name in front so much higher
+    group: int = 0
 
 
 def counted(data: list) -> Count:
-    """A Count from what JSON made of `(names, made, headers)`."""
-    names, made, headers = data
-    return Count(names, made, tuple((name, key) for name, key in headers))
+    """A Count from what JSON made of `(names, made, headers, group)`."""
+    names, made, headers, group = data
+    return Count(names, made, tuple((name, key) for name, key in headers), 0, group)
 
 
 IMAGE_BASE = 0x400000
@@ -123,6 +129,7 @@ add_names:  00000000                            # own
 add_front:  00000000                            # or declared in front
 in_front:   00000000                            # the told keys of names in front
 symbol:     00000000                            # the name that is hashed
+moved_by:   00000000                            # where the move of its group stands
 is_told:    00000000                            # whether anything is added
 number:     00000000   group:     00000000      # where `walk` is
 begin:    60  8b0d =function  8b6918            # pushad; ecx = function; ebp = its name
@@ -132,7 +139,7 @@ next:     8b3b  85ff  74 >found                 # edi = [ebx]; the last row: all
 same:     8a06  3a07  75 >other                 # the same byte?
           46  47  84c0  75 >same                # up to the end of both names
           eb >found
-other:    83c314  eb >next
+other:    83c318  eb >next
 found:    AGAIN
           8b4304  a3 =told_names                # ebx = the function's row
           8b430c  a3 =add_front
@@ -140,10 +147,12 @@ found:    AGAIN
           8b5308  8915 =told_made
           85d2  74 >made_done                   # made: what is missing to the told count
           2b15 =counter
-made_done: 8915 =add_made
+made_done: 8b4314  a3 =moved_by  85c0  74 >alone
+          8b10  8915 =add_front                 # in a group: by as much as it
+alone:    8915 =add_made
           33c0  a3 =add_names  a3 =is_told
           61  8b0d =function  e9 >>begin_on
-own:      60  3b3d =function  75 >own_end       # pushad; not for a body it expands
+own:      60  3b3d =function  0f85 >>own_end    # pushad; not for a body it expands
           8b5e10  ba 00003f00  33c9             # edx = the lowest key of ...
 list:     8b448b04                              # ... the 1,024 lists
 name:     85c0  74 >list_done
@@ -156,7 +165,11 @@ list_done: 41  81f9 00040000  72 >list
           8b0d =told_names  85c9  74 >own_done
           81fa 00003f00  74 >own_done           # a function without a name of its own
           8bc1  2bc2
-own_done: a3 =add_names
+own_done: 8b0d =moved_by  85c9  74 >own_alone
+          833d =told_names 00  75 >first_of_group
+          8b01
+first_of_group: 8901  a3 =add_made  a3 =add_front
+own_alone: a3 =add_names
           0b05 =add_made  a3 =is_told
           LOG
 own_end:  61  8b0d =stream  e9 >>own_on
@@ -244,7 +257,7 @@ FORMAT = b"%d %d %s\n\0"
 AGAIN = """
           8b03  85c0  74 >used                  # eax = the row's name; none: no row
           c703 =empty
-          3b4314  75 >used
+          3b4318  75 >used
           8b0d =function  890d =again
 used:"""
 NEXT_FUNCTION = """
@@ -304,11 +317,14 @@ def _section(base: int, counts: dict[str, list[Count]], search: bool,
     words = list(dict.fromkeys([*(name for name, _count in told),
                                 *(name for keys in lists for name, _key in keys)]))
     known["table"] = at = base + size
-    at += 20 * (len(told) + 1)
+    at += 24 * (len(told) + 1)
     list_at, text_at = {(): 0}, {}
     for keys in lists:
         list_at[keys] = at
         at += 8 * len(keys) + 4
+    groups = sorted({count.group for _name, count in told} - {0})
+    moves_at = {0: 0, **{group: at + 4 * number for number, group in enumerate(groups)}}
+    at += 4 * len(groups)
     strings = bytearray()
     for word in words:
         text_at[word] = at + len(strings)
@@ -318,11 +334,12 @@ def _section(base: int, counts: dict[str, list[Count]], search: bool,
     strings += bytes(-len(strings) % 4)
     known["names"] = at + len(strings)
     body, labels = assembled(code, base, known)
-    rows = b"".join(struct.pack("<IIIiI", text_at[name], count.names, count.made, count.shift,
-                                list_at[count.headers]) for name, count in told)
+    rows = b"".join(struct.pack("<IIIiII", text_at[name], count.names, count.made, count.shift,
+                                list_at[count.headers], moves_at[count.group])
+                    for name, count in told)
     keys_ = b"".join(b"".join(struct.pack("<II", text_at[name], key) for name, key in keys)
                      + bytes(4) for keys in lists)
-    return body + rows + bytes(20) + keys_ + strings, labels
+    return body + rows + bytes(24) + keys_ + bytes(4 * len(groups)) + strings, labels
 
 
 def patch() -> bytes:

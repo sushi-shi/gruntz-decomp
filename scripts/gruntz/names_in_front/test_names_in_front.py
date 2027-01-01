@@ -236,6 +236,49 @@ class Searching(unittest.TestCase):
                 search_._try(front, functions, {"f": [(1, 0, 0)]})
 
 
+class Groups(unittest.TestCase):
+    def unit(self, **uniform):
+        """Functions compiled one behind the other, each exact with these moves."""
+        functions, rows = {}, []
+        for number, (name, runs) in enumerate(uniform.items()):
+            functions[name] = Function(Count(40000 + 10 * number, 50000 + 10 * number),
+                                       uniform=runs)
+            rows.append(table.Row(0x1000 + number, "u", name, Count(41000 + number), (1, 2), None,
+                                  90.0))
+        return rows, functions
+
+    def test_one_number_for_the_functions_that_it_makes_exact(self):
+        rows, functions = self.unit(f=[(5, 20)], g=[(10, 15), (30, 90)], h=[(40, 50)],
+                                    i=[(12, 40)])
+        f, g, h, i = search.grouped(rows, functions)
+        # 12 to 15 fits f, g and i; h keeps its own row
+        self.assertEqual((f.count, f.names_fit, f.leader), (Count(40013), (40012, 40015), 0))
+        self.assertEqual((g.count, g.leader, i.leader), (Count(), 0x1000, 0x1000))
+        self.assertEqual(h, rows[2])
+        self.assertEqual(table.numbers([f, g, h, i]), 2)
+        self.assertEqual({name: count.group for name, count in
+                          table.counts([f, g, h, i])["u"].items()}, {"f": 1, "g": 1, "h": 0, "i": 1})
+
+    def test_functions_without_a_common_number_keep_their_rows(self):
+        rows, functions = self.unit(f=[(5, 20)], g=[(30, 90)], h=None)
+        self.assertEqual(search.grouped(rows, functions), rows)
+
+    def test_a_group_in_the_table_and_on_the_command_line(self):
+        rows, functions = self.unit(f=[(5, 20)], g=[(10, 15)])
+        rows = search.grouped(rows, functions)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "table.tsv"
+            table.write(path, rows)
+            self.assertEqual(table.read(path), rows)
+        counts = table.counts(rows)["u"]
+        self.assertEqual(table.told(counts), "40012:+1=f,0:+1=g")
+        self.assertEqual(table.parsed(table.told(counts)), counts)
+
+    def test_a_row_whose_leader_is_gone_tells_nothing(self):
+        rows, functions = self.unit(f=[(5, 20)], g=[(10, 15)])
+        self.assertEqual(table.counts(search.grouped(rows, functions)[1:]), {"u": {"g": Count()}})
+
+
 class Table(unittest.TestCase):
     ROWS = [table.Row(0x2000, "zeta", "?f@@YAXXZ", Count(7, 0), (5, 9), None, 99.5),
             table.Row(0x1000, "alpha", "?g@@YAXXZ", Count(200, 300, (("?g_x@@3HA", 9),)),
@@ -320,13 +363,13 @@ class Lines(unittest.TestCase):
         still = tried(lambda names, made: "a")
         row = search.row(0x1000, "u", "?exact", exact)
         text = findings.text({"u": {"?exact": exact, "?moves": moves, "?still": still}}, [row],
-                             {"u": {"?exact": 100.0, "?still": 100.0}}, [])
+                             {"u": {"?exact": 100.0, "?still": 100.0}}, [],
+                             {("u", "?exact"): 99.5, ("u", "?still"): 100.0, ("u", "?moves"): 98.0})
         self.assertIn("3 functions in 1 units: 1 exact with a count, 1 change and are never "
                       "exact, 1 do not change.", text)
-        for name in ("?exact", "?still"):
-            self.assertEqual(text.count(f"`{name}`"), 2)
-        self.assertEqual(text.count("`?moves`"), 1)
-        self.assertIn("| u | `?exact` | 99.00 | names +383 |", text)
+        self.assertIn("| u | `?exact` | 99.00 | names +383 | its own |", text)
+        self.assertIn("**MAX below 100: 2.** 1 are exact with a count", text)
+        self.assertIn("**MAX 100 and not exact today: 1.** The table brings 0 back. 1 it does", text)
 
     def test_counts_of_the_command_line(self):
         self.assertEqual(verb.chosen("0,24-26,256"), [0, 24, 25, 26, 256])
@@ -479,6 +522,14 @@ class Compiled(unittest.TestCase):
                 copy = compiler.told(era_tool("c2.exe"), era_tool("mspdb50.dll"), folder, counts)
                 return compile_([f"/B2{winepath(copy)}"])
 
+            def listing(counts):
+                copy = folder / "search" / "c2.exe"
+                copy.parent.mkdir(exist_ok=True)
+                copy.write_bytes(compiler.searching(era_tool("c2.exe").read_bytes(), counts))
+                copy.with_name("mspdb50.dll").write_bytes(era_tool("mspdb50.dll").read_bytes())
+                return cl.compile(source, folder / "sample.obj",
+                                  ["/nologo", "/c", "/O2", "/MT", f"/B2{winepath(copy)}"])
+
             def compile_(flags):
                 out = folder / "sample.obj"
                 cl.compile(source, out, ["/nologo", "/c", "/O2", "/MT", *flags])
@@ -486,6 +537,16 @@ class Compiled(unittest.TestCase):
             plain = compile_([])
             self.assertEqual(made({}), plain)
             self.assertEqual(made({"?nobody@@YAXXZ": Count(5, 6)}), plain)
+            # A group: both are told as much more as the first one's number is
+            # from ours, in every kind of count.
+            ours = trial.logged(listing({"?nobody@@YAXXZ": [Count(1)]}))
+            first, second = "?plain@@YAHPAUNode@@@Z", "?sample@@YAHPAUNode@@0@Z"
+            for move in (1, 4, 300):
+                one = made({first: Count(ours[first].names + move, group=1),
+                            second: Count(group=1)})
+                each = made({name: Count(ours[name].names + move, ours[name].made + move,
+                                         shift=move) for name in (first, second)})
+                self.assertEqual(objects.functions(one), objects.functions(each))
             for count in (200, 300, 400, 500):
                 found = objects.differences(plain, made({"?sample@@YAHPAUNode@@0@Z": Count(count)}))
                 self.assertIn(found, ([], ["?sample@@YAHPAUNode@@0@Z"]))

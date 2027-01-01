@@ -22,7 +22,9 @@ both together, and other keys for the names of headers
 
 - **Exact with a count**: it has a row. Its source is right as far as its code
   can say; leave it alone. Scores here are those without the row, and *More than
-  ours* says how far the told counts are from those of our unit.
+  ours* says how far the nearest counts that make the function exact by itself
+  are from those of our unit. Functions that one number of names in front of
+  everything makes exact together have that number in common.
 - **Changes, never exact**: a count moves its code but none makes it retail's,
   so something else is wrong as well. Work from the best score: what still
   differs there is not the count. To see it, give `--try 'NAMES:MADE=FUNCTION'`
@@ -49,6 +51,14 @@ def units() -> dict[str, dict[str, search.Function]]:
     return found
 
 
+def _number(row: table.Row, told: dict) -> str:
+    """Whose number a row has: its own, or that of its group."""
+    if not row.leader:
+        return "its own"
+    return next((f"of `{other.function}`" for other in told.values()
+                 if (other.unit, other.rva) == (row.unit, row.leader)), "gone")
+
+
 def _orders(function: search.Function) -> list[str]:
     return [str(number) for number in function.orders or ("?", "?")]
 
@@ -66,15 +76,45 @@ def _table(head: list[str], rows: list[list[str]]) -> list[str]:
             *("| " + " | ".join(row) + " |" for row in rows), ""]
 
 
+def by_best(found: dict[str, dict[str, search.Function]], bank: dict[tuple[str, str], float],
+            rows: list[table.Row]) -> list[str]:
+    """The functions below 100 by their best banked score (MAX)."""
+    told = {(row.unit, row.function) for row in rows}
+    kinds: dict[str, list[list[str]]] = {"proven": [], "more": [], "neither": [], "back": [], "not": []}
+    for unit, functions in found.items():
+        for name, function in functions.items():
+            most, top = bank.get((unit, name), 0.0), function.best()[0]
+            line = [unit, f"`{name}`", f"{most:.2f}", f"{top:.2f}"]
+            if most >= table.EXACT:
+                kinds["back" if (unit, name) in told else "not"].append([*line, *_orders(function)])
+            elif (unit, name) in told:
+                kinds["proven"].append(line)
+            else:
+                kinds["more" if top > most + verb.ROUNDED else "neither"].append(line)
+    below = len(kinds["proven"]) + len(kinds["more"]) + len(kinds["neither"])
+    return ["## By the best banked score", "",
+            f"**MAX below 100: {below}.** {len(kinds['proven'])} are exact with a count, so their "
+            f"source is proven and the next bank makes their MAX 100. {len(kinds['more'])} more score "
+            f"higher than their MAX with a count and are not exact. {len(kinds['neither'])} do not.",
+            *_table(["Proven by a count", "Function", "MAX", "With a count"], kinds["proven"]),
+            *_table(["More than MAX", "Function", "MAX", "With a count"], kinds["more"]),
+            f"**MAX 100 and not exact today: {len(kinds['back']) + len(kinds['not'])}.** The table "
+            f"brings {len(kinds['back'])} back. {len(kinds['not'])} it does not:",
+            *_table(["Not a count", "Function", "MAX", "Best with a count", "Names", "Temporaries"],
+                    kinds["not"])]
+
+
 def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
-         drops: dict[str, dict[str, float]], gone: list[str]) -> str:
+         drops: dict[str, dict[str, float]], gone: list[str],
+         bank: dict[tuple[str, str], float] | None = None) -> str:
     told = {(row.unit, row.function): row for row in rows}
     classes: dict[str, list[list[str]]] = {"exact": [], "change": [], "still": []}
     for unit, functions in found.items():
         for name, function in functions.items():
             now, row = f"{function.without():.2f}", told.get((unit, name))
             if row:
-                classes["exact"].append([unit, f"`{name}`", now, moved(function)])
+                classes["exact"].append([unit, f"`{name}`", now, moved(function),
+                                         _number(row, told)])
             elif function.changes():
                 best, point = function.best()
                 classes["change"].append([unit, f"`{name}`", now, f"{best:.2f}",
@@ -86,8 +126,10 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
     total = sum(map(len, classes.values()))
     lines = [HEAD, f"{total} functions in {len(found)} units: {len(classes['exact'])} exact with a "
              f"count, {len(classes['change'])} change and are never exact, {len(classes['still'])} "
-             "do not change.", "", "## Exact with a count",
-             *_table(["Unit", "Function", "Without", "More than ours"], classes["exact"]),
+             f"do not change. The table has {len(rows)} rows with {table.numbers(rows)} numbers.", "",
+             *by_best(found, bank or {}, rows), "## Exact with a count",
+             *_table(["Unit", "Function", "Without", "More than ours", "Number"],
+                     classes["exact"]),
              "## Changes, never exact",
              *_table(["Unit", "Function", "Now", "Best", "With", "Names", "Temporaries"],
                      classes["change"]),
@@ -109,6 +151,16 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
     return "\n".join(lines).replace("\n\n\n", "\n\n").rstrip() + "\n"
 
 
+def banked() -> dict[tuple[str, str], float]:
+    """(unit, function) as they are today -> MAX, by the address where the bank
+    has another name or unit."""
+    from gruntz.verify import baseline
+    bank = baseline.load()
+    at = {row["addr"]: row["best"] for row in bank.values() if row.get("addr") is not None}
+    return {key: bank[key]["best"] if key in bank else at.get(rva, 0.0)
+            for key, rva in verb.addresses().items()}
+
+
 def write() -> int:
     found = units()
     open_ = {unit for (unit, _name), pct in verb.report_scores().items() if pct < table.EXACT}
@@ -117,6 +169,6 @@ def write() -> int:
     if missing := sorted((open_ | {row.unit for row in rows}) - found.keys()):
         print(f"{verb.TAG} no search of today's source: {' '.join(missing)}; "
               "run `gruntz names-in-front --write`")
-    (REPO / FILE).write_text(text(found, rows, drops, gone))
+    (REPO / FILE).write_text(text(found, rows, drops, gone, banked()))
     print(f"{verb.TAG} {FILE}: {len(found)} unit(s)")
     return 0

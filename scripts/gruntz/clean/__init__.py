@@ -158,7 +158,7 @@ def told(files):
     with tempfile.TemporaryDirectory() as temp:
         path = Path(temp) / 'names-in-front.tsv'
         path.write_bytes(files[NAMES_IN_FRONT])
-        return {unit: {name: [count.names, count.made, list(map(list, count.headers))] for name, count in sorted(counts.items())}
+        return {unit: {name: [count.names, count.made, list(map(list, count.headers)), count.group] for name, count in sorted(counts.items())}
                 for unit, counts in table.counts(table.read(path)).items()}
 
 

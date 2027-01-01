@@ -69,6 +69,7 @@ def told_as(count: Count) -> str:
     return " and ".join(part for part in (
         f"{count.names} names in front" if count.names else "",
         f"{count.made} made" if count.made else "",
+        f"the move of its group ({count.group})" if count.group else "",
         ", ".join(f"{name} as {key}" for name, key in count.headers)) if part)
 
 
@@ -107,7 +108,8 @@ def rows_of(unit: str, functions: dict[str, search.Function], where: dict,
             made.append(old._replace(without=function.without()))
         elif new := search.row(where[unit, name], unit, name, function):
             made.append(new)
-    return made
+    return made if len(made) < 2 else search.grouped(
+        [search.row(row.rva, unit, row.function, functions[row.function]) for row in made], functions)
 
 
 def fits(function: search.Function, count: Count) -> bool:
@@ -146,7 +148,8 @@ def write(given: list[str], from_file: str | None, jobs: int) -> int:
             print(f"{TAG} {number}/{len(asked)} {unit}: {line(functions, rows)}", flush=True)
     table.write(names_in_front.TABLE, [*kept, *made])
     print(f"{TAG} {names_in_front.TABLE_REL}: {len(kept) + len(made)} function(s) in "
-          f"{len({row.unit for row in [*kept, *made]})} unit(s), {len(made)} of them in the units tried")
+          f"{len({row.unit for row in [*kept, *made]})} unit(s) by {table.numbers([*kept, *made])} "
+          f"numbers, {len(made)} of the functions in the units tried")
     now, was = table.counts([*kept, *made]), table.counts(before)
     changed = [unit for unit in asked if now.get(unit) != was.get(unit)]
     discard(now)
@@ -212,7 +215,7 @@ def check(jobs: int) -> int:
             lines_ += found
     for text in lines_:
         print(f"{TAG} {text}")
-    print(f"{TAG} {len(rows)} function(s) are told a count"
+    print(f"{TAG} {len(rows)} function(s) are told a count, by {table.numbers(rows)} numbers"
           + ("; `gruntz names-in-front --write UNIT` makes the rows of a unit again" if lines_
              else ", all of them right and needed" if rows else ""))
     return int(bool(lines_))

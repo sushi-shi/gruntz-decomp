@@ -3,6 +3,7 @@
     rva       unit     names  names_fit       made  made_fit  headers        without  function
     0x162c50  plane    33488  33480 to 33495  -     -         -              99.9286  ?Activate...
     0x096800  minimap  -      -               -     -         47984=?g_x...  97.7811  ?SetTile...
+    0x162b10  plane    -      -               -     -         0x162c50       99.9312  ?Another...
 
 One row tells the compiler one function's counts: `names`, the key it gives the
 function's first own name, `made`, the first key the back end gives a name it
@@ -10,6 +11,10 @@ makes for the function, and in `headers` the keys of names declared in front,
 where the function looks at them (gruntz.names_in_front.compiler). `-` leaves a
 count as it is. All are whole numbers and no differences, so a row goes on
 fitting when names come or go outside the function.
+
+One number can do for several functions of a unit: where as many names more in
+front of everything make them exact together. The first of them has it as its
+`names`, and the rows of the others say in `headers` the address of that one.
 """
 
 from __future__ import annotations
@@ -32,7 +37,8 @@ BANNER = [
     "# names  so many names are counted in front of the function",
     "# made   so many when the back end begins it, its own names included",
     "# *_fit  the run of counts around it that do the same; - leaves the count as it is",
-    "# headers  the keys of names declared in front that the function looks at",
+    "# headers  the keys of names declared in front that the function looks at; or the address",
+    "# of the function whose number this one has as well: all its names count as much more",
     "# without  the function's score without the row. docs/tooling/names-in-front.md",
 ]
 #: Scores are objdiff percentages; two that differ by less are the same.
@@ -52,6 +58,7 @@ class Row(NamedTuple):
     names_fit: Run | None
     made_fit: Run | None
     without: float
+    leader: int = 0             # the address of the row that has this one's number
 
 
 def runs(numbers) -> list[Run]:
@@ -111,15 +118,16 @@ def read(path: Path) -> list[Row]:
     table, seen = [], set()
     for row in rows:
         names, made = (0 if row[kind] == "-" else int(row[kind]) for kind in ("names", "made"))
-        count = Count(names, made, parsed_keys(row["headers"]))
-        if not any(count) or not all(0 <= number < TEMPORARY for number in (names, made)):
+        leader = tsv.rint(row["headers"]) if row["headers"].startswith("0x") else 0
+        count = Count(names, made, () if leader else parsed_keys(row["headers"]))
+        if not (any(count) or leader) or not all(0 <= number < TEMPORARY for number in (names, made)):
             raise ValueError(f"{path}: the row of {row['function']} tells nothing")
         key = row["unit"], row["function"]
         if key in seen:
             raise ValueError(f"{path}: {row['function']} of {row['unit']} has two rows")
         seen.add(key)
         table.append(Row(tsv.rint(row["rva"]), *key, count, parsed_run(row["names_fit"]),
-                         parsed_run(row["made_fit"]), float(row["without"])))
+                         parsed_run(row["made_fit"]), float(row["without"]), leader))
     return table
 
 
@@ -130,7 +138,7 @@ def write(path: Path, rows: list[Row]) -> bool:
         {"rva": f"{row.rva:#08x}", "unit": row.unit, "function": row.function,
          "names": str(row.count.names or "-"), "made": str(row.count.made or "-"),
          "names_fit": spelled_run(row.names_fit), "made_fit": spelled_run(row.made_fit),
-         "headers": spelled_keys(row.count.headers),
+         "headers": f"{row.leader:#08x}" if row.leader else spelled_keys(row.count.headers),
          "without": f"{row.without:.4f}"}
         for row in sorted(rows, key=lambda row: (row.unit, row.rva, row.function))])
 
@@ -139,8 +147,18 @@ def counts(rows: list[Row]) -> dict[str, Counts]:
     """unit -> function -> what it is told."""
     found: dict[str, Counts] = {}
     for row in rows:
-        found.setdefault(row.unit, {})[row.function] = row.count
+        # Without its leader in the unit a row tells nothing, and the check says so.
+        mine = [other for other in rows if other.unit == row.unit]
+        leaders = sorted({other.leader for other in mine} & {
+            other.rva for other in mine if not other.leader})
+        group = leaders.index(row.leader or row.rva) + 1 if (row.leader or row.rva) in leaders else 0
+        found.setdefault(row.unit, {})[row.function] = row.count._replace(group=group)
     return found
+
+
+def numbers(rows: list[Row]) -> int:
+    """How many numbers the table tells: a function that has another's tells none."""
+    return sum(not row.leader for row in rows)
 
 
 def spelled_keys(headers: tuple[tuple[str, int], ...]) -> str:
@@ -154,9 +172,11 @@ def parsed_keys(text: str) -> tuple[tuple[str, int], ...]:
 
 def told(told_counts: Counts) -> str:
     """A unit's counts as one word of a command line: `33488:0=?f@@YAXXZ,...`,
-    with `;47984=?g_x@@3HA` behind a function for each told key. No decorated
-    name holds a comma, a semicolon or an equals sign."""
-    return ",".join(";".join([f"{count.names}:{count.made}={name}",
+    with `;47984=?g_x@@3HA` behind a function for each told key. A group has its
+    number in the place of `made`: `33488:+1=?f@@YAXXZ,0:+1=?g@@YAXXZ`. No
+    decorated name holds a comma, a semicolon or an equals sign."""
+    return ",".join(";".join([f"{count.names}:"
+                              + (f"+{count.group}" if count.group else str(count.made)) + f"={name}",
                               *(f"{key}={front}" for front, key in count.headers)])
                     for name, count in sorted(told_counts.items()))
 
@@ -168,10 +188,12 @@ def parsed(text: str) -> Counts:
         own, *keys = part.split(";")
         numbers, _, name = own.partition("=")
         names, _, made = numbers.partition(":")
+        grouped, made = made.startswith("+"), made.removeprefix("+")
         if not name or not names.isdigit() or not made.isdigit() \
                 or not all(key.partition("=")[0].isdigit() and key.partition("=")[2] for key in keys):
             raise ValueError(f"{part!r} is not NAMES:MADE=FUNCTION;KEY=NAME...")
-        found[name] = Count(int(names), int(made), parsed_keys(" ".join(keys)))
+        found[name] = Count(int(names), 0, group=int(made)) if grouped else \
+            Count(int(names), int(made), parsed_keys(" ".join(keys)))
     return found
 
 
