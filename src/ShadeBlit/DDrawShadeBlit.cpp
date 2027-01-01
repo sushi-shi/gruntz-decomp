@@ -354,6 +354,8 @@ u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
             x += m_rleData[pos];
             pos += m_rleData[pos] + 1;
         }
+        // Retail bug: a row ends at the last pixel, not behind it, so a run that stops one pixel short
+        // of the edge counts as the end of the row. The blits compare with m_width.
         if (x >= m_width - 1) {
             row++;
             x = 0;
@@ -382,6 +384,8 @@ u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
             x += m_rleData[pos];
             pos += m_rleData[pos] + 1;
         }
+        // Retail bug: a row ends at the last pixel, not behind it, so a run that stops one pixel short
+        // of the edge counts as the end of the row. The blits compare with m_width.
         if (x >= m_width - 1) {
             row++;
             x = 0;
@@ -515,6 +519,8 @@ void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT*
         }
     } else if (clip->left != 0) {
 
+        // Retail bug: the last row of a picture clipped on this side is left out; bottom is inclusive
+        // and the other branches draw it.
         while (row < clip->bottom) {
             if (pos >= m_rleLen) {
                 break;
@@ -706,6 +712,8 @@ void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT
     } else if (clip->right != m_width - 1) {
         x = m_width;
 
+        // Retail bug: the last row of a picture clipped on this side is left out; bottom is inclusive
+        // and the other branches draw it.
         while (row < clip->bottom) {
             if (x > clip->right) {
                 b32 trans = false;
@@ -826,6 +834,8 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
         }
     } else if (clip->left != 0) {
 
+        // Retail bug: the last row of a picture clipped on this side is left out; bottom is inclusive
+        // and the other branches draw it.
         while (row < clip->bottom) {
             if (pos >= m_rleLen) {
                 break;
@@ -1025,6 +1035,8 @@ void CDDrawShadeBlit::BlitShadedMirrored(
     } else if (clip->right != m_width - 1) {
         x = m_width;
 
+        // Retail bug: the last row of a picture clipped on this side is left out; bottom is inclusive
+        // and the other branches draw it.
         while (row < clip->bottom) {
             if (pos >= m_rleLen) {
                 break;
@@ -1246,6 +1258,8 @@ void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
             u16* table16 = m_shadeTable->Lut16();
             u16* rgb444 = s_rgb444ShadeTable->Lut16();
+            // Retail bug: the copy begins two pixels too far left; the run begins at
+            // dst - (count - 1) * 2.
             memcpy(g_scratch, dst - (count + 1) * 2, count * 2);
             u16* scratch = reinterpret_cast<u16*>(&g_scratch[(count - 1) * 2]); // byte-forced
             while (count-- > 0) {
@@ -1270,6 +1284,8 @@ void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
         }
         case SHADE_ALPHA_16: {
             u16 red, green, blue;
+            // Retail bug: the copy begins two pixels too far left; the run begins at
+            // dst - (count - 1) * 2.
             memcpy(g_scratch, dst - (count + 1) * 2, count * 2);
             u16* dstPix = reinterpret_cast<u16*>(dst);                          // byte-forced
             u16* srcPix = reinterpret_cast<u16*>(src);                          // byte-forced
@@ -1299,6 +1315,8 @@ void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
         }
         case SHADE_PAL_ALPHA_16: {
             u16 red, green, blue, color;
+            // Retail bug: the copy begins two pixels too far left; the run begins at
+            // dst - (count - 1) * 2.
             memcpy(g_scratch, dst - (count + 1) * 2, count * 2);
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
             u16* table16 = m_shadeTable->Lut16();
@@ -1354,6 +1372,8 @@ void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
             break;
         }
         case SHADE_LERP_LEVEL: {
+            // Retail bug: both signs are wrong; the other modes copy from dst - count + 1 and start
+            // at g_scratch[count - 1].
             memcpy(g_scratch, dst - count - 1, count);
             u8* scratch = &g_scratch[count + 1];
             while (count-- > 0) {
@@ -1470,6 +1490,8 @@ void CDDrawShadeBlit::ConvertRowDoubleMirrored(u8* dst, u8* src, i32 count, i32 
             u8* scratch = &g_scratch[count - 1];
             while (count-- > 0) {
                 *dst = table[(*scratch << PALETTE_INDEX_BITS) + m_light];
+                // Retail bug: the row below is shaded by the source pixel, which this mode never
+                // advances, and not by m_light as the row above it.
                 dst[rowDelta] = table[(*scratch << PALETTE_INDEX_BITS) + *src];
                 scratch--;
                 dst--;
@@ -1480,6 +1502,8 @@ void CDDrawShadeBlit::ConvertRowDoubleMirrored(u8* dst, u8* src, i32 count, i32 
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
             u16* table = m_shadeTable->Lut16();
             u16* rgb444 = s_rgb444ShadeTable->Lut16();
+            // Retail bug: the copy begins two pixels too far left; the run begins at
+            // dst - (count - 1) * 2.
             memcpy(g_scratch, dst - (count + 1) * 2, count * 2);
             u16* scratch = reinterpret_cast<u16*>(&g_scratch[(count - 1) * 2]); // byte-forced
             while (count-- > 0) {
@@ -1495,6 +1519,8 @@ void CDDrawShadeBlit::ConvertRowDoubleMirrored(u8* dst, u8* src, i32 count, i32 
         }
         case SHADE_ALPHA_16: {
             u16 red, green, blue;
+            // Retail bug: the copy begins two pixels too far left; the run begins at
+            // dst - (count - 1) * 2.
             memcpy(g_scratch, dst - (count + 1) * 2, count * 2);
             u16* dstPix = reinterpret_cast<u16*>(dst);                          // byte-forced
             u16* srcPix = reinterpret_cast<u16*>(src);                          // byte-forced
