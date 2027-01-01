@@ -98,6 +98,8 @@ b32 CNetMgr::Init(IDirectPlayLobby* lobby, GUID appGuid) {
         Term();
         return false;
     }
+    // Retail bug: the interface Connect gave out is never released, neither here nor by Term. Only
+    // the one asked for from it is kept and freed.
     hr = opened->QueryInterface(IID_IDirectPlay4A, PtrOut(&m_directPlay));
     if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 129, hr, NULL);
