@@ -2,6 +2,7 @@
 
 #include <rva.h>
 
+#include <Gruntz/WorldMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
@@ -9,7 +10,6 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/WorldMgr.h>
 #include <Gruntz/WorldMgrInline.h>
 #include <Io/FileMem.h>
 #include <Pix16.h>
