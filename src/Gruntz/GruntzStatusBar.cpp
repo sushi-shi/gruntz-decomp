@@ -1121,49 +1121,49 @@ b32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
                 return true;
             }
             m_statzTabButton->SetState(itemState, true);
-            m_gruntzTabButton->UnsetState(itemState);
-            m_resourceTabButton->UnsetState(itemState);
-            m_multiTabButton->UnsetState(itemState);
-            m_gameTabButton->UnsetState(itemState);
+            m_gruntzTabButton->ClearMatchingState(itemState);
+            m_resourceTabButton->ClearMatchingState(itemState);
+            m_multiTabButton->ClearMatchingState(itemState);
+            m_gameTabButton->ClearMatchingState(itemState);
             break;
         case SBICMD_TAB_GRUNTZ:
             if (m_layoutLocked) {
                 return true;
             }
-            m_statzTabButton->UnsetState(itemState);
+            m_statzTabButton->ClearMatchingState(itemState);
             m_gruntzTabButton->SetState(itemState, true);
-            m_resourceTabButton->UnsetState(itemState);
-            m_multiTabButton->UnsetState(itemState);
-            m_gameTabButton->UnsetState(itemState);
+            m_resourceTabButton->ClearMatchingState(itemState);
+            m_multiTabButton->ClearMatchingState(itemState);
+            m_gameTabButton->ClearMatchingState(itemState);
             break;
         case SBICMD_TAB_RESOURCE:
             if (m_layoutLocked) {
                 return true;
             }
-            m_statzTabButton->UnsetState(itemState);
-            m_gruntzTabButton->UnsetState(itemState);
+            m_statzTabButton->ClearMatchingState(itemState);
+            m_gruntzTabButton->ClearMatchingState(itemState);
             m_resourceTabButton->SetState(itemState, true);
-            m_multiTabButton->UnsetState(itemState);
-            m_gameTabButton->UnsetState(itemState);
+            m_multiTabButton->ClearMatchingState(itemState);
+            m_gameTabButton->ClearMatchingState(itemState);
             break;
         case SBICMD_TAB_MULTIPLAYER:
             if (m_layoutLocked) {
                 return true;
             }
-            m_statzTabButton->UnsetState(itemState);
-            m_gruntzTabButton->UnsetState(itemState);
-            m_resourceTabButton->UnsetState(itemState);
+            m_statzTabButton->ClearMatchingState(itemState);
+            m_gruntzTabButton->ClearMatchingState(itemState);
+            m_resourceTabButton->ClearMatchingState(itemState);
             m_multiTabButton->SetState(itemState, true);
-            m_gameTabButton->UnsetState(itemState);
+            m_gameTabButton->ClearMatchingState(itemState);
             break;
         case SBICMD_TAB_GAME:
             if (m_layoutLocked) {
                 return true;
             }
-            m_statzTabButton->UnsetState(itemState);
-            m_gruntzTabButton->UnsetState(itemState);
-            m_resourceTabButton->UnsetState(itemState);
-            m_multiTabButton->UnsetState(itemState);
+            m_statzTabButton->ClearMatchingState(itemState);
+            m_gruntzTabButton->ClearMatchingState(itemState);
+            m_resourceTabButton->ClearMatchingState(itemState);
+            m_multiTabButton->ClearMatchingState(itemState);
             m_gameTabButton->SetState(itemState, true);
             break;
         case SBICMD_PAUSE:
@@ -1171,65 +1171,65 @@ b32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
                 return true;
             }
             m_gameResumePauseButton->SetState(itemState, true);
-            m_gameLoadButton->UnsetState(itemState);
-            m_gameSaveButton->UnsetState(itemState);
-            m_gameSettingsButton->UnsetState(itemState);
-            m_gameHelpButton->UnsetState(itemState);
-            m_gameQuitButton->UnsetState(itemState);
+            m_gameLoadButton->ClearMatchingState(itemState);
+            m_gameSaveButton->ClearMatchingState(itemState);
+            m_gameSettingsButton->ClearMatchingState(itemState);
+            m_gameHelpButton->ClearMatchingState(itemState);
+            m_gameQuitButton->ClearMatchingState(itemState);
             break;
         case SBICMD_LOAD_GAME:
             if (m_layoutLocked) {
                 return true;
             }
-            m_gameResumePauseButton->UnsetState(itemState);
+            m_gameResumePauseButton->ClearMatchingState(itemState);
             m_gameLoadButton->SetState(itemState, true);
-            m_gameSaveButton->UnsetState(itemState);
-            m_gameSettingsButton->UnsetState(itemState);
-            m_gameHelpButton->UnsetState(itemState);
-            m_gameQuitButton->UnsetState(itemState);
+            m_gameSaveButton->ClearMatchingState(itemState);
+            m_gameSettingsButton->ClearMatchingState(itemState);
+            m_gameHelpButton->ClearMatchingState(itemState);
+            m_gameQuitButton->ClearMatchingState(itemState);
             break;
         case SBICMD_SAVE_GAME:
             if (m_layoutLocked) {
                 return true;
             }
-            m_gameResumePauseButton->UnsetState(itemState);
-            m_gameLoadButton->UnsetState(itemState);
+            m_gameResumePauseButton->ClearMatchingState(itemState);
+            m_gameLoadButton->ClearMatchingState(itemState);
             m_gameSaveButton->SetState(itemState, true);
-            m_gameSettingsButton->UnsetState(itemState);
-            m_gameHelpButton->UnsetState(itemState);
-            m_gameQuitButton->UnsetState(itemState);
+            m_gameSettingsButton->ClearMatchingState(itemState);
+            m_gameHelpButton->ClearMatchingState(itemState);
+            m_gameQuitButton->ClearMatchingState(itemState);
             break;
         case SBICMD_SETTINGS:
             if (m_layoutLocked) {
                 return true;
             }
-            m_gameResumePauseButton->UnsetState(itemState);
-            m_gameLoadButton->UnsetState(itemState);
-            m_gameSaveButton->UnsetState(itemState);
+            m_gameResumePauseButton->ClearMatchingState(itemState);
+            m_gameLoadButton->ClearMatchingState(itemState);
+            m_gameSaveButton->ClearMatchingState(itemState);
             m_gameSettingsButton->SetState(itemState, true);
-            m_gameHelpButton->UnsetState(itemState);
-            m_gameQuitButton->UnsetState(itemState);
+            m_gameHelpButton->ClearMatchingState(itemState);
+            m_gameQuitButton->ClearMatchingState(itemState);
             break;
         case SBICMD_BOOTY_STATE:
             if (m_layoutLocked) {
                 return true;
             }
-            m_gameResumePauseButton->UnsetState(itemState);
-            m_gameLoadButton->UnsetState(itemState);
-            m_gameSaveButton->UnsetState(itemState);
-            m_gameSettingsButton->UnsetState(itemState);
+            m_gameResumePauseButton->ClearMatchingState(itemState);
+            m_gameLoadButton->ClearMatchingState(itemState);
+            m_gameSaveButton->ClearMatchingState(itemState);
+            m_gameSettingsButton->ClearMatchingState(itemState);
             m_gameHelpButton->SetState(itemState, true);
-            m_gameQuitButton->UnsetState(itemState);
+            m_gameQuitButton->ClearMatchingState(itemState);
             break;
         case SBICMD_QUIT:
             if (m_layoutLocked) {
                 return true;
             }
-            m_gameResumePauseButton->UnsetState(itemState);
-            m_gameLoadButton->UnsetState(itemState);
-            m_gameSaveButton->UnsetState(itemState);
-            m_gameSettingsButton->UnsetState(itemState);
-            m_gameHelpButton->UnsetState(itemState);
+            m_gameResumePauseButton->ClearMatchingState(itemState);
+            m_gameLoadButton->ClearMatchingState(itemState);
+            m_gameSaveButton->ClearMatchingState(itemState);
+            m_gameSettingsButton->ClearMatchingState(itemState);
+            m_gameHelpButton->ClearMatchingState(itemState);
             m_gameQuitButton->SetState(itemState, true);
             break;
         case SBICMD_GAME_TAB:
@@ -1242,20 +1242,20 @@ b32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
             if (m_endPrimaryButton) {
                 m_endPrimaryButton->SetState(itemState, true);
             }
-            m_endSecondaryButton->UnsetState(itemState);
+            m_endSecondaryButton->ClearMatchingState(itemState);
             break;
         case SBICMD_DIALOG_SECONDARY:
             if (m_endPrimaryButton) {
-                m_endPrimaryButton->UnsetState(itemState);
+                m_endPrimaryButton->ClearMatchingState(itemState);
             }
             m_endSecondaryButton->SetState(itemState, true);
             break;
         case SBICMD_DIALOG_YES:
             m_confirmYesButton->SetState(itemState, true);
-            m_confirmNoButton->UnsetState(itemState);
+            m_confirmNoButton->ClearMatchingState(itemState);
             break;
         case SBICMD_DIALOG_NO:
-            m_confirmYesButton->UnsetState(itemState);
+            m_confirmYesButton->ClearMatchingState(itemState);
             m_confirmNoButton->SetState(itemState, true);
             break;
     }

@@ -323,8 +323,8 @@ protected:
 
     i32 LoadGruntzAnis(CMulti* multiplayerSession);
 
-private:
-    b32 ReEnterPlay(GZ_ENUM_PARAM(GameStateId, i32) previousState);
+public:
+    b32 EnterMode(GameStateId previousState);
 
 protected:
     b32 StartGame();

@@ -129,7 +129,7 @@ b32 CSBI_MenuItem::SetState(SbiMenuItemState state, b32 playHighlightSound) {
 }
 
 RVA(0x000e8480, 0x4a)
-b32 CSBI_MenuItem::UnsetState(GZ_ENUM_PARAM(SbiMenuItemState, i32) stateToClear) {
+b32 CSBI_MenuItem::ClearMatchingState(SbiMenuItemState stateToClear) {
     if (stateToClear == MENUITEM_NORMAL || m_stateFrames == NULL) {
         return false;
     }

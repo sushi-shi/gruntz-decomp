@@ -44,7 +44,7 @@ public:
 
     b32 SetImage(const char* key, i32 frameIndex);
     b32 SetState(SbiMenuItemState state, b32 playHighlightSound);
-    b32 UnsetState(GZ_ENUM_PARAM(SbiMenuItemState, i32) stateToClear);
+    b32 ClearMatchingState(SbiMenuItemState stateToClear);
     b32 Unhighlight();
 
     SbiMenuItemState m_state;

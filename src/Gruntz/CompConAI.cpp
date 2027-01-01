@@ -1125,16 +1125,16 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             }
             if ((pathHeadFlags & IDX(CELL_FLAG_WATER)) && unit->GetAiState() != AISTATE_RETURN) {
                 if (GetRandom(4)) {
-                    SetMode(unit, PICKUP_TOOB);
+                    QueueForTool(unit, PICKUP_TOOB);
                 } else {
-                    SetMode(unit, PICKUP_WINGZ);
+                    QueueForTool(unit, PICKUP_WINGZ);
                 }
             }
             if (pathHeadFlags & IDX(CELL_FLAG_DEATH)) {
                 if (unit->GetAiState() == AISTATE_RETURN) {
                     return false;
                 }
-                SetMode(unit, PICKUP_WINGZ);
+                QueueForTool(unit, PICKUP_WINGZ);
                 return false;
             }
             return false;
@@ -1147,7 +1147,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
         if (unit->GetAiState() == AISTATE_RETURN) {
             return false;
         }
-        SetMode(unit, PICKUP_GAUNTLETZ);
+        QueueForTool(unit, PICKUP_GAUNTLETZ);
         return false;
     }
     if (pathHeadFlags & IDX(CELL_FLAG_REVEALED_POWERUP)) {
@@ -1158,7 +1158,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             if (unit->GetAiState() == AISTATE_RETURN) {
                 return false;
             }
-            SetMode(unit, PICKUP_SHOVEL);
+            QueueForTool(unit, PICKUP_SHOVEL);
             return false;
         }
     }
@@ -1661,7 +1661,7 @@ b32 CCompConAI::AcceptAlways(CGrunt*) {
 }
 
 RVA(0x0002c0a0, 0x78)
-b32 CCompConAI::SetMode(CGrunt* unit, PickupType tool) {
+b32 CCompConAI::QueueForTool(CGrunt* unit, PickupType tool) {
     if (unit->GetAiState() == AISTATE_RETURN) {
         return true;
     }
@@ -1938,7 +1938,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         if (RouteToLinkedSwitch(g, first) != false) {
             return true;
         }
-        SetMode(g, PICKUP_TOOB);
+        QueueForTool(g, PICKUP_TOOB);
     }
 
     if (maskFlags & IDX(CELL_FLAG_BREAKABLE)) {
@@ -2034,7 +2034,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         if (flag == false) {
             return true;
         }
-        SetMode(g, PICKUP_GAUNTLETZ);
+        QueueForTool(g, PICKUP_GAUNTLETZ);
         return false;
     }
 
@@ -2045,7 +2045,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                 UseToolAt(g, first);
                 return false;
             }
-            SetMode(g, PICKUP_SHOVEL);
+            QueueForTool(g, PICKUP_SHOVEL);
             return false;
         }
     }

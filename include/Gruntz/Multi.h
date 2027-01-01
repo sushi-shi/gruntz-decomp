@@ -261,11 +261,7 @@ public:
     void HandleVersionCheck(CNetVersionPacket* packet);
 
     void ReportMaxAckLatency();
-
-private:
-    unsigned long GetPlayerLagTime();
-
-public:
+    u32 GetMaxAckLatency();
     b32 CalcGameSettings();
 
     void OpenLogFile(char* path);

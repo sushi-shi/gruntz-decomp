@@ -332,12 +332,12 @@ b32 CPlay::OnEnter(i32 previousState) {
     }
     if (previousState == GAMESTATE_HELP) {
         g_frameTime = m_savedGameTimeMs;
-        if (!ReEnterPlay(GAMESTATE_HELP)) {
+        if (!EnterMode(GAMESTATE_HELP)) {
             return false;
         }
         m_redrawFrames = 2;
     } else if (m_loadingScreenVisible == false || m_mgr->GetGameMode() == GAMEMODE_MULTIPLAYER) {
-        if (!ReEnterPlay(static_cast<GameStateId>(previousState))) {
+        if (!EnterMode(static_cast<GameStateId>(previousState))) {
             return false;
         }
     }
@@ -1493,7 +1493,7 @@ b32 CPlay::OnChar(i32 charCode, long keyData) {
     if (m_loadingScreenVisible != false) {
         m_loadingScreenVisible = false;
         m_inputBlocked = true;
-        ReEnterPlay(GAMESTATE_PLAY);
+        EnterMode(GAMESTATE_PLAY);
         m_waitingForStart = true;
         return true;
     }
@@ -2244,7 +2244,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     if (m_loadingScreenVisible != false) {
         m_inputBlocked = true;
         m_loadingScreenVisible = false;
-        ReEnterPlay(GAMESTATE_PLAY);
+        EnterMode(GAMESTATE_PLAY);
         m_waitingForStart = true;
         return true;
     }
@@ -2580,7 +2580,7 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
     if (m_loadingScreenVisible != false) {
         m_inputBlocked = true;
         m_loadingScreenVisible = false;
-        ReEnterPlay(GAMESTATE_PLAY);
+        EnterMode(GAMESTATE_PLAY);
         m_waitingForStart = true;
         return true;
     }
@@ -5409,7 +5409,7 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
 }
 
 RVA(0x000d6fa0, 0x1fa)
-b32 CPlay::ReEnterPlay(GZ_ENUM_PARAM(GameStateId, i32) previousState) {
+b32 CPlay::EnterMode(GameStateId previousState) {
     g_gameReg->RestoreVideoResolution();
     m_statusBar->Redraw();
     m_statusBar->Update(0);

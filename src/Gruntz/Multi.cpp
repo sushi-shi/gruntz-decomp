@@ -2850,7 +2850,7 @@ b32 CMulti::CalcGameSettings() {
         return true;
     }
 
-    u32 ping = GetPlayerLagTime();
+    u32 ping = GetMaxAckLatency();
     u32 tuned = ping / 30 + 2;
     i32 cmdDelay = max(3u, tuned);
 
@@ -2938,12 +2938,12 @@ b32 CMulti::ResetPlayerCommands(i32 playerId) {
 
 RVA(0x000bd000, 0x19)
 void CMulti::ReportMaxAckLatency() {
-    u32 latency = GetPlayerLagTime();
+    u32 latency = GetMaxAckLatency();
     SendDataToOthers(NETMSG_ACK_LATENCY_REPORT, latency, 0);
 }
 
 RVA(0x000bd030, 0x5d)
-unsigned long CMulti::GetPlayerLagTime() {
+u32 CMulti::GetMaxAckLatency() {
     u32 max = 0;
 
     if (m_isHost) {

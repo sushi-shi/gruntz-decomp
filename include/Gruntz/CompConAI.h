@@ -32,7 +32,7 @@ public:
     void Term();
     b32 AddGruntz();
     void Deactivate();
-    b32 SetMode(CGrunt* unit, GZ_ENUM_PARAM(PickupType, i32) tool);
+    b32 QueueForTool(CGrunt* unit, PickupType tool);
     b32 PathCrossesSwitch(CGrunt* unit);
     b32 IsCoordOccupied(CGrunt* selfUnit, i32 tileX, i32 tileY);
     b32 Archive(CArchiver* ar, i32 mode, u32, long);
