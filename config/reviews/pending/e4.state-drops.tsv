@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x0d12b0	play	?LoadScrollSpeedOptions@CPlay@@QAEHXZ	98.7500	98.6250	the range is one expression, GetInt(max) - GetInt(min), as the build of January 1999 shows, which evaluates the two calls in the other order; the names of the two strings decide the order, and 28 names more give retail's

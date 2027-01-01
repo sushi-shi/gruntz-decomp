@@ -3546,18 +3546,14 @@ b32 CPlay::RestoreCursorBackground() {
     return true;
 }
 
-static inline i32 ReadScrollSpeedRange() {
-    i32 maxSpeed = g_ButeMgr.GetInt("Optionz", "MaxScrollSpeed");
-    return maxSpeed - g_ButeMgr.GetInt("Optionz", "MinScrollSpeed");
-}
-
 // @early-stop
 RVA(0x000d12b0, 0x2d5)
 b32 CPlay::LoadScrollSpeedOptions() {
     DATA(0x0024c274)
     static i32 s_minScrollSpeed = g_ButeMgr.GetInt("Optionz", "MinScrollSpeed");
     DATA(0x0024c270)
-    static i32 s_scrollSpeedRange = ReadScrollSpeedRange();
+    static i32 s_scrollSpeedRange = g_ButeMgr.GetInt("Optionz", "MaxScrollSpeed")
+                                    - g_ButeMgr.GetInt("Optionz", "MinScrollSpeed");
 
     b32 scrolled = false;
     CPlane* mainPlane = m_mgr->World()->GetLevel()->m_mainPlane;
@@ -3614,6 +3610,8 @@ b32 CPlay::LoadScrollSpeedOptions() {
         } else {
             m_scrollEdgeActive |= SCROLL_EDGE_TOP;
             m_lastScrollTimeY = timeGetTime();
+            // Retail bug: only the top edge moves the camera here, to where it already is. As at
+            // the other three edges nothing has scrolled yet.
             scrolled = true;
         }
     } else {
