@@ -32,6 +32,7 @@ public:
     void Step(double dt);
     double ArrivalVelX(double target);
     double ArrivalVelY(double target);
+    double ArrivalVelZ(double target);
     void CorrectX(double position);
     void CorrectY(double position);
 

@@ -3,26 +3,12 @@
 
 #include <Lith/BDefs.h>
 
-#define ARRIVAL_V(v, a, s, target)                                                                 \
-    do {                                                                                           \
-        double targetPosition = (target);                                                          \
-        double nv;                                                                                 \
-        if (a == 0.0) {                                                                            \
-            nv = v;                                                                                \
-        } else {                                                                                   \
-            double distance = targetPosition - (s);                                                \
-            double disc = max(0.0, SQR(v) - distance * a * -2.0);                                  \
-            double r = sqrt(disc);                                                                 \
-            nv = (v > 0.0) ? r : -r;                                                               \
-        }                                                                                          \
-        v = nv;                                                                                    \
-    } while (0)
-
-#define STEP_AXIS(v, a, s, vmax, loBand, hiBand, posClamp, scr)                                    \
+// The step keeps its parentheses: they fix the operand order of the addition.
+#define STEP_AXIS(arrivalVel, v, a, s, vmax, loBand, hiBand, posClamp, scr)                        \
     do {                                                                                           \
         double step0 = dt * a;                                                                     \
         double t = (v - step0 * -0.5) * dt;                                                        \
-        scr = t;                                                                                   \
+        (scr) = t;                                                                                 \
         do {                                                                                       \
             double c;                                                                              \
             if (t > vmax) {                                                                        \
@@ -32,18 +18,18 @@
             } else {                                                                               \
                 break;                                                                             \
             }                                                                                      \
-            scr = c;                                                                               \
-            ARRIVAL_V(v, a, s, c + s);                                                             \
+            (scr) = c;                                                                             \
+            v = arrivalVel(c + s);                                                                 \
         } while (0);                                                                               \
         double oldS = s;                                                                           \
-        s += scr;                                                                                  \
+        s += (scr);                                                                                \
         if (s > hiBand) {                                                                          \
-            ARRIVAL_V(v, a, s, hiBand);                                                            \
-            scr = hiBand - oldS;                                                                   \
+            v = arrivalVel(hiBand);                                                                \
+            (scr) = hiBand - oldS;                                                                 \
             s = hiBand;                                                                            \
         } else if (s < loBand) {                                                                   \
-            ARRIVAL_V(v, a, s, loBand);                                                            \
-            scr = loBand - oldS;                                                                   \
+            v = arrivalVel(loBand);                                                                \
+            (scr) = loBand - oldS;                                                                 \
             s = loBand;                                                                            \
         } else {                                                                                   \
             v += step0;                                                                            \

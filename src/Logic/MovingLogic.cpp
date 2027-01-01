@@ -96,6 +96,7 @@ void CMotionMgr::Step(double dt) {
         return;
     }
     STEP_AXIS(
+        ArrivalVelX,
         m_velocity.m_x,
         m_acceleration.m_x,
         m_position.m_x,
@@ -106,6 +107,7 @@ void CMotionMgr::Step(double dt) {
         m_step.m_x
     );
     STEP_AXIS(
+        ArrivalVelY,
         m_velocity.m_y,
         m_acceleration.m_y,
         m_position.m_y,
@@ -116,6 +118,7 @@ void CMotionMgr::Step(double dt) {
         m_step.m_y
     );
     STEP_AXIS(
+        ArrivalVelZ,
         m_velocity.m_z,
         m_acceleration.m_z,
         m_position.m_z,
@@ -125,30 +128,6 @@ void CMotionMgr::Step(double dt) {
         m_maxVelocity.m_z,
         m_step.m_z
     );
-}
-
-RVA(0x0016f3c0, 0x61)
-double CMotionMgr::ArrivalVelX(double target) {
-    if (m_acceleration.m_x == 0.0) {
-        return m_velocity.m_x;
-    }
-    double disc =
-        m_velocity.m_x * m_velocity.m_x - (target - m_position.m_x) * m_acceleration.m_x * -2.0;
-    disc = max(0.0, disc);
-    double r = sqrt(disc);
-    return (m_velocity.m_x > 0.0) ? r : -r;
-}
-
-RVA(0x0016f430, 0x61)
-double CMotionMgr::ArrivalVelY(double target) {
-    if (m_acceleration.m_y == 0.0) {
-        return m_velocity.m_y;
-    }
-    double disc =
-        m_velocity.m_y * m_velocity.m_y - (target - m_position.m_y) * m_acceleration.m_y * -2.0;
-    disc = max(0.0, disc);
-    double r = sqrt(disc);
-    return (m_velocity.m_y > 0.0) ? r : -r;
 }
 
 RVA(0x0016f4a0, 0x1da)
