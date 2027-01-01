@@ -11,6 +11,7 @@
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/WorldMgr.h>
@@ -268,7 +269,6 @@ void CActionOptions::Deactivate() {
     m_active = false;
 }
 
-// @early-stop
 RVA(0x00009810, 0x2df)
 i32 CActionOptions::Save(CArchiver* ar) {
     if (ar == NULL) {
@@ -291,49 +291,17 @@ i32 CActionOptions::Save(CArchiver* ar) {
     ar->Write(m_buttonState, sizeof(m_buttonState));
     ar->Write(m_buttonIcon, sizeof(m_buttonIcon));
 
-    char tmp[SERIAL_NAME_LEN];
+    SERIAL_WRITE_IMAGE_SET_REF(ar, m_normChipSprite);
 
-    SERIAL_WRITE_IMAGE_SET(ar, tmp, m_normChipSprite);
+    SERIAL_WRITE_IMAGE_SET_REF(ar, m_highChipSprite);
 
-    SERIAL_WRITE_IMAGE_SET(ar, tmp, m_highChipSprite);
+    SERIAL_WRITE_IMAGE_SET_REF(ar, m_greyChipSprite);
 
-    SERIAL_WRITE_IMAGE_SET(ar, tmp, m_greyChipSprite);
+    SERIAL_WRITE_FRAME_REF(ar, mgr, m_frame);
 
-    g_syncCount++;
-    memset(tmp, 0, sizeof(tmp));
-    {
-        CImage* frame = m_frame;
-        i32 zero = 0;
-        if (frame) {
-            mgr->GetImageRegistry()->FindFrameIdentity(frame, tmp, &zero);
-        }
-        ar->Write(tmp, SERIAL_NAME_LEN);
-        ar->Write(&zero, sizeof(zero));
-    }
+    SERIAL_WRITE_FRAME_REF(ar, mgr, m_buttonFrame[0]);
 
-    g_syncCount++;
-    memset(tmp, 0, sizeof(tmp));
-    {
-        CImage* frame = m_buttonFrame[0];
-        i32 zero = 0;
-        if (frame) {
-            mgr->GetImageRegistry()->FindFrameIdentity(frame, tmp, &zero);
-        }
-        ar->Write(tmp, SERIAL_NAME_LEN);
-        ar->Write(&zero, sizeof(zero));
-    }
-
-    g_syncCount++;
-    memset(tmp, 0, sizeof(tmp));
-    {
-        CImage* frame = m_buttonFrame[1];
-        i32 zero = 0;
-        if (frame) {
-            mgr->GetImageRegistry()->FindFrameIdentity(frame, tmp, &zero);
-        }
-        ar->Write(tmp, SERIAL_NAME_LEN);
-        ar->Write(&zero, sizeof(zero));
-    }
+    SERIAL_WRITE_FRAME_REF(ar, mgr, m_buttonFrame[1]);
     return 1;
 }
 
