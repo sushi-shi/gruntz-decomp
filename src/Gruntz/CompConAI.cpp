@@ -2,9 +2,10 @@
 
 #include <rva.h>
 
+#include <Gruntz/GruntzMgr.h>
+
 #include <Gruntz/CompConAI.h>
 
-#include <Gruntz/GruntzMgr.h>
 #include <ButeMgr/ButeMgr.h>
 #include <Globals.h>
 #include <Gruntz/ActNames.h>
