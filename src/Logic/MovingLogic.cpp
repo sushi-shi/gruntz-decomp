@@ -87,11 +87,11 @@ void CMovingLogic::Move() {
 
 RVA(0x0016ecd0, 0x6e6)
 void CMotionMgr::Step(double dt) {
+    m_deltaTime = dt;
+    m_time += dt;
     m_previousPosition.m_x = m_position.m_x;
     m_previousPosition.m_y = m_position.m_y;
     m_previousPosition.m_z = m_position.m_z;
-    m_deltaTime = dt;
-    m_time = dt + m_time;
     if (m_stepDisabled != false) {
         return;
     }

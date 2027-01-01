@@ -10,8 +10,8 @@
         if (a == 0.0) {                                                                            \
             nv = v;                                                                                \
         } else {                                                                                   \
-            double disc = SQR(v) - (targetPosition - (s)) * a * -2.0;                              \
-            disc = max(0.0, disc);                                                                 \
+            double distance = targetPosition - (s);                                                \
+            double disc = max(0.0, SQR(v) - distance * a * -2.0);                                  \
             double r = sqrt(disc);                                                                 \
             nv = (v > 0.0) ? r : -r;                                                               \
         }                                                                                          \
@@ -36,13 +36,12 @@
             ARRIVAL_V(v, a, s, c + s);                                                             \
         } while (0);                                                                               \
         double oldS = s;                                                                           \
-        double newS = scr + s;                                                                     \
-        s = newS;                                                                                  \
-        if (newS > hiBand) {                                                                       \
+        s += scr;                                                                                  \
+        if (s > hiBand) {                                                                          \
             ARRIVAL_V(v, a, s, hiBand);                                                            \
             scr = hiBand - oldS;                                                                   \
             s = hiBand;                                                                            \
-        } else if (newS < loBand) {                                                                \
+        } else if (s < loBand) {                                                                   \
             ARRIVAL_V(v, a, s, loBand);                                                            \
             scr = loBand - oldS;                                                                   \
             s = loBand;                                                                            \
