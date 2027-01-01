@@ -6,6 +6,7 @@
 #include <ZTools/BitSet.h>
 #include <ZTools/Error.h>
 
+#include <errno.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -26,7 +27,7 @@ zBitSet& zBitSet::operator+=(const zBitSet& that) {
             return *this;
         }
     }
-    i32 nwords = static_cast<i32>((that.m_capacity + 1) >> BITARRAY_WORD_SHIFT);
+    i32 nwords = (that.m_capacity + 1) >> BITARRAY_WORD_SHIFT;
     const u32* obuf = that.body();
     u32* tbuf = body();
     for (i32 i = 0; i < nwords; i++) {
@@ -35,10 +36,9 @@ zBitSet& zBitSet::operator+=(const zBitSet& that) {
     return *this;
 }
 
-// @early-stop
 RVA(0x001936e0, 0xd3)
 i32 zBitSet::realloc(u32 nbits) {
-    u32 ndwords = (nbits >> BITARRAY_WORD_SHIFT) + ((nbits & BITARRAY_BIT_MASK) != 0);
+    i32 ndwords = (nbits >> BITARRAY_WORD_SHIFT) + ((nbits & BITARRAY_BIT_MASK) != 0);
     u32* nbuf;
     if (m_capacity > BITARRAY_WORD_BITS) {
         nbuf = static_cast<u32*>(::realloc(m_words, ndwords * sizeof(*nbuf)));
@@ -59,6 +59,6 @@ i32 zBitSet::realloc(u32 nbits) {
     m_capacity = ndwords * BITARRAY_WORD_BITS;
     return 1;
 fail:
-    handle(_nomem, 0xc);
+    handle(_nomem, ENOMEM);
     return 0;
 }

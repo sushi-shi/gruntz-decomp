@@ -21,5 +21,5 @@ void DebugTrace(const char* fmt, ...) {
     va_start(ap, fmt);
     vsprintf(buf, fmt, ap);
     va_end(ap);
-    OutputDebugStringA(buf);
+    OutputDebugString(buf);
 }

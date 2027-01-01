@@ -13,6 +13,11 @@ names	macro:BF_PI_P_INIT	rename:bf_P	applied: our macro for the table the surviv
 names	macro:BF_PI_S_INIT	rename:bf_S	applied: our macro for the table the surviving file writes out twice
 names	file:CryptMgr.h	proven	lineage src-libs-cryptmgr-cryptmgr-h: the surviving header, word for word
 names	method:CCryptMgr::SetKey	proven	surviving cryptmgr.h; symbol ?SetKey@CCryptMgr@@QAEXPBD@Z in NOLF's CryptMgr.lib
+names	file:BitArrayWord.h	todo	delete with its enum once BitSet.h has the surviving header's UB and UPB (proposals)
+names	enumerator:BITARRAY_BIT_MASK	todo	delete: the surviving ztools.h writes n & 31 (proposals)
+names	enumerator:BITARRAY_WORD_BITS	rename:UPB	surviving ztools.h: const int UB = 8*sizeof(unsigned), UPB = 8*sizeof(unsigned *). Cross-file: BitSet.h and src/ZTools use it (proposals)
+names	enumerator:BITARRAY_WORD_SHIFT	todo	delete: the surviving ztools.h writes n >> 5 (proposals)
+names	file:DebugTiming.h	keep	one declaration, for WinMain, Multi, Play and State
 names	file:Blowfish.cpp	proven	lineage src-libs-cryptmgr-blowfish-cpp; NOLF's debug library names C:\proj\NOLF\lt2\lithshared\cryptmgr\blowfish.cpp
 names	field:aword::m_byte0@Blowfish.cpp	rename:byte0	applied: the surviving text has byte[4] and byte0 to byte3 without m_
 names	field:aword::m_byte1@Blowfish.cpp	rename:byte1	applied: the surviving text has byte[4] and byte0 to byte3 without m_
@@ -29,6 +34,10 @@ names	macro:S@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	macro:bf_N@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	union:aword@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	file:CryptMgr.cpp	proven	lineage src-libs-cryptmgr-cryptmgr-cpp; NOLF's debug library names C:\proj\NOLF\lt2\lithshared\cryptmgr\CryptMgr.cpp
+names	file:BitArray.cpp	todo	move to src/ZTools: one object of the zTools library, zBitSet's extend, operator+= and realloc; the library's own file name is unknown (proposals)
+names	file:BitArrayStream.cpp	todo	move to src/ZTools: one object of the zTools library, zBitSet's two stream operators; the library's own file name is unknown (proposals)
+names	file:DebugTiming.cpp	todo	move to src/Wap32: the object arrives inside the span of the archive that holds GameWnd and GameApp (config/link_archives.tsv, anon07); the file name is ours (proposals)
+names	function:DebugTrace@DebugTiming.cpp	keep	formats and passes the text to OutputDebugString; no caller in retail, no name in any build, library object without a jump
 constants	unparsed:BlowfishPi.h	keep	the digits of pi of Blowfish's initial tables; they stand in blowfish.cpp now
 constants	extent:c:@U@aword@FI@m_byte	keep	surviving blowfish.cpp, word for word
 constants	extent:c:Blowfish.cpp@s_bf_P/via:+[1]	keep	surviving blowfish.cpp, word for word
@@ -58,3 +67,12 @@ constants	extent:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#
 constants	index:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@buf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
 constants	index:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#@buf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
 constants	value:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@n	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+constants	call:c:@S@zBitSet@F@realloc#i#:argument:1/via:+[1]	arithmetic	room for bit idx is idx + 1 bits
+constants	nodest:BitArray.cpp:extend(u32):trivial-function-literal	arithmetic	one bit shifted to its place
+constants	return:c:@S@zBitSet@F@realloc#i#	keep	int 1 or 0 as the surviving declaration int realloc(unsigned) has it
+constants	value:c:BitArray.cpp@S@zBitSet@F@operator+=#&1$@S@zBitSet#@nwords/via:CXX_STATIC_CAST_EXPR/>>[0]/+[1]	arithmetic	(max + 1) >> 5 is the retail expression
+constants	value:c:BitArray.cpp@S@zBitSet@F@realloc#i#@ndwords/via:+[1]/!=[1]	arithmetic	one word more for the remaining bits
+constants	call:c:@S@istream@F@ipfx#I#:argument:1	keep	ipfx(0), the formatted-input prefix of iostream.h
+constants	value:c:BitArrayStream.cpp@F@operator<<#&$@S@ostream#&1$@S@zBitSet#@first	keep	boolean, b32 true/false now
+constants	value:c:BitArrayStream.cpp@F@operator>>#&$@S@istream#&$@S@zBitSet#@bit/via:UNARY_OPERATOR	keep	-1 stays when no number could be read
+constants	extent:c:DebugTiming.cpp@F@DebugTrace#*1C.#@buf	count/size	text buffer
