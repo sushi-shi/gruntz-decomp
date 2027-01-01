@@ -13,7 +13,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/MgrAutoScroll.h>
-#include <Gruntz/RandomRange.h>
 #include <Gruntz/ScrollState.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Ints.h>
@@ -25,14 +24,13 @@
 
 RVA_DYNINIT(0x000ebd00, 0x17, g_scrollPace)
 DATA(0x0024cfb0)
-ScrollPace g_scrollPace;
+CTimer g_scrollPace;
 
 RVA(0x000ebd30, 0x21)
 void Cmd_ResetScroll() {
     g_screenShakeEndTime = 0;
     g_screenShakeDelayRemainingMs = 0;
-    g_scrollPace.m_lastTime = 0;
-    g_scrollPace.m_period = 0;
+    g_scrollPace.Clear();
 }
 RVA(0x000ebd70, 0x366)
 void UpdateMgrScroll(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) {
@@ -44,15 +42,15 @@ void UpdateMgrScroll(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) 
         CountDown(g_screenShakeDelayRemainingMs, g_frameDelta);
         if (g_screenShakeDelayRemainingMs == 0) {
             g_screenShakeDelayRemainingMs =
-                RandRange(pm, g_screenShakeMinDelayMs, g_screenShakeMaxDelayMs);
-            i32 jitterX = RandRange(pm, -g_screenShakeAmplitudeX, g_screenShakeAmplitudeX);
-            i32 jitterY = RandRange(pm, -g_screenShakeAmplitudeY, g_screenShakeAmplitudeY);
+                pm->GetRandomNumber(g_screenShakeMinDelayMs, g_screenShakeMaxDelayMs);
+            i32 jitterX = pm->GetRandomNumber(-g_screenShakeAmplitudeX, g_screenShakeAmplitudeX);
+            i32 jitterY = pm->GetRandomNumber(-g_screenShakeAmplitudeY, g_screenShakeAmplitudeY);
             scrollX += jitterX;
             scrollY += jitterY;
         }
     }
 
-    tagSIZE screenSize = g_gameReg->m_modeSize;
+    tagSIZE screenSize = g_gameReg->GetModeSize();
     i32 cx = screenSize.cx / 2;
     i32 cy = screenSize.cy / 2;
     if (bar->GetDockState() != STATUSBAR_HIDDEN) {
@@ -89,13 +87,12 @@ void UpdateMgrScroll(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) 
             nx = static_cast<i32>((static_cast<float>(nx) - static_cast<float>(deltaX) * -0.05f));
             ny = static_cast<i32>((static_cast<float>(ny) - static_cast<float>(deltaY) * -0.05f));
         }
-        if (static_cast<i64>(g_frameTime) - g_scrollPace.m_lastTime >= g_scrollPace.m_period) {
+        if (g_scrollPace.Expired()) {
             nx += g_buteMgr.GetDword("BackPlane", "ScrollDistX");
             ny += g_buteMgr.GetDword("BackPlane", "ScrollDistY");
             CLevelPlane* g2 = g_backView;
             g2->SetScrollPosition(nx, ny);
-            g_scrollPace.m_period = g_buteMgr.GetDword("BackPlane", "ScrollTime");
-            g_scrollPace.m_lastTime = g_frameTime;
+            g_scrollPace.Start(g_buteMgr.GetDword("BackPlane", "ScrollTime"));
         }
     }
 

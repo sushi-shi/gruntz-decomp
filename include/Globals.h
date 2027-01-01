@@ -3,7 +3,7 @@
 
 #include <math.h>
 
-inline BOOL PtInRect(const RECT* pRect, int x, int y) {
+inline BOOL PtInRect(RECT* pRect, int x, int y) {
     return x < pRect->right && x >= pRect->left && y < pRect->bottom && y >= pRect->top;
 }
 template<class TYPE> class CRange {

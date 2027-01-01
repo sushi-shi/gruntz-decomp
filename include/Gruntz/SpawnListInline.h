@@ -5,14 +5,14 @@
 
 inline CSetInfo* CSetList::FirstEntry() {
     m_cursor = m_entries.GetHeadPosition();
-    if (m_cursor == NULL) {
+    if (!m_cursor) {
         return NULL;
     }
     return NextEntry();
 }
 
 inline CSetInfo* CSetList::NextEntry() {
-    if (m_cursor == NULL) {
+    if (!m_cursor) {
         return NULL;
     }
     return NextEntry(m_cursor);

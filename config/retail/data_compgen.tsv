@@ -1042,9 +1042,9 @@ rva	size	name	owner	class
 0x002bf6b8	0x1	_?$S@?1??GetString@CButeMgr@@QAEAAVCString@@PBD0@Z@4EA$S	butemgr	copy
 0x002bf6c0	0x10	_?defVal@?1??GetRange@CButeMgr@@QAEAAVCARange@@PBD0@Z@4V3@A$S	butemgr	copy
 0x002bf6d0	0x10	_?defVal@?1??GetRect@CButeMgr@@QAEAAVCRect@@PBD0@Z@4V3@A$S	butemgr	copy
-0x002c127d	0x1	??_B?1??GetRandomNumber@@YAHXZ@51	include/Gruntz/GameRand.h:GetRandomNumber	common
-0x002c1288	0x4	?s_holdrand@?1??GetRandomNumber@@YAHXZ@4JA	include/Gruntz/GameRand.h:GetRandomNumber	common
-0x002c278c	0x1	??_B?1??GetRandomNumber@?A0x58e2b1df02a8ef1c@@YAHXZ@51	src/Wwd/AniAdvanceCursor.cpp:GetRandomNumber	common
-0x002c2798	0x4	?s_holdrand@?1??GetRandomNumber@?A0x58e2b1df02a8ef1c@@YAHXZ@4JA	src/Wwd/AniAdvanceCursor.cpp:GetRandomNumber	common
-0x002c279c	0x1	??_B?1??GetRandomNumber@?A0x6c2b5d26f4a3ec60@@YAHXZ@51	src/DDrawMgr/FaderSine.cpp:GetRandomNumber	common
-0x002c27a8	0x4	?s_holdrand@?1??GetRandomNumber@?A0x6c2b5d26f4a3ec60@@YAHXZ@4JA	src/DDrawMgr/FaderSine.cpp:GetRandomNumber	common
+0x002c127d	0x1	??_B?1??GetRandomNumber@CGruntzMgr@@QAEHXZ@51	include/Gruntz/GruntzMgr.h:CGruntzMgr::GetRandomNumber	common
+0x002c1288	0x4	?s_holdrand@?1??GetRandomNumber@CGruntzMgr@@QAEHXZ@4JA	include/Gruntz/GruntzMgr.h:CGruntzMgr::GetRandomNumber	common
+0x002c278c	0x1	??_B?1??GetRandomNumber@CAniFrameRecord@@QAEHXZ@51	include/Gruntz/AniRecordView.h:CAniFrameRecord::GetRandomNumber	common
+0x002c2798	0x4	?s_holdrand@?1??GetRandomNumber@CAniFrameRecord@@QAEHXZ@4JA	include/Gruntz/AniRecordView.h:CAniFrameRecord::GetRandomNumber	common
+0x002c279c	0x1	??_B?1??GetRandomNumber@CFaderSine@@QAEHXZ@51	include/Gruntz/FaderSubtypes.h:CFaderSine::GetRandomNumber	common
+0x002c27a8	0x4	?s_holdrand@?1??GetRandomNumber@CFaderSine@@QAEHXZ@4JA	include/Gruntz/FaderSubtypes.h:CFaderSine::GetRandomNumber	common

@@ -9,7 +9,6 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/ColorTintRef.h>
 #include <Gruntz/CustomMapSelection.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -534,9 +533,9 @@ void CBattlezDlg::UpdateButtonColours() {
         ScreenToClient(&rect);
         CBrush brush;
         if (colorControl->IsWindowEnabled()) {
-            GetRandomNumber();
-            GetRandomNumber();
-            i32 shade = GetRandomNumber() % 255;
+            g_gameReg->GetRandomNumber();
+            g_gameReg->GetRandomNumber();
+            i32 shade = g_gameReg->GetRandomNumber() % 255;
             brush.CreateSolidBrush(RGB(shade, shade, shade));
         } else {
             brush.CreateSolidBrush(RGB(128, 128, 128));

@@ -15,12 +15,12 @@ i32 SerializeScrollState(CArchiver* ar, SerialMode mode, LogicTypeId, i32) {
     }
     switch (mode) {
         case SERIAL_SAVE:
-            ar->Write(&g_scrollPace.m_lastTime, sizeof(g_scrollPace.m_lastTime));
-            ar->Write(&g_scrollPace.m_period, sizeof(g_scrollPace.m_period));
+            ar->Write(&g_scrollPace.m_start, sizeof(g_scrollPace.m_start));
+            ar->Write(&g_scrollPace.m_interval, sizeof(g_scrollPace.m_interval));
             break;
         case SERIAL_LOAD:
-            ar->Read(&g_scrollPace.m_lastTime, sizeof(g_scrollPace.m_lastTime));
-            ar->Read(&g_scrollPace.m_period, sizeof(g_scrollPace.m_period));
+            ar->Read(&g_scrollPace.m_start, sizeof(g_scrollPace.m_start));
+            ar->Read(&g_scrollPace.m_interval, sizeof(g_scrollPace.m_interval));
             break;
     }
     switch (mode) {

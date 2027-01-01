@@ -35,10 +35,6 @@
 
 #include <string.h>
 
-namespace {
-#include <Gruntz/GameRand.h>
-}
-
 // @early-stop
 RVA(0x0015c290, 0x2f)
 void CAniAdvanceCursor::BindSprite(CSprite* sprite) {
@@ -526,11 +522,6 @@ i32 CAniAdvanceCursor::Deserialize(CArchiver* archive) {
 RVA(0x0015cbd0, 0xe)
 i32 CAniAdvanceCursor::CanDeserialize(CArchiver* archive) {
     return archive != NULL;
-}
-
-RVA(0x0015cbe0, 0x46)
-i32 CAniFrameRecord::NextRandomValue() {
-    return GetRandomNumber();
 }
 
 RVA(0x0015cc30, 0x1e)

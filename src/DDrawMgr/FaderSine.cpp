@@ -7,10 +7,6 @@
 
 #include <math.h>
 
-namespace {
-#include <Gruntz/GameRand.h>
-} // namespace
-
 RVA(0x0017fdb0, 0x1a)
 CFaderSine::CFaderSine() {
     m_width = 0;

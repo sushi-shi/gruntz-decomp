@@ -1,6 +1,10 @@
 #ifndef GRUNTZ_GRUNTSPRITEMACROS_H
 #define GRUNTZ_GRUNTSPRITEMACROS_H
 
+#include <Gruntz/GameLevel.h>
+#include <Gruntz/Grunt.h>
+#include <Gruntz/GruntzMgr.h>
+#include <Gruntz/VoiceMgr.h>
 #include <Wwd/WwdGameObjectFlags.h>
 
 #define HIDE_AND_CLEAR_GRUNT_SPRITE(sprite)                                                        \
@@ -18,7 +22,7 @@
 #define DEATH_FRAME()                                                                              \
     (m_wwdObject->m_animationCursor.GetAnimation()->RecordAt(0)->GetFrameParameter())
 
-// *_IF_VISIBLE calls the out-of-line CGameLevel::PointInBounds; *_IN_VIEW inlines ::PtInRect.
+// These call CGameLevel::PointInBounds; CGrunt::PlayVoiceInView expands ::PtInRect.
 #define PLAY_VOICE_IF_VISIBLE(tag)                                                                 \
     do {                                                                                           \
         CGruntzMgr* _g = g_gameReg;                                                                \
@@ -43,29 +47,27 @@
         }                                                                                          \
     } while (0)
 
-#define PLAY_VOICE_IN_VIEW(tag)                                                                    \
-    do {                                                                                           \
-        CGruntzMgr* _g = g_gameReg;                                                                \
-        if (::PtInRect(                                                                            \
-                _g->World()->m_level->m_mainPlane->GetPlaneViewRect(),                             \
-                m_object->m_screenX,                                                               \
-                m_object->m_screenY                                                                \
-            )) {                                                                                   \
-            _g->VoiceMgr()->PlayVoice(this, (tag), -1, 0, -1, -1);                                 \
-        }                                                                                          \
-    } while (0)
+inline void CGrunt::PlayVoiceInView(i32 tag) {
+    CGruntzMgr* reg = g_gameReg;
+    if (::PtInRect(
+            reg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(),
+            m_object->m_screenX,
+            m_object->m_screenY
+        )) {
+        reg->VoiceMgr()->PlayVoice(this, tag, -1, 0, -1, -1);
+    }
+}
 
-#define PLAY_GRUNT_CUE_IN_VIEW(cue)                                                                \
-    do {                                                                                           \
-        CGruntzMgr* _g = g_gameReg;                                                                \
-        if (::PtInRect(                                                                            \
-                _g->m_world->m_level->m_mainPlane->GetPlaneViewRect(),                             \
-                m_object->m_screenX,                                                               \
-                m_object->m_screenY                                                                \
-            )) {                                                                                   \
-            _g->VoiceMgr()->PlayGruntVoice(this, (cue), -1, -1, -1);                               \
-        }                                                                                          \
-    } while (0)
+inline void CGrunt::PlayGruntVoiceInView(i32 cue) {
+    CGruntzMgr* reg = g_gameReg;
+    if (::PtInRect(
+            reg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(),
+            m_object->m_screenX,
+            m_object->m_screenY
+        )) {
+        reg->VoiceMgr()->PlayGruntVoice(this, cue, -1, -1, -1);
+    }
+}
 
 #define PICKUP(key, idv)                                                                           \
     do {                                                                                           \

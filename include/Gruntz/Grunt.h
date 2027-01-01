@@ -144,6 +144,8 @@ class CGrunt : public CMovingLogic, public CWapX {
 public:
     static CActReg m_stateMap;
     static void BuildStateMap();
+    inline void PlayVoiceInView(i32 tag);
+    inline void PlayGruntVoiceInView(i32 cue);
     inline PickupType ResolveEquippedToolType(PickupType activePickupType) const;
     inline PickupType GetEquippedToolType() const;
     inline void CancelToolAnimationEffects();

@@ -9,11 +9,9 @@
 #include <Gruntz/AmbientSound.h>
 #include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameObjectLogicTypes.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/RandomAmbientSound.h>
-#include <Gruntz/RandomRange.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/UserLogic.h>
@@ -665,7 +663,8 @@ void CRandomAmbientSound::Update(i32 x, i32 y, b32 immediate) {
 
     m_playPhase ^= 1;
     if (m_playPhase != false) {
-        m_countdownMs = RandRange(g_gameReg, m_playDuration.GetMin(), m_playDuration.GetMax());
+        m_countdownMs =
+            g_gameReg->GetRandomNumber(m_playDuration.GetMin(), m_playDuration.GetMax());
         i32 fadeMs = m_countdownMs / 2;
         if (fadeMs > AMBIENT_FADE_MS) {
             fadeMs = AMBIENT_FADE_MS;
@@ -673,19 +672,13 @@ void CRandomAmbientSound::Update(i32 x, i32 y, b32 immediate) {
         SetPlaying(true, VOLUME_PCT_MAX, fadeMs);
     } else {
         m_countdownMs =
-            RandRange(g_gameReg, m_silenceDuration.GetMin(), m_silenceDuration.GetMax());
+            g_gameReg->GetRandomNumber(m_silenceDuration.GetMin(), m_silenceDuration.GetMax());
         i32 fadeMs = m_countdownMs / 2;
         if (fadeMs > AMBIENT_FADE_MS) {
             fadeMs = AMBIENT_FADE_MS;
         }
         SetPlaying(false, VOLUME_PCT_MAX, fadeMs);
     }
-}
-
-RVA(0x0000cd00, 0x46)
-i32 CGruntzMgr::GetRandomNumber() {
-    i32 seed;
-    return ::GetRandomNumber();
 }
 
 RVA(0x0000cd70, 0xe5)
@@ -697,6 +690,6 @@ void CRandomAmbientSound::SetTimes(
 ) {
     m_playDuration.Set(playDurationMin, playDurationMax);
     m_silenceDuration.Set(silenceDurationMin, silenceDurationMax);
-    m_countdownMs = RandRange(playDurationMin, playDurationMax);
+    m_countdownMs = g_gameReg->GetRandomNumber(playDurationMin, playDurationMax);
     m_playPhase = true;
 }

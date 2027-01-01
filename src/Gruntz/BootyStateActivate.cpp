@@ -29,7 +29,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
@@ -664,47 +663,43 @@ void CBootyState::GetRandomStartPoint(i32 direction, i32* x, i32* y) {
     if (x == NULL || y == NULL) {
         return;
     }
-    i32 flip;
     switch (static_cast<GruntDirection>(direction)) {
         case DIR_NORTH:
-            *x = g_gameReg->GetRandomNumber() % (SCREEN_W_PX + 1);
+            *x = g_gameReg->GetRandomNumber(0, SCREEN_W_PX);
             *y = SCREEN_H_PX;
             return;
         case DIR_SOUTH:
-            *x = g_gameReg->GetRandomNumber() % (SCREEN_W_PX + 1);
+            *x = g_gameReg->GetRandomNumber(0, SCREEN_W_PX);
             *y = 0;
             return;
         case DIR_EAST:
             *x = 0;
-            *y = g_gameReg->GetRandomNumber() % (SCREEN_H_PX + 1);
+            *y = g_gameReg->GetRandomNumber(0, SCREEN_H_PX);
             return;
         case DIR_WEST:
             *x = SCREEN_W_PX;
-            *y = g_gameReg->GetRandomNumber() % (SCREEN_H_PX + 1);
+            *y = g_gameReg->GetRandomNumber(0, SCREEN_H_PX);
             return;
         case DIR_NORTHEAST:
-            flip = g_gameReg->GetRandomNumber() % 2;
-            if (flip) {
+            if (g_gameReg->GetRandomNumber(0, 1)) {
                 *x = 0;
-                *y = g_gameReg->GetRandomNumber() % (SCREEN_HALF_H_PX + 1) + SCREEN_HALF_H_PX;
+                *y = g_gameReg->GetRandomNumber(0, SCREEN_HALF_H_PX) + SCREEN_HALF_H_PX;
                 return;
             }
-            *x = g_gameReg->GetRandomNumber() % (SCREEN_HALF_W_PX + 1);
+            *x = g_gameReg->GetRandomNumber(0, SCREEN_HALF_W_PX);
             *y = SCREEN_H_PX;
             return;
         case DIR_NORTHWEST:
-            flip = g_gameReg->GetRandomNumber() % 2;
-            if (flip) {
+            if (g_gameReg->GetRandomNumber(0, 1)) {
                 *x = SCREEN_W_PX;
-                *y = g_gameReg->GetRandomNumber() % (SCREEN_HALF_H_PX + 1) + SCREEN_HALF_H_PX;
+                *y = g_gameReg->GetRandomNumber(0, SCREEN_HALF_H_PX) + SCREEN_HALF_H_PX;
                 return;
             }
-            *x = g_gameReg->GetRandomNumber() % (SCREEN_HALF_W_PX + 1) + SCREEN_HALF_W_PX;
+            *x = g_gameReg->GetRandomNumber(0, SCREEN_HALF_W_PX) + SCREEN_HALF_W_PX;
             *y = SCREEN_H_PX;
             return;
         case DIR_SOUTHEAST:
-            flip = g_gameReg->GetRandomNumber() % 2;
-            if (flip) {
+            if (g_gameReg->GetRandomNumber(0, 1)) {
                 *x = g_gameReg->GetRandomNumber(0, SCREEN_HALF_W_PX);
                 *y = 0;
                 return;
@@ -722,18 +717,6 @@ void CBootyState::GetRandomStartPoint(i32 direction, i32* x, i32* y) {
             *y = g_gameReg->GetRandomNumber(0, SCREEN_HALF_H_PX);
             return;
     }
-}
-
-RVA(0x00019f50, 0xb2)
-i32 CGruntzMgr::GetRandomNumber(i32 lo, i32 hi) {
-    if ((hi - lo + 1) == 0) {
-        if (::GetRandomNumber() & 1) {
-            return lo;
-        } else {
-            return hi;
-        }
-    }
-    return (::GetRandomNumber() % (hi - lo + 1)) + lo;
 }
 
 RVA(0x0001a040, 0x55e)
@@ -1215,8 +1198,14 @@ b32 CBootyState::UpdateWarp() {
                 );
                 m_letterGruntSprites[m_warpLetterIndex]->SetDrawFill(SHADE_PAL_16, shadeTable);
                 m_letterIcons[m_warpLetterIndex]->Hide();
-                g_gameReg->VoiceMgr()
-                    ->PlayVoice(NULL, VOICE_PICKUPZ_GENERIC, GetRandomNumber(0, 16), 1, -1, -1);
+                g_gameReg->VoiceMgr()->PlayVoice(
+                    NULL,
+                    VOICE_PICKUPZ_GENERIC,
+                    g_gameReg->GetRandomNumber(0, 16),
+                    1,
+                    -1,
+                    -1
+                );
                 m_letterPickupStarted = true;
             } else {
                 m_letterGruntSprites[m_warpLetterIndex]->SetImageSetByName(
@@ -1781,10 +1770,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
             m_gruntSprites[i]->SetDrawFill(SHADE_PAL_16, playerShadeTable);
             m_gruntSprites[i]->Hide();
         } else {
-            key.Format(
-                "GRUNTZ_NORMALGRUNT_IDLE%d",
-                (g_gameReg->GetRandomNumber() % 2 != 0) ? 1 : 4
-            );
+            key.Format("GRUNTZ_NORMALGRUNT_IDLE%d", g_gameReg->GetRandomNumber(0, 1) ? 1 : 4);
             m_gruntSprites[i] = CreateSimpleAnimationSprite(0);
             if (m_gruntSprites[i] == NULL) {
                 return false;

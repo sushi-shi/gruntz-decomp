@@ -18,7 +18,6 @@
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -637,7 +636,7 @@ i32 CSpotLight::Idle() {
             if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {
                 g_gameReg->GetTriggerMgr()
                     ->RemoveGrunt(m_targetPlayerIndex, m_targetUnitIndex, DEATH_MELT, -1);
-                i32 laser = WapRand(2);
+                i32 laser = g_gameReg->GetRandomNumber(1, 2);
                 CString name;
                 name.Format("LEVEL_UFOHAZARDLASER%d", laser);
                 g_gameReg->World()->SoundRegistry()->PlaySound(name);

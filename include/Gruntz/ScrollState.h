@@ -1,19 +1,9 @@
 #ifndef GRUNTZ_GRUNTZ_SCROLLSTATE_H
 #define GRUNTZ_GRUNTZ_SCROLLSTATE_H
 
-#include <Ints.h>
+#include <Gruntz/ClockInterval.h>
 
-struct ScrollPace {
-    ScrollPace() {
-        m_lastTime = 0;
-        m_period = 0;
-    }
-
-    i64 m_lastTime;
-    i64 m_period;
-};
-
-extern ScrollPace g_scrollPace;
+extern CTimer g_scrollPace;
 extern u32 g_screenShakeEndTime;
 extern u32 g_screenShakeDelayRemainingMs;
 

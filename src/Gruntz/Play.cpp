@@ -6496,7 +6496,7 @@ i32 CPlay::GetMidi() {
         return (m_levelIndex + 1) % 2;
     }
     DATA(0x0024c26c)
-    static i32 s_musicVariant = GetRandomNumber() % 2;
+    static i32 s_musicVariant = g_gameReg->GetRandomNumber(0, 1);
     return s_musicVariant;
 }
 

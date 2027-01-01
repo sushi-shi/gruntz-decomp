@@ -45,13 +45,17 @@ struct CAniFrameRecord : public CObject {
         return m_frameParameter;
     }
 
-    i32 NextRandomValue();
+    RVA(0x0015cbe0, 0x46)
+    i32 GetRandomNumber() {
+        static long s_holdrand = timeGetTime();
+        return (((s_holdrand = s_holdrand * 214013L + 2531011L) >> 16) & 0x7fff);
+    }
 
     CSound* PickCue() {
         if (m_cueCount == 0) {
             return NULL;
         }
-        return m_cues[NextRandomValue() % m_cueCount];
+        return m_cues[GetRandomNumber() % m_cueCount];
     }
 
     inline CAniFrameRecord() {

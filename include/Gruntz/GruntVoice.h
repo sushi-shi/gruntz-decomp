@@ -31,6 +31,13 @@ public:
     i32 Idle();
     i32 Play();
 
+    i32 GetSourceObjectId() const {
+        return m_sourceObjectId;
+    }
+    i32 GetPriority() const {
+        return m_priority;
+    }
+
     StreamVoice* m_stream;
 
     CTimer m_playbackTiming;

@@ -64,6 +64,14 @@ public:
 
     b32 Init(CFaderConfig* pInit);
 
+    i32 GetRandomNumber() {
+        static long s_holdrand = timeGetTime();
+        return (((s_holdrand = s_holdrand * 214013L + 2531011L) >> 16) & 0x7fff);
+    }
+    i32 GetRandomNumber(i32 lo, i32 hi) {
+        return lo + GetRandomNumber() % (hi - lo + 1);
+    }
+
     CDDSurface* m_targetSurface;
     CDDSurface* m_sourceSurface;
     b32 m_clearToBlack;

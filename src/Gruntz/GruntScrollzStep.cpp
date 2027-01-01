@@ -9,7 +9,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/GameLevel.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -164,11 +163,11 @@ b32 CGrunt::UpdateScrollz() {
                     }
                 } else {
                     m_aiState = AISTATE_CHASE;
-                    PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
+                    PlayVoiceInView(VOICE_ENEMYDETECT);
                 }
             } else if (target != NULL) {
                 m_aiState = AISTATE_CHASE;
-                PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
+                PlayVoiceInView(VOICE_ENEMYDETECT);
             } else {
                 m_aiState = AISTATE_SEEK;
             }

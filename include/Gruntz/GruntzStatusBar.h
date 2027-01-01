@@ -218,7 +218,7 @@ public:
     b32 SelectGruntOvenForPlacement(i32 idx);
     b32 SelectUnitAndCenterCamera(i32 unitIndex, b32 trackUnit);
 
-    const RECT* GetBarRect() const {
+    RECT* GetBarRect() {
         return &m_barRect;
     }
     StatusBarDock GetDockState() const {

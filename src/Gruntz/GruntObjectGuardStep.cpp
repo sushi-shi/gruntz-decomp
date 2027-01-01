@@ -9,7 +9,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/GameLevel.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -195,7 +194,7 @@ b32 CGrunt::UpdateObjectGuard() {
                     Coord targetId = {nearest->GetPlayerIndex(), nearest->GetUnitIndex()};
                     m_arrivalCell = targetId;
                     m_aiState = AISTATE_CHASE;
-                    PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
+                    PlayVoiceInView(VOICE_ENEMYDETECT);
                 }
             }
             break;

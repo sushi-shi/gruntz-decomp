@@ -9,7 +9,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/GameLevel.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -53,7 +52,7 @@ b32 CGrunt::UpdateBombz() {
                     == -1) {
                     m_dwell = 0;
                     if (m_blockedVoicePending != false) {
-                        PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
+                        PlayVoiceInView(VOICE_ENEMYDETECT);
                         m_blockedVoicePending = false;
                         m_dwell = 0;
                         return true;

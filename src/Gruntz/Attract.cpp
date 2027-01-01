@@ -15,7 +15,6 @@
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
@@ -89,7 +88,7 @@ b32 CAttract::OnEnter(i32 previousState) {
     CDisplayBuffers* buffers = World()->GetDisplayBuffers();
     buffers->CopyFrontToSurface(buffers->GetBackBuffer());
 
-    i32 r = GetRandomNumber();
+    i32 r = g_gameReg->GetRandomNumber();
     const char* cueSuffix = (r % 2) ? "2" : "";
 
     char cueName[64];

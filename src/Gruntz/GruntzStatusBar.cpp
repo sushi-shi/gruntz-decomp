@@ -22,7 +22,6 @@
 #include <Gruntz/FlyingWarpStone.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -3216,9 +3215,9 @@ b32 CGruntzStatusBar::SetNextItem() {
             }
         }
     } else {
-        i32 categoryRoll = RandRange(1, m_categoryThresholds[2]);
+        i32 categoryRoll = g_gameReg->GetRandomNumber(1, m_categoryThresholds[2]);
         if (categoryRoll <= m_categoryThresholds[0]) {
-            i32 toolRoll = RandRange(1, m_toolThresholds[20]);
+            i32 toolRoll = g_gameReg->GetRandomNumber(1, m_toolThresholds[20]);
             if (toolRoll <= m_toolThresholds[0]) {
                 pickupType = PICKUP_BOMB;
             } else if (toolRoll <= m_toolThresholds[1]) {
@@ -3261,7 +3260,7 @@ b32 CGruntzStatusBar::SetNextItem() {
                 pickupType = toolRoll > m_toolThresholds[19] ? PICKUP_WINGZ : PICKUP_WELDER;
             }
         } else if (categoryRoll <= m_categoryThresholds[1]) {
-            i32 toyRoll = RandRange(1, m_toyThresholds[9]);
+            i32 toyRoll = g_gameReg->GetRandomNumber(1, m_toyThresholds[9]);
             if (toyRoll <= m_toyThresholds[0]) {
                 pickupType = PICKUP_BABYWALKER;
             } else if (toyRoll <= m_toyThresholds[1]) {
@@ -3282,7 +3281,7 @@ b32 CGruntzStatusBar::SetNextItem() {
                 pickupType = toyRoll > m_toyThresholds[8] ? PICKUP_YOYO : PICKUP_SQUEAKTOY;
             }
         } else {
-            i32 brickRoll = RandRange(1, m_brickThresholds[3]);
+            i32 brickRoll = g_gameReg->GetRandomNumber(1, m_brickThresholds[3]);
             if (brickRoll <= m_brickThresholds[0]) {
                 pickupType = PICKUP_REDBRICK;
             } else if (brickRoll <= m_brickThresholds[1]) {

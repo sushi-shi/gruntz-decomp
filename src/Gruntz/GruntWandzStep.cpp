@@ -122,14 +122,14 @@ b32 CGrunt::UpdateWandz() {
                     && IsGruntAtSavedScreenPos(target)) {
                     ATTACK_GRUNT(target);
                 } else {
-                    PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
+                    PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_aiState = AISTATE_CHASE;
                     m_dwell = DWELL_REPATH_MS;
                 }
             } else if (target != NULL) {
                 m_aiState = AISTATE_CHASE;
                 m_dwell = DWELL_REPATH_MS;
-                PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
+                PlayVoiceInView(VOICE_ENEMYDETECT);
             } else {
                 m_aiState = AISTATE_SEEK;
             }

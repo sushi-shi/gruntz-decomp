@@ -100,7 +100,7 @@ public:
         m_rect = rect;
     }
 
-    b32 ContainsPoint(i32 x, i32 y) const {
+    b32 ContainsPoint(i32 x, i32 y) {
         return ::PtInRect(&m_rect, x, y);
     }
 

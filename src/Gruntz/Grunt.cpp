@@ -1050,7 +1050,7 @@ b32 CGrunt::StepGruntMovement() {
                     AddHeadCoord(head);
                 }
             }
-            PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_ITEM);
+            PlayGruntVoiceInView(GRUNT_VOICE_ITEM);
             target = beyond;
         }
         if (g_gameReg->GetMapMgr()->CanStepBetween(
@@ -3572,7 +3572,7 @@ b32 CGrunt::LoseItem() {
     lossAnimation->SetImageSetByName("GRUNTZ_" + m_animSetName + "_LOSEITEM");
     lossAnimation->SetAnimationByName("GRUNTZ_" + m_animSetName + "_LOSEITEM", 0);
 
-    PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_LOSEITEM);
+    PlayGruntVoiceInView(GRUNT_VOICE_LOSEITEM);
 
     GiveItem(PICKUP_NONE, true, IDX(SPELL_RANDOM), true);
     m_busy = false;
@@ -3855,24 +3855,24 @@ void CGrunt::PlaySelectionVoice(b32 isOwnedByLocalPlayer) {
             return;
         }
         if (clickCount < 5) {
-            PLAY_VOICE_IN_VIEW(VOICE_ENEMYSELECT);
+            PlayVoiceInView(VOICE_ENEMYSELECT);
             return;
         }
-        PLAY_VOICE_IN_VIEW(VOICE_ENEMYSELECT2);
+        PlayVoiceInView(VOICE_ENEMYSELECT2);
         m_selectionClickCount = 0;
         return;
     }
 
     if (clickCount < 5) {
-        PLAY_VOICE_IN_VIEW(VOICE_ACKNOWLEDGE_SELECTGRUNT1);
+        PlayVoiceInView(VOICE_ACKNOWLEDGE_SELECTGRUNT1);
         return;
     }
     if (clickCount < 10) {
-        PLAY_VOICE_IN_VIEW(VOICE_ACKNOWLEDGE_SELECTGRUNT2);
+        PlayVoiceInView(VOICE_ACKNOWLEDGE_SELECTGRUNT2);
         return;
     }
     m_selectionClickCount = 0;
-    PLAY_VOICE_IN_VIEW(VOICE_ACKNOWLEDGE_SELECTGRUNT3);
+    PlayVoiceInView(VOICE_ACKNOWLEDGE_SELECTGRUNT3);
 }
 
 RVA(0x00058b60, 0x2d)

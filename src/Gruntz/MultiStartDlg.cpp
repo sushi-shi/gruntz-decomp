@@ -11,7 +11,6 @@
 #include <Gruntz/ConMgr.h>
 #include <Gruntz/CustomMapSelection.h>
 #include <Gruntz/Dialogs.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -625,9 +624,9 @@ b32 CMultiStartDlg::UpdateButtonColours() {
         ScreenToClient(&rect);
         CBrush brush;
         if (colourControl->IsWindowEnabled()) {
-            GetRandomNumber();
-            GetRandomNumber();
-            i32 shade = GetRandomNumber() % 0xff;
+            g_gameReg->GetRandomNumber();
+            g_gameReg->GetRandomNumber();
+            i32 shade = g_gameReg->GetRandomNumber() % 0xff;
             brush.CreateSolidBrush(RGB(shade, shade, shade));
         } else {
             brush.CreateSolidBrush(RGB(128, 128, 128));

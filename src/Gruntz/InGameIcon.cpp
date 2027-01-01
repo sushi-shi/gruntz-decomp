@@ -20,7 +20,6 @@
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -504,7 +503,8 @@ i32 CInGameIcon::Idle() {
                && m_colorCycleTimer.Expired()) {
         m_object->SetDrawFill(
             SHADE_PAL_16,
-            g_gameReg->GruntPalettes()->GetShadeTable(GetRandomNumber() % TINT_COUNT, false)
+            g_gameReg->GruntPalettes()
+                ->GetShadeTable(g_gameReg->GetRandomNumber(0, TINT_COUNT - 1), false)
         );
         m_colorCycleTimer.Start(250);
     }

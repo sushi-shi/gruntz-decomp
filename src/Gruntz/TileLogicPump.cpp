@@ -19,7 +19,6 @@
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -358,23 +357,10 @@ i32 CCheckpointTrigger::Unset() {
     }
     g_gameReg->DoCheckpointDialog();
 
-    i32 hi = m_switchCount - 1;
-
-    CGruntzMgr* reg = g_gameReg;
-    i32 span = hi + 1;
-    i32 pick;
-    if (span == 0) {
-        if ((GetRandomNumber() & 1)) {
-            pick = 0;
-        } else {
-            pick = hi;
-        }
-    } else {
-        pick = reg->GetRandomNumber() % span;
-    }
-
-    CTileTriggerSwitchLogic* pickedSwitch =
-        play->GetTileTriggers()->FindSwitchLogic(m_switchKeys[pick], TRIGID_CHECKPOINT_SWITCH_8);
+    CTileTriggerSwitchLogic* pickedSwitch = play->GetTileTriggers()->FindSwitchLogic(
+        m_switchKeys[g_gameReg->GetRandomNumber(0, m_switchCount - 1)],
+        TRIGID_CHECKPOINT_SWITCH_8
+    );
     if (pickedSwitch == NULL) {
         g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_CHECKPOINTTRIGGER_KEY_MISS));
         return 0;

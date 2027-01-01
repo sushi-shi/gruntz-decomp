@@ -146,7 +146,7 @@ public:
     CState* GetCurrentState() const {
         return m_curState;
     }
-    const RECT* GetViewBounds() const {
+    RECT* GetViewBounds() {
         return &m_viewBounds;
     }
 
@@ -195,8 +195,21 @@ public:
 
     b32 DoSetSkillDialog();
 
-    i32 GetRandomNumber();
-    i32 GetRandomNumber(i32 lo, i32 hi);
+    RVA(0x0000cd00, 0x46)
+    i32 GetRandomNumber() {
+        static long s_holdrand = timeGetTime();
+        return (((s_holdrand = s_holdrand * 214013L + 2531011L) >> 16) & 0x7fff);
+    }
+    RVA(0x00019f50, 0xb2)
+    i32 GetRandomNumber(i32 lo, i32 hi) {
+        if (hi - lo + 1 == 0) {
+            if (GetRandomNumber() & 1) {
+                return lo;
+            }
+            return hi;
+        }
+        return lo + GetRandomNumber() % (hi - lo + 1);
+    }
     CMidiMgr* GetMidiManager() const {
         return m_midi;
     }
