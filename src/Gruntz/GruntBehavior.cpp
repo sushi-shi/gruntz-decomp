@@ -2203,13 +2203,16 @@ i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
         SET_ANIMATION_ACT("N");
         m_toobWaterMode = m_toobWaterMode == false;
     } else if (GetActivePickupType() == PICKUP_WAND) {
-        i32 firstVoice;
         if (GetRandom(99) < 80) {
             pose = GRUNT_ITEM2;
-            firstVoice = VOICE_WANDSPELL_FREEZE;
         } else {
             pose = GRUNT_ITEM1;
+        }
+        i32 firstVoice;
+        if (pose == GRUNT_ITEM1) {
             firstVoice = VOICE_WANDSPELL_FREEZE2;
+        } else {
+            firstVoice = VOICE_WANDSPELL_FREEZE;
         }
 
         m_activeSpell = m_wandSpellOverride;
