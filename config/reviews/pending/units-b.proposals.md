@@ -53,7 +53,7 @@ What this lane found and did not do, and why.
   the first argument of the two `BltDirtyRegions` changes with it.
 - Files whose names do not fit the alphabetical link order, and for which no
   name was found: `GameObjectLogicTypes`, `SerialObjectFactory`, `StartUpPrompt`,
-  `WinAPICdRom`, the seven `Battlez...Step` files and `BattlezReservePlace`,
+  `WinAPICdRom`, the eight `Battlez...` task files,
   `InputDeviceConfig`, `EffectLogic`, `GruntBehavior`, `GruntIndicatorLogic`,
   `MainMenuBuilder`, `VisualAndMarkerLogic`, `HazardLogic`, `SpriteRefTable`,
   `SpriteRef`, `AniPlayer`, `SBI_WellGoo`, `SBI_GruntMachine`, `CmdScrollApply`,
