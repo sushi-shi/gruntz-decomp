@@ -22,7 +22,7 @@ public:
         GRUNT_SCALE,
     };
 
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00013bb0, 0x4)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_NONE;
@@ -45,18 +45,18 @@ public:
 public:
     CMovingLogic();
     CMovingLogic(CUserLogic::EInlineBase);
-    CMovingLogic(CMotionState::EInlineBase);
+    CMovingLogic(CMotionMgr::EInlineBase);
 
-    CMovingLogic(CGameObject* owner);
-    CMovingLogic(CGameObject* owner, EGruntScale);
+    CMovingLogic(CDynamic* owner);
+    CMovingLogic(CDynamic* owner, EGruntScale);
 
     virtual void AdvanceMotion();
 
-    CMotionState* Motion() {
+    CMotionMgr* Motion() {
         return &m_motion;
     }
 
-    CMotionState m_motion;
+    CMotionMgr m_motion;
     Coord m_previousScreenPosition;
     GZ_ENUM_STORAGE(MoveResultFlags, i32) m_collisionFlags;
     GZ_ENUM_STORAGE(MoveRequestFlags, i32) m_moveFlags;
@@ -67,10 +67,10 @@ private:
 
 inline CMovingLogic::CMovingLogic(CUserLogic::EInlineBase) {}
 
-inline CMovingLogic::CMovingLogic(CMotionState::EInlineBase)
-    : CUserLogic(CUserLogic::INLINE_BASE), m_motion(CMotionState::INLINE_BASE) {}
+inline CMovingLogic::CMovingLogic(CMotionMgr::EInlineBase)
+    : CUserLogic(CUserLogic::INLINE_BASE), m_motion(CMotionMgr::INLINE_BASE) {}
 
-inline CMovingLogic::CMovingLogic(CGameObject* owner) : CUserLogic(owner) {
+inline CMovingLogic::CMovingLogic(CDynamic* owner) : CUserLogic(owner) {
     i32 minX = m_logicRecord->m_minX;
     if (minX == 0) {
         Motion()->m_minBounds.m_x = g_movingLogicMin;
@@ -108,7 +108,7 @@ inline CMovingLogic::CMovingLogic(CGameObject* owner) : CUserLogic(owner) {
         static_cast<double>(g_frameTime) * 0.001,
         0.0
     );
-    CMotionState* m = Motion();
+    CMotionMgr* m = Motion();
     double maxStep = static_cast<double>(g_defaultMaxStep);
     m->m_maxStep.m_x = maxStep;
     m->m_maxStep.m_y = maxStep;
@@ -117,7 +117,7 @@ inline CMovingLogic::CMovingLogic(CGameObject* owner) : CUserLogic(owner) {
 }
 
 // Grunt construction preserves the out-of-line maximum-step setter.
-inline CMovingLogic::CMovingLogic(CGameObject* owner, EGruntScale) : CUserLogic(owner) {
+inline CMovingLogic::CMovingLogic(CDynamic* owner, EGruntScale) : CUserLogic(owner) {
     i32 minX = m_logicRecord->m_minX;
     if (minX == 0) {
         Motion()->m_minBounds.m_x = g_movingLogicMin;

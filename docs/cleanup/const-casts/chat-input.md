@@ -2,14 +2,14 @@
 
 ## Site and verdict
 
-[CChatBox::HandleTextInputKey](../../../src/Gruntz/ChatBoxOwner.cpp#L63) contains:
+[CGruntzChatBox::HandleTextInputKey](../../../src/Gruntz/ChatBoxOwner.cpp#L63) contains:
 
 ```cpp
 char* input = const_cast<char*>(static_cast<const char*>(m_gameText->GetInputText()));
 multi->BroadcastChatLine(input, 1, 1, NULL);
 ```
 
-The cast bypasses CString's mutation contract. The caller's storage is mutable, so this is **not evidence of writing a const-declared object**. Retail nevertheless writes that storage without maintaining CString's cached length. The temporary is not automatically dangling: on the observed, unlocked path, the owning `CGameText` still holds the shared allocation after the temporary dies. Neither observation makes the API usage sound.
+The cast bypasses CString's mutation contract. The caller's storage is mutable, so this is **not evidence of writing a const-declared object**. Retail nevertheless writes that storage without maintaining CString's cached length. The temporary is not automatically dangling: on the observed, unlocked path, the owning `CChatMgr` still holds the shared allocation after the temporary dies. Neither observation makes the API usage sound.
 
 ## Owner and SDK contract
 
@@ -24,7 +24,7 @@ The project's [pinned VC5 toolchain](../../vc5/toolchain-vc50-sp3.md) includes t
 | Same file, `CString::GetBuffer(int)`, line 412 | Returns mutable `LPTSTR` storage, detaching if shared and allocating more space if needed. |
 | Same file, `CString::ReleaseBuffer(int)`, line 435 | Updates the stored length and terminator; the default length is determined from the first NUL. |
 
-The complete current `CGameText` input-owner census contains no `LockBuffer` call. A locked-source copy would change the temporary-lifetime analysis; that is not the observed path. Modern [Microsoft CString documentation](https://learn.microsoft.com/en-us/cpp/atl-mfc-shared/cstring-operations-relating-to-c-style-strings?view=msvc-170#modifying-cstring-contents-directly) also specifies acquiring a writable buffer and releasing it after mutation. Its modern `CStringT` description is not evidence for VC5's sharing implementation; the SDK above supplies that evidence.
+The complete current `CChatMgr` input-owner census contains no `LockBuffer` call. A locked-source copy would change the temporary-lifetime analysis; that is not the observed path. Modern [Microsoft CString documentation](https://learn.microsoft.com/en-us/cpp/atl-mfc-shared/cstring-operations-relating-to-c-style-strings?view=msvc-170#modifying-cstring-contents-directly) also specifies acquiring a writable buffer and releasing it after mutation. Its modern `CStringT` description is not evidence for VC5's sharing implementation; the SDK above supplies that evidence.
 
 ## What retail actually does
 

@@ -14,7 +14,7 @@
 
 class CLightFx : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x000123e0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_LIGHTFX;
@@ -22,7 +22,7 @@ public:
 
 public:
     CLightFx() {}
-    CLightFx(CGameObject* obj);
+    CLightFx(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
 
@@ -44,7 +44,7 @@ public:
 };
 
 inline void CreateLightFx(
-    CDDrawChildGroup* group,
+    CDynamicMgr* group,
     i32 x,
     i32 y,
     i32 sortKey,
@@ -53,7 +53,7 @@ inline void CreateLightFx(
     i32 shadeTableIndex,
     b32 deleteWhenComplete
 ) {
-    CWwdSpriteObject* sprite =
+    CSprite* sprite =
         group->CreateSprite(0, x, y, sortKey, "LightFx", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
     sprite->GetLogicRecord()->Dispatch(sprite);
     static_cast<CLightFx*>(sprite->GetLogicRecord()->UserLogic())

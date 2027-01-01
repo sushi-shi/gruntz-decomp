@@ -10,10 +10,10 @@
 
 #include <stddef.h>
 
-class CLogicRecordRegistry : public CWapObj {
+class CLogicMgr : public CWapObj {
 public:
-    CLogicRecordRegistry(CGameWorld* owner) : CWapObj(owner, 0, 0, CWapObj::NO_SEED) {}
-    virtual ~CLogicRecordRegistry() OVERRIDE;
+    CLogicMgr(CWap* owner) : CWapObj(owner, 0, 0, CWapObj::NO_SEED) {}
+    virtual ~CLogicMgr() OVERRIDE;
 
     RVA(0x001576d0, 0x16)
     virtual i32 IsLoaded() OVERRIDE {
@@ -39,12 +39,11 @@ public:
         return CLASSID_LOGICRECORDREGISTRY;
     }
 
-    virtual CLogicRecord*
-    RegisterLogicType(LogicRecordDispatchFn dispatch, const char* key, i32 flags);
+    virtual CLogic* RegisterLogicType(LogicRecordDispatchFn dispatch, const char* key, i32 flags);
 
-    CLogicRecord* FindTemplate(const char* key);
+    CLogic* FindTemplate(const char* key);
 
-    CString FindLogicTypeKey(CLogicRecord* record);
+    CString FindLogicTypeKey(CLogic* record);
 
     CMapStringToOb m_templatesByName;
 };

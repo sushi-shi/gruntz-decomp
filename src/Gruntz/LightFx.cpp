@@ -32,12 +32,12 @@
 #include <stddef.h>
 
 RVA(0x0009cdc0, 0xf1)
-i32 DispatchLightFxLogic(CGameObject* owner) {
+i32 DispatchLightFxLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CLightFx)
 }
 
 RVA(0x0009cf00, 0x1a5)
-CLightFx::CLightFx(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CLightFx::CLightFx(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     m_shadeTableIndex = 2;
     m_deleteWhenComplete = true;
 }
@@ -70,7 +70,7 @@ void CLightFx::Activate(
 ) {
     CImageSet* imageSet = m_ownerLogicRecord->GetWorld()->FindImageSet(imageSetName);
     g_gameReg->GetLightFxMgr()->ApplyShadeTable(imageSet, shadeTableIndex, SHADE_DST_BY_SRC_16);
-    CWwdSpriteObject* object = m_wwdObject;
+    CSprite* object = m_wwdObject;
     if (imageSet != NULL) {
 
         i32 firstFrameIndex = imageSet->GetMinIndex();
@@ -82,13 +82,11 @@ void CLightFx::Activate(
     m_shadeTableIndex = shadeTableIndex;
     m_deleteWhenComplete = deleteWhenComplete;
 
-    CAnimationSequence* node = MapFind<CAnimationSequence>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        animationName
-    );
+    CAni* node =
+        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, animationName);
     if (node != NULL) {
         SwitchAnimation(
-            MapFind<CAnimationSequence>(
+            MapFind<CAni>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 animationName
             )
@@ -99,10 +97,10 @@ void CLightFx::Activate(
 
 RVA(0x0009d660, 0xc8)
 i32 CLightFx::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {

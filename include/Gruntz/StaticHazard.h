@@ -19,9 +19,9 @@ public:
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_STATICHAZARD;
     }
-    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     CStaticHazard() {}
-    CStaticHazard(CGameObject* obj);
+    CStaticHazard(CDynamic* obj);
     static void RegisterActs();
     i32 UpdateIdleState();
     i32 UpdateActiveState();
@@ -35,6 +35,6 @@ public:
     i32 m_tileRow;
 };
 
-i32 DispatchStaticHazardLogic(CGameObject* obj);
+i32 DispatchStaticHazardLogic(CDynamic* obj);
 
 #endif // GRUNTZ_CSTATICHAZARD_H

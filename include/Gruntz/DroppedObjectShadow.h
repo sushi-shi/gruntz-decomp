@@ -7,12 +7,12 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 
-class CFileMemBase;
+class CArchiver;
 
 class CDroppedObjectShadow : public CUserLogic, public CWapX {
 public:
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x00012620, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -20,7 +20,7 @@ public:
     }
 
     CDroppedObjectShadow() {}
-    CDroppedObjectShadow(CGameObject* obj);
+    CDroppedObjectShadow(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
     static void RegisterActs();

@@ -15,7 +15,7 @@ arc->Read(const_cast<i32*>(&g_menuSparkleHi), sizeof(g_menuSparkleHi));
 
 The load occurs after the [lower-bound read](menu-sparkle-low.md), within `SERIAL_LOAD`. Its declaration in [MenuSparkleSerial.h](../../../include/Gruntz/MenuSparkleSerial.h) is also const. [Ints.h](../../../include/Ints.h) makes `i32` an `int`, four bytes under the target ABI. This is not merely an overqualified pointer to a mutable underlying object.
 
-[CFileMemBase](../../../include/Io/FileMem.h) declares:
+[CArchiver](../../../include/Io/FileMem.h) declares:
 
 ```cpp
 virtual i32 Read(void* buf, i32 n) = 0;
@@ -24,7 +24,7 @@ virtual i32 Write(const void* buf, i32 n) = 0;
 
 Removing constness permits the pointer conversion needed by the writable `Read` interface, but does not make the object writable. Saving through `Write` is compatible with the object's type and requires no cast. [CFileMem::Read](../../../src/DDrawMgr/DDrawSurfacePair.cpp) passes its buffer onward to MFC `CFile::Read` and checks the number of bytes read. Its own result is a success flag. The sparkle caller ignores that flag for both bounds and returns success after the calls; the second call is attempted even if the first returns failure normally.
 
-The actual VC5 SDK contract is `virtual UINT Read(void* lpBuf, UINT nCount)` in `msvc/include/AFX.H:1232`. `UINT` is `unsigned int` in `WINDEF.H:141`. The count here is four, so signed-to-unsigned conversion is not the problem. MFC `CArchive::Read` separately has a writable `void*` parameter (`AFX.H:1727`), but our `CFileMemBase` is not MFC `CArchive`. The documented `CFileMem` backend reaches `CFile`; this audit does not establish which dynamic backend every runtime sparkle load uses.
+The actual VC5 SDK contract is `virtual UINT Read(void* lpBuf, UINT nCount)` in `msvc/include/AFX.H:1232`. `UINT` is `unsigned int` in `WINDEF.H:141`. The count here is four, so signed-to-unsigned conversion is not the problem. MFC `CArchive::Read` separately has a writable `void*` parameter (`AFX.H:1727`), but our `CArchiver` is not MFC `CArchive`. The documented `CFileMem` backend reaches `CFile`; this audit does not establish which dynamic backend every runtime sparkle load uses.
 
 ## Observed retail destination
 

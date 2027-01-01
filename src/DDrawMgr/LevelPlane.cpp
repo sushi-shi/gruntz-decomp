@@ -37,7 +37,7 @@
 #include <string.h>
 
 RVA(0x001615a0, 0x9a)
-CLevelPlane::CLevelPlane(CGameWorld* owner, i32 id, i32 flags)
+CLevelPlane::CLevelPlane(CWap* owner, i32 id, i32 flags)
     : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
 
     m_tileHandles = NULL;
@@ -355,7 +355,7 @@ void CLevelPlane::SetTileSizeFromImageSet(CImageSet* set) {
 
 // @early-stop
 RVA(0x00162010, 0x8bd)
-void CLevelPlane::Draw(CRenderBuffer* ctx) {
+void CLevelPlane::Draw(CVirtPage* ctx) {
     if ((m_flags & IDX(WWD_PLANE_FLAG_NO_DRAW)) != 0) {
         return;
     }
@@ -484,8 +484,8 @@ i32 CLevelPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
     RECT planeBounds;
     SET_RECT_COMPONENTS(planeBounds, 0, 0, m_planePixelWidth - 1, m_planePixelHeight - 1);
 
-    CGameWorld* world = GetWorld();
-    CDDrawChildGroup* activeGroup = world->ChildGroup();
+    CWap* world = GetWorld();
+    CDynamicMgr* activeGroup = world->ChildGroup();
     if (activeGroup == NULL) {
         return 0;
     }
@@ -578,7 +578,7 @@ i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     i32 frameIndex = *fields++;
     i32 objectId = record->m_id;
 
-    CWwdSpriteObject* obj = new CWwdSpriteObject(GetWorld(), objectId, 0);
+    CSprite* obj = new CSprite(GetWorld(), objectId, 0);
     if (obj == NULL) {
         return 0;
     }
@@ -610,7 +610,7 @@ i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
         return bytesRead;
     }
 
-    CLogicRecord* logicTemplate =
+    CLogic* logicTemplate =
         GetWorld()->GetLogicRegistry()->FindTemplate(static_cast<const char*>(logicTypeName));
     if (logicTemplate == NULL) {
         i32 bytesRead = static_cast<i32>((strCursor - record->m_strings)) + 0x11c;
@@ -625,7 +625,7 @@ i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
 
     obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_WORLD_SPACE));
 
-    CLogicRecord* logicRecord = obj->GetLogicRecord();
+    CLogic* logicRecord = obj->GetLogicRecord();
     if (logicRecord == NULL) {
         delete obj;
         return 0;
@@ -914,7 +914,7 @@ void CLevelPlane::ResolveColorKey() {
 }
 
 RVA(0x00163710, 0x60)
-i32 CLevelPlane::SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId, i32) {
+i32 CLevelPlane::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId, i32) {
     if (!ar) {
         return 0;
     }
@@ -944,12 +944,12 @@ i32 CLevelPlane::SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeI
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00163770, 0xe)
-i32 CLevelPlane::CanSave(CFileMemBase* s) {
+i32 CLevelPlane::CanSave(CArchiver* s) {
     return s != NULL;
 }
 
 RVA(0x00163780, 0x134)
-i32 CLevelPlane::Save(CFileMemBase* s) {
+i32 CLevelPlane::Save(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }
@@ -977,7 +977,7 @@ i32 CLevelPlane::Save(CFileMemBase* s) {
 }
 
 RVA(0x001638c0, 0x140)
-i32 CLevelPlane::Load(CFileMemBase* s) {
+i32 CLevelPlane::Load(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }
@@ -1009,7 +1009,7 @@ i32 CLevelPlane::Load(CFileMemBase* s) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00163a00, 0xe)
-i32 CLevelPlane::CanLoad(CFileMemBase* s) {
+i32 CLevelPlane::CanLoad(CArchiver* s) {
     return s != NULL;
 }
 

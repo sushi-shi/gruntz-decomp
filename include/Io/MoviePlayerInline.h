@@ -14,7 +14,7 @@
 #undef s32
 #undef s64
 
-inline void CMoviePlayer::DecodeFrame() {
+inline void CSmackMgr::DecodeFrame() {
     i32 hr = m_srcSurf->Lock(NULL, &m_srcDesc, DDLOCK_WAIT, NULL);
     while (hr == static_cast<i32>(DDERR_SURFACELOST)) {
         if (m_srcSurf->Restore() != 0) {

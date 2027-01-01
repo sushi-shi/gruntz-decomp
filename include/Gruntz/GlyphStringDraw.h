@@ -3,14 +3,14 @@
 
 #include <Ints.h>
 
-class CGameWorld;
+class CWap;
 class CDDSurface;
 class CString;
 struct tagRECT;
 typedef tagRECT RECT;
 
 i32 DrawTextToOverlaySurface(
-    CGameWorld* surfaceMgr,
+    CWap* surfaceMgr,
     CString* text,
     RECT* bounds,
     i32 fontSelection,
@@ -21,7 +21,7 @@ i32 DrawTextToOverlaySurface(
     i32 centerText
 );
 i32 DrawTextToBackSurface(
-    CGameWorld* surfaceMgr,
+    CWap* surfaceMgr,
     CString* text,
     RECT* bounds,
     i32 fontSelection,

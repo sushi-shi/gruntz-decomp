@@ -11,7 +11,7 @@
 struct IDirectSound;
 struct IDirectSoundBuffer;
 class CDirectSoundMgr;
-class SoundBuffer;
+class CDirectSoundBuffer;
 struct RiffWaveHeader;
 
 struct SoundBufferNode : public CBaseListItem {
@@ -19,17 +19,17 @@ struct SoundBufferNode : public CBaseListItem {
         return static_cast<SoundBufferNode*>(CBaseListItem::Next());
     }
 
-    SoundBuffer* m_buffer;
+    CDirectSoundBuffer* m_buffer;
 };
 
 class SoundSample;
 
-typedef i32(__cdecl* SoundReacquireCallback)(SoundBuffer*, i32);
+typedef i32(__cdecl* SoundReacquireCallback)(CDirectSoundBuffer*, i32);
 
-class SoundBuffer : public CBaseListItem {
+class CDirectSoundBuffer : public CBaseListItem {
 public:
-    SoundBuffer(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner);
-    virtual ~SoundBuffer();
+    CDirectSoundBuffer(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner);
+    virtual ~CDirectSoundBuffer();
 
     i32 Restore();
     i32 ReacquireBuffer();
@@ -129,14 +129,18 @@ public:
     u32 m_caps;
     SoundBufferNode m_instanceNode;
     b32 m_reusable;
-    SoundBuffer* m_restoreSource;
+    CDirectSoundBuffer* m_restoreSource;
 };
 
-class SoundBufferInstance : public SoundBuffer {
+class SoundBufferInstance : public CDirectSoundBuffer {
 public:
     SoundBufferInstance(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner);
 
-    SoundBufferInstance(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner, SoundBuffer* original);
+    SoundBufferInstance(
+        IDirectSoundBuffer* buffer,
+        CDirectSoundMgr* owner,
+        CDirectSoundBuffer* original
+    );
     virtual ~SoundBufferInstance() OVERRIDE;
 };
 
@@ -145,11 +149,11 @@ public:
     SoundSample(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner);
     virtual ~SoundSample() OVERRIDE;
 
-    SoundBuffer* CreateInstance(b32 reusable);
-    void DestroyInstance(SoundBuffer* instance);
+    CDirectSoundBuffer* CreateInstance(b32 reusable);
+    void DestroyInstance(CDirectSoundBuffer* instance);
     void StopAllInstances();
 
-    SoundBuffer* AcquireInstance();
+    CDirectSoundBuffer* AcquireInstance();
     i32 Play();
     i32 AcquireAndPlay(i32 volumePct, i32 panPct, i32 frequencyOffsetPct, b32 looping);
 

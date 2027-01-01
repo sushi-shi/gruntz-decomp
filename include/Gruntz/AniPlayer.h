@@ -14,8 +14,8 @@
 class CAniPlayer : public CSBI_ImageSetAni {
 public:
     i32 Start(
-        CStatusBarMgr* owner,
-        CGameWorld* host,
+        CGruntzStatusBar* owner,
+        CWap* host,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,
@@ -28,9 +28,9 @@ public:
     );
     i32 TickToggle(i32 unused);
     i32 RenderCel();
-    i32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    ClockInterval m_toggleTimer;
+    CTimer m_toggleTimer;
 };
 
 #endif // GRUNTZ_GRUNTZ_CANIPLAYER_H

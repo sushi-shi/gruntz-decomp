@@ -17,7 +17,7 @@
 #define DINMGR2_FILE "C:\\Proj\\DinMgr2\\DinMgr2.cpp"
 
 RVA(0x00132ce0, 0xae)
-i32 DirectInputMgr2::Create(HWND owner, HINSTANCE hinst, u32 flags) {
+i32 CDirectInputMgr::Create(HWND owner, HINSTANCE hinst, u32 flags) {
     if (owner == NULL) {
         return 0;
     }
@@ -51,7 +51,7 @@ i32 DirectInputMgr2::Create(HWND owner, HINSTANCE hinst, u32 flags) {
 }
 
 RVA(0x00132d90, 0x82)
-void DirectInputMgr2::Shutdown() {
+void CDirectInputMgr::Shutdown() {
     if (m_directInput == NULL) {
         return;
     }
@@ -71,7 +71,7 @@ void DirectInputMgr2::Shutdown() {
 }
 
 RVA(0x00132e20, 0xb1)
-i32 DirectInputMgr2::InitializeKeyboard(u32 flags) {
+i32 CDirectInputMgr::InitializeKeyboard(u32 flags) {
     IDirectInputA* di = m_directInput;
     if (di == NULL) {
         return 0;
@@ -89,7 +89,7 @@ i32 DirectInputMgr2::InitializeKeyboard(u32 flags) {
 }
 
 RVA(0x00132ee0, 0x9a)
-i32 DirectInputMgr2::InitializeMouse(u32 flags) {
+i32 CDirectInputMgr::InitializeMouse(u32 flags) {
     IDirectInputA* di = m_directInput;
     if (di == NULL) {
         return 0;
@@ -107,7 +107,7 @@ i32 DirectInputMgr2::InitializeMouse(u32 flags) {
 }
 
 RVA(0x00132f80, 0x3d)
-i32 DirectInputMgr2::EnumerateJoysticks(u32) {
+i32 CDirectInputMgr::EnumerateJoysticks(u32) {
     IDirectInputA* di = m_directInput;
     if (di == NULL) {
         return 0;
@@ -127,7 +127,7 @@ i32 __stdcall DinEnumJoystickCallback(LPCDIDEVICEINSTANCEA instance, void* ref) 
     if (instance == NULL) {
         return DIENUM_CONTINUE;
     }
-    DirectInputMgr2* mgr = static_cast<DirectInputMgr2*>(ref);
+    CDirectInputMgr* mgr = static_cast<CDirectInputMgr*>(ref);
     if (mgr == NULL) {
         return DIENUM_CONTINUE;
     }
@@ -147,7 +147,7 @@ i32 __stdcall DinEnumJoystickCallback(LPCDIDEVICEINSTANCEA instance, void* ref) 
 }
 
 RVA(0x00133080, 0x4a)
-i32 DirectInputMgr2::PollAll() {
+i32 CDirectInputMgr::PollAll() {
     b32 failed = false;
     if (m_keyboard != NULL && m_keyboard->Poll() == 0) {
         failed = true;
@@ -162,7 +162,7 @@ i32 DirectInputMgr2::PollAll() {
 }
 
 RVA(0x001330d0, 0x3a)
-i32 DirectInputMgr2::PollJoysticks() {
+i32 CDirectInputMgr::PollJoysticks() {
     b32 failed = false;
     i32 n = m_joysticks.GetSize();
     for (i32 i = 0; i < n; i++) {
@@ -175,7 +175,7 @@ i32 DirectInputMgr2::PollJoysticks() {
 }
 
 RVA(0x00133110, 0x4a)
-i32 DirectInputMgr2::ReadAll() {
+i32 CDirectInputMgr::ReadAll() {
     b32 failed = false;
     if (m_keyboard != NULL && m_keyboard->Poll() == 0) {
         failed = true;
@@ -190,7 +190,7 @@ i32 DirectInputMgr2::ReadAll() {
 }
 
 RVA(0x00133160, 0x3a)
-i32 DirectInputMgr2::ResetJoystickStates() {
+i32 CDirectInputMgr::ResetJoystickStates() {
     b32 failed = false;
     i32 n = m_joysticks.GetSize();
     for (i32 i = 0; i < n; i++) {
@@ -203,7 +203,7 @@ i32 DirectInputMgr2::ResetJoystickStates() {
 }
 
 RVA(0x001331a0, 0x37)
-void DirectInputMgr2::FreeDeviceGroups() {
+void CDirectInputMgr::FreeDeviceGroups() {
     POSITION pos = m_deviceGroups.GetHeadPosition();
     while (pos != NULL) {
         CInputDeviceGroup* group = static_cast<CInputDeviceGroup*>(m_deviceGroups.GetNext(pos));
@@ -216,7 +216,7 @@ void DirectInputMgr2::FreeDeviceGroups() {
 }
 
 RVA(0x001331e0, 0x7c)
-CInputDeviceGroup* DirectInputMgr2::CreateDeviceGroup(CGameDevice** devices, i32 n, i32 unused) {
+CInputDeviceGroup* CDirectInputMgr::CreateDeviceGroup(CGameDevice** devices, i32 n, i32 unused) {
     if (devices == NULL) {
         return NULL;
     }
@@ -233,7 +233,7 @@ CInputDeviceGroup* DirectInputMgr2::CreateDeviceGroup(CGameDevice** devices, i32
 }
 
 RVA(0x00133260, 0x4a)
-CInputDeviceGroup* DirectInputMgr2::CreateDeviceGroup(
+CInputDeviceGroup* CDirectInputMgr::CreateDeviceGroup(
     CGameDevice* dev0,
     CGameDevice* dev1,
     CGameDevice* dev2,

@@ -10,11 +10,11 @@
 
 #include <stddef.h>
 
-class CWwdSpriteObject;
-struct CGameObject;
+class CSprite;
+class CDynamic;
 class CAniFrameRecord;
-class CAnimationSequence;
-class CFileMemBase;
+class CAni;
+class CArchiver;
 
 GZ_ENUM_CONST_BEGIN(AniAdvanceValue)
     ANI_DURATION_SCALE_ONE_BITS = 0x3f800000
@@ -28,14 +28,14 @@ public:
     };
     CAniAdvanceCursor() {}
 
-    CAniAdvanceCursor(class CGameWorld* owner, i32 id, i32 flags);
-    CAniAdvanceCursor(class CGameWorld* owner, i32 id, i32 flags, EInlineCursor)
+    CAniAdvanceCursor(class CWap* owner, i32 id, i32 flags);
+    CAniAdvanceCursor(class CWap* owner, i32 id, i32 flags, EInlineCursor)
         : CWapObj(owner, id, flags) {
         m_boundObject = NULL;
         m_animation = NULL;
         m_currentRecord = NULL;
     }
-    CAniAdvanceCursor(class CGameWorld* owner, i32 id, i32 flags, CWapObj::ENoSeed)
+    CAniAdvanceCursor(class CWap* owner, i32 id, i32 flags, CWapObj::ENoSeed)
         : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
         m_boundObject = NULL;
         m_animation = NULL;
@@ -51,32 +51,28 @@ public:
 
     virtual void Unload() OVERRIDE;
 
-    void BindSprite(CWwdSpriteObject* sprite);
-    CAnimationSequence* GetAnimation() const {
+    void BindSprite(CSprite* sprite);
+    CAni* GetAnimation() const {
         return m_animation;
     }
     void SetConsumeAnimationEvents(b32 consume) {
         m_consumeEvents = consume;
     }
-    void SetAnimation(CAnimationSequence* animation);
+    void SetAnimation(CAni* animation);
     void RestartAnimation(i32 resetElapsedTime);
 
-    i32 CanSerialize(CFileMemBase* archive);
-    i32 Serialize(CFileMemBase* archive);
-    i32 Deserialize(CFileMemBase* archive);
-    i32 CanDeserialize(CFileMemBase* archive);
+    i32 CanSerialize(CArchiver* archive);
+    i32 Serialize(CArchiver* archive);
+    i32 Deserialize(CArchiver* archive);
+    i32 CanDeserialize(CArchiver* archive);
 
-    i32 SerializeDispatch(
-        CFileMemBase* archive,
-        SerialMode mode,
-        LogicTypeId typeId,
-        CGameObject* object
-    );
+    i32
+    SerializeDispatch(CArchiver* archive, SerialMode mode, LogicTypeId typeId, CDynamic* object);
     i32 Advance(u32 elapsedMs);
     inline void AdvanceToNextRecord();
 
-    CWwdSpriteObject* m_boundObject;
-    CAnimationSequence* m_animation;
+    CSprite* m_boundObject;
+    CAni* m_animation;
 
     CAniFrameRecord* m_currentRecord;
     i32 m_recordIndex;

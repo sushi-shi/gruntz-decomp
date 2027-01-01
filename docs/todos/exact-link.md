@@ -188,8 +188,8 @@ an MFC application with `/Yu"stdafx.h"`, both with
     the scalar deleting destructor, and the linker keeps the first copy.
     Retail has every one of these `??_G` directly before its destructor, in
     the later band, and none behind the function that stores the vtable
-    (`CGameWorld::Init` is followed by `Cleanup`). `CFileMem` and
-    `CFileMemBase` stand complete and in class order at
+    (`CWap::Init` is followed by `Cleanup`). `CFileMem` and
+    `CArchiver` stand complete and in class order at
     `0x157850..0x157a7f`, the members our headers define inline between the
     ones `DDrawSubMgr.cpp` defines, so one object defines all of them.
     Compiling both files as one object does not give retail's order either:

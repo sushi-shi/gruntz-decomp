@@ -17,11 +17,11 @@ public:
     }
 
     CTileTriggerTransition() {}
-    CTileTriggerTransition(CGameObject* obj);
+    CTileTriggerTransition(CDynamic* obj);
 
     RVA(0x00011750, 0x47)
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }

@@ -50,7 +50,7 @@ RVA_DYNINIT(0x00115ed0, 0x1a, s_gruntDirCenter)
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00115b60, 0x97)
 i32 DrawCenteredPageText(
-    CGameWorld* world,
+    CWap* world,
     const CString* text,
     RECT* bounds,
     i32 useMessageFont,
@@ -88,7 +88,7 @@ i32 DrawCenteredPageText(
 }
 
 RVA(0x00115f00, 0x13)
-i32 CTileTriggerContainer::Initialize() {
+i32 CTriggerMgr::Initialize() {
     if (m_initialized != false) {
         return 0;
     }
@@ -97,7 +97,7 @@ i32 CTileTriggerContainer::Initialize() {
 }
 
 RVA(0x00115f30, 0x18)
-void CTileTriggerContainer::Shutdown() {
+void CTriggerMgr::Shutdown() {
     if (m_initialized != false) {
         RemoveAll();
         m_initialized = false;
@@ -105,7 +105,7 @@ void CTileTriggerContainer::Shutdown() {
 }
 
 RVA(0x00115f60, 0x300)
-CTileTriggerSwitchLogic* CTileTriggerContainer::AddSwitchLogic(
+CTileTriggerSwitchLogic* CTriggerMgr::AddSwitchLogic(
     TrigLogicId logicType,
     i32 tileX,
     i32 tileY,
@@ -179,7 +179,7 @@ CTileTriggerSwitchLogic* CTileTriggerContainer::AddSwitchLogic(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00116320, 0x66)
-i32 CTileTriggerContainer::RemoveSwitchLogic(i32 cellKey, TrigLogicId logicType) {
+i32 CTriggerMgr::RemoveSwitchLogic(i32 cellKey, TrigLogicId logicType) {
     POSITION pos = m_switchLogics.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
@@ -196,7 +196,7 @@ i32 CTileTriggerContainer::RemoveSwitchLogic(i32 cellKey, TrigLogicId logicType)
 }
 
 RVA(0x001163b0, 0xb2)
-CTileTriggerLogic* CTileTriggerContainer::AddLogicDefaults(
+CTileTriggerLogic* CTriggerMgr::AddLogicDefaults(
     TileCollisionKind tileType,
     TrigLogicId logicType,
     i32 tileX,
@@ -230,10 +230,10 @@ CTileTriggerLogic* CTileTriggerContainer::AddLogicDefaults(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001164a0, 0x116)
-void CTileTriggerContainer::AddLogicFromRecord(
+void CTriggerMgr::AddLogicFromRecord(
     TileCollisionKind tileType,
     TrigLogicId logicType,
-    CGameObject* object
+    CDynamic* object
 ) {
     AddLogic(
         tileType,
@@ -256,7 +256,7 @@ void CTileTriggerContainer::AddLogicFromRecord(
 
 // @early-stop
 RVA(0x00116610, 0x350)
-CTileTriggerLogic* CTileTriggerContainer::AddLogic(
+CTileTriggerLogic* CTriggerMgr::AddLogic(
     TileCollisionKind tileType,
     TrigLogicId logicType,
     i32 tileX,
@@ -331,14 +331,14 @@ CTileTriggerLogic* CTileTriggerContainer::AddLogic(
 }
 
 RVA(0x00116a40, 0xf5)
-CBrickStack* CTileTriggerContainer::AddBrickStack(
+CBrickzLogic* CTriggerMgr::AddBrickStack(
     BrickTileId brickTile,
     i32 tileX,
     i32 tileY,
     i32 cellKey,
     RECT revealedToPlayer
 ) {
-    CBrickStack* event = new CBrickStack;
+    CBrickzLogic* event = new CBrickzLogic;
     if (event == NULL) {
         return NULL;
     }
@@ -351,14 +351,14 @@ CBrickStack* CTileTriggerContainer::AddBrickStack(
 }
 
 RVA(0x00116b80, 0x120)
-CBrickStack* CTileTriggerContainer::AddPlayerBrickStack(
+CBrickzLogic* CTriggerMgr::AddPlayerBrickStack(
     BrickTileId brickTile,
     i32 tileX,
     i32 tileY,
     i32 cellKey,
     i32 playerSlot
 ) {
-    CBrickStack* event = new CBrickStack;
+    CBrickzLogic* event = new CBrickzLogic;
     if (event == NULL) {
         return NULL;
     }
@@ -388,7 +388,7 @@ CBrickStack* CTileTriggerContainer::AddPlayerBrickStack(
 }
 
 RVA(0x00116cf0, 0x111)
-CGiantRockLogic* CTileTriggerContainer::AddGiantRockLogic(
+CGiantRockLogic* CTriggerMgr::AddGiantRockLogic(
     i32 tileX,
     i32 tileY,
     i32 cellKey,
@@ -419,7 +419,7 @@ CGiantRockLogic* CTileTriggerContainer::AddGiantRockLogic(
 }
 
 RVA(0x00116e60, 0x59)
-i32 CTileTriggerContainer::RemoveIdleLogic(CTileTriggerLogic* logic) {
+i32 CTriggerMgr::RemoveIdleLogic(CTileTriggerLogic* logic) {
     POSITION pos = m_idleLogics.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
@@ -435,8 +435,7 @@ i32 CTileTriggerContainer::RemoveIdleLogic(CTileTriggerLogic* logic) {
 }
 
 RVA(0x00116ee0, 0x2f)
-CTileTriggerSwitchLogic*
-CTileTriggerContainer::FindSwitchLogic(i32 cellKey, TrigLogicId logicType) {
+CTileTriggerSwitchLogic* CTriggerMgr::FindSwitchLogic(i32 cellKey, TrigLogicId logicType) {
     POSITION pos = m_switchLogics.GetHeadPosition();
     while (pos != NULL) {
         CTileTriggerSwitchLogic* logic =
@@ -451,7 +450,7 @@ CTileTriggerContainer::FindSwitchLogic(i32 cellKey, TrigLogicId logicType) {
 }
 
 RVA(0x00116f20, 0x51)
-CTileTriggerLogic* CTileTriggerContainer::FindLogic(i32 cellKey, TrigLogicId logicType) {
+CTileTriggerLogic* CTriggerMgr::FindLogic(i32 cellKey, TrigLogicId logicType) {
     POSITION pos = m_idleLogics.GetHeadPosition();
     while (pos != NULL) {
         CTileTriggerLogic* elem = static_cast<CTileTriggerLogic*>(m_idleLogics.GetNext(pos));
@@ -480,7 +479,7 @@ CTileTriggerLogic* CTileTriggerContainer::FindLogic(i32 cellKey, TrigLogicId log
 }
 
 RVA(0x00116fa0, 0xc7)
-void CTileTriggerContainer::RemoveAll() {
+void CTriggerMgr::RemoveAll() {
     POSITION pos = m_idleLogics.GetHeadPosition();
     while (pos != NULL) {
         CTileTriggerLogic* elem = static_cast<CTileTriggerLogic*>(m_idleLogics.GetNext(pos));
@@ -502,7 +501,7 @@ void CTileTriggerContainer::RemoveAll() {
     m_timedLogics.RemoveAll();
     pos = m_brickStacks.GetHeadPosition();
     while (pos != NULL) {
-        CBrickStack* elem = static_cast<CBrickStack*>(m_brickStacks.GetNext(pos));
+        CBrickzLogic* elem = static_cast<CBrickzLogic*>(m_brickStacks.GetNext(pos));
         delete elem;
     }
     m_brickStacks.RemoveAll();
@@ -510,7 +509,7 @@ void CTileTriggerContainer::RemoveAll() {
 }
 
 RVA(0x001170b0, 0x72)
-i32 CTileTriggerContainer::UpdateTimedLogics(i32 unusedFrameDelta) {
+i32 CTriggerMgr::UpdateTimedLogics(i32 unusedFrameDelta) {
     POSITION pos = m_timedLogics.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
@@ -528,7 +527,7 @@ i32 CTileTriggerContainer::UpdateTimedLogics(i32 unusedFrameDelta) {
 }
 
 RVA(0x00117150, 0x53)
-i32 CTileTriggerContainer::ActivateTimedLogic(CTileTriggerLogic* logic) {
+i32 CTriggerMgr::ActivateTimedLogic(CTileTriggerLogic* logic) {
     POSITION pos = m_idleLogics.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
@@ -544,10 +543,10 @@ i32 CTileTriggerContainer::ActivateTimedLogic(CTileTriggerLogic* logic) {
 }
 
 RVA(0x001171d0, 0x20)
-CBrickStack* CTileTriggerContainer::FindBrickStackByCellKey(i32 cellKey) {
+CBrickzLogic* CTriggerMgr::FindBrickStackByCellKey(i32 cellKey) {
     POSITION pos = m_brickStacks.GetHeadPosition();
     while (pos != NULL) {
-        CBrickStack* data = static_cast<CBrickStack*>(m_brickStacks.GetNext(pos));
+        CBrickzLogic* data = static_cast<CBrickzLogic*>(m_brickStacks.GetNext(pos));
         if (data->m_cellKey == cellKey) {
             return data;
         }
@@ -556,11 +555,11 @@ CBrickStack* CTileTriggerContainer::FindBrickStackByCellKey(i32 cellKey) {
 }
 
 RVA(0x00117200, 0x53)
-i32 CTileTriggerContainer::RemoveBrickStack(CBrickStack* event) {
+i32 CTriggerMgr::RemoveBrickStack(CBrickzLogic* event) {
     POSITION pos = m_brickStacks.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur_node = pos;
-        CBrickStack* elem = static_cast<CBrickStack*>(m_brickStacks.GetNext(pos));
+        CBrickzLogic* elem = static_cast<CBrickzLogic*>(m_brickStacks.GetNext(pos));
         if (elem == event) {
             delete elem;
             m_brickStacks.RemoveAt(cur_node);
@@ -571,12 +570,7 @@ i32 CTileTriggerContainer::RemoveBrickStack(CBrickStack* event) {
 }
 
 RVA(0x00117280, 0x2ec)
-i32 CTileTriggerContainer::Serialize(
-    CFileMemBase* archive,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+i32 CTriggerMgr::Serialize(CArchiver* archive, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (archive == NULL) {
         return 0;
     }
@@ -617,7 +611,7 @@ i32 CTileTriggerContainer::Serialize(
             archive->Write(&count, sizeof(count));
             pos = m_brickStacks.GetHeadPosition();
             while (pos != NULL) {
-                CBrickStack* event = static_cast<CBrickStack*>(m_brickStacks.GetNext(pos));
+                CBrickzLogic* event = static_cast<CBrickzLogic*>(m_brickStacks.GetNext(pos));
                 if (event->Serialize(archive, SERIAL_SAVE, typeId, payload) == 0) {
                     return 0;
                 }
@@ -663,7 +657,7 @@ i32 CTileTriggerContainer::Serialize(
             }
             archive->Read(&n, sizeof(n));
             for (i = 0; i < n; i++) {
-                CBrickStack* event = new CBrickStack;
+                CBrickzLogic* event = new CBrickzLogic;
                 if (event->Serialize(archive, SERIAL_LOAD, typeId, payload) == 0) {
                     return 0;
                 }
@@ -681,8 +675,8 @@ i32 CTileTriggerContainer::Serialize(
 }
 
 RVA(0x00117630, 0xa4)
-i32 CTileTriggerContainer::SerializeSwitchLogic(
-    CFileMemBase* archive,
+i32 CTriggerMgr::SerializeSwitchLogic(
+    CArchiver* archive,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload,
@@ -744,8 +738,8 @@ i32 CTileTriggerContainer::SerializeSwitchLogic(
 }
 
 RVA(0x00117710, 0xc0)
-i32 CTileTriggerContainer::SerializeTriggerLogic(
-    CFileMemBase* archive,
+i32 CTriggerMgr::SerializeTriggerLogic(
+    CArchiver* archive,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload,
@@ -807,8 +801,8 @@ i32 CTileTriggerContainer::SerializeTriggerLogic(
     }
 
 RVA(0x00117800, 0x4d6)
-void* CTileTriggerContainer::DeserializeLogic(
-    CFileMemBase* reader,
+void* CTriggerMgr::DeserializeLogic(
+    CArchiver* reader,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
@@ -870,7 +864,7 @@ void* CTileTriggerContainer::DeserializeLogic(
 }
 
 RVA(0x00117e20, 0x36)
-i32 CTileTriggerContainer::SaveInitialized(CFileMemBase* archive) {
+i32 CTriggerMgr::SaveInitialized(CArchiver* archive) {
     if (archive == NULL) {
         return 0;
     }
@@ -882,7 +876,7 @@ i32 CTileTriggerContainer::SaveInitialized(CFileMemBase* archive) {
 }
 
 RVA(0x00117e70, 0x36)
-i32 CTileTriggerContainer::LoadInitialized(CFileMemBase* archive) {
+i32 CTriggerMgr::LoadInitialized(CArchiver* archive) {
     if (archive == NULL) {
         return 0;
     }
@@ -894,7 +888,7 @@ i32 CTileTriggerContainer::LoadInitialized(CFileMemBase* archive) {
 }
 
 RVA(0x00117ec0, 0x7f)
-CGiantRockLogic* CTileTriggerContainer::FindNearbyGiantRock(i32 tileX, i32 tileY) {
+CGiantRockLogic* CTriggerMgr::FindNearbyGiantRock(i32 tileX, i32 tileY) {
     for (i32 scanX = tileX - 1; scanX < tileX + 2; scanX++) {
         for (i32 scanY = tileY - 1; scanY < tileY + 2; scanY++) {
 
@@ -911,8 +905,8 @@ CGiantRockLogic* CTileTriggerContainer::FindNearbyGiantRock(i32 tileX, i32 tileY
 
 // @early-stop
 RVA(0x00117f60, 0xa1)
-i32 CTileTriggerContainer::RevealTileContents(i32 tileX, i32 tileY, i32 playerSlot) {
-    CBrickStack* elem = FindBrickStackAt(tileX, tileY);
+i32 CTriggerMgr::RevealTileContents(i32 tileX, i32 tileY, i32 playerSlot) {
+    CBrickzLogic* elem = FindBrickStackAt(tileX, tileY);
     if (elem != NULL) {
         if (playerSlot == IDX(PLAYER_SLOT_ALL)) {
             i32* flags = elem->m_revealedToPlayer;

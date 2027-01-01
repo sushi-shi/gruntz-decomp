@@ -47,7 +47,7 @@ b32 CGrunt::StepBomberBehavior() {
         if (static_cast<u32>(m_dwell) > 250) {
             Coord targetTile = ScreenTile(enemy);
             if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
-                CGameObject* object = enemy->GetSpriteObject();
+                CDynamic* object = enemy->GetSpriteObject();
                 if (m_triggerMgr->UseEquippedToolAt(
                         m_playerIndex,
                         m_unitIndex,
@@ -72,7 +72,7 @@ b32 CGrunt::StepBomberBehavior() {
     if (static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS && m_idleVariantActive == false
         && m_hasExtent != false && static_cast<u32>(m_dwell) > DWELL_STUCK_RESET_MS) {
         if (IsArrivalRerollPending()) {
-            CGameObject* object = m_object;
+            CDynamic* object = m_object;
             SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
             MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
             i32 routeLength = CoordCount();

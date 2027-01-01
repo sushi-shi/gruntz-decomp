@@ -31,7 +31,7 @@ DATA(0x0022990c)
 i32 g_posSoundReq;
 
 RVA(0x0000b5e0, 0x29)
-i32 CWorldSoundSet::Init(SoundCueRegistry* cueRegistry, i32 masterVolume) {
+i32 CAmbientSoundMgr::Init(CSoundMgr* cueRegistry, i32 masterVolume) {
     if (cueRegistry == NULL) {
         return 0;
     }
@@ -44,7 +44,7 @@ i32 CWorldSoundSet::Init(SoundCueRegistry* cueRegistry, i32 masterVolume) {
 }
 
 RVA(0x0000b620, 0x26)
-void CWorldSoundSet::Deactivate() {
+void CAmbientSoundMgr::Deactivate() {
     if (m_cueRegistry != NULL && m_cueRegistry->GetSoundStream() != NULL) {
         m_cueRegistry->GetSoundStream()->ClearVolumeRamps();
     }
@@ -53,7 +53,7 @@ void CWorldSoundSet::Deactivate() {
 }
 
 RVA(0x0000b660, 0x2b)
-void CWorldSoundSet::Teardown() {
+void CAmbientSoundMgr::Teardown() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CAmbientSound* sound = static_cast<CAmbientSound*>(m_list.GetNext(pos));
@@ -67,7 +67,7 @@ void CWorldSoundSet::Teardown() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0000b6a0, 0x83)
-CAmbientSound* CWorldSoundSet::CreateAmbientFromKey(
+CAmbientSound* CAmbientSoundMgr::CreateAmbientFromKey(
     const char* key,
     i32 volumeLevel,
     RECT* region,
@@ -92,8 +92,8 @@ RVA_COMPGEN(0x0000b760, 0x1e, ??_GCAmbientSound@@UAEPAXI@Z)
 RVA_COMPGEN(0x0000b790, 0xf, ??1CAmbientSound@@UAE@XZ)
 
 RVA(0x0000b7b0, 0x80)
-CAmbientSound* CWorldSoundSet::CreateAmbientFromSound(
-    SoundBuffer* sound,
+CAmbientSound* CAmbientSoundMgr::CreateAmbientFromSound(
+    CDirectSoundBuffer* sound,
     i32 volumeLevel,
     RECT* region,
     i32 volumeScale,
@@ -114,7 +114,7 @@ CAmbientSound* CWorldSoundSet::CreateAmbientFromSound(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0000b850, 0x83)
-CAmbientPosSound* CWorldSoundSet::CreatePositionedFromKey(
+CAmbientPosSound* CAmbientSoundMgr::CreatePositionedFromKey(
     const char* key,
     i32 volumeLevel,
     AmbientPoint* position,
@@ -139,8 +139,8 @@ RVA_COMPGEN(0x0000b910, 0x1e, ??_GCAmbientPosSound@@UAEPAXI@Z)
 RVA_COMPGEN(0x0000b940, 0xf, ??1CAmbientPosSound@@UAE@XZ)
 
 RVA(0x0000b960, 0x80)
-CAmbientPosSound* CWorldSoundSet::CreatePositionedFromSound(
-    SoundBuffer* sound,
+CAmbientPosSound* CAmbientSoundMgr::CreatePositionedFromSound(
+    CDirectSoundBuffer* sound,
     i32 volumeLevel,
     AmbientPoint* position,
     i32 volumeScale,
@@ -161,7 +161,7 @@ CAmbientPosSound* CWorldSoundSet::CreatePositionedFromSound(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0000ba00, 0xc6)
-CRandomAmbientSound* CWorldSoundSet::CreateRandomFromKey(
+CRandomAmbientSound* CAmbientSoundMgr::CreateRandomFromKey(
     const char* key,
     i32 volumeLevel,
     RECT* region,
@@ -196,8 +196,8 @@ RVA_COMPGEN(0x0000bb10, 0x1e, ??_GCRandomAmbientSound@@UAEPAXI@Z)
 RVA_COMPGEN(0x0000bb40, 0xf, ??1CRandomAmbientSound@@UAE@XZ)
 
 RVA(0x0000bb60, 0x9b)
-CRandomAmbientSound* CWorldSoundSet::CreateRandomFromSound(
-    SoundBuffer* sound,
+CRandomAmbientSound* CAmbientSoundMgr::CreateRandomFromSound(
+    CDirectSoundBuffer* sound,
     i32 volumeLevel,
     RECT* region,
     i32 volumeScale,
@@ -221,7 +221,7 @@ CRandomAmbientSound* CWorldSoundSet::CreateRandomFromSound(
 }
 
 RVA(0x0000bc30, 0x3a)
-void CWorldSoundSet::SetMasterVolume(i32 masterVolume) {
+void CAmbientSoundMgr::SetMasterVolume(i32 masterVolume) {
     m_masterVolume = masterVolume;
     if (m_cueRegistry->GetSoundStream() != NULL) {
         m_cueRegistry->GetSoundStream()->ClearVolumeRamps();
@@ -236,7 +236,7 @@ void CWorldSoundSet::SetMasterVolume(i32 masterVolume) {
 }
 
 RVA(0x0000bc80, 0x44)
-void CWorldSoundSet::Stop() {
+void CAmbientSoundMgr::Stop() {
     if (m_cueRegistry != NULL && m_cueRegistry->GetSoundStream() != NULL) {
         m_cueRegistry->GetSoundStream()->ClearVolumeRamps();
     }
@@ -251,7 +251,7 @@ void CWorldSoundSet::Stop() {
 }
 
 RVA(0x0000bcf0, 0x43)
-void CWorldSoundSet::Resume() {
+void CAmbientSoundMgr::Resume() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CAmbientSound* sound = static_cast<CAmbientSound*>(m_list.GetNext(pos));
@@ -265,7 +265,7 @@ void CWorldSoundSet::Resume() {
 }
 
 RVA(0x0000bd60, 0x4b)
-void CWorldSoundSet::SetListenerPosition(i32 x, i32 y) {
+void CAmbientSoundMgr::SetListenerPosition(i32 x, i32 y) {
     m_listenerX = x;
     m_listenerY = y;
     POSITION pos = m_list.GetHeadPosition();
@@ -281,14 +281,14 @@ void CWorldSoundSet::SetListenerPosition(i32 x, i32 y) {
 
 RVA(0x0000bdd0, 0x53)
 i32 CAmbientSound::InitFromKey(
-    SoundCueRegistry* cueRegistry,
+    CSoundMgr* cueRegistry,
     const char* key,
     i32 volumeLevel,
     i32 masterVolume,
     RECT* region,
     i32 volumeScale
 ) {
-    SoundCue* cue = cueRegistry->FindCue(key);
+    CSound* cue = cueRegistry->FindCue(key);
     if (cue == NULL) {
         return 0;
     }
@@ -297,7 +297,7 @@ i32 CAmbientSound::InitFromKey(
 
 RVA(0x0000be50, 0x8f)
 i32 CAmbientSound::InitFromSound(
-    SoundBuffer* sound,
+    CDirectSoundBuffer* sound,
     i32 volumeLevel,
     i32 masterVolume,
     RECT* region,
@@ -341,7 +341,7 @@ void CAmbientSound::ApplyMasterVolume(i32 masterVolume) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0000bfb0, 0xa9)
 void CAmbientSound::StartPlayback() {
-    SoundBuffer* sound = m_sound;
+    CDirectSoundBuffer* sound = m_sound;
     i32 pos = m_volumeLevel;
     if (sound == NULL) {
         return;
@@ -371,7 +371,7 @@ void CAmbientSound::Update(i32 x, i32 y, b32 immediate) {
         if (m_isPlaying != false) {
             return;
         }
-        SoundBuffer* sound = m_sound;
+        CDirectSoundBuffer* sound = m_sound;
         i32 lvl = m_volumeLevel;
         if (sound == NULL) {
             return;
@@ -492,14 +492,14 @@ void CAmbientSound::FadePlayback(b32 startPlaying, i32 volumeLevel, i32 rampMs) 
 
 RVA(0x0000c4b0, 0x53)
 i32 CAmbientPosSound::InitFromKey(
-    SoundCueRegistry* cueRegistry,
+    CSoundMgr* cueRegistry,
     const char* key,
     i32 volumeLevel,
     i32 masterVolume,
     AmbientPoint* position,
     i32 volumeScale
 ) {
-    SoundCue* cue = cueRegistry->FindCue(key);
+    CSound* cue = cueRegistry->FindCue(key);
     if (cue == NULL) {
         return 0;
     }
@@ -508,7 +508,7 @@ i32 CAmbientPosSound::InitFromKey(
 
 RVA(0x0000c530, 0x51)
 i32 CAmbientPosSound::InitFromSound(
-    SoundBuffer* sound,
+    CDirectSoundBuffer* sound,
     i32 volumeLevel,
     i32 masterVolume,
     AmbientPoint* position,
@@ -591,15 +591,15 @@ void CAmbientPosSound::Update(i32 x, i32 y, b32 immediate) {
 }
 
 RVA(0x0000c810, 0x18)
-i32 DispatchGlobalAmbientSoundLogic(CGameObject* obj) {
+i32 DispatchGlobalAmbientSoundLogic(CDynamic* obj) {
     g_posSoundReq = 1;
     return DispatchAmbientSoundLogic(obj);
 }
 
 RVA(0x0000c840, 0x13d)
-i32 DispatchAmbientSoundLogic(CGameObject* obj) {
-    CLogicRecord* record = obj->GetLogicRecord();
-    CWwdSpriteObject* sprite = static_cast<CWwdSpriteObject*>(obj);
+i32 DispatchAmbientSoundLogic(CDynamic* obj) {
+    CLogic* record = obj->GetLogicRecord();
+    CSprite* sprite = static_cast<CSprite*>(obj);
     if (record->m_eventCode == 0) {
         obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
         obj->Hide();
@@ -608,7 +608,7 @@ i32 DispatchAmbientSoundLogic(CGameObject* obj) {
         } else {
             obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
         }
-        SoundCue* layer = sprite->m_soundCue;
+        CSound* layer = sprite->m_soundCue;
         if (layer && g_gameReg) {
             RECT rc;
             CopyRect(&rc, &obj->m_area);
@@ -650,15 +650,15 @@ i32 DispatchAmbientSoundLogic(CGameObject* obj) {
 }
 
 RVA(0x0000c9d0, 0x18)
-i32 DispatchAmbientPosSoundLogic(CGameObject* obj) {
+i32 DispatchAmbientPosSoundLogic(CDynamic* obj) {
     g_posSoundReq = 2;
     return DispatchSpotAmbientSoundLogic(obj);
 }
 
 RVA(0x0000ca00, 0xf0)
-i32 DispatchSpotAmbientSoundLogic(CGameObject* obj) {
-    CLogicRecord* record = obj->GetLogicRecord();
-    CWwdSpriteObject* sprite = static_cast<CWwdSpriteObject*>(obj);
+i32 DispatchSpotAmbientSoundLogic(CDynamic* obj) {
+    CLogic* record = obj->GetLogicRecord();
+    CSprite* sprite = static_cast<CSprite*>(obj);
     i32 state = record->m_eventCode;
     if (state != 0) {
         if (state != AMBIENT_SOUND_ACTIVE) {
@@ -669,7 +669,7 @@ i32 DispatchSpotAmbientSoundLogic(CGameObject* obj) {
             return 1;
         }
 
-        CWorldSoundSet* set = g_gameReg->m_worldSounds;
+        CAmbientSoundMgr* set = g_gameReg->m_worldSounds;
         if (sound->m_sound != NULL) {
             sound->m_sound->Stop();
             sound->m_isPlaying = false;
@@ -688,10 +688,10 @@ i32 DispatchSpotAmbientSoundLogic(CGameObject* obj) {
         (obj->m_flags & ~IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE))
         | IDX(WWD_GAME_OBJECT_FLAG_NO_HIT | WWD_GAME_OBJECT_FLAG_DISPATCH_LEAVE_ACTIVE_REGION);
     record->m_positionedSound = NULL;
-    SoundCue* layer = sprite->m_soundCue;
+    CSound* layer = sprite->m_soundCue;
     if (layer != NULL && g_gameReg != NULL) {
 
-        CWorldSoundSet* set = g_gameReg->m_worldSounds;
+        CAmbientSoundMgr* set = g_gameReg->m_worldSounds;
         if (set != NULL) {
             AmbientPoint pt;
             pt.m_x = obj->m_screenX;

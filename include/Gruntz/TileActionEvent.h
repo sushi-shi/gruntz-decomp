@@ -10,19 +10,19 @@
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SerialArchive.h>
 
-class CTileTriggerContainer;
+class CTriggerMgr;
 class CGrunt;
 
-class CBrickStack {
+class CBrickzLogic {
 public:
-    CBrickStack();
+    CBrickzLogic();
 
-    ~CBrickStack() {
+    ~CBrickzLogic() {
         m_initialized = false;
     }
 
     b32 Build(
-        CTileTriggerContainer* owner,
+        CTriggerMgr* owner,
         BrickTileId brickTile,
         i32 tileX,
         i32 tileY,
@@ -79,11 +79,11 @@ public:
 
     b32 AddTopBrick(PickupType brick, PlayerSlot playerSlot);
 
-    b32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    b32 DeserializeFields(CFileMemBase* ar);
+    b32 DeserializeFields(CArchiver* ar);
 
-    b32 SerializeFields(CFileMemBase* ar);
+    b32 SerializeFields(CArchiver* ar);
 
     BrickTileId m_brickTile;
     i32 m_tileX;
@@ -91,7 +91,7 @@ public:
     i32 m_cellKey;
     b32 m_initialized;
 
-    CTileTriggerContainer* m_owner;
+    CTriggerMgr* m_owner;
     b32 m_revealedToPlayer[PLAYER_SLOT_COUNT];
 };
 

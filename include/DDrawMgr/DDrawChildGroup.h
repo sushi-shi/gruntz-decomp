@@ -13,41 +13,39 @@
 #include <Wwd/WwdGameObjectFlags.h>
 #include <Wwd/WwdObjectType.h>
 
-struct CLogicRecord;
+class CLogic;
 
-struct CGameObject;
+class CDynamic;
 
-struct CGameObject;
-class CWwdSpriteObject;
+class CDynamic;
+class CSprite;
 class CWwdGameObject;
 class CWwdDotObject;
 class CWwdDeferredObject;
 class CRenderSurface;
 
-class CDDrawChildGroup : public CWapObj {
+class CDynamicMgr : public CWapObj {
 public:
-    inline CGameObject* NextChild();
-    inline CGameObject* FirstChild();
-    CDDrawChildGroup(CGameWorld* owner) : CWapObj(owner, 0, 0) {
+    inline CDynamic* NextChild();
+    inline CDynamic* FirstChild();
+    CDynamicMgr(CWap* owner) : CWapObj(owner, 0, 0) {
         m_walkCursor = NULL;
         m_spriteScanCursor = NULL;
     }
 
-    virtual ~CDDrawChildGroup() OVERRIDE;
+    virtual ~CDynamicMgr() OVERRIDE;
     virtual i32 IsLoaded() OVERRIDE;
     virtual i32 IsReady() OVERRIDE;
     virtual void Unload() OVERRIDE;
     virtual LoadableClassId GetClassId() OVERRIDE;
 
     virtual void UpdateObjects(i32 advanceClock);
-    virtual void RenderChildren(class CRenderBuffer* target);
+    virtual void RenderChildren(class CVirtPage* target);
 
-    virtual void BltDirtyChildren(CRenderBuffer* dst, CRenderBuffer* src);
+    virtual void BltDirtyChildren(CVirtPage* dst, CVirtPage* src);
 
-    virtual void
-    BltDirtyChildrenEx(CRenderSurface* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc);
-    virtual void
-    BltDirtyChildRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc);
+    virtual void BltDirtyChildrenEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc);
+    virtual void BltDirtyChildRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc);
     virtual void InvalidateChildShadows();
     virtual void DestroyChildren();
     virtual void CollideBroadcast();
@@ -57,26 +55,20 @@ public:
         int x,
         int y,
         int sortKey,
-        CLogicRecord* logicTemplate,
+        CLogic* logicTemplate,
         int dotColor,
         int objectFlags
     );
     CWwdDeferredObject*
-    CreateDeferredObject(int id, int sortKey, CLogicRecord* logicTemplate, int objectFlags);
-    CWwdSpriteObject* CreateSpriteObject(
-        int id,
-        int x,
-        int y,
-        int sortKey,
-        CLogicRecord* logicTemplate,
-        int objectFlags
-    );
+    CreateDeferredObject(int id, int sortKey, CLogic* logicTemplate, int objectFlags);
+    CSprite*
+    CreateSpriteObject(int id, int x, int y, int sortKey, CLogic* logicTemplate, int objectFlags);
     CWwdGameObject* CreateContainerObject(
         int id,
         int x,
         int y,
         int sortKey,
-        CLogicRecord* logicTemplate,
+        CLogic* logicTemplate,
         int objectFlags
     );
 
@@ -100,38 +92,37 @@ public:
         int objectFlags
     );
 
-    CWwdSpriteObject*
-    CreateSprite(i32 id, i32 x, i32 y, i32 sortKey, const char* name, i32 objectFlags);
+    CSprite* CreateSprite(i32 id, i32 x, i32 y, i32 sortKey, const char* name, i32 objectFlags);
 
-    i32 AddObject(CGameObject* obj);
+    i32 AddObject(CDynamic* obj);
     i32
     AttachSprite(CWwdGameObject* obj, i32 x, i32 y, i32 sortKey, const char* name, i32 objectFlags);
 
-    i32 LoadObjects(class CFileMemBase* reader, u32 count, LogicTypeId unused);
+    i32 LoadObjects(class CArchiver* reader, u32 count, LogicTypeId unused);
 
-    void UnregisterObjectAt(POSITION pos, CGameObject* obj);
-    void DeactivateObjectAt(POSITION pos, CGameObject* obj);
+    void UnregisterObjectAt(POSITION pos, CDynamic* obj);
+    void DeactivateObjectAt(POSITION pos, CDynamic* obj);
     void RegisterObjectId(CWwdGameObject* obj);
     void PruneList();
     i32 CountSerializableObjects();
 
-    i32 DispatchSerializationToObjects(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId);
-    i32 WriteObjectSnapshots(CFileMemBase* ar, LogicTypeId typeId);
-    i32 SerializeObjects(class CFileMemBase* ar, LogicTypeId typeId);
-    i32 DeserializeObjects(class CFileMemBase* ar, u32 count, LogicTypeId typeId);
+    i32 DispatchSerializationToObjects(CArchiver* ar, SerialMode mode, LogicTypeId typeId);
+    i32 WriteObjectSnapshots(CArchiver* ar, LogicTypeId typeId);
+    i32 SerializeObjects(class CArchiver* ar, LogicTypeId typeId);
+    i32 DeserializeObjects(class CArchiver* ar, u32 count, LogicTypeId typeId);
     i32 PruneOrphans();
     void RemoveAndDelete(CWwdGameObject* obj);
     void ReinsertUnflagged(CWwdGameObject* obj);
-    void InsertSorted(CGameObject* obj, i32 addToMaps);
+    void InsertSorted(CDynamic* obj, i32 addToMaps);
     i32 CheckSortOrder();
     CWwdGameObject* FindById(i32 id);
     CWwdGameObject* FindSpriteById(i32 id);
-    CWwdGameObject* FindByLogicRecord(i32 id, CLogicRecord* logicRecord);
+    CWwdGameObject* FindByLogicRecord(i32 id, CLogic* logicRecord);
     CWwdGameObject*
     FindByIdAndCollisionCategory(i32 id, GZ_ENUM_PARAM(WwdObjectType, u32) collisionCategory);
 
-    CGameObject* Find(i32 id, const char* key);
-    BOOL LookupRegisteredObject(i32 objectId, CGameObject*& object) {
+    CDynamic* Find(i32 id, const char* key);
+    BOOL LookupRegisteredObject(i32 objectId, CDynamic*& object) {
         return MapLookupById(m_registeredGameObjectsById, objectId, object);
     }
 
@@ -155,8 +146,8 @@ public:
         return m_list.GetHeadPosition();
     }
 
-    CGameObject* NextChild(POSITION& pos);
-    CGameObject* HeadChild() const;
+    CDynamic* NextChild(POSITION& pos);
+    CDynamic* HeadChild() const;
     CMapPtrToPtr m_activeGameObjectsById;
     CMapPtrToPtr m_registeredGameObjectsById;
 
@@ -170,13 +161,13 @@ public:
     void ClearChildren();
 
     i32 RectsOverlap(RECT* a, RECT* b);
-    i32 BoxesOverlap(CGameObject* areaObj, CGameObject* switchObj);
+    i32 BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj);
 
-    inline CGameObject* NextSpriteChild();
-    inline CGameObject* FirstSpriteChild();
+    inline CDynamic* NextSpriteChild();
+    inline CDynamic* FirstSpriteChild();
 };
 
-inline CGameObject* CDDrawChildGroup::FirstChild() {
+inline CDynamic* CDynamicMgr::FirstChild() {
     m_walkCursor = m_list.GetHeadPosition();
     if (m_walkCursor == NULL) {
         return NULL;
@@ -184,7 +175,7 @@ inline CGameObject* CDDrawChildGroup::FirstChild() {
     return NextChild(m_walkCursor);
 }
 
-inline CGameObject* CDDrawChildGroup::NextChild() {
+inline CDynamic* CDynamicMgr::NextChild() {
     if (m_walkCursor == NULL) {
         return NULL;
     }

@@ -10,9 +10,9 @@
 
 #include <stddef.h>
 
-class CGameWorld;
+class CWap;
 class CDDSurface;
-class CRenderBuffer;
+class CVirtPage;
 class CDDrawFrontSurface;
 
 GZ_ENUM_BEGIN(DDrawPageKind)
@@ -23,7 +23,7 @@ GZ_ENUM_END(DDrawPageKind)
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CDisplayBuffers : public CWapObj {
 public:
-    CDisplayBuffers(CGameWorld* owner) : CWapObj(owner, 0, 0) {
+    CDisplayBuffers(CWap* owner) : CWapObj(owner, 0, 0) {
         m_frontSurface = NULL;
         m_backBuffer = NULL;
         m_overlayBuffer = NULL;
@@ -52,36 +52,35 @@ public:
     i32 CreateOverlay(i32 copyFromBack, i32 createFlag);
     void UnloadOverlay();
     void ClearAllPages(u32 color);
-    i32 CopyFrontToSurface(CRenderBuffer* dst);
+    i32 CopyFrontToSurface(CVirtPage* dst);
     i32 HasOverlay();
     i32 CopyFrontToBackBuffers();
     i32 CopyFrontToOverlay();
     i32 CopyBackToOverlay();
     i32 CopyOverlayToBack();
 
-    CRenderBuffer* GetBackBuffer() const {
+    CVirtPage* GetBackBuffer() const {
         return m_backBuffer;
     }
-    CRenderBuffer* GetOverlayBuffer() const {
+    CVirtPage* GetOverlayBuffer() const {
         return m_overlayBuffer;
     }
 
     CDDrawFrontSurface* m_frontSurface;
-    CRenderBuffer* m_backBuffer;
-    CRenderBuffer* m_overlayBuffer;
+    CVirtPage* m_backBuffer;
+    CVirtPage* m_overlayBuffer;
 };
 
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CRenderSurface : public CWapObj {
 public:
-    CRenderSurface(CGameWorld* owner, i32 id, i32 flags);
+    CRenderSurface(CWap* owner, i32 id, i32 flags);
 
 protected:
     enum InlineCtorTag {
         INLINE_CTOR
     };
-    CRenderSurface(InlineCtorTag, CGameWorld* owner, i32 id, i32 flags)
-        : CWapObj(owner, id, flags) {
+    CRenderSurface(InlineCtorTag, CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags) {
         m_width = 0;
     }
 
@@ -105,7 +104,7 @@ public:
     }
 
     i32 RestoreIfLost();
-    void BlitDirtyRect(CRenderBuffer* other, const POINT& pos, const SIZE& size);
+    void BlitDirtyRect(CVirtPage* other, const POINT& pos, const SIZE& size);
 
     virtual ~CRenderSurface() OVERRIDE {
         m_width = 0;
@@ -153,7 +152,7 @@ inline i32 CRenderSurface::SetGeom(i32 w, i32 h, ColorDepth bpp) {
 
 class CDDrawFrontSurface : public CRenderSurface {
 public:
-    CDDrawFrontSurface(CGameWorld* owner, i32 id, i32 flags) : CRenderSurface(owner, id, flags) {
+    CDDrawFrontSurface(CWap* owner, i32 id, i32 flags) : CRenderSurface(owner, id, flags) {
         m_surface = NULL;
     }
 

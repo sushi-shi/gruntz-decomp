@@ -27,15 +27,15 @@
 
 // @early-stop
 RVA(0x0006eb80, 0x5ef)
-i32 CTriggerMgr::UpdateFrame(i32 deltaMs) {
+i32 CGruntMgr::UpdateFrame(i32 deltaMs) {
     if (g_gameReg->IsSoundEnabled()) {
 
         if (m_rollingballWanted) {
             if (!m_rollingballLoop) {
-                SoundCue* out = g_gameReg->World()->SoundRegistry()->FindCue("LEVEL_ROLLINGBALL");
+                CSound* out = g_gameReg->World()->SoundRegistry()->FindCue("LEVEL_ROLLINGBALL");
                 if (out && out->GetSound()) {
                     m_rollingballLoop =
-                        static_cast<SoundBuffer*>(out->GetSound()->AcquireInstance());
+                        static_cast<CDirectSoundBuffer*>(out->GetSound()->AcquireInstance());
                     if (m_rollingballLoop) {
                         m_rollingballLoop->ApplyAndPlay(g_gameReg->GetSoundVolume(), 0, 0, true);
                     }
@@ -48,9 +48,10 @@ i32 CTriggerMgr::UpdateFrame(i32 deltaMs) {
 
         if (m_teleportWanted) {
             if (!m_teleportLoop) {
-                SoundCue* out = g_gameReg->World()->SoundRegistry()->FindCue("GAME_TELEPORTLOOP");
+                CSound* out = g_gameReg->World()->SoundRegistry()->FindCue("GAME_TELEPORTLOOP");
                 if (out && out->GetSound()) {
-                    m_teleportLoop = static_cast<SoundBuffer*>(out->GetSound()->AcquireInstance());
+                    m_teleportLoop =
+                        static_cast<CDirectSoundBuffer*>(out->GetSound()->AcquireInstance());
                     if (m_teleportLoop) {
                         m_teleportLoop->ApplyAndPlay(g_gameReg->GetSoundVolume(), 0, 0, true);
                     }
@@ -65,7 +66,7 @@ i32 CTriggerMgr::UpdateFrame(i32 deltaMs) {
     m_teleportWanted = false;
 
     i32 count = 0;
-    GruntzPlayer* pslot = NULL;
+    CPlayerSlot* pslot = NULL;
     for (i32 k = 0; k < 4; k++) {
         pslot = &g_gameReg->GetPlayer(k);
         if (pslot->HasJoinedRound() && !pslot->HasDropped() && !pslot->IsEliminated()) {
@@ -119,18 +120,18 @@ i32 CTriggerMgr::UpdateFrame(i32 deltaMs) {
         if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
             i32 idx = obj->ClearPlacedObjects();
             if (idx != -1) {
-                GruntzPlayer* lastSlot = pslot;
+                CPlayerSlot* lastSlot = pslot;
                 i32 i;
                 for (i = 0; i < 4; i++) {
                     if (i != idx) {
                         if (g_curPlayer == i) {
                             BeginLevelFinish(FINISH_REASON_BATTLEZ_DEFEAT);
                         }
-                        GruntzPlayer* slot = &g_gameReg->GetPlayer(i);
+                        CPlayerSlot* slot = &g_gameReg->GetPlayer(i);
                         if (slot && slot->HasJoinedRound() && !slot->HasDropped()
                             && !slot->IsEliminated()) {
                             slot->SetEliminated(true);
-                            CGameObject* out = NULL;
+                            CDynamic* out = NULL;
                             if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
                                     slot->GetWarlordObjectId(),
                                     out
@@ -151,7 +152,7 @@ i32 CTriggerMgr::UpdateFrame(i32 deltaMs) {
                         }
                         if (lastSlot && lastSlot->HasJoinedRound() && !lastSlot->HasDropped()
                             && !lastSlot->IsEliminated()) {
-                            CGameObject* out = NULL;
+                            CDynamic* out = NULL;
                             if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
                                     lastSlot->GetWarlordObjectId(),
                                     out
@@ -206,7 +207,7 @@ i32 CTriggerMgr::UpdateFrame(i32 deltaMs) {
             if (i == g_curPlayer) {
                 continue;
             }
-            GruntzPlayer* slot = &g_gameReg->GetPlayer(i);
+            CPlayerSlot* slot = &g_gameReg->GetPlayer(i);
             if (slot->HasJoinedRound() && !slot->HasDropped() && !slot->IsEliminated()) {
                 return 0;
             }

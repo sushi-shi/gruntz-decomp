@@ -111,8 +111,8 @@ b32 CDemo::Render() {
 }
 
 RVA(0x0003c300, 0x183)
-i32 DispatchDemoMoverLogic(CGameObject* owner) {
-    CLogicRecord* record = owner->GetLogicRecord();
+i32 DispatchDemoMoverLogic(CDynamic* owner) {
+    CLogic* record = owner->GetLogicRecord();
     switch (static_cast<DemoMoverState>(record->EventCode())) {
         case DEMO_MOVER_SCROLL_TO_TARGET: {
             i32 cameraX = record->GetWorld()->GetLevel()->m_mainPlane->GetScrollPixelX();
@@ -159,6 +159,6 @@ i32 DispatchDemoMoverLogic(CGameObject* owner) {
 }
 
 RVA(0x0003c500, 0x6)
-i32 DispatchDemoSignLogic(CGameObject* owner) {
+i32 DispatchDemoSignLogic(CDynamic* owner) {
     return 1;
 }

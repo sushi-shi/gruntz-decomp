@@ -17,9 +17,9 @@
 #include <Wwd/WwdGameObjectFlags.h>
 #include <ZTools/BitSet.h>
 
-struct CGameObject;
-struct SoundCue;
-class CRenderBuffer;
+class CDynamic;
+class CSound;
+class CVirtPage;
 class CUserLogic;
 
 class CImageSet;
@@ -28,13 +28,13 @@ class CImage;
 
 extern b32 g_logicTypesRegistered;
 
-class CFileMemBase;
+class CArchiver;
 
 class CUserBase {
 public:
     virtual ~CUserBase() {}
     RVA(0x000087d0, 0x8)
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) {
+    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) {
         return 1;
     }
     RVA(0x000087f0, 0x3)
@@ -51,9 +51,9 @@ public:
 
     CUserLogic();
     CUserLogic(EInlineBase) {}
-    CUserLogic(CGameObject* obj);
-    CUserLogic(CGameObject* obj, EInlineBase);
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    CUserLogic(CDynamic* obj);
+    CUserLogic(CDynamic* obj, EInlineBase);
+    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00008840, 0x4)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_NONE;
@@ -95,7 +95,7 @@ public:
     RVA(0x000089f0, 0x1)
     virtual void AfterLoadReferences() {}
 
-    CWwdSpriteObject* const& GetSpriteObject() const {
+    CSprite* const& GetSpriteObject() const {
         return m_object;
     }
 
@@ -104,7 +104,7 @@ public:
     void GetScreenTile(Coord* out);
 
     void RegisterLogicTypesOnce();
-    void BuildLogicTypeTable(CGameObject* obj);
+    void BuildLogicTypeTable(CDynamic* obj);
 
     void LoadGruntTuningConstants(i32);
 
@@ -123,11 +123,11 @@ public:
     typedef i32 (CUserLogic::*ActCallback)();
     ActCallback m_deferredCallback;
     ActCallback m_gatedCallback;
-    CGameObject* m_logicObject;
+    CDynamic* m_logicObject;
 
-    CWwdSpriteObject* m_object;
+    CSprite* m_object;
 
-    CLogicRecord* m_logicRecord;
+    CLogic* m_logicRecord;
     zBitSet m_actBits;
     i32 m_gatedCallbackCode;
     // @identity-TODO: initialized to 2 and save-streamed; callback dispatch does
@@ -157,7 +157,7 @@ typedef i32 (CUserLogic::*CActHandler)();
     out.m_x >>= TILE_SHIFT_PX;
 
 #define DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)                                    \
-    CAnimationSequence* animation = m_wwdObject->m_animationCursor.m_animation;                    \
+    CAni* animation = m_wwdObject->m_animationCursor.m_animation;                                  \
     CAniFrameRecord* record = animation->RecordAt(0);                                              \
     i32 frame = record->m_frameParameter;
 
@@ -177,7 +177,7 @@ typedef i32 (CUserLogic::*CActHandler)();
     }
 
 #define APPLY_FIRST_ANIMATION_FRAME_SPRITE(name, animation, record)                                \
-    CAnimationSequence* animation = m_wwdObject->m_animationCursor.GetAnimation();                 \
+    CAni* animation = m_wwdObject->m_animationCursor.GetAnimation();                               \
     CAniFrameRecord* record = animation->RecordAt(0);                                              \
     APPLY_LOOKUP_SPRITE_INLINE(name, record->m_frameParameter);
 
@@ -243,7 +243,7 @@ inline void CUserLogic::RegisterLogicTypesOnce() {
 
 #define USERLOGIC_ATTACH_TO_OBJECT(obj)                                                            \
     m_logicObject = (obj);                                                                         \
-    m_object = static_cast<CWwdSpriteObject*>(obj);                                                \
+    m_object = static_cast<CSprite*>(obj);                                                         \
     m_logicRecord = (obj)->GetLogicRecord();                                                       \
     {                                                                                              \
         zBitSet tmp("", 0);                                                                        \
@@ -258,36 +258,36 @@ inline void CUserLogic::RegisterLogicTypesOnce() {
     m_gatedCallbackCode = IDX(ACT_NONE);                                                           \
     m_reserved2c = 2;
 
-inline CUserLogic::CUserLogic(CGameObject* obj, EInlineBase) {
+inline CUserLogic::CUserLogic(CDynamic* obj, EInlineBase) {
     USERLOGIC_ATTACH_TO_OBJECT(obj);
 }
 
 class CWapX {
 public:
     CWapX() {}
-    CWapX(CGameObject* obj) {
+    CWapX(CDynamic* obj) {
         m_gameObject = obj;
-        m_wwdObject = static_cast<CWwdSpriteObject*>(obj);
+        m_wwdObject = static_cast<CSprite*>(obj);
         m_ownerLogicRecord = obj->GetLogicRecord();
     }
     RVA(0x00008be0, 0x1)
     ~CWapX() {}
 
     i32 SerializeAnimationState(
-        CFileMemBase* archive,
+        CArchiver* archive,
         SerialMode mode,
         LogicTypeId unusedTypeId,
-        CGameObject* object
+        CDynamic* object
     );
 
-    void ApplyAnimation(class CAnimationSequence* animation, i32 advanceImmediately);
+    void ApplyAnimation(class CAni* animation, i32 advanceImmediately);
 
-    CGameObject* m_gameObject;
-    CWwdSpriteObject* m_wwdObject;
+    CDynamic* m_gameObject;
+    CSprite* m_wwdObject;
 
-    CLogicRecord* m_ownerLogicRecord;
+    CLogic* m_ownerLogicRecord;
 
-    class CAnimationSequence* m_previousAnimation;
+    class CAni* m_previousAnimation;
     char m_blob[0x10];
 
     void Hide() {
@@ -310,12 +310,12 @@ public:
         m_wwdObject->SetImageSetByName(name);
     }
 
-    void SwitchAnimation(CAnimationSequence* anim) {
+    void SwitchAnimation(CAni* anim) {
         m_previousAnimation = m_wwdObject->m_animationCursor.GetAnimation();
         m_wwdObject->m_animationCursor.SetAnimation(anim);
     }
 
-    void SwitchAnimationAndMaybeAdvance(CAnimationSequence* anim, i32 advanceImmediately) {
+    void SwitchAnimationAndMaybeAdvance(CAni* anim, i32 advanceImmediately) {
         m_previousAnimation = m_wwdObject->GetAnimationCursor().GetAnimation();
         m_wwdObject->SetAnimation(anim, advanceImmediately);
     }
@@ -334,7 +334,7 @@ public:
     }
     RVA(0x000111f0, 0x47)
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
@@ -342,7 +342,7 @@ public:
 public:
     CTileTrigger();
     CTileTrigger(CUserLogic::EInlineBase) {}
-    CTileTrigger(CGameObject* obj);
+    CTileTrigger(CDynamic* obj);
     virtual void FireActivation(i32 id) OVERRIDE;
     static void RegisterActs();
     i32 AdvanceAnim();

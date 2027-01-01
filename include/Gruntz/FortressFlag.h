@@ -11,7 +11,7 @@
 class CFortressFlag : public CUserLogic, public CWapX {
 public:
     CFortressFlag() {}
-    CFortressFlag(CGameObject* obj);
+    CFortressFlag(CDynamic* obj);
 
     static void RegisterActs();
     virtual void FireActivation(i32 id) OVERRIDE;
@@ -23,7 +23,7 @@ public:
         return LOGIC_FORTRESSFLAG;
     }
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
 };
 

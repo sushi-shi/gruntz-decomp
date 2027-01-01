@@ -31,8 +31,8 @@ GZ_ENUM_CONST_END(WellGooFrame)
 
 RVA(0x000e6020, 0x288)
 b32 CSBI_WellGoo::Setup(
-    CStatusBarMgr* owner,
-    CGameWorld* world,
+    CGruntzStatusBar* owner,
+    CWap* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
@@ -109,7 +109,7 @@ b32 CSBI_WellGoo::Render() {
         return true;
     }
 
-    CRenderBuffer* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
     m_bottomImage->RenderFrame(target, m_centerX, m_rect.bottom + 3, 0);
 
     double fillHeight =
@@ -133,16 +133,11 @@ b32 CSBI_WellGoo::Render() {
 }
 
 RVA(0x000e64c0, 0x3e7)
-b32 CSBI_WellGoo::SerializeFields(
-    CFileMemBase* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+b32 CSBI_WellGoo::SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (ar == NULL) {
         return false;
     }
-    CGameWorld* world = g_gameReg->World();
+    CWap* world = g_gameReg->World();
     if (world == NULL) {
         return false;
     }

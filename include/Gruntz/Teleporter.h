@@ -11,7 +11,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 
-class CFileMemBase;
+class CArchiver;
 
 GZ_ENUM_BEGIN(TeleporterKind)
     TELEPORTER_NORMAL = 0,
@@ -22,7 +22,7 @@ GZ_ENUM_END(TeleporterKind)
 class CTeleporter : public CUserLogic, public CWapX {
 public:
     CTeleporter() {}
-    CTeleporter(CGameObject* obj);
+    CTeleporter(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
     static CActReg m_stateMap;
@@ -37,11 +37,11 @@ public:
         return LOGIC_TELEPORTER;
     }
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
 
     b32 m_armed;
-    ClockInterval m_openTimer;
+    CTimer m_openTimer;
     b32 m_closing;
 };
 

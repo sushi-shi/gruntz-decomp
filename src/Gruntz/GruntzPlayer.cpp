@@ -110,7 +110,7 @@
 class CImage;
 
 RVA(0x000da790, 0xb0)
-GruntzPlayer::GruntzPlayer() {
+CPlayerSlot::CPlayerSlot() {
     m_playerIndex = -1;
     m_networkPlayerId = -2;
     m_active = false;
@@ -128,7 +128,7 @@ GruntzPlayer::GruntzPlayer() {
 }
 
 RVA(0x000da870, 0xb8)
-i32 GruntzPlayer::SeedForSlot(i32 index) {
+i32 CPlayerSlot::SeedForSlot(i32 index) {
     m_playerIndex = index;
     m_networkPlayerId = -2;
     m_active = false;
@@ -149,12 +149,12 @@ i32 GruntzPlayer::SeedForSlot(i32 index) {
 }
 
 RVA(0x000da960, 0x5b)
-void GruntzPlayer::Clear() {
+void CPlayerSlot::Clear() {
     CLEAR_GRUNTZ_PLAYER;
 }
 
 RVA(0x000da9e0, 0x60)
-i32 GruntzPlayer::Reset() {
+i32 CPlayerSlot::Reset() {
     CLEAR_GRUNTZ_PLAYER;
     return 1;
 }
@@ -162,7 +162,7 @@ i32 GruntzPlayer::Reset() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000daa60, 0x24)
-i32 GruntzPlayer::ClearRoundState() {
+i32 CPlayerSlot::ClearRoundState() {
     m_active = true;
     m_ready = false;
     m_dropped = false;
@@ -214,7 +214,7 @@ i32 FillDifficultyCombo(HWND hDlg, i32 nID, i32 curSel) {
 }
 
 RVA(0x000dace0, 0x239)
-i32 GruntzPlayer::Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+i32 CPlayerSlot::Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
     char tmp[SERIAL_NAME_LEN];
 
     if (mode != SERIAL_SAVE) {
@@ -261,7 +261,7 @@ i32 GruntzPlayer::Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeI
 }
 
 RVA(0x000dafb0, 0x71)
-CString GruntzPlayer::GetDefaultName(i32) {
+CString CPlayerSlot::GetDefaultName(i32) {
 
     CString name("Player");
     return name;
@@ -295,7 +295,7 @@ void ResetPlayerColorAvailability() {
 }
 
 RVA(0x000db200, 0x51)
-i32 GruntzPlayer::TrySetColor(ColorTint color) {
+i32 CPlayerSlot::TrySetColor(ColorTint color) {
     if (m_color == color) {
         return 1;
     }
@@ -331,7 +331,7 @@ i32 IsPlayerColorAvailable(ColorTint color) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000db2f0, 0x2b)
-i32 GruntzPlayer::Deactivate() {
+i32 CPlayerSlot::Deactivate() {
     if (m_active == false) {
         return 0;
     }

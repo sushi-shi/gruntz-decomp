@@ -44,17 +44,17 @@ GZ_ENUM_CONST_BEGIN(GruntIdleVariant)
     GRUNT_IDLE_VARIANT_SECONDARY = 2
 GZ_ENUM_CONST_END(GruntIdleVariant)
 
-class CAnimationSequence;
+class CAni;
 
 class SoundSample;
 
-class SoundBuffer;
+class CDirectSoundBuffer;
 
-struct SoundCue;
+class CSound;
 
 typedef struct tagRECT CCueRect;
 
-class CVoiceManager;
+class CVoiceMgr;
 
 CString __stdcall operator+(const char* lhs, const CString& rhs);
 CString __stdcall operator+(const CString& lhs, const char* rhs);
@@ -117,9 +117,9 @@ struct CGruntDirectionData {
         DoubleVector2 m_step;
     } m_motion;
 
-    i32 Save(class CFileMemBase* ar);
+    i32 Save(class CArchiver* ar);
 
-    i32 Load(class CFileMemBase* ar);
+    i32 Load(class CArchiver* ar);
 };
 
 extern u32 g_gruntSpawnClock;
@@ -235,7 +235,7 @@ public:
         OnObjectRemoved();
     }
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x0000f2a0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -471,14 +471,14 @@ public:
     i32 m_reserved1ac;
     i32 m_reserved1b0;
     i32 m_reserved1b4;
-    CWwdSpriteObject* m_selectedSprite;
-    CWwdSpriteObject* m_toySprite;
+    CSprite* m_selectedSprite;
+    CSprite* m_toySprite;
     CString m_animSetName;
-    CWwdSpriteObject* m_healthSprite;
-    CWwdSpriteObject* m_staminaSprite;
-    CWwdSpriteObject* m_toyTimeSprite;
-    CWwdSpriteObject* m_wingzTimeSprite;
-    CWwdSpriteObject* m_powerupSprite;
+    CSprite* m_healthSprite;
+    CSprite* m_staminaSprite;
+    CSprite* m_toyTimeSprite;
+    CSprite* m_wingzTimeSprite;
+    CSprite* m_powerupSprite;
     b32 m_selected;
     Coord m_reserved1dc;
     b32 m_busy;
@@ -515,11 +515,11 @@ public:
     PickupType m_powerupType;
     b32 m_entranceArmed;
 
-    class CTriggerMgr* m_triggerMgr;
+    class CGruntMgr* m_triggerMgr;
     i32 m_selectionClickCount;
 
-    ClockInterval m_selectionClickResetTimer;
-    ClockInterval m_holdTiming;
+    CTimer m_selectionClickResetTimer;
+    CTimer m_holdTiming;
     Coord m_arrivalTargetPx;
 
     RECT m_reachRect;
@@ -547,7 +547,7 @@ public:
     Coord m_unusedBattleCell; // invalidated with arrival/defender cells; never read
     Coord m_defenderPx;
 
-    ClockInterval m_arrivalRerollTiming;
+    CTimer m_arrivalRerollTiming;
     b32 m_hasExtent;
 
     CPtrList m_coordList;
@@ -653,16 +653,16 @@ public:
         m_blockedVoicePending = pending;
     }
 
-    CAnimationSequence* m_poseWalk;
-    CAnimationSequence* m_poseAttack[2];
-    CAnimationSequence* m_poseAttackIdle;
-    CAnimationSequence* m_poseStruck[2];
-    CAnimationSequence* m_poseIdle[5];
-    CAnimationSequence* m_poseDeath;
-    CAnimationSequence* m_poseToy[3];
-    CAnimationSequence* m_poseItem[2];
+    CAni* m_poseWalk;
+    CAni* m_poseAttack[2];
+    CAni* m_poseAttackIdle;
+    CAni* m_poseStruck[2];
+    CAni* m_poseIdle[5];
+    CAni* m_poseDeath;
+    CAni* m_poseToy[3];
+    CAni* m_poseItem[2];
 
-    CAnimationSequence* m_pickupAnimation;
+    CAni* m_pickupAnimation;
     Coord m_reserved3dc;
     Coord m_toolTargetTile;
     i32 m_health;
@@ -676,8 +676,8 @@ public:
     i32 m_reserved418;
     u32 m_timePerTile;
     b32 m_guarding;
-    SoundBuffer* m_vehicleLoopSound;
-    SoundBuffer* m_powerupLoopSound;
+    CDirectSoundBuffer* m_vehicleLoopSound;
+    CDirectSoundBuffer* m_powerupLoopSound;
     i32 m_reserved42c;
     i32 m_reserved430;
     i32 m_startingItemId;
@@ -701,22 +701,22 @@ public:
 
     CGruntDirectionData m_directionData[9];
 
-    ClockInterval m_toyTiming;
-    ClockInterval m_idleDelayTiming;
-    ClockInterval m_idleWindowTiming;
-    ClockInterval m_entranceTiming;
-    ClockInterval m_flashTiming;
-    ClockInterval m_attackTiming;
-    ClockInterval m_combatTiming;
-    ClockInterval m_hudRetireTiming;
-    ClockInterval m_wingzTiming;
-    ClockInterval m_powerupTiming;
-    ClockInterval m_shimmerTiming;
-    ClockInterval m_walkVoiceTiming;
+    CTimer m_toyTiming;
+    CTimer m_idleDelayTiming;
+    CTimer m_idleWindowTiming;
+    CTimer m_entranceTiming;
+    CTimer m_flashTiming;
+    CTimer m_attackTiming;
+    CTimer m_combatTiming;
+    CTimer m_hudRetireTiming;
+    CTimer m_wingzTiming;
+    CTimer m_powerupTiming;
+    CTimer m_shimmerTiming;
+    CTimer m_walkVoiceTiming;
     i32 m_reserved8d0;
 
     CGrunt() : CMovingLogic(CUserLogic::INLINE_BASE) {}
-    CGrunt(CGameObject* owner);
+    CGrunt(CDynamic* owner);
 
     void BuildImageSetNames(i32 toyMode, i32 mobileToy);
     void ResetIdleAnimation(i32 refreshFrame, i32 chooseIdleVariant, i32 playVoiceCue);
@@ -763,9 +763,9 @@ public:
 
     void EnsureVehicleLoopSound(const char* key);
     i32 UpdateScrollUseAnimation();
-    i32 Save(CFileMemBase* ar);
+    i32 Save(CArchiver* ar);
 
-    i32 LoadStateRecord(CFileMemBase* ar);
+    i32 LoadStateRecord(CArchiver* ar);
     i32 Select();
     void StopVehicleLoopSound();
     void StopPowerupLoopSound();
@@ -798,7 +798,7 @@ public:
 
     inline void SelectCombatHitCue(
         CGruntzMgr* reg,
-        SoundCue*& cue,
+        CSound*& cue,
         PickupType attackKind,
         i32 struckPose,
         PickupType attackerPowerupType
@@ -910,7 +910,7 @@ public:
     i32 SetCarriedToy(PickupType toyType);
 
     i32 Place(
-        class CTriggerMgr* board,
+        class CGruntMgr* board,
         i32 playerIndex,
         i32 unitIndex,
         PickupType colorIndex,

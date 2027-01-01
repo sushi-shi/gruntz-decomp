@@ -17,17 +17,17 @@
 #include <strstrea.h>
 
 RVA(0x0016e4c0, 0xf)
-i32 DispatchLogicHit(CGameObject* obj) {
+i32 DispatchLogicHit(CDynamic* obj) {
     return obj->GetLogicRecord()->UserLogic()->AdvanceAnimation();
 }
 
 RVA(0x0016e4d0, 0xf)
-i32 DispatchLogicAttack(CGameObject* obj) {
+i32 DispatchLogicAttack(CDynamic* obj) {
     return obj->GetLogicRecord()->UserLogic()->StepAttackFire();
 }
 
 RVA(0x0016e4e0, 0xf)
-i32 DispatchLogicBump(CGameObject* obj) {
+i32 DispatchLogicBump(CDynamic* obj) {
     return obj->GetLogicRecord()->UserLogic()->RecordFrameTick();
 }
 
@@ -58,10 +58,10 @@ zDArray<CString> g_typeColl(0x7d0, 0x7da);
 
 RVA(0x0016e7f0, 0x1cf)
 i32 CUserLogic::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     if (ar == NULL) {
         return 0;
@@ -81,7 +81,7 @@ i32 CUserLogic::SerializeDispatch(
             ar->Read(&g_logicTypesRegistered, sizeof(g_logicTypesRegistered));
             ar->Read(&m_previousAnimationActId, sizeof(m_previousAnimationActId));
             m_logicObject = object;
-            m_object = static_cast<CWwdSpriteObject*>(object);
+            m_object = static_cast<CSprite*>(object);
             m_logicRecord = object->GetLogicRecord();
             m_deferredCallback = NULL;
             m_gatedCallback = NULL;

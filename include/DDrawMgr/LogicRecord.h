@@ -13,18 +13,18 @@
 #include <stddef.h>
 
 class CUserLogic;
-class CFileMemBase;
+class CArchiver;
 class CAmbientPosSound;
 
-struct CGameObject;
+class CDynamic;
 
-typedef i32(__cdecl* LogicRecordDispatchFn)(CGameObject* obj);
+typedef i32(__cdecl* LogicRecordDispatchFn)(CDynamic* obj);
 
-class CGameWorld;
+class CWap;
 
-struct CLogicRecord : public CWapObj {
-
-    virtual ~CLogicRecord() OVERRIDE;
+class CLogic : public CWapObj {
+public:
+    virtual ~CLogic() OVERRIDE;
     virtual i32 IsLoaded() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
@@ -32,11 +32,11 @@ struct CLogicRecord : public CWapObj {
 
     virtual i32 Init(LogicRecordDispatchFn dispatch, i32 flags);
 
-    CLogicRecord() {}
+    CLogic() {}
 
-    CLogicRecord(CGameWorld* owner, i32 id, i32 logicFlags);
+    CLogic(CWap* owner, i32 id, i32 logicFlags);
 
-    CLogicRecord(CGameWorld* owner, i32 id) : CWapObj(owner, id, 0, CWapObj::NO_SEED) {
+    CLogic(CWap* owner, i32 id) : CWapObj(owner, id, 0, CWapObj::NO_SEED) {
         ResetLogicFields();
     }
 
@@ -52,11 +52,10 @@ struct CLogicRecord : public CWapObj {
 
     i32 Consume(i32 amount);
 
-    i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object);
+    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object);
     i32 CacheTargetId(void* context);
-    i32 Save(CFileMemBase* archive);
-    i32 Load(CFileMemBase* archive);
+    i32 Save(CArchiver* archive);
+    i32 Load(CArchiver* archive);
 
     i32 ResolveTarget(void* context);
 
@@ -72,7 +71,7 @@ struct CLogicRecord : public CWapObj {
         return m_dispatch;
     }
 
-    i32 Dispatch(CGameObject* object) const {
+    i32 Dispatch(CDynamic* object) const {
         return m_dispatch(object);
     }
 
@@ -175,7 +174,7 @@ struct CLogicRecord : public CWapObj {
     i32 m_reserved164;
     CAmbientPosSound* m_positionedSound;
     i32 m_reserved16c;
-    CGameObject* m_target;
+    CDynamic* m_target;
     i32 m_targetId;
     u32 m_payloadSize;
 };

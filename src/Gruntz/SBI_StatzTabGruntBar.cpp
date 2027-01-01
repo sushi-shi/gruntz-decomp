@@ -35,8 +35,8 @@ GZ_ENUM_CONST_END(SelectedBarFrame)
 // @early-stop
 RVA(0x000ea1f0, 0x1fa)
 b32 CSBI_StatzTabGruntBar::Initialize(
-    CStatusBarMgr* owner,
-    CGameWorld* world,
+    CGruntzStatusBar* owner,
+    CWap* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
@@ -120,7 +120,7 @@ b32 CSBI_StatzTabGruntBar::Refresh(i32) {
 
 RVA(0x000ea4e0, 0x172)
 b32 CSBI_StatzTabGruntBar::Render() {
-    CRenderBuffer* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
         m_healthBackgroundImage->RenderFrame(
@@ -216,7 +216,7 @@ b32 CSBI_StatzTabGruntBar::UpdateIcons() {
     b32 iconsChanged = false;
     i32 playerIndex = m_playerIndex;
     i32 unitIndex = m_unitIndex;
-    CTriggerMgr* triggerMgr = g_gameReg->GetTriggerMgr();
+    CGruntMgr* triggerMgr = g_gameReg->GetTriggerMgr();
     CGrunt* unit = triggerMgr->UnitAt(playerIndex, unitIndex);
 
     i32 healthIconIndex;
@@ -309,7 +309,7 @@ b32 CSBI_StatzTabGruntBar::UpdateIcons() {
 
 RVA(0x000ea990, 0xa72)
 b32 CSBI_StatzTabGruntBar::SerializeFields(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
@@ -317,7 +317,7 @@ b32 CSBI_StatzTabGruntBar::SerializeFields(
     if (ar == NULL) {
         return false;
     }
-    CGameWorld* world = g_gameReg->World();
+    CWap* world = g_gameReg->World();
     if (world == NULL) {
         return false;
     }

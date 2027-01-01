@@ -24,10 +24,10 @@ GZ_ENUM_FORWARD(GruntDirection);
 
 extern RECT g_bootyStatValueRects[8];
 
-struct SoundCue;
-class CMoviePlayer;
-struct CGameObject;
-class CWwdSpriteObject;
+class CSound;
+class CSmackMgr;
+class CDynamic;
+class CSprite;
 
 class CMenuState : public CState {
     inline void HandleControllerInput();
@@ -64,7 +64,7 @@ public:
 
     CMenuTree* m_menuTree;
     i32 m_activateCueDurationMs;
-    SoundCue* m_menuMusicCue;
+    CSound* m_menuMusicCue;
 
     void BuildVersionString(CRect r);
 };
@@ -128,7 +128,7 @@ public:
     double m_scrollStep;
     b32 m_videoPlaying;
     i32 m_reserved20c; // 1 in init, 2 in credits; never read
-    CMoviePlayer* m_videoHandle;
+    CSmackMgr* m_videoHandle;
 
     i32 InitAttractTitle();
 
@@ -202,7 +202,7 @@ public:
     b32 m_completionHintHandled;
     BootySeqPhase m_sequencePhase;
 
-    ClockInterval m_frameTiming;
+    CTimer m_frameTiming;
     b32 m_showAreaSummary;
     b32 m_showCampaignSecret;
 
@@ -211,30 +211,30 @@ public:
     i32 m_pieceOrbitAngle;
     i32 m_pieceOrbitX;
     i32 m_pieceOrbitY;
-    CWwdSpriteObject* m_warpStonePieceSprites[4];
+    CSprite* m_warpStonePieceSprites[4];
 
-    CWwdSpriteObject* m_warpStoneGlitterSprite;
+    CSprite* m_warpStoneGlitterSprite;
     b32 m_completionTitleVisible;
 
-    CWwdSpriteObject* m_sprintSprites[8];
+    CSprite* m_sprintSprites[8];
 
-    CWwdSpriteObject* m_bombSprites[8];
-    CWwdSpriteObject* m_goKartSprites[8];
-    CWwdSpriteObject* m_explosionSprites[8];
+    CSprite* m_bombSprites[8];
+    CSprite* m_goKartSprites[8];
+    CSprite* m_explosionSprites[8];
 
     i32 m_readyFlags[8];
     i32 m_statLabelVisible[8];
     i32 m_statRowIndex;
-    CWwdSpriteObject* m_letterPlaceholderSprites[4];
-    CWwdSpriteObject* m_letterRevealSprites[WARPLETTER_COUNT];
+    CSprite* m_letterPlaceholderSprites[4];
+    CSprite* m_letterRevealSprites[WARPLETTER_COUNT];
     i32 m_warpLetterIndex;
     b32 m_letterRevealStarted;
     b32 m_missingLetterSoundStarted;
     b32 m_completionHintVisible;
 
-    CWwdSpriteObject* m_bootyPerfectSprite;
+    CSprite* m_bootyPerfectSprite;
 
-    CWwdSpriteObject* m_statIcons[8];
+    CSprite* m_statIcons[8];
 };
 
 class CMultiBootyState : public CState {
@@ -276,16 +276,16 @@ public:
     // @identity-TODO: construction and activation zero this word; no semantic read.
     i32 m_reserved1b4;
     BootySeqPhase m_sequenceState;
-    CWwdSpriteObject* m_puddleSprites[4];
-    CWwdSpriteObject* m_gruntSprites[4];
-    CWwdSpriteObject* m_toolIcons[4];
-    CWwdSpriteObject* m_toyIcons[4];
-    CWwdSpriteObject* m_timedPowerupIcons[4];
-    CWwdSpriteObject* m_curseIcons[4];
-    CWwdSpriteObject* m_tabSprites[4];
-    CWwdSpriteObject* m_flagSprites[4];
-    CWwdSpriteObject* m_winnerWarlordSprite;
-    CWwdSpriteObject* m_winnerFortSprite;
+    CSprite* m_puddleSprites[4];
+    CSprite* m_gruntSprites[4];
+    CSprite* m_toolIcons[4];
+    CSprite* m_toyIcons[4];
+    CSprite* m_timedPowerupIcons[4];
+    CSprite* m_curseIcons[4];
+    CSprite* m_tabSprites[4];
+    CSprite* m_flagSprites[4];
+    CSprite* m_winnerWarlordSprite;
+    CSprite* m_winnerFortSprite;
 };
 
 #endif // SRC_GRUNTZ_GAMEMODE_H

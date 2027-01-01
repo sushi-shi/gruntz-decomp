@@ -21,14 +21,14 @@ public:
     }
     RVA(0x00012e20, 0x47)
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
 
 public:
     CExplosion() {}
-    CExplosion(CGameObject* obj);
+    CExplosion(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
 

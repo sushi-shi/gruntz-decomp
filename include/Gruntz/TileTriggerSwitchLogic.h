@@ -10,12 +10,12 @@
 
 #include <string.h>
 
-class CTileTriggerContainer;
+class CTriggerMgr;
 
 class CTileTriggerSwitchLogic {
 public:
     virtual b32 Setup(
-        CTileTriggerContainer* owner,
+        CTriggerMgr* owner,
         TrigLogicId typeId,
         i32 tileX,
         i32 tileY,
@@ -27,7 +27,7 @@ public:
 
     RVA(0x00110460, 0x64)
     virtual b32 BuildSmall(
-        CTileTriggerContainer* owner,
+        CTriggerMgr* owner,
         TrigLogicId typeId,
         i32 tileX,
         i32 tileY,
@@ -58,9 +58,9 @@ public:
     b32 AreMultiSwitchLinksActive();
     b32 AreCheckpointSwitchLinksActive();
 
-    b32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    b32 SaveState(CFileMemBase* s);
-    b32 LoadState(CFileMemBase* s);
+    b32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 SaveState(CArchiver* s);
+    b32 LoadState(CArchiver* s);
 
     i32 GetTileX() const {
         return m_tileX;
@@ -70,7 +70,7 @@ public:
         return m_tileY;
     }
 
-    void SetOwner(CTileTriggerContainer* owner) {
+    void SetOwner(CTriggerMgr* owner) {
         m_owner = owner;
     }
 
@@ -98,7 +98,7 @@ public:
     i32 m_reserved1c;
     b32 m_initialized;
 
-    CTileTriggerContainer* m_owner;
+    CTriggerMgr* m_owner;
     i32 m_requiredPickupType;
     i32 m_linkedSwitchKeys[TILE_TRIGGER_SWITCH_MAX];
 };
@@ -138,7 +138,7 @@ public:
     CCheckpointTriggerSwitchLogic();
 
     virtual b32 BuildSmall(
-        CTileTriggerContainer* owner,
+        CTriggerMgr* owner,
         TrigLogicId typeId,
         i32 tileX,
         i32 tileY,

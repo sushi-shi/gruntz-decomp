@@ -6,12 +6,12 @@
 #include <Gruntz/SpawnList.h>
 #include <Ints.h>
 
-class CGameWorld;
+class CWap;
 class CRezDir;
 
-class CAreaMgr {
+class CInitLevel {
 public:
-    CAreaMgr();
+    CInitLevel();
 
     void Reset();
 
@@ -19,12 +19,12 @@ public:
 
     b32 IsSameWorld(i32 levelIndex);
 
-    ~CAreaMgr();
+    ~CInitLevel();
 
-    i32 LoadObjectResources(CGameWorld* surfaceMgr, CRezDir* src);
-    i32 LoadObjectImageResources(CGameWorld* surfaceMgr, CRezDir* src);
-    i32 LoadObjectSoundResources(CGameWorld* surfaceMgr, CRezDir* src);
-    i32 LoadObjectAnimResources(CGameWorld* surfaceMgr, CRezDir* src);
+    i32 LoadObjectResources(CWap* surfaceMgr, CRezDir* src);
+    i32 LoadObjectImageResources(CWap* surfaceMgr, CRezDir* src);
+    i32 LoadObjectSoundResources(CWap* surfaceMgr, CRezDir* src);
+    i32 LoadObjectAnimResources(CWap* surfaceMgr, CRezDir* src);
 
     i32 InitializeArea1Stage1();
     i32 InitializeArea1Stage2();
@@ -71,7 +71,7 @@ public:
     CResourceNameList m_objectResources;
 };
 
-extern CAreaMgr g_areaMgr;
-extern CAreaMgr* g_pAreaMgr;
+extern CInitLevel g_areaMgr;
+extern CInitLevel* g_pAreaMgr;
 
 #endif // SRC_GRUNTZ_AREAMGR_H

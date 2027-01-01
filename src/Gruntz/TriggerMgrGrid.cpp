@@ -56,7 +56,7 @@
 #include <stddef.h>
 
 RVA(0x0006b640, 0x2f)
-b32 CTriggerMgr::SetWorld(CGameWorld* world) {
+b32 CGruntMgr::SetWorld(CWap* world) {
     if (world == NULL) {
         return false;
     }
@@ -68,8 +68,8 @@ b32 CTriggerMgr::SetWorld(CGameWorld* world) {
 }
 
 RVA(0x0006b680, 0x39)
-void CTriggerMgr::Cleanup() {
-    CActionOptionsMenuBar* menu = m_actionOptionsMenu;
+void CGruntMgr::Cleanup() {
+    CActionOptions* menu = m_actionOptionsMenu;
     if (menu != NULL) {
         menu->Clear();
         delete menu;
@@ -81,7 +81,7 @@ void CTriggerMgr::Cleanup() {
 
 // @early-stop
 RVA(0x0006b6d0, 0x434)
-i32 CTriggerMgr::SpawnGrunt(
+i32 CGruntMgr::SpawnGrunt(
     i32 playerIndex,
     i32 x,
     i32 y,
@@ -143,7 +143,7 @@ i32 CTriggerMgr::SpawnGrunt(
             goto fail;
         }
 
-        CWwdSpriteObject* sprite =
+        CSprite* sprite =
             m_world->ChildGroup()
                 ->CreateSprite(0, x, y, z, "Grunt", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
         if (sprite == NULL) {
@@ -249,7 +249,7 @@ i32 CTriggerMgr::SpawnGrunt(
             }
 
             if (mode == GRUNT_ENTRANCE_WORMHOLE) {
-                CWwdSpriteObject* hole =
+                CSprite* hole =
                     m_world->ChildGroup()
                         ->CreateSprite(0, x, y, 0, "Wormhole", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
                 if (hole == NULL) {
@@ -283,7 +283,7 @@ fail:
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0006bc20, 0x6f)
-b32 CTriggerMgr::StartUnitDeathForObject(
+b32 CGruntMgr::StartUnitDeathForObject(
     CGrunt* unit,
     i32 playerSelector,
     GruntDeathType deathType,
@@ -308,7 +308,7 @@ b32 CTriggerMgr::StartUnitDeathForObject(
 }
 
 RVA(0x0006bcb0, 0x6a)
-b32 CTriggerMgr::StartUnitDeath(
+b32 CGruntMgr::StartUnitDeath(
     i32 playerIndex,
     i32 unitIndex,
     GruntDeathType deathType,
@@ -332,7 +332,7 @@ b32 CTriggerMgr::StartUnitDeath(
 }
 
 RVA(0x0006bd40, 0xb3)
-b32 CTriggerMgr::RemovePlayerUnitsImmediately(i32 playerSelector) {
+b32 CGruntMgr::RemovePlayerUnitsImmediately(i32 playerSelector) {
     i32 firstPlayerIndex, lastPlayerIndex;
     if (playerSelector == PLAYER_SLOT_ALL) {
         firstPlayerIndex = 0;
@@ -361,7 +361,7 @@ b32 CTriggerMgr::RemovePlayerUnitsImmediately(i32 playerSelector) {
 }
 
 RVA(0x0006be30, 0x47)
-CGrunt* CTriggerMgr::PickGruntAtScreenPoint(
+CGrunt* CGruntMgr::PickGruntAtScreenPoint(
     i32 screenX,
     i32 screenY,
     i32* outPlayerIndex,
@@ -376,7 +376,7 @@ CGrunt* CTriggerMgr::PickGruntAtScreenPoint(
 }
 
 RVA(0x0006bea0, 0xe2)
-CGrunt* CTriggerMgr::PickGruntAtWorldPoint(
+CGrunt* CGruntMgr::PickGruntAtWorldPoint(
     i32 worldX,
     i32 worldY,
     i32* outPlayerIndex,
@@ -396,7 +396,7 @@ CGrunt* CTriggerMgr::PickGruntAtWorldPoint(
         for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
             CGrunt* grunt = units[unitIndex];
             if (grunt != NULL && grunt->IsEntranceCommitted() != false) {
-                CWwdSpriteObject* object = grunt->GetSpriteObject();
+                CSprite* object = grunt->GetSpriteObject();
                 if (object->GetFrameImage() != NULL) {
                     RECT hitBox;
                     hitBox.left = object->m_screenX - GRUNT_PICK_HALF_PX;
@@ -420,7 +420,7 @@ CGrunt* CTriggerMgr::PickGruntAtWorldPoint(
 }
 
 RVA(0x0006bfd0, 0x106)
-b32 CTriggerMgr::SelectUnit(i32 playerIndex, i32 unitIndex, b32 extendSelection, b32 keepSelected) {
+b32 CGruntMgr::SelectUnit(i32 playerIndex, i32 unitIndex, b32 extendSelection, b32 keepSelected) {
     CGrunt* grunt = UnitAt(playerIndex, unitIndex);
     if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
         return false;
@@ -450,7 +450,7 @@ b32 CTriggerMgr::SelectUnit(i32 playerIndex, i32 unitIndex, b32 extendSelection,
 
 // @early-stop
 RVA(0x0006c130, 0xe38)
-b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
+b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
 
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
 
@@ -857,7 +857,7 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
 
 // @early-stop
 RVA(0x0006d300, 0x5db)
-b32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
+b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     CGameLevel* view = m_world->GetLevel();
     TileCollisionKind kind;
@@ -1024,7 +1024,7 @@ b32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
 }
 
 RVA(0x0006da60, 0x27)
-void CTriggerMgr::EnqueueGuardBegin(i32 playerIndex, i32 unitIndex) {
+void CGruntMgr::EnqueueGuardBegin(i32 playerIndex, i32 unitIndex) {
     g_gameReg->GetCommandMgr()->EnqueueSingle(
         true,
         playerIndex,
@@ -1038,7 +1038,7 @@ void CTriggerMgr::EnqueueGuardBegin(i32 playerIndex, i32 unitIndex) {
 }
 
 RVA(0x0006daa0, 0x27)
-void CTriggerMgr::EnqueueGuardEnd(i32 playerIndex, i32 unitIndex) {
+void CGruntMgr::EnqueueGuardEnd(i32 playerIndex, i32 unitIndex) {
     g_gameReg->GetCommandMgr()->EnqueueSingle(
         true,
         playerIndex,
@@ -1052,7 +1052,7 @@ void CTriggerMgr::EnqueueGuardEnd(i32 playerIndex, i32 unitIndex) {
 }
 
 RVA(0x0006dae0, 0x4f9)
-i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
+i32 CGruntMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     i32 hitPlayerIndex;
     i32 hitUnitIndex;
     CGrunt* grunt = UnitAt(playerIndex, unitIndex);
@@ -1063,7 +1063,7 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
     i32 cellTileY = grunt->LastTilePx().m_y >> TILE_SHIFT_PX;
     i32 argTileX = worldX >> TILE_SHIFT_PX;
     i32 argTileY = worldY >> TILE_SHIFT_PX;
-    CGameObject* o = grunt->GetSpriteObject();
+    CDynamic* o = grunt->GetSpriteObject();
     if (o->m_screenX != grunt->m_lastTilePx.m_x) {
         goto outOfRange;
     }
@@ -1218,7 +1218,7 @@ outOfRange:
     }
 
 RVA(0x0006e120, 0x552)
-i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
+i32 CGruntMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     Coord destination;
     CGrunt* hit;
     i32 scrollSpell;
@@ -1230,7 +1230,7 @@ i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY
     i32 argTileY = worldY >> TILE_SHIFT_PX;
     i32 cellTileX = grunt->LastTilePx().m_x >> TILE_SHIFT_PX;
     i32 cellTileY = grunt->LastTilePx().m_y >> TILE_SHIFT_PX;
-    CGameObject* o = grunt->m_object;
+    CDynamic* o = grunt->m_object;
     if (o->m_screenX != grunt->LastTilePx().m_x) {
         goto outOfRange;
     }
@@ -1308,7 +1308,7 @@ i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY
         grunt->SetCarriedToy(PICKUP_NONE);
 
         if (hit->GetPlayerIndex() != playerIndex) {
-            CGameObject* obj = grunt->m_object;
+            CDynamic* obj = grunt->m_object;
             i32 sy = obj->m_screenY;
             i32 sx = obj->m_screenX;
             RECT* vr = g_gameReg->World()->m_level->m_mainPlane->GetPlaneViewRect();
@@ -1324,13 +1324,13 @@ outOfRange:
 }
 
 RVA(0x0006e7e0, 0x5)
-CGrunt* CTriggerMgr::FindAtPixel(i32 x, i32 y) {
+CGrunt* CGruntMgr::FindAtPixel(i32 x, i32 y) {
     return NULL;
 }
 
 // @early-stop
 RVA(0x0006e800, 0x189)
-b32 CTriggerMgr::MoveUnitTo(
+b32 CGruntMgr::MoveUnitTo(
     i32 playerIndex,
     i32 unitIndex,
     i32 worldX,
@@ -1361,7 +1361,7 @@ b32 CTriggerMgr::MoveUnitTo(
 }
 
 RVA(0x0006ea00, 0x125)
-void CTriggerMgr::CheckWarpStoneExit(i32 x, i32 y, RECT* tileExtents) {
+void CGruntMgr::CheckWarpStoneExit(i32 x, i32 y, RECT* tileExtents) {
     i32 playerIndex;
     i32 unitIndex;
     CGrunt* grunt = FindGruntInArea(x, y, tileExtents, &playerIndex, &unitIndex, NULL);

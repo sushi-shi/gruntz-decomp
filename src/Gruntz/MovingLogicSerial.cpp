@@ -12,7 +12,7 @@ DATA(0x001f04b8)
 const double g_movingLogicMax = 2147483646.0;
 
 RVA(0x0016cdd0, 0x22f)
-ostream& WriteCurve(ostream& accum, const CMotionState& c) {
+ostream& WriteCurve(ostream& accum, const CMotionMgr& c) {
     accum << c.m_time;
     accum << c.m_deltaTime;
     accum << c.m_acceleration.m_x;
@@ -47,7 +47,7 @@ ostream& WriteCurve(ostream& accum, const CMotionState& c) {
 }
 
 RVA(0x0016d000, 0x189)
-istream& ReadCurve(istream& accum, CMotionState& c) {
+istream& ReadCurve(istream& accum, CMotionMgr& c) {
     accum >> c.m_time;
     accum >> c.m_deltaTime;
     accum >> c.m_acceleration.m_x;

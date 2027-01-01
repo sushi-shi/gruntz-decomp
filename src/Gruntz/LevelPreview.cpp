@@ -67,7 +67,7 @@ i32 CPreviewState::LoadPreviewAssets(CGruntzMgr* gameManager, i32 levelIndex, i3
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de140, 0x33)
 void CPreviewState::ReleasePreviewAssets() {
-    SoundCueRegistry* soundRegistry = m_world->SoundRegistry();
+    CSoundMgr* soundRegistry = m_world->SoundRegistry();
     if (soundRegistry->GetSoundStream() != NULL) {
         soundRegistry->GetSoundStream()->StopAllStreams();
     }
@@ -124,14 +124,7 @@ i32 CPreviewState::RestorePreviewGraphics() {
     }
     while (ShowCursor(false) >= 0) {
     }
-    i32 result = LoadTitlePage(
-        static_cast<const char*>(m_currentPreviewName),
-        0,
-        0,
-        0,
-        0,
-        true
-    );
+    i32 result = LoadTitlePage(static_cast<const char*>(m_currentPreviewName), 0, 0, 0, 0, true);
     FadeSineToBuffer(0x50, 0x3e8, 0, true);
     return result;
 }
@@ -145,14 +138,7 @@ i32 CPreviewState::RedrawPreview() {
     }
     while (ShowCursor(false) >= 0) {
     }
-    i32 result = LoadTitlePage(
-        static_cast<const char*>(m_currentPreviewName),
-        0,
-        0,
-        0,
-        0,
-        true
-    );
+    i32 result = LoadTitlePage(static_cast<const char*>(m_currentPreviewName), 0, 0, 0, 0, true);
     FadeSineToBuffer(0x50, 0x3e8, 0, true);
     return result;
 }
@@ -188,15 +174,7 @@ void CPreviewState::ShowNextPreviewScreen() {
     sprintf(resourceKey, "\\SCREENZ\\%s", static_cast<const char*>(m_currentPreviewName));
     StateResources()->GetRezFromPath(resourceKey, IMGTAG_XCP);
     b32 failed = false;
-    if (LoadTitlePage(
-            static_cast<const char*>(m_currentPreviewName),
-            0,
-            0,
-            0,
-            0,
-            true
-        )
-        == 0) {
+    if (LoadTitlePage(static_cast<const char*>(m_currentPreviewName), 0, 0, 0, 0, true) == 0) {
         failed = true;
     } else {
         PlayRegistryCueIfElapsed(m_world->SoundRegistry(), "GAME_TELEPORTEROPEN");

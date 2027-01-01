@@ -32,7 +32,7 @@
 #include <ddraw.h>
 
 RVA(0x000a32c0, 0x72)
-i32 CMinimap::Init(CGruntzMgr* gameMgr, i32 refreshIntervalMs) {
+i32 CMiniMap::Init(CGruntzMgr* gameMgr, i32 refreshIntervalMs) {
     if (gameMgr == NULL) {
         return 0;
     }
@@ -52,7 +52,7 @@ i32 CMinimap::Init(CGruntzMgr* gameMgr, i32 refreshIntervalMs) {
 }
 
 RVA(0x000a3360, 0x29)
-void CMinimap::Reset() {
+void CMiniMap::Reset() {
     FreeSurface();
     m_gameMgr = NULL;
     m_triggerMgr = NULL;
@@ -65,7 +65,7 @@ void CMinimap::Reset() {
 }
 
 RVA(0x000a33a0, 0x23)
-void CMinimap::FreeSurface() {
+void CMiniMap::FreeSurface() {
     if (m_world != NULL && m_surface != NULL) {
         m_world->GetDeviceManager()->RemoveSurface(m_surface);
         m_surface = NULL;
@@ -73,7 +73,7 @@ void CMinimap::FreeSurface() {
 }
 
 RVA(0x000a33e0, 0x55)
-i32 CMinimap::AllocSurface() {
+i32 CMiniMap::AllocSurface() {
     if (m_mapMgr == NULL) {
         return 0;
     }
@@ -82,7 +82,7 @@ i32 CMinimap::AllocSurface() {
     }
     FreeSurface();
     CGruntzMapMgr* mapMgr = m_mapMgr;
-    CGameWorld* world = m_world;
+    CWap* world = m_world;
 
     SIZE
     size = mapMgr->GetGridSize();
@@ -95,7 +95,7 @@ i32 CMinimap::AllocSurface() {
     return 1;
 }
 
-inline void CMinimap::GetTileColor(i32 tileId, u16& color) {
+inline void CMiniMap::GetTileColor(i32 tileId, u16& color) {
     if (static_cast<u32>(tileId) >= MINIMAP_TILE_COLOR_COUNT) {
         color = 0;
     } else {
@@ -104,7 +104,7 @@ inline void CMinimap::GetTileColor(i32 tileId, u16& color) {
 }
 
 RVA(0x000a3460, 0x2f3)
-i32 CMinimap::Refresh(i32 elapsedMs, b32 forceRefresh) {
+i32 CMiniMap::Refresh(i32 elapsedMs, b32 forceRefresh) {
     if (forceRefresh == false) {
 
         CountDown(m_refreshRemaining, static_cast<u32>(elapsedMs));
@@ -174,7 +174,7 @@ i32 CMinimap::Refresh(i32 elapsedMs, b32 forceRefresh) {
 }
 
 RVA(0x000a3820, 0x18e)
-i32 CMinimap::Draw(CRenderBuffer* target, RECT* bounds) {
+i32 CMiniMap::Draw(CVirtPage* target, RECT* bounds) {
     if (m_surface == NULL) {
         return 0;
     }
@@ -236,7 +236,7 @@ i32 CMinimap::Draw(CRenderBuffer* target, RECT* bounds) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000a3a20, 0xe2)
-void CMinimap::DrawBorderRaw(RECT* rect, char* pixels, i32 color) {
+void CMiniMap::DrawBorderRaw(RECT* rect, char* pixels, i32 color) {
     i32 width = rect->right - rect->left + 1;
 
     u16* topPixels = Pix16(pixels + m_surface->PixelOffset(rect->left, rect->top));
@@ -269,7 +269,7 @@ void CMinimap::DrawBorderRaw(RECT* rect, char* pixels, i32 color) {
 }
 
 RVA(0x000a3b50, 0xfa)
-void CMinimap::DrawBorder(RECT* rect, CRenderBuffer* target, i32 color) {
+void CMiniMap::DrawBorder(RECT* rect, CVirtPage* target, i32 color) {
     CDDSurface* surface = target->GetSurface();
     char* pixels = static_cast<char*>(surface->Lock(NULL));
     if (pixels == NULL) {
@@ -307,7 +307,7 @@ void CMinimap::DrawBorder(RECT* rect, CRenderBuffer* target, i32 color) {
 }
 
 RVA(0x000a3c90, 0xe8)
-i32 CMinimap::SetAreaPalette(LevelArea area) {
+i32 CMiniMap::SetAreaPalette(LevelArea area) {
     if (area > AREA_LAST) {
         return 0;
     }
@@ -359,7 +359,7 @@ i32 CMinimap::SetAreaPalette(LevelArea area) {
 }
 
 RVA(0x000a3dc0, 0x85f)
-i32 CMinimap::BuildRockyRoadzPalette() {
+i32 CMiniMap::BuildRockyRoadzPalette() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x4f, 0x14, 0x01);
     u16 c01 = PackRgb16(0x63, 0x37, 0x13);
@@ -437,7 +437,7 @@ i32 CMinimap::BuildRockyRoadzPalette() {
 }
 
 RVA(0x000a4840, 0x32)
-inline void CMinimap::FillSpan(u32 x1, u32 x2, u16 color) {
+inline void CMiniMap::FillSpan(u32 x1, u32 x2, u16 color) {
     if (x1 > x2) {
         return;
     }
@@ -447,7 +447,7 @@ inline void CMinimap::FillSpan(u32 x1, u32 x2, u16 color) {
 }
 
 RVA(0x000a4890, 0x852)
-i32 CMinimap::BuildGruntziclezPalette() {
+i32 CMiniMap::BuildGruntziclezPalette() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0xe0, 0xed, 0xfe);
     u16 c01 = PackRgb16(0x89, 0x6e, 0x58);
@@ -523,7 +523,7 @@ i32 CMinimap::BuildGruntziclezPalette() {
     return 1;
 }
 RVA(0x000a5310, 0x855)
-i32 CMinimap::BuildTropiczPalette() {
+i32 CMiniMap::BuildTropiczPalette() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x4e, 0x78, 0x1c);
     u16 c01 = PackRgb16(0x23, 0x23, 0x23);
@@ -600,7 +600,7 @@ i32 CMinimap::BuildTropiczPalette() {
     return 1;
 }
 RVA(0x000a5d90, 0x825)
-i32 CMinimap::BuildHighOnSweetzPalette() {
+i32 CMiniMap::BuildHighOnSweetzPalette() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x8b, 0x9f, 0xfd);
     u16 c01 = PackRgb16(0x00, 0xc1, 0xa7);
@@ -677,7 +677,7 @@ i32 CMinimap::BuildHighOnSweetzPalette() {
 }
 // @early-stop
 RVA(0x000a67d0, 0x864)
-i32 CMinimap::BuildHighRollerzPalette() {
+i32 CMiniMap::BuildHighRollerzPalette() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x3c, 0x0e, 0x15);
     u16 c01 = PackRgb16(0x68, 0x08, 0x07);
@@ -753,7 +753,7 @@ i32 CMinimap::BuildHighRollerzPalette() {
     return 1;
 }
 RVA(0x000a7260, 0x8c0)
-i32 CMinimap::BuildHoneyPalette() {
+i32 CMiniMap::BuildHoneyPalette() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x85, 0x73, 0x6f);
     u16 c01 = PackRgb16(0x28, 0x25, 0xc8);
@@ -832,7 +832,7 @@ i32 CMinimap::BuildHoneyPalette() {
     return 1;
 }
 RVA(0x000a7d50, 0x94f)
-i32 CMinimap::BuildMiniatureMasterzPalette() {
+i32 CMiniMap::BuildMiniatureMasterzPalette() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x40, 0xb5, 0x13);
     u16 c01 = PackRgb16(0x00, 0x7a, 0x2f);
@@ -917,7 +917,7 @@ i32 CMinimap::BuildMiniatureMasterzPalette() {
     return 1;
 }
 RVA(0x000a8900, 0x926)
-i32 CMinimap::BuildSpacePalette() {
+i32 CMiniMap::BuildSpacePalette() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x5e, 0x5e, 0x5e);
     u16 c01 = PackRgb16(0x28, 0x28, 0x28);
@@ -1002,7 +1002,7 @@ i32 CMinimap::BuildSpacePalette() {
 }
 
 RVA(0x000a9480, 0x5c)
-i32 CMinimap::BeginMinimapPan(i32, i32 cursorX, i32 cursorY) {
+i32 CMiniMap::BeginMinimapPan(i32, i32 cursorX, i32 cursorY) {
     i32 cell[2];
     if (!ScreenPointToCell(cursorX, cursorY, cell, MINIMAP_SNAP_MARGIN_PX)) {
         return 0;
@@ -1020,7 +1020,7 @@ i32 CMinimap::BeginMinimapPan(i32, i32 cursorX, i32 cursorY) {
 }
 
 RVA(0x000a9500, 0x16)
-i32 CMinimap::EndMinimapPan(i32, i32, i32) {
+i32 CMiniMap::EndMinimapPan(i32, i32, i32) {
     if (m_panActive != false) {
         m_panActive = false;
     }
@@ -1031,12 +1031,12 @@ i32 CMinimap::EndMinimapPan(i32, i32, i32) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000a9530, 0x5)
-i32 CMinimap::IgnoreMinimapEvent(i32, i32, i32) {
+i32 CMiniMap::IgnoreMinimapEvent(i32, i32, i32) {
     return 0;
 }
 
 RVA(0x000a9550, 0x5b)
-i32 CMinimap::IssueMinimapCommand(i32, i32 cursorX, i32 cursorY) {
+i32 CMiniMap::IssueMinimapCommand(i32, i32 cursorX, i32 cursorY) {
     i32 cell[2];
     if (!ScreenPointToCell(cursorX, cursorY, cell, MINIMAP_SNAP_MARGIN_PX)) {
         return 0;
@@ -1054,7 +1054,7 @@ i32 CMinimap::IssueMinimapCommand(i32, i32 cursorX, i32 cursorY) {
 }
 
 RVA(0x000a95d0, 0x69)
-i32 CMinimap::ContinueMinimapPan(i32, i32 cursorX, i32 cursorY) {
+i32 CMiniMap::ContinueMinimapPan(i32, i32 cursorX, i32 cursorY) {
     if (m_panActive == false) {
         return 0;
     }
@@ -1073,7 +1073,7 @@ i32 CMinimap::ContinueMinimapPan(i32, i32 cursorX, i32 cursorY) {
 }
 
 RVA(0x000a9660, 0xca)
-i32 CMinimap::ScreenPointToCell(i32 cursorX, i32 cursorY, i32* outCell, i32 snapMargin) {
+i32 CMiniMap::ScreenPointToCell(i32 cursorX, i32 cursorY, i32* outCell, i32 snapMargin) {
     if (cursorX < m_boundsRect.left || cursorX > m_boundsRect.right || cursorY < m_boundsRect.top
         || cursorY > m_boundsRect.bottom) {
         return 0;

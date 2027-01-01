@@ -539,7 +539,7 @@ void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
     CButton* colourControl = GetColourButton(slot);
     GetMaxGruntzComboBox(slot);
     GetReadyCheck(slot);
-    GruntzPlayer* player = &m_gameManager->GetPlayer(slot);
+    CPlayerSlot* player = &m_gameManager->GetPlayer(slot);
     if (typeControl->GetCurSel() == IDX(MULTI_PLAYER_SLOT_CLOSED)) {
         if (player->IsHumanControlled() && player->IsActive()) {
             g_multiState->DropLobbyPlayer(player->GetPlayerIndex());
@@ -869,7 +869,7 @@ b32 CMultiStartDlg::UpdatePlayers(b32 force) {
     b32 localReadyFlag =
         g_multiState->m_isHost ? m_gameManager->GetPlayer(localSlot).m_ready : true;
     for (i32 slot = 0; slot < PLAYER_SLOT_COUNT; slot++) {
-        GruntzPlayer* player = &g_gameReg->GetPlayer(slot);
+        CPlayerSlot* player = &g_gameReg->GetPlayer(slot);
         if (player) {
             if (player->GetNetworkPlayerId() != g_multiState->m_localPlayerId
                 && player->IsHumanControlled() && player->IsActive()) {
@@ -988,7 +988,7 @@ void CMultiStartDlg::OnUpdate() {
     }
     if (g_latencyDisplayTick == 0) {
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
-            GruntzPlayer* player = &g_gameReg->GetPlayer(i);
+            CPlayerSlot* player = &g_gameReg->GetPlayer(i);
             CWnd* latencyValueControl;
             CWnd* latencyUnitControl;
             switch (static_cast<PlayerSlot>(i)) {
@@ -1073,7 +1073,7 @@ void CMultiStartDlg::OnUpdate() {
 
 RVA(0x000c4b30, 0x1f)
 i32 CMultiStartDlg::GetLocalSlot() {
-    GruntzPlayer* player = m_gameManager->FindPlayerByNetworkId(g_multiState->m_localPlayerId);
+    CPlayerSlot* player = m_gameManager->FindPlayerByNetworkId(g_multiState->m_localPlayerId);
     if (player == NULL) {
         return -1;
     }
@@ -1082,7 +1082,7 @@ i32 CMultiStartDlg::GetLocalSlot() {
 
 RVA(0x000c4b60, 0x77)
 b32 CMultiStartDlg::ChangeColor(i32 slot, i32 color) {
-    GruntzPlayer* player = &m_gameManager->GetPlayer(slot);
+    CPlayerSlot* player = &m_gameManager->GetPlayer(slot);
     ColorTint tint = static_cast<ColorTint>(color);
     if (g_multiState->m_isHost) {
         if (!IsPlayerColorAvailable(tint)) {
@@ -1222,7 +1222,7 @@ void CMultiStartDlg::CommitReadySelection(i32 slot) {
         return;
     }
     b32 checked = readyCheck->GetCheck();
-    GruntzPlayer* player = &g_gameReg->GetPlayer(slot);
+    CPlayerSlot* player = &g_gameReg->GetPlayer(slot);
     if (!player) {
         return;
     }

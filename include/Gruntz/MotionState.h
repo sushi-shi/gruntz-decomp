@@ -9,15 +9,15 @@
 extern const double g_movingLogicMin;
 extern const double g_movingLogicMax;
 
-class CMotionState {
+class CMotionMgr {
 public:
     enum EInlineBase {
         INLINE_BASE
     };
 
-    CMotionState();
-    CMotionState(EInlineBase);
-    ~CMotionState();
+    CMotionMgr();
+    CMotionMgr(EInlineBase);
+    ~CMotionMgr();
 
     void InitializeDefaults();
 
@@ -58,13 +58,13 @@ public:
 };
 
 RVA(0x00058ba0, 0x1)
-inline CMotionState::~CMotionState() {}
+inline CMotionMgr::~CMotionMgr() {}
 
-inline CMotionState::CMotionState(EInlineBase) {
+inline CMotionMgr::CMotionMgr(EInlineBase) {
     InitializeDefaults();
 }
 
-inline void CMotionState::InitializeDefaults() {
+inline void CMotionMgr::InitializeDefaults() {
     VEC3_SET(m_position, 0.0, 0.0, 0.0);
     VEC3_SET(m_velocity, 0.0, 0.0, 0.0);
     VEC3_SET(m_acceleration, 0.0, 0.0, 0.0);

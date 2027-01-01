@@ -8,20 +8,20 @@
 #include <Gruntz/WarpStoneFragment.h>
 #include <Ints.h>
 
-class CStatusBarMgr;
-class CFileMemBase;
+class CGruntzStatusBar;
+class CArchiver;
 
 class CImage;
 
-class CWarpStoneFly {
+class CFlyingWarpStone {
 public:
-    CWarpStoneFly();
+    CFlyingWarpStone();
 
-    i32 Init(CStatusBarMgr* owner, i32 srcX, i32 srcY, WarpStoneFragment fragment);
+    i32 Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, WarpStoneFragment fragment);
     i32 Tick(u32 dt);
     i32 Draw();
 
-    i32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 
     WarpStoneFragment m_fragment;
     i32 m_targetX;
@@ -32,7 +32,7 @@ public:
     double m_xDirection;
     double m_yDirection;
     CImage* m_frameImage;
-    CStatusBarMgr* m_owner;
+    CGruntzStatusBar* m_owner;
 };
 
 #endif // GRUNTZ_GRUNTZ_WARPSTONEFLY_H

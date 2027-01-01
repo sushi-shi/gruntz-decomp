@@ -10,7 +10,7 @@
 class CGruntToyTimeSprite : public CGruntHealthSprite {
 public:
     CGruntToyTimeSprite() {}
-    CGruntToyTimeSprite(CGameObject* obj);
+    CGruntToyTimeSprite(CDynamic* obj);
 
     RVA(0x000120e0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {

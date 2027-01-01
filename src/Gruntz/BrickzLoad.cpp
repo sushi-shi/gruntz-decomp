@@ -26,7 +26,7 @@
 
 #include <stdlib.h>
 
-static inline void MarkExitArea(CGruntzMapMgr* grid, CGameObject* obj) {
+static inline void MarkExitArea(CGruntzMapMgr* grid, CDynamic* obj) {
     i32 tileX = obj->m_screenX / TILE_SIZE_PX;
     i32 tileY = obj->m_screenY / TILE_SIZE_PX;
     for (i32 xo = -1; xo < 2; xo++) {
@@ -184,8 +184,8 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
         }
     }
 
-    CDDrawChildGroup* childGroup = g_gameReg->m_world->m_childGroup;
-    for (CGameObject* obj = childGroup->FirstChild(); obj != NULL;
+    CDynamicMgr* childGroup = g_gameReg->m_world->m_childGroup;
+    for (CDynamic* obj = childGroup->FirstChild(); obj != NULL;
          obj = g_gameReg->m_world->m_childGroup->NextChild()) {
 
         if (obj->m_logicRecord->m_dispatch == &DispatchExitTriggerLogic) {

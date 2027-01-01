@@ -11,7 +11,7 @@
 #include <Ints.h>
 #include <Wap32/WapObj.h>
 
-class CGameWorld;
+class CWap;
 
 struct WwdSnapshot {
     i32 m_id;
@@ -28,14 +28,14 @@ struct WwdSnapshot {
 class CImageSet;
 
 class CImage;
-class CRenderBuffer;
-struct SoundCue;
+class CVirtPage;
+class CSound;
 
 // @identity-TODO
 // The live callback-object snapshot branch proves slot 16, but the concrete owner
 // remains absent from RTTI, allocation sites, and the factory, whose mode-10 arm
 // returns failure without constructing an object.
-class CWwdGameObjectSerial : public CGameObject {
+class CWwdGameObjectSerial : public CDynamic {
 public:
     virtual i32 GetSerialTypeId();
 };

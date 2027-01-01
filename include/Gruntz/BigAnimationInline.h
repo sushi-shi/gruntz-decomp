@@ -20,7 +20,7 @@ template<class Logic> inline void CheckLargeAnimation(Logic* logic) {
         return;
     }
 
-    CLogicRecord* record = logic->GetSpriteObject()->GetLogicRecord();
+    CLogic* record = logic->GetSpriteObject()->GetLogicRecord();
     if (record != NULL) {
         record->ClearFlags(
             IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION) | IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE)

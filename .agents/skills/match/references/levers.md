@@ -80,7 +80,7 @@ arithmetic was handwritten.
   constructor call/expansion populations and EH states. Use `inline-model`
   measurement; never retain cost padding or forcing devices.
 - A pure register-colour row may still be missing one inline IL tuple. This
-  closed `MidiManager::GetMasterVolume` after in-body and TU probes were flat.
+  closed `CMidiMgr::GetMasterVolume` after in-body and TU probes were flat.
 
 ## 4. Local census, lifetime, scope, and creation order
 

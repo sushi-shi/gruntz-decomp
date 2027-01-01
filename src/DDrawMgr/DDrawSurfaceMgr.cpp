@@ -31,7 +31,7 @@
 #include <string.h>
 
 RVA(0x00155840, 0x41)
-CGameWorld::CGameWorld() {
+CWap::CWap() {
     m_displayBuffers = NULL;
     m_childGroup = NULL;
     m_transientDrawList = NULL;
@@ -50,26 +50,26 @@ CGameWorld::CGameWorld() {
     g_engineFrameDelta = 0;
 }
 
-RVA_COMPGEN(0x00155890, 0x1e, ??_GCGameWorld@@UAEPAXI@Z)
+RVA_COMPGEN(0x00155890, 0x1e, ??_GCWap@@UAEPAXI@Z)
 RVA(0x001558b0, 0x46)
-CGameWorld::~CGameWorld() {
+CWap::~CWap() {
     Cleanup();
 }
 
 RVA(0x00155900, 0x519)
-i32 CGameWorld::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
+i32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_hWnd = hWnd;
     m_flags = flags;
 
     m_displayBuffers = new CDisplayBuffers(this);
-    m_childGroup = new CDDrawChildGroup(this);
+    m_childGroup = new CDynamicMgr(this);
     m_transientDrawList = new CTransientDrawList(this);
     m_imageRegistry = new CImageSetRegistry(this);
-    m_logicRegistry = new CLogicRecordRegistry(this);
+    m_logicRegistry = new CLogicMgr(this);
     m_paletteRegistry = new CDDrawPaletteRegistry(this);
     m_level = new CGameLevel(this, 0, 0);
-    m_soundRegistry = new SoundCueRegistry(this);
-    m_animRegistry = new AnimationRegistry(this);
+    m_soundRegistry = new CSoundMgr(this);
+    m_animRegistry = new CAniMgr(this);
     m_deviceManager = new CDirectDrawMgr();
     m_soundStream = new SoundStream();
 
@@ -134,7 +134,7 @@ i32 CGameWorld::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
 }
 
 RVA(0x00155e20, 0xd1)
-void CGameWorld::Cleanup() {
+void CWap::Cleanup() {
     SAFE_DELETE(m_level);
     SAFE_DELETE(m_soundRegistry);
     SAFE_DELETE(m_soundStream);
@@ -150,7 +150,7 @@ void CGameWorld::Cleanup() {
 }
 
 RVA(0x00155f00, 0x41)
-b32 CGameWorld::IsReady() {
+b32 CWap::IsReady() {
     CDisplayBuffers* first = m_displayBuffers;
 
     return first != NULL && ChildGroup() != NULL && m_transientDrawList != NULL
@@ -159,12 +159,12 @@ b32 CGameWorld::IsReady() {
 }
 
 RVA(0x00155f50, 0x10)
-void CGameWorld::SetRestoreHandler(SurfaceRestoreFn handler) {
+void CWap::SetRestoreHandler(SurfaceRestoreFn handler) {
     SetSurfaceRestoreHandler(handler);
 }
 
 RVA(0x00155f60, 0x56)
-i32 CGameWorld::SetDimensions(i32 x, i32 y, ColorDepth bpp) {
+i32 CWap::SetDimensions(i32 x, i32 y, ColorDepth bpp) {
     CDDrawFrontSurface* child = m_displayBuffers->GetFrontSurface();
 
     if (child->GetWidth() != x || child->GetHeight() != y) {
@@ -184,7 +184,7 @@ i32 CGameWorld::SetDimensions(i32 x, i32 y, ColorDepth bpp) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00155fc0, 0x2e)
-void CGameWorld::ShutdownSound() {
+void CWap::ShutdownSound() {
     if (m_soundRegistry != NULL) {
 
         SoundStream* inner = m_soundRegistry->GetSoundStream();
@@ -201,7 +201,7 @@ void CGameWorld::ShutdownSound() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00155ff0, 0x22)
-i32 CGameWorld::EnsureSoundInitialized() {
+i32 CWap::EnsureSoundInitialized() {
     if (m_soundStream != NULL && m_soundStream->m_initialized == false) {
         return m_soundStream->InitializeDevice(m_hWnd, DSSCL_NORMAL);
     }
@@ -209,7 +209,7 @@ i32 CGameWorld::EnsureSoundInitialized() {
 }
 
 RVA(0x00156020, 0x505)
-i32 CGameWorld::SaveSnapshot(
+i32 CWap::SaveSnapshot(
     WorldSerializationCallback callback,
     char* path,
     char* snapshotName,
@@ -281,7 +281,7 @@ i32 CGameWorld::SaveSnapshot(
 }
 
 RVA(0x00156530, 0x557)
-i32 CGameWorld::LoadSnapshot(WorldSerializationCallback callback, char* path, LogicTypeId typeId) {
+i32 CWap::LoadSnapshot(WorldSerializationCallback callback, char* path, LogicTypeId typeId) {
     if (!path) {
         return 0;
     }
@@ -341,8 +341,8 @@ i32 CGameWorld::LoadSnapshot(WorldSerializationCallback callback, char* path, Lo
 }
 
 RVA(0x00156a90, 0x3a)
-i32 CGameWorld::DispatchSerializationCallback(
-    CFileMemBase* ar,
+i32 CWap::DispatchSerializationCallback(
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     void* payload
@@ -381,7 +381,7 @@ LoadRecordFile(const char* name, CSnapshotHeader* hdrOut, void* buf, u32 len, i3
     return 1;
 }
 
-RVA_COMPGEN(0x001578b0, 0x51, ??1CFileMemBase@@UAE@XZ)
-RVA_COMPGEN(0x00157960, 0x1e, ??_GCFileMemBase@@UAEPAXI@Z)
+RVA_COMPGEN(0x001578b0, 0x51, ??1CArchiver@@UAE@XZ)
+RVA_COMPGEN(0x00157960, 0x1e, ??_GCArchiver@@UAEPAXI@Z)
 RVA_COMPGEN(0x00157980, 0x74, ??1CFileMem@@UAE@XZ)
 RVA_COMPGEN(0x00157a20, 0x1e, ??_GCFileMem@@UAEPAXI@Z)

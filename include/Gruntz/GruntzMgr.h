@@ -35,34 +35,34 @@ class CDialog;
 #include <Gruntz/SaveGame.h>
 #include <Wap32/Wap32.h>
 
-class CGruntzCmdMgr;
+class CCommandMgr;
 
-class CFileMemBase;
+class CArchiver;
 
-class SoundCueRegistry;
+class CSoundMgr;
 
 class CImageSetRegistry;
 
 class CImageSet;
 
-class CGameWorld;
+class CWap;
 
 struct IDirectPlayLobby;
 
-class CWorldSoundSet;
+class CAmbientSoundMgr;
 
 struct EngObj;
 class CFaderMgr;
 class CCheatMgr;
 class CShadeTableCache;
-class CVoiceManager;
+class CVoiceMgr;
 class CGameLevel;
 class CLightFxMgr;
 
 class CRezMgr;
 class CRegMgr;
-class CGameText;
-class CTriggerMgr;
+class CChatMgr;
+class CGruntMgr;
 class CPlay;
 class CGameStats;
 
@@ -93,15 +93,15 @@ public:
         return m_tileGrid;
     }
 
-    GruntzPlayer& GetPlayer(i32 playerIndex) {
+    CPlayerSlot& GetPlayer(i32 playerIndex) {
         return m_players[playerIndex];
     }
 
-    CTriggerMgr* GetTriggerMgr() {
+    CGruntMgr* GetTriggerMgr() {
         return m_triggerMgr;
     }
 
-    CGruntzCmdMgr* GetCommandMgr() {
+    CCommandMgr* GetCommandMgr() {
         return m_commandMgr;
     }
 
@@ -173,7 +173,7 @@ public:
     void CheatEclipseToggle();
     i32 WarpCheat();
 
-    typedef i32(__cdecl* ScanCb)(CGameObject* obj, i32 user);
+    typedef i32(__cdecl* ScanCb)(CDynamic* obj, i32 user);
     i32 ScanObjectsInRadius(i32 x, i32 y, i32 radius, WwdObjectType mask, ScanCb cb, i32 user);
 
     i32 ScanObjectsInRect(i32 offX, i32 offY, RECT* rect, WwdObjectType mask, ScanCb cb, i32 user);
@@ -193,7 +193,7 @@ public:
 
     i32 Rand();
     i32 RandRange(i32 lo, i32 hi);
-    MidiManager* GetMidiManager() const {
+    CMidiMgr* GetMidiManager() const {
         return m_midi;
     }
 
@@ -246,7 +246,7 @@ public:
     i32 RunMfcDialog(class CDialog* dlg, b32 notify);
     i32 FinishLevel(b32 pauseGame, b32 pauseMusic);
     i32 FillSaveInfo(SaveSlot* dst, const char* snapshot);
-    CSaveGame* GetSaveGame() const {
+    CSaveMgr* GetSaveGame() const {
         return m_saveGame;
     }
     void SetSaveSlot(SaveSlot* const& slot) {
@@ -259,8 +259,8 @@ public:
         m_loadingSaveGame = loading;
     }
 
-    i32 SaveState(CFileMemBase* ar);
-    i32 LoadState(CFileMemBase* ar);
+    i32 SaveState(CArchiver* ar);
+    i32 LoadState(CArchiver* ar);
 
     RECT* GetRect(RECT* out);
 
@@ -273,7 +273,7 @@ public:
     );
     void CommitSinglePlayerProgress();
 
-    i32 SerializeGameState(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 SerializeGameState(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
     void RecomputeViewScale();
 
     i32 MakeRezPath();
@@ -318,7 +318,7 @@ public:
     );
     i32 CountActivePlayers(b32 includeComputerPlayers);
 
-    GruntzPlayer* FindPlayerByNetworkId(i32 networkPlayerId);
+    CPlayerSlot* FindPlayerByNetworkId(i32 networkPlayerId);
     i32 ResetPlayerSlot(i32 slot);
     void ResetAllPlayerSlots();
     i32 IsStandardVideoMode();
@@ -378,11 +378,11 @@ public:
         m_isBuiltInBattlezLevel = builtIn;
     }
 
-    CGameWorld* const& World() {
+    CWap* const& World() {
         return m_world;
     }
 
-    CVoiceManager* VoiceMgr() {
+    CVoiceMgr* VoiceMgr() {
         return m_voiceManager;
     }
 
@@ -394,12 +394,12 @@ public:
         return m_resourceArchive;
     }
 
-    CGameText* ChatLog() {
+    CChatMgr* ChatLog() {
         return m_chatLog;
     }
 
     CState* m_curState;
-    CGameWorld* m_world;
+    CWap* m_world;
 
     CRezMgr* m_resourceArchive;
 
@@ -412,22 +412,22 @@ public:
     CFaderMgr* m_faderMgr;
     CCheatMgr* m_cheatMgr;
 
-    MidiManager* m_midi;
+    CMidiMgr* m_midi;
     // @identity-TODO: initialized to zero; no reader identifies this word.
     i32 m_reserved4c;
     CShadeTableCache* m_shadeCache;
 
-    CWorldSoundSet* m_worldSounds;
+    CAmbientSoundMgr* m_worldSounds;
 
-    CSaveGame* m_saveGame;
+    CSaveMgr* m_saveGame;
 
-    CGameText* m_chatLog;
-    CVoiceManager* m_voiceManager;
+    CChatMgr* m_chatLog;
+    CVoiceMgr* m_voiceManager;
 
     // @identity-TODO: initialized to zero; no reader identifies this word.
     i32 m_reserved64;
-    CTriggerMgr* m_triggerMgr;
-    CGruntzCmdMgr* m_commandMgr;
+    CGruntMgr* m_triggerMgr;
+    CCommandMgr* m_commandMgr;
     CGruntzMapMgr* m_tileGrid;
 
     CGruntPaletteTable* m_gruntPalettes;
@@ -488,7 +488,7 @@ public:
     GameModeId m_gameMode;
     i32 m_computerPlayerCount;
     RECT m_viewBounds;
-    GruntzPlayer m_players[4];
+    CPlayerSlot m_players[4];
 };
 
 extern i32 g_roundStartTimeMs;

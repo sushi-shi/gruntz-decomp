@@ -44,7 +44,7 @@ RVA_DYNINIT(0x0003ad70, 0xa, g_infoLevelName)
 DATA(0x0022c260)
 CString g_infoLevelName;
 DATA(0x0022c268)
-CGameWorld* g_customWorldGameWorld = NULL;
+CWap* g_customWorldGameWorld = NULL;
 DATA(0x0022c26c)
 HWND g_customWorldParent = NULL;
 DATA(0x0022c270)

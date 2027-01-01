@@ -16,12 +16,12 @@ public:
     }
     RVA(0x0000f5a0, 0x47)
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     CSingleFrameMessage()
         : CUserLogic(CUserLogic::INLINE_BASE) {}
-    CSingleFrameMessage(CGameObject* obj);
+    CSingleFrameMessage(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
     static CActReg m_stateMap;

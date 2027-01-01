@@ -26,7 +26,7 @@ DATA(0x002bf3c4)
 i32 g_aniParsedCueListBytes = 0;
 
 RVA(0x00168c60, 0xa0)
-i32 CAniFrameRecord::Parse(SoundCueRegistry* soundRegistry, const i16* recordWords) {
+i32 CAniFrameRecord::Parse(CSoundMgr* soundRegistry, const i16* recordWords) {
     const i16* p = recordWords;
     m_flags = static_cast<u16>(*p++);
     m_stepMode = static_cast<WwdAnimStepMode>(*p++);
@@ -53,7 +53,7 @@ i32 CAniFrameRecord::Parse(SoundCueRegistry* soundRegistry, const i16* recordWor
 }
 
 RVA(0x00168d00, 0x14c)
-void CAniFrameRecord::ResolveSoundCues(SoundCueRegistry* soundRegistry, const char* cueNames) {
+void CAniFrameRecord::ResolveSoundCues(CSoundMgr* soundRegistry, const char* cueNames) {
     if (soundRegistry == NULL || cueNames == NULL) {
         return;
     }
@@ -80,7 +80,7 @@ void CAniFrameRecord::ResolveSoundCues(SoundCueRegistry* soundRegistry, const ch
     }
     m_cueCount = cueNamesByIndex.GetSize();
     if (m_cueCount > 0) {
-        m_cues = new SoundCue*[m_cueCount];
+        m_cues = new CSound*[m_cueCount];
         for (i32 i = 0; i < m_cueCount; i++) {
             m_cues[i] = soundRegistry->FindCue(cueNamesByIndex.GetAt(i));
         }

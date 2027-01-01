@@ -13,10 +13,10 @@ struct SoundStream;
 class CRezDir;
 class CRezItm;
 
-class SoundCueRegistry : public CWapObj {
+class CSoundMgr : public CWapObj {
 public:
     inline void TickVolumeRamps();
-    SoundCueRegistry(CGameWorld* owner) : CWapObj(owner, 0, 0, CWapObj::NO_SEED) {
+    CSoundMgr(CWap* owner) : CWapObj(owner, 0, 0, CWapObj::NO_SEED) {
         m_soundStream = NULL;
         m_defaultReplayDelayMs = 0;
     }
@@ -42,35 +42,35 @@ public:
 
     i32 PlayCueIfElapsed(const char* key);
 
-    SoundCue* FindCue(const char* key) {
-        return MapFind<SoundCue>(m_cues, key);
+    CSound* FindCue(const char* key) {
+        return MapFind<CSound>(m_cues, key);
     }
 
     void PlayCue(const char* key) {
         if (!m_silentMode) {
-            SoundCue* found = MapFind<SoundCue>(m_cues, key);
+            CSound* found = MapFind<CSound>(m_cues, key);
             if (found != NULL) {
                 found->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
             }
         }
     }
 
-    SoundCue* LoadCueFromSource(const char* key, CRezItm* source);
-    SoundCue* LoadCueFromFile(const char* key, char* path);
-    SoundCue* LoadNamedCue(CRezItm* source);
-    void AddCue(SoundCue* cue, const char* key);
+    CSound* LoadCueFromSource(const char* key, CRezItm* source);
+    CSound* LoadCueFromFile(const char* key, char* path);
+    CSound* LoadNamedCue(CRezItm* source);
+    void AddCue(CSound* cue, const char* key);
 
     i32 LoadFromTree(CRezDir* tree, const char* prefix, const char* separator);
 
     CObject* Lookup(const char* key);
     i32 RemoveWithPrefix(const char* prefix, const char* separator);
     i32 SumAudioBytes(const char* prefix);
-    SoundCue* GetFirstCue();
-    SoundCue* GetNextCueAfter(SoundCue* target);
+    CSound* GetFirstCue();
+    CSound* GetNextCueAfter(CSound* target);
     i32 ConfigurePrimaryFromFirstCue(i32 startPrimary);
     i32 HasWithPrefix(const char* prefix);
-    CString FindCueKey(SoundCue* target);
-    i32 ConfigurePrimaryFromCue(SoundCue* cue, i32 startPrimary);
+    CString FindCueKey(CSound* target);
+    i32 ConfigurePrimaryFromCue(CSound* cue, i32 startPrimary);
 
     i32 CueCount() const {
         return m_cues.GetCount();
@@ -78,9 +78,9 @@ public:
 
     void ClearCues();
 
-    void RemoveCue(struct SoundCue* cue);
+    void RemoveCue(class CSound* cue);
 
-    virtual ~SoundCueRegistry() OVERRIDE;
+    virtual ~CSoundMgr() OVERRIDE;
 
     i32 PlaySpatializedCue(const char* key, i32 sourceX, i32 maxPanOffsetPx, i32 fullPanOffsetPx);
 

@@ -9,7 +9,7 @@
 
 class CDirectSoundMgr;
 
-class SoundBuffer;
+class CDirectSoundBuffer;
 
 class CDirectSoundMgrStream {
 public:
@@ -19,7 +19,7 @@ public:
     virtual void OnReset();
 
     CDirectSoundMgr* m_owner;
-    SoundBuffer* m_buffer;
+    CDirectSoundBuffer* m_buffer;
     u32 m_writeCursor;
     u32 m_bufferBytes;
     u32 m_refillThresholdBytes;
@@ -37,7 +37,7 @@ public:
         WAVEFORMATEX* format,
         u32 bufferBytes,
         u32 refillThresholdBytes,
-        SoundBuffer* buffer,
+        CDirectSoundBuffer* buffer,
         i32 initialTickMs
     );
     void Term(i32 destroyBuffer);

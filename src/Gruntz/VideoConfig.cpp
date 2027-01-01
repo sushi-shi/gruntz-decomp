@@ -488,9 +488,9 @@ void ScrollDialog(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
         if (code == SB_THUMBTRACK) {
             return;
         }
-        SoundCueRegistry* registry = g_gameReg->World()->SoundRegistry();
+        CSoundMgr* registry = g_gameReg->World()->SoundRegistry();
         if (registry->IsSilent() == false) {
-            SoundCue* cue = registry->FindCue("GAME_VOICE");
+            CSound* cue = registry->FindCue("GAME_VOICE");
             if (cue != NULL) {
                 PlaySoundCueIfElapsed(cue, pos, 0, 0, false);
             }

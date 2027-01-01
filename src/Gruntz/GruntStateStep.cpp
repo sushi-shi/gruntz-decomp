@@ -87,7 +87,7 @@ b32 CBattlezAiController::StepDefenderUnit(CGrunt* defender) {
     } else {
         CGrunt* target = FindAssignedEnemy(m_triggerMgr, defender);
         if (target != NULL) {
-            CGameObject* targetSprite = target->GetSpriteObject();
+            CDynamic* targetSprite = target->GetSpriteObject();
             if (defender->IsWithinReach(targetSprite->m_screenX, targetSprite->m_screenY)) {
                 defender->RecycleCoords();
                 Coord none;

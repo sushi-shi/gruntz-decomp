@@ -11,7 +11,7 @@
 #include <Gruntz/TileCollisionKind.h>
 #include <Ints.h>
 
-class CTileTriggerContainer;
+class CTriggerMgr;
 struct tagRECT;
 
 GZ_ENUM_BEGIN(TrigLogicId)
@@ -98,7 +98,7 @@ public:
     void PlayMovementSound(TileCollisionKind type);
 
     b32 Build(
-        CTileTriggerContainer* owner,
+        CTriggerMgr* owner,
         TrigLogicId typeTag,
         i32 tileX,
         i32 tileY,
@@ -111,7 +111,7 @@ public:
     );
 
     b32 Setup(
-        CTileTriggerContainer* owner,
+        CTriggerMgr* owner,
         TrigLogicId typeTag,
         i32 tileX,
         i32 tileY,
@@ -122,9 +122,9 @@ public:
         i32 dutyOffSpan
     );
 
-    b32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    b32 Serialize(CFileMemBase* s);
-    b32 Deserialize(CFileMemBase* s);
+    b32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 Serialize(CArchiver* s);
+    b32 Deserialize(CArchiver* s);
 
     const i32* GetLinkKeys() const {
         return m_linkKeys;
@@ -142,7 +142,7 @@ public:
         return m_tileY;
     }
 
-    void SetOwner(CTileTriggerContainer* owner) {
+    void SetOwner(CTriggerMgr* owner) {
         m_owner = owner;
     }
 
@@ -160,7 +160,7 @@ public:
     i32 m_reserved18;
     b32 m_initialized;
 
-    CTileTriggerContainer* m_owner;
+    CTriggerMgr* m_owner;
     u32 m_startClock;
     u32 m_dutyOnSpan;
     u32 m_leadInSpan;
@@ -175,7 +175,7 @@ public:
     CGiantRockLogic();
 
     b32 Build(
-        CTileTriggerContainer* owner,
+        CTriggerMgr* owner,
         i32 tileX,
         i32 tileY,
         i32 cellKey,
@@ -187,9 +187,9 @@ public:
 
     b32 BreakRock();
 
-    b32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    b32 SaveRockFields(CFileMemBase* s);
-    b32 LoadRockFields(CFileMemBase* s);
+    b32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 SaveRockFields(CArchiver* s);
+    b32 LoadRockFields(CArchiver* s);
 
     i32 m_replacementTiles[9];
     PickupType m_pickupType;

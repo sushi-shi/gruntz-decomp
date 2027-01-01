@@ -12,7 +12,7 @@
 #include <Ints.h>
 #include <Wwd/WwdGameObjectFlags.h>
 
-class CGameWorld;
+class CWap;
 
 GZ_ENUM_BEGIN(SecretBonusTier)
     SECRET_BONUS_TIER_ONE = 1,
@@ -24,7 +24,7 @@ GZ_ENUM_CONST_BEGIN(BootyEffectCount)
     BOOTY_EXPLOSION_COUNT = 8
 GZ_ENUM_CONST_END(BootyEffectCount)
 
-inline CWwdSpriteObject* CreateSimpleAnimationSprite(i32 sortKey) {
+inline CSprite* CreateSimpleAnimationSprite(i32 sortKey) {
     return g_gameReg->World()->ChildGroup()->CreateSprite(
         0,
         0,

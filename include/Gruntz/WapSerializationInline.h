@@ -37,10 +37,10 @@
 
 RVA(0x00008c00, 0x152)
 inline b32 CWapX::SerializeAnimationState(
-    CFileMemBase* archive,
+    CArchiver* archive,
     SerialMode mode,
     LogicTypeId unusedTypeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     if (archive == NULL) {
         return false;
@@ -51,12 +51,12 @@ inline b32 CWapX::SerializeAnimationState(
             archive->Read(name, SERIAL_NAME_LEN);
             archive->Read(m_blob, sizeof(m_blob));
             m_gameObject = object;
-            m_wwdObject = static_cast<CWwdSpriteObject*>(object);
+            m_wwdObject = static_cast<CSprite*>(object);
             m_ownerLogicRecord = object->GetLogicRecord();
             if (strlen(name) == 0) {
                 m_previousAnimation = NULL;
             } else {
-                m_previousAnimation = MapFind<CAnimationSequence>(
+                m_previousAnimation = MapFind<CAni>(
                     m_ownerLogicRecord->GetWorld()->m_animRegistry->m_animations,
                     name
                 );

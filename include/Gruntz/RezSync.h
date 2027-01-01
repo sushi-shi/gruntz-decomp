@@ -3,7 +3,7 @@
 
 #include <Ints.h>
 
-class CVoiceManager;
+class CVoiceMgr;
 
 void ButeParseErrorSink(const char* msg);
 

@@ -16,7 +16,7 @@
 #include <Gruntz/SoundState.h>
 #include <Gruntz/UserLogic.h>
 
-class SoundCue;
+class CSound;
 
 GZ_ENUM_BEGIN(InGameIconGlitter)
     ICON_GLITTER_NONE = 0,
@@ -33,7 +33,7 @@ GZ_ENUM_END(InGameTextVisibility)
 class CInGameIcon : public CUserLogic, public CWapX {
 public:
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x00011cb0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -41,7 +41,7 @@ public:
     }
 
     CInGameIcon() {}
-    CInGameIcon(CGameObject* obj);
+    CInGameIcon(CDynamic* obj);
 
     PickupType GetPickupType() const {
         return static_cast<PickupType>(m_object->GetSmarts());
@@ -68,10 +68,10 @@ public:
     b32 TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex);
     i32 UpdateRespawn();
 
-    SoundCue* m_pickupSoundCue;
-    ClockInterval m_respawnTimer;
-    ClockInterval m_colorCycleTimer;
-    CWwdSpriteObject* m_glitterSprite;
+    CSound* m_pickupSoundCue;
+    CTimer m_respawnTimer;
+    CTimer m_colorCycleTimer;
+    CSprite* m_glitterSprite;
 };
 
 #endif // GRUNTZ_GRUNTZ_CINGAMEICON_H

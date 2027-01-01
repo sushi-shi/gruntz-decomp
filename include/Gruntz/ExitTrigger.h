@@ -13,14 +13,14 @@ class CWarlord;
 class CExitTrigger : public CUserLogic, public CWapX {
 public:
     CExitTrigger() {}
-    CExitTrigger(CGameObject* obj);
+    CExitTrigger(CDynamic* obj);
 
     RVA(0x00010870, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_EXITTRIGGER;
     }
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
 
     virtual void FireActivation(i32 id) OVERRIDE;

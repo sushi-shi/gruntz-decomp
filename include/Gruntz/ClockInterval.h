@@ -8,10 +8,11 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
-class CFileMemBase;
-struct CGameObject;
+class CArchiver;
+class CDynamic;
 
-struct ClockInterval {
+class CTimer {
+public:
     union {
         i64 m_start;
         struct {
@@ -27,7 +28,7 @@ struct ClockInterval {
         };
     };
 
-    ClockInterval() {
+    CTimer() {
         m_start = 0;
         m_interval = 0;
     }
@@ -68,7 +69,7 @@ struct ClockInterval {
         return left < 0 ? 0 : static_cast<u32>(left);
     }
 
-    i32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object);
+    i32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object);
 };
 
 #endif // GRUNTZ_CLOCKINTERVAL_H

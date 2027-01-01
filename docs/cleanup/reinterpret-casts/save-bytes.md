@@ -6,8 +6,8 @@ Both casts convert a pointer to a live `SaveSlot` into `u8*`. [Ints.h](../../../
 
 | Site | Current snippet | Object and lifetime |
 | --- | --- | --- |
-| [CSaveGame::ComputeAll](../../../src/Gruntz/SaveGame.cpp#L144) | `sum += Encode(reinterpret_cast<u8*>(GetSlot(i)));` | A member of the owner's `m_slots` array, transformed in place before writing the save file. |
-| [CSaveGame::Verify](../../../src/Gruntz/SaveGame.cpp#L158) | `sum += Decode(reinterpret_cast<u8*>(GetSlot(i)));` | The same live slot, decoded in place and included in the stored checksum comparison. |
+| [CSaveMgr::ComputeAll](../../../src/Gruntz/SaveGame.cpp#L144) | `sum += Encode(reinterpret_cast<u8*>(GetSlot(i)));` | A member of the owner's `m_slots` array, transformed in place before writing the save file. |
+| [CSaveMgr::Verify](../../../src/Gruntz/SaveGame.cpp#L158) | `sum += Decode(reinterpret_cast<u8*>(GetSlot(i)));` | The same live slot, decoded in place and included in the stored checksum comparison. |
 
 [GetSlot](../../../src/Gruntz/SaveGame.cpp#L297) bounds-checks its index and returns `&m_slots[i]`. Both callers iterate exactly `SAVE_SLOT_COUNT`; the [array declaration and record](../../../include/Gruntz/SaveGame.h#L33) share that count. Neither cast allocates storage or changes ownership.
 
@@ -23,7 +23,7 @@ The whole representation includes any padding that the target layout has. The ca
 
 ## History and external comparison
 
-[9af23eff6](https://github.com/sushi-shi/gruntz-decomp/commit/9af23eff6819ebdb2d0a6b95ccd6f2b1e1caf4cc) first reconstructed both operations with C-style `unsigned char*` casts after correcting the class from a misattributed file-I/O owner to `CSaveGame`. Its evidence was the retail slot loop and encode/decode operations. [bee8f0886](https://github.com/sushi-shi/gruntz-decomp/commit/bee8f0886cb36d95b3d469c80f1d3b80d4bec882) changed type spellings to the fixed-width aliases. Current cast blame is [6d500a7ea](https://github.com/sushi-shi/gruntz-decomp/commit/6d500a7eab0cec44cf10b2e6e983867f4f5645bc), the mechanical C-style-to-named-cast sweep; it did not introduce this representation access. No original Gruntz source signature is claimed.
+[9af23eff6](https://github.com/sushi-shi/gruntz-decomp/commit/9af23eff6819ebdb2d0a6b95ccd6f2b1e1caf4cc) first reconstructed both operations with C-style `unsigned char*` casts after correcting the class from a misattributed file-I/O owner to `CSaveMgr`. Its evidence was the retail slot loop and encode/decode operations. [bee8f0886](https://github.com/sushi-shi/gruntz-decomp/commit/bee8f0886cb36d95b3d469c80f1d3b80d4bec882) changed type spellings to the fixed-width aliases. Current cast blame is [6d500a7ea](https://github.com/sushi-shi/gruntz-decomp/commit/6d500a7eab0cec44cf10b2e6e983867f4f5645bc), the mechanical C-style-to-named-cast sweep; it did not introduce this representation access. No original Gruntz source signature is claimed.
 
 Surviving related LithTech [NOLF CRC32::CalcDataCRC](https://github.com/osgcc/no-one-lives-forever/blob/dfbe22fb4cc01bf7e5f54a79174fa8f108dd2f54/NOLF/Shared/CRC32.cpp#L62-L95) converts a generic input pointer into a character pointer and processes its bytes. This is a related-source example of a byte-oriented checksum boundary, **not** the source of Gruntz's weighted XOR transform: it neither mutates the input nor supplies this save-record layout. [zlib's Adler routine](https://github.com/madler/zlib/blob/51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf/adler32.c#L61-L90) likewise consumes a byte buffer and explicit extent; its algorithm is different.
 

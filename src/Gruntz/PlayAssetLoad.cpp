@@ -140,19 +140,17 @@ i32 CPlay::LoadLevelSounds(i32 force) {
         return 0;
     }
     if (!force
-        && (static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
-               ->HasWithPrefix("LEVEL")) {
+        && (static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))->HasWithPrefix("LEVEL")) {
         return 1;
     }
 
-    (static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
-        ->RemoveWithPrefix("LEVEL", "_");
+    (static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))->RemoveWithPrefix("LEVEL", "_");
 
     CRezDir* sounds = (self->m_levelResources)->GetDirFromPath("SOUNDZ");
     if (!sounds) {
         return 0;
     }
-    (static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+    (static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
         ->LoadFromTree(static_cast<CRezDir*>(sounds), "LEVEL", "_");
     return 1;
 }
@@ -228,7 +226,7 @@ i32 CPlay::LoadGameSounds(i32 force) {
     if (!self->m_world) {
         return 0;
     }
-    if ((static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))->HasWithPrefix("GAME")) {
+    if ((static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))->HasWithPrefix("GAME")) {
         return 1;
     }
 
@@ -236,7 +234,7 @@ i32 CPlay::LoadGameSounds(i32 force) {
     if (!sounds) {
         return 0;
     }
-    (static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+    (static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
         ->LoadFromTree(static_cast<CRezDir*>(sounds), "GAME", "_");
     return 1;
 }
@@ -376,7 +374,7 @@ i32 CPlay::LoadLevelWorld(i32 unused) {
 
 RVA(0x000dc060, 0x51b)
 i32 CPlay::ConfigureSoundReplayDelays() {
-    SoundCue* cue;
+    CSound* cue;
     cue = m_world->SoundRegistry()->FindCue("GAME_PYRAMIDMOVE");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
@@ -644,7 +642,7 @@ i32 CState::SetAssetGroupLoaded(
     if (loadAssets != 0) {
         if (m_world->GetImageRegistry()->HasWithPrefix("GRUNTZ_" + resourceGroup) == 0) {
             g_gameReg->VoiceMgr()->PauseAllVoices();
-            (static_cast<CTriggerMgr*>(g_gameReg->GetTriggerMgr()))->DestroyAllAnims();
+            (static_cast<CGruntMgr*>(g_gameReg->GetTriggerMgr()))->DestroyAllAnims();
             if (showLoadingText != 0) {
                 CString cs;
                 cs.LoadString(IDS_LOADING);
@@ -863,68 +861,67 @@ i32 CPlay::LoadGruntSoundNamespaces(CMulti* multiplayerSession) {
         return 0;
     }
 
-    if (!(static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+    if (!(static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
              ->HasWithPrefix("GRUNTZ_NORMALGRUNT")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("SOUNDZ_NORMALGRUNT");
         if (s) {
-            (static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+            (static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
                 ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_NORMALGRUNT", "_");
         }
     }
-    if (!(static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+    if (!(static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
              ->HasWithPrefix("GRUNTZ_DEATHZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("SOUNDZ_DEATHZ");
         if (s) {
-            (static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+            (static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
                 ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_DEATHZ", "_");
         }
     }
-    if (!(static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+    if (!(static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
              ->HasWithPrefix("GRUNTZ_ENTRANCEZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("SOUNDZ_ENTRANCEZ");
         if (s) {
-            (static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+            (static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
                 ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_ENTRANCEZ", "_");
         }
     }
-    if (!(static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
-             ->HasWithPrefix("GRUNTZ_EXITZ")) {
+    if (!(static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))->HasWithPrefix("GRUNTZ_EXITZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("SOUNDZ_EXITZ");
         if (s) {
-            (static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+            (static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
                 ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_EXITZ", "_");
         }
         if (multiplayerSession) {
             multiplayerSession->SendKeepAlive();
         }
     }
-    if (!(static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+    if (!(static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
              ->HasWithPrefix("GRUNTZ_GRUNTPUDDLE")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("SOUNDZ_GRUNTPUDDLE");
         if (s) {
-            (static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+            (static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
                 ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_GRUNTPUDDLE", "_");
         }
         if (multiplayerSession) {
             multiplayerSession->SendKeepAlive();
         }
     }
-    if (!(static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+    if (!(static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
              ->HasWithPrefix("GRUNTZ_PICKUPS")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("SOUNDZ_PICKUPS");
         if (s) {
-            (static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+            (static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
                 ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_PICKUPS", "_");
         }
         if (multiplayerSession) {
             multiplayerSession->SendKeepAlive();
         }
     }
-    if (!(static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+    if (!(static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
              ->HasWithPrefix("GRUNTZ_BOMBGRUNT")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("SOUNDZ_BOMBGRUNT");
         if (s) {
-            (static_cast<SoundCueRegistry*>(self->m_world->SoundRegistry()))
+            (static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
                 ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_BOMBGRUNT", "_");
         }
         if (multiplayerSession) {

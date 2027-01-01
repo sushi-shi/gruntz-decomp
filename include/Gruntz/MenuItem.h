@@ -16,11 +16,11 @@ GZ_ENUM_FLAGS_BEGIN(MenuItemFlags, i32)
 GZ_ENUM_FLAGS_END(MenuItemFlags, i32)
 GZ_ENUM_FLAGS_OPS(MenuItemFlags)
 
-class CGameWorld;
+class CWap;
 class CImageSet;
 class CMenuPage;
 class CMenuTree;
-class CRenderBuffer;
+class CVirtPage;
 
 class CMenuItem {
 public:
@@ -79,7 +79,7 @@ public:
 
     virtual b32 OnPageActivated();
     virtual b32 Update(u32 deltaMs);
-    virtual b32 DrawAt(CRenderBuffer* target, i32 centerX, i32 centerY);
+    virtual b32 DrawAt(CVirtPage* target, i32 centerX, i32 centerY);
     virtual b32 Select(b32 playFocusSound);
     virtual b32 Deselect();
     virtual b32 Activate();
@@ -98,7 +98,7 @@ public:
         m_secondaryCommandId = secondaryCommandId;
     }
 
-    CGameWorld* m_world;
+    CWap* m_world;
     CMenuTree* m_menuTree;
     CMenuPage* m_page;
     CString m_itemName;

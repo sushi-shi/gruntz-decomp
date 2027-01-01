@@ -19,20 +19,21 @@ GZ_ENUM_BEGIN(GruntDirection)
     DIR_COUNT = 9
 GZ_ENUM_END(GruntDirection)
 
-class CFileMemBase;
-class CGameObject;
+class CArchiver;
+class CDynamic;
 GZ_ENUM_FORWARD(SerialMode);
 GZ_ENUM_FORWARD(LogicTypeId);
 
-struct CGruntDirectionRecord {
-    i32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object);
+class CDirection {
+public:
+    i32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object);
 
     i32 m_row;
     i32 m_column;
     GruntDirection m_direction;
 };
 
-struct GruntDirectionCell : public CGruntDirectionRecord {
+struct GruntDirectionCell : public CDirection {
     GruntDirectionCell() {}
     GruntDirectionCell(i32 row_, i32 column_, GruntDirection direction_) {
         m_row = row_;

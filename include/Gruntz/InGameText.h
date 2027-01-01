@@ -8,11 +8,11 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 
-class CFileMemBase;
+class CArchiver;
 
 class CInGameText : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00011d70, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_INGAMETEXT;
@@ -20,7 +20,7 @@ public:
 
 public:
     CInGameText() {}
-    CInGameText(CGameObject* obj);
+    CInGameText(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
     i32 UpdateHelpBook();

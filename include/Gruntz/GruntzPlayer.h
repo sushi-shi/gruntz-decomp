@@ -26,11 +26,11 @@ struct PlayerLatency {
     i32 m_sampleCount;
 };
 
-class GruntzPlayer {
+class CPlayerSlot {
 public:
-    GruntzPlayer();
+    CPlayerSlot();
     RVA(0x00083260, 0x57)
-    ~GruntzPlayer() {
+    ~CPlayerSlot() {
         Clear();
     }
 
@@ -44,7 +44,7 @@ public:
     CString GetName() {
         return m_name;
     }
-    i32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
     i32 Deactivate();
     CString GetDefaultName(i32);
 

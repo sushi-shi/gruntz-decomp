@@ -11,7 +11,7 @@
 class CMenuSparkle : public CUserLogic, public CWapX {
 public:
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x00010160, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -20,7 +20,7 @@ public:
 
 public:
     CMenuSparkle() {}
-    CMenuSparkle(CGameObject* obj);
+    CMenuSparkle(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
     static CActReg m_stateMap;

@@ -11,12 +11,12 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
-class SoundBuffer;
+class CDirectSoundBuffer;
 
 class CProjectile : public CMovingLogic, public CWapX {
 public:
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x00012960, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -24,7 +24,7 @@ public:
     }
     CProjectile();
     CProjectile(CUserLogic::EInlineBase) {}
-    CProjectile(CGameObject* owner);
+    CProjectile(CDynamic* owner);
     virtual ~CProjectile() OVERRIDE;
 
     virtual b32 LaunchProjectile(
@@ -68,9 +68,9 @@ public:
         PROJECTILE_ANIM_FALL = 6,
         PROJECTILE_ANIM_COUNT = 7
     };
-    CAnimationSequence* m_animations[PROJECTILE_ANIM_COUNT];
-    CWwdSpriteObject* m_shadow;
-    SoundBuffer* m_sound;
+    CAni* m_animations[PROJECTILE_ANIM_COUNT];
+    CSprite* m_shadow;
+    CDirectSoundBuffer* m_sound;
     CPtrList m_hitList;
     i32 m_sourcePxX, m_sourcePxY;
 };

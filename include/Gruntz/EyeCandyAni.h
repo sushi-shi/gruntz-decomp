@@ -11,7 +11,7 @@
 class CEyeCandyAni : public CUserLogic, public CWapX {
 public:
     CEyeCandyAni() {}
-    CEyeCandyAni(CGameObject* obj);
+    CEyeCandyAni(CDynamic* obj);
 
     RVA(0x0000ff00, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -19,7 +19,7 @@ public:
     }
     RVA(0x0000ff20, 0x47)
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }

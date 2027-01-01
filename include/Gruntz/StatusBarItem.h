@@ -15,8 +15,8 @@
 
 #include <stddef.h>
 
-class CStatusBarMgr;
-class CGameWorld;
+class CGruntzStatusBar;
+class CWap;
 
 GZ_ENUM_CONST_BEGIN(StatusBarItemValue)
     SBI_DEFAULT = -1,
@@ -28,11 +28,11 @@ public:
     CStatusBarItem();
     virtual ~CStatusBarItem();
 
-    virtual b32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    virtual b32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 
     virtual b32 Setup(
-        CStatusBarMgr* owner,
-        CGameWorld* world,
+        CGruntzStatusBar* owner,
+        CWap* world,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,
@@ -114,9 +114,9 @@ public:
     StatusBarTab m_tab;
 
     RECT m_rect;
-    CGameWorld* m_world;
+    CWap* m_world;
     i32 m_redrawFrames;
-    CStatusBarMgr* m_owner;
+    CGruntzStatusBar* m_owner;
 };
 
 RVA(0x001005d0, 0x17)
@@ -134,8 +134,8 @@ inline CStatusBarItem::~CStatusBarItem() {
 
 RVA(0x00100660, 0x50)
 inline b32 CStatusBarItem::Setup(
-    CStatusBarMgr* owner,
-    CGameWorld* world,
+    CGruntzStatusBar* owner,
+    CWap* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,

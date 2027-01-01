@@ -6,12 +6,12 @@
 #include <Enums.h>
 #include <Ints.h>
 
-class CGameWorld;
+class CWap;
 class CImage;
 class CImageSet;
 class CMenuItem;
 class CMenuPage;
-class CRenderBuffer;
+class CVirtPage;
 
 GZ_ENUM_FLAGS_BEGIN(MenuTreeFlags, i32)
     MENU_TREE_WRAP = 0x1
@@ -42,7 +42,7 @@ public:
     }
 
     b32 Configure(
-        CGameWorld* world,
+        CWap* world,
         HWND windowHandle,
         RECT* bounds,
         i32 headerGap,
@@ -65,7 +65,7 @@ public:
         return ConfigureRightCursorAnimation(imageSetKey, framePeriodMs, offsetX);
     }
     b32 UpdateCursorAnimations(u32 deltaMs);
-    b32 DrawFocusCursors(CRenderBuffer* target, CMenuItem* item, i32 centerX, i32 centerY);
+    b32 DrawFocusCursors(CVirtPage* target, CMenuItem* item, i32 centerX, i32 centerY);
     void SetSoundKeys(const char* focusSoundKey, const char* activationSoundKey) {
         m_focusSoundKey = focusSoundKey;
         m_activationSoundKey = activationSoundKey;
@@ -89,7 +89,7 @@ public:
     b32 MoveFocusLeft();
     b32 MoveFocusRight();
 
-    CGameWorld* m_world;
+    CWap* m_world;
     HWND m_windowHandle;
     RECT m_bounds;
     i32 m_headerGap;

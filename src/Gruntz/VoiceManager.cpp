@@ -24,12 +24,12 @@
 #include <dsound.h>
 
 RVA(0x00085df0, 0x4a)
-CVoiceManager::~CVoiceManager() {
+CVoiceMgr::~CVoiceMgr() {
     Clear();
 }
 
 RVA(0x0011adc0, 0x44)
-BOOL CVoiceManager::Init(CGruntzMgr* game) {
+BOOL CVoiceMgr::Init(CGruntzMgr* game) {
     if (game == NULL) {
         return false;
     }
@@ -43,7 +43,7 @@ BOOL CVoiceManager::Init(CGruntzMgr* game) {
 }
 
 RVA(0x0011ae30, 0x95)
-void CVoiceManager::Clear() {
+void CVoiceMgr::Clear() {
     for (i32 i = 0; i < m_voiceGroups.GetSize(); i++) {
         CResourceNameList* group = GetVoiceGroup(i);
 
@@ -67,12 +67,12 @@ void CVoiceManager::Clear() {
 }
 
 RVA(0x0011af00, 0x62)
-BOOL CVoiceManager::CreateVoiceIndicators() {
+BOOL CVoiceMgr::CreateVoiceIndicators() {
     ClearVoiceIndicatorSlots();
     i32 i = 0;
     CGruntVoice** slot = m_indicators;
     for (; i < 2; i++, slot++) {
-        CGameObject* spr = m_world->ChildGroup()->CreateSprite(
+        CDynamic* spr = m_world->ChildGroup()->CreateSprite(
             0,
             0,
             0,
@@ -91,12 +91,12 @@ BOOL CVoiceManager::CreateVoiceIndicators() {
 }
 
 RVA(0x0011af90, 0xb)
-void CVoiceManager::ClearVoiceIndicatorSlots() {
+void CVoiceMgr::ClearVoiceIndicatorSlots() {
     CLEAR_VOICE_INDICATORS;
 }
 
 RVA(0x0011afb0, 0x321)
-BOOL CVoiceManager::PlayGruntVoiceCue(
+BOOL CVoiceMgr::PlayGruntVoiceCue(
     CGrunt* grunt,
     i32 cueId,
     i32 variantIndex,
@@ -198,7 +198,7 @@ BOOL CVoiceManager::PlayGruntVoiceCue(
 }
 
 RVA(0x0011b3b0, 0x338)
-i32 CVoiceManager::PlayVoice(
+i32 CVoiceMgr::PlayVoice(
     CGrunt* sourceGrunt,
     i32 voiceGroup,
     i32 variantIndex,
@@ -300,7 +300,7 @@ i32 CVoiceManager::PlayVoice(
 }
 
 RVA(0x0011b7c0, 0x304)
-i32 CVoiceManager::PlayVoice(
+i32 CVoiceMgr::PlayVoice(
     i32 sourceObjectId,
     i32 voiceGroup,
     i32 variantIndex,
@@ -397,7 +397,7 @@ i32 CVoiceManager::PlayVoice(
 }
 
 RVA(0x0011bba0, 0x280)
-i32 CVoiceManager::ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId) {
+i32 CVoiceMgr::ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId) {
     if (grunt == NULL) {
         return 0;
     }
@@ -486,12 +486,12 @@ i32 CVoiceManager::ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0011bec0, 0x5)
-CRezItm* CVoiceManager::SelectVoiceVariant(i32 voiceGroup) {
+CRezItm* CVoiceMgr::SelectVoiceVariant(i32 voiceGroup) {
     return NULL;
 }
 
 RVA(0x0011bee0, 0x230)
-CRezItm* CVoiceManager::SelectVoiceVariant(i32 voiceGroup, i32 variantIndex) {
+CRezItm* CVoiceMgr::SelectVoiceVariant(i32 voiceGroup, i32 variantIndex) {
     if (voiceGroup < 0) {
         return NULL;
     }
@@ -539,7 +539,7 @@ CRezItm* CVoiceManager::SelectVoiceVariant(i32 voiceGroup, i32 variantIndex) {
 }
 
 RVA(0x0011c1a0, 0x46)
-BOOL CVoiceManager::BuildVoiceGroups() {
+BOOL CVoiceMgr::BuildVoiceGroups() {
     m_voiceGroups.RemoveAll();
     m_voiceGroups.SetAtGrow(0, NULL);
     for (i32 i = 1; i < 0x4b0; i++) {
@@ -550,7 +550,7 @@ BOOL CVoiceManager::BuildVoiceGroups() {
 
 // @early-stop
 RVA(0x0011c210, 0x29d)
-CResourceNameList* CVoiceManager::BuildVoiceGroup(i32 voiceGroup) {
+CResourceNameList* CVoiceMgr::BuildVoiceGroup(i32 voiceGroup) {
     if (voiceGroup <= 0) {
         return NULL;
     }
@@ -624,7 +624,7 @@ CResourceNameEntry::CResourceNameEntry(CString name, i32 data) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0011c6c0, 0x27)
-i32 CVoiceManager::IsAnyVoicePlaying() {
+i32 CVoiceMgr::IsAnyVoicePlaying() {
     i32 i = 0;
     CGruntVoice** indicator = m_indicators;
     for (; i < 2; i++, indicator++) {
@@ -638,7 +638,7 @@ i32 CVoiceManager::IsAnyVoicePlaying() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0011c700, 0x20)
-i32 CVoiceManager::IsVoiceSlotPlaying(i32 slotIndex) {
+i32 CVoiceMgr::IsVoiceSlotPlaying(i32 slotIndex) {
     CGruntVoice* indicator = m_indicators[slotIndex];
     if (indicator != NULL && indicator->m_priority != 0) {
         return 1;
@@ -647,7 +647,7 @@ i32 CVoiceManager::IsVoiceSlotPlaying(i32 slotIndex) {
 }
 
 RVA(0x0011c730, 0x5c)
-void CVoiceManager::StopVoice(i32 sourceObjectId) {
+void CVoiceMgr::StopVoice(i32 sourceObjectId) {
     i32 firstSourceObjectId = m_indicators[0]->m_sourceObjectId;
     i32 secondSourceObjectId = m_indicators[1]->m_sourceObjectId;
     if (firstSourceObjectId == sourceObjectId) {
@@ -668,7 +668,7 @@ void CVoiceManager::StopVoice(i32 sourceObjectId) {
 }
 
 RVA(0x0011c7b0, 0x2d)
-void CVoiceManager::PauseAllVoices() {
+void CVoiceMgr::PauseAllVoices() {
 
     for (i32 k = 0; k < 2; k++) {
         if (m_streamVoices[k] != NULL) {
@@ -683,7 +683,7 @@ void CVoiceManager::PauseAllVoices() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0011c7f0, 0x2b)
-void CVoiceManager::ResetVoiceSelections() {
+void CVoiceMgr::ResetVoiceSelections() {
     PauseAllVoices();
     for (i32 i = 0; i < m_voiceGroups.GetSize(); i++) {
         CResourceNameList* group = GetVoiceGroup(i);
@@ -694,6 +694,6 @@ void CVoiceManager::ResetVoiceSelections() {
 }
 
 RVA(0x0011c830, 0x12)
-BOOL CVoiceManager::IsVoiceEnabled() {
+BOOL CVoiceMgr::IsVoiceEnabled() {
     return m_game->IsVoiceEnabled() != false;
 }

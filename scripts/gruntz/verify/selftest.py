@@ -1386,8 +1386,8 @@ class AllocSizeControls(unittest.TestCase):
         sw = object.__new__(alloc_size.Sweep)
         with mock.patch.object(alloc_size, "rtti_ancestors",
                                return_value={"CProjectile": {"CMovingLogic",
-                                                             "CGameObject"},
-                                             "CMovingLogic": {"CGameObject"}}):
+                                                             "CDynamic"},
+                                             "CMovingLogic": {"CDynamic"}}):
             got = alloc_size.Sweep._most_derived(
                 sw, {"CProjectile", "CMovingLogic"})
             self.assertEqual(got, "CProjectile")
@@ -1598,7 +1598,7 @@ class InlineModelGapArgumentControls(unittest.TestCase):
         from gruntz.walls import inline_model
 
         caller = "?DeactivateOutside@CWwdSpatialMgr@@QAEHHH@Z"
-        callee = "?RemoveAll@CDDrawChildGroup@@QAEXPAU__POSITION@@PAUCGameObject@@@Z"
+        callee = "?RemoveAll@CDynamicMgr@@QAEXPAU__POSITION@@PAUCGameObject@@@Z"
         binding = SimpleNamespace(unit="u", name=caller, rva=0x168500)
 
         class FakeObj:
@@ -1768,7 +1768,7 @@ class SourceClaimGateControls(unittest.TestCase):
 
     RVA = 0x078A50
     SITE = ("src/Gruntz/TriggerMgr.cpp", 427)
-    NAME = "?PlaceObjectFull@CTriggerMgr@@QAEHPAVCGrunt@@HH@Z"
+    NAME = "?PlaceObjectFull@CGruntMgr@@QAEHPAVCGrunt@@HH@Z"
 
     def _run(self, note, counts):
         import types as _types
@@ -1869,7 +1869,7 @@ class ReviewClaimGateControls(unittest.TestCase):
                "wall_class": "inline", "evidence": evidence}
         b = _types.SimpleNamespace(
             rva=self.RVA, unit="triggermgrplace",
-            name="?PlaceObjectFull@CTriggerMgr@@QAEHPAVCGrunt@@HH@Z")
+            name="?PlaceObjectFull@CGruntMgr@@QAEHPAVCGrunt@@HH@Z")
         located = (b, "") if resolves else (
             None, f"no CLAIMED function starts at 0x{self.RVA:x}")
         measured = ((counts, "inline") if measurable
@@ -5313,7 +5313,7 @@ class ByValueAggregateControls(unittest.TestCase):
     def test_the_callee_is_read_through_an_unconditional_jmp(self):
         """cl TAIL-MERGES the argument build: predecessors fill the hole and
         jump to one shared call.  Stopping at the first `call` byte named
-        `CTriggerMgr::CellDispatch` for two blocks that jump to
+        `CGruntMgr::CellDispatch` for two blocks that jump to
         `CGrunt::PlaySound`."""
         from gruntz.walls.aggscan import callee
         # jmp +5 over a junk `call` byte, landing on the real call

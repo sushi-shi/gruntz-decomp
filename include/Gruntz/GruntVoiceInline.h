@@ -14,7 +14,7 @@
 #include <Wwd/WwdGameObjectFamily.h>
 
 inline b32 CGruntVoice::PositionIndicatorAtLogicObject() {
-    CGameObject* resolved = LookupSpriteObjectById(
+    CDynamic* resolved = LookupSpriteObjectById(
         g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
         m_sourceObjectId
     );
@@ -35,7 +35,7 @@ inline b32 CGruntVoice::PositionIndicatorAtLogicObject() {
 }
 
 inline b32 CGruntVoice::PositionIndicatorAtSourceObject() {
-    CGameObject* resolved = LookupSpriteObjectById(
+    CDynamic* resolved = LookupSpriteObjectById(
         g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
         m_sourceObjectId
     );
@@ -43,7 +43,7 @@ inline b32 CGruntVoice::PositionIndicatorAtSourceObject() {
     if (resolved != NULL) {
         m_object->Show();
         i32 dx = 0, dy = 0;
-        CImage* layer = static_cast<CWwdSpriteObject*>(resolved)->GetFrameImage();
+        CImage* layer = static_cast<CSprite*>(resolved)->GetFrameImage();
         if (layer != NULL) {
             dx = layer->m_originX;
             dy = layer->m_originY;

@@ -32,7 +32,7 @@
 #include <string.h>
 
 RVA(0x0015ccd0, 0x118)
-CGameLevel::CGameLevel(CGameWorld* owner, i32 id, i32 flags)
+CGameLevel::CGameLevel(CWap* owner, i32 id, i32 flags)
     : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
 
     m_maxStepX = 0x40;
@@ -420,12 +420,12 @@ void CGameLevel::UpdatePlaneViewports(LevelCoordRect* coords) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015dad0, 0x2c)
-void CGameLevel::SyncToMainIndex(CRenderBuffer* visitor){DRAW_PLANES_THROUGH_MAIN(visitor, i)}
+void CGameLevel::SyncToMainIndex(CVirtPage* visitor){DRAW_PLANES_THROUGH_MAIN(visitor, i)}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015db00, 0x2e)
-void CGameLevel::SyncAfterMainIndex(CRenderBuffer* visitor){DRAW_PLANES_AFTER_MAIN(visitor, i)}
+void CGameLevel::SyncAfterMainIndex(CVirtPage* visitor){DRAW_PLANES_AFTER_MAIN(visitor, i)}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
@@ -478,7 +478,7 @@ RVA(0x0015dc50, 0x33)
 void CGameLevel::ResetMainPlane(){RESET_MAIN_PLANE_SELECTION(i)}
 
 RVA(0x0015dc90, 0x141)
-void CGameLevel::VisitVisible(CRenderBuffer* visitor, CDDrawChildGroup* ctx) {
+void CGameLevel::VisitVisible(CVirtPage* visitor, CDynamicMgr* ctx) {
 
     CObList* chain = ctx->GetList();
 
@@ -494,7 +494,7 @@ void CGameLevel::VisitVisible(CRenderBuffer* visitor, CDDrawChildGroup* ctx) {
                 i32 blocked = 0;
                 while (pos != NULL && blocked == 0) {
                     POSITION cur = pos;
-                    CGameObject* pl = ctx->NextChild(pos);
+                    CDynamic* pl = ctx->NextChild(pos);
                     if (pl->GetSortKey() < zBound) {
                         pl->Render(visitor);
                     } else {
@@ -531,7 +531,7 @@ CLevelPlane* CGameLevel::FindPlaneByName(const char* name) {
 }
 
 RVA(0x0015de40, 0x164)
-i32 CGameLevel::MoveToward(CGameObject* target, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::MoveToward(CDynamic* target, i32 destX, i32 destY, i32 moveFlags) {
     i32 step = m_maxStepX;
 
     i32 flags;
@@ -571,7 +571,7 @@ i32 CGameLevel::MoveToward(CGameObject* target, i32 destX, i32 destY, i32 moveFl
 }
 
 RVA(0x0015dfb0, 0x180)
-i32 CGameLevel::DispatchMove(CGameObject* target, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::DispatchMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags) {
     if (m_flags & 4) {
         return ApplyMove(target, destX, destY, moveFlags);
     }
@@ -638,7 +638,7 @@ i32 CGameLevel::DispatchMove(CGameObject* target, i32 destX, i32 destY, i32 move
 }
 
 RVA(0x0015e130, 0x1bb)
-i32 CGameLevel::MoveGrounded(CGameObject* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::MoveGrounded(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
 
     if (destX > t->m_screenX) {
@@ -711,7 +711,7 @@ commit:
 }
 
 RVA(0x0015e2f0, 0x1b7)
-i32 CGameLevel::MoveFalling(CGameObject* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::MoveFalling(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
     i32 savedDestX = destX;
     i32 result = 0;
 
@@ -771,7 +771,7 @@ i32 CGameLevel::MoveFalling(CGameObject* t, i32 destX, i32 destY, i32 moveFlags)
 }
 
 RVA(0x0015e4b0, 0xf7)
-i32 CGameLevel::MoveRising(CGameObject* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::MoveRising(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
 
     if (destX > t->m_screenX) {
@@ -808,7 +808,7 @@ i32 CGameLevel::MoveRising(CGameObject* t, i32 destX, i32 destY, i32 moveFlags) 
 
 // @early-stop
 RVA(0x0015e5b0, 0x162)
-i32 CGameLevel::MoveClimbing(CGameObject* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::MoveClimbing(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
     i32 cursor;
 
@@ -848,7 +848,7 @@ i32 CGameLevel::MoveClimbing(CGameObject* t, i32 destX, i32 destY, i32 moveFlags
 }
 
 RVA(0x0015e720, 0x14c)
-i32 CGameLevel::StepAxisLo(CGameObject* t, i32 destX, i32 destY, i32* outX, i32 moveFlags) {
+i32 CGameLevel::StepAxisLo(CDynamic* t, i32 destX, i32 destY, i32* outX, i32 moveFlags) {
     RECT bounds;
     t->ExtentAt(destX, destY, bounds);
     i32 mid = bounds.right;
@@ -876,7 +876,7 @@ i32 CGameLevel::StepAxisLo(CGameObject* t, i32 destX, i32 destY, i32* outX, i32 
 }
 
 RVA(0x0015e870, 0x14c)
-i32 CGameLevel::StepAxisHi(CGameObject* t, i32 destX, i32 destY, i32* outX, i32 moveFlags) {
+i32 CGameLevel::StepAxisHi(CDynamic* t, i32 destX, i32 destY, i32* outX, i32 moveFlags) {
     RECT bounds;
     t->ExtentAt(destX, destY, bounds);
     i32 mid = bounds.left;
@@ -906,7 +906,7 @@ i32 CGameLevel::StepAxisHi(CGameObject* t, i32 destX, i32 destY, i32* outX, i32 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015e9c0, 0x139)
-i32 CGameLevel::ScanSpanTop(CGameObject* t, i32 x, i32 y, i32 unused) {
+i32 CGameLevel::ScanSpanTop(CDynamic* t, i32 x, i32 y, i32 unused) {
     RECT bounds;
     t->ExtentAt(x, y, bounds);
     i32 hiX = bounds.right;
@@ -929,7 +929,7 @@ i32 CGameLevel::ScanSpanTop(CGameObject* t, i32 x, i32 y, i32 unused) {
 
 // @early-stop
 RVA(0x0015eb00, 0x2d2)
-i32 CGameLevel::FreeMove(CGameObject* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::FreeMove(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
     RECT bounds;
     t->ExtentAt(destX, destY, bounds);
     i32 mid = bounds.right;
@@ -971,7 +971,7 @@ i32 CGameLevel::FreeMove(CGameObject* t, i32 destX, i32 destY, i32 moveFlags) {
 }
 
 RVA(0x0015ede0, 0x2a7)
-i32 CGameLevel::ResolveFloorCollision(CGameObject* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::ResolveFloorCollision(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
     RECT bounds;
     t->ExtentAt(destX, destY, bounds);
     i32 lo = bounds.left;
@@ -1034,7 +1034,7 @@ i32 CGameLevel::ResolveFloorCollision(CGameObject* t, i32 destX, i32 destY, i32 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f090, 0x127)
-i32 CGameLevel::SnapFloorDown(CGameObject* t, i32 x, i32 y, i32* out) {
+i32 CGameLevel::SnapFloorDown(CDynamic* t, i32 x, i32 y, i32* out) {
     i32 limit = t->m_screenY + t->m_extent.bottom;
     for (i32 row = y; row >= limit; row--) {
         TileCollisionKind result;
@@ -1049,7 +1049,7 @@ i32 CGameLevel::SnapFloorDown(CGameObject* t, i32 x, i32 y, i32* out) {
 
 // @early-stop
 RVA(0x0015f1c0, 0x171)
-i32 CGameLevel::ResolveCeilingCollision(CGameObject* t, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::ResolveCeilingCollision(CDynamic* t, i32 destX, i32 destY, i32 moveFlags) {
     RECT bounds;
     t->ExtentAt(destX, destY, bounds);
     i32 startCol = bounds.left;
@@ -1089,7 +1089,7 @@ i32 CGameLevel::ResolveCeilingCollision(CGameObject* t, i32 destX, i32 destY, i3
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f340, 0x124)
-i32 CGameLevel::SnapCeilUp(CGameObject* t, i32 x, i32 y, i32* out) {
+i32 CGameLevel::SnapCeilUp(CDynamic* t, i32 x, i32 y, i32* out) {
     i32 limit = t->m_screenY + t->m_extent.top - 1;
     for (i32 row = y; row <= limit; row++) {
         TileCollisionKind result;
@@ -1105,7 +1105,7 @@ i32 CGameLevel::SnapCeilUp(CGameObject* t, i32 x, i32 y, i32* out) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f470, 0x193)
-i32 CGameLevel::ProbeSpanHard(CGameObject* t, i32 x, i32 off) {
+i32 CGameLevel::ProbeSpanHard(CDynamic* t, i32 x, i32 off) {
     i32 py2 = t->m_extent.bottom + off + 1;
     i32 py1 = t->m_extent.top + off - 1;
     TileCollisionKind r1;
@@ -1122,7 +1122,7 @@ i32 CGameLevel::ProbeSpanHard(CGameObject* t, i32 x, i32 off) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f610, 0x191)
-i32 CGameLevel::ResolveMoveDown(CGameObject* t, i32 x, i32 y, i32 flags) {
+i32 CGameLevel::ResolveMoveDown(CDynamic* t, i32 x, i32 y, i32 flags) {
     y = ResolveCeilingCollision(t, x, y, flags);
     i32 headRow = t->m_extent.bottom + y + 1;
     i32 footRow = t->m_extent.top + y - 1;
@@ -1161,7 +1161,7 @@ done:
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f7b0, 0x11f)
-i32 CGameLevel::ResolveMoveUp(CGameObject* t, i32 x, i32 y, i32 flags) {
+i32 CGameLevel::ResolveMoveUp(CDynamic* t, i32 x, i32 y, i32 flags) {
     y = ResolveFloorCollision(t, x, y, flags);
     if (t->GetMoveMode() == MOVE_GROUNDED) {
         return y;
@@ -1200,7 +1200,7 @@ i32 CGameLevel::SpanCheck(i32 x, i32 yEndExclusive, i32 yBegin, i32* outY) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f9f0, 0x11a)
-i32 CGameLevel::StepGroundDown(CGameObject* t, i32 x, i32 y, i32* out, i32 flags) {
+i32 CGameLevel::StepGroundDown(CDynamic* t, i32 x, i32 y, i32* out, i32 flags) {
     i32 footY = t->m_extent.bottom + y + 1;
     TileCollisionKind result;
     PROBE_TILE(this, x, footY + 1, result);
@@ -1220,7 +1220,7 @@ i32 CGameLevel::StepGroundDown(CGameObject* t, i32 x, i32 y, i32* out, i32 flags
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015fb10, 0x119)
-i32 CGameLevel::StepGroundUp(CGameObject* t, i32 x, i32 y, i32* out, i32 flags) {
+i32 CGameLevel::StepGroundUp(CDynamic* t, i32 x, i32 y, i32* out, i32 flags) {
     i32 probeY = t->m_extent.top + y - 1;
     TileCollisionKind result;
     PROBE_TILE(this, x, probeY, result);
@@ -1253,7 +1253,7 @@ i32 CGameLevel::ProbeStepEdge(i32 x, i32 y) {
 
 RVA(0x0015fdb0, 0x8a)
 i32 CGameLevel::TryLandOnPlatform(
-    CGameObject* object,
+    CDynamic* object,
     i32 destX,
     i32 destY,
     i32* outLandingY,
@@ -1263,10 +1263,10 @@ i32 CGameLevel::TryLandOnPlatform(
         return 0;
     }
 
-    CDDrawChildGroup* children = GetWorld()->ChildGroup();
+    CDynamicMgr* children = GetWorld()->ChildGroup();
     POSITION pos = children->GetHeadPosition();
     while (pos != NULL) {
-        CGameObject* platform = children->NextChild(pos);
+        CDynamic* platform = children->NextChild(pos);
         if (platform->m_objectType == WWD_OBJECT_TYPE_SPECIAL) {
             if (CanLandOnPlatform(object, platform, destX, destY, outLandingY, moveFlags) != 0) {
                 object->SetMoveMode(MOVE_GROUNDED);
@@ -1282,8 +1282,8 @@ i32 CGameLevel::TryLandOnPlatform(
 // @early-stop
 RVA(0x0015fe40, 0xd4)
 i32 CGameLevel::CanLandOnPlatform(
-    CGameObject* object,
-    CGameObject* platform,
+    CDynamic* object,
+    CDynamic* platform,
     i32 destX,
     i32 destY,
     i32* outLandingY,
@@ -1343,7 +1343,7 @@ fail:
 }
 
 RVA(0x0015ff20, 0xc0)
-i32 CGameLevel::HoldMove(CGameObject* et, CGameObject* p, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::HoldMove(CDynamic* et, CDynamic* p, i32 destX, i32 destY, i32 moveFlags) {
     if (p == NULL) {
         return 0;
     }
@@ -1398,7 +1398,7 @@ i32 CGameLevel::ClampSpan(i32 x, i32 y, i32* outLo, i32* outHi) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160080, 0x187)
-i32 CGameLevel::ProbeFootSoft(CGameObject* t, i32 dx) {
+i32 CGameLevel::ProbeFootSoft(CDynamic* t, i32 dx) {
     i32 row = t->m_screenY + t->m_extent.bottom + 1;
 
     TileCollisionKind r1;
@@ -1416,7 +1416,7 @@ i32 CGameLevel::ProbeFootSoft(CGameObject* t, i32 dx) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160210, 0x234)
-i32 CGameLevel::ProbeFootBlocked(CGameObject* t, i32 dx) {
+i32 CGameLevel::ProbeFootBlocked(CDynamic* t, i32 dx) {
     i32 row = t->m_screenY + t->m_extent.bottom + 1;
 
     TileCollisionKind r1;
@@ -1438,7 +1438,7 @@ i32 CGameLevel::ProbeFootBlocked(CGameObject* t, i32 dx) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160450, 0xd6)
-i32 CGameLevel::ProbeHeadSoft(CGameObject* t, i32 dy) {
+i32 CGameLevel::ProbeHeadSoft(CDynamic* t, i32 dy) {
     i32 px = t->m_screenX;
     i32 py = t->m_screenY + t->m_extent.top + dy;
     TileCollisionKind result;
@@ -1565,7 +1565,7 @@ i32 __stdcall WwdFile_CompressMainBlock(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001608c0, 0xc0)
-TileCollisionKind CGameLevel::ProbeFeetKind(CGameObject* t, i32 dx) {
+TileCollisionKind CGameLevel::ProbeFeetKind(CDynamic* t, i32 dx) {
     i32 px = t->m_screenX + dx;
     i32 py = t->m_extent.bottom + t->m_screenY;
     TileCollisionKind result;
@@ -1576,7 +1576,7 @@ TileCollisionKind CGameLevel::ProbeFeetKind(CGameObject* t, i32 dx) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160980, 0xc0)
-TileCollisionKind CGameLevel::ProbeColumn(CGameObject* t, i32 dx) {
+TileCollisionKind CGameLevel::ProbeColumn(CDynamic* t, i32 dx) {
     i32 px = t->m_screenX + dx;
     i32 py = t->m_extent.top + t->m_screenY;
     TileCollisionKind result;
@@ -1587,7 +1587,7 @@ TileCollisionKind CGameLevel::ProbeColumn(CGameObject* t, i32 dx) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160a40, 0x201)
-i32 CGameLevel::WalkColumnDown(CGameObject* t, i32 unused) {
+i32 CGameLevel::WalkColumnDown(CDynamic* t, i32 unused) {
     if (!t->HasMovementBounds()) {
         return 0;
     }
@@ -1677,12 +1677,7 @@ void CGameLevel::NotifyAllPlanes() {
 }
 
 RVA(0x00160f70, 0x120)
-i32 CGameLevel::SerializeDispatch(
-    CFileMemBase* s,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+i32 CGameLevel::SerializeDispatch(CArchiver* s, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (s == NULL) {
         return 0;
     }
@@ -1721,14 +1716,14 @@ tail:
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161090, 0xe)
-i32 CGameLevel::CanSaveName(CFileMemBase* s) {
+i32 CGameLevel::CanSaveName(CArchiver* s) {
     return s != NULL;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001610a0, 0x70)
-i32 CGameLevel::SaveName(CFileMemBase* s) {
+i32 CGameLevel::SaveName(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }
@@ -1743,7 +1738,7 @@ i32 CGameLevel::SaveName(CFileMemBase* s) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161110, 0x64)
-i32 CGameLevel::LoadName(CFileMemBase* s) {
+i32 CGameLevel::LoadName(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }
@@ -1757,7 +1752,7 @@ i32 CGameLevel::LoadName(CFileMemBase* s) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161180, 0xe)
-i32 CGameLevel::CanLoadName(CFileMemBase* s) {
+i32 CGameLevel::CanLoadName(CArchiver* s) {
     return s != NULL;
 }
 

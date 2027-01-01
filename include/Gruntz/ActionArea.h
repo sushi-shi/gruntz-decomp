@@ -19,7 +19,7 @@ GZ_ENUM_END(ActionAreaColor)
 class CActionArea : public CUserLogic, public CWapX {
 public:
     CActionArea() {}
-    CActionArea(CGameObject* obj);
+    CActionArea(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
 
@@ -31,13 +31,13 @@ public:
     }
 
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
 
     i32 UpdateLightPulse();
 
     b32 m_dimming;
-    ClockInterval m_pulseTimer;
+    CTimer m_pulseTimer;
 };
 
 #endif // GRUNTZ_CACTIONAREA_H

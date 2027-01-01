@@ -7,15 +7,15 @@
 #include <Gruntz/FileStream.h>
 #include <Ints.h>
 
-class CFileMemBase {
+class CArchiver {
 public:
     RVA(0x00157850, 0x54)
-    CFileMemBase() {
+    CArchiver() {
         m_option = 0;
         m_mode = 0;
         m_name.Empty();
     }
-    virtual ~CFileMemBase() {
+    virtual ~CArchiver() {
         Close();
     }
     virtual i32 SetName(const char* name, i32 mode, i32 option);
@@ -40,7 +40,7 @@ public:
     CString m_name;
 };
 
-class CFileMem : public CFileMemBase {
+class CFileMem : public CArchiver {
 public:
     CFileMem() {
         Reset();

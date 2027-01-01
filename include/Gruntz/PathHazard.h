@@ -27,14 +27,14 @@ GZ_ENUM_CONST_END(RainCloudShade)
 
 class CPathHazard : public CUserLogic, public CWapX {
 public:
-    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
 
     virtual void FireActivation(i32 id) OVERRIDE;
 
 public:
     CPathHazard();
     CPathHazard(CUserLogic::EInlineBase) {}
-    CPathHazard(CGameObject* obj);
+    CPathHazard(CDynamic* obj);
 
     RVA(0x00013210, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -72,9 +72,9 @@ public:
     i32 m_targetY;
     i32 m_waypointCount;
 
-    ClockInterval m_waypointPauseTimer;
+    CTimer m_waypointPauseTimer;
     b32 m_flashActive;
-    ClockInterval m_flashTimer;
+    CTimer m_flashTimer;
 };
 
 #endif // GRUNTZ_CPATHHAZARD_H

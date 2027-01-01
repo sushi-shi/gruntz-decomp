@@ -16,14 +16,14 @@ GZ_ENUM_BEGIN(ActionOptionHit)
     ACTIONOPTION_HIT_SECONDARY = 3
 GZ_ENUM_END(ActionOptionHit)
 
-class CFileMemBase;
+class CArchiver;
 
 class CImage;
 class CImageSet;
 
-class CActionOptionsMenuBar {
+class CActionOptions {
 public:
-    CActionOptionsMenuBar();
+    CActionOptions();
     i32 Init(
         ActionOptionButtonState primaryState,
         ActionOptionButtonState secondaryState,
@@ -39,10 +39,10 @@ public:
     i32 UpdateHoverState(i32 mx, i32 my);
     ActionOptionHit HitTestButtons(i32 mx, i32 my);
     void Deactivate();
-    i32 Serialize(CFileMemBase* ar);
+    i32 Serialize(CArchiver* ar);
     i32 LoadAssets();
 
-    int Deserialize(CFileMemBase* s);
+    int Deserialize(CArchiver* s);
 
     b32 IsActive() const {
         return m_active;

@@ -6,8 +6,8 @@
 #include <Utils/MapTyped.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
-static inline b32 NotifyLogicForEventCode(CGameObject* object, i32 eventCode) {
-    CLogicRecord* record = object->GetLogicRecord();
+static inline b32 NotifyLogicForEventCode(CDynamic* object, i32 eventCode) {
+    CLogic* record = object->GetLogicRecord();
     if (!record) {
         return false;
     }

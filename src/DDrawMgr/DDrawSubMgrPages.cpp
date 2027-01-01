@@ -53,8 +53,8 @@ RVA(0x001588f0, 0x1c5)
 i32 CDisplayBuffers::CreateChildren(i32 w, i32 h, ColorDepth bpp, i32 flags) {
 
     m_frontSurface = new CDDrawFrontSurface(m_world, 0, 0);
-    m_backBuffer = new CRenderBuffer(m_world, IDX(DDRAW_PAGE_BACK), 0);
-    m_overlayBuffer = new CRenderBuffer(m_world, IDX(DDRAW_PAGE_OVERLAY), 0);
+    m_backBuffer = new CVirtPage(m_world, IDX(DDRAW_PAGE_BACK), 0);
+    m_overlayBuffer = new CVirtPage(m_world, IDX(DDRAW_PAGE_OVERLAY), 0);
 
     if (m_frontSurface->SetGeometry(w, h, bpp) == BPP_UNSET) {
         GetWorld()->SetInitError(WORLDERR_FRONT_SURFACE);
@@ -84,7 +84,7 @@ void CDisplayBuffers::Unload() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00158b10, 0x2c)
 i32 CDisplayBuffers::ResolvePageImage(char* name, DDrawPageKind pageIndex) {
-    CRenderBuffer* p;
+    CVirtPage* p;
     if (pageIndex == DDRAW_PAGE_OVERLAY) {
         p = m_overlayBuffer;
         if (!p) {
@@ -101,7 +101,7 @@ i32 CDisplayBuffers::ResolvePageImage(char* name, DDrawPageKind pageIndex) {
 
 RVA(0x00158b40, 0x2c)
 i32 CDisplayBuffers::LoadPageImage(CRezItm* src, DDrawPageKind pageIndex) {
-    CRenderBuffer* p;
+    CVirtPage* p;
     if (pageIndex == DDRAW_PAGE_OVERLAY) {
         p = m_overlayBuffer;
         if (!p) {
@@ -128,8 +128,8 @@ void CDisplayBuffers::BltDirtyChildrenEx() {
 RVA(0x00158b90, 0x28)
 void CDisplayBuffers::FlipAndNotify() {
     m_frontSurface->GetSurface()->Flip(NULL);
-    CGameWorld* n = GetWorld();
-    CDDrawChildGroup* c = n->ChildGroup();
+    CWap* n = GetWorld();
+    CDynamicMgr* c = n->ChildGroup();
     CDisplayBuffers* s = n->GetDisplayBuffers();
     c->BltDirtyChildren(s->GetBackBuffer(), s->GetOverlayBuffer());
 }
@@ -145,7 +145,7 @@ i32 CDisplayBuffers::RestoreLostSurfaces() {
     return 1;
 }
 
-static inline b32 IsOverlayLoaded(CRenderBuffer* overlay) {
+static inline b32 IsOverlayLoaded(CVirtPage* overlay) {
     return overlay && overlay->IsLoaded();
 }
 
@@ -168,7 +168,7 @@ i32 CDisplayBuffers::ResizePages(i32 w, i32 h, ColorDepth bpp) {
     return 1;
 }
 
-static inline b32 CopyFrontSurface(CDDrawFrontSurface* front, CRenderBuffer* target) {
+static inline b32 CopyFrontSurface(CDDrawFrontSurface* front, CVirtPage* target) {
     if (front == NULL) {
         return false;
     }
@@ -185,7 +185,7 @@ static inline b32 CopyFrontSurface(CDDrawFrontSurface* front, CRenderBuffer* tar
 }
 
 RVA(0x00158c70, 0x36)
-i32 CDisplayBuffers::CopyFrontToSurface(CRenderBuffer* dst) {
+i32 CDisplayBuffers::CopyFrontToSurface(CVirtPage* dst) {
     return CopyFrontSurface(m_frontSurface, dst);
 }
 
@@ -194,7 +194,7 @@ i32 CDisplayBuffers::CreateOverlay(i32 copyFromBack, i32 createFlag) {
     if (m_overlayBuffer->IsLoaded()) {
         return 0;
     }
-    CRenderBuffer* backBuffer = m_backBuffer;
+    CVirtPage* backBuffer = m_backBuffer;
     if (!m_overlayBuffer->Create(
             backBuffer->GetWidth(),
             backBuffer->GetHeight(),
@@ -268,8 +268,8 @@ i32 CDisplayBuffers::CopyBackToOverlay() {
     if (!m_overlayBuffer->IsLoaded()) {
         return 0;
     }
-    CRenderBuffer* a = m_backBuffer;
-    CRenderBuffer* b = m_overlayBuffer;
+    CVirtPage* a = m_backBuffer;
+    CVirtPage* b = m_overlayBuffer;
     COPY_RENDER_BUFFER(b, a);
     return 1;
 }
@@ -285,14 +285,14 @@ i32 CDisplayBuffers::CopyOverlayToBack() {
     if (!m_overlayBuffer->IsLoaded()) {
         return 0;
     }
-    CRenderBuffer* a = m_overlayBuffer;
-    CRenderBuffer* b = m_backBuffer;
+    CVirtPage* a = m_overlayBuffer;
+    CVirtPage* b = m_backBuffer;
     COPY_RENDER_BUFFER(b, a);
     return 1;
 }
 
 RVA(0x00158f30, 0x27)
-CRenderSurface::CRenderSurface(CGameWorld* owner, i32 id, i32 flags)
+CRenderSurface::CRenderSurface(CWap* owner, i32 id, i32 flags)
     : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
     m_width = 0;
 }
@@ -322,7 +322,7 @@ void CRenderSurface::Unload() {
 }
 
 RVA(0x00159090, 0x24)
-i32 CRenderBuffer::IsLoaded() {
+i32 CVirtPage::IsLoaded() {
     if (m_surface != NULL && m_width > 0 && m_world != NULL && m_id != -1) {
         return 1;
     }
@@ -330,13 +330,13 @@ i32 CRenderBuffer::IsLoaded() {
 }
 
 RVA(0x001590c0, 0x6)
-LoadableClassId CRenderBuffer::GetClassId() {
+LoadableClassId CVirtPage::GetClassId() {
     return CLASSID_RENDER_BUFFER;
 }
 
-RVA_COMPGEN(0x001590d0, 0x1e, ??_GCRenderBuffer@@UAEPAXI@Z)
+RVA_COMPGEN(0x001590d0, 0x1e, ??_GCVirtPage@@UAEPAXI@Z)
 RVA(0x001590f0, 0x56)
-CRenderBuffer::~CRenderBuffer() {
+CVirtPage::~CVirtPage() {
     Unload();
 }
 

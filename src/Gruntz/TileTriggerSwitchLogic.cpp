@@ -58,7 +58,7 @@ CTileTriggerSwitchLogic::CTileTriggerSwitchLogic() {
 
 RVA(0x001104f0, 0x56)
 b32 CTileTriggerSwitchLogic::Setup(
-    CTileTriggerContainer* owner,
+    CTriggerMgr* owner,
     TrigLogicId typeId,
     i32 tileX,
     i32 tileY,
@@ -156,9 +156,9 @@ void CTileTriggerLogic::PlayMovementSound(TileCollisionKind type) {
         case TILEKIND_PURPLEPYRAMID_UP: {
             DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
             if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                SoundCueRegistry* registry = g_gameReg->World()->SoundRegistry();
+                CSoundMgr* registry = g_gameReg->World()->SoundRegistry();
                 if (!registry->IsSilent()) {
-                    SoundCue* cue = static_cast<SoundCue*>(registry->Lookup("GAME_PYRAMIDMOVE"));
+                    CSound* cue = static_cast<CSound*>(registry->Lookup("GAME_PYRAMIDMOVE"));
                     if (cue != NULL) {
                         cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
                     }
@@ -170,10 +170,9 @@ void CTileTriggerLogic::PlayMovementSound(TileCollisionKind type) {
         case TILEKIND_WATERBRIDGE_UP: {
             DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
             if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                SoundCueRegistry* registry = g_gameReg->World()->SoundRegistry();
+                CSoundMgr* registry = g_gameReg->World()->SoundRegistry();
                 if (!registry->IsSilent()) {
-                    SoundCue* cue =
-                        static_cast<SoundCue*>(registry->Lookup("LEVEL_WATERBRIDGEMOVE"));
+                    CSound* cue = static_cast<CSound*>(registry->Lookup("LEVEL_WATERBRIDGEMOVE"));
                     if (cue != NULL) {
                         cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
                     }
@@ -218,7 +217,7 @@ void CTileTriggerLogic::PlayMovementSound(TileCollisionKind type) {
 
 RVA(0x00110c10, 0xeee)
 b32 CTileTriggerLogic::Tick() {
-    CGameWorld* world = g_gameReg->World();
+    CWap* world = g_gameReg->World();
     CTileTriggerTransition* trans = NULL;
 
     TileCollisionKind kind = LookupTileOriginCollisionDirect(world->GetLevel(), m_tileX, m_tileY);
@@ -230,7 +229,7 @@ b32 CTileTriggerLogic::Tick() {
         );
         if (PtInRect(g_gameReg->GetViewBounds(), pt) && kind != TILEKIND_REDPYRAMID_UP
             && kind != TILEKIND_REDPYRAMID_DOWN) {
-            CGameObject* object = world->ChildGroup()->CreateSprite(
+            CDynamic* object = world->ChildGroup()->CreateSprite(
                 0,
                 pt.x,
                 pt.y,
@@ -305,7 +304,7 @@ b32 CTileTriggerLogic::Tick() {
                             (gy << TILE_SHIFT_PX) + TILE_HALF_PX
                         );
                         if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
-                            CGameObject* object = world->ChildGroup()->CreateSprite(
+                            CDynamic* object = world->ChildGroup()->CreateSprite(
                                 0,
                                 pt.x,
                                 pt.y,
@@ -648,7 +647,7 @@ CTileTimeTriggerLogic::CTileTimeTriggerLogic() {}
 
 RVA(0x001122a0, 0x241)
 b32 CGiantRockLogic::BreakRock() {
-    CGameWorld* world = g_gameReg->World();
+    CWap* world = g_gameReg->World();
 
     b32 visible = false;
     CPoint pt((m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX, (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX);
@@ -673,7 +672,7 @@ b32 CGiantRockLogic::BreakRock() {
         ->SpawnPickup(m_pickupType, x, y, static_cast<i32>(m_dutyOffSpan), 1, 0);
 
     if (m_textId != 0) {
-        CGameObject* text = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CDynamic* text = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             x,
             y,
@@ -722,7 +721,7 @@ b32 CCoveredPowerupLogic::UncoverPickup(TileCollisionKind tileKind) {
     g_gameReg->GetTriggerMgr()
         ->SpawnPickup(GetPickupType(), px, py, GetPickupFaceDirection(), 1, 0);
     if (GetTextId() != 0) {
-        CGameObject* rec = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CDynamic* rec = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             px,
             py,
@@ -823,7 +822,7 @@ i32 CTileTriggerLogic::UpdateTimedSequence(i32 unusedFrameDelta) {
 
 RVA(0x00112a50, 0xdd)
 b32 CCheckpointTriggerSwitchLogic::BuildSmall(
-    CTileTriggerContainer* owner,
+    CTriggerMgr* owner,
     TrigLogicId typeId,
     i32 tileX,
     i32 tileY,
@@ -849,7 +848,7 @@ b32 CCheckpointTriggerSwitchLogic::BuildSmall(
     }
     DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, tileX, tileY)
     if (requiredPickupType != IDX(PICKUP_NONE)) {
-        CWwdSpriteObject* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             px,
             py,
@@ -925,12 +924,12 @@ b32 CTileTriggerSwitchLogic::AreCheckpointSwitchLinksActive() {
 }
 
 RVA(0x00112d80, 0xa)
-CBrickStack::CBrickStack() {
+CBrickzLogic::CBrickzLogic() {
     m_initialized = false;
 }
 
 RVA(0x00112da0, 0x100)
-b32 CBrickStack::SetBrickTile(BrickTileId brickTile) {
+b32 CBrickzLogic::SetBrickTile(BrickTileId brickTile) {
     m_brickTile = brickTile;
     if (!IsRevealedToPlayer(g_curPlayer)) {
         switch (brickTile) {
@@ -979,7 +978,7 @@ b32 CBrickStack::SetBrickTile(BrickTileId brickTile) {
 }
 
 RVA(0x00112ee0, 0x42b)
-b32 CBrickStack::BreakTopBrick(CGrunt* grunt) {
+b32 CBrickzLogic::BreakTopBrick(CGrunt* grunt) {
     BrickTileId newTile = m_brickTile;
     BrickTileId brokenBrick = static_cast<BrickTileId>(0);
     switch (m_brickTile) {
@@ -1101,7 +1100,7 @@ b32 CBrickStack::BreakTopBrick(CGrunt* grunt) {
             DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, m_tileX, m_tileY)
             if (::PtInRect(reg->GetViewBounds(), px, py)
                 && reg->World()->SoundRegistry()->IsSilent() == false) {
-                SoundCue* cue = static_cast<SoundCue*>(
+                CSound* cue = static_cast<CSound*>(
                     reg->World()->SoundRegistry()->Lookup("GRUNTZ_NORMALGRUNT_IMPACTMM3")
                 );
                 if (cue != NULL) {
@@ -1130,7 +1129,7 @@ b32 CBrickStack::BreakTopBrick(CGrunt* grunt) {
 
     DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, m_tileX, m_tileY)
     if (::PtInRect(g_gameReg->GetViewBounds(), px, py)) {
-        CWwdSpriteObject* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             px,
             py,
@@ -1171,7 +1170,7 @@ b32 CBrickStack::BreakTopBrick(CGrunt* grunt) {
 }
 
 RVA(0x00113420, 0x358)
-b32 CBrickStack::AddTopBrick(PickupType brick, PlayerSlot playerSlot) {
+b32 CBrickzLogic::AddTopBrick(PickupType brick, PlayerSlot playerSlot) {
     if (brick == PICKUP_BROWNBRICK) {
         switch (m_brickTile) {
             case BRICKTILE_BROWN_1:
@@ -1327,7 +1326,7 @@ b32 CBrickStack::AddTopBrick(PickupType brick, PlayerSlot playerSlot) {
 
 RVA(0x00113860, 0x3b)
 b32 CTileTriggerSwitchLogic::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
@@ -1351,7 +1350,7 @@ b32 CTileTriggerSwitchLogic::SerializeDispatch(
 }
 
 RVA(0x001138b0, 0xb4)
-b32 CTileTriggerSwitchLogic::SaveState(CFileMemBase* ar) {
+b32 CTileTriggerSwitchLogic::SaveState(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -1373,7 +1372,7 @@ b32 CTileTriggerSwitchLogic::SaveState(CFileMemBase* ar) {
 }
 
 RVA(0x001139a0, 0xb4)
-b32 CTileTriggerSwitchLogic::LoadState(CFileMemBase* s) {
+b32 CTileTriggerSwitchLogic::LoadState(CArchiver* s) {
     if (s == NULL) {
         return false;
     }
@@ -1396,7 +1395,7 @@ b32 CTileTriggerSwitchLogic::LoadState(CFileMemBase* s) {
 
 RVA(0x00113a90, 0x3b)
 b32 CTileTriggerLogic::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
@@ -1420,7 +1419,7 @@ b32 CTileTriggerLogic::SerializeDispatch(
 }
 
 RVA(0x00113ae0, 0xe8)
-b32 CTileTriggerLogic::Serialize(CFileMemBase* s) {
+b32 CTileTriggerLogic::Serialize(CArchiver* s) {
     if (s == NULL) {
         return false;
     }
@@ -1446,7 +1445,7 @@ b32 CTileTriggerLogic::Serialize(CFileMemBase* s) {
 }
 
 RVA(0x00113c10, 0xe8)
-b32 CTileTriggerLogic::Deserialize(CFileMemBase* s) {
+b32 CTileTriggerLogic::Deserialize(CArchiver* s) {
     if (s == NULL) {
         return false;
     }
@@ -1473,7 +1472,7 @@ b32 CTileTriggerLogic::Deserialize(CFileMemBase* s) {
 
 RVA(0x00113d40, 0x6f)
 b32 CGiantRockLogic::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
@@ -1500,7 +1499,7 @@ b32 CGiantRockLogic::SerializeDispatch(
 }
 
 RVA(0x00113dd0, 0x7b)
-b32 CGiantRockLogic::SaveRockFields(CFileMemBase* s) {
+b32 CGiantRockLogic::SaveRockFields(CArchiver* s) {
     if (s == NULL) {
         return false;
     }
@@ -1519,7 +1518,7 @@ b32 CGiantRockLogic::SaveRockFields(CFileMemBase* s) {
 }
 
 RVA(0x00113e70, 0x7b)
-b32 CGiantRockLogic::LoadRockFields(CFileMemBase* s) {
+b32 CGiantRockLogic::LoadRockFields(CArchiver* s) {
     if (s == NULL) {
         return false;
     }
@@ -1538,7 +1537,7 @@ b32 CGiantRockLogic::LoadRockFields(CFileMemBase* s) {
 }
 
 RVA(0x00113f10, 0x3b)
-b32 CBrickStack::Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+b32 CBrickzLogic::Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (ar == NULL) {
         return false;
     }
@@ -1558,7 +1557,7 @@ b32 CBrickStack::Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId
 }
 
 RVA(0x00113f60, 0xa2)
-b32 CBrickStack::SerializeFields(CFileMemBase* ar) {
+b32 CBrickzLogic::SerializeFields(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -1578,7 +1577,7 @@ b32 CBrickStack::SerializeFields(CFileMemBase* ar) {
 }
 
 RVA(0x00114040, 0xa2)
-b32 CBrickStack::DeserializeFields(CFileMemBase* ar) {
+b32 CBrickzLogic::DeserializeFields(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -1598,6 +1597,6 @@ b32 CBrickStack::DeserializeFields(CFileMemBase* ar) {
 }
 
 RVA(0x00114120, 0x70)
-i32 SoundCueRegistry::PlayCueIfElapsed(const char* key) {
+i32 CSoundMgr::PlayCueIfElapsed(const char* key) {
     return PlayRegistryCueIfElapsed(this, key);
 }

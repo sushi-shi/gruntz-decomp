@@ -31,7 +31,7 @@
 #include <strstrea.h>
 
 RVA(0x000204e0, 0x19)
-b32 CChatBox::Attach(CGameWorld* world, CGameText* gameText) {
+b32 CGruntzChatBox::Attach(CWap* world, CChatMgr* gameText) {
     m_world = world;
     m_gameText = gameText;
     m_attached = true;
@@ -39,12 +39,12 @@ b32 CChatBox::Attach(CGameWorld* world, CGameText* gameText) {
 }
 
 RVA(0x00020510, 0x8)
-void CChatBox::Deactivate() {
+void CGruntzChatBox::Deactivate() {
     m_attached = false;
 }
 
 RVA(0x00020530, 0x61)
-void CChatBox::Configure(ChatBoxLayout layout) {
+void CGruntzChatBox::Configure(ChatBoxLayout layout) {
     m_layout = layout;
 
     if (layout == CHATBOX_WITH_RIGHT_STATUSBAR || layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
@@ -58,7 +58,7 @@ void CChatBox::Configure(ChatBoxLayout layout) {
 }
 
 RVA(0x000205c0, 0x741)
-void CChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
+void CGruntzChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
     if (!m_gameText->HandleInputChar(charCode, keyData)) {
         return;
     }
@@ -138,7 +138,7 @@ void CChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
 }
 
 RVA(0x00020f40, 0x188)
-b32 CChatBox::Draw(CRenderBuffer* target) {
+b32 CGruntzChatBox::Draw(CVirtPage* target) {
     if (!m_inputActive) {
         return true;
     }
@@ -188,7 +188,7 @@ b32 CChatBox::Draw(CRenderBuffer* target) {
 }
 
 RVA(0x00021140, 0xda)
-b32 CChatBox::HitTest(i32 x, i32 y) {
+b32 CGruntzChatBox::HitTest(i32 x, i32 y) {
     if (m_inputActive) {
         if (m_layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
             if ((x < 64 && y >= g_gameReg->GetModeSize().cy - 64)
@@ -211,7 +211,7 @@ b32 CChatBox::HitTest(i32 x, i32 y) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00021260, 0x8)
-i32 CChatBox::UnusedQuery(i32) {
+i32 CGruntzChatBox::UnusedQuery(i32) {
     return 1;
 }
 

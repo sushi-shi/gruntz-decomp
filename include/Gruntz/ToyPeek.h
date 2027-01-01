@@ -10,7 +10,7 @@
 
 class CToyPeek : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
 
     RVA(0x00011bf0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -21,11 +21,11 @@ public:
 
 public:
     CToyPeek() {}
-    CToyPeek(CGameObject* obj);
+    CToyPeek(CDynamic* obj);
 
     i32 Update();
 
-    ClockInterval m_countdownTiming;
+    CTimer m_countdownTiming;
 };
 
 #endif // GRUNTZ_CTOYPEEK_H

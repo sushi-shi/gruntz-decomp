@@ -11,13 +11,13 @@
 class CGruntPowerupSprite : public CUserLogic, public CWapX {
 public:
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00012320, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_GRUNTPOWERUPSPRITE;
     }
     CGruntPowerupSprite() {}
-    CGruntPowerupSprite(CGameObject* obj);
+    CGruntPowerupSprite(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
     static void RegisterActs();

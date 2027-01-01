@@ -349,11 +349,11 @@ i32 CBootyState::EnterState(GameStateId previousState) {
     FadeSineToBuffer(0x50, 0x3e8, 0, true);
 
     CGruntzMgr* reg = g_gameReg;
-    CGameWorld* world = reg->World();
+    CWap* world = reg->World();
     i32 token = reg->GetSoundVolume();
-    SoundCueRegistry* set = world->SoundRegistry();
+    CSoundMgr* set = world->SoundRegistry();
     if (set->IsSilent() == false) {
-        SoundCue* found = set->FindCue("BOOTY_LOOP");
+        CSound* found = set->FindCue("BOOTY_LOOP");
         if (found != NULL) {
             PlaySoundCueIfElapsed(found, token, 0, 0, true);
         }
@@ -363,7 +363,7 @@ i32 CBootyState::EnterState(GameStateId previousState) {
 
 RVA(0x00018e40, 0x81)
 i32 CBootyState::LeaveState(GameStateId nextState) {
-    SoundCue* found = m_world->SoundRegistry()->FindCue("BOOTY_LOOP");
+    CSound* found = m_world->SoundRegistry()->FindCue("BOOTY_LOOP");
     if (found && found->IsPlaying()) {
         found->GetSound()->RampVolumeTo(0, 0x1f4, true);
         while (found->IsPlaying()) {
@@ -457,14 +457,14 @@ i32 CBootyState::ShowSecretBonusMessage() {
 
 RVA(0x00019540, 0x12a)
 i32 CBootyState::BuildWarpStoneGlitterAnimation() {
-    CWwdSpriteObject** pieces = m_warpStonePieceSprites;
+    CSprite** pieces = m_warpStonePieceSprites;
     m_warpStonePieceIndex = (g_gameReg->GetGameStats()->GetLevelNumber() - 1) % 4;
     m_pieceOrbitRadius = 0xc8;
     m_pieceOrbitAngle = 0;
     m_pieceOrbitX = 0;
     m_pieceOrbitY = 0;
     for (i32 i = 0; i < 4; i++) {
-        CWwdSpriteObject* piece = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* piece = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             0,
             0,
@@ -482,7 +482,7 @@ i32 CBootyState::BuildWarpStoneGlitterAnimation() {
     for (i32 k = 0; k <= m_warpStonePieceIndex; k++) {
         pieces[k]->Show();
     }
-    CWwdSpriteObject* glitter = CreateSimpleAnimationSprite(4);
+    CSprite* glitter = CreateSimpleAnimationSprite(4);
     m_warpStoneGlitterSprite = glitter;
     if (glitter == NULL) {
         return 0;
@@ -497,7 +497,7 @@ RVA(0x000196c0, 0x1d3)
 i32 CBootyState::UpdateWarpStoneGlitterAnimation() {
     if (m_skipAnimations) {
         for (i32 i = 0; i <= m_warpStonePieceIndex; i++) {
-            CWwdSpriteObject* piece = m_warpStonePieceSprites[i];
+            CSprite* piece = m_warpStonePieceSprites[i];
             piece->m_screenX = g_bootyLetterCoords[i].m_x;
             piece = m_warpStonePieceSprites[i];
             piece->m_screenY = g_bootyLetterCoords[i].m_y;
@@ -528,7 +528,7 @@ i32 CBootyState::UpdateWarpStoneGlitterAnimation() {
     i32 i = 0;
     if (pieceIndex > 0) {
         do {
-            CWwdSpriteObject* piece = m_warpStonePieceSprites[i];
+            CSprite* piece = m_warpStonePieceSprites[i];
             piece->m_screenX = g_bootyLetterCoords[i].m_x;
             piece = m_warpStonePieceSprites[i];
             piece->m_screenY = g_bootyLetterCoords[i].m_y;
@@ -542,7 +542,7 @@ i32 CBootyState::UpdateWarpStoneGlitterAnimation() {
     UpdateGruntSprintAnimation();
 
     if (m_pieceOrbitRadius == 0) {
-        CWwdSpriteObject* piece = m_warpStonePieceSprites[i];
+        CSprite* piece = m_warpStonePieceSprites[i];
         piece->SetSortKey(1);
         return 1;
     }
@@ -606,19 +606,19 @@ i32 CBootyState::BuildGruntSprintAnimation() {
 RVA(0x00019b90, 0xf8)
 void CBootyState::UpdateGruntSprintAnimation() {
     if (m_skipAnimations) {
-        CWwdSpriteObject** q = m_sprintSprites;
+        CSprite** q = m_sprintSprites;
         i32 n = 8;
         do {
-            CGameObject* e = *q;
+            CDynamic* e = *q;
             q++;
             e->Hide();
         } while (--n);
         return;
     }
     i32 i = 0;
-    CWwdSpriteObject** p = m_sprintSprites;
+    CSprite** p = m_sprintSprites;
     for (; i < 8; i++, p++) {
-        CGameObject* e = *p;
+        CDynamic* e = *p;
         i32 x = e->m_screenX;
         i32 y = e->m_screenY;
         if (x < 0 || x > SCREEN_W_PX || y < 0 || y > SCREEN_H_PX) {
@@ -752,9 +752,9 @@ i32 CBootyState::BuildStatRevealSprites() {
     }
     m_world->GetImageRegistry()->LoadImageSetsFromTree(img, "GRUNTZ_GOKARTGRUNT", "_");
 
-    CDDrawChildGroup* f = g_gameReg->World()->ChildGroup();
+    CDynamicMgr* f = g_gameReg->World()->ChildGroup();
 
-    CWwdSpriteObject* sw =
+    CSprite* sw =
         f->CreateSprite(0, 0, 0, 0, "SimpleAnimation", WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
     m_statIcons[0] = sw;
     if (sw == NULL) {
@@ -764,7 +764,7 @@ i32 CBootyState::BuildStatRevealSprites() {
     m_statIcons[0]->SetAnimationByName("GAME_CYCLE100", 0);
     m_statIcons[0]->Hide();
 
-    CWwdSpriteObject* wh = CreateSimpleAnimationSprite(0);
+    CSprite* wh = CreateSimpleAnimationSprite(0);
     m_statIcons[7] = wh;
     if (wh == NULL) {
         return 0;
@@ -776,7 +776,7 @@ i32 CBootyState::BuildStatRevealSprites() {
     m_statIcons[7]->Hide();
     m_statIcons[7]->SetDrawFill(SHADE_DST_BY_SRC_16, tint);
 
-    CWwdSpriteObject* ex = CreateSimpleAnimationSprite(0);
+    CSprite* ex = CreateSimpleAnimationSprite(0);
     m_statIcons[1] = ex;
     if (ex == NULL) {
         return 0;
@@ -786,7 +786,7 @@ i32 CBootyState::BuildStatRevealSprites() {
     m_statIcons[1]->SetDrawFill(SHADE_PAL_16, handleA);
     m_statIcons[1]->Hide();
 
-    CWwdSpriteObject* dt = CreateSimpleAnimationSprite(0);
+    CSprite* dt = CreateSimpleAnimationSprite(0);
     m_statIcons[2] = dt;
     if (dt == NULL) {
         return 0;
@@ -796,7 +796,7 @@ i32 CBootyState::BuildStatRevealSprites() {
     m_statIcons[2]->SetDrawFill(SHADE_PAL_16, handleA);
     m_statIcons[2]->Hide();
 
-    CWwdSpriteObject* gl = CreateSimpleAnimationSprite(0);
+    CSprite* gl = CreateSimpleAnimationSprite(0);
     m_statIcons[3] = gl;
     if (gl == NULL) {
         return 0;
@@ -806,7 +806,7 @@ i32 CBootyState::BuildStatRevealSprites() {
     m_statIcons[3]->SetDrawFill(SHADE_PAL_16, handleA);
     m_statIcons[3]->Hide();
 
-    CWwdSpriteObject* bb = CreateSimpleAnimationSprite(0);
+    CSprite* bb = CreateSimpleAnimationSprite(0);
     m_statIcons[4] = bb;
     if (bb == NULL) {
         return 0;
@@ -816,7 +816,7 @@ i32 CBootyState::BuildStatRevealSprites() {
     m_statIcons[4]->SetDrawFill(SHADE_PAL_16, handleA);
     m_statIcons[4]->Hide();
 
-    CWwdSpriteObject* rz = CreateSimpleAnimationSprite(0);
+    CSprite* rz = CreateSimpleAnimationSprite(0);
     m_statIcons[5] = rz;
     if (rz == NULL) {
         return 0;
@@ -826,7 +826,7 @@ i32 CBootyState::BuildStatRevealSprites() {
     m_statIcons[5]->SetDrawFill(SHADE_PAL_16, handleA);
     m_statIcons[5]->Hide();
 
-    CWwdSpriteObject* cn = CreateSimpleAnimationSprite(0);
+    CSprite* cn = CreateSimpleAnimationSprite(0);
     m_statIcons[6] = cn;
     if (cn == NULL) {
         return 0;
@@ -837,7 +837,7 @@ i32 CBootyState::BuildStatRevealSprites() {
     m_statIcons[6]->Hide();
 
     for (i32 i = 0; i < 8; i++) {
-        CWwdSpriteObject* b = CreateSimpleAnimationSprite(2);
+        CSprite* b = CreateSimpleAnimationSprite(2);
         m_bombSprites[i] = b;
         if (b == NULL) {
             return 0;
@@ -852,7 +852,7 @@ i32 CBootyState::BuildStatRevealSprites() {
         );
         m_bombSprites[i]->Hide();
 
-        CWwdSpriteObject* e = CreateSimpleAnimationSprite(2);
+        CSprite* e = CreateSimpleAnimationSprite(2);
         m_explosionSprites[i] = e;
         if (e == NULL) {
             return 0;
@@ -860,7 +860,7 @@ i32 CBootyState::BuildStatRevealSprites() {
         e->SetImageSetByName("GAME_EXPLOSION");
         m_explosionSprites[i]->Hide();
 
-        CWwdSpriteObject* g = CreateSimpleAnimationSprite(2);
+        CSprite* g = CreateSimpleAnimationSprite(2);
         m_goKartSprites[i] = g;
         if (g == NULL) {
             return 0;
@@ -885,7 +885,7 @@ i32 CBootyState::UpdateStatRevealAnimation() {
         if (m_statRowIndex == BOOTY_EXPLOSION_COUNT) {
 
             for (i32 i = 0; i < 8; i++) {
-                CWwdSpriteObject* e = m_explosionSprites[i];
+                CSprite* e = m_explosionSprites[i];
                 if (e->GetAnimationCursor().IsComplete()) {
                     e->Hide();
                 }
@@ -922,7 +922,7 @@ i32 CBootyState::UpdateStatRevealAnimation() {
                     (g_bootyStatValueRects[i].bottom + g_bootyStatValueRects[i].top) / 2 - 0x10;
                 if (shown == 0) {
 
-                    SoundCueRegistry* registry = g_gameReg->World()->SoundRegistry();
+                    CSoundMgr* registry = g_gameReg->World()->SoundRegistry();
                     registry->PlayCue("GAME_EXPLOSION1");
                     shown = 1;
                 }
@@ -964,7 +964,7 @@ i32 CBootyState::UpdateStatRevealAnimation() {
     }
 
     for (i32 j = 0; j < m_statRowIndex; j++) {
-        CWwdSpriteObject* e = m_explosionSprites[j];
+        CSprite* e = m_explosionSprites[j];
         if (e->GetAnimationCursor().IsComplete()) {
             e->Hide();
         }
@@ -1080,7 +1080,7 @@ i32 CBootyState::BuildWarpLetterRevealAnimation() {
         m_letterRevealSprites[i]->SetImageSetByName("GRUNTZ_NORMALGRUNT_NORTH_WALK");
         m_letterRevealSprites[i]->SetAnimationByName("GRUNTZ_NORMALGRUNT_WALK", 0);
         m_letterRevealSprites[i]->Hide();
-        CWwdSpriteObject* anim = m_letterRevealSprites[i];
+        CSprite* anim = m_letterRevealSprites[i];
         anim->SetDrawFill(SHADE_PAL_16, sel);
         m_letterPlaceholderSprites[i] = CreateSimpleAnimationSprite(1);
         if (m_letterPlaceholderSprites[i] == NULL) {
@@ -1172,14 +1172,14 @@ i32 CBootyState::UpdateWarpLetterRevealAnimation() {
         && m_letterRevealSprites[m_warpLetterIndex]->m_screenY <= 0x195) {
         if ((g_gameReg->GetGameStats())->CurrentAreaHasWarpLetter(m_warpLetterIndex) == 0) {
             m_missingLetterSoundStarted = true;
-            SoundCueRegistry* ss = g_gameReg->World()->SoundRegistry();
+            CSoundMgr* ss = g_gameReg->World()->SoundRegistry();
             ss->PlayCue("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
         }
     }
 
     if (m_missingLetterSoundStarted != false) {
-        SoundCueRegistry* ss = g_gameReg->World()->SoundRegistry();
-        SoundCue* res = ss->FindCue("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
+        CSoundMgr* ss = g_gameReg->World()->SoundRegistry();
+        CSound* res = ss->FindCue("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
         if (res == NULL) {
             return 1;
         }
@@ -1217,7 +1217,7 @@ i32 CBootyState::UpdateWarpLetterRevealAnimation() {
                         "GRUNTZ_PICKUPS_" + letter,
                         0
                     );
-                    CWwdSpriteObject* g = m_letterRevealSprites[m_warpLetterIndex];
+                    CSprite* g = m_letterRevealSprites[m_warpLetterIndex];
                     g->SetDrawFill(SHADE_PAL_16, sel);
                     m_letterPlaceholderSprites[m_warpLetterIndex]->Hide();
                     g_gameReg->VoiceMgr()
@@ -1231,7 +1231,7 @@ i32 CBootyState::UpdateWarpLetterRevealAnimation() {
                         "GRUNTZ_NORMALGRUNT_IDLE4",
                         0
                     );
-                    CWwdSpriteObject* g = m_letterRevealSprites[m_warpLetterIndex];
+                    CSprite* g = m_letterRevealSprites[m_warpLetterIndex];
                     g->SetDrawFill(SHADE_PAL_16, sel);
                     m_letterPlaceholderSprites[m_warpLetterIndex]->Hide();
                     m_warpLetterIndex++;
@@ -1283,7 +1283,7 @@ i32 CBootyState::UpdateWarpLetterRevealAnimation() {
 
 RVA(0x0001c070, 0x59)
 i32 CBootyState::BuildBootyPerfectAnimation() {
-    CWwdSpriteObject* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
+    CSprite* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
         0,
         static_cast<i32>(0xffffff7e),
         0xf0,
@@ -1305,14 +1305,14 @@ i32 CBootyState::CheckPerfectBonus() {
     if (!g_gameReg->GetGameStats()->IsCurrentLevelPerfect(-1)) {
         return 1;
     }
-    CWwdSpriteObject* st = m_bootyPerfectSprite;
+    CSprite* st = m_bootyPerfectSprite;
     i32 phase = st->m_screenX;
     if (phase == static_cast<i32>(0xffffff7e)) {
-        CGameWorld* host = g_gameReg->World();
+        CWap* host = g_gameReg->World();
         i32 item = g_gameReg->GetSoundVolume();
-        SoundCueRegistry* cueRegistry = host->SoundRegistry();
+        CSoundMgr* cueRegistry = host->SoundRegistry();
         if (cueRegistry->IsSilent() == false) {
-            SoundCue* found = cueRegistry->FindCue("BOOTY_PERFECT");
+            CSound* found = cueRegistry->FindCue("BOOTY_PERFECT");
             if (found) {
                 PlaySoundCueIfElapsed(found, item, 0, 0, false);
             }
@@ -1352,7 +1352,7 @@ i32 CBootyState::Render() {
     switch (m_sequencePhase) {
         case BOOTYSEQ_WARP_CUE: {
             m_sequencePhase = BOOTYSEQ_GLITTER;
-            SoundCueRegistry* set = g_gameReg->World()->SoundRegistry();
+            CSoundMgr* set = g_gameReg->World()->SoundRegistry();
             set->PlayCue("BOOTY_WARP");
         }
             // FALL THROUGH
@@ -1362,7 +1362,7 @@ i32 CBootyState::Render() {
                 break;
             }
             m_sequencePhase = BOOTYSEQ_STAT_REVEAL;
-            SoundCueRegistry* set = g_gameReg->World()->SoundRegistry();
+            CSoundMgr* set = g_gameReg->World()->SoundRegistry();
             set->PlayCue("BOOTY_BOOM");
             if (m_showAreaSummary != false
                 && g_gameReg->GetGameStats()->IsCurrentAreaComplete() != false
@@ -1569,7 +1569,7 @@ i32 CBootyState::HandleContinueInput() {
         if (m_showAreaSummary == false) {
             if (gameStats->IsCurrentAreaComplete() != false) {
                 m_showAreaSummary = true;
-                SoundCueRegistry* ss = g_gameReg->World()->SoundRegistry();
+                CSoundMgr* ss = g_gameReg->World()->SoundRegistry();
                 ss->PlayCue("GRUNTZ_WANDGRUNT_WANDZGRUNTI3A");
                 if (g_gameReg->GetGameStats()->GetLevelNumber() < 0x24) {
                     for (i32 p = 0; p < 4; p++) {
@@ -1608,7 +1608,7 @@ i32 CBootyState::HandleContinueInput() {
                         }
                     }
                 }
-                CWwdSpriteObject** ap = m_warpStonePieceSprites;
+                CSprite** ap = m_warpStonePieceSprites;
                 for (i32 k = 0; k < 4; k++) {
                     SET_SCREEN_POS((*ap), g_bootyLetterCoords[k].m_x, g_bootyLetterCoords[k].m_y);
                     (*ap)->Show();
@@ -1845,7 +1845,7 @@ i32 CMultiBootyState::LoadGameAssetNamespaces(
     for (i32 t = 0; t < 4; t++) {
         CString tabKey;
         CString flagKey;
-        GruntzPlayer* pl = &g_gameReg->GetPlayer(t);
+        CPlayerSlot* pl = &g_gameReg->GetPlayer(t);
         CShadeTable* tint = g_gameReg->GruntPalettes()->GetShadeTable(IDX(pl->GetColor()), 0);
         if (tint == NULL) {
             return 0;
@@ -1919,7 +1919,7 @@ i32 CMultiBootyState::LoadGameAssetNamespaces(
     m_winnerWarlordSprite->SetDrawFill(SHADE_PAL_16, tint);
     m_winnerWarlordSprite->Hide();
     SET_SCREEN_POS(m_winnerWarlordSprite, 0x64, 0x64);
-    CWwdSpriteObject* sorted = m_winnerWarlordSprite;
+    CSprite* sorted = m_winnerWarlordSprite;
     sorted->SetSortKey(SORTKEY_BOOTY_WARLORD);
     m_winnerWarlordSprite->Show();
 
@@ -1958,7 +1958,7 @@ i32 CMultiBootyState::LoadGameAssetNamespaces(
 RVA(0x0001e520, 0x3e)
 void CMultiBootyState::ReleaseResources() {
 
-    SoundCueRegistry* reg = m_world->SoundRegistry();
+    CSoundMgr* reg = m_world->SoundRegistry();
     if (reg->GetSoundStream()) {
         reg->GetSoundStream()->StopAllStreams();
     }
@@ -1977,11 +1977,11 @@ i32 CMultiBootyState::EnterState(GameStateId previousState) {
     m_world->GetDisplayBuffers()->CopyOverlayToBack();
     FadeSineToBuffer(0x50, 0x3e8, 0, true);
 
-    CGameWorld* host = g_gameReg->World();
+    CWap* host = g_gameReg->World();
     i32 item = g_gameReg->GetSoundVolume();
-    SoundCueRegistry* cueRegistry = host->SoundRegistry();
+    CSoundMgr* cueRegistry = host->SoundRegistry();
     if (cueRegistry->IsSilent() == false) {
-        SoundCue* found = cueRegistry->FindCue("BOOTY_LOOP");
+        CSound* found = cueRegistry->FindCue("BOOTY_LOOP");
         if (found) {
             PlaySoundCueIfElapsed(found, item, 0, 0, true);
         }
@@ -1991,7 +1991,7 @@ i32 CMultiBootyState::EnterState(GameStateId previousState) {
 
 RVA(0x0001e660, 0x81)
 i32 CMultiBootyState::LeaveState(GameStateId nextState) {
-    SoundCue* found = m_world->SoundRegistry()->FindCue("BOOTY_LOOP");
+    CSound* found = m_world->SoundRegistry()->FindCue("BOOTY_LOOP");
     if (found && found->IsPlaying()) {
         found->GetSound()->RampVolumeTo(0, 0x1f4, true);
         while (found->IsPlaying()) {
@@ -2163,7 +2163,7 @@ RVA(0x0001ecf0, 0x2a)
 i32 CMultiBootyState::GetWinningPlayerIndex() {
     i32 playerIndex = 0;
     while (playerIndex < 4) {
-        GruntzPlayer* player = &g_gameReg->GetPlayer(playerIndex);
+        CPlayerSlot* player = &g_gameReg->GetPlayer(playerIndex);
         if (player->HasJoinedRound() != false && player->IsEliminated() == false) {
             return player->GetPlayerIndex();
         }
@@ -2238,7 +2238,7 @@ void CMultiBootyState::DrawBattleStats() {
     }
 
     for (i = 0; i < 4; i++) {
-        GruntzPlayer* player = &g_gameReg->GetPlayer(i);
+        CPlayerSlot* player = &g_gameReg->GetPlayer(i);
         if (player->HasJoinedRound() != false) {
             i32 color;
             switch (player->GetColor()) {
@@ -2435,7 +2435,7 @@ i32 CMultiBootyState::OnKeyDown(i32, i32) {
 }
 
 RVA(0x0001f940, 0x4c)
-i32 SoundCue::PlayIfElapsed(
+i32 CSound::PlayIfElapsed(
     i32 volumePercent,
     i32 panPercent,
     i32 frequencyOffsetPercent,

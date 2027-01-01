@@ -101,13 +101,13 @@ the same amount, for every count from 0 to 511:
 | `CButeMgr::ScanTok` | `butemgr` | 105 to 360 | 256 | 512 |
 | `zBitSet::realloc` | `bitarray` | 80 to 335 | 256 | 512 |
 | `CGrunt::StartEntranceAnimation` | `gruntbehavior` | 24 to 279 | 256 | 512 |
-| `CAreaMgr::IsSameWorld` | `areamgr` | 139 to 394 | 256 | 512 |
+| `CInitLevel::IsSameWorld` | `areamgr` | 139 to 394 | 256 | 512 |
 | `CDib::Fill` | `imagepool` | 22 to 85, then every 128 | 256 | 128 |
 | `CDib::FillRect` | `imagepool` | 5 to 20, then every 32 | 256 | 32 |
 | `CLevelPlane::ActivateVisibleObjects` | `levelplane` | 3 to 10, then every 16 | 256 | 16 |
 | `CImageSet::GetMemoryUsage` | `wwdgameobject` | 1 to 4, then every 8 | 256 | 8 |
-| `CDDrawChildGroup::SumWeighted` | `wwdobjmgr` | 57 to 72, then every 128 | 64 | 128 |
-| `CMinimap::BuildHoneyPalette` | `lightfxrender` | 5, then every 16 | 32 | 16 |
+| `CDynamicMgr::SumWeighted` | `wwdobjmgr` | 57 to 72, then every 128 | 64 | 128 |
+| `CMiniMap::BuildHoneyPalette` | `lightfxrender` | 5, then every 16 | 32 | 16 |
 | `CLevelTimer::AddTime` | `spriteloaders` | 12, 28, 44, 52, 60, then nearly every 64 | 39 | 512 |
 
 - **A choice is right for half of the counts.** The plain case is one choice

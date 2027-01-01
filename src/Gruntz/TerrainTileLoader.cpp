@@ -38,7 +38,7 @@
 #include <Wwd/WwdFile.h>
 
 static inline void
-RevealSpyTile(CTriggerMgr* triggers, CPlay* state, i32 x, i32 y, i32 playerIndex, i32 layer) {
+RevealSpyTile(CGruntMgr* triggers, CPlay* state, i32 x, i32 y, i32 playerIndex, i32 layer) {
     if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
         && playerIndex == g_curPlayer) {
         CreateLightFx(
@@ -54,9 +54,9 @@ RevealSpyTile(CTriggerMgr* triggers, CPlay* state, i32 x, i32 y, i32 playerIndex
     }
 }
 
-static inline CGameObject* LookupSpyObject(i32 objectId) {
-    CGameObject* found = NULL;
-    CGameObject* object = NULL;
+static inline CDynamic* LookupSpyObject(i32 objectId) {
+    CDynamic* found = NULL;
+    CDynamic* object = NULL;
     if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(objectId, found)) {
         object = found;
     }
@@ -64,7 +64,7 @@ static inline CGameObject* LookupSpyObject(i32 objectId) {
 }
 
 static inline void
-ShowSpyToy(CTriggerMgr* triggers, CGameObject* mapped, i32 x, i32 y, i32 playerIndex, i32 layer) {
+ShowSpyToy(CGruntMgr* triggers, CDynamic* mapped, i32 x, i32 y, i32 playerIndex, i32 layer) {
     CInGameIcon* icon = static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
     if (icon->GetPickupType() == PICKUP_TOYBOX) {
         icon->SetPlayerIndex(playerIndex);
@@ -80,7 +80,7 @@ ShowSpyToy(CTriggerMgr* triggers, CGameObject* mapped, i32 x, i32 y, i32 playerI
                 2,
                 true
             );
-            CWwdSpriteObject* peek = triggers->m_world->ChildGroup()->CreateSprite(
+            CSprite* peek = triggers->m_world->ChildGroup()->CreateSprite(
                 0,
                 TileCenterPixel(x),
                 TileCenterPixel(y),
@@ -96,7 +96,7 @@ ShowSpyToy(CTriggerMgr* triggers, CGameObject* mapped, i32 x, i32 y, i32 playerI
 }
 
 RVA(0x00075e90, 0x1400)
-i32 CTriggerMgr::HandleToolAnimationCue(
+i32 CGruntMgr::HandleToolAnimationCue(
     i32 playerIndex,
     i32 unitIndex,
     i32 tileX,
@@ -218,7 +218,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
             } else if (cellType == TILEKIND_GAUNTLET_BRICK_A
                        || cellType == TILEKIND_GAUNTLET_BRICK_B
                        || cellType == TILEKIND_GAUNTLET_BRICK_C) {
-                CBrickStack* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
+                CBrickzLogic* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
                 if (event->BreakTopBrick(unit) != 0) {
                     state->GetTileTriggers()->RemoveBrickStack(event);
                 }
@@ -231,7 +231,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
                 POINT pt;
                 SET_POINT_COMPONENTS(pt, px, py);
                 if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
-                    CWwdSpriteObject* particle = m_world->ChildGroup()->CreateSprite(
+                    CSprite* particle = m_world->ChildGroup()->CreateSprite(
                         0,
                         px,
                         py,
@@ -297,7 +297,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
 
                     i32 objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CGameObject* mapped = LookupSpyObject(objectId);
+                        CDynamic* mapped = LookupSpyObject(objectId);
                         if (mapped == NULL) {
                             g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
@@ -310,7 +310,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
 
                     objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CGameObject* mapped = LookupSpyObject(objectId);
+                        CDynamic* mapped = LookupSpyObject(objectId);
                         if (mapped == NULL) {
                             g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
@@ -326,7 +326,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
 
                     i32 objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CGameObject* mapped = LookupSpyObject(objectId);
+                        CDynamic* mapped = LookupSpyObject(objectId);
                         if (mapped == NULL) {
                             g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
@@ -339,7 +339,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
 
                     objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CGameObject* mapped = LookupSpyObject(objectId);
+                        CDynamic* mapped = LookupSpyObject(objectId);
                         if (mapped == NULL) {
                             g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
@@ -392,7 +392,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
                 return 1;
             }
             if (cellType == TILEKIND_GAUNTLET_BRICK_A || cellType == TILEKIND_GAUNTLET_BRICK_B) {
-                CBrickStack* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
+                CBrickzLogic* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
                 if (event
                         ->AddTopBrick(unit->m_brickPickupType, static_cast<PlayerSlot>(playerIndex))
                     == 0) {
@@ -412,11 +412,11 @@ i32 CTriggerMgr::HandleToolAnimationCue(
             if (cue != ANIM_EVENT_TOOL_APPLIES) {
                 return 1;
             }
-            CGameObject* sprite = unit->GetSpriteObject();
+            CDynamic* sprite = unit->GetSpriteObject();
             i32 waterX = sprite->m_screenX;
             i32 waterY = sprite->m_screenY;
             if (::PtInRect(g_gameReg->GetViewBounds(), waterX, waterY)) {
-                CWwdSpriteObject* splash = m_world->ChildGroup()->CreateSprite(
+                CSprite* splash = m_world->ChildGroup()->CreateSprite(
                     0,
                     waterX,
                     waterY,

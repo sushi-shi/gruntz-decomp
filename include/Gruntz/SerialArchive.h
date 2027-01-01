@@ -3,7 +3,7 @@
 
 #include <Enums.h>
 
-class CFileMemBase;
+class CArchiver;
 
 GZ_ENUM_CONST_BEGIN(SerialNameField)
     SERIAL_NAME_LEN = 0x80

@@ -11,10 +11,10 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
 
-class CTriggerMgr;
+class CGruntMgr;
 class CTileTriggerSwitchLogic;
 struct Coord;
-class CTileTriggerContainer;
+class CTriggerMgr;
 class CGrunt;
 class CGruntzMgr;
 class CPlay;
@@ -35,10 +35,10 @@ public:
     b32 EnterDefenderMode(CGrunt* unit, PickupType tool);
     b32 PathCrossesSwitch(CGrunt* unit);
     b32 IsCoordOccupied(CGrunt* selfUnit, i32 tileX, i32 tileY);
-    b32 SerializeState(CFileMemBase* ar, SerialMode mode, LogicTypeId, i32);
+    b32 SerializeState(CArchiver* ar, SerialMode mode, LogicTypeId, i32);
     b32 PathToNearbyUnit(CGrunt* unit);
-    b32 Serialize(CFileMemBase* ar);
-    b32 Deserialize(CFileMemBase* ar);
+    b32 Serialize(CArchiver* ar);
+    b32 Deserialize(CArchiver* ar);
     b32 ClaimCellFromRow(i32 intruderPlayer, i32 intruderUnit, i32 tileX, i32 tileY);
     b32 TryResurrectGruntAt(i32 tileX, i32 tileY);
     b32 RouteToNearestGooPuddle(CGrunt* unit);
@@ -98,10 +98,10 @@ public:
 
     b32 m_active;
     CGruntzMgr* m_game;
-    CTriggerMgr* m_triggerMgr;
+    CGruntMgr* m_triggerMgr;
     CMapMgr* m_tileGrid;
     CPlay* m_play;
-    CTileTriggerContainer* m_tileTriggers;
+    CTriggerMgr* m_tileTriggers;
 
     i32 m_playerIndex;
     // @identity-TODO: reserved members below are initialized, cleared, or streamed
@@ -130,7 +130,7 @@ public:
     i32 m_gooberzChance;
     u32 m_gruntRatio;
 
-    ClockInterval m_blockedVoiceTiming;
+    CTimer m_blockedVoiceTiming;
     i32 m_reserved088;
     i32 m_defenderSearchRadiusX;
     i32 m_defenderSearchRadiusY;

@@ -49,7 +49,7 @@ void CBattlezDlgColors::DoDataExchange(CDataExchange* pDX) {
         CListBox* colorList = static_cast<CListBox*>(GetDlgItem(CTRL_COLOR_LIST));
         for (i32 i = 0; i < TINT_COUNT; i++) {
             b32 available = true;
-            GruntzPlayer* player = m_gameManager->m_players;
+            CPlayerSlot* player = m_gameManager->m_players;
             for (i32 j = 0; j < PLAYER_SLOT_COUNT; j++) {
                 if (player->IsActive() != false && IDX(player->GetColor()) == i) {
                     available = false;

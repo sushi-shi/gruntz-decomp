@@ -13,7 +13,7 @@
 class CParticlez : public CUserLogic, public CWapX {
 public:
     CParticlez() {}
-    CParticlez(CGameObject* obj);
+    CParticlez(CDynamic* obj);
 
     RVA(0x00012cd0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -21,7 +21,7 @@ public:
     }
     RVA(0x00012cf0, 0x47)
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
@@ -32,13 +32,13 @@ public:
 };
 
 inline void CreateParticlez(
-    CDDrawChildGroup* group,
+    CDynamicMgr* group,
     i32 x,
     i32 y,
     const char* imageSetName,
     const char* animationName
 ) {
-    CWwdSpriteObject* sprite = group->CreateSprite(
+    CSprite* sprite = group->CreateSprite(
         0,
         x,
         y,

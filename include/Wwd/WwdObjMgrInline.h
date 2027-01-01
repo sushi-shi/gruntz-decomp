@@ -8,7 +8,7 @@
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdObjMgr.h>
 
-inline void* WwdKey(CGameObject* o) {
+inline void* WwdKey(CDynamic* o) {
     // API-forced: CMapPtrToPtr keys an integer id through its void* key.
     return reinterpret_cast<void*>(o->GetObjectId());
 }
@@ -25,7 +25,7 @@ static inline void DrawObjectDebugRect(
     CWwdGameObject* obj,
     const RECT& objectRect,
     CLevelPlane* view,
-    CRenderBuffer* drawHost
+    CVirtPage* drawHost
 ) {
     i32 ox = obj->m_screenX;
     RECT rc;

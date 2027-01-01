@@ -164,7 +164,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                 SetMaxGruntzSelection(i, g_lastMaxGruntz[i]);
                 m_gameManager->GetPlayer(i).m_maxGruntz = g_lastMaxGruntz[i];
             }
-            GruntzPlayer* player = &m_gameManager->GetPlayer(i);
+            CPlayerSlot* player = &m_gameManager->GetPlayer(i);
             if (player != NULL) {
                 player->m_active = true;
             }
@@ -510,7 +510,7 @@ void CBattlezDlg::UpdatePlayerSlotEnabled(i32 slot) {
     if (slot == 0) {
         return;
     }
-    GruntzPlayer* player = &m_gameManager->GetPlayer(slot);
+    CPlayerSlot* player = &m_gameManager->GetPlayer(slot);
     if (typeControl->GetCurSel() != IDX(MULTI_PLAYER_SLOT_CLOSED)) {
         nameControl->EnableWindow(true);
         colorControl->EnableWindow(true);

@@ -8,7 +8,7 @@
 #include <string.h>
 
 __inline b32 CTileTriggerLogic::Build(
-    CTileTriggerContainer* owner,
+    CTriggerMgr* owner,
     TrigLogicId typeTag,
     i32 tileX,
     i32 tileY,
@@ -37,7 +37,7 @@ __inline b32 CTileTriggerLogic::Build(
 }
 
 __inline b32 CTileTriggerLogic::Setup(
-    CTileTriggerContainer* owner,
+    CTriggerMgr* owner,
     TrigLogicId typeTag,
     i32 tileX,
     i32 tileY,
@@ -70,7 +70,7 @@ __inline b32 CTileTriggerLogic::Setup(
 }
 
 __inline b32 CGiantRockLogic::Build(
-    CTileTriggerContainer* owner,
+    CTriggerMgr* owner,
     i32 tileX,
     i32 tileY,
     i32 cellKey,

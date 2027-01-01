@@ -31,12 +31,12 @@ GZ_ENUM_CONST_BEGIN(ActionAreaPulse)
 GZ_ENUM_CONST_END(ActionAreaPulse)
 
 RVA(0x00007c60, 0xf1)
-i32 DispatchActionAreaLogic(CGameObject* owner) {
+i32 DispatchActionAreaLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CActionArea)
 }
 
 RVA(0x00007da0, 0x17e)
-CActionArea::CActionArea(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CActionArea::CActionArea(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_ACTIONAREA_RED");
     SET_ANIMATION_ACT("A");
     m_object->SetSortKey(SORTKEY_ACTION_AREA);
@@ -113,10 +113,10 @@ b32 CActionArea::Init(i32 color) {
 
 RVA(0x00008600, 0xcd)
 b32 CActionArea::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     if (ar == NULL) {
         return false;

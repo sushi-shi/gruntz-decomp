@@ -14,7 +14,7 @@ class CGrunt;
 class CGruntHealthSprite : public CUserLogic, public CWapX {
 public:
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00011f60, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_GRUNTHEALTHSPRITE;
@@ -28,7 +28,7 @@ public:
     virtual i32 GetDisplayedValue(CGrunt* grunt);
     CGruntHealthSprite();
     CGruntHealthSprite(CUserLogic::EInlineBase) {}
-    CGruntHealthSprite(CGameObject* obj);
+    CGruntHealthSprite(CDynamic* obj);
 
     GruntIdentity m_gruntIdentity;
     i32 m_displayedValue;

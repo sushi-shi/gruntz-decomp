@@ -9,13 +9,13 @@
 #include <Ints.h>
 #include <RectMacros.h>
 
-class CGameWorld;
+class CWap;
 class CRezMgr;
 class CDDSurface;
 class CRezDir;
 
 class CRezDir;
-class CFileMemBase;
+class CArchiver;
 class CGruntzMgr;
 class CFaderMgr;
 class CString;
@@ -121,8 +121,8 @@ public:
         return 1;
     }
 
-    i32 HeaderWrite(CFileMemBase* ar);
-    i32 HeaderRead(CFileMemBase* ar);
+    i32 HeaderWrite(CArchiver* ar);
+    i32 HeaderRead(CArchiver* ar);
 
     void ShadeBackBuffer(i32 brightnessPercent);
 
@@ -160,7 +160,7 @@ public:
 
     void ShadeAndPresentScreen(i32 brightnessPercent);
 
-    CGameWorld* World() {
+    CWap* World() {
         return m_world;
     }
     CRezMgr* ResourceArchive() {
@@ -183,7 +183,7 @@ public:
 
     CRezMgr* m_resourceArchive;
 
-    CGameWorld* m_world;
+    CWap* m_world;
     CFaderMgr* m_faderMgr;
 
     CDDSurface* m_ownedSurface0;

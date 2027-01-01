@@ -42,7 +42,7 @@
 #include <stddef.h>
 
 RVA(0x000fb660, 0xf1)
-i32 DispatchStaticHazardLogic(CGameObject* owner) {
+i32 DispatchStaticHazardLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CStaticHazard)
 }
 
@@ -62,8 +62,7 @@ i32 DispatchStaticHazardLogic(CGameObject* owner) {
 
 // @early-stop
 RVA(0x000fb7a0, 0x2f0)
-CStaticHazard::CStaticHazard(CGameObject* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
 
     SWITCH_HAZARD_ANIMATION("LEVEL_STATICHAZARDIDLE")
 
@@ -93,7 +92,7 @@ CStaticHazard::CStaticHazard(CGameObject* obj)
     m_activeWindow = 0;
     m_idleWindow = m_object->GetDamage();
     m_pulseEpoch = g_frameTime;
-    CAnimationSequence* entry = MapFind<CAnimationSequence>(
+    CAni* entry = MapFind<CAni>(
         g_gameReg->World()->GetAnimationRegistry()->m_animations,
         "LEVEL_STATICHAZARDGO"
     );
@@ -215,10 +214,10 @@ i32 CStaticHazard::UpdateActiveState() {
 
 RVA(0x000fc5b0, 0xf5)
 b32 CStaticHazard::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     switch (mode) {
         case SERIAL_SAVE:

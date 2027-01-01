@@ -2,7 +2,7 @@
 
 A review that says "base/retail agree on 24 calls, 96 branches and 64 relocs" is
 not prose: it is a checkable assertion about the normalized pair.  Nothing
-re-ran it.  `CTriggerMgr::PlaceObjectFull` carried exactly that certification
+re-ran it.  `CGruntMgr::PlaceObjectFull` carried exactly that certification
 while the base had drifted to 25/95/65 - a later commit traded one cross-jump
 for another, the score ROSE, and no source reader could see it because the
 review's own numbers were never measured again.

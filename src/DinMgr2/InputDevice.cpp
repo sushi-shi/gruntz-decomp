@@ -21,7 +21,7 @@ i32 CInputDevice::Create(IDirectInputA* di, const GUID* deviceGuid, HWND hwnd) {
     m_hwnd = hwnd;
     i32 hr = di->CreateDevice(*deviceGuid, &m_device, NULL);
     if (hr != 0) {
-        DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 50, hr);
+        CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 50, hr);
         return 0;
     }
     if (m_device == NULL) {
@@ -31,7 +31,7 @@ i32 CInputDevice::Create(IDirectInputA* di, const GUID* deviceGuid, HWND hwnd) {
     devOut.m_asTyped = &m_device2;
     hr = m_device->QueryInterface(IID_IDirectInputDevice2A, devOut.m_asVoid);
     if (hr != 0) {
-        DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 62, hr);
+        CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 62, hr);
         return 0;
     }
     return m_device2 != NULL;
@@ -60,7 +60,7 @@ void* CInputDevice::ReadState() {
     i32 hr = m_device2->GetDeviceState(m_stateBufferSize, m_stateBuffer);
     if (hr != 0) {
         if (hr != static_cast<i32>(DIERR_INPUTLOST) && hr != static_cast<i32>(DIERR_NOTACQUIRED)) {
-            DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 132, hr);
+            CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 132, hr);
             return NULL;
         }
         if (Acquire() == 0) {
@@ -77,7 +77,7 @@ DIDEVICEINSTANCEA* CInputDevice::GetDeviceInfo() {
     m_deviceInfo.dwSize = sizeof(m_deviceInfo);
     i32 hr = m_device2->GetDeviceInfo(&m_deviceInfo);
     if (hr != 0) {
-        DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 166, hr);
+        CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 166, hr);
         return NULL;
     }
     return &m_deviceInfo;
@@ -91,7 +91,7 @@ DIDEVCAPS* CInputDevice::GetCapabilities() {
     m_caps.dwSize = 0x244;
     i32 hr = m_device2->GetCapabilities(&m_caps);
     if (hr != 0) {
-        DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 199, hr);
+        CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 199, hr);
         return NULL;
     }
     return &m_caps;
@@ -104,7 +104,7 @@ DIPROPHEADER* CInputDevice::GetProperty(REFGUID rguid) {
     m_prop.dwSize = 0x244;
     i32 hr = m_device2->GetProperty(rguid, &m_prop);
     if (hr != 0) {
-        DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 232, hr);
+        CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 232, hr);
         return NULL;
     }
     return &m_prop;
@@ -117,7 +117,7 @@ i32 CInputDevice::SetDataFormat(LPCDIDATAFORMAT fmt) {
     }
     i32 hr = m_device2->SetDataFormat(fmt);
     if (hr != 0) {
-        DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 264, hr);
+        CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 264, hr);
         return 0;
     }
     return 1;
@@ -127,7 +127,7 @@ RVA(0x00134ef0, 0x3c)
 i32 CInputDevice::SetCooperativeLevel(u32 flags) {
     i32 hr = m_device2->SetCooperativeLevel(m_hwnd, flags);
     if (hr != 0) {
-        DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 296, hr);
+        CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 296, hr);
         return 0;
     }
     return 1;
@@ -140,7 +140,7 @@ i32 CInputDevice::SetProperty(REFGUID rguid, LPCDIPROPHEADER prop) {
     }
     i32 hr = m_device2->SetProperty(rguid, prop);
     if (hr != 0) {
-        DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 328, hr);
+        CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 328, hr);
         return 0;
     }
     return 1;
@@ -161,7 +161,7 @@ RVA(0x00134fb0, 0x29)
 i32 CInputDevice::Acquire() {
     i32 hr = m_device2->Acquire();
     if (hr != 0) {
-        DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 378, hr);
+        CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 378, hr);
         return 0;
     }
     return 1;
@@ -182,7 +182,7 @@ i32 CInputDevice::Escape(LPDIEFFESCAPE data) {
     }
     i32 hr = m_device2->Escape(data);
     if (hr != 0) {
-        DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 440, hr);
+        CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 440, hr);
         return 0;
     }
     return 1;
@@ -201,7 +201,7 @@ i32 CInputDevice::PollDevice() {
         hr = m_device2->Poll();
     }
     if (hr != 0) {
-        DirectInputMgr2::GetErrorString(INPUTDEVICE_FILE, 485, hr);
+        CDirectInputMgr::GetErrorString(INPUTDEVICE_FILE, 485, hr);
     }
     return hr == 0;
 }

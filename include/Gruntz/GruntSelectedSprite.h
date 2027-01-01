@@ -11,13 +11,13 @@
 class CGruntSelectedSprite : public CUserLogic, public CWapX {
 public:
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00011e30, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_GRUNTSELECTEDSPRITE;
     }
     CGruntSelectedSprite() {}
-    CGruntSelectedSprite(CGameObject* obj);
+    CGruntSelectedSprite(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
     static void RegisterActs();

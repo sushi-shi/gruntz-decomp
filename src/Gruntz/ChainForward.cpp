@@ -25,7 +25,7 @@ b32 SaveBackBufferShot(
     char* name,
     i32 saveFlag
 ) {
-    CRenderBuffer* buffer = owner->World()->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* buffer = owner->World()->GetDisplayBuffers()->GetBackBuffer();
     if (buffer == NULL) {
         return false;
     }
@@ -45,7 +45,7 @@ b32 SaveOverlayBufferShot(
     char* name,
     i32 saveFlag
 ) {
-    CRenderBuffer* buffer = owner->World()->GetDisplayBuffers()->GetOverlayBuffer();
+    CVirtPage* buffer = owner->World()->GetDisplayBuffers()->GetOverlayBuffer();
     if (buffer == NULL) {
         return false;
     }

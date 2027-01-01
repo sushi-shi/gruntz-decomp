@@ -32,8 +32,8 @@
 
 RVA(0x000e9600, 0x18c)
 b32 CSBI_SideTab::Initialize(
-    CStatusBarMgr* owner,
-    CGameWorld* world,
+    CGruntzStatusBar* owner,
+    CWap* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
@@ -126,7 +126,7 @@ b32 CSBI_SideTab::UpdateSampleIcon() {
 RVA(0x000e99c0, 0x4c)
 b32 CSBI_SideTab::Render() {
     if (m_hasSample) {
-        CRenderBuffer* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
         m_backgroundImage->RenderFrame(target, m_drawPosition.m_x, m_drawPosition.m_y, 0);
         m_iconImage->RenderFrame(target, m_drawPosition.m_x + m_iconOffsetX, m_drawPosition.m_y, 0);
     }
@@ -134,16 +134,11 @@ b32 CSBI_SideTab::Render() {
 }
 
 RVA(0x000e9a30, 0x31e)
-b32 CSBI_SideTab::SerializeFields(
-    CFileMemBase* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+b32 CSBI_SideTab::SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (ar == NULL) {
         return false;
     }
-    CGameWorld* world = g_gameReg->World();
+    CWap* world = g_gameReg->World();
     if (world == NULL) {
         return false;
     }

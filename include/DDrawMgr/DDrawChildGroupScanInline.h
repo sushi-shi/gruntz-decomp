@@ -5,18 +5,18 @@
 #include <Wwd/WwdGameObjectFamily.h>
 
 RVA(0x00031250, 0x33)
-inline CGameObject* CDDrawChildGroup::NextSpriteChild() {
+inline CDynamic* CDynamicMgr::NextSpriteChild() {
     if (m_spriteScanCursor == NULL) {
         return NULL;
     }
-    CGameObject* object = NextChild(m_spriteScanCursor);
+    CDynamic* object = NextChild(m_spriteScanCursor);
     if (object->GetClassId() == CLASSID_WWD_SPRITE_OBJECT) {
         return object;
     }
     return NextSpriteChild();
 }
 
-inline CGameObject* CDDrawChildGroup::FirstSpriteChild() {
+inline CDynamic* CDynamicMgr::FirstSpriteChild() {
     m_spriteScanCursor = m_list.GetHeadPosition();
     return NextSpriteChild();
 }

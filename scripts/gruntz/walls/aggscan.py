@@ -32,7 +32,7 @@ TWO ATTRIBUTION RULES, both measured rather than assumed:
   * an unconditional `jmp` is FOLLOWED. cl tail-merges the argument build -
     several predecessors each fill a hole and jump to one shared call - so
     stopping at the first `call` BYTE attributes the block to whatever call
-    sits next in layout order. It named `CTriggerMgr::CellDispatch` for two
+    sits next in layout order. It named `CGruntMgr::CellDispatch` for two
     blocks that in fact jump to `CGrunt::PlaySound`.
 
 AND ONE SOUNDNESS FILTER: a reservation whose size is not a multiple of 4 is
@@ -54,7 +54,7 @@ ours-only - there is no function in the tree that takes scalars where retail
 takes an aggregate, or the reverse - and every named callee's hole-SIZE
 multiset matches exactly. Two functions differ, both in the COUNT of holes at
 one size (`CGrunt::StepGruntMovement` 2 vs 6, the tail-merged 12-byte
-`GruntDirectionCell`; `CStatusBarMgr::BuildLevelOverlay` 15 vs 14), which is an
+`GruntDirectionCell`; `CGruntzStatusBar::BuildLevelOverlay` 15 vs 14), which is an
 inlining or block-layout divergence, not a signature. The retail-only /
 ours-only verdict held under BOTH the earlier positional frame rule and this
 one, so it does not rest on the filter.
@@ -323,12 +323,12 @@ def _hermetic() -> int:
 #: a real signature defect: a callee retail hands one block and our source
 #: declared as separate scalars. They must keep matching, in both columns.
 CONTROL = {
-    "?AddBrickStack@CTileTriggerContainer@@QAEPAVCBrickStack@@W4BrickTileId"
+    "?AddBrickStack@CTriggerMgr@@QAEPAVCBrickStack@@W4BrickTileId"
     "@@HHHUtagRECT@@@Z": (16, 1,
         "the level record's extent rect, which our source read as four i32 "
         "named player0..3 - the second live instance of the pattern, and the "
         "last one; a signature slip here puts the row back in retail's column"),
-    "?SelectUnitsInRect@CTriggerMgr@@QAEXUtagRECT@@H@Z": (16, 2,
+    "?SelectUnitsInRect@CGruntMgr@@QAEXUtagRECT@@H@Z": (16, 2,
         "a rect by value at both of its call sites"),
     "?Setup@CWwdGrid@@QAEHUtagRECT@@HH@Z": (16, 4,
         "four sites, so the row also proves the sweep is not finding one hole "

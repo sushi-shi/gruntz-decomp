@@ -33,7 +33,7 @@ GZ_ENUM_CONST_BEGIN(EditTextDialogControl)
 GZ_ENUM_CONST_END(EditTextDialogControl)
 
 DATA(0x0020d008)
-CGruntDirectionRecord g_directionClockwiseTable[DIR_COUNT] = {
+CDirection g_directionClockwiseTable[DIR_COUNT] = {
     {0, 1, DIR_NORTH},
     {0, 2, DIR_NORTHEAST},
     {1, 2, DIR_EAST},
@@ -45,7 +45,7 @@ CGruntDirectionRecord g_directionClockwiseTable[DIR_COUNT] = {
     {2, 1, DIR_SOUTH},
 };
 DATA(0x0020d078)
-CGruntDirectionRecord g_directionCounterclockwiseTable[DIR_COUNT] = {
+CDirection g_directionCounterclockwiseTable[DIR_COUNT] = {
     {1, 0, DIR_WEST},
     {0, 0, DIR_NORTHWEST},
     {0, 1, DIR_NORTH},
@@ -85,7 +85,7 @@ RVA(0x0003c850, 0x38)
 void GruntDirectionCell::RotateClockwise(i32 steps) {
     if (steps > 0) {
         do {
-            CGruntDirectionRecord next =
+            CDirection next =
                 g_directionClockwiseTable[m_row * GRUNT_DIRECTION_GRID_WIDTH + m_column];
             m_row = next.m_row;
             m_column = next.m_column;
@@ -100,7 +100,7 @@ RVA(0x0003c8a0, 0x38)
 void GruntDirectionCell::RotateCounterclockwise(i32 steps) {
     if (steps > 0) {
         do {
-            CGruntDirectionRecord next =
+            CDirection next =
                 g_directionCounterclockwiseTable[m_row * GRUNT_DIRECTION_GRID_WIDTH + m_column];
             m_row = next.m_row;
             m_column = next.m_column;
@@ -110,12 +110,7 @@ void GruntDirectionCell::RotateCounterclockwise(i32 steps) {
 }
 
 RVA(0x0003c8f0, 0x76)
-b32 CGruntDirectionRecord::Serialize(
-    CFileMemBase* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CGameObject* object
-) {
+b32 CDirection::Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object) {
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_row, sizeof(m_row));

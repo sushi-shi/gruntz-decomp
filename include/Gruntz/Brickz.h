@@ -34,7 +34,7 @@ struct BrickzNode {
     BrickzCellNode* m_cellLink;
 };
 
-inline BrickzNode* CBrickzNodePool::Pop() {
+inline BrickzNode* CPathList::Pop() {
     BrickzNode* node = m_freeList;
     BrickzNode* next = node->m_openNext;
     if (next == NULL) {
@@ -46,14 +46,14 @@ inline BrickzNode* CBrickzNodePool::Pop() {
     return node;
 }
 
-inline void CBrickzNodePool::Push(BrickzNode* node) {
+inline void CPathList::Push(BrickzNode* node) {
     node->m_openNext = m_freeList;
     node->m_openPrev = NULL;
     m_freeList->m_openPrev = node;
     m_freeList = node;
 }
 
-inline BrickzCellNode* CBrickzCellNodePool::Pop() {
+inline BrickzCellNode* CClosedList::Pop() {
     BrickzCellNode* node = m_freeList;
     BrickzCellNode* next = node->m_cellNext;
     if (next == NULL) {
@@ -64,7 +64,7 @@ inline BrickzCellNode* CBrickzCellNodePool::Pop() {
     return node;
 }
 
-inline void CBrickzCellNodePool::Push(BrickzCellNode* node) {
+inline void CClosedList::Push(BrickzCellNode* node) {
     node->m_cellNext = m_freeList;
     node->m_cellPrev = NULL;
     m_freeList->m_cellPrev = node;

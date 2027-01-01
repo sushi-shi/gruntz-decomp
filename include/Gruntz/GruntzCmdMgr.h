@@ -10,9 +10,9 @@
 
 class CGruntzMgr;
 
-class CGruntzCmdMgr {
+class CCommandMgr {
 public:
-    CGruntzCmdMgr();
+    CCommandMgr();
 
     void RemoveScheduledCommand(u8 playerIndex, u8 scheduleSlot);
 
@@ -50,11 +50,11 @@ public:
 
     void EnqueueCommand(b32 isLocalCommand, CGruntzCommand* command);
 
-    b32 Serialize(CFileMemBase* stream, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 Serialize(CArchiver* stream, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    b32 CanSaveCommands(CFileMemBase* stream);
+    b32 CanSaveCommands(CArchiver* stream);
 
-    b32 CanLoadCommands(CFileMemBase* stream);
+    b32 CanLoadCommands(CArchiver* stream);
 
     void EnqueuePlaceGruntAtScreenPoint(
         b32 isLocalCommand,
@@ -65,7 +65,7 @@ public:
     );
 
     RVA(0x00085bd0, 0x56)
-    ~CGruntzCmdMgr() {
+    ~CCommandMgr() {
         Shutdown();
     }
 
@@ -74,7 +74,7 @@ public:
     CGruntzMgr* m_manager;
 };
 
-inline CGruntzCmdMgr::CGruntzCmdMgr() {
+inline CCommandMgr::CCommandMgr() {
     m_manager = NULL;
     m_pendingLocalCommands.RemoveAll();
 }

@@ -176,7 +176,7 @@ b32 CBattlezAiController::TrackAssignedEnemy(CGrunt* unit) {
     }
     CGrunt* target = FindAssignedEnemy(m_triggerMgr, unit);
     if (target != NULL) {
-        CGameObject* sprite = target->GetSpriteObject();
+        CDynamic* sprite = target->GetSpriteObject();
         if (unit->IsWithinReach(sprite->m_screenX, sprite->m_screenY) != 0) {
             unit->RecycleCoords();
             Coord cell;
@@ -209,7 +209,7 @@ b32 CBattlezAiController::AdvanceToEnemyBase(CGrunt* unit) {
     i32 targetPlayerIndex = unit->GetBattlezTargetPlayerIndex();
     if (targetPlayerIndex == -1) {
         targetPlayerIndex = ChooseOpponent();
-        GruntzPlayer* slot = &m_game->GetPlayer(targetPlayerIndex);
+        CPlayerSlot* slot = &m_game->GetPlayer(targetPlayerIndex);
         if (slot->IsEliminated() != false) {
             return true;
         }
@@ -220,7 +220,7 @@ b32 CBattlezAiController::AdvanceToEnemyBase(CGrunt* unit) {
         Coord noGoal;
         unit->SetDefenderPosition(*noGoal.Set(-1, -1));
     } else {
-        GruntzPlayer* slot = &m_game->GetPlayer(targetPlayerIndex);
+        CPlayerSlot* slot = &m_game->GetPlayer(targetPlayerIndex);
         if (slot->IsEliminated() != false || slot->IsActive() == false) {
             unit->RecycleCoords();
             Coord none;

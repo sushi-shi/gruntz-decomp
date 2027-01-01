@@ -64,11 +64,11 @@ struct PLAYLISTINFOSTRUCT {
 
 typedef CArray<PLAYLISTINFOSTRUCT*, PLAYLISTINFOSTRUCT*> CMoviePlaylist;
 
-class CMoviePlayer {
+class CSmackMgr {
     inline void DecodeFrame();
 
 public:
-    CMoviePlayer() {
+    CSmackMgr() {
         m_window = NULL;
         m_initialized = false;
         m_smackHandle = NULL;
@@ -132,7 +132,7 @@ public:
         POINT* origin,
         RECT* rect
     );
-    ~CMoviePlayer();
+    ~CSmackMgr();
 
     int CreateVideoWindow(DDModeInfo* mode, u32 coopFlags);
     void Teardown();
@@ -188,13 +188,13 @@ public:
         b32 m_interlaced;
     };
     CWnd* m_videoWnd;
-    CFecFile m_decodeStore;
+    CFecMgr m_decodeStore;
 
     CMoviePlaylist m_playlist;
     i32 m_loopCount;
 };
 
-inline CMoviePlayer::~CMoviePlayer() {
+inline CSmackMgr::~CSmackMgr() {
     Teardown();
 }
 

@@ -13,8 +13,8 @@ class SoundSample;
 class CRezItm;
 struct RiffWaveHeader;
 
-struct SoundCue : public CWapObj {
-
+class CSound : public CWapObj {
+public:
     RVA(0x00158650, 0xb)
     virtual i32 IsLoaded() OVERRIDE {
         return m_sound != NULL;
@@ -22,9 +22,9 @@ struct SoundCue : public CWapObj {
 
     virtual void Unload() OVERRIDE;
 
-    virtual ~SoundCue() OVERRIDE;
+    virtual ~CSound() OVERRIDE;
 
-    SoundCue(i32 cueId, class CGameWorld* owner);
+    CSound(i32 cueId, class CWap* owner);
 
     i32 LoadFromWave(RiffWaveHeader* riff);
     i32 LoadFromFile(char* path);
@@ -44,8 +44,7 @@ struct SoundCue : public CWapObj {
     i32 m_lastPlayTimeMs;
     i32 m_replayDelayMs;
 };
-inline SoundCue::SoundCue(i32 cueId, CGameWorld* owner)
-    : CWapObj(owner, cueId, 0, CWapObj::NO_SEED) {
+inline CSound::CSound(i32 cueId, CWap* owner) : CWapObj(owner, cueId, 0, CWapObj::NO_SEED) {
     m_sound = NULL;
     m_replayDelayMs = 0;
     m_lastPlayTimeMs = 0;

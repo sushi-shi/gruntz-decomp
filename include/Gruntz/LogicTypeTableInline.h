@@ -9,7 +9,7 @@
 #include <Gruntz/UserLogic.h>
 
 RVA(0x00008a40, 0xc8)
-inline void CUserLogic::BuildLogicTypeTable(CGameObject* obj) {
+inline void CUserLogic::BuildLogicTypeTable(CDynamic* obj) {
     if (!obj->GetWorld()->GetLogicRegistry()->FindTemplate("LogicHit")) {
         obj->GetWorld()->GetLogicRegistry()->RegisterLogicType(DispatchLogicHit, "LogicHit", 2);
     }

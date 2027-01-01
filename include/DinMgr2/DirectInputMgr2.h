@@ -65,9 +65,9 @@ GZ_ENUM_CONST_BEGIN(InputBindingConstants)
     INPUT_BINDING_COUNT = 0x20
 GZ_ENUM_CONST_END(InputBindingConstants)
 
-class DirectInputMgr2 {
+class CDirectInputMgr {
 public:
-    DirectInputMgr2() {
+    CDirectInputMgr() {
         m_directInput = NULL;
         m_owner = NULL;
         m_hinst = NULL;
@@ -77,7 +77,7 @@ public:
 
     i32 Create(HWND owner, HINSTANCE hinst, u32 flags);
 
-    ~DirectInputMgr2();
+    ~CDirectInputMgr();
 
     void Shutdown();
 
@@ -130,7 +130,7 @@ public:
     }
 };
 
-inline DirectInputMgr2::~DirectInputMgr2() {
+inline CDirectInputMgr::~CDirectInputMgr() {
     Shutdown();
 }
 

@@ -9,27 +9,27 @@
 #include <Gruntz/TileTriggerLogic.h>
 #include <Ints.h>
 
-class CTileTriggerContainer;
+class CTriggerMgr;
 class CTileTriggerLogic;
 class CGiantRockLogic;
 class CTileTriggerSwitchLogic;
-struct CGameObject;
+class CDynamic;
 
-class CTileTriggerContainer {
+class CTriggerMgr {
 public:
-    CTileTriggerContainer() {
+    CTriggerMgr() {
         m_initialized = false;
     }
 
     i32 SerializeSwitchLogic(
-        CFileMemBase* archive,
+        CArchiver* archive,
         SerialMode mode,
         LogicTypeId typeId,
         i32 payload,
         CTileTriggerSwitchLogic* logic
     );
     i32 SerializeTriggerLogic(
-        CFileMemBase* archive,
+        CArchiver* archive,
         SerialMode mode,
         LogicTypeId typeId,
         i32 payload,
@@ -58,10 +58,10 @@ public:
     i32 UpdateTimedLogics(i32 unusedFrameDelta);
     i32 ActivateTimedLogic(CTileTriggerLogic* logic);
 
-    i32 RemoveBrickStack(CBrickStack* evt);
+    i32 RemoveBrickStack(CBrickzLogic* evt);
 
     RVA(0x000c8640, 0x70)
-    ~CTileTriggerContainer() {
+    ~CTriggerMgr() {
         Shutdown();
     }
 
@@ -96,9 +96,9 @@ public:
         i32 dutyOffSpan
     );
 
-    void AddLogicFromRecord(TileCollisionKind tileType, TrigLogicId logicType, CGameObject* object);
+    void AddLogicFromRecord(TileCollisionKind tileType, TrigLogicId logicType, CDynamic* object);
 
-    CBrickStack*
+    CBrickzLogic*
     AddBrickStack(BrickTileId brickTile, i32 tileX, i32 tileY, i32 cellKey, RECT revealedToPlayer);
 
     CGiantRockLogic* AddGiantRockLogic(
@@ -111,7 +111,7 @@ public:
         i32 pickupFaceDirection
     );
 
-    CBrickStack*
+    CBrickzLogic*
     AddPlayerBrickStack(BrickTileId brickTile, i32 tileX, i32 tileY, i32 cellKey, i32 playerSlot);
 
     i32 Initialize();
@@ -119,8 +119,8 @@ public:
 
     CTileTriggerSwitchLogic* FindSwitchLogic(i32 cellKey, TrigLogicId logicType);
 
-    CBrickStack* FindBrickStackByCellKey(i32 cellKey);
-    CBrickStack* FindBrickStackAt(i32 tileX, i32 tileY);
+    CBrickzLogic* FindBrickStackByCellKey(i32 cellKey);
+    CBrickzLogic* FindBrickStackAt(i32 tileX, i32 tileY);
 
     CGiantRockLogic* FindNearbyGiantRock(i32 tileX, i32 tileY);
 
@@ -141,12 +141,12 @@ public:
         i32 requiredPickupType
     );
 
-    i32 Serialize(CFileMemBase* archive, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Serialize(CArchiver* archive, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    void* DeserializeLogic(CFileMemBase* archive, SerialMode mode, LogicTypeId typeId, i32 payload);
+    void* DeserializeLogic(CArchiver* archive, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    i32 LoadInitialized(CFileMemBase* archive);
-    i32 SaveInitialized(CFileMemBase* archive);
+    i32 LoadInitialized(CArchiver* archive);
+    i32 SaveInitialized(CArchiver* archive);
 
     void RemoveAll();
 
@@ -166,7 +166,7 @@ static inline i32 CellKey(i32 tileX, i32 tileY) {
     return (tileX * 0x100) + tileY;
 }
 
-inline CBrickStack* CTileTriggerContainer::FindBrickStackAt(i32 tileX, i32 tileY) {
+inline CBrickzLogic* CTriggerMgr::FindBrickStackAt(i32 tileX, i32 tileY) {
     return FindBrickStackByCellKey(CellKey(tileX, tileY));
 }
 

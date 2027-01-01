@@ -8,7 +8,7 @@
 #include <Gruntz/SoundCueRegistry.h>
 #include <Gruntz/SoundState.h>
 
-inline void SoundCueRegistry::TickVolumeRamps() {
+inline void CSoundMgr::TickVolumeRamps() {
     if (m_soundStream != NULL) {
         m_soundStream->TickVolumeRamps(-1);
     }

@@ -1101,7 +1101,7 @@ GruntDirectionCell __stdcall FindDetourStep(
 
 // @early-stop
 RVA(0x00075af0, 0x111)
-CGrunt* CTriggerMgr::FindGruntAtPoint(
+CGrunt* CGruntMgr::FindGruntAtPoint(
     i32 worldX,
     i32 worldY,
     i32* outPlayerIndex,
@@ -1123,7 +1123,7 @@ CGrunt* CTriggerMgr::FindGruntAtPoint(
     }
 
     if (requireExactPosition == false) {
-        CGameObject* object = grunt->GetSpriteObject();
+        CDynamic* object = grunt->GetSpriteObject();
         RECT queryBounds;
         queryBounds.top = worldY - GRUNT_BODY_HALF_PX;
         queryBounds.bottom = worldY + GRUNT_BODY_HALF_PX;
@@ -1140,7 +1140,7 @@ CGrunt* CTriggerMgr::FindGruntAtPoint(
         *outUnitIndex = unitIndex;
         return grunt;
     }
-    CGameObject* object = grunt->GetSpriteObject();
+    CDynamic* object = grunt->GetSpriteObject();
     if (object->m_screenX != worldX || object->m_screenY != worldY) {
         return NULL;
     }
@@ -1150,7 +1150,7 @@ CGrunt* CTriggerMgr::FindGruntAtPoint(
 }
 
 RVA(0x00075c60, 0x1ba)
-CGrunt* CTriggerMgr::FindGruntInArea(
+CGrunt* CGruntMgr::FindGruntInArea(
     i32 worldX,
     i32 worldY,
     RECT* tileExtents,

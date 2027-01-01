@@ -9,8 +9,8 @@ symbol's USR, so only the named class's member moves and never a same-named
 field of a different struct - dozens of unrelated classes reuse names like
 `m_5c`, and a text sed would wreck them.
 
-    gruntz lsp rename CGameObject::m_5c m_screenX m_60=m_screenY
-    gruntz lsp rename CGameObject --map cgo.map [--dry-run]
+    gruntz lsp rename CDynamic::m_5c m_screenX m_60=m_screenY
+    gruntz lsp rename CDynamic --map cgo.map [--dry-run]
 
 The class's field decls are found in its header (auto-located under include/,
 or --header). Every returned edit is verified to currently read the OLD name

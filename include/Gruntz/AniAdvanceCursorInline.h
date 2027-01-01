@@ -10,7 +10,7 @@ inline i32 CAniAdvanceCursor::IsComplete() const {
 }
 
 inline void CAniAdvanceCursor::AdvanceToNextRecord() {
-    CAnimationSequence* animation = m_animation;
+    CAni* animation = m_animation;
     m_recordIndex = m_recordIndex + 1;
     CAniFrameRecord* record = animation->RecordAt(m_recordIndex);
     m_currentRecord = record;

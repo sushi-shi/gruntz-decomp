@@ -21,12 +21,12 @@
 #include <stddef.h>
 
 RVA(0x0003a200, 0xf1)
-i32 DispatchCursorSnapSpriteLogic(CGameObject* owner) {
+i32 DispatchCursorSnapSpriteLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CCursorSnapSprite)
 }
 
 RVA(0x0003a340, 0x16e)
-CCursorSnapSprite::CCursorSnapSprite(CGameObject* obj)
+CCursorSnapSprite::CCursorSnapSprite(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_CURSORSNAPSPRITE");
     SwitchAnimationByName("GAME_SINGLEIMAGEANI", false);

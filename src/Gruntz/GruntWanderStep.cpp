@@ -100,7 +100,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
             if (m_idleVariantActive == false && m_hasExtent != false
                 && static_cast<u32>(m_dwell) > DWELL_STUCK_RESET_MS) {
                 if (IsArrivalRerollPending()) {
-                    CGameObject* object = m_object;
+                    CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
                     if (static_cast<u32>(destination.m_x) < g_gameReg->GetTileGrid()->GetWidth()
                         && static_cast<u32>(destination.m_y)

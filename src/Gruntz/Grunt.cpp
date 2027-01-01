@@ -169,7 +169,7 @@ DATA(0x002455b0)
 b32 g_traitorMode;
 
 RVA(0x00047a10, 0x770)
-CGrunt::CGrunt(CGameObject* owner) : CMovingLogic(owner, CMovingLogic::GRUNT_SCALE), CWapX(owner) {
+CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner, CMovingLogic::GRUNT_SCALE), CWapX(owner) {
     m_facing = s_gruntDirSouth;
     m_startingItemId = m_object->m_powerup;
     m_recordedFrameTick = g_frameTicks;
@@ -251,7 +251,7 @@ CGrunt::CGrunt(CGameObject* owner) : CMovingLogic(owner, CMovingLogic::GRUNT_SCA
     m_aiState = AISTATE_SEEK;
     m_battlezTask = BZTASK_UNASSIGNED;
     {
-        CWwdSpriteObject* h = m_object;
+        CSprite* h = m_object;
         i32 lim = h->m_screenY + 0x186a0;
         SET_SORT_KEY_IF_CHANGED(h, lim);
     }
@@ -481,7 +481,7 @@ i32 CGrunt::IntersectsTileObjectAxes() {
     }
     RECT r;
     CopyRect(&r, &tgt->m_wwdObject->m_area);
-    CGameObject* th = tgt->GetSpriteObject();
+    CDynamic* th = tgt->GetSpriteObject();
     OffsetRect(&r, th->m_screenX, th->m_screenY);
 
     POINT a, b;
@@ -1302,7 +1302,7 @@ i32 CGrunt::CreateHealthSprite() {
     );
     m_healthSprite->GetLogicRecord()->Dispatch(m_healthSprite);
 
-    CLogicRecord* record = m_healthSprite->GetLogicRecord();
+    CLogic* record = m_healthSprite->GetLogicRecord();
     CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
     GruntIdentity identity = {m_playerIndex, m_unitIndex};
     if (!logic->BindToGrunt(identity, m_health)) {
@@ -1329,7 +1329,7 @@ i32 CGrunt::CreateToySprite() {
     );
     m_toySprite->GetLogicRecord()->Dispatch(m_toySprite);
 
-    CLogicRecord* record = m_toySprite->GetLogicRecord();
+    CLogic* record = m_toySprite->GetLogicRecord();
     CGruntToySprite* logic = static_cast<CGruntToySprite*>(record->UserLogic());
     GruntIdentity identity = {m_playerIndex, m_unitIndex};
     if (!logic->BindToGrunt(identity)) {
@@ -1356,7 +1356,7 @@ i32 CGrunt::CreateStaminaSprite() {
     );
     m_staminaSprite->GetLogicRecord()->Dispatch(m_staminaSprite);
 
-    CLogicRecord* record = m_staminaSprite->GetLogicRecord();
+    CLogic* record = m_staminaSprite->GetLogicRecord();
     CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
     GruntIdentity identity = {m_playerIndex, m_unitIndex};
     if (!logic->BindToGrunt(identity, m_stamina)) {
@@ -1386,7 +1386,7 @@ i32 CGrunt::CreateToyTimeSprite() {
     );
     m_toyTimeSprite->GetLogicRecord()->Dispatch(m_toyTimeSprite);
 
-    CLogicRecord* record = m_toyTimeSprite->GetLogicRecord();
+    CLogic* record = m_toyTimeSprite->GetLogicRecord();
     CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
     GruntIdentity identity = {m_playerIndex, m_unitIndex};
     if (!logic->BindToGrunt(identity, m_toyTime)) {
@@ -1415,7 +1415,7 @@ i32 CGrunt::CreateWingzTimeSprite() {
     );
     m_wingzTimeSprite->GetLogicRecord()->Dispatch(m_wingzTimeSprite);
 
-    CLogicRecord* record = m_wingzTimeSprite->GetLogicRecord();
+    CLogic* record = m_wingzTimeSprite->GetLogicRecord();
     CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
     GruntIdentity identity = {m_playerIndex, m_unitIndex};
     if (!logic->BindToGrunt(identity, m_wingzTime)) {
@@ -1442,7 +1442,7 @@ i32 CGrunt::CreatePowerupSprite(i32 powerupId) {
     );
     m_powerupSprite->GetLogicRecord()->Dispatch(m_powerupSprite);
 
-    CLogicRecord* record = m_powerupSprite->GetLogicRecord();
+    CLogic* record = m_powerupSprite->GetLogicRecord();
     CGruntPowerupSprite* logic = static_cast<CGruntPowerupSprite*>(record->UserLogic());
     GruntIdentity identity = {m_playerIndex, m_unitIndex};
     if (!logic->BindToGrunt(identity, powerupId)) {
@@ -1469,7 +1469,7 @@ i32 CGrunt::CreateSelectedSprite() {
     );
     m_selectedSprite->GetLogicRecord()->Dispatch(m_selectedSprite);
 
-    CLogicRecord* record = m_selectedSprite->GetLogicRecord();
+    CLogic* record = m_selectedSprite->GetLogicRecord();
     CGruntSelectedSprite* logic = static_cast<CGruntSelectedSprite*>(record->UserLogic());
     GruntIdentity identity = {m_playerIndex, m_unitIndex};
     if (!logic->BindToGrunt(identity)) {
@@ -1482,7 +1482,7 @@ i32 CGrunt::CreateSelectedSprite() {
 
 RVA(0x0004d800, 0x440)
 i32 CGrunt::Place(
-    class CTriggerMgr* board,
+    class CGruntMgr* board,
     i32 playerIndex,
     i32 unitIndex,
     PickupType colorIndex,
@@ -2163,7 +2163,7 @@ i32 CGrunt::ApplyPickup(PickupType pickupType, i32 fresh, i32 scrollSpell, i32 d
         }
         case PICKUP_MEGAPHONE: {
             CPlay* play = static_cast<CPlay*>(g_gameReg->m_curState);
-            CStatusBarMgr* sb = play->m_statusBar;
+            CGruntzStatusBar* sb = play->m_statusBar;
             if (sb->m_layoutLocked == false) {
                 if (sb->GetDockState() == STATUSBAR_HIDDEN) {
                     sb->RestoreStatusBar();
@@ -2412,7 +2412,7 @@ i32 CGrunt::SetCarriedToy(PickupType toyType) {
 }
 RVA(0x000511b0, 0x246)
 void CGrunt::FaceTowardPixel(i32 x, i32 y) {
-    CWwdSpriteObject* h = m_object;
+    CSprite* h = m_object;
     i32 dy = y - h->m_screenY;
     i32 dx = x - h->m_screenX;
     i32 cx = h->m_screenX;
@@ -2485,7 +2485,7 @@ i32 CGrunt::IsDropReady(i32 clearArrivalState) {
         }
     }
 
-    CWwdSpriteObject* object = m_object;
+    CSprite* object = m_object;
     i32 lastX = m_lastTilePx.m_x;
     if (object->m_screenX == lastX) {
         i32 lastY = m_lastTilePx.m_y;
@@ -2526,7 +2526,7 @@ i32 CGrunt::IsDropReady(i32 clearArrivalState) {
 RVA(0x000517b0, 0x7d)
 void CGrunt::SnapToLastTile(i32 clearArrivalState) {
     SET_SCREEN_POS(m_object, m_lastTilePx.m_x, m_lastTilePx.m_y);
-    CWwdSpriteObject* h = m_object;
+    CSprite* h = m_object;
     h->SetSortKey(h->m_screenY + 0x186a0);
     SetEntrancePos(clearArrivalState, 1);
     if (m_arrivalPending != false) {
@@ -2951,7 +2951,7 @@ i32 CGrunt::SetGruntActionTarget(
 // @early-stop
 RVA(0x00052f40, 0x4b)
 void CGrunt::ConsiderArrival(i32 clearArrivalState) {
-    CWwdSpriteObject* h = m_object;
+    CSprite* h = m_object;
     Coord tile = LastTilePx();
     i32 tx = tile.m_x;
     i32 ty = tile.m_y;
@@ -3046,7 +3046,7 @@ applyTail:
             m_routePassableMask = 0;
         }
         if (spawnWormhole != false) {
-            CWwdSpriteObject* spawned = g_gameReg->World()->ChildGroup()->CreateSprite(
+            CSprite* spawned = g_gameReg->World()->ChildGroup()->CreateSprite(
                 0,
                 spawnPx,
                 spawnPy,
@@ -3069,10 +3069,10 @@ applyTail:
 
 RVA(0x00053b80, 0x340)
 i32 CGrunt::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     if (ar == NULL) {
         return 0;
@@ -3119,12 +3119,12 @@ i32 CGrunt::SerializeDispatch(
 }
 
 RVA(0x00053f90, 0x11d0)
-i32 CGrunt::Save(CFileMemBase* ar) {
+i32 CGrunt::Save(CArchiver* ar) {
     if (!ar) {
         return 0;
     }
 
-    CGameWorld* world = m_ownerLogicRecord->GetWorld();
+    CWap* world = m_ownerLogicRecord->GetWorld();
     if (!world) {
         return 0;
     }
@@ -3133,7 +3133,7 @@ i32 CGrunt::Save(CFileMemBase* ar) {
     g_serialCounter++;
     {
         i32 spriteObjectId = 0;
-        CWwdSpriteObject* sprite = m_selectedSprite;
+        CSprite* sprite = m_selectedSprite;
         if (sprite) {
             spriteObjectId = sprite->GetObjectId();
         }
@@ -3142,7 +3142,7 @@ i32 CGrunt::Save(CFileMemBase* ar) {
     g_serialCounter++;
     {
         i32 spriteObjectId = 0;
-        CWwdSpriteObject* sprite = m_toySprite;
+        CSprite* sprite = m_toySprite;
         if (sprite) {
             spriteObjectId = sprite->GetObjectId();
         }
@@ -3151,7 +3151,7 @@ i32 CGrunt::Save(CFileMemBase* ar) {
     g_serialCounter++;
     {
         i32 spriteObjectId = 0;
-        CWwdSpriteObject* sprite = m_healthSprite;
+        CSprite* sprite = m_healthSprite;
         if (sprite) {
             spriteObjectId = sprite->GetObjectId();
         }
@@ -3160,7 +3160,7 @@ i32 CGrunt::Save(CFileMemBase* ar) {
     g_serialCounter++;
     {
         i32 spriteObjectId = 0;
-        CWwdSpriteObject* sprite = m_staminaSprite;
+        CSprite* sprite = m_staminaSprite;
         if (sprite) {
             spriteObjectId = sprite->GetObjectId();
         }
@@ -3169,7 +3169,7 @@ i32 CGrunt::Save(CFileMemBase* ar) {
     g_serialCounter++;
     {
         i32 spriteObjectId = 0;
-        CWwdSpriteObject* sprite = m_toyTimeSprite;
+        CSprite* sprite = m_toyTimeSprite;
         if (sprite) {
             spriteObjectId = sprite->GetObjectId();
         }
@@ -3178,7 +3178,7 @@ i32 CGrunt::Save(CFileMemBase* ar) {
     g_serialCounter++;
     {
         i32 spriteObjectId = 0;
-        CWwdSpriteObject* sprite = m_wingzTimeSprite;
+        CSprite* sprite = m_wingzTimeSprite;
         if (sprite) {
             spriteObjectId = sprite->GetObjectId();
         }
@@ -3187,7 +3187,7 @@ i32 CGrunt::Save(CFileMemBase* ar) {
     g_serialCounter++;
     {
         i32 spriteObjectId = 0;
-        CWwdSpriteObject* sprite = m_powerupSprite;
+        CSprite* sprite = m_powerupSprite;
         if (sprite) {
             spriteObjectId = sprite->GetObjectId();
         }
@@ -3355,11 +3355,11 @@ i32 CGrunt::Save(CFileMemBase* ar) {
 }
 
 RVA(0x000555e0, 0x12f8)
-i32 CGrunt::LoadStateRecord(CFileMemBase* ar) {
+i32 CGrunt::LoadStateRecord(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
-    CGameWorld* dir = g_gameReg->World();
+    CWap* dir = g_gameReg->World();
     if (dir == NULL) {
         return 0;
     }
@@ -3541,11 +3541,11 @@ i32 CGrunt::LoadStateRecord(CFileMemBase* ar) {
 
     b32 flag = (m_activePickupType >= PICKUP_TOYZ_FIRST);
     CShadeTable* r = g_gameReg->GruntPalettes()->GetShadeTable(IDX(m_colorIndex), flag);
-    CWwdSpriteObject* cb = m_object;
+    CSprite* cb = m_object;
     cb->SetDrawFill(SHADE_PAL_16, r);
 
     if (m_powerupType == GRUNT_GHOST) {
-        CWwdSpriteObject* cb2 = m_object;
+        CSprite* cb2 = m_object;
         i32 v = g_buteMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 0xe0);
         SET_DRAW_FILL_FRACTION(cb2, SHADE_PAL_ALPHA_16, v);
     }
@@ -3553,7 +3553,7 @@ i32 CGrunt::LoadStateRecord(CFileMemBase* ar) {
 }
 
 RVA(0x00056da0, 0xc7)
-i32 CGruntDirectionData::Save(CFileMemBase* ar) {
+i32 CGruntDirectionData::Save(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
@@ -3574,7 +3574,7 @@ i32 CGruntDirectionData::Save(CFileMemBase* ar) {
 }
 
 RVA(0x00056eb0, 0x94)
-i32 CGruntDirectionData::Load(CFileMemBase* ar) {
+i32 CGruntDirectionData::Load(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
@@ -3632,7 +3632,7 @@ Coord* CGrunt::EntranceTileOffset(Coord* out) {
 
 RVA(0x00057060, 0x72)
 void CGrunt::ComputeFacing(double dt) {
-    CWwdSpriteObject* h = m_object;
+    CSprite* h = m_object;
     double dx = static_cast<double>(m_lastTilePx.m_x) - static_cast<double>(h->m_screenX);
     double dy = static_cast<double>(m_lastTilePx.m_y) - static_cast<double>(h->m_screenY);
 
@@ -3657,8 +3657,7 @@ i32 CGrunt::CastSpell(i32 spellOverride) {
         }
     }
 
-    SoundCueRegistry* sounds =
-        (static_cast<CGameWorld*>(m_ownerLogicRecord->GetWorld()))->SoundRegistry();
+    CSoundMgr* sounds = (static_cast<CWap*>(m_ownerLogicRecord->GetWorld()))->SoundRegistry();
     sounds->PlayCue("GAME_ATTACK");
 
     switch (spell) {
@@ -3767,7 +3766,7 @@ i32 CGrunt::CastSpell(i32 spellOverride) {
                 true
             );
 
-            CWwdSpriteObject* northBall = g_gameReg->World()->ChildGroup()->CreateSprite(
+            CSprite* northBall = g_gameReg->World()->ChildGroup()->CreateSprite(
                 0,
                 m_lastTilePx.m_x,
                 m_lastTilePx.m_y - 0x20,
@@ -3776,7 +3775,7 @@ i32 CGrunt::CastSpell(i32 spellOverride) {
                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
             );
             northBall->SetImageSetByName("LEVEL_ROLLINGBALL_NORTH");
-            CLogicRecord* northBallLogic = northBall->GetLogicRecord();
+            CLogic* northBallLogic = northBall->GetLogicRecord();
             northBallLogic->SetSpeed(
                 static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzSpeed", 0x3e8))
             );
@@ -3785,7 +3784,7 @@ i32 CGrunt::CastSpell(i32 spellOverride) {
                 static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzTime", 0x3e8))
             );
 
-            CWwdSpriteObject* eastBall = g_gameReg->World()->ChildGroup()->CreateSprite(
+            CSprite* eastBall = g_gameReg->World()->ChildGroup()->CreateSprite(
                 0,
                 m_lastTilePx.m_x + 0x20,
                 m_lastTilePx.m_y,
@@ -3794,7 +3793,7 @@ i32 CGrunt::CastSpell(i32 spellOverride) {
                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
             );
             eastBall->SetImageSetByName("LEVEL_ROLLINGBALL_EAST");
-            CLogicRecord* eastBallLogic = eastBall->GetLogicRecord();
+            CLogic* eastBallLogic = eastBall->GetLogicRecord();
             eastBallLogic->SetSpeed(
                 static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzSpeed", 0x3e8))
             );
@@ -3803,7 +3802,7 @@ i32 CGrunt::CastSpell(i32 spellOverride) {
                 static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzTime", 0x3e8))
             );
 
-            CWwdSpriteObject* southBall = g_gameReg->World()->ChildGroup()->CreateSprite(
+            CSprite* southBall = g_gameReg->World()->ChildGroup()->CreateSprite(
                 0,
                 m_lastTilePx.m_x,
                 m_lastTilePx.m_y + 0x20,
@@ -3812,7 +3811,7 @@ i32 CGrunt::CastSpell(i32 spellOverride) {
                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
             );
             southBall->SetImageSetByName("LEVEL_ROLLINGBALL_SOUTH");
-            CLogicRecord* southBallLogic = southBall->GetLogicRecord();
+            CLogic* southBallLogic = southBall->GetLogicRecord();
             southBallLogic->SetSpeed(
                 static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzSpeed", 0x3e8))
             );
@@ -3821,7 +3820,7 @@ i32 CGrunt::CastSpell(i32 spellOverride) {
                 static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzTime", 0x3e8))
             );
 
-            CWwdSpriteObject* westBall = g_gameReg->World()->ChildGroup()->CreateSprite(
+            CSprite* westBall = g_gameReg->World()->ChildGroup()->CreateSprite(
                 0,
                 m_lastTilePx.m_x - 0x20,
                 m_lastTilePx.m_y,
@@ -3830,7 +3829,7 @@ i32 CGrunt::CastSpell(i32 spellOverride) {
                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
             );
             westBall->SetImageSetByName("LEVEL_ROLLINGBALL_WEST");
-            CLogicRecord* westBallLogic = westBall->GetLogicRecord();
+            CLogic* westBallLogic = westBall->GetLogicRecord();
             westBallLogic->SetSpeed(
                 static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzSpeed", 0x3e8))
             );
@@ -3858,7 +3857,7 @@ void CGrunt::SetColorIndex(i32 colorIndex) {
         IDX(m_colorIndex),
         m_activePickupType >= PICKUP_TOYZ_FIRST
     );
-    CWwdSpriteObject* h = m_object;
+    CSprite* h = m_object;
     h->SetDrawFill(SHADE_PAL_16, sel);
 }
 
@@ -3870,7 +3869,7 @@ i32 CGrunt::LoseMovementTool() {
         return 0;
     }
 
-    CWwdSpriteObject* lossAnimation = g_gameReg->World()->ChildGroup()->CreateSprite(
+    CSprite* lossAnimation = g_gameReg->World()->ChildGroup()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY,
@@ -3894,7 +3893,7 @@ i32 CGrunt::TryDropToolAtCurrentTile() {
     if (toolType <= PICKUP_NONE || toolType >= PICKUP_TOYZ_FIRST) {
         return 0;
     }
-    CWwdSpriteObject* sprite = m_object;
+    CSprite* sprite = m_object;
     i32 screenX = sprite->m_screenX;
     i32 screenY = sprite->m_screenY;
     i32 centerX = (screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
@@ -3911,22 +3910,22 @@ i32 CGrunt::TryDropToolAtCurrentTile() {
 
 RVA(0x00057b70, 0x77)
 void CGrunt::EnsureVehicleLoopSound(const char* key) {
-    SoundBuffer*& sound = m_vehicleLoopSound;
+    CDirectSoundBuffer*& sound = m_vehicleLoopSound;
     if (sound != NULL) {
         return;
     }
     if (g_gameReg->IsSoundEnabled() == false) {
         return;
     }
-    CGameWorld* world = g_gameReg->World();
-    SoundCue* cue = world->SoundRegistry()->FindCue(key);
+    CWap* world = g_gameReg->World();
+    CSound* cue = world->SoundRegistry()->FindCue(key);
     if (cue == NULL) {
         return;
     }
     if (cue->GetSound() == NULL) {
         return;
     }
-    sound = static_cast<SoundBuffer*>(cue->GetSound()->AcquireInstance());
+    sound = static_cast<CDirectSoundBuffer*>(cue->GetSound()->AcquireInstance());
     if (sound == NULL) {
         return;
     }
@@ -3935,7 +3934,7 @@ void CGrunt::EnsureVehicleLoopSound(const char* key) {
 
 RVA(0x00057c10, 0x1e)
 void CGrunt::StopVehicleLoopSound() {
-    SoundBuffer* sound = m_vehicleLoopSound;
+    CDirectSoundBuffer* sound = m_vehicleLoopSound;
     if (sound) {
         sound->Stop();
         m_vehicleLoopSound = NULL;
@@ -3944,18 +3943,18 @@ void CGrunt::StopVehicleLoopSound() {
 
 RVA(0x00057c40, 0x71)
 void CGrunt::EnsurePowerupLoopSound(const char* key) {
-    SoundBuffer*& sound = m_powerupLoopSound;
+    CDirectSoundBuffer*& sound = m_powerupLoopSound;
     if (sound != NULL) {
         return;
     }
-    SoundCue* cue = g_gameReg->World()->SoundRegistry()->FindCue(key);
+    CSound* cue = g_gameReg->World()->SoundRegistry()->FindCue(key);
     if (cue == NULL) {
         return;
     }
     if (cue->GetSound() == NULL) {
         return;
     }
-    sound = static_cast<SoundBuffer*>(cue->GetSound()->AcquireInstance());
+    sound = static_cast<CDirectSoundBuffer*>(cue->GetSound()->AcquireInstance());
     if (sound == NULL) {
         return;
     }
@@ -3964,7 +3963,7 @@ void CGrunt::EnsurePowerupLoopSound(const char* key) {
 
 RVA(0x00057ce0, 0x1e)
 void CGrunt::StopPowerupLoopSound() {
-    SoundBuffer* sound = m_powerupLoopSound;
+    CDirectSoundBuffer* sound = m_powerupLoopSound;
     if (sound) {
         sound->Stop();
         m_powerupLoopSound = NULL;
@@ -3978,11 +3977,11 @@ void CGrunt::ReapplyLoopSoundParams() {
     if (g_gameReg->IsSoundEnabled() == false) {
         return;
     }
-    SoundBuffer* vehicleSound = m_vehicleLoopSound;
+    CDirectSoundBuffer* vehicleSound = m_vehicleLoopSound;
     if (vehicleSound != NULL) {
         vehicleSound->ApplyAndPlay(g_gameReg->GetSoundVolume(), 0, 0, true);
     }
-    SoundBuffer* powerupSound = m_powerupLoopSound;
+    CDirectSoundBuffer* powerupSound = m_powerupLoopSound;
     if (powerupSound != NULL) {
         powerupSound->ApplyAndPlay(g_gameReg->GetSoundVolume(), 0, 0, true);
     }
@@ -4179,12 +4178,12 @@ void CGrunt::PlaySelectionVoice(b32 isOwnedByLocalPlayer) {
 }
 
 RVA(0x00058b60, 0x2d)
-void CWwdSpriteObject::SetAnimation(CAnimationSequence* animation, i32 advanceImmediately){
+void CSprite::SetAnimation(CAni* animation, i32 advanceImmediately){
     SET_ANIMATION_AND_MAYBE_ADVANCE(this, animation, advanceImmediately)
 }
 
 RVA(0x00058bc0, 0xa1)
-i32 CMotionState::SetKinematics(
+i32 CMotionMgr::SetKinematics(
     double posX,
     double posY,
     double posZ,
@@ -4206,11 +4205,11 @@ i32 CMotionState::SetKinematics(
 }
 
 RVA(0x00058ca0, 0x19)
-void CMotionState::SetMaxStep(double maxStep) {
+void CMotionMgr::SetMaxStep(double maxStep) {
     m_maxStep.Init(maxStep, maxStep, maxStep);
 }
 
 RVA(0x00058cd0, 0x195)
-CUserLogic::CUserLogic(CGameObject* obj) {
+CUserLogic::CUserLogic(CDynamic* obj) {
     USERLOGIC_ATTACH_TO_OBJECT(obj);
 }

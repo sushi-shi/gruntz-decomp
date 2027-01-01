@@ -35,7 +35,7 @@ public:
         m_frameTimerMs = m_framePeriodMs;
     }
     virtual b32 Update(u32 deltaMs) OVERRIDE;
-    virtual b32 DrawAt(CRenderBuffer* target, i32 centerX, i32 centerY) OVERRIDE;
+    virtual b32 DrawAt(CVirtPage* target, i32 centerX, i32 centerY) OVERRIDE;
     RVA(0x001847a0, 0xa)
     virtual void SetFramePeriod(u32 framePeriodMs) {
         m_framePeriodMs = framePeriodMs;

@@ -6,8 +6,8 @@
 #include <Ints.h>
 
 class CState;
-class CGameWorld;
-class CVoiceManager;
+class CWap;
+class CVoiceMgr;
 
 class CGruntzMapMgr;
 class CGruntPaletteTable;

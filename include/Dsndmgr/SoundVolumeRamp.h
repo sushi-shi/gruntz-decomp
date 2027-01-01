@@ -5,7 +5,7 @@
 
 #include <Dsndmgr/SoundTask.h>
 
-class SoundBuffer;
+class CDirectSoundBuffer;
 
 struct SoundVolumeRamp : public SoundTask {
 
@@ -21,7 +21,7 @@ struct SoundVolumeRamp : public SoundTask {
         i32 targetVolumePct,
         i32 initialVolumePct,
         i32 durationMs,
-        SoundBuffer* buffer,
+        CDirectSoundBuffer* buffer,
         b32 stopAndRewind,
         i32 startTime
     );

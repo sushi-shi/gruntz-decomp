@@ -20,13 +20,13 @@
 #include <stddef.h>
 
 RVA(0x00114480, 0xf1)
-i32 DispatchToobSpikezLogic(CGameObject* owner) {
+i32 DispatchToobSpikezLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CToobSpikez)
 }
 
 // @early-stop
 RVA(0x001145c0, 0x18e)
-CToobSpikez::CToobSpikez(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CToobSpikez::CToobSpikez(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SwitchAnimationByName("GAME_CYCLE100", 0);
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));

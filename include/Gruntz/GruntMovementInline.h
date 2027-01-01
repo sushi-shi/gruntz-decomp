@@ -35,7 +35,7 @@ inline void CGrunt::SetAttackTargetIdentity(i32 playerIndex, i32 unitIndex) {
     m_attackTarget.m_unitIndex = unitIndex;
 }
 
-inline CGrunt* FindAssignedEnemy(CTriggerMgr* mgr, CGrunt* unit) {
+inline CGrunt* FindAssignedEnemy(CGruntMgr* mgr, CGrunt* unit) {
     return mgr->UnitAt(unit->ArrivalCell().m_x, unit->ArrivalCell().m_y);
 }
 
@@ -85,7 +85,7 @@ inline Coord ScreenTile(Coord pos) {
     return pos;
 }
 
-inline Coord ScreenTile(CGameObject* object) {
+inline Coord ScreenTile(CDynamic* object) {
     Coord out;
     out.Set(object->m_screenX, object->m_screenY);
     ScreenTile(&out);
@@ -94,7 +94,7 @@ inline Coord ScreenTile(CGameObject* object) {
 
 inline Coord ScreenTile(CGrunt* unit) {
     Coord out;
-    CGameObject* object = unit->GetSpriteObject();
+    CDynamic* object = unit->GetSpriteObject();
     out.Set(object->m_screenX, object->m_screenY);
     ScreenTile(&out);
     return out;

@@ -11,7 +11,7 @@ class CDoNothingNormal : public CUserLogic, public CWapX {
 public:
     CDoNothingNormal() : CUserLogic(CUserLogic::INLINE_BASE) {}
 
-    CDoNothingNormal(CGameObject* owner) : CUserLogic(owner), CWapX(owner) {
+    CDoNothingNormal(CDynamic* owner) : CUserLogic(owner), CWapX(owner) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     }
     RVA(0x0000f7e0, 0x6)
@@ -20,7 +20,7 @@ public:
     }
     RVA(0x0000f800, 0x47)
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }

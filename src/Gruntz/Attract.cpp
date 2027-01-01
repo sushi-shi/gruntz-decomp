@@ -471,7 +471,7 @@ void CState::ShadeBackBuffer(i32 brightnessPercent) {
 }
 
 RVA(0x000fafa0, 0x3b)
-b32 CPlay::SerializeHeader(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+b32 CPlay::SerializeHeader(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (ar == NULL) {
         return false;
     }
@@ -491,7 +491,7 @@ b32 CPlay::SerializeHeader(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId
 }
 
 RVA(0x000faff0, 0x163)
-b32 CState::HeaderWrite(CFileMemBase* ar) {
+b32 CState::HeaderWrite(CArchiver* ar) {
     if (!ar) {
         return false;
     }
@@ -523,7 +523,7 @@ b32 CState::HeaderWrite(CFileMemBase* ar) {
 }
 
 RVA(0x000fb1c0, 0x168)
-b32 CState::HeaderRead(CFileMemBase* ar) {
+b32 CState::HeaderRead(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }

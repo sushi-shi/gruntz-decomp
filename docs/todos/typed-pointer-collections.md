@@ -11,9 +11,9 @@ source layer the original developers wrote around each collection.
 
 - The containers stay native MFC. Retail constructs native containers with no
   derived-vptr store, while `CTypedPtrArray`/`CTypedPtrList`/`CTypedPtrMap`
-  would add one. Verified for the status-bar reward queue (`CStatusBarMgr`
+  would add one. Verified for the status-bar reward queue (`CGruntzStatusBar`
   +0x530, `CPtrArray::CPtrArray` at 0xb59e7), the status-bar tab lists (vector
-  construction at 0xb58f3), the `CDDrawChildGroup` ID maps (`CMapPtrToPtr` at
+  construction at 0xb58f3), the `CDynamicMgr` ID maps (`CMapPtrToPtr` at
   0x1b85b1) and the sound/animation registry maps (`CMapStringToPtr` at
   0x1b8247). History: `git show 4e7b6ee0b^:docs/todos/recover-typed-mfc-pointer-collections.md`.
 - Keep retail's resolved MFC calls. The reward queue's append path is
@@ -22,7 +22,7 @@ source layer the original developers wrote around each collection.
 
 ## Resolved families
 
-- `CStatusBarMgr::m_rewardQueue`: `GetReward(i)` plus `ClearRewardQueue()`
+- `CGruntzStatusBar::m_rewardQueue`: `GetReward(i)` plus `ClearRewardQueue()`
   (recycle every `Coord` to `g_coordPool`, then `SetSize(0, -1)`); insertion
   keeps `InsertAt`/`Add`, deserialization stores with `SetAt`.
 - `CGrunt::m_coordList`: `GetHeadCoord()`/`GetTailCoord()` beside the
@@ -33,12 +33,12 @@ source layer the original developers wrote around each collection.
   recycle shapes (`RecycleCoords`, `RecycleGruntCoords`, `ARR_RECYCLE`) are
   measured variants left as they are; walks and `RemoveHead` stay raw.
 
-- `DirectInputMgr2::m_joysticks`: bounds-checked `GetJoystick(i)` (NULL out
-  of range), the shape `Shutdown` expands; `CInputState::SelectDevices` and
+- `CDirectInputMgr::m_joysticks`: bounds-checked `GetJoystick(i)` (NULL out
+  of range), the shape `Shutdown` expands; `CControlMgr::SelectDevices` and
   `CGruntzMgr::Run` call it. `PollJoysticks`/`ResetJoystickStates` index
   without the check in retail and stay raw.
 
-- `CStatusBarMgr::m_tabLists`: `DELETE_STATUS_ITEMS(list)` deletes every item
+- `CGruntzStatusBar::m_tabLists`: `DELETE_STATUS_ITEMS(list)` deletes every item
   and empties the list (ResetWidgets, ClearActiveTabContent, SetGameTabContent, CloseLevelOverlay). It is
   a macro: `ClearActiveTabContent` re-reads `m_activeTab` for `RemoveAll`, which an
   inline taking the index drops (100 -> 66.5). Render/refresh/hit-test walks
@@ -71,7 +71,7 @@ source layer the original developers wrote around each collection.
   open-coded drain loops (OnObjectRemoved, LoadStateRecord,
   ApplyPickup). Serialization walks stay raw.
 
-- `CAnimationSequence::m_records`: the existing checked `RecordAt(i)` replaces the
+- `CAni::m_records`: the existing checked `RecordAt(i)` replaces the
   open-coded `GetSize() > 0 ? GetAt(0) : NULL` and cast-around-`GetAt`
   forms at 13 sites (CGrunt, CAniAdvanceCursor, the `UserLogic.h` and
   `DEATH_FRAME` macros).
@@ -111,18 +111,18 @@ Surviving Monolith source linked into Gruntz (`libs/dibmgr`, and NOLF's
 `LtWnd`) walks raw `CPtrList`s with a cast at each `GetNext`, so a per-site
 cast in a plain walk is the era idiom, not missing API. Remaining leads:
 
-- `CTileTriggerContainer::m_idleLogics`: `WireTileSwitchLogic` repeats the
+- `CTriggerMgr::m_idleLogics`: `WireTileSwitchLogic` repeats the
   "record move on linked idle logics" walk per switch kind; an inline
   `RecordLinkedMoves(key)` drops it 90.29 -> 88.85 (function-scope
   `pos`/`anyHit` suggest copy-pasted cases).
 - Coordinate recycle-and-empty blocks also open-coded for
   `CBattlezAiController::m_spawnTiles` (FreeArrays, SerializeState; the
   waypoint loop differs in its NULL check), `CGruntzMapMgr::m_arr`,
-  `CTriggerMgr::m_selectedUnitIds`, `CProjectile::m_hitList` and the
+  `CGruntMgr::m_selectedUnitIds`, `CProjectile::m_hitList` and the
   `CGrunt::m_coordList` variants; no single helper explains them yet.
 - Untouched owners (Wwd `CWwdGameObject::m_children`, Image `CDibMgr`,
-  `CGameText`, `CWorldSoundSet`, `CVoiceManager`, `CDDSurface`, `CNetMgr`,
-  `CGruntzCmdMgr`) walk or own their lists in out-of-line methods.
+  `CChatMgr`, `CAmbientSoundMgr`, `CVoiceMgr`, `CDDSurface`, `CNetMgr`,
+  `CCommandMgr`) walk or own their lists in out-of-line methods.
 
 Scale now: about 237 casts around element access in 54 files (from 314 by
 the same count).

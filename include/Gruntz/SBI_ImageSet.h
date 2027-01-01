@@ -17,14 +17,14 @@ public:
     CSBI_ImageSet();
     virtual ~CSBI_ImageSet() OVERRIDE;
 
-    virtual b32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    virtual b32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
     virtual void Reset() OVERRIDE;
     virtual b32 Refresh(i32 deltaMs) OVERRIDE;
     virtual b32 Render() OVERRIDE;
     virtual b32 SetupImage(
-        CStatusBarMgr* owner,
-        CGameWorld* world,
+        CGruntzStatusBar* owner,
+        CWap* world,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,

@@ -92,7 +92,7 @@ FS_INSTALL = "DWORD PTR fs:0x0,esp"      # the /GX registration node going live
 # it passes (`lea edx,[esp+0x20]` at slot -0x8), not a dead by-value temp.
 CONTROL = (("grunt", "?IsWithinReach@CGrunt@@QAEHHH@Z", 0x17C, "bt"),
            ("grunt", "?IsInToyUseRange@CGrunt@@QAEHHH@Z", 0x17C, "bt"),
-           ("triggermgrgrid", "?UseEquippedToolAt@CTriggerMgr@@QAEHHHHH@Z", 0x17C, ""))
+           ("triggermgrgrid", "?UseEquippedToolAt@CGruntMgr@@QAEHHHHH@Z", 0x17C, ""))
 # (unit, symbol, member offset, provenance). The PROVENANCE walker's own known
 # positive: SaveScreenshot reaches its pair through a pointer read from a global,
 # which is the alias fact that keeps the store alive. It is at 100.00%, so both
@@ -111,7 +111,7 @@ def _frame_level(ins) -> int:
 
     Getting this wrong is not a rounding error: the level is what a call
     restores to, so a level short by the saved registers makes every post-call
-    slot collide with a pre-call one (measured on CTriggerMgr::UseEquippedToolAt,
+    slot collide with a pre-call one (measured on CGruntMgr::UseEquippedToolAt,
     whose `sub esp,0x14` PRECEDES four pushes, and whose switch table decodes as
     trailing garbage so the epilogue cannot be read backwards either).
 

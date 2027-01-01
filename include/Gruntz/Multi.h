@@ -14,11 +14,11 @@
 #include <dplay.h>
 
 class CGameApp;
-class CTileTriggerContainer;
-class MidiManager;
-class CGameText;
-class CChatBox;
-class CWorldSoundSet;
+class CTriggerMgr;
+class CMidiMgr;
+class CChatMgr;
+class CGruntzChatBox;
+class CAmbientSoundMgr;
 class CNetMgr;
 class CNetPlayerNode;
 struct CNetValuePacket;
@@ -27,8 +27,8 @@ struct CNetPlayerRegistrationPacket;
 struct CNetPlayerUpdatePacket;
 struct CNetPlayerTablePacket;
 struct CNetGameConfigPacket;
-class GruntzPlayer;
-struct CNetSession;
+class CPlayerSlot;
+class CMultiMgr;
 
 void FillSessionList(HWND hList, CNetMgr* manager);
 BOOL CALLBACK MultiJoinDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);
@@ -93,7 +93,7 @@ public:
         return m_levelIndex;
     }
 
-    CNetSession* Session() {
+    CMultiMgr* Session() {
         return m_session;
     }
 
@@ -151,7 +151,7 @@ public:
     void ShowDropPlayerDialog();
 
     i32 BroadcastPlayerTable(CNetPlayerNode* recipient);
-    i32 BroadcastPlayerUpdate(GruntzPlayer* player);
+    i32 BroadcastPlayerUpdate(CPlayerSlot* player);
 
     i32 RegisterLocalPlayer(
         const char* name,
@@ -226,7 +226,7 @@ public:
     void SetGameName(CString s);
     void SetPlayerName(CString s);
 
-    CNetSession* m_session;
+    CMultiMgr* m_session;
     CNetMgr* m_netMgr;
     b32 m_isHost;
     b32 m_sessionTerminated;

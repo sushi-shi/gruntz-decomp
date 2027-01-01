@@ -14,7 +14,7 @@
 class CWarlord : public CUserLogic, public CWapX {
 public:
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x000107a0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -23,7 +23,7 @@ public:
 
 public:
     CWarlord() {}
-    CWarlord(CGameObject* obj);
+    CWarlord(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
     static CActReg m_stateMap;
@@ -45,15 +45,15 @@ public:
 
     CString m_warlordName;
 
-    CAnimationSequence* m_idleAnims[4];
-    CAnimationSequence* m_battlecryAnims[3];
-    CAnimationSequence* m_animJoy;
-    CAnimationSequence* m_animDeath;
-    CAnimationSequence* m_animMoving;
-    CAnimationSequence* m_animPanic;
+    CAni* m_idleAnims[4];
+    CAni* m_battlecryAnims[3];
+    CAni* m_animJoy;
+    CAni* m_animDeath;
+    CAni* m_animMoving;
+    CAni* m_animPanic;
 
-    ClockInterval m_cooldownTimer;
-    ClockInterval m_notifyTimer;
+    CTimer m_cooldownTimer;
+    CTimer m_notifyTimer;
     b32 m_deathStarted;
     i32 m_deathVoice;
 };

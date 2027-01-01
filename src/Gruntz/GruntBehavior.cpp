@@ -135,7 +135,7 @@ RVA_DYNINIT(0x0005baa0, 0x5, s_gruntDirCenter)
 RVA_DYNINIT(0x0005bac0, 0x1a, s_gruntDirCenter)
 
 RVA(0x0005baf0, 0xf4)
-i32 DispatchGruntLogic(CGameObject* owner) {
+i32 DispatchGruntLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGrunt)
 }
 
@@ -211,7 +211,7 @@ void CGrunt::Activate() {
     VEC2_SET(DirectionData(s_gruntDirCenter)->m_motion.m_direction, 0.0, 0.0);
     VEC2_SET(DirectionData(s_gruntDirCenter)->m_motion.m_step, 0.0, 0.0);
 
-    CWwdSpriteObject* sprite = m_object;
+    CSprite* sprite = m_object;
     i32 screenX = sprite->m_screenX;
     m_commitPx.m_x = screenX;
     m_lastTilePx.m_x = screenX;
@@ -236,17 +236,17 @@ void CGrunt::Activate() {
     m_guarding = false;
 }
 
-static inline i32 PercentOfInterval(const ClockInterval& timer, u32 ticks) {
+static inline i32 PercentOfInterval(const CTimer& timer, u32 ticks) {
     return static_cast<i32>(
         static_cast<double>(ticks) / static_cast<u32>(timer.GetInterval()) * 100.0 - (-0.5)
     );
 }
 
-static inline i32 RemainingPercent(const ClockInterval& timer) {
+static inline i32 RemainingPercent(const CTimer& timer) {
     return PercentOfInterval(timer, timer.Remaining());
 }
 
-static inline i32 ElapsedPercent(const ClockInterval& timer) {
+static inline i32 ElapsedPercent(const CTimer& timer) {
     return PercentOfInterval(timer, timer.Elapsed());
 }
 
@@ -259,8 +259,8 @@ static inline void ExpireBattlezCombatState(CGrunt* grunt) {
     }
 }
 
-static inline CGameObject* FindRegisteredObject(CDDrawChildGroup* group, i32 objectId) {
-    CGameObject* object = NULL;
+static inline CDynamic* FindRegisteredObject(CDynamicMgr* group, i32 objectId) {
+    CDynamic* object = NULL;
     if (!group->LookupRegisteredObject(objectId, object)) {
         object = NULL;
     }
@@ -281,11 +281,11 @@ void CGrunt::StepBehavior(char*) {
     if (m_spawnProtectionActive != false) {
         if ((IsNotAnimationAct("A") && IsNotAnimationAct("K")) || m_entranceTiming.Expired()) {
             m_spawnProtectionActive = false;
-            CWwdSpriteObject* sprite = m_object;
+            CSprite* sprite = m_object;
             SET_DRAW_FILL_MODE(sprite, SHADE_PAL_16);
             m_entranceTiming.m_interval = 0;
         } else if (m_flashTiming.Expired()) {
-            CWwdSpriteObject* sprite = m_object;
+            CSprite* sprite = m_object;
             if (sprite->GetShadeMode() == SHADE_PAL_ALPHA_16) {
                 SET_DRAW_FILL_MODE(sprite, SHADE_PAL_16);
             } else {
@@ -320,7 +320,7 @@ void CGrunt::StepBehavior(char*) {
         i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
         i32 objectId = grid->ObjectIdAt(tileX, tileY);
         if (objectId != 0) {
-            CGameObject* object = FindRegisteredObject(reg->World()->ChildGroup(), objectId);
+            CDynamic* object = FindRegisteredObject(reg->World()->ChildGroup(), objectId);
             if (object == NULL) {
                 g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
             } else {
@@ -642,10 +642,10 @@ void CGrunt::StepBehavior(char*) {
                     )
                     * static_cast<double>(fadeMs) * 0.0003333333333333333
                 );
-                CWwdSpriteObject* sprite = m_object;
+                CSprite* sprite = m_object;
                 SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
             } else {
-                CWwdSpriteObject* sprite = m_object;
+                CSprite* sprite = m_object;
                 if (!HAS(sprite->m_stateFlags, SPRITE_STATE_FLASH)) {
                     sprite->m_flashInterval = 125;
                     sprite->m_flashCountdown = 0;
@@ -655,7 +655,7 @@ void CGrunt::StepBehavior(char*) {
             if (leftMs == 0) {
                 switch (m_powerupType) {
                     case PICKUP_GHOST: {
-                        CWwdSpriteObject* sprite = m_object;
+                        CSprite* sprite = m_object;
                         m_powerupType = GRUNT_NORMAL;
                         SET_DRAW_FILL_MODE(sprite, SHADE_PAL_16);
                         break;
@@ -1164,7 +1164,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
                 m_object->SetSortKey(-1);
                 SNAP_OBJECT_TO_TILE_CENTER(m_object)
             } else {
-                m_poseDeath = MapFind<CAnimationSequence>(
+                m_poseDeath = MapFind<CAni>(
                     m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                     "GRUNTZ_DEATHZ_FALL2"
                 );
@@ -1178,7 +1178,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
         }
 
         case DEATH_ELECTROCUTE:
-            m_poseDeath = MapFind<CAnimationSequence>(
+            m_poseDeath = MapFind<CAni>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_DEATHZ_ELECTROCUTE"
             );
@@ -1190,7 +1190,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
 
         case DEATH_MELT:
             SnapToLastTile(true);
-            m_poseDeath = MapFind<CAnimationSequence>(
+            m_poseDeath = MapFind<CAni>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_DEATHZ_MELT"
             );
@@ -1201,7 +1201,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             break;
 
         case DEATH_KAROKE:
-            m_poseDeath = MapFind<CAnimationSequence>(
+            m_poseDeath = MapFind<CAni>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_DEATHZ_KAROKE"
             );
@@ -1218,7 +1218,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
                 deathType = DEATH_NORMAL;
                 break;
             }
-            m_poseDeath = MapFind<CAnimationSequence>(
+            m_poseDeath = MapFind<CAni>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_DEATHZ_EXPLODE"
             );
@@ -1229,7 +1229,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             break;
 
         case DEATH_DRAIN:
-            m_poseDeath = MapFind<CAnimationSequence>(
+            m_poseDeath = MapFind<CAni>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_EXITZ_DRAIN"
             );
@@ -1304,7 +1304,7 @@ i32 CGrunt::UpdateDeathAnimation() {
             m_idleWindowTiming.Start(decayTime);
         }
         u32 elapsed = m_idleWindowTiming.Elapsed();
-        CWwdSpriteObject* sprite = m_object;
+        CSprite* sprite = m_object;
         i32 fade = static_cast<i32>(
             static_cast<double>(elapsed) * 256.0
             / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000))
@@ -1327,7 +1327,7 @@ i32 CGrunt::UpdateDecayFade() {
         return 0;
     }
     u32 elapsed = m_idleWindowTiming.Elapsed();
-    CWwdSpriteObject* sprite = m_object;
+    CSprite* sprite = m_object;
     i32 fade = static_cast<i32>(
         static_cast<double>(elapsed) * 256.0
         / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000))
@@ -1461,7 +1461,7 @@ i32 CGrunt::StepAttackFire() {
             case GRUNT_ROCK:
             case GRUNT_WELDER:
             case GRUNT_WINGZ: {
-                CWwdSpriteObject* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+                CSprite* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
                     0,
                     m_object->m_screenX,
                     m_object->m_screenY,
@@ -1487,7 +1487,7 @@ i32 CGrunt::StepAttackFire() {
                 break;
             }
             case GRUNT_BOOMERANG: {
-                CWwdSpriteObject* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+                CSprite* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
                     0,
                     m_object->m_screenX,
                     m_object->m_screenY,
@@ -1515,7 +1515,7 @@ i32 CGrunt::StepAttackFire() {
             case GRUNT_TIMEBOMB: {
                 Coord pos;
                 EntranceTileOffset(&pos);
-                CGameObject* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+                CDynamic* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
                     0,
                     pos.m_x,
                     pos.m_y,
@@ -1599,7 +1599,7 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
         if (m_arrivalAction == ARRIVAL_ACTION_USE_TOY && m_actionTargetsGrunt != false) {
             CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
             if (target != NULL) {
-                CGameObject* sprite = target->GetSpriteObject();
+                CDynamic* sprite = target->GetSpriteObject();
                 i32 screenX = sprite->m_screenX;
                 i32 screenY = sprite->m_screenY;
                 if (IsInToyUseRange(
@@ -1699,7 +1699,7 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
         toyPose = toy1ExcessMs < toy2ExcessMs ? IDX(GRUNT_TOY1) : IDX(GRUNT_TOY2);
     }
 
-    CAnimationSequence* toyAnimation = m_poseToy[toyPose];
+    CAni* toyAnimation = m_poseToy[toyPose];
     if (m_wwdObject->GetAnimationCursor().GetAnimation() != toyAnimation) {
         SwitchAnimation(toyAnimation);
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
@@ -1911,7 +1911,7 @@ i32 CGrunt::UpdateIdleAnimation() {
         CGruntzMgr* g = g_gameReg;
         GameModeId mode = g->GetGameMode();
         if (mode != GAMEMODE_QUESTZ) {
-            GruntzPlayer* player = &g->GetPlayer(m_playerIndex);
+            CPlayerSlot* player = &g->GetPlayer(m_playerIndex);
             if (player != NULL && player->IsHumanControlled() != false) {
                 if (m_guarding == false && m_guardCommandPending == false
                     && mode == GAMEMODE_MULTIPLAYER && g_curPlayer == m_playerIndex
@@ -2089,7 +2089,7 @@ i32 CGrunt::StartExitAnimation() {
 
     SET_ANIMATION_ACT("B");
 
-    CAnimationSequence* exitAnimation;
+    CAni* exitAnimation;
     i32 roll = GetRandom(480);
     if (roll > 320) {
         exitAnimation =
@@ -2203,7 +2203,7 @@ i32 CGrunt::StepCombatReaction(
         SET_ANIMATION_ACT("H");
         CGrunt* attacker = m_triggerMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
         if (attacker != NULL) {
-            CGameObject* sprite = attacker->GetSpriteObject();
+            CDynamic* sprite = attacker->GetSpriteObject();
             i32 attackerPxX = sprite->m_screenX;
             i32 attackerPxY = sprite->m_screenY;
             if (m_neighborScanEnabled != false && m_entranceCommitted != false
@@ -2433,7 +2433,7 @@ i32 CGrunt::FinishToobMoveAnimation() {
     }
     i32 objectId = g_gameReg->GetTileGrid()->ObjectIdAt(tileX, tileY);
     if (objectId != 0) {
-        CGameObject* object = FindRegisteredObject(g_gameReg->World()->ChildGroup(), objectId);
+        CDynamic* object = FindRegisteredObject(g_gameReg->World()->ChildGroup(), objectId);
         if (object == NULL) {
             g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
         } else {
@@ -2654,7 +2654,7 @@ b32 CGrunt::BeginPickupAnimation(
             break;
         case PICKUP_MEGAPHONE: {
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            CAnimationSequence* pickupAnimation = MapFind<CAnimationSequence>(
+            CAni* pickupAnimation = MapFind<CAni>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_PICKUPS_MEGAPHONE"
             );
@@ -2927,7 +2927,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
 
     CString imageSetName;
 
-    CAnimationSequence* entranceAnimation;
+    CAni* entranceAnimation;
 
     if (mode == GRUNT_ENTRANCE_WORMHOLE) {
         b32 playVoice = false;
@@ -2940,7 +2940,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
 
         i32 roll = GetRandom(0, 480);
         if (roll > 320) {
-            entranceAnimation = MapFind<CAnimationSequence>(
+            entranceAnimation = MapFind<CAni>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_ENTRANCEZ_ONE"
             );
@@ -2949,7 +2949,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
             }
             imageSetName = "GRUNTZ_ENTRANCEZ";
         } else if (roll > 160) {
-            entranceAnimation = MapFind<CAnimationSequence>(
+            entranceAnimation = MapFind<CAni>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_ENTRANCEZ_TWO"
             );
@@ -2958,7 +2958,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
             }
             imageSetName = "GRUNTZ_ENTRANCEZ";
         } else {
-            entranceAnimation = MapFind<CAnimationSequence>(
+            entranceAnimation = MapFind<CAni>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_ENTRANCEZ_THREE"
             );
@@ -2968,13 +2968,13 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
             imageSetName = "GRUNTZ_ENTRANCEZ";
         }
     } else if (mode == GRUNT_ENTRANCE_DROP) {
-        entranceAnimation = MapFind<CAnimationSequence>(
+        entranceAnimation = MapFind<CAni>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_ENTRANCEZ_DROP"
         );
         imageSetName = "GRUNTZ_ENTRANCEZ_DROP";
     } else {
-        entranceAnimation = MapFind<CAnimationSequence>(
+        entranceAnimation = MapFind<CAni>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_ENTRANCEZ_RESSURECT"
         );
@@ -3010,7 +3010,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
         m_entranceCommitted = true;                                                                \
         m_object->SetSortKey(m_object->m_screenY + 100000);                                        \
         if (m_wwdObject->GetAnimationCursor().GetAnimation()                                       \
-            == MapFind<CAnimationSequence>(                                                        \
+            == MapFind<CAni>(                                                                      \
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,                     \
                 "GRUNTZ_ENTRANCEZ_DROP"                                                            \
             )) {                                                                                   \
@@ -3035,7 +3035,7 @@ RVA(0x00067f80, 0x313)
 i32 CGrunt::UpdateEntranceAnimation() {
     if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_COMPLETE) {
         RESOLVE_ENTRANCE_OCCUPANT();
-        CWwdSpriteObject* sprite = m_object;
+        CSprite* sprite = m_object;
         i32 oldPxX = m_lastTilePx.m_x;
         m_entranceArmed = false;
         i32 newPxX = sprite->m_screenX;
@@ -3164,11 +3164,11 @@ b32 CGrunt::SetWingzEnabled(b32 enable) {
         m_directionData[7].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTH_ITEM";
         m_directionData[8].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_ITEM";
 
-        m_poseWalk = MapFind<CAnimationSequence>(
+        m_poseWalk = MapFind<CAni>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_WINGZGRUNT_ITEM"
         );
-        AT(m_poseIdle, GRUNT_IDLE1) = MapFind<CAnimationSequence>(
+        AT(m_poseIdle, GRUNT_IDLE1) = MapFind<CAni>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_WINGZGRUNT_ITEM"
         );
@@ -3200,27 +3200,27 @@ b32 CGrunt::SetWingzEnabled(b32 enable) {
         m_directionData[7].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTH_IDLE";
         m_directionData[8].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_IDLE";
 
-        m_poseWalk = MapFind<CAnimationSequence>(
+        m_poseWalk = MapFind<CAni>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_WINGZGRUNT_WALK"
         );
-        AT(m_poseIdle, GRUNT_IDLE1) = MapFind<CAnimationSequence>(
+        AT(m_poseIdle, GRUNT_IDLE1) = MapFind<CAni>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_WINGZGRUNT_IDLE1"
         );
-        AT(m_poseIdle, GRUNT_IDLE2) = MapFind<CAnimationSequence>(
+        AT(m_poseIdle, GRUNT_IDLE2) = MapFind<CAni>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_WINGZGRUNT_IDLE2"
         );
-        AT(m_poseIdle, GRUNT_IDLE3) = MapFind<CAnimationSequence>(
+        AT(m_poseIdle, GRUNT_IDLE3) = MapFind<CAni>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_WINGZGRUNT_IDLE3"
         );
-        AT(m_poseIdle, GRUNT_IDLE4) = MapFind<CAnimationSequence>(
+        AT(m_poseIdle, GRUNT_IDLE4) = MapFind<CAni>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_WINGZGRUNT_IDLE4"
         );
-        AT(m_poseIdle, GRUNT_IDLE5) = MapFind<CAnimationSequence>(
+        AT(m_poseIdle, GRUNT_IDLE5) = MapFind<CAni>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_WINGZGRUNT_IDLE5"
         );
@@ -3574,18 +3574,18 @@ i32 CGrunt::StepAttackAction() {
 }
 
 RVA(0x0006b270, 0x1b)
-CObject* CAnimationSequence::AtChecked(i32 i) const {
+CObject* CAni::AtChecked(i32 i) const {
     return GetAt(i);
 }
 
 RVA(0x0006b2a0, 0x23)
-CAnimationSequence* AnimationRegistry::FindAnimation(const char* key) {
-    CAnimationSequence* animation = MapFind<CAnimationSequence>(m_animations, key);
+CAni* CAniMgr::FindAnimation(const char* key) {
+    CAni* animation = MapFind<CAni>(m_animations, key);
     return animation;
 }
 
 RVA(0x0006b2e0, 0x39)
-void CWapX::ApplyAnimation(CAnimationSequence* animation, b32 advanceImmediately) {
+void CWapX::ApplyAnimation(CAni* animation, b32 advanceImmediately) {
     m_previousAnimation = m_wwdObject->GetAnimationCursor().GetAnimation();
     CAniAdvanceCursor* cursor = &m_wwdObject->GetAnimationCursor();
     cursor->SetAnimation(animation);

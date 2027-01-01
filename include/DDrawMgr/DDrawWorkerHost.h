@@ -17,12 +17,12 @@ typedef struct tagRECT LevelCoordRect;
 
 struct CWwdSpatialMgr;
 
-class CGameWorld;
-class CRenderBuffer;
+class CWap;
+class CVirtPage;
 
 class CImageSet;
 
-class CFileMemBase;
+class CArchiver;
 
 struct PlaneObjectRecord;
 struct WwdPlaneHeader;
@@ -55,7 +55,7 @@ public:
         return m_tileRows;
     }
 
-    CLevelPlane(CGameWorld* owner, i32 id, i32 flags);
+    CLevelPlane(CWap* owner, i32 id, i32 flags);
     virtual ~CLevelPlane() OVERRIDE;
 
     virtual i32 IsLoaded() OVERRIDE;
@@ -98,7 +98,7 @@ public:
 
     void SetTileSizeFromImage(CImage* image);
     void SetTileSizeFromImageSet(CImageSet* set);
-    void Draw(CRenderBuffer* ctx);
+    void Draw(CVirtPage* ctx);
     i32 Prune();
     i32 ActivateVisibleObjects();
     i32 DeactivateDistantObjects();
@@ -108,11 +108,11 @@ public:
     i32 ValidateTiles(char* errOut);
     void ResolveColorKey();
 
-    i32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    i32 CanSave(CFileMemBase* s);
-    i32 Save(CFileMemBase* s);
-    i32 Load(CFileMemBase* s);
-    i32 CanLoad(CFileMemBase* s);
+    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 CanSave(CArchiver* s);
+    i32 Save(CArchiver* s);
+    i32 Load(CArchiver* s);
+    i32 CanLoad(CArchiver* s);
 
     i32 LoadObjectRecords(const char* recordCursor, i32 objectCount);
     i32 ReadObjectRecord(const PlaneObjectRecord* record);

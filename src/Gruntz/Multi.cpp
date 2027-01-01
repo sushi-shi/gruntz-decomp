@@ -286,10 +286,10 @@ i32 CMulti::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32
         return 0;
     }
 
-    m_chatBox = new CChatBox();
+    m_chatBox = new CGruntzChatBox();
 
     if (m_chatBox->Attach(m_world, NetGameMgr()->ChatLog()) == 0) {
-        CChatBox* io = m_chatBox;
+        CGruntzChatBox* io = m_chatBox;
         if (io != NULL) {
             io->Deactivate();
             delete io;
@@ -300,7 +300,7 @@ i32 CMulti::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32
     m_chatBox->SetInputActive(false);
     m_chatBox->Configure(CHATBOX_WITH_RIGHT_STATUSBAR);
 
-    CStatusBarMgr* sess = new CStatusBarMgr;
+    CGruntzStatusBar* sess = new CGruntzStatusBar;
     m_statusBar = sess;
     if (sess->Initialize(m_world) == 0) {
         if (m_statusBar != NULL) {
@@ -310,7 +310,7 @@ i32 CMulti::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32
         return 0;
     }
 
-    CTileTriggerContainer* cmd = new CTileTriggerContainer();
+    CTriggerMgr* cmd = new CTriggerMgr();
     m_tileTriggers = cmd;
     if (cmd->Initialize() == 0) {
         if (m_tileTriggers != NULL) {
@@ -357,14 +357,14 @@ void CMulti::ReleaseResources() {
         BroadcastPlayerIdMessage(NETMSG_PLAYER_LEFT, DPSEND_GUARANTEED);
     }
 
-    CNetSession* session = m_session;
+    CMultiMgr* session = m_session;
     if (session) {
         delete session;
         m_session = NULL;
     }
     SAFE_DELETE(m_netMgr)
 
-    CMinimap* minimap = m_minimap;
+    CMiniMap* minimap = m_minimap;
     if (minimap) {
         minimap->Reset();
         delete minimap;
@@ -376,12 +376,12 @@ void CMulti::ReleaseResources() {
 }
 
 RVA(0x000b6220, 0x54)
-CNetSession::~CNetSession() {
+CMultiMgr::~CMultiMgr() {
     Shutdown();
 }
 
 RVA(0x000b62a0, 0x4a)
-CNetCmdSlot::~CNetCmdSlot() {
+CMultiPlayer::~CMultiPlayer() {
     ResetSlot();
 }
 
@@ -445,7 +445,7 @@ i32 CMulti::CompleteLevel() {
 RVA(0x000b6580, 0x1eb)
 i32 CMulti::LoadLevel(i32 level, i32 unused) {
     g_battlezTurnPlayerIndex = 0;
-    GruntzPlayer* host = Mgr()->FindPlayerByNetworkId(m_localPlayerId);
+    CPlayerSlot* host = Mgr()->FindPlayerByNetworkId(m_localPlayerId);
     if (!host) {
         return 0;
     }
@@ -471,7 +471,7 @@ i32 CMulti::LoadLevel(i32 level, i32 unused) {
         return 0;
     }
     for (i32 i = 0; i < 4; ++i) {
-        GruntzPlayer* e = &Mgr()->GetPlayer(i);
+        CPlayerSlot* e = &Mgr()->GetPlayer(i);
         if (e == NULL) {
             return 0;
         }
@@ -537,7 +537,7 @@ i32 CMulti::Render() {
     i32 newId = m_session->GetCommandTick();
     if (m_processedCommandTick != newId) {
         m_processedCommandTick = newId;
-        CGruntzCmdMgr* commandManager = Mgr()->GetCommandMgr();
+        CCommandMgr* commandManager = Mgr()->GetCommandMgr();
         CGruntzCommand* command;
         if (commandManager->m_pendingLocalCommands.IsEmpty()) {
             command = NULL;
@@ -677,8 +677,7 @@ void CMulti::RenderGameFrame() {
         RestoreCursorSaveUnder();
         DrawVisibleWorld();
         m_statusBar->Render();
-        CRenderBuffer* h =
-            static_cast<CRenderBuffer*>(m_world->GetDisplayBuffers()->GetBackBuffer());
+        CVirtPage* h = static_cast<CVirtPage*>(m_world->GetDisplayBuffers()->GetBackBuffer());
         if (h == NULL) {
             return;
         }
@@ -690,7 +689,7 @@ void CMulti::RenderGameFrame() {
     RestoreCursorSaveUnder();
     StepViewportResize();
     if (m_tinyViewportCurseActive != false) {
-        (static_cast<CRenderBuffer*>(m_world->GetDisplayBuffers()->GetBackBuffer()))
+        (static_cast<CVirtPage*>(m_world->GetDisplayBuffers()->GetBackBuffer()))
             ->GetSurface()
             ->Fill(0);
         m_statusBar->RequestRedraw();
@@ -725,12 +724,12 @@ void CMulti::RenderGameFrame() {
         }
         m_minimap->Refresh(static_cast<i32>(g_frameDelta), false);
         m_minimap->Draw(
-            static_cast<CRenderBuffer*>(m_world->GetDisplayBuffers()->GetBackBuffer()),
+            static_cast<CVirtPage*>(m_world->GetDisplayBuffers()->GetBackBuffer()),
             &rc
         );
     }
     Mgr()->ChatLog()->AdvanceMessageTimer(g_frameDelta);
-    CRenderBuffer* h = static_cast<CRenderBuffer*>(m_world->GetDisplayBuffers()->GetBackBuffer());
+    CVirtPage* h = static_cast<CVirtPage*>(m_world->GetDisplayBuffers()->GetBackBuffer());
     if (h == NULL) {
         return;
     }
@@ -1153,7 +1152,7 @@ i32 CMulti::DetectConnectionConfig() {
         m_resendInterval = rs;
     }
 
-    GruntzPlayer* hostPlayer = NetGameMgr()->m_players;
+    CPlayerSlot* hostPlayer = NetGameMgr()->m_players;
 
     hostPlayer->m_name = PlayerName();
     hostPlayer->m_color = TINT_ORANGE;
@@ -1185,7 +1184,7 @@ i32 CMulti::ShowMultiStartDlg() {
     g_netMessageEditHwnd = NULL;
     if (r != 1) {
         if (m_isHost != false) {
-            GruntzPlayer* rec = m_mgr->FindPlayerByNetworkId(m_localPlayerId);
+            CPlayerSlot* rec = m_mgr->FindPlayerByNetworkId(m_localPlayerId);
             if (rec == NULL) {
                 return 0;
             }
@@ -1267,7 +1266,7 @@ CNetSessionListNode* CMulti::CreateHostSessionAndPlayer() {
     }
 
     m_localPlayerId = node->GetPlayerId();
-    GruntzPlayer* hostPlayer = NetGameMgr()->m_players;
+    CPlayerSlot* hostPlayer = NetGameMgr()->m_players;
     ColorTint hostColor = static_cast<ColorTint>(hostPlayer->GetColor());
 
     bool failed = RegisterLocalPlayer(hostPlayer->GetName(), hostColor, -1, m_localPlayerId) == 0;
@@ -1548,7 +1547,7 @@ i32 CMulti::DispatchRecvMsg(i32 senderId, char* packet, i32 packetSize) {
     CNetPlayerNode* senderPlayer = Network()->GetPlayerNodeData(senderId);
     if (m_gameStarted != false || m_waitingForPlayers != false) {
         if (senderPlayer != NULL) {
-            CNetCmdSlot* slot = Session()->FindSlotByPlayerId(senderPlayer->GetPlayerId());
+            CMultiPlayer* slot = Session()->FindSlotByPlayerId(senderPlayer->GetPlayerId());
             if (slot != NULL) {
                 slot->m_latency = 0;
             }
@@ -1579,8 +1578,7 @@ i32 CMulti::DispatchRecvMsg(i32 senderId, char* packet, i32 packetSize) {
             if (m_gameStarted == false) {
                 break;
             }
-            GruntzPlayer* player =
-                static_cast<GruntzPlayer*>(Mgr()->FindPlayerByNetworkId(senderId));
+            CPlayerSlot* player = static_cast<CPlayerSlot*>(Mgr()->FindPlayerByNetworkId(senderId));
             if (player == NULL) {
                 return 1;
             }
@@ -1596,8 +1594,7 @@ i32 CMulti::DispatchRecvMsg(i32 senderId, char* packet, i32 packetSize) {
             if (m_gameStarted == false) {
                 break;
             }
-            GruntzPlayer* player =
-                static_cast<GruntzPlayer*>(Mgr()->FindPlayerByNetworkId(senderId));
+            CPlayerSlot* player = static_cast<CPlayerSlot*>(Mgr()->FindPlayerByNetworkId(senderId));
             if (player == NULL) {
                 return 1;
             }
@@ -1618,18 +1615,17 @@ i32 CMulti::DispatchRecvMsg(i32 senderId, char* packet, i32 packetSize) {
             if (m_gameStarted == false) {
                 break;
             }
-            GruntzPlayer* player =
-                static_cast<GruntzPlayer*>(Mgr()->FindPlayerByNetworkId(senderId));
+            CPlayerSlot* player = static_cast<CPlayerSlot*>(Mgr()->FindPlayerByNetworkId(senderId));
             if (player == NULL) {
                 return 1;
             }
-            (static_cast<CGameText*>(NetGameMgr()->ChatLog()))
+            (static_cast<CChatMgr*>(NetGameMgr()->ChatLog()))
                 ->AddMessage(text, GAME_TEXT_COLORED | GAME_TEXT_SHADOW, IDX(player->GetColor()));
-            SoundCueRegistry* registry = m_world->SoundRegistry();
+            CSoundMgr* registry = m_world->SoundRegistry();
             if (registry->IsSilent() != false) {
                 break;
             }
-            SoundCue* cue = registry->FindCue("GAME_CHAT");
+            CSound* cue = registry->FindCue("GAME_CHAT");
             if (cue == NULL) {
                 break;
             }
@@ -1706,8 +1702,8 @@ i32 CMulti::DispatchRecvMsg(i32 senderId, char* packet, i32 packetSize) {
                 break;
             }
             CNetPlayerUpdatePacket* update = wire.m_playerUpdate;
-            GruntzPlayer* player =
-                static_cast<GruntzPlayer*>(Mgr()->FindPlayerByNetworkId(update->m_networkPlayerId));
+            CPlayerSlot* player =
+                static_cast<CPlayerSlot*>(Mgr()->FindPlayerByNetworkId(update->m_networkPlayerId));
             if (player == NULL) {
                 return 0;
             }
@@ -1758,8 +1754,8 @@ i32 CMulti::DispatchRecvMsg(i32 senderId, char* packet, i32 packetSize) {
             i32 stamp = msg->m_value;
             i32 delta = timeGetTime();
             delta -= stamp;
-            GruntzPlayer* player =
-                static_cast<GruntzPlayer*>((g_gameReg)->FindPlayerByNetworkId(senderId));
+            CPlayerSlot* player =
+                static_cast<CPlayerSlot*>((g_gameReg)->FindPlayerByNetworkId(senderId));
             if (player == NULL) {
                 return 1;
             }
@@ -1775,8 +1771,8 @@ i32 CMulti::DispatchRecvMsg(i32 senderId, char* packet, i32 packetSize) {
             if (m_isHost == false) {
                 break;
             }
-            GruntzPlayer* player =
-                static_cast<GruntzPlayer*>((g_gameReg)->FindPlayerByNetworkId(senderId));
+            CPlayerSlot* player =
+                static_cast<CPlayerSlot*>((g_gameReg)->FindPlayerByNetworkId(senderId));
             if (player == NULL) {
                 return 1;
             }
@@ -1795,8 +1791,8 @@ i32 CMulti::DispatchRecvMsg(i32 senderId, char* packet, i32 packetSize) {
             return 1;
 
         case NETMSG_LEVEL_CHECKSUM: {
-            GruntzPlayer* player =
-                static_cast<GruntzPlayer*>((g_gameReg)->FindPlayerByNetworkId(senderId));
+            CPlayerSlot* player =
+                static_cast<CPlayerSlot*>((g_gameReg)->FindPlayerByNetworkId(senderId));
             if (player == NULL) {
                 return 1;
             }
@@ -1869,7 +1865,7 @@ i32 CMulti::DispatchRecvMsg(i32 senderId, char* packet, i32 packetSize) {
             if (g_netMessageEditHwnd != NULL) {
                 AppendEditLine(g_netMessageEditHwnd, static_cast<const char*>(result));
             } else {
-                (static_cast<CGameText*>(NetGameMgr()->ChatLog()))
+                (static_cast<CChatMgr*>(NetGameMgr()->ChatLog()))
                     ->AddMessage(result, GAME_TEXT_FLAGS_NONE, 0x11);
             }
             break;
@@ -1930,7 +1926,7 @@ i32 CMulti::OnPlayerLeft(i32 playerId) {
         return 0;
     }
 
-    GruntzPlayer* slot = static_cast<GruntzPlayer*>(Mgr()->FindPlayerByNetworkId(playerId));
+    CPlayerSlot* slot = static_cast<CPlayerSlot*>(Mgr()->FindPlayerByNetworkId(playerId));
     if (slot == NULL) {
         return 0;
     }
@@ -1949,7 +1945,7 @@ i32 CMulti::OnPlayerLeft(i32 playerId) {
     SetPlayerColorAvailable(slot->GetColor(), true);
 
     CString line = slot->GetName() + " has left the game.";
-    (static_cast<CGameText*>(NetGameMgr()->ChatLog()))
+    (static_cast<CChatMgr*>(NetGameMgr()->ChatLog()))
         ->AddMessage(static_cast<const char*>(line), GAME_TEXT_SHADOW, 0x11);
 
     if (player != NULL) {
@@ -1966,7 +1962,7 @@ RVA(0x000ba590, 0x63)
 void CMulti::ApplyPlayerDrop(i32 playerId) {
     if (m_allPlayersReady == false) {
         RecordPlayerReady(NULL, playerId);
-        CNetCmdSlot* slot = Session()->FindSlotByPlayerId(playerId);
+        CMultiPlayer* slot = Session()->FindSlotByPlayerId(playerId);
         if (slot != NULL) {
             slot->BeginDrain();
             slot->ClearSyncState();
@@ -2035,7 +2031,7 @@ i32 CMulti::BroadcastPlayerTable(CNetPlayerNode* recipient) {
     packet.m_messageId = STAT_PLAYER_TABLE;
 
     for (i32 i = 0; i < 4; i++) {
-        GruntzPlayer* player = &NetGameMgr()->GetPlayer(i);
+        CPlayerSlot* player = &NetGameMgr()->GetPlayer(i);
         if (player != NULL) {
             i32 v = player->IsActive();
             packet.m_rows[i].m_active = static_cast<u8>(v);
@@ -2076,7 +2072,7 @@ i32 CMulti::ApplyPlayerTable(CNetPlayerTablePacket* packet) {
     }
 
     for (i32 i = 0; i < 4; i++) {
-        GruntzPlayer* player = &NetGameMgr()->GetPlayer(i);
+        CPlayerSlot* player = &NetGameMgr()->GetPlayer(i);
         if (player != NULL) {
             player->m_active = packet->m_rows[i].m_active;
             player->m_color = static_cast<ColorTint>(packet->m_rows[i].m_color);
@@ -2121,7 +2117,7 @@ i32 CMulti::RegisterPlayer(
         return 0;
     }
 
-    GruntzPlayer* slot = NULL;
+    CPlayerSlot* slot = NULL;
     if (preferredPlayerIndex >= 0 && preferredPlayerIndex <= 4) {
         slot = &NetGameMgr()->GetPlayer(preferredPlayerIndex);
         if (slot != NULL && slot->IsActive() != false) {
@@ -2131,7 +2127,7 @@ i32 CMulti::RegisterPlayer(
     if (slot == NULL) {
 
         i32 i;
-        GruntzPlayer* candidate;
+        CPlayerSlot* candidate;
         for (i = 0, candidate = NetGameMgr()->m_players; i < 4; i++, candidate++) {
             slot = candidate;
             if (candidate != NULL && candidate->IsActive() == false) {
@@ -2174,7 +2170,7 @@ i32 CMulti::RegisterPlayerFromPacket(CNetPlayerRegistrationPacket* packet) {
 
 RVA(0x000bac90, 0x46)
 i32 CMulti::DeactivatePlayer(i32 slotIndex) {
-    GruntzPlayer* player = &NetGameMgr()->GetPlayer(slotIndex);
+    CPlayerSlot* player = &NetGameMgr()->GetPlayer(slotIndex);
     if (player == NULL) {
         return 0;
     }
@@ -2257,7 +2253,7 @@ void CMulti::OnOutOfSync() {
 }
 
 RVA(0x000baf00, 0xb2)
-i32 CMulti::BroadcastPlayerUpdate(GruntzPlayer* player) {
+i32 CMulti::BroadcastPlayerUpdate(CPlayerSlot* player) {
     CNetPlayerUpdatePacket packet;
     memset(&packet, 0, sizeof(packet));
     packet.m_flags |= NET_PACKET_APPLICATION;
@@ -2291,7 +2287,7 @@ i32 CMulti::ApplyPlayerUpdate(CNetPlayerUpdatePacket* packet) {
     if (playerIndex < 0 || playerIndex >= 4) {
         return 0;
     }
-    GruntzPlayer* player = &NetGameMgr()->GetPlayer(playerIndex);
+    CPlayerSlot* player = &NetGameMgr()->GetPlayer(playerIndex);
     if (player == NULL) {
         return 0;
     }
@@ -2368,7 +2364,7 @@ i32 CMulti::BroadcastChatLine(char* text, i32 prefixPlayerName, i32 echoLocally,
         sprintf(
             line,
             "%s: %s",
-            static_cast<const char*>(static_cast<GruntzPlayer*>(
+            static_cast<const char*>(static_cast<CPlayerSlot*>(
                                          Mgr()->FindPlayerByNetworkId(LocalPlayer()->GetPlayerId())
             )
                                          ->GetName()),
@@ -2382,12 +2378,12 @@ i32 CMulti::BroadcastChatLine(char* text, i32 prefixPlayerName, i32 echoLocally,
         AppendEditLine(edit, line);
     } else if (echoLocally != 0) {
 
-        GruntzPlayer* player =
-            static_cast<GruntzPlayer*>(Mgr()->FindPlayerByNetworkId(m_localPlayerId));
+        CPlayerSlot* player =
+            static_cast<CPlayerSlot*>(Mgr()->FindPlayerByNetworkId(m_localPlayerId));
         if (player == NULL) {
             return 0;
         }
-        (static_cast<CGameText*>(NetGameMgr()->ChatLog()))
+        (static_cast<CChatMgr*>(NetGameMgr()->ChatLog()))
             ->AddMessage(line, GAME_TEXT_COLORED | GAME_TEXT_SHADOW, IDX(player->GetColor()));
     }
 
@@ -2434,7 +2430,7 @@ i32 CMulti::DropLobbyPlayer(i32 slotIndex) {
         return 0;
     }
 
-    GruntzPlayer* slot = &NetGameMgr()->GetPlayer(slotIndex);
+    CPlayerSlot* slot = &NetGameMgr()->GetPlayer(slotIndex);
     if (slot == NULL) {
         return 0;
     }
@@ -2488,7 +2484,7 @@ void CMulti::RecordPlayerReady(CNetPlayerNode* unusedPlayer, i32 playerId) {
     m_readyPlayerIds[slot] = playerId;
 
     i32 stateThree = 0;
-    CNetCmdSlot* p = m_session->m_slots;
+    CMultiPlayer* p = m_session->m_slots;
     for (i = 0; i < 4; i++) {
         if (p != NULL && p->m_state == NETSLOT_ACTIVE) {
             stateThree++;
@@ -2524,7 +2520,7 @@ i32 CMulti::WaitForOtherPlayers() {
     }
     {
         i32 count = 0;
-        CNetCmdSlot* slot = m_session->m_slots;
+        CMultiPlayer* slot = m_session->m_slots;
         for (i32 j = PLAYER_SLOT_COUNT; j != 0; j--) {
             if (slot != NULL && slot->m_state == NETSLOT_ACTIVE) {
                 count++;
@@ -2565,7 +2561,7 @@ i32 CMulti::WaitForOtherPlayers() {
                     abort -= elapsed;
                 }
                 for (i32 i = 0; i < 4; i++) {
-                    CNetCmdSlot* s = &m_session->m_slots[i];
+                    CMultiPlayer* s = &m_session->m_slots[i];
                     if (s->m_state == NETSLOT_ACTIVE) {
                         s->m_latency += elapsed;
                     }
@@ -2656,7 +2652,7 @@ i32 CMulti::ExchangeLevelChecksums(i32 checksum) {
         i32 allAgree = 1;
 
         for (i32 i = 0; i < 4; i++) {
-            GruntzPlayer* player = &g_gameReg->GetPlayer(i);
+            CPlayerSlot* player = &g_gameReg->GetPlayer(i);
             if (player->GetNetworkPlayerId() != m_localPlayerId && player->IsActive() != false
                 && player->IsHumanControlled() != false) {
                 if (m_levelChecksumReceived[i] == 0) {
@@ -2693,7 +2689,7 @@ i32 CMulti::CreateSession() {
         return 0;
     }
 
-    CNetSession* session = new CNetSession();
+    CMultiMgr* session = new CMultiMgr();
     m_session = session;
     if (session == NULL) {
         return 0;
@@ -2713,7 +2709,7 @@ i32 CMulti::CreateSession() {
     m_processedCommandTick = b;
 
     for (i32 i = 0; i < 4; i++) {
-        GruntzPlayer* player = &NetGameMgr()->GetPlayer(i);
+        CPlayerSlot* player = &NetGameMgr()->GetPlayer(i);
         NetSlotState state = NETSLOT_INACTIVE;
         if (player->IsActive() != false && player->IsHumanControlled() != false) {
 
@@ -2730,7 +2726,7 @@ i32 CMulti::CreateSession() {
 }
 
 RVA(0x000bbec0, 0x81)
-CNetCmdSlot::CNetCmdSlot() {
+CMultiPlayer::CMultiPlayer() {
     m_state = NETSLOT_EMPTY;
     m_isDraining = false;
     m_drainSequence = 0;
@@ -2744,7 +2740,7 @@ CNetCmdSlot::CNetCmdSlot() {
 
 // @early-stop
 RVA(0x000bbf80, 0xb7)
-void CNetSession::InitializeFields() {
+void CMultiMgr::InitializeFields() {
     m_mgr = NULL;
     m_owner = NULL;
     m_netMgr = NULL;
@@ -2756,7 +2752,7 @@ void CNetSession::InitializeFields() {
 
     i32 i;
     for (i = 0; i < 4; i++) {
-        CNetCmdSlot* slot = &m_slots[i];
+        CMultiPlayer* slot = &m_slots[i];
         slot->m_state = NETSLOT_EMPTY;
         slot->m_isDraining = false;
         slot->m_drainSequence = 0;
@@ -2856,7 +2852,7 @@ void CMulti::CheckDropTimeout() {
         SendKeepAlive();
         g_ackThrottleDeadline = timeGetTime() + 0x3e8;
     }
-    CNetCmdSlot* slot = m_session->FindLaggingSlot(0x2710);
+    CMultiPlayer* slot = m_session->FindLaggingSlot(0x2710);
     if (slot == NULL) {
         return;
     }
@@ -2867,7 +2863,7 @@ void CMulti::CheckDropTimeout() {
 }
 
 RVA(0x000bc3f0, 0x1e)
-CString CNetCmdSlot::GetPlayerName() {
+CString CMultiPlayer::GetPlayerName() {
     return m_player->GetName();
 }
 
@@ -2897,7 +2893,7 @@ i32 CMulti::SetupTcpIpConfig() {
         m_resendInterval = rs;
     }
 
-    GruntzPlayer* hostPlayer = NetGameMgr()->m_players;
+    CPlayerSlot* hostPlayer = NetGameMgr()->m_players;
 
     hostPlayer->m_name = PlayerName();
     hostPlayer->m_color = TINT_ORANGE;
@@ -3112,7 +3108,7 @@ i32 CMulti::ResetPlayerCommands(i32 playerId) {
         return 0;
     }
 
-    CNetCmdSlot* slot = Session()->FindSlotByPlayerId(playerId);
+    CMultiPlayer* slot = Session()->FindSlotByPlayerId(playerId);
     if (slot == NULL) {
         return 0;
     }

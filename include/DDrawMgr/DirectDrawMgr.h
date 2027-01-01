@@ -90,7 +90,7 @@ struct DDModeInfo {
     ColorDepth m_bpp;
 };
 
-class CMoviePlayer;
+class CSmackMgr;
 
 extern i32 RestoreLostSurfaces();
 

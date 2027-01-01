@@ -53,23 +53,23 @@
 #include <string.h>
 
 RVA(0x000c5630, 0xf4)
-i32 DispatchObjectDropperLogic(CGameObject* owner) {
+i32 DispatchObjectDropperLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CObjectDropper)
 }
 
 RVA(0x000c5770, 0xf1)
-i32 DispatchDroppedObjectLogic(CGameObject* owner) {
+i32 DispatchDroppedObjectLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CDroppedObject)
 }
 
 RVA(0x000c58b0, 0xf1)
-i32 DispatchDroppedObjectShadowLogic(CGameObject* owner) {
+i32 DispatchDroppedObjectShadowLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CDroppedObjectShadow)
 }
 
 // @early-stop
 RVA(0x000c59f0, 0x3e3)
-CObjectDropper::CObjectDropper(CGameObject* obj)
+CObjectDropper::CObjectDropper(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SwitchAnimationByName("LEVEL_OBJECTDROPPER", false);
     SET_ANIMATION_ACT("A");
@@ -139,7 +139,7 @@ RVA(0x000c62e0, 0x2dd)
 i32 CObjectDropper::Update() {
     if (m_dropTiming.Expired()
         && (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ)) {
-        CWwdSpriteObject* object = m_object;
+        CSprite* object = m_object;
         RECT box;
         SET_RECT_XY_EXTENTS(
             box,
@@ -161,7 +161,7 @@ i32 CObjectDropper::Update() {
         if (grunt != NULL
             && (m_lastDropPlayerIndex != playerIndex || m_lastDropUnitIndex != unitIndex)
             && (m_scrollMode == OBJECT_DROP_ALL_PLAYERS || playerIndex == 0)) {
-            CGameObject* target = grunt->GetSpriteObject();
+            CDynamic* target = grunt->GetSpriteObject();
             i32 x = target->m_screenX;
             i32 y = target->m_screenY;
             i32 cellFlags =
@@ -222,10 +222,10 @@ i32 CObjectDropper::Update() {
 
 RVA(0x000c6680, 0x1b4)
 b32 CObjectDropper::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
 
@@ -264,7 +264,7 @@ b32 CObjectDropper::SerializeDispatch(
 
 // @early-stop
 RVA(0x000c68b0, 0x1f5)
-CDroppedObject::CDroppedObject(CGameObject* obj)
+CDroppedObject::CDroppedObject(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetImageSetByName("LEVEL_OBJECTDROPPER_OBJECT");
@@ -374,10 +374,10 @@ i32 CDroppedObject::AdvanceAnimation() {
 
 RVA(0x000c73a0, 0xb5)
 b32 CDroppedObject::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {
@@ -396,7 +396,7 @@ b32 CDroppedObject::SerializeDispatch(
 }
 
 RVA(0x000c7490, 0x1a6)
-CDroppedObjectShadow::CDroppedObjectShadow(CGameObject* obj)
+CDroppedObjectShadow::CDroppedObjectShadow(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetImageSetByName("LEVEL_OBJECTDROPPER_SHADOW");
@@ -449,10 +449,10 @@ i32 CDroppedObjectShadow::Advance() {
 
 RVA(0x000c7b40, 0x76)
 b32 CDroppedObjectShadow::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode == SERIAL_POSTLOAD) {

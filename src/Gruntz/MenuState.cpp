@@ -126,7 +126,7 @@ b32 CMenuState::LoadGameAssetNamespaces(
     m_menuTree->SetSoundKeys("MENU_SELECT", "MENU_ACTIVATE");
 
     if (World()->SoundRegistry()->FindCue("MENU_ACTIVATE")) {
-        SoundCue* activationCue = World()->SoundRegistry()->FindCue("MENU_ACTIVATE");
+        CSound* activationCue = World()->SoundRegistry()->FindCue("MENU_ACTIVATE");
         m_activateCueDurationMs = activationCue->GetSound()->GetDurationMs();
     } else {
         m_activateCueDurationMs = 0;
@@ -145,7 +145,7 @@ void CMenuState::ReleaseResources() {
     m_world->GetImageRegistry()->RemoveWithPrefix("MENU", "_");
     m_world->SoundRegistry()->RemoveWithPrefix("MENU", "_");
     if (m_world) {
-        SoundCueRegistry* soundRegistry = m_world->SoundRegistry();
+        CSoundMgr* soundRegistry = m_world->SoundRegistry();
         if (soundRegistry->GetSoundStream()) {
             soundRegistry->GetSoundStream()->StopAllStreams();
         }

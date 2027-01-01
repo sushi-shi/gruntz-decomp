@@ -16,7 +16,7 @@
 #include <Wwd/WwdSpatialMgr.h>
 
 RVA(0x00167130, 0x83)
-i32 CGameLevel::ApplyMove(CGameObject* target, i32 destX, i32 destY, i32 moveFlags) {
+i32 CGameLevel::ApplyMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
     i32 prevX = target->m_screenX;
     i32 prevY = target->m_screenY;
@@ -48,7 +48,7 @@ i32 CGameLevel::ApplyMove(CGameObject* target, i32 destX, i32 destY, i32 moveFla
     return result;
 }
 
-inline i32 CGameLevel::BacktrackRightX(CGameObject* t, i32 x, i32 y) {
+inline i32 CGameLevel::BacktrackRightX(CDynamic* t, i32 x, i32 y) {
     i32 sx = t->m_screenX;
     i32 limit = sx + t->m_extent.right;
     for (x--; x > limit; x--) {
@@ -59,7 +59,7 @@ inline i32 CGameLevel::BacktrackRightX(CGameObject* t, i32 x, i32 y) {
     return t->m_screenX;
 }
 
-inline i32 CGameLevel::BacktrackLeftX(CGameObject* t, i32 x, i32 y) {
+inline i32 CGameLevel::BacktrackLeftX(CDynamic* t, i32 x, i32 y) {
     i32 limit = t->m_screenX;
     limit += t->m_extent.left;
     for (x++; x < limit; x++) {
@@ -70,7 +70,7 @@ inline i32 CGameLevel::BacktrackLeftX(CGameObject* t, i32 x, i32 y) {
     return t->m_screenX;
 }
 
-inline i32 CGameLevel::BacktrackBottomY(CGameObject* t, i32 x, i32 y) {
+inline i32 CGameLevel::BacktrackBottomY(CDynamic* t, i32 x, i32 y) {
     i32 sy = t->m_screenY;
     i32 limit = sy + t->m_extent.bottom;
     for (y--; y > limit; y--) {
@@ -81,7 +81,7 @@ inline i32 CGameLevel::BacktrackBottomY(CGameObject* t, i32 x, i32 y) {
     return t->m_screenY;
 }
 
-inline i32 CGameLevel::BacktrackTopY(CGameObject* t, i32 x, i32 y) {
+inline i32 CGameLevel::BacktrackTopY(CDynamic* t, i32 x, i32 y) {
     i32 sy = t->m_screenY;
     i32 e = t->m_extent.top;
     i32 limit = sy + e;
@@ -94,7 +94,7 @@ inline i32 CGameLevel::BacktrackTopY(CGameObject* t, i32 x, i32 y) {
 }
 
 RVA(0x001671c0, 0x97)
-i32 CGameLevel::MoveAxisAligned(CGameObject* t, i32 x, i32 y, i32 flags) {
+i32 CGameLevel::MoveAxisAligned(CDynamic* t, i32 x, i32 y, i32 flags) {
     i32 result = 0;
     i32 curX = t->m_screenX;
     if (x > curX) {
@@ -113,7 +113,7 @@ i32 CGameLevel::MoveAxisAligned(CGameObject* t, i32 x, i32 y, i32 flags) {
 }
 
 RVA(0x00167260, 0x1ef)
-i32 CGameLevel::MoveStepXHi(CGameObject* t, i32 x, i32 y, i32* px, i32 flags) {
+i32 CGameLevel::MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
     i32 xEnd = x + t->m_extent.right;
     i32 yHi = t->m_extent.bottom + y;
     i32 state = 0;
@@ -149,7 +149,7 @@ i32 CGameLevel::MoveStepXHi(CGameObject* t, i32 x, i32 y, i32* px, i32 flags) {
 }
 
 RVA(0x00167450, 0x1ef)
-i32 CGameLevel::MoveStepXLo(CGameObject* t, i32 x, i32 y, i32* px, i32 flags) {
+i32 CGameLevel::MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
     i32 xEnd = x + t->m_extent.left;
     i32 yHi = t->m_extent.bottom + y;
     i32 state = 0;
@@ -185,7 +185,7 @@ i32 CGameLevel::MoveStepXLo(CGameObject* t, i32 x, i32 y, i32* px, i32 flags) {
 }
 
 RVA(0x00167640, 0x1eb)
-i32 CGameLevel::MoveStepYHi(CGameObject* t, i32 x, i32 y, i32* py, i32 flags) {
+i32 CGameLevel::MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
     i32 colHi = t->m_extent.right + x;
     i32 fixedY = y + t->m_extent.bottom;
     i32 state = 0;
@@ -221,7 +221,7 @@ i32 CGameLevel::MoveStepYHi(CGameObject* t, i32 x, i32 y, i32* py, i32 flags) {
 }
 
 RVA(0x00167830, 0x1eb)
-i32 CGameLevel::MoveStepYLo(CGameObject* t, i32 x, i32 y, i32* py, i32 flags) {
+i32 CGameLevel::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
     i32 colHi = t->m_extent.right + x;
     i32 fixedY = y + t->m_extent.top;
     i32 state = 0;
@@ -259,7 +259,7 @@ i32 CGameLevel::MoveStepYLo(CGameObject* t, i32 x, i32 y, i32* py, i32 flags) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167a20, 0x11b)
-i32 CGameLevel::ResolveRightX(CGameObject* t, i32 x, i32 y) {
+i32 CGameLevel::ResolveRightX(CDynamic* t, i32 x, i32 y) {
     i32 sx = t->m_screenX;
     i32 limit = sx + t->m_extent.right;
     for (x--; x > limit; x--) {
@@ -275,7 +275,7 @@ i32 CGameLevel::ResolveRightX(CGameObject* t, i32 x, i32 y) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167b40, 0x11b)
-i32 CGameLevel::ResolveLeftX(CGameObject* t, i32 x, i32 y) {
+i32 CGameLevel::ResolveLeftX(CDynamic* t, i32 x, i32 y) {
     i32 limit = t->m_screenX;
     limit += t->m_extent.left;
     for (x++; x < limit; x++) {
@@ -291,7 +291,7 @@ i32 CGameLevel::ResolveLeftX(CGameObject* t, i32 x, i32 y) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167c60, 0x11b)
-i32 CGameLevel::ResolveBottomY(CGameObject* t, i32 x, i32 y) {
+i32 CGameLevel::ResolveBottomY(CDynamic* t, i32 x, i32 y) {
     i32 sy = t->m_screenY;
     i32 limit = sy + t->m_extent.bottom;
     for (y--; y > limit; y--) {
@@ -307,7 +307,7 @@ i32 CGameLevel::ResolveBottomY(CGameObject* t, i32 x, i32 y) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167d80, 0x11b)
-i32 CGameLevel::ResolveTopY(CGameObject* t, i32 x, i32 y) {
+i32 CGameLevel::ResolveTopY(CDynamic* t, i32 x, i32 y) {
     i32 sy = t->m_screenY;
     i32 e = t->m_extent.top;
     i32 limit = sy + e;
@@ -322,14 +322,14 @@ i32 CGameLevel::ResolveTopY(CGameObject* t, i32 x, i32 y) {
 }
 
 RVA(0x00167ea0, 0x1b9)
-i32 CGameLevel::BroadPhase(CGameObject* t, i32 candX, i32 candY) {
+i32 CGameLevel::BroadPhase(CDynamic* t, i32 candX, i32 candY) {
     if (!(t->m_flags & IDX(WWD_GAME_OBJECT_FLAG_COLLIDE_WITH_OBJECTS))) {
         return 0;
     }
-    CDDrawChildGroup* children = GetWorld()->ChildGroup();
+    CDynamicMgr* children = GetWorld()->ChildGroup();
     POSITION pos = children->GetHeadPosition();
     while (pos != NULL) {
-        CGameObject* obj = children->NextChild(pos);
+        CDynamic* obj = children->NextChild(pos);
         if (obj != t && (obj->m_flags & IDX(WWD_GAME_OBJECT_FLAG_COLLIDE_WITH_OBJECTS))
             && (t->CollisionBits(obj)) && t->HasMovementBounds() && obj->HasMovementBounds()) {
             RECT bounds;
@@ -358,7 +358,7 @@ i32 CGameLevel::BroadPhase(CGameObject* t, i32 candX, i32 candY) {
 
 RVA(0x00168060, 0x18)
 void CObjectActivationGrid::OnFound(WwdRegion* r) {
-    CGameObject* obj = r->m_object;
+    CDynamic* obj = r->m_object;
     obj->GetWorld()->ChildGroup()->InsertSorted(obj, 1);
 }
 
@@ -369,7 +369,7 @@ RVA_COMPGEN(0x00168bf0, 0x1e, ??_GCWwdGrid@@UAEPAXI@Z)
 RVA_COMPGEN(0x00168c10, 0x46, ??1CWwdGrid@@UAE@XZ)
 
 b32 CWwdSpatialMgr::Init(
-    CDDrawChildGroup* owner,
+    CDynamicMgr* owner,
     RECT* levelBounds,
     i32* defaultGridCellSize,
     i32* largeGridCellSize,

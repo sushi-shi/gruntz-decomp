@@ -67,7 +67,7 @@ b32 CSplashState::LoadGameAssetNamespaces(
 
 RVA(0x000f9840, 0x29)
 void CSplashState::ReleaseResources() {
-    SoundCueRegistry* reg = m_world->SoundRegistry();
+    CSoundMgr* reg = m_world->SoundRegistry();
     if (reg->GetSoundStream() != NULL) {
         reg->GetSoundStream()->StopAllStreams();
     }

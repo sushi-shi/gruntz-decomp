@@ -26,7 +26,7 @@
 #include <string.h>
 
 RVA(0x00009090, 0x32)
-CActionOptionsMenuBar::CActionOptionsMenuBar() {
+CActionOptions::CActionOptions() {
     m_frame = NULL;
     m_normChipSprite = NULL;
     m_highChipSprite = NULL;
@@ -38,7 +38,7 @@ CActionOptionsMenuBar::CActionOptionsMenuBar() {
 }
 
 RVA(0x000090e0, 0x100)
-i32 CActionOptionsMenuBar::LoadAssets() {
+i32 CActionOptions::LoadAssets() {
     m_active = false;
     m_frame = g_gameReg->World()->FindFrame("GAME_ACTIONOPTIONZMENUBAR", 1);
     if (!m_frame) {
@@ -68,7 +68,7 @@ i32 CActionOptionsMenuBar::LoadAssets() {
 }
 
 RVA(0x00009220, 0x8f)
-i32 CActionOptionsMenuBar::Init(
+i32 CActionOptions::Init(
     ActionOptionButtonState primaryState,
     ActionOptionButtonState secondaryState,
     i32 x,
@@ -108,12 +108,12 @@ i32 CActionOptionsMenuBar::Init(
 }
 
 RVA(0x000092e0, 0x8)
-void CActionOptionsMenuBar::Clear() {
+void CActionOptions::Clear() {
     m_loaded = false;
 }
 
 RVA(0x00009300, 0x14)
-i32 CActionOptionsMenuBar::RefreshIfActive(i32 unusedDeltaMs) {
+i32 CActionOptions::RefreshIfActive(i32 unusedDeltaMs) {
     if (m_active) {
         Refresh();
     }
@@ -121,7 +121,7 @@ i32 CActionOptionsMenuBar::RefreshIfActive(i32 unusedDeltaMs) {
 }
 
 RVA(0x00009330, 0x140)
-i32 CActionOptionsMenuBar::Refresh() {
+i32 CActionOptions::Refresh() {
     CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(m_playerIndex, m_unitIndex);
     if (grunt == NULL) {
         m_buttonIcon[1] = PICKUP_NONE;
@@ -172,7 +172,7 @@ i32 CActionOptionsMenuBar::Refresh() {
 }
 
 RVA(0x000094c0, 0x131)
-i32 CActionOptionsMenuBar::Render() {
+i32 CActionOptions::Render() {
     if (!m_active) {
         return 1;
     }
@@ -181,7 +181,7 @@ i32 CActionOptionsMenuBar::Render() {
     LONG sy = m_screenY;
     level->m_mainPlane->WorldToViewport(&sx, &sy);
 
-    CRenderBuffer* ctx = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* ctx = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
     LevelCoordRect r = g_gameReg->World()->GetLevel()->GetViewportRect();
     m_frame->RenderFrameClipped(ctx, sx, sy, &r, 0);
 
@@ -197,7 +197,7 @@ i32 CActionOptionsMenuBar::Render() {
 }
 
 RVA(0x00009650, 0xcf)
-i32 CActionOptionsMenuBar::UpdateHoverState(i32 mx, i32 my) {
+i32 CActionOptions::UpdateHoverState(i32 mx, i32 my) {
     if (!m_active) {
         return 1;
     }
@@ -242,7 +242,7 @@ i32 CActionOptionsMenuBar::UpdateHoverState(i32 mx, i32 my) {
 }
 
 RVA(0x00009760, 0x6c)
-ActionOptionHit CActionOptionsMenuBar::HitTestButtons(i32 mx, i32 my) {
+ActionOptionHit CActionOptions::HitTestButtons(i32 mx, i32 my) {
     if (!m_active) {
         return ACTIONOPTION_HIT_NONE;
     }
@@ -264,13 +264,13 @@ ActionOptionHit CActionOptionsMenuBar::HitTestButtons(i32 mx, i32 my) {
 }
 
 RVA(0x000097f0, 0x8)
-void CActionOptionsMenuBar::Deactivate() {
+void CActionOptions::Deactivate() {
     m_active = false;
 }
 
 // @early-stop
 RVA(0x00009810, 0x2df)
-i32 CActionOptionsMenuBar::Serialize(CFileMemBase* ar) {
+i32 CActionOptions::Serialize(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
@@ -278,7 +278,7 @@ i32 CActionOptionsMenuBar::Serialize(CFileMemBase* ar) {
     if (reg == NULL) {
         return 0;
     }
-    CGameWorld* mgr = reg->World();
+    CWap* mgr = reg->World();
     if (mgr == NULL) {
         return 0;
     }
@@ -338,7 +338,7 @@ i32 CActionOptionsMenuBar::Serialize(CFileMemBase* ar) {
 }
 
 RVA(0x00009bb0, 0x367)
-i32 CActionOptionsMenuBar::Deserialize(CFileMemBase* s) {
+i32 CActionOptions::Deserialize(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }
@@ -346,7 +346,7 @@ i32 CActionOptionsMenuBar::Deserialize(CFileMemBase* s) {
     if (gr == NULL) {
         return 0;
     }
-    CGameWorld* mgr = gr->World();
+    CWap* mgr = gr->World();
     if (mgr == NULL) {
         return 0;
     }

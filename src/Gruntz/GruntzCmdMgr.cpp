@@ -76,19 +76,19 @@ const u16 g_unitIndexBitTable[16] = {
 };
 
 RVA(0x000239d0, 0xf)
-b32 CGruntzCmdMgr::SetManager(CGruntzMgr* manager) {
+b32 CCommandMgr::SetManager(CGruntzMgr* manager) {
     m_manager = manager;
     return true;
 }
 
 RVA(0x000239f0, 0xc)
-void CGruntzCmdMgr::Shutdown() {
+void CCommandMgr::Shutdown() {
     m_manager = NULL;
     ClearCommands();
 }
 
 RVA(0x00023a10, 0xe7)
-b32 CGruntzCmdMgr::ExecuteScheduledCommands(i32 scheduleSlot) {
+b32 CCommandMgr::ExecuteScheduledCommands(i32 scheduleSlot) {
     b32 isMultiplayer = (m_manager->GetCurrentState()->GetStateId() == GAMESTATE_MULTI);
     CPlay* play = static_cast<CPlay*>(m_manager->GetCurrentState());
     CGruntzCommand* commandsByPlayer[PLAYER_SLOT_COUNT];
@@ -126,7 +126,7 @@ b32 CGruntzCmdMgr::ExecuteScheduledCommands(i32 scheduleSlot) {
 }
 
 RVA(0x00023b40, 0x53)
-void CGruntzCmdMgr::RemoveScheduledCommand(u8 playerIndex, u8 scheduleSlot) {
+void CCommandMgr::RemoveScheduledCommand(u8 playerIndex, u8 scheduleSlot) {
     for (i32 i = 0; i < m_queuedCommands.GetCount(); i++) {
         POSITION pos = m_queuedCommands.FindIndex(i);
         CGruntzCommand* command = static_cast<CGruntzCommand*>(m_queuedCommands.GetAt(pos));
@@ -139,7 +139,7 @@ void CGruntzCmdMgr::RemoveScheduledCommand(u8 playerIndex, u8 scheduleSlot) {
 }
 
 RVA(0x00023bc0, 0x25)
-void CGruntzCmdMgr::RecycleQueuedCommands() {
+void CCommandMgr::RecycleQueuedCommands() {
     while (m_queuedCommands.GetCount()) {
         CGruntzCommand* command = static_cast<CGruntzCommand*>(m_queuedCommands.RemoveTail());
         if (command) {
@@ -149,7 +149,7 @@ void CGruntzCmdMgr::RecycleQueuedCommands() {
 }
 
 RVA(0x00023c00, 0x1c)
-void CGruntzCmdMgr::ClearCommands() {
+void CCommandMgr::ClearCommands() {
     RecycleQueuedCommands();
     m_pendingLocalCommands.RemoveAll();
     CGruntzSingleCommand::FreeAll();
@@ -157,7 +157,7 @@ void CGruntzCmdMgr::ClearCommands() {
 }
 
 RVA(0x00023c30, 0x47)
-void CGruntzCmdMgr::EnqueueSingle(
+void CCommandMgr::EnqueueSingle(
     b32 isLocalCommand,
     u8 playerIndex,
     u8 unitIndex,
@@ -181,7 +181,7 @@ void CGruntzCmdMgr::EnqueueSingle(
 }
 
 RVA(0x00023ca0, 0x47)
-void CGruntzCmdMgr::EnqueueMulti(
+void CCommandMgr::EnqueueMulti(
     b32 isLocalCommand,
     u8 playerIndex,
     u8 unitCount,
@@ -205,7 +205,7 @@ void CGruntzCmdMgr::EnqueueMulti(
 }
 
 RVA(0x00023d10, 0x5a)
-void CGruntzCmdMgr::EnqueueCommand(b32 isLocalCommand, CGruntzCommand* command) {
+void CCommandMgr::EnqueueCommand(b32 isLocalCommand, CGruntzCommand* command) {
     if (!command) {
         return;
     }
@@ -221,7 +221,7 @@ void CGruntzCmdMgr::EnqueueCommand(b32 isLocalCommand, CGruntzCommand* command) 
 }
 
 RVA(0x00023d90, 0x64)
-void CGruntzCmdMgr::EnqueuePlaceGruntAtScreenPoint(
+void CCommandMgr::EnqueuePlaceGruntAtScreenPoint(
     b32 isLocalCommand,
     u8 playerIndex,
     u16 screenX,
@@ -511,7 +511,7 @@ void CGruntzMultiCommand::FreeAll() {
 }
 
 RVA(0x000244d0, 0x3b)
-b32 CGruntzSingleCommand::Serialize(CFileMemBase* s, SerialMode mode, LogicTypeId, i32) {
+b32 CGruntzSingleCommand::Serialize(CArchiver* s, SerialMode mode, LogicTypeId, i32) {
     if (!s) {
         return false;
     }
@@ -531,7 +531,7 @@ b32 CGruntzSingleCommand::Serialize(CFileMemBase* s, SerialMode mode, LogicTypeI
 }
 
 RVA(0x00024520, 0x98)
-b32 CGruntzSingleCommand::Save(CFileMemBase* s) {
+b32 CGruntzSingleCommand::Save(CArchiver* s) {
     if (!s) {
         return false;
     }
@@ -550,7 +550,7 @@ b32 CGruntzSingleCommand::Save(CFileMemBase* s) {
 }
 
 RVA(0x000245f0, 0x98)
-b32 CGruntzSingleCommand::Load(CFileMemBase* s) {
+b32 CGruntzSingleCommand::Load(CArchiver* s) {
     if (!s) {
         return false;
     }
@@ -569,7 +569,7 @@ b32 CGruntzSingleCommand::Load(CFileMemBase* s) {
 }
 
 RVA(0x000246c0, 0x3b)
-b32 CGruntzMultiCommand::Serialize(CFileMemBase* s, SerialMode mode, LogicTypeId, i32) {
+b32 CGruntzMultiCommand::Serialize(CArchiver* s, SerialMode mode, LogicTypeId, i32) {
     if (!s) {
         return false;
     }
@@ -589,7 +589,7 @@ b32 CGruntzMultiCommand::Serialize(CFileMemBase* s, SerialMode mode, LogicTypeId
 }
 
 RVA(0x00024710, 0x8b)
-b32 CGruntzMultiCommand::Save(CFileMemBase* s) {
+b32 CGruntzMultiCommand::Save(CArchiver* s) {
     if (!s) {
         return false;
     }
@@ -607,7 +607,7 @@ b32 CGruntzMultiCommand::Save(CFileMemBase* s) {
 }
 
 RVA(0x000247d0, 0x8b)
-b32 CGruntzMultiCommand::Load(CFileMemBase* s) {
+b32 CGruntzMultiCommand::Load(CArchiver* s) {
     if (!s) {
         return false;
     }
@@ -625,12 +625,7 @@ b32 CGruntzMultiCommand::Load(CFileMemBase* s) {
 }
 
 RVA(0x00024890, 0x18d)
-b32 CGruntzCmdMgr::Serialize(
-    CFileMemBase* stream,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+b32 CCommandMgr::Serialize(CArchiver* stream, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (!stream) {
         return false;
     }
@@ -687,7 +682,7 @@ b32 CGruntzCmdMgr::Serialize(
 }
 
 RVA(0x00024a90, 0x20)
-b32 CGruntzCmdMgr::CanSaveCommands(CFileMemBase* stream) {
+b32 CCommandMgr::CanSaveCommands(CArchiver* stream) {
     if (!stream) {
         return false;
     }
@@ -695,7 +690,7 @@ b32 CGruntzCmdMgr::CanSaveCommands(CFileMemBase* stream) {
 }
 
 RVA(0x00024ac0, 0x20)
-b32 CGruntzCmdMgr::CanLoadCommands(CFileMemBase* stream) {
+b32 CCommandMgr::CanLoadCommands(CArchiver* stream) {
     if (stream == NULL) {
         return false;
     }

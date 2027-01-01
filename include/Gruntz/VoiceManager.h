@@ -13,7 +13,7 @@ class CGruntVoice;
 struct StreamVoice;
 
 class CGruntzMgr;
-class CGameWorld;
+class CWap;
 
 enum {
     VOICE_CUES_PER_BAND = 20
@@ -21,9 +21,9 @@ enum {
 
 class CGrunt;
 
-class CVoiceManager {
+class CVoiceMgr {
 public:
-    CVoiceManager() {
+    CVoiceMgr() {
         m_game = NULL;
         m_world = NULL;
         memset(m_indicators, 0, sizeof(m_indicators));
@@ -68,11 +68,11 @@ public:
     void PauseAllVoices();
     void ResetVoiceSelections();
     BOOL IsVoiceEnabled();
-    ~CVoiceManager();
+    ~CVoiceMgr();
 
     CGruntzMgr* m_game;
 
-    CGameWorld* m_world;
+    CWap* m_world;
     CGruntVoice* m_indicators[2];
 
     StreamVoice* m_streamVoices[2];

@@ -8,11 +8,11 @@
 #include <Ints.h>
 
 class CGruntzMgr;
-class CTriggerMgr;
+class CGruntMgr;
 class CGruntzMapMgr;
-class CGameWorld;
+class CWap;
 class CDDSurface;
-class CRenderBuffer;
+class CVirtPage;
 
 GZ_ENUM_CONST_BEGIN(MinimapTileColor)
     MINIMAP_TILE_COLOR_COUNT = 0x1f4
@@ -25,9 +25,9 @@ GZ_ENUM_CONST_BEGIN(MinimapLayout)
     MINIMAP_BORDER_COLOR_16 = 0xffff
 GZ_ENUM_CONST_END(MinimapLayout)
 
-class CMinimap {
+class CMiniMap {
 public:
-    CMinimap();
+    CMiniMap();
 
     i32 Init(CGruntzMgr* gameMgr, i32 refreshIntervalMs);
 
@@ -39,11 +39,11 @@ public:
 
     i32 Refresh(i32 elapsedMs, b32 forceRefresh);
 
-    i32 Draw(CRenderBuffer* target, RECT* bounds);
+    i32 Draw(CVirtPage* target, RECT* bounds);
 
     void DrawBorderRaw(RECT* rect, char* pixels, i32 color);
 
-    void DrawBorder(RECT* rect, CRenderBuffer* target, i32 color);
+    void DrawBorder(RECT* rect, CVirtPage* target, i32 color);
 
     i32 SetAreaPalette(LevelArea area);
 
@@ -72,9 +72,9 @@ public:
     i32 ScreenPointToCell(i32 cursorX, i32 cursorY, i32* outCell, i32 snapMargin);
 
     CGruntzMgr* m_gameMgr;
-    CTriggerMgr* m_triggerMgr;
+    CGruntMgr* m_triggerMgr;
     CGruntzMapMgr* m_mapMgr;
-    CGameWorld* m_world;
+    CWap* m_world;
     CDDSurface* m_surface;
     // @identity-TODO: unaccessed span required by m_boundsRect's retail offset;
     // Init clears m_boundsRect and m_drawRect without accessing this storage.
@@ -88,7 +88,7 @@ public:
     i32 m_refreshRemaining;
 };
 
-inline CMinimap::CMinimap() {
+inline CMiniMap::CMiniMap() {
     m_gameMgr = NULL;
     m_triggerMgr = NULL;
     m_mapMgr = NULL;

@@ -15,12 +15,12 @@ public:
     }
     RVA(0x0000fa60, 0x47)
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     CFrontCandy()
         : CUserLogic(CUserLogic::INLINE_BASE) {}
-    CFrontCandy(CGameObject* obj);
+    CFrontCandy(CDynamic* obj);
 };
 
 #endif // GRUNTZ_CFRONTCANDY_H

@@ -75,7 +75,7 @@ struct WwdRegion : WwdGridNode {
 
     RVA(0x0015b4e0, 0x10)
     ~WwdRegion() {}
-    struct CGameObject* m_object;
+    class CDynamic* m_object;
 };
 
 class CWwdGridIter : public CObject {

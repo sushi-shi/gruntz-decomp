@@ -24,7 +24,7 @@ GZ_ENUM_FLAGS_OPS(GruntzCommandSubmitFlags)
 
 class CPlay;
 
-class CFileMemBase;
+class CArchiver;
 
 class CGruntzCommand {
 public:
@@ -39,10 +39,10 @@ public:
 
     virtual ~CGruntzCommand() {}
 
-    virtual b32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload) = 0;
+    virtual b32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) = 0;
 
-    virtual b32 Save(CFileMemBase* s) = 0;
-    virtual b32 Load(CFileMemBase* s) = 0;
+    virtual b32 Save(CArchiver* s) = 0;
+    virtual b32 Load(CArchiver* s) = 0;
 
     virtual b32 Init(
         u8 playerIndex,
@@ -79,10 +79,9 @@ public:
         u8 pickupType
     );
 
-    virtual b32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
-        OVERRIDE;
-    virtual b32 Save(CFileMemBase* s) OVERRIDE;
-    virtual b32 Load(CFileMemBase* s) OVERRIDE;
+    virtual b32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) OVERRIDE;
+    virtual b32 Save(CArchiver* s) OVERRIDE;
+    virtual b32 Load(CArchiver* s) OVERRIDE;
     virtual b32 Term() OVERRIDE;
     virtual u8 GetType() OVERRIDE;
     virtual i32 DecodePacket(char* data, i32 length) OVERRIDE;
@@ -110,10 +109,9 @@ public:
         u8* unitIndices
     );
 
-    virtual b32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
-        OVERRIDE;
-    virtual b32 Save(CFileMemBase* s) OVERRIDE;
-    virtual b32 Load(CFileMemBase* s) OVERRIDE;
+    virtual b32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) OVERRIDE;
+    virtual b32 Save(CArchiver* s) OVERRIDE;
+    virtual b32 Load(CArchiver* s) OVERRIDE;
     virtual b32 Term() OVERRIDE;
     virtual u8 GetType() OVERRIDE;
     virtual i32 DecodePacket(char* data, i32 length) OVERRIDE;

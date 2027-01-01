@@ -48,12 +48,12 @@ DATA(0x0021ab24)
 i32 g_soundVolumePercent = 100;
 
 RVA(0x001591e0, 0x5)
-void CDDrawChildGroup::Unload() {
+void CDynamicMgr::Unload() {
     this->DestroyChildren();
 }
 
 RVA(0x001591f0, 0x54)
-void CDDrawChildGroup::DestroyChildren() {
+void CDynamicMgr::DestroyChildren() {
     CGameLevel* p = GetWorld()->GetLevel();
     if (p != NULL) {
 
@@ -64,8 +64,8 @@ void CDDrawChildGroup::DestroyChildren() {
     }
     POSITION n = m_list.GetHeadPosition();
     while (n != NULL) {
-        CGameObject* cur_obj = NextChild(n);
-        CGameObject* obj = cur_obj;
+        CDynamic* cur_obj = NextChild(n);
+        CDynamic* obj = cur_obj;
         if (obj != NULL) {
             delete obj;
         }
@@ -76,12 +76,12 @@ void CDDrawChildGroup::DestroyChildren() {
 }
 
 RVA(0x00159250, 0x185)
-CWwdDotObject* CDDrawChildGroup::CreateDotObject(
+CWwdDotObject* CDynamicMgr::CreateDotObject(
     int id,
     int x,
     int y,
     int sortKey,
-    CLogicRecord* logicTemplate,
+    CLogic* logicTemplate,
     int dotColor,
     int objectFlags
 ) {
@@ -104,7 +104,7 @@ CWwdDotObject* CDDrawChildGroup::CreateDotObject(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001593e0, 0x53)
-CWwdDotObject* CDDrawChildGroup::CreateNamedDotObject(
+CWwdDotObject* CDynamicMgr::CreateNamedDotObject(
     int id,
     int x,
     int y,
@@ -118,19 +118,15 @@ CWwdDotObject* CDDrawChildGroup::CreateNamedDotObject(
         x,
         y,
         sortKey,
-        MapFind<CLogicRecord>(GetWorld()->GetLogicRegistry()->m_templatesByName, name),
+        MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, name),
         dotColor,
         objectFlags
     );
 }
 
 RVA(0x00159440, 0x170)
-CWwdDeferredObject* CDDrawChildGroup::CreateDeferredObject(
-    int id,
-    int sortKey,
-    CLogicRecord* logicTemplate,
-    int objectFlags
-) {
+CWwdDeferredObject*
+CDynamicMgr::CreateDeferredObject(int id, int sortKey, CLogic* logicTemplate, int objectFlags) {
     CWwdDeferredObject* result = new CWwdDeferredObject(GetWorld(), id, objectFlags);
     if (result->SetupDeferred(sortKey, logicTemplate) == 0) {
         if (result != NULL) {
@@ -149,31 +145,26 @@ CWwdDeferredObject* CDDrawChildGroup::CreateDeferredObject(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001595b0, 0x44)
-CWwdDeferredObject* CDDrawChildGroup::CreateNamedDeferredObject(
-    int id,
-    int sortKey,
-    const char* name,
-    int objectFlags
-) {
+CWwdDeferredObject*
+CDynamicMgr::CreateNamedDeferredObject(int id, int sortKey, const char* name, int objectFlags) {
     return CreateDeferredObject(
         id,
         sortKey,
-        MapFind<CLogicRecord>(GetWorld()->GetLogicRegistry()->m_templatesByName, name),
+        MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, name),
         objectFlags
     );
 }
 
 RVA(0x00159600, 0x1ab)
-CWwdSpriteObject* CDDrawChildGroup::CreateSpriteObject(
+CSprite* CDynamicMgr::CreateSpriteObject(
     i32 id,
     i32 x,
     i32 y,
     i32 sortKey,
-    CLogicRecord* logicTemplate,
+    CLogic* logicTemplate,
     i32 objectFlags
 ) {
-    CWwdSpriteObject* result =
-        new CWwdSpriteObject(GetWorld(), id, objectFlags, CGameObject::INLINE_BASE);
+    CSprite* result = new CSprite(GetWorld(), id, objectFlags, CDynamic::INLINE_BASE);
     if (result->Setup(x, y, sortKey, logicTemplate) == 0) {
         if (result != NULL) {
             delete result;
@@ -189,16 +180,10 @@ CWwdSpriteObject* CDDrawChildGroup::CreateSpriteObject(
 }
 
 RVA(0x001597b0, 0x57)
-CWwdSpriteObject* CDDrawChildGroup::CreateSprite(
-    i32 id,
-    i32 x,
-    i32 y,
-    i32 sortKey,
-    const char* name,
-    i32 objectFlags
-) {
-    CLogicRecord* logicTemplate =
-        MapFind<CLogicRecord>(GetWorld()->GetLogicRegistry()->m_templatesByName, name);
+CSprite*
+CDynamicMgr::CreateSprite(i32 id, i32 x, i32 y, i32 sortKey, const char* name, i32 objectFlags) {
+    CLogic* logicTemplate =
+        MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, name);
     if (!logicTemplate) {
         return NULL;
     }
@@ -209,7 +194,7 @@ CWwdSpriteObject* CDDrawChildGroup::CreateSprite(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00159810, 0x1b)
-i32 CDDrawChildGroup::AddObject(CGameObject* obj) {
+i32 CDynamicMgr::AddObject(CDynamic* obj) {
     if (obj == NULL) {
         return 0;
     }
@@ -218,7 +203,7 @@ i32 CDDrawChildGroup::AddObject(CGameObject* obj) {
 }
 
 RVA(0x00159830, 0x92)
-i32 CDDrawChildGroup::AttachSprite(
+i32 CDynamicMgr::AttachSprite(
     CWwdGameObject* obj,
     i32 x,
     i32 y,
@@ -229,8 +214,8 @@ i32 CDDrawChildGroup::AttachSprite(
     if (!obj) {
         return 0;
     }
-    CLogicRecord* logicTemplate =
-        MapFind<CLogicRecord>(GetWorld()->GetLogicRegistry()->m_templatesByName, name);
+    CLogic* logicTemplate =
+        MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, name);
     if (!logicTemplate) {
         return 0;
     }
@@ -243,18 +228,18 @@ i32 CDDrawChildGroup::AttachSprite(
     if (HAS(static_cast<WwdGameObjectFlags>(objectFlags),
             WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
 
-        obj->GetLogicRecord()->Dispatch(static_cast<CGameObject*>(obj));
+        obj->GetLogicRecord()->Dispatch(static_cast<CDynamic*>(obj));
     }
     return 1;
 }
 
 RVA(0x001598d0, 0x13d)
-CWwdGameObject* CDDrawChildGroup::CreateContainerObject(
+CWwdGameObject* CDynamicMgr::CreateContainerObject(
     int id,
     int x,
     int y,
     int sortKey,
-    CLogicRecord* logicTemplate,
+    CLogic* logicTemplate,
     int objectFlags
 ) {
     CWwdGameObject* result = new CWwdGameObject(GetWorld(), id, objectFlags);
@@ -275,7 +260,7 @@ CWwdGameObject* CDDrawChildGroup::CreateContainerObject(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00159a10, 0x57)
-CWwdGameObject* CDDrawChildGroup::CreateNamedContainerObject(
+CWwdGameObject* CDynamicMgr::CreateNamedContainerObject(
     int id,
     int x,
     int y,
@@ -283,8 +268,8 @@ CWwdGameObject* CDDrawChildGroup::CreateNamedContainerObject(
     const char* name,
     int objectFlags
 ) {
-    CLogicRecord* logicTemplate =
-        MapFind<CLogicRecord>(GetWorld()->GetLogicRegistry()->m_templatesByName, name);
+    CLogic* logicTemplate =
+        MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, name);
     if (logicTemplate == NULL) {
         return NULL;
     }
@@ -292,7 +277,7 @@ CWwdGameObject* CDDrawChildGroup::CreateNamedContainerObject(
 }
 
 RVA(0x00159a70, 0x200)
-void CDDrawChildGroup::UpdateObjects(i32 advanceClock) {
+void CDynamicMgr::UpdateObjects(i32 advanceClock) {
     RVA_DYNINIT(0x00159c80, 0xa, s_killQueue)
     DATA(0x002bf3a8)
     static CObArray s_killQueue;
@@ -312,13 +297,13 @@ void CDDrawChildGroup::UpdateObjects(i32 advanceClock) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
-        CLogicRecord* record = obj->GetLogicRecord();
+        CLogic* record = obj->GetLogicRecord();
         if (record->Consume(static_cast<i32>(g_engineFrameDelta)) == 0) {
             i32* refc = &record->m_frameDelay;
             if (*refc != 0) {
                 --*refc;
             } else {
-                record->Dispatch(static_cast<CGameObject*>(obj));
+                record->Dispatch(static_cast<CDynamic*>(obj));
             }
         }
         WwdGameObjectFlags objectFlags = static_cast<WwdGameObjectFlags>(obj->m_flags);
@@ -334,9 +319,9 @@ void CDDrawChildGroup::UpdateObjects(i32 advanceClock) {
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(s_killQueue.GetAt(i));
         if (HAS(static_cast<WwdGameObjectFlags>(obj->m_flags),
                 WWD_GAME_OBJECT_FLAG_DISPATCH_OBJECT_REMOVED)) {
-            CLogicRecord* record = obj->GetLogicRecord();
+            CLogic* record = obj->GetLogicRecord();
             record->SetLogicEvent(ACT_OBJECT_REMOVED);
-            record->Dispatch(static_cast<CGameObject*>(obj));
+            record->Dispatch(static_cast<CDynamic*>(obj));
         }
         if (HAS(static_cast<WwdGameObjectFlags>(obj->m_flags), WWD_GAME_OBJECT_FLAG_UNREGISTERED)) {
             if (obj != NULL) {
@@ -361,56 +346,48 @@ void CDDrawChildGroup::UpdateObjects(i32 advanceClock) {
 }
 
 RVA(0x00159c90, 0x23)
-void CDDrawChildGroup::RenderChildren(CRenderBuffer* target) {
+void CDynamicMgr::RenderChildren(CVirtPage* target) {
     POSITION n = m_list.GetHeadPosition();
     while (n != NULL) {
-        CGameObject* cur_obj = NextChild(n);
+        CDynamic* cur_obj = NextChild(n);
         cur_obj->Render(target);
     }
 }
 
 RVA(0x00159cc0, 0x2a)
-void CDDrawChildGroup::BltDirtyChildren(CRenderBuffer* dst, CRenderBuffer* src) {
+void CDynamicMgr::BltDirtyChildren(CVirtPage* dst, CVirtPage* src) {
     POSITION n = m_list.GetHeadPosition();
     while (n != NULL) {
-        CGameObject* cur_obj = NextChild(n);
+        CDynamic* cur_obj = NextChild(n);
         cur_obj->BltDirty(dst, src);
     }
 }
 
 RVA(0x00159cf0, 0x42)
-void CDDrawChildGroup::BltDirtyChildrenEx(
-    CRenderSurface* dst,
-    CRenderBuffer* src,
-    CRenderBuffer* restoreSrc
-) {
+void CDynamicMgr::BltDirtyChildrenEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     POSITION n = m_list.GetHeadPosition();
     while (n != NULL) {
-        CGameObject* cur_obj = NextChild(n);
+        CDynamic* cur_obj = NextChild(n);
         cur_obj->BltDirtyEx(dst, src, restoreSrc);
     }
     BltDirtyChildren(src, restoreSrc);
 }
 
 RVA(0x00159d40, 0x42)
-void CDDrawChildGroup::BltDirtyChildRegions(
-    CRenderBuffer* dst,
-    CRenderBuffer* src,
-    CRenderBuffer* restoreSrc
-) {
+void CDynamicMgr::BltDirtyChildRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     POSITION n = m_list.GetHeadPosition();
     while (n != NULL) {
-        CGameObject* cur_obj = NextChild(n);
+        CDynamic* cur_obj = NextChild(n);
         cur_obj->BltDirtyRegions(dst, src, restoreSrc);
     }
     BltDirtyChildren(src, restoreSrc);
 }
 
 RVA(0x00159d90, 0x1c)
-void CDDrawChildGroup::InvalidateChildShadows() {
+void CDynamicMgr::InvalidateChildShadows() {
     POSITION n = m_list.GetHeadPosition();
     while (n != NULL) {
-        CGameObject* cur_obj = NextChild(n);
+        CDynamic* cur_obj = NextChild(n);
         cur_obj->m_shadow.Invalidate();
     }
 }
@@ -418,7 +395,7 @@ void CDDrawChildGroup::InvalidateChildShadows() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00159db0, 0x5e)
-void CDDrawChildGroup::RemoveAndDelete(CWwdGameObject* obj) {
+void CDynamicMgr::RemoveAndDelete(CWwdGameObject* obj) {
     if (HAS(static_cast<WwdGameObjectFlags>(obj->m_flags), WWD_GAME_OBJECT_FLAG_UNREGISTERED)) {
         delete obj;
         return;
@@ -432,14 +409,14 @@ void CDDrawChildGroup::RemoveAndDelete(CWwdGameObject* obj) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00159e10, 0x2e)
-void CDDrawChildGroup::ReinsertUnflagged(CWwdGameObject* obj) {
+void CDynamicMgr::ReinsertUnflagged(CWwdGameObject* obj) {
     obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_SORT_PENDING));
     m_list.RemoveAt(obj->m_posCache);
     InsertSorted(obj, 0);
 }
 
 RVA(0x00159e40, 0xaa)
-void CDDrawChildGroup::InsertSorted(CGameObject* obj, i32 addToMaps) {
+void CDynamicMgr::InsertSorted(CDynamic* obj, i32 addToMaps) {
     if (HAS(static_cast<WwdGameObjectFlags>(obj->m_flags), WWD_GAME_OBJECT_FLAG_UNREGISTERED)) {
         obj->m_posCache = NULL;
         return;
@@ -466,22 +443,22 @@ void CDDrawChildGroup::InsertSorted(CGameObject* obj, i32 addToMaps) {
 }
 
 RVA(0x00159ef0, 0x5)
-void CDDrawChildGroup::ClearChildren() {
+void CDynamicMgr::ClearChildren() {
     DestroyChildren();
 }
 
 // @early-stop
 RVA(0x00159f00, 0x22e)
-void CDDrawChildGroup::CollideBroadcast() {
+void CDynamicMgr::CollideBroadcast() {
     i32 mask1;
     i32 mask2;
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CGameObject* oi = NextChild(pos);
+        CDynamic* oi = NextChild(pos);
         if (!(oi->m_flags & IDX(WWD_GAME_OBJECT_FLAG_NO_HIT))) {
             POSITION ip = pos;
             while (ip != NULL) {
-                CGameObject* oj = NextChild(ip);
+                CDynamic* oj = NextChild(ip);
                 i32 fj = oj->m_flags;
                 if (fj & IDX(WWD_GAME_OBJECT_FLAG_NO_HIT)) {
                     continue;
@@ -509,7 +486,7 @@ void CDDrawChildGroup::CollideBroadcast() {
                         }
                         if (overlap) {
                             if (mask2) {
-                                CLogicRecord* attackLogic = oj->m_attackLogic;
+                                CLogic* attackLogic = oj->m_attackLogic;
                                 if (attackLogic != NULL) {
                                     oj->m_attackTarget = oi;
 
@@ -524,7 +501,7 @@ void CDDrawChildGroup::CollideBroadcast() {
                                         oi->GetLogicRecord()->SetLogicEvent(ACT_HEALTH_DEPLETED);
                                     }
                                 } else {
-                                    CLogicRecord* hitLogic = oi->m_hitLogic;
+                                    CLogic* hitLogic = oi->m_hitLogic;
                                     if (hitLogic != NULL) {
                                         oi->m_hitSource = oj;
                                         hitLogic->Dispatch(oi);
@@ -545,7 +522,7 @@ void CDDrawChildGroup::CollideBroadcast() {
                 mask2 = oi->AttackBits(oj);
                 if ((mask1 || mask2) && BoxesOverlap(oj, oi)) {
                     if (mask2) {
-                        CLogicRecord* attackLogic = oi->m_attackLogic;
+                        CLogic* attackLogic = oi->m_attackLogic;
                         if (attackLogic != NULL) {
                             oi->m_attackTarget = oj;
                             attackLogic->Dispatch(oi);
@@ -561,7 +538,7 @@ void CDDrawChildGroup::CollideBroadcast() {
 }
 
 RVA(0x0015a130, 0xdc)
-i32 CDDrawChildGroup::BoxesOverlap(CGameObject* areaObj, CGameObject* switchObj) {
+i32 CDynamicMgr::BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj) {
     if (!switchObj->HasAttackBounds()) {
         return 0;
     }
@@ -579,11 +556,11 @@ i32 CDDrawChildGroup::BoxesOverlap(CGameObject* areaObj, CGameObject* switchObj)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a210, 0x432)
-void CDDrawChildGroup::DrawObjectDebugGeometry() {
+void CDynamicMgr::DrawObjectDebugGeometry() {
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_HIT_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
-        CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
             CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
             if (obj->HasHitBounds()) {
@@ -594,7 +571,7 @@ void CDDrawChildGroup::DrawObjectDebugGeometry() {
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ATTACK_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
-        CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
             CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
             if (obj->HasAttackBounds()) {
@@ -605,7 +582,7 @@ void CDDrawChildGroup::DrawObjectDebugGeometry() {
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_MOVE_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
-        CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
             CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
             if (obj->HasMovementBounds()) {
@@ -616,7 +593,7 @@ void CDDrawChildGroup::DrawObjectDebugGeometry() {
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ORIGIN)) {
         POSITION pos = m_list.GetHeadPosition();
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
-        CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
             CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
             i32 x = obj->m_screenX;
@@ -657,7 +634,7 @@ void CDDrawChildGroup::DrawObjectDebugGeometry() {
     }
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_SURFACE_MEMORY)) {
         POSITION pos = m_list.GetHeadPosition();
-        CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         while (pos != NULL) {
             CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
@@ -697,14 +674,14 @@ void CDDrawChildGroup::DrawObjectDebugGeometry() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a650, 0x12c)
-void CDDrawChildGroup::DrawObjectCounts() {
+void CDynamicMgr::DrawObjectCounts() {
     i32 w, h;
     if (!(m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_SORT_KEY))) {
         return;
     }
     POSITION pos = m_list.GetHeadPosition();
     CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
-    CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
     while (pos != NULL) {
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
         i32 oy = obj->m_screenY;
@@ -752,7 +729,7 @@ void CDDrawChildGroup::DrawObjectCounts() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a780, 0x70)
-i32 CDDrawChildGroup::CheckSortOrder() {
+i32 CDynamicMgr::CheckSortOrder() {
     POSITION node = m_list.GetHeadPosition();
     CWwdGameObject* anchor = static_cast<CWwdGameObject*>(NextChild(node));
     if (anchor != NULL) {
@@ -766,7 +743,7 @@ i32 CDDrawChildGroup::CheckSortOrder() {
         if (anchor != NULL) {
             i32 key = anchor->GetSortKey();
             while (node != NULL) {
-                CGameObject* cur_obj = NextChild(node);
+                CDynamic* cur_obj = NextChild(node);
                 CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
                 if (!HAS(
                         static_cast<WwdGameObjectFlags>(obj->m_flags),
@@ -790,10 +767,10 @@ i32 CDDrawChildGroup::CheckSortOrder() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a7f0, 0x20)
-CWwdGameObject* CDDrawChildGroup::FindById(i32 id) {
+CWwdGameObject* CDynamicMgr::FindById(i32 id) {
     POSITION node = m_list.GetHeadPosition();
     while (node != NULL) {
-        CGameObject* cur_obj = NextChild(node);
+        CDynamic* cur_obj = NextChild(node);
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
         if (obj->m_id == id) {
             return obj;
@@ -805,10 +782,10 @@ CWwdGameObject* CDDrawChildGroup::FindById(i32 id) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a810, 0x42)
-CWwdGameObject* CDDrawChildGroup::FindSpriteById(i32 id) {
+CWwdGameObject* CDynamicMgr::FindSpriteById(i32 id) {
     POSITION node = m_list.GetHeadPosition();
     while (node != NULL) {
-        CGameObject* cur_obj = NextChild(node);
+        CDynamic* cur_obj = NextChild(node);
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
         if (obj->GetClassId() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id) {
             return obj;
@@ -820,13 +797,13 @@ CWwdGameObject* CDDrawChildGroup::FindSpriteById(i32 id) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a860, 0x57)
-CWwdGameObject* CDDrawChildGroup::FindByLogicRecord(i32 id, CLogicRecord* logicRecord) {
+CWwdGameObject* CDynamicMgr::FindByLogicRecord(i32 id, CLogic* logicRecord) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
         if (obj->GetClassId() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id) {
 
-            CLogicRecord* record = obj->GetLogicRecord();
+            CLogic* record = obj->GetLogicRecord();
             if (record->GetDispatch() == logicRecord->GetDispatch()) {
                 return obj;
             }
@@ -838,12 +815,11 @@ CWwdGameObject* CDDrawChildGroup::FindByLogicRecord(i32 id, CLogicRecord* logicR
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a8c0, 0x7d)
-CGameObject* CDDrawChildGroup::Find(i32 id, const char* key) {
-    CLogicRecord* logicTemplate =
-        MapFind<CLogicRecord>(GetWorld()->GetLogicRegistry()->m_templatesByName, key);
+CDynamic* CDynamicMgr::Find(i32 id, const char* key) {
+    CLogic* logicTemplate = MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, key);
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CGameObject* obj = NextChild(pos);
+        CDynamic* obj = NextChild(pos);
         LoadableClassId tag = obj->GetClassId();
         if (tag == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id
             && obj->GetLogicRecord()->GetDispatch() == logicTemplate->GetDispatch()) {
@@ -856,7 +832,7 @@ CGameObject* CDDrawChildGroup::Find(i32 id, const char* key) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a940, 0x52)
-CWwdGameObject* CDDrawChildGroup::FindByIdAndCollisionCategory(
+CWwdGameObject* CDynamicMgr::FindByIdAndCollisionCategory(
     i32 id,
     GZ_ENUM_PARAM(WwdObjectType, u32) collisionCategory
 ) {
@@ -875,10 +851,10 @@ CWwdGameObject* CDDrawChildGroup::FindByIdAndCollisionCategory(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a9a0, 0x23)
-CWwdGameObject* CDDrawChildGroup::FindByObjectId(i32 objectId) {
+CWwdGameObject* CDynamicMgr::FindByObjectId(i32 objectId) {
     POSITION node = m_list.GetHeadPosition();
     while (node != NULL) {
-        CGameObject* cur_obj = NextChild(node);
+        CDynamic* cur_obj = NextChild(node);
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
         if (obj->GetObjectId() == objectId) {
             return obj;
@@ -890,10 +866,10 @@ CWwdGameObject* CDDrawChildGroup::FindByObjectId(i32 objectId) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a9d0, 0x45)
-CWwdGameObject* CDDrawChildGroup::FindSpriteByObjectId(i32 objectId) {
+CWwdGameObject* CDynamicMgr::FindSpriteByObjectId(i32 objectId) {
     POSITION node = m_list.GetHeadPosition();
     while (node != NULL) {
-        CGameObject* cur_obj = NextChild(node);
+        CDynamic* cur_obj = NextChild(node);
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
         if (obj->GetClassId() == CLASSID_WWD_SPRITE_OBJECT && obj->GetObjectId() == objectId) {
             return obj;
@@ -905,11 +881,11 @@ CWwdGameObject* CDDrawChildGroup::FindSpriteByObjectId(i32 objectId) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015aa20, 0x3c)
-i32 CDDrawChildGroup::IsKindUnique(i32 kind) {
+i32 CDynamicMgr::IsKindUnique(i32 kind) {
     CWwdGameObject* found = NULL;
     POSITION node = m_list.GetHeadPosition();
     while (node != NULL) {
-        CGameObject* cur_obj = NextChild(node);
+        CDynamic* cur_obj = NextChild(node);
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
         if (obj->m_id == kind) {
             if (found != NULL) {
@@ -924,11 +900,11 @@ i32 CDDrawChildGroup::IsKindUnique(i32 kind) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015aa60, 0x23)
-i32 CDDrawChildGroup::CountByKind(i32 kind) {
+i32 CDynamicMgr::CountByKind(i32 kind) {
     i32 count = 0;
     POSITION node = m_list.GetHeadPosition();
     while (node != NULL) {
-        CGameObject* cur_obj = NextChild(node);
+        CDynamic* cur_obj = NextChild(node);
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
         if (obj->m_id == kind) {
             ++count;
@@ -938,7 +914,7 @@ i32 CDDrawChildGroup::CountByKind(i32 kind) {
 }
 
 RVA(0x0015aa90, 0x5d)
-void CDDrawChildGroup::PruneList() {
+void CDynamicMgr::PruneList() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
@@ -956,12 +932,12 @@ void CDDrawChildGroup::PruneList() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015aaf0, 0x35)
-i32 CDDrawChildGroup::SumWeighted() {
+i32 CDynamicMgr::SumWeighted() {
     i32 i = 0;
     i32 sum = 0;
     POSITION node = m_list.GetHeadPosition();
     while (node != NULL) {
-        CGameObject* cur_obj = NextChild(node);
+        CDynamic* cur_obj = NextChild(node);
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
         sum += i * (obj->m_screenX + obj->GetSortKey() + obj->m_screenY + obj->m_id);
         ++i;
@@ -970,23 +946,23 @@ i32 CDDrawChildGroup::SumWeighted() {
 }
 
 RVA(0x0015ab30, 0x38)
-void CDDrawChildGroup::UnregisterObjectAt(POSITION pos, CGameObject* obj) {
+void CDynamicMgr::UnregisterObjectAt(POSITION pos, CDynamic* obj) {
     REMOVE_ACTIVE_OBJECT_AT(pos, obj);
     m_registeredGameObjectsById.RemoveKey(WwdKey(obj));
 }
 
 RVA(0x0015ab70, 0x27)
-void CDDrawChildGroup::DeactivateObjectAt(POSITION pos, CGameObject* obj) {
+void CDynamicMgr::DeactivateObjectAt(POSITION pos, CDynamic* obj) {
     REMOVE_ACTIVE_OBJECT_AT(pos, obj);
 }
 
 RVA(0x0015aba0, 0x1a)
-void CDDrawChildGroup::RegisterObjectId(CWwdGameObject* obj) {
+void CDynamicMgr::RegisterObjectId(CWwdGameObject* obj) {
     REGISTER_CHILD_OBJECT_ID(obj);
 }
 
 RVA(0x0015abc0, 0x5e)
-i32 CDDrawChildGroup::CountSerializableObjects() {
+i32 CDynamicMgr::CountSerializableObjects() {
     i32 objectCount = 0;
     POSITION pos = m_registeredGameObjectsById.GetStartPosition();
     while (pos != NULL) {
@@ -1005,8 +981,8 @@ i32 CDDrawChildGroup::CountSerializableObjects() {
 }
 
 RVA(0x0015ac20, 0x81)
-i32 CDDrawChildGroup::DispatchSerializationToObjects(
-    CFileMemBase* ar,
+i32 CDynamicMgr::DispatchSerializationToObjects(
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId
 ) {
@@ -1030,7 +1006,7 @@ i32 CDDrawChildGroup::DispatchSerializationToObjects(
 }
 
 RVA(0x0015acb0, 0x76)
-i32 CDDrawChildGroup::WriteObjectSnapshots(CFileMemBase* ar, LogicTypeId typeId) {
+i32 CDynamicMgr::WriteObjectSnapshots(CArchiver* ar, LogicTypeId typeId) {
     if (ar == NULL) {
         return 0;
     }
@@ -1052,7 +1028,7 @@ i32 CDDrawChildGroup::WriteObjectSnapshots(CFileMemBase* ar, LogicTypeId typeId)
 }
 
 RVA(0x0015ad30, 0x2ec)
-i32 CDDrawChildGroup::LoadObjects(class CFileMemBase* reader, u32 count, LogicTypeId unused) {
+i32 CDynamicMgr::LoadObjects(class CArchiver* reader, u32 count, LogicTypeId unused) {
     i32 savedCounter = 0;
     if (reader == NULL) {
         return 0;
@@ -1062,7 +1038,7 @@ i32 CDDrawChildGroup::LoadObjects(class CFileMemBase* reader, u32 count, LogicTy
         CUserLogic* child;
         reader->Read(&desc, sizeof(desc));
 
-        CGameObject* createdObj = NULL;
+        CDynamic* createdObj = NULL;
         if (LookupObjectById(m_registeredGameObjectsById, desc.m_objectId) != NULL) {
             return 0;
         }
@@ -1077,7 +1053,7 @@ i32 CDDrawChildGroup::LoadObjects(class CFileMemBase* reader, u32 count, LogicTy
                 createdObj = CreateDeferredObject(
                     id,
                     sortKey,
-                    MapFind<CLogicRecord>(
+                    MapFind<CLogic>(
                         GetWorld()->GetLogicRegistry()->m_templatesByName,
                         desc.m_logicTypeName
                     ),
@@ -1090,7 +1066,7 @@ i32 CDDrawChildGroup::LoadObjects(class CFileMemBase* reader, u32 count, LogicTy
                 i32 y = desc.m_screenY;
                 i32 x = desc.m_screenX;
                 i32 id = desc.m_id;
-                CLogicRecord* logicTemplate = MapFind<CLogicRecord>(
+                CLogic* logicTemplate = MapFind<CLogic>(
                     GetWorld()->GetLogicRegistry()->m_templatesByName,
                     desc.m_logicTypeName
                 );
@@ -1106,7 +1082,7 @@ i32 CDDrawChildGroup::LoadObjects(class CFileMemBase* reader, u32 count, LogicTy
                 i32 y = desc.m_screenY;
                 i32 x = desc.m_screenX;
                 i32 id = desc.m_id;
-                CLogicRecord* logicTemplate = MapFind<CLogicRecord>(
+                CLogic* logicTemplate = MapFind<CLogic>(
                     GetWorld()->GetLogicRegistry()->m_templatesByName,
                     desc.m_logicTypeName
                 );
@@ -1182,7 +1158,7 @@ i32 CDDrawChildGroup::LoadObjects(class CFileMemBase* reader, u32 count, LogicTy
 }
 
 RVA(0x0015b020, 0xc0)
-i32 CDDrawChildGroup::SerializeObjects(CFileMemBase* ar, LogicTypeId typeId) {
+i32 CDynamicMgr::SerializeObjects(CArchiver* ar, LogicTypeId typeId) {
     if (ar == NULL) {
         return 0;
     }
@@ -1207,7 +1183,7 @@ i32 CDDrawChildGroup::SerializeObjects(CFileMemBase* ar, LogicTypeId typeId) {
 }
 
 RVA(0x0015b0e0, 0xec)
-i32 CDDrawChildGroup::DeserializeObjects(CFileMemBase* ar, u32 count, LogicTypeId typeId) {
+i32 CDynamicMgr::DeserializeObjects(CArchiver* ar, u32 count, LogicTypeId typeId) {
     if (ar == NULL) {
         return 0;
     }
@@ -1235,7 +1211,7 @@ i32 CDDrawChildGroup::DeserializeObjects(CFileMemBase* ar, u32 count, LogicTypeI
 }
 
 RVA(0x0015b1d0, 0x9b)
-i32 CDDrawChildGroup::PruneOrphans() {
+i32 CDynamicMgr::PruneOrphans() {
     i32 n = 0;
     POSITION pos = m_registeredGameObjectsById.GetStartPosition();
     while (pos != NULL) {
@@ -1274,7 +1250,7 @@ WwdRegion::WwdRegion() : WwdGridNode(WwdGridNode::NO_SEED) {
 }
 
 RVA(0x0015b2c0, 0x3d)
-CRenderState::CRenderState(CGameWorld* owner, i32 id, i32 flags)
+CRenderState::CRenderState(CWap* owner, i32 id, i32 flags)
     : CWapObj(owner, id, flags, CWapObj::NO_SEED), m_dirty(WwdDirtyRect::INLINE_SEED) {
     m_screenX = COORD_UNSET;
     m_clip.left = COORD_UNSET;
@@ -1283,7 +1259,7 @@ CRenderState::CRenderState(CGameWorld* owner, i32 id, i32 flags)
 }
 
 RVA(0x0015b300, 0x40)
-CLogicRecord::CLogicRecord(CGameWorld* owner, i32 id, i32 logicFlags)
+CLogic::CLogic(CWap* owner, i32 id, i32 logicFlags)
     : CWapObj(owner, id, logicFlags, CWapObj::NO_SEED) {
     ResetLogicFields();
 }

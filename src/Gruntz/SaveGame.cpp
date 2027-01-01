@@ -27,7 +27,7 @@
 static const u32 s_campaignCompleteMagic = 0x42a;
 
 RVA(0x000e4b60, 0x158)
-b32 CSaveGame::InitializeSaveDirectory(const char* saveDirectory) {
+b32 CSaveMgr::InitializeSaveDirectory(const char* saveDirectory) {
     if (saveDirectory == NULL) {
         return false;
     }
@@ -48,13 +48,13 @@ b32 CSaveGame::InitializeSaveDirectory(const char* saveDirectory) {
 }
 
 RVA(0x000e4d20, 0x12)
-void CSaveGame::Reset() {
+void CSaveMgr::Reset() {
     Init();
     m_progressFilePath.Empty();
 }
 
 RVA(0x000e4d50, 0x2f)
-void CSaveGame::Init() {
+void CSaveMgr::Init() {
     m_progress.m_maxLevel = QUESTLEVEL_TRAINING_FIRST;
     for (i32 i = 0; i < SAVE_SLOT_COUNT; i++) {
         SaveSlot* slot = GetSlot(i);
@@ -65,7 +65,7 @@ void CSaveGame::Init() {
 }
 
 RVA(0x000e4d90, 0xcc)
-b32 CSaveGame::Load() {
+b32 CSaveMgr::Load() {
     CFile file;
     if (!file.Open(m_progressFilePath, CFile::modeRead, NULL)) {
         return false;
@@ -80,7 +80,7 @@ b32 CSaveGame::Load() {
 }
 
 RVA(0x000e4ea0, 0x18c)
-b32 CSaveGame::Save(char* savePath, i32 messageId) {
+b32 CSaveMgr::Save(char* savePath, i32 messageId) {
     CWaitCursor wait;
     CFile file;
     if (!file.Open(m_progressFilePath, CFile::modeCreate, NULL)) {
@@ -117,7 +117,7 @@ b32 CSaveGame::Save(char* savePath, i32 messageId) {
 }
 
 RVA(0x000e50a0, 0x3e)
-b32 CSaveGame::EncodeSlots() {
+b32 CSaveMgr::EncodeSlots() {
     i32 sum = 0;
     for (i32 i = 0; i < SAVE_SLOT_COUNT; i++) {
         sum += Encode(GetSlot(i));
@@ -130,7 +130,7 @@ b32 CSaveGame::EncodeSlots() {
 }
 
 RVA(0x000e50f0, 0x2f)
-b32 CSaveGame::DecodeSlots() {
+b32 CSaveMgr::DecodeSlots() {
     i32 sum = 0;
     for (i32 i = 0; i < SAVE_SLOT_COUNT; i++) {
         sum += Decode(GetSlot(i));
@@ -139,7 +139,7 @@ b32 CSaveGame::DecodeSlots() {
 }
 
 RVA(0x000e5130, 0x78)
-b32 CSaveGame::InitializeNamedSlot(SaveSlot* slot, const char* name, CGruntzMgr* mgr) {
+b32 CSaveMgr::InitializeNamedSlot(SaveSlot* slot, const char* name, CGruntzMgr* mgr) {
     if (slot == NULL) {
         return false;
     }
@@ -159,7 +159,7 @@ b32 CSaveGame::InitializeNamedSlot(SaveSlot* slot, const char* name, CGruntzMgr*
 }
 
 RVA(0x000e51d0, 0x49)
-b32 CSaveGame::CopySlot(SaveSlot* dst, const SaveSlot* src) {
+b32 CSaveMgr::CopySlot(SaveSlot* dst, const SaveSlot* src) {
     if (dst == NULL) {
         return false;
     }
@@ -176,7 +176,7 @@ b32 CSaveGame::CopySlot(SaveSlot* dst, const SaveSlot* src) {
 }
 
 RVA(0x000e5240, 0x54)
-b32 CSaveGame::InitializeLevelSlot(SaveSlot* slot, i32 levelId, CGruntzMgr* mgr) {
+b32 CSaveMgr::InitializeLevelSlot(SaveSlot* slot, i32 levelId, CGruntzMgr* mgr) {
     if (slot == NULL) {
         return false;
     }
@@ -194,7 +194,7 @@ b32 CSaveGame::InitializeLevelSlot(SaveSlot* slot, i32 levelId, CGruntzMgr* mgr)
 }
 
 RVA(0x000e52c0, 0x99)
-b32 CSaveGame::VerifySlot(SaveSlot* slot) {
+b32 CSaveMgr::VerifySlot(SaveSlot* slot) {
     if (slot == NULL) {
         return false;
     }
@@ -226,7 +226,7 @@ b32 CSaveGame::VerifySlot(SaveSlot* slot) {
 }
 
 RVA(0x000e5390, 0x59)
-i32 CSaveGame::ComputeLevelChecksum(SaveSlot* slot) {
+i32 CSaveMgr::ComputeLevelChecksum(SaveSlot* slot) {
     if (slot == NULL) {
         return 0;
     }
@@ -244,7 +244,7 @@ i32 CSaveGame::ComputeLevelChecksum(SaveSlot* slot) {
 }
 
 RVA(0x000e5410, 0x3d)
-i32 CSaveGame::Encode(void* slot) {
+i32 CSaveMgr::Encode(void* slot) {
     if (slot == NULL) {
         return 0;
     }
@@ -259,7 +259,7 @@ i32 CSaveGame::Encode(void* slot) {
 }
 
 RVA(0x000e5460, 0x3f)
-i32 CSaveGame::Decode(void* slot) {
+i32 CSaveMgr::Decode(void* slot) {
     if (slot == NULL) {
         return 0;
     }
@@ -274,7 +274,7 @@ i32 CSaveGame::Decode(void* slot) {
 }
 
 RVA(0x000e54b0, 0x1f)
-SaveSlot* CSaveGame::GetSlot(i32 index) {
+SaveSlot* CSaveMgr::GetSlot(i32 index) {
     if (index < 0 || index >= SAVE_SLOT_COUNT) {
         return NULL;
     }
@@ -282,19 +282,19 @@ SaveSlot* CSaveGame::GetSlot(i32 index) {
 }
 
 RVA(0x000e54e0, 0x25)
-b32 CSaveGame::InitializeNamedSlotAt(i32 index, const char* name, CGruntzMgr* mgr) {
+b32 CSaveMgr::InitializeNamedSlotAt(i32 index, const char* name, CGruntzMgr* mgr) {
     return InitializeNamedSlot(GetSlot(index), name, mgr);
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e5520, 0x20)
-b32 CSaveGame::CopySlotAt(i32 index, const SaveSlot* src) {
+b32 CSaveMgr::CopySlotAt(i32 index, const SaveSlot* src) {
     return CopySlot(GetSlot(index), src);
 }
 
 RVA(0x000e5550, 0x9a)
-b32 CSaveGame::DeleteSlot(SaveSlot* slot) {
+b32 CSaveMgr::DeleteSlot(SaveSlot* slot) {
     if (slot == NULL) {
         return false;
     }
@@ -308,7 +308,7 @@ b32 CSaveGame::DeleteSlot(SaveSlot* slot) {
 }
 
 RVA(0x000e5620, 0x27)
-void CSaveGame::SetMaxLevel(QuestLevel level) {
+void CSaveMgr::SetMaxLevel(QuestLevel level) {
     if ((level < QUESTLEVEL_CAMPAIGN_END
          && (level > m_progress.m_maxLevel || m_progress.m_maxLevel > QUESTLEVEL_LAST))
         || (m_progress.m_maxLevel > QUESTLEVEL_LAST && level > m_progress.m_maxLevel)) {
@@ -317,7 +317,7 @@ void CSaveGame::SetMaxLevel(QuestLevel level) {
 }
 
 RVA(0x000e5660, 0x1e)
-void CSaveGame::SetCurLevel(QuestLevel level) {
+void CSaveMgr::SetCurLevel(QuestLevel level) {
     if (level >= QUESTLEVEL_CAMPAIGN_END) {
         return;
     }
@@ -331,19 +331,19 @@ void CSaveGame::SetCurLevel(QuestLevel level) {
 }
 
 RVA(0x000e5690, 0xf)
-b32 CSaveGame::CheckMagic() {
+b32 CSaveMgr::CheckMagic() {
     return m_progress.m_campaignCompleteMagic == s_campaignCompleteMagic;
 }
 
 RVA(0x000e56b0, 0x8)
-void CSaveGame::SetMagic() {
+void CSaveMgr::SetMagic() {
     m_progress.m_campaignCompleteMagic = s_campaignCompleteMagic;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e56d0, 0x16)
-b32 CSaveGame::TempFileExistsAt(i32 index) {
+b32 CSaveMgr::TempFileExistsAt(i32 index) {
     return TempFileExists(GetSlot(index));
 }
 

@@ -10,7 +10,7 @@
 #include <Image/CImage.h>
 #include <Ints.h>
 
-class CRenderBuffer;
+class CVirtPage;
 
 class CLevelTimer {
 public:
@@ -18,12 +18,12 @@ public:
     i32 LoadTimerSprite(i32 originX, i32 originY);
     void Reset();
     i32 Tick(i32 elapsedMs);
-    i32 Draw(CRenderBuffer* target, b32 forceVisible);
+    i32 Draw(CVirtPage* target, b32 forceVisible);
     void SetTime(i32 minutes, i32 seconds);
     void AddTime(i32 minutes, i32 seconds);
-    i32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    i32 Serialize(CFileMemBase* ar);
-    i32 Deserialize(CFileMemBase* ar);
+    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Serialize(CArchiver* ar);
+    i32 Deserialize(CArchiver* ar);
 
     void Start() {
         m_stamp.m_interval = 0xffffffff;
@@ -56,8 +56,8 @@ public:
     CImage* m_frameSecOnes;
     CImage* m_frameColon;
 
-    ClockInterval m_countdown;
-    ClockInterval m_stamp; // interval: only 0/-1 sentinel writes; never read
+    CTimer m_countdown;
+    CTimer m_stamp; // interval: only 0/-1 sentinel writes; never read
     b32 m_running;
     i32 m_remainingMs;
 };

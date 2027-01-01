@@ -13,7 +13,7 @@
 #include <stddef.h>
 
 class CImageSet;
-class CGameWorld;
+class CWap;
 
 class CSBI_MenuItem : public CSBI_Image {
 public:
@@ -26,15 +26,15 @@ public:
 
     virtual ~CSBI_MenuItem() OVERRIDE;
 
-    virtual b32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    virtual b32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
     virtual void Reset() OVERRIDE;
     virtual b32 Refresh(i32 deltaMs) OVERRIDE;
     virtual b32 Render() OVERRIDE;
 
     virtual b32 SetupImage(
-        CStatusBarMgr* owner,
-        CGameWorld* world,
+        CGruntzStatusBar* owner,
+        CWap* world,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,

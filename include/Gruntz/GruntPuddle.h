@@ -8,12 +8,12 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 
-class CFileMemBase;
+class CArchiver;
 
 class CGruntPuddle : public CUserLogic, public CWapX {
 public:
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x00010cc0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -22,7 +22,7 @@ public:
 
 public:
     CGruntPuddle() {}
-    CGruntPuddle(CGameObject* obj);
+    CGruntPuddle(CDynamic* obj);
 
     i32 GetPlayerIndex() const {
         return m_playerIndex;

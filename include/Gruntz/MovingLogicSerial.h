@@ -10,7 +10,7 @@
 class ostream;
 class istream;
 
-ostream& WriteCurve(ostream& accum, const CMotionState& c);
-istream& ReadCurve(istream& accum, CMotionState& c);
+ostream& WriteCurve(ostream& accum, const CMotionMgr& c);
+istream& ReadCurve(istream& accum, CMotionMgr& c);
 
 #endif // GRUNTZ_CMOVINGLOGICSERIAL_H

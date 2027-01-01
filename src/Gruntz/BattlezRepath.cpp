@@ -65,7 +65,7 @@ b32 CBattlezAiController::RouteToNearestGooPuddle(CGrunt* unit) {
             if (cand->IsPending() == false) {
                 i32 candX = cand->GetTileX();
                 i32 candY = cand->GetTileY();
-                CGameObject* object = unit->GetSpriteObject();
+                CDynamic* object = unit->GetSpriteObject();
                 i32 screenX = object->m_screenX;
                 i32 screenY = object->m_screenY;
                 Coord current = ScreenTile(unit);
@@ -101,7 +101,7 @@ b32 CBattlezAiController::RouteToNearestGooPuddle(CGrunt* unit) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00035210, 0x4f)
 b32 CBattlezAiController::HasAvailableGooPuddleAt(i32 tileX, i32 tileY) {
-    CTriggerMgr* manager = m_game->GetTriggerMgr();
+    CGruntMgr* manager = m_game->GetTriggerMgr();
     POSITION pos = manager->GetPuddleHeadPosition();
     while (pos != NULL) {
         CGruntPuddle* puddle = manager->GetNextPuddle(pos);

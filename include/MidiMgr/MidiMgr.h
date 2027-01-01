@@ -6,15 +6,15 @@
 #include <Enums.h>
 #include <MidiMgr/Midi.h>
 
-class MidiManager {
+class CMidiMgr {
 public:
-    MidiManager() {
+    CMidiMgr() {
         m_currentSequence = NULL;
         m_ownerWindow = NULL;
         g_ailMidiDriver = NULL;
     }
 
-    ~MidiManager() {
+    ~CMidiMgr() {
         Shutdown();
     }
 

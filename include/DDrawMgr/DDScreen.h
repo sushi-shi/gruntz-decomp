@@ -5,6 +5,6 @@
 
 #include <Ints.h>
 
-class CMoviePlayer;
+class CSmackMgr;
 
 #endif // GRUNTZ_DDRAWMGR_DDSCREEN_H

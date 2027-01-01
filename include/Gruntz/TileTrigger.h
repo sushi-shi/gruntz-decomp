@@ -13,7 +13,7 @@ public:
         return LOGIC_TILESECRETTRIGGER;
     }
     CTileSecretTrigger() {}
-    CTileSecretTrigger(CGameObject* obj);
+    CTileSecretTrigger(CDynamic* obj);
 };
 
 class CGiantRock : public CTileTrigger {
@@ -23,7 +23,7 @@ public:
         return LOGIC_GIANTROCK;
     }
     CGiantRock() {}
-    CGiantRock(CGameObject* obj);
+    CGiantRock(CDynamic* obj);
 };
 
 class CCoveredPowerup : public CTileTrigger {
@@ -33,7 +33,7 @@ public:
         return LOGIC_COVEREDPOWERUP;
     }
     CCoveredPowerup() : CTileTrigger(CUserLogic::INLINE_BASE) {}
-    CCoveredPowerup(CGameObject* obj);
+    CCoveredPowerup(CDynamic* obj);
 };
 
 #endif // GRUNTZ_TILETRIGGER_H

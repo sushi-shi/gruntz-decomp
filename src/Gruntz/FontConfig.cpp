@@ -25,7 +25,7 @@ DATA(0x0022b43c)
 b32 g_caretBlinkOn = false;
 
 RVA(0x000218e0, 0x1ff)
-i32 CGameText::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
+i32 CChatMgr::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
     m_messageHoldMs = messageHoldMs;
     m_crowdedMessageHoldMs = crowdedMessageHoldMs;
     m_messageElapsedMs = 0;
@@ -147,7 +147,7 @@ i32 CGameText::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
 }
 
 RVA(0x00021b60, 0x4d)
-void CGameText::Reset() {
+void CChatMgr::Reset() {
     ClearMessages();
     m_inputText.Empty();
     if (m_arialFont) {
@@ -165,7 +165,7 @@ void CGameText::Reset() {
 }
 
 RVA(0x00021bd0, 0x45)
-void CGameText::ClearMessages() {
+void CChatMgr::ClearMessages() {
     POSITION messagePosition = m_messages.GetHeadPosition();
     while (messagePosition) {
         GameTextMessage* message =
@@ -182,7 +182,7 @@ void CGameText::ClearMessages() {
 RVA_COMPGEN(0x00021c40, 0x8, ??1GameTextMessage@@QAE@XZ)
 
 RVA(0x00021c60, 0xde)
-i32 CGameText::AddMessage(
+i32 CChatMgr::AddMessage(
     const char* messageText,
     GZ_ENUM_PARAM(GameTextFlags, i32) flags,
     i32 colorTint
@@ -217,7 +217,7 @@ i32 CGameText::AddMessage(
 }
 
 RVA(0x00021d80, 0x79)
-void CGameText::AdvanceMessageTimer(i32 deltaMs) {
+void CChatMgr::AdvanceMessageTimer(i32 deltaMs) {
     if (m_inputActive) {
         m_inputElapsedMs += deltaMs;
     }
@@ -258,7 +258,7 @@ void CGameText::AdvanceMessageTimer(i32 deltaMs) {
 // @early-stop
 RVA(0x00021e20, 0x95)
 
-i32 CGameText::HandleInputChar(i32 charCode, i32 keyData) {
+i32 CChatMgr::HandleInputChar(i32 charCode, i32 keyData) {
     static_cast<void>(keyData);
     m_inputElapsedMs = 0;
     if (charCode == '\r') {
@@ -296,7 +296,7 @@ i32 CGameText::HandleInputChar(i32 charCode, i32 keyData) {
 }
 
 RVA(0x00021ef0, 0x17)
-void CGameText::EndInput() {
+void CChatMgr::EndInput() {
     if (m_inputActive != false) {
         m_inputActive = false;
         m_inputText.Empty();
@@ -304,7 +304,7 @@ void CGameText::EndInput() {
 }
 
 RVA(0x00021f20, 0x162)
-i32 CGameText::DrawInputCaret(HDC hdc, RECT* rect) {
+i32 CChatMgr::DrawInputCaret(HDC hdc, RECT* rect) {
     if (hdc == NULL) {
         return 0;
     }
@@ -334,7 +334,7 @@ RVA_COMPGEN(0x000220f0, 0x46, ??1CPen@@UAE@XZ)
 
 // @early-stop
 RVA(0x00022160, 0x18e)
-i32 CGameText::RenderInputText(HDC hdc, i32 maxWidth, RECT* rect) {
+i32 CChatMgr::RenderInputText(HDC hdc, i32 maxWidth, RECT* rect) {
     if (hdc == NULL) {
         return 0;
     }
@@ -399,7 +399,7 @@ typedef enum TextColorRef {
 } TextColorRef;
 
 RVA(0x00022360, 0x338)
-i32 CGameText::DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format) {
+i32 CChatMgr::DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format) {
     if (hdc == NULL) {
         return 0;
     }
@@ -471,7 +471,7 @@ i32 CGameText::DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00022770, 0x7d)
-i32 CGameText::DrawWithFont(const char* text, HDC hdc, RECT* rect, UINT format) {
+i32 CChatMgr::DrawWithFont(const char* text, HDC hdc, RECT* rect, UINT format) {
     if (hdc == NULL) {
         return 0;
     }
@@ -494,7 +494,7 @@ i32 CGameText::DrawWithFont(const char* text, HDC hdc, RECT* rect, UINT format) 
 
 // @early-stop
 RVA(0x00022810, 0x22a)
-i32 CGameText::DrawCenteredText(
+i32 CChatMgr::DrawCenteredText(
     const CString* sourceText,
     HDC hdc,
     RECT* bounds,
@@ -557,6 +557,6 @@ i32 CGameText::DrawCenteredText(
 }
 
 RVA(0x00085f40, 0x56)
-CGameText::~CGameText() {
+CChatMgr::~CChatMgr() {
     Reset();
 }

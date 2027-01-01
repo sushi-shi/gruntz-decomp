@@ -15,11 +15,11 @@
 #include <Gruntz/StatusBarMgr.h>
 
 static __inline void HiCueFind() {
-    SoundCueRegistry* registry = g_gameReg->World()->SoundRegistry();
+    CSoundMgr* registry = g_gameReg->World()->SoundRegistry();
     if (registry->IsSilent() == false) {
         CObject* obj = registry->Lookup("GAME_TABHIGHLIGHT1");
         if (obj) {
-            static_cast<SoundCue*>(obj)->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+            static_cast<CSound*>(obj)->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
         }
     }
 }
@@ -33,7 +33,7 @@ static __inline void HiCueTimed() {
 }
 
 static __inline void
-PlayVisibleTabCue(CStatusBarMgr* statusBar, StatusBarTab tab, const char* cueKey) {
+PlayVisibleTabCue(CGruntzStatusBar* statusBar, StatusBarTab tab, const char* cueKey) {
     if (statusBar->GetActiveTab() == tab && statusBar->GetDockState() != STATUSBAR_HIDDEN) {
         PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), cueKey);
     }
@@ -43,7 +43,7 @@ static __inline void PostGameWindowCommand(i32 commandId) {
     PostMessageA(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, commandId, 0);
 }
 
-inline b32 CStatusBarMgr::BeginGruntPlacement(i32 slot) {
+inline b32 CGruntzStatusBar::BeginGruntPlacement(i32 slot) {
     if (!(static_cast<CPlay*>(g_gameReg->GetCurrentState()))->SelectCursor(0x66)) {
         return false;
     }

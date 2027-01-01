@@ -12,7 +12,7 @@
 #include <stddef.h>
 
 class CDDSurface;
-class CGameWorld;
+class CWap;
 class CRezItm;
 
 GZ_ENUM_FLAGS_BEGIN(RenderBufferFlags, i32)
@@ -22,7 +22,7 @@ GZ_ENUM_FLAGS_END(RenderBufferFlags, i32)
 GZ_ENUM_FLAGS_OPS(RenderBufferFlags)
 
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
-class CRenderBuffer : public CRenderSurface {
+class CVirtPage : public CRenderSurface {
 public:
     virtual i32 IsLoaded() OVERRIDE;
 
@@ -30,8 +30,7 @@ public:
     void DrawLabel(RECT* rc, char* text);
 
 public:
-    CRenderBuffer(CGameWorld* mgr, i32 kind, i32 flags)
-        : CRenderSurface(INLINE_CTOR, mgr, kind, flags) {
+    CVirtPage(CWap* mgr, i32 kind, i32 flags) : CRenderSurface(INLINE_CTOR, mgr, kind, flags) {
         m_surface = NULL;
         m_ownsSurface = true;
     }
@@ -45,15 +44,15 @@ public:
     virtual i32 LoadImage(CRezItm* src);
     virtual i32 ResolveImageName(char* name);
 
-    virtual ~CRenderBuffer() OVERRIDE;
+    virtual ~CVirtPage() OVERRIDE;
 
-    void CopyFrom(CRenderBuffer* src);
+    void CopyFrom(CVirtPage* src);
     i32 RestoreIfLost();
 
     void DrawBox(RECT* rect, i32 color);
     void DrawCross(i32 x, i32 y);
 
-    void BlitDirtyRect(CRenderBuffer* other, const POINT& pos, const SIZE& size);
+    void BlitDirtyRect(CVirtPage* other, const POINT& pos, const SIZE& size);
 
     b32 m_ownsSurface;
 };

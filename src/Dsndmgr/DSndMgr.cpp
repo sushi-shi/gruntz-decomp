@@ -70,7 +70,7 @@ void CDirectSoundMgr::BuildVolumeTable() {
 }
 
 RVA(0x001351d0, 0x109)
-SoundBuffer::SoundBuffer(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner) {
+CDirectSoundBuffer::CDirectSoundBuffer(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner) {
 
     m_pDSBuffer = buffer;
     m_owner = owner;
@@ -115,13 +115,13 @@ SoundBuffer::SoundBuffer(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner) {
     }
 }
 
-RVA_COMPGEN(0x001352e0, 0x1e, ??_GSoundBuffer@@UAEPAXI@Z)
+RVA_COMPGEN(0x001352e0, 0x1e, ??_GCDirectSoundBuffer@@UAEPAXI@Z)
 
 RVA(0x00135300, 0x7)
-SoundBuffer::~SoundBuffer() {}
+CDirectSoundBuffer::~CDirectSoundBuffer() {}
 
 RVA(0x00135310, 0x2a)
-i32 SoundBuffer::Restore() {
+i32 CDirectSoundBuffer::Restore() {
     HRESULT hResult;
     if (hResult = m_pDSBuffer->Restore() != DS_OK) {
         ReportSoundError(DSNDMGR_FILE, 123, hResult);
@@ -131,7 +131,7 @@ i32 SoundBuffer::Restore() {
 }
 
 RVA(0x00135340, 0x37)
-i32 SoundBuffer::ReacquireBuffer() {
+i32 CDirectSoundBuffer::ReacquireBuffer() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -144,7 +144,7 @@ i32 SoundBuffer::ReacquireBuffer() {
 }
 
 RVA(0x00135380, 0x66)
-i32 SoundBuffer::Stop() {
+i32 CDirectSoundBuffer::Stop() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -160,7 +160,7 @@ i32 SoundBuffer::Stop() {
 }
 
 RVA(0x001353f0, 0x4b)
-i32 SoundBuffer::IsPlaying() {
+i32 CDirectSoundBuffer::IsPlaying() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -177,7 +177,7 @@ i32 SoundBuffer::IsPlaying() {
 }
 
 RVA(0x00135440, 0x4d)
-i32 SoundBuffer::IsBufferLost() {
+i32 CDirectSoundBuffer::IsBufferLost() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -196,7 +196,7 @@ i32 SoundBuffer::IsBufferLost() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00135490, 0x73)
-i32 SoundBuffer::IsInHardware() {
+i32 CDirectSoundBuffer::IsInHardware() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -215,7 +215,7 @@ i32 SoundBuffer::IsInHardware() {
 }
 
 RVA(0x00135510, 0x25)
-void SoundBuffer::SetLooping(b32 enabled) {
+void CDirectSoundBuffer::SetLooping(b32 enabled) {
     if (!m_owner->IsInitialized()) {
         return;
     }
@@ -229,7 +229,7 @@ void SoundBuffer::SetLooping(b32 enabled) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00135540, 0x1a)
-i32 SoundBuffer::IsLoopingEnabled() {
+i32 CDirectSoundBuffer::IsLoopingEnabled() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -240,7 +240,7 @@ i32 SoundBuffer::IsLoopingEnabled() {
 }
 
 RVA(0x00135560, 0x58)
-i32 SoundBuffer::SetVolume(i32 attenuation) {
+i32 CDirectSoundBuffer::SetVolume(i32 attenuation) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -256,7 +256,7 @@ i32 SoundBuffer::SetVolume(i32 attenuation) {
 }
 
 RVA(0x001355c0, 0x23)
-i32 SoundBuffer::SetVolumePercent(i32 volumePct) {
+i32 CDirectSoundBuffer::SetVolumePercent(i32 volumePct) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -264,7 +264,7 @@ i32 SoundBuffer::SetVolumePercent(i32 volumePct) {
 }
 
 RVA(0x001355f0, 0x42)
-i32 SoundBuffer::GetVolume() {
+i32 CDirectSoundBuffer::GetVolume() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -278,7 +278,7 @@ i32 SoundBuffer::GetVolume() {
 }
 
 RVA(0x00135640, 0x1c)
-i32 SoundBuffer::GetVolumePercent() {
+i32 CDirectSoundBuffer::GetVolumePercent() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -286,7 +286,7 @@ i32 SoundBuffer::GetVolumePercent() {
 }
 
 RVA(0x00135660, 0xe0)
-i32 SoundBuffer::RampVolumeTo(i32 targetVolumePct, i32 durationMs, b32 stopAndRewind) {
+i32 CDirectSoundBuffer::RampVolumeTo(i32 targetVolumePct, i32 durationMs, b32 stopAndRewind) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -313,7 +313,7 @@ i32 SoundBuffer::RampVolumeTo(i32 targetVolumePct, i32 durationMs, b32 stopAndRe
 }
 
 RVA(0x00135740, 0x55)
-i32 SoundBuffer::SetPan(i32 pan) {
+i32 CDirectSoundBuffer::SetPan(i32 pan) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -329,7 +329,7 @@ i32 SoundBuffer::SetPan(i32 pan) {
 }
 
 RVA(0x001357a0, 0x42)
-i32 SoundBuffer::SetPanPercent(i32 panPct) {
+i32 CDirectSoundBuffer::SetPanPercent(i32 panPct) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -340,7 +340,7 @@ i32 SoundBuffer::SetPanPercent(i32 panPct) {
 }
 
 RVA(0x001357f0, 0x42)
-i32 SoundBuffer::GetPan() {
+i32 CDirectSoundBuffer::GetPan() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -356,7 +356,7 @@ i32 SoundBuffer::GetPan() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00135840, 0x3b)
-i32 SoundBuffer::GetPanPercent() {
+i32 CDirectSoundBuffer::GetPanPercent() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -371,7 +371,7 @@ i32 SoundBuffer::GetPanPercent() {
 }
 
 RVA(0x00135880, 0x60)
-i32 SoundBuffer::SetFrequency(u32 frequency) {
+i32 CDirectSoundBuffer::SetFrequency(u32 frequency) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -390,7 +390,7 @@ i32 SoundBuffer::SetFrequency(u32 frequency) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001358e0, 0x11)
-u32 SoundBuffer::GetFrequency() {
+u32 CDirectSoundBuffer::GetFrequency() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -400,7 +400,7 @@ u32 SoundBuffer::GetFrequency() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00135900, 0x11)
-u32 SoundBuffer::GetBaseFrequency() {
+u32 CDirectSoundBuffer::GetBaseFrequency() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -408,7 +408,7 @@ u32 SoundBuffer::GetBaseFrequency() {
 }
 
 RVA(0x00135920, 0x80)
-i32 SoundBuffer::SetFrequencyOffsetPercent(i32 percentOffset) {
+i32 CDirectSoundBuffer::SetFrequencyOffsetPercent(i32 percentOffset) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -427,12 +427,12 @@ i32 SoundBuffer::SetFrequencyOffsetPercent(i32 percentOffset) {
 }
 
 RVA(0x001359a0, 0x18)
-void SoundBuffer::UpdateDuration() {
+void CDirectSoundBuffer::UpdateDuration() {
     m_durationMs = m_sampleCount * MILLIS_PER_SECOND / m_sampleRate;
 }
 
 RVA(0x001359c0, 0x54)
-i32 SoundBuffer::Unlock(u8* audioPtr1, u32 audioBytes1, u8* audioPtr2, u32 audioBytes2) {
+i32 CDirectSoundBuffer::Unlock(u8* audioPtr1, u32 audioBytes1, u8* audioPtr2, u32 audioBytes2) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -445,7 +445,7 @@ i32 SoundBuffer::Unlock(u8* audioPtr1, u32 audioBytes1, u8* audioPtr2, u32 audio
 }
 
 RVA(0x00135a20, 0x4a)
-i32 SoundBuffer::GetCurrentPosition(DWORD* playCursor, DWORD* writeCursor) {
+i32 CDirectSoundBuffer::GetCurrentPosition(DWORD* playCursor, DWORD* writeCursor) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -458,7 +458,7 @@ i32 SoundBuffer::GetCurrentPosition(DWORD* playCursor, DWORD* writeCursor) {
 }
 
 RVA(0x00135a70, 0x45)
-i32 SoundBuffer::SetCurrentPosition(u32 position) {
+i32 CDirectSoundBuffer::SetCurrentPosition(u32 position) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -471,7 +471,7 @@ i32 SoundBuffer::SetCurrentPosition(u32 position) {
 }
 
 RVA(0x00135ac0, 0x4f)
-i32 SoundBuffer::GetFormat(WAVEFORMATEX* outFormat, u32 formatBytes, DWORD* writtenBytes) {
+i32 CDirectSoundBuffer::GetFormat(WAVEFORMATEX* outFormat, u32 formatBytes, DWORD* writtenBytes) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -504,7 +504,7 @@ SoundSample::~SoundSample() {
 }
 
 RVA(0x00135c20, 0xf6)
-SoundBuffer* SoundSample::CreateInstance(b32 reusable) {
+CDirectSoundBuffer* SoundSample::CreateInstance(b32 reusable) {
     if (!m_owner->IsInitialized()) {
         return NULL;
     }
@@ -524,7 +524,7 @@ SoundBuffer* SoundSample::CreateInstance(b32 reusable) {
 }
 
 RVA(0x00135d20, 0x47)
-void SoundSample::DestroyInstance(SoundBuffer* instance) {
+void SoundSample::DestroyInstance(CDirectSoundBuffer* instance) {
     if (!m_owner->IsInitialized()) {
         return;
     }
@@ -539,7 +539,7 @@ void SoundSample::DestroyInstance(SoundBuffer* instance) {
 }
 
 RVA(0x00135d70, 0x92)
-SoundBuffer* SoundSample::AcquireInstance() {
+CDirectSoundBuffer* SoundSample::AcquireInstance() {
     if (!m_owner->IsInitialized()) {
         return NULL;
     }
@@ -550,7 +550,7 @@ SoundBuffer* SoundSample::AcquireInstance() {
         }
         node = node->Next();
     }
-    SoundBuffer* instance;
+    CDirectSoundBuffer* instance;
     if (!node) {
         instance = NULL;
     } else {
@@ -574,7 +574,7 @@ SoundBuffer* SoundSample::AcquireInstance() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00135e10, 0x124)
-i32 SoundBuffer::LoadFromFile(FILE* file, u32 bytes, i32 offset) {
+i32 CDirectSoundBuffer::LoadFromFile(FILE* file, u32 bytes, i32 offset) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -622,7 +622,7 @@ i32 SoundBuffer::LoadFromFile(FILE* file, u32 bytes, i32 offset) {
 }
 
 RVA(0x00135f40, 0x169)
-i32 SoundBuffer::LockConvert(u8* sourceAudio, u32 lockBytes, b32 convert16To8) {
+i32 CDirectSoundBuffer::LockConvert(u8* sourceAudio, u32 lockBytes, b32 convert16To8) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -697,7 +697,7 @@ i32 SoundSample::Play() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
-    SoundBuffer* item = AcquireInstance();
+    CDirectSoundBuffer* item = AcquireInstance();
     if (item == NULL) {
         return 0;
     }
@@ -709,7 +709,7 @@ i32 SoundSample::AcquireAndPlay(i32 volumePct, i32 panPct, i32 frequencyOffsetPc
     if (!m_owner->IsInitialized()) {
         return 0;
     }
-    SoundBuffer* instance = AcquireInstance();
+    CDirectSoundBuffer* instance = AcquireInstance();
     if (!instance) {
         return 0;
     }
@@ -746,9 +746,9 @@ RVA(0x00136180, 0x86)
 SoundBufferInstance::SoundBufferInstance(
     IDirectSoundBuffer* buffer,
     CDirectSoundMgr* owner,
-    SoundBuffer* original
+    CDirectSoundBuffer* original
 )
-    : SoundBuffer(buffer, owner) {
+    : CDirectSoundBuffer(buffer, owner) {
     m_instanceNode.m_buffer = this;
     m_restoreSource = original;
     m_reusable = true;
@@ -764,7 +764,7 @@ RVA_COMPGEN(0x00136210, 0x1e, ??_GSoundBufferInstance@@UAEPAXI@Z)
 
 RVA(0x00136230, 0x2d)
 SoundBufferInstance::SoundBufferInstance(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner)
-    : SoundBuffer(buffer, owner) {
+    : CDirectSoundBuffer(buffer, owner) {
 
     m_instanceNode.m_buffer = this;
     m_restoreSource = this;
@@ -775,7 +775,7 @@ RVA(0x00136260, 0xb)
 SoundBufferInstance::~SoundBufferInstance() {}
 
 RVA(0x00136270, 0x8b)
-i32 SoundBuffer::Play() {
+i32 CDirectSoundBuffer::Play() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -798,7 +798,12 @@ i32 SoundBuffer::Play() {
 }
 
 RVA(0x00136300, 0x6f)
-i32 SoundBuffer::ApplyAndPlay(i32 volumePct, i32 panPct, i32 frequencyOffsetPct, b32 looping) {
+i32 CDirectSoundBuffer::ApplyAndPlay(
+    i32 volumePct,
+    i32 panPct,
+    i32 frequencyOffsetPct,
+    b32 looping
+) {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
@@ -820,7 +825,7 @@ i32 SoundBuffer::ApplyAndPlay(i32 volumePct, i32 panPct, i32 frequencyOffsetPct,
 }
 
 RVA(0x00136370, 0xcc)
-i32 SoundBuffer::Lock(
+i32 CDirectSoundBuffer::Lock(
     u32 offset,
     u32 bytes,
     u8** audioPtr1,
@@ -1105,7 +1110,11 @@ SoundSample* CDirectSoundMgr::LoadSampleResource(const char* name, u32 flags, u3
 }
 
 RVA(0x00136ab0, 0x41)
-i32 CDirectSoundMgr::ValidateRestore(SoundBuffer* buffer, WAVEFORMATEX* format, u32 formatBytes) {
+i32 CDirectSoundMgr::ValidateRestore(
+    CDirectSoundBuffer* buffer,
+    WAVEFORMATEX* format,
+    u32 formatBytes
+) {
     if (!IsInitialized()) {
         return 0;
     }
@@ -1127,7 +1136,7 @@ i32 CDirectSoundMgr::ValidateRestore(SoundBuffer* buffer, WAVEFORMATEX* format, 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00136b00, 0xc2)
-i32 CDirectSoundMgr::ReloadFile(SoundBuffer* buffer, char* path, u32 loadOptions) {
+i32 CDirectSoundMgr::ReloadFile(CDirectSoundBuffer* buffer, char* path, u32 loadOptions) {
     if (!IsInitialized()) {
         return 0;
     }
@@ -1154,7 +1163,7 @@ i32 CDirectSoundMgr::ReloadFile(SoundBuffer* buffer, char* path, u32 loadOptions
 }
 
 RVA(0x00136bd0, 0x110)
-i32 CDirectSoundMgr::ReloadRiff(SoundBuffer* buffer, RiffWaveHeader* riff, u32 loadOptions) {
+i32 CDirectSoundMgr::ReloadRiff(CDirectSoundBuffer* buffer, RiffWaveHeader* riff, u32 loadOptions) {
     if (!IsInitialized()) {
         return 0;
     }
@@ -1201,7 +1210,7 @@ i32 CDirectSoundMgr::ReloadRiff(SoundBuffer* buffer, RiffWaveHeader* riff, u32 l
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00136ce0, 0x92)
-i32 CDirectSoundMgr::ReloadResource(SoundBuffer* buffer, const char* name, u32 loadOptions) {
+i32 CDirectSoundMgr::ReloadResource(CDirectSoundBuffer* buffer, const char* name, u32 loadOptions) {
     if (!IsInitialized()) {
         return 0;
     }
@@ -1227,7 +1236,7 @@ i32 CDirectSoundMgr::ReloadResource(SoundBuffer* buffer, const char* name, u32 l
 }
 
 RVA(0x00136d80, 0x56)
-void CDirectSoundMgr::DestroyBuffer(SoundBuffer* buffer) {
+void CDirectSoundMgr::DestroyBuffer(CDirectSoundBuffer* buffer) {
     if (!IsInitialized()) {
         return;
     }
@@ -1311,7 +1320,7 @@ i32 CDirectSoundMgr::ReturnFalse() {
 }
 
 RVA(0x00136f60, 0x74)
-void SoundTaskList::RemoveMatching(SoundBuffer* buffer, u32 tag) {
+void SoundTaskList::RemoveMatching(CDirectSoundBuffer* buffer, u32 tag) {
     SoundTask* task = GetFirst();
     while (task) {
         SoundTask* next = task->Next();
@@ -1332,7 +1341,7 @@ SoundVolumeRamp::SoundVolumeRamp(
     i32 targetVolumePct,
     i32 initialVolumePct,
     i32 durationMs,
-    SoundBuffer* buffer,
+    CDirectSoundBuffer* buffer,
     b32 stopAndRewind,
     i32 startTime
 )

@@ -6,9 +6,9 @@
 BOOL CALLBACK GruntzLoadGameDlgProc(HWND, UINT, WPARAM, LPARAM);
 
 struct SaveSlot;
-class CSaveGame;
+class CSaveMgr;
 
-void FillLoadDialog(HWND hDlg, CSaveGame* saveGame);
+void FillLoadDialog(HWND hDlg, CSaveMgr* saveGame);
 void LabelLoadSlot(
     HWND hDlg,
     SaveSlot* slot,
@@ -17,6 +17,6 @@ void LabelLoadSlot(
     i32 infoControlId,
     i32 deleteControlId
 );
-b32 LoadGameCommand(HWND hDlg, i32 command, CSaveGame* saveGame);
+b32 LoadGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame);
 
 #endif // GRUNTZ_GRUNTZ_LOADGAMEMENU_H

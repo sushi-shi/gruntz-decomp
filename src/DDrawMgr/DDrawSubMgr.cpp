@@ -55,7 +55,7 @@ DATA(0x001eff2c)
 const float g_volumePercentUnitScale = 0.009999999776482582f;
 
 RVA(0x00156cb0, 0x20)
-CWapObj::CWapObj(CGameWorld* owner, i32 id, i32 flags) {
+CWapObj::CWapObj(CWap* owner, i32 id, i32 flags) {
     m_id = id;
     m_flags = flags;
     m_world = owner;
@@ -325,16 +325,16 @@ CDisplayBuffers::~CDisplayBuffers() {
     Unload();
 }
 
-RVA_COMPGEN(0x00157550, 0x1e, ??_GSoundCueRegistry@@UAEPAXI@Z)
+RVA_COMPGEN(0x00157550, 0x1e, ??_GCSoundMgr@@UAEPAXI@Z)
 
 RVA(0x00157570, 0x68)
-SoundCueRegistry::~SoundCueRegistry() {
+CSoundMgr::~CSoundMgr() {
 
     Unload();
 }
 
 RVA(0x001575e0, 0x16)
-i32 CDDrawChildGroup::IsLoaded() {
+i32 CDynamicMgr::IsLoaded() {
     if (m_world == NULL || m_id == -1) {
         return 0;
     }
@@ -342,30 +342,30 @@ i32 CDDrawChildGroup::IsLoaded() {
 }
 
 RVA(0x00157600, 0x6)
-LoadableClassId CDDrawChildGroup::GetClassId() {
+LoadableClassId CDynamicMgr::GetClassId() {
     return CLASSID_CHILDGROUP;
 }
 
-RVA_COMPGEN(0x00157610, 0x1e, ??_GCDDrawChildGroup@@UAEPAXI@Z)
+RVA_COMPGEN(0x00157610, 0x1e, ??_GCDynamicMgr@@UAEPAXI@Z)
 RVA(0x00157630, 0x82)
-CDDrawChildGroup::~CDDrawChildGroup() {
+CDynamicMgr::~CDynamicMgr() {
     Unload();
 }
 
 RVA(0x001576c0, 0x6)
-i32 CDDrawChildGroup::IsReady() {
+i32 CDynamicMgr::IsReady() {
     return 1;
 }
 
-RVA_COMPGEN(0x00157700, 0x1e, ??_GCLogicRecordRegistry@@UAEPAXI@Z)
+RVA_COMPGEN(0x00157700, 0x1e, ??_GCLogicMgr@@UAEPAXI@Z)
 
 RVA(0x00157720, 0x68)
-CLogicRecordRegistry::~CLogicRecordRegistry() {
+CLogicMgr::~CLogicMgr() {
     Unload();
 }
 
 RVA(0x001577a0, 0x16)
-i32 AnimationRegistry::IsLoaded() {
+i32 CAniMgr::IsLoaded() {
     if (m_world == NULL) {
         goto fail;
     }
@@ -377,25 +377,25 @@ fail:
     return 0;
 }
 
-RVA_COMPGEN(0x001577c0, 0x1e, ??_GAnimationRegistry@@UAEPAXI@Z)
+RVA_COMPGEN(0x001577c0, 0x1e, ??_GCAniMgr@@UAEPAXI@Z)
 
 RVA(0x001577e0, 0x68)
-AnimationRegistry::~AnimationRegistry() {
+CAniMgr::~CAniMgr() {
     Unload();
 }
 
 RVA(0x00157920, 0x20)
-CString CFileMemBase::GetName() {
+CString CArchiver::GetName() {
     return m_name;
 }
 
 RVA(0x00157940, 0x4)
-i32 CFileMemBase::WantRead() {
+i32 CArchiver::WantRead() {
     return m_mode;
 }
 
 RVA(0x00157950, 0xb)
-i32 CFileMemBase::WantCreate() {
+i32 CArchiver::WantCreate() {
     return m_mode == 0;
 }
 
@@ -410,15 +410,15 @@ i32 CFileMem::GetOffset() {
 }
 
 RVA(0x00157a40, 0x10)
-void CFileMemBase::Reset() {
+void CArchiver::Reset() {
     m_option = 0;
     m_mode = 0;
     m_name.Empty();
 }
 
 RVA(0x00157a80, 0x51)
-i32 SoundCueRegistry::BindSoundStream(b32 allowUnavailable) {
-    CGameWorld* mgr = GetWorld();
+i32 CSoundMgr::BindSoundStream(b32 allowUnavailable) {
+    CWap* mgr = GetWorld();
     if (mgr == NULL) {
         return 0;
     }
@@ -442,19 +442,19 @@ i32 SoundCueRegistry::BindSoundStream(b32 allowUnavailable) {
 }
 
 RVA(0x00157ae0, 0x11)
-void SoundCueRegistry::Unload() {
+void CSoundMgr::Unload() {
     ClearCues();
     m_soundStream = NULL;
 }
 
 RVA(0x00157b00, 0xb2)
-void SoundCueRegistry::RemoveCue(SoundCue* cue) {
+void CSoundMgr::RemoveCue(CSound* cue) {
     if (cue == NULL) {
         return;
     }
     POSITION pos = m_cues.GetStartPosition();
     CString key;
-    SoundCue* mappedCue = NULL;
+    CSound* mappedCue = NULL;
     while (pos != NULL) {
         MapGetNext(m_cues, pos, key, mappedCue);
         if (cue == mappedCue) {
@@ -466,10 +466,10 @@ void SoundCueRegistry::RemoveCue(SoundCue* cue) {
 }
 
 RVA(0x00157bc0, 0xa2)
-void SoundCueRegistry::ClearCues() {
+void CSoundMgr::ClearCues() {
     POSITION pos = m_cues.GetStartPosition();
     CString key;
-    SoundCue* cue = NULL;
+    CSound* cue = NULL;
     if (pos != NULL) {
         do {
             MapGetNext(m_cues, pos, key, cue);
@@ -482,12 +482,12 @@ void SoundCueRegistry::ClearCues() {
 }
 
 RVA(0x00157c70, 0xf8)
-i32 SoundCueRegistry::RemoveWithPrefix(const char* prefix, const char* separator) {
+i32 CSoundMgr::RemoveWithPrefix(const char* prefix, const char* separator) {
     CString match(prefix);
     match += separator;
     i32 prefixLength = match.GetLength();
     CString key;
-    SoundCue* cue = NULL;
+    CSound* cue = NULL;
     POSITION pos = m_cues.GetStartPosition();
     i32 removedCount = 0;
     while (pos != NULL) {
@@ -504,11 +504,11 @@ i32 SoundCueRegistry::RemoveWithPrefix(const char* prefix, const char* separator
 }
 
 RVA(0x00157d70, 0x90)
-SoundCue* SoundCueRegistry::LoadCueFromSource(const char* key, CRezItm* source) {
+CSound* CSoundMgr::LoadCueFromSource(const char* key, CRezItm* source) {
     if (m_silentMode != false) {
         return NULL;
     }
-    SoundCue* cue = new SoundCue(CueCount(), m_world);
+    CSound* cue = new CSound(CueCount(), m_world);
     if (cue == NULL) {
         return NULL;
     }
@@ -523,11 +523,11 @@ SoundCue* SoundCueRegistry::LoadCueFromSource(const char* key, CRezItm* source) 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00157e00, 0x90)
-SoundCue* SoundCueRegistry::LoadCueFromFile(const char* key, char* path) {
+CSound* CSoundMgr::LoadCueFromFile(const char* key, char* path) {
     if (m_silentMode != false) {
         return NULL;
     }
-    SoundCue* cue = new SoundCue(CueCount(), m_world);
+    CSound* cue = new CSound(CueCount(), m_world);
     if (cue == NULL) {
         return NULL;
     }
@@ -542,7 +542,7 @@ SoundCue* SoundCueRegistry::LoadCueFromFile(const char* key, char* path) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00157e90, 0x23)
-SoundCue* SoundCueRegistry::LoadNamedCue(CRezItm* source) {
+CSound* CSoundMgr::LoadNamedCue(CRezItm* source) {
     if (m_silentMode != false) {
         return NULL;
     }
@@ -555,12 +555,12 @@ SoundCue* SoundCueRegistry::LoadNamedCue(CRezItm* source) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00157ec0, 0x20)
-void SoundCueRegistry::AddCue(SoundCue* cue, const char* key) {
+void CSoundMgr::AddCue(CSound* cue, const char* key) {
     ADD_SOUND_CUE_ENTRY(cue, key);
 }
 
 RVA(0x00157ee0, 0x1c6)
-i32 SoundCueRegistry::LoadFromTree(CRezDir* tree, const char* prefix, const char* separator) {
+i32 CSoundMgr::LoadFromTree(CRezDir* tree, const char* prefix, const char* separator) {
     if (m_silentMode != false) {
         return 0;
     }
@@ -592,7 +592,7 @@ i32 SoundCueRegistry::LoadFromTree(CRezDir* tree, const char* prefix, const char
                     } else {
                         strcpy(cueKey, source->GetName());
                     }
-                    SoundCue* cue = FindCue(cueKey);
+                    CSound* cue = FindCue(cueKey);
                     if (cue == NULL) {
                         if (LoadCueFromSource(cueKey, source) != NULL) {
                             ++count;
@@ -609,13 +609,13 @@ i32 SoundCueRegistry::LoadFromTree(CRezDir* tree, const char* prefix, const char
 }
 
 RVA(0x001580b0, 0xf6)
-i32 SoundCueRegistry::SumAudioBytes(const char* prefix) {
+i32 CSoundMgr::SumAudioBytes(const char* prefix) {
     if (m_silentMode != false) {
         return 0;
     }
     POSITION pos = m_cues.GetStartPosition();
     i32 sum = 0;
-    SoundCue* cue = NULL;
+    CSound* cue = NULL;
     CString key;
     while (pos != NULL) {
         cue = NULL;
@@ -633,7 +633,7 @@ i32 SoundCueRegistry::SumAudioBytes(const char* prefix) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001581b0, 0x5b)
-i32 SoundCueRegistry::PlaySpatializedCue(
+i32 CSoundMgr::PlaySpatializedCue(
     const char* key,
     i32 sourceX,
     i32 maxPanOffsetPx,
@@ -641,7 +641,7 @@ i32 SoundCueRegistry::PlaySpatializedCue(
 ) {
     CGameLevel* level = GetWorld()->GetLevel();
     if (level != NULL && level->m_mainPlane != NULL && m_silentMode == false) {
-        SoundCue* cue = FindCue(key);
+        CSound* cue = FindCue(key);
         if (cue != NULL) {
             return cue->PlaySpatialized(sourceX, -1, maxPanOffsetPx, fullPanOffsetPx);
         }
@@ -650,7 +650,7 @@ i32 SoundCueRegistry::PlaySpatializedCue(
 }
 
 RVA(0x00158210, 0xaa)
-SoundCue* SoundCueRegistry::GetFirstCue() {
+CSound* CSoundMgr::GetFirstCue() {
     if (m_silentMode != false) {
         return NULL;
     }
@@ -658,7 +658,7 @@ SoundCue* SoundCueRegistry::GetFirstCue() {
     if (pos == NULL) {
         return NULL;
     }
-    SoundCue* cue = NULL;
+    CSound* cue = NULL;
     CString key;
     MapGetNext(m_cues, pos, key, cue);
     return cue;
@@ -667,7 +667,7 @@ SoundCue* SoundCueRegistry::GetFirstCue() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001582c0, 0xf6)
-SoundCue* SoundCueRegistry::GetNextCueAfter(SoundCue* target) {
+CSound* CSoundMgr::GetNextCueAfter(CSound* target) {
     if (target == NULL) {
         return NULL;
     }
@@ -678,7 +678,7 @@ SoundCue* SoundCueRegistry::GetNextCueAfter(SoundCue* target) {
     if (pos == NULL) {
         return NULL;
     }
-    SoundCue* cue = NULL;
+    CSound* cue = NULL;
     CString key;
     while (pos != NULL) {
         MapGetNext(m_cues, pos, key, cue);
@@ -695,10 +695,10 @@ SoundCue* SoundCueRegistry::GetNextCueAfter(SoundCue* target) {
 }
 
 RVA(0x001583c0, 0xdc)
-i32 SoundCueRegistry::HasWithPrefix(const char* prefix) {
+i32 CSoundMgr::HasWithPrefix(const char* prefix) {
     i32 prefixLength = strlen(prefix);
     CString key;
-    SoundCue* cue = NULL;
+    CSound* cue = NULL;
     POSITION pos = m_cues.GetStartPosition();
     while (pos != NULL) {
         MapGetNext(m_cues, pos, key, cue);
@@ -712,11 +712,11 @@ i32 SoundCueRegistry::HasWithPrefix(const char* prefix) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001584a0, 0x43)
-i32 SoundCueRegistry::ConfigurePrimaryFromFirstCue(i32 startPrimary) {
+i32 CSoundMgr::ConfigurePrimaryFromFirstCue(i32 startPrimary) {
     if (m_soundStream == NULL) {
         return 0;
     }
-    SoundCue* cue = GetFirstCue();
+    CSound* cue = GetFirstCue();
     if (cue == NULL) {
         return 0;
     }
@@ -728,7 +728,7 @@ i32 SoundCueRegistry::ConfigurePrimaryFromFirstCue(i32 startPrimary) {
 }
 
 RVA(0x001584f0, 0x80)
-i32 SoundCueRegistry::ConfigurePrimaryFromCue(SoundCue* cue, i32 startPrimary) {
+i32 CSoundMgr::ConfigurePrimaryFromCue(CSound* cue, i32 startPrimary) {
     if (cue == NULL) {
         return 0;
     }
@@ -752,12 +752,12 @@ i32 SoundCueRegistry::ConfigurePrimaryFromCue(SoundCue* cue, i32 startPrimary) {
 }
 
 RVA(0x00158570, 0xd4)
-CString SoundCueRegistry::FindCueKey(SoundCue* target) {
+CString CSoundMgr::FindCueKey(CSound* target) {
     CString key;
     if (target == NULL) {
         return key;
     }
-    SoundCue* cue = NULL;
+    CSound* cue = NULL;
     POSITION pos = m_cues.GetStartPosition();
     while (pos != NULL) {
         MapGetNext(m_cues, pos, key, cue);
@@ -769,16 +769,16 @@ CString SoundCueRegistry::FindCueKey(SoundCue* target) {
     return key;
 }
 
-RVA_COMPGEN(0x00158660, 0x1e, ??_GSoundCue@@UAEPAXI@Z)
+RVA_COMPGEN(0x00158660, 0x1e, ??_GCSound@@UAEPAXI@Z)
 RVA(0x00158680, 0x5b)
-SoundCue::~SoundCue() {
+CSound::~CSound() {
     Unload();
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001586e0, 0x34)
-i32 SoundCue::LoadFromWave(RiffWaveHeader* riff) {
+i32 CSound::LoadFromWave(RiffWaveHeader* riff) {
     CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
     if (!dev) {
         return 0;
@@ -788,7 +788,7 @@ i32 SoundCue::LoadFromWave(RiffWaveHeader* riff) {
 }
 
 RVA(0x00158720, 0x34)
-i32 SoundCue::LoadFromFile(char* path) {
+i32 CSound::LoadFromFile(char* path) {
     CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
     if (!dev) {
         return 0;
@@ -798,7 +798,7 @@ i32 SoundCue::LoadFromFile(char* path) {
 }
 
 RVA(0x00158760, 0x59)
-i32 SoundCue::LoadFromSource(CRezItm* source) {
+i32 CSound::LoadFromSource(CRezItm* source) {
     u8* blob = source->Load();
     if (blob == NULL) {
         return 0;
@@ -818,7 +818,7 @@ i32 SoundCue::LoadFromSource(CRezItm* source) {
 }
 
 RVA(0x001587c0, 0x23)
-void SoundCue::Unload() {
+void CSound::Unload() {
     if (m_sound != NULL) {
         CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
         if (dev != NULL) {
@@ -829,7 +829,7 @@ void SoundCue::Unload() {
 }
 
 RVA(0x001587f0, 0xf1)
-i32 SoundCue::PlaySpatialized(i32 sourceX, i32 listenerX, i32 maxPanOffsetPx, i32 fullPanOffsetPx) {
+i32 CSound::PlaySpatialized(i32 sourceX, i32 listenerX, i32 maxPanOffsetPx, i32 fullPanOffsetPx) {
     if (g_soundEnabled == false) {
         return 0;
     }

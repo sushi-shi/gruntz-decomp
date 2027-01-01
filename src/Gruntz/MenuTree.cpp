@@ -27,7 +27,7 @@
 
 RVA(0x00182ab0, 0x7b)
 b32 CMenuTree::Configure(
-    CGameWorld* world,
+    CWap* world,
     HWND windowHandle,
     RECT* bounds,
     i32 headerGap,
@@ -119,7 +119,7 @@ b32 CMenuTree::DrawActivePage() {
     if (!m_activePage) {
         return false;
     }
-    CRenderBuffer* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
     if (!backBuffer) {
         return false;
     }
@@ -277,7 +277,7 @@ b32 CMenuTree::UpdateCursorAnimations(u32 deltaMs) {
 }
 
 RVA(0x00182f90, 0x92)
-b32 CMenuTree::DrawFocusCursors(CRenderBuffer* target, CMenuItem* item, i32 centerX, i32 centerY) {
+b32 CMenuTree::DrawFocusCursors(CVirtPage* target, CMenuItem* item, i32 centerX, i32 centerY) {
     if (!item) {
         return false;
     }

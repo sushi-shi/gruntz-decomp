@@ -12,7 +12,7 @@
 class CWormhole : public CUserLogic, public CWapX {
 public:
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x00010930, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -24,7 +24,7 @@ public:
     static CActReg m_stateMap;
 
     CWormhole() {}
-    CWormhole(CGameObject* obj);
+    CWormhole(CDynamic* obj);
     i32 Idle();
 };
 

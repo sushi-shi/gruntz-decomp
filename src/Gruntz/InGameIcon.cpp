@@ -67,23 +67,23 @@ GZ_ENUM_CONST_BEGIN(ToyPeekConstants)
 GZ_ENUM_CONST_END(ToyPeekConstants)
 
 RVA(0x00095750, 0xf4)
-i32 DispatchInGameIconLogic(CGameObject* owner) {
+i32 DispatchInGameIconLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CInGameIcon)
 }
 
 RVA(0x00095890, 0xf1)
-i32 DispatchInGameTextLogic(CGameObject* owner) {
+i32 DispatchInGameTextLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CInGameText)
 }
 
 RVA(0x000959d0, 0xf1)
-i32 DispatchToyPeekLogic(CGameObject* owner) {
+i32 DispatchToyPeekLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CToyPeek)
 }
 
 // @early-stop
 RVA(0x00095b10, 0x15f0)
-CInGameIcon::CInGameIcon(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SNAP_OBJECT_TO_TILE_CENTER_COPY(m_object, snapX, snapY)
     m_object->SetSortKey(SORTKEY_INGAME_INFO);
 
@@ -457,7 +457,7 @@ void RegisterIconState() {
 
 // @early-stop
 RVA(0x00098140, 0x18e)
-CToyPeek::CToyPeek(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CToyPeek::CToyPeek(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     m_object->m_screenY -= TOY_PEEK_RISE_PX;
     m_object->SetSortKey(SORTKEY_GRUNT_HUD);
     SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", m_object->GetSmarts());
@@ -478,10 +478,10 @@ i32 CToyPeek::Update() {
 
 RVA(0x000983e0, 0x98)
 b32 CToyPeek::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
 
@@ -515,7 +515,7 @@ i32 CInGameIcon::UpdateAvailablePickup() {
 }
 
 static inline b32 GivePickup(
-    CTriggerMgr* triggerMgr,
+    CGruntMgr* triggerMgr,
     i32 playerIndex,
     i32 unitIndex,
     PickupType type,
@@ -623,7 +623,7 @@ i32 CInGameIcon::UpdateRespawn() {
         i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
         i32 occupantId = g_gameReg->GetTileGrid()->ObjectIdAt(tileX, tileY);
         if (occupantId != 0) {
-            CGameObject* occupant = NULL;
+            CDynamic* occupant = NULL;
             if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(occupantId, occupant)
                 && occupant != NULL) {
                 occupant->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
@@ -641,10 +641,10 @@ i32 CInGameIcon::UpdateRespawn() {
 
 RVA(0x00098c90, 0x382)
 b32 CInGameIcon::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     if (ar == NULL) {
         return false;
@@ -690,7 +690,7 @@ b32 CInGameIcon::SerializeDispatch(
 
 // @early-stop
 RVA(0x00099110, 0x215)
-CInGameText::CInGameText(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         return;
@@ -785,10 +785,10 @@ i32 CInGameText::UpdateHelpBook() {
 
 RVA(0x00099a30, 0xaa)
 b32 CInGameText::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     if (ar == NULL) {
         return false;

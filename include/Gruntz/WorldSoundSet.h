@@ -13,9 +13,9 @@ class CAmbientPosSound;
 class CRandomAmbientSound;
 struct AmbientPoint;
 
-class CWorldSoundSet {
+class CAmbientSoundMgr {
 public:
-    i32 Init(SoundCueRegistry* cueRegistry, i32 masterVolume);
+    i32 Init(CSoundMgr* cueRegistry, i32 masterVolume);
     void Teardown();
     void SetMasterVolume(i32 masterVolume);
     void Stop();
@@ -23,8 +23,8 @@ public:
     void SetEnabled(b32 enabled);
     void SetListenerPosition(i32 x, i32 y);
     void Deactivate();
-    CWorldSoundSet();
-    ~CWorldSoundSet();
+    CAmbientSoundMgr();
+    ~CAmbientSoundMgr();
 
     CAmbientSound* CreateAmbientFromKey(
         const char* key,
@@ -34,7 +34,7 @@ public:
         i32 unused
     );
     CAmbientSound* CreateAmbientFromSound(
-        SoundBuffer* sound,
+        CDirectSoundBuffer* sound,
         i32 volumeLevel,
         RECT* region,
         i32 volumeScale,
@@ -48,7 +48,7 @@ public:
         i32 unused
     );
     CAmbientPosSound* CreatePositionedFromSound(
-        SoundBuffer* sound,
+        CDirectSoundBuffer* sound,
         i32 volumeLevel,
         AmbientPoint* position,
         i32 volumeScale,
@@ -56,7 +56,7 @@ public:
     );
 
     CRandomAmbientSound* CreateRandomFromSound(
-        SoundBuffer* sound,
+        CDirectSoundBuffer* sound,
         i32 volumeLevel,
         RECT* region,
         i32 volumeScale,
@@ -79,7 +79,7 @@ public:
         i32 unused
     );
 
-    SoundCueRegistry* m_cueRegistry;
+    CSoundMgr* m_cueRegistry;
     i32 m_masterVolume;
     CPtrList m_list;
     b32 m_enabled;
@@ -88,16 +88,16 @@ public:
     i32 m_listenerY;
 };
 
-inline CWorldSoundSet::CWorldSoundSet() : m_list(0xa) {
+inline CAmbientSoundMgr::CAmbientSoundMgr() : m_list(0xa) {
     m_cueRegistry = NULL;
     m_masterVolume = VOLUME_PCT_MAX;
 }
 
-inline CWorldSoundSet::~CWorldSoundSet() {
+inline CAmbientSoundMgr::~CAmbientSoundMgr() {
     Deactivate();
 }
 
-inline void CWorldSoundSet::SetEnabled(b32 enabled) {
+inline void CAmbientSoundMgr::SetEnabled(b32 enabled) {
     if (enabled != false) {
         if (m_enabled == false) {
             m_enabled = true;
@@ -111,6 +111,6 @@ inline void CWorldSoundSet::SetEnabled(b32 enabled) {
 
 extern i32 g_posSoundReq;
 
-struct CGameObject;
+class CDynamic;
 
 #endif // GRUNTZ_CWORLDSOUNDSET_H

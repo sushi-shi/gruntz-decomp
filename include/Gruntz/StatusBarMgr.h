@@ -31,10 +31,10 @@
 
 class CSBI_ImageSet;
 class CSBI_WellGoo;
-class CWarpStoneFly;
+class CFlyingWarpStone;
 class CSBI_MenuItem;
 class CSBI_GruntMachine;
-class SoundBuffer;
+class CDirectSoundBuffer;
 GZ_ENUM_BEGIN(GruntOvenSlotState)
     GRUNT_OVEN_EMPTY = 0,
     GRUNT_OVEN_COOKING = 1,
@@ -44,7 +44,7 @@ GZ_ENUM_END(GruntOvenSlotState)
 struct GruntOvenSlot {
     GruntOvenSlotState m_state;
     i32 m_frameIndex;
-    ClockInterval m_cookingClock;
+    CTimer m_cookingClock;
 };
 
 // @identity-TODO: original record spelling is unavailable.
@@ -58,7 +58,7 @@ struct StatusBarResourceSlot {
         i32 m_value;
         i32 m_counter;
     };
-    ClockInterval m_clock;
+    CTimer m_clock;
 };
 
 // @identity-TODO: original record spelling is unavailable.
@@ -69,13 +69,13 @@ struct ResourceMachineAnimation {
         i32 m_value;
         i32 m_counter;
     };
-    ClockInterval m_clock;
+    CTimer m_clock;
 };
 
 class CSBI_SideTab;
 class CSBI_StatzTabArrow;
 class CSBI_WarlordHead;
-class CWarpStoneFly;
+class CFlyingWarpStone;
 
 const i32 s_gruntOvenReadyFrame = 0x1a;
 
@@ -98,15 +98,15 @@ GZ_ENUM_CONST_END(GruntWellPct)
         (list).RemoveAll();                                                                        \
     }
 
-class CStatusBarMgr {
+class CGruntzStatusBar {
     inline b32 BeginGruntPlacement(i32 slot);
 
 public:
-    CStatusBarMgr();
+    CGruntzStatusBar();
     i32 BuildSideTabs();
 
     RVA(0x000c8980, 0x64)
-    ~CStatusBarMgr() {
+    ~CGruntzStatusBar() {
         Teardown();
     }
 
@@ -138,7 +138,7 @@ public:
 
     i32 BuildLevelOverlay();
     i32 PrepareNextResource();
-    i32 Initialize(CGameWorld* world);
+    i32 Initialize(CWap* world);
     i32 Render();
     i32 HandleClick(i32 mouseFlags, i32 screenX, i32 screenY);
     i32 UpdateStatusBar(i32 deltaMs);
@@ -156,7 +156,7 @@ public:
 
     void ResetConveyorBelts();
 
-    i32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 
     i32 GetNextResourcePickup();
     i32 SetUnitSampleMode(i32 unitIndex, StatusSampleMode sampleMode);
@@ -177,8 +177,8 @@ public:
     i32 SetGameTabContent(GameTabContent content, b32 forceReload);
     i32 ClearButtonHighlights(StatusBarTab idx);
     i32 HitTestSideTabs(i32 screenX, i32 screenY);
-    i32 Serialize(CFileMemBase* s);
-    i32 Deserialize(CFileMemBase* s);
+    i32 Serialize(CArchiver* s);
+    i32 Deserialize(CArchiver* s);
 
     i32 HandleDoubleClick(i32 keyFlags, i32 screenX, i32 screenY);
 
@@ -227,9 +227,9 @@ public:
     StatusBarDock m_position;
     StatusBarDock m_restorePosition;
 
-    class CWwdSpriteObject* m_collapsedSprite;
+    class CSprite* m_collapsedSprite;
 
-    CGameWorld* m_world;
+    CWap* m_world;
 
     RECT m_barRect;
     i32 m_redrawFrames;
@@ -270,8 +270,8 @@ public:
 
     // @identity-TODO: constructor and SerializeClockPair prove both clock objects;
     // only m_reserved2b0 is additionally reset, and neither drives a status-bar action.
-    ClockInterval m_reserved2a0;
-    ClockInterval m_reserved2b0;
+    CTimer m_reserved2a0;
+    CTimer m_reserved2b0;
 
     StatusBarResourceSlot m_conveyorSlots[3];
     CSBI_ImageSet* m_conveyorSprites[3];
@@ -294,13 +294,13 @@ public:
     CSBI_ImageSet* m_resourceSlotSprites[12];
     SbiBeltPhase m_resourceDeliveryPhase;
     i32 m_deliveryPickupType;
-    ClockInterval m_resourceDeliveryClock;
+    CTimer m_resourceDeliveryClock;
     CSBI_ImageSet* m_deliveryItemDisplay;
     // @identity-TODO: unaccessed word required by m_grinderState's retail offset.
     char m_pad4e4[0x4e8 - 0x4e4];
     SbiFallingItemState m_grinderState;
     i32 m_grinderPickupType;
-    ClockInterval m_grinderClock;
+    CTimer m_grinderClock;
     CSBI_ImageSet* m_grinderItemDisplay;
     RECT m_grinderItemRect;
     RECT m_deliveryItemRect;
@@ -326,24 +326,24 @@ public:
     }
 
     b32 m_layoutLocked;
-    CWarpStoneFly* m_warpStoneFly;
+    CFlyingWarpStone* m_warpStoneFly;
     b32 m_levelOverlayActive;
     b32 m_quitConfirmationActive;
     DestructWarningState m_destructWarningState;
     DestructButtonFrame m_destructButtonFrame;
-    ClockInterval m_destructWarningClock;
+    CTimer m_destructWarningClock;
     CSBI_ImageSet* m_destructButtonImage;
     b32 m_destructButtonLocked;
     b32 m_observerTabAvailable;
     i32 m_randomRewardThresholds[38];
     i32 m_displayHeight;
-    SoundBuffer* m_destructWarningSound;
+    CDirectSoundBuffer* m_destructWarningSound;
 
     CSBI_WarlordHead* m_multiplayerHeadButtons[4];
     i32 m_multiplayerPlayerIndex;
 };
 
-inline CStatusBarMgr::CStatusBarMgr() {
+inline CGruntzStatusBar::CGruntzStatusBar() {
     m_statzTabButton = NULL;
     m_resourceTabButton = NULL;
     m_gruntzTabButton = NULL;

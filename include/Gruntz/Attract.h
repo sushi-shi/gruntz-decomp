@@ -9,7 +9,7 @@
 #include <Ints.h>
 
 class CRezMgr;
-struct SoundCue;
+class CSound;
 
 class CGruntzMgr;
 
@@ -38,7 +38,7 @@ public:
     virtual b32 OnLButtonDown(i32 keyFlags, i32 x, i32 y) OVERRIDE;
 
     u32 m_titleCountdownMs;
-    SoundCue* m_titleCue;
+    CSound* m_titleCue;
     b32 m_titleCueEnabled;
 };
 

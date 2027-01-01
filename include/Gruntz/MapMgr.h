@@ -12,15 +12,15 @@
 struct BrickzCell;
 struct BrickzCellNode;
 struct BrickzNode;
-class CGameWorld;
+class CWap;
 struct tagRECT;
 
-class CFileMemBase;
+class CArchiver;
 
-class CBrickzNodePool {
+class CPathList {
 public:
-    CBrickzNodePool();
-    ~CBrickzNodePool();
+    CPathList();
+    ~CPathList();
     i32 Allocate(u32 count);
     void Free();
     inline BrickzNode* Pop();
@@ -31,10 +31,10 @@ public:
     u32 m_count;
 };
 
-class CBrickzCellNodePool {
+class CClosedList {
 public:
-    CBrickzCellNodePool();
-    ~CBrickzCellNodePool();
+    CClosedList();
+    ~CClosedList();
     i32 Allocate(u32 count);
     void Free();
     inline BrickzCellNode* Pop();
@@ -52,10 +52,9 @@ public:
     ~CMapMgr();
 
     virtual void Reset();
-    virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    virtual i32 Save(CFileMemBase*);
-    virtual i32 Load(CFileMemBase*);
+    virtual i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    virtual i32 Save(CArchiver*);
+    virtual i32 Load(CArchiver*);
 
     virtual i32 FindPath(
         i32 startX,
@@ -143,8 +142,8 @@ public:
     Coord m_start;
     Coord m_goal;
 
-    CBrickzNodePool m_nodePool;
-    CBrickzCellNodePool m_cellNodePool;
+    CPathList m_nodePool;
+    CClosedList m_cellNodePool;
     void (*m_stepCb)();
     i32 m_edgeMask;
     i32 m_blockedMask;
@@ -155,7 +154,7 @@ public:
     RECT m_bounds;
     i32 m_gridW;
     i32 m_gridH;
-    CGameWorld* m_attrMgr;
+    CWap* m_attrMgr;
 };
 
 #define RESET_MAP_ARRAY_STORAGE                                                                    \

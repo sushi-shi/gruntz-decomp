@@ -27,7 +27,7 @@ void SetDInputReportModes(b32 log, b32 msgBox, b32 beep, b32 third) {
 }
 
 RVA(0x00133590, 0x5be)
-void DirectInputMgr2::GetErrorString(char* file, i32 line, i32 hr) {
+void CDirectInputMgr::GetErrorString(char* file, i32 line, i32 hr) {
     char szCode[64];
     char szMsg[256];
     char szLine[512];

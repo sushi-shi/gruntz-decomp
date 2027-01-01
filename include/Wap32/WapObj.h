@@ -41,7 +41,7 @@ GZ_ENUM_CONST_BEGIN(WapObjId)
     WAPOBJ_ID_NONE = -1
 GZ_ENUM_CONST_END(WapObjId)
 
-class CGameWorld;
+class CWap;
 
 class CWapObj : public CObject {
 public:
@@ -52,7 +52,7 @@ public:
 
     i32 m_id;
     i32 m_flags;
-    CGameWorld* m_world;
+    CWap* m_world;
 
     virtual ~CWapObj() OVERRIDE {
         m_id = WAPOBJ_ID_NONE;
@@ -64,18 +64,18 @@ public:
         m_world = NULL;
     }
 
-    CWapObj(CGameWorld* owner, i32 id, i32 flags);
+    CWapObj(CWap* owner, i32 id, i32 flags);
 
     enum ENoSeed {
         NO_SEED
     };
-    CWapObj(CGameWorld* owner, i32 id, i32 flags, ENoSeed) {
+    CWapObj(CWap* owner, i32 id, i32 flags, ENoSeed) {
         m_id = id;
         m_flags = flags;
         m_world = owner;
     }
 
-    CWapObj(i32 id, CGameWorld* owner) {
+    CWapObj(i32 id, CWap* owner) {
         m_id = id;
         m_flags = 0;
         m_world = owner;
@@ -89,7 +89,7 @@ public:
         m_flags &= ~flags;
     }
 
-    CGameWorld* GetWorld() const {
+    CWap* GetWorld() const {
         return m_world;
     }
 };

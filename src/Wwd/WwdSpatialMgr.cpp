@@ -70,7 +70,7 @@ i32 CWwdSpatialMgr::ActivateKeepActiveFromGrid(CWwdGrid* grid) {
     i32 count = 0;
     CWwdGridIter it;
     for (WwdRegion* obj = it.Start(grid, 0); obj != NULL; obj = it.GetNext()) {
-        CGameObject* record = obj->m_object;
+        CDynamic* record = obj->m_object;
         if (HAS(static_cast<WwdGameObjectFlags>(record->m_flags),
                 WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE)
             || HAS(
@@ -121,7 +121,7 @@ i32 CWwdSpatialMgr::DeactivateOutside(i32 centerX, i32 centerY) {
                 || centerY < m_levelBounds.top - 0xdc || centerY > m_levelBounds.bottom + 0xdc) {
                 if (HAS(static_cast<WwdGameObjectFlags>(obj->m_flags),
                         WWD_GAME_OBJECT_FLAG_DISPATCH_OBJECT_REMOVED)) {
-                    CLogicRecord* record = obj->GetLogicRecord();
+                    CLogic* record = obj->GetLogicRecord();
                     record->SetLogicEvent(ACT_OBJECT_REMOVED);
                     record->Dispatch(obj);
                 }
@@ -238,7 +238,7 @@ i32 CWwdSpatialMgr::ActivateObjectsFromGrid(CWwdGrid* grid) {
     CWwdGridIter regionIterator;
     for (WwdRegion* region = regionIterator.Start(grid, 0); region != NULL;
          region = regionIterator.GetNext()) {
-        CGameObject* object = region->m_object;
+        CDynamic* object = region->m_object;
         m_activeGroup->InsertSorted(object, 1);
         grid->Remove(region);
         ++activatedCount;
@@ -249,7 +249,7 @@ i32 CWwdSpatialMgr::ActivateObjectsFromGrid(CWwdGrid* grid) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00168a20, 0x46)
-i32 CWwdSpatialMgr::ForEach(void(__cdecl* cb)(CGameObject*)) {
+i32 CWwdSpatialMgr::ForEach(void(__cdecl* cb)(CDynamic*)) {
     if (cb == NULL) {
         return 0;
     }
@@ -260,7 +260,7 @@ i32 CWwdSpatialMgr::ForEach(void(__cdecl* cb)(CGameObject*)) {
 }
 
 RVA(0x00168a70, 0x73)
-i32 CWwdSpatialMgr::ForEachGrid(CWwdGrid* grid, void(__cdecl* cb)(CGameObject*)) {
+i32 CWwdSpatialMgr::ForEachGrid(CWwdGrid* grid, void(__cdecl* cb)(CDynamic*)) {
     i32 count = 0;
     CWwdGridIter it;
     for (WwdRegion* obj = it.Start(grid, 0); obj != NULL; obj = it.GetNext()) {
@@ -273,7 +273,7 @@ i32 CWwdSpatialMgr::ForEachGrid(CWwdGrid* grid, void(__cdecl* cb)(CGameObject*))
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00168af0, 0x6d)
-CGameObject* CWwdSpatialMgr::GetFirstObject() {
+CDynamic* CWwdSpatialMgr::GetFirstObject() {
     m_iterationGrid = m_defaultRegionGrid;
     WwdRegion* n = m_iter.Start(m_defaultRegionGrid, 0);
     if (n) {
@@ -296,7 +296,7 @@ CGameObject* CWwdSpatialMgr::GetFirstObject() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00168b60, 0x85)
-CGameObject* CWwdSpatialMgr::GetNextObject() {
+CDynamic* CWwdSpatialMgr::GetNextObject() {
     if (m_iterationGrid == NULL) {
         return NULL;
     }

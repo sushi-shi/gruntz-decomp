@@ -5,7 +5,7 @@
 
 #include <Ints.h>
 
-struct CGameObject;
+class CDynamic;
 
 extern i32 g_wwdObjIdCounter;
 

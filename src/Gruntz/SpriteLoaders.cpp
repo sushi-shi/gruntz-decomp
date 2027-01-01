@@ -94,14 +94,14 @@ i32 CLevelTimer::Tick(i32 elapsedMs) {
         ls->m_levelTimeExpired = true;
         ls->m_messageBlinkTimer.Start(0x1f4);
         g_gameReg->GetTriggerMgr()->StartPlayerDefeatSequence(g_curPlayer);
-        GruntzPlayer* slot = &g_gameReg->GetPlayer(g_curPlayer);
+        CPlayerSlot* slot = &g_gameReg->GetPlayer(g_curPlayer);
         if (slot != NULL) {
             slot->SetEliminated(true);
         }
         i32 key = g_gameReg->GetPlayer(0).GetWarlordObjectId();
         if (key != 0) {
-            CGameObject* obj = NULL;
-            CGameObject* hit = NULL;
+            CDynamic* obj = NULL;
+            CDynamic* hit = NULL;
             if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(key, obj)) {
                 hit = obj;
             }
@@ -115,8 +115,8 @@ i32 CLevelTimer::Tick(i32 elapsedMs) {
     if (static_cast<u32>(v) < 0xea60) {
         i32 key = g_gameReg->GetPlayer(0).GetWarlordObjectId();
         if (key != 0) {
-            CGameObject* obj = NULL;
-            CGameObject* hit = NULL;
+            CDynamic* obj = NULL;
+            CDynamic* hit = NULL;
             if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(key, obj)) {
                 hit = obj;
             }
@@ -151,7 +151,7 @@ i32 CLevelTimer::Tick(i32 elapsedMs) {
 }
 
 RVA(0x0009bfa0, 0xb4)
-i32 CLevelTimer::Draw(CRenderBuffer* target, b32 forceVisible) {
+i32 CLevelTimer::Draw(CVirtPage* target, b32 forceVisible) {
     if (!m_running) {
         return 1;
     }
@@ -212,7 +212,7 @@ void CLevelTimer::AddTime(i32 minutes, i32 seconds) {
 
 RVA(0x0009c1c0, 0xdb)
 i32 CLevelTimer::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
@@ -242,11 +242,11 @@ i32 CLevelTimer::SerializeDispatch(
 }
 
 RVA(0x0009c2e0, 0x2b6)
-i32 CLevelTimer::Serialize(CFileMemBase* ar) {
+i32 CLevelTimer::Serialize(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
-    CGameWorld* mgr = g_gameReg->World();
+    CWap* mgr = g_gameReg->World();
     if (mgr == NULL) {
         return 0;
     }

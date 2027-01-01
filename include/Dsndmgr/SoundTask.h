@@ -11,7 +11,7 @@ GZ_ENUM_CONST_BEGIN(SoundTaskTag)
     SOUND_TASK_TAG_ALL = 0xffff
 GZ_ENUM_CONST_END(SoundTaskTag)
 
-class SoundBuffer;
+class CDirectSoundBuffer;
 
 struct SoundTask : public CBaseListItem {
     virtual i32 Tick(i32 timestampMs) = 0;
@@ -23,7 +23,7 @@ struct SoundTask : public CBaseListItem {
     u32 GetTag() const {
         return m_tag;
     }
-    SoundBuffer* GetBuffer() const {
+    CDirectSoundBuffer* GetBuffer() const {
         return m_buffer;
     }
     b32 GetStopAndRewind() const {
@@ -31,10 +31,10 @@ struct SoundTask : public CBaseListItem {
     }
 
     u32 m_tag;
-    SoundBuffer* m_buffer;
+    CDirectSoundBuffer* m_buffer;
     b32 m_stopAndRewind;
 
-    SoundTask(u32 tag, SoundBuffer* buffer, b32 stopAndRewind)
+    SoundTask(u32 tag, CDirectSoundBuffer* buffer, b32 stopAndRewind)
         : m_tag(tag), m_buffer(buffer), m_stopAndRewind(stopAndRewind) {}
 
     RVA(0x00137330, 0x7)
@@ -42,7 +42,7 @@ struct SoundTask : public CBaseListItem {
 };
 
 struct SoundTaskList : public CLTList<SoundTask> {
-    void RemoveMatching(SoundBuffer* buffer, u32 tag);
+    void RemoveMatching(CDirectSoundBuffer* buffer, u32 tag);
 };
 
 #endif // DSNDMGR_SOUNDTASK_H

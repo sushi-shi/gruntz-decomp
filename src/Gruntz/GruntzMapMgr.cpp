@@ -16,7 +16,7 @@
 
 RVA(0x00082430, 0x161)
 i32 CGruntzMapMgr::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload

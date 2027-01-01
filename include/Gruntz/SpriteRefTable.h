@@ -46,7 +46,7 @@ inline CGruntPalette::CGruntPalette() {
 
 class CShadeTableCache;
 
-class CGameWorld;
+class CWap;
 
 class CRezMgr;
 class CGruntPaletteTable {
@@ -54,7 +54,7 @@ public:
     CGruntPaletteTable();
     ~CGruntPaletteTable();
 
-    i32 Init(CShadeTableCache* cache, CGameWorld* holder);
+    i32 Init(CShadeTableCache* cache, CWap* holder);
 
     void Reset();
 
@@ -84,7 +84,7 @@ public:
     i32 BuildToolToyColorTable(CRezMgr* src);
 
     CShadeTableCache* m_shadeCache;
-    CGameWorld* m_spriteMgrHolder;
+    CWap* m_spriteMgrHolder;
     CGruntPalette* m_toolPalettes[TINT_COUNT];
     CGruntPalette* m_toyPalettes[TINT_COUNT];
     b32 m_built;

@@ -13,7 +13,7 @@ DATA(0x00253c5c)
 HMDIDRIVER g_ailMidiDriver = NULL;
 
 RVA(0x00138490, 0x5e)
-i32 MidiManager::Initialize(HINSTANCE instanceHandle, HWND ownerWindow, b32 disableMidi) {
+i32 CMidiMgr::Initialize(HINSTANCE instanceHandle, HWND ownerWindow, b32 disableMidi) {
     m_instanceHandle = instanceHandle;
     m_ownerWindow = ownerWindow;
     m_currentSequence = NULL;
@@ -32,7 +32,7 @@ i32 MidiManager::Initialize(HINSTANCE instanceHandle, HWND ownerWindow, b32 disa
 }
 
 RVA(0x001384f0, 0x3b)
-void MidiManager::Shutdown() {
+void CMidiMgr::Shutdown() {
     ClearSequences();
     if (m_currentSequence != NULL) {
         m_currentSequence->End();
@@ -45,7 +45,7 @@ void MidiManager::Shutdown() {
 }
 
 RVA(0x00138530, 0xa2)
-void MidiManager::ClearSequences() {
+void CMidiMgr::ClearSequences() {
     if (m_currentSequence != NULL) {
         m_currentSequence->End();
     }
@@ -65,7 +65,7 @@ void MidiManager::ClearSequences() {
 }
 
 RVA(0x001385e0, 0x85)
-MidiSequence* MidiManager::LoadFile(const char* path, const char* name) {
+MidiSequence* CMidiMgr::LoadFile(const char* path, const char* name) {
     if (m_midiAvailable == false) {
         return NULL;
     }
@@ -79,7 +79,7 @@ MidiSequence* MidiManager::LoadFile(const char* path, const char* name) {
 }
 
 RVA(0x00138670, 0x8a)
-MidiSequence* MidiManager::LoadBuffer(const void* data, u32 dataBytes, const char* name) {
+MidiSequence* CMidiMgr::LoadBuffer(const void* data, u32 dataBytes, const char* name) {
     if (m_midiAvailable == false) {
         return NULL;
     }
@@ -93,7 +93,7 @@ MidiSequence* MidiManager::LoadBuffer(const void* data, u32 dataBytes, const cha
 }
 
 RVA(0x00138700, 0x2d)
-void MidiManager::RegisterSequence(MidiSequence* sequence) {
+void CMidiMgr::RegisterSequence(MidiSequence* sequence) {
     if (sequence == NULL) {
         return;
     }
@@ -107,7 +107,7 @@ void MidiManager::RegisterSequence(MidiSequence* sequence) {
 }
 
 RVA(0x00138730, 0x41)
-MidiSequence* MidiManager::FindSequence(const char* name) {
+MidiSequence* CMidiMgr::FindSequence(const char* name) {
     if (!IsInitialized()) {
         return NULL;
     }
@@ -125,7 +125,7 @@ MidiSequence* MidiManager::FindSequence(const char* name) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00138780, 0x5b)
-i32 MidiManager::LoadAndPlayFile(const char* path, b32 looping, const char* name) {
+i32 CMidiMgr::LoadAndPlayFile(const char* path, b32 looping, const char* name) {
     if (m_midiAvailable == false) {
         return 0;
     }
@@ -144,7 +144,7 @@ i32 MidiManager::LoadAndPlayFile(const char* path, b32 looping, const char* name
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001387e0, 0x60)
-i32 MidiManager::LoadAndPlayBuffer(const void* data, u32 dataBytes, b32 looping, const char* name) {
+i32 CMidiMgr::LoadAndPlayBuffer(const void* data, u32 dataBytes, b32 looping, const char* name) {
     if (m_midiAvailable == false) {
         return 0;
     }
@@ -161,7 +161,7 @@ i32 MidiManager::LoadAndPlayBuffer(const void* data, u32 dataBytes, b32 looping,
 }
 
 RVA(0x00138840, 0x56)
-i32 MidiManager::PlaySequence(const char* name, b32 looping) {
+i32 CMidiMgr::PlaySequence(const char* name, b32 looping) {
     if (m_midiAvailable == false) {
         return 0;
     }
@@ -178,7 +178,7 @@ i32 MidiManager::PlaySequence(const char* name, b32 looping) {
 }
 
 RVA(0x001388a0, 0x18)
-void MidiManager::EndAndClearCurrent() {
+void CMidiMgr::EndAndClearCurrent() {
     if (m_currentSequence != NULL) {
         m_currentSequence->End();
         m_currentSequence = NULL;
@@ -186,7 +186,7 @@ void MidiManager::EndAndClearCurrent() {
 }
 
 RVA(0x001388c0, 0x2a)
-i32 MidiManager::RestartCurrent(b32 looping) {
+i32 CMidiMgr::RestartCurrent(b32 looping) {
     if (m_currentSequence == NULL) {
         return 0;
     }
@@ -195,7 +195,7 @@ i32 MidiManager::RestartCurrent(b32 looping) {
 }
 
 RVA(0x001388f0, 0xf)
-i32 MidiManager::PauseCurrent() {
+i32 CMidiMgr::PauseCurrent() {
     if (m_currentSequence == NULL) {
         return 0;
     }
@@ -203,7 +203,7 @@ i32 MidiManager::PauseCurrent() {
 }
 
 RVA(0x00138900, 0x19)
-i32 MidiManager::ResumeCurrent(i32 resumeAll) {
+i32 CMidiMgr::ResumeCurrent(i32 resumeAll) {
     if (m_currentSequence == NULL) {
         return 0;
     }
@@ -211,7 +211,7 @@ i32 MidiManager::ResumeCurrent(i32 resumeAll) {
 }
 
 RVA(0x00138920, 0xf)
-i32 MidiManager::EndCurrent() {
+i32 CMidiMgr::EndCurrent() {
     if (m_currentSequence == NULL) {
         return 0;
     }
@@ -221,7 +221,7 @@ i32 MidiManager::EndCurrent() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00138930, 0xf)
-i32 MidiManager::RestartCurrentIfIdle() {
+i32 CMidiMgr::RestartCurrentIfIdle() {
     if (m_currentSequence == NULL) {
         return 0;
     }
@@ -229,10 +229,10 @@ i32 MidiManager::RestartCurrentIfIdle() {
 }
 
 RVA(0x00138940, 0x3)
-void MidiManager::HandleMciNotify(WPARAM notifyCode, LPARAM deviceId) {}
+void CMidiMgr::HandleMciNotify(WPARAM notifyCode, LPARAM deviceId) {}
 
 RVA(0x00138950, 0x70)
-i32 MidiManager::SetMasterVolume(i32 volumePct) {
+i32 CMidiMgr::SetMasterVolume(i32 volumePct) {
     if (g_ailMidiDriver == NULL) {
         return 0;
     }
@@ -241,7 +241,7 @@ i32 MidiManager::SetMasterVolume(i32 volumePct) {
 }
 
 RVA(0x001389c0, 0x47)
-i32 MidiManager::GetMasterVolume() {
+i32 CMidiMgr::GetMasterVolume() {
     if (g_ailMidiDriver == NULL) {
         return VOLUME_PCT_MAX;
     }

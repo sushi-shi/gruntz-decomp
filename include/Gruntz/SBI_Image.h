@@ -11,8 +11,8 @@
 
 #include <stddef.h>
 
-class CGameWorld;
-class CStatusBarMgr;
+class CWap;
+class CGruntzStatusBar;
 class CImage;
 
 class CSBI_RectOnly : public CStatusBarItem {
@@ -21,8 +21,8 @@ public:
     virtual ~CSBI_RectOnly() OVERRIDE;
 
     virtual b32 Setup(
-        CStatusBarMgr* owner,
-        CGameWorld* world,
+        CGruntzStatusBar* owner,
+        CWap* world,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,
@@ -43,15 +43,15 @@ public:
     CSBI_Image();
     virtual ~CSBI_Image() OVERRIDE;
 
-    virtual b32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    virtual b32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
     virtual void Reset() OVERRIDE;
     virtual b32 Refresh(i32 deltaMs) OVERRIDE;
     virtual b32 Render() OVERRIDE;
 
     virtual b32 SetupImage(
-        CStatusBarMgr* owner,
-        CGameWorld* world,
+        CGruntzStatusBar* owner,
+        CWap* world,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,

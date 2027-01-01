@@ -25,30 +25,30 @@
 #include <Gruntz/ViewportResizeMode.h>
 #include <Wwd/WwdObjectType.h>
 
-class MidiManager;
+class CMidiMgr;
 class MidiSequence;
 class CGameStats;
-class CChatBox;
-class CGameText;
-class CWorldSoundSet;
-class CVoiceManager;
-class CGruntzCmdMgr;
+class CGruntzChatBox;
+class CChatMgr;
+class CAmbientSoundMgr;
+class CVoiceMgr;
+class CCommandMgr;
+class CGruntMgr;
+class CGruntzStatusBar;
+class CMiniMap;
 class CTriggerMgr;
-class CStatusBarMgr;
-class CMinimap;
-class CTileTriggerContainer;
-struct CGameObject;
-class CWwdSpriteObject;
+class CDynamic;
+class CSprite;
 
 class CMulti;
 
-class CFileMemBase;
+class CArchiver;
 
 class CImage;
 
 class CImageSet;
 
-class GruntzPlayer;
+class CPlayerSlot;
 
 class CPlay : public CState {
 public:
@@ -57,9 +57,9 @@ public:
     inline void SetCompletedFinalLevel(b32 completed);
     inline void SetReturningToMenu(b32 returning);
     inline void SetInitialFramePending(b32 pending);
-    inline void ResetAssetLoadState(GruntzPlayer* player);
+    inline void ResetAssetLoadState(CPlayerSlot* player);
 
-    CTileTriggerContainer* GetTileTriggers() const {
+    CTriggerMgr* GetTileTriggers() const {
         return m_tileTriggers;
     }
 
@@ -291,11 +291,11 @@ public:
 
     i32 LoadRequiredCharacterAssets(CMulti* multiplayerSession, i32* loadedAssetGroups);
 
-    i32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    i32 SerializeHeader(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    i32 SavePlayState(CFileMemBase* ar);
-    i32 LoadPlayState(CFileMemBase* ar);
+    i32 SerializeHeader(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 SavePlayState(CArchiver* ar);
+    i32 LoadPlayState(CArchiver* ar);
 
     // @identity-TODO: only CString construction/destruction identifies this member;
     // the following unaccessed word preserves m_returnToMenuOnComplete's retail offset.
@@ -313,11 +313,11 @@ public:
     i32 m_packetsSent;
     i32 m_rngSeed;
 
-    CStatusBarMgr* m_statusBar;
+    CGruntzStatusBar* m_statusBar;
 
-    CChatBox* m_chatBox;
+    CGruntzChatBox* m_chatBox;
 
-    CTileTriggerContainer* m_tileTriggers;
+    CTriggerMgr* m_tileTriggers;
     b32 m_statusBarDragActive;
     b32 m_dragInProgress;
     // @identity-TODO: initialized and save-streamed, but never used by play logic.
@@ -330,12 +330,12 @@ public:
     b32 m_selectionDragActive;
     RECT m_selectionRect;
 
-    CMinimap* m_minimap;
-    ClockInterval m_carriedGruntVoiceTimer;
+    CMiniMap* m_minimap;
+    CTimer m_carriedGruntVoiceTimer;
 
-    ClockInterval m_introMusicTimer;
+    CTimer m_introMusicTimer;
     b32 m_introMusicComplete;
-    ClockInterval m_syncTiming;
+    CTimer m_syncTiming;
     Coord m_tileClick;
     b32 m_gruntPlacementActive;
     b32 m_pickupPlacementActive;
@@ -350,7 +350,7 @@ public:
 
     CPtrArray m_placedObjectCells[4];
     CLevelTimer* m_levelTimer;
-    ClockInterval m_messageBlinkTimer;
+    CTimer m_messageBlinkTimer;
     b32 m_messageBlinkVisible;
     i32 m_lastMessageId;
     CString m_messageText;
@@ -360,10 +360,10 @@ public:
     POINT m_pathPreviewDestination;
     i16 m_pathPreviewColor;
 
-    ClockInterval m_tinyViewportCurseTimer;
-    ClockInterval m_darknessCurseTimer;
-    ClockInterval m_monitorCurseTimer;
-    ClockInterval m_randomColorsCurseTimer;
+    CTimer m_tinyViewportCurseTimer;
+    CTimer m_darknessCurseTimer;
+    CTimer m_monitorCurseTimer;
+    CTimer m_randomColorsCurseTimer;
     b32 m_tinyViewportCurseActive;
     b32 m_darknessCurseActive;
     b32 m_monitorCurseActive;
@@ -373,7 +373,7 @@ public:
 
     CPtrArray m_cameraBookmarks;
     i32 m_cameraBookmarkIndex;
-    ClockInterval m_defeatCountdownTiming;
+    CTimer m_defeatCountdownTiming;
     b32 m_defeatCountdownActive;
     i32 m_scrollEdgeActive;
     i32 m_scrollEdgeLock;
@@ -388,7 +388,7 @@ public:
     i32 m_cursorFrameCountdownMs;
     i32 m_cursorFrameIndex;
 
-    CWwdSpriteObject* m_cursorSnapSprite;
+    CSprite* m_cursorSnapSprite;
     b32 m_cursorAnimationActive;
     b32 m_loadingScreenVisible;
     b32 m_playerCommandPending;
@@ -403,7 +403,7 @@ public:
     i32 m_focusPlayerIndex;
     MidiSequence* m_savedMusicSequence;
 
-    i32 SaveUnderAndDrawCursor(CRenderBuffer* pair);
+    i32 SaveUnderAndDrawCursor(CVirtPage* pair);
     i32 LoadCursorSprites(i32 cursorId, b32 targetValid);
     i32 LoadScrollSpeedOptions();
     i32 SetGruntTypeAssetsLoaded(
@@ -445,15 +445,8 @@ void StartScreenShake(
 CString GetColorName(i32 colorIdx, b32 upper);
 CString GetDifficultyName(i32 diffIdx, b32 upper);
 
-i32 LayerBlitFrame(
-    CGameWorld* surfaceMgr,
-    CImage* src,
-    i32 x,
-    i32 y,
-    b32 useFront,
-    b32 useColorKey
-);
-void UpdateMgrScroll(CGruntzMgr* pm, CStatusBarMgr* bar, b32 snapFlag);
+i32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b32 useColorKey);
+void UpdateMgrScroll(CGruntzMgr* pm, CGruntzStatusBar* bar, b32 snapFlag);
 void Cmd_ResetScroll();
 i32 InitializeLevelArea(i32 levelIndex);
 void ActiveWait(u32 ms);

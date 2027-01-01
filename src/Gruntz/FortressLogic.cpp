@@ -105,57 +105,57 @@ RVA_DYNINIT(0x0003d260, 0x5, s_gruntDirCenter)
 RVA_DYNINIT(0x0003d280, 0x1a, s_gruntDirCenter)
 
 RVA(0x0003d2b0, 0xf1)
-i32 DispatchGruntStartingPointLogic(CGameObject* owner) {
+i32 DispatchGruntStartingPointLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntStartingPoint)
 }
 
 RVA(0x0003d3f0, 0xf1)
-i32 DispatchExitTriggerLogic(CGameObject* owner) {
+i32 DispatchExitTriggerLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CExitTrigger)
 }
 
 RVA(0x0003d530, 0xf1)
-i32 DispatchGruntCreationPointLogic(CGameObject* owner) {
+i32 DispatchGruntCreationPointLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntCreationPoint)
 }
 
 RVA(0x0003d670, 0xf1)
-i32 DispatchWormholeLogic(CGameObject* owner) {
+i32 DispatchWormholeLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CWormhole)
 }
 
 RVA(0x0003d7b0, 0xf1)
-i32 DispatchGruntPuddleLogic(CGameObject* owner) {
+i32 DispatchGruntPuddleLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntPuddle)
 }
 
 RVA(0x0003d8f0, 0xf1)
-i32 DispatchTeleporterLogic(CGameObject* owner) {
+i32 DispatchTeleporterLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTeleporter)
 }
 
 RVA(0x0003da30, 0xf1)
-i32 DispatchSecretTeleporterTriggerLogic(CGameObject* owner) {
+i32 DispatchSecretTeleporterTriggerLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CSecretTeleporterTrigger)
 }
 
 RVA(0x0003db70, 0xf4)
-i32 DispatchWarlordLogic(CGameObject* owner) {
+i32 DispatchWarlordLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CWarlord)
 }
 
 RVA(0x0003dcb0, 0xf1)
-i32 DispatchFortressFlagLogic(CGameObject* owner) {
+i32 DispatchFortressFlagLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CFortressFlag)
 }
 
 RVA(0x0003ddf0, 0xf1)
-i32 DispatchSecretLevelTriggerLogic(CGameObject* owner) {
+i32 DispatchSecretLevelTriggerLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CSecretLevelTrigger)
 }
 
 RVA(0x0003df30, 0x161)
-CGruntStartingPoint::CGruntStartingPoint(CGameObject* obj)
+CGruntStartingPoint::CGruntStartingPoint(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_EXIT");
     SET_ANIMATION_ACT("A");
@@ -189,7 +189,7 @@ i32 CGruntStartingPoint::Idle() {
 }
 
 RVA(0x0003e520, 0x1fd)
-CGruntCreationPoint::CGruntCreationPoint(CGameObject* obj)
+CGruntCreationPoint::CGruntCreationPoint(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     m_object->SetSortKey(SORTKEY_GRUNT_CREATION);
@@ -215,10 +215,10 @@ CGruntCreationPoint::CGruntCreationPoint(CGameObject* obj)
 
 RVA(0x0003e7a0, 0xd7)
 b32 CGruntCreationPoint::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode != SERIAL_SAVE && mode == SERIAL_POSTLOAD) {
@@ -268,8 +268,7 @@ i32 CGruntCreationPoint::AdvanceAnim() {
 
 // @early-stop
 RVA(0x0003ecf0, 0x292)
-CExitTrigger::CExitTrigger(CGameObject* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SET_ANIMATION_ACT("A");
     CENTER_OBJECT_ON_TILE(m_object);
@@ -277,7 +276,7 @@ CExitTrigger::CExitTrigger(CGameObject* obj)
     SET_OBJECT_AREA(1)
     SwitchAnimationByName("GAME_CYCLE100", 0);
     m_warlordLogic = NULL;
-    GruntzPlayer* slot = &g_gameReg->m_players[m_object->m_smarts];
+    CPlayerSlot* slot = &g_gameReg->m_players[m_object->m_smarts];
     if (slot->m_active == false) {
         m_active = false;
         return;
@@ -285,7 +284,7 @@ CExitTrigger::CExitTrigger(CGameObject* obj)
     Coord focus = ScreenPos(m_object);
     slot->m_focusX = focus.m_x;
     slot->m_focusY = focus.m_y;
-    CGameObject* e = g_gameReg->World()->ChildGroup()->CreateSprite(
+    CDynamic* e = g_gameReg->World()->ChildGroup()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY,
@@ -301,7 +300,7 @@ CExitTrigger::CExitTrigger(CGameObject* obj)
         if (m_object->m_smarts == g_curPlayer) {
             g_gameReg->GetTriggerMgr()->m_localWarlord = m_warlordLogic;
         }
-        GruntzPlayer* slot2 = &g_gameReg->m_players[m_object->m_smarts];
+        CPlayerSlot* slot2 = &g_gameReg->m_players[m_object->m_smarts];
         if (slot2 != NULL) {
             slot2->m_warlordObjectId = e->GetObjectId();
         }
@@ -312,24 +311,24 @@ CExitTrigger::CExitTrigger(CGameObject* obj)
 // @early-stop
 RVA(0x0003f040, 0x147)
 b32 CExitTrigger::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
-    CFileMemBase* arc = ar;
+    CArchiver* arc = ar;
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM_OR_RETURN(ar, arc, mode, typeId, object)
 
-    CGameWorld* holder = g_gameReg->World();
+    CWap* holder = g_gameReg->World();
     switch (mode) {
         case SERIAL_LOAD: {
-            CGameObject* found;
+            CDynamic* found;
             i32 key;
             arc->Read(&m_active, sizeof(m_active));
             arc->Read(&key, sizeof(key));
             if (key != 0) {
                 found = NULL;
-                CGameObject* obj = NULL;
+                CDynamic* obj = NULL;
                 if (holder->ChildGroup()->LookupRegisteredObject(key, found)) {
                     obj = found;
                 }
@@ -385,13 +384,13 @@ RVA(0x0003f5f0, 0x526)
 i32 CExitTrigger::AdvanceAnim() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-        CWwdSpriteObject* trig = m_object;
+        CSprite* trig = m_object;
         g_gameReg->GetTriggerMgr()
             ->CheckWarpStoneExit(trig->m_screenX, trig->m_screenY, &trig->m_area);
     } else if (m_active != false) {
         i32 hitPlayerIndex;
         i32 hitUnitIndex;
-        CWwdSpriteObject* obj = m_object;
+        CSprite* obj = m_object;
         if (g_gameReg->GetTriggerMgr()->FindGruntInArea(
                 obj->m_screenX,
                 obj->m_screenY,
@@ -406,8 +405,8 @@ i32 CExitTrigger::AdvanceAnim() {
                 return 0;
             }
             m_active = false;
-            GruntzPlayer* loser = &g_gameReg->GetPlayer(owningPlayer);
-            GruntzPlayer* winner = &g_gameReg->GetPlayer(hitPlayerIndex);
+            CPlayerSlot* loser = &g_gameReg->GetPlayer(owningPlayer);
+            CPlayerSlot* winner = &g_gameReg->GetPlayer(hitPlayerIndex);
             if (loser != NULL) {
                 g_gameReg->ChatLog()->AddMessage(
                     loser->GetName() + " was conquered by " + winner->GetName() + "!",
@@ -424,9 +423,9 @@ i32 CExitTrigger::AdvanceAnim() {
                 m_warlordLogic->ResolveDeathAnimation();
                 m_warlordLogic = NULL;
             }
-            GruntzPlayer* claimed = &g_gameReg->GetPlayer(hitPlayerIndex);
+            CPlayerSlot* claimed = &g_gameReg->GetPlayer(hitPlayerIndex);
             if (claimed != NULL) {
-                CGameObject* warlordObj = LookupObjectById(
+                CDynamic* warlordObj = LookupObjectById(
                     g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
                     claimed->GetWarlordObjectId()
                 );
@@ -435,10 +434,10 @@ i32 CExitTrigger::AdvanceAnim() {
                     wl->ResolveJoyAnimation();
                 }
             }
-            CDDrawChildGroup* grp = g_gameReg->World()->ChildGroup();
+            CDynamicMgr* grp = g_gameReg->World()->ChildGroup();
             POSITION pos = grp->GetHeadPosition();
             while (pos != NULL) {
-                CGameObject* cur = grp->NextChild(pos);
+                CDynamic* cur = grp->NextChild(pos);
                 if (cur->GetLogicRecord()->GetDispatch() == DispatchGruntCreationPointLogic
                     && cur->GetSmarts() == owningPlayer) {
                     cur->SetSmarts(hitPlayerIndex);
@@ -467,7 +466,7 @@ i32 CExitTrigger::AdvanceAnim() {
             if (owningPlayer == g_curPlayer) {
                 g_gameReg->GetTriggerMgr()->BeginLevelFinish(FINISH_REASON_BATTLEZ_DEFEAT);
             } else {
-                GruntzPlayer* board = &g_gameReg->GetPlayer(owningPlayer);
+                CPlayerSlot* board = &g_gameReg->GetPlayer(owningPlayer);
                 if (board != NULL && board->IsHumanControlled() == false) {
                     board->GetBattlezAiController()->Deactivate();
                 }
@@ -477,7 +476,7 @@ i32 CExitTrigger::AdvanceAnim() {
             if (lostPlayer == g_curPlayer) {
                 return 0;
             }
-            GruntzPlayer* slot = &g_gameReg->GetPlayer(lostPlayer);
+            CPlayerSlot* slot = &g_gameReg->GetPlayer(lostPlayer);
             if (slot->HasJoinedRound() == false) {
                 return 0;
             }
@@ -493,10 +492,10 @@ i32 CExitTrigger::AdvanceAnim() {
                 m_warlordLogic->ResolveDeathAnimation();
                 m_warlordLogic = NULL;
             }
-            CDDrawChildGroup* grp = g_gameReg->World()->ChildGroup();
+            CDynamicMgr* grp = g_gameReg->World()->ChildGroup();
             POSITION pos = grp->GetHeadPosition();
             while (pos != NULL) {
-                CGameObject* cur = grp->NextChild(pos);
+                CDynamic* cur = grp->NextChild(pos);
                 LogicRecordDispatchFn dispatch = cur->GetLogicRecord()->GetDispatch();
                 if (dispatch == DispatchGruntCreationPointLogic
                     || dispatch == DispatchFortressFlagLogic) {
@@ -504,7 +503,7 @@ i32 CExitTrigger::AdvanceAnim() {
                         i32 x = cur->m_screenX;
                         i32 y = cur->m_screenY;
                         if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                            CWwdSpriteObject* fx = g_gameReg->World()->ChildGroup()->CreateSprite(
+                            CSprite* fx = g_gameReg->World()->ChildGroup()->CreateSprite(
                                 0,
                                 x,
                                 y,
@@ -529,7 +528,7 @@ i32 CExitTrigger::AdvanceAnim() {
 }
 
 RVA(0x0003fc70, 0x1db)
-CWormhole::CWormhole(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CWormhole::CWormhole(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     SetImageSetByName("GAME_WORMHOLE");
     SwitchAnimationByName("GAME_WORMHOLE", 0);
@@ -548,10 +547,10 @@ CWormhole::CWormhole(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE
 
 RVA(0x0003fed0, 0xa9)
 b32 CWormhole::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode == SERIAL_POSTLOAD) {
@@ -591,7 +590,7 @@ RVA(0x000403b0, 0xa5)
 i32 CWormhole::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
-    CWwdSpriteObject* g = m_wwdObject;
+    CSprite* g = m_wwdObject;
     if (!g->GetAnimationCursor().IsComplete()) {
         return 0;
     }
@@ -609,9 +608,9 @@ i32 CWormhole::Idle() {
     }
     POSITION pos = list->GetHeadPosition();
     while (pos != NULL) {
-        CGameObject* obj = g_gameReg->World()->ChildGroup()->NextChild(pos);
+        CDynamic* obj = g_gameReg->World()->ChildGroup()->NextChild(pos);
         if (obj != NULL) {
-            CLogicRecord* record = obj->GetLogicRecord();
+            CLogic* record = obj->GetLogicRecord();
             if (record->GetDispatch() == &DispatchTeleporterLogic && obj->m_screenX == teleporterX
                 && obj->m_screenY == teleporterY && record->UserLogic() != NULL) {
                 static_cast<CTeleporter*>(record->UserLogic())->SetOpen();
@@ -622,8 +621,7 @@ i32 CWormhole::Idle() {
 }
 
 RVA(0x00040490, 0x1ab)
-CGruntPuddle::CGruntPuddle(CGameObject* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CGruntPuddle::CGruntPuddle(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     m_object->SetSortKey(SORTKEY_GRUNT_PUDDLE);
     SetImageSetByName("GRUNTZ_GRUNTPUDDLE");
@@ -662,7 +660,7 @@ i32 CGruntPuddle::Wait() {
 
 RVA(0x00040c30, 0xb3)
 b32 CGruntPuddle::Place(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i32 gaugePoints) {
-    CWwdSpriteObject* o = m_object;
+    CSprite* o = m_object;
     m_tileX = o->m_screenX >> TILE_SHIFT_PX;
     m_tileY = o->m_screenY >> TILE_SHIFT_PX;
     m_gaugePoints = gaugePoints;
@@ -690,7 +688,7 @@ i32 CGruntPuddle::Idle() {
         i32 flags = grid->CellFlagsAt(tx, ty);
         if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_SPECIAL)) != 0) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-            CTriggerMgr* manager = g_gameReg->GetTriggerMgr();
+            CGruntMgr* manager = g_gameReg->GetTriggerMgr();
             POSITION pos = manager->GetPuddleHeadPosition();
             while (pos != NULL) {
                 POSITION current = pos;
@@ -702,7 +700,7 @@ i32 CGruntPuddle::Idle() {
         }
     }
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    CWwdSpriteObject* o = m_wwdObject;
+    CSprite* o = m_wwdObject;
     if (o->GetAnimationCursor().IsComplete()) {
         if (m_placed == false) {
             SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE2", 0);
@@ -717,10 +715,10 @@ i32 CGruntPuddle::Idle() {
 
 RVA(0x00040e50, 0x170)
 b32 CGruntPuddle::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {
@@ -755,7 +753,7 @@ b32 CGruntPuddle::SerializeDispatch(
 }
 
 RVA(0x00041020, 0x170)
-CTeleporter::CTeleporter(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CTeleporter::CTeleporter(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     m_object->SetSortKey(SORTKEY_TELEPORT);
     CENTER_OBJECT_ON_TILE(m_object);
@@ -801,10 +799,10 @@ b32 CTeleporter::SetOpen() {
 
 RVA(0x00041350, 0xee)
 b32 CTeleporter::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     m_openTimer.Serialize(ar, mode, typeId, object);
@@ -860,7 +858,7 @@ i32 CTeleporter::Open() {
 RVA(0x00041aa0, 0x312)
 i32 CTeleporter::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    CWwdSpriteObject* a = m_wwdObject;
+    CSprite* a = m_wwdObject;
     if (a->GetAnimationCursor().IsComplete()) {
         if (static_cast<TeleporterKind>(m_object->GetSmarts()) == TELEPORTER_SINGLE_USE) {
             a->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
@@ -871,7 +869,7 @@ i32 CTeleporter::Idle() {
     }
 
     if (m_closing == false) {
-        CWwdSpriteObject* o = m_object;
+        CSprite* o = m_object;
         i32 y = o->m_screenY;
         i32 x = o->m_screenX;
         if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
@@ -882,7 +880,7 @@ i32 CTeleporter::Idle() {
         return 0;
     }
 
-    CWwdSpriteObject* o = m_object;
+    CSprite* o = m_object;
     if (o->GetLogicRecord()->GetSpeed() != 0) {
         if (m_openTimer.Expired()) {
             SwitchAnimationByName("GAME_TELEPORTERCLOSE", 0);
@@ -905,8 +903,8 @@ i32 CTeleporter::Idle() {
         grunt->TryTeleportToCell(m_object->m_speedX, m_object->m_speedY, true, true);
         g_gameReg->GetGameStats()->m_secretsFound++;
         SwitchAnimationByName("GAME_TELEPORTERCLOSE", 0);
-        CWwdSpriteObject* s = m_object;
-        CWwdSpriteObject* spawned = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* s = m_object;
+        CSprite* spawned = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             s->GetPowerup() * TILE_SIZE_PX + TILE_HALF_PX,
             s->GetDamage() * TILE_SIZE_PX + TILE_HALF_PX,
@@ -922,8 +920,8 @@ i32 CTeleporter::Idle() {
             spawned->GetLogicRecord()->SetSpeed(0);
         }
     } else {
-        CWwdSpriteObject* s = m_object;
-        CWwdSpriteObject* spawned = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* s = m_object;
+        CSprite* spawned = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             s->m_speedX * TILE_SIZE_PX + TILE_HALF_PX,
             s->m_speedY * TILE_SIZE_PX + TILE_HALF_PX,
@@ -941,14 +939,14 @@ i32 CTeleporter::Idle() {
     m_armed = false;
     m_closing = true;
     if (grunt == g_gameReg->GetTriggerMgr()->SoleSelectedGrunt() && playerIndex == g_curPlayer) {
-        CGameObject* g = grunt->GetSpriteObject();
+        CDynamic* g = grunt->GetSpriteObject();
         static_cast<CPlay*>(g_gameReg->m_curState)->SetCameraPosition(g->m_screenX, g->m_screenY);
     }
     return 0;
 }
 
 RVA(0x00041e90, 0x1ac)
-CSecretTeleporterTrigger::CSecretTeleporterTrigger(CGameObject* obj)
+CSecretTeleporterTrigger::CSecretTeleporterTrigger(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
 
     if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
@@ -983,7 +981,7 @@ void CSecretTeleporterTrigger::RegisterActs() {
 }
 
 RVA(0x000424b0, 0x1a0)
-CSecretLevelTrigger::CSecretLevelTrigger(CGameObject* obj)
+CSecretLevelTrigger::CSecretLevelTrigger(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ && g_gameReg->IsCustomLevel() == false) {
         CENTER_OBJECT_ON_TILE(m_object);
@@ -1018,7 +1016,7 @@ void CSecretLevelTrigger::RegisterActs() {
 RVA(0x00042ac0, 0x90)
 i32 CSecretLevelTrigger::Idle() {
     i32 playerIndex, unitIndex;
-    CWwdSpriteObject* spr = m_object;
+    CSprite* spr = m_object;
     CGrunt* hit =
         g_gameReg->GetTriggerMgr()
             ->FindGruntAtPoint(spr->m_screenX, spr->m_screenY, &playerIndex, &unitIndex, true);
@@ -1045,13 +1043,13 @@ i32 CSecretLevelTrigger::Idle() {
 RVA(0x00042b80, 0x153)
 i32 CSecretTeleporterTrigger::Idle() {
     i32 playerIndex, unitIndex;
-    CWwdSpriteObject* o = m_object;
+    CSprite* o = m_object;
     CGrunt* hit =
         g_gameReg->GetTriggerMgr()
             ->FindGruntAtPoint(o->m_screenX, o->m_screenY, &playerIndex, &unitIndex, true);
     if (hit != NULL) {
         o = m_object;
-        CWwdSpriteObject* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             (o->GetScore() << TILE_SHIFT_PX) + TILE_HALF_PX,
             (o->GetPoints() << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -1069,7 +1067,7 @@ i32 CSecretTeleporterTrigger::Idle() {
             spr->SetScore(m_object->GetScore());
             spr->SetPoints(m_object->GetPoints());
             spr->SetHealth(0);
-            CWwdSpriteObject* eo = hit->GetSpriteObject();
+            CSprite* eo = hit->GetSpriteObject();
             CGruntzMgr* g = g_gameReg;
             i32 ey = eo->m_screenY;
             i32 ex = eo->m_screenX;
@@ -1085,7 +1083,7 @@ i32 CSecretTeleporterTrigger::Idle() {
 
 // @early-stop
 RVA(0x00042d40, 0x750)
-CWarlord::CWarlord(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     CENTER_OBJECT_ON_TILE(m_object);
 
     m_object->SetSortKey(SORTKEY_WARLORD);
@@ -1126,47 +1124,47 @@ CWarlord::CWarlord(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE),
 
     g_gameReg->GetCurrentState()->SetAssetGroupLoaded(m_warlordName, 1, 0, NULL);
 
-    m_idleAnims[0] = MapFind<CAnimationSequence>(
+    m_idleAnims[0] = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         "GRUNTZ_" + m_warlordName + "_IDLE1"
     );
-    m_idleAnims[1] = MapFind<CAnimationSequence>(
+    m_idleAnims[1] = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         "GRUNTZ_" + m_warlordName + "_IDLE2"
     );
-    m_idleAnims[2] = MapFind<CAnimationSequence>(
+    m_idleAnims[2] = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         "GRUNTZ_" + m_warlordName + "_IDLE3"
     );
-    m_idleAnims[3] = MapFind<CAnimationSequence>(
+    m_idleAnims[3] = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         "GRUNTZ_" + m_warlordName + "_IDLE4"
     );
-    m_battlecryAnims[0] = MapFind<CAnimationSequence>(
+    m_battlecryAnims[0] = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         "GRUNTZ_" + m_warlordName + "_BATTLECRY1"
     );
-    m_battlecryAnims[1] = MapFind<CAnimationSequence>(
+    m_battlecryAnims[1] = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         "GRUNTZ_" + m_warlordName + "_BATTLECRY2"
     );
-    m_battlecryAnims[2] = MapFind<CAnimationSequence>(
+    m_battlecryAnims[2] = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         "GRUNTZ_" + m_warlordName + "_BATTLECRY3"
     );
-    m_animJoy = MapFind<CAnimationSequence>(
+    m_animJoy = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         "GRUNTZ_" + m_warlordName + "_JOY"
     );
-    m_animDeath = MapFind<CAnimationSequence>(
+    m_animDeath = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         "GRUNTZ_" + m_warlordName + "_DEATH"
     );
-    m_animMoving = MapFind<CAnimationSequence>(
+    m_animMoving = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         "GRUNTZ_" + m_warlordName + "_MOVING"
     );
-    m_animPanic = MapFind<CAnimationSequence>(
+    m_animPanic = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         "GRUNTZ_" + m_warlordName + "_PANIC"
     );
@@ -1177,12 +1175,7 @@ CWarlord::CWarlord(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE),
 }
 
 RVA(0x00043670, 0xc20)
-b32 CWarlord::SerializeDispatch(
-    CFileMemBase* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CGameObject* obj
-) {
+b32 CWarlord::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* obj) {
 
     char buf[SERIAL_NAME_LEN];
     char hdr[SERIAL_NAME_LEN];
@@ -1198,14 +1191,14 @@ b32 CWarlord::SerializeDispatch(
             ar->Read(hdr, SERIAL_NAME_LEN);
             ar->Read(m_blob, sizeof(m_blob));
             m_gameObject = obj;
-            m_wwdObject = static_cast<CWwdSpriteObject*>(obj);
+            m_wwdObject = static_cast<CSprite*>(obj);
             m_ownerLogicRecord = obj->GetLogicRecord();
             if (strlen(hdr) == 0) {
                 m_previousAnimation = NULL;
             } else {
                 CMapStringToPtr* map =
                     &m_ownerLogicRecord->GetWorld()->m_animRegistry->m_animations;
-                CAnimationSequence* previousAnimation = MapFind<CAnimationSequence>(*map, hdr);
+                CAni* previousAnimation = MapFind<CAni>(*map, hdr);
                 m_previousAnimation = previousAnimation;
             }
             break;
@@ -1230,7 +1223,7 @@ b32 CWarlord::SerializeDispatch(
 
     switch (mode) {
         case SERIAL_SAVE: {
-            CGameWorld* world = m_ownerLogicRecord->GetWorld();
+            CWap* world = m_ownerLogicRecord->GetWorld();
             if (world == NULL) {
                 goto fail;
             }
@@ -1254,7 +1247,7 @@ b32 CWarlord::SerializeDispatch(
             break;
         }
         case SERIAL_LOAD: {
-            CGameWorld* world = m_ownerLogicRecord->GetWorld();
+            CWap* world = m_ownerLogicRecord->GetWorld();
             if (world == NULL) {
                 return false;
             }
@@ -1339,7 +1332,7 @@ i32 CWarlord::Moving() {
 
     CGruntzMgr* reg = g_gameReg;
     if (reg->GetGameMode() != GAMEMODE_QUESTZ) {
-        CWwdSpriteObject* o = m_object;
+        CSprite* o = m_object;
         i32 dist = reg->GetTriggerMgr()
                        ->NearestOtherPlayerUnitDistSq(o->GetSmarts(), o->m_screenX, o->m_screenY);
         if (dist < g_buteMgr.GetInt("Warlordz", "PanicRadius", 64)) {
@@ -1365,7 +1358,7 @@ i32 CWarlord::Panic() {
     }
 
     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-        CWwdSpriteObject* o = m_object;
+        CSprite* o = m_object;
         i32 dist = g_gameReg->GetTriggerMgr()
                        ->NearestOtherPlayerUnitDistSq(o->GetSmarts(), o->m_screenX, o->m_screenY);
         if (dist >= g_buteMgr.GetInt("Warlordz", "PanicRadius", 64)) {
@@ -1391,7 +1384,7 @@ RVA(0x00044e70, 0x87)
 i32 CWarlord::Joy() {
     ADVANCE_CURRENT_ANIMATION_CURSOR(sub, g_engineFrameDelta)
     if (sub->IsComplete()) {
-        CTriggerMgr* h = g_gameReg->GetTriggerMgr();
+        CGruntMgr* h = g_gameReg->GetTriggerMgr();
         if (h->GetFinishState() != FINISH_STATE_ACTIVE && m_object->GetSmarts() == g_curPlayer) {
             h->SetLocalWarlord(NULL);
             g_gameReg->GetTriggerMgr()->StartFinishDelay(1000);
@@ -1414,7 +1407,7 @@ RVA(0x00044f80, 0x127)
 i32 CWarlord::Death() {
     ADVANCE_CURRENT_ANIMATION_CURSOR(sub, g_engineFrameDelta)
     if (sub->IsComplete()) {
-        CWwdSpriteObject* o = m_object;
+        CSprite* o = m_object;
         i32 y = o->m_screenY;
         i32 x = o->m_screenX;
         if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
@@ -1427,13 +1420,13 @@ i32 CWarlord::Death() {
             );
         }
 
-        CTriggerMgr* h = g_gameReg->GetTriggerMgr();
+        CGruntMgr* h = g_gameReg->GetTriggerMgr();
         if (h->GetFinishState() != FINISH_STATE_ACTIVE && m_object->GetSmarts() == g_curPlayer) {
             h->SetLocalWarlord(NULL);
             g_gameReg->GetTriggerMgr()->StartFinishDelay(1000);
         }
 
-        GruntzPlayer* slot = &g_gameReg->GetPlayer(m_object->GetSmarts());
+        CPlayerSlot* slot = &g_gameReg->GetPlayer(m_object->GetSmarts());
         if (slot != NULL) {
             slot->SetWarlordObjectId(0);
         }
@@ -1512,7 +1505,7 @@ b32 CWarlord::NotifyFortUnderAttack() {
     {                                                                                              \
         CGruntzMgr* g = g_gameReg;                                                                 \
         if (g->GetGameMode() == GAMEMODE_QUESTZ) {                                                 \
-            CWwdSpriteObject* h = m_object;                                                        \
+            CSprite* h = m_object;                                                                 \
             i32 cue = (questzCue);                                                                 \
             i32 x = h->m_screenX;                                                                  \
             i32 y = h->m_screenY;                                                                  \
@@ -1533,7 +1526,7 @@ b32 CWarlord::ResolveDeathAnimation() {
 
     CGruntzMgr* g = g_gameReg;
     if (g->GetGameMode() == GAMEMODE_QUESTZ) {
-        CWwdSpriteObject* h = m_object;
+        CSprite* h = m_object;
         i32 x = h->m_screenX;
         i32 y = h->m_screenY;
         if (::PtInRect(g->GetViewBounds(), x, y)) {
@@ -1614,8 +1607,7 @@ b32 CWarlord::SetBattleCry() {
 
 // @early-stop
 RVA(0x00045d30, 0x220)
-CFortressFlag::CFortressFlag(CGameObject* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CFortressFlag::CFortressFlag(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     m_object->SetSortKey(
         ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY() + 100000
     );
@@ -1671,10 +1663,10 @@ i32 CFortressFlag::AdvanceAnim() {
 
 RVA(0x00046410, 0x92)
 b32 CFortressFlag::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode == SERIAL_POSTLOAD) {

@@ -10,7 +10,7 @@
 class CBehindCandy : public CUserLogic, public CWapX {
 public:
     CBehindCandy() : CUserLogic(CUserLogic::INLINE_BASE) {}
-    CBehindCandy(CGameObject* obj);
+    CBehindCandy(CDynamic* obj);
 
     RVA(0x0000fb70, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -18,7 +18,7 @@ public:
     }
     RVA(0x0000fb90, 0x47)
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }

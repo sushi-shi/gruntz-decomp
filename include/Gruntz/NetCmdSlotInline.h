@@ -3,7 +3,7 @@
 
 #include <NetMgr/NetMgr.h>
 
-inline void ResetNetCmdSlotCommandWindow(CNetCmdSlot* slot) {
+inline void ResetNetCmdSlotCommandWindow(CMultiPlayer* slot) {
     slot->ClearRecords();
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         slot->m_drainAckFlags[i] = 0;

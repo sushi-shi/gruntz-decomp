@@ -10,7 +10,7 @@
 #include <stddef.h>
 
 RVA(0x000382c0, 0x52)
-i32 CInputState::Init(DirectInputMgr2* manager, InputDeviceSel selection) {
+i32 CControlMgr::Init(CDirectInputMgr* manager, InputDeviceSel selection) {
     if (manager == NULL) {
         return 0;
     }
@@ -26,7 +26,7 @@ i32 CInputState::Init(DirectInputMgr2* manager, InputDeviceSel selection) {
 }
 
 RVA(0x00038340, 0x46)
-void CInputState::ConfigureGameplayKeys() {
+void CControlMgr::ConfigureGameplayKeys() {
     if (m_keyboard) {
         m_keyboard->SetKeyBinding(INPUT_BINDING_BUTTON0, VK_SHIFT);
         m_keyboard->SetKeyBinding(INPUT_BINDING_BUTTON1, VK_RETURN);
@@ -37,7 +37,7 @@ void CInputState::ConfigureGameplayKeys() {
 }
 
 RVA(0x000383b0, 0x1c0)
-i32 CInputState::SelectDevices(DirectInputMgr2* manager, InputDeviceSel selection) {
+i32 CControlMgr::SelectDevices(CDirectInputMgr* manager, InputDeviceSel selection) {
     if (manager == NULL) {
         return 0;
     }
@@ -111,7 +111,7 @@ i32 CInputState::SelectDevices(DirectInputMgr2* manager, InputDeviceSel selectio
 }
 
 RVA(0x000385e0, 0x9f)
-i32 CInputState::Update() {
+i32 CControlMgr::Update() {
     CGameDevice* dev = m_primaryDevice;
     CInputDeviceGroup* group = m_deviceGroup;
     if (dev) {
@@ -141,7 +141,7 @@ i32 CInputState::Update() {
 }
 
 RVA(0x000386b0, 0x5d)
-i32 CInputState::ResetInputState() {
+i32 CControlMgr::ResetInputState() {
     CGameDevice* d = m_primaryDevice;
     if (d) {
         d->ResetState();
@@ -164,7 +164,7 @@ i32 CInputState::ResetInputState() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00038730, 0x2e)
-u8 CInputState::GetDirectionBits() {
+u8 CControlMgr::GetDirectionBits() {
     u32 k = m_heldButtons;
     u8 r = 0;
     if (k & IDX(INPUT_LEFT)) {
@@ -185,7 +185,7 @@ u8 CInputState::GetDirectionBits() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00038770, 0x40)
-i32 CInputState::SetDirectionBits(i32 flags) {
+i32 CControlMgr::SetDirectionBits(i32 flags) {
     m_heldButtons = 0;
     m_pressedButtons = 0;
     if (flags & IDX(INPUT_DIRECTION_LEFT)) {

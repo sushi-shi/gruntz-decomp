@@ -9,13 +9,13 @@
 
 class CRainCloud : public CPathHazard {
 public:
-    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x000132f0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_RAINCLOUD;
     }
     CRainCloud() {}
-    CRainCloud(CGameObject* obj);
+    CRainCloud(CDynamic* obj);
 
     virtual i32 UpdateMovement() OVERRIDE;
     virtual b32 OnGruntContact(i32 playerIndex, i32 unitIndex) OVERRIDE;

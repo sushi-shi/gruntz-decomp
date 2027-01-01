@@ -11,7 +11,7 @@
 class CAniCycle : public CUserLogic, public CWapX {
 public:
     CAniCycle() : CUserLogic(CUserLogic::INLINE_BASE) {}
-    CAniCycle(CGameObject* obj);
+    CAniCycle(CDynamic* obj);
 
     RVA(0x0000f450, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -19,7 +19,7 @@ public:
     }
     RVA(0x0000f470, 0x47)
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }

@@ -1,6 +1,6 @@
 # Targeting cursor: equal widths did not prove legal aliasing
 
-This page accounts for **two removed expressions** in [CTriggerMgr::UpdateTargetingCursor](../../../src/Gruntz/TriggerMgr.cpp#L419). The former code passed its `i32 x, i32 y` argument slots to `WorldToViewport` using:
+This page accounts for **two removed expressions** in [CGruntMgr::UpdateTargetingCursor](../../../src/Gruntz/TriggerMgr.cpp#L419). The former code passed its `i32 x, i32 y` argument slots to `WorldToViewport` using:
 
 ```cpp
 reinterpret_cast<LONG*>(&x)

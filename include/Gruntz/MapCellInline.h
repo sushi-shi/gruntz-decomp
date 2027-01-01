@@ -12,7 +12,7 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
-static inline void ClearTileBit(CGruntzMgr* reg, CGameObject* owner) {
+static inline void ClearTileBit(CGruntzMgr* reg, CDynamic* owner) {
     reg->GetTileGrid()
         ->SetObjectIdAt(owner->m_screenX >> TILE_SHIFT_PX, owner->m_screenY >> TILE_SHIFT_PX, 0);
 }
@@ -57,7 +57,7 @@ CGruntzMapMgr::AcquireCellOccupancy(i32 tileX, i32 tileY, i32 playerIndex, i32 u
     m_rows[tileY][tileX].m_occupantId = (playerIndex << GRUNT_IDENTITY_PLAYER_SHIFT) | unitIndex;
 }
 
-static inline void TBombGridClear(CGameObject* obj) {
+static inline void TBombGridClear(CDynamic* obj) {
     CMapMgr* g = g_gameReg->GetTileGrid();
     i32 cy = obj->m_screenY >> TILE_SHIFT_PX;
     i32 cx = obj->m_screenX >> TILE_SHIFT_PX;

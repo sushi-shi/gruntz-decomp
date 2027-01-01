@@ -7,12 +7,12 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
-class CGameWorld;
-class CFileMemBase;
+class CWap;
+class CArchiver;
 
 i32 __cdecl GameSerializationCallback(
-    CGameWorld* ctx,
-    CFileMemBase* archive,
+    CWap* ctx,
+    CArchiver* archive,
     SerialMode mode,
     LogicTypeId typeId,
     void* payload

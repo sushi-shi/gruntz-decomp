@@ -73,7 +73,7 @@ editor labels them.
 ### User Flags
 
 Flag 1 to Flag 12 are bits `0x1` to `0x800` in all three editors. The game
-keeps the word in `CLogicRecord::m_userFlags` and names no bit.
+keeps the word in `CLogic::m_userFlags` and names no bit.
 
 ## Object type and hit type (dialog "Object Hit Info", `0x402590`)
 
@@ -164,7 +164,7 @@ member name uses other words, the label is the reference.
 
 `PlaneObjectRecord` follows these labels. `WwdHeader` keeps `m_created`
 (Birth), `m_tileDirectory` (Image Dir), `m_palette` (Pal Rez) and
-`m_imageDirectory` (Image Set); `CGameObject` keeps `m_extent` (Move Rect),
+`m_imageDirectory` (Image Set); `CDynamic` keeps `m_extent` (Move Rect),
 `m_area` (Hit Rect), `m_switchRect` (Attack Rect), `m_clip` (Clip Rect) and
 `m_strideX`/`m_strideY` (xMoveRes/yMoveRes).
 

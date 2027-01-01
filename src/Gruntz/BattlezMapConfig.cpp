@@ -159,7 +159,7 @@ b32 CBattlezAiController::LoadConfig(
     m_gruntRatio = g_buteMgr.GetDword("Battlez", "GruntRatio", 25);
     m_defenderChance = g_buteMgr.GetDword("Battlez", "DefenderChance", 50);
 
-    for (CGameObject* cur = mgr->World()->ChildGroup()->FirstChild(); cur != NULL;
+    for (CDynamic* cur = mgr->World()->ChildGroup()->FirstChild(); cur != NULL;
          cur = mgr->World()->ChildGroup()->NextChild()) {
         if (cur->GetLogicRecord()->GetDispatch() == &DispatchGruntCreationPointLogic
             && cur->GetSmarts() == playerIndex) {
@@ -170,7 +170,7 @@ b32 CBattlezAiController::LoadConfig(
         }
     }
 
-    for (CGameObject* cur2 = mgr->World()->ChildGroup()->FirstChild(); cur2 != NULL;
+    for (CDynamic* cur2 = mgr->World()->ChildGroup()->FirstChild(); cur2 != NULL;
          cur2 = mgr->World()->ChildGroup()->NextChild()) {
         if (cur2->GetLogicRecord()->GetDispatch() == &DispatchExitTriggerLogic
             && cur2->GetSmarts() == playerIndex) {
@@ -180,7 +180,7 @@ b32 CBattlezAiController::LoadConfig(
         }
     }
 
-    for (CGameObject* cur3 = mgr->World()->ChildGroup()->FirstChild(); cur3 != NULL;
+    for (CDynamic* cur3 = mgr->World()->ChildGroup()->FirstChild(); cur3 != NULL;
          cur3 = mgr->World()->ChildGroup()->NextChild()) {
         if (cur3->GetLogicRecord()->GetDispatch() == &DispatchWayPointLogic
             && cur3->GetSmarts() == playerIndex) {
@@ -363,7 +363,7 @@ b32 CBattlezAiController::Update() {
                 if (unit == NULL) {
                     continue;
                 }
-                CGameObject* lvl = unit->GetSpriteObject();
+                CDynamic* lvl = unit->GetSpriteObject();
                 if (!(GRUNT_OBJECT_AT_SAVED_SCREEN_POS(lvl, unit))) {
                     continue;
                 }
@@ -884,7 +884,7 @@ b32 CBattlezAiController::UpdateUnits() {
         if (unit->GetEquippedToolType() == PICKUP_WAND && unit->GetHealth() > 26
             && rand() % g_battlezWandUseChanceDenominator == 0) {
             i32 radius = g_buteMgr.GetInt("Spellz", "SpellRadius", 8);
-            CGameObject* sprite = unit->GetSpriteObject();
+            CDynamic* sprite = unit->GetSpriteObject();
             Coord upperLeft = ScreenTile(sprite);
             Coord lowerRight = ScreenTile(sprite);
             CRect spell(
@@ -1011,7 +1011,7 @@ b32 CBattlezAiController::UpdateUnits() {
 
 RVA(0x00029a50, 0x15)
 void CUserLogic::GetScreenPos(Coord* out) {
-    CWwdSpriteObject* o = m_object;
+    CSprite* o = m_object;
     i32 y = o->m_screenY;
     i32 x = o->m_screenX;
     out->Set(x, y);
@@ -1468,10 +1468,10 @@ b32 CBattlezAiController::HandleUnitContact(CGrunt* actor, CGrunt* other) {
     }
     i32 roll = GetRandom(3);
     if (actor->GetCarriedToyType() != PICKUP_NONE && roll == 0) {
-        CGameObject* ul = other->GetSpriteObject();
+        CDynamic* ul = other->GetSpriteObject();
         if (actor->IsInToyUseRange(ul->m_screenX, ul->m_screenY) != 0) {
             if (actor->GetCarriedToyType() == PICKUP_SCROLL) {
-                CGameObject* tl = actor->GetSpriteObject();
+                CDynamic* tl = actor->GetSpriteObject();
                 m_triggerMgr->UseToyAt(
                     actor->GetPlayerIndex(),
                     actor->GetUnitIndex(),
@@ -1479,7 +1479,7 @@ b32 CBattlezAiController::HandleUnitContact(CGrunt* actor, CGrunt* other) {
                     tl->m_screenY
                 );
             } else {
-                CGameObject* ul2 = other->GetSpriteObject();
+                CDynamic* ul2 = other->GetSpriteObject();
                 m_triggerMgr->UseToyAt(
                     actor->GetPlayerIndex(),
                     actor->GetUnitIndex(),
@@ -1490,7 +1490,7 @@ b32 CBattlezAiController::HandleUnitContact(CGrunt* actor, CGrunt* other) {
             return true;
         }
     }
-    CGameObject* ul3 = other->GetSpriteObject();
+    CDynamic* ul3 = other->GetSpriteObject();
     actor->AttackGrunt(
         other->GetPlayerIndex(),
         other->GetUnitIndex(),
@@ -1527,7 +1527,7 @@ b32 CBattlezAiController::HandleUnitContact(CGrunt* actor, CGrunt* other) {
 }
 
 RVA(0x0002b420, 0x419)
-b32 CBattlezAiController::Serialize(CFileMemBase* ar) {
+b32 CBattlezAiController::Serialize(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -1616,7 +1616,7 @@ b32 CBattlezAiController::Serialize(CFileMemBase* ar) {
 }
 
 RVA(0x0002b950, 0x513)
-b32 CBattlezAiController::Deserialize(CFileMemBase* ar) {
+b32 CBattlezAiController::Deserialize(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -1729,7 +1729,7 @@ b32 CBattlezAiController::Deserialize(CFileMemBase* ar) {
 }
 
 RVA(0x0002bfc0, 0x8a)
-b32 CBattlezAiController::SerializeState(CFileMemBase* ar, SerialMode mode, LogicTypeId, i32) {
+b32 CBattlezAiController::SerializeState(CArchiver* ar, SerialMode mode, LogicTypeId, i32) {
     switch (mode) {
         case SERIAL_SAVE:
             if (this->Serialize(ar) == false) {
@@ -1789,8 +1789,8 @@ b32 CBattlezAiController::RouteToNearbyPickup(CGrunt* unit) {
     );
     m_tileGrid->Clip(&box);
 
-    CDDrawChildGroup* coll = m_game->World()->ChildGroup();
-    CGameObject* g = coll->FirstSpriteChild();
+    CDynamicMgr* coll = m_game->World()->ChildGroup();
+    CDynamic* g = coll->FirstSpriteChild();
     while (g != NULL) {
         if (g->GetLogicRecord()->GetDispatch() == &DispatchInGameIconLogic && !g->IsHidden()) {
             b32 special = false;
@@ -2090,7 +2090,7 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
     if (maskFlags & IDX(CELL_FLAG_GAUNTLET_BRICK)) {
         PickupType t = EQUIPPED_TOOL_TERNARY_GT(g);
         if (t == PICKUP_SPY) {
-            CBrickStack* r = m_tileTriggers->FindBrickStackAt(first.m_x, first.m_y);
+            CBrickzLogic* r = m_tileTriggers->FindBrickStackAt(first.m_x, first.m_y);
             if (r != NULL) {
                 if (r->IsRevealedToPlayer(m_playerIndex) != 0) {
                     g->RecycleCoords();
@@ -2121,7 +2121,7 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
         PickupType t = EQUIPPED_TOOL_TERNARY_GT(g);
         if (t == PICKUP_GAUNTLETZ) {
             if (maskFlags & IDX(CELL_FLAG_GAUNTLET_BRICK)) {
-                CBrickStack* r = m_tileTriggers->FindBrickStackAt(first.m_x, first.m_y);
+                CBrickzLogic* r = m_tileTriggers->FindBrickStackAt(first.m_x, first.m_y);
                 if (r != NULL) {
                     BrickTileId k = r->GetBrickTile();
                     if (r->IsRevealedToPlayer(m_playerIndex) != 0) {
@@ -2262,7 +2262,7 @@ void CBattlezAiController::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 
         }
     }
     if (flags & IDX(CELL_FLAG_GAUNTLET_BRICK)) {
-        CBrickStack* stack = m_tileTriggers->FindBrickStackAt(col, row);
+        CBrickzLogic* stack = m_tileTriggers->FindBrickStackAt(col, row);
         if (requireUnoccupied != false) {
             if (stack != NULL && stack->IsRevealedToPlayer(m_playerIndex) == 0) {
                 CPtrList hiddenPath(10);
@@ -2506,7 +2506,7 @@ b32 CBattlezAiController::RouteToNearbyEnemy(CGrunt* unit) {
                         static_cast<__int64>(g_frameTime) - m_blockedVoiceTiming.GetStartTime();
                     if (elapsed >= m_blockedVoiceTiming.GetInterval()) {
                         unit->SetBlockedVoicePending(false);
-                        CGameObject* lvl = unit->GetSpriteObject();
+                        CDynamic* lvl = unit->GetSpriteObject();
 
                         RECT* hit = g_gameReg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect();
                         if (::PtInRect(hit, lvl->m_screenX, lvl->m_screenY)) {
@@ -2862,7 +2862,7 @@ b32 CBattlezAiController::RouteUnitTo(
     i32 clearEndpointFlags
 ) {
     CPtrList list(10);
-    CGameObject* sprite = unit->GetSpriteObject();
+    CDynamic* sprite = unit->GetSpriteObject();
     i32 screenX = sprite->m_screenX;
     if (unit->GetScreenTileX() == goalCol && unit->GetScreenTileY() == goalRow) {
         return false;
@@ -3251,7 +3251,7 @@ RVA(0x00030f20, 0x16d)
 Coord CBattlezAiController::PickAttackWaypoint(CGrunt* unit, i32 targetPlayerIndex) {
     Coord result;
     if (targetPlayerIndex < 0 || targetPlayerIndex >= PLAYER_SLOT_COUNT) {
-        CGameObject* object = unit->GetSpriteObject();
+        CDynamic* object = unit->GetSpriteObject();
         i32 currentTileX = object->m_screenX >> TILE_SHIFT_PX;
         i32 currentTileY = object->m_screenY >> TILE_SHIFT_PX;
         result.Set(currentTileX, currentTileY);

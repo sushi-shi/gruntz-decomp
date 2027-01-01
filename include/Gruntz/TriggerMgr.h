@@ -24,12 +24,12 @@
 
 class CGrunt;
 class CWarlord;
-struct CGameObject;
+class CDynamic;
 
-class CGameWorld;
-class SoundBuffer;
-class CWwdSpriteObject;
-class CActionOptionsMenuBar;
+class CWap;
+class CDirectSoundBuffer;
+class CSprite;
+class CActionOptions;
 
 class CGruntPuddle;
 
@@ -44,7 +44,7 @@ GZ_ENUM_CONST_BEGIN(SelectionGroupConstants)
     SELECTION_GROUP_MARKER_MULTIPLE = 10
 GZ_ENUM_CONST_END(SelectionGroupConstants)
 
-class CTriggerMgr {
+class CGruntMgr {
 public:
     FinishLevelReason GetFinishReason() const {
         return m_finishReason;
@@ -61,9 +61,9 @@ public:
         return m_finishState;
     }
 
-    b32 Load(CFileMemBase* ar);
+    b32 Load(CArchiver* ar);
 
-    b32 SetWorld(CGameWorld* world);
+    b32 SetWorld(CWap* world);
 
     b32 UpdateCameraTracking();
 
@@ -148,7 +148,7 @@ public:
         i32 gaugePoints
     );
 
-    b32 PlacePuddle(CGameObject* sprite, b32 animatePlacement);
+    b32 PlacePuddle(CDynamic* sprite, b32 animatePlacement);
 
     POSITION GetPuddleHeadPosition() const {
         return m_puddles.GetHeadPosition();
@@ -239,9 +239,9 @@ public:
 
     void CollectLevelWarpStone(i32 worldX, i32 worldY);
 
-    b32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId unusedTypeId, i32 unusedPayload);
+    b32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId unusedTypeId, i32 unusedPayload);
 
-    b32 Save(CFileMemBase* ar);
+    b32 Save(CArchiver* ar);
 
     b32 HandleActionOptionsPointer(i32 x, i32 y);
 
@@ -298,7 +298,7 @@ public:
 
     b32 WireTileSwitchLogic(CGrunt* g, i32 x, i32 y);
 
-    CTriggerMgr() {
+    CGruntMgr() {
         g_curPlayer = 0;
         memset(m_units, 0, sizeof(m_units));
         memset(m_unitCountByPlayer, 0, sizeof(m_unitCountByPlayer));
@@ -317,7 +317,7 @@ public:
         m_teleportWanted = false;
     }
     RVA(0x00085c50, 0x83)
-    ~CTriggerMgr() {
+    ~CGruntMgr() {
         Cleanup();
     }
 
@@ -344,11 +344,11 @@ public:
     i32 m_gruntzExitedByPlayer[PLAYER_SLOT_COUNT];
     i32 m_gruntzLostByPlayer[PLAYER_SLOT_COUNT];
 
-    CGameWorld* m_world;
+    CWap* m_world;
 
     b32 m_cameraTrackingActive;
     Coord m_cameraTargetIdentity;
-    CWwdSpriteObject* m_cameraSprite;
+    CSprite* m_cameraSprite;
 
     CPtrList m_selectedUnitIds;
 
@@ -368,7 +368,7 @@ public:
         const Coord& identity = *FirstSelectedUnitId();
         return UnitAt(identity.m_x, identity.m_y);
     }
-    CActionOptionsMenuBar* m_actionOptionsMenu;
+    CActionOptions* m_actionOptionsMenu;
     CByteArray m_collectedWarpStoneFragments;
     // @identity-TODO: Save and Load transfer this complete span; no trigger
     // operation accesses its components to prove a scalar array or aggregate type.
@@ -377,20 +377,20 @@ public:
 
     FinishLevelState m_finishState;
 
-    ClockInterval m_finishDelayTiming;
+    CTimer m_finishDelayTiming;
 
     CWarlord* m_localWarlord;
     b32 m_countdownActive;
     i32 m_targetingCursorId;
 
-    ClockInterval m_gooTimer;
-    ClockInterval m_resourceTimer;
+    CTimer m_gooTimer;
+    CTimer m_resourceTimer;
     CPtrList m_selectionGroups[SELECTION_GROUP_COUNT];
     i32 m_lastRecalledGroup;
     FinishLevelReason m_finishReason;
 
-    SoundBuffer* m_rollingballLoop;
-    SoundBuffer* m_teleportLoop;
+    CDirectSoundBuffer* m_rollingballLoop;
+    CDirectSoundBuffer* m_teleportLoop;
     b32 m_rollingballWanted;
     b32 m_teleportWanted;
     b32 m_playerControlEnabled;

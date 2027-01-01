@@ -128,7 +128,7 @@ public:
     i32 SumElapsedTimeForCurrentArea();
     i32 CurrentAreaHasWarpLetter(i32 letterIndex);
     void UpdateLevelRecord(i32 levelNumber, b32 writeAvailableCounts);
-    i32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 
     QuestLevelStats* m_levelRecords;
     i32 m_levelNumber;

@@ -28,8 +28,8 @@
 
 RVA(0x000e6c80, 0xc3)
 b32 CSBI_Image::SetupImage(
-    CStatusBarMgr* owner,
-    CGameWorld* world,
+    CGruntzStatusBar* owner,
+    CWap* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
@@ -78,16 +78,11 @@ b32 CSBI_Image::Render() {
 }
 
 RVA(0x000e6e40, 0x17c)
-b32 CSBI_Image::SerializeFields(
-    CFileMemBase* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    i32 payload
-) {
+b32 CSBI_Image::SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (ar == NULL) {
         return false;
     }
-    CGameWorld* world = g_gameReg->World();
+    CWap* world = g_gameReg->World();
     if (world == NULL) {
         return false;
     }

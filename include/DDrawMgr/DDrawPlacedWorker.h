@@ -10,11 +10,11 @@
 
 #include <stddef.h>
 
-class CGameWorld;
+class CWap;
 
 class CImageSet;
 
-class CRenderBuffer;
+class CVirtPage;
 
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CTransientDrawItem : public CRenderState {
@@ -29,7 +29,7 @@ public:
 
     virtual i32 SetPosition(i32 x, i32 y) OVERRIDE;
 
-    virtual void Render(CRenderBuffer* backBuffer, CRenderBuffer* overlay);
+    virtual void Render(CVirtPage* backBuffer, CVirtPage* overlay);
 
     i32 m_renderPassesRemaining;
 
@@ -41,7 +41,7 @@ public:
 
     CTransientDrawItem() {}
 
-    CTransientDrawItem(CGameWorld* ctx) : CRenderState(NO_SEED) {
+    CTransientDrawItem(CWap* ctx) : CRenderState(NO_SEED) {
         m_id = 0;
         m_world = ctx;
         m_flags = 0;
@@ -62,9 +62,9 @@ struct CTransientPixel : public CTransientDrawItem {
     virtual void Unload() OVERRIDE;
     virtual LoadableClassId GetClassId() OVERRIDE;
 
-    virtual void Render(CRenderBuffer* backBuffer, CRenderBuffer* overlay) OVERRIDE;
+    virtual void Render(CVirtPage* backBuffer, CVirtPage* overlay) OVERRIDE;
     CTransientPixel() {}
-    CTransientPixel(CGameWorld* ctx) : CTransientDrawItem(ctx) {
+    CTransientPixel(CWap* ctx) : CTransientDrawItem(ctx) {
         m_pixelValue = 0;
     }
     virtual i32 PlacePixel(i32 x, i32 y, i32 pixelValue);
@@ -74,9 +74,9 @@ struct CTransientPixel : public CTransientDrawItem {
 struct CTransientImage : public CTransientDrawItem {
     virtual ~CTransientImage() OVERRIDE;
 
-    virtual void Render(CRenderBuffer* backBuffer, CRenderBuffer* overlay) OVERRIDE;
+    virtual void Render(CVirtPage* backBuffer, CVirtPage* overlay) OVERRIDE;
     CTransientImage() {}
-    CTransientImage(CGameWorld* ctx) : CTransientDrawItem(ctx) {
+    CTransientImage(CWap* ctx) : CTransientDrawItem(ctx) {
         m_contentValue = 0;
     }
     virtual i32 PlaceImage(i32 x, i32 y, const char* imageSetName, i32 frameIndex);

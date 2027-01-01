@@ -15,9 +15,9 @@ class CDirectDrawMgr;
 
 class CString;
 class CRenderState;
-class CRenderBuffer;
+class CVirtPage;
 
-class CGameWorld;
+class CWap;
 
 class CDDSurface;
 
@@ -34,7 +34,7 @@ class CRenderState;
 
 class CImage : public CWapObj {
 public:
-    CImage(i32 index, CGameWorld* parent) : CWapObj(index, parent) {
+    CImage(i32 index, CWap* parent) : CWapObj(index, parent) {
         m_width = 0;
         m_height = 0;
         m_surface = NULL;
@@ -53,7 +53,7 @@ public:
     virtual i32 Resolve(CRezItm* src, i32 keyed);
     virtual i32 Create(char* path, i32 keyed);
     virtual i32 Reload(CRezItm* src, i32 keyed);
-    virtual void RenderImage(CRenderState* info, CRenderBuffer* dst);
+    virtual void RenderImage(CRenderState* info, CVirtPage* dst);
     virtual void FlipVertical(void* unused);
     virtual void FlipHorizontal(void* unused);
     virtual void FlipBoth(void* unused);
@@ -62,16 +62,16 @@ public:
     i32 CopyFrom(CImage* other);
     i32 SetOrigin(PidHeader* desc, FileImageFormat mode);
     void SetBltFastFlags(CDDSurface* surface);
-    void RenderFrame(CRenderBuffer* target, i32 x, i32 y, i32 flags);
-    void RenderFrameClipped(CRenderBuffer* target, i32 x, i32 y, RECT* clipRect, i32 flags);
+    void RenderFrame(CVirtPage* target, i32 x, i32 y, i32 flags);
+    void RenderFrameClipped(CVirtPage* target, i32 x, i32 y, RECT* clipRect, i32 flags);
 
-    void BlitNorm(CRenderState* info, CRenderBuffer* dst);
-    void BlitFlipV(CRenderState* info, CRenderBuffer* dst);
-    void BlitFlipH(CRenderState* info, CRenderBuffer* dst);
-    void BlitShadeFlipHV(CRenderState* info, CRenderBuffer* dst);
-    void BlitShadeNorm(CRenderState* info, CRenderBuffer* dst);
-    void BlitShadeFlipV(CRenderState* info, CRenderBuffer* dst);
-    void BlitShadeFlipH(CRenderState* info, CRenderBuffer* dst);
+    void BlitNorm(CRenderState* info, CVirtPage* dst);
+    void BlitFlipV(CRenderState* info, CVirtPage* dst);
+    void BlitFlipH(CRenderState* info, CVirtPage* dst);
+    void BlitShadeFlipHV(CRenderState* info, CVirtPage* dst);
+    void BlitShadeNorm(CRenderState* info, CVirtPage* dst);
+    void BlitShadeFlipV(CRenderState* info, CVirtPage* dst);
+    void BlitShadeFlipH(CRenderState* info, CVirtPage* dst);
 
     const i32& GetWidth() const {
         return m_width;

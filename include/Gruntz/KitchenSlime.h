@@ -17,7 +17,7 @@ GZ_ENUM_CONST_END(KitchenSlimeDirection)
 
 class CKitchenSlime : public CUserLogic, public CWapX {
 public:
-    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x000130b0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_KITCHENSLIME;
@@ -29,7 +29,7 @@ public:
     i32 Tick();
     b32 StartNextTile();
     CKitchenSlime() {}
-    CKitchenSlime(CGameObject* obj);
+    CKitchenSlime(CDynamic* obj);
 
     double m_speed;
     double m_posX;

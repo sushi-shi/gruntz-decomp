@@ -26,11 +26,11 @@
 
 class CDDSurface;
 class CDDrawShadeBlit;
-class CFileMemBase;
-class CGameWorld;
+class CArchiver;
+class CWap;
 class CImage;
 class CImageSet;
-class CStatusBarMgr;
+class CGruntzStatusBar;
 struct CShadeTable;
 
 class CSBI_WarlordHead : public CSBI_ImageSet {
@@ -45,13 +45,13 @@ public:
         Reset();
     }
 
-    virtual i32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
     virtual i32 Render() OVERRIDE;
 
     virtual i32 SetupImage(
-        CStatusBarMgr* owner,
-        CGameWorld* host,
+        CGruntzStatusBar* owner,
+        CWap* host,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,
@@ -94,15 +94,15 @@ public:
         Reset();
     }
 
-    virtual i32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
     virtual void Reset() OVERRIDE;
     virtual i32 Refresh(i32 deltaMs) OVERRIDE;
     virtual i32 Render() OVERRIDE;
 
     i32 Initialize(
-        CStatusBarMgr* owner,
-        CGameWorld* host,
+        CGruntzStatusBar* owner,
+        CWap* host,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rect,
@@ -136,7 +136,7 @@ public:
     i32 m_selectionFrameIndex;
     CImageSet* m_iconFrames;
 
-    ClockInterval m_selectionAnimationClock;
+    CTimer m_selectionAnimationClock;
 };
 
 class CSBI_WellGoo : public CSBI_Image {
@@ -151,11 +151,11 @@ public:
         Reset();
     }
 
-    virtual i32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
     virtual i32 Setup(
-        CStatusBarMgr* owner,
-        CGameWorld* host,
+        CGruntzStatusBar* owner,
+        CWap* host,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,
@@ -200,15 +200,15 @@ public:
         Reset();
     }
 
-    virtual i32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
     virtual void Reset() OVERRIDE;
     virtual i32 Refresh(i32 deltaMs) OVERRIDE;
     virtual i32 Render() OVERRIDE;
 
     i32 Initialize(
-        CStatusBarMgr* owner,
-        CGameWorld* host,
+        CGruntzStatusBar* owner,
+        CWap* host,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rect,

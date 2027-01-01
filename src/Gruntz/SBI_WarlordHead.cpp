@@ -28,8 +28,8 @@ GZ_ENUM_CONST_END(WarlordHeadFrame)
 
 RVA(0x000eb6b0, 0x67)
 b32 CSBI_WarlordHead::SetupImage(
-    CStatusBarMgr* owner,
-    CGameWorld* world,
+    CGruntzStatusBar* owner,
+    CWap* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
@@ -82,7 +82,7 @@ RVA(0x000eb880, 0xbd)
 b32 CSBI_WarlordHead::Render() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
-        CRenderBuffer* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
 
         CImage* background;
         if (m_displayState == IDX(WARLORD_HEAD_VIEWED)) {
@@ -115,7 +115,7 @@ b32 CSBI_WarlordHead::Render() {
 
 RVA(0x000eb970, 0x72)
 b32 CSBI_WarlordHead::SerializeFields(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload

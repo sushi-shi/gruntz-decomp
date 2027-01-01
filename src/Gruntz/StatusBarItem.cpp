@@ -16,7 +16,7 @@ void CStatusBarItem::Reset() {}
 
 RVA(0x0010bfc0, 0xe8)
 b32 CStatusBarItem::SerializeFields(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload

@@ -19,21 +19,21 @@ GZ_ENUM_FLAGS_BEGIN(InputDirectionBits, u8)
 GZ_ENUM_FLAGS_END(InputDirectionBits, u8)
 GZ_ENUM_FLAGS_OPS(InputDirectionBits)
 
-class DirectInputMgr2;
+class CDirectInputMgr;
 class CGameDevice;
 #include <Gruntz/InputDeviceGroup.h>
 class CJoystickDevice;
 class CKeyboardDevice;
 class CMouseDevice;
 
-class CInputState {
+class CControlMgr {
 public:
-    CInputState();
-    ~CInputState();
+    CControlMgr();
+    ~CControlMgr();
 
-    i32 Init(DirectInputMgr2* manager, InputDeviceSel selection);
+    i32 Init(CDirectInputMgr* manager, InputDeviceSel selection);
 
-    i32 SelectDevices(DirectInputMgr2* manager, InputDeviceSel selection);
+    i32 SelectDevices(CDirectInputMgr* manager, InputDeviceSel selection);
 
     void ConfigureGameplayKeys();
 
@@ -66,7 +66,7 @@ public:
     b32 m_suppressed;
 };
 
-inline CInputState::CInputState() {
+inline CControlMgr::CControlMgr() {
     m_primaryDevice = NULL;
     m_keyboard = NULL;
     m_joystick = NULL;
@@ -75,7 +75,7 @@ inline CInputState::CInputState() {
     m_deviceSelection = static_cast<InputDeviceSel>(0);
 }
 
-inline CInputState::~CInputState() {
+inline CControlMgr::~CControlMgr() {
     m_primaryDevice = NULL;
     m_keyboard = NULL;
     m_joystick = NULL;
@@ -83,6 +83,6 @@ inline CInputState::~CInputState() {
     m_deviceSelection = static_cast<InputDeviceSel>(0);
 }
 
-extern CInputState* g_gameplayInput;
+extern CControlMgr* g_gameplayInput;
 
 #endif // GRUNTZ_INPUTSTATE_H

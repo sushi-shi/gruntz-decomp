@@ -55,7 +55,7 @@ void CMovingLogic::AdvanceMotion() {
         );
     }
 
-    CMotionState* ms = Motion();
+    CMotionMgr* ms = Motion();
     i32 sx = m_object->m_screenX;
     if (static_cast<i32>(Motion()->m_position.m_x) != sx) {
         double d = static_cast<double>(sx);
@@ -87,7 +87,7 @@ void CMovingLogic::AdvanceMotion() {
 }
 
 RVA(0x0016ecd0, 0x6e6)
-void CMotionState::Step(double dt) {
+void CMotionMgr::Step(double dt) {
     m_previousPosition.m_x = m_position.m_x;
     m_previousPosition.m_y = m_position.m_y;
     m_previousPosition.m_z = m_position.m_z;
@@ -129,7 +129,7 @@ void CMotionState::Step(double dt) {
 }
 
 RVA(0x0016f3c0, 0x61)
-double CMotionState::ArrivalVelX(double target) {
+double CMotionMgr::ArrivalVelX(double target) {
     if (m_acceleration.m_x == 0.0) {
         return m_velocity.m_x;
     }
@@ -141,7 +141,7 @@ double CMotionState::ArrivalVelX(double target) {
 }
 
 RVA(0x0016f430, 0x61)
-double CMotionState::ArrivalVelY(double target) {
+double CMotionMgr::ArrivalVelY(double target) {
     if (m_acceleration.m_y == 0.0) {
         return m_velocity.m_y;
     }
@@ -154,10 +154,10 @@ double CMotionState::ArrivalVelY(double target) {
 
 RVA(0x0016f4a0, 0x1da)
 i32 CMovingLogic::SerializeDispatch(
-    CFileMemBase* arc,
+    CArchiver* arc,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     if (arc == NULL) {
         return 0;

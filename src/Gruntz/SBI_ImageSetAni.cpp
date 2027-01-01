@@ -22,8 +22,8 @@
 
 RVA(0x000e7980, 0x109)
 b32 CSBI_ImageSetAni::Init(
-    CStatusBarMgr* owner,
-    CGameWorld* world,
+    CGruntzStatusBar* owner,
+    CWap* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
@@ -158,7 +158,7 @@ void CSBI_ImageSetAni::SetRange(i32 start, i32 end, i32 frameStep, b32 looping, 
 
 RVA(0x000e7cd0, 0xf8)
 b32 CSBI_ImageSetAni::SerializeFields(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload

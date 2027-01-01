@@ -26,8 +26,8 @@
 // @early-stop
 RVA(0x000e8a70, 0x18c)
 b32 CSBI_GruntMachine::Initialize(
-    CStatusBarMgr* owner,
-    CGameWorld* world,
+    CGruntzStatusBar* owner,
+    CWap* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
@@ -86,7 +86,7 @@ b32 CSBI_GruntMachine::Render() {
         m_leftFrame = m_machineFrames->GetAt(m_leftFrameIndex);
         m_rightFrame = m_machineFrames->GetAt(m_rightFrameIndex);
 
-        CRenderBuffer* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
 
         CImage* image = m_backgroundImage;
         if (image != NULL) {
@@ -132,7 +132,7 @@ void CSBI_GruntMachine::SetFrames(i32 leftFrameIndex, i32 rightFrameIndex) {
 
 RVA(0x000e8e00, 0x41a)
 b32 CSBI_GruntMachine::SerializeFields(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
@@ -140,7 +140,7 @@ b32 CSBI_GruntMachine::SerializeFields(
     if (ar == NULL) {
         return false;
     }
-    CGameWorld* world = g_gameReg->World();
+    CWap* world = g_gameReg->World();
     if (world == NULL) {
         return false;
     }

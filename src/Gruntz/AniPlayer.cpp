@@ -23,8 +23,8 @@
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e5ad0, 0x84)
 i32 CAniPlayer::Start(
-    CStatusBarMgr* owner,
-    CGameWorld* host,
+    CGruntzStatusBar* owner,
+    CWap* host,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
@@ -64,7 +64,7 @@ i32 CAniPlayer::RenderCel() {
     CImage* cel = m_frameSet->GetAt(m_frameIndex);
     SetFrame(cel);
     if (cel != NULL) {
-        CRenderBuffer* surfaceCtx = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* surfaceCtx = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
         cel->RenderFrame(
             surfaceCtx,
             cel->GetAnchorX() + m_rect.left,
@@ -78,12 +78,12 @@ i32 CAniPlayer::RenderCel() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e5c90, 0x87)
-i32 CAniPlayer::Serialize(CFileMemBase* arc, SerialMode mode, LogicTypeId typeId, i32 payload) {
+i32 CAniPlayer::Serialize(CArchiver* arc, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (arc == NULL) {
         return 0;
     }
 
-    if (CSBI_ImageSetAni::SerializeFields(static_cast<CFileMemBase*>(arc), mode, typeId, payload)
+    if (CSBI_ImageSetAni::SerializeFields(static_cast<CArchiver*>(arc), mode, typeId, payload)
         == 0) {
         return 0;
     }

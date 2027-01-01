@@ -6,36 +6,36 @@
 #include <Ints.h>
 #include <Wap32/WapObj.h>
 
-class CAnimationSequence;
+class CAni;
 class CRezDir;
 class CRezItm;
 
-class AnimationRegistry : public CWapObj {
+class CAniMgr : public CWapObj {
 public:
-    AnimationRegistry(CGameWorld* owner) : CWapObj(owner, 0, 0, CWapObj::NO_SEED) {}
+    CAniMgr(CWap* owner) : CWapObj(owner, 0, 0, CWapObj::NO_SEED) {}
 
     virtual i32 IsLoaded() OVERRIDE;
     virtual i32 IsReady() OVERRIDE;
     virtual void Unload() OVERRIDE;
 
-    CAnimationSequence* FindAnimation(const char* key);
-    void RemoveAnimation(CAnimationSequence* target);
+    CAni* FindAnimation(const char* key);
+    void RemoveAnimation(CAni* target);
     void ClearAnimations();
     i32 RemoveWithPrefix(const char* prefix, const char* separator);
     i32 HasWithPrefix(const char* prefix);
-    CString FindAnimationKey(CAnimationSequence* target);
-    virtual ~AnimationRegistry() OVERRIDE;
+    CString FindAnimationKey(CAni* target);
+    virtual ~CAniMgr() OVERRIDE;
 
-    CAnimationSequence* LoadAnimationFromSource(const char* key, CRezItm* source);
-    CAnimationSequence* LoadAnimationFromFile(const char* key, const char* path);
-    CAnimationSequence* LoadNamedAnimation(CRezItm* source);
-    void AddAnimation(CAnimationSequence* animation, const char* key);
+    CAni* LoadAnimationFromSource(const char* key, CRezItm* source);
+    CAni* LoadAnimationFromFile(const char* key, const char* path);
+    CAni* LoadNamedAnimation(CRezItm* source);
+    void AddAnimation(CAni* animation, const char* key);
     i32 LoadFromTree(CRezDir* tree, const char* prefix, const char* separator);
 
     CMapStringToPtr m_animations;
 
 private:
-    void RegisterAnimation(CAnimationSequence* animation, const char* key) {
+    void RegisterAnimation(CAni* animation, const char* key) {
         m_animations[key] = animation;
     }
 };

@@ -399,7 +399,7 @@ void CGameStats::UpdateLevelRecord(i32 levelNumber, b32 writeAvailableCounts) {
 
 // @early-stop
 RVA(0x000fd3f0, 0x425)
-i32 CGameStats::Serialize(CFileMemBase* s, SerialMode mode, LogicTypeId typeId, i32 payload) {
+i32 CGameStats::Serialize(CArchiver* s, SerialMode mode, LogicTypeId typeId, i32 payload) {
     i32 i;
     i32 r;
     i32 c;

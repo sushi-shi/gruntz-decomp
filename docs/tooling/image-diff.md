@@ -64,7 +64,7 @@ gruntz verify thunk-order --signatures CState::OnKeyDown [--changes N]
 # search a word list for the method's name
 gruntz verify thunk-order --signatures CState::GetStateId --names words.txt
 # a class, enum or function renamed wherever a decorated name mentions it
-gruntz verify thunk-order --rename CFileMemBase=CFileStream
+gruntz verify thunk-order --rename CArchiver=CFileStream
 ```
 
 Two reports say where to look:

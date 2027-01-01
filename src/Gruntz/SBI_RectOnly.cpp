@@ -7,8 +7,8 @@
 
 RVA(0x000e86e0, 0x53)
 b32 CSBI_RectOnly::Setup(
-    CStatusBarMgr* owner,
-    CGameWorld* world,
+    CGruntzStatusBar* owner,
+    CWap* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,

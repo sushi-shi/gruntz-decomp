@@ -126,7 +126,7 @@ b32 CCreditsState::LoadGameAssetNamespaces(
 RVA(0x00038f00, 0x87)
 void CCreditsState::ReleaseResources() {
     if (m_world) {
-        SoundCueRegistry* reg = m_world->SoundRegistry();
+        CSoundMgr* reg = m_world->SoundRegistry();
         if (reg->GetSoundStream()) {
             reg->GetSoundStream()->StopAllStreams();
         }
@@ -143,8 +143,8 @@ void CCreditsState::ReleaseResources() {
     CState::ReleaseResources();
 }
 
-RVA_COMPGEN(0x00038fc0, 0xa5, ??1CMoviePlayer@@QAE@XZ)
-RVA_COMPGEN(0x000390a0, 0x5d, ??1CFecFile@@QAE@XZ)
+RVA_COMPGEN(0x00038fc0, 0xa5, ??1CSmackMgr@@QAE@XZ)
+RVA_COMPGEN(0x000390a0, 0x5d, ??1CFecMgr@@QAE@XZ)
 
 RVA(0x00039120, 0x2c)
 b32 CCreditsState::EnterState(GameStateId previousState) {
@@ -433,8 +433,8 @@ b32 CCreditsState::StepVideo() {
     b32 finished = false;
     if (m_videoHandle) {
         CDisplayBuffers* buffers = m_world->GetDisplayBuffers();
-        CRenderBuffer* overlay = buffers->GetOverlayBuffer();
-        CRenderBuffer* back = buffers->GetBackBuffer();
+        CVirtPage* overlay = buffers->GetOverlayBuffer();
+        CVirtPage* back = buffers->GetBackBuffer();
         if (!m_videoHandle->Advance(overlay->GetSurface()->GetDirectDrawSurface(), -1)) {
             m_videoHandle->CloseSmacker();
             finished = FinishState();
@@ -502,7 +502,7 @@ RVA_COMPGEN(0x00039fa0, 0x188, ?Serialize@?$CArray@PAUPLAYLISTINFOSTRUCT@@PAU1@@
 RVA_COMPGEN(0x0003a1a0, 0x1e, ??_G?$CArray@PAUPLAYLISTINFOSTRUCT@@PAU1@@@UAEPAXI@Z)
 
 RVA(0x0003a1d0, 0x1d)
-void CRenderBuffer::CopyFrom(CRenderBuffer* src) {
+void CVirtPage::CopyFrom(CVirtPage* src) {
     COPY_RENDER_BUFFER(this, src);
 }
 

@@ -35,25 +35,19 @@ class CWapObj;
 class CDisplayBuffers;
 class CTransientDrawList;
 class CImageSet;
-class CDDrawChildGroup;
+class CDynamicMgr;
 class CImageSetRegistry;
-class CLogicRecordRegistry;
+class CLogicMgr;
 class CDDrawPaletteRegistry;
-class SoundCueRegistry;
-class AnimationRegistry;
+class CSoundMgr;
+class CAniMgr;
 class CDirectDrawMgr;
 class SoundStream;
 
-class CGameWorld;
-class CFileMemBase;
+class CWap;
+class CArchiver;
 
-typedef i32(__cdecl* WorldSerializationCallback)(
-    CGameWorld*,
-    CFileMemBase*,
-    SerialMode,
-    LogicTypeId,
-    void*
-);
+typedef i32(__cdecl* WorldSerializationCallback)(CWap*, CArchiver*, SerialMode, LogicTypeId, void*);
 
 typedef i32(__cdecl* SurfaceRestoreFn)();
 
@@ -71,13 +65,13 @@ GZ_ENUM_FLAGS_END(DDrawSurfaceMgrFlags, i32)
 GZ_ENUM_FLAGS_OPS(DDrawSurfaceMgrFlags)
 
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
-class CGameWorld : public CObject {
+class CWap : public CObject {
 public:
     inline CImageSet* FindImageSet(LPCTSTR name);
     inline class CImage* FindFrame(LPCTSTR name, i32 index);
-    CGameWorld();
+    CWap();
 
-    virtual ~CGameWorld() OVERRIDE;
+    virtual ~CWap() OVERRIDE;
     virtual b32 IsReady();
 
     virtual i32 Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags);
@@ -91,7 +85,7 @@ public:
         return m_level;
     }
 
-    CDDrawChildGroup* ChildGroup() {
+    CDynamicMgr* ChildGroup() {
         return m_childGroup;
     }
 
@@ -103,7 +97,7 @@ public:
         return m_soundStream;
     }
 
-    SoundCueRegistry* SoundRegistry() {
+    CSoundMgr* SoundRegistry() {
         return m_soundRegistry;
     }
 
@@ -111,11 +105,11 @@ public:
         return m_imageRegistry;
     }
 
-    CLogicRecordRegistry* GetLogicRegistry() {
+    CLogicMgr* GetLogicRegistry() {
         return m_logicRegistry;
     }
 
-    AnimationRegistry* GetAnimationRegistry() {
+    CAniMgr* GetAnimationRegistry() {
         return m_animRegistry;
     }
 
@@ -139,18 +133,14 @@ public:
         m_serializationCallback = callback;
     }
 
-    i32 InvokeSerializationCallback(
-        CFileMemBase* ar,
-        SerialMode mode,
-        LogicTypeId typeId,
-        void* payload
-    ) {
+    i32
+    InvokeSerializationCallback(CArchiver* ar, SerialMode mode, LogicTypeId typeId, void* payload) {
         return ar != NULL && SerializationCallback() != NULL
                && SerializationCallback()(this, ar, mode, typeId, payload) != 0;
     }
 
     i32 DispatchSerializationCallback(
-        CFileMemBase* ar,
+        CArchiver* ar,
         SerialMode mode,
         LogicTypeId typeId,
         void* payload
@@ -166,19 +156,19 @@ public:
 
     CDisplayBuffers* m_displayBuffers;
 
-    CDDrawChildGroup* m_childGroup;
+    CDynamicMgr* m_childGroup;
     CTransientDrawList* m_transientDrawList;
     CImageSetRegistry* m_imageRegistry;
 
-    CLogicRecordRegistry* m_logicRegistry;
+    CLogicMgr* m_logicRegistry;
     CDDrawPaletteRegistry* m_paletteRegistry;
     CDirectDrawMgr* m_deviceManager;
     SoundStream* m_soundStream;
 
     class CGameLevel* m_level;
-    SoundCueRegistry* m_soundRegistry;
+    CSoundMgr* m_soundRegistry;
 
-    AnimationRegistry* m_animRegistry;
+    CAniMgr* m_animRegistry;
 
     HWND m_hWnd;
     i32 m_flags;

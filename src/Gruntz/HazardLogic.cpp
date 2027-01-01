@@ -70,43 +70,42 @@
 #include <stddef.h>
 #include <string.h>
 
-inline b32 IsObjectAt(const CGameObject* object, const Coord& position) {
+inline b32 IsObjectAt(const CDynamic* object, const Coord& position) {
     return object->m_screenX == position.m_x && object->m_screenY == position.m_y;
 }
 
 RVA(0x000af0a0, 0xf4)
-i32 DispatchRollingBallLogic(CGameObject* owner) {
+i32 DispatchRollingBallLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CRollingBall)
 }
 
 RVA(0x000af1e0, 0xf4)
-i32 DispatchSpotLightLogic(CGameObject* owner) {
+i32 DispatchSpotLightLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CSpotLight)
 }
 
 RVA(0x000af320, 0xf4)
-i32 DispatchKitchenSlimeLogic(CGameObject* owner) {
+i32 DispatchKitchenSlimeLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CKitchenSlime)
 }
 
 RVA(0x000af460, 0xf4)
-i32 DispatchPathHazardLogic(CGameObject* owner) {
+i32 DispatchPathHazardLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CPathHazard)
 }
 
 RVA(0x000af5a0, 0xf4)
-i32 DispatchRainCloudLogic(CGameObject* owner) {
+i32 DispatchRainCloudLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CRainCloud)
 }
 
 RVA(0x000af6e0, 0xf4)
-i32 DispatchUFOLogic(CGameObject* owner) {
+i32 DispatchUFOLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CUFO)
 }
 
 RVA(0x000af820, 0x40d)
-CRollingBall::CRollingBall(CGameObject* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SwitchAnimationByName("GAME_CYCLE100", 0);
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
@@ -175,7 +174,7 @@ RVA(0x000b0140, 0xba8)
 i32 CRollingBall::Update() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
-    CWwdSpriteObject* anim = m_wwdObject;
+    CSprite* anim = m_wwdObject;
     if (anim->GetAnimationCursor().IsComplete()) {
         anim->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         return 0;
@@ -408,7 +407,7 @@ i32 CRollingBall::Update() {
             }
         }
 
-        CWwdSpriteObject* object = m_object;
+        CSprite* object = m_object;
         m_posX = 0.0;
         m_posY = 0.0;
         switch (static_cast<CardinalDir>(object->m_direction)) {
@@ -516,10 +515,10 @@ i32 CRollingBall::Update() {
 
 RVA(0x000b0fe0, 0x1ab)
 b32 CRollingBall::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
 
@@ -553,7 +552,7 @@ b32 CRollingBall::SerializeDispatch(
 }
 
 RVA(0x000b1200, 0x2cb)
-CSpotLight::CSpotLight(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
 
@@ -710,14 +709,14 @@ i32 CSpotLight::UpdateHolding() {
 
 RVA(0x000b2050, 0x295)
 b32 CSpotLight::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     CGruntzMgr* reg = g_gameReg;
-    CGameWorld* world = reg->World();
+    CWap* world = reg->World();
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_orbitAngularVelocity, sizeof(m_orbitAngularVelocity));
@@ -764,7 +763,7 @@ b32 CSpotLight::SerializeDispatch(
             ar->Read(&m_isQuestz, sizeof(m_isQuestz));
             break;
         case SERIAL_POSTLOAD: {
-            CWwdSpriteObject* o = m_object;
+            CSprite* o = m_object;
             CShadeTable* fill = reg->GetLightFxMgr()->GetShadeTable(o->GetPowerup());
             o->SetDrawFillReversed(SHADE_DST_BY_SRC_16, fill);
             break;
@@ -778,8 +777,7 @@ i32 g_typeCounter = ACT_ID_FIRST;
 
 // @early-stop
 RVA(0x000b23a0, 0x3f8)
-CKitchenSlime::CKitchenSlime(CGameObject* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CKitchenSlime::CKitchenSlime(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
     SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_posX, m_posY)
@@ -911,10 +909,10 @@ i32 CKitchenSlime::Tick() {
 
 RVA(0x000b2ff0, 0x11b)
 b32 CKitchenSlime::SerializeDispatch(
-    CFileMemBase* stream,
+    CArchiver* stream,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     switch (mode) {
         case SERIAL_SAVE:
@@ -1059,7 +1057,7 @@ b32 CKitchenSlime::StartNextTile() {
 
 // @early-stop
 RVA(0x000b35a0, 0x401)
-CPathHazard::CPathHazard(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CPathHazard::CPathHazard(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
 
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
@@ -1113,7 +1111,7 @@ CPathHazard::CPathHazard(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
     m_waypointCount = i;
     m_waypointIndex = 0;
 
-    CLogicRecord* record = m_object->GetLogicRecord();
+    CLogic* record = m_object->GetLogicRecord();
     if (record->GetSpeed() == 0) {
         record->SetSpeed(g_buteMgr.GetDword("Hazardz", "PathHazardTimePerTile", 1000));
     }
@@ -1149,7 +1147,7 @@ void RegisterPathHazardActions() {
 }
 
 inline b32 CPathHazard::CheckGruntContact() {
-    CWwdSpriteObject* object = m_object;
+    CSprite* object = m_object;
     RECT rect;
     rect.left = object->m_screenX - object->GetFrameImage()->GetAnchorX() + HAZARD_CONTACT_INSET_PX;
     rect.right =
@@ -1320,7 +1318,7 @@ b32 CPathHazard::StartWaypointMovement() {
 }
 
 RVA(0x000b49b0, 0xa8)
-CRainCloud::CRainCloud(CGameObject* obj) : CPathHazard(obj) {
+CRainCloud::CRainCloud(CDynamic* obj) : CPathHazard(obj) {
     CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     SwitchAnimationByName("LEVEL_RAINCLOUD", 0);
@@ -1328,12 +1326,12 @@ CRainCloud::CRainCloud(CGameObject* obj) : CPathHazard(obj) {
 }
 
 RVA(0x000b4a90, 0x145)
-CUFO::CUFO(CGameObject* obj) : CPathHazard(obj) {
+CUFO::CUFO(CDynamic* obj) : CPathHazard(obj) {
     i32 screenX = m_object->m_screenX;
     i32 screenY = m_object->m_screenY;
     SwitchAnimationByName("LEVEL_UFO", 0);
     for (i32 i = 0; i < UFO_SPOTLIGHT_COUNT; ++i) {
-        CWwdSpriteObject* light = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* light = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             screenX,
             screenY,
@@ -1343,7 +1341,7 @@ CUFO::CUFO(CGameObject* obj) : CPathHazard(obj) {
         );
         if (light != NULL) {
             light->SetImageSetByName("LEVEL_SPOTLIGHT");
-            CLogicRecord* record = light->GetLogicRecord();
+            CLogic* record = light->GetLogicRecord();
             light->SetScore(SPOTLIGHT_OF_UFO);
             light->m_direction = SPOTLIGHT_COUNTERCLOCKWISE;
             light->SetSmarts(2);
@@ -1356,23 +1354,18 @@ CUFO::CUFO(CGameObject* obj) : CPathHazard(obj) {
                 m_object;
         }
     }
-    CWwdSpriteObject* o = m_object;
+    CSprite* o = m_object;
     SET_DRAW_FILL_FRACTION(o, SHADE_ALPHA_16, UFO_ALPHA);
     CLEAR_OBJECT_AREA
 }
 
 RVA(0x000b4c40, 0x4b)
-b32 CUFO::SerializeDispatch(
-    CFileMemBase* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CGameObject* object
-) {
+b32 CUFO::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object) {
     if (!CPathHazard::SerializeDispatch(ar, mode, typeId, object)) {
         return false;
     }
     if (mode == SERIAL_POSTLOAD) {
-        CWwdSpriteObject* o = m_object;
+        CSprite* o = m_object;
         SET_DRAW_FILL_FRACTION(o, SHADE_ALPHA_16, UFO_ALPHA);
     }
     return true;
@@ -1380,10 +1373,10 @@ b32 CUFO::SerializeDispatch(
 
 RVA(0x000b4cb0, 0x56)
 b32 CRainCloud::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     if (!CPathHazard::SerializeDispatch(ar, mode, typeId, object)) {
         return false;
@@ -1397,10 +1390,10 @@ b32 CRainCloud::SerializeDispatch(
 
 RVA(0x000b4d30, 0x287)
 b32 CPathHazard::SerializeDispatch(
-    CFileMemBase* stream,
+    CArchiver* stream,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(stream, mode, typeId, object)
     m_waypointPauseTimer.Serialize(stream, mode, typeId, object);

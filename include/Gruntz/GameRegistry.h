@@ -6,13 +6,13 @@
 #include <Gruntz/TileGrid.h>
 #include <Ints.h>
 
-class CDDrawChildGroup;
+class CDynamicMgr;
 class CRegMgr;
-class CVoiceManager;
+class CVoiceMgr;
 
 class CState;
-class CWorldSoundSet;
-class CTriggerMgr;
+class CAmbientSoundMgr;
+class CGruntMgr;
 class CGameStats;
 struct CDisplayBuffers;
 class CImageSetRegistry;

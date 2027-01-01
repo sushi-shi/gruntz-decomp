@@ -145,7 +145,7 @@ struct WwdTileDescTable {
     char m_descriptors[1];
 };
 
-class CFileMemBase;
+class CArchiver;
 
 extern "C" i32 uncompress(Bytef* dest, uLongf* destLen, const Bytef* source, uLong sourceLen);
 

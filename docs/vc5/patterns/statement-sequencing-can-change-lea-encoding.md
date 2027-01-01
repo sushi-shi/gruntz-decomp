@@ -35,7 +35,7 @@ retail encoding, including the existing register assignments and load order.
 
 For reproduction, use the complete source at
 [a6aa271a1](https://github.com/sushi-shi/gruntz-decomp/commit/a6aa271a1),
-including `CGameObject::ExtentAt` in `include/Wwd/WwdGameObjectFamily.h` and its
+including `CDynamic::ExtentAt` in `include/Wwd/WwdGameObjectFamily.h` and its
 callers in `src/Wwd/GameLevelMove.cpp`. Run `gruntz match gamelevelmove` inside
 `nix develop`, save the function comparison, replace only the two initialization
 statements with the single expression above, and compare again. Keep the rest

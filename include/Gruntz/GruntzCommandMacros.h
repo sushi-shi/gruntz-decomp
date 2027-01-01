@@ -3,7 +3,7 @@
 
 #define PLAY_CUE(key)                                                                              \
     if (m_world->SoundRegistry()->IsSilent() == false) {                                           \
-        SoundCue* cue = static_cast<SoundCue*>(m_world->SoundRegistry()->Lookup(key));             \
+        CSound* cue = static_cast<CSound*>(m_world->SoundRegistry()->Lookup(key));                 \
         if (cue) {                                                                                 \
             cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);                                 \
         }                                                                                          \

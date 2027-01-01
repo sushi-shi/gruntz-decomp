@@ -8,12 +8,12 @@
 #include <Ints.h>
 #include <Wwd/WwdGameObjectFlags.h>
 
-class CDDrawChildGroup;
+class CDynamicMgr;
 class CWwdGrid;
 class CWwdGameObject;
 
 struct CWwdSpatialMgr {
-    CDDrawChildGroup* m_activeGroup;
+    CDynamicMgr* m_activeGroup;
     CWwdGrid* m_defaultRegionGrid;
     CWwdGrid* m_largeRegionGrid;
     CWwdGrid* m_smallRegionGrid;
@@ -33,7 +33,7 @@ struct CWwdSpatialMgr {
     ~CWwdSpatialMgr();
 
     b32 Init(
-        CDDrawChildGroup* owner,
+        CDynamicMgr* owner,
         RECT* levelBounds,
         i32* defaultGridCellSize,
         i32* largeGridCellSize,
@@ -61,10 +61,10 @@ struct CWwdSpatialMgr {
     void ParkObject(CWwdGameObject* obj);
     i32 ActivateAllObjects();
     i32 ActivateObjectsFromGrid(CWwdGrid* grid);
-    i32 ForEach(void(__cdecl* cb)(CGameObject*));
-    i32 ForEachGrid(CWwdGrid* grid, void(__cdecl* cb)(CGameObject*));
-    CGameObject* GetFirstObject();
-    CGameObject* GetNextObject();
+    i32 ForEach(void(__cdecl* cb)(CDynamic*));
+    i32 ForEachGrid(CWwdGrid* grid, void(__cdecl* cb)(CDynamic*));
+    CDynamic* GetFirstObject();
+    CDynamic* GetNextObject();
 };
 
 inline CWwdSpatialMgr::CWwdSpatialMgr() {

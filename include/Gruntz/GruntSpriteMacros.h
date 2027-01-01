@@ -10,7 +10,7 @@
     }
 
 #define LOAD_POSE(dst, sfx)                                                                        \
-    ((dst) = MapFind<CAnimationSequence>(                                                          \
+    ((dst) = MapFind<CAni>(                                                                        \
          m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,                            \
          "GRUNTZ_" + m_animSetName + (sfx)                                                         \
      ))
@@ -69,10 +69,8 @@
 
 #define PICKUP(key, idv)                                                                           \
     do {                                                                                           \
-        CAnimationSequence* pickupAnimation = MapFind<CAnimationSequence>(                         \
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,                         \
-            (key)                                                                                  \
-        );                                                                                         \
+        CAni* pickupAnimation =                                                                    \
+            MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, (key));   \
         m_pickupAnimation = pickupAnimation;                                                       \
         id = (idv);                                                                                \
     } while (0)

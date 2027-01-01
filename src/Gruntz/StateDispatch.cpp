@@ -9,11 +9,11 @@
 #include <Gruntz/LogicTypeTableInline.h>
 
 RVA(0x0009b770, 0xf1)
-i32 DispatchLevelTimeLogic(CGameObject* owner) {
+i32 DispatchLevelTimeLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CLevelTime)
 }
 
 RVA(0x0009b8b0, 0x18f)
-CLevelTime::CLevelTime(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CLevelTime::CLevelTime(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
 }

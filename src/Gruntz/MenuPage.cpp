@@ -253,7 +253,7 @@ b32 CMenuPage::UpdateItems(u32 deltaMs) {
 }
 
 RVA(0x00183b60, 0xe8)
-b32 CMenuPage::Draw(CRenderBuffer* target) {
+b32 CMenuPage::Draw(CVirtPage* target) {
     if (HAS(m_flags, MENU_PAGE_MULTI_COLUMN)) {
         return DrawMultiColumn(target);
     }
@@ -423,7 +423,7 @@ b32 CMenuPage::CanWrap() {
 }
 
 RVA(0x00183e50, 0x11c)
-b32 CMenuPage::DrawMultiColumn(CRenderBuffer* target) {
+b32 CMenuPage::DrawMultiColumn(CVirtPage* target) {
     i32 centerX = m_bounds.left + (m_bounds.right - m_bounds.left + 1) / 2 + m_contentOffsetX;
     i32 drawY = m_bounds.top + m_contentOffsetY;
     if (m_headerFrames) {

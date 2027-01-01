@@ -33,7 +33,7 @@ i32 CDirectSoundMgrStream::Init(
     WAVEFORMATEX* format,
     u32 bufferBytes,
     u32 refillThresholdBytes,
-    SoundBuffer* buffer,
+    CDirectSoundBuffer* buffer,
     i32 initialTickMs
 ) {
     m_owner = owner;

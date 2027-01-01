@@ -32,7 +32,7 @@
 #undef s64
 
 RVA(0x0017c040, 0x25d)
-i32 CMoviePlayer::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
+i32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
     if (m_initialized != false) {
         return 0;
     }
@@ -127,7 +127,7 @@ i32 CMoviePlayer::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017c2a0, 0x14e)
-int CMoviePlayer::CreateVideoWindow(DDModeInfo* mode, u32 coopFlags) {
+int CSmackMgr::CreateVideoWindow(DDModeInfo* mode, u32 coopFlags) {
     CString cls(AfxRegisterWndClass(CS_HREDRAW | CS_VREDRAW, NULL, NULL, NULL));
     if (m_videoWnd != NULL) {
         return 0;
@@ -154,7 +154,7 @@ int CMoviePlayer::CreateVideoWindow(DDModeInfo* mode, u32 coopFlags) {
 }
 
 RVA(0x0017c3f0, 0x120)
-i32 CMoviePlayer::InitMode(
+i32 CSmackMgr::InitMode(
     HWND wnd,
     IDirectDraw2* dd2,
     IDirectDrawSurface* primary,
@@ -202,7 +202,7 @@ i32 CMoviePlayer::InitMode(
 }
 
 RVA(0x0017c510, 0x5e)
-void CMoviePlayer::Teardown() {
+void CSmackMgr::Teardown() {
     if (!m_initialized) {
         return;
     }
@@ -220,7 +220,7 @@ void CMoviePlayer::Teardown() {
 }
 
 RVA(0x0017c570, 0xc0)
-i32 CMoviePlayer::OpenLo(
+i32 CSmackMgr::OpenLo(
     const char* src,
     MovieLayout mode,
     MovieOpenFlags openFlags,
@@ -257,7 +257,7 @@ i32 CMoviePlayer::OpenLo(
 }
 
 RVA(0x0017c630, 0xc0)
-i32 CMoviePlayer::OpenHi(
+i32 CSmackMgr::OpenHi(
     i32 srcHandle,
     MovieLayout mode,
     MovieOpenFlags openFlags,
@@ -297,7 +297,7 @@ i32 CMoviePlayer::OpenHi(
 }
 
 RVA(0x0017c6f0, 0x9c)
-i32 CMoviePlayer::Open(
+i32 CSmackMgr::Open(
     const char* path,
     i32 entryId,
     MovieLayout mode,
@@ -328,7 +328,7 @@ i32 CMoviePlayer::Open(
 }
 
 RVA(0x0017c790, 0x14a)
-MoviePlaybackResult CMoviePlayer::Pump(MoviePumpFlags pumpFlags, i32 count) {
+MoviePlaybackResult CSmackMgr::Pump(MoviePumpFlags pumpFlags, i32 count) {
     if (!m_initialized || count < -1 || count == 0) {
         return MOVIE_RESULT_ERROR;
     }
@@ -375,7 +375,7 @@ MoviePlaybackResult CMoviePlayer::Pump(MoviePumpFlags pumpFlags, i32 count) {
 }
 
 RVA(0x0017c8e0, 0xca)
-i32 CMoviePlayer::Advance(IDirectDrawSurface* target, i32 loops) {
+i32 CSmackMgr::Advance(IDirectDrawSurface* target, i32 loops) {
     if (!target || !m_initialized || loops < -1 || loops == 0) {
         return 0;
     }
@@ -404,7 +404,7 @@ i32 CMoviePlayer::Advance(IDirectDrawSurface* target, i32 loops) {
 }
 
 RVA(0x0017c9b0, 0x5b)
-i32 CMoviePlayer::CloseSmacker() {
+i32 CSmackMgr::CloseSmacker() {
     if (!m_streamOpen) {
         return 0;
     }
@@ -420,7 +420,7 @@ i32 CMoviePlayer::CloseSmacker() {
 }
 
 RVA(0x0017ca10, 0x49)
-void CMoviePlayer::UploadPalette() {
+void CSmackMgr::UploadPalette() {
     u8* src = m_smackHandle->Palette;
     u8* p = &m_palEntries[0].peGreen;
     i32 n = PALETTE_ENTRY_COUNT;
@@ -435,7 +435,7 @@ void CMoviePlayer::UploadPalette() {
 }
 
 RVA(0x0017ca60, 0x35)
-void CMoviePlayer::ResetPalette() {
+void CSmackMgr::ResetPalette() {
     for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
         m_palEntries[i].peRed = 0;
         m_palEntries[i].peGreen = 0;
@@ -445,7 +445,7 @@ void CMoviePlayer::ResetPalette() {
 }
 
 RVA(0x0017caa0, 0x13b)
-i32 CMoviePlayer::Frame() {
+i32 CSmackMgr::Frame() {
     if (m_smackHandle->NewPalette && m_bpp == BPP_PALETTED_8) {
         UploadPalette();
     }
@@ -471,7 +471,7 @@ i32 CMoviePlayer::Frame() {
 }
 
 RVA(0x0017cbe0, 0x97)
-i32 CMoviePlayer::CheckGrid() {
+i32 CSmackMgr::CheckGrid() {
     memset(&m_srcDesc, 0, sizeof(m_srcDesc));
     m_srcDesc.dwSize = sizeof(m_srcDesc);
     m_srcDesc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
@@ -493,7 +493,7 @@ i32 CMoviePlayer::CheckGrid() {
 }
 
 RVA(0x0017cc80, 0x109)
-void CMoviePlayer::HandleError() {
+void CSmackMgr::HandleError() {
     SAFE_RELEASE(m_srcSurf);
     SAFE_RELEASE(m_srcSurfRaw);
     if (m_bpp == BPP_PALETTED_8) {
@@ -526,7 +526,7 @@ void CMoviePlayer::HandleError() {
 }
 
 RVA(0x0017cd90, 0x58)
-void CMoviePlayer::Snapshot(HWND hWnd) {
+void CSmackMgr::Snapshot(HWND hWnd) {
     HDC hdc = GetDC(hWnd);
     GetSystemPaletteEntries(hdc, 0, PALETTE_ENTRY_COUNT, m_palEntries);
     for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
@@ -539,7 +539,7 @@ void CMoviePlayer::Snapshot(HWND hWnd) {
 }
 
 RVA(0x0017cdf0, 0x1c6)
-i32 CMoviePlayer::BlitRegion(i32 col, i32 row, i32 nCols, i32 nRows) {
+i32 CSmackMgr::BlitRegion(i32 col, i32 row, i32 nCols, i32 nRows) {
     RECT dst, src;
     if (m_destRect) {
         SET_RECT_COMPONENTS(
@@ -609,7 +609,7 @@ i32 CMoviePlayer::BlitRegion(i32 col, i32 row, i32 nCols, i32 nRows) {
 }
 
 RVA(0x0017cfc0, 0x2f0)
-i32 CMoviePlayer::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* origin, RECT* rect) {
+i32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* origin, RECT* rect) {
     if (origin) {
         if (origin->x > m_screenWidth) {
             return 0;
@@ -725,7 +725,7 @@ i32 CMoviePlayer::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* o
 }
 
 RVA(0x0017d2b0, 0xe4)
-i32 CMoviePlayer::SelectSmackBufferFormat16() {
+i32 CSmackMgr::SelectSmackBufferFormat16() {
     i32 r = 0;
     i32 g = 0;
     i32 b = 0;
@@ -775,7 +775,7 @@ i32 CMoviePlayer::SelectSmackBufferFormat16() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017d3a0, 0x259)
-i32 CMoviePlayer::AddToPlaylist(
+i32 CSmackMgr::AddToPlaylist(
     const char* src,
     i32 openArg,
     MovieLayout mode,
@@ -817,7 +817,7 @@ i32 CMoviePlayer::AddToPlaylist(
 }
 
 RVA(0x0017d600, 0xad)
-i32 CMoviePlayer::RemoveAt(i32 idx) {
+i32 CSmackMgr::RemoveAt(i32 idx) {
     if (!m_initialized) {
         return 0;
     }
@@ -836,7 +836,7 @@ i32 CMoviePlayer::RemoveAt(i32 idx) {
 }
 
 RVA(0x0017d6b0, 0x70)
-i32 CMoviePlayer::FreeAll() {
+i32 CSmackMgr::FreeAll() {
     if (!m_initialized) {
         return 0;
     }
@@ -854,7 +854,7 @@ i32 CMoviePlayer::FreeAll() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017d720, 0x188)
-MoviePlaybackResult CMoviePlayer::PlayList(i32 loops) {
+MoviePlaybackResult CSmackMgr::PlayList(i32 loops) {
     if (!m_initialized || loops < -1 || loops == 0) {
         return MOVIE_RESULT_ERROR;
     }

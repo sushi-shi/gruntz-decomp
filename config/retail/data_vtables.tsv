@@ -140,7 +140,7 @@ rva	size	name	kind	note
 0x1ef658	0x18	??_7CJoystickDevice@@6B@	primary	
 0x1ef670	0x10	??_7CInputDevice@@6B@	primary	
 0x1ef680	0x18	??_7CGameDevice@@6B@	primary	
-0x1ef6b8	0x4	??_7SoundBuffer@@6B@	primary	
+0x1ef6b8	0x4	??_7CDirectSoundBuffer@@6B@	primary	
 0x1ef6bc	0x4	??_7SoundSample@@6B@	primary	
 0x1ef6c0	0x4	??_7SoundBufferInstance@@6B@	primary	
 0x1ef6c4	0x4	??_7CDirectSoundMgr@@6B@	primary	class name inferred, not quoted: Shogo SoftSnd.dll names the derived CDirectSoundMgrStreamThread, softsound.dll names DSMStrm.cpp, the error dialog caption is DirectSoundMgr
@@ -168,32 +168,32 @@ rva	size	name	kind	note
 0x1efab8	0x2c	??_7CDDrawPrimarySurface@@6B@	primary	
 0x1efae8	0x28	??_7CDDrawZBufferSurface@@6B@	primary	
 0x1efb28	0x14	??_7?$CArray@PAUCShadeTable@@PAU1@@@6B@	primary	MFC CArray instantiation
-0x1efb80	0x28	??_7CLogicRecord@@6B@	primary	
-0x1efba8	0x14	??_7CAnimationSequence@@6B@	primary	
+0x1efb80	0x28	??_7CLogic@@6B@	primary	
+0x1efba8	0x14	??_7CAni@@6B@	primary	
 0x1efbc0	0x28	??_7CRenderState@@6B@	primary	
 0x1efbe8	0x44	??_7CImageSet@@6B@	primary	
 0x1efc30	0x24	??_7CWapObj@@6B@	primary	
-0x1efc58	0x20	??_7CGameWorld@@6B@	primary	
-0x1efc78	0x24	??_7AnimationRegistry@@6B@	primary	animation registry
-0x1efca0	0x24	??_7SoundCueRegistry@@6B@	primary	sound-cue registry
+0x1efc58	0x20	??_7CWap@@6B@	primary	
+0x1efc78	0x24	??_7CAniMgr@@6B@	primary	animation registry
+0x1efca0	0x24	??_7CSoundMgr@@6B@	primary	sound-cue registry
 0x1efcc8	0x34	??_7CDDrawPaletteRegistry@@6B@	primary	palette registry
-0x1efd00	0x28	??_7CLogicRecordRegistry@@6B@	primary	
+0x1efd00	0x28	??_7CLogicMgr@@6B@	primary	
 0x1efd28	0x5c	??_7CImageSetRegistry@@6B@	primary	
 0x1efd88	0x38	??_7CTransientDrawList@@6B@	primary	
-0x1efdc0	0x44	??_7CDDrawChildGroup@@6B@	primary	
+0x1efdc0	0x44	??_7CDynamicMgr@@6B@	primary	
 0x1efe08	0x28	??_7CDisplayBuffers@@6B@	primary	
 0x1efe30	0x34	??_7CFileMem@@6B@	primary	
-0x1efe68	0x34	??_7CFileMemBase@@6B@	primary	
+0x1efe68	0x34	??_7CArchiver@@6B@	primary	
 0x1efea0	0x30	??_7CTransientPixel@@6B@	primary	transient pixel
 0x1efed0	0x38	??_7CTransientImage@@6B@	primary	transient image
-0x1eff08	0x24	??_7SoundCue@@6B@	primary	sound cue
-0x1eff30	0x3c	??_7CRenderBuffer@@6B@	primary	
+0x1eff08	0x24	??_7CSound@@6B@	primary	sound cue
+0x1eff30	0x3c	??_7CVirtPage@@6B@	primary	
 0x1eff70	0x2c	??_7CDDrawFrontSurface@@6B@	primary	front surface
 0x1effa0	0x2c	??_7CRenderSurface@@6B@	primary	
 0x1effd0	0x4c	??_7CWwdDotObject@@6B@	primary	dot object
-0x1f0020	0x40	??_7CGameObject@@6B@	primary	
+0x1f0020	0x40	??_7CDynamic@@6B@	primary	
 0x1f0060	0x44	??_7CWwdDeferredObject@@6B@	primary	deferred object
-0x1f00a8	0x40	??_7CWwdSpriteObject@@6B@	primary	sprite object
+0x1f00a8	0x40	??_7CSprite@@6B@	primary	sprite object
 0x1f00e8	0x40	??_7CWwdGameObject@@6B@	primary	
 0x1f0128	0x24	??_7CAniAdvanceCursor@@6B@	primary	
 0x1f0150	0x48	??_7CGameLevel@@6B@	primary	

@@ -9,10 +9,10 @@
 #include <Gruntz/MenuItemState.h>
 #include <Ints.h>
 
-class CGameWorld;
+class CWap;
 class CImageSet;
 class CMenuTree;
-class CRenderBuffer;
+class CVirtPage;
 
 GZ_ENUM_FLAGS_BEGIN(MenuPageFlags, i32)
     MENU_PAGE_FLAGS_NONE = 0,
@@ -75,7 +75,7 @@ public:
     b32 FocusInitialItem();
     b32 SetFocusedItem(CMenuItem* item, b32 playFocusSound);
     b32 UpdateItems(u32 deltaMs);
-    b32 Draw(CRenderBuffer* target);
+    b32 Draw(CVirtPage* target);
     b32 MoveFocusUp();
     b32 MoveFocusDown();
     b32 ActivateFocusedItem();
@@ -85,7 +85,7 @@ public:
     CMenuItem* FindItemByName(const char* name);
     b32 MoveFocusUpFollowingLinks();
     b32 MoveFocusDownFollowingLinks();
-    b32 DrawMultiColumn(CRenderBuffer* target);
+    b32 DrawMultiColumn(CVirtPage* target);
 
     CAnimatedMenuItem* AddAnimatedItem(
         const char* name,
@@ -120,7 +120,7 @@ public:
         return static_cast<CMenuItem*>(m_items.GetPrev(position));
     }
 
-    CGameWorld* m_world;
+    CWap* m_world;
     CMenuTree* m_menuTree;
     CString m_parentPageKey;
     CString m_pageKey;

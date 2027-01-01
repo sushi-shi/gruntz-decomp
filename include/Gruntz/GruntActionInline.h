@@ -28,7 +28,7 @@
 
 inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
     CShadeTable* table = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, usingToy);
-    CWwdSpriteObject* sprite = grunt->GetSpriteObject();
+    CSprite* sprite = grunt->GetSpriteObject();
     ShadeMode mode = sprite->GetShadeMode();
     SET_DRAW_FILL_SPLIT(grunt->GetSpriteObject(), sprite, mode, table);
 }
@@ -78,7 +78,7 @@ inline void CGrunt::ApplyPendingPickup() {
 }
 
 inline void CGrunt::SettleTubeMove() {
-    CWwdSpriteObject* object = m_object;
+    CSprite* object = m_object;
     Coord saved = LastTilePx();
     DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, pixelX, pixelY)
     i32 redo = 1;
@@ -115,7 +115,7 @@ inline bool CGrunt::SettleActiveKnockback() {
     ApplyPickup(m_savedToolType, 1, 0, defer);                                                     \
     {                                                                                              \
         i32 sortKey = m_object->m_screenY + 0x186a0;                                               \
-        CWwdSpriteObject* object = m_object;                                                       \
+        CSprite* object = m_object;                                                                \
         object->SetSortKey(sortKey);                                                               \
     }                                                                                              \
     HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)                                                   \

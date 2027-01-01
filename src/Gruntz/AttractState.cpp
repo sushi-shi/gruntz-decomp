@@ -76,7 +76,7 @@ b32 CAttract::LoadGameAssetNamespaces(
 
 RVA(0x000140d0, 0x33)
 void CAttract::ReleaseResources() {
-    SoundCueRegistry* reg = World()->SoundRegistry();
+    CSoundMgr* reg = World()->SoundRegistry();
     if (reg->GetSoundStream()) {
         reg->GetSoundStream()->StopAllStreams();
     }
@@ -102,7 +102,7 @@ b32 CAttract::EnterState(GameStateId previousState) {
     char cueName[64];
     wsprintfA(cueName, "ATTRACT_TITLE%s", cueSuffix);
 
-    SoundCue* cue = World()->SoundRegistry()->FindCue(cueName);
+    CSound* cue = World()->SoundRegistry()->FindCue(cueName);
     m_titleCue = cue;
     if (cue != NULL && m_titleCueEnabled != false) {
         if (g_soundEnabled) {

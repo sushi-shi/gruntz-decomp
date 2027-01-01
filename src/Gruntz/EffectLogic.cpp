@@ -55,18 +55,18 @@ RVA_DYNINIT(0x00046800, 0x5, s_gruntDirCenter)
 RVA_DYNINIT(0x00046820, 0x1a, s_gruntDirCenter)
 
 RVA(0x00046850, 0xf1)
-i32 DispatchParticlezLogic(CGameObject* owner) {
+i32 DispatchParticlezLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CParticlez)
 }
 
 RVA(0x00046990, 0xf1)
-i32 DispatchExplosionLogic(CGameObject* owner) {
+i32 DispatchExplosionLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CExplosion)
 }
 
 // @early-stop
 RVA(0x00046ad0, 0x15e)
-CParticlez::CParticlez(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CParticlez::CParticlez(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     m_object->SetSortKey(SORTKEY_ACTOR_BEHIND);
@@ -100,7 +100,7 @@ i32 CParticlez::Update() {
 
 // @early-stop
 RVA(0x000470e0, 0x16b)
-CExplosion::CExplosion(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CExplosion::CExplosion(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_EXPLOSION");
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);

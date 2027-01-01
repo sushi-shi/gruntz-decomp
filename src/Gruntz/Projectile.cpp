@@ -89,22 +89,22 @@ inline void CProjectile::SetFlightAnimation(i32 index) {
 }
 
 RVA(0x000de8a0, 0xf4)
-i32 DispatchProjectileLogic(CGameObject* owner) {
+i32 DispatchProjectileLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CProjectile)
 }
 
 RVA(0x000de9e0, 0xf4)
-i32 DispatchBoomerangLogic(CGameObject* owner) {
+i32 DispatchBoomerangLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CBoomerang)
 }
 
 RVA(0x000deb20, 0xf1)
-i32 DispatchTimeBombLogic(CGameObject* owner) {
+i32 DispatchTimeBombLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTimeBomb)
 }
 
 RVA(0x000dec60, 0x255)
-CProjectile::CProjectile(CGameObject* owner) : CMovingLogic(owner), CWapX(owner) {
+CProjectile::CProjectile(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     Hide();
     m_object->SetSortKey(SORTKEY_ACTOR);
@@ -191,37 +191,25 @@ b32 CProjectile::LaunchProjectile(
             return false;
     }
 
-    m_animations[0] = MapFind<CAnimationSequence>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        key + "1"
-    );
+    m_animations[0] =
+        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "1");
     if (m_animations[0] == NULL) {
         return false;
     }
-    m_animations[1] = MapFind<CAnimationSequence>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        key + "2"
-    );
-    m_animations[2] = MapFind<CAnimationSequence>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        key + "3"
-    );
-    m_animations[3] = MapFind<CAnimationSequence>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        key + "4"
-    );
-    m_animations[4] = MapFind<CAnimationSequence>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        key + "5"
-    );
-    m_animations[PROJECTILE_ANIM_IMPACT] = MapFind<CAnimationSequence>(
+    m_animations[1] =
+        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "2");
+    m_animations[2] =
+        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "3");
+    m_animations[3] =
+        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "4");
+    m_animations[4] =
+        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "5");
+    m_animations[PROJECTILE_ANIM_IMPACT] = MapFind<CAni>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
         key + "IMPACT"
     );
-    m_animations[PROJECTILE_ANIM_FALL] = MapFind<CAnimationSequence>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        key + "FALL"
-    );
+    m_animations[PROJECTILE_ANIM_FALL] =
+        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "FALL");
 
     SwitchAnimation(m_animations[0]);
     SetImageSetByName(key + "_OBJECT");
@@ -436,7 +424,7 @@ i32 CProjectile::AdvanceAnimationAndDeleteWhenComplete() {
 }
 
 RVA(0x000e0650, 0x2b)
-CBoomerang::CBoomerang(CGameObject* owner) : CProjectile(owner) {
+CBoomerang::CBoomerang(CDynamic* owner) : CProjectile(owner) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 }
 
@@ -582,12 +570,12 @@ void CProjectile::ScanTargets(b32 returned) {
 
 RVA(0x000e0d40, 0x6c2)
 b32 CProjectile::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
-    CGameWorld* world = g_gameReg->World();
+    CWap* world = g_gameReg->World();
     if (world == NULL) {
         return false;
     }
@@ -682,10 +670,10 @@ b32 CProjectile::SerializeDispatch(
 
 RVA(0x000e15d0, 0x155)
 b32 CBoomerang::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     if (g_gameReg->World() == NULL) {
         return false;
@@ -735,7 +723,7 @@ void CTimeBomb::RegisterActs() {
 
 // @early-stop
 RVA(0x000e1b90, 0x23d)
-CTimeBomb::CTimeBomb(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     m_object->SetSortKey(SORTKEY_PROJECTILE);
     SetImageSetByName("GAME_TIMEBOMB");
@@ -795,10 +783,10 @@ i32 CTimeBomb::UpdateCountdown() {
 
 RVA(0x000e2080, 0xc1)
 b32 CTimeBomb::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     if (g_gameReg->World() == NULL) {
         return false;
@@ -818,7 +806,7 @@ b32 CTimeBomb::SerializeDispatch(
 RVA(0x000e2190, 0x83)
 b32 CProjectile::LaunchSound(const char* key) {
     if (m_sound == NULL && g_gameReg->IsSoundEnabled() != false) {
-        SoundCue* cue = g_gameReg->World()->SoundRegistry()->FindCue(key);
+        CSound* cue = g_gameReg->World()->SoundRegistry()->FindCue(key);
         if (cue != NULL && cue->GetSound() != NULL) {
             m_sound = cue->GetSound()->AcquireInstance();
             if (m_sound != NULL) {

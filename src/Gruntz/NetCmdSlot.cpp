@@ -33,7 +33,7 @@ DATA(0x0024b6b0)
 char g_sequenceListBuffer[0x40];
 
 RVA(0x000c0b10, 0x72)
-i32 CNetCmdSlot::Initialize(CMulti* owner, GruntzPlayer* player, NetSlotState state) {
+i32 CMultiPlayer::Initialize(CMulti* owner, CPlayerSlot* player, NetSlotState state) {
     if (player == NULL) {
         return 0;
     }
@@ -53,7 +53,7 @@ i32 CNetCmdSlot::Initialize(CMulti* owner, GruntzPlayer* player, NetSlotState st
 }
 
 RVA(0x000c0bb0, 0x47)
-void CNetCmdSlot::ResetSlot() {
+void CMultiPlayer::ResetSlot() {
     m_state = NETSLOT_EMPTY;
     m_isDraining = false;
     m_drainSequence = 0;
@@ -66,7 +66,7 @@ void CNetCmdSlot::ResetSlot() {
 }
 
 RVA(0x000c0c20, 0x3f)
-void CNetCmdSlot::ClearSyncState() {
+void CMultiPlayer::ClearSyncState() {
     m_isDraining = false;
     m_drainSequence = 0;
     m_latency = 0;
@@ -75,7 +75,8 @@ void CNetCmdSlot::ClearSyncState() {
     ResetNetCmdSlotCommandWindow(this);
 }
 
-inline void CNetCmdSlot::QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 remaining) {
+inline void
+CMultiPlayer::QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 remaining) {
     AddRecord(record);
 
     for (i32 i = entryCount & 0xff; i > 0; i--) {
@@ -97,7 +98,7 @@ inline void CNetCmdSlot::QueueRecord(GruntRec* record, u8 entryCount, char* curs
 }
 
 RVA(0x000c0c70, 0x20f)
-i32 CNetCmdSlot::ProcessPacket(i32 playerId, char* packet, i32 packetSize) {
+i32 CMultiPlayer::ProcessPacket(i32 playerId, char* packet, i32 packetSize) {
     if (packet == NULL) {
         return 0;
     }
@@ -141,7 +142,7 @@ i32 CNetCmdSlot::ProcessPacket(i32 playerId, char* packet, i32 packetSize) {
     remaining--;
 
     if (m_isDraining != false && isDrainPacket) {
-        CNetCmdSlot* slot = m_owner->Session()->FindSlotByPlayerId(playerId);
+        CMultiPlayer* slot = m_owner->Session()->FindSlotByPlayerId(playerId);
         if (slot == NULL) {
             return 0;
         }
@@ -182,7 +183,7 @@ i32 CNetCmdSlot::ProcessPacket(i32 playerId, char* packet, i32 packetSize) {
 
 // @early-stop
 RVA(0x000c0f10, 0x6e)
-void CNetCmdSlot::RecordReceivedSequence(i32 sequence) {
+void CMultiPlayer::RecordReceivedSequence(i32 sequence) {
     if (m_contiguousSequence + 1 == sequence) {
         RemoveSequence(ReceivedAhead(), m_contiguousSequence);
         m_contiguousSequence++;
@@ -196,14 +197,14 @@ void CNetCmdSlot::RecordReceivedSequence(i32 sequence) {
 }
 
 RVA(0x000c0fa0, 0x11)
-void CNetCmdSlot::RecordPeerWindowBase(i32 sequence) {
+void CMultiPlayer::RecordPeerWindowBase(i32 sequence) {
     if (sequence > m_peerWindowBase) {
         m_peerWindowBase = sequence;
     }
 }
 
 RVA(0x000c0fd0, 0x24)
-i32 CNetCmdSlot::ContainsSequence(i32* sequences, i32 sequence) {
+i32 CMultiPlayer::ContainsSequence(i32* sequences, i32 sequence) {
     for (i32 i = 0; i < 3; i++) {
         if (sequence == sequences[i]) {
             return 1;
@@ -213,7 +214,7 @@ i32 CNetCmdSlot::ContainsSequence(i32* sequences, i32 sequence) {
 }
 
 RVA(0x000c1010, 0x32)
-void CNetCmdSlot::AddSequence(i32* sequences, i32 sequence) {
+void CMultiPlayer::AddSequence(i32* sequences, i32 sequence) {
     if (ContainsSequence(sequences, sequence)) {
         return;
     }
@@ -226,7 +227,7 @@ void CNetCmdSlot::AddSequence(i32* sequences, i32 sequence) {
 }
 
 RVA(0x000c1060, 0x29)
-void CNetCmdSlot::RemoveSequence(i32* sequences, i32 sequence) {
+void CMultiPlayer::RemoveSequence(i32* sequences, i32 sequence) {
     for (i32 i = 0; i < 3; i++) {
         if (sequence == sequences[i]) {
             sequences[i] = -1;
@@ -236,7 +237,7 @@ void CNetCmdSlot::RemoveSequence(i32* sequences, i32 sequence) {
 }
 
 RVA(0x000c10a0, 0x12)
-void CNetCmdSlot::ClearSequenceSet(i32* sequences) {
+void CMultiPlayer::ClearSequenceSet(i32* sequences) {
 
     for (i32 i = 0; i < 3; i++) {
         sequences[i] = -1;
@@ -258,14 +259,14 @@ char* __stdcall SequenceSetToString(i32* sequences) {
 }
 
 RVA(0x000c1170, 0x26)
-void CNetCmdSlot::AddRecord(GruntRec* record) {
+void CMultiPlayer::AddRecord(GruntRec* record) {
     if (record != NULL && FindRecord(record->m_sequence) == NULL) {
         m_records.AddTail(record);
     }
 }
 
 RVA(0x000c11b0, 0x55)
-void CNetCmdSlot::RemoveRecord(i32 sequence) {
+void CMultiPlayer::RemoveRecord(i32 sequence) {
     POSITION pos = m_records.GetHeadPosition();
     while (pos != NULL) {
         GruntRec* record = static_cast<GruntRec*>(m_records.GetNext(pos));
@@ -284,7 +285,7 @@ void CNetCmdSlot::RemoveRecord(i32 sequence) {
 }
 
 RVA(0x000c1230, 0x55)
-void CNetCmdSlot::GetRecordRange(i32* minimum, i32* maximum) {
+void CMultiPlayer::GetRecordRange(i32* minimum, i32* maximum) {
     if (minimum == NULL) {
         return;
     }
@@ -311,7 +312,7 @@ void CNetCmdSlot::GetRecordRange(i32* minimum, i32* maximum) {
 }
 
 RVA(0x000c12b0, 0x1f)
-GruntRec* CNetCmdSlot::FindRecord(i32 sequence) {
+GruntRec* CMultiPlayer::FindRecord(i32 sequence) {
     POSITION pos = m_records.GetHeadPosition();
     while (pos != NULL) {
         GruntRec* record = static_cast<GruntRec*>(m_records.GetNext(pos));
@@ -323,7 +324,7 @@ GruntRec* CNetCmdSlot::FindRecord(i32 sequence) {
 }
 
 RVA(0x000c12e0, 0x2c)
-void CNetCmdSlot::ClearRecords() {
+void CMultiPlayer::ClearRecords() {
     while (!m_records.IsEmpty()) {
         GruntRec* record = static_cast<GruntRec*>(m_records.RemoveHead());
         if (record != NULL) {
@@ -333,12 +334,12 @@ void CNetCmdSlot::ClearRecords() {
 }
 
 RVA(0x000c1320, 0x4a)
-i32 CNetCmdSlot::DrainAcknowledged() {
+i32 CMultiPlayer::DrainAcknowledged() {
     if (m_owner == NULL) {
         return 0;
     }
     for (i32 i = 0; i < 4; i++) {
-        CNetCmdSlot* slot = &m_owner->Session()->m_slots[i];
+        CMultiPlayer* slot = &m_owner->Session()->m_slots[i];
         if (slot != NULL && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() == false
             && m_drainAckFlags[i] == 0) {
             return 0;
@@ -348,7 +349,7 @@ i32 CNetCmdSlot::DrainAcknowledged() {
 }
 
 RVA(0x000c1390, 0x15)
-void CNetCmdSlot::BeginDrain() {
+void CMultiPlayer::BeginDrain() {
     if (m_isDraining == false) {
         m_isDraining = true;
         m_drainSequence = m_contiguousSequence;

@@ -11,7 +11,7 @@
 class CBehindCandyAni : public CUserLogic, public CWapX {
 public:
     CBehindCandyAni() : CUserLogic(CUserLogic::INLINE_BASE) {}
-    CBehindCandyAni(CGameObject* obj);
+    CBehindCandyAni(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
     static CActReg m_stateMap;
@@ -25,7 +25,7 @@ public:
     }
     RVA(0x00010050, 0x47)
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }

@@ -45,7 +45,7 @@ template<class T> inline BOOL MapLookup(CMapStringToPtr& map, LPCTSTR key, T*& o
 }
 ```
 
-[CWapX::SerializeAnimationState](../../../include/Gruntz/WapSerializationInline.h) loads its previous animation through `MapFind<CAnimationSequence>(CMapStringToPtr&, ...)`, which calls this overload. The temporary-output repair participated in the PR366 loss of that serializer's exact match. At the user's request to revert repairs causing those losses, this overload was restored to its pre-repair body. Its caller-owned pointer slot is again written through `void*&`. This is an explicitly outstanding aliasing hazard, not a declaration that byte matching makes the operation safe. The separate ID-lookup deferral is described next.
+[CWapX::SerializeAnimationState](../../../include/Gruntz/WapSerializationInline.h) loads its previous animation through `MapFind<CAni>(CMapStringToPtr&, ...)`, which calls this overload. The temporary-output repair participated in the PR366 loss of that serializer's exact match. At the user's request to revert repairs causing those losses, this overload was restored to its pre-repair body. Its caller-owned pointer slot is again written through `void*&`. This is an explicitly outstanding aliasing hazard, not a declaration that byte matching makes the operation safe. The separate ID-lookup deferral is described next.
 
 The ID-key lookup likewise retains its earlier implementation:
 
@@ -55,7 +55,7 @@ template<class T> inline BOOL MapLookupById(CMapPtrToPtr& map, i32 id, T*& out) 
 }
 ```
 
-[CTriggerMgr::UpdateTargetingCursor](../../../src/Gruntz/TriggerMgr.cpp) reaches this wrapper through [ChildGroup::LookupRegisteredObject](../../../include/DDrawMgr/DDrawChildGroup.h). Its temporary-output repair also changed the cursor's compiler output. A focused comparison restored this wrapper alone and recovered the prior cursor result. Reapplying the separate, type-correct `LONG` coordinate parameters then preserved that result, so the [coordinate repair](trigger-coordinates.md) remains. The ID wrapper's output-slot aliasing hazard is still outstanding; its separate integer-to-pointer key representation is described below. Three safe wrappers remain: pointer-key `MapLookup` and both `MapGetNext` overloads.
+[CGruntMgr::UpdateTargetingCursor](../../../src/Gruntz/TriggerMgr.cpp) reaches this wrapper through [ChildGroup::LookupRegisteredObject](../../../include/DDrawMgr/DDrawChildGroup.h). Its temporary-output repair also changed the cursor's compiler output. A focused comparison restored this wrapper alone and recovered the prior cursor result. Reapplying the separate, type-correct `LONG` coordinate parameters then preserved that result, so the [coordinate repair](trigger-coordinates.md) remains. The ID wrapper's output-slot aliasing hazard is still outstanding; its separate integer-to-pointer key representation is described below. Three safe wrappers remain: pointer-key `MapLookup` and both `MapGetNext` overloads.
 
 ## SDK and GitHub comparison
 

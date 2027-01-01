@@ -44,10 +44,10 @@ GZ_ENUM_CONST_BEGIN(FecFormatOffset)
     FEC_NEXT_PAYLOAD_ADJUSTMENT = FEC_SCRAMBLE_BASE - sizeof(FecEntry)
 GZ_ENUM_CONST_END(FecFormatOffset)
 
-class CFecFile {
+class CFecMgr {
 public:
-    CFecFile();
-    ~CFecFile();
+    CFecMgr();
+    ~CFecMgr();
     i32 Init();
     void Close();
     i32 Lookup(u32 idx);
@@ -77,7 +77,7 @@ public:
     char m_copyBuf[FEC_COPY_BUFFER_SIZE];
 };
 
-inline CFecFile::~CFecFile() {
+inline CFecMgr::~CFecMgr() {
     Close();
 }
 

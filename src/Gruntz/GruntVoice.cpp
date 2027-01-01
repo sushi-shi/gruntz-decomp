@@ -70,19 +70,19 @@ void ButeParseErrorSink(const char* msg) {
 }
 
 RVA(0x00119620, 0xf1)
-i32 DispatchGruntVoiceLogic(CGameObject* owner) {
+i32 DispatchGruntVoiceLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntVoice)
 }
 
 RVA(0x00119760, 0xf1)
-i32 DispatchVoiceTriggerLogic(CGameObject* owner) {
+i32 DispatchVoiceTriggerLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CVoiceTrigger)
 }
 
 RVA(0x001198a0, 0x195)
-CGruntVoice::CGruntVoice(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CGruntVoice::CGruntVoice(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_EXCLAMATION");
-    CWwdSpriteObject* o = m_object;
+    CSprite* o = m_object;
     o->SetSortKey(SORTKEY_GRUNT_VOICE);
     m_stream = NULL;
     m_playbackTiming.Clear();
@@ -99,8 +99,7 @@ RVA_COMPGEN(0x00119ae0, 0x44, ??1CGruntVoice@@UAE@XZ)
 
 // @early-stop
 RVA(0x00119b50, 0x1ce)
-CVoiceTrigger::CVoiceTrigger(CGameObject* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CVoiceTrigger::CVoiceTrigger(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     Hide();
     SET_ANIMATION_ACT("A");
@@ -165,7 +164,7 @@ i32 CVoiceTrigger::Tick() {
         &m_object->m_area
     );
     if (hit && playerIndex == g_curPlayer) {
-        CGameObject* hs = hit->GetSpriteObject();
+        CDynamic* hs = hit->GetSpriteObject();
         i32 hy = hs->m_screenY;
         i32 hx = hs->m_screenX;
         if (::PtInRect(g_gameReg->GetViewBounds(), hx, hy)) {

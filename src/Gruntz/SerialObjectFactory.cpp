@@ -102,7 +102,7 @@ i32 SaveGame(CGruntzMgr* gameMgr, char* name) {
     g_serialCounter = 0;
     memset(g_saveBuf, 0, sizeof(g_saveBuf));
     g_saveBuf[0] = 1;
-    CGameWorld* world = gameMgr->World();
+    CWap* world = gameMgr->World();
     if (world == NULL) {
         return 0;
     }
@@ -132,8 +132,8 @@ i32 RestoreGameFromFile(CGruntzMgr* mgr, char* path) {
 // @early-stop
 RVA(0x0000d2a0, 0x1984)
 i32 __cdecl GameSerializationCallback(
-    CGameWorld* ctx,
-    CFileMemBase* archive,
+    CWap* ctx,
+    CArchiver* archive,
     SerialMode mode,
     LogicTypeId typeId,
     void* payload
@@ -489,7 +489,7 @@ RVA_COMPGEN(0x00012640, 0x1e, ??_GCDroppedObjectShadow@@UAEPAXI@Z)
 RVA_COMPGEN(0x00012670, 0x44, ??1CDroppedObjectShadow@@UAE@XZ)
 
 RVA(0x000126e0, 0x1fc)
-CProjectile::CProjectile() : CMovingLogic(CMotionState::INLINE_BASE) {}
+CProjectile::CProjectile() : CMovingLogic(CMotionMgr::INLINE_BASE) {}
 
 RVA_COMPGEN(0x00012980, 0x1e, ??_GCProjectile@@UAEPAXI@Z)
 RVA_COMPGEN(0x000129d0, 0x1e, ??_GCBoomerang@@UAEPAXI@Z)
@@ -539,7 +539,7 @@ GZ_ENUM_CONST_END(SerialSyncMarker)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00013610, 0x8c)
-i32 SerializeSyncMarker(CFileMemBase* arc, i32 mode, const char* name, i32 line) {
+i32 SerializeSyncMarker(CArchiver* arc, i32 mode, const char* name, i32 line) {
     SerialMode serialMode = static_cast<SerialMode>(mode);
     if (serialMode == SERIAL_SAVE) {
         i32 marker = g_serialCounter + SERIAL_SYNC_MARKER_BASE;
@@ -559,7 +559,7 @@ i32 SerializeSyncMarker(CFileMemBase* arc, i32 mode, const char* name, i32 line)
 }
 
 RVA(0x000136d0, 0x184)
-CMotionState::CMotionState() {
+CMotionMgr::CMotionMgr() {
     InitializeDefaults();
 }
 
@@ -568,7 +568,7 @@ CUserLogic::CUserLogic() {}
 
 RVA(0x00013940, 0x1e1)
 CMovingLogic::CMovingLogic()
-    : CUserLogic(CUserLogic::INLINE_BASE), m_motion(CMotionState::INLINE_BASE) {}
+    : CUserLogic(CUserLogic::INLINE_BASE), m_motion(CMotionMgr::INLINE_BASE) {}
 
 RVA_COMPGEN(0x00013bd0, 0x44, ??1CMovingLogic@@UAE@XZ)
 RVA_COMPGEN(0x00013c40, 0x1e, ??_GCMovingLogic@@UAEPAXI@Z)

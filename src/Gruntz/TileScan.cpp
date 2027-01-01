@@ -21,7 +21,7 @@ b32 CBattlezAiController::RerouteSwitchSeeker(CGrunt* grunt) {
     i32 targetPlayerIndex = grunt->GetBattlezTargetPlayerIndex();
     b32 targetUnavailable = false;
     if (targetPlayerIndex != -1) {
-        GruntzPlayer* targetPlayer = &m_game->GetPlayer(targetPlayerIndex);
+        CPlayerSlot* targetPlayer = &m_game->GetPlayer(targetPlayerIndex);
         if (targetPlayer->IsEliminated()) {
             targetUnavailable = true;
         } else if (!targetPlayer->IsActive()) {

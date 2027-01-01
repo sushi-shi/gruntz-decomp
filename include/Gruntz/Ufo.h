@@ -15,14 +15,14 @@ GZ_ENUM_CONST_END(UfoConstants)
 
 class CUFO : public CPathHazard {
 public:
-    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
 
     RVA(0x000133b0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_UFO;
     }
     CUFO() {}
-    CUFO(CGameObject* obj);
+    CUFO(CDynamic* obj);
 
     virtual i32 UpdateMovement() OVERRIDE;
 };

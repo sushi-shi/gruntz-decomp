@@ -27,7 +27,7 @@ public:
     }
 
     void Shutdown();
-    void DestroyBuffer(SoundBuffer* buffer);
+    void DestroyBuffer(CDirectSoundBuffer* buffer);
     void StopAllBuffers();
     i32 ClearVolumeRamps();
     i32 SetPrimaryFormat(WAVEFORMATEX* format);
@@ -39,10 +39,10 @@ public:
     SoundSample* LoadSampleFile(char* path, u32 flags, u32 loadOptions);
     SoundSample* LoadSample(RiffWaveHeader* riff, u32 flags, u32 loadOptions);
     SoundSample* LoadSampleResource(const char* name, u32 flags, u32 loadOptions);
-    i32 ReloadResource(SoundBuffer* buffer, const char* name, u32 loadOptions);
-    i32 ValidateRestore(SoundBuffer* buffer, WAVEFORMATEX* format, u32 formatBytes);
-    i32 ReloadRiff(SoundBuffer* buffer, RiffWaveHeader* riff, u32 loadOptions);
-    i32 ReloadFile(SoundBuffer* buffer, char* path, u32 loadOptions);
+    i32 ReloadResource(CDirectSoundBuffer* buffer, const char* name, u32 loadOptions);
+    i32 ValidateRestore(CDirectSoundBuffer* buffer, WAVEFORMATEX* format, u32 formatBytes);
+    i32 ReloadRiff(CDirectSoundBuffer* buffer, RiffWaveHeader* riff, u32 loadOptions);
+    i32 ReloadFile(CDirectSoundBuffer* buffer, char* path, u32 loadOptions);
 
     i32 Initialize(HWND hwnd, u32 cooperativeLevel, u32 bufferFlags);
     i32 Compact();

@@ -59,53 +59,52 @@
 #include <string.h>
 
 RVA(0x0010cb10, 0xf1)
-i32 DispatchTileTriggerLogic(CGameObject* owner) {
+i32 DispatchTileTriggerLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTileTrigger)
 }
 
 RVA(0x0010cc50, 0xf1)
-i32 DispatchTileTriggerSwitchLogic(CGameObject* owner) {
+i32 DispatchTileTriggerSwitchLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTileTriggerSwitch)
 }
 
 RVA(0x0010cd90, 0xf1)
-i32 DispatchTileSecretTriggerLogic(CGameObject* owner) {
+i32 DispatchTileSecretTriggerLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTileSecretTrigger)
 }
 
 RVA(0x0010ced0, 0xf1)
-i32 DispatchGiantRockLogic(CGameObject* owner) {
+i32 DispatchGiantRockLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGiantRock)
 }
 
 RVA(0x0010d010, 0xf1)
-i32 DispatchCoveredPowerupLogic(CGameObject* owner) {
+i32 DispatchCoveredPowerupLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CCoveredPowerup)
 }
 
 RVA(0x0010d150, 0xf1)
-i32 DispatchTileTriggerTransitionLogic(CGameObject* owner) {
+i32 DispatchTileTriggerTransitionLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTileTriggerTransition)
 }
 
 RVA(0x0010d290, 0xf4)
-i32 DispatchCheckpointTriggerLogic(CGameObject* owner) {
+i32 DispatchCheckpointTriggerLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CCheckpointTrigger)
 }
 
 RVA(0x0010d3d0, 0xf1)
-i32 DispatchBrickzLogic(CGameObject* owner) {
+i32 DispatchBrickzLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CBrickz)
 }
 
 RVA(0x0010d510, 0xf1)
-i32 DispatchWarpStonePadLogic(CGameObject* owner) {
+i32 DispatchWarpStonePadLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CWarpStonePad)
 }
 
 RVA(0x0010d650, 0x16c)
-CWarpStonePad::CWarpStonePad(CGameObject* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CWarpStonePad::CWarpStonePad(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
@@ -138,7 +137,7 @@ i32 CWarpStonePad::AdvanceAnim() {
 }
 
 RVA(0x0010dc40, 0x154)
-CTileTriggerSwitch::CTileTriggerSwitch(CGameObject* obj)
+CTileTriggerSwitch::CTileTriggerSwitch(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
 
@@ -171,8 +170,7 @@ i32 CTileTriggerSwitch::AdvanceAnim() {
 
 // @early-stop
 RVA(0x0010e220, 0x17d)
-CTileTrigger::CTileTrigger(CGameObject* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CTileTrigger::CTileTrigger(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
@@ -204,7 +202,7 @@ void CTileTrigger::RegisterActs() {
 
 // @early-stop
 RVA(0x0010e800, 0x17d)
-CBrickz::CBrickz(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CBrickz::CBrickz(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
@@ -246,7 +244,7 @@ i32 CTileTrigger::AdvanceAnim() {
 
 // @early-stop
 RVA(0x0010ee20, 0x27d)
-CCheckpointTrigger::CCheckpointTrigger(CGameObject* obj)
+CCheckpointTrigger::CCheckpointTrigger(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
@@ -353,8 +351,8 @@ i32 CCheckpointTrigger::Unset() {
         play->m_levelTimer->AddTime(minutes, seconds);
     }
 
-    SoundCue* cue =
-        static_cast<SoundCue*>(m_wwdObject->GetWorld()->SoundRegistry()->Lookup("GAME_FLAGRISE"));
+    CSound* cue =
+        static_cast<CSound*>(m_wwdObject->GetWorld()->SoundRegistry()->Lookup("GAME_FLAGRISE"));
     if (cue != NULL) {
         cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
     }
@@ -412,10 +410,10 @@ i32 CCheckpointTrigger::Set() {
 
 RVA(0x0010f9a0, 0x8f)
 i32 CCheckpointTrigger::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     switch (mode) {
         case SERIAL_LOAD:
@@ -431,14 +429,14 @@ i32 CCheckpointTrigger::SerializeDispatch(
 }
 
 RVA(0x0010fa60, 0x19)
-CTileSecretTrigger::CTileSecretTrigger(CGameObject* obj) : CTileTrigger(obj) {}
+CTileSecretTrigger::CTileSecretTrigger(CDynamic* obj) : CTileTrigger(obj) {}
 RVA(0x0010fa90, 0x19)
-CGiantRock::CGiantRock(CGameObject* obj) : CTileTrigger(obj) {}
+CGiantRock::CGiantRock(CDynamic* obj) : CTileTrigger(obj) {}
 RVA(0x0010fac0, 0x19)
-CCoveredPowerup::CCoveredPowerup(CGameObject* obj) : CTileTrigger(obj) {}
+CCoveredPowerup::CCoveredPowerup(CDynamic* obj) : CTileTrigger(obj) {}
 
 RVA(0x0010faf0, 0x128)
-CTileTriggerTransition::CTileTriggerTransition(CGameObject* obj)
+CTileTriggerTransition::CTileTriggerTransition(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SMALL_ACTIVE_REGION));
     m_object->SetSortKey(0);

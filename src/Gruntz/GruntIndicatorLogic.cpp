@@ -45,42 +45,42 @@
 #include <stddef.h>
 
 RVA(0x0007db20, 0xf1)
-i32 DispatchGruntSelectedSpriteLogic(CGameObject* owner) {
+i32 DispatchGruntSelectedSpriteLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntSelectedSprite)
 }
 
 RVA(0x0007dc60, 0xf1)
-i32 DispatchGruntHealthSpriteLogic(CGameObject* owner) {
+i32 DispatchGruntHealthSpriteLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntHealthSprite)
 }
 
 RVA(0x0007dda0, 0xf1)
-i32 DispatchGruntToySpriteLogic(CGameObject* owner) {
+i32 DispatchGruntToySpriteLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntToySprite)
 }
 
 RVA(0x0007dee0, 0xf1)
-i32 DispatchGruntStaminaSpriteLogic(CGameObject* owner) {
+i32 DispatchGruntStaminaSpriteLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntStaminaSprite)
 }
 
 RVA(0x0007e020, 0xf1)
-i32 DispatchGruntToyTimeSpriteLogic(CGameObject* owner) {
+i32 DispatchGruntToyTimeSpriteLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntToyTimeSprite)
 }
 
 RVA(0x0007e160, 0xf1)
-i32 DispatchGruntWingzTimeSpriteLogic(CGameObject* owner) {
+i32 DispatchGruntWingzTimeSpriteLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntWingzTimeSprite)
 }
 
 RVA(0x0007e2a0, 0xf1)
-i32 DispatchGruntPowerupSpriteLogic(CGameObject* owner) {
+i32 DispatchGruntPowerupSpriteLogic(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntPowerupSprite)
 }
 
 RVA(0x0007e3e0, 0x178)
-CGruntSelectedSprite::CGruntSelectedSprite(CGameObject* obj)
+CGruntSelectedSprite::CGruntSelectedSprite(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_GRUNTSELECTEDSPRITE");
     SwitchAnimationByName("GAME_GRUNTSELECTEDSPRITE", 0);
@@ -126,10 +126,10 @@ i32 CGruntSelectedSprite::Update() {
 
 RVA(0x0007ea70, 0x6f)
 i32 CGruntSelectedSprite::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     switch (mode) {
         case SERIAL_SAVE:
@@ -152,7 +152,7 @@ static inline i32 MeterFrame(i32 percent) {
 }
 
 RVA(0x0007eb00, 0x170)
-CGruntHealthSprite::CGruntHealthSprite(CGameObject* obj)
+CGruntHealthSprite::CGruntHealthSprite(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageFrameByName("GAME_GRUNTHEALTHSPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
@@ -214,10 +214,10 @@ i32 CGruntHealthSprite::HealthUpdate() {
 
 RVA(0x0007f270, 0xa3)
 i32 CGruntHealthSprite::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     switch (mode) {
         case SERIAL_SAVE:
@@ -235,7 +235,7 @@ i32 CGruntHealthSprite::SerializeDispatch(
 }
 
 RVA(0x0007f350, 0x16a)
-CGruntToySprite::CGruntToySprite(CGameObject* obj)
+CGruntToySprite::CGruntToySprite(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", 0);
     SET_ANIMATION_ACT("A");
@@ -291,10 +291,10 @@ i32 CGruntToySprite::Update() {
 
 RVA(0x0007fa20, 0x89)
 i32 CGruntToySprite::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     switch (mode) {
         case SERIAL_SAVE:
@@ -310,7 +310,7 @@ i32 CGruntToySprite::SerializeDispatch(
 }
 
 RVA(0x0007fae0, 0xa0)
-CGruntStaminaSprite::CGruntStaminaSprite(CGameObject* obj) : CGruntHealthSprite(obj) {
+CGruntStaminaSprite::CGruntStaminaSprite(CDynamic* obj) : CGruntHealthSprite(obj) {
     SetImageFrameByName("GAME_GRUNTSTAMINASPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
     m_object->SetSortKey(SORTKEY_GRUNT_HUD);
@@ -324,7 +324,7 @@ i32 CGruntStaminaSprite::GetDisplayedValue(CGrunt* grunt) {
 }
 
 RVA(0x0007fbd0, 0xa0)
-CGruntToyTimeSprite::CGruntToyTimeSprite(CGameObject* obj) : CGruntHealthSprite(obj) {
+CGruntToyTimeSprite::CGruntToyTimeSprite(CDynamic* obj) : CGruntHealthSprite(obj) {
     SetImageFrameByName("GAME_GRUNTTOYTIMESPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
     m_object->SetSortKey(SORTKEY_GRUNT_HUD);
@@ -338,7 +338,7 @@ i32 CGruntToyTimeSprite::GetDisplayedValue(CGrunt* grunt) {
 }
 
 RVA(0x0007fcc0, 0xa0)
-CGruntWingzTimeSprite::CGruntWingzTimeSprite(CGameObject* obj) : CGruntHealthSprite(obj) {
+CGruntWingzTimeSprite::CGruntWingzTimeSprite(CDynamic* obj) : CGruntHealthSprite(obj) {
     SetImageFrameByName("GAME_GRUNTWINGZTIMESPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
     m_object->SetSortKey(SORTKEY_GRUNT_HUD);
@@ -352,7 +352,7 @@ i32 CGruntWingzTimeSprite::GetDisplayedValue(CGrunt* grunt) {
 }
 
 RVA(0x0007fdb0, 0x166)
-CGruntPowerupSprite::CGruntPowerupSprite(CGameObject* obj)
+CGruntPowerupSprite::CGruntPowerupSprite(CDynamic* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_LIGHTING_POWERUP");
     SwitchAnimationByName("GAME_CYCLE100", 0);
@@ -406,10 +406,10 @@ i32 CGruntPowerupSprite::Update() {
 
 RVA(0x00080490, 0xbe)
 i32 CGruntPowerupSprite::SerializeDispatch(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {

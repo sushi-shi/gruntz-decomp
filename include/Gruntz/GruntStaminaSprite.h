@@ -10,7 +10,7 @@
 class CGruntStaminaSprite : public CGruntHealthSprite {
 public:
     CGruntStaminaSprite() {}
-    CGruntStaminaSprite(CGameObject* obj);
+    CGruntStaminaSprite(CDynamic* obj);
 
     RVA(0x00012020, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {

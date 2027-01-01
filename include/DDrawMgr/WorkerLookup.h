@@ -6,11 +6,11 @@
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <Utils/MapTyped.h>
 
-inline CImageSet* CGameWorld::FindImageSet(LPCTSTR name) {
+inline CImageSet* CWap::FindImageSet(LPCTSTR name) {
     return MapFind<CImageSet>(m_imageRegistry->m_imageSetsByName, name);
 }
 
-inline CImage* CGameWorld::FindFrame(LPCTSTR name, i32 index) {
+inline CImage* CWap::FindFrame(LPCTSTR name, i32 index) {
     CImageSet* imageSet = FindImageSet(name);
     if (imageSet == NULL) {
         return NULL;

@@ -56,7 +56,7 @@ void CLevelPlane::SetCell(i32 x, i32 y, i32 id) {
 }
 
 RVA(0x00077df0, 0x13d)
-CGrunt* CTriggerMgr::FindNearestEnemy(CGrunt* w) {
+CGrunt* CGruntMgr::FindNearestEnemy(CGrunt* w) {
     CGrunt* best = NULL;
     i32 bestDist = INT_MAX;
     Coord lastTilePx = w->LastTilePx();

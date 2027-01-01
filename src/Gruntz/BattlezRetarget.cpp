@@ -23,7 +23,7 @@ static inline void ClearBattlezRoute(CGrunt* unit) {
 }
 
 static inline b32 NearAttackWaypoint(CGrunt* unit, CBattlezAiController* opponent) {
-    CGameObject* sprite = unit->GetSpriteObject();
+    CDynamic* sprite = unit->GetSpriteObject();
     i32 tileX = sprite->m_screenX >> TILE_SHIFT_PX;
     i32 tileY = sprite->m_screenY >> TILE_SHIFT_PX;
     b32 nearby = false;
@@ -44,7 +44,7 @@ static inline b32 NearAttackWaypoint(CGrunt* unit, CBattlezAiController* opponen
 RVA(0x000358a0, 0x2d6)
 b32 CBattlezAiController::SendSpyToEnemyBase(CGrunt* unit) {
     i32 targetPlayer = unit->ArrivalCell().m_x;
-    GruntzPlayer* player = NULL;
+    CPlayerSlot* player = NULL;
     CBattlezAiController* opponent = NULL;
     if (targetPlayer >= 0 && targetPlayer < PLAYER_SLOT_COUNT) {
         player = &m_game->GetPlayer(targetPlayer);

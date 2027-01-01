@@ -20,7 +20,7 @@
 
 #include <string.h>
 
-inline void CPlay::ResetAssetLoadState(GruntzPlayer* player) {
+inline void CPlay::ResetAssetLoadState(CPlayerSlot* player) {
     player->m_active = true;
     player->SetHumanControlled(true);
     m_tinyViewportCurseActive = false;

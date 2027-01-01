@@ -7,9 +7,9 @@
 #include <Ints.h>
 #include <Wwd/WwdAnimStepMode.h>
 
-class SoundCueRegistry;
-class CGameWorld;
-struct SoundCue;
+class CSoundMgr;
+class CWap;
+class CSound;
 
 struct CDDPalette; // The class key is ABI-significant in MSVC mangling.
 
@@ -37,9 +37,9 @@ struct CAniFrameRecord : public CObject {
         r->m_cues = NULL;
     }
 
-    i32 Parse(SoundCueRegistry* soundRegistry, const i16* recordWords);
+    i32 Parse(CSoundMgr* soundRegistry, const i16* recordWords);
     i32 GetDurationMs();
-    void ResolveSoundCues(SoundCueRegistry* soundRegistry, const char* cueNames);
+    void ResolveSoundCues(CSoundMgr* soundRegistry, const char* cueNames);
 
     i32 GetFrameParameter() const {
         return m_frameParameter;
@@ -47,7 +47,7 @@ struct CAniFrameRecord : public CObject {
 
     i32 NextRandomValue();
 
-    SoundCue* PickCue() {
+    CSound* PickCue() {
         if (m_cueCount == 0) {
             return NULL;
         }
@@ -72,7 +72,7 @@ struct CAniFrameRecord : public CObject {
     i32 m_positionParameterY;
     u16 m_reserved28; // parsed from ANI frame record; never read
     i32 m_cueCount;
-    SoundCue** m_cues;
+    CSound** m_cues;
 };
 
 #endif // GRUNTZ_CANIRECORDVIEW_H

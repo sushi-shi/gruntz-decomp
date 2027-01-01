@@ -17,12 +17,12 @@ public:
     }
     RVA(0x0000f930, 0x47)
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     CSimpleAnimation()
         : CUserLogic(CUserLogic::INLINE_BASE) {}
-    CSimpleAnimation(CGameObject* obj);
+    CSimpleAnimation(CDynamic* obj);
     i32 AdvanceAnim();
 
     virtual void FireActivation(i32 id) OVERRIDE;

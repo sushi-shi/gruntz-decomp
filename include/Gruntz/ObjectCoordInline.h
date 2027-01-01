@@ -7,7 +7,7 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
-inline Coord ScreenPos(const CGameObject* object) {
+inline Coord ScreenPos(const CDynamic* object) {
     Coord pos;
     pos.Set(object->m_screenX, object->m_screenY);
     return pos;

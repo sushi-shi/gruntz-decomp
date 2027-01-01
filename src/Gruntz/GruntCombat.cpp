@@ -176,7 +176,7 @@ b32 CGrunt::HandleCombatContact(
             && m_actionTargetsGrunt != false) {
             CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
             if (target != NULL) {
-                CGameObject* sprite = target->GetSpriteObject();
+                CDynamic* sprite = target->GetSpriteObject();
                 i32 screenX = sprite->m_screenX;
                 i32 screenY = sprite->m_screenY;
                 i32 targetPxX = (screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
@@ -215,7 +215,7 @@ b32 CGrunt::HandleCombatContact(
 
 inline void CGrunt::SelectCombatHitCue(
     CGruntzMgr* reg,
-    SoundCue*& cue,
+    CSound*& cue,
     PickupType attackKind,
     i32 struckPose,
     PickupType attackerPowerupType
@@ -398,10 +398,10 @@ b32 CGrunt::ApplyCombatHitEffects(
             i32 health = enemy->GetHealth() + 25;
             enemy->SetHealth(min(health, HEALTH_FULL));
 
-            SoundCueRegistry* registry =
-                (static_cast<CGameWorld*>(m_ownerLogicRecord->GetWorld()))->SoundRegistry();
+            CSoundMgr* registry =
+                (static_cast<CWap*>(m_ownerLogicRecord->GetWorld()))->SoundRegistry();
             if (registry->IsSilent() == false) {
-                SoundCue* cue = static_cast<SoundCue*>(registry->Lookup("GAME_CONVERSIONHIT"));
+                CSound* cue = static_cast<CSound*>(registry->Lookup("GAME_CONVERSIONHIT"));
                 if (cue != NULL) {
                     cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
                 }
@@ -446,7 +446,7 @@ b32 CGrunt::ApplyCombatHitEffects(
         m_killerPlayerIndex = srcPlayerIndex;
     }
 
-    SoundCue* cue = NULL;
+    CSound* cue = NULL;
     i32 screenX = m_object->m_screenX;
     i32 screenY = m_object->m_screenY;
     CGruntzMgr* reg = g_gameReg;
@@ -752,7 +752,7 @@ CGrunt* CGrunt::TryAttackRememberedTarget(b32 requireTargetAtTile) {
 }
 
 RVA(0x0005b7e0, 0x23)
-CObject* SoundCueRegistry::Lookup(const char* key) {
+CObject* CSoundMgr::Lookup(const char* key) {
     CObject* value = NULL;
     MapLookup(m_cues, key, value);
     return value;

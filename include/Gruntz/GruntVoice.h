@@ -20,7 +20,7 @@ class CGruntVoice : public CUserLogic, public CWapX {
     inline b32 PositionIndicatorAtSourceObject();
 
 public:
-    CGruntVoice(CGameObject* obj);
+    CGruntVoice(CDynamic* obj);
 
     virtual void FireActivation(i32 actionId) OVERRIDE;
     i32 BeginPlayback(i32 sourceObjectId, StreamVoice* stream, i32 priority, i32 positionMode);
@@ -31,7 +31,7 @@ public:
 
     StreamVoice* m_stream;
 
-    ClockInterval m_playbackTiming;
+    CTimer m_playbackTiming;
     i32 m_sourceObjectId;
     i32 m_priority;
     i32 m_positionMode;

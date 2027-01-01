@@ -20,7 +20,7 @@ GZ_ENUM_CONST_END(SpotLightDirection)
 
 class CSpotLight : public CUserLogic, public CWapX {
 public:
-    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
 
     RVA(0x00012ff0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -29,7 +29,7 @@ public:
 
 public:
     CSpotLight() {}
-    CSpotLight(CGameObject* obj);
+    CSpotLight(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
 
@@ -41,7 +41,7 @@ public:
     DoubleVector2 m_orbitCenter;
     DoubleVector2 m_orbitOffset;
     double m_orbitAngle;
-    CWwdSpriteObject* m_orbitCenterObject;
+    CSprite* m_orbitCenterObject;
 
     i32 m_targetPlayerIndex;
     i32 m_targetUnitIndex;

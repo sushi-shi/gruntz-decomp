@@ -21,16 +21,16 @@
 
 GZ_ENUM_FORWARD(MoveMode);
 
-class CRenderBuffer;
+class CVirtPage;
 class CRenderSurface;
 class CWwdGameObject;
 class CImageSet;
 
 class CImage;
-struct SoundCue;
-class CAnimationSequence;
+class CSound;
+class CAni;
 
-struct CGameObject : public CRenderState {
+class CDynamic : public CRenderState {
 public:
     enum EInlineBase {
         INLINE_BASE
@@ -40,10 +40,10 @@ public:
         INLINE_BASE_AND_REGION
     };
 
-    CGameObject(CGameWorld* owner, i32 id, i32 objectFlags);
-    CGameObject(CGameWorld* owner, i32 id, i32 objectFlags, EInlineBase);
-    CGameObject(CGameWorld* owner, i32 id, i32 objectFlags, EInlineBaseAndRegion);
-    virtual ~CGameObject() OVERRIDE {
+    CDynamic(CWap* owner, i32 id, i32 objectFlags);
+    CDynamic(CWap* owner, i32 id, i32 objectFlags, EInlineBase);
+    CDynamic(CWap* owner, i32 id, i32 objectFlags, EInlineBaseAndRegion);
+    virtual ~CDynamic() OVERRIDE {
         Unload();
     }
 
@@ -71,19 +71,18 @@ public:
         CRenderState::Unload();
     }
 
-    virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate);
+    virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate);
 
-    virtual void Render(CRenderBuffer* ctx) = 0;
-    virtual void BltDirty(CRenderBuffer* dst, CRenderBuffer* src) = 0;
-    virtual void BltDirtyEx(CRenderSurface* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc) = 0;
-    virtual void
-    BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc) = 0;
+    virtual void Render(CVirtPage* ctx) = 0;
+    virtual void BltDirty(CVirtPage* dst, CVirtPage* src) = 0;
+    virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) = 0;
+    virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) = 0;
 
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object);
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object);
 
-    void Notify(CGameObject* p);
-    i32 NotifyCollision(CGameObject* other) {
+    void Notify(CDynamic* p);
+    i32 NotifyCollision(CDynamic* other) {
         m_hitOther = other;
         LogicRecordDispatchFn dispatch = m_collisionLogic->GetDispatch();
         return dispatch(this);
@@ -149,8 +148,8 @@ public:
         return m_switchRect.left != COORD_UNSET;
     }
 
-    i32 AttackBits(CGameObject* target) const;
-    i32 CollisionBits(CGameObject* target) const {
+    i32 AttackBits(CDynamic* target) const;
+    i32 CollisionBits(CDynamic* target) const {
         return static_cast<i32>(target->m_objectType) & IDX(m_collMask);
     }
     RECT& ExtentAt(const i32& x, const i32& y, RECT& bounds) const {
@@ -166,7 +165,7 @@ public:
         return bounds;
     }
 
-    b32 ExtentsOverlapAt(const i32& x, const i32& y, CGameObject* b, RECT& bounds) const {
+    b32 ExtentsOverlapAt(const i32& x, const i32& y, CDynamic* b, RECT& bounds) const {
         const RECT& aBounds = ExtentAt(x, y, bounds);
         i32 bLeft = b->m_screenX + b->m_extent.left;
         i32 bTop = b->m_extent.top + b->m_screenY;
@@ -176,21 +175,21 @@ public:
                && aBounds.bottom >= bTop;
     }
 
-    b32 PrepareSave(CFileMemBase* ar);
-    b32 Serialize(CFileMemBase* ar);
-    b32 WriteSnapshot(CFileMemBase* dst, LogicTypeId unused);
-    b32 Deserialize(CFileMemBase* ar);
+    b32 PrepareSave(CArchiver* ar);
+    b32 Serialize(CArchiver* ar);
+    b32 WriteSnapshot(CArchiver* dst, LogicTypeId unused);
+    b32 Deserialize(CArchiver* ar);
     b32 ResolveCarrier(b32 gate);
 
-    b32 EnsureHitLogic(CLogicRecord* logicTemplate);
-    b32 EnsureAttackLogic(CLogicRecord* logicTemplate);
-    b32 EnsureBumpLogic(CLogicRecord* logicTemplate);
+    b32 EnsureHitLogic(CLogic* logicTemplate);
+    b32 EnsureAttackLogic(CLogic* logicTemplate);
+    b32 EnsureBumpLogic(CLogic* logicTemplate);
     void AddLogicHit(char* key);
     void AddLogicAttack(char* key);
     void AddLogicBump(char* key);
     b32 NotifyForEventCode(i32 eventCode);
 
-    void AttachToOwner(CGameWorld* owner, i32 id);
+    void AttachToOwner(CWap* owner, i32 id);
 
     const i32& GetSortKey() const {
         return m_sortKey;
@@ -207,19 +206,19 @@ public:
 
     POSITION m_posCache;
 
-    CLogicRecord* const& GetLogicRecord() const {
+    CLogic* const& GetLogicRecord() const {
         return m_logicRecord;
     }
 
-    CLogicRecord* m_logicRecord;
-    CLogicRecord* m_hitLogic;
-    CGameObject* m_hitSource;
-    CLogicRecord* m_attackLogic;
-    CGameObject* m_attackTarget;
-    CLogicRecord* m_collisionLogic;
-    CGameObject* m_hitOther;
+    CLogic* m_logicRecord;
+    CLogic* m_hitLogic;
+    CDynamic* m_hitSource;
+    CLogic* m_attackLogic;
+    CDynamic* m_attackTarget;
+    CLogic* m_collisionLogic;
+    CDynamic* m_hitOther;
 
-    CGameObject* m_carrier;
+    CDynamic* m_carrier;
 
     WwdRegion m_region;
 
@@ -288,15 +287,15 @@ public:
     i32 m_objectId;
 };
 
-inline i32 CGameObject::AttackBits(CGameObject* target) const {
+inline i32 CDynamic::AttackBits(CDynamic* target) const {
     i32 bits = static_cast<i32>(target->m_objectType) & IDX(m_attackTypeMask);
     return bits;
 }
 
-inline void CGameObject::AttachToOwner(CGameWorld* owner, i32 id) {
+inline void CDynamic::AttachToOwner(CWap* owner, i32 id) {
     m_screenX = COORD_UNSET;
     m_posCache = NULL;
-    m_logicRecord = new CLogicRecord(owner, id, 0);
+    m_logicRecord = new CLogic(owner, id, 0);
     m_carrier = NULL;
     m_hitLogic = NULL;
     m_attackLogic = NULL;
@@ -305,31 +304,30 @@ inline void CGameObject::AttachToOwner(CGameWorld* owner, i32 id) {
     g_wwdObjIdCounter = g_wwdObjIdCounter + 1;
 }
 
-inline CGameObject::CGameObject(CGameWorld* owner, i32 id, i32 objectFlags, EInlineBase)
+inline CDynamic::CDynamic(CWap* owner, i32 id, i32 objectFlags, EInlineBase)
     : CRenderState(owner, id, objectFlags) {
     AttachToOwner(owner, id);
 }
 
-inline CGameObject::CGameObject(CGameWorld* owner, i32 id, i32 objectFlags, EInlineBaseAndRegion)
+inline CDynamic::CDynamic(CWap* owner, i32 id, i32 objectFlags, EInlineBaseAndRegion)
     : CRenderState(owner, id, objectFlags), m_region(WwdRegion::BASE_CALL) {
     AttachToOwner(owner, id);
 }
 
-class CWwdSpriteObject : public CGameObject {
+class CSprite : public CDynamic {
 public:
-    CWwdSpriteObject(CGameWorld* owner, i32 id, i32 objectFlags)
-        : CGameObject(owner, id, objectFlags),
+    CSprite(CWap* owner, i32 id, i32 objectFlags)
+        : CDynamic(owner, id, objectFlags),
           m_animationCursor(owner, id, objectFlags, CAniAdvanceCursor::INLINE_CURSOR) {
         ResetSpriteFields();
     }
-    CWwdSpriteObject(CGameWorld* owner, i32 id, i32 objectFlags, CWapObj::ENoSeed)
-        : CGameObject(owner, id, objectFlags),
+    CSprite(CWap* owner, i32 id, i32 objectFlags, CWapObj::ENoSeed)
+        : CDynamic(owner, id, objectFlags),
           m_animationCursor(owner, id, objectFlags, CWapObj::NO_SEED) {
         ResetSpriteFields();
     }
-    CWwdSpriteObject(CGameWorld* owner, i32 id, i32 objectFlags, EInlineBase)
-        : CGameObject(owner, id, objectFlags, INLINE_BASE),
-          m_animationCursor(owner, id, objectFlags) {
+    CSprite(CWap* owner, i32 id, i32 objectFlags, EInlineBase)
+        : CDynamic(owner, id, objectFlags, INLINE_BASE), m_animationCursor(owner, id, objectFlags) {
         ResetSpriteFields();
     }
     void ResetSpriteFields() {
@@ -339,7 +337,7 @@ public:
         m_imageSet = NULL;
         m_soundCue = NULL;
     }
-    virtual ~CWwdSpriteObject() OVERRIDE {
+    virtual ~CSprite() OVERRIDE {
         Unload();
     }
 
@@ -349,18 +347,16 @@ public:
         m_frameIndex = -1;
         m_frameImage = NULL;
         m_imageSet = NULL;
-        CGameObject::Unload();
+        CDynamic::Unload();
     }
     virtual LoadableClassId GetClassId() OVERRIDE;
-    virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) OVERRIDE;
-    virtual void Render(CRenderBuffer* ctx) OVERRIDE;
-    virtual void BltDirty(CRenderBuffer* dst, CRenderBuffer* src) OVERRIDE;
-    virtual void BltDirtyEx(CRenderSurface* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
-        OVERRIDE;
-    virtual void BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
-        OVERRIDE;
+    virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) OVERRIDE;
+    virtual void Render(CVirtPage* ctx) OVERRIDE;
+    virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
+    virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
+    virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
 
     CAniAdvanceCursor& GetAnimationCursor() {
@@ -387,26 +383,26 @@ public:
     void SetImageSetByName(const char* name);
     b32 SetAnimationByName(const char* key, b32 advanceImmediately);
     b32 SetSoundCueByName(const char* name);
-    void SetAnimation(CAnimationSequence* animation, b32 advanceImmediately);
+    void SetAnimation(CAni* animation, b32 advanceImmediately);
     b32 IntersectsViewport();
 
     void ClampToFirstFrame();
     void ClampToLastFrame();
-    b32 ReadSpriteState(CFileMemBase* stream);
-    b32 WriteSpriteState(CFileMemBase* stream);
+    b32 ReadSpriteState(CArchiver* stream);
+    b32 WriteSpriteState(CArchiver* stream);
 
     i32 m_reserved18c; // reset to -1 with m_frameIndex; never read
     i32 m_frameIndex;
     CImageSet* m_imageSet;
     CImage* m_frameImage;
-    SoundCue* m_soundCue;
+    CSound* m_soundCue;
     CAniAdvanceCursor m_animationCursor;
 };
 
-class CWwdGameObject : public CWwdSpriteObject {
+class CWwdGameObject : public CSprite {
 public:
-    CWwdGameObject(CGameWorld* owner, i32 id, i32 objectFlags)
-        : CWwdSpriteObject(owner, id, objectFlags), m_children(0xa) {
+    CWwdGameObject(CWap* owner, i32 id, i32 objectFlags)
+        : CSprite(owner, id, objectFlags), m_children(0xa) {
         m_reserved1f8 = 0;
     }
     virtual ~CWwdGameObject() OVERRIDE;
@@ -420,25 +416,23 @@ public:
         m_frameIndex = -1;
         m_frameImage = NULL;
         m_imageSet = NULL;
-        CGameObject::Unload();
+        CDynamic::Unload();
     }
     virtual LoadableClassId GetClassId() OVERRIDE;
 
-    virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) OVERRIDE;
-    virtual void Render(CRenderBuffer* ctx) OVERRIDE;
-    virtual void BltDirty(CRenderBuffer* dst, CRenderBuffer* src) OVERRIDE;
-    virtual void BltDirtyEx(CRenderSurface* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
-        OVERRIDE;
-    virtual void BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
-        OVERRIDE;
+    virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) OVERRIDE;
+    virtual void Render(CVirtPage* ctx) OVERRIDE;
+    virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
+    virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
+    virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
 
     void Clear();
-    b32 AddChild(CGameObject* child);
-    b32 RemoveChild(CGameObject* child);
+    b32 AddChild(CDynamic* child);
+    b32 RemoveChild(CDynamic* child);
     i32 DispatchChildLogic();
 
     CWwdGameObject*
-    CreateObject(int id, int x, int y, int sortKey, CLogicRecord* logicTemplate, int objectFlags);
+    CreateObject(int id, int x, int y, int sortKey, CLogic* logicTemplate, int objectFlags);
     CWwdGameObject*
     CreateNamed(int id, int x, int y, int sortKey, const char* name, int objectFlags);
 
@@ -447,32 +441,30 @@ public:
     i32 m_reserved1f8; // zeroed in ctor/Unload only
 };
 
-class CWwdDeferredObject : public CGameObject {
+class CWwdDeferredObject : public CDynamic {
 public:
-    CWwdDeferredObject(CGameWorld* owner, i32 id, i32 objectFlags)
-        : CGameObject(owner, id, objectFlags, INLINE_BASE_AND_REGION) {}
+    CWwdDeferredObject(CWap* owner, i32 id, i32 objectFlags)
+        : CDynamic(owner, id, objectFlags, INLINE_BASE_AND_REGION) {}
     virtual ~CWwdDeferredObject() OVERRIDE;
     virtual b32 IsLoaded() OVERRIDE;
 
     RVA(0x0015bc50, 0x7c)
     virtual void Unload() OVERRIDE {
-        CGameObject::Unload();
+        CDynamic::Unload();
     }
     virtual LoadableClassId GetClassId() OVERRIDE;
-    virtual void Render(CRenderBuffer* ctx) OVERRIDE;
-    virtual void BltDirty(CRenderBuffer* dst, CRenderBuffer* src) OVERRIDE;
-    virtual void BltDirtyEx(CRenderSurface* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
-        OVERRIDE;
-    virtual void BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
-        OVERRIDE;
+    virtual void Render(CVirtPage* ctx) OVERRIDE;
+    virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
+    virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
+    virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
 
-    virtual b32 SetupDeferred(i32 sortKey, CLogicRecord* logicTemplate);
+    virtual b32 SetupDeferred(i32 sortKey, CLogic* logicTemplate);
 };
 
-class CWwdDotObject : public CGameObject {
+class CWwdDotObject : public CDynamic {
 public:
-    CWwdDotObject(CGameWorld* owner, i32 id, i32 objectFlags)
-        : CGameObject(owner, id, objectFlags, INLINE_BASE_AND_REGION) {
+    CWwdDotObject(CWap* owner, i32 id, i32 objectFlags)
+        : CDynamic(owner, id, objectFlags, INLINE_BASE_AND_REGION) {
         m_dotColor = 0;
     }
     virtual ~CWwdDotObject() OVERRIDE;
@@ -481,28 +473,26 @@ public:
     RVA(0x0015c200, 0x82)
     virtual void Unload() OVERRIDE {
         m_dotColor = 0;
-        CGameObject::Unload();
+        CDynamic::Unload();
     }
     virtual LoadableClassId GetClassId() OVERRIDE;
-    virtual void Render(CRenderBuffer* ctx) OVERRIDE;
-    virtual void BltDirty(CRenderBuffer* dst, CRenderBuffer* src) OVERRIDE;
-    virtual void BltDirtyEx(CRenderSurface* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
-        OVERRIDE;
-    virtual void BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
-        OVERRIDE;
+    virtual void Render(CVirtPage* ctx) OVERRIDE;
+    virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
+    virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
+    virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
 
-    virtual b32 SetupDot(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate, i32 dotColor);
+    virtual b32 SetupDot(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate, i32 dotColor);
     virtual u8 GetDotColor();
     virtual void SetDotColor(u8 dotColor);
 
     u8 m_dotColor;
 };
 
-inline CGameObject* CDDrawChildGroup::NextChild(POSITION& pos) {
-    return static_cast<CGameObject*>(m_list.GetNext(pos));
+inline CDynamic* CDynamicMgr::NextChild(POSITION& pos) {
+    return static_cast<CDynamic*>(m_list.GetNext(pos));
 }
-inline CGameObject* CDDrawChildGroup::HeadChild() const {
-    return static_cast<CGameObject*>(m_list.GetHead());
+inline CDynamic* CDynamicMgr::HeadChild() const {
+    return static_cast<CDynamic*>(m_list.GetHead());
 }
 
 #define CLEAR_WWD_GAME_OBJECT_CHILDREN                                                             \

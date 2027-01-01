@@ -40,7 +40,7 @@ SaveSlot* g_slotState = NULL;
 DATA(0x0024c868)
 CDib* g_previewImage = NULL;
 DATA(0x0024c86c)
-CSaveGame* g_saveDlgSaveGame = NULL;
+CSaveMgr* g_saveDlgSaveGame = NULL;
 
 RVA(0x000e35f0, 0x77)
 BOOL CALLBACK SaveGameDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -195,7 +195,7 @@ BOOL CALLBACK OkCancelDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
 }
 
 RVA(0x000e3c60, 0x1a3)
-void FillSaveDialog(HWND hDlg, CSaveGame* saveGame) {
+void FillSaveDialog(HWND hDlg, CSaveMgr* saveGame) {
     if (hDlg == NULL || saveGame == NULL) {
         return;
     }
@@ -305,7 +305,7 @@ void LabelSaveSlot(
 }
 
 RVA(0x000e3f40, 0x478)
-b32 SaveGameCommand(HWND hDlg, i32 command, CSaveGame* saveGame) {
+b32 SaveGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
     if (command == IDOK) {
         command = g_focusedSlotCommand;
         if (command == -1) {
@@ -517,7 +517,7 @@ b32 SaveGameCommand(HWND hDlg, i32 command, CSaveGame* saveGame) {
 }
 
 RVA(0x000e44e0, 0x2b2)
-void FillGameInfoDialog(HWND hDlg, CSaveGame* saveGame, SaveSlot* slot) {
+void FillGameInfoDialog(HWND hDlg, CSaveMgr* saveGame, SaveSlot* slot) {
     char title[0x80];
     u8 bmp[s_previewBmpBytes];
 
@@ -586,7 +586,7 @@ void FillGameInfoDialog(HWND hDlg, CSaveGame* saveGame, SaveSlot* slot) {
 }
 
 RVA(0x000e4850, 0x29)
-void SetSaveSlotDialogName(HWND hDlg, CSaveGame* saveGame, SaveSlot* slot) {
+void SetSaveSlotDialogName(HWND hDlg, CSaveMgr* saveGame, SaveSlot* slot) {
     if (hDlg && saveGame && slot) {
         SetDlgItemTextA(hDlg, CTRL_SAVESLOT_NAME, slot->m_name);
     }

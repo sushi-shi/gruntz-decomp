@@ -15,7 +15,7 @@ GZ_ENUM_CONST_END(CheckpointTriggerLimits)
 class CCheckpointTrigger : public CUserLogic, public CWapX {
 public:
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x00011430, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -23,7 +23,7 @@ public:
     }
 
     CCheckpointTrigger() {}
-    CCheckpointTrigger(CGameObject* obj);
+    CCheckpointTrigger(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
     static void RegisterActs();

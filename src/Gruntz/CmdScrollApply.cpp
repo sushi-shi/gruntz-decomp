@@ -35,7 +35,7 @@ void Cmd_ResetScroll() {
     g_scrollPace.m_period = 0;
 }
 RVA(0x000ebd70, 0x366)
-void UpdateMgrScroll(CGruntzMgr* pm, class CStatusBarMgr* bar, b32 snapFlag) {
+void UpdateMgrScroll(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) {
     CLevelPlane* v = pm->World()->GetLevel()->m_mainPlane;
     i32 scrollX = v->GetScrollPixelX();
     i32 scrollY = v->GetScrollPixelY();
@@ -99,7 +99,7 @@ void UpdateMgrScroll(CGruntzMgr* pm, class CStatusBarMgr* bar, b32 snapFlag) {
         }
     }
 
-    CGameWorld* o = pm->World();
+    CWap* o = pm->World();
     SET_RECT_COMPONENTS(
         pm->m_viewBounds,
         o->GetLevel()->m_mainPlane->GetPlaneViewRect()->left - 0x60,

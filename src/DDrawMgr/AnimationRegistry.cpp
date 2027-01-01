@@ -14,22 +14,22 @@
 #include <string.h>
 
 RVA(0x00152640, 0x6)
-i32 AnimationRegistry::IsReady() {
+i32 CAniMgr::IsReady() {
     return 1;
 }
 RVA(0x00152650, 0x5)
-void AnimationRegistry::Unload() {
+void CAniMgr::Unload() {
     ClearAnimations();
 }
 
 RVA(0x00152660, 0xb2)
-void AnimationRegistry::RemoveAnimation(CAnimationSequence* target) {
+void CAniMgr::RemoveAnimation(CAni* target) {
     if (target == NULL) {
         return;
     }
     POSITION pos = m_animations.GetStartPosition();
     CString key;
-    CAnimationSequence* animation = NULL;
+    CAni* animation = NULL;
     while (pos != NULL) {
         MapGetNext(m_animations, pos, key, animation);
         if (target == animation) {
@@ -41,10 +41,10 @@ void AnimationRegistry::RemoveAnimation(CAnimationSequence* target) {
 }
 
 RVA(0x00152720, 0xa2)
-void AnimationRegistry::ClearAnimations() {
+void CAniMgr::ClearAnimations() {
     POSITION pos = m_animations.GetStartPosition();
     CString key;
-    CAnimationSequence* animation = NULL;
+    CAni* animation = NULL;
     if (pos != NULL) {
         do {
             MapGetNext(m_animations, pos, key, animation);
@@ -57,12 +57,12 @@ void AnimationRegistry::ClearAnimations() {
 }
 
 RVA(0x001527d0, 0xf8)
-i32 AnimationRegistry::RemoveWithPrefix(const char* prefix, const char* separator) {
+i32 CAniMgr::RemoveWithPrefix(const char* prefix, const char* separator) {
     CString match(prefix);
     match += separator;
     i32 prefixLength = match.GetLength();
     CString key;
-    CAnimationSequence* animation = NULL;
+    CAni* animation = NULL;
     POSITION pos = m_animations.GetStartPosition();
     i32 removedCount = 0;
     while (pos != NULL) {
@@ -79,8 +79,8 @@ i32 AnimationRegistry::RemoveWithPrefix(const char* prefix, const char* separato
 }
 
 RVA(0x001528d0, 0xdd)
-CAnimationSequence* AnimationRegistry::LoadAnimationFromSource(const char* key, CRezItm* source) {
-    CAnimationSequence* animation = new CAnimationSequence;
+CAni* CAniMgr::LoadAnimationFromSource(const char* key, CRezItm* source) {
+    CAni* animation = new CAni;
     if (animation == NULL) {
         return NULL;
     }
@@ -96,8 +96,8 @@ CAnimationSequence* AnimationRegistry::LoadAnimationFromSource(const char* key, 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001529b0, 0xdd)
-CAnimationSequence* AnimationRegistry::LoadAnimationFromFile(const char* key, const char* path) {
-    CAnimationSequence* animation = new CAnimationSequence;
+CAni* CAniMgr::LoadAnimationFromFile(const char* key, const char* path) {
+    CAni* animation = new CAni;
     if (animation == NULL) {
         return NULL;
     }
@@ -113,7 +113,7 @@ CAnimationSequence* AnimationRegistry::LoadAnimationFromFile(const char* key, co
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00152a90, 0x17)
-CAnimationSequence* AnimationRegistry::LoadNamedAnimation(CRezItm* source) {
+CAni* CAniMgr::LoadNamedAnimation(CRezItm* source) {
     if (source == NULL) {
         return NULL;
     }
@@ -123,12 +123,12 @@ CAnimationSequence* AnimationRegistry::LoadNamedAnimation(CRezItm* source) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00152ab0, 0x16)
-void AnimationRegistry::AddAnimation(CAnimationSequence* animation, const char* key) {
+void CAniMgr::AddAnimation(CAni* animation, const char* key) {
     RegisterAnimation(animation, key);
 }
 
 RVA(0x00152ad0, 0x17f)
-i32 AnimationRegistry::LoadFromTree(CRezDir* tree, const char* prefix, const char* separator) {
+i32 CAniMgr::LoadFromTree(CRezDir* tree, const char* prefix, const char* separator) {
     i32 loadedCount = 0;
     char* keyBuffer = new char[0x100];
     if (keyBuffer == NULL) {
@@ -171,10 +171,10 @@ i32 AnimationRegistry::LoadFromTree(CRezDir* tree, const char* prefix, const cha
 }
 
 RVA(0x00152c50, 0xdc)
-i32 AnimationRegistry::HasWithPrefix(const char* prefix) {
+i32 CAniMgr::HasWithPrefix(const char* prefix) {
     i32 prefixLength = strlen(prefix);
     CString key;
-    CAnimationSequence* animation = NULL;
+    CAni* animation = NULL;
     POSITION pos = m_animations.GetStartPosition();
     while (pos != NULL) {
         MapGetNext(m_animations, pos, key, animation);
@@ -186,12 +186,12 @@ i32 AnimationRegistry::HasWithPrefix(const char* prefix) {
 }
 
 RVA(0x00152d30, 0xd4)
-CString AnimationRegistry::FindAnimationKey(CAnimationSequence* target) {
+CString CAniMgr::FindAnimationKey(CAni* target) {
     CString key;
     if (target == NULL) {
         return key;
     }
-    CAnimationSequence* animation = NULL;
+    CAni* animation = NULL;
     POSITION pos = m_animations.GetStartPosition();
     while (pos != NULL) {
         MapGetNext(m_animations, pos, key, animation);
@@ -203,8 +203,8 @@ CString AnimationRegistry::FindAnimationKey(CAnimationSequence* target) {
     return key;
 }
 
-RVA_COMPGEN(0x00152e10, 0x1e, ??_GCAnimationSequence@@UAEPAXI@Z)
+RVA_COMPGEN(0x00152e10, 0x1e, ??_GCAni@@UAEPAXI@Z)
 RVA(0x00152e30, 0x53)
-CAnimationSequence::~CAnimationSequence() {
+CAni::~CAni() {
     DeleteAll();
 }

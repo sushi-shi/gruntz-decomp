@@ -10,7 +10,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
-class CFileMemBase;
+class CArchiver;
 
 class CGruntzMapMgr : public CMapMgr {
 public:
@@ -24,8 +24,8 @@ public:
 
     virtual void Reset() OVERRIDE;
 
-    virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload) OVERRIDE;
+    virtual i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+        OVERRIDE;
 
     i32 BuildCellAttributes(i32 width, i32 height);
 

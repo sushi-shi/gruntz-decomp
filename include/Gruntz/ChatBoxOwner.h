@@ -12,14 +12,14 @@ GZ_ENUM_BEGIN(ChatBoxLayout)
     CHATBOX_WITH_HIDDEN_STATUSBAR = 3
 GZ_ENUM_END(ChatBoxLayout)
 
-class CGameWorld;
-class CRenderBuffer;
+class CWap;
+class CVirtPage;
 
-class CGameText;
+class CChatMgr;
 
-class CChatBox {
+class CGruntzChatBox {
 public:
-    CChatBox() {
+    CGruntzChatBox() {
         m_world = NULL;
         m_gameText = NULL;
         m_attached = false;
@@ -29,7 +29,7 @@ public:
         m_layout = CHATBOX_WITH_RIGHT_STATUSBAR;
     }
 
-    b32 Attach(CGameWorld* world, CGameText* gameText);
+    b32 Attach(CWap* world, CChatMgr* gameText);
 
     b32 IsInputActive() const {
         return m_inputActive;
@@ -46,7 +46,7 @@ public:
 
     void HandleTextInputKey(i32 charCode, i32 keyData);
 
-    b32 Draw(CRenderBuffer* target);
+    b32 Draw(CVirtPage* target);
 
     i32 UnusedQuery(i32);
 
@@ -55,9 +55,9 @@ public:
     ChatBoxLayout m_layout;
     b32 m_attached;
     b32 m_inputActive;
-    CGameText* m_gameText;
+    CChatMgr* m_gameText;
 
-    CGameWorld* m_world;
+    CWap* m_world;
 };
 
 #endif // GRUNTZ_GRUNTZ_CHATBOXOWNER_H

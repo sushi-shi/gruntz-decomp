@@ -7,12 +7,12 @@
 #include <Gruntz/SoundCueRegistry.h>
 #include <Gruntz/SoundState.h>
 
-inline i32 SoundCue::IsPlaying() const {
+inline i32 CSound::IsPlaying() const {
     return m_sound->IsPlaying();
 }
 
 inline i32 PlaySoundCueIfElapsed(
-    SoundCue* cue,
+    CSound* cue,
     i32 volumePercent,
     i32 panPercent,
     i32 frequencyOffsetPercent,
@@ -30,9 +30,9 @@ inline i32 PlaySoundCueIfElapsed(
         ->AcquireAndPlay(volumePercent, panPercent, frequencyOffsetPercent, looping);
 }
 
-static __inline i32 PlayRegistryCueIfElapsed(SoundCueRegistry* soundRegistry, const char* cueKey) {
+static __inline i32 PlayRegistryCueIfElapsed(CSoundMgr* soundRegistry, const char* cueKey) {
     if (!soundRegistry->IsSilent()) {
-        SoundCue* cue = soundRegistry->FindCue(cueKey);
+        CSound* cue = soundRegistry->FindCue(cueKey);
         if (cue != NULL) {
             return PlaySoundCueIfElapsed(cue, g_soundVolumePercent, 0, 0, false);
         }

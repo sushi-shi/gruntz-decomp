@@ -51,9 +51,9 @@ struct SaveSlot {
     b32 m_isBattlez;
 };
 
-class CSaveGame {
+class CSaveMgr {
 public:
-    ~CSaveGame();
+    ~CSaveMgr();
 
     b32 InitializeSaveDirectory(const char* saveDirectory);
     void Reset();
@@ -90,7 +90,7 @@ public:
     SaveSlot m_slots[SAVE_SLOT_COUNT];
 };
 
-inline CSaveGame::~CSaveGame() {
+inline CSaveMgr::~CSaveMgr() {
     Reset();
 }
 
@@ -100,8 +100,8 @@ BOOL CALLBACK DeleteSaveDialogProc(HWND, UINT, WPARAM, LPARAM);
 BOOL CALLBACK OverwriteSaveDialogProc(HWND, UINT, WPARAM, LPARAM);
 BOOL CALLBACK OkCancelDialogProc(HWND, UINT, WPARAM, LPARAM);
 
-void FillSaveDialog(HWND hDlg, CSaveGame* saveGame);
-b32 SaveGameCommand(HWND hDlg, i32 command, CSaveGame* saveGame);
+void FillSaveDialog(HWND hDlg, CSaveMgr* saveGame);
+b32 SaveGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame);
 
 b32 TempFileExists(SaveSlot* slot);
 void LabelSaveSlot(
@@ -112,9 +112,9 @@ void LabelSaveSlot(
     i32 infoControlId,
     i32 deleteControlId
 );
-void SetSaveSlotDialogName(HWND hDlg, CSaveGame* saveGame, SaveSlot* slot);
+void SetSaveSlotDialogName(HWND hDlg, CSaveMgr* saveGame, SaveSlot* slot);
 
-void FillGameInfoDialog(HWND hDlg, CSaveGame* saveGame, SaveSlot* slot);
+void FillGameInfoDialog(HWND hDlg, CSaveMgr* saveGame, SaveSlot* slot);
 
 extern SaveSlot* g_slotState;
 

@@ -280,9 +280,9 @@ DATA(0x002455f4)
 DebugDisplayFlags g_debugDisplayFlags;
 
 DATA(0x00245570)
-DirectInputMgr2* g_inputMgr = NULL;
+CDirectInputMgr* g_inputMgr = NULL;
 DATA(0x00245578)
-CInputState* g_gameplayInput = NULL;
+CControlMgr* g_gameplayInput = NULL;
 
 DATA(0x0020fa70)
 i32 g_localVersion = 1;
@@ -554,7 +554,7 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
     AfxWinInit(m_owner->m_hInstance, NULL, dpBuf, SW_SHOWNORMAL);
     m_strWorldFile.Empty();
 
-    m_world = new CGameWorld;
+    m_world = new CWap;
     i32 flags = 0xe1;
     if (g_disableAudio || g_disableSound) {
         flags = 0xe5;
@@ -618,7 +618,7 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
         }
     }
 
-    m_midi = new MidiManager;
+    m_midi = new CMidiMgr;
     if (!m_midi->Initialize(m_owner->m_hInstance, m_gameWnd->m_hwnd, false)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x40c);
         return 0;
@@ -630,7 +630,7 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
     }
 
     SAFE_DELETE(m_worldSounds);
-    m_worldSounds = new CWorldSoundSet;
+    m_worldSounds = new CAmbientSoundMgr;
     if (!m_worldSounds->Init(m_world->SoundRegistry(), soundVolume)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x40d);
         return 0;
@@ -641,7 +641,7 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
     SetVoiceVolume(voiceVolume);
     m_scrollSpeed = scrollSpeed;
 
-    g_inputMgr = new DirectInputMgr2;
+    g_inputMgr = new CDirectInputMgr;
     if (!g_inputMgr->Create(
             m_gameWnd->m_hwnd,
             m_owner->m_hInstance,
@@ -688,7 +688,7 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x411);
         return 0;
     }
-    m_saveGame = new CSaveGame;
+    m_saveGame = new CSaveMgr;
     if (!m_saveGame->InitializeSaveDirectory("")) {
         SAFE_DELETE(m_saveGame);
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x412);
@@ -700,14 +700,14 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
         return 0;
     }
 
-    g_gameplayInput = new CInputState;
+    g_gameplayInput = new CControlMgr;
     if (!g_gameplayInput->Init(g_inputMgr, INPUTDEV_KEYBOARD_JOYSTICK1)) {
         SAFE_DELETE(g_gameplayInput);
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x413);
         return 0;
     }
 
-    m_commandMgr = new CGruntzCmdMgr;
+    m_commandMgr = new CCommandMgr;
 
     if (!m_commandMgr->SetManager(this)) {
         SAFE_DELETE(m_commandMgr);
@@ -752,12 +752,12 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
     }
 
     CheatMgr()->RegisterCheats();
-    m_chatLog = new CGameText;
+    m_chatLog = new CChatMgr;
     if (!ChatLog()->Initialize(0x1388, 0xbb8)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x41a);
         return 0;
     }
-    m_triggerMgr = new CTriggerMgr;
+    m_triggerMgr = new CGruntMgr;
     if (!m_triggerMgr->SetWorld(World())) {
         SAFE_DELETE(m_triggerMgr);
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x41b);
@@ -766,7 +766,7 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
     g_localVersion = static_cast<i32>(
         g_buteMgr.GetDword("General", "RezSync", static_cast<u32>(g_localVersion))
     );
-    m_voiceManager = new CVoiceManager;
+    m_voiceManager = new CVoiceMgr;
     if (!VoiceMgr()->Init(this)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x45f);
         return 0;
@@ -788,7 +788,7 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
         m_world->SoundRegistry()->LoadFromTree(sz, "GAME", "_");
     }
     {
-        SoundCue* movieCue = World()->SoundRegistry()->FindCue("GAME_MOVIE");
+        CSound* movieCue = World()->SoundRegistry()->FindCue("GAME_MOVIE");
         World()->SoundRegistry()->ConfigurePrimaryFromCue(movieCue, 0);
     }
     CheckMovieFileExists();
@@ -932,13 +932,13 @@ void CGruntzMgr::Close() {
     g_gameReg = NULL;
 }
 
-RVA_COMPGEN(0x00085b50, 0x56, ??1CSaveGame@@QAE@XZ)
+RVA_COMPGEN(0x00085b50, 0x56, ??1CSaveMgr@@QAE@XZ)
 
-RVA_COMPGEN(0x00085ed0, 0x4a, ??1CWorldSoundSet@@QAE@XZ)
+RVA_COMPGEN(0x00085ed0, 0x4a, ??1CAmbientSoundMgr@@QAE@XZ)
 
-RVA_COMPGEN(0x00085fc0, 0x57, ??1DirectInputMgr2@@QAE@XZ)
+RVA_COMPGEN(0x00085fc0, 0x57, ??1CDirectInputMgr@@QAE@XZ)
 
-RVA_COMPGEN(0x00086040, 0x49, ??1MidiManager@@QAE@XZ)
+RVA_COMPGEN(0x00086040, 0x49, ??1CMidiMgr@@QAE@XZ)
 
 RVA(0x000860b0, 0xe8)
 void CGruntzMgr::CommitSinglePlayerProgress() {
@@ -1003,7 +1003,7 @@ i32 RestoreGameGraphics() {
     if (g_gameReg == NULL) {
         return 0;
     }
-    CGameWorld* world = g_gameReg->World();
+    CWap* world = g_gameReg->World();
     if (world == NULL) {
         return 0;
     }
@@ -1334,7 +1334,7 @@ void CGruntzMgr::XorLiveObjectFlags(i32 mask) {
     }
     POSITION pos = list->GetHeadPosition();
     while (pos != NULL) {
-        CGameObject* obj = World()->ChildGroup()->NextChild(pos);
+        CDynamic* obj = World()->ChildGroup()->NextChild(pos);
         if (obj) {
             obj->m_stateFlags ^= static_cast<SpriteStateFlags>(mask);
         }
@@ -1353,12 +1353,12 @@ void CGruntzMgr::ReportError(WPARAM wParam, LPARAM lParam) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0008dc90, 0xb1)
 void CGruntzMgr::RegisterLevelAssetKeys() {
-    CGameWorld* w = m_world;
+    CWap* w = m_world;
     if (w == NULL) {
         return;
     }
 
-    SoundCueRegistry* snd = w->SoundRegistry();
+    CSoundMgr* snd = w->SoundRegistry();
     w->GetImageRegistry()->GetMemoryUsageByPrefix(NULL, 1);
     snd->SumAudioBytes(NULL);
     w->GetDeviceManager()->GetCapsChecked();
@@ -1686,7 +1686,7 @@ i32 CGruntzMgr::FinishLevel(b32 pauseGame, b32 pauseMusic) {
     if (m_curState && m_curState->GetStateId() == GAMESTATE_MULTI) {
 
         i32 activePlayers = 0;
-        CNetCmdSlot* slot = static_cast<CMulti*>(m_curState)->Session()->m_slots;
+        CMultiPlayer* slot = static_cast<CMulti*>(m_curState)->Session()->m_slots;
         for (i32 remainingSlots = 4; remainingSlots != 0; remainingSlots--) {
             if (slot != NULL && slot->m_state == NETSLOT_ACTIVE) {
                 activePlayers++;
@@ -1707,7 +1707,7 @@ i32 CGruntzMgr::FinishLevel(b32 pauseGame, b32 pauseMusic) {
             m_worldSounds->Stop();
         }
         if (m_world) {
-            SoundCueRegistry* sub = World()->SoundRegistry();
+            CSoundMgr* sub = World()->SoundRegistry();
             if (sub && sub->GetSoundStream()) {
                 sub->GetSoundStream()->StopAllStreams();
             }
@@ -2058,7 +2058,7 @@ void CGruntzMgr::DelayedQuit() {
         return;
     }
     m_delayedQuitPending = true;
-    SoundCue* out = World()->SoundRegistry()->FindCue("MENU_ACTIVATE");
+    CSound* out = World()->SoundRegistry()->FindCue("MENU_ACTIVATE");
     i32 base;
     if (out != NULL) {
         out = World()->SoundRegistry()->FindCue("MENU_ACTIVATE");
@@ -2129,7 +2129,7 @@ void CGruntzMgr::HandleAppActivation(b32 active, i32 unused) {
 RVA(0x0008f740, 0x46)
 void CGruntzMgr::StopAudioPlayback() {
     if (m_world) {
-        SoundCueRegistry* soundRegistry = World()->SoundRegistry();
+        CSoundMgr* soundRegistry = World()->SoundRegistry();
         if (soundRegistry) {
             SoundStream* soundStream = soundRegistry->GetSoundStream();
             if (soundStream) {
@@ -2200,7 +2200,7 @@ i32 CGruntzMgr::IsStandardVideoMode() {
 
 RVA(0x0008f9c0, 0x1d)
 i32 CGruntzMgr::AppendChatMessage(const char* msg) {
-    CGameText* log = m_chatLog;
+    CChatMgr* log = m_chatLog;
     if (log == NULL) {
         return 0;
     }
@@ -2244,7 +2244,7 @@ i32 CGruntzMgr::PlayMovieEntry(i32 entryId) {
         return 0;
     }
 
-    CMoviePlayer player;
+    CSmackMgr player;
     IDirectSound* dsound = NULL;
 
     CDDSurface* front = World()->GetDisplayBuffers()->GetFrontSurface()->GetSurface();
@@ -2284,7 +2284,7 @@ i32 CGruntzMgr::PlayMovieEntry(i32 entryId) {
 }
 
 RVA(0x0008fea0, 0x6d)
-CFecFile::CFecFile() {
+CFecMgr::CFecMgr() {
     m_openGate = false;
     m_readOpen = false;
     m_writeOpen = false;
@@ -2425,7 +2425,7 @@ i32 CGruntzMgr::RunModalDialog(const char* tmpl, DLGPROC dlgProc, b32 notify) {
     CPlay* o = static_cast<CPlay*>(PickPausedThenPlayState());
     if (o) {
         if (o->m_statusBar) {
-            (static_cast<CStatusBarMgr*>(o->m_statusBar))->RequestRedraw();
+            (static_cast<CGruntzStatusBar*>(o->m_statusBar))->RequestRedraw();
         }
         o->FinishSelectionDrag();
     }
@@ -2474,7 +2474,7 @@ i32 CGruntzMgr::RunMfcDialog(CDialog* dlg, b32 notify) {
     CPlay* o = static_cast<CPlay*>(PickPausedThenPlayState());
     if (o) {
         if (o->m_statusBar) {
-            (static_cast<CStatusBarMgr*>(o->m_statusBar))->RequestRedraw();
+            (static_cast<CGruntzStatusBar*>(o->m_statusBar))->RequestRedraw();
         }
         o->FinishSelectionDrag();
     }
@@ -3012,7 +3012,7 @@ void CGruntzMgr::SetSoundVolume(i32 v) {
     if (m_world && World()->SoundRegistry()) {
         g_soundVolumePercent = v;
     }
-    CWorldSoundSet* in = m_worldSounds;
+    CAmbientSoundMgr* in = m_worldSounds;
     if (in) {
         in->SetMasterVolume(v);
     }
@@ -3021,7 +3021,7 @@ void CGruntzMgr::SetSoundVolume(i32 v) {
 RVA(0x00091a10, 0x17)
 i32 CGruntzMgr::SetVoiceVolume(i32 v) {
     m_voiceVolume = v;
-    CVoiceManager* timer = m_voiceManager;
+    CVoiceMgr* timer = m_voiceManager;
     if (timer) {
         timer->SetVolume(v);
     }
@@ -3085,7 +3085,7 @@ i32 CGruntzMgr::ReinitializeWorldForColorDepth(ColorDepth depth) {
 
     SAFE_DELETE(m_worldSounds)
 
-    CWorldSoundSet* ni = new CWorldSoundSet();
+    CAmbientSoundMgr* ni = new CAmbientSoundMgr();
     m_worldSounds = ni;
     if (ni->Init(m_world->SoundRegistry(), m_soundVolume) == 0) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x442);
@@ -3225,10 +3225,10 @@ i32 CGruntzMgr::ScanObjectsInRadius(
     }
     i32 r2 = SQR(radius);
     i32 count = 0;
-    CDDrawChildGroup* children = World()->ChildGroup();
+    CDynamicMgr* children = World()->ChildGroup();
     POSITION pos = children->GetHeadPosition();
     while (pos != NULL) {
-        CGameObject* obj = children->NextChild(pos);
+        CDynamic* obj = children->NextChild(pos);
         if (HAS(obj->m_objectType, mask)) {
             i32 adx = abs(obj->m_screenX - x);
             i32 ady = abs(obj->m_screenY - y);
@@ -3263,10 +3263,10 @@ i32 CGruntzMgr::ScanObjectsInRect(
     }
     CRect box(rect->left + offX, rect->top + offY, rect->right + offX, rect->bottom + offY);
     i32 count = 0;
-    CDDrawChildGroup* children = World()->ChildGroup();
+    CDynamicMgr* children = World()->ChildGroup();
     POSITION pos = children->GetHeadPosition();
     while (pos != NULL) {
-        CGameObject* obj = children->NextChild(pos);
+        CDynamic* obj = children->NextChild(pos);
         if (HAS(obj->m_objectType, mask)) {
             i32 ox = obj->m_screenX;
             if (ox >= box.left && ox <= box.right) {
@@ -3312,7 +3312,7 @@ void CGruntzMgr::SetMusicEnabled(b32 enabled) {
         return;
     }
     m_musicEnabled = enabled;
-    MidiManager* midi = m_midi;
+    CMidiMgr* midi = m_midi;
     if (midi == NULL) {
         return;
     }
@@ -3546,7 +3546,7 @@ i32 CGruntzMgr::ResetPlayerSlot(i32 slot) {
     if (static_cast<u32>(slot) >= 4) {
         return 0;
     }
-    GruntzPlayer* player = &m_players[slot];
+    CPlayerSlot* player = &m_players[slot];
     if (player == NULL) {
         return 0;
     }
@@ -3561,7 +3561,7 @@ i32 CGruntzMgr::ResetPlayerSlot(i32 slot) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00092df0, 0x24)
 void CGruntzMgr::ResetAllPlayerSlots() {
-    GruntzPlayer* player = &m_players[0];
+    CPlayerSlot* player = &m_players[0];
     for (i32 remaining = 4; remaining != 0; remaining--) {
         if (player != NULL) {
             player->Reset();
@@ -3574,7 +3574,7 @@ RVA(0x00092e30, 0x39)
 i32 CGruntzMgr::CountActivePlayers(b32 includeComputerPlayers) {
     i32 count = 0;
     for (i32 i = 0; i < 4; i++) {
-        GruntzPlayer* slot = &m_players[i];
+        CPlayerSlot* slot = &m_players[i];
         if (slot && slot->IsActive() != false
             && (includeComputerPlayers != false || slot->IsHumanControlled() != false)) {
             count++;
@@ -3584,10 +3584,10 @@ i32 CGruntzMgr::CountActivePlayers(b32 includeComputerPlayers) {
 }
 
 RVA(0x00092e80, 0x25)
-GruntzPlayer* CGruntzMgr::FindPlayerByNetworkId(i32 networkPlayerId) {
+CPlayerSlot* CGruntzMgr::FindPlayerByNetworkId(i32 networkPlayerId) {
 
     for (i32 i = 0; i < 4; i++) {
-        GruntzPlayer* slot = &m_players[i];
+        CPlayerSlot* slot = &m_players[i];
         if (slot && slot->GetNetworkPlayerId() == networkPlayerId) {
             return slot;
         }
@@ -3599,7 +3599,7 @@ RVA(0x00092ec0, 0x24)
 void CGruntzMgr::DeactivateAllPlayers() {
 
     for (i32 i = 0; i < 4; i++) {
-        GruntzPlayer* player = &m_players[i];
+        CPlayerSlot* player = &m_players[i];
         if (player != NULL) {
             player->m_active = false;
             player->SetEliminated(false);
@@ -3648,7 +3648,7 @@ i32 CGruntzMgr::InitializeBattlezPlayers() {
     g_battlezTurnPlayerIndex = 0;
 
     i32 idx = 0;
-    GruntzPlayer* player = &m_players[0];
+    CPlayerSlot* player = &m_players[0];
     for (i32 i = 0; i < m_computerPlayerCount; i++) {
         BattlezDifficulty difficulty;
         if (idx == g_curPlayer) {
@@ -3692,7 +3692,7 @@ i32 CGruntzMgr::AdvanceComputerPlayerTurns() {
     i32 cursor = (g_battlezTurnPlayerIndex + 1) & 3;
     g_battlezTurnPlayerIndex = cursor;
     for (i32 i = 0; i < m_computerPlayerCount + 1; i++) {
-        GruntzPlayer* slot = &m_players[i];
+        CPlayerSlot* slot = &m_players[i];
         if (cursor == i && slot->IsHumanControlled() == false && slot->IsActive() != false) {
             slot->GetBattlezAiController()->Update();
             cursor = g_battlezTurnPlayerIndex;
@@ -3703,7 +3703,7 @@ i32 CGruntzMgr::AdvanceComputerPlayerTurns() {
 
 RVA(0x00093460, 0x15c)
 i32 CGruntzMgr::SerializeGameState(
-    CFileMemBase* ar,
+    CArchiver* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
@@ -3727,7 +3727,7 @@ i32 CGruntzMgr::SerializeGameState(
     }
 
     i32 i;
-    GruntzPlayer* player;
+    CPlayerSlot* player;
     for (i = 0, player = m_players; i < 4; i++) {
         if (player == NULL || player->Serialize(ar, mode, typeId, payload) == 0) {
             return 0;
@@ -3756,7 +3756,7 @@ i32 CGruntzMgr::SerializeGameState(
 }
 
 RVA(0x00093620, 0x254)
-i32 CGruntzMgr::SaveState(CFileMemBase* ar) {
+i32 CGruntzMgr::SaveState(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
@@ -3804,7 +3804,7 @@ i32 CGruntzMgr::SaveState(CFileMemBase* ar) {
 }
 
 RVA(0x00093920, 0x22f)
-i32 CGruntzMgr::LoadState(CFileMemBase* ar) {
+i32 CGruntzMgr::LoadState(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }

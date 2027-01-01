@@ -15,9 +15,9 @@ GZ_ENUM_FLAGS_BEGIN(GameTextFlags, i32)
 GZ_ENUM_FLAGS_END(GameTextFlags, i32)
 GZ_ENUM_FLAGS_OPS(GameTextFlags)
 
-class CGameText {
+class CChatMgr {
 public:
-    CGameText() {
+    CChatMgr() {
         m_reserved34 = 0;
         m_inputActive = false;
         m_arialFont = NULL;
@@ -38,7 +38,7 @@ public:
         return m_inputText;
     }
     void EndInput();
-    ~CGameText();
+    ~CChatMgr();
 
     i32 DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format);
 

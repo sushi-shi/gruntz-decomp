@@ -217,7 +217,7 @@ i32 CPlay::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 
         if (gameManager == NULL) {
             return 0;
         }
-        GruntzPlayer* sub = gameManager->m_players;
+        CPlayerSlot* sub = gameManager->m_players;
         if (sub == NULL) {
             return 0;
         }
@@ -227,10 +227,10 @@ i32 CPlay::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 
             return 0;
         }
 
-        CChatBox* ctl = new CChatBox;
+        CGruntzChatBox* ctl = new CGruntzChatBox;
         m_chatBox = ctl;
         if (m_chatBox->Attach(m_world, m_mgr->ChatLog()) == 0) {
-            CChatBox* dead = m_chatBox;
+            CGruntzChatBox* dead = m_chatBox;
             if (dead == NULL) {
                 return 0;
             }
@@ -242,7 +242,7 @@ i32 CPlay::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 
         m_chatBox->SetInputActive(false);
         m_chatBox->Configure(CHATBOX_WITH_RIGHT_STATUSBAR);
 
-        m_statusBar = new CStatusBarMgr;
+        m_statusBar = new CGruntzStatusBar;
         if (m_statusBar->Initialize(m_world) == 0) {
             if (m_statusBar == NULL) {
                 return 0;
@@ -252,7 +252,7 @@ i32 CPlay::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 
             return 0;
         }
 
-        CTileTriggerContainer* tileTriggers = new CTileTriggerContainer;
+        CTriggerMgr* tileTriggers = new CTriggerMgr;
         m_tileTriggers = tileTriggers;
         if (m_tileTriggers->Initialize() == 0) {
             if (m_tileTriggers == NULL) {
@@ -292,7 +292,7 @@ i32 CPlay::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 
         if (!LoadCursorSprites(0, false)) {
             return 0;
         }
-        CWwdSpriteObject* peer = m_cursorSnapSprite;
+        CSprite* peer = m_cursorSnapSprite;
         if (peer) {
             peer->Hide();
         }
@@ -304,7 +304,7 @@ RVA(0x000c8700, 0x1f4)
 void CPlay::ReleaseResources() {
     i32 i;
 
-    CMinimap* minimap = m_minimap;
+    CMiniMap* minimap = m_minimap;
     if (minimap) {
         minimap->Reset();
         delete minimap;
@@ -325,7 +325,7 @@ void CPlay::ReleaseResources() {
         m_mgr->ChatLog()->ClearMessages();
     }
     SAFE_DELETE(m_statusBar)
-    CChatBox* hit = m_chatBox;
+    CGruntzChatBox* hit = m_chatBox;
     if (hit) {
         hit->Deactivate();
         delete hit;
@@ -383,8 +383,8 @@ i32 CPlay::EnterState(GameStateId previousState) {
         if (previousState != GAMESTATE_HELP) {
             m_mgr->m_worldSounds->Resume();
         }
-        (static_cast<CTriggerMgr*>(m_mgr->GetTriggerMgr()))->DestroyAllAnims();
-        (static_cast<CVoiceManager*>(m_mgr->VoiceMgr()))->PauseAllVoices();
+        (static_cast<CGruntMgr*>(m_mgr->GetTriggerMgr()))->DestroyAllAnims();
+        (static_cast<CVoiceMgr*>(m_mgr->VoiceMgr()))->PauseAllVoices();
     }
     return 1;
 }
@@ -459,8 +459,7 @@ i32 CPlay::Render() {
             }
         }
 
-        CRenderBuffer* back =
-            static_cast<CRenderBuffer*>(m_world->GetDisplayBuffers()->GetBackBuffer());
+        CVirtPage* back = static_cast<CVirtPage*>(m_world->GetDisplayBuffers()->GetBackBuffer());
         if (back == NULL) {
             return 0;
         }
@@ -551,8 +550,7 @@ i32 CPlay::Render() {
         }
 
         m_mgr->ChatLog()->AdvanceMessageTimer(static_cast<i32>(g_frameDelta));
-        CRenderBuffer* view =
-            static_cast<CRenderBuffer*>(m_world->GetDisplayBuffers()->GetBackBuffer());
+        CVirtPage* view = static_cast<CVirtPage*>(m_world->GetDisplayBuffers()->GetBackBuffer());
         if (view == NULL) {
             return 0;
         }
@@ -574,8 +572,8 @@ i32 CPlay::Render() {
                 m_defeatCountdownActive = false;
 
                 if (g_gameReg->m_players[0].m_warlordObjectId != 0) {
-                    CGameObject* out = NULL;
-                    CGameObject* object = NULL;
+                    CDynamic* out = NULL;
+                    CDynamic* object = NULL;
                     if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
                             g_gameReg->m_players[0].m_warlordObjectId,
                             out
@@ -651,7 +649,7 @@ i32 CPlay::Render() {
     }
 
     RestoreCursorSaveUnder();
-    CRenderBuffer* back = m_world->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* back = m_world->GetDisplayBuffers()->GetBackBuffer();
     if (back == NULL) {
         return 0;
     }
@@ -941,7 +939,7 @@ i32 CPlay::LoadLevel(i32 level, i32) {
     for (i32 t = 0; t < 4; ++t) {
         CGruntzMgr* mgr = self->m_mgr;
         gameReg = g_gameReg;
-        GruntzPlayer* team = &mgr->GetPlayer(t);
+        CPlayerSlot* team = &mgr->GetPlayer(t);
         if (gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
             team->SeedForSlot(t);
             if (t == 0) {
@@ -1283,7 +1281,7 @@ i32 CPlay::LoadLevel(i32 level, i32) {
     }
 
     if (self->m_minimap == NULL) {
-        CMinimap* minimap = new CMinimap;
+        CMiniMap* minimap = new CMiniMap;
         self->m_minimap = minimap;
         if (!minimap->Init(self->m_mgr, 0xfa)) {
             goto fail0;
@@ -1319,13 +1317,13 @@ i32 CPlay::LoadLevel(i32 level, i32) {
         for (; i < self->m_levelIndex; ++i) {
 
             key.Format("Level%i", i);
-            CTriggerMgr* bm = g_gameReg->GetTriggerMgr();
+            CGruntMgr* bm = g_gameReg->GetTriggerMgr();
             i32 v = g_buteMgr.GetInt("WarpStone", static_cast<const char*>(key));
             bm->AddWarpStoneFragment(static_cast<WarpStoneFragment>(v));
         }
         self->m_statusBar->ResetForLevel(self->m_levelIndex);
 
-        CWwdSpriteObject* scrollSink = self->m_world->ChildGroup()->CreateSprite(
+        CSprite* scrollSink = self->m_world->ChildGroup()->CreateSprite(
             0,
             0,
             0,
@@ -1338,7 +1336,7 @@ i32 CPlay::LoadLevel(i32 level, i32) {
             self->m_world->ChildGroup()->UpdateObjects(0);
             if (savedThis == NULL) {
 
-                CStatusBarMgr* statusBar = self->m_statusBar;
+                CGruntzStatusBar* statusBar = self->m_statusBar;
                 i32 originX = TIMER_ORIGIN_X_STATUSBAR_RIGHT_PX;
                 if (statusBar->GetDockState() != STATUSBAR_DOCK_RIGHT) {
                     originX = TIMER_ORIGIN_X_PX;
@@ -1353,7 +1351,7 @@ i32 CPlay::LoadLevel(i32 level, i32) {
                     && AddLevelGruntz()) {
                     self->m_world->ChildGroup()->UpdateObjects(0);
                     self->m_statusBar->PrepareNextResource();
-                    (static_cast<DirectInputMgr2*>(g_inputMgr))->ReadAll();
+                    (static_cast<CDirectInputMgr*>(g_inputMgr))->ReadAll();
                     while (ShowCursor(false) >= 0)
                         ;
                     self->m_mgr->RefreshGameClock();
@@ -1475,7 +1473,7 @@ void CPlay::ClearLevelState() {
     ForwardReady();
     {
 
-        SoundCueRegistry* reg = m_world->SoundRegistry();
+        CSoundMgr* reg = m_world->SoundRegistry();
         if (reg->GetSoundStream() != NULL) {
             reg->GetSoundStream()->StopAllStreams();
         }
@@ -1497,7 +1495,7 @@ void CPlay::ClearLevelState() {
     }
     m_cursorSnapSprite = NULL;
     m_mgr->GetTriggerMgr()->CloseActionOptionsMenu();
-    CTriggerMgr* triggerManager = m_mgr->GetTriggerMgr();
+    CGruntMgr* triggerManager = m_mgr->GetTriggerMgr();
 
     triggerManager->m_collectedWarpStoneFragments.RemoveAll();
     triggerManager->m_levelWarpStoneCollected = false;
@@ -1527,7 +1525,7 @@ void CPlay::ModeCleanup() {
     if (m_world) {
         {
 
-            SoundCueRegistry* reg = m_world->SoundRegistry();
+            CSoundMgr* reg = m_world->SoundRegistry();
             if (reg->GetSoundStream()) {
                 reg->GetSoundStream()->StopAllStreams();
             }
@@ -1703,7 +1701,7 @@ i32 CPlay::OnKeyDown(i32 vk, i32 lparam) {
     }
 
     CGruntzMgr* mgr = this->m_mgr;
-    CStatusBarMgr* statusBar = this->m_statusBar;
+    CGruntzStatusBar* statusBar = this->m_statusBar;
 
     if (statusBar->m_levelOverlayActive != false || statusBar->m_quitConfirmationActive != false) {
         if (statusBar->m_quitConfirmationActive != false) {
@@ -1783,7 +1781,7 @@ i32 CPlay::OnKeyDown(i32 vk, i32 lparam) {
     }
 
     if (vk == VK_RETURN) {
-        CChatBox* rec = this->m_chatBox;
+        CGruntzChatBox* rec = this->m_chatBox;
         if (rec->IsInputActive() != false) {
             rec->HandleTextInputKey('\r', lparam);
         } else {
@@ -1795,9 +1793,9 @@ i32 CPlay::OnKeyDown(i32 vk, i32 lparam) {
     }
 
     if (vk == VK_ESCAPE) {
-        CTriggerMgr* triggerManager = mgr->GetTriggerMgr();
+        CGruntMgr* triggerManager = mgr->GetTriggerMgr();
         triggerManager->StopCameraTracking();
-        CChatBox* rec = this->m_chatBox;
+        CGruntzChatBox* rec = this->m_chatBox;
         if (rec->IsInputActive() != false) {
             this->CancelCursorAction();
             this->m_chatBox->m_gameText->EndInput();
@@ -1826,7 +1824,7 @@ i32 CPlay::OnKeyDown(i32 vk, i32 lparam) {
     if (vk == VK_TAB) {
         i32 idx = this->m_focusPlayerIndex;
         i32 pick;
-        GruntzPlayer* area;
+        CPlayerSlot* area;
         if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON0)) {
             pick = idx - 1;
             if (pick < 0) {
@@ -1870,7 +1868,7 @@ i32 CPlay::OnKeyDown(i32 vk, i32 lparam) {
     }
 
     if (vk == 'H') {
-        GruntzPlayer* a = &g_gameReg->GetPlayer(g_curPlayer);
+        CPlayerSlot* a = &g_gameReg->GetPlayer(g_curPlayer);
         if (a == NULL) {
             return 1;
         }
@@ -1994,7 +1992,7 @@ i32 CPlay::OnKeyDown(i32 vk, i32 lparam) {
             return 1;
         }
         mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
-        CStatusBarMgr* lv = this->m_statusBar;
+        CGruntzStatusBar* lv = this->m_statusBar;
         if (lv->m_layoutLocked != false) {
             return 1;
         }
@@ -2019,7 +2017,7 @@ i32 CPlay::OnKeyDown(i32 vk, i32 lparam) {
             return 1;
         }
         mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
-        CStatusBarMgr* lv = this->m_statusBar;
+        CGruntzStatusBar* lv = this->m_statusBar;
         if (lv->m_layoutLocked != false) {
             return 1;
         }
@@ -2040,7 +2038,7 @@ i32 CPlay::OnKeyDown(i32 vk, i32 lparam) {
             return 1;
         }
         mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
-        CStatusBarMgr* lv = this->m_statusBar;
+        CGruntzStatusBar* lv = this->m_statusBar;
         if (lv->m_layoutLocked != false) {
             return 1;
         }
@@ -2075,7 +2073,7 @@ i32 CPlay::OnKeyDown(i32 vk, i32 lparam) {
             return 1;
         }
         mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
-        CStatusBarMgr* lv = this->m_statusBar;
+        CGruntzStatusBar* lv = this->m_statusBar;
         if (lv->m_layoutLocked != false) {
             return 1;
         }
@@ -2126,7 +2124,7 @@ i32 CPlay::OnKeyDown(i32 vk, i32 lparam) {
         if (g_gruntCreation == false) {
             return 1;
         }
-        GruntzPlayer* a = &g_gameReg->GetPlayer(g_curPlayer);
+        CPlayerSlot* a = &g_gameReg->GetPlayer(g_curPlayer);
         if (a == NULL) {
             return 1;
         }
@@ -2390,7 +2388,7 @@ tail_default2:
     }
     {
 
-        CStatusBarMgr* lv = this->m_statusBar;
+        CGruntzStatusBar* lv = this->m_statusBar;
         switch (vk) {
             case VK_END:
             case VK_NUMPAD1:
@@ -2622,13 +2620,13 @@ i32 CPlay::OnLButtonDown(i32 eventArg, i32 x, i32 y) {
             if (m_statusBar->HitTestCollapsedSprite(xr, y)) {
                 m_statusBarDragActive = true;
 
-                CGameObject* xAnchorSprite = m_statusBar->m_collapsedSprite;
+                CDynamic* xAnchorSprite = m_statusBar->m_collapsedSprite;
                 i32 dx = 0;
                 if (xAnchorSprite != NULL) {
                     dx = xAnchorSprite->m_screenX - xr;
                 }
                 m_statusBarDragOffsetX = dx;
-                CGameObject* yAnchorSprite = m_statusBar->m_collapsedSprite;
+                CDynamic* yAnchorSprite = m_statusBar->m_collapsedSprite;
                 if (yAnchorSprite == NULL) {
                     m_statusBarDragOffsetY = 0;
                     return 1;
@@ -2689,7 +2687,7 @@ drag_box: {
     }
 
     if (m_cursorId >= IDX(CURSOR_TOOL_HANDZ)) {
-        CTriggerMgr* cg = g_gameReg->GetTriggerMgr();
+        CGruntMgr* cg = g_gameReg->GetTriggerMgr();
         CGrunt* slot = cg->SoleSelectedGrunt();
         if (slot != NULL && slot->IsEntranceCommitted() != false) {
             g_gameReg->VoiceMgr()->PlayVoice(slot, 0x324, -1, 0, -1, -1);
@@ -2773,7 +2771,7 @@ i32 CPlay::OnLButtonDblClk(i32 keyFlags, i32 x, i32 y) {
 
     if (m_statusBar->GetDockState() == STATUSBAR_HIDDEN
         && m_statusBar->HitTestCollapsedSprite(x, y)) {
-        SoundCueRegistry* registry = m_mgr->World()->SoundRegistry();
+        CSoundMgr* registry = m_mgr->World()->SoundRegistry();
         registry->PlayCue("GAME_TABHIGHLIGHT1");
         m_statusBar->RestoreStatusBar();
         if (m_statusBar->GetDockState() == STATUSBAR_DOCK_LEFT) {
@@ -2814,7 +2812,7 @@ i32 CPlay::OnLButtonDblClk(i32 keyFlags, i32 x, i32 y) {
     i32 py;
     i32 i;
     playerIndex = g_curPlayer;
-    GruntzPlayer* cfg = &g_gameReg->GetPlayer(playerIndex);
+    CPlayerSlot* cfg = &g_gameReg->GetPlayer(playerIndex);
     if (cfg == NULL
         || g_gameReg->GetTriggerMgr()->m_unitCountByPlayer[playerIndex] >= cfg->GetMaxGruntz()) {
         return 0;
@@ -2904,7 +2902,7 @@ i32 CPlay::OnRButtonDown(i32 keyFlags, i32 x, i32 y) {
     i32 idx = m_statusBar->HitTestSideTabs(x, y);
     if (idx != -1) {
         m_statusBar->ClearUnitSample(idx);
-        CTriggerMgr* w = m_mgr->GetTriggerMgr();
+        CGruntMgr* w = m_mgr->GetTriggerMgr();
         w->StopCameraTracking();
         return 1;
     }
@@ -2922,7 +2920,7 @@ i32 CPlay::OnRButtonDown(i32 keyFlags, i32 x, i32 y) {
         i32 snapY = (rawY & ~TILE_MASK_PX) + TILE_HALF_PX;
         m_tileClick.m_x = snapX;
         m_tileClick.m_y = snapY;
-        CTriggerMgr* w = m_mgr->GetTriggerMgr();
+        CGruntMgr* w = m_mgr->GetTriggerMgr();
         if (w->m_actionOptionsMenu != NULL && w->m_actionOptionsMenu->IsActive() != false) {
             w->CloseActionOptionsMenu();
             return 1;
@@ -3053,7 +3051,7 @@ void CPlay::DrawDebugStatsFull() {
     sprintf(fpsScratch, "Fps = %i ", m_mgr->m_fps);
     strcat(buf, fpsScratch);
 
-    CDDrawChildGroup* group = m_world->ChildGroup();
+    CDynamicMgr* group = m_world->ChildGroup();
     if (group->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_HIT_RECT)) {
         strcat(buf, " rcHit ");
     }
@@ -3234,7 +3232,7 @@ i32 CPlay::CompleteLevel() {
         m_completedFinalLevel = true;
         m_returningToMenu = true;
 
-        SoundCueRegistry* reg = m_world->SoundRegistry();
+        CSoundMgr* reg = m_world->SoundRegistry();
         if (reg->GetSoundStream()) {
             reg->GetSoundStream()->StopAllStreams();
         }
@@ -3311,7 +3309,7 @@ i32 CPlay::DrawStateMessage() {
         return 0;
     }
 
-    CRenderBuffer* surf = m_world->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* surf = m_world->GetDisplayBuffers()->GetBackBuffer();
     if (surf == NULL) {
         return 0;
     }
@@ -3345,7 +3343,7 @@ i32 CPlay::CountObjectsByCategory(WwdObjectType category) {
     POSITION pos = container->GetHeadPosition();
     i32 count = 0;
     while (pos != NULL) {
-        CGameObject* sprite = m_world->ChildGroup()->NextChild(pos);
+        CDynamic* sprite = m_world->ChildGroup()->NextChild(pos);
         if (sprite != NULL && sprite->m_objectType == category) {
             count++;
         }
@@ -3681,7 +3679,7 @@ i32 CPlay::AdvanceCursorAnimation(i32 elapsedMs) {
 }
 
 RVA(0x000d0b30, 0x200)
-i32 CPlay::SaveUnderAndDrawCursor(CRenderBuffer* pair) {
+i32 CPlay::SaveUnderAndDrawCursor(CVirtPage* pair) {
     i32 x = m_cursorX + m_cursorOffset.m_x;
     i32 y = m_cursorY + m_cursorOffset.m_y;
 
@@ -3800,7 +3798,7 @@ i32 CPlay::HandleDragMove(i32 keyFlags, i32 x, i32 y) {
                 m_selectionRect.bottom = max(curY, anchorY);
             }
         rearm:
-            CWwdSpriteObject* s = m_cursorSnapSprite;
+            CSprite* s = m_cursorSnapSprite;
             if (s == NULL) {
                 return 1;
             }
@@ -4115,8 +4113,8 @@ i32 CPlay::ExecuteCommand(
             );
             if (r == -1) {
                 if (m_world->SoundRegistry()->IsSilent() == false) {
-                    SoundCue* cue =
-                        static_cast<SoundCue*>(m_world->SoundRegistry()->Lookup("GAME_BADSELECT"));
+                    CSound* cue =
+                        static_cast<CSound*>(m_world->SoundRegistry()->Lookup("GAME_BADSELECT"));
                     if (cue != NULL) {
                         cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
                     }
@@ -4484,9 +4482,9 @@ b32 CPlay::PlaceStartGruntz() {
         entranceMode = GRUNT_ENTRANCE_WORMHOLE;
     }
     while (pos != NULL) {
-        CGameObject* obj = m_world->ChildGroup()->NextChild(pos);
+        CDynamic* obj = m_world->ChildGroup()->NextChild(pos);
         if (obj != NULL) {
-            CLogicRecord* record = obj->GetLogicRecord();
+            CLogic* record = obj->GetLogicRecord();
 
             LogicRecordDispatchFn dispatch = record->GetDispatch();
             if (dispatch == DispatchGruntStartingPointLogic) {
@@ -4517,7 +4515,7 @@ b32 CPlay::PlaceStartGruntz() {
                        && dispatch == DispatchGruntCreationPointLogic
                        && obj->GetSmarts() == g_curPlayer) {
 
-                GruntzPlayer* e = &g_gameReg->GetPlayer(g_curPlayer);
+                CPlayerSlot* e = &g_gameReg->GetPlayer(g_curPlayer);
                 if (e != NULL && counter < e->GetMaxGruntz()) {
                     DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(obj, x, y)
                     m_mgr->GetCommandMgr()->EnqueueSingle(
@@ -4558,7 +4556,7 @@ i32 CPlay::ValidateLevelTiles() {
 
     b32 ok = true;
     do {
-        CGameObject* obj = m_world->ChildGroup()->NextChild(pos);
+        CDynamic* obj = m_world->ChildGroup()->NextChild(pos);
         if (obj == NULL) {
             continue;
         }
@@ -5139,7 +5137,7 @@ i32 CPlay::BuildRockAndCoveredPowerupLogics() {
     i32 buf[9];
     POSITION pos = objects->GetHeadPosition();
     while (pos != NULL) {
-        CGameObject* object = m_world->ChildGroup()->NextChild(pos);
+        CDynamic* object = m_world->ChildGroup()->NextChild(pos);
         if (object == NULL) {
             continue;
         }
@@ -5229,7 +5227,7 @@ i32 CPlay::AddLevelGruntz() {
     }
     POSITION pos = chain->GetHeadPosition();
     while (pos != NULL) {
-        CGameObject* g = m_world->ChildGroup()->NextChild(pos);
+        CDynamic* g = m_world->ChildGroup()->NextChild(pos);
         if (g == NULL) {
             continue;
         }
@@ -5306,7 +5304,7 @@ i32 CPlay::OnStatusBarDockChanged(StatusBarDock dock, StatusBarDock) {
     }
 
     if (m_mgr->GetTriggerMgr()->m_cameraSprite != NULL) {
-        CTriggerMgr* triggerManager = m_mgr->GetTriggerMgr();
+        CGruntMgr* triggerManager = m_mgr->GetTriggerMgr();
         triggerManager->ClearCameraSprite();
         m_mgr->GetTriggerMgr()->LoadCameraSprite();
     }
@@ -5323,8 +5321,8 @@ i32 CState::DrawScreenTextImage(const char* name) {
     if (src == NULL) {
         return 0;
     }
-    CGameWorld* world = m_world;
-    CRenderBuffer* page = world->GetDisplayBuffers()->GetBackBuffer();
+    CWap* world = m_world;
+    CVirtPage* page = world->GetDisplayBuffers()->GetBackBuffer();
     if (page == NULL) {
         return 0;
     }
@@ -5345,7 +5343,7 @@ RVA_COMPGEN(0x000d5e80, 0x5b, ??1CImage@@UAE@XZ)
 RVA(0x000d5f00, 0x69)
 i32 CPlay::SetCameraPosition(i32 worldX, i32 worldY) {
     CGruntzMgr* gameManager = m_mgr;
-    CTriggerMgr* triggerManager = gameManager->GetTriggerMgr();
+    CGruntMgr* triggerManager = gameManager->GetTriggerMgr();
     triggerManager->StopCameraTracking();
     CLevelPlane* mainPlane = m_mgr->World()->GetLevel()->m_mainPlane;
     mainPlane->SetScrollPosition(worldX, worldY);
@@ -5356,7 +5354,7 @@ RVA(0x000d5f90, 0xd7)
 i32 CPlay::FindStartPointAt(i32 x, i32 y, i32* outX, i32* outY) {
 
     i32 id = g_curPlayer;
-    GruntzPlayer* slot = &g_gameReg->GetPlayer(id);
+    CPlayerSlot* slot = &g_gameReg->GetPlayer(id);
 
     if (slot != NULL
         && g_gameReg->GetTriggerMgr()->m_unitCountByPlayer[id] < slot->GetMaxGruntz()) {
@@ -5421,7 +5419,7 @@ i32 CPlay::StartLevelPlay() {
         CGameLevel* g = m_mgr->World()->GetLevel();
         SetCameraPosition(g->m_header.m_startX, g->m_header.m_startY);
     } else {
-        GruntzPlayer* slot = &g_gameReg->GetPlayer(g_curPlayer);
+        CPlayerSlot* slot = &g_gameReg->GetPlayer(g_curPlayer);
         if (slot != NULL) {
             SetCameraPosition(slot->GetFocusX(), slot->GetFocusY());
         } else {
@@ -5444,7 +5442,7 @@ i32 CPlay::StartLevelPlay() {
     if (fm != NULL) {
         fm->Start();
     }
-    CTriggerMgr* tl = m_mgr->GetTriggerMgr();
+    CGruntMgr* tl = m_mgr->GetTriggerMgr();
     tl->m_countdownActive = true;
     tl->m_finishState = FINISH_STATE_ACTIVE;
     tl->m_targetingCursorId = 0;
@@ -5467,7 +5465,7 @@ i32 CPlay::OpenLevelOverlay(b32 showQuitConfirmation) {
     m_statusBarDragActive = false;
     CancelCursorAction();
     if (showQuitConfirmation == false) {
-        CStatusBarMgr* g = m_statusBar;
+        CGruntzStatusBar* g = m_statusBar;
         if (g->GetDockState() == STATUSBAR_HIDDEN) {
             g->RestoreStatusBar();
         }
@@ -5478,7 +5476,7 @@ i32 CPlay::OpenLevelOverlay(b32 showQuitConfirmation) {
         g->RequestRedraw();
     }
     m_statusBar->BuildGameTabResumeButton(true);
-    CStatusBarMgr* g = m_statusBar;
+    CGruntzStatusBar* g = m_statusBar;
     g->m_levelOverlayActive = true;
     g->m_quitConfirmationActive = showQuitConfirmation;
     g->ResetWidgets(false);
@@ -5492,7 +5490,7 @@ i32 CPlay::OpenLevelOverlay(b32 showQuitConfirmation) {
 RVA(0x000d6560, 0x45)
 i32 CPlay::CloseLevelOverlay(i32) {
     if (m_levelOverlayOpen != false) {
-        CStatusBarMgr* worker = m_statusBar;
+        CGruntzStatusBar* worker = m_statusBar;
         m_levelOverlayOpen = false;
         worker->CloseLevelOverlay();
         if (g_gameReg->GetGameMode() != GAMEMODE_MULTIPLAYER) {
@@ -5562,7 +5560,7 @@ i32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, i32* loadedAs
     }
     POSITION pos = head->GetHeadPosition();
     while (pos != NULL) {
-        CGameObject* obj = this->m_world->ChildGroup()->NextChild(pos);
+        CDynamic* obj = this->m_world->ChildGroup()->NextChild(pos);
         if (obj) {
             LogicRecordDispatchFn dispatch = obj->GetLogicRecord()->GetDispatch();
             if (dispatch == DispatchGruntStartingPointLogic) {
@@ -5885,7 +5883,7 @@ i32 CPlay::ShowHelpMessage(i32 messageId) {
 
 RVA(0x000d72c0, 0x128)
 i32 CPlay::AdvanceLoadingBar(b32 final) {
-    CRenderBuffer* view = m_world->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* view = m_world->GetDisplayBuffers()->GetBackBuffer();
     if (view == NULL) {
         return 0;
     }
@@ -5947,7 +5945,7 @@ i32 CPlay::LoadLoadingBarSprite() {
 }
 
 RVA(0x000d7520, 0x3b9)
-i32 CPlay::SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+i32 CPlay::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (ar == NULL) {
         return 0;
     }
@@ -6010,11 +6008,11 @@ i32 CPlay::SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId type
 }
 
 RVA(0x000d79d0, 0x537)
-i32 CPlay::SavePlayState(CFileMemBase* s) {
+i32 CPlay::SavePlayState(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }
-    CGameWorld* mc = m_world;
+    CWap* mc = m_world;
     if (mc == NULL) {
         return 0;
     }
@@ -6143,11 +6141,11 @@ i32 CPlay::SavePlayState(CFileMemBase* s) {
 }
 
 RVA(0x000d8060, 0x6ce)
-i32 CPlay::LoadPlayState(CFileMemBase* ar) {
+i32 CPlay::LoadPlayState(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
-    CGameWorld* res = g_gameReg->World();
+    CWap* res = g_gameReg->World();
     if (res == NULL) {
         return 0;
     }
@@ -6223,8 +6221,7 @@ i32 CPlay::LoadPlayState(CFileMemBase* ar) {
         g_serialCounter++;
         i32 id;
         ar->Read(&id, sizeof(id));
-        CWwdSpriteObject* sink =
-            LookupSpriteObjectById(res->ChildGroup()->m_registeredGameObjectsById, id);
+        CSprite* sink = LookupSpriteObjectById(res->ChildGroup()->m_registeredGameObjectsById, id);
         m_cursorSnapSprite = sink;
         if (sink == NULL && id != 0) {
             return 0;
@@ -6405,7 +6402,7 @@ i32 CPlay::StepViewportResize() {
 
 RVA(0x000d8dc0, 0xce)
 i32 CPlay::ShrinkViewport(i32 step) {
-    CGameWorld* world = m_world;
+    CWap* world = m_world;
     b32 changed = false;
     RECT resized = world->GetLevel()->GetViewportRect();
 
@@ -6435,9 +6432,9 @@ i32 CPlay::ShrinkViewport(i32 step) {
 RVA(0x000d8ed0, 0x128)
 i32 CPlay::ExpandViewport(i32 step) {
     b32 changed = false;
-    CGameWorld* world = m_world;
+    CWap* world = m_world;
     CGruntzMgr* manager = m_mgr;
-    CStatusBarMgr* statusBar = m_statusBar;
+    CGruntzStatusBar* statusBar = m_statusBar;
 
     RECT resized = world->GetLevel()->GetViewportRect();
 
@@ -6484,8 +6481,8 @@ i32 CPlay::ExpandViewport(i32 step) {
 
 RVA(0x000d9050, 0xc7)
 i32 CPlay::DrawDarknessView() {
-    CGameWorld* world = m_world;
-    CRenderBuffer* backSurface = world->GetDisplayBuffers()->GetBackBuffer();
+    CWap* world = m_world;
+    CVirtPage* backSurface = world->GetDisplayBuffers()->GetBackBuffer();
     CObList& objects = *world->ChildGroup()->GetList();
 
     RECT viewport = world->GetLevel()->GetViewportRect();
@@ -6496,7 +6493,7 @@ i32 CPlay::DrawDarknessView() {
     POSITION pos = objects.GetHeadPosition();
 
     while (pos != NULL) {
-        CGameObject* object = world->ChildGroup()->NextChild(pos);
+        CDynamic* object = world->ChildGroup()->NextChild(pos);
         LogicRecordDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
         if (dispatch == DispatchGruntLogic || dispatch == DispatchInGameIconLogic
             || dispatch == DispatchGruntPuddleLogic || dispatch == DispatchGruntToySpriteLogic
@@ -6539,7 +6536,7 @@ i32 CPlay::SetDefeatCountdown(b32 active, i32 durationMs) {
 
 RVA(0x000d9290, 0x2a7)
 i32 CPlay::RandomizePlayerAssignments() {
-    CGameWorld* world = m_world;
+    CWap* world = m_world;
 
     CObList* objects = world->ChildGroup()->GetList();
     if (objects == NULL) {
@@ -6567,7 +6564,7 @@ i32 CPlay::RandomizePlayerAssignments() {
     remainingPlayerSlots.RemoveAt(0, 1);
 
     while (pos != NULL) {
-        CGameObject* object = static_cast<CGameObject*>(objects->GetNext(pos));
+        CDynamic* object = static_cast<CDynamic*>(objects->GetNext(pos));
         if (object == NULL) {
             continue;
         }
@@ -6844,7 +6841,7 @@ i32 CPlay::ClearPlacedObjects() {
                 Coord* obj = PlacedObjectCellAt(blockIdx, i);
                 i32 occupantId = g_gameReg->GetTileGrid()->ObjectIdAt(obj->m_x, obj->m_y);
                 if (occupantId != 0) {
-                    CGameObject* result = LookupObjectById(
+                    CDynamic* result = LookupObjectById(
                         g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
                         occupantId
                     );
@@ -6892,7 +6889,7 @@ i32 CPlay::CancelCursorAction() {
     }
     b32 changed = false;
     if (m_gruntPlacementActive != false) {
-        CStatusBarMgr* statusBar = m_statusBar;
+        CGruntzStatusBar* statusBar = m_statusBar;
         m_gruntPlacementActive = false;
         statusBar->FinishGruntPlacement(false);
         SelectCursor(0);
@@ -6900,13 +6897,13 @@ i32 CPlay::CancelCursorAction() {
     }
     if (m_pickupPlacementActive != false) {
         i32 cursorId = m_selectedCursorId;
-        CStatusBarMgr* statusBar = m_statusBar;
+        CGruntzStatusBar* statusBar = m_statusBar;
         m_pickupPlacementActive = false;
         statusBar->FinishResourcePlacement(0, cursorId);
         SelectCursor(0);
         changed = true;
     }
-    CTriggerMgr* triggerManager = g_gameReg->GetTriggerMgr();
+    CGruntMgr* triggerManager = g_gameReg->GetTriggerMgr();
     if (triggerManager->IsTargeting() != false) {
         changed = true;
     }

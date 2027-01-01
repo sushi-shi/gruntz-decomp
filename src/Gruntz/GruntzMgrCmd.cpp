@@ -228,7 +228,7 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
                         m_triggerMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
                         i32 warlordId = g_gameReg->GetPlayer(0).GetWarlordObjectId();
                         if (warlordId) {
-                            CGameObject* object = NULL;
+                            CDynamic* object = NULL;
                             if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
                                     warlordId,
                                     object
@@ -345,9 +345,8 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
                         break;
                     case CHEAT_WAWA:
                         if (m_world->SoundRegistry()->IsSilent() == false) {
-                            SoundCue* cue = static_cast<SoundCue*>(
-                                m_world->SoundRegistry()->Lookup("GAME_WAWA")
-                            );
+                            CSound* cue =
+                                static_cast<CSound*>(m_world->SoundRegistry()->Lookup("GAME_WAWA"));
                             if (cue) {
                                 cue->PlayIfElapsed(VOLUME_PCT_MAX, 0, 0, false);
                             }

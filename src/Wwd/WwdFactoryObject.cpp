@@ -45,7 +45,7 @@ namespace {
 }
 
 RVA(0x0015b340, 0x2b)
-i32 CLogicRecord::Consume(i32 amount) {
+i32 CLogic::Consume(i32 amount) {
     i32 remaining = m_timeDelay;
     if (remaining == 0) {
         return remaining;
@@ -59,7 +59,7 @@ i32 CLogicRecord::Consume(i32 amount) {
 }
 
 RVA(0x0015b370, 0x1d)
-b32 CGameObject::IsLoaded() {
+b32 CDynamic::IsLoaded() {
     if (m_logicRecord == NULL) {
         return false;
     }
@@ -70,26 +70,26 @@ b32 CGameObject::IsLoaded() {
 }
 
 RVA(0x0015b390, 0x128)
-CGameObject::CGameObject(CGameWorld* owner, i32 id, i32 objectFlags)
+CDynamic::CDynamic(CWap* owner, i32 id, i32 objectFlags)
     : CRenderState(owner, id, objectFlags, CRenderState::INLINE_SEED),
       m_region(WwdRegion::INLINE_SEED),
       m_shadow(WwdDirtyRect::INLINE_SEED) {
     AttachToOwner(owner, id);
 }
 
-RVA_COMPGEN(0x0015b4c0, 0x1e, ??_GCGameObject@@UAEPAXI@Z)
+RVA_COMPGEN(0x0015b4c0, 0x1e, ??_GCDynamic@@UAEPAXI@Z)
 
-RVA_COMPGEN(0x0015b4f0, 0xde, ??1CGameObject@@UAE@XZ)
+RVA_COMPGEN(0x0015b4f0, 0xde, ??1CDynamic@@UAE@XZ)
 
 RVA(0x0015b650, 0x4d)
-void CGameObject::Notify(CGameObject* p) {
+void CDynamic::Notify(CDynamic* p) {
     if (m_flags & IDX(WWD_GAME_OBJECT_FLAG_AUTO_HIT_DAMAGE)) {
         m_health -= p->GetDamage();
         if (m_health <= 0) {
             m_logicRecord->SetLogicEvent(ACT_HEALTH_DEPLETED);
         }
     } else {
-        CLogicRecord* h = m_hitLogic;
+        CLogic* h = m_hitLogic;
         if (h != NULL) {
             m_hitSource = p;
             h->Dispatch(this);
@@ -107,7 +107,7 @@ RVA_COMPGEN(0x0015b6b0, 0x1e, ??_GCAniAdvanceCursor@@UAEPAXI@Z)
 RVA_COMPGEN(0x0015b6d0, 0x5b, ??1CAniAdvanceCursor@@UAE@XZ)
 
 RVA(0x0015b730, 0x2b)
-CAniAdvanceCursor::CAniAdvanceCursor(CGameWorld* owner, i32 id, i32 flags)
+CAniAdvanceCursor::CAniAdvanceCursor(CWap* owner, i32 id, i32 flags)
     : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
     m_boundObject = NULL;
     m_animation = NULL;
@@ -115,23 +115,23 @@ CAniAdvanceCursor::CAniAdvanceCursor(CGameWorld* owner, i32 id, i32 flags)
 }
 
 RVA(0x0015b760, 0x6)
-LoadableClassId CWwdSpriteObject::GetClassId() {
+LoadableClassId CSprite::GetClassId() {
     return CLASSID_WWD_SPRITE_OBJECT;
 }
 
-RVA_COMPGEN(0x0015b770, 0x1e, ??_GCWwdSpriteObject@@UAEPAXI@Z)
+RVA_COMPGEN(0x0015b770, 0x1e, ??_GCSprite@@UAEPAXI@Z)
 
-RVA_COMPGEN(0x0015b790, 0x1a6, ??1CWwdSpriteObject@@UAE@XZ)
+RVA_COMPGEN(0x0015b790, 0x1a6, ??1CSprite@@UAE@XZ)
 
 RVA(0x0015b940, 0x38)
-b32 CWwdSpriteObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
+b32 CSprite::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     m_soundCue = NULL;
     m_animationCursor.BindSprite(this);
-    return CGameObject::Setup(x, y, sortKey, logicTemplate);
+    return CDynamic::Setup(x, y, sortKey, logicTemplate);
 }
 
 RVA(0x0015ba20, 0x1c)
-void CWwdSpriteObject::Render(CRenderBuffer* pair) {
+void CSprite::Render(CVirtPage* pair) {
     if (m_frameImage) {
         m_frameImage->RenderImage(this, pair);
     }
@@ -154,16 +154,16 @@ LoadableClassId CWwdDeferredObject::GetClassId() {
 }
 
 RVA(0x0015ba70, 0x3)
-void CWwdDeferredObject::Render(CRenderBuffer*) {}
+void CWwdDeferredObject::Render(CVirtPage*) {}
 
 RVA(0x0015ba80, 0x3)
-void CWwdDeferredObject::BltDirty(CRenderBuffer*, CRenderBuffer*) {}
+void CWwdDeferredObject::BltDirty(CVirtPage*, CVirtPage*) {}
 
 RVA(0x0015ba90, 0x3)
-void CWwdDeferredObject::BltDirtyEx(CRenderSurface*, CRenderBuffer*, CRenderBuffer*) {}
+void CWwdDeferredObject::BltDirtyEx(CRenderSurface*, CVirtPage*, CVirtPage*) {}
 
 RVA(0x0015baa0, 0x3)
-void CWwdDeferredObject::BltDirtyRegions(CRenderBuffer*, CRenderBuffer*, CRenderBuffer*) {}
+void CWwdDeferredObject::BltDirtyRegions(CVirtPage*, CVirtPage*, CVirtPage*) {}
 
 RVA_COMPGEN(0x0015bab0, 0x1e, ??_GCWwdDeferredObject@@UAEPAXI@Z)
 RVA(0x0015bad0, 0x153)
@@ -172,8 +172,8 @@ CWwdDeferredObject::~CWwdDeferredObject() {
 }
 
 RVA(0x0015bc30, 0x16)
-b32 CWwdDeferredObject::SetupDeferred(i32 sortKey, CLogicRecord* logicTemplate) {
-    return CGameObject::Setup(0, 0, sortKey, logicTemplate);
+b32 CWwdDeferredObject::SetupDeferred(i32 sortKey, CLogic* logicTemplate) {
+    return CDynamic::Setup(0, 0, sortKey, logicTemplate);
 }
 
 RVA(0x0015bcd0, 0xb)
@@ -193,7 +193,7 @@ CWwdGameObject::~CWwdGameObject() {
 }
 
 RVA(0x0015bfb0, 0x4a)
-i32 CDDrawChildGroup::RectsOverlap(RECT* a, RECT* b) {
+i32 CDynamicMgr::RectsOverlap(RECT* a, RECT* b) {
     return CDDrawRectsOverlap(a, b);
 }
 
@@ -230,14 +230,14 @@ CWwdDotObject::~CWwdDotObject() {
 }
 
 RVA(0x0015c1d0, 0x26)
-b32 CWwdDotObject::SetupDot(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate, i32 dotColor) {
+b32 CWwdDotObject::SetupDot(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate, i32 dotColor) {
     m_dotColor = static_cast<u8>(dotColor);
-    return CGameObject::Setup(x, y, sortKey, logicTemplate);
+    return CDynamic::Setup(x, y, sortKey, logicTemplate);
 }
 
 // @early-stop
 RVA(0x0015c290, 0x2f)
-void CAniAdvanceCursor::BindSprite(CWwdSpriteObject* sprite) {
+void CAniAdvanceCursor::BindSprite(CSprite* sprite) {
     m_boundObject = sprite;
     m_finished = true;
     m_animation = NULL;
@@ -256,7 +256,7 @@ void CAniAdvanceCursor::Unload() {
 }
 
 RVA(0x0015c2d0, 0x45)
-void CAniAdvanceCursor::SetAnimation(CAnimationSequence* animation) {
+void CAniAdvanceCursor::SetAnimation(CAni* animation) {
     CAniFrameRecord* firstRecord;
     i32 eventCode;
     m_animation = animation;
@@ -280,7 +280,7 @@ void CAniAdvanceCursor::SetAnimation(CAnimationSequence* animation) {
 RVA(0x0015c320, 0x40)
 
 void CAniAdvanceCursor::RestartAnimation(i32 resetElapsedTime) {
-    CAnimationSequence* animation = m_animation;
+    CAni* animation = m_animation;
     if (animation == NULL) {
         return;
     }
@@ -322,12 +322,12 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
     }
 
     if (m_finished == false) {
-        CWwdSpriteObject* boundSprite = m_boundObject;
+        CSprite* boundSprite = m_boundObject;
         CAniFrameRecord* stepRecord = m_currentRecord;
 
         switch (stepRecord->m_stepMode) {
             case WWDSTEP_NEXT: {
-                CWwdSpriteObject* sprite = m_boundObject;
+                CSprite* sprite = m_boundObject;
                 CImageSet* imageSet = sprite->GetImageSet();
                 if (imageSet == NULL) {
                     break;
@@ -342,7 +342,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDSTEP_PREV: {
-                CWwdSpriteObject* sprite = m_boundObject;
+                CSprite* sprite = m_boundObject;
                 CImageSet* imageSet = sprite->GetImageSet();
                 if (imageSet == NULL) {
                     break;
@@ -357,7 +357,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDSTEP_SET: {
-                CWwdSpriteObject* sprite = m_boundObject;
+                CSprite* sprite = m_boundObject;
                 i32 frameIndex = stepRecord->GetFrameParameter();
                 CImageSet* imageSet = sprite->GetImageSet();
                 if (imageSet == NULL) {
@@ -368,7 +368,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDSTEP_FIRST: {
-                CWwdSpriteObject* sprite = m_boundObject;
+                CSprite* sprite = m_boundObject;
                 CImageSet* imageSet = sprite->GetImageSet();
                 if (imageSet == NULL) {
                     break;
@@ -379,7 +379,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDSTEP_LAST: {
-                CWwdSpriteObject* sprite = m_boundObject;
+                CSprite* sprite = m_boundObject;
                 CImageSet* imageSet = sprite->GetImageSet();
                 if (imageSet == NULL) {
                     break;
@@ -390,7 +390,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDSTEP_FORWARD_BY: {
-                CWwdSpriteObject* sprite = m_boundObject;
+                CSprite* sprite = m_boundObject;
                 i32 frameOffset = stepRecord->GetFrameParameter();
                 CImageSet* imageSet = sprite->GetImageSet();
                 if (imageSet == NULL) {
@@ -404,7 +404,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDSTEP_BACK_BY: {
-                CWwdSpriteObject* sprite = m_boundObject;
+                CSprite* sprite = m_boundObject;
                 i32 frameOffset = stepRecord->GetFrameParameter();
                 CImageSet* imageSet = sprite->GetImageSet();
                 if (imageSet == NULL) {
@@ -427,14 +427,14 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
         switch (m_currentRecord->m_positionMode) {
             case WWDPOS_PLOT_OFFSET: {
                 CAniFrameRecord* positionRecord = m_currentRecord;
-                CWwdSpriteObject* sprite = m_boundObject;
+                CSprite* sprite = m_boundObject;
                 sprite->m_imageOffsetX = positionRecord->m_positionParameterX;
                 sprite->m_imageOffsetY = positionRecord->m_positionParameterY;
                 break;
             }
             case WWDPOS_MOVE_RELATIVE: {
                 CAniFrameRecord* positionRecord = m_currentRecord;
-                CWwdSpriteObject* sprite = m_boundObject;
+                CSprite* sprite = m_boundObject;
                 i32 x = sprite->m_screenX;
                 i32 dy = positionRecord->m_positionParameterY;
                 i32 dx = positionRecord->m_positionParameterX;
@@ -457,7 +457,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
         }
 
-        CWwdSpriteObject* sprite = m_boundObject;
+        CSprite* sprite = m_boundObject;
         b32 shouldPlayCue = true;
         if (HAS(static_cast<WwdGameObjectFlags>(sprite->m_flags),
                 WWD_GAME_OBJECT_FLAG_CULL_SOUND_WHEN_NOT_DRAWN)
@@ -470,12 +470,12 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             CAniFrameRecord* cueRecord = m_currentRecord;
             if (HAS(cueRecord->m_flags, ANI_RECORD_FLAG_POSITIONAL_CUE)) {
                 i32 sourceX = sprite->m_screenX;
-                SoundCue* soundCue = cueRecord->PickCue();
+                CSound* soundCue = cueRecord->PickCue();
                 if (soundCue != NULL) {
                     soundCue->PlaySpatialized(sourceX, 0, 0, 0);
                 }
             } else {
-                SoundCue* soundCue = cueRecord->PickCue();
+                CSound* soundCue = cueRecord->PickCue();
                 if (soundCue != NULL) {
                     soundCue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
                 }
@@ -544,7 +544,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDLOOP_AT_FIRST: {
-                CWwdSpriteObject* loopSprite = m_boundObject;
+                CSprite* loopSprite = m_boundObject;
                 CImageSet* imageSet = loopSprite->GetImageSet();
                 if (loopSprite->m_frameIndex == imageSet->GetMinIndex()) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
@@ -554,7 +554,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDLOOP_AT_LAST: {
-                CWwdSpriteObject* loopSprite = m_boundObject;
+                CSprite* loopSprite = m_boundObject;
                 CImageSet* imageSet = loopSprite->GetImageSet();
                 if (loopSprite->m_frameIndex == imageSet->GetMaxIndex()) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
@@ -564,7 +564,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDLOOP_AFTER_FIRST: {
-                CWwdSpriteObject* loopSprite = m_boundObject;
+                CSprite* loopSprite = m_boundObject;
                 CImageSet* imageSet = loopSprite->GetImageSet();
                 if (loopSprite->m_frameIndex == imageSet->GetMinIndex() + 1) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
@@ -579,11 +579,11 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 }
                 break;
             case WWDLOOP_BEFORE_LAST: {
-                CWwdSpriteObject* loopSprite = m_boundObject;
+                CSprite* loopSprite = m_boundObject;
                 CImageSet* imageSet = loopSprite->GetImageSet();
                 if (loopSprite->m_frameIndex == imageSet->GetMaxIndex() - 1) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
-                        CAnimationSequence* animation = m_animation;
+                        CAni* animation = m_animation;
                         m_recordIndex = m_recordIndex + 1;
                         CAniFrameRecord* nextRecord = animation->RecordAt(m_recordIndex);
                         m_currentRecord = nextRecord;
@@ -622,10 +622,10 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
 
 RVA(0x0015c900, 0x5c)
 i32 CAniAdvanceCursor::SerializeDispatch(
-    CFileMemBase* archive,
+    CArchiver* archive,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* object
+    CDynamic* object
 ) {
     if (archive == NULL) {
         return 0;
@@ -656,12 +656,12 @@ i32 CAniAdvanceCursor::SerializeDispatch(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015c960, 0xe)
-i32 CAniAdvanceCursor::CanSerialize(CFileMemBase* archive) {
+i32 CAniAdvanceCursor::CanSerialize(CArchiver* archive) {
     return archive != NULL;
 }
 
 RVA(0x0015c970, 0xfe)
-i32 CAniAdvanceCursor::Serialize(CFileMemBase* archive) {
+i32 CAniAdvanceCursor::Serialize(CArchiver* archive) {
     if (archive == NULL) {
         return 0;
     }
@@ -685,7 +685,7 @@ i32 CAniAdvanceCursor::Serialize(CFileMemBase* archive) {
 
 // @early-stop
 RVA(0x0015ca70, 0x15b)
-i32 CAniAdvanceCursor::Deserialize(CFileMemBase* archive) {
+i32 CAniAdvanceCursor::Deserialize(CArchiver* archive) {
     if (archive == NULL) {
         return 0;
     }
@@ -702,12 +702,9 @@ i32 CAniAdvanceCursor::Deserialize(CFileMemBase* archive) {
     if (strlen(animationKey) == 0) {
         m_animation = NULL;
     } else {
-        m_animation = MapFind<CAnimationSequence>(
-            GetWorld()->GetAnimationRegistry()->m_animations,
-            animationKey
-        );
+        m_animation = MapFind<CAni>(GetWorld()->GetAnimationRegistry()->m_animations, animationKey);
     }
-    CAnimationSequence* animation = m_animation;
+    CAni* animation = m_animation;
     if (animation != NULL) {
         CAniFrameRecord* record = animation->RecordAt(m_recordIndex);
         m_currentRecord = record;
@@ -728,7 +725,7 @@ i32 CAniAdvanceCursor::Deserialize(CFileMemBase* archive) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015cbd0, 0xe)
-i32 CAniAdvanceCursor::CanDeserialize(CFileMemBase* archive) {
+i32 CAniAdvanceCursor::CanDeserialize(CArchiver* archive) {
     return archive != NULL;
 }
 
@@ -743,7 +740,7 @@ CImage* CImageSet::GetFrame(i32 n) {
 }
 
 RVA(0x0015cc50, 0x38)
-void CWwdSpriteObject::ClampToFirstFrame() {
+void CSprite::ClampToFirstFrame() {
     CImageSet* seq = m_imageSet;
     if (seq != NULL) {
         i32 n = seq->GetMinIndex();
@@ -754,7 +751,7 @@ void CWwdSpriteObject::ClampToFirstFrame() {
 }
 
 RVA(0x0015cc90, 0x38)
-void CWwdSpriteObject::ClampToLastFrame() {
+void CSprite::ClampToLastFrame() {
     CImageSet* seq = m_imageSet;
     if (seq != NULL) {
         i32 n = seq->GetMaxIndex();

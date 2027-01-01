@@ -10,10 +10,10 @@
 class CBoomerang : public CProjectile {
 public:
     CBoomerang() {}
-    CBoomerang(CGameObject* owner);
+    CBoomerang(CDynamic* owner);
 
     virtual i32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x000129b0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {

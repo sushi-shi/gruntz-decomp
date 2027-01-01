@@ -23,7 +23,7 @@ struct AmbientPoint {
     i32 m_y;
 };
 
-class SoundCueRegistry;
+class CSoundMgr;
 
 class CAmbientSound : public CUserBase {
 public:
@@ -80,7 +80,7 @@ public:
     void ApplyMasterVolume(i32 masterVolume);
 
     i32 InitFromKey(
-        SoundCueRegistry* cueRegistry,
+        CSoundMgr* cueRegistry,
         const char* key,
         i32 volumeLevel,
         i32 masterVolume,
@@ -88,14 +88,14 @@ public:
         i32 volumeScale
     );
     i32 InitFromSound(
-        SoundBuffer* sound,
+        CDirectSoundBuffer* sound,
         i32 volumeLevel,
         i32 masterVolume,
         RECT* region,
         i32 volumeScale
     );
 
-    SoundBuffer* m_sound;
+    CDirectSoundBuffer* m_sound;
     i32 m_volumeLevel;
     i32 m_masterVolume;
     i32 m_volumeScale;
@@ -111,7 +111,7 @@ public:
     virtual void Update(i32 x, i32 y, b32 immediate) OVERRIDE;
 
     i32 InitFromKey(
-        SoundCueRegistry* cueRegistry,
+        CSoundMgr* cueRegistry,
         const char* key,
         i32 volumeLevel,
         i32 masterVolume,
@@ -119,7 +119,7 @@ public:
         i32 volumeScale
     );
     i32 InitFromSound(
-        SoundBuffer* sound,
+        CDirectSoundBuffer* sound,
         i32 volumeLevel,
         i32 masterVolume,
         AmbientPoint* position,

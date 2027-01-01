@@ -27,14 +27,14 @@ void ActiveWait(u32 milliseconds);
 
 CString __stdcall operator+(const CString& lhs, const char* rhs);
 
-class GruntzPlayer;
+class CPlayerSlot;
 class CGruntzMgr;
 
-class CGruntzCmdMgr;
+class CCommandMgr;
 class CNetMgr;
 class CMulti;
 struct GruntRec;
-class CGameWorld;
+class CWap;
 
 extern i32 g_dropPlayerId;
 
@@ -128,12 +128,13 @@ struct CNetPlayerTablePacket {
     CNetPlayerRecord m_rows[4];
 };
 
-struct CNetCmdSlot {
+class CMultiPlayer {
+public:
     NetSlotState m_state;
     b32 m_isDraining;
 
     i32 m_drainSequence;
-    GruntzPlayer* m_player;
+    CPlayerSlot* m_player;
 
     i32 m_latency;
 
@@ -147,8 +148,8 @@ struct CNetCmdSlot {
     i32 m_receivedAhead[3];
     i32 m_peerReceivedAhead[3];
 
-    CNetCmdSlot();
-    ~CNetCmdSlot();
+    CMultiPlayer();
+    ~CMultiPlayer();
     void ResetSlot();
     void RecordReceivedSequence(i32 sequence);
     void RecordPeerWindowBase(i32 sequence);
@@ -166,12 +167,12 @@ struct CNetCmdSlot {
     void ClearSyncState();
     void ClearDrainAcks();
     CString GetPlayerName();
-    i32 Initialize(CMulti* owner, GruntzPlayer* player, NetSlotState state);
+    i32 Initialize(CMulti* owner, CPlayerSlot* player, NetSlotState state);
     i32 ProcessPacket(i32 playerId, char* packet, i32 packetSize);
 
     i32 DrainAcknowledged();
     inline void QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 remaining);
-    GruntzPlayer* const& GetPlayer() const {
+    CPlayerSlot* const& GetPlayer() const {
         return m_player;
     }
     b32 IsDraining() const {
@@ -224,7 +225,8 @@ union CNetWireMsg {
 GruntRec* AllocateGruntRecord(i32 clear);
 void RecycleGruntRecord(GruntRec* cmd);
 
-struct CNetSession {
+class CMultiMgr {
+public:
     void SetLocalPlayer(CNetPlayerNode* player) {
         m_localPlayer = player;
     }
@@ -242,27 +244,27 @@ struct CNetSession {
     b32 m_batchBuilt;
     i32 m_sequence;
     i32 m_commandPeriod;
-    CNetCmdSlot m_slots[PLAYER_SLOT_COUNT];
+    CMultiPlayer m_slots[PLAYER_SLOT_COUNT];
     CGruntzCommand* m_commandByTick[0x80];
     GruntRec m_commandRecords[0x80];
 
-    CNetCmdSlot* FindSlotByPlayerId(i32 playerId);
+    CMultiPlayer* FindSlotByPlayerId(i32 playerId);
     void ResetLatencies();
     i32 AllPeerWindowsReached(i32 sequence);
     void RecordSequenceForAllSlots(i32 sequence);
     void RecordPeerWindowForAllSlots(i32 sequence);
     i32 AllActiveLatenciesWithin(i32 latencyLimit);
-    CNetCmdSlot* CreateSlot(i32 index, NetSlotState state);
+    CMultiPlayer* CreateSlot(i32 index, NetSlotState state);
     i32 VerifyChecksums();
     void InitializeFields();
     void ResetRound();
     i32 ReadyForSequence(i32 sequence);
 
-    CNetCmdSlot* FindLaggingSlot(u32 latencyThreshold);
+    CMultiPlayer* FindLaggingSlot(u32 latencyThreshold);
 
     i32 Initialize(CGruntzMgr* mgr, class CMulti* owner, CNetMgr* netMgr);
 
-    ~CNetSession();
+    ~CMultiMgr();
     void Shutdown();
     i32 Poll(i32 elapsedMs);
     i32 Dispatch(i32 senderId, CNetPacketPrefix* message, i32 messageSize);
@@ -272,7 +274,7 @@ struct CNetSession {
 
     i32 SendGruntRecord(i32 sequence, GruntRec* record, u8 flags, i32 sourceSlot, i32 recipientId);
     i32 SendPendingRecords();
-    i32 SendRecord(CNetCmdSlot* slot, i32 sequence);
+    i32 SendRecord(CMultiPlayer* slot, i32 sequence);
     void ReconcileDrainingSlots();
     i32 AdvanceTick();
     CGruntzCommand* GetCommandAtTick(i32 commandTick);
@@ -283,7 +285,7 @@ struct CNetSession {
 
     void BuildGruntzCrcInfo();
 
-    CNetSession() {
+    CMultiMgr() {
         InitializeFields();
     }
 };
@@ -355,7 +357,7 @@ struct CNetPacketPrefix {
     u8 m_routeSlot;
 };
 
-class CGameText;
+class CChatMgr;
 
 extern char g_recvBuffer[NET_RECEIVE_BUFFER_BYTES];
 

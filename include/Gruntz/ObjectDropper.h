@@ -10,7 +10,7 @@
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/UserLogic.h>
 
-class CFileMemBase;
+class CArchiver;
 
 GZ_ENUM_BEGIN(ObjectDropScope)
     OBJECT_DROP_ALL_PLAYERS = 0,
@@ -24,9 +24,9 @@ public:
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_OBJECTDROPPER;
     }
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     CObjectDropper() {}
-    CObjectDropper(CGameObject* obj);
+    CObjectDropper(CDynamic* obj);
 
     i32 Update();
     virtual void FireActivation(i32 id) OVERRIDE;
@@ -41,7 +41,7 @@ public:
     i32 m_lastDropPlayerIndex;
     i32 m_lastDropUnitIndex;
     ObjectDropScope m_scrollMode;
-    ClockInterval m_dropTiming;
+    CTimer m_dropTiming;
 };
 
 #endif // GRUNTZ_COBJECTDROPPER_H

@@ -8,12 +8,12 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 
-class CFileMemBase;
+class CArchiver;
 
 class CDroppedObject : public CUserLogic, public CWapX {
 public:
     virtual b32
-    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+    SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
 
     i32 AdvanceImpactAnimation();
@@ -24,7 +24,7 @@ public:
     virtual i32 AdvanceAnimation() OVERRIDE;
 
     CDroppedObject() {}
-    CDroppedObject(CGameObject* obj);
+    CDroppedObject(CDynamic* obj);
     static void RegisterActs();
     virtual void FireActivation(i32 id) OVERRIDE;
     i32 Dropping();

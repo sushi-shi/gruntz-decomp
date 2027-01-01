@@ -39,18 +39,18 @@ RVA_DYNINIT(0x0009fda0, 0x5, s_gruntDirCenter)
 RVA_DYNINIT(0x0009fdc0, 0x1a, s_gruntDirCenter)
 
 RVA(0x0009e700, 0xd)
-CBrickzNodePool::CBrickzNodePool() {
+CPathList::CPathList() {
     RESET_MAP_ARRAY_STORAGE;
 }
 
 RVA(0x0009e720, 0x5)
-CBrickzNodePool::~CBrickzNodePool() {
+CPathList::~CPathList() {
     Free();
 }
 
 // @early-stop
 RVA(0x0009e740, 0x76)
-i32 CBrickzNodePool::Allocate(u32 count) {
+i32 CPathList::Allocate(u32 count) {
     m_storage = new BrickzNode[count];
     if (m_storage == NULL) {
         return 0;
@@ -81,7 +81,7 @@ i32 CBrickzNodePool::Allocate(u32 count) {
 }
 
 RVA(0x0009e7e0, 0x29)
-void CBrickzNodePool::Free() {
+void CPathList::Free() {
     if (m_storage) {
         delete[] m_storage;
     }
@@ -89,18 +89,18 @@ void CBrickzNodePool::Free() {
 }
 
 RVA(0x0009e820, 0xd)
-CBrickzCellNodePool::CBrickzCellNodePool() {
+CClosedList::CClosedList() {
     RESET_MAP_ARRAY_STORAGE;
 }
 
 RVA(0x0009e840, 0x5)
-CBrickzCellNodePool::~CBrickzCellNodePool() {
+CClosedList::~CClosedList() {
     Free();
 }
 
 // @early-stop
 RVA(0x0009e860, 0x7a)
-i32 CBrickzCellNodePool::Allocate(u32 count) {
+i32 CClosedList::Allocate(u32 count) {
     m_storage = new BrickzCellNode[count];
     if (m_storage == NULL) {
         return 0;
@@ -132,7 +132,7 @@ i32 CBrickzCellNodePool::Allocate(u32 count) {
 }
 
 RVA(0x0009e900, 0x28)
-void CBrickzCellNodePool::Free() {
+void CClosedList::Free() {
     if (m_storage) {
         delete[] m_storage;
     }
@@ -597,7 +597,7 @@ void CMapMgr::UnlinkClosedNode(BrickzNode* node, i32 recycleSearchNode) {
 }
 
 RVA(0x0009f7f0, 0x3b)
-i32 CMapMgr::SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+i32 CMapMgr::SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (ar == NULL) {
         return 0;
     }
@@ -617,7 +617,7 @@ i32 CMapMgr::SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId ty
 }
 
 RVA(0x0009f840, 0x110)
-i32 CMapMgr::Save(CFileMemBase* ar) {
+i32 CMapMgr::Save(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
@@ -642,7 +642,7 @@ i32 CMapMgr::Save(CFileMemBase* ar) {
 }
 
 RVA(0x0009f9a0, 0x12e)
-i32 CMapMgr::Load(CFileMemBase* ar) {
+i32 CMapMgr::Load(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }

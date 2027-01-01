@@ -12,7 +12,7 @@
 
 class CRollingBall : public CUserLogic, public CWapX {
 public:
-    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00012f30, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_ROLLINGBALL;
@@ -20,7 +20,7 @@ public:
 
 public:
     CRollingBall() : CUserLogic(CUserLogic::INLINE_BASE) {}
-    CRollingBall(CGameObject* obj);
+    CRollingBall(CDynamic* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
 
@@ -38,7 +38,7 @@ public:
     b32 m_isEnding;
     b32 m_fallLatch;
 
-    ClockInterval m_lifeTimer;
+    CTimer m_lifeTimer;
     double m_overshoot;
 };
 

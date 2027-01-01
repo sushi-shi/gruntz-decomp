@@ -13,7 +13,7 @@
 #include <Gruntz/SaveSlotCtrlId.h>
 
 DATA(0x00245ca4)
-static CSaveGame* s_loadDlgSaveGame = NULL;
+static CSaveMgr* s_loadDlgSaveGame = NULL;
 
 RVA(0x0009dff0, 0x8c)
 BOOL CALLBACK GruntzLoadGameDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -41,7 +41,7 @@ BOOL CALLBACK GruntzLoadGameDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM l
 }
 
 RVA(0x0009e0b0, 0x1a3)
-void FillLoadDialog(HWND hDlg, CSaveGame* saveGame) {
+void FillLoadDialog(HWND hDlg, CSaveMgr* saveGame) {
     if (hDlg == NULL || saveGame == NULL) {
         return;
     }
@@ -151,7 +151,7 @@ void LabelLoadSlot(
 }
 
 RVA(0x0009e390, 0x2bc)
-b32 LoadGameCommand(HWND hDlg, i32 command, CSaveGame* saveGame) {
+b32 LoadGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
     i32 info = -1;
     switch (command) {
         case CTRL_SAVESLOT_INFO0:
