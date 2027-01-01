@@ -5,10 +5,11 @@
 #include <ZTools/Error.h>
 
 DATA(0x002bf420)
-erf_t zMinErr::ef;
-
+erf_t zMinErr::ef = NULL;
+DATA(0x002bf424)
+i32 zMinErr::_quiet = 0;
 DATA(0x002bf428)
-unsigned long zMinErr::caller_ip;
+unsigned long zMinErr::caller_ip = 0;
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.

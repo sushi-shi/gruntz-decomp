@@ -1,0 +1,153 @@
+list	key	verdict	note
+globals	0x00229c50	ok	carried out. holds the registry values LastColour%d; ColorTint now; one definition, all references in this unit; in retail order with the four behind it (0x152, 0x276, 0x292, 0x2c7, 0x320), out of place only against the header direction statics; retail refers to it from this unit only
+globals	0x00229cf0	ok	carried out. holds the registry values LastDiff%d, -1 for a slot without a computer player; bucket 0x276 stands between 0x152 and 0x292 as retail orders the three; retail refers to it from this unit only
+globals	0x00229d00	ok	carried out. holds the registry values LastMaxGruntz%d; bucket 0x292; retail refers to it from this unit only
+globals	0x00229d10	ok	carried out. the window procedure of the map box edit control, saved when BattlezMapComboEditProc takes its place; bucket 0x2c7 fits between 0x292 and 0x320; retail refers to it from this unit only
+globals	0x001e8fe8	ok	carried out. file local, the header that declared it is gone. Retail has no other reference to it; the last twelve entries have no reader; retail refers to it from this unit only
+globals	0x001e9068	ok	carried out. file local, all references are in this unit
+globals	0x001e9078	ok	carried out. file local, all references are in this unit
+globals	0x001e9098	ok	carried out. file local, the pair of s_powerupCountRects; retail refers to it from this unit only
+globals	0x001e90b8	ok	carried out. file local, all references are in this unit
+globals	0x001e90d8	ok	carried out. file local, all references are in this unit
+globals	0x001e90f8	ok	carried out. file local, all references are in this unit
+globals	0x001e9118	ok	carried out. file local, all references are in this unit
+globals	0x001e9138	ok	carried out. file local, all references are in this unit
+globals	0x001e9158	ok	carried out. file local, all references are in this unit
+globals	0x001e93a8	ok	carried out. file local, the letter of each warp letter icon; retail refers to it from this unit only
+globals	0x0020b838	ok	carried out. file static, all references are in this unit; named with InitScores and UpdateScores
+globals	0x0020b8b8	ok	carried out. file static, all references are in this unit
+globals	0x0020b8f8	ok	carried out. file static, the extern in BootyState.h is gone; retail refers to it from this unit only
+globals	0x00229ef8	ok	carried out. file static; bucket 0x10f fits between W and NE; retail refers to it from this unit only
+globals	0x00229f30	ok	carried out. file static; bucket 0x182 fits between NE and NW, the old name did not. The name is ours; retail refers to it from this unit only
+globals	0x0022af0c	ok	carried out. the image set of a letter icon; a static inside InitWarp, so its hash holds the function's name too; retail refers to it from this unit only
+globals	0x0022af10	ok	carried out. file static, zero initialiser, behind the walked names; retail refers to it from this unit only
+globals	0x0021cf40	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x0021d140	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf678	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf690	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf698	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf6a0	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf6c0	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf6d0	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x0022b640	ok	carried out. class static CGruntzMultiCommand::s_freeList instead of a member of a pool template; the name is ours; retail refers to it from this unit only
+globals	0x0022b730	ok	CPoint g_battlezClaimTarget, defined in front of ClaimTilesAround: the pair of initialisers 0x2d7c0/0x2d7e0 that only returns there is its empty CPoint constructor; one definition, both users in this file. The name is ours and does not fit (proposals)
+globals	0x0022b73c	not-a-global	gone: retail has no datum there, the 0x24 bytes are the free fifth link.exe leaves behind the object's .bss, and the initialiser pair it was made for is the constructor of CPoint g_battlezClaimTarget
+globals	0x0020ccc4	ok	carried out. only this unit uses it, defined in address order; retail refers to it from this unit only
+globals	0x0022bd64	ok	carried out. without the zero initializer, in hash order with the nine Org globals. External linkage is proven for them: as statics Audio_RestoreSettings compiles in another order (86%); retail refers to it from this unit only
+globals	0x0022bdd8	ok	carried out. named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order; retail refers to it from this unit only
+globals	0x0022bddc	ok	carried out. named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order; retail refers to it from this unit only
+globals	0x0022bde0	ok	carried out. named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order; retail refers to it from this unit only
+globals	0x0022bde4	ok	carried out. named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order; retail refers to it from this unit only
+globals	0x0022bde8	ok	carried out. named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order; retail refers to it from this unit only
+globals	0x0022bdec	ok	carried out. named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order; retail refers to it from this unit only
+globals	0x0022bdf0	ok	carried out. named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order; retail refers to it from this unit only
+globals	0x0022bdf4	ok	carried out. named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order; retail refers to it from this unit only
+globals	0x001e96f0	ok	carried out. 480 / 0.025 is the time in ms one screen height takes to scroll; retail refers to it from this unit only
+globals	0x001e96f8	ok	carried out. 480.0 divided by the scroll rate and bounding one pass; retail refers to it from this unit only
+globals	0x0022bf74	ok	carried out. file static; both retail references are in DrawScrollingCredits; nothing in the game writes it
+globals	0x0022c25c	ok	carried out. the full path of the level the list has selected; bucket 0x1d2, below its two neighbours as retail has them; retail refers to it from this unit only
+globals	0x0022c260	ok	carried out. the level name the info dialog shows; bucket 0x1d7; retail refers to it from this unit only
+globals	0x0022c264	ok	carried out. the level RunCustomWorldDialog hands back; bucket 0x31b; retail refers to it from this unit only
+globals	0x0022c268	ok	carried out. the CWap the dialog validates levels with; NULL initializer, order fits; no other file uses it, so the header extern is gone; retail refers to it from this unit only
+globals	0x00283eb8	ok	carried out. a file static, only this unit refers to it
+globals	0x00283ebc	ok	carried out. a file static, only this unit refers to it
+globals	0x00283ec0	ok	carried out. a file static, only this unit refers to it
+globals	0x00283ec4	ok	carried out. a file static, only this unit refers to it
+globals	0x002bf208	ok	carried out. a file static, only this unit refers to it, its extern is gone from the header
+globals	0x002bf20c	ok	carried out. a file static, only this unit refers to it, its extern is gone from the header
+globals	0x002bf210	ok	carried out. a file static, only this unit refers to it, its extern is gone from the header
+globals	0x002bf214	ok	carried out. a file static, only this unit refers to it, its extern is gone from the header
+globals	0x002bf218	ok	carried out. a file static, only this unit refers to it, its extern is gone from the header
+globals	0x002bf21c	ok	carried out. a file static, only this unit refers to it, its extern is gone from the header
+globals	0x002bf220	ok	carried out. a file static, only this unit refers to it, its extern is gone from the header
+globals	0x002bf6e0	ok	name, type, linkage and order are those of Monolith's own compiled library (dibmgr.lib, Aliens versus Predator 2), which holds the same decorated symbol, private
+globals	0x00253aa4	ok	carried out. file static of DinMgr2ReportError.cpp, initialised to false as in the DDrawMgr reporter; with that the unit's .bss order fits; retail refers to it from this unit only
+globals	0x00253aa8	ok	carried out. file static of DinMgr2ReportError.cpp, initialised to false as in the DDrawMgr reporter; with that the unit's .bss order fits; retail refers to it from this unit only
+globals	0x00253aac	ok	carried out. file static of DinMgr2ReportError.cpp, initialised to false as in the DDrawMgr reporter; with that the unit's .bss order fits; retail refers to it from this unit only
+globals	0x00253ab0	ok	carried out. file static of DinMgr2ReportError.cpp, initialised to false as in the DDrawMgr reporter; with that the unit's .bss order fits; retail refers to it from this unit only
+globals	0x002bed00	ok	carried out. DIRPAL.cpp defines it; its retail address lies between the rasterizer and DDrawShadeBlit blocks
+globals	0x00253ca0	ok	carried out. inferred: three arrays g_BlendGreen, g_BlendBlue (0x263ca0), g_BlendRed (0x273ca0), [32][32][32] each; bss order fits and every access indexes one channel
+globals	0x002bf848	ok	name, type, linkage and order are those of Monolith's own compiled library (lith.lib, Aliens versus Predator 2), which holds the same decorated symbol
+globals	0x002bf84c	ok	name, type, linkage and order are those of Monolith's own compiled library (lith.lib, Aliens versus Predator 2), which holds the same decorated symbol
+globals	0x002bf850	ok	name, type, linkage and order are those of Monolith's own compiled library (lith.lib, Aliens versus Predator 2), which holds the same decorated symbol
+globals	0x002bf8d4	ok	name, type, linkage and order are those of Monolith's own compiled library (lith.lib, Aliens versus Predator 2), which holds the same decorated symbol
+globals	0x002bf8d8	ok	name, type, linkage and order are those of Monolith's own compiled library (lith.lib, Aliens versus Predator 2), which holds the same decorated symbol
+globals	0x002bf8dc	ok	name, type, linkage and order are those of Monolith's own compiled library (lith.lib, Aliens versus Predator 2), which holds the same decorated symbol
+globals	0x002bf8e0	ok	name, type, linkage and order are those of Monolith's own compiled library (lith.lib, Aliens versus Predator 2), which holds the same decorated symbol
+globals	0x00253c4c	ok	carried out. file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits; retail refers to it from this unit only
+globals	0x00253c50	ok	carried out. file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits; retail refers to it from this unit only
+globals	0x00253c54	ok	carried out. file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits; retail refers to it from this unit only
+globals	0x00253c58	ok	carried out. file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits; retail refers to it from this unit only
+globals	0x00253ab8	ok	carried out. file static s_volumeTable; no other object refers to it; retail refers to it from this unit only
+globals	0x002bf498	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf618	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol; zero initialiser restored: retail and the library have it behind a name whose bucket stands later
+globals	0x002bf430	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf448	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf44c	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf450	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf454	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf458	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf45c	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf460	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf464	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x00244598	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x002445c0	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x002445e8	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x00244610	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x00244638	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x00244660	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x00244688	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x002446b0	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x002446d8	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x00244700	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x0020fa78	ok	carried out. g_nDvdMovieNumbers: done; no reader in retail
+globals	0x00245ca4	ok	carried out. file static s_loadDlgSaveGame; both retail references are in GruntzLoadGameDlgProc
+globals	0x00253c60	ok	carried out. file static s_sequenceCounter of Midi.cpp, its only user
+globals	0x002bf420	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x002bf428	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol; zero initialiser restored: retail and the library have it behind a name whose bucket stands later
+globals	0x00246378	ok	carried out. bucket 0x104 fits in front of NE; retail refers to it from this unit only
+globals	0x002467d8	ok	carried out. bucket 0x1c8 fits behind SW; retail refers to it from this unit only
+globals	0x00246fd8	ok	carried out. pair of g_optionsClosedMsg; fits; retail refers to it from this unit only
+globals	0x002473d8	ok	carried out. holds the name of the player to drop, never a session; fits
+globals	0x002473e0	ok	carried out. fits behind g_dropPlayerName; retail refers to it from this unit only
+globals	0x00248cf8	ok	carried out. the CMulti the connection dialogs work on; zero initializer, so its name is not tested; retail refers to it from this unit only
+globals	0x002496ac	ok	carried out. global scope; last of its unit in retail and fits (0x200); g_curMulti (0x14) would stand first; retail refers to it from this unit only
+globals	0x0024a058	ok	carried out. the message of SendNormalMessage; fits; retail refers to it from this unit only
+globals	0x0024a8a8	ok	carried out. the message of SendDropMessage; fits; retail refers to it from this unit only
+globals	0x0024b6a0	ok	carried out. one number of the advance list as text; fits; retail refers to it from this unit only
+globals	0x0024b6b0	ok	carried out. the advance list as text; fits; retail refers to it from this unit only
+globals	0x0024bd5c	ok	carried out. bucket 0x128 fits; only MultiStartDlg.cpp uses it, its extern is gone; retail refers to it from this unit only
+globals	0x0024bdb0	ok	carried out. the names of the four computer players, read only where a slot becomes a computer; bucket 0x21d fits behind the direction statics, 0x159 did not; retail refers to it from this unit only
+globals	0x0024bdc0	ok	carried out. the twin of g_savedBattlezMapEditProc; NULL initializer, so its name is not tested; retail refers to it from this unit only
+globals	0x0024bdc4	ok	carried out. the re-entry guard of OnUpdate; zero initializer added: retail has the four behind every walked name, in definition order; retail refers to it from this unit only
+globals	0x00224d98	ok	carried out. g_directPlayEngageProviderGuid. Claw 1.3 calls FindProvider(5), which tests this GUID, and on failure reports "Unable to access the Engage service provider"
+globals	0x002bf840	ok	carried out. file static s_listAllProviders in NetMgr.cpp, its only user; the callback tests the providers when it is false, so the old name said the opposite
+globals	0x002bf6e8	ok	carried out. file static, its only readers are the two functions of this object; retail refers to it from this unit only
+globals	0x002bf6ec	ok	carried out. file static, its only readers are the two functions of this object; retail refers to it from this unit only
+globals	0x002bf6f0	ok	carried out. file static, its only readers are the two functions of this object; retail refers to it from this unit only
+globals	0x002bf6f4	ok	carried out. file static, its only readers are the two functions of this object; retail refers to it from this unit only
+globals	0x002bf6f8	ok	carried out. file static, its only readers are the two functions of this object; retail refers to it from this unit only
+globals	0x002bf740	ok	carried out. file static s_szMsg, initialised to ""; the external name g_szMsg is free again; retail refers to it from this unit only
+globals	0x00212610	ok	carried out. defined in Play.cpp in front of g_lastLevelNum (0x212618); the other .data of GruntzMgr.cpp ends at 0x20fac8
+globals	0x00212614	ok	carried out. defined in Play.cpp in front of g_lastLevelNum (0x212618); the other .data of GruntzMgr.cpp ends at 0x20fac8
+globals	0x002bf480	ok	name, type, linkage and order are those of Monolith's own compiled library (ButeMgrNoMFC.lib, No One Lives Forever), which holds the same decorated symbol
+globals	0x00213a9c	ok	carried out. g_focusedSlotCommand in SaveGameDialogs.cpp; all twelve references are SaveGameDialogProc and SaveGameCommand; it stands in front of that unit's first literal GAME_OVERWRITE; retail refers to it from this unit only
+globals	0x0024c814	ok	carried out. fits the .bss order; external linkage is proven: a static makes "delete" test ecx where retail tests esi; retail refers to it from this unit only
+globals	0x0024c864	ok	carried out. to SaveGameDialogs.cpp with a NULL initializer: it follows the unit's last direction static, first of three zero-initialized globals in definition order; LoadGameMenu.cpp uses it too
+globals	0x0024c868	ok	carried out. to SaveGameDialogs.cpp with a NULL initializer, second of the three; all six references are there; retail refers to it from this unit only
+globals	0x0024c86c	ok	carried out. g_saveDlgSaveGame in SaveGameDialogs.cpp, third of the three; both references are in SaveGameDialogProc; not a static, because g_previewMgr of the same block is provably none
+globals	0x002bf224	ok	carried out. a file static, only the two sort callbacks and their callers refer to it; retail refers to it from this unit only
+globals	0x001ea3d4	ok	carried out. file static, the header is gone; all references are in this unit
+globals	0x001ea3d8	ok	carried out. file static, the header is gone; all references are in this unit
+globals	0x00245ef0	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x00245f70	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x00245f98	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x00246010	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x00246038	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x00246060	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x00246088	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x002460b0	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
+globals	0x0021ad28	ok	class static of the surviving ztools.h (No One Lives Forever), one definition in the constructors' file as in Monolith's other ZTools objects
+globals	0x002bf408	ok	class static of the surviving ztools.h (No One Lives Forever), one definition in the constructors' file as in Monolith's other ZTools objects
+globals	0x002bf468	ok	class static of the surviving ztools.h (No One Lives Forever), one definition in the constructors' file as in Monolith's other ZTools objects
+globals	Error.h:zMinErr::_quiet	ok	defined in minerr.cpp between ef and caller_ip, where Monolith's ButeMgrNoMFC.lib (No One Lives Forever) has it and retail has four unread bytes; zero initialiser, its bucket 0x2bb would stand behind caller_ip

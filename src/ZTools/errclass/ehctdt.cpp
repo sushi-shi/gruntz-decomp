@@ -9,7 +9,7 @@ RVA_DYNINIT(0x0016e190, 0x1, zErrHandler::dl)
 DATA(0x002bf498)
 _dhandler zErrHandler::dl[32];
 DATA(0x002bf618)
-i32 zErrHandler::ndh;
+i32 zErrHandler::ndh = 0;
 
 RVA(0x0016e1a0, 0x23)
 zErrHandler::zErrHandler(const char* s) {
