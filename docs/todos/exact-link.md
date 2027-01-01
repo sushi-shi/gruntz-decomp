@@ -20,18 +20,13 @@ matched.
   which archive holds `wwdgrid` is not decided. None of this changes the
   image; it is open only as a statement about retail's libraries.
 - The headers differ from retail's only where they restate a segment's size or
-  place. The `Rich` block has retail's counts with `StdAfx.cpp` on the line,
-  which is inferred: the count says that one more unsigned object was linked,
-  and that it left no byte.
-- The line has ten unsigned objects fewer than retail's count (1,047 of
-  1,057), which is one byte of the header. Objects that leave nothing in the
-  image are the only candidates.
-  `OLDNAMES.LIB` gives one for each old CRT name an object uses: `getcwd`
-  (`battlezdlgcustom`, `customworlddialog`, `fecmgr`), `filelength`
-  (`dsndmgr`) and `stat` (`rezmgr`) are spelled with the underscore in ours,
-  and the arrival order allows either spelling. Ours uses no other name with an
-  alias, so at least seven are something else: source files whose every
-  function is inline or unused, or a library's precompiled header.
+  place, and in the `Rich` block's count of unsigned objects: 1,046 of 1,057.
+  With every function matched that is the one byte left. At most one of the
+  eleven is an alias of `OLDNAMES.LIB` (`getcwd`); the others can be source
+  files that we have as one, where the second leaves no boundary
+  ([what was tried](cleanup-proposals/link-residue.md#eleven-objects-that-leave-no-boundary-the-last-byte)).
+- `StdAfx.cpp` on the line is inferred: no byte shows it, and the count cannot
+  while it is open.
 
 ## Names: the jump table
 

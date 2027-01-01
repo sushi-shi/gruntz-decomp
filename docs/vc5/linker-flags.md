@@ -27,9 +27,9 @@ gruntz.res
 - **The precompiled header's source.** `StdAfx.cpp` makes the image the
   project's units start from (`/Yc`), and like every file of the project its
   object stands on the line. It holds nothing but default-library directives,
-  so it leaves no byte in the image; retail's `Rich` block counts it (one
-  unsigned object more than the units, the library members and the resources
-  account for). `object_after` in the `[pch.*]` row of `config/units.toml`
+  so it leaves no byte in the image but one in the `Rich` block's count of
+  unsigned objects, which is open, so its place on the line is inferred.
+  `object_after` in the `[pch.*]` row of `config/units.toml`
   names the unit it stands behind; the place is the one its name has among the
   roughly alphabetical objects and decides nothing.
 - **Archives.** The `lib` rows are packed into archives with LIB.EXE. An
@@ -123,6 +123,9 @@ objects and names every archived unit that leaves retail's arrival order.
   empty `.text` section aligned to 16, which an import stub behind it would
   have to start at. Retail's stub of `SetCurrentDirectoryA` (0x1937cc) follows
   `dplayx`'s (0x1937c6) without a gap, so no alias arrived between them.
+  `_stat` in `RezMgr`, `_filelength` in `Dsndmgr` and `_getcwd` in
+  `BattlezDlgCustom.cpp` have the underscore: with an old name there, no place
+  of `oldnames` gives retail's order of the CRT members.
 - **No `dxguid.lib`.** Retail defines its DirectX GUIDs in three objects,
   each block in SDK header order at the head of the object's `.rdata`:
   `DinMgr2.cpp` (`dinput.h`), `DDRAWMGR.CPP` (`ddraw.h`, then `d3d.h`) and

@@ -60,10 +60,6 @@ call there, which gives the following.
   The three callers in `DDrawSubMgr.cpp` pass 0 for it and 0x100ea for the
   buffer flags: `DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_CTRLDEFAULT |
   DSBCAPS_STATIC | DSBCAPS_LOCSOFTWARE`.
-- **`filelength`**: `exact-link.md` counts three unsigned objects fewer than
-  retail and names three old CRT spellings that would add them. In this file it
-  is `_filelength(_fileno(file))`, twice. Spelled `filelength`, the referent
-  takes the old name, which the comparison would report; not tried.
 
 ## MidiMgr
 
