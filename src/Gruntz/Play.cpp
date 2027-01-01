@@ -4182,7 +4182,6 @@ RVA(0x000d2dd0, 0x1e40)
 b32 CPlay::AddObjects() {
     i32 guardPointCounts[PLAYER_SLOT_COUNT];
     TileCollisionKind type;
-    CTileTriggerLogic* rock;
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         guardPointCounts[i] = 0;
     }
@@ -4206,6 +4205,7 @@ b32 CPlay::AddObjects() {
             CWorldMgr* level = m_world->GetLevel();
             type = level->GetTileAttribute(object->GetScreenX(), object->GetScreenY());
             if (type == TILEKIND_GIANT_ROCK) {
+                CTileTriggerLogic* rock;
 
                 i32 tileX = object->GetSpeedX() - 1;
                 i32 tileY = object->GetSpeedY() - 1;
@@ -4410,7 +4410,7 @@ b32 CPlay::AddObjects() {
                     }
                     validCount++;
                     object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-                    break;
+                    // No break in retail: a checkpoint is added as a toggle switch, too.
                 case TILEKIND_SWITCH_A:
                 case TILEKIND_SWITCH_A_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
@@ -4511,6 +4511,7 @@ b32 CPlay::AddObjects() {
             CWorldMgr* level = m_world->GetLevel();
             type = level->GetTileAttribute(object->GetScreenX(), object->GetScreenY());
             if (type == TILEKIND_GIANT_ROCK) {
+                CTileTriggerLogic* rock;
 
                 i32 tileX = object->GetSpeedX() - 1;
                 i32 tileY = object->GetSpeedY() - 1;
@@ -4756,8 +4757,8 @@ b32 CPlay::AddObjects() {
             }
         } else if (dispatch == ToobSpikez) {
             CGruntzMapMgr* mapMgr = g_gameReg->GetMapMgr();
-            i32 tileX = object->GetScreenX() >> TILE_SHIFT_PX;
             i32 tileY = object->GetScreenY() >> TILE_SHIFT_PX;
+            i32 tileX = object->GetScreenX() >> TILE_SHIFT_PX;
             if (static_cast<u32>(tileX) < mapMgr->GetWidth()
                 && static_cast<u32>(tileY) < mapMgr->GetHeight()) {
                 mapMgr->CellFlagsAtUnchecked(tileX, tileY) |= 0x2000000;
