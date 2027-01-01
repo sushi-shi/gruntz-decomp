@@ -47,6 +47,7 @@ public:
     CGameInfoBody m_body;
 };
 
+i32 ValidateGameTime(CGameInfoTime* t);
 i32 BuildGameDate(CGameInfoTime* out);
 
 #endif // GRUNTZ_GAMEINFO_H

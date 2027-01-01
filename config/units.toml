@@ -592,8 +592,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gameinfostring"
-source = "src/Gruntz/GameInfoString.cpp"
+unit = "gameinfo"
+source = "src/Gruntz/GameInfo.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1187,18 +1187,6 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "keyedlist"
-source = "src/Gruntz/KeyedList.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "bzkinddispatch"
-source = "src/Gruntz/BzKindDispatch.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
 unit = "scattersamples"
 source = "src/Gruntz/ScatterSamples.cpp"
 flags = "cpp"
@@ -1475,11 +1463,6 @@ source = "src/Gruntz/Utils.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
-[[unit]]
-unit = "namerecord"
-source = "src/Gruntz/NameRecord.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
 [[unit]]
 unit = "conmgr"
 source = "src/Gruntz/ConMgr.cpp"

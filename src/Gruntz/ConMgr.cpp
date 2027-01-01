@@ -9,6 +9,62 @@
 #include <stddef.h>
 #include <windowsx.h>
 
+RVA(0x00037910, 0x70)
+b32 CConMgr::Init(i32 connectionType) {
+    m_connectionType = static_cast<NetConnectionType>(connectionType);
+    switch (connectionType) {
+        case NETCONN_IPX:
+            if (AddIpxCons()) {
+                break;
+            }
+            return false;
+        case NETCONN_TCPIP:
+            if (AddTcpIpCons()) {
+                break;
+            }
+            return false;
+        case NETCONN_MODEM:
+            if (AddModemCons()) {
+                break;
+            }
+            return false;
+        case NETCONN_SERIAL:
+            if (AddSerialCons()) {
+                break;
+            }
+            return false;
+        case NETCONN_OTHER:
+            if (AddOtherCons()) {
+                break;
+            }
+            return false;
+        default:
+            return false;
+    }
+    return true;
+}
+
+RVA(0x000379a0, 0x3d)
+void CConMgr::Term() {
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CConInfo* node = static_cast<CConInfo*>(m_list.GetNext(pos));
+        delete node;
+    }
+    m_list.RemoveAll();
+    m_connectionType = NETCONN_NONE;
+}
+
+RVA(0x00037a70, 0x9a)
+CConInfo* CConMgr::AddCon(const char* name, unsigned long cmdDelay, unsigned long resendDelay) {
+    CConInfo* node = new CConInfo;
+    node->m_name = name;
+    node->m_cmdDelay = cmdDelay;
+    node->m_resendDelay = resendDelay;
+    m_list.AddTail(node);
+    return node;
+}
+
 RVA(0x00037b40, 0xb3)
 b32 CConMgr::AddIpxCons() {
     if (!AddCon("Automatic", 0, 0)) {
