@@ -79,14 +79,14 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             g_gameReg->GetPlayer(i).m_color = g_lastColours[i];
         }
 
-        CEdit* mapEdit = static_cast<CEdit*>(GetDlgItem(IDX(IDC_MULTI_WORLD))->GetWindow(GW_CHILD));
+        CEdit* mapEdit = static_cast<CEdit*>(GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD));
         if (mapEdit == NULL) {
             return;
         }
         mapEdit->SetReadOnly(true);
         mapEdit->SetWindowTextA("");
 
-        CComboBox* mapCombo = static_cast<CComboBox*>(GetDlgItem(IDX(IDC_MULTI_WORLD)));
+        CComboBox* mapCombo = static_cast<CComboBox*>(GetDlgItem(IDX(IDC_MAPLIST)));
         CRezDir* worlds = m_gameManager->m_resourceArchive->GetDirFromPath("GAME_BATTLEZ");
         if (worlds == NULL) {
             return;
@@ -117,7 +117,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             reinterpret_cast<WNDPROC>(GetWindowLongA(editHwnd, GWL_WNDPROC));
         SetWindowLongA(editHwnd, GWL_WNDPROC, reinterpret_cast<LONG>(BattlezMapComboEditProc));
 
-        GetDlgItem(IDX(IDC_MULTI_GAME_NAME))->SetWindowTextA("Battlez Setup");
+        GetDlgItem(IDX(IDC_GAME_NAME))->SetWindowTextA("Battlez Setup");
         NetLobby::g_curDlg = GetSafeHwnd();
 
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
@@ -177,7 +177,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         }
 
         mapCombo->EnableWindow(true);
-        CWnd* customButton = GetDlgItem(IDX(IDC_MULTI_CUSTOM_WORLD));
+        CWnd* customButton = GetDlgItem(IDX(IDC_LOAD_CUSTOM));
         customButton->EnableWindow(true);
         CWnd* okButton = GetDlgItem(IDOK);
         okButton->EnableWindow(true);
@@ -220,7 +220,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                 sprintf(path, "custom\\%s", text);
                 FILE* file = fopen(path, "rb");
                 if (file != NULL) {
-                    CWnd* edit = GetDlgItem(IDX(IDC_MULTI_WORLD))->GetWindow(GW_CHILD);
+                    CWnd* edit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
                     if (edit == NULL) {
                         return;
                     }
@@ -228,14 +228,14 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                     fclose(file);
                 }
             } else {
-                CWnd* edit = GetDlgItem(IDX(IDC_MULTI_WORLD))->GetWindow(GW_CHILD);
+                CWnd* edit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
                 if (edit == NULL) {
                     return;
                 }
                 edit->SetWindowTextA(text);
             }
         } else {
-            CWnd* edit = GetDlgItem(IDX(IDC_MULTI_WORLD))->GetWindow(GW_CHILD);
+            CWnd* edit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
             CString trainingWorld;
             if (trainingWorld.LoadString(IDS_TRAINING_WORLD_NAME)) {
                 edit->SetWindowTextA(trainingWorld);
@@ -258,7 +258,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             m_usesCustomMap = false;
         }
     } else {
-        CWnd* mapEdit = GetDlgItem(IDX(IDC_MULTI_WORLD))->GetWindow(GW_CHILD);
+        CWnd* mapEdit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
         if (mapEdit == NULL) {
             return;
         }
@@ -330,8 +330,8 @@ BEGIN_MESSAGE_MAP(CBattlezDlg, CDialog)
     ON_BN_CLICKED(CTRL_PLAYER_COLOR1, CBattlezDlg::OnColor2)
     ON_BN_CLICKED(CTRL_PLAYER_COLOR2, CBattlezDlg::OnColor3)
     ON_BN_CLICKED(CTRL_PLAYER_COLOR3, CBattlezDlg::OnColor4)
-    ON_BN_CLICKED(IDC_MULTI_CUSTOM_WORLD, CBattlezDlg::OnLoadCustom)
-    ON_CBN_SELCHANGE(IDC_MULTI_WORLD, CBattlezDlg::OnSelchangeMaplist)
+    ON_BN_CLICKED(IDC_LOAD_CUSTOM, CBattlezDlg::OnLoadCustom)
+    ON_CBN_SELCHANGE(IDC_MAPLIST, CBattlezDlg::OnSelchangeMaplist)
     ON_EN_KILLFOCUS(CTRL_PLAYER_NAME0, CBattlezDlg::OnKillfocusName1)
     ON_EN_KILLFOCUS(CTRL_PLAYER_NAME1, CBattlezDlg::OnKillfocusName2)
     ON_EN_KILLFOCUS(CTRL_PLAYER_NAME2, CBattlezDlg::OnKillfocusName3)
@@ -672,7 +672,7 @@ void CBattlezDlg::OnLoadCustom() {
     if (dlg.DoModal() == IDOK) {
         if (!dlg.m_customName.IsEmpty()) {
             dlg.m_customName.MakeLower();
-            CWnd* mapEdit = GetDlgItem(IDX(IDC_MULTI_WORLD))->GetWindow(GW_CHILD);
+            CWnd* mapEdit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
             if (mapEdit == NULL) {
                 return;
             }
@@ -686,7 +686,7 @@ RVA_COMPGEN(0x00017140, 0x47, ??1CBattlezDlgCustom@@UAE@XZ)
 
 RVA(0x000171b0, 0xca)
 void CBattlezDlg::OnSelchangeMaplist() {
-    CComboBox* mapCombo = static_cast<CComboBox*>(GetDlgItem(IDX(IDC_MULTI_WORLD)));
+    CComboBox* mapCombo = static_cast<CComboBox*>(GetDlgItem(IDX(IDC_MAPLIST)));
     if (mapCombo == NULL) {
         return;
     }
@@ -697,7 +697,7 @@ void CBattlezDlg::OnSelchangeMaplist() {
     CString worldName;
     mapCombo->GetLBText(selection, worldName);
     if (!worldName.IsEmpty()) {
-        CWnd* mapEdit = GetDlgItem(IDX(IDC_MULTI_WORLD))->GetWindow(GW_CHILD);
+        CWnd* mapEdit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
         if (mapEdit != NULL) {
             mapEdit->SetWindowTextA(worldName);
             m_usesCustomMap = false;

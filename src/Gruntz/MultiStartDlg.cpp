@@ -65,7 +65,7 @@ RVA_COMPGEN(0x000c1810, 0x1e, ??_GCMultiStartDlg@@UAEPAXI@Z)
 
 RVA(0x000c1840, 0x16e)
 b32 CMultiStartDlg::InitMapControls() {
-    CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MULTI_WORLD));
+    CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MAPLIST));
     if (mapList == NULL) {
         return false;
     }
@@ -80,7 +80,7 @@ b32 CMultiStartDlg::InitMapControls() {
         mapList->AddString(name);
         entry = maps->GetNextItem(entry);
     }
-    CEdit* mapEdit = static_cast<CEdit*>(GetDlgItem(IDC_MULTI_WORLD)->GetWindow(GW_CHILD));
+    CEdit* mapEdit = static_cast<CEdit*>(GetDlgItem(IDC_MAPLIST)->GetWindow(GW_CHILD));
     if (mapEdit == NULL) {
         return false;
     }
@@ -107,10 +107,10 @@ static LRESULT CALLBACK MultiMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam
 RVA(0x000c1aa0, 0x2f8)
 b32 CMultiStartDlg::UpdateMapControls() {
     if (g_multi->m_isHost) {
-        CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MULTI_WORLD));
-        CWnd* mapEdit = GetDlgItem(IDC_MULTI_WORLD)->GetWindow(GW_CHILD);
-        CWnd* customButton = GetDlgItem(IDC_MULTI_CUSTOM_WORLD);
-        CWnd* helpButton = GetDlgItem(IDC_MULTI_ECHO_LATENCY);
+        CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MAPLIST));
+        CWnd* mapEdit = GetDlgItem(IDC_MAPLIST)->GetWindow(GW_CHILD);
+        CWnd* customButton = GetDlgItem(IDC_LOAD_CUSTOM);
+        CWnd* helpButton = GetDlgItem(IDC_MULTIHELP);
         if (!mapEdit) {
             return false;
         }
@@ -130,10 +130,10 @@ b32 CMultiStartDlg::UpdateMapControls() {
         helpButton->EnableWindow(false);
         return true;
     }
-    CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MULTI_WORLD));
-    CWnd* mapEdit = GetDlgItem(IDC_MULTI_WORLD)->GetWindow(GW_CHILD);
-    CWnd* customButton = GetDlgItem(IDC_MULTI_CUSTOM_WORLD);
-    CWnd* helpButton = GetDlgItem(IDC_MULTI_ECHO_LATENCY);
+    CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MAPLIST));
+    CWnd* mapEdit = GetDlgItem(IDC_MAPLIST)->GetWindow(GW_CHILD);
+    CWnd* customButton = GetDlgItem(IDC_LOAD_CUSTOM);
+    CWnd* helpButton = GetDlgItem(IDC_MULTIHELP);
     if (!mapEdit) {
         return false;
     }
@@ -187,15 +187,15 @@ b32 CMultiStartDlg::InitNetControls() {
     }
     m_latencyList->Init(connectionType);
     HWND dialogHwnd = GetSafeHwnd();
-    m_latencyList->FillComboBox(dialogHwnd, IDC_MULTI_LATENCY);
-    m_latencyList->SelectItem(dialogHwnd, IDC_MULTI_LATENCY, 0, 0);
+    m_latencyList->FillComboBox(dialogHwnd, IDC_NETLIST);
+    m_latencyList->SelectItem(dialogHwnd, IDC_NETLIST, 0, 0);
     g_multi->m_dynCmdDelay = true;
     return true;
 }
 
 RVA(0x000c1fd0, 0x99)
 b32 CMultiStartDlg::UpdateNetControls() {
-    CWnd* netList = GetDlgItem(IDC_MULTI_LATENCY);
+    CWnd* netList = GetDlgItem(IDC_NETLIST);
     if (netList == NULL) {
         return false;
     }
@@ -208,23 +208,19 @@ b32 CMultiStartDlg::UpdateNetControls() {
     }
     HWND dialogHwnd = GetSafeHwnd();
     if (g_multi->m_dynCmdDelay) {
-        m_latencyList->SelectItem(dialogHwnd, IDC_MULTI_LATENCY, 0, 0);
+        m_latencyList->SelectItem(dialogHwnd, IDC_NETLIST, 0, 0);
     } else {
-        m_latencyList->SelectItem(
-            dialogHwnd,
-            IDC_MULTI_LATENCY,
-            g_multi->m_cmdDelay,
-            g_multi->m_resendDelay
-        );
+        m_latencyList
+            ->SelectItem(dialogHwnd, IDC_NETLIST, g_multi->m_cmdDelay, g_multi->m_resendDelay);
     }
     return true;
 }
 
 RVA(0x000c20a0, 0x45a)
 void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
-    CRegMgr* reg = static_cast<CRegMgr*>(g_gameReg->m_settings);
+    CRegMgr* reg = g_gameReg->m_settings;
     if (!pDX->m_bSaveAndValidate) {
-        GetDlgItem(IDC_MULTI_GAME_NAME)->SetWindowTextA(g_multi->GetSessionName());
+        GetDlgItem(IDC_GAME_NAME)->SetWindowTextA(g_multi->GetSessionName());
         NetLobby::g_curDlg = GetSafeHwnd();
         if (!InitMapControls()) {
             return;
@@ -265,7 +261,7 @@ void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
                 sprintf(path, "custom\\%s", mapName);
                 FILE* file = fopen(path, "rb");
                 if (file != NULL) {
-                    CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MULTI_WORLD));
+                    CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MAPLIST));
                     CWnd* mapEdit = mapList->GetWindow(GW_CHILD);
                     if (mapEdit == NULL) {
                         return;
@@ -277,7 +273,7 @@ void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
                     fclose(file);
                 }
             } else {
-                CWnd* mapEdit = GetDlgItem(IDC_MULTI_WORLD)->GetWindow(GW_CHILD);
+                CWnd* mapEdit = GetDlgItem(IDC_MAPLIST)->GetWindow(GW_CHILD);
                 if (mapEdit == NULL) {
                     return;
                 }
@@ -300,7 +296,7 @@ void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
             return;
         }
     } else {
-        CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MULTI_WORLD));
+        CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MAPLIST));
         CWnd* mapEdit = mapList->GetWindow(GW_CHILD);
         if (mapEdit == NULL) {
             return;
@@ -337,8 +333,8 @@ BEGIN_MESSAGE_MAP(CMultiStartDlg, CDialog)
     ON_BN_CLICKED(CTRL_PLAYER_COLOR1, CMultiStartDlg::OnColor2)
     ON_BN_CLICKED(CTRL_PLAYER_COLOR2, CMultiStartDlg::OnColor3)
     ON_BN_CLICKED(CTRL_PLAYER_COLOR3, CMultiStartDlg::OnColor4)
-    ON_BN_CLICKED(IDC_MULTI_CUSTOM_WORLD, CMultiStartDlg::OnLoadCustom)
-    ON_CBN_SELCHANGE(IDC_MULTI_WORLD, CMultiStartDlg::OnSelchangeMaplist)
+    ON_BN_CLICKED(IDC_LOAD_CUSTOM, CMultiStartDlg::OnLoadCustom)
+    ON_CBN_SELCHANGE(IDC_MAPLIST, CMultiStartDlg::OnSelchangeMaplist)
     ON_BN_CLICKED(IDC_NETCHAT_SEND, CMultiStartDlg::OnSend)
     ON_EN_CHANGE(CTRL_PLAYER_NAME1, CMultiStartDlg::OnChangeName2)
     ON_EN_CHANGE(CTRL_PLAYER_NAME0, CMultiStartDlg::OnChangeName1)
@@ -348,13 +344,13 @@ BEGIN_MESSAGE_MAP(CMultiStartDlg, CDialog)
     ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ1, CMultiStartDlg::OnSelchangeMaxgruntz2)
     ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ2, CMultiStartDlg::OnSelchangeMaxgruntz3)
     ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ3, CMultiStartDlg::OnSelchangeMaxgruntz4)
-    ON_CBN_SELCHANGE(IDC_MULTI_LATENCY, CMultiStartDlg::OnSelchangeNetlist)
+    ON_CBN_SELCHANGE(IDC_NETLIST, CMultiStartDlg::OnSelchangeNetlist)
     ON_BN_CLICKED(CTRL_PLAYER_READY0, CMultiStartDlg::OnReady1)
     ON_BN_CLICKED(CTRL_PLAYER_READY1, CMultiStartDlg::OnReady2)
     ON_BN_CLICKED(CTRL_PLAYER_READY2, CMultiStartDlg::OnReady3)
     ON_BN_CLICKED(CTRL_PLAYER_READY3, CMultiStartDlg::OnReady4)
-    ON_BN_CLICKED(IDC_MULTI_ECHO_LATENCY, CMultiStartDlg::OnMultihelp)
-    ON_CBN_SELCHANGE(IDC_MULTI_WORLD, CMultiStartDlg::OnSelchangeMaplist)
+    ON_BN_CLICKED(IDC_MULTIHELP, CMultiStartDlg::OnMultihelp)
+    ON_CBN_SELCHANGE(IDC_MAPLIST, CMultiStartDlg::OnSelchangeMaplist)
 END_MESSAGE_MAP()
 
 RVA(0x000c2640, 0x60)
@@ -769,7 +765,7 @@ void CMultiStartDlg::OnLoadCustom() {
     }
     CBattlezDlgCustom dlg(NULL);
     if (dlg.DoModal() == IDOK && !dlg.m_customName.IsEmpty()) {
-        CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MULTI_WORLD));
+        CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MAPLIST));
         CWnd* mapEdit = mapList->GetWindow(GW_CHILD);
         if (mapEdit == NULL) {
             return;
@@ -787,7 +783,7 @@ void CMultiStartDlg::OnLoadCustom() {
 RVA(0x000c3e30, 0xfe)
 void CMultiStartDlg::OnSelchangeMaplist() {
     if (g_multi->m_isHost) {
-        CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MULTI_WORLD));
+        CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MAPLIST));
         if (mapList != NULL) {
             i32 selection = mapList->GetCurSel();
             if (selection != CB_ERR) {
@@ -1192,7 +1188,7 @@ void CMultiStartDlg::OnSelchangeNetlist() {
     }
     i32 cmdDelay, resendDelay;
     HWND dialogHwnd = GetSafeHwnd();
-    m_latencyList->GetSelItemData(dialogHwnd, IDC_MULTI_LATENCY, &cmdDelay, &resendDelay);
+    m_latencyList->GetSelItemData(dialogHwnd, IDC_NETLIST, &cmdDelay, &resendDelay);
     if (cmdDelay != 0 || resendDelay != 0) {
         g_multi->m_cmdDelay = cmdDelay;
         g_multi->m_resendDelay = resendDelay;

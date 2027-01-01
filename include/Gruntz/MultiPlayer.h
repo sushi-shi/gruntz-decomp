@@ -6,10 +6,8 @@
 #include <Ints.h>
 #include <NetMgr/NetPacketLayout.h>
 
-class CGruntzCommand;
-
 #pragma pack(push, 1)
-struct NetCmdSendMsg {
+struct NetNormalMsg {
     u8 m_flags;
     i32 m_sequence;
     i32 m_windowBase;
@@ -20,7 +18,7 @@ struct NetCmdSendMsg {
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct NetGruntRecMsg {
+struct NetDropMsg {
     u8 m_flags;
     u8 m_slot;
     i32 m_sequence;
@@ -30,9 +28,5 @@ struct NetGruntRecMsg {
     u8 m_payload[NET_COMMAND_WIRE_BUFFER_BYTES - 3 * sizeof(i32) - 3 * sizeof(u8)];
 };
 #pragma pack(pop)
-
-extern char g_gameRecvBuf[NET_RECEIVE_BUFFER_BYTES];
-extern NetCmdSendMsg g_sendNormalMsg;
-extern NetGruntRecMsg g_sendDropMsg;
 
 #endif // GRUNTZ_NET_MULTIPLAYER_H

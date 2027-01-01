@@ -103,3 +103,12 @@ names	method:CMulti::WaitForGameConfig	rename:WaitForGameSettings	done; ours; th
 names	method:CMulti::ApplyGameConfig	rename:ApplyGameSettings	done; ours; the same words
 names	struct:CNetGameConfigPacket	rename:CNetGameSettingsPacket	done; ours; the packet of SendGameSettings
 names	field:CNetWireMsg::m_gameConfig	rename:m_gameSettings	done; ours; the same words
+names	struct:NetCmdSendMsg	rename:NetNormalMsg	done; ours; the message of SendNormalMessage
+names	struct:NetGruntRecMsg	rename:NetDropMsg	done; ours; the message of SendDropMessage
+names	enumerator:IDC_MULTI_CUSTOM_WORLD	rename:IDC_LOAD_CUSTOM	done; ClassWizard names the handler after the control: OnLoadCustom fits
+names	enumerator:IDC_MULTI_WORLD	rename:IDC_MAPLIST	done; OnSelchangeMaplist fits
+names	enumerator:IDC_MULTI_LATENCY	rename:IDC_NETLIST	done; OnSelchangeNetlist fits
+names	enumerator:IDC_MULTI_ECHO_LATENCY	rename:IDC_MULTIHELP	done; OnMultihelp fits
+names	enumerator:IDC_MULTI_GAME_NAME	rename:IDC_GAME_NAME	done; ours; the label of the game name, in both start dialogs
+names	function:ResetNetCmdSlotCommandWindow	keep	gone: the inline member CMultiPlayer::ClearCommandWindow; the constructor, Init, Term and Reset stay exact
+names	function:SequenceSetToString@MultiPlayer.cpp	keep	gone: CMultiPlayer::AdvanceToString, a member like the four others that take the list; the same bytes

@@ -42,7 +42,6 @@
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/LobbyDialogs.h>
 #include <Gruntz/MiniMap.h>
-#include <Gruntz/MultiPlayerInline.h>
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/NetLobbyCtrlId.h>
 #include <Gruntz/NetPackets.h>
@@ -2619,7 +2618,7 @@ CMultiPlayer::CMultiPlayer() {
     m_contiguousSequence = 0;
     m_peerWindowBase = 0;
     m_owner = NULL;
-    ResetNetCmdSlotCommandWindow(this);
+    ClearCommandWindow();
 }
 
 RVA(0x000bbf80, 0xb7)
@@ -2644,7 +2643,7 @@ void CMultiMgr::Clear() {
         slot->m_contiguousSequence = 0;
         slot->m_peerWindowBase = 0;
         slot->m_owner = NULL;
-        ResetNetCmdSlotCommandWindow(slot);
+        slot->ClearCommandWindow();
     }
 
     for (i = 0; i < 0x80; i++) {

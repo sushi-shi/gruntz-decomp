@@ -128,6 +128,11 @@ struct CNetPlayerTablePacket {
     CNetPlayerRecord m_rows[4];
 };
 
+GZ_ENUM_CONST_BEGIN(NetAdvance)
+    NET_ADVANCE_NONE = -1,
+    NET_ADVANCE_COUNT = 3
+GZ_ENUM_CONST_END(NetAdvance)
+
 class CMultiPlayer {
 public:
     NetSlotState m_state;
@@ -145,8 +150,8 @@ public:
 
     CPtrList m_records;
     i32 m_drainAckFlags[PLAYER_SLOT_COUNT];
-    i32 m_receivedAhead[3];
-    i32 m_peerReceivedAhead[3];
+    i32 m_receivedAhead[NET_ADVANCE_COUNT];
+    i32 m_peerReceivedAhead[NET_ADVANCE_COUNT];
 
     CMultiPlayer();
     ~CMultiPlayer();
@@ -155,7 +160,7 @@ public:
     void RecordPeerWindowBase(i32 sequence);
     void ClearAdvance(i32* sequences);
 
-    i32 IsAdvance(i32* sequences, i32 sequence);
+    b32 IsAdvance(i32* sequences, i32 sequence);
     void AddAdvance(i32* sequences, i32 sequence);
     void RemoveAdvance(i32* sequences, i32 sequence);
     void AddRecord(GruntRec* record);
@@ -166,12 +171,21 @@ public:
     void Drop();
     void Reset();
     void Clear();
+    void ClearCommandWindow() {
+        ClearRecords();
+        for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+            m_drainAckFlags[i] = 0;
+        }
+        ClearAdvance(ReceivedAhead());
+        ClearAdvance(PeerReceivedAhead());
+    }
     CString GetName();
-    i32 Init(CMulti* owner, CPlayerSlot* player, i32 state);
-    i32 ProcessPacket(i32 playerId, char* packet, i32 packetSize);
+    b32 Init(CMulti* owner, CPlayerSlot* player, i32 state);
+    b32 ProcessPacket(i32 playerId, char* packet, i32 packetSize);
 
-    i32 DrainAcknowledged();
+    b32 DrainAcknowledged();
     inline void QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 remaining);
+    char* AdvanceToString(i32* sequences);
     CPlayerSlot* const& GetPlayer() const {
         return m_player;
     }
@@ -250,33 +264,33 @@ public:
 
     CMultiPlayer* FindSlotByPlayerId(i32 playerId);
     void KeepEveryoneAlive();
-    i32 AllPeerWindowsReached(i32 sequence);
+    b32 AllPeerWindowsReached(i32 sequence);
     void RecordSequenceForAllSlots(i32 sequence);
     void RecordPeerWindowForAllSlots(i32 sequence);
-    i32 IsEveryoneAlive(i32 latencyLimit);
+    b32 IsEveryoneAlive(unsigned long latencyLimit);
     CMultiPlayer* AddPlayer(i32 index, i32 state);
-    i32 VerifyChecksums();
+    b32 VerifyChecksums();
     void Clear();
     void Reset();
-    i32 ReadyForSequence(i32 sequence);
+    b32 ReadyForSequence(i32 sequence);
 
-    CMultiPlayer* GetDeadPlayer(u32 latencyThreshold);
+    CMultiPlayer* GetDeadPlayer(unsigned long latencyThreshold);
 
-    i32 Init(CGruntzMgr* mgr, class CMulti* owner, CNetMgr* netMgr);
+    b32 Init(CGruntzMgr* mgr, class CMulti* owner, CNetMgr* netMgr);
 
     ~CMultiMgr();
     void Term();
     i32 ReceiveMessages(unsigned long elapsedMs);
-    i32 Dispatch(i32 senderId, CNetPacketPrefix* message, i32 messageSize);
-    i32 DispatchSystemMessage(LPDPMSG_GENERIC message, i32 messageSize);
+    b32 Dispatch(i32 senderId, CNetPacketPrefix* message, i32 messageSize);
+    b32 DispatchSystemMessage(LPDPMSG_GENERIC message, i32 messageSize);
     i32 SendMessages();
     i32 SendDropMessages();
 
-    i32 SendDropMessage(i32 sequence, GruntRec* record, u8 flags, i32 sourceSlot, i32 recipientId);
+    b32 SendDropMessage(i32 sequence, GruntRec* record, u8 flags, i32 sourceSlot, i32 recipientId);
     i32 SendNormalMessages();
-    i32 SendNormalMessage(CMultiPlayer* slot, i32 sequence);
+    b32 SendNormalMessage(CMultiPlayer* slot, i32 sequence);
     void CheckDroppedPlayers();
-    i32 AdvanceFrame();
+    b32 AdvanceFrame();
     CGruntzCommand* GetCommandAtTick(i32 commandTick);
 
     void ScheduleCommand(CGruntzCommand* command, u8 tickOffset);
@@ -359,19 +373,12 @@ struct CNetPacketPrefix {
 
 class CChatMgr;
 
-extern char g_receiveBuffer[NET_RECEIVE_BUFFER_BYTES];
-
-extern CNetOptionsStatePacket g_optionsOpenMsg;
-extern CNetOptionsStatePacket g_optionsClosedMsg;
-
 struct CNetChatPacket {
     GZ_ENUM_STORAGE(NetPacketFlags, u8) m_flags;
     NetMsgId m_messageId;
     i32 m_value;
     char m_text[NET_COMMAND_WIRE_BUFFER_BYTES - 3 * sizeof(i32)];
 };
-
-extern CNetChatPacket g_chatMessage;
 
 extern b32 g_playerRosterChanged;
 extern i32 g_playersInOptionsCount;
