@@ -531,6 +531,7 @@ void CMultiStartDlg::OnSelChangeType4() {
     BroadcastPlayerSlotChanges();
 }
 
+// @early-stop
 RVA(0x000c2ab0, 0x161)
 void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
     CComboBox* typeControl = GetTypeComboBox(slot);
@@ -555,13 +556,11 @@ void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
                 if (player->IsActive()) {
                     g_multiState->DropLobbyPlayer(player->GetPlayerIndex());
                 }
-                ColorTint freeColor = FindAvailablePlayerColor();
-                player->m_color = freeColor;
-                SetPlayerColorAvailable(freeColor, false);
+                player->m_color = FindAvailablePlayerColor();
+                SetPlayerColorAvailable(player->GetColor(), false);
             } else if (!player->IsActive()) {
-                ColorTint freeColor = FindAvailablePlayerColor();
-                player->m_color = freeColor;
-                SetPlayerColorAvailable(freeColor, false);
+                player->m_color = FindAvailablePlayerColor();
+                SetPlayerColorAvailable(player->GetColor(), false);
             }
             player->m_ready = true;
             player->SetHumanControlled(false);
@@ -1102,6 +1101,7 @@ void CMultiStartDlg::OnOK() {
     if (!g_multiState->m_isHost) {
         return;
     }
+    // The original tests the addresses of the two functions, not their results.
     if (&CMulti::GetCommandDelay == NULL) {
         return;
     }
