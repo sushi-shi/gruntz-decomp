@@ -23,6 +23,9 @@ public:
     BOOL Init(HWND commandWindow);
     void Empty();
     BOOL AddCheat(const char* code, i32 cmdId, i32 nonCheat);
+    BOOL AddNonCheat(const char* code, i32 cmdId) {
+        return AddCheat(code, cmdId, true);
+    }
     CheatEntry* FindCheat(const char* code) {
         CheatEntry* entry = NULL;
         if (!MapLookup(m_entries, code, entry)) {

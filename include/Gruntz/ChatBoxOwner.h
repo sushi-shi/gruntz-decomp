@@ -29,7 +29,7 @@ public:
         m_layout = CHATBOX_WITH_RIGHT_STATUSBAR;
     }
 
-    i32 Attach(CGameWorld* world, CGameText* gameText);
+    b32 Attach(CGameWorld* world, CGameText* gameText);
 
     b32 IsInputActive() const {
         return m_inputActive;
@@ -42,11 +42,13 @@ public:
 
     void Configure(ChatBoxLayout layout);
 
-    i32 HitTest(i32 x, i32 y);
+    b32 HitTest(i32 x, i32 y);
 
     void HandleTextInputKey(i32 charCode, i32 keyData);
 
-    i32 Draw(CRenderBuffer* target);
+    b32 Draw(CRenderBuffer* target);
+
+    i32 UnusedQuery(i32);
 
     i32 m_originX;
     i32 m_originY;

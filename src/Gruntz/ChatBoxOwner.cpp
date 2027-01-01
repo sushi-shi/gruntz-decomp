@@ -31,10 +31,11 @@
 #include <strstrea.h>
 
 RVA(0x000204e0, 0x19)
-i32 CChatBox::Attach(CGameWorld* world, CGameText* gameText) {
+b32 CChatBox::Attach(CGameWorld* world, CGameText* gameText) {
     m_world = world;
     m_gameText = gameText;
-    return m_attached = true;
+    m_attached = true;
+    return true;
 }
 
 RVA(0x00020510, 0x8)
@@ -48,20 +49,17 @@ void CChatBox::Configure(ChatBoxLayout layout) {
 
     if (layout == CHATBOX_WITH_RIGHT_STATUSBAR || layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
         m_originX = 0;
-        tagSIZE screenSize = g_gameReg->m_modeSize;
-        m_originY = screenSize.cy - 66;
+        m_originY = g_gameReg->GetModeSize().cy - 66;
     } else if (layout == CHATBOX_WITH_LEFT_STATUSBAR) {
-        m_originX = 0xa0;
-        tagSIZE screenSize = g_gameReg->m_modeSize;
-        m_originY = screenSize.cy - 66;
+        m_originX = 160;
+        m_originY = g_gameReg->GetModeSize().cy - 66;
     }
     m_gameText->m_reserved34 = 1;
 }
 
-// @early-stop
 RVA(0x000205c0, 0x741)
 void CChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
-    if (m_gameText->HandleInputChar(charCode, keyData) == 0) {
+    if (!m_gameText->HandleInputChar(charCode, keyData)) {
         return;
     }
 
@@ -70,7 +68,7 @@ void CChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
         // The temporary shares m_inputText storage. Broadcasting can modify that buffer
         // without CString copy-on-write or updating its cached length.
         char* input = const_cast<char*>(static_cast<const char*>(m_gameText->GetInputText()));
-        multi->BroadcastChatLine(input, 1, 1, NULL);
+        multi->BroadcastChatLine(input, true, true, NULL);
     } else {
         if (m_gameText->GetInputText().Left(17).CompareNoCase("Enable Cheatzfile") == 0) {
             CString args = m_gameText->GetInputText();
@@ -106,17 +104,16 @@ void CChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
                             continue;
                         }
                         if (bute.GetInt(text, "NonCheat", 0) == 1) {
-                            if (g_gameReg->CheatMgr()->AddCheat(
+                            if (g_gameReg->CheatMgr()->AddNonCheat(
                                     static_cast<const char*>(code),
-                                    bute.GetInt(text, "Value", 0x807b),
-                                    1
+                                    bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT_ALT))
                                 )) {
                                 enabled++;
                             }
                         } else {
                             if (g_gameReg->CheatMgr()->AddCheat(
                                     static_cast<const char*>(code),
-                                    bute.GetInt(text, "Value", 0x807b),
+                                    bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT_ALT)),
                                     0
                                 )) {
                                 enabled++;
@@ -141,92 +138,80 @@ void CChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
 }
 
 RVA(0x00020f40, 0x188)
-i32 CChatBox::Draw(CRenderBuffer* target) {
-    CChatBox* self = this;
-    if (!self->m_inputActive) {
-        return 1;
+b32 CChatBox::Draw(CRenderBuffer* target) {
+    if (!m_inputActive) {
+        return true;
     }
 
     CDDSurface* surface = target->GetSurface();
     if (!surface) {
-        return 0;
+        return false;
     }
 
-    CImageSet* spr = self->m_world->FindImageSet("GAME_CHATBOX");
-    if (!spr) {
-        return 0;
+    CImageSet* imageSet = m_world->FindImageSet("GAME_CHATBOX");
+    if (!imageSet) {
+        return false;
     }
 
-    if (self->m_layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
-        CImage* frame = IMAGE_SET_FRAME_AT_UNCHECKED(spr, spr->GetMaxIndex());
+    if (m_layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
+        CImage* frame = IMAGE_SET_FRAME_AT_UNCHECKED(imageSet, imageSet->GetMaxIndex());
         if (!frame) {
-            return 0;
+            return false;
         }
-        frame->RenderFrame(target, self->m_originX + 0x140, self->m_originY + 0x20, 0);
+        frame->RenderFrame(target, m_originX + 320, m_originY + 32, 0);
     } else {
-        CImage* frame = IMAGE_SET_FRAME_AT_UNCHECKED(spr, spr->GetMinIndex());
+        CImage* frame = IMAGE_SET_FRAME_AT_UNCHECKED(imageSet, imageSet->GetMinIndex());
         if (!frame) {
-            return 0;
+            return false;
         }
-        frame->RenderFrame(target, self->m_originX + 0xf0, self->m_originY + 0x20, 0);
+        frame->RenderFrame(target, m_originX + 240, m_originY + 32, 0);
     }
 
     HDC hdc = NULL;
     surface->GetDirectDrawSurface()->GetDC(&hdc);
     if (!hdc) {
-        return 1;
+        return true;
     }
     SetBkMode(hdc, TRANSPARENT);
     SetTextColor(hdc, RGB(0, 0, 0));
     SetBkColor(hdc, RGB(0, 0, 0));
 
-    if (self->m_layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
-        CRect rect(
-            self->m_originX + 0x4c,
-            self->m_originY + 0x2b,
-            self->m_originX + 0x267,
-            self->m_originY + 0x37
-        );
-        self->m_gameText->RenderInputText(hdc, 0x21b, &rect);
+    if (m_layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
+        CRect rect(m_originX + 76, m_originY + 43, m_originX + 615, m_originY + 55);
+        m_gameText->RenderInputText(hdc, 539, &rect);
     } else {
-        CRect rect(
-            self->m_originX + 0x4c,
-            self->m_originY + 0x2b,
-            self->m_originX + 0x1c7,
-            self->m_originY + 0x37
-        );
-        self->m_gameText->RenderInputText(hdc, 0x17b, &rect);
+        CRect rect(m_originX + 76, m_originY + 43, m_originX + 455, m_originY + 55);
+        m_gameText->RenderInputText(hdc, 379, &rect);
     }
     surface->GetDirectDrawSurface()->ReleaseDC(hdc);
-    return 1;
+    return true;
 }
 
 RVA(0x00021140, 0xda)
-i32 CChatBox::HitTest(i32 x, i32 y) {
+b32 CChatBox::HitTest(i32 x, i32 y) {
     if (m_inputActive) {
         if (m_layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
-            if ((x < 0x40 && y >= g_gameReg->GetModeSize().cy - 0x40)
-                || (x > 0x40 && y >= g_gameReg->GetModeSize().cy - 0x20)) {
-                return 1;
+            if ((x < 64 && y >= g_gameReg->GetModeSize().cy - 64)
+                || (x > 64 && y >= g_gameReg->GetModeSize().cy - 32)) {
+                return true;
             }
         } else {
-            if ((x < 0x40 && y >= g_gameReg->GetModeSize().cy - 0x40)
-                || (x > m_originX + 0x40 && x < m_originX + 0x1e0
-                    && y >= g_gameReg->GetModeSize().cy - 0x20)) {
-                return 1;
+            if ((x < 64 && y >= g_gameReg->GetModeSize().cy - 64)
+                || (x > m_originX + 64 && x < m_originX + 480
+                    && y >= g_gameReg->GetModeSize().cy - 32)) {
+                return true;
             }
         }
     }
-    return 0;
+    return false;
 }
 
-// @identity-TODO ChatBoxOwnerReturnTrue - the surviving incremental-link thunk
-// proves external linkage, and `ret 4` proves one callee-popped dword. No caller,
-// address-taker, or operand survives to recover the original semantic identity.
+// @identity-TODO: an external function that pops one dword and ignores its receiver.
+// No caller, address-taker or operand survives to say what it answers.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00021260, 0x8)
-i32 __stdcall ChatBoxOwnerReturnTrue(i32) {
+i32 CChatBox::UnusedQuery(i32) {
     return 1;
 }
 
