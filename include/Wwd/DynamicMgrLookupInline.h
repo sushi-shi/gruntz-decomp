@@ -12,18 +12,11 @@ inline void* WwdKey(CDynamic* o) {
     return reinterpret_cast<void*>(o->GetObjectId());
 }
 
-static inline void
-DrawObjectDebugRect(CDynamic* obj, const RECT& objectRect, CPlane* view, CVirtPage* drawHost) {
-    i32 ox = obj->m_screenX;
-    RECT rc;
-    rc.left = objectRect.left + ox;
-    i32 oy = obj->m_screenY;
-    rc.top = objectRect.top + oy;
-    rc.right = objectRect.right + ox;
-    rc.bottom = objectRect.bottom + oy;
-    view->WorldToViewport(&rc.left, &rc.top);
-    view->WorldToViewport(&rc.right, &rc.bottom);
-    drawHost->DrawBox(&rc, 0xff);
+static inline void PlaceObjectRect(RECT& rc, CDynamic* obj, const RECT& objectRect) {
+    rc.left = objectRect.left + obj->m_screenX;
+    rc.top = objectRect.top + obj->m_screenY;
+    rc.right = objectRect.right + obj->m_screenX;
+    rc.bottom = objectRect.bottom + obj->m_screenY;
 }
 
 static inline CDynamic* LookupObjectById(CMapPtrToPtr& byId, i32 id) {

@@ -146,6 +146,10 @@ public:
         return m_mainPlane;
     }
 
+    void WorldToViewport(LONG* x, LONG* y) {
+        m_mainPlane->WorldToViewport(x, y);
+    }
+
     RVA(0x00082600, 0x73)
     TileCollisionKind LookupTile(i32 x, i32 y) {
         CLAMP_TILE_TO_PLANE(x, y, GetMainPlane());

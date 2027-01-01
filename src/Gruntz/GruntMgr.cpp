@@ -2825,9 +2825,9 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 grunt->GetSpriteObject()->m_screenX,
                 grunt->GetSpriteObject()->m_screenY
             };
-            m_world->GetLevel()->m_mainPlane->WorldToViewport(&source.x, &source.y);
+            m_world->GetLevel()->WorldToViewport(&source.x, &source.y);
             POINT destination = {x, y};
-            m_world->GetLevel()->m_mainPlane->WorldToViewport(&destination.x, &destination.y);
+            m_world->GetLevel()->WorldToViewport(&destination.x, &destination.y);
             u16 color;
             if (grunt->IsPtInToolAA(x, y)) {
                 color = PackRgb16(0xff, 0, 0);
@@ -2836,10 +2836,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 color = PackRgb16(0x20, 0x20, 0x20);
                 play->SetCursor(m_targetingCursorId, false);
             }
-            play->m_pathPreviewSource = source;
-            play->m_pathPreviewDestination = destination;
-            play->m_pathPreviewColor = color;
-            play->m_drewThisFrame = true;
+            play->ShowPathPreview(source, destination, color);
             return true;
         }
     } else {
@@ -2947,37 +2944,9 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                         grunt->GetSpriteObject()->m_screenX,
                         grunt->GetSpriteObject()->m_screenY
                     };
-                    m_world->GetLevel()->m_mainPlane->WorldToViewport(&source.x, &source.y);
-                    CPlane* plane = m_world->GetLevel()->m_mainPlane;
-                    i32 dx = x;
-                    i32 dy = y;
-                    WwdPlaneFlags wflags = static_cast<WwdPlaneFlags>(plane->m_flags);
-                    if (HAS(wflags, WWD_PLANE_FLAG_X_WRAPPING)) {
-                        i32 w = plane->GetPlanePixelWidth();
-                        if (dx < 0) {
-                            dx = dx + w;
-                        } else if (dx >= w) {
-                            dx = dx - w;
-                        }
-                        if (plane->m_planeViewRect.right >= w && dx < plane->m_planeViewRect.left
-                            && dx <= plane->m_planeViewRect.right - w) {
-                            dx = dx + w;
-                        }
-                    }
-                    if (HAS(wflags, WWD_PLANE_FLAG_Y_WRAPPING)) {
-                        i32 h = plane->GetPlanePixelHeight();
-                        if (dy < 0) {
-                            dy = dy + h;
-                        } else if (dy >= h) {
-                            dy = dy - h;
-                        }
-                        if (plane->m_planeViewRect.bottom >= h && dy < plane->m_planeViewRect.top
-                            && dy <= plane->m_planeViewRect.bottom - h) {
-                            dy = dy + h;
-                        }
-                    }
-                    dx += plane->m_viewportRect.left - plane->m_planeViewRect.left;
-                    dy += plane->m_viewportRect.top - plane->m_planeViewRect.top;
+                    m_world->GetLevel()->WorldToViewport(&source.x, &source.y);
+                    POINT destination = {x, y};
+                    m_world->GetLevel()->WorldToViewport(&destination.x, &destination.y);
                     u16 color;
                     if (grunt->IsPtInToolAA(x, y)) {
                         color = PackRgb16(0xff, 0, 0);
@@ -2986,11 +2955,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                         color = PackRgb16(0x20, 0x20, 0x20);
                         play->SetCursor(m_targetingCursorId, false);
                     }
-                    play->m_pathPreviewSource = source;
-                    play->m_pathPreviewDestination.x = dx;
-                    play->m_pathPreviewDestination.y = dy;
-                    play->m_pathPreviewColor = color;
-                    play->m_drewThisFrame = true;
+                    play->ShowPathPreview(source, destination, color);
                     return true;
                 }
                 break;
@@ -3240,7 +3205,7 @@ void CGruntMgr::FoundWarpStone(i32 worldX, i32 worldY) {
     CWorldMgr* level = g_gameReg->World()->GetLevel();
     LONG viewportX = worldX;
     LONG viewportY = worldY;
-    level->m_mainPlane->WorldToViewport(&viewportX, &viewportY);
+    level->WorldToViewport(&viewportX, &viewportY);
     CGruntzStatusBar* statusBar = play->m_statusBar;
     if (statusBar->m_layoutLocked == false) {
         if (statusBar->GetPos() == STATUSBAR_HIDDEN) {

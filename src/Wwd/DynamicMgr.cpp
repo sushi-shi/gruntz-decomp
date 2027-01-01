@@ -466,7 +466,6 @@ inline b32 CDynamicMgr::BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj) {
     return RectsOverlap(&ra, &rb);
 }
 
-// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a210, 0x432)
@@ -478,7 +477,10 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         while (pos != NULL) {
             CDynamic* obj = GetNextObject(pos);
             if (obj->HasHitRect()) {
-                DrawObjectDebugRect(obj, obj->m_hitRect, view, drawHost);
+                RECT rc;
+                PlaceObjectRect(rc, obj, obj->m_hitRect);
+                view->WorldToViewport(&rc);
+                drawHost->DrawBox(&rc, 0xff);
             }
         }
     }
@@ -489,7 +491,10 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         while (pos != NULL) {
             CDynamic* obj = GetNextObject(pos);
             if (obj->HasAttackRect()) {
-                DrawObjectDebugRect(obj, obj->m_attackRect, view, drawHost);
+                RECT rc;
+                PlaceObjectRect(rc, obj, obj->m_attackRect);
+                view->WorldToViewport(&rc);
+                drawHost->DrawBox(&rc, 0xff);
             }
         }
     }
@@ -500,7 +505,10 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         while (pos != NULL) {
             CDynamic* obj = GetNextObject(pos);
             if (obj->HasMoveRect()) {
-                DrawObjectDebugRect(obj, obj->m_moveRect, view, drawHost);
+                RECT rc;
+                PlaceObjectRect(rc, obj, obj->m_moveRect);
+                view->WorldToViewport(&rc);
+                drawHost->DrawBox(&rc, 0xff);
             }
         }
     }
@@ -510,46 +518,18 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
         while (pos != NULL) {
             CDynamic* obj = GetNextObject(pos);
-            i32 x = obj->m_screenX;
-            if (x != COORD_UNSET) {
-
-                WwdPlaneFlags fl = static_cast<WwdPlaneFlags>(view->m_flags);
-                i32 y = obj->m_screenY;
-                if (HAS(fl, WWD_PLANE_FLAG_X_WRAPPING)) {
-                    i32 w = view->GetPlanePixelWidth();
-                    if (x < 0) {
-                        x = x + w;
-                    } else if (x >= w) {
-                        x = x - w;
-                    }
-                    i32 farEdge = view->GetPlaneViewRect()->right;
-                    if (farEdge >= w && x < view->GetPlaneViewRect()->left && x <= farEdge - w) {
-                        x = x + w;
-                    }
-                }
-                if (HAS(fl, WWD_PLANE_FLAG_Y_WRAPPING)) {
-                    i32 h = view->GetPlanePixelHeight();
-                    if (y < 0) {
-                        y = y + h;
-                    } else if (y >= h) {
-                        y = y - h;
-                    }
-                    i32 farEdge = view->GetPlaneViewRect()->bottom;
-                    if (farEdge >= h && y < view->GetPlaneViewRect()->top && y <= farEdge - h) {
-                        y = y + h;
-                    }
-                }
-                drawHost->DrawCross(
-                    view->m_viewportRect.left - view->GetPlaneViewRect()->left + x,
-                    view->m_viewportRect.top - view->GetPlaneViewRect()->top + y
-                );
+            if (obj->m_screenX != COORD_UNSET) {
+                LONG x = obj->m_screenX;
+                LONG y = obj->m_screenY;
+                view->WorldToViewport(&x, &y);
+                drawHost->DrawCross(x, y);
             }
         }
     }
     if (m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_SURFACE_MEMORY)) {
         POSITION pos = m_list.GetHeadPosition();
-        CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
         CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
+        CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
         while (pos != NULL) {
             CDynamic* obj = GetNextObject(pos);
             if (obj->m_screenX == COORD_UNSET) {
@@ -562,13 +542,12 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
             if (fr == NULL) {
                 continue;
             }
-            i32 x = obj->m_screenX;
             i32 y = obj->m_screenY;
+            i32 x = obj->m_screenX;
             RECT box;
             SetRect(&box, x - 0x20, y + 8, x + 0x20, y + 0x20);
             RECT rc = box;
-            view->WorldToViewport(&rc.left, &rc.top);
-            view->WorldToViewport(&rc.right, &rc.bottom);
+            view->WorldToViewport(&rc);
             if (fr->GetShadeBlitter() != NULL) {
                 drawHost->DrawLabel(&rc, "RLE");
             } else if (fr->m_surface != NULL
@@ -584,12 +563,10 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
     }
 }
 
-// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a650, 0x12c)
 void CDynamicMgr::DrawObjectSortKeys() {
-    i32 w, h;
     if (!(m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_SORT_KEY))) {
         return;
     }
@@ -603,39 +580,11 @@ void CDynamicMgr::DrawObjectSortKeys() {
         RECT box;
         SetRect(&box, ox - 0x20, oy - 8, ox + 0x20, oy + 8);
         RECT rc;
-        i32 wl = box.left;
-        i32 wt = box.top;
+        rc.left = box.left;
+        rc.top = box.top;
         rc.right = box.right;
         rc.bottom = box.bottom;
-        WwdPlaneFlags fl = static_cast<WwdPlaneFlags>(view->m_flags);
-        if (HAS(fl, WWD_PLANE_FLAG_X_WRAPPING)) {
-            w = view->GetPlanePixelWidth();
-            if (box.left < 0) {
-                wl = box.left + w;
-            } else if (box.left >= w) {
-                wl = box.left - w;
-            }
-            i32 farEdge = view->GetPlaneViewRect()->right;
-            if (farEdge >= w && wl < view->GetPlaneViewRect()->left && wl <= farEdge - w) {
-                wl += w;
-            }
-        }
-        if (HAS(fl, WWD_PLANE_FLAG_Y_WRAPPING)) {
-            h = view->GetPlanePixelHeight();
-            if (box.top < 0) {
-                wt = box.top + h;
-            } else if (box.top >= h) {
-                wt = box.top - h;
-            }
-            i32 farEdge = view->GetPlaneViewRect()->bottom;
-            if (farEdge >= h && wt < view->GetPlaneViewRect()->top && wt <= farEdge - h) {
-                wt += h;
-            }
-        }
-        rc.left = wl - view->GetPlaneViewRect()->left + view->m_viewportRect.left;
-        rc.top = wt - view->GetPlaneViewRect()->top + view->m_viewportRect.top;
-
-        view->WorldToViewport(&rc.right, &rc.bottom);
+        view->WorldToViewport(&rc);
         drawHost->DrawCount(&rc, obj->GetSortKey());
     }
 }

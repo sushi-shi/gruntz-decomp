@@ -132,6 +132,10 @@ public:
     i32 ReadObjectRecord(const PlaneObjectRecord* record);
 
     void WorldToViewport(LONG* px, LONG* py);
+    void WorldToViewport(RECT* rect) {
+        WorldToViewport(&rect->left, &rect->top);
+        WorldToViewport(&rect->right, &rect->bottom);
+    }
 
     POINT Align(i32 x, i32 y);
     RVA(0x000d53a0, 0x19)
@@ -180,6 +184,38 @@ public:
 
     DDBLTFX m_fillFx;
 };
+
+RVA(0x0000a000, 0xac)
+inline void CPlane::WorldToViewport(LONG* px, LONG* py) {
+    if (m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
+        if (*px < 0) {
+            *px += m_planePixelWidth;
+        } else if (*px >= m_planePixelWidth) {
+            *px -= m_planePixelWidth;
+        }
+        if (m_planeViewRect.right >= m_planePixelWidth && *px < m_planeViewRect.left
+            && *px <= m_planeViewRect.right - m_planePixelWidth) {
+            *px = m_planePixelWidth + *px;
+        }
+    }
+
+    if (m_flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
+        if (*py < 0) {
+            *py += m_planePixelHeight;
+        } else if (*py >= m_planePixelHeight) {
+            *py -= m_planePixelHeight;
+        }
+        if (m_planeViewRect.bottom >= m_planePixelHeight && *py < m_planeViewRect.top
+            && *py <= m_planeViewRect.bottom - m_planePixelHeight) {
+            *py = m_planePixelHeight + *py;
+        }
+    }
+
+    *px = *px - m_planeViewRect.left;
+    *py = *py - m_planeViewRect.top;
+    *px = *px + m_viewportRect.left;
+    *py = *py + m_viewportRect.top;
+}
 
 #define TILE_SHIFT_INTO(shift, scratch, extent)                                                    \
     (shift) = 0;                                                                                   \

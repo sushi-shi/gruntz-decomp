@@ -395,6 +395,12 @@ public:
     b32 m_messageBlinkVisible;
     i32 m_lastMessageId;
     CString m_messageText;
+    void ShowPathPreview(const POINT& source, const POINT& destination, u16 color) {
+        m_pathPreviewSource = source;
+        m_pathPreviewDestination = destination;
+        m_pathPreviewColor = color;
+        m_drewThisFrame = true;
+    }
     b32 m_drewThisFrame;
 
     POINT m_pathPreviewSource;

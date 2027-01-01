@@ -181,7 +181,7 @@ i32 CActionOptions::Draw() {
     CWorldMgr* level = g_gameReg->World()->GetLevel();
     LONG sx = m_screenX;
     LONG sy = m_screenY;
-    level->m_mainPlane->WorldToViewport(&sx, &sy);
+    level->WorldToViewport(&sx, &sy);
 
     CVirtPage* ctx = g_gameReg->World()->GetPageMgr()->GetBackPage();
     LevelCoordRect r = g_gameReg->World()->GetLevel()->GetViewportRect();
@@ -344,36 +344,4 @@ i32 CActionOptions::Load(CArchiver* s) {
     SERIAL_READ_FRAME(s, mgr, buf, idx, m_buttonFrame[1]);
 
     return 1;
-}
-
-RVA(0x0000a000, 0xac)
-void CPlane::WorldToViewport(LONG* px, LONG* py) {
-    if (m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
-        if (*px < 0) {
-            *px += m_planePixelWidth;
-        } else if (*px >= m_planePixelWidth) {
-            *px -= m_planePixelWidth;
-        }
-        if (m_planeViewRect.right >= m_planePixelWidth && *px < m_planeViewRect.left
-            && *px <= m_planeViewRect.right - m_planePixelWidth) {
-            *px = m_planePixelWidth + *px;
-        }
-    }
-
-    if (m_flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
-        if (*py < 0) {
-            *py += m_planePixelHeight;
-        } else if (*py >= m_planePixelHeight) {
-            *py -= m_planePixelHeight;
-        }
-        if (m_planeViewRect.bottom >= m_planePixelHeight && *py < m_planeViewRect.top
-            && *py <= m_planeViewRect.bottom - m_planePixelHeight) {
-            *py = m_planePixelHeight + *py;
-        }
-    }
-
-    *px = *px - m_planeViewRect.left;
-    *py = *py - m_planeViewRect.top;
-    *px = *px + m_viewportRect.left;
-    *py = *py + m_viewportRect.top;
 }
