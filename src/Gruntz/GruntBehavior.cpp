@@ -243,14 +243,6 @@ static inline i32 ElapsedPercent(const CTimer& timer) {
     return PercentOfInterval(timer, timer.Elapsed());
 }
 
-static inline CDynamic* FindRegisteredObject(CDynamicMgr* group, i32 objectId) {
-    CDynamic* object = NULL;
-    if (!group->LookupRegisteredObject(objectId, object)) {
-        object = NULL;
-    }
-    return object;
-}
-
 static inline void ClipGruntSearch(const RECT* bounds) {
     g_gameReg->GetMapMgr()->Clip(bounds);
 }
@@ -310,7 +302,8 @@ void CGrunt::StepBehavior(char*) {
         i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
         i32 objectId = grid->ObjectIdAt(tileX, tileY);
         if (objectId != 0) {
-            CDynamic* object = FindRegisteredObject(reg->World()->ChildGroup(), objectId);
+            CDynamic* object =
+                LookupObjectById(reg->World()->ChildGroup()->m_registeredGameObjectsById, objectId);
             if (object == NULL) {
                 g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
             } else {
@@ -2367,7 +2360,10 @@ i32 CGrunt::FinishToobMoveAnimation() {
     }
     i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY);
     if (objectId != 0) {
-        CDynamic* object = FindRegisteredObject(g_gameReg->World()->ChildGroup(), objectId);
+        CDynamic* object = LookupObjectById(
+            g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+            objectId
+        );
         if (object == NULL) {
             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
         } else {
