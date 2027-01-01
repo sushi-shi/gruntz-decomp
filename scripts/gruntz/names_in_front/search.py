@@ -98,6 +98,8 @@ class Function:
     #: Where the names of the next function begin, of each kind: between `count`
     #: and there are the function's own.
     ends: tuple[int, int] = (0, 0)
+    #: How many pairs of its operands a name orders, and temporaries alone.
+    orders: tuple[int, int] | None = None
     #: The move of the names in front that the functions of the unit agree on.
     agreed: int = 0
 
@@ -331,7 +333,8 @@ class Search:
         functions = loaded(trial.saved(unit), key)
         if functions is not None and all(any(f.ends) for f in functions.values()) \
                 and not self._next(functions, more) and not (
-                more is None and any(f.headers is None for f in functions.values())):
+                more is None and any(f.headers is None or not (f.settled() or f.orders)
+                                     for f in functions.values())):
             return functions
         with trial.front(unit) as front:
             if functions is None:
@@ -346,6 +349,10 @@ class Search:
             for name, function in functions.items():
                 if more is None and function.headers is None:
                     function.headers, function.sayable = self._in_front(front, name, function)
+            if open_ := {name: f.count for name, f in functions.items()
+                         if more is None and f.orders is None and not f.settled()}:
+                for name, found in trial.orders(front, open_).items():
+                    functions[name].orders = found
             self._save(unit, key, functions)
         return functions
 
@@ -479,7 +486,7 @@ class Search:
         from gruntz.names_in_front import trial
         trial.save(unit, {"key": key, "functions": {
             name: {"count": [f.count.names, f.count.made], "scores": f.scores, "apart": f.apart, "headers": f.headers,
-                   "sayable": f.sayable, "ends": f.ends,
+                   "sayable": f.sayable, "ends": f.ends, "orders": f.orders,
                    "points": [[*point, digest] for point, digest in sorted(f.points.items())]}
             for name, f in functions.items()}})
 
@@ -491,5 +498,6 @@ def loaded(data: dict | None, key: str | None) -> dict[str, Function] | None:
     return {name: Function(Count(*f["count"]), {tuple(point): digest for *point, digest in f["points"]},
                            dict(f["scores"]), dict(f["apart"]),
                            None if f["headers"] is None else tuple(map(tuple, f["headers"])),
-                           f["sayable"], tuple(f.get("ends", (0, 0))))
+                           f["sayable"], tuple(f.get("ends", (0, 0))),
+                           f.get("orders") and tuple(f["orders"]))
             for name, f in data["functions"].items()}

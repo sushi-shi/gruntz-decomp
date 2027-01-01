@@ -423,6 +423,16 @@ class Reading(unittest.TestCase):
                                 "F ?g_x@@3HA 120\r\nF _s_y 130\r\n33010 41002 _$E3\r\n")
         self.assertEqual(found, {"?f@@YAXXZ": {"?g_x@@3HA": 120, "_s_y": 130}, "_$E3": {}})
 
+    def test_which_orders_a_name_decides(self):
+        def output(a, b):
+            return f"33000 41000 ?f@@YAXXZ\r\nO {a} 7\r\nO 5 9\r\nO {a} 7\r\nO 5 {b}\r\n"
+        self.assertEqual(trial.ordered(output(1, 2)),
+                         {"?f@@YAXXZ": {"O 1 7", "O 5 9", "O 5 2"}})
+        made = [(b"", output(1, 2)), (b"", output(778, 779)), (b"", output(3, 5000))]
+        with mock.patch.object(trial, "compiled", side_effect=made):
+            self.assertEqual(trial.orders(None, {"?f@@YAXXZ": OURS, "?g@@YAXXZ": OURS}),
+                             {"?f@@YAXXZ": (2, 1), "?g@@YAXXZ": (0, 0)})
+
     def test_private_names_lose_their_numbers(self):
         self.assertEqual(objects.masked("$L72240"), "$L")
         self.assertEqual(objects.masked("_x$S123"), "_x$S")

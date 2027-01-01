@@ -46,24 +46,35 @@ record and add 1, each behind a check that ends in fatal error C1055,
 
 ## Where a key decides code
 
-`c2.exe` sorts the operands of a commutative operation (`0x40922a`, compared at
-`0x408d58`) by one dword, the larger first:
+`c2.exe` sorts the operands of `+`, `*`, `|` and `&` (a merge sort at `0x40922a`,
+compared at `0x408d58`) by one dword, the larger first. The order of the source
+is lost.
 
 ```text
-bits 16..31   what it costs to evaluate the operand, in registers
+bits 24..31   the depth of the operand
+bits 16..23   the number of its leaves, a constant counts 0
 bits  0..15   its hash (0x4053bf)
                   a name:         (key & 0xffff) ^ (key >> 16)
+                  a temporary:    its number
                   a constant:     the same of its value
+                  memory:         the offset ^ the hash of the base
                   an operation:   the hashes of its operands ^ the operator's number
 ```
 
-Two operands that cost the same stand in the order of their hashes. Which one
+Two operands of one depth and as many leaves stand in the order of their hashes. Which one
 is evaluated first then decides the order of two loads, which of two equal
 register candidates is taken first, and which operand stands left
 ([an unchanged function](patterns/tu-state-probe-family-decides-reachability.md)).
 The key is read for this at `0x40548e` and `0x4054b8`. In two more places,
 `0x41802d` and `0x418035`, its six low bits choose one of 64 lists of names at
 `0x494250`, which the register allocator walks.
+
+**Temporaries have numbers of their own.** A value that the compiler shares by
+itself is numbered as the function needs it, beginning anew in each function. Where
+two operands hold only temporaries, no count moves their order. Another number of
+locals, loops or expressions further up in the same function does, and that is
+source work. The findings say for each function how many of its orders hang on a
+name and how many on temporaries alone.
 
 The second way is the order of a walk. The names of a function hang in a scope of
 1,024 lists, by the ten low bits of their keys (insertion `0x4285e8`), and two
@@ -166,6 +177,9 @@ was added or removed with it, or a header was read at another place.
   longer ones: `CGrunt` is large. A function with several such choices is
   retail's where all of them are right at once: a quarter, an eighth or a
   sixteenth of the counts, in short runs.
+- **An operand that holds two names has both keys in its hash.** Then every bit in
+  which the two differ plays a part, and the order can turn where one of them
+  passes any power of two, such as 32,768.
 - **Two names keep their order until one of them passes 65,536.** A hash has
   sixteen bits. Up to key 65,535 the name declared later has the larger one.
   The next key is 1 in the hash, so a name that passes the boundary comes from

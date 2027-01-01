@@ -128,6 +128,37 @@ def looked_at(output: str) -> dict[str, dict[str, int]]:
     return found
 
 
+def ordered(output: str) -> dict[str, set[str]]:
+    """{function: the pairs of operands of one rank, by their hashes}, from what
+    a copy that was asked printed."""
+    found: dict[str, set[str]] = {}
+    pairs: set[str] = set()
+    for line in output.replace("\r", "").splitlines():
+        if line_ := re.fullmatch(r"\d+ \d+ (\S+)", line):
+            pairs = found.setdefault(line_[1], set())
+        elif re.fullmatch(r"O -?\d+ -?\d+", line):
+            pairs.add(line)
+    return found
+
+
+def orders(front: Front, counts: table.Counts) -> dict[str, tuple[int, int]]:
+    """{function: (how many different pairs of operands are ordered by a hash that
+    a name is in, and by one of temporaries alone)}. Every name is moved, by two
+    amounts; a pair that keeps its hashes has none."""
+    runs = []
+    for shift in (0, 777, 12345):
+        _data, output = compiled(front, {
+            name: [Count(count.names and count.names + shift, count.made + shift, shift=shift)]
+            for name, count in counts.items()}, search=True, ask=True)
+        runs.append(ordered(output))
+    out = {}
+    for name in counts:
+        pairs = [run.get(name, set()) for run in runs]
+        same = set.intersection(*pairs)
+        out[name] = len(pairs[0] - same), len(same)
+    return out
+
+
 @contextmanager
 def front(unit: str, source: Path | None = None):
     """The unit's streams, or those of a copy of its source, kept as long as the

@@ -29,6 +29,13 @@ both together, and other keys for the names of headers
   with the numbers of the last column to `gruntz match UNIT`, `gruntz walls
   diagnose`, `semdiff`, `inline-trace` or `register-trace`.
 - **No count changes it**: the count is not its problem.
+
+*Names* and *Temporaries* say how many different pairs of its operands stand in
+an order that only hashes decide, with a name in them or with temporaries of
+the compiler alone. No count moves an order of temporaries. They are numbered as
+the function needs them, so if it is one of these that is wrong, another number
+of locals or expressions further up in the same function mends it: source work.
+With 0 and 0 no order of operands is open, and the difference is of another kind.
 """
 
 
@@ -40,6 +47,10 @@ def units() -> dict[str, dict[str, search.Function]]:
         if data is not None and (functions := search.loaded(data, trial.key(unit))):
             found[unit] = functions
     return found
+
+
+def _orders(function: search.Function) -> list[str]:
+    return [str(number) for number in function.orders or ("?", "?")]
 
 
 def moved(function: search.Function) -> str:
@@ -68,18 +79,20 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
                 best, point = function.best()
                 classes["change"].append([unit, f"`{name}`", now, f"{best:.2f}",
                                           table.told({"": search.counts_of(function)}).replace(
-                                              "=", "", 1) if any(point) else "as it is"])
+                                              "=", "", 1) if any(point) else "as it is",
+                                          *_orders(function)])
             else:
-                classes["still"].append([unit, f"`{name}`", now])
+                classes["still"].append([unit, f"`{name}`", now, *_orders(function)])
     total = sum(map(len, classes.values()))
     lines = [HEAD, f"{total} functions in {len(found)} units: {len(classes['exact'])} exact with a "
              f"count, {len(classes['change'])} change and are never exact, {len(classes['still'])} "
              "do not change.", "", "## Exact with a count",
              *_table(["Unit", "Function", "Without", "More than ours"], classes["exact"]),
              "## Changes, never exact",
-             *_table(["Unit", "Function", "Now", "Best", "With"], classes["change"]),
+             *_table(["Unit", "Function", "Now", "Best", "With", "Names", "Temporaries"],
+                     classes["change"]),
              "## No count changes it",
-             *_table(["Unit", "Function", "Now"], classes["still"])]
+             *_table(["Unit", "Function", "Now", "Names", "Temporaries"], classes["still"])]
     tally: dict[str, list[list[str]]] = {"told": [], "no": [], "back": []}
     for unit, lost in sorted(drops.items()):
         for name, score in sorted(lost.items()):

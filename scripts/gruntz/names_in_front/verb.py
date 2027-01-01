@@ -229,6 +229,9 @@ def show(given: list[str], jobs: int) -> int:
             print(f"{unit}: {line(functions, [row for row in rows.values() if row])}")
             for name, function in functions.items():
                 print(f"    {said(name, function, rows[name])}")
+                if function.orders and not rows[name]:
+                    print("        pairs of operands that only a hash orders: {} with a name in it, "
+                          "{} of temporaries alone".format(*function.orders))
                 count, row = function.count, rows[name]
                 print(f"        in our unit {told_as(count)}"
                       + (f"; exact with {table.spelled_run(row.names_fit)} names" if row and row.names_fit else "")

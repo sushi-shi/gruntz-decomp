@@ -94,6 +94,9 @@ HOOKS = {
     # expanded get keys of the back end, in the order of their scope
     "expand": (0x44AC08, "83ec08535556", 0x44AC0E),
 }
+#: And for one that is asked what it looks at: mov eax, [ecx+0xc]; mov ecx,
+#: [edx+0xc], the comparison of two operands.
+ASK_HOOKS = {"order": (0x408D58, "8b410c8b4a0c", 0x408D5E)}
 #: The scope of every name outside functions, which is never walked as told.
 GLOBAL_SCOPE = 0x48FB68
 #: So many names a body may have to be walked as told.
@@ -218,9 +221,18 @@ linked:   61
 expand_natural: 83ec08  53  55  56  e9 >>expand_on
 """
 #: One that is asked for it also prints each name in front that is hashed, with
-#: its key: printf("F %s %d\n", ...).
+#: its key: printf("F %s %d\n", ...), and the hashes of each two operands that
+#: only their hashes order: printf("O %d %d\n", ...).
 ASK = """60  8b0d =symbol  50  ff7118  68 =asked  ff15 =printf  83c40c  61"""
-ASKED = "asked: 46202573202564 0a00"
+ASKED = """
+asked:    46202573202564 0a00
+ordered:  4f202564202564 0a00
+order:    8b410c  8b4a0c  60
+          8bd0  33d1  81e2 0000ffff  75 >order_end    # another rank
+          3bc1  74 >order_end
+          51  50  68 =ordered  ff15 =printf  83c40c
+order_end: 61  e9 >>order_on
+"""
 #: A copy for a search prints each function's name and its two counts as they
 #: are: printf(format, first, counter, name).
 LOG = "ff7718  ff35 =counter  52  68 =format  ff15 =printf  83c410"
@@ -277,7 +289,8 @@ def _section(base: int, counts: dict[str, list[Count]], search: bool,
              ask: bool = False) -> tuple[bytes, dict[str, int]]:
     """The `.told` section for the address `base`, and where its labels are."""
     known = {**ADDRESSES, "global": GLOBAL_SCOPE, "most": NAMES, **{
-        f"{name}_on": on for name, (_at, _old, on) in {**HOOKS, **SEARCH_HOOKS}.items()}}
+        f"{name}_on": on for name, (_at, _old, on) in {
+            **HOOKS, **SEARCH_HOOKS, **ASK_HOOKS}.items()}}
     code = CODE
     for mark, used, text in (("LOG", search, LOG), ("AGAIN", search, AGAIN), ("ASK", ask, ASK)):
         code = code.replace(mark, text if used else "")
@@ -350,7 +363,8 @@ def _patched(stock: bytes, counts: dict[str, list[Count]], search: bool,
 
     rva = struct.unpack_from("<I", data, pe + 24 + 56)[0]                  # SizeOfImage
     body, labels = _section(IMAGE_BASE + rva, counts, search, ask)
-    for name, (place_, old, _on) in {**HOOKS, **(SEARCH_HOOKS if search else {})}.items():
+    for name, (place_, old, _on) in {
+            **HOOKS, **(SEARCH_HOOKS if search else {}), **(ASK_HOOKS if ask else {})}.items():
         before = bytes.fromhex(old)
         at = next(pointer + place_ - IMAGE_BASE - start
                   for _name, _size, start, raw, pointer in headers
