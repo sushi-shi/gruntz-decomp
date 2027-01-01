@@ -114,3 +114,7 @@ rva	unit	function	lost_max	cur	cause
 0x14e540	shadetablecache	?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z	88.8303	87.5300	edited: three integer channels and each product in parentheses, so that no constant is negated, as in retail's pool; 99.54 at counts 14, 15, 46, 47, 62, 63
 0x0b1ee0	hazardlogic	?Stop@CSpotLight@@QAEHXZ	91.8427	64.0449	the rotation is right now: 100 with 8237 names more in front, where Idle is exact too; the table of counts ends at 511
 0x0a3a20	minimap	?DrawBorderRaw@CMiniMap@@QAEXPAUtagRECT@@PADG@Z	98.4483	88.8851	the loop is right now: 100 with 6145 names more in front, and the code of 1.01 with none; the table of counts ends at 511
+0x06d300	gruntmgr	?StepOffTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z	99.9548	94.7421	edited: the tile is one point by value; the count: exact with 5, 8, 16, 32, 64, 6149, 6150 and 6159 names in front, 94.74 with 0 to 3, 128, 256 and 384
+0x0f0130	gruntgauntletzstep	?UpdateGauntletz@CGrunt@@QAEHXZ	100.0000	99.1091	edited: MoveTo takes a point; the count: exact with 256, 320, 384 and 448
+0x04d800	grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	97.2281	97.1228	edited: MoveTo takes a point; the count: 97.23 with 1 to 3 and with 6150
+0x067f80	gruntbehavior	?Enter@CGrunt@@QAEHXZ	97.8114	94.3202	edited: StepOnTile takes a point; it stood at 94.32 before this lane and has 97.81 with none of the 38 counts up to 480 nor with 6144 to 6160: not explained
