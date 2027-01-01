@@ -1,18 +1,406 @@
 #include <Gruntz/StdAfx.h>
 
+#include <rva.h>
+
 #include <Gruntz/GruntzMapMgr.h>
 
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <Gruntz/BrickTileId.h>
+#include <Gruntz/Brickz.h>
+#include <Gruntz/BrickzNeighborMacros.h>
+#include <Gruntz/BridgeTileId.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/GameLevel.h>
+#include <Gruntz/GameModeId.h>
+#include <Gruntz/GameObjectLogicTypes.h>
+#include <Gruntz/GameRand.h>
+#include <Gruntz/GameRegistry.h>
+#include <Gruntz/GameRegMfcPtr.h>
+#include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntzMgr.h>
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/LogicTypeId.h>
+#include <Gruntz/MapCellFlags.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/TileCollisionKind.h>
+#include <Gruntz/UserLogic.h>
+#include <Ints.h>
 #include <Io/FileMem.h>
 #include <Wap32/CoordUnset.h>
+#include <Wap32/TileGeometry.h>
+#include <Wwd/WwdFile.h>
 
 #include <stddef.h>
+#include <stdlib.h>
+
+RVA(0x000810f0, 0xa80)
+i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
+    m_attrMgr = g_gameReg->m_world;
+    CLevelPlane* grid = m_attrMgr->m_level->m_mainPlane;
+    if (grid == NULL) {
+        return 0;
+    }
+    AllocGrid(width, height, NULL);
+    m_reserved90 = 0;
+
+    i32 totalWeight = g_buteMgr.GetInt("Brickz", "Brown");
+    i32 brownThreshold = totalWeight;
+    totalWeight += g_buteMgr.GetInt("Brickz", "Red");
+    i32 redThreshold = totalWeight;
+    totalWeight += g_buteMgr.GetInt("Brickz", "Blue");
+    i32 blueThreshold = totalWeight;
+    totalWeight += g_buteMgr.GetInt("Brickz", "Gold");
+    i32 goldThreshold = totalWeight;
+    totalWeight += g_buteMgr.GetInt("Brickz", "Black");
+
+    BrickzCell* cell = m_cellPool;
+    for (u32 tileY = 0; tileY < m_height; tileY++) {
+        for (u32 tileX = 0; tileX < m_width; tileX++, cell++) {
+            i32 tileId = grid->GetTileHandle(tileX, tileY);
+            if (tileId != -1) {
+                tileId &= 0xffff;
+            }
+            cell->m_flags = 0;
+            cell->m_occupantId = -1;
+            cell->m_objectId = 0;
+            cell->m_tileId = -1;
+
+            if (g_gameReg->IsEasyMode()) {
+                BridgeTileId bridgeTile = static_cast<BridgeTileId>(tileId);
+                if (bridgeTile == BRIDGETILE_WATER_UP_ALT) {
+                    grid->SetCell(tileX, tileY, IDX(BRIDGETILE_WATER_UP));
+                    tileId = IDX(BRIDGETILE_WATER_UP);
+                } else if (bridgeTile == BRIDGETILE_DEATH_UP_ALT) {
+                    grid->SetCell(tileX, tileY, IDX(BRIDGETILE_DEATH_UP));
+                    tileId = IDX(BRIDGETILE_DEATH_UP);
+                }
+            }
+
+            if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+                switch (static_cast<BrickTileId>(tileId)) {
+                    case BRICKTILE_BROWN_1:
+                    case BRICKTILE_RED_1:
+                    case BRICKTILE_BLUE_1:
+                    case BRICKTILE_GOLD_1:
+                    case BRICKTILE_BLACK_1: {
+                        i32 colorRoll = GetRandom(1, totalWeight);
+                        if (colorRoll <= brownThreshold) {
+                            tileId = IDX(BRICKTILE_BROWN_1);
+                        } else if (colorRoll <= redThreshold) {
+                            tileId = IDX(BRICKTILE_RED_1);
+                        } else if (colorRoll <= blueThreshold) {
+                            tileId = IDX(BRICKTILE_BLUE_1);
+                        } else if (colorRoll <= goldThreshold) {
+                            tileId = IDX(BRICKTILE_GOLD_1);
+                        } else {
+                            tileId = IDX(BRICKTILE_BLACK_1);
+                        }
+                        break;
+                    }
+                    case BRICKTILE_BROWN_2:
+                    case BRICKTILE_RED_2_LOW:
+                    case BRICKTILE_RED_2_TOP:
+                    case BRICKTILE_BLUE_2_LOW:
+                    case BRICKTILE_BLUE_2_TOP:
+                    case BRICKTILE_GOLD_2_LOW:
+                    case BRICKTILE_GOLD_2_TOP:
+                    case BRICKTILE_BLACK_2_LOW:
+                    case BRICKTILE_BLACK_2_TOP: {
+                        i32 colorRoll = GetRandom(1, totalWeight);
+                        if (colorRoll <= brownThreshold) {
+                            tileId = IDX(BRICKTILE_BROWN_2);
+                        } else if (colorRoll <= redThreshold) {
+                            tileId =
+                                IDX((GetRandom(1, BRICK_COLOR_ROLL_PERCENT_MAX)
+                                     <= BRICK_TWO_STACK_TOP_PERCENT)
+                                        ? BRICKTILE_RED_2_TOP
+                                        : BRICKTILE_RED_2_LOW);
+                        } else if (colorRoll <= blueThreshold) {
+                            tileId =
+                                IDX((GetRandom(1, BRICK_COLOR_ROLL_PERCENT_MAX)
+                                     <= BRICK_TWO_STACK_TOP_PERCENT)
+                                        ? BRICKTILE_BLUE_2_TOP
+                                        : BRICKTILE_BLUE_2_LOW);
+                        } else if (colorRoll <= goldThreshold) {
+                            tileId =
+                                IDX((GetRandom(1, BRICK_COLOR_ROLL_PERCENT_MAX)
+                                     <= BRICK_TWO_STACK_TOP_PERCENT)
+                                        ? BRICKTILE_GOLD_2_TOP
+                                        : BRICKTILE_GOLD_2_LOW);
+                        } else {
+                            tileId =
+                                IDX((GetRandom(1, BRICK_COLOR_ROLL_PERCENT_MAX)
+                                     <= BRICK_TWO_STACK_TOP_PERCENT)
+                                        ? BRICKTILE_BLACK_2_TOP
+                                        : BRICKTILE_BLACK_2_LOW);
+                        }
+                        break;
+                    }
+                    case BRICKTILE_BROWN_3:
+                    case BRICKTILE_RED_3_LOW:
+                    case BRICKTILE_RED_3_MID:
+                    case BRICKTILE_RED_3_TOP:
+                    case BRICKTILE_BLUE_3_LOW:
+                    case BRICKTILE_BLUE_3_MID:
+                    case BRICKTILE_BLUE_3_TOP:
+                    case BRICKTILE_GOLD_3_LOW:
+                    case BRICKTILE_GOLD_3_MID:
+                    case BRICKTILE_GOLD_3_TOP:
+                    case BRICKTILE_BLACK_3_LOW:
+                    case BRICKTILE_BLACK_3_MID:
+                    case BRICKTILE_BLACK_3_TOP: {
+                        i32 colorRoll = GetRandom(1, totalWeight);
+                        if (colorRoll <= brownThreshold) {
+                            tileId = IDX(BRICKTILE_BROWN_3);
+                        } else if (colorRoll <= redThreshold) {
+                            i32 layerRoll = GetRandom(1, BRICK_THREE_STACK_LAYER_ROLL_MAX);
+                            if (layerRoll <= BRICK_THREE_STACK_LOW_ROLL_MAX) {
+                                tileId = IDX(BRICKTILE_RED_3_LOW);
+                            } else if (layerRoll <= BRICK_THREE_STACK_MIDDLE_ROLL_MAX) {
+                                tileId = IDX(BRICKTILE_RED_3_MID);
+                            } else {
+                                tileId = IDX(BRICKTILE_RED_3_TOP);
+                            }
+                        } else if (colorRoll <= blueThreshold) {
+                            i32 layerRoll = GetRandom(1, BRICK_THREE_STACK_LAYER_ROLL_MAX);
+                            if (layerRoll <= BRICK_THREE_STACK_LOW_ROLL_MAX) {
+                                tileId = IDX(BRICKTILE_BLUE_3_LOW);
+                            } else if (layerRoll <= BRICK_THREE_STACK_MIDDLE_ROLL_MAX) {
+                                tileId = IDX(BRICKTILE_BLUE_3_MID);
+                            } else {
+                                tileId = IDX(BRICKTILE_BLUE_3_TOP);
+                            }
+                        } else if (colorRoll <= goldThreshold) {
+                            i32 layerRoll = GetRandom(1, BRICK_THREE_STACK_LAYER_ROLL_MAX);
+                            if (layerRoll <= BRICK_THREE_STACK_LOW_ROLL_MAX) {
+                                tileId = IDX(BRICKTILE_GOLD_3_LOW);
+                            } else if (layerRoll <= BRICK_THREE_STACK_MIDDLE_ROLL_MAX) {
+                                tileId = IDX(BRICKTILE_GOLD_3_MID);
+                            } else {
+                                tileId = IDX(BRICKTILE_GOLD_3_TOP);
+                            }
+                        } else {
+                            i32 layerRoll = GetRandom(1, BRICK_THREE_STACK_LAYER_ROLL_MAX);
+                            if (layerRoll <= BRICK_THREE_STACK_LOW_ROLL_MAX) {
+                                tileId = IDX(BRICKTILE_BLACK_3_LOW);
+                            } else if (layerRoll <= BRICK_THREE_STACK_MIDDLE_ROLL_MAX) {
+                                tileId = IDX(BRICKTILE_BLACK_3_MID);
+                            } else {
+                                tileId = IDX(BRICKTILE_BLACK_3_TOP);
+                            }
+                        }
+                        break;
+                    }
+                    default:
+                        break;
+                }
+                grid->SetCell(tileX, tileY, tileId);
+            }
+
+            ComputeCellFlags(tileX, tileY, tileId);
+        }
+    }
+
+    CDynamicMgr* childGroup = g_gameReg->m_world->m_childGroup;
+    for (CDynamic* obj = childGroup->FirstChild(); obj != NULL;
+         obj = g_gameReg->m_world->m_childGroup->NextChild()) {
+
+        if (obj->m_logicRecord->m_dispatch == &ExitTrigger) {
+            i32 tileX = obj->m_screenX / TILE_SIZE_PX;
+            i32 tileY = obj->m_screenY / TILE_SIZE_PX;
+            for (i32 xo = -1; xo < 2; xo++) {
+                i32 cx = tileX + xo;
+                for (i32 yo = -1; yo < 2; yo++) {
+                    Coord cell;
+                    m_arr.Add(g_coordPool.PopCopy(*cell.Set(cx, tileY + yo)));
+                }
+            }
+
+            for (i32 k = 0; k < m_arr.GetSize(); k++) {
+                Coord* elem = static_cast<Coord*>(m_arr[k]);
+                if (elem != NULL && static_cast<u32>(elem->m_x) < m_width
+                    && static_cast<u32>(elem->m_y) < m_height) {
+                    m_cellPool[elem->m_y * m_width + elem->m_x].m_flags = IDX(CELL_FLAG_EXIT_AREA);
+                    m_cellPool[elem->m_y * m_width + elem->m_x].m_tileId = 0;
+
+                    g_coordPool.Push(elem);
+                }
+            }
+            m_arr.RemoveAll();
+        }
+    }
+
+    m_dirty = true;
+    return 1;
+}
+
+// @early-stop
+RVA(0x00081e10, 0x1a7)
+i32 CMapMgr::FindPathWithEndpointOverrides(
+    i32 startX,
+    i32 startY,
+    i32 goalX,
+    i32 goalY,
+    CPtrList* outPath,
+    i32 clearEndpointFlags,
+    i32 blockedMask,
+    i32 passableMask
+) {
+    CMapMgr* self = this;
+    if (static_cast<u32>(startX) >= self->GetWidth()
+        || static_cast<u32>(startY) >= self->GetHeight()
+        || static_cast<u32>(goalX) >= self->GetWidth()
+        || static_cast<u32>(goalY) >= self->GetHeight()) {
+        return 0;
+    }
+    BrickzCell* goalCell = &self->m_rows[goalY][goalX];
+    BrickzCell* startCell = &self->m_rows[startY][startX];
+    i32 savedStartOccupantId = startCell->m_occupantId;
+    i32 savedGoalFlags = goalCell->m_flags;
+    i32 goalWasOccupied = (static_cast<u32>(savedGoalFlags) >> 29) & 1;
+    i32 savedStartFlags = startCell->m_flags;
+    i32 savedGoalOccupantId = goalCell->m_occupantId;
+    if (goalWasOccupied != 0) {
+        goalCell->m_flags = savedGoalFlags & BRICKZ_CELL_UNOCCUPIED_MASK;
+    }
+
+    m_rows[startY][startX].m_occupantId = -1;
+    m_rows[goalY][goalX].m_occupantId = -1;
+    m_edgeMask = blockedMask & BRICKZ_CELL_OCCUPIED;
+    if (clearEndpointFlags != 0) {
+        CellFlagsAtUnchecked(startX, startY) = 0;
+        CellFlagsAtUnchecked(goalX, goalY) = 0;
+    }
+    blockedMask = self->CMapMgr::FindPath(
+        startX,
+        startY,
+        goalX,
+        goalY,
+        outPath,
+        blockedMask,
+        BRICKZ_CELL_ROUTE_MASKB,
+        passableMask
+    );
+    m_edgeMask = 0;
+    m_rows[startY][startX].m_occupantId = savedStartOccupantId;
+    m_rows[goalY][goalX].m_occupantId = savedGoalOccupantId;
+    if (clearEndpointFlags != 0) {
+        CellFlagsAtUnchecked(startX, startY) = savedStartFlags;
+        CellFlagsAtUnchecked(goalX, goalY) = savedGoalFlags;
+    }
+    if (goalWasOccupied != 0) {
+        BrickzCell* restoredGoalCell = &m_rows[goalY][goalX];
+        restoredGoalCell->m_flags |= BRICKZ_CELL_OCCUPIED;
+    }
+    return blockedMask;
+}
+
+// @early-stop
+RVA(0x00082030, 0x1a1)
+i32 CMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
+    BrickzCell* cell = m_cellPool;
+    if (m_dirty != false) {
+        for (u32 r = 0; r < m_height; r++) {
+            for (u32 c = 0; c < m_width; c++) {
+                if ((cell->m_flags & IDX(CELL_FLAG_WATER)) != 0) {
+                    BrickzCell* down = NULL;
+                    BrickzCell* right = NULL;
+                    BrickzCell* left = NULL;
+                    BrickzCell* up = NULL;
+                    BrickzCell* ur = NULL;
+                    BrickzCell* ul = NULL;
+                    BrickzCell* dr = NULL;
+                    BrickzCell* dl = NULL;
+                    if (r != 0) {
+                        up = cell - m_width;
+                    }
+                    if (r < m_height - 1) {
+                        down = cell + m_width;
+                    }
+                    if (c < m_width - 1) {
+                        right = cell + 1;
+                    }
+                    if (c != 0) {
+                        left = cell - 1;
+                    }
+                    if (up && right) {
+                        ur = up + 1;
+                    }
+                    if (up && left) {
+                        ul = up - 1;
+                    }
+                    if (down && right) {
+                        dr = down + 1;
+                    }
+                    if (down && left) {
+                        dl = down - 1;
+                    }
+                    cell->m_flags &= ~IDX(CELL_FLAG_WATER_CROSSING);
+                    if (BRICKZ_OPPOSITE_NEIGHBORS_OPEN) {
+                        cell->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
+                    }
+                }
+                cell++;
+            }
+        }
+        m_dirty = false;
+    }
+    return 1;
+}
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x00082250, 0x17c)
+i32 CMapMgr::LineIsClear(i32 x0, i32 y0, i32 x1, i32 y1) {
+    if (x0 == x1 && y0 == y1) {
+        return 1;
+    }
+
+    i32 dy, dx;
+    dx = x1 - x0;
+    dy = y1 - y0;
+    if (abs(dx) > abs(dy)) {
+        i32 slope = (dy << 16) / dx;
+        i32 yacc = y0 << 16;
+        if (dx > 0) {
+            for (i32 x = x0; x < x1; x++) {
+                if (CellFlagsAtUnchecked(x, yacc >> 16) != 0) {
+                    return 0;
+                }
+                yacc += slope;
+            }
+        } else {
+            for (i32 x = x0; x > x1; x--) {
+                if (CellFlagsAtUnchecked(x, yacc >> 16) != 0) {
+                    return 0;
+                }
+                yacc += slope;
+            }
+        }
+    } else {
+        i32 slope = (dx << 16) / dy;
+        i32 xacc = x0 << 16;
+        if (dy > 0) {
+            for (i32 y = y0; y < y1; y++) {
+                if (CellFlagsAtUnchecked(xacc >> 16, y) != 0) {
+                    return 0;
+                }
+                xacc += slope;
+            }
+        } else {
+            for (i32 y = y0; y > y1; y--) {
+                if (CellFlagsAtUnchecked(xacc >> 16, y) != 0) {
+                    return 0;
+                }
+                xacc += slope;
+            }
+        }
+    }
+    return 1;
+}
 
 RVA(0x00082430, 0x161)
 b32 CGruntzMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {

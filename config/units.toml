@@ -115,12 +115,6 @@ source = "src/Wap32/GameApp.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "brickz"
-source = "src/Gruntz/Brickz.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
 unit = "soundfont"
 source = "src/Gruntz/SoundFont.cpp"
 flags = "cpp-rtti"
@@ -208,12 +202,6 @@ pch = "auto"
 unit = "databuffer"
 source = "src/DDrawMgr/DataBuffer.cpp"
 flags = "cpp"
-
-[[unit]]
-unit = "brickzload"
-source = "src/Gruntz/BrickzLoad.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
 
 [[unit]]
 unit = "battlezbrickstep"
