@@ -1,0 +1,539 @@
+list	key	verdict	note
+names	file:DebugDisplayFlags.h	keep	holds the flags of that name
+names	enumerator:DEBUG_DISPLAY_BUILD_INFO	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	enumerator:DEBUG_DISPLAY_ELAPSED_TIME	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	enumerator:DEBUG_DISPLAY_FRAME_RATE	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	enumerator:DEBUG_DISPLAY_FRAME_RATE_LIMIT	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	enumerator:DEBUG_DISPLAY_NETWORK_COUNTERS	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	enumerator:DEBUG_DISPLAY_NONE	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	enumerator:DEBUG_DISPLAY_OBJECT_COUNT	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	enumerator:DEBUG_DISPLAY_PROFILE_TEXT	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	enumerator:DEBUG_DISPLAY_SUPPRESS	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	enumerator:DEBUG_DISPLAY_TIMING	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	enumerator:DEBUG_DISPLAY_TIMING_ALTERNATE	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	enumerator:DEBUG_DISPLAY_WORLD_POSITION	keep	the text the play state draws for the flag, or the cheat message that toggles it
+names	typedef:DebugDisplayFlags	keep	fits its members
+names	macro:CAST_SPELL	keep	says what the repeated block does; its sites agree
+names	macro:GIVE_ITEM	keep	says what the repeated block does; its sites agree
+names	macro:GIVE_POWERUP	keep	says what the repeated block does; its sites agree
+names	macro:PLAY_CUE	keep	says what the repeated block does; its sites agree
+names	macro:PLAY_MOVIE	keep	says what the repeated block does; its sites agree
+names	macro:PLAY_MOVIE_KEEP_CURSOR	keep	says what the repeated block does; its sites agree
+names	macro:WARP_TO_LEVEL	keep	says what the repeated block does; its sites agree
+names	file:GruntzDebugDialog.h	keep	the debug dialogs: their controls and the one procedure declared here
+names	global:g_debugGruntMoveBottom	rename:g_rcGMove	proposal: one RECT, see the proposals
+names	global:g_debugGruntMoveLeft	rename:g_rcGMove	proposal: one RECT, see the proposals
+names	global:g_debugGruntMoveRight	rename:g_rcGMove	proposal: one RECT, see the proposals
+names	global:g_debugGruntMoveTop	rename:g_rcGMove	proposal: one RECT, see the proposals
+names	file:GruntzMgr.h	keep	the class CGruntzMgr
+names	field:CGruntzMgr::m_chatLog	rename:m_chatMgr	proposal, in the inline body of ChatLog(): a CChatMgr
+names	field:CGruntzMgr::m_cheatMgr	keep	fits every reader and writer
+names	field:CGruntzMgr::m_colorDepth	keep	fits every reader and writer
+names	field:CGruntzMgr::m_commandMgr	keep	fits every reader and writer
+names	field:CGruntzMgr::m_computerPlayerCount	keep	fits every reader and writer
+names	field:CGruntzMgr::m_connSettings	keep	fits every reader and writer
+names	field:CGruntzMgr::m_curState	keep	fits every reader and writer
+names	field:CGruntzMgr::m_delayedQuitPending	keep	fits every reader and writer
+names	field:CGruntzMgr::m_driveLetter	keep	fits every reader and writer
+names	field:CGruntzMgr::m_driveLetterProbed	keep	fits every reader and writer
+names	field:CGruntzMgr::m_faderMgr	keep	fits every reader and writer
+names	field:CGruntzMgr::m_gameMode	keep	fits every reader and writer
+names	field:CGruntzMgr::m_gameStats	rename:m_statsMgr	proposal: a CStatsMgr
+names	field:CGruntzMgr::m_gruntPalettes	keep	fits every reader and writer
+names	field:CGruntzMgr::m_haveMoviez	rename:m_moviezOnCd	done: true only when the archive is found on the CD
+names	field:CGruntzMgr::m_haveRez	rename:m_rezOnCd	done: true only when the archive is found on the CD
+names	field:CGruntzMgr::m_inGameDir	rename:m_runsFromCd	done: true when the current directory is on the CD drive
+names	field:CGruntzMgr::m_isAmbientEnabled	keep	the registry key it is read from and written to
+names	field:CGruntzMgr::m_isBuiltInBattlezLevel	keep	fits every reader and writer
+names	field:CGruntzMgr::m_isBuiltInMultiplayerLevel	keep	fits every reader and writer
+names	field:CGruntzMgr::m_isCheckpointPrompts	rename:m_checkpointPrompts	proposal: the registry key Checkpoint Prompts
+names	field:CGruntzMgr::m_isCustomLevel	keep	fits every reader and writer
+names	field:CGruntzMgr::m_isEasyMode	keep	the registry key it is read from and written to
+names	field:CGruntzMgr::m_isEffectsEnabled	keep	the registry key it is read from and written to
+names	field:CGruntzMgr::m_isHighDetail	keep	the registry key it is read from and written to
+names	field:CGruntzMgr::m_isInterlaced	keep	the registry key it is read from and written to
+names	field:CGruntzMgr::m_isVoiceEnabled	keep	the registry key it is read from and written to
+names	field:CGruntzMgr::m_lightFxMgr	rename:m_lightMgr	proposal, in the inline body of GetLightFxMgr(): a CLightMgr
+names	field:CGruntzMgr::m_loadingSaveGame	keep	fits every reader and writer
+names	field:CGruntzMgr::m_lobby	keep	fits every reader and writer
+names	field:CGruntzMgr::m_lobbyProbed	keep	fits every reader and writer
+names	field:CGruntzMgr::m_lobbyResult	rename:m_isLobbyLaunch	proposal: the answer InitializeLobbyConnectionSettings keeps
+names	field:CGruntzMgr::m_midi	keep	fits every reader and writer
+names	field:CGruntzMgr::m_modalBusy	keep	fits every reader and writer
+names	field:CGruntzMgr::m_modeSize	keep	fits every reader and writer
+names	field:CGruntzMgr::m_numMovies	keep	the registry key it is read from and written to
+names	field:CGruntzMgr::m_numRuns	keep	the registry key it is read from and written to
+names	field:CGruntzMgr::m_players	keep	fits every reader and writer
+names	field:CGruntzMgr::m_renderSuspended	keep	fits every reader and writer
+names	field:CGruntzMgr::m_reserved3c	todo	no reader identifies it; the marker in the header says what is known
+names	field:CGruntzMgr::m_reserved4c	todo	no reader identifies it; the marker in the header says what is known
+names	field:CGruntzMgr::m_reserved64	todo	no reader identifies it; the marker in the header says what is known
+names	field:CGruntzMgr::m_reserveda8	todo	no reader identifies it; the marker in the header says what is known
+names	field:CGruntzMgr::m_reservedb4	todo	no reader identifies it; the marker in the header says what is known
+names	field:CGruntzMgr::m_reservedcc	todo	no reader identifies it; the marker in the header says what is known
+names	field:CGruntzMgr::m_resourceArchive	keep	fits every reader and writer
+names	field:CGruntzMgr::m_saveGame	rename:m_saveMgr	proposal, in the inline body of GetSaveGame(): a CSaveMgr
+names	field:CGruntzMgr::m_saveInfoRec	rename:m_saveSlot	proposal, in the inline body of SetSaveSlot(): a SaveSlot*
+names	field:CGruntzMgr::m_savedModeSize	keep	fits every reader and writer
+names	field:CGruntzMgr::m_scrollSpeed	keep	the registry key it is read from and written to
+names	field:CGruntzMgr::m_settings	keep	fits every reader and writer
+names	field:CGruntzMgr::m_shadeCache	keep	fits every reader and writer
+names	field:CGruntzMgr::m_soundVolume	keep	the registry key it is read from and written to
+names	field:CGruntzMgr::m_stateStack	keep	fits every reader and writer
+names	field:CGruntzMgr::m_strMoviePath	keep	fits every reader and writer
+names	field:CGruntzMgr::m_strRezPath	keep	fits every reader and writer
+names	field:CGruntzMgr::m_strWorldFile	keep	fits every reader and writer
+names	field:CGruntzMgr::m_tileGrid	rename:m_mapMgr	proposal: a CGruntzMapMgr, its accessor is GetMapMgr
+names	field:CGruntzMgr::m_triggerMgr	rename:m_gruntMgr	proposal: a CGruntMgr, no trigger manager
+names	field:CGruntzMgr::m_viewBounds	keep	fits every reader and writer
+names	field:CGruntzMgr::m_voiceManager	rename:m_voiceMgr	proposal, in the inline body of VoiceMgr()
+names	field:CGruntzMgr::m_voiceVolume	keep	the registry key it is read from and written to
+names	field:CGruntzMgr::m_world	keep	fits every reader and writer
+names	field:CGruntzMgr::m_worldSounds	rename:m_ambientSoundMgr	proposal: a CAmbientSoundMgr
+names	function:GetGruntzDriveLetter	rename:GetCdRomDriveLetter	proposal, with the member of the same name; WinAPICdRom.cpp, lead
+names	function:LaunchPortalExe	rename:GetPortalPath	done, our name: it finds portal.exe and starts nothing
+names	function:ResetPlayerColorAvailability	keep	it does that; the declaration in Play.h is the one to keep
+names	function:RestoreGameGraphics	keep	the handler CWap calls to restore the surfaces
+names	function:RunCustomWorldDialog	keep	it runs the custom world dialog; its declaration belongs to CustomWorldDialog.h
+names	global:g_debugDisplayFlags	keep	fits every reader and writer
+names	global:g_explosionz	keep	fits every reader and writer
+names	global:g_gooPuddlez	keep	fits every reader and writer
+names	global:g_gruntCreation	keep	fits every reader and writer
+names	global:g_gruntDestruction	keep	fits every reader and writer
+names	global:g_monolithOverlayVisible	keep	fits every reader and writer
+names	global:g_msgScratch	keep	g_szMsg is refuted: NetMgr.h, which this file includes, declares an external one; g_szBuf fits (35%), lead
+names	global:g_resolutionChanged	keep	fits every reader and writer
+names	global:g_roundStartTimeMs	keep	fits every reader and writer
+names	global:g_warpX	keep	fits every reader and writer
+names	global:g_warpY	keep	fits every reader and writer
+names	method:CGruntzMgr::AppendChatMessage	rename:AddChatText	proposal, used in ChatBoxOwner.cpp; fits its slot in retail's jump table (0.42%)
+names	method:CGruntzMgr::BuildMoviePath	rename:GetDvdMoviePath	done with an int parameter, inferred; fits its slot in retail's jump table (0.22%); it finds the .vob files of a DVD
+names	method:CGruntzMgr::CaptureWorldFile	rename:DoExternalLevel	done; fits its slot in retail's jump table (0.25%); the development menu of Claw and Get Medieval calls 0x8042 External...
+names	method:CGruntzMgr::ChatLog	rename:GetChatMgr	proposal: the class is CChatMgr, as GetMapMgr and GetCheatMgr
+names	method:CGruntzMgr::CheatEclipseToggle	rename:DoShadowGruntz	done, inferred; fits its slot in retail's jump table (0.87%); the messages are Me and my... and Where did the sun go?
+names	method:CGruntzMgr::CheatRevealTreasures	rename:DoDevHeadsCheat	done; fits its slot in retail's jump table (1.1%); it puts the image set GAME_DEVHEADS on the treasures
+names	method:CGruntzMgr::CheatSkeletonToggle	rename:DoSpookyGruntz	done, inferred; fits its slot in retail's jump table (0.25%); with DoShadowGruntz the only pair of one form that fits both gag functions
+names	method:CGruntzMgr::CheckMovieFileExists	rename:CanPlayMovies	done, inferred; fits its slot in retail's jump table (0.37%, twelve names tried); whether the movie archive is there
+names	method:CGruntzMgr::ClearStateStack	keep	it deletes the suspended states; the sensible forms of Remove, Clear and Free with PrevState do not fit the slot
+names	method:CGruntzMgr::ClearWorldFile	rename:DoRandomLevel	done, inferred; fits its slot in retail's jump table (0.87%, ten names tried); Random... stands behind External... in Get Medieval's Levels menu as the function stands behind DoExternalLevel
+names	method:CGruntzMgr::ConfigureSurfaceColorKey	keep	it sets the color key for a depth; 1100 names tried on the slot, none reads right
+names	method:CGruntzMgr::CountActivePlayers	keep	it counts the players in the game; GetNumPlayersPlaying fits (0.12%), lead
+names	method:CGruntzMgr::DebugJumpLevel	rename:DoJumpLevelDialog	done; fits its slot in retail's jump table (0.15%); menu label Jump To Level, template DEBUG_JUMPLEVEL
+names	method:CGruntzMgr::DelayedQuit	rename:Exit	proposal, used in LevelPreview.cpp; fits its slot in retail's jump table (1.2%); menu label Exit
+names	method:CGruntzMgr::EnsureStandardVideoMode	rename:DefVideoResolution	proposal, used in seven files; fits its slot in retail's jump table (0.27%); its test IsDefVideoResolution is applied; menu label Default Video
+names	method:CGruntzMgr::FillSaveInfo	keep	it fills a save slot; the parameter type is ours, so the slot cannot test the name
+names	method:CGruntzMgr::FinalizeLevelAndShowResults	keep	it stores the level's statistics and enters the booty state; OnVictory fits (0.42%), lead
+names	method:CGruntzMgr::FindPlayerByNetworkId	keep	it does that; the result type is ours, so the slot cannot test the name
+names	method:CGruntzMgr::FinishLevel	rename:Pause	proposal, used in Play.cpp and GruntzStatusBar.cpp; fits its slot in retail's jump table (0.77%) as int Pause(int, int); menu label Pause; it finishes no level
+names	method:CGruntzMgr::GetCommandMgr	keep	the class is CCommandMgr, as GetMapMgr and GetCheatMgr
+names	method:CGruntzMgr::GetCurrentState	keep	the accessor of m_curState; not the proven GetCurState, which looks for the play or multiplayer state
+names	method:CGruntzMgr::GetEasyMode	keep	names the member it reads or writes
+names	method:CGruntzMgr::GetGameMode	keep	names the member it reads or writes
+names	method:CGruntzMgr::GetGameStats	rename:GetStatsMgr	proposal: the class is CStatsMgr, as GetMapMgr and GetCheatMgr
+names	method:CGruntzMgr::GetGruntzDriveLetter	rename:GetCdRomDriveLetter	proposal, used outside as a free function of the same name; fits its slot in retail's jump table (0.45%), lead
+names	method:CGruntzMgr::GetLightFxMgr	rename:GetLightMgr	proposal: the class is CLightMgr, as GetMapMgr and GetCheatMgr
+names	method:CGruntzMgr::GetMidiManager	rename:GetMidiMgr	proposal: the class is CMidiMgr, as GetMapMgr and GetCheatMgr
+names	method:CGruntzMgr::GetModeSize	keep	fits every reader
+names	method:CGruntzMgr::GetPlayer	keep	fits every reader
+names	method:CGruntzMgr::GetRezPath	keep	the accessor of m_strRezPath; GetResFile fits (0.57%), lead
+names	method:CGruntzMgr::GetSaveGame	rename:GetSaveMgr	proposal: the class is CSaveMgr, as GetMapMgr and GetCheatMgr
+names	method:CGruntzMgr::GetScrollSpeed	keep	names the member it reads or writes
+names	method:CGruntzMgr::GetSoundVolume	keep	names the member it reads or writes
+names	method:CGruntzMgr::GetTriggerMgr	rename:GetGruntMgr	proposal: the class is CGruntMgr; the two accessors retail keeps are GetMapMgr and GetCheatMgr
+names	method:CGruntzMgr::GetViewBounds	keep	names the member it reads or writes
+names	method:CGruntzMgr::GetViewRect	keep	the name fits as RECT GetViewRect(), by value: see the proposals
+names	method:CGruntzMgr::GetVoiceVolume	keep	names the member it reads or writes
+names	method:CGruntzMgr::GetWorldFileName	rename:GetExternalWorld	proposal, used in Multi.cpp, Play.cpp, PlayAssetLoad.cpp; fits its slot in retail's jump table (0.20%); what DoExternalLevel stores
+names	method:CGruntzMgr::GruntPalettes	keep	the class name is ours
+names	method:CGruntzMgr::HandleDebugPosition	rename:SetDebugPosition	done; fits its slot in retail's jump table (0.74%); menu label Set Position, template DEBUG_POSITION
+names	method:CGruntzMgr::InitializeLobbyConnectionSettings	rename:IsLobbyLaunch	proposal, used in Multi.cpp; fits its slot in retail's jump table (0.40%, 18 names tried); it answers whether a lobby started the game; command line LOBBYLAUNCH
+names	method:CGruntzMgr::IsBuiltInBattlezLevel	keep	names the member it reads or writes
+names	method:CGruntzMgr::IsCustomLevel	keep	names the member it reads or writes
+names	method:CGruntzMgr::IsEffectsEnabled	keep	names the member it reads or writes
+names	method:CGruntzMgr::IsInPlayState	keep	IsPlayState with a test for no state
+names	method:CGruntzMgr::IsLoadingSaveGame	keep	names the member it reads or writes
+names	method:CGruntzMgr::IsMoviePathValid	keep	whether the movie archive is there
+names	method:CGruntzMgr::IsStandardVideoMode	rename:IsDefVideoResolution	done; fits its slot in retail's jump table (0.52%); with DefVideoResolution beside the proven Inc and Dec; menu label Default Video
+names	method:CGruntzMgr::IsVoiceEnabled	keep	names the member it reads or writes
+names	method:CGruntzMgr::LaunchPortal	keep	it starts Monolith's Portal program
+names	method:CGruntzMgr::LaunchWebBrowser	rename:BrowseWeb	done; fits its slot in retail's jump table (1.1%); Claw's menu label is Browse Web
+names	method:CGruntzMgr::MakeRezPath	keep	it makes the paths of the resource and movie archives; 2600 names tried, none fits and reads right
+names	method:CGruntzMgr::MuteMusicIfActive	rename:FadeOutMusic	done; fits its slot in retail's jump table (1.0%); it brings the volume to 0 over the given time
+names	method:CGruntzMgr::OnMusicFadeStep	todo	an empty body by the music controls; nothing says what it was
+names	method:CGruntzMgr::OnMusicMuteBegin	todo	an empty body by the music controls; nothing says what it was
+names	method:CGruntzMgr::OnMusicMuteEnd	todo	an empty body by the music controls; nothing says what it was
+names	method:CGruntzMgr::OnWorldModeLoaded	keep	an empty body; its place is the only evidence, as the marker says
+names	method:CGruntzMgr::OpenBattlezSetup	rename:DoBattlezLevel	done; fits its slot in retail's jump table (0.42%); the third of DoExternalLevel, DoRandomLevel
+names	method:CGruntzMgr::PauseMusicIfEnabled	keep	it does that
+names	method:CGruntzMgr::PollUnlessIdle	rename:ToggleUploading	done, inferred; fits its slot in retail's jump table (0.57%, first name tried); Toggle Uploading is 0x8039, behind Browse Web 0x8038, as the function stands behind BrowseWeb
+names	method:CGruntzMgr::Post	rename:StartLevel	proposal, used in Play.cpp; fits its slot in retail's jump table (0.92%), lead, but ours names nothing: it posts the command that loads the level
+names	method:CGruntzMgr::PostSlotCommandB1	rename:PostAddPlayerCommand	done; fits its slot in retail's jump table (0.22%) and its twin fits with the same words; 0x80b1 follows Add Player 1 to 4 (0x80ad to 0x80b0)
+names	method:CGruntzMgr::PostSlotCommandB6	rename:PostMenuPlayerCommand	done; fits its slot in retail's jump table (0.50%); 0x80b6 follows Menu Player 1 to 4 (0x80b2 to 0x80b5)
+names	method:CGruntzMgr::RecomputeViewScale	keep	it sets the three active regions and the view bounds; UpdateActiveSize fits (0.62%), lead
+names	method:CGruntzMgr::RefreshGameClock	rename:ResetGameTime	proposal, used in GruntzWnd.cpp, Multi.cpp, Play.cpp; fits its slot in retail's jump table (0.59%)
+names	method:CGruntzMgr::RegisterLevelAssetKeys	rename:DumpMemoryStats	done; fits its slot in retail's jump table (0.50%, four names tried); menu label Memory Stats; it adds up the image and sound memory
+names	method:CGruntzMgr::RegisterSetSkillDebugCmd	rename:DoSetSkillDialog	done; fits its slot in retail's jump table (0.37%); menu label Set Skill, template DEBUG_SETSKILL
+names	method:CGruntzMgr::ReinitializeWorldForColorDepth	keep	it does that; SetDepth fits (0.40%), lead
+names	method:CGruntzMgr::RejectWorldFileCommand	keep	a body that returns false between ToggleUploading and DoExternalLevel; the marker stays
+names	method:CGruntzMgr::ReportError	keep	the name of CGameApp's virtual it calls; out with nine pairs of parameter types and 90 names
+names	method:CGruntzMgr::ReportWorldStatus	keep	it reports the world's last error
+names	method:CGruntzMgr::ResourceArchive	rename:GetRezMgr	proposal: the class is CRezMgr, as GetMapMgr and GetCheatMgr
+names	method:CGruntzMgr::RestoreMusicVolumeIfActive	rename:FadeInMusic	done; fits its slot in retail's jump table (0.84%); the pair of FadeOutMusic
+names	method:CGruntzMgr::ResumeMusicIfEnabled	keep	it does that
+names	method:CGruntzMgr::RunDebugGruntTypeDialog	rename:SetGruntType	done, inferred; fits its slot in retail's jump table (0.15%); template DEBUG_GRUNTTYPE, Enter New Grunt Type
+names	method:CGruntzMgr::RunMfcDialog	keep	DoDialog for an MFC dialog; no overload of DoDialog fits
+names	method:CGruntzMgr::ScanObjectsInRadius	keep	it calls back for every object in the circle
+names	method:CGruntzMgr::ScanObjectsInRect	keep	it calls back for every object in the rectangle
+names	method:CGruntzMgr::SetAssetRoot	keep	it stores the splash state's title and sends the splash command: ShowSplash would say so; it does not fit, nor do 900 others. Nothing calls it
+names	method:CGruntzMgr::SetBuiltInBattlezLevel	keep	names the member it reads or writes
+names	method:CGruntzMgr::SetEasyMode	keep	names the member it reads or writes
+names	method:CGruntzMgr::SetEffectsEnabled	keep	names the member it reads or writes
+names	method:CGruntzMgr::SetGameMode	keep	names the member it reads or writes
+names	method:CGruntzMgr::SetGruntColor	rename:SetTreasureImage	done, our name: it puts a developer's head on a treasure image; no gruntz and no color
+names	method:CGruntzMgr::SetInactivePlayerName	keep	it does that; its place in front of RemovePlayer suggests AddPlayer, six integer types are open
+names	method:CGruntzMgr::SetLoadingSaveGame	keep	names the member it reads or writes
+names	method:CGruntzMgr::SetSaveSlot	keep	names the member it reads or writes
+names	method:CGruntzMgr::SetScrollSpeed	keep	names the member it reads or writes
+names	method:CGruntzMgr::SetSoundVolume	keep	it does that
+names	method:CGruntzMgr::SetTileHandle	rename:ChangeTile	proposal, used in TileTriggerSwitchLogic.cpp; fits its slot in retail's jump table (0.20%)
+names	method:CGruntzMgr::SetVoiceEnabled	keep	names the member it reads or writes
+names	method:CGruntzMgr::SetVoiceVolume	keep	it does that
+names	method:CGruntzMgr::ShowMessageBox	keep	MessageBox and ShowMessage both fit the slot (0.37%): undecided
+names	method:CGruntzMgr::ShowToggleMessage	keep	it shows that an item is ON or OFF; ShowToggleState fits (0.35%), lead
+names	method:CGruntzMgr::SwitchToNextState	rename:SetPrevGameState	done; fits its slot in retail's jump table (1.1%); the menu of Get Medieval calls 0x8036 Previous; the pair of SetGameState, GetPrevState
+names	method:CGruntzMgr::ToggleMonolithOverlay	keep	it toggles the MONOLITH plane; DoMonolithMode fits (0.37%), lead
+names	method:CGruntzMgr::UpdateGameplayInput	keep	it polls the devices and the gameplay controls
+names	method:CGruntzMgr::VoiceMgr	rename:GetVoiceMgr	proposal: as GetMapMgr and GetCheatMgr
+names	method:CGruntzMgr::WarpCheat	rename:WarpToPosition	done; fits its slot in retail's jump table (0.22%); Claw's menu label is Warp to Position
+names	method:CGruntzMgr::World	keep	the CWap; GetWap by the pattern of GetMapMgr, no evidence of its own
+names	method:CGruntzMgr::XorLiveObjectFlags	rename:ToggleDrawFlags	done, with unsigned long; fits its slot in retail's jump table (0.25%); menu label Toggle Draw Flags
+names	typedef:CGruntzMgr::ScanCb	keep	fits its members
+names	file:GruntzMgrMacros.h	keep	the macros of the manager
+names	macro:IS_STANDARD_VIDEO_MODE	rename:IS_DEF_VIDEO_RESOLUTION	done, with IsDefVideoResolution
+names	macro:MODAL_REPORT_AT	keep	says what the repeated block does; its sites agree
+names	file:MovieId.h	keep	holds the enum MovieId
+names	enum:MovieId	keep	fits its members
+names	enumerator:MovieId::MOVIE_GRUNTZ0	keep	the file name GetDvdMoviePath gives it
+names	enumerator:MovieId::MOVIE_GRUNTZ1	keep	the file name GetDvdMoviePath gives it
+names	enumerator:MovieId::MOVIE_GRUNTZ2	keep	the file name GetDvdMoviePath gives it
+names	enumerator:MovieId::MOVIE_GRUNTZ3	keep	the file name GetDvdMoviePath gives it
+names	enumerator:MovieId::MOVIE_GRUNTZ4	keep	the file name GetDvdMoviePath gives it
+names	enumerator:MovieId::MOVIE_GRUNTZ5	keep	the file name GetDvdMoviePath gives it
+names	enumerator:MovieId::MOVIE_GRUNTZ6	keep	the file name GetDvdMoviePath gives it
+names	enumerator:MovieId::MOVIE_GRUNTZ7	keep	the file name GetDvdMoviePath gives it
+names	enumerator:MovieId::MOVIE_GRUNTZ8	keep	the file name GetDvdMoviePath gives it
+names	enumerator:MovieId::MOVIE_LOGO	keep	the file name GetDvdMoviePath gives it
+names	enumerator:GRUNTZ_PERIODIC_TIMER_MS@GruntzMgr.cpp	keep	the period of the game timer in ms
+names	function:BeginLog@GruntzMgr.cpp	proven	jump table, with EndLog (0.84% and 0.12%)
+names	function:EndLog@GruntzMgr.cpp	proven	jump table, with BeginLog
+names	global:g_graphicsRestoreEnabled@GruntzMgr.cpp	keep	guards RestoreGameGraphics against itself
+names	global:g_logFile@GruntzMgr.cpp	keep	what BeginLog opens; g_fp fits the .bss window (800 in 787..840), lead
+names	global:g_unreferencedGruntzMgrValues@GruntzMgr.cpp	rename:g_nDvdMovieNumbers	done: the values are 1 to 10 at MovieId + 1 and -1 where no movie is
+globals	0x0020fa70	ok	one definition in address order, one declaration, external
+globals	0x0020fa74	ok	one definition in address order, one declaration, external
+globals	0x0020fa78	rename	g_nDvdMovieNumbers: done; no reader in retail
+globals	0x0020fab8	ok	one definition in address order, one declaration, external
+globals	0x0020fac8	ok	one definition in address order, one declaration, external
+globals	0x00245270	rename	g_nTileDeath fits the .bss window (23%), lead; used in Play.cpp and GruntBehavior.cpp
+globals	0x002452a4	rename	g_nScreenShakeXMax: fits with its pair (0.13%), lead; CmdScrollApply.cpp
+globals	0x002452cc	rename	g_nScreenShakeYMax: fits with its pair (0.13%), lead; CmdScrollApply.cpp
+globals	0x002452d8	ok	one user, no better name: g_szMsg is refuted by the external one of NetMgr.h
+globals	0x002453d8	rename	g_ButeMgr fits the .bss window, g_buteMgr does not; 296 uses
+globals	0x002454e8	rename	g_strAreaNames stands in order with g_ButeMgr and the two delays, lead
+globals	0x00245508	rename	g_nScreenShakeDelayMin: fits with its pair (8.3%), lead; CmdScrollApply.cpp
+globals	0x0024550c	rename	g_nScreenShakeDelayMax: fits with its pair (8.3%), lead; CmdScrollApply.cpp
+globals	0x00245510	ok	BeginLog and EndLog only; no name found for its .bss slot
+globals	0x00245534	rename	g_nAttractScreens fits (870 in 855..879), lead; it counts the TITLE%d images
+globals	0x00245538	ok	out of place only because the coordinate pool and the rectangle behind it have our names
+globals	0x0024553c	ok	inferred, fits
+globals	0x00245540	ok	no name found for its .bss slot (879..996)
+globals	0x00245558	retype	one RECT g_rcGMove at 0x245558: a 16-byte aggregate is aligned to 8, which leaves the gap at 0x245554; the name fits; waits for three rows of config/retail/data.tsv
+globals	0x0024555c	retype	one RECT g_rcGMove at 0x245558: a 16-byte aggregate is aligned to 8, which leaves the gap at 0x245554; the name fits; waits for three rows of config/retail/data.tsv
+globals	0x00245560	retype	one RECT g_rcGMove at 0x245558: a 16-byte aggregate is aligned to 8, which leaves the gap at 0x245554; the name fits; waits for three rows of config/retail/data.tsv
+globals	0x00245564	retype	one RECT g_rcGMove at 0x245558: a 16-byte aggregate is aligned to 8, which leaves the gap at 0x245554; the name fits; waits for three rows of config/retail/data.tsv
+globals	0x0024556c	rename	g_gruntzMgr: it is the CGruntzMgr and no registry, as the methods that reach their own members through it show; 1431 uses, its .bss slot is an initialised one and tests no name
+globals	0x00245570	ok	one definition in address order, one declaration, external
+globals	0x00245578	ok	one definition in address order, one declaration, external
+globals	0x002455b4	ok	one definition in address order, one declaration, external
+globals	0x002455bc	ok	one definition in address order, one declaration, external
+globals	0x002455c0	ok	one definition in address order, one declaration, external
+globals	0x002455c4	ok	one definition in address order, one declaration, external
+globals	0x002455c8	ok	one definition in address order, one declaration, external
+globals	0x002455cc	ok	one definition in address order, one declaration, external
+globals	0x002455d0	ok	one definition in address order, one declaration, external
+globals	0x002455d4	ok	one definition in address order, one declaration, external
+globals	0x002455d8	ok	one definition in address order, one declaration, external
+globals	0x002455dc	ok	one definition in address order, one declaration, external
+globals	0x002455e0	ok	one definition in address order, one declaration, external
+globals	0x002455e4	ok	one definition in address order, one declaration, external
+constants	extent:c:@S@CGruntzMgr@FI@m_players	count/size	PLAYER_SLOT_COUNT; PlayerSlot.h would have to stand in front of GruntzMgr.h, which moves every unit
+constants	extent:c:@g_msgScratch	count/size	a text buffer
+constants	call:c:@F@CreateProcessA:argument:6	keep	no creation flags
+constants	call:c:@F@DirectPlayLobbyCreateA:argument:5	keep	reserved, must be 0
+constants	call:c:@F@ExistProcess#*1C#I#**v#:argument:2	count/size	how many running copies count as found
+constants	call:c:@F@GetDlgItemInt:argument:2	named	the IDC_ names of GruntzDebugDialog.h, after the labels of the templates
+constants	call:c:@F@PostMessageA:argument:3	named	command ids with an enumerator; 0x8027 in LevelPreview.cpp is CMD_ATTRACT, another lane
+constants	call:c:@F@PostMessageA:argument:4	keep	the command has no parameter
+constants	call:c:@F@SendMessageA:argument:4	keep	no parameter; 9999 scrolls the chat to its end
+constants	call:c:@F@SetDlgItemInt:argument:2	named	the IDC_ names of GruntzDebugDialog.h, after the labels of the templates
+constants	call:c:@F@sprintf:argument:3/via:%[1]	arithmetic	decimal now: the training level's number behind the 36 others
+constants	call:c:@F@srand:argument:1/via:>>[1]	arithmetic	the mean of two clocks
+constants	call:c:@F@strstr:argument:1/via:+[1]	named	offsetof(WwdHeader, m_levelName)
+constants	call:c:@S@CChatMgr@F@AddMessage#*1C#I#I#:argument:3	keep	one past the last ColorTint on text without GAME_TEXT_COLORED; proposal TINT_NONE
+constants	call:c:@S@CChatMgr@F@Initialize#I#I#:argument:1	keep	decimal now: how long a chat line stays, alone and among others, in ms
+constants	call:c:@S@CChatMgr@F@Initialize#I#I#:argument:2	keep	decimal now: how long a chat line stays, alone and among others, in ms
+constants	call:c:@S@CDirectInputMgr@F@GetJoystick#I#:argument:1	keep	the joystick's index
+constants	call:c:@S@CGruntzMgr@F@SetGruntColor#*$@S@CImageSet#*1C#I#:argument:3	keep	the developer head's frame
+constants	call:c:@S@CImageSetRegistry@F@GetMemoryUsageByPrefix#*1C#I#:argument:2	named	true; the parameter should be b32
+constants	call:c:@S@CKeyboardDevice@F@SetKeyBinding#$@E@InputBindingSlot#i#:argument:2	keep	no key
+constants	call:c:@S@CMidiMgr@F@ResumeCurrent#I#:argument:1	named	true and false; the parameter should be b32
+constants	call:c:@S@CMidiMgr@F@SetCurrentVolumePercent#I#I#:argument:1	keep	silence
+constants	call:c:@S@CObArray@F@SetAtGrow#I#*$@S@CObject#:argument:1	keep	the plane's first image set
+constants	call:c:@S@CPlay@F@SetLevel#I#I#:argument:2	keep	the callee does not use it
+constants	call:c:@S@CPtrArray@F@GetAt#I#1:argument:1/via:-[1]	arithmetic	the last entry
+constants	call:c:@S@CPtrArray@F@RemoveAt#I#I#:argument:1/via:-[1]	arithmetic	the last entry
+constants	call:c:@S@CRegMgr@F@Get#*1C#l#:argument:2	keep	defaults of the settings: flags are true and false, VOLUME_PCT_MAX, percentages
+constants	call:c:@S@CRegMgr@F@Set#*1C#l#:argument:2	named	true and false
+constants	call:c:@S@CRegMgr@F@Set#*1C#l#:argument:2/via:CXX_STATIC_CAST_EXPR	named	true and false
+constants	call:c:@S@CSaveMgr@F@Save#*C#I#:argument:2	named	IDS_SAVING_GAME and IDS_QUICKSAVING_GAME
+constants	call:c:@S@CSaveMgr@F@UpdateLastLevel#I#:argument:1/via:CXX_STATIC_CAST_EXPR/+[1]	arithmetic	the next level
+constants	call:c:@S@CSmackMgr@F@Pump#I#I#:argument:2	count/size	the movie plays once
+constants	call:c:@S@CSoundMgr@F@ConfigurePrimaryFromCue#*$@S@CSound#I#:argument:2	named	false; the parameter should be b32
+constants	call:c:@S@CState@F@ShadeAndPresentScreen#I#:argument:1	keep	decimal now: the shade in percent
+constants	call:c:@S@CStatsMgr@F@SetLevel#I#:argument:1	named	QUESTLEVEL_FIRST
+constants	call:c:@S@CString@F@LoadStringA#i#:argument:1	named	IDS_CHEATED_CANNOT_SAVE here; 0x81ab stays a number in SetupBattlez: PlayStringId.h is not included
+constants	call:c:@S@CWapObj@F@ClearFlags#I#:argument:1	named	WWD_PLANE_FLAG_NO_DRAW
+constants	call:c:@S@FreeNodePool>#$@S@Coord@F@Init#I#I#:argument:1	count/size	decimal now: the nodes of the pool
+constants	call:c:@S@FreeNodePool>#$@S@Coord@F@Init#I#I#:argument:2	keep	where a coordinate node keeps its link
+constants	call:c:@S@IDirectPlayLobby@F@GetConnectionSettings#l#*v#*l#:argument:1	keep	the settings of this application
+constants	call:c:GruntzMgr.cpp@S@CGruntzMgr@F@DisplayMessage#*1C#@show:argument:1	named	true and false; the pointer to ShowCursor is gone
+constants	call:c:GruntzMgr.cpp@S@CGruntzMgr@F@DoDialog#*1C#*FI(#*$@S@HWND__#i#i#L)#I#@show:argument:1	named	true and false; the pointer to ShowCursor is gone
+constants	call:c:GruntzMgr.cpp@S@CGruntzMgr@F@RunMfcDialog#*$@S@CDialog#I#@show:argument:1	named	true and false; the pointer to ShowCursor is gone
+constants	call:c:GruntzMgr.cpp@S@CGruntzMgr@F@ToggleColorDepth#@show:argument:1	named	true and false; the pointer to ShowCursor is gone
+constants	extent:c:@g_unreferencedGruntzMgrValues	count/size	MovieId -1 to 14
+constants	extent:c:GruntzMgr.cpp@F@Debug_PositionDlg#*$@S@HWND__#i#i#L#@szValue	count/size	a text buffer
+constants	extent:c:GruntzMgr.cpp@F@LaunchPortalExe#*C#@regBuf	count/size	a text buffer
+constants	extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@GetLevelCRC#I#I#I#I#$@S@CString#@scratch	count/size	a text buffer
+constants	extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@LaunchApp#*1C#S0_#@sLaunch	count/size	a text buffer
+constants	extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@LaunchPortal#I#@path	count/size	a text buffer
+constants	extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@LaunchWebBrowser#*C#@cmd	sdk:MAX_PATH	done
+constants	extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@LaunchWebBrowser#*C#@cmdline	sdk:MAX_PATH	done
+constants	extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@OnCommand#s#i#L#@sequenceName	count/size	a text buffer
+constants	extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@Setup#*$@S@CGameWnd#*C#@buf	count/size	a text buffer
+constants	extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@Setup#*$@S@CGameWnd#*C#@cpy	count/size	a text buffer
+constants	extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@Setup#*$@S@CGameWnd#*C#@dpBuf	count/size	a text buffer
+constants	extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@Setup#*$@S@CGameWnd#*C#@levelName	count/size	a text buffer
+constants	extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@WarpCheat#@key	count/size	a text buffer
+constants	index:c:GruntzMgr.cpp@F@LaunchPortalExe#*C#@regBuf/via:-[1]	arithmetic	the character in front of a found position or the end
+constants	index:c:GruntzMgr.cpp@S@CGruntzMgr@F@LaunchApp#*1C#S0_#@sPath/via:-[1]	arithmetic	the character in front of a found position or the end
+constants	index:c:GruntzMgr.cpp@S@CGruntzMgr@F@LaunchWebBrowser#*C#@cmd/via:-[1]	arithmetic	the character in front of a found position or the end
+constants	initializer:c:@g_dplayAppGuid	keep	the application's GUID
+constants	initializer:c:@g_unreferencedGruntzMgrValues	keep	the movie's number on the DVD, -1 for none
+constants	initializer:c:@g_unreferencedGruntzMgrValues/via:UNARY_OPERATOR	keep	the movie's number on the DVD, -1 for none
+constants	nodest:GruntzMgr.cpp:LaunchApp(const char *, const char *):trivial-function-literal	keep	the terminator of a string
+constants	nodest:GruntzMgr.cpp:LaunchPortal(i32):trivial-function-literal	keep	the terminator of a string
+constants	nodest:GruntzMgr.cpp:LaunchPortalExe(char *):trivial-function-literal	keep	the terminator of a string
+constants	nodest:GruntzMgr.cpp:LaunchWebBrowser(char *):trivial-function-literal	keep	the terminator of a string
+constants	nodest:GruntzMgr.cpp:ResetPlayerSlot(i32):comparison-or-bound	named	PLAYER_SLOT_COUNT
+constants	nodest:GruntzMgr.cpp:Setup(CGameWnd *, char *):trivial-function-literal	keep	the terminator of a string
+constants	operand(&):c:@S@SaveSlot@FI@m_flags	named	SAVESLOT_PRESENT
+constants	operand(<):c:@F@strlen	keep	the shortest browser command; the prefix length of LOAD: is 5
+constants	operand(<):c:GruntzMgr.cpp@F@LaunchPortalExe#*C#@len	keep	an empty path
+constants	operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@Archive#*$@S@CArchiver#I#i#L#@i	named	PLAYER_SLOT_COUNT
+constants	operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@CountActivePlayers#I#@i	named	PLAYER_SLOT_COUNT
+constants	operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@DecVideoResolution#@height	keep	the largest and smallest mode the keys reach
+constants	operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@DisplayMessage#*1C#@show	keep	the display count ShowCursor returns; the pointer to it is gone
+constants	operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@DoDialog#*1C#*FI(#*$@S@HWND__#i#i#L)#I#@show	keep	the display count ShowCursor returns; the pointer to it is gone
+constants	operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@FindPlayerByNetworkId#I#@i	named	PLAYER_SLOT_COUNT
+constants	operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@ResetPlayers#@i	named	PLAYER_SLOT_COUNT
+constants	operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@RunMfcDialog#*$@S@CDialog#I#@show	keep	the display count ShowCursor returns; the pointer to it is gone
+constants	operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@Setup#*$@S@CGameWnd#*C#@s	named	PLAYER_SLOT_COUNT
+constants	operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@ToggleColorDepth#@show	keep	the display count ShowCursor returns; the pointer to it is gone
+constants	operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@UpdateBattlez#@i/via:+[1]	arithmetic	the computer players and the human
+constants	operand(<=):c:GruntzMgr.cpp@S@CGruntzMgr@F@LaunchWebBrowser#*C#@dn	keep	nothing in front of the switch
+constants	operand(<=):c:GruntzMgr.cpp@S@CGruntzMgr@F@LaunchWebBrowser#*C#@sn	keep	nothing in front of the switch
+constants	operand(>):c:@S@CGruntzMgr@FI@m_numRuns	keep	not the first run
+constants	operand(>):c:@g_frameDelta	keep	the longest frame the game counts, in ms
+constants	operand(>):c:GruntzMgr.cpp@S@CGruntzMgr@F@GetLevelCRC#I#I#I#I#$@S@CString#@levelId	keep	decimal now: the levels in front of the training levels
+constants	operand(>):c:GruntzMgr.cpp@S@CGruntzMgr@F@IncVideoResolution#@width	keep	the largest and smallest mode the keys reach
+constants	operand(>=):c:GruntzMgr.cpp@S@CGruntzMgr@F@DisplayMessage#*1C#@show	keep	the display count ShowCursor returns; the pointer to it is gone
+constants	operand(>=):c:GruntzMgr.cpp@S@CGruntzMgr@F@DoDialog#*1C#*FI(#*$@S@HWND__#i#i#L)#I#@show	keep	the display count ShowCursor returns; the pointer to it is gone
+constants	operand(>=):c:GruntzMgr.cpp@S@CGruntzMgr@F@PostSlotCommandB1#I#@slot	named	PLAYER_SLOT_COUNT
+constants	operand(>=):c:GruntzMgr.cpp@S@CGruntzMgr@F@PostSlotCommandB6#I#@slot	named	PLAYER_SLOT_COUNT
+constants	operand(>=):c:GruntzMgr.cpp@S@CGruntzMgr@F@RunMfcDialog#*$@S@CDialog#I#@show	keep	the display count ShowCursor returns; the pointer to it is gone
+constants	operand(>=):c:GruntzMgr.cpp@S@CGruntzMgr@F@ToggleColorDepth#@show	keep	the display count ShowCursor returns; the pointer to it is gone
+constants	return:c:@F@LaunchPortalExe#*C#	named	the result is b32 now: true and false
+constants	return:c:@F@RestoreGameGraphics#	named	the result is b32 now: true and false
+constants	return:c:@S@CGameMgr@F@OnCommand#s#i#L#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@AppendChatMessage#*1C#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@Archive#*$@S@CArchiver#I#i#L#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@CaptureWorldFile#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@CheatRevealTreasures#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@ClearWorldFile#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@ConfigureSurfaceColorKey#$@E@ColorDepth#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@DebugJumpLevel#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@DecVideoResolution#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@DoDialog#*1C#*FI(#*$@S@HWND__#i#i#L)#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@DoLoadDialog#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@DoQuickLoad#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@DoQuickSave#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@DoSaveDialog#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@EnsureStandardVideoMode#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@FillSaveInfo#*$@S@SaveSlot#*1C#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@FinishLevel#I#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@GetLevelCRC#I#I#I#I#$@S@CString#	keep	0: the file or resource is missing, no checksum
+constants	return:c:@S@CGruntzMgr@F@IncVideoResolution#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@InitializeLobbyConnectionSettings#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@IsCustomBattlezLevel#$@S@CString#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@IsInPlayState#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@IsPlayState#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@IsStandardVideoMode#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@IsValid#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@LaunchPortal#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@LaunchWebBrowser#*C#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@Load#*$@S@CArchiver#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@MakeRezPath#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OnChar#I#L#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OnKeyDown#I#L#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OnKeyUp#I#L#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OnLButtonDblClick#s#I#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OnLButtonDown#s#I#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OnLButtonUp#s#I#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OnMouseMove#s#I#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OnPaint#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OnRButtonDblClick#s#I#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OnRButtonDown#s#I#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OnRButtonUp#s#I#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@OpenBattlezSetup#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@PlayMovie#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@PollUnlessIdle#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@PostSlotCommandB1#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@PostSlotCommandB6#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@RegisterSetSkillDebugCmd#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@ReinitializeWorldForColorDepth#$@E@ColorDepth#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@RejectWorldFileCommand#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@RemovePrevState#*$@S@CState#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@ResetPlayerSlot#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@RestoreVideoResolution#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@Save#*$@S@CArchiver#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@ScanObjectsInRadius#I#I#I#I#*FI(#*$@S@CDynamic#I)#I#	count/size	the number of objects visited
+constants	return:c:@S@CGruntzMgr@F@ScanObjectsInRect#I#I#*$@S@tagRECT#I#*FI(#*$@S@CDynamic#I)#I#	count/size	the number of objects visited
+constants	return:c:@S@CGruntzMgr@F@SetAssetRoot#*C#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@SetGameLevel#I#I#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@SetGameState#I#I#I#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@SetGruntColor#*$@S@CImageSet#*1C#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@SetInactivePlayerName#I#I#I#I#I#&1$@S@CString#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@SetNextGameLevel#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@SetPreviousGameLevel#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@SetVideoResolution#I#I#I#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@Setup#*$@S@CGameWnd#*C#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@SetupBattlez#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@SwitchToNextState#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@ToggleBottomPlane#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@ToggleColorDepth#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@ToggleMiddlePlane#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@ToggleMonolithOverlay#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@ToggleTopPlane#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@UpdateBattlez#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@UpdateGameplayInput#	named	the result is b32 now: true and false
+constants	return:c:@S@CGruntzMgr@F@WarpCheat#	named	the result is b32 now: true and false
+constants	return:c:@S@CMulti@F@UnusedPlayQuery#	keep	the base answers 0; nothing says what is asked. Now inline in Multi.h
+constants	value:c:@F@FileExists#*1C#	named	the result is tested as a boolean
+constants	value:c:@F@SerializeScrollState#*$@S@CArchiver#$@E@SerialMode#$@E@LogicTypeId#I#	named	the result is tested as a boolean
+constants	value:c:@S@CAmbientSoundMgr@F@Init#*$@S@CSoundMgr#I#	named	the result is tested as a boolean
+constants	value:c:@S@CGameLevel@FI@m_maxStepX	keep	decimal now: the longest step of a move in pixels
+constants	value:c:@S@CGameLevel@FI@m_maxStepY	keep	decimal now: the longest step of a move in pixels
+constants	value:c:@S@CGruntzMapMgr@F@Archive#*$@S@CArchiver#I#i#L#	named	the result is tested as a boolean
+constants	value:c:@S@CGruntzMgr@F@DoDialog#*1C#*FI(#*$@S@HWND__#i#i#L)#I#	named	true: what the dialog ends with
+constants	value:c:@S@CGruntzMgr@F@IsPlayState#	named	the result is tested as a boolean
+constants	value:c:@S@CGruntzMgr@F@IsValid#	named	the result is tested as a boolean
+constants	value:c:@S@CGruntzMgr@F@Load#*$@S@CArchiver#	named	the result is tested as a boolean
+constants	value:c:@S@CGruntzMgr@F@MakeRezPath#	named	the result is tested as a boolean
+constants	value:c:@S@CGruntzMgr@F@RunMfcDialog#*$@S@CDialog#I#	sdk:IDOK	done
+constants	value:c:@S@CGruntzMgr@F@Save#*$@S@CArchiver#	named	the result is tested as a boolean
+constants	value:c:@S@CGruntzMgr@FI@m_computerPlayerCount	named	PLAYER_SLOT_COUNT - 1
+constants	value:c:@S@CGruntzMgr@FI@m_driveLetter	keep	no drive found yet
+constants	value:c:@S@CGruntzMgr@FI@m_lobbyResult	named	b32, true and false
+constants	value:c:@S@CGruntzMgr@FI@m_numMovies	keep	a count that starts at zero
+constants	value:c:@S@CGruntzMgr@FI@m_numRuns	keep	a count that starts at zero
+constants	value:c:@S@CGruntzMgr@FI@m_numRuns/via:+[1]	arithmetic	this run
+constants	value:c:@S@CGruntzMgr@FI@m_reserved4c	keep	its meaning is not known
+constants	value:c:@S@CGruntzMgr@FI@m_reserved64	keep	its meaning is not known
+constants	value:c:@S@CGruntzMgr@FI@m_reserveda8	keep	its meaning is not known
+constants	value:c:@S@CGruntzMgr@FI@m_reservedb4	keep	its meaning is not known
+constants	value:c:@S@CGruntzMgr@FI@m_reservedcc	keep	its meaning is not known
+constants	value:c:@S@CLevelPlane@FI@m_zCoord	keep	decimal now: in front of SORTKEY_OVERLAY, 1000000
+constants	value:c:@S@CPlay@F@Archive#*$@S@CArchiver#I#i#L#	named	the result is tested as a boolean
+constants	value:c:@S@CPlay@F@SetLevel#I#I#	named	the result is tested as a boolean
+constants	value:c:@S@CPlayerSlot@F@Archive#*$@S@CArchiver#I#i#L#	named	the result is tested as a boolean
+constants	value:c:@S@CRegMgr@F@Get#*1C#l#	named	the setting is tested as a boolean
+constants	value:c:@S@CState@F@OnRebuild#	named	the result is tested as a boolean
+constants	value:c:@S@CStatsMgr@F@Archive#*$@S@CArchiver#I#i#L#	named	the result is tested as a boolean
+constants	value:c:@g_attractStateCount	keep	a count that starts at zero
+constants	value:c:@g_debugGruntMoveBottom	keep	an empty rectangle
+constants	value:c:@g_debugGruntMoveLeft	keep	an empty rectangle
+constants	value:c:@g_debugGruntMoveRight	keep	an empty rectangle
+constants	value:c:@g_debugGruntMoveTop	keep	an empty rectangle
+constants	value:c:@g_explosionz	named	false; the flag is b32
+constants	value:c:@g_gooPuddlez	named	false; the flag is b32
+constants	value:c:@g_gruntCreation	named	false; the flag is b32
+constants	value:c:@g_gruntDestruction	named	false; the flag is b32
+constants	value:c:@g_localVersion	keep	replaced by the attribute RezSync
+constants	value:c:@g_nGAIType	keep	the default of the dialog field
+constants	value:c:@g_nGCol	keep	the default of the dialog field
+constants	value:c:@g_nGColor	keep	the default of the dialog field
+constants	value:c:@g_nGPlayer	keep	the default of the dialog field
+constants	value:c:@g_nGRadius	keep	the default of the dialog field
+constants	value:c:@g_nGRow	keep	the default of the dialog field
+constants	value:c:@g_nGTool	keep	the default of the dialog field
+constants	value:c:@g_nGToy	keep	the default of the dialog field
+constants	value:c:@g_remoteVersion	keep	sent with the version packet and compared with it
+constants	value:c:@g_resolutionChanged	named	false; the flag is b32
+constants	value:c:@g_surfaceColorKey	keep	red 255 and blue 132 as a 24-bit pixel, the color PackRgb16 packs; 0 is the palette entry
+constants	value:c:GruntzMgr.cpp@F@LaunchPortalExe#*C#@bufSize	keep	decimal now: retail passes less than the buffer holds
+constants	value:c:GruntzMgr.cpp@S@CDirectDrawMgr@F@GetCapsChecked#@hr	sdk:DD_OK	done
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ConfigureSurfaceColorKey#$@E@ColorDepth#@packed/via:CXX_STATIC_CAST_EXPR/<<[0]/>>[0]	named	PackRgb16(0xff, 0, 0x84)
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ConfigureSurfaceColorKey#$@E@ColorDepth#@packed/via:|=/CXX_STATIC_CAST_EXPR/<<[0]/>>[0]	named	PackRgb16(0xff, 0, 0x84)
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ConfigureSurfaceColorKey#$@E@ColorDepth#@packed/via:|=/CXX_STATIC_CAST_EXPR/>>[0]	named	PackRgb16(0xff, 0, 0x84)
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@DecVideoResolution#@height/via:UNARY_OPERATOR	keep	no such mode
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@DecVideoResolution#@width/via:UNARY_OPERATOR	keep	no such mode
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@DelayedQuit#@base/via:+[1]	keep	decimal now: half a second behind the sound
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@DisplayMessage#*1C#@shown	named	true
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@DoDialog#*1C#*FI(#*$@S@HWND__#i#i#L)#I#@shown	named	true
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@FinishLevel#I#I#@remainingSlots	named	PLAYER_SLOT_COUNT, as a loop that counts up
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@HandleDebugPosition#@r	named	true and false: what the dialog ends with
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@IncVideoResolution#@height/via:UNARY_OPERATOR	keep	no such mode
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@IncVideoResolution#@width/via:UNARY_OPERATOR	keep	no such mode
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@InitializeLobbyConnectionSettings#@hr	sdk:DP_OK	done
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@LaunchWebBrowser#*C#@dn/via:+[1]	arithmetic	a position counted from one
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@LaunchWebBrowser#*C#@len	sdk:MAX_PATH	done
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@LaunchWebBrowser#*C#@sn/via:+[1]	arithmetic	a position counted from one
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@MakeRezPath#@movFound	named	b32 movieFound, true and false
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@RecomputeViewScale#@ih/via:+[1]	arithmetic	an inclusive edge
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@RecomputeViewScale#@iw/via:+[1]	arithmetic	an inclusive edge
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ReinitializeWorldForColorDepth#$@E@ColorDepth#@kind	enum:DDrawSurfaceMgrFlags	done
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@RemoveAllPlayers#@remaining	named	PLAYER_SLOT_COUNT, as a loop that counts up
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@RunDebugGruntTypeDialog#@ran	named	false
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@RunMfcDialog#*$@S@CDialog#I#@shown	named	true
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ScanObjectsInRadius#I#I#I#I#*FI(#*$@S@CDynamic#I)#I#@cb	named	the callback's result is tested as a boolean
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ScanObjectsInRect#I#I#*$@S@tagRECT#I#*FI(#*$@S@CDynamic#I)#I#@cb	named	the callback's result is tested as a boolean
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@SetNextGameLevel#@next/via:+[1]	arithmetic	the next level
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@SetPreviousGameLevel#@prev/via:-[1]	arithmetic	the level before
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@Setup#*$@S@CGameWnd#*C#@flags	enum:DDrawSurfaceMgrFlags	done
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@Setup#*$@S@CGameWnd#*C#@flags/via:|=	enum:DDrawSurfaceMgrFlags	done
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@Setup#*$@S@CGameWnd#*C#@noLogo	named	b32, true and false
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@Setup#*$@S@CGameWnd#*C#@skipLogo	named	b32, true and false
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@Setup#*$@S@CGameWnd#*C#@tok/via:+=	arithmetic	behind LOAD:
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@SetupBattlez#@matched	named	b32 training, true and false
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ToggleBottomPlane#@layer	keep	the first plane
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ToggleMonolithOverlay#@parity	named	b32 covered, true
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ToggleMonolithOverlay#@parity/via:^=	named	b32 covered, true
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ToggleMonolithOverlay#@spr	keep	decimal now: the plane is 32 by 32 tiles
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ToggleMonolithOverlay#@spr/via:UNARY_OPERATOR	keep	decimal now: the plane's scroll depth
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ToggleMonolithOverlay#@val/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	named	s_tileInvisible
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@ToggleTopPlane#@layer/via:-[1]	arithmetic	the last plane
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@UpdateBattlez#@cursor/via:&[0]/+[1]	arithmetic	the next player
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@UpdateBattlez#@cursor/via:&[1]	named	PLAYER_SLOT_COUNT - 1
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@WarpCheat#@last/via:UNARY_OPERATOR	named	WARP_UNSET
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@WarpCheat#@wx/via:UNARY_OPERATOR	named	WARP_UNSET
+constants	value:c:GruntzMgr.cpp@S@CGruntzMgr@F@WarpCheat#@wy/via:UNARY_OPERATOR	named	WARP_UNSET
