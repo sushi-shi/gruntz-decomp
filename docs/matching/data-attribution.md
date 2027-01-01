@@ -21,7 +21,11 @@ Compiler-generated identities should come from the automatic oracles:
   in an independently identified caller. Conflicting witnesses withhold
   the name. The CRT's absolute `__except_list` symbol consumes no HIGHLOW
   slot in either the literal or floating-point comparison.
-- FP pool constants: payload and corroborated ordered relocation sites.
+- FP pool constants: payload and corroborated ordered relocation sites. Each
+  side is read over its own extent, so a candidate that is longer than retail
+  keeps its last constants; the two must have the same number of sites. One
+  reference more or less names none of the function's constants, and then a
+  constant that no other function corroborates needs a pin (below).
   A function address may point at a verified incremental linker jump
   to that exact function entry. An interior address or a data pointer
   must match directly. Decoded x87 scalar reads or explicit pins establish

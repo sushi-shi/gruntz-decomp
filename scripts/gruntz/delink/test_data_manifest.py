@@ -81,11 +81,11 @@ class PoolImage:
 
 
 class PoolExtentTests(unittest.TestCase):
-    def pool_rows(self, objects=None, image=None, pins=(), functions=True):
+    def pool_rows(self, objects=None, image=None, pins=(), functions=True, size=None):
         objects = objects if objects is not None else [("example", PoolObject())]
         model = SimpleNamespace(
             functions=[binding("_example", FUNCTION_RVA,
-                               len(objects[0][1].code))] if functions else [],
+                               size or len(objects[0][1].code))] if functions else [],
             data=list(pins))
         with mock.patch.object(manifest.coffx, "objects", return_value=objects), \
                 mock.patch.object(manifest, "retail", return_value=image or PoolImage()):
@@ -96,6 +96,25 @@ class PoolExtentTests(unittest.TestCase):
         self.assertEqual(withheld, [])
         self.assertEqual([(r["rva"], r["size"]) for r in rows],
                          [(FLOAT_RVA, 4), (DOUBLE_RVA, 8)])
+
+    def test_a_candidate_longer_than_retail_keeps_its_last_constants(self):
+        retail = len(PoolObject().code)
+        code = b"\x90" * 8 + PoolObject().code
+        longer = PoolObject(code)
+        longer.relocations = {10: ("$T1", manifest.COFF_DIR32),
+                              16: ("$T2", manifest.COFF_DIR32)}
+        rows, withheld = self.pool_rows([("example", longer)], size=retail)
+        self.assertEqual(withheld, [])
+        self.assertEqual([(r["rva"], r["size"]) for r in rows],
+                         [(FLOAT_RVA, 4), (DOUBLE_RVA, 8)])
+
+    def test_the_function_behind_ends_a_candidate(self):
+        two = PoolObject(PoolObject().code + b"\xd9\x05" + bytes(4) + b"\xc3")
+        two.relocations[len(PoolObject().code) + 2] = ("$T1", manifest.COFF_DIR32)
+        with mock.patch.object(two, "section_members", lambda index: two.members if index == 1
+                               else [(0, "_example", 2), (len(PoolObject().code), "_next", 3)]):
+            rows, _withheld = self.pool_rows([("example", two)], size=len(PoolObject().code))
+        self.assertEqual([r["rva"] for r in rows], [FLOAT_RVA, DOUBLE_RVA])
 
     def test_header_static_anchor_requires_the_emitting_object_and_field(self):
         # Load a float and read cell + 4 before returning.

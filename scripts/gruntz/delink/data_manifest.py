@@ -779,7 +779,8 @@ def fp_pool_rows(model: Model, base_dir=BASE_DIR):
     """`$T<n>` FP-pool constants, ADDRESSED OUT OF RETAIL'S OWN RELOC TABLE.
 
     FP constants are local to the emitting object. Pair the retail HIGHLOW
-    sites in each claimed function with its COFF DIR32 records in order.
+    sites in each claimed function with its COFF DIR32 records in order, each
+    side over the whole extent it has itself.
     Every known address plus its addend must match, allowing a proven ILT
     forwarding jump for a function entry. Recheck the payload at each
     inferred address. The manifest uses `$T<decimal rva>` because cl's
@@ -852,10 +853,11 @@ def fp_pool_rows(model: Model, base_dir=BASE_DIR):
             if not rel:
                 continue
             text = c.section_payload(sec["index"])
-            definitions = c.defined_symbols(sec["index"])
-            for off, name in definitions:
-                end = min((o for o, _n in definitions if o > off),
-                          default=len(text))
+            starts = sorted(o for o, _n, _s in c.section_members(sec["index"]))
+            for off, name in c.defined_symbols(sec["index"]):
+                # The candidate's function has its own extent: it can be longer
+                # than retail's, whose size bounds retail's sites only.
+                end = next((o for o in starts if o > off), len(text))
                 uses = [(sym, site - off,
                          struct.unpack("<I", text[site:site + 4])[0])
                         for site, sym in rel.items()
@@ -869,8 +871,7 @@ def fp_pool_rows(model: Model, base_dir=BASE_DIR):
                 if hit is None:
                     continue
                 rva, size = hit
-                mine = sorted((s, n) for s, n in rel.items()
-                              if off <= s < min(off + size, end))
+                mine = sorted((s, n) for s, n in rel.items() if off <= s < end)
                 lo = bisect.bisect_left(sites, rva)
                 hi = bisect.bisect_left(sites, rva + size)
                 theirs = sites[lo:hi]
