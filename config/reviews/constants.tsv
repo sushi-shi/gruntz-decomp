@@ -378,10 +378,8 @@ unparsed:GruntSpriteMacros.h	unparsed	include/Gruntz/GruntSpriteMacros.h		0,1	20
 value:c:@S@CRenderState@FI@m_screenY/via:-[1]	value	value CRenderState::m_screenY via -[1]	i32	16,32,50	5	include/Gruntz/GruntVoiceInline.h	3		0	c21395c5e242	pending	
 value:c:GruntVoiceInline.h@S@CGruntVoice@F@PositionIndicatorAtSourceObject#@dx	value	value PositionIndicatorAtSourceObject::dx	i32	0	1	include/Gruntz/GruntVoiceInline.h	1		0	670b1c9b9852	auto:local-zero-init	
 value:c:GruntVoiceInline.h@S@CGruntVoice@F@PositionIndicatorAtSourceObject#@dy	value	value PositionIndicatorAtSourceObject::dy	i32	0	1	include/Gruntz/GruntVoiceInline.h	1		0	62369d10e7d4	auto:local-zero-init	
-return:c:@S@CGruntzApp@F@HandleCommand#I#$@E@GruntzCommandId#I#	return	return CGruntzApp::HandleCommand(i32, GruntzCommandId, i32)	i32	0	1	include/Gruntz/GruntzApp.h	1		0	859edd2def45	pending	
-extent:c:@g_unitIndexBitTable	extent	extent g_unitIndexBitTable	u16[16]	16	2	include/Gruntz/GruntzCommand.h	2		0	e74c0a283c2b	pending	
 unparsed:GruntzCommand.h	unparsed	include/Gruntz/GruntzCommand.h		0	8	include/Gruntz/GruntzCommand.h	1		0	223fc3a82502	pending	
-unparsed:GruntzCommandMacros.h	unparsed	include/Gruntz/GruntzCommandMacros.h		0,1	34	include/Gruntz/GruntzCommandMacros.h	1		0	447ba6993d02	pending	
+unparsed:GruntzCommandMacros.h	unparsed	include/Gruntz/GruntzCommandMacros.h		0,1	10	include/Gruntz/GruntzCommandMacros.h	1		0	4876f5228d4e	keep	done: true, false and NULL; the rest are PlayIfElapsed's pan, frequency and pickup arguments
 value:c:GruntzMapMgr.h@S@CGruntzMapMgr@F@Reset#@i	value	value Reset::i	i32	0	1	include/Gruntz/GruntzMapMgr.h	1		0	1a553d5f565c	auto:loop-counter	
 value:c:GruntzMapMgr.h@S@CGruntzMapMgr@F@~CGruntzMapMgr#@i	value	value ~CGruntzMapMgr::i	i32	0	1	include/Gruntz/GruntzMapMgr.h	1		0	7b5a526d3396	auto:loop-counter	
 extent:c:@S@CGruntzMgr@FI@m_players	extent	extent CGruntzMgr::m_players	GruntzPlayer[4]	4	1	include/Gruntz/GruntzMgr.h	1		0	317f2e6c67e8	pending	
@@ -2576,8 +2574,8 @@ call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I
 call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:8/via:&[0]/>>[1]	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:8 via &[0]/>>[1]	i32	16	1	src/Gruntz/BootyStateActivate.cpp	1		0	1417e51e480b	pending	
 call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:8/via:&[1]	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:8 via &[1]	i32	255	1	src/Gruntz/BootyStateActivate.cpp	1		0	327218c9251d	pending	
 call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:9	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:9	i32	1	29	src/Gruntz/BootyStateActivate.cpp	3		0	0f61d072b4e5	pending	
-call:c:@F@PlaySoundCueIfElapsed#*$@S@SoundCue#I#I#I#I#:argument:3	call	call PlaySoundCueIfElapsed(SoundCue *, i32, i32, i32, b32):argument:3	i32	0	8	src/Gruntz/BootyStateActivate.cpp	6		0	f54c0032f299	pending	
-call:c:@F@PlaySoundCueIfElapsed#*$@S@SoundCue#I#I#I#I#:argument:4	call	call PlaySoundCueIfElapsed(SoundCue *, i32, i32, i32, b32):argument:4	i32	0	8	src/Gruntz/BootyStateActivate.cpp	6		0	7124f1304323	pending	
+call:c:@F@PlaySoundCueIfElapsed#*$@S@SoundCue#I#I#I#I#:argument:3	call	call PlaySoundCueIfElapsed(SoundCue *, i32, i32, i32, b32):argument:3	i32	0	7	src/Gruntz/BootyStateActivate.cpp	5		0	ad6f1416cd53	pending	
+call:c:@F@PlaySoundCueIfElapsed#*$@S@SoundCue#I#I#I#I#:argument:4	call	call PlaySoundCueIfElapsed(SoundCue *, i32, i32, i32, b32):argument:4	i32	0	7	src/Gruntz/BootyStateActivate.cpp	5		0	67f045a70bdc	pending	
 call:c:@F@SetRect:argument:2	call	call SetRect(LPRECT, int, int, int, int):argument:2	int	0,8,20,73,404	36	src/Gruntz/BootyStateActivate.cpp	7		1	eb8fccb8d1b4	pending	
 call:c:@F@SetRect:argument:3	call	call SetRect(LPRECT, int, int, int, int):argument:3	int	0,5,20,25,30,43,56,65,70,110,120,160,+5	36	src/Gruntz/BootyStateActivate.cpp	7		0	64c422b5d70e	pending	
 call:c:@F@SetRect:argument:3/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:3 via UNARY_OPERATOR	int	-60,-20,-15,-1	6	src/Gruntz/BootyStateActivate.cpp	2		0	d93d0f6a9dd5	pending	
@@ -4001,59 +3999,30 @@ value:c:GruntWanderStep.cpp@S@CGrunt@F@StepHitAndRunnerBehavior#@retreatX/via:-[
 value:c:GruntWanderStep.cpp@S@CGrunt@F@StepHitAndRunnerBehavior#@retreatY/via:-[1]	value	value StepHitAndRunnerBehavior::retreatY via -[1]	i32	2	1	src/Gruntz/GruntWanderStep.cpp	1		0	5e6d80712dd9	arithmetic	GetRandom(3) - 2: one of the tiles from -2 to +1
 value:c:GruntWanderStep.cpp@S@CGrunt@F@StepHitAndRunnerBehavior#@routeLength	value	value StepHitAndRunnerBehavior::routeLength	i32	0	1	src/Gruntz/GruntWanderStep.cpp	1		0	48be6ef78747	auto:zero-count-compare	
 resource:Gruntz.rc	resource	src/Gruntz/Gruntz.rc		0,1,2,3,4,5,7,8,9,10,11,12,+656	3500	src/Gruntz/Gruntz.rc	1		0	11e8f6ad1cab	auto:resource-script	
-extent:c:@g_errorText	extent	extent g_errorText	char[256]	256	1	src/Gruntz/GruntzApp.cpp	1		0	e6c68428fb4f	pending	
-extent:c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@detail	extent	extent ShowError::detail	char[32]	32	1	src/Gruntz/GruntzApp.cpp	1		0	56140bfdae19	pending	
+extent:c:@g_errorText	extent	extent g_errorText	char[256]	256	1	src/Gruntz/GruntzApp.cpp	1		0	e6c68428fb4f	count/size	text buffer
+extent:c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@detail	extent	extent ShowError::detail	char[32]	32	1	src/Gruntz/GruntzApp.cpp	1		0	56140bfdae19	count/size	text buffer
 index:c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@detail	index	index ShowError::detail		0	1	src/Gruntz/GruntzApp.cpp	1		0	d2840a8d7020	auto:index-zero	
-initializer:c:@g_errorText	initializer	initializer g_errorText	char[256]	0	1	src/Gruntz/GruntzApp.cpp	1		0	f75d441807bd	pending	
-nodest:GruntzApp.cpp:ShowError():trivial-function-literal	nodest	ShowError(): trivial-function-literal		0	1	src/Gruntz/GruntzApp.cpp	1		0	70fd5bb25a04	pending	
 operand(<=):c:@F@LoadStringA	operand(<=)	operand(<=) LoadStringA(HINSTANCE, UINT, LPSTR, int)	int	0	2	src/Gruntz/GruntzApp.cpp	1		0	6021c19e0f33	auto:sign-test	
 operand(>):c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@detailVal	operand(>)	operand(>) ShowError::detailVal	i32	0	1	src/Gruntz/GruntzApp.cpp	1		0	421036e8539f	auto:sign-test	
-value:c:@S@CGameApp@F@Init#*$@S@HINSTANCE__#*C#S2_#S2_#I#I#I#	value	value CGameApp::Init(HINSTANCE, char *, char *, char *, i32, i32, i32)	b32	0	1	src/Gruntz/GruntzApp.cpp	1		0	69846442def7	auto:proven-replacement	
-value:c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@id	value	value ShowError::id	i32	0	1	src/Gruntz/GruntzApp.cpp	1		1	8b959e9fc032	pending	
-call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#C#C#C#S#S#C#C#:argument:4	call	call CGruntzCmdMgr::EnqueueSingle(b32, char, char, char, i16, i16, char, char):argument:4	char	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	7a91f586ff3b	pending	
-call:c:@S@CPlay@F@ExecuteCommand#c#C#C#S#S#C#c#:argument:6	call	call CPlay::ExecuteCommand(u8, char, char, i16, i16, char, u8):argument:6	char	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	b1c8c76c956b	pending	
-extent:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#@commandsByPlayer	extent	extent ExecuteScheduledCommands::commandsByPlayer	CGruntzCommand *[4]	4	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	0b9c30412a4a	pending	
-index:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#@commandsByPlayer	index	index ExecuteScheduledCommands::commandsByPlayer		0,1,2,3	4	src/Gruntz/GruntzCmdMgr.cpp	1		0	4a4d38f7a71e	pending	
-index:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#@commandsByPlayer/via:%[1]	index	index ExecuteScheduledCommands::commandsByPlayer via %[1]		4	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	f2568ea99cf0	pending	
-initializer:c:@g_unitIndexBitTable	initializer	initializer g_unitIndexBitTable	u16[16]	1,2,4,8,16,32,64,128,256,512,1024,2048,+4	16	src/Gruntz/GruntzCmdMgr.cpp	1		0	829406daf9ee	pending	
-nodest:GruntzCmdMgr.cpp:DecodePacket(char *, i32):comparison-or-bound	nodest	DecodePacket(char *, i32): comparison-or-bound		8	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	c9c35e17452d	pending	
-nodest:GruntzCmdMgr.cpp:EncodePacket(char *, i32):comparison-or-bound	nodest	EncodePacket(char *, i32): comparison-or-bound		8	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	af54eb31de0f	pending	
-operand(&):c:@S@CGruntzCommand@F@GetRecordKind#	operand(&)	operand(&) CGruntzCommand::GetRecordKind()	char	255	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	df15cb57c6fa	pending	
-operand(<):c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#@i	operand(<)	operand(<) ExecuteScheduledCommands::i	i32	4	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	da36ab16c0b2	pending	
-operand(<):c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@Execute#*$@S@CState#@i	operand(<)	operand(<) Execute::i	i32	16	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	cdacaab31815	pending	
-operand(>):c:GruntzCmdMgr.cpp@S@CGruntzCommand@F@InitializeMulti#C#C#C#S#S#c#*c#@unitCount	operand(>)	operand(>) InitializeMulti::unitCount	u8	16	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	5772ab7f6823	pending	
-return:c:@S@CGruntzCmdMgr@F@CanLoadCommands#*$@S@CFileMemBase#	return	return CGruntzCmdMgr::CanLoadCommands(CFileMemBase *)	i32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	a50b9b2b998e	pending	
-return:c:@S@CGruntzCmdMgr@F@CanSaveCommands#*$@S@CFileMemBase#	return	return CGruntzCmdMgr::CanSaveCommands(CFileMemBase *)	i32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	e937109ef146	pending	
-return:c:@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#	return	return CGruntzCmdMgr::ExecuteScheduledCommands(i32)	i32	1	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	361aee3333e7	pending	
-return:c:@S@CGruntzCmdMgr@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	return	return CGruntzCmdMgr::Serialize(CFileMemBase *, SerialMode, LogicTypeId, i32)	i32	0,1	10	src/Gruntz/GruntzCmdMgr.cpp	1		0	656ed2d8d302	pending	
-return:c:@S@CGruntzCmdMgr@F@SetManager#*$@S@CGruntzMgr#	return	return CGruntzCmdMgr::SetManager(CGruntzMgr *)	i32	1	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	23a3e605faae	pending	
-return:c:@S@CGruntzCommand@F@InitializeCommon#C#C#C#S#S#	return	return CGruntzCommand::InitializeCommon(char, char, char, i16, i16)	i32	1	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	2d6108fc7c02	pending	
-return:c:@S@CGruntzCommand@F@InitializeMulti#C#C#C#S#S#c#*c#	return	return CGruntzCommand::InitializeMulti(char, char, char, i16, i16, u8, u8 *)	i32	0,1	4	src/Gruntz/GruntzCmdMgr.cpp	1		0	acc458c1915f	pending	
-return:c:@S@CGruntzCommand@F@InitializeSingle#C#C#C#S#S#C#C#	return	return CGruntzCommand::InitializeSingle(char, char, char, i16, i16, char, char)	i32	0,1	2	src/Gruntz/GruntzCmdMgr.cpp	1		0	14e700575d18	pending	
-return:c:@S@CGruntzCommand@F@UnusedCommandQuery#	return	return CGruntzCommand::UnusedCommandQuery()	i32	1	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	6db7c05eee9f	pending	
-return:c:@S@CGruntzMultiCommand@F@Execute#*$@S@CState#	return	return CGruntzMultiCommand::Execute(CState *)	i32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	c11a795478e1	pending	
-return:c:@S@CGruntzMultiCommand@F@Load#*$@S@CFileMemBase#	return	return CGruntzMultiCommand::Load(CFileMemBase *)	i32	0,1	3	src/Gruntz/GruntzCmdMgr.cpp	1		0	abd9c9c7927d	pending	
-return:c:@S@CGruntzMultiCommand@F@Save#*$@S@CFileMemBase#	return	return CGruntzMultiCommand::Save(CFileMemBase *)	i32	0,1	3	src/Gruntz/GruntzCmdMgr.cpp	1		0	7ccda0c0c8ce	pending	
-return:c:@S@CGruntzMultiCommand@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	return	return CGruntzMultiCommand::Serialize(CFileMemBase *, SerialMode, LogicTypeId, i32)	i32	0,1	4	src/Gruntz/GruntzCmdMgr.cpp	1		0	6ee3eb719475	pending	
-return:c:@S@CGruntzMultiCommand@F@UnusedCommandQuery#	return	return CGruntzMultiCommand::UnusedCommandQuery()	i32	1	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	8af6f3e16dac	pending	
-return:c:@S@CGruntzSingleCommand@F@Execute#*$@S@CState#	return	return CGruntzSingleCommand::Execute(CState *)	i32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	544fe1400e7b	pending	
-return:c:@S@CGruntzSingleCommand@F@Load#*$@S@CFileMemBase#	return	return CGruntzSingleCommand::Load(CFileMemBase *)	i32	0,1	3	src/Gruntz/GruntzCmdMgr.cpp	1		0	9881c5bbb731	pending	
-return:c:@S@CGruntzSingleCommand@F@Save#*$@S@CFileMemBase#	return	return CGruntzSingleCommand::Save(CFileMemBase *)	i32	0,1	3	src/Gruntz/GruntzCmdMgr.cpp	1		0	1e96be25496e	pending	
-return:c:@S@CGruntzSingleCommand@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	return	return CGruntzSingleCommand::Serialize(CFileMemBase *, SerialMode, LogicTypeId, i32)	i32	0,1	4	src/Gruntz/GruntzCmdMgr.cpp	1		0	89a100d68c68	pending	
-return:c:@S@CGruntzSingleCommand@F@UnusedCommandQuery#	return	return CGruntzSingleCommand::UnusedCommandQuery()	i32	1	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	60a996448cda	pending	
-value:c:@S@CGruntzCommand@Ua@FI@m_unitMask	value	value (anonymous union at include/Gruntz/GruntzCommand.h)::m_unitMask	u16	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	68a90c23268c	pending	
-value:c:@S@CPtrListPool>#$@S@CGruntzMultiCommand@s_freeList	value	value CPtrListPool::s_freeList	CPtrList	10	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	f8b4cd472441	pending	
-value:c:@S@CPtrListPool>#$@S@CGruntzSingleCommand@s_freeList	value	value CPtrListPool::s_freeList	CPtrList	10	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	5495d4cc5000	pending	
+value:c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@id	value	value ShowError::id	i32	0	1	src/Gruntz/GruntzApp.cpp	1		1	8b959e9fc032	keep	no error code given
+extent:c:GruntzCmdMgr.cpp@g_unitIndexBitTable	extent	extent g_unitIndexBitTable	u16[16]	16	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	8c6760b42753	pending	
+index:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#@commandsByPlayer	index	index ExecuteScheduledCommands::commandsByPlayer		0,1,2,3	4	src/Gruntz/GruntzCmdMgr.cpp	1		0	4a4d38f7a71e	arithmetic	the four elements set one by one
+initializer:c:GruntzCmdMgr.cpp@g_unitIndexBitTable	initializer	initializer g_unitIndexBitTable	u16[16]	1,2,4,8,16,32,64,128,256,512,1024,2048,+4	16	src/Gruntz/GruntzCmdMgr.cpp	1		0	9503edad0c44	pending	
+operand(<):c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@Process#*$@S@CPlay#@i	operand(<)	operand(<) Process::i	i32	16	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	eb11c8e88183	pending	
+operand(>):c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@Init#c#c#c#s#s#c#*c#@unitCount	operand(>)	operand(>) Init::unitCount	u8	16	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	bbaa99f3424a	pending	
+value:c:@S@CGruntzMultiCommand@FI@m_unitMask	value	value CGruntzMultiCommand::m_unitMask	u16	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	87de8dc2c45c	pending	
+value:c:@S@CGruntzMultiCommand@s_freeList	value	value CGruntzMultiCommand::s_freeList	CPtrList	10	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	83b2cd22f511	pending	
+value:c:@S@CGruntzSingleCommand@s_freeList	value	value CGruntzSingleCommand::s_freeList	CPtrList	10	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	acd83d011021	pending	
 value:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#@i	value	value ExecuteScheduledCommands::i	i32	0	2	src/Gruntz/GruntzCmdMgr.cpp	1		0	29b1b4c07c79	auto:loop-counter	
-value:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@RemoveScheduledCommand#I#I#@i	value	value RemoveScheduledCommand::i	i32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	567ce5b13c53	auto:loop-counter	
-value:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#@cursorOrCount	value	value Serialize::cursorOrCount	u32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	011a364a1853	auto:local-zero-init	
-value:c:GruntzCmdMgr.cpp@S@CGruntzCommand@F@InitializeMulti#C#C#C#S#S#c#*c#@i	value	value InitializeMulti::i	i32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	bf5f64ca0dee	auto:loop-counter	
-value:c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@DecodePacket#*C#I#@data/via:+=	value	value DecodePacket::data via +=	char *	2	3	src/Gruntz/GruntzCmdMgr.cpp	1		0	499d75e2f681	pending	
-value:c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@EncodePacket#*C#I#@w/via:+=	value	value EncodePacket::w via +=	char *	2	3	src/Gruntz/GruntzCmdMgr.cpp	1		0	af2d1d3b6ef7	pending	
+value:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@RemoveScheduledCommand#c#c#@i	value	value RemoveScheduledCommand::i	i32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	7f1009669116	auto:loop-counter	
+value:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#@i	value	value Serialize::i	u32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	9bef5596bbbe	auto:loop-counter	
+value:c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@DecodePacket#*C#I#@data/via:+=	value	value DecodePacket::data via +=	char *	2	3	src/Gruntz/GruntzCmdMgr.cpp	1		0	499d75e2f681	arithmetic	over a two-byte field
+value:c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@EncodePacket#*C#I#@w/via:+=	value	value EncodePacket::w via +=	char *	2	3	src/Gruntz/GruntzCmdMgr.cpp	1		0	af2d1d3b6ef7	arithmetic	over a two-byte field
 value:c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@EncodePacket#*C#I#@w/via:+[1]	value	value EncodePacket::w via +[1]	char *	1	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	2a555dbfac28	auto:pointer-arithmetic	
-value:c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@Execute#*$@S@CState#@i	value	value Execute::i	i32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	8685bbf2d208	auto:loop-counter	
-value:c:GruntzCmdMgr.cpp@S@CGruntzSingleCommand@F@DecodePacket#*C#I#@data/via:+=	value	value DecodePacket::data via +=	char *	2	2	src/Gruntz/GruntzCmdMgr.cpp	1		0	a35b3cc06fe4	pending	
-value:c:GruntzCmdMgr.cpp@S@CGruntzSingleCommand@F@EncodePacket#*C#I#@w/via:+=	value	value EncodePacket::w via +=	char *	2	2	src/Gruntz/GruntzCmdMgr.cpp	1		0	cf25dd170496	pending	
+value:c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@Init#c#c#c#s#s#c#*c#@i	value	value Init::i	i32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	0afbe9817204	auto:loop-counter	
+value:c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@Process#*$@S@CPlay#@i	value	value Process::i	i32	0	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	fbdc5f6a38dd	auto:loop-counter	
+value:c:GruntzCmdMgr.cpp@S@CGruntzSingleCommand@F@DecodePacket#*C#I#@data/via:+=	value	value DecodePacket::data via +=	char *	2	2	src/Gruntz/GruntzCmdMgr.cpp	1		0	a35b3cc06fe4	arithmetic	over a two-byte field
+value:c:GruntzCmdMgr.cpp@S@CGruntzSingleCommand@F@EncodePacket#*C#I#@w/via:+=	value	value EncodePacket::w via +=	char *	2	2	src/Gruntz/GruntzCmdMgr.cpp	1		0	cf25dd170496	arithmetic	over a two-byte field
 value:c:GruntzCmdMgr.cpp@S@CGruntzSingleCommand@F@EncodePacket#*C#I#@w/via:+[1]	value	value EncodePacket::w via +[1]	char *	1	1	src/Gruntz/GruntzCmdMgr.cpp	1		0	0caa47608dbf	auto:pointer-arithmetic	
 call:c:@S@CPtrArray@F@SetSize#I#I#:argument:2/via:UNARY_OPERATOR	call	call CPtrArray::SetSize(int, int):argument:2 via UNARY_OPERATOR	int	-1	3	src/Gruntz/GruntzMapMgr.cpp	3		0	3e2f9d951054	keep	MFC's default nGrowBy; the lane's sites call SetSize(count) now, the other files' sites are untouched
 return:c:@S@CGruntzMapMgr@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	return	return CGruntzMapMgr::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, i32)	i32	0	2	src/Gruntz/GruntzMapMgr.cpp	1		0	9d749b9f5c0b	pending	
@@ -4134,7 +4103,7 @@ nodest:GruntzMgr.cpp:LaunchWebBrowser(char *):trivial-function-literal	nodest	La
 nodest:GruntzMgr.cpp:ResetPlayerSlot(i32):comparison-or-bound	nodest	ResetPlayerSlot(i32): comparison-or-bound		4	1	src/Gruntz/GruntzMgr.cpp	1		0	f2e1245d2f41	pending	
 nodest:GruntzMgr.cpp:Run(CGameWnd *, char *):existing-symbol	nodest	Run(CGameWnd *, char *): existing-symbol		0	1	src/Gruntz/GruntzMgr.cpp	1		0	54438fb0f12e	auto:proven-replacement	
 nodest:GruntzMgr.cpp:Run(CGameWnd *, char *):trivial-function-literal	nodest	Run(CGameWnd *, char *): trivial-function-literal		0	4	src/Gruntz/GruntzMgr.cpp	1		0	fa1c39e5e14a	pending	
-operand(&):c:@S@SaveSlot@FI@m_flags	operand(&)	operand(&) SaveSlot::m_flags	i32	1	3	src/Gruntz/GruntzMgr.cpp	2	SAVESLOT_PRESENT=1	2	278d4d0b7524	pending	
+operand(&):c:@S@SaveSlot@FI@m_flags	operand(&)	operand(&) SaveSlot::m_flags	i32	1	2	src/Gruntz/GruntzMgr.cpp	1	SAVESLOT_PRESENT=1	2	278d4d0b7524	pending	
 operand(<):c:@F@strlen	operand(<)	operand(<) strlen(const char *)	size_t	2,3	2	src/Gruntz/GruntzMgr.cpp	2		0	8c3f77b1a7b6	pending	
 operand(<):c:GruntzMgr.cpp@F@LaunchPortalExe#*C#@len	operand(<)	operand(<) LaunchPortalExe::len	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	d22795d747c0	pending	
 operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@AdvanceComputerPlayerTurns#@i/via:+[1]	operand(<)	operand(<) AdvanceComputerPlayerTurns::i via +[1]	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	063059942834	pending	
@@ -4254,7 +4223,7 @@ value:c:@S@CGameLevel@FI@m_maxStepX	value	value CGameLevel::m_maxStepX	i32	14,64
 value:c:@S@CGameLevel@FI@m_maxStepY	value	value CGameLevel::m_maxStepY	i32	14,64	3	src/Gruntz/GruntzMgr.cpp	2		0	c92843081337	pending	
 value:c:@S@CGameStats@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	value	value CGameStats::Serialize(CFileMemBase *, SerialMode, LogicTypeId, i32)	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	cdf02149e8b4	pending	
 value:c:@S@CGameWorld@F@Init#*$@S@HWND__#I#I#$@E@ColorDepth#I#	value	value CGameWorld::Init(HWND, i32, i32, ColorDepth, i32)	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	6e331602e11e	auto:zero-count-compare	
-value:c:@S@CGruntzCmdMgr@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	value	value CGruntzCmdMgr::Serialize(CFileMemBase *, SerialMode, LogicTypeId, i32)	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	e9a32e69e4da	pending	
+value:c:@S@CGruntzCmdMgr@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	value	value CGruntzCmdMgr::Serialize(CFileMemBase *, SerialMode, LogicTypeId, i32)	b32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	e9a32e69e4da	auto:proven-replacement	
 value:c:@S@CGruntzMapMgr@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	value	value CGruntzMapMgr::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, i32)	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	7b855f456098	pending	
 value:c:@S@CGruntzMgr@F@CheckPlayState#	value	value CGruntzMgr::CheckPlayState()	i32	0	2	src/Gruntz/GruntzMgr.cpp	1		0	90cf21fddad7	pending	
 value:c:@S@CGruntzMgr@F@IsActive#	value	value CGruntzMgr::IsActive()	i32	0	2	src/Gruntz/GruntzMgr.cpp	1		0	f41e689ce3ae	pending	
@@ -4367,36 +4336,29 @@ value:c:GruntzMgr.cpp@S@CGruntzMgr@F@TryPreviousResolution#@width/via:UNARY_OPER
 value:c:GruntzMgr.cpp@S@CGruntzMgr@F@WarpCheat#@last/via:UNARY_OPERATOR	value	value WarpCheat::last via UNARY_OPERATOR	i32	-1	1	src/Gruntz/GruntzMgr.cpp	1		0	dccc9b345bc2	pending	
 value:c:GruntzMgr.cpp@S@CGruntzMgr@F@WarpCheat#@wx/via:UNARY_OPERATOR	value	value WarpCheat::wx via UNARY_OPERATOR	i32	-1	1	src/Gruntz/GruntzMgr.cpp	1		0	b62cf8f0f260	pending	
 value:c:GruntzMgr.cpp@S@CGruntzMgr@F@WarpCheat#@wy/via:UNARY_OPERATOR	value	value WarpCheat::wy via UNARY_OPERATOR	i32	-1	1	src/Gruntz/GruntzMgr.cpp	1		0	30e5e120cba2	pending	
-call:c:@F@SaveFrontBufferShot#*$@S@CRegMgr#*$@S@CGruntzMgr#I#I#*C#I#:argument:6	call	call SaveFrontBufferShot(CRegMgr *, CGruntzMgr *, i32, i32, char *, i32):argument:6	i32	0	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	213e12a7477c	pending	
-call:c:@S@CGrunt@F@CastSpell#I#:argument:1	call	call CGrunt::CastSpell(i32):argument:1	i32	1,2,3,4,5,6	6	src/Gruntz/GruntzMgrCmd.cpp	1		0	e8a9ca811cad	pending	
-call:c:@S@CGruntzMgr@F@LoadLevel#I#I#I#:argument:1	call	call CGruntzMgr::LoadLevel(i32, b32, i32):argument:1	i32	1,2,3,4,5,6,7,8,9,10,11,12,+56	71	src/Gruntz/GruntzMgrCmd.cpp	1		0	9e1d3feecfd6	pending	
-call:c:@S@CGruntzMgr@F@LoadLevel#I#I#I#:argument:3	call	call CGruntzMgr::LoadLevel(i32, b32, i32):argument:3	i32	0,1	10	src/Gruntz/GruntzMgrCmd.cpp	4		0	22d317b36a9c	pending	
-call:c:@S@CGruntzMgr@F@ReportError#i#L#:argument:2	call	call CGruntzMgr::ReportError(WPARAM, LPARAM):argument:2	LPARAM	1000,1001,1023,1024,1025,1026,1028,1030,1033,1034,1035,1036,+92	151	src/Gruntz/GruntzMgrCmd.cpp	14		37	4ab2eec608b7	pending	
-call:c:@S@CGruntzMgr@F@TransitionState#$@E@GameStateId#I#I#I#:argument:2	call	call CGruntzMgr::TransitionState(GameStateId, i32, b32, i32):argument:2	i32	1	22	src/Gruntz/GruntzMgrCmd.cpp	2		0	1793eb05a93b	pending	
-call:c:@S@CGruntzMgr@F@TransitionState#$@E@GameStateId#I#I#I#:argument:4	call	call CGruntzMgr::TransitionState(GameStateId, i32, b32, i32):argument:4	i32	0	22	src/Gruntz/GruntzMgrCmd.cpp	2		0	89fabea7e71f	pending	
-call:c:@S@CPlay@F@SelectCursor#I#:argument:1	call	call CPlay::SelectCursor(i32):argument:1	i32	0,1,2,3,4,5,6,7,8,9,10,11,+26	46	src/Gruntz/GruntzMgrCmd.cpp	3		0	ad04390d74d4	pending	
-call:c:@S@CStatusBarMgr@F@StartDestructWarning#I#:argument:1	call	call CStatusBarMgr::StartDestructWarning(i32):argument:1	i32	4999	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	2f9a6d8bbf3f	pending	
-call:c:@S@CTriggerMgr@F@SetRandomGruntColors#I#I#:argument:1/via:UNARY_OPERATOR	call	call CTriggerMgr::SetRandomGruntColors(i32, b32):argument:1 via UNARY_OPERATOR	i32	-1	2	src/Gruntz/GruntzMgrCmd.cpp	2		0	c94ca203babd	pending	
-call:c:@S@CTriggerMgr@F@StartPlayerDefeatSequence#I#:argument:1	call	call CTriggerMgr::StartPlayerDefeatSequence(i32):argument:1	i32	5	2	src/Gruntz/GruntzMgrCmd.cpp	2		0	f163bec9c8ab	pending	
-call:c:@S@SoundCue@F@PlayIfElapsed#I#I#I#I#:argument:1	call	call SoundCue::PlayIfElapsed(i32, i32, i32, b32):argument:1	i32	100	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	67c4b462952f	pending	
-extent:c:GruntzMgrCmd.cpp@S@CGruntzMgr@F@HandleCommand#I#$@E@GruntzCommandId#I#@sequenceName	extent	extent HandleCommand::sequenceName	char[128]	128	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	fd661cbf279e	pending	
-return:c:@S@CGruntzMgr@F@HandleCommand#I#$@E@GruntzCommandId#I#	return	return CGruntzMgr::HandleCommand(i32, GruntzCommandId, i32)	i32	0,1	108	src/Gruntz/GruntzMgrCmd.cpp	1		0	85b8b9d12475	pending	
-value:c:@S@CGameMgr@FI@m_musicEnabled/via:^=	value	value CGameMgr::m_musicEnabled via ^=	b32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	0b35aac85654	pending	
-value:c:@S@CGameMgr@FI@m_soundEnabled/via:^=	value	value CGameMgr::m_soundEnabled via ^=	b32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	c0ef69814e34	pending	
-value:c:@g_explosionz/via:^=	value	value g_explosionz via ^=	u32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	aee3050d15d6	pending	
-value:c:@g_gooPuddlez/via:^=	value	value g_gooPuddlez via ^=	u32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	744ae67999c1	pending	
-value:c:@g_gruntCreation/via:^=	value	value g_gruntCreation via ^=	u32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	eb2b056364c3	pending	
-value:c:@g_gruntDestruction/via:^=	value	value g_gruntDestruction via ^=	u32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	7573120ee778	pending	
-value:c:@g_traitorMode/via:^=	value	value g_traitorMode via ^=	b32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	d132afe9eab4	pending	
-operand(>):c:GruntzMgrTick.cpp@S@CGruntzMgr@F@PerFrameTick#@dt	operand(>)	operand(>) PerFrameTick::dt	u32	100	1	src/Gruntz/GruntzMgrTick.cpp	1		0	73f8c14d8b73	pending	
-return:c:@S@CGruntzMgr@F@PerFrameTick#	return	return CGruntzMgr::PerFrameTick()	i32	0,1	3	src/Gruntz/GruntzMgrTick.cpp	1		0	1ca30d5dfade	pending	
-value:c:@g_frameTicks	value	value g_frameTicks	i32	0	2	src/Gruntz/GruntzMgrTick.cpp	2		0	52f029e62f0d	pending	
-value:c:@g_period100CountdownMs	value	value g_period100CountdownMs	i32	0	3	src/Gruntz/GruntzMgrTick.cpp	2		0	54a8eb5143c7	pending	
-value:c:@g_period200CountdownMs	value	value g_period200CountdownMs	i32	0	3	src/Gruntz/GruntzMgrTick.cpp	2		0	ba3e0bafe13a	pending	
-value:c:@g_period400CountdownMs	value	value g_period400CountdownMs	i32	0	3	src/Gruntz/GruntzMgrTick.cpp	2		0	b14bb3c55bea	pending	
-value:c:@g_period500CountdownMs	value	value g_period500CountdownMs	i32	0	3	src/Gruntz/GruntzMgrTick.cpp	2		0	ec426479dc59	pending	
-value:c:@g_period50CountdownMs	value	value g_period50CountdownMs	i32	0	3	src/Gruntz/GruntzMgrTick.cpp	2		0	319621626fa1	pending	
-value:c:GruntzMgrTick.cpp@S@CGruntzMgr@F@PerFrameTick#@dt	value	value PerFrameTick::dt	u32	100	1	src/Gruntz/GruntzMgrTick.cpp	1		0	fa4f632dcd7e	pending	
+call:c:@F@SaveFrontBufferShot#*$@S@CRegMgr#*$@S@CGruntzMgr#I#I#*C#I#:argument:6	call	call SaveFrontBufferShot(CRegMgr *, CGruntzMgr *, i32, i32, char *, i32):argument:6	i32	0	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	213e12a7477c	keep	no save flag; the callee's parameter has no named values
+call:c:@S@CGruntzMgr@F@LoadLevel#I#I#I#:argument:1	call	call CGruntzMgr::LoadLevel(i32, b32, i32):argument:1	i32	1,2,3,4,5,6,7,8,9,10,11,12,+56	71	src/Gruntz/GruntzMgrCmd.cpp	1		0	9e1d3feecfd6	keep	level numbers, decimal now; the QUESTLEVEL_ names say area and stage, the commands count
+call:c:@S@CGruntzMgr@F@LoadLevel#I#I#I#:argument:3	call	call CGruntzMgr::LoadLevel(i32, b32, i32):argument:3	i32	0,1	10	src/Gruntz/GruntzMgrCmd.cpp	4		0	22d317b36a9c	keep	the callee does not use it
+call:c:@S@CGruntzMgr@F@ReportError#i#L#:argument:2	call	call CGruntzMgr::ReportError(WPARAM, LPARAM):argument:2	LPARAM	1000,1001,1023,1024,1025,1026,1028,1030,1033,1034,1035,1036,+92	151	src/Gruntz/GruntzMgrCmd.cpp	14		37	4ab2eec608b7	keep	done here: decimal, as the error dialog prints it; running numbers of the report sites in source order
+call:c:@S@CGruntzMgr@F@TransitionState#$@E@GameStateId#I#I#I#:argument:2	call	call CGruntzMgr::TransitionState(GameStateId, i32, b32, i32):argument:2	i32	1	22	src/Gruntz/GruntzMgrCmd.cpp	2		0	1793eb05a93b	keep	the level the new state starts with
+call:c:@S@CGruntzMgr@F@TransitionState#$@E@GameStateId#I#I#I#:argument:4	call	call CGruntzMgr::TransitionState(GameStateId, i32, b32, i32):argument:4	i32	0	22	src/Gruntz/GruntzMgrCmd.cpp	2		0	89fabea7e71f	keep	the callee does not use it
+call:c:@S@CStatusBarMgr@F@StartDestructWarning#I#:argument:1	call	call CStatusBarMgr::StartDestructWarning(i32):argument:1	i32	4999	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	2f9a6d8bbf3f	keep	done: decimal; 4999 ms
+call:c:@S@CTriggerMgr@F@SetRandomGruntColors#I#I#:argument:1/via:UNARY_OPERATOR	call	call CTriggerMgr::SetRandomGruntColors(i32, b32):argument:1 via UNARY_OPERATOR	i32	-1	2	src/Gruntz/GruntzMgrCmd.cpp	2		0	c94ca203babd	keep	no player is skipped; the parameter has no named sentinel
+extent:c:GruntzMgrCmd.cpp@S@CGruntzMgr@F@HandleCommand#I#$@E@GruntzCommandId#I#@sequenceName	extent	extent HandleCommand::sequenceName	char[128]	128	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	fd661cbf279e	count/size	text buffer
+value:c:@S@CGameMgr@FI@m_musicEnabled/via:^=	value	value CGameMgr::m_musicEnabled via ^=	b32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	0b35aac85654	keep	toggles a flag
+value:c:@S@CGameMgr@FI@m_soundEnabled/via:^=	value	value CGameMgr::m_soundEnabled via ^=	b32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	c0ef69814e34	keep	toggles a flag
+value:c:@g_explosionz/via:^=	value	value g_explosionz via ^=	u32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	aee3050d15d6	keep	toggles a flag
+value:c:@g_gooPuddlez/via:^=	value	value g_gooPuddlez via ^=	u32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	744ae67999c1	keep	toggles a flag
+value:c:@g_gruntCreation/via:^=	value	value g_gruntCreation via ^=	u32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	eb2b056364c3	keep	toggles a flag
+value:c:@g_gruntDestruction/via:^=	value	value g_gruntDestruction via ^=	u32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	7573120ee778	keep	toggles a flag
+value:c:@g_traitorMode/via:^=	value	value g_traitorMode via ^=	b32	1	1	src/Gruntz/GruntzMgrCmd.cpp	1		0	d132afe9eab4	keep	toggles a flag
+operand(>):c:@g_frameDelta	operand(>)	operand(>) g_frameDelta	u32	100	1	src/Gruntz/GruntzMgrTick.cpp	1		0	9bba373257a2	pending	
+value:c:@g_frameTicks	value	value g_frameTicks	i32	0	2	src/Gruntz/GruntzMgrTick.cpp	2		0	52f029e62f0d	keep	starts at zero; zero also means the period has run out
+value:c:@g_period100CountdownMs	value	value g_period100CountdownMs	i32	0	3	src/Gruntz/GruntzMgrTick.cpp	2		1	54a8eb5143c7	keep	starts at zero; zero also means the period has run out
+value:c:@g_period200CountdownMs	value	value g_period200CountdownMs	i32	0	3	src/Gruntz/GruntzMgrTick.cpp	2		1	ba3e0bafe13a	keep	starts at zero; zero also means the period has run out
+value:c:@g_period400CountdownMs	value	value g_period400CountdownMs	i32	0	3	src/Gruntz/GruntzMgrTick.cpp	2		1	b14bb3c55bea	keep	starts at zero; zero also means the period has run out
+value:c:@g_period500CountdownMs	value	value g_period500CountdownMs	i32	0	3	src/Gruntz/GruntzMgrTick.cpp	2		1	ec426479dc59	keep	starts at zero; zero also means the period has run out
+value:c:@g_period50CountdownMs	value	value g_period50CountdownMs	i32	0	3	src/Gruntz/GruntzMgrTick.cpp	2		1	319621626fa1	keep	starts at zero; zero also means the period has run out
 call:c:@S@GruntzPlayer@F@GetDefaultName#I#:argument:1	call	call GruntzPlayer::GetDefaultName(i32):argument:1	i32	0	1	src/Gruntz/GruntzPlayer.cpp	1		0	7d8609e94305	pending	
 operand(<):c:GruntzPlayer.cpp@F@FillColorCombo#*$@S@HWND__#I#I#@i	operand(<)	operand(<) FillColorCombo::i	i32	17	1	src/Gruntz/GruntzPlayer.cpp	1		0	d3117696ee35	pending	
 operand(<):c:GruntzPlayer.cpp@F@FillDifficultyCombo#*$@S@HWND__#I#I#@i	operand(<)	operand(<) FillDifficultyCombo::i	i32	3	1	src/Gruntz/GruntzPlayer.cpp	1		0	4d3d48e0ebba	pending	
@@ -4418,21 +4380,7 @@ value:c:GruntzPlayer.cpp@F@FillColorCombo#*$@S@HWND__#I#I#@i	value	value FillCol
 value:c:GruntzPlayer.cpp@F@FillDifficultyCombo#*$@S@HWND__#I#I#@i	value	value FillDifficultyCombo::i	i32	0	1	src/Gruntz/GruntzPlayer.cpp	1		0	fb73dfe02e40	auto:loop-counter	
 value:c:GruntzPlayer.cpp@F@FindAvailablePlayerColor#@i	value	value FindAvailablePlayerColor::i	i32	0	1	src/Gruntz/GruntzPlayer.cpp	1		0	910fb650d379	auto:loop-counter	
 value:c:GruntzPlayer.cpp@F@ResetPlayerColorAvailability#@i	value	value ResetPlayerColorAvailability::i	i32	0	1	src/Gruntz/GruntzPlayer.cpp	1		0	9892527eaa41	auto:loop-counter	
-operand(&):c:GruntzWnd.cpp@S@CGruntzWnd@F@PreDispatchMessage#i#i#L#@wParam	operand(&)	operand(&) PreDispatchMessage::wParam	WPARAM	65520	1	src/Gruntz/GruntzWnd.cpp	1		0	35509b697904	pending	
-return:c:@S@CGruntzWnd@F@HandleWindowCommand#I#I#I#	return	return CGruntzWnd::HandleWindowCommand(i32, i32, i32)	i32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	821fa8456068	pending	
-return:c:@S@CGruntzWnd@F@OnChar#i#L#	return	return CGruntzWnd::OnChar(WPARAM, LPARAM)	i32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	f487c7985e2c	pending	
-return:c:@S@CGruntzWnd@F@OnKeyDown#i#L#	return	return CGruntzWnd::OnKeyDown(WPARAM, LPARAM)	i32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	2eead6225319	pending	
-return:c:@S@CGruntzWnd@F@OnKeyUp#i#L#	return	return CGruntzWnd::OnKeyUp(WPARAM, LPARAM)	i32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	83987ab1ff79	pending	
-return:c:@S@CGruntzWnd@F@OnLButtonDblClk#i#I#I#	return	return CGruntzWnd::OnLButtonDblClk(WPARAM, i32, i32)	i32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	f439b939a343	pending	
-return:c:@S@CGruntzWnd@F@OnLButtonDown#i#I#I#	return	return CGruntzWnd::OnLButtonDown(WPARAM, i32, i32)	i32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	14283cca3082	pending	
-return:c:@S@CGruntzWnd@F@OnLButtonUp#i#I#I#	return	return CGruntzWnd::OnLButtonUp(WPARAM, i32, i32)	i32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	4b2603d5ab23	pending	
-return:c:@S@CGruntzWnd@F@OnMouseMove#i#I#I#	return	return CGruntzWnd::OnMouseMove(WPARAM, i32, i32)	i32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	60d473bb1b89	pending	
-return:c:@S@CGruntzWnd@F@OnPaint#	return	return CGruntzWnd::OnPaint()	i32	0,1	2	src/Gruntz/GruntzWnd.cpp	1		0	b0572569f7c2	pending	
-return:c:@S@CGruntzWnd@F@OnRButtonDblClk#i#I#I#	return	return CGruntzWnd::OnRButtonDblClk(WPARAM, i32, i32)	i32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	317cafa6cb84	pending	
-return:c:@S@CGruntzWnd@F@OnRButtonDown#i#I#I#	return	return CGruntzWnd::OnRButtonDown(WPARAM, i32, i32)	i32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	492176f56459	pending	
-return:c:@S@CGruntzWnd@F@OnRButtonUp#i#I#I#	return	return CGruntzWnd::OnRButtonUp(WPARAM, i32, i32)	i32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	4a20d8c606fe	pending	
-return:c:@S@CGruntzWnd@F@PreDispatchMessage#i#i#L#	return	return CGruntzWnd::PreDispatchMessage(UINT, WPARAM, LPARAM)	i32	0,1	7	src/Gruntz/GruntzWnd.cpp	1		0	e68c61a5eb9c	pending	
-value:c:@S@CGameWnd@F@CreateAndShow#*$@S@tagCREATESTRUCTA#*$@S@CGameApp#	value	value CGameWnd::CreateAndShow(CREATESTRUCTA *, CGameApp *)	b32	0	1	src/Gruntz/GruntzWnd.cpp	1		0	62142beee9fc	auto:proven-replacement	
+operand(&):c:GruntzWnd.cpp@S@CGruntzWnd@F@PreDispatchMessage#i#i#L#@wParam	operand(&)	operand(&) PreDispatchMessage::wParam	WPARAM	65520	1	src/Gruntz/GruntzWnd.cpp	1		0	35509b697904	keep	the mask the SDK documents for WM_SYSCOMMAND; it has no name
 call:c:@S@CGameObject@F@SetPowerup#I#:argument:1	call	call CGameObject::SetPowerup(i32):argument:1	i32	0	2	src/Gruntz/HazardLogic.cpp	2		0	44da5f381d78	keep	index of a light shade table; the tables have no names in the executable
 call:c:@S@CGameObject@F@SetSmarts#I#:argument:1/via:+[1]	call	call CGameObject::SetSmarts(i32):argument:1 via +[1]	i32	1	1	src/Gruntz/HazardLogic.cpp	1		0	0075cd3d2f4c	arithmetic	the next direction clockwise
 call:c:@S@CGameObject@F@SetSmarts#I#:argument:1/via:-[1]	call	call CGameObject::SetSmarts(i32):argument:1 via -[1]	i32	1	1	src/Gruntz/HazardLogic.cpp	1		0	3115d5a27e5a	arithmetic	the next direction counterclockwise
@@ -4664,9 +4612,7 @@ extent:c:MenuState.cpp@S@CMenuState@F@RestoreDisplay#@stateName	extent	extent Re
 extent:c:MenuState.cpp@S@CMenuState@F@RestoreDisplay#@titleName	extent	extent RestoreDisplay::titleName	char[32]	32	1	src/Gruntz/MenuState.cpp	1		0	cc4398cd5a44	count/size	a local text buffer, now written in decimal
 operand(<):c:@F@ShowCursor	operand(<)	operand(<) ShowCursor(BOOL)	int	0	8	src/Gruntz/MenuState.cpp	6		0	be724cbf135e	auto:sign-test	
 value:c:@S@CMenuState@FI@m_activateCueDurationMs	value	value CMenuState::m_activateCueDurationMs	i32	0	2	src/Gruntz/MenuState.cpp	1		0	081d201c1287	keep	0 ms: LeaveState does not wait
-value:c:@g_versionMajor	value	value g_versionMajor	i32	0	1	src/Gruntz/MenuState.cpp	1		0	856dffd4f527	keep	version numbers; the middle one is printed only when it is not 0
-value:c:@g_versionMid	value	value g_versionMid	i32	0	2	src/Gruntz/MenuState.cpp	1		0	cb31e9055965	keep	version numbers; the middle one is printed only when it is not 0
-value:c:@g_versionMinor	value	value g_versionMinor	i32	0	1	src/Gruntz/MenuState.cpp	1		0	f2e366285fe5	keep	version numbers; the middle one is printed only when it is not 0
+value:c:@g_versionMid	value	value g_versionMid	i32	0	2	src/Gruntz/MenuState.cpp	2		0	cb31e9055965	keep	version numbers; the middle one is printed only when it is not 0
 value:c:MenuState.cpp@F@IsPressed#*$@S@CInputDeviceGroup#i#@i	value	value IsPressed::i	i32	0	1	src/Gruntz/MenuState.cpp	1		0	9a0fbf1c2290	auto:loop-counter	
 value:c:MenuState.cpp@S@CMenuState@F@EnterState#$@E@GameStateId#@titleNumber/via:+[1]	value	value EnterState::titleNumber via +[1]	i32	1	1	src/Gruntz/MenuState.cpp	1		0	a8e22d20f2d6	pending	
 value:c:MenuState.cpp@S@CMenuState@F@Render#@i	value	value Render::i	i32	0	1	src/Gruntz/MenuState.cpp	1		0	f44081adde9f	auto:loop-counter	
@@ -5434,10 +5380,10 @@ call:c:@S@CGameText@F@DrawMessages#I#*$@S@HDC__#*$@S@tagRECT#i#:argument:1	call	
 call:c:@S@CGameText@F@DrawMessages#I#*$@S@HDC__#*$@S@tagRECT#i#:argument:4	call	call CGameText::DrawMessages(i32, HDC, RECT *, UINT):argument:4	UINT	16	1	src/Gruntz/Play.cpp	1		0	4a989ac4b8fe	pending	
 call:c:@S@CGameWnd@F@DiscardMessages#i#I#:argument:2	call	call CGameWnd::DiscardMessages(u32, i32):argument:2	i32	64	13	src/Gruntz/Play.cpp	4		0	a2e23742d372	pending	
 call:c:@S@CGruntPaletteTable@F@GetShadeTable#I#I#:argument:1	call	call CGruntPaletteTable::GetShadeTable(i32, i32):argument:1	i32	1	5	src/Gruntz/Play.cpp	3	TINT_GREEN=1	1	ca259c899bf7	named	IDX(TINT_GREEN), the fallback shade
-call:c:@S@CGruntzCmdMgr@F@EnqueuePlaceGruntAtScreenPoint#I#I#I#I#I#:argument:5	call	call CGruntzCmdMgr::EnqueuePlaceGruntAtScreenPoint(b32, i32, i32, i32, i32):argument:5	i32	0	1	src/Gruntz/Play.cpp	1		0	28ad152d2445	pending	
-call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#C#C#C#S#S#C#C#:argument:3	call	call CGruntzCmdMgr::EnqueueSingle(b32, char, char, char, i16, i16, char, char):argument:3	char	0	4	src/Gruntz/Play.cpp	2		0	f905d0391640	pending	
-call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#C#C#C#S#S#C#C#:argument:5	call	call CGruntzCmdMgr::EnqueueSingle(b32, char, char, char, i16, i16, char, char):argument:5	i16	0	5	src/Gruntz/Play.cpp	3		0	1ba40b5d2098	pending	
-call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#C#C#C#S#S#C#C#:argument:6	call	call CGruntzCmdMgr::EnqueueSingle(b32, char, char, char, i16, i16, char, char):argument:6	i16	0	5	src/Gruntz/Play.cpp	3		0	70e107a4e8b8	pending	
+call:c:@S@CGruntzCmdMgr@F@EnqueuePlaceGruntAtScreenPoint#I#c#s#s#c#:argument:5	call	call CGruntzCmdMgr::EnqueuePlaceGruntAtScreenPoint(b32, u8, u16, u16, u8):argument:5	u8	0	1	src/Gruntz/Play.cpp	1		0	cdb3429dd40c	pending	
+call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#c#c#c#s#s#c#c#:argument:3	call	call CGruntzCmdMgr::EnqueueSingle(b32, u8, u8, u8, u16, u16, u8, u8):argument:3	u8	0	4	src/Gruntz/Play.cpp	2		0	9c3c024d2047	pending	
+call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#c#c#c#s#s#c#c#:argument:5	call	call CGruntzCmdMgr::EnqueueSingle(b32, u8, u8, u8, u16, u16, u8, u8):argument:5	u16	0	5	src/Gruntz/Play.cpp	3		0	cce4dd8c0b87	pending	
+call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#c#c#c#s#s#c#c#:argument:6	call	call CGruntzCmdMgr::EnqueueSingle(b32, u8, u8, u8, u16, u16, u8, u8):argument:6	u16	0	5	src/Gruntz/Play.cpp	3		0	61e7d9af594e	pending	
 call:c:@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#:argument:1	call	call CGruntzCmdMgr::ExecuteScheduledCommands(i32):argument:1	i32	0	1	src/Gruntz/Play.cpp	1		0	9b711c312667	pending	
 call:c:@S@CGruntzMgr@F@Post#I#:argument:1/via:+[1]	call	call CGruntzMgr::Post(i32):argument:1 via +[1]	i32	1	1	src/Gruntz/Play.cpp	1		0	ae5dc77ccedf	pending	
 call:c:@S@CImage@F@RenderFrame#*$@S@CRenderBuffer#I#I#I#:argument:2	call	call CImage::RenderFrame(CRenderBuffer *, i32, i32, i32):argument:2	i32	320	1	src/Gruntz/Play.cpp	1		0	71071edd4bb1	pending	
@@ -5459,6 +5405,7 @@ call:c:@S@CPlay@F@ExpandViewport#I#:argument:1	call	call CPlay::ExpandViewport(i
 call:c:@S@CPlay@F@HandleSelectionGroupKey#I#:argument:1	call	call CPlay::HandleSelectionGroupKey(i32):argument:1	i32	1,2,3,4,5,6,7,8,9	9	src/Gruntz/Play.cpp	1		0	37d743046c3f	pending	
 call:c:@S@CPlay@F@LoadCursorAnimation#*1C#I#I#I#I#:argument:2	call	call CPlay::LoadCursorAnimation(const char *, i32, b32, i32, b32):argument:2	i32	1	35	src/Gruntz/Play.cpp	1		0	0ea83121e742	pending	
 call:c:@S@CPlay@F@LoadCursorAnimation#*1C#I#I#I#I#:argument:4	call	call CPlay::LoadCursorAnimation(const char *, i32, b32, i32, b32):argument:4	i32	100	36	src/Gruntz/Play.cpp	1		0	ab8c433e129e	pending	
+call:c:@S@CPlay@F@SelectCursor#I#:argument:1	call	call CPlay::SelectCursor(i32):argument:1	i32	0,102	10	src/Gruntz/Play.cpp	2		36	1df12435942a	enum:PickupType	done here: the GIVE_ITEM sites pass PICKUP_ names; cursors 1 to 38 are the pickups
 call:c:@S@CPlay@F@SetGruntTypeAssetsLoaded#$@E@PickupType#I#I#*$@S@CMulti#:argument:2	call	call CPlay::SetGruntTypeAssetsLoaded(PickupType, i32, i32, CMulti *):argument:2	i32	0,1	27	src/Gruntz/Play.cpp	3		0	f0a0161ed7a4	pending	
 call:c:@S@CPlay@F@SetGruntTypeAssetsLoaded#$@E@PickupType#I#I#*$@S@CMulti#:argument:3	call	call CPlay::SetGruntTypeAssetsLoaded(PickupType, i32, i32, CMulti *):argument:3	i32	0,1	27	src/Gruntz/Play.cpp	3		0	771c7eb18391	pending	
 call:c:@S@CPlay@F@SetSavedGameTimeMs#i#:argument:1	call	call CPlay::SetSavedGameTimeMs(u32):argument:1	u32	0	1	src/Gruntz/Play.cpp	1		0	71125e8e5c48	pending	
@@ -5483,6 +5430,7 @@ call:c:@S@CTriggerMgr@F@SelectUnit#I#I#I#I#:argument:3	call	call CTriggerMgr::Se
 call:c:@S@CTriggerMgr@F@SelectUnit#I#I#I#I#:argument:4	call	call CTriggerMgr::SelectUnit(i32, i32, b32, b32):argument:4	b32	0	3	src/Gruntz/Play.cpp	2		0	5fec68922f91	auto:proven-replacement	
 call:c:@S@CTriggerMgr@F@SpawnPuddle#I#I#I#I#I#I#:argument:3	call	call CTriggerMgr::SpawnPuddle(i32, i32, i32, i32, b32, i32):argument:3	i32	0	1	src/Gruntz/Play.cpp	1		0	1e0fe178f657	pending	
 call:c:@S@CTriggerMgr@F@SpawnPuddle#I#I#I#I#I#I#:argument:4	call	call CTriggerMgr::SpawnPuddle(i32, i32, i32, i32, b32, i32):argument:4	i32	0	1	src/Gruntz/Play.cpp	1		0	436a0fe12ead	pending	
+call:c:@S@CTriggerMgr@F@StartPlayerDefeatSequence#I#:argument:1	call	call CTriggerMgr::StartPlayerDefeatSequence(i32):argument:1	i32	5	1	src/Gruntz/Play.cpp	1	PLAYER_SLOT_ALL=5	1	cc98a3f12da3	enum:PlayerSlot	done: PLAYER_SLOT_ALL
 call:c:@S@CUniformTileImageSet@F@GetCollisionAt#I#I#:argument:1	call	call CUniformTileImageSet::GetCollisionAt(i32, i32):argument:1	i32	0	4	src/Gruntz/Play.cpp	1		0	f4230cd72fba	pending	
 call:c:@S@CUniformTileImageSet@F@GetCollisionAt#I#I#:argument:2	call	call CUniformTileImageSet::GetCollisionAt(i32, i32):argument:2	i32	0	4	src/Gruntz/Play.cpp	1		0	b613c81b14c7	pending	
 call:c:@S@CVoiceManager@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#:argument:2	call	call CVoiceManager::PlayVoice(CGrunt *, i32, i32, i32, i32, i32):argument:2	i32	800,801,802,803,804,805,821,830,832,870,880,881,+4	35	src/Gruntz/Play.cpp	6	VOICE_ENEMYDETECT=870	21	548a02156459	pending	
@@ -6055,11 +6003,9 @@ value:c:@S@CGruntPalette@F@Build#*$@S@CShadeTableCache#*$@S@CShadeTable#$@E@Colo
 value:c:SpriteRefTable.cpp@S@CGruntPaletteTable@F@Clear#@i	value	value Clear::i	i32	0	1	src/Gruntz/SpriteRefTable.cpp	1		0	a4378433d31a	auto:loop-counter	
 value:c:SpriteRefTable.cpp@S@CGruntPaletteTable@F@Clear#@j	value	value Clear::j	i32	0	1	src/Gruntz/SpriteRefTable.cpp	1		0	71f62b7e466d	auto:loop-counter	
 value:c:SpriteRefTable.cpp@S@CGruntPaletteTable@F@Reset#@i	value	value Reset::i	i32	0	1	src/Gruntz/SpriteRefTable.cpp	1		0	a686639d650e	auto:loop-counter	
-call:c:@F@LoadStringA:argument:2	call	call LoadStringA(HINSTANCE, UINT, LPSTR, int):argument:2	UINT	32771,32801	3	src/Gruntz/StartUpPrompt.cpp	1		1	8ca114541de5	pending	
-call:c:@F@LoadStringA:argument:4	call	call LoadStringA(HINSTANCE, UINT, LPSTR, int):argument:4	int	62,124,250	6	src/Gruntz/StartUpPrompt.cpp	3		0	fff622576929	pending	
-extent:c:StartUpPrompt.cpp@F@StartUpPrompt#*$@S@HWND__#@szCaption	extent	extent StartUpPrompt::szCaption	char[62]	62	1	src/Gruntz/StartUpPrompt.cpp	1		0	14931ea633e5	pending	
-extent:c:StartUpPrompt.cpp@F@StartUpPrompt#*$@S@HWND__#@szText	extent	extent StartUpPrompt::szText	char[128]	128	1	src/Gruntz/StartUpPrompt.cpp	1		0	9bf4dfd89712	pending	
-return:c:@F@StartUpPrompt#*$@S@HWND__#	return	return StartUpPrompt(HWND)	int	0,1	7	src/Gruntz/StartUpPrompt.cpp	1		0	36e82c1968d4	pending	
+call:c:@F@LoadStringA:argument:4	call	call LoadStringA(HINSTANCE, UINT, LPSTR, int):argument:4	int	62,124,250	6	src/Gruntz/StartUpPrompt.cpp	3		0	fff622576929	count/size	done: decimal; each limit stands a little below its buffer's size (62 of 64, 124 of 128, 250 of 256)
+extent:c:StartUpPrompt.cpp@F@StartUpPrompt#*$@S@HWND__#@szCaption	extent	extent StartUpPrompt::szCaption	char[64]	64	1	src/Gruntz/StartUpPrompt.cpp	1		0	40e7cf09644b	count/size	done: 64, as the other LoadString buffers; the limit 62 stands
+extent:c:StartUpPrompt.cpp@F@StartUpPrompt#*$@S@HWND__#@szText	extent	extent StartUpPrompt::szText	char[128]	128	1	src/Gruntz/StartUpPrompt.cpp	1		0	9bf4dfd89712	count/size	text buffer
 call:c:@S@CGameObject@F@SetSortKey#I#:argument:1	call	call CGameObject::SetSortKey(i32):argument:1	i32	0,1	12	src/Gruntz/StaticHazard.cpp	5		20	7adf3066bd7b	keep	0 is the lowest layer: the idle hazard lies on the ground
 return:c:@S@CStaticHazard@F@UpdateActiveState#	return	return CStaticHazard::UpdateActiveState()	i32	0	4	src/Gruntz/StaticHazard.cpp	1		0	f5fd9f607e18	keep	an act handler returns 0 always and DispatchRegisteredAct ignores it
 return:c:@S@CStaticHazard@F@UpdateIdleState#	return	return CStaticHazard::UpdateIdleState()	i32	0	4	src/Gruntz/StaticHazard.cpp	1		0	319169fca905	keep	an act handler returns 0 always and DispatchRegisteredAct ignores it
@@ -6439,8 +6385,8 @@ value:c:TileTriggerContainer.cpp@S@CTileTriggerContainer@F@UpdateTimedLogics#I#@
 value:c:TileTriggerContainer.cpp@S@CTileTriggerContainer@F@UpdateTimedLogics#I#@disposition/via:UNARY_OPERATOR	value	value UpdateTimedLogics::disposition via UNARY_OPERATOR	i32	-1	1	src/Gruntz/TileTriggerContainer.cpp	1		0	7fc376d0c999	pending	
 call:c:@S@CTriggerMgr@F@SpawnPickup#$@E@PickupType#I#I#I#I#I#:argument:5	call	call CTriggerMgr::SpawnPickup(PickupType, i32, i32, i32, i32, i32):argument:5	i32	1	3	src/Gruntz/TileTriggerSwitchLogic.cpp	2		0	236b3ef956ac	keep	warp stone variant; 1 for every other pickup
 call:c:@S@CTriggerMgr@F@SpawnPickup#$@E@PickupType#I#I#I#I#I#:argument:6	call	call CTriggerMgr::SpawnPickup(PickupType, i32, i32, i32, i32, i32):argument:6	i32	0	6	src/Gruntz/TileTriggerSwitchLogic.cpp	4		0	ed2b65545b07	keep	the Damage field of the icon, its respawn time: 0 for none
-call:c:@S@SoundCue@F@PlayIfElapsed#I#I#I#I#:argument:2	call	call SoundCue::PlayIfElapsed(i32, i32, i32, b32):argument:2	i32	0	14	src/Gruntz/TileTriggerSwitchLogic.cpp	10		0	63b7224c5a94	keep	pan and frequency offset in percent, 0 for none
-call:c:@S@SoundCue@F@PlayIfElapsed#I#I#I#I#:argument:3	call	call SoundCue::PlayIfElapsed(i32, i32, i32, b32):argument:3	i32	0	14	src/Gruntz/TileTriggerSwitchLogic.cpp	10		0	3cac635433db	keep	pan and frequency offset in percent, 0 for none
+call:c:@S@SoundCue@F@PlayIfElapsed#I#I#I#I#:argument:2	call	call SoundCue::PlayIfElapsed(i32, i32, i32, b32):argument:2	i32	0	13	src/Gruntz/TileTriggerSwitchLogic.cpp	10		0	63b7224c5a94	keep	pan and frequency offset in percent, 0 for none
+call:c:@S@SoundCue@F@PlayIfElapsed#I#I#I#I#:argument:3	call	call SoundCue::PlayIfElapsed(i32, i32, i32, b32):argument:3	i32	0	13	src/Gruntz/TileTriggerSwitchLogic.cpp	10		0	3cac635433db	keep	pan and frequency offset in percent, 0 for none
 call:c:MapCellInline.h@F@SetMainPlaneTile#*$@S@CGruntzMgr#I#I#I#:argument:2/via:-[1]	call	call SetMainPlaneTile(CGruntzMgr *, i32, i32, i32):argument:2 via -[1]	i32	1	1	src/Gruntz/TileTriggerSwitchLogic.cpp	1		0	19e0ebc85696	pending	
 call:c:MapCellInline.h@F@SetMainPlaneTile#*$@S@CGruntzMgr#I#I#I#:argument:3/via:-[1]	call	call SetMainPlaneTile(CGruntzMgr *, i32, i32, i32):argument:3 via -[1]	i32	1	1	src/Gruntz/TileTriggerSwitchLogic.cpp	1		0	813e9b69d859	pending	
 index:c:@S@CBrickStack@FI@m_revealedToPlayer	index	index CBrickStack::m_revealedToPlayer		0,1,2,3	20	src/Gruntz/TileTriggerSwitchLogic.cpp	2		0	a4f1c3b50560	keep	four saved fields, one a player
@@ -6500,11 +6446,11 @@ call:c:@S@CGameObject@F@SetScore#I#:argument:1	call	call CGameObject::SetScore(i
 call:c:@S@CGrunt@F@Place#*$@S@CTriggerMgr#I#I#$@E@PickupType#S2_#I#$@E@EnemyAiType#I#I#I#*$@S@tagRECT#$@E@GruntEntranceMode#:argument:10	call	call CGrunt::Place(class CTriggerMgr *, i32, i32, PickupType, PickupType, i32, EnemyAiType, i32, i32, i32, RECT *, GruntEntranceMode):argument:10	i32	0	1	src/Gruntz/TriggerMgr.cpp	1		0	9d619a2a47b5	keep	no defender pickup, radius or queue position; CGrunt::Place owns the parameters
 call:c:@S@CGrunt@F@Place#*$@S@CTriggerMgr#I#I#$@E@PickupType#S2_#I#$@E@EnemyAiType#I#I#I#*$@S@tagRECT#$@E@GruntEntranceMode#:argument:8	call	call CGrunt::Place(class CTriggerMgr *, i32, i32, PickupType, PickupType, i32, EnemyAiType, i32, i32, i32, RECT *, GruntEntranceMode):argument:8	i32	0	1	src/Gruntz/TriggerMgr.cpp	1		0	d0f777d12e2d	keep	no defender pickup, radius or queue position; CGrunt::Place owns the parameters
 call:c:@S@CGrunt@F@Place#*$@S@CTriggerMgr#I#I#$@E@PickupType#S2_#I#$@E@EnemyAiType#I#I#I#*$@S@tagRECT#$@E@GruntEntranceMode#:argument:9	call	call CGrunt::Place(class CTriggerMgr *, i32, i32, PickupType, PickupType, i32, EnemyAiType, i32, i32, i32, RECT *, GruntEntranceMode):argument:9	i32	0	1	src/Gruntz/TriggerMgr.cpp	1		0	265121c17c8e	keep	no defender pickup, radius or queue position; CGrunt::Place owns the parameters
-call:c:@S@CGruntzCmdMgr@F@EnqueueMulti#I#C#c#*c#C#S#S#C#:argument:6	call	call CGruntzCmdMgr::EnqueueMulti(b32, char, u8, u8 *, char, i16, i16, char):argument:6	i16	0	1	src/Gruntz/TriggerMgr.cpp	1		0	1b79b2878276	keep	no target, no pickup and schedule slot 0: the command has no value for them
-call:c:@S@CGruntzCmdMgr@F@EnqueueMulti#I#C#c#*c#C#S#S#C#:argument:7	call	call CGruntzCmdMgr::EnqueueMulti(b32, char, u8, u8 *, char, i16, i16, char):argument:7	i16	0	1	src/Gruntz/TriggerMgr.cpp	1		0	d0d9ee6e34c9	keep	no target, no pickup and schedule slot 0: the command has no value for them
-call:c:@S@CGruntzCmdMgr@F@EnqueueMulti#I#C#c#*c#C#S#S#C#:argument:8	call	call CGruntzCmdMgr::EnqueueMulti(b32, char, u8, u8 *, char, i16, i16, char):argument:8	char	0	4	src/Gruntz/TriggerMgr.cpp	1		0	ef2a202d1798	keep	no target, no pickup and schedule slot 0: the command has no value for them
-call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#C#C#C#S#S#C#C#:argument:7	call	call CGruntzCmdMgr::EnqueueSingle(b32, char, char, char, i16, i16, char, char):argument:7	char	0	12	src/Gruntz/TriggerMgr.cpp	4		0	cc0e04372bb1	keep	no target, no pickup and schedule slot 0: the command has no value for them
-call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#C#C#C#S#S#C#C#:argument:8	call	call CGruntzCmdMgr::EnqueueSingle(b32, char, char, char, i16, i16, char, char):argument:8	char	0	13	src/Gruntz/TriggerMgr.cpp	3		0	8ae5fe8c3fbc	keep	no target, no pickup and schedule slot 0: the command has no value for them
+call:c:@S@CGruntzCmdMgr@F@EnqueueMulti#I#c#c#*c#c#s#s#c#:argument:6	call	call CGruntzCmdMgr::EnqueueMulti(b32, u8, u8, u8 *, u8, u16, u16, u8):argument:6	u16	0	1	src/Gruntz/TriggerMgr.cpp	1		0	1f973c7c2b61	pending	
+call:c:@S@CGruntzCmdMgr@F@EnqueueMulti#I#c#c#*c#c#s#s#c#:argument:7	call	call CGruntzCmdMgr::EnqueueMulti(b32, u8, u8, u8 *, u8, u16, u16, u8):argument:7	u16	0	1	src/Gruntz/TriggerMgr.cpp	1		0	f5901fcb3bc7	pending	
+call:c:@S@CGruntzCmdMgr@F@EnqueueMulti#I#c#c#*c#c#s#s#c#:argument:8	call	call CGruntzCmdMgr::EnqueueMulti(b32, u8, u8, u8 *, u8, u16, u16, u8):argument:8	u8	0	4	src/Gruntz/TriggerMgr.cpp	1		0	4c68eb5815a4	pending	
+call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#c#c#c#s#s#c#c#:argument:7	call	call CGruntzCmdMgr::EnqueueSingle(b32, u8, u8, u8, u16, u16, u8, u8):argument:7	u8	0	11	src/Gruntz/TriggerMgr.cpp	3	PICKUP_NONE=0	1	fcbcb782751d	pending	
+call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#c#c#c#s#s#c#c#:argument:8	call	call CGruntzCmdMgr::EnqueueSingle(b32, u8, u8, u8, u16, u16, u8, u8):argument:8	u8	0	13	src/Gruntz/TriggerMgr.cpp	3		0	4370889975b6	pending	
 call:c:@S@CLightFx@F@Activate#*1C#S0_#I#I#:argument:3	call	call CLightFx::Activate(const char *, const char *, i32, b32):argument:3	i32	3	1	src/Gruntz/TriggerMgr.cpp	1		1	1f8175689943	named	LMCT_BLACK in Projectile.cpp; the 3 of the other file is LMCT_BLUE
 call:c:@S@CPlay@F@LoadCursorSprites#I#I#:argument:1	call	call CPlay::LoadCursorSprites(i32, b32):argument:1	i32	0	15	src/Gruntz/TriggerMgr.cpp	3		0	f3c1265b3c5d	enum:ToolCursorId	0 is CURSOR_POINTER; the enum is local to Play.cpp, see the move proposal
 call:c:@S@CPlay@F@SetCameraPosition#I#I#:argument:1/via:+[1]//[1]	call	call CPlay::SetCameraPosition(i32, i32):argument:1 via +[1]//[1]	i32	2	1	src/Gruntz/TriggerMgr.cpp	1		0	f60739d6efa6	arithmetic	midpoint of the selection box
@@ -6791,40 +6737,36 @@ value:c:VoiceManager.cpp@S@CVoiceManager@F@SelectVoiceVariant#I#I#@tries	value	v
 value:c:VoiceManager.cpp@S@CVoiceManager@F@SelectVoiceVariant#I#I#@variantCount	value	value SelectVoiceVariant::variantCount	i32	0	1	src/Gruntz/VoiceManager.cpp	1		0	bbedd537b4d1	auto:zero-count-compare	
 value:c:VoiceManager.cpp@S@CVoiceManager@F@SelectVoiceVariant#I#I#@variantCount/via:+[1]	value	value SelectVoiceVariant::variantCount via +[1]	i32	1	1	src/Gruntz/VoiceManager.cpp	1		0	71857cced602	pending	
 value:c:VoiceManager.cpp@S@CVoiceManager@F@SelectVoiceVariant#I#I#@voiceGroup	value	value SelectVoiceVariant::voiceGroup	i32	0	1	src/Gruntz/VoiceManager.cpp	1		0	6da6403ae5e8	pending	
-call:c:@F@GetCurrentDirectoryA:argument:1	call	call GetCurrentDirectoryA(DWORD, LPSTR):argument:1	DWORD	255	1	src/Gruntz/WinAPICdRom.cpp	1	GRUNTZ_PATH_BUFFER_MAX_CHARS=255	1	c4810c5a1add	pending	
-extent:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@drivePath	extent	extent CheckCdRomRegistry::drivePath	char[32]	32	1	src/Gruntz/WinAPICdRom.cpp	1		0	c8d9ea75e5b2	pending	
-extent:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@sDir	extent	extent CheckCdRomRegistry::sDir	char[256]	256	1	src/Gruntz/WinAPICdRom.cpp	1		0	f3d897c053cd	pending	
-extent:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@sDrive	extent	extent CheckCdRomRegistry::sDrive	char[32]	32	1	src/Gruntz/WinAPICdRom.cpp	1		0	ec4a5d9ddebd	pending	
-extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@drivePath	extent	extent GetGruntzDriveLetter::drivePath	char[32]	32	1	src/Gruntz/WinAPICdRom.cpp	1		0	d07e0184f139	pending	
-extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@drivePathScan	extent	extent GetGruntzDriveLetter::drivePathScan	char[256]	256	1	src/Gruntz/WinAPICdRom.cpp	1		0	b5ceed14afc6	pending	
-extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@exePath	extent	extent GetGruntzDriveLetter::exePath	char[256]	256	1	src/Gruntz/WinAPICdRom.cpp	1		0	6b02ddcee270	pending	
-extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@value	extent	extent GetGruntzDriveLetter::value	char[32]	32	1	src/Gruntz/WinAPICdRom.cpp	1		0	91b9a58123af	pending	
-index:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@sDir	index	index CheckCdRomRegistry::sDir		0,3	2	src/Gruntz/WinAPICdRom.cpp	1		0	dfe5ee12fc54	pending	
+call:c:@F@GetCurrentDirectoryA:argument:1	call	call GetCurrentDirectoryA(DWORD, LPSTR):argument:1	DWORD	255	1	src/Gruntz/WinAPICdRom.cpp	1	GRUNTZ_PATH_BUFFER_MAX_CHARS=255	1	c4810c5a1add	count/size	buffer size less the terminator
+extent:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@drivePath	extent	extent CheckCdRomRegistry::drivePath	char[32]	32	1	src/Gruntz/WinAPICdRom.cpp	1		0	c8d9ea75e5b2	count/size	text buffer
+extent:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@sDir	extent	extent CheckCdRomRegistry::sDir	char[256]	256	1	src/Gruntz/WinAPICdRom.cpp	1		0	f3d897c053cd	count/size	text buffer
+extent:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@sDrive	extent	extent CheckCdRomRegistry::sDrive	char[32]	32	1	src/Gruntz/WinAPICdRom.cpp	1		0	ec4a5d9ddebd	count/size	text buffer
+extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@drivePath	extent	extent GetGruntzDriveLetter::drivePath	char[32]	32	1	src/Gruntz/WinAPICdRom.cpp	1		0	d07e0184f139	count/size	text buffer
+extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@exePath	extent	extent GetGruntzDriveLetter::exePath	char[256]	256	1	src/Gruntz/WinAPICdRom.cpp	1		0	6b02ddcee270	count/size	text buffer
+extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@sDir	extent	extent GetGruntzDriveLetter::sDir	char[256]	256	1	src/Gruntz/WinAPICdRom.cpp	1		0	a824e35a5497	pending	
+extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@sDrive	extent	extent GetGruntzDriveLetter::sDrive	char[32]	32	1	src/Gruntz/WinAPICdRom.cpp	1		0	52fe3d7b38c2	pending	
+index:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@sDir	index	index CheckCdRomRegistry::sDir		0,3	2	src/Gruntz/WinAPICdRom.cpp	1		0	dfe5ee12fc54	arithmetic	cuts the directory to its root, X:\
 index:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@sDrive	index	index CheckCdRomRegistry::sDrive		0	3	src/Gruntz/WinAPICdRom.cpp	1		0	3f6263aa756e	auto:index-zero	
-index:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@value	index	index GetGruntzDriveLetter::value		0	3	src/Gruntz/WinAPICdRom.cpp	1		0	1157e469b986	auto:index-zero	
-nodest:WinAPICdRom.cpp:CheckCdRomRegistry():comparison-or-bound	nodest	CheckCdRomRegistry(): comparison-or-bound		20	1	src/Gruntz/WinAPICdRom.cpp	1		0	9302f3a91b82	pending	
-nodest:WinAPICdRom.cpp:GetGruntzDriveLetter():comparison-or-bound	nodest	GetGruntzDriveLetter(): comparison-or-bound		20	1	src/Gruntz/WinAPICdRom.cpp	1		0	b7e4d34d1307	pending	
-nodest:WinAPICdRom.cpp:GetGruntzDriveLetter():trivial-function-literal	nodest	GetGruntzDriveLetter(): trivial-function-literal		0	1	src/Gruntz/WinAPICdRom.cpp	1		0	8201d1981cc8	pending	
-operand(<):c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@i	operand(<)	operand(<) CheckCdRomRegistry::i	i32	26	1	src/Gruntz/WinAPICdRom.cpp	1		0	46ba870b737d	pending	
-return:c:@F@GetGruntzDriveLetter#	return	return GetGruntzDriveLetter()	char	0	1	src/Gruntz/WinAPICdRom.cpp	1		0	d9ef2122579e	pending	
-value:c:@g_cdDriveLetter	value	value g_cdDriveLetter	char	0	1	src/Gruntz/WinAPICdRom.cpp	1		0	d41d70260943	pending	
-value:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@bufsize	value	value CheckCdRomRegistry::bufsize	DWORD	30	1	src/Gruntz/WinAPICdRom.cpp	1		0	dff00c7e4713	pending	
-value:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@cdDrive	value	value CheckCdRomRegistry::cdDrive	char	0	1	src/Gruntz/WinAPICdRom.cpp	1		0	3be4bdcf0f7f	pending	
+index:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@sDrive	index	index GetGruntzDriveLetter::sDrive		0	3	src/Gruntz/WinAPICdRom.cpp	1		0	1ef9b484ddb6	auto:index-zero	
+nodest:WinAPICdRom.cpp:CheckCdRomRegistry():comparison-or-bound	nodest	CheckCdRomRegistry(): comparison-or-bound		20	1	src/Gruntz/WinAPICdRom.cpp	1		0	9302f3a91b82	keep	the surviving launcher source has the same plain 20
+nodest:WinAPICdRom.cpp:GetGruntzDriveLetter():comparison-or-bound	nodest	GetGruntzDriveLetter(): comparison-or-bound		20	1	src/Gruntz/WinAPICdRom.cpp	1		0	b7e4d34d1307	keep	the surviving launcher source has the same plain 20
+operand(<):c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@i	operand(<)	operand(<) CheckCdRomRegistry::i	i32	26	1	src/Gruntz/WinAPICdRom.cpp	1		0	46ba870b737d	count/size	done: PLAYER_SLOT_COUNT, 16 mask bits or 26 letters
+return:c:@F@CheckCdRomRegistry#	return	return CheckCdRomRegistry()	char	0	1	src/Gruntz/WinAPICdRom.cpp	1		0	616a403a2f73	pending	
+return:c:@F@GetGruntzDriveLetter#	return	return GetGruntzDriveLetter()	char	0	1	src/Gruntz/WinAPICdRom.cpp	1		0	d9ef2122579e	keep	no drive
+value:c:@g_cdDriveLetter	value	value g_cdDriveLetter	char	0	1	src/Gruntz/WinAPICdRom.cpp	1		0	d41d70260943	keep	no letter yet
+value:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@bufsize	value	value CheckCdRomRegistry::bufsize	DWORD	30	1	src/Gruntz/WinAPICdRom.cpp	1		0	dff00c7e4713	count/size	a little below the buffer's 32
 value:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@i	value	value CheckCdRomRegistry::i	i32	0	1	src/Gruntz/WinAPICdRom.cpp	1		0	44c1a2b2ffaf	auto:loop-counter	
-value:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@valueSize	value	value GetGruntzDriveLetter::valueSize	DWORD	30	1	src/Gruntz/WinAPICdRom.cpp	1		0	55f300fff091	pending	
-value:c:WinAPICdRom.cpp@F@IsGruntzCDInAnyDrive#@letter	value	value IsGruntzCDInAnyDrive::letter	char	0	1	src/Gruntz/WinAPICdRom.cpp	1		0	717f40190fe7	pending	
-call:c:@F@GetFileVersionInfoA:argument:2	call	call GetFileVersionInfoA(LPSTR, DWORD, DWORD, LPVOID):argument:2	DWORD	0	1	src/Gruntz/WinMain.cpp	1		0	e2a475f1a58c	pending	
-call:c:@F@GetModuleFileNameA:argument:3	call	call GetModuleFileNameA(HMODULE, LPSTR, DWORD):argument:3	DWORD	254	1	src/Gruntz/WinMain.cpp	1		0	52df9e3f9c4e	pending	
-call:c:@S@CGruntzApp@F@Init#*$@S@HINSTANCE__#*C#S2_#S2_#I#I#I#:argument:5	call	call CGruntzApp::Init(HINSTANCE, char *, char *, char *, i32, i32, i32):argument:5	i32	0	1	src/Gruntz/WinMain.cpp	1		0	23b5a63281e9	pending	
-extent:c:WinMain.cpp@F@WinMain@szModulePath	extent	extent WinMain::szModulePath	char[254]	254	1	src/Gruntz/WinMain.cpp	1		0	2a4c7d71e941	pending	
-nodest:WinMain.cpp:WinMain(HINSTANCE, HINSTANCE, LPSTR, i32):bitwise-or-packing	nodest	WinMain(HINSTANCE, HINSTANCE, LPSTR, i32): bitwise-or-packing		2147483648	3	src/Gruntz/WinMain.cpp	1		0	d92a0265713a	pending	
+value:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@bufsize	value	value GetGruntzDriveLetter::bufsize	DWORD	30	1	src/Gruntz/WinAPICdRom.cpp	1		0	6719a6669798	pending	
+value:c:WinAPICdRom.cpp@F@IsGruntzCDInAnyDrive#@cdDrive	value	value IsGruntzCDInAnyDrive::cdDrive	char	0	1	src/Gruntz/WinAPICdRom.cpp	1		0	a460169271eb	pending	
+call:c:@F@GetFileVersionInfoA:argument:2	call	call GetFileVersionInfoA(LPSTR, DWORD, DWORD, LPVOID):argument:2	DWORD	0	1	src/Gruntz/WinMain.cpp	1		0	e2a475f1a58c	keep	the SDK's ignored handle
+call:c:@F@GetModuleFileNameA:argument:3	call	call GetModuleFileNameA(HMODULE, LPSTR, DWORD):argument:3	DWORD	254	1	src/Gruntz/WinMain.cpp	1		0	52df9e3f9c4e	count/size	done: decimal, a little below the buffer's 256
+extent:c:WinMain.cpp@F@WinMain@szModulePath	extent	extent WinMain::szModulePath	char[256]	256	1	src/Gruntz/WinMain.cpp	1		0	48efeee5afa4	count/size	done: 256 with the limit 254
 operand(>):c:@F@GetModuleFileNameA	operand(>)	operand(>) GetModuleFileNameA(HMODULE, LPSTR, DWORD)	DWORD	0	1	src/Gruntz/WinMain.cpp	1		0	64c4cead246c	auto:sign-test	
-return:c:@F@WinMain	return	return WinMain(HINSTANCE, HINSTANCE, LPSTR, i32)	i32	0	5	src/Gruntz/WinMain.cpp	1		0	a32ede7d38be	pending	
-value:c:@F@ExistProcess#*1C#I#**v#	value	value ExistProcess(const char *, int, HANDLE *)	BOOL	0	1	src/Gruntz/WinMain.cpp	1		0	2d4010305594	auto:proven-replacement	
-value:c:@F@StartUpPrompt#*$@S@HWND__#	value	value StartUpPrompt(HWND__ *)	i32	0	1	src/Gruntz/WinMain.cpp	1		0	51ee18fd86a9	pending	
-value:c:@S@CGruntzApp@F@Init#*$@S@HINSTANCE__#*C#S2_#S2_#I#I#I#	value	value CGruntzApp::Init(HINSTANCE, char *, char *, char *, i32, i32, i32)	i32	0	1	src/Gruntz/WinMain.cpp	1		0	4e734497b55b	pending	
-value:c:WinMain.cpp@F@WinMain@bAdvanced	value	value WinMain::bAdvanced	i32	0,1	11	src/Gruntz/WinMain.cpp	1		0	09c1ed9b3fd9	pending	
-value:c:WinMain.cpp@F@WinMain@nDlgResult	value	value WinMain::nDlgResult	i32	0	1	src/Gruntz/WinMain.cpp	1		0	9a96442ee480	pending	
+return:c:@F@WinMain	return	return WinMain(HINSTANCE, HINSTANCE, LPSTR, int)	int	0	5	src/Gruntz/WinMain.cpp	1		0	a32ede7d38be	keep	exit code
+value:c:@g_buildNumber	value	value g_buildNumber	i32	0	1	src/Gruntz/WinMain.cpp	1		0	0a37899d5f3d	pending	
+value:c:@g_versionMajor	value	value g_versionMajor	i32	0	1	src/Gruntz/WinMain.cpp	1		0	856dffd4f527	keep	version numbers; the middle one is printed only when it is not 0
+value:c:@g_versionMinor	value	value g_versionMinor	i32	0	1	src/Gruntz/WinMain.cpp	1		0	f2e366285fe5	keep	version numbers; the middle one is printed only when it is not 0
+value:c:WinMain.cpp@F@WinMain@nDlgResult	value	value WinMain::nDlgResult	int	0	1	src/Gruntz/WinMain.cpp	1		0	9a96442ee480	keep	EndDialog(hWnd, 0) is Cancel; the test needs the local, which retail compares with a register
 call:c:@S@CAmbientSound@F@FadePlayback#I#I#I#:argument:2	call	call CAmbientSound::FadePlayback(b32, i32, i32):argument:2	i32	0,100	4	src/Gruntz/WorldSoundSet.cpp	1		0	db5a85f3425c	pending	
 call:c:@S@CAmbientSound@F@FadePlayback#I#I#I#:argument:3	call	call CAmbientSound::FadePlayback(b32, i32, i32):argument:3	i32	1000	2	src/Gruntz/WorldSoundSet.cpp	1		0	a5b848f73e6c	pending	
 call:c:@S@CAmbientSound@F@SetVolumeLevel#I#I#I#:argument:1	call	call CAmbientSound::SetVolumeLevel(i32, i32, b32):argument:1	i32	0,100	3	src/Gruntz/WorldSoundSet.cpp	1		0	945652db4243	pending	
