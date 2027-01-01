@@ -2476,19 +2476,15 @@ b32 CGrunt::BeginPickupAnimation(
         if (type >= PICKUP_EQUIPPABLE_FIRST && type <= PICKUP_EQUIPPABLE_LAST
             && type != PICKUP_WARPSTONE) {
             g_gameReg->GetGameStats()->m_toolzCollected++;
-            g_gameReg->GetGameStats()
-                ->m_toolPickupsByPlayer[m_playerIndex][IDX(type) - IDX(PICKUP_BOMB)]++;
+            g_gameReg->GetGameStats()->RecordToolPickup(m_playerIndex, type);
         } else if (type >= PICKUP_TOYZ_FIRST && type <= PICKUP_TOYZ_LAST) {
             g_gameReg->GetGameStats()->m_toyzCollected++;
-            g_gameReg->GetGameStats()
-                ->m_toyPickupsByPlayer[m_playerIndex][IDX(type) - IDX(PICKUP_BABYWALKER)]++;
+            g_gameReg->GetGameStats()->RecordToyPickup(m_playerIndex, type);
         } else if (type >= PICKUP_TIMEDPOWERUP_FIRST && type <= PICKUP_TIMEDPOWERUP_LAST) {
             g_gameReg->GetGameStats()->m_powerupzCollected++;
-            g_gameReg->GetGameStats()
-                ->m_timedPowerupPickupsByPlayer[m_playerIndex][IDX(type) - IDX(PICKUP_GHOST)]++;
+            g_gameReg->GetGameStats()->RecordTimedPowerupPickup(m_playerIndex, type);
         } else if (type >= PICKUP_CURSEZ_FIRST && type <= PICKUP_CURSEZ_LAST) {
-            g_gameReg->GetGameStats()
-                ->m_cursePickupsByPlayer[m_playerIndex][IDX(type) - IDX(PICKUP_RANDOMCOLORZ)]++;
+            g_gameReg->GetGameStats()->RecordCursePickup(m_playerIndex, type);
         }
     }
 
@@ -2646,12 +2642,10 @@ b32 CGrunt::BeginPickupAnimation(
                 if (n >= PICKUP_EQUIPPABLE_FIRST && n <= PICKUP_EQUIPPABLE_LAST
                     && n != PICKUP_WARPSTONE) {
                     g_gameReg->GetGameStats()->m_toolzCollected++;
-                    g_gameReg->GetGameStats()
-                        ->m_toolPickupsByPlayer[m_playerIndex][IDX(n) - IDX(PICKUP_BOMB)]++;
+                    g_gameReg->GetGameStats()->RecordToolPickup(m_playerIndex, n);
                 } else if (n >= PICKUP_TOYZ_FIRST && n <= PICKUP_TOYZ_LAST) {
                     g_gameReg->GetGameStats()->m_toyzCollected++;
-                    g_gameReg->GetGameStats()
-                        ->m_toyPickupsByPlayer[m_playerIndex][IDX(n) - IDX(PICKUP_BABYWALKER)]++;
+                    g_gameReg->GetGameStats()->RecordToyPickup(m_playerIndex, n);
                 }
             }
             switch (n) {

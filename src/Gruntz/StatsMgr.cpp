@@ -9,19 +9,21 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
+#include <Gruntz/QuestLevel.h>
 #include <Gruntz/SerialArchive.h>
 #include <Io/FileMem.h>
 
 #include <stddef.h>
 
-DATA(0x001eab40)
-const float g_zeroF = 0.0f;
+static inline i32 AreaFirstIndex(i32 levelNumber) {
+    return (levelNumber - 1) / QUESTLEVEL_PER_AREA * QUESTLEVEL_PER_AREA;
+}
 
 RVA(0x000fc9c0, 0x17)
-i32 CStatsMgr::ResetWithLevelRecords(QuestLevelStats* levelRecords) {
+b32 CStatsMgr::Init(QuestLevelStats* levelRecords) {
     Reset();
     m_levelRecords = levelRecords;
-    return 1;
+    return true;
 }
 
 RVA(0x000fc9f0, 0x5)
@@ -55,22 +57,22 @@ void CStatsMgr::Reset() {
         m_gruntzSpawnedByPlayer[i] = 0;
     }
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        for (i32 pickup = 0; pickup < 22; ++pickup) {
+        for (i32 pickup = 0; pickup < STATS_TOOL_COUNT; ++pickup) {
             m_toolPickupsByPlayer[i][pickup] = 0;
         }
     }
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        for (i32 pickup = 0; pickup < 10; ++pickup) {
+        for (i32 pickup = 0; pickup < STATS_TOY_COUNT; ++pickup) {
             m_toyPickupsByPlayer[i][pickup] = 0;
         }
     }
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        for (i32 pickup = 0; pickup < 7; ++pickup) {
+        for (i32 pickup = 0; pickup < STATS_TIMED_POWERUP_COUNT; ++pickup) {
             m_timedPowerupPickupsByPlayer[i][pickup] = 0;
         }
     }
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        for (i32 pickup = 0; pickup < 4; ++pickup) {
+        for (i32 pickup = 0; pickup < STATS_CURSE_COUNT; ++pickup) {
             m_cursePickupsByPlayer[i][pickup] = 0;
         }
     }
@@ -79,13 +81,13 @@ void CStatsMgr::Reset() {
 RVA(0x000fcad0, 0x53)
 void CStatsMgr::SetLevel(i32 levelNumber) {
     m_levelNumber = levelNumber;
-    if (levelNumber > 0x24) {
+    if (levelNumber > IDX(QUESTLEVEL_LAST)) {
         m_currentAreaComplete = false;
         return;
     }
-    i32 areaFirstIndex = (levelNumber - 1) / 4 * 4;
+    i32 areaFirstIndex = AreaFirstIndex(levelNumber);
     b32 areaComplete = true;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         if (m_levelRecords[i].m_completed == false) {
             areaComplete = false;
         }
@@ -103,21 +105,22 @@ void CStatsMgr::RecordFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerI
 
 RVA(0x000fcb90, 0x12)
 void CStatsMgr::ClearFlagCaptures() {
-    for (i32 i = 0; i < PLAYER_SLOT_COUNT * PLAYER_SLOT_COUNT; i++) {
-        (&m_flagCapturesByPlayer[0][0])[i] = 0;
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+        for (i32 j = 0; j < PLAYER_SLOT_COUNT; j++) {
+            m_flagCapturesByPlayer[i][j] = 0;
+        }
     }
 }
 
 RVA(0x000fcbc0, 0x3a)
-i32 CStatsMgr::CountAllFlagCaptures(i32 validatedPlayerIndex) {
-    if (validatedPlayerIndex < 0 || validatedPlayerIndex > PLAYER_SLOT_COUNT) {
+i32 CStatsMgr::CountAllFlagCaptures(i32 playerIndex) {
+    if (playerIndex < 0 || playerIndex > PLAYER_SLOT_COUNT) {
         return 0;
     }
     i32 sum = 0;
-    i32* capture = &m_flagCapturesByPlayer[0][0];
-    for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
-        for (i32 flagOwnerIndex = 0; flagOwnerIndex < PLAYER_SLOT_COUNT; flagOwnerIndex++) {
-            sum += *capture++;
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+        for (i32 j = 0; j < PLAYER_SLOT_COUNT; j++) {
+            sum += m_flagCapturesByPlayer[i][j];
         }
     }
     return sum;
@@ -142,100 +145,100 @@ void CStatsMgr::IncreaseKillz(i32 killerPlayerIndex, i32 victimPlayerIndex) {
 
 RVA(0x000fcc90, 0xf)
 void CStatsMgr::ResetKillz() {
-    for (i32 i = 0; i < PLAYER_SLOT_COUNT * PLAYER_SLOT_COUNT; i++) {
-        (&m_killsByPlayer[0][0])[i] = 0;
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+        for (i32 j = 0; j < PLAYER_SLOT_COUNT; j++) {
+            m_killsByPlayer[i][j] = 0;
+        }
     }
 }
 
 RVA(0x000fccb0, 0x21)
 i32 CStatsMgr::GetKillz(i32 playerIndex) {
     i32 sum = 0;
-    i32* kills = m_killsByPlayer[playerIndex];
-    for (i32 opponentIndex = 0; opponentIndex < PLAYER_SLOT_COUNT; opponentIndex++) {
-        sum += *kills++;
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+        sum += m_killsByPlayer[playerIndex][i];
     }
     return sum;
 }
 
 RVA(0x000fccf0, 0x57)
-i32 CStatsMgr::IsGamePerfect() {
-    i32 levelIndex = 0;
-    QuestLevelStats* levelStats = m_levelRecords;
-    for (; levelIndex < 0x20; levelIndex++, levelStats++) {
+b32 CStatsMgr::IsGamePerfect() {
+    for (i32 i = 0; i < IDX(QUESTLEVEL_CAMPAIGN_LAST); i++) {
+        QuestLevelStats* levelStats = &m_levelRecords[i];
         if (levelStats->m_completed == false) {
-            return 0;
+            return false;
         }
         if (levelStats->m_warpLetterFound == false) {
-            return 0;
+            return false;
         }
         if (levelStats->m_toolzCollected < levelStats->m_toolzAvailable) {
-            return 0;
+            return false;
         }
         if (levelStats->m_toyzCollected < levelStats->m_toyzAvailable) {
-            return 0;
+            return false;
         }
         if (levelStats->m_powerupzCollected < levelStats->m_powerupzAvailable) {
-            return 0;
+            return false;
         }
         if (levelStats->m_secretsFound < levelStats->m_secretsAvailable) {
-            return 0;
+            return false;
         }
         if (levelStats->m_coinsCollected < levelStats->m_coinsAvailable) {
-            return 0;
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000fcd70, 0x61)
-i32 CStatsMgr::IsLevelPerfect(i32 unused) {
+b32 CStatsMgr::IsLevelPerfect(i32 unused) {
     if (m_warpLetterFound == false) {
-        return 0;
+        return false;
     }
     if (m_toyzAvailable > m_toyzCollected) {
-        return 0;
+        return false;
     }
     if (m_toolzAvailable > m_toolzCollected) {
-        return 0;
+        return false;
     }
     if (m_powerupzAvailable > m_powerupzCollected) {
-        return 0;
+        return false;
     }
     if (m_secretsAvailable > m_secretsFound) {
-        return 0;
+        return false;
     }
     return m_coinsAvailable <= m_coinsCollected;
 }
 
 RVA(0x000fce00, 0x56)
 float CStatsMgr::CurrentAreaCoinRatio() {
-    float availableCoins = g_zeroF;
-    float collectedCoins = g_zeroF;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = 0; i < 4; i++) {
+    float availableCoins = 0.0f;
+    float collectedCoins = 0.0f;
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = 0; i < QUESTLEVEL_PER_AREA; i++) {
         availableCoins += m_levelRecords[areaFirstIndex + i].m_coinsAvailable;
         collectedCoins += m_levelRecords[areaFirstIndex + i].m_coinsCollected;
     }
-    if (g_zeroF == availableCoins) {
-        return g_zeroF;
+    if (0.0f == availableCoins) {
+        return 0.0f;
     }
     return collectedCoins / availableCoins;
 }
 
 RVA(0x000fce80, 0x32)
-i32 CStatsMgr::GotAllWarpLetters() {
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = 0; i < 4; i++) {
+b32 CStatsMgr::GotAllWarpLetters() {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = 0; i < QUESTLEVEL_PER_AREA; i++) {
         if (m_levelRecords[areaFirstIndex + i].m_warpLetterFound == false) {
-            return 0;
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000fced0, 0x31)
-i32 CStatsMgr::GotWarpLetter(i32 letterIndex) {
-    i32 levelIndex = letterIndex + (m_levelNumber - 1) / 4 * 4;
+b32 CStatsMgr::GotWarpLetter(i32 letterIndex) {
+    i32 levelIndex = letterIndex + AreaFirstIndex(m_levelNumber);
     if (levelIndex == m_levelNumber - 1) {
         return m_warpLetterFound;
     }
@@ -246,8 +249,8 @@ i32 CStatsMgr::GotWarpLetter(i32 letterIndex) {
 RVA(0x000fcf20, 0x37)
 i32 CStatsMgr::GetToyzArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_toyzCollected;
     }
     return sum;
@@ -256,8 +259,8 @@ i32 CStatsMgr::GetToyzArea() {
 RVA(0x000fcf70, 0x37)
 i32 CStatsMgr::GetPossibleToyzArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_toyzAvailable;
     }
     return sum;
@@ -266,8 +269,8 @@ i32 CStatsMgr::GetPossibleToyzArea() {
 RVA(0x000fcfc0, 0x37)
 i32 CStatsMgr::GetToolzArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_toolzCollected;
     }
     return sum;
@@ -276,8 +279,8 @@ i32 CStatsMgr::GetToolzArea() {
 RVA(0x000fd010, 0x37)
 i32 CStatsMgr::GetPossibleToolzArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_toolzAvailable;
     }
     return sum;
@@ -286,8 +289,8 @@ i32 CStatsMgr::GetPossibleToolzArea() {
 RVA(0x000fd060, 0x37)
 i32 CStatsMgr::GetPowerupzArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_powerupzCollected;
     }
     return sum;
@@ -296,8 +299,8 @@ i32 CStatsMgr::GetPowerupzArea() {
 RVA(0x000fd0b0, 0x37)
 i32 CStatsMgr::GetPossiblePowerupzArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_powerupzAvailable;
     }
     return sum;
@@ -306,8 +309,8 @@ i32 CStatsMgr::GetPossiblePowerupzArea() {
 RVA(0x000fd100, 0x37)
 i32 CStatsMgr::GetSecretzArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_secretsFound;
     }
     return sum;
@@ -316,8 +319,8 @@ i32 CStatsMgr::GetSecretzArea() {
 RVA(0x000fd150, 0x37)
 i32 CStatsMgr::GetPossibleSecretzArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_secretsAvailable;
     }
     return sum;
@@ -326,8 +329,8 @@ i32 CStatsMgr::GetPossibleSecretzArea() {
 RVA(0x000fd1a0, 0x37)
 i32 CStatsMgr::GetCoinzArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_coinsCollected;
     }
     return sum;
@@ -336,8 +339,8 @@ i32 CStatsMgr::GetCoinzArea() {
 RVA(0x000fd1f0, 0x37)
 i32 CStatsMgr::GetPossibleCoinzArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_coinsAvailable;
     }
     return sum;
@@ -346,8 +349,8 @@ i32 CStatsMgr::GetPossibleCoinzArea() {
 RVA(0x000fd240, 0x37)
 i32 CStatsMgr::GetDeathzArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_gruntzLost;
     }
     return sum;
@@ -356,8 +359,8 @@ i32 CStatsMgr::GetDeathzArea() {
 RVA(0x000fd290, 0x37)
 i32 CStatsMgr::SumGruntzExitedForCurrentArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_gruntzExited;
     }
     return sum;
@@ -366,8 +369,8 @@ i32 CStatsMgr::SumGruntzExitedForCurrentArea() {
 RVA(0x000fd2e0, 0x37)
 i32 CStatsMgr::SumElapsedTimeForCurrentArea() {
     i32 sum = 0;
-    i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
-    for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
+    i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
+    for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {
         sum += m_levelRecords[i].m_elapsedTimeMs;
     }
     return sum;
@@ -397,125 +400,124 @@ void CStatsMgr::UpdateLevelStats(i32 levelNumber, b32 writeAvailableCounts) {
     }
 }
 
-// @early-stop
 RVA(0x000fd3f0, 0x425)
-i32 CStatsMgr::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) {
-    i32 i;
-    i32 r;
-    i32 c;
-    if (s == NULL) {
-        return 0;
+b32 CStatsMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
+    if (ar == NULL) {
+        return false;
     }
-    if (mode != SERIAL_SAVE) {
-        if (mode == SERIAL_LOAD) {
-            s->Read(&m_levelNumber, sizeof(m_levelNumber));
-            s->Read(&m_isCustomLevel, sizeof(m_isCustomLevel));
-            s->Read(&m_currentAreaComplete, sizeof(m_currentAreaComplete));
-            s->Read(&m_elapsedTimeMs, sizeof(m_elapsedTimeMs));
-            s->Read(&m_toyzCollected, sizeof(m_toyzCollected));
-            s->Read(&m_toolzCollected, sizeof(m_toolzCollected));
-            s->Read(&m_gruntzExited, sizeof(m_gruntzExited));
-            s->Read(&m_gruntzLost, sizeof(m_gruntzLost));
-            s->Read(&m_powerupzCollected, sizeof(m_powerupzCollected));
-            s->Read(&m_secretsFound, sizeof(m_secretsFound));
-            s->Read(&m_coinsCollected, sizeof(m_coinsCollected));
-            s->Read(&m_toyzAvailable, sizeof(m_toyzAvailable));
-            s->Read(&m_toolzAvailable, sizeof(m_toolzAvailable));
-            s->Read(&m_powerupzAvailable, sizeof(m_powerupzAvailable));
-            s->Read(&m_secretsAvailable, sizeof(m_secretsAvailable));
-            s->Read(&m_coinsAvailable, sizeof(m_coinsAvailable));
-            s->Read(&m_warpLetterFound, sizeof(m_warpLetterFound));
-            for (i = 0; i < 4; i++) {
-                s->Read(&m_gruntzSpawnedByPlayer[i], sizeof(m_gruntzSpawnedByPlayer[i]));
+    i32 i;
+    i32 j;
+    switch (mode) {
+        case SERIAL_SAVE:
+            ar->Write(&m_levelNumber, sizeof(m_levelNumber));
+            ar->Write(&m_isCustomLevel, sizeof(m_isCustomLevel));
+            ar->Write(&m_currentAreaComplete, sizeof(m_currentAreaComplete));
+            ar->Write(&m_elapsedTimeMs, sizeof(m_elapsedTimeMs));
+            ar->Write(&m_toyzCollected, sizeof(m_toyzCollected));
+            ar->Write(&m_toolzCollected, sizeof(m_toolzCollected));
+            ar->Write(&m_gruntzExited, sizeof(m_gruntzExited));
+            ar->Write(&m_gruntzLost, sizeof(m_gruntzLost));
+            ar->Write(&m_powerupzCollected, sizeof(m_powerupzCollected));
+            ar->Write(&m_secretsFound, sizeof(m_secretsFound));
+            ar->Write(&m_coinsCollected, sizeof(m_coinsCollected));
+            ar->Write(&m_toyzAvailable, sizeof(m_toyzAvailable));
+            ar->Write(&m_toolzAvailable, sizeof(m_toolzAvailable));
+            ar->Write(&m_powerupzAvailable, sizeof(m_powerupzAvailable));
+            ar->Write(&m_secretsAvailable, sizeof(m_secretsAvailable));
+            ar->Write(&m_coinsAvailable, sizeof(m_coinsAvailable));
+            ar->Write(&m_warpLetterFound, sizeof(m_warpLetterFound));
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                ar->Write(&m_gruntzSpawnedByPlayer[i], sizeof(m_gruntzSpawnedByPlayer[i]));
             }
-            for (r = 0; r < 4; r++) {
-                for (c = 0; c < 4; c++) {
-                    s->Read(&m_killsByPlayer[r][c], sizeof(m_killsByPlayer[r][c]));
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < PLAYER_SLOT_COUNT; j++) {
+                    ar->Write(&m_killsByPlayer[i][j], sizeof(m_killsByPlayer[i][j]));
                 }
             }
-            for (r = 0; r < 4; r++) {
-                for (c = 0; c < 4; c++) {
-                    s->Read(&m_flagCapturesByPlayer[r][c], sizeof(m_flagCapturesByPlayer[r][c]));
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < PLAYER_SLOT_COUNT; j++) {
+                    ar->Write(&m_flagCapturesByPlayer[i][j], sizeof(m_flagCapturesByPlayer[i][j]));
                 }
             }
-            for (r = 0; r < 4; r++) {
-                for (c = 0; c < 22; c++) {
-                    s->Read(&m_toolPickupsByPlayer[r][c], sizeof(m_toolPickupsByPlayer[0][0]));
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < STATS_TOOL_COUNT; j++) {
+                    ar->Write(&m_toolPickupsByPlayer[i][j], sizeof(m_toolPickupsByPlayer[i][j]));
                 }
             }
-            for (r = 0; r < 4; r++) {
-                for (c = 0; c < 10; c++) {
-                    s->Read(&m_toyPickupsByPlayer[r][c], sizeof(m_toyPickupsByPlayer[0][0]));
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < STATS_TOY_COUNT; j++) {
+                    ar->Write(&m_toyPickupsByPlayer[i][j], sizeof(m_toyPickupsByPlayer[i][j]));
                 }
             }
-            for (r = 0; r < 4; r++) {
-                for (c = 0; c < 7; c++) {
-                    s->Read(
-                        &m_timedPowerupPickupsByPlayer[r][c],
-                        sizeof(m_timedPowerupPickupsByPlayer[0][0])
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < STATS_TIMED_POWERUP_COUNT; j++) {
+                    ar->Write(
+                        &m_timedPowerupPickupsByPlayer[i][j],
+                        sizeof(m_timedPowerupPickupsByPlayer[i][j])
                     );
                 }
             }
-            for (r = 0; r < 4; r++) {
-                for (c = 0; c < 4; c++) {
-                    s->Read(&m_cursePickupsByPlayer[r][c], sizeof(m_cursePickupsByPlayer[0][0]));
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < STATS_CURSE_COUNT; j++) {
+                    ar->Write(&m_cursePickupsByPlayer[i][j], sizeof(m_cursePickupsByPlayer[i][j]));
                 }
             }
-        }
-    } else {
-        s->Write(&m_levelNumber, sizeof(m_levelNumber));
-        s->Write(&m_isCustomLevel, sizeof(m_isCustomLevel));
-        s->Write(&m_currentAreaComplete, sizeof(m_currentAreaComplete));
-        s->Write(&m_elapsedTimeMs, sizeof(m_elapsedTimeMs));
-        s->Write(&m_toyzCollected, sizeof(m_toyzCollected));
-        s->Write(&m_toolzCollected, sizeof(m_toolzCollected));
-        s->Write(&m_gruntzExited, sizeof(m_gruntzExited));
-        s->Write(&m_gruntzLost, sizeof(m_gruntzLost));
-        s->Write(&m_powerupzCollected, sizeof(m_powerupzCollected));
-        s->Write(&m_secretsFound, sizeof(m_secretsFound));
-        s->Write(&m_coinsCollected, sizeof(m_coinsCollected));
-        s->Write(&m_toyzAvailable, sizeof(m_toyzAvailable));
-        s->Write(&m_toolzAvailable, sizeof(m_toolzAvailable));
-        s->Write(&m_powerupzAvailable, sizeof(m_powerupzAvailable));
-        s->Write(&m_secretsAvailable, sizeof(m_secretsAvailable));
-        s->Write(&m_coinsAvailable, sizeof(m_coinsAvailable));
-        s->Write(&m_warpLetterFound, sizeof(m_warpLetterFound));
-        for (i = 0; i < 4; i++) {
-            s->Write(&m_gruntzSpawnedByPlayer[i], sizeof(m_gruntzSpawnedByPlayer[i]));
-        }
-        for (r = 0; r < 4; r++) {
-            for (c = 0; c < 4; c++) {
-                s->Write(&m_killsByPlayer[r][c], sizeof(m_killsByPlayer[r][c]));
+            break;
+        case SERIAL_LOAD:
+            ar->Read(&m_levelNumber, sizeof(m_levelNumber));
+            ar->Read(&m_isCustomLevel, sizeof(m_isCustomLevel));
+            ar->Read(&m_currentAreaComplete, sizeof(m_currentAreaComplete));
+            ar->Read(&m_elapsedTimeMs, sizeof(m_elapsedTimeMs));
+            ar->Read(&m_toyzCollected, sizeof(m_toyzCollected));
+            ar->Read(&m_toolzCollected, sizeof(m_toolzCollected));
+            ar->Read(&m_gruntzExited, sizeof(m_gruntzExited));
+            ar->Read(&m_gruntzLost, sizeof(m_gruntzLost));
+            ar->Read(&m_powerupzCollected, sizeof(m_powerupzCollected));
+            ar->Read(&m_secretsFound, sizeof(m_secretsFound));
+            ar->Read(&m_coinsCollected, sizeof(m_coinsCollected));
+            ar->Read(&m_toyzAvailable, sizeof(m_toyzAvailable));
+            ar->Read(&m_toolzAvailable, sizeof(m_toolzAvailable));
+            ar->Read(&m_powerupzAvailable, sizeof(m_powerupzAvailable));
+            ar->Read(&m_secretsAvailable, sizeof(m_secretsAvailable));
+            ar->Read(&m_coinsAvailable, sizeof(m_coinsAvailable));
+            ar->Read(&m_warpLetterFound, sizeof(m_warpLetterFound));
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                ar->Read(&m_gruntzSpawnedByPlayer[i], sizeof(m_gruntzSpawnedByPlayer[i]));
             }
-        }
-        for (r = 0; r < 4; r++) {
-            for (c = 0; c < 4; c++) {
-                s->Write(&m_flagCapturesByPlayer[r][c], sizeof(m_flagCapturesByPlayer[r][c]));
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < PLAYER_SLOT_COUNT; j++) {
+                    ar->Read(&m_killsByPlayer[i][j], sizeof(m_killsByPlayer[i][j]));
+                }
             }
-        }
-        for (r = 0; r < 4; r++) {
-            for (c = 0; c < 22; c++) {
-                s->Write(&m_toolPickupsByPlayer[r][c], sizeof(m_toolPickupsByPlayer[0][0]));
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < PLAYER_SLOT_COUNT; j++) {
+                    ar->Read(&m_flagCapturesByPlayer[i][j], sizeof(m_flagCapturesByPlayer[i][j]));
+                }
             }
-        }
-        for (r = 0; r < 4; r++) {
-            for (c = 0; c < 10; c++) {
-                s->Write(&m_toyPickupsByPlayer[r][c], sizeof(m_toyPickupsByPlayer[0][0]));
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < STATS_TOOL_COUNT; j++) {
+                    ar->Read(&m_toolPickupsByPlayer[i][j], sizeof(m_toolPickupsByPlayer[i][j]));
+                }
             }
-        }
-        for (r = 0; r < 4; r++) {
-            for (c = 0; c < 7; c++) {
-                s->Write(
-                    &m_timedPowerupPickupsByPlayer[r][c],
-                    sizeof(m_timedPowerupPickupsByPlayer[0][0])
-                );
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < STATS_TOY_COUNT; j++) {
+                    ar->Read(&m_toyPickupsByPlayer[i][j], sizeof(m_toyPickupsByPlayer[i][j]));
+                }
             }
-        }
-        for (r = 0; r < 4; r++) {
-            for (c = 0; c < 4; c++) {
-                s->Write(&m_cursePickupsByPlayer[r][c], sizeof(m_cursePickupsByPlayer[0][0]));
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < STATS_TIMED_POWERUP_COUNT; j++) {
+                    ar->Read(
+                        &m_timedPowerupPickupsByPlayer[i][j],
+                        sizeof(m_timedPowerupPickupsByPlayer[i][j])
+                    );
+                }
             }
-        }
+            for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                for (j = 0; j < STATS_CURSE_COUNT; j++) {
+                    ar->Read(&m_cursePickupsByPlayer[i][j], sizeof(m_cursePickupsByPlayer[i][j]));
+                }
+            }
+            break;
     }
-    return 1;
+    return true;
 }

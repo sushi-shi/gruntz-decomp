@@ -11,11 +11,18 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
+GZ_ENUM_CONST_BEGIN(PickupStatCounts)
+    STATS_TOOL_COUNT = IDX(PICKUP_EQUIPPABLE_LAST) - IDX(PICKUP_EQUIPPABLE_FIRST) + 1,
+    STATS_TOY_COUNT = IDX(PICKUP_TOYZ_LAST) - IDX(PICKUP_TOYZ_FIRST) + 1,
+    STATS_TIMED_POWERUP_COUNT = IDX(PICKUP_TIMEDPOWERUP_LAST) - IDX(PICKUP_TIMEDPOWERUP_FIRST) + 1,
+    STATS_CURSE_COUNT = IDX(PICKUP_CURSEZ_LAST) - IDX(PICKUP_CURSEZ_FIRST) + 1
+GZ_ENUM_CONST_END(PickupStatCounts)
+
 class CStatsMgr {
 public:
     CStatsMgr();
 
-    i32 ResetWithLevelRecords(QuestLevelStats* levelRecords);
+    b32 Init(QuestLevelStats* levelRecords);
     ~CStatsMgr() {
         Term();
     }
@@ -40,6 +47,18 @@ public:
     void RecordSecretFound() {
         ++m_secretsFound;
     }
+    void RecordToolPickup(i32 playerIndex, PickupType type) {
+        m_toolPickupsByPlayer[playerIndex][IDX(type) - IDX(PICKUP_EQUIPPABLE_FIRST)]++;
+    }
+    void RecordToyPickup(i32 playerIndex, PickupType type) {
+        m_toyPickupsByPlayer[playerIndex][IDX(type) - IDX(PICKUP_TOYZ_FIRST)]++;
+    }
+    void RecordTimedPowerupPickup(i32 playerIndex, PickupType type) {
+        m_timedPowerupPickupsByPlayer[playerIndex][IDX(type) - IDX(PICKUP_TIMEDPOWERUP_FIRST)]++;
+    }
+    void RecordCursePickup(i32 playerIndex, PickupType type) {
+        m_cursePickupsByPlayer[playerIndex][IDX(type) - IDX(PICKUP_CURSEZ_FIRST)]++;
+    }
     void RecordFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerIndex);
     void ClearFlagCaptures();
 
@@ -62,7 +81,7 @@ public:
     PickupType GetMostCollectedTool(i32 playerIndex) const {
         i32 best = -1;
         i32 bestIndex = 0;
-        for (i32 i = 0; i < 22; i++) {
+        for (i32 i = 0; i < STATS_TOOL_COUNT; i++) {
             if (m_toolPickupsByPlayer[playerIndex][i] > best) {
                 best = m_toolPickupsByPlayer[playerIndex][i];
                 bestIndex = i;
@@ -74,7 +93,7 @@ public:
     PickupType GetMostCollectedToy(i32 playerIndex) const {
         i32 best = -1;
         i32 bestIndex = 0;
-        for (i32 i = 0; i < 10; i++) {
+        for (i32 i = 0; i < STATS_TOY_COUNT; i++) {
             if (m_toyPickupsByPlayer[playerIndex][i] > best) {
                 best = m_toyPickupsByPlayer[playerIndex][i];
                 bestIndex = i;
@@ -86,7 +105,7 @@ public:
     PickupType GetMostCollectedTimedPowerup(i32 playerIndex) const {
         i32 best = -1;
         i32 bestIndex = 0;
-        for (i32 i = 0; i < 7; i++) {
+        for (i32 i = 0; i < STATS_TIMED_POWERUP_COUNT; i++) {
             if (m_timedPowerupPickupsByPlayer[playerIndex][i] > best) {
                 best = m_timedPowerupPickupsByPlayer[playerIndex][i];
                 bestIndex = i;
@@ -98,7 +117,7 @@ public:
     PickupType GetMostCollectedCurse(i32 playerIndex) const {
         i32 best = -1;
         i32 bestIndex = 0;
-        for (i32 i = 0; i < 4; i++) {
+        for (i32 i = 0; i < STATS_CURSE_COUNT; i++) {
             if (m_cursePickupsByPlayer[playerIndex][i] > best) {
                 best = m_cursePickupsByPlayer[playerIndex][i];
                 bestIndex = i;
@@ -107,15 +126,15 @@ public:
         return static_cast<PickupType>(bestIndex + IDX(PICKUP_CURSEZ_FIRST));
     }
 
-    i32 CountAllFlagCaptures(i32 validatedPlayerIndex);
+    i32 CountAllFlagCaptures(i32 playerIndex);
     i32 GetFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerIndex);
     void IncreaseKillz(i32 killerPlayerIndex, i32 victimPlayerIndex);
     void ResetKillz();
     i32 GetKillz(i32 playerIndex);
-    i32 IsLevelPerfect(i32 unused);
-    i32 IsGamePerfect();
+    b32 IsLevelPerfect(i32 unused);
+    b32 IsGamePerfect();
     float CurrentAreaCoinRatio();
-    i32 GotAllWarpLetters();
+    b32 GotAllWarpLetters();
     i32 GetToyzArea();
     i32 GetPossibleToyzArea();
     i32 GetToolzArea();
@@ -129,9 +148,9 @@ public:
     i32 GetDeathzArea();
     i32 SumGruntzExitedForCurrentArea();
     i32 SumElapsedTimeForCurrentArea();
-    i32 GotWarpLetter(i32 letterIndex);
+    b32 GotWarpLetter(i32 letterIndex);
     void UpdateLevelStats(i32 levelNumber, b32 writeAvailableCounts);
-    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
     QuestLevelStats* m_levelRecords;
     i32 m_levelNumber;
@@ -156,15 +175,14 @@ public:
     i32 m_killsByPlayer[PLAYER_SLOT_COUNT][PLAYER_SLOT_COUNT];
     i32 m_flagCapturesByPlayer[PLAYER_SLOT_COUNT][PLAYER_SLOT_COUNT];
 
-    i32 m_toolPickupsByPlayer[PLAYER_SLOT_COUNT][22];
-    i32 m_toyPickupsByPlayer[PLAYER_SLOT_COUNT][10];
-    i32 m_timedPowerupPickupsByPlayer[PLAYER_SLOT_COUNT][7];
-    i32 m_cursePickupsByPlayer[PLAYER_SLOT_COUNT][4];
+    i32 m_toolPickupsByPlayer[PLAYER_SLOT_COUNT][STATS_TOOL_COUNT];
+    i32 m_toyPickupsByPlayer[PLAYER_SLOT_COUNT][STATS_TOY_COUNT];
+    i32 m_timedPowerupPickupsByPlayer[PLAYER_SLOT_COUNT][STATS_TIMED_POWERUP_COUNT];
+    i32 m_cursePickupsByPlayer[PLAYER_SLOT_COUNT][STATS_CURSE_COUNT];
 };
 
 inline CStatsMgr::CStatsMgr() {
     Reset();
 }
 
-extern const float g_zeroF;
 #endif // GRUNTZ_STATSMGR_H

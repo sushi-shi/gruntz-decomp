@@ -759,7 +759,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         return false;
     }
     m_gameStats = new CStatsMgr;
-    if (!m_gameStats->ResetWithLevelRecords(m_saveGame->m_progress.m_levelStats)) {
+    if (!m_gameStats->Init(m_saveGame->m_progress.m_levelStats)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1124);
         return false;
     }
