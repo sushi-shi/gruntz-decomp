@@ -10,6 +10,7 @@ from unittest import mock
 from gruntz.core import tsv
 from gruntz.graph.archives import Module, search
 from gruntz.tool import ToolError
+from gruntz.verify import thunk_bounds as narrow
 from gruntz.verify import thunk_order as order
 from gruntz.verify import thunk_probe as probe
 from gruntz.verify import thunk_words
@@ -24,7 +25,7 @@ def method(owner: str, name: str = "Foo", type_: str = "QAEHXZ") -> str:
     return f"?{name}@{owner}@@{type_}"
 
 
-def world(names, *, buckets=2000, wrong=None, libraries=()):
+def world(names, *, buckets=2000, wrong=None, libraries=(), bounds=order.PROVEN):
     """A table laid out as the linker would for `names` in `buckets` buckets;
     `wrong` maps a name to what WE call that function. Classes with a virtual
     destructor count as named by RTTI."""
@@ -34,7 +35,7 @@ def world(names, *, buckets=2000, wrong=None, libraries=()):
     functions = {rvas[n]: (wrong.get(n, n), "probe") for n in rvas}
     rtti = {order.split(n).scope for n in names if n.startswith("??1")}
     table = order.build([(0x1005 + 5 * k, rvas[n]) for k, n in enumerate(laid)],
-                        functions, rtti, set(libraries))
+                        functions, rtti, set(libraries), bounds)
     return table, rvas
 
 
@@ -291,6 +292,127 @@ class Judgement(unittest.TestCase):
         self.assertEqual([t.proof for t in table.thunks
                           if "Dump" in t.name], ["library"])
         self.assertEqual(table.judged, [])
+
+
+class FittingBounds(unittest.TestCase):
+    """Slots bounded by the names of ours that stand in order as well."""
+
+    def setUp(self):
+        # few proven names: wide slots, as retail's are
+        self.known = KNOWN[:40]
+        self.good = [method(f"CGame{k}") for k in range(500)]
+
+    def world(self, wrong=None, bounds=order.FITTING):
+        return world(self.known + self.good, wrong=wrong, bounds=bounds)[0]
+
+    def wrong_name(self):
+        """(the right name, a wrong one for it that fits the wide slot)."""
+        wide = self.world(bounds=order.PROVEN)
+        for right in self.good:
+            slot = next(t for t in wide.judged if t.name == right)
+            low, high = wide.window(slot.index)
+            if high - low < 40:
+                continue
+            for k in range(3000):
+                other = right.replace("?Foo@", f"?Wrong{k}@")
+                found = wide.judge(slot.index, other)
+                if found.fits and abs(found.bucket - wide.judge(slot.index).bucket) > 15:
+                    return right, other
+        self.fail("no wrong name fits a wide slot")
+
+    def test_right_names_bound_each_other(self):
+        wide, table = self.world(bounds=order.PROVEN), self.world()
+        self.assertIn(2000, table.sizes)
+        self.assertTrue(all(table.fits(t) for t in table.judged))
+        self.assertEqual(table.run()[0], len(self.good))
+        for thunk in table.judged:
+            self.assertLessEqual(table.chance(thunk.index), wide.chance(thunk.index))
+            self.assertEqual(table.window(thunk.index, None, order.PROVEN),
+                             wide.window(thunk.index, table.size))
+        self.assertLess(sum(table.chance(t.index) for t in table.judged) * 5,
+                        sum(wide.chance(t.index) for t in wide.judged))
+
+    def test_a_wrong_name_that_fits_the_wide_slot_is_caught(self):
+        right, other = self.wrong_name()
+        wide, table = self.world({right: other}, order.PROVEN), self.world({right: other})
+        self.assertTrue(wide.fits(wide.find(other)[0]))
+        thunk = table.find(other)[0]
+        self.assertFalse(table.fits(thunk))
+        self.assertEqual(narrow.word(table, thunk), "suspect")
+        self.assertIn("ours", narrow.resting(table, thunk))
+        found = {s.thunk.name: s for s in narrow.suspects(table)}
+        self.assertGreater(len(found[other].against), 1)
+        # it bounds no other slot, so the right names stay in place
+        self.assertEqual(set(found), {other})
+        self.assertNotIn(thunk.index, table.run()[1])
+        self.assertTrue(table.judge(thunk.index, right).fits)
+        text = "\n".join(order.summary(Survey(table, []), None))
+        self.assertIn("contradict ours: 1", text)
+        self.assertRegex(text, r"against +\d+  \?Foo@")
+
+    def test_of_two_that_exclude_each_other_neither_is_believed(self):
+        wide = self.world(bounds=order.PROVEN)
+        one, two = next((a.name, b.name) for a, b in zip(wide.judged, wide.judged[9:])
+                        if wide.window(a.index) == wide.window(b.index)
+                        and wide.judge(a.index).bucket < wide.judge(b.index).bucket)
+        swapped = {one: two, two: one}
+        table = world([*self.known, one, two], wrong=swapped, bounds=order.FITTING)[0]
+        self.assertEqual({s.thunk.name for s in narrow.suspects(table)}, set(swapped))
+
+    def test_a_name_outside_the_wide_slot_rests_on_proven_names(self):
+        right = self.good[0]
+        table = self.world({right: method("CGame0", "Elsewhere")})
+        thunk = table.find("CGame0::Elsewhere")[0]
+        if table.fits(thunk, order.PROVEN):
+            self.skipTest("the invented name fits by chance")
+        self.assertEqual(narrow.word(table, thunk), "OUT")
+        self.assertNotIn("ours", narrow.resting(table, thunk))
+
+    def test_words_use_the_narrow_slots_and_leave_the_group_out(self):
+        right, other = self.wrong_name()
+        for bounds in (order.PROVEN, order.FITTING):
+            table = self.world({right: other}, bounds)
+            aim = thunk_words.Aim(table.find(other)[0])
+            words = ["Foo", *(f"Word{k}" for k in range(5000))]
+            result = thunk_words.search(table, [aim], words)
+            self.assertIn("Foo", [hit.word for hit in result.hits])
+            if bounds == order.PROVEN:
+                wide = result
+        self.assertLess(len(result.hits) * 2, len(wide.hits))
+        self.assertLess(result.expected * 2, wide.expected)
+        self.assertIn("between proven names", "\n".join(
+            thunk_words.report(table, [result], len(words))))
+        # two functions asked together do not bound each other
+        mates = frozenset(t.index for t in table.judged[:2])
+        _modulus, alone = table.accepts(table.judged[0].index)
+        _modulus, both = table.accepts(table.judged[0].index, mates)
+        self.assertLessEqual(alone, both)
+
+    def test_the_table_file_has_both_slots(self):
+        table = self.world()
+        found = Survey(table, [(0x9000, "?f@@YAXXZ", "other", "library object")])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "t.tsv"
+            order.write_tsv(path, found)
+            _banner, header, rows = tsv.read(path)
+        self.assertEqual(header[-4:], narrow.COLUMNS)
+        ours = [row for row in rows if row["slot"] and not row["note"].startswith("proven")]
+        for row in ours:
+            self.assertLessEqual(int(row["wide_low"]), int(row["low"]))
+            self.assertLessEqual(int(row["high"]), int(row["wide_high"]))
+        self.assertTrue(any("ours" in row["bounds"] for row in ours))
+
+    def test_a_proven_name_out_of_place_names_the_type_that_is_ours(self):
+        right = ["?Push@CGame1@@QAEHPAUReal@@@Z", "?Pop@CGame2@@QAEHH@Z"]
+        ours = {right[0]: "?Push@CGame1@@QAEHPAUInvented@@@Z",
+                right[1]: "?Pop@CGame2@@QAEXH@Z"}
+        table = world(self.known + right, wrong=ours, bounds=order.FITTING)[0]
+        rows = {"CGame1::Push": ("proven", "ours"), "CGame2::Pop": ("proven", "ours"),
+                "CGame1": ("proven", "ours"), "CGame2": ("auto:rtti", "rtti"),
+                "Invented": ("pending", "ours")}
+        found = dict((t.name, reason) for t, reason in narrow.misplaced(table, rows))
+        self.assertEqual(found[ours[right[0]]], "still a name of ours: Invented")
+        self.assertIn("no type of ours", found[ours[right[1]]])
 
 
 class Tools(unittest.TestCase):
@@ -602,7 +724,8 @@ class CommandLine(unittest.TestCase):
     def test_bad_arguments_are_refused_before_any_work(self):
         for argv in (["--rename", "OLD"], ["--try", "CGrunt::Pick"],
                      ["--candidates", "nothing"], ["--words", "list"],
-                     ["--together", "--class", "CGrunt"], ["--signatures"]):
+                     ["--together", "--class", "CGrunt"], ["--signatures"],
+                     ["--gate", "--bounds", "fitting"], ["--bounds", "ours"]):
             with contextlib.redirect_stderr(io.StringIO()), \
                     self.assertRaises(SystemExit):
                 order.main(argv)

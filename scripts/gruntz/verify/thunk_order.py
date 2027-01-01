@@ -21,6 +21,9 @@ the toolchain's own libraries define under the same decorated name.
                                                and classes
     gruntz verify thunk-order --unit U         one unit's functions
     gruntz verify thunk-order --class C        one class's functions
+    gruntz verify thunk-order --bounds fitting the same reports with each slot
+                                               bounded by our own names too, where
+                                               they stand in order (thunk_bounds.py)
     gruntz verify thunk-order --window F       the bucket interval retail's
                                                neighbours leave function F
     gruntz verify thunk-order --candidates F=A,B
@@ -74,10 +77,13 @@ from pathlib import Path
 from typing import NamedTuple
 
 from gruntz.manifest import unit_name
+from gruntz.verify import thunk_bounds
 
 HASH_MODULUS = 0x1ECA9D3B
 #: buckets of a new table, and sixteenths of a symbol per bucket it tolerates
 FIRST_BUCKETS, FULL = 0x400, 48
+#: what bounds a slot: the names nobody here chose, or every name in order
+PROVEN, FITTING = "proven", "fitting"
 
 
 # --- the rule -----------------------------------------------------------------
@@ -387,20 +393,32 @@ def certain(samples: list[tuple[int, int]]) -> tuple[int, list[tuple[int, int]]]
 
 
 class Table:
-    """Retail's jump table with our names, bounded by the proven ones."""
+    """Retail's jump table with our names, bounded by the proven ones.
 
-    def __init__(self, thunks: list[Thunk], sizes=None):
+    With the bounds `fitting`, the names of ours that stand in ascending order
+    with all the proven ones bound a slot as well. The function a slot is asked
+    about never bounds it, and neither does a name that some equally long run
+    does without."""
+
+    def __init__(self, thunks: list[Thunk], sizes=None, bounds: str = PROVEN):
         self.thunks = thunks
+        self.bounds = PROVEN
         for thunk in thunks:
             thunk.hash = symbol_hash(thunk.name) if thunk.name else 0
         self.proven = [t for t in thunks if t.proof and not t.reason]
         self.sizes, self.in_order = self._sizes(sizes or range(FIRST_BUCKETS, 0x2001))
-        self._chains, self._accepts = {}, {}
+        self._chains, self._accepts, self._sides = {}, {}, {}
         for size in self.sizes:
             _best, chain = certain([(t.index, bucket(t.hash, size))
                                     for t in self.proven])
             self._chains[size] = ([slot for slot, _b in chain],
                                   [value for _slot, value in chain])
+        if bounds == FITTING and self.sizes:
+            # the names near the end of the table tell its sizes apart
+            runs = {size: self._run(size) for size in self.sizes}
+            best = max(length for length, _names in runs.values())
+            self.sizes = [size for size in self.sizes if runs[size][0] == best]
+            self.bounds = FITTING
 
     def _sizes(self, tried) -> tuple[list[int], int]:
         """The table sizes under which most proven names are in order."""
@@ -424,45 +442,97 @@ class Table:
         """One table size for figures that need a single one."""
         return self.sizes[len(self.sizes) // 2]
 
-    def window(self, index: int, size: int | None = None) -> tuple[int, int]:
-        """The buckets retail's proven neighbours leave slot `index`."""
-        size = size or self.size
-        slots, values = self._chains[size]
+    def _ends(self, index: int, size: int) -> tuple[int, int]:
+        """The slots of the proven names around slot `index`, -1 and the number
+        of slots where there is none."""
+        slots, _values = self._chains[size]
         at = bisect_left(slots, index)
         after = at + 1 if at < len(slots) and slots[at] == index else at
-        return (values[at - 1] if at else 0,
-                values[after] if after < len(slots) else size - 1)
+        return (slots[at - 1] if at else -1,
+                slots[after] if after < len(slots) else len(self.thunks))
 
-    def accepts(self, index: int) -> tuple[int, frozenset]:
+    def _samples(self, first: int, last: int, size: int, without=frozenset()
+                 ) -> list[tuple[int, int]]:
+        """(slot, bucket) of our names between two slots that fit between their
+        proven neighbours."""
+        out = []
+        for thunk in self.thunks[first + 1:last]:
+            if thunk.reason or thunk.proof or thunk.index in without:
+                continue
+            low, high = self.window(thunk.index, size, PROVEN)
+            value = bucket(thunk.hash, size)
+            if low <= value <= high:
+                out.append((thunk.index, value))
+        return out
+
+    def _run(self, size: int) -> tuple[int, list[int]]:
+        """(length, slots) of our names in the longest ascending run that holds
+        every proven name. Each of our names fits between its proven neighbours,
+        so the run is the longest one of each stretch between two of them."""
+        slots, _values = self._chains[size]
+        length, names = 0, []
+        for first, last in zip([-1, *slots], [*slots, len(self.thunks)]):
+            best, kept = certain(self._samples(first, last, size))
+            length += best
+            names += [slot for slot, _value in kept]
+        return length, names
+
+    def run(self) -> tuple[int, list[int]]:
+        """(names of ours in the longest ascending run, the slots of those no
+        other run of that length leaves out)."""
+        return self._run(self.size)
+
+    def sides(self, index: int, size: int | None = None, bounds: str | None = None,
+              without=frozenset()) -> tuple[Thunk | None, Thunk | None]:
+        """The names that bound slot `index`, None at either end of the table.
+        Those of the slots `without` are left out."""
+        size, bounds = size or self.size, bounds or self.bounds
+        key = index, size, bounds, without
+        if key not in self._sides:
+            first, last = self._ends(index, size)
+            if bounds == FITTING:
+                _best, kept = certain(self._samples(first, last, size,
+                                                    {index, *without}))
+                for slot, _value in kept:
+                    first = max(first, slot) if slot < index else first
+                    last = min(last, slot) if slot > index else last
+            self._sides[key] = (self.thunks[first] if first >= 0 else None,
+                                self.thunks[last] if last < len(self.thunks) else None)
+        return self._sides[key]
+
+    def window(self, index: int, size: int | None = None, bounds: str | None = None,
+               without=frozenset()) -> tuple[int, int]:
+        """The buckets the neighbours leave slot `index`."""
+        size = size or self.size
+        before, after = self.sides(index, size, bounds, without)
+        return (bucket(before.hash, size) if before else 0,
+                bucket(after.hash, size) if after else size - 1)
+
+    def accepts(self, index: int, without=frozenset()) -> tuple[int, frozenset]:
         """(modulus, residues): a name fits slot `index` when its hash is one
         of the residues modulo the modulus."""
-        if index not in self._accepts:
+        key = index, without
+        if key not in self._accepts:
             modulus = 2 << (max(self.sizes).bit_length() - 1)
             good = set()
             for size in self.sizes:
-                low, high = self.window(index, size)
+                low, high = self.window(index, size, without=without)
                 split = 1 << (size.bit_length() - 1)
                 for step in range(0, modulus, 2 * split):
                     good.update(range(step + low, step + high + 1))
                     # residues at or past the size wrap to the lower half
                     good.update(range(step + max(size, low + split),
                                       step + min(2 * split - 1, high + split) + 1))
-            self._accepts[index] = modulus, frozenset(good)
-        return self._accepts[index]
+            self._accepts[key] = modulus, frozenset(good)
+        return self._accepts[key]
 
-    def neighbours(self, index: int) -> tuple[Thunk | None, Thunk | None]:
-        slots, _values = self._chains[self.size]
-        at = bisect_left(slots, index)
-        after = at + 1 if at < len(slots) and slots[at] == index else at
-        return (self.thunks[slots[at - 1]] if at else None,
-                self.thunks[slots[after]] if after < len(slots) else None)
-
-    def judge(self, index: int, name: str | None = None) -> Verdict:
+    def judge(self, index: int, name: str | None = None, bounds: str | None = None,
+              without=frozenset()) -> Verdict:
         """Does `name` (default: ours) belong in slot `index`?"""
         value = self.thunks[index].hash if name is None else symbol_hash(name)
         verdict = None
         for size in sorted(self.sizes, key=lambda n: (n != self.size, n)):
-            low, high = self.window(index, size)
+            low, high = self.window(index, size, bounds, without)
             at = bucket(value, size)
             found = Verdict(low <= at <= high, at, low, high, size,
                             at in (low, high))
@@ -471,9 +541,10 @@ class Table:
             verdict = verdict or found
         return verdict
 
-    def chance(self, index: int) -> float:
+    def chance(self, index: int, bounds: str | None = None, without=frozenset()
+               ) -> float:
         """The probability that an unrelated name fits slot `index`."""
-        low, high = self.window(index)
+        low, high = self.window(index, None, bounds, without)
         return (high - low + 1) / self.size
 
     @property
@@ -481,8 +552,8 @@ class Table:
         """The functions whose name is ours to get right."""
         return [t for t in self.thunks if not t.reason and not t.proof]
 
-    def fits(self, thunk: Thunk) -> bool:
-        return self.judge(thunk.index).fits
+    def fits(self, thunk: Thunk, bounds: str | None = None) -> bool:
+        return self.judge(thunk.index, None, bounds).fits
 
     def family(self, thunk: Thunk) -> list[Thunk]:
         """Every function with `thunk`'s method name and signature, one per
@@ -549,7 +620,7 @@ def proof(name: str, rtti: set[str], library: set[str]) -> str:
 
 
 def build(jumps: list[tuple[int, int]], functions: dict[int, tuple[str, str]],
-          rtti: set[str], library: set[str]) -> Table:
+          rtti: set[str], library: set[str], bounds: str = PROVEN) -> Table:
     """The table of `jumps` ((stub, target) in address order); `functions`
     maps a retail rva to (our decorated name, unit)."""
     thunks = []
@@ -583,7 +654,7 @@ def build(jumps: list[tuple[int, int]], functions: dict[int, tuple[str, str]],
         name_pair(first, second, size)
         for thunk in (first, second):
             thunk.proof = proof(thunk.name, rtti, library)
-    return Table(thunks)
+    return Table(thunks, bounds=bounds)
 
 
 # --- the tree -----------------------------------------------------------------
@@ -598,7 +669,7 @@ class Survey(NamedTuple):
     unjudged: list          # (rva, name, unit, reason) with no jump in retail
 
 
-def survey() -> Survey:
+def survey(bounds: str = PROVEN) -> Survey:
     """Retail's table under the present tree's names."""
     from gruntz.core.paths import retail_exe
     from gruntz.core.pe import image
@@ -613,7 +684,7 @@ def survey() -> Survey:
             if binding.channel.startswith("src"):
                 claimed.append(binding)
     table = build(jumps(image()), functions,
-                  rtti_scopes(retail_exe().read_bytes()), lib_symbols())
+                  rtti_scopes(retail_exe().read_bytes()), lib_symbols(), bounds)
     game = {row.unit for row in archives.read_order() if row.kind == "cmdline"}
     placed = {t.target for t in table.thunks}
     external = _external_functions(game)
@@ -819,6 +890,8 @@ def summary(found: Survey, proof_: Proof | None, top: int = 10) -> list[str]:
         f"{max(table.sizes):,} buckets; {table.in_order:,} of "
         f"{len(table.proven):,} proven names in order ("
         + ", ".join(f"{count} {name}" for name, count in proven.most_common()) + ")")
+    if table.bounds == FITTING:
+        lines += thunk_bounds.run_lines(table)
     low, high = external_range(table)
     lines.append(f"  that many buckets hold {low:,} to {high:,} external symbols"
                  + ("" if proof_ is None or proof_.reason else
@@ -840,6 +913,8 @@ def summary(found: Survey, proof_: Proof | None, top: int = 10) -> list[str]:
              for label in {kind(t.name) for t in table.judged}),
             key=lambda row: -row[1]):
         lines.append(f"  {name:22} {good:5} of {count:5} fit   (chance {luck:.1f})")
+    if table.bounds == FITTING:
+        lines += thunk_bounds.summary_lines(table, top)
     reasons = Counter(t.reason for t in table.thunks if t.reason)
     reasons.update(reason for _rva, _name, _unit, reason in found.unjudged)
     lines.append(f"not judged: {sum(reasons.values()):,} functions")
@@ -865,6 +940,8 @@ def _member(thunk: Thunk) -> str:
 def _row(table: Table, thunk: Thunk) -> str:
     if thunk.reason:
         return f"  -    {thunk.target:#010x}  {thunk.name}   ({thunk.reason})"
+    if table.bounds == FITTING:
+        return thunk_bounds.row(table, thunk)
     v = table.judge(thunk.index)
     mark = thunk.proof if thunk.proof and v.fits else "fits" if v.fits else "OUT"
     return (f"  {mark:7} {thunk.target:#010x}  {v.bucket:5} in {v.low:5}..{v.high:<5} "
@@ -883,7 +960,8 @@ def listing(found: Survey, title: str, belongs) -> list[str]:
     lines = [f"{title}: {judged} judged, {fits} fit, {judged - fits} out of place "
              f"(chance {chance:.1f}); {sum(1 for t in mine if t.proof)} proven, "
              f"{len(rest)} not judged"]
-    lines.append(f"  {'':7} {'rva':10}  bucket in interval  chance   name")
+    lines.append(thunk_bounds.ROW_HEAD if table.bounds == FITTING else
+                 f"  {'':7} {'rva':10}  bucket in interval  chance   name")
     lines += [_row(table, thunk) for thunk in mine]
     lines += [f"  -       {rva:#010x}  {name}   ({reason})"
               for rva, name, _unit, reason in sorted(rest)]
@@ -893,12 +971,15 @@ def listing(found: Survey, title: str, belongs) -> list[str]:
 def window_lines(table: Table, thunk: Thunk) -> list[str]:
     """The interval of one slot and what stands around it."""
     low, high = table.window(thunk.index)
-    before, after = table.neighbours(thunk.index)
+    before, after = table.sides(thunk.index)
     lines = [f"{thunk.name or '(unnamed)'}  {thunk.target:#x}, slot {thunk.index}",
              f"  buckets {low}..{high} of {table.size}: {high - low + 1} wide, a "
              f"wrong name fits {table.chance(thunk.index):.2%} of the time"
              + (f" (table sizes {min(table.sizes)}..{max(table.sizes)} are possible)"
                 if len(table.sizes) > 1 else "")]
+    if table.bounds == FITTING:
+        lines += thunk_bounds.window_lines(table, thunk)
+        before, after = table.sides(thunk.index, None, PROVEN)
     first = before.index if before else 0
     last = after.index if after else len(table.thunks) - 1
     lines.append("  retail's slots from one proven neighbour to the next:")
@@ -908,7 +989,7 @@ def window_lines(table: Table, thunk: Thunk) -> list[str]:
                          f"{'-':>6}  {other.name} ({other.reason})")
             continue
         v = table.judge(other.index)
-        mark = other.proof or ("fits" if v.fits else "out")
+        mark = other.proof or thunk_bounds.word(table, other).lower()
         lines.append(f"  {'>' if other is thunk else ' '} {other.index:5} "
                      f"{v.bucket:6}  {mark:8} {other.name}")
     return lines
@@ -919,11 +1000,15 @@ def try_names(table: Table, thunk: Thunk, names: list[tuple[str, str]]) -> list[
     makes on every function that shares the method name and signature."""
     low, high = table.window(thunk.index)
     lines = [f"{thunk.name}  {thunk.target:#x}, slot {thunk.index}: buckets "
-             f"{low}..{high} of {table.size}, chance {table.chance(thunk.index):.2%}"]
+             f"{low}..{high} of {table.size}, chance {thunk_bounds.chances(table, thunk)}"]
     family = table.family(thunk)
+    # names that change together bound none of each other's slots
+    mates = frozenset(t.index for t in family)
     for label, name in [("current", thunk.name), *names]:
         v = table.judge(thunk.index, name)
-        lines.append(f"  {'fits' if v.fits else 'no':5} {v.bucket:5}  {name}"
+        mark = "fits" if v.fits else "no" if table.bounds == PROVEN or \
+            not table.judge(thunk.index, name, PROVEN).fits else "wide"
+        lines.append(f"  {mark:5} {v.bucket:5}  {name}"
                      + (f"   ({label})" if label else ""))
         ours, theirs = split(thunk.name), split(name)
         if len(family) < 2 or not theirs or not ours or \
@@ -932,11 +1017,12 @@ def try_names(table: Table, thunk: Thunk, names: list[tuple[str, str]]) -> list[
         others = [(t, name if t is thunk else
                    join(Parts(theirs.head, split(t.name).scope, theirs.type)))
                   for t in family]
-        good = [t for t, spelled in others if table.judge(t.index, spelled).fits]
+        good = [t for t, spelled in others
+                if table.judge(t.index, spelled, without=mates).fits]
         lines.append(
             f"               the same name and signature in {len(family)} classes: "
             f"{len(good)} fit (chance "
-            f"{sum(table.chance(t.index) for t in family):.2g})")
+            f"{sum(table.chance(t.index, without=mates) for t in family):.2g})")
     return lines
 
 
@@ -948,8 +1034,10 @@ def solve(table: Table, thunk: Thunk, changes: int, names=()) -> tuple[int, int,
     found = signature(ours.type) if ours else None
     if found is None:
         return 0, 0, []
-    tests = [(split(member.name).scope, *table.accepts(member.index))
-             for member in sorted(table.family(thunk),
+    family = table.family(thunk)
+    mates = frozenset(t.index for t in family)
+    tests = [(split(member.name).scope, *table.accepts(member.index, mates))
+             for member in sorted(family,
                                   key=lambda t: table.chance(t.index))]
     types = [(text[:-3], text[-3:]) for text in map(spell, variations(found, changes))]
     # a name must do for most of the overrides
@@ -1002,7 +1090,8 @@ def solve_lines(table: Table, thunk: Thunk, changes: int, names=(),
     if not tested:
         return [lines[0], "  its signature holds types this reader does not vary"]
     family = table.family(thunk)
-    chance = sum(table.chance(t.index) for t in family) / len(family)
+    mates = frozenset(t.index for t in family)
+    chance = sum(table.chance(t.index, without=mates) for t in family) / len(family)
     if len(hits) > top:
         lines.append(f"  {len(hits):,} hits, all of them in " + write_hits(
             "signatures " + thunk.name,
@@ -1030,10 +1119,11 @@ def rename_lines(table: Table, old: str, new: str) -> list[str]:
     touched = [t for t in table.thunks if not t.reason and mentions(t.name, old)]
     if not touched:
         return [f"{old}: no retail jump belongs to a name that mentions it"]
-    before = {t.index for t in touched if table.fits(t)}
-    after = {t.index for t in touched
-             if table.judge(t.index, rename(t.name, old, new)).fits}
-    chance = sum(table.chance(t.index) for t in touched)
+    mates = frozenset(t.index for t in touched)
+    before = {t.index for t in touched if table.judge(t.index, without=mates).fits}
+    after = {t.index for t in touched if table.judge(
+        t.index, rename(t.name, old, new), without=mates).fits}
+    chance = sum(table.chance(t.index, without=mates) for t in touched)
     lines = [f"{old} -> {new}: {len(touched)} function(s) mention it; {len(before)} "
              f"fit as {old}, {len(after)} as {new} (chance {chance:.1f})"]
     for thunk in touched:
@@ -1091,16 +1181,21 @@ def write_tsv(path: Path, found: Survey) -> int:
         v = table.judge(t.index)
         rows.append([t.index, f"{t.target:#010x}", t.unit, owner(t.name), t.name,
                      v.bucket, v.low, v.high, f"{table.chance(t.index):.4f}",
-                     "fits" if v.fits else "out",
+                     thunk_bounds.word(table, t).lower(),
                      f"proven by {t.proof}" if t.proof else
                      "shares a proven name's bucket" if v.fits and v.tie else ""])
     for rva, name, unit, reason in found.unjudged:
         rows.append(["", f"{rva:#010x}", unit, owner(name), name, "", "", "", "",
                      "not judged", reason])
+    header = ["slot", "rva", "unit", "class", "name", "bucket", "low", "high",
+              "chance", "verdict", "note"]
+    if table.bounds == FITTING:
+        header += thunk_bounds.COLUMNS
+        for row in rows:
+            row += thunk_bounds.cells(table, row[0], row[9])
     write(path, ["# gruntz verify thunk-order: one row per jump of retail's "
                  "incremental table, then the functions without one."],
-          ["slot", "rva", "unit", "class", "name", "bucket", "low", "high",
-           "chance", "verdict", "note"], rows)
+          header, rows)
     return len(rows)
 
 
@@ -1152,6 +1247,13 @@ def main(argv=None) -> int:
     ap.add_argument("--unit", type=unit_name, metavar="U", help="list one unit's functions")
     ap.add_argument("--class", dest="owner", metavar="C",
                     help="list one class's functions")
+    ap.add_argument("--bounds", choices=(PROVEN, FITTING), default=PROVEN,
+                    help="what bounds a slot: the proven names only (default), or "
+                         "every name in the longest ascending run that holds all "
+                         "the proven ones. With `fitting` the summary also lists "
+                         "the names that fit their wide slot and contradict their "
+                         "neighbours, and the names reviewed as proven that are "
+                         "out of place")
     ap.add_argument("--window", metavar="F", action="append", default=[],
                     help="print the bucket interval of one function and the "
                          "slots around it")
@@ -1228,8 +1330,10 @@ def main(argv=None) -> int:
         ap.error("--words wants --class C, --unit U or --functions F")
     if a.words is None and "" in a.signatures:
         ap.error("--signatures wants a function")
+    if a.gate and a.bounds != PROVEN:
+        ap.error("--gate takes the proven bounds only")
 
-    found = survey()
+    found = survey(a.bounds)
     table, out = found.table, []
     if a.externals:
         from gruntz.verify import link_externals

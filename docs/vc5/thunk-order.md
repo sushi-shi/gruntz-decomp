@@ -63,7 +63,10 @@ also gives retail's number of external symbols: about `N * 49 / 16`.
 
 For any other function the nearest proven names before and after its slot give
 an interval of buckets. The name fits when its bucket lies inside, ends
-included, for a possible table size.
+included, for a possible table size. With `--bounds fitting` the names of ours
+that stand in one ascending order with all proven names bound it too
+([narrow slots](../tooling/image-diff.md#narrow-slots)); a miss is certain only
+between proven names.
 
 - **A miss is certain.** The decorated name is not the original. Any part of
   it can be the wrong one: the class, the method, a parameter's class or enum,

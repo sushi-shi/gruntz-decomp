@@ -5390,7 +5390,7 @@ class ThunkOrderControls(unittest.TestCase):
         import io
         from gruntz.verify import thunk_order
         with mock.patch.object(thunk_order, "survey",
-                               lambda: thunk_order.Survey(table, list(unjudged))), \
+                               lambda _bounds: thunk_order.Survey(table, list(unjudged))), \
                 mock.patch.object(thunk_order, "prove", lambda: proof), \
                 contextlib.redirect_stdout(io.StringIO()), \
                 contextlib.redirect_stderr(io.StringIO()):

@@ -10,6 +10,9 @@ that unrelated names would give.
 
 With `--together` one word has to fit every function of a group at once. The
 chances multiply, which is what makes a long list mean something.
+
+With `--bounds fitting` our own names in order bound the slots too, except those
+of the group itself, and each hit shows the chance under the wide slot as well.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ import sys
 from pathlib import Path
 from typing import NamedTuple
 
+from gruntz.verify import thunk_bounds
 from gruntz.verify import thunk_order as order
 from gruntz.verify.thunk_order import Parts, Table, Thunk
 
@@ -113,12 +117,14 @@ def search(table: Table, aims: list[Aim], words, patterns=(PLAIN,),
 
     Functions of one signature vary it together. The present name is not
     tried."""
+    # names that change together bound none of each other's slots
+    mates = frozenset(aim.thunk.index for aim in aims)
     # the narrowest slot first: most words stop there
-    aims = sorted(aims, key=lambda aim: table.chance(aim.thunk.index))
+    aims = sorted(aims, key=lambda aim: table.chance(aim.thunk.index, without=mates))
     bunches: dict[str, list] = {}
     for aim in aims:
         parts = order.split(aim.thunk.name)
-        modulus, good = table.accepts(aim.thunk.index)
+        modulus, good = table.accepts(aim.thunk.index, mates)
         bunches.setdefault(parts.type, []).append(
             (aim, parts.scope, modulus, good))
     bunches = [(_tails(type_, changes), members) for type_, members in bunches.items()]
@@ -226,7 +232,8 @@ def report(table: Table, results: list[Result], words: int) -> list[str]:
             for thunk, name in hit.names:
                 shown.append(
                     f"  {'  ' if len(result.aims) > 1 else ''}"
-                    f"{table.chance(thunk.index):6.2%}  {thunk.target:#010x}  {name}"
+                    f"{thunk_bounds.chances(table, thunk):>6}  "
+                    f"{thunk.target:#010x}  {name}"
                     f"   (now {order.split(thunk.name).head}"
                     + ("" if len(result.aims) > 1 else _family(table, name, family))
                     + ")")

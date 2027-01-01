@@ -49,6 +49,35 @@ A listing row reads `verdict rva bucket in low..high chance name`: `fits`,
 probability that an unrelated name would fit that slot. A function without a
 jump is listed with `-` and the reason.
 
+### Narrow slots
+
+`--bounds fitting` bounds each slot by our own names as well, where they stand
+in ascending order with all the proven ones. That leaves a slot about a fifth of
+its buckets. It works with every report and search of this page except `--gate`:
+
+```sh
+gruntz verify thunk-order --bounds fitting --top 0          # the suspects too
+gruntz verify thunk-order --bounds fitting --class CPlay
+gruntz verify thunk-order --bounds fitting --words words.txt --class CPlay
+```
+
+- A name that fits by chance and is wrong would be a wrong bound. So only the
+  longest run that holds every proven name counts, a name that could be
+  exchanged for its neighbour bounds nothing, and a function never bounds its
+  own slot, nor do functions that one search changes together.
+- A row shows both chances, `chance` for the narrow slot and `wide` for the one
+  between proven names, and what the verdict rests on: `rtti`, `library` or
+  `ours` for the name below and above it.
+- `suspect` is a name that fits the wide slot only: it or a neighbour it
+  contradicts is wrong. `OUT` is refuted by the proven names alone; its row
+  shows the wide interval.
+- The summary lists every suspect with the names it contradicts and their review
+  verdicts. Against one name either can be wrong; against several that agree
+  with each other the suspect is. It also lists the names reviewed as proven
+  that are out of place, with the type of the signature that is still ours.
+
+### Other names
+
 To test another name for one function, given as its rva, its decorated name or
 `Class::Method`:
 
