@@ -90,10 +90,10 @@ class Trials(unittest.TestCase):
 
     def test_what_a_trial_replaces(self):
         from gruntz.graph.trial import variant
-        self.assertEqual(variant("/t/A.cpp")[1:], (Path("/t/A.cpp"), {}))
-        self.assertEqual(variant("src/G/A.cpp=/t/a,./include/G/A.h=/t/b")[1:],
+        self.assertEqual(variant("/t/A.cpp")[1:3], (Path("/t/A.cpp"), {}))
+        self.assertEqual(variant("src/G/A.cpp=/t/a,./include/G/A.h=/t/b")[1:3],
                          (None, {"src/G/A.cpp": Path("/t/a"), "include/G/A.h": Path("/t/b")}))
-        self.assertEqual(variant("/t/A.cpp,include/G/A.h=b")[1:],
+        self.assertEqual(variant("/t/A.cpp,include/G/A.h=b")[1:3],
                          (Path("/t/A.cpp"), {"include/G/A.h": Path("b")}))
         for bad, why in (("/t/A.h", "include/.../A.h=/t/A.h"), ("a.cpp,b.cpp", "two sources"),
                          ("vendor/zlib/zlib.h=x", "under include/ or src/"),
