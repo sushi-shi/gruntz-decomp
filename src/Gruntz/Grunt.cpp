@@ -2778,11 +2778,12 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
         SetWingz(false);
     }
     FinishCombat();
-    m_triggerMgr->ApplySwitch(this, m_object->m_screenX, m_object->m_screenY);
+    Coord pos = ScreenPos(m_object);
+    m_triggerMgr->ApplySwitch(this, pos.m_x, pos.m_y);
     {
         DECLARE_TILE_CENTER_PIXEL_PAIR(spawnPx, spawnPy, tileX, tileY)
-        m_object->SetScreenX(spawnPx);
-        m_object->SetScreenY(spawnPy);
+        m_object->m_screenX = spawnPx;
+        m_object->m_screenY = spawnPy;
         i32 oldX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
         i32 oldY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
         g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);

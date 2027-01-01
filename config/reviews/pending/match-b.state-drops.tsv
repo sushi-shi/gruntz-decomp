@@ -1,3 +1,2 @@
 rva	unit	function	lost_max	cur	cause
 0x059230	gruntcombat	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	99.1168	97.6800	edited: one case arm for each AI type, in enum order; the registers of all five arms are retail's with it and of none before (two arms are merged away behind the allocation); the unit index of the lookup behind them is in esi in retail and in ecx here, which turns the scratch registers after it
-0x052fb0	grunt	?Teleport@CGrunt@@QAEHHHHH@Z	98.6000	93.4200	inline budget of a helper it uses, statements right: SettleTubeMove snaps a copy of the screen position and ApplyPendingPickup calls ApplyPendingBrick, as four other functions need; 104 wanted and 102 left at the operator[] in front of the act N test
