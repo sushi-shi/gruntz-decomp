@@ -412,10 +412,10 @@ def built_from_the_tree(unit: str) -> bool:
     return "no work to do" in asked("-n", f"{graph.BASE_DIR}/{unit}.obj")
 
 
-def try_sources(unit: str, files: list[Path], *, every: bool) -> int:
-    """`gruntz match UNIT --try FILE`: score alternative sources of the unit
-    beside the tree's last scores. Writes nothing outside build/try. A file
-    that does not compile leaves the others standing and makes the exit 1."""
+def try_sources(units: list[str], trials: list, *, every: bool) -> int:
+    """`gruntz match UNIT --try FILE`: score trials of the units beside the
+    tree's last scores. Writes nothing outside build/try. A trial that does
+    not compile leaves the others standing and makes the exit 1."""
     import time
 
     from gruntz.graph import match_report, trial
@@ -423,27 +423,30 @@ def try_sources(unit: str, files: list[Path], *, every: bool) -> int:
     from gruntz.verify.classify import scored_rvas
 
     started = time.monotonic()
-    if trial.missing(files, "match"):
+    if trial.missing(trials, "match"):
         return 2
     if not (REPO / graph.REPORT_JSON).is_file():
-        print(f"[match] nothing to compare with yet: run `gruntz match {unit}` once",
+        print(f"[match] nothing to compare with yet: run `gruntz match {units[0]}` once",
               file=sys.stderr)
         return 2
-    found, failed = trial.each(unit, files, "match", trial.score)
-    if not found:
-        return 1
-    tree = {name: pct for (owner, name), pct in
-            scores.functions(scores.load(REPO / graph.REPORT_JSON)).items() if owner == unit}
-    print("\n".join(match_report.trial_lines(
-        unit, [(f"try{number}" if len(files) > 1 else "try", str(path), scored)
-               for number, path, scored in found],
-        tree, baseline.load(), scored_rvas(()), every=every)))
-    if not built_from_the_tree(unit):
-        print(f"[match] the tree column is the last build's; {unit} or a header of it "
-              f"has been edited since (`gruntz match {unit}` refreshes it)")
-    print(f"[match] tried {len(files)} source(s) of {unit} in "
+    held = scores.functions(scores.load(REPO / graph.REPORT_JSON))
+    bank, rvas, failed = baseline.load(), scored_rvas(()), 0
+    for unit in units:
+        found, wrong = trial.each(unit, trials, "match", trial.score)
+        failed += wrong
+        if not found:
+            continue
+        print("\n".join(match_report.trial_lines(
+            unit, [(f"try{number}" if len(trials) > 1 else "try", given, scored)
+                   for number, given, scored in found],
+            {name: pct for (owner, name), pct in held.items() if owner == unit},
+            bank, rvas, every=every)))
+        if not built_from_the_tree(unit):
+            print(f"[match] the tree column is the last build's; {unit} or a header of "
+                  f"it has been edited since (`gruntz match {unit}` refreshes it)")
+    print(f"[match] tried {len(trials)} trial(s) of {', '.join(units)} in "
           f"{time.monotonic() - started:.1f}s"
-          + (f", {failed} did not compile" if failed else "")
+          + (f", {failed} without a score" if failed else "")
           + "; the tree and its scores are untouched")
     return 1 if failed else 0
 
@@ -497,12 +500,15 @@ def match_main(argv: list[str] | None = None) -> int:
                     help="write the `reset` functions into "
                          "docs/todos/syntactic-recovery.tsv (before a commit; "
                          "without it a run writes no tracked file)")
-    ap.add_argument("--try", dest="tries", metavar="FILE", type=Path,
-                    action="append", default=[],
-                    help="with one unit: compile FILE in place of the unit's "
-                         "source into a scratch object and score it against "
-                         "retail beside the tree's scores. Nothing in the tree "
-                         "or the build changes. Repeat it to compare several")
+    from gruntz.graph import trial
+    from gruntz.manifest import unit_names
+    ap.add_argument("--try", dest="tries", metavar="[PLACE=]FILE[,...]",
+                    type=trial.argument, action="append", default=[],
+                    help="score a trial against retail beside the tree's scores: "
+                         + trial.HELP)
+    ap.add_argument("--units", dest="more", metavar="A[,B]", type=unit_names,
+                    action="extend", default=[],
+                    help="more units, for a header that several include")
     ap.add_argument("-k", "--keep-going", action="store_true",
                     help="build every edge that can still build, then summarise "
                          "anyway. The exit code still reports the failure and "
@@ -511,11 +517,14 @@ def match_main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
 
     configure_if_needed()
-    units = resolve_units(a.units)
+    units = list(dict.fromkeys([*resolve_units(a.units), *a.more]))
     if a.tries:
-        if len(units) != 1:
-            ap.error("--try compiles another source of ONE unit; name it")
-        return try_sources(units[0], a.tries, every=a.scores)
+        if not units:
+            ap.error("--try wants the unit")
+        if len(units) > 1 and any(one.source for one in a.tries):
+            ap.error("FILE is another source of ONE unit; write src/...=FILE, or name "
+                     "one unit")
+        return try_sources(units, a.tries, every=a.scores)
     if units:
         return match_units(units, jobs=a.jobs, verbose=a.verbose, every=a.scores,
                            record=a.record)

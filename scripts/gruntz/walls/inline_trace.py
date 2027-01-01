@@ -319,8 +319,9 @@ def trace_trial(made) -> dict:
     from gruntz.tool import ToolError
 
     unit = made.unit
-    flags = [*made.flags, *names_in_front.cl_flags(unit),
-             *pch.ensure(unit, names_in_front=names_in_front.told(unit))]
+    image = [] if made.pch is None else pch.ensure(unit) if made.pch[0] == pch.AUTO \
+        else pch.use_flags(*made.pch)
+    flags = [*made.flags, *names_in_front.cl_flags(unit), *image]
     out = made.work / "trace" / f"{unit}.obj"
     out.parent.mkdir()
     text = compile_traced(made.source, flags, out)
@@ -370,12 +371,9 @@ def _print(report: dict, needle: str | None) -> None:
                   f"running={site['running']}  {verdict(site)}")
 
 
-def try_sources(unit: str, files: list[Path], needle: str | None) -> int:
+def try_sources(unit: str, files: list, needle: str | None) -> int:
     """Trace alternative sources of `unit`, each against the tree's trace."""
     from gruntz.graph import trial
-    from gruntz.manifest import by_unit
-    if unit not in by_unit():
-        raise SystemExit(f"inline-trace: no unit {unit!r} in config/units.toml")
     if trial.missing(files, "inline-trace"):
         return 2
     tree = None
@@ -405,12 +403,11 @@ def main(argv=None) -> int:
     ap.add_argument("--root", help="only roots whose mangled name contains TEXT")
     ap.add_argument("--refresh", action="store_true", help="re-trace even when current")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--try", dest="tries", metavar="FILE", type=Path,
-                    action="append", default=[],
-                    help="trace FILE in place of the unit's source, without "
-                         "touching the tree or the build; without --root, print "
-                         "the roots that decide otherwise than the tree's. "
-                         "Repeat it for several files")
+    from gruntz.graph import trial
+    ap.add_argument("--try", dest="tries", metavar="[PLACE=]FILE[,...]",
+                    type=trial.argument, action="append", default=[],
+                    help="trace a trial: " + trial.HELP + ". Without --root, print "
+                         "the roots that decide otherwise than the tree's")
     args = ap.parse_args(argv)
     if args.tries:
         if args.json or args.refresh:

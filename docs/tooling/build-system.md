@@ -103,14 +103,25 @@ it once, on the source that is going to be committed.
 A renamed function keeps its earlier score and its banked row: both are joined
 by retail address when the name is new.
 
-**A/B trials** need no edit of the tree: `--try FILE` compiles FILE as the
-unit's source into a scratch object, with the unit's flags, precompiled header
-and [told count](names-in-front.md), and prints its scores beside the tree's
-last ones. Repeat `--try` to compare several files: one that does not compile
-is reported, the others are still scored, and the exit code is 1. [`gruntz
-walls inline-trace` and `inline-solve`](inline-solver.md) take `--try` as
-well. Quoted includes are found
-beside FILE, then in the unit's own directory; headers are the tree's. A row
+**A/B trials** need no edit of the tree:
+
+```sh
+gruntz match play --try /tmp/Play.cpp                       # another source of the unit
+gruntz match play --try include/Gruntz/Foo.h=/tmp/Foo.h     # another header
+gruntz match --units play,multi --try include/Gruntz/Foo.h=/tmp/Foo.h
+gruntz match play --try src/Gruntz/Play.cpp=/tmp/Play.cpp,include/Gruntz/Foo.h=/tmp/Foo.h
+```
+
+`--try` compiles the unit into a scratch object, with its flags, precompiled
+header and [told count](names-in-front.md), and prints the scores beside the
+tree's last ones. `PLACE=FILE` puts FILE in the place of a file of the tree
+below `include/` or `src/`; a comma joins several files into one trial. cl
+searches the replaced headers first, and a header of the precompiled header
+gets an image of its own. A unit that does not include the header is named and
+left out. Repeat `--try` to compare trials: one that does not compile is
+reported, the others are still scored, and the exit code is 1. [`gruntz walls
+inline-trace` and `inline-solve`](inline-solver.md) take the same `--try`.
+Quoted includes are found beside FILE, then in the unit's own directory. A row
 marked `*` differs between the columns. Functions are scored under the names the
 build's labels give them, so one that FILE renames scores 0.
 

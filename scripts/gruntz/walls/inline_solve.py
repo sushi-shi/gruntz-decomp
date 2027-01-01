@@ -48,7 +48,6 @@ import json
 import sys
 import time
 from collections import Counter
-from pathlib import Path
 
 from gruntz.manifest import unit_name
 from gruntz.walls.inline_model import (
@@ -871,11 +870,10 @@ def main(argv=None) -> int:
     ap.add_argument("--remove", action="append", default=[], type=int, metavar="INDEX")
     ap.add_argument("--cost", action="append", default=[], metavar="TEXT:CB")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--try", dest="tries", metavar="FILE", type=Path,
-                    action="append", default=[],
-                    help="solve the function as FILE has it, compiled in place of "
-                         "the unit's source without touching the tree or the "
-                         "build. Repeat it for several files")
+    from gruntz.graph import trial
+    ap.add_argument("--try", dest="tries", metavar="[PLACE=]FILE[,...]",
+                    type=trial.argument, action="append", default=[],
+                    help="solve the function as a trial has it: " + trial.HELP)
     args = ap.parse_args(argv)
     if args.tries and (args.check or args.check_all or args.refresh):
         ap.error("--try goes with a function, and is never cached")

@@ -19,8 +19,9 @@ gruntz walls inline-solve --check gruntzstatusbar         # replay == trace, per
 gruntz walls inline-solve --check-all
 ```
 
-`--try FILE` compiles FILE in place of the unit's source, as `gruntz match
---try` does: in `build/try`, with the unit's flags and precompiled header, and
+`--try FILE` compiles FILE in place of the unit's source, or `PLACE=FILE` in
+place of a header, [as `gruntz match --try`
+does](build-system.md#the-matching-loop-gruntz-match-unit): in `build/try`, with the unit's flags and precompiled header, and
 without touching the tree or the build. Repeat it for several files. A file
 that does not compile is reported, the others are still answered, and the exit
 code is 1. `inline-trace --try` compares each file with the tree's trace and

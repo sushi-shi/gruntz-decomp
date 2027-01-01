@@ -3,6 +3,7 @@
 
 import contextlib
 import io
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -57,15 +58,15 @@ class Trials(unittest.TestCase):
         from gruntz.tool import ToolError
 
         @contextlib.contextmanager
-        def tried(_unit, path):
-            if path.name in broken:
+        def tried(_unit, one):
+            if one.source.name in broken:
                 raise ToolError("cl produced no object (rc=2): error C2059")
-            yield path
+            yield one.source
         out, err = io.StringIO(), io.StringIO()
         with tempfile.TemporaryDirectory() as directory:
-            files = [Path(directory) / name for name in names]
-            for path in files:
-                path.write_text("")
+            files = [trial.variant(str(Path(directory) / name)) for name in names]
+            for one in files:
+                one.source.write_text("")
             with mock.patch.object(trial, "tried", tried), \
                     contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                 found, failed = trial.each("u", files, "match", lambda made: made.name)
@@ -81,9 +82,50 @@ class Trials(unittest.TestCase):
         from gruntz.graph import trial
         err = io.StringIO()
         with contextlib.redirect_stderr(err):
-            self.assertTrue(trial.missing([Path(__file__), Path("/no/such")], "match"))
-            self.assertFalse(trial.missing([Path(__file__)], "match"))
+            here = trial.variant(__file__)
+            self.assertTrue(trial.missing([here, trial.variant(
+                f"include/A.h={__file__},include/B.h=/no/such")], "match"))
+            self.assertFalse(trial.missing([here], "match"))
         self.assertIn("no such file: /no/such", err.getvalue())
+
+    def test_what_a_trial_replaces(self):
+        from gruntz.graph.trial import variant
+        self.assertEqual(variant("/t/A.cpp")[1:], (Path("/t/A.cpp"), {}))
+        self.assertEqual(variant("src/G/A.cpp=/t/a,./include/G/A.h=/t/b")[1:],
+                         (None, {"src/G/A.cpp": Path("/t/a"), "include/G/A.h": Path("/t/b")}))
+        self.assertEqual(variant("/t/A.cpp,include/G/A.h=b")[1:],
+                         (Path("/t/A.cpp"), {"include/G/A.h": Path("b")}))
+        for bad, why in (("/t/A.h", "include/.../A.h=/t/A.h"), ("a.cpp,b.cpp", "two sources"),
+                         ("vendor/zlib/zlib.h=x", "under include/ or src/"),
+                         ("include/G/A.h=", "PLACE=FILE"), ("../include/A.h=x", "PLACE=FILE")):
+            with self.assertRaisesRegex(ValueError, why):
+                variant(bad)
+
+    def test_a_unit_takes_what_it_reads(self):
+        from gruntz.graph import trial
+        rows = {"u": {"unit": "u", "source": "src/G/U.cpp"}}
+        scanner = mock.Mock()
+        scanner.return_value.headers.return_value = ["include/G/U.h", "include/G/Both.h"]
+        with mock.patch("gruntz.manifest.by_unit", lambda: rows), \
+                mock.patch("gruntz.graph.scan.Scanner", scanner):
+            def takes(text):
+                source, headers = trial.part_of("u", trial.variant(text))
+                return source and str(source), sorted(headers)
+            self.assertEqual(takes("include/G/U.h=a,include/G/Other.h=b"),
+                             (None, ["include/G/U.h"]))
+            self.assertEqual(takes("src/G/U.cpp=c,include/G/New.h=d"),
+                             ("c", ["include/G/New.h"]))
+            self.assertEqual(takes("src/G/V.cpp=c"), (None, []))
+
+    def test_the_replaced_headers_are_searched_first_and_only_then(self):
+        from gruntz.graph import trial
+        with mock.patch.dict(os.environ, {"CL": "/W3"}), \
+                mock.patch("gruntz.tool.wine.winepath", lambda path: f"G:{path}"):
+            with trial._searched_first(Path("/w/include")):
+                self.assertEqual(os.environ["CL"], "/IG:/w/include /W3")
+            self.assertEqual(os.environ["CL"], "/W3")
+            with trial._searched_first(None):
+                self.assertEqual(os.environ["CL"], "/W3")
 
 
 class DeletedHeader(unittest.TestCase):
