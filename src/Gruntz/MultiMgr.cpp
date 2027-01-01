@@ -148,8 +148,7 @@ void CMultiMgr::DisplayDebugInfo() {
             }
             i32 rnd = rand();
             PickupType type = grunt->GetActivePickupType();
-            i32 wp;
-            PRIO(wp, type);
+            i32 wp = WeaponPriority(type);
             b32 da = grunt->m_daFlag;
             PickupType toy = grunt->GetCarriedToyType();
             PickupType tool = grunt->ResolveEquippedToolType(type);
@@ -688,8 +687,7 @@ unsigned long CMultiMgr::CalcSyncCRC() {
                 sum += IDX(grunt->GetCarriedToyType()) + grunt->IsEntranceCommitted()
                        + grunt->IsBusy() + grunt->m_daFlag + IDX(effective);
 
-                i32 priority;
-                PRIO(priority, carried);
+                i32 priority = WeaponPriority(carried);
 
                 sum += grunt->GetArrivalAction() + grunt->m_neighborScanEnabled
                        + grunt->m_attackWindupActive + grunt->IsAttackQueued() + grunt->m_inCombat
