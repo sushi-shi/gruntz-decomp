@@ -39,3 +39,4 @@ rva	unit	function	lost_max	cur	cause
 0x04b370	grunt	?MoveTo@CGrunt@@QAEHHHHHHH@Z	32.52	0.00	structured form of the same operations: as many aligned instructions (210 against 207) and no objdiff score below its threshold
 0x051c00	grunt	?StepCompassMove@CGrunt@@QAEHXZ	85.16	73.29	compiler state: names of locals and enumerators only; the same source scores 85.16 or 73.29 with the number of names in front
 0x0fe6b0	gruntzstatusbar	?Draw@CGruntzStatusBar@@QAEHXZ	100.0000	99.7895	compiler state: two loads of the CDisplayBuffers locals swap with the image anchors; the text before this lane scores the same 99.79 in this place
+0x163af0	levelplane	??1CLevelPlane@@UAE@XZ	100.0000	98.1333	inline in its header, in the object retail has it in; same statements, one exception-state store less behind the precompiled headers
