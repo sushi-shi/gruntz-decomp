@@ -2,6 +2,7 @@
 
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
+#include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DirPal.h>
 #include <DDrawMgr/PixelShift.h>
 #include <DDrawMgr/RasterRowOrder.h>
@@ -212,7 +213,7 @@ b32 CDirectDrawSurface::InitRes(CDirectDrawMgr* manager, char* resourceName, i32
 }
 
 RVA(0x00144350, 0x5f)
-b32 CDirectDrawSurface::SaveBmp(char* path, CFileImagePal* pal, b32 append) {
+b32 CDirectDrawSurface::SaveBmp(char* path, CDDPalette* pal, b32 append) {
     switch (m_bitDepth) {
         case BPP_RGB_24:
             return SaveBmp24(path, pal, append);
@@ -226,7 +227,7 @@ b32 CDirectDrawSurface::SaveBmp(char* path, CFileImagePal* pal, b32 append) {
 }
 
 RVA(0x001443b0, 0x284)
-b32 CDirectDrawSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 append) {
+b32 CDirectDrawSurface::SaveBmp8(const char* path, CDDPalette* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }
@@ -242,7 +243,7 @@ b32 CDirectDrawSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 appen
     if (pal == NULL) {
         return false;
     }
-    if (pal->m_srcPalette == NULL) {
+    if (pal->m_entries == NULL) {
         return false;
     }
 
@@ -256,7 +257,7 @@ b32 CDirectDrawSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 appen
     bmi.hdr.biCompression = BI_RGB;
     bmi.hdr.biSizeImage = 0;
 
-    PALETTEENTRY* pes = pal->m_srcPalette;
+    PALETTEENTRY* pes = pal->m_entries;
     if (pes == NULL) {
         return false;
     }
@@ -308,7 +309,7 @@ b32 CDirectDrawSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 appen
 }
 
 RVA(0x00144640, 0x2be)
-b32 CDirectDrawSurface::SaveBmp16(char* path, CFileImagePal* pal, b32 append) {
+b32 CDirectDrawSurface::SaveBmp16(char* path, CDDPalette* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }
@@ -394,7 +395,7 @@ b32 CDirectDrawSurface::SaveBmp16(char* path, CFileImagePal* pal, b32 append) {
 }
 
 RVA(0x00144900, 0x227)
-b32 CDirectDrawSurface::SaveBmp24(const char* path, CFileImagePal* pal, b32 append) {
+b32 CDirectDrawSurface::SaveBmp24(const char* path, CDDPalette* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }

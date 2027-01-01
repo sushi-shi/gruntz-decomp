@@ -12,7 +12,6 @@
 
 struct CDDPalette;
 class CDirectDrawMgr;
-class CFileImagePal;
 struct PcxHeader;
 struct BmpFileImage;
 
@@ -45,8 +44,6 @@ struct PidHeader {
     i32 m_offsetX;
     i32 m_offsetY;
     u32 m_user1;
-    // @identity-TODO: PID decoders begin pixels after this word without reading it;
-    // SavePid writes zero in the corresponding PidWriteHeader field.
     u32 m_user2;
 
     u8 m_pixels[1];
@@ -136,13 +133,13 @@ public:
     i32 GetRowOffset(i32 n);
     void Unlock();
 
-    i32 SaveFile(char* buf, FileImageFormat type, CFileImagePal* pal, i32 flag);
-    b32 SaveBmp(char* path, CFileImagePal* pal, b32 append);
+    i32 SaveFile(char* buf, FileImageFormat type, CDDPalette* pal, i32 flag);
+    b32 SaveBmp(char* path, CDDPalette* pal, b32 append);
     void Clear(i32 white);
 
-    b32 SaveBmp8(const char* path, CFileImagePal* pal, b32 append);
-    b32 SaveBmp16(char* path, CFileImagePal* pal, b32 append);
-    b32 SaveBmp24(const char* path, CFileImagePal* pal, b32 append);
+    b32 SaveBmp8(const char* path, CDDPalette* pal, b32 append);
+    b32 SaveBmp16(char* path, CDDPalette* pal, b32 append);
+    b32 SaveBmp24(const char* path, CDDPalette* pal, b32 append);
 
     i32 LoadFromMemory(
         class CDirectDrawMgr* manager,

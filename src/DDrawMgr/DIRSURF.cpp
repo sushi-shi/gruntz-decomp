@@ -845,7 +845,7 @@ void BuildColorChannelTables() {
 }
 
 RVA(0x0013f910, 0x4a)
-b32 CDirectDrawSurface::SaveFile(char* path, FileImageFormat type, CFileImagePal* pal, b32 append) {
+b32 CDirectDrawSurface::SaveFile(char* path, FileImageFormat type, CDDPalette* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }

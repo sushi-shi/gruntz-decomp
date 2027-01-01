@@ -31,13 +31,4 @@ public:
     );
 };
 
-// @identity-TODO
-// SaveBmp8 proves the palette-entry pointer only. SaveScreenshot passes NULL through
-// the sole SaveFile call site, so the prefix and possible CDDPalette identity remain unproven.
-class CFileImagePal {
-public:
-    char m_reserved[0x0c];
-    PALETTEENTRY* m_srcPalette;
-};
-
 #endif // SRC_IMAGE_IMAGE_H
