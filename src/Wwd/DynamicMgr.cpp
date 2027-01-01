@@ -435,18 +435,20 @@ inline void CDynamicMgr::CollideObjects(CDynamic* first, CDynamic* second) {
     }
 }
 
-// @early-stop
 RVA(0x00159f00, 0x22e)
 void CDynamicMgr::CollideBroadcast() {
+    CDynamic* second;
+    CDynamic* first;
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* first = GetNextObject(pos);
+        first = GetNextObject(pos);
         if (first->HasFlags(WWD_GAME_OBJECT_FLAG_NO_HIT)) {
             continue;
         }
         POSITION next = pos;
         while (next != NULL) {
-            CollideObjects(first, GetNextObject(next));
+            second = GetNextObject(next);
+            CollideObjects(first, second);
         }
     }
 }
