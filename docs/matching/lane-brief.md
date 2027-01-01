@@ -89,11 +89,9 @@ workers own other units and may be editing them right now.
   map edges, coordinates kept in separate integers, a tile computed by shifts:
   written as the rectangle, point or accessor they are, retail's calls appear.
 - **The count of names in front** decides operand order in commutative
-  operations. Before a register or store-order residue is called bounded, scan
-  the counts (`gruntz names-in-front <unit>`); a function exact at some count
-  has the right source and gets a row in the table, not an edit. After a header
-  edit, compare a function at several counts before claiming the edit did
-  something. A function no count moves may lack a local or an accessor.
+  operations. Before a register or store-order residue is called bounded, or a
+  header edit is said to have mended one, ask `gruntz names-in-front` (Tools). A
+  function no count moves may lack a local or an accessor.
 - **A tile passed by value** shows as half a point stored on the stack in
   front of a call. The routing code takes a tile as one `Coord` (inline
   by-value overloads of `MoveToTile`, `IsValidTile`, `RouteUnitTo`); where the
@@ -104,8 +102,7 @@ workers own other units and may be editing them right now.
   place, often a real fault in our control flow; `gruntz walls diff` shows it.
 - **Two compiled versions.** A function `gruntz sibling find` marks `same-mix`
   differs between builds only by the count: a source that gives another
-  build's version is right. Such a function can turn only thousands of names
-  further on, so a scan of a few hundred counts does not clear it.
+  build's version is right.
 - **Two arms that end alike are written twice.** cl merges equal tails after
   it has chosen the registers, so each arm counts; written once, the order of
   everything in front changes. `break` to a shared `return` against a `return`
@@ -127,7 +124,7 @@ workers own other units and may be editing them right now.
 - **Operand order** of `+ * | &` comes from a sort key (depth, leaves, a hash
   of the leaves). With a name in the key the count decides; with only
   temporaries in it no count helps, and an expression or local earlier in the
-  function is missing or surplus (`docs/todos/cleanup-proposals/d3.md`).
+  function is missing or surplus.
 - **Exception tables are not scored.** A function at 100 can still have wrong
   ones (`gruntz walls eh`). They number the objects, temporaries and `new`s in
   the order of the source, so a state too few names a missing object below 100
@@ -155,6 +152,17 @@ workers own other units and may be editing them right now.
   start, where a difference in the states is a missing or surplus object, and
   again when it reaches 100, before you call it done: `gruntz build verify`
   fails on a difference there. `--try` works.
+- `gruntz names-in-front UNIT` tries the whole range of counts on each function
+  below 100 and writes nothing. If one is exact at some count, its source is
+  right and counts as MAX 100: run `--write UNIT` and commit the changed rows of
+  `config/exact/names-in-front.tsv` with your source. Do the same when `gruntz
+  match` or `gruntz build` says that a function with a row is not exact. If the
+  counts change a function and none makes it exact, one residue hangs on a name
+  and another does not; work from its best count (`--try 'NAMES:MADE=FUNCTION'`).
+  If none changes it, the line *pairs of operands that only a hash orders* says
+  whether temporaries are left that can stand the wrong way round. Each told
+  number is a forced decision: look for the source reason first
+  ([names in front](../tooling/names-in-front.md)).
 - `gruntz sema xref`, `gruntz sema disasm`, `gruntz sema class`: the retail
   image, assembly only.
 
@@ -166,11 +174,11 @@ workers own other units and may be editing them right now.
   surviving source, or a cost the compiler is known to charge.
 - An unedited function in another unit that moves after your header edit is a
   state drop: record it, do not chase it. A current score below a held MAX
-  with unchanged statements is for the names-in-front table, not for you.
+  with unchanged statements is for the names-in-front table, not for an edit.
 - A function with a row in that table is right as far as its code can say: leave
   its source alone. For any other function below 100,
   [the findings](../todos/names-in-front-findings.md) say whether a count
-  changes it, and `gruntz names-in-front UNIT` asks again after your edit.
+  changes it.
 - Keep a 100% match even when its source breaks a project rule; write the
   function, the rule and the deviation into your proposals file for
   `docs/todos/rule-exceptions.tsv`.
