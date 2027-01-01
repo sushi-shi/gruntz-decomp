@@ -54,6 +54,7 @@
 #include <Utils/MapTyped.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
+#include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>
 #include <ZTools/BitSet.h>
@@ -86,7 +87,7 @@ RVA(0x00095b10, 0x15f0)
 CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     Coord pos = ScreenPos(m_object);
     m_object->m_screenX = (pos.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
-    m_object->m_screenY = (pos.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
+    GetOwnObject()->m_screenY = (pos.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
     m_object->SetSortKey(SORTKEY_INGAME_INFO);
 
     SET_ANIMATION_ACT("A");
@@ -105,160 +106,160 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         name = imageSet->GetName();
 
         if (name.Compare("GAME_INGAMEICONZ_TOOLZ_BOMBZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_BOMB));
+            m_object->m_smarts = IDX(PICKUP_BOMB);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_BOOMERANGZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_BOOMERANG));
+            m_object->m_smarts = IDX(PICKUP_BOOMERANG);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_BRICKZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_BRICK));
+            m_object->m_smarts = IDX(PICKUP_BRICK);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_CLUBZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_CLUB));
+            m_object->m_smarts = IDX(PICKUP_CLUB);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_GAUNTLETZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_GAUNTLETZ));
+            m_object->m_smarts = IDX(PICKUP_GAUNTLETZ);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_GLOVEZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_GLOVEZ));
+            m_object->m_smarts = IDX(PICKUP_GLOVEZ);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_GOOBERZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_GOOBER));
+            m_object->m_smarts = IDX(PICKUP_GOOBER);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_GRAVITYBOOTZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_GRAVITYBOOTZ));
+            m_object->m_smarts = IDX(PICKUP_GRAVITYBOOTZ);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_GUNHATZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_GUNHAT));
+            m_object->m_smarts = IDX(PICKUP_GUNHAT);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_NERFGUNZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_NERFGUN));
+            m_object->m_smarts = IDX(PICKUP_NERFGUN);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_ROCKZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_ROCK));
+            m_object->m_smarts = IDX(PICKUP_ROCK);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_SHIELDZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_SHIELD));
+            m_object->m_smarts = IDX(PICKUP_SHIELD);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_SHOVELZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_SHOVEL));
+            m_object->m_smarts = IDX(PICKUP_SHOVEL);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_SPRINGZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_SPRING));
+            m_object->m_smarts = IDX(PICKUP_SPRING);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_SPYZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_SPY));
+            m_object->m_smarts = IDX(PICKUP_SPY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_SWORDZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_SWORD));
+            m_object->m_smarts = IDX(PICKUP_SWORD);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_TIMEBOMBZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_TIMEBOMB));
+            m_object->m_smarts = IDX(PICKUP_TIMEBOMB);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_TOOBZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_TOOB));
+            m_object->m_smarts = IDX(PICKUP_TOOB);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WANDZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_WAND));
+            m_object->m_smarts = IDX(PICKUP_WAND);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ1") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
-            m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_FIRST));
-            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_warpStonePositions[0] = CPoint(m_object->m_screenX, m_object->m_screenY);
+            m_object->m_smarts = IDX(PICKUP_WARPSTONE);
+            m_object->m_health = IDX(WARPSTONE_FRAGMENT_FIRST);
+            static_cast<CPlay*>(g_gameReg->GetCurrentState())
+                ->SetWarpStonePosition(0, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ2") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
-            m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_SECOND));
-            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_warpStonePositions[1] = CPoint(m_object->m_screenX, m_object->m_screenY);
+            m_object->m_smarts = IDX(PICKUP_WARPSTONE);
+            m_object->m_health = IDX(WARPSTONE_FRAGMENT_SECOND);
+            static_cast<CPlay*>(g_gameReg->GetCurrentState())
+                ->SetWarpStonePosition(1, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ3") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
-            m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_THIRD));
-            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_warpStonePositions[2] = CPoint(m_object->m_screenX, m_object->m_screenY);
+            m_object->m_smarts = IDX(PICKUP_WARPSTONE);
+            m_object->m_health = IDX(WARPSTONE_FRAGMENT_THIRD);
+            static_cast<CPlay*>(g_gameReg->GetCurrentState())
+                ->SetWarpStonePosition(2, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ4") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
-            m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_FOURTH));
-            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_warpStonePositions[3] = CPoint(m_object->m_screenX, m_object->m_screenY);
+            m_object->m_smarts = IDX(PICKUP_WARPSTONE);
+            m_object->m_health = IDX(WARPSTONE_FRAGMENT_FOURTH);
+            static_cast<CPlay*>(g_gameReg->GetCurrentState())
+                ->SetWarpStonePosition(3, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WELDERZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_WELDER));
+            m_object->m_smarts = IDX(PICKUP_WELDER);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WINGZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_WINGZ));
+            m_object->m_smarts = IDX(PICKUP_WINGZ);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOYZ_BABYWALKERZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_BABYWALKER));
+            m_object->m_smarts = IDX(PICKUP_BABYWALKER);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOYZ_BEACHBALLZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_BEACHBALL));
+            m_object->m_smarts = IDX(PICKUP_BEACHBALL);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOYZ_BIGWHEELZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_BIGWHEEL));
+            m_object->m_smarts = IDX(PICKUP_BIGWHEEL);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOYZ_GOKARTZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_GOKART));
+            m_object->m_smarts = IDX(PICKUP_GOKART);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOYZ_JACKINTHEBOXZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_JACKINTHEBOX));
+            m_object->m_smarts = IDX(PICKUP_JACKINTHEBOX);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOYZ_JUMPROPEZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_JUMPROPE));
+            m_object->m_smarts = IDX(PICKUP_JUMPROPE);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOYZ_POGOSTICKZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_POGOSTICK));
+            m_object->m_smarts = IDX(PICKUP_POGOSTICK);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOYZ_SCROLLZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_SCROLL));
+            m_object->m_smarts = IDX(PICKUP_SCROLL);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOYZ_SQUEAKTOYZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_SQUEAKTOY));
+            m_object->m_smarts = IDX(PICKUP_SQUEAKTOY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOYZ_YOYOZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_YOYO));
+            m_object->m_smarts = IDX(PICKUP_YOYO);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_MEGAPHONEZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_MEGAPHONE));
+            m_object->m_smarts = IDX(PICKUP_MEGAPHONE);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_HEALTH1") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_HEALTH1));
+            m_object->m_smarts = IDX(PICKUP_HEALTH1);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_HEALTH2") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_HEALTH2));
+            m_object->m_smarts = IDX(PICKUP_HEALTH2);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_HEALTH3") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_HEALTH3));
+            m_object->m_smarts = IDX(PICKUP_HEALTH3);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_CONVERSION") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_CONVERSION));
+            m_object->m_smarts = IDX(PICKUP_CONVERSION);
             SetPickupSoundCue("GAME_POWERUP");
             glitter = ICON_GLITTER_POWERUP_RED;
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_DEATHTOUCH") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_DEATHTOUCH));
+            m_object->m_smarts = IDX(PICKUP_DEATHTOUCH);
             SetPickupSoundCue("GAME_POWERUP");
             glitter = ICON_GLITTER_POWERUP_RED;
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_GHOST") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_GHOST));
+            m_object->m_smarts = IDX(PICKUP_GHOST);
             SetPickupSoundCue("GAME_POWERUP");
             glitter = ICON_GLITTER_POWERUP_RED;
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_INVULNERABILITY") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_INVULNERABILITY));
+            m_object->m_smarts = IDX(PICKUP_INVULNERABILITY);
             SetPickupSoundCue("GAME_POWERUP");
             glitter = ICON_GLITTER_POWERUP_RED;
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_REACTIVEARMOR") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_REACTIVEARMOR));
+            m_object->m_smarts = IDX(PICKUP_REACTIVEARMOR);
             SetPickupSoundCue("GAME_POWERUP");
             glitter = ICON_GLITTER_POWERUP_RED;
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_ROIDZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_ROIDZ));
+            m_object->m_smarts = IDX(PICKUP_ROIDZ);
             SetPickupSoundCue("GAME_POWERUP");
             glitter = ICON_GLITTER_POWERUP_RED;
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_SUPERSPEED") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_SUPERSPEED));
+            m_object->m_smarts = IDX(PICKUP_SUPERSPEED);
             SetPickupSoundCue("GAME_POWERUP");
             glitter = ICON_GLITTER_POWERUP_RED;
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETW") == 0) {
@@ -266,52 +267,52 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
-            m_object->SetSmarts(IDX(PICKUP_W));
+            m_object->m_smarts = IDX(PICKUP_W);
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETA") == 0) {
             if (g_gameReg->IsEasyMode()) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
-            m_object->SetSmarts(IDX(PICKUP_A));
+            m_object->m_smarts = IDX(PICKUP_A);
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETR") == 0) {
             if (g_gameReg->IsEasyMode()) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
-            m_object->SetSmarts(IDX(PICKUP_R));
+            m_object->m_smarts = IDX(PICKUP_R);
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETP") == 0) {
             if (g_gameReg->IsEasyMode()) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
-            m_object->SetSmarts(IDX(PICKUP_P));
+            m_object->m_smarts = IDX(PICKUP_P);
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_STOPWATCH") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_STOPWATCH));
+            m_object->m_smarts = IDX(PICKUP_STOPWATCH);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_COIN") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_COIN));
+            m_object->m_smarts = IDX(PICKUP_COIN);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_TOYBOX") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_TOYBOX));
+            m_object->m_smarts = IDX(PICKUP_TOYBOX);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_MINICAM") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_MINICAM));
+            m_object->m_smarts = IDX(PICKUP_MINICAM);
             glitter = ICON_GLITTER_CURSE_GREEN;
             SetPickupSoundCue("GAME_CURSE");
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_SCREENSHAKE") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_SCREENSHAKE));
+            m_object->m_smarts = IDX(PICKUP_SCREENSHAKE);
             glitter = ICON_GLITTER_CURSE_GREEN;
             SetPickupSoundCue("GAME_CURSE");
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_RANDOMCOLORZ") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_RANDOMCOLORZ));
+            m_object->m_smarts = IDX(PICKUP_RANDOMCOLORZ);
             glitter = ICON_GLITTER_CURSE_GREEN;
             SetPickupSoundCue("GAME_CURSE");
         } else if (name.Compare("GAME_INGAMEICONZ_POWERUPZ_BLACKSCREEN") == 0) {
-            m_object->SetSmarts(IDX(PICKUP_BLACKSCREEN));
+            m_object->m_smarts = IDX(PICKUP_BLACKSCREEN);
             glitter = ICON_GLITTER_CURSE_GREEN;
             SetPickupSoundCue("GAME_CURSE");
         }
@@ -325,7 +326,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         i32 fragment = g_buteMgr.GetInt("WarpStone", levelTag);
         imageSetName.Format("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ%i", fragment);
         m_object->SetImageSetByName(imageSetName);
-        m_object->SetHealth(fragment);
+        m_object->m_health = fragment;
     }
 
     if (glitter != ICON_GLITTER_NONE) {
@@ -351,9 +352,9 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         return;
     }
 
-    g_gameReg->m_mapMgr->SetObjectIdAt(
-        m_object->m_screenX >> TILE_SHIFT_PX,
-        m_object->m_screenY >> TILE_SHIFT_PX,
+    g_gameReg->GetMapMgr()->SetObjectIdAt(
+        ScreenPos(m_object).m_x >> TILE_SHIFT_PX,
+        ScreenPos(m_object).m_y >> TILE_SHIFT_PX,
         m_object->GetObjectId()
     );
     m_object->Show();
@@ -452,10 +453,9 @@ void CToyPeek::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CToyPeek::Idle);
 }
 
-// @early-stop
 RVA(0x00098140, 0x18e)
 CToyPeek::CToyPeek(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
-    m_object->m_screenY = ScreenPos(m_object).m_y - TOY_PEEK_RISE_PX;
+    GetOwnObject()->m_screenY = ScreenPos(m_object).m_y - TOY_PEEK_RISE_PX;
     m_object->SetSortKey(SORTKEY_GRUNT_HUD);
     SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", m_object->GetSmarts());
     m_countdownTiming.Start(TOY_PEEK_DURATION_MS);
@@ -583,7 +583,6 @@ b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
     return false;
 }
 
-// @early-stop
 RVA(0x00098a90, 0x18d)
 i32 CInGameIcon::WaitingToRespawn() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
@@ -595,9 +594,9 @@ i32 CInGameIcon::WaitingToRespawn() {
         i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
         i32 occupantId = g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY);
         if (occupantId != 0) {
-            CDynamic* occupant = NULL;
-            if (g_gameReg->World()->GetDynamicMgr()->LookupRegisteredObject(occupantId, occupant)
-                && occupant != NULL) {
+            CDynamic* occupant =
+                LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, occupantId);
+            if (occupant != NULL) {
                 occupant->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             }
             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);

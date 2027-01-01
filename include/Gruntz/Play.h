@@ -181,6 +181,11 @@ public:
     Coord* CameraBookmarkAt(i32 index) {
         return static_cast<Coord*>(m_cameraBookmarks.GetAt(index));
     }
+    void SetWarpStonePosition(i32 index, i32 x, i32 y) {
+        m_warpStonePositions[index].x = x;
+        m_warpStonePositions[index].y = y;
+    }
+
     void SetCameraBookmarkAt(i32 index, Coord* bookmark) {
         m_cameraBookmarks.SetAt(index, bookmark);
     }
