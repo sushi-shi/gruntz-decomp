@@ -9,8 +9,8 @@
 #include <ddraw.h>
 #include <stddef.h>
 
-inline void CPage::BlitDirtyRect(CVirtPage* other, const POINT& pos, const SIZE& size) {
-    CRect rc(CPoint(pos.x, pos.y), CSize(size.cx, size.cy));
+inline void CPage::BlitDirtyRect(CVirtPage* other, POINT pos, SIZE size) {
+    CRect rc(pos.x, pos.y, pos.x + size.cx, pos.y + size.cy);
     m_surface->BltEx(&rc, other->GetSurface(), &rc, DDBLT_WAIT, NULL);
 }
 

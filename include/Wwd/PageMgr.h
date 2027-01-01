@@ -96,7 +96,7 @@ public:
         return m_surface;
     }
 
-    void BlitDirtyRect(CVirtPage* other, const POINT& pos, const SIZE& size);
+    void BlitDirtyRect(CVirtPage* other, POINT pos, SIZE size);
 
     virtual ~CPage() OVERRIDE;
 
