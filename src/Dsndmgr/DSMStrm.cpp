@@ -10,9 +10,7 @@
 #include <dsound.h>
 #include <string.h>
 
-GZ_ENUM_CONST_BEGIN(StreamTiming)
-    STREAM_TICK_INTERVAL_MS = 100
-GZ_ENUM_CONST_END(StreamTiming)
+const u32 STREAM_TICK_INTERVAL_MS = 100;
 
 RVA(0x00137cd0, 0x1a)
 CDirectSoundMgrStream::CDirectSoundMgrStream() {

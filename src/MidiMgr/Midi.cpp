@@ -13,10 +13,8 @@
 #include <string.h>
 
 // The loop counts of the Miles Sound System.
-GZ_ENUM_CONST_BEGIN(MidiLoopCount)
-    MIDI_LOOP_FOREVER = 0,
-    MIDI_PLAY_ONCE = 1
-GZ_ENUM_CONST_END(MidiLoopCount)
+const i32 MIDI_LOOP_FOREVER = 0;
+const i32 MIDI_PLAY_ONCE = 1;
 
 // Names the sequences that come without a name.
 DATA(0x00253c60)

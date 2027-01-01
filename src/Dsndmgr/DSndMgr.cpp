@@ -28,9 +28,8 @@
 // the result: the reports are given 1 and the DSERR_BUFFERLOST branches are
 // never taken. Retail and the debug build agree.
 
-GZ_ENUM_CONST_BEGIN(SoundLoadOptions)
-    SOUND_LOAD_8BIT = 0x1
-GZ_ENUM_CONST_END(SoundLoadOptions)
+// The load options' one bit: convert 16-bit samples to 8 bits.
+const u32 SOUND_LOAD_8BIT = 0x1;
 
 // DirectSound's attenuation for each volume percentage.
 DATA(0x00253ab8)
@@ -776,6 +775,7 @@ BOOL CDirectSoundBuffer::LoadFromMemory(u8* sourceAudio, u32 lockBytes, BOOL con
         }
         if (audioBytes2 > 0) {
             u8* dst = audioPtr2;
+            // byte-forced: as for the first chunk.
             i16* srcSample = reinterpret_cast<i16*>(sourceAudio + audioBytes1);
             u8* end = audioPtr2 + audioBytes2;
             while (dst < end) {
@@ -1588,9 +1588,11 @@ BOOL ParseWaveChunks(void* data, WAVEFORMATEX** outFormat, u8** outData, u32* ou
     while (pdw < pdwEnd) {
         dwType = *pdw++;
         dwLength = *pdw++;
+        // byte-forced: what stands here now is the chunk's own data.
         if (dwType == mmioFOURCC('f', 'm', 't', ' ')) {
             *outFormat = reinterpret_cast<WAVEFORMATEX*>(pdw);
         } else if (dwType == mmioFOURCC('d', 'a', 't', 'a')) {
+            // byte-forced: samples of either size.
             *outData = reinterpret_cast<u8*>(pdw);
             *outDataBytes = dwLength;
             if (*outFormat == NULL) {
@@ -1598,6 +1600,7 @@ BOOL ParseWaveChunks(void* data, WAVEFORMATEX** outFormat, u8** outData, u32* ou
             }
             return TRUE;
         }
+        // byte-forced: over the data and its padding byte.
         pdw = reinterpret_cast<DWORD*>(reinterpret_cast<u8*>(pdw) + ((dwLength + 1) & ~1));
     }
     return FALSE;
