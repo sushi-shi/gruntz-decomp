@@ -2,12 +2,16 @@
 
 #include <rva.h>
 
-#include <Gruntz/ImageSetInline.h>
+#include <Gruntz/ImageSets.h>
 
-// @early-stop
 RVA(0x00166d40, 0x24)
 i32 CUniformTileImageSet::Parse(WwdTileImageRecord* record) {
-    READ_TILE_IMAGE_DIMENSIONS(record, cursor)
-    ReadTileField(cursor, m_collisionValue);
+    // Byte-forced view of packed WWD storage.
+    i32* cursor = reinterpret_cast<i32*>(record);
+    cursor++;
+    cursor++;
+    m_width = *cursor++;
+    m_height = *cursor++;
+    m_collisionValue = *cursor++;
     return 1;
 }

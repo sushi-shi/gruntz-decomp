@@ -2,18 +2,22 @@
 
 #include <rva.h>
 
-#include <Gruntz/ImageSetInline.h>
+#include <Gruntz/ImageSets.h>
 
-// @early-stop
 RVA(0x00166990, 0x4c)
 i32 CRectTileImageSet::Parse(WwdTileImageRecord* record) {
-    READ_TILE_IMAGE_DIMENSIONS(record, cursor)
-    ReadTileField(cursor, m_outsideValue);
-    ReadTileField(cursor, m_insideValue);
-    ReadTileField(cursor, m_left);
-    ReadTileField(cursor, m_top);
-    ReadTileField(cursor, m_right);
-    ReadTileField(cursor, m_bottom);
+    // Byte-forced view of packed WWD storage.
+    i32* cursor = reinterpret_cast<i32*>(record);
+    cursor++;
+    cursor++;
+    m_width = *cursor++;
+    m_height = *cursor++;
+    m_outsideValue = *cursor++;
+    m_insideValue = *cursor++;
+    m_left = *cursor++;
+    m_top = *cursor++;
+    m_right = *cursor++;
+    m_bottom = *cursor++;
     return 1;
 }
 
