@@ -160,7 +160,6 @@ thunk	direction	0x03c7f0	?SameGruntDirection@@YA_NPBUGruntDirectionCell@@0@Z	-	-
 thunk	direction	0x03c820	?DifferentGruntDirection@@YA_NPBUGruntDirectionCell@@0@Z	-	-	$at$0lSa6M1W	the original name
 thunk	direction	0x03c850	?RotateClockwise@GruntDirectionCell@@QAEXH@Z	-	-	$at$Zy3J4f2a	the original name
 thunk	direction	0x03c8a0	?RotateCounterclockwise@GruntDirectionCell@@QAEXH@Z	-	-	$at$bUc1hY3E	the original name
-thunk	fortresslogic	0x03f040	?Archive@CExitTrigger@@UAEHPAVCArchiver@@HIJ@Z	-	-	$at$bVYxnvdd	the original name of this one or of the one that fits beside it
 thunk	fortresslogic	0x03fed0	?Archive@CWormhole@@UAEHPAVCArchiver@@HIJ@Z	-	-	$at$9JdRWz4a	the original name of this one or of the one that fits beside it
 thunk	grunt	0x048400	?ReadConfigFromButeMgr@CGrunt@@QAEXXZ	-	-	$at$oVwq8M67	the original name
 thunk	grunt	0x04a780	?GetDirectionTo@CGrunt@@QAEPAUGruntDirectionCell@@PAV1@_N@Z	-	-	$at$30PgN50q	the original name
@@ -702,7 +701,10 @@ thunk	gruntspawnconfig	0x11c730	?StopVoice@CVoiceMgr@@QAEXH@Z	-	-	$at$bUc1hY3m	t
 thunk	gruntspawnconfig	0x11c830	?IsVoiceEnabled@CVoiceMgr@@QAEHXZ	-	-	$at$ubk0NG2E	the original name
 bss	*	0x229318	E	-	-	bucket 0x028	the original name
 bss	*	0x229328	N	-	-	bucket 0x030	the original name
+bss	*	0x253aa4	s_logEnabled	-	-	bucket 0x182	the original name
+bss	*	0x253aa8	s_msgBoxEnabled	-	-	bucket 0x197	the original name
 bss	*	0x2293b0	None	-	-	bucket 0x1a5	the original name
+bss	*	0x253aac	s_beepEnabled	-	-	bucket 0x1a6	the original name
 bss	actionarea	0x229310	$S#1	-	-	bucket 0x014	the number of declarations in front of it
 bss	serialobjectfactory	0x229930	g_saveBuf	-	-	bucket 0x014	the original name
 bss	serialobjectfactory	0x229ad0	g_serialCounter	-	-	bucket 0x31f	the original name
@@ -821,10 +823,6 @@ bss	tools	0x24eb00	g_smallFont	-	-	bucket 0x3b6	the original name
 bss	tools	0x24eb00	g_smallFont	-	-	room 0x14	its real length
 bss	winmain	0x251600	g_pApp	-	-	room 0x8	the unused storage retail keeps behind it
 bss	winmain	0x251618	g_appResHandle	-	-	room 0xb	the unused storage retail keeps behind it
-bss	dinmgr2error	0x253aac	g_dinputBeepEnabled	-	-	bucket 0x378	the original name
-bss	dinmgr2error	0x253ab0	g_dinputThirdEnabled	-	-	bucket 0x3bc	the original name
-bss	dsnderr	0x253c54	g_dsoundErrorBeeps	-	-	bucket 0x3ff	the original name
-bss	dsnderr	0x253c58	g_dsoundFormatErrors	-	-	bucket 0x3ff	the original name
 bss	dirsurf	0x253c88	g_imageCache	-	-	bucket 0x016	the original name
 bss	dirsurf	0x283ca0	g_lut16	-	-	bucket 0x1ca	the original name
 bss	fileimage	0x283ef0	g_paletteRampBuf	-	-	bucket 0x037	the original name
@@ -845,8 +843,6 @@ bss	butemgr	0x2bf680	?$S@?1??GetRange@CButeMgr@@QAEAAVCARange@@PBD0@Z@4EA	-	-	bu
 bss	butemgr	0x2bf684	?$S@?1??GetVector@CButeMgr@@QAEAAVCAVector@@PBD0@Z@4EA	-	-	bucket 0x0f6	the number of declarations in front of it
 bss	butemgr	0x2bf688	?$S@?1??GetRect@CButeMgr@@QAEAAVCRect@@PBD0@Z@4EA	-	-	bucket 0x13a	the number of declarations in front of it
 bss	butemgr	0x2bf6b8	?$S@?1??GetString@CButeMgr@@QAEAAVCString@@PBD0@Z@4EA	-	-	bucket 0x27e	the number of declarations in front of it
-bss	netmgrerror	0x2bf700	g_szCode	-	-	bucket 0x405	the original name
-bss	netmgrerror	0x2bf740	g_szMsg	-	-	bucket 0x405	the original name
 order	serialobjectfactory	0x00f400	.text:??0CGruntDirectionData@@QAE@XZ	-	.text:??1CGrunt@@UAE@XZ	-	where the compiler first needs it
 order	serialobjectfactory	0x010b20	.text:??0CSecretLevelTrigger@@QAE@XZ	.text:??1CSecretLevelTrigger@@UAE@XZ	.text:??1CSecretTeleporterTrigger@@UAE@XZ	-	where the compiler first needs it
 order	serialobjectfactory	0x011160	.text:??0CTileTrigger@@QAE@XZ	-	.text:??1CTileTriggerSwitch@@UAE@XZ	-	where the compiler first needs it
@@ -966,15 +962,16 @@ order	serialobjectfactory	0x1f3bf0	.rdata$r:??_R1A@?0A@A@CTileTriggerTransition@
 order	serialobjectfactory	0x1f3c58	.rdata$r:??_R1A@?0A@A@CFortressFlag@@8	.rdata$r:??_R4CFortressFlag@@6B@	.rdata$r:??_R4CTileTriggerTransition@@6B@	-	the declarations in front of it: the records follow a table walk
 order	dialogs	0x1f3ee0	.rdata$r:??_R2CObject@@8	.rdata$r:??_R4CObject@@6B@	.rdata$r:??_R4CBattlezDlg@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f4528	.rdata$r:??_R2CPlay@@8	.rdata$r:??_R4CPlay@@6B@	.rdata$r:??_R4CGruntzMapMgr@@6B@	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x1f4568	.rdata$r:??_R1A@?0A@A@CDemo@@8	.rdata$r:??_R4CDemo@@6B@	.rdata$r:??_R4CPlay@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f45c8	.rdata$r:??_R1A@?0A@A@CPlay@@8	-	.rdata$r:??_R4CDemo@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f45e8	.rdata$r:??_R1A@?0A@A@CMulti@@8	.rdata$r:??_R4CMulti@@6B@	.rdata$r:??_R1A@?0A@A@CPlay@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f4708	.rdata$r:??_R1A@?0A@A@CHelpState@@8	.rdata$r:??_R4CHelpState@@6B@	.rdata$r:??_R4CSplashState@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f47a0	.rdata$r:??_R1A@?0A@A@CMenuState@@8	.rdata$r:??_R4CMenuState@@6B@	.rdata$r:??_R4CState@@6B@	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x1f4800	.rdata$r:??_R1A@?0A@A@CCreditsState@@8	.rdata$r:??_R4CCreditsState@@6B@	.rdata$r:??_R4CMenuState@@6B@	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x1f4860	.rdata$r:??_R1A@?0A@A@CAttract@@8	.rdata$r:??_R4CAttract@@6B@	.rdata$r:??_R4CCreditsState@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f48e0	.rdata$r:??_R1A@?0A@A@CMultiBootyState@@8	.rdata$r:??_R4CMultiBootyState@@6B@	.rdata$r:??_R1A@?0A@A@CState@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x1f4c50	.rdata$r:??_R1A@?0A@A@CSBI_Image@@8	.rdata$r:??_R4CSBI_MenuItem@@6B@	-	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x1f4cd8	.rdata$r:??_R1A@?0A@A@CStatusBarItem@@8	.rdata$r:??_R1A@?0A@A@CSBI_RectOnly@@8	.rdata$r:??_R4CSBI_MenuItem@@6B@	-	the declarations in front of it: the records follow a table walk
-order	gruntzstatusbar	0x1f4e38	.rdata$r:??_R2CSBI_ImageSetAni@@8	.rdata$r:??_R4CSBI_ImageSetAni@@6B@	.rdata$r:??_R4CSBI_ImageSet@@6B@	-	the declarations in front of it: the records follow a table walk
+order	gruntzstatusbar	0x1f4e88	.rdata$r:??_R1A@?0A@A@CSBI_StatzTabGruntBar@@8	.rdata$r:??_R4CSBI_StatzTabGruntBar@@6B@	.rdata$r:??_R4CSBI_ImageSetAni@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x1f4f58	.rdata$r:??_R1A@?0A@A@CSBI_GruntMachine@@8	.rdata$r:??_R4CSBI_WellGoo@@6B@	.rdata$r:??_R4CSBI_WarlordHead@@6B@	-	the declarations in front of it: the records follow a table walk
 order	serialobjectfactory	0x20abd8	.data:??_R0?AVCGruntCreationPoint@@@8	-	.data:??_C@_0BB@PFEM@Gruntz?5Save?5Game?$AA@	-	the declarations in front of it: the records follow a table walk
 order	serialobjectfactory	0x20ac00	.data:??_R0?AVCEyeCandy@@@8	-	.data:??_R0?AVCGruntCreationPoint@@@8	-	the declarations in front of it: the records follow a table walk
@@ -1028,14 +1025,15 @@ order	serialobjectfactory	0x20b448	.data:??_R0?AVCGruntHealthSprite@@@8	-	.data:
 order	serialobjectfactory	0x20b470	.data:??_R0?AVCToyPeek@@@8	-	.data:??_R0?AVCGruntHealthSprite@@@8	-	the declarations in front of it: the records follow a table walk
 order	serialobjectfactory	0x20b490	.data:??_R0?AVCTileTriggerTransition@@@8	-	.data:??_R0?AVCToyPeek@@@8	-	the declarations in front of it: the records follow a table walk
 order	serialobjectfactory	0x20b4c0	.data:??_R0?AVCFortressFlag@@@8	-	.data:??_R0?AVCTileTriggerTransition@@@8	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x210980	.data:??_R0?AVCDemo@@@8	-	.data:??_C@_0BA@GKLM@GAME_MINORCHEAT?$AA@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x210998	.data:??_R0?AVCPlay@@@8	-	.data:??_R0?AVCDemo@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x2109b0	.data:??_R0?AVCMulti@@@8	-	.data:??_R0?AVCPlay@@@8	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x210a10	.data:??_R0?AVCHelpState@@@8	-	.data:??_R0?AVCSplashState@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x210a30	.data:??_R0?AVCMenuState@@@8	-	.data:??_R0?AVCHelpState@@@8	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x210a50	.data:??_R0?AVCCreditsState@@@8	-	.data:??_R0?AVCMenuState@@@8	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x210a78	.data:??_R0?AVCAttract@@@8	-	.data:??_R0?AVCCreditsState@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x210ab8	.data:??_R0?AVCMultiBootyState@@@8	-	.data:??_R0?AVCState@@@8	-	the declarations in front of it: the records follow a table walk
 order	play	0x212620	.data:??_C@_0GD@JPOJ@Input?$DN?$CFi?0?5Activate?$DN?$CFi?0?5Deact?$DN?$CFi?0@	.data:??_C@_08JJGA@Stage?5?$CFd?$AA@	.data:?g_warpX@@3HA	-	where the compiler first needs it
 order	gruntzstatusbar	0x214038	.data:??_R0?AVCSBI_Image@@@8	.data:??_R0?AVCSBI_MenuItem@@@8	.data:??_C@_0O@DJJE@GAME_DESTRUCT?$AA@	-	the declarations in front of it: the records follow a table walk
+order	gruntzstatusbar	0x214338	.data:??_R0?AVCSBI_StatzTabGruntBar@@@8	-	.data:??_C@_0CD@KKPH@GAME_STATUSBAR_TABZ_GAMETAB_RESU@	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x214390	.data:??_R0?AVCSBI_GruntMachine@@@8	.data:??_R0?AVCSBI_WellGoo@@@8	.data:??_R0?AVCSBI_WarlordHead@@@8	-	the declarations in front of it: the records follow a table walk
 order	zbitsetctdt	0x21ad24	.data:??_C@_03HOOK@?5?0?9?$AA@	-	-	-	where the compiler first needs it
 order	netmgr	0x224d38	.data:??_C@_0BK@EDFL@C?3?2Proj?2NetMgr?2NetMgr?4cpp?$AA@	-	-	-	where the compiler first needs it
