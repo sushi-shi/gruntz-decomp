@@ -145,7 +145,6 @@ WwdRegion* CWwdGridIter::Start(CWwdGrid* grid, b32 remove) {
     return Init(grid, grid->m_bounds, remove);
 }
 
-// @early-stop
 RVA(0x00191b10, 0x111)
 WwdRegion* CWwdGridIter::Init(CWwdGrid* grid, RECT rect, b32 remove) {
     m_grid = grid;
@@ -157,12 +156,11 @@ WwdRegion* CWwdGridIter::Init(CWwdGrid* grid, RECT rect, b32 remove) {
     m_firstColumn = (m_rect.left - grid->m_bounds.left) >> grid->m_cellWidthShift;
     m_lastRow = (m_rect.bottom - grid->m_bounds.top) >> grid->m_cellHeightShift;
     m_lastColumn = (m_rect.right - grid->m_bounds.left) >> grid->m_cellWidthShift;
-    i32 base = m_firstRow * grid->m_cols + m_firstColumn;
+    m_rowStartBucketIndex = m_firstRow * grid->m_cols + m_firstColumn;
     m_row = m_firstRow;
     m_column = m_firstColumn;
-    m_rowStartBucketIndex = base;
-    m_bucketIndex = base;
-    m_next = static_cast<WwdRegion*>(grid->m_buckets[base].GetFirst());
+    m_bucketIndex = m_rowStartBucketIndex;
+    m_next = static_cast<WwdRegion*>(grid->m_buckets[m_bucketIndex].GetFirst());
     return GetNext();
 }
 
