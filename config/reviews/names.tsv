@@ -2336,6 +2336,7 @@ field:CConMgr::m_list	field	CConMgr::m_list	include/Gruntz/ConMgr.h	8	ours				d9
 method:CConInfo::GetCmdDelay	method	CConInfo::GetCmdDelay	include/Gruntz/ConMgr.h	1	ours			not judged: no retail address	e2d138cb79d5	keep	ours; the words of the proven CMulti::GetCmdDelay, GetResendDelay and CConInfo::GetName
 method:CConInfo::GetName	method	CConInfo::GetName	include/Gruntz/ConMgr.h	1	ours			fits	e2d138cb79d5	proven	jump table: 2 of 2
 method:CConInfo::GetResendDelay	method	CConInfo::GetResendDelay	include/Gruntz/ConMgr.h	1	ours			not judged: no retail address	e2d138cb79d5	keep	ours; the words of the proven CMulti::GetCmdDelay, GetResendDelay and CConInfo::GetName
+method:CConInfo::Init	method	CConInfo::Init	include/Gruntz/ConMgr.h	1	ours			not judged: no retail address	e2d138cb79d5	pending	
 method:CConMgr::AddCon	method	CConMgr::AddCon	include/Gruntz/ConMgr.h	40	ours			fits	e2d138cb79d5	proven	jump table: private like its five siblings (was AddNode)
 method:CConMgr::AddIpxCons	method	CConMgr::AddIpxCons	include/Gruntz/ConMgr.h	1	ours			fits	e2d138cb79d5	proven	jump table: 5 of 5, one pattern, private (was PopulateIpxOptions)
 method:CConMgr::AddModemCons	method	CConMgr::AddModemCons	include/Gruntz/ConMgr.h	1	ours			fits	e2d138cb79d5	proven	jump table: 5 of 5, one pattern, private (was PopulateModemOptions)
@@ -2713,12 +2714,11 @@ struct:DoubleVector2	struct	DoubleVector2	include/Gruntz/DoubleVector.h	13	ours	
 struct:DoubleVector3	struct	DoubleVector3	include/Gruntz/DoubleVector.h	10	ours			not judged: no destructor or default constructor has a jump	565a1a74df71	pending	
 file:DrawDebugStats.h	file	DrawDebugStats.h	include/Gruntz/DrawDebugStats.h	3	ours				19e87c986c44	pending	
 file:DroppedObject.h	file	DroppedObject.h	include/Gruntz/DroppedObject.h	4	ours				400bc2ff7578	keep	named for CDroppedObject (RTTI)
-class:CDroppedObject	class	CDroppedObject	include/Gruntz/DroppedObject.h	15	rtti	RTTI class CDroppedObject		fits	6f00a7e841fa	auto:rtti	
+class:CDroppedObject	class	CDroppedObject	include/Gruntz/DroppedObject.h	14	rtti	RTTI class CDroppedObject		fits	6f00a7e841fa	auto:rtti	
 field:CDroppedObject::m_fallSpeed	field	CDroppedObject::m_fallSpeed	include/Gruntz/DroppedObject.h	6	ours				f12cb814f5fd	keep	new key, was m_timePerTile: pixels per millisecond
 field:CDroppedObject::m_fallY	field	CDroppedObject::m_fallY	include/Gruntz/DroppedObject.h	7	ours				f12cb814f5fd	keep	the falling y as a double
 field:CDroppedObject::m_landY	field	CDroppedObject::m_landY	include/Gruntz/DroppedObject.h	12	ours				f12cb814f5fd	keep	the y it stops at
 global:CDroppedObject::m_stateMap	global	CDroppedObject::m_stateMap	include/Gruntz/DroppedObject.h	2	ours				55aa6ec32597	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CDroppedObject>::s_table)
-method:CDroppedObject::AdvanceImpactAnimation	method	CDroppedObject::AdvanceImpactAnimation	include/Gruntz/DroppedObject.h	1	ours			out	df28c4c36e66	keep	act "B", what AdvanceFall switches to on landing; no candidate name fits the slot
 method:CDroppedObject::Archive	method	CDroppedObject::Archive	include/Gruntz/DroppedObject.h	0	ours			fits	df28c4c36e66	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CDroppedObject::BuildStateMap	method	CDroppedObject::BuildStateMap	include/Gruntz/DroppedObject.h	1	ours			fits	df28c4c36e66	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CDroppedObject::Dropping	method	CDroppedObject::Dropping	include/Gruntz/DroppedObject.h	1	ours			fits	df28c4c36e66	keep	new key, was AdvanceFall; act "A", fits its jump slot, inferred
@@ -3279,7 +3279,7 @@ function:DrawTextToBackSurface	function	DrawTextToBackSurface	include/Gruntz/Gly
 function:DrawTextToOverlaySurface	function	DrawTextToOverlaySurface	include/Gruntz/GlyphStringDraw.h	30	ours			out	39bec0887813	pending	
 typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	206	lineage	nolf-global-point-in-rect			2d2e1469e6f9	auto:lineage	
 file:Grunt.h	file	Grunt.h	include/Gruntz/Grunt.h	59	ours				5dab704e7788	keep	holds CGrunt (RTTI)
-class:CGrunt	class	CGrunt	include/Gruntz/Grunt.h	546	rtti	RTTI class CGrunt		fits	49959b8ddadb	auto:rtti	
+class:CGrunt	class	CGrunt	include/Gruntz/Grunt.h	545	rtti	RTTI class CGrunt		fits	49959b8ddadb	auto:rtti	
 enum:CGruntDirectionData::NameSlot	enum	CGruntDirectionData::NameSlot	include/Gruntz/Grunt.h	0	ours				ecafb2571d1a	keep	names its domain
 enum:GruntAttackPose	enum	GruntAttackPose	include/Gruntz/Grunt.h	2	ours				ecafb2571d1a	keep	names its domain
 enum:GruntIdlePose	enum	GruntIdlePose	include/Gruntz/Grunt.h	0	ours				ecafb2571d1a	keep	names its domain
@@ -3478,7 +3478,6 @@ method:CGrunt::Archive	method	CGrunt::Archive	include/Gruntz/Grunt.h	0	ours			fi
 method:CGrunt::ArmCombatTimeout	method	CGrunt::ArmCombatTimeout	include/Gruntz/Grunt.h	6	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::ArrivalCell	method	CGrunt::ArrivalCell	include/Gruntz/Grunt.h	13	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::Attack	method	CGrunt::Attack	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 18 states of the state map fit by their plain names (was StepAttackFire)
-method:CGrunt::Attack2	method	CGrunt::Attack2	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: with `Attack` (was StepAttackAction)
 method:CGrunt::AttackGrunt	method	CGrunt::AttackGrunt	include/Gruntz/Grunt.h	34	ours			fits	dfc02efd0d2e	keep	inferred: jump table: likely
 method:CGrunt::AttackIdle	method	CGrunt::AttackIdle	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 18 states of the state map fit by their plain names (was UpdateAttackIdleAnimation)
 method:CGrunt::BeginAttack	method	CGrunt::BeginAttack	include/Gruntz/Grunt.h	4	ours			out	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
@@ -4168,7 +4167,7 @@ class:CGruntWingzTimeSprite	class	CGruntWingzTimeSprite	include/Gruntz/GruntWing
 method:CGruntWingzTimeSprite::GetUserClassType	method	CGruntWingzTimeSprite::GetUserClassType	include/Gruntz/GruntWingzTimeSprite.h	0	ours			fits	a6a4d9bff39b	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CGruntWingzTimeSprite::GetValue	method	CGruntWingzTimeSprite::GetValue	include/Gruntz/GruntWingzTimeSprite.h	0	ours			fits	a6a4d9bff39b	proven	jump table: 4 of 4 (was GetDisplayedValue)
 file:GruntzApp.h	file	GruntzApp.h	include/Gruntz/GruntzApp.h	3	ours				da8191240166	keep	the class it declares
-class:CGruntzApp	class	CGruntzApp	include/Gruntz/GruntzApp.h	12	rtti	RTTI class CGruntzApp		fits	18641d36f4bf	auto:rtti	
+class:CGruntzApp	class	CGruntzApp	include/Gruntz/GruntzApp.h	13	rtti	RTTI class CGruntzApp		fits	18641d36f4bf	auto:rtti	
 method:CGruntzApp::DisplayMessage	method	CGruntzApp::DisplayMessage	include/Gruntz/GruntzApp.h	1	ours			fits	eb030e15e2f0	proven	jump table: 1 slot; CGruntzMgr has the same member (was ShowMessage)
 method:CGruntzApp::ErrorDialogProc	method	CGruntzApp::ErrorDialogProc	include/Gruntz/GruntzApp.h	2	ours			out	eb030e15e2f0	todo	not the original (retail's jump table (gruntz verify thunk-order)), no name found; it serves the MESSAGE dialog too
 method:CGruntzApp::Init	method	CGruntzApp::Init	include/Gruntz/GruntzApp.h	1	ours			fits	eb030e15e2f0	proven	jump table, narrow slot 0.17%: with CGameApp::Init; the first parameter is a HANDLE, the next two const
@@ -4178,9 +4177,9 @@ method:CGruntzApp::OnCreateGameWindow	method	CGruntzApp::OnCreateGameWindow	incl
 method:CGruntzApp::ShowError	method	CGruntzApp::ShowError	include/Gruntz/GruntzApp.h	0	ours			out	eb030e15e2f0	todo	DisplayError fits the wide slot only and misses the slot of CGameApp; int ShowError() fits CGameApp and not this class: no name of 3,200 fits both
 method:CGruntzApp::Term	method	CGruntzApp::Term	include/Gruntz/GruntzApp.h	1	ours			fits	eb030e15e2f0	proven	jump table: 2 of 2 with CGruntzWnd::Term (was CloseResources)
 file:GruntzCommand.h	file	GruntzCommand.h	include/Gruntz/GruntzCommand.h	10	ours				f8ec217570bb	keep	the three command classes
-class:CGruntzCommand	class	CGruntzCommand	include/Gruntz/GruntzCommand.h	30	rtti	RTTI class CGruntzCommand		fits	5b6c595f0fc9	auto:rtti	
-class:CGruntzMultiCommand	class	CGruntzMultiCommand	include/Gruntz/GruntzCommand.h	24	rtti	RTTI class CGruntzMultiCommand		fits	5b6c595f0fc9	auto:rtti	
-class:CGruntzSingleCommand	class	CGruntzSingleCommand	include/Gruntz/GruntzCommand.h	24	rtti	RTTI class CGruntzSingleCommand		fits	5b6c595f0fc9	auto:rtti	
+class:CGruntzCommand	class	CGruntzCommand	include/Gruntz/GruntzCommand.h	29	rtti	RTTI class CGruntzCommand		fits	5b6c595f0fc9	auto:rtti	
+class:CGruntzMultiCommand	class	CGruntzMultiCommand	include/Gruntz/GruntzCommand.h	21	rtti	RTTI class CGruntzMultiCommand		fits	5b6c595f0fc9	auto:rtti	
+class:CGruntzSingleCommand	class	CGruntzSingleCommand	include/Gruntz/GruntzCommand.h	21	rtti	RTTI class CGruntzSingleCommand		fits	5b6c595f0fc9	auto:rtti	
 enum:GruntzCommandRecordKind	enum	GruntzCommandRecordKind	include/Gruntz/GruntzCommand.h	0	ours				0cef188b9138	keep	tested and set by the command manager and the network code
 enumerator:COMMAND_SUBMIT_IMMEDIATE	enumerator	COMMAND_SUBMIT_IMMEDIATE	include/Gruntz/GruntzCommand.h	2	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
 enumerator:COMMAND_SUBMIT_PENDING_SLOT	enumerator	COMMAND_SUBMIT_PENDING_SLOT	include/Gruntz/GruntzCommand.h	1	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
@@ -5101,7 +5100,7 @@ method:CInGameText::GetUserClassType	method	CInGameText::GetUserClassType	includ
 method:CInGameText::Idle	method	CInGameText::Idle	include/Gruntz/InGameText.h	1	ours			fits	09037ed51a48	proven	jump table: state "A", as the third list says (was UpdateHelpBook)
 method:CInGameText::ProcessState	method	CInGameText::ProcessState	include/Gruntz/InGameText.h	0	ours			fits	09037ed51a48	proven	jump table: 52 of 52 logics (was FireActivation)
 file:InitLevel.h	file	InitLevel.h	include/Gruntz/InitLevel.h	4	ours				928546ebe266	keep	inferred: named after its class, which the jump table names (was AreaMgr.h)
-class:CInitLevel	class	CInitLevel	include/Gruntz/InitLevel.h	53	ours			fits	e3a489e76b01	proven	jump table: 48 of 48 slots, constructor, destructor, Init(int), InitLevel1 to InitLevel40, the four loaders
+class:CInitLevel	class	CInitLevel	include/Gruntz/InitLevel.h	52	ours			fits	e3a489e76b01	proven	jump table: 48 of 48 slots, constructor, destructor, Init(int), InitLevel1 to InitLevel40, the four loaders
 enumerator:OBJECT_KEY_PREFIX_LENGTH	enumerator	OBJECT_KEY_PREFIX_LENGTH	include/Gruntz/InitLevel.h	3	ours				cf58615a702e	keep	length of "OBJECTZ_"
 field:CInitLevel::m_currentLevelIndex	field	CInitLevel::m_currentLevelIndex	include/Gruntz/InitLevel.h	4	ours				c2a9c17abd21	keep	number of the level set up last
 field:CInitLevel::m_objectResources	field	CInitLevel::m_objectResources	include/Gruntz/InitLevel.h	12	ours				c2a9c17abd21	keep	the CSetList of the object resources the level wants
@@ -6358,7 +6357,7 @@ file:PathBuffer.h	file	PathBuffer.h	include/Gruntz/PathBuffer.h	3	ours				3c818d
 enumerator:GRUNTZ_PATH_BUFFER_MAX_CHARS	enumerator	GRUNTZ_PATH_BUFFER_MAX_CHARS	include/Gruntz/PathBuffer.h	4	ours				c77eded84238	pending	
 enumerator:GRUNTZ_PATH_BUFFER_SIZE	enumerator	GRUNTZ_PATH_BUFFER_SIZE	include/Gruntz/PathBuffer.h	9	ours				c77eded84238	pending	
 file:PathHazard.h	file	PathHazard.h	include/Gruntz/PathHazard.h	5	ours				a44b1a6497f2	keep	named for its class, which RTTI proves
-class:CPathHazard	class	CPathHazard	include/Gruntz/PathHazard.h	30	rtti	RTTI class CPathHazard		fits	eb47c76a31f7	auto:rtti	
+class:CPathHazard	class	CPathHazard	include/Gruntz/PathHazard.h	28	rtti	RTTI class CPathHazard		fits	eb47c76a31f7	auto:rtti	
 enumerator:HAZARD_CONTACT_INSET_PX	enumerator	HAZARD_CONTACT_INSET_PX	include/Gruntz/PathHazard.h	4	ours				5e73789c05a9	pending	
 enumerator:PATHHAZARD_WAYPOINT_COUNT	enumerator	PATHHAZARD_WAYPOINT_COUNT	include/Gruntz/PathHazard.h	4	ours				5e73789c05a9	pending	
 enumerator:RAINCLOUD_SHADE_FLASH	enumerator	RAINCLOUD_SHADE_FLASH	include/Gruntz/PathHazard.h	1	ours				5e73789c05a9	pending	
@@ -6381,8 +6380,6 @@ method:CPathHazard::BuildStateMap	method	CPathHazard::BuildStateMap	include/Grun
 method:CPathHazard::CheckGruntContact	method	CPathHazard::CheckGruntContact	include/Gruntz/PathHazard.h	2	ours			not judged: no retail address	f3542029c191	pending	
 method:CPathHazard::GetUserClassType	method	CPathHazard::GetUserClassType	include/Gruntz/PathHazard.h	0	ours			fits	f3542029c191	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CPathHazard::HandleCollision	method	CPathHazard::HandleCollision	include/Gruntz/PathHazard.h	1	ours			fits	f3542029c191	proven	jump table: 2 of 2 (was OnGruntContact)
-method:CPathHazard::HandleMovementAct	method	CPathHazard::HandleMovementAct	include/Gruntz/PathHazard.h	1	ours			out	f3542029c191	keep	act A, calls the virtual UpdateMovement
-method:CPathHazard::HandlePauseAct	method	CPathHazard::HandlePauseAct	include/Gruntz/PathHazard.h	1	ours			out	f3542029c191	keep	act B, calls the virtual UpdateWaypointPause
 method:CPathHazard::Moving	method	CPathHazard::Moving	include/Gruntz/PathHazard.h	3	ours			fits	f3542029c191	proven	jump table: 3 of 3 (was UpdateMovement)
 method:CPathHazard::Pause	method	CPathHazard::Pause	include/Gruntz/PathHazard.h	1	ours			fits	f3542029c191	keep	inferred: jump table: likely (was UpdateWaypointPause)
 method:CPathHazard::ProcessState	method	CPathHazard::ProcessState	include/Gruntz/PathHazard.h	0	ours			fits	f3542029c191	proven	jump table: 52 of 52 logics (was FireActivation)
@@ -9230,15 +9227,15 @@ function:FillPolygon	function	FillPolygon	include/Image/RasterVtx.h	1	ours			not
 function:RotateRasterize	function	RotateRasterize	include/Image/RasterVtx.h	2	ours			not judged: library object	b7184d8200f0	pending	
 struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no destructor or default constructor has a jump	3b16a4205eb7	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	246	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	3750	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	3748	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	10189	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	10182	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	581	ours				384d2ce2574b	pending	
 typedef:u32	typedef	u32	include/Ints.h	1352	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
-typedef:u8	typedef	u8	include/Ints.h	884	ours				384d2ce2574b	pending	
+typedef:u8	typedef	u8	include/Ints.h	882	ours				384d2ce2574b	pending	
 file:FecMgr.h	file	FecMgr.h	include/Io/FecMgr.h	4	ours				a64768808808	keep	renamed from FecCrypt.h. done: FecMgr.h, beside SmackMgr.h
 class:CFecMgr	class	CFecMgr	include/Io/FecMgr.h	14	ours			fits	66221181aa66	keep	inferred: jump table, constructor and destructor fit and every other manager is a C...Mgr; the second search found no name that stands out
 enumerator:FEC_COPY_BUFFER_SIZE	enumerator	FEC_COPY_BUFFER_SIZE	include/Io/FecMgr.h	1	ours				e82d6a36cd29	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
@@ -9729,18 +9726,21 @@ macro:SET_RECT_COMPONENTS	macro	SET_RECT_COMPONENTS	include/RectMacros.h	48	ours
 macro:SET_RECT_XY_EXTENTS	macro	SET_RECT_XY_EXTENTS	include/RectMacros.h	9	ours				9baa92d67f36	pending	
 macro:SET_SIZE_COMPONENTS	macro	SET_SIZE_COMPONENTS	include/RectMacros.h	9	ours				9baa92d67f36	pending	
 file:RegMgr.h	file	RegMgr.h	include/RegMgr/RegMgr.h	129	ours				e4259ecafbb5	pending	
-class:CRegMgr	class	CRegMgr	include/RegMgr/RegMgr.h	43	lineage	reg-createkey-access		fits	9495b708a24c	auto:lineage	
+class:CRegMgr	class	CRegMgr	include/RegMgr/RegMgr.h	46	lineage	reg-createkey-access		fits	9495b708a24c	auto:lineage	
 field:CRegMgr::m_bInitialized	field	CRegMgr::m_bInitialized	include/RegMgr/RegMgr.h	13	ours				8030b0ac843e	pending	
 field:CRegMgr::m_hAppKey	field	CRegMgr::m_hAppKey	include/RegMgr/RegMgr.h	3	ours				8030b0ac843e	pending	
-field:CRegMgr::m_hCompanyKey	field	CRegMgr::m_hCompanyKey	include/RegMgr/RegMgr.h	3	ours				8030b0ac843e	pending	
+field:CRegMgr::m_hCompanyKey	field	CRegMgr::m_hCompanyKey	include/RegMgr/RegMgr.h	5	ours				8030b0ac843e	pending	
 field:CRegMgr::m_hRootKey	field	CRegMgr::m_hRootKey	include/RegMgr/RegMgr.h	2	ours				8030b0ac843e	pending	
 field:CRegMgr::m_hSoftwareKey	field	CRegMgr::m_hSoftwareKey	include/RegMgr/RegMgr.h	3	ours				8030b0ac843e	pending	
-field:CRegMgr::m_hSubKey	field	CRegMgr::m_hSubKey	include/RegMgr/RegMgr.h	11	ours				8030b0ac843e	pending	
+field:CRegMgr::m_hSubKey	field	CRegMgr::m_hSubKey	include/RegMgr/RegMgr.h	12	ours				8030b0ac843e	pending	
 field:CRegMgr::m_hVersionKey	field	CRegMgr::m_hVersionKey	include/RegMgr/RegMgr.h	5	ours				8030b0ac843e	pending	
-field:CRegMgr::m_sApp	field	CRegMgr::m_sApp	include/RegMgr/RegMgr.h	1	ours				8030b0ac843e	pending	
-field:CRegMgr::m_sSubKey	field	CRegMgr::m_sSubKey	include/RegMgr/RegMgr.h	2	ours				8030b0ac843e	pending	
+field:CRegMgr::m_sApp	field	CRegMgr::m_sApp	include/RegMgr/RegMgr.h	2	ours				8030b0ac843e	pending	
+field:CRegMgr::m_sSubKey	field	CRegMgr::m_sSubKey	include/RegMgr/RegMgr.h	3	ours				8030b0ac843e	pending	
 method:CRegMgr::CreateKey	method	CRegMgr::CreateKey	include/RegMgr/RegMgr.h	5	lineage	reg-createkey-access		not judged: library object	dd38900338a1	auto:lineage	
 method:CRegMgr::Delete	method	CRegMgr::Delete	include/RegMgr/RegMgr.h	0	ours			not judged: library object	5e9a29ab5121	pending	
+method:CRegMgr::DeleteApp	method	CRegMgr::DeleteApp	include/RegMgr/RegMgr.h	0	lineage	reg-delete-app		not judged: library object	dd38900338a1	auto:lineage	
+method:CRegMgr::DeleteSubKey	method	CRegMgr::DeleteSubKey	include/RegMgr/RegMgr.h	0	lineage	reg-delete-subkey		not judged: library object	dd38900338a1	auto:lineage	
+method:CRegMgr::DeleteUnderSubKey	method	CRegMgr::DeleteUnderSubKey	include/RegMgr/RegMgr.h	0	lineage	reg-delete-under-subkey		not judged: library object	dd38900338a1	auto:lineage	
 method:CRegMgr::Get	method	CRegMgr::Get	include/RegMgr/RegMgr.h	55	lineage	reg-buffer-size-domain		not judged: library object	dd38900338a1	auto:lineage	
 method:CRegMgr::Init	method	CRegMgr::Init	include/RegMgr/RegMgr.h	5	ours			not judged: library object	5e9a29ab5121	pending	
 method:CRegMgr::IsValid	method	CRegMgr::IsValid	include/RegMgr/RegMgr.h	0	lineage	reg-isvalid-inline		not judged: no retail address	dd38900338a1	auto:lineage	
@@ -10496,7 +10496,7 @@ macro:CLAMP_UPPER_INPLACE	macro	CLAMP_UPPER_INPLACE	include/Wap32/TileGeometry.h
 macro:ROUND_BIAS_FOR_SIGN	macro	ROUND_BIAS_FOR_SIGN	include/Wap32/TileGeometry.h	4	ours				835b602f7db2	keep	our name; no native witness, fits its uses
 file:Wap32.h	file	Wap32.h	include/Wap32/Wap32.h	133	ours				2df02b2afe3b	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 class:CGameApp	class	CGameApp	include/Wap32/Wap32.h	26	rtti	RTTI class CGameApp		fits	3c630470bd78	auto:rtti	
-class:CGameMgr	class	CGameMgr	include/Wap32/Wap32.h	22	rtti	RTTI class CGameMgr		fits	3c630470bd78	auto:rtti	
+class:CGameMgr	class	CGameMgr	include/Wap32/Wap32.h	20	rtti	RTTI class CGameMgr		fits	3c630470bd78	auto:rtti	
 class:CGameWnd	class	CGameWnd	include/Wap32/Wap32.h	37	rtti	RTTI class CGameWnd		fits	3c630470bd78	auto:rtti	
 enumerator:GAME_WINDOW_FLAGS_NONE	enumerator	GAME_WINDOW_FLAGS_NONE	include/Wap32/Wap32.h	2	ours				3fa274d98208	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:GAME_WINDOW_FLAG_FIXED_SIZE	enumerator	GAME_WINDOW_FLAG_FIXED_SIZE	include/Wap32/Wap32.h	1	ours				3fa274d98208	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
@@ -11375,7 +11375,6 @@ field:_zvec::size	field	_zvec::size	include/ZTools/ZVec.h	12	ours				24c57f2235a
 field:_zvec::vec	field	_zvec::vec	include/ZTools/ZVec.h	11	ours				24c57f2235ab	pending	
 function:ZVecNoScratch	function	ZVecNoScratch	include/ZTools/ZVec.h	1	ours			not judged: no retail address	252b12e31f94	pending	
 global:_zvec::ceh	global	_zvec::ceh	include/ZTools/ZVec.h	2	lineage	reassess-zvec-static-error-mode			55f6c12e6dbe	auto:lineage	
-global:g_out_of_memory	global	g_out_of_memory	include/ZTools/ZVec.h	3	ours				d2f0d3f577db	pending	
 method:_zdvec::get	method	_zdvec::get	include/ZTools/ZVec.h	1	ours			fits	fc3193d3f7f8	pending	
 method:_zdvec::realloc	method	_zdvec::realloc	include/ZTools/ZVec.h	1	lineage	reassess-zdvec-realloc-return		not judged: library object	c061979c5863	auto:lineage	
 method:_zvec::class_error_mode	method	_zvec::class_error_mode	include/ZTools/ZVec.h	0	ours			not judged: no retail address	fc3193d3f7f8	pending	
@@ -11383,12 +11382,12 @@ method:_zvec::get	method	_zvec::get	include/ZTools/ZVec.h	0	lineage	reassess-zve
 method:_zvec::high	method	_zvec::high	include/ZTools/ZVec.h	0	lineage	reassess-zvec-high-low		not judged: no retail address	c061979c5863	auto:lineage	
 method:_zvec::low	method	_zvec::low	include/ZTools/ZVec.h	0	ours			not judged: no retail address	fc3193d3f7f8	pending	
 file:rva.h	file	rva.h	include/rva.h	251	ours				200f902e2fda	pending	
-macro:DATA	macro	DATA	include/rva.h	472	ours				a653078ff8e7	pending	
+macro:DATA	macro	DATA	include/rva.h	471	ours				a653078ff8e7	pending	
 macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	7	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	721	ours				a653078ff8e7	pending	
-macro:RVA	macro	RVA	include/rva.h	3957	ours				a653078ff8e7	pending	
-macro:RVA_COMPGEN	macro	RVA_COMPGEN	include/rva.h	406	ours				a653078ff8e7	pending	
+macro:RVA	macro	RVA	include/rva.h	3956	ours				a653078ff8e7	pending	
+macro:RVA_COMPGEN	macro	RVA_COMPGEN	include/rva.h	410	ours				a653078ff8e7	pending	
 macro:RVA_DYNINIT	macro	RVA_DYNINIT	include/rva.h	556	ours				a653078ff8e7	pending	
 file:ButeMgr.cpp	file	ButeMgr.cpp	src/ButeMgr/ButeMgr.cpp	1	ours				dc2b80567032	pending	
 global:CastDwordTok@ButeMgr.cpp	global	CastDwordTok	src/ButeMgr/ButeMgr.cpp	1	ours				7dd3ceb1b8ae	pending	
