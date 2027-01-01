@@ -1330,8 +1330,6 @@ i32 CGrunt::SetAttack(i32 targetPlayerIndex, i32 targetUnitIndex) {
             if (m_aiType != AI_NONE) {
                 m_busy = true;
             }
-            pose = GRUNT_ATTACK2;
-            break;
         case PICKUP_GUNHAT:
         case PICKUP_NERFGUN:
         case PICKUP_ROCK:
@@ -3209,8 +3207,10 @@ i32 CGrunt::Freeze() {
             SetImages(false, false);
             SetAnis(false, false);
             SetIdle(true, false, false);
-            Coord tile = ScreenTile(TilePx());
-            i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(tile.m_x, tile.m_y);
+            i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
+                m_tilePx.m_x >> TILE_SHIFT_PX,
+                m_tilePx.m_y >> TILE_SHIFT_PX
+            );
             if (flags & IDX(CELL_FLAG_ARROW)) {
                 m_gruntMgr->StepOnTile(this, m_tilePx);
             }
