@@ -536,7 +536,7 @@ enumerator:DDRAW_CHILD_GROUP_FLAG_DEBUG_SURFACE_MEMORY	enumerator	DDRAW_CHILD_GR
 typedef:DDrawChildGroupFlags	typedef	DDrawChildGroupFlags	include/DDrawMgr/DynamicMgrFlags.h	0	ours				2812810c4d73	rename:DynamicMgrFlags	the header is named so already; goes with the enumerators
 file:DynamicMgrScanInline.h	file	DynamicMgrScanInline.h	include/DDrawMgr/DynamicMgrScanInline.h	1	ours				48bd8ad165b7	keep	inferred: named after its class, which the jump table names (was DDrawChildGroupScanInline.h)
 file:Logic.h	file	Logic.h	include/DDrawMgr/Logic.h	145	ours				71f7eb143865	keep	inferred: named after its class, which the jump table names (was LogicRecord.h)
-class:CLogic	class	CLogic	include/DDrawMgr/Logic.h	170	ours			not judged: no destructor or default constructor has a jump	2d85a38ac3e2	keep	inferred: jump table, CLogic* GetLogic(const char*); the four engine registries are C<X>Mgr with Get<X>
+class:CLogic	class	CLogic	include/DDrawMgr/Logic.h	169	ours			not judged: no destructor or default constructor has a jump	2d85a38ac3e2	keep	inferred: jump table, CLogic* GetLogic(const char*); the four engine registries are C<X>Mgr with Get<X>
 field:CLogic::m_counter	field	CLogic::m_counter	include/DDrawMgr/Logic.h	5	ours				8b3ad8933a1d	pending	
 field:CLogic::m_dispatch	field	CLogic::m_dispatch	include/DDrawMgr/Logic.h	10	ours				8b3ad8933a1d	pending	
 field:CLogic::m_eventCode	field	CLogic::m_eventCode	include/DDrawMgr/Logic.h	122	ours				8b3ad8933a1d	pending	
@@ -591,7 +591,7 @@ field:CLogic::m_reservede0	field	CLogic::m_reservede0	include/DDrawMgr/Logic.h	4
 field:CLogic::m_scrollTargetX	field	CLogic::m_scrollTargetX	include/DDrawMgr/Logic.h	8	ours				8b3ad8933a1d	pending	
 field:CLogic::m_scrollTargetY	field	CLogic::m_scrollTargetY	include/DDrawMgr/Logic.h	8	ours				8b3ad8933a1d	pending	
 field:CLogic::m_sparkleDelay	field	CLogic::m_sparkleDelay	include/DDrawMgr/Logic.h	9	ours				8b3ad8933a1d	pending	
-field:CLogic::m_speed	field	CLogic::m_speed	include/DDrawMgr/Logic.h	6	ours				8b3ad8933a1d	pending	
+field:CLogic::m_speed	field	CLogic::m_speed	include/DDrawMgr/Logic.h	7	ours				8b3ad8933a1d	pending	
 field:CLogic::m_target	field	CLogic::m_target	include/DDrawMgr/Logic.h	7	ours				8b3ad8933a1d	pending	
 field:CLogic::m_targetId	field	CLogic::m_targetId	include/DDrawMgr/Logic.h	10	ours				8b3ad8933a1d	pending	
 field:CLogic::m_timeDelay	field	CLogic::m_timeDelay	include/DDrawMgr/Logic.h	11	ours				8b3ad8933a1d	pending	
@@ -629,7 +629,7 @@ method:CLogic::ResolveTarget	method	CLogic::ResolveTarget	include/DDrawMgr/Logic
 method:CLogic::Save	method	CLogic::Save	include/DDrawMgr/Logic.h	1	ours			not judged: library object	4830e6aea145	pending	
 method:CLogic::SetEventCode	method	CLogic::SetEventCode	include/DDrawMgr/Logic.h	10	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::SetLogicEvent	method	CLogic::SetLogicEvent	include/DDrawMgr/Logic.h	73	ours			not judged: no retail address	4830e6aea145	pending	
-method:CLogic::SetSpeed	method	CLogic::SetSpeed	include/DDrawMgr/Logic.h	9	ours			not judged: no retail address	4830e6aea145	pending	
+method:CLogic::SetSpeed	method	CLogic::SetSpeed	include/DDrawMgr/Logic.h	8	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::Unload	method	CLogic::Unload	include/DDrawMgr/Logic.h	3	ours			not judged: library object	4830e6aea145	pending	
 method:CLogic::Update	method	CLogic::Update	include/DDrawMgr/Logic.h	1	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::UserLogic	method	CLogic::UserLogic	include/DDrawMgr/Logic.h	117	ours			not judged: no retail address	4830e6aea145	pending	
@@ -1432,8 +1432,8 @@ macro:GZ_ENUM_RETURN	macro	GZ_ENUM_RETURN	include/Enums.h	2	ours				b6a495f506f5
 macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	32	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
-macro:HAS	macro	HAS	include/Enums.h	112	ours				b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1943	ours				b6a495f506f5	pending	
+macro:HAS	macro	HAS	include/Enums.h	110	ours				b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1949	ours				b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	3	ours				f082d3d92718	keep	the font file and its renderer: the whole of one archive between NetMgr.lib and the FEC archive (config/link_archives.tsv, anon26)
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	keep	our name: a library class without RTTI or a jump. LithTech's later LithFont shares nothing with it
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	keep	our name: a library class without RTTI or a jump; draws and measures with the font it is given
@@ -4954,9 +4954,6 @@ method:CHelpState::OnRebuild	method	CHelpState::OnRebuild	include/Gruntz/HelpSta
 method:CHelpState::OnRestore	method	CHelpState::OnRestore	include/Gruntz/HelpState.h	1	ours			fits	5377f9aff22d	proven	jump table: 9 of 9 states (was RestoreGraphics)
 method:CHelpState::OnUpdate	method	CHelpState::OnUpdate	include/Gruntz/HelpState.h	0	ours			fits	5377f9aff22d	proven	jump table: 11 of 11 states (was Render)
 method:CHelpState::Term	method	CHelpState::Term	include/Gruntz/HelpState.h	1	ours			fits	5377f9aff22d	proven	jump table: 11 of 11 states (was ReleaseResources)
-file:ImageSetInline.h	file	ImageSetInline.h	include/Gruntz/ImageSetInline.h	3	ours				9b79fdbda7d2	pending	
-function:ReadTileField	function	ReadTileField	include/Gruntz/ImageSetInline.h	10	ours			not judged: no retail address	9c038a6a4a3f	pending	
-macro:READ_TILE_IMAGE_DIMENSIONS	macro	READ_TILE_IMAGE_DIMENSIONS	include/Gruntz/ImageSetInline.h	3	ours				224c203db0b0	pending	
 file:ImageSets.h	file	ImageSets.h	include/Gruntz/ImageSets.h	9	ours				770d61f99c9b	pending	
 field:CPixelTileImageSet::m_byteSize	field	CPixelTileImageSet::m_byteSize	include/Gruntz/ImageSets.h	2	ours				6cb8c403d162	pending	
 field:CPixelTileImageSet::m_heightLog2	field	CPixelTileImageSet::m_heightLog2	include/Gruntz/ImageSets.h	12	ours				6cb8c403d162	pending	
@@ -7703,7 +7700,7 @@ enumerator:SPRITE_STATE_INVERT	enumerator	SPRITE_STATE_INVERT	include/Gruntz/Spr
 enumerator:SPRITE_STATE_MIRROR	enumerator	SPRITE_STATE_MIRROR	include/Gruntz/SpriteStateFlags.h	2	editor	level-editor-labels.md			6bb554593e5c	auto:editor	
 enumerator:SPRITE_STATE_NONE	enumerator	SPRITE_STATE_NONE	include/Gruntz/SpriteStateFlags.h	3	ours				0ff5ee13f3ce	pending	
 enumerator:SPRITE_STATE_NO_DRAW	enumerator	SPRITE_STATE_NO_DRAW	include/Gruntz/SpriteStateFlags.h	5	editor	level-editor-labels.md			6bb554593e5c	auto:editor	
-typedef:SpriteStateFlags	typedef	SpriteStateFlags	include/Gruntz/SpriteStateFlags.h	4	ours				a642ad4a5483	pending	
+typedef:SpriteStateFlags	typedef	SpriteStateFlags	include/Gruntz/SpriteStateFlags.h	5	ours				a642ad4a5483	pending	
 file:SpriteTeamColorVariant.h	file	SpriteTeamColorVariant.h	include/Gruntz/SpriteTeamColorVariant.h	110	ours				8747a2c7ab64	pending	
 enum:SpriteTeamColorVariant	enum	SpriteTeamColorVariant	include/Gruntz/SpriteTeamColorVariant.h	3	ours				b326e932e057	pending	
 enumerator:SpriteTeamColorVariant::SPRITE_TEAM_COLOR_PRIMARY	enumerator	SpriteTeamColorVariant::SPRITE_TEAM_COLOR_PRIMARY	include/Gruntz/SpriteTeamColorVariant.h	2	ours				7bad4dcd2ef4	pending	
@@ -8180,7 +8177,7 @@ field:WwdTileImageRecord::m_collisionData	field	WwdTileImageRecord::m_collisionD
 field:WwdTileImageRecord::m_height	field	WwdTileImageRecord::m_height	include/Gruntz/TileImageSet.h	0	ours				73de84b28511	pending	
 field:WwdTileImageRecord::m_kind	field	WwdTileImageRecord::m_kind	include/Gruntz/TileImageSet.h	1	ours				73de84b28511	pending	
 field:WwdTileImageRecord::m_reserved4	field	WwdTileImageRecord::m_reserved4	include/Gruntz/TileImageSet.h	0	ours				73de84b28511	pending	
-field:WwdTileImageRecord::m_width	field	WwdTileImageRecord::m_width	include/Gruntz/TileImageSet.h	3	ours				73de84b28511	pending	
+field:WwdTileImageRecord::m_width	field	WwdTileImageRecord::m_width	include/Gruntz/TileImageSet.h	0	ours				73de84b28511	pending	
 method:CTileImageSet::FreePixels	method	CTileImageSet::FreePixels	include/Gruntz/TileImageSet.h	0	ours			not judged: no retail address	b317de354f28	pending	
 method:CTileImageSet::GetCollisionAt	method	CTileImageSet::GetCollisionAt	include/Gruntz/TileImageSet.h	3	ours			not judged: no retail address	b317de354f28	pending	
 method:CTileImageSet::GetKind	method	CTileImageSet::GetKind	include/Gruntz/TileImageSet.h	0	ours			not judged: no retail address	b317de354f28	pending	
@@ -8940,11 +8937,11 @@ class:CWorldMgr	class	CWorldMgr	include/Gruntz/WorldMgr.h	127	ours			not judged:
 enumerator:LEVEL_EXTENDED_PLANE_COUNT	enumerator	LEVEL_EXTENDED_PLANE_COUNT	include/Gruntz/WorldMgr.h	1	ours				92c352f7f369	keep	fewer than four planes means no extended planes to read
 field:CWorldMgr::m_checksum	field	CWorldMgr::m_checksum	include/Gruntz/WorldMgr.h	2	ours				6585a813fa13	keep	renamed from CGameLevel::m_checksum. the checksum word of the loaded WWD header
 field:CWorldMgr::m_defaultActiveGridCellSize	field	CWorldMgr::m_defaultActiveGridCellSize	include/Gruntz/WorldMgr.h	3	ours				6585a813fa13	keep	renamed from CGameLevel::m_defaultActiveGridCellSize. cell size of the default grid of CWwdSpatialMgr; a SIZE once LevelPlane.cpp and GruntzMgr.cpp can follow
-field:CWorldMgr::m_defaultActiveRegionSize	field	CWorldMgr::m_defaultActiveRegionSize	include/Gruntz/WorldMgr.h	6	ours				6585a813fa13	keep	renamed from CGameLevel::m_defaultActiveRegionSize. size of the region around the view where default objects are active
+field:CWorldMgr::m_defaultActiveRegionSize	field	CWorldMgr::m_defaultActiveRegionSize	include/Gruntz/WorldMgr.h	5	ours				6585a813fa13	keep	renamed from CGameLevel::m_defaultActiveRegionSize. size of the region around the view where default objects are active
 field:CWorldMgr::m_header	field	CWorldMgr::m_header	include/Gruntz/WorldMgr.h	7	ours				6585a813fa13	keep	renamed from CGameLevel::m_header. the WWD header as it was read
 field:CWorldMgr::m_imageSets	field	CWorldMgr::m_imageSets	include/Gruntz/WorldMgr.h	9	ours				6585a813fa13	keep	renamed from CGameLevel::m_imageSets. the tile image sets of the level
 field:CWorldMgr::m_largeActiveGridCellSize	field	CWorldMgr::m_largeActiveGridCellSize	include/Gruntz/WorldMgr.h	3	ours				6585a813fa13	keep	renamed from CGameLevel::m_largeActiveGridCellSize. as m_defaultActiveGridCellSize, for large objects
-field:CWorldMgr::m_largeActiveRegionSize	field	CWorldMgr::m_largeActiveRegionSize	include/Gruntz/WorldMgr.h	6	ours				6585a813fa13	keep	renamed from CGameLevel::m_largeActiveRegionSize. as m_defaultActiveRegionSize, for large objects
+field:CWorldMgr::m_largeActiveRegionSize	field	CWorldMgr::m_largeActiveRegionSize	include/Gruntz/WorldMgr.h	5	ours				6585a813fa13	keep	renamed from CGameLevel::m_largeActiveRegionSize. as m_defaultActiveRegionSize, for large objects
 field:CWorldMgr::m_levelName	field	CWorldMgr::m_levelName	include/Gruntz/WorldMgr.h	3	ours				6585a813fa13	keep	renamed from CGameLevel::m_levelName. the level name of the WWD header
 field:CWorldMgr::m_mainIndex	field	CWorldMgr::m_mainIndex	include/Gruntz/WorldMgr.h	12	ours				6585a813fa13	keep	renamed from CGameLevel::m_mainIndex. index of the main plane in m_planes
 field:CWorldMgr::m_mainPlane	field	CWorldMgr::m_mainPlane	include/Gruntz/WorldMgr.h	155	ours				6585a813fa13	keep	renamed from CGameLevel::m_mainPlane. the plane whose flag word marks it as the main one
@@ -8952,11 +8949,9 @@ field:CWorldMgr::m_maxStepX	field	CWorldMgr::m_maxStepX	include/Gruntz/WorldMgr.
 field:CWorldMgr::m_maxStepY	field	CWorldMgr::m_maxStepY	include/Gruntz/WorldMgr.h	5	ours				6585a813fa13	keep	renamed from CGameLevel::m_maxStepY. longest vertical step MoveToward passes on at once
 field:CWorldMgr::m_planes	field	CWorldMgr::m_planes	include/Gruntz/WorldMgr.h	35	ours				6585a813fa13	keep	renamed from CGameLevel::m_planes. the planes of the level
 field:CWorldMgr::m_smallActiveGridCellSize	field	CWorldMgr::m_smallActiveGridCellSize	include/Gruntz/WorldMgr.h	3	ours				6585a813fa13	keep	renamed from CGameLevel::m_smallActiveGridCellSize. as m_defaultActiveGridCellSize, for small objects
-field:CWorldMgr::m_smallActiveRegionSize	field	CWorldMgr::m_smallActiveRegionSize	include/Gruntz/WorldMgr.h	6	ours				6585a813fa13	keep	renamed from CGameLevel::m_smallActiveRegionSize. as m_defaultActiveRegionSize, for small objects
+field:CWorldMgr::m_smallActiveRegionSize	field	CWorldMgr::m_smallActiveRegionSize	include/Gruntz/WorldMgr.h	5	ours				6585a813fa13	keep	renamed from CGameLevel::m_smallActiveRegionSize. as m_defaultActiveRegionSize, for small objects
 field:CWorldMgr::m_unusedArray	field	CWorldMgr::m_unusedArray	include/Gruntz/WorldMgr.h	0	ours				6585a813fa13	keep	renamed from CGameLevel::m_unusedArray. renamed from CGameLevel::m_array20. renamed: nothing fills or reads the array
 field:CWorldMgr::m_viewportRect	field	CWorldMgr::m_viewportRect	include/Gruntz/WorldMgr.h	15	ours				6585a813fa13	keep	renamed from CGameLevel::m_viewportRect. the rectangle of the screen the level draws to
-field:LevelDims::m_h	field	LevelDims::m_h	include/Gruntz/WorldMgr.h	12	ours				6585a813fa13	keep	height of a region
-field:LevelDims::m_w	field	LevelDims::m_w	include/Gruntz/WorldMgr.h	12	ours				6585a813fa13	keep	width of a region
 global:s_tileInvisible	global	s_tileInvisible	include/Gruntz/WorldMgr.h	16	editor	level-editor-labels.md			f2a6bdd984e8	auto:editor	
 macro:RELEASE_LEVEL_CHILDREN	macro	RELEASE_LEVEL_CHILDREN	include/Gruntz/WorldMgr.h	2	ours				8c2e9be90ef3	keep	Unload and ReleaseChildren hold the same loops and retail has no body of a helper
 method:CWorldMgr::ActivateObjects	method	CWorldMgr::ActivateObjects	include/Gruntz/WorldMgr.h	1	ours			fits	4e3f70284a23	proven	jump table, narrow slot 0.10%: a pair (was ActivateVisibleObjectsOnMainPlane)
@@ -8983,8 +8978,14 @@ method:CWorldMgr::FindClimbBelow	method	CWorldMgr::FindClimbBelow	include/Gruntz
 method:CWorldMgr::FindClimbTop	method	CWorldMgr::FindClimbTop	include/Gruntz/WorldMgr.h	2	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::FindClimbTop. looks for the top of a climb between two heights
 method:CWorldMgr::FindFloor	method	CWorldMgr::FindFloor	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::FindFloor. renamed from CGameLevel::SnapFloorDown. renamed: upper edge of the solid tile below a position
 method:CWorldMgr::FindPlaneByName	method	CWorldMgr::FindPlaneByName	include/Gruntz/WorldMgr.h	2	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::FindPlaneByName. finds a plane by its name
+method:CWorldMgr::GetDefaultActiveGridCellSize	method	CWorldMgr::GetDefaultActiveGridCellSize	include/Gruntz/WorldMgr.h	1	ours			not judged: no retail address	4e3f70284a23	pending	
+method:CWorldMgr::GetDefaultActiveRegionSize	method	CWorldMgr::GetDefaultActiveRegionSize	include/Gruntz/WorldMgr.h	2	ours			not judged: no retail address	4e3f70284a23	pending	
+method:CWorldMgr::GetLargeActiveGridCellSize	method	CWorldMgr::GetLargeActiveGridCellSize	include/Gruntz/WorldMgr.h	1	ours			not judged: no retail address	4e3f70284a23	pending	
+method:CWorldMgr::GetLargeActiveRegionSize	method	CWorldMgr::GetLargeActiveRegionSize	include/Gruntz/WorldMgr.h	2	ours			not judged: no retail address	4e3f70284a23	pending	
 method:CWorldMgr::GetMainPlane	method	CWorldMgr::GetMainPlane	include/Gruntz/WorldMgr.h	3	ours			not judged: no retail address	4e3f70284a23	keep	renamed from CGameLevel::GetMainPlane. accessor; its cost is part of retail's inline split in CTileTriggerLogic::Toggle
 method:CWorldMgr::GetPlane	method	CWorldMgr::GetPlane	include/Gruntz/WorldMgr.h	10	ours			not judged: no retail address	4e3f70284a23	keep	renamed from CGameLevel::GetPlane. a plane by index or NULL
+method:CWorldMgr::GetSmallActiveGridCellSize	method	CWorldMgr::GetSmallActiveGridCellSize	include/Gruntz/WorldMgr.h	1	ours			not judged: no retail address	4e3f70284a23	pending	
+method:CWorldMgr::GetSmallActiveRegionSize	method	CWorldMgr::GetSmallActiveRegionSize	include/Gruntz/WorldMgr.h	2	ours			not judged: no retail address	4e3f70284a23	pending	
 method:CWorldMgr::GetTileAtFeet	method	CWorldMgr::GetTileAtFeet	include/Gruntz/WorldMgr.h	0	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::GetTileAtFeet. renamed from CGameLevel::ProbeFeetKind. renamed: collision kind at the lower edge of the object's rectangle
 method:CWorldMgr::GetTileAtHead	method	CWorldMgr::GetTileAtHead	include/Gruntz/WorldMgr.h	0	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::GetTileAtHead. renamed from CGameLevel::ProbeColumn. renamed: collision kind at the upper edge of the object's rectangle
 method:CWorldMgr::GetTileSpan	method	CWorldMgr::GetTileSpan	include/Gruntz/WorldMgr.h	2	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::GetTileSpan. renamed from CGameLevel::ClampSpan. renamed: returns the left and right edge of the solid part of a tile
@@ -9051,7 +9052,6 @@ method:CWorldMgr::UpdatePlaneViewports	method	CWorldMgr::UpdatePlaneViewports	in
 method:CWorldMgr::ValidateAllPlanes	method	CWorldMgr::ValidateAllPlanes	include/Gruntz/WorldMgr.h	0	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::ValidateAllPlanes. lets every plane test its objects
 method:CWorldMgr::ViewportToWorld	method	CWorldMgr::ViewportToWorld	include/Gruntz/WorldMgr.h	13	ours			not judged: no retail address	4e3f70284a23	keep	renamed from CGameLevel::ViewportToWorld. screen position to world position
 method:CWorldMgr::VisitVisible	method	CWorldMgr::VisitVisible	include/Gruntz/WorldMgr.h	2	ours			not judged: library object	4e3f70284a23	rename:Draw	renamed from CGameLevel::VisitVisible. draws the planes up to the main one, the objects, and the planes behind it; cross-file
-struct:LevelDims	struct	LevelDims	include/Gruntz/WorldMgr.h	3	ours			not judged: no destructor or default constructor has a jump	909c6d50c881	keep	a width and a height; SIZE once the outside users (GruntzMgr.cpp, LevelPlane.cpp) can follow
 file:WorldMgrInline.h	file	WorldMgrInline.h	include/Gruntz/WorldMgrInline.h	1	ours				4c9b945c9082	keep	renamed from GameLevelInline.h. the inline helpers of the level code that need the object classes
 function:SetLevelViewport	function	SetLevelViewport	include/Gruntz/WorldMgrInline.h	1	ours			not judged: no retail address	7b4aeeb37e01	keep	fills a viewport rectangle from a width and a height
 file:Wormhole.h	file	Wormhole.h	include/Gruntz/Wormhole.h	5	ours				dee77af3c2e9	keep	named for what it declares
@@ -9087,7 +9087,7 @@ method:CWwdGrid::Remove	method	CWwdGrid::Remove	include/Gruntz/WwdGrid.h	2	ours	
 method:CWwdGrid::Setup	method	CWwdGrid::Setup	include/Gruntz/WwdGrid.h	4	ours			not judged: library object	10b9af42cd0a	keep	ours: bounds and cell size
 file:WwdGridIter.h	file	WwdGridIter.h	include/Gruntz/WwdGridIter.h	144	ours				3e1f6f691f99	keep	ours: declares the regions and CWwdGridIter
 class:CWwdGridIter	class	CWwdGridIter	include/Gruntz/WwdGridIter.h	8	ours			not judged: no destructor or default constructor has a jump	fe4e520b88ce	keep	ours: walks the regions inside a rectangle; no native witness
-field:CWwdGridIter::m_bucketIndex	field	CWwdGridIter::m_bucketIndex	include/Gruntz/WwdGridIter.h	5	ours				83434a516da1	keep	ours: the list it stands in
+field:CWwdGridIter::m_bucketIndex	field	CWwdGridIter::m_bucketIndex	include/Gruntz/WwdGridIter.h	6	ours				83434a516da1	keep	ours: the list it stands in
 field:CWwdGridIter::m_column	field	CWwdGridIter::m_column	include/Gruntz/WwdGridIter.h	4	ours				83434a516da1	keep	ours: its column
 field:CWwdGridIter::m_cur	field	CWwdGridIter::m_cur	include/Gruntz/WwdGridIter.h	10	ours				83434a516da1	keep	ours: the region last returned
 field:CWwdGridIter::m_firstColumn	field	CWwdGridIter::m_firstColumn	include/Gruntz/WwdGridIter.h	4	ours				83434a516da1	keep	ours: of the rectangle in cells
@@ -9099,7 +9099,7 @@ field:CWwdGridIter::m_next	field	CWwdGridIter::m_next	include/Gruntz/WwdGridIter
 field:CWwdGridIter::m_rect	field	CWwdGridIter::m_rect	include/Gruntz/WwdGridIter.h	8	ours				83434a516da1	keep	ours: a RECT now
 field:CWwdGridIter::m_remove	field	CWwdGridIter::m_remove	include/Gruntz/WwdGridIter.h	2	ours				83434a516da1	keep	ours: take each region out as it is returned
 field:CWwdGridIter::m_row	field	CWwdGridIter::m_row	include/Gruntz/WwdGridIter.h	3	ours				83434a516da1	keep	ours: its row
-field:CWwdGridIter::m_rowStartBucketIndex	field	CWwdGridIter::m_rowStartBucketIndex	include/Gruntz/WwdGridIter.h	3	ours				83434a516da1	keep	ours: the first list of its row
+field:CWwdGridIter::m_rowStartBucketIndex	field	CWwdGridIter::m_rowStartBucketIndex	include/Gruntz/WwdGridIter.h	4	ours				83434a516da1	keep	ours: the first list of its row
 field:WwdGridNode::m_bucket	field	WwdGridNode::m_bucket	include/Gruntz/WwdGridIter.h	7	ours				83434a516da1	keep	ours: the list it stands in, NULL outside
 field:WwdGridNode::m_position	field	WwdGridNode::m_position	include/Gruntz/WwdGridIter.h	10	ours				83434a516da1	keep	ours: the point its cell is chosen by
 field:WwdGridNode::m_reserved08	field	WwdGridNode::m_reserved08	include/Gruntz/WwdGridIter.h	1	ours		address-name		7f60fc8ad602	todo	set to 0 by the constructor and read by nobody in Gruntz
@@ -9110,6 +9110,7 @@ method:CWwdGridIter::GetNext	method	CWwdGridIter::GetNext	include/Gruntz/WwdGrid
 method:CWwdGridIter::Init	method	CWwdGridIter::Init	include/Gruntz/WwdGridIter.h	1	ours			not judged: library object	f0cc9dcbc2d9	keep	ours: a rectangle of a grid
 method:CWwdGridIter::Start	method	CWwdGridIter::Start	include/Gruntz/WwdGridIter.h	8	ours			not judged: library object	f0cc9dcbc2d9	keep	ours: the whole grid
 method:WwdGridNode::IsInside	method	WwdGridNode::IsInside	include/Gruntz/WwdGridIter.h	2	ours			not judged: no retail address	f0cc9dcbc2d9	keep	renamed from WwdRect::Contains. the same test as a member of the node
+method:WwdRegion::SetObject	method	WwdRegion::SetObject	include/Gruntz/WwdGridIter.h	1	ours			not judged: no retail address	f0cc9dcbc2d9	pending	
 struct:WwdGridNode	struct	WwdGridNode	include/Gruntz/WwdGridIter.h	2	ours			not judged: no destructor or default constructor has a jump	115aec70868e	keep	ours: the part of a region the lists and the cells use; its constructor is kept apart from the region's in retail (0x15b2a0, 0x15b2b0)
 struct:WwdRegion	struct	WwdRegion	include/Gruntz/WwdGridIter.h	36	ours			not judged: no destructor or default constructor has a jump	115aec70868e	keep	ours: the entry of an object in the grids
 typedef:BucketHead	typedef	BucketHead	include/Gruntz/WwdGridIter.h	4	ours				c86df93009ef	keep	ours: the list of one cell
@@ -9243,13 +9244,13 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	247	ours				147c9098506d	pending	
 typedef:b32	typedef	b32	include/Ints.h	3750	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	10204	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	10202	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	578	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1353	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1354	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
-typedef:u8	typedef	u8	include/Ints.h	885	ours				384d2ce2574b	pending	
+typedef:u8	typedef	u8	include/Ints.h	884	ours				384d2ce2574b	pending	
 file:FecMgr.h	file	FecMgr.h	include/Io/FecMgr.h	4	ours				a64768808808	keep	renamed from FecCrypt.h. done: FecMgr.h, beside SmackMgr.h
 class:CFecMgr	class	CFecMgr	include/Io/FecMgr.h	14	ours			fits	66221181aa66	keep	inferred: jump table, constructor and destructor fit and every other manager is a C...Mgr; the second search found no name that stands out
 enumerator:FEC_COPY_BUFFER_SIZE	enumerator	FEC_COPY_BUFFER_SIZE	include/Io/FecMgr.h	1	ours				e82d6a36cd29	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
@@ -9263,7 +9264,7 @@ enumerator:FEC_PADDING_BIAS	enumerator	FEC_PADDING_BIAS	include/Io/FecMgr.h	10	o
 enumerator:FEC_PADDING_RANGE	enumerator	FEC_PADDING_RANGE	include/Io/FecMgr.h	1	ours				e82d6a36cd29	keep	renamed from FEC_SCRAMBLE_RANGE. applied
 enumerator:FEC_RANDOM_BYTE_MODULUS	enumerator	FEC_RANDOM_BYTE_MODULUS	include/Io/FecMgr.h	2	ours				e82d6a36cd29	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
 field:CFecMgr::m_copyBuf	field	CFecMgr::m_copyBuf	include/Io/FecMgr.h	10	ours				e5ee807c58eb	keep	fits every reader and writer
-field:CFecMgr::m_entry	field	CFecMgr::m_entry	include/Io/FecMgr.h	45	ours				e5ee807c58eb	keep	fits every reader and writer
+field:CFecMgr::m_entry	field	CFecMgr::m_entry	include/Io/FecMgr.h	47	ours				e5ee807c58eb	keep	fits every reader and writer
 field:CFecMgr::m_file	field	CFecMgr::m_file	include/Io/FecMgr.h	26	ours				e5ee807c58eb	keep	renamed from CFecMgr::m_stream. applied: a CFile
 field:CFecMgr::m_header	field	CFecMgr::m_header	include/Io/FecMgr.h	20	ours				e5ee807c58eb	keep	fits every reader and writer
 field:CFecMgr::m_nextIndex	field	CFecMgr::m_nextIndex	include/Io/FecMgr.h	8	ours				e5ee807c58eb	keep	number of the last file added; AddFile writes it as the header's file count
@@ -9274,7 +9275,7 @@ field:CFecMgr::m_writeOpen	field	CFecMgr::m_writeOpen	include/Io/FecMgr.h	7	ours
 field:FecArchiveHeader::m_fileCount	field	FecArchiveHeader::m_fileCount	include/Io/FecMgr.h	5	ours				e5ee807c58eb	proven	string: "FEC File Version: %d.%d\\nNumber of Files: %d\\n" is printed from these three
 field:FecArchiveHeader::m_versionMajor	field	FecArchiveHeader::m_versionMajor	include/Io/FecMgr.h	3	ours				e5ee807c58eb	proven	string: "FEC File Version: %d.%d\\nNumber of Files: %d\\n" is printed from these three
 field:FecArchiveHeader::m_versionMinor	field	FecArchiveHeader::m_versionMinor	include/Io/FecMgr.h	3	ours				e5ee807c58eb	proven	string: "FEC File Version: %d.%d\\nNumber of Files: %d\\n" is printed from these three
-field:FecEntry::m_fileSize	field	FecEntry::m_fileSize	include/Io/FecMgr.h	8	ours				e5ee807c58eb	keep	renamed from FecEntry::m_payloadLen. applied: AddFile stores the length of the file
+field:FecEntry::m_fileSize	field	FecEntry::m_fileSize	include/Io/FecMgr.h	10	ours				e5ee807c58eb	keep	renamed from FecEntry::m_payloadLen. applied: AddFile stores the length of the file
 field:FecEntry::m_index	field	FecEntry::m_index	include/Io/FecMgr.h	1	ours				e5ee807c58eb	keep	fits every reader and writer
 field:FecEntry::m_name	field	FecEntry::m_name	include/Io/FecMgr.h	3	ours				e5ee807c58eb	keep	fits every reader and writer
 field:FecEntry::m_nameLen	field	FecEntry::m_nameLen	include/Io/FecMgr.h	2	ours				e5ee807c58eb	keep	fits every reader and writer
@@ -9742,7 +9743,7 @@ macro:OFFSET_RECT_Y_EDGES	macro	OFFSET_RECT_Y_EDGES	include/RectMacros.h	7	ours	
 macro:SET_POINT_COMPONENTS	macro	SET_POINT_COMPONENTS	include/RectMacros.h	12	ours				9baa92d67f36	pending	
 macro:SET_RECT_COMPONENTS	macro	SET_RECT_COMPONENTS	include/RectMacros.h	49	ours				9baa92d67f36	pending	
 macro:SET_RECT_XY_EXTENTS	macro	SET_RECT_XY_EXTENTS	include/RectMacros.h	9	ours				9baa92d67f36	pending	
-macro:SET_SIZE_COMPONENTS	macro	SET_SIZE_COMPONENTS	include/RectMacros.h	18	ours				9baa92d67f36	pending	
+macro:SET_SIZE_COMPONENTS	macro	SET_SIZE_COMPONENTS	include/RectMacros.h	9	ours				9baa92d67f36	pending	
 file:RegMgr.h	file	RegMgr.h	include/RegMgr/RegMgr.h	130	ours				e4259ecafbb5	pending	
 class:CRegMgr	class	CRegMgr	include/RegMgr/RegMgr.h	43	lineage	reg-createkey-access		fits	9495b708a24c	auto:lineage	
 field:CRegMgr::m_bInitialized	field	CRegMgr::m_bInitialized	include/RegMgr/RegMgr.h	13	ours				8030b0ac843e	pending	
@@ -10173,7 +10174,7 @@ file:Dynamic.h	file	Dynamic.h	include/Wap/Dynamic.h	143	ours				0537bc8e5366	kee
 class:CContainerObject	class	CContainerObject	include/Wap/Dynamic.h	22	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdGameObject. done: the class with the child list, CLASSID_WWD_CONTAINER_OBJECT, made by CreateContainerObject. The list's objects are typed CDynamic now, which the jump table proves for every game function that takes one. Ours: no RTTI, no string
 class:CDeferredObject	class	CDeferredObject	include/Wap/Dynamic.h	16	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDeferredObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
 class:CDotObject	class	CDotObject	include/Wap/Dynamic.h	18	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDotObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
-class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	685	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
+class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	686	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
 class:CSprite	class	CSprite	include/Wap/Dynamic.h	189	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: SetAni(CAni*, int), the result of GetNextSprite
 field:CContainerObject::m_children	field	CContainerObject::m_children	include/Wap/Dynamic.h	16	ours				e8943393f9e5	keep	renamed from CWwdGameObject::m_children. our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CContainerObject::m_reserved1f8	field	CContainerObject::m_reserved1f8	include/Wap/Dynamic.h	2	ours		address-name		a48dbf1dbd67	todo	renamed from CWwdGameObject::m_reserved1f8. @identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
@@ -10187,25 +10188,25 @@ field:CDynamic::m_bumpSource	field	CDynamic::m_bumpSource	include/Wap/Dynamic.h	
 field:CDynamic::m_carrier	field	CDynamic::m_carrier	include/Wap/Dynamic.h	10	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_carrierId	field	CDynamic::m_carrierId	include/Wap/Dynamic.h	8	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_collMask	field	CDynamic::m_collMask	include/Wap/Dynamic.h	7	ours				e8943393f9e5	rename:m_bumpTypeMask	object-type mask tested by CollisionBits before the bump logic; cross-file
-field:CDynamic::m_damage	field	CDynamic::m_damage	include/Wap/Dynamic.h	22	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+field:CDynamic::m_damage	field	CDynamic::m_damage	include/Wap/Dynamic.h	23	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_deltaX	field	CDynamic::m_deltaX	include/Wap/Dynamic.h	5	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_deltaY	field	CDynamic::m_deltaY	include/Wap/Dynamic.h	6	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_direction	field	CDynamic::m_direction	include/Wap/Dynamic.h	30	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_extent	field	CDynamic::m_extent	include/Wap/Dynamic.h	128	ours				e8943393f9e5	rename:m_moveRect	editor label "Move Rect" (PlaneObjectRecord::m_moveRect is copied into it); accessor is already HasMovementBounds; 157 uses, cross-file
 field:CDynamic::m_faceDirection	field	CDynamic::m_faceDirection	include/Wap/Dynamic.h	11	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
-field:CDynamic::m_health	field	CDynamic::m_health	include/Wap/Dynamic.h	8	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+field:CDynamic::m_health	field	CDynamic::m_health	include/Wap/Dynamic.h	9	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_hitLogic	field	CDynamic::m_hitLogic	include/Wap/Dynamic.h	13	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_hitSource	field	CDynamic::m_hitSource	include/Wap/Dynamic.h	2	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_hitTypeFlags	field	CDynamic::m_hitTypeFlags	include/Wap/Dynamic.h	8	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_lastDirty	field	CDynamic::m_lastDirty	include/Wap/Dynamic.h	49	ours				e8943393f9e5	keep	renamed from CDynamic::m_shadow. done: the dirty rectangle of the frame before
 field:CDynamic::m_listPos	field	CDynamic::m_listPos	include/Wap/Dynamic.h	8	ours				e8943393f9e5	keep	renamed from CDynamic::m_posCache. done: the object's POSITION in its owner's list
-field:CDynamic::m_logicRecord	field	CDynamic::m_logicRecord	include/Wap/Dynamic.h	13	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+field:CDynamic::m_logicRecord	field	CDynamic::m_logicRecord	include/Wap/Dynamic.h	12	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_moveMode	field	CDynamic::m_moveMode	include/Wap/Dynamic.h	7	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_name	field	CDynamic::m_name	include/Wap/Dynamic.h	4	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_objectId	field	CDynamic::m_objectId	include/Wap/Dynamic.h	3	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_objectType	field	CDynamic::m_objectType	include/Wap/Dynamic.h	16	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
-field:CDynamic::m_points	field	CDynamic::m_points	include/Wap/Dynamic.h	7	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
-field:CDynamic::m_powerup	field	CDynamic::m_powerup	include/Wap/Dynamic.h	8	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+field:CDynamic::m_points	field	CDynamic::m_points	include/Wap/Dynamic.h	8	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+field:CDynamic::m_powerup	field	CDynamic::m_powerup	include/Wap/Dynamic.h	9	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_region	field	CDynamic::m_region	include/Wap/Dynamic.h	7	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_reserved100	field	CDynamic::m_reserved100	include/Wap/Dynamic.h	4	ours		address-name		a48dbf1dbd67	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
 field:CDynamic::m_reserved110	field	CDynamic::m_reserved110	include/Wap/Dynamic.h	4	ours		address-name		a48dbf1dbd67	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
@@ -10214,14 +10215,14 @@ field:CDynamic::m_reserved170	field	CDynamic::m_reserved170	include/Wap/Dynamic.
 field:CDynamic::m_reserved17c	field	CDynamic::m_reserved17c	include/Wap/Dynamic.h	4	ours		address-name		a48dbf1dbd67	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
 field:CDynamic::m_reserved180	field	CDynamic::m_reserved180	include/Wap/Dynamic.h	5	ours		address-name		a48dbf1dbd67	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
 field:CDynamic::m_reservede0	field	CDynamic::m_reservede0	include/Wap/Dynamic.h	1	ours		address-name		a48dbf1dbd67	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
-field:CDynamic::m_score	field	CDynamic::m_score	include/Wap/Dynamic.h	7	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
-field:CDynamic::m_smarts	field	CDynamic::m_smarts	include/Wap/Dynamic.h	17	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+field:CDynamic::m_score	field	CDynamic::m_score	include/Wap/Dynamic.h	8	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+field:CDynamic::m_smarts	field	CDynamic::m_smarts	include/Wap/Dynamic.h	18	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_sortKey	field	CDynamic::m_sortKey	include/Wap/Dynamic.h	5	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_spawnSortKey	field	CDynamic::m_spawnSortKey	include/Wap/Dynamic.h	5	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_spawnX	field	CDynamic::m_spawnX	include/Wap/Dynamic.h	5	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_spawnY	field	CDynamic::m_spawnY	include/Wap/Dynamic.h	5	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
-field:CDynamic::m_speedX	field	CDynamic::m_speedX	include/Wap/Dynamic.h	21	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
-field:CDynamic::m_speedY	field	CDynamic::m_speedY	include/Wap/Dynamic.h	21	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+field:CDynamic::m_speedX	field	CDynamic::m_speedX	include/Wap/Dynamic.h	20	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+field:CDynamic::m_speedY	field	CDynamic::m_speedY	include/Wap/Dynamic.h	20	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_strideX	field	CDynamic::m_strideX	include/Wap/Dynamic.h	12	ours				e8943393f9e5	rename:m_moveResX	editor label "xMoveRes" (PlaneObjectRecord::m_moveResX); cross-file
 field:CDynamic::m_strideY	field	CDynamic::m_strideY	include/Wap/Dynamic.h	10	ours				e8943393f9e5	rename:m_moveResY	editor label "yMoveRes"; cross-file
 field:CDynamic::m_switchRect	field	CDynamic::m_switchRect	include/Wap/Dynamic.h	42	ours				e8943393f9e5	rename:m_attackRect	editor label "Attack Rect"; accessor HasAttackBounds; 44 uses, cross-file
@@ -10281,7 +10282,7 @@ method:CDynamic::ExtentAt	method	CDynamic::ExtentAt	include/Wap/Dynamic.h	8	ours
 method:CDynamic::GetDamage	method	CDynamic::GetDamage	include/Wap/Dynamic.h	18	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetFaceDirection	method	CDynamic::GetFaceDirection	include/Wap/Dynamic.h	5	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetHealth	method	CDynamic::GetHealth	include/Wap/Dynamic.h	13	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
-method:CDynamic::GetLogicRecord	method	CDynamic::GetLogicRecord	include/Wap/Dynamic.h	241	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
+method:CDynamic::GetLogicRecord	method	CDynamic::GetLogicRecord	include/Wap/Dynamic.h	242	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetMoveMode	method	CDynamic::GetMoveMode	include/Wap/Dynamic.h	15	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetObjectId	method	CDynamic::GetObjectId	include/Wap/Dynamic.h	46	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetPoints	method	CDynamic::GetPoints	include/Wap/Dynamic.h	38	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
@@ -10306,16 +10307,18 @@ method:CDynamic::PrepareSave	method	CDynamic::PrepareSave	include/Wap/Dynamic.h	
 method:CDynamic::Render	method	CDynamic::Render	include/Wap/Dynamic.h	5	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::ResolveCarrier	method	CDynamic::ResolveCarrier	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	ours: Archive calls it after loading and retail expands it there; its parameter is the archive
 method:CDynamic::Serialize	method	CDynamic::Serialize	include/Wap/Dynamic.h	1	sdk	a method of an SDK base class		not judged: library object	53c32e10421d	auto:sdk	
-method:CDynamic::SetDamage	method	CDynamic::SetDamage	include/Wap/Dynamic.h	6	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
-method:CDynamic::SetHealth	method	CDynamic::SetHealth	include/Wap/Dynamic.h	15	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
+method:CDynamic::SetDamage	method	CDynamic::SetDamage	include/Wap/Dynamic.h	5	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
+method:CDynamic::SetHealth	method	CDynamic::SetHealth	include/Wap/Dynamic.h	14	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
+method:CDynamic::SetHitTypeFlags	method	CDynamic::SetHitTypeFlags	include/Wap/Dynamic.h	1	ours			not judged: no retail address	5b17696cab64	pending	
 method:CDynamic::SetMoveMode	method	CDynamic::SetMoveMode	include/Wap/Dynamic.h	14	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
-method:CDynamic::SetPoints	method	CDynamic::SetPoints	include/Wap/Dynamic.h	10	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
-method:CDynamic::SetPowerup	method	CDynamic::SetPowerup	include/Wap/Dynamic.h	4	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
-method:CDynamic::SetScore	method	CDynamic::SetScore	include/Wap/Dynamic.h	9	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
-method:CDynamic::SetSmarts	method	CDynamic::SetSmarts	include/Wap/Dynamic.h	93	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
+method:CDynamic::SetObjectType	method	CDynamic::SetObjectType	include/Wap/Dynamic.h	1	ours			not judged: no retail address	5b17696cab64	pending	
+method:CDynamic::SetPoints	method	CDynamic::SetPoints	include/Wap/Dynamic.h	9	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
+method:CDynamic::SetPowerup	method	CDynamic::SetPowerup	include/Wap/Dynamic.h	3	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
+method:CDynamic::SetScore	method	CDynamic::SetScore	include/Wap/Dynamic.h	8	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
+method:CDynamic::SetSmarts	method	CDynamic::SetSmarts	include/Wap/Dynamic.h	92	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::SetSortKey	method	CDynamic::SetSortKey	include/Wap/Dynamic.h	75	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
-method:CDynamic::SetSpeedX	method	CDynamic::SetSpeedX	include/Wap/Dynamic.h	7	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
-method:CDynamic::SetSpeedY	method	CDynamic::SetSpeedY	include/Wap/Dynamic.h	7	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
+method:CDynamic::SetSpeedX	method	CDynamic::SetSpeedX	include/Wap/Dynamic.h	8	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
+method:CDynamic::SetSpeedY	method	CDynamic::SetSpeedY	include/Wap/Dynamic.h	8	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::Setup	method	CDynamic::Setup	include/Wap/Dynamic.h	4	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::Unload	method	CDynamic::Unload	include/Wap/Dynamic.h	4	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::WriteSnapshot	method	CDynamic::WriteSnapshot	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
@@ -10641,7 +10644,7 @@ enumerator:LoadableClassId::CLASSID_WWD_DEFERRED_OBJECT	enumerator	LoadableClass
 enumerator:LoadableClassId::CLASSID_WWD_DOT_OBJECT	enumerator	LoadableClassId::CLASSID_WWD_DOT_OBJECT	include/Wap32/WapObj.h	1	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LoadableClassId::CLASSID_WWD_SPRITE_OBJECT	enumerator	LoadableClassId::CLASSID_WWD_SPRITE_OBJECT	include/Wap32/WapObj.h	10	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WAPOBJ_ID_NONE	enumerator	WAPOBJ_ID_NONE	include/Wap32/WapObj.h	5	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-field:CWapObj::m_flags	field	CWapObj::m_flags	include/Wap32/WapObj.h	98	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+field:CWapObj::m_flags	field	CWapObj::m_flags	include/Wap32/WapObj.h	103	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CWapObj::m_id	field	CWapObj::m_id	include/Wap32/WapObj.h	53	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CWapObj::m_world	field	CWapObj::m_world	include/Wap32/WapObj.h	29	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 method:CWapObj::AddFlags	method	CWapObj::AddFlags	include/Wap32/WapObj.h	71	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
@@ -10650,6 +10653,7 @@ method:CWapObj::GetType	method	CWapObj::GetType	include/Wap32/WapObj.h	12	ours		
 method:CWapObj::GetWorld	method	CWapObj::GetWorld	include/Wap32/WapObj.h	165	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
 method:CWapObj::IsReady	method	CWapObj::IsReady	include/Wap32/WapObj.h	0	ours			out	b4bd5383eb34	rename:Init	jump table: virtual int CWapObj::Init() fits 0xd5da0 (0.45%), with IsValid proven beside it; Init and Term are the pair every manager has; likely
 method:CWapObj::IsValid	method	CWapObj::IsValid	include/Wap32/WapObj.h	8	ours			not judged: library object	b4bd5383eb34	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
+method:CWapObj::SetFlags	method	CWapObj::SetFlags	include/Wap32/WapObj.h	1	ours			not judged: no retail address	b4bd5383eb34	pending	
 method:CWapObj::Unload	method	CWapObj::Unload	include/Wap32/WapObj.h	0	ours			not judged: library object	b4bd5383eb34	rename:Term	the counterpart of Init in the same vtable, void and without arguments as every proven Term; no jump to test it; inferred
 file:WapObjInline.h	file	WapObjInline.h	include/Wap32/WapObjInline.h	8	ours				f3c9d879b9f6	keep	inline members of CWapObj
 file:Ani.h	file	Ani.h	include/Wwd/Ani.h	19	ours				227b8abb9fd1	keep	renamed from AniElement.h. done: Ani.h, after CAni
@@ -10823,11 +10827,11 @@ field:CPlane::m_movementYPercent	field	CPlane::m_movementYPercent	include/Wwd/Pl
 field:CPlane::m_planeName	field	CPlane::m_planeName	include/Wwd/Plane.h	7	ours				81bd1575a655	pending	
 field:CPlane::m_planePixelHeight	field	CPlane::m_planePixelHeight	include/Wwd/Plane.h	20	ours				81bd1575a655	pending	
 field:CPlane::m_planePixelWidth	field	CPlane::m_planePixelWidth	include/Wwd/Plane.h	20	ours				81bd1575a655	pending	
-field:CPlane::m_planeViewRect	field	CPlane::m_planeViewRect	include/Wwd/Plane.h	55	ours				81bd1575a655	pending	
+field:CPlane::m_planeViewRect	field	CPlane::m_planeViewRect	include/Wwd/Plane.h	57	ours				81bd1575a655	pending	
 field:CPlane::m_scrollCenterX	field	CPlane::m_scrollCenterX	include/Wwd/Plane.h	18	ours				81bd1575a655	pending	
 field:CPlane::m_scrollCenterY	field	CPlane::m_scrollCenterY	include/Wwd/Plane.h	18	ours				81bd1575a655	pending	
 field:CPlane::m_scrollPixelX	field	CPlane::m_scrollPixelX	include/Wwd/Plane.h	7	ours				81bd1575a655	pending	
-field:CPlane::m_scrollPixelY	field	CPlane::m_scrollPixelY	include/Wwd/Plane.h	6	ours				81bd1575a655	pending	
+field:CPlane::m_scrollPixelY	field	CPlane::m_scrollPixelY	include/Wwd/Plane.h	7	ours				81bd1575a655	pending	
 field:CPlane::m_scrollScaleX	field	CPlane::m_scrollScaleX	include/Wwd/Plane.h	8	ours				81bd1575a655	pending	
 field:CPlane::m_scrollScaleY	field	CPlane::m_scrollScaleY	include/Wwd/Plane.h	8	ours				81bd1575a655	pending	
 field:CPlane::m_shiftX	field	CPlane::m_shiftX	include/Wwd/Plane.h	11	ours				81bd1575a655	pending	
@@ -10931,6 +10935,7 @@ method:CRenderState::SetDrawFillReversed	method	CRenderState::SetDrawFillReverse
 method:CRenderState::SetPosition	method	CRenderState::SetPosition	include/Wwd/RenderState.h	3	ours			not judged: library object	fe1259dc2959	pending	
 method:CRenderState::SetScreenX	method	CRenderState::SetScreenX	include/Wwd/RenderState.h	69	ours			not judged: no retail address	fe1259dc2959	keep	accessor; replaces three free helpers and a macro
 method:CRenderState::SetScreenY	method	CRenderState::SetScreenY	include/Wwd/RenderState.h	68	ours			not judged: no retail address	fe1259dc2959	keep	accessor; replaces three free helpers and a macro
+method:CRenderState::SetStateFlags	method	CRenderState::SetStateFlags	include/Wwd/RenderState.h	1	ours			not judged: no retail address	fe1259dc2959	pending	
 method:CRenderState::Show	method	CRenderState::Show	include/Wwd/RenderState.h	38	ours			not judged: no retail address	fe1259dc2959	pending	
 method:CRenderState::StopFlashing	method	CRenderState::StopFlashing	include/Wwd/RenderState.h	4	ours			not judged: no retail address	fe1259dc2959	pending	
 method:CRenderState::Unload	method	CRenderState::Unload	include/Wwd/RenderState.h	5	ours			not judged: library object	fe1259dc2959	pending	
@@ -11079,7 +11084,7 @@ field:PlaneObjectRecord::m_z	field	PlaneObjectRecord::m_z	include/Wwd/WwdFile.h	
 field:WwdHeader::m_author	field	WwdHeader::m_author	include/Wwd/WwdFile.h	2	ours				a9cadab16f97	proven	editor label "Author"
 field:WwdHeader::m_checksum	field	WwdHeader::m_checksum	include/Wwd/WwdFile.h	5	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:WwdHeader::m_created	field	WwdHeader::m_created	include/Wwd/WwdFile.h	2	ours				a9cadab16f97	rename:m_birth	editor label "Birth"; cross-file
-field:WwdHeader::m_flags	field	WwdHeader::m_flags	include/Wwd/WwdFile.h	2	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+field:WwdHeader::m_flags	field	WwdHeader::m_flags	include/Wwd/WwdFile.h	3	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:WwdHeader::m_headerSize	field	WwdHeader::m_headerSize	include/Wwd/WwdFile.h	10	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:WwdHeader::m_imageDirectory	field	WwdHeader::m_imageDirectory	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	rename:m_imageSet	editor labels "Image Set 1" to "Image Set 4"
 field:WwdHeader::m_imagePrefix	field	WwdHeader::m_imagePrefix	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	rename:m_prefix	editor labels "Prefix 1" to "Prefix 4"
@@ -11181,14 +11186,14 @@ enumerator:WWD_OBJECT_TYPE_PSHOT	enumerator	WWD_OBJECT_TYPE_PSHOT	include/Wwd/Ww
 enumerator:WWD_OBJECT_TYPE_SHOT	enumerator	WWD_OBJECT_TYPE_SHOT	include/Wwd/WwdObjectType.h	2	editor	level-editor-labels.md			e25dbaacce70	auto:editor	
 enumerator:WWD_OBJECT_TYPE_SPECIAL	enumerator	WWD_OBJECT_TYPE_SPECIAL	include/Wwd/WwdObjectType.h	3	editor	level-editor-labels.md			e25dbaacce70	auto:editor	
 enumerator:WWD_OBJECT_TYPE_USER_1	enumerator	WWD_OBJECT_TYPE_USER_1	include/Wwd/WwdObjectType.h	2	editor	level-editor-labels.md			e25dbaacce70	auto:editor	
-typedef:WwdObjectType	typedef	WwdObjectType	include/Wwd/WwdObjectType.h	11	ours				fa168092bfb2	keep	our name; no native witness, fits its uses
+typedef:WwdObjectType	typedef	WwdObjectType	include/Wwd/WwdObjectType.h	13	ours				fa168092bfb2	keep	our name; no native witness, fits its uses
 file:WwdPlaneFlags.h	file	WwdPlaneFlags.h	include/Wwd/WwdPlaneFlags.h	119	ours				0c79e753a233	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:WWD_PLANE_FLAG_AUTO_TILE_SIZE	enumerator	WWD_PLANE_FLAG_AUTO_TILE_SIZE	include/Wwd/WwdPlaneFlags.h	1	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
 enumerator:WWD_PLANE_FLAG_MAIN_PLANE	enumerator	WWD_PLANE_FLAG_MAIN_PLANE	include/Wwd/WwdPlaneFlags.h	8	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
 enumerator:WWD_PLANE_FLAG_NO_DRAW	enumerator	WWD_PLANE_FLAG_NO_DRAW	include/Wwd/WwdPlaneFlags.h	7	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
-enumerator:WWD_PLANE_FLAG_X_WRAPPING	enumerator	WWD_PLANE_FLAG_X_WRAPPING	include/Wwd/WwdPlaneFlags.h	8	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
-enumerator:WWD_PLANE_FLAG_Y_WRAPPING	enumerator	WWD_PLANE_FLAG_Y_WRAPPING	include/Wwd/WwdPlaneFlags.h	8	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
-typedef:WwdPlaneFlags	typedef	WwdPlaneFlags	include/Wwd/WwdPlaneFlags.h	12	ours				10cf67ad780d	keep	our name; no native witness, fits its uses
+enumerator:WWD_PLANE_FLAG_X_WRAPPING	enumerator	WWD_PLANE_FLAG_X_WRAPPING	include/Wwd/WwdPlaneFlags.h	10	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
+enumerator:WWD_PLANE_FLAG_Y_WRAPPING	enumerator	WWD_PLANE_FLAG_Y_WRAPPING	include/Wwd/WwdPlaneFlags.h	10	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
+typedef:WwdPlaneFlags	typedef	WwdPlaneFlags	include/Wwd/WwdPlaneFlags.h	10	ours				10cf67ad780d	keep	our name; no native witness, fits its uses
 file:WwdSpatialMgr.h	file	WwdSpatialMgr.h	include/Wwd/WwdSpatialMgr.h	3	ours				099f4e8342e0	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:ACTIVE_CENTER_UNSET	enumerator	ACTIVE_CENTER_UNSET	include/Wwd/WwdSpatialMgr.h	4	ours				536e8129161c	pending	
 enumerator:OUTSIDE_LEVEL_MARGIN_X	enumerator	OUTSIDE_LEVEL_MARGIN_X	include/Wwd/WwdSpatialMgr.h	2	ours				536e8129161c	pending	
@@ -11234,7 +11239,7 @@ struct:CWwdSpatialMgr	struct	CWwdSpatialMgr	include/Wwd/WwdSpatialMgr.h	20	ours	
 file:WwdSpatialMgrInline.h	file	WwdSpatialMgrInline.h	include/Wwd/WwdSpatialMgrInline.h	1	ours				ac4760697eaa	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 file:WwdTileHandle.h	file	WwdTileHandle.h	include/Wwd/WwdTileHandle.h	117	ours				c8402e6b8633	keep	the special values of a tile handle
 enumerator:WWD_TILE_FILLED	enumerator	WWD_TILE_FILLED	include/Wwd/WwdTileHandle.h	14	editor	level-editor-labels.md			bb7ed7aad885	auto:editor	
-enumerator:WWD_TILE_IMAGE_SET_INDEX_MASK	enumerator	WWD_TILE_IMAGE_SET_INDEX_MASK	include/Wwd/WwdTileHandle.h	12	ours				8243c0639f75	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:WWD_TILE_IMAGE_SET_INDEX_MASK	enumerator	WWD_TILE_IMAGE_SET_INDEX_MASK	include/Wwd/WwdTileHandle.h	13	ours				8243c0639f75	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 file:BitSet.h	file	BitSet.h	include/ZTools/BitSet.h	143	ours				9b130c2e0d5b	pending	
 class:zBitSet	class	zBitSet	include/ZTools/BitSet.h	31	string	word in: zBitSet:		not judged: no destructor or default constructor has a jump	8f5244480362	pending	
 field:zBitSet::m_capacity	field	zBitSet::m_capacity	include/ZTools/BitSet.h	26	ours				3697446a9749	pending	
@@ -11398,7 +11403,7 @@ file:rva.h	file	rva.h	include/rva.h	252	ours				200f902e2fda	pending
 macro:DATA	macro	DATA	include/rva.h	471	ours				a653078ff8e7	pending	
 macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	7	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
-macro:OVERRIDE	macro	OVERRIDE	include/rva.h	720	ours				a653078ff8e7	pending	
+macro:OVERRIDE	macro	OVERRIDE	include/rva.h	721	ours				a653078ff8e7	pending	
 macro:RVA	macro	RVA	include/rva.h	3957	ours				a653078ff8e7	pending	
 macro:RVA_COMPGEN	macro	RVA_COMPGEN	include/rva.h	406	ours				a653078ff8e7	pending	
 macro:RVA_DYNINIT	macro	RVA_DYNINIT	include/rva.h	556	ours				a653078ff8e7	pending	
