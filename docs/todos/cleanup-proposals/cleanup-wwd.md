@@ -100,7 +100,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
 - **`CGameMgr::m_frameGate` is the pause flag.** Rename to `m_paused`,
   `GetFrameGate` to `IsPaused`, `ToggleFrameGate` to `TogglePause`
   (`include/Wap32/Wap32.h`; users in `src/Gruntz/GruntzMgr.cpp`,
-  `GruntzMgrCmd.cpp`, `Play.cpp`, `StatusBarMgr.cpp`, `Multi.cpp`).
+  `Play.cpp`, `StatusBarMgr.cpp`, `Multi.cpp`).
   Evidence: `CGruntzMgr::FinishLevel(b32 pauseGame, b32 pauseMusic)` receives
   `ToggleFrameGate()` as `pauseGame`; `CGruntzMgr` sets the member around
   `RequestMultiplayerPause`; the tick returns early while it is set.

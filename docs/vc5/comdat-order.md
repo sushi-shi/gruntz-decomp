@@ -31,8 +31,8 @@ int f() { return c() + a(); }     // object: f a c g b   (when none is expanded)
 int g() { return b(); }
 ```
 
-The bodies of a precompiled header come from another stream and stand behind
-the unit's own
+The bodies of a precompiled header come from another stream. They take the
+place their offset in it has among the unit's own, in a short unit the end
 ([pattern](patterns/precompiled-header-inlines-are-emitted-last.md)).
 
 No path, macro or count moves this order. A function out of retail's order has

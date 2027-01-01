@@ -38,8 +38,7 @@ share (see [cleanup-menus.md](cleanup-menus.md)): `g_versionRect` and
 
 ## `GruntzMgr.cpp` (0x245168 to 0x24556c walked)
 
-Every slot of this range is known, also those our tree defines in other files
-(last section), so each neighbour counts.
+Every slot of this range is known, so each neighbour counts.
 
 | ours | proposed | bucket | window | chance | tries | status |
 | :-- | :-- | --: | :-- | --: | --: | :-- |
@@ -120,8 +119,6 @@ decides nothing about the code, but the source is wrong:
 
 | unit | change |
 | :-- | :-- |
-| `gruntzmgr` | no initialiser: `g_attractStateCount`, `g_areaHazardDeath` (they stand among the walked names) |
-| `gruntzmgr` | `= 0`: `g_curDlg`, `g_gruntDestruction`, `g_gruntCreation`, `g_gooPuddlez`, `g_traitorMode`, `g_monolithOverlayVisible`, `g_debugDisplayFlags`, `g_explosionz`, `g_resolutionChanged`. They stand behind `g_gameReg = NULL`, where only 28 buckets are left for 36 globals |
 | `videoconfig` | no initialiser: the nine `Org` statics and `g_unusedMusicEnabledSnapshot` |
 | `multi` | `= 0`: the scalars from 0x248ce0 to 0x248d14. The last six (`g_sessionListHwnd` to `g_ackThrottleDeadline`) are each used by one function and stand in the order of those functions, so they are probably statics inside them |
 | `dsnderr`, `dinmgr2error` | `= FALSE` on the four flags: with `ddrawmgrerror` and `netmgrerror` four units have log, message box, beep, debugger in the order of the setter's parameters |
@@ -136,14 +133,8 @@ defines it:
 
 | global | defined in | belongs to |
 | :-- | :-- | :-- |
-| `g_screenShakeAmplitudeX`, `g_screenShakeAmplitudeY` | `CmdScrollApply.cpp` | `GruntzMgr.cpp` |
-| `g_logFile` | `LevelRezPath.cpp` | `GruntzMgr.cpp` |
-| `g_cfgWord` | `Multi.cpp` | `GruntzMgr.cpp` |
 | `g_backView` | `CmdScrollApply.cpp` | `Play.cpp` |
 | `g_playerColorAvailable` | `Play.cpp` | `GruntzPlayer.cpp`, its only user |
-
-Those of `GruntzMgr.cpp`'s zero-initialised tail are in
-[cleanup-shell.md](cleanup-shell.md) and [cleanup-menus.md](cleanup-menus.md).
 
 ## Not found
 

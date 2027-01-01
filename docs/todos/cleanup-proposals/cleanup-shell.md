@@ -7,21 +7,6 @@ fits the slot.
 
 ## Files and ownership
 
-- `GruntzMgrCmd.cpp` and `GruntzMgrTick.cpp` are pieces of `GruntzMgr.cpp`.
-  `HandleCommand` (0x862f0 to 0x8a659) and `PerFrameTick` (0x8b740 to 0x8b86d)
-  stand inside that object's code (0x826a0 to 0x93ce7), and the nine globals
-  of `GruntzMgrTick.cpp` (0x245580 to 0x2455a3) inside its `.bss` (0x2451a4 to
-  0x245603), between `NetLobby::g_curDlg` and `g_gruntDestruction`. Join them
-  in address order; `GruntzCommandMacros.h` goes with `HandleCommand`,
-  `GruntzMgrCmd.h` is deleted.
-- These stand in the same `.bss` block and belong to `GruntzMgr.cpp` too, in
-  this order among its zero-initialised globals: `NetLobby::g_curDlg`
-  (0x24557c), `g_traitorMode` (0x2455b0), `g_cdPromptResult` (0x2455ec, defined
-  in `StartUpPrompt.cpp`), `g_levelBias100` (0x2455f0),
-  `g_battlezTurnPlayerIndex` (0x2455fc).
-- `RestoreGameFromFile` is declared in `SerialObjectFactory.h` and
-  `SaveFrontBufferShot` in `SaveFrontBufferShot.h`, the headers of the files
-  that define them.
 - `ActiveWait` is declared four times. `Utils/DebugTiming.h` owns it; drop the
   copies in `NetMgr.h` and `Play.h` (the one in `WinMain.h` is gone).
 - `IDS_GAME_TITLE` (0x8003) and `IDS_RUN_IN_SPAWN_MODE` (0x8021), local to

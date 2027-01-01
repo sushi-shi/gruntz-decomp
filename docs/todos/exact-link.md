@@ -21,9 +21,8 @@ every item here that is recovered takes rows out of that table.
   place. The `Rich` block has retail's counts with `StdAfx.cpp` on the line,
   which is inferred: the count says that one more unsigned object was linked,
   and that it left no byte.
-- When `gruntzmapmgr`, `gruntzmgrcmd` and `gruntzmgrtick` are merged into
-  `gruntzmgr` (below), the line has three objects fewer than retail's count
-  again. Objects that leave nothing in the image are the only candidates.
+- The line has three unsigned objects fewer than retail's count (1,054 of
+  1,057). Objects that leave nothing in the image are the only candidates.
   `OLDNAMES.LIB` gives one for each old CRT name an object uses: `getcwd`
   (`customleveldlg`, `customworlddialog`, `feccrypt`), `filelength`
   (`dsndmgr`) and `stat` (`rezmgr`) are spelled with the underscore in ours,
@@ -139,6 +138,14 @@ an MFC application with `/Yu"stdafx.h"`, both with
 - Order inside an object. No `.cpp` defines its labelled functions or its
   initialised data out of retail's order (`gruntz verify tu-order`). What the
   report still counts is emitted by the compiler, not placed by a definition:
+  - In `gruntzmgr` 19 functions are left. The precompiled ones (`CGameMgr`'s
+    destructors, `CRgn`, `CRect::SetRect`, `CObject::operator delete`) stand
+    later than retail's, which says that retail's unit had more inline bodies
+    in front of them
+    ([the rule](../vc5/patterns/precompiled-header-inlines-are-emitted-last.md)).
+    `CMidiMgr` and `CGruntzMapMgr` are defined through `GruntzMgr.h` in front
+    of `CSaveMgr`, in retail behind it. `CGruntzMgr::IsValid` and three
+    members and the destructor of `CMulti` are inline in their classes.
   - Inline members, deleting destructors and vtables. cl emits them behind
     the function that first needs them, classes in definition order and the
     members of a class in declaration order. They stand elsewhere where a
@@ -174,14 +181,9 @@ an MFC application with `/Yu"stdafx.h"`, both with
     defined behind the constructor.
 - Functions kept from another object than the unit whose retail band holds
   them:
-  * `gruntzmapmgr` from `gruntzmgr`: retail's `gruntzmgr` object begins at
-    `0x0826a0` with its nine initializer pairs (startup slots 660 to 668) and
-    runs to `0x093ce7`. `link_order.tsv` gives `0x082430..0x085db7` to
-    `gruntzmapmgr`, whose object ends with `CGameLevel::LookupTile` at
-    `0x082673`, and lists `gruntzmgrcmd` and `gruntzmgrtick` as objects of
-    their own although `HandleCommand` and `PerFrameTick` stand inside the
-    same object. The band rows are to be corrected and the three units
-    merged.
+  * `gruntzmgr` from `multi` (`CMulti`'s destructor, `0x08d270`) and `play`
+    from `gruntzmgr` (`CPlay::OnSharedAssetDirectoriesResolved`, `0x0d0030`):
+    the first is inline in its class, the second defined in `Play.cpp`.
   * `ddrawsubmgr` from `ddrawsurfacemgr`, `wwdfactoryobject` from
     `wwdobjmgr`, `imageset3g` from `gamelevel`: the earlier object stores the
     vtables through inline constructors, so cl 5.0 gives it the vtable and
@@ -211,16 +213,11 @@ an MFC application with `/Yu"stdafx.h"`, both with
   are one block of 140 bytes, `g_attribsLength` and `g_attribsText` a second
   one of 65,544, `g_dwRectsText` and `g_dwRectsLength` a third, each with its
   free fifth behind it.
-- Variables defined in another object than retail's: among those of `gruntzmgr`
-  stand the nine frame-time globals of `gruntzmgrtick`, `g_cfgWord` and
-  `g_battlezTurnPlayerIndex` (`multi`), `g_logFile` (`levelrezpath`),
-  `NetLobby::g_curDlg`, `g_joystickDevices` (`menustate`), `g_cdPromptResult`
-  (`startupprompt`), `g_levelBias100` (`play`), `g_traitorMode` (`grunt`),
-  `g_screenShakeAmplitudeX` and `Y` (`cmdscrollapply`); `g_backView`
+- Variables defined in another object than retail's: `g_backView`
   (`cmdscrollapply`) stands in `play`, `g_playerColorAvailable` (`play`) in
   `gruntzplayer`, `g_engineFrameDelta` and `g_engineTimeMs` (`play`) in
   `wwdobjmgr`, `g_logicTypesRegistered` (`wwdgameobject`) in `butemgr` or
-  `buteglobals`. `g_movingSeed` (`grunt`) is in no object of retail.
+  `buteglobals`.
 - Variables longer than retail's: `g_sfDeviceRatings` has 15 to 20 bytes, not
   344 (the rest is the free fifth of its object); `s_registryHelper` of
   `advancedoptions` has 537 to 543, not 544.

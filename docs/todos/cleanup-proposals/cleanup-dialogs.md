@@ -18,7 +18,7 @@ lanes, rename files or join units. Remove an item when it is done.
   log, `OpenLogFile`, `CloseLogFile`, `OpenGruntzLog`, `IsLoggingEnabled`, with
   `WriteTag` as `WriteLog`, compiled out in this build. `Multi.h` declares
   them, `FileStream.h` and its includes in `GameLevel.cpp`, `GruntzMgr.cpp`,
-  `LevelRezPath.cpp`, `Image.h`, `FileMem.h` and five DDrawMgr files go away.
+  `Image.h`, `FileMem.h` and five DDrawMgr files go away.
   `SaveGame.h` no longer includes it.
 - `SaveFrontBufferShot.cpp`, `ChainForward.cpp`, `SaveScreenshot.cpp`,
   `GlyphStringDraw.cpp` and `Fonts.cpp` are one object. The nine direction

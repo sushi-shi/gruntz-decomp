@@ -23,16 +23,10 @@ lanes, rename files or join units. Remove an item when it is done.
   copies in `data_compgen.tsv` change owner from `mapmgr` to `menustate`.
   Compiled together with the item above: no function of the three units
   changes and the initializers come out in retail's order.
-- `g_joystickDevices` (0x245574) is defined in `GruntzMgr.cpp`, between
-  `g_inputMgr` and `g_gameplayInput`; `CGruntzMgr::Run` creates it from
-  `g_inputMgr`.
 - `g_versionMajor`, `g_versionMid` and `g_versionMinor` (0x251608 to 0x251610)
   are defined in `WinMain.cpp`, behind `g_pApp` and in front of
   `g_buildNumber`: `WinMain` reads the four from the FileVersion string.
   `MenuVersion.h` then declares all four and is named for them.
-- `CMenuState` moves from `GameMode.h` to `MenuState.h`, which now only
-  includes `GameMode.h`. Its destructor (0x8ce60) is inline there, as the
-  front-end states list says.
 - `LoadGameMenu.cpp` and `.h` become `LoadGameDialog`: the file holds the
   `GAME_LOAD` dialog, the twin of `SaveGameDialogs.cpp`, and no menu.
 - `menutree` has `flags = "cpp-rtti"` in `config/units.toml`; `menupage` and
@@ -58,7 +52,7 @@ lanes, rename files or join units. Remove an item when it is done.
 
 ## Types
 
-- `b32` results of `CMenuState` in `GameMode.h`; the definitions already say
+- `b32` results of `CMenuState` in `MenuState.h`; the definitions already say
   so. `m_activateCueDurationMs` is `u32`: it is added to `timeGetTime()`.
 - `BuildMainMenuTree` returns `b32`, and its unused second parameter is a
   `GameStateId`.

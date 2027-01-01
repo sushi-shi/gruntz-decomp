@@ -8,7 +8,7 @@ Changes that reach files of other lanes, with the evidence. Slots are those of
 - **The function that enters a state is `Set<State>`.** The warlord's six fit 6
   of 6. Three have callers outside these files: `ResolveDeathAnimation` is
   `SetDeath`, `ResolveJoyAnimation` is `SetJoy`, `NotifyFortUnderAttack` is
-  `SetPanic` (`GooWellMgr.cpp`, `GruntzMgrCmd.cpp`, `Play.cpp`,
+  `SetPanic` (`GooWellMgr.cpp`, `GruntzMgr.cpp`, `Play.cpp`,
   `SpriteLoaders.cpp`, `TriggerMgr.cpp`).
 - `CGruntPuddle::Place` is probably `Init`: `int Init(int, int, int, int)` fits,
   but it is one slot, and `Drop` fits as well. Called from `TriggerMgr.cpp` and

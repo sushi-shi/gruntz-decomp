@@ -20,20 +20,10 @@ lanes, rename files or join units. Remove an item when it is done.
   (0xfab90) are `CState` methods: they stand inside `State.cpp`'s object, touch
   only `CState` members and call only `CState` methods. Move the declarations
   from `Play.h` and `PreviewState.h` to `State.h`.
-- `CCreditsState` moves from `GameMode.h` to its own `CreditsState.h`.
-  `GameMode.h` holds five states.
-- The destructors of `CCreditsState`, `CMenuState`, `CMulti`, `CBootyState` and
-  `CMultiBootyState` are inline in their classes, as are `CMulti`'s
-  `GetStateId`, `UnusedPlayQuery` and `GetNetworkCommandTick`. In retail each
-  deleting destructor stands directly in front of its destructor inside
-  `gruntzmgr`'s band (0x8ce30/0x8ce60, 0x8d240/0x8d270, 0x8d410/0x8d440,
-  0x8d4e0/0x8d510, 0x8d5b0/0x8d5e0), behind the class's other inline virtuals.
-  Done here for `CAttract`, `CHelpState`, `CSplashState` and `CDemo`, and tried
-  for `CCreditsState`: every body stayed exact and no other function of
-  `gruntzmgr` moved. The `RVA_COMPGEN` labels of the deleting destructors go to
-  `GruntzMgr.cpp`, `??1CRgn` (0x8c400) with them.
-- `CState::LeaveState` (0x8c530, defined in `GruntzMgr.cpp`) is inline in
-  `CState`: it stands between `EnterState` and `OnChar`, in declaration order.
+- The destructor of `CMulti` (0x8d270) is inline in its class, as are its
+  `GetType`, `UnusedPlayQuery` and `GetGameFrameNumber` (0x8d1e0 to 0x8d22a,
+  defined in `GruntzMgr.cpp`). `Multi.h` then includes `NetMgr/NetMgr.h` for
+  `CMultiMgr::GetCommandTick`. Compiled: every one of the four stays exact.
 - `CRenderBuffer::CopyFrom` (0x3a1d0, defined in `CreditsState.cpp`) is an
   inline of `CRenderBuffer`: it stands behind the template instances at the end
   of the object, and its body is `COPY_RENDER_BUFFER`.
@@ -91,7 +81,7 @@ lanes, rename files or join units. Remove an item when it is done.
   `PresentTitlePage`, `LoadAndPresentTitlePage` and the five fades. The
   definitions in `Attract.cpp` and the overrides in this lane already say so.
   `m_cursorSavedSurfaceValid` is `b32[2]`.
-- `b32` results in `GameMode.h` for `CCreditsState`; its `m_flashTimer`,
+- `b32` results in `CreditsState.h` for `CCreditsState`; its `m_flashTimer`,
   `m_fadeCountdown` and `m_scrollReseedTimer` are `u32` (compiled, no byte
   changes, and `SetupTitle` loses a double cast); `FlashColor` returns
   `COLORREF`.
