@@ -156,7 +156,10 @@ inline CMovingLogic::CMovingLogic(CDynamic* owner, EGruntScale) : CUserLogic(own
         0.0
     );
     m_motion.SetMaxStep(static_cast<double>(g_defaultMaxStep));
-    BeginMotion();
+    m_collisionFlags = 0;
+    m_moveFlags = 0;
+    m_object->m_moveMode = MOVE_DIRECT;
+    CMovingLogic::Move();
 }
 
 inline void CMovingLogic::BeginMotion() {
