@@ -3,6 +3,7 @@
 
 #include <Gruntz/GruntMovementInline.h>
 #include <RectMacros.h>
+#include <Gruntz/ObjectCoordInline.h>
 
 static inline Coord ScreenPosition(CDynamic* object) {
     return Coord(object->m_screenX, object->m_screenY);
@@ -11,17 +12,11 @@ static inline Coord ScreenPosition(CDynamic* object) {
 static inline RECT AttackTileNeighborhood(CGrunt* grunt) {
     i32 halfBox = grunt->GetDefenderRadius() + grunt->m_reachRect.right + 1;
     CDynamic* object = grunt->GetSpriteObject();
-    Coord pt1 = ScreenTile(ScreenPosition(object));
-    i32 by = pt1.m_y;
-    Coord pt2 = ScreenTile(ScreenPosition(object));
-    i32 bx = pt2.m_x;
-    Coord pt3 = ScreenTile(ScreenPosition(object));
-    i32 topY = pt3.m_y;
-    Coord pt4 = ScreenPosition(object);
-    pt4.m_x >>= TILE_SHIFT_PX;
-    i32 leftX = pt4.m_x;
     RECT box;
-    SET_RECT_COMPONENTS(box, leftX - halfBox, topY - halfBox, bx + halfBox + 1, by + halfBox + 1);
+    box.top = (ScreenPos(object).m_y >> TILE_SHIFT_PX) - halfBox;
+    box.left = (ScreenPos(object).m_x >> TILE_SHIFT_PX) - halfBox;
+    box.bottom = (ScreenPos(object).m_y >> TILE_SHIFT_PX) + halfBox + 1;
+    box.right = (ScreenPos(object).m_x >> TILE_SHIFT_PX) + halfBox + 1;
     return box;
 }
 
