@@ -2152,7 +2152,7 @@ void CMultiBootyState::DrawBattleStats() {
 
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
         if (g_gameReg->GetPlayer(i).HasJoinedRound()) {
-            text.Format("%d", SumCounts(g_gameReg->GetGameStats()->GetCursePickupCounts(i), 4));
+            text.Format("%d", g_gameReg->GetGameStats()->GetCursePickupCount(i));
             rect.CopyRect(&s_curseCountRects[i]);
             DrawTextToOverlaySurface(
                 m_world,
@@ -2166,10 +2166,7 @@ void CMultiBootyState::DrawBattleStats() {
                 true
             );
 
-            text.Format(
-                "%d",
-                SumCounts(g_gameReg->GetGameStats()->GetTimedPowerupPickupCounts(i), 7)
-            );
+            text.Format("%d", g_gameReg->GetGameStats()->GetTimedPowerupPickupCount(i));
             rect.CopyRect(&s_powerupCountRects[i]);
             DrawTextToOverlaySurface(
                 m_world,
@@ -2183,7 +2180,7 @@ void CMultiBootyState::DrawBattleStats() {
                 true
             );
 
-            text.Format("%d", SumCounts(g_gameReg->GetGameStats()->GetToyPickupCounts(i), 10));
+            text.Format("%d", g_gameReg->GetGameStats()->GetToyPickupCount(i));
             rect.CopyRect(&s_toyCountRects[i]);
             DrawTextToOverlaySurface(
                 m_world,
@@ -2197,7 +2194,7 @@ void CMultiBootyState::DrawBattleStats() {
                 true
             );
 
-            text.Format("%d", SumCounts(g_gameReg->GetGameStats()->GetToolPickupCounts(i), 22));
+            text.Format("%d", g_gameReg->GetGameStats()->GetToolPickupCount(i));
             rect.CopyRect(&s_toolCountRects[i]);
             DrawTextToOverlaySurface(
                 m_world,

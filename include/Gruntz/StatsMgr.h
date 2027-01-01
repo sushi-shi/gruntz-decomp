@@ -62,20 +62,36 @@ public:
     void RecordFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerIndex);
     void ClearFlagCaptures();
 
-    const i32* GetToolPickupCounts(i32 playerIndex) const {
-        return m_toolPickupsByPlayer[playerIndex];
+    i32 GetToolPickupCount(i32 playerIndex) const {
+        i32 sum = 0;
+        for (i32 i = 0; i < STATS_TOOL_COUNT; i++) {
+            sum += m_toolPickupsByPlayer[playerIndex][i];
+        }
+        return sum;
     }
 
-    const i32* GetToyPickupCounts(i32 playerIndex) const {
-        return m_toyPickupsByPlayer[playerIndex];
+    i32 GetToyPickupCount(i32 playerIndex) const {
+        i32 sum = 0;
+        for (i32 i = 0; i < STATS_TOY_COUNT; i++) {
+            sum += m_toyPickupsByPlayer[playerIndex][i];
+        }
+        return sum;
     }
 
-    const i32* GetTimedPowerupPickupCounts(i32 playerIndex) const {
-        return m_timedPowerupPickupsByPlayer[playerIndex];
+    i32 GetTimedPowerupPickupCount(i32 playerIndex) const {
+        i32 sum = 0;
+        for (i32 i = 0; i < STATS_TIMED_POWERUP_COUNT; i++) {
+            sum += m_timedPowerupPickupsByPlayer[playerIndex][i];
+        }
+        return sum;
     }
 
-    const i32* GetCursePickupCounts(i32 playerIndex) const {
-        return m_cursePickupsByPlayer[playerIndex];
+    i32 GetCursePickupCount(i32 playerIndex) const {
+        i32 sum = 0;
+        for (i32 i = 0; i < STATS_CURSE_COUNT; i++) {
+            sum += m_cursePickupsByPlayer[playerIndex][i];
+        }
+        return sum;
     }
 
     PickupType GetMostCollectedTool(i32 playerIndex) const {

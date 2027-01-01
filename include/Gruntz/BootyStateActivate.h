@@ -75,12 +75,4 @@ inline void GetWarpLetterName(CString* letter, i32 index) {
     }
 }
 
-inline i32 SumCounts(const i32* counts, i32 size) {
-    i32 sum = 0;
-    for (i32 i = 0; i < size; i++) {
-        sum += counts[i];
-    }
-    return sum;
-}
-
 #endif // GRUNTZ_BOOTYSTATEACTIVATE_H
