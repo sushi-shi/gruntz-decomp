@@ -1351,9 +1351,9 @@ b32 CGrunt::Init(
     m_toyTileIndex = 0;
     m_pendingPickupType = PICKUP_INVALID;
     m_coordRetryCount = 0;
-    m_scrollSpell = 0;
-    m_wandSpellOverride = 0;
-    m_activeSpell = 0;
+    m_scrollSpell = IDX(SPELL_RANDOM);
+    m_wandSpellOverride = IDX(SPELL_RANDOM);
+    m_activeSpell = IDX(SPELL_RANDOM);
     m_helpMessageId = 0;
     m_aiType = static_cast<EnemyAiType>(aiType);
     m_brickPickupType = PICKUP_BROWNBRICK;

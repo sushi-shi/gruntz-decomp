@@ -40,27 +40,13 @@ GZ_ENUM_CONST_BEGIN(GruntDetourLimit)
     GRUNT_DETOUR_MAX_FAILURES = 5
 GZ_ENUM_CONST_END(GruntDetourLimit)
 
-GZ_ENUM_CONST_BEGIN(GruntIdleVariant)
-    GRUNT_IDLE_VARIANT_PRIMARY = 1,
-    GRUNT_IDLE_VARIANT_SECONDARY = 2
-GZ_ENUM_CONST_END(GruntIdleVariant)
-
 class CAni;
-
-class SoundSample;
 
 class CDirectSoundBuffer;
 
 class CSound;
 
-typedef struct tagRECT CCueRect;
-
 class CVoiceMgr;
-
-CString __stdcall operator+(const char* lhs, const CString& rhs);
-CString __stdcall operator+(const CString& lhs, const char* rhs);
-
-class CGrunt;
 
 GZ_ENUM_CONST_BEGIN(GruntDirectionGrid)
     GRUNT_DIRECTION_GRID_LOW = 0,
@@ -74,10 +60,6 @@ GZ_ENUM_CONST_BEGIN(GruntArrivalAction)
     ARRIVAL_ACTION_USE_TOOL = 2,
     ARRIVAL_ACTION_USE_TOY = 3
 GZ_ENUM_CONST_END(GruntArrivalAction)
-
-class CGruntPuddle;
-
-class CArchive;
 
 struct CGruntDirectionData {
     GZ_ENUM_BEGIN(NameSlot)
@@ -118,8 +100,6 @@ struct CGruntDirectionData {
 
     b32 Load(class CArchiver* ar);
 };
-
-class CProjectile;
 
 GZ_ENUM_BEGIN(GruntAttackPose)
     GRUNT_ATTACK1 = 0,
@@ -924,8 +904,6 @@ public:
     );
     b32 UpdateDefender();
 };
-
-typedef i32 (CGrunt::*GruntActHandler)();
 
 bool SameGruntDirection(const GruntDirectionCell* a, const GruntDirectionCell* b);
 bool DifferentGruntDirection(const GruntDirectionCell* a, const GruntDirectionCell* b);
