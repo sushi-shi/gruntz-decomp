@@ -5,6 +5,8 @@
 #include <Wap32/GameApp.h>
 #include <Wap32/Wap32.h>
 
+#include <mmsystem.h>
+
 DATA(0x00253c70)
 u32 g_gameAppNowMs = 0;
 DATA(0x00253c74)

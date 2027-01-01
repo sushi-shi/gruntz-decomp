@@ -2,6 +2,7 @@
 
 #include <rva.h>
 
+#include <mmsystem.h>
 #include <stdarg.h>
 #include <stdio.h>
 

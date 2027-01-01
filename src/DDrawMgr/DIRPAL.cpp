@@ -10,6 +10,7 @@
 #include <SafeDelete.h>
 
 #include <ddraw.h>
+#include <mmsystem.h>
 #include <stdio.h>
 #include <string.h>
 
