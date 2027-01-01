@@ -28,10 +28,10 @@
 
 RVA(0x00009090, 0x32)
 CActionOptions::CActionOptions() {
-    m_frame = NULL;
-    m_normChipSprite = NULL;
-    m_highChipSprite = NULL;
-    m_greyChipSprite = NULL;
+    m_menuBarImage = NULL;
+    m_normChipz = NULL;
+    m_highChipz = NULL;
+    m_greyChipz = NULL;
     memset(m_buttonFrame, 0, sizeof(m_buttonFrame));
     memset(m_buttonIcon, 0, sizeof(m_buttonIcon));
     memset(m_buttonState, 0, sizeof(m_buttonState));
@@ -41,25 +41,25 @@ CActionOptions::CActionOptions() {
 RVA(0x000090e0, 0x100)
 i32 CActionOptions::Init() {
     m_active = false;
-    m_frame = g_gameReg->World()->FindFrame("GAME_ACTIONOPTIONZMENUBAR", 1);
-    if (!m_frame) {
+    m_menuBarImage = g_gameReg->World()->FindFrame("GAME_ACTIONOPTIONZMENUBAR", 1);
+    if (!m_menuBarImage) {
         return 0;
     }
 
     CImageSet* spr = g_gameReg->World()->FindImageSet("GAME_INGAMEICONZ_NORMCHIPZ");
-    m_normChipSprite = spr;
+    m_normChipz = spr;
     if (!spr) {
         return 0;
     }
 
     spr = g_gameReg->World()->FindImageSet("GAME_INGAMEICONZ_HIGHCHIPZ");
-    m_highChipSprite = spr;
+    m_highChipz = spr;
     if (!spr) {
         return 0;
     }
 
     spr = g_gameReg->World()->FindImageSet("GAME_INGAMEICONZ_GREYCHIPZ");
-    m_greyChipSprite = spr;
+    m_greyChipz = spr;
     if (!spr) {
         return 0;
     }
@@ -156,13 +156,13 @@ i32 CActionOptions::Refresh() {
         }
         switch (m_buttonState[i]) {
             case ACTIONOPTION_NORMAL:
-                m_buttonFrame[i] = m_normChipSprite->GetAt(IDX(m_buttonIcon[i]));
+                m_buttonFrame[i] = m_normChipz->GetAt(IDX(m_buttonIcon[i]));
                 break;
             case ACTIONOPTION_SELECTED:
-                m_buttonFrame[i] = m_highChipSprite->GetAt(IDX(m_buttonIcon[i]));
+                m_buttonFrame[i] = m_highChipz->GetAt(IDX(m_buttonIcon[i]));
                 break;
             case ACTIONOPTION_DISABLED:
-                m_buttonFrame[i] = m_greyChipSprite->GetAt(IDX(m_buttonIcon[i]));
+                m_buttonFrame[i] = m_greyChipz->GetAt(IDX(m_buttonIcon[i]));
                 break;
             default:
                 m_buttonFrame[i] = NULL;
@@ -185,7 +185,7 @@ i32 CActionOptions::Draw() {
     CGruntzMgr* game = g_gameReg;
     CVirtPage* ctx = game->World()->GetPageMgr()->GetBackPage();
     LevelCoordRect r = g_gameReg->World()->GetLevel()->GetViewportRect();
-    m_frame->RenderFrameClipped(ctx, sx, sy, &r, 0);
+    m_menuBarImage->RenderFrameClipped(ctx, sx, sy, &r, 0);
 
     if (m_buttonFrame[0]) {
         r = g_gameReg->World()->GetLevel()->GetViewportRect();
@@ -295,13 +295,13 @@ i32 CActionOptions::Save(CArchiver* ar) {
     ar->Write(m_buttonState, sizeof(m_buttonState));
     ar->Write(m_buttonIcon, sizeof(m_buttonIcon));
 
-    SERIAL_WRITE_IMAGE_SET_REF(ar, m_normChipSprite);
+    SERIAL_WRITE_IMAGE_SET_REF(ar, m_normChipz);
 
-    SERIAL_WRITE_IMAGE_SET_REF(ar, m_highChipSprite);
+    SERIAL_WRITE_IMAGE_SET_REF(ar, m_highChipz);
 
-    SERIAL_WRITE_IMAGE_SET_REF(ar, m_greyChipSprite);
+    SERIAL_WRITE_IMAGE_SET_REF(ar, m_greyChipz);
 
-    SERIAL_WRITE_FRAME_REF(ar, mgr, m_frame);
+    SERIAL_WRITE_FRAME_REF(ar, mgr, m_menuBarImage);
 
     SERIAL_WRITE_FRAME_REF(ar, mgr, m_buttonFrame[0]);
 
@@ -334,13 +334,13 @@ i32 CActionOptions::Load(CArchiver* s) {
     s->Read(&m_buttonState[0], sizeof(m_buttonState));
     s->Read(&m_buttonIcon[0], sizeof(m_buttonIcon));
 
-    SERIAL_READ_IMAGE_SET(s, mgr, buf, m_normChipSprite);
+    SERIAL_READ_IMAGE_SET(s, mgr, buf, m_normChipz);
 
-    SERIAL_READ_IMAGE_SET(s, mgr, buf, m_highChipSprite);
+    SERIAL_READ_IMAGE_SET(s, mgr, buf, m_highChipz);
 
-    SERIAL_READ_IMAGE_SET(s, mgr, buf, m_greyChipSprite);
+    SERIAL_READ_IMAGE_SET(s, mgr, buf, m_greyChipz);
 
-    SERIAL_READ_FRAME(s, mgr, buf, idx, m_frame);
+    SERIAL_READ_FRAME(s, mgr, buf, idx, m_menuBarImage);
 
     SERIAL_READ_FRAME(s, mgr, buf, idx, m_buttonFrame[0]);
 

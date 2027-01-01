@@ -59,14 +59,14 @@ public:
     i32 m_unitIndex;
     i32 m_screenX;
     i32 m_screenY;
-    CImage* m_frame;
+    CImage* m_menuBarImage;
 
     ActionOptionButtonState m_buttonState[2];
     CImage* m_buttonFrame[2];
     PickupType m_buttonIcon[2];
     b32 m_active;
-    CImageSet* m_normChipSprite;
-    CImageSet* m_highChipSprite;
-    CImageSet* m_greyChipSprite;
+    CImageSet* m_normChipz;
+    CImageSet* m_highChipz;
+    CImageSet* m_greyChipz;
     b32 m_loaded;
 };
