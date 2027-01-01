@@ -160,6 +160,7 @@ i32 CAniCycle::Wait() {
     return 0;
 }
 
+// @early-stop
 RVA(0x000ab310, 0x18d)
 CSingleFrameMessage::CSingleFrameMessage(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");

@@ -167,6 +167,7 @@ void CRollingBall::BuildStateMap() {
     CRollingBall::m_stateMap[id] = static_cast<CActHandler>(&CRollingBall::Idle);
 }
 
+// @early-stop
 RVA(0x000b0140, 0xba8)
 i32 CRollingBall::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
@@ -611,6 +612,7 @@ void CSpotLight::BuildStateMap() {
     CSpotLight::m_stateMap[id2] = static_cast<CActHandler>(&CSpotLight::Stop);
 }
 
+// @early-stop
 RVA(0x000b1af0, 0x318)
 i32 CSpotLight::Idle() {
     if (!g_gameReg->IsEasyMode()) {
@@ -668,6 +670,7 @@ i32 CSpotLight::Idle() {
     return 0;
 }
 
+// @early-stop
 RVA(0x000b1ee0, 0x11d)
 i32 CSpotLight::Stop() {
     if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {

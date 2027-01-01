@@ -341,6 +341,7 @@ b32 CGruntzStatusBar::HitTestCollapsedSprite(i32 screenX, i32 screenY) {
     return true;
 }
 
+// @early-stop
 RVA(0x000fe910, 0xc30)
 b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
     CStatusBarItem* item = GetItemByPoint(screenX, screenY);
@@ -1556,6 +1557,7 @@ void CGruntzStatusBar::UnPause() {
     m_gameplayControlsDisabled = false;
 }
 
+// @early-stop
 RVA(0x00102250, 0x1de4)
 b32 CGruntzStatusBar::AddSelectedTabItems() {
     CWap* world = m_world;

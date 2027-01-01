@@ -172,6 +172,7 @@ i32 CActionOptions::Refresh() {
     return 1;
 }
 
+// @early-stop
 RVA(0x000094c0, 0x131)
 i32 CActionOptions::Draw() {
     if (!m_active) {

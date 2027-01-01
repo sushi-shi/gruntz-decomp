@@ -420,6 +420,7 @@ CBoomerang::CBoomerang(CDynamic* owner) : CProjectile(owner) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 }
 
+// @early-stop
 RVA(0x000e0690, 0x1a9)
 b32 CBoomerang::Init(
     i32 weaponType,

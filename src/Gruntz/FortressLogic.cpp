@@ -193,6 +193,7 @@ i32 CGruntStartingPoint::Idle() {
     return 0;
 }
 
+// @early-stop
 RVA(0x0003e520, 0x1fd)
 CGruntCreationPoint::CGruntCreationPoint(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
