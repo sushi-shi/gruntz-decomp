@@ -48,8 +48,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-DATA(0x002bf674)
-b32 g_logicTypesRegistered;
+DATA(0x0021ab14)
+i32 g_wwdObjIdCounter = 1;
 
 RVA(0x001504d0, 0x6c)
 void CSprite::SetImageFrameByName(const char* name, i32 frame) {

@@ -38,12 +38,6 @@
 
 #include <new>
 
-DATA(0x0021ab14)
-i32 g_wwdObjIdCounter = 1;
-DATA(0x0021ab20)
-b32 g_soundEnabled = true;
-DATA(0x0021ab24)
-i32 g_soundVolumePercent = 100;
 DATA(0x002bf3bc)
 u32 g_engineFrameDelta = 0;
 DATA(0x002bf3c0)

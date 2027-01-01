@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <Gruntz/EditTextDlg.h>
-
 #include <Ints.h>
 
 #include <fstream.h>

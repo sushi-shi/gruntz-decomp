@@ -4,6 +4,7 @@
 
 #include <Gruntz/LogicEventDispatch.h>
 
+#include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/SerialArchive.h>
@@ -55,6 +56,10 @@ RVA_DYNINIT(0x0016e790, 0xe, g_typeColl)
 RVA_DYNINIT(0x0016e7a0, 0x48, g_typeColl)
 DATA(0x002bf650)
 zDArray<CString> g_typeColl(0x7d0, 0x7da);
+DATA(0x0021aea8)
+i32 g_typeCounter = ACT_ID_FIRST;
+DATA(0x002bf674)
+b32 g_logicTypesRegistered = false;
 
 RVA(0x0016e7f0, 0x1cf)
 i32 CUserLogic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {

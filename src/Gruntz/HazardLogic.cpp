@@ -762,9 +762,6 @@ b32 CSpotLight::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     return true;
 }
 
-DATA(0x0021aea8)
-i32 g_typeCounter = ACT_ID_FIRST;
-
 // @early-stop
 RVA(0x000b23a0, 0x3f8)
 CKitchenSlime::CKitchenSlime(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {

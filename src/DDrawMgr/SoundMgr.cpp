@@ -16,6 +16,11 @@
 #include <Utils/MapTyped.h>
 #include <Wap32/WapObjInline.h>
 
+DATA(0x0021ab20)
+b32 g_soundEnabled = true;
+DATA(0x0021ab24)
+i32 g_soundVolumePercent = VOLUME_PCT_MAX;
+
 RVA(0x00157a80, 0x51)
 i32 CSoundMgr::BindSoundStream(b32 allowUnavailable) {
     CWap* mgr = GetWorld();

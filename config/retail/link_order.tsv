@@ -80,8 +80,8 @@
 60	lightfx	0x0009cdc0	0x0009d7f0	cmdline	Gruntz	8	thunk(8),xcu:734
 61	lightmgr	0x0009dad0	0x0009dcf1	cmdline	Gruntz	3	thunk(3),xcu:746
 62	loadgamemenu	0x0009dff0	0x0009e64c	cmdline	Gruntz	4	thunk(4),xcu:757
-63	mapmgr	0x0009e700	0x0009fe39	cmdline	Gruntz	27	thunk(26),xcu:768
-64	menustate	0x0009fe50	0x000a0e57	cmdline	Gruntz	17	thunk(17)
+63	mapmgr	0x0009e700	0x0009fb1d	cmdline	Gruntz	27	thunk(26)
+64	menustate	0x0009fe50	0x000a0e57	cmdline	Gruntz	17	thunk(17),xcu:768
 65	mainmenubuilder	0x000a1190	0x000a29dd	cmdline	Gruntz	2	thunk(1),xcu:780
 66	lightfxrender	0x000a32c0	0x000a972a	cmdline	Gruntz	23	thunk(23),xcu:792
 67	visualandmarkerlogic	0x000a9a40	0x000aedb9	cmdline	Gruntz	55	thunk(55),xcu:803

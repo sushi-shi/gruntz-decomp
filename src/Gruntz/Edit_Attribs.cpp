@@ -2,10 +2,9 @@
 
 #include <rva.h>
 
-#include <Gruntz/EditTextDlg.h>
-
 #include <ButeMgr/ButeMgr.h>
 #include <Gruntz/ActReg.h>
+#include <Gruntz/EditTextDlg.h>
 #include <Ints.h>
 
 #include <fstream.h>

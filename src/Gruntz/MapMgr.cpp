@@ -7,36 +7,15 @@
 #include <Globals.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellInline.h>
 #include <Gruntz/MapClipInline.h>
-#include <Gruntz/MenuState.h>
 #include <Gruntz/SerialArchive.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
 
 #include <stdlib.h>
 #include <string.h>
-
-RVA_DYNINIT(0x0009fb20, 0x5, N)
-RVA_DYNINIT(0x0009fb40, 0x1a, N)
-RVA_DYNINIT(0x0009fb70, 0x5, NE)
-RVA_DYNINIT(0x0009fb90, 0x1a, NE)
-RVA_DYNINIT(0x0009fbc0, 0x5, E)
-RVA_DYNINIT(0x0009fbe0, 0x1f, E)
-RVA_DYNINIT(0x0009fc10, 0x5, SE)
-RVA_DYNINIT(0x0009fc30, 0x1a, SE)
-RVA_DYNINIT(0x0009fc60, 0x5, S)
-RVA_DYNINIT(0x0009fc80, 0x1f, S)
-RVA_DYNINIT(0x0009fcb0, 0x5, SW)
-RVA_DYNINIT(0x0009fcd0, 0x1f, SW)
-RVA_DYNINIT(0x0009fd00, 0x5, W)
-RVA_DYNINIT(0x0009fd20, 0x1f, W)
-RVA_DYNINIT(0x0009fd50, 0x5, NW)
-RVA_DYNINIT(0x0009fd70, 0x17, NW)
-RVA_DYNINIT(0x0009fda0, 0x5, None)
-RVA_DYNINIT(0x0009fdc0, 0x1a, None)
 
 RVA(0x0009e700, 0xd)
 CPathList::CPathList() {
@@ -666,8 +645,3 @@ i32 CMapMgr::Load(CArchiver* ar) {
     }
     return 1;
 }
-
-RVA_DYNINIT(0x0009fdf0, 0x5, g_versionRect)
-RVA_DYNINIT(0x0009fe10, 0x29, g_versionRect)
-DATA(0x00245cc8)
-CRect g_versionRect(5, 453, 635, 478);
