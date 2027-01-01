@@ -1659,7 +1659,7 @@ done:
 
 // @early-stop
 RVA(0x0006f2f0, 0x5248)
-CDirection __stdcall FindDetourStep(
+CDirection CGruntMgr::FindDetourStep(
     CGrunt* grunt,
     i32 goalX,
     i32 goalY,

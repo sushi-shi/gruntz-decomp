@@ -33,6 +33,8 @@ class CWap;
 class CDirectSoundBuffer;
 class CSprite;
 class CActionOptions;
+class CDirection;
+GZ_ENUM_FORWARD(GruntDirection);
 
 class CGruntPuddle;
 
@@ -204,6 +206,17 @@ public:
     b32 MoveUnitTo(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY, i32 arrivalAction);
 
     void CheckExitLevel(i32 x, i32 y, const RECT* tileExtents);
+
+    CDirection FindDetourStep(
+        CGrunt* grunt,
+        i32 goalX,
+        i32 goalY,
+        i32 unusedX,
+        i32 unusedY,
+        GruntDirection dir,
+        CPoint* pCell,
+        i32* pFlags
+    );
 
     CGrunt* FindGruntAtPoint(
         i32 worldX,

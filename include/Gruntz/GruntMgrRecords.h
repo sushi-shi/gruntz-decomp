@@ -23,15 +23,4 @@ GZ_ENUM_CONST_END(GruntHitExtents)
 class CGruntPuddle;
 class CGrunt;
 
-CDirection __stdcall FindDetourStep(
-    CGrunt* grunt,
-    i32 goalX,
-    i32 goalY,
-    i32 unusedX,
-    i32 unusedY,
-    GruntDirection dir,
-    CPoint* pCell,
-    i32* pFlags
-);
-
 #endif // GRUNTZ_GRUNTMGR_RECORDS_H
