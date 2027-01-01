@@ -22,6 +22,7 @@ import tempfile
 import tomllib
 
 from gruntz.clean.lexer import clean_source
+from gruntz.tool.cl import CLOCK
 
 TEMPLATE = 'scripts/gruntz/clean/project/'
 MARKER = '.gruntz-source-export'
@@ -32,13 +33,12 @@ PARTS = {
     'scripts/gruntzbuild/linker.py': (
         'scripts/gruntz/graph/link.py',
         ('QSORT_DLL', 'LINKER_DIR', '_pe', '_file_offset', 'import_slot', 'bind_import',
-         'era_qsort_linker', 'frozen_clock'),
-        """The linker as it ran in 1998: a copy of link.exe and a clock that stands still.
+         'era_qsort_linker'),
+        """The linker as it ran in 1998: a copy of link.exe.
 
 link.exe sorts with the `qsort` of its host's MSVCRT.DLL and leaves ties, so
 the order of the import tables depends on that function. The copy takes it
-from a small DLL built out of the toolchain's own LIBCMT.LIB. It also stamps
-the image with the present time, unless its clock is frozen."""),
+from a small DLL built out of the toolchain's own LIBCMT.LIB."""),
     'scripts/gruntzbuild/pch.py': (
         'scripts/gruntz/graph/pch.py', ('AUTO', 'create_flags', 'use_flags'),
         """The compiler flags that make and use a precompiled header."""),
@@ -48,8 +48,6 @@ the image with the present time, unless its clock is frozen."""),
 NAMES_IN_FRONT = 'config/exact/names-in-front.tsv'
 TOLD_COMPILER = ('scripts/gruntz/names_in_front/compiler.py',
                  'scripts/gruntzbuild/names_in_front.py')
-#: The second in the PE header of retail's GRUNTZ.EXE: 1998-12-05 00:26:55 UTC.
-LINK_SECOND = 912817615
 #: What rva.h is without the annotations. It stays a header of its own: cl 5.0
 #: counts every header file it opens among the names in front of a function, so
 #: with the integer types included directly some functions compile differently.
@@ -135,7 +133,7 @@ def link_plan(files, manifest, names):
     place_preludes(line, [(Path(f'{prelude_object(project, row)}.obj'), row['object_after'])
                           for project, row in manifest.get('pch', {}).items()
                           if row.get('object_after') in stems])
-    return {'time': LINK_SECOND,
+    return {'time': CLOCK,
             'objects': [path.stem for path in line.cmdline],
             'libraries': [{'name': library.name,
                            **({'members': [path.stem for path in members]} if members else {})}

@@ -77,7 +77,7 @@ from pathlib import Path
 
 from gruntz.core.paths import BUILD, REPO
 from gruntz.tool import ToolError
-from gruntz.tool.wine import era_tool, run, winepath
+from gruntz.tool.wine import era_tool, frozen_clock, run, winepath
 
 #: The DLL the candidate's linker takes `qsort` from, and where it is kept.
 QSORT_DLL = "qsort50.dll"
@@ -427,24 +427,6 @@ def link_second(image: bytes) -> int:
     if image[pe:pe + 4] != b"PE\0\0":
         raise ValueError("not a PE image")
     return struct.unpack_from("<I", image, pe + 8)[0]
-
-
-def frozen_clock(second: int) -> dict[str, str]:
-    """What to add to a process's environment so that its wall clock stands
-    still at `second` (UTC); a ToolError when the shell has no libfaketime.
-
-    Only the wall clock: Wine waits on the monotonic one, and the times of
-    files stay their own."""
-    import datetime
-    import os
-    library = os.environ.get("GRUNTZ_FAKETIME_LIB")
-    if not library or not Path(library).is_file():
-        raise ToolError("GRUNTZ_FAKETIME_LIB names no libfaketime - run inside "
-                        "`nix develop`")
-    at = datetime.datetime.fromtimestamp(second, datetime.timezone.utc)
-    return {"LD_PRELOAD": library, "TZ": "UTC",
-            "FAKETIME": at.strftime("%Y-%m-%d %H:%M:%S"),
-            "FAKETIME_DONT_FAKE_MONOTONIC": "1", "NO_FAKE_STAT": "1"}
 
 
 def retail_clock() -> dict[str, str]:

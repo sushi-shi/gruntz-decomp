@@ -15,6 +15,12 @@ repo-local include/ and vendor/<sdk>/ dirs are passed as /I so
 `#include <Module/Foo.h>` and the vendored SDK headers resolve. Wine spews
 unrelated noise and can return a non-cl exit code, so the success signal is
 the produced .obj, never the return code alone.
+
+AN OBJECT IS A FUNCTION OF THE SOURCE. cl writes the second of the compile
+into the name of an unnamed namespace, so its clock stands at CLOCK; and it
+orders vtables and type records by addresses that the length of every path
+moves (docs/vc5/comdat-order.md), so the checkout is always drive G:
+(gruntz.worktree) and the temporary files always go to wine.TEMP.
 """
 
 from __future__ import annotations
@@ -24,7 +30,11 @@ from pathlib import Path
 
 from gruntz.core.paths import INCLUDE, VENDOR
 from gruntz.tool import ToolError
-from gruntz.tool.wine import era_tool, run, winepath
+from gruntz.tool.wine import boot, era_tool, frozen_clock, run, winepath
+
+#: Where cl's clock stands: the second in the PE header of retail's
+#: GRUNTZ.EXE, 1998-12-05 00:26:55 UTC.
+CLOCK = 912817615
 
 
 def repo_include_flags() -> list[str]:
@@ -46,9 +56,11 @@ def compile(src: Path | str, out: Path | str, flags: list[str], *,
     out.unlink(missing_ok=True)
 
     cl_exe = era_tool("cl.exe")
-    argv = ["wine", str(cl_exe), *repo_include_flags(),
+    argv = ["env", *(f"{k}={v}" for k, v in frozen_clock(CLOCK).items()),
+            "wine", str(cl_exe), *repo_include_flags(),
             *[f"/I{winepath(d)}" for d in extra_includes],
             *flags, f"/Fo{winepath(out)}", winepath(src)]
+    boot()
     output, rc = run(argv, cwd=out.parent, timeout=timeout, success=out)
     if not out.exists():
         tail = "\n".join(output.strip().splitlines()[-12:]) or "(cl said nothing)"

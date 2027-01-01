@@ -13,6 +13,7 @@ from __future__ import annotations
 import os
 import shutil
 import signal
+import struct
 import subprocess
 import tempfile
 from pathlib import Path
@@ -75,16 +76,17 @@ def prefix() -> Path:
     return Path(os.environ.get("WINEPREFIX") or Path.home() / ".wine")
 
 
-#: {the prefix: [(a drive's directory, "G:")]}, the longest directory first.
-_drives: dict[Path, list[tuple[str, str]]] = {}
+#: {(dosdevices, its time stamp): [(a drive's directory, "G:")]}, the longest
+#: directory first.
+_drives: dict[tuple[Path, int], list[tuple[str, str]]] = {}
 
 
 def drives() -> list[tuple[str, str]]:
     """The drive letters of the prefix, read from its dosdevices links."""
-    here = prefix()
+    links = prefix() / "dosdevices"
+    here = links, links.stat().st_mtime_ns if links.is_dir() else 0
     if here not in _drives:
         found = []
-        links = here / "dosdevices"
         for link in links.iterdir() if links.is_dir() else ():
             if len(link.name) == 2 and link.name[1] == ":" and link.name[0].isalpha():
                 target = os.path.realpath(link)
@@ -121,6 +123,52 @@ def ensure_wineserver() -> None:
     if ws:
         subprocess.run([ws, "-p60"], check=False, stdin=subprocess.DEVNULL,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def server_pid() -> int | None:
+    """The process that holds the lock of the prefix's server, if one runs."""
+    import fcntl
+    place, flock = prefix().stat(), "@hhqqi0q"
+    lock = Path(f"/tmp/.wine-{os.getuid()}",
+                f"server-{place.st_dev:x}-{place.st_ino:x}", "lock")
+    try:
+        with lock.open("rb+") as held:
+            kind, _whence, _start, _length, pid = struct.unpack(flock, fcntl.fcntl(
+                held, fcntl.F_GETLK, struct.pack(flock, fcntl.F_WRLCK, 0, 0, 0, 0)))
+    except OSError:
+        return None
+    return pid if kind != fcntl.F_UNLCK else None
+
+
+def boot() -> None:
+    """Have the prefix's session started by a program whose clock runs. The
+    first program of a server starts the services, and under `frozen_clock`
+    they wait for ever. Costs nothing when this server has done it."""
+    ensure_wineserver()
+    stamp, server = prefix() / ".booted", server_pid()
+    if server and stamp.is_file() and stamp.read_text() == str(server):
+        return
+    subprocess.run([require("winepath"), "-w", "/"], check=False,
+                   stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                   stderr=subprocess.DEVNULL)
+    stamp.write_text(str(server_pid()))
+
+
+def frozen_clock(second: int) -> dict[str, str]:
+    """What to add to a process's environment so that its wall clock stands
+    still at `second` (UTC); a ToolError when the shell has no libfaketime.
+
+    Only the wall clock: Wine waits on the monotonic one, and the times of
+    files stay their own."""
+    import datetime
+    library = os.environ.get("GRUNTZ_FAKETIME_LIB")
+    if not library or not Path(library).is_file():
+        raise ToolError("GRUNTZ_FAKETIME_LIB names no libfaketime - run inside "
+                        "`nix develop`")
+    at = datetime.datetime.fromtimestamp(second, datetime.timezone.utc)
+    return {"LD_PRELOAD": library, "TZ": "UTC",
+            "FAKETIME": at.strftime("%Y-%m-%d %H:%M:%S"),
+            "FAKETIME_DONT_FAKE_MONOTONIC": "1", "NO_FAKE_STAT": "1"}
 
 
 def shutdown_wineserver() -> None:
@@ -176,6 +224,10 @@ def run(argv: list[str], *, cwd: Path | None = None,
 
 _ENV_KEY = (r"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control"
             r"\Session Manager\Environment")
+#: Where cl writes the files it hands from pass to pass. Wine's default has
+#: the name of the user in it, and its length reaches some objects
+#: (docs/vc5/comdat-order.md). Wine takes TMP from the registry only.
+TEMP = r"C:\windows\temp"
 
 
 def _reg(*args: str, capture: bool = False) -> subprocess.CompletedProcess:
@@ -206,8 +258,11 @@ def configured() -> bool:
     """
     try:
         text = (prefix() / "system.reg").read_text(errors="replace")
+        user = (prefix() / "user.reg").read_text(errors="replace")
         wanted = _wanted_environment()
     except (OSError, ToolError):
+        return False
+    if '"TMP"="' + TEMP.replace("\\", "\\\\") + '"' not in user:
         return False
     section = text.partition("Session Manager\\\\Environment]")[2].partition("\n[")[0]
     held = {}
@@ -241,7 +296,7 @@ def ensure_link_deps() -> None:
 
 def init_prefix(force: bool = False) -> None:
     """Boot the prefix and set PATH/INCLUDE/LIB in the wine registry so era
-    tools find binaries/headers/libs. DX6 comes FIRST in INCLUDE/LIB: VC5
+    tools find binaries/headers/libs, and TMP. DX6 comes FIRST in INCLUDE/LIB: VC5
     ships DirectX 3-era DDRAW.H/DPLAY.H which would shadow the DX6 SDK's
     (IID_IDirectPlay4A would not resolve)."""
     place = prefix()
@@ -272,6 +327,8 @@ def init_prefix(force: bool = False) -> None:
              "/d", f"{vc_bin};{cur_path}", "/f")
     _reg("add", _ENV_KEY, "/v", "INCLUDE", "/t", "REG_SZ", "/d", include, "/f")
     _reg("add", _ENV_KEY, "/v", "LIB", "/t", "REG_SZ", "/d", lib, "/f")
+    _reg("add", r"HKEY_CURRENT_USER\Environment", "/v", "TMP", "/t", "REG_SZ",
+         "/d", TEMP, "/f")
     ensure_link_deps()
 
 

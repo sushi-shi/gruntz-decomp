@@ -32,8 +32,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 from gruntzbuild import linker, pch
 from gruntzbuild.tool import ToolError, cl, import_library, link, rc
-from gruntzbuild.tool.wine import (era_tool, init_prefix, run, shutdown_wineserver,
-                                   verify_prefix, winepath)
+from gruntzbuild.tool.wine import (era_tool, frozen_clock, init_prefix, run,
+                                   shutdown_wineserver, verify_prefix, winepath)
 
 #: import library -> the variable that names the vendor's own DLL (flake.nix)
 VENDOR_DLLS = {'mss32.lib': 'GRUNTZ_MSS32', 'smackw32.lib': 'GRUNTZ_SMACKW32'}
@@ -43,9 +43,8 @@ DRIVE = 'g:'
 LINK_ERRORS = ('LNK4006', 'LNK2005', 'LNK2001', 'LNK2019')
 
 
-def prepare_compiler(clock):
-    """A Wine prefix of the project's own in which the project is drive G:, and
-    a clock that stands still for every compiler run."""
+def prepare_compiler():
+    """A Wine prefix of the project's own in which the project is drive G:."""
     init_prefix()
     drive = Path(os.environ['WINEPREFIX']) / 'dosdevices' / DRIVE
     if not drive.is_symlink() or Path(os.readlink(drive)) != ROOT:
@@ -55,8 +54,6 @@ def prepare_compiler(clock):
     seen = winepath(ROOT / 'build.json').lower()
     if seen != f'{DRIVE}\\build.json':
         raise ToolError(f'Wine sees the project at {seen}, not on drive {DRIVE}')
-    frozen = ['env', *(f'{name}={value}' for name, value in linker.frozen_clock(clock).items())]
-    cl.run = lambda argv, **options: run([*frozen, *argv], **options)
 
 
 def build_import_library(name, directory):
@@ -234,7 +231,7 @@ def link_game(project, objects, out):
     (out / 'GRUNTZ.ilk').unlink(missing_ok=True)
     output = link.link([f'@{winepath(response)}'], cwd=out, expect=[executable, symbols],
                        exe=linker.era_qsort_linker(),
-                       env=linker.frozen_clock(project['link']['time']))
+                       env=frozen_clock(project['link']['time']))
     (out / 'link.log').write_text(output)
     if any(code in output for code in LINK_ERRORS):
         raise ToolError(f'link reported duplicate or unresolved symbols:\n{output}')
@@ -259,7 +256,7 @@ def main(argv=None):
     build.mkdir(exist_ok=True)
     try:
         project = json.loads((ROOT / 'build.json').read_text())
-        prepare_compiler(project['link']['time'])
+        prepare_compiler()
         objects = compile_all(project, build, args.jobs, given)
         print(link_game(project, objects, build / 'linked' if given else build))
         return 0
