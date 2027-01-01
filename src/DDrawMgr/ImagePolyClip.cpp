@@ -20,7 +20,7 @@ static i32 s_texU = 0;
 DATA(0x002856f4)
 static i32 s_texV = 0;
 DATA(0x002856f8)
-static ClipVtx s_leftEdge[RASTER_ROW_COUNT];
+static ClipVtx s_leftEdge[RASTER_ROW_COUNT] = {0};
 DATA(0x002a16f8)
 static i16* s_texBase = NULL;
 DATA(0x002a16fc)
@@ -28,13 +28,13 @@ static i32 s_texUStep = 0;
 DATA(0x002a1700)
 static i32 s_texVStep = 0;
 DATA(0x002a1708)
-static ClipVtx s_clipOdd[CLIP_VERTEX_CAPACITY];
+static ClipVtx s_clipOdd[CLIP_VERTEX_CAPACITY] = {0};
 DATA(0x002a21f8)
-static ClipVtx s_clipEven[CLIP_VERTEX_CAPACITY];
+static ClipVtx s_clipEven[CLIP_VERTEX_CAPACITY] = {0};
 DATA(0x002a2ce8)
 static u8* s_destRow = NULL;
 DATA(0x002a2cf0)
-static ClipVtx s_rightEdge[RASTER_ROW_COUNT];
+static ClipVtx s_rightEdge[RASTER_ROW_COUNT] = {0};
 DATA(0x002becf0)
 static i32 s_texVMask = 0;
 DATA(0x002becf4)
