@@ -32,6 +32,8 @@ void* zPTree::insert(const char* s, void* d) {
             break;
         }
         branch = bit(s, p->index);
+        // Retail bug: stack holds 32 branches and the depth is not tested, so a tree of many
+        // similar names runs over it. add works the branches out again.
         *bp++ = branch;
         q = p->ptr(branch);
         if (q == NULL) {

@@ -73,6 +73,8 @@ zBitSet::zBitSet(const char* tokens, u32 minSize) : zErrHandling(&zBitSet::ceh) 
     }
 
     maxv = max(minSize, maxv);
+    // Retail bug: maxv is the highest bit and not the number of bits, so a set whose highest one is
+    // 32 or 64 gets one word too few and the last bit is written behind it.
     if (!fixup(maxv)) {
         goto oom;
     }

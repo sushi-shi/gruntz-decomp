@@ -12,6 +12,8 @@ erf_t zErrHandler::set_ef(void* o, erf_t f) {
     if (f != NULL && ndh >= MAX_DEDICATED) {
         return NULL;
     }
+    // Retail bug: srch is what sets slot. With an empty table slot still has its last value, and
+    // the handler goes to a place where it is not found.
     rv = ndh ? srch(o) : -1;
     if (rv == -1) {
         if (f == NULL) {
