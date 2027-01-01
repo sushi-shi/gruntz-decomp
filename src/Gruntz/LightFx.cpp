@@ -39,8 +39,7 @@ i32 LightFx(CDynamic* owner) {
 
 RVA(0x0009cf00, 0x1a5)
 CLightFx::CLightFx(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
-    m_shadeTableIndex = 2;
-    m_deleteWhenComplete = true;
+    SetShade(2, true);
 }
 RVA_DYNINIT(0x0009d120, 0xa, CLightFx::m_stateMap)
 RVA_DYNINIT(0x0009d140, 0x15, CLightFx::m_stateMap)
@@ -60,7 +59,6 @@ void CLightFx::BuildStateMap() {
     (CLightFx::m_stateMap[id]) = static_cast<i32 (CUserLogic::*)()>(&CLightFx::Idle);
 }
 
-// @early-stop
 RVA(0x0009d520, 0xfd)
 void CLightFx::Init(
     const char* imageSetName,
@@ -79,8 +77,7 @@ void CLightFx::Init(
         object->SetImageFrame(firstFrameIndex);
     }
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
-    m_shadeTableIndex = shadeTableIndex;
-    m_deleteWhenComplete = deleteWhenComplete;
+    SetShade(shadeTableIndex, deleteWhenComplete);
 
     CAni* node = FindAnimation(animationName);
     if (node != NULL) {
