@@ -28,11 +28,6 @@ class CDynamic;
 class CDynamicMgr;
 class CWap;
 
-struct LevelDims {
-    i32 m_w;
-    i32 m_h;
-};
-
 GZ_ENUM_CONST_BEGIN(LevelPlaneLayout)
     LEVEL_EXTENDED_PLANE_COUNT = 4
 GZ_ENUM_CONST_END(LevelPlaneLayout)
@@ -123,6 +118,30 @@ public:
     i32 ActivateObjects();
     i32 DeactivateObjects();
 
+    const SIZE
+    &GetDefaultActiveGridCellSize() const {
+        return m_defaultActiveGridCellSize;
+    }
+    const SIZE
+    &GetLargeActiveGridCellSize() const {
+        return m_largeActiveGridCellSize;
+    }
+    const SIZE
+    &GetSmallActiveGridCellSize() const {
+        return m_smallActiveGridCellSize;
+    }
+    const SIZE
+    &GetDefaultActiveRegionSize() const {
+        return m_defaultActiveRegionSize;
+    }
+    const SIZE
+    &GetLargeActiveRegionSize() const {
+        return m_largeActiveRegionSize;
+    }
+    const SIZE
+    &GetSmallActiveRegionSize() const {
+        return m_smallActiveRegionSize;
+    }
     CPlane* const& GetMainPlane() const {
         return m_mainPlane;
     }
@@ -243,13 +262,19 @@ public:
     char m_levelName[64];
     u32 m_checksum;
 
-    i32 m_defaultActiveGridCellSize[2];
-    i32 m_largeActiveGridCellSize[2];
-    i32 m_smallActiveGridCellSize[2];
+    SIZE
+    m_defaultActiveGridCellSize;
+    SIZE
+    m_largeActiveGridCellSize;
+    SIZE
+    m_smallActiveGridCellSize;
 
-    LevelDims m_defaultActiveRegionSize;
-    LevelDims m_largeActiveRegionSize;
-    LevelDims m_smallActiveRegionSize;
+    SIZE
+    m_defaultActiveRegionSize;
+    SIZE
+    m_largeActiveRegionSize;
+    SIZE
+    m_smallActiveRegionSize;
     WwdHeader m_header;
 };
 

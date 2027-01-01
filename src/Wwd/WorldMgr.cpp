@@ -91,18 +91,18 @@ b32 CWorldMgr::SetViewportRect(LevelCoordRect* viewport) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015d170, 0x73)
 void CWorldMgr::SetSpatialDefaults() {
-    m_defaultActiveGridCellSize[0] = 500;
-    m_defaultActiveGridCellSize[1] = 250;
-    m_largeActiveGridCellSize[0] = 1000;
-    m_largeActiveGridCellSize[1] = 1000;
-    m_smallActiveGridCellSize[0] = 250;
-    m_smallActiveGridCellSize[1] = 125;
-    m_defaultActiveRegionSize.m_w = 1600;
-    m_defaultActiveRegionSize.m_h = 1200;
-    m_largeActiveRegionSize.m_w = 2560;
-    m_largeActiveRegionSize.m_h = 1920;
-    m_smallActiveRegionSize.m_w = 768;
-    m_smallActiveRegionSize.m_h = 576;
+    m_defaultActiveGridCellSize.cx = 500;
+    m_defaultActiveGridCellSize.cy = 250;
+    m_largeActiveGridCellSize.cx = 1000;
+    m_largeActiveGridCellSize.cy = 1000;
+    m_smallActiveGridCellSize.cx = 250;
+    m_smallActiveGridCellSize.cy = 125;
+    m_defaultActiveRegionSize.cx = 1600;
+    m_defaultActiveRegionSize.cy = 1200;
+    m_largeActiveRegionSize.cx = 2560;
+    m_largeActiveRegionSize.cy = 1920;
+    m_smallActiveRegionSize.cx = 768;
+    m_smallActiveRegionSize.cy = 576;
 }
 
 RVA(0x0015d1f0, 0x87)

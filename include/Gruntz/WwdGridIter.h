@@ -43,6 +43,7 @@ struct WwdRegion : WwdGridNode {
 class CWwdGridIter : public CObject {
 public:
     CWwdGridIter();
+    virtual ~CWwdGridIter() OVERRIDE {}
     WwdRegion* Start(CWwdGrid* grid, b32 remove);
     WwdRegion* Init(CWwdGrid* grid, RECT rect, b32 remove);
     WwdRegion* GetNext();

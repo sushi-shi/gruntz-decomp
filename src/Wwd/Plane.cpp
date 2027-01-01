@@ -34,7 +34,6 @@
 #include <Wwd/VirtPage.h>
 #include <Wwd/WwdSpatialMgr.h>
 
-#include <new>
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
@@ -448,7 +447,6 @@ i32 CPlane::Prune() {
     return m_spatialMgr->Clear();
 }
 
-// @early-stop
 RVA(0x001628f0, 0x1fc)
 b32 CPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
     if (recordCursor == NULL) {
@@ -474,47 +472,17 @@ b32 CPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
     }
 
     SIZE
-    defaultCellSize;
-    SET_SIZE_COMPONENTS(
-        defaultCellSize,
-        level->m_defaultActiveGridCellSize[0],
-        level->m_defaultActiveGridCellSize[1]
-    );
+    defaultCellSize = level->GetDefaultActiveGridCellSize();
     SIZE
-    largeCellSize;
-    SET_SIZE_COMPONENTS(
-        largeCellSize,
-        level->m_largeActiveGridCellSize[0],
-        level->m_largeActiveGridCellSize[1]
-    );
+    largeCellSize = level->GetLargeActiveGridCellSize();
     SIZE
-    smallCellSize;
-    SET_SIZE_COMPONENTS(
-        smallCellSize,
-        level->m_smallActiveGridCellSize[0],
-        level->m_smallActiveGridCellSize[1]
-    );
+    smallCellSize = level->GetSmallActiveGridCellSize();
     SIZE
-    defaultRegionSize;
-    SET_SIZE_COMPONENTS(
-        defaultRegionSize,
-        level->m_defaultActiveRegionSize.m_w,
-        level->m_defaultActiveRegionSize.m_h
-    );
+    defaultRegionSize = level->GetDefaultActiveRegionSize();
     SIZE
-    largeRegionSize;
-    SET_SIZE_COMPONENTS(
-        largeRegionSize,
-        level->m_largeActiveRegionSize.m_w,
-        level->m_largeActiveRegionSize.m_h
-    );
+    largeRegionSize = level->GetLargeActiveRegionSize();
     SIZE
-    smallRegionSize;
-    SET_SIZE_COMPONENTS(
-        smallRegionSize,
-        level->m_smallActiveRegionSize.m_w,
-        level->m_smallActiveRegionSize.m_h
-    );
+    smallRegionSize = level->GetSmallActiveRegionSize();
 
     m_spatialMgr = new CWwdSpatialMgr;
     if (m_spatialMgr->Init(
@@ -782,26 +750,11 @@ void CPlane::UpdateActiveRegionSizes() {
     }
 
     SIZE
-    defaultSize;
+    defaultSize = level->GetDefaultActiveRegionSize();
     SIZE
-    largeSize;
+    largeSize = level->GetLargeActiveRegionSize();
     SIZE
-    smallSize;
-    SET_SIZE_COMPONENTS(
-        defaultSize,
-        level->m_defaultActiveRegionSize.m_w,
-        level->m_defaultActiveRegionSize.m_h
-    );
-    SET_SIZE_COMPONENTS(
-        largeSize,
-        level->m_largeActiveRegionSize.m_w,
-        level->m_largeActiveRegionSize.m_h
-    );
-    SET_SIZE_COMPONENTS(
-        smallSize,
-        level->m_smallActiveRegionSize.m_w,
-        level->m_smallActiveRegionSize.m_h
-    );
+    smallSize = level->GetSmallActiveRegionSize();
     m_spatialMgr->SetDefaultRegionSize(defaultSize);
     m_spatialMgr->SetLargeRegionSize(largeSize);
     m_spatialMgr->SetSmallRegionSize(smallSize);

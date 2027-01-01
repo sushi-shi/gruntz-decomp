@@ -3099,18 +3099,18 @@ void CGruntzMgr::RecomputeViewScale() {
     i32 width = viewport.right - viewport.left + 1;
     i32 height = viewport.bottom - viewport.top + 1;
 
-    level->m_defaultActiveRegionSize.m_w = static_cast<i32>(static_cast<float>(width) * 1.4f);
-    level->m_defaultActiveRegionSize.m_h = static_cast<i32>(static_cast<float>(height) * 1.4f);
+    level->m_defaultActiveRegionSize.cx = static_cast<i32>(static_cast<float>(width) * 1.4f);
+    level->m_defaultActiveRegionSize.cy = static_cast<i32>(static_cast<float>(height) * 1.4f);
     level->MainPlaneNotify();
 
     level = World()->GetLevel();
-    level->m_largeActiveRegionSize.m_w = static_cast<i32>(static_cast<float>(width) * 5.3f);
-    level->m_largeActiveRegionSize.m_h = static_cast<i32>(static_cast<float>(height) * 5.3f);
+    level->m_largeActiveRegionSize.cx = static_cast<i32>(static_cast<float>(width) * 5.3f);
+    level->m_largeActiveRegionSize.cy = static_cast<i32>(static_cast<float>(height) * 5.3f);
     level->MainPlaneNotify();
 
     level = World()->GetLevel();
-    level->m_smallActiveRegionSize.m_w = static_cast<i32>(static_cast<float>(width) * 1.12f);
-    level->m_smallActiveRegionSize.m_h = static_cast<i32>(static_cast<float>(height) * 1.12f);
+    level->m_smallActiveRegionSize.cx = static_cast<i32>(static_cast<float>(width) * 1.12f);
+    level->m_smallActiveRegionSize.cy = static_cast<i32>(static_cast<float>(height) * 1.12f);
     level->MainPlaneNotify();
 
     level = World()->GetLevel();
