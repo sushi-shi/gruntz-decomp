@@ -1776,8 +1776,8 @@ i32 CGrunt::SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
         } else {
             if (m_wwdObject->GetAnimationCursor().GetAnimation() != AT(m_poseIdle, GRUNT_IDLE1)) {
                 SetAni(AT(m_poseIdle, GRUNT_IDLE1), false);
-                i32 idleDelay = static_cast<i32>(g_buteMgr.GetDword("Grunt", "IdleDelay", 30000));
                 animationChanged = true;
+                i32 idleDelay = static_cast<i32>(g_buteMgr.GetDword("Grunt", "IdleDelay", 30000));
                 m_idleDelayTiming.Start(GetRandom(20000, idleDelay));
             }
         }
