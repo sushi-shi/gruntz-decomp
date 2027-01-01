@@ -184,14 +184,18 @@ Costs and budgets are those of `gruntz walls inline-trace`.
   inline are flat or give the old peak of 98.18. `ExpandNeighbor` 0x09f010
   (91.95): retail keeps `closed` in a register and `gCost` in memory; the order
   of the locals only makes it worse.
+- `UpdateDiagonals` 0x082030 (90.17): retail leaves `this` in ECX and spills it
+  late; ours copies it to EDX at the top. The neighbour macro in place of the
+  written out block gives 89.16. `FindPathWithEndpointOverrides` 0x081e10
+  (90.28): retail keeps the goal cell in memory and tests the occupied flag
+  after it is masked; six other orders of the saved values are worse.
 - Read but not worked on: `CMapMgr::Init` 0x09ea60, `CGruntzMapMgr::Init`
   0x0810f0 and `ComputeCellFlags` 0x077790 (the last two differ in the same
-  neighbour loop of `BrickzNeighborMacros.h`, to be looked at as one),
-  `ExplodeBomb` 0x07b440 and `GetClosestFriendlyGrunt` 0x077f80.
+  neighbour loop, to be looked at as one), `ExplodeBomb` 0x07b440 and
+  `GetClosestFriendlyGrunt` 0x077f80.
 - Not worked on: `OnMouseMove` 0x078a50 beyond its object lookup (three later
-  builds have a second version, six instructions differ), `WireTileSwitchLogic`
-  0x06c130, `UpdateDiagonals` 0x082030 and `FindPathWithEndpointOverrides`
-  0x081e10.
+  builds have a second version, six instructions differ) and
+  `WireTileSwitchLogic` 0x06c130.
 
 ## Useful elsewhere
 
