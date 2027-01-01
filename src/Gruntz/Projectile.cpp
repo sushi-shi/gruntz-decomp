@@ -707,21 +707,18 @@ void CTimeBomb::BuildStateMap() {
     m_stateMap[id] = static_cast<CActHandler>(&CTimeBomb::Idle);
 }
 
-// @early-stop
 RVA(0x000e1b90, 0x23d)
 CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
-    m_object->SetSortKey(SORTKEY_PROJECTILE);
+    GetOwnObject()->SetSortKey(SORTKEY_PROJECTILE);
     SetImageSetByName("GAME_TIMEBOMB");
     SET_ANIMATION_ACT("A");
-    i32 fuseMs = m_object->m_damage;
-    m_previousAnimation = m_wwdObject->m_animationCursor.GetAnimation();
-    if (fuseMs > 0) {
-        m_wwdObject->SetAnimationByName("GAME_TIMEBOMBFAST", false);
-        m_phaseTimer.Start(m_object->m_damage);
+    if (m_object->GetDamage() > 0) {
+        SwitchAnimationByName("GAME_TIMEBOMBFAST", false);
+        m_phaseTimer.Start(m_object->GetDamage());
         m_fastPhase = true;
     } else {
-        m_wwdObject->SetAnimationByName("GAME_TIMEBOMBSLOW", false);
+        SwitchAnimationByName("GAME_TIMEBOMBSLOW", false);
         m_phaseTimer.Start(g_buteMgr.GetDword("Projectile", "TimeBombSlowTime", 4000));
         m_fastPhase = false;
     }
