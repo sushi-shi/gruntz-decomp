@@ -142,12 +142,8 @@ b32 CGrunt::UpdateToolThief() {
                             seekable = false;
                         }
                         if (seekable) {
-                            Coord candidateTile(
-                                candidate->GetScreenTileX(),
-                                candidate->GetScreenTileY()
-                            );
-                            i32 dx = candidateTile.m_x - GetScreenTileX();
-                            i32 dy = candidateTile.m_y - GetScreenTileY();
+                            i32 dx = ScreenTile(candidate).m_x - ScreenTile(this).m_x;
+                            i32 dy = ScreenTile(candidate).m_y - ScreenTile(this).m_y;
                             i32 distance = abs(SQR(dx)) + abs(SQR(dy));
                             if (distance < best && distance <= SQR(m_defenderRadius)) {
                                 best = distance;
