@@ -15,7 +15,6 @@
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/MapClipInline.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Wap32/TileGeometry.h>

@@ -8,6 +8,7 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/FinishLevelReason.h>
+#include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAreaEffectKind.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntEntranceMode.h>
@@ -22,7 +23,6 @@
 #include <Ints.h>
 #include <Wwd/AnimationEventCode.h>
 
-class CGrunt;
 class CWarlord;
 class CDynamic;
 
@@ -182,8 +182,16 @@ public:
         m_cameraTrackingActive = true;
         AddCameraSprite();
     }
-    void ClearCameraSprite();
-    void StopCameraTracking();
+    void ClearCameraSprite() {
+        if (m_cameraSprite != NULL) {
+            m_cameraSprite->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+            m_cameraSprite = NULL;
+        }
+    }
+    void StopCameraTracking() {
+        ClearCameraSprite();
+        m_cameraTrackingActive = false;
+    }
 
     b32 StepOffTile(CGrunt* g, Coord px);
 
@@ -348,14 +356,20 @@ public:
     Coord* FirstSelectedUnitId() {
         return static_cast<Coord*>(m_selectedUnitIds.GetHead());
     }
-    inline b32 GivePickup(
+    b32 GivePickup(
         i32 playerIndex,
         i32 unitIndex,
         PickupType type,
         b32 fresh,
         i32 param,
         b32 countStats
-    );
+    ) {
+        CGrunt* grunt = UnitAt(playerIndex, unitIndex);
+        if (grunt == NULL || !grunt->IsEntranceCommitted()) {
+            return false;
+        }
+        return grunt->SetAcquireItem(IDX(type), fresh, 0, param, countStats);
+    }
     CDynamicMgr* GetDynamicMgr() {
         if (m_world->GetDynamicMgr() == NULL) {
             return NULL;

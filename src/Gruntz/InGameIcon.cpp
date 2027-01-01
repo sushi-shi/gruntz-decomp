@@ -23,7 +23,6 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
-#include <Gruntz/GruntMgrPickupInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InGameText.h>
 #include <Gruntz/LogicFnTable.h>

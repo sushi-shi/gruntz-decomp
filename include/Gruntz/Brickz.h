@@ -380,4 +380,113 @@ inline i32 CMapMgr::IsCellClear(i32 x, i32 y) {
     return CellFlagsAt(x, y) == 0;
 }
 
+RVA(0x00075a90, 0x27)
+inline b32 IsCellPassable(i32 flags, i32 blockedMask, i32 passableMask) {
+    i32 blocked = blockedMask & flags;
+    if (blocked & BRICKZ_CELL_OCCUPIED) {
+        return false;
+    }
+    if (blocked && !(passableMask & flags)) {
+        return false;
+    }
+    return true;
+}
+
+#define CAN_ENTER_CELL(cellFlags, blockedMask, passableMask)                                       \
+    (!((cellFlags) & (blockedMask) & BRICKZ_CELL_OCCUPIED)                                         \
+     && (!((cellFlags) & (blockedMask)) || ((cellFlags) & (passableMask))))
+
+inline b32 CMapMgr::CanStepBetween(
+    i32 sourceX,
+    i32 sourceY,
+    i32 targetX,
+    i32 targetY,
+    i32 blockedMask,
+    i32 passableMask
+) const {
+    if (sourceX == targetX && sourceY == targetY) {
+        return true;
+    }
+    if (static_cast<u32>(targetX) >= m_width || static_cast<u32>(targetY) >= m_height) {
+        return false;
+    }
+    BrickzCell** rows = m_rows;
+    BrickzCell* target = &rows[targetY][targetX];
+    if (!CAN_ENTER_CELL(target->m_flags, blockedMask, passableMask)) {
+        return false;
+    }
+    BrickzCell* source = &rows[sourceY][sourceX];
+    i32 dx = targetX - sourceX;
+    i32 dy = targetY - sourceY;
+    if (dx != 0 && dy != 0) {
+        if (dx > 0 && dy > 0) {
+            BrickzCell* sourceRow = source + m_width;
+            BrickzCell* targetRow = target - m_width;
+            if (((source + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || ((target - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (targetRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
+                return false;
+            }
+        } else if (dx < 0 && dy > 0) {
+            BrickzCell* sourceRow = source + m_width;
+            BrickzCell* targetRow = target - m_width;
+            if (((source - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || ((target + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (targetRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
+                return false;
+            }
+        } else if (dx > 0 && dy < 0) {
+            BrickzCell* sourceRow = source - m_width;
+            BrickzCell* targetRow = target + m_width;
+            if (((source + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || ((target - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (targetRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
+                return false;
+            }
+        } else if (dx < 0 && dy < 0) {
+            BrickzCell* sourceRow = source - m_width;
+            BrickzCell* targetRow = target + m_width;
+            if (((source - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || ((target + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (targetRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+RVA(0x0002b340, 0xaa)
+inline void CMapMgr::SetClipRect(const RECT* src) {
+    CRect bounds(0, 0, m_width, m_height);
+    RECT clip;
+    if (src != NULL) {
+        clip = *src;
+        clip.right++;
+        clip.bottom++;
+    } else {
+        clip = CRect(0, 0, m_width, m_height);
+    }
+    RECT* dst = &m_bounds;
+    if (!IntersectRect(dst, &clip, &bounds)) {
+        *dst = clip;
+    }
+    m_gridW = dst->right - dst->left;
+    m_gridH = dst->bottom - dst->top;
+}
+
+inline i32 CMapMgr::InSearchBounds(i32 x, i32 y) const {
+    if (static_cast<u32>(x - m_bounds.left) >= static_cast<u32>(m_gridW)) {
+        return 0;
+    }
+    if (static_cast<u32>(y - m_bounds.top) >= static_cast<u32>(m_gridH)) {
+        return 0;
+    }
+    return 1;
+}
+
 #endif // GRUNTZ_BRICKZ_H

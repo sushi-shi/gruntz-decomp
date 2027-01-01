@@ -24,18 +24,6 @@ class CGruntPuddle;
 class CGrunt;
 struct Coord;
 
-RVA(0x00075a90, 0x27)
-inline b32 IsCellPassable(i32 flags, i32 blockedMask, i32 passableMask) {
-    i32 blocked = blockedMask & flags;
-    if (blocked & BRICKZ_CELL_OCCUPIED) {
-        return false;
-    }
-    if (blocked && !(passableMask & flags)) {
-        return false;
-    }
-    return true;
-}
-
 CDirection __stdcall FindDetourStep(
     CGrunt* grunt,
     i32 goalX,

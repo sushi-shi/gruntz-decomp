@@ -3,7 +3,6 @@
 
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/MapClipInline.h>
 
 inline i32 WeaponPriority(PickupType tool) {
     switch (tool) {

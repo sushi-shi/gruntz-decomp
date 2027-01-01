@@ -12,40 +12,6 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Plane.h>
 
-inline SIZE
-CGruntzMapMgr::GetGridSize() const {
-    SIZE
-    size;
-    size.cx = m_width;
-    size.cy = m_height;
-    return size;
-}
-
-inline i32 CGruntzMapMgr::OccupantAt(u32 x, u32 y) const {
-    if (x < m_width && y < m_height) {
-        return m_rows[y][x].m_occupantId;
-    }
-    return -1;
-}
-
-inline i32 CGruntzMapMgr::TileIdAt(u32 x, u32 y) const {
-    if (x < m_width && y < m_height) {
-        return m_rows[y][x].m_tileId;
-    }
-    return 0;
-}
-
-inline void CGruntzMapMgr::ReleaseCellOccupancy(i32 tileX, i32 tileY) {
-    CellFlagsAtUnchecked(tileX, tileY) &= BRICKZ_CELL_UNOCCUPIED_MASK;
-    m_rows[tileY][tileX].m_occupantId = -1;
-}
-
-inline void
-CGruntzMapMgr::AcquireCellOccupancy(i32 tileX, i32 tileY, i32 playerIndex, i32 unitIndex) {
-    CellFlagsAtUnchecked(tileX, tileY) |= BRICKZ_CELL_OCCUPIED;
-    m_rows[tileY][tileX].m_occupantId = (playerIndex << GRUNT_IDENTITY_PLAYER_SHIFT) | unitIndex;
-}
-
 static inline void TBombGridClear(CDynamic* obj) {
     CMapMgr* g = g_gameReg->GetMapMgr();
     i32 cy = obj->m_screenY >> TILE_SHIFT_PX;

@@ -123,7 +123,6 @@
 #include <Gruntz/Multi.h>
 #include <Gruntz/BootyState.h>
 #include <Gruntz/CreditsState.h>
-#include <Gruntz/GruntMgrPickupInline.h>
 
 #include <ddraw.h>
 #include <dplobby.h>

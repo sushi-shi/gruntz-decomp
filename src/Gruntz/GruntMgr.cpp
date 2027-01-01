@@ -37,7 +37,6 @@
 #include <Gruntz/GruntDirection.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntIdentity.h>
-#include <Gruntz/GruntMgrCameraInline.h>
 #include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>

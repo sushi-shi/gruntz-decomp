@@ -9,7 +9,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellInline.h>
-#include <Gruntz/MapClipInline.h>
 #include <Gruntz/SerialArchive.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
