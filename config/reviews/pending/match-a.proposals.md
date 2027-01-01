@@ -1,26 +1,20 @@
 # Proposals: lane match-a
 
-## The object lookup by id: sites left in other lanes' units
+## The object lookup by id: four sites left in other lanes' units
 
 `LookupObjectById` of `DynamicMgrLookupInline.h` is the inline behind every
 lookup in the registered map: retail has the same shape at all of them
 (`test eax,eax; je L; mov eax,[object]; L:`). All twelve sites of `GruntMgr.cpp`
-call it, none resisted, and `Load`, `Save` and `Update` are exact with it. Five
+call it, none resisted, and `Load`, `Save` and `Update` are exact with it. Four
 units still open-code it. Each was measured alone with `gruntz match <unit>
---try`, not applied:
+--try` on main at 55d038237, not applied, and nothing else in them moved:
 
 | function | now | with the call |
 | :-- | --: | --: |
 | `CPlay::OnUpdate` 0x0c8cf0 | 99.87 | 100 |
-| `CGrunt::FinishToobMoveAnimation` 0x065c20 | 98.22 | 100 |
 | `CInGameIcon::WaitingToRespawn` 0x098a90 | 99.96 | 100 |
 | `CLevelTimer::Update` 0x09bca0 | 98.81 | 99.98 |
-| `CGruntzMgr::OnCommand` 0x0862f0 | 99.33 | 99.47 |
-| `CGrunt::StepBehavior` 0x05d210 | 94.55 | 93.99 |
-
-`StepBehavior` has retail's shape at the lookup with it and loses elsewhere.
-`RandomizePlayerAssignments` (100 to 99.85) and `RectSegProbe` move without a
-statement of their own.
+| `CGruntzMgr::OnCommand` 0x0862f0 | 99.33 | 99.48 |
 
 The patch, to be formatted after it is applied:
 
@@ -65,10 +59,10 @@ The patch, to be formatted after it is applied:
                      if (warlord != NULL && warlord->m_logicRecord->m_userLogic != NULL) {
 --- a/src/Gruntz/GruntzMgr.cpp
 +++ b/src/Gruntz/GruntzMgr.cpp
-@@ -113,2 +113,3 @@
- #include <Wap/Dynamic.h>
+@@ -13,2 +13,3 @@
+ #include <DDrawMgr/DDrawShadeBlit.h>
 +#include <Wwd/DynamicMgrLookupInline.h>
- // The state and manager headers stand in retail's class-definition order: cl emits
+ #include <Wwd/PageMgr.h>
 @@ -1194,5 +1195,4 @@
              if (warlordId) {
 -                CDynamic* object = NULL;
@@ -79,10 +73,10 @@ The patch, to be formatted after it is applied:
                      CWarlord* warlord =
 --- a/src/Gruntz/InGameIcon.cpp
 +++ b/src/Gruntz/InGameIcon.cpp
-@@ -55,2 +55,3 @@
- #include <Wap32/TileGeometry.h>
-+#include <Wwd/DynamicMgrLookupInline.h>
+@@ -56,2 +56,3 @@
  #include <Wwd/Ani.h>
++#include <Wwd/DynamicMgrLookupInline.h>
+ #include <Wwd/LogicRecordEvent.h>
 @@ -597,5 +598,4 @@
          if (occupantId != 0) {
 -            CDynamic* occupant = NULL;
@@ -91,29 +85,6 @@ The patch, to be formatted after it is applied:
 +            CDynamic* occupant = LookupObjectById(g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById, occupantId);
 +            if (occupant != NULL) {
                  occupant->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
---- a/src/Gruntz/GruntBehavior.cpp
-+++ b/src/Gruntz/GruntBehavior.cpp
-@@ -245,10 +245,2 @@
- 
--static inline CDynamic* FindRegisteredObject(CDynamicMgr* group, i32 objectId) {
--    CDynamic* object = NULL;
--    if (!group->LookupRegisteredObject(objectId, object)) {
--        object = NULL;
--    }
--    return object;
--}
--
- static inline void ClipGruntSearch(const RECT* bounds) {
-@@ -312,3 +304,3 @@
-         if (objectId != 0) {
--            CDynamic* object = FindRegisteredObject(reg->World()->ChildGroup(), objectId);
-+            CDynamic* object = LookupObjectById(reg->World()->ChildGroup()->m_registeredGameObjectsById, objectId);
-             if (object == NULL) {
-@@ -2373,3 +2365,3 @@
-     if (objectId != 0) {
--        CDynamic* object = FindRegisteredObject(g_gameReg->World()->ChildGroup(), objectId);
-+        CDynamic* object = LookupObjectById(g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById, objectId);
-         if (object == NULL) {
 ```
 
 With them `CDynamicMgr::LookupRegisteredObject` has no user left and goes.
@@ -166,7 +137,8 @@ Costs and budgets are those of `gruntz walls inline-trace`.
   reversed guard and the sound without its local do not remove it.
 - `RessurectGruntzInRadius` 0x07be60 (91.97): retail loads `g_gameReg` twice in
   a row, for the player and for the game mode. A guarded getter on either does
-  not separate them here.
+  not separate them here. The tile centre as a constructed point makes it worse
+  (88.47), unlike in `MoveUnitTo`.
 - `SelectGruntzInRect` 0x078060 (90.24): retail forms the address of the
   plane's view rectangle and reads the plane again for the second corner. The
   corner accessors of `CRect`, a conversion through pointers and a guarded
