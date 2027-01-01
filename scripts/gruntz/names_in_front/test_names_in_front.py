@@ -139,7 +139,7 @@ class Searching(unittest.TestCase):
         self.assertEqual(function.best(), (99.9, (256, 0, 0)))
         self.assertEqual(verb.said("f", function, None),
                          "99.00, never exact, at most 99.90 with 40256 names in front and "
-                         "50000 made: f")
+                         "50000 made: f\n        see it with --try '40256:50000=f'")
 
     def test_what_is_saved_comes_back(self):
         function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b")
@@ -203,6 +203,11 @@ class Table(unittest.TestCase):
         for wrong in ("200=?f@@YAXXZ", "200:x=?f@@YAXXZ", "200:3"):
             with self.assertRaises(ValueError):
                 table.parsed(wrong)
+
+    def test_a_trial_can_tell_a_function_other_counts(self):
+        from gruntz.graph.trial import variant
+        one = variant("200:300=?g@@YAXXZ,/tmp/A.cpp")
+        self.assertEqual((one.told, one.source), ({"?g@@YAXXZ": Count(200, 300)}, Path("/tmp/A.cpp")))
 
     def test_a_renamed_or_moved_function_keeps_its_row(self):
         new = table.renewed(self.ROWS, {0x2000: ("eta", "?h@@YAXXZ")})

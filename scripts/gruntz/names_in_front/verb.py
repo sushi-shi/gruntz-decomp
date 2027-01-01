@@ -81,7 +81,9 @@ def said(name: str, function: search.Function, row: table.Row | None) -> str:
     best, point = function.best()
     return (f"{now:.2f}, never exact, at most {best:.2f}"
             + (f" with {told_as(function.told(point))}" if any(point) else " (as it is)")
-            + f": {name}")
+            + f": {name}"
+            + (f"\n        see it with --try '{table.told({name: function.told(point)})}'"
+               if any(point) else ""))
 
 
 def line(functions: dict[str, search.Function], rows: list[table.Row]) -> str:

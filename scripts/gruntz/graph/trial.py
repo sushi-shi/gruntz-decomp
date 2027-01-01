@@ -8,6 +8,8 @@ A trial (`--try`) replaces files of the tree, for this compile only:
     include/A/B.h=FILE         a header, in any unit that includes it
     src/A/B.cpp=FILE,include/A/B.h=FILE
                                several at once
+    51421:53236=FUNCTION       the unit as it is, with other counts of names told
+                               for one function (docs/tooling/names-in-front.md)
 
 Replaced headers lie in a folder that cl searches before include/. A header of
 the project's precompiled header gets an image of its own.
@@ -44,13 +46,18 @@ class Variant(NamedTuple):
     given: str                 # as it was written
     source: Path | None        # the unit's own source
     files: dict                # {path in the tree: the file in its place}
+    told: dict = {}            # {function: the counts of names it is told}
 
 
 def variant(text: str) -> Variant:
     """The type of a `--try` argument; ValueError says what is wrong."""
-    source, files = None, {}
+    from gruntz.names_in_front.table import parsed
+    source, files, told = None, {}, {}
     for part in text.split(","):
         place, sep, path = part.partition("=")
+        if sep and place.replace(":", "", 1).isdigit():
+            told.update(parsed(part))
+            continue
         if not sep:
             if source or not place:
                 raise ValueError(f"{text!r} names two sources for one unit")
@@ -67,7 +74,7 @@ def variant(text: str) -> Variant:
             raise ValueError(f"{part!r}: PLACE=FILE, where PLACE is a path of the "
                              "tree under include/ or src/")
         files[where.as_posix()] = Path(path)
-    return Variant(text, source, files)
+    return Variant(text, source, files, told)
 
 
 class Built(NamedTuple):
@@ -79,6 +86,7 @@ class Built(NamedTuple):
     object: Path               # as cl wrote it
     pch: tuple | None = None   # (header, image) it was compiled from
     beside: tuple = ()         # folders of the source's quoted includes
+    told: dict = {}            # {function: counts of names} its compiler is told
     names: dict = {}           # {name here: name of the build} of the functions
                                # that only their label pairs with retail's
 
@@ -167,7 +175,7 @@ def built(unit: str, work: Path, *, source: Path | None = None,
         with _searched_first(work / "include" if files else None):
             image = _image(unit, work, files, profile)
             compile_unit(compiled, out, flags, told=told, pch=image)
-            yield Built(unit, work, given, compiled, flags, out, image, beside)
+            yield Built(unit, work, given, compiled, flags, out, image, beside, told or {})
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -225,11 +233,11 @@ def tried(unit: str, one: Variant):
     from gruntz.graph import trial_names
     from gruntz.tool import ToolError
     source, headers = part_of(unit, one)
-    if source is None and not headers:
+    if source is None and not headers and not one.told:
         raise ToolError(f"{unit} reads none of {', '.join(one.files)}")
     try:
         with built(unit, SCRATCH / f"{unit}.{os.getpid()}", source=source, files=headers,
-                   told=names_in_front.told(unit), given=one.given) as made:
+                   told={**names_in_front.told(unit), **one.told}, given=one.given) as made:
             try:
                 made = made._replace(names=trial_names.names(made, one.files))
             except trial_names.Unreadable as error:
@@ -255,8 +263,9 @@ def _argument(text: str) -> Variant:
 #: The text of every verb's `--try`.
 HELP = ("compile FILE in place of the unit's source, or PLACE=FILE (such as "
         "include/Gruntz/Foo.h=/tmp/Foo.h) in place of a file of the tree; a comma "
-        "joins several files into one trial. Neither the tree nor the build "
-        "changes. Repeat it to compare trials")
+        "joins several files into one trial. NAMES:MADE=FUNCTION tells the "
+        "compiler other counts of names for one function. Neither the tree nor "
+        "the build changes. Repeat it to compare trials")
 
 
 def option(parser, what: str) -> None:

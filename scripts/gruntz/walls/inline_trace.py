@@ -353,22 +353,21 @@ def load(unit: str, *, refresh: bool = False) -> dict:
 def trial_flags(made, *, told: bool = True) -> list[str]:
     """Everything that a source `gruntz.graph.trial` has just built was compiled
     with: the precompiled header and, with `told`, the told back end too."""
-    from gruntz import names_in_front
     from gruntz.graph import pch
+    from gruntz.names_in_front.compiler import flag
     image = [] if made.pch is None else pch.ensure(made.unit) if made.pch[0] == pch.AUTO \
         else pch.use_flags(*made.pch)
-    return [*made.flags, *(names_in_front.cl_flags(made.unit) if told else []), *image]
+    return [*made.flags, *(flag(made.told) if told else []), *image]
 
 
 def compile_trial(made, **kinds) -> str:
     """The trace text of a trial; `kinds` are those of `compile_traced`. The
     traced compile has to reproduce the trial's own object."""
-    from gruntz import names_in_front
     from gruntz.tool import ToolError
     out = made.work / "trace" / f"{made.unit}.obj"
     out.parent.mkdir(exist_ok=True)
     text = compile_traced(made.source, trial_flags(made, told=False), out,
-                          told=names_in_front.told(made.unit), **kinds)
+                          told=made.told, **kinds)
     if _comparable(out.read_bytes()) != _comparable(made.object.read_bytes()):
         raise ToolError("the traced object differs from the untraced one")
     return text

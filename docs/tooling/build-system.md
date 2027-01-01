@@ -115,6 +115,7 @@ gruntz match play --try /tmp/Play.cpp                       # another source of 
 gruntz match play --try include/Gruntz/Foo.h=/tmp/Foo.h     # another header
 gruntz match --units play,multi --try include/Gruntz/Foo.h=/tmp/Foo.h
 gruntz match play --try src/Gruntz/Play.cpp=/tmp/Play.cpp,include/Gruntz/Foo.h=/tmp/Foo.h
+gruntz match actionoptions --try '59519:0=?Refresh@CActionOptions@@QAEHXZ'   # other counts of names told for a function
 ```
 
 `--try` compiles the unit into a scratch object, with its flags, precompiled

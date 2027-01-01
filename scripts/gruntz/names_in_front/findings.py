@@ -22,7 +22,9 @@ and {table.PERIOD} of names the back end made before it, and with both together:
   can say; leave it alone. Scores here are those without the row.
 - **Changes, never exact**: a count moves its code but none makes it retail's,
   so something else is wrong as well. Work from the best score: what still
-  differs there is not the count.
+  differs there is not the count. To see it, give `--try 'NAMES:MADE=FUNCTION'`
+  with the numbers of the last column to `gruntz match UNIT`, `gruntz walls
+  diagnose`, `semdiff`, `inline-trace` or `register-trace`.
 - **No count changes it**: the count is not its problem.
 """
 
@@ -54,7 +56,8 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
             elif function.changes():
                 best, point = function.best()
                 classes["change"].append([unit, f"`{name}`", now, f"{best:.2f}",
-                                          verb.told_as(function.told(point)) if any(point) else "as it is"])
+                                          "{}:{}".format(*function.told(point)) if any(point)
+                                          else "as it is"])
             else:
                 classes["still"].append([unit, f"`{name}`", now])
     total = sum(map(len, classes.values()))
