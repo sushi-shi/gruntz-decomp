@@ -46,47 +46,6 @@ RVA_DYNINIT(0x00115e80, 0x17, NW)
 RVA_DYNINIT(0x00115eb0, 0x5, None)
 RVA_DYNINIT(0x00115ed0, 0x1a, None)
 
-// @dead-code
-// Zero-ref: retail has no caller or address-taking reference.
-RVA(0x00115b60, 0x97)
-i32 DrawCenteredPageText(
-    CWap* world,
-    const CString* text,
-    RECT* bounds,
-    i32 useMessageFont,
-    b32 useFrontPage,
-    i32 red,
-    i32 green,
-    i32 blue
-) {
-    if (world == NULL) {
-        return 0;
-    }
-    CRenderSurface* renderSurface;
-    if (useFrontPage != false) {
-        renderSurface = world->GetDisplayBuffers()->GetFrontSurface();
-        if (renderSurface == NULL) {
-            return 0;
-        }
-    } else {
-        renderSurface = world->GetDisplayBuffers()->GetBackBuffer();
-        if (renderSurface == NULL) {
-            return 0;
-        }
-    }
-    CDDSurface* surface = renderSurface->GetSurface();
-    if (surface == NULL) {
-        return 0;
-    }
-
-    HDC hdc = NULL;
-    surface->GetDirectDrawSurface()->GetDC(&hdc);
-    g_gameReg->ChatLog()
-        ->DrawCenteredText(text, hdc, bounds, useMessageFont, red, green, blue, 1, 2, 3);
-    surface->GetDirectDrawSurface()->ReleaseDC(hdc);
-    return 1;
-}
-
 RVA(0x00115f00, 0x13)
 i32 CTriggerMgr::Init() {
     if (m_initialized != false) {

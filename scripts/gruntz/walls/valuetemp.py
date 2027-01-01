@@ -97,7 +97,7 @@ CONTROL = (("grunt", "?IsWithinReach@CGrunt@@QAEHHH@Z", 0x17C, "bt"),
 # positive: SaveScreenshot reaches its pair through a pointer read from a global,
 # which is the alias fact that keeps the store alive. It is at 100.00%, so both
 # sides carry it and this controls the walker, not the asymmetry.
-PROV_CONTROL = (("savescreenshot",
+PROV_CONTROL = (("tools",
                  "?SaveScreenshot@@YAHPAVCDDSurface@@PAVCRegMgr@@"
                  "PAVCGruntzMgr@@HHPADH@Z", 0x8C, "glob"),)
 LOOKBACK = 40

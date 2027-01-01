@@ -124,12 +124,6 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "savescreenshot"
-source = "src/Gruntz/SaveScreenshot.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
 unit = "sbi_menuitem"
 source = "src/Gruntz/SBI_MenuItem.cpp"
 flags = "cpp-rtti"
@@ -607,12 +601,6 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "savefrontbuffershot"
-source = "src/Gruntz/SaveFrontBufferShot.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
 unit = "commandmgr"
 source = "src/Gruntz/CommandMgr.cpp"
 flags = "cpp-rtti"
@@ -721,12 +709,6 @@ unit = "font"
 source = "src/Font/Font.cpp"
 flags = "cpp"
 pch = "auto"
-
-[[unit]]
-unit = "fonts"
-source = "src/Gruntz/Fonts.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
 
 [[unit]]
 unit = "fontconfig"
@@ -1238,8 +1220,8 @@ unit = "fadershape"
 source = "src/DDrawMgr/FaderShape.cpp"
 flags = "cpp"
 [[unit]]
-unit = "engstrrendertext"
-source = "src/Gruntz/EngStrRenderText.cpp"
+unit = "tools"
+source = "src/Gruntz/Tools.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1508,11 +1490,6 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "chainforward"
-source = "src/Gruntz/ChainForward.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-[[unit]]
 unit = "bitarray"
 source = "src/Utils/BitArray.cpp"
 flags = "cpp"
@@ -1521,12 +1498,6 @@ unit = "bitarraystream"
 source = "src/Utils/BitArrayStream.cpp"
 flags = "cpp"
 
-
-[[unit]]
-unit = "glyphstr"
-source = "src/Gruntz/GlyphStringDraw.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
 
 [[unit]]
 unit = "destructbutton"

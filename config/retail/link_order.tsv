@@ -155,13 +155,8 @@
 138	tilelogicpump	0x0010cb10	0x00110149	cmdline	Gruntz	39	thunk(39),xcu:1361
 139	tileswitchlogic	0x00110430	0x00114190	cmdline	Gruntz	50	thunk(50),xcu:1379
 140	toobspikez	0x00114480	0x00114bd7	cmdline	Gruntz	5	thunk(5),xcu:1390
-141	savefrontbuffershot	0x00114ec0	0x00114f3e	cmdline	Gruntz	2	thunk(2)
-142	chainforward	0x00114f50	0x00114fde	cmdline	Gruntz	2	thunk(2)
-143	savescreenshot	0x00114ff0	0x001151a3	cmdline	Gruntz	1	thunk(1)
-144	glyphstr	0x00115220	0x00115565	cmdline	Gruntz	5	thunk(5)
-145	fonts	0x00115810	0x0011591e	cmdline	Gruntz	2	thunk(2),xcu:1402
-146	engstrrendertext	0x00115930	0x00115abf	cmdline	Gruntz	1	thunk(1)
-147	triggermgr	0x00115b60	0x00118001	cmdline	Gruntz	27	thunk(27),xcu:1419
+141	tools	0x00114ec0	0x00115bf7	cmdline	Gruntz	14	thunk(14),xcu:1402
+147	triggermgr	0x00115f00	0x00118001	cmdline	Gruntz	26	thunk(26),xcu:1419
 148	namerecord	0x00118040	0x001182c3	cmdline	Gruntz	4	thunk(4)
 149	gameinfostring	0x001182f0	0x001185c1	cmdline	Gruntz	4	thunk(4)
 150	utils	0x00118930	0x00119309	cmdline	Gruntz	12	thunk(12),xcu:1430

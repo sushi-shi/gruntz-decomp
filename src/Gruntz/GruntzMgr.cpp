@@ -73,7 +73,7 @@
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/Resolution.h>
 #include <Gruntz/RezSync.h>
-#include <Gruntz/SaveFrontBufferShot.h>
+#include <Gruntz/Tools.h>
 #include <Gruntz/SaveMgr.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>

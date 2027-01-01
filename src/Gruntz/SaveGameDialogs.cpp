@@ -6,7 +6,6 @@
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DibMgr/DibMgr.h>
 #include <Enums.h>
-#include <Gruntz/ChainForward.h>
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/FontConfig.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -17,6 +16,7 @@
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SaveMgr.h>
 #include <Gruntz/SaveSlotCtrlId.h>
+#include <Gruntz/Tools.h>
 #include <Image/Image.h>
 #include <Io/GameSave.h>
 #include <RectMacros.h>

@@ -7,7 +7,6 @@
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <Enums.h>
-#include <Gruntz/ChainForward.h>
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/FontConfig.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -15,6 +14,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/QuestLevel.h>
+#include <Gruntz/Tools.h>
 #include <Image/Image.h>
 #include <Io/GameSave.h>
 #include <RegMgr/RegMgr.h>
