@@ -559,7 +559,7 @@ candidateFound:
     unit->SetDefenderPickupType(PICKUP_NONE);
     unit->SetDefenderQueuePosition(0);
     unit->ResetDwell();
-    unit->SetBlockedVoicePending(true);
+    unit->SetEnemyDetectVoicePending(true);
     return true;
 }
 
@@ -886,8 +886,8 @@ b32 CCompConAI::UpdateAllGruntz() {
                 m_triggerMgr->UseTool(
                     unit->GetPlayerIndex(),
                     unit->GetUnitIndex(),
-                    unit->LastTilePx().m_x,
-                    unit->LastTilePx().m_y
+                    unit->TilePx().m_x,
+                    unit->TilePx().m_y
                 );
                 return true;
             }
@@ -954,7 +954,7 @@ b32 CCompConAI::UpdateAllGruntz() {
 
             Coord* destination;
             i32 cell = m_tileGrid->CellFlagsAtUnchecked(next.m_x, next.m_y);
-            if (CanEnterCell(cell, unit->GetArrivalFlags(), unit->GetPassableMask())
+            if (CanEnterCell(cell, unit->GetBlockedMask(), unit->GetPassableMask())
                 && !(cell & BRICKZ_CELL_OCCUPIED) && !(cell & IDX(CELL_FLAG_REVEALED_POWERUP))) {
                 b32 allowed = true;
                 if (cell & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)) {
@@ -987,7 +987,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 }
                 destination = unit->GetTailCoord();
             }
-            unit->SetEntrancePx(
+            unit->SetDestinationPx(
                 TileCenterPixel(destination->m_x),
                 TileCenterPixel(destination->m_y)
             );
@@ -1176,16 +1176,16 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             }
             if (wingzOrToobGate && unit->GetAiState() != AISTATE_RETURN) {
                 if (GetRandom(4)) {
-                    EnterDefenderMode(unit, PICKUP_TOOB);
+                    QueueForTool(unit, PICKUP_TOOB);
                 } else {
-                    EnterDefenderMode(unit, PICKUP_WINGZ);
+                    QueueForTool(unit, PICKUP_WINGZ);
                 }
             }
             if (wingzGate) {
                 if (unit->GetAiState() == AISTATE_RETURN) {
                     goto returnZero;
                 }
-                EnterDefenderMode(unit, PICKUP_WINGZ);
+                QueueForTool(unit, PICKUP_WINGZ);
                 return false;
             }
             goto returnZero;
@@ -1196,7 +1196,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             if (unit->GetAiState() == AISTATE_RETURN) {
                 goto returnZero;
             }
-            EnterDefenderMode(unit, PICKUP_GAUNTLETZ);
+            QueueForTool(unit, PICKUP_GAUNTLETZ);
             return false;
         }
         if (pathHeadFlags & IDX(CELL_FLAG_REVEALED_POWERUP)) {
@@ -1207,7 +1207,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
                 if (unit->GetAiState() == AISTATE_RETURN) {
                     goto returnZero;
                 }
-                EnterDefenderMode(unit, PICKUP_SHOVEL);
+                QueueForTool(unit, PICKUP_SHOVEL);
                 return false;
             }
         }
@@ -1323,7 +1323,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
 
                 m_tileGrid->Clip(NULL);
                 Coord destination = *unit->GetTailCoord();
-                unit->SetEntrancePx(
+                unit->SetDestinationPx(
                     (destination.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
                     (destination.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
                 );
@@ -1722,7 +1722,7 @@ b32 CCompConAI::AcceptAlways(CGrunt*) {
 }
 
 RVA(0x0002c0a0, 0x78)
-b32 CCompConAI::EnterDefenderMode(CGrunt* unit, PickupType tool) {
+b32 CCompConAI::QueueForTool(CGrunt* unit, PickupType tool) {
     if (unit->GetAiState() == AISTATE_RETURN) {
         return true;
     }
@@ -2000,7 +2000,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         if (RouteToLinkedSwitch(g, first.m_x, first.m_y) != false) {
             return true;
         }
-        EnterDefenderMode(g, PICKUP_TOOB);
+        QueueForTool(g, PICKUP_TOOB);
     }
 
     if (maskFlags & IDX(CELL_FLAG_BREAKABLE)) {
@@ -2110,7 +2110,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         if (flag == false) {
             return true;
         }
-        EnterDefenderMode(g, PICKUP_GAUNTLETZ);
+        QueueForTool(g, PICKUP_GAUNTLETZ);
         return false;
     }
 
@@ -2126,7 +2126,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                 );
                 return false;
             }
-            EnterDefenderMode(g, PICKUP_SHOVEL);
+            QueueForTool(g, PICKUP_SHOVEL);
             return false;
         }
     }
@@ -2305,7 +2305,7 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied
     m_tileGrid->Clip(&box);
     ClaimTilesAround(unit, cell.m_x, cell.m_y, requireUnoccupied);
     if (g_battlezClaimSearchActive == false) {
-        cell = unit->EntrancePx();
+        cell = unit->DestinationPx();
         Coord entranceTile = ScreenTile(cell);
         b32 restoreEntrance =
             (m_tileGrid->CellFlagsAt(entranceTile.m_x, entranceTile.m_y) & IDX(CELL_FLAG_SWITCH))
@@ -2326,7 +2326,7 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied
             0
         );
         if (restoreEntrance) {
-            unit->SetEntrancePx(cell);
+            unit->SetDestinationPx(cell);
         }
     }
 
@@ -2444,11 +2444,11 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
                     unit->SetAiState(AISTATE_SEEK);
                     unit->SetRoutePassableMask(0);
                 }
-                if (unit->IsBlockedVoicePending() != false) {
+                if (unit->IsEnemyDetectVoicePending() != false) {
                     __int64 elapsed =
                         static_cast<__int64>(g_frameTime) - m_blockedVoiceTiming.GetStartTime();
                     if (elapsed >= m_blockedVoiceTiming.GetInterval()) {
-                        unit->SetBlockedVoicePending(false);
+                        unit->SetEnemyDetectVoicePending(false);
                         CDynamic* lvl = unit->GetSpriteObject();
 
                         RECT* hit = g_gameReg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect();
@@ -2472,7 +2472,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
         }
         return true;
     }
-    unit->SetBlockedVoicePending(true);
+    unit->SetEnemyDetectVoicePending(true);
     return false;
 }
 
@@ -2926,7 +2926,7 @@ b32 CCompConAI::IsCoordOccupied(CGrunt* selfUnit, i32 qx, i32 qy) {
                     }
                 }
             }
-            Coord entrance = ScreenTile(unit->EntrancePx());
+            Coord entrance = ScreenTile(unit->DestinationPx());
             if (entrance.m_x == qx && entrance.m_y == qy) {
                 return true;
             }
@@ -2946,7 +2946,7 @@ b32 CCompConAI::IsCoordOccupied(CGrunt* selfUnit, i32 qx, i32 qy) {
 
 // @early-stop
 RVA(0x00030730, 0x1da)
-b32 CCompConAI::ClaimCellFromRow(i32 intruderPlayer, i32 intruderUnit, i32, i32) {
+b32 CCompConAI::AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32, i32) {
     if (m_active == false) {
         return false;
     }
@@ -3060,7 +3060,7 @@ b32 CCompConAI::TryResurrectGruntAt(i32 tileX, i32 tileY) {
     unit->SetDefenderPickupType(PICKUP_NONE);
     unit->SetDefenderQueuePosition(0);
     unit->ResetDwell();
-    unit->SetBlockedVoicePending(true);
+    unit->SetEnemyDetectVoicePending(true);
     unit->SetBattlezTask(BZTASK_ADVANCE);
     return true;
 }
@@ -3165,7 +3165,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
 
                 unit->AppendCoords(list);
                 Coord* tail = unit->GetTailCoord();
-                unit->SetEntrancePx(
+                unit->SetDestinationPx(
                     (tail->m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
                     (tail->m_y << TILE_SHIFT_PX) + TILE_HALF_PX
                 );

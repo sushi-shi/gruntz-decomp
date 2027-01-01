@@ -3017,7 +3017,7 @@ void CGruntzStatusBar::UpdateNextItem() {
 
     if (m_nextItemImage) {
         if (moved) {
-            m_nextItemImage->SetBounds(CRect(
+            m_nextItemImage->SetRect(CRect(
                 m_nextItemRect.left + m_barRect.left,
                 m_nextItemRect.top + m_barRect.top,
                 m_nextItemRect.right + m_barRect.left,
@@ -3040,7 +3040,7 @@ b32 CGruntzStatusBar::SetFallingItem(i32 pickup, i32 barX, i32 barY) {
     m_fallingItemRect.right = barX + 0xc;
     m_fallingItemRect.bottom = barY + 0xc;
     if (m_fallingItemImage) {
-        m_fallingItemImage->SetBounds(CRect(
+        m_fallingItemImage->SetRect(CRect(
             m_fallingItemRect.left + m_barRect.left,
             m_fallingItemRect.top + m_barRect.top,
             m_fallingItemRect.right + m_barRect.left,
@@ -3078,7 +3078,7 @@ void CGruntzStatusBar::UpdateFallingItem() {
         if (m_fallingItemClock.Expired()) {
             OFFSET_RECT_Y_EDGES(m_fallingItemRect, pixelsPerStep, pixelsPerStep);
             if (m_fallingItemImage) {
-                m_fallingItemImage->SetBounds(CRect(
+                m_fallingItemImage->SetRect(CRect(
                     m_fallingItemRect.left + m_barRect.left,
                     m_fallingItemRect.top + m_barRect.top,
                     m_fallingItemRect.right + m_barRect.left,
@@ -3110,7 +3110,7 @@ b32 CGruntzStatusBar::ShredChip(i32 screenX, i32 screenY, i32 pickup) {
     }
 
     i32 clampedScreenX = screenX;
-    RECT conveyorRect = conveyorItem->GetBounds();
+    RECT conveyorRect = conveyorItem->GetRect();
     i32 minScreenX = conveyorRect.left + 0x1b;
     i32 conveyorRight = conveyorRect.right;
     if (screenX < minScreenX) {
@@ -3289,7 +3289,7 @@ b32 CGruntzStatusBar::SetNextItem() {
     m_nextItemState = NEXT_ITEM_IDLE;
     SetRect(&m_nextItemRect, 0x49, 0xd7, 0x61, 0xef);
     if (m_nextItemImage) {
-        m_nextItemImage->SetBounds(CRect(
+        m_nextItemImage->SetRect(CRect(
             m_nextItemRect.left + m_barRect.left,
             m_nextItemRect.top + m_barRect.top,
             m_nextItemRect.right + m_barRect.left,
@@ -3755,7 +3755,7 @@ b32 CFlyingWarpStone::Update(unsigned long dt) {
         WarpStoneFragment fragment = m_fragment;
         g_gameReg->GetGruntMgr()->AddWarpStoneFragment(fragment);
         m_owner->m_layoutLocked = false;
-        if (m_owner->GetDockState() != STATUSBAR_HIDDEN && m_owner->GetActiveTab() == TAB_GAME) {
+        if (m_owner->GetPos() != STATUSBAR_HIDDEN && m_owner->GetActiveTab() == TAB_GAME) {
             m_owner->RemoveAllItems(false);
             m_owner->RestoreAllItems();
         }

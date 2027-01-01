@@ -83,7 +83,7 @@ b32 CGrunt::UpdateObjectGuard() {
                 ATTACK_GRUNT(nearest);
                 break;
             }
-            if (m_inCombat == false && LastTilePx() == EntrancePx()) {
+            if (m_inCombat == false && TilePx() == DestinationPx()) {
                 Coord guarded = ScreenTile(m_defenderPx);
                 Coord tile = ScreenTile(m_lastTilePx);
                 if (tile.m_x < guarded.m_x && tile.m_y < guarded.m_y) {
@@ -91,7 +91,7 @@ b32 CGrunt::UpdateObjectGuard() {
                         m_lastTilePx.m_x + 2 * TILE_SIZE_PX,
                         m_lastTilePx.m_y,
                         0,
-                        GetArrivalFlags(),
+                        GetBlockedMask(),
                         1,
                         0
                     );
@@ -100,7 +100,7 @@ b32 CGrunt::UpdateObjectGuard() {
                         m_lastTilePx.m_x,
                         m_lastTilePx.m_y - 2 * TILE_SIZE_PX,
                         0,
-                        GetArrivalFlags(),
+                        GetBlockedMask(),
                         1,
                         0
                     );
@@ -109,7 +109,7 @@ b32 CGrunt::UpdateObjectGuard() {
                         m_lastTilePx.m_x,
                         m_lastTilePx.m_y + 2 * TILE_SIZE_PX,
                         0,
-                        GetArrivalFlags(),
+                        GetBlockedMask(),
                         1,
                         0
                     );
@@ -118,7 +118,7 @@ b32 CGrunt::UpdateObjectGuard() {
                         m_lastTilePx.m_x - 2 * TILE_SIZE_PX,
                         m_lastTilePx.m_y,
                         0,
-                        GetArrivalFlags(),
+                        GetBlockedMask(),
                         1,
                         0
                     );
@@ -142,7 +142,7 @@ b32 CGrunt::UpdateObjectGuard() {
                         target->m_lastTilePx.m_x,
                         target->m_lastTilePx.m_y,
                         0,
-                        GetArrivalFlags(),
+                        GetBlockedMask(),
                         1,
                         0
                     );
@@ -169,7 +169,7 @@ b32 CGrunt::UpdateObjectGuard() {
         case AISTATE_RETURN: {
             i32 postX = m_defenderPx.m_x - TILE_SIZE_PX;
             i32 postY = m_defenderPx.m_y - TILE_SIZE_PX;
-            MoveTo(postX, postY, 0, GetArrivalFlags(), 1, 0);
+            MoveTo(postX, postY, 0, GetBlockedMask(), 1, 0);
             if (m_object->m_screenX == postX && m_object->m_screenY == postY) {
                 m_aiState = AISTATE_SEEK;
                 break;

@@ -637,7 +637,7 @@ i32 CState::SetAssetGroupLoaded(
     if (loadAssets != 0) {
         if (m_world->GetImageRegistry()->HasWithPrefix("GRUNTZ_" + resourceGroup) == 0) {
             g_gameReg->GetVoiceMgr()->StopAll();
-            (static_cast<CGruntMgr*>(g_gameReg->GetGruntMgr()))->DestroyAllAnims();
+            (static_cast<CGruntMgr*>(g_gameReg->GetGruntMgr()))->StopLoopSounds();
             if (showLoadingText != 0) {
                 CString cs;
                 cs.LoadString(IDS_LOADING);

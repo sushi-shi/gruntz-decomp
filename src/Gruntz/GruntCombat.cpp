@@ -600,7 +600,7 @@ b32 CGrunt::ApplyCombatHitEffects(
     }
 
     if (m_arrivalPending == false) {
-        m_triggerMgr->ApplySwitch(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+        m_triggerMgr->StepOffTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
     }
     Coord oldTile = ScreenTile(LastTilePx());
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldTile.m_x, oldTile.m_y);
@@ -679,7 +679,7 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
 
     if (m_arrivalPending != false) {
         Coord pos = ScreenPos(m_object);
-        m_triggerMgr->WireTileSwitchLogic(this, pos.m_x, pos.m_y);
+        m_triggerMgr->StepOnTile(this, pos.m_x, pos.m_y);
         m_arrivalPending = false;
     }
     m_inCombat = true;

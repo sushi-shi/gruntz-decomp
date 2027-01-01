@@ -72,7 +72,7 @@ i32 CLightMgr::Init(CGruntzMgr* gameMgr, unsigned long owner) {
     if (!m_tables[9]) {
         return 0;
     }
-    SetShadeDescr(m_greyTable, SHADE_GREY_TABLE);
+    SetDefaultShadeTable(m_greyTable, SHADE_GREY_TABLE);
     return 1;
 }
 

@@ -831,7 +831,7 @@ b32 CDDSurface::SaveFile(char* path, FileImageFormat type, CFileImagePal* pal, b
     }
     switch (type) {
         case FMT_BMP:
-            return SaveBmp8(path, pal, append);
+            return SaveBmp(path, pal, append);
         default:
             return false;
     }
@@ -1362,7 +1362,7 @@ b32 CDDSurface::DecodeRun24(u8* src) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00141040, 0x36)
-b32 CDDSurface::RotateBlit(
+b32 CDDSurface::ScaleBlit(
     CDDSurface* src,
     i32* pivot,
     i32 destX,
@@ -1412,7 +1412,7 @@ b32 CDDSurface::StretchBlit(CDDSurface* src, RECT* srcRect, RECT* dstRect, i32 m
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00141200, 0x39)
-b32 CDDSurface::ScaleBlit(
+b32 CDDSurface::RotateBlit(
     CDDSurface* src,
     i32* pivot,
     i32 destX,

@@ -26,7 +26,7 @@ GZ_ENUM_CONST_BEGIN(PassableFlagsPreset)
         IDX(CELL_FLAG_SPECIAL | CELL_FLAG_ARROW | CELL_FLAG_SPIKES) | 0x18000000
 GZ_ENUM_CONST_END(PassableFlagsPreset)
 
-inline void CGrunt::ResetArrivalFlags() {
+inline void CGrunt::ResetBlockedMask() {
     if (m_aiType == AI_NONE) {
         m_arrivalFlags = ARRIVAL_FLAGS_PLAYER;
     } else if (m_aiType == AI_BATTLEZ_PATH) {
@@ -36,15 +36,15 @@ inline void CGrunt::ResetArrivalFlags() {
     }
 }
 
-inline void MarkQuestzArrival(CGrunt* grunt) {
+inline void BlockQuestzExitArea(CGrunt* grunt) {
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         grunt->m_arrivalFlags |= IDX(CELL_FLAG_EXIT_AREA);
     }
 }
 
 inline void CGrunt::ResetToyMovement() {
-    ResetArrivalFlags();
-    MarkQuestzArrival(this);
+    ResetBlockedMask();
+    BlockQuestzExitArea(this);
     m_passableMask = 0;
 }
 

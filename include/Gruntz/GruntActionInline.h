@@ -84,7 +84,7 @@ inline void CGrunt::ApplyPendingPickup() {
 
 inline void CGrunt::SettleTubeMove() {
     Coord center = ScreenPos(m_object);
-    Coord saved = LastTilePx();
+    Coord saved = TilePx();
     center.m_x = (center.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
     center.m_y = (center.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
     i32 redo = 1;
@@ -103,7 +103,7 @@ inline void CGrunt::SettleTubeMove() {
 
 inline void CGrunt::SettleKnockback() {
     SnapForward(1);
-    m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+    m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
 }
 
 inline bool CGrunt::SettleActiveKnockback() {

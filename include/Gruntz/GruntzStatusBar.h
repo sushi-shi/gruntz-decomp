@@ -221,7 +221,7 @@ public:
     RECT* GetBarRect() {
         return &m_barRect;
     }
-    StatusBarDock GetDockState() const {
+    StatusBarDock GetPos() const {
         return m_position;
     }
     StatusBarTab GetActiveTab() const {

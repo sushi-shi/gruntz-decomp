@@ -200,21 +200,21 @@ b32 CDDSurface::InitRes(CDirectDrawMgr* manager, char* resourceName, i32 surface
 }
 
 RVA(0x00144350, 0x5f)
-b32 CDDSurface::SaveBmp8(char* path, CFileImagePal* pal, b32 append) {
+b32 CDDSurface::SaveBmp(char* path, CFileImagePal* pal, b32 append) {
     switch (m_bitDepth) {
         case BPP_RGB_24:
             return SaveBmp24(path, pal, append);
         case BPP_RGB_16:
             return SaveBmp16(path, pal, append);
         case BPP_PALETTED_8:
-            return SaveBmp(path, pal, append);
+            return SaveBmp8(path, pal, append);
         default:
             return false;
     }
 }
 
 RVA(0x001443b0, 0x284)
-b32 CDDSurface::SaveBmp(const char* path, CFileImagePal* pal, b32 append) {
+b32 CDDSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }

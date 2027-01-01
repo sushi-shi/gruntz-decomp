@@ -85,7 +85,7 @@ b32 CSBI_WellGoo::Init(
         SetImageShadeMode(m_topImage, SHADE_PAL_16);
         SetImageShadeTable(m_topImage, shadeTable);
 
-        SetRect(&rc, 0, 0, m_frame->GetWidth() - 1, m_frame->GetHeight() - 1);
+        ::SetRect(&rc, 0, 0, m_frame->GetWidth() - 1, m_frame->GetHeight() - 1);
         m_fillSourceRect = rc;
 
         m_centerX = m_rect.left + ((m_rect.right - m_rect.left) >> 1) + 1;

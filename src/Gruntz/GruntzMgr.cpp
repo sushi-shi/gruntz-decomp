@@ -2377,7 +2377,7 @@ b32 CGruntzMgr::SetVideoResolution(i32 width, i32 height, b32 save) {
                     play->RestoreViewport();
                     if (play->m_statusBar != NULL) {
                         play->m_statusBar->m_displayHeight = m_modeSize.cy;
-                        if (play->m_statusBar->GetDockState() == STATUSBAR_DOCK_RIGHT) {
+                        if (play->m_statusBar->GetPos() == STATUSBAR_DOCK_RIGHT) {
                             play->m_statusBar->GoLeft();
                             play->m_statusBar->GoRight();
                             DisplayMessage(
@@ -2387,7 +2387,7 @@ b32 CGruntzMgr::SetVideoResolution(i32 width, i32 height, b32 save) {
                             );
                             return false;
                         }
-                        if (play->m_statusBar->GetDockState() == STATUSBAR_DOCK_LEFT) {
+                        if (play->m_statusBar->GetPos() == STATUSBAR_DOCK_LEFT) {
                             play->m_statusBar->GoRight();
                             play->m_statusBar->GoLeft();
                         }
@@ -2416,10 +2416,10 @@ b32 CGruntzMgr::SetVideoResolution(i32 width, i32 height, b32 save) {
         play->RestoreViewport();
         if (play->m_statusBar != NULL) {
             play->m_statusBar->m_displayHeight = height;
-            if (play->m_statusBar->GetDockState() == STATUSBAR_DOCK_RIGHT) {
+            if (play->m_statusBar->GetPos() == STATUSBAR_DOCK_RIGHT) {
                 play->m_statusBar->GoLeft();
                 play->m_statusBar->GoRight();
-            } else if (play->m_statusBar->GetDockState() == STATUSBAR_DOCK_LEFT) {
+            } else if (play->m_statusBar->GetPos() == STATUSBAR_DOCK_LEFT) {
                 play->m_statusBar->GoRight();
                 play->m_statusBar->GoLeft();
             }
@@ -2680,7 +2680,7 @@ b32 CGruntzMgr::Pause(b32 pauseGame, b32 pauseMusic) {
     if (IsSoundEnabled()) {
         m_worldSounds->Restart();
         if (m_triggerMgr && IsSoundEnabled()) {
-            m_triggerMgr->DestroyAllAnims();
+            m_triggerMgr->StopLoopSounds();
         }
     }
     m_curState->UnPause();
@@ -3323,7 +3323,7 @@ i32 CGruntzMgr::DoDialog(const char* tmpl, DLGPROC dlgProc, b32 notify) {
         GetVoiceMgr()->StopAll();
     }
     if (m_triggerMgr && IsSoundEnabled()) {
-        m_triggerMgr->DestroyAllAnims();
+        m_triggerMgr->StopLoopSounds();
     }
     if (m_world) {
         if (notify && m_curState && m_curState->GetType() != GAMESTATE_MENU) {
@@ -3369,7 +3369,7 @@ i32 CGruntzMgr::RunMfcDialog(CDialog* dlg, b32 notify) {
         GetVoiceMgr()->StopAll();
     }
     if (m_triggerMgr && IsSoundEnabled()) {
-        m_triggerMgr->DestroyAllAnims();
+        m_triggerMgr->StopLoopSounds();
     }
     if (m_world) {
         if (notify && m_curState && m_curState->GetType() != GAMESTATE_MENU) {

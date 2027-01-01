@@ -80,14 +80,14 @@ b32 CGrunt::UpdateTimeBombz() {
                                 targetTile.m_x,
                                 targetTile.m_y,
                                 0,
-                                GetArrivalFlags(),
+                                GetBlockedMask(),
                                 1,
                                 0
                             )) {
                             m_passableMask |=
                                 IDX(CELL_FLAG_GAUNTLET_BRICK) | IDX(CELL_FLAG_BREAKABLE);
                             Coord retryTile = ScreenTile(enemy);
-                            MoveToTile(retryTile.m_x, retryTile.m_y, 0, GetArrivalFlags(), 1, 0);
+                            MoveToTile(retryTile.m_x, retryTile.m_y, 0, GetBlockedMask(), 1, 0);
                             m_passableMask &=
                                 ~(IDX(CELL_FLAG_GAUNTLET_BRICK) | IDX(CELL_FLAG_BREAKABLE));
                         }
@@ -141,7 +141,7 @@ b32 CGrunt::UpdateTimeBombz() {
                         && static_cast<u32>(row) < g_gameReg->GetMapMgr()->GetHeight()) {
                         i32 flags = grid->CellFlagsAt(col, row);
                         if ((flags & BRICKZ_BLOCKED_MASK) == 0) {
-                            if (MoveToTile(col, row, 0, GetArrivalFlags(), 1, 0)) {
+                            if (MoveToTile(col, row, 0, GetBlockedMask(), 1, 0)) {
                                 m_aiState = AISTATE_COOLDOWN;
                                 ResetDwell();
                                 g_gameReg->GetMapMgr()->Clip(NULL);

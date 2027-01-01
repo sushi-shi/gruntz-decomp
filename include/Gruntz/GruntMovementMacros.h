@@ -31,8 +31,8 @@
     AttackGrunt(                                                                                   \
         target->GetPlayerIndex(),                                                                  \
         target->GetUnitIndex(),                                                                    \
-        target->LastTilePx().m_x,                                                                  \
-        target->LastTilePx().m_y                                                                   \
+        target->TilePx().m_x,                                                                      \
+        target->TilePx().m_y                                                                       \
     )
 
 #define COMMIT_HIT_AND_RUN_ATTACK(target)                                                          \

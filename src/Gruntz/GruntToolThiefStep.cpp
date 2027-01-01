@@ -112,7 +112,7 @@ b32 CGrunt::UpdateToolThief() {
             }
             if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
                 Coord targetTile = ScreenTile(enemy);
-                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
+                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
                     if (m_blockedVoicePending != false) {
                         PlayVoiceInView(VOICE_ENEMYDETECT);
                         m_blockedVoicePending = false;
@@ -160,7 +160,7 @@ b32 CGrunt::UpdateToolThief() {
             if (bestUnit != -1) {
                 m_arrivalCell.m_x = bestUnit;
                 Coord targetTile = ScreenTile(g_gameReg->GetGruntMgr()->UnitAt(0, bestUnit));
-                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
+                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                 }
             }
@@ -168,7 +168,7 @@ b32 CGrunt::UpdateToolThief() {
         }
     } else if (m_aiState == AISTATE_SEEK && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
         Coord targetTile = ScreenTile(g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x));
-        MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0);
+        MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0);
         ResetDwell();
     }
     return true;

@@ -69,7 +69,7 @@ DATA_MESSAGE_MAP(0x001e8d10, 0x001e8d18)
 BEGIN_MESSAGE_MAP(CBattlezDlgColors, CDialog)
     ON_WM_MEASUREITEM()
     ON_WM_DRAWITEM()
-    ON_LBN_DBLCLK(CTRL_COLOR_LIST, CBattlezDlgColors::OnOkCommand)
+    ON_LBN_DBLCLK(CTRL_COLOR_LIST, CBattlezDlgColors::OnDblclkColorList)
 END_MESSAGE_MAP()
 
 RVA(0x00017ae0, 0x20)
@@ -95,6 +95,6 @@ void CBattlezDlgColors::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
 }
 
 RVA(0x00017d40, 0x8)
-void CBattlezDlgColors::OnOkCommand() {
+void CBattlezDlgColors::OnDblclkColorList() {
     OnOK();
 }

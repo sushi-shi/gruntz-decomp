@@ -189,7 +189,7 @@ protected:
     void OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis);
 
 public:
-    void OnOkCommand();
+    void OnDblclkColorList();
 
     class CGruntzMgr* m_gameManager;
     i32 m_slotIndex;

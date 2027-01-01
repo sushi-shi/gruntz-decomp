@@ -1526,7 +1526,7 @@ void CDDrawShadeBlit::ConvertRowDoubleMirrored(u8* dst, u8* src, i32 count, i32 
 }
 
 RVA(0x0014dcf0, 0xa0)
-void SetShadeDescr(CShadeTable* v, ShadeMode mode) {
+void SetDefaultShadeTable(CShadeTable* v, ShadeMode mode) {
     switch (mode) {
         case SHADE_DST_BY_SRC:
             s_dstBySrcShadeTable = v;

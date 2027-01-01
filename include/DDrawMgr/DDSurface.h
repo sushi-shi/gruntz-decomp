@@ -136,10 +136,10 @@ public:
     void Unlock();
 
     i32 SaveFile(char* buf, FileImageFormat type, CFileImagePal* pal, i32 flag);
-    b32 SaveBmp8(char* path, CFileImagePal* pal, b32 append);
+    b32 SaveBmp(char* path, CFileImagePal* pal, b32 append);
     void Clear(i32 white);
 
-    b32 SaveBmp(const char* path, CFileImagePal* pal, b32 append);
+    b32 SaveBmp8(const char* path, CFileImagePal* pal, b32 append);
     b32 SaveBmp16(char* path, CFileImagePal* pal, b32 append);
     b32 SaveBmp24(const char* path, CFileImagePal* pal, b32 append);
 
@@ -169,7 +169,7 @@ public:
 
     void FlipVertical();
 
-    i32 RotateBlit(
+    i32 ScaleBlit(
         CDDSurface* src,
         i32* pivot,
         i32 destX,
@@ -178,7 +178,7 @@ public:
         i32 mode,
         i32 colorkey
     );
-    i32 ScaleBlit(
+    i32 RotateBlit(
         CDDSurface* src,
         i32* pivot,
         i32 destX,

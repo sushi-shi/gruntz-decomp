@@ -96,7 +96,7 @@ b32 CGrunt::UpdateShovelz() {
         }
         if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
             Coord targetTile = ScreenTile(enemy);
-            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
+            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
                 if (m_blockedVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_blockedVoicePending = false;
@@ -143,7 +143,7 @@ b32 CGrunt::UpdateShovelz() {
                     );
                     StopGrunt(1, 1);
                 } else {
-                    MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetArrivalFlags(), 1, 0);
+                    MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetBlockedMask(), 1, 0);
                 }
             }
             grid->Clip(NULL);

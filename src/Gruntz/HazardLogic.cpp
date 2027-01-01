@@ -212,8 +212,8 @@ i32 CRollingBall::Idle() {
     }
 
     if (IsObjectAt(m_object, m_target)) {
-        g_gameReg->GetGruntMgr()->WireTileSwitchLogic(NULL, m_target.m_x, m_target.m_y);
-        g_gameReg->GetGruntMgr()->ApplySwitch(NULL, m_target.m_x, m_target.m_y);
+        g_gameReg->GetGruntMgr()->StepOnTile(NULL, m_target.m_x, m_target.m_y);
+        g_gameReg->GetGruntMgr()->StepOffTile(NULL, m_target.m_x, m_target.m_y);
 
         i32 tileX = m_target.m_x >> TILE_SHIFT_PX;
         i32 tileY = m_target.m_y >> TILE_SHIFT_PX;

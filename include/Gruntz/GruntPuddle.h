@@ -60,6 +60,6 @@ public:
     i32 m_colorIndex;
 };
 
-i32 CellTargetable(i32 col, i32 row);
+i32 IsPuddleAt(i32 col, i32 row);
 
 #endif // GRUNTZ_GRUNTZ_CGRUNTPUDDLE_H

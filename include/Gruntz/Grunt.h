@@ -250,13 +250,13 @@ public:
     b32 IsAtSavedScreenPos();
 
     RVA(0x000759e0, 0x18)
-    Coord EntrancePx() {
+    Coord DestinationPx() {
         return m_entrancePx;
     }
-    void SetEntrancePx(const Coord& pixels) {
+    void SetDestinationPx(const Coord& pixels) {
         m_entrancePx = pixels;
     }
-    void SetEntrancePx(i32 pixelX, i32 pixelY) {
+    void SetDestinationPx(i32 pixelX, i32 pixelY) {
         m_entrancePx.Set(pixelX, pixelY);
     }
 
@@ -264,7 +264,7 @@ public:
         return m_colorIndex;
     }
 
-    Coord LastTilePx() {
+    Coord TilePx() {
         return m_lastTilePx;
     }
 
@@ -314,10 +314,10 @@ public:
 
     void ResetToSeek();
     void SetAiAttackTarget(CGrunt* target);
-    void ResetArrivalFlags();
+    void ResetBlockedMask();
     void ResetToyMovement();
 
-    i32 GetArrivalFlags() const {
+    i32 GetBlockedMask() const {
         return m_arrivalFlags;
     }
 
@@ -400,7 +400,7 @@ public:
     b32 UpdateSmartChaser();
     i32 AttackIdle();
 
-    b32 StepCompassMove();
+    b32 StepToyMovement();
 
     i32 SetFreeze();
 
@@ -439,20 +439,20 @@ public:
 
     void FaceTowardTile(i32 tileX, i32 tileY);
     void SnapForward(b32 clearArrivalState);
-    b32 ClaimSwitchTile();
+    b32 StepBombRun();
     b32
     SetGruntActionTarget(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY);
     void SnapGrunt(b32 clearArrivalState);
     void SetColor(i32 colorIndex);
     b32 DropTool();
 
-    b32 PathScan();
+    b32 FindDetour();
 
     CDirection* GetDirectionTo(CGrunt* other, bool preferDiagonal);
 
     b32 IntersectsTileObjectAxes();
 
-    b32 RectSegProbe(RECT* r, POINT* e1, POINT* e2);
+    b32 SegmentCrossesRect(RECT* r, POINT* e1, POINT* e2);
 
     PickupType m_activePickupType;
     Coord m_entrancePx;
@@ -637,11 +637,11 @@ public:
     i32 m_warpstoneAnchorIndex;
     b32 m_blockedVoicePending;
 
-    b32 IsBlockedVoicePending() const {
+    b32 IsEnemyDetectVoicePending() const {
         return m_blockedVoicePending;
     }
 
-    void SetBlockedVoicePending(b32 pending) {
+    void SetEnemyDetectVoicePending(b32 pending) {
         m_blockedVoicePending = pending;
     }
 
@@ -772,12 +772,12 @@ public:
     void StopVehicleLoopSound();
     void StopPowerupLoopSound();
     void RestartLoopingSounds();
-    void DestroyAnims();
+    void StopLoopSounds();
 
     void EnsurePowerupLoopSound(const char* key);
 
     b32 CanUseItem();
-    Coord* EntranceTileOffset(Coord* out);
+    Coord* GetTileAhead(Coord* out);
     void CalcSpeed(double dt);
     i32 SetAttackIdle();
     i32 Attack2();
@@ -807,7 +807,7 @@ public:
         PickupType attackerPowerupType
     );
 
-    i32 UpdateArrival(b32 walking, b32 commit);
+    i32 StartToyUseAnimation(b32 walking, b32 commit);
 
     b32 MoveTo(
         i32 pxX,

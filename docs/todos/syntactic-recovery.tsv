@@ -42,7 +42,7 @@ rva	unit	function	lost_max	cur
 0x04dd50	grunt	?GiveItem@CGrunt@@QAEHHHHH@Z	95.3411	93.9891
 0x04d800	grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	96.4877	96.4386
 0x04b370	grunt	?MoveTo@CGrunt@@QAEHHHHHHH@Z	32.5807	0.0000
-0x051c00	grunt	?StepCompassMove@CGrunt@@QAEHXZ	80.3144	73.2935
+0x051c00	grunt	?StepToyMovement@CGrunt@@QAEHXZ	80.3144	73.2935
 0x04c170	grunt	?StepGruntMovement@CGrunt@@QAEHXZ	74.0606	73.7003
 0x052fb0	grunt	?Teleport@CGrunt@@QAEHHHHH@Z	95.9827	93.1946
 0x06a6d0	gruntbehavior	?FinishActiveAction@CGrunt@@QAEHXZ	94.6523	93.9330
@@ -53,7 +53,7 @@ rva	unit	function	lost_max	cur
 0x0692f0	gruntbehavior	?SetFreeze@CGrunt@@QAEHXZ	95.2662	89.6245
 0x0646b0	gruntbehavior	?SetStruck@CGrunt@@QAEHHHHHHHHH@Z	97.7331	96.5821
 0x05d210	gruntbehavior	?StepBehavior@CGrunt@@UAEXPAD@Z	88.8914	80.0294
-0x062110	gruntbehavior	?UpdateArrival@CGrunt@@QAEHHH@Z	95.4099	93.7545
+0x062110	gruntbehavior	?StartToyUseAnimation@CGrunt@@QAEHHH@Z	95.4099	93.7545
 0x0ecc90	gruntbricklayerstep	?UpdateBrickz@CGrunt@@QAEHXZ	90.2045	90.1894
 0x0ef6b0	gruntchargestep	?UpdateDumbChaser@CGrunt@@QAEHXZ	95.9763	95.8860
 0x0597a0	gruntcombat	?ApplyCombatHitEffects@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	73.2468	73.1162
@@ -75,9 +75,9 @@ rva	unit	function	lost_max	cur
 0x07d5c0	gruntmgr	?ToggleToyTargeting@CGruntMgr@@QAEHXZ	100.0000	99.1892
 0x0788d0	gruntmgr	?UpdateCameraTracking@CGruntMgr@@QAEHXZ	100.0000	99.1379
 0x078a50	gruntmgr	?UpdateTargetingCursor@CGruntMgr@@QAEHHH@Z	91.3955	91.1596
-0x06d300	gruntmgrgrid	?ApplySwitch@CGruntMgr@@QAEHPAVCGrunt@@HH@Z	98.7466	93.6448
+0x06d300	gruntmgrgrid	?StepOffTile@CGruntMgr@@QAEHPAVCGrunt@@HH@Z	98.7466	93.6448
 0x06dae0	gruntmgrgrid	?UseTool@CGruntMgr@@QAEHHHHH@Z	90.2044	90.1934
-0x06c130	gruntmgrgrid	?WireTileSwitchLogic@CGruntMgr@@QAEHPAVCGrunt@@HH@Z	92.5538	89.1185
+0x06c130	gruntmgrgrid	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@HH@Z	92.5538	89.1185
 0x06f2f0	gruntmgrhittest	?TmDeflectStep@@YG?AUGruntDirectionCell@@PAVCGrunt@@HHHHW4GruntDirection@@PAUCoord@@PAH@Z	99.4577	91.0959
 0x0f42f0	gruntscantarget	?UpdateSmartChaser@CGrunt@@QAEHXZ	95.8975	95.7170
 0x032ce0	grunttilescan	?UpdateBrickzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z	81.9104	80.2577

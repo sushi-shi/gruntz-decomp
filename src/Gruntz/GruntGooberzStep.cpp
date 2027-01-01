@@ -41,7 +41,7 @@
 #include <string.h>
 
 RVA(0x000f0db0, 0x48)
-b32 CellTargetable(i32 tileX, i32 tileY) {
+b32 IsPuddleAt(i32 tileX, i32 tileY) {
     CGruntMgr* manager = g_gameReg->GetGruntMgr();
     Coord tile(tileX, tileY);
     POSITION pos = manager->GetPuddleHeadPosition();
@@ -120,7 +120,7 @@ b32 CGrunt::UpdateGooberz() {
         if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
             Coord targetTile;
             enemy->GetScreenTile(&targetTile);
-            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
+            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
                 if (m_blockedVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_blockedVoicePending = false;
@@ -182,13 +182,13 @@ b32 CGrunt::UpdateGooberz() {
                 );
                 StopGrunt(1, 1);
             } else {
-                MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetArrivalFlags(), 1, 0);
+                MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetBlockedMask(), 1, 0);
             }
         }
         grid->Clip(NULL);
     } else {
         Coord* step = GetHeadCoord();
-        if (!CellTargetable(step->m_x, step->m_y)) {
+        if (!IsPuddleAt(step->m_x, step->m_y)) {
             return true;
         }
         m_triggerMgr->UseTool(

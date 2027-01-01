@@ -95,7 +95,7 @@ b32 CGrunt::UpdateGauntletz() {
                             targetTile.m_x,
                             targetTile.m_y,
                             0,
-                            GetArrivalFlags(),
+                            GetBlockedMask(),
                             0,
                             IDX(CELL_FLAG_BREAKABLE)
                         )) {
@@ -117,7 +117,7 @@ b32 CGrunt::UpdateGauntletz() {
                     if (static_cast<u32>(destination.m_x) < g_gameReg->GetMapMgr()->GetWidth()
                         && static_cast<u32>(destination.m_y)
                                < g_gameReg->GetMapMgr()->GetHeight()) {
-                        MoveToTile(destination.m_x, destination.m_y, 0, GetArrivalFlags(), 1, 0);
+                        MoveToTile(destination.m_x, destination.m_y, 0, GetBlockedMask(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
@@ -143,7 +143,7 @@ b32 CGrunt::UpdateGauntletz() {
                         target->m_lastTilePx.m_x,
                         target->m_lastTilePx.m_y,
                         0,
-                        GetArrivalFlags(),
+                        GetBlockedMask(),
                         0,
                         IDX(CELL_FLAG_BREAKABLE)
                     );

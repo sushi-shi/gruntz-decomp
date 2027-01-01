@@ -329,19 +329,19 @@ void CGrunt::StepBehavior(char*) {
         if (flags & 0x100000) {
             reg->GetPlayer(0)
                 .GetCompConAI()
-                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
+                ->AlertToIntruder(m_playerIndex, m_unitIndex, tileX, tileY);
         } else if (flags & 0x200000) {
             reg->GetPlayer(1)
                 .GetCompConAI()
-                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
+                ->AlertToIntruder(m_playerIndex, m_unitIndex, tileX, tileY);
         } else if (flags & 0x400000) {
             reg->GetPlayer(2)
                 .GetCompConAI()
-                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
+                ->AlertToIntruder(m_playerIndex, m_unitIndex, tileX, tileY);
         } else if (flags & 0x800000) {
             reg->GetPlayer(3)
                 .GetCompConAI()
-                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
+                ->AlertToIntruder(m_playerIndex, m_unitIndex, tileX, tileY);
         }
 
         if (hasWingz != false) {
@@ -794,7 +794,7 @@ void CGrunt::Move() {
                 m_coordRetryCount = 0;
                 SetMoving();
             } else if (static_cast<u32>(m_coordRetryCount) <= 5) {
-                if (PathScan() != 0) {
+                if (FindDetour() != 0) {
                     Coord reroutedDestinationTile = *GetTailCoord();
                     SET_TILE_CENTER_PIXEL_PAIR(
                         m_entrancePx.m_x,
@@ -834,7 +834,7 @@ void CGrunt::Move() {
     }
     if (GRUNT_AT_SAVED_SCREEN_POS(this)) {
         if (m_arrivalPending != false) {
-            m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+            m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
             m_arrivalPending = false;
 
             if (m_arrivalAction != ARRIVAL_ACTION_NONE) {
@@ -862,7 +862,7 @@ void CGrunt::Move() {
                                 }
                             }
 
-                            Coord last = other->LastTilePx();
+                            Coord last = other->TilePx();
                             i32 targetPxX;
                             i32 targetPxY;
                             if (IsPtInToolAA(x, y) != 0) {
@@ -913,7 +913,7 @@ void CGrunt::Move() {
                                 }
                             }
 
-                            Coord last = other->LastTilePx();
+                            Coord last = other->TilePx();
                             i32 targetPxX;
                             i32 targetPxY;
                             if (IsPtInToyAA(x, y) != 0) {
@@ -956,18 +956,18 @@ void CGrunt::Move() {
             return;
         }
         if (IsAnimationAct("L")) {
-            if (StepCompassMove() == 0) {
+            if (StepToyMovement() == 0) {
                 m_toyTiming.m_interval = 0;
             }
             return;
         }
         if (IsAnimationAct("M")) {
-            if (ClaimSwitchTile() == 0) {
+            if (StepBombRun() == 0) {
                 m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
             }
             return;
         }
-        Coord entrance = EntrancePx();
+        Coord entrance = DestinationPx();
         if (m_lastTilePx.m_x == entrance.m_x && m_lastTilePx.m_y == entrance.m_y) {
             m_arrivalAction = ARRIVAL_ACTION_NONE;
             SetIdle(true, false, false);
@@ -1456,7 +1456,7 @@ i32 CGrunt::Attack() {
             }
             case GRUNT_TIMEBOMB: {
                 Coord pos;
-                EntranceTileOffset(&pos);
+                GetTileAhead(&pos);
                 CDynamic* sprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                     0,
                     pos.m_x,
@@ -1534,7 +1534,7 @@ i32 CGrunt::Attack() {
 }
 
 RVA(0x00062110, 0x5bc)
-i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
+i32 CGrunt::StartToyUseAnimation(b32 walking, b32 commit) {
     if (commit != false) {
         StopVehicleLoopSound();
         if (m_arrivalAction == ARRIVAL_ACTION_USE_TOY && m_actionTargetsGrunt != false) {
@@ -1677,7 +1677,7 @@ i32 CGrunt::UsingToy() {
         );
         if (flags & IDX(CELL_FLAG_ARROW)) {
             StopGrunt(true, true);
-            m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+            m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
             return 0;
         }
         m_object->SetSortKey(m_object->m_screenY + 100000);
@@ -1693,7 +1693,7 @@ i32 CGrunt::UsingToy() {
     }
     StopVehicleLoopSound();
     if (event == ANIM_EVENT_COMPLETE) {
-        UpdateArrival(false, false);
+        StartToyUseAnimation(false, false);
     }
     return 0;
 }
@@ -1706,7 +1706,7 @@ i32 CGrunt::Bump() {
 
 // @early-stop
 RVA(0x00062b70, 0x205)
-b32 CGrunt::RectSegProbe(RECT* rect, POINT* start, POINT* end) {
+b32 CGrunt::SegmentCrossesRect(RECT* rect, POINT* start, POINT* end) {
     i32 startY = start->y;
     i32 endY = end->y;
 
@@ -1964,7 +1964,7 @@ i32 CGrunt::MovingToy() {
         );
         if (flags & IDX(CELL_FLAG_ARROW)) {
             StopGrunt(true, true);
-            m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+            m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         }
         return 0;
     }
@@ -2179,7 +2179,7 @@ i32 CGrunt::Struck() {
     );
     if (flags & IDX(CELL_FLAG_ARROW)) {
         StopGrunt(true, true);
-        m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+        m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         return 0;
     }
     if (m_neighborScanEnabled == false && m_tileMoveCommitted != false) {
@@ -2204,7 +2204,7 @@ i32 CGrunt::MovingStruck() {
     SnapForward(true);
     StopGrunt(true, true);
 
-    m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+    m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
     if (m_health <= 0) {
         m_entranceCommitted = false;
         m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, m_killerPlayerIndex);
@@ -2820,7 +2820,7 @@ b32 CGrunt::GruntInRadius(i32 playerIndex, i32 unitIndex) {
     CGrunt* other = m_triggerMgr->UnitAt(playerIndex, unitIndex);
     if (other != NULL && other->IsEntranceCommitted() != false
         && other->GetPowerupType() != GRUNT_GHOST) {
-        Coord otherTile = ScreenTile(other->LastTilePx());
+        Coord otherTile = ScreenTile(other->TilePx());
         Coord defenderTile = ScreenTile(DefenderPosition());
         i32 dy = otherTile.m_y - defenderTile.m_y;
         i32 dx = otherTile.m_x - defenderTile.m_x;
@@ -2951,7 +2951,7 @@ i32 CGrunt::Enter() {
             ->AcquireCellOccupancy(newTileX, newTileY, m_playerIndex, m_unitIndex);
         m_lastTilePx.m_x = newPxX;
         m_lastTilePx.m_y = newPxY;
-        m_triggerMgr->WireTileSwitchLogic(this, newPxX, newPxY);
+        m_triggerMgr->StepOnTile(this, newPxX, newPxY);
 
         COMPLETE_ENTRANCE_COMMIT();
     }
@@ -3153,7 +3153,7 @@ i32 CGrunt::UsingScroll() {
     );
     if (flags & IDX(CELL_FLAG_ARROW)) {
         StopGrunt(true, true);
-        m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+        m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         return 0;
     }
 
@@ -3223,10 +3223,10 @@ i32 CGrunt::Freeze() {
             SetImages(false, false);
             SetAnis(false, false);
             SetIdle(true, false, false);
-            Coord tile = ScreenTile(LastTilePx());
+            Coord tile = ScreenTile(TilePx());
             i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(tile.m_x, tile.m_y);
             if (flags & IDX(CELL_FLAG_ARROW)) {
-                m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+                m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
             }
             return 0;
         }
@@ -3399,7 +3399,7 @@ b32 CGrunt::SetMovingDeath() {
         newGrid->AcquireCellOccupancy(newTx, newTy, m_playerIndex, m_unitIndex);                   \
         m_lastTilePx.m_x = newX;                                                                   \
         m_lastTilePx.m_y = newY;                                                                   \
-        m_triggerMgr->WireTileSwitchLogic(this, newX, newY);                                       \
+        m_triggerMgr->StepOnTile(this, newX, newY);                                                \
         COMPLETE_ENTRANCE_COMMIT();                                                                \
     } while (0)
 

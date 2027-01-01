@@ -45,7 +45,7 @@ b32 CGrunt::UpdateSmartChaser() {
     m_defenderPx = m_lastTilePx;
     CGrunt* enemy = NULL;
     i32 best = INT_MAX;
-    Coord lastTile = LastTilePx();
+    Coord lastTile = TilePx();
     i32 tileX = lastTile.m_x >> TILE_SHIFT_PX;
     i32 tileY = lastTile.m_y >> TILE_SHIFT_PX;
     for (i32 candidatePlayer = 0; candidatePlayer < PLAYER_SLOT_COUNT; candidatePlayer++) {
@@ -140,14 +140,7 @@ b32 CGrunt::UpdateSmartChaser() {
                         && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                         Coord targetTile;
                         enemy->GetScreenTile(&targetTile);
-                        if (MoveToTile(
-                                targetTile.m_x,
-                                targetTile.m_y,
-                                0,
-                                GetArrivalFlags(),
-                                1,
-                                0
-                            )) {
+                        if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
                             StopGrunt(1, 1);
                             Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                             m_arrivalCell = targetId;
@@ -167,7 +160,7 @@ b32 CGrunt::UpdateSmartChaser() {
                     if (static_cast<u32>(destination.m_x) < g_gameReg->GetMapMgr()->GetWidth()
                         && static_cast<u32>(destination.m_y)
                                < g_gameReg->GetMapMgr()->GetHeight()) {
-                        MoveToTile(destination.m_x, destination.m_y, 0, GetArrivalFlags(), 1, 0);
+                        MoveToTile(destination.m_x, destination.m_y, 0, GetBlockedMask(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {

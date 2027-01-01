@@ -353,7 +353,7 @@ b32 CPlay::OnEnter(i32 previousState) {
         if (previousState != GAMESTATE_HELP) {
             m_mgr->m_worldSounds->Restart();
         }
-        m_mgr->GetGruntMgr()->DestroyAllAnims();
+        m_mgr->GetGruntMgr()->StopLoopSounds();
         m_mgr->GetVoiceMgr()->StopAll();
     }
     return true;
@@ -493,10 +493,10 @@ b32 CPlay::OnUpdate() {
         m_statusBar->Draw();
         m_mgr->GetMapMgr()->UpdateDiagonals(m_mgr);
 
-        if (m_minimap != NULL && m_statusBar->GetDockState() != STATUSBAR_HIDDEN
+        if (m_minimap != NULL && m_statusBar->GetPos() != STATUSBAR_HIDDEN
             && m_statusBar->GetActiveTab() != TAB_GAME) {
             RECT minimapRect;
-            if (m_statusBar->GetDockState() == STATUSBAR_DOCK_LEFT) {
+            if (m_statusBar->GetPos() == STATUSBAR_DOCK_LEFT) {
                 SetRect(&minimapRect, 20, 5, 140, 125);
             } else {
                 SetRect(
@@ -1214,7 +1214,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
 
     if (!isMultiplayer) {
         i32 timerX = SCREEN_W_PX - STATUSBAR_WIDTH_PX - TIMER_MARGIN_RIGHT_PX;
-        if (m_statusBar->GetDockState() != STATUSBAR_DOCK_RIGHT) {
+        if (m_statusBar->GetPos() != STATUSBAR_DOCK_RIGHT) {
             timerX = SCREEN_W_PX - TIMER_MARGIN_RIGHT_PX;
         }
         if (!m_levelTimer->Init(timerX, SCREEN_H_PX - TIMER_MARGIN_BOTTOM_PX)) {
@@ -1348,7 +1348,7 @@ void CPlay::ClearLevelState() {
     m_mgr->GetMidiMgr()->ClearSequences();
     m_mgr->m_worldSounds->RemoveAll();
     m_mgr->GetVoiceMgr()->ClearVoiceSprites();
-    g_gameReg->GetGruntMgr()->DestroyAllAnims();
+    g_gameReg->GetGruntMgr()->StopLoopSounds();
     m_world->GetLevel()->ReleaseChildren();
     (m_world->GetDynamicMgr())->PruneList();
     if (m_statusBar != NULL) {
@@ -1531,7 +1531,7 @@ b32 CPlay::OnChar(i32 charCode, long keyData) {
         if (charCode == '=' || charCode == '+') {
             m_statusBar->Restore();
 
-            if (m_statusBar->GetDockState() == STATUSBAR_DOCK_LEFT) {
+            if (m_statusBar->GetPos() == STATUSBAR_DOCK_LEFT) {
                 m_chatBox->SetPos(CHATBOX_WITH_LEFT_STATUSBAR);
             } else {
                 m_chatBox->SetPos(CHATBOX_WITH_RIGHT_STATUSBAR);
@@ -1849,7 +1849,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (statusBar->m_layoutLocked != false) {
             return true;
         }
-        if (statusBar->GetDockState() == STATUSBAR_HIDDEN) {
+        if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
             statusBar->Restore();
         }
         if (statusBar->GetActiveTab() != TAB_GRUNTZ) {
@@ -1874,7 +1874,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (statusBar->m_layoutLocked != false) {
             return true;
         }
-        if (statusBar->GetDockState() == STATUSBAR_HIDDEN) {
+        if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
             statusBar->Restore();
         }
         if (statusBar->GetActiveTab() != TAB_RESOURCE) {
@@ -1895,7 +1895,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (statusBar->m_layoutLocked != false) {
             return true;
         }
-        if (statusBar->GetDockState() == STATUSBAR_HIDDEN) {
+        if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
             statusBar->Restore();
         }
         if (statusBar->GetActiveTab() != TAB_STATZ) {
@@ -1928,7 +1928,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (statusBar->m_layoutLocked != false) {
             return true;
         }
-        if (statusBar->GetDockState() == STATUSBAR_HIDDEN) {
+        if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
             statusBar->Restore();
         }
         if (statusBar->GetActiveTab() != TAB_GAME) {
@@ -2266,7 +2266,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     i32 worldX;
     i32 worldY;
     if (m_mgr->IsPaused() == false) {
-        if (m_minimap != NULL && m_statusBar->GetDockState() != STATUSBAR_HIDDEN
+        if (m_minimap != NULL && m_statusBar->GetPos() != STATUSBAR_HIDDEN
             && m_statusBar->GetActiveTab() != TAB_GAME) {
             if (m_minimap->OnLButtonDown(keyFlags, x, y)) {
                 return true;
@@ -2359,7 +2359,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     if (m_statusBar == NULL) {
         return true;
     }
-    if (m_statusBar->GetDockState() == STATUSBAR_HIDDEN) {
+    if (m_statusBar->GetPos() == STATUSBAR_HIDDEN) {
         if (m_statusBar->HitTestCollapsedSprite(x, y)) {
             m_statusBarDragActive = true;
             m_statusBarDragOffsetX = m_statusBar->m_collapsedSprite == NULL
@@ -2461,7 +2461,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
 RVA(0x000ce530, 0xe3)
 b32 CPlay::OnLButtonUp(u16 keyFlags, i32 x, i32 y) {
     if (m_inputBlocked == false) {
-        if (m_minimap != NULL && m_statusBar->GetDockState() != STATUSBAR_HIDDEN
+        if (m_minimap != NULL && m_statusBar->GetPos() != STATUSBAR_HIDDEN
             && m_statusBar->GetActiveTab() != TAB_GAME) {
             m_minimap->OnLButtonUp(keyFlags, x, y);
         }
@@ -2473,7 +2473,7 @@ b32 CPlay::OnLButtonUp(u16 keyFlags, i32 x, i32 y) {
         }
         m_selectionDragActive = false;
         m_statusBarDragActive = false;
-        if (m_statusBar->GetDockState() != STATUSBAR_HIDDEN) {
+        if (m_statusBar->GetPos() != STATUSBAR_HIDDEN) {
             LevelCoordRect viewport = m_world->GetLevel()->GetViewportRect();
             if (x < viewport.left || x > viewport.right || y < viewport.top
                 || y > viewport.bottom) {
@@ -2497,11 +2497,10 @@ b32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
         return OnLButtonDown(keyFlags, x, y);
     }
 
-    if (m_statusBar->GetDockState() == STATUSBAR_HIDDEN
-        && m_statusBar->HitTestCollapsedSprite(x, y)) {
+    if (m_statusBar->GetPos() == STATUSBAR_HIDDEN && m_statusBar->HitTestCollapsedSprite(x, y)) {
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
         m_statusBar->Restore();
-        if (m_statusBar->GetDockState() == STATUSBAR_DOCK_LEFT) {
+        if (m_statusBar->GetPos() == STATUSBAR_DOCK_LEFT) {
             m_chatBox->SetPos(CHATBOX_WITH_LEFT_STATUSBAR);
         } else {
             m_chatBox->SetPos(CHATBOX_WITH_RIGHT_STATUSBAR);
@@ -2604,7 +2603,7 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
     }
 
     if (m_mgr->IsPaused() == false) {
-        if (m_minimap != NULL && m_statusBar->GetDockState() != STATUSBAR_HIDDEN
+        if (m_minimap != NULL && m_statusBar->GetPos() != STATUSBAR_HIDDEN
             && m_statusBar->GetActiveTab() != TAB_GAME) {
             if (m_minimap->OnRButtonUp(keyFlags, x, y)) {
                 return true;
@@ -3426,7 +3425,7 @@ b32 CPlay::UpdateDrag(i32 keyFlags, i32 x, i32 y) {
     if (m_helpMessageActive != false) {
         return true;
     }
-    if (m_minimap != NULL && m_statusBar->GetDockState() != STATUSBAR_HIDDEN
+    if (m_minimap != NULL && m_statusBar->GetPos() != STATUSBAR_HIDDEN
         && m_statusBar->GetActiveTab() != TAB_GAME) {
         m_minimap->OnMouseMove(keyFlags, x, y);
     }
@@ -4279,7 +4278,7 @@ b32 CPlay::AddObjects() {
                     );
                     return false;
                 }
-                i32 tile = cover->GetTileToken();
+                i32 tile = cover->GetReplacementTile();
                 if (tile == 0) {
                     MODAL_REPORT_AT(
                         "Bad switch at: x=%d, y=%d",
@@ -4585,7 +4584,7 @@ b32 CPlay::AddObjects() {
                     );
                     return false;
                 }
-                i32 tile = cover->GetTileToken();
+                i32 tile = cover->GetReplacementTile();
                 if (tile == 0) {
                     MODAL_REPORT_AT(
                         "Bad trigger at: x=%d, y=%d",
@@ -5114,7 +5113,7 @@ b32 CPlay::OpenLevelOverlay(b32 showQuitConfirmation) {
     ResetCursor();
     if (showQuitConfirmation == false) {
         CGruntzStatusBar* statusBar = m_statusBar;
-        if (statusBar->GetDockState() == STATUSBAR_HIDDEN) {
+        if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
             statusBar->Restore();
         }
         if (statusBar->GetActiveTab() != TAB_GAME) {
@@ -5941,9 +5940,9 @@ b32 CPlay::RestoreViewport() {
     SIZE
     modeSize = m_mgr->GetModeSize();
     RECT viewport;
-    if (m_statusBar->GetDockState() == STATUSBAR_DOCK_LEFT) {
+    if (m_statusBar->GetPos() == STATUSBAR_DOCK_LEFT) {
         SetRect(&viewport, STATUSBAR_WIDTH_PX, 0, modeSize.cx - 1, modeSize.cy - 1);
-    } else if (m_statusBar->GetDockState() == STATUSBAR_DOCK_RIGHT) {
+    } else if (m_statusBar->GetPos() == STATUSBAR_DOCK_RIGHT) {
         SetRect(&viewport, 0, 0, modeSize.cx - STATUSBAR_WIDTH_PX - 1, modeSize.cy - 1);
     } else {
         SetRect(&viewport, 0, 0, modeSize.cx - 1, modeSize.cy - 1);
@@ -6009,7 +6008,7 @@ b32 CPlay::EnlargeView(i32 step) {
     SIZE
     modeSize = m_mgr->GetModeSize();
     i32 maxWidth = modeSize.cx;
-    if (m_statusBar->GetDockState() != STATUSBAR_HIDDEN) {
+    if (m_statusBar->GetPos() != STATUSBAR_HIDDEN) {
         maxWidth -= STATUSBAR_WIDTH_PX;
     }
     if (viewport.right - viewport.left < maxWidth) {

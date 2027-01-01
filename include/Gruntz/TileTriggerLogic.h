@@ -130,7 +130,7 @@ public:
         return m_linkKeys;
     }
 
-    i32 GetTileToken() const {
+    i32 GetReplacementTile() const {
         return m_tileToken;
     }
 

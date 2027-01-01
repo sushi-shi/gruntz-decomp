@@ -53,7 +53,7 @@ void ScreenPos_Update(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag)
     tagSIZE screenSize = g_gameReg->GetModeSize();
     i32 cx = screenSize.cx / 2;
     i32 cy = screenSize.cy / 2;
-    if (bar->GetDockState() != STATUSBAR_HIDDEN) {
+    if (bar->GetPos() != STATUSBAR_HIDDEN) {
         cx -= 0xa0;
     }
     if (snapFlag) {

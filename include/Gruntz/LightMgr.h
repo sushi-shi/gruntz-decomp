@@ -56,6 +56,6 @@ inline CLightMgr::~CLightMgr() {
     Term();
 }
 
-void SetShadeDescr(CShadeTable* v, ShadeMode mode);
+void SetDefaultShadeTable(CShadeTable* v, ShadeMode mode);
 
 #endif // GRUNTZ_GRUNTZ_LIGHTMGR_H

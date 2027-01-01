@@ -324,7 +324,7 @@ i32 CGruntMgr::AddGrunt(
                 if (inWater != false) {
                     logic->SetToobWaterMode(true);
                 }
-                WireTileSwitchLogic(logic, x, y);
+                StepOnTile(logic, x, y);
             }
 
             m_units[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = logic;
@@ -497,7 +497,7 @@ b32 CGruntMgr::SelectGrunt(i32 playerIndex, i32 unitIndex, b32 extendSelection, 
 
 // @early-stop
 RVA(0x0006c130, 0xe38)
-b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
+b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
 
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
 
@@ -903,7 +903,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
 
 // @early-stop
 RVA(0x0006d300, 0x5db)
-b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
+b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     CWorldMgr* view = m_world->GetLevel();
     TileCollisionKind kind = view->GetTileAttribute(sx, sy);
@@ -1090,8 +1090,8 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
         return UNIT_ACTION_REFUSED;
     }
-    i32 cellTileX = grunt->LastTilePx().m_x >> TILE_SHIFT_PX;
-    i32 cellTileY = grunt->LastTilePx().m_y >> TILE_SHIFT_PX;
+    i32 cellTileX = grunt->TilePx().m_x >> TILE_SHIFT_PX;
+    i32 cellTileY = grunt->TilePx().m_y >> TILE_SHIFT_PX;
     i32 argTileX = worldX >> TILE_SHIFT_PX;
     i32 argTileY = worldY >> TILE_SHIFT_PX;
     if (!IsGruntAtSavedScreenPos(grunt)) {
@@ -1253,8 +1253,8 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     Coord argTile = ScreenTile(Coord(worldX, worldY));
     i32 argTileX = argTile.m_x;
     i32 argTileY = argTile.m_y;
-    i32 cellTileX = grunt->LastTilePx().m_x >> TILE_SHIFT_PX;
-    i32 cellTileY = grunt->LastTilePx().m_y >> TILE_SHIFT_PX;
+    i32 cellTileX = grunt->TilePx().m_x >> TILE_SHIFT_PX;
+    i32 cellTileY = grunt->TilePx().m_y >> TILE_SHIFT_PX;
     if (!IsGruntAtSavedScreenPos(grunt)) {
         return UNIT_ACTION_OUT_OF_RANGE;
     }
@@ -1306,7 +1306,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         return UNIT_ACTION_DONE;
     }
 
-    Coord hitTile = hit->LastTilePx();
+    Coord hitTile = hit->TilePx();
     if (hitTile != destination) {
         Coord hitCommit = hit->m_commitPx;
         if (hitCommit != destination) {
@@ -1633,22 +1633,22 @@ CDirection __stdcall FindDetourStep(
     Coord ySide;
     Coord xSide;
     i32 sideY;
-    if (grunt->EntrancePx() == Coord(goalX, goalY)) {
+    if (grunt->DestinationPx() == Coord(goalX, goalY)) {
         return None;
     }
-    i32 blockedMask = grunt->GetArrivalFlags() | BRICKZ_CELL_OCCUPIED;
+    i32 blockedMask = grunt->GetBlockedMask() | BRICKZ_CELL_OCCUPIED;
     i32 lastX = grunt->m_lastTilePx.m_x;
     i32 lastY = grunt->m_lastTilePx.m_y;
     i32 passableMask = grunt->m_passableMask;
     switch (dir) {
         case DIR_NORTH:
-            if (grunt->EntrancePx().m_x < goalX) {
+            if (grunt->DestinationPx().m_x < goalX) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
                 TRY_DETOUR_STEP(lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 return None;
-            } else if (grunt->EntrancePx().m_x > goalX) {
+            } else if (grunt->DestinationPx().m_x > goalX) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1663,13 +1663,13 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_SOUTH:
-            if (grunt->EntrancePx().m_x < goalX) {
+            if (grunt->DestinationPx().m_x < goalX) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 return None;
-            } else if (grunt->EntrancePx().m_x > goalX) {
+            } else if (grunt->DestinationPx().m_x > goalX) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
@@ -1684,13 +1684,13 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_EAST:
-            if (grunt->EntrancePx().m_y < goalY) {
+            if (grunt->DestinationPx().m_y < goalY) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 return None;
-            } else if (grunt->EntrancePx().m_y > goalY) {
+            } else if (grunt->DestinationPx().m_y > goalY) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
@@ -1705,13 +1705,13 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_WEST:
-            if (grunt->EntrancePx().m_y < goalY) {
+            if (grunt->DestinationPx().m_y < goalY) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 return None;
-            } else if (grunt->EntrancePx().m_y > goalY) {
+            } else if (grunt->DestinationPx().m_y > goalY) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1726,8 +1726,8 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_NORTHEAST: {
-            i32 deltaY = goalY - grunt->EntrancePx().m_y;
-            i32 deltaX = grunt->EntrancePx().m_x - goalX;
+            i32 deltaY = goalY - grunt->DestinationPx().m_y;
+            i32 deltaX = grunt->DestinationPx().m_x - goalX;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1750,8 +1750,8 @@ CDirection __stdcall FindDetourStep(
             break;
         }
         case DIR_SOUTHEAST: {
-            i32 deltaY = grunt->EntrancePx().m_y - goalY;
-            i32 deltaX = grunt->EntrancePx().m_x - goalX;
+            i32 deltaY = grunt->DestinationPx().m_y - goalY;
+            i32 deltaX = grunt->DestinationPx().m_x - goalX;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
@@ -1774,8 +1774,8 @@ CDirection __stdcall FindDetourStep(
             break;
         }
         case DIR_NORTHWEST: {
-            i32 deltaY = goalY - grunt->EntrancePx().m_y;
-            i32 deltaX = goalX - grunt->EntrancePx().m_x;
+            i32 deltaY = goalY - grunt->DestinationPx().m_y;
+            i32 deltaX = goalX - grunt->DestinationPx().m_x;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
@@ -1798,8 +1798,8 @@ CDirection __stdcall FindDetourStep(
             break;
         }
         case DIR_SOUTHWEST: {
-            i32 deltaY = grunt->EntrancePx().m_y - goalY;
-            i32 deltaX = goalX - grunt->EntrancePx().m_x;
+            i32 deltaY = grunt->DestinationPx().m_y - goalY;
+            i32 deltaX = goalX - grunt->DestinationPx().m_x;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
@@ -2451,7 +2451,7 @@ RVA(0x00077df0, 0x13d)
 CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
     CGrunt* best = NULL;
     i32 bestDist = INT_MAX;
-    Coord lastTilePx = w->LastTilePx();
+    Coord lastTilePx = w->TilePx();
     i32 tileX = lastTilePx.m_x >> TILE_SHIFT_PX;
     i32 tileY = lastTilePx.m_y >> TILE_SHIFT_PX;
     i32 i = 0;
@@ -2730,7 +2730,7 @@ b32 CGruntMgr::AddCameraSprite() {
     i32 width = g_gameReg->m_modeSize.cx;
     i32 height = g_gameReg->m_modeSize.cy;
     i32 x, y;
-    switch ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_statusBar->GetDockState()) {
+    switch ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_statusBar->GetPos()) {
         case STATUSBAR_DOCK_LEFT:
         case STATUSBAR_HIDDEN:
             x = width - 40;
@@ -3246,7 +3246,7 @@ void CGruntMgr::FoundWarpStone(i32 worldX, i32 worldY) {
     level->m_mainPlane->WorldToViewport(&viewportX, &viewportY);
     CGruntzStatusBar* statusBar = play->m_statusBar;
     if (statusBar->m_layoutLocked == false) {
-        if (statusBar->GetDockState() == STATUSBAR_HIDDEN) {
+        if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
             statusBar->Restore();
         }
         if (statusBar->GetActiveTab() != TAB_GAME) {
@@ -3278,8 +3278,7 @@ void CGruntMgr::LostWarpStone() {
     if (m_collectedWarpStoneFragments.GetSize() > 0) {
         m_collectedWarpStoneFragments.RemoveAt(m_collectedWarpStoneFragments.GetUpperBound(), 1);
         statusBar = play->m_statusBar;
-        if (statusBar->GetDockState() != STATUSBAR_HIDDEN
-            && statusBar->GetActiveTab() == TAB_GAME) {
+        if (statusBar->GetPos() != STATUSBAR_HIDDEN && statusBar->GetActiveTab() == TAB_GAME) {
             statusBar->RemoveAllItems(false);
             play->m_statusBar->RestoreAllItems();
         }
@@ -3335,11 +3334,11 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
         return;
     }
     if (grunt->m_arrivalPending == false) {
-        this->ApplySwitch(grunt, grunt->m_lastTilePx.m_x, grunt->m_lastTilePx.m_y);
+        this->StepOffTile(grunt, grunt->m_lastTilePx.m_x, grunt->m_lastTilePx.m_y);
     }
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(
-        grunt->LastTilePx().m_x >> TILE_SHIFT_PX,
-        grunt->LastTilePx().m_y >> TILE_SHIFT_PX
+        grunt->TilePx().m_x >> TILE_SHIFT_PX,
+        grunt->TilePx().m_y >> TILE_SHIFT_PX
     );
     m_units[idx] = NULL;
     m_unitCountByPlayer[playerIndex] -= 1;
@@ -3784,8 +3783,8 @@ b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
         PickupType alt = grunt->GetEquippedToolType();
         if (alt == PICKUP_WAND) {
             g_gameReg->GetGruntMgr()->OnAction(
-                grunt->LastTilePx().m_x,
-                grunt->LastTilePx().m_y,
+                grunt->TilePx().m_x,
+                grunt->TilePx().m_y,
                 0,
                 0,
                 false,
@@ -4719,12 +4718,12 @@ i32 CGruntMgr::GetGroup(i32 playerIndex, i32 unitIndex) {
 }
 
 RVA(0x0007d330, 0xd3)
-void CGruntMgr::DestroyAllAnims() {
+void CGruntMgr::StopLoopSounds() {
     for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
         for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
             CGrunt* grunt = UnitAt(playerIndex, unitIndex);
             if (grunt != NULL) {
-                grunt->DestroyAnims();
+                grunt->StopLoopSounds();
             }
         }
     }
@@ -4782,8 +4781,8 @@ b32 CGruntMgr::ToggleToolTargeting() {
             PickupType v = grunt->GetEquippedToolType();
             if (v == PICKUP_WAND) {
                 g_gameReg->GetGruntMgr()->OnAction(
-                    grunt->LastTilePx().m_x,
-                    grunt->LastTilePx().m_y,
+                    grunt->TilePx().m_x,
+                    grunt->TilePx().m_y,
                     0,
                     0,
                     false,

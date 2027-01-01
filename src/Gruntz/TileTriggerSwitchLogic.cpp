@@ -449,13 +449,13 @@ b32 CTileTriggerLogic::Toggle() {
         case TILEKIND_CRUMBLEWATERBRIDGE: {
             imageSet = "LEVEL_CRUMBLEWATERBRIDGE";
             anim = "LEVEL_CRUMBLEBRIDGE";
-            g_gameReg->ChangeTile(m_tileX, m_tileY, GetTileToken());
+            g_gameReg->ChangeTile(m_tileX, m_tileY, GetReplacementTile());
             break;
         }
         case TILEKIND_CRUMBLEDEATHBRIDGE: {
             imageSet = "LEVEL_CRUMBLEDEATHBRIDGE";
             anim = "LEVEL_CRUMBLEBRIDGE";
-            g_gameReg->ChangeTile(m_tileX, m_tileY, GetTileToken());
+            g_gameReg->ChangeTile(m_tileX, m_tileY, GetReplacementTile());
             break;
         }
     }

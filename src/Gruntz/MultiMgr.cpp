@@ -679,8 +679,8 @@ unsigned long CMultiMgr::CalcSyncCRC() {
                        + grunt->GetToyTimePercent() + grunt->GetHealth()
                        + grunt->GetSpriteObject()->m_screenY
                        + grunt->GetSpriteObject()->GetSortKey()
-                       + grunt->GetSpriteObject()->m_screenX + grunt->LastTilePx().m_x
-                       + grunt->LastTilePx().m_y;
+                       + grunt->GetSpriteObject()->m_screenX + grunt->TilePx().m_x
+                       + grunt->TilePx().m_y;
 
                 PickupType carried = grunt->GetActivePickupType();
                 PickupType effective = grunt->ResolveEquippedToolType(carried);

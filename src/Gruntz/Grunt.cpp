@@ -457,25 +457,25 @@ b32 CGrunt::IntersectsTileObjectAxes() {
 
     SET_POINT_COMPONENTS(b, m_object->m_screenX, m_object->m_screenY - 1000);
     SET_POINT_COMPONENTS(a, m_object->m_screenX, m_object->m_screenY + 1000);
-    if (RectSegProbe(&r, &b, &a)) {
+    if (SegmentCrossesRect(&r, &b, &a)) {
         return true;
     }
 
     SET_POINT_COMPONENTS(b, m_object->m_screenX - 1000, m_object->m_screenY);
     SET_POINT_COMPONENTS(a, m_object->m_screenX + 1000, m_object->m_screenY);
-    if (RectSegProbe(&r, &b, &a)) {
+    if (SegmentCrossesRect(&r, &b, &a)) {
         return true;
     }
 
     SET_POINT_COMPONENTS(b, m_object->m_screenX - 1000, m_object->m_screenY - 1000);
     SET_POINT_COMPONENTS(a, m_object->m_screenX + 1000, m_object->m_screenY + 1000);
-    if (RectSegProbe(&r, &b, &a)) {
+    if (SegmentCrossesRect(&r, &b, &a)) {
         return true;
     }
 
     SET_POINT_COMPONENTS(b, m_object->m_screenX - 1000, m_object->m_screenY + 1000);
     SET_POINT_COMPONENTS(a, m_object->m_screenX + 1000, m_object->m_screenY - 1000);
-    return RectSegProbe(&r, &b, &a) != 0;
+    return SegmentCrossesRect(&r, &b, &a) != 0;
 }
 
 RVA(0x0004ac10, 0x402)
@@ -599,7 +599,7 @@ b32 CGrunt::MoveTo(
     if (GetAnimationActName() != "D" || pxX != m_entrancePx.m_x || pxY != m_entrancePx.m_y) {
         RecycleCoords();
 
-        Coord start = ScreenTile(LastTilePx());
+        Coord start = ScreenTile(TilePx());
         Coord goal(pxX, pxY);
         ScreenTile(&goal);
         if (blockedMask == -1) {
@@ -892,7 +892,7 @@ b32 CGrunt::MoveTo(
 
 RVA(0x0004c170, 0xbe7)
 b32 CGrunt::StepGruntMovement() {
-    Coord destination = EntrancePx();
+    Coord destination = DestinationPx();
     if (m_lastTilePx.m_x == destination.m_x && m_lastTilePx.m_y == destination.m_y) {
         return true;
     }
@@ -956,7 +956,7 @@ b32 CGrunt::StepGruntMovement() {
                 Coord* blocked = g_coordPool.Pop();
                 blocked->Set(tileX, tileY);
                 AddHeadCoord(blocked);
-                if (PathScan() == false) {
+                if (FindDetour() == false) {
                     SetDirection(1000, direction);
                     StopGrunt(true, false);
                     return false;
@@ -1059,7 +1059,7 @@ b32 CGrunt::StepGruntMovement() {
     }
 
     m_reserved210 = 0;
-    m_triggerMgr->ApplySwitch(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+    m_triggerMgr->StepOffTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
     m_coordRetryCount = 0;
     SetDirection(1000, direction);
     m_commitPx = m_lastTilePx;
@@ -1484,8 +1484,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "NORMALGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1494,8 +1494,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "BOMBGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1504,11 +1504,11 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "BOOMERANGGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
+            ResetBlockedMask();
             if (m_aiType == AI_DEFENDER) {
                 m_defenderRadius = 1;
             }
-            MarkQuestzArrival(this);
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1517,8 +1517,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "BRICKGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1527,8 +1527,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "CLUBGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1537,8 +1537,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "GAUNTLETZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1547,8 +1547,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "GLOVEZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1557,8 +1557,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "GOOBERGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             if (m_aiType == AI_BATTLEZ_PATH) {
@@ -1578,8 +1578,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "GRAVITYBOOTZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = IDX(CELL_FLAG_SPIKES);
             m_toolConfigured = true;
             break;
@@ -1588,11 +1588,11 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "GUNHATGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
+            ResetBlockedMask();
             if (m_aiType == AI_DEFENDER) {
                 m_defenderRadius = 1;
             }
-            MarkQuestzArrival(this);
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1601,8 +1601,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "NERFGUNGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             if (m_aiType == AI_DEFENDER) {
                 m_defenderRadius = 1;
             }
@@ -1614,8 +1614,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "ROCKGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             if (m_aiType == AI_DEFENDER) {
                 m_defenderRadius = 1;
             }
@@ -1627,8 +1627,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "SHIELDGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1637,8 +1637,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "SHOVELGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1647,8 +1647,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "SPRINGGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = IDX(CELL_FLAG_WATER_CROSSING);
             m_toolConfigured = true;
             break;
@@ -1657,8 +1657,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "SPYGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1667,8 +1667,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "SWORDGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1677,8 +1677,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "TIMEBOMBGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1688,8 +1688,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
             m_toobWaterMode = false;
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = IDX(CELL_FLAG_WATER);
             m_toolConfigured = true;
             break;
@@ -1698,8 +1698,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "WANDGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_toolConfigured = true;
             break;
@@ -1708,7 +1708,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "WARPSTONEGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
+            ResetBlockedMask();
             m_passableMask = 0;
             m_toolConfigured = false;
             break;
@@ -1717,8 +1717,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "WELDERGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             if (m_aiType == AI_DEFENDER) {
                 m_defenderRadius = 1;
             }
@@ -1730,8 +1730,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_animSetName = "WINGZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
             m_reachExclusionRect = CRect(0, 0, 0, 0);
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             if (m_aiType == AI_DEFENDER) {
                 m_defenderRadius = 1;
             }
@@ -1810,8 +1810,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             break;
         }
         case PICKUP_SCROLL: {
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_activeSpell = scrollSpell;
             m_animSetName = "SCROLLGRUNT";
@@ -1860,8 +1860,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_reachRect = CRect(-1, -1, 1, 1);
             m_reachExclusionRect = CRect(0, 0, 0, 0);
             m_animSetName = "HAREKRISHNAGRUNT";
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_powerupType = GRUNT_CONVERSION;
             m_powerupTiming.Start(g_buteMgr.GetDword("Powerupz", "ConversionTime", 500));
@@ -1875,8 +1875,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_reachRect = CRect(-1, -1, 1, 1);
             m_reachExclusionRect = CRect(0, 0, 0, 0);
             m_animSetName = "REAPERGRUNT";
-            ResetArrivalFlags();
-            MarkQuestzArrival(this);
+            ResetBlockedMask();
+            BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_powerupType = GRUNT_DEATHTOUCH;
             if (m_powerupDuration == 0) {
@@ -1956,7 +1956,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
             CGruntzStatusBar* sb = play->m_statusBar;
             if (sb->m_layoutLocked == false) {
-                if (sb->GetDockState() == STATUSBAR_HIDDEN) {
+                if (sb->GetPos() == STATUSBAR_HIDDEN) {
                     sb->Restore();
                 }
                 if (sb->GetActiveTab() != TAB_RESOURCE) {
@@ -2053,7 +2053,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             } else {
                 SetIdle(true, false, false);
                 if (m_arrivalPending == false) {
-                    m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+                    m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
                 }
             }
         }
@@ -2063,13 +2063,13 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         );
         if (tk == TILEKIND_CHECKPOINT || tk == TILEKIND_CHECKPOINT_UP) {
             if (IsGruntAtSavedScreenPos(this)) {
-                Coord tile = LastTilePx();
-                m_triggerMgr->ApplySwitch(this, tile.m_x, tile.m_y);
-                m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+                Coord tile = TilePx();
+                m_triggerMgr->StepOffTile(this, tile.m_x, tile.m_y);
+                m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
             }
         }
     } else {
-        UpdateArrival(mobileToy, true);
+        StartToyUseAnimation(mobileToy, true);
     }
     if (m_selected != false) {
         if (m_playerIndex == g_curPlayer) {
@@ -2179,9 +2179,9 @@ b32 CGrunt::SetCarriedToy(PickupType toyType) {
     );
     if (tileKind == TILEKIND_CHECKPOINT || tileKind == TILEKIND_CHECKPOINT_UP) {
         if (IsGruntAtSavedScreenPos(this)) {
-            Coord tile = LastTilePx();
-            m_triggerMgr->ApplySwitch(this, tile.m_x, tile.m_y);
-            m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+            Coord tile = TilePx();
+            m_triggerMgr->StepOffTile(this, tile.m_x, tile.m_y);
+            m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         }
     }
     return true;
@@ -2293,7 +2293,7 @@ b32 CGrunt::SnapBack(b32 clearArrivalState) {
 
     StopGrunt(clearArrivalState, 1);
     if (m_arrivalPending != false) {
-        m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+        m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         m_arrivalPending = false;
     }
     return true;
@@ -2308,15 +2308,15 @@ void CGrunt::SnapForward(b32 clearArrivalState) {
     StopGrunt(clearArrivalState, 1);
     if (m_arrivalPending != false) {
 
-        m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+        m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         m_arrivalPending = false;
     }
 }
 
 RVA(0x00051850, 0x165)
 b32 CGrunt::IsPtInToolAA(i32 x, i32 y) {
-    i32 originTileX = LastTilePx().m_x >> TILE_SHIFT_PX;
-    i32 originTileY = LastTilePx().m_y >> TILE_SHIFT_PX;
+    i32 originTileX = TilePx().m_x >> TILE_SHIFT_PX;
+    i32 originTileY = TilePx().m_y >> TILE_SHIFT_PX;
     x >>= TILE_SHIFT_PX;
     y >>= TILE_SHIFT_PX;
 
@@ -2349,8 +2349,8 @@ b32 CGrunt::IsPtInToolAA(i32 x, i32 y) {
 
 RVA(0x00051a20, 0x17d)
 b32 CGrunt::IsPtInToyAA(i32 x, i32 y) {
-    i32 originTileX = LastTilePx().m_x >> TILE_SHIFT_PX;
-    i32 originTileY = LastTilePx().m_y >> TILE_SHIFT_PX;
+    i32 originTileX = TilePx().m_x >> TILE_SHIFT_PX;
+    i32 originTileY = TilePx().m_y >> TILE_SHIFT_PX;
     x >>= TILE_SHIFT_PX;
     y >>= TILE_SHIFT_PX;
 
@@ -2384,8 +2384,8 @@ b32 CGrunt::IsPtInToyAA(i32 x, i32 y) {
 }
 
 RVA(0x00051c00, 0xd20)
-b32 CGrunt::StepCompassMove() {
-    Coord tile = LastTilePx();
+b32 CGrunt::StepToyMovement() {
+    Coord tile = TilePx();
     CGruntzMapMgr* map = g_gameReg->GetMapMgr();
     Coord lastTile = ScreenTile(tile);
     b32 found = false;
@@ -2621,7 +2621,7 @@ b32 CGrunt::StepCompassMove() {
         }
     }
 
-    m_triggerMgr->ApplySwitch(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+    m_triggerMgr->StepOffTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
     SetDirection(1000, facing);
     m_commitPx = m_lastTilePx;
     i32 oldY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
@@ -2639,8 +2639,8 @@ b32 CGrunt::StepCompassMove() {
 }
 
 RVA(0x00052c70, 0x1e0)
-b32 CGrunt::ClaimSwitchTile() {
-    Coord tile = LastTilePx();
+b32 CGrunt::StepBombRun() {
+    Coord tile = TilePx();
     Coord next;
     switch (m_facing.m_direction) {
         case DIR_NORTH:
@@ -2675,10 +2675,10 @@ b32 CGrunt::ClaimSwitchTile() {
         return false;
     }
 
-    m_triggerMgr->ApplySwitch(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+    m_triggerMgr->StepOffTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
 
     m_commitPx = m_lastTilePx;
-    Coord oldCell = ScreenTile(LastTilePx());
+    Coord oldCell = ScreenTile(TilePx());
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldCell.m_x, oldCell.m_y);
     g_gameReg->GetMapMgr()->AcquireCellOccupancy(cell.m_x, cell.m_y, m_playerIndex, m_unitIndex);
 
@@ -2708,7 +2708,7 @@ b32 CGrunt::SetGruntActionTarget(
 RVA(0x00052f40, 0x4b)
 void CGrunt::SnapGrunt(b32 clearArrivalState) {
     Coord center = ScreenPos(m_object);
-    Coord tile = LastTilePx();
+    Coord tile = TilePx();
     center.m_x = (center.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
     center.m_y = (center.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
     if ((center.m_x != tile.m_x || center.m_y != tile.m_y) && SnapBack(clearArrivalState)) {
@@ -2761,7 +2761,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
     }
     FinishCombat();
     Coord pos = ScreenPos(m_object);
-    m_triggerMgr->ApplySwitch(this, pos.m_x, pos.m_y);
+    m_triggerMgr->StepOffTile(this, pos.m_x, pos.m_y);
     {
         DECLARE_TILE_CENTER_PIXEL_PAIR(spawnPx, spawnPy, tileX, tileY)
         m_object->m_screenX = spawnPx;
@@ -3250,8 +3250,8 @@ b32 CGruntDirectionData::Load(CArchiver* ar) {
 }
 
 RVA(0x00056f80, 0xb0)
-Coord* CGrunt::EntranceTileOffset(Coord* out) {
-    Coord pos = LastTilePx();
+Coord* CGrunt::GetTileAhead(Coord* out) {
+    Coord pos = TilePx();
     switch (m_facing.m_direction) {
         case DIR_NORTH:
             pos.m_y -= TILE_SIZE_PX;
@@ -3644,12 +3644,12 @@ void CGrunt::RestartLoopingSounds() {
 }
 
 RVA(0x00057d80, 0x11)
-void CGrunt::DestroyAnims() {
+void CGrunt::StopLoopSounds() {
     STOP_GRUNT_LOOP_SOUNDS;
 }
 
 RVA(0x00057db0, 0x8f8)
-b32 CGrunt::PathScan() {
+b32 CGrunt::FindDetour() {
     CMapMgr* map = g_gameReg->GetMapMgr();
 
     CPtrList* route = GetCoordList();
