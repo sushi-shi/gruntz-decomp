@@ -195,10 +195,13 @@ function's own source, so a CUR dip with MAX held is not a lost match, not a
 regression, and not a reason to reject a candidate. Use CUR only to read the
 emitted code and to confirm a result reproduces.
 
-`gruntz match` prints MAX movement only: `up`, `drop` (an edit moved the
-function's score down), `reset` (the edit left CUR where it was and only the
-new source hash lowered MAX; recorded in `docs/todos/syntactic-recovery.tsv`,
-not chased here), `edited`, and `new`. Check that output before claiming a
+`gruntz match` prints the functions below 100 now, the ones whose score moved
+in this run, and the MAX changes: `up`, `drop` (an edit moved the function's
+score down), `reset` (the edit left CUR where it was and only the new source
+hash lowered MAX; filed in `docs/todos/syntactic-recovery.tsv` by a run with
+`--record`, not chased here), `edited`, and `new`. `--try FILE` scores another
+source for the unit without touching the tree, and `gruntz walls diff <rva>`
+shows the whole function on both sides. Check that output before claiming a
 collateral loss, including for a shared helper's other callers. Never edit a
 score by hand.
 

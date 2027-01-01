@@ -48,7 +48,8 @@ storage, control flow, calling conventions, referents) outranks any score.
 2. Run `gruntz walls diagnose <rva> --asm` and `gruntz walls semdiff <rva>`.
    Check referents first, then calls and inlining, control flow, and finally
    registers and scheduling. Use `diagnose <rva> --source` to locate the first
-   difference in the candidate. A branch displacement can reflect a later edit.
+   difference in the candidate and `gruntz walls diff <rva>` to see the whole
+   function on both sides. A branch displacement can reflect a later edit.
 3. Reconstruct with the `match` skill and classify plateaus with
    `wall-identifier`. Use surviving sources, debug information, related
    builds, callers and sibling functions to predict a specific change before
@@ -56,12 +57,14 @@ storage, control flow, calling conventions, referents) outranks any score.
    Do not run permutation searches or vary declarations to steer codegen.
 4. Iterate with `gruntz match <unit|source>`: it compiles, labels, delinks,
    and compares only that TU (a few seconds), even after a header edit other
-   TUs include, and reports MAX changes only: an edited function against the
-   MAX it replaces, an unchanged one only if it beats its MAX. CUR dips of
-   unchanged functions are not reported and need no attention. An edit that
-   keeps CUR but lowers MAX through the new source hash is a `reset`: the loop
-   records it in `docs/todos/syntactic-recovery.tsv` for a later pass; do not
-   chase it while matching. Run
+   TUs include, and prints the functions below 100 now, the ones whose score
+   moved in this run, and the MAX changes. A dip of an unedited function keeps
+   its MAX and needs no action. An edit that keeps CUR but lowers MAX through
+   the new source hash is a `reset`: run once with `--record` on the source
+   you commit to file it in `docs/todos/syntactic-recovery.tsv`; do not chase
+   it while matching. Renames, comments and layout do not change a function's
+   source hash. `--try FILE` scores another source without touching the tree.
+   Run
    `gruntz build` (every TU, no gates) when the change spans units.
 5. Gates run only when preparing a merge: `gruntz build verify` (MAX gate plus
    the fast and normal tiers).

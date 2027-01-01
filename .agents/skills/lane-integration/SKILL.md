@@ -106,7 +106,7 @@ In the lane's slot:
    `DIP` are informational. A REGRESS is either fixed in the lane or
    adjudicated by the user before merging. Run `gruntz verify selftest` only
    if the lane touched `scripts/`.
-3. `gruntz match <edited units>` records byte-neutral MAX resets into
+3. `gruntz match <edited units> --record` files byte-neutral MAX resets in
    `docs/todos/syntactic-recovery.tsv`; commit that file if it changed.
 4. `gruntz verify bank` from that complete build, then commit the baseline
    and README.
