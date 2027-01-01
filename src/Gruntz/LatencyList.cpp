@@ -10,137 +10,137 @@
 #include <windowsx.h>
 
 RVA(0x00037b40, 0xb3)
-i32 CLatencyList::PopulateIpxOptions() {
+b32 CLatencyList::PopulateIpxOptions() {
     if (!AddNode("Automatic", 0, 0)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Very Low Latency [ping < 50]", 2, 10)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Low Latency [ping < 100]", 4, 10)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Medium Latency [ping < 200]", 6, 10)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Medium-High [ping < 250]", 8, 10)) {
-        return 0;
+        return false;
     }
     if (!AddNode("High Latency [ping < 400]", 12, 10)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Very High Latency [ping < 550]", 16, 10)) {
-        return 0;
+        return false;
     }
     return AddNode("Last Resort", 24, 10) != NULL;
 }
 
 RVA(0x00037c30, 0xb3)
-i32 CLatencyList::PopulateTcpIpOptions() {
+b32 CLatencyList::PopulateTcpIpOptions() {
     if (!AddNode("Automatic", 0, 0)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Very Low Latency [ping < 50]", 2, 10)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Low Latency [ping < 100]", 4, 10)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Medium Latency [ping < 200]", 6, 20)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Medium-High [ping < 250]", 8, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("High Latency [ping < 400]", 12, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Very High Latency [ping < 550]", 16, 30)) {
-        return 0;
+        return false;
     }
     return AddNode("Last Resort", 24, 30) != NULL;
 }
 
 RVA(0x00037d20, 0xb3)
-i32 CLatencyList::PopulateModemOptions() {
+b32 CLatencyList::PopulateModemOptions() {
     if (!AddNode("Automatic", 0, 0)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Very Low Latency [ping < 50]", 2, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Low Latency [ping < 100]", 4, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Medium Latency [ping < 200]", 6, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Medium-High [ping < 250]", 8, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("High Latency [ping < 400]", 12, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Very High Latency [ping < 550]", 16, 30)) {
-        return 0;
+        return false;
     }
     return AddNode("Last Resort", 24, 30) != NULL;
 }
+
 RVA(0x00037e10, 0xb3)
-i32 CLatencyList::PopulateSerialOptions() {
+b32 CLatencyList::PopulateSerialOptions() {
     if (!AddNode("Automatic", 0, 0)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Very Low Latency [ping < 50]", 2, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Low Latency [ping < 100]", 4, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Medium Latency [ping < 200]", 6, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Medium-High [ping < 250]", 8, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("High Latency [ping < 400]", 12, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Very High Latency [ping < 550]", 16, 30)) {
-        return 0;
+        return false;
     }
     return AddNode("Last Resort", 24, 30) != NULL;
 }
 
 RVA(0x00037f00, 0xb3)
-i32 CLatencyList::PopulateGenericOptions() {
+b32 CLatencyList::PopulateGenericOptions() {
     if (!AddNode("Automatic", 0, 0)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Very Low Latency [ping < 50]", 2, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Low Latency [ping < 100]", 4, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Medium Latency [ping < 200]", 6, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Medium-High [ping < 250]", 8, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("High Latency [ping < 400]", 12, 30)) {
-        return 0;
+        return false;
     }
     if (!AddNode("Very High Latency [ping < 550]", 16, 30)) {
-        return 0;
+        return false;
     }
     return AddNode("Last Resort", 24, 30) != NULL;
 }
 
 RVA(0x00037ff0, 0xe7)
 i32 CLatencyList::FillCombo(HWND hDlg, i32 ctrlId) {
-    // The signed count guard is required; IsEmpty emits a zero-only test.
     if (m_list.GetCount() <= 0) {
         return 0;
     }
@@ -151,9 +151,9 @@ i32 CLatencyList::FillCombo(HWND hDlg, i32 ctrlId) {
     ComboBox_ResetContent(combo);
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CKeyedNode* rec = static_cast<CKeyedNode*>(m_list.GetNext(pos));
-        i32 data = MAKELONG(rec->GetCommandDelay(), rec->GetResendInterval());
-        i32 idx = ComboBox_AddString(combo, static_cast<LPCTSTR>(rec->GetName()));
+        CLatencyNode* node = static_cast<CLatencyNode*>(m_list.GetNext(pos));
+        i32 data = MAKELONG(node->GetCmdDelay(), node->GetResendDelay());
+        i32 idx = ComboBox_AddString(combo, static_cast<LPCTSTR>(node->GetName()));
         if (idx != CB_ERR) {
             ComboBox_SetItemData(combo, idx, data);
         }
@@ -161,53 +161,48 @@ i32 CLatencyList::FillCombo(HWND hDlg, i32 ctrlId) {
     return m_list.GetCount();
 }
 
-RVA(0x00038120, 0x1d)
-CString CKeyedNode::GetName() {
-    return m_key;
-}
-
 RVA(0x00038150, 0x91)
-i32 CLatencyList::SelectItem(HWND hDlg, i32 id, i32 lo, i32 hi) {
-    HWND list = GetDlgItem(hDlg, id);
-    if (!list) {
-        return 0;
+b32 CLatencyList::SelectItem(HWND hDlg, i32 ctrlId, i32 cmdDelay, i32 resendDelay) {
+    HWND combo = GetDlgItem(hDlg, ctrlId);
+    if (combo == NULL) {
+        return false;
     }
-    i32 searching = 1;
+    b32 searching = true;
     i32 i = 0;
     while (searching) {
-        i32 data = ComboBox_GetItemData(list, i);
+        i32 data = ComboBox_GetItemData(combo, i);
         if (data != CB_ERR) {
-            i32 itemLo = LOWORD(data);
-            i32 itemHi = HIWORD(data);
-            if (itemLo == lo && itemHi == hi) {
-                if (ComboBox_GetCurSel(list) != i) {
-                    ComboBox_SetCurSel(list, i);
+            i32 itemCmdDelay = LOWORD(data);
+            i32 itemResendDelay = HIWORD(data);
+            if (itemCmdDelay == cmdDelay && itemResendDelay == resendDelay) {
+                if (ComboBox_GetCurSel(combo) != i) {
+                    ComboBox_SetCurSel(combo, i);
                 }
-                return 1;
+                return true;
             }
         } else {
-            searching = 0;
+            searching = false;
         }
         i++;
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00038220, 0x73)
-i32 CLatencyList::GetSelItemData(HWND hDlg, i32 id, i32* outLo, i32* outHi) {
-    HWND list = GetDlgItem(hDlg, id);
-    if (!list) {
-        return 0;
+b32 CLatencyList::GetSelItemData(HWND hDlg, i32 ctrlId, i32* cmdDelay, i32* resendDelay) {
+    HWND combo = GetDlgItem(hDlg, ctrlId);
+    if (combo == NULL) {
+        return false;
     }
-    i32 sel = ComboBox_GetCurSel(list);
+    i32 sel = ComboBox_GetCurSel(combo);
     if (sel == CB_ERR) {
-        return 0;
+        return false;
     }
-    i32 data = ComboBox_GetItemData(list, sel);
+    i32 data = ComboBox_GetItemData(combo, sel);
     if (data == CB_ERR) {
-        return 0;
+        return false;
     }
-    *outLo = LOWORD(data);
-    *outHi = HIWORD(data);
-    return 1;
+    *cmdDelay = LOWORD(data);
+    *resendDelay = HIWORD(data);
+    return true;
 }

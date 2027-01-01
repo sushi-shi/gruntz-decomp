@@ -6,37 +6,36 @@
 #include <NetMgr/NetConnectionType.h>
 
 RVA(0x00037910, 0x70)
-i32 CLatencyList::Dispatch(i32 mode) {
-    m_mode = mode;
-    NetConnectionType connectionType = static_cast<NetConnectionType>(mode);
+b32 CLatencyList::PopulateOptions(NetConnectionType connectionType) {
+    m_connectionType = connectionType;
     switch (connectionType) {
         case NETCONN_IPX:
             if (PopulateIpxOptions()) {
                 break;
             }
-            return 0;
+            return false;
         case NETCONN_TCPIP:
             if (PopulateTcpIpOptions()) {
                 break;
             }
-            return 0;
+            return false;
         case NETCONN_MODEM:
             if (PopulateModemOptions()) {
                 break;
             }
-            return 0;
+            return false;
         case NETCONN_SERIAL:
             if (PopulateSerialOptions()) {
                 break;
             }
-            return 0;
+            return false;
         case NETCONN_GENERIC:
             if (PopulateGenericOptions()) {
                 break;
             }
-            return 0;
+            return false;
         default:
-            return 0;
+            return false;
     }
-    return 1;
+    return true;
 }

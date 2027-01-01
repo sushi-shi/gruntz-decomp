@@ -3,7 +3,7 @@
 
 #include <Enums.h>
 
-GZ_ENUM_BEGIN(MultiStartDlgCtrlId)
+GZ_ENUM_CONST_BEGIN(MultiStartDlgCtrlId)
     IDC_MULTI_CUSTOM_WORLD = 0x42b,
     IDC_MULTI_CHAT_INPUT = 0x42d,
     IDC_MULTI_ECHO_LATENCY = 0x4e9,
@@ -11,6 +11,6 @@ GZ_ENUM_BEGIN(MultiStartDlgCtrlId)
     IDC_MULTI_CHAT_LOG = 0x511,
     IDC_MULTI_GAME_NAME = 0x512,
     IDC_MULTI_LATENCY = 0x527
-GZ_ENUM_END(MultiStartDlgCtrlId)
+GZ_ENUM_CONST_END(MultiStartDlgCtrlId)
 
 #endif

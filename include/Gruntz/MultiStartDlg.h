@@ -13,5 +13,4 @@ GZ_ENUM_BEGIN(MultiplayerPlayerKind)
     MULTI_PLAYER_HUMAN = 4
 GZ_ENUM_END(MultiplayerPlayerKind)
 
-extern char g_typeDesc2[];
 #endif // GRUNTZ_GRUNTZ_MULTISTARTDLG_H

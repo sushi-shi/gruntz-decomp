@@ -3,25 +3,67 @@
 
 #include <rva.h>
 
-#include <Gruntz/KeyedList.h>
+#include <Ints.h>
+#include <NetMgr/NetConnectionType.h>
 
-class CLatencyList : public CKeyedList {
+struct CLatencyNode {
+    CLatencyNode() {
+        m_name.Empty();
+        m_cmdDelay = 0;
+        m_resendDelay = 0;
+    }
+
+    RVA(0x000379f0, 0x57)
+    ~CLatencyNode() {
+        m_name.Empty();
+        m_cmdDelay = 0;
+        m_resendDelay = 0;
+    }
+
+    RVA(0x00038120, 0x1d)
+    CString GetName() {
+        return m_name;
+    }
+    i32 GetCmdDelay() const {
+        return m_cmdDelay;
+    }
+    i32 GetResendDelay() const {
+        return m_resendDelay;
+    }
+
+    CString m_name;
+    i32 m_cmdDelay;
+    i32 m_resendDelay;
+};
+
+class CLatencyList {
 public:
-    CLatencyList(i32 nBlockSize) : CKeyedList(nBlockSize) {}
+    CLatencyList() {
+        m_connectionType = NETCONN_NONE;
+    }
 
-    i32 Dispatch(i32 mode);
+    RVA(0x000c5280, 0x49)
+    ~CLatencyList() {
+        Clear();
+    }
 
-    i32 PopulateIpxOptions();
-    i32 PopulateTcpIpOptions();
-    i32 PopulateModemOptions();
-    i32 PopulateSerialOptions();
-    i32 PopulateGenericOptions();
+    b32 PopulateOptions(NetConnectionType connectionType);
+
+    void Clear();
+    CLatencyNode* AddNode(const char* name, i32 cmdDelay, i32 resendDelay);
+
+    b32 PopulateIpxOptions();
+    b32 PopulateTcpIpOptions();
+    b32 PopulateModemOptions();
+    b32 PopulateSerialOptions();
+    b32 PopulateGenericOptions();
 
     i32 FillCombo(HWND hDlg, i32 ctrlId);
+    b32 SelectItem(HWND hDlg, i32 ctrlId, i32 cmdDelay, i32 resendDelay);
+    b32 GetSelItemData(HWND hDlg, i32 ctrlId, i32* cmdDelay, i32* resendDelay);
 
-    i32 SelectItem(HWND hDlg, i32 id, i32 lo, i32 hi);
-
-    i32 GetSelItemData(HWND hDlg, i32 id, i32* outLo, i32* outHi);
+    CPtrList m_list;
+    NetConnectionType m_connectionType;
 };
 
 #endif // GRUNTZ_NET_LATENCYLIST_H

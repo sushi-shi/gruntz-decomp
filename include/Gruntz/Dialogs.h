@@ -61,7 +61,7 @@ GZ_ENUM_CONST_BEGIN(CheckpointDlgCtrlId)
 GZ_ENUM_CONST_END(CheckpointDlgCtrlId)
 
 GZ_ENUM_CONST_BEGIN(MultiStartTimerId)
-    MULTI_START_WATCHDOG_TIMER = 1
+    MULTI_START_UPDATE_TIMER = 1
 GZ_ENUM_CONST_END(MultiStartTimerId)
 
 class CLatencyList;
@@ -199,94 +199,80 @@ public:
     CMultiStartDlg(class CGruntzMgr* gameManager, CWnd* pParent);
 
     virtual BOOL DestroyWindow() OVERRIDE;
-    virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
-    virtual BOOL OnInitDialog() OVERRIDE;
 
-    virtual void OnOK() OVERRIDE;
+    b32 InitMapControls();
+    b32 UpdateMapControls();
+    b32 InitNetControls();
+    b32 UpdateNetControls();
 
-    i32 BuildLatencyOptions();
+    CComboBox* GetTypeComboBox(i32 slot);
+    CButton* GetReadyCheck(i32 slot);
+    CEdit* GetNameEditCtrl(i32 slot);
+    CComboBox* GetMaxGruntzComboBox(i32 slot);
+    CButton* GetColourButton(i32 slot);
 
-    i32 RefreshLatencyControl();
+    void SetType(i32 slot, i32 selection);
+    i32 GetType(i32 slot);
+    i32 GetMaxGruntz(i32 slot);
+    void SetMaxGruntz(i32 slot, i32 count);
+    void SetName(i32 slot, const char* name);
 
-    i32 GetLocalPlayerSlotIndex();
-
-    i32 InitializeWorldCombo();
-
-    void CommitWorldSelection();
-
-    void SetMaxGruntzSelection(i32 slot, i32 count);
-    void SetPlayerName(i32 slot, const char* name);
-    void AppendChatLine(const char* line);
-    i32 RefreshPlayerControls(i32 force);
-    void OnMaxGruntzSelection0();
-    void OnMaxGruntzSelection1();
-    void OnMaxGruntzSelection2();
-    void OnMaxGruntzSelection3();
+    void HandleTypeSelchange(i32 slot);
+    void AddChatMessage(const char* message);
+    b32 UpdateButtonColours();
+    void BroadcastPlayerSlotChanges();
+    b32 EnableChatControls();
+    b32 UpdatePlayers(b32 force);
+    void OnUpdate();
+    i32 GetLocalSlot();
+    b32 ChangeColor(i32 slot, i32 color);
+    void HandleNameChange(i32 slot);
     void CommitReadySelection(i32 slot);
 
-    b32 SetPlayerColor(i32 slot, ColorTint color);
-    void OnPlayerColor0();
-    void OnPlayerColor1();
-    void OnPlayerColor2();
-    void OnPlayerColor3();
-
-    void OnCustomWorld();
-
-    void OnTimer(u32 nIDEvent);
-    void OnMeasureItem(i32 nIDCtl, MEASUREITEMSTRUCT* lpmis);
-    void OnPlayerNameChange0();
-    void OnPlayerNameChange1();
-    void OnPlayerNameChange2();
-    void OnPlayerNameChange3();
-    void HandlePlayerNameChange(i32 slot);
-    void OnReadyToggle0();
-    void OnReadyToggle1();
-    void OnReadyToggle2();
-    void OnReadyToggle3();
-
-    void OnChatSend();
-
-    void CommitLatencySelection();
-
-    void EchoLatencySettings();
-
-    void BroadcastPlayerSlotChanges();
-    i32 RefreshWorldControls();
-
-    void ApplyPlayerTypeSelection(i32 slot);
-    i32 EnableChatControls();
-    void OnPlayerTypeSelection0();
-    void OnPlayerTypeSelection1();
-
-    void OnPlayerTypeSelection2();
-    void OnPlayerTypeSelection3();
-
-    void Watchdog();
-
-    CButton* GetReadyControl(i32 slot);
-    CEdit* GetPlayerNameControl(i32 slot);
-    CComboBox* GetMaxGruntzControl(i32 slot);
-    CWnd* GetPlayerColorControl(i32 slot);
-    CComboBox* GetPlayerTypeControl(i32 slot);
-    void SetPlayerTypeSelection(i32 slot, i32 selection);
-    i32 GetPlayerTypeSelection(i32 slot);
-    i32 GetMaxGruntzSelection(i32 slot);
-
-    void OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis);
-
-    i32 PaintPlayerColorControls();
-
     class CGruntzMgr* m_gameManager;
-
-    CLatencyList* m_latencyOptions;
+    CLatencyList* m_latencyList;
     // @identity-TODO: unaccessed span required by m_usesCustomMap's retail offset;
     // dialog initialization and data exchange do not identify its members.
     char m_pad64[8];
     b32 m_usesCustomMap;
-    CString m_worldName;
+    CString m_mapName;
     // @identity-TODO: only list construction/destruction uses this member;
-    // latency options and world selection use different storage.
+    // latency options and map selection use different storage.
     CStringList m_reserved74;
+
+protected:
+    virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
+    virtual BOOL OnInitDialog() OVERRIDE;
+    virtual void OnOK() OVERRIDE;
+
+    void OnSelChangeType1();
+    void OnSelChangeType2();
+    void OnSelChangeType3();
+    void OnSelChangeType4();
+    void OnTimer(u32 nIDEvent);
+    void OnMeasureItem(i32 nIDCtl, MEASUREITEMSTRUCT* lpmis);
+    void OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis);
+    void OnColor1();
+    void OnColor2();
+    void OnColor3();
+    void OnColor4();
+    void OnLoadCustom();
+    void OnSelchangeMaplist();
+    void OnSend();
+    void OnChangeName1();
+    void OnChangeName2();
+    void OnChangeName3();
+    void OnChangeName4();
+    void OnSelchangeMaxgruntz1();
+    void OnSelchangeMaxgruntz2();
+    void OnSelchangeMaxgruntz3();
+    void OnSelchangeMaxgruntz4();
+    void OnSelchangeNetlist();
+    void OnReady1();
+    void OnReady2();
+    void OnReady3();
+    void OnReady4();
+    void OnMultihelp();
 
     MFC_MESSAGE_MAP_CLASS(CMultiStartDlg)
     DECLARE_MESSAGE_MAP()
@@ -315,6 +301,7 @@ public:
 
     CMultiHelpDlg(CWnd* pParent);
 
+protected:
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
 
     DECLARE_MESSAGE_MAP()

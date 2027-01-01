@@ -4,6 +4,7 @@
 #include <Enums.h>
 
 GZ_ENUM_BEGIN(NetConnectionType)
+    NETCONN_NONE = 0,
     NETCONN_IPX = 1,
     NETCONN_TCPIP = 2,
     NETCONN_MODEM = 3,
