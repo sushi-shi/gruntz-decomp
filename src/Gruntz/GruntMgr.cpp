@@ -180,19 +180,18 @@ i32 CGruntMgr::AddGrunt(
             goto fail;
         }
 
-        i32 unitIndex = 0;
         b32 inWater;
         if (hasToob != false && (attr & IDX(CELL_FLAG_WATER)) != 0) {
             inWater = true;
-            if (mode != GRUNT_ENTRANCE_NONE) {
-                goto fail;
-            }
         } else {
             inWater = false;
         }
+        if (inWater != false && mode != GRUNT_ENTRANCE_NONE) {
+            goto fail;
+        }
 
-        i32 base = playerIndex * TM_UNITS_PER_PLAYER;
-        while (m_units[base + unitIndex] != NULL) {
+        i32 unitIndex = 0;
+        while (m_units[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] != NULL) {
             if (unitIndex >= TM_UNITS_PER_PLAYER) {
                 goto fail;
             }
@@ -328,10 +327,10 @@ i32 CGruntMgr::AddGrunt(
                 WireTileSwitchLogic(logic, x, y);
             }
 
-            m_units[base + unitIndex] = logic;
+            m_units[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = logic;
             m_unitCountByPlayer[playerIndex] += 1;
-            m_unitExited[base + unitIndex] = false;
-            game->GetStatsMgr()->m_gruntzSpawnedByPlayer[playerIndex] += 1;
+            m_unitExited[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = false;
+            g_gameReg->GetStatsMgr()->IncreaseSpawnedGruntz(playerIndex);
             return unitIndex;
         }
     }

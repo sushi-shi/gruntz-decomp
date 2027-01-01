@@ -144,6 +144,9 @@ public:
 
     i32 CountAllFlagCaptures(i32 playerIndex);
     i32 GetFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerIndex);
+    void IncreaseSpawnedGruntz(i32 playerIndex) {
+        m_gruntzSpawnedByPlayer[playerIndex]++;
+    }
     void IncreaseKillz(i32 killerPlayerIndex, i32 victimPlayerIndex);
     void ResetKillz();
     i32 GetKillz(i32 playerIndex);
