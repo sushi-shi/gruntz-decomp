@@ -1,109 +1,117 @@
 #ifndef GRUNTZ_GRUNTZ_GRUNTZCOMMANDMACROS_H
 #define GRUNTZ_GRUNTZ_GRUNTZCOMMANDMACROS_H
 
-#define PLAYCUE(TAG)                                                                               \
+#define PLAY_CUE(key)                                                                              \
     if (m_world->SoundRegistry()->IsSilent() == false) {                                           \
-        SoundCue* _c = static_cast<SoundCue*>(m_world->SoundRegistry()->Lookup(TAG));              \
-        if (_c)                                                                                    \
-            _c->PlayIfElapsed(g_soundVolumePercent, 0, 0, 0);                                      \
-    }
-
-#define PLAYCUE_MAP(TAG, VAR)                                                                      \
-    {                                                                                              \
-        SoundCueRegistry* _reg = m_world->SoundRegistry();                                         \
-        if (_reg->IsSilent() == false) {                                                           \
-            VAR = _reg->FindCue(TAG);                                                              \
-            if (VAR)                                                                               \
-                VAR->PlayIfElapsed(g_soundVolumePercent, 0, 0, 0);                                 \
+        SoundCue* cue = static_cast<SoundCue*>(m_world->SoundRegistry()->Lookup(key));             \
+        if (cue) {                                                                                 \
+            cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);                                 \
         }                                                                                          \
     }
 
-#define ITEMCHEAT(N, MSG)                                                                          \
+// Cheat: the item becomes the mouse cursor, to be dropped on a grunt.
+#define GIVE_ITEM(item, message)                                                                   \
     {                                                                                              \
-        CPlay* _g = PickPlayOrPausedState();                                                       \
-        if (!_g)                                                                                   \
-            return 0;                                                                              \
-        _g->SelectCursor(N);                                                                       \
-        PLAYCUE("GAME_MAJORCHEAT");                                                                \
-        AppendChatMessage(MSG);                                                                    \
-        return 1;                                                                                  \
+        CPlay* play = PickPlayOrPausedState();                                                     \
+        if (!play) {                                                                               \
+            return false;                                                                          \
+        }                                                                                          \
+        play->SelectCursor(IDX(item));                                                             \
+        PLAY_CUE("GAME_MAJORCHEAT");                                                               \
+        AppendChatMessage(message);                                                                \
+        return true;                                                                               \
     }
 
-#define WARP(N, ERR)                                                                               \
+// Cheat: the one selected grunt takes the powerup.
+#define GIVE_POWERUP(powerup, message)                                                             \
+    {                                                                                              \
+        if (!PickPlayOrPausedState()) {                                                            \
+            return false;                                                                          \
+        }                                                                                          \
+        CGrunt* selected = m_triggerMgr->SoleSelectedGrunt();                                      \
+        if (!selected) {                                                                           \
+            return false;                                                                          \
+        }                                                                                          \
+        if (selected->GetPlayerIndex() != g_curPlayer) {                                           \
+            return false;                                                                          \
+        }                                                                                          \
+        CGrunt* grunt =                                                                            \
+            m_triggerMgr->UnitAt(selected->GetPlayerIndex(), selected->GetUnitIndex());            \
+        b32 taken = (grunt && grunt->IsEntranceCommitted())                                        \
+                        ? grunt->BeginPickupAnimation(powerup, 0, 0, 0, 1)                         \
+                        : 0;                                                                       \
+        if (!taken) {                                                                              \
+            return false;                                                                          \
+        }                                                                                          \
+        PLAY_CUE("GAME_MAJORCHEAT");                                                               \
+        AppendChatMessage(message);                                                                \
+        return true;                                                                               \
+    }
+
+// Cheat: the one selected grunt casts the spell.
+#define CAST_SPELL(spell, message)                                                                 \
+    {                                                                                              \
+        if (!PickPlayOrPausedState()) {                                                            \
+            return false;                                                                          \
+        }                                                                                          \
+        CGrunt* selected = m_triggerMgr->SoleSelectedGrunt();                                      \
+        if (!selected) {                                                                           \
+            return false;                                                                          \
+        }                                                                                          \
+        if (selected->GetPlayerIndex() != g_curPlayer) {                                           \
+            return false;                                                                          \
+        }                                                                                          \
+        if (!selected->CastSpell(IDX(spell))) {                                                    \
+            return false;                                                                          \
+        }                                                                                          \
+        PLAY_CUE("GAME_MAJORCHEAT");                                                               \
+        AppendChatMessage(message);                                                                \
+        return true;                                                                               \
+    }
+
+#define WARP_TO_LEVEL(level, errorDetail)                                                          \
     {                                                                                              \
         m_gameMode = GAMEMODE_QUESTZ;                                                              \
         m_strWorldFile.Empty();                                                                    \
-        if (!LoadLevel((N), 0, 1))                                                                 \
-            ReportError(IDX(IDS_SET_GAME_STATE), (ERR));                                           \
-        return 1;                                                                                  \
+        if (!LoadLevel(level, false, 1)) {                                                         \
+            ReportError(IDX(IDS_SET_GAME_STATE), errorDetail);                                     \
+        }                                                                                          \
+        return true;                                                                               \
     }
 
-#define BRICKPICKUP(ID, MSG)                                                                       \
+// The menu's music stops and its cursor hides while a movie plays.
+#define PLAY_MOVIE(movie)                                                                          \
     {                                                                                              \
-        if (!PickPlayOrPausedState())                                                              \
-            return 0;                                                                              \
-        CGrunt* _cell = m_triggerMgr->SoleSelectedGrunt();                                         \
-        if (!_cell)                                                                                \
-            return 0;                                                                              \
-        if (_cell->GetPlayerIndex() != g_curPlayer)                                                \
-            return 0;                                                                              \
-        CGrunt* _c2 = m_triggerMgr->UnitAt(_cell->GetPlayerIndex(), _cell->GetUnitIndex());        \
-        i32 _r =                                                                                   \
-            (_c2 && _c2->IsEntranceCommitted()) ? _c2->BeginPickupAnimation(ID, 0, 0, 0, 1) : 0;   \
-        if (!_r)                                                                                   \
-            return 0;                                                                              \
-        PLAYCUE("GAME_MAJORCHEAT");                                                                \
-        AppendChatMessage(MSG);                                                                    \
-        return 1;                                                                                  \
-    }
-
-#define BRICKABILITY(N, MSG)                                                                       \
-    {                                                                                              \
-        if (!PickPlayOrPausedState())                                                              \
-            return 0;                                                                              \
-        CGrunt* _cell = m_triggerMgr->SoleSelectedGrunt();                                         \
-        if (!_cell)                                                                                \
-            return 0;                                                                              \
-        if (_cell->GetPlayerIndex() != g_curPlayer)                                                \
-            return 0;                                                                              \
-        if (!_cell->CastSpell(N))                                                                  \
-            return 0;                                                                              \
-        PLAYCUE("GAME_MAJORCHEAT");                                                                \
-        AppendChatMessage(MSG);                                                                    \
-        return 1;                                                                                  \
-    }
-
-#define RESTART(N)                                                                                 \
-    {                                                                                              \
-        CMenuState* mus = 0;                                                                       \
-        GameStateId st = m_curState->GetStateId();                                                 \
-        if (st == GAMESTATE_MENU) {                                                                \
-            mus = static_cast<CMenuState*>(m_curState);                                            \
-            (static_cast<CMenuState*>(m_curState))->StopMusicChain();                              \
-            while (ShowCursor(0) >= 0) {                                                           \
+        CMenuState* menu = NULL;                                                                   \
+        GameStateId state = m_curState->GetStateId();                                              \
+        if (state == GAMESTATE_MENU) {                                                             \
+            menu = static_cast<CMenuState*>(m_curState);                                           \
+            static_cast<CMenuState*>(m_curState)->StopMusicChain();                                \
+            while (ShowCursor(false) >= 0) {                                                       \
             }                                                                                      \
         }                                                                                          \
-        PlayMovieEntry(IDX(N));                                                                    \
-        if (mus) {                                                                                 \
-            mus->StartMusic();                                                                     \
-            while (ShowCursor(1) < 0) {                                                            \
+        PlayMovieEntry(IDX(movie));                                                                \
+        if (menu) {                                                                                \
+            menu->StartMusic();                                                                    \
+            while (ShowCursor(true) < 0) {                                                         \
             }                                                                                      \
         }                                                                                          \
-        return 1;                                                                                  \
+        return true;                                                                               \
     }
 
-#define RESTART2(N)                                                                                \
+#define PLAY_MOVIE_KEEP_CURSOR(movie)                                                              \
     {                                                                                              \
-        CMenuState* mus = 0;                                                                       \
-        GameStateId st = m_curState->GetStateId();                                                 \
-        if (st == GAMESTATE_MENU) {                                                                \
-            mus = static_cast<CMenuState*>(m_curState);                                            \
-            (static_cast<CMenuState*>(m_curState))->StopMusicChain();                              \
+        CMenuState* menu = NULL;                                                                   \
+        GameStateId state = m_curState->GetStateId();                                              \
+        if (state == GAMESTATE_MENU) {                                                             \
+            menu = static_cast<CMenuState*>(m_curState);                                           \
+            static_cast<CMenuState*>(m_curState)->StopMusicChain();                                \
         }                                                                                          \
-        PlayMovieEntry(IDX(N));                                                                    \
-        if (mus)                                                                                   \
-            mus->StartMusic();                                                                     \
-        return 1;                                                                                  \
+        PlayMovieEntry(IDX(movie));                                                                \
+        if (menu) {                                                                                \
+            menu->StartMusic();                                                                    \
+        }                                                                                          \
+        return true;                                                                               \
     }
 
 #endif // GRUNTZ_GRUNTZ_GRUNTZCOMMANDMACROS_H
