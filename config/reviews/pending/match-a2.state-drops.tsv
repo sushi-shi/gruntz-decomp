@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x075e90	gruntmgr	?GruntUsingItem@CGruntMgr@@QAEHHHHHHH@Z	86.7400	86.6800	edited: the x of the tile centre is worked out before the y, as in retail; 86.79 with 48 or 6150 names in front, where the old text gives 86.74
