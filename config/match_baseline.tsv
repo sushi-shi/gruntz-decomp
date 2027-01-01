@@ -66,7 +66,7 @@ bzkinddispatch	1	1
 chatboxowner	15	15
 cheatmgr	6	5
 checkpointdlg	6	6
-cimage	28	21
+cimage	28	20
 cmdscrollapply	3	3
 commandmgr	44	44
 compress	1	1
@@ -132,12 +132,12 @@ fortresslogic	75	68
 gameapp	24	24
 gamedevice	2	2
 gameinfostring	4	4
-gamelevel	101	85
+gamelevel	102	95
 gamelevelmove	11	10
 gameobjectlogictypes	1	1
 gamewnd	17	17
 grunt	64	55
-gruntbehavior	51	32
+gruntbehavior	51	31
 gruntbombzstep	1	1
 gruntbrickzstep	1	0
 gruntcombat	6	2
@@ -147,11 +147,11 @@ gruntgauntletzstep	1	0
 gruntgooberzstep	2	1
 grunthitandrunnerstep	1	0
 gruntindicatorlogic	38	35
-gruntmgr	79	51
+gruntmgr	79	52
 gruntobjectguardstep	1	0
 gruntpostguardstep	1	1
 gruntpuddle	1	1
-gruntscrollzstep	1	1
+gruntscrollzstep	1	0
 gruntshovelzstep	1	0
 gruntsmartchaserstep	1	0
 gruntspawnconfig	20	20
@@ -159,12 +159,12 @@ grunttimebombzstep	1	0
 grunttoolthiefstep	1	0
 grunttoyerstep	1	1
 gruntvoice	15	14
-gruntwandzstep	1	1
+gruntwandzstep	1	0
 gruntzapp	16	16
 gruntzmapmgr	2	2
 gruntzmgr	223	217
 gruntzplayer	17	17
-gruntzstatusbar	124	118
+gruntzstatusbar	124	119
 gruntzwnd	32	32
 hazardlogic	40	33
 helpstate	9	9
@@ -185,16 +185,16 @@ keyboarddevice	4	4
 keyedlist	3	3
 levelplane	34	25
 levelpreview	11	11
-leveltimer	13	12
+leveltimer	13	11
 lightfx	8	6
-lightfxrender	24	13
+lightfxrender	24	15
 lightmgr	3	3
 loadgamemenu	4	4
 mainmenubuilder	2	2
 maplogic	1	1
-mapmgr	27	22
+mapmgr	27	21
 menuitem	20	20
-menupage	47	46
+menupage	47	47
 menustate	17	17
 menutree	29	29
 midi	13	13
@@ -213,9 +213,9 @@ netmgr	46	46
 netmgrerror	2	2
 netmgrnodes	8	8
 pixeltileimageset	9	9
-play	106	93
+play	105	93
 playassetload	17	17
-projectile	22	19
+projectile	22	18
 ptadd	1	1
 ptctdt	2	2
 ptdiff	1	1
@@ -231,9 +231,9 @@ rezmgr	72	72
 savegamedialogs	10	10
 savemgr	25	24
 sbi_gruntmachine	6	5
-sbi_image	5	5
+sbi_image	5	4
 sbi_imageset	6	5
-sbi_imagesetani	5	4
+sbi_imagesetani	5	5
 sbi_menuitem	9	9
 sbi_rectonly	3	3
 sbi_sidetab	6	6
@@ -248,7 +248,7 @@ soundfont	6	6
 soundmgr	26	26
 sparam	3	3
 splashstate	9	9
-spriteref	2	2
+spriteref	2	1
 spritereftable	10	10
 startupprompt	1	1
 state	19	18
@@ -258,7 +258,7 @@ statsmgr	31	31
 statusbaritem	2	2
 statusbarspriteacts	5	5
 tilelogicpump	39	36
-tileswitchlogic	50	49
+tileswitchlogic	50	50
 toobspikez	5	4
 tools	15	15
 trees	21	21
@@ -453,7 +453,7 @@ battlezattackstep	?TrackAssignedEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100
 battlezbrickstep	?ScanRegion@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	28	n1:df5348ffdb83	0x32ce0	100.0000	
 battlezdefenderstep	?CanIssueAiOrders@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	19	n1:a2a63ff8609b	0x34460	100.0000	
 battlezdefenderstep	?RecycleCoords@CGrunt@@QAEXXZ	100.0000	100.0000	5	n1:d436096169a3	0x343f0	100.0000	
-battlezdefenderstep	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	99.2848	98.7916	48	n1:e0ab5723f06e	0x33520	99.9948	
+battlezdefenderstep	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	99.2848	99.2848	48	n1:e0ab5723f06e	0x33520	99.9948	
 battlezdefenderstep	?handle_inl@zErrHandling@@QBEXPBDH@Z	100.0000	100.0000	2	cpp:n1:5137c173f429	0x34960	100.0000	
 battlezdlgcolors	??0CBattlezDlgColors@@QAE@PAVCGruntzMgr@@HHPAVCWnd@@@Z	100.0000	100.0000	3	n1:54d0a071d349	0x17930	100.0000	
 battlezdlgcolors	??_GCBattlezDlgColors@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:9dcc8dcb5fee	0x17980	100.0000	
@@ -513,7 +513,7 @@ battlezmapconfig	?ValidateUnitPath@CCompConAI@@QAEHPAVCGrunt@@@Z	91.4421	91.4421
 battlezmapconfig	?get@_zdvec@@IAEPAXH@Z	100.0000	100.0000	1	cpp:n1:c6e8fb176f9a	0x312a0	100.0000	
 battlezreserveplace	?ForcePlaceFromReserve@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	7	n1:4a4e29ec5ae4	0x35550	100.0000	
 battlezspawncheck	?CheckQueuedSpawnTile@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	23	n1:c38b595f18a6	0x34c70	100.0000	
-battlezspystep	?SendSpyToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z	95.0000	92.5330	37	n1:8a0f54c7beea	0x358a0	95.0000	
+battlezspystep	?SendSpyToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z	95.0000	95.0000	37	n1:8a0f54c7beea	0x358a0	95.0000	
 battlezswitchstep	?RerouteSwitchSeeker@CCompConAI@@QAEHPAVCGrunt@@@Z	92.6555	92.6555	26	n1:2546b8f86724	0x35f10	92.6555	
 bitarray	??YzBitSet@@QAEAAV0@ABV0@@Z	100.0000	100.0000	3	n1:35980fb874f7	0x193680	100.0000	
 bitarray	?extend@zBitSet@@AAEAAV1@I@Z	100.0000	100.0000	8	n1:326b90a54c93	0x193640	100.0000	
@@ -572,7 +572,7 @@ bootystateactivate	?UpdateWarpstonez@CBootyState@@QAEHXZ	100.0000	100.0000	13	n1
 brickz	?FindPathWithEndpointOverrides@CMapMgr@@QAEHHHHHPAVCPtrList@@HHH@Z	90.2761	90.2761	9	n1:defdad868138	0x81e10	90.2761	
 brickz	?LineIsClear@CMapMgr@@QAEHHHHH@Z	100.0000	100.0000	2	n1:cab243329afb	0x82250	100.0000	
 brickz	?UpdateDiagonals@CMapMgr@@QAEHPAVCGruntzMgr@@@Z	90.1655	90.1655	7	n1:405e2a085b22	0x82030	90.1655	
-brickzload	?BuildCellAttributes@CGruntzMapMgr@@QAEHHH@Z	97.5562	97.5562	42	n1:cc44d55b71b4	0x810f0	97.5562	
+brickzload	?BuildCellAttributes@CGruntzMapMgr@@QAEHHH@Z	97.5562	97.5497	42	n1:cc44d55b71b4	0x810f0	97.5562	
 buteglobals	??_G?$zDArray@VCString@@@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:277ede98f193	0x16ea20	100.0000	
 buteglobals	??_G?$zSymTab@H@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:277ede98f193	0x16e9c0	100.0000	
 buteglobals	?Archive@CUserLogic@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	11	n1:9e72061b88bd	0x16e7f0	100.0000	
@@ -687,13 +687,13 @@ cimage	$anon_data_54482fcd51b817f45ba538f4db0a3a15c0f5603f7e40466aa4f0596e10b661
 cimage	??0CRenderState@@QAE@XZ	100.0000	100.0000	3	n1:efc5bd0db0b0	0x1549d0	100.0000	
 cimage	??1CRenderState@@UAE@XZ	100.0000	100.0000	1	n1:9c6646a3f83e	0x154a50	100.0000	
 cimage	??_GCRenderState@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:6542926c0d27	0x154a30	100.0000	
-cimage	?BlitFlipH@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	99.9403	99.9055	11	n1:454f397d522a	0x153d90	100.0000	
-cimage	?BlitFlipV@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	99.8889	11	n1:f2f0e1c28dd0	0x153b20	100.0000	
-cimage	?BlitNorm@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	99.8543	10	n1:d15d5636c1f7	0x1538c0	100.0000	
+cimage	?BlitFlipH@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	99.9403	99.2040	11	n1:454f397d522a	0x153d90	100.0000	
+cimage	?BlitFlipV@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	99.8841	11	n1:f2f0e1c28dd0	0x153b20	100.0000	
+cimage	?BlitNorm@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	99.8744	10	n1:d15d5636c1f7	0x1538c0	100.0000	
 cimage	?BlitShadeFlipH@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	99.9809	99.9426	11	n1:7698990afb4c	0x154750	100.0000	
-cimage	?BlitShadeFlipHV@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	97.1268	11	n1:c017e3233507	0x153ff0	100.0000	
-cimage	?BlitShadeFlipV@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	99.9378	99.9378	11	n1:4a83f893591c	0x1544d0	100.0000	
-cimage	?BlitShadeNorm@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	100.0000	11	n1:033ce35ac241	0x154270	100.0000	
+cimage	?BlitShadeFlipHV@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	97.1972	11	n1:c017e3233507	0x153ff0	100.0000	
+cimage	?BlitShadeFlipV@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	99.9378	99.8277	11	n1:4a83f893591c	0x1544d0	100.0000	
+cimage	?BlitShadeNorm@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	99.8522	11	n1:033ce35ac241	0x154270	100.0000	
 cimage	?BuildShadeBlitter@CImage@@QAEHPAUPidHeader@@I@Z	100.0000	100.0000	10	n1:321c1b89e29f	0x153180	100.0000	
 cimage	?CopyFrom@CImage@@QAEHPAV1@@Z	100.0000	100.0000	1	n1:969c858f1571	0x1532b0	100.0000	
 cimage	?Create@CImage@@UAEHPADH@Z	100.0000	100.0000	9	n1:fd3dcf090e9c	0x152e90	100.0000	
@@ -1658,7 +1658,7 @@ dynamicmgr	?SetDotColor@CWwdDotObject@@UAEXE@Z	100.0000	100.0000	3	n1:e3b5909de1
 dynamicmgr	?Setup@CSprite@@UAEHHHHPAVCLogic@@@Z	100.0000	100.0000	5	n1:2ecfebd41a4d	0x15b940	100.0000	
 dynamicmgr	?SetupDeferred@CWwdDeferredObject@@UAEHHPAVCLogic@@@Z	100.0000	100.0000	5	n1:e3c6f7816493	0x15bc30	100.0000	
 dynamicmgr	?SetupDot@CWwdDotObject@@UAEHHHHPAVCLogic@@H@Z	100.0000	100.0000	6	n1:eafe874c19fb	0x15c1d0	100.0000	
-dynamicmgr	?SumWeighted@CDynamicMgr@@QAEHXZ	100.0000	99.8518	2	n1:c110f13e1aa4	0x15aaf0	100.0000	
+dynamicmgr	?SumWeighted@CDynamicMgr@@QAEHXZ	100.0000	99.8889	2	n1:c110f13e1aa4	0x15aaf0	100.0000	
 dynamicmgr	?Unload@CDynamic@@UAEXXZ	100.0000	100.0000	2	n1:348d9532b34c	0x15b5d0	100.0000	
 dynamicmgr	?Unload@CDynamicMgr@@UAEXXZ	100.0000	100.0000	1	n1:e6ecf7da27ec	0x1591e0	100.0000	
 dynamicmgr	?Unload@CSprite@@UAEXXZ	100.0000	100.0000	2	n1:9ad23de4fa47	0x15b980	100.0000	
@@ -1949,8 +1949,8 @@ gameinfostring	?BuildGameDate@@YAHPAUCGameInfoTime@@@Z	100.0000	100.0000	4	n1:bd
 gameinfostring	?FormatGameInfoString@CGameInfo@@QAEHXZ	100.0000	100.0000	3	n1:53dfd6665c31	0x1183b0	100.0000	
 gameinfostring	?HasSupportedVersion@CGameInfo@@QAEHXZ	100.0000	100.0000	1	n1:11fd50dbfebd	0x1182f0	100.0000	
 gameinfostring	?ValidateGameTime@@YAHPAUCGameInfoTime@@@Z	100.0000	100.0000	2	n1:36f90c789b53	0x118310	100.0000	
-gamelevel	??0CGameLevel@@QAE@PAVCWap@@HH@Z	100.0000	100.0000	5	n1:8a10d039445c	0x15ccd0	100.0000	
-gamelevel	??1CGameLevel@@UAE@XZ	100.0000	100.0000	1	n1:8fca28aa5be4	0x1611e0	100.0000	
+gamelevel	??0CGameLevel@@QAE@PAVCWap@@HH@Z	100.0000	100.0000	6	n1:e73c10f3f98c	0x15ccd0	100.0000	
+gamelevel	??1CGameLevel@@UAE@XZ	100.0000	100.0000	2	n1:9c6646a3f83e	0x1611e0	100.0000	
 gamelevel	??1CPixelTileImageSet@@UAE@XZ	100.0000	100.0000	1	n1:9c6646a3f83e	0x161500	100.0000	
 gamelevel	??1CRectTileImageSet@@UAE@XZ	100.0000	100.0000	1	cpp:n1:d6fa1048ff1a	0x161460	100.0000	
 gamelevel	??1CTileImageSet@@UAE@XZ	100.0000	100.0000	1	cpp:n1:d6fa1048ff1a	0x161560	100.0000	
@@ -1959,15 +1959,25 @@ gamelevel	??_GCGameLevel@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:d6fa1048ff1a	0x16
 gamelevel	??_GCPixelTileImageSet@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:d6fa1048ff1a	0x1614e0	100.0000	
 gamelevel	??_GCRectTileImageSet@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:d6fa1048ff1a	0x161440	100.0000	
 gamelevel	??_GCUniformTileImageSet@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:d6fa1048ff1a	0x161350	100.0000	
-gamelevel	?Archive@CGameLevel@@QAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	6	n1:c0beb739dcd0	0x160f70	100.0000	
-gamelevel	?AxisProbe@CGameLevel@@AAE?AW4TileCollisionKind@@HH@Z	100.0000	100.0000	11	n1:ad424071f182	0x161270	100.0000	
-gamelevel	?CanLandOnPlatform@CGameLevel@@AAEHPAVCDynamic@@0HHPAHH@Z	89.4865	77.3919	3	n1:4c3250d575e2	0x15fe40	89.4865	
-gamelevel	?CanLoadName@CGameLevel@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	1	n1:c5990f8a9785	0x161180	100.0000	
-gamelevel	?CanSaveName@CGameLevel@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	1	n1:c5990f8a9785	0x161090	100.0000	
-gamelevel	?ClampSpan@CGameLevel@@AAEHHHPAH0@Z	100.0000	100.0000	11	n1:5bc5402c9943	0x15ffe0	100.0000	
-gamelevel	?DispatchMove@CGameLevel@@QAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	6	n1:ff15d580881b	0x15dfb0	100.0000	
-gamelevel	?FindPlaneByName@CGameLevel@@QAEPAVCLevelPlane@@PBD@Z	100.0000	100.0000	6	n1:c7bb8f5ef04b	0x15dde0	100.0000	
-gamelevel	?FreeMove@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	96.6800	96.6800	2	n1:14ce34ef3123	0x15eb00	96.6800	
+gamelevel	?Archive@CGameLevel@@QAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	7	n1:2e09365cb6ab	0x160f70	100.0000	
+gamelevel	?AxisProbe@CGameLevel@@AAE?AW4TileCollisionKind@@HH@Z	100.0000	100.0000	12	n1:497bdb838211	0x161270	100.0000	
+gamelevel	?CanLandOnPlatform@CGameLevel@@AAEHPAVCDynamic@@0HHPAHH@Z	99.9730	99.9730	4	n1:0172617a6f07	0x15fe40	99.9730	
+gamelevel	?CanLoad@CGameLevel@@AAEHPAVCArchiver@@@Z	100.0000	100.0000	1	n1:c5990f8a9785	0x161180	100.0000	
+gamelevel	?CanSave@CGameLevel@@AAEHPAVCArchiver@@@Z	100.0000	100.0000	1	n1:c5990f8a9785	0x161090	100.0000	
+gamelevel	?CheckFooting@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	3	n1:9aee63d13c71	0x15eb00	100.0000	
+gamelevel	?ClimbDown@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	3	n1:50ec448c0370	0x15f7b0	100.0000	
+gamelevel	?ClimbUp@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	3	n1:ea592cc07613	0x15f610	100.0000	
+gamelevel	?DeflateMainBlock@CGameLevel@@QAEIPBEIPAEI@Z	100.0000	100.0000	3	n1:ca9bb1771d48	0x160870	100.0000	
+gamelevel	?DispatchMove@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	7	n1:66c7b8ced11a	0x15dfb0	100.0000	
+gamelevel	?DrawAfterMainPlane@CGameLevel@@AAEXPAVCVirtPage@@@Z	100.0000	100.0000	4	n1:7638a4ddf27f	0x15db00	100.0000	
+gamelevel	?DrawThroughMainPlane@CGameLevel@@AAEXPAVCVirtPage@@@Z	100.0000	100.0000	4	n1:0961876bdad8	0x15dad0	100.0000	
+gamelevel	?DropToFloor@CGameLevel@@QAEHPAVCDynamic@@H@Z	100.0000	100.0000	5	n1:f283bdb894d2	0x160a40	100.0000	
+gamelevel	?FindCeiling@CGameLevel@@AAEHPAVCDynamic@@HHPAH@Z	100.0000	100.0000	2	n1:259cd217597c	0x15f340	100.0000	
+gamelevel	?FindClimbAbove@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	3	n1:837982eb63e7	0x15fb10	100.0000	
+gamelevel	?FindClimbBelow@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	4	n1:18fa122cd691	0x15f9f0	100.0000	
+gamelevel	?FindClimbTop@CGameLevel@@AAEHHHHPAH@Z	100.0000	100.0000	3	n1:feafac69e63f	0x15f8d0	100.0000	
+gamelevel	?FindFloor@CGameLevel@@AAEHPAVCDynamic@@HHPAH@Z	100.0000	100.0000	2	n1:1a4f1d3c2a75	0x15f090	100.0000	
+gamelevel	?FindPlaneByName@CGameLevel@@QAEPAVCLevelPlane@@PBD@Z	100.0000	100.0000	7	n1:f611f89eec29	0x15dde0	100.0000	
 gamelevel	?FreePixels@CPixelTileImageSet@@UAEXXZ	100.0000	100.0000	3	n1:ad7469ee574c	0x1614b0	100.0000	
 gamelevel	?FreePixels@CRectTileImageSet@@UAEXXZ	100.0000	100.0000	1	n1:6fee7270dab2	0x161420	100.0000	
 gamelevel	?FreePixels@CUniformTileImageSet@@UAEXXZ	100.0000	100.0000	1	n1:6fee7270dab2	0x161330	100.0000	
@@ -1980,83 +1990,74 @@ gamelevel	?GetKind@CUniformTileImageSet@@UAEHXZ	100.0000	100.0000	1	n1:c6429716d
 gamelevel	?GetStride@CPixelTileImageSet@@UAEHXZ	100.0000	100.0000	5	n1:574182e4101e	0x161590	100.0000	
 gamelevel	?GetStride@CRectTileImageSet@@UAEHXZ	100.0000	100.0000	2	n1:279376ff12ae	0x1614a0	100.0000	
 gamelevel	?GetStride@CUniformTileImageSet@@UAEHXZ	100.0000	100.0000	2	n1:db37f15938aa	0x161410	100.0000	
+gamelevel	?GetTileAtFeet@CGameLevel@@QAE?AW4TileCollisionKind@@PAVCDynamic@@H@Z	100.0000	100.0000	2	n1:51491259fe83	0x1608c0	100.0000	
+gamelevel	?GetTileAtHead@CGameLevel@@QAE?AW4TileCollisionKind@@PAVCDynamic@@H@Z	100.0000	100.0000	2	n1:51491259fe83	0x160980	100.0000	
+gamelevel	?GetTileHandle@CLevelPlane@@QAEHHH@Z	100.0000	100.0000	5	n1:782f50739746	0xd53a0	100.0000	
+gamelevel	?GetTileSpan@CGameLevel@@AAEHHHPAH0@Z	100.0000	100.0000	12	n1:814298fff267	0x15ffe0	100.0000	
 gamelevel	?GetType@CGameLevel@@UAEKXZ	100.0000	100.0000	2	n1:dd31f72ca38f	0x1611b0	100.0000	
-gamelevel	?HoldMove@CGameLevel@@AAEHPAVCDynamic@@0HHH@Z	99.9767	99.9767	3	n1:29cd664ad8b1	0x15ff20	100.0000	
-gamelevel	?InflateMainBlock@CGameLevel@@QAEPAEPAUWwdHeader@@PAEI@Z	88.7400	88.7400	10	n1:c001e2d19243	0x160790	88.7400	
-gamelevel	?IsValid@CGameLevel@@UAEHXZ	100.0000	100.0000	3	n1:9a6399337814	0x161190	100.0000	
-gamelevel	?IsValidWwd@CGameLevel@@QAEHPBDPAUWwdHeader@@@Z	100.0000	100.0000	6	n1:9f366b3aeece	0x160530	100.0000	
-gamelevel	?LoadFileWithCoords@CGameLevel@@UAEHPBDPAUtagRECT@@@Z	100.0000	100.0000	2	n1:2e7e87fee26e	0x15cdf0	100.0000	
-gamelevel	?LoadFromFile@CGameLevel@@UAEHPBD@Z	100.0000	100.0000	3	n1:70e95169e808	0x15d500	100.0000	
-gamelevel	?LoadFromSource@CGameLevel@@UAEHPAVCRezItm@@@Z	100.0000	100.0000	5	n1:335838a9a27c	0x15d630	100.0000	
-gamelevel	?LoadName@CGameLevel@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	1	n1:24d1739419ce	0x161110	100.0000	
-gamelevel	?LoadSourceWithCoords@CGameLevel@@UAEHPAVCRezItm@@PAUtagRECT@@@Z	100.0000	100.0000	4	n1:fc581bc8d366	0x15ceb0	100.0000	
-gamelevel	?LoadWwd@CGameLevel@@UAEHPAUWwdHeader@@@Z	96.8326	96.8326	15	n1:bce136375cc6	0x15d280	96.8326	
-gamelevel	?LoadWwdWithCoords@CGameLevel@@UAEHPAUWwdHeader@@PAUtagRECT@@@Z	100.0000	100.0000	2	n1:fc581bc8d366	0x15cf70	100.0000	
+gamelevel	?InflateMainBlock@CGameLevel@@QAEPAEPAUWwdHeader@@PAEI@Z	88.7400	88.7400	11	n1:9a33fb2e8dc5	0x160790	88.7400	
+gamelevel	?IsClimbTop@CGameLevel@@AAEHHH@Z	100.0000	100.0000	2	n1:65673ad4b02d	0x15fc30	100.0000	
+gamelevel	?IsOnFloor@CGameLevel@@QAEHPAVCDynamic@@H@Z	99.9903	99.9903	2	n1:645db464d71c	0x160210	100.0000	
+gamelevel	?IsOnGround@CGameLevel@@QAEHPAVCDynamic@@H@Z	99.9863	99.9863	2	n1:6a7d62942267	0x160080	100.0000	
+gamelevel	?IsOnPlatform@CGameLevel@@AAEHPAVCDynamic@@0HHH@Z	99.9767	99.9767	4	n1:35d096c69186	0x15ff20	100.0000	
+gamelevel	?IsRowClear@CGameLevel@@QAEHHHHH@Z	100.0000	100.0000	3	n1:a67be6c0e9d2	0x160c50	100.0000	
+gamelevel	?IsSolidAbove@CGameLevel@@QAEHPAVCDynamic@@H@Z	99.9770	99.9770	2	n1:c35469fa3ac6	0x160450	100.0000	
+gamelevel	?IsTouchingClimb@CGameLevel@@AAEHPAVCDynamic@@HH@Z	100.0000	100.0000	2	n1:afefde00751d	0x15f470	100.0000	
+gamelevel	?IsValid@CGameLevel@@UAEHXZ	100.0000	100.0000	4	n1:c3945bbd23e7	0x161190	100.0000	
+gamelevel	?IsValidWwd@CGameLevel@@QAEHPBDPAUWwdHeader@@@Z	100.0000	100.0000	7	n1:83d42d1ff0c2	0x160530	100.0000	
+gamelevel	?Load@CGameLevel@@AAEHPAVCArchiver@@@Z	100.0000	100.0000	2	n1:606521556c07	0x161110	100.0000	
+gamelevel	?LoadFileWithViewport@CGameLevel@@UAEHPBDPAUtagRECT@@@Z	100.0000	100.0000	3	n1:df843e1bc80b	0x15cdf0	100.0000	
+gamelevel	?LoadFromFile@CGameLevel@@UAEHPBD@Z	100.0000	100.0000	4	n1:4df3a9dbd015	0x15d500	100.0000	
+gamelevel	?LoadFromSource@CGameLevel@@UAEHPAVCRezItm@@@Z	100.0000	100.0000	6	n1:65620667384b	0x15d630	100.0000	
+gamelevel	?LoadSourceWithViewport@CGameLevel@@UAEHPAVCRezItm@@PAUtagRECT@@@Z	100.0000	100.0000	5	n1:db66240b481a	0x15ceb0	100.0000	
+gamelevel	?LoadWwd@CGameLevel@@UAEHPAUWwdHeader@@@Z	97.2291	97.2291	16	n1:c8b84d7767e9	0x15d280	97.2291	
+gamelevel	?LoadWwdWithViewport@CGameLevel@@UAEHPAUWwdHeader@@PAUtagRECT@@@Z	100.0000	100.0000	3	n1:db66240b481a	0x15cf70	100.0000	
 gamelevel	?MainPlaneNotify@CGameLevel@@QAEXXZ	100.0000	100.0000	2	n1:eddd6b6be5a6	0x160ee0	100.0000	
-gamelevel	?MoveClimbing@CGameLevel@@QAEHPAVCDynamic@@HHH@Z	96.1157	96.1157	3	n1:029ab68852a6	0x15e5b0	96.1157	
-gamelevel	?MoveFalling@CGameLevel@@QAEHPAVCDynamic@@HHH@Z	96.2739	96.2739	7	n1:7e03395abd3d	0x15e2f0	96.2739	
-gamelevel	?MoveGrounded@CGameLevel@@QAEHPAVCDynamic@@HHH@Z	97.6101	97.6101	5	n1:6a9e1aa3d760	0x15e130	97.6101	
-gamelevel	?MovePlane@CGameLevel@@AAEHHH@Z	100.0000	100.0000	4	n1:a4c883f8d0f0	0x15dbe0	100.0000	
-gamelevel	?MoveRising@CGameLevel@@QAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	4	n1:813f6c98c17d	0x15e4b0	100.0000	
-gamelevel	?MoveToward@CGameLevel@@QAEHPAVCDynamic@@HHH@Z	87.2168	87.2168	6	n1:485df95badd3	0x15de40	87.2168	
-gamelevel	?NotifyAllPlanes@CGameLevel@@QAEXXZ	100.0000	100.0000	2	n1:51b394e4ff9e	0x160f40	100.0000	
-gamelevel	?ProbeColumn@CGameLevel@@QAE?AW4TileCollisionKind@@PAVCDynamic@@H@Z	100.0000	99.9744	1	n1:681162dd65df	0x160980	100.0000	
-gamelevel	?ProbeFeetKind@CGameLevel@@QAE?AW4TileCollisionKind@@PAVCDynamic@@H@Z	100.0000	99.9744	1	n1:681162dd65df	0x1608c0	100.0000	
-gamelevel	?ProbeFootBlocked@CGameLevel@@AAEHPAVCDynamic@@H@Z	100.0000	99.9903	1	n1:c906e8f36013	0x160210	100.0000	
-gamelevel	?ProbeFootSoft@CGameLevel@@AAEHPAVCDynamic@@H@Z	100.0000	99.9863	1	n1:2c9074456483	0x160080	100.0000	
-gamelevel	?ProbeHeadSoft@CGameLevel@@QAEHPAVCDynamic@@H@Z	100.0000	99.9770	1	n1:8b5aec19ec7a	0x160450	100.0000	
-gamelevel	?ProbeSpanHard@CGameLevel@@QAEHPAVCDynamic@@HH@Z	100.0000	100.0000	1	n1:77d658496cbd	0x15f470	100.0000	
-gamelevel	?ProbeStepEdge@CGameLevel@@AAEHHH@Z	100.0000	100.0000	1	n1:171b6592703e	0x15fc30	100.0000	
-gamelevel	?ReadImageSet@CGameLevel@@AAEPAVCTileImageSet@@PAUWwdTileImageRecord@@@Z	100.0000	100.0000	8	n1:15a41a74fc20	0x15d820	100.0000	
-gamelevel	?ReadImageSets@CGameLevel@@AAEHPBIPAD@Z	100.0000	100.0000	4	n1:f4f0eeb4d441	0x15d790	100.0000	
-gamelevel	?ReadObjectPlane@CGameLevel@@QAEPAVCLevelPlane@@HHHHHHPBD@Z	100.0000	100.0000	12	n1:a1eacca5e97f	0x15d9a0	100.0000	
-gamelevel	?ReadPlane@CGameLevel@@AAEPAVCLevelPlane@@PBUWwdPlaneHeader@@PBDPAUtagRECT@@@Z	100.0000	100.0000	10	n1:defa828cb78e	0x15d8d0	100.0000	
-gamelevel	?ReadWwdHeaderName@CGameLevel@@QAEHPBDPAD@Z	100.0000	100.0000	6	n1:ab0dd73ce65c	0x160660	100.0000	
+gamelevel	?MoveClimbing@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	4	n1:803a3da58c4c	0x15e5b0	100.0000	
+gamelevel	?MoveFalling@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	8	n1:671182c742b0	0x15e2f0	100.0000	
+gamelevel	?MoveGrounded@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	6	n1:489bfa953fd7	0x15e130	100.0000	
+gamelevel	?MovePlane@CGameLevel@@AAEHHH@Z	100.0000	100.0000	5	n1:62c46b044650	0x15dbe0	100.0000	
+gamelevel	?MoveRising@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	5	n1:512be20a1062	0x15e4b0	100.0000	
+gamelevel	?MoveToward@CGameLevel@@QAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	7	n1:375fca53ae17	0x15de40	100.0000	
+gamelevel	?NotifyAllPlanes@CGameLevel@@QAEXXZ	100.0000	100.0000	3	n1:e01216e768fc	0x160f40	100.0000	
+gamelevel	?ReadImageSet@CGameLevel@@AAEPAVCTileImageSet@@PAUWwdTileImageRecord@@@Z	100.0000	100.0000	9	n1:b10329a104b8	0x15d820	100.0000	
+gamelevel	?ReadImageSets@CGameLevel@@AAEHPBUWwdTileDescTable@@PAD@Z	100.0000	100.0000	5	n1:643d2aaa9eae	0x15d790	100.0000	
+gamelevel	?ReadObjectPlane@CGameLevel@@QAEPAVCLevelPlane@@HHHHHHPBD@Z	100.0000	100.0000	13	n1:d964f01d8d52	0x15d9a0	100.0000	
+gamelevel	?ReadPlane@CGameLevel@@AAEPAVCLevelPlane@@PBUWwdPlaneHeader@@PBDPAUtagRECT@@@Z	100.0000	100.0000	11	n1:3085b40b6c4a	0x15d8d0	100.0000	
+gamelevel	?ReadWwdHeaderName@CGameLevel@@QAEHPBDPAD@Z	100.0000	100.0000	7	n1:760c785df3bc	0x160660	100.0000	
 gamelevel	?ReleaseChildren@CGameLevel@@UAEXXZ	100.0000	100.0000	3	n1:119bfb1e81e1	0x15d680	100.0000	
-gamelevel	?RemovePlane@CGameLevel@@AAEHH@Z	100.0000	100.0000	10	n1:f021d4ba9ea1	0x15db30	100.0000	
-gamelevel	?ResetMainPlane@CGameLevel@@QAEXXZ	100.0000	100.0000	2	n1:c1c87e69e7d9	0x15dc50	100.0000	
-gamelevel	?ResetSpatialDefaults@CGameLevel@@QAEXXZ	100.0000	100.0000	2	n1:d1136ad3d968	0x15d170	100.0000	
-gamelevel	?ResolveCeilingCollision@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	97.4031	97.4031	2	n1:5b52d36ced56	0x15f1c0	97.4031	
-gamelevel	?ResolveFloorCollision@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	96.5436	96.5436	4	n1:2290926ce1b8	0x15ede0	96.5436	
-gamelevel	?ResolveMoveDown@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	2	n1:ec3bbed3a413	0x15f610	100.0000	
-gamelevel	?ResolveMoveUp@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	2	n1:c4739f1eb070	0x15f7b0	100.0000	
-gamelevel	?SaveName@CGameLevel@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	1	n1:d36df4dfe564	0x1610a0	100.0000	
+gamelevel	?RemovePlane@CGameLevel@@AAEHH@Z	100.0000	100.0000	11	n1:c8023c1b8307	0x15db30	100.0000	
+gamelevel	?ResetMainPlane@CGameLevel@@AAEXXZ	100.0000	100.0000	3	n1:6a14c8502b33	0x15dc50	100.0000	
+gamelevel	?ResolveCeilingCollision@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	3	n1:971665694480	0x15f1c0	100.0000	
+gamelevel	?ResolveFloorCollision@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	5	n1:1b2c8ef32d20	0x15ede0	100.0000	
+gamelevel	?ResolveLeftCollision@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	4	n1:f8c6246d164b	0x15e870	100.0000	
+gamelevel	?ResolveRightCollision@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	4	n1:f8c6246d164b	0x15e720	100.0000	
+gamelevel	?Save@CGameLevel@@AAEHPAVCArchiver@@@Z	100.0000	100.0000	2	n1:09475a124d57	0x1610a0	100.0000	
 gamelevel	?ScanDown@CUniformTileImageSet@@UAEHHHPAH0@Z	100.0000	100.0000	2	n1:efa21672cc41	0x1613f0	100.0000	
 gamelevel	?ScanDownForValue@CUniformTileImageSet@@UAEHHHHPAH@Z	100.0000	100.0000	2	n1:6e6a91dbe839	0x161400	100.0000	
 gamelevel	?ScanRight@CUniformTileImageSet@@UAEHHHPAH0@Z	100.0000	100.0000	2	n1:efa21672cc41	0x1613d0	100.0000	
 gamelevel	?ScanRightForValue@CUniformTileImageSet@@UAEHHHHPAH@Z	100.0000	100.0000	2	n1:6e6a91dbe839	0x1613e0	100.0000	
-gamelevel	?ScanRowSpan@CGameLevel@@AAEHHHHH@Z	100.0000	100.0000	2	n1:c89e2d42ee14	0x160c50	100.0000	
 gamelevel	?ScanRunLeft@CUniformTileImageSet@@UAEHHHPAH0@Z	100.0000	100.0000	2	n1:4abc1a8deb49	0x161390	100.0000	
 gamelevel	?ScanRunLeftForValue@CUniformTileImageSet@@UAEHHHHPAH@Z	100.0000	100.0000	2	n1:6e6a91dbe839	0x1613a0	100.0000	
-gamelevel	?ScanSpanTop@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	2	n1:59bb208388b4	0x15e9c0	100.0000	
 gamelevel	?ScanUp@CUniformTileImageSet@@UAEHHHPAH0@Z	100.0000	100.0000	2	n1:4abc1a8deb49	0x1613b0	100.0000	
 gamelevel	?ScanUpForValue@CUniformTileImageSet@@UAEHHHHPAH@Z	100.0000	100.0000	2	n1:6e6a91dbe839	0x1613c0	100.0000	
-gamelevel	?SetViewportRect@CGameLevel@@UAEHPAUtagRECT@@@Z	100.0000	100.0000	2	n1:b0c6ff178785	0x15d0d0	100.0000	
-gamelevel	?SetViewportSize@CGameLevel@@UAEHHH@Z	100.0000	100.0000	3	n1:befbac9f7bd3	0x15d030	100.0000	
-gamelevel	?SetViewportSizeAndUpdatePlanes@CGameLevel@@QAEHHH@Z	100.0000	100.0000	5	n1:0e299df45529	0x15d700	100.0000	
-gamelevel	?SnapCeilUp@CGameLevel@@AAEHPAVCDynamic@@HHPAH@Z	100.0000	100.0000	1	n1:37642b2f039e	0x15f340	100.0000	
-gamelevel	?SnapFloorDown@CGameLevel@@AAEHPAVCDynamic@@HHPAH@Z	100.0000	100.0000	1	n1:a954d515064a	0x15f090	100.0000	
-gamelevel	?SpanCheck@CGameLevel@@AAEHHHHPAH@Z	100.0000	100.0000	2	n1:97e0d060aeef	0x15f8d0	100.0000	
-gamelevel	?StepAxisHi@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	3	n1:476d314ec54c	0x15e870	100.0000	
-gamelevel	?StepAxisLo@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	3	n1:8b39584b799c	0x15e720	100.0000	
-gamelevel	?StepGroundDown@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	3	n1:9575f9a26a0c	0x15f9f0	100.0000	
-gamelevel	?StepGroundUp@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	2	n1:e6de2c9bebdf	0x15fb10	100.0000	
-gamelevel	?SyncAfterMainIndex@CGameLevel@@QAEXPAVCVirtPage@@@Z	100.0000	100.0000	3	n1:2dec624118eb	0x15db00	100.0000	
-gamelevel	?SyncToMainIndex@CGameLevel@@QAEXPAVCVirtPage@@@Z	100.0000	100.0000	3	n1:2dec624118eb	0x15dad0	100.0000	
-gamelevel	?TryLandOnPlatform@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	11	n1:4aa4274954d0	0x15fdb0	100.0000	
+gamelevel	?SetSpatialDefaults@CGameLevel@@QAEXXZ	100.0000	100.0000	3	n1:b23172727a65	0x15d170	100.0000	
+gamelevel	?SetViewportRect@CGameLevel@@UAEHPAUtagRECT@@@Z	100.0000	100.0000	3	n1:e0c02092c4ec	0x15d0d0	100.0000	
+gamelevel	?SetViewportSize@CGameLevel@@UAEHHH@Z	100.0000	100.0000	4	n1:7cd9107c9edb	0x15d030	100.0000	
+gamelevel	?SetViewportSizeAndUpdatePlanes@CGameLevel@@QAEHHH@Z	100.0000	100.0000	6	n1:daf1dc7099a9	0x15d700	100.0000	
+gamelevel	?StopAtCeiling@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	3	n1:0da64fb7c507	0x15e9c0	100.0000	
+gamelevel	?TryLandOnPlatform@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	12	n1:f0fcd896998e	0x15fdb0	100.0000	
 gamelevel	?Unload@CGameLevel@@UAEXXZ	100.0000	100.0000	4	n1:786171f065a7	0x15d1f0	100.0000	
-gamelevel	?UpdatePlaneViewports@CGameLevel@@QAEXPAUtagRECT@@@Z	100.0000	100.0000	3	n1:bcb508943e6b	0x15da80	100.0000	
-gamelevel	?ValidateAllPlanes@CGameLevel@@QAEHPAD@Z	100.0000	100.0000	3	n1:39faaa8d35cd	0x160ef0	100.0000	
-gamelevel	?VisitVisible@CGameLevel@@QAEXPAVCVirtPage@@PAVCDynamicMgr@@@Z	100.0000	100.0000	12	n1:e3d92bf88c3e	0x15dc90	100.0000	
-gamelevel	?WalkColumnDown@CGameLevel@@QAEHPAVCDynamic@@H@Z	100.0000	100.0000	4	n1:0fde8f588fec	0x160a40	100.0000	
-gamelevel	?WwdFile_CompressMainBlock@@YGHPAEK0K@Z	100.0000	100.0000	2	n1:249b74010982	0x160870	100.0000	
-gamelevelmove	?ApplyMove@CGameLevel@@QAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	7	n1:0a1829ebc41b	0x167130	100.0000	
-gamelevelmove	?BroadPhase@CGameLevel@@QAEHPAVCDynamic@@HH@Z	99.8209	99.8209	12	n1:30c6ce45c163	0x167ea0	100.0000	
-gamelevelmove	?MoveAxisAligned@CGameLevel@@QAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	2	n1:4e35c7932a1a	0x1671c0	100.0000	
-gamelevelmove	?MoveStepXHi@CGameLevel@@QAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	12	n1:cb9bdc27bb43	0x167260	100.0000	
-gamelevelmove	?MoveStepXLo@CGameLevel@@QAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	12	n1:cb9bdc27bb43	0x167450	100.0000	
-gamelevelmove	?MoveStepYHi@CGameLevel@@QAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	13	n1:f99cfa3a1e61	0x167640	100.0000	
-gamelevelmove	?MoveStepYLo@CGameLevel@@QAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	13	n1:f99cfa3a1e61	0x167830	100.0000	
+gamelevel	?UpdatePlaneViewports@CGameLevel@@QAEXPAUtagRECT@@@Z	100.0000	100.0000	4	n1:ef446b394c0b	0x15da80	100.0000	
+gamelevel	?ValidateAllPlanes@CGameLevel@@QAEHPAD@Z	100.0000	100.0000	4	n1:ba0aa18f10e7	0x160ef0	100.0000	
+gamelevel	?VisitVisible@CGameLevel@@QAEXPAVCVirtPage@@PAVCDynamicMgr@@@Z	100.0000	100.0000	13	n1:0de4ec94e705	0x15dc90	100.0000	
+gamelevelmove	?ApplyMove@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	7	n1:0a1829ebc41b	0x167130	100.0000	
+gamelevelmove	?BroadPhase@CGameLevel@@AAEHPAVCDynamic@@HH@Z	99.8209	99.8209	12	n1:30c6ce45c163	0x167ea0	100.0000	
+gamelevelmove	?MoveAxisAligned@CGameLevel@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	2	n1:4e35c7932a1a	0x1671c0	100.0000	
+gamelevelmove	?MoveStepXHi@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	12	n1:cb9bdc27bb43	0x167260	100.0000	
+gamelevelmove	?MoveStepXLo@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	12	n1:cb9bdc27bb43	0x167450	100.0000	
+gamelevelmove	?MoveStepYHi@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	13	n1:f99cfa3a1e61	0x167640	100.0000	
+gamelevelmove	?MoveStepYLo@CGameLevel@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	13	n1:f99cfa3a1e61	0x167830	100.0000	
 gamelevelmove	?ResolveBottomY@CGameLevel@@AAEHPAVCDynamic@@HH@Z	100.0000	100.0000	2	n1:11258556f6e5	0x167c60	100.0000	
 gamelevelmove	?ResolveLeftX@CGameLevel@@AAEHPAVCDynamic@@HH@Z	100.0000	100.0000	2	n1:1780d1c12fed	0x167b40	100.0000	
 gamelevelmove	?ResolveRightX@CGameLevel@@AAEHPAVCDynamic@@HH@Z	100.0000	100.0000	2	n1:2ee47a7b91da	0x167a20	100.0000	
@@ -2111,7 +2112,7 @@ grunt	?IsWithinReach@CGrunt@@QAEHHH@Z	100.0000	100.0000	6	n1:6d6a87a19521	0x5185
 grunt	?Load@CGrunt@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	53	n1:585d2db153db	0x555e0	100.0000	
 grunt	?Load@CGruntDirectionData@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	3	n1:f45a66a39f26	0x56eb0	100.0000	
 grunt	?LoseItem@CGrunt@@QAEHXZ	100.0000	100.0000	16	n1:5da8bce70a10	0x57890	100.0000	
-grunt	?MoveTo@CGrunt@@QAEHHHHHHH@Z	31.8033	31.8033	42	n1:04150572d798	0x4b370	32.8881	
+grunt	?MoveTo@CGrunt@@QAEHHHHHHH@Z	31.8033	0.0000	42	n1:04150572d798	0x4b370	32.8881	
 grunt	?MoveToTile@CGrunt@@QAEHHHHHHH@Z	100.0000	100.0000	7	n1:4d0b6c89ade7	0x4b320	100.0000	
 grunt	?PathScan@CGrunt@@QAEHXZ	92.6816	92.6816	26	n1:1a421b199cce	0x57db0	92.6816	
 grunt	?PlaySelectionVoice@CGrunt@@QAEXH@Z	100.0000	100.0000	12	n1:87dec3c14d12	0x588f0	100.0000	
@@ -2161,22 +2162,22 @@ gruntbehavior	?FinishActiveAction@CGrunt@@QAEHXZ	98.1138	98.1138	36	n1:ee12738d8
 gruntbehavior	?FinishToobMoveAnimation@CGrunt@@QAEHXZ	98.2192	98.2192	36	n1:0737761ffac1	0x65c20	98.2192	
 gruntbehavior	?Freeze@CGrunt@@QAEHXZ	97.0746	97.0746	21	n1:12184596410f	0x69d60	97.0746	
 gruntbehavior	?Grunt@@YAHPAVCDynamic@@@Z	100.0000	100.0000	8	n1:d8ddd51db5ef	0x5baf0	100.0000	
-gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	90.7347	90.7143	10	n1:5f9854ad76e6	0x67b00	90.9592	
+gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	90.7347	90.7347	10	n1:5f9854ad76e6	0x67b00	90.9592	
 gruntbehavior	?Idle@CGrunt@@QAEHXZ	100.0000	100.0000	29	n1:620ba0e99f40	0x633e0	100.0000	
-gruntbehavior	?Move@CGrunt@@UAEXXZ	98.0032	98.0032	41	n1:a289a57691df	0x5f310	98.0032	
+gruntbehavior	?Move@CGrunt@@UAEXXZ	98.0032	97.6015	41	n1:a289a57691df	0x5f310	98.0032	
 gruntbehavior	?Moving@CGrunt@@QAEHXZ	100.0000	100.0000	13	n1:f7cd48765b58	0x63b60	100.0000	
 gruntbehavior	?MovingDeath@CGrunt@@QAEHXZ	100.0000	100.0000	12	n1:59dd89630434	0x69fd0	100.0000	
 gruntbehavior	?MovingStruck@CGrunt@@QAEHXZ	100.0000	100.0000	14	n1:d2f9cf3febd7	0x654b0	100.0000	
 gruntbehavior	?MovingToy@CGrunt@@QAEHXZ	100.0000	100.0000	33	n1:c804031fd988	0x63db0	100.0000	
 gruntbehavior	?PointInBounds@CGameLevel@@SAHPBUtagRECT@@HH@Z	100.0000	100.0000	5	n1:ded597f77f63	0x6b330	100.0000	
 gruntbehavior	?ProcessState@CGrunt@@UAEXI@Z	100.0000	100.0000	4	n1:affcedb00eef	0x5bcd0	100.0000	
-gruntbehavior	?RectSegProbe@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	97.2871	3	n1:1a55cf9ea937	0x62b70	97.3366	
+gruntbehavior	?RectSegProbe@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	92.1733	3	n1:1a55cf9ea937	0x62b70	97.3366	
 gruntbehavior	?ResetIdleAnimation@CGrunt@@QAEXHHH@Z	97.6858	97.6858	30	n1:7374225a319f	0x62e10	97.6858	
 gruntbehavior	?SetAni@CWapX@@QAEXPAVCAni@@H@Z	100.0000	100.0000	8	n1:d80bf795d4f9	0x6b2e0	100.0000	
 gruntbehavior	?SetAttack@CGrunt@@QAEHHH@Z	93.1656	93.1656	26	n1:c0c314dc38df	0x61940	93.1656	
 gruntbehavior	?SetAttackIdle@CGrunt@@QAEHXZ	100.0000	100.0000	11	n1:79dbad2861f9	0x616e0	100.0000	
 gruntbehavior	?SetDeath@CGrunt@@QAEHHH@Z	100.0000	100.0000	59	n1:749fd603a6c4	0x60150	100.0000	
-gruntbehavior	?SetEnter@CGrunt@@QAEHH@Z	100.0000	100.0000	31	n1:968ab6382602	0x67bd0	100.0000	
+gruntbehavior	?SetEnter@CGrunt@@QAEHH@Z	100.0000	99.1475	31	n1:968ab6382602	0x67bd0	100.0000	
 gruntbehavior	?SetExit@CGrunt@@QAEHXZ	100.0000	100.0000	34	n1:819bf01838ac	0x641b0	100.0000	
 gruntbehavior	?SetFreeze@CGrunt@@QAEHXZ	98.0173	98.0173	34	n1:550fc8aaef7d	0x692f0	98.0173	
 gruntbehavior	?SetMoving@CGrunt@@QAEHXZ	98.2778	98.2778	25	n1:d97d7a293555	0x637a0	98.2778	
@@ -2195,14 +2196,14 @@ gruntbehavior	?UsingItem@CGrunt@@QAEHXZ	100.0000	100.0000	22	n1:0322fbb84ac5	0x6
 gruntbehavior	?UsingScroll@CGrunt@@QAEHXZ	100.0000	100.0000	35	n1:9f94d349595b	0x690a0	100.0000	
 gruntbehavior	?UsingToy@CGrunt@@QAEHXZ	100.0000	100.0000	27	n1:b233d16bc66c	0x62840	100.0000	
 gruntbombzstep	?UpdateBombz@CGrunt@@QAEHXZ	100.0000	100.0000	39	n1:981e9ad7635f	0xec670	100.0000	
-gruntbrickzstep	?UpdateBrickz@CGrunt@@QAEHXZ	99.2879	99.2697	41	n1:609eeb36c353	0xecc90	99.2879	
+gruntbrickzstep	?UpdateBrickz@CGrunt@@QAEHXZ	99.2879	99.2879	41	n1:609eeb36c353	0xecc90	99.2879	
 gruntcombat	?ApplyCombatHitEffects@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	86.1670	86.1670	64	n1:527a9b4b3009	0x597a0	86.1670	
 gruntcombat	?AttackGrunt@CGrunt@@QAEHHHHH@Z	98.3197	98.3197	25	n1:8795342886e8	0x5b050	98.3197	
 gruntcombat	?BeginAttack@CGrunt@@QAEHHH@Z	98.7500	98.7500	15	n1:9d128e510764	0x5b570	98.7500	
 gruntcombat	?GetSound@CSoundMgr@@QAEPAVCSound@@PBD@Z	100.0000	100.0000	4	n1:e98ccf110f22	0x5b7e0	100.0000	
 gruntcombat	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	99.1168	97.4074	27	n1:59758400433c	0x59230	99.1168	
 gruntcombat	?TryAttackRememberedTarget@CGrunt@@QAEPAV1@H@Z	100.0000	100.0000	16	n1:f07286e775cd	0x5b6f0	100.0000	
-gruntdefenderstep	?UpdateDefender@CGrunt@@QAEHXZ	100.0000	100.0000	48	n1:3f7fb98d7dbd	0xee800	100.0000	
+gruntdefenderstep	?UpdateDefender@CGrunt@@QAEHXZ	100.0000	99.9973	48	n1:3f7fb98d7dbd	0xee800	100.0000	
 gruntdumbchaserstep	?UpdateDumbChaser@CGrunt@@QAEHXZ	100.0000	99.9097	45	n1:55dcb5729f91	0xef6b0	100.0000	
 gruntgauntletzstep	?UpdateGauntletz@CGrunt@@QAEHXZ	100.0000	99.1091	78	n1:21f4d7b76482	0xf0130	100.0000	
 gruntgooberzstep	?CellTargetable@@YAHHH@Z	100.0000	100.0000	7	n1:7beaae44766e	0xf0db0	100.0000	
@@ -2252,7 +2253,7 @@ gruntmgr	?AddGruntPuddle@CGruntMgr@@QAEHHHHHHH@Z	100.0000	100.0000	17	n1:b6d61b2
 gruntmgr	?AddGruntPuddle@CGruntMgr@@QAEHPAVCDynamic@@H@Z	100.0000	100.0000	16	n1:2c2d71d45a45	0x7a240	100.0000	
 gruntmgr	?ApplyExplosion@CGruntMgr@@QAEHHHHH@Z	99.9030	99.9030	43	n1:8f5aefef718d	0x7b440	99.9030	
 gruntmgr	?ApplyGruntAreaEffect@CGruntMgr@@QAEHHHHW4GruntAreaEffectKind@@H@Z	99.9291	99.9291	32	n1:55911a24a02d	0x7b930	99.9291	
-gruntmgr	?ApplySwitch@CGruntMgr@@QAEHPAVCGrunt@@HH@Z	99.9548	94.6968	26	n1:8188406bb03e	0x6d300	99.9548	
+gruntmgr	?ApplySwitch@CGruntMgr@@QAEHPAVCGrunt@@HH@Z	99.9548	99.9548	26	n1:8188406bb03e	0x6d300	99.9548	
 gruntmgr	?Archive@CGruntMgr@@QAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	8	n1:93a84243726f	0x7a5e0	100.0000	
 gruntmgr	?BeginLevelFinish@CGruntMgr@@QAEXW4FinishLevelReason@@@Z	94.3486	94.3486	21	n1:3c40614f3be5	0x7c3d0	94.3486	
 gruntmgr	?CancelTargeting@CGruntMgr@@QAEXXZ	100.0000	100.0000	7	n1:290a4bb5aebf	0x7be10	100.0000	
@@ -2317,19 +2318,19 @@ gruntmgr	?StartPlayerDefeatSequence@CGruntMgr@@QAEHH@Z	100.0000	100.0000	16	n1:c
 gruntmgr	?StartPlayerVictorySequence@CGruntMgr@@QAEHH@Z	100.0000	100.0000	12	n1:9e11c195644c	0x7d140	100.0000	
 gruntmgr	?StopSelectedGruntz@CGruntMgr@@QAEHXZ	100.0000	100.0000	13	n1:93f3f19df6e8	0x7d6e0	100.0000	
 gruntmgr	?Term@CGruntMgr@@QAEXXZ	100.0000	100.0000	7	n1:9e3d5069ea48	0x6b680	100.0000	
-gruntmgr	?ToggleToolTargeting@CGruntMgr@@QAEHXZ	100.0000	91.3976	14	n1:702cd3990ba9	0x7d450	100.0000	
+gruntmgr	?ToggleToolTargeting@CGruntMgr@@QAEHXZ	100.0000	100.0000	14	n1:702cd3990ba9	0x7d450	100.0000	
 gruntmgr	?ToggleToyTargeting@CGruntMgr@@QAEHXZ	100.0000	100.0000	16	n1:ed367b8862ca	0x7d5c0	100.0000	
 gruntmgr	?UnregisterUnit@CGruntMgr@@QAEXHHH@Z	99.8039	99.8039	18	n1:4af5a9050c71	0x79fb0	99.8039	
 gruntmgr	?Update@CGruntMgr@@QAEHK@Z	99.0724	99.0724	64	n1:0c9b318c4701	0x6eb80	99.0724	
 gruntmgr	?UpdateCameraTracking@CGruntMgr@@QAEHXZ	100.0000	100.0000	12	n1:4e5239a5632e	0x788d0	100.0000	
-gruntmgr	?UseTool@CGruntMgr@@QAEHHHHH@Z	90.2044	90.1934	35	n1:a80f73f4413d	0x6dae0	90.2044	
+gruntmgr	?UseTool@CGruntMgr@@QAEHHHHH@Z	90.2044	90.2044	35	n1:a80f73f4413d	0x6dae0	90.2044	
 gruntmgr	?UseToy@CGruntMgr@@QAEHHHHH@Z	96.8207	96.8207	45	n1:3a727bb66249	0x6e120	96.8207	
 gruntmgr	?WireTileSwitchLogic@CGruntMgr@@QAEHPAVCGrunt@@HH@Z	93.7113	93.7113	62	n1:ae9716fb2692	0x6c130	93.7113	
 gruntobjectguardstep	?UpdateObjectGuard@CGrunt@@QAEHXZ	97.0124	97.0124	48	n1:5493bde3365c	0xf1c70	97.0124	
 gruntpostguardstep	?UpdatePostGuard@CGrunt@@QAEHXZ	100.0000	100.0000	21	n1:67089bc0d93b	0xf26f0	100.0000	
 gruntpuddle	?SetBute@CGruntPuddle@@QAEXPAD@Z	100.0000	100.0000	6	n1:246b662288d1	0x7d810	100.0000	
-gruntscrollzstep	?UpdateScrollz@CGrunt@@QAEHXZ	100.0000	100.0000	63	n1:60551d2f5306	0xf2b20	100.0000	
-gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	98.5824	98.5624	41	n1:b5e56ddb9a7c	0xf36a0	98.5824	
+gruntscrollzstep	?UpdateScrollz@CGrunt@@QAEHXZ	100.0000	99.9185	63	n1:60551d2f5306	0xf2b20	100.0000	
+gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	98.5824	98.5824	41	n1:b5e56ddb9a7c	0xf36a0	98.5824	
 gruntsmartchaserstep	?UpdateSmartChaser@CGrunt@@QAEHXZ	99.5653	99.1764	54	n1:d75e7cbd0ee8	0xf42f0	99.5653	
 gruntspawnconfig	??0CSetInfo@@QAE@VCString@@K@Z	100.0000	100.0000	4	n1:65bea5ac1702	0x11c630	100.0000	
 gruntspawnconfig	?AddSetInfo@CSetList@@QAEXVCString@@H@Z	100.0000	100.0000	3	n1:785998ca94b1	0x11c560	100.0000	
@@ -2369,7 +2370,7 @@ gruntvoice	?ProcessState@CGruntVoice@@UAEXI@Z	100.0000	100.0000	4	n1:affcedb00ee
 gruntvoice	?ProcessState@CVoiceTrigger@@UAEXI@Z	100.0000	100.0000	5	n1:affcedb00eef	0x11a3a0	100.0000	
 gruntvoice	?ResetPlayback@CGruntVoice@@QAEXXZ	100.0000	100.0000	3	n1:6c3e43005160	0x11a870	100.0000	
 gruntvoice	?VoiceTrigger@@YAHPAVCDynamic@@@Z	100.0000	100.0000	11	n1:d8ddd51db5ef	0x119760	100.0000	
-gruntwandzstep	?UpdateWandz@CGrunt@@QAEHXZ	100.0000	100.0000	64	n1:983160c3d64f	0xf8240	100.0000	
+gruntwandzstep	?UpdateWandz@CGrunt@@QAEHXZ	100.0000	99.9052	64	n1:983160c3d64f	0xf8240	100.0000	
 gruntzapp	??0CGruntzApp@@QAE@XZ	100.0000	100.0000	1	n1:0cea2683aa13	0x80850	100.0000	
 gruntzapp	??1CGameApp@@UAE@XZ	100.0000	100.0000	1	cpp:n1:d5ecb7b7d5c4	0x80cf0	100.0000	
 gruntzapp	??1CGruntzApp@@UAE@XZ	100.0000	100.0000	2	n1:8fca28aa5be4	0x808b0	100.0000	
@@ -2386,8 +2387,8 @@ gruntzapp	?OnCreateGameManager@CGruntzApp@@UAEPAVCGameMgr@@XZ	100.0000	100.0000	
 gruntzapp	?OnCreateGameWindow@CGruntzApp@@UAEPAVCGameWnd@@XZ	100.0000	100.0000	2	n1:ebb27266d8f8	0x809a0	100.0000	
 gruntzapp	?ShowError@CGruntzApp@@UAEXXZ	100.0000	100.0000	5	n1:9f2272dbf1f5	0x80ac0	100.0000	
 gruntzapp	?Term@CGruntzApp@@UAEXXZ	100.0000	100.0000	1	n1:a201bc19d9f8	0x80980	100.0000	
-gruntzmapmgr	?Archive@CGruntzMapMgr@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	12	n1:6da476e6ef6f	0x82430	100.0000	
-gruntzmapmgr	?LookupTile@CGameLevel@@QAE?AW4TileCollisionKind@@HH@Z	100.0000	100.0000	10	n1:416ae1a69f15	0x82600	100.0000	
+gruntzmapmgr	?Archive@CGruntzMapMgr@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	13	n1:6d871d39c70c	0x82430	100.0000	
+gruntzmapmgr	?LookupTile@CGameLevel@@QAE?AW4TileCollisionKind@@HH@Z	100.0000	100.0000	11	n1:3203fad0cceb	0x82600	100.0000	
 gruntzmgr	??0?$CArray@PAUPLAYLISTINFOSTRUCT@@PAU1@@@QAE@XZ	100.0000	100.0000	1	cpp:n1:b8b132538d21	0x94340	100.0000	
 gruntzmgr	??0CFecMgr@@QAE@XZ	100.0000	100.0000	3	n1:5662638ecdfd	0x8fea0	100.0000	
 gruntzmgr	??0CGruntzMgr@@QAE@XZ	100.0000	100.0000	14	n1:b27d3d8a15ea	0x83030	100.0000	
@@ -2404,7 +2405,7 @@ gruntzmgr	??1CDemo@@UAE@XZ	100.0000	100.0000	1	n1:a5000542b60d	0x8d0d0	100.0000
 gruntzmgr	??1CDirectInputMgr@@QAE@XZ	100.0000	100.0000	1	cpp:n1:b8b132538d21	0x85fc0	100.0000	
 gruntzmgr	??1CGameMgr@@UAE@XZ	100.0000	100.0000	1	cpp:n1:b8b132538d21	0x85540	100.0000	
 gruntzmgr	??1CGruntMgr@@QAE@XZ	100.0000	100.0000	1	n1:132229e2b2f4	0x85c50	100.0000	
-gruntzmgr	??1CGruntzMapMgr@@QAE@XZ	100.0000	100.0000	4	n1:4553b2b2eb7a	0x85d10	100.0000	
+gruntzmgr	??1CGruntzMapMgr@@QAE@XZ	100.0000	100.0000	5	n1:9c6646a3f83e	0x85d10	100.0000	
 gruntzmgr	??1CGruntzMgr@@UAE@XZ	100.0000	100.0000	1	n1:8fca28aa5be4	0x83360	100.0000	
 gruntzmgr	??1CHelpState@@UAE@XZ	100.0000	100.0000	1	n1:a5000542b60d	0x8cf30	100.0000	
 gruntzmgr	??1CMenuState@@UAE@XZ	100.0000	100.0000	2	n1:fdb80098aa78	0x8ce60	100.0000	
@@ -2517,7 +2518,7 @@ gruntzmgr	?OnActivateApp@CGruntzMgr@@QAEXHK@Z	100.0000	100.0000	10	n1:78ee8fa19f
 gruntzmgr	?OnChar@CGruntzMgr@@QAEHHJ@Z	100.0000	100.0000	4	n1:20403efa273c	0x8d9d0	100.0000	
 gruntzmgr	?OnChar@CState@@UAEHHJ@Z	100.0000	100.0000	2	n1:31e1579c4859	0x8c550	100.0000	
 gruntzmgr	?OnCommand@CGameMgr@@UAEHGIJ@Z	100.0000	100.0000	3	n1:00617c965134	0x85580	100.0000	
-gruntzmgr	?OnCommand@CGruntzMgr@@UAEHGIJ@Z	99.8342	99.8021	60	n1:1966da463ea8	0x862f0	99.8342	
+gruntzmgr	?OnCommand@CGruntzMgr@@UAEHGIJ@Z	99.8342	99.7946	60	n1:1966da463ea8	0x862f0	99.8342	
 gruntzmgr	?OnEnter@CState@@UAEHH@Z	100.0000	100.0000	2	n1:3e89d065db83	0x8c510	100.0000	
 gruntzmgr	?OnExit@CState@@UAEHH@Z	100.0000	100.0000	4	n1:3e89d065db83	0x8c530	100.0000	
 gruntzmgr	?OnKeyDown@CGruntzMgr@@QAEHHJ@Z	100.0000	100.0000	4	n1:20403efa273c	0x8da00	100.0000	
@@ -2589,12 +2590,12 @@ gruntzmgr	?SetTimes@CGruntzMgr@@QAEXKKK@Z	100.0000	100.0000	4	n1:8e3e0fa0b724	0x
 gruntzmgr	?SetTreasureImage@CGruntzMgr@@QAEHPAVCImageSet@@PBDH@Z	100.0000	100.0000	10	n1:f82b4b98bfd1	0x910d0	100.0000	
 gruntzmgr	?SetVideoResolution@CGruntzMgr@@QAEHHHH@Z	100.0000	100.0000	16	n1:98ff649ea47b	0x8df00	100.0000	
 gruntzmgr	?SetVoiceVolume@CGruntzMgr@@QAEHH@Z	100.0000	100.0000	3	n1:7963eac7f4da	0x91a10	100.0000	
-gruntzmgr	?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z	99.4146	99.4146	92	n1:77d9a1807410	0x83450	100.0000	
+gruntzmgr	?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z	99.4146	99.1669	92	n1:77d9a1807410	0x83450	100.0000	
 gruntzmgr	?SetupBattlez@CGruntzMgr@@QAEHXZ	100.0000	100.0000	10	n1:fd79e46d5884	0x93170	100.0000	
 gruntzmgr	?ShowMessageBox@CGruntzMgr@@QAEHPBDI@Z	100.0000	100.0000	8	n1:3758d96ccaf6	0x8ee70	100.0000	
 gruntzmgr	?ShowToggleMessage@CGruntzMgr@@QAEHPADH@Z	100.0000	100.0000	1	n1:0365cc80c934	0x8f9f0	100.0000	
 gruntzmgr	?StopAudio@CGruntzMgr@@QAEXXZ	100.0000	100.0000	7	n1:cb047450760d	0x8f740	100.0000	
-gruntzmgr	?Term@CGruntzMapMgr@@UAEXXZ	100.0000	100.0000	4	n1:fdaa54fb60a4	0x85480	100.0000	
+gruntzmgr	?Term@CGruntzMapMgr@@UAEXXZ	100.0000	100.0000	5	n1:69c96fc5e532	0x85480	100.0000	
 gruntzmgr	?Term@CGruntzMgr@@UAEXXZ	100.0000	100.0000	21	n1:971e36c93e19	0x855e0	100.0000	
 gruntzmgr	?ToggleBottomPlane@CGruntzMgr@@QAEHXZ	100.0000	100.0000	9	n1:5d3a8f68466e	0x8f0b0	100.0000	
 gruntzmgr	?ToggleColorDepth@CGruntzMgr@@QAEHXZ	100.0000	100.0000	8	n1:ac1235a1230e	0x91e20	100.0000	
@@ -2676,7 +2677,7 @@ gruntzstatusbar	?CloseLevelOverlay@CGruntzStatusBar@@QAEXXZ	100.0000	100.0000	14
 gruntzstatusbar	?ConsumeReadyGrunt@CGruntzStatusBar@@QAEHXZ	100.0000	100.0000	3	n1:6b339af3483d	0x109a90	100.0000	
 gruntzstatusbar	?CycleMultiplayerPlayer@CGruntzStatusBar@@QAEXH@Z	100.0000	100.0000	9	n1:f9320e14cdc7	0x10b4f0	100.0000	
 gruntzstatusbar	?Draw@CFlyingWarpStone@@QAEHXZ	100.0000	100.0000	6	n1:3126c975a7f8	0x10a2f0	100.0000	
-gruntzstatusbar	?Draw@CGruntzStatusBar@@QAEHXZ	100.0000	99.7895	15	n1:5b901ce96bcc	0xfe6b0	100.0000	
+gruntzstatusbar	?Draw@CGruntzStatusBar@@QAEHXZ	100.0000	100.0000	15	n1:5b901ce96bcc	0xfe6b0	100.0000	
 gruntzstatusbar	?Draw@CStatusBarItem@@UAEHXZ	100.0000	100.0000	1	n1:91a3aaf3ffd4	0x100510	100.0000	
 gruntzstatusbar	?FinishGruntPlacement@CGruntzStatusBar@@QAEXH@Z	100.0000	100.0000	6	n1:5ffbed0e22d2	0x106790	100.0000	
 gruntzstatusbar	?FinishResourcePlacement@CGruntzStatusBar@@QAEXHH@Z	100.0000	100.0000	5	n1:2462819a2e51	0x106820	100.0000	
@@ -2890,59 +2891,59 @@ initlevel	??0CInitLevel@@QAE@XZ	100.0000	100.0000	1	n1:1caddad18073	0x99ba0	100.
 initlevel	??1CInitLevel@@QAE@XZ	100.0000	100.0000	1	n1:8fca28aa5be4	0x99c20	100.0000	
 initlevel	??1CSetInfo@@QAE@XZ	100.0000	100.0000	1	cpp:n1:f2843b77d744	0x9a4a0	100.0000	
 initlevel	??1CSetList@@QAE@XZ	100.0000	100.0000	1	cpp:n1:f2843b77d744	0x99ca0	100.0000	
+initlevel	?Clear@CInitLevel@@AAEXXZ	100.0000	100.0000	4	n1:ff64512c6120	0x9a0b0	100.0000	
 initlevel	?FindSetInfo@CSetList@@QAEPAVCSetInfo@@AAVCString@@@Z	100.0000	100.0000	5	n1:3d2155132ebd	0x9a290	100.0000	
-initlevel	?GetRezString@CSetInfo@@QAE?AVCString@@XZ	100.0000	100.0000	2	n1:d00b99c284c7	0x9a830	100.0000	
-initlevel	?GetSetInfo@CSetList@@QAEPAVCSetInfo@@VCString@@H@Z	100.0000	100.0000	4	n1:53b58ae6ce47	0x9a0d0	100.0000	
+initlevel	?GetRezString@CSetInfo@@QAE?AVCString@@XZ	100.0000	100.0000	3	n1:4d6c8fd38f0f	0x9a830	100.0000	
+initlevel	?GetSetInfo@CSetList@@QAEPAVCSetInfo@@VCString@@H@Z	100.0000	100.0000	5	n1:8aa153f1e67e	0x9a0d0	100.0000	
 initlevel	?GetSetString@CSetInfo@@QAE?AVCString@@XZ	100.0000	100.0000	1	n1:4b590303e46a	0x9a260	100.0000	
-initlevel	?Init@CInitLevel@@QAEHH@Z	100.0000	100.0000	2	n1:234150f9b6f1	0x99d40	100.0000	
-initlevel	?InitLevel10@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b050	100.0000	
-initlevel	?InitLevel11@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b070	100.0000	
-initlevel	?InitLevel12@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b090	100.0000	
-initlevel	?InitLevel13@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b0b0	100.0000	
-initlevel	?InitLevel14@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b0d0	100.0000	
-initlevel	?InitLevel15@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b0f0	100.0000	
-initlevel	?InitLevel16@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b110	100.0000	
-initlevel	?InitLevel17@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b130	100.0000	
-initlevel	?InitLevel18@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b150	100.0000	
-initlevel	?InitLevel19@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b170	100.0000	
-initlevel	?InitLevel1@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9af30	100.0000	
-initlevel	?InitLevel20@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b190	100.0000	
-initlevel	?InitLevel21@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b1b0	100.0000	
-initlevel	?InitLevel22@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b1d0	100.0000	
-initlevel	?InitLevel23@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b1f0	100.0000	
-initlevel	?InitLevel24@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b210	100.0000	
-initlevel	?InitLevel25@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b230	100.0000	
-initlevel	?InitLevel26@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b250	100.0000	
-initlevel	?InitLevel27@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b270	100.0000	
-initlevel	?InitLevel28@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b290	100.0000	
-initlevel	?InitLevel29@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b2b0	100.0000	
-initlevel	?InitLevel2@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9af50	100.0000	
-initlevel	?InitLevel30@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b2d0	100.0000	
-initlevel	?InitLevel31@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b2f0	100.0000	
-initlevel	?InitLevel32@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b310	100.0000	
-initlevel	?InitLevel33@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b330	100.0000	
-initlevel	?InitLevel34@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b350	100.0000	
-initlevel	?InitLevel35@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b370	100.0000	
-initlevel	?InitLevel36@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b390	100.0000	
-initlevel	?InitLevel37@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b3b0	100.0000	
-initlevel	?InitLevel38@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b3d0	100.0000	
-initlevel	?InitLevel39@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b3f0	100.0000	
-initlevel	?InitLevel3@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9af70	100.0000	
-initlevel	?InitLevel40@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b410	100.0000	
-initlevel	?InitLevel4@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9af90	100.0000	
-initlevel	?InitLevel5@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9afb0	100.0000	
-initlevel	?InitLevel6@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9afd0	100.0000	
-initlevel	?InitLevel7@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9aff0	100.0000	
-initlevel	?InitLevel8@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b010	100.0000	
-initlevel	?InitLevel9@CInitLevel@@QAEHXZ	100.0000	100.0000	1	n1:ceb1112c4f31	0x9b030	100.0000	
-initlevel	?InitLevel@@YAHH@Z	100.0000	100.0000	2	n1:983ebdade29c	0x99d10	100.0000	
-initlevel	?IsSameArea@CInitLevel@@QAEHH@Z	100.0000	100.0000	3	n1:ae20b3b62c88	0x9b430	100.0000	
-initlevel	?LoadObjectAnis@CInitLevel@@QAEHPAVCWap@@PAVCRezDir@@@Z	100.0000	100.0000	15	n1:7e2c5e32c872	0x9ac20	100.0000	
-initlevel	?LoadObjectImages@CInitLevel@@QAEHPAVCWap@@PAVCRezDir@@@Z	100.0000	100.0000	12	n1:4e19fc569e40	0x9a510	100.0000	
-initlevel	?LoadObjectResources@CInitLevel@@QAEHPAVCWap@@PAVCRezDir@@@Z	100.0000	100.0000	5	n1:092e7d614b2d	0x9a4c0	100.0000	
-initlevel	?LoadObjectSounds@CInitLevel@@QAEHPAVCWap@@PAVCRezDir@@@Z	100.0000	100.0000	13	n1:bf34fba057a2	0x9a910	100.0000	
+initlevel	?Init@CInitLevel@@QAEHH@Z	100.0000	100.0000	3	n1:a3f860e052b8	0x99d40	100.0000	
+initlevel	?InitLevel10@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b050	100.0000	
+initlevel	?InitLevel11@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b070	100.0000	
+initlevel	?InitLevel12@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b090	100.0000	
+initlevel	?InitLevel13@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b0b0	100.0000	
+initlevel	?InitLevel14@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b0d0	100.0000	
+initlevel	?InitLevel15@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b0f0	100.0000	
+initlevel	?InitLevel16@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b110	100.0000	
+initlevel	?InitLevel17@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b130	100.0000	
+initlevel	?InitLevel18@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b150	100.0000	
+initlevel	?InitLevel19@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b170	100.0000	
+initlevel	?InitLevel1@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9af30	100.0000	
+initlevel	?InitLevel20@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b190	100.0000	
+initlevel	?InitLevel21@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b1b0	100.0000	
+initlevel	?InitLevel22@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b1d0	100.0000	
+initlevel	?InitLevel23@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b1f0	100.0000	
+initlevel	?InitLevel24@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b210	100.0000	
+initlevel	?InitLevel25@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b230	100.0000	
+initlevel	?InitLevel26@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b250	100.0000	
+initlevel	?InitLevel27@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b270	100.0000	
+initlevel	?InitLevel28@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b290	100.0000	
+initlevel	?InitLevel29@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b2b0	100.0000	
+initlevel	?InitLevel2@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9af50	100.0000	
+initlevel	?InitLevel30@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b2d0	100.0000	
+initlevel	?InitLevel31@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b2f0	100.0000	
+initlevel	?InitLevel32@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b310	100.0000	
+initlevel	?InitLevel33@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b330	100.0000	
+initlevel	?InitLevel34@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b350	100.0000	
+initlevel	?InitLevel35@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b370	100.0000	
+initlevel	?InitLevel36@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b390	100.0000	
+initlevel	?InitLevel37@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b3b0	100.0000	
+initlevel	?InitLevel38@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b3d0	100.0000	
+initlevel	?InitLevel39@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b3f0	100.0000	
+initlevel	?InitLevel3@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9af70	100.0000	
+initlevel	?InitLevel40@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b410	100.0000	
+initlevel	?InitLevel4@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9af90	100.0000	
+initlevel	?InitLevel5@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9afb0	100.0000	
+initlevel	?InitLevel6@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9afd0	100.0000	
+initlevel	?InitLevel7@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9aff0	100.0000	
+initlevel	?InitLevel8@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b010	100.0000	
+initlevel	?InitLevel9@CInitLevel@@QAEHXZ	100.0000	100.0000	2	n1:a215f4d9b414	0x9b030	100.0000	
+initlevel	?InitLevel@@YAHH@Z	100.0000	100.0000	3	n1:5d7f47e833bd	0x99d10	100.0000	
+initlevel	?IsSameArea@CInitLevel@@QAEHH@Z	100.0000	100.0000	4	n1:7c272d686ee2	0x9b430	100.0000	
+initlevel	?LoadObjectAnis@CInitLevel@@QAEHPAVCWap@@PAVCRezDir@@@Z	100.0000	100.0000	16	n1:9e0d5cedbac6	0x9ac20	100.0000	
+initlevel	?LoadObjectImages@CInitLevel@@QAEHPAVCWap@@PAVCRezDir@@@Z	100.0000	100.0000	13	n1:2a4f1052876e	0x9a510	100.0000	
+initlevel	?LoadObjectResources@CInitLevel@@QAEHPAVCWap@@PAVCRezDir@@@Z	100.0000	100.0000	6	n1:780d963c7117	0x9a4c0	100.0000	
+initlevel	?LoadObjectSounds@CInitLevel@@QAEHPAVCWap@@PAVCRezDir@@@Z	100.0000	100.0000	14	n1:80fbe0c086f1	0x9a910	100.0000	
 initlevel	?RemoveAll@CSetList@@QAEXXZ	100.0000	100.0000	3	n1:f644d23ee673	0x9a450	100.0000	
-initlevel	?Reset@CInitLevel@@QAEXXZ	100.0000	100.0000	4	n1:ff64512c6120	0x9a0b0	100.0000	
 initlevel	?UnMarkSets@CSetList@@QAEXXZ	100.0000	100.0000	3	n1:9c8ca31db8cf	0x9a420	100.0000	
 inputdevice	?Acquire@CInputDevice@@QAEHXZ	100.0000	100.0000	3	n1:11e74d075c6b	0x134fb0	100.0000	
 inputdevice	?Create@CInputDevice@@UAEHPAUIDirectInputA@@PBU_GUID@@PAUHWND__@@@Z	100.0000	100.0000	5	n1:05b44f6d02c9	0x134cb0	100.0000	
@@ -2982,11 +2983,11 @@ levelplane	??_GCLevelPlane@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:73182191fc45	0x
 levelplane	??_GCWwdGridIter@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:064983d074d7	0x163a20	100.0000	
 levelplane	?ActivateAllObjects@CLevelPlane@@QAEHXZ	100.0000	100.0000	4	n1:18fa54946236	0x163400	100.0000	
 levelplane	?ActivateKeepActiveObjects@CLevelPlane@@QAEHXZ	100.0000	100.0000	3	n1:18fa54946236	0x1633e0	100.0000	
-levelplane	?ActivateVisibleObjects@CLevelPlane@@QAEHXZ	100.0000	100.0000	5	n1:d8210e9b5978	0x163300	100.0000	
+levelplane	?ActivateVisibleObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	5	n1:d8210e9b5978	0x163300	100.0000	
 levelplane	?Archive@CLevelPlane@@QAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	5	n1:1d47a294b8c6	0x163710	100.0000	
 levelplane	?CanLoad@CLevelPlane@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	2	n1:c5990f8a9785	0x163a00	100.0000	
 levelplane	?CanSave@CLevelPlane@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	2	n1:c5990f8a9785	0x163770	100.0000	
-levelplane	?DeactivateDistantObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	5	n1:d8210e9b5978	0x163370	100.0000	
+levelplane	?DeactivateDistantObjects@CLevelPlane@@QAEHXZ	100.0000	100.0000	5	n1:d8210e9b5978	0x163370	100.0000	
 levelplane	?Draw@CLevelPlane@@QAEXPAVCVirtPage@@@Z	87.7566	87.1238	10	n1:17e251a4959d	0x162010	87.7566	
 levelplane	?GetType@CLevelPlane@@UAEKXZ	100.0000	100.0000	4	n1:dd31f72ca38f	0x163ab0	100.0000	
 levelplane	?InitGeometry@CLevelPlane@@UAEHHHHHHHPAUtagRECT@@PBD@Z	97.7143	97.7143	10	n1:ca1cac0594d0	0x1619f0	97.7143	
@@ -3008,20 +3009,20 @@ levelplane	?UnusedPlaneHook@CLevelPlane@@UAEXH@Z	100.0000	100.0000	3	n1:7c0e2835
 levelplane	?UpdateActiveRegionSizes@CLevelPlane@@QAEXXZ	100.0000	100.0000	8	n1:0fff75936620	0x163420	100.0000	
 levelplane	?UpdatePlaneViewRect@CLevelPlane@@QAEXXZ	98.3721	98.3721	6	n1:10b44ca3ec83	0x161c90	98.3721	
 levelplane	?ValidateTiles@CLevelPlane@@QAEHPAD@Z	97.0085	97.0085	15	n1:8a15a0ffbb04	0x163510	97.0085	
-levelpreview	?Cancel@CPreviewState@@QAEXXZ	100.0000	100.0000	5	n1:aefa542add03	0xde590	100.0000	
-levelpreview	?Init@CPreviewState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	15	n1:fda4f9fbe1a6	0xde030	100.0000	
-levelpreview	?OnEnter@CPreviewState@@UAEHH@Z	100.0000	100.0000	4	n1:8e9417c69051	0xde190	100.0000	
-levelpreview	?OnExit@CPreviewState@@UAEHH@Z	100.0000	100.0000	2	n1:e706fae3d189	0xde1e0	100.0000	
-levelpreview	?OnKeyDown@CPreviewState@@UAEHHJ@Z	100.0000	100.0000	4	n1:8aa6d8f1a741	0xde3c0	100.0000	
-levelpreview	?OnLButtonDown@CPreviewState@@UAEHGHH@Z	100.0000	100.0000	3	n1:c7a75c831a69	0xde400	100.0000	
-levelpreview	?OnRebuild@CPreviewState@@UAEHXZ	100.0000	100.0000	7	n1:bea5d61823cf	0xde340	100.0000	
-levelpreview	?OnRestore@CPreviewState@@UAEHXZ	100.0000	100.0000	10	n1:12f39b2fb5fe	0xde2c0	100.0000	
-levelpreview	?OnUpdate@CPreviewState@@UAEHXZ	100.0000	100.0000	25	n1:9d09af7aeb33	0xde200	100.0000	
-levelpreview	?ShowNextPreviewScreen@CPreviewState@@QAEXXZ	100.0000	100.0000	16	n1:01ef47f237a0	0xde420	100.0000	
+levelpreview	?Cancel@CPreviewState@@QAEXXZ	100.0000	100.0000	6	n1:b7c536ae5ffe	0xde590	100.0000	
+levelpreview	?Init@CPreviewState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	16	n1:05f7b420fccb	0xde030	100.0000	
+levelpreview	?OnEnter@CPreviewState@@UAEHH@Z	100.0000	100.0000	5	n1:574432e61af7	0xde190	100.0000	
+levelpreview	?OnExit@CPreviewState@@UAEHH@Z	100.0000	100.0000	3	n1:794fe0915d7d	0xde1e0	100.0000	
+levelpreview	?OnKeyDown@CPreviewState@@UAEHHJ@Z	100.0000	100.0000	5	n1:d3a3be6432c1	0xde3c0	100.0000	
+levelpreview	?OnLButtonDown@CPreviewState@@UAEHGHH@Z	100.0000	100.0000	4	n1:a27e03fa0feb	0xde400	100.0000	
+levelpreview	?OnRebuild@CPreviewState@@UAEHXZ	100.0000	100.0000	8	n1:e9bcf3fa6996	0xde340	100.0000	
+levelpreview	?OnRestore@CPreviewState@@UAEHXZ	100.0000	100.0000	11	n1:c3153f8e9fc8	0xde2c0	100.0000	
+levelpreview	?OnUpdate@CPreviewState@@UAEHXZ	100.0000	100.0000	26	n1:dde9a47e2b00	0xde200	100.0000	
+levelpreview	?ShowNextPreviewScreen@CPreviewState@@QAEXXZ	100.0000	100.0000	17	n1:f3e42abc7420	0xde420	100.0000	
 levelpreview	?Term@CPreviewState@@UAEXXZ	100.0000	100.0000	7	n1:49fb3ce9c267	0xde140	100.0000	
 leveltimer	??0CLevelTime@@QAE@PAVCDynamic@@@Z	100.0000	100.0000	4	n1:0478765d660e	0x9b8b0	100.0000	
 leveltimer	??0CLevelTimer@@QAE@XZ	100.0000	100.0000	7	n1:20660a0af291	0x9bab0	100.0000	
-leveltimer	?AddTime@CLevelTimer@@QAEXHH@Z	100.0000	100.0000	6	n1:1d5cf2c477ca	0x9c0e0	100.0000	
+leveltimer	?AddTime@CLevelTimer@@QAEXHH@Z	100.0000	99.8214	6	n1:1d5cf2c477ca	0x9c0e0	100.0000	
 leveltimer	?Archive@CLevelTimer@@QAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	8	n1:82f4f81c14f6	0x9c1c0	100.0000	
 leveltimer	?Draw@CLevelTimer@@QAEHPAVCVirtPage@@H@Z	100.0000	100.0000	6	n1:ab6c7b10e692	0x9bfa0	100.0000	
 leveltimer	?FindTemplate@CLogicMgr@@QAEPAVCLogic@@PBD@Z	100.0000	100.0000	5	n1:3fbeeb83c092	0x9cab0	100.0000	
@@ -3040,30 +3041,30 @@ lightfx	?Init@CLightFx@@QAEXPBD0HH@Z	97.0617	97.0617	24	n1:e8f568bb557d	0x9d520	
 lightfx	?LightFx@@YAHPAVCDynamic@@@Z	100.0000	100.0000	10	n1:d8ddd51db5ef	0x9cdc0	100.0000	
 lightfx	?ProcessState@CLightFx@@UAEXI@Z	100.0000	100.0000	4	n1:affcedb00eef	0x9d1c0	100.0000	
 lightfx	?SetIdle@CLightFx@@QAEHXZ	100.0000	100.0000	2	n1:4a71f9141284	0x9d770	100.0000	
-lightfxrender	?CreateSurface@CMiniMap@@AAEHXZ	100.0000	100.0000	7	n1:def0ebb5cc3b	0xa33e0	100.0000	
-lightfxrender	?Draw@CMiniMap@@QAEHPAVCVirtPage@@PAUtagRECT@@@Z	77.6667	77.6667	16	n1:f406e441b1de	0xa3820	77.6667	
-lightfxrender	?DrawBorder@CMiniMap@@QAEXPAUtagRECT@@PAVCVirtPage@@H@Z	100.0000	88.0968	9	n1:329d61530348	0xa3b50	100.0000	
-lightfxrender	?DrawBorderRaw@CMiniMap@@QAEXPAUtagRECT@@PADH@Z	98.4483	98.4483	7	n1:bbe03046ebd6	0xa3a20	98.4483	
-lightfxrender	?Init@CMiniMap@@QAEHPAVCGruntzMgr@@H@Z	100.0000	100.0000	6	n1:c3bdee02fe59	0xa32c0	100.0000	
-lightfxrender	?OnLButtonDown@CMiniMap@@QAEHGHH@Z	100.0000	100.0000	7	n1:e3611bec6807	0xa9480	100.0000	
-lightfxrender	?OnLButtonUp@CMiniMap@@QAEHGHH@Z	100.0000	100.0000	4	n1:1e77efb1dc63	0xa9500	100.0000	
-lightfxrender	?OnMouseMove@CMiniMap@@QAEHGHH@Z	100.0000	100.0000	7	n1:3d8608553b9b	0xa95d0	100.0000	
-lightfxrender	?OnRButtonDown@CMiniMap@@QAEHGHH@Z	100.0000	100.0000	3	n1:f9311e5f22cc	0xa9530	100.0000	
-lightfxrender	?OnRButtonUp@CMiniMap@@QAEHGHH@Z	100.0000	100.0000	7	n1:c58a960c6bfb	0xa9550	100.0000	
+lightfxrender	?CreateSurface@CMiniMap@@AAEHXZ	100.0000	100.0000	8	n1:053e60cb55c1	0xa33e0	100.0000	
+lightfxrender	?Draw@CMiniMap@@QAEHPAVCVirtPage@@PAUtagRECT@@@Z	100.0000	100.0000	17	n1:2f7e504acf15	0xa3820	100.0000	
+lightfxrender	?DrawBorder@CMiniMap@@QAEXPAUtagRECT@@PAVCVirtPage@@G@Z	100.0000	100.0000	10	n1:4e2aa1c15d2d	0xa3b50	100.0000	
+lightfxrender	?DrawBorderRaw@CMiniMap@@QAEXPAUtagRECT@@PADG@Z	98.4483	98.4483	8	n1:2686047bb1e5	0xa3a20	98.4483	
+lightfxrender	?Init@CMiniMap@@QAEHPAVCGruntzMgr@@K@Z	100.0000	100.0000	7	n1:1a1cebf86c34	0xa32c0	100.0000	
+lightfxrender	?OnLButtonDown@CMiniMap@@QAEHGHH@Z	100.0000	100.0000	8	n1:acaa72aac0b0	0xa9480	100.0000	
+lightfxrender	?OnLButtonUp@CMiniMap@@QAEHGHH@Z	100.0000	100.0000	5	n1:3e874ec2070c	0xa9500	100.0000	
+lightfxrender	?OnMouseMove@CMiniMap@@QAEHGHH@Z	100.0000	100.0000	8	n1:38a3a14318fd	0xa95d0	100.0000	
+lightfxrender	?OnRButtonDown@CMiniMap@@QAEHGHH@Z	100.0000	100.0000	4	n1:950918e2d8e3	0xa9530	100.0000	
+lightfxrender	?OnRButtonUp@CMiniMap@@QAEHGHH@Z	100.0000	100.0000	8	n1:2cdc019445e7	0xa9550	100.0000	
 lightfxrender	?RemoveSurface@CMiniMap@@AAEXXZ	100.0000	100.0000	5	n1:1fa4fa5a8062	0xa33a0	100.0000	
-lightfxrender	?ScreenPointToCell@CMiniMap@@QAEHHHPAHH@Z	100.0000	100.0000	3	n1:baeaa18b2928	0xa9660	100.0000	
+lightfxrender	?ScreenPointToCell@CMiniMap@@QAEHHHPAUCoord@@H@Z	100.0000	100.0000	4	n1:ab19698f1352	0xa9660	100.0000	
 lightfxrender	?SetTileColors@CMiniMap@@QAEXKKG@Z	100.0000	100.0000	4	n1:863b6058567d	0xa4840	100.0000	
-lightfxrender	?SetTileSet1Colors@CMiniMap@@AAEHXZ	99.3820	99.3199	6	n1:de34eff4c393	0xa3dc0	100.0000	
-lightfxrender	?SetTileSet2Colors@CMiniMap@@AAEHXZ	100.0000	100.0000	7	n1:dfd522ada555	0xa4890	100.0000	
-lightfxrender	?SetTileSet3Colors@CMiniMap@@AAEHXZ	99.3762	99.3135	6	n1:5913ca579991	0xa5310	100.0000	
-lightfxrender	?SetTileSet4Colors@CMiniMap@@AAEHXZ	100.0000	99.9675	6	n1:95fa292a9905	0xa5d90	100.0000	
-lightfxrender	?SetTileSet5Colors@CMiniMap@@AAEHXZ	99.9209	99.8248	6	n1:d934867178d8	0xa67d0	99.9209	
-lightfxrender	?SetTileSet6Colors@CMiniMap@@AAEHXZ	100.0000	99.9036	6	n1:59e519646cde	0xa7260	100.0000	
-lightfxrender	?SetTileSet7Colors@CMiniMap@@AAEHXZ	100.0000	99.9125	6	n1:e53b929fa887	0xa7d50	100.0000	
-lightfxrender	?SetTileSet8Colors@CMiniMap@@AAEHXZ	100.0000	99.8854	6	n1:57780f213453	0xa8900	100.0000	
-lightfxrender	?SetTileSetColors@CMiniMap@@QAEHH@Z	100.0000	100.0000	3	n1:73d0aa28c844	0xa3c90	100.0000	
+lightfxrender	?SetTileSet1Colors@CMiniMap@@AAEHXZ	99.3199	99.3199	7	n1:867f22fbc50b	0xa3dc0	100.0000	
+lightfxrender	?SetTileSet2Colors@CMiniMap@@AAEHXZ	100.0000	100.0000	8	n1:7bfc40a34702	0xa4890	100.0000	
+lightfxrender	?SetTileSet3Colors@CMiniMap@@AAEHXZ	99.3135	99.3135	7	n1:87d3bec94f68	0xa5310	100.0000	
+lightfxrender	?SetTileSet4Colors@CMiniMap@@AAEHXZ	99.9675	99.9675	7	n1:4e90627a2fb2	0xa5d90	100.0000	
+lightfxrender	?SetTileSet5Colors@CMiniMap@@AAEHXZ	99.8248	99.8248	7	n1:a882f6774fbe	0xa67d0	99.9209	
+lightfxrender	?SetTileSet6Colors@CMiniMap@@AAEHXZ	99.9036	99.9036	7	n1:1482be488d77	0xa7260	100.0000	
+lightfxrender	?SetTileSet7Colors@CMiniMap@@AAEHXZ	99.9125	99.9125	7	n1:e650fd38f74b	0xa7d50	100.0000	
+lightfxrender	?SetTileSet8Colors@CMiniMap@@AAEHXZ	99.8854	99.8854	7	n1:25763af652d7	0xa8900	100.0000	
+lightfxrender	?SetTileSetColors@CMiniMap@@QAEHH@Z	100.0000	100.0000	4	n1:197b0b4c77dd	0xa3c90	100.0000	
 lightfxrender	?Term@CMiniMap@@QAEXXZ	100.0000	100.0000	3	n1:81551d479ddb	0xa3360	100.0000	
-lightfxrender	?Update@CMiniMap@@QAEHHH@Z	69.2227	69.1933	41	n1:9923cd48a32a	0xa3460	69.2227	
+lightfxrender	?Update@CMiniMap@@QAEHHH@Z	99.9496	99.9496	42	n1:edc5f1a03392	0xa3460	99.9496	
 lightmgr	?ApplyShadeTable@CLightMgr@@QAEHPAVCImageSet@@HW4ShadeMode@@@Z	100.0000	100.0000	4	n1:a51608af03ed	0x9dcb0	100.0000	
 lightmgr	?Init@CLightMgr@@QAEHPAVCGruntzMgr@@K@Z	100.0000	100.0000	5	n1:236390306ff2	0x9dad0	100.0000	
 lightmgr	?Term@CLightMgr@@QAEXXZ	100.0000	100.0000	18	n1:b6b1d8e442cd	0x9dc80	100.0000	
@@ -3074,33 +3075,33 @@ loadgamemenu	?SaveMgr_LoadDlg@@YGHPAUHWND__@@IIJ@Z	100.0000	100.0000	6	n1:922583
 mainmenubuilder	?BuildMainMenuTree@@YAHPAVCMenuTree@@H@Z	100.0000	100.0000	13	n1:271a896776aa	0xa11d0	100.0000	
 mainmenubuilder	?SetMenuTextRect@@YAXXZ	100.0000	100.0000	1	f58ff91e1747	0xa1190	100.0000	absent
 maplogic	?SerializeScrollState@@YAHPAVCArchiver@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	5	n1:1e5113edcdc0	0xec230	100.0000	
-mapmgr	??0CClosedList@@QAE@XZ	100.0000	100.0000	3	n1:8620a0131c1f	0x9e820	100.0000	
+mapmgr	??0CClosedList@@QAE@XZ	100.0000	100.0000	4	n1:b2b8c87ed43f	0x9e820	100.0000	
 mapmgr	??0CMapMgr@@QAE@XZ	100.0000	100.0000	3	n1:ea44e907ef23	0x9e940	100.0000	
-mapmgr	??0CPathList@@QAE@XZ	100.0000	100.0000	3	n1:8620a0131c1f	0x9e700	100.0000	
+mapmgr	??0CPathList@@QAE@XZ	100.0000	100.0000	4	n1:b2b8c87ed43f	0x9e700	100.0000	
 mapmgr	??1CClosedList@@QAE@XZ	100.0000	100.0000	2	n1:8fca28aa5be4	0x9e840	100.0000	
 mapmgr	??1CMapMgr@@QAE@XZ	100.0000	100.0000	1	n1:8fca28aa5be4	0x9e9e0	100.0000	
 mapmgr	??1CPathList@@QAE@XZ	100.0000	100.0000	2	n1:8fca28aa5be4	0x9e720	100.0000	
-mapmgr	?AllocGrid@CMapMgr@@QAEHHHP6AXXZ@Z	96.7842	96.7842	6	n1:2caaf442089c	0x9ea60	96.7842	
-mapmgr	?Allocate@CClosedList@@QAEHI@Z	91.0784	91.0784	3	n1:b20a215dce67	0x9e860	91.0784	
-mapmgr	?Allocate@CPathList@@QAEHI@Z	91.0200	91.0200	3	n1:6a305e38108a	0x9e740	91.0200	
-mapmgr	?Archive@CMapMgr@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	4	n1:4506557fbc43	0x9f7f0	100.0000	
-mapmgr	?ExpandNeighbor@CMapMgr@@QAEHPAUBrickzNode@@HHHH@Z	88.2530	88.2530	6	n1:26d4c9a2fbf0	0x9f010	88.2530	
-mapmgr	?FindClosedNode@CMapMgr@@QAEPAUBrickzNode@@HH@Z	100.0000	100.0000	3	n1:6d53c3954d87	0x9f540	100.0000	
-mapmgr	?FindOpenNode@CMapMgr@@QAEPAUBrickzNode@@HH@Z	100.0000	100.0000	3	n1:61c6d86c3d29	0x9f500	100.0000	
-mapmgr	?FindPath@CMapMgr@@UAEHHHHHPAVCPtrList@@HHH@Z	98.1780	98.1780	10	n1:1c504f5b4fc4	0x9eca0	98.1780	
-mapmgr	?InsertOpenNode@CMapMgr@@QAEHPAUBrickzNode@@@Z	100.0000	100.0000	2	n1:86c03e547ddb	0x9f370	100.0000	
-mapmgr	?LinkClosedNode@CMapMgr@@QAEXPAUBrickzNode@@@Z	100.0000	100.0000	6	n1:3959f116a69c	0x9f470	100.0000	
-mapmgr	?Load@CMapMgr@@UAEHPAVCArchiver@@@Z	100.0000	100.0000	3	n1:56fe70f4eb98	0x9f9a0	100.0000	
-mapmgr	?PopBestOpenNode@CMapMgr@@QAEPAUBrickzNode@@XZ	100.0000	100.0000	2	n1:df383d315de5	0x9f430	100.0000	
-mapmgr	?RecycleClosedNodes@CMapMgr@@QAEXXZ	100.0000	100.0000	5	n1:31951aea4928	0x9f5d0	100.0000	
-mapmgr	?RecycleOpenNodes@CMapMgr@@QAEXXZ	100.0000	100.0000	4	n1:0ad49a467790	0x9f590	100.0000	
-mapmgr	?Save@CMapMgr@@UAEHPAVCArchiver@@@Z	100.0000	100.0000	3	n1:45cf29e37588	0x9f840	100.0000	
+mapmgr	?AddToClosed@CMapMgr@@IAEXPAUBrickzNode@@@Z	100.0000	100.0000	6	n1:3959f116a69c	0x9f470	100.0000	
+mapmgr	?AllocGrid@CMapMgr@@QAEHKKP6AXXZ@Z	96.7842	96.7842	7	n1:0e06af574582	0x9ea60	96.7842	
+mapmgr	?Archive@CMapMgr@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	5	n1:99302664c363	0x9f7f0	100.0000	
+mapmgr	?DeleteClosed@CMapMgr@@IAEXXZ	100.0000	99.9231	5	n1:31951aea4928	0x9f5d0	100.0000	
+mapmgr	?DeleteOpen@CMapMgr@@IAEXXZ	100.0000	100.0000	4	n1:0ad49a467790	0x9f590	100.0000	
+mapmgr	?ExpandNeighbor@CMapMgr@@IAEHPAUBrickzNode@@HHHH@Z	91.9051	91.9051	7	n1:a6a15177440a	0x9f010	91.9051	
+mapmgr	?FindPath@CMapMgr@@UAEHHHHHPAVCPtrList@@HHH@Z	98.1780	98.1780	11	n1:19bfba098797	0x9eca0	98.1780	
+mapmgr	?GetClosedNode@CMapMgr@@IAEPAUBrickzNode@@HH@Z	100.0000	100.0000	3	n1:6d53c3954d87	0x9f540	100.0000	
+mapmgr	?GetOpenNode@CMapMgr@@IAEPAUBrickzNode@@HH@Z	100.0000	100.0000	3	n1:61c6d86c3d29	0x9f500	100.0000	
+mapmgr	?Init@CClosedList@@QAEHK@Z	91.0784	91.0784	4	n1:ff616f2edfe3	0x9e860	91.0784	
+mapmgr	?Init@CPathList@@QAEHK@Z	91.0200	91.0200	4	n1:33f8c2e0c4e8	0x9e740	91.0200	
+mapmgr	?Load@CMapMgr@@UAEHPAVCArchiver@@@Z	100.0000	100.0000	4	n1:93f53cff664b	0x9f9a0	100.0000	
+mapmgr	?PopOpen@CMapMgr@@IAEPAUBrickzNode@@XZ	100.0000	100.0000	2	n1:df383d315de5	0x9f430	100.0000	
+mapmgr	?PushOpen@CMapMgr@@IAEHPAUBrickzNode@@@Z	100.0000	100.0000	3	n1:f62f0b60a077	0x9f370	100.0000	
+mapmgr	?RemoveFromClosed@CMapMgr@@IAEXPAUBrickzNode@@H@Z	100.0000	100.0000	7	n1:2d94b2d5e0ca	0x9f710	100.0000	
+mapmgr	?RemoveFromOpen@CMapMgr@@IAEXPAUBrickzNode@@@Z	100.0000	100.0000	2	n1:76c334b2e074	0x9f690	100.0000	
+mapmgr	?Save@CMapMgr@@UAEHPAVCArchiver@@@Z	100.0000	100.0000	4	n1:9cbbcbb44e0b	0x9f840	100.0000	
 mapmgr	?SetVersionRect@@YAXXZ	100.0000	100.0000	1	c4adb43dc4fd	0x9fe10	100.0000	absent
-mapmgr	?Term@CClosedList@@QAEXXZ	100.0000	100.0000	3	n1:6d09dcb8df08	0x9e900	100.0000	
+mapmgr	?Term@CClosedList@@QAEXXZ	100.0000	100.0000	4	n1:456cbae3ffcd	0x9e900	100.0000	
 mapmgr	?Term@CMapMgr@@UAEXXZ	100.0000	100.0000	3	n1:c5f4552ace5a	0x9ec30	100.0000	
-mapmgr	?Term@CPathList@@QAEXXZ	100.0000	100.0000	3	n1:6d09dcb8df08	0x9e7e0	100.0000	
-mapmgr	?UnlinkClosedNode@CMapMgr@@QAEXPAUBrickzNode@@H@Z	100.0000	100.0000	6	n1:895058eb4e37	0x9f710	100.0000	
-mapmgr	?UnlinkOpenNode@CMapMgr@@QAEXPAUBrickzNode@@@Z	100.0000	100.0000	2	n1:76c334b2e074	0x9f690	100.0000	
+mapmgr	?Term@CPathList@@QAEXXZ	100.0000	100.0000	4	n1:456cbae3ffcd	0x9e7e0	100.0000	
 menuitem	?Activate@CMenuItem@@UAEHXZ	100.0000	100.0000	9	n1:0170373d7c64	0x1856d0	100.0000	
 menuitem	?AdvanceFrame@CAnimatedMenuItem@@QAEHXZ	100.0000	100.0000	8	n1:1cdacae33438	0x1859c0	100.0000	
 menuitem	?Cleanup@CMenuItem@@UAEXXZ	100.0000	100.0000	1	n1:d1136ad3d968	0x185510	100.0000	
@@ -3136,7 +3137,7 @@ menupage	?ClearItems@CMenuPage@@QAEXXZ	100.0000	100.0000	3	n1:c88599d73ce0	0x183
 menupage	?ClickAt@CMenuPage@@QAEHHH@Z	100.0000	100.0000	4	n1:b5b762bb6028	0x1840a0	100.0000	
 menupage	?Configure@CMenuPage@@QAEHPAVCMenuTree@@PBD11H@Z	100.0000	100.0000	7	n1:bef2ebdf414a	0x1832f0	100.0000	
 menupage	?Draw@CMenuPage@@QAEHPAVCVirtPage@@@Z	100.0000	100.0000	12	n1:a4e350abe4af	0x183b60	100.0000	
-menupage	?DrawMultiColumn@CMenuPage@@QAEHPAVCVirtPage@@@Z	100.0000	99.9825	11	n1:47b952bf3eb4	0x183e50	100.0000	
+menupage	?DrawMultiColumn@CMenuPage@@QAEHPAVCVirtPage@@@Z	100.0000	100.0000	11	n1:47b952bf3eb4	0x183e50	100.0000	
 menupage	?FindItemByName@CMenuPage@@QAEPAVCMenuItem@@PBD@Z	100.0000	100.0000	6	n1:19ed3541095e	0x184150	100.0000	
 menupage	?FocusInitialItem@CMenuPage@@QAEHXZ	100.0000	100.0000	5	n1:bdd5810d382f	0x1839d0	100.0000	
 menupage	?FocusItemAt@CMenuPage@@QAEHHH@Z	100.0000	100.0000	4	n1:54e04d3c6dd4	0x184070	100.0000	
@@ -3376,7 +3377,7 @@ multimgr	?AllocateGruntRecord@@YAPAUGruntRec@@H@Z	100.0000	100.0000	3	n1:443b73b
 multimgr	?BuildGruntzCrcInfo@CMultiMgr@@QAEXXZ	99.9198	99.9198	23	n1:04549d35bcff	0xbf1d0	99.9198	
 multimgr	?CheckDroppedPlayers@CMultiMgr@@QAEXXZ	100.0000	100.0000	7	n1:0dde1ac04326	0xc00f0	100.0000	
 multimgr	?Clear@CMultiPlayer@@QAEXXZ	100.0000	100.0000	3	n1:acd6db96d2fe	0xbf120	100.0000	
-multimgr	?ComputeChecksum@CMultiMgr@@QAEHXZ	96.4527	96.4189	28	n1:505332baa5d3	0xc0590	96.4662	
+multimgr	?ComputeChecksum@CMultiMgr@@QAEHXZ	96.4730	96.4730	28	n1:505332baa5d3	0xc0590	96.4730	
 multimgr	?Dispatch@CMultiMgr@@QAEHHPAUCNetPacketPrefix@@H@Z	100.0000	100.0000	5	n1:b0d73b10d6e3	0xbf700	100.0000	
 multimgr	?DispatchSystemMessage@CMultiMgr@@QAEHPAUDPMSG_GENERIC@@H@Z	100.0000	100.0000	4	n1:302b5456edb1	0xbf7c0	100.0000	
 multimgr	?FindSlotByPlayerId@CMultiMgr@@QAEPAVCMultiPlayer@@H@Z	100.0000	100.0000	7	n1:0b1f3c23fcbf	0xc00a0	100.0000	
@@ -3616,7 +3617,6 @@ play	?FlipBoth@CImage@@UAEXPAX@Z	100.0000	100.0000	1	n1:4aa0e432bfa3	0xd5e20	100
 play	?FlipHorizontal@CImage@@UAEXPAX@Z	100.0000	100.0000	1	n1:e1153e18bfcf	0xd5e00	100.0000	
 play	?ForwardReady@CPlay@@QAEHXZ	100.0000	100.0000	1	n1:723ad8378269	0xcee70	100.0000	
 play	?GetMidi@CPlay@@QAEHXZ	100.0000	100.0000	8	n1:1484f9602ffd	0xda200	100.0000	
-play	?GetTileHandle@CLevelPlane@@QAEHHH@Z	100.0000	100.0000	4	n1:776dd3a98d1e	0xd53a0	100.0000	
 play	?GetType@CImage@@UAEKXZ	100.0000	100.0000	2	n1:c31ff73275ea	0xd5de0	100.0000	
 play	?HandleDragMove@CPlay@@UAEHHHH@Z	97.4138	97.4138	26	n1:8b084d712805	0xd0db0	97.4138	
 play	?Init@CPlay@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	30	n1:f493302efe5e	0xc7ec0	100.0000	
@@ -3650,7 +3650,7 @@ play	?Pause@CPlay@@UAEHXZ	100.0000	100.0000	9	n1:da08b3356c5c	0xcee90	100.0000
 play	?PrepareReturnToMenu@CPlay@@QAEHXZ	100.0000	100.0000	9	n1:5a75203c06e9	0xcef50	100.0000	
 play	?ProfileDeltaFrame@CPlay@@QAEHXZ	100.0000	100.0000	15	n1:50a116608212	0xca0a0	100.0000	
 play	?ProfileInputFrame@CPlay@@QAEHXZ	100.0000	100.0000	25	n1:4045f40aa48b	0xc9e40	100.0000	
-play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	14	n1:358481368298	0xd9290	100.0000	
+play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	100.0000	14	n1:358481368298	0xd9290	100.0000	
 play	?ResetCursor@CPlay@@QAEHXZ	100.0000	100.0000	10	n1:02e16edd64d7	0xda2d0	100.0000	
 play	?ResetRightClickState@CPlay@@QAEXXZ	100.0000	100.0000	1	n1:7bb9cf808c1c	0xcee50	100.0000	
 play	?ResetViewport@CPlay@@QAEHXZ	100.0000	100.0000	10	n1:3ea706602506	0xd8c60	100.0000	
@@ -3709,7 +3709,7 @@ projectile	?Idle@CProjectile@@QAEHXZ	100.0000	100.0000	10	n1:edf4143e1e4d	0xe05e
 projectile	?Idle@CTimeBomb@@QAEHXZ	100.0000	100.0000	19	n1:66fb3eca1a90	0xe1e60	100.0000	
 projectile	?Init@CBoomerang@@UAEHHHHHHHH@Z	90.2764	90.2764	26	n1:7b08485c3345	0xe0690	90.2764	
 projectile	?Init@CProjectile@@UAEHHHHHHHH@Z	99.9589	99.9589	34	n1:ea17446a01fa	0xdf050	99.9589	
-projectile	?Move@CBoomerang@@UAEXXZ	100.0000	100.0000	16	n1:5ac9667153cc	0xe08b0	100.0000	
+projectile	?Move@CBoomerang@@UAEXXZ	100.0000	99.9535	16	n1:5ac9667153cc	0xe08b0	100.0000	
 projectile	?Move@CProjectile@@UAEXXZ	100.0000	100.0000	33	n1:4b2cf616a2a5	0xdfd00	100.0000	
 projectile	?ProcessState@CProjectile@@UAEXI@Z	100.0000	100.0000	5	n1:ae2c51a43717	0xdf9a0	100.0000	
 projectile	?ProcessState@CTimeBomb@@UAEXI@Z	100.0000	100.0000	5	n1:ae2c51a43717	0xe1830	100.0000	
@@ -3907,18 +3907,18 @@ sbi_gruntmachine	?SetFrames@CSBI_GruntMachine@@QAEXHH@Z	100.0000	100.0000	5	n1:5
 sbi_gruntmachine	?Term@CSBI_GruntMachine@@UAEXXZ	100.0000	100.0000	3	n1:22f99ff9d380	0xe8c70	100.0000	
 sbi_gruntmachine	?Update@CSBI_GruntMachine@@UAEHK@Z	100.0000	100.0000	3	n1:4ae7b8027a77	0xe8c90	100.0000	
 sbi_image	?Archive@CSBI_Image@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	17	n1:c9f3da5af774	0xe6e40	100.0000	
-sbi_image	?Draw@CSBI_Image@@UAEHXZ	100.0000	100.0000	6	n1:071ba3edbbd0	0xe6dd0	100.0000	
+sbi_image	?Draw@CSBI_Image@@UAEHXZ	100.0000	92.0357	6	n1:071ba3edbbd0	0xe6dd0	100.0000	
 sbi_image	?Init@CSBI_Image@@UAEHPAVCGruntzStatusBar@@PAVCWap@@HHVCRect@@PBDHK@Z	100.0000	100.0000	13	n1:8ce1aa3aef21	0xe6c80	100.0000	
 sbi_image	?Term@CSBI_Image@@UAEXXZ	100.0000	100.0000	2	n1:5d13374dd648	0xe6d90	100.0000	
 sbi_image	?Update@CSBI_Image@@UAEHK@Z	100.0000	100.0000	3	n1:4ae7b8027a77	0xe6db0	100.0000	
 sbi_imageset	?Archive@CSBI_ImageSet@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	14	n1:5e1fe86e0880	0xe74f0	100.0000	
-sbi_imageset	?Draw@CSBI_ImageSet@@UAEHXZ	100.0000	99.6842	10	n1:e5a132046291	0xe7440	100.0000	
+sbi_imageset	?Draw@CSBI_ImageSet@@UAEHXZ	100.0000	87.8421	10	n1:e5a132046291	0xe7440	100.0000	
 sbi_imageset	?Init@CSBI_ImageSet@@UAEHPAVCGruntzStatusBar@@PAVCWap@@HHVCRect@@PBDHK@Z	100.0000	100.0000	16	n1:bad60eadcf02	0xe72f0	100.0000	
 sbi_imageset	?SetFrameIndex@CSBI_ImageSet@@UAEXH@Z	100.0000	100.0000	3	n1:ce3e2a797dd5	0xe74c0	100.0000	
 sbi_imageset	?Term@CSBI_ImageSet@@UAEXXZ	100.0000	100.0000	2	n1:1598ce7c6c4d	0xe7400	100.0000	
 sbi_imageset	?Update@CSBI_ImageSet@@UAEHK@Z	100.0000	100.0000	3	n1:4ae7b8027a77	0xe7420	100.0000	
 sbi_imagesetani	?Archive@CSBI_ImageSetAni@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	6	n1:000c3ad82e61	0xe7cd0	100.0000	
-sbi_imagesetani	?Draw@CSBI_ImageSetAni@@UAEHXZ	100.0000	99.7333	9	n1:2f17cafc27ac	0xe7b00	100.0000	
+sbi_imagesetani	?Draw@CSBI_ImageSetAni@@UAEHXZ	100.0000	100.0000	9	n1:2f17cafc27ac	0xe7b00	100.0000	
 sbi_imagesetani	?Init@CSBI_ImageSetAni@@UAEHPAVCGruntzStatusBar@@PAVCWap@@HHVCRect@@PBDHHHHH@Z	100.0000	100.0000	15	n1:4a48863dd257	0xe7980	100.0000	
 sbi_imagesetani	?SetRange@CSBI_ImageSetAni@@UAEXHHHHH@Z	100.0000	100.0000	9	n1:e163267fe6c9	0xe7c30	100.0000	
 sbi_imagesetani	?Update@CSBI_ImageSetAni@@UAEHK@Z	100.0000	100.0000	3	n1:4ae7b8027a77	0xe7ae0	100.0000	
@@ -3949,7 +3949,7 @@ sbi_statztabgruntbar	?Term@CSBI_StatzTabGruntBar@@UAEXXZ	100.0000	100.0000	2	n1:
 sbi_statztabgruntbar	?Update@CSBI_StatzTabGruntBar@@UAEHK@Z	100.0000	100.0000	5	n1:d53469005a3f	0xea4b0	100.0000	
 sbi_statztabgruntbar	?UpdateIcons@CSBI_StatzTabGruntBar@@QAEHXZ	100.0000	100.0000	41	n1:712ccba381b8	0xea6c0	100.0000	
 sbi_warlordhead	?Archive@CSBI_WarlordHead@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	6	n1:5eff4a719fb9	0xeb970	100.0000	
-sbi_warlordhead	?Draw@CSBI_WarlordHead@@UAEHXZ	99.8378	96.5811	10	n1:dce819fddb33	0xeb880	100.0000	
+sbi_warlordhead	?Draw@CSBI_WarlordHead@@UAEHXZ	99.8378	99.6757	10	n1:dce819fddb33	0xeb880	100.0000	
 sbi_warlordhead	?Init@CSBI_WarlordHead@@UAEHPAVCGruntzStatusBar@@PAVCWap@@HHVCRect@@PBDHK@Z	100.0000	100.0000	6	n1:9a9c86da379b	0xeb6b0	100.0000	
 sbi_warlordhead	?SetHeadShading@CSBI_WarlordHead@@QAEHW4ShadeMode@@PAUCShadeTable@@@Z	100.0000	100.0000	7	n1:218b6b229447	0xeb740	100.0000	
 sbi_warlordhead	?SetState@CSBI_WarlordHead@@QAEHH@Z	100.0000	100.0000	3	n1:147f3a0ff450	0xeb830	100.0000	
@@ -4275,7 +4275,7 @@ splashstate	?OnRebuild@CSplashState@@UAEHXZ	100.0000	100.0000	5	n1:57ea8a0c95b5	
 splashstate	?OnRestore@CSplashState@@UAEHXZ	100.0000	100.0000	9	n1:a08363ce5b13	0xf9a80	100.0000	
 splashstate	?OnUpdate@CSplashState@@UAEHXZ	100.0000	100.0000	21	n1:7e322b6cfd3b	0xf9920	100.0000	
 splashstate	?Term@CSplashState@@UAEXXZ	100.0000	100.0000	5	n1:cbc33eb63c1b	0xf9840	100.0000	
-spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	100.0000	3	n1:924ab9b6b614	0xe2df0	100.0000	
+spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	83.1877	3	n1:924ab9b6b614	0xe2df0	100.0000	
 spriteref	?Free@CGruntPalette@@QAEXXZ	100.0000	100.0000	7	n1:965c273e8025	0xe32e0	100.0000	
 spritereftable	?Add@CGruntPaletteTable@@QAEPAVCGruntPalette@@PADW4ColorTint@@@Z	100.0000	100.0000	13	n1:eea144d2c577	0xe2890	100.0000	
 spritereftable	?BuildToolToyColorTable@CGruntPaletteTable@@QAEHPAVCRezMgr@@@Z	100.0000	100.0000	5	n1:80ab89737f6a	0xe2400	100.0000	
@@ -4445,7 +4445,7 @@ tileswitchlogic	?SetUp@CTileTriggerSwitchLogic@@UAEHXZ	100.0000	100.0000	26	n1:0
 tileswitchlogic	?Setup@CTileTriggerSwitchLogic@@UAEHPAVCTriggerMgr@@W4TrigLogicId@@HHHHHH@Z	100.0000	100.0000	4	n1:fbe5763e402e	0x1104f0	100.0000	
 tileswitchlogic	?Start@CTileTriggerLogic@@QAEHXZ	100.0000	100.0000	4	n1:762a9686e532	0x112880	100.0000	
 tileswitchlogic	?Toggle@CTileSecretTriggerLogic@@UAEHXZ	100.0000	100.0000	12	n1:7167e01de91e	0x1128b0	100.0000	
-tileswitchlogic	?Toggle@CTileTriggerLogic@@UAEHXZ	100.0000	99.6297	29	n1:d4fdf1ddcf8e	0x110c10	100.0000	
+tileswitchlogic	?Toggle@CTileTriggerLogic@@UAEHXZ	100.0000	100.0000	29	n1:d4fdf1ddcf8e	0x110c10	100.0000	
 tileswitchlogic	?UncoverPickup@CCoveredPowerupLogic@@QAEHW4TileCollisionKind@@@Z	100.0000	100.0000	29	n1:f12a66c909a2	0x112590	100.0000	
 tileswitchlogic	?Update@CTileTriggerLogic@@QAEHK@Z	100.0000	100.0000	7	n1:72637ca3b3bd	0x112970	100.0000	
 toobspikez	??0CToobSpikez@@QAE@PAVCDynamic@@@Z	96.5000	96.5000	12	n1:c75f0162250a	0x1145c0	96.5000	

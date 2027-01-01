@@ -63,7 +63,7 @@ value:c:@S@CTransientImage@F@PlaceImage#I#I#*$@S@CImageSet#I#	value	value CTrans
 value:c:@S@CTransientImage@F@PlaceImage#I#I#*1C#I#	value	value CTransientImage::PlaceImage(i32, i32, const char *, i32)	i32	0	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	77686e2e955a	pending	
 value:c:@S@CTransientPixel@F@PlacePixel#I#I#I#	value	value CTransientPixel::PlacePixel(i32, i32, i32)	i32	0	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	2eb0f83159ef	pending	
 value:c:@S@CTransientPixel@FI@m_pixelValue	value	value CTransientPixel::m_pixelValue	char	0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	2b9ab4301d1f	pending	
-value:c:@S@CWapObj@FI@m_id/via:UNARY_OPERATOR	value	value CWapObj::m_id via UNARY_OPERATOR	i32	-1	7	include/DDrawMgr/DDrawSurfaceMgrInline.h	2		0	a06600fb0960	pending	
+value:c:@S@CWapObj@FI@m_id/via:UNARY_OPERATOR	value	value CWapObj::m_id via UNARY_OPERATOR	i32	-1	6	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	a06600fb0960	pending	
 return:c:@S@CVirtPage@F@IsValid#	return	return CVirtPage::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSurfacePair.h	1		0	fb21510e3312	pending	
 unparsed:DDrawSurfacePair.h	unparsed	include/DDrawMgr/DDrawSurfacePair.h		0	2	include/DDrawMgr/DDrawSurfacePair.h	1		0	9f9f61445e53	pending	
 call:c:@F@strncpy:argument:3	call	call strncpy(char *, const char *, size_t):argument:3	size_t	63	1	include/DDrawMgr/DDrawWorker.h	1		0	f955397a1bc5	pending	
@@ -299,21 +299,14 @@ extent:c:@S@CGameInfoBody@FI@m_name/via:-[0]	extent	extent CGameInfoBody::m_name
 extent:c:@S@CGameInfoBody@FI@m_name/via:-[1]	extent	extent CGameInfoBody::m_name via -[1]	char[34]	16	1	include/Gruntz/GameInfo.h	1		0	e343c8476390	pending	
 extent:c:@S@CGameInfoBody@FI@m_pad08/via:-[0]	extent	extent CGameInfoBody::m_pad08 via -[0]	char[8]	16	1	include/Gruntz/GameInfo.h	1		0	a16f4fcd505b	pending	
 extent:c:@S@CGameInfoBody@FI@m_pad08/via:-[1]	extent	extent CGameInfoBody::m_pad08 via -[1]	char[8]	8	1	include/Gruntz/GameInfo.h	1		0	1547c985d158	pending	
-extent:c:@S@CGameLevel@FI@m_defaultActiveGridCellSize	extent	extent CGameLevel::m_defaultActiveGridCellSize	i32[2]	2	1	include/Gruntz/GameLevel.h	1		0	73fd7f48e215	pending	
-extent:c:@S@CGameLevel@FI@m_largeActiveGridCellSize	extent	extent CGameLevel::m_largeActiveGridCellSize	i32[2]	2	1	include/Gruntz/GameLevel.h	1		0	11021a21863f	pending	
-extent:c:@S@CGameLevel@FI@m_levelName/via:-[0]	extent	extent CGameLevel::m_levelName via -[0]	char[64]	172	1	include/Gruntz/GameLevel.h	1		0	7df1a9291ef5	pending	
-extent:c:@S@CGameLevel@FI@m_levelName/via:-[1]	extent	extent CGameLevel::m_levelName via -[1]	char[64]	108	1	include/Gruntz/GameLevel.h	1		0	8e69a1f61e55	pending	
-extent:c:@S@CGameLevel@FI@m_smallActiveGridCellSize	extent	extent CGameLevel::m_smallActiveGridCellSize	i32[2]	2	1	include/Gruntz/GameLevel.h	1		0	b483d53d115e	pending	
-index:c:@S@CGameLevel@FI@m_defaultActiveGridCellSize	index	index CGameLevel::m_defaultActiveGridCellSize		0,1	6	include/Gruntz/GameLevel.h	3		0	13eb73c59ef4	pending	
-index:c:@S@CGameLevel@FI@m_largeActiveGridCellSize	index	index CGameLevel::m_largeActiveGridCellSize		0,1	6	include/Gruntz/GameLevel.h	3		0	95934e83d4d3	pending	
-index:c:@S@CGameLevel@FI@m_smallActiveGridCellSize	index	index CGameLevel::m_smallActiveGridCellSize		0,1	6	include/Gruntz/GameLevel.h	3		0	96956e9e555e	pending	
-nodest:GameLevel.h:SetSpatialDefaults():unresolved	nodest	SetSpatialDefaults(): unresolved		125,250,500,1000	6	include/Gruntz/GameLevel.h	1		0	565aceb179a0	pending	
+extent:c:@S@CGameLevel@FI@m_defaultActiveGridCellSize	extent	extent CGameLevel::m_defaultActiveGridCellSize	i32[2]	2	1	include/Gruntz/GameLevel.h	1		0	73fd7f48e215	count/size	a width and a height; a SIZE once the outside users follow
+extent:c:@S@CGameLevel@FI@m_largeActiveGridCellSize	extent	extent CGameLevel::m_largeActiveGridCellSize	i32[2]	2	1	include/Gruntz/GameLevel.h	1		0	11021a21863f	count/size	a width and a height; a SIZE once the outside users follow
+extent:c:@S@CGameLevel@FI@m_levelName	extent	extent CGameLevel::m_levelName	char[64]	64	1	include/Gruntz/GameLevel.h	1		0	100f5e989de0	count/size	64 characters, as the name field of the WWD header
+extent:c:@S@CGameLevel@FI@m_smallActiveGridCellSize	extent	extent CGameLevel::m_smallActiveGridCellSize	i32[2]	2	1	include/Gruntz/GameLevel.h	1		0	b483d53d115e	count/size	a width and a height; a SIZE once the outside users follow
 operand(>=):c:GameLevel.h@S@CGameLevel@F@GetPlane#I#@index	operand(>=)	operand(>=) GetPlane::index	i32	0	1	include/Gruntz/GameLevel.h	1		0	78de70671458	auto:sign-test	
-unparsed:GameLevel.h	unparsed	include/Gruntz/GameLevel.h		0,1	9	include/Gruntz/GameLevel.h	1		0	cff167633030	pending	
-value:c:@S@LevelDims@FI@m_h	value	value LevelDims::m_h	i32	576,1200,1920	6	include/Gruntz/GameLevel.h	2		0	c2a3d736e9a0	pending	
-value:c:@S@LevelDims@FI@m_w	value	value LevelDims::m_w	i32	768,1600,2560	6	include/Gruntz/GameLevel.h	2		0	25eb43ba3af6	pending	
+unparsed:GameLevel.h	unparsed	include/Gruntz/GameLevel.h		0	4	include/Gruntz/GameLevel.h	1		0	3f0b046108a9	keep	loop starts and the macro end
+value:c:GameLevel.h@S@CGameLevel@F@SetScrollPosition#I#I#@i	value	value SetScrollPosition::i	i32	0	1	include/Gruntz/GameLevel.h	1		0	53fb365477fe	auto:loop-counter	
 value:c:GameLevel.h@s_tileInvisible/via:UNARY_OPERATOR	value	value s_tileInvisible via UNARY_OPERATOR	i32	-1	1	include/Gruntz/GameLevel.h	1		0	12d5dced38dd	auto:named-definition	
-operand(>):c:GameLevelInline.h@F@StepTowardGoal#I#I#I#@step	operand(>)	operand(>) StepTowardGoal::step	i32	0	1	include/Gruntz/GameLevelInline.h	1		0	4c3499d727f4	auto:sign-test	
 nodest:GameRand.h:GetRandom(i32, i32):trivial-function-literal	nodest	GetRandom(i32, i32): trivial-function-literal		0,1	2	include/Gruntz/GameRand.h	1		0	c0ac0d5c13af	pending	
 nodest:GameRand.h:RandRange(i32, i32):trivial-function-literal	nodest	RandRange(i32, i32): trivial-function-literal		0,1	2	include/Gruntz/GameRand.h	1		0	d7af2781becf	pending	
 operand(&):c:@F@GetRandomNumber#	operand(&)	operand(&) GetRandomNumber()	i32	1	4	include/Gruntz/GameRand.h	3		0	66d05c3ccc9d	pending	
@@ -378,8 +371,7 @@ value:c:GruntVoiceInline.h@S@CGruntVoice@F@PositionIndicatorAtSourceObject#@dx	v
 value:c:GruntVoiceInline.h@S@CGruntVoice@F@PositionIndicatorAtSourceObject#@dy	value	value PositionIndicatorAtSourceObject::dy	i32	0	1	include/Gruntz/GruntVoiceInline.h	1		0	62369d10e7d4	auto:local-zero-init	
 unparsed:GruntzCommand.h	unparsed	include/Gruntz/GruntzCommand.h		0	8	include/Gruntz/GruntzCommand.h	1		0	223fc3a82502	keep	the include guard
 unparsed:GruntzCommandMacros.h	unparsed	include/Gruntz/GruntzCommandMacros.h		0,1	9	include/Gruntz/GruntzCommandMacros.h	1		0	4876f5228d4e	keep	done: true, false and NULL; the rest are PlayIfElapsed's pan, frequency and pickup arguments
-value:c:GruntzMapMgr.h@S@CGruntzMapMgr@F@Term#@i	value	value Term::i	i32	0	1	include/Gruntz/GruntzMapMgr.h	1		0	524ab26e1040	auto:loop-counter	
-value:c:GruntzMapMgr.h@S@CGruntzMapMgr@F@~CGruntzMapMgr#@i	value	value ~CGruntzMapMgr::i	i32	0	1	include/Gruntz/GruntzMapMgr.h	1		0	7b5a526d3396	auto:loop-counter	
+value:c:GruntzMapMgr.h@S@CGruntzMapMgr@F@RecycleCells#@i	value	value RecycleCells::i	i32	0	1	include/Gruntz/GruntzMapMgr.h	1		0	48941df9b331	auto:loop-counter	
 extent:c:@S@CGruntzMgr@FI@m_players	extent	extent CGruntzMgr::m_players	CPlayerSlot[4]	4	1	include/Gruntz/GruntzMgr.h	1		0	317f2e6c67e8	count/size	PLAYER_SLOT_COUNT; PlayerSlot.h would have to stand in front of GruntzMgr.h, which moves every unit
 extent:c:@g_msgScratch	extent	extent g_msgScratch	char[256]	256	2	include/Gruntz/GruntzMgr.h	2		0	311216d35a50	count/size	a text buffer
 unparsed:GruntzPlayer.h	unparsed	include/Gruntz/GruntzPlayer.h		0,1,2,15	5	include/Gruntz/GruntzPlayer.h	1		0	63aef17b3b60	pending	
@@ -423,7 +415,6 @@ return:c:@S@CGruntzMapMgr@F@OccupantAt#i#i#1/via:UNARY_OPERATOR	return	return CG
 return:c:@S@CGruntzMapMgr@F@TileIdAt#i#i#1	return	return CGruntzMapMgr::TileIdAt(u32, u32)	i32	0	1	include/Gruntz/MapCellInline.h	1		0	3030484d2eb6	pending	
 return:c:@S@CMapMgr@F@InSearchBounds#I#I#1	return	return CMapMgr::InSearchBounds(i32, i32)	i32	0,1	3	include/Gruntz/MapClipInline.h	1		0	8747d6888b40	pending	
 value:c:MapClipInline.h@S@CMapMgr@F@Clip#*1$@S@tagRECT#@bounds	value	value Clip::bounds	CRect	0	2	include/Gruntz/MapClipInline.h	1		0	10a74959d7e7	pending	
-unparsed:MapMgr.h	unparsed	include/Gruntz/MapMgr.h		0	1	include/Gruntz/MapMgr.h	1		0	a28d0f98449e	pending	
 nodest:MapTraversalInline.h:CanStepBetween(i32, i32, i32, i32, i32, i32):trivial-function-literal	nodest	CanStepBetween(i32, i32, i32, i32, i32, i32): trivial-function-literal		0	1	include/Gruntz/MapTraversalInline.h	1		0	0f4e72a60216	keep	zero tests of a mask or a difference
 operand(&):c:@Ea@BRICKZ_BLOCKED_MASK@BRICKZ_CELL_ROUTE_MASKB/via:+[1]	operand(&)	operand(&) (unnamed enum at include/Gruntz/Brickz.h)::BRICKZ_CELL_ROUTE_MASKB via +[1]	(unnamed enum at include/Gruntz/Brickz.h)	1	4	include/Gruntz/MapTraversalInline.h	1		0	f2756888ce90	auto:pointer-arithmetic	
 operand(&):c:@Ea@BRICKZ_BLOCKED_MASK@BRICKZ_CELL_ROUTE_MASKB/via:-[1]	operand(&)	operand(&) (unnamed enum at include/Gruntz/Brickz.h)::BRICKZ_CELL_ROUTE_MASKB via -[1]	(unnamed enum at include/Gruntz/Brickz.h)	1	4	include/Gruntz/MapTraversalInline.h	1		0	08250597ba2a	auto:pointer-arithmetic	
@@ -434,8 +425,8 @@ operand(>):c:MapTraversalInline.h@S@CMapMgr@F@CanStepBetween#I#I#I#I#I#I#1@dy	op
 value:c:MapTraversalInline.h@S@CMapMgr@F@CanStepBetween#I#I#I#I#I#I#1@blocked	value	value CanStepBetween::blocked	i32	0	1	include/Gruntz/MapTraversalInline.h	1		0	f76939a5ab1c	keep	zero tests of a mask or a difference
 value:c:MapTraversalInline.h@S@CMapMgr@F@CanStepBetween#I#I#I#I#I#I#1@dx	value	value CanStepBetween::dx	i32	0	1	include/Gruntz/MapTraversalInline.h	1		0	d6ea4dd148bd	arithmetic	tile offset
 value:c:MapTraversalInline.h@S@CMapMgr@F@CanStepBetween#I#I#I#I#I#I#1@dy	value	value CanStepBetween::dy	i32	0	1	include/Gruntz/MapTraversalInline.h	1		0	b9bc7a5596ba	arithmetic	tile offset
-extent:c:@S@CMiniMap@FI@m_pad14	extent	extent CMiniMap::m_pad14	char[16]	16	1	include/Gruntz/MiniMap.h	1		0	40f40e329f57	pending	
-value:c:@S@CMiniMap@FI@m_refreshInterval	value	value CMiniMap::m_refreshInterval	i32	0	2	include/Gruntz/MiniMap.h	2		0	b78ba0f43930	pending	
+extent:c:@S@CMiniMap@FI@m_unused	extent	extent CMiniMap::m_unused	char[16]	16	1	include/Gruntz/MiniMap.h	1		0	bea6ac81a434	count/size	sixteen untouched bytes
+value:c:@S@CMiniMap@FI@m_refreshInterval	value	value CMiniMap::m_refreshInterval	i32	0	2	include/Gruntz/MiniMap.h	2		0	b78ba0f43930	keep	zero is the number: an empty count, mask, clock or result test
 unparsed:MotionMacros.h	unparsed	include/Gruntz/MotionMacros.h		0	3	include/Gruntz/MotionMacros.h	1		0	95ebcbe3d363	pending	
 value:c:@S@CMovingLogic@FI@m_collisionFlags	value	value CMovingLogic::m_collisionFlags	i32	0	2	include/Gruntz/MovingLogic.h	1		0	e3c09c528c09	pending	
 value:c:@S@CMovingLogic@FI@m_moveFlags	value	value CMovingLogic::m_moveFlags	i32	0	2	include/Gruntz/MovingLogic.h	1		0	cc14690bd153	pending	
@@ -1112,8 +1103,8 @@ value:c:DDrawSubMgrPages.cpp@F@CopyFrontSurface#*$@S@CDDrawFrontSurface#*$@S@CVi
 call:c:@S@CArchiver@F@SetName#*1C#I#I#:argument:2	call	call CArchiver::SetName(const char *, i32, i32):argument:2	i32	0,1	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	17a0ee7870b4	pending	
 call:c:@S@CArchiver@F@SetName#*1C#I#I#:argument:3	call	call CArchiver::SetName(const char *, i32, i32):argument:3	i32	0	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	c5d454e22338	pending	
 call:c:@S@CGameLevel@F@Archive#*$@S@CArchiver#I#i#L#:argument:4	call	call CGameLevel::Archive(CArchiver *, i32, u32, long):argument:4	long	0	6	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	315c55877fa7	pending	
-call:c:@S@CGameLevel@F@CGameLevel#*$@S@CWap#I#I#:argument:2	call	call CGameLevel::CGameLevel(class CWap *, i32, i32):argument:2	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	2ef2a011bca6	pending	
-call:c:@S@CGameLevel@F@CGameLevel#*$@S@CWap#I#I#:argument:3	call	call CGameLevel::CGameLevel(class CWap *, i32, i32):argument:3	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	a9123ccbe612	pending	
+call:c:@S@CGameLevel@F@CGameLevel#*$@S@CWap#I#I#:argument:2	call	call CGameLevel::CGameLevel(CWap *, i32, i32):argument:2	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	2ef2a011bca6	pending	
+call:c:@S@CGameLevel@F@CGameLevel#*$@S@CWap#I#I#:argument:3	call	call CGameLevel::CGameLevel(CWap *, i32, i32):argument:3	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	a9123ccbe612	pending	
 call:c:@S@CWapObj@F@AddFlags#I#:argument:1	call	call CWapObj::AddFlags(i32):argument:1	i32	4	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	3		9	efd006471d8f	pending	reopened (was enum:WwdFlags; changed: values) bit 4 of the level flags makes DispatchMove call ApplyMove directly; the enum has no member for it, see proposals
 operand(>):c:DDrawSurfaceMgr.cpp@F@LoadRecordFile#*1C#*$@S@CSnapshotHeader#*v#i#I#@len	operand(>)	operand(>) LoadRecordFile::len	u32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	443137528626	auto:sign-test	
 return:c:@F@LoadRecordFile#*1C#*$@S@CSnapshotHeader#*v#i#I#	return	return LoadRecordFile(const char *, CSnapshotHeader *, void *, u32, i32)	i32	0,1	4	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	b4ff93a24261	pending	
@@ -1126,7 +1117,7 @@ return:c:@S@CWap@F@SetDimensions#I#I#$@E@ColorDepth#	return	return CWap::SetDime
 value:c:@S@CArchiver@F@SetName#*1C#I#I#	value	value CArchiver::SetName(const char *, i32, i32)	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	263d2b88f890	pending	
 value:c:@S@CDisplayBuffers@F@IsValid#	value	value CDisplayBuffers::IsValid()	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	8bee32577e93	pending	
 value:c:@S@CFileMem@F@Open#	value	value CFileMem::Open()	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	e6fe0c8c5a8f	pending	
-value:c:@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#	value	value CGameLevel::SetViewportSizeAndUpdatePlanes(i32, i32)	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	87f4687a8002	auto:zero-count-compare	
+value:c:@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#	value	value CGameLevel::SetViewportSizeAndUpdatePlanes(i32, i32)	b32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	87f4687a8002	auto:proven-replacement	
 value:c:@S@CSnapshotHeader@FI@m_version	value	value CSnapshotHeader::m_version	i32	1	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	82d95d6e9d8e	pending	
 value:c:@S@CWap@FI@m_flags	value	value CWap::m_flags	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	18482f0e1f73	pending	
 value:c:@g_engineFrameDelta	value	value g_engineFrameDelta	u32	0	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	3		1	3f9be59a9552	pending	
@@ -1198,7 +1189,7 @@ value:c:@S@CRenderState@FI@m_imageOffsetX	value	value CRenderState::m_imageOffse
 value:c:@S@CRenderState@FI@m_imageOffsetY	value	value CRenderState::m_imageOffsetY	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	498fa341a00e	pending	
 value:c:@S@CUserLogic@F@Archive#*$@S@CArchiver#I#i#L#	value	value CUserLogic::Archive(CArchiver *, i32, u32, long)	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	b48d9cd445f0	pending	
 value:c:@S@CWapObj@FI@m_id	value	value CWapObj::m_id	i32	99	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		2	572215a5ad3e	pending	
-value:c:@S@IDirectDrawSurface@F@IsLost#	value	value IDirectDrawSurface::IsLost()	HRESULT	0	4	src/DDrawMgr/DDrawSurfacePair.cpp	3	DD_OK=0	1	1dc4c544cbaa	pending	
+value:c:@S@IDirectDrawSurface@F@IsLost#	value	value IDirectDrawSurface::IsLost()	HRESULT	0	3	src/DDrawMgr/DDrawSurfacePair.cpp	2	DD_OK=0	1	783565aa7bc2	pending	
 value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#@cursor/via:+=/+[1]	value	value Build::cursor via +=/+[1]	char *	20	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	7e5a8c913967	pending	
 value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#@nameIndex	value	value Build::nameIndex	u32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	e8a9e21e99ad	auto:loop-counter	
 value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#@recordIndex	value	value Build::recordIndex	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	57f454234516	auto:loop-counter	
@@ -1223,12 +1214,13 @@ nodest:DDrawWorkerRegistry.cpp:GetMemoryUsageByPrefix(const char *, i32):trivial
 nodest:DDrawWorkerRegistry.cpp:LoadImageSetsFromTree(CRezDir *, const char *, const char *):trivial-function-literal	nodest	LoadImageSetsFromTree(CRezDir *, const char *, const char *): trivial-function-literal		0	3	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	64a9e59672df	pending	
 nodest:DDrawWorkerRegistry.cpp:ReloadImageSetsFromTree(CRezDir *, const char *, const char *):trivial-function-literal	nodest	ReloadImageSetsFromTree(CRezDir *, const char *, const char *): trivial-function-literal		0	2	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	571f8e21df60	pending	
 operand(<):c:DDrawWorkerRegistry.cpp@S@CImageSetRegistry@F@ReloadImageSetsFromTree#*$@S@CRezDir#*1C#S2_#@r	operand(<)	operand(<) ReloadImageSetsFromTree::r	i32	0	1	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	b1035f41a5aa	auto:sign-test	
-operand(>):c:@S@CObArray@F@GetSize#1	operand(>)	operand(>) CObArray::GetSize()	int	0	3	src/DDrawMgr/DDrawWorkerRegistry.cpp	3		0	4b58255122af	auto:sign-test	
+operand(>):c:@S@CObArray@F@GetSize#1	operand(>)	operand(>) CObArray::GetSize()	int	0	2	src/DDrawMgr/DDrawWorkerRegistry.cpp	2		0	4b58255122af	auto:sign-test	
 return:c:@S@CImageSetRegistry@F@FindFrameIdentity#*$@S@CImage#*C#*I#	return	return CImageSetRegistry::FindFrameIdentity(CImage *, char *, i32 *)	i32	0,1	3	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	37ce1fbfafe4	pending	
 return:c:@S@CImageSetRegistry@F@HasWithPrefix#*1C#	return	return CImageSetRegistry::HasWithPrefix(const char *)	i32	0,1	2	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	8176c7cd9df7	pending	
 return:c:@S@CImageSetRegistry@F@IsReady#	return	return CImageSetRegistry::IsReady()	i32	1	1	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	e90a7be760bb	pending	
 return:c:@S@CImageSetRegistry@F@LoadImageSetsFromTree#*$@S@CRezDir#*1C#S2_#	return	return CImageSetRegistry::LoadImageSetsFromTree(CRezDir *, const char *, const char *)	i32	0	1	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	648fe97266f5	pending	
 return:c:@S@CImageSetRegistry@F@ReloadImageSetsFromTree#*$@S@CRezDir#*1C#S2_#/via:UNARY_OPERATOR	return	return CImageSetRegistry::ReloadImageSetsFromTree(CRezDir *, const char *, const char *) via UNARY_OPERATOR	i32	-1	2	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	9c01fa6d21a8	pending	
+value:c:@F@strncmp	value	value strncmp(const char *, const char *, size_t)	int	0	11	src/DDrawMgr/DDrawWorkerRegistry.cpp	4		0	c5129ef7236a	auto:zero-count-compare	
 value:c:@S@CImageSet@F@ReloadFramesFromArchive#*$@S@CRezDir#/via:UNARY_OPERATOR	value	value CImageSet::ReloadFramesFromArchive(CRezDir *) via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	4080bc2980ed	pending	
 value:c:@S@CImageSet@F@SetKey#*1C#	value	value CImageSet::SetKey(const char *)	i32	0	5	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	8604acbdb600	pending	
 value:c:@S@CObArray@F@GetSize#1	value	value CObArray::GetSize()	int	0	1	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	14714ba1bdd4	auto:zero-count-compare	
@@ -1526,6 +1518,9 @@ extent:c:LevelPlane.cpp@S@CLevelPlane@F@LoadObjectRecords#*1C#I#@smallRegionSize
 extent:c:LevelPlane.cpp@S@CLevelPlane@F@Read#*1$@S@WwdPlaneHeader#*1C#*$@S@tagRECT#@nameBuf	extent	extent Read::nameBuf	char[128]	128	1	src/DDrawMgr/LevelPlane.cpp	1		0	ed43c5dc87fb	pending	
 extent:c:LevelPlane.cpp@S@CLevelPlane@F@ReadObjectRecord#*1$@S@PlaneObjectRecord#@stringBuffer	extent	extent ReadObjectRecord::stringBuffer	char[1024]	1024	1	src/DDrawMgr/LevelPlane.cpp	1		0	590a68808a9b	pending	
 extent:c:LevelPlane.cpp@S@CLevelPlane@F@ValidateTiles#*C#@msg	extent	extent ValidateTiles::msg	char[128]	128	1	src/DDrawMgr/LevelPlane.cpp	1		0	739c9813d1be	pending	
+index:c:@S@CGameLevel@FI@m_defaultActiveGridCellSize	index	index CGameLevel::m_defaultActiveGridCellSize		0,1	4	src/DDrawMgr/LevelPlane.cpp	2		0	13eb73c59ef4	pending	
+index:c:@S@CGameLevel@FI@m_largeActiveGridCellSize	index	index CGameLevel::m_largeActiveGridCellSize		0,1	4	src/DDrawMgr/LevelPlane.cpp	2		0	95934e83d4d3	pending	
+index:c:@S@CGameLevel@FI@m_smallActiveGridCellSize	index	index CGameLevel::m_smallActiveGridCellSize		0,1	4	src/DDrawMgr/LevelPlane.cpp	2		0	96956e9e555e	pending	
 initializer:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@botSrc	initializer	initializer Draw::botSrc	RECT	0	2	src/DDrawMgr/LevelPlane.cpp	1		0	2fd59e5dde20	pending	
 initializer:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@rightSrc	initializer	initializer Draw::rightSrc	RECT	0	2	src/DDrawMgr/LevelPlane.cpp	1		0	28705b50899e	pending	
 nodest:LevelPlane.cpp:Draw(CVirtPage *):trivial-function-literal	nodest	Draw(CVirtPage *): trivial-function-literal		0	1	src/DDrawMgr/LevelPlane.cpp	1		0	1bc552007ecd	pending	
@@ -2159,8 +2154,8 @@ call:c:@S@CGruntMgr@F@AddGrunt#I#I#I#I#I#I#I#I#I#I#I#I#*$@S@tagRECT#:argument:4	
 call:c:@S@CGruntMgr@F@AddGrunt#I#I#I#I#I#I#I#I#I#I#I#I#*$@S@tagRECT#:argument:7	call	call CGruntMgr::AddGrunt(i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, RECT *):argument:7	i32	0	5	src/Gruntz/BattlezMapConfig.cpp	3		0	299232df6d1e	keep	unused spawn option (typeKind, carriedToyType, defender fields) passed as zero
 call:c:@S@CGruntMgr@F@AddGrunt#I#I#I#I#I#I#I#I#I#I#I#I#*$@S@tagRECT#:argument:8	call	call CGruntMgr::AddGrunt(i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, RECT *):argument:8	i32	0	5	src/Gruntz/BattlezMapConfig.cpp	3		0	efec1cd9deff	keep	unused spawn option (typeKind, carriedToyType, defender fields) passed as zero
 call:c:@S@CGruntMgr@F@AddGrunt#I#I#I#I#I#I#I#I#I#I#I#I#*$@S@tagRECT#:argument:9	call	call CGruntMgr::AddGrunt(i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, RECT *):argument:9	i32	0	4	src/Gruntz/BattlezMapConfig.cpp	3		0	4911b884f7d2	pending	reopened (was enum:EnemyAiType; changed: sites) IDX(AI_BATTLEZ_PATH) in TryResurrectGruntAt; 0 is AI_NONE; the parameter is i32 in TriggerMgr.h (other lane)
-call:c:@S@CMapMgr@F@FindPathWithEndpointOverrides#I#I#I#I#*$@S@CPtrList#I#I#I#:argument:6	call	call CMapMgr::FindPathWithEndpointOverrides(i32, i32, i32, i32, CPtrList *, i32, i32, i32):argument:6	i32	0,1	9	src/Gruntz/BattlezMapConfig.cpp	2		0	c646fa558948	keep	clearEndpointFlags 0/1, i32 in MapMgr.h (other lane); proposal: b32
-call:c:@S@CMapMgr@F@FindPathWithEndpointOverrides#I#I#I#I#*$@S@CPtrList#I#I#I#:argument:8	call	call CMapMgr::FindPathWithEndpointOverrides(i32, i32, i32, i32, CPtrList *, i32, i32, i32):argument:8	i32	0	4	src/Gruntz/BattlezMapConfig.cpp	1		0	96d37d2a6676	keep	the empty passable mask
+call:c:@S@CMapMgr@F@FindPathWithEndpointOverrides#I#I#I#I#*$@S@CPtrList#I#I#I#:argument:6	call	call CMapMgr::FindPathWithEndpointOverrides(i32, i32, i32, i32, CPtrList *, b32, i32, i32):argument:6	b32	0,1	9	src/Gruntz/BattlezMapConfig.cpp	2		0	c646fa558948	keep	clearEndpointFlags 0/1, i32 in MapMgr.h (other lane); proposal: b32
+call:c:@S@CMapMgr@F@FindPathWithEndpointOverrides#I#I#I#I#*$@S@CPtrList#I#I#I#:argument:8	call	call CMapMgr::FindPathWithEndpointOverrides(i32, i32, i32, i32, CPtrList *, b32, i32, i32):argument:8	i32	0	4	src/Gruntz/BattlezMapConfig.cpp	1		0	96d37d2a6676	keep	the empty passable mask
 call:c:@S@CRect@F@CRect#I#I#I#I#:argument:1/via:-[1]	call	call CRect::CRect(int, int, int, int):argument:1 via -[1]	int	1,2,3,4,5,7,8	10	src/Gruntz/BattlezMapConfig.cpp	5		0	ff78d34c7c86	arithmetic	half extents of a tile search box
 call:c:@S@CRect@F@CRect#I#I#I#I#:argument:2/via:-[1]	call	call CRect::CRect(int, int, int, int):argument:2 via -[1]	int	1,2,3,4,5,7,8	10	src/Gruntz/BattlezMapConfig.cpp	5		0	bfe9f2cb8b43	keep	item coordinates in the bar
 extent:c:BattlezMapConfig.cpp@s_gruntDirSpare	extent	extent s_gruntDirSpare	GruntDirectionCell[3]	3	1	src/Gruntz/BattlezMapConfig.cpp	1		0	7da4c08e48e4	keep	0x24 unreferenced bytes modelled as three cells; @identity-TODO added
@@ -2240,7 +2235,7 @@ value:c:@S@CGrunt@F@GetDefenderQueuePosition#1	value	value CGrunt::GetDefenderQu
 value:c:@S@CGrunt@F@IsAtSavedScreenPos#	value	value CGrunt::IsAtSavedScreenPos()	b32	0	2	src/Gruntz/BattlezMapConfig.cpp	1		0	ef34fa67ffd5	keep	i32 predicate tested against 0; proposal: b32 return (CGrunt, other lane)
 value:c:@S@CGrunt@F@IsWithinReach#I#I#	value	value CGrunt::IsWithinReach(i32, i32)	b32	0	6	src/Gruntz/BattlezMapConfig.cpp	4		0	dc2960f3850b	auto:proven-replacement	reopened (was keep; changed: sites) a boolean compared with 0; no site is left in this lane; proposal: b32
 value:c:@S@CGrunt@F@MoveToTile#I#I#I#I#I#I#	value	value CGrunt::MoveToTile(i32, i32, i32, i32, b32, i32)	b32	0	10	src/Gruntz/BattlezMapConfig.cpp	4		0	1ebd14403458	auto:proven-replacement	reopened (was keep; changed: sites) i32 success of CGrunt::MoveToTile tested against 0, 21 sites in several lanes; proposal: b32 return in Grunt.h
-value:c:@S@CMapMgr@F@FindPathWithEndpointOverrides#I#I#I#I#*$@S@CPtrList#I#I#I#	value	value CMapMgr::FindPathWithEndpointOverrides(i32, i32, i32, i32, CPtrList *, i32, i32, i32)	i32	0	14	src/Gruntz/BattlezMapConfig.cpp	2		0	4ea2603308f5	keep	i32 success of the path search tested against 0; proposal: b32 return in MapMgr.h (other lane)
+value:c:@S@CMapMgr@F@FindPathWithEndpointOverrides#I#I#I#I#*$@S@CPtrList#I#I#I#	value	value CMapMgr::FindPathWithEndpointOverrides(i32, i32, i32, i32, CPtrList *, b32, i32, i32)	b32	0	14	src/Gruntz/BattlezMapConfig.cpp	2		0	4ea2603308f5	keep	i32 success of the path search tested against 0; proposal: b32 return in MapMgr.h (other lane)
 value:c:@S@Coord@FI@m_x/via:+=//[1]	value	value Coord::m_x via +=//[1]	i32	2	1	src/Gruntz/BattlezMapConfig.cpp	1		0	c2586852b03a	arithmetic	half a tile in CLevelPlane::SnapToTileCenter
 value:c:@S@Coord@FI@m_y/via:+=	value	value Coord::m_y via +=	i32	2	1	src/Gruntz/BattlezMapConfig.cpp	1		5	d9b9c679079b	named	TILE_SIZE_PX in Grunt.cpp; the 2 belongs to another file
 value:c:@S@Coord@FI@m_y/via:+=//[1]	value	value Coord::m_y via +=//[1]	i32	2	1	src/Gruntz/BattlezMapConfig.cpp	1		0	6f545fdba141	arithmetic	half a tile in CLevelPlane::SnapToTileCenter
@@ -2887,151 +2882,78 @@ value:c:GameInfoString.cpp@S@CGameInfo@F@FormatGameInfoString#@b	value	value For
 value:c:GameInfoString.cpp@S@CGameInfo@F@FormatGameInfoString#@c	value	value FormatGameInfoString::c	int	0	1	src/Gruntz/GameInfoString.cpp	1		0	0abffb46be54	auto:local-zero-init	
 value:c:GameInfoString.cpp@S@CGameInfo@F@FormatGameInfoString#@chk/via:+[0]/+[0]/+[0]/+[0]/+[0]/+[0]/*[0]/+[0]/*[0]	value	value FormatGameInfoString::chk via +[0]/+[0]/+[0]/+[0]/+[0]/+[0]/*[0]/+[0]/*[0]	i32	69	1	src/Gruntz/GameInfoString.cpp	1		0	681bbd73a193	pending	
 value:c:GameInfoString.cpp@S@CGameInfo@F@FormatGameInfoString#@chk/via:+[0]/+[0]/+[0]/+[0]/+[0]/+[0]/*[0]/+[1]	value	value FormatGameInfoString::chk via +[0]/+[0]/+[0]/+[0]/+[0]/+[0]/*[0]/+[1]	i32	1	1	src/Gruntz/GameInfoString.cpp	1		0	3a2007cd1aa1	pending	
-call:c:@S@CGameLevel@F@AxisProbe#I#I#:argument:2/via:-[1]	call	call CGameLevel::AxisProbe(i32, i32):argument:2 via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	cd08bbf1f6b9	pending	
-call:c:@S@CGameLevel@F@ClampSpan#I#I#*I#S0_#:argument:2/via:+[1]	call	call CGameLevel::ClampSpan(i32, i32, i32 *, i32 *):argument:2 via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	3eb4bcab31f3	pending	
-call:c:@S@CGameLevel@F@GetPlane#I#:argument:1	call	call CGameLevel::GetPlane(i32):argument:1	i32	0	2	src/Gruntz/GameLevel.cpp	1		0	b0ba0bbf3527	pending	
-call:c:@S@CLevelPlane@F@CLevelPlane#*$@S@CWap#I#I#:argument:3	call	call CLevelPlane::CLevelPlane(CWap *, i32, i32):argument:3	i32	0	2	src/Gruntz/GameLevel.cpp	1		0	a5562a74184a	pending	
-call:c:@S@CObArray@F@InsertAt#I#*$@S@CObject#I#:argument:3	call	call CObArray::InsertAt(int, CObject *, int):argument:3	int	1	1	src/Gruntz/GameLevel.cpp	1		0	d4365467095d	pending	
-call:c:@S@CObArray@F@RemoveAt#I#I#:argument:2	call	call CObArray::RemoveAt(int, int):argument:2	int	1	2	src/Gruntz/GameLevel.cpp	1		0	ffb1c2d6b8d3	pending	
-index:c:GameLevel.cpp@S@CGameLevel@F@ReadImageSets#*1i#*C#@dir	index	index ReadImageSets::dir		2	1	src/Gruntz/GameLevel.cpp	1		0	d827e1159b09	pending	
-nodest:GameLevel.cpp:CGameLevel(CWap *, i32, i32):unresolved	nodest	CGameLevel(CWap *, i32, i32): unresolved		125,250,500,1000	6	src/Gruntz/GameLevel.cpp	1		0	ae0fd016b0f9	pending	
-nodest:GameLevel.cpp:CanLandOnPlatform(CDynamic *, CDynamic *, i32, i32, i32 *, i32):trivial-function-literal	nodest	CanLandOnPlatform(CDynamic *, CDynamic *, i32, i32, i32 *, i32): trivial-function-literal		1	1	src/Gruntz/GameLevel.cpp	1		0	e3c15a332794	pending	
-nodest:GameLevel.cpp:ClampSpan(i32, i32, i32 *, i32 *):trivial-function-literal	nodest	ClampSpan(i32, i32, i32 *, i32 *): trivial-function-literal		1	1	src/Gruntz/GameLevel.cpp	1		0	aaea89e8ddae	pending	
-nodest:GameLevel.cpp:HoldMove(CDynamic *, CDynamic *, i32, i32, i32):trivial-function-literal	nodest	HoldMove(CDynamic *, CDynamic *, i32, i32, i32): trivial-function-literal		0	1	src/Gruntz/GameLevel.cpp	1		0	9f66bf891ef4	pending	
-nodest:GameLevel.cpp:InflateMainBlock(WwdHeader *, Bytef *, u32):trivial-function-literal	nodest	InflateMainBlock(WwdHeader *, Bytef *, u32): trivial-function-literal		0	1	src/Gruntz/GameLevel.cpp	1		0	8755fec6ae22	pending	
-nodest:GameLevel.cpp:MoveToward(CDynamic *, i32, i32, i32):trivial-function-literal	nodest	MoveToward(CDynamic *, i32, i32, i32): trivial-function-literal		0	2	src/Gruntz/GameLevel.cpp	1		0	48d7a696a86f	pending	
-nodest:GameLevel.cpp:SpanCheck(i32, i32, i32, i32 *):trivial-function-literal	nodest	SpanCheck(i32, i32, i32, i32 *): trivial-function-literal		1	1	src/Gruntz/GameLevel.cpp	1		0	db2bf418f66c	pending	
-nodest:GameLevel.cpp:StepGroundDown(CDynamic *, i32, i32, i32 *, i32):arithmetic	nodest	StepGroundDown(CDynamic *, i32, i32, i32 *, i32): arithmetic		2	1	src/Gruntz/GameLevel.cpp	1		0	3369c21e8b0f	pending	
-nodest:GameLevel.cpp:StepGroundUp(CDynamic *, i32, i32, i32 *, i32):arithmetic	nodest	StepGroundUp(CDynamic *, i32, i32, i32 *, i32): arithmetic		2	1	src/Gruntz/GameLevel.cpp	1		0	e3976527e0ed	pending	
-nodest:GameLevel.cpp:TryLandOnPlatform(CDynamic *, i32, i32, i32 *, i32):trivial-function-literal	nodest	TryLandOnPlatform(CDynamic *, i32, i32, i32 *, i32): trivial-function-literal		0	1	src/Gruntz/GameLevel.cpp	1		0	24f7bdd3443a	pending	
-nodest:GameLevel.cpp:ValidateAllPlanes(char *):trivial-function-literal	nodest	ValidateAllPlanes(char *): trivial-function-literal		0	1	src/Gruntz/GameLevel.cpp	1		0	f683d10e7fdd	pending	
-operand(&):c:@S@CWapObj@FI@m_flags	operand(&)	operand(&) CWapObj::m_flags	i32	4	1	src/Gruntz/GameLevel.cpp	1	WWD_PLANE_FLAG_X_WRAPPING=4	17	cb6981365367	pending	
-operand(&):c:GameLevel.cpp@S@CGameLevel@F@DispatchMove#*$@S@CDynamic#I#I#I#@objectFlags	operand(&)	operand(&) DispatchMove::objectFlags	u32	16	1	src/Gruntz/GameLevel.cpp	1		1	499b43475262	pending	
-operand(<):c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@result	operand(<)	operand(<) LoadWwd::result	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	bba097c30123	auto:sign-test	
+call:c:@S@CGameLevel@F@AxisProbe#I#I#:argument:2/via:+[1]	call	call CGameLevel::AxisProbe(i32, i32):argument:2 via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	a5718f9df742	arithmetic	one pixel above, below or beside
+call:c:@S@CGameLevel@F@AxisProbe#I#I#:argument:2/via:-[1]	call	call CGameLevel::AxisProbe(i32, i32):argument:2 via -[1]	i32	1	4	src/Gruntz/GameLevel.cpp	1		0	f2719dfbd0f3	arithmetic	one pixel above, below or beside
+call:c:@S@CGameLevel@F@GetPlane#I#:argument:1	call	call CGameLevel::GetPlane(i32):argument:1	i32	0	2	src/Gruntz/GameLevel.cpp	1		0	b0ba0bbf3527	keep	index of the first plane
+call:c:@S@CGameLevel@F@GetTileSpan#I#I#*I#S0_#:argument:2/via:+[1]	call	call CGameLevel::GetTileSpan(i32, i32, i32 *, i32 *):argument:2 via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	ac061259d17c	arithmetic	one pixel above, below or beside
+call:c:@S@CLevelPlane@F@CLevelPlane#*$@S@CWap#I#I#:argument:3	call	call CLevelPlane::CLevelPlane(CWap *, i32, i32):argument:3	i32	0	2	src/Gruntz/GameLevel.cpp	1		0	a5562a74184a	keep	no flags
+call:c:GameLevelInline.h@F@SetScreenY#*$@S@CDynamic#I#:argument:2/via:-[1]	call	call SetScreenY(CDynamic *, i32):argument:2 via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	217cb05ee34e	arithmetic	one pixel above, below or beside
+nodest:GameLevel.cpp:CanLandOnPlatform(CDynamic *, CDynamic *, i32, i32, i32 *, i32):trivial-function-literal	nodest	CanLandOnPlatform(CDynamic *, CDynamic *, i32, i32, i32 *, i32): trivial-function-literal		1	2	src/Gruntz/GameLevel.cpp	1		0	f5dda15485ec	arithmetic	one pixel, or the middle of a span
+nodest:GameLevel.cpp:FindClimbAbove(CDynamic *, i32, i32, i32 *, i32):arithmetic	nodest	FindClimbAbove(CDynamic *, i32, i32, i32 *, i32): arithmetic		2	1	src/Gruntz/GameLevel.cpp	1		0	53998ba8061c	arithmetic	one pixel, or the middle of a span
+nodest:GameLevel.cpp:FindClimbBelow(CDynamic *, i32, i32, i32 *, i32):arithmetic	nodest	FindClimbBelow(CDynamic *, i32, i32, i32 *, i32): arithmetic		2	1	src/Gruntz/GameLevel.cpp	1		0	bbcc6490542d	arithmetic	one pixel, or the middle of a span
+nodest:GameLevel.cpp:FindClimbTop(i32, i32, i32, i32 *):trivial-function-literal	nodest	FindClimbTop(i32, i32, i32, i32 *): trivial-function-literal		1	1	src/Gruntz/GameLevel.cpp	1		0	3a6abaedfd50	arithmetic	one pixel, or the middle of a span
+nodest:GameLevel.cpp:GetTileSpan(i32, i32, i32 *, i32 *):trivial-function-literal	nodest	GetTileSpan(i32, i32, i32 *, i32 *): trivial-function-literal		1	1	src/Gruntz/GameLevel.cpp	1		0	198a833fa2f7	arithmetic	one pixel, or the middle of a span
+nodest:GameLevel.cpp:IsOnPlatform(CDynamic *, CDynamic *, i32, i32, i32):trivial-function-literal	nodest	IsOnPlatform(CDynamic *, CDynamic *, i32, i32, i32): trivial-function-literal		0	1	src/Gruntz/GameLevel.cpp	1		0	37f283c1d5ec	keep	test of a bit mask
+nodest:GameLevel.cpp:SetSpatialDefaults():unresolved	nodest	SetSpatialDefaults(): unresolved		125,250,500,1000	6	src/Gruntz/GameLevel.cpp	1		0	9412facf207f	keep	the cell sizes of the three object grids, width and height
+nodest:GameLevel.cpp:TryLandOnPlatform(CDynamic *, i32, i32, i32 *, i32):trivial-function-literal	nodest	TryLandOnPlatform(CDynamic *, i32, i32, i32 *, i32): trivial-function-literal		0	1	src/Gruntz/GameLevel.cpp	1		0	24f7bdd3443a	keep	test of a bit mask
+operand(&):c:@S@CWapObj@FI@m_flags	operand(&)	operand(&) CWapObj::m_flags	i32	4	1	src/Gruntz/GameLevel.cpp	1	WWD_PLANE_FLAG_X_WRAPPING=4	17	cb6981365367	keep	bit 4 of the level flags picks ApplyMove; WwdFlags has no name for it yet (see the proposals)
+operand(<):c:@S@CGameLevel@F@ReadImageSets#*1$@S@WwdTileDescTable#*C#	operand(<)	operand(<) CGameLevel::ReadImageSets(const WwdTileDescTable *, char *)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	8d9d1d3b5448	auto:sign-test	
 operand(<=):c:GameLevel.cpp@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#@h	operand(<=)	operand(<=) SetViewportSizeAndUpdatePlanes::h	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	4996b1492da1	auto:sign-test	
 operand(<=):c:GameLevel.cpp@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#@w	operand(<=)	operand(<=) SetViewportSizeAndUpdatePlanes::w	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	cc97613f344e	auto:sign-test	
 operand(>):c:@S@WwdHeader@FI@m_tileDescriptionsOffset	operand(>)	operand(>) WwdHeader::m_tileDescriptionsOffset	u32	0	1	src/Gruntz/GameLevel.cpp	1		0	3b8e0852db68	auto:sign-test	
-operand(>):c:GameLevel.cpp@S@CGameLevel@F@CanLandOnPlatform#*$@S@CDynamic#S0_#I#I#*I#I#@over	operand(>)	operand(>) CanLandOnPlatform::over	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	5193914090ac	auto:sign-test	
+operand(>):c:GameLevel.cpp@S@CGameLevel@F@CanLandOnPlatform#*$@S@CDynamic#S0_#I#I#*I#I#@deltaY	operand(>)	operand(>) CanLandOnPlatform::deltaY	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	68ba08ff7f09	auto:sign-test	
+operand(>):c:GameLevel.cpp@S@CGameLevel@F@MoveToward#*$@S@CDynamic#I#I#I#@stepX	operand(>)	operand(>) MoveToward::stepX	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	f84f619bb838	auto:sign-test	
+operand(>):c:GameLevel.cpp@S@CGameLevel@F@MoveToward#*$@S@CDynamic#I#I#I#@stepY	operand(>)	operand(>) MoveToward::stepY	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	6bdedf2475a8	auto:sign-test	
+operand(>=):c:GameLevel.cpp@S@CGameLevel@F@CanLandOnPlatform#*$@S@CDynamic#S0_#I#I#*I#I#@bottom/via:-[1]	operand(>=)	operand(>=) CanLandOnPlatform::bottom via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	2c9139bbd64a	arithmetic	one pixel above the platform
 operand(>=):c:GameLevel.cpp@S@CGameLevel@F@MovePlane#I#I#@from	operand(>=)	operand(>=) MovePlane::from	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	27abe5f95030	auto:sign-test	
-return:c:@F@WwdFile_CompressMainBlock#*c#l#S0_#l#	return	return WwdFile_CompressMainBlock(unsigned char *, unsigned long, unsigned char *, unsigned long)	i32	0	2	src/Gruntz/GameLevel.cpp	1		0	45e56d298643	pending	
-return:c:@F@WwdFile_CompressMainBlock#*c#l#S0_#l#/via:CONDITIONAL_OPERATOR	return	return WwdFile_CompressMainBlock(unsigned char *, unsigned long, unsigned char *, unsigned long) via CONDITIONAL_OPERATOR	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	a5d383b4401d	pending	
-return:c:@S@CGameLevel@F@Archive#*$@S@CArchiver#I#i#L#	return	return CGameLevel::Archive(CArchiver *, i32, u32, long)	i32	0	2	src/Gruntz/GameLevel.cpp	1		0	3d949a95fe45	pending	
-return:c:@S@CGameLevel@F@Archive#*$@S@CArchiver#I#i#L#/via:CONDITIONAL_OPERATOR	return	return CGameLevel::Archive(CArchiver *, i32, u32, long) via CONDITIONAL_OPERATOR	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	0eb42175afb8	pending	
-return:c:@S@CGameLevel@F@CanLandOnPlatform#*$@S@CDynamic#S0_#I#I#*I#I#	return	return CGameLevel::CanLandOnPlatform(CDynamic *, CDynamic *, i32, i32, i32 *, i32)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	1c02dc072d3f	pending	
-return:c:@S@CGameLevel@F@ClampSpan#I#I#*I#S0_#	return	return CGameLevel::ClampSpan(i32, i32, i32 *, i32 *)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	5699a086d8f8	pending	
-return:c:@S@CGameLevel@F@HoldMove#*$@S@CDynamic#S0_#I#I#I#	return	return CGameLevel::HoldMove(CDynamic *, CDynamic *, i32, i32, i32)	i32	0	7	src/Gruntz/GameLevel.cpp	1		0	6c9b4e98a864	pending	
-return:c:@S@CGameLevel@F@IsValid#	return	return CGameLevel::IsValid()	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	e2490b5da809	pending	
-return:c:@S@CGameLevel@F@IsValidWwd#*1C#*$@S@WwdHeader#	return	return CGameLevel::IsValidWwd(const char *, WwdHeader *)	i32	0,1	6	src/Gruntz/GameLevel.cpp	1		0	f26a3d51ef9d	pending	
-return:c:@S@CGameLevel@F@LoadFileWithCoords#*1C#*$@S@tagRECT#	return	return CGameLevel::LoadFileWithCoords(const char *, LevelCoordRect *)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	7a5ac70bf447	pending	
-return:c:@S@CGameLevel@F@LoadFromFile#*1C#	return	return CGameLevel::LoadFromFile(const char *)	i32	0,1	4	src/Gruntz/GameLevel.cpp	1		0	cf284eaa4907	pending	
-return:c:@S@CGameLevel@F@LoadFromSource#*$@S@CRezItm#	return	return CGameLevel::LoadFromSource(CRezItm *)	i32	0,1	3	src/Gruntz/GameLevel.cpp	1		0	c2af0ddfcea8	pending	
-return:c:@S@CGameLevel@F@LoadName#*$@S@CArchiver#	return	return CGameLevel::LoadName(CArchiver *)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	17e85ad4911a	pending	
-return:c:@S@CGameLevel@F@LoadSourceWithCoords#*$@S@CRezItm#*$@S@tagRECT#	return	return CGameLevel::LoadSourceWithCoords(CRezItm *, LevelCoordRect *)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	0c16609fae57	pending	
-return:c:@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#	return	return CGameLevel::LoadWwd(WwdHeader *)	i32	0,1	5	src/Gruntz/GameLevel.cpp	1		0	6f37c3fc067f	pending	
-return:c:@S@CGameLevel@F@LoadWwdWithCoords#*$@S@WwdHeader#*$@S@tagRECT#	return	return CGameLevel::LoadWwdWithCoords(WwdHeader *, LevelCoordRect *)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	eadf6a966fb5	pending	
-return:c:@S@CGameLevel@F@MovePlane#I#I#	return	return CGameLevel::MovePlane(i32, i32)	i32	0,1	3	src/Gruntz/GameLevel.cpp	1		0	bcff5605dedb	pending	
-return:c:@S@CGameLevel@F@ProbeFootBlocked#*$@S@CDynamic#I#	return	return CGameLevel::ProbeFootBlocked(CDynamic *, i32)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	79660ba70620	pending	
-return:c:@S@CGameLevel@F@ProbeFootSoft#*$@S@CDynamic#I#	return	return CGameLevel::ProbeFootSoft(CDynamic *, i32)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	3663ddc4a247	pending	
-return:c:@S@CGameLevel@F@ProbeSpanHard#*$@S@CDynamic#I#I#	return	return CGameLevel::ProbeSpanHard(CDynamic *, i32, i32)	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	3e8ecd6dfe40	pending	
-return:c:@S@CGameLevel@F@ProbeStepEdge#I#I#	return	return CGameLevel::ProbeStepEdge(i32, i32)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	4e8722264c42	pending	
-return:c:@S@CGameLevel@F@ReadImageSets#*1i#*C#/via:UNARY_OPERATOR	return	return CGameLevel::ReadImageSets(const u32 *, char *) via UNARY_OPERATOR	i32	-1	3	src/Gruntz/GameLevel.cpp	1		0	f304385d5808	pending	
-return:c:@S@CGameLevel@F@ReadWwdHeaderName#*1C#*C#	return	return CGameLevel::ReadWwdHeaderName(const char *, char *)	i32	0,1	6	src/Gruntz/GameLevel.cpp	1		0	c109b632456b	pending	
-return:c:@S@CGameLevel@F@RemovePlane#I#	return	return CGameLevel::RemovePlane(i32)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	78f6fd2ce8d8	pending	
-return:c:@S@CGameLevel@F@ResolveFloorCollision#*$@S@CDynamic#I#I#I#/via:-[1]	return	return CGameLevel::ResolveFloorCollision(CDynamic *, i32, i32, i32) via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	6746ce69856e	pending	
-return:c:@S@CGameLevel@F@SaveName#*$@S@CArchiver#	return	return CGameLevel::SaveName(CArchiver *)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	3a375583d4f0	pending	
-return:c:@S@CGameLevel@F@ScanRowSpan#I#I#I#I#	return	return CGameLevel::ScanRowSpan(i32, i32, i32, i32)	i32	0	2	src/Gruntz/GameLevel.cpp	1		0	ee90254d4de1	pending	
-return:c:@S@CGameLevel@F@SetViewportRect#*$@S@tagRECT#	return	return CGameLevel::SetViewportRect(LevelCoordRect *)	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	43f8ce3b1e92	pending	
-return:c:@S@CGameLevel@F@SetViewportSize#I#I#	return	return CGameLevel::SetViewportSize(i32, i32)	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	f5e54f932733	pending	
-return:c:@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#	return	return CGameLevel::SetViewportSizeAndUpdatePlanes(i32, i32)	i32	0,1	3	src/Gruntz/GameLevel.cpp	1		0	0ff8b62edf92	pending	
-return:c:@S@CGameLevel@F@SnapCeilUp#*$@S@CDynamic#I#I#*I#	return	return CGameLevel::SnapCeilUp(CDynamic *, i32, i32, i32 *)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	44dbd3625cde	pending	
-return:c:@S@CGameLevel@F@SnapFloorDown#*$@S@CDynamic#I#I#*I#	return	return CGameLevel::SnapFloorDown(CDynamic *, i32, i32, i32 *)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	836b9f2204ff	pending	
-return:c:@S@CGameLevel@F@SpanCheck#I#I#I#*I#	return	return CGameLevel::SpanCheck(i32, i32, i32, i32 *)	i32	0,1	3	src/Gruntz/GameLevel.cpp	1		0	0afb0d5c33d1	pending	
-return:c:@S@CGameLevel@F@StepAxisHi#*$@S@CDynamic#I#I#*I#I#	return	return CGameLevel::StepAxisHi(CDynamic *, i32, i32, i32 *, i32)	i32	0,655360	2	src/Gruntz/GameLevel.cpp	1		0	cc4f16fe4f44	pending	
-return:c:@S@CGameLevel@F@StepAxisLo#*$@S@CDynamic#I#I#*I#I#	return	return CGameLevel::StepAxisLo(CDynamic *, i32, i32, i32 *, i32)	i32	0,393216	2	src/Gruntz/GameLevel.cpp	1		0	20e772292c1f	pending	
-return:c:@S@CGameLevel@F@StepGroundDown#*$@S@CDynamic#I#I#*I#I#	return	return CGameLevel::StepGroundDown(CDynamic *, i32, i32, i32 *, i32)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	f7fc67017963	pending	
-return:c:@S@CGameLevel@F@StepGroundUp#*$@S@CDynamic#I#I#*I#I#	return	return CGameLevel::StepGroundUp(CDynamic *, i32, i32, i32 *, i32)	i32	0,1	2	src/Gruntz/GameLevel.cpp	1		0	d3a3419cd0f2	pending	
-return:c:@S@CGameLevel@F@TryLandOnPlatform#*$@S@CDynamic#I#I#*I#I#	return	return CGameLevel::TryLandOnPlatform(CDynamic *, i32, i32, i32 *, i32)	i32	0,1	3	src/Gruntz/GameLevel.cpp	1		0	942dc08ec8d9	pending	
-return:c:@S@CGameLevel@F@WalkColumnDown#*$@S@CDynamic#I#	return	return CGameLevel::WalkColumnDown(CDynamic *, i32)	i32	0,1	4	src/Gruntz/GameLevel.cpp	1		0	a93e26606e6c	pending	
-value:c:@F@compress	value	value compress(Bytef *, uLongf *, const Bytef *, uLong)	int	0	1	src/Gruntz/GameLevel.cpp	1		0	811be59edafd	pending	
-value:c:@F@uncompress	value	value uncompress(Bytef *, uLongf *, const Bytef *, uLong)	int	0	1	src/Gruntz/GameLevel.cpp	1		0	75cddb206e29	pending	
-value:c:@S@CGameLevel@F@CanLandOnPlatform#*$@S@CDynamic#S0_#I#I#*I#I#	value	value CGameLevel::CanLandOnPlatform(CDynamic *, CDynamic *, i32, i32, i32 *, i32)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	107ead79a130	pending	
-value:c:@S@CGameLevel@F@ClampSpan#I#I#*I#S0_#	value	value CGameLevel::ClampSpan(i32, i32, i32 *, i32 *)	i32	0	6	src/Gruntz/GameLevel.cpp	1		0	3d2f012c4b97	pending	
-value:c:@S@CGameLevel@F@HoldMove#*$@S@CDynamic#S0_#I#I#I#	value	value CGameLevel::HoldMove(CDynamic *, CDynamic *, i32, i32, i32)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	35e6dadcf551	pending	
-value:c:@S@CGameLevel@F@LoadFromFile#*1C#	value	value CGameLevel::LoadFromFile(const char *)	i32	0	2	src/Gruntz/GameLevel.cpp	2		0	3bde10f013a9	pending	
-value:c:@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#	value	value CGameLevel::LoadWwd(WwdHeader *)	i32	0	3	src/Gruntz/GameLevel.cpp	1		0	94be2e0f7a95	pending	
-value:c:@S@CGameLevel@F@SpanCheck#I#I#I#*I#	value	value CGameLevel::SpanCheck(i32, i32, i32, i32 *)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	091dc9086fe0	pending	
-value:c:@S@CGameLevel@F@TryLandOnPlatform#*$@S@CDynamic#I#I#*I#I#	value	value CGameLevel::TryLandOnPlatform(CDynamic *, i32, i32, i32 *, i32)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	2581dd287001	pending	
-value:c:@S@CGameLevel@FI@m_checksum	value	value CGameLevel::m_checksum	u32	0	1	src/Gruntz/GameLevel.cpp	1		0	547a0a6c10e8	pending	
-value:c:@S@CGameLevel@FI@m_mainIndex/via:UNARY_OPERATOR	value	value CGameLevel::m_mainIndex via UNARY_OPERATOR	i32	-1	3	src/Gruntz/GameLevel.cpp	1		0	78037e163024	pending	
-value:c:@S@CLevelPlane@F@Archive#*$@S@CArchiver#I#i#L#	value	value CLevelPlane::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	3c73907f7f05	pending	
-value:c:@S@CLevelPlane@F@InitGeometry#I#I#I#I#I#I#*$@S@tagRECT#*1C#	value	value CLevelPlane::InitGeometry(i32, i32, i32, i32, i32, i32, LevelCoordRect *, const char *)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	2d47ae588733	pending	
-value:c:@S@CLevelPlane@F@Read#*1$@S@WwdPlaneHeader#*1C#*$@S@tagRECT#	value	value CLevelPlane::Read(const WwdPlaneHeader *, const char *, LevelCoordRect *)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	39492b0bb2d3	pending	
-value:c:@S@CLevelPlane@F@ValidateTiles#*C#	value	value CLevelPlane::ValidateTiles(char *)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	d81983dc8d75	pending	
-value:c:@S@CTileImageSet@F@Parse#*$@S@WwdTileImageRecord#	value	value CTileImageSet::Parse(WwdTileImageRecord *)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	caa3f1e18390	pending	
+return:c:@S@CGameLevel@F@DeflateMainBlock#*1c#i#*c#i#	return	return CGameLevel::DeflateMainBlock(const Bytef *, u32, Bytef *, u32)	u32	0	3	src/Gruntz/GameLevel.cpp	1		0	33b048b7ddc0	keep	no bytes written
+return:c:@S@CGameLevel@F@ReadImageSets#*1$@S@WwdTileDescTable#*C#/via:UNARY_OPERATOR	return	return CGameLevel::ReadImageSets(const WwdTileDescTable *, char *) via UNARY_OPERATOR	i32	-1	3	src/Gruntz/GameLevel.cpp	1		0	2200f8e48f33	keep	no set read: the count is negative
+return:c:@S@CGameLevel@F@ResolveFloorCollision#*$@S@CDynamic#I#I#I#/via:-[1]	return	return CGameLevel::ResolveFloorCollision(CDynamic *, i32, i32, i32) via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	6746ce69856e	arithmetic	one pixel above the climb
+value:c:@S@CGameLevel@FI@m_checksum	value	value CGameLevel::m_checksum	u32	0	1	src/Gruntz/GameLevel.cpp	1		0	547a0a6c10e8	keep	zero is the number: an empty count, mask, clock or result test
+value:c:@S@CGameLevel@FI@m_mainIndex/via:UNARY_OPERATOR	value	value CGameLevel::m_mainIndex via UNARY_OPERATOR	i32	-1	4	src/Gruntz/GameLevel.cpp	1		0	12c314137991	keep	no main plane
+value:c:@S@CLevelPlane@F@Archive#*$@S@CArchiver#I#i#L#	value	value CLevelPlane::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	3c73907f7f05	keep	zero is the number: an empty count, mask, clock or result test
+value:c:@S@LevelDims@FI@m_h	value	value LevelDims::m_h	i32	576,1200,1920	3	src/Gruntz/GameLevel.cpp	1		0	7e919b80b874	keep	sizes of the three regions in pixels
+value:c:@S@LevelDims@FI@m_w	value	value LevelDims::m_w	i32	768,1600,2560	3	src/Gruntz/GameLevel.cpp	1		0	d0e6fb36d39e	keep	sizes of the three regions in pixels
 value:c:@S@WwdHeader@FI@m_mainBlockLength	value	value WwdHeader::m_mainBlockLength	u32	0	1	src/Gruntz/GameLevel.cpp	1		0	8410c4ecb854	auto:zero-count-compare	
-value:c:@S@tagRECT@FI@left/via:UNARY_OPERATOR	value	value tagRECT::left via UNARY_OPERATOR	LONG	-1	5	src/Gruntz/GameLevel.cpp	2		0	ea8a39cdfca7	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@CanLandOnPlatform#*$@S@CDynamic#S0_#I#I#*I#I#@stand/via:-[1]	value	value CanLandOnPlatform::stand via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	5f5f748a0b9e	pending	
+value:c:@S@tagRECT@FI@left/via:UNARY_OPERATOR	value	value tagRECT::left via UNARY_OPERATOR	LONG	-1	5	src/Gruntz/GameLevel.cpp	2		0	ea8a39cdfca7	keep	an unset rectangle; -1 is what the bytes of these two functions test, where the rest of the engine tests COORD_UNSET
+value:c:GameLevel.cpp@S@CGameLevel@F@CanLandOnPlatform#*$@S@CDynamic#S0_#I#I#*I#I#@bottom/via:-[1]	value	value CanLandOnPlatform::bottom via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	6868d60c776b	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@CanLandOnPlatform#*$@S@CDynamic#S0_#I#I#*I#I#@deltaY	value	value CanLandOnPlatform::deltaY	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	574dc065f363	auto:local-zero-init	
+value:c:GameLevel.cpp@S@CGameLevel@F@CheckFooting#*$@S@CDynamic#I#I#I#@y/via:+[1]	value	value CheckFooting::y via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	a39e8e9a4486	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@ClimbUp#*$@S@CDynamic#I#I#I#@below/via:+[1]	value	value ClimbUp::below via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	ec368cccbcb0	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@ClimbUp#*$@S@CDynamic#I#I#I#@destY/via:-[1]	value	value ClimbUp::destY via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	33198a56e441	arithmetic	inclusive edges, halves or one pixel
 value:c:GameLevel.cpp@S@CGameLevel@F@DispatchMove#*$@S@CDynamic#I#I#I#@result	value	value DispatchMove::result	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	245e0928889d	auto:local-zero-init	
+value:c:GameLevel.cpp@S@CGameLevel@F@DrawAfterMainPlane#*$@S@CVirtPage#@i/via:+[1]	value	value DrawAfterMainPlane::i via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	6575b62e5327	auto:loop-counter	
+value:c:GameLevel.cpp@S@CGameLevel@F@DrawThroughMainPlane#*$@S@CVirtPage#@i	value	value DrawThroughMainPlane::i	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	904ffd27426e	auto:loop-counter	
+value:c:GameLevel.cpp@S@CGameLevel@F@FindCeiling#*$@S@CDynamic#I#I#*I#@limit/via:-[1]	value	value FindCeiling::limit via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	64b0eb6f9b9b	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@FindClimbAbove#*$@S@CDynamic#I#I#*I#I#@probeY/via:-[1]	value	value FindClimbAbove::probeY via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	a2e8ff5eeb13	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@FindClimbBelow#*$@S@CDynamic#I#I#*I#I#@below/via:+[1]	value	value FindClimbBelow::below via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	767301af07fc	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@FindClimbTop#I#I#I#*I#@y/via:-[1]	value	value FindClimbTop::y via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	be98f9175873	auto:loop-counter	
 value:c:GameLevel.cpp@S@CGameLevel@F@FindPlaneByName#*1C#@i	value	value FindPlaneByName::i	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	dc30e139da7a	auto:loop-counter	
-value:c:GameLevel.cpp@S@CGameLevel@F@FreeMove#*$@S@CDynamic#I#I#I#@hiY/via:+[1]	value	value FreeMove::hiY via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	05b02a47d228	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@FreeMove#*$@S@CDynamic#I#I#I#@py_/via:-[1]	value	value FreeMove::py_ via -[1]	i32	1	2	src/Gruntz/GameLevel.cpp	1		0	a84257b2d31e	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@HoldMove#*$@S@CDynamic#S0_#I#I#I#@hi/via:-[1]	value	value HoldMove::hi via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	a27bc1525a19	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@buf/via:+[1]	value	value LoadWwd::buf via +[1]	Bytef *	32	1	src/Gruntz/GameLevel.cpp	1		0	19ab7334136f	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@capacity/via:+[1]	value	value LoadWwd::capacity via +[1]	u32	32	1	src/Gruntz/GameLevel.cpp	1		0	ab934abb582d	pending	
+value:c:GameLevel.cpp@S@CGameLevel@F@IsOnFloor#*$@S@CDynamic#I#@y/via:+[1]	value	value IsOnFloor::y via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	37a4357360e3	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@IsOnGround#*$@S@CDynamic#I#@y/via:+[1]	value	value IsOnGround::y via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	d73d2a613dcf	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@IsOnPlatform#*$@S@CDynamic#S0_#I#I#I#@bottom/via:-[1]	value	value IsOnPlatform::bottom via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	67ca2132dbd7	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@IsTouchingClimb#*$@S@CDynamic#I#I#@above/via:-[1]	value	value IsTouchingClimb::above via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	b72cbc61b012	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@IsTouchingClimb#*$@S@CDynamic#I#I#@below/via:+[1]	value	value IsTouchingClimb::below via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	6fa7dc30e46e	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@buffer/via:+[1]	value	value LoadWwd::buffer via +[1]	Bytef *	32	1	src/Gruntz/GameLevel.cpp	1		0	5364e812cbfb	count/size	32 bytes of slack behind the inflated block
 value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@i	value	value LoadWwd::i	u32	0	1	src/Gruntz/GameLevel.cpp	1		0	dd58bc882c1d	auto:loop-counter	
-value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@i2	value	value LoadWwd::i2	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	f289f42235cf	auto:local-zero-init	
-value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@j	value	value LoadWwd::j	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	54c9bbc5c558	auto:local-zero-init	
-value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@n	value	value LoadWwd::n	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	8e2f755eeb8e	auto:local-zero-init	
-value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@result	value	value LoadWwd::result	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	1c406ef420c0	auto:local-zero-init	
-value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@result/via:UNARY_OPERATOR	value	value LoadWwd::result via UNARY_OPERATOR	i32	-1	3	src/Gruntz/GameLevel.cpp	1		0	a12be0f23feb	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveClimbing#*$@S@CDynamic#I#I#I#@cursor/via:-[1]	value	value MoveClimbing::cursor via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	08fce95f02cf	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveClimbing#*$@S@CDynamic#I#I#I#@hi/via:+[1]	value	value MoveClimbing::hi via +[1]	i32	1	2	src/Gruntz/GameLevel.cpp	1		0	7af50e5c14f4	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveClimbing#*$@S@CDynamic#I#I#I#@lo/via:-[1]	value	value MoveClimbing::lo via -[1]	i32	1	2	src/Gruntz/GameLevel.cpp	1		0	609d099773aa	pending	
+value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@size/via:+[1]	value	value LoadWwd::size via +[1]	u32	32	1	src/Gruntz/GameLevel.cpp	1		0	d806ad5c03d9	count/size	32 bytes of slack behind the inflated block
 value:c:GameLevel.cpp@S@CGameLevel@F@MoveClimbing#*$@S@CDynamic#I#I#I#@result	value	value MoveClimbing::result	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	a4b9e8bdc227	auto:local-zero-init	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveClimbing#*$@S@CDynamic#I#I#I#@top/via:+[1]	value	value MoveClimbing::top via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	ab5bd55ed207	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveFalling#*$@S@CDynamic#I#I#I#@coord/via:/[1]	value	value MoveFalling::coord via /[1]	i32	2	1	src/Gruntz/GameLevel.cpp	1		0	6f01fcda8311	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveFalling#*$@S@CDynamic#I#I#I#@limit/via:-[1]	value	value MoveFalling::limit via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	9d83b36eb95d	pending	
 value:c:GameLevel.cpp@S@CGameLevel@F@MoveFalling#*$@S@CDynamic#I#I#I#@result	value	value MoveFalling::result	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	ac4c8905a0de	auto:local-zero-init	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveGrounded#*$@S@CDynamic#I#I#I#@bracket	value	value MoveGrounded::bracket	i32	0	3	src/Gruntz/GameLevel.cpp	1		0	1f587d5fc7cd	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveGrounded#*$@S@CDynamic#I#I#I#@limit/via:+[1]	value	value MoveGrounded::limit via +[1]	i32	2	1	src/Gruntz/GameLevel.cpp	1		0	2defb7aabb50	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveGrounded#*$@S@CDynamic#I#I#I#@limit/via:-[1]	value	value MoveGrounded::limit via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	68534b0be0e4	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveGrounded#*$@S@CDynamic#I#I#I#@mid/via:/[1]	value	value MoveGrounded::mid via /[1]	i32	2	2	src/Gruntz/GameLevel.cpp	1		0	89ae7a8e89f0	pending	
 value:c:GameLevel.cpp@S@CGameLevel@F@MoveGrounded#*$@S@CDynamic#I#I#I#@result	value	value MoveGrounded::result	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	4af28ed04dd3	auto:local-zero-init	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveRising#*$@S@CDynamic#I#I#I#@coord/via:/[1]	value	value MoveRising::coord via /[1]	i32	2	1	src/Gruntz/GameLevel.cpp	1		0	3cb1abe4be6d	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@MoveRising#*$@S@CDynamic#I#I#I#@limit/via:-[1]	value	value MoveRising::limit via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	d1e73188a662	pending	
 value:c:GameLevel.cpp@S@CGameLevel@F@MoveRising#*$@S@CDynamic#I#I#I#@result	value	value MoveRising::result	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	821f758ca8c5	auto:local-zero-init	
 value:c:GameLevel.cpp@S@CGameLevel@F@NotifyAllPlanes#@i	value	value NotifyAllPlanes::i	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	b9d05bae3d3e	auto:loop-counter	
-value:c:GameLevel.cpp@S@CGameLevel@F@ProbeFootBlocked#*$@S@CDynamic#I#@row/via:+[1]	value	value ProbeFootBlocked::row via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	41223c24d475	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ProbeFootSoft#*$@S@CDynamic#I#@row/via:+[1]	value	value ProbeFootSoft::row via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	da8d3aea8e2e	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ProbeSpanHard#*$@S@CDynamic#I#I#@py1/via:-[1]	value	value ProbeSpanHard::py1 via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	85bbb7ccdab4	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ProbeSpanHard#*$@S@CDynamic#I#I#@py2/via:+[1]	value	value ProbeSpanHard::py2 via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	76297a1c69b7	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ProbeStepEdge#I#I#@py_/via:-[1]	value	value ProbeStepEdge::py_ via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	ad494bd33957	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ReadImageSets#*1i#*C#@i	value	value ReadImageSets::i	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	09896b5498f0	auto:loop-counter	
-value:c:GameLevel.cpp@S@CGameLevel@F@ReadImageSets#*1i#*C#@n	value	value ReadImageSets::n	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	1b4f538a9552	auto:local-zero-init	
-value:c:GameLevel.cpp@S@CGameLevel@F@ResolveCeilingCollision#*$@S@CDynamic#I#I#I#@ceil/via:-[1]	value	value ResolveCeilingCollision::ceil via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	9d7a32bb4892	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ResolveCeilingCollision#*$@S@CDynamic#I#I#I#@floor/via:-[1]	value	value ResolveCeilingCollision::floor via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	fe0a4036eb94	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ResolveFloorCollision#*$@S@CDynamic#I#I#I#@hiY/via:+[1]	value	value ResolveFloorCollision::hiY via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	ec8cc358a4ff	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ResolveFloorCollision#*$@S@CDynamic#I#I#I#@y/via:-[1]	value	value ResolveFloorCollision::y via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	e6cf760a26d5	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ResolveMoveDown#*$@S@CDynamic#I#I#I#@cur/via:-[1]	value	value ResolveMoveDown::cur via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	15dc6e1abe4e	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ResolveMoveDown#*$@S@CDynamic#I#I#I#@footRow/via:-[1]	value	value ResolveMoveDown::footRow via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	e6f3a3b927b8	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ResolveMoveDown#*$@S@CDynamic#I#I#I#@head2/via:+[1]	value	value ResolveMoveDown::head2 via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	4cc1ad1e7b95	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ResolveMoveDown#*$@S@CDynamic#I#I#I#@headRow/via:+[1]	value	value ResolveMoveDown::headRow via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	46964dcc4d1e	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ResolveMoveDown#*$@S@CDynamic#I#I#I#@y/via:-[1]	value	value ResolveMoveDown::y via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	e26ae916ed79	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ResolveMoveUp#*$@S@CDynamic#I#I#I#@footRow/via:-[1]	value	value ResolveMoveUp::footRow via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	ba79a84948af	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@ResolveMoveUp#*$@S@CDynamic#I#I#I#@headRow/via:+[1]	value	value ResolveMoveUp::headRow via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	d8532bcb2f19	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#@i	value	value SetViewportSizeAndUpdatePlanes::i	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	8fa40a16f682	auto:local-zero-init	
-value:c:GameLevel.cpp@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#@maxX/via:-[1]	value	value SetViewportSizeAndUpdatePlanes::maxX via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	1f8b53f9e61b	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#@maxY/via:-[1]	value	value SetViewportSizeAndUpdatePlanes::maxY via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	2011ee053657	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@SnapCeilUp#*$@S@CDynamic#I#I#*I#@limit/via:-[1]	value	value SnapCeilUp::limit via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	3de42ceeee99	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@SpanCheck#I#I#I#*I#@y/via:-[1]	value	value SpanCheck::y via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	2feefe7049bf	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@StepGroundDown#*$@S@CDynamic#I#I#*I#I#@footY/via:+[1]	value	value StepGroundDown::footY via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	550bc1e24dc7	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@StepGroundDown#*$@S@CDynamic#I#I#*I#I#@py_/via:+[1]	value	value StepGroundDown::py_ via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	e520b0076a9c	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@StepGroundUp#*$@S@CDynamic#I#I#*I#I#@probeY/via:-[1]	value	value StepGroundUp::probeY via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	2baba20965c1	pending	
+value:c:GameLevel.cpp@S@CGameLevel@F@ReadImageSets#*1$@S@WwdTileDescTable#*C#@count	value	value ReadImageSets::count	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	dedd61e4db14	auto:local-zero-init	
+value:c:GameLevel.cpp@S@CGameLevel@F@ReadImageSets#*1$@S@WwdTileDescTable#*C#@i	value	value ReadImageSets::i	u32	0	1	src/Gruntz/GameLevel.cpp	1		0	10759157db3c	auto:loop-counter	
+value:c:GameLevel.cpp@S@CGameLevel@F@ResetMainPlane#@i	value	value ResetMainPlane::i	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	b5433ef56afb	auto:loop-counter	
+value:c:GameLevel.cpp@S@CGameLevel@F@ResolveCeilingCollision#*$@S@CDynamic#I#I#I#@y/via:-[1]	value	value ResolveCeilingCollision::y via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	a90fe2b6752e	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@ResolveFloorCollision#*$@S@CDynamic#I#I#I#@y/via:+[1]	value	value ResolveFloorCollision::y via +[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	5f75a4bd8f96	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@ResolveLeftCollision#*$@S@CDynamic#I#I#*I#I#@result	value	value ResolveLeftCollision::result	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	079ab8cfde13	auto:local-zero-init	
+value:c:GameLevel.cpp@S@CGameLevel@F@ResolveRightCollision#*$@S@CDynamic#I#I#*I#I#@result	value	value ResolveRightCollision::result	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	fa78adbc7f1c	auto:local-zero-init	
+value:c:GameLevel.cpp@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#@bottom/via:-[1]	value	value SetViewportSizeAndUpdatePlanes::bottom via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	d152d6007dee	arithmetic	inclusive edges, halves or one pixel
+value:c:GameLevel.cpp@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#@right/via:-[1]	value	value SetViewportSizeAndUpdatePlanes::right via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	9487046d5596	arithmetic	inclusive edges, halves or one pixel
 value:c:GameLevel.cpp@S@CGameLevel@F@UpdatePlaneViewports#*$@S@tagRECT#@i	value	value UpdatePlaneViewports::i	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	b8c0af55ccc8	auto:loop-counter	
 value:c:GameLevel.cpp@S@CGameLevel@F@ValidateAllPlanes#*C#@i	value	value ValidateAllPlanes::i	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	505de7b0e719	auto:loop-counter	
-value:c:GameLevel.cpp@S@CGameLevel@F@VisitVisible#*$@S@CVirtPage#*$@S@CDynamicMgr#@blocked	value	value VisitVisible::blocked	i32	0,1	3	src/Gruntz/GameLevel.cpp	1		0	fa284fefc4d2	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@VisitVisible#*$@S@CVirtPage#*$@S@CDynamicMgr#@i	value	value VisitVisible::i	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	24391b6d62b5	pending	
-value:c:GameLevel.cpp@S@CGameLevel@F@WalkColumnDown#*$@S@CDynamic#I#@final/via:-[1]	value	value WalkColumnDown::final via -[1]	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	3fd5bac70596	pending	
+value:c:GameLevel.cpp@S@CGameLevel@F@VisitVisible#*$@S@CVirtPage#*$@S@CDynamicMgr#@i	value	value VisitVisible::i	i32	1	1	src/Gruntz/GameLevel.cpp	1		0	24391b6d62b5	keep	the planes after the first
 call:c:@S@CLogicMgr@F@RegisterLogicType#*FI(#*$@S@CDynamic)#*1C#I#:argument:3	call	call CLogicMgr::RegisterLogicType(LogicRecordDispatchFn, const char *, i32):argument:3	i32	0,1,2,4	76	src/Gruntz/GameObjectLogicTypes.cpp	2		0	e0bca04031e9	pending	
 call:c:@S@CAni@F@GetAt#I#1:argument:1	call	call CAni::GetAt(i32):argument:1	i32	0	2	src/Gruntz/Grunt.cpp	1		0	143969c06e7d	pending	
 call:c:@S@CByteArray@F@RemoveAt#I#I#:argument:2	call	call CByteArray::RemoveAt(int, int):argument:2	int	1	2	src/Gruntz/Grunt.cpp	2		0	79e666568aba	keep	the first element
@@ -3584,15 +3506,12 @@ operand(<=):c:@F@LoadStringA	operand(<=)	operand(<=) LoadStringA(HINSTANCE, UINT
 operand(>):c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@detailVal	operand(>)	operand(>) ShowError::detailVal	i32	0	1	src/Gruntz/GruntzApp.cpp	1		0	421036e8539f	auto:sign-test	
 value:c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@id	value	value ShowError::id	i32	0	1	src/Gruntz/GruntzApp.cpp	1		1	8b959e9fc032	keep	no error code given
 call:c:@S@CPtrArray@F@SetSize#I#I#:argument:2/via:UNARY_OPERATOR	call	call CPtrArray::SetSize(int, int):argument:2 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzMapMgr.cpp	1		0	7ecf7be1c0b4	pending	reopened (was keep; changed: sites) MFC's default nGrowBy; the lane's sites call SetSize(count) now, the other files' sites are untouched
-return:c:@S@CGruntzMapMgr@F@Archive#*$@S@CArchiver#I#i#L#	return	return CGruntzMapMgr::Archive(CArchiver *, i32, u32, long)	i32	0	2	src/Gruntz/GruntzMapMgr.cpp	1		0	75a77bf6758d	pending	
-value:c:@S@CMapMgr@F@Archive#*$@S@CArchiver#I#i#L#	value	value CMapMgr::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Gruntz/GruntzMapMgr.cpp	1		0	bdf97291858b	pending	
-value:c:GruntzMapMgr.cpp@S@CGruntzMapMgr@F@Archive#*$@S@CArchiver#I#i#L#@fi	value	value Archive::fi	i32	0	1	src/Gruntz/GruntzMapMgr.cpp	1		0	d1c97a3b03e5	auto:loop-counter	
-value:c:GruntzMapMgr.cpp@S@CGruntzMapMgr@F@Archive#*$@S@CArchiver#I#i#L#@ri	value	value Archive::ri	u32	0	1	src/Gruntz/GruntzMapMgr.cpp	1		0	af5661c44814	auto:loop-counter	
-value:c:GruntzMapMgr.cpp@S@CGruntzMapMgr@F@Archive#*$@S@CArchiver#I#i#L#@wi	value	value Archive::wi	u32	0	1	src/Gruntz/GruntzMapMgr.cpp	1		0	f45b61dcacd0	auto:loop-counter	
+value:c:@S@CMapMgr@F@Archive#*$@S@CArchiver#I#i#L#	value	value CMapMgr::Archive(CArchiver *, i32, u32, long)	b32	0	1	src/Gruntz/GruntzMapMgr.cpp	1		0	bdf97291858b	keep	zero is the number: an empty count, mask, clock or result test
+value:c:GruntzMapMgr.cpp@S@CGruntzMapMgr@F@Archive#*$@S@CArchiver#I#i#L#@i	value	value Archive::i	u32	0	2	src/Gruntz/GruntzMapMgr.cpp	1		0	e8af64409feb	auto:loop-counter	
 call:c:@F@CreateProcessA:argument:6	call	call CreateProcessA(LPCSTR, LPSTR, LPSECURITY_ATTRIBUTES, LPSECURITY_ATTRIBUTES, BOOL, DWORD, LPVOID, LPCSTR, LPSTARTUPINFOA, LPPROCESS_INFORMATION):argument:6	DWORD	0	2	src/Gruntz/GruntzMgr.cpp	1		0	76bd3fb174e3	keep	no creation flags
 call:c:@F@DirectPlayLobbyCreateA:argument:5	call	call DirectPlayLobbyCreateA(LPGUID, LPDIRECTPLAYLOBBYA *, IUnknown *, LPVOID, DWORD):argument:5	DWORD	0	1	src/Gruntz/GruntzMgr.cpp	1		0	23ec3b1c5972	keep	reserved, must be 0
 call:c:@F@ExistProcess#*1C#I#**v#:argument:2	call	call ExistProcess(const char *, int, HANDLE *):argument:2	int	1,2	2	src/Gruntz/GruntzMgr.cpp	2		0	3144b25c0707	count/size	how many running copies count as found
-call:c:@F@PostMessageA:argument:3	call	call PostMessageA(HWND, UINT, WPARAM, LPARAM):argument:3	WPARAM	0,32807	3	src/Gruntz/GruntzMgr.cpp	3	CMD_ATTRACT=32807	21	8306c076ba13	named	command ids with an enumerator; 0x8027 in LevelPreview.cpp is CMD_ATTRACT, another lane
+call:c:@F@PostMessageA:argument:3	call	call PostMessageA(HWND, UINT, WPARAM, LPARAM):argument:3	WPARAM	0	2	src/Gruntz/GruntzMgr.cpp	2		21	33b2a0f2560a	pending	reopened (was named; changed: values) command ids with an enumerator; 0x8027 in LevelPreview.cpp is CMD_ATTRACT, another lane
 call:c:@F@PostMessageA:argument:4	call	call PostMessageA(HWND, UINT, WPARAM, LPARAM):argument:4	LPARAM	0	57	src/Gruntz/GruntzMgr.cpp	19		0	8bbef2f7adf4	keep	the command has no parameter
 call:c:@F@SendMessageA:argument:4	call	call SendMessageA(HWND, UINT, WPARAM, LPARAM):argument:4	LPARAM	0,9999	4	src/Gruntz/GruntzMgr.cpp	4		0	c24841f7420a	keep	no parameter; 9999 scrolls the chat to its end
 call:c:@F@sprintf:argument:3/via:%[1]	call	call sprintf(char *, const char *, ...):argument:3 via %[1]		36	1	src/Gruntz/GruntzMgr.cpp	1		0	d237629f954f	arithmetic	decimal now: the training level's number behind the 36 others
@@ -3794,7 +3713,7 @@ value:c:GruntzPlayer.cpp@F@ResetPlayerColorAvailability#@i	value	value ResetPlay
 call:c:@F@SetRect:argument:2/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:2 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	1e5280078949	keep	an empty bar rectangle, all four edges -1
 call:c:@F@SetRect:argument:4/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:4 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	6b7e3c9040e0	keep	an empty bar rectangle, all four edges -1
 call:c:@F@SetRect:argument:5/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:5 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	6346228418ec	keep	an empty bar rectangle, all four edges -1
-call:c:@F@memset:argument:2	call	call memset(void *, int, size_t):argument:2	int	0,1	159	src/Gruntz/GruntzStatusBar.cpp	54		0	4d553d435040	keep	zero fill
+call:c:@F@memset:argument:2	call	call memset(void *, int, size_t):argument:2	int	0,1	158	src/Gruntz/GruntzStatusBar.cpp	54		0	4d553d435040	keep	zero fill
 call:c:@S@CButeMgr@F@GetDword#*1C#S0_#l#:argument:3	call	call CButeMgr::GetDword(const char *, const char *, DWORD):argument:3	DWORD	1,8,25,50,100,125,200,500,600,1000,1500,2000,+6	99	src/Gruntz/GruntzStatusBar.cpp	12		0	7459bf951a13	keep	defaults of the attributes file, decimal: milliseconds, pixels a step, percentages
 call:c:@S@CButeMgr@F@GetInt#*1C#S0_#I#:argument:3	call	call CButeMgr::GetInt(const char *, const char *, int):argument:3	int	0,1,2,3,4,8,14,16,24,25,28,42,+7	58	src/Gruntz/GruntzStatusBar.cpp	14	LMCT_RED=1;CHEAT_KEVIN_LAMBERT_ALT=32891	4	e555c69127c6	keep	defaults of the attributes file, decimal: milliseconds, pixels a step, percentages
 call:c:@S@CDDSurface@F@Restore#*$@S@tagRECT#I#:argument:2	call	call CDDSurface::Restore(RECT *, i32):argument:2	i32	0	2	src/Gruntz/GruntzStatusBar.cpp	2		0	7a3aa98334c3	keep	flags word of the blit, 0 for none; the parameter is i32 in DDSurface.h
@@ -3989,86 +3908,21 @@ value:c:@S@CInGameText@FI@m_lastReaderUnitIndex/via:UNARY_OPERATOR	value	value C
 value:c:@S@CMapMgr@F@ObjectIdAt#i#i#1	value	value CMapMgr::ObjectIdAt(u32, u32)	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	52b68b906e25	keep	object id 0: no object on the tile
 value:c:@S@CString@F@Compare#*1C#1	value	value CString::Compare(LPCTSTR)	int	0	70	src/Gruntz/InGameIcon.cpp	4		0	5d4389270d72	keep	result of CString::Compare: 0 for equal
 value:c:InGameIcon.cpp@S@CInGameIcon@F@WaitingToRespawn#@occupantId	value	value WaitingToRespawn::occupantId	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	3c4c9e48500a	keep	renamed from value UpdateRespawn::occupantId. new key; object id 0: no object on the tile
-call:c:@F@strncmp:argument:3	call	call strncmp(const char *, const char *, size_t):argument:3	size_t	8	3	src/Gruntz/InitLevel.cpp	1		0	6fc93341780f	pending	
-call:c:@S@CString@F@operator=#*1C#:argument:2/via:+[1]	call	call CString::operator=(LPCSTR):argument:2 via +[1]		1,8	2	src/Gruntz/InitLevel.cpp	2		0	fc0cc4634707	pending	
-extent:c:InitLevel.cpp@S@CInitLevel@F@LoadObjectAnis#*$@S@CWap#*$@S@CRezDir#@resourcePath	extent	extent LoadObjectAnis::resourcePath	char[128]	128	1	src/Gruntz/InitLevel.cpp	1		0	9b7cd0d69c4e	pending	
-extent:c:InitLevel.cpp@S@CInitLevel@F@LoadObjectImages#*$@S@CWap#*$@S@CRezDir#@resourcePath	extent	extent LoadObjectImages::resourcePath	char[128]	128	1	src/Gruntz/InitLevel.cpp	1		0	319eedadaf2f	pending	
-extent:c:InitLevel.cpp@S@CInitLevel@F@LoadObjectSounds#*$@S@CWap#*$@S@CRezDir#@resourcePath	extent	extent LoadObjectSounds::resourcePath	char[128]	128	1	src/Gruntz/InitLevel.cpp	1		0	40107a16451c	pending	
-operand(<=):c:InitLevel.cpp@S@CInitLevel@F@IsSameArea#I#@levelIndex	operand(<=)	operand(<=) IsSameArea::levelIndex	i32	0	1	src/Gruntz/InitLevel.cpp	1		0	0022d4d341f6	auto:sign-test	
-operand(<=):c:InitLevel.cpp@S@CSetInfo@F@GetRezString#@len	operand(<=)	operand(<=) GetRezString::len	i32	8	1	src/Gruntz/InitLevel.cpp	1		0	6deaa26600ee	pending	
-return:c:@S@CInitLevel@F@Init#I#	return	return CInitLevel::Init(i32)	i32	0	1	src/Gruntz/InitLevel.cpp	1		0	32697a75f2c3	pending	
-return:c:@S@CInitLevel@F@InitLevel1#	return	return CInitLevel::InitLevel1()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	fec3912ece0e	pending	
-return:c:@S@CInitLevel@F@InitLevel10#	return	return CInitLevel::InitLevel10()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	fbcc06fd1916	pending	
-return:c:@S@CInitLevel@F@InitLevel11#	return	return CInitLevel::InitLevel11()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	8d6d900bceab	pending	
-return:c:@S@CInitLevel@F@InitLevel12#	return	return CInitLevel::InitLevel12()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	9777f7a01aa8	pending	
-return:c:@S@CInitLevel@F@InitLevel13#	return	return CInitLevel::InitLevel13()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	c4ba85b98db5	pending	
-return:c:@S@CInitLevel@F@InitLevel14#	return	return CInitLevel::InitLevel14()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	8a3d26eab7c8	pending	
-return:c:@S@CInitLevel@F@InitLevel15#	return	return CInitLevel::InitLevel15()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	92f360b84d3c	pending	
-return:c:@S@CInitLevel@F@InitLevel16#	return	return CInitLevel::InitLevel16()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	3858d75916c4	pending	
-return:c:@S@CInitLevel@F@InitLevel17#	return	return CInitLevel::InitLevel17()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	5499d8dd122a	pending	
-return:c:@S@CInitLevel@F@InitLevel18#	return	return CInitLevel::InitLevel18()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	127974896ffc	pending	
-return:c:@S@CInitLevel@F@InitLevel19#	return	return CInitLevel::InitLevel19()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	bfde8cf5de2c	pending	
-return:c:@S@CInitLevel@F@InitLevel2#	return	return CInitLevel::InitLevel2()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	c0f6502a4397	pending	
-return:c:@S@CInitLevel@F@InitLevel20#	return	return CInitLevel::InitLevel20()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	88a790e1986f	pending	
-return:c:@S@CInitLevel@F@InitLevel21#	return	return CInitLevel::InitLevel21()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	57bab7047387	pending	
-return:c:@S@CInitLevel@F@InitLevel22#	return	return CInitLevel::InitLevel22()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	dfc4bec93a05	pending	
-return:c:@S@CInitLevel@F@InitLevel23#	return	return CInitLevel::InitLevel23()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	98a4a0668f88	pending	
-return:c:@S@CInitLevel@F@InitLevel24#	return	return CInitLevel::InitLevel24()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	0f483d06b1c0	pending	
-return:c:@S@CInitLevel@F@InitLevel25#	return	return CInitLevel::InitLevel25()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	497ecc7d27b2	pending	
-return:c:@S@CInitLevel@F@InitLevel26#	return	return CInitLevel::InitLevel26()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	569d6233c567	pending	
-return:c:@S@CInitLevel@F@InitLevel27#	return	return CInitLevel::InitLevel27()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	993579a590f4	pending	
-return:c:@S@CInitLevel@F@InitLevel28#	return	return CInitLevel::InitLevel28()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	17d30c175385	pending	
-return:c:@S@CInitLevel@F@InitLevel29#	return	return CInitLevel::InitLevel29()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	786f10e1d26f	pending	
-return:c:@S@CInitLevel@F@InitLevel3#	return	return CInitLevel::InitLevel3()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	5de664744d38	pending	
-return:c:@S@CInitLevel@F@InitLevel30#	return	return CInitLevel::InitLevel30()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	5548f92d22f6	pending	
-return:c:@S@CInitLevel@F@InitLevel31#	return	return CInitLevel::InitLevel31()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	fea81632bc5b	pending	
-return:c:@S@CInitLevel@F@InitLevel32#	return	return CInitLevel::InitLevel32()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	a0828548429c	pending	
-return:c:@S@CInitLevel@F@InitLevel33#	return	return CInitLevel::InitLevel33()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	c12edc0cc9be	pending	
-return:c:@S@CInitLevel@F@InitLevel34#	return	return CInitLevel::InitLevel34()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	d1ec5595b283	pending	
-return:c:@S@CInitLevel@F@InitLevel35#	return	return CInitLevel::InitLevel35()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	89fe41b09e32	pending	
-return:c:@S@CInitLevel@F@InitLevel36#	return	return CInitLevel::InitLevel36()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	697500ff22a8	pending	
-return:c:@S@CInitLevel@F@InitLevel37#	return	return CInitLevel::InitLevel37()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	2887cc522e6b	pending	
-return:c:@S@CInitLevel@F@InitLevel38#	return	return CInitLevel::InitLevel38()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	8a510e7d78c3	pending	
-return:c:@S@CInitLevel@F@InitLevel39#	return	return CInitLevel::InitLevel39()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	7c5d8789628e	pending	
-return:c:@S@CInitLevel@F@InitLevel4#	return	return CInitLevel::InitLevel4()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	9e0d8cb85a6f	pending	
-return:c:@S@CInitLevel@F@InitLevel40#	return	return CInitLevel::InitLevel40()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	6d72407c8566	pending	
-return:c:@S@CInitLevel@F@InitLevel5#	return	return CInitLevel::InitLevel5()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	79852ca14b8c	pending	
-return:c:@S@CInitLevel@F@InitLevel6#	return	return CInitLevel::InitLevel6()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	dc9e9f8282e4	pending	
-return:c:@S@CInitLevel@F@InitLevel7#	return	return CInitLevel::InitLevel7()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	23a08f60aa86	pending	
-return:c:@S@CInitLevel@F@InitLevel8#	return	return CInitLevel::InitLevel8()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	023de03ad06d	pending	
-return:c:@S@CInitLevel@F@InitLevel9#	return	return CInitLevel::InitLevel9()	i32	1	1	src/Gruntz/InitLevel.cpp	1		0	ccea582d52c5	pending	
-return:c:@S@CInitLevel@F@LoadObjectAnis#*$@S@CWap#*$@S@CRezDir#	return	return CInitLevel::LoadObjectAnis(CWap *, CRezDir *)	i32	0,1	4	src/Gruntz/InitLevel.cpp	1		0	cf58d1a442c8	pending	
-return:c:@S@CInitLevel@F@LoadObjectImages#*$@S@CWap#*$@S@CRezDir#	return	return CInitLevel::LoadObjectImages(CWap *, CRezDir *)	i32	0,1	4	src/Gruntz/InitLevel.cpp	1		0	9c1aa5e810f6	pending	
-return:c:@S@CInitLevel@F@LoadObjectResources#*$@S@CWap#*$@S@CRezDir#	return	return CInitLevel::LoadObjectResources(CWap *, CRezDir *)	i32	0,1	2	src/Gruntz/InitLevel.cpp	1		0	6b46f8aaa76c	pending	
-return:c:@S@CInitLevel@F@LoadObjectSounds#*$@S@CWap#*$@S@CRezDir#	return	return CInitLevel::LoadObjectSounds(CWap *, CRezDir *)	i32	0,1	4	src/Gruntz/InitLevel.cpp	1		0	6fadf9674932	pending	
-value:c:@F@strncmp	value	value strncmp(const char *, const char *, size_t)	int	0	13	src/Gruntz/InitLevel.cpp	4		0	c5129ef7236a	auto:zero-count-compare	
-value:c:@S@CInitLevel@F@Init#I#	value	value CInitLevel::Init(i32)	i32	0	1	src/Gruntz/InitLevel.cpp	1		0	396c0a832feb	pending	
-value:c:@S@CInitLevel@FI@m_currentLevelIndex	value	value CInitLevel::m_currentLevelIndex	i32	0	2	src/Gruntz/InitLevel.cpp	1		0	ec6185022c69	pending	
-value:c:InitLevel.cpp@S@CInitLevel@F@Init#I#@result	value	value Init::result	i32	0	1	src/Gruntz/InitLevel.cpp	1		0	395e8d3cf7db	auto:local-zero-init	
+extent:c:InitLevel.cpp@S@CInitLevel@F@LoadObjectAnis#*$@S@CWap#*$@S@CRezDir#@resourcePath	extent	extent LoadObjectAnis::resourcePath	char[128]	128	1	src/Gruntz/InitLevel.cpp	1		0	9b7cd0d69c4e	count/size	length of a path buffer
+extent:c:InitLevel.cpp@S@CInitLevel@F@LoadObjectImages#*$@S@CWap#*$@S@CRezDir#@resourcePath	extent	extent LoadObjectImages::resourcePath	char[128]	128	1	src/Gruntz/InitLevel.cpp	1		0	319eedadaf2f	count/size	length of a path buffer
+extent:c:InitLevel.cpp@S@CInitLevel@F@LoadObjectSounds#*$@S@CWap#*$@S@CRezDir#@resourcePath	extent	extent LoadObjectSounds::resourcePath	char[128]	128	1	src/Gruntz/InitLevel.cpp	1		0	40107a16451c	count/size	length of a path buffer
+value:c:@S@CInitLevel@F@Init#I#	value	value CInitLevel::Init(i32)	b32	0	1	src/Gruntz/InitLevel.cpp	1		0	396c0a832feb	keep	zero is the number: an empty count, mask, clock or result test
+value:c:@S@CInitLevel@FI@m_currentLevelIndex	value	value CInitLevel::m_currentLevelIndex	i32	0	2	src/Gruntz/InitLevel.cpp	1		0	ec6185022c69	keep	zero is the number: an empty count, mask, clock or result test
 value:c:InitLevel.cpp@S@CSetInfo@F@GetRezString#@len	value	value GetRezString::len	i32	0	1	src/Gruntz/InitLevel.cpp	1		0	2184effda7a6	auto:zero-count-compare	
 operand(>=):c:InputDeviceConfig.cpp@F@PopulateInputDeviceCombo#*$@S@HWND__#I#I#@selIndex	operand(>=)	operand(>=) PopulateInputDeviceCombo::selIndex	i32	0	1	src/Gruntz/InputDeviceConfig.cpp	1		0	6a277f21ebb5	auto:sign-test	
 return:c:@F@PopulateInputDeviceCombo#*$@S@HWND__#I#I#	return	return PopulateInputDeviceCombo(HWND, i32, i32)	i32	0,1	3	src/Gruntz/InputDeviceConfig.cpp	1		0	5869ac3e7f7b	pending	
 value:c:InputDeviceConfig.cpp@F@PopulateInputDeviceCombo#*$@S@HWND__#I#I#@i	value	value PopulateInputDeviceCombo::i	i32	0	1	src/Gruntz/InputDeviceConfig.cpp	1		0	368763134781	auto:local-zero-init	
 value:c:InputDeviceConfig.cpp@S@CInputConfig@F@GetInputDeviceName#I#@uppercase	value	value GetInputDeviceName::uppercase	i32	0	1	src/Gruntz/InputDeviceConfig.cpp	1		0	0ea89d1c38ae	pending	
-extent:c:LevelPreview.cpp@S@CPreviewState@F@ShowNextPreviewScreen#@resourceKey	extent	extent ShowNextPreviewScreen::resourceKey	char[64]	64	1	src/Gruntz/LevelPreview.cpp	1		0	698a6d82bdf4	pending	
-return:c:@S@CPreviewState@F@Init#*$@S@CGruntzMgr#I#I#	return	return CPreviewState::Init(CGruntzMgr *, i32, i32)	i32	0,1	3	src/Gruntz/LevelPreview.cpp	1		0	945a321177c1	pending	
-return:c:@S@CPreviewState@F@OnEnter#I#	return	return CPreviewState::OnEnter(i32)	i32	1	1	src/Gruntz/LevelPreview.cpp	1		0	0b6793ff5e25	pending	
-return:c:@S@CPreviewState@F@OnExit#I#	return	return CPreviewState::OnExit(i32)	i32	1	1	src/Gruntz/LevelPreview.cpp	1		0	be4e50f5a834	pending	
-return:c:@S@CPreviewState@F@OnKeyDown#I#L#	return	return CPreviewState::OnKeyDown(i32, long)	i32	1	1	src/Gruntz/LevelPreview.cpp	1		0	02a6e845717c	pending	
-return:c:@S@CPreviewState@F@OnLButtonDown#s#I#I#	return	return CPreviewState::OnLButtonDown(u16, i32, i32)	i32	1	1	src/Gruntz/LevelPreview.cpp	1		0	6b73c674c337	pending	
-return:c:@S@CPreviewState@F@OnRebuild#	return	return CPreviewState::OnRebuild()	i32	0	1	src/Gruntz/LevelPreview.cpp	1		0	af7574b5e02f	pending	
-return:c:@S@CPreviewState@F@OnRestore#	return	return CPreviewState::OnRestore()	i32	0	1	src/Gruntz/LevelPreview.cpp	1		0	8097b35e4d19	pending	
-return:c:@S@CPreviewState@F@OnUpdate#	return	return CPreviewState::OnUpdate()	i32	0,1	2	src/Gruntz/LevelPreview.cpp	1		0	d381c1071c80	pending	
-value:c:@S@CDisplayBuffers@F@RestoreLostSurfaces#	value	value CDisplayBuffers::RestoreLostSurfaces()	i32	0	1	src/Gruntz/LevelPreview.cpp	1		0	10e6d1dc2faf	named	tested as a boolean; the result should be b32
-value:c:@S@CPreviewState@F@OnRestore#	value	value CPreviewState::OnRestore()	i32	0	1	src/Gruntz/LevelPreview.cpp	1		0	15d53385828e	pending	
-value:c:@S@CPreviewState@FI@m_nextPreviewIndex	value	value CPreviewState::m_nextPreviewIndex	i32	0	1	src/Gruntz/LevelPreview.cpp	1		0	a64c83ca87ef	pending	
-value:c:@S@CPreviewState@FI@m_nextPreviewIndex/via:+[1]	value	value CPreviewState::m_nextPreviewIndex via +[1]	i32	1	1	src/Gruntz/LevelPreview.cpp	1		0	6092aed2579e	pending	
-value:c:@S@CPreviewState@FI@m_previewCountdownMs	value	value CPreviewState::m_previewCountdownMs	u32	0,60000	3	src/Gruntz/LevelPreview.cpp	1		0	0bfebab5a934	pending	
-value:c:@S@CState@F@Init#*$@S@CGruntzMgr#I#I#	value	value CState::Init(CGruntzMgr *, i32, i32)	i32	0	1	src/Gruntz/LevelPreview.cpp	1		0	5f51bd8ff2f3	pending	reopened (was named; changed: sites) the result is b32 and tested as a boolean
-value:c:@S@CState@F@IsValid#	value	value CState::IsValid()	i32	0	2	src/Gruntz/LevelPreview.cpp	2		0	75cdc6b4c263	keep	boolean, b32 true/false; tested with ! here
-value:c:@S@CState@F@LoadScreen#*1C#I#I#I#I#I#	value	value CState::LoadScreen(const char *, i32, i32, i32, i32, b32)	i32	0	1	src/Gruntz/LevelPreview.cpp	1		0	6176cbc15e06	pending	reopened (was named; changed: sites) renamed from value CState::LoadTitlePage(const char *, i32, i32, i32, i32, b32). the result is b32 and tested as a boolean
-value:c:LevelPreview.cpp@S@CPreviewState@F@OnRebuild#@result	value	value OnRebuild::result	i32	0	4	src/Gruntz/LevelPreview.cpp	1		0	60313bb3bed7	pending	
-value:c:LevelPreview.cpp@S@CPreviewState@F@OnRestore#@result	value	value OnRestore::result	i32	0	4	src/Gruntz/LevelPreview.cpp	1		0	5dcac414ba6f	pending	
+extent:c:LevelPreview.cpp@S@CPreviewState@F@ShowNextPreviewScreen#@resourceKey	extent	extent ShowNextPreviewScreen::resourceKey	char[64]	64	1	src/Gruntz/LevelPreview.cpp	1		0	698a6d82bdf4	count/size	length of a key buffer
+value:c:@S@CPreviewState@FI@m_nextPreviewIndex	value	value CPreviewState::m_nextPreviewIndex	i32	0	1	src/Gruntz/LevelPreview.cpp	1		0	a64c83ca87ef	keep	zero is the number: an empty count, mask, clock or result test
+value:c:@S@CPreviewState@FI@m_previewCountdownMs	value	value CPreviewState::m_previewCountdownMs	u32	0	1	src/Gruntz/LevelPreview.cpp	1		1	b7a5a0a3b171	keep	zero is the number: an empty count, mask, clock or result test
+value:c:LevelPreview.cpp@S@CPreviewState@F@OnRebuild#@presented	value	value OnRebuild::presented	b32	0	4	src/Gruntz/LevelPreview.cpp	1		0	efb9864c671b	keep	position, unused arguments of LoadScreen
+value:c:LevelPreview.cpp@S@CPreviewState@F@OnRestore#@presented	value	value OnRestore::presented	b32	0	4	src/Gruntz/LevelPreview.cpp	1		0	73399a533e38	keep	position, unused arguments of LoadScreen
 call:c:@S@CImage@F@RenderFrame#*$@S@CVirtPage#I#I#I#:argument:2/via:-[1]	call	call CImage::RenderFrame(CVirtPage *, i32, i32, i32):argument:2 via -[1]	i32	16,34	2	src/Gruntz/LevelTimer.cpp	1		0	2013a588cdf4	pending	
 call:c:@S@CImageSet@F@GetAt#I#:argument:1	call	call CImageSet::GetAt(i32):argument:1	i32	1,2,3,10,11	8	src/Gruntz/LevelTimer.cpp	2	WARLORD_HEAD_FRAME_OUT=2;WARLORD_HEAD_FRAME_VIEWED_BACKGROUND=3	7	23df2cb880f5	pending	
 nodest:LevelTimer.cpp:AddTime(i32, i32):comparison-or-bound	nodest	AddTime(i32, i32): comparison-or-bound		59,99	2	src/Gruntz/LevelTimer.cpp	1		0	c34f2b3d8a21	pending	
@@ -4142,62 +3996,42 @@ value:c:@S@CMenuTree@F@AddPage#*$@S@CMenuPage#	value	value CMenuTree::AddPage(CM
 value:c:@S@CSaveMgr@F@CheckMagic#	value	value CSaveMgr::CheckMagic()	b32	0	1	src/Gruntz/MainMenuBuilder.cpp	1		0	c35b3a644e42	auto:proven-replacement	
 value:c:@g_menuTextRect	value	value g_menuTextRect	CRect	5,453,478,635	4	src/Gruntz/MainMenuBuilder.cpp	1		0	bdec5047ebd4	pending	
 return:c:@F@SerializeScrollState#*$@S@CArchiver#$@E@SerialMode#$@E@LogicTypeId#I#	return	return SerializeScrollState(CArchiver *, SerialMode, LogicTypeId, i32)	i32	0,1	2	src/Gruntz/MapLogic.cpp	1		0	279160015f29	pending	
-call:c:@S@CClosedList@F@Allocate#i#:argument:1/via:*[1]	call	call CClosedList::Allocate(u32):argument:1 via *[1]	u32	5	1	src/Gruntz/MapMgr.cpp	1		0	4c25a26c1a0a	pending	
-call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:2	call	call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, i32):argument:2	i32	0,1	5	src/Gruntz/MapMgr.cpp	1		0	1436ff1962d4	pending	
-call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:2/via:UNARY_OPERATOR	call	call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, i32):argument:2 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/MapMgr.cpp	1		0	07cc817d6741	pending	
-call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:3	call	call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, i32):argument:3	i32	0,1	5	src/Gruntz/MapMgr.cpp	1		0	3e0ac4e20c74	pending	
-call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:3/via:UNARY_OPERATOR	call	call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, i32):argument:3 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/MapMgr.cpp	1		0	76feb129d376	pending	
-call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:4	call	call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, i32):argument:4	i32	2,3	8	src/Gruntz/MapMgr.cpp	1		0	637dfeaa626d	pending	
-call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:5	call	call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, i32):argument:5	i32	0,1	8	src/Gruntz/MapMgr.cpp	1		0	e46b41936ea4	pending	
-call:c:@S@CMapMgr@F@UnlinkClosedNode#*$@S@BrickzNode#I#:argument:2	call	call CMapMgr::UnlinkClosedNode(BrickzNode *, i32):argument:2	i32	0,1	3	src/Gruntz/MapMgr.cpp	1		0	fe23953d37a0	pending	
-call:c:@S@CPathList@F@Allocate#i#:argument:1/via:*[1]	call	call CPathList::Allocate(u32):argument:1 via *[1]	u32	5	1	src/Gruntz/MapMgr.cpp	1		0	a28119cf7553	pending	
-index:c:@S@CClosedList@FI@m_freeList/via:-[1]	index	index CClosedList::m_freeList via -[1]		1	1	src/Gruntz/MapMgr.cpp	1		0	e9ea1b420908	pending	
-index:c:@S@CPathList@FI@m_freeList/via:-[1]	index	index CPathList::m_freeList via -[1]		1	1	src/Gruntz/MapMgr.cpp	1		0	9bc6a030ef29	pending	
-nodest:MapMgr.cpp:ExpandNeighbor(BrickzNode *, i32, i32, i32, i32):trivial-function-literal	nodest	ExpandNeighbor(BrickzNode *, i32, i32, i32, i32): trivial-function-literal		0	11	src/Gruntz/MapMgr.cpp	1		0	00ecab346944	pending	
-nodest:MapMgr.cpp:FindPath(i32, i32, i32, i32, CPtrList *, i32, i32, i32):trivial-function-literal	nodest	FindPath(i32, i32, i32, i32, CPtrList *, i32, i32, i32): trivial-function-literal		0	2	src/Gruntz/MapMgr.cpp	1		0	7e04a26ecd98	pending	
+call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:2	call	call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, b32):argument:2	i32	0,1	5	src/Gruntz/MapMgr.cpp	1		0	1436ff1962d4	keep	one step of the eight directions
+call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:2/via:UNARY_OPERATOR	call	call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, b32):argument:2 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/MapMgr.cpp	1		0	07cc817d6741	keep	one step of the eight directions
+call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:3	call	call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, b32):argument:3	i32	0,1	5	src/Gruntz/MapMgr.cpp	1		0	3e0ac4e20c74	keep	one step of the eight directions
+call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:3/via:UNARY_OPERATOR	call	call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, b32):argument:3 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/MapMgr.cpp	1		0	76feb129d376	keep	one step of the eight directions
+index:c:@S@CClosedList@FI@m_freeList/via:-[1]	index	index CClosedList::m_freeList via -[1]		1	1	src/Gruntz/MapMgr.cpp	1		0	e9ea1b420908	arithmetic	last record of the block
+index:c:@S@CPathList@FI@m_freeList/via:-[1]	index	index CPathList::m_freeList via -[1]		1	1	src/Gruntz/MapMgr.cpp	1		0	9bc6a030ef29	arithmetic	last record of the block
+nodest:MapMgr.cpp:ExpandNeighbor(BrickzNode *, i32, i32, i32, b32):trivial-function-literal	nodest	ExpandNeighbor(BrickzNode *, i32, i32, i32, b32): trivial-function-literal		0	11	src/Gruntz/MapMgr.cpp	1		0	4a3c5260fe91	keep	test of a bit mask
+nodest:MapMgr.cpp:FindPath(i32, i32, i32, i32, CPtrList *, i32, i32, i32):trivial-function-literal	nodest	FindPath(i32, i32, i32, i32, CPtrList *, i32, i32, i32): trivial-function-literal		0	2	src/Gruntz/MapMgr.cpp	1		0	7e04a26ecd98	keep	test of a bit mask
 operand(<):c:MapMgr.cpp@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#@dx	operand(<)	operand(<) ExpandNeighbor::dx	i32	0	2	src/Gruntz/MapMgr.cpp	1		0	525210729002	auto:sign-test	
 operand(<):c:MapMgr.cpp@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#@dy	operand(<)	operand(<) ExpandNeighbor::dy	i32	0	2	src/Gruntz/MapMgr.cpp	1		0	e3e274b754a3	auto:sign-test	
 operand(>):c:MapMgr.cpp@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#@dx	operand(>)	operand(>) ExpandNeighbor::dx	i32	0	2	src/Gruntz/MapMgr.cpp	1		0	388274da1436	auto:sign-test	
 operand(>):c:MapMgr.cpp@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#@dy	operand(>)	operand(>) ExpandNeighbor::dy	i32	0	2	src/Gruntz/MapMgr.cpp	1		0	920d9dc4481c	auto:sign-test	
-return:c:@S@CClosedList@F@Allocate#i#	return	return CClosedList::Allocate(u32)	i32	0,1	2	src/Gruntz/MapMgr.cpp	1		0	8fee18bc6df8	pending	
-return:c:@S@CMapMgr@F@AllocGrid#I#I#*Fv()#	return	return CMapMgr::AllocGrid(i32, i32, void (*)())	i32	0,1	5	src/Gruntz/MapMgr.cpp	1		0	12b3a607516b	pending	
-return:c:@S@CMapMgr@F@Archive#*$@S@CArchiver#I#i#L#	return	return CMapMgr::Archive(CArchiver *, i32, u32, long)	i32	0,1	4	src/Gruntz/MapMgr.cpp	1		0	d9741a26321c	pending	
-return:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#	return	return CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, i32)	i32	0,1	14	src/Gruntz/MapMgr.cpp	1		0	c5228cf4e384	pending	
-return:c:@S@CMapMgr@F@FindPath#I#I#I#I#*$@S@CPtrList#I#I#I#	return	return CMapMgr::FindPath(i32, i32, i32, i32, CPtrList *, i32, i32, i32)	i32	0,1	7	src/Gruntz/MapMgr.cpp	1		0	baa40db7905f	pending	
-return:c:@S@CMapMgr@F@InsertOpenNode#*$@S@BrickzNode#	return	return CMapMgr::InsertOpenNode(BrickzNode *)	i32	1	4	src/Gruntz/MapMgr.cpp	1		0	c5bc86795e71	pending	
-return:c:@S@CMapMgr@F@Load#*$@S@CArchiver#	return	return CMapMgr::Load(CArchiver *)	i32	0,1	2	src/Gruntz/MapMgr.cpp	1		0	c71a37243b87	pending	
-return:c:@S@CMapMgr@F@Save#*$@S@CArchiver#	return	return CMapMgr::Save(CArchiver *)	i32	0,1	2	src/Gruntz/MapMgr.cpp	1		0	c55d313cda09	pending	
-return:c:@S@CPathList@F@Allocate#i#	return	return CPathList::Allocate(u32)	i32	0,1	2	src/Gruntz/MapMgr.cpp	1		0	9e336ac2d209	pending	
-value:c:@S@BrickzCell@FI@m_count	value	value BrickzCell::m_count	i32	0	2	src/Gruntz/MapMgr.cpp	1		0	7341e2bcf28e	pending	
+value:c:@S@BrickzCell@FI@m_count	value	value BrickzCell::m_count	i32	0	2	src/Gruntz/MapMgr.cpp	1		0	7341e2bcf28e	keep	zero is the number: an empty count, mask, clock or result test
 value:c:@S@BrickzCellNode@FI@m_cellPrev/via:-[1]	value	value BrickzCellNode::m_cellPrev via -[1]	BrickzCellNode *	1	1	src/Gruntz/MapMgr.cpp	1		0	050fa9252c2b	auto:pointer-arithmetic	
-value:c:@S@BrickzNode@FI@m_gCost	value	value BrickzNode::m_gCost	i32	0	1	src/Gruntz/MapMgr.cpp	1		0	ddf46e9bef1f	pending	
+value:c:@S@BrickzNode@FI@m_gCost	value	value BrickzNode::m_gCost	i32	0	1	src/Gruntz/MapMgr.cpp	1		0	ddf46e9bef1f	keep	zero is the number: an empty count, mask, clock or result test
 value:c:@S@BrickzNode@FI@m_openPrev/via:-[1]	value	value BrickzNode::m_openPrev via -[1]	BrickzNode *	1	1	src/Gruntz/MapMgr.cpp	1		0	db88688e8267	auto:pointer-arithmetic	
-value:c:@S@CClosedList@F@Allocate#i#	value	value CClosedList::Allocate(u32)	i32	0	1	src/Gruntz/MapMgr.cpp	1		0	9e3f3ed42410	pending	
-value:c:@S@CMapMgr@F@Load#*$@S@CArchiver#	value	value CMapMgr::Load(CArchiver *)	i32	0	1	src/Gruntz/MapMgr.cpp	1		0	63f751067551	pending	
-value:c:@S@CMapMgr@F@Save#*$@S@CArchiver#	value	value CMapMgr::Save(CArchiver *)	i32	0	1	src/Gruntz/MapMgr.cpp	1		0	54cdae8405e1	pending	
-value:c:@S@CMapMgr@FI@m_blockedMask/via:UNARY_OPERATOR	value	value CMapMgr::m_blockedMask via UNARY_OPERATOR	i32	-1	1	src/Gruntz/MapMgr.cpp	1		0	6b1b5244ffca	pending	
-value:c:@S@CMapMgr@FI@m_diagonalMask	value	value CMapMgr::m_diagonalMask	i32	0	2	src/Gruntz/MapMgr.cpp	1		0	781a927b06fd	pending	
-value:c:@S@CMapMgr@FI@m_height	value	value CMapMgr::m_height	u32	0	2	src/Gruntz/MapMgr.cpp	1		0	648287f8516e	pending	
-value:c:@S@CMapMgr@FI@m_reserved1c	value	value CMapMgr::m_reserved1c	i32	0	2	src/Gruntz/MapMgr.cpp	1		0	1bf471d034d3	pending	
-value:c:@S@CMapMgr@FI@m_width	value	value CMapMgr::m_width	u32	0	2	src/Gruntz/MapMgr.cpp	1		0	ca7ab0c512d4	pending	
-value:c:@S@CPathList@F@Allocate#i#	value	value CPathList::Allocate(u32)	i32	0	1	src/Gruntz/MapMgr.cpp	1		0	011ab3f76e6b	pending	
-value:c:MapMgr.cpp@S@CClosedList@F@Allocate#i#@i	value	value Allocate::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	43b64e92d423	auto:local-zero-init	
-value:c:MapMgr.cpp@S@CClosedList@F@Allocate#i#@next/via:+[1]	value	value Allocate::next via +[1]	BrickzCellNode *	1	1	src/Gruntz/MapMgr.cpp	1		0	ee22c20f951d	auto:pointer-arithmetic	
-value:c:MapMgr.cpp@S@CMapMgr@F@AllocGrid#I#I#*Fv()#@i	value	value AllocGrid::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	81ff9cc18f2d	auto:loop-counter	
-value:c:MapMgr.cpp@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#@diagonal	value	value ExpandNeighbor::diagonal	i32	0	1	src/Gruntz/MapMgr.cpp	1		0	c5317e461ea0	pending	
-value:c:MapMgr.cpp@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#@h/via:*[1]	value	value ExpandNeighbor::h via *[1]	i32	2	1	src/Gruntz/MapMgr.cpp	1		0	cf9e732d2e84	pending	
+value:c:@S@CClosedList@FI@m_count	value	value CClosedList::m_count	u32	0	2	src/Gruntz/MapMgr.cpp	1		0	6097f50d4754	keep	zero is the number: an empty count, mask, clock or result test
+value:c:@S@CMapMgr@FI@m_blockedMask/via:UNARY_OPERATOR	value	value CMapMgr::m_blockedMask via UNARY_OPERATOR	i32	-1	1	src/Gruntz/MapMgr.cpp	1		0	6b1b5244ffca	keep	every flag blocks
+value:c:@S@CMapMgr@FI@m_diagonalMask	value	value CMapMgr::m_diagonalMask	i32	0	2	src/Gruntz/MapMgr.cpp	1		0	781a927b06fd	keep	zero is the number: an empty count, mask, clock or result test
+value:c:@S@CMapMgr@FI@m_height	value	value CMapMgr::m_height	u32	0	2	src/Gruntz/MapMgr.cpp	1		0	648287f8516e	keep	zero is the number: an empty count, mask, clock or result test
+value:c:@S@CMapMgr@FI@m_unused	value	value CMapMgr::m_unused	i32	0	2	src/Gruntz/MapMgr.cpp	1		0	9ccd61e57161	keep	zero is the number: an empty count, mask, clock or result test
+value:c:@S@CMapMgr@FI@m_width	value	value CMapMgr::m_width	u32	0	2	src/Gruntz/MapMgr.cpp	1		0	ca7ab0c512d4	keep	zero is the number: an empty count, mask, clock or result test
+value:c:@S@CPathList@FI@m_count	value	value CPathList::m_count	u32	0	2	src/Gruntz/MapMgr.cpp	1		0	82710a48080b	keep	zero is the number: an empty count, mask, clock or result test
+value:c:MapMgr.cpp@S@CClosedList@F@Init#l#@i	value	value Init::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	45b27b895524	auto:local-zero-init	
+value:c:MapMgr.cpp@S@CClosedList@F@Init#l#@next/via:+[1]	value	value Init::next via +[1]	BrickzCellNode *	1	1	src/Gruntz/MapMgr.cpp	1		0	e0c6f9bccbac	auto:pointer-arithmetic	
+value:c:MapMgr.cpp@S@CMapMgr@F@AllocGrid#l#l#*Fv()#@i	value	value AllocGrid::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	db6d9493172a	auto:loop-counter	
+value:c:MapMgr.cpp@S@CMapMgr@F@DeleteClosed#@i	value	value DeleteClosed::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	645c8c92b7c6	auto:loop-counter	
 value:c:MapMgr.cpp@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#@horizontalNeighbor/via:+[1]	value	value ExpandNeighbor::horizontalNeighbor via +[1]	BrickzCell *	1	2	src/Gruntz/MapMgr.cpp	1		0	38dbc8f19b2c	auto:pointer-arithmetic	
 value:c:MapMgr.cpp@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#@horizontalNeighbor/via:-[1]	value	value ExpandNeighbor::horizontalNeighbor via -[1]	BrickzCell *	1	2	src/Gruntz/MapMgr.cpp	1		0	ee4eeb444626	auto:pointer-arithmetic	
-value:c:MapMgr.cpp@S@CMapMgr@F@FindPath#I#I#I#I#*$@S@CPtrList#I#I#I#@h/via:*[1]	value	value FindPath::h via *[1]	i32	2	1	src/Gruntz/MapMgr.cpp	1		0	4b6cc6bcc338	pending	
 value:c:MapMgr.cpp@S@CMapMgr@F@FindPath#I#I#I#I#*$@S@CPtrList#I#I#I#@i	value	value FindPath::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	6544cb40c213	auto:loop-counter	
 value:c:MapMgr.cpp@S@CMapMgr@F@Load#*$@S@CArchiver#@i	value	value Load::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	2781a0b0b5f3	auto:loop-counter	
 value:c:MapMgr.cpp@S@CMapMgr@F@Load#*$@S@CArchiver#@j	value	value Load::j	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	1a4a08793ce4	auto:loop-counter	
-value:c:MapMgr.cpp@S@CMapMgr@F@RecycleClosedNodes#@i	value	value RecycleClosedNodes::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	0a6926f7fa51	auto:loop-counter	
 value:c:MapMgr.cpp@S@CMapMgr@F@Save#*$@S@CArchiver#@i	value	value Save::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	00ea74233263	auto:loop-counter	
 value:c:MapMgr.cpp@S@CMapMgr@F@Save#*$@S@CArchiver#@j	value	value Save::j	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	4bc66169f270	auto:loop-counter	
-value:c:MapMgr.cpp@S@CMapMgr@F@UnlinkClosedNode#*$@S@BrickzNode#I#@recycleSearchNode	value	value UnlinkClosedNode::recycleSearchNode	i32	0	1	src/Gruntz/MapMgr.cpp	1		0	4a4e0548bd07	pending	
-value:c:MapMgr.cpp@S@CPathList@F@Allocate#i#@i	value	value Allocate::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	33f912ff2d57	auto:local-zero-init	
-value:c:MapMgr.cpp@S@CPathList@F@Allocate#i#@next/via:+[1]	value	value Allocate::next via +[1]	BrickzNode *	1	1	src/Gruntz/MapMgr.cpp	1		0	7140c9955ff3	auto:pointer-arithmetic	
+value:c:MapMgr.cpp@S@CPathList@F@Init#l#@i	value	value Init::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	7460560b21f6	auto:local-zero-init	
+value:c:MapMgr.cpp@S@CPathList@F@Init#l#@next/via:+[1]	value	value Init::next via +[1]	BrickzNode *	1	1	src/Gruntz/MapMgr.cpp	1		0	1dbc5f0ed0ea	auto:pointer-arithmetic	
 extent:c:MenuItem.cpp@S@CAnimatedMenuItem@F@Init#*$@S@CMenuPage#*1C#S2_#I#S2_#I#@imageSetName	extent	extent Init::imageSetName	char[128]	128	1	src/Gruntz/MenuItem.cpp	1		0	7e7a13c2dd0b	count/size	a local text buffer, now written in decimal
 return:c:@S@CAnimatedMenuItem@F@GetFrameHeight#	return	return CAnimatedMenuItem::GetFrameHeight()	i32	0	1	src/Gruntz/MenuItem.cpp	1		0	006458f93792	keep	0 pixels without a frame
 return:c:@S@CAnimatedMenuItem@F@GetFrameWidth#	return	return CAnimatedMenuItem::GetFrameWidth()	i32	0	1	src/Gruntz/MenuItem.cpp	1		0	701ce9a9ebe4	keep	0 pixels without a frame
@@ -4237,229 +4071,205 @@ value:c:MenuTree.cpp@S@CMenuTree@F@DrawFocusCursors#*$@S@CVirtPage#*$@S@CMenuIte
 value:c:MenuTree.cpp@S@CMenuTree@F@DrawFocusCursors#*$@S@CVirtPage#*$@S@CMenuItem#I#I#@cursorX/via:+[0]/-[0]/UNARY_OPERATOR//[1]	value	value DrawFocusCursors::cursorX via +[0]/-[0]/UNARY_OPERATOR//[1]	i32	2	1	src/Gruntz/MenuTree.cpp	1		0	e9bac75b6579	arithmetic	half of a width or height
 call:c:@S@CGruntMgr@F@HandleTargetSelection#I#I#I#I#I#$@E@TargetSelectionKind#I#:argument:5	call	call CGruntMgr::HandleTargetSelection(i32, i32, i32, i32, b32, TargetSelectionKind, b32):argument:5	b32	0	1	src/Gruntz/MiniMap.cpp	1		0	0e5e3c9f6229	auto:proven-replacement	reopened (was named; changed: sites) b32 unusedFromPointer: true/false in this lane; Play.cpp and Minimap.cpp still pass 0/1
 call:c:@S@CGruntMgr@F@HandleTargetSelection#I#I#I#I#I#$@E@TargetSelectionKind#I#:argument:7	call	call CGruntMgr::HandleTargetSelection(i32, i32, i32, i32, b32, TargetSelectionKind, b32):argument:7	b32	1	1	src/Gruntz/MiniMap.cpp	1		0	67ada0045cef	auto:proven-replacement	reopened (was named; changed: sites) b32 showCursor: true/false in this lane; Play.cpp and Minimap.cpp still pass 1
-call:c:@S@CMiniMap@F@SetTileColors#l#l#s#:argument:1	call	call CMiniMap::SetTileColors(unsigned long, unsigned long, u16):argument:1	unsigned long	1,9,17,39,40,77,92,102,104,114,116,117,+35	322	src/Gruntz/MiniMap.cpp	1		0	7c33975419eb	pending	
-call:c:@S@CMiniMap@F@SetTileColors#l#l#s#:argument:2	call	call CMiniMap::SetTileColors(unsigned long, unsigned long, u16):argument:2	unsigned long	8,16,36,73,74,84,95,113,115,118,121,123,+33	322	src/Gruntz/MiniMap.cpp	1		0	ea678d929d11	pending	
-call:c:MiniMap.h@F@SetTileColor#*s#i#s#:argument:2	call	call SetTileColor(u16 *, u32, u16):argument:2	u32	90,91,199,257,258,259,260,263,264,265,266,301	98	src/Gruntz/MiniMap.cpp	1		0	f87d32a23d16	pending	
-extent:c:MiniMap.cpp@S@CMiniMap@F@OnLButtonDown#s#I#I#@cell	extent	extent OnLButtonDown::cell	i32[2]	2	1	src/Gruntz/MiniMap.cpp	1		0	c96ceaeac1d5	pending	
-extent:c:MiniMap.cpp@S@CMiniMap@F@OnMouseMove#s#I#I#@cell	extent	extent OnMouseMove::cell	i32[2]	2	1	src/Gruntz/MiniMap.cpp	1		0	bd5beab00b90	pending	
-extent:c:MiniMap.cpp@S@CMiniMap@F@OnRButtonUp#s#I#I#@cell	extent	extent OnRButtonUp::cell	i32[2]	2	1	src/Gruntz/MiniMap.cpp	1		0	5d1cdb2e054b	pending	
-index:c:MiniMap.cpp@S@CMiniMap@F@OnLButtonDown#s#I#I#@cell	index	index OnLButtonDown::cell		0,1	2	src/Gruntz/MiniMap.cpp	1		0	312eb5fbdedb	pending	
-index:c:MiniMap.cpp@S@CMiniMap@F@OnMouseMove#s#I#I#@cell	index	index OnMouseMove::cell		0,1	2	src/Gruntz/MiniMap.cpp	1		0	936043088e20	pending	
-index:c:MiniMap.cpp@S@CMiniMap@F@OnRButtonUp#s#I#I#@cell	index	index OnRButtonUp::cell		0,1	2	src/Gruntz/MiniMap.cpp	1		0	8992041f133d	pending	
-index:c:MiniMap.cpp@S@CMiniMap@F@ScreenPointToCell#I#I#*I#I#@outCell	index	index ScreenPointToCell::outCell		0,1	4	src/Gruntz/MiniMap.cpp	1		0	0f82fec08d7c	pending	
-operand(>):c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#I#@height	operand(>)	operand(>) DrawBorderRaw::height	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	2983b1030ae1	auto:sign-test	
-operand(>):c:MiniMap.cpp@S@CMiniMap@F@ScreenPointToCell#I#I#*I#I#@snapMargin	operand(>)	operand(>) ScreenPointToCell::snapMargin	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	e6ef4895d023	auto:sign-test	
-return:c:@S@CMiniMap@F@CreateSurface#	return	return CMiniMap::CreateSurface()	i32	0,1	4	src/Gruntz/MiniMap.cpp	1		0	6ebc7c60dd3d	pending	
-return:c:@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#	return	return CMiniMap::Draw(CVirtPage *, RECT *)	i32	0,1	3	src/Gruntz/MiniMap.cpp	1		0	c6ee41d7aaef	pending	
-return:c:@S@CMiniMap@F@Init#*$@S@CGruntzMgr#I#	return	return CMiniMap::Init(CGruntzMgr *, i32)	i32	0,1	3	src/Gruntz/MiniMap.cpp	1		0	ee2cec689f70	pending	
-return:c:@S@CMiniMap@F@OnLButtonDown#s#I#I#	return	return CMiniMap::OnLButtonDown(u16, i32, i32)	i32	0,1	2	src/Gruntz/MiniMap.cpp	1		0	5562b8bc4cf7	pending	
-return:c:@S@CMiniMap@F@OnLButtonUp#s#I#I#	return	return CMiniMap::OnLButtonUp(u16, i32, i32)	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	0e8719b0617b	pending	
-return:c:@S@CMiniMap@F@OnMouseMove#s#I#I#	return	return CMiniMap::OnMouseMove(u16, i32, i32)	i32	0,1	3	src/Gruntz/MiniMap.cpp	1		0	3a384f1765a3	pending	
-return:c:@S@CMiniMap@F@OnRButtonDown#s#I#I#	return	return CMiniMap::OnRButtonDown(u16, i32, i32)	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	2ace8799b6be	pending	
-return:c:@S@CMiniMap@F@OnRButtonUp#s#I#I#	return	return CMiniMap::OnRButtonUp(u16, i32, i32)	i32	0,1	2	src/Gruntz/MiniMap.cpp	1		0	17aff40970d9	pending	
-return:c:@S@CMiniMap@F@ScreenPointToCell#I#I#*I#I#	return	return CMiniMap::ScreenPointToCell(i32, i32, i32 *, i32)	i32	0,1	3	src/Gruntz/MiniMap.cpp	1		0	a8abb4183fe1	pending	
-return:c:@S@CMiniMap@F@SetTileSet1Colors#	return	return CMiniMap::SetTileSet1Colors()	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	afdf3da6806d	pending	
-return:c:@S@CMiniMap@F@SetTileSet2Colors#	return	return CMiniMap::SetTileSet2Colors()	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	e8ca468ad1ae	pending	
-return:c:@S@CMiniMap@F@SetTileSet3Colors#	return	return CMiniMap::SetTileSet3Colors()	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	c4bc6272b2c5	pending	
-return:c:@S@CMiniMap@F@SetTileSet4Colors#	return	return CMiniMap::SetTileSet4Colors()	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	6048f8d2f3b3	pending	
-return:c:@S@CMiniMap@F@SetTileSet5Colors#	return	return CMiniMap::SetTileSet5Colors()	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	9020555fa969	pending	
-return:c:@S@CMiniMap@F@SetTileSet6Colors#	return	return CMiniMap::SetTileSet6Colors()	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	8a158a0879e6	pending	
-return:c:@S@CMiniMap@F@SetTileSet7Colors#	return	return CMiniMap::SetTileSet7Colors()	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	1fe02340d75e	pending	
-return:c:@S@CMiniMap@F@SetTileSet8Colors#	return	return CMiniMap::SetTileSet8Colors()	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	ba2f85eed9aa	pending	
-return:c:@S@CMiniMap@F@SetTileSetColors#I#	return	return CMiniMap::SetTileSetColors(i32)	i32	0,1	10	src/Gruntz/MiniMap.cpp	1		0	750bd6ce1352	pending	
-return:c:@S@CMiniMap@F@Update#I#I#	return	return CMiniMap::Update(i32, b32)	i32	0,1	5	src/Gruntz/MiniMap.cpp	1		0	7b850f09038f	pending	
-value:c:@S@CDDSurface@F@BltEx#*$@S@tagRECT#*$@S@CDDSurface#S0_#i#*$@S@_DDBLTFX#	value	value CDDSurface::BltEx(RECT *, CDDSurface *, RECT *, u32, DDBLTFX *)	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	6ff6ab04216a	pending	
-value:c:@S@CMiniMap@FI@m_cellScale	value	value CMiniMap::m_cellScale	i32	1	2	src/Gruntz/MiniMap.cpp	1		0	bcc6f8ca7769	pending	
-value:c:@S@CMiniMap@FI@m_refreshRemaining	value	value CMiniMap::m_refreshRemaining	i32	0	5	src/Gruntz/MiniMap.cpp	2		0	8de5544ae7b3	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@centerX/via:+[1]//[1]	value	value Draw::centerX via +[1]//[1]	i32	2	1	src/Gruntz/MiniMap.cpp	1		0	e7f272be6f59	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@centerY/via:+[1]//[1]	value	value Draw::centerY via +[1]//[1]	i32	2	1	src/Gruntz/MiniMap.cpp	1		0	5129b0f7fa7a	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@drawLeft/via:-[1]//[1]	value	value Draw::drawLeft via -[1]//[1]	i32	2	1	src/Gruntz/MiniMap.cpp	1		0	8d8bf06bc044	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@drawTop/via:-[1]//[1]	value	value Draw::drawTop via -[1]//[1]	i32	2	1	src/Gruntz/MiniMap.cpp	1		0	4035666d82fa	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@extension/via:-[1]	value	value Draw::extension via -[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	4d6e7cb5e11a	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@height/via:+[1]	value	value Draw::height via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	7a4e4b940ba1	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@width/via:+[1]	value	value Draw::width via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	bb88da330a33	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#I#@bottomX	value	value DrawBorder::bottomX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	5e83a5f133ce	auto:loop-counter	
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#I#@height/via:+[1]	value	value DrawBorder::height via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	100e44206e4d	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#I#@topX	value	value DrawBorder::topX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	4e608b8cb4f3	auto:loop-counter	
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#I#@width/via:+[1]	value	value DrawBorder::width via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	c376d72e9a40	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#I#@y	value	value DrawBorder::y	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	e9581a3bbb99	auto:loop-counter	
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#I#@bottomX	value	value DrawBorderRaw::bottomX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	8f7a1b6db76e	auto:loop-counter	
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#I#@height/via:+[1]	value	value DrawBorderRaw::height via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	0c9ed0185245	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#I#@rowsRemaining	value	value DrawBorderRaw::rowsRemaining	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	cb475c716114	auto:zero-count-compare	
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#I#@topX	value	value DrawBorderRaw::topX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	5e3200f04bd5	auto:loop-counter	
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#I#@width/via:+[1]	value	value DrawBorderRaw::width via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	60ad4a4f2fe9	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@GetTileColor#I#&s#@color	value	value GetTileColor::color	u16 &	0	1	src/Gruntz/MiniMap.cpp	1		0	6cb711b45267	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c00	value	value SetTileSet1Colors::c00	u16	1,20,79	3	src/Gruntz/MiniMap.cpp	1		0	8aacb52925fd	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c01	value	value SetTileSet1Colors::c01	u16	19,55,99	3	src/Gruntz/MiniMap.cpp	1		0	b41d8b8dd499	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c02	value	value SetTileSet1Colors::c02	u16	6,13,92	3	src/Gruntz/MiniMap.cpp	1		0	8bf7f6ca0180	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c03	value	value SetTileSet1Colors::c03	u16	16,40,113	3	src/Gruntz/MiniMap.cpp	1		0	0ac7d942dd3f	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c04	value	value SetTileSet1Colors::c04	u16	38,98,113	3	src/Gruntz/MiniMap.cpp	1		0	5c98bcf71030	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c05	value	value SetTileSet1Colors::c05	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	252c1711a53e	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c06	value	value SetTileSet1Colors::c06	u16	32	3	src/Gruntz/MiniMap.cpp	1		0	5855421c29e5	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c07	value	value SetTileSet1Colors::c07	u16	95,120	3	src/Gruntz/MiniMap.cpp	1		0	ccb992552d53	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c08	value	value SetTileSet1Colors::c08	u16	100	3	src/Gruntz/MiniMap.cpp	1		0	4d37aa938ae4	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c09	value	value SetTileSet1Colors::c09	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	c4aa3053e246	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c10	value	value SetTileSet1Colors::c10	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	bbed094073d6	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c11	value	value SetTileSet1Colors::c11	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	6c8df4137fa4	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c12	value	value SetTileSet1Colors::c12	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	56a71cfba3b6	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c13	value	value SetTileSet1Colors::c13	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	da252810ff85	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c14	value	value SetTileSet1Colors::c14	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	fbce8cdd9094	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c15	value	value SetTileSet1Colors::c15	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	a22a904993cc	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c16	value	value SetTileSet1Colors::c16	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	9a01d8faea12	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c17	value	value SetTileSet1Colors::c17	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	b9b7ef8fb7d2	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c18	value	value SetTileSet1Colors::c18	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	75d4112c52f1	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c19	value	value SetTileSet1Colors::c19	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	c65ba6a3024c	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@c20	value	value SetTileSet1Colors::c20	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	147ee331479c	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c00	value	value SetTileSet2Colors::c00	u16	224,237,254	3	src/Gruntz/MiniMap.cpp	1		0	e9626e1ac679	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c01	value	value SetTileSet2Colors::c01	u16	88,110,137	3	src/Gruntz/MiniMap.cpp	1		0	0e27c605b760	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c02	value	value SetTileSet2Colors::c02	u16	215,229,250	3	src/Gruntz/MiniMap.cpp	1		0	452d1328152c	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c03	value	value SetTileSet2Colors::c03	u16	16,40,113	3	src/Gruntz/MiniMap.cpp	1		0	4574401f1868	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c04	value	value SetTileSet2Colors::c04	u16	38,98,113	3	src/Gruntz/MiniMap.cpp	1		0	1bff53bd535e	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c05	value	value SetTileSet2Colors::c05	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	42b1b5acc833	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c06	value	value SetTileSet2Colors::c06	u16	32	3	src/Gruntz/MiniMap.cpp	1		0	8b654cbf1de2	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c07	value	value SetTileSet2Colors::c07	u16	73,101,132	3	src/Gruntz/MiniMap.cpp	1		0	c79983e458f7	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c08	value	value SetTileSet2Colors::c08	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	66d38faafab8	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c09	value	value SetTileSet2Colors::c09	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	d61d85b23b17	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c10	value	value SetTileSet2Colors::c10	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	a5b7c50d48fc	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c11	value	value SetTileSet2Colors::c11	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	0ee15a71f9c9	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c12	value	value SetTileSet2Colors::c12	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	e39ef77ec992	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c13	value	value SetTileSet2Colors::c13	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	38b8a198822e	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c14	value	value SetTileSet2Colors::c14	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	3e49994cad1b	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c15	value	value SetTileSet2Colors::c15	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	e04693466b97	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c16	value	value SetTileSet2Colors::c16	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	fcc7a0fe54cb	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c17	value	value SetTileSet2Colors::c17	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	07197fea79e8	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c18	value	value SetTileSet2Colors::c18	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	3a55979349d2	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@c19	value	value SetTileSet2Colors::c19	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	79591b41deb7	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c00	value	value SetTileSet3Colors::c00	u16	28,78,120	3	src/Gruntz/MiniMap.cpp	1		0	7cb2bf6c47c6	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c01	value	value SetTileSet3Colors::c01	u16	35	3	src/Gruntz/MiniMap.cpp	1		0	435253abab76	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c02	value	value SetTileSet3Colors::c02	u16	15,36,55	3	src/Gruntz/MiniMap.cpp	1		0	ec48ad3cb448	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c03	value	value SetTileSet3Colors::c03	u16	16,40,113	3	src/Gruntz/MiniMap.cpp	1		0	5194122ff1d4	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c04	value	value SetTileSet3Colors::c04	u16	38,98,113	3	src/Gruntz/MiniMap.cpp	1		0	e404029a0acc	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c05	value	value SetTileSet3Colors::c05	u16	11,61,180	3	src/Gruntz/MiniMap.cpp	1		0	d0bf537f64e6	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c06	value	value SetTileSet3Colors::c06	u16	3,12,100	3	src/Gruntz/MiniMap.cpp	1		0	90656edaabeb	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c07	value	value SetTileSet3Colors::c07	u16	31,133,176	3	src/Gruntz/MiniMap.cpp	1		0	324e577f05df	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c08	value	value SetTileSet3Colors::c08	u16	15,23,89	3	src/Gruntz/MiniMap.cpp	1		0	5c28b1a65ddd	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c09	value	value SetTileSet3Colors::c09	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	cffa45a3fdad	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c10	value	value SetTileSet3Colors::c10	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	c365a3d029db	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c11	value	value SetTileSet3Colors::c11	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	e53d53e84209	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c12	value	value SetTileSet3Colors::c12	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	64263ec096fc	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c13	value	value SetTileSet3Colors::c13	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	e87155e924b6	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c14	value	value SetTileSet3Colors::c14	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	953b4d73f4b1	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c15	value	value SetTileSet3Colors::c15	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	4948ca425694	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c16	value	value SetTileSet3Colors::c16	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	d2288f30c865	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c17	value	value SetTileSet3Colors::c17	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	4927f455ee1f	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c18	value	value SetTileSet3Colors::c18	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	b13320c77583	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c19	value	value SetTileSet3Colors::c19	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	d1984a3743bc	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@c20	value	value SetTileSet3Colors::c20	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	bde8a8c2748f	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c00	value	value SetTileSet4Colors::c00	u16	139,159,253	3	src/Gruntz/MiniMap.cpp	1		0	e30c122ae65a	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c01	value	value SetTileSet4Colors::c01	u16	0,167,193	3	src/Gruntz/MiniMap.cpp	1		0	0505da882c79	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c02	value	value SetTileSet4Colors::c02	u16	71,101,241	3	src/Gruntz/MiniMap.cpp	1		0	35bb912928b4	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c03	value	value SetTileSet4Colors::c03	u16	0,1,94	3	src/Gruntz/MiniMap.cpp	1		0	f14e40ae8deb	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c04	value	value SetTileSet4Colors::c04	u16	13,32,190	3	src/Gruntz/MiniMap.cpp	1		0	faaad1c3af78	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c05	value	value SetTileSet4Colors::c05	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	d00c433841b1	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c06	value	value SetTileSet4Colors::c06	u16	13,46,69	3	src/Gruntz/MiniMap.cpp	1		0	6318b9a28251	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c07	value	value SetTileSet4Colors::c07	u16	197,224,255	3	src/Gruntz/MiniMap.cpp	1		0	6841314de2e7	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c08	value	value SetTileSet4Colors::c08	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	269aca81fa72	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c09	value	value SetTileSet4Colors::c09	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	119e99236cec	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c10	value	value SetTileSet4Colors::c10	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	13218482fdb1	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c11	value	value SetTileSet4Colors::c11	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	895d449cdd75	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c12	value	value SetTileSet4Colors::c12	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	fc671124cae8	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c13	value	value SetTileSet4Colors::c13	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	762f8cb973c0	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c14	value	value SetTileSet4Colors::c14	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	fcd42a15e336	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c15	value	value SetTileSet4Colors::c15	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	b6bee861133b	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c16	value	value SetTileSet4Colors::c16	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	14354d150828	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c17	value	value SetTileSet4Colors::c17	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	fcf278147907	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c18	value	value SetTileSet4Colors::c18	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	e5bcefe53516	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@c19	value	value SetTileSet4Colors::c19	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	18df23740b32	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c00	value	value SetTileSet5Colors::c00	u16	14,21,60	3	src/Gruntz/MiniMap.cpp	1		0	315305b2418b	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c01	value	value SetTileSet5Colors::c01	u16	7,8,104	3	src/Gruntz/MiniMap.cpp	1		0	3af443095ab8	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c02	value	value SetTileSet5Colors::c02	u16	155,242,254	3	src/Gruntz/MiniMap.cpp	1		0	bc31f074e25f	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c03	value	value SetTileSet5Colors::c03	u16	35,125,181	3	src/Gruntz/MiniMap.cpp	1		0	bcbc953455e5	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c04	value	value SetTileSet5Colors::c04	u16	27,60,100	3	src/Gruntz/MiniMap.cpp	1		0	ba717104b81b	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c05	value	value SetTileSet5Colors::c05	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	5a7952268d09	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c06	value	value SetTileSet5Colors::c06	u16	25,70,110	3	src/Gruntz/MiniMap.cpp	1		0	4573d4ba045d	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c07	value	value SetTileSet5Colors::c07	u16	252	3	src/Gruntz/MiniMap.cpp	1		0	38af637b769c	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c08	value	value SetTileSet5Colors::c08	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	bbec3ea2b1f3	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c09	value	value SetTileSet5Colors::c09	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	11ec7a16a461	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c10	value	value SetTileSet5Colors::c10	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	78cb41ad1abb	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c11	value	value SetTileSet5Colors::c11	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	22e87fadde09	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c12	value	value SetTileSet5Colors::c12	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	fd52afa1a68f	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c13	value	value SetTileSet5Colors::c13	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	93f0118d1c2b	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c14	value	value SetTileSet5Colors::c14	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	5dc905604b41	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c15	value	value SetTileSet5Colors::c15	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	448f3945ec37	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c16	value	value SetTileSet5Colors::c16	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	3f7b53e5cc6f	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c17	value	value SetTileSet5Colors::c17	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	6b86e58c9a01	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c18	value	value SetTileSet5Colors::c18	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	092ef7590e88	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@c19	value	value SetTileSet5Colors::c19	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	2209f62cc58b	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c00	value	value SetTileSet6Colors::c00	u16	111,115,133	3	src/Gruntz/MiniMap.cpp	1		0	c50cb4b1fcd0	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c01	value	value SetTileSet6Colors::c01	u16	37,40,200	3	src/Gruntz/MiniMap.cpp	1		0	c1f239820307	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c02	value	value SetTileSet6Colors::c02	u16	173,175,196	3	src/Gruntz/MiniMap.cpp	1		0	00a24589ff46	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c03	value	value SetTileSet6Colors::c03	u16	50,153,174	3	src/Gruntz/MiniMap.cpp	1		0	f44781c9de89	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c04	value	value SetTileSet6Colors::c04	u16	16,119,140	3	src/Gruntz/MiniMap.cpp	1		0	1ccfd280844a	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c05	value	value SetTileSet6Colors::c05	u16	53,56,66	3	src/Gruntz/MiniMap.cpp	1		0	e6e915de5ba8	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c06	value	value SetTileSet6Colors::c06	u16	77,80,90	3	src/Gruntz/MiniMap.cpp	1		0	dbd8068bfb21	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c07	value	value SetTileSet6Colors::c07	u16	72,131,167	3	src/Gruntz/MiniMap.cpp	1		0	52cda6c82bce	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c08	value	value SetTileSet6Colors::c08	u16	251	3	src/Gruntz/MiniMap.cpp	1		0	95fde4f4d95a	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c09	value	value SetTileSet6Colors::c09	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	5f45f25665cf	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c10	value	value SetTileSet6Colors::c10	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	bed92be317d3	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c11	value	value SetTileSet6Colors::c11	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	7ebbfa3551c5	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c12	value	value SetTileSet6Colors::c12	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	34780c7f7730	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c13	value	value SetTileSet6Colors::c13	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	243687ddb218	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c14	value	value SetTileSet6Colors::c14	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	1377d84b2442	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c15	value	value SetTileSet6Colors::c15	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	8e35cc138680	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c16	value	value SetTileSet6Colors::c16	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	efd443cb7c23	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c17	value	value SetTileSet6Colors::c17	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	11483d7782b4	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c18	value	value SetTileSet6Colors::c18	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	cf4857d5725b	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c19	value	value SetTileSet6Colors::c19	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	f188bf1b6530	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@c20	value	value SetTileSet6Colors::c20	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	e2e53ebadcdc	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c00	value	value SetTileSet7Colors::c00	u16	19,64,181	3	src/Gruntz/MiniMap.cpp	1		0	5095a24ab02e	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c01	value	value SetTileSet7Colors::c01	u16	0,47,122	3	src/Gruntz/MiniMap.cpp	1		0	c394936817d0	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c02	value	value SetTileSet7Colors::c02	u16	104,113,124	3	src/Gruntz/MiniMap.cpp	1		0	b055f5d25bf6	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c03	value	value SetTileSet7Colors::c03	u16	106,185,255	3	src/Gruntz/MiniMap.cpp	1		0	5e21170073ad	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c04	value	value SetTileSet7Colors::c04	u16	67,133,255	3	src/Gruntz/MiniMap.cpp	1		0	44029bcfaa19	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c05	value	value SetTileSet7Colors::c05	u16	115,192,195	3	src/Gruntz/MiniMap.cpp	1		0	43c1b22373a7	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c06	value	value SetTileSet7Colors::c06	u16	127,134,139	3	src/Gruntz/MiniMap.cpp	1		0	d969a7640e5f	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c07	value	value SetTileSet7Colors::c07	u16	95,120	3	src/Gruntz/MiniMap.cpp	1		0	e47a3b51ab49	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c08	value	value SetTileSet7Colors::c08	u16	85,129,246	3	src/Gruntz/MiniMap.cpp	1		0	d0bd97a6c759	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c09	value	value SetTileSet7Colors::c09	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	97acbf9e0bc4	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c10	value	value SetTileSet7Colors::c10	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	a0a9c7f60225	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c11	value	value SetTileSet7Colors::c11	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	25490546948c	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c12	value	value SetTileSet7Colors::c12	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	7695e839cd72	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c13	value	value SetTileSet7Colors::c13	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	8b2c65ffc358	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c14	value	value SetTileSet7Colors::c14	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	ce3516410ab5	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c15	value	value SetTileSet7Colors::c15	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	853fa262657d	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c16	value	value SetTileSet7Colors::c16	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	da0d0bf008e8	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c17	value	value SetTileSet7Colors::c17	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	02dbc478d9ba	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c18	value	value SetTileSet7Colors::c18	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	11485e508277	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c19	value	value SetTileSet7Colors::c19	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	be52e4bb4469	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c20	value	value SetTileSet7Colors::c20	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	4e5d2ba72c3e	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c21	value	value SetTileSet7Colors::c21	u16	0,112,226	3	src/Gruntz/MiniMap.cpp	1		0	52589a953971	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c22	value	value SetTileSet7Colors::c22	u16	161,245,255	3	src/Gruntz/MiniMap.cpp	1		0	a03c17fb07a4	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@c23	value	value SetTileSet7Colors::c23	u16	0,229,253	3	src/Gruntz/MiniMap.cpp	1		0	3c411db3d3d2	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c00	value	value SetTileSet8Colors::c00	u16	94	3	src/Gruntz/MiniMap.cpp	1		0	469c102fcb68	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c01	value	value SetTileSet8Colors::c01	u16	40	3	src/Gruntz/MiniMap.cpp	1		0	63f0f4629525	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c02	value	value SetTileSet8Colors::c02	u16	150	3	src/Gruntz/MiniMap.cpp	1		0	4325da838632	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c03	value	value SetTileSet8Colors::c03	u16	48,100,111	3	src/Gruntz/MiniMap.cpp	1		0	3810fa76a504	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c04	value	value SetTileSet8Colors::c04	u16	51,80,87	3	src/Gruntz/MiniMap.cpp	1		0	7227fdf6b026	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c05	value	value SetTileSet8Colors::c05	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	954204a1035a	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c06	value	value SetTileSet8Colors::c06	u16	95,120	3	src/Gruntz/MiniMap.cpp	1		0	a5b879d8cd67	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c07	value	value SetTileSet8Colors::c07	u16	148,167,189	3	src/Gruntz/MiniMap.cpp	1		0	baebff4a7433	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c08	value	value SetTileSet8Colors::c08	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	6b152577b473	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c09	value	value SetTileSet8Colors::c09	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	1854a813a042	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c10	value	value SetTileSet8Colors::c10	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	e187a72f087c	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c11	value	value SetTileSet8Colors::c11	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	c19e60b56641	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c12	value	value SetTileSet8Colors::c12	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	3a7442d6a09f	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c13	value	value SetTileSet8Colors::c13	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	21acf9b02c18	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c14	value	value SetTileSet8Colors::c14	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	2d46a6611bd2	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c15	value	value SetTileSet8Colors::c15	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	3f5e4351feea	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c16	value	value SetTileSet8Colors::c16	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	a76a18b242d1	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c17	value	value SetTileSet8Colors::c17	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	1c4b183acc0a	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c18	value	value SetTileSet8Colors::c18	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	edd2029de462	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c19	value	value SetTileSet8Colors::c19	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	62aae326868b	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c20	value	value SetTileSet8Colors::c20	u16	18,24,210	3	src/Gruntz/MiniMap.cpp	1		0	43bc3c5d9131	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c21	value	value SetTileSet8Colors::c21	u16	0,114,228	3	src/Gruntz/MiniMap.cpp	1		0	a71b39458dfe	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@c22	value	value SetTileSet8Colors::c22	u16	0,38,228	3	src/Gruntz/MiniMap.cpp	1		0	4d92b39a4fe7	pending	
-value:c:MiniMap.cpp@S@CMiniMap@F@Update#I#I#@occupantId/via:UNARY_OPERATOR	value	value Update::occupantId via UNARY_OPERATOR	i32	-1	1	src/Gruntz/MiniMap.cpp	1		0	7b92dc51e171	pending	
+call:c:@S@CMiniMap@F@SetTileColor#l#s#:argument:1	call	call CMiniMap::SetTileColor(unsigned long, u16):argument:1	unsigned long	90,91,199,257,258,259,260,263,264,265,266,301	98	src/Gruntz/MiniMap.cpp	1		0	633af7ee1afa	keep	tile ids of the tile sets; the local that holds the colour names the kind of tile, checked against the tile attributes of nine demo levels
+call:c:@S@CMiniMap@F@SetTileColors#l#l#s#:argument:1	call	call CMiniMap::SetTileColors(unsigned long, unsigned long, u16):argument:1	unsigned long	1,9,17,39,40,77,92,102,104,114,116,117,+35	322	src/Gruntz/MiniMap.cpp	1		0	7c33975419eb	keep	tile ids of the tile sets; the local that holds the colour names the kind of tile, checked against the tile attributes of nine demo levels
+call:c:@S@CMiniMap@F@SetTileColors#l#l#s#:argument:2	call	call CMiniMap::SetTileColors(unsigned long, unsigned long, u16):argument:2	unsigned long	8,16,36,73,74,84,95,113,115,118,121,123,+33	322	src/Gruntz/MiniMap.cpp	1		0	ea678d929d11	keep	tile ids of the tile sets; the local that holds the colour names the kind of tile, checked against the tile attributes of nine demo levels
+operand(>):c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@height	operand(>)	operand(>) DrawBorderRaw::height	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	080124815215	auto:sign-test	
+operand(>):c:MiniMap.cpp@S@CMiniMap@F@ScreenPointToCell#I#I#*$@S@Coord#I#@snapMargin	operand(>)	operand(>) ScreenPointToCell::snapMargin	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	4d4dfd593bd0	auto:sign-test	
+value:c:@S@CMiniMap@FI@m_cellScale	value	value CMiniMap::m_cellScale	i32	1	2	src/Gruntz/MiniMap.cpp	1		0	bcc6f8ca7769	keep	one pixel per cell
+value:c:@S@CMiniMap@FI@m_refreshRemaining	value	value CMiniMap::m_refreshRemaining	i32	0	5	src/Gruntz/MiniMap.cpp	2		0	8de5544ae7b3	keep	zero is the number: an empty count, mask, clock or result test
+value:c:@S@tagRECT@FI@bottom/via:+=/-[1]	value	value tagRECT::bottom via +=/-[1]	LONG	1	1	src/Gruntz/MiniMap.cpp	1		0	fb34f25c2c94	arithmetic	inclusive edges, halves or one pixel
+value:c:@S@tagRECT@FI@right/via:+=/-[1]	value	value tagRECT::right via +=/-[1]	LONG	1	1	src/Gruntz/MiniMap.cpp	1		0	00f780edd475	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@centerX/via:+[1]//[0]/+[1]	value	value Draw::centerX via +[1]//[0]/+[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	a64226f45606	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@centerX/via:+[1]//[1]	value	value Draw::centerX via +[1]//[1]	i32	2	1	src/Gruntz/MiniMap.cpp	1		0	e7f272be6f59	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@centerY/via:+[1]//[0]/+[1]	value	value Draw::centerY via +[1]//[0]/+[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	7316aafb303f	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@centerY/via:+[1]//[1]	value	value Draw::centerY via +[1]//[1]	i32	2	1	src/Gruntz/MiniMap.cpp	1		0	5129b0f7fa7a	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@drawLeft/via:-[1]//[1]	value	value Draw::drawLeft via -[1]//[1]	i32	2	1	src/Gruntz/MiniMap.cpp	1		0	8d8bf06bc044	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@drawTop/via:-[1]//[1]	value	value Draw::drawTop via -[1]//[1]	i32	2	1	src/Gruntz/MiniMap.cpp	1		0	4035666d82fa	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@height/via:+[1]	value	value Draw::height via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	7a4e4b940ba1	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@width/via:+[1]	value	value Draw::width via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	bb88da330a33	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@bottomX	value	value DrawBorder::bottomX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	808d27ed2c6d	auto:loop-counter	
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@height/via:+[1]	value	value DrawBorder::height via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	1b0d3cb030b0	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@topX	value	value DrawBorder::topX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	322714e9369f	auto:loop-counter	
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@width/via:+[1]	value	value DrawBorder::width via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	457eb2a852b6	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@y	value	value DrawBorder::y	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	14714740eaae	auto:loop-counter	
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@bottomX	value	value DrawBorderRaw::bottomX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	fde4115172ba	auto:loop-counter	
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@height/via:+[1]	value	value DrawBorderRaw::height via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	81597b6afaff	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@rowsRemaining	value	value DrawBorderRaw::rowsRemaining	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	19f3d8d03861	auto:zero-count-compare	
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@topX	value	value DrawBorderRaw::topX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	864dd2fe20a3	auto:loop-counter	
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@width/via:+[1]	value	value DrawBorderRaw::width via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	46a59673f8e7	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@GetTileColor#I#&s#@color	value	value GetTileColor::color	u16 &	0	1	src/Gruntz/MiniMap.cpp	1		0	6cb711b45267	keep	zero is the number: an empty count, mask, clock or result test
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@arrow	value	value SetTileSet1Colors::arrow	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	4ce629c27eff	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@blackPyramid	value	value SetTileSet1Colors::blackPyramid	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	ea52b3e8d157	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@blue	value	value SetTileSet1Colors::blue	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	5c9ecd00961e	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@brick	value	value SetTileSet1Colors::brick	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	96c825ba61a9	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@bridge	value	value SetTileSet1Colors::bridge	u16	95,120	3	src/Gruntz/MiniMap.cpp	1		0	ec6661a69c48	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@checkpointPyramid	value	value SetTileSet1Colors::checkpointPyramid	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	a75cd170571f	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@checkpointSwitch	value	value SetTileSet1Colors::checkpointSwitch	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	5f988feb47ff	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@death	value	value SetTileSet1Colors::death	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	f6a064667b81	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@deathEdge	value	value SetTileSet1Colors::deathEdge	u16	32	3	src/Gruntz/MiniMap.cpp	1		0	78884c986ae6	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@green	value	value SetTileSet1Colors::green	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	19188066d517	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@ground	value	value SetTileSet1Colors::ground	u16	1,20,79	3	src/Gruntz/MiniMap.cpp	1		0	3b496fe5ed4f	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@orange	value	value SetTileSet1Colors::orange	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	305932b682cc	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@otherGround	value	value SetTileSet1Colors::otherGround	u16	19,55,99	3	src/Gruntz/MiniMap.cpp	1		0	ee2248701701	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@purple	value	value SetTileSet1Colors::purple	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	bcc407d979c7	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@red	value	value SetTileSet1Colors::red	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	314aca43573d	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@rock	value	value SetTileSet1Colors::rock	u16	100	3	src/Gruntz/MiniMap.cpp	1		0	9468c73dc31c	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@timePyramid	value	value SetTileSet1Colors::timePyramid	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	e3f18fdb8e74	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@wall	value	value SetTileSet1Colors::wall	u16	6,13,92	3	src/Gruntz/MiniMap.cpp	1		0	dc789f66da8c	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@water	value	value SetTileSet1Colors::water	u16	16,40,113	3	src/Gruntz/MiniMap.cpp	1		0	28bcd8469fe9	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@waterEdge	value	value SetTileSet1Colors::waterEdge	u16	38,98,113	3	src/Gruntz/MiniMap.cpp	1		0	8d82fddcef6b	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@yellowSwitch	value	value SetTileSet1Colors::yellowSwitch	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	20a3ab69dfca	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@arrow	value	value SetTileSet2Colors::arrow	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	df41bf6bacec	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@blackPyramid	value	value SetTileSet2Colors::blackPyramid	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	d8a4b63537a1	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@blue	value	value SetTileSet2Colors::blue	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	3ecb55345a07	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@brick	value	value SetTileSet2Colors::brick	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	c81cd1e878bc	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@checkpointPyramid	value	value SetTileSet2Colors::checkpointPyramid	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	4a1323fc372e	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@checkpointSwitch	value	value SetTileSet2Colors::checkpointSwitch	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	c9e4a219f907	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@death	value	value SetTileSet2Colors::death	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	1e63d3e9c6db	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@deathEdge	value	value SetTileSet2Colors::deathEdge	u16	32	3	src/Gruntz/MiniMap.cpp	1		0	a5d7e5068043	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@green	value	value SetTileSet2Colors::green	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	71f177c94ea9	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@ground	value	value SetTileSet2Colors::ground	u16	224,237,254	3	src/Gruntz/MiniMap.cpp	1		0	bf8e3057dc6b	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@orange	value	value SetTileSet2Colors::orange	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	ad8dfd0493c7	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@otherGround	value	value SetTileSet2Colors::otherGround	u16	88,110,137	3	src/Gruntz/MiniMap.cpp	1		0	8593bea6c6d0	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@purple	value	value SetTileSet2Colors::purple	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	6ebf8e6aa021	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@red	value	value SetTileSet2Colors::red	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	350aa75dc4c0	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@rock	value	value SetTileSet2Colors::rock	u16	73,101,132	3	src/Gruntz/MiniMap.cpp	1		0	2b923b45aba8	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@timePyramid	value	value SetTileSet2Colors::timePyramid	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	7407d12e13aa	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@wall	value	value SetTileSet2Colors::wall	u16	215,229,250	3	src/Gruntz/MiniMap.cpp	1		0	a41404098118	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@water	value	value SetTileSet2Colors::water	u16	16,40,113	3	src/Gruntz/MiniMap.cpp	1		0	cae22a5f16c8	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@waterEdge	value	value SetTileSet2Colors::waterEdge	u16	38,98,113	3	src/Gruntz/MiniMap.cpp	1		0	09549eb35065	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@yellowSwitch	value	value SetTileSet2Colors::yellowSwitch	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	d2798e653b5a	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@arrow	value	value SetTileSet3Colors::arrow	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	9b38390d2bdc	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@blackPyramid	value	value SetTileSet3Colors::blackPyramid	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	44c0ad4c6294	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@blue	value	value SetTileSet3Colors::blue	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	6c7831b74858	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@brick	value	value SetTileSet3Colors::brick	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	8e1c6700be3d	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@bridge	value	value SetTileSet3Colors::bridge	u16	31,133,176	3	src/Gruntz/MiniMap.cpp	1		0	0b4997163c43	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@checkpointPyramid	value	value SetTileSet3Colors::checkpointPyramid	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	3c2317794a74	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@checkpointSwitch	value	value SetTileSet3Colors::checkpointSwitch	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	2d644d79f7da	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@death	value	value SetTileSet3Colors::death	u16	11,61,180	3	src/Gruntz/MiniMap.cpp	1		0	f98a51994f61	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@deathEdge	value	value SetTileSet3Colors::deathEdge	u16	3,12,100	3	src/Gruntz/MiniMap.cpp	1		0	f49af47b13bb	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@green	value	value SetTileSet3Colors::green	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	410c677c6352	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@ground	value	value SetTileSet3Colors::ground	u16	28,78,120	3	src/Gruntz/MiniMap.cpp	1		0	68ec5867d5d8	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@orange	value	value SetTileSet3Colors::orange	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	8c5c26a2c5e2	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@otherGround	value	value SetTileSet3Colors::otherGround	u16	35	3	src/Gruntz/MiniMap.cpp	1		0	05e895de77fc	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@purple	value	value SetTileSet3Colors::purple	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	61e3b1c959b6	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@red	value	value SetTileSet3Colors::red	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	fa8215a1f612	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@rock	value	value SetTileSet3Colors::rock	u16	15,23,89	3	src/Gruntz/MiniMap.cpp	1		0	eefb9727588b	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@timePyramid	value	value SetTileSet3Colors::timePyramid	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	050dc84999ad	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@wall	value	value SetTileSet3Colors::wall	u16	15,36,55	3	src/Gruntz/MiniMap.cpp	1		0	08f6dffb4445	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@water	value	value SetTileSet3Colors::water	u16	16,40,113	3	src/Gruntz/MiniMap.cpp	1		0	23ee21d67e23	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@waterEdge	value	value SetTileSet3Colors::waterEdge	u16	38,98,113	3	src/Gruntz/MiniMap.cpp	1		0	48fbaa5750d6	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@yellowSwitch	value	value SetTileSet3Colors::yellowSwitch	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	6e496067fe9a	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@arrow	value	value SetTileSet4Colors::arrow	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	f38d9105c665	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@blackPyramid	value	value SetTileSet4Colors::blackPyramid	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	21d8fd23056c	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@blue	value	value SetTileSet4Colors::blue	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	8564bf23ae21	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@brick	value	value SetTileSet4Colors::brick	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	8dc37353ed85	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@bridge	value	value SetTileSet4Colors::bridge	u16	13,46,69	3	src/Gruntz/MiniMap.cpp	1		0	53b608831bdc	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@checkpointPyramid	value	value SetTileSet4Colors::checkpointPyramid	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	12a36e8baea7	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@checkpointSwitch	value	value SetTileSet4Colors::checkpointSwitch	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	8cc26c2d8ba3	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@death	value	value SetTileSet4Colors::death	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	60e5f1e5b697	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@green	value	value SetTileSet4Colors::green	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	8b598fa99a99	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@ground	value	value SetTileSet4Colors::ground	u16	139,159,253	3	src/Gruntz/MiniMap.cpp	1		0	3a5374393f81	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@orange	value	value SetTileSet4Colors::orange	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	c1f77d25a8d2	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@otherGround	value	value SetTileSet4Colors::otherGround	u16	0,167,193	3	src/Gruntz/MiniMap.cpp	1		0	de3c1a33e793	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@purple	value	value SetTileSet4Colors::purple	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	8a3b876082a7	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@red	value	value SetTileSet4Colors::red	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	64aa4e0861da	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@rock	value	value SetTileSet4Colors::rock	u16	197,224,255	3	src/Gruntz/MiniMap.cpp	1		0	1b8f993a3019	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@timePyramid	value	value SetTileSet4Colors::timePyramid	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	4037e4e656b0	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@wall	value	value SetTileSet4Colors::wall	u16	71,101,241	3	src/Gruntz/MiniMap.cpp	1		0	907cc44951e1	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@water	value	value SetTileSet4Colors::water	u16	0,1,94	3	src/Gruntz/MiniMap.cpp	1		0	337024e66247	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@waterEdge	value	value SetTileSet4Colors::waterEdge	u16	13,32,190	3	src/Gruntz/MiniMap.cpp	1		0	f14139463113	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@yellowSwitch	value	value SetTileSet4Colors::yellowSwitch	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	947d6ca6e650	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@arrow	value	value SetTileSet5Colors::arrow	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	f8a93237935b	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@blackPyramid	value	value SetTileSet5Colors::blackPyramid	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	b3722ace743d	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@blue	value	value SetTileSet5Colors::blue	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	5da690f8314b	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@brick	value	value SetTileSet5Colors::brick	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	251f597a3f95	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@bridge	value	value SetTileSet5Colors::bridge	u16	25,70,110	3	src/Gruntz/MiniMap.cpp	1		0	fb32390a889f	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@checkpointPyramid	value	value SetTileSet5Colors::checkpointPyramid	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	805175907934	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@checkpointSwitch	value	value SetTileSet5Colors::checkpointSwitch	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	38dc7cc367a3	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@death	value	value SetTileSet5Colors::death	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	28b6af60449c	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@green	value	value SetTileSet5Colors::green	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	f7ca1bfc3de4	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@ground	value	value SetTileSet5Colors::ground	u16	14,21,60	3	src/Gruntz/MiniMap.cpp	1		0	7260a56fe96f	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@orange	value	value SetTileSet5Colors::orange	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	04a66853a3eb	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@otherGround	value	value SetTileSet5Colors::otherGround	u16	7,8,104	3	src/Gruntz/MiniMap.cpp	1		0	5c3bd0216ae9	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@purple	value	value SetTileSet5Colors::purple	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	fd461e3e07d4	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@red	value	value SetTileSet5Colors::red	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	294b2de1abb0	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@rock	value	value SetTileSet5Colors::rock	u16	252	3	src/Gruntz/MiniMap.cpp	1		0	24d46ec6b552	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@timePyramid	value	value SetTileSet5Colors::timePyramid	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	552c650363b4	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@wall	value	value SetTileSet5Colors::wall	u16	155,242,254	3	src/Gruntz/MiniMap.cpp	1		0	6d1bda045233	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@water	value	value SetTileSet5Colors::water	u16	35,125,181	3	src/Gruntz/MiniMap.cpp	1		0	d0a7030fc28d	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@waterEdge	value	value SetTileSet5Colors::waterEdge	u16	27,60,100	3	src/Gruntz/MiniMap.cpp	1		0	e61d9a38ae70	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@yellowSwitch	value	value SetTileSet5Colors::yellowSwitch	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	225b4e2416fc	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@arrow	value	value SetTileSet6Colors::arrow	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	8e872059dbad	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@blackPyramid	value	value SetTileSet6Colors::blackPyramid	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	a4a11521bb75	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@blue	value	value SetTileSet6Colors::blue	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	599038fc061c	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@brick	value	value SetTileSet6Colors::brick	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	92428fbcd688	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@bridge	value	value SetTileSet6Colors::bridge	u16	72,131,167	3	src/Gruntz/MiniMap.cpp	1		0	5ce74412f762	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@checkpointPyramid	value	value SetTileSet6Colors::checkpointPyramid	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	b4a663e46324	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@checkpointSwitch	value	value SetTileSet6Colors::checkpointSwitch	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	41ad195337be	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@death	value	value SetTileSet6Colors::death	u16	53,56,66	3	src/Gruntz/MiniMap.cpp	1		0	d5bf285afa3e	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@deathEdge	value	value SetTileSet6Colors::deathEdge	u16	77,80,90	3	src/Gruntz/MiniMap.cpp	1		0	55d48c524f51	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@green	value	value SetTileSet6Colors::green	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	1f6ce387bef6	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@ground	value	value SetTileSet6Colors::ground	u16	111,115,133	3	src/Gruntz/MiniMap.cpp	1		0	a88a63421513	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@orange	value	value SetTileSet6Colors::orange	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	9e66a64996f5	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@otherGround	value	value SetTileSet6Colors::otherGround	u16	37,40,200	3	src/Gruntz/MiniMap.cpp	1		0	2010cc07c79d	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@purple	value	value SetTileSet6Colors::purple	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	5cd48d6f7bb0	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@red	value	value SetTileSet6Colors::red	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	e1003a01cdd1	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@rock	value	value SetTileSet6Colors::rock	u16	251	3	src/Gruntz/MiniMap.cpp	1		0	ca81cc75afe2	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@timePyramid	value	value SetTileSet6Colors::timePyramid	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	6d55e7d943a6	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@wall	value	value SetTileSet6Colors::wall	u16	173,175,196	3	src/Gruntz/MiniMap.cpp	1		0	495ae10965ee	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@water	value	value SetTileSet6Colors::water	u16	50,153,174	3	src/Gruntz/MiniMap.cpp	1		0	d59829cd1eb7	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@waterEdge	value	value SetTileSet6Colors::waterEdge	u16	16,119,140	3	src/Gruntz/MiniMap.cpp	1		0	ef722b09d280	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@yellowSwitch	value	value SetTileSet6Colors::yellowSwitch	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	4945a3f3a50f	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@arrow	value	value SetTileSet7Colors::arrow	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	9c1228cffa69	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@blackPyramid	value	value SetTileSet7Colors::blackPyramid	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	3d155efd52e6	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@blue	value	value SetTileSet7Colors::blue	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	9539dd5e3b5f	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@brick	value	value SetTileSet7Colors::brick	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	e05365ee3028	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@bridge	value	value SetTileSet7Colors::bridge	u16	95,120	3	src/Gruntz/MiniMap.cpp	1		0	399af053cef6	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@checkpointPyramid	value	value SetTileSet7Colors::checkpointPyramid	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	14fc13d9f69f	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@checkpointSwitch	value	value SetTileSet7Colors::checkpointSwitch	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	0a42aabbdf06	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@crumblingBridge	value	value SetTileSet7Colors::crumblingBridge	u16	161,245,255	3	src/Gruntz/MiniMap.cpp	1		0	73e344a6f960	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@death	value	value SetTileSet7Colors::death	u16	115,192,195	3	src/Gruntz/MiniMap.cpp	1		0	7fbe4c17fb70	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@deathEdge	value	value SetTileSet7Colors::deathEdge	u16	127,134,139	3	src/Gruntz/MiniMap.cpp	1		0	7638a0f7cfcc	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@green	value	value SetTileSet7Colors::green	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	e63923166ebe	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@ground	value	value SetTileSet7Colors::ground	u16	19,64,181	3	src/Gruntz/MiniMap.cpp	1		0	25034dcc4561	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@orange	value	value SetTileSet7Colors::orange	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	c1c58959d5dd	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@otherGround	value	value SetTileSet7Colors::otherGround	u16	0,47,122	3	src/Gruntz/MiniMap.cpp	1		0	5aa60f06f797	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@purple	value	value SetTileSet7Colors::purple	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	de4e9c287462	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@red	value	value SetTileSet7Colors::red	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	7e5b976cee67	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@rock	value	value SetTileSet7Colors::rock	u16	85,129,246	3	src/Gruntz/MiniMap.cpp	1		0	e158be6fe0b7	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@steadyBridge	value	value SetTileSet7Colors::steadyBridge	u16	0,112,226	3	src/Gruntz/MiniMap.cpp	1		0	4cac4c6bdf13	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@timePyramid	value	value SetTileSet7Colors::timePyramid	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	ffef42ef9679	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@toggleBridge	value	value SetTileSet7Colors::toggleBridge	u16	0,229,253	3	src/Gruntz/MiniMap.cpp	1		0	d79e14cb1733	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@wall	value	value SetTileSet7Colors::wall	u16	104,113,124	3	src/Gruntz/MiniMap.cpp	1		0	187de4e26c7e	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@water	value	value SetTileSet7Colors::water	u16	106,185,255	3	src/Gruntz/MiniMap.cpp	1		0	17bef539d73c	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@waterEdge	value	value SetTileSet7Colors::waterEdge	u16	67,133,255	3	src/Gruntz/MiniMap.cpp	1		0	691b3bfdc7c1	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@yellowSwitch	value	value SetTileSet7Colors::yellowSwitch	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	a97895f8e06e	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@arrow	value	value SetTileSet8Colors::arrow	u16	19,217,255	3	src/Gruntz/MiniMap.cpp	1		0	e8c0639f8082	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@blackPyramid	value	value SetTileSet8Colors::blackPyramid	u16	215	3	src/Gruntz/MiniMap.cpp	1		0	d99f9a703645	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@blue	value	value SetTileSet8Colors::blue	u16	69,124,255	3	src/Gruntz/MiniMap.cpp	1		0	012eacc1ec23	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@brick	value	value SetTileSet8Colors::brick	u16	57,97,180	3	src/Gruntz/MiniMap.cpp	1		0	9f62c7148394	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@bridge	value	value SetTileSet8Colors::bridge	u16	95,120	3	src/Gruntz/MiniMap.cpp	1		0	a8df1421e971	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@checkpointPyramid	value	value SetTileSet8Colors::checkpointPyramid	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	fea530458a3b	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@checkpointSwitch	value	value SetTileSet8Colors::checkpointSwitch	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	44f5f2720749	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@crumblingBridge	value	value SetTileSet8Colors::crumblingBridge	u16	0,114,228	3	src/Gruntz/MiniMap.cpp	1		0	74be6ce1fb8e	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@death	value	value SetTileSet8Colors::death	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	cb59e4bd46b6	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@green	value	value SetTileSet8Colors::green	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	440e684d80fe	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@ground	value	value SetTileSet8Colors::ground	u16	94	3	src/Gruntz/MiniMap.cpp	1		0	867a20df81e4	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@orange	value	value SetTileSet8Colors::orange	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	60296e41cdab	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@otherGround	value	value SetTileSet8Colors::otherGround	u16	40	3	src/Gruntz/MiniMap.cpp	1		0	42e193cce7ad	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@purple	value	value SetTileSet8Colors::purple	u16	43,161,255	3	src/Gruntz/MiniMap.cpp	1		0	eae07daeb0f4	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@red	value	value SetTileSet8Colors::red	u16	38,255	3	src/Gruntz/MiniMap.cpp	1		0	3c25d3618cc5	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@rock	value	value SetTileSet8Colors::rock	u16	148,167,189	3	src/Gruntz/MiniMap.cpp	1		0	03c9b125f55c	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@steadyBridge	value	value SetTileSet8Colors::steadyBridge	u16	18,24,210	3	src/Gruntz/MiniMap.cpp	1		0	2628b31ba661	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@timePyramid	value	value SetTileSet8Colors::timePyramid	u16	55	3	src/Gruntz/MiniMap.cpp	1		0	5697e9b04830	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@toggleBridge	value	value SetTileSet8Colors::toggleBridge	u16	0,38,228	3	src/Gruntz/MiniMap.cpp	1		0	41f33b05127c	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@wall	value	value SetTileSet8Colors::wall	u16	150	3	src/Gruntz/MiniMap.cpp	1		0	7690defd72f4	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@water	value	value SetTileSet8Colors::water	u16	48,100,111	3	src/Gruntz/MiniMap.cpp	1		0	a1f23709d0e9	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@waterEdge	value	value SetTileSet8Colors::waterEdge	u16	51,80,87	3	src/Gruntz/MiniMap.cpp	1		0	3ec2cd63afbf	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@yellowSwitch	value	value SetTileSet8Colors::yellowSwitch	u16	71,210,255	3	src/Gruntz/MiniMap.cpp	1		0	2048dcb6094f	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@Update#I#I#@occupantId/via:UNARY_OPERATOR	value	value Update::occupantId via UNARY_OPERATOR	i32	-1	1	src/Gruntz/MiniMap.cpp	1		0	7b92dc51e171	keep	nobody stands on the cell; OccupantAt of MapCellInline.h returns it
 value:c:MiniMap.cpp@S@CMiniMap@F@Update#I#I#@x	value	value Update::x	u32	0	1	src/Gruntz/MiniMap.cpp	1		0	48ae56dc5bcb	auto:loop-counter	
 value:c:MiniMap.cpp@S@CMiniMap@F@Update#I#I#@y	value	value Update::y	u32	0	1	src/Gruntz/MiniMap.cpp	1		0	08717af229ec	auto:loop-counter	
 extent:c:MovingLogic.cpp@S@CMovingLogic@F@Archive#*$@S@CArchiver#I#i#L#@buf	extent	extent Archive::buf	char[256]	256	1	src/Gruntz/MovingLogic.cpp	1		0	dbb473b3507d	pending	
@@ -4823,7 +4633,7 @@ call:c:@S@CImage@F@RenderFrame#*$@S@CVirtPage#I#I#I#:argument:2/via:/[1]	call	ca
 call:c:@S@CImage@F@RenderFrame#*$@S@CVirtPage#I#I#I#:argument:3	call	call CImage::RenderFrame(CVirtPage *, i32, i32, i32):argument:3	i32	344	1	src/Gruntz/Play.cpp	1		0	58d5b3f84339	keep	the row the message is drawn at
 call:c:@S@CImage@F@RenderFrame#*$@S@CVirtPage#I#I#I#:argument:3/via:/[1]	call	call CImage::RenderFrame(CVirtPage *, i32, i32, i32):argument:3 via /[1]	i32	2	1	src/Gruntz/Play.cpp	1		0	819ffb33977c	arithmetic	half the page: centred
 call:c:@S@CImage@F@Resolve#*$@S@CRezItm#I#:argument:2	call	call CImage::Resolve(CRezItm *, i32):argument:2	i32	1	1	src/Gruntz/Play.cpp	1		0	80e95279ee08	keep	boolean: the image has a transparent colour
-call:c:@S@CMiniMap@F@Init#*$@S@CGruntzMgr#I#:argument:2	call	call CMiniMap::Init(CGruntzMgr *, i32):argument:2	i32	250	1	src/Gruntz/Play.cpp	1		0	e6f620b38d6a	keep	refresh interval in milliseconds
+call:c:@S@CMiniMap@F@Init#*$@S@CGruntzMgr#l#:argument:2	call	call CMiniMap::Init(CGruntzMgr *, unsigned long):argument:2	unsigned long	250	1	src/Gruntz/Play.cpp	1		0	a313aaf1f899	keep	renamed from call CMiniMap::Init(CGruntzMgr *, i32):argument:2. refresh interval in milliseconds
 call:c:@S@CPlay@F@CameraBookmarkAt#I#:argument:1	call	call CPlay::CameraBookmarkAt(i32):argument:1	i32	0	1	src/Gruntz/Play.cpp	1		0	af17137b1f76	keep	the first element
 call:c:@S@CPlay@F@DrawMessageText#I#I#I#I#I#I#I#*$@S@tagRECT#:argument:2	call	call CPlay::DrawMessageText(i32, i32, b32, i32, i32, i32, b32, RECT *):argument:2	i32	120	4	src/Gruntz/Play.cpp	1		0	cc3c09389bd6	keep	font size step
 call:c:@S@CPlay@F@DrawMessageText#I#I#I#I#I#I#I#*$@S@tagRECT#:argument:4	call	call CPlay::DrawMessageText(i32, i32, b32, i32, i32, i32, b32, RECT *):argument:4	i32	255	4	src/Gruntz/Play.cpp	1		0	31edd0d57d63	keep	colour component
@@ -4837,6 +4647,7 @@ call:c:@S@CPlay@F@SetSavedGameTimeMs#i#:argument:1	call	call CPlay::SetSavedGame
 call:c:@S@CPlay@F@ShrinkView#I#:argument:1	call	call CPlay::ShrinkView(i32):argument:1	i32	4	1	src/Gruntz/Play.cpp	1		0	ccc8e075c0d9	keep	pixels per step
 call:c:@S@CPtrArray@F@InsertAt#I#*v#I#:argument:1/via:+[1]	call	call CPtrArray::InsertAt(int, void *, int):argument:1 via +[1]	int	1	1	src/Gruntz/Play.cpp	1		0	0c987075d01d	arithmetic	index arithmetic
 call:c:@S@CString@F@Format#*1C.#:argument:2/via:+[0]/%[0]/-[1]	call	call CString::Format(LPCTSTR, ...):argument:2 via +[0]/%[0]/-[1]		1	1	src/Gruntz/Play.cpp	1		0	b21c978807db	arithmetic	index arithmetic
+call:c:@S@CString@F@operator=#*1C#:argument:2/via:+[1]	call	call CString::operator=(LPCSTR):argument:2 via +[1]		1	1	src/Gruntz/Play.cpp	1		1	5f8141d3ed4e	auto:pointer-arithmetic	
 call:c:@S@CTriggerMgr@F@AddTrigger#I#I#I#I#I#$@S@tagRECT#S0_#S0_#S0_#S0_#S0_#I#l#l#l#:argument:12	call	call CTriggerMgr::AddTrigger(i32, i32, i32, i32, i32, RECT, RECT, RECT, RECT, RECT, RECT, i32, unsigned long, unsigned long, unsigned long):argument:12	i32	0	1	src/Gruntz/Play.cpp	1		0	a22fb9563cd8	keep	an argument this kind of trigger does not use
 call:c:@S@CTriggerMgr@F@AddTrigger#I#I#I#I#I#$@S@tagRECT#S0_#S0_#S0_#S0_#S0_#I#l#l#l#:argument:15	call	call CTriggerMgr::AddTrigger(i32, i32, i32, i32, i32, RECT, RECT, RECT, RECT, RECT, RECT, i32, unsigned long, unsigned long, unsigned long):argument:15	unsigned long	0	2	src/Gruntz/Play.cpp	1		0	3bad7e99bfe4	keep	an argument this kind of trigger does not use
 call:c:@S@CTriggerMgr@F@AddTriggerSwitch#I#I#I#I#$@S@tagRECT#S0_#S0_#S0_#S0_#S0_#I#l#I#:argument:13	call	call CTriggerMgr::AddTriggerSwitch(i32, i32, i32, i32, RECT, RECT, RECT, RECT, RECT, RECT, b32, unsigned long, i32):argument:13	i32	0	7	src/Gruntz/Play.cpp	1		0	a9dbee58e663	keep	an argument this kind of trigger does not use
@@ -4911,6 +4722,7 @@ value:c:@S@CPlay@FI@m_lastMessageId	value	value CPlay::m_lastMessageId	i32	0	1	s
 value:c:@S@CPlay@FI@m_loadingBarStep	value	value CPlay::m_loadingBarStep	i32	1	2	src/Gruntz/Play.cpp	1		0	3c23399aec10	arithmetic	one step further
 value:c:@S@CPlay@FI@m_scrollEdgeLock	value	value CPlay::m_scrollEdgeLock	i32	0	3	src/Gruntz/Play.cpp	2		0	19c0a89362ca	keep	no ScrollEdge bit
 value:c:@S@CPlay@FI@m_stepCountdown	value	value CPlay::m_stepCountdown	i32	0,2	7	src/Gruntz/Play.cpp	3		0	1de0fcd869d6	keep	one frame per page
+value:c:@S@CState@F@IsValid#	value	value CState::IsValid()	i32	0	1	src/Gruntz/Play.cpp	1		0	23301c51f0af	pending	reopened (was keep; changed: sites) boolean, b32 true/false; tested with ! here
 value:c:@S@CState@FI@m_cursorBufferIndex	value	value CState::m_cursorBufferIndex	i32	0	5	src/Gruntz/Play.cpp	2		0	1bf554e830d7	keep	the first of the two save-under buffers
 value:c:@S@CState@FI@m_statusBarDragOffsetX/via:CONDITIONAL_OPERATOR	value	value CState::m_statusBarDragOffsetX via CONDITIONAL_OPERATOR	i32	0	1	src/Gruntz/Play.cpp	1		0	06fea0b17727	keep	no offset
 value:c:@S@CState@FI@m_statusBarDragOffsetY/via:CONDITIONAL_OPERATOR	value	value CState::m_statusBarDragOffsetY via CONDITIONAL_OPERATOR	i32	0	1	src/Gruntz/Play.cpp	1		0	56d94d481e8a	keep	no offset
@@ -5013,7 +4825,8 @@ return:c:@S@CPlay@F@LoadWorld#I#	return	return CPlay::LoadWorld(i32)	i32	0,1	8	s
 return:c:@S@CPlay@F@SetSoundDelays#	return	return CPlay::SetSoundDelays()	i32	1	1	src/Gruntz/PlayAssetLoad.cpp	1		0	69344f271419	pending	
 return:c:@S@CPlay@F@UnloadGruntz#*$@S@CMulti#	return	return CPlay::UnloadGruntz(CMulti *)	i32	0,1	7	src/Gruntz/PlayAssetLoad.cpp	1		0	0abf8f46eab1	pending	
 value:c:@S@CAniMgr@F@HasWithPrefix#*1C#	value	value CAniMgr::HasWithPrefix(const char *)	i32	0	3	src/Gruntz/PlayAssetLoad.cpp	2		0	116e1101285f	pending	
-value:c:@S@CGameLevel@F@LoadFromSource#*$@S@CRezItm#	value	value CGameLevel::LoadFromSource(CRezItm *)	i32	0	5	src/Gruntz/PlayAssetLoad.cpp	3		0	2810811ff0f3	pending	
+value:c:@S@CGameLevel@F@LoadFromFile#*1C#	value	value CGameLevel::LoadFromFile(const char *)	b32	0	1	src/Gruntz/PlayAssetLoad.cpp	1		0	37ddc77d20ff	auto:proven-replacement	
+value:c:@S@CGameLevel@F@LoadFromSource#*$@S@CRezItm#	value	value CGameLevel::LoadFromSource(CRezItm *)	b32	0	4	src/Gruntz/PlayAssetLoad.cpp	2		0	2810811ff0f3	auto:proven-replacement	
 value:c:@S@CImageSetRegistry@F@HasWithPrefix#*1C#	value	value CImageSetRegistry::HasWithPrefix(const char *)	i32	0	2	src/Gruntz/PlayAssetLoad.cpp	2		0	89f5232b677e	pending	
 value:c:@S@CSound@FI@m_replayDelayMs	value	value CSound::m_replayDelayMs	i32	0,100,250,1000,3000,4000,5000,10000	33	src/Gruntz/PlayAssetLoad.cpp	2		0	70c4d7802c3b	pending	
 value:c:@S@CSoundMgr@F@HasWithPrefix#*1C#	value	value CSoundMgr::HasWithPrefix(const char *)	i32	0	2	src/Gruntz/PlayAssetLoad.cpp	2		0	dcd4868b27ef	pending	
@@ -6104,7 +5917,7 @@ value:c:DynamicMgr.cpp@S@CDynamicMgr@F@SumWeighted#@sum	value	value SumWeighted:
 value:c:DynamicMgr.cpp@S@CDynamicMgr@F@UpdateObjects#I#@advanceClock	value	value UpdateObjects::advanceClock	i32	0	1	src/Wwd/DynamicMgr.cpp	1		0	2166327ffbb3	keep	renamed from value:c:WwdObjMgr.cpp@S@CDynamicMgr@F@UpdateObjects#I#@advanceClock. boolean parameter tested against 0; declared i32 in DDrawMgr/DDrawChildGroup.h
 value:c:DynamicMgr.cpp@S@CDynamicMgr@F@UpdateObjects#I#@i	value	value UpdateObjects::i	i32	0	2	src/Wwd/DynamicMgr.cpp	1		0	3241c6dee766	auto:loop-counter	
 return:c:@S@CGameLevel@F@BroadPhase#*$@S@CDynamic#I#I#	return	return CGameLevel::BroadPhase(CDynamic *, i32, i32)	i32	0,1	3	src/Wwd/GameLevelMove.cpp	1		0	ac9a3d55c7ec	keep	boolean success result written 0/1; the declaration is in Gruntz/GameLevel.h (other lane): proposal b32 with true/false
-value:c:@S@CGameLevel@F@BroadPhase#*$@S@CDynamic#I#I#	value	value CGameLevel::BroadPhase(CDynamic *, i32, i32)	i32	0	4	src/Wwd/GameLevelMove.cpp	1		0	d900cae669cb	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+value:c:@S@CGameLevel@F@BroadPhase#*$@S@CDynamic#I#I#	value	value CGameLevel::BroadPhase(CDynamic *, i32, i32)	b32	0	4	src/Wwd/GameLevelMove.cpp	1		0	d900cae669cb	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:GameLevelMove.cpp@S@CGameLevel@F@ApplyMove#*$@S@CDynamic#I#I#I#@result	value	value ApplyMove::result	i32	0	1	src/Wwd/GameLevelMove.cpp	1		0	3315a48f4673	auto:local-zero-init	
 value:c:GameLevelMove.cpp@S@CGameLevel@F@MoveAxisAligned#*$@S@CDynamic#I#I#I#@result	value	value MoveAxisAligned::result	i32	0	1	src/Wwd/GameLevelMove.cpp	1		0	b5acf2830007	auto:local-zero-init	
 value:c:GameLevelMove.cpp@S@CGameLevel@F@MoveStepXHi#*$@S@CDynamic#I#I#*I#I#@state	value	value MoveStepXHi::state	i32	0	1	src/Wwd/GameLevelMove.cpp	1		0	253e4c006e08	auto:local-zero-init	
