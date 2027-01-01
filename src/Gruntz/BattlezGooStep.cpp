@@ -6,11 +6,11 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/BattlezDifficulty.h>
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>

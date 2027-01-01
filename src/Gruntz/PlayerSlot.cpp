@@ -15,7 +15,6 @@
 #include <Gruntz/AmbientSoundMgr.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/BankMgr.h>
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CBrickz.h>
 #include <Gruntz/ChatBox.h>
@@ -23,6 +22,7 @@
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CommandMgr.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
@@ -281,7 +281,7 @@ b32 CPlayerSlot::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             ar->Read(&m_maxGruntz, sizeof(m_maxGruntz));
             break;
     }
-    return GetBattlezAiController()->Archive(ar, mode, typeId, payload) != false;
+    return GetCompConAI()->Archive(ar, mode, typeId, payload) != false;
 }
 
 RVA(0x000dafb0, 0x71)
@@ -359,7 +359,7 @@ b32 CPlayerSlot::Deactivate() {
         return false;
     }
     if (!m_humanControlled) {
-        GetBattlezAiController()->Deactivate();
+        GetCompConAI()->Deactivate();
     }
     m_active = false;
     return true;

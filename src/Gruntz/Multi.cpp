@@ -13,11 +13,11 @@
 #include <Enums.h>
 #include <Gruntz/AmbientSoundMgr.h>
 #include <Gruntz/Attract.h>
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ChatBox.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/CommandMgr.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/ErrorStringId.h>
@@ -419,12 +419,12 @@ b32 CMulti::SetLevel(i32 level, i32 unused) {
         if (player == NULL) {
             return false;
         }
-        player->GetBattlezAiController()->Term();
-        if (!player->GetBattlezAiController()->Init(m_mgr, i, player->GetDifficulty())) {
+        player->GetCompConAI()->Term();
+        if (!player->GetCompConAI()->Init(m_mgr, i, player->GetDifficulty())) {
             return false;
         }
         if (player->IsHumanControlled() && player->IsActive()) {
-            player->GetBattlezAiController()->Deactivate();
+            player->GetCompConAI()->Deactivate();
         }
     }
     StartLevelPlay();

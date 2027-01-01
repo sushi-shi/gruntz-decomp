@@ -15,9 +15,9 @@
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/ArrivalFlagsPreset.h>
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ColorTint.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FrameClock.h>
@@ -333,19 +333,19 @@ void CGrunt::StepBehavior(char*) {
         i32 flags = reg->GetMapMgr()->CellFlagsAt(tileX, tileY);
         if (flags & 0x100000) {
             reg->GetPlayer(0)
-                .GetBattlezAiController()
+                .GetCompConAI()
                 ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
         } else if (flags & 0x200000) {
             reg->GetPlayer(1)
-                .GetBattlezAiController()
+                .GetCompConAI()
                 ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
         } else if (flags & 0x400000) {
             reg->GetPlayer(2)
-                .GetBattlezAiController()
+                .GetCompConAI()
                 ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
         } else if (flags & 0x800000) {
             reg->GetPlayer(3)
-                .GetBattlezAiController()
+                .GetCompConAI()
                 ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
         }
 

@@ -13,7 +13,6 @@
 #include <Gruntz/AmbientSoundMgr.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/BankMgr.h>
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CBrickz.h>
 #include <Gruntz/ChatBox.h>
@@ -21,6 +20,7 @@
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CommandMgr.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>

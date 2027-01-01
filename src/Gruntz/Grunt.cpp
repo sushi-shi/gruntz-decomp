@@ -16,10 +16,10 @@
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/ArrivalFlagsPreset.h>
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ColorTint.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/EnemyAiType.h>
@@ -897,7 +897,7 @@ b32 CGrunt::StepGruntMovement() {
         return true;
     }
     if (m_aiType == AI_BATTLEZ_PATH) {
-        CCompConAI* ai = g_gameReg->GetPlayer(m_playerIndex).GetBattlezAiController();
+        CCompConAI* ai = g_gameReg->GetPlayer(m_playerIndex).GetCompConAI();
         if (ai != NULL && ai->ValidateUnitPath(this) == false) {
             SetEntrancePos(true, true);
             return false;

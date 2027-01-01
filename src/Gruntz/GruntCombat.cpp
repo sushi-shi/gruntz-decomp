@@ -12,8 +12,8 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/ArrivalFlagsPreset.h>
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FrameClock.h>

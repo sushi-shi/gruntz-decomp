@@ -2,9 +2,9 @@
 
 #include <rva.h>
 
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BattlezRouteInline.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCoordInline.h>
@@ -47,7 +47,7 @@ b32 CCompConAI::SendSpyToEnemyBase(CGrunt* unit) {
     CCompConAI* opponent = NULL;
     if (targetPlayer >= 0 && targetPlayer < PLAYER_SLOT_COUNT) {
         player = &m_game->GetPlayer(targetPlayer);
-        opponent = player->GetBattlezAiController();
+        opponent = player->GetCompConAI();
     }
     if (unit->CoordsEmpty()) {
         if (targetPlayer == -1) {
@@ -55,7 +55,7 @@ b32 CCompConAI::SendSpyToEnemyBase(CGrunt* unit) {
                 return true;
             }
             i32 index = ChooseOpponent();
-            CCompConAI* target = m_game->GetPlayer(index).GetBattlezAiController();
+            CCompConAI* target = m_game->GetPlayer(index).GetCompConAI();
             if (target != NULL) {
                 i32 count = target->GetAttackWaypointCount();
                 Coord goal = target->GetBaseTile();
@@ -83,7 +83,7 @@ b32 CCompConAI::SendSpyToEnemyBase(CGrunt* unit) {
             unit->ResetDwell();
             return true;
         }
-        CCompConAI* target = m_game->GetPlayer(targetPlayer).GetBattlezAiController();
+        CCompConAI* target = m_game->GetPlayer(targetPlayer).GetCompConAI();
         if (target == NULL) {
             return true;
         }

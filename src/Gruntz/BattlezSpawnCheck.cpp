@@ -2,10 +2,10 @@
 
 #include <rva.h>
 
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>

@@ -5,8 +5,8 @@
 
 #include <Enums.h>
 #include <Gruntz/BattlezDifficulty.h>
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/ColorTint.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 
@@ -134,8 +134,8 @@ public:
         return m_maxGruntz;
     }
 
-    CCompConAI* GetBattlezAiController() {
-        return &m_battlezAiController;
+    CCompConAI* GetCompConAI() {
+        return &m_compConAI;
     }
 
     i32 m_playerIndex;
@@ -155,7 +155,7 @@ public:
 
     b32 m_optionsPresenceCounted;
 
-    CCompConAI m_battlezAiController;
+    CCompConAI m_compConAI;
     i32 m_focusX;
     i32 m_focusY;
     i32 m_maxGruntz;

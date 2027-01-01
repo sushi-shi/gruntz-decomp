@@ -25,7 +25,7 @@
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
-#include <Gruntz/BattlezMapConfig.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
@@ -4532,17 +4532,17 @@ b32 CGruntzMgr::SetupBattlez() {
             if (training) {
                 difficulty = BZDIFF_EASY;
             }
-            if (!m_players[slot].GetBattlezAiController()->Init(this, slot, difficulty)) {
+            if (!m_players[slot].GetCompConAI()->Init(this, slot, difficulty)) {
                 return false;
             }
-            m_players[slot].GetBattlezAiController()->Deactivate();
+            m_players[slot].GetCompConAI()->Deactivate();
             slot++;
             m_players[slot].SetHumanControlled(false);
             difficulty = m_players[slot].GetDifficulty();
             if (training) {
                 difficulty = BZDIFF_EASY;
             }
-            if (!m_players[slot].GetBattlezAiController()->Init(this, slot, difficulty)) {
+            if (!m_players[slot].GetCompConAI()->Init(this, slot, difficulty)) {
                 return false;
             }
         } else {
@@ -4551,7 +4551,7 @@ b32 CGruntzMgr::SetupBattlez() {
             if (training) {
                 difficulty = BZDIFF_EASY;
             }
-            if (!m_players[slot].GetBattlezAiController()->Init(this, slot, difficulty)) {
+            if (!m_players[slot].GetCompConAI()->Init(this, slot, difficulty)) {
                 return false;
             }
         }
@@ -4567,7 +4567,7 @@ b32 CGruntzMgr::UpdateBattlez() {
     for (i32 i = 0; i < m_computerPlayerCount + 1; i++) {
         CPlayerSlot* slot = &m_players[i];
         if (turn == i && !slot->IsHumanControlled() && slot->IsActive()) {
-            slot->GetBattlezAiController()->Update();
+            slot->GetCompConAI()->Update();
             turn = g_battlezTurnPlayerIndex;
         }
     }

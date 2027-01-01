@@ -454,7 +454,7 @@ i32 CExitTrigger::Idle() {
             } else {
                 CPlayerSlot* board = &g_gameReg->GetPlayer(owningPlayer);
                 if (board != NULL && board->IsHumanControlled() == false) {
-                    board->GetBattlezAiController()->Deactivate();
+                    board->GetCompConAI()->Deactivate();
                 }
             }
         } else {

@@ -19,7 +19,6 @@
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/ArrivalFlagsPreset.h>
 #include <Gruntz/BankMgr.h>
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CBrickz.h>
@@ -28,6 +27,7 @@
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CommandMgr.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
@@ -1389,8 +1389,8 @@ void CPlay::ClearLevelState() {
     }
     m_cameraBookmarks.RemoveAll();
     for (i = 0; i < 4; i++) {
-        m_mgr->GetPlayer(i).GetBattlezAiController()->Term();
-        m_mgr->GetPlayer(i).GetBattlezAiController()->Deactivate();
+        m_mgr->GetPlayer(i).GetCompConAI()->Term();
+        m_mgr->GetPlayer(i).GetCompConAI()->Deactivate();
     }
     m_cameraBookmarkIndex = -1;
 }
@@ -5103,7 +5103,7 @@ b32 CPlay::StartLevelPlay() {
         return false;
     }
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        g_gameReg->GetPlayer(i).GetBattlezAiController()->AddGruntz();
+        g_gameReg->GetPlayer(i).GetCompConAI()->AddGruntz();
     }
     m_levelTimeExpired = false;
     if (m_levelTimer != NULL) {

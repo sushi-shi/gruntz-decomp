@@ -158,7 +158,6 @@ value:c:@S@CAnimatedMenuItem@FI@m_frameIndex	value	value CAnimatedMenuItem::m_fr
 value:c:@S@CAnimatedMenuItem@FI@m_framePeriodMs	value	value CAnimatedMenuItem::m_framePeriodMs	u32	100	2	include/Gruntz/AnimatedMenuItem.h	2		0	b5e400baa1a9	keep	milliseconds, written 100
 value:c:@S@CAnimatedMenuItem@FI@m_frameTimerMs	value	value CAnimatedMenuItem::m_frameTimerMs	u32	0	3	include/Gruntz/AnimatedMenuItem.h	2		0	7d1c7b8b4f81	keep	0 ms left: the next Update shows a frame
 unparsed:ArrivalFlagsPreset.h	unparsed	include/Gruntz/ArrivalFlagsPreset.h		0,1,3	11	include/Gruntz/ArrivalFlagsPreset.h	1		0	fb8cedc2540a	keep	macro bodies: default radius 3 of PlayerDefenderRadius, + 1 as arithmetic, boolean arguments
-extent:c:@S@CCompConAI@FI@m_reserved12c	extent	extent CCompConAI::m_reserved12c	i32[4]	4	1	include/Gruntz/BattlezMapConfig.h	1		0	04fb08091b3e	count/size	renamed from extent CBattlezAiController::m_reserved12c. extent of an @identity-TODO member that is only streamed
 unparsed:BattlezUnitKind.h	unparsed	include/Gruntz/BattlezUnitKind.h		1,2,3,4,5,6,7,8,9,10,11,12,+4	16	include/Gruntz/BattlezUnitKind.h	1		0	987d5968c0f7	pending	
 extent:c:@S@BootyCheatInfo@FI@m_description	extent	extent BootyCheatInfo::m_description	char[128]	128	1	include/Gruntz/BootyState.h	1		0	58a005caab0d	count/size	the record's two texts; the table's stride is 160 bytes in retail
 extent:c:@S@BootyCheatInfo@FI@m_encodedCode	extent	extent BootyCheatInfo::m_encodedCode	char[32]	32	1	include/Gruntz/BootyState.h	1		0	42affac211c8	count/size	the record's two texts; the table's stride is 160 bytes in retail
@@ -208,6 +207,7 @@ call:c:@S@CCommandMgr@F@AddCommand#I#c#c#c#s#s#c#c#:argument:3	call	call CComman
 call:c:@S@CCommandMgr@F@AddCommand#I#c#c#c#s#s#c#c#:argument:5	call	call CCommandMgr::AddCommand(b32, u8, u8, u8, u16, u16, u8, u8):argument:5	u16	0	4	include/Gruntz/CommandMgr.h	1		0	722afd55dac2	pending	
 call:c:@S@CCommandMgr@F@AddCommand#I#c#c#c#s#s#c#c#:argument:6	call	call CCommandMgr::AddCommand(b32, u8, u8, u8, u16, u16, u8, u8):argument:6	u16	0	4	include/Gruntz/CommandMgr.h	1		0	ae88264ea5d2	pending	
 call:c:@S@CCommandMgr@F@AddCommand#I#c#c#c#s#s#c#c#:argument:8	call	call CCommandMgr::AddCommand(b32, u8, u8, u8, u16, u16, u8, u8):argument:8	u8	0	10	include/Gruntz/CommandMgr.h	1		0	1834f80d7fbf	pending	
+extent:c:@S@CCompConAI@FI@m_reserved12c	extent	extent CCompConAI::m_reserved12c	i32[4]	4	1	include/Gruntz/CompConAI.h	1		0	04fb08091b3e	count/size	renamed from extent CBattlezAiController::m_reserved12c. extent of an @identity-TODO member that is only streamed
 value:c:@S@CConInfo@FI@m_cmdDelay	value	value CConInfo::m_cmdDelay	i32	0	2	include/Gruntz/ConMgr.h	1		0	a97b5ad43c48	keep	0: no delay chosen
 value:c:@S@CConInfo@FI@m_resendDelay	value	value CConInfo::m_resendDelay	i32	0	2	include/Gruntz/ConMgr.h	1		0	a9e37ce75535	keep	0: no delay chosen
 value:c:@S@CControlMgr@FI@m_deviceSelection/via:CXX_STATIC_CAST_EXPR	value	value CControlMgr::m_deviceSelection via CXX_STATIC_CAST_EXPR	InputDeviceSel	0	2	include/Gruntz/ControlMgr.h	1	INPUTDEV_NONE=0	0	9e13625c2fc4	pending	

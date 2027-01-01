@@ -1,5 +1,5 @@
-#ifndef SRC_GRUNTZ_BATTLEZMAPCONFIG_H
-#define SRC_GRUNTZ_BATTLEZMAPCONFIG_H
+#ifndef SRC_GRUNTZ_COMPCONAI_H
+#define SRC_GRUNTZ_COMPCONAI_H
 
 #include <rva.h>
 
@@ -215,4 +215,4 @@ public:
     i32 m_wingzPct;
 };
 
-#endif // SRC_GRUNTZ_BATTLEZMAPCONFIG_H
+#endif // SRC_GRUNTZ_COMPCONAI_H

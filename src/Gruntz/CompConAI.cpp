@@ -2,6 +2,8 @@
 
 #include <rva.h>
 
+#include <Gruntz/CompConAI.h>
+
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/DynamicMgrScanInline.h>
@@ -10,7 +12,6 @@
 #include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/BattlezGruntInline.h>
 #include <Gruntz/BattlezIntervalMs.h>
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BattlezRouteInline.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/BattlezTask.h>
@@ -3029,7 +3030,7 @@ b32 CCompConAI::ClaimCellFromRow(i32 intruderPlayer, i32 intruderUnit, i32, i32)
         Coord current = ScreenTile(unit);
         if (unit->GetBattlezTask() == BZTASK_ADVANCE && unit->GetBattlezTargetPlayerIndex() != -1) {
             Coord marker = m_game->GetPlayer(unit->GetBattlezTargetPlayerIndex())
-                               .GetBattlezAiController()
+                               .GetCompConAI()
                                ->GetBaseTile();
             i32 dx = marker.m_x - current.m_x;
             i32 dy = marker.m_y - current.m_y;
@@ -3233,7 +3234,7 @@ Coord CCompConAI::PickAttackWaypoint(CGrunt* unit, i32 targetPlayerIndex) {
     i32 tileX = current.m_x;
     i32 tileY = current.m_y;
     CPtrArray* attackWaypoints =
-        m_game->GetPlayer(targetPlayerIndex).GetBattlezAiController()->GetAttackWaypoints();
+        m_game->GetPlayer(targetPlayerIndex).GetCompConAI()->GetAttackWaypoints();
     i32 waypointCount = attackWaypoints->GetSize();
     if (waypointCount != 0) {
         i32 waypointIndex = rand() % waypointCount;

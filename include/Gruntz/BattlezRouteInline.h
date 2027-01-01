@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_GRUNTZ_BATTLEZROUTEINLINE_H
 #define GRUNTZ_GRUNTZ_BATTLEZROUTEINLINE_H
 
-#include <Gruntz/BattlezMapConfig.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/PlayerSlot.h>
 
 #include <stdlib.h>

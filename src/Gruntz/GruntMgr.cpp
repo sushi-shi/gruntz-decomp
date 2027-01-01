@@ -14,12 +14,12 @@
 #include <Gruntz/ActionOptions.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ArrivalFlagsPreset.h>
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/BrickzNeighborMacros.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CommandMgr.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/ErrorStringId.h>
@@ -4184,8 +4184,7 @@ b32 CGruntMgr::ResurrectGruntsInArea(i32 centerX, i32 centerY, i32 radiusTiles) 
                     != -1) {
                     resurrected = true;
                 }
-            } else if (player->GetBattlezAiController()->TryResurrectGruntAt(tileX, tileY)
-                       != false) {
+            } else if (player->GetCompConAI()->TryResurrectGruntAt(tileX, tileY) != false) {
                 resurrected = true;
             }
         }

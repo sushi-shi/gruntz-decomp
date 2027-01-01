@@ -2,10 +2,10 @@
 
 #include <rva.h>
 
-#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BattlezRouteInline.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/BattlezTask.h>
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
@@ -230,7 +230,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
         }
     }
     targetPlayerIndex = unit->GetBattlezTargetPlayerIndex();
-    CCompConAI* opponent = m_game->GetPlayer(targetPlayerIndex).GetBattlezAiController();
+    CCompConAI* opponent = m_game->GetPlayer(targetPlayerIndex).GetCompConAI();
     Coord baseTile = opponent->GetBaseTile();
     if (unit->CoordsEmpty()) {
         switch (unit->GetAiState()) {
