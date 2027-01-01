@@ -18,10 +18,6 @@ extern const u32 g_defaultMaxStep;
 
 class CMovingLogic : public CUserLogic {
 public:
-    enum EGruntScale {
-        GRUNT_SCALE,
-    };
-
     virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x00013bb0, 0x4)
     virtual unsigned long GetUserClassType() OVERRIDE {
@@ -43,12 +39,9 @@ public:
     }
 
 public:
-    CMovingLogic();
-    CMovingLogic(CUserLogic::EInlineBase);
-    CMovingLogic(CMotionMgr::EInlineBase);
-
+    RVA(0x00013940, 0x1e1)
+    CMovingLogic() {}
     CMovingLogic(CDynamic* owner);
-    CMovingLogic(CDynamic* owner, EGruntScale);
 
     virtual void Move();
 
@@ -60,15 +53,7 @@ public:
     Coord m_previousScreenPosition;
     GZ_ENUM_STORAGE(MoveResultFlags, i32) m_collisionFlags;
     GZ_ENUM_STORAGE(MoveRequestFlags, i32) m_moveFlags;
-
-private:
-    void BeginMotion();
 };
-
-inline CMovingLogic::CMovingLogic(CUserLogic::EInlineBase) {}
-
-inline CMovingLogic::CMovingLogic(CMotionMgr::EInlineBase)
-    : CUserLogic(CUserLogic::INLINE_BASE), m_motion(CMotionMgr::INLINE_BASE) {}
 
 inline CMovingLogic::CMovingLogic(CDynamic* owner) : CUserLogic(owner) {
     i32 minX = m_logicRecord->m_minX;
@@ -108,61 +93,7 @@ inline CMovingLogic::CMovingLogic(CDynamic* owner) : CUserLogic(owner) {
         static_cast<double>(g_frameTime) * 0.001,
         0.0
     );
-    CMotionMgr* m = Motion();
-    double maxStep = static_cast<double>(g_defaultMaxStep);
-    m->m_maxStep.m_x = maxStep;
-    m->m_maxStep.m_y = maxStep;
-    m->m_maxStep.m_z = maxStep;
-    BeginMotion();
-}
-
-// Grunt construction preserves the out-of-line maximum-step setter.
-inline CMovingLogic::CMovingLogic(CDynamic* owner, EGruntScale) : CUserLogic(owner) {
-    i32 minX = m_logicRecord->m_minX;
-    if (minX == 0) {
-        Motion()->m_minBounds.m_x = g_movingLogicMin;
-    } else {
-        Motion()->m_minBounds.m_x = static_cast<double>(minX);
-    }
-    i32 minY = m_logicRecord->m_minY;
-    if (minY == 0) {
-        Motion()->m_minBounds.m_y = g_movingLogicMin;
-    } else {
-        Motion()->m_minBounds.m_y = static_cast<double>(minY);
-    }
-    i32 maxX = m_logicRecord->m_maxX;
-    if (maxX == 0) {
-        Motion()->m_maxBounds.m_x = g_movingLogicMax;
-    } else {
-        Motion()->m_maxBounds.m_x = static_cast<double>(maxX);
-    }
-    i32 maxY = m_logicRecord->m_maxY;
-    if (maxY == 0) {
-        Motion()->m_maxBounds.m_y = g_movingLogicMax;
-    } else {
-        Motion()->m_maxBounds.m_y = static_cast<double>(maxY);
-    }
-    m_motion.Init(
-        static_cast<double>(m_object->m_screenX),
-        static_cast<double>(m_object->m_screenY),
-        0.0,
-        static_cast<double>(m_object->m_speedX),
-        static_cast<double>(m_object->m_speedY),
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        static_cast<double>(g_frameTime) * 0.001,
-        0.0
-    );
     m_motion.SetMaxStep(static_cast<double>(g_defaultMaxStep));
-    m_collisionFlags = 0;
-    m_moveFlags = 0;
-    m_object->m_moveMode = MOVE_DIRECT;
-    CMovingLogic::Move();
-}
-
-inline void CMovingLogic::BeginMotion() {
     m_collisionFlags = 0;
     m_moveFlags = 0;
     m_object->m_moveMode = MOVE_DIRECT;

@@ -10,7 +10,7 @@
 
 class CAniCycle : public CUserLogic, public CWapX {
 public:
-    CAniCycle() : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CAniCycle() {}
     CAniCycle(CDynamic* obj);
 
     RVA(0x0000f450, 0x6)

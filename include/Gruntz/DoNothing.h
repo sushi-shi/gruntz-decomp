@@ -9,7 +9,7 @@
 
 class CDoNothing : public CUserLogic, public CWapX {
 public:
-    CDoNothing() : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CDoNothing() {}
     CDoNothing(CDynamic* obj);
 
     RVA(0x0000f6b0, 0x6)

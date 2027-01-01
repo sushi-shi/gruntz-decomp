@@ -20,8 +20,8 @@ public:
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_PROJECTILE;
     }
-    CProjectile();
-    CProjectile(CUserLogic::EInlineBase) {}
+    RVA(0x000126e0, 0x1fc)
+    CProjectile() {}
     CProjectile(CDynamic* owner);
     virtual ~CProjectile() OVERRIDE;
 

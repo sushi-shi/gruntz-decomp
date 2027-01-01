@@ -10,7 +10,7 @@
 
 class CBehindCandyAni : public CUserLogic, public CWapX {
 public:
-    CBehindCandyAni() : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CBehindCandyAni() {}
     CBehindCandyAni(CDynamic* obj);
 
     virtual void ProcessState(u32 id) OVERRIDE;

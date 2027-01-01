@@ -42,7 +42,6 @@
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdGameObjectInline.h>
-#include <Wwd/WwdSpriteAnimationInline.h>
 
 #include <ddraw.h>
 #include <stdlib.h>
@@ -75,7 +74,10 @@ b32 CSprite::SetAnimationByName(const char* name, b32 advanceImmediately) {
     if (!animation) {
         return false;
     }
-    SET_ANIMATION_AND_MAYBE_ADVANCE(this, animation, advanceImmediately)
+    m_animationCursor.SetAnimation(animation);
+    if (advanceImmediately) {
+        m_animationCursor.Advance(g_engineFrameDelta);
+    }
     return true;
 }
 

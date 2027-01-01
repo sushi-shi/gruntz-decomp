@@ -87,7 +87,7 @@ static inline b32 IsEasyMode(const CGruntzMgr* mgr) {
 
 // @early-stop
 RVA(0x00095b10, 0x15f0)
-CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     Coord pos = ScreenPos(m_object);
     m_object->m_screenX = (pos.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
     m_object->m_screenY = (pos.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
@@ -458,7 +458,7 @@ void CToyPeek::BuildStateMap() {
 
 // @early-stop
 RVA(0x00098140, 0x18e)
-CToyPeek::CToyPeek(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CToyPeek::CToyPeek(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_object->m_screenY = ScreenPos(m_object).m_y - TOY_PEEK_RISE_PX;
     m_object->SetSortKey(SORTKEY_GRUNT_HUD);
     SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", m_object->GetSmarts());
@@ -660,7 +660,7 @@ b32 CInGameIcon::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 }
 
 RVA(0x00099110, 0x215)
-CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         return;

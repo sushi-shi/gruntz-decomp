@@ -26,7 +26,7 @@ i32 ToobSpikez(CDynamic* owner) {
 
 // @early-stop
 RVA(0x001145c0, 0x18e)
-CToobSpikez::CToobSpikez(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CToobSpikez::CToobSpikez(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SwitchAnimationByName("GAME_CYCLE100", 0);
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));

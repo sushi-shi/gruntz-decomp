@@ -10,7 +10,7 @@
 
 class CSingleFrameMessage : public CUserLogic, public CWapX {
 public:
-    CSingleFrameMessage() : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CSingleFrameMessage() {}
     CSingleFrameMessage(CDynamic* obj);
 
     RVA(0x0000f580, 0x6)

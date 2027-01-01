@@ -80,8 +80,7 @@ i32 GruntPowerupSprite(CDynamic* owner) {
 }
 
 RVA(0x0007e3e0, 0x178)
-CGruntSelectedSprite::CGruntSelectedSprite(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CGruntSelectedSprite::CGruntSelectedSprite(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("GAME_GRUNTSELECTEDSPRITE");
     SwitchAnimationByName("GAME_GRUNTSELECTEDSPRITE", 0);
     SET_ANIMATION_ACT("A");
@@ -148,8 +147,7 @@ static inline i32 MeterFrame(i32 percent) {
 }
 
 RVA(0x0007eb00, 0x170)
-CGruntHealthSprite::CGruntHealthSprite(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CGruntHealthSprite::CGruntHealthSprite(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageFrameByName("GAME_GRUNTHEALTHSPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
     m_displayedValue = HEALTH_FULL;
@@ -227,8 +225,7 @@ i32 CGruntHealthSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object
 }
 
 RVA(0x0007f350, 0x16a)
-CGruntToySprite::CGruntToySprite(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CGruntToySprite::CGruntToySprite(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", 0);
     SET_ANIMATION_ACT("A");
     Hide();
@@ -336,8 +333,7 @@ i32 CGruntWingzTimeSprite::GetValue(CGrunt* grunt) {
 }
 
 RVA(0x0007fdb0, 0x166)
-CGruntPowerupSprite::CGruntPowerupSprite(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CGruntPowerupSprite::CGruntPowerupSprite(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("GAME_LIGHTING_POWERUP");
     SwitchAnimationByName("GAME_CYCLE100", 0);
     m_object->SetSortKey(SORTKEY_GRUNT_POWERUP);

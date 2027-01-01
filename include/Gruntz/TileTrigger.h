@@ -32,7 +32,7 @@ public:
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_COVEREDPOWERUP;
     }
-    CCoveredPowerup() : CTileTrigger(CUserLogic::INLINE_BASE) {}
+    CCoveredPowerup() {}
     CCoveredPowerup(CDynamic* obj);
 };
 

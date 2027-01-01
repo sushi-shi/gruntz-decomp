@@ -24,8 +24,7 @@ i32 StatusBarSprite(CDynamic* owner) {
 }
 
 RVA(0x0010c230, 0x178)
-CStatusBarSprite::CStatusBarSprite(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CStatusBarSprite::CStatusBarSprite(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("GAME_STATUSBARSPRITE");
     SwitchAnimationByName("GAME_SINGLEIMAGEANI", 0);
     SET_ANIMATION_ACT("A");

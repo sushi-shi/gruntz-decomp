@@ -721,7 +721,7 @@ void CTimeBomb::BuildStateMap() {
 
 // @early-stop
 RVA(0x000e1b90, 0x23d)
-CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     m_object->SetSortKey(SORTKEY_PROJECTILE);
     SetImageSetByName("GAME_TIMEBOMB");

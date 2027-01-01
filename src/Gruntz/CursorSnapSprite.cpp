@@ -26,8 +26,7 @@ i32 CursorSnapSprite(CDynamic* owner) {
 }
 
 RVA(0x0003a340, 0x16e)
-CCursorSnapSprite::CCursorSnapSprite(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CCursorSnapSprite::CCursorSnapSprite(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("GAME_CURSORSNAPSPRITE");
     SwitchAnimationByName("GAME_SINGLEIMAGEANI", false);
     SET_ANIMATION_ACT("A");

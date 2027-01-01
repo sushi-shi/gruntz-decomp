@@ -20,7 +20,7 @@ public:
     }
 
 public:
-    CRollingBall() : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CRollingBall() {}
     CRollingBall(CDynamic* obj);
 
     virtual void ProcessState(u32 id) OVERRIDE;

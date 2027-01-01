@@ -80,7 +80,6 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/WwdGameObjectFamily.h>
-#include <Wwd/WwdSpriteAnimationInline.h>
 
 #include <math.h>
 #include <stdlib.h>

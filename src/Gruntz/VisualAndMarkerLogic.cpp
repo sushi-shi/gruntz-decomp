@@ -127,7 +127,7 @@ i32 GuardPoint(CDynamic* owner) {
 }
 
 RVA(0x000aad20, 0x15c)
-CAniCycle::CAniCycle(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CAniCycle::CAniCycle(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     if (m_wwdObject->GetAnimationCursor().GetAnimation() == NULL) {
         SwitchAnimationByName("GAME_CYCLE100", 0);
@@ -161,8 +161,7 @@ i32 CAniCycle::Wait() {
 }
 
 RVA(0x000ab310, 0x18d)
-CSingleFrameMessage::CSingleFrameMessage(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CSingleFrameMessage::CSingleFrameMessage(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     m_object->SetImageFrameByName("GAME_MESSAGEZ", m_wwdObject->m_id);
     CRect bounds;
@@ -206,8 +205,7 @@ i32 CSingleFrameMessage::Wait() {
 }
 
 RVA(0x000ab940, 0x1b8)
-CSimpleAnimation::CSimpleAnimation(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CSimpleAnimation::CSimpleAnimation(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     CheckLargeAnimation(this);
 }
@@ -238,25 +236,25 @@ i32 CSimpleAnimation::Wait() {
 }
 
 RVA(0x000abfa0, 0x1b6)
-CFrontCandy::CFrontCandy(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CFrontCandy::CFrontCandy(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_object->SetSortKey(SORTKEY_OVERLAY);
     CheckLargeAnimation(this);
 }
 
 RVA(0x000ac1d0, 0x1a5)
-CDoNothing::CDoNothing(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CDoNothing::CDoNothing(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     CheckLargeAnimation(this);
 }
 
 RVA(0x000ac3f0, 0x1b1)
-CBehindCandy::CBehindCandy(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CBehindCandy::CBehindCandy(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_object->SetSortKey(0);
     CheckLargeAnimation(this);
 }
 
 RVA(0x000ac620, 0x1cf)
-CEyeCandy::CEyeCandy(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CEyeCandy::CEyeCandy(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (m_object->GetSortKey() == 0 && m_object->GetFrameImage() != NULL) {
         m_object->SetSortKey(
             ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY()
@@ -267,7 +265,7 @@ CEyeCandy::CEyeCandy(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), 
 }
 
 RVA(0x000ac870, 0x20e)
-CEyeCandyAni::CEyeCandyAni(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CEyeCandyAni::CEyeCandyAni(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     INITIALIZE_DEFAULT_CYCLE_ANIMATION
     if (m_object->GetSortKey() == 0 && m_object->GetFrameImage() != NULL) {
         m_object->SetSortKey(
@@ -304,8 +302,7 @@ i32 CEyeCandyAni::Wait() {
 }
 
 RVA(0x000acf40, 0x16e)
-CFrontCandyAni::CFrontCandyAni(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CFrontCandyAni::CFrontCandyAni(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     INITIALIZE_DEFAULT_CYCLE_ANIMATION
     m_object->SetSortKey(SORTKEY_OVERLAY);
 }
@@ -336,8 +333,7 @@ i32 CFrontCandyAni::Wait() {
 }
 
 RVA(0x000ad540, 0x1f0)
-CBehindCandyAni::CBehindCandyAni(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CBehindCandyAni::CBehindCandyAni(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     INITIALIZE_DEFAULT_CYCLE_ANIMATION
     m_object->SetSortKey(0);
     CheckLargeAnimation(this);
@@ -375,7 +371,7 @@ DATA(0x001ea3d8)
 static const i32 s_maxSparkleDelayMs = 5000;
 
 RVA(0x000adbe0, 0x178)
-CMenuSparkle::CMenuSparkle(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CMenuSparkle::CMenuSparkle(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("MENU_SPARKLE");
     SwitchAnimationByName("MENU_FORWARD100", 0);
     SET_ANIMATION_ACT("A");
@@ -468,18 +464,17 @@ i32 GameIconFlashEffect(CDynamic* obj) {
 }
 
 RVA(0x000ae3f0, 0x18f)
-CWayPoint::CWayPoint(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CWayPoint::CWayPoint(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     Hide();
 }
 
 RVA(0x000ae5f0, 0x18f)
-CGuardPoint::CGuardPoint(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CGuardPoint::CGuardPoint(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     Hide();
 }
 
 RVA(0x000ae7f0, 0x13d)
-CSingleAnimation::CSingleAnimation(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CSingleAnimation::CSingleAnimation(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SET_ANIMATION_ACT("A");
 }

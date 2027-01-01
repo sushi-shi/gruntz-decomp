@@ -62,7 +62,7 @@ i32 StaticHazard(CDynamic* owner) {
 
 // @early-stop
 RVA(0x000fb7a0, 0x2f0)
-CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     SWITCH_HAZARD_ANIMATION("LEVEL_STATICHAZARDIDLE")
 

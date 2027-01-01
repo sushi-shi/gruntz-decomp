@@ -37,7 +37,7 @@ i32 LightFx(CDynamic* owner) {
 }
 
 RVA(0x0009cf00, 0x1a5)
-CLightFx::CLightFx(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CLightFx::CLightFx(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_shadeTableIndex = 2;
     m_deleteWhenComplete = true;
 }

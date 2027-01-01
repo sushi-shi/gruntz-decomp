@@ -69,8 +69,7 @@ i32 DroppedObjectShadow(CDynamic* owner) {
 
 // @early-stop
 RVA(0x000c59f0, 0x3e3)
-CObjectDropper::CObjectDropper(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CObjectDropper::CObjectDropper(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SwitchAnimationByName("LEVEL_OBJECTDROPPER", false);
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
@@ -260,8 +259,7 @@ b32 CObjectDropper::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 
 // @early-stop
 RVA(0x000c68b0, 0x1f5)
-CDroppedObject::CDroppedObject(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CDroppedObject::CDroppedObject(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetImageSetByName("LEVEL_OBJECTDROPPER_OBJECT");
     SwitchAnimationByName("LEVEL_DROPPEDOBJECT", false);
@@ -384,8 +382,7 @@ b32 CDroppedObject::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 }
 
 RVA(0x000c7490, 0x1a6)
-CDroppedObjectShadow::CDroppedObjectShadow(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CDroppedObjectShadow::CDroppedObjectShadow(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetImageSetByName("LEVEL_OBJECTDROPPER_SHADOW");
     SwitchAnimationByName("LEVEL_DROPPEDOBJECTSHADOW", false);

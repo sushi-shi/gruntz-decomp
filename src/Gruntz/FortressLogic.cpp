@@ -155,8 +155,7 @@ i32 SecretLevelTrigger(CDynamic* owner) {
 }
 
 RVA(0x0003df30, 0x161)
-CGruntStartingPoint::CGruntStartingPoint(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CGruntStartingPoint::CGruntStartingPoint(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("GAME_EXIT");
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
@@ -189,8 +188,7 @@ i32 CGruntStartingPoint::Idle() {
 }
 
 RVA(0x0003e520, 0x1fd)
-CGruntCreationPoint::CGruntCreationPoint(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CGruntCreationPoint::CGruntCreationPoint(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     m_object->SetSortKey(SORTKEY_GRUNT_CREATION);
     SwitchAnimationByName("GAME_CYCLE100", 0);
@@ -263,7 +261,7 @@ i32 CGruntCreationPoint::Idle() {
 
 // @early-stop
 RVA(0x0003ecf0, 0x292)
-CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SET_ANIMATION_ACT("A");
     CENTER_OBJECT_ON_TILE(m_object);
@@ -515,7 +513,7 @@ i32 CExitTrigger::Idle() {
 }
 
 RVA(0x0003fc70, 0x1db)
-CWormhole::CWormhole(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CWormhole::CWormhole(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     SetImageSetByName("GAME_WORMHOLE");
     SwitchAnimationByName("GAME_WORMHOLE", 0);
@@ -603,7 +601,7 @@ i32 CWormhole::Idle() {
 }
 
 RVA(0x00040490, 0x1ab)
-CGruntPuddle::CGruntPuddle(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CGruntPuddle::CGruntPuddle(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     m_object->SetSortKey(SORTKEY_GRUNT_PUDDLE);
     SetImageSetByName("GRUNTZ_GRUNTPUDDLE");
@@ -730,7 +728,7 @@ b32 CGruntPuddle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 }
 
 RVA(0x00041020, 0x170)
-CTeleporter::CTeleporter(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CTeleporter::CTeleporter(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     m_object->SetSortKey(SORTKEY_TELEPORT);
     CENTER_OBJECT_ON_TILE(m_object);
@@ -918,8 +916,7 @@ i32 CTeleporter::Idle() {
 }
 
 RVA(0x00041e90, 0x1ac)
-CSecretTeleporterTrigger::CSecretTeleporterTrigger(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CSecretTeleporterTrigger::CSecretTeleporterTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
@@ -953,8 +950,7 @@ void CSecretTeleporterTrigger::BuildStateMap() {
 }
 
 RVA(0x000424b0, 0x1a0)
-CSecretLevelTrigger::CSecretLevelTrigger(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CSecretLevelTrigger::CSecretLevelTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ && g_gameReg->IsCustomLevel() == false) {
         CENTER_OBJECT_ON_TILE(m_object);
         m_object->SetSortKey(0);
@@ -1055,7 +1051,7 @@ i32 CSecretTeleporterTrigger::Idle() {
 
 // @early-stop
 RVA(0x00042d40, 0x750)
-CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     CENTER_OBJECT_ON_TILE(m_object);
 
     m_object->SetSortKey(SORTKEY_WARLORD);
@@ -1586,7 +1582,7 @@ b32 CWarlord::SetBattleCry() {
 
 // @early-stop
 RVA(0x00045d30, 0x220)
-CFortressFlag::CFortressFlag(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CFortressFlag::CFortressFlag(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_object->SetSortKey(
         ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY() + 100000
     );

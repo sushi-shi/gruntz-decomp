@@ -35,8 +35,8 @@ public:
     virtual void ProcessState(u32 id) OVERRIDE;
 
 public:
-    CPathHazard();
-    CPathHazard(CUserLogic::EInlineBase) {}
+    RVA(0x00013170, 0x7b)
+    CPathHazard() {}
     CPathHazard(CDynamic* obj);
 
     RVA(0x00013210, 0x6)

@@ -30,8 +30,8 @@ protected:
     virtual i32 GetValue(CGrunt* grunt);
 
 public:
-    CGruntHealthSprite();
-    CGruntHealthSprite(CUserLogic::EInlineBase) {}
+    RVA(0x00011ef0, 0x4b)
+    CGruntHealthSprite() {}
     CGruntHealthSprite(CDynamic* obj);
 
     GruntIdentity m_gruntIdentity;

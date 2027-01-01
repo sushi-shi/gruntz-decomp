@@ -11,15 +11,8 @@ extern const double g_movingLogicMax;
 
 class CMotionMgr {
 public:
-    enum EInlineBase {
-        INLINE_BASE
-    };
-
     CMotionMgr();
-    CMotionMgr(EInlineBase);
     ~CMotionMgr();
-
-    void InitializeDefaults();
 
     i32 Init(
         double posX,
@@ -60,11 +53,8 @@ public:
 RVA(0x00058ba0, 0x1)
 inline CMotionMgr::~CMotionMgr() {}
 
-inline CMotionMgr::CMotionMgr(EInlineBase) {
-    InitializeDefaults();
-}
-
-inline void CMotionMgr::InitializeDefaults() {
+RVA(0x000136d0, 0x184)
+inline CMotionMgr::CMotionMgr() {
     VEC3_SET(m_position, 0.0, 0.0, 0.0);
     VEC3_SET(m_velocity, 0.0, 0.0, 0.0);
     VEC3_SET(m_acceleration, 0.0, 0.0, 0.0);
@@ -80,6 +70,33 @@ inline void CMotionMgr::InitializeDefaults() {
     m_maxBounds.m_z = g_movingLogicMax;
     VEC3_SET(m_maxStep, g_movingLogicMax, g_movingLogicMax, g_movingLogicMax);
     VEC3_SET(m_maxVelocity, g_movingLogicMax, g_movingLogicMax, g_movingLogicMax);
+}
+
+RVA(0x00058bc0, 0xa1)
+inline i32 CMotionMgr::Init(
+    double posX,
+    double posY,
+    double posZ,
+    double velX,
+    double velY,
+    double velZ,
+    double accelX,
+    double accelY,
+    double accelZ,
+    double clock,
+    double dt
+) {
+    VEC3_SET(m_position, posX, posY, posZ);
+    VEC3_SET(m_velocity, velX, velY, velZ);
+    VEC3_SET(m_acceleration, accelX, accelY, accelZ);
+    m_time = clock;
+    m_deltaTime = dt;
+    return 1;
+}
+
+RVA(0x00058ca0, 0x19)
+inline void CMotionMgr::SetMaxStep(double maxStep) {
+    VEC3_SET(m_maxStep, maxStep, maxStep, maxStep);
 }
 
 #endif // GRUNTZ_MOTIONMGR_H

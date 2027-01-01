@@ -9,7 +9,7 @@
 
 class CFrontCandy : public CUserLogic, public CWapX {
 public:
-    CFrontCandy() : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CFrontCandy() {}
     CFrontCandy(CDynamic* obj);
 
     RVA(0x0000fa40, 0x6)

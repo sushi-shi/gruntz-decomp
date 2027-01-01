@@ -9,7 +9,7 @@
 
 class CBehindCandy : public CUserLogic, public CWapX {
 public:
-    CBehindCandy() : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CBehindCandy() {}
     CBehindCandy(CDynamic* obj);
 
     RVA(0x0000fb70, 0x6)

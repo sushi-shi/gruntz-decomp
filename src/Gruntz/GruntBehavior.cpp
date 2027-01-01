@@ -106,7 +106,6 @@
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdObjMgrInline.h>
-#include <Wwd/WwdSpriteAnimationInline.h>
 #include <ZTools/ZDArray.h>
 
 #include <math.h>

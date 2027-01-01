@@ -9,7 +9,7 @@
 
 class CDoNothingNormal : public CUserLogic, public CWapX {
 public:
-    CDoNothingNormal() : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CDoNothingNormal() {}
 
     CDoNothingNormal(CDynamic* owner) : CUserLogic(owner), CWapX(owner) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));

@@ -18,7 +18,8 @@ public:
     virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
-    CSecretLevelTrigger();
+    RVA(0x00010b20, 0x4b)
+    CSecretLevelTrigger() {}
     CSecretLevelTrigger(CDynamic* obj);
     static void BuildStateMap();
     virtual void ProcessState(u32 id) OVERRIDE;

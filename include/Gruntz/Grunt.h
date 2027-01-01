@@ -696,7 +696,7 @@ public:
     CTimer m_walkVoiceTiming;
     i32 m_reserved8d0;
 
-    CGrunt() : CMovingLogic(CUserLogic::INLINE_BASE) {}
+    CGrunt() {}
     CGrunt(CDynamic* owner);
 
     void SetImages(b32 toyMode, b32 mobileToy);

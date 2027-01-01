@@ -227,7 +227,7 @@ b32 __cdecl GameSerializationCallback(
                     *result = new CTileTriggerSwitch();
                     break;
                 case LOGIC_TILETRIGGER:
-                    *result = new CTileTrigger(CUserLogic::INLINE_BASE);
+                    *result = new CTileTrigger();
                     break;
                 case LOGIC_CHECKPOINTTRIGGER:
                     *result = new CCheckpointTrigger();
@@ -257,7 +257,7 @@ b32 __cdecl GameSerializationCallback(
                     *result = new CGruntSelectedSprite();
                     break;
                 case LOGIC_GRUNTHEALTHSPRITE:
-                    *result = new CGruntHealthSprite(CUserLogic::INLINE_BASE);
+                    *result = new CGruntHealthSprite();
                     break;
                 case LOGIC_GRUNTTOYSPRITE:
                     *result = new CGruntToySprite();
@@ -275,7 +275,7 @@ b32 __cdecl GameSerializationCallback(
                     *result = new CGruntToyTimeSprite();
                     break;
                 case LOGIC_PROJECTILE:
-                    *result = new CProjectile(CUserLogic::INLINE_BASE);
+                    *result = new CProjectile();
                     break;
                 case LOGIC_BOOMERANG:
                     *result = new CBoomerang();
@@ -329,7 +329,7 @@ b32 __cdecl GameSerializationCallback(
                     *result = new CActionArea();
                     break;
                 case LOGIC_PATHHAZARD:
-                    *result = new CPathHazard(CUserLogic::INLINE_BASE);
+                    *result = new CPathHazard();
                     break;
                 case LOGIC_RAINCLOUD:
                     *result = new CRainCloud();
@@ -414,9 +414,6 @@ RVA_COMPGEN(0x00010980, 0x44, ??1CWormhole@@UAE@XZ)
 RVA_COMPGEN(0x00010a80, 0x1e, ??_GCSecretTeleporterTrigger@@UAEPAXI@Z)
 RVA_COMPGEN(0x00010ab0, 0x44, ??1CSecretTeleporterTrigger@@UAE@XZ)
 
-RVA(0x00010b20, 0x4b)
-CSecretLevelTrigger::CSecretLevelTrigger() : CUserLogic(CUserLogic::INLINE_BASE) {}
-
 RVA_COMPGEN(0x00010c20, 0x1e, ??_GCSecretLevelTrigger@@UAEPAXI@Z)
 RVA_COMPGEN(0x00010c50, 0x44, ??1CSecretLevelTrigger@@UAE@XZ)
 RVA_COMPGEN(0x00010ce0, 0x1e, ??_GCGruntPuddle@@UAEPAXI@Z)
@@ -429,9 +426,6 @@ RVA_COMPGEN(0x00010f90, 0x1e, ??_GCWarpStonePad@@UAEPAXI@Z)
 RVA_COMPGEN(0x00010fc0, 0x44, ??1CWarpStonePad@@UAE@XZ)
 RVA_COMPGEN(0x000110c0, 0x1e, ??_GCTileTriggerSwitch@@UAEPAXI@Z)
 RVA_COMPGEN(0x000110f0, 0x44, ??1CTileTriggerSwitch@@UAE@XZ)
-
-RVA(0x00011160, 0x4b)
-CTileTrigger::CTileTrigger() : CUserLogic(CUserLogic::INLINE_BASE) {}
 
 RVA_COMPGEN(0x00011260, 0x1e, ??_GCTileTrigger@@UAEPAXI@Z)
 RVA_COMPGEN(0x00011290, 0x44, ??1CTileTrigger@@UAE@XZ)
@@ -462,9 +456,6 @@ RVA_COMPGEN(0x00011dc0, 0x44, ??1CInGameText@@UAE@XZ)
 RVA_COMPGEN(0x00011e50, 0x1e, ??_GCGruntSelectedSprite@@UAEPAXI@Z)
 RVA_COMPGEN(0x00011e80, 0x44, ??1CGruntSelectedSprite@@UAE@XZ)
 
-RVA(0x00011ef0, 0x4b)
-CGruntHealthSprite::CGruntHealthSprite() : CUserLogic(CUserLogic::INLINE_BASE) {}
-
 RVA_COMPGEN(0x00011f80, 0x1e, ??_GCGruntHealthSprite@@UAEPAXI@Z)
 RVA_COMPGEN(0x00011fb0, 0x44, ??1CGruntHealthSprite@@UAE@XZ)
 RVA_COMPGEN(0x00012040, 0x1e, ??_GCGruntStaminaSprite@@UAEPAXI@Z)
@@ -486,9 +477,6 @@ RVA_COMPGEN(0x000125b0, 0x44, ??1CDroppedObject@@UAE@XZ)
 RVA_COMPGEN(0x00012640, 0x1e, ??_GCDroppedObjectShadow@@UAEPAXI@Z)
 RVA_COMPGEN(0x00012670, 0x44, ??1CDroppedObjectShadow@@UAE@XZ)
 
-RVA(0x000126e0, 0x1fc)
-CProjectile::CProjectile() : CMovingLogic(CMotionMgr::INLINE_BASE) {}
-
 RVA_COMPGEN(0x00012980, 0x1e, ??_GCProjectile@@UAEPAXI@Z)
 RVA_COMPGEN(0x000129d0, 0x1e, ??_GCBoomerang@@UAEPAXI@Z)
 RVA_COMPGEN(0x00012a00, 0x5, ??1CBoomerang@@UAE@XZ)
@@ -509,18 +497,12 @@ RVA_COMPGEN(0x00013040, 0x44, ??1CSpotLight@@UAE@XZ)
 RVA_COMPGEN(0x000130d0, 0x1e, ??_GCKitchenSlime@@UAEPAXI@Z)
 RVA_COMPGEN(0x00013100, 0x44, ??1CKitchenSlime@@UAE@XZ)
 
-RVA(0x00013170, 0x7b)
-CPathHazard::CPathHazard() : CUserLogic(CUserLogic::INLINE_BASE) {}
-
 RVA_COMPGEN(0x00013250, 0x1e, ??_GCPathHazard@@UAEPAXI@Z)
 RVA_COMPGEN(0x00013280, 0x44, ??1CPathHazard@@UAE@XZ)
 RVA_COMPGEN(0x00013310, 0x1e, ??_GCRainCloud@@UAEPAXI@Z)
 RVA_COMPGEN(0x00013340, 0x44, ??1CRainCloud@@UAE@XZ)
 RVA_COMPGEN(0x000133d0, 0x1e, ??_GCUFO@@UAEPAXI@Z)
 RVA_COMPGEN(0x00013400, 0x44, ??1CUFO@@UAE@XZ)
-
-RVA(0x00013470, 0x4b)
-CVoiceTrigger::CVoiceTrigger() : CUserLogic(CUserLogic::INLINE_BASE) {}
 
 RVA_COMPGEN(0x00013570, 0x1e, ??_GCVoiceTrigger@@UAEPAXI@Z)
 RVA_COMPGEN(0x000135a0, 0x44, ??1CVoiceTrigger@@UAE@XZ)
@@ -552,18 +534,6 @@ b32 SerializeSyncMarker(CArchiver* ar, i32 mode, const char* file, i32 line) {
     }
     return true;
 }
-
-RVA(0x000136d0, 0x184)
-CMotionMgr::CMotionMgr() {
-    InitializeDefaults();
-}
-
-RVA(0x000138d0, 0x4b)
-CUserLogic::CUserLogic() {}
-
-RVA(0x00013940, 0x1e1)
-CMovingLogic::CMovingLogic()
-    : CUserLogic(CUserLogic::INLINE_BASE), m_motion(CMotionMgr::INLINE_BASE) {}
 
 RVA_COMPGEN(0x00013bd0, 0x44, ??1CMovingLogic@@UAE@XZ)
 RVA_COMPGEN(0x00013c40, 0x1e, ??_GCMovingLogic@@UAEPAXI@Z)

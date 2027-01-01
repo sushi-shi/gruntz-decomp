@@ -123,7 +123,6 @@
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdObjectType.h>
-#include <Wwd/WwdSpriteAnimationInline.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
@@ -152,7 +151,7 @@ RVA_DYNINIT(0x000479c0, 0x5, None)
 RVA_DYNINIT(0x000479e0, 0x1a, None)
 
 RVA(0x00047a10, 0x770)
-CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner, CMovingLogic::GRUNT_SCALE), CWapX(owner) {
+CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
     m_facing = S;
     m_startingItemId = m_object->m_powerup;
     m_recordedFrameTick = g_frameTicks;
@@ -3877,38 +3876,9 @@ void CGrunt::PlaySelectionVoice(b32 isOwnedByLocalPlayer) {
 }
 
 RVA(0x00058b60, 0x2d)
-void CSprite::SetAni(CAni* animation, i32 advanceImmediately){
-    SET_ANIMATION_AND_MAYBE_ADVANCE(this, animation, advanceImmediately)
-}
-
-RVA(0x00058bc0, 0xa1)
-i32 CMotionMgr::Init(
-    double posX,
-    double posY,
-    double posZ,
-    double velX,
-    double velY,
-    double velZ,
-    double accelX,
-    double accelY,
-    double accelZ,
-    double clock,
-    double dt
-) {
-    m_position.Init(posX, posY, posZ);
-    m_velocity.Init(velX, velY, velZ);
-    m_acceleration.Init(accelX, accelY, accelZ);
-    m_time = clock;
-    m_deltaTime = dt;
-    return 1;
-}
-
-RVA(0x00058ca0, 0x19)
-void CMotionMgr::SetMaxStep(double maxStep) {
-    m_maxStep.Init(maxStep, maxStep, maxStep);
-}
-
-RVA(0x00058cd0, 0x195)
-CUserLogic::CUserLogic(CDynamic* obj) {
-    USERLOGIC_ATTACH_TO_OBJECT(obj);
+void CSprite::SetAni(CAni* animation, b32 advanceImmediately) {
+    m_animationCursor.SetAnimation(animation);
+    if (advanceImmediately) {
+        m_animationCursor.Advance(g_engineFrameDelta);
+    }
 }

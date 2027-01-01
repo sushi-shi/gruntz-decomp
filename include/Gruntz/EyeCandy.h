@@ -9,7 +9,7 @@
 
 class CEyeCandy : public CUserLogic, public CWapX {
 public:
-    CEyeCandy() : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CEyeCandy() {}
     CEyeCandy(CDynamic* obj);
 
     RVA(0x0000fca0, 0x6)

@@ -103,7 +103,7 @@ i32 WarpStonePad(CDynamic* owner) {
 }
 
 RVA(0x0010d650, 0x16c)
-CWarpStonePad::CWarpStonePad(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CWarpStonePad::CWarpStonePad(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
@@ -136,8 +136,7 @@ i32 CWarpStonePad::Idle() {
 }
 
 RVA(0x0010dc40, 0x154)
-CTileTriggerSwitch::CTileTriggerSwitch(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CTileTriggerSwitch::CTileTriggerSwitch(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
 
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
@@ -169,7 +168,7 @@ i32 CTileTriggerSwitch::Idle() {
 
 // @early-stop
 RVA(0x0010e220, 0x17d)
-CTileTrigger::CTileTrigger(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CTileTrigger::CTileTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
@@ -201,7 +200,7 @@ void CTileTrigger::BuildStateMap() {
 
 // @early-stop
 RVA(0x0010e800, 0x17d)
-CBrickz::CBrickz(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CBrickz::CBrickz(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
@@ -243,8 +242,7 @@ i32 CTileTrigger::Idle() {
 
 // @early-stop
 RVA(0x0010ee20, 0x27d)
-CCheckpointTrigger::CCheckpointTrigger(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CCheckpointTrigger::CCheckpointTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
@@ -417,8 +415,7 @@ RVA(0x0010fac0, 0x19)
 CCoveredPowerup::CCoveredPowerup(CDynamic* obj) : CTileTrigger(obj) {}
 
 RVA(0x0010faf0, 0x128)
-CTileTriggerTransition::CTileTriggerTransition(CDynamic* obj)
-    : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CTileTriggerTransition::CTileTriggerTransition(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SMALL_ACTIVE_REGION));
     m_object->SetSortKey(0);
 }

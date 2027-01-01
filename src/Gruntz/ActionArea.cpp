@@ -36,7 +36,7 @@ i32 ActionArea(CDynamic* owner) {
 }
 
 RVA(0x00007da0, 0x17e)
-CActionArea::CActionArea(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CActionArea::CActionArea(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("GAME_ACTIONAREA_RED");
     SET_ANIMATION_ACT("A");
     m_object->SetSortKey(SORTKEY_ACTION_AREA);

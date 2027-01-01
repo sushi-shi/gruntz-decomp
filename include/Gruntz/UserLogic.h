@@ -46,14 +46,9 @@ public:
 
 class CUserLogic : public CUserBase {
 public:
-    enum EInlineBase {
-        INLINE_BASE
-    };
-
-    CUserLogic();
-    CUserLogic(EInlineBase) {}
+    RVA(0x000138d0, 0x4b)
+    CUserLogic() {}
     CUserLogic(CDynamic* obj);
-    CUserLogic(CDynamic* obj, EInlineBase);
     virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x00008840, 0x4)
     virtual unsigned long GetUserClassType() OVERRIDE {
@@ -259,7 +254,8 @@ inline void CUserLogic::RegisterLogicTypesOnce() {
     m_gatedCallbackCode = IDX(ACT_NONE);                                                           \
     m_reserved2c = 2;
 
-inline CUserLogic::CUserLogic(CDynamic* obj, EInlineBase) {
+RVA(0x00058cd0, 0x195)
+inline CUserLogic::CUserLogic(CDynamic* obj) {
     USERLOGIC_ATTACH_TO_OBJECT(obj);
 }
 
@@ -334,8 +330,8 @@ public:
     }
 
 public:
-    CTileTrigger();
-    CTileTrigger(CUserLogic::EInlineBase) {}
+    RVA(0x00011160, 0x4b)
+    CTileTrigger() {}
     CTileTrigger(CDynamic* obj);
     virtual void ProcessState(u32 id) OVERRIDE;
     static void BuildStateMap();

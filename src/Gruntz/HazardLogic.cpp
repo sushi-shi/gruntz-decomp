@@ -103,7 +103,7 @@ i32 UFO(CDynamic* owner) {
 }
 
 RVA(0x000af820, 0x40d)
-CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SwitchAnimationByName("GAME_CYCLE100", 0);
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
@@ -546,7 +546,7 @@ b32 CRollingBall::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 }
 
 RVA(0x000b1200, 0x2cb)
-CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
 
@@ -761,7 +761,7 @@ b32 CSpotLight::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 
 // @early-stop
 RVA(0x000b23a0, 0x3f8)
-CKitchenSlime::CKitchenSlime(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CKitchenSlime::CKitchenSlime(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
     SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_posX, m_posY)
@@ -1037,7 +1037,7 @@ b32 CKitchenSlime::StartNextTile() {
 
 // @early-stop
 RVA(0x000b35a0, 0x401)
-CPathHazard::CPathHazard(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CPathHazard::CPathHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 

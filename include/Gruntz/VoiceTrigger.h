@@ -11,7 +11,8 @@
 class CVoiceTrigger : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
-    CVoiceTrigger();
+    RVA(0x00013470, 0x4b)
+    CVoiceTrigger() {}
     CVoiceTrigger(CDynamic* obj);
 
     RVA(0x000134e0, 0x47)

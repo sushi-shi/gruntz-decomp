@@ -18,8 +18,7 @@ public:
     virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
-    CFrontCandyAni()
-        : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CFrontCandyAni() {}
     CFrontCandyAni(CDynamic* obj);
 
     virtual void ProcessState(u32 id) OVERRIDE;

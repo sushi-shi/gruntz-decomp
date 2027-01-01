@@ -71,7 +71,7 @@ i32 VoiceTrigger(CDynamic* owner) {
 }
 
 RVA(0x001198a0, 0x195)
-CGruntVoice::CGruntVoice(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CGruntVoice::CGruntVoice(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("GAME_EXCLAMATION");
     CSprite* o = m_object;
     o->SetSortKey(SORTKEY_GRUNT_VOICE);
@@ -90,7 +90,7 @@ RVA_COMPGEN(0x00119ae0, 0x44, ??1CGruntVoice@@UAE@XZ)
 
 // @early-stop
 RVA(0x00119b50, 0x1ce)
-CVoiceTrigger::CVoiceTrigger(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+CVoiceTrigger::CVoiceTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     Hide();
     SET_ANIMATION_ACT("A");
