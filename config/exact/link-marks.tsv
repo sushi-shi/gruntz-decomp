@@ -2468,6 +2468,7 @@ order	serialobjectfactory	0x1f3b20	.rdata$r:??_R1A@?0A@A@CGruntHealthSprite@@8	-
 order	serialobjectfactory	0x1f3b40	.rdata$r:??_R2CGruntHealthSprite@@8	.rdata$r:??_R4CGruntHealthSprite@@6B@	.rdata$r:??_R1A@?0A@A@CGruntHealthSprite@@8	-	the declarations in front of it: the records follow a table walk
 order	serialobjectfactory	0x1f3b88	.rdata$r:??_R1A@?0A@A@CToyPeek@@8	.rdata$r:??_R4CToyPeek@@6B@	.rdata$r:??_R4CGruntHealthSprite@@6B@	-	the declarations in front of it: the records follow a table walk
 order	serialobjectfactory	0x1f3c58	.rdata$r:??_R1A@?0A@A@CFortressFlag@@8	.rdata$r:??_R4CFortressFlag@@6B@	.rdata$r:??_R4CTileTriggerTransition@@6B@	-	the declarations in front of it: the records follow a table walk
+order	dialogs	0x1f3ee0	.rdata$r:??_R2CObject@@8	.rdata$r:??_R4CObject@@6B@	.rdata$r:??_R4CBattlezDlg@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f4528	.rdata$r:??_R2CPlay@@8	.rdata$r:??_R4CPlay@@6B@	.rdata$r:??_R4CGruntzMapMgr@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f45c8	.rdata$r:??_R1A@?0A@A@CPlay@@8	-	.rdata$r:??_R4CDemo@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f45e8	.rdata$r:??_R1A@?0A@A@CMulti@@8	.rdata$r:??_R4CMulti@@6B@	.rdata$r:??_R1A@?0A@A@CPlay@@8	-	the declarations in front of it: the records follow a table walk
