@@ -15,40 +15,32 @@
 #include <stddef.h>
 
 RVA(0x00082430, 0x161)
-i32 CGruntzMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
+b32 CGruntzMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_LOAD: {
-
             ar->Read(&m_reserved90, sizeof(m_reserved90));
-            i32 count;
+            u32 count;
             ar->Read(&count, sizeof(count));
-            for (i32 fi = 0; fi < m_arr.GetSize(); fi++) {
-                Coord* elem = static_cast<Coord*>(m_arr.GetAt(fi));
-                if (elem != NULL) {
-                    g_coordPool.Push(elem);
-                }
-            }
-            m_arr.RemoveAll();
+            RecycleCells();
             m_arr.SetSize(count, -1);
-            for (u32 ri = 0; ri < static_cast<u32>(count); ri++) {
+            for (u32 i = 0; i < count; i++) {
                 Coord* elem = g_coordPool.Pop();
                 ar->Read(elem, sizeof(Coord));
-                m_arr.SetAt(ri, elem);
+                m_arr.SetAt(i, elem);
             }
             break;
         }
         case SERIAL_SAVE: {
-
             ar->Write(&m_reserved90, sizeof(m_reserved90));
-            i32 wn = m_arr.GetSize();
-            ar->Write(&wn, sizeof(wn));
-            for (u32 wi = 0; wi < static_cast<u32>(wn); wi++) {
-                Coord* elem = static_cast<Coord*>(m_arr.GetAt(wi));
+            u32 count = m_arr.GetSize();
+            ar->Write(&count, sizeof(count));
+            for (u32 i = 0; i < count; i++) {
+                Coord* elem = static_cast<Coord*>(m_arr.GetAt(i));
                 if (elem == NULL) {
-                    return 0;
+                    return false;
                 }
                 ar->Write(elem, sizeof(Coord));
             }
@@ -62,7 +54,5 @@ i32 CGruntzMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
 RVA(0x00082600, 0x73)
 TileCollisionKind CGameLevel::LookupTile(i32 x, i32 y) {
     CLAMP_TILE_TO_PLANE(x, y, m_mainPlane);
-    CLevelPlane* mp = m_mainPlane;
-    i32 tile = mp->m_tileHandles[mp->m_tileRowOffsets[y] + x];
-    return CollisionAtHandle(tile, 0, 0);
+    return CollisionAtHandle(m_mainPlane->GetTileHandle(x, y), 0, 0);
 }

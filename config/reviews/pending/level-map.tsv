@@ -1,4 +1,15 @@
 list	key	verdict	note
+names	file:GruntzMapMgr.h	keep	named for its class
+names	file:GruntzMapMgr.cpp	keep	named for its class
+names	field:CGruntzMapMgr::m_arr	rename:m_exitCells	only MarkExitArea of BrickzLoad.cpp fills it, with the cells around an exit, and empties it again; BrickzLoad.cpp uses it
+names	field:CGruntzMapMgr::m_reserved90	rename:m_unusedSaved	zeroed by BuildCellAttributes, saved and loaded, never read; BrickzLoad.cpp uses it
+names	method:CGruntzMapMgr::AcquireCellOccupancy	keep	our name; body in MapCellInline.h
+names	method:CGruntzMapMgr::ReleaseCellOccupancy	keep	our name; body in MapCellInline.h
+names	method:CGruntzMapMgr::GetGridSize	keep	width and height of the map in cells; body in MapCellInline.h
+names	method:CGruntzMapMgr::OccupantAt	keep	id of the grunt that holds a cell; body in MapCellInline.h
+names	method:CGruntzMapMgr::TileIdAt	keep	tile id of a cell; body in MapCellInline.h
+names	method:CGruntzMapMgr::RecycleCells	keep	gives the coordinates of m_arr back to the pool and empties the array
+names	file:WwdTileHandle.h	keep	the special values of a tile handle
 names	file:GameLevel.h	keep	named for its class, as Monolith names its files
 names	file:GameLevel.cpp	keep	named for its class, as Monolith names its files
 names	file:GameLevelInline.h	keep	the inline helpers of the level code that need the object classes

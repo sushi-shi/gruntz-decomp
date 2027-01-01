@@ -14,19 +14,20 @@ class CArchiver;
 
 class CGruntzMapMgr : public CMapMgr {
 public:
+    ~CGruntzMapMgr();
+
+    virtual void Term() OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
+
+    b32 BuildCellAttributes(i32 width, i32 height);
+
     inline i32 TileIdAt(u32 x, u32 y) const;
     inline i32 OccupantAt(u32 x, u32 y) const;
     inline void ReleaseCellOccupancy(i32 tileX, i32 tileY);
     inline void AcquireCellOccupancy(i32 tileX, i32 tileY, i32 playerIndex, i32 unitIndex);
     inline SIZE
     GetGridSize() const;
-    ~CGruntzMapMgr();
-
-    virtual void Term() OVERRIDE;
-
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
-
-    i32 BuildCellAttributes(i32 width, i32 height);
+    inline void RecycleCells();
 
     CPtrArray m_arr;
     // @identity-TODO: BuildCellAttributes zeroes this word and Archive
@@ -34,8 +35,7 @@ public:
     i32 m_reserved90;
 };
 
-RVA(0x00085480, 0x52)
-inline void CGruntzMapMgr::Term() {
+inline void CGruntzMapMgr::RecycleCells() {
     for (i32 i = 0; i < m_arr.GetSize(); i++) {
         Coord* elem = static_cast<Coord*>(m_arr.GetAt(i));
         if (elem != NULL) {
@@ -43,19 +43,17 @@ inline void CGruntzMapMgr::Term() {
         }
     }
     m_arr.RemoveAll();
+}
+
+RVA(0x00085480, 0x52)
+inline void CGruntzMapMgr::Term() {
+    RecycleCells();
     CMapMgr::Term();
 }
 
 RVA(0x00085d10, 0xa7)
 inline CGruntzMapMgr::~CGruntzMapMgr() {
-    for (i32 i = 0; i < m_arr.GetSize(); i++) {
-        Coord* elem = static_cast<Coord*>(m_arr.GetAt(i));
-        if (elem != NULL) {
-            g_coordPool.Push(elem);
-        }
-    }
-    m_arr.RemoveAll();
-    CMapMgr::Term();
+    Term();
 }
 
 #endif // GRUNTZ_CGRUNTZMAPMGR_H
