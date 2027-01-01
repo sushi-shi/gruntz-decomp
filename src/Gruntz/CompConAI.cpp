@@ -1010,149 +1010,137 @@ void CCompConAI::RerouteIdleUnit(
 
 RVA(0x00029b40, 0x813)
 b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
-    CPtrList* coordList = unit->GetCoordList();
-    if (unit->CoordsEmpty()) {
-        goto returnZero;
+    CPtrList* coordList = &unit->m_coordList;
+    if (coordList->IsEmpty()) {
+        return false;
     }
 
-    {
-        Coord* c0 = unit->GetHeadCoord();
-        i32 ux = c0->m_x;
-        i32 uy = c0->m_y;
-        i32 dx = abs(ux - unit->GetScreenTile().m_x);
-        i32 dy = abs(uy - unit->GetScreenTile().m_y);
-        if (dx >= 2 || dy >= 2) {
-            goto recycleBail;
-        }
+    Coord step = *unit->GetHeadCoord();
+    i32 dx = abs(step.m_x - unit->GetScreenTile().m_x);
+    i32 dy = abs(step.m_y - unit->GetScreenTile().m_y);
+    if (dx >= 2 || dy >= 2) {
+        unit->RecycleCoords();
+        return false;
+    }
 
-        i32 tile0 = m_mapMgr->CellFlagsAt(ux, uy);
-        if (static_cast<u8>(tile0) == IDX(CELL_FLAG_SOLID)) {
+    i32 tile0 = m_mapMgr->CellFlagsAt(step.m_x, step.m_y);
+    if (static_cast<u8>(tile0) == IDX(CELL_FLAG_SOLID)) {
+        unit->RecycleCoords();
+        return false;
+    }
+
+    Coord* first = static_cast<Coord*>(coordList->GetHead());
+    BrickzCell firstCell = m_mapMgr->CellAt(first->m_x, first->m_y);
+    if (coordList->IsEmpty()) {
+        return false;
+    }
+    Coord pathHead = *static_cast<Coord*>(coordList->GetHead());
+    Coord current = unit->GetScreenTile();
+    BrickzCell pathHeadCell = m_mapMgr->CellAt(pathHead.m_x, pathHead.m_y);
+    PickupType prim = EQUIPPED_TOOL_TERNARY_LE(unit);
+
+    BrickzCell currentCell = m_mapMgr->CellAt(unit->GetScreenTile().m_x, unit->GetScreenTile().m_y);
+
+    if ((currentCell.m_flags & IDX(CELL_FLAG_SWITCH))
+        && unit->GetBattlezTask() != BZTASK_SEEK_SWITCH) {
+        CTileTriggerSwitchLogic* rec = m_tileTriggers->FindSwitchLogic(
+            (unit->GetScreenTile().m_x << 8) + unit->GetScreenTile().m_y,
+            TRIGID_ANY
+        );
+        if (rec->GetType() == TRIGID_HOLD_SWITCH) {
+            unit->SetAiState(AISTATE_SEEK);
             unit->RecycleCoords();
+            unit->SetBattlezTask(BZTASK_SEEK_SWITCH);
+            unit->ResetDwell();
             return false;
         }
+    }
 
-        POSITION head = coordList->GetHeadPosition();
-        Coord* firstCoord = unit->GetCoordAt(head);
-        BrickzCell pathHeadCell = m_mapMgr->CellAt(firstCoord->m_x, firstCoord->m_y);
-        if (unit->CoordsEmpty()) {
-            goto returnZero;
-        }
-        Coord* pathHead = unit->GetHeadCoord();
-        i32 cx = pathHead->m_x;
-        i32 cy = pathHead->m_y;
-        Coord current = unit->GetScreenTile();
-        pathHeadCell = m_mapMgr->CellAt(cx, cy);
-        PickupType prim = EQUIPPED_TOOL_TERNARY_LE(unit);
-
-        BrickzCell currentCell =
-            m_mapMgr->CellAt(unit->GetScreenTile().m_x, unit->GetScreenTile().m_y);
-
-        if ((currentCell.m_flags & IDX(CELL_FLAG_SWITCH))
-            && unit->GetBattlezTask() != BZTASK_SEEK_SWITCH) {
-            CTileTriggerSwitchLogic* rec = m_tileTriggers->FindSwitchLogic(
-                CellKey(unit->GetScreenTile().m_x, unit->GetScreenTile().m_y),
-                TRIGID_ANY
-            );
-            if (rec->GetType() == TRIGID_HOLD_SWITCH) {
-                unit->SetAiState(AISTATE_SEEK);
-                unit->RecycleCoords();
-                unit->SetBattlezTask(BZTASK_SEEK_SWITCH);
-                unit->ResetDwell();
+    if (unit->GetEquippedToolType() == PICKUP_TIMEBOMB && unit->CoordCount() >= 2) {
+        POSITION node = unit->CoordHead();
+        Coord* ca = unit->GetCoordAt(node);
+        POSITION nn = node;
+        unit->GetNextCoord(nn);
+        i32 ax = ca->m_x;
+        Coord* cb = unit->GetCoordAt(nn);
+        i32 ay = ca->m_y;
+        i32 bx = cb->m_x;
+        i32 by = cb->m_y;
+        i32 secondCellFlags = m_mapMgr->CellFlagsAt(bx, by);
+        if (secondCellFlags & IDX(CELL_FLAG_BREAKABLE)) {
+            i32 firstCellFlags = m_mapMgr->CellFlagsAt(ax, ay);
+            if (!(firstCellFlags & IDX(CELL_FLAG_DEATH))) {
+                m_gruntMgr->UseTool(
+                    unit->GetPlayerIndex(),
+                    unit->GetUnitIndex(),
+                    ax * TILE_SIZE_PX + TILE_HALF_PX,
+                    ay * TILE_SIZE_PX + TILE_HALF_PX
+                );
                 return false;
             }
         }
+    }
 
-        if (unit->GetEquippedToolType() == PICKUP_TIMEBOMB && unit->CoordCount() >= 2) {
-            POSITION node = unit->CoordHead();
-            Coord* ca = unit->GetCoordAt(node);
-            POSITION nn = node;
-            unit->GetNextCoord(nn);
-            i32 ax = ca->m_x;
-            Coord* cb = unit->GetCoordAt(nn);
-            i32 ay = ca->m_y;
-            i32 bx = cb->m_x;
-            i32 by = cb->m_y;
-            i32 secondCellFlags = m_mapMgr->CellFlagsAt(bx, by);
-            if (secondCellFlags & IDX(CELL_FLAG_BREAKABLE)) {
-                i32 firstCellFlags = m_mapMgr->CellFlagsAt(ax, ay);
-                if (!(firstCellFlags & IDX(CELL_FLAG_DEATH))) {
-                    m_gruntMgr->UseTool(
-                        unit->GetPlayerIndex(),
-                        unit->GetUnitIndex(),
-                        ax * TILE_SIZE_PX + TILE_HALF_PX,
-                        ay * TILE_SIZE_PX + TILE_HALF_PX
-                    );
-                    return false;
+    if ((currentCell.m_flags & IDX(CELL_FLAG_HIDDEN_POWERUP))
+        && unit->GetAiState() == AISTATE_RETURN) {
+        unit->SetAiState(AISTATE_SEEK);
+    }
+    i32 pathHeadFlags = pathHeadCell.m_flags;
+    if ((pathHeadFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && prim == PICKUP_BRICK
+        && unit->GetBattlezTask() == BZTASK_CARRY_BRICK) {
+        m_gruntMgr->UseTool(
+            unit->GetPlayerIndex(),
+            unit->GetUnitIndex(),
+            pathHead.m_x * TILE_SIZE_PX + TILE_HALF_PX,
+            pathHead.m_y * TILE_SIZE_PX + TILE_HALF_PX
+        );
+        unit->SetAiState(AISTATE_SEEK);
+        unit->RecycleCoords();
+        return false;
+    }
+    if ((pathHeadFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && PathCrossesSwitch(unit) == false
+        && unit->GetAiState() == AISTATE_BATTLEZ_FINAL_ROUTE) {
+        POSITION n = coordList->GetHeadPosition();
+        if (n != NULL) {
+            coordList->GetNext(n);
+            if (n != NULL) {
+                while (n != NULL) {
+                    POSITION cur = n;
+                    coordList->GetNext(n);
+                    if (coordList->GetAt(cur) != NULL) {
+                        g_coordPool.Push(coordList->GetAt(cur));
+                        coordList->RemoveAt(cur);
+                    }
                 }
+                return true;
             }
         }
+    }
 
-        if ((currentCell.m_flags & IDX(CELL_FLAG_HIDDEN_POWERUP))
-            && unit->GetAiState() == AISTATE_RETURN) {
-            unit->SetAiState(AISTATE_SEEK);
-        }
-        i32 pathHeadFlags = pathHeadCell.m_flags;
-        if ((pathHeadFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && prim == PICKUP_BRICK
-            && unit->GetBattlezTask() == BZTASK_CARRY_BRICK) {
-            m_gruntMgr->UseTool(
-                unit->GetPlayerIndex(),
-                unit->GetUnitIndex(),
-                cx * TILE_SIZE_PX + TILE_HALF_PX,
-                cy * TILE_SIZE_PX + TILE_HALF_PX
-            );
-            unit->SetAiState(AISTATE_SEEK);
-            unit->RecycleCoords();
+    if (pathHeadFlags & IDX(CELL_FLAG_TOGGLE_BRIDGE)) {
+        if (unit->GetEquippedToolType() != PICKUP_WINGZ) {
             return false;
         }
-        if ((pathHeadFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && PathCrossesSwitch(unit) == false
-            && unit->GetAiState() == AISTATE_BATTLEZ_FINAL_ROUTE) {
-            POSITION head = unit->CoordHead();
-            if (head != NULL) {
-                POSITION n = head;
-                unit->GetNextCoord(n);
-                if (n != NULL) {
-                    while (n != NULL) {
-                        POSITION cur = n;
-                        unit->GetNextCoord(n);
-                        if (unit->GetCoordAt(cur) != NULL) {
-                            g_coordPool.Push(unit->GetCoordAt(cur));
-                            unit->RemoveCoordAt(cur);
-                        }
-                    }
-                    return true;
-                }
+    }
+    if (pathHeadFlags & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)) {
+        i32 wingzOrToobGate = pathHeadFlags & IDX(CELL_FLAG_WATER);
+        if (wingzOrToobGate) {
+            PickupType er = unit->GetActivePickupType();
+            if (unit->ResolveEquippedToolType(er) == PICKUP_WINGZ
+                || unit->ResolveEquippedToolType(er) == PICKUP_TOOB) {
+                return true;
             }
         }
-
-        if (pathHeadFlags & IDX(CELL_FLAG_TOGGLE_BRIDGE)) {
-            if (unit->GetEquippedToolType() != PICKUP_WINGZ) {
-                goto returnZero;
+        i32 wingzGate = pathHeadFlags & IDX(CELL_FLAG_DEATH);
+        if (wingzGate) {
+            if (unit->GetEquippedToolType() == PICKUP_WINGZ) {
+                return true;
             }
         }
-        if (pathHeadFlags & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)) {
-            i32 wingzOrToobGate = pathHeadFlags & IDX(CELL_FLAG_WATER);
-            if (wingzOrToobGate) {
-                PickupType er = unit->GetActivePickupType();
-                if (unit->ResolveEquippedToolType(er) == PICKUP_WINGZ) {
-                    goto returnOne;
-                }
-                if (unit->ResolveEquippedToolType(er) == PICKUP_TOOB) {
-                    return true;
-                }
-            }
-            i32 wingzGate = pathHeadFlags & IDX(CELL_FLAG_DEATH);
-            if (wingzGate) {
-                if (unit->GetEquippedToolType() == PICKUP_WINGZ) {
-                    return true;
-                }
-            }
-            if (RouteToLinkedSwitch(unit, Coord(cx, cy)) != false) {
-                goto returnOne;
-            }
-            i32 currentCellFlags = currentCell.m_flags;
-            if ((currentCellFlags & IDX(CELL_FLAG_TOGGLE_BRIDGE))
-                || (currentCellFlags & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE))) {
-                goto returnZero;
+        if (!RouteToLinkedSwitch(unit, pathHead)) {
+            if ((currentCell.m_flags & IDX(CELL_FLAG_TOGGLE_BRIDGE))
+                || (currentCell.m_flags & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE))) {
+                return false;
             }
             if (wingzOrToobGate && unit->GetAiState() != AISTATE_RETURN) {
                 if (GetRandom(4)) {
@@ -1163,76 +1151,71 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             }
             if (wingzGate) {
                 if (unit->GetAiState() == AISTATE_RETURN) {
-                    goto returnZero;
+                    return false;
                 }
                 QueueForTool(unit, PICKUP_WINGZ);
                 return false;
             }
-            goto returnZero;
-        }
-
-        if ((pathHeadFlags & IDX(CELL_FLAG_BREAKABLE)) && prim != PICKUP_GAUNTLETZ
-            && prim != PICKUP_TIMEBOMB && prim != PICKUP_BOMB) {
-            if (unit->GetAiState() == AISTATE_RETURN) {
-                goto returnZero;
-            }
-            QueueForTool(unit, PICKUP_GAUNTLETZ);
             return false;
         }
-        if (pathHeadFlags & IDX(CELL_FLAG_REVEALED_POWERUP)) {
-            if (unit->GetEquippedToolType() != PICKUP_WINGZ) {
-                if (prim == PICKUP_SHOVEL) {
-                    goto returnZero;
-                }
-                if (unit->GetAiState() == AISTATE_RETURN) {
-                    goto returnZero;
-                }
-                QueueForTool(unit, PICKUP_SHOVEL);
+        return true;
+    }
+
+    if ((pathHeadFlags & IDX(CELL_FLAG_BREAKABLE)) && prim != PICKUP_GAUNTLETZ
+        && prim != PICKUP_TIMEBOMB && prim != PICKUP_BOMB) {
+        if (unit->GetAiState() == AISTATE_RETURN) {
+            return false;
+        }
+        QueueForTool(unit, PICKUP_GAUNTLETZ);
+        return false;
+    }
+    if (pathHeadFlags & IDX(CELL_FLAG_REVEALED_POWERUP)) {
+        if (unit->GetEquippedToolType() != PICKUP_WINGZ) {
+            if (prim == PICKUP_SHOVEL) {
                 return false;
             }
-        }
-        if (pathHeadFlags & IDX(CELL_FLAG_DEATH)) {
-            if (unit->GetEquippedToolType() != PICKUP_WINGZ) {
-                goto returnZero;
+            if (unit->GetAiState() == AISTATE_RETURN) {
+                return false;
             }
+            QueueForTool(unit, PICKUP_SHOVEL);
+            return false;
         }
-        if (pathHeadFlags & BRICKZ_CELL_OCCUPIED) {
-            return RepathAroundBlockedTiles(unit);
+    }
+    if (pathHeadFlags & IDX(CELL_FLAG_DEATH)) {
+        if (unit->GetEquippedToolType() != PICKUP_WINGZ) {
+            return false;
         }
-        if (unit->GetEquippedToolType() == PICKUP_GOOBER) {
-            POSITION opos = m_gruntMgr->GetPuddleHeadPosition();
-            while (opos != NULL) {
-                CGruntPuddle* cand = m_gruntMgr->GetNextPuddle(opos);
-                if (cand->IsPending() == false) {
-                    i32 ox = cand->GetTileX();
-                    i32 oy = cand->GetTileY();
-                    if (unit->IsPtInToolAA(
-                            ox * TILE_SIZE_PX + TILE_HALF_PX,
-                            oy * TILE_SIZE_PX + TILE_HALF_PX
-                        )
-                        != 0) {
-                        m_gruntMgr->UseTool(
-                            unit->GetPlayerIndex(),
-                            unit->GetUnitIndex(),
-                            ox * TILE_SIZE_PX + TILE_HALF_PX,
-                            oy * TILE_SIZE_PX + TILE_HALF_PX
-                        );
-                        unit->RecycleCoords();
-                        m_spawnTimer += m_gruntCreationTime >> 2;
-                        return true;
-                    }
+    }
+    if (pathHeadFlags & BRICKZ_CELL_OCCUPIED) {
+        return RepathAroundBlockedTiles(unit);
+    }
+    if (unit->GetEquippedToolType() == PICKUP_GOOBER) {
+        POSITION opos = m_gruntMgr->GetPuddleHeadPosition();
+        while (opos != NULL) {
+            CGruntPuddle* cand = m_gruntMgr->GetNextPuddle(opos);
+            if (cand->IsPending() == false) {
+                i32 ox = cand->GetTileX();
+                i32 oy = cand->GetTileY();
+                if (unit->IsPtInToolAA(
+                        ox * TILE_SIZE_PX + TILE_HALF_PX,
+                        oy * TILE_SIZE_PX + TILE_HALF_PX
+                    )
+                    != 0) {
+                    m_gruntMgr->UseTool(
+                        unit->GetPlayerIndex(),
+                        unit->GetUnitIndex(),
+                        ox * TILE_SIZE_PX + TILE_HALF_PX,
+                        oy * TILE_SIZE_PX + TILE_HALF_PX
+                    );
+                    unit->RecycleCoords();
+                    m_spawnTimer += m_gruntCreationTime >> 2;
+                    return true;
                 }
             }
-            return true;
         }
-        goto returnOne;
+        return true;
     }
-returnOne:
     return true;
-recycleBail:
-    unit->RecycleCoords();
-returnZero:
-    return false;
 }
 
 // @early-stop
