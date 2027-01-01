@@ -23,7 +23,7 @@ public:
         m_sequencePhase = BOOTYSEQ_START;
         m_scoreIndex = 0;
         m_warpLetterIndex = 0;
-        m_letterRevealStarted = false;
+        m_letterPickupStarted = false;
         m_missingLetterSoundStarted = false;
         m_skipAnimations = false;
         m_completionHintVisible = false;
@@ -87,7 +87,7 @@ public:
     b32 m_completionHintHandled;
     BootySeqPhase m_sequencePhase;
 
-    CTimer m_frameTiming;
+    CTimer m_frameTimer;
     b32 m_showAreaSummary;
     b32 m_showCampaignSecret;
 
@@ -110,10 +110,10 @@ public:
     b32 m_scoreValueVisible[IDX(BOOTYSTAT_COUNT)];
     b32 m_scoreLabelVisible[IDX(BOOTYSTAT_COUNT)];
     i32 m_scoreIndex;
-    CSprite* m_letterPlaceholderSprites[WARPLETTER_COUNT];
-    CSprite* m_letterRevealSprites[WARPLETTER_COUNT];
+    CSprite* m_letterIcons[WARPLETTER_COUNT];
+    CSprite* m_letterGruntSprites[WARPLETTER_COUNT];
     i32 m_warpLetterIndex;
-    b32 m_letterRevealStarted;
+    b32 m_letterPickupStarted;
     b32 m_missingLetterSoundStarted;
     b32 m_completionHintVisible;
 

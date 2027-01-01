@@ -298,7 +298,7 @@ b32 CBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousState
         return false;
     }
 
-    m_frameTiming.Start(BOOTY_FRAME_MS);
+    m_frameTimer.Start(BOOTY_FRAME_MS);
     return true;
 }
 
@@ -1099,17 +1099,17 @@ b32 CBootyState::InitWarp() {
         return false;
     }
     for (i32 i = 0; i < WARPLETTER_COUNT; i++) {
-        m_letterRevealSprites[i] = CreateSimpleAnimationSprite(1);
-        if (m_letterRevealSprites[i] == NULL) {
+        m_letterGruntSprites[i] = CreateSimpleAnimationSprite(1);
+        if (m_letterGruntSprites[i] == NULL) {
             return false;
         }
-        m_letterRevealSprites[i]->SetImageSetByName("GRUNTZ_NORMALGRUNT_NORTH_WALK");
-        m_letterRevealSprites[i]->SetAnimationByName("GRUNTZ_NORMALGRUNT_WALK", false);
-        m_letterRevealSprites[i]->Hide();
-        m_letterRevealSprites[i]->SetDrawFill(SHADE_PAL_16, shadeTable);
+        m_letterGruntSprites[i]->SetImageSetByName("GRUNTZ_NORMALGRUNT_NORTH_WALK");
+        m_letterGruntSprites[i]->SetAnimationByName("GRUNTZ_NORMALGRUNT_WALK", false);
+        m_letterGruntSprites[i]->Hide();
+        m_letterGruntSprites[i]->SetDrawFill(SHADE_PAL_16, shadeTable);
 
-        m_letterPlaceholderSprites[i] = CreateSimpleAnimationSprite(1);
-        if (m_letterPlaceholderSprites[i] == NULL) {
+        m_letterIcons[i] = CreateSimpleAnimationSprite(1);
+        if (m_letterIcons[i] == NULL) {
             return false;
         }
         RVA_DYNINIT(0x0001b670, 0xa, s_imageSetName)
@@ -1120,10 +1120,10 @@ b32 CBootyState::InitWarp() {
                 ? "GAME_INGAMEICONZ_"
                 : "BOOTY_DIM";
         s_imageSetName.Format("%sSECRET%c", prefix, s_warpLetters[i]);
-        m_letterPlaceholderSprites[i]->SetImageSetByName(s_imageSetName);
-        m_letterPlaceholderSprites[i]->SetAnimationByName("GAME_CYCLE100", false);
-        SetScreenX(m_letterPlaceholderSprites[i], s_warpLetterX[i] + 250);
-        SetScreenY(m_letterPlaceholderSprites[i], WARPLETTER_Y);
+        m_letterIcons[i]->SetImageSetByName(s_imageSetName);
+        m_letterIcons[i]->SetAnimationByName("GAME_CYCLE100", false);
+        SetScreenX(m_letterIcons[i], s_warpLetterX[i] + 250);
+        SetScreenY(m_letterIcons[i], WARPLETTER_Y);
     }
     return true;
 }
@@ -1145,15 +1145,13 @@ b32 CBootyState::UpdateWarp() {
         if (g_gameReg->GetGameStats()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)) {
             for (i32 i = 0; i < WARPLETTER_COUNT; i++) {
                 if (i <= (g_gameReg->GetGameStats()->GetLevelNumber() - 1) % QUESTLEVEL_PER_AREA) {
-                    m_letterPlaceholderSprites[i]->Hide();
-                    SetScreenX(m_letterRevealSprites[i], s_warpLetterX[i]);
-                    SetScreenY(m_letterRevealSprites[i], WARPLETTER_Y);
-                    m_letterRevealSprites[i]->Show();
+                    m_letterIcons[i]->Hide();
+                    SetScreenX(m_letterGruntSprites[i], s_warpLetterX[i]);
+                    SetScreenY(m_letterGruntSprites[i], WARPLETTER_Y);
+                    m_letterGruntSprites[i]->Show();
                     if (!g_gameReg->GetGameStats()->GotWarpLetter(i)) {
-                        m_letterRevealSprites[i]->SetImageSetByName(
-                            "GRUNTZ_NORMALGRUNT_SOUTH_IDLE"
-                        );
-                        m_letterRevealSprites[i]->SetAnimationByName(
+                        m_letterGruntSprites[i]->SetImageSetByName("GRUNTZ_NORMALGRUNT_SOUTH_IDLE");
+                        m_letterGruntSprites[i]->SetAnimationByName(
                             "GRUNTZ_NORMALGRUNT_IDLE4",
                             false
                         );
@@ -1161,17 +1159,17 @@ b32 CBootyState::UpdateWarp() {
                         CString letter;
                         GetWarpLetterName(&letter, i);
 
-                        m_letterRevealSprites[i]->SetImageSetByName("GRUNTZ_PICKUPS");
-                        m_letterRevealSprites[i]->SetAnimationByName(
+                        m_letterGruntSprites[i]->SetImageSetByName("GRUNTZ_PICKUPS");
+                        m_letterGruntSprites[i]->SetAnimationByName(
                             "GRUNTZ_PICKUPS_" + letter,
                             false
                         );
                     }
                 } else {
-                    SetScreenX(m_letterPlaceholderSprites[i], s_warpLetterX[i]);
-                    SetScreenY(m_letterPlaceholderSprites[i], WARPLETTER_Y);
-                    m_letterPlaceholderSprites[i]->Show();
-                    m_letterRevealSprites[i]->Hide();
+                    SetScreenX(m_letterIcons[i], s_warpLetterX[i]);
+                    SetScreenY(m_letterIcons[i], WARPLETTER_Y);
+                    m_letterIcons[i]->Show();
+                    m_letterGruntSprites[i]->Hide();
                 }
             }
         }
@@ -1179,21 +1177,18 @@ b32 CBootyState::UpdateWarp() {
         return true;
     }
 
-    if (GetScreenX(m_letterPlaceholderSprites[0]) != s_warpLetterX[0]) {
+    if (GetScreenX(m_letterIcons[0]) != s_warpLetterX[0]) {
         for (i32 i = 0; i < WARPLETTER_COUNT; i++) {
-            SetScreenX(
-                m_letterPlaceholderSprites[i],
-                GetScreenX(m_letterPlaceholderSprites[i]) - 10
-            );
+            SetScreenX(m_letterIcons[i], GetScreenX(m_letterIcons[i]) - 10);
         }
     }
-    if (m_warpLetterIndex == 0 && m_letterRevealSprites[0]->IsHidden()) {
-        m_letterRevealSprites[0]->Show();
-        SetScreenX(m_letterRevealSprites[0], s_warpLetterX[0]);
-        SetScreenY(m_letterRevealSprites[0], WARPLETTER_START_Y);
+    if (m_warpLetterIndex == 0 && m_letterGruntSprites[0]->IsHidden()) {
+        m_letterGruntSprites[0]->Show();
+        SetScreenX(m_letterGruntSprites[0], s_warpLetterX[0]);
+        SetScreenY(m_letterGruntSprites[0], WARPLETTER_START_Y);
     }
 
-    if (!m_missingLetterSoundStarted && GetScreenY(m_letterRevealSprites[m_warpLetterIndex]) <= 405
+    if (!m_missingLetterSoundStarted && GetScreenY(m_letterGruntSprites[m_warpLetterIndex]) <= 405
         && !g_gameReg->GetGameStats()->GotWarpLetter(m_warpLetterIndex)) {
         m_missingLetterSoundStarted = true;
         g_gameReg->World()->SoundRegistry()->PlayCue("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
@@ -1206,14 +1201,14 @@ b32 CBootyState::UpdateWarp() {
             return true;
         }
         if (cue->IsPlaying()) {
-            m_letterPlaceholderSprites[m_warpLetterIndex]->m_stateFlags ^= SPRITE_STATE_NO_DRAW;
+            m_letterIcons[m_warpLetterIndex]->m_stateFlags ^= SPRITE_STATE_NO_DRAW;
         } else {
-            m_letterPlaceholderSprites[m_warpLetterIndex]->Hide();
+            m_letterIcons[m_warpLetterIndex]->Hide();
         }
     }
 
-    if (!m_letterRevealStarted
-        && GetScreenY(m_letterRevealSprites[m_warpLetterIndex]) <= WARPLETTER_Y) {
+    if (!m_letterPickupStarted
+        && GetScreenY(m_letterGruntSprites[m_warpLetterIndex]) <= WARPLETTER_Y) {
         CString letter;
         GetWarpLetterName(&letter, m_warpLetterIndex);
 
@@ -1222,26 +1217,26 @@ b32 CBootyState::UpdateWarp() {
         if (shadeTable != NULL) {
             if (g_gameReg->GetGameStats()->GotWarpLetter(m_warpLetterIndex)) {
                 PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_FLAGRISE");
-                m_letterRevealSprites[m_warpLetterIndex]->SetImageSetByName("GRUNTZ_PICKUPS");
-                m_letterRevealSprites[m_warpLetterIndex]->SetAnimationByName(
+                m_letterGruntSprites[m_warpLetterIndex]->SetImageSetByName("GRUNTZ_PICKUPS");
+                m_letterGruntSprites[m_warpLetterIndex]->SetAnimationByName(
                     "GRUNTZ_PICKUPS_" + letter,
                     false
                 );
-                m_letterRevealSprites[m_warpLetterIndex]->SetDrawFill(SHADE_PAL_16, shadeTable);
-                m_letterPlaceholderSprites[m_warpLetterIndex]->Hide();
+                m_letterGruntSprites[m_warpLetterIndex]->SetDrawFill(SHADE_PAL_16, shadeTable);
+                m_letterIcons[m_warpLetterIndex]->Hide();
                 g_gameReg->VoiceMgr()
                     ->PlayVoice(NULL, VOICE_PICKUPZ_GENERIC, GetRandomNumber(0, 16), 1, -1, -1);
-                m_letterRevealStarted = true;
+                m_letterPickupStarted = true;
             } else {
-                m_letterRevealSprites[m_warpLetterIndex]->SetImageSetByName(
+                m_letterGruntSprites[m_warpLetterIndex]->SetImageSetByName(
                     "GRUNTZ_NORMALGRUNT_SOUTH_IDLE"
                 );
-                m_letterRevealSprites[m_warpLetterIndex]->SetAnimationByName(
+                m_letterGruntSprites[m_warpLetterIndex]->SetAnimationByName(
                     "GRUNTZ_NORMALGRUNT_IDLE4",
                     false
                 );
-                m_letterRevealSprites[m_warpLetterIndex]->SetDrawFill(SHADE_PAL_16, shadeTable);
-                m_letterPlaceholderSprites[m_warpLetterIndex]->Hide();
+                m_letterGruntSprites[m_warpLetterIndex]->SetDrawFill(SHADE_PAL_16, shadeTable);
+                m_letterIcons[m_warpLetterIndex]->Hide();
                 m_warpLetterIndex++;
                 g_gameReg->VoiceMgr()->PlayVoice(NULL, VOICE_BOOTY_SOUNDZ, 0, 1, -1, -1);
                 if (m_warpLetterIndex
@@ -1250,19 +1245,19 @@ b32 CBootyState::UpdateWarp() {
                     return true;
                 }
                 if (m_warpLetterIndex < WARPLETTER_COUNT) {
-                    m_letterRevealSprites[m_warpLetterIndex]->Show();
+                    m_letterGruntSprites[m_warpLetterIndex]->Show();
                     SetScreenX(
-                        m_letterRevealSprites[m_warpLetterIndex],
+                        m_letterGruntSprites[m_warpLetterIndex],
                         s_warpLetterX[m_warpLetterIndex]
                     );
-                    SetScreenY(m_letterRevealSprites[m_warpLetterIndex], WARPLETTER_START_Y);
+                    SetScreenY(m_letterGruntSprites[m_warpLetterIndex], WARPLETTER_START_Y);
                     m_missingLetterSoundStarted = false;
-                    m_letterRevealStarted = false;
+                    m_letterPickupStarted = false;
                 }
             }
         }
-    } else if (m_letterRevealStarted) {
-        if (m_letterRevealSprites[m_warpLetterIndex]->GetAnimationCursor().IsComplete()) {
+    } else if (m_letterPickupStarted) {
+        if (m_letterGruntSprites[m_warpLetterIndex]->GetAnimationCursor().IsComplete()) {
             m_warpLetterIndex++;
             if (m_warpLetterIndex
                 == g_gameReg->GetGameStats()->GetLevelNumber() % QUESTLEVEL_PER_AREA) {
@@ -1270,20 +1265,20 @@ b32 CBootyState::UpdateWarp() {
                 return true;
             }
             if (m_warpLetterIndex < WARPLETTER_COUNT) {
-                m_letterRevealSprites[m_warpLetterIndex]->Show();
+                m_letterGruntSprites[m_warpLetterIndex]->Show();
                 SetScreenX(
-                    m_letterRevealSprites[m_warpLetterIndex],
+                    m_letterGruntSprites[m_warpLetterIndex],
                     s_warpLetterX[m_warpLetterIndex]
                 );
-                SetScreenY(m_letterRevealSprites[m_warpLetterIndex], WARPLETTER_START_Y);
-                m_letterRevealStarted = false;
+                SetScreenY(m_letterGruntSprites[m_warpLetterIndex], WARPLETTER_START_Y);
+                m_letterPickupStarted = false;
                 m_missingLetterSoundStarted = false;
             }
         }
     } else {
         SetScreenY(
-            m_letterRevealSprites[m_warpLetterIndex],
-            GetScreenY(m_letterRevealSprites[m_warpLetterIndex]) - 3
+            m_letterGruntSprites[m_warpLetterIndex],
+            GetScreenY(m_letterGruntSprites[m_warpLetterIndex]) - 3
         );
     }
     return false;
@@ -1346,10 +1341,10 @@ b32 CBootyState::OnUpdate() {
         stream->TickStreams(now);
     }
 
-    if (!m_frameTiming.Expired()) {
+    if (!m_frameTimer.Expired()) {
         return false;
     }
-    m_frameTiming.Start(BOOTY_FRAME_MS);
+    m_frameTimer.Start(BOOTY_FRAME_MS);
 
     switch (m_sequencePhase) {
         case BOOTYSEQ_START:
@@ -1635,23 +1630,21 @@ b32 CBootyState::HandleContinueInput() {
             g_gameReg->World()->SoundRegistry()->PlayCue("GRUNTZ_WANDGRUNT_WANDZGRUNTI3A");
             if (g_gameReg->GetGameStats()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)) {
                 for (i = 0; i < WARPLETTER_COUNT; i++) {
-                    m_letterPlaceholderSprites[i]->Hide();
-                    SetScreenX(m_letterRevealSprites[i], s_warpLetterX[i]);
-                    SetScreenY(m_letterRevealSprites[i], WARPLETTER_Y);
-                    m_letterRevealSprites[i]->Show();
+                    m_letterIcons[i]->Hide();
+                    SetScreenX(m_letterGruntSprites[i], s_warpLetterX[i]);
+                    SetScreenY(m_letterGruntSprites[i], WARPLETTER_Y);
+                    m_letterGruntSprites[i]->Show();
                     if (!g_gameReg->GetGameStats()->GotWarpLetter(i)) {
-                        m_letterRevealSprites[i]->SetImageSetByName(
-                            "GRUNTZ_NORMALGRUNT_SOUTH_IDLE"
-                        );
-                        m_letterRevealSprites[i]->SetAnimationByName(
+                        m_letterGruntSprites[i]->SetImageSetByName("GRUNTZ_NORMALGRUNT_SOUTH_IDLE");
+                        m_letterGruntSprites[i]->SetAnimationByName(
                             "GRUNTZ_NORMALGRUNT_IDLE4",
                             false
                         );
                     } else {
                         CString letter;
                         GetWarpLetterName(&letter, i);
-                        m_letterRevealSprites[i]->SetImageSetByName("GRUNTZ_PICKUPS");
-                        m_letterRevealSprites[i]->SetAnimationByName(
+                        m_letterGruntSprites[i]->SetImageSetByName("GRUNTZ_PICKUPS");
+                        m_letterGruntSprites[i]->SetAnimationByName(
                             "GRUNTZ_PICKUPS_" + letter,
                             false
                         );

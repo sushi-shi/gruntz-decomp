@@ -1,0 +1,528 @@
+list	key	verdict	note
+globals	0x001e8fe8	rename:s_warpStonePos	done; file local, the header that declared it is gone. Retail has no other reference to it; the last twelve entries have no reader
+globals	0x001e9068	rename:s_warpLetterX	done; file local, all references are in this unit
+globals	0x001e9078	rename:s_cursePos	done; file local, all references are in this unit
+globals	0x001e9098	rename:s_powerupPos	done; file local, the pair of s_powerupCountRects
+globals	0x001e90b8	rename:s_toyPos	done; file local, all references are in this unit
+globals	0x001e90d8	rename:s_toolPos	done; file local, all references are in this unit
+globals	0x001e90f8	rename:s_gruntPos	done; file local, all references are in this unit
+globals	0x001e9118	rename:s_puddlePos	done; file local, all references are in this unit
+globals	0x001e9138	rename:s_flagPos	done; file local, all references are in this unit
+globals	0x001e9158	rename:s_tabPos	done; file local, all references are in this unit
+globals	0x001e93a8	rename:s_warpLetters	done; file local, the letter of each warp letter icon
+globals	0x001e93b0	not-a-global	the literal 100.0f: the first entry of the unit's floating-point pool, in front of -225.0f at 0x1e93b4. ShowSecretz is exact with the bare number
+globals	0x0020b838	rename:s_scoreLabelRects	done; file static, all references are in this unit; named with InitScores and UpdateScores
+globals	0x0020b8b8	rename:s_scoreIconPos	done; file static, all references are in this unit
+globals	0x0020b8f8	rename:s_scoreValueRects	done; file static, the extern in BootyState.h is gone
+globals	0x00229ef8	rename:s_scoreLabels	done; file static; bucket 0x10f fits between W and NE
+globals	0x00229f30	rename:s_cheatInfo	done; file static; bucket 0x182 fits between NE and NW, the old name did not. The name is ours
+globals	0x0022af0c	rename:s_imageSetName	done; the image set of a letter icon; a static inside InitWarp, so its hash holds the function's name too
+globals	0x0022af10	rename:s_cheatInfoLoaded	done; file static, zero initialiser, behind the walked names
+globals	0x001e9178	ok	file local const table of DrawBattleStats, in retail address order
+globals	0x001e91b8	ok	file local const table of DrawBattleStats, in retail address order
+globals	0x001e91f8	ok	file local const table of DrawBattleStats, in retail address order
+globals	0x001e9238	ok	file local const table of DrawBattleStats, in retail address order
+globals	0x001e9278	ok	file local const table of DrawBattleStats, in retail address order
+globals	0x001e92b8	ok	file local const table of DrawBattleStats, in retail address order
+globals	0x001e92f8	ok	file local const table of DrawBattleStats, in retail address order
+globals	0x001e9338	ok	file local const table of DrawBattleStats, in retail address order
+names	global:g_bootyLetterCoords	rename:s_warpStonePos	done; file local now
+names	global:g_bootyWarpLetterX	rename:s_warpLetterX	done; file local now
+names	global:g_bootyCursePos	rename:s_cursePos	done; file local now
+names	global:g_bootyTimedPowerupPos	rename:s_powerupPos	done; file local now
+names	global:g_bootyToyPos	rename:s_toyPos	done; file local now
+names	global:g_bootyToolPos	rename:s_toolPos	done; file local now
+names	global:g_bootyGruntPos	rename:s_gruntPos	done; file local now
+names	global:g_bootyPuddlePos	rename:s_puddlePos	done; file local now
+names	global:g_bootyFlagPos	rename:s_flagPos	done; file local now
+names	global:g_bootyTabPos	rename:s_tabPos	done; file local now
+names	global:g_bootyWarpLetterCharacters	rename:s_warpLetters	done; file local now
+names	global:g_bootyStatLabelRects	rename:s_scoreLabelRects	done; file local now
+names	global:g_bootyStatValueRects	rename:s_scoreValueRects	done; file local now
+names	global:g_bootyStatLabels	rename:s_scoreLabels	done; file local now
+names	global:g_bootyCheatMessagesLoaded	rename:s_cheatInfoLoaded	done; file local now
+names	global:g_bootyCheatMessages@BootyStateActivate.cpp	rename:s_cheatInfo	done; fits the .bss order
+names	global:g_bootyStatIconPositions@BootyStateActivate.cpp	rename:s_scoreIconPos	done
+names	global:g_secretRatioScale	keep	gone: the literal 100.0f
+names	global:s_battleStatLabelRects@BootyStateActivate.cpp	keep	the rectangles of that text in DrawBattleStats
+names	global:s_curseCountRects@BootyStateActivate.cpp	keep	the rectangles of that text in DrawBattleStats
+names	global:s_gruntCountRects@BootyStateActivate.cpp	keep	the rectangles of that text in DrawBattleStats
+names	global:s_killCountRects@BootyStateActivate.cpp	keep	the rectangles of that text in DrawBattleStats
+names	global:s_playerNameRects@BootyStateActivate.cpp	keep	the rectangles of that text in DrawBattleStats
+names	global:s_powerupCountRects@BootyStateActivate.cpp	keep	the rectangles of that text in DrawBattleStats
+names	global:s_toolCountRects@BootyStateActivate.cpp	keep	the rectangles of that text in DrawBattleStats
+names	global:s_toyCountRects@BootyStateActivate.cpp	keep	the rectangles of that text in DrawBattleStats
+names	file:BootyCheatState.h	keep	gone: it declared one file static
+names	file:BootyMessages.h	keep	gone: its struct is in BootyStateActivate.h, its externs are file statics
+names	file:BootyStateMacros.h	keep	gone: STAT is in BootyStateActivate.h
+names	file:BootyStatsInline.h	keep	gone: SumCounts is in BootyStateActivate.h
+names	file:BootyWalkAnim.h	keep	gone: it declared file statics
+names	file:BzState.h	keep	gone: it only gathered six includes
+names	file:DirectionRingIndex.h	keep	gone: the enumeration was GruntDirection less one
+names	file:BattleStatRow.h	keep	named for its enumeration
+names	file:BootyStateActivate.h	keep	follows BootyStateActivate.cpp; see the proposal to rename both to BootyState
+names	file:BootyStateActivate.cpp	rename:BootyState.cpp	the object holds CBootyState and CMultiBootyState and nothing else but inline members of other classes; proposal
+names	enum:BattleStatRow	keep	the seven rows of the battle statistics
+names	enumerator:BattleStatRow::BATTLEROW_COUNT	keep	the label retail draws in that row
+names	enumerator:BattleStatRow::BATTLEROW_CURSEZ	keep	the label retail draws in that row
+names	enumerator:BattleStatRow::BATTLEROW_FORTZ	keep	the label retail draws in that row
+names	enumerator:BattleStatRow::BATTLEROW_GRUNTZ	keep	the label retail draws in that row
+names	enumerator:BattleStatRow::BATTLEROW_KILLZ	keep	the label retail draws in that row
+names	enumerator:BattleStatRow::BATTLEROW_POWERUPZ	keep	the label retail draws in that row
+names	enumerator:BattleStatRow::BATTLEROW_TOOLZ	keep	the label retail draws in that row
+names	enumerator:BattleStatRow::BATTLEROW_TOYZ	keep	the label retail draws in that row
+names	field:BootyCheatMessage::m_description	keep	the Desc value of the cheat; the struct is BootyCheatInfo now
+names	field:BootyCheatMessage::m_encodedCode	keep	the Text value, each letter 61 too high; the struct is BootyCheatInfo now
+names	field:BootyCheatInfo::m_description	keep	the Desc value of the cheat in the attributes file
+names	field:BootyCheatInfo::m_encodedCode	keep	the Text value, each letter 61 too high until ShowSecretz decodes it
+names	struct:BootyCheatMessage	rename:BootyCheatInfo	done; one cheat of the BootyCheatz section
+names	struct:BootyCheatInfo	keep	one cheat of the BootyCheatz section
+names	enum:SecretBonusTier	keep	gone: it was the number of cheats shown, 1 to 3
+names	enumerator:SecretBonusTier::SECRET_BONUS_TIER_ONE	keep	gone: it was the number of cheats shown, 1 to 3
+names	enumerator:SecretBonusTier::SECRET_BONUS_TIER_TWO	keep	gone: it was the number of cheats shown, 1 to 3
+names	enumerator:SecretBonusTier::SECRET_BONUS_TIER_THREE	keep	gone: it was the number of cheats shown, 1 to 3
+names	enumerator:BOOTY_EXPLOSION_COUNT	keep	gone: BOOTYSTAT_COUNT, one explosion per row
+names	function:CreateSimpleAnimationSprite	keep	creates a sprite of the SimpleAnimation logic; 22 sites
+names	macro:STAT	keep	the value of the current area or of the level
+names	function:sumRun	rename:SumCounts	done; see the proposal for four CStatsMgr members
+names	enum:DirectionRingIndex	keep	gone: retail switches on GruntDirection(i + 1)
+names	enumerator:DirectionRingIndex::DIRECTION_RING_EAST	keep	gone: DIR_EAST
+names	enumerator:DirectionRingIndex::DIRECTION_RING_NORTH	keep	gone: DIR_NORTH
+names	enumerator:DirectionRingIndex::DIRECTION_RING_NORTHEAST	keep	gone: DIR_NORTHEAST
+names	enumerator:DirectionRingIndex::DIRECTION_RING_NORTHWEST	keep	gone: DIR_NORTHWEST
+names	enumerator:DirectionRingIndex::DIRECTION_RING_SOUTH	keep	gone: DIR_SOUTH
+names	enumerator:DirectionRingIndex::DIRECTION_RING_SOUTHEAST	keep	gone: DIR_SOUTHEAST
+names	enumerator:DirectionRingIndex::DIRECTION_RING_SOUTHWEST	keep	gone: DIR_SOUTHWEST
+names	enumerator:DirectionRingIndex::DIRECTION_RING_WEST	keep	gone: DIR_WEST
+names	file:BootySeqPhase.h	keep	named for its enumeration
+names	file:BootyStatRow.h	keep	named for its enumeration
+names	file:BootyState.h	keep	declares CBootyState and CMultiBootyState
+names	file:WarpLetter.h	keep	named for its enumeration
+names	enum:BootySeqPhase	keep	the phases of both booty screens
+names	enumerator:BootySeqPhase::BOOTYSEQ_WARP_CUE	rename:BootySeqPhase::BOOTYSEQ_START	done; the first frame
+names	enumerator:BootySeqPhase::BOOTYSEQ_GLITTER	rename:BootySeqPhase::BOOTYSEQ_WARPSTONEZ	done; UpdateWarpstonez runs
+names	enumerator:BootySeqPhase::BOOTYSEQ_STAT_REVEAL	rename:BootySeqPhase::BOOTYSEQ_SCORES	done; UpdateRunningGruntz and UpdateScores run
+names	enumerator:BootySeqPhase::BOOTYSEQ_WARP_LETTER_REVEAL	rename:BootySeqPhase::BOOTYSEQ_WARP	done; UpdateWarp runs
+names	enumerator:BootySeqPhase::BOOTYSEQ_PERFECT_BONUS	rename:BootySeqPhase::BOOTYSEQ_FINISHED	done; everything is shown; input leaves the screen
+names	enumerator:BootySeqPhase::BOOTYSEQ_DONE	rename:BootySeqPhase::BOOTYSEQ_SECRET_BONUS	done; ShowSecretz owns the screen
+names	enumerator:BootySeqPhase::BOOTYSEQ_SECRET_PENDING	keep	gone: retail stores and compares 200 where the source had -2
+names	enum:BootyStatRow	keep	the eight rows of the scores
+names	enumerator:BootyStatRow::BOOTYSTAT_COINZ	keep	the row of s_scoreLabels it indexes
+names	enumerator:BootyStatRow::BOOTYSTAT_COUNT	keep	the row of s_scoreLabels it indexes
+names	enumerator:BootyStatRow::BOOTYSTAT_GRUNTZ_EXITED	keep	the row of s_scoreLabels it indexes
+names	enumerator:BootyStatRow::BOOTYSTAT_GRUNTZ_LOST	keep	the row of s_scoreLabels it indexes
+names	enumerator:BootyStatRow::BOOTYSTAT_POWERUPZ	keep	the row of s_scoreLabels it indexes
+names	enumerator:BootyStatRow::BOOTYSTAT_SECRETZ	keep	the row of s_scoreLabels it indexes
+names	enumerator:BootyStatRow::BOOTYSTAT_TIME	keep	the row of s_scoreLabels it indexes
+names	enumerator:BootyStatRow::BOOTYSTAT_TOOLZ	keep	the row of s_scoreLabels it indexes
+names	enumerator:BootyStatRow::BOOTYSTAT_TOYZ	keep	the row of s_scoreLabels it indexes
+names	enum:WarpLetter	keep	the four letters of WARP
+names	enumerator:WARPLETTER_COUNT	keep	four letters
+names	enumerator:WarpLetter::WARPLETTER_W	keep	the letter itself
+names	enumerator:WarpLetter::WARPLETTER_A	keep	the letter itself
+names	enumerator:WarpLetter::WARPLETTER_R	keep	the letter itself
+names	enumerator:WarpLetter::WARPLETTER_P	keep	the letter itself
+names	field:CBootyState::m_frameTiming	rename:CBootyState::m_frameTimer	done; a CTimer like the others
+names	field:CBootyState::m_letterPlaceholderSprites	rename:CBootyState::m_letterIcons	done; the letters themselves, dimmed where the level is still ahead
+names	field:CBootyState::m_letterRevealSprites	rename:CBootyState::m_letterGruntSprites	done; the gruntz that walk to the letters
+names	field:CBootyState::m_letterRevealStarted	rename:CBootyState::m_letterPickupStarted	done; the grunt plays its pickup animation
+names	field:CBootyState::m_readyFlags	rename:CBootyState::m_scoreValueVisible	done; UpdateText draws the value of a row where it is set
+names	field:CBootyState::m_sprintSprites	rename:CBootyState::m_runningGruntSprites	done; InitRunningGruntz makes them
+names	field:CBootyState::m_statIcons	rename:CBootyState::m_scoreIcons	done; InitScores makes them
+names	field:CBootyState::m_statLabelVisible	rename:CBootyState::m_scoreLabelVisible	done; the pair of m_scoreValueVisible
+names	field:CBootyState::m_statRowIndex	rename:CBootyState::m_scoreIndex	done; the row UpdateScores is at
+names	field:CBootyState::m_bombSprites	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_bootyPerfectSprite	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_completionHintHandled	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_completionHintVisible	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_completionTitleVisible	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_explosionSprites	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_goKartSprites	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_missingLetterSoundStarted	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_pieceOrbitAngle	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_pieceOrbitRadius	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_pieceOrbitX	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_pieceOrbitY	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_sequencePhase	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_showAreaSummary	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_showCampaignSecret	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_skipAnimations	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_warpLetterIndex	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_warpStoneGlitterSprite	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_warpStonePieceIndex	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CBootyState::m_warpStonePieceSprites	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CMultiBootyState::m_curseIcons	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CMultiBootyState::m_flagSprites	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CMultiBootyState::m_gruntSprites	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CMultiBootyState::m_puddleSprites	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CMultiBootyState::m_tabSprites	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CMultiBootyState::m_timedPowerupIcons	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CMultiBootyState::m_toolIcons	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CMultiBootyState::m_toyIcons	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CMultiBootyState::m_winnerFortSprite	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CMultiBootyState::m_winnerWarlordSprite	keep	fits every reader and writer in BootyStateActivate.cpp
+names	field:CMultiBootyState::m_sequenceState	rename:CMultiBootyState::m_sequencePhase	done; a BootySeqPhase like the other class
+names	field:CMultiBootyState::m_reserved1b4	todo	only ever zeroed, by the constructor and Init; marked @identity-TODO
+names	method:CBootyState::PickGruntSprintStartPosition	rename:CBootyState::GetRandomStartPoint	done; inferred: fits as private void (int, int*, int*), 0.87%, and says what it does. The decoration QAEXHPAH1@Z of the lead is not one the compiler writes
+names	method:CBootyState::ShowSecretBonusMessage	rename:CBootyState::ShowSecretz	done; inferred: fits, 0.37%, and the screen calls itself the Secret of Secretz
+names	method:CMultiBootyState::GetWarlordName	rename:CMultiBootyState::GetWarlord	done; inferred: fits, 0.79%, with the signature it has
+names	method:CBootyState::FormatStatValue	keep	ours, says what it does; retail's jump table refutes it as the original
+names	method:CBootyState::HandleContinueInput	keep	ours, says what it does; retail's jump table refutes it as the original
+names	method:CMultiBootyState::BuildPickupIconKey	keep	ours, says what it does; retail's jump table refutes it as the original
+names	method:CMultiBootyState::DrawBattleStats	keep	ours, says what it does; retail's jump table refutes it as the original
+names	method:CMultiBootyState::GetWinningPlayerIndex	keep	ours, says what it does; retail's jump table refutes it as the original
+names	method:CMultiBootyState::HandleContinueInput	keep	ours, says what it does; retail's jump table refutes it as the original
+names	method:CBootyState::OnPaint	keep	override of CState::OnPaint; fits in both classes
+names	method:CMultiBootyState::OnPaint	keep	override of CState::OnPaint; fits in both classes
+names	enumerator:BOOTY_CHEATS_PER_AREA	keep	the attributes file has C1 to C3 per area
+names	enumerator:BOOTY_CHEAT_COUNT	keep	eight areas of three and the one for a perfect game
+names	enumerator:BOOTY_CHEAT_GAME_PERFECT	keep	the Secret of Secretz
+names	enumerator:CHEAT_CODE_SHIFT	keep	CCheatMgr adds the same 61 to what is typed
+names	enumerator:BOOTY_FRAME_MS	keep	the interval of the state's frame timer
+names	enumerator:PERFECT_MARGIN_PX	keep	how far off the screen the PERFECT sprite starts and ends
+names	enumerator:WARPLETTER_Y	keep	the row of the warp letters
+names	enumerator:WARPLETTER_START_Y	keep	where a grunt starts to walk to its letter
+names	function:SetScreenX	keep	see the proposal for CRenderState::SetScreenX
+names	function:SetScreenY	keep	see the proposal for CRenderState::SetScreenY
+names	function:GetScreenX	keep	see the proposal for CRenderState::GetScreenX
+names	function:GetScreenY	keep	see the proposal for CRenderState::GetScreenY
+names	function:PlayCueAtVolume	keep	see the proposal for CSoundMgr::PlayCue
+names	function:SumCounts	keep	see the proposal for CStatsMgr
+names	function:DecodeCheatCode	keep	undoes what CCheatMgr does to a typed code
+names	function:GetWarpLetterName	keep	the letter of GRUNTZ_PICKUPS_<letter>
+constants	extent:c:@S@CBootyState@FI@m_warpStonePieceSprites	count/size	four pieces
+constants	extent:c:@S@CMultiBootyState@FI@m_curseIcons	count/size	one per player
+constants	extent:c:@S@CMultiBootyState@FI@m_flagSprites	count/size	one per player
+constants	extent:c:@S@CMultiBootyState@FI@m_gruntSprites	count/size	one per player
+constants	extent:c:@S@CMultiBootyState@FI@m_puddleSprites	count/size	one per player
+constants	extent:c:@S@CMultiBootyState@FI@m_tabSprites	count/size	one per player
+constants	extent:c:@S@CMultiBootyState@FI@m_timedPowerupIcons	count/size	one per player
+constants	extent:c:@S@CMultiBootyState@FI@m_toolIcons	count/size	one per player
+constants	extent:c:@S@CMultiBootyState@FI@m_toyIcons	count/size	one per player
+constants	operand(<):c:BootyState.h@S@CBootyState@F@CBootyState#@t	arithmetic	a count, or a one-based level
+constants	value:c:@S@CMultiBootyState@FI@m_reserved1b4	keep	only ever zeroed
+constants	call:c:@F@CreateSimpleAnimationSprite#I#:argument:1	keep	sort keys inside one screen: icons 0, letters 1, runners 2, the flying piece 3, its glitter 4, PERFECT 100
+constants	call:c:@F@DrawTextToBackSurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:4	enum:FontSel	this file says FONTSEL_*; Play.cpp, Multi.cpp, MenuState.cpp and PlayAssetLoad.cpp still write 100 to 130
+constants	call:c:@F@DrawTextToBackSurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:6	keep	red, green and blue of the text
+constants	call:c:@F@DrawTextToBackSurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:7	keep	red, green and blue of the text
+constants	call:c:@F@DrawTextToBackSurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:8	keep	red, green and blue of the text
+constants	call:c:@F@DrawTextToBackSurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:9	bool	centerText; this file says true or false, the other callers not all
+constants	call:c:@F@DrawTextToOverlaySurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:4	enum:FontSel	this file says FONTSEL_*; Play.cpp, Multi.cpp, MenuState.cpp and PlayAssetLoad.cpp still write 100 to 130
+constants	call:c:@F@DrawTextToOverlaySurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:5	bool	drawShadow; this file says true or false, the other callers not all
+constants	call:c:@F@DrawTextToOverlaySurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:6	keep	red, green and blue of the text
+constants	call:c:@F@DrawTextToOverlaySurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:7	keep	red, green and blue of the text
+constants	call:c:@F@DrawTextToOverlaySurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:7/via:&[0]/>>[1]	keep	red, green and blue of the text
+constants	call:c:@F@DrawTextToOverlaySurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:7/via:&[1]	keep	red, green and blue of the text
+constants	call:c:@F@DrawTextToOverlaySurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:8	keep	red, green and blue of the text
+constants	call:c:@F@DrawTextToOverlaySurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:8/via:&[0]/>>[1]	keep	red, green and blue of the text
+constants	call:c:@F@DrawTextToOverlaySurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:8/via:&[1]	keep	red, green and blue of the text
+constants	call:c:@F@DrawTextToOverlaySurface#*$@S@CWap#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:9	bool	centerText; this file says true or false, the other callers not all
+constants	call:c:@F@PlaySoundCueIfElapsed#*$@S@CSound#I#I#I#I#:argument:3	keep	no pan, no frequency offset
+constants	call:c:@F@PlaySoundCueIfElapsed#*$@S@CSound#I#I#I#I#:argument:4	keep	no pan, no frequency offset
+constants	call:c:@F@SetRect:argument:2	keep	screen coordinates
+constants	call:c:@F@SetRect:argument:3	keep	screen coordinates
+constants	call:c:@F@SetRect:argument:3/via:UNARY_OPERATOR	keep	screen coordinates
+constants	call:c:@F@SetRect:argument:4	keep	screen coordinates
+constants	call:c:@F@SetRect:argument:5	keep	screen coordinates
+constants	call:c:@S@CDirectSoundBuffer@F@RampVolumeTo#I#I#I#:argument:1	keep	silence, in 500 ms
+constants	call:c:@S@CDirectSoundBuffer@F@RampVolumeTo#I#I#I#:argument:2	keep	silence, in 500 ms
+constants	call:c:@S@CDynamicMgr@F@CreateSprite#I#I#I#I#*1C#I#:argument:2	keep	screen coordinates
+constants	call:c:@S@CDynamicMgr@F@CreateSprite#I#I#I#I#*1C#I#:argument:3	keep	screen coordinates
+constants	call:c:@S@CDynamicMgr@F@CreateSprite#I#I#I#I#*1C#I#:argument:4	keep	sort keys inside one screen: icons 0, letters 1, runners 2, the flying piece 3, its glitter 4, PERFECT 100
+constants	call:c:@S@CGruntzMgr@F@GetRandomNumber#I#I#:argument:1	keep	bounds of the range
+constants	call:c:@S@CGruntzMgr@F@GetRandomNumber#I#I#:argument:2	keep	bounds of the range
+constants	call:c:@S@CGruntzMgr@F@SetGameLevel#I#I#I#:argument:1/via:+[1]	arithmetic	the next level
+constants	call:c:@S@CSprite@F@SetImageFrame#I#:argument:1/via:CONDITIONAL_OPERATOR	keep	image frames of the set
+constants	call:c:@S@CSprite@F@SetImageFrameByName#*1C#I#:argument:2/via:+[1]	keep	image frames of the set
+constants	call:c:@S@CState@F@FadeSineToBuffer#I#I#I#I#:argument:1	keep	intensity in percent, duration and lead in ms
+constants	call:c:@S@CState@F@FadeSineToBuffer#I#I#I#I#:argument:2	keep	intensity in percent, duration and lead in ms
+constants	call:c:@S@CState@F@FadeSineToBuffer#I#I#I#I#:argument:3	keep	intensity in percent, duration and lead in ms
+constants	call:c:@S@CState@F@LoadScreen#*1C#I#I#I#I#I#:argument:2	keep	four parameters the function does not read
+constants	call:c:@S@CState@F@LoadScreen#*1C#I#I#I#I#I#:argument:3	keep	four parameters the function does not read
+constants	call:c:@S@CState@F@LoadScreen#*1C#I#I#I#I#I#:argument:4	keep	four parameters the function does not read
+constants	call:c:@S@CState@F@LoadScreen#*1C#I#I#I#I#I#:argument:5	keep	four parameters the function does not read
+constants	call:c:@S@CStatsMgr@F@IsLevelPerfect#I#:argument:1/via:UNARY_OPERATOR	keep	the parameter is not read
+constants	call:c:@S@CString@F@Format#*1C.#:argument:2/via:+[1]	arithmetic	seconds, minutes and hours, or the one-based number in a key
+constants	call:c:@S@CString@F@Format#*1C.#:argument:2/via:/[1]	arithmetic	seconds, minutes and hours, or the one-based number in a key
+constants	call:c:@S@CString@F@Format#*1C.#:argument:2/via:CONDITIONAL_OPERATOR	keep	the animation number, 1 or 4, at random
+constants	call:c:@S@CString@F@Format#*1C.#:argument:2/via:CONDITIONAL_OPERATOR/!=[0]/%[1]	keep	the animation number, 1 or 4, at random
+constants	call:c:@S@CString@F@Format#*1C.#:argument:2/via:CONDITIONAL_OPERATOR/!=[1]	keep	the animation number, 1 or 4, at random
+constants	call:c:@S@CString@F@Format#*1C.#:argument:3/via:%[0]//[1]	arithmetic	seconds, minutes and hours, or the one-based number in a key
+constants	call:c:@S@CString@F@Format#*1C.#:argument:3/via:%[1]	arithmetic	seconds, minutes and hours, or the one-based number in a key
+constants	call:c:@S@CString@F@Format#*1C.#:argument:3/via:+[1]	arithmetic	seconds, minutes and hours, or the one-based number in a key
+constants	call:c:@S@CString@F@Format#*1C.#:argument:4/via:%[1]	arithmetic	seconds, minutes and hours, or the one-based number in a key
+constants	call:c:@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#:argument:3	keep	the only variant of the group
+constants	extent:c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@area	count/size	text buffer
+constants	extent:c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@spread	keep	the offsets of one, two or three flags, in sixteenths; counts of flags
+constants	index:c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@spread/via:-[1]	keep	the offsets of one, two or three flags, in sixteenths; counts of flags
+constants	initializer:c:BootyStateActivate.cpp@s_battleStatLabelRects	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_curseCountRects	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_gruntCountRects	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_killCountRects	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_playerNameRects	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_powerupCountRects	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_toolCountRects	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_toyCountRects	keep	screen coordinates of the layout
+constants	nodest:BootyStateActivate.cpp:GetRandomNumber(i32, i32):trivial-function-literal	arithmetic	bounds of the range; see the proposal for GetRandomNumber
+constants	nodest:BootyStateActivate.cpp:InitRunningGruntz():trivial-function-literal	arithmetic	seconds per hour, or a counter's start and step
+constants	nodest:BootyStateActivate.cpp:OnUpdate():arithmetic	arithmetic	seconds per hour, or a counter's start and step
+constants	nodest:BootyStateActivate.cpp:OnUpdate():trivial-function-literal	arithmetic	seconds per hour, or a counter's start and step
+constants	operand(&):c:BootyStateActivate.cpp@S@CMultiBootyState@F@DrawBattleStats#@color	arithmetic	the bytes of a COLORREF
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@InitWarp#@i/via:+[0]/%[0]/-[1]	arithmetic	a count, or a one-based level
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@InitWarp#@i/via:+[1]	arithmetic	a count, or a one-based level
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@InitWarpstonez#@i	arithmetic	a count, or a one-based level
+constants	operand(<=):c:BootyStateActivate.cpp@S@CBootyState@F@UpdateWarp#@i/via:%[0]/-[1]	arithmetic	a count, or a one-based level
+constants	return:c:@S@CGruntzMgr@F@GetRandomNumber#I#I#/via:+[0]/%[1]/+[1]	arithmetic	bounds of the range; see the proposal for GetRandomNumber
+constants	return:c:@S@CMultiBootyState@F@GetWinningPlayerIndex#	keep	player 0 when nobody is left
+constants	value:c:@S@CBootyState@FI@m_pieceOrbitAngle	keep	angle in degrees and radius in pixels at the start, five degrees a frame
+constants	value:c:@S@CBootyState@FI@m_pieceOrbitRadius	keep	angle in degrees and radius in pixels at the start, five degrees a frame
+constants	value:c:@S@CBootyState@FI@m_pieceOrbitX	keep	angle in degrees and radius in pixels at the start, five degrees a frame
+constants	value:c:@S@CBootyState@FI@m_pieceOrbitY	keep	angle in degrees and radius in pixels at the start, five degrees a frame
+constants	value:c:@S@CBootyState@FI@m_warpLetterIndex	named	WARPLETTER_COUNT; 0 is the first letter
+constants	value:c:@S@CBootyState@FI@m_warpStonePieceIndex/via:%[0]/-[1]	named	QUESTLEVEL_PER_AREA; levels are one-based
+constants	value:c:@S@CImageSetRegistry@F@ReloadImageSetsFromTree#*$@S@CRezDir#*1C#S2_#/via:UNARY_OPERATOR	keep	the error result of CImageSetRegistry
+constants	value:c:@S@CState@F@IsValid#	bool	tested with ! here
+constants	value:c:@S@CState@F@OnPaint#	bool	tested with ! here
+constants	value:c:@S@CState@F@OnRestore#	bool	tested with ! here
+constants	value:c:@S@CStatsMgr@F@GetFlagCapture#I#I#	keep	a count of captures
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@Init#*$@S@CGruntzMgr#I#I#@id	keep	the cheat used when the key is missing
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateRunningGruntz#@x/via:+=	arithmetic	four pixels a frame
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateRunningGruntz#@x/via:-=	arithmetic	four pixels a frame
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateRunningGruntz#@y/via:+=	arithmetic	four pixels a frame
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateRunningGruntz#@y/via:-=	arithmetic	four pixels a frame
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@DrawBattleStats#@color/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	arithmetic	the bytes of a COLORREF
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@DrawBattleStats#@color/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	arithmetic	the bytes of a COLORREF
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@DrawBattleStats#@color/via:CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	arithmetic	the bytes of a COLORREF
+constants	extent:c:@S@BootyCheatInfo@FI@m_description	count/size	the record's two texts; the table's stride is 160 bytes in retail
+constants	extent:c:@S@BootyCheatInfo@FI@m_encodedCode	count/size	the record's two texts; the table's stride is 160 bytes in retail
+constants	value:c:BootyStateActivate.h@F@DecodeCheatCode#*$@S@CString#@i	arithmetic	a counter's start
+constants	value:c:BootyStateActivate.h@F@SumCounts#*1I#I#@i	arithmetic	a counter's start
+constants	value:c:BootyStateActivate.h@F@SumCounts#*1I#I#@sum	arithmetic	a counter's start
+constants	call:c:@F@GetRandomNumber#I#I#:argument:1	keep	bounds of the range
+constants	call:c:@F@GetRandomNumber#I#I#:argument:2	keep	bounds of the range
+constants	call:c:@F@SetScreenX#*$@S@CDynamic#I#:argument:2	keep	screen coordinates
+constants	call:c:@F@SetScreenX#*$@S@CDynamic#I#:argument:2/via:+[1]	arithmetic	the middle of a rectangle, or a step across the screen
+constants	call:c:@F@SetScreenX#*$@S@CDynamic#I#:argument:2/via:-[1]	arithmetic	the middle of a rectangle, or a step across the screen
+constants	call:c:@F@SetScreenX#*$@S@CDynamic#I#:argument:2/via:/[1]	arithmetic	the middle of a rectangle, or a step across the screen
+constants	call:c:@F@SetScreenX#*$@S@CDynamic#I#:argument:2/via:UNARY_OPERATOR	keep	screen coordinates
+constants	call:c:@F@SetScreenY#*$@S@CDynamic#I#:argument:2	keep	screen coordinates
+constants	call:c:@F@SetScreenY#*$@S@CDynamic#I#:argument:2/via:-[0]//[1]	arithmetic	the middle of a rectangle, or a step across the screen
+constants	call:c:@F@SetScreenY#*$@S@CDynamic#I#:argument:2/via:-[1]	arithmetic	the middle of a rectangle, or a step across the screen
+constants	call:c:@F@SetScreenY#*$@S@CDynamic#I#:argument:2/via:/[1]	arithmetic	the middle of a rectangle, or a step across the screen
+constants	call:c:@F@SumCounts#*1I#I#:argument:2	count/size	the lengths of the four pickup tables of CStatsMgr; see the proposal
+constants	call:c:@S@CBootyState@F@GetRandomStartPoint#I#*I#S0_#:argument:1/via:+[1]	arithmetic	GruntDirection starts at 1
+constants	call:c:@S@CDynamicMgr@F@CreateSprite#I#I#I#I#*1C#I#:argument:4/via:CONDITIONAL_OPERATOR	keep	sort keys inside one screen: icons 0, letters 1, runners 2, the flying piece 3, its glitter 4, PERFECT 100
+constants	extent:c:BootyStateActivate.cpp@s_warpStonePos	count/size	four are read; retail has sixteen
+constants	index:c:BootyStateActivate.cpp@s_warpLetterX	keep	the first element
+constants	initializer:c:BootyStateActivate.cpp@S@CBootyState@F@OnUpdate#@rect	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@spread	keep	the offsets of one, two or three flags, in sixteenths; counts of flags
+constants	initializer:c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@spread/via:UNARY_OPERATOR	keep	the offsets of one, two or three flags, in sixteenths; counts of flags
+constants	initializer:c:BootyStateActivate.cpp@s_cursePos	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_flagPos	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_gruntPos	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_powerupPos	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_puddlePos	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_scoreIconPos	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_scoreLabelRects	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_scoreValueRects	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_tabPos	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_toolPos	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_toyPos	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_warpLetterX	keep	screen coordinates of the layout
+constants	initializer:c:BootyStateActivate.cpp@s_warpStonePos	keep	screen coordinates of the layout
+constants	nodest:BootyStateActivate.cpp:UpdateRunningGruntz():trivial-function-literal	arithmetic	seconds per hour, or a counter's start and step
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@HandleContinueInput#@i	arithmetic	a count, or a one-based level
+constants	operand(<=):c:@F@GetScreenY#*1$@S@CDynamic#	keep	screen coordinate at which the missing letter is noticed
+constants	value:c:@S@CBootyState@FI@m_pieceOrbitAngle/via:+=	keep	angle in degrees and radius in pixels at the start, five degrees a frame
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@HandleContinueInput#@i	arithmetic	a counter's start
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretz#@cheatCount	count/size	one, two or three cheats, by the share of coins found
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretz#@cheatCount/via:CONDITIONAL_OPERATOR	count/size	one, two or three cheats, by the share of coins found
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretz#@cheatCount/via:CONDITIONAL_OPERATOR/CONDITIONAL_OPERATOR	count/size	one, two or three cheats, by the share of coins found
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@DrawBattleStats#@row	arithmetic	a counter's start
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@GetWinningPlayerIndex#@i	keep	player 0 when nobody is left
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@owner	arithmetic	a counter's start
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@x/via:+[0]/*[1]	arithmetic	a counter's start
+constants	extent:c:@S@CBootyState@FI@m_runningGruntSprites	count/size	one grunt per direction
+constants	value:c:@S@CBootyState@FI@m_scoreIndex	named	BOOTYSTAT_COUNT; 0 is the first row
+constants	index:c:@S@CBootyState@FI@m_letterGruntSprites	keep	the first element
+constants	index:c:@S@CBootyState@FI@m_letterIcons	keep	the first element
+constants	initializer:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateText#@rect	keep	screen coordinates of the layout
+constants	nodest:BootyStateActivate.cpp:GetRandomStartPoint(i32, i32 *, i32 *):trivial-function-literal	arithmetic	bounds of the range; see the proposal for GetRandomNumber
+constants	operand(>=):c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretz#@coinPercent	keep	percent of the coins: half of them for the second cheat, all for the third
+constants	operand(>=):c:BootyStateActivate.cpp@S@CBootyState@F@UpdateScores#@goKartX/via:/[1]	arithmetic	the middle of a rectangle, a step of ten pixels, or a one-based level
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@GetRandomStartPoint#I#*I#S0_#@flip/via:%[1]	arithmetic	one of two; see the proposal for GetRandomNumber
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretz#@area/via:/[0]/-[1]	arithmetic	the middle of a rectangle, a step of ten pixels, or a one-based level
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretz#@cheat	count/size	one, two or three cheats, by the share of coins found
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateScores#@goKartX/via:+[1]	arithmetic	the middle of a rectangle, a step of ten pixels, or a one-based level
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@OnEnter#I#@loaded	bool	the result of LoadScreen
+constants	extent:c:@S@CBootyState@FI@m_sprintSprites	count/size	one grunt per direction
+constants	value:c:@S@CBootyState@FI@m_statRowIndex	named	BOOTYSTAT_COUNT; 0 is the first row
+constants	initializer:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateText#@r	keep	screen coordinates of the layout
+constants	nodest:BootyStateActivate.cpp:PickGruntSprintStartPosition(GruntDirection, i32 *, i32 *):trivial-function-literal	arithmetic	bounds of the range; see the proposal for GetRandomNumber
+constants	operand(>=):c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretBonusMessage#@count	keep	percent of the coins: half of them for the second cheat, all for the third
+constants	operand(>=):c:BootyStateActivate.cpp@S@CBootyState@F@UpdateScores#@gx/via:/[1]	arithmetic	the middle of a rectangle, a step of ten pixels, or a one-based level
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@PickGruntSprintStartPosition#$@E@GruntDirection#*I#S1_#@flip/via:%[1]	arithmetic	one of two; see the proposal for GetRandomNumber
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretBonusMessage#@rowBase/via:/[0]/-[1]	arithmetic	the middle of a rectangle, a step of ten pixels, or a one-based level
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretBonusMessage#@j	count/size	one, two or three cheats, by the share of coins found
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateScores#@gx/via:+[1]	arithmetic	the middle of a rectangle, a step of ten pixels, or a one-based level
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@OnEnter#I#@ok	bool	the result of LoadScreen
+constants	extent:c:@S@BootyCheatMessage@FI@m_description	count/size	the record's two texts; the struct is BootyCheatInfo now
+constants	extent:c:@S@BootyCheatMessage@FI@m_encodedCode	count/size	the record's two texts; the struct is BootyCheatInfo now
+constants	extent:c:@g_bootyLetterCoords	count/size	the table is s_warpStonePos now
+constants	extent:c:@g_bootyStatLabelRects	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@g_bootyStatLabels	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@S@CBootyState@FI@m_bombSprites	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@S@CBootyState@FI@m_explosionSprites	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@S@CBootyState@FI@m_goKartSprites	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@S@CBootyState@FI@m_letterPlaceholderSprites	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@S@CBootyState@FI@m_readyFlags	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@S@CBootyState@FI@m_statIcons	enum:BootyStatRow	done
+constants	extent:c:@S@CBootyState@FI@m_statLabelVisible	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@g_bootyStatValueRects	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	nodest:BootyState.h:CBootyState():trivial-function-literal	keep	the local or expression is gone
+constants	operand(<):c:BootyState.h@S@CBootyState@F@CBootyState#@i	named	done: the count or level name of that bound
+constants	extent:c:@g_bootyCursePos	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@g_bootyFlagPos	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@g_bootyGruntPos	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@g_bootyPuddlePos	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@g_bootyTabPos	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@g_bootyTimedPowerupPos	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@g_bootyToolPos	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@g_bootyToyPos	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:@g_bootyWarpLetterX	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	call:c:@F@strcpy:argument:1/via:-[1]	keep	the local or expression is gone
+constants	call:c:@S@CBootyState@F@PickGruntSprintStartPosition#$@E@GruntDirection#*I#S1_#:argument:1/via:CXX_STATIC_CAST_EXPR/+[1]	keep	the local or expression is gone
+constants	call:c:@S@CGruntzMgr@F@SetGameLevel#I#I#I#:argument:1/via:+[0]/%[1]	named	done: QUESTLEVEL_TRAINING_LAST
+constants	call:c:@S@CString@F@Format#*1C.#:argument:2/via:+[0]//[1]	keep	the local or expression is gone
+constants	call:c:@S@CString@F@Format#*1C.#:argument:3/via:+[0]/%[1]	named	done: QUESTLEVEL_PER_AREA or BOOTY_CHEATS_PER_AREA
+constants	call:c:@S@CString@F@SetAt#I#C#:argument:2/via:CXX_STATIC_CAST_EXPR/-[1]	named	done: CHEAT_CODE_SHIFT
+constants	call:c:@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#:argument:3/via:%[1]	named	done: VOICE_PICKUPZ_GENERIC and VOICE_BOOTY_SOUNDZ, or the range of a random number
+constants	call:c:BootyStatsInline.h@F@sumRun#*1I#I#:argument:2	count/size	the lengths of the four pickup tables of CStatsMgr; see the proposal
+constants	extent:c:@g_bootyCheatMessages	named	done: BOOTY_CHEAT_COUNT, BOOTY_CHEAT_GAME_PERFECT
+constants	extent:c:@g_bootyStatIconPositions	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:BootyStateActivate.cpp@s_battleStatLabelRects	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:BootyStateActivate.cpp@s_curseCountRects	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:BootyStateActivate.cpp@s_gruntCountRects	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:BootyStateActivate.cpp@s_killCountRects	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:BootyStateActivate.cpp@s_playerNameRects	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:BootyStateActivate.cpp@s_powerupCountRects	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:BootyStateActivate.cpp@s_toolCountRects	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	extent:c:BootyStateActivate.cpp@s_toyCountRects	named	done: PLAYER_SLOT_COUNT, WARPLETTER_COUNT, BOOTYSTAT_COUNT or BATTLEROW_COUNT
+constants	index:c:@S@CBootyState@FI@m_statIcons	enum:BootyStatRow	done
+constants	index:c:@g_bootyCheatMessages	named	done: BOOTY_CHEAT_COUNT, BOOTY_CHEAT_GAME_PERFECT
+constants	index:c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@spread	keep	the local or expression is gone
+constants	initializer:c:@g_bootyCursePos	keep	screen coordinates; the table has another name now
+constants	initializer:c:@g_bootyFlagPos	keep	screen coordinates; the table has another name now
+constants	initializer:c:@g_bootyGruntPos	keep	screen coordinates; the table has another name now
+constants	initializer:c:@g_bootyLetterCoords	count/size	the table is s_warpStonePos now
+constants	initializer:c:@g_bootyPuddlePos	keep	screen coordinates; the table has another name now
+constants	initializer:c:@g_bootyStatIconPositions	keep	screen coordinates; the table has another name now
+constants	initializer:c:@g_bootyStatLabelRects	keep	screen coordinates; the table has another name now
+constants	initializer:c:@g_bootyStatValueRects	keep	screen coordinates; the table has another name now
+constants	initializer:c:@g_bootyTabPos	keep	screen coordinates; the table has another name now
+constants	initializer:c:@g_bootyTimedPowerupPos	keep	screen coordinates; the table has another name now
+constants	initializer:c:@g_bootyToolPos	keep	screen coordinates; the table has another name now
+constants	initializer:c:@g_bootyToyPos	keep	screen coordinates; the table has another name now
+constants	initializer:c:@g_bootyWarpLetterX	keep	screen coordinates; the table has another name now
+constants	nodest:BootyStateActivate.cpp:Init(CGruntzMgr *, i32, i32):array-index	keep	the local or expression is gone
+constants	nodest:BootyStateActivate.cpp:Init(CGruntzMgr *, i32, i32):trivial-function-literal	keep	the local or expression is gone
+constants	nodest:BootyStateActivate.cpp:Init(CGruntzMgr *, i32, i32):unresolved	keep	the local or expression is gone
+constants	nodest:BootyStateActivate.cpp:PickGruntSprintStartPosition(GruntDirection, i32 *, i32 *):arithmetic	named	done: the screen sizes plus one
+constants	nodest:BootyStateActivate.cpp:UpdateScores():trivial-function-literal	keep	the local or expression is gone
+constants	operand(<):c:@S@CBootyState@FI@m_statRowIndex	named	done: the count or level name of that bound
+constants	operand(<):c:@S@CBootyState@FI@m_warpLetterIndex	named	done: the count or level name of that bound
+constants	operand(<):c:@S@CStatsMgr@F@GetLevelNumber#1	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@HandleContinueInput#@k	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@HandleContinueInput#@p	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@InitRunningGruntz#@i	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@i	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@InitWarp#@i/via:+[0]/%[1]	named	done: QUESTLEVEL_PER_AREA or BOOTY_CHEATS_PER_AREA
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@UpdateRunningGruntz#@i	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@UpdateScores#@i	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@UpdateText#@i	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@UpdateWarp#@k	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CBootyState@F@UpdateWarp#@levelNumber	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CMultiBootyState@F@DrawBattleStats#@i	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CMultiBootyState@F@GetWinningPlayerIndex#@playerIndex	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@c	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@i	named	done: the count or level name of that bound
+constants	operand(<):c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@t	named	done: the count or level name of that bound
+constants	operand(<=):c:@S@CRenderState@FI@m_screenY	keep	screen coordinates; they go through SetScreenX and SetScreenY now
+constants	operand(<=):c:BootyStateActivate.cpp@S@CBootyState@F@UpdateWarp#@i/via:%[1]	named	done: QUESTLEVEL_PER_AREA or BOOTY_CHEATS_PER_AREA
+constants	operand(>):c:BootyStateActivate.cpp@S@CBootyState@F@UpdateWarp#@levelNumber	named	done: the count or level name of that bound
+constants	operand(>=):c:@S@CBootyState@FI@m_statRowIndex	named	done: the count or level name of that bound
+constants	operand(>=):c:BootyStateActivate.cpp@S@CBootyState@F@UpdatePerfect#@phase	named	done: PERFECT_MARGIN_PX
+constants	return:c:@S@CBootyState@F@HandleContinueInput#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@Init#*$@S@CGruntzMgr#I#I#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@InitPerfect#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@InitRunningGruntz#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@InitScores#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@InitWarp#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@InitWarpstonez#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@OnEnter#I#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@OnExit#I#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@OnPaint#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@OnRestore#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@OnUpdate#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@ShowSecretBonusMessage#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@UpdatePerfect#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@UpdateScores#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@UpdateWarp#	bool	done: true or false
+constants	return:c:@S@CBootyState@F@UpdateWarpstonez#	bool	done: true or false
+constants	return:c:@S@CMultiBootyState@F@HandleContinueInput#	bool	done: true or false
+constants	return:c:@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#	bool	done: true or false
+constants	return:c:@S@CMultiBootyState@F@OnEnter#I#	bool	done: true or false
+constants	return:c:@S@CMultiBootyState@F@OnExit#I#	bool	done: true or false
+constants	return:c:@S@CMultiBootyState@F@OnPaint#	bool	done: true or false
+constants	return:c:@S@CMultiBootyState@F@OnRestore#	bool	done: true or false
+constants	return:c:@S@CMultiBootyState@F@OnUpdate#	bool	done: true or false
+constants	value:c:@S@CBootyState@F@OnRestore#	bool	done: true or false
+constants	value:c:@S@CBootyState@F@UpdateScores#	bool	done: true or false
+constants	value:c:@S@CBootyState@F@UpdateWarp#	bool	done: true or false
+constants	value:c:@S@CBootyState@F@UpdateWarpstonez#	bool	done: true or false
+constants	value:c:@S@CBootyState@FI@m_pieceOrbitAngle/via:+[1]	arithmetic	five degrees a frame
+constants	value:c:@S@CBootyState@FI@m_warpLetterIndex/via:%[1]	named	done: QUESTLEVEL_PER_AREA or BOOTY_CHEATS_PER_AREA
+constants	value:c:@S@CBootyState@FI@m_warpStonePieceIndex/via:%[1]	named	done: QUESTLEVEL_PER_AREA or BOOTY_CHEATS_PER_AREA
+constants	value:c:@S@CMultiBootyState@F@OnRestore#	bool	done: true or false
+constants	value:c:@S@CRenderState@FI@m_screenX	keep	screen coordinates; they go through SetScreenX and SetScreenY now
+constants	value:c:@S@CRenderState@FI@m_screenX/via:+[0]/<<[1]	keep	screen coordinates; they go through SetScreenX and SetScreenY now
+constants	value:c:@S@CRenderState@FI@m_screenX/via:+[1]	keep	screen coordinates; they go through SetScreenX and SetScreenY now
+constants	value:c:@S@CRenderState@FI@m_screenX/via:-=	keep	screen coordinates; they go through SetScreenX and SetScreenY now
+constants	value:c:@S@CRenderState@FI@m_screenX/via:/[1]	keep	screen coordinates; they go through SetScreenX and SetScreenY now
+constants	value:c:@S@CRenderState@FI@m_screenX/via:UNARY_OPERATOR	keep	screen coordinates; they go through SetScreenX and SetScreenY now
+constants	value:c:@S@CRenderState@FI@m_screenY	keep	screen coordinates; they go through SetScreenX and SetScreenY now
+constants	value:c:@S@CRenderState@FI@m_screenY/via:-[0]//[1]	keep	screen coordinates; they go through SetScreenX and SetScreenY now
+constants	value:c:@S@CRenderState@FI@m_screenY/via:/[1]	keep	screen coordinates; they go through SetScreenX and SetScreenY now
+constants	value:c:@S@CSound@F@IsPlaying#1	bool	tested as a condition now
+constants	value:c:@S@CStatsMgr@F@GotWarpLetter#I#	bool	tested as a condition now
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@Init#*$@S@CGruntzMgr#I#I#@p/via:+=	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitPerfect#@spr	named	done: PERFECT_MARGIN_PX
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitPerfect#@spr/via:CXX_STATIC_CAST_EXPR	named	done: PERFECT_MARGIN_PX
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitRunningGruntz#@h	named	done: TINT_ORANGE or TINT_WHITE, and true or false for the toy table
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@b	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@bb	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@cn	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@dt	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@e	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@ex	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@g	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@gl	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@handleA	named	done: TINT_ORANGE or TINT_WHITE, and true or false for the toy table
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@handleB	named	done: TINT_ORANGE or TINT_WHITE, and true or false for the toy table
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@rz	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@sw	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitScores#@wh	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitWarp#@sel	named	done: TINT_ORANGE or TINT_WHITE, and true or false for the toy table
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitWarpstonez#@glitter	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitWarpstonez#@piece	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@InitWarpstonez#@piece/via:CONDITIONAL_OPERATOR	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretBonusMessage#@idx/via:+[0]/*[1]	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretBonusMessage#@rowBase/via:/[1]	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@UpdatePerfect#@phase/via:CXX_STATIC_CAST_EXPR	named	done: PERFECT_MARGIN_PX
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateRunningGruntz#@n	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateScores#@shown	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateWarp#@nextY/via:-=	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@UpdateWarp#@sel	named	done: TINT_ORANGE or TINT_WHITE, and true or false for the toy table
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@flagPos/via:+[1]	keep	the local or expression is gone
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@iconTint	named	done: TINT_ORANGE or TINT_WHITE, and true or false for the toy table
+constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@Init#*$@S@CGruntzMgr#I#I#@tint	named	done: TINT_ORANGE or TINT_WHITE, and true or false for the toy table
