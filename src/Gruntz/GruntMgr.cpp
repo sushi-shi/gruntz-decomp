@@ -1114,10 +1114,10 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
         return UNIT_ACTION_REFUSED;
     }
-    i32 cellTileX = grunt->TilePx().m_x >> TILE_SHIFT_PX;
-    i32 cellTileY = grunt->TilePx().m_y >> TILE_SHIFT_PX;
     i32 argTileX = worldX >> TILE_SHIFT_PX;
     i32 argTileY = worldY >> TILE_SHIFT_PX;
+    i32 cellTileX = grunt->TilePx().m_x >> TILE_SHIFT_PX;
+    i32 cellTileY = grunt->TilePx().m_y >> TILE_SHIFT_PX;
     if (!IsGruntAtSavedScreenPos(grunt)) {
         return UNIT_ACTION_OUT_OF_RANGE;
     }
@@ -1135,11 +1135,11 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
             if (kSame != PICKUP_SPY) {
                 return UNIT_ACTION_REFUSED;
             }
-            if (grunt->CanUseItem() == false) {
-                return UNIT_ACTION_REFUSED;
+            if (grunt->CanUseItem() != false) {
+                grunt->SetUsingItem(argTileX, argTileY);
+                return UNIT_ACTION_DONE;
             }
-            grunt->SetUsingItem(cellTileX, cellTileY);
-            return UNIT_ACTION_DONE;
+            return UNIT_ACTION_REFUSED;
         }
         PickupType kDiag = grunt->GetEquippedToolType();
         if (kDiag == PICKUP_BOMB) {
@@ -1147,7 +1147,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
             if (cellTileY != argTileY && cellTileX != argTileX) {
                 i32 distanceX = abs(argTileX - cellTileX);
                 i32 distanceY = abs(argTileY - cellTileY);
-                if (distanceX != distanceY) {
+                if (distanceY != distanceX) {
                     return UNIT_ACTION_OUT_OF_RANGE;
                 }
             }
@@ -1174,8 +1174,8 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         if (grunt->CanUseItem() == false) {
             return UNIT_ACTION_REFUSED;
         }
-        CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
-        TileCollisionKind collision = grid->CellTypeAt(bx >> TILE_SHIFT_PX, by >> TILE_SHIFT_PX);
+        TileCollisionKind collision =
+            g_gameReg->GetMapMgr()->CellTypeAt(bx >> TILE_SHIFT_PX, by >> TILE_SHIFT_PX);
         PickupType kind = grunt->GetEquippedToolType();
 
         switch (kind) {
@@ -1234,7 +1234,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
                 if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
                     return UNIT_ACTION_REFUSED;
                 }
-                i32 flags = grid->CellFlagsAt(argTileX, argTileY);
+                i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(argTileX, argTileY);
                 if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
                     || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
                     return UNIT_ACTION_REFUSED;
