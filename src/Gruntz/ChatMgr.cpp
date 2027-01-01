@@ -454,7 +454,6 @@ b32 CChatMgr::DrawString(const char* text, HDC hdc, RECT* rect, UINT format) {
     return true;
 }
 
-// @early-stop
 RVA(0x00022810, 0x22a)
 b32 CChatMgr::DrawCenteredString(
     CString* sourceText,
@@ -494,15 +493,21 @@ b32 CChatMgr::DrawCenteredString(
     DrawTextA(hdc, text, strlen(text), &textBounds, DT_CALCRECT | DT_WORDBREAK | DT_CENTER);
     i32 centerOffsetX = ((bounds->right - bounds->left) - (textBounds.right - textBounds.left)) / 2;
     i32 centerOffsetY = ((bounds->bottom - bounds->top) - (textBounds.bottom - textBounds.top)) / 2;
-    OFFSET_RECT_X_EDGES(textBounds, centerOffsetX, centerOffsetX);
-    OFFSET_RECT_Y_EDGES(textBounds, centerOffsetY, centerOffsetY);
+    textBounds.right += centerOffsetX;
+    textBounds.left += centerOffsetX;
+    textBounds.bottom += centerOffsetY;
+    textBounds.top += centerOffsetY;
     if (drawShadow) {
         SetTextColor(hdc, RGB(0, 0, 0));
-        OFFSET_RECT_X_EDGES(textBounds, shadowOffsetX, shadowOffsetX);
-        OFFSET_RECT_Y_EDGES(textBounds, shadowOffsetY, shadowOffsetY);
+        textBounds.right += shadowOffsetX;
+        textBounds.left += shadowOffsetX;
+        textBounds.bottom += shadowOffsetY;
+        textBounds.top += shadowOffsetY;
         DrawTextA(hdc, text, strlen(text), &textBounds, DT_WORDBREAK | DT_CENTER);
-        OFFSET_RECT_X_EDGES(textBounds, -shadowOffsetX, -shadowOffsetX);
-        OFFSET_RECT_Y_EDGES(textBounds, -shadowOffsetY, -shadowOffsetY);
+        textBounds.right -= shadowOffsetX;
+        textBounds.left -= shadowOffsetX;
+        textBounds.bottom -= shadowOffsetY;
+        textBounds.top -= shadowOffsetY;
     }
     SetTextColor(hdc, RGB(red, green, blue));
     DrawTextA(hdc, text, strlen(text), &textBounds, DT_WORDBREAK | DT_CENTER);
