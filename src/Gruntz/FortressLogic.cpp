@@ -639,8 +639,8 @@ i32 CGruntPuddle::Wait() {
 RVA(0x00040c30, 0xb3)
 b32 CGruntPuddle::Init(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i32 gaugePoints) {
     CSprite* o = m_object;
-    m_tileX = o->m_screenX >> TILE_SHIFT_PX;
-    m_tileY = o->m_screenY >> TILE_SHIFT_PX;
+    m_tile.m_x = o->m_screenX >> TILE_SHIFT_PX;
+    m_tile.m_y = o->m_screenY >> TILE_SHIFT_PX;
     m_gaugePoints = gaugePoints;
     m_playerIndex = playerIndex;
     m_colorIndex = colorIndex;
@@ -660,9 +660,9 @@ RVA(0x00040d20, 0xe3)
 i32 CGruntPuddle::Idle() {
     if (m_placed != false) {
         CGruntzMgr* reg = g_gameReg;
-        i32 ty = m_tileY;
+        i32 ty = m_tile.m_y;
         CMapMgr* grid = reg->GetMapMgr();
-        i32 tx = m_tileX;
+        i32 tx = m_tile.m_x;
         i32 flags = grid->CellFlagsAt(tx, ty);
         if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
@@ -696,8 +696,8 @@ b32 CGruntPuddle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {
         case SERIAL_SAVE:
-            ar->Write(&m_tileX, sizeof(m_tileX));
-            ar->Write(&m_tileY, sizeof(m_tileY));
+            ar->Write(&m_tile.m_x, sizeof(m_tile.m_x));
+            ar->Write(&m_tile.m_y, sizeof(m_tile.m_y));
             ar->Write(&m_pending, sizeof(m_pending));
             ar->Write(&m_placed, sizeof(m_placed));
             ar->Write(&m_gaugePoints, sizeof(m_gaugePoints));
@@ -705,8 +705,8 @@ b32 CGruntPuddle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Write(&m_colorIndex, sizeof(m_colorIndex));
             break;
         case SERIAL_LOAD:
-            ar->Read(&m_tileX, sizeof(m_tileX));
-            ar->Read(&m_tileY, sizeof(m_tileY));
+            ar->Read(&m_tile.m_x, sizeof(m_tile.m_x));
+            ar->Read(&m_tile.m_y, sizeof(m_tile.m_y));
             ar->Read(&m_pending, sizeof(m_pending));
             ar->Read(&m_placed, sizeof(m_placed));
             ar->Read(&m_gaugePoints, sizeof(m_gaugePoints));

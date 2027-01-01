@@ -59,20 +59,13 @@ b32 CCompConAI::RouteToNearestGooPuddle(CGrunt* unit) {
         CGruntPuddle* best = NULL;
         i32 bestDist = INT_MAX;
         while (pos != NULL) {
-            CGruntPuddle* cand = m_gruntMgr->GetPuddleAt(pos);
-            m_gruntMgr->GetNextPuddle(pos);
+            CGruntPuddle* cand = m_gruntMgr->GetNextPuddle(pos);
             if (cand->IsPending() == false) {
-                i32 candX = cand->GetTileX();
-                i32 candY = cand->GetTileY();
-                CDynamic* object = unit->GetSpriteObject();
-                i32 screenX = object->m_screenX;
-                i32 screenY = object->m_screenY;
-                Coord current = ScreenTile(unit);
-                if (candX != current.m_x || candY != current.m_y) {
-                    i32 dx = candX - (screenX >> TILE_SHIFT_PX);
-                    dx = abs(dx);
-                    i32 dy = candY - (screenY >> TILE_SHIFT_PX);
-                    dy = abs(dy);
+                Coord tile = cand->GetTile();
+                Coord current = unit->GetScreenTile();
+                if (tile.m_x != current.m_x || tile.m_y != current.m_y) {
+                    i32 dx = abs(tile.m_x - unit->GetScreenTile().m_x);
+                    i32 dy = abs(tile.m_y - unit->GetScreenTile().m_y);
                     i32 dist = SquaredDistance(dx, dy);
                     if (dist < bestDist) {
                         bestDist = dist;
@@ -82,10 +75,11 @@ b32 CCompConAI::RouteToNearestGooPuddle(CGrunt* unit) {
             }
         }
         if (best != NULL) {
+            Coord goal = best->GetTile();
             RouteUnitTo(
                 unit,
-                best->GetTileX(),
-                best->GetTileY(),
+                goal.m_x,
+                goal.m_y,
                 BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
                 0,
                 0
