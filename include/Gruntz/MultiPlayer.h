@@ -3,8 +3,17 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Ints.h>
 #include <NetMgr/NetPacketLayout.h>
+
+// The flag byte of both command messages, beside NET_PACKET_APPLICATION.
+GZ_ENUM_CONST_BEGIN(NetCommandFlags)
+    NET_COMMAND_DROP = 0x01,
+    NET_COMMAND_DROP_LAST = 0x02,
+    NET_COMMAND_ADVANCE_2 = 0x10,
+    NET_COMMAND_ADVANCE_3 = 0x20
+GZ_ENUM_CONST_END(NetCommandFlags)
 
 #pragma pack(push, 1)
 struct NetNormalMsg {

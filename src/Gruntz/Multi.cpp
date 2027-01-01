@@ -240,7 +240,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     g_netMgr = m_netMgr;
 
     m_mgr->m_modalBusy = true;
-    if (m_mgr->InitializeLobbyConnectionSettings() != 0) {
+    if (m_mgr->InitializeLobbyConnectionSettings()) {
         if (!SetupLobbyConnection()) {
             m_mgr->m_modalBusy = false;
             Term();
@@ -821,7 +821,7 @@ void CMulti::Close() {}
 
 RVA(0x000b78b0, 0x17f)
 CNetProviderNode* CMulti::SelectNetworkProvider() {
-    if (m_netMgr->EnumServiceProviders(false) != 0) {
+    if (m_netMgr->EnumServiceProviders(false) != DP_OK) {
         DisplayDirectPlayError(0);
         return NULL;
     }
@@ -1124,7 +1124,7 @@ b32 CMulti::ShowMultiStartDlg() {
             }
             player->m_active = false;
             SetPlayerColorAvailable(player->GetColor(), true);
-            BroadcastPlayerTable(NULL);
+            SendPlayerTable(NULL);
         }
         if (m_isHost == false && m_removedByHost == false) {
             SendToOthers(NETMSG_PLAYER_LEFT, DPSEND_GUARANTEED);
@@ -1305,7 +1305,7 @@ b32 CMulti::VerifyCustomLevel(CSession* session, CPlayer* localPlayer) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000b9180, 0x4a)
-b32 CMulti::PollSessionGated(CSession* session, CPlayer* localPlayer) {
+b32 CMulti::ArePlayersReady(CSession* session, CPlayer* localPlayer) {
     if (session == NULL) {
         return false;
     }
@@ -1448,14 +1448,14 @@ i32 CMulti::ReceiveMessages() {
         return 0;
     }
 
-    i32 status = 0;
+    i32 status = DP_OK;
     DPID senderId = 0;
     DWORD messageSize = sizeof(g_receiveBuffer);
     i32 received = 0;
-    while (status == 0 && count > 0 && m_pollAbort == false) {
+    while (status == DP_OK && count > 0 && m_pollAbort == false) {
         messageSize = sizeof(g_receiveBuffer);
         status = m_netMgr->ReceiveMessage(&senderId, m_localPlayer, g_receiveBuffer, &messageSize);
-        if (status == 0) {
+        if (status == DP_OK) {
             count--;
             DPID localId = m_localPlayer->GetPlayerId();
             if (senderId != localId) {
@@ -1591,7 +1591,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             if (m_isHost == false) {
                 break;
             }
-            BroadcastPlayerTable(senderPlayer);
+            SendPlayerTable(senderPlayer);
             break;
 
         case NETMSG_PLAYER_TABLE:
@@ -1619,7 +1619,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             }
             SetPlayerColorAvailable(static_cast<ColorTint>(registration->m_color), false);
             RegisterPlayerFromPacket(registration);
-            BroadcastPlayerTable(NULL);
+            SendPlayerTable(NULL);
             SendGameSettings(senderPlayer);
             g_playerRosterChanged = true;
             break;
@@ -1643,7 +1643,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
                 SendToPlayer(senderPlayer, NETMSG_COLOR_REJECTED, DPSEND_GUARANTEED);
             }
             ApplyPlayerUpdate(update);
-            BroadcastPlayerTable(NULL);
+            SendPlayerTable(NULL);
             g_playerRosterChanged = true;
             break;
         }
@@ -1877,7 +1877,7 @@ b32 CMulti::RemovePlayer(unsigned long playerId) {
         m_netMgr->RemovePlayer(player);
     }
     if (m_isHost && m_gameStarted == false) {
-        BroadcastPlayerTable(NULL);
+        SendPlayerTable(NULL);
         g_playerRosterChanged = true;
     }
     return true;
@@ -1948,7 +1948,7 @@ b32 CMulti::UpdateLocalPlayer() {
 }
 
 RVA(0x000ba810, 0x11c)
-b32 CMulti::BroadcastPlayerTable(CPlayer* recipient) {
+b32 CMulti::SendPlayerTable(CPlayer* recipient) {
     CNetPlayerTablePacket packet;
     memset(&packet, 0, sizeof(packet));
     packet.m_flags |= NET_PACKET_APPLICATION;
@@ -2176,7 +2176,7 @@ void CMulti::DoOutOfSyncDialog() {
 }
 
 RVA(0x000baf00, 0xb2)
-b32 CMulti::BroadcastPlayerUpdate(CPlayerSlot* player) {
+b32 CMulti::SendPlayerUpdate(CPlayerSlot* player) {
     CNetPlayerUpdatePacket packet;
     memset(&packet, 0, sizeof(packet));
     packet.m_flags |= NET_PACKET_APPLICATION;
@@ -2365,7 +2365,7 @@ b32 CMulti::DropLobbyPlayer(i32 slotIndex) {
     if (!DeactivatePlayer(slotIndex)) {
         return false;
     }
-    BroadcastPlayerTable(NULL);
+    SendPlayerTable(NULL);
     g_playerRosterChanged = true;
     return true;
 }

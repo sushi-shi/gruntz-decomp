@@ -4,7 +4,6 @@
 
 #include <Gruntz/MultiPlayer.h>
 
-#include <Gruntz/CmdPool.h>
 #include <Gruntz/CommandMgr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -79,11 +78,11 @@ CMultiPlayer::QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 rem
     AddRecord(record);
 
     for (i32 i = entryCount & 0xff; i > 0; i--) {
-        u8 commandFlags = static_cast<u8>(*cursor);
+        u8 commandKind = static_cast<u8>(*cursor);
         CGruntzCommand* command;
-        if (commandFlags & 1) {
+        if (commandKind & IDX(COMMAND_RECORD_SINGLE)) {
             command = CGruntzSingleCommand::GetFreeCommand();
-        } else if (commandFlags & 2) {
+        } else if (commandKind & IDX(COMMAND_RECORD_MULTI)) {
             command = CGruntzMultiCommand::GetFreeCommand();
         } else {
             continue;
@@ -101,13 +100,13 @@ b32 CMultiPlayer::ProcessPacket(i32 playerId, char* packet, i32 packetSize) {
     if (packet == NULL) {
         return false;
     }
-    u8 opcode = static_cast<u8>(*packet);
-    b32 isDrainPacket = (opcode & 1) != 0;
+    u8 flags = static_cast<u8>(*packet);
+    b32 isDrainPacket = (flags & NET_COMMAND_DROP) != 0;
     char* cursor = packet + 1;
     if (m_state != NETSLOT_ACTIVE) {
         return true;
     }
-    if (opcode & NET_PACKET_APPLICATION) {
+    if (flags & NET_PACKET_APPLICATION) {
         return m_owner->ProcessMessage(m_player->GetNetworkPlayerId(), packet, packetSize);
     }
     if (!isDrainPacket && m_isDraining) {
@@ -140,7 +139,7 @@ b32 CMultiPlayer::ProcessPacket(i32 playerId, char* packet, i32 packetSize) {
             return false;
         }
         i32 ackPlayerIndex = slot->GetPlayer()->GetPlayerIndex();
-        if (opcode & 2) {
+        if (flags & NET_COMMAND_DROP_LAST) {
             m_drainAckFlags[ackPlayerIndex & 0xff] = 1;
             if (sequence > m_drainSequence) {
                 m_drainSequence = sequence;
@@ -149,9 +148,9 @@ b32 CMultiPlayer::ProcessPacket(i32 playerId, char* packet, i32 packetSize) {
     }
 
     RecordPeerWindowBase(windowBase);
-    if (opcode & 0x10) {
+    if (flags & NET_COMMAND_ADVANCE_2) {
         AddAdvance(PeerReceivedAhead(), windowBase + 2);
-    } else if (opcode & 0x20) {
+    } else if (flags & NET_COMMAND_ADVANCE_3) {
         AddAdvance(PeerReceivedAhead(), windowBase + 3);
     }
     RemoveAdvance(PeerReceivedAhead(), windowBase + 1);

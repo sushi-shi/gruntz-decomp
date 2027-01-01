@@ -2,7 +2,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/CmdPool.h>
 #include <Gruntz/CommandMgr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -19,6 +18,7 @@
 #include <NetMgr/NetSlotState.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
+#include <Utils/PtrListPool.h>
 
 #include <dplay.h>
 #include <limits.h>
@@ -208,16 +208,16 @@ i32 CMultiMgr::ReceiveMessages(unsigned long elapsedMs) {
         }
     }
 
-    i32 status = 0;
+    i32 status = DP_OK;
     i32 availableCount = m_netMgr->GetMessageCount(m_localPlayer);
 
     DPID senderId = 0;
     DWORD messageSize = sizeof(g_gameRecvBuf);
     i32 received = 0;
-    while (status == 0 && availableCount > 0 && m_owner->m_pollAbort == false) {
+    while (status == DP_OK && availableCount > 0 && m_owner->m_pollAbort == false) {
         messageSize = sizeof(g_gameRecvBuf);
         status = m_netMgr->ReceiveMessage(&senderId, m_localPlayer, g_gameRecvBuf, &messageSize);
-        if (status == 0) {
+        if (status == DP_OK) {
             availableCount--;
             received++;
             if (senderId != m_localPlayer->GetPlayerId()) {
@@ -247,7 +247,8 @@ b32 CMultiMgr::Dispatch(i32 senderId, CNetPacketPrefix* message, i32 messageSize
     }
     slot->m_latency = 0;
 
-    if (!(message->m_routeFlags & NET_PACKET_APPLICATION) && (message->m_routeFlags & 1)) {
+    if (!(message->m_routeFlags & NET_PACKET_APPLICATION)
+        && (message->m_routeFlags & NET_COMMAND_DROP)) {
         slot = &m_slots[message->m_routeSlot];
         if (!slot) {
             return false;
@@ -345,9 +346,9 @@ i32 CMultiMgr::SendDropMessages() {
                         GruntRec* record = source->FindRecord(sequence);
                         if (record) {
 
-                            u8 flags = 1;
+                            u8 flags = NET_COMMAND_DROP;
                             if (sequence == lastSequence) {
-                                flags = 3;
+                                flags = NET_COMMAND_DROP | NET_COMMAND_DROP_LAST;
                             }
                             if (SendDropMessage(
                                     sequence,
@@ -395,7 +396,7 @@ b32 CMultiMgr::SendDropMessage(
         &g_sendDropMsg,
         record->m_payloadLength + offsetof(NetDropMsg, m_payload)
     );
-    return result == 0;
+    return result == DP_OK;
 }
 
 RVA(0x000bfd40, 0x116)
@@ -454,10 +455,10 @@ b32 CMultiMgr::SendNormalMessage(CMultiPlayer* slot, i32 sequence) {
     unsigned char flags = 0;
     i32 baseSeq = slot->GetContiguousSequence();
     if (slot->IsAdvance(slot->ReceivedAhead(), baseSeq + 2)) {
-        flags = 0x10;
+        flags = NET_COMMAND_ADVANCE_2;
     }
     if (slot->IsAdvance(slot->ReceivedAhead(), baseSeq + 3)) {
-        flags |= 0x20;
+        flags |= NET_COMMAND_ADVANCE_3;
     }
     GruntRec* entry = &m_commandRecords[sequence % 128];
     g_sendNormalMsg.m_flags = flags;
@@ -474,7 +475,7 @@ b32 CMultiMgr::SendNormalMessage(CMultiPlayer* slot, i32 sequence) {
         &g_sendNormalMsg,
         entry->m_payloadLength + offsetof(NetNormalMsg, m_payload)
     );
-    return status == 0;
+    return status == DP_OK;
 }
 
 RVA(0x000bfff0, 0x5d)
@@ -509,8 +510,8 @@ CMultiPlayer* CMultiMgr::FindSlotByPlayerId(i32 playerId) {
 
 RVA(0x000c00f0, 0xaf)
 void CMultiMgr::CheckDroppedPlayers() {
-    i32 withFlag = 0;
-    i32 withoutFlag = 0;
+    i32 drainingCount = 0;
+    i32 activeCount = 0;
     CMultiPlayer* base = m_slots;
     {
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
@@ -518,15 +519,15 @@ void CMultiMgr::CheckDroppedPlayers() {
             if (slot) {
                 NetSlotState state = slot->m_state;
                 if (state == NETSLOT_ACTIVE && slot->IsDraining()) {
-                    withFlag++;
+                    drainingCount++;
                 }
                 if (state == NETSLOT_ACTIVE && slot->IsDraining() == false) {
-                    withoutFlag++;
+                    activeCount++;
                 }
             }
         }
     }
-    if (withoutFlag == 0) {
+    if (activeCount == 0) {
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
             CMultiPlayer* slot = &m_slots[i];
             if (slot && slot->m_state == NETSLOT_ACTIVE) {
@@ -536,7 +537,7 @@ void CMultiMgr::CheckDroppedPlayers() {
                 player->m_dropped = true;
             }
         }
-    } else if (withFlag != 0) {
+    } else if (drainingCount != 0) {
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
             CMultiPlayer* slot = &m_slots[i];
             if (slot && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining()

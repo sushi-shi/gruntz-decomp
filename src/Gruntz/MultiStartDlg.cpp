@@ -830,12 +830,10 @@ RVA(0x000c40b0, 0x42)
 void CMultiStartDlg::BroadcastPlayerSlotChanges() {
     CMulti* multi = g_multi;
     if (multi->m_isHost) {
-        multi->BroadcastPlayerTable(NULL);
+        multi->SendPlayerTable(NULL);
         UpdatePlayers(true);
     } else {
-        g_multi->BroadcastPlayerUpdate(
-            m_gameManager->FindPlayerByNetworkId(multi->m_localPlayerId)
-        );
+        g_multi->SendPlayerUpdate(m_gameManager->FindPlayerByNetworkId(multi->m_localPlayerId));
     }
 }
 
@@ -964,9 +962,9 @@ void CMultiStartDlg::OnUpdate() {
             g_multi->ReportMaxAckLatency();
         }
         EnableWindow(false);
-        i32 verificationResult = g_multi->VerifyCustomLevel(session, g_multi->m_localPlayer);
+        b32 verified = g_multi->VerifyCustomLevel(session, g_multi->m_localPlayer);
         EnableWindow(true);
-        if (verificationResult != 0) {
+        if (verified) {
             EndDialog(IDOK);
             g_updateBusy = false;
             return;
@@ -1216,13 +1214,13 @@ void CMultiStartDlg::CommitReadySelection(i32 slot) {
         player->m_ready = false;
     }
     if (g_multi->m_isHost) {
-        g_multi->BroadcastPlayerTable(NULL);
+        g_multi->SendPlayerTable(NULL);
         UpdatePlayers(true);
         EnableChatControls();
         UpdateMapControls();
         UpdateNetControls();
     } else {
-        g_multi->BroadcastPlayerUpdate(player);
+        g_multi->SendPlayerUpdate(player);
     }
 }
 

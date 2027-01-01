@@ -191,14 +191,14 @@ public:
         i32 networkPlayerId
     );
     b32 RegisterPlayerFromPacket(CNetPlayerRegistrationPacket* packet);
-    b32 BroadcastPlayerTable(CPlayer* recipient);
+    b32 SendPlayerTable(CPlayer* recipient);
     b32 ApplyPlayerTable(CNetPlayerTablePacket* packet);
-    b32 BroadcastPlayerUpdate(CPlayerSlot* player);
+    b32 SendPlayerUpdate(CPlayerSlot* player);
     b32 ApplyPlayerUpdate(CNetPlayerUpdatePacket* packet);
 
     void RecordPlayerReady(CPlayer* unusedPlayer, unsigned long playerId);
     b32 WaitForOtherPlayers();
-    b32 PollSessionGated(CSession* session, CPlayer* localPlayer);
+    b32 ArePlayersReady(CSession* session, CPlayer* localPlayer);
 
     b32 WaitForGameSettings();
     b32 SendGameSettings(CPlayer* recipient);
