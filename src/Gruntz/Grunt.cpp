@@ -74,6 +74,7 @@
 #include <Gruntz/MapTraversalInline.h>
 #include <Gruntz/MotionMgr.h>
 #include <Gruntz/MovingLogicSerial.h>
+#include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/Projectile.h>
@@ -2859,18 +2860,14 @@ i32 CGrunt::SetGruntActionTarget(
     return 1;
 }
 
-// @early-stop
 RVA(0x00052f40, 0x4b)
 void CGrunt::ConsiderArrival(i32 clearArrivalState) {
-    CSprite* h = m_object;
+    Coord center = ScreenPos(m_object);
     Coord tile = LastTilePx();
-    i32 tx = tile.m_x;
-    i32 ty = tile.m_y;
-    DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(h, px, py)
-    if (PIXEL_PAIR_NOT_AT_POSITION(px, py, tx, ty)) {
-        if (IsDropReady(clearArrivalState)) {
-            return;
-        }
+    center.m_x = (center.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
+    center.m_y = (center.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
+    if ((center.m_x != tile.m_x || center.m_y != tile.m_y) && IsDropReady(clearArrivalState)) {
+        return;
     }
     SnapToLastTile(clearArrivalState);
 }
