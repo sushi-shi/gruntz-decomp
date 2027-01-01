@@ -97,6 +97,7 @@
 #include <Wap/Dynamic.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/WwdFile.h>
 
 #include <limits.h>
@@ -1347,7 +1348,6 @@ CGrunt* CGruntMgr::GetClosestGrunt(i32 x, i32 y) {
     return NULL;
 }
 
-// @early-stop
 RVA(0x0006e800, 0x189)
 b32 CGruntMgr::MoveUnitTo(
     i32 playerIndex,
@@ -1389,7 +1389,6 @@ void CGruntMgr::CheckExit(i32 x, i32 y, RECT* tileExtents) {
     }
 }
 
-// @early-stop
 RVA(0x0006eb80, 0x5ef)
 i32 CGruntMgr::Update(unsigned long deltaMs) {
     if (g_gameReg->IsSoundEnabled()) {
@@ -1495,7 +1494,8 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                         if (slot && slot->HasJoinedRound() && !slot->HasDropped()
                             && !slot->IsEliminated()) {
                             slot->SetEliminated(true);
-                            CDynamic* out = g_gameReg->World()->ChildGroup()->FindRegisteredObject(
+                            CDynamic* out = LookupObjectById(
+                                g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
                                 slot->GetWarlordObjectId()
                             );
                             if (out) {
@@ -1514,7 +1514,8 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                         }
                         if (lastSlot && lastSlot->HasJoinedRound() && !lastSlot->HasDropped()
                             && !lastSlot->IsEliminated()) {
-                            CDynamic* out = g_gameReg->World()->ChildGroup()->FindRegisteredObject(
+                            CDynamic* out = LookupObjectById(
+                                g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
                                 lastSlot->GetWarlordObjectId()
                             );
                             if (out) {
@@ -2149,8 +2150,10 @@ i32 CGruntMgr::GruntUsingItem(
 
                     i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CDynamic* mapped =
-                            g_gameReg->World()->ChildGroup()->FindRegisteredObject(objectId);
+                        CDynamic* mapped = LookupObjectById(
+                            g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                            objectId
+                        );
                         if (mapped == NULL) {
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
@@ -2203,8 +2206,10 @@ i32 CGruntMgr::GruntUsingItem(
 
                     objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CDynamic* mapped =
-                            g_gameReg->World()->ChildGroup()->FindRegisteredObject(objectId);
+                        CDynamic* mapped = LookupObjectById(
+                            g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                            objectId
+                        );
                         if (mapped == NULL) {
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
@@ -2260,8 +2265,10 @@ i32 CGruntMgr::GruntUsingItem(
 
                     i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CDynamic* mapped =
-                            g_gameReg->World()->ChildGroup()->FindRegisteredObject(objectId);
+                        CDynamic* mapped = LookupObjectById(
+                            g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                            objectId
+                        );
                         if (mapped == NULL) {
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
@@ -2314,8 +2321,10 @@ i32 CGruntMgr::GruntUsingItem(
 
                     objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CDynamic* mapped =
-                            g_gameReg->World()->ChildGroup()->FindRegisteredObject(objectId);
+                        CDynamic* mapped = LookupObjectById(
+                            g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                            objectId
+                        );
                         if (mapped == NULL) {
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
@@ -2546,7 +2555,6 @@ void CGruntMgr::SelectGruntzInRect(CRect selectionRect, b32 preserveSelection) {
     }
 }
 
-// @early-stop
 RVA(0x00078260, 0x165)
 b32 CGruntMgr::DeselectGrunt(i32 playerIndex, i32 unitIndex, b32 removeFromGroups) {
     if (removeFromGroups != false) {
@@ -2910,8 +2918,10 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 }
                 i32 occupantId = grid->ObjectIdAt(tx, ty);
                 if (occupantId != 0) {
-                    CDynamic* occupant =
-                        g_gameReg->World()->ChildGroup()->FindRegisteredObject(occupantId);
+                    CDynamic* occupant = LookupObjectById(
+                        g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                        occupantId
+                    );
                     if (occupant != NULL) {
                         CInGameIcon* icon =
                             static_cast<CInGameIcon*>(occupant->GetLogicRecord()->UserLogic());
@@ -3522,7 +3532,6 @@ b32 CGruntMgr::Archive(CArchiver* ar, i32 mode, u32, long) {
     return true;
 }
 
-// @early-stop
 RVA(0x0007a760, 0x373)
 b32 CGruntMgr::Save(CArchiver* ar) {
     if (ar == NULL) {
@@ -3538,7 +3547,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
             i32 id = 0;
             if (grunt != NULL) {
                 id = grunt->GetSpriteObject()->GetObjectId();
-                world->ChildGroup()->FindRegisteredObject(id);
+                LookupObjectById(world->ChildGroup()->m_registeredGameObjectsById, id);
             }
             ar->Write(&id, sizeof(id));
         }
@@ -3590,7 +3599,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
             return false;
         }
         objId = obj->GetSpriteObject()->GetObjectId();
-        world->ChildGroup()->FindRegisteredObject(objId);
+        LookupObjectById(world->ChildGroup()->m_registeredGameObjectsById, objId);
         ar->Write(&objId, sizeof(objId));
     }
     hasOv = m_actionOptionsMenu != NULL;
@@ -3614,7 +3623,6 @@ b32 CGruntMgr::Save(CArchiver* ar) {
     return true;
 }
 
-// @early-stop
 RVA(0x0007abc0, 0x4b6)
 b32 CGruntMgr::Load(CArchiver* ar) {
     if (ar == NULL) {
@@ -3635,7 +3643,8 @@ b32 CGruntMgr::Load(CArchiver* ar) {
             ar->Read(&objectId, sizeof(objectId));
             CGrunt* grunt = NULL;
             if (objectId != 0) {
-                CDynamic* found = world->ChildGroup()->FindRegisteredObject(objectId);
+                CDynamic* found =
+                    LookupObjectById(world->ChildGroup()->m_registeredGameObjectsById, objectId);
                 if (found == NULL) {
                     return false;
                 }
@@ -3692,7 +3701,8 @@ b32 CGruntMgr::Load(CArchiver* ar) {
 
     ar->Read(&objectId, sizeof(objectId));
     if (objectId != 0) {
-        CDynamic* found = world->ChildGroup()->FindRegisteredObject(objectId);
+        CDynamic* found =
+            LookupObjectById(world->ChildGroup()->m_registeredGameObjectsById, objectId);
         if (found == NULL) {
             return false;
         }
@@ -3713,7 +3723,8 @@ b32 CGruntMgr::Load(CArchiver* ar) {
         if (objectId == 0) {
             return false;
         }
-        CDynamic* found = world->ChildGroup()->FindRegisteredObject(objectId);
+        CDynamic* found =
+            LookupObjectById(world->ChildGroup()->m_registeredGameObjectsById, objectId);
         if (found == NULL) {
             return false;
         }

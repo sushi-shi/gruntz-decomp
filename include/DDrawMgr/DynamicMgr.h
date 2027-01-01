@@ -117,17 +117,6 @@ public:
         return MapLookupById(m_registeredGameObjectsById, objectId, object);
     }
 
-    CDynamic* FindRegisteredObject(i32 objectId) {
-        CDynamic* object = NULL;
-        if (!MapLookupById(m_registeredGameObjectsById, objectId, object)) {
-            return NULL;
-        }
-        if (object == NULL) {
-            return NULL;
-        }
-        return object;
-    }
-
     CDynamic* FindByObjectId(i32 objectId);
     CDynamic* FindSpriteByObjectId(i32 objectId);
     b32 IsIdUnique(i32 id);
