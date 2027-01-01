@@ -103,7 +103,7 @@ that the units' header classes were in one; that it was `/YX` and not a shared
 | the shade tables (`ShadeTable`) | `shadetablecache`, `shadetable` | `cpp` | 1 P | - | - | P |
 | the world framework, two libraries (`Wap`, `Wwd`) | the units of the next table | `cpp-ob2` | **2** P | P | `/YX` P | P |
 | the motion streams (`Motion`) | `movinglogicserial` | `cpp` | - | - | - | - |
-| zTools | `ptlook` to `ptdiff`, `bitarraystream`, `pttrav`, `ptins`, `zbitsetadd`, `bitarray` | `cpp` | 1 P | P | - | P |
+| zTools | `ptlook` to `ptdiff`, `zbitsetwrite`, `zbitsetread`, `pttrav`, `ptins`, `zbitsetadd`, `bitarray` | `cpp` | 1 P | P | - | P |
 | the logic library (`Logic`) | `logiceventdispatch`, `userlogic`, `movinglogic` | `cpp-noeh` | - | - | - | **without** P |
 | CryptMgr | `cryptmgr`, `blowfish` | `cpp` | - | - | - | - |
 | ButeMgr | `butemgr` | `cpp` | 1 P | P | not its own header P | P |

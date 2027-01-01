@@ -1333,8 +1333,13 @@ source = "src/ZTools/ZBitSetDt.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "zbitsetctdt"
-source = "src/ZTools/ZBitSetCtDt.cpp"
+unit = "zbitsetassign"
+source = "src/ZTools/ZBitSetAssign.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "zbitsetparse"
+source = "src/ZTools/ZBitSetParse.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1547,8 +1552,13 @@ unit = "bitarray"
 source = "src/ZTools/BitArray.cpp"
 flags = "cpp"
 [[unit]]
-unit = "bitarraystream"
-source = "src/ZTools/BitArrayStream.cpp"
+unit = "zbitsetwrite"
+source = "src/ZTools/ZBitSetWrite.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "zbitsetread"
+source = "src/ZTools/ZBitSetRead.cpp"
 flags = "cpp"
 
 
