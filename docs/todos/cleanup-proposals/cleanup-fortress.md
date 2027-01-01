@@ -5,33 +5,6 @@ Changes that reach files of other lanes, with the evidence. Slots are those of
 
 ## Names retail gives back
 
-- **`struct CGameObject` is `class CDynamic`.** All 24 constructors of these
-  files that take the object fit their jump slots as
-  `??0C<logic>@@QAE@PAVCDynamic@@@Z` and none fits with our name. It is the only
-  hit of six or more among 5.9 million names tried (2.9 million words, as
-  `struct` and as `class`). The level editor calls the same flag word "Dynamic
-  Flags". Every signature with a `CGameObject*` has to take it before its own
-  name can be tested, so do this one first.
-- **`CActRegPool<T>::s_table` is a public static member `m_stateMap` of the
-  logic**, of type `zDArray<int (CUserLogic::*)()>`. With it all 34 neighbouring
-  pairs in ten units stand in retail's `.bss` order; no other of the names
-  tried puts more than 29 there. It agrees with `BuildStateMap`, found
-  independently from the jump table. Done for the 18 logics of these files. The
-  others follow, then `CActRegPool` and `DispatchRegisteredAct` go from
-  `ActReg.h`: the plain body is exact in all 18,
-  `if (m_stateMap[id] != NULL) { (this->*m_stateMap[id])(); }`.
-- **The seven free registrars are `static void C...::BuildStateMap()`.** 7 of 7
-  slots: `RegisterGruntStartingPointActions`, `RegisterWormholeLogic`,
-  `RegisterLogic` (the puddle), `CTeleporter_RegisterActs`,
-  `RegisterWarlordActions`, `RegisterSimpleAnimLogic` and
-  `RegisterMenuSparkleActions`. Declared in `ObjTypeRegistrars.h`, called from
-  `GameObjectLogicTypes.cpp`. The hazard lane's free registrars are probably the
-  same.
-- **State handlers are named for the state.** `AdvanceAnim` is `int Wait()` in
-  `CAniCycle`, `CSingleFrameMessage`, `CSimpleAnimation`, `CEyeCandyAni`,
-  `CFrontCandyAni`, `CBehindCandyAni` and `CMenuSparkle`, and `int Idle()` in
-  `CExitTrigger`, `CGruntCreationPoint`, `CFortressFlag` and
-  `CSingleAnimation`. Test both on the other classes that have an `AdvanceAnim`.
 - **The function that enters a state is `Set<State>`.** The warlord's six fit 6
   of 6. Three have callers outside these files: `ResolveDeathAnimation` is
   `SetDeath`, `ResolveJoyAnimation` is `SetJoy`, `NotifyFortUnderAttack` is
@@ -40,15 +13,6 @@ Changes that reach files of other lanes, with the evidence. Slots are those of
 - `CGruntPuddle::Place` is probably `Init`: `int Init(int, int, int, int)` fits,
   but it is one slot, and `Drop` fits as well. Called from `TriggerMgr.cpp` and
   `TriggerMgrGrid.cpp`.
-- Not found: the 25 `Dispatch...Logic` functions (no prefix or suffix of 2.2
-  million fits eight of them with a `CDynamic*` parameter), `GetTypeTag` and
-  `SerializeDispatch`.
-- The nine direction statics of `GruntDirStatics.h` very probably end in `E`,
-  `N`, `S`, `W`, `NE`, `NW`, `SE` and `SW` behind one prefix: retail has them in
-  that order, which is the order of those letters in the hash. The buckets of
-  `m_stateMap` bound them: the first four lie between 0x011 and 0x120, the rest
-  between 0x17f and 0x1ae. The prefix is not found, nor the centre's name.
-
 ## Helpers that return a `Coord`
 
 `include/Gruntz/ObjectCoordInline.h` (new) has `ScreenPos(object)`,

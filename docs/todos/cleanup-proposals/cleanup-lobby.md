@@ -6,23 +6,6 @@ means retail's jump table (`gruntz verify thunk-order`).
 
 ## Names the jump table gives back
 
-- `CBattlezDlg` has the same members as `CMultiStartDlg`, where they are
-  renamed already. All of these fit its slots too:
-  `OnPlayerTypeSelection0..3` are `OnSelChangeType1..4`, `OnPlayerColor0..3`
-  `OnColor1..4`, `OnPlayerNameChange0..3` `OnChangeName1..4`,
-  `OnPlayerNameKillFocus0..3` `OnKillfocusName1..4`, `OnMaxGruntzSelection0..3`
-  `OnSelchangeMaxgruntz1..4`, `OnCustomWorld` `OnLoadCustom` and
-  `OnWorldSelectionChange` `OnSelchangeMaplist`, all `protected`;
-  `GetPlayerTypeControl` `GetTypeComboBox`, `GetMaxGruntzControl`
-  `GetMaxGruntzComboBox`, `GetPlayerNameControl` `GetNameEditCtrl`,
-  `GetPlayerColorControl` `GetColourButton` (returns `CButton*`),
-  `SetPlayerTypeSelection` `SetType`, `GetPlayerTypeSelection` `GetType`,
-  `GetMaxGruntzSelection` `GetMaxGruntz`, `SetMaxGruntzSelection`
-  `SetMaxGruntz` (returns `void`, not `int`), `SetPlayerName` `SetName`,
-  `SetPlayerColor` `ChangeColor(int, int)`, `PaintPlayerColorControls`
-  `UpdateButtonColours`, `HandlePlayerNameChange` `HandleNameChange`,
-  `ReadPlayerName` `HandleNameKillfocus`, all public. Its `DoDataExchange`,
-  `OnInitDialog`, `OnOK`, `OnDrawItem` and `OnMeasureItem` are `protected`.
 - ClassWizard names a handler after its control, so the control ids of both
   dialogs are proven with them: `CTRL_PLAYER_TYPE0..3` are `IDC_TYPE1..4`,
   `CTRL_PLAYER_COLOR0..3` `IDC_COLOR1..4`, `CTRL_PLAYER_NAME0..3`
@@ -32,23 +15,11 @@ means retail's jump table (`gruntz verify thunk-order`).
   `IDC_NETLIST`, `IDC_MULTI_ECHO_LATENCY` `IDC_MULTIHELP`, `IDC_NETCHAT_SEND`
   `IDC_SEND`. `IDC_MULTI_GAME_NAME` loses `MULTI_`. This replaces the names
   the dialogs lane proposed.
-- `Multi.cpp`: `NetSetupDlgProc` is `Multi_ServiceDlg` and `MultiJoinDlgProc`
-  `Multi_JoinDlg`. One slot each, in the pattern the six dialogs of
-  `LobbyDialogs.cpp` prove (18 of 18 with their `_Init` and `_UpdateButtons`).
 - `CMulti::GetCommandDelay` is `GetCmdDelay`; it and `GetResendDelay` fit as
   `int` members. The program prints "Using CmdDelay of %d and ResendDelay of
   %d." and stores `_CmdDelay` and `_DynCmdDelay`, so `m_commandDelay` is
   `m_cmdDelay`, `m_resendInterval` `m_resendDelay` and `m_autoCommandDelay`
   `m_dynCmdDelay`, in `CMulti` and in the packet of `NetPackets.h`.
-- The nine direction statics of `GruntDirStatics.h` are probably named by their
-  compass letters: `E`, `N`, `S`, `W`, `NE`, `NW`, `SE` and `SW` hash to 0x45,
-  0x4e, 0x53, 0x57, 0x181, 0x193, 0x196 and 0x1a8, which is retail's order in
-  every unit, and of 182 globals in 42 units none lies between two of the
-  first four, as only names that differ in one last letter allow. The centre
-  lies between `SE` and `SW` (`None` and `ZERO` do). Some prefixes give the
-  same order (`MoveE`, `PointE`), so the letters alone are the simplest
-  reading, not the only one. With them every `.bss` window gets narrower.
-
 ## Helpers
 
 - `CCheatMgr::AddNonCheat(const char* code, i32 cmdId)`, inline in

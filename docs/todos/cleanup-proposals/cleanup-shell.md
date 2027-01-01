@@ -37,10 +37,7 @@ files (`CommandMgr.cpp`, `CommandMgr.h`), and with it:
 
 | ours | retail | chance |
 | :-- | :-- | --: |
-| `SetManager` | `int Init(CGruntzMgr*)` | 0.3 |
 | `Shutdown` | `void Term()` | 0.3 |
-| `RemoveScheduledCommand` | `void RemoveCommand(BYTE, BYTE)` | 0.4 |
-| `EnqueueCommand` | `void AddCommand(int, CGruntzCommand*)` | 0.6 |
 | `EnqueuePlaceGruntAtScreenPoint` | `void AddCommand(int, BYTE, WORD, WORD, BYTE)` | 1.3 |
 | `EnqueueSingle` | `protected: void AddCommand(int, BYTE, BYTE, BYTE, WORD, WORD, BYTE, BYTE)` | 0.3 |
 | `EnqueueMulti` | `protected: void AddCommand(int, BYTE, BYTE, BYTE*, BYTE, WORD, WORD, BYTE)` | 0.9 |
@@ -82,34 +79,18 @@ can fit by chance; the rows support each other by their words. Check each with
 
 | ours | retail | chance |
 | :-- | :-- | --: |
-| `LoadLevel` | `int SetGameLevel(int, int, int)` | 0.2 |
-| `GoToNextLevel`, `GoToPrevLevel` | `SetNextGameLevel()`, `SetPreviousGameLevel()` | 0.6, 0.6 |
 | `TransitionState` | `int SetGameState(int, int, int, int)` | 0.7 |
 | `SwitchToNextState`, `TopState` | `SetPrevGameState()`, `GetPrevState()` | 1.1, 1.2 |
-| `PickPlayOrPausedState` | `FindPlayState()` | 1.0 |
-| `FindStateById` | `CState* FindState(int)` | 0.4 |
-| `CheckPlayState` | `IsPlayState()` | 0.1 |
 | `FinishLevel` | `int Pause(int, int)` | 0.8 |
 | `CaptureWorldFile`, `OpenBattlezSetup` | `DoExternalLevel()`, `DoBattlezLevel()` | 0.3, 0.4 |
-| `RunModalDialog` | `DoDialog`, same types | 0.6 |
-| `RunLoadGameDialog`, `RunSaveGameDialog` | `DoLoadDialog()`, `DoSaveDialog()` | 0.6, 0.6 |
-| `Quicksave`, `Quickload` | `DoQuickSave()`, `DoQuickLoad()` | 0.3, 0.3 |
 | `DebugJumpLevel`, `RegisterSetSkillDebugCmd` | `DoJumpLevelDialog()`, `DoSetSkillDialog()` | 0.2, 0.4 |
 | `HandleDebugPosition`, `WarpCheat` | `SetDebugPosition()`, `WarpToPosition()` | 0.7, 0.2 |
-| `SetVideoMode` | `int SetVideoResolution(int, int, int)` | 0.4 |
-| `TryNextResolution`, `TryPreviousResolution` | `IncVideoResolution()`, `DecVideoResolution()` | 0.7, 0.05 |
-| `ApplySavedVideoMode` | `RestoreVideoResolution()` | 0.7 |
-| `ToggleObjectLayer`, `ToggleHeightLayer`, `ToggleBaseLayer` | `ToggleTopPlane()`, `ToggleMiddlePlane()`, `ToggleBottomPlane()` | 0.3 each |
 | `AppendChatMessage` | `AddChatText(const char*)` | 0.4 |
-| `ShowModalMessage` | `DisplayMessage(const char*)` | 0.2 |
 | `ShowMessageBox` | `MessageBox(const char*, unsigned)`, which the SDK macro turns into `MessageBoxA` | 0.4 |
 | `PlayMovieEntry`, `LaunchWebBrowser` | `PlayMovie(int)`, `BrowseWeb(char*)` | 0.2, 1.1 |
 | `CheatRevealTreasures` | `DoDevHeadsCheat()` | 1.1 |
 | `MuteMusicIfActive`, `RestoreMusicVolumeIfActive` | `FadeOutMusic(int)`, `FadeInMusic(int)` | 1.0, 0.8 |
 | `StopAudioPlayback`, `RefreshGameClock`, `PaintCurrentState`, `DelayedQuit` | `StopAudio()`, `ResetGameTime()`, `OnPaint()`, `Exit()` | 0.7, 0.6, 0.6, 1.2 |
-| `ForwardKeyDownToState`, `ForwardKeyUpToState`, `ForwardCharToState` | `OnKeyDown`, `OnKeyUp`, `OnChar`, all `(int, long)` | 0.6, 0.7, 0.4 |
-| `ForwardLButtonDownToState`, `ForwardRButtonDownToState`, `ForwardMouseMoveToState`, `ForwardLButtonDblClkToState` | `OnLButtonDown`, `OnRButtonDown`, `OnMouseMove`, `OnLButtonDblClick`, all `(unsigned short, int, int)` | 0.8, 0.1, 1.3, 0.6 |
-| `HandleAppActivation` | `void OnActivateApp(int, long)` | 0.3 |
 
 `PostSlotCommandB1` (0x80b1) and `PostSlotCommandB6` (0x80b6) have an
 `@identity-TODO`: Get Medieval's menu has "Add Player 1" to "4" on 0x80ad to
@@ -176,13 +157,3 @@ dispatcher of Gruntz has the id or something sends it:
   same five times written out (`Multi.cpp`, from `g_period50CountdownMs`).
 
 ## Names
-
-- `s_gruntDirNorth` to `s_gruntDirNorthWest` (`GruntDirStatics.h`): retail has
-  the nine in the order E, N, S, W, NE, NW, SE, centre, SW in the `.bss` of
-  every unit. cl orders them by a hash of the name that, for names this short,
-  is alphabetical within one length, so the eight end in the plain compass
-  letters behind a common prefix, and the centre's name hashes between SE and
-  SW. Ours do not fit. The prefix is open.
-- `CGameApp`'s and `CGameMgr`'s command handler takes the id as
-  `unsigned int` (jump table), so `GruntzCommandId` is a set of constants, not
-  a parameter type.

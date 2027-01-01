@@ -11,22 +11,15 @@ file yet.
 
 | ours | retail | slots |
 | :-- | :-- | --: |
-| `struct CGameObject` in the constructor of every logic | `class CDynamic` | 68 of 68 |
-| `DispatchActionAreaLogic(CGameObject*)` and the other dispatchers | `int ActionArea(CDynamic*)`: the name the game registers for the logic | 74 of 74 |
 | the handler of act "A" (`Update`, `AdvanceAnim`, `Tick`, ...) | `int Idle()` | 39 of the 51 registered for "A", and 2 for "B" |
 | `AdvanceAnim()` of `CAniCycle`, `CBehindCandyAni`, `CEyeCandyAni`, `CFrontCandyAni`, `CMenuSparkle`, `CSimpleAnimation` | `int Wait()` | 6 of 6 |
 | `LaunchProjectile(PickupType, ...)` of `CProjectile`, `CBoomerang` | `virtual int Init(int, int, int, int, int, int, int)` | 2 of 2 |
 | `RecordFrameTick()`, `StepAttackFire()` of `CUserLogic`, `CGrunt` | `int Bump()`, `int Attack()`, beside the `Hit()` the file has: `DispatchLogicHit`, `DispatchLogicBump` and `DispatchLogicAttack` call the three | 2 of 2 each |
 
-- Replacing only `struct CGameObject` by `class CDynamic` makes 69 of 214 names
-  fit: the 68 constructors and one that chance explains. The rest have another
-  mistake as well, or another class there.
 - The two "B" handlers that are `Idle` are `CGruntPuddle::Remove` and
   `CTeleporter::Update`; their "A" handlers are something else.
 - `CGruntPuddle::Idle` and `CGruntStartingPoint::Idle` exist in our source: the
   first is on the wrong function.
-- Not found: `GetTypeTag` as `int`, `unsigned int` or `unsigned long` of up to
-  two words, `SerializeDispatch` with `CDynamic*` last.
 - Single slots, sensible names, for a second look when the callers' files are
   open: `int CInGameIcon::GiveToGrunt(int, int)` for `TryGivePickupToGrunt`
   (0.22%), `int CInGameIcon::SetColor()` for `ApplyPickupPalette` (0.42%).
@@ -105,19 +98,10 @@ file yet.
 - `b32` for the last parameter of `CWapX::SwitchAnimationByName` (`UserLogic.h`)
   and of `CGruntPaletteTable::GetShadeTable` (`SpriteRefTable.h`); this lane
   passes `false`.
-- `RegisterIconActions`, `RegisterIconState`, `RegisterTextLogic`,
-  `RegisterCursorSnapActions` and `CProjActObj::RegisterType`
-  (`ObjTypeRegistrars.h`) are the static `BuildStateMap()` of `CInGameIcon`,
-  `CToyPeek`, `CInGameText`, `CCursorSnapSprite` and `CActionArea`: the name fits
-  all five slots with those classes. `CProjActObj` is not a class.
 - `Boomerang.h`, `TimeBomb.h`, `ObjectDropper.h`, `InGameText.h` and `ToyPeek.h`
   are in no lane's list although only `DroppedObject.cpp`, `Projectile.cpp` and
   `InGameIcon.cpp` define their classes. This lane wrote verdicts for their rows
   and changed one line, the declaration of `CToyPeek::Update`.
-- The static action table of each logic is judged out of place in `.bss` for
-  four of ten classes. `CActRegPool<T>::s_table` is our name, and the functions
-  that fill and use it are `BuildStateMap` and `ProcessState`.
-
 ## Ledgers
 
 - `docs/todos/syntactic-recovery.tsv`: drop `0x0c68b0` (95.17 again),

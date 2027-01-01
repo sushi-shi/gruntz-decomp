@@ -100,15 +100,6 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   could be a member of `CGameObject`. Two logics of the file call it. In the ball the
   helper with the target by reference raised the score from 96.97 to 98.25
   over the direct comparison.
-- **The nine direction statics end in compass letters.** All 106 units that
-  hold them place them in the order E, N, S, W, NE, NW, SE, centre, SW. The name hash
-  adds the last character, and four times the one before it, so any common
-  prefix with the suffixes `E N S W NE NW SE SW` gives that order unless a
-  bucket wraps. Our `s_gruntDirNorth` and the others do not fit. The prefix is
-  not found, nor is the name of the per-class act table that stands among
-  them (`CActRegPool<T>::s_table`, `ActReg.h`): with that name four of the
-  eight tables of this lane are out of place.
-
 ## Shared inline
 
 - **`SET_DRAW_FILL_FRACTION`** could be a `CRenderState` member beside

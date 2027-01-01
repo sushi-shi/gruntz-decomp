@@ -159,7 +159,6 @@ Replace the numbers below; the group names take the prefix `VOICE_`.
 | `0x323` | `VOICE_ACKNOWLEDGE_GOODCOMMAND` | `Play.cpp:4153`, `4234`, `4240`, `4347`, `4353` |
 | `0x324` | `VOICE_ACKNOWLEDGE_BADCOMMAND` | `Play.cpp:2691`, `4146`, `4219`, `4228`, `4269`, `4278`, `4332`, `4341`, `4382`, `4391`; `TriggerMgr.cpp:818` |
 | `0x325` | `VOICE_ACKNOWLEDGE_ATTACKCOMMAND` | `Play.cpp:4286`, `4294`, `4399`, `4407` |
-| `0x334` | `VOICE_CHECKPOINT_GOOD` | `TileLogicPump.cpp:417` |
 | `0x335` | `VOICE_CHECKPOINT_BAD` | `TriggerMgrGrid.cpp:834` |
 | `0x33e` | `VOICE_CURSOR_SCARED` | `Play.cpp:481`, `3404` |
 | `0x340` | `VOICE_CURSOR_BAD` | `Play.cpp:2531` |
@@ -171,7 +170,6 @@ Replace the numbers below; the group names take the prefix `VOICE_`.
 | `0x3f2` | `VOICE_SECRETSWITCH` | `TriggerMgrGrid.cpp:569`, `572` |
 | `0x3fc` | `VOICE_SECRETSPOT` | `FortressLogic.cpp:1117` |
 | `idx + 0x42e`, idx 0 to 2 | `VOICE_WARLORDZSINGLEPLAYER_BATTLECRY1` to `3` | `FortressLogic.cpp:1645` |
-| `idx + 0x431`, idx 1 to 3 | `VOICE_WARLORDZSINGLEPLAYER_IDLE2` to `4` | `FortressLogic.cpp:1623` |
 | `0x435` | `VOICE_WARLORDZSINGLEPLAYER_JOY` | `FortressLogic.cpp:1604` |
 | `0x436` | `VOICE_WARLORDZSINGLEPLAYER_PANIC` | `FortressLogic.cpp:1432`, `1518` |
 | `idx + 0x438`, idx 0 to 2 | `VOICE_WARLORDZMULTIPLAYER_BATTLECRY1` to `3` | `FortressLogic.cpp:1645` |
@@ -182,7 +180,6 @@ Replace the numbers below; the group names take the prefix `VOICE_`.
 | `0x442` | `VOICE_DEATHZKING` | `FortressLogic.cpp:1126` |
 | `0x443` | `VOICE_DEATHNAPOLEAN` | `FortressLogic.cpp:1127` |
 | `0x444` | `VOICE_DEATHZPATTON` | `FortressLogic.cpp:1128` |
-| `0x445` | `VOICE_DEATHZVIKING` | `FortressLogic.cpp:1129` |
 | cue `8` | `GRUNT_VOICE_ITEM` | `Grunt.cpp:1189` |
 | cue `0xe` | `GRUNT_VOICE_LOSEITEM` | `Grunt.cpp:3884` |
 

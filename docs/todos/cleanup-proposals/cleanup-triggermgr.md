@@ -13,8 +13,6 @@ reach files of other lanes. Remove an item when it is done.
 - `LoadCameraSprite` loads nothing: `CreateCameraSprite`.
 - `m_countdownActive` is true until the end-of-level overlay opens:
   `m_finishCheckActive`.
-- `CTriggerMgr` itself manages units, selection and puddles, not triggers. No
-  evidence gives the original class or file name.
 - `m_reserved274` is touched only by `Save` and `Load`.
 
 ## Other owners

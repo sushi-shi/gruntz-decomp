@@ -8,50 +8,12 @@ the percentage is the share of all names that would fit the slot by chance.
 
 ## Class names the jump table gives back
 
-- `CTileTriggerContainer` is `CTriggerMgr`. Seven slots fit it and none fits
-  ours: the destructor (0.12%, no choice of signature), `int Init()` for
-  `Initialize` (0.37%), `void Term()` for `Shutdown` (0.40%),
-  `int Update(unsigned long)` for `UpdateTimedLogics` (0.47%),
-  `void RemoveAll()` (1.14%), `int RemoveTrigger(CTileTriggerLogic*)` for
-  `RemoveIdleLogic` (0.35%), `int RemoveBrickz(CBrickzLogic*)` for
-  `RemoveBrickStack` (0.62%). Found by trying `Init`, `Term` and `Update` with
-  4.7 million class names; it is the only short one.
-- Our `CTriggerMgr` is `CGruntMgr`: the destructor (0.27%), `void Term()` for
-  `Cleanup` and `int Update(unsigned long)` for `UpdateFrame` all fit, and
-  `ConvertGrunt(int, int, int, int)` (0.30%) fits with the class renamed and
-  nothing else. `IsGruntSelected(int, int)` for `IsUnitSelected` (0.69%) and
-  `AddInGameIcon(int, int, int, int, int, int)` for `SpawnPickup` (0.87%) are
-  leads with one slot each.
-- `CBrickStack` is `CBrickzLogic`: the constructor (0.20%), `int SetTile(int)`
-  for `SetBrickTile` (0.30%), `int Destroy(CGrunt*)` for `BreakTopBrick`
-  (0.45%), `int AddBrick(int, int)` for `AddTopBrick` (0.50%), and as a type
-  the manager's `RemoveBrickz` and both of its `AddBrickz(int, int, int, int,
-  RECT)` (1.02%) and `AddBrickz(int, int, int, int, int)` (0.52%) for
-  `AddBrickStack` and `AddPlayerBrickStack`. It is the editor's logic name
-  with the ending of `CGiantRockLogic` and `CCoveredPowerupLogic`.
-  The header `TileActionEvent.h` holds only this class: `BrickzLogic.h`.
-- The two renames of the managers swap the meaning of `CTriggerMgr`, so they
-  are one commit: first ours to `CGruntMgr`, then the container.
+- `CBrickzLogic` (was `CBrickStack`): `int Destroy(CGrunt*)` fits for
+  `BreakTopBrick` (0.45%). The header `TileActionEvent.h` holds only this
+  class: `BrickzLogic.h`.
 
 ## Method names the jump table gives back
 
-- `int Idle()` is the handler of state "A": it fits 40 classes, each at 0.05%
-  to 1.3%. In this lane `AdvanceAnim` of `CWarpStonePad`, `CTileTriggerSwitch`
-  and `CTileTrigger`, `CBrickz::Trigger` and
-  `CTileTriggerTransition::UpdateTransitionAnimation`; elsewhere `AdvanceAnim`
-  of `CToobSpikez`, `CExitTrigger`, `CFortressFlag`, `CGruntCreationPoint`,
-  `CCursorSnapSprite`, `CStatusBarSprite`, `CLightFx`, `CSingleAnimation`,
-  `Update` of `CRollingBall`, `CParticlez`, `CExplosion`, `CTeleporter`,
-  `CObjectDropper`, `CGruntSelectedSprite`, `CGruntPowerupSprite`,
-  `CGruntToySprite`, `Tick` of `CKitchenSlime`, `CSpotLight`, `CVoiceTrigger`,
-  `CSecretLevelTrigger`, `UpdateIdleAnimation` of `CGrunt`, `UpdateIdleState`
-  of `CStaticHazard`, and one act each of 14 more. (`Give` has the same hash.)
-- `int Toggle()`, public, is `Tick` of `CTileTriggerLogic` (0.20%) and
-  `CTileSecretTriggerLogic` (0.99%, private in ours). Of four million words
-  the only sensible one that fits both.
-- `int Update(unsigned long)` is `CTileTriggerLogic::UpdateTimedSequence`
-  (0.45%), `int Start()` is `StartTimedSequence` (0.22%; it does not fit with a
-  void result, and the source returns the manager's result now).
 - `int Destroy()` is `CGiantRockLogic::BreakRock` (0.45%) and
   `int Destroy(int)` is `CCoveredPowerupLogic::UncoverPickup` (0.37%).
 - `void ChangeTile(int, int, int)` is `CGruntzMgr::SetTileHandle` (0.20%).
