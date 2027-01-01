@@ -72,10 +72,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-DATA(0x0022b6dc)
-b32 g_battlezClaimSearchActive;
-DATA(0x0022b730)
-POINT g_battlezClaimTarget;
 DATA(0x0022b738)
 i32 g_battlezWandUseChanceDenominator;
 
@@ -2109,17 +2105,18 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     return true;
 }
 
+DATA(0x0022b6dc)
+b32 g_battlezClaimSearchActive;
+
+RVA_DYNINIT(0x0002d7c0, 0x5, g_battlezClaimTarget)
+RVA_DYNINIT(0x0002d7e0, 0x1, g_battlezClaimTarget)
+DATA(0x0022b730)
+CPoint g_battlezClaimTarget;
+
 inline void CCompConAI::SetClaimTarget(POINT cell) {
     g_battlezClaimSearchActive = false;
     g_battlezClaimTarget = cell;
 }
-
-// @identity-TODO: retail has 0x24 bytes of .bss that nothing reads or writes and
-// an initializer pair that only returns; the type, extent and name are not established.
-RVA_DYNINIT(0x0002d7c0, 0x5, s_gruntDirSpare)
-RVA_DYNINIT(0x0002d7e0, 0x1, s_gruntDirSpare)
-DATA(0x0022b73c)
-static CDirection s_gruntDirSpare[3];
 
 static inline b32 CanClaimDiagonal(const CMapMgr* grid, i32 x, i32 y) {
     return grid->IsValidTile(x, y) && grid->IsClaimCandidate(x, y);
