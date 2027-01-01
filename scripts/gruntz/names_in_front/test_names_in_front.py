@@ -3,6 +3,7 @@ table, what a search tries next and what it tells."""
 
 from __future__ import annotations
 
+import json
 import os
 import struct
 import tempfile
@@ -165,7 +166,8 @@ class Searching(unittest.TestCase):
         function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b")
         with mock.patch.object(trial, "save") as save:
             search.Search._save("unit", "key", {"f": function})
-        data = save.call_args.args[1]
+        data = json.loads(json.dumps(save.call_args.args[1]))
+        self.assertIsInstance(hash(search.loaded(data, "key")["f"].count), int)
         self.assertEqual(search.loaded(data, "key"), {"f": function})
         self.assertIsNone(search.loaded(data, "another"))
         self.assertIsNone(search.loaded(None, "key"))

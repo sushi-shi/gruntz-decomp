@@ -433,7 +433,7 @@ class Search:
     def _save(unit: str, key: str, functions: dict[str, Function]) -> None:
         from gruntz.names_in_front import trial
         trial.save(unit, {"key": key, "functions": {
-            name: {"count": list(f.count), "scores": f.scores, "apart": f.apart, "headers": f.headers,
+            name: {"count": [f.count.names, f.count.made], "scores": f.scores, "apart": f.apart, "headers": f.headers,
                    "sayable": f.sayable,
                    "points": [[*point, digest] for point, digest in sorted(f.points.items())]}
             for name, f in functions.items()}})
