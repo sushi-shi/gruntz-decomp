@@ -4287,88 +4287,97 @@ b32 CPlay::AddGruntz() {
 // @early-stop: Register and stack lifetimes remain after call, CFG, and EH closure.
 RVA(0x000d2dd0, 0x1e40)
 i32 CPlay::ValidateLevelTiles() {
-    i32 validCount = 0;
-    i32 counts[4];
-    for (i32 c = 0; c < 4; c++) {
-        counts[c] = 0;
+    i32 guardPointCounts[PLAYER_SLOT_COUNT];
+    TileCollisionKind type;
+    CTileTriggerLogic* rock;
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+        guardPointCounts[i] = 0;
     }
 
-    CObList* list = m_world->ChildGroup()->GetList();
-    if (list == NULL) {
+    CObList* objects = m_world->ChildGroup()->GetList();
+    if (objects == NULL) {
         return 0;
     }
-    POSITION pos = list->GetHeadPosition();
-    if (pos == NULL) {
-        return 1;
-    }
+    POSITION pos = objects->GetHeadPosition();
 
-    b32 ok = true;
-    do {
-        CDynamic* obj = m_world->ChildGroup()->NextChild(pos);
-        if (obj == NULL) {
+    i32 validCount = 0;
+    while (pos != NULL) {
+        CDynamic* object = m_world->ChildGroup()->NextChild(pos);
+        if (object == NULL) {
             continue;
         }
 
-        LogicRecordDispatchFn dispatch = obj->GetLogicRecord()->GetDispatch();
+        LogicRecordDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
 
         if (dispatch == TileTriggerSwitch) {
-            TileCollisionKind type =
-                LookupTileCollisionAtPixel(m_world->GetLevel(), obj->m_screenX, obj->m_screenY);
+            CGameLevel* level = m_world->GetLevel();
+            PROBE_TILE_VIA_HANDLE(level, object->m_screenX, object->m_screenY, type);
             if (type == TILEKIND_GIANT_ROCK) {
 
-                CTileTriggerLogic* hit;
-                i32 col = obj->m_speedX - 1;
-                i32 row = obj->m_speedY - 1;
+                i32 tileX = object->m_speedX - 1;
+                i32 tileY = object->m_speedY - 1;
                 b32 found = false;
-                i32 colOff = col << 8;
-                while (found == false && col < obj->m_speedX + 2) {
-                    row = obj->m_speedY - 1;
-                    while (found == false && row < obj->m_speedY + 2) {
-                        hit = m_tileTriggers->FindLogic(row + colOff, TRIGID_GIANT_ROCK_22);
-                        if (hit != NULL) {
+                while (found == false && tileX < object->m_speedX + 2) {
+                    tileY = object->m_speedY - 1;
+                    while (found == false && tileY < object->m_speedY + 2) {
+                        rock =
+                            m_tileTriggers->FindLogic((tileX << 8) + tileY, TRIGID_GIANT_ROCK_22);
+                        if (rock != NULL) {
                             found = true;
                         }
                         if (found == false) {
-                            row++;
+                            tileY++;
                         }
                     }
                     if (found == false) {
-                        col++;
-                        colOff += 0x100;
+                        tileX++;
                     }
                 }
                 if (found == false) {
-                    MODAL_REPORT_AT("Bad switch at: x=%d, y=%d", obj->m_screenX, obj->m_screenY);
+                    MODAL_REPORT_AT(
+                        "Bad switch at: x=%d, y=%d",
+                        object->m_screenX,
+                        object->m_screenY
+                    );
                     return 0;
                 }
-                i32 rel = (obj->m_speedY - row) * 3 - col + obj->m_speedX;
-
-                i32 tcidx = (static_cast<CGiantRockLogic*>(hit))->m_replacementTiles[rel + 4];
-                if (tcidx == 0) {
-                    MODAL_REPORT_AT("Bad switch at: x=%d, y=%d", obj->m_screenX, obj->m_screenY);
+                i32 cell = (object->m_speedY - tileY) * 3 - tileX + object->m_speedX;
+                i32 tile = (static_cast<CGiantRockLogic*>(rock))->m_replacementTiles[cell + 4];
+                if (tile == 0) {
+                    MODAL_REPORT_AT(
+                        "Bad switch at: x=%d, y=%d",
+                        object->m_screenX,
+                        object->m_screenY
+                    );
                     return 0;
                 }
                 type = (static_cast<CUniformTileImageSet*>(
-                            m_world->GetLevel()->m_imageSets.GetAt(tcidx)
+                            m_world->GetLevel()->m_imageSets.GetAt(tile)
                         ))
                            ->GetCollisionAt(0, 0);
-            }
-            if (type == TILEKIND_GAUNTLET_ROCK_A || type == TILEKIND_GAUNTLET_ROCK_B
-                || type == TILEKIND_COVERED_POWERUP || type == TILEKIND_REVEALED_POWERUP) {
-
-                CTileTriggerLogic* r =
-                    m_tileTriggers->FindLogic(obj->m_id, TRIGID_COVERED_POWERUP_26);
-                if (r == NULL) {
-                    MODAL_REPORT_AT("Bad switch at: x=%d, y=%d", obj->m_screenX, obj->m_screenY);
+            } else if (type == TILEKIND_GAUNTLET_ROCK_A || type == TILEKIND_GAUNTLET_ROCK_B
+                       || type == TILEKIND_COVERED_POWERUP || type == TILEKIND_REVEALED_POWERUP) {
+                CTileTriggerLogic* cover =
+                    m_tileTriggers->FindLogic(object->m_id, TRIGID_COVERED_POWERUP_26);
+                if (cover == NULL) {
+                    MODAL_REPORT_AT(
+                        "Bad switch at: x=%d, y=%d",
+                        object->m_screenX,
+                        object->m_screenY
+                    );
                     return 0;
                 }
-                i32 tcidx = r->GetTileToken();
-                if (tcidx == 0) {
-                    MODAL_REPORT_AT("Bad switch at: x=%d, y=%d", obj->m_screenX, obj->m_screenY);
+                i32 tile = cover->GetTileToken();
+                if (tile == 0) {
+                    MODAL_REPORT_AT(
+                        "Bad switch at: x=%d, y=%d",
+                        object->m_screenX,
+                        object->m_screenY
+                    );
                     return 0;
                 }
                 type = (static_cast<CUniformTileImageSet*>(
-                            m_world->GetLevel()->m_imageSets.GetAt(tcidx)
+                            m_world->GetLevel()->m_imageSets.GetAt(tile)
                         ))
                            ->GetCollisionAt(0, 0);
             }
@@ -4377,55 +4386,55 @@ i32 CPlay::ValidateLevelTiles() {
                 case TILEKIND_MULTI_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_MULTI_SWITCH_3,
-                            obj->m_speedX,
-                            obj->m_speedY,
-                            obj->m_id,
-                            obj->m_extent,
-                            obj->m_area,
-                            obj->m_switchRect,
-                            obj->m_clip,
-                            obj->GetLogicRecord()->GetUserRect1(),
-                            obj->GetLogicRecord()->GetUserRect2(),
+                            object->m_speedX,
+                            object->m_speedY,
+                            object->m_id,
+                            object->m_extent,
+                            object->m_area,
+                            object->m_switchRect,
+                            object->m_clip,
+                            object->GetLogicRecord()->GetUserRect1(),
+                            object->GetLogicRecord()->GetUserRect2(),
                             type == TILEKIND_MULTI_SWITCH_UP,
-                            obj->m_damage,
+                            object->m_damage,
                             0
                         )) {
                         MODAL_REPORT_AT(
                             "Bad multi switch at: x=%d, y=%d",
-                            obj->m_screenX,
-                            obj->m_screenY
+                            object->m_screenX,
+                            object->m_screenY
                         );
                         return 0;
                     }
                     validCount++;
-                    obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 case TILEKIND_EXCLUSIVE_SWITCH:
                 case TILEKIND_EXCLUSIVE_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_EXCLUSIVE_SWITCH_4,
-                            obj->m_speedX,
-                            obj->m_speedY,
-                            obj->m_id,
-                            obj->m_extent,
-                            obj->m_area,
-                            obj->m_switchRect,
-                            obj->m_clip,
-                            obj->GetLogicRecord()->GetUserRect1(),
-                            obj->GetLogicRecord()->GetUserRect2(),
+                            object->m_speedX,
+                            object->m_speedY,
+                            object->m_id,
+                            object->m_extent,
+                            object->m_area,
+                            object->m_switchRect,
+                            object->m_clip,
+                            object->GetLogicRecord()->GetUserRect1(),
+                            object->GetLogicRecord()->GetUserRect2(),
                             type == TILEKIND_EXCLUSIVE_SWITCH_UP,
-                            obj->m_damage,
+                            object->m_damage,
                             0
                         )) {
                         MODAL_REPORT_AT(
                             "Bad up-down switch at: x=%d, y=%d",
-                            obj->m_screenX,
-                            obj->m_screenY
+                            object->m_screenX,
+                            object->m_screenY
                         );
                         return 0;
                     }
                     validCount++;
-                    obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 case TILEKIND_SECRET_SWITCH:
                     g_gameReg->GetGameStats()->AddAvailableSecret();
@@ -4433,441 +4442,443 @@ i32 CPlay::ValidateLevelTiles() {
                 case TILEKIND_SECRET_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_SECRET_SWITCH_6,
-                            obj->m_speedX,
-                            obj->m_speedY,
-                            obj->m_id,
-                            obj->m_extent,
-                            obj->m_area,
-                            obj->m_switchRect,
-                            obj->m_clip,
-                            obj->GetLogicRecord()->GetUserRect1(),
-                            obj->GetLogicRecord()->GetUserRect2(),
+                            object->m_speedX,
+                            object->m_speedY,
+                            object->m_id,
+                            object->m_extent,
+                            object->m_area,
+                            object->m_switchRect,
+                            object->m_clip,
+                            object->GetLogicRecord()->GetUserRect1(),
+                            object->GetLogicRecord()->GetUserRect2(),
                             type == TILEKIND_SECRET_SWITCH_UP,
-                            obj->m_damage,
+                            object->m_damage,
                             0
                         )) {
                         MODAL_REPORT_AT(
                             "Bad secret switch at: x=%d, y=%d",
-                            obj->m_screenX,
-                            obj->m_screenY
+                            object->m_screenX,
+                            object->m_screenY
                         );
                         return 0;
                     }
                     validCount++;
-                    obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 case TILEKIND_TIME_SWITCH:
                 case TILEKIND_TIME_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_TIME_SWITCH_7,
-                            obj->m_speedX,
-                            obj->m_speedY,
-                            obj->m_id,
-                            obj->m_extent,
-                            obj->m_area,
-                            obj->m_switchRect,
-                            obj->m_clip,
-                            obj->GetLogicRecord()->GetUserRect1(),
-                            obj->GetLogicRecord()->GetUserRect2(),
+                            object->m_speedX,
+                            object->m_speedY,
+                            object->m_id,
+                            object->m_extent,
+                            object->m_area,
+                            object->m_switchRect,
+                            object->m_clip,
+                            object->GetLogicRecord()->GetUserRect1(),
+                            object->GetLogicRecord()->GetUserRect2(),
                             type == TILEKIND_TIME_SWITCH_UP,
-                            obj->m_damage,
+                            object->m_damage,
                             0
                         )) {
                         MODAL_REPORT_AT(
                             "Bad time switch at: x=%d, y=%d",
-                            obj->m_screenX,
-                            obj->m_screenY
+                            object->m_screenX,
+                            object->m_screenY
                         );
                         return 0;
                     }
                     validCount++;
-                    obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 case TILEKIND_CHECKPOINT:
                 case TILEKIND_CHECKPOINT_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_CHECKPOINT_SWITCH_8,
-                            obj->m_speedX,
-                            obj->m_speedY,
-                            obj->m_id,
-                            obj->m_extent,
-                            obj->m_area,
-                            obj->m_switchRect,
-                            obj->m_clip,
-                            obj->GetLogicRecord()->GetUserRect1(),
-                            obj->GetLogicRecord()->GetUserRect2(),
+                            object->m_speedX,
+                            object->m_speedY,
+                            object->m_id,
+                            object->m_extent,
+                            object->m_area,
+                            object->m_switchRect,
+                            object->m_clip,
+                            object->GetLogicRecord()->GetUserRect1(),
+                            object->GetLogicRecord()->GetUserRect2(),
                             type == TILEKIND_CHECKPOINT_UP,
-                            obj->m_damage,
-                            obj->GetSmarts()
+                            object->m_damage,
+                            object->GetSmarts()
                         )) {
                         MODAL_REPORT_AT(
                             "Bad pressure plate at: x=%d, y=%d",
-                            obj->m_screenX,
-                            obj->m_screenY
+                            object->m_screenX,
+                            object->m_screenY
                         );
                         return 0;
                     }
                     validCount++;
-                    obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 case TILEKIND_SWITCH_A:
                 case TILEKIND_SWITCH_A_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_SWITCH_1,
-                            obj->m_speedX,
-                            obj->m_speedY,
-                            obj->m_id,
-                            obj->m_extent,
-                            obj->m_area,
-                            obj->m_switchRect,
-                            obj->m_clip,
-                            obj->GetLogicRecord()->GetUserRect1(),
-                            obj->GetLogicRecord()->GetUserRect2(),
+                            object->m_speedX,
+                            object->m_speedY,
+                            object->m_id,
+                            object->m_extent,
+                            object->m_area,
+                            object->m_switchRect,
+                            object->m_clip,
+                            object->GetLogicRecord()->GetUserRect1(),
+                            object->GetLogicRecord()->GetUserRect2(),
                             type == TILEKIND_SWITCH_A_UP || type == TILEKIND_SWITCH_B_UP
                                 || type == TILEKIND_SWITCH_C_UP
                                 || type == TILEKIND_SECRET_SWITCH_UP,
-                            obj->m_damage,
+                            object->m_damage,
                             0
                         )) {
                         MODAL_REPORT_AT(
                             "Bad toggle switch at: x=%d, y=%d",
-                            obj->m_screenX,
-                            obj->m_screenY
+                            object->m_screenX,
+                            object->m_screenY
                         );
                         return 0;
                     }
                     validCount++;
-                    obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 case TILEKIND_SWITCH_B:
                 case TILEKIND_SWITCH_B_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_SWITCH_2,
-                            obj->m_speedX,
-                            obj->m_speedY,
-                            obj->m_id,
-                            obj->m_extent,
-                            obj->m_area,
-                            obj->m_switchRect,
-                            obj->m_clip,
-                            obj->GetLogicRecord()->GetUserRect1(),
-                            obj->GetLogicRecord()->GetUserRect2(),
+                            object->m_speedX,
+                            object->m_speedY,
+                            object->m_id,
+                            object->m_extent,
+                            object->m_area,
+                            object->m_switchRect,
+                            object->m_clip,
+                            object->GetLogicRecord()->GetUserRect1(),
+                            object->GetLogicRecord()->GetUserRect2(),
                             type == TILEKIND_SWITCH_A_UP || type == TILEKIND_SWITCH_B_UP
                                 || type == TILEKIND_SWITCH_C_UP
                                 || type == TILEKIND_SECRET_SWITCH_UP,
-                            obj->m_damage,
+                            object->m_damage,
                             0
                         )) {
                         MODAL_REPORT_AT(
                             "Bad hold switch at: x=%d, y=%d",
-                            obj->m_screenX,
-                            obj->m_screenY
+                            object->m_screenX,
+                            object->m_screenY
                         );
                         return 0;
                     }
                     validCount++;
-                    obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 case TILEKIND_SWITCH_C:
                 case TILEKIND_SWITCH_C_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_SWITCH_5,
-                            obj->m_speedX,
-                            obj->m_speedY,
-                            obj->m_id,
-                            obj->m_extent,
-                            obj->m_area,
-                            obj->m_switchRect,
-                            obj->m_clip,
-                            obj->GetLogicRecord()->GetUserRect1(),
-                            obj->GetLogicRecord()->GetUserRect2(),
+                            object->m_speedX,
+                            object->m_speedY,
+                            object->m_id,
+                            object->m_extent,
+                            object->m_area,
+                            object->m_switchRect,
+                            object->m_clip,
+                            object->GetLogicRecord()->GetUserRect1(),
+                            object->GetLogicRecord()->GetUserRect2(),
                             type == TILEKIND_SWITCH_A_UP || type == TILEKIND_SWITCH_B_UP
                                 || type == TILEKIND_SWITCH_C_UP
                                 || type == TILEKIND_SECRET_SWITCH_UP,
-                            obj->m_damage,
+                            object->m_damage,
                             0
                         )) {
                         MODAL_REPORT_AT(
                             "Bad once-only switch at: x=%d, y=%d",
-                            obj->m_screenX,
-                            obj->m_screenY
+                            object->m_screenX,
+                            object->m_screenY
                         );
                         return 0;
                     }
                     validCount++;
-                    obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 default: {
                     MODAL_REPORT_AT(
                         "Switch on an unknown tile at: x=%d, y=%d",
-                        obj->m_screenX,
-                        obj->m_screenY
+                        object->m_screenX,
+                        object->m_screenY
                     );
                     return 0;
                 }
             }
         } else if (dispatch == TileTrigger) {
-            TileCollisionKind type = LookupTileCollisionAtPixelDirect(
-                m_world->GetLevel(),
-                obj->m_screenX,
-                obj->m_screenY
-            );
+            CGameLevel* level = m_world->GetLevel();
+            PROBE_TILE(level, object->m_screenX, object->m_screenY, type);
             if (type == TILEKIND_GIANT_ROCK) {
 
-                CTileTriggerLogic* hit;
-                i32 col = obj->m_speedX - 1;
-                i32 row = obj->m_speedY - 1;
+                i32 tileX = object->m_speedX - 1;
+                i32 tileY = object->m_speedY - 1;
                 b32 found = false;
-                i32 colOff = col << 8;
-                while (found == false && col < obj->m_speedX + 2) {
-                    row = obj->m_speedY - 1;
-                    while (found == false && row < obj->m_speedY + 2) {
-                        hit = m_tileTriggers->FindLogic(row + colOff, TRIGID_GIANT_ROCK_22);
-                        if (hit != NULL) {
+                while (found == false && tileX < object->m_speedX + 2) {
+                    tileY = object->m_speedY - 1;
+                    while (found == false && tileY < object->m_speedY + 2) {
+                        rock =
+                            m_tileTriggers->FindLogic((tileX << 8) + tileY, TRIGID_GIANT_ROCK_22);
+                        if (rock != NULL) {
                             found = true;
                         }
                         if (found == false) {
-                            row++;
+                            tileY++;
                         }
                     }
                     if (found == false) {
-                        col++;
-                        colOff += 0x100;
+                        tileX++;
                     }
                 }
                 if (found == false) {
-                    MODAL_REPORT_AT("Bad trigger at: x=%d, y=%d", obj->m_screenX, obj->m_screenY);
+                    MODAL_REPORT_AT(
+                        "Bad trigger at: x=%d, y=%d",
+                        object->m_screenX,
+                        object->m_screenY
+                    );
                     return 0;
                 }
-                i32 rel = (obj->m_speedX - col) * 3 - row + obj->m_speedY;
-
-                i32 tcidx = (static_cast<CGiantRockLogic*>(hit))->m_replacementTiles[rel + 4];
-                if (tcidx == 0) {
-                    MODAL_REPORT_AT("Bad trigger at: x=%d, y=%d", obj->m_screenX, obj->m_screenY);
+                i32 cell = (object->m_speedX - tileX) * 3 - tileY + object->m_speedY;
+                i32 tile = (static_cast<CGiantRockLogic*>(rock))->m_replacementTiles[cell + 4];
+                if (tile == 0) {
+                    MODAL_REPORT_AT(
+                        "Bad trigger at: x=%d, y=%d",
+                        object->m_screenX,
+                        object->m_screenY
+                    );
                     return 0;
                 }
                 type = (static_cast<CUniformTileImageSet*>(
-                            m_world->GetLevel()->m_imageSets.GetAt(tcidx)
+                            m_world->GetLevel()->m_imageSets.GetAt(tile)
                         ))
                            ->GetCollisionAt(0, 0);
             } else if (type == TILEKIND_GAUNTLET_ROCK_A || type == TILEKIND_GAUNTLET_ROCK_B
                        || type == TILEKIND_COVERED_POWERUP) {
-
-                CTileTriggerLogic* r =
-                    m_tileTriggers->FindLogic(obj->m_id, TRIGID_COVERED_POWERUP_26);
-                if (r == NULL) {
-                    MODAL_REPORT_AT("Bad trigger at: x=%d, y=%d", obj->m_screenX, obj->m_screenY);
+                CTileTriggerLogic* cover =
+                    m_tileTriggers->FindLogic(object->m_id, TRIGID_COVERED_POWERUP_26);
+                if (cover == NULL) {
+                    MODAL_REPORT_AT(
+                        "Bad trigger at: x=%d, y=%d",
+                        object->m_screenX,
+                        object->m_screenY
+                    );
                     return 0;
                 }
-                i32 tcidx = r->GetTileToken();
-                if (tcidx == 0) {
-                    MODAL_REPORT_AT("Bad trigger at: x=%d, y=%d", obj->m_screenX, obj->m_screenY);
+                i32 tile = cover->GetTileToken();
+                if (tile == 0) {
+                    MODAL_REPORT_AT(
+                        "Bad trigger at: x=%d, y=%d",
+                        object->m_screenX,
+                        object->m_screenY
+                    );
                     return 0;
                 }
                 type = (static_cast<CUniformTileImageSet*>(
-                            m_world->GetLevel()->m_imageSets.GetAt(tcidx)
+                            m_world->GetLevel()->m_imageSets.GetAt(tile)
                         ))
                            ->GetCollisionAt(0, 0);
             }
             if (type >= TILEKIND_TOGGLE_BRIDGE_FIRST && type <= TILEKIND_TOGGLE_BRIDGE_LAST) {
                 if (!m_tileTriggers->AddTrigger(
-                        static_cast<TileCollisionKind>(type),
+                        type,
                         TRIGID_TIME_TRIGGER_23,
-                        obj->m_speedX,
-                        obj->m_speedY,
-                        obj->m_id,
-                        obj->m_extent,
-                        obj->m_area,
-                        obj->m_switchRect,
-                        obj->m_clip,
-                        obj->GetLogicRecord()->GetUserRect1(),
-                        obj->GetLogicRecord()->GetUserRect2(),
+                        object->m_speedX,
+                        object->m_speedY,
+                        object->m_id,
+                        object->m_extent,
+                        object->m_area,
+                        object->m_switchRect,
+                        object->m_clip,
+                        object->GetLogicRecord()->GetUserRect1(),
+                        object->GetLogicRecord()->GetUserRect2(),
                         0,
-                        obj->m_damage,
-                        obj->GetPoints(),
-                        obj->GetHealth()
+                        object->m_damage,
+                        object->GetPoints(),
+                        object->GetHealth()
                     )) {
                     MODAL_REPORT_AT(
                         "Bad toggle-bridge trigger at: x=%d, y=%d",
-                        obj->m_screenX,
-                        obj->m_screenY
+                        object->m_screenX,
+                        object->m_screenY
                     );
                     return 0;
                 }
                 validCount++;
-                obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             } else {
                 if (!m_tileTriggers->AddTrigger(
-                        static_cast<TileCollisionKind>(type),
+                        type,
                         TRIGID_TILE_TRIGGER_21,
-                        obj->m_speedX,
-                        obj->m_speedY,
-                        obj->m_id,
-                        obj->m_extent,
-                        obj->m_area,
-                        obj->m_switchRect,
-                        obj->m_clip,
-                        obj->GetLogicRecord()->GetUserRect1(),
-                        obj->GetLogicRecord()->GetUserRect2(),
-                        obj->GetSmarts(),
-                        obj->m_damage,
-                        obj->GetPoints(),
+                        object->m_speedX,
+                        object->m_speedY,
+                        object->m_id,
+                        object->m_extent,
+                        object->m_area,
+                        object->m_switchRect,
+                        object->m_clip,
+                        object->GetLogicRecord()->GetUserRect1(),
+                        object->GetLogicRecord()->GetUserRect2(),
+                        object->GetSmarts(),
+                        object->m_damage,
+                        object->GetPoints(),
                         0
                     )) {
-                    MODAL_REPORT_AT("Bad trigger at: x=%d, y=%d", obj->m_screenX, obj->m_screenY);
+                    MODAL_REPORT_AT(
+                        "Bad trigger at: x=%d, y=%d",
+                        object->m_screenX,
+                        object->m_screenY
+                    );
                     return 0;
                 }
                 validCount++;
-                obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             }
         } else if (dispatch == TileSecretTrigger) {
-            TileCollisionKind type = LookupTileCollisionAtPixelDirect(
-                m_world->GetLevel(),
-                obj->m_screenX,
-                obj->m_screenY
-            );
+            CGameLevel* level = m_world->GetLevel();
+            PROBE_TILE(level, object->m_screenX, object->m_screenY, type);
             if (!m_tileTriggers->AddTrigger(
                     type,
                     TRIGID_SECRET_TRIGGER_25,
-                    obj->m_speedX,
-                    obj->m_speedY,
-                    obj->m_id,
-                    obj->m_extent,
-                    obj->m_area,
-                    obj->m_switchRect,
-                    obj->m_clip,
-                    obj->GetLogicRecord()->GetUserRect1(),
-                    obj->GetLogicRecord()->GetUserRect2(),
-                    obj->GetSmarts(),
-                    obj->m_damage,
-                    obj->GetPoints(),
+                    object->m_speedX,
+                    object->m_speedY,
+                    object->m_id,
+                    object->m_extent,
+                    object->m_area,
+                    object->m_switchRect,
+                    object->m_clip,
+                    object->GetLogicRecord()->GetUserRect1(),
+                    object->GetLogicRecord()->GetUserRect2(),
+                    object->GetSmarts(),
+                    object->m_damage,
+                    object->GetPoints(),
                     0
                 )) {
                 MODAL_REPORT_AT(
                     "Bad secret trigger at: x=%d, y=%d",
-                    obj->m_screenX,
-                    obj->m_screenY
+                    object->m_screenX,
+                    object->m_screenY
                 );
                 return 0;
             }
             validCount++;
-            obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+            object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         } else if (dispatch == LevelTime) {
-
-            if (m_levelTimer != NULL && m_mgr->GetGameMode() != GAMEMODE_MULTIPLAYER
-                && g_gameReg->GetEasyMode() != false
-                && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                i32 seconds = obj->GetPoints();
-                i32 minutes = obj->GetScore();
-                seconds += seconds;
-                minutes += minutes;
-                if (seconds > 0x3b) {
-                    minutes++;
-                    seconds -= 0x3c;
+            if (m_levelTimer != NULL && m_mgr->GetGameMode() != GAMEMODE_MULTIPLAYER) {
+                i32 minutes = object->GetScore();
+                i32 seconds = object->GetPoints();
+                if (g_gameReg->GetEasyMode() != false
+                    && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+                    minutes += minutes;
+                    seconds += seconds;
+                    if (seconds > 59) {
+                        minutes++;
+                        seconds -= 60;
+                    }
                 }
                 m_levelTimer->SetTime(minutes, seconds);
             }
-            obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+            object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         } else if (dispatch == InGameIcon) {
-            if (obj->GetSmarts() == IDX(PICKUP_MEGAPHONE)) {
-
-                m_statusBar->QueuePickupReward(obj->GetPoints(), obj->GetScore());
+            if (object->GetSmarts() == IDX(PICKUP_MEGAPHONE)) {
+                m_statusBar->QueuePickupReward(object->GetPoints(), object->GetScore());
             }
         } else if (dispatch == GruntCreationPoint) {
-            if (obj->GetSmarts() == g_curPlayer) {
-                Coord* slot = g_coordPool.Pop();
-                slot->m_x = (obj->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
-                slot->m_y = (obj->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
-                m_startMarkers.Add(slot);
+            if (object->GetSmarts() == g_curPlayer) {
+                Coord* marker = g_coordPool.Pop();
+                marker->m_x = (object->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
+                marker->m_y = (object->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
+                m_startMarkers.Add(marker);
             }
         } else if (dispatch == Brickz) {
-
-            CLevelPlane* pl = m_world->GetLevel()->m_mainPlane;
-            i32 tile = pl->m_tileHandles[pl->m_tileRowOffsets[obj->m_speedY] + obj->m_speedX];
-            if (tile >= 0x12f && tile <= 0x149) {
+            CLevelPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
+            i32 tile = mainPlane->m_tileHandles
+                           [mainPlane->m_tileRowOffsets[object->m_speedY] + object->m_speedX];
+            if (tile >= IDX(BRICKTILE_BROWN_1) && tile <= IDX(BRICKTILE_BLACK_3_TOP)) {
                 if (m_tileTriggers->AddBrickz(
                         static_cast<BrickTileId>(tile),
-                        obj->m_speedX,
-                        obj->m_speedY,
-                        obj->m_id,
-                        obj->m_extent
+                        object->m_speedX,
+                        object->m_speedY,
+                        object->m_id,
+                        object->m_extent
                     )
                     == NULL) {
-                    MODAL_REPORT_AT("Bad brickz at: x=%d, y=%d", obj->m_screenX, obj->m_screenY);
+                    MODAL_REPORT_AT(
+                        "Bad brickz at: x=%d, y=%d",
+                        object->m_screenX,
+                        object->m_screenY
+                    );
                     return 0;
                 }
                 validCount++;
-                obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             } else {
-                MODAL_REPORT_AT("Bad brickz at: x=%d, y=%d", obj->m_screenX, obj->m_screenY);
+                MODAL_REPORT_AT("Bad brickz at: x=%d, y=%d", object->m_screenX, object->m_screenY);
                 return 0;
             }
         } else if (dispatch == GruntPuddle) {
-
-            m_mgr->GetTriggerMgr()->AddGruntPuddle(obj, false);
+            m_mgr->GetTriggerMgr()->AddGruntPuddle(object, false);
         } else if (dispatch == GuardPoint) {
-
-            i32 col = obj->m_screenX >> TILE_SHIFT_PX;
-            i32 rowBase = obj->m_screenY >> TILE_SHIFT_PX;
-            for (i32 dy = -1; dy < 2; dy++) {
-                i32 row = rowBase;
-                for (i32 k = 3; k != 0; k--, row++) {
-                    i32 gx = dy + col;
-                    i32 gyy = row - 1;
-                    CGruntzMapMgr* gg = g_gameReg->GetMapMgr();
-                    if (static_cast<u32>(gx) >= gg->GetWidth()
-                        || static_cast<u32>(gyy) >= gg->GetHeight()) {
+            i32 centerX = object->m_screenX >> TILE_SHIFT_PX;
+            i32 centerY = object->m_screenY >> TILE_SHIFT_PX;
+            for (i32 dx = -1; dx < 2; dx++) {
+                i32 x = centerX + dx;
+                for (i32 dy = -1; dy < 2; dy++) {
+                    i32 y = centerY + dy;
+                    CGruntzMapMgr* mapMgr = g_gameReg->GetMapMgr();
+                    if (static_cast<u32>(x) >= mapMgr->GetWidth()
+                        || static_cast<u32>(y) >= mapMgr->GetHeight()) {
                         continue;
                     }
-                    i32 kind = obj->GetSmarts();
-                    i32 bit = 0;
-                    switch (static_cast<PlayerSlot>(kind)) {
+                    i32 flag;
+                    switch (static_cast<PlayerSlot>(object->GetSmarts())) {
                         case PLAYER_SLOT_0:
-                            bit = 0x100000;
+                            flag = 0x100000;
                             break;
                         case PLAYER_SLOT_1:
-                            bit = 0x200000;
+                            flag = 0x200000;
                             break;
                         case PLAYER_SLOT_2:
-                            bit = 0x400000;
+                            flag = 0x400000;
                             break;
                         case PLAYER_SLOT_3:
-                            bit = 0x800000;
+                            flag = 0x800000;
                             break;
                     }
-                    counts[kind]++;
-                    gg = g_gameReg->GetMapMgr();
-                    if (static_cast<u32>(gx) >= gg->GetWidth()
-                        || static_cast<u32>(gyy) >= gg->GetHeight()) {
-                        continue;
+                    guardPointCounts[object->GetSmarts()]++;
+                    mapMgr = g_gameReg->GetMapMgr();
+                    if (static_cast<u32>(x) < mapMgr->GetWidth()
+                        && static_cast<u32>(y) < mapMgr->GetHeight()) {
+                        mapMgr->CellFlagsAtUnchecked(x, y) |= flag;
                     }
-                    gg->CellFlagsAtUnchecked(gx, gyy) |= bit;
                 }
             }
         } else if (dispatch == ToobSpikez) {
-            CGruntzMapMgr* gg = g_gameReg->GetMapMgr();
-            i32 tileX = obj->m_screenX >> TILE_SHIFT_PX;
-            i32 tileY = obj->m_screenY >> TILE_SHIFT_PX;
-            if (static_cast<u32>(tileX) < gg->GetWidth()
-                && static_cast<u32>(tileY) < gg->GetHeight()) {
-                gg->CellFlagsAtUnchecked(tileX, tileY) |= 0x2000000;
+            CGruntzMapMgr* mapMgr = g_gameReg->GetMapMgr();
+            i32 tileX = object->m_screenX >> TILE_SHIFT_PX;
+            i32 tileY = object->m_screenY >> TILE_SHIFT_PX;
+            if (static_cast<u32>(tileX) < mapMgr->GetWidth()
+                && static_cast<u32>(tileY) < mapMgr->GetHeight()) {
+                mapMgr->CellFlagsAtUnchecked(tileX, tileY) |= 0x2000000;
             }
         } else if (dispatch == WarpStonePad) {
             if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-                Coord* slot = g_coordPool.Pop();
-                slot->m_x = obj->m_screenX >> TILE_SHIFT_PX;
-                slot->m_y = obj->m_screenY >> TILE_SHIFT_PX;
-                CPtrArray* cells = &m_placedObjectCells[obj->GetScore()];
-                cells->Add(slot);
+                Coord* cell = g_coordPool.Pop();
+                cell->m_x = object->m_screenX >> TILE_SHIFT_PX;
+                cell->m_y = object->m_screenY >> TILE_SHIFT_PX;
+                m_placedObjectCells[object->GetScore()].Add(cell);
             }
         }
-    } while (pos != NULL);
-
-    // Preserve the dead trace unwind state without conditional-temporary bookkeeping.
-    if (0) {
-        AfxTrace("%s\n", static_cast<LPCTSTR>(CString("ValidateLevelTiles")));
     }
-    return ok;
+    return 1;
 }
 
 RVA(0x000d53a0, 0x19)
