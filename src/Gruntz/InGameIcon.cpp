@@ -82,7 +82,6 @@ i32 ToyPeek(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CToyPeek)
 }
 
-// @early-stop
 RVA(0x00095b10, 0x15f0)
 CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     Coord pos = ScreenPos(m_object);
@@ -352,7 +351,11 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         return;
     }
 
-    g_gameReg->GetMapMgr()->SetObjectIdAt(GetTileX(), GetTileY(), m_object->GetObjectId());
+    g_gameReg->GetMapMgr()->SetObjectIdAt(
+        m_object->GetScreenX() >> TILE_SHIFT_PX,
+        m_object->GetScreenY() >> TILE_SHIFT_PX,
+        m_object->GetObjectId()
+    );
     m_object->Show();
 }
 
