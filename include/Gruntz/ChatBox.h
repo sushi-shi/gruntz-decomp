@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_GRUNTZ_CHATBOXOWNER_H
-#define GRUNTZ_GRUNTZ_CHATBOXOWNER_H
+#ifndef GRUNTZ_CHATBOX_H
+#define GRUNTZ_CHATBOX_H
 
 #include <rva.h>
 
@@ -63,4 +63,4 @@ public:
     CWap* m_world;
 };
 
-#endif // GRUNTZ_GRUNTZ_CHATBOXOWNER_H
+#endif // GRUNTZ_CHATBOX_H

@@ -2,13 +2,12 @@
 
 #include <rva.h>
 
-#include <Gruntz/Dialogs.h>
-
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/ColorTintRef.h>
 #include <Gruntz/CustomMapSelection.h>
+#include <Gruntz/Dialogs.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>

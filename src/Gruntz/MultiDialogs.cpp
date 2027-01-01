@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/LobbyDialogs.h>
+#include <Gruntz/MultiDialogs.h>
 
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/GameRegistry.h>

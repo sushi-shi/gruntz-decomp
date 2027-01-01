@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_GRUNTZ_LOADGAMEMENU_H
-#define GRUNTZ_GRUNTZ_LOADGAMEMENU_H
+#ifndef GRUNTZ_LOADGAMEDIALOG_H
+#define GRUNTZ_LOADGAMEDIALOG_H
 
 #include <Ints.h>
 
@@ -19,4 +19,4 @@ void Load_InitSlot(
 );
 b32 Load_OnCommand(HWND hDlg, u32 command, CSaveMgr* saveGame);
 
-#endif // GRUNTZ_GRUNTZ_LOADGAMEMENU_H
+#endif // GRUNTZ_LOADGAMEDIALOG_H

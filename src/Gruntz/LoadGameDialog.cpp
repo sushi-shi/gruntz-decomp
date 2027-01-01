@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/LoadGameMenu.h>
+#include <Gruntz/LoadGameDialog.h>
 
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>

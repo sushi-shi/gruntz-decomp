@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/BattlezMapConfig.h>
-
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
 #include <DDrawMgr/DynamicMgr.h>
@@ -13,6 +11,7 @@
 #include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/BattlezGruntInline.h>
 #include <Gruntz/BattlezIntervalMs.h>
+#include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BattlezRouteInline.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/BattlezTask.h>

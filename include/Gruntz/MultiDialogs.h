@@ -1,5 +1,5 @@
-#ifndef NET_LOBBYDIALOGS_H
-#define NET_LOBBYDIALOGS_H
+#ifndef GRUNTZ_MULTIDIALOGS_H
+#define GRUNTZ_MULTIDIALOGS_H
 
 #include <rva.h>
 
@@ -45,4 +45,4 @@ void Multi_DropInDlg_UpdateButtons(HWND hDlg, CMulti* multi);
 void Multi_Dlg_OnSend(HWND hDlg, CMulti* multi);
 void Multi_Dlg_OnTimer(HWND hDlg, CMulti* multi);
 
-#endif // NET_LOBBYDIALOGS_H
+#endif // GRUNTZ_MULTIDIALOGS_H

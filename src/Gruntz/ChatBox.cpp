@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/ChatBoxOwner.h>
+#include <Gruntz/ChatBox.h>
 
 #include <ButeMgr/ButeMgr.h>
 #include <CryptMgr/BitStreamBlowfish.h>

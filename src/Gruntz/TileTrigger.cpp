@@ -2,6 +2,8 @@
 
 #include <rva.h>
 
+#include <Gruntz/TileTrigger.h>
+
 #include <DDrawMgr/AniAdvance.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
 #include <Enums.h>
@@ -39,7 +41,6 @@
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpriteStateFlags.h>
-#include <Gruntz/TileTrigger.h>
 #include <Gruntz/TileTriggerSwitch.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TileTriggerTransition.h>

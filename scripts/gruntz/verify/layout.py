@@ -450,7 +450,8 @@ def harvest(rebuild: bool = False, jobs: int | None = None,
             processes=jobs or min(os.cpu_count() or 4, 16),
             failed=lambda result: result[2],
             modules=("verify/layout.py", "tool/clang.py", "core/msvc_names.py"))
-        for unit, vars_, err in scanned:
+        # A kept result names the unit as it was called when the store took it.
+        for (unit, _src, _flags), (_called, vars_, err) in zip(todo, scanned):
             if err:
                 problems.append(err)
             out_units[unit] = {
