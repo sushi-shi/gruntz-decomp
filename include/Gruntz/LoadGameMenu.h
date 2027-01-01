@@ -3,7 +3,7 @@
 
 #include <Ints.h>
 
-BOOL CALLBACK GruntzLoadGameDlgProc(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK SaveMgr_LoadDlg(HWND, UINT, WPARAM, LPARAM);
 
 struct SaveSlot;
 class CSaveMgr;

@@ -21,10 +21,10 @@ public:
     CImageSetRegistry(CWap* owner) : CWapObj(owner, 0, 0, CWapObj::NO_SEED) {}
 
     virtual ~CImageSetRegistry() OVERRIDE;
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
     virtual i32 IsReady() OVERRIDE;
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual CImage*
     CreateBlankFrameByKey(i32 width, i32 height, const char* key, i32 index, i32 keyed);

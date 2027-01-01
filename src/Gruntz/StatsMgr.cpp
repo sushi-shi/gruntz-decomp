@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/GameStats.h>
+#include <Gruntz/StatsMgr.h>
 
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -18,19 +18,19 @@ DATA(0x001eab40)
 const float g_zeroF = 0.0f;
 
 RVA(0x000fc9c0, 0x17)
-i32 CGameStats::ResetWithLevelRecords(QuestLevelStats* levelRecords) {
+i32 CStatsMgr::ResetWithLevelRecords(QuestLevelStats* levelRecords) {
     Reset();
     m_levelRecords = levelRecords;
     return 1;
 }
 
 RVA(0x000fc9f0, 0x5)
-CGameStats::~CGameStats() {
+void CStatsMgr::Term() {
     Reset();
 }
 
 RVA(0x000fca10, 0x8a)
-void CGameStats::Reset() {
+void CStatsMgr::Reset() {
     m_levelNumber = 0;
     m_isCustomLevel = false;
     m_currentAreaComplete = false;
@@ -48,7 +48,7 @@ void CGameStats::Reset() {
     m_powerupzAvailable = 0;
     m_secretsAvailable = 0;
     m_coinsAvailable = 0;
-    ClearKills();
+    ResetKillz();
     ClearFlagCaptures();
     i32 i;
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
@@ -77,7 +77,7 @@ void CGameStats::Reset() {
 }
 
 RVA(0x000fcad0, 0x53)
-void CGameStats::SetLevelNumber(i32 levelNumber) {
+void CStatsMgr::SetLevel(i32 levelNumber) {
     m_levelNumber = levelNumber;
     if (levelNumber > 0x24) {
         m_currentAreaComplete = false;
@@ -94,7 +94,7 @@ void CGameStats::SetLevelNumber(i32 levelNumber) {
 }
 
 RVA(0x000fcb50, 0x2b)
-void CGameStats::RecordFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerIndex) {
+void CStatsMgr::RecordFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerIndex) {
     if (capturingPlayerIndex >= 0 && capturingPlayerIndex <= PLAYER_SLOT_COUNT
         && flagOwnerPlayerIndex >= 0 && flagOwnerPlayerIndex <= PLAYER_SLOT_COUNT) {
         m_flagCapturesByPlayer[capturingPlayerIndex][flagOwnerPlayerIndex] = 1;
@@ -102,14 +102,14 @@ void CGameStats::RecordFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayer
 }
 
 RVA(0x000fcb90, 0x12)
-void CGameStats::ClearFlagCaptures() {
+void CStatsMgr::ClearFlagCaptures() {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT * PLAYER_SLOT_COUNT; i++) {
         (&m_flagCapturesByPlayer[0][0])[i] = 0;
     }
 }
 
 RVA(0x000fcbc0, 0x3a)
-i32 CGameStats::CountAllFlagCaptures(i32 validatedPlayerIndex) {
+i32 CStatsMgr::CountAllFlagCaptures(i32 validatedPlayerIndex) {
     if (validatedPlayerIndex < 0 || validatedPlayerIndex > PLAYER_SLOT_COUNT) {
         return 0;
     }
@@ -124,7 +124,7 @@ i32 CGameStats::CountAllFlagCaptures(i32 validatedPlayerIndex) {
 }
 
 RVA(0x000fcc10, 0x2f)
-i32 CGameStats::GetFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerIndex) {
+i32 CStatsMgr::GetFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerIndex) {
     if (capturingPlayerIndex >= 0 && capturingPlayerIndex <= PLAYER_SLOT_COUNT
         && flagOwnerPlayerIndex >= 0 && flagOwnerPlayerIndex <= PLAYER_SLOT_COUNT) {
         return m_flagCapturesByPlayer[capturingPlayerIndex][flagOwnerPlayerIndex];
@@ -133,7 +133,7 @@ i32 CGameStats::GetFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerInde
 }
 
 RVA(0x000fcc50, 0x2a)
-void CGameStats::RecordKill(i32 killerPlayerIndex, i32 victimPlayerIndex) {
+void CStatsMgr::IncreaseKillz(i32 killerPlayerIndex, i32 victimPlayerIndex) {
     if (killerPlayerIndex >= 0 && killerPlayerIndex <= PLAYER_SLOT_COUNT && victimPlayerIndex >= 0
         && victimPlayerIndex <= PLAYER_SLOT_COUNT && killerPlayerIndex != victimPlayerIndex) {
         m_killsByPlayer[killerPlayerIndex][victimPlayerIndex]++;
@@ -141,14 +141,14 @@ void CGameStats::RecordKill(i32 killerPlayerIndex, i32 victimPlayerIndex) {
 }
 
 RVA(0x000fcc90, 0xf)
-void CGameStats::ClearKills() {
+void CStatsMgr::ResetKillz() {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT * PLAYER_SLOT_COUNT; i++) {
         (&m_killsByPlayer[0][0])[i] = 0;
     }
 }
 
 RVA(0x000fccb0, 0x21)
-i32 CGameStats::CountKillsForPlayer(i32 playerIndex) {
+i32 CStatsMgr::GetKillz(i32 playerIndex) {
     i32 sum = 0;
     i32* kills = m_killsByPlayer[playerIndex];
     for (i32 opponentIndex = 0; opponentIndex < PLAYER_SLOT_COUNT; opponentIndex++) {
@@ -158,7 +158,7 @@ i32 CGameStats::CountKillsForPlayer(i32 playerIndex) {
 }
 
 RVA(0x000fccf0, 0x57)
-i32 CGameStats::IsCampaignPerfect() {
+i32 CStatsMgr::IsGamePerfect() {
     i32 levelIndex = 0;
     QuestLevelStats* levelStats = m_levelRecords;
     for (; levelIndex < 0x20; levelIndex++, levelStats++) {
@@ -188,7 +188,7 @@ i32 CGameStats::IsCampaignPerfect() {
 }
 
 RVA(0x000fcd70, 0x61)
-i32 CGameStats::IsCurrentLevelPerfect(i32 unused) {
+i32 CStatsMgr::IsLevelPerfect(i32 unused) {
     if (m_warpLetterFound == false) {
         return 0;
     }
@@ -208,7 +208,7 @@ i32 CGameStats::IsCurrentLevelPerfect(i32 unused) {
 }
 
 RVA(0x000fce00, 0x56)
-float CGameStats::CurrentAreaCoinRatio() {
+float CStatsMgr::CurrentAreaCoinRatio() {
     float availableCoins = g_zeroF;
     float collectedCoins = g_zeroF;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
@@ -223,7 +223,7 @@ float CGameStats::CurrentAreaCoinRatio() {
 }
 
 RVA(0x000fce80, 0x32)
-i32 CGameStats::CurrentAreaHasAllWarpLetters() {
+i32 CStatsMgr::GotAllWarpLetters() {
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = 0; i < 4; i++) {
         if (m_levelRecords[areaFirstIndex + i].m_warpLetterFound == false) {
@@ -234,7 +234,7 @@ i32 CGameStats::CurrentAreaHasAllWarpLetters() {
 }
 
 RVA(0x000fced0, 0x31)
-i32 CGameStats::CurrentAreaHasWarpLetter(i32 letterIndex) {
+i32 CStatsMgr::GotWarpLetter(i32 letterIndex) {
     i32 levelIndex = letterIndex + (m_levelNumber - 1) / 4 * 4;
     if (levelIndex == m_levelNumber - 1) {
         return m_warpLetterFound;
@@ -244,7 +244,7 @@ i32 CGameStats::CurrentAreaHasWarpLetter(i32 letterIndex) {
 }
 
 RVA(0x000fcf20, 0x37)
-i32 CGameStats::SumToyzCollectedForCurrentArea() {
+i32 CStatsMgr::GetToyzArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -254,7 +254,7 @@ i32 CGameStats::SumToyzCollectedForCurrentArea() {
 }
 
 RVA(0x000fcf70, 0x37)
-i32 CGameStats::SumToyzAvailableForCurrentArea() {
+i32 CStatsMgr::GetPossibleToyzArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -264,7 +264,7 @@ i32 CGameStats::SumToyzAvailableForCurrentArea() {
 }
 
 RVA(0x000fcfc0, 0x37)
-i32 CGameStats::SumToolzCollectedForCurrentArea() {
+i32 CStatsMgr::GetToolzArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -274,7 +274,7 @@ i32 CGameStats::SumToolzCollectedForCurrentArea() {
 }
 
 RVA(0x000fd010, 0x37)
-i32 CGameStats::SumToolzAvailableForCurrentArea() {
+i32 CStatsMgr::GetPossibleToolzArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -284,7 +284,7 @@ i32 CGameStats::SumToolzAvailableForCurrentArea() {
 }
 
 RVA(0x000fd060, 0x37)
-i32 CGameStats::SumPowerupzCollectedForCurrentArea() {
+i32 CStatsMgr::GetPowerupzArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -294,7 +294,7 @@ i32 CGameStats::SumPowerupzCollectedForCurrentArea() {
 }
 
 RVA(0x000fd0b0, 0x37)
-i32 CGameStats::SumPowerupzAvailableForCurrentArea() {
+i32 CStatsMgr::GetPossiblePowerupzArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -304,7 +304,7 @@ i32 CGameStats::SumPowerupzAvailableForCurrentArea() {
 }
 
 RVA(0x000fd100, 0x37)
-i32 CGameStats::SumSecretsFoundForCurrentArea() {
+i32 CStatsMgr::GetSecretzArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -314,7 +314,7 @@ i32 CGameStats::SumSecretsFoundForCurrentArea() {
 }
 
 RVA(0x000fd150, 0x37)
-i32 CGameStats::SumSecretsAvailableForCurrentArea() {
+i32 CStatsMgr::GetPossibleSecretzArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -324,7 +324,7 @@ i32 CGameStats::SumSecretsAvailableForCurrentArea() {
 }
 
 RVA(0x000fd1a0, 0x37)
-i32 CGameStats::SumCoinsCollectedForCurrentArea() {
+i32 CStatsMgr::GetCoinzArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -334,7 +334,7 @@ i32 CGameStats::SumCoinsCollectedForCurrentArea() {
 }
 
 RVA(0x000fd1f0, 0x37)
-i32 CGameStats::SumCoinsAvailableForCurrentArea() {
+i32 CStatsMgr::GetPossibleCoinzArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -344,7 +344,7 @@ i32 CGameStats::SumCoinsAvailableForCurrentArea() {
 }
 
 RVA(0x000fd240, 0x37)
-i32 CGameStats::SumGruntzLostForCurrentArea() {
+i32 CStatsMgr::GetDeathzArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -354,7 +354,7 @@ i32 CGameStats::SumGruntzLostForCurrentArea() {
 }
 
 RVA(0x000fd290, 0x37)
-i32 CGameStats::SumGruntzExitedForCurrentArea() {
+i32 CStatsMgr::SumGruntzExitedForCurrentArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -364,7 +364,7 @@ i32 CGameStats::SumGruntzExitedForCurrentArea() {
 }
 
 RVA(0x000fd2e0, 0x37)
-i32 CGameStats::SumElapsedTimeForCurrentArea() {
+i32 CStatsMgr::SumElapsedTimeForCurrentArea() {
     i32 sum = 0;
     i32 areaFirstIndex = (m_levelNumber - 1) / 4 * 4;
     for (i32 i = areaFirstIndex; i < areaFirstIndex + 4; i++) {
@@ -374,7 +374,7 @@ i32 CGameStats::SumElapsedTimeForCurrentArea() {
 }
 
 RVA(0x000fd330, 0x84)
-void CGameStats::UpdateLevelRecord(i32 levelNumber, b32 writeAvailableCounts) {
+void CStatsMgr::UpdateLevelStats(i32 levelNumber, b32 writeAvailableCounts) {
     QuestLevelStats* levelStats = &m_levelRecords[levelNumber - 1];
     if (writeAvailableCounts == false) {
         levelStats->m_completed = true;
@@ -399,7 +399,7 @@ void CGameStats::UpdateLevelRecord(i32 levelNumber, b32 writeAvailableCounts) {
 
 // @early-stop
 RVA(0x000fd3f0, 0x425)
-i32 CGameStats::Serialize(CArchiver* s, SerialMode mode, LogicTypeId typeId, i32 payload) {
+i32 CStatsMgr::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) {
     i32 i;
     i32 r;
     i32 c;

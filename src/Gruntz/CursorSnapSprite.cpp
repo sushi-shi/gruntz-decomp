@@ -48,14 +48,14 @@ void CCursorSnapSprite::ProcessState(u32 id) {
 }
 
 RVA(0x0003a710, 0x18d)
-void RegisterCursorSnapActions() {
+void CCursorSnapSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CCursorSnapSprite>::s_table[id] =
-        static_cast<CActHandler>(&CCursorSnapSprite::AdvanceAnim);
+        static_cast<CActHandler>(&CCursorSnapSprite::Idle);
 }
 
 RVA(0x0003a910, 0x17)
-i32 CCursorSnapSprite::AdvanceAnim() {
+i32 CCursorSnapSprite::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     return 0;
 }

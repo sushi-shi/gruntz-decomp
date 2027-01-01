@@ -44,8 +44,8 @@ public:
     class CRezItm* SelectVoiceVariant(i32 voiceGroup);
     BOOL BuildVoiceGroups();
 
-    CResourceNameList* GetVoiceGroup(i32 index) const {
-        return static_cast<CResourceNameList*>(m_voiceGroups.GetAt(index));
+    CSetList* GetVoiceGroup(i32 index) const {
+        return static_cast<CSetList*>(m_voiceGroups.GetAt(index));
     }
 
     BOOL
@@ -61,7 +61,7 @@ public:
     );
 
     i32 PlayVoice(i32 sourceObjectId, i32 voiceGroup, i32 variantIndex, i32 priority, i32 percent);
-    CResourceNameList* BuildVoiceGroup(i32 voiceGroup);
+    CSetList* BuildVoiceGroup(i32 voiceGroup);
     i32 IsAnyVoicePlaying();
     i32 IsVoicePlaying(i32 slotIndex);
     void StopVoice(i32 sourceObjectId);

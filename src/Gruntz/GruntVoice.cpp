@@ -65,7 +65,7 @@ struct CString;
 RVA(0x00119320, 0x15)
 void ButeParseErrorSink(const char* msg) {
     if (g_gameReg) {
-        g_gameReg->ShowModalMessage(msg);
+        g_gameReg->DisplayMessage(msg);
     }
 }
 
@@ -124,7 +124,7 @@ void CGruntVoice::ProcessState(u32 actionId) {
 }
 
 RVA(0x00119fa0, 0x2ac)
-void RegisterGruntVoiceActions() {
+void CGruntVoice::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CGruntVoice>::s_table[id] = static_cast<CActHandler>(&CGruntVoice::Idle);
 
@@ -148,11 +148,11 @@ RVA(0x0011a500, 0x18d)
 void CVoiceTrigger::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CVoiceTrigger>::s_table[id] =
-        static_cast<i32 (CUserLogic::*)()>(&CVoiceTrigger::Tick);
+        static_cast<i32 (CUserLogic::*)()>(&CVoiceTrigger::Idle);
 }
 
 RVA(0x0011a700, 0xae)
-i32 CVoiceTrigger::Tick() {
+i32 CVoiceTrigger::Idle() {
     i32 playerIndex, unitIndex;
     CGrunt* hit = g_gameReg->GetTriggerMgr()->FindGruntInArea(
         m_object->m_screenX,

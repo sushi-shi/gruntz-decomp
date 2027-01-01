@@ -83,7 +83,7 @@ public:
         return m_shadeMode;
     }
     inline void ResetDrawFill();
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
     RVA(0x00154a80, 0x13)
     virtual void Unload() OVERRIDE {
         m_screenX = COORD_UNSET;

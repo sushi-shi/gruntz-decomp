@@ -1136,8 +1136,8 @@ pch = "gruntz"
 
 
 [[unit]]
-unit = "lightfxmgr"
-source = "src/Gruntz/LightFxMgr.cpp"
+unit = "lightmgr"
+source = "src/Gruntz/LightMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1171,8 +1171,8 @@ source = "src/DDrawMgr/ShadeTableCache.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "gamestats"
-source = "src/Gruntz/GameStats.cpp"
+unit = "statsmgr"
+source = "src/Gruntz/StatsMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1510,8 +1510,8 @@ source = "src/DDrawMgr/DDrawWorkerHost.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "latencylist"
-source = "src/Gruntz/LatencyList.cpp"
+unit = "conmgr"
+source = "src/Gruntz/ConMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

@@ -48,7 +48,7 @@ public:
 
     b32 Draw(CVirtPage* target);
 
-    i32 UnusedQuery(i32);
+    i32 Update(unsigned long);
 
     i32 m_originX;
     i32 m_originY;

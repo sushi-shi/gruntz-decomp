@@ -832,7 +832,7 @@ void CLevelPlane::UpdateActiveRegionSizes() {
 // @early-stop
 RVA(0x00163510, 0x156)
 i32 CLevelPlane::ValidateTiles(char* errOut) {
-    if (IsLoaded() == 0) {
+    if (IsValid() == 0) {
         return 0;
     }
 

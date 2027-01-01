@@ -21,6 +21,7 @@ GZ_ENUM_END(TeleporterKind)
 
 class CTeleporter : public CUserLogic, public CWapX {
 public:
+    static void BuildStateMap();
     CTeleporter() {}
     CTeleporter(CDynamic* obj);
 

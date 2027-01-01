@@ -16,11 +16,11 @@ public:
     CDDrawPaletteRegistry(CWap* owner) : CWapObj(owner, 0, 0) {
         m_activePalette = NULL;
     }
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
     virtual i32 IsReady() OVERRIDE;
     virtual void Unload() OVERRIDE;
 
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
     virtual CDDrawPaletteResource* LoadPaletteFromSource(CRezItm* src, const char* key, i32 flags);
 
     virtual CDDrawPaletteResource* CreatePaletteFromRgb(u8* data, const char* key, i32 flags);

@@ -18,12 +18,12 @@ public:
 
     virtual ~CTransientDrawList() OVERRIDE;
 
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
 
     virtual i32 IsReady() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual CTransientPixel* AddPixel(i32 x, i32 y, i32 pixelValue);
     virtual CTransientImage*

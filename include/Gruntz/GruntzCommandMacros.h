@@ -73,7 +73,7 @@
     {                                                                                              \
         m_gameMode = GAMEMODE_QUESTZ;                                                              \
         m_strWorldFile.Empty();                                                                    \
-        if (!LoadLevel(level, false, 1)) {                                                         \
+        if (!SetGameLevel(level, false, 1)) {                                                      \
             ReportError(IDX(IDS_SET_GAME_STATE), errorDetail);                                     \
         }                                                                                          \
         return true;                                                                               \

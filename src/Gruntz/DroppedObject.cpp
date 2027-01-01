@@ -30,7 +30,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LightFxColor.h>
-#include <Gruntz/LightFxMgr.h>
+#include <Gruntz/LightMgr.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
@@ -132,11 +132,11 @@ void CObjectDropper::ProcessState(u32 id) {
 RVA(0x000c60e0, 0x18d)
 void CObjectDropper::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CObjectDropper>::s_table[id] = static_cast<CActHandler>(&CObjectDropper::Update);
+    CActRegPool<CObjectDropper>::s_table[id] = static_cast<CActHandler>(&CObjectDropper::Idle);
 }
 
 RVA(0x000c62e0, 0x2dd)
-i32 CObjectDropper::Update() {
+i32 CObjectDropper::Idle() {
     if (m_dropTiming.Expired()
         && (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ)) {
         CSprite* object = m_object;
@@ -425,11 +425,11 @@ RVA(0x000c78b0, 0x18d)
 void CDroppedObjectShadow::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CDroppedObjectShadow>::s_table[id] =
-        static_cast<CActHandler>(&CDroppedObjectShadow::Advance);
+        static_cast<CActHandler>(&CDroppedObjectShadow::Idle);
 }
 
 RVA(0x000c7ab0, 0x67)
-i32 CDroppedObjectShadow::Advance() {
+i32 CDroppedObjectShadow::Idle() {
     i32 event = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (event == ANIM_EVENT_EFFECT_FRAME) {
         g_gameReg->World()->ChildGroup()->CreateSprite(

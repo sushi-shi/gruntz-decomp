@@ -48,11 +48,11 @@ RVA(0x0010c610, 0x18d)
 void CStatusBarSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     (CActRegPool<CStatusBarSprite>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CStatusBarSprite::AdvanceAnim);
+        static_cast<i32 (CUserLogic::*)()>(&CStatusBarSprite::Idle);
 }
 
 RVA(0x0010c810, 0x17)
-i32 CStatusBarSprite::AdvanceAnim() {
+i32 CStatusBarSprite::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     return 0;
 }

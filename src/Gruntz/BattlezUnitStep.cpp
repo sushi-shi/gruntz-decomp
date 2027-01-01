@@ -29,7 +29,7 @@ i32 g_battlezRouteBlockedMask =
 DATA(0x0022b7ec)
 i32 g_battlezRoutePassableMask;
 
-inline CGrunt* CBattlezAiController::FindNearbyEnemy(CGrunt* unit) {
+inline CGrunt* CCompConAI::FindNearbyEnemy(CGrunt* unit) {
     i32 width = m_tileGrid->GetWidth();
     i32 height = m_tileGrid->GetHeight();
     Coord searchTile;
@@ -44,7 +44,7 @@ inline CGrunt* CBattlezAiController::FindNearbyEnemy(CGrunt* unit) {
 }
 
 RVA(0x00031610, 0x501)
-b32 CBattlezAiController::PursueNearbyEnemy(CGrunt* unit) {
+b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
     if (unit->CoordsEmpty()) {
         if (unit->GetAiState() != AISTATE_ATTACK) {
             CGrunt* candidateTarget = FindNearbyEnemy(unit);
@@ -169,7 +169,7 @@ Coord CGrunt::GetTilePos() {
 }
 
 RVA(0x00031ca0, 0x2f2)
-b32 CBattlezAiController::TrackAssignedEnemy(CGrunt* unit) {
+b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
     if (unit->ArrivalCell().m_x == -1 || unit->ArrivalCell().m_y == -1) {
         RESUME_GRUNT_BATTLEZ_ADVANCE(unit);
         return true;
@@ -201,7 +201,7 @@ b32 CBattlezAiController::TrackAssignedEnemy(CGrunt* unit) {
 }
 
 RVA(0x00032060, 0x7bd)
-b32 CBattlezAiController::AdvanceToEnemyBase(CGrunt* unit) {
+b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
     i32 aiState = unit->GetAiState();
     if (aiState == AISTATE_RETURN) {
         return true;
@@ -235,7 +235,7 @@ b32 CBattlezAiController::AdvanceToEnemyBase(CGrunt* unit) {
         }
     }
     targetPlayerIndex = unit->GetBattlezTargetPlayerIndex();
-    CBattlezAiController* opponent = m_game->GetPlayer(targetPlayerIndex).GetBattlezAiController();
+    CCompConAI* opponent = m_game->GetPlayer(targetPlayerIndex).GetBattlezAiController();
     Coord baseTile = opponent->GetBaseTile();
     if (unit->CoordsEmpty()) {
         switch (unit->GetAiState()) {

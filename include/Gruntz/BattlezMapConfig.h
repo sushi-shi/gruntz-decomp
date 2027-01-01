@@ -19,26 +19,26 @@ class CGrunt;
 class CGruntzMgr;
 class CPlay;
 
-class CBattlezAiController {
+class CCompConAI {
 public:
     const Coord& GetBaseTile() const {
         return m_baseTile;
     }
 
-    b32 LoadConfig(CGruntzMgr* mgr, i32 playerIndex, BattlezDifficulty difficulty);
+    b32 Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty);
 
-    CBattlezAiController();
-    ~CBattlezAiController();
-    void FreeArrays();
-    b32 SpawnInitialGrunts();
+    CCompConAI();
+    ~CCompConAI();
+    void Term();
+    b32 AddGruntz();
     void Deactivate();
     b32 EnterDefenderMode(CGrunt* unit, PickupType tool);
     b32 PathCrossesSwitch(CGrunt* unit);
     b32 IsCoordOccupied(CGrunt* selfUnit, i32 tileX, i32 tileY);
-    b32 SerializeState(CArchiver* ar, SerialMode mode, LogicTypeId, i32);
+    b32 Archive(CArchiver* ar, i32 mode, u32, long);
     b32 PathToNearbyUnit(CGrunt* unit);
-    b32 Serialize(CArchiver* ar);
-    b32 Deserialize(CArchiver* ar);
+    b32 Save(CArchiver* ar);
+    b32 Load(CArchiver* ar);
     b32 ClaimCellFromRow(i32 intruderPlayer, i32 intruderUnit, i32 tileX, i32 tileY);
     b32 TryResurrectGruntAt(i32 tileX, i32 tileY);
     b32 RouteToNearestGooPuddle(CGrunt* unit);
@@ -73,7 +73,7 @@ public:
     b32 AcceptAlways(CGrunt* unit);
     b32 CheckQueuedSpawnTile(CGrunt* unit);
     b32 SendSpyToEnemyBase(CGrunt* unit);
-    b32 UpdateUnits();
+    b32 UpdateAllGruntz();
     b32 RepathAroundBlockedTiles(CGrunt* unit);
     CGrunt* FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH);
     CGrunt* FindNearbyEnemy(CGrunt* unit);

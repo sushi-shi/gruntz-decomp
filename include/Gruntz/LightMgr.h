@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_GRUNTZ_LIGHTFXMGR_H
-#define GRUNTZ_GRUNTZ_LIGHTFXMGR_H
+#ifndef GRUNTZ_GRUNTZ_LIGHTMGR_H
+#define GRUNTZ_GRUNTZ_LIGHTMGR_H
 
 #include <rva.h>
 
@@ -19,14 +19,14 @@ struct CGameRegistry;
 class CWap;
 class CImageSet;
 
-class CLightFxMgr {
+class CLightMgr {
 public:
-    CLightFxMgr();
-    ~CLightFxMgr();
+    CLightMgr();
+    ~CLightMgr();
 
-    i32 Init(class CGruntzMgr* gameMgr, class CGruntzMgr* owner);
+    i32 Init(class CGruntzMgr* gameMgr, unsigned long owner);
 
-    void Reset();
+    void Term();
 
     i32 ApplyShadeTable(CImageSet* imageSet, i32 tableIndex, ShadeMode mode);
 
@@ -34,7 +34,8 @@ public:
         return m_tables[tableIndex];
     }
 
-    class CGruntzMgr* m_owner;
+    // @identity-TODO: a number (the second parameter of Init is an unsigned long); callers pass 0.
+    unsigned long m_owner;
     class CGruntzMgr* m_gameMgr;
     CWap* m_world;
 
@@ -43,7 +44,7 @@ public:
     CShadeTable* m_tables[10];
 };
 
-inline CLightFxMgr::CLightFxMgr() {
+inline CLightMgr::CLightMgr() {
     m_gameMgr = NULL;
     m_world = NULL;
     m_cache = NULL;
@@ -51,10 +52,10 @@ inline CLightFxMgr::CLightFxMgr() {
     memset(m_tables, 0, sizeof(m_tables));
 }
 
-inline CLightFxMgr::~CLightFxMgr() {
-    Reset();
+inline CLightMgr::~CLightMgr() {
+    Term();
 }
 
 void SetShadeDescr(CShadeTable* v, ShadeMode mode);
 
-#endif // GRUNTZ_GRUNTZ_LIGHTFXMGR_H
+#endif // GRUNTZ_GRUNTZ_LIGHTMGR_H

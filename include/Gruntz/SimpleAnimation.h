@@ -11,6 +11,7 @@
 
 class CSimpleAnimation : public CUserLogic, public CWapX {
 public:
+    static void BuildStateMap();
     RVA(0x0000f910, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_SIMPLEANIMATION;

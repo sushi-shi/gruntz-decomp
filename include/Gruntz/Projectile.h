@@ -38,9 +38,9 @@ public:
     );
 
     virtual void ProcessState(u32 id) OVERRIDE;
-    static void RegisterType();
+    static void BuildStateMap();
 
-    i32 AdvanceAnimationAndDeleteWhenComplete();
+    i32 Idle();
     void ScanTargets(b32 returned);
     b32 LaunchSound(const char* key);
     void StopSound();

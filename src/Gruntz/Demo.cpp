@@ -76,7 +76,7 @@ b32 CDemo::SetupDemoActors() {
 }
 
 RVA(0x0003c0e0, 0xfb)
-b32 CDemo::LoadLevelWorld(b32 reload) {
+b32 CDemo::LoadWorld(b32 reload) {
     m_world->GetLevel()->ReleaseChildren();
     CString key;
     key.Format("WORLDZ\\LEVEL%i", 1);

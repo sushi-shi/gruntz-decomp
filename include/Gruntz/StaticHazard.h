@@ -23,7 +23,7 @@ public:
     CStaticHazard() {}
     CStaticHazard(CDynamic* obj);
     static void BuildStateMap();
-    i32 UpdateIdleState();
+    i32 Idle();
     i32 UpdateActiveState();
     virtual void ProcessState(u32 id) OVERRIDE;
 

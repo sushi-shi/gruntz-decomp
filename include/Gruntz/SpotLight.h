@@ -20,6 +20,7 @@ GZ_ENUM_CONST_END(SpotLightDirection)
 
 class CSpotLight : public CUserLogic, public CWapX {
 public:
+    static void BuildStateMap();
     virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
 
     RVA(0x00012ff0, 0x6)
@@ -33,7 +34,7 @@ public:
 
     virtual void ProcessState(u32 id) OVERRIDE;
 
-    i32 UpdateSwinging();
+    i32 Idle();
     i32 UpdateHolding();
 
     double m_orbitAngularVelocity;

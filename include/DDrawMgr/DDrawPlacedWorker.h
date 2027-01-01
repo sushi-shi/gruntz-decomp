@@ -23,9 +23,9 @@ public:
         m_dirty.Reset();
     }
 
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual i32 SetPosition(i32 x, i32 y) OVERRIDE;
 
@@ -58,9 +58,9 @@ public:
 struct CTransientPixel : public CTransientDrawItem {
     virtual ~CTransientPixel() OVERRIDE;
 
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual void Render(CVirtPage* backBuffer, CVirtPage* overlay) OVERRIDE;
     CTransientPixel() {}

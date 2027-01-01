@@ -23,7 +23,6 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
-#include <Gruntz/GameStats.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelPreview.h>
@@ -39,6 +38,7 @@
 #include <Gruntz/SoundState.h>
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/State.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/String.h>
 #include <Gruntz/WinMain.h>
 #include <Gruntz/WwdGameReg.h>
@@ -170,7 +170,7 @@ b32 CMenuState::OnEnter(i32 previousState) {
         if (m_stateResources == NULL) {
             return false;
         }
-        if (!LoadTitlePage(titleName, 0, 0, 1, 0, false)) {
+        if (!LoadScreen(titleName, 0, 0, 1, 0, false)) {
             m_stateResources = menuResources;
             return false;
         }
@@ -320,7 +320,7 @@ b32 CMenuState::OnRebuild() {
     if (m_stateResources == NULL) {
         return false;
     }
-    if (!LoadTitlePage(titleName, 0, 0, 1, 0, false)) {
+    if (!LoadScreen(titleName, 0, 0, 1, 0, false)) {
         m_stateResources = menuResources;
         return false;
     }

@@ -105,8 +105,8 @@ void CTriggerMgr::Term() {
 }
 
 RVA(0x00115f60, 0x300)
-CTileTriggerSwitchLogic* CTriggerMgr::AddSwitchLogic(
-    TrigLogicId logicType,
+CTileTriggerSwitchLogic* CTriggerMgr::AddTriggerSwitch(
+    i32 logicType,
     i32 tileX,
     i32 tileY,
     i32 cellKey,
@@ -118,7 +118,7 @@ CTileTriggerSwitchLogic* CTriggerMgr::AddSwitchLogic(
     RECT switchRectA,
     RECT switchRectB,
     b32 active,
-    i32 damageParam,
+    unsigned long damageParam,
     i32 requiredPickupType
 ) {
     CTileTriggerSwitchLogic* obj = NULL;
@@ -158,7 +158,7 @@ CTileTriggerSwitchLogic* CTriggerMgr::AddSwitchLogic(
 
     if (obj->BuildSmall(
             this,
-            logicType,
+            static_cast<TrigLogicId>(logicType),
             tileX,
             tileY,
             cellKey,
@@ -196,19 +196,19 @@ i32 CTriggerMgr::RemoveTriggerSwitch(i32 cellKey, i32 logicType) {
 }
 
 RVA(0x001163b0, 0xb2)
-CTileTriggerLogic* CTriggerMgr::AddLogicDefaults(
-    TileCollisionKind tileType,
-    TrigLogicId logicType,
+CTileTriggerLogic* CTriggerMgr::AddTrigger(
+    i32 tileType,
+    i32 logicType,
     i32 tileX,
     i32 tileY,
     i32 cellKey,
     i32 tileToken,
-    i32 dutyOnSpan,
-    i32 leadInSpan,
-    i32 dutyOffSpan
+    unsigned long dutyOnSpan,
+    unsigned long leadInSpan,
+    unsigned long dutyOffSpan
 ) {
     RECT empty = {0, 0, 0, 0};
-    return AddLogic(
+    return AddTrigger(
         tileType,
         logicType,
         tileX,
@@ -235,7 +235,7 @@ void CTriggerMgr::AddLogicFromRecord(
     TrigLogicId logicType,
     CDynamic* object
 ) {
-    AddLogic(
+    AddTrigger(
         tileType,
         logicType,
         object->m_speedX,
@@ -256,9 +256,9 @@ void CTriggerMgr::AddLogicFromRecord(
 
 // @early-stop
 RVA(0x00116610, 0x350)
-CTileTriggerLogic* CTriggerMgr::AddLogic(
-    TileCollisionKind tileType,
-    TrigLogicId logicType,
+CTileTriggerLogic* CTriggerMgr::AddTrigger(
+    i32 tileType,
+    i32 logicType,
     i32 tileX,
     i32 tileY,
     i32 cellKey,
@@ -269,9 +269,9 @@ CTileTriggerLogic* CTriggerMgr::AddLogic(
     RECT switchRectA,
     RECT switchRectB,
     i32 tileToken,
-    i32 dutyOnSpan,
-    i32 leadInSpan,
-    i32 dutyOffSpan
+    unsigned long dutyOnSpan,
+    unsigned long leadInSpan,
+    unsigned long dutyOffSpan
 ) {
     CTileTriggerLogic* obj = NULL;
     switch (logicType) {
@@ -303,7 +303,7 @@ CTileTriggerLogic* CTriggerMgr::AddLogic(
 
     if (obj->Build(
             this,
-            logicType,
+            static_cast<TrigLogicId>(logicType),
             tileX,
             tileY,
             cellKey,
@@ -518,7 +518,7 @@ i32 CTriggerMgr::Update(unsigned long unusedFrameDelta) {
     while (pos != NULL) {
         POSITION cur = pos;
         CTileTriggerLogic* elem = static_cast<CTileTriggerLogic*>(m_timedLogics.GetNext(pos));
-        i32 disposition = elem->UpdateTimedSequence(unusedFrameDelta);
+        i32 disposition = elem->Update(unusedFrameDelta);
         if (disposition == 0) {
             m_timedLogics.RemoveAt(cur);
             delete elem;

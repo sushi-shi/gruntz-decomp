@@ -14,7 +14,7 @@ class CCommandMgr {
 public:
     CCommandMgr();
 
-    void RemoveScheduledCommand(u8 playerIndex, u8 scheduleSlot);
+    void RemoveCommand(u8 playerIndex, u8 scheduleSlot);
 
     b32 Init(CGruntzMgr* manager);
 

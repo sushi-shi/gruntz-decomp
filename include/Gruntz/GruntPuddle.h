@@ -12,6 +12,7 @@ class CArchiver;
 
 class CGruntPuddle : public CUserLogic, public CWapX {
 public:
+    static void BuildStateMap();
     virtual b32
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
@@ -43,7 +44,7 @@ public:
     }
 
     i32 Wait();
-    b32 Place(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i32 gaugePoints);
+    b32 Init(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i32 gaugePoints);
     i32 Idle();
     void SetBute(char* key);
 

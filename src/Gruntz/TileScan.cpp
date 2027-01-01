@@ -14,7 +14,7 @@
 #include <Wap32/TileGeometry.h>
 
 RVA(0x00035f10, 0x155)
-b32 CBattlezAiController::RerouteSwitchSeeker(CGrunt* grunt) {
+b32 CCompConAI::RerouteSwitchSeeker(CGrunt* grunt) {
     if (static_cast<u32>(grunt->GetDwell()) <= static_cast<u32>(m_inactiveTargetRerouteDelay)) {
         return true;
     }

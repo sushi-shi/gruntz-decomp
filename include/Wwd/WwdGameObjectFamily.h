@@ -47,7 +47,7 @@ public:
         Unload();
     }
 
-    virtual b32 IsLoaded() OVERRIDE;
+    virtual b32 IsValid() OVERRIDE;
 
     RVA(0x0015b5d0, 0x7c)
     virtual void Unload() OVERRIDE {
@@ -349,7 +349,7 @@ public:
         m_imageSet = NULL;
         CDynamic::Unload();
     }
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
     virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
@@ -406,7 +406,7 @@ public:
         m_reserved1f8 = 0;
     }
     virtual ~CWwdGameObject() OVERRIDE;
-    virtual b32 IsLoaded() OVERRIDE;
+    virtual b32 IsValid() OVERRIDE;
 
     RVA(0x0015bf00, 0xa1)
     virtual void Unload() OVERRIDE {
@@ -418,7 +418,7 @@ public:
         m_imageSet = NULL;
         CDynamic::Unload();
     }
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
@@ -446,13 +446,13 @@ public:
     CWwdDeferredObject(CWap* owner, i32 id, i32 objectFlags)
         : CDynamic(owner, id, objectFlags, INLINE_BASE_AND_REGION) {}
     virtual ~CWwdDeferredObject() OVERRIDE;
-    virtual b32 IsLoaded() OVERRIDE;
+    virtual b32 IsValid() OVERRIDE;
 
     RVA(0x0015bc50, 0x7c)
     virtual void Unload() OVERRIDE {
         CDynamic::Unload();
     }
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
     virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
@@ -468,14 +468,14 @@ public:
         m_dotColor = 0;
     }
     virtual ~CWwdDotObject() OVERRIDE;
-    virtual b32 IsLoaded() OVERRIDE;
+    virtual b32 IsValid() OVERRIDE;
 
     RVA(0x0015c200, 0x82)
     virtual void Unload() OVERRIDE {
         m_dotColor = 0;
         CDynamic::Unload();
     }
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
     virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;

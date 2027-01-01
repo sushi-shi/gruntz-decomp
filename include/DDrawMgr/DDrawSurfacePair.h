@@ -24,7 +24,7 @@ GZ_ENUM_FLAGS_OPS(RenderBufferFlags)
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CVirtPage : public CRenderSurface {
 public:
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
 
     void DrawCount(RECT* rc, i32 n);
     void DrawLabel(RECT* rc, char* text);
@@ -36,7 +36,7 @@ public:
     }
 
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual i32 SetGeom(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
     virtual i32 InitFromSurface(CDDSurface* src);

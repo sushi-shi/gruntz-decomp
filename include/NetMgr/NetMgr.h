@@ -266,17 +266,17 @@ public:
 
     ~CMultiMgr();
     void Term();
-    i32 Poll(i32 elapsedMs);
+    i32 ReceiveMessages(unsigned long elapsedMs);
     i32 Dispatch(i32 senderId, CNetPacketPrefix* message, i32 messageSize);
     i32 DispatchSystemMessage(LPDPMSG_GENERIC message, i32 messageSize);
-    i32 SendTick();
+    i32 SendMessages();
     i32 RelayDrainingRecords();
 
     i32 SendGruntRecord(i32 sequence, GruntRec* record, u8 flags, i32 sourceSlot, i32 recipientId);
     i32 SendPendingRecords();
     i32 SendRecord(CMultiPlayer* slot, i32 sequence);
     void CheckDroppedPlayers();
-    i32 AdvanceTick();
+    i32 AdvanceFrame();
     CGruntzCommand* GetCommandAtTick(i32 commandTick);
 
     void ScheduleCommand(CGruntzCommand* command, u8 tickOffset);

@@ -112,7 +112,7 @@ b32 CGameApp::InitInstance(
         return false;
     }
 
-    if (!m_gameMgr->Run(m_gameWnd, m_gameInfo.m_szCmdLine)) {
+    if (!m_gameMgr->Setup(m_gameWnd, m_gameInfo.m_szCmdLine)) {
         delete m_gameMgr;
         m_gameMgr = NULL;
         return false;
@@ -294,7 +294,7 @@ b32 CGameApp::InitializeAccelerators(LPCSTR lpTable) {
 RVA(0x0013dc70, 0x1d)
 void CGameApp::OnIdle() {
     if (m_appActive && m_running) {
-        m_gameMgr->PerFrameTick();
+        m_gameMgr->OnUpdate();
     }
 }
 
@@ -331,7 +331,7 @@ CGameMgr::CGameMgr() {
 }
 
 RVA(0x0013dd50, 0x54)
-b32 CGameMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
+b32 CGameMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     if (!pGameWnd) {
         return false;
     }
@@ -356,7 +356,7 @@ void CGameMgr::Term() {
 }
 
 RVA(0x0013ddc0, 0xaa)
-b32 CGameMgr::PerFrameTick() {
+b32 CGameMgr::OnUpdate() {
     u32 now = timeGetTime();
     u32 delta = now - static_cast<u32>(g_gameAppNowMs);
     g_gameAppNowMs = now;

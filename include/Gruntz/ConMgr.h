@@ -1,20 +1,21 @@
-#ifndef GRUNTZ_NET_LATENCYLIST_H
-#define GRUNTZ_NET_LATENCYLIST_H
+#ifndef GRUNTZ_NET_CONMGR_H
+#define GRUNTZ_NET_CONMGR_H
 
 #include <rva.h>
 
 #include <Ints.h>
 #include <NetMgr/NetConnectionType.h>
 
-struct CLatencyNode {
-    CLatencyNode() {
+class CConInfo {
+public:
+    CConInfo() {
         m_name.Empty();
         m_cmdDelay = 0;
         m_resendDelay = 0;
     }
 
     RVA(0x000379f0, 0x57)
-    ~CLatencyNode() {
+    ~CConInfo() {
         m_name.Empty();
         m_cmdDelay = 0;
         m_resendDelay = 0;
@@ -36,29 +37,41 @@ struct CLatencyNode {
     i32 m_resendDelay;
 };
 
-class CLatencyList {
+class CConMgr {
 public:
-    CLatencyList() {
+    CConMgr() {
         m_connectionType = NETCONN_NONE;
     }
 
     RVA(0x000c5280, 0x49)
-    ~CLatencyList() {
-        Clear();
+    ~CConMgr() {
+        Term();
     }
 
-    b32 PopulateOptions(NetConnectionType connectionType);
+    b32 Init(i32 connectionType);
 
-    void Clear();
-    CLatencyNode* AddNode(const char* name, i32 cmdDelay, i32 resendDelay);
+    void Term();
 
-    b32 PopulateIpxOptions();
-    b32 PopulateTcpIpOptions();
-    b32 PopulateModemOptions();
-    b32 PopulateSerialOptions();
-    b32 PopulateGenericOptions();
+private:
+    CConInfo* AddCon(const char* name, unsigned long cmdDelay, unsigned long resendDelay);
 
-    i32 FillCombo(HWND hDlg, i32 ctrlId);
+private:
+    b32 AddIpxCons();
+
+private:
+    b32 AddTcpIpCons();
+
+private:
+    b32 AddModemCons();
+
+private:
+    b32 AddSerialCons();
+
+private:
+    b32 AddOtherCons();
+
+public:
+    i32 FillComboBox(HWND hDlg, u32 ctrlId);
     b32 SelectItem(HWND hDlg, i32 ctrlId, i32 cmdDelay, i32 resendDelay);
     b32 GetSelItemData(HWND hDlg, i32 ctrlId, i32* cmdDelay, i32* resendDelay);
 
@@ -66,4 +79,4 @@ public:
     NetConnectionType m_connectionType;
 };
 
-#endif // GRUNTZ_NET_LATENCYLIST_H
+#endif // GRUNTZ_NET_CONMGR_H

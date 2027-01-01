@@ -1757,7 +1757,7 @@ i32 CGameLevel::CanLoadName(CArchiver* s) {
 }
 
 RVA(0x00161190, 0x1f)
-i32 CGameLevel::IsLoaded() {
+i32 CGameLevel::IsValid() {
     if (m_viewportRect.left == COORD_UNSET) {
         goto fail;
     }

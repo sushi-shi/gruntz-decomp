@@ -14,7 +14,6 @@
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRegMfcPtr.h>
-#include <Gruntz/GameStats.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCombatClockInline.h>
 #include <Gruntz/GruntDeathType.h>
@@ -39,6 +38,7 @@
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileTriggerErrorMacros.h>
 #include <Gruntz/TileTriggerLogic.h>
@@ -486,7 +486,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             while (pos != NULL) {
                 CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
-                    el->StartTimedSequence();
+                    el->Start();
                     found = true;
                 }
             }
@@ -523,7 +523,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             while (pos != NULL) {
                 CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
-                    el->StartTimedSequence();
+                    el->Start();
                     found = true;
                 }
             }
@@ -574,7 +574,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             while (pos != NULL && stop == false) {
                 CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
-                    if (el->Tick() == false) {
+                    if (el->Toggle() == false) {
                         stop = true;
                     }
                     found = true;
@@ -617,7 +617,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             while (pos != NULL && stop == false) {
                 CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
-                    if (el->Tick() == false) {
+                    if (el->Toggle() == false) {
                         stop = true;
                     }
                     found = true;
@@ -659,7 +659,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             while (pos != NULL && stop == false) {
                 CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
-                    if (el->Tick() == false) {
+                    if (el->Toggle() == false) {
                         stop = true;
                     }
                     found = true;
@@ -737,7 +737,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             }
 
         case TILEKIND_CRUMBLEWATERBRIDGE: {
-            CTileTriggerLogic* logic = play->GetTileTriggers()->AddLogicDefaults(
+            CTileTriggerLogic* logic = play->GetTileTriggers()->AddTrigger(
                 tag,
                 TRIGID_TILE_TRIGGER_24,
                 x >> TILE_SHIFT_PX,
@@ -749,7 +749,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                 0
             );
             if (logic != NULL) {
-                logic->StartTimedSequence();
+                logic->Start();
             }
             return true;
         }
@@ -761,7 +761,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             if (play->GetLevelArea() > AREA_TILESET_A_LAST) {
                 tileToken = 0x72;
             }
-            CTileTriggerLogic* logic = play->GetTileTriggers()->AddLogicDefaults(
+            CTileTriggerLogic* logic = play->GetTileTriggers()->AddTrigger(
                 tag,
                 TRIGID_TILE_TRIGGER_24,
                 tileX,
@@ -773,7 +773,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                 0
             );
             if (logic != NULL) {
-                logic->StartTimedSequence();
+                logic->Start();
             }
             return true;
         }
@@ -825,7 +825,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             while (pos != NULL && stop == false) {
                 CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
-                    if (el->Tick() == false) {
+                    if (el->Toggle() == false) {
                         stop = true;
                     }
                     found = true;
@@ -915,7 +915,7 @@ b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                 }
                 CTileTriggerLogic* child = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (child->HasLinkKey(obj->GetCellKey()) != false) {
-                    if (child->Tick() == false) {
+                    if (child->Toggle() == false) {
                         stop = true;
                     }
                     found = true;
@@ -958,7 +958,7 @@ b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                     }
                     CTileTriggerLogic* child = play->GetTileTriggers()->GetNextIdleLogic(pos);
                     if (child->HasLinkKey(obj->GetCellKey()) != false) {
-                        if (child->Tick() == false) {
+                        if (child->Toggle() == false) {
                             stop = true;
                         }
                         found = true;
@@ -1196,7 +1196,7 @@ outOfRange:
 #define CANCEL_UNIT_TOOL_EFFECTS(unit, player, index)                                              \
     {                                                                                              \
         if ((unit)->IsAnimationAct("I")) {                                                         \
-            HandleToolAnimationCue(                                                                \
+            GruntUsingItem(                                                                        \
                 (player),                                                                          \
                 (index),                                                                           \
                 (unit)->ToolTargetTile().m_x,                                                      \
@@ -1351,7 +1351,7 @@ b32 CGruntMgr::MoveUnitTo(
 }
 
 RVA(0x0006ea00, 0x125)
-void CGruntMgr::CheckWarpStoneExit(i32 x, i32 y, RECT* tileExtents) {
+void CGruntMgr::CheckExit(i32 x, i32 y, RECT* tileExtents) {
     i32 playerIndex;
     i32 unitIndex;
     CGrunt* grunt = FindGruntInArea(x, y, tileExtents, &playerIndex, &unitIndex, NULL);

@@ -59,7 +59,7 @@ i32 CLogic::Consume(i32 amount) {
 }
 
 RVA(0x0015b370, 0x1d)
-b32 CDynamic::IsLoaded() {
+b32 CDynamic::IsValid() {
     if (m_logicRecord == NULL) {
         return false;
     }
@@ -98,7 +98,7 @@ void CDynamic::Notify(CDynamic* p) {
 }
 
 RVA(0x0015b6a0, 0xb)
-i32 CAniAdvanceCursor::IsLoaded() {
+i32 CAniAdvanceCursor::IsValid() {
     return m_boundObject != NULL;
 }
 
@@ -115,7 +115,7 @@ CAniAdvanceCursor::CAniAdvanceCursor(CWap* owner, i32 id, i32 flags)
 }
 
 RVA(0x0015b760, 0x6)
-LoadableClassId CSprite::GetClassId() {
+unsigned long CSprite::GetType() {
     return CLASSID_WWD_SPRITE_OBJECT;
 }
 
@@ -138,7 +138,7 @@ void CSprite::Render(CVirtPage* pair) {
 }
 
 RVA(0x0015ba40, 0x1d)
-b32 CWwdDeferredObject::IsLoaded() {
+b32 CWwdDeferredObject::IsValid() {
     if (m_logicRecord == NULL) {
         return false;
     }
@@ -149,7 +149,7 @@ b32 CWwdDeferredObject::IsLoaded() {
 }
 
 RVA(0x0015ba60, 0x6)
-LoadableClassId CWwdDeferredObject::GetClassId() {
+unsigned long CWwdDeferredObject::GetType() {
     return CLASSID_WWD_DEFERRED_OBJECT;
 }
 
@@ -177,12 +177,12 @@ b32 CWwdDeferredObject::SetupDeferred(i32 sortKey, CLogic* logicTemplate) {
 }
 
 RVA(0x0015bcd0, 0xb)
-b32 CWwdGameObject::IsLoaded() {
+b32 CWwdGameObject::IsValid() {
     return m_logicRecord != NULL;
 }
 
 RVA(0x0015bce0, 0x6)
-LoadableClassId CWwdGameObject::GetClassId() {
+unsigned long CWwdGameObject::GetType() {
     return CLASSID_WWD_CONTAINER_OBJECT;
 }
 
@@ -198,7 +198,7 @@ i32 CDynamicMgr::RectsOverlap(RECT* a, RECT* b) {
 }
 
 RVA(0x0015c000, 0x1d)
-b32 CWwdDotObject::IsLoaded() {
+b32 CWwdDotObject::IsValid() {
     if (m_logicRecord == NULL) {
         return false;
     }
@@ -209,7 +209,7 @@ b32 CWwdDotObject::IsLoaded() {
 }
 
 RVA(0x0015c020, 0x6)
-LoadableClassId CWwdDotObject::GetClassId() {
+unsigned long CWwdDotObject::GetType() {
     return CLASSID_WWD_DOT_OBJECT;
 }
 

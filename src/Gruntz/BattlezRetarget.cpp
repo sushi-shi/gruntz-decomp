@@ -22,7 +22,7 @@ static inline void ClearBattlezRoute(CGrunt* unit) {
     unit->SetArrivalCell(none);
 }
 
-static inline b32 NearAttackWaypoint(CGrunt* unit, CBattlezAiController* opponent) {
+static inline b32 NearAttackWaypoint(CGrunt* unit, CCompConAI* opponent) {
     CDynamic* sprite = unit->GetSpriteObject();
     i32 tileX = sprite->m_screenX >> TILE_SHIFT_PX;
     i32 tileY = sprite->m_screenY >> TILE_SHIFT_PX;
@@ -42,10 +42,10 @@ static inline b32 NearAttackWaypoint(CGrunt* unit, CBattlezAiController* opponen
 }
 
 RVA(0x000358a0, 0x2d6)
-b32 CBattlezAiController::SendSpyToEnemyBase(CGrunt* unit) {
+b32 CCompConAI::SendSpyToEnemyBase(CGrunt* unit) {
     i32 targetPlayer = unit->ArrivalCell().m_x;
     CPlayerSlot* player = NULL;
-    CBattlezAiController* opponent = NULL;
+    CCompConAI* opponent = NULL;
     if (targetPlayer >= 0 && targetPlayer < PLAYER_SLOT_COUNT) {
         player = &m_game->GetPlayer(targetPlayer);
         opponent = player->GetBattlezAiController();
@@ -56,7 +56,7 @@ b32 CBattlezAiController::SendSpyToEnemyBase(CGrunt* unit) {
                 return true;
             }
             i32 index = ChooseOpponent();
-            CBattlezAiController* target = m_game->GetPlayer(index).GetBattlezAiController();
+            CCompConAI* target = m_game->GetPlayer(index).GetBattlezAiController();
             if (target != NULL) {
                 i32 count = target->GetAttackWaypointCount();
                 Coord goal = target->GetBaseTile();
@@ -84,7 +84,7 @@ b32 CBattlezAiController::SendSpyToEnemyBase(CGrunt* unit) {
             unit->ResetDwell();
             return true;
         }
-        CBattlezAiController* target = m_game->GetPlayer(targetPlayer).GetBattlezAiController();
+        CCompConAI* target = m_game->GetPlayer(targetPlayer).GetBattlezAiController();
         if (target == NULL) {
             return true;
         }

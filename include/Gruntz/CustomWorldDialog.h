@@ -19,7 +19,7 @@ b32 FillLevelInfoDialog(HWND hDlg);
 b32 LoadCustomWorldSelection(HWND hDlg);
 b32 FillCustomLevelList(HWND hDlg);
 
-BOOL CALLBACK CustomWorldDlgProc(HWND, UINT, WPARAM, LPARAM);
-BOOL CALLBACK CustomWorldInfoDlgProc(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK Custom_WorldDlg(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK Custom_WorldInfoDlg(HWND, UINT, WPARAM, LPARAM);
 
 #endif // GRUNTZ_GRUNTZ_CUSTOMWORLDDIALOG_H

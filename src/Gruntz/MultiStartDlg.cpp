@@ -8,6 +8,7 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/ColorTintRef.h>
 #include <Gruntz/CommandMgr.h>
+#include <Gruntz/ConMgr.h>
 #include <Gruntz/CustomMapSelection.h>
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/GameRand.h>
@@ -17,7 +18,6 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzPlayer.h>
-#include <Gruntz/LatencyList.h>
 #include <Gruntz/Multi.h>
 #include <Gruntz/MultiStartDlgCtrlId.h>
 #include <Gruntz/NetLobbyCtrlId.h>
@@ -153,8 +153,8 @@ b32 CMultiStartDlg::UpdateMapControls() {
     } else {
         CString currentName;
         mapEdit->GetWindowTextA(currentName);
-        if (currentName.Compare(g_multiState->BuiltInLevelName())) {
-            mapEdit->SetWindowTextA(g_multiState->BuiltInLevelName());
+        if (currentName.Compare(g_multiState->GetLevelName())) {
+            mapEdit->SetWindowTextA(g_multiState->GetLevelName());
         }
     }
     mapList->EnableWindow(false);
@@ -165,7 +165,7 @@ b32 CMultiStartDlg::UpdateMapControls() {
 
 RVA(0x000c1e60, 0x115)
 b32 CMultiStartDlg::InitNetControls() {
-    m_latencyList = new CLatencyList;
+    m_latencyList = new CConMgr;
     CMulti* multi = g_multiState;
     NetConnectionType connectionType = NETCONN_GENERIC;
     CNetProviderNode* provider = multi->m_netMgr->m_selectedProvider;
@@ -185,9 +185,9 @@ b32 CMultiStartDlg::InitNetControls() {
             connectionType = NETCONN_SERIAL;
         }
     }
-    m_latencyList->PopulateOptions(connectionType);
+    m_latencyList->Init(connectionType);
     HWND dialogHwnd = GetSafeHwnd();
-    m_latencyList->FillCombo(dialogHwnd, IDC_MULTI_LATENCY);
+    m_latencyList->FillComboBox(dialogHwnd, IDC_MULTI_LATENCY);
     m_latencyList->SelectItem(dialogHwnd, IDC_MULTI_LATENCY, 0, 0);
     g_multiState->m_autoCommandDelay = true;
     return true;
@@ -1110,18 +1110,18 @@ void CMultiStartDlg::OnOK() {
     }
     g_multiState->BroadcastPlayerIdMessage(NETMSG_VERIFY_CUSTOM_LEVEL, DPSEND_GUARANTEED);
     b32 usesCustomLevel = g_multiState->m_usesCustomLevel;
-    i32 levelChecksum = g_gameReg->ResolveLevelChecksum(
+    i32 levelChecksum = g_gameReg->GetLevelCRC(
         false,
         false,
         usesCustomLevel,
         0,
-        usesCustomLevel ? g_multiState->GetCustomLevelName() : g_multiState->BuiltInLevelName()
+        usesCustomLevel ? g_multiState->GetCustomLevelName() : g_multiState->GetLevelName()
     );
     g_multiState->m_levelChecksumsMatch = false;
     if (!g_multiState->ExchangeLevelChecksums(levelChecksum)) {
         g_multiState->m_customLevelVerificationPending = false;
         EnableWindow(false);
-        g_gameReg->ShowModalMessage(
+        g_gameReg->DisplayMessage(
             "Unable to verify custom level with other players. The game will not start."
         );
         EnableWindow(true);
@@ -1131,7 +1131,7 @@ void CMultiStartDlg::OnOK() {
     } else {
         g_multiState->m_customLevelVerificationPending = false;
         EnableWindow(false);
-        g_gameReg->ShowModalMessage("Not all players have the (same) custom level.");
+        g_gameReg->DisplayMessage("Not all players have the (same) custom level.");
         EnableWindow(true);
     }
 }

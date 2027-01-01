@@ -62,7 +62,7 @@ CString RunCustomWorldDialog(HWND parent, CString* outSource) {
     g_customWorldParent = parent;
 
     g_customWorldInst = g_gameReg->m_owner->m_hInstance;
-    b32 accepted = g_gameReg->DoDialog("CUSTOM_WORLD", CustomWorldDlgProc, false);
+    b32 accepted = g_gameReg->DoDialog("CUSTOM_WORLD", Custom_WorldDlg, false);
     if (!accepted) {
         g_customLevelPath.Empty();
     }
@@ -76,7 +76,7 @@ CString RunCustomWorldDialog(HWND parent, CString* outSource) {
 }
 
 RVA(0x0003ae60, 0xec)
-BOOL CALLBACK CustomWorldDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK Custom_WorldDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     NetLobby::g_curDlg = hDlg;
     switch (msg) {
         case WM_INITDIALOG:
@@ -133,7 +133,7 @@ b32 FillCustomLevelList(HWND hDlg) {
     while (bContinue) {
         char levelName[256];
         sprintf(levelName, "%s", fd.name);
-        if (!g_gameReg->IsBattlezMapFile(levelName)) {
+        if (!g_gameReg->IsCustomBattlezLevel(levelName)) {
             i32 len = strlen(levelName);
             if (len > 4) {
                 levelName[len - 4] = 0;
@@ -232,7 +232,7 @@ i32 WwdFile::ValidateMainBlock(CString name) {
 }
 
 RVA(0x0003b600, 0x15f)
-BOOL CALLBACK CustomWorldInfoDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK Custom_WorldInfoDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG: {
             WwdHeader info;
@@ -297,7 +297,7 @@ b32 LoadCustomWorldInfo(HWND hDlg) {
         g_customLevelPath.Empty();
         return false;
     }
-    DialogBoxA(g_customWorldInst, "CUSTOM_WORLDINFO", g_customWorldParent, CustomWorldInfoDlgProc);
+    DialogBoxA(g_customWorldInst, "CUSTOM_WORLDINFO", g_customWorldParent, Custom_WorldInfoDlg);
     return true;
 }
 

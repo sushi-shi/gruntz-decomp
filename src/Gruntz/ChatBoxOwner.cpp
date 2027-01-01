@@ -211,7 +211,7 @@ b32 CGruntzChatBox::HitTest(i32 x, i32 y) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00021260, 0x8)
-i32 CGruntzChatBox::UnusedQuery(i32) {
+i32 CGruntzChatBox::Update(unsigned long) {
     return 1;
 }
 

@@ -62,7 +62,7 @@ CWapObj::CWapObj(CWap* owner, i32 id, i32 flags) {
 }
 
 RVA(0x00156cd0, 0x16)
-i32 CDDrawPaletteRegistry::IsLoaded() {
+i32 CDDrawPaletteRegistry::IsValid() {
     if (m_world == NULL) {
         goto fail;
     }
@@ -75,7 +75,7 @@ fail:
 }
 
 RVA(0x00156cf0, 0x6)
-LoadableClassId CDDrawPaletteRegistry::GetClassId() {
+unsigned long CDDrawPaletteRegistry::GetType() {
     return CLASSID_PALETTE_REGISTRY;
 }
 
@@ -91,7 +91,7 @@ i32 CDDrawPaletteRegistry::IsReady() {
 }
 
 RVA(0x00156dc0, 0x16)
-i32 CImageSetRegistry::IsLoaded() {
+i32 CImageSetRegistry::IsValid() {
     if (m_world != NULL && m_id != -1) {
         return 1;
     }
@@ -99,7 +99,7 @@ i32 CImageSetRegistry::IsLoaded() {
 }
 
 RVA(0x00156de0, 0x6)
-LoadableClassId CImageSetRegistry::GetClassId() {
+unsigned long CImageSetRegistry::GetType() {
     return CLASSID_IMAGE_SET_REGISTRY;
 }
 
@@ -129,7 +129,7 @@ void CImageSetRegistry::RemoveByKey(const char* key) {
 }
 
 RVA(0x00156f00, 0x16)
-i32 CTransientDrawList::IsLoaded() {
+i32 CTransientDrawList::IsValid() {
     if (m_world == NULL) {
         goto fail;
     }
@@ -142,7 +142,7 @@ fail:
 }
 
 RVA(0x00156f20, 0x6)
-LoadableClassId CTransientDrawList::GetClassId() {
+unsigned long CTransientDrawList::GetType() {
     return CLASSID_TRANSIENT_DRAW_LIST;
 }
 
@@ -171,7 +171,7 @@ CTransientPixel* CTransientDrawList::AddPixel(i32 x, i32 y, i32 pixelValue) {
 }
 
 RVA(0x00157060, 0x16)
-i32 CTransientPixel::IsLoaded() {
+i32 CTransientPixel::IsValid() {
     if (m_world != NULL && m_id != -1) {
         return 1;
     }
@@ -184,7 +184,7 @@ i32 CTransientDrawItem::SetPosition(i32 x, i32 y) {
 }
 
 RVA(0x001570a0, 0x6)
-LoadableClassId CTransientPixel::GetClassId() {
+unsigned long CTransientPixel::GetType() {
     return CLASSID_TRANSIENT_PIXEL;
 }
 
@@ -226,12 +226,12 @@ CTransientDrawList::AddImage(i32 x, i32 y, const char* imageSetName, i32 frameIn
 }
 
 RVA(0x00157200, 0xb)
-i32 CTransientDrawItem::IsLoaded() {
+i32 CTransientDrawItem::IsValid() {
     return m_contentValue != 0;
 }
 
 RVA(0x00157210, 0x6)
-LoadableClassId CTransientDrawItem::GetClassId() {
+unsigned long CTransientDrawItem::GetType() {
     return CLASSID_TRANSIENT_DRAW_ITEM;
 }
 
@@ -303,7 +303,7 @@ CTransientImage* CTransientDrawList::AddImage(i32 x, i32 y, CImage* image, i32 a
 }
 
 RVA(0x00157480, 0x1e)
-i32 CDisplayBuffers::IsLoaded() {
+i32 CDisplayBuffers::IsValid() {
     if (m_backBuffer == NULL) {
         goto fail;
     }
@@ -334,7 +334,7 @@ CSoundMgr::~CSoundMgr() {
 }
 
 RVA(0x001575e0, 0x16)
-i32 CDynamicMgr::IsLoaded() {
+i32 CDynamicMgr::IsValid() {
     if (m_world == NULL || m_id == -1) {
         return 0;
     }
@@ -342,7 +342,7 @@ i32 CDynamicMgr::IsLoaded() {
 }
 
 RVA(0x00157600, 0x6)
-LoadableClassId CDynamicMgr::GetClassId() {
+unsigned long CDynamicMgr::GetType() {
     return CLASSID_CHILDGROUP;
 }
 
@@ -365,7 +365,7 @@ CLogicMgr::~CLogicMgr() {
 }
 
 RVA(0x001577a0, 0x16)
-i32 CAniMgr::IsLoaded() {
+i32 CAniMgr::IsValid() {
     if (m_world == NULL) {
         goto fail;
     }

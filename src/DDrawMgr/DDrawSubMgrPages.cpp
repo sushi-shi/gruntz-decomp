@@ -146,7 +146,7 @@ i32 CDisplayBuffers::RestoreLostSurfaces() {
 }
 
 static inline b32 IsOverlayLoaded(CVirtPage* overlay) {
-    return overlay && overlay->IsLoaded();
+    return overlay && overlay->IsValid();
 }
 
 RVA(0x00158bf0, 0x7f)
@@ -191,7 +191,7 @@ i32 CDisplayBuffers::CopyFrontToSurface(CVirtPage* dst) {
 
 RVA(0x00158cb0, 0x6a)
 i32 CDisplayBuffers::CreateOverlay(i32 copyFromBack, i32 createFlag) {
-    if (m_overlayBuffer->IsLoaded()) {
+    if (m_overlayBuffer->IsValid()) {
         return 0;
     }
     CVirtPage* backBuffer = m_backBuffer;
@@ -214,7 +214,7 @@ i32 CDisplayBuffers::HasOverlay() {
     if (!m_overlayBuffer) {
         return 0;
     }
-    return m_overlayBuffer->IsLoaded() != 0;
+    return m_overlayBuffer->IsValid() != 0;
 }
 
 // @dead-code
@@ -265,7 +265,7 @@ i32 CDisplayBuffers::CopyBackToOverlay() {
     if (!m_overlayBuffer) {
         return 0;
     }
-    if (!m_overlayBuffer->IsLoaded()) {
+    if (!m_overlayBuffer->IsValid()) {
         return 0;
     }
     CVirtPage* a = m_backBuffer;
@@ -282,7 +282,7 @@ i32 CDisplayBuffers::CopyOverlayToBack() {
     if (!m_overlayBuffer) {
         return 0;
     }
-    if (!m_overlayBuffer->IsLoaded()) {
+    if (!m_overlayBuffer->IsValid()) {
         return 0;
     }
     CVirtPage* a = m_overlayBuffer;
@@ -297,7 +297,7 @@ CRenderSurface::CRenderSurface(CWap* owner, i32 id, i32 flags)
     m_width = 0;
 }
 RVA(0x00158f60, 0x1d)
-i32 CRenderSurface::IsLoaded() {
+i32 CRenderSurface::IsValid() {
     if (m_width <= 0) {
         return 0;
     }
@@ -308,7 +308,7 @@ i32 CRenderSurface::IsLoaded() {
 }
 
 RVA(0x00158f80, 0x6)
-LoadableClassId CRenderSurface::GetClassId() {
+unsigned long CRenderSurface::GetType() {
     return CLASSID_RENDER_SURFACE;
 }
 
@@ -322,7 +322,7 @@ void CRenderSurface::Unload() {
 }
 
 RVA(0x00159090, 0x24)
-i32 CVirtPage::IsLoaded() {
+i32 CVirtPage::IsValid() {
     if (m_surface != NULL && m_width > 0 && m_world != NULL && m_id != -1) {
         return 1;
     }
@@ -330,7 +330,7 @@ i32 CVirtPage::IsLoaded() {
 }
 
 RVA(0x001590c0, 0x6)
-LoadableClassId CVirtPage::GetClassId() {
+unsigned long CVirtPage::GetType() {
     return CLASSID_RENDER_BUFFER;
 }
 
@@ -341,7 +341,7 @@ CVirtPage::~CVirtPage() {
 }
 
 RVA(0x00159150, 0x24)
-i32 CDDrawFrontSurface::IsLoaded() {
+i32 CDDrawFrontSurface::IsValid() {
     if (m_surface != NULL && m_width > 0 && m_world != NULL && m_id != -1) {
         return 1;
     }
@@ -349,7 +349,7 @@ i32 CDDrawFrontSurface::IsLoaded() {
 }
 
 RVA(0x00159180, 0x6)
-LoadableClassId CDDrawFrontSurface::GetClassId() {
+unsigned long CDDrawFrontSurface::GetType() {
     return CLASSID_FRONT_SURFACE;
 }
 

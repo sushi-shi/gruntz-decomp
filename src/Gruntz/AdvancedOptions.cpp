@@ -26,7 +26,7 @@ DATA(0x002295d8)
 static CRegMgr s_registryHelper;
 
 RVA(0x0000afb0, 0x108)
-BOOL CALLBACK AdvancedOptionsDialogProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK Mgr_AdvancedDlg(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) {
     switch (message) {
         case WM_INITDIALOG:
             s_registryHelper.Term();

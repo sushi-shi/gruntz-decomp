@@ -242,7 +242,7 @@ i32 CActionOptions::OnMouseMove(i32 mx, i32 my) {
 }
 
 RVA(0x00009760, 0x6c)
-ActionOptionHit CActionOptions::HitTestButtons(i32 mx, i32 my) {
+i32 CActionOptions::GetAction(i32 mx, i32 my) {
     if (!m_active) {
         return ACTIONOPTION_HIT_NONE;
     }

@@ -18,6 +18,7 @@ GZ_ENUM_END(ActionAreaColor)
 
 class CActionArea : public CUserLogic, public CWapX {
 public:
+    static void BuildStateMap();
     CActionArea() {}
     CActionArea(CDynamic* obj);
 
@@ -34,7 +35,7 @@ public:
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
 
-    i32 UpdateLightPulse();
+    i32 Idle();
 
     b32 m_dimming;
     CTimer m_pulseTimer;

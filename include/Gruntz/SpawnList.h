@@ -6,14 +6,14 @@
 #include <Enums.h>
 #include <Ints.h>
 
-class CResourceNameEntry {
+class CSetInfo {
 public:
-    CResourceNameEntry(CString name, i32 data);
+    CSetInfo(CString name, unsigned long data);
     RVA(0x0009a260, 0x1d)
-    CString GetName() {
+    CString GetSetString() {
         return m_name;
     }
-    CString GetObjectResourceSuffix();
+    CString GetRezString();
 
     CString m_name;
     b32 m_resourcePresent;
@@ -21,18 +21,18 @@ public:
     i32 m_data;
 };
 
-class CResourceNameList {
+class CSetList {
 public:
-    CResourceNameList() {
+    CSetList() {
         m_cursor = NULL;
         m_lastPicked = -1;
     }
-    ~CResourceNameList();
-    void ClearPresenceMarks();
-    void DeleteAllEntries();
-    CResourceNameEntry* FindEntry(CString name, b32 allowPrefixMatch);
-    CResourceNameEntry* FindByName(const CString& name);
-    void AddEntry(CString resourceName, i32 data);
+    ~CSetList();
+    void UnMarkSets();
+    void RemoveAll();
+    CSetInfo* GetSetInfo(CString name, b32 allowPrefixMatch);
+    CSetInfo* FindSetInfo(CString& name);
+    void AddSetInfo(CString resourceName, i32 data);
 
     i32 GetCount() const {
         return m_entries.GetCount();
@@ -48,18 +48,18 @@ public:
 
     CPtrList m_entries;
 
-    CResourceNameEntry* NextEntry(POSITION& pos) {
-        return static_cast<CResourceNameEntry*>(m_entries.GetNext(pos));
+    CSetInfo* NextEntry(POSITION& pos) {
+        return static_cast<CSetInfo*>(m_entries.GetNext(pos));
     }
-    CResourceNameEntry* FirstEntry();
-    CResourceNameEntry* NextEntry();
-    CResourceNameEntry* GetEntry(i32 index);
+    CSetInfo* FirstEntry();
+    CSetInfo* NextEntry();
+    CSetInfo* GetEntry(i32 index);
     POSITION m_cursor;
     i32 m_lastPicked;
 };
 
-inline CResourceNameList::~CResourceNameList() {
-    DeleteAllEntries();
+inline CSetList::~CSetList() {
+    RemoveAll();
 }
 
 #endif // GRUNTZ_GRUNTZ_SPAWNLIST_H

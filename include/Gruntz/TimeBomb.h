@@ -23,7 +23,7 @@ public:
     virtual void ProcessState(u32 id) OVERRIDE;
     static void BuildStateMap();
 
-    i32 UpdateCountdown();
+    i32 Idle();
 
     b32 m_fastPhase;
     CTimer m_phaseTimer;

@@ -45,7 +45,7 @@ BOOL CVoiceMgr::Init(CGruntzMgr* game) {
 RVA(0x0011ae30, 0x95)
 void CVoiceMgr::Term() {
     for (i32 i = 0; i < m_voiceGroups.GetSize(); i++) {
-        CResourceNameList* group = GetVoiceGroup(i);
+        CSetList* group = GetVoiceGroup(i);
 
         delete group;
     }
@@ -501,7 +501,7 @@ CRezItm* CVoiceMgr::SelectVoiceVariant(i32 voiceGroup, i32 variantIndex) {
     if (voiceGroup >= m_voiceGroups.GetSize()) {
         return NULL;
     }
-    CResourceNameList* group = GetVoiceGroup(voiceGroup);
+    CSetList* group = GetVoiceGroup(voiceGroup);
     if (group == NULL) {
         return NULL;
     }
@@ -528,12 +528,12 @@ CRezItm* CVoiceMgr::SelectVoiceVariant(i32 voiceGroup, i32 variantIndex) {
     }
 
     group->SetLastPicked(selectedIndex);
-    CResourceNameEntry* variant = group->GetEntry(selectedIndex);
+    CSetInfo* variant = group->GetEntry(selectedIndex);
     if (variant == NULL) {
         return NULL;
     }
     return m_game->ResourceArchive()->GetRezFromPath(
-        static_cast<LPCTSTR>(variant->GetName()),
+        static_cast<LPCTSTR>(variant->GetSetString()),
         REZ_TAG_WAV
     );
 }
@@ -550,7 +550,7 @@ BOOL CVoiceMgr::BuildVoiceGroups() {
 
 // @early-stop
 RVA(0x0011c210, 0x29d)
-CResourceNameList* CVoiceMgr::BuildVoiceGroup(i32 voiceGroup) {
+CSetList* CVoiceMgr::BuildVoiceGroup(i32 voiceGroup) {
     if (voiceGroup <= 0) {
         return NULL;
     }
@@ -558,7 +558,7 @@ CResourceNameList* CVoiceMgr::BuildVoiceGroup(i32 voiceGroup) {
         return NULL;
     }
 
-    CResourceNameList* group = NULL;
+    CSetList* group = NULL;
     CString fallback, section, key, resourceName;
     section.Format("SG%i", voiceGroup);
     CString directory = g_buteMgr.GetString(static_cast<LPCTSTR>(section), "DIR", fallback);
@@ -569,7 +569,7 @@ CResourceNameList* CVoiceMgr::BuildVoiceGroup(i32 voiceGroup) {
 
     i32 missingResource = 0;
     if (!soundName.IsEmpty()) {
-        group = new CResourceNameList();
+        group = new CSetList();
     }
 
     if (!soundName.IsEmpty()) {
@@ -591,7 +591,7 @@ CResourceNameList* CVoiceMgr::BuildVoiceGroup(i32 voiceGroup) {
             );
             if (source != NULL) {
 
-                group->AddEntry(resourceName, 0);
+                group->AddSetInfo(resourceName, 0);
                 key.Format("S%i", i);
                 soundName = g_buteMgr.GetString(
                     static_cast<LPCTSTR>(section),
@@ -607,15 +607,15 @@ CResourceNameList* CVoiceMgr::BuildVoiceGroup(i32 voiceGroup) {
 }
 
 RVA(0x0011c560, 0x91)
-void CResourceNameList::AddEntry(CString resourceName, i32 data) {
-    CResourceNameEntry* node = new CResourceNameEntry(resourceName, data);
+void CSetList::AddSetInfo(CString resourceName, i32 data) {
+    CSetInfo* node = new CSetInfo(resourceName, data);
     if (node != NULL) {
         m_entries.AddTail(node);
     }
 }
 
 RVA(0x0011c630, 0x6e)
-CResourceNameEntry::CResourceNameEntry(CString name, i32 data) {
+CSetInfo::CSetInfo(CString name, unsigned long data) {
     m_name = name;
     m_resourcePresent = false;
     m_data = data;
@@ -686,7 +686,7 @@ RVA(0x0011c7f0, 0x2b)
 void CVoiceMgr::Reset() {
     StopAll();
     for (i32 i = 0; i < m_voiceGroups.GetSize(); i++) {
-        CResourceNameList* group = GetVoiceGroup(i);
+        CSetList* group = GetVoiceGroup(i);
         if (group != NULL) {
             group->SetLastPicked(-1);
         }

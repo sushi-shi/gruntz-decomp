@@ -133,7 +133,7 @@ b32 CTileTriggerLogic::HasLinkKey(i32 key) {
 }
 
 RVA(0x00110860, 0x2e6)
-void CTileTriggerLogic::PlayMovementSound(TileCollisionKind type) {
+void CTileTriggerLogic::PlaySoundA(i32 type) {
     switch (type) {
         case TILEKIND_ARROW_UP_B:
         case TILEKIND_ARROW_DOWN_B:
@@ -216,7 +216,7 @@ void CTileTriggerLogic::PlayMovementSound(TileCollisionKind type) {
 }
 
 RVA(0x00110c10, 0xeee)
-b32 CTileTriggerLogic::Tick() {
+b32 CTileTriggerLogic::Toggle() {
     CWap* world = g_gameReg->World();
     CTileTriggerTransition* trans = NULL;
 
@@ -329,7 +329,7 @@ b32 CTileTriggerLogic::Tick() {
                     }
                 }
             }
-            PlayMovementSound(kind);
+            PlaySoundA(kind);
             return false;
         }
 
@@ -543,7 +543,7 @@ b32 CTileTriggerLogic::Tick() {
             trans->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }
     }
-    PlayMovementSound(kind);
+    PlaySoundA(kind);
     return true;
 }
 
@@ -615,7 +615,7 @@ b32 CTileExclusiveTriggerSwitchLogic::SetDown() {
             while (pos != NULL) {
                 CTileTriggerLogic* trigger = m_owner->GetNextIdleLogic(pos);
                 if (trigger != NULL && trigger->HasLinkKey(other->GetCellKey())) {
-                    trigger->Tick();
+                    trigger->Toggle();
                     toggledCount++;
                     found = true;
                 }
@@ -765,13 +765,13 @@ b32 CTileTimeTriggerSwitchLogic::SetUp() {
 }
 
 RVA(0x00112880, 0x12)
-b32 CTileTriggerLogic::StartTimedSequence() {
+b32 CTileTriggerLogic::Start() {
     m_startClock = g_frameTime;
     return m_owner->StartTimedTrigger(this);
 }
 
 RVA(0x001128b0, 0x88)
-b32 CTileSecretTriggerLogic::Tick() {
+b32 CTileSecretTriggerLogic::Toggle() {
     i32 oldTile = m_tileToken;
     if (oldTile == 0) {
         g_gameReg->ReportError(IDX(IDS_DEFAULT_ERROR), IDX(TRIGSITE_SECRET_NO_TILE));
@@ -785,32 +785,32 @@ b32 CTileSecretTriggerLogic::Tick() {
 }
 
 RVA(0x00112970, 0xad)
-i32 CTileTriggerLogic::UpdateTimedSequence(i32 unusedFrameDelta) {
+i32 CTileTriggerLogic::Update(unsigned long unusedFrameDelta) {
     u32 elapsed = g_frameTime - m_startClock;
     if (elapsed > m_leadInSpan) {
         elapsed -= m_leadInSpan;
         if (elapsed > m_dutyOnSpan + m_dutyOffSpan) {
             if (m_typeTag == TRIGID_TILE_TRIGGER_24) {
-                Tick();
+                Toggle();
                 return TIMED_SEQUENCE_DONE;
             }
             if (m_typeTag != TRIGID_TIME_TRIGGER_23) {
                 if (m_dutyOn == true) {
-                    Tick();
+                    Toggle();
                 }
                 return TIMED_SEQUENCE_IDLE;
             }
         }
         if (elapsed % (m_dutyOnSpan + m_dutyOffSpan) < m_dutyOnSpan) {
             if (m_dutyOn == false) {
-                Tick();
+                Toggle();
                 m_dutyOn = true;
                 if (m_typeTag == TRIGID_TILE_TRIGGER_24) {
                     return TIMED_SEQUENCE_DONE;
                 }
             }
         } else if (m_dutyOn == true) {
-            Tick();
+            Toggle();
             m_dutyOn = false;
             if (m_typeTag != TRIGID_TIME_TRIGGER_23) {
                 return TIMED_SEQUENCE_IDLE;

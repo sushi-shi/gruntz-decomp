@@ -45,10 +45,10 @@ class CWap;
 
 class CWapObj : public CObject {
 public:
-    virtual b32 IsLoaded();
+    virtual b32 IsValid();
     virtual b32 IsReady();
     virtual void Unload();
-    virtual LoadableClassId GetClassId();
+    virtual unsigned long GetType();
 
     i32 m_id;
     i32 m_flags;

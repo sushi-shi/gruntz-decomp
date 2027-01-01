@@ -122,8 +122,7 @@ void CStaticHazard::ProcessState(u32 id) {
 RVA(0x000fbd50, 0x2ac)
 void CStaticHazard::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CStaticHazard>::s_table[id] =
-        static_cast<CActHandler>(&CStaticHazard::UpdateIdleState);
+    CActRegPool<CStaticHazard>::s_table[id] = static_cast<CActHandler>(&CStaticHazard::Idle);
 
     ACT_NAME_ID(id2, "B")
     CActRegPool<CStaticHazard>::s_table[id2] =
@@ -131,7 +130,7 @@ void CStaticHazard::BuildStateMap() {
 }
 
 RVA(0x000fc0b0, 0xb2)
-i32 CStaticHazard::UpdateIdleState() {
+i32 CStaticHazard::Idle() {
     if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         return 0;
     }

@@ -111,7 +111,7 @@ public:
     }
 
     i32 BuildActiveTabContent();
-    i32 BuildGameTabContent();
+    i32 AddGameTabItems();
 
     void StartDestructWarning(i32 countdownMs);
     i32 AddFlyingWarpStone(i32 srcX, i32 srcY, i32 fragment);
@@ -134,7 +134,7 @@ public:
     i32 ConsumeReadyGrunt();
     void LockDestructButton(i32 resetWarningAnimation);
 
-    i32 BuildStatusBarTabs();
+    i32 AddAllItems();
 
     i32 BuildLevelOverlay();
     i32 SetNextItem();
@@ -150,7 +150,7 @@ public:
     void UpdateGruntMachine();
     void ResetGruntMachine();
     void UpdateNextItem();
-    i32 StartResourceGrinderDrop(i32 pickupValue, i32 barX, i32 barY);
+    i32 SetFallingItem(i32 pickupValue, i32 barX, i32 barY);
     i32 StartGruntMachine();
     void ResetForLevel(i32);
 
@@ -162,7 +162,7 @@ public:
     i32 AddSideTab(i32 unitIndex, i32 sampleMode);
     void UpdateOvens();
     void UpdateWell();
-    void UpdateResourceGrinderAnimation();
+    void UpdateFallingItem();
     void RefreshResourceImages();
     void UpdateDestructButton();
     i32 AddStatusBarSprite();
@@ -185,12 +185,12 @@ public:
     i32 OnLButtonUp(u16 keyFlags, i32 x, i32 y);
     i32 OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY);
     CStatusBarItem* HitTestItems(i32 screenX, i32 screenY);
-    void ResetWidgets(b32 deleteCollapsedSprite);
+    void RemoveAllItems(b32 deleteCollapsedSprite);
     void ClearActiveTabContent();
     void AddTabItem(i32 tab, CStatusBarItem* item) {
         m_tabLists[tab].AddTail(item);
     }
-    i32 ClearUnitSample(i32 unitIndex);
+    i32 HideSideTab(i32 unitIndex);
     void FinishResourcePlacement(i32 consumed, i32 pickupValue);
     void ResetResourceSlots();
     i32 TryDiscardSelectedResourceAt(i32 screenX, i32 screenY, i32 pickupValue);
@@ -219,7 +219,7 @@ public:
     i32 SetSpritePos(i32 x, i32 y);
     i32 HitTestCollapsedSprite(i32 screenX, i32 screenY);
     i32 QueuePickupReward(i32 pickupValue, i32 score);
-    void DiscardSelectedResource(i32 pickupValue);
+    void ShredItem(i32 pickupValue);
 
     i32 GoLeft();
     i32 Minimize();

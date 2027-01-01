@@ -306,7 +306,7 @@ b32 CCreditsState::InitAttractTitle() {
     if (attractResources == NULL) {
         return false;
     }
-    b32 loaded = LoadTitlePage(titleName, 0, 0, 1, 0, false);
+    b32 loaded = LoadScreen(titleName, 0, 0, 1, 0, false);
     if (!loaded) {
         m_stateResources = creditsResources;
         return false;

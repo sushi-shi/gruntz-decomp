@@ -65,9 +65,9 @@ public:
         Term();
     }
 
-    CTileTriggerLogic* AddLogic(
-        TileCollisionKind tileType,
-        TrigLogicId logicType,
+    CTileTriggerLogic* AddTrigger(
+        i32 tileType,
+        i32 logicType,
         i32 tileX,
         i32 tileY,
         i32 cellKey,
@@ -79,21 +79,21 @@ public:
         RECT switchRectA,
         RECT switchRectB,
         i32 tileToken,
-        i32 dutyOnSpan,
-        i32 leadInSpan,
-        i32 dutyOffSpan
+        unsigned long dutyOnSpan,
+        unsigned long leadInSpan,
+        unsigned long dutyOffSpan
     );
 
-    CTileTriggerLogic* AddLogicDefaults(
-        TileCollisionKind tileType,
-        TrigLogicId logicType,
+    CTileTriggerLogic* AddTrigger(
+        i32 tileType,
+        i32 logicType,
         i32 tileX,
         i32 tileY,
         i32 cellKey,
         i32 tileToken,
-        i32 dutyOnSpan,
-        i32 leadInSpan,
-        i32 dutyOffSpan
+        unsigned long dutyOnSpan,
+        unsigned long leadInSpan,
+        unsigned long dutyOffSpan
     );
 
     void AddLogicFromRecord(TileCollisionKind tileType, TrigLogicId logicType, CDynamic* object);
@@ -123,8 +123,8 @@ public:
 
     CGiantRockLogic* GetGiantRock(i32 tileX, i32 tileY);
 
-    CTileTriggerSwitchLogic* AddSwitchLogic(
-        TrigLogicId logicType,
+    CTileTriggerSwitchLogic* AddTriggerSwitch(
+        i32 logicType,
         i32 tileX,
         i32 tileY,
         i32 cellKey,
@@ -136,7 +136,7 @@ public:
         RECT switchRectA,
         RECT switchRectB,
         b32 active,
-        i32 damageParam,
+        unsigned long damageParam,
         i32 requiredPickupType
     );
 

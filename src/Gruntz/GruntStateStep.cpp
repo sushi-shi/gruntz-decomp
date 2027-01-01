@@ -38,7 +38,7 @@ static inline void ClearAssignedEnemy(CGrunt* unit) {
 
 // @early-stop
 RVA(0x00033520, 0xbc3)
-b32 CBattlezAiController::StepDefenderUnit(CGrunt* defender) {
+b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
     GruntAiState state = defender->GetAiState();
     if (state == AISTATE_RETURN) {
         return true;

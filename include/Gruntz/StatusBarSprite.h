@@ -25,7 +25,7 @@ public:
     CStatusBarSprite(CDynamic* obj);
     virtual void ProcessState(u32 id) OVERRIDE;
     static void BuildStateMap();
-    i32 AdvanceAnim();
+    i32 Idle();
 };
 
 #endif // GRUNTZ_CSTATUSBARSPRITE_H

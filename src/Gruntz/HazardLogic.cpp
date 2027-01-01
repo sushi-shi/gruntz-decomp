@@ -31,7 +31,7 @@
 #include <Gruntz/KitchenSlime.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LevelCollisionInline.h>
-#include <Gruntz/LightFxMgr.h>
+#include <Gruntz/LightMgr.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
@@ -167,11 +167,11 @@ void CRollingBall::ProcessState(u32 id) {
 RVA(0x000aff40, 0x18d)
 void CRollingBall::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CRollingBall>::s_table[id] = static_cast<CActHandler>(&CRollingBall::Update);
+    CActRegPool<CRollingBall>::s_table[id] = static_cast<CActHandler>(&CRollingBall::Idle);
 }
 
 RVA(0x000b0140, 0xba8)
-i32 CRollingBall::Update() {
+i32 CRollingBall::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
     CSprite* anim = m_wwdObject;
@@ -613,16 +613,16 @@ void CSpotLight::ProcessState(u32 id) {
 }
 
 RVA(0x000b1790, 0x2ac)
-void RegisterSpotLightActions() {
+void CSpotLight::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CSpotLight>::s_table[id] = static_cast<CActHandler>(&CSpotLight::UpdateSwinging);
+    CActRegPool<CSpotLight>::s_table[id] = static_cast<CActHandler>(&CSpotLight::Idle);
 
     ACT_NAME_ID(id2, "B")
     CActRegPool<CSpotLight>::s_table[id2] = static_cast<CActHandler>(&CSpotLight::UpdateHolding);
 }
 
 RVA(0x000b1af0, 0x318)
-i32 CSpotLight::UpdateSwinging() {
+i32 CSpotLight::Idle() {
     if (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
         CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
             m_object->m_screenX,
@@ -840,14 +840,14 @@ void CKitchenSlime::ProcessState(u32 id) {
 }
 
 RVA(0x000b2aa0, 0x18d)
-void CKitchenSlime::RegisterType() {
+void CKitchenSlime::BuildStateMap() {
     ACT_NAME_ID(id, "A")
 
-    CActRegPool<CKitchenSlime>::s_table[id] = static_cast<CActHandler>(&CKitchenSlime::Tick);
+    CActRegPool<CKitchenSlime>::s_table[id] = static_cast<CActHandler>(&CKitchenSlime::Idle);
 }
 
 RVA(0x000b2ca0, 0x29c)
-i32 CKitchenSlime::Tick() {
+i32 CKitchenSlime::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
     if (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
@@ -1137,7 +1137,7 @@ void CPathHazard::ProcessState(u32 id) {
 }
 
 RVA(0x000b3cc0, 0x2ac)
-void RegisterPathHazardActions() {
+void CPathHazard::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CPathHazard>::s_table[id] =
         static_cast<CActHandler>(&CPathHazard::HandleMovementAct);
@@ -1255,7 +1255,7 @@ i32 CRainCloud::Moving() {
 }
 
 RVA(0x000b43f0, 0x1c7)
-i32 CPathHazard::UpdateWaypointPause() {
+i32 CPathHazard::Pause() {
     UpdateFlash();
 
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
@@ -1446,5 +1446,5 @@ i32 CPathHazard::HandleMovementAct() {
 
 RVA(0x000b5080, 0x5)
 i32 CPathHazard::HandlePauseAct() {
-    return UpdateWaypointPause();
+    return Pause();
 }

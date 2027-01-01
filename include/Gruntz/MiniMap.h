@@ -33,10 +33,13 @@ public:
 
     void Term();
 
-    void FreeSurface();
+private:
+    void RemoveSurface();
 
-    i32 AllocSurface();
+private:
+    i32 CreateSurface();
 
+public:
     i32 Update(i32 elapsedMs, b32 forceRefresh);
 
     i32 Draw(CVirtPage* target, RECT* bounds);
@@ -45,18 +48,34 @@ public:
 
     void DrawBorder(RECT* rect, CVirtPage* target, i32 color);
 
-    i32 SetAreaPalette(LevelArea area);
+    i32 SetTileSetColors(i32 area);
 
-    i32 BuildRockyRoadzPalette();
-    i32 BuildGruntziclezPalette();
-    i32 BuildTropiczPalette();
-    i32 BuildHighOnSweetzPalette();
-    i32 BuildHighRollerzPalette();
-    i32 BuildHoneyPalette();
-    i32 BuildMiniatureMasterzPalette();
-    i32 BuildSpacePalette();
+private:
+    i32 SetTileSet1Colors();
 
-    void FillSpan(u32 x1, u32 x2, u16 color);
+private:
+    i32 SetTileSet2Colors();
+
+private:
+    i32 SetTileSet3Colors();
+
+private:
+    i32 SetTileSet4Colors();
+
+private:
+    i32 SetTileSet5Colors();
+
+private:
+    i32 SetTileSet6Colors();
+
+private:
+    i32 SetTileSet7Colors();
+
+private:
+    i32 SetTileSet8Colors();
+
+public:
+    void SetTileColors(unsigned long x1, unsigned long x2, u16 color);
     void GetTileColor(i32 tileId, u16& color);
 
     i32 OnLButtonDown(u16 unusedFlags, i32 cursorX, i32 cursorY);

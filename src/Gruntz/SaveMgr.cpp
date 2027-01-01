@@ -201,22 +201,18 @@ b32 CSaveMgr::VerifySlot(SaveSlot* slot) {
     b32 isBattlez = slot->m_isBattlez;
     b32 isCustom = slot->m_isCustom;
     const char* levelName = (!isBattlez && !isCustom) ? "" : slot->m_levelName;
-    i32 checksum = g_gameReg->ResolveLevelChecksum(
-        !isBattlez,
-        isBattlez,
-        isCustom,
-        slot->m_levelId,
-        CString(levelName)
-    );
+    i32 checksum =
+        g_gameReg
+            ->GetLevelCRC(!isBattlez, isBattlez, isCustom, slot->m_levelId, CString(levelName));
     if (checksum == 0) {
-        g_gameReg->ShowModalMessage(
+        g_gameReg->DisplayMessage(
             "The level that this game was saved on does not exist!\n\nThis "
             "saved game cannot be loaded and should be deleted."
         );
         return false;
     }
     if (slot->m_levelChecksum != checksum) {
-        g_gameReg->ShowModalMessage(
+        g_gameReg->DisplayMessage(
             "The level that this game was saved on has changed!\n\nThis "
             "saved game cannot be loaded and should be deleted."
         );
@@ -234,13 +230,8 @@ i32 CSaveMgr::ComputeLevelChecksum(SaveSlot* slot) {
     b32 isCustom = slot->m_isCustom;
     const char* levelName = (!isBattlez && !isCustom) ? "" : slot->m_levelName;
 
-    return g_gameReg->ResolveLevelChecksum(
-        !isBattlez,
-        isBattlez,
-        isCustom,
-        slot->m_levelId,
-        CString(levelName)
-    );
+    return g_gameReg
+        ->GetLevelCRC(!isBattlez, isBattlez, isCustom, slot->m_levelId, CString(levelName));
 }
 
 RVA(0x000e5410, 0x3d)
@@ -308,7 +299,7 @@ b32 CSaveMgr::DeleteSlot(SaveSlot* slot) {
 }
 
 RVA(0x000e5620, 0x27)
-void CSaveMgr::SetMaxLevel(QuestLevel level) {
+void CSaveMgr::UpdateLastLevel(i32 level) {
     if ((level < QUESTLEVEL_CAMPAIGN_END
          && (level > m_progress.m_maxLevel || m_progress.m_maxLevel > QUESTLEVEL_LAST))
         || (m_progress.m_maxLevel > QUESTLEVEL_LAST && level > m_progress.m_maxLevel)) {
@@ -317,7 +308,7 @@ void CSaveMgr::SetMaxLevel(QuestLevel level) {
 }
 
 RVA(0x000e5660, 0x1e)
-void CSaveMgr::SetCurLevel(QuestLevel level) {
+void CSaveMgr::UpdateMaxLevel(i32 level) {
     if (level >= QUESTLEVEL_CAMPAIGN_END) {
         return;
     }

@@ -25,7 +25,7 @@ public:
 
     virtual void ProcessState(u32 id) OVERRIDE;
     static void BuildStateMap();
-    i32 Trigger();
+    i32 Idle();
 };
 
 #endif // GRUNTZ_CBRICKZ_H

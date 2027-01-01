@@ -683,7 +683,7 @@ b32 CDynamic::WriteSnapshot(CArchiver* dst, LogicTypeId unused) {
 
     i32 serialTypeId = 0;
 
-    if (this->GetClassId() == CLASSID_CALLBACKOBJ) {
+    if (this->GetType() == CLASSID_CALLBACKOBJ) {
         serialTypeId = static_cast<CWwdGameObjectSerial*>(this)->GetSerialTypeId();
     }
 
@@ -696,7 +696,7 @@ b32 CDynamic::WriteSnapshot(CArchiver* dst, LogicTypeId unused) {
 
     WwdSnapshot snapshot;
     snapshot.m_id = m_id;
-    snapshot.m_classId = this->GetClassId();
+    snapshot.m_classId = static_cast<LoadableClassId>(this->GetType());
     snapshot.m_objectId = m_objectId;
     snapshot.m_screenX = m_screenX;
     snapshot.m_screenY = m_screenY;
@@ -722,12 +722,12 @@ b32 CDynamic::NotifyForEventCode(i32 eventCode) {
 }
 
 RVA(0x00151d60, 0xb)
-i32 CLogic::IsLoaded() {
+i32 CLogic::IsValid() {
     return m_dispatch != NULL;
 }
 
 RVA(0x00151d70, 0x6)
-LoadableClassId CLogic::GetClassId() {
+unsigned long CLogic::GetType() {
     return CLASSID_LOGICRECORD;
 }
 

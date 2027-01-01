@@ -25,13 +25,13 @@ struct CDDrawPaletteResource : public CWapObj {
         Unload();
     }
     RVA(0x00165d90, 0xb)
-    virtual i32 IsLoaded() OVERRIDE {
+    virtual i32 IsValid() OVERRIDE {
         return m_palette != NULL;
     }
 
     virtual void Unload() OVERRIDE;
     RVA(0x00165da0, 0x6)
-    virtual LoadableClassId GetClassId() OVERRIDE {
+    virtual unsigned long GetType() OVERRIDE {
         return CLASSID_PALETTE_RESOURCE;
     }
 

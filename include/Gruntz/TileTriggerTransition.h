@@ -28,7 +28,7 @@ public:
     virtual void ProcessState(u32 id) OVERRIDE;
     static void BuildStateMap();
     b32 Init(const char* imageSetName, const char* animationName);
-    i32 UpdateTransitionAnimation();
+    i32 Idle();
 };
 
 #endif // GRUNTZ_TILETRIGGERTRANSITION_H

@@ -428,10 +428,9 @@ void CInGameIcon::ProcessState(u32 id) {
 }
 
 RVA(0x000979e0, 0x2ac)
-void RegisterIconActions() {
+void CInGameIcon::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CInGameIcon>::s_table[id] =
-        static_cast<CActHandler>(&CInGameIcon::UpdateAvailablePickup);
+    CActRegPool<CInGameIcon>::s_table[id] = static_cast<CActHandler>(&CInGameIcon::Idle);
 
     ACT_NAME_ID(id2, "B")
     CActRegPool<CInGameIcon>::s_table[id2] = static_cast<CActHandler>(&CInGameIcon::UpdateRespawn);
@@ -450,9 +449,9 @@ void CToyPeek::ProcessState(u32 id) {
 }
 
 RVA(0x00097f40, 0x18d)
-void RegisterIconState() {
+void CToyPeek::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CToyPeek>::s_table[id] = static_cast<CActHandler>(&CToyPeek::Update);
+    CActRegPool<CToyPeek>::s_table[id] = static_cast<CActHandler>(&CToyPeek::Idle);
 }
 
 // @early-stop
@@ -466,7 +465,7 @@ CToyPeek::CToyPeek(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CW
 }
 
 RVA(0x00098340, 0x71)
-i32 CToyPeek::Update() {
+i32 CToyPeek::Idle() {
     i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
     i32 tileY = (m_object->m_screenY + TOY_PEEK_RISE_PX) >> TILE_SHIFT_PX;
     if (!m_countdownTiming.Expired() && g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY) != 0) {
@@ -490,7 +489,7 @@ b32 CToyPeek::SerializeDispatch(
 }
 
 RVA(0x000984b0, 0x186)
-i32 CInGameIcon::UpdateAvailablePickup() {
+i32 CInGameIcon::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     PickupType pickupType = GetPickupType();
     if (pickupType == PICKUP_TOYBOX) {
@@ -732,13 +731,13 @@ void CInGameText::ProcessState(u32 id) {
 }
 
 RVA(0x000995c0, 0x18d)
-void RegisterTextLogic() {
+void CInGameText::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CInGameText>::s_table[id] = static_cast<CActHandler>(&CInGameText::UpdateHelpBook);
+    CActRegPool<CInGameText>::s_table[id] = static_cast<CActHandler>(&CInGameText::Idle);
 }
 
 RVA(0x000997c0, 0x1e7)
-i32 CInGameText::UpdateHelpBook() {
+i32 CInGameText::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
     i32 playerIndex;

@@ -105,7 +105,7 @@ i32 CGruntzStatusBar::Init(CWap* world) {
     m_gameTabContent = GAME_TAB_MENU;
     m_multiplayerPlayerIndex = g_curPlayer;
     Reset();
-    if (BuildStatusBarTabs() == 0) {
+    if (AddAllItems() == 0) {
         return 0;
     }
     m_selectedGruntOvenSlot = -1;
@@ -196,7 +196,7 @@ i32 CGruntzStatusBar::Init(CWap* world) {
 RVA(0x000fe350, 0x6d)
 void CGruntzStatusBar::Term() {
     (static_cast<CRegMgr*>(g_gameReg->m_settings))->Set("StatusBar Position", IDX(m_position));
-    ResetWidgets(false);
+    RemoveAllItems(false);
     ClearRewardQueue();
 }
 
@@ -227,11 +227,11 @@ i32 CGruntzStatusBar::SetPos(i32 state) {
 RVA(0x000fe460, 0x83)
 i32 CGruntzStatusBar::GoLeft() {
     if (m_layoutLocked == false && m_position != STATUSBAR_DOCK_LEFT) {
-        ResetWidgets(true);
+        RemoveAllItems(true);
         SetRect(&m_barRect, 0, 0, 0xa0, SCREEN_H_PX);
         SetPos(STATUSBAR_DOCK_LEFT);
         (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->ResetViewport();
-        if (BuildStatusBarTabs() == 0) {
+        if (AddAllItems() == 0) {
             g_gameReg->ReportError(s_activateErrId, 0x448);
             return 0;
         }
@@ -248,13 +248,13 @@ i32 CGruntzStatusBar::GoRight() {
     if (m_position == STATUSBAR_DOCK_RIGHT) {
         return 1;
     }
-    ResetWidgets(true);
+    RemoveAllItems(true);
 
     tagSIZE screenSize = g_gameReg->m_modeSize;
     SetRect(&m_barRect, screenSize.cx - 0xa0, 0, screenSize.cx, SCREEN_H_PX);
     SetPos(STATUSBAR_DOCK_RIGHT);
     (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->ResetViewport();
-    if (BuildStatusBarTabs() == 0) {
+    if (AddAllItems() == 0) {
         g_gameReg->ReportError(s_activateErrId, 0x449);
         return 0;
     }
@@ -265,7 +265,7 @@ i32 CGruntzStatusBar::GoRight() {
 RVA(0x000fe600, 0x49)
 i32 CGruntzStatusBar::Minimize() {
     if (m_layoutLocked == false && m_position != STATUSBAR_HIDDEN) {
-        ResetWidgets(true);
+        RemoveAllItems(true);
         SetRect(&m_barRect, -1, -1, -1, -1);
         SetPos(STATUSBAR_HIDDEN);
         (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->ResetViewport();
@@ -551,7 +551,7 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
             }
             HiCueLookup();
             m_multiplayerPlayerIndex = IDX(command) - IDX(SBICMD_MULTIPLAYER_HEAD_FIRST);
-            ResetWidgets(false);
+            RemoveAllItems(false);
             TryActivate();
             Redraw();
             return 1;
@@ -623,7 +623,7 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                 case SBICMD_DIALOG_SECONDARY:
                     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
                         if (g_gameReg->m_triggerMgr->m_finishState == FINISH_STATE_VICTORY) {
-                            g_gameReg->CommitSinglePlayerProgress();
+                            g_gameReg->UpdateStats();
                         }
                         HiCueLookup();
                         PostGameWindowCommand(0x8023);
@@ -635,7 +635,7 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                 case SBICMD_DIALOG_YES:
                     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
                         if (g_gameReg->m_triggerMgr->m_finishState == FINISH_STATE_VICTORY) {
-                            g_gameReg->CommitSinglePlayerProgress();
+                            g_gameReg->UpdateStats();
                         }
                         HiCueTimed();
                         PostGameWindowCommand(0x8023);
@@ -829,7 +829,7 @@ CStatusBarItem* CGruntzStatusBar::HitTestItems(i32 screenX, i32 screenY) {
 }
 
 RVA(0x000ffde0, 0x5b1)
-i32 CGruntzStatusBar::BuildStatusBarTabs() {
+i32 CGruntzStatusBar::AddAllItems() {
     if (m_tabsBuilt != false) {
         return 1;
     }
@@ -987,7 +987,7 @@ RVA_COMPGEN(0x001006d0, 0x1e, ??_GCSBI_RectOnly@@UAEPAXI@Z)
 RVA_COMPGEN(0x001007a0, 0x1e, ??_GCSBI_MenuItem@@UAEPAXI@Z)
 RVA_COMPGEN(0x00100900, 0x1e, ??_GCSBI_Image@@UAEPAXI@Z)
 RVA(0x00100930, 0x16c)
-void CGruntzStatusBar::ResetWidgets(b32 deleteCollapsedSprite) {
+void CGruntzStatusBar::RemoveAllItems(b32 deleteCollapsedSprite) {
     for (i32 t = 0; t < 8; t++) {
         DELETE_STATUS_ITEMS(m_tabLists[t])
     }
@@ -1324,7 +1324,7 @@ i32 CGruntzStatusBar::ClearButtonHighlights(StatusBarTab idx) {
 }
 
 RVA(0x00101580, 0x806)
-i32 CGruntzStatusBar::BuildGameTabContent() {
+i32 CGruntzStatusBar::AddGameTabItems() {
     CWap* world = m_world;
     i32 barLeft = m_barRect.left;
     i32 barTop = m_barRect.top;
@@ -2203,7 +2203,7 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                     }
                 }
             }
-            BuildGameTabContent();
+            AddGameTabItems();
             return 1;
     }
     return 1;
@@ -2222,7 +2222,7 @@ i32 CGruntzStatusBar::TryActivate() {
     if (m_position == STATUSBAR_HIDDEN) {
         return AddStatusBarSprite();
     }
-    if (!BuildStatusBarTabs()) {
+    if (!AddAllItems()) {
         g_gameReg->ReportError(s_activateErrId, s_activateErrTag);
         return 0;
     }
@@ -2277,7 +2277,7 @@ i32 CGruntzStatusBar::AddSideTab(i32 unitIndex, i32 sampleMode) {
 }
 
 RVA(0x00104f90, 0xa8)
-i32 CGruntzStatusBar::ClearUnitSample(i32 unitIndex) {
+i32 CGruntzStatusBar::HideSideTab(i32 unitIndex) {
     CSBI_SideTab* sideTab = m_unitSideTabs[unitIndex];
     if (sideTab != NULL) {
         sideTab->m_sampleMode = STATUS_SAMPLE_NONE;
@@ -2525,7 +2525,7 @@ void CGruntzStatusBar::UpdateStatusSystems() {
     UpdateConveyorBelts();
     UpdateGruntMachine();
     UpdateNextItem();
-    UpdateResourceGrinderAnimation();
+    UpdateFallingItem();
     UpdateDestructButton();
 }
 
@@ -2560,7 +2560,7 @@ void CGruntzStatusBar::UpdateConveyorBelts() {
                         clock->Start(
                             g_buteMgr.GetDword("StatusBar", "ConveyorBeltHoldDelay", 0x1f4)
                         );
-                        StartResourceGrinderDrop(
+                        SetFallingItem(
                             m_deliveryPickupType,
                             m_deliveryItemRect.left + 0xc,
                             m_deliveryItemRect.top + 0xc
@@ -3093,7 +3093,7 @@ void CGruntzStatusBar::UpdateNextItem() {
 
 // @early-stop
 RVA(0x00107590, 0xc4)
-i32 CGruntzStatusBar::StartResourceGrinderDrop(i32 pickupValue, i32 barX, i32 barY) {
+i32 CGruntzStatusBar::SetFallingItem(i32 pickupValue, i32 barX, i32 barY) {
     m_grinderPickupType = pickupValue;
     m_grinderState = FALLING_ITEM_DESCENDING;
     m_grinderClock.Start(g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 0x32));
@@ -3119,7 +3119,7 @@ i32 CGruntzStatusBar::StartResourceGrinderDrop(i32 pickupValue, i32 barX, i32 ba
 }
 
 RVA(0x001076a0, 0x1f3)
-void CGruntzStatusBar::UpdateResourceGrinderAnimation() {
+void CGruntzStatusBar::UpdateFallingItem() {
 
     if (m_grinderState == FALLING_ITEM_INACTIVE) {
         return;
@@ -3192,7 +3192,7 @@ i32 CGruntzStatusBar::TryDiscardSelectedResourceAt(i32 screenX, i32 screenY, i32
     }
     i32 barX = clampedScreenX - m_barRect.left;
     i32 barY = 0x1b3 - m_barRect.top;
-    StartResourceGrinderDrop(pickupValue, barX, barY);
+    SetFallingItem(pickupValue, barX, barY);
     FinishResourcePlacement(1, pickupValue);
     return 1;
 }
@@ -3218,7 +3218,7 @@ i32 CGruntzStatusBar::StartGruntMachine() {
 RVA(0x00107aa0, 0x23)
 void CGruntzStatusBar::ToggleSideTab(i32 unitIndex) {
     if (m_unitSampleModes[unitIndex] != STATUS_SAMPLE_NONE) {
-        ClearUnitSample(unitIndex);
+        HideSideTab(unitIndex);
     } else {
         AddSideTab(unitIndex, STATUS_SAMPLE_HEALTH);
     }
@@ -3493,7 +3493,7 @@ i32 CGruntzStatusBar::SerializeDispatch(
     SerializeClockPair(s, mode, &m_reserved2a0);
     SerializeClockPair(s, mode, &m_reserved2b0);
     if (mode == SERIAL_LOAD && m_position != STATUSBAR_HIDDEN) {
-        BuildStatusBarTabs();
+        AddAllItems();
     }
 
     {
@@ -3682,7 +3682,7 @@ i32 CGruntzStatusBar::Deserialize(CArchiver* ar) {
         return 0;
     }
     m_destructWarningSound = NULL;
-    ResetWidgets(false);
+    RemoveAllItems(false);
 
     ar->Read(this, 4);
     ar->Read(&m_restorePosition, sizeof(m_restorePosition));
@@ -3911,7 +3911,7 @@ i32 CFlyingWarpStone::Update(unsigned long dt) {
         g_gameReg->GetTriggerMgr()->AddWarpStoneFragment(fragment);
         m_owner->m_layoutLocked = false;
         if (m_owner->GetDockState() != STATUSBAR_HIDDEN && m_owner->GetActiveTab() == TAB_GAME) {
-            m_owner->ResetWidgets(false);
+            m_owner->RemoveAllItems(false);
             m_owner->TryActivate();
         }
         CGruntzStatusBar* owner = m_owner;
@@ -4336,7 +4336,7 @@ void CGruntzStatusBar::CycleMultiplayerPlayer(i32 reverse) {
             m_multiplayerPlayerIndex = 0;
         }
     }
-    ResetWidgets(false);
+    RemoveAllItems(false);
     TryActivate();
     Redraw();
 }
@@ -4414,8 +4414,8 @@ i32 CGruntzStatusBar::SelectGruntOvenForPlacement(i32 idx) {
 }
 
 RVA(0x0010bb50, 0x24)
-void CGruntzStatusBar::DiscardSelectedResource(i32 pickupValue) {
-    StartResourceGrinderDrop(pickupValue, 0x4f, 0x1b3);
+void CGruntzStatusBar::ShredItem(i32 pickupValue) {
+    SetFallingItem(pickupValue, 0x4f, 0x1b3);
     FinishResourcePlacement(1, pickupValue);
 }
 

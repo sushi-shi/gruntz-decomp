@@ -35,7 +35,6 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateRecord.h>
 #include <Gruntz/GameStateRecordLoad.h>
-#include <Gruntz/GameStats.h>
 #include <Gruntz/GruntActionInline.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntCombatClockInline.h>
@@ -98,6 +97,7 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StaminaPct.h>
 #include <Gruntz/State.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/TileCollisionKind.h>
@@ -1006,7 +1006,7 @@ i32 CGrunt::StepGruntMovement() {
         }
     }
     if (m_aiType == AI_BATTLEZ_PATH) {
-        CBattlezAiController* slot = g_gameReg->GetPlayer(m_playerIndex).GetBattlezAiController();
+        CCompConAI* slot = g_gameReg->GetPlayer(m_playerIndex).GetBattlezAiController();
         if (slot != NULL && slot->ValidateUnitPath(this) == 0) {
             SetEntrancePos(1, 1);
             return 0;

@@ -16,7 +16,7 @@ struct RiffWaveHeader;
 class CSound : public CWapObj {
 public:
     RVA(0x00158650, 0xb)
-    virtual i32 IsLoaded() OVERRIDE {
+    virtual i32 IsValid() OVERRIDE {
         return m_sound != NULL;
     }
 

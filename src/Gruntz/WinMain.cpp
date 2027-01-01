@@ -108,8 +108,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     }
 
     if (bAdvanced) {
-        int nDlgResult =
-            DialogBoxA(g_appResHandle, "CONFIG_ADVANCED", NULL, AdvancedOptionsDialogProc);
+        int nDlgResult = DialogBoxA(g_appResHandle, "CONFIG_ADVANCED", NULL, Mgr_AdvancedDlg);
         if (nDlgResult == 0) {
             if (g_pApp != NULL) {
                 delete g_pApp;

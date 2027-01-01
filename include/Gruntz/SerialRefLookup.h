@@ -12,7 +12,7 @@ inline CSprite* LookupSpriteObjectById(CMapPtrToPtr& byId, i32 objectId) {
     if (found == NULL) {
         return NULL;
     }
-    return found->GetClassId() == CLASSID_WWD_SPRITE_OBJECT ? static_cast<CSprite*>(found) : NULL;
+    return found->GetType() == CLASSID_WWD_SPRITE_OBJECT ? static_cast<CSprite*>(found) : NULL;
 }
 
 #endif // GRUNTZ_SERIALREFLOOKUP_H

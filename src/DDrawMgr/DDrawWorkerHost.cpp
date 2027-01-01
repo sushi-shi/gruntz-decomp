@@ -9,7 +9,7 @@
 #include <Wwd/WwdSpatialMgr.h>
 
 RVA(0x00163a90, 0x17)
-i32 CLevelPlane::IsLoaded() {
+i32 CLevelPlane::IsValid() {
     if (m_tileHandles != NULL && m_tileRowOffsets != NULL) {
         return 1;
     }
@@ -17,7 +17,7 @@ i32 CLevelPlane::IsLoaded() {
 }
 
 RVA(0x00163ab0, 0x6)
-LoadableClassId CLevelPlane::GetClassId() {
+unsigned long CLevelPlane::GetType() {
     return CLASSID_LEVEL_PLANE;
 }
 

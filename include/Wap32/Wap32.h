@@ -103,11 +103,11 @@ public:
     virtual ~CGameMgr() {
         Term();
     }
-    virtual b32 Run(CGameWnd* pGameWnd, char* szCmdLine);
+    virtual b32 Setup(CGameWnd* pGameWnd, char* szCmdLine);
     virtual void Term();
     virtual b32 IsValid();
 
-    virtual b32 PerFrameTick();
+    virtual b32 OnUpdate();
     virtual b32 OnCommand(u16, u32, long);
 
     CGameWnd* const& GetGameWindow() const {

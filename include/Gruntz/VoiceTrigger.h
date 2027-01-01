@@ -24,7 +24,7 @@ public:
     virtual void ProcessState(u32 actionId) OVERRIDE;
     static void BuildStateMap();
 
-    i32 Tick();
+    i32 Idle();
 };
 
 #endif // GRUNTZ_CVOICETRIGGER_H

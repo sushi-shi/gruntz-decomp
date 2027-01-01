@@ -128,11 +128,11 @@ void CWarpStonePad::ProcessState(u32 id) {
 
 RVA(0x0010da20, 0x18d)
 void CWarpStonePad::BuildStateMap() {
-    REGISTER_ACT(CActRegPool<CWarpStonePad>::s_table, "A", &CWarpStonePad::AdvanceAnim);
+    REGISTER_ACT(CActRegPool<CWarpStonePad>::s_table, "A", &CWarpStonePad::Idle);
 }
 
 RVA(0x0010dc20, 0x3)
-i32 CWarpStonePad::AdvanceAnim() {
+i32 CWarpStonePad::Idle() {
     return 0;
 }
 
@@ -160,11 +160,11 @@ void CTileTriggerSwitch::ProcessState(u32 id) {
 
 RVA(0x0010e000, 0x18d)
 void CTileTriggerSwitch::BuildStateMap() {
-    REGISTER_ACT(CActRegPool<CTileTriggerSwitch>::s_table, "A", &CTileTriggerSwitch::AdvanceAnim);
+    REGISTER_ACT(CActRegPool<CTileTriggerSwitch>::s_table, "A", &CTileTriggerSwitch::Idle);
 }
 
 RVA(0x0010e200, 0x3)
-i32 CTileTriggerSwitch::AdvanceAnim() {
+i32 CTileTriggerSwitch::Idle() {
     return 0;
 }
 
@@ -197,7 +197,7 @@ void CTileTrigger::ProcessState(u32 id) {
 
 RVA(0x0010e600, 0x18d)
 void CTileTrigger::BuildStateMap() {
-    REGISTER_ACT(CActRegPool<CTileTrigger>::s_table, "A", &CTileTrigger::AdvanceAnim);
+    REGISTER_ACT(CActRegPool<CTileTrigger>::s_table, "A", &CTileTrigger::Idle);
 }
 
 // @early-stop
@@ -229,16 +229,16 @@ void CBrickz::ProcessState(u32 id) {
 
 RVA(0x0010ebe0, 0x18d)
 void CBrickz::BuildStateMap() {
-    REGISTER_ACT(CActRegPool<CBrickz>::s_table, "A", &CBrickz::Trigger);
+    REGISTER_ACT(CActRegPool<CBrickz>::s_table, "A", &CBrickz::Idle);
 }
 
 RVA(0x0010ede0, 0x3)
-i32 CBrickz::Trigger() {
+i32 CBrickz::Idle() {
     return 0;
 }
 
 RVA(0x0010ee00, 0x3)
-i32 CTileTrigger::AdvanceAnim() {
+i32 CTileTrigger::Idle() {
     return 0;
 }
 
@@ -356,7 +356,7 @@ i32 CCheckpointTrigger::Unset() {
     if (cue != NULL) {
         cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
     }
-    g_gameReg->OnCheckpointReached();
+    g_gameReg->DoCheckpointDialog();
 
     i32 hi = m_switchCount - 1;
 
@@ -456,11 +456,7 @@ void CTileTriggerTransition::ProcessState(u32 id) {
 
 RVA(0x0010fe70, 0x18d)
 void CTileTriggerTransition::BuildStateMap() {
-    REGISTER_ACT(
-        CActRegPool<CTileTriggerTransition>::s_table,
-        "A",
-        &CTileTriggerTransition::UpdateTransitionAnimation
-    );
+    REGISTER_ACT(CActRegPool<CTileTriggerTransition>::s_table, "A", &CTileTriggerTransition::Idle);
 }
 
 RVA(0x00110070, 0x71)
@@ -474,7 +470,7 @@ b32 CTileTriggerTransition::Init(const char* imageSetName, const char* animation
 }
 
 RVA(0x00110110, 0x39)
-i32 CTileTriggerTransition::UpdateTransitionAnimation() {
+i32 CTileTriggerTransition::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete())
     return 0;

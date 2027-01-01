@@ -25,10 +25,10 @@ class CWap;
 class CLogic : public CWapObj {
 public:
     virtual ~CLogic() OVERRIDE;
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual i32 Init(LogicRecordDispatchFn dispatch, i32 flags);
 

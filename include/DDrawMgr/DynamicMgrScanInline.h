@@ -10,7 +10,7 @@ inline CDynamic* CDynamicMgr::NextSpriteChild() {
         return NULL;
     }
     CDynamic* object = NextChild(m_spriteScanCursor);
-    if (object->GetClassId() == CLASSID_WWD_SPRITE_OBJECT) {
+    if (object->GetType() == CLASSID_WWD_SPRITE_OBJECT) {
         return object;
     }
     return NextSpriteChild();

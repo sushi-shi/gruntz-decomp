@@ -57,25 +57,25 @@ class CCheatMgr;
 class CShadeTableCache;
 class CVoiceMgr;
 class CGameLevel;
-class CLightFxMgr;
+class CLightMgr;
 
 class CRezMgr;
 class CRegMgr;
 class CChatMgr;
 class CGruntMgr;
 class CPlay;
-class CGameStats;
+class CStatsMgr;
 
 class CGruntzMgr : public CGameMgr {
 public:
     CGruntzMgr();
     virtual ~CGruntzMgr() OVERRIDE;
-    virtual i32 Run(CGameWnd*, char*) OVERRIDE;
+    virtual i32 Setup(CGameWnd*, char*) OVERRIDE;
     virtual i32 IsValid() OVERRIDE;
 
     virtual void Term() OVERRIDE;
     void FinalizeLevelAndShowResults();
-    void OnCheckpointReached();
+    void DoCheckpointDialog();
     void DelayedQuit();
 
     i32 LaunchPortal(i32 quitAfter);
@@ -117,16 +117,16 @@ public:
     i32 InitializeLobbyConnectionSettings();
     CString BuildMoviePath(MovieId movie);
 
-    virtual i32 PerFrameTick() OVERRIDE;
+    virtual i32 OnUpdate() OVERRIDE;
 
     void RefreshGameClock();
-    void HandleAppActivation(b32 active, i32 unused);
+    void OnActivateApp(b32 active, unsigned long unused);
     i32 IsPlayState();
     i32 EnsureStandardVideoMode(b32 save);
-    i32 SetVideoMode(i32 w, i32 h, b32 saveMode);
+    i32 SetVideoResolution(i32 w, i32 h, b32 saveMode);
 
-    i32 TryNextResolution();
-    i32 TryPreviousResolution();
+    i32 IncVideoResolution();
+    i32 DecVideoResolution();
 
     i32 OnChar(i32 charCode, long keyData);
     i32 OnKeyDown(i32 virtualKey, long keyData);
@@ -153,11 +153,11 @@ public:
     i32 CheckMovieFileExists();
     CState* FindState(i32 id);
 
-    i32 GoToNextLevel();
-    i32 GoToPrevLevel();
-    i32 ToggleObjectLayer();
-    i32 ToggleHeightLayer();
-    i32 ToggleBaseLayer();
+    i32 SetNextGameLevel();
+    i32 SetPreviousGameLevel();
+    i32 ToggleTopPlane();
+    i32 ToggleMiddlePlane();
+    i32 ToggleBottomPlane();
     i32 PollUnlessIdle();
     i32 RejectWorldFileCommand();
     i32 AppendChatMessage(const char* msg);
@@ -236,12 +236,12 @@ public:
     i32 UpdateBattlez();
     i32 SetupBattlez();
     void SetTileHandle(i32 x, i32 y, i32 tileHandle);
-    i32 LoadLevel(i32 level, b32 forceTransition, i32 unused);
+    i32 SetGameLevel(i32 level, b32 forceTransition, i32 unused);
     i32 SwitchToNextState();
 
     i32 SetGameState(i32 stateId, i32 areaArg, b32 keepCurrent, i32 unused);
 
-    void ShowModalMessage(const char* msg);
+    void DisplayMessage(const char* msg);
 
     i32 RunMfcDialog(class CDialog* dlg, b32 notify);
     i32 FinishLevel(b32 pauseGame, b32 pauseMusic);
@@ -262,16 +262,16 @@ public:
     i32 SaveState(CArchiver* ar);
     i32 LoadState(CArchiver* ar);
 
-    RECT* GetRect(RECT* out);
+    RECT* GetViewRect(RECT* out);
 
-    i32 ResolveLevelChecksum(
+    unsigned long GetLevelCRC(
         b32 useDirectLevelReference,
         b32 isBattlez,
         b32 isCustom,
         i32 levelId,
         CString levelName
     );
-    void CommitSinglePlayerProgress();
+    void UpdateStats();
 
     i32 SerializeGameState(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
     void RecomputeViewScale();
@@ -282,11 +282,11 @@ public:
 
     CString GetRezPath();
 
-    void SetGameClock(i32 now, i32 delta, i32 abs);
-    void ResetClockGlobals();
+    void SetTimes(unsigned long now, unsigned long delta, unsigned long abs);
+    void ClearCheats();
     i32 UpdateGameplayInput();
     void SetSound(b32 enabled);
-    i32 ApplySavedVideoMode();
+    i32 RestoreVideoResolution();
     i32 OnPaint();
     void OnMusicMuteBegin();
     void OnMusicMuteEnd();
@@ -319,7 +319,7 @@ public:
     i32 CountActivePlayers(b32 includeComputerPlayers);
 
     CPlayerSlot* FindPlayerByNetworkId(i32 networkPlayerId);
-    i32 RemovePlayer(i32 slot);
+    i32 ResetPlayerSlot(i32 slot);
     void RemoveAllPlayers();
     i32 IsStandardVideoMode();
     i32 DebugJumpLevel();
@@ -328,7 +328,7 @@ public:
 
     i32 DoSaveDialog();
 
-    i32 IsBattlezMapFile(CString path);
+    i32 IsCustomBattlezLevel(CString path);
 
     i32 PlayMovie(i32 entryId);
 
@@ -350,11 +350,11 @@ public:
         m_isEasyMode = easyMode;
     }
 
-    CGameStats* GetGameStats() const {
+    CStatsMgr* GetGameStats() const {
         return m_gameStats;
     }
 
-    CLightFxMgr* GetLightFxMgr() const {
+    CLightMgr* GetLightFxMgr() const {
         return m_lightFxMgr;
     }
 
@@ -432,9 +432,9 @@ public:
 
     CGruntPaletteTable* m_gruntPalettes;
 
-    CLightFxMgr* m_lightFxMgr;
+    CLightMgr* m_lightFxMgr;
 
-    CGameStats* m_gameStats;
+    CStatsMgr* m_gameStats;
     i32 m_numRuns;
     i32 m_numMovies;
     ColorDepth m_colorDepth;
@@ -516,9 +516,9 @@ i32 __stdcall LaunchPortalExe(char* outPath);
 char GetGruntzDriveLetter();
 void ResetPlayerColorAvailability();
 
-BOOL CALLBACK SetSkillLevelDialogProc(HWND, UINT, WPARAM, LPARAM);
-BOOL CALLBACK WarpDialogProc(HWND, UINT, WPARAM, LPARAM);
-BOOL CALLBACK PsycheDialogProc(HWND, UINT, WPARAM, LPARAM);
-BOOL CALLBACK JumpLevelDialogProc(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK Debug_SkillDlg(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK Debug_PositionDlg(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK PsycheDlg(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK Debug_JumpLevelDlg(HWND, UINT, WPARAM, LPARAM);
 
 #endif // GRUNTZ_GRUNTZ_GRUNTZMGR_H

@@ -13,12 +13,12 @@ class CVoiceMgr;
 class CState;
 class CAmbientSoundMgr;
 class CGruntMgr;
-class CGameStats;
+class CStatsMgr;
 struct CDisplayBuffers;
 class CImageSetRegistry;
 
 class CGruntPaletteTable;
-class CLightFxMgr;
+class CLightMgr;
 
 class CShadeTableCache;
 

@@ -40,7 +40,7 @@ CInitLevel::~CInitLevel() {
     Reset();
 }
 
-RVA_COMPGEN(0x00099ca0, 0x49, ??1CResourceNameList@@QAE@XZ)
+RVA_COMPGEN(0x00099ca0, 0x49, ??1CSetList@@QAE@XZ)
 
 RVA(0x00099d10, 0x20)
 i32 InitLevel(i32 levelIndex) {
@@ -190,19 +190,19 @@ void CInitLevel::Reset() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0009a0d0, 0x133)
-CResourceNameEntry* CResourceNameList::FindEntry(CString name, b32 allowPrefixMatch) {
+CSetInfo* CSetList::GetSetInfo(CString name, b32 allowPrefixMatch) {
     for (POSITION n = m_entries.GetHeadPosition(); n != NULL;) {
-        CResourceNameEntry* e = NextEntry(n);
+        CSetInfo* e = NextEntry(n);
         if (e == NULL) {
             continue;
         }
         if (allowPrefixMatch != false) {
-            CString nm = e->GetName();
+            CString nm = e->GetSetString();
             if (strncmp(nm, name, nm.GetLength()) == 0) {
                 return e;
             }
         } else {
-            if (name == e->GetName()) {
+            if (name == e->GetSetString()) {
                 return e;
             }
         }
@@ -211,14 +211,14 @@ CResourceNameEntry* CResourceNameList::FindEntry(CString name, b32 allowPrefixMa
 }
 
 RVA(0x0009a290, 0x138)
-CResourceNameEntry* CResourceNameList::FindByName(const CString& name) {
+CSetInfo* CSetList::FindSetInfo(CString& name) {
     CString key = name + "_";
     for (POSITION n = m_entries.GetHeadPosition(); n != NULL;) {
-        CResourceNameEntry* e = NextEntry(n);
+        CSetInfo* e = NextEntry(n);
         if (e == NULL) {
             continue;
         }
-        CString nm = e->GetName();
+        CString nm = e->GetSetString();
         if (name.Compare(nm) == 0) {
             return e;
         }
@@ -231,13 +231,13 @@ CResourceNameEntry* CResourceNameList::FindByName(const CString& name) {
 }
 
 RVA(0x0009a420, 0x1c)
-void CResourceNameList::ClearPresenceMarks() {
+void CSetList::UnMarkSets() {
     POSITION p = m_entries.GetHeadPosition();
     if (p == NULL) {
         return;
     }
     do {
-        CResourceNameEntry* e = NextEntry(p);
+        CSetInfo* e = NextEntry(p);
         if (e != NULL) {
             e->m_resourcePresent = false;
         }
@@ -245,10 +245,10 @@ void CResourceNameList::ClearPresenceMarks() {
 }
 
 RVA(0x0009a450, 0x36)
-void CResourceNameList::DeleteAllEntries() {
+void CSetList::RemoveAll() {
     POSITION node = m_entries.GetHeadPosition();
     while (node != NULL) {
-        CResourceNameEntry* e = NextEntry(node);
+        CSetInfo* e = NextEntry(node);
         if (e != NULL) {
             delete e;
         }
@@ -256,7 +256,7 @@ void CResourceNameList::DeleteAllEntries() {
     m_entries.RemoveAll();
 }
 
-RVA_COMPGEN(0x0009a4a0, 0x5, ??1CResourceNameEntry@@QAE@XZ)
+RVA_COMPGEN(0x0009a4a0, 0x5, ??1CSetInfo@@QAE@XZ)
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
@@ -276,7 +276,7 @@ i32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
     if (surfaceMgr == NULL) {
         return 0;
     }
-    m_objectResources.ClearPresenceMarks();
+    m_objectResources.UnMarkSets();
 
     CMapStringToOb* registryMap = &surfaceMgr->GetImageRegistry()->m_imageSetsByName;
     if (registryMap == NULL) {
@@ -290,7 +290,7 @@ i32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
         CObject* workerObject = NULL;
         registryMap->GetNextAssoc(pos, key, workerObject);
         if (strncmp(static_cast<LPCTSTR>(key), "OBJECTZ_", 8) == 0) {
-            CResourceNameEntry* resourceEntry = m_objectResources.FindByName(key);
+            CSetInfo* resourceEntry = m_objectResources.FindSetInfo(key);
             if (resourceEntry != NULL) {
                 resourceEntry->m_resourcePresent = true;
             } else {
@@ -306,27 +306,23 @@ i32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
     }
     toRemove.RemoveAll();
 
-    CResourceNameList* resources = &m_objectResources;
-    CResourceNameEntry* resourceEntry = resources->FirstEntry();
+    CSetList* resources = &m_objectResources;
+    CSetInfo* resourceEntry = resources->FirstEntry();
     while (resourceEntry != NULL) {
         if (resourceEntry->m_resourcePresent == false) {
             char resourcePath[0x80];
             g_resourceInstallActive = true;
-            sprintf(
-                resourcePath,
-                "IMAGEZ_%s",
-                static_cast<LPCTSTR>(resourceEntry->GetObjectResourceSuffix())
-            );
+            sprintf(resourcePath, "IMAGEZ_%s", static_cast<LPCTSTR>(resourceEntry->GetRezString()));
             CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
             if (resourceTree == NULL) {
                 return 0;
             }
             surfaceMgr->GetImageRegistry()->LoadImageSetsFromTree(
                 resourceTree,
-                static_cast<LPCTSTR>(resourceEntry->GetName()),
+                static_cast<LPCTSTR>(resourceEntry->GetSetString()),
                 "_"
             );
-            TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetName()));
+            TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetSetString()));
             g_resourceInstallActive = false;
             resourceEntry->m_resourcePresent = true;
         }
@@ -336,7 +332,7 @@ i32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
 }
 
 RVA(0x0009a830, 0xa4)
-CString CResourceNameEntry::GetObjectResourceSuffix() {
+CString CSetInfo::GetRezString() {
     CString tmp;
     i32 len = m_name.GetLength();
     if (len == 0) {
@@ -354,7 +350,7 @@ i32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
     if (surfaceMgr == NULL) {
         return 0;
     }
-    m_objectResources.ClearPresenceMarks();
+    m_objectResources.UnMarkSets();
 
     CMapStringToPtr* registryMap = &surfaceMgr->SoundRegistry()->m_cues;
     if (registryMap == NULL) {
@@ -368,7 +364,7 @@ i32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
         CSound* cue = NULL;
         MapGetNext(*registryMap, pos, key, cue);
         if (strncmp(static_cast<LPCTSTR>(key), "OBJECTZ_", 8) == 0) {
-            CResourceNameEntry* resourceEntry = m_objectResources.FindByName(key);
+            CSetInfo* resourceEntry = m_objectResources.FindSetInfo(key);
             if (resourceEntry != NULL) {
                 resourceEntry->m_resourcePresent = true;
             } else {
@@ -384,23 +380,22 @@ i32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
     }
     toRemove.RemoveAll();
 
-    CResourceNameList* resources = &m_objectResources;
-    CResourceNameEntry* resourceEntry = resources->FirstEntry();
+    CSetList* resources = &m_objectResources;
+    CSetInfo* resourceEntry = resources->FirstEntry();
     while (resourceEntry != NULL) {
         if (resourceEntry->m_resourcePresent == false) {
             char resourcePath[0x80];
-            sprintf(
-                resourcePath,
-                "SOUNDZ_%s",
-                static_cast<LPCTSTR>(resourceEntry->GetObjectResourceSuffix())
-            );
+            sprintf(resourcePath, "SOUNDZ_%s", static_cast<LPCTSTR>(resourceEntry->GetRezString()));
             CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
             if (resourceTree == NULL) {
                 return 0;
             }
-            surfaceMgr->SoundRegistry()
-                ->LoadFromTree(resourceTree, static_cast<LPCTSTR>(resourceEntry->GetName()), "_");
-            TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetName()));
+            surfaceMgr->SoundRegistry()->LoadFromTree(
+                resourceTree,
+                static_cast<LPCTSTR>(resourceEntry->GetSetString()),
+                "_"
+            );
+            TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetSetString()));
             resourceEntry->m_resourcePresent = true;
         }
         resourceEntry = resources->NextEntry();
@@ -413,7 +408,7 @@ i32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
     if (surfaceMgr == NULL) {
         return 0;
     }
-    m_objectResources.ClearPresenceMarks();
+    m_objectResources.UnMarkSets();
 
     CMapStringToPtr* registryMap = &surfaceMgr->GetAnimationRegistry()->m_animations;
     if (registryMap == NULL) {
@@ -427,7 +422,7 @@ i32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
         CAni* animation = NULL;
         MapGetNext(*registryMap, pos, key, animation);
         if (strncmp(static_cast<LPCTSTR>(key), "OBJECTZ_", 8) == 0) {
-            CResourceNameEntry* resourceEntry = m_objectResources.FindByName(key);
+            CSetInfo* resourceEntry = m_objectResources.FindSetInfo(key);
             if (resourceEntry != NULL) {
                 resourceEntry->m_resourcePresent = true;
             } else {
@@ -443,23 +438,22 @@ i32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
     }
     toRemove.RemoveAll();
 
-    CResourceNameList* resources = &m_objectResources;
-    CResourceNameEntry* resourceEntry = resources->FirstEntry();
+    CSetList* resources = &m_objectResources;
+    CSetInfo* resourceEntry = resources->FirstEntry();
     while (resourceEntry != NULL) {
         if (resourceEntry->m_resourcePresent == false) {
             char resourcePath[0x80];
-            sprintf(
-                resourcePath,
-                "ANIZ_%s",
-                static_cast<LPCTSTR>(resourceEntry->GetObjectResourceSuffix())
-            );
+            sprintf(resourcePath, "ANIZ_%s", static_cast<LPCTSTR>(resourceEntry->GetRezString()));
             CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
             if (resourceTree == NULL) {
                 return 0;
             }
-            surfaceMgr->GetAnimationRegistry()
-                ->LoadFromTree(resourceTree, static_cast<LPCTSTR>(resourceEntry->GetName()), "_");
-            TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetName()));
+            surfaceMgr->GetAnimationRegistry()->LoadFromTree(
+                resourceTree,
+                static_cast<LPCTSTR>(resourceEntry->GetSetString()),
+                "_"
+            );
+            TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetSetString()));
             resourceEntry->m_resourcePresent = true;
         }
         resourceEntry = resources->NextEntry();

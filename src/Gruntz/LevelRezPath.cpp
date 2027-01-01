@@ -16,7 +16,7 @@
 // @early-stop
 RVA(0x00093d40, 0x473)
 
-i32 CGruntzMgr::ResolveLevelChecksum(
+unsigned long CGruntzMgr::GetLevelCRC(
     b32 useDirectLevelReference,
     b32 isBattlez,
     b32 isCustom,

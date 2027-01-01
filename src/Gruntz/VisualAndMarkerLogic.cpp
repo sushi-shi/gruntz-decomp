@@ -168,7 +168,7 @@ CSingleFrameMessage::CSingleFrameMessage(CDynamic* obj)
     CRect bounds;
     {
         RECT frame;
-        bounds = *g_gameReg->GetRect(&frame);
+        bounds = *g_gameReg->GetViewRect(&frame);
     }
     CSize half;
     half.cy = bounds.Height() / 2;
@@ -226,7 +226,7 @@ void CSimpleAnimation::ProcessState(u32 id) {
 }
 
 RVA(0x000abd70, 0x18d)
-void RegisterSimpleAnimLogic() {
+void CSimpleAnimation::BuildStateMap() {
     REGISTER_ACT(CSimpleAnimation::m_stateMap, "A", &CSimpleAnimation::AdvanceAnim);
 }
 
@@ -394,7 +394,7 @@ void CMenuSparkle::ProcessState(u32 id) {
 }
 
 RVA(0x000adfc0, 0x18d)
-void RegisterMenuSparkleActions() {
+void CMenuSparkle::BuildStateMap() {
     REGISTER_ACT(CMenuSparkle::m_stateMap, "A", &CMenuSparkle::AdvanceAnim);
 }
 
@@ -502,11 +502,11 @@ void CSingleAnimation::ProcessState(u32 id) {
 
 RVA(0x000aeb80, 0x18d)
 void CSingleAnimation::BuildStateMap() {
-    REGISTER_ACT(m_stateMap, "A", &CSingleAnimation::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CSingleAnimation::Idle);
 }
 
 RVA(0x000aed80, 0x39)
-i32 CSingleAnimation::AdvanceAnim() {
+i32 CSingleAnimation::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete())
     return 0;

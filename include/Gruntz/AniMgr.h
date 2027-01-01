@@ -14,7 +14,7 @@ class CAniMgr : public CWapObj {
 public:
     CAniMgr(CWap* owner) : CWapObj(owner, 0, 0, CWapObj::NO_SEED) {}
 
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
     virtual i32 IsReady() OVERRIDE;
     virtual void Unload() OVERRIDE;
 

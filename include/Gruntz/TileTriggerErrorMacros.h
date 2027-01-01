@@ -9,7 +9,7 @@
     do {                                                                                           \
         CString message;                                                                           \
         message.Format((messageFormat), (x), (y));                                                 \
-        g_gameReg->ShowModalMessage(message);                                                      \
+        g_gameReg->DisplayMessage(message);                                                        \
         g_gameReg->ReportError(IDX(errorClass), IDX(errorSite));                                   \
     } while (0)
 

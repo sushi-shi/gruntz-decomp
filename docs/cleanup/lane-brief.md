@@ -157,7 +157,7 @@ brief or the tools slowed you down.
   differently (`CState::ReleaseResources`).
 - **Plain tests instead of carriers.** `eq = (a == b); if (eq)` and other
   single-use temporaries were written to steer codegen; the plain test is
-  usually what matches (`CBattlezAiController::Update`).
+  usually what matches (`CCompConAI::Update`).
 - **Plain `for`/`while` loops** for hand-inverted `if (n) do { } while (n)` and
   hand-written count-down loops; the bytes are the same.
 - **An inline with a folded arm.** A copy or blit that matches only through an

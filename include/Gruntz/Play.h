@@ -27,7 +27,7 @@
 
 class CMidiMgr;
 class MidiSequence;
-class CGameStats;
+class CStatsMgr;
 class CGruntzChatBox;
 class CChatMgr;
 class CAmbientSoundMgr;
@@ -119,7 +119,7 @@ public:
 
     virtual i32 CountObjectsByCategory(WwdObjectType category);
 
-    virtual i32 ResolveSharedAssetDirectories();
+    virtual i32 SetRezDirs();
 
     virtual i32 SetLevel(i32 level, i32 unused);
 
@@ -139,9 +139,14 @@ public:
 
     virtual void UpdateWorldFrame();
     virtual i32 UpdateWorldFixedSteps();
-    virtual i32 LoadMusicSequences(i32);
-    virtual i32 LoadLevelWorld(i32);
 
+protected:
+    virtual i32 LoadMusic(i32);
+
+protected:
+    virtual i32 LoadWorld(i32);
+
+public:
     Coord* StartMarkerAt(i32 index) {
         return static_cast<Coord*>(m_startMarkers.GetAt(index));
     }
@@ -293,14 +298,16 @@ protected:
 
 public:
     i32 EnterMode(GameStateId mode);
-    i32 StartGame();
+    i32 StartLevelPlay();
 
     i32 FindStartPointAt(i32 x, i32 y, i32* outX, i32* outY);
 
     i32 AddLevelGruntz();
 
-    i32 ConfigureSoundReplayDelays();
+protected:
+    i32 SetSoundDelays();
 
+public:
     i32 UnloadGruntz(CMulti* multiplayerSession);
 
     i32 LoadRequiredCharacterAssets(CMulti* multiplayerSession, i32* loadedAssetGroups);
@@ -418,7 +425,7 @@ public:
     MidiSequence* m_savedMusicSequence;
 
     i32 SaveUnderAndDrawCursor(CVirtPage* pair);
-    i32 LoadCursorSprites(i32 cursorId, b32 targetValid);
+    i32 SetCursor(i32 cursorId, b32 targetValid);
     i32 LoadScrollSpeedOptions();
     i32 LoadGrunt(i32 gruntType, i32 loadAssets, i32 showLoadingText, CMulti* multiplayerSession);
 

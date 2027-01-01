@@ -43,7 +43,7 @@ i32 CMiniMap::Init(CGruntzMgr* gameMgr, i32 refreshIntervalMs) {
     m_refreshInterval = refreshIntervalMs;
     m_cellScale = 1;
     m_refreshRemaining = 0;
-    if (!AllocSurface()) {
+    if (!CreateSurface()) {
         return 0;
     }
     SET_RECT_COMPONENTS(m_drawRect, 0, 0, 0, 0);
@@ -53,7 +53,7 @@ i32 CMiniMap::Init(CGruntzMgr* gameMgr, i32 refreshIntervalMs) {
 
 RVA(0x000a3360, 0x29)
 void CMiniMap::Term() {
-    FreeSurface();
+    RemoveSurface();
     m_gameMgr = NULL;
     m_triggerMgr = NULL;
     m_mapMgr = NULL;
@@ -65,7 +65,7 @@ void CMiniMap::Term() {
 }
 
 RVA(0x000a33a0, 0x23)
-void CMiniMap::FreeSurface() {
+void CMiniMap::RemoveSurface() {
     if (m_world != NULL && m_surface != NULL) {
         m_world->GetDeviceManager()->RemoveSurface(m_surface);
         m_surface = NULL;
@@ -73,14 +73,14 @@ void CMiniMap::FreeSurface() {
 }
 
 RVA(0x000a33e0, 0x55)
-i32 CMiniMap::AllocSurface() {
+i32 CMiniMap::CreateSurface() {
     if (m_mapMgr == NULL) {
         return 0;
     }
     if (m_world == NULL) {
         return 0;
     }
-    FreeSurface();
+    RemoveSurface();
     CGruntzMapMgr* mapMgr = m_mapMgr;
     CWap* world = m_world;
 
@@ -115,13 +115,13 @@ i32 CMiniMap::Update(i32 elapsedMs, b32 forceRefresh) {
     }
     m_refreshRemaining = m_refreshInterval;
     if (m_surface == NULL) {
-        if (!AllocSurface()) {
+        if (!CreateSurface()) {
             return 0;
         }
     }
     if (m_surface->GetWidth() != static_cast<i32>(m_mapMgr->GetWidth())
         || m_surface->GetHeight() != static_cast<i32>(m_mapMgr->GetHeight())) {
-        if (!AllocSurface()) {
+        if (!CreateSurface()) {
             return 0;
         }
     }
@@ -307,49 +307,49 @@ void CMiniMap::DrawBorder(RECT* rect, CVirtPage* target, i32 color) {
 }
 
 RVA(0x000a3c90, 0xe8)
-i32 CMiniMap::SetAreaPalette(LevelArea area) {
+i32 CMiniMap::SetTileSetColors(i32 area) {
     if (area > AREA_LAST) {
         return 0;
     }
     memset(m_tileColors, 0, sizeof(m_tileColors));
     switch (area) {
         case AREA_ROCKY_ROADZ:
-            if (!BuildRockyRoadzPalette()) {
+            if (!SetTileSet1Colors()) {
                 return 0;
             }
             break;
         case AREA_GRUNTZICLEZ:
-            if (!BuildGruntziclezPalette()) {
+            if (!SetTileSet2Colors()) {
                 return 0;
             }
             break;
         case AREA_TROUBLE_IN_THE_TROPICZ:
-            if (!BuildTropiczPalette()) {
+            if (!SetTileSet3Colors()) {
                 return 0;
             }
             break;
         case AREA_HIGH_ON_SWEETZ:
-            if (!BuildHighOnSweetzPalette()) {
+            if (!SetTileSet4Colors()) {
                 return 0;
             }
             break;
         case AREA_HIGH_ROLLERZ:
-            if (!BuildHighRollerzPalette()) {
+            if (!SetTileSet5Colors()) {
                 return 0;
             }
             break;
         case AREA_HONEY_I_SHRUNK_THE_GRUNTZ:
-            if (!BuildHoneyPalette()) {
+            if (!SetTileSet6Colors()) {
                 return 0;
             }
             break;
         case AREA_MINIATURE_MASTERZ:
-            if (!BuildMiniatureMasterzPalette()) {
+            if (!SetTileSet7Colors()) {
                 return 0;
             }
             break;
         case AREA_GRUNTZ_IN_SPACE:
-            if (!BuildSpacePalette()) {
+            if (!SetTileSet8Colors()) {
                 return 0;
             }
             break;
@@ -359,7 +359,7 @@ i32 CMiniMap::SetAreaPalette(LevelArea area) {
 }
 
 RVA(0x000a3dc0, 0x85f)
-i32 CMiniMap::BuildRockyRoadzPalette() {
+i32 CMiniMap::SetTileSet1Colors() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x4f, 0x14, 0x01);
     u16 c01 = PackRgb16(0x63, 0x37, 0x13);
@@ -382,62 +382,62 @@ i32 CMiniMap::BuildRockyRoadzPalette() {
     u16 c18 = PackRgb16(0xb4, 0x61, 0x39);
     u16 c19 = PackRgb16(0x37, 0x30, 0x30);
     u16 c20 = PackRgb16(0xa0, 0xa0, 0x27);
-    FillSpan(1, 8, c00);
-    FillSpan(17, 36, c00);
+    SetTileColors(1, 8, c00);
+    SetTileColors(17, 36, c00);
     SetTileColor(buf, 90, c00);
-    FillSpan(195, 196, c00);
+    SetTileColors(195, 196, c00);
     SetTileColor(buf, 199, c00);
     SetTileColor(buf, 301, c00);
-    FillSpan(9, 16, c01);
+    SetTileColors(9, 16, c01);
     SetTileColor(buf, 91, c01);
-    FillSpan(197, 198, c01);
-    FillSpan(40, 73, c02);
-    FillSpan(270, 281, c02);
-    FillSpan(104, 115, c06);
-    FillSpan(120, 123, c06);
-    FillSpan(128, 139, c06);
-    FillSpan(144, 155, c04);
-    FillSpan(160, 163, c04);
-    FillSpan(168, 179, c04);
-    FillSpan(157, 158, c03);
-    FillSpan(165, 166, c03);
+    SetTileColors(197, 198, c01);
+    SetTileColors(40, 73, c02);
+    SetTileColors(270, 281, c02);
+    SetTileColors(104, 115, c06);
+    SetTileColors(120, 123, c06);
+    SetTileColors(128, 139, c06);
+    SetTileColors(144, 155, c04);
+    SetTileColors(160, 163, c04);
+    SetTileColors(168, 179, c04);
+    SetTileColors(157, 158, c03);
+    SetTileColors(165, 166, c03);
     SetTileColor(buf, 258, c03);
     SetTileColor(buf, 264, c03);
-    FillSpan(117, 118, c05);
-    FillSpan(0x7d, 0x7e, c05);
+    SetTileColors(117, 118, c05);
+    SetTileColors(0x7d, 0x7e, c05);
     SetTileColor(buf, 260, c05);
     SetTileColor(buf, 266, c05);
-    FillSpan(0x11a, 0x11d, c07);
+    SetTileColors(0x11a, 0x11d, c07);
     SetTileColor(buf, 257, c07);
     SetTileColor(buf, 259, c07);
-    FillSpan(0x105, 0x107, c07);
+    SetTileColors(0x105, 0x107, c07);
     SetTileColor(buf, 265, c07);
-    FillSpan(0x4d, 0x54, c08);
-    FillSpan(0x11e, 0x126, c08);
-    FillSpan(0xc9, 0xd1, c09);
-    FillSpan(0xdd, 0xe0, c10);
-    FillSpan(0xf1, 0xf2, c00);
-    FillSpan(0xed, 0xee, c11);
-    FillSpan(0xff, 0x100, c11);
-    FillSpan(0xe1, 0xe4, c12);
-    FillSpan(0xe5, 0xe8, c13);
-    FillSpan(0xfb, 0xfc, c13);
-    FillSpan(0xe9, 0xec, c14);
-    FillSpan(0xfd, 0xfe, c14);
-    FillSpan(0xef, 0xf0, c15);
-    FillSpan(0xf7, 0xf8, c15);
-    FillSpan(0xd9, 0xda, c16);
-    FillSpan(0xf9, 0xfa, c16);
-    FillSpan(0xf3, 0xf6, c17);
-    FillSpan(0x12e, 0x143, c18);
-    FillSpan(0xd5, 0xd6, c19);
-    FillSpan(0xd7, 0xd8, c20);
-    FillSpan(0x5c, 0x5f, c00);
+    SetTileColors(0x4d, 0x54, c08);
+    SetTileColors(0x11e, 0x126, c08);
+    SetTileColors(0xc9, 0xd1, c09);
+    SetTileColors(0xdd, 0xe0, c10);
+    SetTileColors(0xf1, 0xf2, c00);
+    SetTileColors(0xed, 0xee, c11);
+    SetTileColors(0xff, 0x100, c11);
+    SetTileColors(0xe1, 0xe4, c12);
+    SetTileColors(0xe5, 0xe8, c13);
+    SetTileColors(0xfb, 0xfc, c13);
+    SetTileColors(0xe9, 0xec, c14);
+    SetTileColors(0xfd, 0xfe, c14);
+    SetTileColors(0xef, 0xf0, c15);
+    SetTileColors(0xf7, 0xf8, c15);
+    SetTileColors(0xd9, 0xda, c16);
+    SetTileColors(0xf9, 0xfa, c16);
+    SetTileColors(0xf3, 0xf6, c17);
+    SetTileColors(0x12e, 0x143, c18);
+    SetTileColors(0xd5, 0xd6, c19);
+    SetTileColors(0xd7, 0xd8, c20);
+    SetTileColors(0x5c, 0x5f, c00);
     return 1;
 }
 
 RVA(0x000a4840, 0x32)
-inline void CMiniMap::FillSpan(u32 x1, u32 x2, u16 color) {
+inline void CMiniMap::SetTileColors(unsigned long x1, unsigned long x2, u16 color) {
     if (x1 > x2) {
         return;
     }
@@ -447,7 +447,7 @@ inline void CMiniMap::FillSpan(u32 x1, u32 x2, u16 color) {
 }
 
 RVA(0x000a4890, 0x852)
-i32 CMiniMap::BuildGruntziclezPalette() {
+i32 CMiniMap::SetTileSet2Colors() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0xe0, 0xed, 0xfe);
     u16 c01 = PackRgb16(0x89, 0x6e, 0x58);
@@ -469,61 +469,61 @@ i32 CMiniMap::BuildGruntziclezPalette() {
     u16 c17 = PackRgb16(0xb4, 0x61, 0x39);
     u16 c18 = PackRgb16(0x37, 0x30, 0x30);
     u16 c19 = PackRgb16(0xa0, 0xa0, 0x27);
-    FillSpan(1, 8, c00);
-    FillSpan(17, 36, c00);
+    SetTileColors(1, 8, c00);
+    SetTileColors(17, 36, c00);
     SetTileColor(buf, 90, c00);
-    FillSpan(195, 196, c00);
+    SetTileColors(195, 196, c00);
     SetTileColor(buf, 199, c00);
     SetTileColor(buf, 301, c00);
-    FillSpan(9, 16, c01);
+    SetTileColors(9, 16, c01);
     SetTileColor(buf, 91, c01);
-    FillSpan(197, 198, c01);
-    FillSpan(40, 73, c02);
-    FillSpan(270, 281, c02);
-    FillSpan(104, 115, c06);
-    FillSpan(120, 123, c06);
-    FillSpan(128, 139, c06);
-    FillSpan(144, 155, c04);
-    FillSpan(160, 163, c04);
-    FillSpan(168, 179, c04);
-    FillSpan(157, 158, c03);
-    FillSpan(165, 166, c03);
+    SetTileColors(197, 198, c01);
+    SetTileColors(40, 73, c02);
+    SetTileColors(270, 281, c02);
+    SetTileColors(104, 115, c06);
+    SetTileColors(120, 123, c06);
+    SetTileColors(128, 139, c06);
+    SetTileColors(144, 155, c04);
+    SetTileColors(160, 163, c04);
+    SetTileColors(168, 179, c04);
+    SetTileColors(157, 158, c03);
+    SetTileColors(165, 166, c03);
     SetTileColor(buf, 258, c03);
     SetTileColor(buf, 264, c03);
-    FillSpan(117, 118, c05);
-    FillSpan(0x7d, 0x7e, c05);
+    SetTileColors(117, 118, c05);
+    SetTileColors(0x7d, 0x7e, c05);
     SetTileColor(buf, 260, c05);
     SetTileColor(buf, 266, c05);
-    FillSpan(0x11a, 0x11d, c00);
+    SetTileColors(0x11a, 0x11d, c00);
     SetTileColor(buf, 257, c00);
     SetTileColor(buf, 259, c00);
-    FillSpan(0x105, 0x107, c00);
+    SetTileColors(0x105, 0x107, c00);
     SetTileColor(buf, 265, c00);
-    FillSpan(0x4d, 0x54, c07);
-    FillSpan(0x11e, 0x126, c07);
-    FillSpan(0xc9, 0xd1, c08);
-    FillSpan(0xdd, 0xe0, c09);
-    FillSpan(0xf1, 0xf2, c00);
-    FillSpan(0xed, 0xee, c10);
-    FillSpan(0xff, 0x100, c10);
-    FillSpan(0xe1, 0xe4, c11);
-    FillSpan(0xe5, 0xe8, c12);
-    FillSpan(0xfb, 0xfc, c12);
-    FillSpan(0xe9, 0xec, c13);
-    FillSpan(0xfd, 0xfe, c13);
-    FillSpan(0xef, 0xf0, c14);
-    FillSpan(0xf7, 0xf8, c14);
-    FillSpan(0xd9, 0xda, c15);
-    FillSpan(0xf9, 0xfa, c15);
-    FillSpan(0xf3, 0xf6, c16);
-    FillSpan(0x12e, 0x143, c17);
-    FillSpan(0xd5, 0xd6, c18);
-    FillSpan(0xd7, 0xd8, c19);
-    FillSpan(0x5c, 0x5f, c00);
+    SetTileColors(0x4d, 0x54, c07);
+    SetTileColors(0x11e, 0x126, c07);
+    SetTileColors(0xc9, 0xd1, c08);
+    SetTileColors(0xdd, 0xe0, c09);
+    SetTileColors(0xf1, 0xf2, c00);
+    SetTileColors(0xed, 0xee, c10);
+    SetTileColors(0xff, 0x100, c10);
+    SetTileColors(0xe1, 0xe4, c11);
+    SetTileColors(0xe5, 0xe8, c12);
+    SetTileColors(0xfb, 0xfc, c12);
+    SetTileColors(0xe9, 0xec, c13);
+    SetTileColors(0xfd, 0xfe, c13);
+    SetTileColors(0xef, 0xf0, c14);
+    SetTileColors(0xf7, 0xf8, c14);
+    SetTileColors(0xd9, 0xda, c15);
+    SetTileColors(0xf9, 0xfa, c15);
+    SetTileColors(0xf3, 0xf6, c16);
+    SetTileColors(0x12e, 0x143, c17);
+    SetTileColors(0xd5, 0xd6, c18);
+    SetTileColors(0xd7, 0xd8, c19);
+    SetTileColors(0x5c, 0x5f, c00);
     return 1;
 }
 RVA(0x000a5310, 0x855)
-i32 CMiniMap::BuildTropiczPalette() {
+i32 CMiniMap::SetTileSet3Colors() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x4e, 0x78, 0x1c);
     u16 c01 = PackRgb16(0x23, 0x23, 0x23);
@@ -546,61 +546,61 @@ i32 CMiniMap::BuildTropiczPalette() {
     u16 c18 = PackRgb16(0xb4, 0x61, 0x39);
     u16 c19 = PackRgb16(0x37, 0x30, 0x30);
     u16 c20 = PackRgb16(0xa0, 0xa0, 0x27);
-    FillSpan(1, 8, c00);
-    FillSpan(17, 36, c00);
+    SetTileColors(1, 8, c00);
+    SetTileColors(17, 36, c00);
     SetTileColor(buf, 90, c00);
-    FillSpan(195, 196, c00);
+    SetTileColors(195, 196, c00);
     SetTileColor(buf, 199, c00);
     SetTileColor(buf, 301, c00);
-    FillSpan(9, 16, c01);
+    SetTileColors(9, 16, c01);
     SetTileColor(buf, 91, c01);
-    FillSpan(197, 198, c01);
-    FillSpan(40, 73, c02);
-    FillSpan(270, 281, c02);
-    FillSpan(104, 115, c06);
-    FillSpan(120, 123, c06);
-    FillSpan(128, 139, c06);
-    FillSpan(144, 155, c04);
-    FillSpan(160, 163, c04);
-    FillSpan(168, 179, c04);
-    FillSpan(157, 158, c03);
-    FillSpan(165, 166, c03);
+    SetTileColors(197, 198, c01);
+    SetTileColors(40, 73, c02);
+    SetTileColors(270, 281, c02);
+    SetTileColors(104, 115, c06);
+    SetTileColors(120, 123, c06);
+    SetTileColors(128, 139, c06);
+    SetTileColors(144, 155, c04);
+    SetTileColors(160, 163, c04);
+    SetTileColors(168, 179, c04);
+    SetTileColors(157, 158, c03);
+    SetTileColors(165, 166, c03);
     SetTileColor(buf, 258, c03);
     SetTileColor(buf, 264, c03);
-    FillSpan(117, 118, c05);
-    FillSpan(0x7d, 0x7e, c05);
+    SetTileColors(117, 118, c05);
+    SetTileColors(0x7d, 0x7e, c05);
     SetTileColor(buf, 260, c05);
     SetTileColor(buf, 266, c05);
-    FillSpan(0x11a, 0x11d, c07);
+    SetTileColors(0x11a, 0x11d, c07);
     SetTileColor(buf, 257, c07);
     SetTileColor(buf, 259, c07);
-    FillSpan(0x105, 0x107, c07);
+    SetTileColors(0x105, 0x107, c07);
     SetTileColor(buf, 265, c07);
-    FillSpan(0x4d, 0x54, c08);
-    FillSpan(0x11e, 0x126, c08);
-    FillSpan(0xc9, 0xd1, c09);
-    FillSpan(0xdd, 0xe0, c10);
-    FillSpan(0xf1, 0xf2, c00);
-    FillSpan(0xed, 0xee, c11);
-    FillSpan(0xff, 0x100, c11);
-    FillSpan(0xe1, 0xe4, c12);
-    FillSpan(0xe5, 0xe8, c13);
-    FillSpan(0xfb, 0xfc, c13);
-    FillSpan(0xe9, 0xec, c14);
-    FillSpan(0xfd, 0xfe, c14);
-    FillSpan(0xef, 0xf0, c15);
-    FillSpan(0xf7, 0xf8, c15);
-    FillSpan(0xd9, 0xda, c16);
-    FillSpan(0xf9, 0xfa, c16);
-    FillSpan(0xf3, 0xf6, c17);
-    FillSpan(0x12e, 0x143, c18);
-    FillSpan(0xd5, 0xd6, c19);
-    FillSpan(0xd7, 0xd8, c20);
-    FillSpan(0x5c, 0x5f, c00);
+    SetTileColors(0x4d, 0x54, c08);
+    SetTileColors(0x11e, 0x126, c08);
+    SetTileColors(0xc9, 0xd1, c09);
+    SetTileColors(0xdd, 0xe0, c10);
+    SetTileColors(0xf1, 0xf2, c00);
+    SetTileColors(0xed, 0xee, c11);
+    SetTileColors(0xff, 0x100, c11);
+    SetTileColors(0xe1, 0xe4, c12);
+    SetTileColors(0xe5, 0xe8, c13);
+    SetTileColors(0xfb, 0xfc, c13);
+    SetTileColors(0xe9, 0xec, c14);
+    SetTileColors(0xfd, 0xfe, c14);
+    SetTileColors(0xef, 0xf0, c15);
+    SetTileColors(0xf7, 0xf8, c15);
+    SetTileColors(0xd9, 0xda, c16);
+    SetTileColors(0xf9, 0xfa, c16);
+    SetTileColors(0xf3, 0xf6, c17);
+    SetTileColors(0x12e, 0x143, c18);
+    SetTileColors(0xd5, 0xd6, c19);
+    SetTileColors(0xd7, 0xd8, c20);
+    SetTileColors(0x5c, 0x5f, c00);
     return 1;
 }
 RVA(0x000a5d90, 0x825)
-i32 CMiniMap::BuildHighOnSweetzPalette() {
+i32 CMiniMap::SetTileSet4Colors() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x8b, 0x9f, 0xfd);
     u16 c01 = PackRgb16(0x00, 0xc1, 0xa7);
@@ -622,62 +622,62 @@ i32 CMiniMap::BuildHighOnSweetzPalette() {
     u16 c17 = PackRgb16(0xb4, 0x61, 0x39);
     u16 c18 = PackRgb16(0x37, 0x30, 0x30);
     u16 c19 = PackRgb16(0xa0, 0xa0, 0x27);
-    FillSpan(1, 8, c00);
-    FillSpan(17, 36, c00);
+    SetTileColors(1, 8, c00);
+    SetTileColors(17, 36, c00);
     SetTileColor(buf, 90, c00);
-    FillSpan(195, 196, c00);
+    SetTileColors(195, 196, c00);
     SetTileColor(buf, 199, c00);
     SetTileColor(buf, 301, c00);
-    FillSpan(9, 16, c01);
+    SetTileColors(9, 16, c01);
     SetTileColor(buf, 91, c01);
-    FillSpan(197, 198, c01);
-    FillSpan(40, 73, c02);
-    FillSpan(270, 281, c02);
-    FillSpan(104, 115, c05);
-    FillSpan(120, 123, c05);
-    FillSpan(128, 139, c05);
-    FillSpan(144, 155, c04);
-    FillSpan(160, 163, c04);
-    FillSpan(168, 179, c04);
-    FillSpan(157, 158, c03);
-    FillSpan(165, 166, c03);
+    SetTileColors(197, 198, c01);
+    SetTileColors(40, 73, c02);
+    SetTileColors(270, 281, c02);
+    SetTileColors(104, 115, c05);
+    SetTileColors(120, 123, c05);
+    SetTileColors(128, 139, c05);
+    SetTileColors(144, 155, c04);
+    SetTileColors(160, 163, c04);
+    SetTileColors(168, 179, c04);
+    SetTileColors(157, 158, c03);
+    SetTileColors(165, 166, c03);
     SetTileColor(buf, 258, c03);
     SetTileColor(buf, 264, c03);
-    FillSpan(117, 118, c05);
-    FillSpan(0x7d, 0x7e, c05);
+    SetTileColors(117, 118, c05);
+    SetTileColors(0x7d, 0x7e, c05);
     SetTileColor(buf, 260, c05);
     SetTileColor(buf, 266, c05);
-    FillSpan(0x11a, 0x11d, c06);
+    SetTileColors(0x11a, 0x11d, c06);
     SetTileColor(buf, 257, c06);
     SetTileColor(buf, 259, c06);
-    FillSpan(0x105, 0x107, c06);
+    SetTileColors(0x105, 0x107, c06);
     SetTileColor(buf, 265, c06);
-    FillSpan(0x4d, 0x54, c07);
-    FillSpan(0x11e, 0x126, c07);
-    FillSpan(0xc9, 0xd1, c08);
-    FillSpan(0xdd, 0xe0, c09);
-    FillSpan(0xf1, 0xf2, c00);
-    FillSpan(0xed, 0xee, c10);
-    FillSpan(0xff, 0x100, c10);
-    FillSpan(0xe1, 0xe4, c11);
-    FillSpan(0xe5, 0xe8, c12);
-    FillSpan(0xfb, 0xfc, c12);
-    FillSpan(0xe9, 0xec, c13);
-    FillSpan(0xfd, 0xfe, c13);
-    FillSpan(0xef, 0xf0, c14);
-    FillSpan(0xf7, 0xf8, c14);
-    FillSpan(0xd9, 0xda, c15);
-    FillSpan(0xf9, 0xfa, c15);
-    FillSpan(0xf3, 0xf6, c16);
-    FillSpan(0x12e, 0x143, c17);
-    FillSpan(0xd5, 0xd6, c18);
-    FillSpan(0xd7, 0xd8, c19);
-    FillSpan(0x5c, 0x5f, c00);
+    SetTileColors(0x4d, 0x54, c07);
+    SetTileColors(0x11e, 0x126, c07);
+    SetTileColors(0xc9, 0xd1, c08);
+    SetTileColors(0xdd, 0xe0, c09);
+    SetTileColors(0xf1, 0xf2, c00);
+    SetTileColors(0xed, 0xee, c10);
+    SetTileColors(0xff, 0x100, c10);
+    SetTileColors(0xe1, 0xe4, c11);
+    SetTileColors(0xe5, 0xe8, c12);
+    SetTileColors(0xfb, 0xfc, c12);
+    SetTileColors(0xe9, 0xec, c13);
+    SetTileColors(0xfd, 0xfe, c13);
+    SetTileColors(0xef, 0xf0, c14);
+    SetTileColors(0xf7, 0xf8, c14);
+    SetTileColors(0xd9, 0xda, c15);
+    SetTileColors(0xf9, 0xfa, c15);
+    SetTileColors(0xf3, 0xf6, c16);
+    SetTileColors(0x12e, 0x143, c17);
+    SetTileColors(0xd5, 0xd6, c18);
+    SetTileColors(0xd7, 0xd8, c19);
+    SetTileColors(0x5c, 0x5f, c00);
     return 1;
 }
 // @early-stop
 RVA(0x000a67d0, 0x864)
-i32 CMiniMap::BuildHighRollerzPalette() {
+i32 CMiniMap::SetTileSet5Colors() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x3c, 0x0e, 0x15);
     u16 c01 = PackRgb16(0x68, 0x08, 0x07);
@@ -699,61 +699,61 @@ i32 CMiniMap::BuildHighRollerzPalette() {
     u16 c17 = PackRgb16(0xb4, 0x61, 0x39);
     u16 c18 = PackRgb16(0x37, 0x30, 0x30);
     u16 c19 = PackRgb16(0xa0, 0xa0, 0x27);
-    FillSpan(1, 8, c00);
-    FillSpan(17, 36, c00);
+    SetTileColors(1, 8, c00);
+    SetTileColors(17, 36, c00);
     SetTileColor(buf, 90, c00);
-    FillSpan(195, 196, c00);
+    SetTileColors(195, 196, c00);
     SetTileColor(buf, 199, c00);
     SetTileColor(buf, 301, c00);
-    FillSpan(9, 16, c01);
+    SetTileColors(9, 16, c01);
     SetTileColor(buf, 91, c01);
-    FillSpan(197, 198, c01);
-    FillSpan(39, 74, c02);
-    FillSpan(270, 281, c02);
-    FillSpan(102, 113, c05);
-    FillSpan(116, 121, c05);
-    FillSpan(124, 138, c05);
-    FillSpan(144, 155, c04);
-    FillSpan(159, 163, c04);
-    FillSpan(168, 179, c04);
-    FillSpan(157, 158, c03);
-    FillSpan(165, 166, c03);
+    SetTileColors(197, 198, c01);
+    SetTileColors(39, 74, c02);
+    SetTileColors(270, 281, c02);
+    SetTileColors(102, 113, c05);
+    SetTileColors(116, 121, c05);
+    SetTileColors(124, 138, c05);
+    SetTileColors(144, 155, c04);
+    SetTileColors(159, 163, c04);
+    SetTileColors(168, 179, c04);
+    SetTileColors(157, 158, c03);
+    SetTileColors(165, 166, c03);
     SetTileColor(buf, 258, c03);
     SetTileColor(buf, 264, c03);
-    FillSpan(114, 115, c05);
-    FillSpan(0x7a, 0x7b, c05);
+    SetTileColors(114, 115, c05);
+    SetTileColors(0x7a, 0x7b, c05);
     SetTileColor(buf, 260, c05);
     SetTileColor(buf, 266, c05);
-    FillSpan(0x11a, 0x11d, c06);
+    SetTileColors(0x11a, 0x11d, c06);
     SetTileColor(buf, 257, c06);
     SetTileColor(buf, 259, c06);
-    FillSpan(0x105, 0x107, c06);
+    SetTileColors(0x105, 0x107, c06);
     SetTileColor(buf, 265, c06);
-    FillSpan(0x4d, 0x54, c07);
-    FillSpan(0x11e, 0x126, c07);
-    FillSpan(0xc9, 0xd1, c08);
-    FillSpan(0xdd, 0xe0, c09);
-    FillSpan(0xf1, 0xf2, c00);
-    FillSpan(0xed, 0xee, c10);
-    FillSpan(0xff, 0x100, c10);
-    FillSpan(0xe1, 0xe4, c11);
-    FillSpan(0xe5, 0xe8, c12);
-    FillSpan(0xfb, 0xfc, c12);
-    FillSpan(0xe9, 0xec, c13);
-    FillSpan(0xfd, 0xfe, c13);
-    FillSpan(0xef, 0xf0, c14);
-    FillSpan(0xf7, 0xf8, c14);
-    FillSpan(0xd9, 0xda, c15);
-    FillSpan(0xf9, 0xfa, c15);
-    FillSpan(0xf3, 0xf6, c16);
-    FillSpan(0x12e, 0x143, c17);
-    FillSpan(0xd5, 0xd6, c18);
-    FillSpan(0xd7, 0xd8, c19);
-    FillSpan(0x5c, 0x5f, c00);
+    SetTileColors(0x4d, 0x54, c07);
+    SetTileColors(0x11e, 0x126, c07);
+    SetTileColors(0xc9, 0xd1, c08);
+    SetTileColors(0xdd, 0xe0, c09);
+    SetTileColors(0xf1, 0xf2, c00);
+    SetTileColors(0xed, 0xee, c10);
+    SetTileColors(0xff, 0x100, c10);
+    SetTileColors(0xe1, 0xe4, c11);
+    SetTileColors(0xe5, 0xe8, c12);
+    SetTileColors(0xfb, 0xfc, c12);
+    SetTileColors(0xe9, 0xec, c13);
+    SetTileColors(0xfd, 0xfe, c13);
+    SetTileColors(0xef, 0xf0, c14);
+    SetTileColors(0xf7, 0xf8, c14);
+    SetTileColors(0xd9, 0xda, c15);
+    SetTileColors(0xf9, 0xfa, c15);
+    SetTileColors(0xf3, 0xf6, c16);
+    SetTileColors(0x12e, 0x143, c17);
+    SetTileColors(0xd5, 0xd6, c18);
+    SetTileColors(0xd7, 0xd8, c19);
+    SetTileColors(0x5c, 0x5f, c00);
     return 1;
 }
 RVA(0x000a7260, 0x8c0)
-i32 CMiniMap::BuildHoneyPalette() {
+i32 CMiniMap::SetTileSet6Colors() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x85, 0x73, 0x6f);
     u16 c01 = PackRgb16(0x28, 0x25, 0xc8);
@@ -776,63 +776,63 @@ i32 CMiniMap::BuildHoneyPalette() {
     u16 c18 = PackRgb16(0xb4, 0x61, 0x39);
     u16 c19 = PackRgb16(0x37, 0x30, 0x30);
     u16 c20 = PackRgb16(0xa0, 0xa0, 0x27);
-    FillSpan(1, 8, c00);
-    FillSpan(17, 36, c00);
+    SetTileColors(1, 8, c00);
+    SetTileColors(17, 36, c00);
     SetTileColor(buf, 90, c00);
-    FillSpan(195, 196, c00);
+    SetTileColors(195, 196, c00);
     SetTileColor(buf, 199, c00);
     SetTileColor(buf, 301, c00);
-    FillSpan(9, 16, c01);
+    SetTileColors(9, 16, c01);
     SetTileColor(buf, 91, c01);
-    FillSpan(197, 198, c01);
-    FillSpan(39, 74, c02);
-    FillSpan(270, 281, c02);
-    FillSpan(102, 113, c06);
-    FillSpan(116, 121, c06);
-    FillSpan(124, 138, c06);
-    FillSpan(144, 155, c04);
-    FillSpan(159, 163, c04);
-    FillSpan(168, 179, c04);
-    FillSpan(157, 158, c03);
-    FillSpan(165, 166, c03);
+    SetTileColors(197, 198, c01);
+    SetTileColors(39, 74, c02);
+    SetTileColors(270, 281, c02);
+    SetTileColors(102, 113, c06);
+    SetTileColors(116, 121, c06);
+    SetTileColors(124, 138, c06);
+    SetTileColors(144, 155, c04);
+    SetTileColors(159, 163, c04);
+    SetTileColors(168, 179, c04);
+    SetTileColors(157, 158, c03);
+    SetTileColors(165, 166, c03);
     SetTileColor(buf, 258, c03);
     SetTileColor(buf, 264, c03);
-    FillSpan(114, 115, c05);
-    FillSpan(122, 123, c05);
+    SetTileColors(114, 115, c05);
+    SetTileColors(122, 123, c05);
     SetTileColor(buf, 260, c05);
     SetTileColor(buf, 266, c05);
-    FillSpan(0x11a, 0x11d, c07);
+    SetTileColors(0x11a, 0x11d, c07);
     SetTileColor(buf, 257, c07);
     SetTileColor(buf, 259, c07);
-    FillSpan(0x105, 0x107, c07);
+    SetTileColors(0x105, 0x107, c07);
     SetTileColor(buf, 265, c07);
-    FillSpan(0x4d, 0x54, c08);
-    FillSpan(0x11e, 0x126, c08);
-    FillSpan(0xc9, 0xd1, c09);
-    FillSpan(0xdd, 0xe0, c10);
-    FillSpan(0xf1, 0xf2, c00);
-    FillSpan(0xed, 0xee, c11);
-    FillSpan(0xff, 0x100, c11);
-    FillSpan(0xe1, 0xe4, c12);
-    FillSpan(0xe5, 0xe8, c13);
-    FillSpan(0xfb, 0xfc, c13);
-    FillSpan(0xe9, 0xec, c14);
-    FillSpan(0xfd, 0xfe, c14);
-    FillSpan(0xef, 0xf0, c15);
-    FillSpan(0xf7, 0xf8, c15);
-    FillSpan(0xd9, 0xda, c16);
-    FillSpan(0xf9, 0xfa, c16);
-    FillSpan(0xf3, 0xf6, c17);
-    FillSpan(0x12e, 0x143, c18);
-    FillSpan(0xd5, 0xd6, c19);
-    FillSpan(0xd7, 0xd8, c20);
+    SetTileColors(0x4d, 0x54, c08);
+    SetTileColors(0x11e, 0x126, c08);
+    SetTileColors(0xc9, 0xd1, c09);
+    SetTileColors(0xdd, 0xe0, c10);
+    SetTileColors(0xf1, 0xf2, c00);
+    SetTileColors(0xed, 0xee, c11);
+    SetTileColors(0xff, 0x100, c11);
+    SetTileColors(0xe1, 0xe4, c12);
+    SetTileColors(0xe5, 0xe8, c13);
+    SetTileColors(0xfb, 0xfc, c13);
+    SetTileColors(0xe9, 0xec, c14);
+    SetTileColors(0xfd, 0xfe, c14);
+    SetTileColors(0xef, 0xf0, c15);
+    SetTileColors(0xf7, 0xf8, c15);
+    SetTileColors(0xd9, 0xda, c16);
+    SetTileColors(0xf9, 0xfa, c16);
+    SetTileColors(0xf3, 0xf6, c17);
+    SetTileColors(0x12e, 0x143, c18);
+    SetTileColors(0xd5, 0xd6, c19);
+    SetTileColors(0xd7, 0xd8, c20);
     SetTileColor(buf, 259, c01);
     SetTileColor(buf, 265, c00);
-    FillSpan(0x5c, 0x5f, c00);
+    SetTileColors(0x5c, 0x5f, c00);
     return 1;
 }
 RVA(0x000a7d50, 0x94f)
-i32 CMiniMap::BuildMiniatureMasterzPalette() {
+i32 CMiniMap::SetTileSet7Colors() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x40, 0xb5, 0x13);
     u16 c01 = PackRgb16(0x00, 0x7a, 0x2f);
@@ -858,66 +858,66 @@ i32 CMiniMap::BuildMiniatureMasterzPalette() {
     u16 c21 = PackRgb16(0xe2, 0x70, 0x00);
     u16 c22 = PackRgb16(0xa1, 0xf5, 0xff);
     u16 c23 = PackRgb16(0xfd, 0xe5, 0x00);
-    FillSpan(1, 8, c00);
-    FillSpan(17, 36, c00);
+    SetTileColors(1, 8, c00);
+    SetTileColors(17, 36, c00);
     SetTileColor(buf, 90, c00);
-    FillSpan(195, 196, c00);
+    SetTileColors(195, 196, c00);
     SetTileColor(buf, 199, c00);
     SetTileColor(buf, 301, c00);
-    FillSpan(9, 16, c01);
+    SetTileColors(9, 16, c01);
     SetTileColor(buf, 91, c01);
-    FillSpan(197, 198, c01);
-    FillSpan(39, 74, c02);
-    FillSpan(270, 281, c02);
-    FillSpan(102, 113, c06);
-    FillSpan(116, 121, c06);
-    FillSpan(124, 138, c06);
-    FillSpan(144, 155, c04);
-    FillSpan(159, 163, c04);
-    FillSpan(168, 179, c04);
-    FillSpan(157, 158, c03);
-    FillSpan(165, 166, c03);
+    SetTileColors(197, 198, c01);
+    SetTileColors(39, 74, c02);
+    SetTileColors(270, 281, c02);
+    SetTileColors(102, 113, c06);
+    SetTileColors(116, 121, c06);
+    SetTileColors(124, 138, c06);
+    SetTileColors(144, 155, c04);
+    SetTileColors(159, 163, c04);
+    SetTileColors(168, 179, c04);
+    SetTileColors(157, 158, c03);
+    SetTileColors(165, 166, c03);
     SetTileColor(buf, 258, c03);
     SetTileColor(buf, 264, c03);
-    FillSpan(114, 115, c05);
-    FillSpan(122, 123, c05);
+    SetTileColors(114, 115, c05);
+    SetTileColors(122, 123, c05);
     SetTileColor(buf, 260, c05);
     SetTileColor(buf, 266, c05);
-    FillSpan(0x11a, 0x11d, c07);
+    SetTileColors(0x11a, 0x11d, c07);
     SetTileColor(buf, 257, c07);
     SetTileColor(buf, 259, c07);
-    FillSpan(0x105, 0x107, c07);
+    SetTileColors(0x105, 0x107, c07);
     SetTileColor(buf, 265, c07);
-    FillSpan(0x4d, 0x54, c08);
-    FillSpan(0x11e, 0x126, c08);
-    FillSpan(0xc9, 0xd1, c09);
-    FillSpan(0xdd, 0xe0, c10);
-    FillSpan(0xf1, 0xf2, c00);
-    FillSpan(0xed, 0xee, c11);
-    FillSpan(0xff, 0x100, c11);
-    FillSpan(0xe1, 0xe4, c12);
-    FillSpan(0xe5, 0xe8, c13);
-    FillSpan(0xfb, 0xfc, c13);
-    FillSpan(0xe9, 0xec, c14);
-    FillSpan(0xfd, 0xfe, c14);
-    FillSpan(0xef, 0xf0, c15);
-    FillSpan(0xf7, 0xf8, c15);
-    FillSpan(0xd9, 0xda, c16);
-    FillSpan(0xf9, 0xfa, c16);
-    FillSpan(0xf3, 0xf6, c17);
-    FillSpan(0x12e, 0x143, c18);
-    FillSpan(0xd5, 0xd6, c19);
-    FillSpan(0xd7, 0xd8, c20);
+    SetTileColors(0x4d, 0x54, c08);
+    SetTileColors(0x11e, 0x126, c08);
+    SetTileColors(0xc9, 0xd1, c09);
+    SetTileColors(0xdd, 0xe0, c10);
+    SetTileColors(0xf1, 0xf2, c00);
+    SetTileColors(0xed, 0xee, c11);
+    SetTileColors(0xff, 0x100, c11);
+    SetTileColors(0xe1, 0xe4, c12);
+    SetTileColors(0xe5, 0xe8, c13);
+    SetTileColors(0xfb, 0xfc, c13);
+    SetTileColors(0xe9, 0xec, c14);
+    SetTileColors(0xfd, 0xfe, c14);
+    SetTileColors(0xef, 0xf0, c15);
+    SetTileColors(0xf7, 0xf8, c15);
+    SetTileColors(0xd9, 0xda, c16);
+    SetTileColors(0xf9, 0xfa, c16);
+    SetTileColors(0xf3, 0xf6, c17);
+    SetTileColors(0x12e, 0x143, c18);
+    SetTileColors(0xd5, 0xd6, c19);
+    SetTileColors(0xd7, 0xd8, c20);
     SetTileColor(buf, 257, c21);
     SetTileColor(buf, 259, c21);
-    FillSpan(0x105, 0x106, c22);
+    SetTileColors(0x105, 0x106, c22);
     SetTileColor(buf, 263, c23);
     SetTileColor(buf, 265, c23);
-    FillSpan(0x5c, 0x5f, c00);
+    SetTileColors(0x5c, 0x5f, c00);
     return 1;
 }
 RVA(0x000a8900, 0x926)
-i32 CMiniMap::BuildSpacePalette() {
+i32 CMiniMap::SetTileSet8Colors() {
     u16* buf = m_tileColors;
     u16 c00 = PackRgb16(0x5e, 0x5e, 0x5e);
     u16 c01 = PackRgb16(0x28, 0x28, 0x28);
@@ -942,62 +942,62 @@ i32 CMiniMap::BuildSpacePalette() {
     u16 c20 = PackRgb16(0x12, 0xd2, 0x18);
     u16 c21 = PackRgb16(0x00, 0x72, 0xe4);
     u16 c22 = PackRgb16(0xe4, 0x00, 0x26);
-    FillSpan(1, 8, c00);
-    FillSpan(17, 36, c00);
+    SetTileColors(1, 8, c00);
+    SetTileColors(17, 36, c00);
     SetTileColor(buf, 90, c00);
-    FillSpan(195, 196, c00);
+    SetTileColors(195, 196, c00);
     SetTileColor(buf, 199, c00);
     SetTileColor(buf, 301, c00);
-    FillSpan(9, 16, c01);
+    SetTileColors(9, 16, c01);
     SetTileColor(buf, 91, c01);
-    FillSpan(197, 198, c01);
-    FillSpan(39, 74, c02);
-    FillSpan(270, 281, c02);
-    FillSpan(102, 113, c05);
-    FillSpan(116, 121, c05);
-    FillSpan(124, 138, c05);
-    FillSpan(144, 155, c04);
-    FillSpan(159, 163, c04);
-    FillSpan(168, 179, c04);
-    FillSpan(157, 158, c03);
-    FillSpan(165, 166, c03);
+    SetTileColors(197, 198, c01);
+    SetTileColors(39, 74, c02);
+    SetTileColors(270, 281, c02);
+    SetTileColors(102, 113, c05);
+    SetTileColors(116, 121, c05);
+    SetTileColors(124, 138, c05);
+    SetTileColors(144, 155, c04);
+    SetTileColors(159, 163, c04);
+    SetTileColors(168, 179, c04);
+    SetTileColors(157, 158, c03);
+    SetTileColors(165, 166, c03);
     SetTileColor(buf, 258, c03);
     SetTileColor(buf, 264, c03);
-    FillSpan(114, 115, c05);
-    FillSpan(122, 123, c05);
+    SetTileColors(114, 115, c05);
+    SetTileColors(122, 123, c05);
     SetTileColor(buf, 260, c05);
     SetTileColor(buf, 266, c05);
-    FillSpan(0x11a, 0x11d, c06);
+    SetTileColors(0x11a, 0x11d, c06);
     SetTileColor(buf, 257, c06);
     SetTileColor(buf, 259, c06);
-    FillSpan(0x105, 0x107, c06);
+    SetTileColors(0x105, 0x107, c06);
     SetTileColor(buf, 265, c06);
-    FillSpan(0x4d, 0x54, c07);
-    FillSpan(0x11e, 0x126, c07);
-    FillSpan(0xc9, 0xd1, c08);
-    FillSpan(0xdd, 0xe0, c09);
-    FillSpan(0xf1, 0xf2, c00);
-    FillSpan(0xed, 0xee, c10);
-    FillSpan(0xff, 0x100, c10);
-    FillSpan(0xe1, 0xe4, c11);
-    FillSpan(0xe5, 0xe8, c12);
-    FillSpan(0xfb, 0xfc, c12);
-    FillSpan(0xe9, 0xec, c13);
-    FillSpan(0xfd, 0xfe, c13);
-    FillSpan(0xef, 0xf0, c14);
-    FillSpan(0xf7, 0xf8, c14);
-    FillSpan(0xd9, 0xda, c15);
-    FillSpan(0xf9, 0xfa, c15);
-    FillSpan(0xf3, 0xf6, c16);
-    FillSpan(0x12e, 0x143, c17);
-    FillSpan(0xd5, 0xd6, c18);
-    FillSpan(0xd7, 0xd8, c19);
+    SetTileColors(0x4d, 0x54, c07);
+    SetTileColors(0x11e, 0x126, c07);
+    SetTileColors(0xc9, 0xd1, c08);
+    SetTileColors(0xdd, 0xe0, c09);
+    SetTileColors(0xf1, 0xf2, c00);
+    SetTileColors(0xed, 0xee, c10);
+    SetTileColors(0xff, 0x100, c10);
+    SetTileColors(0xe1, 0xe4, c11);
+    SetTileColors(0xe5, 0xe8, c12);
+    SetTileColors(0xfb, 0xfc, c12);
+    SetTileColors(0xe9, 0xec, c13);
+    SetTileColors(0xfd, 0xfe, c13);
+    SetTileColors(0xef, 0xf0, c14);
+    SetTileColors(0xf7, 0xf8, c14);
+    SetTileColors(0xd9, 0xda, c15);
+    SetTileColors(0xf9, 0xfa, c15);
+    SetTileColors(0xf3, 0xf6, c16);
+    SetTileColors(0x12e, 0x143, c17);
+    SetTileColors(0xd5, 0xd6, c18);
+    SetTileColors(0xd7, 0xd8, c19);
     SetTileColor(buf, 257, c20);
     SetTileColor(buf, 259, c20);
-    FillSpan(0x105, 0x106, c21);
+    SetTileColors(0x105, 0x106, c21);
     SetTileColor(buf, 263, c22);
     SetTileColor(buf, 265, c22);
-    FillSpan(0x5c, 0x5f, c00);
+    SetTileColors(0x5c, 0x5f, c00);
     return 1;
 }
 

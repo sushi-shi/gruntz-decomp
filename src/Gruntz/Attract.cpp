@@ -44,7 +44,7 @@ DATA(0x0024e35c)
 b32 g_skipNextRestoreMessage;
 
 RVA(0x000fa1f0, 0xc6)
-b32 CState::LoadTitlePage(
+b32 CState::LoadScreen(
     const char* titleName,
     i32 unused1,
     i32 unused2,
@@ -86,7 +86,7 @@ b32 CState::LoadTitlePage(
 }
 
 RVA(0x000fa300, 0x3a)
-b32 CState::PresentTitlePage(
+b32 CState::DisplayScreen(
     const char* unusedTitleName,
     i32 unused1,
     i32 unused2,
@@ -123,16 +123,21 @@ b32 CState::LoadAndPresentTitlePage(
     if (!m_stateResources) {
         return false;
     }
-    if (!LoadTitlePage(titleName, unused1, unused2, unused3, unused4, false)) {
+    if (!LoadScreen(titleName, unused1, unused2, unused3, unused4, false)) {
         return false;
     }
-    return PresentTitlePage(titleName, unused1, unused2, unused3, unused4) != false;
+    return DisplayScreen(titleName, unused1, unused2, unused3, unused4) != false;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000fa410, 0xf5)
-b32 CState::FadeLightToBlack(i32 centerX, i32 centerY, i32 durationMs, i32 leadMs) {
+b32 CState::CircleFadeOut(
+    i32 centerX,
+    i32 centerY,
+    unsigned long durationMs,
+    unsigned long leadMs
+) {
     CFaderMgr* faderMgr = m_faderMgr;
     if (faderMgr == NULL) {
         return false;
@@ -181,7 +186,7 @@ static inline void BltToSurface(CRenderSurface* target, CDDSurface* source, RECT
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000fa550, 0x10c)
-b32 CState::FadeLightToBackBuffer(i32 centerX, i32 centerY, i32 durationMs, i32 leadMs) {
+b32 CState::CircleFadeIn(i32 centerX, i32 centerY, unsigned long durationMs, unsigned long leadMs) {
     CFaderMgr* faderMgr = m_faderMgr;
     if (faderMgr == NULL) {
         return false;

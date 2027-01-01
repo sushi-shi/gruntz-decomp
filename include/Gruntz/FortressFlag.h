@@ -16,7 +16,7 @@ public:
     static void BuildStateMap();
     virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
-    i32 AdvanceAnim();
+    i32 Idle();
 
     RVA(0x00010e40, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {

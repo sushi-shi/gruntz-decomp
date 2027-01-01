@@ -32,6 +32,7 @@ GZ_ENUM_END(InGameTextVisibility)
 
 class CInGameIcon : public CUserLogic, public CWapX {
 public:
+    static void BuildStateMap();
     virtual b32
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
@@ -64,7 +65,7 @@ public:
     b32 ApplyPickupPalette();
     virtual void ProcessState(u32 id) OVERRIDE;
 
-    i32 UpdateAvailablePickup();
+    i32 Idle();
     b32 TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex);
     i32 UpdateRespawn();
 

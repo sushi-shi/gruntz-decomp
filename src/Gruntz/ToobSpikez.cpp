@@ -50,11 +50,11 @@ void CToobSpikez::ProcessState(u32 id) {
 RVA(0x001149c0, 0x18d)
 void CToobSpikez::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CToobSpikez>::s_table[id] = static_cast<CActHandler>(&CToobSpikez::AdvanceAnim);
+    CActRegPool<CToobSpikez>::s_table[id] = static_cast<CActHandler>(&CToobSpikez::Idle);
 }
 
 RVA(0x00114bc0, 0x17)
-i32 CToobSpikez::AdvanceAnim() {
+i32 CToobSpikez::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     return 0;
 }

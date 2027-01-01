@@ -10,6 +10,7 @@
 
 class CCursorSnapSprite : public CUserLogic, public CWapX {
 public:
+    static void BuildStateMap();
     RVA(0x00011860, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_CURSORSNAPSPRITE;
@@ -24,7 +25,7 @@ public:
 
     virtual void ProcessState(u32 id) OVERRIDE;
 
-    i32 AdvanceAnim();
+    i32 Idle();
 };
 
 #endif // GRUNTZ_CCURSORSNAPSPRITE_H

@@ -326,7 +326,7 @@ i32 CImageSetRegistry::FindFrameIdentity(CImage* frame, char* outName, i32* outI
 }
 
 RVA(0x00155700, 0x16)
-i32 CWapObj::IsLoaded() {
+i32 CWapObj::IsValid() {
     if (m_world != NULL && m_id != -1) {
         return 1;
     }
@@ -339,7 +339,7 @@ RVA(0x00155740, 0x1)
 void CWapObj::Unload() {}
 
 RVA(0x00155750, 0x16)
-i32 CImageSet::IsLoaded() {
+i32 CImageSet::IsValid() {
     if (m_world != NULL && m_id != -1) {
         return 1;
     }
@@ -347,7 +347,7 @@ i32 CImageSet::IsLoaded() {
 }
 
 RVA(0x00155770, 0x6)
-LoadableClassId CImageSet::GetClassId() {
+unsigned long CImageSet::GetType() {
     return CLASSID_IMAGE_SET;
 }
 

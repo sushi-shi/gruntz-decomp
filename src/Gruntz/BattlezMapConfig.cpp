@@ -85,7 +85,7 @@ i32 g_battlezWandUseChanceDenominator;
 
 // @early-stop
 RVA(0x00024dc0, 0x158)
-CBattlezAiController::CBattlezAiController() {
+CCompConAI::CCompConAI() {
     m_playerIndex = 0;
     m_reserved01c = 1;
     m_reserved020 = 64;
@@ -123,17 +123,13 @@ CBattlezAiController::CBattlezAiController() {
 }
 
 RVA(0x00024f80, 0x7d)
-CBattlezAiController::~CBattlezAiController() {
-    FreeArrays();
+CCompConAI::~CCompConAI() {
+    Term();
 }
 
 // @early-stop
 RVA(0x00025020, 0x984)
-b32 CBattlezAiController::LoadConfig(
-    CGruntzMgr* mgr,
-    i32 playerIndex,
-    BattlezDifficulty difficulty
-) {
+b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
 
     m_gruntCreationTime = 0;
     m_spawnTimer = 0;
@@ -276,7 +272,7 @@ b32 CBattlezAiController::LoadConfig(
 }
 
 RVA(0x00025c20, 0x55)
-b32 CBattlezAiController::SpawnInitialGrunts() {
+b32 CCompConAI::AddGruntz() {
     if (g_gameReg->GetPlayer(m_playerIndex).IsHumanControlled() == false
         && g_gameReg->GetPlayer(m_playerIndex).IsActive() != false) {
         for (i32 i = 0; i < m_spawnTiles.GetSize(); i++) {
@@ -287,7 +283,7 @@ b32 CBattlezAiController::SpawnInitialGrunts() {
 }
 
 RVA(0x00025ca0, 0xbf)
-void CBattlezAiController::FreeArrays() {
+void CCompConAI::Term() {
     i32 i;
     for (i = 0; i < m_spawnTiles.GetSize(); i++) {
         Coord* p = static_cast<Coord*>(m_spawnTiles[i]);
@@ -308,7 +304,7 @@ void CBattlezAiController::FreeArrays() {
 }
 
 RVA(0x00025d90, 0x580)
-b32 CBattlezAiController::Update() {
+b32 CCompConAI::Update() {
     if (m_active == false) {
         return true;
     }
@@ -445,7 +441,7 @@ b32 CBattlezAiController::Update() {
         }
         m_resourceLastFire = m_resourceTimer;
     }
-    UpdateUnits();
+    UpdateAllGruntz();
     m_spawnTimer += g_frameDelta;
     m_resourceTimer += g_frameDelta;
     m_claimTimer += g_frameDelta;
@@ -453,7 +449,7 @@ b32 CBattlezAiController::Update() {
 }
 
 RVA(0x00026470, 0x29d)
-b32 CBattlezAiController::TrySpawnGrunt(b32 allowReserved) {
+b32 CCompConAI::TrySpawnGrunt(b32 allowReserved) {
     i32 occupied = 0;
     CGrunt** units = m_triggerMgr->PlayerUnits(m_playerIndex);
     for (i32 unitsRemaining = TM_UNITS_PER_PLAYER; unitsRemaining != 0; unitsRemaining--) {
@@ -575,7 +571,7 @@ static inline void DelayOrdersAfterEscape(CGrunt* unit) {
     unit->m_arrivalRerollTiming.Start(8000);
 }
 
-inline bool CBattlezAiController::CheckUnitContact(CGrunt* unit) {
+inline bool CCompConAI::CheckUnitContact(CGrunt* unit) {
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
         if (player != m_playerIndex) {
             for (i32 i = 0; i < TM_UNITS_PER_PLAYER; ++i) {
@@ -595,7 +591,7 @@ inline bool CBattlezAiController::CheckUnitContact(CGrunt* unit) {
     return false;
 }
 
-inline bool CBattlezAiController::IsEnemyInRect(const CRect& rect) {
+inline bool CCompConAI::IsEnemyInRect(const CRect& rect) {
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
         if (player != m_playerIndex) {
             for (i32 i = 0; i < TM_UNITS_PER_PLAYER; ++i) {
@@ -613,7 +609,7 @@ inline bool CBattlezAiController::IsEnemyInRect(const CRect& rect) {
 }
 
 RVA(0x000267c0, 0x2850)
-b32 CBattlezAiController::UpdateUnits() {
+b32 CCompConAI::UpdateAllGruntz() {
     m_roundRobinTick++;
     Coord tile;
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
@@ -1023,7 +1019,7 @@ i32 CGrunt::IsAtSavedScreenPos() {
 }
 
 RVA(0x00029af0, 0x3b)
-void CBattlezAiController::RerouteIdleUnit(
+void CCompConAI::RerouteIdleUnit(
     CGrunt* unit,
     i32 col,
     i32 row,
@@ -1048,7 +1044,7 @@ void CBattlezAiController::RerouteIdleUnit(
 }
 
 RVA(0x00029b40, 0x813)
-b32 CBattlezAiController::ValidateUnitPath(CGrunt* unit) {
+b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
     CPtrList* coordList = unit->GetCoordList();
     if (unit->CoordsEmpty()) {
         goto returnZero;
@@ -1286,7 +1282,7 @@ returnZero:
 }
 
 RVA(0x0002a570, 0x4c6)
-b32 CBattlezAiController::RepathAroundBlockedTiles(CGrunt* unit) {
+b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
     CPtrList* coordList = unit->GetCoordList();
     if (coordList->IsEmpty()) {
         return true;
@@ -1369,7 +1365,7 @@ b32 CBattlezAiController::RepathAroundBlockedTiles(CGrunt* unit) {
 }
 
 RVA(0x0002ab80, 0x15e)
-CGrunt* CBattlezAiController::FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH) {
+CGrunt* CCompConAI::FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH) {
     RECT rect;
     SET_RECT_COMPONENTS(rect, cx - halfW, cy - halfH, cx + halfW, cy + halfH);
     CGrunt* best = NULL;
@@ -1421,7 +1417,7 @@ CGrunt* CBattlezAiController::FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0002ad40, 0x71)
-CGrunt* CBattlezAiController::PickRandomIdleUnit(i32) {
+CGrunt* CCompConAI::PickRandomIdleUnit(i32) {
     i32 opponent = ChooseOpponent();
     // The random cursor advances separately from the sequential unit scan.
     i32 cell = GetRandom(TM_UNITS_PER_PLAYER - 1);
@@ -1436,12 +1432,12 @@ CGrunt* CBattlezAiController::PickRandomIdleUnit(i32) {
 }
 
 RVA(0x0002ade0, 0x7)
-void CBattlezAiController::Deactivate() {
+void CCompConAI::Deactivate() {
     m_active = false;
 }
 
 RVA(0x0002ae00, 0x42e)
-b32 CBattlezAiController::HandleUnitContact(CGrunt* actor, CGrunt* other) {
+b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
     if (other->IsEntranceCommitted() == false) {
         return false;
     }
@@ -1527,7 +1523,7 @@ b32 CBattlezAiController::HandleUnitContact(CGrunt* actor, CGrunt* other) {
 }
 
 RVA(0x0002b420, 0x419)
-b32 CBattlezAiController::Serialize(CArchiver* ar) {
+b32 CCompConAI::Save(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -1616,7 +1612,7 @@ b32 CBattlezAiController::Serialize(CArchiver* ar) {
 }
 
 RVA(0x0002b950, 0x513)
-b32 CBattlezAiController::Deserialize(CArchiver* ar) {
+b32 CCompConAI::Load(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -1729,31 +1725,31 @@ b32 CBattlezAiController::Deserialize(CArchiver* ar) {
 }
 
 RVA(0x0002bfc0, 0x8a)
-b32 CBattlezAiController::SerializeState(CArchiver* ar, SerialMode mode, LogicTypeId, i32) {
+b32 CCompConAI::Archive(CArchiver* ar, i32 mode, u32, long) {
     switch (mode) {
         case SERIAL_SAVE:
-            if (this->Serialize(ar) == false) {
+            if (this->Save(ar) == false) {
                 return false;
             }
             break;
         case SERIAL_LOAD:
-            if (this->Deserialize(ar) == false) {
+            if (this->Load(ar) == false) {
                 return false;
             }
             break;
     }
 
-    SerializeClockPair(ar, mode, &m_blockedVoiceTiming);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_blockedVoiceTiming);
     return true;
 }
 
 RVA(0x0002c080, 0x8)
-b32 CBattlezAiController::AcceptAlways(CGrunt*) {
+b32 CCompConAI::AcceptAlways(CGrunt*) {
     return true;
 }
 
 RVA(0x0002c0a0, 0x78)
-b32 CBattlezAiController::EnterDefenderMode(CGrunt* unit, PickupType tool) {
+b32 CCompConAI::EnterDefenderMode(CGrunt* unit, PickupType tool) {
     if (unit->GetAiState() == AISTATE_RETURN) {
         return true;
     }
@@ -1773,7 +1769,7 @@ b32 CBattlezAiController::EnterDefenderMode(CGrunt* unit, PickupType tool) {
 }
 
 RVA(0x0002c140, 0x420)
-b32 CBattlezAiController::RouteToNearbyPickup(CGrunt* unit) {
+b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
     if (unit->GetPowerupType() != GRUNT_NORMAL) {
         return false;
     }
@@ -1894,7 +1890,7 @@ i32 __stdcall BattlezMapConfigAcceptAlwaysArg(i32) {
 }
 
 RVA(0x0002c690, 0xdb4)
-b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
+b32 CCompConAI::ResolveArrival(CGrunt* g) {
     CPtrList* coordList = g->GetCoordList();
     if (RepathAroundBlockedTiles(g)) {
         return true;
@@ -2212,7 +2208,7 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
     return true;
 }
 
-inline void CBattlezAiController::SetClaimTarget(i32 col, i32 row) {
+inline void CCompConAI::SetClaimTarget(i32 col, i32 row) {
     g_battlezClaimSearchActive = false;
     g_battlezClaimTargetCol = col;
     g_battlezClaimTargetRow = row;
@@ -2232,7 +2228,7 @@ static inline b32 CanClaimDiagonal(const CMapMgr* grid, i32 x, i32 y) {
 
 // @early-stop
 RVA(0x0002d800, 0x605)
-void CBattlezAiController::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUnoccupied) {
+void CCompConAI::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUnoccupied) {
     if (g_battlezClaimSearchActive == false) {
         return;
     }
@@ -2337,7 +2333,7 @@ void CBattlezAiController::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 
 }
 
 RVA(0x0002dfa0, 0x325)
-b32 CBattlezAiController::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied) {
+b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied) {
     g_battlezClaimSearchActive = true;
 
     i32 bottom = unit->GetScreenTileY();
@@ -2387,7 +2383,7 @@ b32 CBattlezAiController::ResolveTileClaim(CGrunt* unit, Coord cell, b32 require
 }
 
 RVA(0x0002e3a0, 0x7e1)
-b32 CBattlezAiController::RouteToNearbyEnemy(CGrunt* unit) {
+b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
     CRect box(
         unit->ScanCell().m_x - 7,
         unit->ScanCell().m_y - 7,
@@ -2530,17 +2526,12 @@ b32 CBattlezAiController::RouteToNearbyEnemy(CGrunt* unit) {
 }
 
 RVA(0x0002ed90, 0x5)
-b32 CBattlezAiController::PathToNearbyUnit(CGrunt*) {
+b32 CCompConAI::PathToNearbyUnit(CGrunt*) {
     return false;
 }
 
 RVA(0x0002edb0, 0x6b4)
-b32 CBattlezAiController::SendTeammateToSwitch(
-    CGrunt* unit,
-    b32 useGivenTile,
-    i32 tileX,
-    i32 tileY
-) {
+b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, i32 tileX, i32 tileY) {
     if (unit->CoordsEmpty()) {
         return false;
     }
@@ -2659,7 +2650,7 @@ b32 CBattlezAiController::SendTeammateToSwitch(
 }
 
 RVA(0x0002f620, 0x871)
-b32 CBattlezAiController::GiveRandomResource(CGrunt* unit) {
+b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
     if (unit->IsEntranceCommitted() == false) {
         return false;
     }
@@ -2849,7 +2840,7 @@ static inline void AdoptBattlezRoute(CGrunt* unit, CPtrList& path) {
 }
 
 RVA(0x000300c0, 0x190)
-b32 CBattlezAiController::RouteUnitTo(
+b32 CCompConAI::RouteUnitTo(
     CGrunt* unit,
     i32 goalCol,
     i32 goalRow,
@@ -2894,12 +2885,7 @@ b32 CBattlezAiController::RouteUnitTo(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000302c0, 0x1ec)
-b32 CBattlezAiController::RouteUnitToGoal(
-    CGrunt* unit,
-    Coord goal,
-    i32 blockedMask,
-    i32 passableMask
-) {
+b32 CCompConAI::RouteUnitToGoal(CGrunt* unit, Coord goal, i32 blockedMask, i32 passableMask) {
     CPtrList list(10);
     if (unit->ScanCell().m_x != goal.m_x || unit->ScanCell().m_y != goal.m_y) {
         POSITION next = unit->CoordHead();
@@ -2946,7 +2932,7 @@ b32 CBattlezAiController::RouteUnitToGoal(
 }
 
 RVA(0x00030530, 0x56)
-b32 CBattlezAiController::PathCrossesSwitch(CGrunt* unit) {
+b32 CCompConAI::PathCrossesSwitch(CGrunt* unit) {
     if (unit->CoordsEmpty()) {
         return false;
     }
@@ -2967,7 +2953,7 @@ b32 CBattlezAiController::PathCrossesSwitch(CGrunt* unit) {
 }
 
 RVA(0x000305b0, 0x121)
-b32 CBattlezAiController::IsCoordOccupied(CGrunt* selfUnit, i32 qx, i32 qy) {
+b32 CCompConAI::IsCoordOccupied(CGrunt* selfUnit, i32 qx, i32 qy) {
     CGrunt** units = m_triggerMgr->PlayerUnits(m_playerIndex);
     i32 i = 0;
     for (;;) {
@@ -3009,7 +2995,7 @@ b32 CBattlezAiController::IsCoordOccupied(CGrunt* selfUnit, i32 qx, i32 qy) {
 
 // @early-stop
 RVA(0x00030730, 0x1da)
-b32 CBattlezAiController::ClaimCellFromRow(i32 intruderPlayer, i32 intruderUnit, i32, i32) {
+b32 CCompConAI::ClaimCellFromRow(i32 intruderPlayer, i32 intruderUnit, i32, i32) {
     if (m_active == false) {
         return false;
     }
@@ -3080,7 +3066,7 @@ b32 CBattlezAiController::ClaimCellFromRow(i32 intruderPlayer, i32 intruderUnit,
 }
 
 RVA(0x00030990, 0x11b)
-b32 CBattlezAiController::TryResurrectGruntAt(i32 tileX, i32 tileY) {
+b32 CCompConAI::TryResurrectGruntAt(i32 tileX, i32 tileY) {
     i32 occupied = 0;
     CGrunt** units = m_triggerMgr->PlayerUnits(m_playerIndex);
     for (i32 unitsRemaining = TM_UNITS_PER_PLAYER; unitsRemaining != 0; unitsRemaining--) {
@@ -3139,7 +3125,7 @@ i32 __stdcall BattlezMapConfigAcceptAlwaysSixArgs(i32, i32, i32, i32, i32, i32) 
 }
 
 RVA(0x00030b20, 0x328)
-b32 CBattlezAiController::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
+b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
     i32 bestDist = INT_MAX;
     i32 bestX = col;
     i32 bestY = row;
@@ -3244,7 +3230,7 @@ b32 CBattlezAiController::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
 
 // @early-stop
 RVA(0x00030f20, 0x16d)
-Coord CBattlezAiController::PickAttackWaypoint(CGrunt* unit, i32 targetPlayerIndex) {
+Coord CCompConAI::PickAttackWaypoint(CGrunt* unit, i32 targetPlayerIndex) {
     Coord result;
     if (targetPlayerIndex < 0 || targetPlayerIndex >= PLAYER_SLOT_COUNT) {
         CDynamic* object = unit->GetSpriteObject();

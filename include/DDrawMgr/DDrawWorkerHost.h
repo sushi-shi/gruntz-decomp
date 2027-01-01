@@ -58,10 +58,10 @@ public:
     CLevelPlane(CWap* owner, i32 id, i32 flags);
     virtual ~CLevelPlane() OVERRIDE;
 
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual i32 InitGeometry(
         i32 tileColumns,

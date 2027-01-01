@@ -22,7 +22,7 @@ public:
     }
 
     RVA(0x00157530, 0x17)
-    virtual i32 IsLoaded() OVERRIDE {
+    virtual i32 IsValid() OVERRIDE {
 
         if (m_soundStream == NULL && m_silentMode == false) {
             return 0;

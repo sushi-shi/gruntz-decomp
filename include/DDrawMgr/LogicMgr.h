@@ -16,7 +16,7 @@ public:
     virtual ~CLogicMgr() OVERRIDE;
 
     RVA(0x001576d0, 0x16)
-    virtual i32 IsLoaded() OVERRIDE {
+    virtual i32 IsValid() OVERRIDE {
         if (m_world == NULL) {
             goto fail;
         }
@@ -35,7 +35,7 @@ public:
 
     virtual void Unload() OVERRIDE;
     RVA(0x001576f0, 0x6)
-    virtual LoadableClassId GetClassId() OVERRIDE {
+    virtual unsigned long GetType() OVERRIDE {
         return CLASSID_LOGICRECORDREGISTRY;
     }
 

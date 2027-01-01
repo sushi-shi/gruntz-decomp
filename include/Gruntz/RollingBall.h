@@ -26,7 +26,7 @@ public:
 
     static void BuildStateMap();
 
-    i32 Update();
+    i32 Idle();
 
     double m_speed;
 

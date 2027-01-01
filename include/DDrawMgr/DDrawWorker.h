@@ -27,10 +27,10 @@ public:
     }
     virtual ~CImageSet() OVERRIDE;
 
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual i32 SetKey(const char* key);
     virtual i32 BuildFramesFromArchive(CRezDir* tab);

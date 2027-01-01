@@ -64,7 +64,7 @@ GZ_ENUM_CONST_BEGIN(MultiStartTimerId)
     MULTI_START_UPDATE_TIMER = 1
 GZ_ENUM_CONST_END(MultiStartTimerId)
 
-class CLatencyList;
+class CConMgr;
 
 class CBattlezDlg : public CDialog {
 public:
@@ -230,7 +230,7 @@ public:
     void CommitReadySelection(i32 slot);
 
     class CGruntzMgr* m_gameManager;
-    CLatencyList* m_latencyList;
+    CConMgr* m_latencyList;
     // @identity-TODO: unaccessed span required by m_usesCustomMap's retail offset;
     // dialog initialization and data exchange do not identify its members.
     char m_pad64[8];

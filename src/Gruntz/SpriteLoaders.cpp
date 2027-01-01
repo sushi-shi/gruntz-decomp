@@ -106,7 +106,7 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
                 hit = obj;
             }
             if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {
-                static_cast<CWarlord*>(hit->GetLogicRecord()->UserLogic())->ResolveDeathAnimation();
+                static_cast<CWarlord*>(hit->GetLogicRecord()->UserLogic())->SetDeath();
             }
         }
         return 1;
@@ -121,7 +121,7 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
                 hit = obj;
             }
             if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {
-                static_cast<CWarlord*>(hit->GetLogicRecord()->UserLogic())->NotifyFortUnderAttack();
+                static_cast<CWarlord*>(hit->GetLogicRecord()->UserLogic())->SetPanic();
             }
         }
     }

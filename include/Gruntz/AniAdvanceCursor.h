@@ -47,7 +47,7 @@ public:
         m_flags = 0;
         m_world = NULL;
     }
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
 

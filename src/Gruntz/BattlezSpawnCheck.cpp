@@ -23,7 +23,7 @@ static inline void CancelQueuedSpawn(CGrunt* unit) {
 }
 
 RVA(0x00034c70, 0x133)
-b32 CBattlezAiController::CheckQueuedSpawnTile(CGrunt* unit) {
+b32 CCompConAI::CheckQueuedSpawnTile(CGrunt* unit) {
     if (!unit->CoordsEmpty()) {
         return true;
     }

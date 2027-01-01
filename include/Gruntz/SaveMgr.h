@@ -87,14 +87,17 @@ public:
     b32 CopySlotAt(i32 index, const SaveSlot* src);
     b32 DeleteSlot(SaveSlot* slot);
 
-    void SetMaxLevel(QuestLevel level);
-    void SetCurLevel(QuestLevel level);
+    void UpdateLastLevel(i32 level);
+    void UpdateMaxLevel(i32 level);
     QuestLevel CurrentLevel() const {
         return static_cast<QuestLevel>(m_progress.m_completedLevel);
     }
     b32 CheckMagic();
+
+public:
     void SetMagic();
 
+public:
     CString m_saveDirectory;
     CString m_progressFilePath;
 
@@ -106,11 +109,11 @@ inline CSaveMgr::~CSaveMgr() {
     Term();
 }
 
-BOOL CALLBACK SaveGameDialogProc(HWND, UINT, WPARAM, LPARAM);
-BOOL CALLBACK LevelPreviewDlgProc(HWND, UINT, WPARAM, LPARAM);
-BOOL CALLBACK DeleteSaveDialogProc(HWND, UINT, WPARAM, LPARAM);
-BOOL CALLBACK OverwriteSaveDialogProc(HWND, UINT, WPARAM, LPARAM);
-BOOL CALLBACK OkCancelDialogProc(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK SaveMgr_SaveDlg(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK SaveMgr_InfoDlg(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK SaveMgr_DeleteDlg(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK SaveMgr_OverwriteDlg(HWND, UINT, WPARAM, LPARAM);
+BOOL CALLBACK SaveMgr_MsgDlg(HWND, UINT, WPARAM, LPARAM);
 
 void FillSaveDialog(HWND hDlg, CSaveMgr* saveGame);
 b32 SaveGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame);

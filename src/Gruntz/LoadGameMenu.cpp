@@ -16,7 +16,7 @@ DATA(0x00245ca4)
 static CSaveMgr* s_loadDlgSaveGame = NULL;
 
 RVA(0x0009dff0, 0x8c)
-BOOL CALLBACK GruntzLoadGameDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK SaveMgr_LoadDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             s_loadDlgSaveGame = g_gameReg->GetSaveGame();
@@ -191,7 +191,7 @@ b32 LoadGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        g_gameReg->DoDialog("GAME_INFO", LevelPreviewDlgProc, false);
+        g_gameReg->DoDialog("GAME_INFO", SaveMgr_InfoDlg, false);
         EnableWindow(hDlg, true);
         return false;
     }
@@ -235,7 +235,7 @@ b32 LoadGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        b32 deleted = g_gameReg->DoDialog("GAME_DELETE", DeleteSaveDialogProc, false);
+        b32 deleted = g_gameReg->DoDialog("GAME_DELETE", SaveMgr_DeleteDlg, false);
         EnableWindow(hDlg, true);
         if (!deleted) {
             return false;

@@ -88,11 +88,11 @@ void CParticlez::ProcessState(u32 id) {
 RVA(0x00046e90, 0x18d)
 void CParticlez::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CParticlez>::s_table[id] = static_cast<CActHandler>(&CParticlez::Update);
+    CActRegPool<CParticlez>::s_table[id] = static_cast<CActHandler>(&CParticlez::Idle);
 }
 
 RVA(0x00047090, 0x39)
-i32 CParticlez::Update() {
+i32 CParticlez::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete())
     return 0;
@@ -121,13 +121,13 @@ void CExplosion::ProcessState(u32 id) {
 }
 
 RVA(0x000474b0, 0x18d)
-void RegisterExplosionActions() {
+void CExplosion::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CExplosion>::s_table[id] = static_cast<CActHandler>(&CExplosion::Update);
+    CActRegPool<CExplosion>::s_table[id] = static_cast<CActHandler>(&CExplosion::Idle);
 }
 
 RVA(0x000476b0, 0x69)
-i32 CExplosion::Update() {
+i32 CExplosion::Idle() {
     i32 event = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (event == ANIM_EVENT_COMPLETE) {
         if (m_object->GetScore() == EXPLOSION_HITS_AREA) {

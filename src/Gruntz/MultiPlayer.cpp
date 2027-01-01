@@ -83,9 +83,9 @@ CMultiPlayer::QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 rem
         u8 commandFlags = static_cast<u8>(*cursor);
         CGruntzCommand* command;
         if (commandFlags & 1) {
-            command = CGruntzSingleCommand::Allocate();
+            command = CGruntzSingleCommand::GetFreeCommand();
         } else if (commandFlags & 2) {
-            command = CGruntzMultiCommand::Allocate();
+            command = CGruntzMultiCommand::GetFreeCommand();
         } else {
             continue;
         }
@@ -109,7 +109,7 @@ i32 CMultiPlayer::ProcessPacket(i32 playerId, char* packet, i32 packetSize) {
         return 1;
     }
     if (opcode & NET_PACKET_APPLICATION) {
-        return m_owner->DispatchRecvMsg(m_player->GetNetworkPlayerId(), packet, packetSize);
+        return m_owner->ProcessMessage(m_player->GetNetworkPlayerId(), packet, packetSize);
     }
     if (isDrainPacket == false) {
         if (m_isDraining != false) {

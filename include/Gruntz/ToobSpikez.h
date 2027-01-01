@@ -13,7 +13,7 @@ public:
     CToobSpikez() {}
     CToobSpikez(CDynamic* obj);
 
-    i32 AdvanceAnim();
+    i32 Idle();
 
     RVA(0x00012ba0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {

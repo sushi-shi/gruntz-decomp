@@ -40,7 +40,6 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
-#include <Gruntz/GameStats.h>
 #include <Gruntz/GameText.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDeathType.h>
@@ -71,6 +70,7 @@
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/String.h>
@@ -258,7 +258,7 @@ i32 CPlay::LoadGameAnis(i32 force) {
 }
 
 RVA(0x000dba30, 0x1ca)
-i32 CPlay::LoadMusicSequences(i32) {
+i32 CPlay::LoadMusic(i32) {
     m_mgr->GetMidiManager()->ClearSequences();
 
     CRezDir* levelSet = m_levelResources->GetDirFromPath("MIDIZ");
@@ -321,7 +321,7 @@ i32 CPlay::LoadMusicSequences(i32) {
 }
 
 RVA(0x000dbc80, 0x309)
-i32 CPlay::LoadLevelWorld(i32 unused) {
+i32 CPlay::LoadWorld(i32 unused) {
     m_world->GetLevel()->ReleaseChildren();
     if (!m_mgr->m_strWorldFile.IsEmpty()) {
         if (m_mgr->m_isBuiltInBattlezLevel != false) {
@@ -373,7 +373,7 @@ i32 CPlay::LoadLevelWorld(i32 unused) {
 }
 
 RVA(0x000dc060, 0x51b)
-i32 CPlay::ConfigureSoundReplayDelays() {
+i32 CPlay::SetSoundDelays() {
     CSound* cue;
     cue = m_world->SoundRegistry()->FindCue("GAME_PYRAMIDMOVE");
     if (cue != NULL) {
@@ -661,7 +661,7 @@ i32 CState::SetAssetGroupLoaded(
                 ->LoadImageSetsFromTree(tree, "GRUNTZ_" + resourceGroup, "_");
             g_resourceInstallActive = false;
             if (multiplayerSession != NULL) {
-                multiplayerSession->SendKeepAlive();
+                multiplayerSession->SendKeepAliveMessage();
             }
         }
         if (m_world->SoundRegistry()->HasWithPrefix("GRUNTZ_" + resourceGroup) == 0) {
@@ -688,7 +688,7 @@ i32 CState::SetAssetGroupLoaded(
     if (m_world->GetImageRegistry()->HasWithPrefix("GRUNTZ_" + resourceGroup)) {
         m_world->GetImageRegistry()->RemoveWithPrefix("GRUNTZ_" + resourceGroup, "_");
         if (multiplayerSession != NULL) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (m_world->SoundRegistry()->HasWithPrefix("GRUNTZ_" + resourceGroup)) {
@@ -781,7 +781,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_NORMALGRUNT", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
@@ -792,7 +792,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_DEATHZ", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
@@ -803,7 +803,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_ENTRANCEZ", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
@@ -814,7 +814,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_EXITZ", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
@@ -825,7 +825,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_GRUNTPUDDLE", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
@@ -836,7 +836,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_PICKUPS", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
@@ -847,7 +847,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_BOMBGRUNT", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     g_resourceInstallActive = false;
@@ -892,7 +892,7 @@ i32 CPlay::LoadGruntzSounds(CMulti* multiplayerSession) {
                 ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_EXITZ", "_");
         }
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!(static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
@@ -903,7 +903,7 @@ i32 CPlay::LoadGruntzSounds(CMulti* multiplayerSession) {
                 ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_GRUNTPUDDLE", "_");
         }
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!(static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
@@ -914,7 +914,7 @@ i32 CPlay::LoadGruntzSounds(CMulti* multiplayerSession) {
                 ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_PICKUPS", "_");
         }
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!(static_cast<CSoundMgr*>(self->m_world->SoundRegistry()))
@@ -925,7 +925,7 @@ i32 CPlay::LoadGruntzSounds(CMulti* multiplayerSession) {
                 ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_BOMBGRUNT", "_");
         }
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     return 1;
@@ -945,7 +945,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
         self->m_world->GetAnimationRegistry()
             ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_NORMALGRUNT", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!self->m_world->GetAnimationRegistry()->HasWithPrefix("GRUNTZ_DEATHZ")) {
@@ -956,7 +956,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
         self->m_world->GetAnimationRegistry()
             ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_DEATHZ", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!self->m_world->GetAnimationRegistry()->HasWithPrefix("GRUNTZ_ENTRANCEZ")) {
@@ -967,7 +967,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
         self->m_world->GetAnimationRegistry()
             ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_ENTRANCEZ", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!self->m_world->GetAnimationRegistry()->HasWithPrefix("GRUNTZ_EXITZ")) {
@@ -978,7 +978,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
         self->m_world->GetAnimationRegistry()
             ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_EXITZ", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!self->m_world->GetAnimationRegistry()->HasWithPrefix("GRUNTZ_GRUNTPUDDLE")) {
@@ -989,7 +989,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
         self->m_world->GetAnimationRegistry()
             ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_GRUNTPUDDLE", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!self->m_world->GetAnimationRegistry()->HasWithPrefix("GRUNTZ_PICKUPS")) {
@@ -1000,7 +1000,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
         self->m_world->GetAnimationRegistry()
             ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_PICKUPS", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     if (!self->m_world->GetAnimationRegistry()->HasWithPrefix("GRUNTZ_BOMBGRUNT")) {
@@ -1011,7 +1011,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
         self->m_world->GetAnimationRegistry()
             ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_BOMBGRUNT", "_");
         if (multiplayerSession) {
-            multiplayerSession->SendKeepAlive();
+            multiplayerSession->SendKeepAliveMessage();
         }
     }
     return 1;

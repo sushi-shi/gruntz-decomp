@@ -6,7 +6,7 @@
 
 #include <stdlib.h>
 
-inline i32 CBattlezAiController::ChooseOpponent() const {
+inline i32 CCompConAI::ChooseOpponent() const {
     i32 player = rand() % PLAYER_SLOT_COUNT;
     if (player == m_playerIndex) {
         ++player;

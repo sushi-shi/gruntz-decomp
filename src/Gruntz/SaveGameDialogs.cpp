@@ -43,7 +43,7 @@ DATA(0x0024c86c)
 CSaveMgr* g_saveDlgSaveGame = NULL;
 
 RVA(0x000e35f0, 0x77)
-BOOL CALLBACK SaveGameDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK SaveMgr_SaveDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             g_saveDlgSaveGame = g_gameReg->GetSaveGame();
@@ -65,7 +65,7 @@ BOOL CALLBACK SaveGameDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
 }
 
 RVA(0x000e3690, 0x2ec)
-BOOL CALLBACK LevelPreviewDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK SaveMgr_InfoDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_PAINT: {
             HWND imageControl = GetDlgItem(hDlg, CTRL_SAVESLOT_PREVIEW_IMAGE);
@@ -126,7 +126,7 @@ BOOL CALLBACK LevelPreviewDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPa
 }
 
 RVA(0x000e3a40, 0xb0)
-BOOL CALLBACK DeleteSaveDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK SaveMgr_DeleteDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             if (g_slotState == NULL) {
@@ -152,7 +152,7 @@ BOOL CALLBACK DeleteSaveDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lP
 }
 
 RVA(0x000e3b20, 0x86)
-BOOL CALLBACK OverwriteSaveDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK SaveMgr_OverwriteDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             if (g_slotState == NULL) {
@@ -176,7 +176,7 @@ BOOL CALLBACK OverwriteSaveDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM
 }
 
 RVA(0x000e3be0, 0x52)
-BOOL CALLBACK OkCancelDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK SaveMgr_MsgDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             return true;
@@ -387,7 +387,7 @@ b32 SaveGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        g_gameReg->DoDialog("GAME_INFO", LevelPreviewDlgProc, false);
+        g_gameReg->DoDialog("GAME_INFO", SaveMgr_InfoDlg, false);
         EnableWindow(hDlg, true);
         return false;
     }
@@ -431,7 +431,7 @@ b32 SaveGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        b32 deleted = g_gameReg->DoDialog("GAME_DELETE", DeleteSaveDialogProc, false);
+        b32 deleted = g_gameReg->DoDialog("GAME_DELETE", SaveMgr_DeleteDlg, false);
         EnableWindow(hDlg, true);
         if (!deleted) {
             return false;
@@ -497,8 +497,7 @@ b32 SaveGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
             g_slotState = saveGame->GetSlot(slot);
             if (g_slotState != NULL) {
                 EnableWindow(hDlg, false);
-                b32 overwrite =
-                    g_gameReg->DoDialog("GAME_OVERWRITE", OverwriteSaveDialogProc, false);
+                b32 overwrite = g_gameReg->DoDialog("GAME_OVERWRITE", SaveMgr_OverwriteDlg, false);
                 EnableWindow(hDlg, true);
                 if (!overwrite) {
                     return true;
@@ -509,7 +508,7 @@ b32 SaveGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
         g_gameReg->FillSaveInfo(saveGame->GetSlot(slot), name);
         EndDialog(hDlg, 1);
         if (!saveGame->Save(saveGame->GetSlot(slot)->m_savePath, IDS_SAVING_GAME)) {
-            g_gameReg->ShowModalMessage("ERROR - Cannot Save Game.");
+            g_gameReg->DisplayMessage("ERROR - Cannot Save Game.");
         }
         return true;
     }

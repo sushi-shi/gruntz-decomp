@@ -32,12 +32,12 @@ DATA(0x002455a0)
 i32 g_period500CountdownMs = 0;
 
 RVA(0x0008b740, 0x12d)
-b32 CGruntzMgr::PerFrameTick() {
+b32 CGruntzMgr::OnUpdate() {
     if (m_curState == NULL) {
         return false;
     }
 
-    CGameMgr::PerFrameTick();
+    CGameMgr::OnUpdate();
 
     if (m_curState->GetType() != GAMESTATE_MULTI) {
         g_lastNow = g_gameAppNowMs;

@@ -2,35 +2,35 @@
 
 #include <rva.h>
 
-#include <Gruntz/LatencyList.h>
+#include <Gruntz/ConMgr.h>
 #include <NetMgr/NetConnectionType.h>
 
 RVA(0x00037910, 0x70)
-b32 CLatencyList::PopulateOptions(NetConnectionType connectionType) {
-    m_connectionType = connectionType;
+b32 CConMgr::Init(i32 connectionType) {
+    m_connectionType = static_cast<NetConnectionType>(connectionType);
     switch (connectionType) {
         case NETCONN_IPX:
-            if (PopulateIpxOptions()) {
+            if (AddIpxCons()) {
                 break;
             }
             return false;
         case NETCONN_TCPIP:
-            if (PopulateTcpIpOptions()) {
+            if (AddTcpIpCons()) {
                 break;
             }
             return false;
         case NETCONN_MODEM:
-            if (PopulateModemOptions()) {
+            if (AddModemCons()) {
                 break;
             }
             return false;
         case NETCONN_SERIAL:
-            if (PopulateSerialOptions()) {
+            if (AddSerialCons()) {
                 break;
             }
             return false;
         case NETCONN_GENERIC:
-            if (PopulateGenericOptions()) {
+            if (AddOtherCons()) {
                 break;
             }
             return false;

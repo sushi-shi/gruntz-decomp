@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/LightFxMgr.h>
+#include <Gruntz/LightMgr.h>
 
 #include <DDrawMgr/ShadeTableCache.h>
 #include <Gruntz/GameRegistry.h>
@@ -15,7 +15,7 @@
 struct CShadeTable;
 
 RVA(0x0009dad0, 0x14a)
-i32 CLightFxMgr::Init(CGruntzMgr* gameMgr, CGruntzMgr* owner) {
+i32 CLightMgr::Init(CGruntzMgr* gameMgr, unsigned long owner) {
     if (!gameMgr) {
         return 0;
     }
@@ -76,7 +76,7 @@ i32 CLightFxMgr::Init(CGruntzMgr* gameMgr, CGruntzMgr* owner) {
 }
 
 RVA(0x0009dc80, 0x1d)
-void CLightFxMgr::Reset() {
+void CLightMgr::Term() {
     m_gameMgr = NULL;
     m_world = NULL;
     m_cache = NULL;
@@ -85,7 +85,7 @@ void CLightFxMgr::Reset() {
 }
 
 RVA(0x0009dcb0, 0x41)
-i32 CLightFxMgr::ApplyShadeTable(CImageSet* imageSet, i32 tableIndex, ShadeMode mode) {
+i32 CLightMgr::ApplyShadeTable(CImageSet* imageSet, i32 tableIndex, ShadeMode mode) {
     if (!imageSet) {
         return 0;
     }

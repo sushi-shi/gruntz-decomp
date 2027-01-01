@@ -13,6 +13,7 @@
 
 class CWarlord : public CUserLogic, public CWapX {
 public:
+    static void BuildStateMap();
     virtual b32
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
@@ -35,11 +36,11 @@ public:
     i32 Joy();
     i32 BattleCry();
 
-    b32 NotifyFortUnderAttack();
+    b32 SetPanic();
 
     b32 SetMoving();
-    b32 ResolveDeathAnimation();
-    b32 ResolveJoyAnimation();
+    b32 SetDeath();
+    b32 SetJoy();
     b32 SetIdle();
     b32 SetBattleCry();
 

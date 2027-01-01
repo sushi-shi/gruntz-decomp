@@ -10,6 +10,7 @@
 
 class CGruntStartingPoint : public CUserLogic, public CWapX {
 public:
+    static void BuildStateMap();
     RVA(0x000105b0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTSTARTINGPOINT;

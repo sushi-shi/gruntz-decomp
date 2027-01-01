@@ -28,16 +28,16 @@ public:
 
     static void BuildStateMap();
 
-    i32 AdvanceAnim();
+    i32 Idle();
 
-    void Activate(
+    void Init(
         const char* imageSetName,
         const char* animationName,
         i32 shadeTableIndex,
         b32 deleteWhenComplete
     );
 
-    i32 RebindNode();
+    i32 SetIdle();
 
     i32 m_shadeTableIndex;
     b32 m_deleteWhenComplete;
@@ -57,7 +57,7 @@ inline void CreateLightFx(
         group->CreateSprite(0, x, y, sortKey, "LightFx", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
     sprite->GetLogicRecord()->Dispatch(sprite);
     static_cast<CLightFx*>(sprite->GetLogicRecord()->UserLogic())
-        ->Activate(imageSetName, animationName, shadeTableIndex, deleteWhenComplete);
+        ->Init(imageSetName, animationName, shadeTableIndex, deleteWhenComplete);
 }
 
 #endif // GRUNTZ_GRUNTZ_CLIGHTFX_H

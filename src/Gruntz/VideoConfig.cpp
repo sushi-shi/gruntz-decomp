@@ -137,7 +137,7 @@ BOOL CALLBACK GameOptionsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
                     CGruntzMgr* reg = g_gameReg;
                     SET_SIZE_COMPONENTS(reg->m_savedModeSize, w, h);
                     if (g_gameReg->IsInPlayState()) {
-                        g_gameReg->ApplySavedVideoMode();
+                        g_gameReg->RestoreVideoResolution();
                     }
                     return true;
                 }
@@ -184,7 +184,7 @@ BOOL CALLBACK GameOptionsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
 
             if (g_gameReg->GetCurrentState()->GetType() != GAMESTATE_PLAY) {
                 if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
-                    (static_cast<CMulti*>(g_gameReg->GetCurrentState()))->AnnounceOptionsOpened();
+                    (static_cast<CMulti*>(g_gameReg->GetCurrentState()))->SendPause();
                 } else {
                     EnableWindow(g_optHwndEasy, g_cdPromptResult == false);
                 }

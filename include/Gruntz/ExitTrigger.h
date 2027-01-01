@@ -26,7 +26,7 @@ public:
     virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
     static void BuildStateMap();
-    i32 AdvanceAnim();
+    i32 Idle();
 
     CWarlord* m_warlordLogic;
     b32 m_active;

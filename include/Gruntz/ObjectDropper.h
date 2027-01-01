@@ -28,7 +28,7 @@ public:
     CObjectDropper() {}
     CObjectDropper(CDynamic* obj);
 
-    i32 Update();
+    i32 Idle();
     virtual void ProcessState(u32 id) OVERRIDE;
 
     static void BuildStateMap();

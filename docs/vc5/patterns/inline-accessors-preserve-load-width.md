@@ -4,8 +4,8 @@ A narrow load is not determined only by the final value's width. With MSVC
 5.0 SP3 and `/O2 /MT`, an inline accessor can preserve a full-width argument
 load through a macro that truncates it.
 
-The real `CLatencyList::FillCombo` TU provides a three-way control. Its two
-[record fields](../../../include/Gruntz/LatencyList.h) are signed 32-bit integers:
+The real `CConMgr::FillCombo` TU provides a three-way control. Its two
+[record fields](../../../include/Gruntz/ConMgr.h) are signed 32-bit integers:
 
 ```cpp
 // Direct fields inside the SDK macro: 16-bit loads.
@@ -22,8 +22,8 @@ i32 data = MAKELONG(node->GetCmdDelay(), node->GetResendDelay());
 The getters return `i32` by value and have no emitted calls at this site.
 The last form also reproduces the surrounding register allocation and the
 packing-before-`GetName` schedule. Reproduce the controls in
-[`LatencyList.cpp`](../../../src/Gruntz/LatencyList.cpp) with
-`gruntz match latencylist`; compare the field loads as well as the final OR.
+[`ConMgr.cpp`](../../../src/Gruntz/ConMgr.cpp) with
+`gruntz match conmgr`; compare the field loads as well as the final OR.
 
 This is an observed expression-boundary effect, not evidence of an inline
 budget limit. It does not establish that every getter prevents load narrowing,

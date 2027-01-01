@@ -126,7 +126,7 @@ b32 CCommandMgr::ProcessAllCommands(i32 scheduleSlot) {
 }
 
 RVA(0x00023b40, 0x53)
-void CCommandMgr::RemoveScheduledCommand(u8 playerIndex, u8 scheduleSlot) {
+void CCommandMgr::RemoveCommand(u8 playerIndex, u8 scheduleSlot) {
     for (i32 i = 0; i < m_queuedCommands.GetCount(); i++) {
         POSITION pos = m_queuedCommands.FindIndex(i);
         CGruntzCommand* command = static_cast<CGruntzCommand*>(m_queuedCommands.GetAt(pos));
@@ -167,7 +167,7 @@ void CCommandMgr::EnqueueSingle(
     u8 pickupType,
     u8 scheduleSlot
 ) {
-    CGruntzSingleCommand* command = CGruntzSingleCommand::Allocate();
+    CGruntzSingleCommand* command = CGruntzSingleCommand::GetFreeCommand();
     command->Init(
         playerIndex,
         commandKind,
@@ -191,7 +191,7 @@ void CCommandMgr::EnqueueMulti(
     u16 targetYOrUnitIndex,
     u8 scheduleSlot
 ) {
-    CGruntzMultiCommand* command = CGruntzMultiCommand::Allocate();
+    CGruntzMultiCommand* command = CGruntzMultiCommand::GetFreeCommand();
     command->Init(
         playerIndex,
         commandKind,
@@ -432,7 +432,7 @@ b32 CGruntzMultiCommand::Process(CPlay* play) {
 }
 
 RVA(0x00024220, 0x2b)
-CGruntzSingleCommand* CGruntzSingleCommand::Allocate() {
+CGruntzSingleCommand* CGruntzSingleCommand::GetFreeCommand() {
     if (s_freeList.GetCount()) {
         return static_cast<CGruntzSingleCommand*>(s_freeList.RemoveTail());
     }
@@ -465,7 +465,7 @@ b32 CGruntzCommand::Term() {
 RVA_COMPGEN(0x00024330, 0x20, ??_GCGruntzCommand@@UAEPAXI@Z)
 
 RVA(0x00024360, 0x2b)
-CGruntzMultiCommand* CGruntzMultiCommand::Allocate() {
+CGruntzMultiCommand* CGruntzMultiCommand::GetFreeCommand() {
     if (s_freeList.GetCount()) {
         return static_cast<CGruntzMultiCommand*>(s_freeList.RemoveTail());
     }
@@ -661,12 +661,12 @@ b32 CCommandMgr::Serialize(CArchiver* stream, SerialMode mode, LogicTypeId typeI
                 stream->Read(&type, sizeof(type));
                 CGruntzCommand* command;
                 if (type == IDX(COMMAND_RECORD_SINGLE)) {
-                    command = CGruntzSingleCommand::Allocate();
+                    command = CGruntzSingleCommand::GetFreeCommand();
                     if (!command->Serialize(stream, SERIAL_LOAD, typeId, payload)) {
                         return false;
                     }
                 } else if (type == IDX(COMMAND_RECORD_MULTI)) {
-                    command = CGruntzMultiCommand::Allocate();
+                    command = CGruntzMultiCommand::GetFreeCommand();
                     if (!command->Serialize(stream, SERIAL_LOAD, typeId, payload)) {
                         return false;
                     }

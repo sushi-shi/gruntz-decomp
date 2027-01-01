@@ -30,11 +30,11 @@ public:
     }
     virtual ~CDisplayBuffers() OVERRIDE;
 
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
     RVA(0x001574a0, 0x6)
-    virtual LoadableClassId GetClassId() OVERRIDE {
+    virtual unsigned long GetType() OVERRIDE {
         return CLASSID_DISPLAY_BUFFERS;
     }
     virtual i32 CreateChildren(i32 w, i32 h, ColorDepth bpp, i32 flags);
@@ -85,9 +85,9 @@ protected:
     }
 
 public:
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual i32 SetGeometry(i32 w, i32 h, ColorDepth bpp);
 
@@ -156,9 +156,9 @@ public:
         m_surface = NULL;
     }
 
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual i32 SetGeometry(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
     virtual i32 SetGeom(i32 w, i32 h, ColorDepth bpp) OVERRIDE;

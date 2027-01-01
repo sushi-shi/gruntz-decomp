@@ -21,7 +21,7 @@ public:
     virtual void ProcessState(u32 id) OVERRIDE;
     static void BuildStateMap();
 
-    i32 HealthUpdate();
+    i32 Idle();
     i32 BindToGrunt(GruntIdentity identity, i32 displayedValue);
 
 protected:

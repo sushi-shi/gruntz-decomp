@@ -31,9 +31,9 @@ class CPlayerSlot;
 class CMultiMgr;
 
 void FillSessionList(HWND hList, CNetMgr* manager);
-BOOL CALLBACK MultiJoinDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);
+BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);
 
-BOOL CALLBACK NetSetupDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);
+BOOL CALLBACK Multi_ServiceDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);
 
 class CNetSessionListNode;
 
@@ -103,7 +103,7 @@ public:
     }
 
     RVA(0x000b6090, 0x23)
-    CString BuiltInLevelName() {
+    CString GetLevelName() {
         return m_builtInLevelName;
     }
     RVA(0x000b60d0, 0x23)
@@ -122,11 +122,11 @@ private:
 
 public:
     i32 RunErrorDialog(char* tmpl, DLGPROC handler, i32 lparam);
-    void SendKeepAlive();
+    void SendKeepAliveMessage();
 
     i32 LoadAndSynchronizeLevel(i32 level);
     i32 SetupLobbyConnection();
-    void CheckDropTimeout();
+    void DoDropPlayer();
 
     i32 CreateHostPlayer(
         void* hostToken,
@@ -184,11 +184,11 @@ public:
     i32 BroadcastPacket(void* packet, i32 packetSize, i32 flags);
     i32 SendValuePacketTo(CNetPlayerNode* recipient, CNetValuePacket* packet, i32 flags);
     i32 SendPlayerIdMessageTo(CNetPlayerNode* recipient, NetMsgId messageId, i32 flags);
-    i32 SendPlayerIdMessageToId(i32 recipientId, NetMsgId messageId, i32 flags);
+    i32 SendToPlayer(i32 recipientId, unsigned long messageId, unsigned long flags);
     i32 SendValueMessageTo(CNetPlayerNode* recipient, i32 messageId, u32 value, i32 flags);
     i32 SendPacketTo(CNetPlayerNode* recipient, void* packet, i32 packetSize, i32 flags);
     i32 SendValueMessageToId(i32 recipientId, NetMsgId messageId, i32 value, i32 flags);
-    i32 DispatchRecvMsg(i32 senderId, char* packet, i32 packetSize);
+    i32 ProcessMessage(unsigned long senderId, void* packet, unsigned long packetSize);
     i32 HandleSystemMessage(LPDPMSG_GENERIC message, i32 unusedMessageSize);
     i32 OnPlayerLeft(i32 playerId);
     void ApplyPlayerDrop(i32 playerId);
@@ -212,7 +212,7 @@ public:
     void DoPauseDialog();
     void ShowMultiplayerOptionsDialog();
     i32 ApplyPlayerUpdate(CNetPlayerUpdatePacket* packet);
-    i32 AnnounceOptionsOpened();
+    i32 SendPause();
     i32 AnnounceOptionsClosed();
     i32 CreateSession();
     u32 FrameSyncWait();
@@ -305,7 +305,7 @@ class CFile;
 extern i32 g_serviceId;
 
 extern CMulti* g_connectRptMgr;
-void RefreshSessionSelection(HWND hDlg, HWND hList);
+void Multi_UpdateSelection(HWND hDlg, HWND hList);
 
 extern HWND g_netMessageEditHwnd;
 

@@ -87,15 +87,15 @@ public:
         m_initialized = false;
     }
 
-    virtual b32 Tick();
+    virtual b32 Toggle();
 
-    b32 StartTimedSequence();
+    b32 Start();
 
-    i32 UpdateTimedSequence(i32 unusedFrameDelta);
+    i32 Update(unsigned long unusedFrameDelta);
 
     b32 HasLinkKey(i32 key);
 
-    void PlayMovementSound(TileCollisionKind type);
+    void PlaySoundA(i32 type);
 
     b32 Build(
         CTriggerMgr* owner,
@@ -221,7 +221,8 @@ public:
 };
 
 class CTileSecretTriggerLogic : public CTileTriggerLogic {
-    virtual b32 Tick() OVERRIDE;
+public:
+    virtual b32 Toggle() OVERRIDE;
 
 public:
     CTileSecretTriggerLogic();

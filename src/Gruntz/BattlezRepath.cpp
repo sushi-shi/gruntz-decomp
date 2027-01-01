@@ -54,7 +54,7 @@
 #include <string.h>
 
 RVA(0x000350d0, 0xfa)
-b32 CBattlezAiController::RouteToNearestGooPuddle(CGrunt* unit) {
+b32 CCompConAI::RouteToNearestGooPuddle(CGrunt* unit) {
     if (static_cast<u32>(unit->GetDwell()) > static_cast<u32>(m_gooPuddleSearchDelay)) {
         POSITION pos = m_triggerMgr->GetPuddleHeadPosition();
         CGruntPuddle* best = NULL;
@@ -100,7 +100,7 @@ b32 CBattlezAiController::RouteToNearestGooPuddle(CGrunt* unit) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00035210, 0x4f)
-b32 CBattlezAiController::HasAvailableGooPuddleAt(i32 tileX, i32 tileY) {
+b32 CCompConAI::HasAvailableGooPuddleAt(i32 tileX, i32 tileY) {
     CGruntMgr* manager = m_game->GetTriggerMgr();
     POSITION pos = manager->GetPuddleHeadPosition();
     while (pos != NULL) {

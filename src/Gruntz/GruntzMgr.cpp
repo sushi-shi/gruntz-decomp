@@ -51,7 +51,6 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
-#include <Gruntz/GameStats.h>
 #include <Gruntz/GameText.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
@@ -66,7 +65,7 @@
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/InputDeviceSel.h>
 #include <Gruntz/LevelCollisionInline.h>
-#include <Gruntz/LightFxMgr.h>
+#include <Gruntz/LightMgr.h>
 #include <Gruntz/LoadGameMenu.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapLogic.h>
@@ -91,6 +90,7 @@
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SplashState.h>
 #include <Gruntz/SpriteRefTable.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/TraitorMode.h>
 #include <Gruntz/UserLogic.h>
@@ -401,14 +401,14 @@ CGruntzMgr::~CGruntzMgr() {
 }
 
 RVA(0x00083450, 0x192d)
-i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
+i32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
 
     if (!g_coordPool.Init(0x4e20, 4)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x404);
         return 0;
     }
 
-    if (!CGameMgr::Run(pGameWnd, szCmdLine)) {
+    if (!CGameMgr::Setup(pGameWnd, szCmdLine)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x462);
         return 0;
     }
@@ -682,7 +682,7 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
         return 0;
     }
 
-    m_lightFxMgr = new CLightFxMgr;
+    m_lightFxMgr = new CLightMgr;
     if (!m_lightFxMgr->Init(this, NULL)) {
         SAFE_DELETE(m_lightFxMgr);
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x411);
@@ -694,7 +694,7 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x412);
         return 0;
     }
-    m_gameStats = new CGameStats;
+    m_gameStats = new CStatsMgr;
     if (!m_gameStats->ResetWithLevelRecords(m_saveGame->m_progress.m_levelStats)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 0x464);
         return 0;
@@ -899,7 +899,7 @@ void CGruntzMgr::Term() {
     SAFE_DELETE(m_gruntPalettes)
     SAFE_DELETE(m_triggerMgr)
     SAFE_DELETE(m_tileGrid)
-    CGameStats* gameStats = m_gameStats;
+    CStatsMgr* gameStats = m_gameStats;
     if (gameStats) {
         delete gameStats;
         m_gameStats = NULL;
@@ -941,7 +941,7 @@ RVA_COMPGEN(0x00085fc0, 0x57, ??1CDirectInputMgr@@QAE@XZ)
 RVA_COMPGEN(0x00086040, 0x49, ??1CMidiMgr@@QAE@XZ)
 
 RVA(0x000860b0, 0xe8)
-void CGruntzMgr::CommitSinglePlayerProgress() {
+void CGruntzMgr::UpdateStats() {
     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
         return;
     }
@@ -951,22 +951,22 @@ void CGruntzMgr::CommitSinglePlayerProgress() {
     m_gameStats->m_gruntzLost += m_triggerMgr->m_gruntzLostByPlayer[g_curPlayer];
 
     if (!m_strWorldFile.IsEmpty()) {
-        m_gameStats->SetLevelNumber(1);
+        m_gameStats->SetLevel(1);
         m_gameStats->SetCustomLevel(true);
         return;
     }
 
     if (GetCheatMgr()->HasUsedCheats() == false) {
-        m_gameStats->UpdateLevelRecord(currentState->m_levelIndex, false);
-        g_gameReg->m_saveGame->SetCurLevel(static_cast<QuestLevel>(currentState->m_levelIndex));
-        g_gameReg->m_saveGame->SetMaxLevel(
+        m_gameStats->UpdateLevelStats(currentState->m_levelIndex, false);
+        g_gameReg->m_saveGame->UpdateMaxLevel(static_cast<QuestLevel>(currentState->m_levelIndex));
+        g_gameReg->m_saveGame->UpdateLastLevel(
             static_cast<QuestLevel>(
                 (currentState->m_levelIndex % IDX(QUESTLEVEL_TRAINING_LAST)) + 1
             )
         );
         g_gameReg->m_saveGame->Save(NULL, 0x81a6);
     }
-    m_gameStats->SetLevelNumber(currentState->m_levelIndex);
+    m_gameStats->SetLevel(currentState->m_levelIndex);
     m_gameStats->SetCustomLevel(false);
 }
 
@@ -975,12 +975,12 @@ void CGruntzMgr::FinalizeLevelAndShowResults() {
     CState* currentState = m_curState;
     if (m_gameMode == GAMEMODE_QUESTZ) {
         if (m_triggerMgr->GetFinishState() == FINISH_STATE_VICTORY) {
-            CommitSinglePlayerProgress();
+            UpdateStats();
         }
         SetGameState(GAMESTATE_BOOTY, 1, false, 0);
         return;
     }
-    g_gameReg->m_gameStats->SetLevelNumber(currentState->m_levelIndex);
+    g_gameReg->m_gameStats->SetLevel(currentState->m_levelIndex);
     if (m_gameMode == GAMEMODE_BATTLEZ) {
 
         g_gameReg->m_gameStats->m_elapsedTimeMs +=
@@ -988,7 +988,7 @@ void CGruntzMgr::FinalizeLevelAndShowResults() {
         SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
         return;
     }
-    CGameStats* gameStats = g_gameReg->m_gameStats;
+    CStatsMgr* gameStats = g_gameReg->m_gameStats;
     u32 now = timeGetTime();
     gameStats->m_elapsedTimeMs += (now - g_roundStartTimeMs);
     SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
@@ -1180,7 +1180,7 @@ i32 CGruntzMgr::SwitchToNextState() {
 }
 
 RVA(0x0008d780, 0x95)
-i32 CGruntzMgr::LoadLevel(i32 level, b32 forceTransition, i32 unused) {
+i32 CGruntzMgr::SetGameLevel(i32 level, b32 forceTransition, i32 unused) {
     b32 inPlay = false;
     if (m_curState->GetType() == GAMESTATE_PLAY) {
         inPlay = true;
@@ -1201,7 +1201,7 @@ i32 CGruntzMgr::LoadLevel(i32 level, b32 forceTransition, i32 unused) {
 }
 
 RVA(0x0008d850, 0x83)
-i32 CGruntzMgr::GoToNextLevel() {
+i32 CGruntzMgr::SetNextGameLevel() {
     if (m_curState->GetType() != GAMESTATE_PLAY) {
         return 0;
     }
@@ -1223,7 +1223,7 @@ i32 CGruntzMgr::GoToNextLevel() {
 }
 
 RVA(0x0008d910, 0x82)
-i32 CGruntzMgr::GoToPrevLevel() {
+i32 CGruntzMgr::SetPreviousGameLevel() {
     if (m_curState->GetType() != GAMESTATE_PLAY) {
         return 0;
     }
@@ -1393,7 +1393,7 @@ i32 CGruntzMgr::EnsureStandardVideoMode(b32 save) {
         }
         return 1;
     }
-    if (!SetVideoMode(SCREEN_W_PX, SCREEN_H_PX, save)) {
+    if (!SetVideoResolution(SCREEN_W_PX, SCREEN_H_PX, save)) {
         ReportError(IDX(IDS_SET_VIDEO_MODE), 0x438);
         return 0;
     }
@@ -1401,10 +1401,10 @@ i32 CGruntzMgr::EnsureStandardVideoMode(b32 save) {
 }
 
 RVA(0x0008de70, 0x61)
-i32 CGruntzMgr::ApplySavedVideoMode() {
+i32 CGruntzMgr::RestoreVideoResolution() {
 
     if ((m_modeSize.cx == m_savedModeSize.cx && m_modeSize.cy == m_savedModeSize.cy)
-        || SetVideoMode(m_savedModeSize.cx, m_savedModeSize.cy, true)
+        || SetVideoResolution(m_savedModeSize.cx, m_savedModeSize.cy, true)
         || EnsureStandardVideoMode(true)) {
         return 1;
     }
@@ -1413,7 +1413,7 @@ i32 CGruntzMgr::ApplySavedVideoMode() {
 }
 
 RVA(0x0008df00, 0x238)
-i32 CGruntzMgr::SetVideoMode(i32 w, i32 h, b32 saveMode) {
+i32 CGruntzMgr::SetVideoResolution(i32 w, i32 h, b32 saveMode) {
     if (w == m_modeSize.cx && h == m_modeSize.cy) {
         return 1;
     }
@@ -1432,7 +1432,7 @@ i32 CGruntzMgr::SetVideoMode(i32 w, i32 h, b32 saveMode) {
                         if (st->m_statusBar->GetDockState() == STATUSBAR_DOCK_RIGHT) {
                             st->m_statusBar->GoLeft();
                             st->m_statusBar->GoRight();
-                            ShowModalMessage(
+                            DisplayMessage(
                                 "This map is too small to be displayed under your "
                                 "desired video resolution. Default resolution will "
                                 "be used."
@@ -1444,7 +1444,7 @@ i32 CGruntzMgr::SetVideoMode(i32 w, i32 h, b32 saveMode) {
                             st->m_statusBar->GoLeft();
                         }
                     }
-                    ShowModalMessage(
+                    DisplayMessage(
                         "This map is too small to be displayed under your desired "
                         "video resolution. Default resolution will be used."
                     );
@@ -1490,7 +1490,7 @@ i32 CGruntzMgr::SetVideoMode(i32 w, i32 h, b32 saveMode) {
 }
 
 RVA(0x0008e1d0, 0xa5)
-i32 CGruntzMgr::TryNextResolution() {
+i32 CGruntzMgr::IncVideoResolution() {
     if (m_curState->GetType() != GAMESTATE_PLAY && m_curState->GetType() != GAMESTATE_MULTI) {
         return 1;
     }
@@ -1502,10 +1502,10 @@ i32 CGruntzMgr::TryNextResolution() {
     if (width > 0x514 || width == -1 || height == -1) {
         return 1;
     }
-    if (SetVideoMode(width, height, true)) {
+    if (SetVideoResolution(width, height, true)) {
         return 1;
     }
-    if (SetVideoMode(SCREEN_W_PX, SCREEN_H_PX, true)) {
+    if (SetVideoResolution(SCREEN_W_PX, SCREEN_H_PX, true)) {
         return 1;
     }
     ReportError(IDX(IDS_SET_VIDEO_MODE), 0x439);
@@ -1513,7 +1513,7 @@ i32 CGruntzMgr::TryNextResolution() {
 }
 
 RVA(0x0008e2b0, 0xb1)
-i32 CGruntzMgr::TryPreviousResolution() {
+i32 CGruntzMgr::DecVideoResolution() {
     if (m_curState->GetType() != GAMESTATE_PLAY && m_curState->GetType() != GAMESTATE_MULTI) {
         return 1;
     }
@@ -1528,10 +1528,10 @@ i32 CGruntzMgr::TryPreviousResolution() {
     if (width == -1 || height == -1 || width < SCREEN_HALF_W_PX || height < 0xc8) {
         return 1;
     }
-    if (SetVideoMode(width, height, true)) {
+    if (SetVideoResolution(width, height, true)) {
         return 1;
     }
-    if (SetVideoMode(SCREEN_W_PX, SCREEN_H_PX, true)) {
+    if (SetVideoResolution(SCREEN_W_PX, SCREEN_H_PX, true)) {
         return 1;
     }
     ReportError(IDX(IDS_SET_VIDEO_MODE), 0x43a);
@@ -1539,7 +1539,7 @@ i32 CGruntzMgr::TryPreviousResolution() {
 }
 
 RVA(0x0008e3a0, 0x94)
-RECT* CGruntzMgr::GetRect(RECT* out) {
+RECT* CGruntzMgr::GetViewRect(RECT* out) {
     RECT local;
     SetRect(&local, 0, 0, 0x27f, 0x1df);
     if (!m_world) {
@@ -1557,7 +1557,7 @@ RVA(0x0008e470, 0x50)
 i32 CGruntzMgr::HandleDebugPosition() {
     i32 r = 0;
     if (m_curState->GetType() == GAMESTATE_PLAY) {
-        r = DoDialog("DEBUG_POSITION", WarpDialogProc, true);
+        r = DoDialog("DEBUG_POSITION", Debug_PositionDlg, true);
         if (r == 1) {
             HWND hwnd = m_gameWnd->GetHwnd();
             PostMessageA(hwnd, WM_COMMAND, 0x805c, 0);
@@ -1567,7 +1567,7 @@ i32 CGruntzMgr::HandleDebugPosition() {
 }
 
 RVA(0x0008e4e0, 0x172)
-BOOL CALLBACK WarpDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK Debug_PositionDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     char szValue[64];
 
     switch (msg) {
@@ -1610,7 +1610,7 @@ BOOL CALLBACK WarpDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) 
 }
 
 RVA(0x0008e6c0, 0x85)
-void CGruntzMgr::OnCheckpointReached() {
+void CGruntzMgr::DoCheckpointDialog() {
     if (m_isCheckpointPrompts == false) {
         return;
     }
@@ -1624,15 +1624,15 @@ void CGruntzMgr::OnCheckpointReached() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0008e780, 0x2a)
 i32 CGruntzMgr::DebugJumpLevel() {
-    i32 level = DoDialog("DEBUG_JUMPLEVEL", JumpLevelDialogProc, true);
+    i32 level = DoDialog("DEBUG_JUMPLEVEL", Debug_JumpLevelDlg, true);
     if (level > 0) {
-        return LoadLevel(level, false, 1);
+        return SetGameLevel(level, false, 1);
     }
     return 0;
 }
 
 RVA(0x0008e7c0, 0x86)
-BOOL CALLBACK JumpLevelDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK Debug_JumpLevelDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             SetDlgItemInt(hDlg, 0x40c, g_gameReg->GetCurrentState()->m_levelIndex, false);
@@ -1656,13 +1656,13 @@ BOOL CALLBACK JumpLevelDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPa
 RVA(0x0008e880, 0x27)
 i32 CGruntzMgr::RegisterSetSkillDebugCmd() {
     if (m_curState->GetType() == GAMESTATE_PLAY) {
-        DoDialog("DEBUG_SETSKILL", SetSkillLevelDialogProc, true);
+        DoDialog("DEBUG_SETSKILL", Debug_SkillDlg, true);
     }
     return 0;
 }
 
 RVA(0x0008e8c0, 0x86)
-BOOL CALLBACK SetSkillLevelDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK Debug_SkillDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             SetDlgItemInt(hDlg, 0x40c, g_gameReg->GetCurrentState()->m_levelIndex, false);
@@ -1751,7 +1751,7 @@ i32 CGruntzMgr::WarpCheat() {
         if (m_curState->GetType() != GAMESTATE_PLAY) {
             i32 last = m_settings->Get("Last Warp Level", -1);
             if (last != -1) {
-                if (!LoadLevel(last, false, 1)) {
+                if (!SetGameLevel(last, false, 1)) {
                     ReportError(IDX(IDS_SET_GAME_STATE), 0x43b);
                     return 0;
                 }
@@ -1859,7 +1859,7 @@ i32 CGruntzMgr::ShowMessageBox(const char* text, u32 type) {
 }
 
 RVA(0x0008ef10, 0x9e)
-void CGruntzMgr::ShowModalMessage(const char* msg) {
+void CGruntzMgr::DisplayMessage(const char* msg) {
     CGameApp* app = m_owner;
     if (app == NULL) {
         return;
@@ -1894,7 +1894,7 @@ void CGruntzMgr::ShowModalMessage(const char* msg) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0008efe0, 0x54)
-i32 CGruntzMgr::ToggleObjectLayer() {
+i32 CGruntzMgr::ToggleTopPlane() {
     if (IsValid() && m_world) {
         CGameLevel* view = World()->GetLevel();
         if (view) {
@@ -1915,7 +1915,7 @@ i32 CGruntzMgr::ToggleObjectLayer() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0008f060, 0x35)
-i32 CGruntzMgr::ToggleHeightLayer() {
+i32 CGruntzMgr::ToggleMiddlePlane() {
     if (IsValid() && m_world) {
         CGameLevel* view = World()->GetLevel();
         if (view) {
@@ -1932,7 +1932,7 @@ i32 CGruntzMgr::ToggleHeightLayer() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0008f0b0, 0x46)
-i32 CGruntzMgr::ToggleBaseLayer() {
+i32 CGruntzMgr::ToggleBottomPlane() {
     if (IsValid() && m_world) {
         CGameLevel* view = World()->GetLevel();
         if (view) {
@@ -2041,7 +2041,7 @@ i32 CGruntzMgr::ClearWorldFile() {
 }
 
 RVA(0x0008f4f0, 0x26)
-void CGruntzMgr::ResetClockGlobals() {
+void CGruntzMgr::ClearCheats() {
     g_resolutionChanged = false;
     g_traitorMode = false;
     g_gruntDestruction = false;
@@ -2096,7 +2096,7 @@ void CGruntzMgr::RefreshGameClock() {
 }
 
 RVA(0x0008f6a0, 0x7d)
-void CGruntzMgr::HandleAppActivation(b32 active, i32 unused) {
+void CGruntzMgr::OnActivateApp(b32 active, unsigned long unused) {
     if (IsValid() == 0) {
         return;
     }
@@ -2143,7 +2143,7 @@ void CGruntzMgr::StopAudio() {
 }
 
 RVA(0x0008f7b0, 0x2b)
-void CGruntzMgr::SetGameClock(i32 now, i32 delta, i32 abs) {
+void CGruntzMgr::SetTimes(unsigned long now, unsigned long delta, unsigned long abs) {
     g_lastNow = now;
     g_frameDelta = delta;
     g_frameTime = abs;
@@ -3337,16 +3337,16 @@ i32 CGruntzMgr::DoSaveDialog() {
     if (GetCheatMgr()->HasUsedCheats() != false) {
         CString name;
         name.LoadStringA(0x81aa);
-        ShowModalMessage(name);
-    } else if (DoDialog("GAME_SAVE", SaveGameDialogProc, false) == 1) {
-        DoDialog("GAME_SAVEMSG", OkCancelDialogProc, false);
+        DisplayMessage(name);
+    } else if (DoDialog("GAME_SAVE", SaveMgr_SaveDlg, false) == 1) {
+        DoDialog("GAME_SAVEMSG", SaveMgr_MsgDlg, false);
     }
     return 1;
 }
 
 RVA(0x00092500, 0x17)
 i32 CGruntzMgr::DoLoadDialog() {
-    DoDialog("GAME_LOAD", GruntzLoadGameDlgProc, false);
+    DoDialog("GAME_LOAD", SaveMgr_LoadDlg, false);
     return 1;
 }
 
@@ -3361,7 +3361,7 @@ i32 CGruntzMgr::DoQuickSave() {
     if (GetCheatMgr()->HasUsedCheats() != false) {
         CString name;
         name.LoadStringA(0x81aa);
-        ShowModalMessage(name);
+        DisplayMessage(name);
         return 1;
     }
     if (m_saveInfoRec == NULL || !(m_saveInfoRec->m_flags & 1)) {
@@ -3377,7 +3377,7 @@ i32 CGruntzMgr::DoQuickSave() {
     FillSaveInfo(m_saveInfoRec, NULL);
 
     if (g_gameReg->m_saveGame->Save(m_saveInfoRec->m_savePath, 0x81a7) == 0) {
-        ShowModalMessage("ERROR - Cannot Save Game.");
+        DisplayMessage("ERROR - Cannot Save Game.");
         return 1;
     }
     ChatLog()->AddMessage("Game Quicksaved successfully.", GAME_TEXT_FLAGS_NONE, 0x11);
@@ -3460,13 +3460,13 @@ RVA(0x000929e0, 0x32)
 i32 CGruntzMgr::RunDebugGruntTypeDialog() {
     i32 ran = 0;
     if (m_curState->GetType() == GAMESTATE_PLAY) {
-        ran = DoDialog("DEBUG_GRUNTTYPE", DebugGruntTypeDialogProc, true);
+        ran = DoDialog("DEBUG_GRUNTTYPE", Debug_GruntTypeDlg, true);
     }
     return ran != 0;
 }
 
 RVA(0x00092a30, 0x52)
-BOOL CALLBACK PsycheDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK PsycheDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             return true;
@@ -3485,7 +3485,7 @@ BOOL CALLBACK PsycheDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam
 }
 
 RVA(0x00092ab0, 0x20d)
-BOOL CALLBACK DebugGruntTypeDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK Debug_GruntTypeDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             SetDlgItemInt(hDlg, 0x4db, g_debugGruntPlayer, false);
@@ -3542,7 +3542,7 @@ i32 CGruntzMgr::SetInactivePlayerName(i32 slot, i32, i32, i32, i32, const CStrin
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00092da0, 0x3a)
-i32 CGruntzMgr::RemovePlayer(i32 slot) {
+i32 CGruntzMgr::ResetPlayerSlot(i32 slot) {
     if (static_cast<u32>(slot) >= 4) {
         return 0;
     }
@@ -3657,7 +3657,7 @@ i32 CGruntzMgr::SetupBattlez() {
             if (matched) {
                 difficulty = BZDIFF_EASY;
             }
-            if (!player->GetBattlezAiController()->LoadConfig(this, idx, difficulty)) {
+            if (!player->GetBattlezAiController()->Init(this, idx, difficulty)) {
                 return 0;
             }
             player->GetBattlezAiController()->Deactivate();
@@ -3668,7 +3668,7 @@ i32 CGruntzMgr::SetupBattlez() {
             if (matched) {
                 difficulty = BZDIFF_EASY;
             }
-            if (!player->GetBattlezAiController()->LoadConfig(this, idx, difficulty)) {
+            if (!player->GetBattlezAiController()->Init(this, idx, difficulty)) {
                 return 0;
             }
         } else {
@@ -3677,7 +3677,7 @@ i32 CGruntzMgr::SetupBattlez() {
             if (matched) {
                 difficulty = BZDIFF_EASY;
             }
-            if (!player->GetBattlezAiController()->LoadConfig(this, idx, difficulty)) {
+            if (!player->GetBattlezAiController()->Init(this, idx, difficulty)) {
                 return 0;
             }
         }
@@ -3752,7 +3752,7 @@ i32 CGruntzMgr::SerializeGameState(
     if (SerializeScrollState(ar, mode, typeId, payload) == 0) {
         return 0;
     }
-    return m_gameStats->Serialize(ar, mode, typeId, payload) != 0;
+    return m_gameStats->Archive(ar, mode, typeId, payload) != 0;
 }
 
 RVA(0x00093620, 0x254)
@@ -3851,7 +3851,7 @@ i32 CGruntzMgr::LoadState(CArchiver* ar) {
 }
 
 RVA(0x00093be0, 0x107)
-i32 CGruntzMgr::IsBattlezMapFile(CString path) {
+i32 CGruntzMgr::IsCustomBattlezLevel(CString path) {
     CFile file;
     char hdr[sizeof(WwdHeader)];
     if (file.Open(path, CFile::modeRead, NULL)) {

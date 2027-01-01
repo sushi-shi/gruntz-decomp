@@ -23,7 +23,7 @@ public:
     }
     virtual b32 OnUpdate() OVERRIDE;
     virtual b32 OnNextLevel() OVERRIDE;
-    virtual b32 LoadLevelWorld(b32 reload) OVERRIDE;
+    virtual b32 LoadWorld(b32 reload) OVERRIDE;
 
     b32 SetupDemoActors();
 

@@ -9,7 +9,6 @@
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
-#include <Gruntz/GameStats.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
@@ -19,6 +18,7 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/Warlord.h>
 #include <Utils/MapTyped.h>
 #include <Wwd/WwdGameObjectFamily.h>
@@ -139,7 +139,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                                 && out) {
                                 if (out->GetLogicRecord()->UserLogic()) {
                                     (static_cast<CWarlord*>(out->GetLogicRecord()->UserLogic()))
-                                        ->ResolveDeathAnimation();
+                                        ->SetDeath();
                                 }
                             }
                             StartPlayerDefeatSequence(i);
@@ -160,7 +160,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                                 && out) {
                                 if (out->GetLogicRecord()->UserLogic()) {
                                     (static_cast<CWarlord*>(out->GetLogicRecord()->UserLogic()))
-                                        ->ResolveJoyAnimation();
+                                        ->SetJoy();
                                 }
                             }
                             StartPlayerVictorySequence(i);

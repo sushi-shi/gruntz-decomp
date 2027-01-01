@@ -89,7 +89,7 @@ public:
     virtual i32 EncodePacket(char* buffer, i32 capacity) OVERRIDE;
     virtual b32 Process(CPlay* play) OVERRIDE;
     virtual void Free() OVERRIDE;
-    static CGruntzSingleCommand* Allocate();
+    static CGruntzSingleCommand* GetFreeCommand();
     static void FreeAll();
 
     static CPtrList s_freeList;
@@ -119,7 +119,7 @@ public:
     virtual i32 EncodePacket(char* buffer, i32 capacity) OVERRIDE;
     virtual b32 Process(CPlay* play) OVERRIDE;
     virtual void Free() OVERRIDE;
-    static CGruntzMultiCommand* Allocate();
+    static CGruntzMultiCommand* GetFreeCommand();
     static void FreeAll();
 
     static CPtrList s_freeList;

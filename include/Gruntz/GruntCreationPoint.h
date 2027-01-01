@@ -26,7 +26,7 @@ public:
 
     virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
-    i32 AdvanceAnim();
+    i32 Idle();
 };
 
 #endif // GRUNTZ_CGRUNTCREATIONPOINT_H

@@ -4,7 +4,7 @@
 #include <Ints.h>
 #include <RegMgr/RegMgr.h>
 
-BOOL CALLBACK AdvancedOptionsDialogProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
+BOOL CALLBACK Mgr_AdvancedDlg(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 
 void SaveOption(HWND hWnd, CRegMgr* reg, char* szValueName, DWORD controlId);
 void SetDefaults(HWND hWnd);

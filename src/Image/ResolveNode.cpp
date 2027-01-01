@@ -17,11 +17,11 @@ CRenderState::CRenderState() : m_dirty(WwdDirtyRect::INLINE_SEED) {
 }
 
 RVA(0x00154a00, 0x3)
-LoadableClassId CWapObj::GetClassId() {
+unsigned long CWapObj::GetType() {
     return CLASSID_NONE;
 }
 RVA(0x00154a10, 0x16)
-i32 CRenderState::IsLoaded() {
+i32 CRenderState::IsValid() {
     if (m_world != NULL && m_id != -1) {
         return 1;
     }

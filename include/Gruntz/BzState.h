@@ -5,9 +5,9 @@
 
 #include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/GameRegMfcPtr.h>
-#include <Gruntz/GameStats.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
 

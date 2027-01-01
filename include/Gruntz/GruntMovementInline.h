@@ -14,7 +14,7 @@ inline i32 IsGruntAtSavedScreenPos(CGrunt* grunt) {
 }
 
 inline void CGrunt::CancelToolAnimationEffects() {
-    m_triggerMgr->HandleToolAnimationCue(
+    m_triggerMgr->GruntUsingItem(
         GetPlayerIndex(),
         GetUnitIndex(),
         m_toolTargetTile.m_x,

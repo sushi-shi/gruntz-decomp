@@ -2,15 +2,15 @@
 
 #include <rva.h>
 
-#include <Gruntz/LatencyList.h>
+#include <Gruntz/ConMgr.h>
 
 #include <stddef.h>
 
 RVA(0x000379a0, 0x3d)
-void CLatencyList::Clear() {
+void CConMgr::Term() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CLatencyNode* node = static_cast<CLatencyNode*>(m_list.GetNext(pos));
+        CConInfo* node = static_cast<CConInfo*>(m_list.GetNext(pos));
         delete node;
     }
     m_list.RemoveAll();
@@ -18,8 +18,8 @@ void CLatencyList::Clear() {
 }
 
 RVA(0x00037a70, 0x9a)
-CLatencyNode* CLatencyList::AddNode(const char* name, i32 cmdDelay, i32 resendDelay) {
-    CLatencyNode* node = new CLatencyNode;
+CConInfo* CConMgr::AddCon(const char* name, unsigned long cmdDelay, unsigned long resendDelay) {
+    CConInfo* node = new CConInfo;
     node->m_name = name;
     node->m_cmdDelay = cmdDelay;
     node->m_resendDelay = resendDelay;

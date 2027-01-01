@@ -31,7 +31,6 @@
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
-#include <Gruntz/GameStats.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCreationPoint.h>
 #include <Gruntz/GruntDeathType.h>
@@ -42,7 +41,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/InGameIcon.h>
-#include <Gruntz/LightFxMgr.h>
+#include <Gruntz/LightMgr.h>
 #include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicFnTable.h>
 #include <Gruntz/LogicRecordHandler.h>
@@ -62,6 +61,7 @@
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/State.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/Teleporter.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/TypeKeyColl.h>
@@ -179,7 +179,7 @@ void CGruntStartingPoint::ProcessState(u32 id) {
 }
 
 RVA(0x0003e300, 0x18d)
-void RegisterGruntStartingPointActions() {
+void CGruntStartingPoint::BuildStateMap() {
     REGISTER_ACT(CGruntStartingPoint::m_stateMap, "A", &CGruntStartingPoint::Idle);
 }
 
@@ -257,11 +257,11 @@ void CGruntCreationPoint::ProcessState(u32 id) {
 
 RVA(0x0003eac0, 0x18d)
 void CGruntCreationPoint::BuildStateMap() {
-    REGISTER_ACT(m_stateMap, "A", &CGruntCreationPoint::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CGruntCreationPoint::Idle);
 }
 
 RVA(0x0003ecc0, 0x17)
-i32 CGruntCreationPoint::AdvanceAnim() {
+i32 CGruntCreationPoint::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     return 0;
 }
@@ -377,16 +377,15 @@ void CExitTrigger::ProcessState(u32 id) {
 
 RVA(0x0003f3f0, 0x18d)
 void CExitTrigger::BuildStateMap() {
-    REGISTER_ACT(m_stateMap, "A", &CExitTrigger::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CExitTrigger::Idle);
 }
 
 RVA(0x0003f5f0, 0x526)
-i32 CExitTrigger::AdvanceAnim() {
+i32 CExitTrigger::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         CSprite* trig = m_object;
-        g_gameReg->GetTriggerMgr()
-            ->CheckWarpStoneExit(trig->m_screenX, trig->m_screenY, &trig->m_area);
+        g_gameReg->GetTriggerMgr()->CheckExit(trig->m_screenX, trig->m_screenY, &trig->m_area);
     } else if (m_active != false) {
         i32 hitPlayerIndex;
         i32 hitUnitIndex;
@@ -419,7 +418,7 @@ i32 CExitTrigger::AdvanceAnim() {
             g_gameReg->GetTriggerMgr()->StartPlayerDefeatSequence(owningPlayer);
             g_gameReg->GetTriggerMgr()->RemoveGrunt(hitPlayerIndex, hitUnitIndex, DEATH_EXIT, -1);
             if (m_warlordLogic != NULL) {
-                m_warlordLogic->ResolveDeathAnimation();
+                m_warlordLogic->SetDeath();
                 m_warlordLogic = NULL;
             }
             CPlayerSlot* claimed = &g_gameReg->GetPlayer(hitPlayerIndex);
@@ -430,7 +429,7 @@ i32 CExitTrigger::AdvanceAnim() {
                 );
                 CWarlord* wl = static_cast<CWarlord*>(warlordObj->GetLogicRecord()->UserLogic());
                 if (wl != NULL) {
-                    wl->ResolveJoyAnimation();
+                    wl->SetJoy();
                 }
             }
             CDynamicMgr* grp = g_gameReg->World()->ChildGroup();
@@ -488,7 +487,7 @@ i32 CExitTrigger::AdvanceAnim() {
             slot->SetEliminated(true);
             m_active = false;
             if (m_warlordLogic != NULL) {
-                m_warlordLogic->ResolveDeathAnimation();
+                m_warlordLogic->SetDeath();
                 m_warlordLogic = NULL;
             }
             CDynamicMgr* grp = g_gameReg->World()->ChildGroup();
@@ -535,7 +534,7 @@ CWormhole::CWormhole(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), 
     i32 kind = m_object->GetSmarts();
     CShadeTable* color;
     if (kind == -1) {
-        CLightFxMgr* lightFxMgr = g_gameReg->GetLightFxMgr();
+        CLightMgr* lightFxMgr = g_gameReg->GetLightFxMgr();
         color = lightFxMgr->GetShadeTable(g_buteMgr.GetInt("Wormhole", "EntranceColor", 3));
     } else {
         color = g_gameReg->GetLightFxMgr()->GetShadeTable(kind);
@@ -555,7 +554,7 @@ b32 CWormhole::SerializeDispatch(
         i32 kind = m_object->GetSmarts();
         CShadeTable* color;
         if (kind == -1) {
-            CLightFxMgr* lightFxMgr = g_gameReg->GetLightFxMgr();
+            CLightMgr* lightFxMgr = g_gameReg->GetLightFxMgr();
             color = lightFxMgr->GetShadeTable(g_buteMgr.GetInt("Wormhole", "EntranceColor", 3));
         } else {
             color = g_gameReg->GetLightFxMgr()->GetShadeTable(kind);
@@ -580,7 +579,7 @@ void CWormhole::ProcessState(u32 id) {
 }
 
 RVA(0x000401b0, 0x18d)
-void RegisterWormholeLogic() {
+void CWormhole::BuildStateMap() {
     REGISTER_ACT(CWormhole::m_stateMap, "A", &CWormhole::Idle);
 }
 
@@ -646,7 +645,7 @@ void CGruntPuddle::ProcessState(u32 id) {
 }
 
 RVA(0x000408b0, 0x2ac)
-void RegisterLogic() {
+void CGruntPuddle::BuildStateMap() {
     REGISTER_ACT(CGruntPuddle::m_stateMap, "A", &CGruntPuddle::Wait);
     REGISTER_ACT(CGruntPuddle::m_stateMap, "B", &CGruntPuddle::Idle);
 }
@@ -657,7 +656,7 @@ i32 CGruntPuddle::Wait() {
 }
 
 RVA(0x00040c30, 0xb3)
-b32 CGruntPuddle::Place(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i32 gaugePoints) {
+b32 CGruntPuddle::Init(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i32 gaugePoints) {
     CSprite* o = m_object;
     m_tileX = o->m_screenX >> TILE_SHIFT_PX;
     m_tileY = o->m_screenY >> TILE_SHIFT_PX;
@@ -835,7 +834,7 @@ void CTeleporter::ProcessState(u32 id) {
 }
 
 RVA(0x00041680, 0x2ac)
-void CTeleporter_RegisterActs() {
+void CTeleporter::BuildStateMap() {
     REGISTER_ACT(CTeleporter::m_stateMap, "A", &CTeleporter::Open);
     REGISTER_ACT(CTeleporter::m_stateMap, "B", &CTeleporter::Idle);
 }
@@ -1304,7 +1303,7 @@ void CWarlord::ProcessState(u32 id) {
 }
 
 RVA(0x000447a0, 0x333)
-void RegisterWarlordActions() {
+void CWarlord::BuildStateMap() {
     REGISTER_ACT(CWarlord::m_stateMap, "A", &CWarlord::Idle);
     REGISTER_ACT(CWarlord::m_stateMap, "B", &CWarlord::Moving);
     REGISTER_ACT(CWarlord::m_stateMap, "C", &CWarlord::Death);
@@ -1334,7 +1333,7 @@ i32 CWarlord::Moving() {
         i32 dist = reg->GetTriggerMgr()
                        ->NearestOtherPlayerUnitDistSq(o->GetSmarts(), o->m_screenX, o->m_screenY);
         if (dist < g_buteMgr.GetInt("Warlordz", "PanicRadius", 64)) {
-            NotifyFortUnderAttack();
+            SetPanic();
             return 0;
         }
     }
@@ -1360,7 +1359,7 @@ i32 CWarlord::Panic() {
         i32 dist = g_gameReg->GetTriggerMgr()
                        ->NearestOtherPlayerUnitDistSq(o->GetSmarts(), o->m_screenX, o->m_screenY);
         if (dist >= g_buteMgr.GetInt("Warlordz", "PanicRadius", 64)) {
-            ResolveJoyAnimation();
+            SetJoy();
             return 0;
         }
     } else {
@@ -1450,7 +1449,7 @@ b32 CWarlord::SetMoving() {
 }
 
 RVA(0x00045270, 0x2a8)
-b32 CWarlord::NotifyFortUnderAttack() {
+b32 CWarlord::SetPanic() {
 
     if (m_deathStarted == false) {
         if (!IsAnimationAct("D")) {
@@ -1516,7 +1515,7 @@ b32 CWarlord::NotifyFortUnderAttack() {
     }
 
 RVA(0x000455f0, 0x15b)
-b32 CWarlord::ResolveDeathAnimation() {
+b32 CWarlord::SetDeath() {
     if (m_deathStarted != false) {
         return false;
     }
@@ -1543,7 +1542,7 @@ b32 CWarlord::ResolveDeathAnimation() {
 }
 
 RVA(0x000457b0, 0x14c)
-b32 CWarlord::ResolveJoyAnimation() {
+b32 CWarlord::SetJoy() {
     if (m_deathStarted != false) {
         return false;
     }
@@ -1650,11 +1649,11 @@ void CFortressFlag::ProcessState(u32 id) {
 
 RVA(0x000461e0, 0x18d)
 void CFortressFlag::BuildStateMap() {
-    REGISTER_ACT(m_stateMap, "A", &CFortressFlag::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CFortressFlag::Idle);
 }
 
 RVA(0x000463e0, 0x17)
-i32 CFortressFlag::AdvanceAnim() {
+i32 CFortressFlag::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     return 0;
 }

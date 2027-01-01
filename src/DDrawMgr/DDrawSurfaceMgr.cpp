@@ -154,7 +154,7 @@ b32 CWap::IsReady() {
     CDisplayBuffers* first = m_displayBuffers;
 
     return first != NULL && ChildGroup() != NULL && m_transientDrawList != NULL
-           && m_imageRegistry != NULL && m_logicRegistry != NULL && first->IsLoaded() != 0
+           && m_imageRegistry != NULL && m_logicRegistry != NULL && first->IsValid() != 0
            && m_level != NULL;
 }
 

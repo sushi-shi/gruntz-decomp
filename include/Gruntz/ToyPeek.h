@@ -10,6 +10,7 @@
 
 class CToyPeek : public CUserLogic, public CWapX {
 public:
+    static void BuildStateMap();
     virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
 
     RVA(0x00011bf0, 0x6)
@@ -23,7 +24,7 @@ public:
     CToyPeek() {}
     CToyPeek(CDynamic* obj);
 
-    i32 Update();
+    i32 Idle();
 
     CTimer m_countdownTiming;
 };

@@ -240,7 +240,7 @@ b32 CProjectile::Init(
     if (m_shadow != NULL) {
         m_shadow->GetLogicRecord()->Dispatch(m_shadow);
         static_cast<CLightFx*>(m_shadow->GetLogicRecord()->UserLogic())
-            ->Activate(key + "_SHADOW", key + "1", LMCT_BLACK, true);
+            ->Init(key + "_SHADOW", key + "1", LMCT_BLACK, true);
     }
 
     SET_ANIMATION_ACT("A");
@@ -260,10 +260,9 @@ void CProjectile::ProcessState(u32 id) {
 }
 
 RVA(0x000dfb00, 0x18d)
-void CProjectile::RegisterType() {
+void CProjectile::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CProjectile>::s_table[id] =
-        static_cast<CActHandler>(&CProjectile::AdvanceAnimationAndDeleteWhenComplete);
+    CActRegPool<CProjectile>::s_table[id] = static_cast<CActHandler>(&CProjectile::Idle);
 }
 
 RVA(0x000dfd00, 0x70c)
@@ -414,7 +413,7 @@ void CProjectile::Move() {
 }
 
 RVA(0x000e05e0, 0x4e)
-i32 CProjectile::AdvanceAnimationAndDeleteWhenComplete() {
+i32 CProjectile::Idle() {
     Show();
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
@@ -718,7 +717,7 @@ void CTimeBomb::ProcessState(u32 id) {
 RVA(0x000e1990, 0x18d)
 void CTimeBomb::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CTimeBomb>::s_table[id] = static_cast<CActHandler>(&CTimeBomb::UpdateCountdown);
+    CActRegPool<CTimeBomb>::s_table[id] = static_cast<CActHandler>(&CTimeBomb::Idle);
 }
 
 // @early-stop
@@ -750,7 +749,7 @@ CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), 
 }
 
 RVA(0x000e1e60, 0x1ac)
-i32 CTimeBomb::UpdateCountdown() {
+i32 CTimeBomb::Idle() {
     i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(
         m_object->m_screenX >> TILE_SHIFT_PX,
         m_object->m_screenY >> TILE_SHIFT_PX

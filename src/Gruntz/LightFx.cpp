@@ -19,7 +19,7 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/LightFxMgr.h>
+#include <Gruntz/LightMgr.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/LogicTypeTableInline.h>
@@ -56,13 +56,12 @@ void CLightFx::ProcessState(u32 id) {
 RVA(0x0009d320, 0x18d)
 void CLightFx::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CLightFx>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CLightFx::AdvanceAnim);
+    (CActRegPool<CLightFx>::s_table[id]) = static_cast<i32 (CUserLogic::*)()>(&CLightFx::Idle);
 }
 
 // @early-stop
 RVA(0x0009d520, 0xfd)
-void CLightFx::Activate(
+void CLightFx::Init(
     const char* imageSetName,
     const char* animationName,
     i32 shadeTableIndex,
@@ -91,7 +90,7 @@ void CLightFx::Activate(
                 animationName
             )
         );
-        RebindNode();
+        SetIdle();
     }
 }
 
@@ -127,13 +126,13 @@ i32 CLightFx::SerializeDispatch(
 }
 
 RVA(0x0009d770, 0x25)
-i32 CLightFx::RebindNode() {
+i32 CLightFx::SetIdle() {
     SET_ANIMATION_ACT("A");
     return 0;
 }
 
 RVA(0x0009d7b0, 0x40)
-i32 CLightFx::AdvanceAnim() {
+i32 CLightFx::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete() && m_deleteWhenComplete)
     return 0;

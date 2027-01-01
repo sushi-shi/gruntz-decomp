@@ -25,7 +25,7 @@ public:
     static CActReg m_stateMap;
     static void BuildStateMap();
 
-    i32 AdvanceAnim();
+    i32 Idle();
 };
 
 #endif // GRUNTZ_CSINGLEANIMATION_H

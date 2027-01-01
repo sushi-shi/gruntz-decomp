@@ -34,10 +34,10 @@ public:
     }
 
     virtual ~CDynamicMgr() OVERRIDE;
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
     virtual i32 IsReady() OVERRIDE;
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual void UpdateObjects(i32 advanceClock);
     virtual void RenderChildren(class CVirtPage* target);

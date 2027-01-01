@@ -11,7 +11,7 @@
 
 #include <string.h>
 
-class CGameStats;
+class CStatsMgr;
 struct tagRECT;
 struct BrickzNode;
 

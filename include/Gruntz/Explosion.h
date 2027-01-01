@@ -15,6 +15,7 @@ GZ_ENUM_CONST_END(ExplosionScore)
 
 class CExplosion : public CUserLogic, public CWapX {
 public:
+    static void BuildStateMap();
     RVA(0x00012e00, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_EXPLOSION;
@@ -32,7 +33,7 @@ public:
 
     virtual void ProcessState(u32 id) OVERRIDE;
 
-    i32 Update();
+    i32 Idle();
 };
 
 #endif // GRUNTZ_CEXPLOSION_H

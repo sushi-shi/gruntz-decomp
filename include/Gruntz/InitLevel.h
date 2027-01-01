@@ -68,7 +68,7 @@ public:
     i32 InitLevel40();
 
     i32 m_currentLevelIndex;
-    CResourceNameList m_objectResources;
+    CSetList m_objectResources;
 };
 
 extern CInitLevel g_areaMgr;

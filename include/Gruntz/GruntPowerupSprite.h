@@ -23,7 +23,7 @@ public:
     static void BuildStateMap();
 
     i32 BindToGrunt(GruntIdentity identity, i32 powerupId);
-    i32 Update();
+    i32 Idle();
 
     GruntIdentity m_gruntIdentity;
     i32 m_powerupId;

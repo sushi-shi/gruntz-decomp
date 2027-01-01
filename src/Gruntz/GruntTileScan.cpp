@@ -22,7 +22,7 @@
 #include <stdlib.h>
 
 RVA(0x00032ce0, 0x448)
-b32 CBattlezAiController::ScanRegion(CGrunt* unit) {
+b32 CCompConAI::ScanRegion(CGrunt* unit) {
     if (unit->GetStamina() >= STAMINA_FULL) {
         if (!unit->CoordsEmpty()) {
             Coord* goal = unit->GetTailCoord();

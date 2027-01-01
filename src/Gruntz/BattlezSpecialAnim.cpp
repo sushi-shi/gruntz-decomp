@@ -52,7 +52,7 @@
 #include <string.h>
 
 RVA(0x00034460, 0x3fc)
-b32 CBattlezAiController::CanIssueAiOrders(CGrunt* unit) {
+b32 CCompConAI::CanIssueAiOrders(CGrunt* unit) {
     if (unit == NULL) {
         return false;
     }

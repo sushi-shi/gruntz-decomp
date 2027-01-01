@@ -43,10 +43,10 @@ public:
 
     virtual ~CImage() OVERRIDE;
 
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
-    virtual LoadableClassId GetClassId() OVERRIDE;
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual i32 CreateBlankSurface(i32 width, i32 height, i32 keyed);
     virtual i32 LoadDispatch(PidHeader* desc, FileImageFormat mode, u32 size, i32 keyed);
@@ -109,12 +109,12 @@ inline CImage::~CImage() {
 }
 
 RVA(0x000d5dc0, 0xb)
-inline i32 CImage::IsLoaded() {
+inline i32 CImage::IsValid() {
     return m_width > 0;
 }
 
 RVA(0x000d5de0, 0x6)
-inline LoadableClassId CImage::GetClassId() {
+inline unsigned long CImage::GetType() {
     return CLASSID_IMAGE;
 }
 

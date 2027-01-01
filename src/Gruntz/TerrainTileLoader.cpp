@@ -96,13 +96,13 @@ ShowSpyToy(CGruntMgr* triggers, CDynamic* mapped, i32 x, i32 y, i32 playerIndex,
 }
 
 RVA(0x00075e90, 0x1400)
-i32 CGruntMgr::HandleToolAnimationCue(
+i32 CGruntMgr::GruntUsingItem(
     i32 playerIndex,
     i32 unitIndex,
     i32 tileX,
     i32 tileY,
-    PickupType toolType,
-    AnimationEventCode cue
+    i32 toolType,
+    i32 cue
 ) {
     CGrunt* unit = UnitAt(playerIndex, unitIndex);
     CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
@@ -205,7 +205,7 @@ i32 CGruntMgr::HandleToolAnimationCue(
                 if (rock == NULL) {
                     CString diag;
                     diag.Format("No giant rock logic found at: x=%d, y=%d", px, py);
-                    g_gameReg->ShowModalMessage(static_cast<const char*>(diag));
+                    g_gameReg->DisplayMessage(static_cast<const char*>(diag));
                     g_gameReg->ReportError(
                         IDX(TRIGERR_LOOKUP_MISS),
                         IDX(TRIGSITE_ARRIVAL_GIANT_ROCK)

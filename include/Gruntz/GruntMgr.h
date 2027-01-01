@@ -192,7 +192,7 @@ public:
 
     b32 MoveUnitTo(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY, i32 arrivalAction);
 
-    void CheckWarpStoneExit(i32 x, i32 y, RECT* tileExtents);
+    void CheckExit(i32 x, i32 y, RECT* tileExtents);
 
     CGrunt* FindGruntAtPoint(
         i32 worldX,
@@ -214,7 +214,7 @@ public:
     void EnqueueSelectedMove(b32 isLocalCommand, i32 targetX, i32 targetY);
     void EnqueueSelectedToolUse(b32 isLocalCommand, i32 targetX, i32 targetY, b32 targetIsGrunt);
 
-    b32 UpdateTargetingCursor(LONG x, LONG y);
+    b32 OnMouseMove(i32 x, i32 y);
 
     void EnqueueGuardBegin(i32 playerIndex, i32 unitIndex);
     void EnqueueGuardEnd(i32 playerIndex, i32 unitIndex);
@@ -269,14 +269,7 @@ public:
 
     b32 CenterOnGroup(b32 trackUnit);
 
-    b32 HandleToolAnimationCue(
-        i32 playerIndex,
-        i32 unitIndex,
-        i32 tileX,
-        i32 tileY,
-        PickupType toolType,
-        AnimationEventCode cue
-    );
+    b32 GruntUsingItem(i32 playerIndex, i32 unitIndex, i32 tileX, i32 tileY, i32 toolType, i32 cue);
 
     b32 ApplyGruntAreaEffect(
         i32 x,

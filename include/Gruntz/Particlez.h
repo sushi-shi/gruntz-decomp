@@ -28,7 +28,7 @@ public:
     virtual void ProcessState(u32 id) OVERRIDE;
 
     static void BuildStateMap();
-    i32 Update();
+    i32 Idle();
 };
 
 inline void CreateParticlez(

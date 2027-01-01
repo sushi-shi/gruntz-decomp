@@ -641,7 +641,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
             if (obj->m_screenX == COORD_UNSET) {
                 continue;
             }
-            if (obj->GetClassId() != CLASSID_WWD_SPRITE_OBJECT) {
+            if (obj->GetType() != CLASSID_WWD_SPRITE_OBJECT) {
                 continue;
             }
             CImage* fr = obj->GetFrameImage();
@@ -751,8 +751,8 @@ i32 CDynamicMgr::CheckSortOrder() {
                     )) {
                     i32 curKey = obj->GetSortKey();
                     if (key > curKey) {
-                        anchor->GetClassId();
-                        obj->GetClassId();
+                        anchor->GetType();
+                        obj->GetType();
                     } else {
                         key = curKey;
                         anchor = obj;
@@ -787,7 +787,7 @@ CWwdGameObject* CDynamicMgr::FindSpriteById(i32 id) {
     while (node != NULL) {
         CDynamic* cur_obj = NextChild(node);
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
-        if (obj->GetClassId() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id) {
+        if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id) {
             return obj;
         }
     }
@@ -801,7 +801,7 @@ CWwdGameObject* CDynamicMgr::FindByLogicRecord(i32 id, CLogic* logicRecord) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
-        if (obj->GetClassId() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id) {
+        if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id) {
 
             CLogic* record = obj->GetLogicRecord();
             if (record->GetDispatch() == logicRecord->GetDispatch()) {
@@ -820,7 +820,7 @@ CDynamic* CDynamicMgr::Find(i32 id, const char* key) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CDynamic* obj = NextChild(pos);
-        LoadableClassId tag = obj->GetClassId();
+        LoadableClassId tag = static_cast<LoadableClassId>(obj->GetType());
         if (tag == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id
             && obj->GetLogicRecord()->GetDispatch() == logicTemplate->GetDispatch()) {
             return obj;
@@ -840,7 +840,7 @@ CWwdGameObject* CDynamicMgr::FindByIdAndCollisionCategory(
     while (pos != NULL) {
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
 
-        if (obj->GetClassId() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id
+        if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id
             && obj->m_objectType == collisionCategory) {
             return obj;
         }
@@ -871,7 +871,7 @@ CWwdGameObject* CDynamicMgr::FindSpriteByObjectId(i32 objectId) {
     while (node != NULL) {
         CDynamic* cur_obj = NextChild(node);
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
-        if (obj->GetClassId() == CLASSID_WWD_SPRITE_OBJECT && obj->GetObjectId() == objectId) {
+        if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->GetObjectId() == objectId) {
             return obj;
         }
     }

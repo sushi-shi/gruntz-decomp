@@ -201,7 +201,7 @@ void RecycleGruntRecord(GruntRec* record) {
 }
 
 RVA(0x000bf5a0, 0x110)
-i32 CMultiMgr::Poll(i32 elapsedMs) {
+i32 CMultiMgr::ReceiveMessages(unsigned long elapsedMs) {
     for (i32 i = 0; i < 4; i++) {
         if (m_slots[i].m_state == NETSLOT_ACTIVE) {
             m_slots[i].m_latency += elapsedMs;
@@ -291,7 +291,7 @@ i32 CMultiMgr::DispatchSystemMessage(LPDPMSG_GENERIC message, i32 messageSize) {
 }
 
 RVA(0x000bf9e0, 0xfe)
-i32 CMultiMgr::SendTick() {
+i32 CMultiMgr::SendMessages() {
     if (m_batchBuilt == false && (m_commandTick + 1) % m_commandPeriod == 0) {
         i32 batchSequence = m_sequence + 2;
         GruntRec* record = &m_commandRecords[batchSequence % 0x80];
@@ -561,7 +561,7 @@ void CMultiMgr::CheckDroppedPlayers() {
 }
 
 RVA(0x000c01d0, 0x8c)
-i32 CMultiMgr::AdvanceTick() {
+i32 CMultiMgr::AdvanceFrame() {
     i32 nextTick = m_commandTick + 1;
     i32 nextSeq = m_sequence + 1;
     if (nextTick % m_commandPeriod != 0) {

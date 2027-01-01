@@ -129,7 +129,7 @@ b32 CDirection::Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CD
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0003c990, 0x1bc)
-BOOL CALLBACK EditAttribsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK Edit_AttribsDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     static_cast<void>(lParam);
 
     switch (msg) {
@@ -173,7 +173,7 @@ RVA_COMPGEN(0x0003cbf0, 0x14, ??_Dofstream@@QAEXXZ)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0003cdd0, 0x19f)
-BOOL CALLBACK EditRectsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK Edit_RectsDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     static_cast<void>(lParam);
     switch (msg) {
         case WM_INITDIALOG: {

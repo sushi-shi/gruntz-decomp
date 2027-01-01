@@ -24,7 +24,7 @@
 #include <Gruntz/GruntWingzTimeSprite.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HealthPct.h>
-#include <Gruntz/LightFxMgr.h>
+#include <Gruntz/LightMgr.h>
 #include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
@@ -104,7 +104,7 @@ RVA(0x0007e7c0, 0x18d)
 void CGruntSelectedSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     (CActRegPool<CGruntSelectedSprite>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CGruntSelectedSprite::Update);
+        static_cast<i32 (CUserLogic::*)()>(&CGruntSelectedSprite::Idle);
 }
 
 RVA(0x0007e9c0, 0x16)
@@ -114,7 +114,7 @@ b32 CGruntSelectedSprite::BindToGrunt(GruntIdentity identity) {
 }
 
 RVA(0x0007e9f0, 0x5f)
-i32 CGruntSelectedSprite::Update() {
+i32 CGruntSelectedSprite::Idle() {
     CGrunt* grunt = FindGruntByIdentity(g_gameReg, m_gruntIdentity);
     if (grunt != NULL && grunt->IsSelected() != false) {
         m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
@@ -177,7 +177,7 @@ RVA(0x0007eed0, 0x18d)
 void CGruntHealthSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     (CActRegPool<CGruntHealthSprite>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CGruntHealthSprite::HealthUpdate);
+        static_cast<i32 (CUserLogic::*)()>(&CGruntHealthSprite::Idle);
 }
 
 RVA(0x0007f0d0, 0x6e)
@@ -194,7 +194,7 @@ i32 CGruntHealthSprite::GetValue(CGrunt* grunt) {
 }
 
 RVA(0x0007f180, 0xb4)
-i32 CGruntHealthSprite::HealthUpdate() {
+i32 CGruntHealthSprite::Idle() {
     CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(
         m_gruntIdentity.m_playerIndex,
         m_gruntIdentity.m_unitIndex
@@ -260,7 +260,7 @@ RVA(0x0007f720, 0x18d)
 void CGruntToySprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     (CActRegPool<CGruntToySprite>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CGruntToySprite::Update);
+        static_cast<i32 (CUserLogic::*)()>(&CGruntToySprite::Idle);
 }
 
 RVA(0x0007f920, 0x21)
@@ -271,7 +271,7 @@ b32 CGruntToySprite::BindToGrunt(GruntIdentity identity) {
 }
 
 RVA(0x0007f960, 0x85)
-i32 CGruntToySprite::Update() {
+i32 CGruntToySprite::Idle() {
     CGrunt* grunt = FindGruntByIdentity(g_gameReg, m_gruntIdentity);
     if (grunt == NULL) {
         return 0;
@@ -376,7 +376,7 @@ RVA(0x00080180, 0x18d)
 void CGruntPowerupSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     (CActRegPool<CGruntPowerupSprite>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CGruntPowerupSprite::Update);
+        static_cast<i32 (CUserLogic::*)()>(&CGruntPowerupSprite::Idle);
 }
 
 RVA(0x00080380, 0x6c)
@@ -391,7 +391,7 @@ b32 CGruntPowerupSprite::BindToGrunt(GruntIdentity identity, i32 powerupId) {
 }
 
 RVA(0x00080410, 0x51)
-i32 CGruntPowerupSprite::Update() {
+i32 CGruntPowerupSprite::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     CGrunt* grunt = FindGruntByIdentity(g_gameReg, m_gruntIdentity);
     if (grunt != NULL) {

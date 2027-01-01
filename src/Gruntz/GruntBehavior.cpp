@@ -30,7 +30,6 @@
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
-#include <Gruntz/GameStats.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntActionInline.h>
 #include <Gruntz/GruntAiState.h>
@@ -83,6 +82,7 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StaminaPct.h>
 #include <Gruntz/State.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileCoordMacros.h>
 #include <Gruntz/TileSnapMacros.h>
@@ -152,7 +152,7 @@ void CGrunt::ProcessState(u32 id) {
 }
 
 RVA(0x0005be30, 0x9e5)
-void RegisterGruntActions() {
+void CGrunt::BuildStateMap() {
     CActReg& registry = CActRegPool<CGrunt>::s_table;
     REGISTER_ACT(registry, "A", &CGrunt::Idle);
     REGISTER_ACT(registry, "B", &CGrunt::Exit);
@@ -1032,7 +1032,7 @@ i32 CGrunt::SetDeath(i32 deathType, i32 killerPlayerIndex) {
 
     if (killerPlayerIndex != -1) {
         m_killerPlayerIndex = killerPlayerIndex;
-        g_gameReg->GetGameStats()->RecordKill(killerPlayerIndex, m_playerIndex);
+        g_gameReg->GetGameStats()->IncreaseKillz(killerPlayerIndex, m_playerIndex);
     }
 
     switch (deathType) {
@@ -2371,7 +2371,7 @@ i32 CGrunt::UsingItem() {
                 }
             }
         }
-        m_triggerMgr->HandleToolAnimationCue(
+        m_triggerMgr->GruntUsingItem(
             m_playerIndex,
             m_unitIndex,
             m_toolTargetTile.m_x,
@@ -2392,7 +2392,7 @@ i32 CGrunt::FinishToobMoveAnimation() {
     i32 advanced = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (advanced > 0) {
         AnimationEventCode cue = static_cast<AnimationEventCode>(advanced);
-        m_triggerMgr->HandleToolAnimationCue(
+        m_triggerMgr->GruntUsingItem(
             m_playerIndex,
             m_unitIndex,
             m_toolTargetTile.m_x,

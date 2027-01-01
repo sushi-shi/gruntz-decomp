@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_GAMESTATS_H
-#define GRUNTZ_GAMESTATS_H
+#ifndef GRUNTZ_STATSMGR_H
+#define GRUNTZ_STATSMGR_H
 
 #include <rva.h>
 
@@ -11,17 +11,20 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
-class CGameStats {
+class CStatsMgr {
 public:
-    CGameStats();
+    CStatsMgr();
 
     i32 ResetWithLevelRecords(QuestLevelStats* levelRecords);
-    ~CGameStats();
+    ~CStatsMgr() {
+        Term();
+    }
+    void Term();
     void Reset();
     i32 GetLevelNumber() const {
         return m_levelNumber;
     }
-    void SetLevelNumber(i32 levelNumber);
+    void SetLevel(i32 levelNumber);
     b32 IsCurrentAreaComplete() const {
         return m_currentAreaComplete;
     }
@@ -106,29 +109,29 @@ public:
 
     i32 CountAllFlagCaptures(i32 validatedPlayerIndex);
     i32 GetFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerIndex);
-    void RecordKill(i32 killerPlayerIndex, i32 victimPlayerIndex);
-    void ClearKills();
-    i32 CountKillsForPlayer(i32 playerIndex);
-    i32 IsCurrentLevelPerfect(i32 unused);
-    i32 IsCampaignPerfect();
+    void IncreaseKillz(i32 killerPlayerIndex, i32 victimPlayerIndex);
+    void ResetKillz();
+    i32 GetKillz(i32 playerIndex);
+    i32 IsLevelPerfect(i32 unused);
+    i32 IsGamePerfect();
     float CurrentAreaCoinRatio();
-    i32 CurrentAreaHasAllWarpLetters();
-    i32 SumToyzCollectedForCurrentArea();
-    i32 SumToyzAvailableForCurrentArea();
-    i32 SumToolzCollectedForCurrentArea();
-    i32 SumToolzAvailableForCurrentArea();
-    i32 SumPowerupzCollectedForCurrentArea();
-    i32 SumPowerupzAvailableForCurrentArea();
-    i32 SumSecretsFoundForCurrentArea();
-    i32 SumSecretsAvailableForCurrentArea();
-    i32 SumCoinsCollectedForCurrentArea();
-    i32 SumCoinsAvailableForCurrentArea();
-    i32 SumGruntzLostForCurrentArea();
+    i32 GotAllWarpLetters();
+    i32 GetToyzArea();
+    i32 GetPossibleToyzArea();
+    i32 GetToolzArea();
+    i32 GetPossibleToolzArea();
+    i32 GetPowerupzArea();
+    i32 GetPossiblePowerupzArea();
+    i32 GetSecretzArea();
+    i32 GetPossibleSecretzArea();
+    i32 GetCoinzArea();
+    i32 GetPossibleCoinzArea();
+    i32 GetDeathzArea();
     i32 SumGruntzExitedForCurrentArea();
     i32 SumElapsedTimeForCurrentArea();
-    i32 CurrentAreaHasWarpLetter(i32 letterIndex);
-    void UpdateLevelRecord(i32 levelNumber, b32 writeAvailableCounts);
-    i32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    i32 GotWarpLetter(i32 letterIndex);
+    void UpdateLevelStats(i32 levelNumber, b32 writeAvailableCounts);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
     QuestLevelStats* m_levelRecords;
     i32 m_levelNumber;
@@ -159,9 +162,9 @@ public:
     i32 m_cursePickupsByPlayer[PLAYER_SLOT_COUNT][4];
 };
 
-inline CGameStats::CGameStats() {
+inline CStatsMgr::CStatsMgr() {
     Reset();
 }
 
 extern const float g_zeroF;
-#endif // GRUNTZ_GAMESTATS_H
+#endif // GRUNTZ_STATSMGR_H

@@ -42,7 +42,6 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
-#include <Gruntz/GameStats.h>
 #include <Gruntz/GameText.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDeathType.h>
@@ -72,6 +71,7 @@
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/String.h>
@@ -143,7 +143,7 @@ i32 CPlayerSlot::Init(i32 index) {
     m_maxGruntz = 0xf;
     m_dropped = false;
     m_optionsPresenceCounted = false;
-    m_name = GetDefaultName(0);
+    m_name = GetDefaultPlayerName(0);
     m_latency.Clear();
     return 1;
 }
@@ -257,11 +257,11 @@ i32 CPlayerSlot::Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i
         ar->Write(&m_focusY, sizeof(m_focusY));
         ar->Write(&m_maxGruntz, sizeof(m_maxGruntz));
     }
-    return GetBattlezAiController()->SerializeState(ar, mode, typeId, payload) != 0;
+    return GetBattlezAiController()->Archive(ar, mode, typeId, payload) != 0;
 }
 
 RVA(0x000dafb0, 0x71)
-CString CPlayerSlot::GetDefaultName(i32) {
+CString CPlayerSlot::GetDefaultPlayerName(i32) {
 
     CString name("Player");
     return name;

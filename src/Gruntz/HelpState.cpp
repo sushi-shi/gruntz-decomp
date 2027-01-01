@@ -54,7 +54,7 @@ b32 CHelpState::OnEnter(i32 previousState) {
         )) {
         return false;
     }
-    if (!LoadTitlePage("HELP", 0, 0, 0, 0, true)) {
+    if (!LoadScreen("HELP", 0, 0, 0, 0, true)) {
         return false;
     }
     FadeSineToBuffer(80, 1000, 0, true);

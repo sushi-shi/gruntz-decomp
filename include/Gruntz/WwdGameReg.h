@@ -11,7 +11,7 @@ class CVoiceMgr;
 
 class CGruntzMapMgr;
 class CGruntPaletteTable;
-class CGameStats;
+class CStatsMgr;
 struct tagRECT;
 
 struct WwdGameReg;

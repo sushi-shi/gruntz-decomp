@@ -176,22 +176,22 @@ public:
 
     i32 HandleContinueInput();
     i32 ShowSecretBonusMessage();
-    void DrawCompletionOverlay();
-    i32 BuildWarpLetterRevealAnimation();
-    i32 UpdateWarpLetterRevealAnimation();
+    void UpdateText();
+    i32 InitWarp();
+    i32 UpdateWarp();
 
-    i32 BuildStatRevealSprites();
-    i32 UpdateStatRevealAnimation();
+    i32 InitScores();
+    i32 UpdateScores();
     void FormatStatValue(CString* buf, BootyStatRow sel);
 
-    i32 BuildWarpStoneGlitterAnimation();
+    i32 InitWarpstonez();
 
-    i32 UpdateWarpStoneGlitterAnimation();
-    void UpdateGruntSprintAnimation();
-    i32 BuildGruntSprintAnimation();
-    i32 BuildBootyPerfectAnimation();
+    i32 UpdateWarpstonez();
+    void UpdateRunningGruntz();
+    i32 InitRunningGruntz();
+    i32 InitPerfect();
 
-    i32 CheckPerfectBonus();
+    i32 UpdatePerfect();
 
     void PickGruntSprintStartPosition(GruntDirection direction, i32* outX, i32* outY);
 

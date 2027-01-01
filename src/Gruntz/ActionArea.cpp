@@ -62,15 +62,14 @@ void CActionArea::ProcessState(u32 id) {
 }
 
 RVA(0x00008240, 0x18d)
-void CProjActObj::RegisterType() {
+void CActionArea::BuildStateMap() {
     ACT_NAME_ID(id, "A")
 
-    CActRegPool<CActionArea>::s_table[id] =
-        static_cast<CActHandler>(&CActionArea::UpdateLightPulse);
+    CActRegPool<CActionArea>::s_table[id] = static_cast<CActHandler>(&CActionArea::Idle);
 }
 
 RVA(0x00008440, 0xfe)
-i32 CActionArea::UpdateLightPulse() {
+i32 CActionArea::Idle() {
     if (m_pulseTimer.Expired()) {
         m_dimming = !m_dimming;
         m_pulseTimer.Start(ACTION_AREA_PULSE_MS);

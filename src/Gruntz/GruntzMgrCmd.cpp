@@ -47,27 +47,27 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
         case CMD_NEW_GAME:
         case CMD_NEW_GAME_ALT:
             m_gameMode = GAMEMODE_QUESTZ;
-            if (!LoadLevel(1, false, 1)) {
+            if (!SetGameLevel(1, false, 1)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1054);
             }
             return true;
         case CMD_LOAD_WORLD:
             m_gameMode = GAMEMODE_QUESTZ;
             m_strWorldFile.Empty();
-            if (!LoadLevel(lParam, false, 1)) {
+            if (!SetGameLevel(lParam, false, 1)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1055);
             }
             return true;
         case CMD_CONTINUE_AT_MAX_LEVEL:
             m_gameMode = GAMEMODE_QUESTZ;
             m_strWorldFile.Empty();
-            if (!LoadLevel(IDX(m_saveGame->m_progress.m_maxLevel), false, 1)) {
+            if (!SetGameLevel(IDX(m_saveGame->m_progress.m_maxLevel), false, 1)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1055);
             }
             return true;
         case CMD_START_BATTLEZ_GAME:
             m_gameMode = GAMEMODE_BATTLEZ;
-            if (!LoadLevel(1, false, 1)) {
+            if (!SetGameLevel(1, false, 1)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1056);
             }
             return true;
@@ -237,7 +237,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                                 CWarlord* warlord =
                                     static_cast<CWarlord*>(object->GetLogicRecord()->UserLogic());
                                 if (warlord) {
-                                    warlord->ResolveDeathAnimation();
+                                    warlord->SetDeath();
                                 }
                             }
                         }
@@ -399,7 +399,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                     case CHEAT_CHEATELSON:
                         PLAY_CUE("GAME_MAJORCHEAT");
                         if (m_saveGame) {
-                            m_saveGame->SetCurLevel(QUESTLEVEL_CAMPAIGN_LAST);
+                            m_saveGame->UpdateMaxLevel(QUESTLEVEL_CAMPAIGN_LAST);
                             m_saveGame->SetMagic();
                         }
                         AppendChatMessage(
@@ -409,7 +409,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                         );
                         return true;
                     case CHEAT_PSYCHE:
-                        DoDialog("PSYCHE", PsycheDialogProc, false);
+                        DoDialog("PSYCHE", PsycheDlg, false);
                         return true;
                     case CHEAT_CLEAR_CHEATS:
                         PLAY_CUE("GAME_MAJORCHEAT");
@@ -419,32 +419,32 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                     case CHEAT_WARP_TROPICZ:
                         PLAY_CUE("GAME_MINORCHEAT");
                         AppendChatMessage("Warp to Trouble in the Tropicz activated!");
-                        m_saveGame->SetCurLevel(QUESTLEVEL_AREA2_STAGE4);
+                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA2_STAGE4);
                         return true;
                     case CHEAT_WARP_SWEETZ:
                         PLAY_CUE("GAME_MINORCHEAT");
                         AppendChatMessage("Warp to High on Sweetz activated!");
-                        m_saveGame->SetCurLevel(QUESTLEVEL_AREA3_STAGE4);
+                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA3_STAGE4);
                         return true;
                     case CHEAT_WARP_ROLLERZ:
                         PLAY_CUE("GAME_MINORCHEAT");
                         AppendChatMessage("Warp to High Rollerz activated!");
-                        m_saveGame->SetCurLevel(QUESTLEVEL_AREA4_STAGE4);
+                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA4_STAGE4);
                         return true;
                     case CHEAT_WARP_HONEY_SHRUNK:
                         PLAY_CUE("GAME_MINORCHEAT");
                         AppendChatMessage("Warp to Honey, I Shrunk the Gruntz activated!");
-                        m_saveGame->SetCurLevel(QUESTLEVEL_AREA5_STAGE4);
+                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA5_STAGE4);
                         return true;
                     case CHEAT_WARP_MINIATURE_MASTERZ:
                         m_world->SoundRegistry()->PlayCue("GAME_MINORCHEAT");
                         AppendChatMessage("Warp to The Miniature Masterz activated!");
-                        m_saveGame->SetCurLevel(QUESTLEVEL_AREA6_STAGE4);
+                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA6_STAGE4);
                         return true;
                     case CHEAT_WARP_GRUNTZ_IN_SPACE:
                         m_world->SoundRegistry()->PlayCue("GAME_MINORCHEAT");
                         AppendChatMessage("Warp to Gruntz in Space activated!");
-                        m_saveGame->SetCurLevel(QUESTLEVEL_AREA7_STAGE4);
+                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA7_STAGE4);
                         return true;
                     case CHEAT_EXPLOSIONZ:
                         g_explosionz ^= 1;
@@ -483,13 +483,13 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                     m_gameMode = GAMEMODE_QUESTZ;
                     m_isCustomLevel = false;
                 }
-                if (!LoadLevel(slot->m_levelId, false, 1)) {
+                if (!SetGameLevel(slot->m_levelId, false, 1)) {
                     ReportError(IDX(IDS_SET_GAME_STATE), 1057);
                 }
                 if (!RestoreGameFromFile(this, slot->m_savePath)) {
                     ReportError(IDX(IDS_SET_GAME_STATE), 1125);
                 }
-                ApplySavedVideoMode();
+                RestoreVideoResolution();
                 m_loadingSaveGame = false;
             }
             return true;
@@ -799,14 +799,14 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             }
             return true;
         case CMD_NEXT_LEVEL:
-            if (!GoToNextLevel()) {
+            if (!SetNextGameLevel()) {
                 ReportError(IDX(IDS_CHANGE_LEVEL), 1073);
             }
             return true;
         case CMD_PREV_LEVEL:
             if (m_curState->GetType() == GAMESTATE_PLAY
                 || m_curState->GetType() == GAMESTATE_MULTI) {
-                GoToPrevLevel();
+                SetPreviousGameLevel();
                 return true;
             }
             // fall through
@@ -889,12 +889,12 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             return true;
         case CMD_NEXT_RESOLUTION:
             if (IsInPlayState()) {
-                TryNextResolution();
+                IncVideoResolution();
             }
             return true;
         case CMD_PREVIOUS_RESOLUTION:
             if (IsInPlayState()) {
-                TryPreviousResolution();
+                DecVideoResolution();
             }
             return true;
         case CMD_SCREENSHOT: {
@@ -911,7 +911,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
         case CMD_RELOAD_LEVEL: {
             if (FindPlayState()) {
                 m_strWorldFile = m_strWorldFile;
-                if (!LoadLevel(m_curState->m_levelIndex, false, 1)) {
+                if (!SetGameLevel(m_curState->m_levelIndex, false, 1)) {
                     ReportError(IDX(IDS_CHANGE_LEVEL), 1076);
                 }
             }

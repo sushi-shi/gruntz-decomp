@@ -173,7 +173,7 @@ RVA(0x00094b20, 0x49)
 b32 CGruntzWnd::OnActivateApp(WPARAM wParam, LPARAM lParam) {
     CGruntzMgr* mgr = GameMgr();
     if (mgr) {
-        mgr->HandleAppActivation(wParam, lParam);
+        mgr->OnActivateApp(wParam, lParam);
     }
     if (!wParam) {
         while (ShowCursor(true) < 0) {

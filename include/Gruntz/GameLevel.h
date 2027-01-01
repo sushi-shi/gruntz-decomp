@@ -102,11 +102,11 @@ public:
     Bytef* InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen);
 
     virtual ~CGameLevel() OVERRIDE;
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
     RVA(0x001611b0, 0x6)
-    virtual LoadableClassId GetClassId() OVERRIDE {
+    virtual unsigned long GetType() OVERRIDE {
         return CLASSID_GAMELEVEL;
     }
     virtual i32 LoadWwdWithCoords(WwdHeader* hdr, LevelCoordRect* coords);

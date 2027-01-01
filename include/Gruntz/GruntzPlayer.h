@@ -46,7 +46,7 @@ public:
     }
     i32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
     i32 Deactivate();
-    CString GetDefaultName(i32);
+    CString GetDefaultPlayerName(i32);
 
     b32 IsHumanControlled() const {
         return m_humanControlled;
@@ -112,7 +112,7 @@ public:
         return m_maxGruntz;
     }
 
-    CBattlezAiController* GetBattlezAiController() {
+    CCompConAI* GetBattlezAiController() {
         return &m_battlezAiController;
     }
 
@@ -133,7 +133,7 @@ public:
 
     b32 m_optionsPresenceCounted;
 
-    CBattlezAiController m_battlezAiController;
+    CCompConAI m_battlezAiController;
     i32 m_focusX;
     i32 m_focusY;
     i32 m_maxGruntz;
