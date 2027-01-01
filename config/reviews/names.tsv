@@ -1573,7 +1573,7 @@ global:g_dsoundErrorBeeps	global	g_dsoundErrorBeeps	include/Dsndmgr/DSndErr.h	2	
 global:g_dsoundErrorDialogs	global	g_dsoundErrorDialogs	include/Dsndmgr/DSndErr.h	3	ours				ba831db2b0b4	pending	
 global:g_dsoundFormatErrors	global	g_dsoundFormatErrors	include/Dsndmgr/DSndErr.h	2	ours				ba831db2b0b4	pending	
 file:DirectSoundBuffer.h	file	DirectSoundBuffer.h	include/Dsndmgr/DirectSoundBuffer.h	33	ours				9739807461a2	keep	inferred: named after its class, which the jump table names (was SoundBuffer.h)
-class:CDirectSoundBuffer	class	CDirectSoundBuffer	include/Dsndmgr/DirectSoundBuffer.h	102	ours			not judged: no destructor or default constructor has a jump	af7a07169dab	proven	jump table: Init of the two ambient sounds, Add, AddPos, AddRandom
+class:CDirectSoundBuffer	class	CDirectSoundBuffer	include/Dsndmgr/DirectSoundBuffer.h	100	ours			not judged: no destructor or default constructor has a jump	af7a07169dab	proven	jump table: Init of the two ambient sounds, Add, AddPos, AddRandom
 class:SoundBufferInstance	class	SoundBufferInstance	include/Dsndmgr/DirectSoundBuffer.h	7	ours			not judged: no destructor or default constructor has a jump	af7a07169dab	pending	
 class:SoundSample	class	SoundSample	include/Dsndmgr/DirectSoundBuffer.h	29	ours			not judged: no destructor or default constructor has a jump	af7a07169dab	pending	
 field:CDirectSoundBuffer::m_baseFrequency	field	CDirectSoundBuffer::m_baseFrequency	include/Dsndmgr/DirectSoundBuffer.h	7	ours				f79dcc3afd60	pending	
@@ -1621,7 +1621,7 @@ method:CDirectSoundBuffer::LoadFromFile	method	CDirectSoundBuffer::LoadFromFile	
 method:CDirectSoundBuffer::Lock	method	CDirectSoundBuffer::Lock	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
 method:CDirectSoundBuffer::LockConvert	method	CDirectSoundBuffer::LockConvert	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	pending	
 method:CDirectSoundBuffer::Play	method	CDirectSoundBuffer::Play	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::RampVolumeTo	method	CDirectSoundBuffer::RampVolumeTo	include/Dsndmgr/DirectSoundBuffer.h	7	ours			not judged: library object	23234b88ad0c	pending	
+method:CDirectSoundBuffer::RampVolumeTo	method	CDirectSoundBuffer::RampVolumeTo	include/Dsndmgr/DirectSoundBuffer.h	6	ours			not judged: library object	23234b88ad0c	pending	
 method:CDirectSoundBuffer::ReacquireBuffer	method	CDirectSoundBuffer::ReacquireBuffer	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	pending	
 method:CDirectSoundBuffer::Restore	method	CDirectSoundBuffer::Restore	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
 method:CDirectSoundBuffer::SetBaseSampleRate	method	CDirectSoundBuffer::SetBaseSampleRate	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: no retail address	23234b88ad0c	pending	
@@ -1637,8 +1637,8 @@ method:CDirectSoundBuffer::SetReusable	method	CDirectSoundBuffer::SetReusable	in
 method:CDirectSoundBuffer::SetSampleCount	method	CDirectSoundBuffer::SetSampleCount	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: no retail address	23234b88ad0c	pending	
 method:CDirectSoundBuffer::SetSampleRate	method	CDirectSoundBuffer::SetSampleRate	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: no retail address	23234b88ad0c	pending	
 method:CDirectSoundBuffer::SetVolume	method	CDirectSoundBuffer::SetVolume	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetVolumePercent	method	CDirectSoundBuffer::SetVolumePercent	include/Dsndmgr/DirectSoundBuffer.h	24	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::Stop	method	CDirectSoundBuffer::Stop	include/Dsndmgr/DirectSoundBuffer.h	18	ours			not judged: library object	23234b88ad0c	pending	
+method:CDirectSoundBuffer::SetVolumePercent	method	CDirectSoundBuffer::SetVolumePercent	include/Dsndmgr/DirectSoundBuffer.h	20	ours			not judged: library object	23234b88ad0c	pending	
+method:CDirectSoundBuffer::Stop	method	CDirectSoundBuffer::Stop	include/Dsndmgr/DirectSoundBuffer.h	17	ours			not judged: library object	23234b88ad0c	pending	
 method:CDirectSoundBuffer::Unlock	method	CDirectSoundBuffer::Unlock	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	pending	
 method:CDirectSoundBuffer::UpdateDuration	method	CDirectSoundBuffer::UpdateDuration	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: library object	23234b88ad0c	pending	
 method:SoundBufferNode::Next	method	SoundBufferNode::Next	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: no retail address	23234b88ad0c	pending	
@@ -1777,11 +1777,11 @@ method:StreamVoiceFeeder::Feed	method	StreamVoiceFeeder::Feed	include/Dsndmgr/St
 method:StreamVoiceFeeder::OnReset	method	StreamVoiceFeeder::OnReset	include/Dsndmgr/StreamVoice.h	0	ours			not judged: library object	718966857f1b	pending	
 method:StreamVoiceFeeder::ResetSource	method	StreamVoiceFeeder::ResetSource	include/Dsndmgr/StreamVoice.h	0	ours			not judged: library object	718966857f1b	pending	
 method:StreamVoiceFeeder::SeedWindow	method	StreamVoiceFeeder::SeedWindow	include/Dsndmgr/StreamVoice.h	1	ours			not judged: library object	718966857f1b	pending	
-struct:StreamVoice	struct	StreamVoice	include/Dsndmgr/StreamVoice.h	29	ours			not judged: no destructor or default constructor has a jump	9f1e9d4a36a2	pending	
+struct:StreamVoice	struct	StreamVoice	include/Dsndmgr/StreamVoice.h	28	ours			not judged: no destructor or default constructor has a jump	9f1e9d4a36a2	pending	
 struct:StreamVoiceFeeder	struct	StreamVoiceFeeder	include/Dsndmgr/StreamVoice.h	6	ours			not judged: no destructor or default constructor has a jump	9f1e9d4a36a2	pending	
-file:VolumeScale.h	file	VolumeScale.h	include/Dsndmgr/VolumeScale.h	10	ours				d30b31e8523f	pending	
+file:VolumeScale.h	file	VolumeScale.h	include/Dsndmgr/VolumeScale.h	11	ours				d30b31e8523f	pending	
 enumerator:MIDI_VOLUME_MAX	enumerator	MIDI_VOLUME_MAX	include/Dsndmgr/VolumeScale.h	4	ours				f1ed770c0f8d	pending	
-enumerator:VOLUME_PCT_MAX	enumerator	VOLUME_PCT_MAX	include/Dsndmgr/VolumeScale.h	23	ours				f1ed770c0f8d	pending	
+enumerator:VOLUME_PCT_MAX	enumerator	VOLUME_PCT_MAX	include/Dsndmgr/VolumeScale.h	39	ours				f1ed770c0f8d	pending	
 function:MidiVolumeToPercent	function	MidiVolumeToPercent	include/Dsndmgr/VolumeScale.h	1	ours			not judged: no retail address	0850474946ae	pending	
 function:PercentToMidiVolume	function	PercentToMidiVolume	include/Dsndmgr/VolumeScale.h	2	ours			not judged: no retail address	0850474946ae	pending	
 file:Enums.h	file	Enums.h	include/Enums.h	229	ours				d60079d85bab	pending	
@@ -1790,8 +1790,8 @@ macro:BIT	macro	BIT	include/Enums.h	0	ours				b6a495f506f5	pending
 macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	114	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_BEGIN_SPLIT	macro	GZ_ENUM_BEGIN_SPLIT	include/Enums.h	8	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_BITFIELD	macro	GZ_ENUM_BITFIELD	include/Enums.h	0	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	141	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	141	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	149	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	149	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	114	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_END_SPLIT	macro	GZ_ENUM_END_SPLIT	include/Enums.h	8	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_BEGIN	macro	GZ_ENUM_FLAGS_BEGIN	include/Enums.h	28	ours				b6a495f506f5	pending	
@@ -1805,7 +1805,7 @@ macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	34	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	136	ours				b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1907	ours				b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1911	ours				b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	3	ours				f082d3d92718	pending	
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	pending	
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	pending	
@@ -1933,47 +1933,55 @@ function:Mgr_AdvancedDlg	function	Mgr_AdvancedDlg	include/Gruntz/AdvancedOptions
 function:SaveOption	function	SaveOption	include/Gruntz/AdvancedOptions.h	5	ours			out	72f0380370db	pending	
 function:SaveOptions	function	SaveOptions	include/Gruntz/AdvancedOptions.h	1	ours			out	72f0380370db	pending	
 function:SetDefaults	function	SetDefaults	include/Gruntz/AdvancedOptions.h	1	ours			out	72f0380370db	pending	
-file:AmbientSound.h	file	AmbientSound.h	include/Gruntz/AmbientSound.h	1	ours				a7da94ba397e	pending	
+file:AmbientSound.h	file	AmbientSound.h	include/Gruntz/AmbientSound.h	1	ours				a7da94ba397e	keep	named after its class, which RTTI names
 class:CAmbientPosSound	class	CAmbientPosSound	include/Gruntz/AmbientSound.h	14	rtti	RTTI class CAmbientPosSound		fits	144c492fdf3d	auto:rtti	
-class:CAmbientSound	class	CAmbientSound	include/Gruntz/AmbientSound.h	28	rtti	RTTI class CAmbientSound		fits	144c492fdf3d	auto:rtti	
-enumerator:AMBIENT_SOUND_ACTIVE	enumerator	AMBIENT_SOUND_ACTIVE	include/Gruntz/AmbientSound.h	1	ours				f447d04a2252	pending	
-field:CAmbientPosSound::m_position	field	CAmbientPosSound::m_position	include/Gruntz/AmbientSound.h	4	ours				9ee35cdbc5ab	pending	
-field:CAmbientSound::m_isPlaying	field	CAmbientSound::m_isPlaying	include/Gruntz/AmbientSound.h	24	ours				9ee35cdbc5ab	pending	
-field:CAmbientSound::m_listNode	field	CAmbientSound::m_listNode	include/Gruntz/AmbientSound.h	10	ours				9ee35cdbc5ab	pending	
-field:CAmbientSound::m_masterVolume	field	CAmbientSound::m_masterVolume	include/Gruntz/AmbientSound.h	5	ours				9ee35cdbc5ab	pending	
-field:CAmbientSound::m_panPercent	field	CAmbientSound::m_panPercent	include/Gruntz/AmbientSound.h	9	ours				9ee35cdbc5ab	pending	
-field:CAmbientSound::m_primaryRegion	field	CAmbientSound::m_primaryRegion	include/Gruntz/AmbientSound.h	13	ours				9ee35cdbc5ab	pending	
-field:CAmbientSound::m_secondaryRegion	field	CAmbientSound::m_secondaryRegion	include/Gruntz/AmbientSound.h	11	ours				9ee35cdbc5ab	pending	
-field:CAmbientSound::m_sound	field	CAmbientSound::m_sound	include/Gruntz/AmbientSound.h	32	ours				9ee35cdbc5ab	pending	
-field:CAmbientSound::m_volumeLevel	field	CAmbientSound::m_volumeLevel	include/Gruntz/AmbientSound.h	19	ours				9ee35cdbc5ab	pending	
-field:CAmbientSound::m_volumeScale	field	CAmbientSound::m_volumeScale	include/Gruntz/AmbientSound.h	4	ours				9ee35cdbc5ab	pending	
+class:CAmbientSound	class	CAmbientSound	include/Gruntz/AmbientSound.h	30	rtti	RTTI class CAmbientSound		fits	144c492fdf3d	auto:rtti	
+field:CAmbientPosSound::m_position	field	CAmbientPosSound::m_position	include/Gruntz/AmbientSound.h	4	ours				9ee35cdbc5ab	keep	the point Update measures the distance from
+field:CAmbientSound::m_isPlaying	field	CAmbientSound::m_isPlaying	include/Gruntz/AmbientSound.h	22	ours				9ee35cdbc5ab	keep	set after ApplyAndPlay, cleared after Stop
+field:CAmbientSound::m_listNode	field	CAmbientSound::m_listNode	include/Gruntz/AmbientSound.h	10	ours				9ee35cdbc5ab	keep	its POSITION in the manager's list; Remove uses it
+field:CAmbientSound::m_masterVolume	field	CAmbientSound::m_masterVolume	include/Gruntz/AmbientSound.h	5	ours				9ee35cdbc5ab	keep	SetMasterVolume (proven) sets it
+field:CAmbientSound::m_panPercent	field	CAmbientSound::m_panPercent	include/Gruntz/AmbientSound.h	9	ours				9ee35cdbc5ab	keep	goes to SetPanPercent and ApplyAndPlay
+field:CAmbientSound::m_primaryRegion	field	CAmbientSound::m_primaryRegion	include/Gruntz/AmbientSound.h	13	ours				9ee35cdbc5ab	keep	the sound is heard inside it
+field:CAmbientSound::m_secondaryRegion	field	CAmbientSound::m_secondaryRegion	include/Gruntz/AmbientSound.h	7	ours				9ee35cdbc5ab	keep	a second rectangle the sound is heard inside
+field:CAmbientSound::m_sound	field	CAmbientSound::m_sound	include/Gruntz/AmbientSound.h	26	ours				9ee35cdbc5ab	keep	the CDirectSoundBuffer
+field:CAmbientSound::m_volumeLevel	field	CAmbientSound::m_volumeLevel	include/Gruntz/AmbientSound.h	15	ours				9ee35cdbc5ab	keep	the percentage before the master volume and the scale
+field:CAmbientSound::m_volumeScale	field	CAmbientSound::m_volumeScale	include/Gruntz/AmbientSound.h	4	ours				9ee35cdbc5ab	keep	a percentage of the volume; zero leaves it
 method:CAmbientPosSound::Init	method	CAmbientPosSound::Init	include/Gruntz/AmbientSound.h	3	ours			fits	b25678c48416	proven	jump table: 4 of 4, Init of the two ambient sounds (was InitFromSound)
-method:CAmbientPosSound::Update	method	CAmbientPosSound::Update	include/Gruntz/AmbientSound.h	0	ours			fits	b25678c48416	pending	
-method:CAmbientSound::FadePlayback	method	CAmbientSound::FadePlayback	include/Gruntz/AmbientSound.h	4	ours			out	b25678c48416	pending	
+method:CAmbientPosSound::Update	method	CAmbientPosSound::Update	include/Gruntz/AmbientSound.h	0	ours			fits	b25678c48416	proven	jump table: void Update(int, int, int) fits all three classes
+method:CAmbientSound::GetScaledVolume	method	CAmbientSound::GetScaledVolume	include/Gruntz/AmbientSound.h	3	ours			not judged: no retail address	b25678c48416	keep	inferred inline: the volume after the master volume and the scale
 method:CAmbientSound::Init	method	CAmbientSound::Init	include/Gruntz/AmbientSound.h	5	ours			fits	b25678c48416	proven	jump table: 4 of 4, Init of the two ambient sounds (was InitFromSound)
-method:CAmbientSound::IsListenerInRange	method	CAmbientSound::IsListenerInRange	include/Gruntz/AmbientSound.h	1	ours			not judged: no retail address	b25678c48416	pending	
-method:CAmbientSound::ScaleVolume	method	CAmbientSound::ScaleVolume	include/Gruntz/AmbientSound.h	8	ours			not judged: no retail address	b25678c48416	pending	
+method:CAmbientSound::IsInRegion	method	CAmbientSound::IsInRegion	include/Gruntz/AmbientSound.h	2	ours			not judged: no retail address	b25678c48416	keep	inferred inline of both Updates: inside one of the two regions; CRandomAmbientSound::Update is exact with it
+method:CAmbientSound::RampVolume	method	CAmbientSound::RampVolume	include/Gruntz/AmbientSound.h	2	ours			not judged: no retail address	b25678c48416	keep	inferred inline of SetPlaying, two sites
+method:CAmbientSound::Restart	method	CAmbientSound::Restart	include/Gruntz/AmbientSound.h	0	ours			fits	b25678c48416	keep	inferred: void Restart() fits here (0.35%) and on CAmbientSoundMgr::Resume (0.99%)
 method:CAmbientSound::SetMasterVolume	method	CAmbientSound::SetMasterVolume	include/Gruntz/AmbientSound.h	1	ours			fits	b25678c48416	proven	jump table: the manager has the same member (was ApplyMasterVolume)
-method:CAmbientSound::SetVolumeLevel	method	CAmbientSound::SetVolumeLevel	include/Gruntz/AmbientSound.h	3	ours			out	b25678c48416	pending	
-method:CAmbientSound::StartPlayback	method	CAmbientSound::StartPlayback	include/Gruntz/AmbientSound.h	0	ours			out	b25678c48416	pending	
-method:CAmbientSound::Update	method	CAmbientSound::Update	include/Gruntz/AmbientSound.h	2	ours			fits	b25678c48416	pending	
+method:CAmbientSound::SetPlaying	method	CAmbientSound::SetPlaying	include/Gruntz/AmbientSound.h	4	ours			fits	b25678c48416	keep	inferred: void (int, int, unsigned long) fits the jump table (0.52%) and it sets m_isPlaying
+method:CAmbientSound::SetVolume	method	CAmbientSound::SetVolume	include/Gruntz/AmbientSound.h	8	ours			fits	b25678c48416	keep	inferred: void (int, unsigned long, int) fits the jump table (0.10%); the one-argument inline is ours
+method:CAmbientSound::Stop	method	CAmbientSound::Stop	include/Gruntz/AmbientSound.h	2	ours			not judged: no retail address	b25678c48416	keep	inferred inline: StopAll and Remove
+method:CAmbientSound::Update	method	CAmbientSound::Update	include/Gruntz/AmbientSound.h	2	ours			fits	b25678c48416	proven	jump table: void Update(int, int, int) fits all three classes
 file:AmbientSoundMgr.h	file	AmbientSoundMgr.h	include/Gruntz/AmbientSoundMgr.h	6	ours				1b10050aac53	keep	inferred: named after its class, which the jump table names (was WorldSoundSet.h)
 class:CAmbientSoundMgr	class	CAmbientSoundMgr	include/Gruntz/AmbientSoundMgr.h	22	ours			fits	4ff24afd1e88	proven	jump table: destructor, Init, Term and 10 members
-field:CAmbientSoundMgr::m_cueRegistry	field	CAmbientSoundMgr::m_cueRegistry	include/Gruntz/AmbientSoundMgr.h	16	ours				3eaadd489ae4	pending	
-field:CAmbientSoundMgr::m_enabled	field	CAmbientSoundMgr::m_enabled	include/Gruntz/AmbientSoundMgr.h	10	ours				3eaadd489ae4	pending	
-field:CAmbientSoundMgr::m_list	field	CAmbientSoundMgr::m_list	include/Gruntz/AmbientSoundMgr.h	19	ours				3eaadd489ae4	pending	
-field:CAmbientSoundMgr::m_listenerX	field	CAmbientSoundMgr::m_listenerX	include/Gruntz/AmbientSoundMgr.h	3	ours				3eaadd489ae4	pending	
-field:CAmbientSoundMgr::m_listenerY	field	CAmbientSoundMgr::m_listenerY	include/Gruntz/AmbientSoundMgr.h	3	ours				3eaadd489ae4	pending	
-field:CAmbientSoundMgr::m_masterVolume	field	CAmbientSoundMgr::m_masterVolume	include/Gruntz/AmbientSoundMgr.h	9	ours				3eaadd489ae4	pending	
-global:g_posSoundReq	global	g_posSoundReq	include/Gruntz/AmbientSoundMgr.h	2	ours				c0f973f42cd5	pending	
+enumerator:AMBIENT_AUDIBLE_RANGE_PX	enumerator	AMBIENT_AUDIBLE_RANGE_PX	include/Gruntz/AmbientSoundMgr.h	2	ours				4450fd7f1269	keep	beyond it on either axis CAmbientPosSound::Update stops the sound
+enumerator:AMBIENT_FADE_MS	enumerator	AMBIENT_FADE_MS	include/Gruntz/AmbientSoundMgr.h	7	ours				4450fd7f1269	keep	every fade of an ambient sound takes it, the random ones at most
+enumerator:AMBIENT_SOUND_KIND_GLOBAL	enumerator	AMBIENT_SOUND_KIND_GLOBAL	include/Gruntz/AmbientSoundMgr.h	1	ours				4450fd7f1269	keep	GlobalAmbientSound stores it
+enumerator:AMBIENT_SOUND_KIND_POSITIONED	enumerator	AMBIENT_SOUND_KIND_POSITIONED	include/Gruntz/AmbientSoundMgr.h	1	ours				4450fd7f1269	keep	AmbientPosSound stores it
+enumerator:AMBIENT_SOUND_PLACED	enumerator	AMBIENT_SOUND_PLACED	include/Gruntz/AmbientSoundMgr.h	2	ours				4450fd7f1269	keep	event code after the sound is made
+enumerator:AMBIENT_SOUND_UNPLACED	enumerator	AMBIENT_SOUND_UNPLACED	include/Gruntz/AmbientSoundMgr.h	3	ours				4450fd7f1269	keep	event code of a sound logic that has not made its sound
+field:CAmbientSoundMgr::m_enabled	field	CAmbientSoundMgr::m_enabled	include/Gruntz/AmbientSoundMgr.h	6	ours				3eaadd489ae4	keep	SetEnabled; a sound starts only while it is set
+field:CAmbientSoundMgr::m_list	field	CAmbientSoundMgr::m_list	include/Gruntz/AmbientSoundMgr.h	19	ours				3eaadd489ae4	keep	every sound of the level
+field:CAmbientSoundMgr::m_listenerX	field	CAmbientSoundMgr::m_listenerX	include/Gruntz/AmbientSoundMgr.h	3	ours				3eaadd489ae4	keep	set by SetPosition, given to every Update
+field:CAmbientSoundMgr::m_listenerY	field	CAmbientSoundMgr::m_listenerY	include/Gruntz/AmbientSoundMgr.h	3	ours				3eaadd489ae4	keep	set by SetPosition, given to every Update
+field:CAmbientSoundMgr::m_masterVolume	field	CAmbientSoundMgr::m_masterVolume	include/Gruntz/AmbientSoundMgr.h	9	ours				3eaadd489ae4	keep	SetMasterVolume (proven) sets it
+field:CAmbientSoundMgr::m_soundMgr	field	CAmbientSoundMgr::m_soundMgr	include/Gruntz/AmbientSoundMgr.h	16	ours				3eaadd489ae4	keep	the CSoundMgr given to Init
 method:CAmbientSoundMgr::Add	method	CAmbientSoundMgr::Add	include/Gruntz/AmbientSoundMgr.h	1	ours			fits	b0cb3e97cf3d	proven	jump table: 2 of 2, by key and by buffer (was CreateAmbientFromSound)
 method:CAmbientSoundMgr::AddPos	method	CAmbientSoundMgr::AddPos	include/Gruntz/AmbientSoundMgr.h	1	ours			fits	b0cb3e97cf3d	proven	jump table: 2 of 2, by key and by buffer (was CreatePositionedFromSound)
 method:CAmbientSoundMgr::AddRandom	method	CAmbientSoundMgr::AddRandom	include/Gruntz/AmbientSoundMgr.h	1	ours			fits	b0cb3e97cf3d	proven	jump table: 2 of 2, by key and by buffer (was CreateRandomFromSound)
-method:CAmbientSoundMgr::Init	method	CAmbientSoundMgr::Init	include/Gruntz/AmbientSoundMgr.h	2	ours			fits	b0cb3e97cf3d	pending	renamed from CCommandMgr::SetManager. retail's jump table (gruntz verify thunk-order): CCommandMgr::Init(CGruntzMgr*) fits (0.3 percent)
+method:CAmbientSoundMgr::Init	method	CAmbientSoundMgr::Init	include/Gruntz/AmbientSoundMgr.h	2	ours			fits	b0cb3e97cf3d	proven	jump table: int Init(CSoundMgr*, int) fits (0.40%)
+method:CAmbientSoundMgr::IsEnabled	method	CAmbientSoundMgr::IsEnabled	include/Gruntz/AmbientSoundMgr.h	5	ours			not judged: no retail address	b0cb3e97cf3d	keep	reads m_enabled; the pair of SetEnabled
+method:CAmbientSoundMgr::Remove	method	CAmbientSoundMgr::Remove	include/Gruntz/AmbientSoundMgr.h	1	ours			not judged: no retail address	b0cb3e97cf3d	keep	inferred inline of SpotAmbientSound: retail loads the manager before it stops the sound
 method:CAmbientSoundMgr::RemoveAll	method	CAmbientSoundMgr::RemoveAll	include/Gruntz/AmbientSoundMgr.h	5	ours			fits	b0cb3e97cf3d	proven	jump table: common to the managers (was Teardown)
-method:CAmbientSoundMgr::Resume	method	CAmbientSoundMgr::Resume	include/Gruntz/AmbientSoundMgr.h	6	ours			out	b0cb3e97cf3d	pending	
-method:CAmbientSoundMgr::SetEnabled	method	CAmbientSoundMgr::SetEnabled	include/Gruntz/AmbientSoundMgr.h	2	ours			not judged: no retail address	b0cb3e97cf3d	pending	
-method:CAmbientSoundMgr::SetMasterVolume	method	CAmbientSoundMgr::SetMasterVolume	include/Gruntz/AmbientSoundMgr.h	1	ours			fits	b0cb3e97cf3d	pending	
+method:CAmbientSoundMgr::Resume	method	CAmbientSoundMgr::Resume	include/Gruntz/AmbientSoundMgr.h	6	ours			out	b0cb3e97cf3d	rename:Restart	jump table: void Restart() fits here (0.99%) and on CAmbientSound (0.35%); callers: GruntzMgr.cpp four, Play.cpp three, AmbientSoundMgr.h one
+method:CAmbientSoundMgr::SetEnabled	method	CAmbientSoundMgr::SetEnabled	include/Gruntz/AmbientSoundMgr.h	2	ours			not judged: no retail address	b0cb3e97cf3d	keep	sets m_enabled, then starts or stops the sounds
+method:CAmbientSoundMgr::SetMasterVolume	method	CAmbientSoundMgr::SetMasterVolume	include/Gruntz/AmbientSoundMgr.h	1	ours			fits	b0cb3e97cf3d	proven	jump table: fits (0.67%), and so does CAmbientSound::SetMasterVolume (0.67%)
 method:CAmbientSoundMgr::SetPosition	method	CAmbientSoundMgr::SetPosition	include/Gruntz/AmbientSoundMgr.h	5	ours			fits	b0cb3e97cf3d	keep	inferred: jump table: likely (was SetListenerPosition)
 method:CAmbientSoundMgr::StopAll	method	CAmbientSoundMgr::StopAll	include/Gruntz/AmbientSoundMgr.h	4	ours			fits	b0cb3e97cf3d	proven	jump table: common to the managers (was Stop)
 method:CAmbientSoundMgr::Term	method	CAmbientSoundMgr::Term	include/Gruntz/AmbientSoundMgr.h	1	ours			fits	b0cb3e97cf3d	proven	jump table: common to the managers (was Deactivate)
@@ -2701,16 +2709,16 @@ class:CCommandMgr	class	CCommandMgr	include/Gruntz/CommandMgr.h	20	ours			fits	8
 field:CCommandMgr::m_manager	field	CCommandMgr::m_manager	include/Gruntz/CommandMgr.h	8	ours				aee53b38e1c4	keep	the CGruntzMgr given to Init
 field:CCommandMgr::m_pendingLocalCommands	field	CCommandMgr::m_pendingLocalCommands	include/Gruntz/CommandMgr.h	6	ours				aee53b38e1c4	keep	local commands CMulti::Render takes one a tick and gives a slot
 field:CCommandMgr::m_queuedCommands	field	CCommandMgr::m_queuedCommands	include/Gruntz/CommandMgr.h	15	ours				aee53b38e1c4	keep	every command until it is processed
-method:CCommandMgr::AddCommand	method	CCommandMgr::AddCommand	include/Gruntz/CommandMgr.h	3	ours			fits	d50ca9a63d40	proven	jump table: the class is `CCommandMgr` (was EnqueueCommand)
+method:CCommandMgr::AddCommand	method	CCommandMgr::AddCommand	include/Gruntz/CommandMgr.h	7	ours			fits	d50ca9a63d40	proven	jump table: the class is `CCommandMgr` (was EnqueueCommand)
 method:CCommandMgr::Archive	method	CCommandMgr::Archive	include/Gruntz/CommandMgr.h	1	ours			fits	d50ca9a63d40	proven	jump table: the family Archive, fits its slot (was Serialize)
-method:CCommandMgr::ClearCommands	method	CCommandMgr::ClearCommands	include/Gruntz/CommandMgr.h	2	ours			out	d50ca9a63d40	todo	empties both lists and the two free lists; not the original (retail's jump table (gruntz verify thunk-order)), no name found
-method:CCommandMgr::EnqueueMulti	method	CCommandMgr::EnqueueMulti	include/Gruntz/CommandMgr.h	4	ours			out	d50ca9a63d40	rename:AddCommand	retail's jump table (gruntz verify thunk-order): fits as protected AddCommand(int, BYTE, BYTE, BYTE*, BYTE, WORD, WORD, BYTE) (0.9 percent)
-method:CCommandMgr::EnqueuePlaceGruntAtScreenPoint	method	CCommandMgr::EnqueuePlaceGruntAtScreenPoint	include/Gruntz/CommandMgr.h	1	ours			out	d50ca9a63d40	rename:AddCommand	retail's jump table (gruntz verify thunk-order): fits as AddCommand(int, BYTE, WORD, WORD, BYTE) (1.3 percent)
-method:CCommandMgr::EnqueueSingle	method	CCommandMgr::EnqueueSingle	include/Gruntz/CommandMgr.h	11	ours			out	d50ca9a63d40	rename:AddCommand	retail's jump table (gruntz verify thunk-order): fits as protected AddCommand(int, BYTE, BYTE, BYTE, WORD, WORD, BYTE, BYTE) (0.3 percent), the types Init has; protected, so the callers went through inline members (see the proposals)
+method:CCommandMgr::EnqueueMulti	method	CCommandMgr::EnqueueMulti	include/Gruntz/CommandMgr.h	4	ours			not judged: no retail address	d50ca9a63d40	rename:AddCommand	done: protected overload; an inline member keeps the old name for its callers in GruntMgr.cpp
+method:CCommandMgr::EnqueuePlaceGruntAtScreenPoint	method	CCommandMgr::EnqueuePlaceGruntAtScreenPoint	include/Gruntz/CommandMgr.h	1	ours			not judged: no retail address	d50ca9a63d40	rename:AddCommand	done: public overload; an inline member keeps the old name for its caller in Play.cpp
+method:CCommandMgr::EnqueueSingle	method	CCommandMgr::EnqueueSingle	include/Gruntz/CommandMgr.h	10	ours			not judged: no retail address	d50ca9a63d40	rename:AddCommand	done: protected overload; an inline member keeps the old name for its callers in GruntMgr.cpp, GruntMgrGrid.cpp and Play.cpp
+method:CCommandMgr::FreeAll	method	CCommandMgr::FreeAll	include/Gruntz/CommandMgr.h	2	ours			fits	d50ca9a63d40	keep	inferred: private: void FreeAll() fits the jump table (0.69%); it calls the FreeAll of both records, whose name is proven, and only members call it
 method:CCommandMgr::Init	method	CCommandMgr::Init	include/Gruntz/CommandMgr.h	1	ours			fits	d50ca9a63d40	proven	jump table: common to the managers (was SetManager)
 method:CCommandMgr::Load	method	CCommandMgr::Load	include/Gruntz/CommandMgr.h	1	ours			fits	d50ca9a63d40	proven	jump table: the family Load, fits its slot (was CanLoadCommands)
 method:CCommandMgr::ProcessAllCommands	method	CCommandMgr::ProcessAllCommands	include/Gruntz/CommandMgr.h	2	ours			fits	d50ca9a63d40	keep	inferred: jump table: likely (was ExecuteScheduledCommands)
-method:CCommandMgr::RecycleQueuedCommands	method	CCommandMgr::RecycleQueuedCommands	include/Gruntz/CommandMgr.h	2	ours			out	d50ca9a63d40	todo	frees every queued command; not the original (retail's jump table (gruntz verify thunk-order)), no name found
+method:CCommandMgr::RecycleQueuedCommands	method	CCommandMgr::RecycleQueuedCommands	include/Gruntz/CommandMgr.h	2	ours			out	d50ca9a63d40	keep	ours; out of the jump table, 3300 names tried
 method:CCommandMgr::RemoveCommand	method	CCommandMgr::RemoveCommand	include/Gruntz/CommandMgr.h	1	ours			fits	d50ca9a63d40	proven	jump table: with `AddCommand` (was RemoveScheduledCommand)
 method:CCommandMgr::Save	method	CCommandMgr::Save	include/Gruntz/CommandMgr.h	1	ours			fits	d50ca9a63d40	proven	jump table: the family Save, fits its slot (was CanSaveCommands)
 method:CCommandMgr::Term	method	CCommandMgr::Term	include/Gruntz/CommandMgr.h	1	ours			fits	d50ca9a63d40	proven	jump table: common to the managers (was Shutdown)
@@ -4635,7 +4643,7 @@ class:CGruntToyTimeSprite	class	CGruntToyTimeSprite	include/Gruntz/GruntToyTimeS
 method:CGruntToyTimeSprite::GetUserClassType	method	CGruntToyTimeSprite::GetUserClassType	include/Gruntz/GruntToyTimeSprite.h	0	ours			fits	070a7c490330	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CGruntToyTimeSprite::GetValue	method	CGruntToyTimeSprite::GetValue	include/Gruntz/GruntToyTimeSprite.h	0	ours			fits	070a7c490330	proven	jump table: 4 of 4 (was GetDisplayedValue)
 file:GruntVoice.h	file	GruntVoice.h	include/Gruntz/GruntVoice.h	4	ours				6a02f615c808	pending	
-class:CGruntVoice	class	CGruntVoice	include/Gruntz/GruntVoice.h	30	rtti	RTTI class CGruntVoice		fits	c5d77f59d8bc	auto:rtti	
+class:CGruntVoice	class	CGruntVoice	include/Gruntz/GruntVoice.h	18	rtti	RTTI class CGruntVoice		fits	c5d77f59d8bc	auto:rtti	
 enumerator:VOICE_INDICATOR_AT_IMAGE_ORIGIN	enumerator	VOICE_INDICATOR_AT_IMAGE_ORIGIN	include/Gruntz/GruntVoice.h	1	ours				afa54207dcbf	pending	
 enumerator:VOICE_INDICATOR_AT_LOGIC_OBJECT	enumerator	VOICE_INDICATOR_AT_LOGIC_OBJECT	include/Gruntz/GruntVoice.h	4	ours				afa54207dcbf	pending	
 field:CGruntVoice::m_playbackTiming	field	CGruntVoice::m_playbackTiming	include/Gruntz/GruntVoice.h	3	ours				2b55515f9f2b	pending	
@@ -4669,9 +4677,9 @@ method:CGruntzApp::OnCreateGameWindow	method	CGruntzApp::OnCreateGameWindow	incl
 method:CGruntzApp::ShowError	method	CGruntzApp::ShowError	include/Gruntz/GruntzApp.h	0	ours			out	eb030e15e2f0	rename:DisplayError	retail's jump table (gruntz verify thunk-order): fits (0.9 percent), with DisplayMessage; virtual of CGameApp
 method:CGruntzApp::Term	method	CGruntzApp::Term	include/Gruntz/GruntzApp.h	1	ours			fits	eb030e15e2f0	proven	jump table: 2 of 2 with CGruntzWnd::Term (was CloseResources)
 file:GruntzCommand.h	file	GruntzCommand.h	include/Gruntz/GruntzCommand.h	10	ours				f8ec217570bb	keep	the three command classes
-class:CGruntzCommand	class	CGruntzCommand	include/Gruntz/GruntzCommand.h	34	rtti	RTTI class CGruntzCommand		fits	5b6c595f0fc9	auto:rtti	
-class:CGruntzMultiCommand	class	CGruntzMultiCommand	include/Gruntz/GruntzCommand.h	22	rtti	RTTI class CGruntzMultiCommand		fits	5b6c595f0fc9	auto:rtti	
-class:CGruntzSingleCommand	class	CGruntzSingleCommand	include/Gruntz/GruntzCommand.h	22	rtti	RTTI class CGruntzSingleCommand		fits	5b6c595f0fc9	auto:rtti	
+class:CGruntzCommand	class	CGruntzCommand	include/Gruntz/GruntzCommand.h	30	rtti	RTTI class CGruntzCommand		fits	5b6c595f0fc9	auto:rtti	
+class:CGruntzMultiCommand	class	CGruntzMultiCommand	include/Gruntz/GruntzCommand.h	24	rtti	RTTI class CGruntzMultiCommand		fits	5b6c595f0fc9	auto:rtti	
+class:CGruntzSingleCommand	class	CGruntzSingleCommand	include/Gruntz/GruntzCommand.h	24	rtti	RTTI class CGruntzSingleCommand		fits	5b6c595f0fc9	auto:rtti	
 enum:GruntzCommandRecordKind	enum	GruntzCommandRecordKind	include/Gruntz/GruntzCommand.h	0	ours				0cef188b9138	keep	tested and set by the command manager and the network code
 enumerator:COMMAND_SUBMIT_IMMEDIATE	enumerator	COMMAND_SUBMIT_IMMEDIATE	include/Gruntz/GruntzCommand.h	2	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
 enumerator:COMMAND_SUBMIT_PENDING_SLOT	enumerator	COMMAND_SUBMIT_PENDING_SLOT	include/Gruntz/GruntzCommand.h	1	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
@@ -4679,51 +4687,52 @@ enumerator:COMMAND_SUBMIT_SCHEDULED	enumerator	COMMAND_SUBMIT_SCHEDULED	include/
 enumerator:GruntzCommandRecordKind::COMMAND_RECORD_INVALID	enumerator	GruntzCommandRecordKind::COMMAND_RECORD_INVALID	include/Gruntz/GruntzCommand.h	0	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
 enumerator:GruntzCommandRecordKind::COMMAND_RECORD_MULTI	enumerator	GruntzCommandRecordKind::COMMAND_RECORD_MULTI	include/Gruntz/GruntzCommand.h	3	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
 enumerator:GruntzCommandRecordKind::COMMAND_RECORD_SINGLE	enumerator	GruntzCommandRecordKind::COMMAND_RECORD_SINGLE	include/Gruntz/GruntzCommand.h	3	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
+enumerator:MULTI_COMMAND_UNIT_MAX	enumerator	MULTI_COMMAND_UNIT_MAX	include/Gruntz/GruntzCommand.h	3	ours				46653dd2f3d5	keep	the bits of m_unitMask: table, bound of Init, loop of Process
 field:CGruntzCommand::m_commandKind	field	CGruntzCommand::m_commandKind	include/Gruntz/GruntzCommand.h	17	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzCommand::m_playerIndex	field	CGruntzCommand::m_playerIndex	include/Gruntz/GruntzCommand.h	17	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzCommand::m_scheduleSlot	field	CGruntzCommand::m_scheduleSlot	include/Gruntz/GruntzCommand.h	18	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzCommand::m_submitFlags	field	CGruntzCommand::m_submitFlags	include/Gruntz/GruntzCommand.h	14	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzCommand::m_targetXOrPlayerIndex	field	CGruntzCommand::m_targetXOrPlayerIndex	include/Gruntz/GruntzCommand.h	15	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzCommand::m_targetYOrUnitIndex	field	CGruntzCommand::m_targetYOrUnitIndex	include/Gruntz/GruntzCommand.h	15	ours				1e86b7cd4056	keep	fits every reader and writer
-field:CGruntzMultiCommand::m_unitMask	field	CGruntzMultiCommand::m_unitMask	include/Gruntz/GruntzCommand.h	9	ours				1e86b7cd4056	pending	
-field:CGruntzSingleCommand::m_pickupType	field	CGruntzSingleCommand::m_pickupType	include/Gruntz/GruntzCommand.h	8	ours				1e86b7cd4056	pending	
-field:CGruntzSingleCommand::m_unitIndex	field	CGruntzSingleCommand::m_unitIndex	include/Gruntz/GruntzCommand.h	8	ours				1e86b7cd4056	pending	
-global:CGruntzMultiCommand::s_freeList	global	CGruntzMultiCommand::s_freeList	include/Gruntz/GruntzCommand.h	5	ours				8c54143c8cda	pending	
-global:CGruntzSingleCommand::s_freeList	global	CGruntzSingleCommand::s_freeList	include/Gruntz/GruntzCommand.h	5	ours				8c54143c8cda	pending	
+field:CGruntzMultiCommand::m_unitMask	field	CGruntzMultiCommand::m_unitMask	include/Gruntz/GruntzCommand.h	9	ours				1e86b7cd4056	keep	one bit for each unit the command is for
+field:CGruntzSingleCommand::m_pickupType	field	CGruntzSingleCommand::m_pickupType	include/Gruntz/GruntzCommand.h	8	ours				1e86b7cd4056	keep	the item of a command that gives or uses one
+field:CGruntzSingleCommand::m_unitIndex	field	CGruntzSingleCommand::m_unitIndex	include/Gruntz/GruntzCommand.h	8	ours				1e86b7cd4056	keep	the unit the command is for
+global:CGruntzMultiCommand::s_freeList	global	CGruntzMultiCommand::s_freeList	include/Gruntz/GruntzCommand.h	5	ours				8c54143c8cda	keep	fits the .bss order as a class static
+global:CGruntzSingleCommand::s_freeList	global	CGruntzSingleCommand::s_freeList	include/Gruntz/GruntzCommand.h	5	ours				8c54143c8cda	keep	fits the .bss order as a class static
 method:CGruntzCommand::Archive	method	CGruntzCommand::Archive	include/Gruntz/GruntzCommand.h	3	ours			not judged: no retail address	15aac5c7f55a	todo	renamed from CGruntzCommand::Serialize. not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
-method:CGruntzCommand::DecodePacket	method	CGruntzCommand::DecodePacket	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	rename:In	virtual unsigned long In(unsigned char*, unsigned long) fits both overrides, as Out does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
-method:CGruntzCommand::EncodePacket	method	CGruntzCommand::EncodePacket	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	rename:Out	virtual unsigned long Out(unsigned char*, unsigned long) fits both overrides, as In does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
-method:CGruntzCommand::Free	method	CGruntzCommand::Free	include/Gruntz/GruntzCommand.h	4	ours			not judged: no retail address	15aac5c7f55a	pending	
-method:CGruntzCommand::GetType	method	CGruntzCommand::GetType	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	pending	
-method:CGruntzCommand::Init	method	CGruntzCommand::Init	include/Gruntz/GruntzCommand.h	2	ours			fits	15aac5c7f55a	pending	
+method:CGruntzCommand::Free	method	CGruntzCommand::Free	include/Gruntz/GruntzCommand.h	4	ours			not judged: no retail address	15aac5c7f55a	proven	pure virtual of two overrides that both fit the jump table
+method:CGruntzCommand::GetType	method	CGruntzCommand::GetType	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	proven	pure virtual of two overrides that both fit the jump table
+method:CGruntzCommand::In	method	CGruntzCommand::In	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	proven	pure virtual of two overrides that both fit the jump table
+method:CGruntzCommand::Init	method	CGruntzCommand::Init	include/Gruntz/GruntzCommand.h	2	ours			fits	15aac5c7f55a	proven	jump table: fits
 method:CGruntzCommand::Load	method	CGruntzCommand::Load	include/Gruntz/GruntzCommand.h	0	ours			not judged: no retail address	15aac5c7f55a	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
-method:CGruntzCommand::Process	method	CGruntzCommand::Process	include/Gruntz/GruntzCommand.h	2	ours			not judged: no retail address	15aac5c7f55a	pending	
+method:CGruntzCommand::Out	method	CGruntzCommand::Out	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	proven	pure virtual of two overrides that both fit the jump table
+method:CGruntzCommand::Process	method	CGruntzCommand::Process	include/Gruntz/GruntzCommand.h	2	ours			not judged: no retail address	15aac5c7f55a	proven	pure virtual of two overrides that both fit the jump table
 method:CGruntzCommand::Save	method	CGruntzCommand::Save	include/Gruntz/GruntzCommand.h	0	ours			not judged: no retail address	15aac5c7f55a	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
-method:CGruntzCommand::Term	method	CGruntzCommand::Term	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	pending	
+method:CGruntzCommand::Term	method	CGruntzCommand::Term	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: fits
 method:CGruntzMultiCommand::Archive	method	CGruntzMultiCommand::Archive	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: the family Archive, fits its slot (was Serialize)
-method:CGruntzMultiCommand::DecodePacket	method	CGruntzMultiCommand::DecodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:In	virtual unsigned long In(unsigned char*, unsigned long) fits both overrides, as Out does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
-method:CGruntzMultiCommand::EncodePacket	method	CGruntzMultiCommand::EncodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:Out	virtual unsigned long Out(unsigned char*, unsigned long) fits both overrides, as In does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
-method:CGruntzMultiCommand::Free	method	CGruntzMultiCommand::Free	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	pending	
-method:CGruntzMultiCommand::FreeAll	method	CGruntzMultiCommand::FreeAll	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	pending	
+method:CGruntzMultiCommand::Free	method	CGruntzMultiCommand::Free	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
+method:CGruntzMultiCommand::FreeAll	method	CGruntzMultiCommand::FreeAll	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 method:CGruntzMultiCommand::GetFreeCommand	method	CGruntzMultiCommand::GetFreeCommand	include/Gruntz/GruntzCommand.h	3	ours			fits	15aac5c7f55a	proven	jump table: 2 of 2, beside `Free` and `FreeAll` (was Allocate)
-method:CGruntzMultiCommand::GetType	method	CGruntzMultiCommand::GetType	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	pending	
-method:CGruntzMultiCommand::Init	method	CGruntzMultiCommand::Init	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	pending	
+method:CGruntzMultiCommand::GetType	method	CGruntzMultiCommand::GetType	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
+method:CGruntzMultiCommand::In	method	CGruntzMultiCommand::In	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
+method:CGruntzMultiCommand::Init	method	CGruntzMultiCommand::Init	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 method:CGruntzMultiCommand::Load	method	CGruntzMultiCommand::Load	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
-method:CGruntzMultiCommand::Process	method	CGruntzMultiCommand::Process	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	pending	
+method:CGruntzMultiCommand::Out	method	CGruntzMultiCommand::Out	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
+method:CGruntzMultiCommand::Process	method	CGruntzMultiCommand::Process	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 method:CGruntzMultiCommand::Save	method	CGruntzMultiCommand::Save	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
-method:CGruntzMultiCommand::Term	method	CGruntzMultiCommand::Term	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	pending	
+method:CGruntzMultiCommand::Term	method	CGruntzMultiCommand::Term	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 method:CGruntzSingleCommand::Archive	method	CGruntzSingleCommand::Archive	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: the family Archive, fits its slot (was Serialize)
-method:CGruntzSingleCommand::DecodePacket	method	CGruntzSingleCommand::DecodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:In	virtual unsigned long In(unsigned char*, unsigned long) fits both overrides, as Out does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
-method:CGruntzSingleCommand::EncodePacket	method	CGruntzSingleCommand::EncodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:Out	virtual unsigned long Out(unsigned char*, unsigned long) fits both overrides, as In does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
-method:CGruntzSingleCommand::Free	method	CGruntzSingleCommand::Free	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	pending	
-method:CGruntzSingleCommand::FreeAll	method	CGruntzSingleCommand::FreeAll	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	pending	
+method:CGruntzSingleCommand::Free	method	CGruntzSingleCommand::Free	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
+method:CGruntzSingleCommand::FreeAll	method	CGruntzSingleCommand::FreeAll	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 method:CGruntzSingleCommand::GetFreeCommand	method	CGruntzSingleCommand::GetFreeCommand	include/Gruntz/GruntzCommand.h	3	ours			fits	15aac5c7f55a	proven	jump table: 2 of 2, beside `Free` and `FreeAll` (was Allocate)
-method:CGruntzSingleCommand::GetType	method	CGruntzSingleCommand::GetType	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	pending	
-method:CGruntzSingleCommand::Init	method	CGruntzSingleCommand::Init	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	pending	
+method:CGruntzSingleCommand::GetType	method	CGruntzSingleCommand::GetType	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
+method:CGruntzSingleCommand::In	method	CGruntzSingleCommand::In	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
+method:CGruntzSingleCommand::Init	method	CGruntzSingleCommand::Init	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 method:CGruntzSingleCommand::Load	method	CGruntzSingleCommand::Load	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
-method:CGruntzSingleCommand::Process	method	CGruntzSingleCommand::Process	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	pending	
+method:CGruntzSingleCommand::Out	method	CGruntzSingleCommand::Out	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
+method:CGruntzSingleCommand::Process	method	CGruntzSingleCommand::Process	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 method:CGruntzSingleCommand::Save	method	CGruntzSingleCommand::Save	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
-method:CGruntzSingleCommand::Term	method	CGruntzSingleCommand::Term	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	pending	
+method:CGruntzSingleCommand::Term	method	CGruntzSingleCommand::Term	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 typedef:GruntzCommandSubmitFlags	typedef	GruntzCommandSubmitFlags	include/Gruntz/GruntzCommand.h	1	ours				c1baecfe6011	keep	tested and set by the command manager and the network code
 file:GruntzCommandId.h	file	GruntzCommandId.h	include/Gruntz/GruntzCommandId.h	140	ours				da71da92b1a9	keep	the WM_COMMAND ids
 enum:GruntzCommandId	enum	GruntzCommandId	include/Gruntz/GruntzCommandId.h	2	ours				cb7027e53ae2	keep	an int constant domain, not a parameter type: OnCommand takes unsigned int (retail's jump table (gruntz verify thunk-order))
@@ -5859,7 +5868,7 @@ file:LogicFnTable.h	file	LogicFnTable.h	include/Gruntz/LogicFnTable.h	13	ours			
 file:LogicRecordHandler.h	file	LogicRecordHandler.h	include/Gruntz/LogicRecordHandler.h	20	ours				0e5847eacdcc	pending	
 macro:LOGIC_RECORD_DISPATCH	macro	LOGIC_RECORD_DISPATCH	include/Gruntz/LogicRecordHandler.h	68	ours				fef1634cc87a	pending	
 file:LogicTypeId.h	file	LogicTypeId.h	include/Gruntz/LogicTypeId.h	160	ours				930d18c621d5	pending	
-enum:LogicTypeId	enum	LogicTypeId	include/Gruntz/LogicTypeId.h	49	ours				b4699a68630f	pending	
+enum:LogicTypeId	enum	LogicTypeId	include/Gruntz/LogicTypeId.h	46	ours				b4699a68630f	pending	
 enumerator:LogicTypeId::LOGIC_ACTIONAREA	enumerator	LogicTypeId::LOGIC_ACTIONAREA	include/Gruntz/LogicTypeId.h	2	ours				d059ff12b7cb	pending	
 enumerator:LogicTypeId::LOGIC_ANICYCLE	enumerator	LogicTypeId::LOGIC_ANICYCLE	include/Gruntz/LogicTypeId.h	2	ours				d059ff12b7cb	pending	
 enumerator:LogicTypeId::LOGIC_BEHINDCANDY	enumerator	LogicTypeId::LOGIC_BEHINDCANDY	include/Gruntz/LogicTypeId.h	2	ours				d059ff12b7cb	pending	
@@ -6726,7 +6735,7 @@ method:CPathHazard::ProcessState	method	CPathHazard::ProcessState	include/Gruntz
 method:CPathHazard::StartWaypointMovement	method	CPathHazard::StartWaypointMovement	include/Gruntz/PathHazard.h	3	ours			out	f3542029c191	keep	sets target, direction and speed from the current waypoint
 method:CPathHazard::UpdateFlash	method	CPathHazard::UpdateFlash	include/Gruntz/PathHazard.h	2	ours			not judged: no retail address	f3542029c191	pending	
 file:PickupType.h	file	PickupType.h	include/Gruntz/PickupType.h	115	ours				91cf8eeb7889	pending	
-enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	175	ours				6e310f54722a	pending	
+enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	178	ours				6e310f54722a	pending	
 enumerator:PickupType::GRUNT_BABYWALKER	enumerator	PickupType::GRUNT_BABYWALKER	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
 enumerator:PickupType::GRUNT_BEACHBALL	enumerator	PickupType::GRUNT_BEACHBALL	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
 enumerator:PickupType::GRUNT_BIGWHEEL	enumerator	PickupType::GRUNT_BIGWHEEL	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
@@ -6770,14 +6779,14 @@ enumerator:PickupType::GRUNT_WELDER	enumerator	PickupType::GRUNT_WELDER	include/
 enumerator:PickupType::GRUNT_WINGZ	enumerator	PickupType::GRUNT_WINGZ	include/Gruntz/PickupType.h	3	ours				a97daf280bc3	pending	
 enumerator:PickupType::GRUNT_YOYO	enumerator	PickupType::GRUNT_YOYO	include/Gruntz/PickupType.h	3	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_A	enumerator	PickupType::PICKUP_A	include/Gruntz/PickupType.h	4	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
-enumerator:PickupType::PICKUP_BABYWALKER	enumerator	PickupType::PICKUP_BABYWALKER	include/Gruntz/PickupType.h	18	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
+enumerator:PickupType::PICKUP_BABYWALKER	enumerator	PickupType::PICKUP_BABYWALKER	include/Gruntz/PickupType.h	16	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BARE_HANDS_ICON	enumerator	PickupType::PICKUP_BARE_HANDS_ICON	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BEACHBALL	enumerator	PickupType::PICKUP_BEACHBALL	include/Gruntz/PickupType.h	12	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BIGWHEEL	enumerator	PickupType::PICKUP_BIGWHEEL	include/Gruntz/PickupType.h	15	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BLACKBRICK	enumerator	PickupType::PICKUP_BLACKBRICK	include/Gruntz/PickupType.h	8	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BLACKSCREEN	enumerator	PickupType::PICKUP_BLACKSCREEN	include/Gruntz/PickupType.h	5	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BLUEBRICK	enumerator	PickupType::PICKUP_BLUEBRICK	include/Gruntz/PickupType.h	7	ours				a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_BOMB	enumerator	PickupType::PICKUP_BOMB	include/Gruntz/PickupType.h	52	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
+enumerator:PickupType::PICKUP_BOMB	enumerator	PickupType::PICKUP_BOMB	include/Gruntz/PickupType.h	50	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BOOMERANG	enumerator	PickupType::PICKUP_BOOMERANG	include/Gruntz/PickupType.h	33	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BRICK	enumerator	PickupType::PICKUP_BRICK	include/Gruntz/PickupType.h	44	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BRICKZ_FIRST	enumerator	PickupType::PICKUP_BRICKZ_FIRST	include/Gruntz/PickupType.h	7	ours				a97daf280bc3	pending	
@@ -6788,14 +6797,14 @@ enumerator:PickupType::PICKUP_COIN	enumerator	PickupType::PICKUP_COIN	include/Gr
 enumerator:PickupType::PICKUP_COLORBRICK_FIRST	enumerator	PickupType::PICKUP_COLORBRICK_FIRST	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_CONVERSION	enumerator	PickupType::PICKUP_CONVERSION	include/Gruntz/PickupType.h	9	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_COVEREDTIMEBOMB	enumerator	PickupType::PICKUP_COVEREDTIMEBOMB	include/Gruntz/PickupType.h	1	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
-enumerator:PickupType::PICKUP_CURSEZ_FIRST	enumerator	PickupType::PICKUP_CURSEZ_FIRST	include/Gruntz/PickupType.h	2	ours				a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_CURSEZ_LAST	enumerator	PickupType::PICKUP_CURSEZ_LAST	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_CURSEZ_FIRST	enumerator	PickupType::PICKUP_CURSEZ_FIRST	include/Gruntz/PickupType.h	4	ours				a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_CURSEZ_LAST	enumerator	PickupType::PICKUP_CURSEZ_LAST	include/Gruntz/PickupType.h	2	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_DEATHTOUCH	enumerator	PickupType::PICKUP_DEATHTOUCH	include/Gruntz/PickupType.h	10	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_EQUIPPABLE_END	enumerator	PickupType::PICKUP_EQUIPPABLE_END	include/Gruntz/PickupType.h	3	ours				a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_EQUIPPABLE_FIRST	enumerator	PickupType::PICKUP_EQUIPPABLE_FIRST	include/Gruntz/PickupType.h	6	ours				a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_EQUIPPABLE_LAST	enumerator	PickupType::PICKUP_EQUIPPABLE_LAST	include/Gruntz/PickupType.h	25	ours				a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_EQUIPPABLE_FIRST	enumerator	PickupType::PICKUP_EQUIPPABLE_FIRST	include/Gruntz/PickupType.h	8	ours				a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_EQUIPPABLE_LAST	enumerator	PickupType::PICKUP_EQUIPPABLE_LAST	include/Gruntz/PickupType.h	26	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GAUNTLETZ	enumerator	PickupType::PICKUP_GAUNTLETZ	include/Gruntz/PickupType.h	41	ours				a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_GHOST	enumerator	PickupType::PICKUP_GHOST	include/Gruntz/PickupType.h	13	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
+enumerator:PickupType::PICKUP_GHOST	enumerator	PickupType::PICKUP_GHOST	include/Gruntz/PickupType.h	12	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_GLOVEZ	enumerator	PickupType::PICKUP_GLOVEZ	include/Gruntz/PickupType.h	27	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GOKART	enumerator	PickupType::PICKUP_GOKART	include/Gruntz/PickupType.h	15	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GOLDBRICK	enumerator	PickupType::PICKUP_GOLDBRICK	include/Gruntz/PickupType.h	7	ours				a97daf280bc3	pending	
@@ -6820,7 +6829,7 @@ enumerator:PickupType::PICKUP_POGOSTICK	enumerator	PickupType::PICKUP_POGOSTICK	
 enumerator:PickupType::PICKUP_POWERUPZ_FIRST	enumerator	PickupType::PICKUP_POWERUPZ_FIRST	include/Gruntz/PickupType.h	2	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_POWERUPZ_LAST	enumerator	PickupType::PICKUP_POWERUPZ_LAST	include/Gruntz/PickupType.h	0	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_R	enumerator	PickupType::PICKUP_R	include/Gruntz/PickupType.h	4	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
-enumerator:PickupType::PICKUP_RANDOMCOLORZ	enumerator	PickupType::PICKUP_RANDOMCOLORZ	include/Gruntz/PickupType.h	7	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
+enumerator:PickupType::PICKUP_RANDOMCOLORZ	enumerator	PickupType::PICKUP_RANDOMCOLORZ	include/Gruntz/PickupType.h	6	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_REACTIVEARMOR	enumerator	PickupType::PICKUP_REACTIVEARMOR	include/Gruntz/PickupType.h	11	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_REDBRICK	enumerator	PickupType::PICKUP_REDBRICK	include/Gruntz/PickupType.h	8	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_ROCK	enumerator	PickupType::PICKUP_ROCK	include/Gruntz/PickupType.h	32	ours				a97daf280bc3	pending	
@@ -6836,12 +6845,12 @@ enumerator:PickupType::PICKUP_STOPWATCH	enumerator	PickupType::PICKUP_STOPWATCH	
 enumerator:PickupType::PICKUP_SUPERSPEED	enumerator	PickupType::PICKUP_SUPERSPEED	include/Gruntz/PickupType.h	9	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_SWORD	enumerator	PickupType::PICKUP_SWORD	include/Gruntz/PickupType.h	26	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TIMEBOMB	enumerator	PickupType::PICKUP_TIMEBOMB	include/Gruntz/PickupType.h	40	ours				a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_TIMEDPOWERUP_FIRST	enumerator	PickupType::PICKUP_TIMEDPOWERUP_FIRST	include/Gruntz/PickupType.h	5	ours				a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_TIMEDPOWERUP_LAST	enumerator	PickupType::PICKUP_TIMEDPOWERUP_LAST	include/Gruntz/PickupType.h	4	ours				a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_TIMEDPOWERUP_FIRST	enumerator	PickupType::PICKUP_TIMEDPOWERUP_FIRST	include/Gruntz/PickupType.h	7	ours				a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_TIMEDPOWERUP_LAST	enumerator	PickupType::PICKUP_TIMEDPOWERUP_LAST	include/Gruntz/PickupType.h	5	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TOOB	enumerator	PickupType::PICKUP_TOOB	include/Gruntz/PickupType.h	50	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TOYBOX	enumerator	PickupType::PICKUP_TOYBOX	include/Gruntz/PickupType.h	9	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
-enumerator:PickupType::PICKUP_TOYZ_FIRST	enumerator	PickupType::PICKUP_TOYZ_FIRST	include/Gruntz/PickupType.h	22	ours				a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_TOYZ_LAST	enumerator	PickupType::PICKUP_TOYZ_LAST	include/Gruntz/PickupType.h	8	ours				a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_TOYZ_FIRST	enumerator	PickupType::PICKUP_TOYZ_FIRST	include/Gruntz/PickupType.h	24	ours				a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_TOYZ_LAST	enumerator	PickupType::PICKUP_TOYZ_LAST	include/Gruntz/PickupType.h	9	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_W	enumerator	PickupType::PICKUP_W	include/Gruntz/PickupType.h	4	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_WAND	enumerator	PickupType::PICKUP_WAND	include/Gruntz/PickupType.h	44	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_WARPSTONE	enumerator	PickupType::PICKUP_WARPSTONE	include/Gruntz/PickupType.h	40	ours				a97daf280bc3	pending	
@@ -7194,7 +7203,7 @@ enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	enumerator	PlayerComman
 enumerator:PlayerCommandKind::PLAYERCMD_WITH_ITEM_FIRST	enumerator	PlayerCommandKind::PLAYERCMD_WITH_ITEM_FIRST	include/Gruntz/PlayerCommandKind.h	2	ours				cde66fb42ced	pending	
 file:PlayerSlot.h	file	PlayerSlot.h	include/Gruntz/PlayerSlot.h	72	ours				785851270abd	pending	
 enum:PlayerSlot	enum	PlayerSlot	include/Gruntz/PlayerSlot.h	13	editor	level-editor-labels.md			12180a910044	auto:editor	
-enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	185	ours				c73ddb583a60	pending	
+enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	203	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_0	enumerator	PlayerSlot::PLAYER_SLOT_0	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_1	enumerator	PlayerSlot::PLAYER_SLOT_1	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_2	enumerator	PlayerSlot::PLAYER_SLOT_2	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
@@ -7262,7 +7271,7 @@ method:CProjectile::SetFlightAnimation	method	CProjectile::SetFlightAnimation	in
 method:CProjectile::StopSound	method	CProjectile::StopSound	include/Gruntz/Projectile.h	3	ours			not judged: no retail address	59e0f1dfef62	keep	new key; the two statements stood three times, inline in Projectile.cpp
 file:QuestLevel.h	file	QuestLevel.h	include/Gruntz/QuestLevel.h	106	ours				0cf7d1de93fb	pending	
 enum:QuestLevel	enum	QuestLevel	include/Gruntz/QuestLevel.h	9	ours				81a7ceddc721	pending	
-enumerator:QUESTLEVEL_PER_AREA	enumerator	QUESTLEVEL_PER_AREA	include/Gruntz/QuestLevel.h	10	ours				5b2f53b8385f	pending	
+enumerator:QUESTLEVEL_PER_AREA	enumerator	QUESTLEVEL_PER_AREA	include/Gruntz/QuestLevel.h	28	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE1	enumerator	QuestLevel::QUESTLEVEL_AREA1_STAGE1	include/Gruntz/QuestLevel.h	5	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE1_END	enumerator	QuestLevel::QUESTLEVEL_AREA1_STAGE1_END	include/Gruntz/QuestLevel.h	1	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE2	enumerator	QuestLevel::QUESTLEVEL_AREA1_STAGE2	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
@@ -7328,9 +7337,9 @@ enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE3_END	enumerator	QuestLevel::QUESTL
 enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE4	enumerator	QuestLevel::QUESTLEVEL_AREA8_STAGE4	include/Gruntz/QuestLevel.h	5	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE4_END	enumerator	QuestLevel::QUESTLEVEL_AREA8_STAGE4_END	include/Gruntz/QuestLevel.h	0	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_CAMPAIGN_END	enumerator	QuestLevel::QUESTLEVEL_CAMPAIGN_END	include/Gruntz/QuestLevel.h	2	ours				5b2f53b8385f	pending	
-enumerator:QuestLevel::QUESTLEVEL_CAMPAIGN_LAST	enumerator	QuestLevel::QUESTLEVEL_CAMPAIGN_LAST	include/Gruntz/QuestLevel.h	7	ours				5b2f53b8385f	pending	
+enumerator:QuestLevel::QUESTLEVEL_CAMPAIGN_LAST	enumerator	QuestLevel::QUESTLEVEL_CAMPAIGN_LAST	include/Gruntz/QuestLevel.h	8	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_FIRST	enumerator	QuestLevel::QUESTLEVEL_FIRST	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
-enumerator:QuestLevel::QUESTLEVEL_LAST	enumerator	QuestLevel::QUESTLEVEL_LAST	include/Gruntz/QuestLevel.h	53	ours				5b2f53b8385f	pending	
+enumerator:QuestLevel::QUESTLEVEL_LAST	enumerator	QuestLevel::QUESTLEVEL_LAST	include/Gruntz/QuestLevel.h	54	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_NONE	enumerator	QuestLevel::QUESTLEVEL_NONE	include/Gruntz/QuestLevel.h	1	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_POST_LAST	enumerator	QuestLevel::QUESTLEVEL_POST_LAST	include/Gruntz/QuestLevel.h	1	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_RESERVED_33	enumerator	QuestLevel::QUESTLEVEL_RESERVED_33	include/Gruntz/QuestLevel.h	1	ours		address-name		4c0ddbc5eec8	pending	
@@ -7369,14 +7378,14 @@ method:CRainCloud::Archive	method	CRainCloud::Archive	include/Gruntz/RainCloud.h
 method:CRainCloud::GetUserClassType	method	CRainCloud::GetUserClassType	include/Gruntz/RainCloud.h	0	ours			fits	f3d756d64f6d	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CRainCloud::HandleCollision	method	CRainCloud::HandleCollision	include/Gruntz/RainCloud.h	0	ours			fits	f3d756d64f6d	proven	jump table: 2 of 2 (was OnGruntContact)
 method:CRainCloud::Moving	method	CRainCloud::Moving	include/Gruntz/RainCloud.h	0	ours			fits	f3d756d64f6d	proven	jump table: 3 of 3 (was UpdateMovement)
-file:RandomAmbientSound.h	file	RandomAmbientSound.h	include/Gruntz/RandomAmbientSound.h	1	ours				1de97da4ec91	pending	
+file:RandomAmbientSound.h	file	RandomAmbientSound.h	include/Gruntz/RandomAmbientSound.h	1	ours				1de97da4ec91	keep	named after its class, which RTTI names
 class:CRandomAmbientSound	class	CRandomAmbientSound	include/Gruntz/RandomAmbientSound.h	10	rtti	RTTI class CRandomAmbientSound		fits	6250721f30e6	auto:rtti	
-field:CRandomAmbientSound::m_countdownMs	field	CRandomAmbientSound::m_countdownMs	include/Gruntz/RandomAmbientSound.h	5	ours				49da7485f6c2	pending	
-field:CRandomAmbientSound::m_playDuration	field	CRandomAmbientSound::m_playDuration	include/Gruntz/RandomAmbientSound.h	3	ours				49da7485f6c2	pending	
-field:CRandomAmbientSound::m_playPhase	field	CRandomAmbientSound::m_playPhase	include/Gruntz/RandomAmbientSound.h	5	ours				49da7485f6c2	pending	
-field:CRandomAmbientSound::m_silenceDuration	field	CRandomAmbientSound::m_silenceDuration	include/Gruntz/RandomAmbientSound.h	3	ours				49da7485f6c2	pending	
-method:CRandomAmbientSound::InitCycleTiming	method	CRandomAmbientSound::InitCycleTiming	include/Gruntz/RandomAmbientSound.h	2	ours			out	0df1762bd6cc	pending	
-method:CRandomAmbientSound::Update	method	CRandomAmbientSound::Update	include/Gruntz/RandomAmbientSound.h	0	ours			fits	0df1762bd6cc	pending	
+field:CRandomAmbientSound::m_countdownMs	field	CRandomAmbientSound::m_countdownMs	include/Gruntz/RandomAmbientSound.h	7	ours				49da7485f6c2	keep	time left of the phase
+field:CRandomAmbientSound::m_playDuration	field	CRandomAmbientSound::m_playDuration	include/Gruntz/RandomAmbientSound.h	3	ours				49da7485f6c2	keep	range of the playing phase
+field:CRandomAmbientSound::m_playPhase	field	CRandomAmbientSound::m_playPhase	include/Gruntz/RandomAmbientSound.h	5	ours				49da7485f6c2	keep	toggles each time the countdown ends
+field:CRandomAmbientSound::m_silenceDuration	field	CRandomAmbientSound::m_silenceDuration	include/Gruntz/RandomAmbientSound.h	3	ours				49da7485f6c2	keep	range of the silent phase
+method:CRandomAmbientSound::SetTimes	method	CRandomAmbientSound::SetTimes	include/Gruntz/RandomAmbientSound.h	2	ours			fits	0df1762bd6cc	keep	inferred: void (unsigned long x4) fits the jump table (0.99%); InitTimes does too
+method:CRandomAmbientSound::Update	method	CRandomAmbientSound::Update	include/Gruntz/RandomAmbientSound.h	0	ours			fits	0df1762bd6cc	proven	jump table: void Update(int, int, int) fits all three classes
 file:RandomRange.h	file	RandomRange.h	include/Gruntz/RandomRange.h	2	ours				8031ef6c9cc9	pending	
 file:Resolution.h	file	Resolution.h	include/Gruntz/Resolution.h	3	ours				f684beef15a0	pending	
 enum:Resolution	enum	Resolution	include/Gruntz/Resolution.h	12	ours				f5b809969a27	pending	
@@ -7900,7 +7909,7 @@ method:CSingleFrameMessage::BuildStateMap	method	CSingleFrameMessage::BuildState
 method:CSingleFrameMessage::GetUserClassType	method	CSingleFrameMessage::GetUserClassType	include/Gruntz/SingleFrameMessage.h	0	ours			fits	f878f1ac0cf7	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CSingleFrameMessage::ProcessState	method	CSingleFrameMessage::ProcessState	include/Gruntz/SingleFrameMessage.h	0	ours			fits	f878f1ac0cf7	proven	jump table: 52 of 52 logics (was FireActivation)
 method:CSingleFrameMessage::Wait	method	CSingleFrameMessage::Wait	include/Gruntz/SingleFrameMessage.h	1	ours			fits	f878f1ac0cf7	proven	jump table: 8 of 8, the candy and cycle animations wait in their one state (was AdvanceAnim)
-file:SortKeyLayer.h	file	SortKeyLayer.h	include/Gruntz/SortKeyLayer.h	23	ours				58057a273f97	pending	
+file:SortKeyLayer.h	file	SortKeyLayer.h	include/Gruntz/SortKeyLayer.h	24	ours				58057a273f97	pending	
 enumerator:SORTKEY_ACTION_AREA	enumerator	SORTKEY_ACTION_AREA	include/Gruntz/SortKeyLayer.h	1	ours				234a85640ac5	pending	
 enumerator:SORTKEY_ACTOR	enumerator	SORTKEY_ACTOR	include/Gruntz/SortKeyLayer.h	5	ours				234a85640ac5	pending	
 enumerator:SORTKEY_ACTOR_BEHIND	enumerator	SORTKEY_ACTOR_BEHIND	include/Gruntz/SortKeyLayer.h	8	ours				234a85640ac5	pending	
@@ -7913,7 +7922,7 @@ enumerator:SORTKEY_GRUNT_HUD	enumerator	SORTKEY_GRUNT_HUD	include/Gruntz/SortKey
 enumerator:SORTKEY_GRUNT_POWERUP	enumerator	SORTKEY_GRUNT_POWERUP	include/Gruntz/SortKeyLayer.h	2	ours				234a85640ac5	pending	
 enumerator:SORTKEY_GRUNT_PUDDLE	enumerator	SORTKEY_GRUNT_PUDDLE	include/Gruntz/SortKeyLayer.h	2	ours				234a85640ac5	pending	
 enumerator:SORTKEY_GRUNT_SELECTED	enumerator	SORTKEY_GRUNT_SELECTED	include/Gruntz/SortKeyLayer.h	2	ours				234a85640ac5	pending	
-enumerator:SORTKEY_GRUNT_VOICE	enumerator	SORTKEY_GRUNT_VOICE	include/Gruntz/SortKeyLayer.h	1	ours				234a85640ac5	pending	
+enumerator:SORTKEY_GRUNT_VOICE	enumerator	SORTKEY_GRUNT_VOICE	include/Gruntz/SortKeyLayer.h	2	ours				234a85640ac5	pending	
 enumerator:SORTKEY_INGAME_INFO	enumerator	SORTKEY_INGAME_INFO	include/Gruntz/SortKeyLayer.h	6	ours				234a85640ac5	pending	
 enumerator:SORTKEY_INGAME_INFO_FX	enumerator	SORTKEY_INGAME_INFO_FX	include/Gruntz/SortKeyLayer.h	1	ours				234a85640ac5	pending	
 enumerator:SORTKEY_KITCHEN_SLIME	enumerator	SORTKEY_KITCHEN_SLIME	include/Gruntz/SortKeyLayer.h	1	ours				234a85640ac5	pending	
@@ -8209,47 +8218,50 @@ method:CStaticHazard::ProcessState	method	CStaticHazard::ProcessState	include/Gr
 method:CStaticHazard::UpdateActiveState	method	CStaticHazard::UpdateActiveState	include/Gruntz/StaticHazard.h	1	ours			out	6dfdd25d3a11	keep	handler of act B, the active state
 file:StatsMgr.h	file	StatsMgr.h	include/Gruntz/StatsMgr.h	12	ours				07b6312e821d	keep	inferred: named after its class, which the jump table names (was GameStats.h)
 class:CStatsMgr	class	CStatsMgr	include/Gruntz/StatsMgr.h	36	ours			not judged: no destructor or default constructor has a jump	84133cf87b5c	proven	jump table: Term, Reset, Archive, SetLevel(int) and 17 more members (was CGameStats)
-field:CStatsMgr::m_coinsAvailable	field	CStatsMgr::m_coinsAvailable	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_coinsCollected	field	CStatsMgr::m_coinsCollected	include/Gruntz/StatsMgr.h	9	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_currentAreaComplete	field	CStatsMgr::m_currentAreaComplete	include/Gruntz/StatsMgr.h	8	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_cursePickupsByPlayer	field	CStatsMgr::m_cursePickupsByPlayer	include/Gruntz/StatsMgr.h	9	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_elapsedTimeMs	field	CStatsMgr::m_elapsedTimeMs	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_flagCapturesByPlayer	field	CStatsMgr::m_flagCapturesByPlayer	include/Gruntz/StatsMgr.h	8	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_gruntzExited	field	CStatsMgr::m_gruntzExited	include/Gruntz/StatsMgr.h	8	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_gruntzLost	field	CStatsMgr::m_gruntzLost	include/Gruntz/StatsMgr.h	8	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_gruntzSpawnedByPlayer	field	CStatsMgr::m_gruntzSpawnedByPlayer	include/Gruntz/StatsMgr.h	7	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_isCustomLevel	field	CStatsMgr::m_isCustomLevel	include/Gruntz/StatsMgr.h	7	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_killsByPlayer	field	CStatsMgr::m_killsByPlayer	include/Gruntz/StatsMgr.h	7	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_levelNumber	field	CStatsMgr::m_levelNumber	include/Gruntz/StatsMgr.h	24	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_levelRecords	field	CStatsMgr::m_levelRecords	include/Gruntz/StatsMgr.h	21	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_powerupzAvailable	field	CStatsMgr::m_powerupzAvailable	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_powerupzCollected	field	CStatsMgr::m_powerupzCollected	include/Gruntz/StatsMgr.h	9	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_secretsAvailable	field	CStatsMgr::m_secretsAvailable	include/Gruntz/StatsMgr.h	10	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_secretsFound	field	CStatsMgr::m_secretsFound	include/Gruntz/StatsMgr.h	10	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_timedPowerupPickupsByPlayer	field	CStatsMgr::m_timedPowerupPickupsByPlayer	include/Gruntz/StatsMgr.h	9	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_toolPickupsByPlayer	field	CStatsMgr::m_toolPickupsByPlayer	include/Gruntz/StatsMgr.h	10	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_toolzAvailable	field	CStatsMgr::m_toolzAvailable	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_toolzCollected	field	CStatsMgr::m_toolzCollected	include/Gruntz/StatsMgr.h	10	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_toyPickupsByPlayer	field	CStatsMgr::m_toyPickupsByPlayer	include/Gruntz/StatsMgr.h	10	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_toyzAvailable	field	CStatsMgr::m_toyzAvailable	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_toyzCollected	field	CStatsMgr::m_toyzCollected	include/Gruntz/StatsMgr.h	10	ours				5c4cf41db46b	pending	
-field:CStatsMgr::m_warpLetterFound	field	CStatsMgr::m_warpLetterFound	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	pending	
-global:g_zeroF	global	g_zeroF	include/Gruntz/StatsMgr.h	4	ours				68ad28bfe13c	pending	
-method:CStatsMgr::AddAvailableSecret	method	CStatsMgr::AddAvailableSecret	include/Gruntz/StatsMgr.h	2	ours			not judged: no retail address	9f589f61c47c	pending	
+enumerator:STATS_CURSE_COUNT	enumerator	STATS_CURSE_COUNT	include/Gruntz/StatsMgr.h	5	ours				7bcd83356bd8	keep	PICKUP_CURSEZ_FIRST to _LAST
+enumerator:STATS_TIMED_POWERUP_COUNT	enumerator	STATS_TIMED_POWERUP_COUNT	include/Gruntz/StatsMgr.h	5	ours				7bcd83356bd8	keep	PICKUP_TIMEDPOWERUP_FIRST to _LAST
+enumerator:STATS_TOOL_COUNT	enumerator	STATS_TOOL_COUNT	include/Gruntz/StatsMgr.h	5	ours				7bcd83356bd8	keep	PICKUP_EQUIPPABLE_FIRST to _LAST
+enumerator:STATS_TOY_COUNT	enumerator	STATS_TOY_COUNT	include/Gruntz/StatsMgr.h	5	ours				7bcd83356bd8	keep	PICKUP_TOYZ_FIRST to _LAST
+field:CStatsMgr::m_coinsAvailable	field	CStatsMgr::m_coinsAvailable	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	keep	the coins of the level
+field:CStatsMgr::m_coinsCollected	field	CStatsMgr::m_coinsCollected	include/Gruntz/StatsMgr.h	9	ours				5c4cf41db46b	keep	the coins found
+field:CStatsMgr::m_currentAreaComplete	field	CStatsMgr::m_currentAreaComplete	include/Gruntz/StatsMgr.h	8	ours				5c4cf41db46b	keep	SetLevel sets it when the four levels of the area are done
+field:CStatsMgr::m_cursePickupsByPlayer	field	CStatsMgr::m_cursePickupsByPlayer	include/Gruntz/StatsMgr.h	9	ours				5c4cf41db46b	keep	one count for each player and pickup; the booty screen shows the sums
+field:CStatsMgr::m_elapsedTimeMs	field	CStatsMgr::m_elapsedTimeMs	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	keep	playing time of the level
+field:CStatsMgr::m_flagCapturesByPlayer	field	CStatsMgr::m_flagCapturesByPlayer	include/Gruntz/StatsMgr.h	8	ours				5c4cf41db46b	keep	who captured whose flag
+field:CStatsMgr::m_gruntzExited	field	CStatsMgr::m_gruntzExited	include/Gruntz/StatsMgr.h	8	ours				5c4cf41db46b	keep	gruntz that reached the exit
+field:CStatsMgr::m_gruntzLost	field	CStatsMgr::m_gruntzLost	include/Gruntz/StatsMgr.h	8	ours				5c4cf41db46b	keep	GetDeathzArea (proven) sums it
+field:CStatsMgr::m_gruntzSpawnedByPlayer	field	CStatsMgr::m_gruntzSpawnedByPlayer	include/Gruntz/StatsMgr.h	7	ours				5c4cf41db46b	keep	AddGrunt counts here
+field:CStatsMgr::m_isCustomLevel	field	CStatsMgr::m_isCustomLevel	include/Gruntz/StatsMgr.h	7	ours				5c4cf41db46b	keep	a level that is not of the game
+field:CStatsMgr::m_killsByPlayer	field	CStatsMgr::m_killsByPlayer	include/Gruntz/StatsMgr.h	7	ours				5c4cf41db46b	keep	IncreaseKillz and GetKillz (proven)
+field:CStatsMgr::m_levelNumber	field	CStatsMgr::m_levelNumber	include/Gruntz/StatsMgr.h	24	ours				5c4cf41db46b	keep	SetLevel (proven) sets it
+field:CStatsMgr::m_levelRecords	field	CStatsMgr::m_levelRecords	include/Gruntz/StatsMgr.h	21	ours				5c4cf41db46b	keep	one QuestLevelStats for each level, in the saved game
+field:CStatsMgr::m_powerupzAvailable	field	CStatsMgr::m_powerupzAvailable	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	keep	GetPossiblePowerupzArea (proven) sums it
+field:CStatsMgr::m_powerupzCollected	field	CStatsMgr::m_powerupzCollected	include/Gruntz/StatsMgr.h	9	ours				5c4cf41db46b	keep	GetPowerupzArea (proven) sums it
+field:CStatsMgr::m_secretsAvailable	field	CStatsMgr::m_secretsAvailable	include/Gruntz/StatsMgr.h	10	ours				5c4cf41db46b	keep	GetPossibleSecretzArea (proven) sums it
+field:CStatsMgr::m_secretsFound	field	CStatsMgr::m_secretsFound	include/Gruntz/StatsMgr.h	10	ours				5c4cf41db46b	keep	GetSecretzArea (proven) sums it
+field:CStatsMgr::m_timedPowerupPickupsByPlayer	field	CStatsMgr::m_timedPowerupPickupsByPlayer	include/Gruntz/StatsMgr.h	9	ours				5c4cf41db46b	keep	one count for each player and pickup; the booty screen shows the sums
+field:CStatsMgr::m_toolPickupsByPlayer	field	CStatsMgr::m_toolPickupsByPlayer	include/Gruntz/StatsMgr.h	9	ours				5c4cf41db46b	keep	one count for each player and pickup; the booty screen shows the sums
+field:CStatsMgr::m_toolzAvailable	field	CStatsMgr::m_toolzAvailable	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	keep	GetPossibleToolzArea (proven) sums it
+field:CStatsMgr::m_toolzCollected	field	CStatsMgr::m_toolzCollected	include/Gruntz/StatsMgr.h	10	ours				5c4cf41db46b	keep	GetToolzArea (proven) sums it
+field:CStatsMgr::m_toyPickupsByPlayer	field	CStatsMgr::m_toyPickupsByPlayer	include/Gruntz/StatsMgr.h	9	ours				5c4cf41db46b	keep	one count for each player and pickup; the booty screen shows the sums
+field:CStatsMgr::m_toyzAvailable	field	CStatsMgr::m_toyzAvailable	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	keep	GetPossibleToyzArea (proven) sums it
+field:CStatsMgr::m_toyzCollected	field	CStatsMgr::m_toyzCollected	include/Gruntz/StatsMgr.h	10	ours				5c4cf41db46b	keep	GetToyzArea (proven) sums it
+field:CStatsMgr::m_warpLetterFound	field	CStatsMgr::m_warpLetterFound	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	keep	GotWarpLetter (proven) reads it
+method:CStatsMgr::AddAvailableSecret	method	CStatsMgr::AddAvailableSecret	include/Gruntz/StatsMgr.h	2	ours			not judged: no retail address	9f589f61c47c	keep	one more secret of the level; an inline two units use
 method:CStatsMgr::Archive	method	CStatsMgr::Archive	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: common to the managers (was Serialize)
-method:CStatsMgr::ClearFlagCaptures	method	CStatsMgr::ClearFlagCaptures	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	pending	
-method:CStatsMgr::CountAllFlagCaptures	method	CStatsMgr::CountAllFlagCaptures	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	pending	
-method:CStatsMgr::CurrentAreaCoinRatio	method	CStatsMgr::CurrentAreaCoinRatio	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	pending	
+method:CStatsMgr::ClearFlagCaptures	method	CStatsMgr::ClearFlagCaptures	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	keep	ours; the four of the captured flags are out of the jump table; no noun of 130 fits all four
+method:CStatsMgr::CountAllFlagCaptures	method	CStatsMgr::CountAllFlagCaptures	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	keep	ours; the four of the captured flags are out of the jump table; no noun of 130 fits all four
+method:CStatsMgr::CurrentAreaCoinRatio	method	CStatsMgr::CurrentAreaCoinRatio	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	keep	ours: coins collected over coins available of the area; out of the jump table, 13000 names tried (float GetAreaCoinPercentage() fits, lead)
 method:CStatsMgr::GetCoinzArea	method	CStatsMgr::GetCoinzArea	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: 5 of 5, one pattern (was SumCoinsCollectedForCurrentArea)
-method:CStatsMgr::GetCursePickupCounts	method	CStatsMgr::GetCursePickupCounts	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
+method:CStatsMgr::GetCursePickupCounts	method	CStatsMgr::GetCursePickupCounts	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	keep	a player's row of m_cursePickupsByPlayer
 method:CStatsMgr::GetDeathzArea	method	CStatsMgr::GetDeathzArea	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: the same pattern (was SumGruntzLostForCurrentArea)
-method:CStatsMgr::GetFlagCapture	method	CStatsMgr::GetFlagCapture	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	pending	
+method:CStatsMgr::GetFlagCapture	method	CStatsMgr::GetFlagCapture	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	keep	ours; the four of the captured flags are out of the jump table; no noun of 130 fits all four
 method:CStatsMgr::GetKillz	method	CStatsMgr::GetKillz	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: two functions, one wording (was CountKillsForPlayer)
-method:CStatsMgr::GetLevelNumber	method	CStatsMgr::GetLevelNumber	include/Gruntz/StatsMgr.h	16	ours			not judged: no retail address	9f589f61c47c	pending	
-method:CStatsMgr::GetMostCollectedCurse	method	CStatsMgr::GetMostCollectedCurse	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
-method:CStatsMgr::GetMostCollectedTimedPowerup	method	CStatsMgr::GetMostCollectedTimedPowerup	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
-method:CStatsMgr::GetMostCollectedTool	method	CStatsMgr::GetMostCollectedTool	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
-method:CStatsMgr::GetMostCollectedToy	method	CStatsMgr::GetMostCollectedToy	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
+method:CStatsMgr::GetLevelNumber	method	CStatsMgr::GetLevelNumber	include/Gruntz/StatsMgr.h	16	ours			not judged: no retail address	9f589f61c47c	keep	reads m_levelNumber
+method:CStatsMgr::GetMostCollectedCurse	method	CStatsMgr::GetMostCollectedCurse	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	keep	the index of the largest count of a player, as a pickup
+method:CStatsMgr::GetMostCollectedTimedPowerup	method	CStatsMgr::GetMostCollectedTimedPowerup	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	keep	the index of the largest count of a player, as a pickup
+method:CStatsMgr::GetMostCollectedTool	method	CStatsMgr::GetMostCollectedTool	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	keep	the index of the largest count of a player, as a pickup
+method:CStatsMgr::GetMostCollectedToy	method	CStatsMgr::GetMostCollectedToy	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	keep	the index of the largest count of a player, as a pickup
 method:CStatsMgr::GetPossibleCoinzArea	method	CStatsMgr::GetPossibleCoinzArea	include/Gruntz/StatsMgr.h	2	ours			fits	9f589f61c47c	proven	jump table: 5 of 5, one pattern (was SumCoinsAvailableForCurrentArea)
 method:CStatsMgr::GetPossiblePowerupzArea	method	CStatsMgr::GetPossiblePowerupzArea	include/Gruntz/StatsMgr.h	2	ours			fits	9f589f61c47c	proven	jump table: 5 of 5, one pattern (was SumPowerupzAvailableForCurrentArea)
 method:CStatsMgr::GetPossibleSecretzArea	method	CStatsMgr::GetPossibleSecretzArea	include/Gruntz/StatsMgr.h	2	ours			fits	9f589f61c47c	proven	jump table: 5 of 5, one pattern (was SumSecretsAvailableForCurrentArea)
@@ -8257,27 +8269,31 @@ method:CStatsMgr::GetPossibleToolzArea	method	CStatsMgr::GetPossibleToolzArea	in
 method:CStatsMgr::GetPossibleToyzArea	method	CStatsMgr::GetPossibleToyzArea	include/Gruntz/StatsMgr.h	2	ours			fits	9f589f61c47c	proven	jump table: 5 of 5, one pattern (was SumToyzAvailableForCurrentArea)
 method:CStatsMgr::GetPowerupzArea	method	CStatsMgr::GetPowerupzArea	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: 5 of 5, one pattern (was SumPowerupzCollectedForCurrentArea)
 method:CStatsMgr::GetSecretzArea	method	CStatsMgr::GetSecretzArea	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: 5 of 5, one pattern (was SumSecretsFoundForCurrentArea)
-method:CStatsMgr::GetTimedPowerupPickupCounts	method	CStatsMgr::GetTimedPowerupPickupCounts	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
-method:CStatsMgr::GetToolPickupCounts	method	CStatsMgr::GetToolPickupCounts	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
+method:CStatsMgr::GetTimedPowerupPickupCounts	method	CStatsMgr::GetTimedPowerupPickupCounts	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	keep	a player's row of m_timedPowerupPickupsByPlayer
+method:CStatsMgr::GetToolPickupCounts	method	CStatsMgr::GetToolPickupCounts	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	keep	a player's row of m_toolPickupsByPlayer
 method:CStatsMgr::GetToolzArea	method	CStatsMgr::GetToolzArea	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: 5 of 5, one pattern (was SumToolzCollectedForCurrentArea)
-method:CStatsMgr::GetToyPickupCounts	method	CStatsMgr::GetToyPickupCounts	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
+method:CStatsMgr::GetToyPickupCounts	method	CStatsMgr::GetToyPickupCounts	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	keep	a player's row of m_toyPickupsByPlayer
 method:CStatsMgr::GetToyzArea	method	CStatsMgr::GetToyzArea	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: 5 of 5, one pattern (was SumToyzCollectedForCurrentArea)
 method:CStatsMgr::GotAllWarpLetters	method	CStatsMgr::GotAllWarpLetters	include/Gruntz/StatsMgr.h	3	ours			fits	9f589f61c47c	proven	jump table: two functions, one wording (was CurrentAreaHasAllWarpLetters)
 method:CStatsMgr::GotWarpLetter	method	CStatsMgr::GotWarpLetter	include/Gruntz/StatsMgr.h	4	ours			fits	9f589f61c47c	proven	jump table: two functions, one wording (was CurrentAreaHasWarpLetter)
 method:CStatsMgr::IncreaseKillz	method	CStatsMgr::IncreaseKillz	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	keep	inferred: jump table: with `ResetKillz` and `GetKillz` (was RecordKill)
-method:CStatsMgr::IsCurrentAreaComplete	method	CStatsMgr::IsCurrentAreaComplete	include/Gruntz/StatsMgr.h	26	ours			not judged: no retail address	9f589f61c47c	pending	
-method:CStatsMgr::IsCustomLevel	method	CStatsMgr::IsCustomLevel	include/Gruntz/StatsMgr.h	6	ours			not judged: no retail address	9f589f61c47c	pending	
+method:CStatsMgr::Init	method	CStatsMgr::Init	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	keep	inferred: takes what the class needs, returns true, stands in front of the proven Term as in the other managers; the struct's name is not known, so the jump table cannot test it
+method:CStatsMgr::IsCurrentAreaComplete	method	CStatsMgr::IsCurrentAreaComplete	include/Gruntz/StatsMgr.h	26	ours			not judged: no retail address	9f589f61c47c	keep	reads m_currentAreaComplete
+method:CStatsMgr::IsCustomLevel	method	CStatsMgr::IsCustomLevel	include/Gruntz/StatsMgr.h	6	ours			not judged: no retail address	9f589f61c47c	keep	reads m_isCustomLevel
 method:CStatsMgr::IsGamePerfect	method	CStatsMgr::IsGamePerfect	include/Gruntz/StatsMgr.h	2	ours			fits	9f589f61c47c	proven	jump table: two functions, one wording (was IsCampaignPerfect)
 method:CStatsMgr::IsLevelPerfect	method	CStatsMgr::IsLevelPerfect	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: two functions, one wording (was IsCurrentLevelPerfect)
-method:CStatsMgr::RecordFlagCapture	method	CStatsMgr::RecordFlagCapture	include/Gruntz/StatsMgr.h	2	ours			out	9f589f61c47c	pending	
-method:CStatsMgr::RecordSecretFound	method	CStatsMgr::RecordSecretFound	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
+method:CStatsMgr::RecordCursePickup	method	CStatsMgr::RecordCursePickup	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	keep	inferred inline: BeginPickupAnimation is exact with the four
+method:CStatsMgr::RecordFlagCapture	method	CStatsMgr::RecordFlagCapture	include/Gruntz/StatsMgr.h	2	ours			out	9f589f61c47c	keep	ours; the four of the captured flags are out of the jump table; no noun of 130 fits all four
+method:CStatsMgr::RecordSecretFound	method	CStatsMgr::RecordSecretFound	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	keep	one more secret found
+method:CStatsMgr::RecordTimedPowerupPickup	method	CStatsMgr::RecordTimedPowerupPickup	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	keep	inferred inline: BeginPickupAnimation is exact with the four
+method:CStatsMgr::RecordToolPickup	method	CStatsMgr::RecordToolPickup	include/Gruntz/StatsMgr.h	2	ours			not judged: no retail address	9f589f61c47c	keep	inferred inline: BeginPickupAnimation is exact with the four
+method:CStatsMgr::RecordToyPickup	method	CStatsMgr::RecordToyPickup	include/Gruntz/StatsMgr.h	2	ours			not judged: no retail address	9f589f61c47c	keep	inferred inline: BeginPickupAnimation is exact with the four
 method:CStatsMgr::Reset	method	CStatsMgr::Reset	include/Gruntz/StatsMgr.h	4	ours			fits	9f589f61c47c	proven	jump table: common to the managers
 method:CStatsMgr::ResetKillz	method	CStatsMgr::ResetKillz	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: two functions, one wording (was ClearKills)
-method:CStatsMgr::ResetWithLevelRecords	method	CStatsMgr::ResetWithLevelRecords	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	pending	
-method:CStatsMgr::SetCustomLevel	method	CStatsMgr::SetCustomLevel	include/Gruntz/StatsMgr.h	2	ours			not judged: no retail address	9f589f61c47c	pending	
+method:CStatsMgr::SetCustomLevel	method	CStatsMgr::SetCustomLevel	include/Gruntz/StatsMgr.h	2	ours			not judged: no retail address	9f589f61c47c	keep	sets m_isCustomLevel
 method:CStatsMgr::SetLevel	method	CStatsMgr::SetLevel	include/Gruntz/StatsMgr.h	3	ours			fits	9f589f61c47c	proven	jump table: six slots of `CStatsMgr` (was SetLevelNumber)
-method:CStatsMgr::SumElapsedTimeForCurrentArea	method	CStatsMgr::SumElapsedTimeForCurrentArea	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	pending	
-method:CStatsMgr::SumGruntzExitedForCurrentArea	method	CStatsMgr::SumGruntzExitedForCurrentArea	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	pending	
+method:CStatsMgr::SumElapsedTimeForCurrentArea	method	CStatsMgr::SumElapsedTimeForCurrentArea	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	keep	ours; out of the jump table (int GetCompletionTimeArea() fits, lead)
+method:CStatsMgr::SumGruntzExitedForCurrentArea	method	CStatsMgr::SumGruntzExitedForCurrentArea	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	keep	ours; out of the jump table, 1600 names tried
 method:CStatsMgr::Term	method	CStatsMgr::Term	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: the nine common functions; the destructor is inline and calls it (was ~CGameStats)
 method:CStatsMgr::UpdateLevelStats	method	CStatsMgr::UpdateLevelStats	include/Gruntz/StatsMgr.h	2	ours			fits	9f589f61c47c	keep	inferred: jump table: the class is `CStatsMgr` (was UpdateLevelRecord)
 file:StatusBarDock.h	file	StatusBarDock.h	include/Gruntz/StatusBarDock.h	45	ours				14549a487eee	pending	
@@ -9187,32 +9203,76 @@ enumerator:VOICE_WARLORDZSINGLEPLAYER_JOY	enumerator	VOICE_WARLORDZSINGLEPLAYER_
 enumerator:VOICE_WARLORDZSINGLEPLAYER_PANIC	enumerator	VOICE_WARLORDZSINGLEPLAYER_PANIC	include/Gruntz/VoiceGroupId.h	2	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 file:VoiceMgr.h	file	VoiceMgr.h	include/Gruntz/VoiceMgr.h	33	ours				3d25676c23f3	keep	inferred: named after its class, which the jump table names (was VoiceManager.h)
 class:CVoiceMgr	class	CVoiceMgr	include/Gruntz/VoiceMgr.h	22	ours			fits	256defc07d6f	proven	jump table: destructor, Init(CGruntzMgr*), Term, Reset and five more
-enumerator:VOICE_CUES_PER_BAND	enumerator	VOICE_CUES_PER_BAND	include/Gruntz/VoiceMgr.h	35	ours				5f704a9b80ca	pending	
-field:CVoiceMgr::m_game	field	CVoiceMgr::m_game	include/Gruntz/VoiceMgr.h	6	ours				b0c4ffae092e	pending	
-field:CVoiceMgr::m_indicators	field	CVoiceMgr::m_indicators	include/Gruntz/VoiceMgr.h	27	ours				b0c4ffae092e	pending	
-field:CVoiceMgr::m_streamVoices	field	CVoiceMgr::m_streamVoices	include/Gruntz/VoiceMgr.h	51	ours				b0c4ffae092e	pending	
-field:CVoiceMgr::m_voiceGroups	field	CVoiceMgr::m_voiceGroups	include/Gruntz/VoiceMgr.h	8	ours				b0c4ffae092e	pending	
-field:CVoiceMgr::m_voiceVolume	field	CVoiceMgr::m_voiceVolume	include/Gruntz/VoiceMgr.h	6	ours				b0c4ffae092e	pending	
-field:CVoiceMgr::m_world	field	CVoiceMgr::m_world	include/Gruntz/VoiceMgr.h	14	ours				b0c4ffae092e	pending	
-macro:CLEAR_VOICE_INDICATORS	macro	CLEAR_VOICE_INDICATORS	include/Gruntz/VoiceMgr.h	3	ours				9f77db96d998	pending	
+enumerator:VOICES_BABYWALKER	enumerator	VOICES_BABYWALKER	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_BEACHBALL	enumerator	VOICES_BEACHBALL	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_BIGWHEEL	enumerator	VOICES_BIGWHEEL	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_BOMB	enumerator	VOICES_BOMB	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_BOOMERANG	enumerator	VOICES_BOOMERANG	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_BRICK	enumerator	VOICES_BRICK	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_CLUB	enumerator	VOICES_CLUB	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_GAUNTLETZ	enumerator	VOICES_GAUNTLETZ	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_GLOVEZ	enumerator	VOICES_GLOVEZ	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_GOKART	enumerator	VOICES_GOKART	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_GOOBER	enumerator	VOICES_GOOBER	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_GRAVITYBOOTZ	enumerator	VOICES_GRAVITYBOOTZ	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_GUNHAT	enumerator	VOICES_GUNHAT	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_HAREKRISHNA	enumerator	VOICES_HAREKRISHNA	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_JACKINTHEBOX	enumerator	VOICES_JACKINTHEBOX	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_JUMPROPE	enumerator	VOICES_JUMPROPE	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_NERFGUN	enumerator	VOICES_NERFGUN	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_NORMALGRUNT	enumerator	VOICES_NORMALGRUNT	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; the order is alphabetical, and VOICE_NORMALGRUNT_WALK of the attributes file is its ninth
+enumerator:VOICES_POGOSTICK	enumerator	VOICES_POGOSTICK	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_REAPER	enumerator	VOICES_REAPER	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_ROCK	enumerator	VOICES_ROCK	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_SCROLL	enumerator	VOICES_SCROLL	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_SHIELD	enumerator	VOICES_SHIELD	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_SHOVEL	enumerator	VOICES_SHOVEL	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_SPRING	enumerator	VOICES_SPRING	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_SPY	enumerator	VOICES_SPY	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_SQUEAKTOY	enumerator	VOICES_SQUEAKTOY	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_SWORD	enumerator	VOICES_SWORD	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_TIMEBOMB	enumerator	VOICES_TIMEBOMB	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_TOOB	enumerator	VOICES_TOOB	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_TOOBWATER	enumerator	VOICES_TOOBWATER	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_WAND	enumerator	VOICES_WAND	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_WARPSTONE	enumerator	VOICES_WARPSTONE	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_WELDER	enumerator	VOICES_WELDER	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_WINGZ	enumerator	VOICES_WINGZ	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICES_YOYO	enumerator	VOICES_YOYO	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+enumerator:VOICE_ANY_VARIANT	enumerator	VOICE_ANY_VARIANT	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	SelectVoiceVariant picks at random
+enumerator:VOICE_DEFAULT_PERCENT	enumerator	VOICE_DEFAULT_PERCENT	include/Gruntz/VoiceMgr.h	5	ours				5f704a9b80ca	keep	the attributes file gives the chance (Per, GruntPercent)
+enumerator:VOICE_DEFAULT_PRIORITY	enumerator	VOICE_DEFAULT_PRIORITY	include/Gruntz/VoiceMgr.h	5	ours				5f704a9b80ca	keep	the attributes file gives the priority (Pri, GruntPriority)
+enumerator:VOICE_GROUPS_PER_GRUNT	enumerator	VOICE_GROUPS_PER_GRUNT	include/Gruntz/VoiceMgr.h	36	ours				5f704a9b80ca	keep	sections SG<n> come in twenties, one for each kind of grunt
+enumerator:VOICE_GROUP_COUNT	enumerator	VOICE_GROUP_COUNT	include/Gruntz/VoiceMgr.h	2	ours				5f704a9b80ca	keep	the sections SG1 to SG1199 are read
+enumerator:VOICE_SLOT_COUNT	enumerator	VOICE_SLOT_COUNT	include/Gruntz/VoiceMgr.h	9	ours				5f704a9b80ca	keep	two voices at once: sprites and streams
+enumerator:VOICE_STREAM_BUFFER_BYTES	enumerator	VOICE_STREAM_BUFFER_BYTES	include/Gruntz/VoiceMgr.h	3	ours				5f704a9b80ca	keep	second argument of OpenStream
+enumerator:VOICE_STREAM_REFILL_BYTES	enumerator	VOICE_STREAM_REFILL_BYTES	include/Gruntz/VoiceMgr.h	3	ours				5f704a9b80ca	keep	third argument of OpenStream
+field:CVoiceMgr::m_game	field	CVoiceMgr::m_game	include/Gruntz/VoiceMgr.h	6	ours				b0c4ffae092e	keep	the CGruntzMgr given to Init
+field:CVoiceMgr::m_streamVoices	field	CVoiceMgr::m_streamVoices	include/Gruntz/VoiceMgr.h	53	ours				b0c4ffae092e	keep	the two StreamVoices
+field:CVoiceMgr::m_voiceGroups	field	CVoiceMgr::m_voiceGroups	include/Gruntz/VoiceMgr.h	8	ours				b0c4ffae092e	keep	one CSetList for each section SG<n>
+field:CVoiceMgr::m_voiceSprites	field	CVoiceMgr::m_voiceSprites	include/Gruntz/VoiceMgr.h	43	ours				b0c4ffae092e	keep	AddVoiceSprites and ClearVoiceSprites (proven) fill and clear it
+field:CVoiceMgr::m_voiceVolume	field	CVoiceMgr::m_voiceVolume	include/Gruntz/VoiceMgr.h	6	ours				b0c4ffae092e	keep	the setting Voice Volume
+field:CVoiceMgr::m_world	field	CVoiceMgr::m_world	include/Gruntz/VoiceMgr.h	14	ours				b0c4ffae092e	keep	the CWap of the game
 method:CVoiceMgr::AddVoiceSprites	method	CVoiceMgr::AddVoiceSprites	include/Gruntz/VoiceMgr.h	3	ours			fits	47b56df189ce	proven	jump table: with `ClearVoiceSprites` (was CreateVoiceIndicators)
-method:CVoiceMgr::BuildVoiceGroup	method	CVoiceMgr::BuildVoiceGroup	include/Gruntz/VoiceMgr.h	1	ours			out	47b56df189ce	pending	
-method:CVoiceMgr::BuildVoiceGroups	method	CVoiceMgr::BuildVoiceGroups	include/Gruntz/VoiceMgr.h	1	ours			out	47b56df189ce	pending	
+method:CVoiceMgr::BuildVoiceGroup	method	CVoiceMgr::BuildVoiceGroup	include/Gruntz/VoiceMgr.h	1	ours			out	47b56df189ce	keep	ours; reads one section SG<n>; out of the jump table, 22000 names tried
+method:CVoiceMgr::BuildVoiceGroups	method	CVoiceMgr::BuildVoiceGroups	include/Gruntz/VoiceMgr.h	1	ours			out	47b56df189ce	keep	ours; fits the jump table as a protected member (0.92%), which one slot does not prove
 method:CVoiceMgr::ClearVoiceSprites	method	CVoiceMgr::ClearVoiceSprites	include/Gruntz/VoiceMgr.h	5	ours			fits	47b56df189ce	proven	jump table: with `AddVoiceSprites` (was ClearVoiceIndicatorSlots)
-method:CVoiceMgr::GetVoiceGroup	method	CVoiceMgr::GetVoiceGroup	include/Gruntz/VoiceMgr.h	3	ours			not judged: no retail address	47b56df189ce	pending	
+method:CVoiceMgr::GetVoiceGroup	method	CVoiceMgr::GetVoiceGroup	include/Gruntz/VoiceMgr.h	3	ours			not judged: no retail address	47b56df189ce	keep	the typed element of m_voiceGroups
 method:CVoiceMgr::Init	method	CVoiceMgr::Init	include/Gruntz/VoiceMgr.h	1	ours			fits	47b56df189ce	proven	jump table: common to the managers
 method:CVoiceMgr::IsAnyVoicePlaying	method	CVoiceMgr::IsAnyVoicePlaying	include/Gruntz/VoiceMgr.h	0	ours			fits	47b56df189ce	proven	jump table: our own name, with `IsVoicePlaying`
-method:CVoiceMgr::IsVoiceEnabled	method	CVoiceMgr::IsVoiceEnabled	include/Gruntz/VoiceMgr.h	3	ours			out	47b56df189ce	pending	
+method:CVoiceMgr::IsVoiceEnabled	method	CVoiceMgr::IsVoiceEnabled	include/Gruntz/VoiceMgr.h	3	ours			out	47b56df189ce	keep	ours; asks the game the same question; out of the jump table, 2100 names tried
 method:CVoiceMgr::IsVoicePlaying	method	CVoiceMgr::IsVoicePlaying	include/Gruntz/VoiceMgr.h	0	ours			fits	47b56df189ce	proven	jump table: with `IsAnyVoicePlaying` (was IsVoiceSlotPlaying)
 method:CVoiceMgr::PlayGruntVoice	method	CVoiceMgr::PlayGruntVoice	include/Gruntz/VoiceMgr.h	20	ours			fits	47b56df189ce	keep	inferred: jump table: likely (was PlayGruntVoiceCue)
-method:CVoiceMgr::PlayVoice	method	CVoiceMgr::PlayVoice	include/Gruntz/VoiceMgr.h	94	ours			out	47b56df189ce	pending	
+method:CVoiceMgr::PlayVoice	method	CVoiceMgr::PlayVoice	include/Gruntz/VoiceMgr.h	86	ours			out	47b56df189ce	keep	ours; out of the jump table, 11000 names tried
+method:CVoiceMgr::PlayWarlordVoice	method	CVoiceMgr::PlayWarlordVoice	include/Gruntz/VoiceMgr.h	8	ours			fits	47b56df189ce	keep	inferred: int (unsigned long, int, int, int, int) fits the jump table (0.69%); the pair of PlayGruntVoice, and every caller is a warlord
 method:CVoiceMgr::Reset	method	CVoiceMgr::Reset	include/Gruntz/VoiceMgr.h	0	ours			fits	47b56df189ce	proven	jump table: common to the managers (was ResetVoiceSelections)
-method:CVoiceMgr::ResolveGruntVoiceGroup	method	CVoiceMgr::ResolveGruntVoiceGroup	include/Gruntz/VoiceMgr.h	1	ours			out	47b56df189ce	pending	
-method:CVoiceMgr::SelectVoiceVariant	method	CVoiceMgr::SelectVoiceVariant	include/Gruntz/VoiceMgr.h	3	ours			out	47b56df189ce	pending	
-method:CVoiceMgr::SetVolume	method	CVoiceMgr::SetVolume	include/Gruntz/VoiceMgr.h	2	ours			not judged: no retail address	47b56df189ce	pending	
+method:CVoiceMgr::ResolveGruntVoiceGroup	method	CVoiceMgr::ResolveGruntVoiceGroup	include/Gruntz/VoiceMgr.h	1	ours			out	47b56df189ce	keep	ours; out of the jump table, 20000 names tried
+method:CVoiceMgr::SelectVoiceVariant	method	CVoiceMgr::SelectVoiceVariant	include/Gruntz/VoiceMgr.h	3	ours			out	47b56df189ce	keep	ours; out of the jump table, 81000 names tried
+method:CVoiceMgr::SetVolume	method	CVoiceMgr::SetVolume	include/Gruntz/VoiceMgr.h	2	ours			not judged: no retail address	47b56df189ce	keep	sets m_voiceVolume
 method:CVoiceMgr::StopAll	method	CVoiceMgr::StopAll	include/Gruntz/VoiceMgr.h	14	ours			fits	47b56df189ce	keep	inferred: jump table: likely (was PauseAllVoices)
-method:CVoiceMgr::StopVoice	method	CVoiceMgr::StopVoice	include/Gruntz/VoiceMgr.h	8	ours			out	47b56df189ce	pending	
+method:CVoiceMgr::StopVoice	method	CVoiceMgr::StopVoice	include/Gruntz/VoiceMgr.h	8	ours			out	47b56df189ce	keep	ours; out of the jump table, 2600 names tried
 method:CVoiceMgr::Term	method	CVoiceMgr::Term	include/Gruntz/VoiceMgr.h	1	ours			fits	47b56df189ce	proven	jump table: common to the managers (was Clear)
+method:CVoiceMgr::UnusedVoiceQuery	method	CVoiceMgr::UnusedVoiceQuery	include/Gruntz/VoiceMgr.h	0	ours			out	47b56df189ce	keep	dead in retail; not an overload of SelectVoiceVariant: no name fits both slots with one result type
 file:VoiceTrigger.h	file	VoiceTrigger.h	include/Gruntz/VoiceTrigger.h	4	ours				fc8820f4356a	pending	
 class:CVoiceTrigger	class	CVoiceTrigger	include/Gruntz/VoiceTrigger.h	11	rtti	RTTI class CVoiceTrigger		fits	96693adf2f8a	auto:rtti	
 global:CVoiceTrigger::m_stateMap	global	CVoiceTrigger::m_stateMap	include/Gruntz/VoiceTrigger.h	1	ours				abe7d65bd46e	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CVoiceTrigger>::s_table)
@@ -9527,15 +9587,15 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours				
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours				d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours				d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	238	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	2857	ours				384d2ce2574b	pending	
-typedef:i16	typedef	i16	include/Ints.h	59	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	11977	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	2908	ours				384d2ce2574b	pending	
+typedef:i16	typedef	i16	include/Ints.h	53	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	11893	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	14	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours				384d2ce2574b	pending	
-typedef:u16	typedef	u16	include/Ints.h	566	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1381	ours				384d2ce2574b	pending	
+typedef:u16	typedef	u16	include/Ints.h	581	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1375	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
-typedef:u8	typedef	u8	include/Ints.h	839	ours				384d2ce2574b	pending	
+typedef:u8	typedef	u8	include/Ints.h	870	ours				384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	90	ours				96f42def7bbf	pending	
 class:CArchiver	class	CArchiver	include/Io/FileMem.h	333	ours			not judged: no destructor or default constructor has a jump	00744439eeba	proven	jump table: 125 slots, every Archive, Save and Load
 class:CFileMem	class	CFileMem	include/Io/FileMem.h	9	ours			not judged: no destructor or default constructor has a jump	00744439eeba	pending	
@@ -10416,7 +10476,7 @@ method:CRezTypeHashTable::HashFunc	method	CRezTypeHashTable::HashFunc	include/Re
 method:CRezTypeHashTable::Insert	method	CRezTypeHashTable::Insert	include/RezMgr/rezhash.h	1	lineage	avp2-rezmgr-rezhash-h		not judged: no retail address	1511172ceed2	auto:lineage	
 file:rezmgr.h	file	rezmgr.h	include/RezMgr/rezmgr.h	164	lineage	avp2-rezmgr-rezmgr-h			2aa59e5dfefb	auto:lineage	
 class:CRezDir	class	CRezDir	include/RezMgr/rezmgr.h	211	string	word in: CRezDir::Load Failed! (File is not sorted!)		not judged: no destructor or default constructor has a jump	9571030b1d05	pending	
-class:CRezItm	class	CRezItm	include/RezMgr/rezmgr.h	154	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
+class:CRezItm	class	CRezItm	include/RezMgr/rezmgr.h	152	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
 class:CRezMgr	class	CRezMgr	include/RezMgr/rezmgr.h	57	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
 class:CRezMgr::CRezItmChunk	class	CRezMgr::CRezItmChunk	include/RezMgr/rezmgr.h	7	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
 class:CRezMgr::CRezItmChunkList	class	CRezMgr::CRezItmChunkList	include/RezMgr/rezmgr.h	1	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
@@ -10658,18 +10718,16 @@ file:MillisPer.h	file	MillisPer.h	include/Utils/MillisPer.h	141	ours				fa20f317
 enumerator:MILLIS_PER_HOUR	enumerator	MILLIS_PER_HOUR	include/Utils/MillisPer.h	0	ours				da15d7d545d2	pending	
 enumerator:MILLIS_PER_MINUTE	enumerator	MILLIS_PER_MINUTE	include/Utils/MillisPer.h	5	ours				da15d7d545d2	pending	
 enumerator:MILLIS_PER_SECOND	enumerator	MILLIS_PER_SECOND	include/Utils/MillisPer.h	16	ours				da15d7d545d2	pending	
-file:PackedReadWrite.h	file	PackedReadWrite.h	include/Utils/PackedReadWrite.h	2	ours				ddd402666e78	pending	
-function:PeekI16	function	PeekI16	include/Utils/PackedReadWrite.h	5	ours			not judged: no retail address	599797c6d4d3	pending	
-function:PeekI32	function	PeekI32	include/Utils/PackedReadWrite.h	3	ours			not judged: no retail address	599797c6d4d3	pending	
-function:PokeI16	function	PokeI16	include/Utils/PackedReadWrite.h	5	ours			not judged: no retail address	599797c6d4d3	pending	
-function:ReadPackedDWORD	function	ReadPackedDWORD	include/Utils/PackedReadWrite.h	0	ours			not judged: no retail address	599797c6d4d3	pending	
+file:PackedReadWrite.h	file	PackedReadWrite.h	include/Utils/PackedReadWrite.h	1	ours				ddd402666e78	keep	ours; what is left reads an unaligned dword of a packet or a file
+function:PeekI32	function	PeekI32	include/Utils/PackedReadWrite.h	3	ours			not judged: no retail address	599797c6d4d3	keep	reads one dword of a command packet; MultiPlayer.cpp uses it
+function:ReadPackedDWORD	function	ReadPackedDWORD	include/Utils/PackedReadWrite.h	0	ours			not judged: no retail address	599797c6d4d3	keep	reads one unaligned dword
 file:PtrListPool.h	file	PtrListPool.h	include/Utils/PtrListPool.h	1	ours				7c66fa541e62	keep	holds the one template; see the proposals
 class:CPtrListPool	class	CPtrListPool	include/Utils/PtrListPool.h	4	ours			not judged: no destructor or default constructor has a jump	f3d87666a975	keep	one instance; GruntRec with a class static like CGruntzSingleCommand is the likely original, but its own name is not known; see the proposals
 global:CPtrListPool::s_freeList	global	CPtrListPool::s_freeList	include/Utils/PtrListPool.h	0	ours				d45d5fd89a5b	keep	ours; fits its users; the .bss order does not contradict it
 file:Square.h	file	Square.h	include/Utils/Square.h	1	ours				f90bb2083515	keep	one template, one user (Projectile.cpp)
 function:Sqr	function	Sqr	include/Utils/Square.h	0	ours			not judged: no retail address	dba53858becb	keep	square of an expression; Projectile.cpp squares its two deltas twice with it. BDefs.h has the macro SQR of the surviving source, which TileGeometry.h uses
 file:CoordUnset.h	file	CoordUnset.h	include/Wap32/CoordUnset.h	157	ours				bc9ea56861e8	keep	engine sentinel COORD_UNSET; the header no longer includes itself
-enumerator:COORD_UNSET	enumerator	COORD_UNSET	include/Wap32/CoordUnset.h	48	ours				028168f0a827	keep	engine sentinel 0x80000000 for "no rectangle / no position" (m_extent.left, m_clip.left, m_screenX); the two window-placement sites use CW_USEDEFAULT now
+enumerator:COORD_UNSET	enumerator	COORD_UNSET	include/Wap32/CoordUnset.h	47	ours				028168f0a827	keep	engine sentinel 0x80000000 for "no rectangle / no position" (m_extent.left, m_clip.left, m_screenX); the two window-placement sites use CW_USEDEFAULT now
 enumerator:UNINIT_FILL	enumerator	UNINIT_FILL	include/Wap32/CoordUnset.h	4	ours				028168f0a827	todo	0xeeeeeeee as "unset" in CMenuItem only (m_hitLeft, m_fixedCenter); same value as WWD_TILE_FILLED but another domain; owner is the menu header, name says nothing about menus (cross-file)
 file:EngStr.h	file	EngStr.h	include/Wap32/EngStr.h	8	ours				b7a9c09214b0	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:ENGSTR_SHADOW_COLOR	enumerator	ENGSTR_SHADOW_COLOR	include/Wap32/EngStr.h	1	ours				5a94aaa7acc3	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
@@ -10837,11 +10895,11 @@ enumerator:LoadableClassId::CLASSID_WWD_DEFERRED_OBJECT	enumerator	LoadableClass
 enumerator:LoadableClassId::CLASSID_WWD_DOT_OBJECT	enumerator	LoadableClassId::CLASSID_WWD_DOT_OBJECT	include/Wap32/WapObj.h	1	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LoadableClassId::CLASSID_WWD_SPRITE_OBJECT	enumerator	LoadableClassId::CLASSID_WWD_SPRITE_OBJECT	include/Wap32/WapObj.h	10	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WAPOBJ_ID_NONE	enumerator	WAPOBJ_ID_NONE	include/Wap32/WapObj.h	11	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-field:CWapObj::m_flags	field	CWapObj::m_flags	include/Wap32/WapObj.h	165	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+field:CWapObj::m_flags	field	CWapObj::m_flags	include/Wap32/WapObj.h	163	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CWapObj::m_id	field	CWapObj::m_id	include/Wap32/WapObj.h	66	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CWapObj::m_world	field	CWapObj::m_world	include/Wap32/WapObj.h	43	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
-method:CWapObj::AddFlags	method	CWapObj::AddFlags	include/Wap32/WapObj.h	58	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
-method:CWapObj::ClearFlags	method	CWapObj::ClearFlags	include/Wap32/WapObj.h	8	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
+method:CWapObj::AddFlags	method	CWapObj::AddFlags	include/Wap32/WapObj.h	59	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
+method:CWapObj::ClearFlags	method	CWapObj::ClearFlags	include/Wap32/WapObj.h	9	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
 method:CWapObj::GetType	method	CWapObj::GetType	include/Wap32/WapObj.h	5	ours			not judged: library object	b4bd5383eb34	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
 method:CWapObj::GetWorld	method	CWapObj::GetWorld	include/Wap32/WapObj.h	299	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
 method:CWapObj::IsReady	method	CWapObj::IsReady	include/Wap32/WapObj.h	0	ours			out	b4bd5383eb34	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
@@ -10854,7 +10912,7 @@ enumerator:LogicRecordEvent::ACT_AFTER_LOAD	enumerator	LogicRecordEvent::ACT_AFT
 enumerator:LogicRecordEvent::ACT_AFTER_LOAD_REFERENCES	enumerator	LogicRecordEvent::ACT_AFTER_LOAD_REFERENCES	include/Wwd/LogicRecordEvent.h	69	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LogicRecordEvent::ACT_AFTER_SAVE	enumerator	LogicRecordEvent::ACT_AFTER_SAVE	include/Wwd/LogicRecordEvent.h	69	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LogicRecordEvent::ACT_HEALTH_DEPLETED	enumerator	LogicRecordEvent::ACT_HEALTH_DEPLETED	include/Wwd/LogicRecordEvent.h	1	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:LogicRecordEvent::ACT_LEAVE_ACTIVE_REGION	enumerator	LogicRecordEvent::ACT_LEAVE_ACTIVE_REGION	include/Wwd/LogicRecordEvent.h	70	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:LogicRecordEvent::ACT_LEAVE_ACTIVE_REGION	enumerator	LogicRecordEvent::ACT_LEAVE_ACTIVE_REGION	include/Wwd/LogicRecordEvent.h	71	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LogicRecordEvent::ACT_LIVE	enumerator	LogicRecordEvent::ACT_LIVE	include/Wwd/LogicRecordEvent.h	68	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LogicRecordEvent::ACT_NONE	enumerator	LogicRecordEvent::ACT_NONE	include/Wwd/LogicRecordEvent.h	5	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LogicRecordEvent::ACT_OBJECT_REMOVED	enumerator	LogicRecordEvent::ACT_OBJECT_REMOVED	include/Wwd/LogicRecordEvent.h	71	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
@@ -11478,7 +11536,7 @@ method:_zvec::get	method	_zvec::get	include/ZTools/ZVec.h	0	lineage	reassess-zve
 method:_zvec::high	method	_zvec::high	include/ZTools/ZVec.h	0	lineage	reassess-zvec-high-low		not judged: no retail address	c061979c5863	auto:lineage	
 method:_zvec::low	method	_zvec::low	include/ZTools/ZVec.h	0	ours			not judged: no retail address	fc3193d3f7f8	pending	
 file:rva.h	file	rva.h	include/rva.h	241	ours				200f902e2fda	pending	
-macro:DATA	macro	DATA	include/rva.h	497	ours				a653078ff8e7	pending	
+macro:DATA	macro	DATA	include/rva.h	496	ours				a653078ff8e7	pending	
 macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	0	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	720	ours				a653078ff8e7	pending	
@@ -11619,6 +11677,7 @@ enumerator:AdvancedOptionsDlgId::IDC_DISABLE_VIDEO@AdvancedOptions.cpp	enumerato
 global:s_registryHelper@AdvancedOptions.cpp	global	s_registryHelper	src/Gruntz/AdvancedOptions.cpp	4	ours				6bb786f11475	pending	
 typedef:AdvancedOptionsDlgId@AdvancedOptions.cpp	typedef	AdvancedOptionsDlgId	src/Gruntz/AdvancedOptions.cpp	0	ours				ff1c539141ab	pending	
 file:AmbientSoundMgr.cpp	file	AmbientSoundMgr.cpp	src/Gruntz/AmbientSoundMgr.cpp	1	ours				d7c8a22cab9e	keep	inferred: named after its class, which the jump table names (was WorldSoundSet.cpp)
+global:s_ambientSoundKind@AmbientSoundMgr.cpp	global	s_ambientSoundKind	src/Gruntz/AmbientSoundMgr.cpp	2	ours				11d6af4c224d	keep	written by GlobalAmbientSound and AmbientPosSound, read by nobody; fits the .bss order
 file:AniPlayer.cpp	file	AniPlayer.cpp	src/Gruntz/AniPlayer.cpp	1	ours				328fc5bc4f8a	pending	
 file:Attract.cpp	file	Attract.cpp	src/Gruntz/Attract.cpp	1	ours				1d0defcf23d5	rename:State.cpp	all 17 functions of the object are CState code (two are filed under CPlay and CPreviewState); see proposals
 file:BattlezAttackStep.cpp	file	BattlezAttackStep.cpp	src/Gruntz/BattlezAttackStep.cpp	1	ours				3a265694a5a6	keep	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
@@ -11702,7 +11761,7 @@ global:g_cheatWildWacky@CheatMgr.cpp	global	g_cheatWildWacky	src/Gruntz/CheatMgr
 file:CheckpointDlg.cpp	file	CheckpointDlg.cpp	src/Gruntz/CheckpointDlg.cpp	1	ours				8846a494c336	keep	holds CCheckpointDlg (RTTI)
 file:CmdScrollApply.cpp	file	CmdScrollApply.cpp	src/Gruntz/CmdScrollApply.cpp	1	ours				a1bbc7f2ebe6	pending	
 file:CommandMgr.cpp	file	CommandMgr.cpp	src/Gruntz/CommandMgr.cpp	1	ours				76001507a427	keep	inferred: named after its class, which the jump table names (was GruntzCmdMgr.cpp)
-global:g_unitIndexBitTable@CommandMgr.cpp	global	g_unitIndexBitTable	src/Gruntz/CommandMgr.cpp	2	ours				3444a62c107a	pending	
+global:g_unitIndexBitTable@CommandMgr.cpp	global	g_unitIndexBitTable	src/Gruntz/CommandMgr.cpp	2	ours				3444a62c107a	keep	the bit of each unit index; config/retail/reloc_referents.tsv names it
 file:ConMgr.cpp	file	ConMgr.cpp	src/Gruntz/ConMgr.cpp	1	ours				1fd2f94f98b4	keep	inferred: named after its class, which the jump table names (was LatencyList.cpp)
 file:ControlMgr.cpp	file	ControlMgr.cpp	src/Gruntz/ControlMgr.cpp	1	ours				4ed89e70ee0a	keep	inferred: named after its class, which the jump table names (was InputState.cpp)
 file:CreditsState.cpp	file	CreditsState.cpp	src/Gruntz/CreditsState.cpp	1	ours				df1df8bb6380	keep	holds CCreditsState
@@ -12050,6 +12109,7 @@ file:StaticHazard.cpp	file	StaticHazard.cpp	src/Gruntz/StaticHazard.cpp	1	ours		
 macro:SWITCH_HAZARD_ANIMATION@StaticHazard.cpp	macro	SWITCH_HAZARD_ANIMATION	src/Gruntz/StaticHazard.cpp	6	ours				c664ff8cd21e	pending	
 macro:UPDATE_HAZARD_TILE_FLAGS@StaticHazard.cpp	macro	UPDATE_HAZARD_TILE_FLAGS	src/Gruntz/StaticHazard.cpp	4	ours				c664ff8cd21e	pending	
 file:StatsMgr.cpp	file	StatsMgr.cpp	src/Gruntz/StatsMgr.cpp	1	ours				31cb974a8579	keep	inferred: named after its class, which the jump table names (was GameStats.cpp)
+function:AreaFirstIndex@StatsMgr.cpp	function	AreaFirstIndex	src/Gruntz/StatsMgr.cpp	17	ours			not judged: no retail address	c65a31ce4bb6	keep	inferred helper: the expression stood fifteen times; the index of an area's first level
 file:StatusBarItem.cpp	file	StatusBarItem.cpp	src/Gruntz/StatusBarItem.cpp	1	ours				1fcfb2558aeb	keep	named for its one class (RTTI)
 file:StatusBarSpriteActs.cpp	file	StatusBarSpriteActs.cpp	src/Gruntz/StatusBarSpriteActs.cpp	1	ours				88be0fe35662	keep	the logic of CStatusBarSprite (RTTI) and its act table; one retail object
 file:StdAfx.cpp	file	StdAfx.cpp	src/Gruntz/StdAfx.cpp	1	ours				74d6562af3bd	pending	
