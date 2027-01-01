@@ -39,7 +39,7 @@ struct SaveGameProgress {
 };
 
 struct SaveSlot {
-    i32 m_flags;
+    u32 m_flags;
     i32 m_levelId;
     i32 m_count;
     b32 m_active;

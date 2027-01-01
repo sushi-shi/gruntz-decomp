@@ -352,8 +352,6 @@ b32 SlotFileExists(SaveSlot* slot) {
 
 // @identity-TODO SlotCheatsUsed: no caller proves the name; `ret 4` with cdecl free
 // functions around it says member.
-// @early-stop
-// Retail loads the whole flag dword and masks it to a byte before the shift.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e57d0, 0x1a)
@@ -361,5 +359,9 @@ b32 CSaveMgr::SlotCheatsUsed(SaveSlot* slot) {
     if (slot == NULL) {
         return false;
     }
-    return (slot->m_flags & SAVESLOT_CHEATS_USED) != 0;
+    u32 flags = slot->m_flags;
+    if (flags & SAVESLOT_CHEATS_USED) {
+        return true;
+    }
+    return false;
 }
