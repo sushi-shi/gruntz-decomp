@@ -11,25 +11,18 @@
 #include <Ints.h>
 #include <Wap32/Object.h>
 
-#ifndef _WINDEF_
-struct HWND__;
-typedef struct HWND__* HWND;
-#endif
-
-#pragma pack(push, 1)
 struct CSnapshotHeader {
     i32 m_version;
     i32 m_month;
     i32 m_day;
     i32 m_year;
-    char m_name[0x110 - 0x10];
+    char m_name[256];
     u32 m_childCount;
     u32 m_objIdCounter;
     // @identity-TODO: SaveSnapshot zeroes and writes the complete header;
     // LoadSnapshot reads this tail but assigns no meaning to its bytes.
-    char m_reserved118[0x120 - 0x118];
+    char m_reserved[8];
 };
-#pragma pack(pop)
 
 class CWapObj;
 class CDisplayBuffers;
@@ -49,7 +42,7 @@ class CArchiver;
 
 typedef i32(__cdecl* WorldSerializationCallback)(CWap*, CArchiver*, SerialMode, LogicTypeId, void*);
 
-typedef i32(__cdecl* SurfaceRestoreFn)();
+typedef b32(__cdecl* SurfaceRestoreFn)();
 
 GZ_ENUM_FLAGS_BEGIN(DDrawSurfaceMgrFlags, i32)
     SURFACEMGR_SKIP_OVERLAY = 0x01,
@@ -64,7 +57,6 @@ GZ_ENUM_FLAGS_BEGIN(DDrawSurfaceMgrFlags, i32)
 GZ_ENUM_FLAGS_END(DDrawSurfaceMgrFlags, i32)
 GZ_ENUM_FLAGS_OPS(DDrawSurfaceMgrFlags)
 
-// @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CWap : public CObject {
 public:
     inline CImageSet* FindImageSet(LPCTSTR name);
@@ -74,7 +66,7 @@ public:
     virtual ~CWap() OVERRIDE;
     virtual b32 IsReady();
 
-    virtual i32 Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags);
+    virtual b32 Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags);
     virtual void Cleanup();
 
     CDisplayBuffers* const& GetDisplayBuffers() const {
@@ -114,8 +106,8 @@ public:
     }
 
     void ShutdownSound();
-    i32 EnsureSoundInitialized();
-    i32 SetDimensions(i32 x, i32 y, ColorDepth bpp);
+    b32 EnsureSoundInitialized();
+    b32 SetDimensions(i32 w, i32 h, ColorDepth bpp);
 
     void SetRestoreHandler(SurfaceRestoreFn handler);
 
@@ -125,34 +117,31 @@ public:
         }
     }
 
-    WorldSerializationCallback SerializationCallback() {
-        return m_serializationCallback;
-    }
-
     void SetSerializationCallback(WorldSerializationCallback callback) {
         m_serializationCallback = callback;
     }
 
-    i32
-    InvokeSerializationCallback(CArchiver* ar, SerialMode mode, LogicTypeId typeId, void* payload) {
-        return ar != NULL && SerializationCallback() != NULL
-               && SerializationCallback()(this, ar, mode, typeId, payload) != 0;
-    }
-
-    i32 DispatchSerializationCallback(
+    b32 DispatchSerializationCallback(
         CArchiver* ar,
         SerialMode mode,
         LogicTypeId typeId,
         void* payload
     );
 
-    i32 SaveSnapshot(
+    b32 SaveSnapshot(
         WorldSerializationCallback callback,
         char* path,
         char* snapshotName,
         LogicTypeId typeId
     );
-    i32 LoadSnapshot(WorldSerializationCallback callback, char* path, LogicTypeId typeId);
+    b32 LoadSnapshot(WorldSerializationCallback callback, char* path, LogicTypeId typeId);
+    b32 LoadSnapshotHeader(
+        const char* path,
+        CSnapshotHeader* header,
+        void* data,
+        u32 dataSize,
+        i32 unused
+    );
 
     CDisplayBuffers* m_displayBuffers;
 
@@ -171,7 +160,7 @@ public:
     CAniMgr* m_animRegistry;
 
     HWND m_hWnd;
-    i32 m_flags;
+    DDrawSurfaceMgrFlags m_flags;
     GZ_ENUM_STORAGE(WorldInitError, u32) m_lastError;
     WorldSerializationCallback m_serializationCallback;
 };

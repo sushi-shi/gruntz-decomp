@@ -12,7 +12,6 @@
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/LogicMgr.h>
-#include <DDrawMgr/ResolveNodeMacros.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/SoundMgr.h>
 #include <Image/CImage.h>
@@ -23,16 +22,14 @@
 #include <Wwd/WwdGameObjectFamilyInline.h>
 
 RVA(0x00157060, 0x16)
-inline i32 CTransientDrawItem::IsValid() {
-    if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
-        return 1;
-    }
-    return 0;
+inline b32 CTransientDrawItem::IsValid() {
+    return CWapObj::IsValid();
 }
 
 RVA(0x00157080, 0x19)
-inline i32 CTransientDrawItem::SetPosition(i32 x, i32 y) {
-    SET_POSITION_AND_RESET_RENDER_PASSES(x, y);
+inline b32 CTransientDrawItem::SetPosition(i32 x, i32 y) {
+    m_renderPassesRemaining = 2;
+    return CRenderState::SetPosition(x, y);
 }
 
 RVA(0x001570a0, 0x6)
@@ -50,9 +47,9 @@ inline CTransientPixel::~CTransientPixel() {
 }
 
 RVA(0x00157110, 0x20)
-inline i32 CTransientPixel::PlacePixel(i32 x, i32 y, i32 pixelValue) {
+inline b32 CTransientPixel::PlacePixel(i32 x, i32 y, i32 pixelValue) {
     m_pixelValue = static_cast<char>(pixelValue);
-    SET_POSITION_AND_RESET_RENDER_PASSES(x, y);
+    return CTransientDrawItem::SetPosition(x, y);
 }
 
 RVA(0x00157130, 0x17)
@@ -62,7 +59,7 @@ inline void CTransientPixel::Unload() {
 }
 
 RVA(0x00157200, 0xb)
-inline i32 CTransientImage::IsValid() {
+inline b32 CTransientImage::IsValid() {
     return m_image != NULL;
 }
 
@@ -81,22 +78,21 @@ inline CTransientImage::~CTransientImage() {
 }
 
 RVA(0x00157280, 0x30)
-inline i32 CTransientImage::PlaceImage(i32 x, i32 y, const char* imageSetName, i32 frameIndex) {
+inline b32 CTransientImage::PlaceImage(i32 x, i32 y, const char* imageSetName, i32 frameIndex) {
     SetImageByName(imageSetName, frameIndex);
-    SET_POSITION_AND_RESET_RENDER_PASSES(x, y);
+    return CTransientDrawItem::SetPosition(x, y);
 }
 
 RVA(0x001572b0, 0x38)
-inline i32 CTransientImage::PlaceImage(i32 x, i32 y, CImageSet* imageSet, i32 frameIndex) {
-    CImage* image = imageSet->GetAt(frameIndex);
-    m_image = image;
-    SET_POSITION_AND_RESET_RENDER_PASSES(x, y);
+inline b32 CTransientImage::PlaceImage(i32 x, i32 y, CImageSet* imageSet, i32 frameIndex) {
+    m_image = imageSet->GetAt(frameIndex);
+    return CTransientDrawItem::SetPosition(x, y);
 }
 
 RVA(0x001572f0, 0x20)
-inline i32 CTransientImage::PlaceImage(i32 x, i32 y, CImage* image) {
+inline b32 CTransientImage::PlaceImage(i32 x, i32 y, CImage* image) {
     m_image = image;
-    SET_POSITION_AND_RESET_RENDER_PASSES(x, y);
+    return CTransientDrawItem::SetPosition(x, y);
 }
 
 RVA(0x00157310, 0x1a)
@@ -106,16 +102,8 @@ inline void CTransientImage::Unload() {
 }
 
 RVA(0x00156cd0, 0x16)
-inline i32 CDDrawPaletteRegistry::IsValid() {
-    if (m_world == NULL) {
-        goto fail;
-    }
-    if (m_id != -1) {
-        return 1;
-    }
-
-fail:
-    return 0;
+inline b32 CDDrawPaletteRegistry::IsValid() {
+    return CWapObj::IsValid();
 }
 
 RVA(0x00156cf0, 0x6)
@@ -133,16 +121,13 @@ inline CDDrawPaletteRegistry::~CDDrawPaletteRegistry() {
 }
 
 RVA(0x00156db0, 0x6)
-inline i32 CDDrawPaletteRegistry::IsReady() {
-    return 1;
+inline b32 CDDrawPaletteRegistry::IsReady() {
+    return true;
 }
 
 RVA(0x00156dc0, 0x16)
-inline i32 CImageSetRegistry::IsValid() {
-    if (m_world != NULL && m_id != -1) {
-        return 1;
-    }
-    return 0;
+inline b32 CImageSetRegistry::IsValid() {
+    return CWapObj::IsValid();
 }
 
 RVA(0x00156de0, 0x6)
@@ -158,13 +143,13 @@ inline CImageSetRegistry::~CImageSetRegistry() {
 }
 
 RVA(0x00156e80, 0x38)
-inline i32 CImageSetRegistry::LoadImageSetsFromDirectory(CRezMgr* parser, const char* key) {
+inline b32 CImageSetRegistry::LoadImageSetsFromDirectory(CRezMgr* parser, const char* key) {
     CRezDir* result = parser->GetRootDir()->GetDir(key);
 
     if (result != NULL) {
         return LoadImageSetsFromTree(result, "", "_");
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00156ec0, 0x40)
@@ -177,16 +162,8 @@ inline void CImageSetRegistry::RemoveByKey(const char* key) {
 }
 
 RVA(0x00156f00, 0x16)
-inline i32 CTransientDrawList::IsValid() {
-    if (m_world == NULL) {
-        goto fail;
-    }
-    if (m_id != -1) {
-        return 1;
-    }
-
-fail:
-    return 0;
+inline b32 CTransientDrawList::IsValid() {
+    return CWapObj::IsValid();
 }
 
 RVA(0x00156f20, 0x6)
@@ -202,20 +179,20 @@ inline CTransientDrawList::~CTransientDrawList() {
 }
 
 RVA(0x00156fc0, 0x6)
-inline i32 CTransientDrawList::IsReady() {
-    return 1;
+inline b32 CTransientDrawList::IsReady() {
+    return true;
 }
 
 RVA(0x00156fd0, 0x8b)
 inline CTransientPixel* CTransientDrawList::AddPixel(i32 x, i32 y, i32 pixelValue) {
     CTransientPixel* item = new CTransientPixel(GetWorld());
-    if (item->PlacePixel(x, y, pixelValue) == 0) {
+    if (!item->PlacePixel(x, y, pixelValue)) {
         if (item != NULL) {
             delete item;
         }
         return NULL;
     }
-    m_items.AddTail(static_cast<CObject*>(item));
+    m_items.AddTail(item);
     return item;
 }
 
@@ -223,16 +200,16 @@ RVA(0x00157150, 0xa5)
 inline CTransientImage*
 CTransientDrawList::AddImage(i32 x, i32 y, const char* imageSetName, i32 frameIndex, i32 addHead) {
     CTransientImage* item = new CTransientImage(GetWorld());
-    if (item->PlaceImage(x, y, imageSetName, frameIndex) == 0) {
+    if (!item->PlaceImage(x, y, imageSetName, frameIndex)) {
         if (item != NULL) {
             delete item;
         }
         return NULL;
     }
     if (addHead & 1) {
-        m_items.AddHead(static_cast<CObject*>(item));
+        m_items.AddHead(item);
     } else {
-        m_items.AddTail(static_cast<CObject*>(item));
+        m_items.AddTail(item);
     }
     return item;
 }
@@ -241,16 +218,16 @@ RVA(0x00157330, 0xa5)
 inline CTransientImage*
 CTransientDrawList::AddImage(i32 x, i32 y, CImageSet* imageSet, i32 frameIndex, i32 addHead) {
     CTransientImage* item = new CTransientImage(GetWorld());
-    if (item->PlaceImage(x, y, imageSet, frameIndex) == 0) {
+    if (!item->PlaceImage(x, y, imageSet, frameIndex)) {
         if (item != NULL) {
             delete item;
         }
         return NULL;
     }
     if (addHead & 1) {
-        m_items.AddHead(static_cast<CObject*>(item));
+        m_items.AddHead(item);
     } else {
-        m_items.AddTail(static_cast<CObject*>(item));
+        m_items.AddTail(item);
     }
     return item;
 }
@@ -258,34 +235,23 @@ CTransientDrawList::AddImage(i32 x, i32 y, CImageSet* imageSet, i32 frameIndex, 
 RVA(0x001573e0, 0xa0)
 inline CTransientImage* CTransientDrawList::AddImage(i32 x, i32 y, CImage* image, i32 addHead) {
     CTransientImage* item = new CTransientImage(GetWorld());
-    if (item->PlaceImage(x, y, image) == 0) {
+    if (!item->PlaceImage(x, y, image)) {
         if (item != NULL) {
             delete item;
         }
         return NULL;
     }
     if (addHead & 1) {
-        m_items.AddHead(static_cast<CObject*>(item));
+        m_items.AddHead(item);
     } else {
-        m_items.AddTail(static_cast<CObject*>(item));
+        m_items.AddTail(item);
     }
     return item;
 }
 
 RVA(0x00157480, 0x1e)
-inline i32 CDisplayBuffers::IsValid() {
-    if (m_backBuffer == NULL) {
-        goto fail;
-    }
-    if (m_overlayBuffer == NULL) {
-        goto fail;
-    }
-    if (m_frontSurface != NULL) {
-        return 1;
-    }
-
-fail:
-    return 0;
+inline b32 CDisplayBuffers::IsValid() {
+    return m_backBuffer != NULL && m_overlayBuffer != NULL && m_frontSurface != NULL;
 }
 
 RVA(0x001574a0, 0x6)
@@ -305,11 +271,8 @@ inline CDisplayBuffers::~CDisplayBuffers() {
 }
 
 RVA(0x00157530, 0x17)
-inline i32 CSoundMgr::IsValid() {
-    if (m_soundStream == NULL && m_silentMode == false) {
-        return 0;
-    }
-    return 1;
+inline b32 CSoundMgr::IsValid() {
+    return m_soundStream != NULL || m_silentMode != false;
 }
 
 inline CSoundMgr::CSoundMgr(CWap* owner) : CWapObj(owner, 0, 0) {
@@ -324,11 +287,8 @@ inline CSoundMgr::~CSoundMgr() {
 }
 
 RVA(0x001575e0, 0x16)
-inline i32 CDynamicMgr::IsValid() {
-    if (m_world == NULL || m_id == -1) {
-        return 0;
-    }
-    return 1;
+inline b32 CDynamicMgr::IsValid() {
+    return CWapObj::IsValid();
 }
 
 RVA(0x00157600, 0x6)
@@ -347,21 +307,13 @@ inline CDynamicMgr::~CDynamicMgr() {
 }
 
 RVA(0x001576c0, 0x6)
-inline i32 CDynamicMgr::IsReady() {
-    return 1;
+inline b32 CDynamicMgr::IsReady() {
+    return true;
 }
 
 RVA(0x001576d0, 0x16)
-inline i32 CLogicMgr::IsValid() {
-    if (m_world == NULL) {
-        goto fail;
-    }
-    if (m_id != -1) {
-        return 1;
-    }
-
-fail:
-    return 0;
+inline b32 CLogicMgr::IsValid() {
+    return CWapObj::IsValid();
 }
 
 RVA(0x001576f0, 0x6)
@@ -377,21 +329,13 @@ inline CLogicMgr::~CLogicMgr() {
 }
 
 RVA(0x00157790, 0x6)
-inline i32 CLogicMgr::IsReady() {
-    return 1;
+inline b32 CLogicMgr::IsReady() {
+    return true;
 }
 
 RVA(0x001577a0, 0x16)
-inline i32 CAniMgr::IsValid() {
-    if (m_world == NULL) {
-        goto fail;
-    }
-    if (m_id != -1) {
-        return 1;
-    }
-
-fail:
-    return 0;
+inline b32 CAniMgr::IsValid() {
+    return CWapObj::IsValid();
 }
 
 inline CAniMgr::CAniMgr(CWap* owner) : CWapObj(owner, 0, 0) {}

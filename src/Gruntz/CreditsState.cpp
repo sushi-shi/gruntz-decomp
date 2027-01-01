@@ -207,7 +207,7 @@ b32 CCreditsState::OnUpdate() {
 
     CDisplayBuffers* buffers = m_world->GetDisplayBuffers();
     buffers->GetFrontSurface()->GetSurface()->Flip(NULL);
-    buffers->GetBackBuffer()->CopyFrom(buffers->GetOverlayBuffer());
+    buffers->GetBackBuffer()->Copy(buffers->GetOverlayBuffer());
 
     if (!m_musicStarted && GetGameManager()->IsMusicEnabled()) {
         GetGameManager()->GetMidiManager()->PlaySequence("CREDITZ", true);
@@ -438,7 +438,7 @@ b32 CCreditsState::StepVideo() {
             finished = FinishState();
         }
         if (overlay && back) {
-            COPY_RENDER_BUFFER(back, overlay);
+            CopyPage(back, overlay);
         }
     }
     return finished;
@@ -500,6 +500,6 @@ RVA_COMPGEN(0x00039fa0, 0x188, ?Serialize@?$CArray@PAUPLAYLISTINFOSTRUCT@@PAU1@@
 RVA_COMPGEN(0x0003a1a0, 0x1e, ??_G?$CArray@PAUPLAYLISTINFOSTRUCT@@PAU1@@@UAEPAXI@Z)
 
 RVA(0x0003a1d0, 0x1d)
-void CVirtPage::CopyFrom(CVirtPage* src) {
-    COPY_RENDER_BUFFER(this, src);
+void CVirtPage::Copy(CVirtPage* src) {
+    CopyPage(this, src);
 }

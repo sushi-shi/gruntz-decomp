@@ -21,22 +21,17 @@ GZ_ENUM_FLAGS_BEGIN(RenderBufferFlags, i32)
 GZ_ENUM_FLAGS_END(RenderBufferFlags, i32)
 GZ_ENUM_FLAGS_OPS(RenderBufferFlags)
 
-// @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CVirtPage : public CRenderSurface {
 public:
     RVA(0x00159090, 0x24)
-    virtual i32 IsValid() OVERRIDE {
-        if (m_surface != NULL && m_width > 0 && m_world != NULL && m_id != WAPOBJ_ID_NONE) {
-            return 1;
-        }
-        return 0;
+    virtual b32 IsValid() OVERRIDE {
+        return m_surface != NULL && CRenderSurface::IsValid();
     }
 
     void DrawCount(RECT* rc, i32 n);
     void DrawLabel(RECT* rc, char* text);
 
-public:
-    CVirtPage(CWap* mgr, i32 kind, i32 flags) : CRenderSurface(mgr, kind, flags) {
+    CVirtPage(CWap* owner, i32 id, i32 flags) : CRenderSurface(owner, id, flags) {
         m_surface = NULL;
         m_ownsSurface = true;
     }
@@ -47,16 +42,16 @@ public:
         return CLASSID_RENDER_BUFFER;
     }
 
-    virtual i32 SetGeom(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
-    virtual i32 InitFromSurface(CDDSurface* src);
-    virtual i32 Create(i32 w, i32 h, ColorDepth bpp, i32 flags);
-    virtual i32 LoadImage(CRezItm* src);
-    virtual i32 ResolveImageName(char* name);
+    virtual b32 Resize(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
+    virtual b32 Create(i32 w, i32 h, ColorDepth bpp, i32 flags);
+    virtual b32 Create(CDDSurface* src);
+    virtual b32 LoadImage(CRezItm* src);
+    virtual b32 LoadImageFile(char* path);
 
     virtual ~CVirtPage() OVERRIDE;
 
-    void CopyFrom(CVirtPage* src);
-    i32 RestoreIfLost();
+    void Copy(CVirtPage* src);
+    b32 RestoreIfLost();
 
     void DrawBox(RECT* rect, i32 color);
     void DrawCross(i32 x, i32 y);
@@ -71,7 +66,8 @@ inline CVirtPage::~CVirtPage() {
     Unload();
 }
 
-#define COPY_RENDER_BUFFER(dst, src)                                                               \
-    (dst)->GetSurface()->BltFast(0, 0, (src)->GetSurface(), &(src)->m_srcRect, DDBLTFAST_WAIT)
+inline void CopyPage(CVirtPage* dst, CVirtPage* src) {
+    dst->GetSurface()->BltFast(0, 0, src->GetSurface(), &src->m_srcRect, DDBLTFAST_WAIT);
+}
 
 #endif // GRUNTZ_CDDRAWSURFACEPAIR_H

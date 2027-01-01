@@ -11,15 +11,14 @@
 class CRezItm;
 
 struct CAniSource {
-    // @identity-TODO: Build starts with m_flags and reaches frame data through
-    // m_data; neither retained header span is interpreted by the ANI readers.
+    // @identity-TODO: the frame records follow the header; neither retained span
+    // is interpreted by the ANI readers.
     char m_pad00[0x8];
     i32 m_flags;
     i32 m_recordCount;
 
     u32 m_nameLengthBytes;
     char m_pad14[0xc];
-    char m_data[1];
 };
 
 // @identity-TODO: the original class spelling is not established.
@@ -33,7 +32,7 @@ public:
     virtual ~CAni() OVERRIDE;
     CObject* AtChecked(i32 i) const;
     inline CAniFrameRecord* RecordAt(i32 index) const;
-    i32 Build(CSoundMgr* soundRegistry, CAniSource* source, i32 flags);
+    i32 Build(CSoundMgr* soundRegistry, u8* data, i32 flags);
     i32 LoadResource(CSoundMgr* soundRegistry, CRezItm* entry, i32 flags);
     i32 LoadFile(CSoundMgr* soundRegistry, const char* filename, i32 unused);
 

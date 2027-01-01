@@ -13,10 +13,10 @@
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorker.h>
-#include <DDrawMgr/DDrawWorkerCtx.h>
 #include <DDrawMgr/DDrawWorkerList.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
+#include <DDrawMgr/DDSurfaceCaps.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
@@ -47,32 +47,22 @@
 
 RVA(0x00163bc0, 0x2c)
 void CTransientDrawList::Unload() {
-    POSITION pos = m_items.GetHeadPosition();
-    while (pos) {
-        CTransientDrawItem* child = static_cast<CTransientDrawItem*>(m_items.GetNext(pos));
-        if (child) {
-            delete child;
-        }
-    }
-    m_items.RemoveAll();
+    Clear();
 }
 
 RVA(0x00163bf0, 0x6d)
 void CTransientDrawList::RenderAndPrune(CVirtPage* backBuffer, CVirtPage* overlay) {
     POSITION pos = m_items.GetHeadPosition();
-    while (pos) {
-        POSITION cur = pos;
+    while (pos != NULL) {
+        POSITION current = pos;
         CTransientDrawItem* child = static_cast<CTransientDrawItem*>(m_items.GetNext(pos));
         child->Render(backBuffer, overlay);
         child->m_renderPassesRemaining--;
         if ((overlay->GetSurface() != NULL
-             && !HAS(
-                 static_cast<RenderBufferFlags>(overlay->m_flags),
-                 RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW
-             ))
+             && !HAS(overlay->m_flags, RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW))
             || child->m_renderPassesRemaining <= 0) {
-            m_items.RemoveAt(cur);
-            if (child) {
+            m_items.RemoveAt(current);
+            if (child != NULL) {
                 delete child;
             }
         }
@@ -82,9 +72,9 @@ void CTransientDrawList::RenderAndPrune(CVirtPage* backBuffer, CVirtPage* overla
 RVA(0x00163c60, 0x2c)
 void CTransientDrawList::Clear() {
     POSITION pos = m_items.GetHeadPosition();
-    while (pos) {
+    while (pos != NULL) {
         CTransientDrawItem* child = static_cast<CTransientDrawItem*>(m_items.GetNext(pos));
-        if (child) {
+        if (child != NULL) {
             delete child;
         }
     }
@@ -92,30 +82,29 @@ void CTransientDrawList::Clear() {
 }
 
 RVA(0x00163c90, 0x116)
-i32 CVirtPage::Create(i32 w, i32 h, ColorDepth bpp, i32 flags) {
+b32 CVirtPage::Create(i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_flags = flags;
-    if (!CRenderSurface::SetGeometry(w, h, bpp)) {
-
+    if (!CRenderSurface::Create(w, h, bpp)) {
         if (m_id == IDX(DDRAW_PAGE_BACK)) {
             GetWorld()->SetInitError(WORLDERR_FRONT_DIMENSIONS);
         } else {
             GetWorld()->SetInitError(WORLDERR_BACK_DIMENSIONS);
         }
-        return 0;
+        return false;
     }
     if (m_id == IDX(DDRAW_PAGE_BACK)) {
-        CWap* mgr = GetWorld();
-        m_surface = mgr->GetDeviceManager()->WrapAttachedSurface(
-            mgr->GetDisplayBuffers()->GetFrontSurface()->GetSurface(),
+        CWap* world = GetWorld();
+        m_surface = world->GetDeviceManager()->WrapAttachedSurface(
+            world->GetDisplayBuffers()->GetFrontSurface()->GetSurface(),
             DDSCAPS_BACKBUFFER
         );
         if (m_surface == NULL) {
             GetWorld()->SetInitError(WORLDERR_FRONT_SURFACE_COPY);
-            return 0;
+            return false;
         }
     }
     if (m_id != IDX(DDRAW_PAGE_BACK)) {
-        if (HAS(static_cast<RenderBufferFlags>(m_flags), RENDER_BUFFER_SYSTEM_MEMORY)) {
+        if (HAS(m_flags, RENDER_BUFFER_SYSTEM_MEMORY)) {
             m_surface =
                 GetWorld()->GetDeviceManager()->CreateOffscreenSurface(w, h, BPP_UNSET, 0, -1);
         } else {
@@ -123,75 +112,74 @@ i32 CVirtPage::Create(i32 w, i32 h, ColorDepth bpp, i32 flags) {
         }
         if (m_surface == NULL) {
             GetWorld()->SetInitError(WORLDERR_BACK_SURFACE_CREATE);
-            return 0;
+            return false;
         }
     }
     m_ownsSurface = true;
-    return 1;
+    return true;
 }
 
 RVA(0x00163db0, 0x64)
-i32 CVirtPage::InitFromSurface(CDDSurface* src) {
-
+b32 CVirtPage::Create(CDDSurface* src) {
     if (src == NULL) {
-        return 0;
+        return false;
     }
     i32 w = src->GetWidth();
     ColorDepth bpp = src->GetBitDepth();
     i32 h = src->GetHeight();
-    if (!CRenderSurface::SetGeometry(w, h, bpp)) {
-        return 0;
+    if (!CRenderSurface::Create(w, h, bpp)) {
+        return false;
     }
-    m_id = 0x63;
+    m_id = IDX(DDRAW_PAGE_FOREIGN_SURFACE);
     m_surface = src;
     m_ownsSurface = false;
-    return 1;
+    return true;
 }
 
 RVA(0x00163e20, 0x2d)
 void CVirtPage::Unload() {
-    if (m_surface != NULL && m_ownsSurface != false) {
-        CDirectDrawMgr* manager = GetWorld()->GetDeviceManager();
-        manager->RemoveSurface(m_surface);
+    if (m_surface != NULL && m_ownsSurface) {
+        GetWorld()->GetDeviceManager()->RemoveSurface(m_surface);
         m_surface = NULL;
     }
     m_width = 0;
 }
 
 RVA(0x00163e50, 0x8b)
-i32 CVirtPage::LoadImage(CRezItm* src) {
-    BEGIN_FILE_IMAGE_PARSE(src, type, buf)
-    i32 r = m_surface->Resolve(GetWorld()->GetDeviceManager(), buf, type, src->GetSize(), 0);
+b32 CVirtPage::LoadImage(CRezItm* src) {
+    BEGIN_FILE_IMAGE_PARSE(src, format, data)
+    b32 loaded =
+        m_surface->Resolve(GetWorld()->GetDeviceManager(), data, format, src->GetSize(), 0);
     src->UnLoad();
-    return r;
+    return loaded;
 }
 
 RVA(0x00163ee0, 0x19)
-i32 CVirtPage::ResolveImageName(char* name) {
-    return m_surface->MakeImageKey(GetWorld()->GetDeviceManager(), name, 0);
+b32 CVirtPage::LoadImageFile(char* path) {
+    return m_surface->MakeImageKey(GetWorld()->GetDeviceManager(), path, 0);
+}
+
+static inline b32 IsSurfaceLost(CDDSurface* surface) {
+    return surface->m_ddSurface == NULL || surface->m_ddSurface->IsLost() != DD_OK;
+}
+
+static inline HRESULT RestoreSurface(CDDSurface* surface) {
+    return surface->m_ddSurface->Restore();
 }
 
 RVA(0x00163f00, 0x40)
-i32 CVirtPage::RestoreIfLost() {
+b32 CVirtPage::RestoreIfLost() {
     if (m_surface == NULL) {
-        return 1;
+        return true;
     }
-    IDirectDrawSurface* s = m_surface->GetDirectDrawSurface();
-    if (s != NULL && s->IsLost() == 0) {
-        return 1;
+    if (!IsSurfaceLost(m_surface)) {
+        return true;
     }
-
-    CDDSurface* held = m_surface;
-    IDirectDrawSurface* r = held->GetDirectDrawSurface();
-
-    i32 hr = r->Restore();
-    return hr == 0;
+    return RestoreSurface(m_surface) == DD_OK;
 }
 
-// @early-stop
 RVA(0x00163f40, 0x23e)
 void CVirtPage::DrawBox(RECT* rect, i32 color) {
-
     if (rect->left < 0 || rect->left >= m_width) {
         return;
     }
@@ -204,61 +192,45 @@ void CVirtPage::DrawBox(RECT* rect, i32 color) {
     if (rect->bottom < 0 || rect->bottom >= m_height) {
         return;
     }
-    char* base = static_cast<char*>(m_surface->Lock(NULL));
-    if (base == NULL) {
+
+    char* bits = static_cast<char*>(m_surface->Lock(NULL));
+    if (bits == NULL) {
         return;
     }
-
-    u8 c = static_cast<u8>(color);
-    i32 left = rect->left;
-    i32 w = rect->right - left + 1;
-
-    CDDSurface* surface = m_surface;
+    char c = static_cast<char>(color);
+    i32 n = rect->right - rect->left + 1;
+    i32 i;
     if (m_bpp == BPP_RGB_16) {
-        i32 offTop = surface->m_apiDesc.lPitch * rect->top + surface->m_bytesPerPixel * left;
-        i32 n = 2 * w;
-        if (n > 0) {
-            memset(base + offTop, color, n);
+        i32 offset = m_surface->PixelOffset(rect->left, rect->top);
+        for (i = 0; i < n * 2; i++) {
+            bits[offset + i] = c;
         }
-        CDDSurface* bottomSurface = m_surface;
-        i32 offBot = bottomSurface->m_apiDesc.lPitch * rect->bottom
-                     + bottomSurface->m_bytesPerPixel * rect->left;
-        if (n > 0) {
-            memset(base + offBot, color, n);
+        offset = m_surface->PixelOffset(rect->left, rect->bottom);
+        for (i = 0; i < n * 2; i++) {
+            bits[offset + i] = c;
         }
     } else {
-        i32 offTop = surface->m_apiDesc.lPitch * rect->top + surface->m_bytesPerPixel * left;
-        if (w > 0) {
-            memset(base + offTop, color, w);
+        i32 offset = m_surface->PixelOffset(rect->left, rect->top);
+        for (i = 0; i < n; i++) {
+            bits[offset + i] = c;
         }
-        CDDSurface* bottomSurface = m_surface;
-        i32 offBot = bottomSurface->m_apiDesc.lPitch * rect->bottom
-                     + bottomSurface->m_bytesPerPixel * rect->left;
-        if (w > 0) {
-            memset(base + offBot, color, w);
+        offset = m_surface->PixelOffset(rect->left, rect->bottom);
+        for (i = 0; i < n; i++) {
+            bits[offset + i] = c;
         }
     }
-
-    {
-        i32 h = rect->bottom - rect->top + 1;
-        for (i32 y = 0; y < h; ++y) {
-            if (m_bpp == BPP_RGB_16) {
-                i32 lo = (rect->top + y) * m_surface->m_apiDesc.lPitch
-                         + m_surface->m_bytesPerPixel * rect->left;
-                base[lo] = c;
-                base[lo + 1] = c;
-                i32 ro = (rect->top + y) * m_surface->m_apiDesc.lPitch
-                         + m_surface->m_bytesPerPixel * rect->right;
-                base[ro] = c;
-                base[ro + 1] = c;
-            } else {
-                i32 lo = (rect->top + y) * m_surface->m_apiDesc.lPitch
-                         + m_surface->m_bytesPerPixel * rect->left;
-                base[lo] = c;
-                i32 ro = (rect->top + y) * m_surface->m_apiDesc.lPitch
-                         + m_surface->m_bytesPerPixel * rect->right;
-                base[ro] = c;
-            }
+    n = rect->bottom - rect->top + 1;
+    for (i = 0; i < n; i++) {
+        if (m_bpp == BPP_RGB_16) {
+            i32 offset = m_surface->PixelOffset(rect->left, rect->top + i);
+            bits[offset] = c;
+            bits[offset + 1] = c;
+            offset = m_surface->PixelOffset(rect->right, rect->top + i);
+            bits[offset] = c;
+            bits[offset + 1] = c;
+        } else {
+            bits[m_surface->PixelOffset(rect->left, rect->top + i)] = c;
+            bits[m_surface->PixelOffset(rect->right, rect->top + i)] = c;
         }
     }
 
@@ -279,32 +251,26 @@ void CVirtPage::DrawCross(i32 x, i32 y) {
     if (y + 4 >= m_height) {
         return;
     }
-    char* base = static_cast<char*>(m_surface->Lock(NULL));
-    if (base == NULL) {
+    char* bits = static_cast<char*>(m_surface->Lock(NULL));
+    if (bits == NULL) {
         return;
     }
-    i32 off = m_surface->m_bytesPerPixel * x + m_surface->m_apiDesc.lPitch * y;
-
+    i32 offset = m_surface->PixelOffset(x, y);
     i32 i;
-    char* p = base + off - 1;
-    for (i = 0; i < 3; ++i) {
-        *p = 0;
-        --p;
+    for (i = 1; i <= 3; i++) {
+        bits[offset - i] = 0;
     }
-
-    for (i = 1; i <= 3; ++i) {
-        base[off + i] = 0;
+    for (i = 1; i <= 3; i++) {
+        bits[offset + i] = 0;
     }
-
-    i32 up = off - m_surface->m_apiDesc.lPitch;
-    for (i = 0; i < 3; ++i) {
-        base[up] = static_cast<char>(0xff);
+    i32 up = offset - m_surface->m_apiDesc.lPitch;
+    for (i = 0; i < 3; i++) {
+        bits[up] = static_cast<char>(0xff);
         up -= m_surface->m_apiDesc.lPitch;
     }
-
-    i32 down = off + m_surface->m_apiDesc.lPitch;
-    for (i = 0; i < 3; ++i) {
-        base[down] = static_cast<char>(0xff);
+    i32 down = offset + m_surface->m_apiDesc.lPitch;
+    for (i = 0; i < 3; i++) {
+        bits[down] = static_cast<char>(0xff);
         down += m_surface->m_apiDesc.lPitch;
     }
 
@@ -312,211 +278,191 @@ void CVirtPage::DrawCross(i32 x, i32 y) {
 }
 
 RVA(0x00164250, 0x12b)
-i32 CVirtPage::SetGeom(i32 w, i32 h, ColorDepth bpp) {
+b32 CVirtPage::Resize(i32 w, i32 h, ColorDepth bpp) {
     if (m_width != w || m_height != h || m_bpp != bpp) {
-        i32 sysmem;
-        if (static_cast<DDrawPageKind>(m_id) == DDRAW_PAGE_OVERLAY) {
-            DDSCAPS caps;
-            if (0 == m_surface->GetDirectDrawSurface()->GetCaps(&caps)) {
-                sysmem = DDSCAPS_SYSTEMMEMORY & caps.dwCaps;
-            } else {
-                sysmem = 0;
-            }
+        DWORD systemMemory;
+        if (m_id == IDX(DDRAW_PAGE_OVERLAY)) {
+            systemMemory = SurfaceCaps(m_surface, DDSCAPS_SYSTEMMEMORY);
         }
         GetWorld()->GetDeviceManager()->RemoveSurface(m_surface);
         m_surface = NULL;
-        if (static_cast<DDrawPageKind>(m_id) == DDRAW_PAGE_BACK) {
-            CWap* mgr = GetWorld();
-            m_surface = mgr->GetDeviceManager()->WrapAttachedSurface(
-                mgr->GetDisplayBuffers()->GetFrontSurface()->GetSurface(),
+        if (m_id == IDX(DDRAW_PAGE_BACK)) {
+            CWap* world = GetWorld();
+            m_surface = world->GetDeviceManager()->WrapAttachedSurface(
+                world->GetDisplayBuffers()->GetFrontSurface()->GetSurface(),
                 DDSCAPS_BACKBUFFER
             );
             if (m_surface == NULL) {
-                return 0;
+                return false;
             }
         }
         if (m_id != IDX(DDRAW_PAGE_BACK)) {
-            if (sysmem != 0) {
+            if (systemMemory != 0) {
                 m_surface =
                     GetWorld()->GetDeviceManager()->CreateOffscreenSurface(w, h, bpp, 0, -1);
             } else {
                 m_surface = GetWorld()->GetDeviceManager()->CreateKeyedSurface(w, h, bpp, 0, -1);
             }
             if (m_surface == NULL) {
-                return 0;
+                return false;
             }
         }
-        if (!CRenderSurface::SetGeom(w, h, bpp)) {
-            return 0;
+        if (!CRenderSurface::Resize(w, h, bpp)) {
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00164380, 0x98)
 void CVirtPage::DrawCount(RECT* rc, i32 n) {
-    char buf[0x20];
-    sprintf(buf, "%i", n);
-    CDDSurface* w = m_surface;
-    if (!w) {
-        return;
-    }
-    HDC hdc = NULL;
-    w->GetDirectDrawSurface()->GetDC(&hdc);
-    if (!hdc) {
-        return;
-    }
-    SetBkMode(hdc, TRANSPARENT);
-    SetTextColor(hdc, RGB(255, 255, 255));
-    DrawTextA(hdc, buf, strlen(buf), rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-    w->GetDirectDrawSurface()->ReleaseDC(hdc);
+    char text[32];
+    sprintf(text, "%i", n);
+    DrawLabel(rc, text);
 }
 
 RVA(0x00164420, 0x79)
 void CVirtPage::DrawLabel(RECT* rc, char* text) {
-    CDDSurface* w = m_surface;
-    if (!w) {
+    CDDSurface* surface = m_surface;
+    if (surface == NULL) {
         return;
     }
     HDC hdc = NULL;
-    w->GetDirectDrawSurface()->GetDC(&hdc);
-    if (!hdc) {
+    surface->GetDirectDrawSurface()->GetDC(&hdc);
+    if (hdc == NULL) {
         return;
     }
     SetBkMode(hdc, TRANSPARENT);
     SetTextColor(hdc, RGB(255, 255, 255));
-    DrawTextA(hdc, text, strlen(text), rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-    w->GetDirectDrawSurface()->ReleaseDC(hdc);
+    DrawText(hdc, text, strlen(text), rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+    surface->GetDirectDrawSurface()->ReleaseDC(hdc);
 }
 
+// The widest mode that DirectDraw can set as a Mode X mode.
+const i32 MODEX_MAX_WIDTH = 320;
+
 RVA(0x001644a0, 0x1b0)
-i32 CDDrawFrontSurface::SetGeometry(i32 w, i32 h, ColorDepth bpp) {
-    CWap* surfaceManager = GetWorld();
+b32 CDDrawFrontSurface::Create(i32 w, i32 h, ColorDepth bpp) {
+    CWap* world = GetWorld();
     m_width = w;
     m_height = h;
     m_bpp = bpp;
-    CDirectDrawMgr* deviceManager = surfaceManager->GetDeviceManager();
+    CDirectDrawMgr* deviceManager = world->GetDeviceManager();
     i32 mode = DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE;
-    if (w <= 0x140) {
+    if (w <= MODEX_MAX_WIDTH) {
         mode |= DDSCL_ALLOWMODEX;
     }
-    i32 hr;
-    if (HAS(static_cast<DDrawSurfaceMgrFlags>(surfaceManager->m_flags),
-            SURFACEMGR_EMULATION_ONLY)) {
-
+    b32 created;
+    if (HAS(world->m_flags, SURFACEMGR_EMULATION_ONLY)) {
         // API-forced: DirectDraw takes DDCREATE_EMULATIONONLY in the GUID* slot.
         GUID* emulationOnly = reinterpret_cast<GUID*>(DDCREATE_EMULATIONONLY);
-        hr = deviceManager->CreateDevice(surfaceManager->m_hWnd, emulationOnly, w, h, bpp, mode);
+        created = deviceManager->CreateDevice(world->m_hWnd, emulationOnly, w, h, bpp, mode);
     } else {
-        hr = deviceManager->CreateDevice(surfaceManager->m_hWnd, NULL, w, h, bpp, mode);
+        created = deviceManager->CreateDevice(world->m_hWnd, NULL, w, h, bpp, mode);
     }
-    if (hr == 0) {
-        DDrawDeviceError err = deviceManager->m_lastError;
-        if (err != DDRAWERR_NONE) {
-            switch (err) {
+    if (!created) {
+        if (deviceManager->m_lastError != DDRAWERR_NONE) {
+            switch (deviceManager->m_lastError) {
                 case DDRAWERR_CREATE:
                     GetWorld()->SetInitError(WORLDERR_DDRAW_CREATE);
-                    return 0;
+                    break;
                 case DDRAWERR_COOPERATIVE_LEVEL:
                     GetWorld()->SetInitError(WORLDERR_DDRAW_COOPERATIVE_LEVEL);
-                    return 0;
+                    break;
                 case DDRAWERR_CAPABILITIES:
                     GetWorld()->SetInitError(WORLDERR_DDRAW_CAPABILITIES);
-                    return 0;
+                    break;
                 case DDRAWERR_DISPLAY_MODE:
                     GetWorld()->SetInitError(WORLDERR_DDRAW_DISPLAY_MODE);
-                    return 0;
+                    break;
                 case DDRAWERR_COLOR_MASKS:
                     GetWorld()->SetInitError(WORLDERR_DDRAW_COLOR_MASKS);
-                    return 0;
+                    break;
                 default:
                     GetWorld()->SetInitError(WORLDERR_CREATE_DEVICE);
-                    return 0;
+                    break;
             }
+        } else {
+            GetWorld()->SetInitError(WORLDERR_CREATE_DEVICE);
         }
-        GetWorld()->SetInitError(WORLDERR_CREATE_DEVICE);
-        return 0;
+        return false;
     }
-    CWap* m2 = GetWorld();
-    i32 amode = 1;
-    if (HAS(static_cast<DDrawSurfaceMgrFlags>(m2->m_flags), SURFACEMGR_TRIPLE_BUFFER)) {
-        amode = 2;
+
+    i32 backBufferCount = 1;
+    if (HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
+        backBufferCount = 2;
     }
-    CDDSurface* surf = deviceManager->Create24BitPrimarySurface(amode);
-    m_surface = surf;
-    if (surf != NULL && surf->IsValid()) {
-        return 1;
+    m_surface = deviceManager->Create24BitPrimarySurface(backBufferCount);
+    if (m_surface != NULL && m_surface->IsValid()) {
+        return true;
     }
     GetWorld()->SetInitError(WORLDERR_CREATE_PALETTE_SURFACE);
-    return 0;
+    return false;
 }
 
 RVA(0x00164650, 0x3)
 void CVirtPage::BlitDirtyRect(CVirtPage* other, const POINT& pos, const SIZE& size) {}
 
 RVA(0x00164660, 0x46)
-i32 CRenderSurface::RestoreIfLost() {
-    CDDSurface* s = m_surface;
-    if (s != NULL) {
-        IDirectDrawSurface* dd = s->GetDirectDrawSurface();
-        if (dd == NULL || dd->IsLost() != 0) {
-            s = m_surface;
-            // The direct COM receivers preserve both restoration-path load lifetimes.
-            if (s->m_ddSurface->Restore() != 0) {
-                s = m_surface;
-                if (s->m_ddSurface->Restore() != 0) {
-                    return 0;
+b32 CRenderSurface::RestoreIfLost() {
+    if (m_surface != NULL) {
+        if (IsSurfaceLost(m_surface)) {
+            if (RestoreSurface(m_surface) != DD_OK) {
+                if (RestoreSurface(m_surface) != DD_OK) {
+                    return false;
                 }
             }
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x001646b0, 0xde)
-i32 CDDrawFrontSurface::SetGeom(i32 w, i32 h, ColorDepth bpp) {
+b32 CDDrawFrontSurface::Resize(i32 w, i32 h, ColorDepth bpp) {
     if (m_width == w && m_height == h && m_bpp == bpp) {
-        return 1;
+        return true;
     }
     CDirectDrawMgr* manager = GetWorld()->GetDeviceManager();
     if (manager == NULL) {
-        return 0;
+        return false;
     }
     manager->RemoveSurface(m_surface);
     m_surface = NULL;
-    if (manager->ConfigureSurface(w, h, bpp, 0, 0) != BPP_UNSET) {
-        return 0;
+    if (manager->ConfigureSurface(w, h, bpp, 0, 0) != DD_OK) {
+        return false;
     }
-    i32 amode = 1;
-    if (HAS(static_cast<DDrawSurfaceMgrFlags>(GetWorld()->m_flags), SURFACEMGR_TRIPLE_BUFFER)) {
-        amode = 2;
+    i32 backBufferCount = 1;
+    if (HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
+        backBufferCount = 2;
     }
-    m_surface = manager->Create24BitPrimarySurface(amode);
+    m_surface = manager->Create24BitPrimarySurface(backBufferCount);
     if (m_surface == NULL) {
-        return 0;
+        return false;
     }
     if (!m_surface->IsValid()) {
-        return 0;
+        return false;
     }
-    return CRenderSurface::SetGeom(w, h, bpp);
+    return CRenderSurface::Resize(w, h, bpp);
 }
 
+const i32 DEFAULT_FLASH_INTERVAL_MS = 50;
+
 RVA(0x00164790, 0x41)
-i32 CRenderState::SetPosition(i32 x, i32 y) {
+b32 CRenderState::SetPosition(i32 x, i32 y) {
     m_screenX = x;
     m_imageOffsetX = 0;
     m_imageOffsetY = 0;
     m_stateFlags = SPRITE_STATE_NONE;
     m_flashCountdown = 0;
     m_screenY = y;
-    m_flashInterval = 0x32;
+    m_flashInterval = DEFAULT_FLASH_INTERVAL_MS;
     ResetDrawFill();
     m_level = GetWorld()->GetLevel();
-    return 1;
+    return true;
 }
 
 RVA(0x001647e0, 0x48)
-i32 CRenderState::Init(
+b32 CRenderState::Init(
     CWap* owner,
     i32 id,
     i32 resolveX,
@@ -530,70 +476,62 @@ i32 CRenderState::Init(
     ResetDrawFill();
     SetPosition(resolveX, resolveY);
     m_stateFlags = stateFlags;
-    return 1;
+    return true;
 }
 
 RVA(0x00164830, 0xec)
-i32 CLogic::Archive(CArchiver* archive, i32 mode, u32 typeId, long object) {
+b32 CLogic::Archive(CArchiver* archive, i32 mode, u32 typeId, long object) {
     if (archive == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_PRESAVE:
-            m_targetId = 0;
-            if (m_target) {
-                m_targetId = m_target->GetObjectId();
+            if (!CacheTargetId(archive)) {
+                return false;
             }
             break;
         case SERIAL_SAVE:
-
-            if (Save(archive) == 0) {
-                return 0;
+            if (!Save(archive)) {
+                return false;
             }
             break;
         case SERIAL_LOAD:
-
-            if (Load(archive) == 0) {
-                return 0;
+            if (!Load(archive)) {
+                return false;
             }
             break;
         case SERIAL_POSTLOAD:
-            if (m_targetId) {
-                m_target = LookupObjectById(
-                    m_world->ChildGroup()->m_registeredGameObjectsById,
-                    m_targetId
-                );
+            if (!ResolveTarget(archive)) {
+                return false;
             }
             break;
-        default:
-            break;
     }
-    if (m_userLogic) {
-        if (m_userLogic->Archive(archive, mode, typeId, object) == 0) {
-            return 0;
+    if (m_userLogic != NULL) {
+        if (!m_userLogic->Archive(archive, mode, typeId, object)) {
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00164920, 0x35)
-i32 CLogic::CacheTargetId(void* context) {
+b32 CLogic::CacheTargetId(void* context) {
     if (context == NULL) {
-        return 0;
+        return false;
     }
     m_targetId = 0;
-    if (m_target) {
+    if (m_target != NULL) {
         m_targetId = m_target->GetObjectId();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00164960, 0x41a)
-i32 CLogic::Save(CArchiver* ar) {
+b32 CLogic::Save(CArchiver* ar) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     ar->Write(&m_eventCode, sizeof(m_eventCode));
     ar->Write(&m_timeDelay, sizeof(m_timeDelay));
@@ -662,17 +600,16 @@ i32 CLogic::Save(CArchiver* ar) {
     ar->Write(&m_reserved164, sizeof(m_reserved164));
     ar->Write(&m_targetId, sizeof(m_targetId));
     ar->Write(&m_payloadSize, sizeof(m_payloadSize));
-    u8* payload = m_payload;
-    if (payload && m_payloadSize > 0) {
-        ar->Write(payload, m_payloadSize);
+    if (m_payload != NULL && m_payloadSize > 0) {
+        ar->Write(m_payload, m_payloadSize);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00164d80, 0x421)
-i32 CLogic::Load(CArchiver* ar) {
+b32 CLogic::Load(CArchiver* ar) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     ar->Read(&m_eventCode, sizeof(m_eventCode));
     ar->Read(&m_timeDelay, sizeof(m_timeDelay));
@@ -745,20 +682,20 @@ i32 CLogic::Load(CArchiver* ar) {
         m_payload = new u8[m_payloadSize];
         ar->Read(m_payload, m_payloadSize);
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001651b0, 0x5d)
-i32 CLogic::ResolveTarget(void* context) {
+b32 CLogic::ResolveTarget(void* context) {
     if (context == NULL) {
-        return 0;
+        return false;
     }
-    if (m_targetId) {
+    if (m_targetId != 0) {
         m_target = LookupObjectById(m_world->ChildGroup()->m_registeredGameObjectsById, m_targetId);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00165210, 0xa2)
@@ -766,41 +703,36 @@ void CLogicMgr::Unload() {
     CObject* value = NULL;
     POSITION pos = m_templatesByName.GetStartPosition();
     CString key;
-    if (pos != NULL) {
-        do {
-            m_templatesByName.GetNextAssoc(pos, key, value);
-            if (value != NULL) {
-                delete static_cast<CLogic*>(value);
-            }
-        } while (pos != NULL);
+    while (pos != NULL) {
+        m_templatesByName.GetNextAssoc(pos, key, value);
+        if (value != NULL) {
+            delete static_cast<CLogic*>(value);
+        }
     }
     m_templatesByName.RemoveAll();
 }
 
 RVA(0x001652c0, 0x92)
 CLogic* CLogicMgr::RegisterLogicType(LogicRecordDispatchFn dispatch, const char* key, i32 flags) {
-
-    CLogic* record = new CLogic(GetWorld(), m_templatesByName.GetCount());
-
-    if (record->Init(dispatch, flags) == 0) {
-        if (record != NULL) {
-            delete record;
+    CLogic* logic = new CLogic(GetWorld(), m_templatesByName.GetCount());
+    if (!logic->Init(dispatch, flags)) {
+        if (logic != NULL) {
+            delete logic;
         }
         return NULL;
     }
-    m_templatesByName[key] = static_cast<CObject*>(record);
-    return record;
+    m_templatesByName[key] = logic;
+    return logic;
 }
 
 RVA(0x00165360, 0xf1)
-CString CLogicMgr::FindLogicTypeKey(CLogic* record) {
+CString CLogicMgr::FindLogicTypeKey(CLogic* logic) {
     CObject* value = NULL;
     POSITION pos = m_templatesByName.GetStartPosition();
     CString key;
     while (pos != NULL) {
         m_templatesByName.GetNextAssoc(pos, key, value);
-
-        if (value != NULL && static_cast<CLogic*>(value)->GetDispatch() == record->GetDispatch()) {
+        if (value != NULL && static_cast<CLogic*>(value)->GetDispatch() == logic->GetDispatch()) {
             return key;
         }
     }
@@ -808,84 +740,90 @@ CString CLogicMgr::FindLogicTypeKey(CLogic* record) {
     return empty;
 }
 
-// @early-stop
+// The ten words that CAniFrameRecord::Parse reads in front of the cue names.
+const i32 ANI_FRAME_RECORD_BYTES = 10 * sizeof(i16);
 
-// @early-stop
 RVA(0x00165460, 0x156)
-i32 CAni::Build(CSoundMgr* soundRegistry, CAniSource* source, i32 flags) {
+b32 CAni::Build(CSoundMgr* soundRegistry, u8* data, i32 flags) {
     m_flags = flags;
     m_durationScale = 1.0f;
     m_durationMs = 0;
-    const char* cursor = source->m_data;
-    m_flags = source->m_flags | flags;
+    RecordBytes<CAniSource> source;
+    source.m_bytes = data;
+    CAniSource* header = source.m_rec;
+    m_flags = header->m_flags | flags;
+    data += sizeof(CAniSource);
 
-    if (source->m_nameLengthBytes != 0) {
-        m_name = new char[source->m_nameLengthBytes + 2];
-        u32 nameIndex;
-        for (nameIndex = 0; nameIndex < source->m_nameLengthBytes; nameIndex++) {
-            m_name[nameIndex] = *cursor++;
+    if (header->m_nameLengthBytes != 0) {
+        m_name = new char[header->m_nameLengthBytes + 2];
+        u32 i;
+        for (i = 0; i < header->m_nameLengthBytes; i++) {
+            m_name[i] = *data++;
         }
-        m_name[nameIndex] = 0;
+        m_name[i] = '\0';
     } else {
         m_name = NULL;
     }
 
-    i32 recordIndex;
-    for (recordIndex = 0; recordIndex < source->m_recordCount; recordIndex++) {
+    for (i32 recordIndex = 0; recordIndex < header->m_recordCount; recordIndex++) {
         CAniFrameRecord* record = new CAniFrameRecord;
-
-        Pix16CPtr recordData;
-        recordData.m_chars = cursor;
-        if (record->Parse(soundRegistry, recordData.m_swords) == 0) {
+        if (!record->Parse(soundRegistry, Span16(data))) {
             delete record;
-            DELETE_ANIMATION_SEQUENCE_CONTENTS(recordIndex);
-            return 0;
+            DeleteAll();
+            return false;
         }
         m_records.Add(record);
-        cursor += g_aniParsedCueListBytes + 0x14;
+        data += g_aniParsedCueListBytes + ANI_FRAME_RECORD_BYTES;
         m_durationMs += record->GetDurationMs();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x001655c0, 0x53)
-i32 CAni::LoadResource(CSoundMgr* soundRegistry, CRezItm* entry, i32 flags) {
+b32 CAni::LoadResource(CSoundMgr* soundRegistry, CRezItm* entry, i32 flags) {
     if (entry->GetType() != REZ_TAG_ANI) {
-        return 0;
+        return false;
     }
     m_flags = flags;
-    RecordBytes<CAniSource> source;
-    source.m_bytes = entry->Load();
-    if (source.m_bytes == NULL) {
-        return 0;
+    u8* data = entry->Load();
+    if (data == NULL) {
+        return false;
     }
-    i32 loaded = Build(soundRegistry, source.m_rec, 0);
+    b32 loaded = Build(soundRegistry, data, 0);
     entry->UnLoad();
     return loaded;
 }
 
 RVA(0x00165620, 0x101)
-i32 CAni::LoadFile(CSoundMgr* soundRegistry, const char* filename, i32 unused) {
+b32 CAni::LoadFile(CSoundMgr* soundRegistry, const char* filename, i32 unused) {
     CFile file;
-    if (file.Open(filename, CFile::modeRead, NULL) == false) {
-        return 0;
+    if (!file.Open(filename, CFile::modeRead, NULL)) {
+        return false;
     }
     u32 fileSize = file.GetLength();
-    RecordBytes<CAniSource> source;
-    source.m_bytes = new u8[fileSize];
-    if (file.Read(source.m_bytes, fileSize) == 0) {
-        delete[] source.m_bytes;
-        return 0;
+    u8* data = new u8[fileSize];
+    if (file.Read(data, fileSize) == 0) {
+        delete[] data;
+        return false;
     }
-    i32 loaded = Build(soundRegistry, source.m_rec, 0);
-    delete[] source.m_bytes;
+    b32 loaded = Build(soundRegistry, data, 0);
+    delete[] data;
     return loaded;
 }
 
 RVA(0x00165730, 0x4c)
 void CAni::DeleteAll() {
-    i32 i;
-    DELETE_ANIMATION_SEQUENCE_CONTENTS(i);
+    for (i32 i = 0; i < m_records.GetSize(); i++) {
+        CAniFrameRecord* record = static_cast<CAniFrameRecord*>(m_records.GetAt(i));
+        if (record != NULL) {
+            delete record;
+        }
+    }
+    if (m_name != NULL) {
+        delete[] m_name;
+        m_name = NULL;
+    }
+    m_records.RemoveAll();
 }
 
 RVA_COMPGEN(0x00165780, 0x1e, ??_GCAniFrameRecord@@UAEPAXI@Z)
@@ -893,16 +831,14 @@ RVA_COMPGEN(0x001657a0, 0x66, ??1CAniFrameRecord@@UAE@XZ)
 
 RVA(0x00165810, 0xa9)
 void CDDrawPaletteRegistry::Unload() {
-    CObject* val = NULL;
+    CObject* value = NULL;
     POSITION pos = m_palettesByName.GetStartPosition();
     CString key;
-    if (pos != NULL) {
-        do {
-            m_palettesByName.GetNextAssoc(pos, key, val);
-            if (val != NULL) {
-                delete (static_cast<CDDrawPaletteResource*>(val));
-            }
-        } while (pos != NULL);
+    while (pos != NULL) {
+        m_palettesByName.GetNextAssoc(pos, key, value);
+        if (value != NULL) {
+            delete static_cast<CDDrawPaletteResource*>(value);
+        }
     }
     m_palettesByName.RemoveAll();
     m_activePalette = NULL;
@@ -911,57 +847,58 @@ void CDDrawPaletteRegistry::Unload() {
 RVA(0x001658c0, 0xcc)
 CDDrawPaletteResource*
 CDDrawPaletteRegistry::LoadPaletteFromSource(CRezItm* src, const char* key, i32 flags) {
-    RecordBytes<char> source;
-    source.m_bytes = src->Load();
-    u8* data = source.m_bytes;
+    u8* data = src->Load();
     if (data == NULL) {
         return NULL;
     }
-    CDDrawPaletteResource* w = new CDDrawPaletteResource(m_palettesByName.GetCount(), m_world);
-    if (w->CreatePaletteFromRgb(data, flags) == 0) {
+    CDDrawPaletteResource* palette =
+        new CDDrawPaletteResource(m_palettesByName.GetCount(), m_world);
+    if (!palette->CreatePaletteFromRgb(data, flags)) {
         src->UnLoad();
-        if (w != NULL) {
-            delete w;
+        if (palette != NULL) {
+            delete palette;
         }
         return NULL;
     }
     src->UnLoad();
-    char buf[0x50];
+    char name[80];
     if (key != NULL) {
-        strcpy(buf, key);
+        strcpy(name, key);
     } else {
-        strcpy(buf, src->GetName());
+        strcpy(name, src->GetName());
     }
-    m_palettesByName[buf] = static_cast<CObject*>(w);
-    return w;
+    m_palettesByName[name] = palette;
+    return palette;
 }
 
 RVA(0x00165990, 0x77)
 CDDrawPaletteResource*
 CDDrawPaletteRegistry::CreatePaletteFromRgb(u8* data, const char* key, i32 flags) {
-    CDDrawPaletteResource* w = new CDDrawPaletteResource(m_palettesByName.GetCount(), m_world);
-    if (w->CreatePaletteFromRgb(data, flags) == 0) {
-        if (w != NULL) {
-            delete w;
+    CDDrawPaletteResource* palette =
+        new CDDrawPaletteResource(m_palettesByName.GetCount(), m_world);
+    if (!palette->CreatePaletteFromRgb(data, flags)) {
+        if (palette != NULL) {
+            delete palette;
         }
         return NULL;
     }
-    m_palettesByName[key] = static_cast<CObject*>(w);
-    return w;
+    m_palettesByName[key] = palette;
+    return palette;
 }
 
 RVA(0x00165a10, 0x77)
 CDDrawPaletteResource*
 CDDrawPaletteRegistry::LoadPaletteFromFile(char* path, const char* key, i32 flags) {
-    CDDrawPaletteResource* w = new CDDrawPaletteResource(m_palettesByName.GetCount(), m_world);
-    if (w->LoadPaletteFromFile(path, flags) == 0) {
-        if (w != NULL) {
-            delete w;
+    CDDrawPaletteResource* palette =
+        new CDDrawPaletteResource(m_palettesByName.GetCount(), m_world);
+    if (!palette->LoadPaletteFromFile(path, flags)) {
+        if (palette != NULL) {
+            delete palette;
         }
         return NULL;
     }
-    m_palettesByName[key] = static_cast<CObject*>(w);
-    return w;
+    m_palettesByName[key] = palette;
+    return palette;
 }
 
 RVA(0x00165a90, 0xf4)
@@ -976,38 +913,37 @@ CDDrawPaletteRegistry::LoadPaletteFromTrailingData(CRezItm* src, const char* key
     }
 
     i32 length = static_cast<i32>(src->GetSize());
-    CDDrawPaletteResource* w = new CDDrawPaletteResource(m_palettesByName.GetCount(), m_world);
-    if (w->CreatePaletteFromTrailingData(data, length, flags) == 0) {
-        if (w != NULL) {
-            delete w;
+    CDDrawPaletteResource* palette =
+        new CDDrawPaletteResource(m_palettesByName.GetCount(), m_world);
+    if (!palette->CreatePaletteFromTrailingData(data, length, flags)) {
+        if (palette != NULL) {
+            delete palette;
         }
         return NULL;
     }
 
-    char buf[0x50];
+    char name[80];
     if (key != NULL) {
-        strcpy(buf, key);
+        strcpy(name, key);
     } else {
-        strcpy(buf, src->GetName());
+        strcpy(name, src->GetName());
     }
-    m_palettesByName[buf] = static_cast<CObject*>(w);
-    return w;
+    m_palettesByName[name] = palette;
+    return palette;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00165b90, 0xa9)
 void CDDrawPaletteRegistry::ClearPalettes() {
-    CObject* val = NULL;
+    CObject* value = NULL;
     POSITION pos = m_palettesByName.GetStartPosition();
     CString key;
-    if (pos != NULL) {
-        do {
-            m_palettesByName.GetNextAssoc(pos, key, val);
-            if (val != NULL) {
-                delete (static_cast<CDDrawPaletteResource*>(val));
-            }
-        } while (pos != NULL);
+    while (pos != NULL) {
+        m_palettesByName.GetNextAssoc(pos, key, value);
+        if (value != NULL) {
+            delete static_cast<CDDrawPaletteResource*>(value);
+        }
     }
     m_palettesByName.RemoveAll();
     m_activePalette = NULL;
@@ -1016,115 +952,115 @@ void CDDrawPaletteRegistry::ClearPalettes() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00165c40, 0xe7)
-i32 CDDrawPaletteRegistry::RemovePalette(CObject* obj) {
-    CDDrawPaletteResource* w = static_cast<CDDrawPaletteResource*>(obj);
-    if (m_activePalette == w) {
+b32 CDDrawPaletteRegistry::RemovePalette(CObject* obj) {
+    CDDrawPaletteResource* palette = static_cast<CDDrawPaletteResource*>(obj);
+    if (m_activePalette == palette) {
         m_activePalette = NULL;
     }
-    CObject* val = NULL;
+    CObject* value = NULL;
     POSITION pos = m_palettesByName.GetStartPosition();
     CString key;
     while (pos != NULL) {
-        m_palettesByName.GetNextAssoc(pos, key, val);
-        if (val == obj) {
+        m_palettesByName.GetNextAssoc(pos, key, value);
+        if (value == obj) {
             m_palettesByName.RemoveKey(key);
-            if (w != NULL) {
-                delete w;
+            if (palette != NULL) {
+                delete palette;
             }
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00165d30, 0x5f)
-i32 CDDrawPaletteRegistry::RemovePaletteByName(const char* key) {
-    CDDrawPaletteResource* w = MapFind<CDDrawPaletteResource>(m_palettesByName, key);
-    if (w == NULL) {
-        return 0;
+b32 CDDrawPaletteRegistry::RemovePaletteByName(const char* key) {
+    CDDrawPaletteResource* palette = MapFind<CDDrawPaletteResource>(m_palettesByName, key);
+    if (palette == NULL) {
+        return false;
     }
-    if (m_activePalette == w) {
+    if (m_activePalette == palette) {
         m_activePalette = NULL;
     }
     m_palettesByName.RemoveKey(key);
-    delete w;
-    return 1;
+    delete palette;
+    return true;
 }
 
 RVA_COMPGEN(0x00165db0, 0x1e, ??_GCDDrawPaletteResource@@UAEPAXI@Z)
 RVA_COMPGEN(0x00165dd0, 0x5b, ??1CDDrawPaletteResource@@UAE@XZ)
 
 RVA(0x00165e30, 0x27)
-i32 CArchiver::SetName(const char* name, i32 mode, i32 option) {
+b32 CArchiver::SetName(const char* name, i32 mode, i32 option) {
     m_name = name;
     m_mode = mode;
     m_option = option;
-    return 1;
+    return true;
 }
 
 RVA(0x00165e60, 0x82)
-i32 CFileMem::Open() {
+b32 CFileMem::Open() {
     if (m_name.IsEmpty()) {
-        return 0;
+        return false;
     }
 
     if (WantRead()) {
-        CFile* io = &m_file;
-        if (!io->Open(m_name, CFile::modeRead, NULL)) {
-            return 0;
+        CFile* file = &m_file;
+        if (!file->Open(m_name, CFile::modeRead, NULL)) {
+            return false;
         }
-        m_length = io->GetLength();
+        m_length = file->GetLength();
         m_offset = 0;
-        return 1;
+        return true;
     }
 
-    CFile* out = &m_file;
-    if (!out->Open(m_name, CFile::modeCreate | CFile::modeWrite, NULL)) {
-        return 0;
+    CFile* file = &m_file;
+    if (!file->Open(m_name, CFile::modeCreate | CFile::modeWrite, NULL)) {
+        return false;
     }
     m_length = 0;
     m_offset = 0;
-    return 1;
+    return true;
 }
 
 RVA(0x00165ef0, 0xf)
-i32 CFileMem::Ready() {
-    CFile* io = &m_file;
-    io->Close();
-    return 1;
+b32 CFileMem::Ready() {
+    CFile* file = &m_file;
+    file->Close();
+    return true;
 }
 
 RVA(0x00165f00, 0x48)
-i32 CFileMem::Read(void* buf, i32 n) {
+b32 CFileMem::Read(void* buf, i32 n) {
     if (buf == NULL) {
-        return 0;
+        return false;
     }
     if (n == 0) {
-        return 0;
+        return false;
     }
-    CFile* io = &m_file;
-    if (io->Read(buf, n) != static_cast<u32>(n)) {
-        return 0;
+    CFile* file = &m_file;
+    if (file->Read(buf, n) != static_cast<u32>(n)) {
+        return false;
     }
     m_offset += n;
-    return 1;
+    return true;
 }
 
 RVA(0x00165f50, 0x45)
-i32 CFileMem::Write(const void* buf, i32 n) {
+b32 CFileMem::Write(const void* buf, i32 n) {
     if (buf == NULL) {
-        return 0;
+        return false;
     }
     if (n == 0) {
-        return 0;
+        return false;
     }
-    CFile* io = &m_file;
-    io->Write(buf, n);
+    CFile* file = &m_file;
+    file->Write(buf, n);
     m_length += n;
     m_offset += n;
-    return 1;
+    return true;
 }
 
 RVA(0x00165fa0, 0x93)
@@ -1134,21 +1070,16 @@ void CTransientPixel::Render(CVirtPage* backBuffer, CVirtPage* overlay) {
 }
 
 RVA(0x00166040, 0x66)
-i32 CTransientImage::SetImageByName(const char* imageSetName, i32 frameIndex) {
-    CImageSet* imageSet = GetWorld()->FindImageSet(imageSetName);
-    CImage* image = imageSet != NULL ? imageSet->GetAt(frameIndex) : NULL;
-    m_image = image;
-    return image != NULL;
+b32 CTransientImage::SetImageByName(const char* imageSetName, i32 frameIndex) {
+    m_image = GetWorld()->FindFrame(imageSetName, frameIndex);
+    return m_image != NULL;
 }
 
 RVA(0x001660b0, 0x33)
 void CTransientImage::Render(CVirtPage* backBuffer, CVirtPage* overlay) {
     m_image->RenderImage(this, backBuffer);
     if (overlay->GetSurface() != NULL
-        && !HAS(
-            static_cast<RenderBufferFlags>(overlay->m_flags),
-            RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW
-        )) {
+        && !HAS(overlay->m_flags, RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW)) {
         m_image->RenderImage(this, overlay);
     }
 }

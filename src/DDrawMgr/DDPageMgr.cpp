@@ -5,7 +5,6 @@
 #include <ComOutRef.h>
 #include <Crypto/FecCrypt.h>
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/DDScreen.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelShift.h>

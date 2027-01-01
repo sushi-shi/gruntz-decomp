@@ -9,13 +9,7 @@
 
 inline void FlipFrontAndRestoreOverlay(CDisplayBuffers* pages) {
     pages->GetFrontSurface()->GetSurface()->Flip(NULL);
-    pages->GetBackBuffer()->GetSurface()->BltFast(
-        0,
-        0,
-        pages->GetOverlayBuffer()->GetSurface(),
-        &pages->GetOverlayBuffer()->m_srcRect,
-        DDBLTFAST_WAIT
-    );
+    CopyPage(pages->GetBackBuffer(), pages->GetOverlayBuffer());
 }
 
 #endif // GRUNTZ_DDRAWMGR_DDRAWSUBMGRPAGESINLINE_H

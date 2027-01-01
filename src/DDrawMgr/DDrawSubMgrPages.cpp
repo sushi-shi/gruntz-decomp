@@ -49,27 +49,26 @@
 #include <string.h>
 
 RVA(0x001588f0, 0x1c5)
-i32 CDisplayBuffers::CreateChildren(i32 w, i32 h, ColorDepth bpp, i32 flags) {
-
-    m_frontSurface = new CDDrawFrontSurface(m_world, 0, 0);
+b32 CDisplayBuffers::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
+    m_frontSurface = new CDDrawFrontSurface(m_world, IDX(DDRAW_PAGE_FRONT), 0);
     m_backBuffer = new CVirtPage(m_world, IDX(DDRAW_PAGE_BACK), 0);
     m_overlayBuffer = new CVirtPage(m_world, IDX(DDRAW_PAGE_OVERLAY), 0);
 
-    if (m_frontSurface->SetGeometry(w, h, bpp) == BPP_UNSET) {
+    if (!m_frontSurface->Create(w, h, bpp)) {
         GetWorld()->SetInitError(WORLDERR_FRONT_SURFACE);
-        return 0;
+        return false;
     }
-    if (m_backBuffer->Create(w, h, bpp, 0) == BPP_UNSET) {
+    if (!m_backBuffer->Create(w, h, bpp, 0)) {
         GetWorld()->SetInitError(WORLDERR_BACK_SURFACE);
-        return 0;
+        return false;
     }
-    if (!HAS(static_cast<DDrawSurfaceMgrFlags>(flags), SURFACEMGR_SKIP_OVERLAY)) {
-        if (m_overlayBuffer->Create(w, h, bpp, 0) == BPP_UNSET) {
+    if (!HAS(flags, SURFACEMGR_SKIP_OVERLAY)) {
+        if (!m_overlayBuffer->Create(w, h, bpp, 0)) {
             GetWorld()->SetInitError(WORLDERR_OVERLAY_SURFACE);
-            return 0;
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00158ac0, 0x44)
@@ -82,37 +81,37 @@ void CDisplayBuffers::Unload() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00158b10, 0x2c)
-i32 CDisplayBuffers::ResolvePageImage(char* name, DDrawPageKind pageIndex) {
-    CVirtPage* p;
-    if (pageIndex == DDRAW_PAGE_OVERLAY) {
-        p = m_overlayBuffer;
-        if (!p) {
-            return 0;
+b32 CDisplayBuffers::LoadPageImageFile(char* path, DDrawPageKind page) {
+    CVirtPage* target;
+    if (page == DDRAW_PAGE_OVERLAY) {
+        target = m_overlayBuffer;
+        if (target == NULL) {
+            return false;
         }
     } else {
-        p = m_backBuffer;
-        if (!p) {
-            return 0;
+        target = m_backBuffer;
+        if (target == NULL) {
+            return false;
         }
     }
-    return p->ResolveImageName(name);
+    return target->LoadImageFile(path);
 }
 
 RVA(0x00158b40, 0x2c)
-i32 CDisplayBuffers::LoadPageImage(CRezItm* src, DDrawPageKind pageIndex) {
-    CVirtPage* p;
-    if (pageIndex == DDRAW_PAGE_OVERLAY) {
-        p = m_overlayBuffer;
-        if (!p) {
-            return 0;
+b32 CDisplayBuffers::LoadPageImage(CRezItm* src, DDrawPageKind page) {
+    CVirtPage* target;
+    if (page == DDRAW_PAGE_OVERLAY) {
+        target = m_overlayBuffer;
+        if (target == NULL) {
+            return false;
         }
     } else {
-        p = m_backBuffer;
-        if (!p) {
-            return 0;
+        target = m_backBuffer;
+        if (target == NULL) {
+            return false;
         }
     }
-    return p->LoadImage(src);
+    return target->LoadImage(src);
 }
 
 // @dead-code
@@ -125,95 +124,89 @@ void CDisplayBuffers::BltDirtyChildrenEx() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00158b90, 0x28)
-void CDisplayBuffers::FlipAndNotify() {
+void CDisplayBuffers::FlipAndBltDirtyChildren() {
     m_frontSurface->GetSurface()->Flip(NULL);
-    CWap* n = GetWorld();
-    CDynamicMgr* c = n->ChildGroup();
-    CDisplayBuffers* s = n->GetDisplayBuffers();
-    c->BltDirtyChildren(s->GetBackBuffer(), s->GetOverlayBuffer());
+    CWap* world = GetWorld();
+    CDynamicMgr* children = world->ChildGroup();
+    CDisplayBuffers* pages = world->GetDisplayBuffers();
+    children->BltDirtyChildren(pages->GetBackBuffer(), pages->GetOverlayBuffer());
 }
 
 RVA(0x00158bc0, 0x2e)
-i32 CDisplayBuffers::RestoreLostSurfaces() {
-    if (m_frontSurface && !m_frontSurface->RestoreIfLost()) {
-        return 0;
+b32 CDisplayBuffers::RestoreLostSurfaces() {
+    if (m_frontSurface != NULL && !m_frontSurface->RestoreIfLost()) {
+        return false;
     }
-    if (m_overlayBuffer && !m_overlayBuffer->RestoreIfLost()) {
-        return 0;
+    if (m_overlayBuffer != NULL && !m_overlayBuffer->RestoreIfLost()) {
+        return false;
     }
-    return 1;
-}
-
-static inline b32 IsOverlayLoaded(CVirtPage* overlay) {
-    return overlay && overlay->IsValid();
+    return true;
 }
 
 RVA(0x00158bf0, 0x7f)
-i32 CDisplayBuffers::ResizePages(i32 w, i32 h, ColorDepth bpp) {
-    CDDrawFrontSurface* p = m_frontSurface;
-    if (p->GetWidth() != w || p->GetHeight() != h || p->m_bpp != bpp) {
-        if (!m_frontSurface->SetGeom(w, h, bpp)) {
-            return 0;
+b32 CDisplayBuffers::ResizePages(i32 w, i32 h, ColorDepth bpp) {
+    if (m_frontSurface->GetWidth() != w || m_frontSurface->GetHeight() != h
+        || m_frontSurface->m_bpp != bpp) {
+        if (!m_frontSurface->Resize(w, h, bpp)) {
+            return false;
         }
-        if (!m_backBuffer->SetGeom(w, h, bpp)) {
-            return 0;
+        if (!m_backBuffer->Resize(w, h, bpp)) {
+            return false;
         }
-        if (IsOverlayLoaded(m_overlayBuffer)) {
-            if (!m_overlayBuffer->SetGeom(w, h, bpp)) {
-                return 0;
+        if (HasOverlay()) {
+            if (!m_overlayBuffer->Resize(w, h, bpp)) {
+                return false;
             }
         }
     }
-    return 1;
-}
-
-static inline b32 CopyFrontSurface(CDDrawFrontSurface* front, CVirtPage* target) {
-    if (front == NULL) {
-        return false;
-    }
-    CDDSurface* source = front->GetSurface();
-    if (source == NULL) {
-        return false;
-    }
-    CDDSurface* dest = target->GetSurface();
-    if (dest == NULL) {
-        return false;
-    }
-    i32 result = dest->Blt(source);
-    return result == 0;
+    return true;
 }
 
 RVA(0x00158c70, 0x36)
-i32 CDisplayBuffers::CopyFrontToSurface(CVirtPage* dst) {
-    return CopyFrontSurface(m_frontSurface, dst);
+b32 CDisplayBuffers::CopyFrontToSurface(CVirtPage* dst) {
+    if (m_frontSurface == NULL) {
+        return false;
+    }
+    CDDSurface* source = m_frontSurface->GetSurface();
+    if (source == NULL) {
+        return false;
+    }
+    CDDSurface* dest = dst->GetSurface();
+    if (dest == NULL) {
+        return false;
+    }
+    HRESULT hr = dest->Blt(source);
+    return hr == DD_OK;
 }
 
 RVA(0x00158cb0, 0x6a)
-i32 CDisplayBuffers::CreateOverlay(i32 copyFromBack, i32 createFlag) {
+b32 CDisplayBuffers::CreateOverlay(b32 copyFromBack, i32 flags) {
     if (m_overlayBuffer->IsValid()) {
-        return 0;
+        return false;
     }
-    CVirtPage* backBuffer = m_backBuffer;
     if (!m_overlayBuffer->Create(
-            backBuffer->GetWidth(),
-            backBuffer->GetHeight(),
-            backBuffer->m_bpp,
-            createFlag
+            m_backBuffer->GetWidth(),
+            m_backBuffer->GetHeight(),
+            m_backBuffer->m_bpp,
+            flags
         )) {
-        return 0;
+        return false;
     }
     if (copyFromBack) {
-        COPY_RENDER_BUFFER(m_overlayBuffer, m_backBuffer);
+        CopyPage(m_overlayBuffer, m_backBuffer);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00158d20, 0x16)
-i32 CDisplayBuffers::HasOverlay() {
-    if (!m_overlayBuffer) {
-        return 0;
+b32 CDisplayBuffers::HasOverlay() {
+    if (m_overlayBuffer == NULL) {
+        return false;
     }
-    return m_overlayBuffer->IsValid() != 0;
+    if (!m_overlayBuffer->IsValid()) {
+        return false;
+    }
+    return true;
 }
 
 // @dead-code
@@ -231,63 +224,58 @@ void CDisplayBuffers::ClearAllPages(u32 color) {
     m_frontSurface->GetSurface()->Flip(NULL);
     m_backBuffer->GetSurface()->Fill(color);
     m_frontSurface->GetSurface()->Flip(NULL);
-    if (HAS(static_cast<DDrawSurfaceMgrFlags>(GetWorld()->m_flags), SURFACEMGR_TRIPLE_BUFFER)) {
+    if (HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
         m_backBuffer->GetSurface()->Fill(color);
         m_frontSurface->GetSurface()->Flip(NULL);
     }
 }
 
 RVA(0x00158dc0, 0x7d)
-i32 CDisplayBuffers::CopyFrontToBackBuffers() {
-    b32 ok = CopyFrontSurface(m_frontSurface, m_backBuffer);
-    if (ok
-        && HAS(static_cast<DDrawSurfaceMgrFlags>(GetWorld()->m_flags), SURFACEMGR_TRIPLE_BUFFER)) {
+b32 CDisplayBuffers::CopyFrontToBackBuffers() {
+    b32 ok = CopyFrontToSurface(m_backBuffer);
+    if (ok && HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
         m_frontSurface->GetSurface()->Flip(NULL);
-        ok = CopyFrontSurface(m_frontSurface, m_backBuffer);
+        ok = CopyFrontToSurface(m_backBuffer);
     }
     return ok;
 }
 
 RVA(0x00158e40, 0x4c)
-i32 CDisplayBuffers::CopyFrontToOverlay() {
-    if (!IsOverlayLoaded(m_overlayBuffer)) {
-        return 0;
+b32 CDisplayBuffers::CopyFrontToOverlay() {
+    if (!HasOverlay()) {
+        return false;
     }
-    return CopyFrontSurface(m_frontSurface, m_overlayBuffer);
+    return CopyFrontToSurface(m_overlayBuffer);
 }
 
 RVA(0x00158e90, 0x47)
-i32 CDisplayBuffers::CopyBackToOverlay() {
-    if (!m_backBuffer) {
-        return 0;
+b32 CDisplayBuffers::CopyBackToOverlay() {
+    if (m_backBuffer == NULL) {
+        return false;
     }
-    if (!m_overlayBuffer) {
-        return 0;
+    if (m_overlayBuffer == NULL) {
+        return false;
     }
     if (!m_overlayBuffer->IsValid()) {
-        return 0;
+        return false;
     }
-    CVirtPage* a = m_backBuffer;
-    CVirtPage* b = m_overlayBuffer;
-    COPY_RENDER_BUFFER(b, a);
-    return 1;
+    CopyPage(m_overlayBuffer, m_backBuffer);
+    return true;
 }
 
 RVA(0x00158ee0, 0x47)
-i32 CDisplayBuffers::CopyOverlayToBack() {
-    if (!m_backBuffer) {
-        return 0;
+b32 CDisplayBuffers::CopyOverlayToBack() {
+    if (m_backBuffer == NULL) {
+        return false;
     }
-    if (!m_overlayBuffer) {
-        return 0;
+    if (m_overlayBuffer == NULL) {
+        return false;
     }
     if (!m_overlayBuffer->IsValid()) {
-        return 0;
+        return false;
     }
-    CVirtPage* a = m_overlayBuffer;
-    CVirtPage* b = m_backBuffer;
-    COPY_RENDER_BUFFER(b, a);
-    return 1;
+    CopyPage(m_backBuffer, m_overlayBuffer);
+    return true;
 }
 
 RVA_COMPGEN(0x00158f90, 0x1e, ??_GCRenderSurface@@UAEPAXI@Z)

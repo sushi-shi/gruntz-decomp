@@ -834,7 +834,7 @@ flags = "cpp"
 [[unit]]
 unit = "ddrawsurfacemgr"
 source = "src/DDrawMgr/DDrawSurfaceMgr.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
@@ -912,7 +912,7 @@ pch = "auto"
 [[unit]]
 unit = "ddrawsubmgrpages"
 source = "src/DDrawMgr/DDrawSubMgrPages.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
@@ -953,7 +953,7 @@ pch = "auto"
 [[unit]]
 unit = "ddrawsurfacepair"
 source = "src/DDrawMgr/DDrawSurfacePair.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
 
 [[unit]]
 unit = "dinmgr2"
