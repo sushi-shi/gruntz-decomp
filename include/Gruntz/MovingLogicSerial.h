@@ -12,7 +12,7 @@ extern const double g_movingLogicEpsilon;
 class ostream;
 class istream;
 
-ostream& WriteCurve(ostream& accum, const CMotionMgr& c);
-istream& ReadCurve(istream& accum, CMotionMgr& c);
+ostream& operator<<(ostream& accum, const CMotionMgr& c);
+istream& operator>>(istream& accum, CMotionMgr& c);
 
 #endif // GRUNTZ_CMOVINGLOGICSERIAL_H

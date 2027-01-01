@@ -19,7 +19,7 @@ inline void CUserLogic::BuildLogicTypeTable(CDynamic* obj) {
     }
     if (!obj->GetWorld()->GetLogicMgr()->GetLogic("LogicAttack")) {
         obj->GetWorld()->GetLogicMgr()->RegisterLogicType(
-            DispatchLogicAttack,
+            LogicAttack,
             "LogicAttack",
             IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
         );

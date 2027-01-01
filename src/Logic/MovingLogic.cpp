@@ -190,7 +190,7 @@ i32 CMovingLogic::Archive(CArchiver* arc, i32 mode, u32 typeId, long object) {
             char* buf = new char[len];
             arc->Read(buf, len);
             istrstream accum(buf, len);
-            ReadCurve(accum, *Motion());
+            accum >> *Motion();
             delete[] buf;
             arc->Read(&m_previousScreenX, sizeof(m_previousScreenX));
             arc->Read(&m_previousScreenY, sizeof(m_previousScreenY));
@@ -203,7 +203,7 @@ i32 CMovingLogic::Archive(CArchiver* arc, i32 mode, u32 typeId, long object) {
 
             char buf[0x100];
             ostrstream accum(buf, 0x100);
-            WriteCurve(accum, *Motion());
+            accum << *Motion();
             i32 len = accum.pcount();
             arc->Write(&len, sizeof(len));
             arc->Write(accum.str(), len);

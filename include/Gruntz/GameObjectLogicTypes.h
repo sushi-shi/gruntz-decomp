@@ -82,7 +82,7 @@ i32 DemoMover(CDynamic* obj);
 i32 DemoSign(CDynamic* obj);
 
 i32 LogicHit(CDynamic* obj);
-i32 DispatchLogicAttack(CDynamic* obj);
+i32 LogicAttack(CDynamic* obj);
 i32 LogicBump(CDynamic* obj);
 
 #endif // GRUNTZ_GRUNTZ_GAMEOBJECTLOGICTYPES_H

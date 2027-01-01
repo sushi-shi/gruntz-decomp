@@ -14,7 +14,7 @@ i32 LogicHit(CDynamic* obj) {
 }
 
 RVA(0x0016e4d0, 0xf)
-i32 DispatchLogicAttack(CDynamic* obj) {
+i32 LogicAttack(CDynamic* obj) {
     return obj->GetLogicRecord()->UserLogic()->Attack();
 }
 
