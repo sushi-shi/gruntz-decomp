@@ -20,8 +20,6 @@ GZ_ENUM_FORWARD(GameModeId);
 
 GZ_ENUM_FORWARD(WorldInitReportTag);
 
-GZ_ENUM_FORWARD(MovieId);
-
 class CDialog;
 
 #include <MidiMgr/MidiMgr.h>
@@ -70,23 +68,23 @@ class CGruntzMgr : public CGameMgr {
 public:
     CGruntzMgr();
     virtual ~CGruntzMgr() OVERRIDE;
-    virtual i32 Setup(CGameWnd*, char*) OVERRIDE;
-    virtual i32 IsValid() OVERRIDE;
+    virtual b32 Setup(CGameWnd*, char*) OVERRIDE;
+    virtual b32 IsValid() OVERRIDE;
 
     virtual void Term() OVERRIDE;
     void FinalizeLevelAndShowResults();
     void DoCheckpointDialog();
     void DelayedQuit();
 
-    i32 LaunchPortal(i32 quitAfter);
+    b32 LaunchPortal(b32 quitAfter);
 
-    i32 LaunchApp(const char* sApp, const char* sPath);
+    b32 LaunchApp(const char* sApp, const char* sPath);
 
-    void Post(i32 code);
-    i32 OpenBattlezSetup();
+    void Post(i32 level);
+    b32 DoBattlezLevel();
     void ReportError(WPARAM wParam, LPARAM lParam);
 
-    void XorLiveObjectFlags(i32 mask);
+    void ToggleDrawFlags(unsigned long flags);
 
     RVA(0x00075ad0, 0x4)
     CGruntzMapMgr* GetMapMgr() {
@@ -105,39 +103,39 @@ public:
         return m_commandMgr;
     }
 
-    void RegisterLevelAssetKeys();
+    void DumpMemoryStats();
     char GetGruntzDriveLetter();
-    i32 IsInPlayState();
+    b32 IsInPlayState();
 
-    i32 CaptureWorldFile();
+    b32 DoExternalLevel();
 
     i32 ShowMessageBox(const char* text, u32 type);
 
-    i32 ClearWorldFile();
-    i32 InitializeLobbyConnectionSettings();
-    CString BuildMoviePath(MovieId movie);
+    b32 DoRandomLevel();
+    b32 InitializeLobbyConnectionSettings();
+    CString GetDvdMoviePath(i32 movieId);
 
-    virtual i32 OnUpdate() OVERRIDE;
+    virtual b32 OnUpdate() OVERRIDE;
 
     void RefreshGameClock();
     void OnActivateApp(b32 active, unsigned long unused);
-    i32 IsPlayState();
-    i32 EnsureStandardVideoMode(b32 save);
-    i32 SetVideoResolution(i32 w, i32 h, b32 saveMode);
+    b32 IsPlayState();
+    b32 EnsureStandardVideoMode(b32 save);
+    b32 SetVideoResolution(i32 width, i32 height, b32 save);
 
-    i32 IncVideoResolution();
-    i32 DecVideoResolution();
+    b32 IncVideoResolution();
+    b32 DecVideoResolution();
 
-    i32 OnChar(i32 charCode, long keyData);
-    i32 OnKeyDown(i32 virtualKey, long keyData);
-    i32 OnKeyUp(i32 virtualKey, long keyData);
-    i32 OnLButtonDown(u16 keyFlags, i32 x, i32 y);
-    i32 OnLButtonUp(u16 keyFlags, i32 x, i32 y);
-    i32 OnLButtonDblClick(u16 keyFlags, i32 x, i32 y);
-    i32 OnRButtonDown(u16 keyFlags, i32 x, i32 y);
-    i32 OnRButtonUp(u16 keyFlags, i32 x, i32 y);
-    i32 OnRButtonDblClick(u16 keyFlags, i32 x, i32 y);
-    i32 OnMouseMove(u16 keyFlags, i32 x, i32 y);
+    b32 OnChar(i32 charCode, long keyData);
+    b32 OnKeyDown(i32 virtualKey, long keyData);
+    b32 OnKeyUp(i32 virtualKey, long keyData);
+    b32 OnLButtonDown(u16 keyFlags, i32 x, i32 y);
+    b32 OnLButtonUp(u16 keyFlags, i32 x, i32 y);
+    b32 OnLButtonDblClick(u16 keyFlags, i32 x, i32 y);
+    b32 OnRButtonDown(u16 keyFlags, i32 x, i32 y);
+    b32 OnRButtonUp(u16 keyFlags, i32 x, i32 y);
+    b32 OnRButtonDblClick(u16 keyFlags, i32 x, i32 y);
+    b32 OnMouseMove(u16 keyFlags, i32 x, i32 y);
 
     CState* GetCurrentState() const {
         return m_curState;
@@ -147,49 +145,49 @@ public:
     }
 
     CState* GetPrevState();
-    void AddPrevState(CState* s);
-    i32 RemovePrevState(CState* s);
+    void AddPrevState(CState* state);
+    b32 RemovePrevState(CState* state);
     void ClearStateStack();
-    i32 CheckMovieFileExists();
-    CState* FindState(i32 id);
+    b32 CanPlayMovies();
+    CState* FindState(i32 stateId);
 
-    i32 SetNextGameLevel();
-    i32 SetPreviousGameLevel();
-    i32 ToggleTopPlane();
-    i32 ToggleMiddlePlane();
-    i32 ToggleBottomPlane();
-    i32 PollUnlessIdle();
-    i32 RejectWorldFileCommand();
-    i32 AppendChatMessage(const char* msg);
-    i32 ShowToggleMessage(char* itemName, i32 on);
+    b32 SetNextGameLevel();
+    b32 SetPreviousGameLevel();
+    b32 ToggleTopPlane();
+    b32 ToggleMiddlePlane();
+    b32 ToggleBottomPlane();
+    b32 ToggleUploading();
+    b32 RejectWorldFileCommand();
+    b32 AppendChatMessage(const char* msg);
+    b32 ShowToggleMessage(char* itemName, b32 on);
 
-    i32 IsMoviePathValid();
+    b32 IsMoviePathValid();
     void ReportWorldStatus(WorldInitReportTag tag);
-    i32 ToggleMonolithOverlay();
-    i32 CheatRevealTreasures();
+    b32 ToggleMonolithOverlay();
+    b32 DoDevHeadsCheat();
 
-    i32 SetGruntColor(CImageSet* sink, const char* key, i32 idx);
-    void CheatSkeletonToggle();
-    void CheatEclipseToggle();
-    i32 WarpCheat();
+    b32 SetTreasureImage(CImageSet* devHeads, const char* treasureKey, i32 headIndex);
+    void DoSpookyGruntz();
+    void DoShadowGruntz();
+    b32 WarpToPosition();
 
     typedef i32(__cdecl* ScanCb)(CDynamic* obj, i32 user);
     i32 ScanObjectsInRadius(i32 x, i32 y, i32 radius, WwdObjectType mask, ScanCb cb, i32 user);
 
     i32 ScanObjectsInRect(i32 offX, i32 offY, RECT* rect, WwdObjectType mask, ScanCb cb, i32 user);
-    i32 ConfigureSurfaceColorKey(ColorDepth depth);
-    i32 ReinitializeWorldForColorDepth(ColorDepth depth);
+    b32 ConfigureSurfaceColorKey(ColorDepth depth);
+    b32 ReinitializeWorldForColorDepth(ColorDepth depth);
     void OnWorldModeLoaded(ColorDepth mode);
-    i32 ToggleColorDepth();
+    b32 ToggleColorDepth();
     void PauseMusicIfEnabled();
     void ResumeMusicIfEnabled();
 
-    i32 SetAssetRoot(char* path);
+    b32 SetAssetRoot(char* path);
 
-    void MuteMusicIfActive(i32 durationMs);
-    void RestoreMusicVolumeIfActive(i32 durationMs);
+    void FadeOutMusic(i32 durationMs);
+    void FadeInMusic(i32 durationMs);
 
-    i32 RegisterSetSkillDebugCmd();
+    b32 DoSetSkillDialog();
 
     i32 GetRandomNumber();
     i32 GetRandomNumber(i32 lo, i32 hi);
@@ -221,11 +219,11 @@ public:
     i32 GetVoiceVolume() const {
         return m_voiceVolume;
     }
-    i32 SetVoiceVolume(i32 v);
+    i32 SetVoiceVolume(i32 volume);
     i32 GetSoundVolume() const {
         return m_soundVolume;
     }
-    void SetSoundVolume(i32 v);
+    void SetSoundVolume(i32 volume);
 
     void StopAudio();
     void ResetPlayers();
@@ -233,19 +231,19 @@ public:
     CString GetWorldFileName() {
         return m_strWorldFile;
     }
-    i32 UpdateBattlez();
-    i32 SetupBattlez();
+    b32 UpdateBattlez();
+    b32 SetupBattlez();
     void SetTileHandle(i32 x, i32 y, i32 tileHandle);
-    i32 SetGameLevel(i32 level, b32 forceTransition, i32 unused);
-    i32 SwitchToNextState();
+    b32 SetGameLevel(i32 level, b32 forceTransition, i32 unused);
+    b32 SetPrevGameState();
 
-    i32 SetGameState(i32 stateId, i32 areaArg, b32 keepCurrent, i32 unused);
+    b32 SetGameState(i32 stateId, i32 level, b32 keepCurrent, i32 unused);
 
     void DisplayMessage(const char* msg);
 
-    i32 RunMfcDialog(class CDialog* dlg, b32 notify);
-    i32 FinishLevel(b32 pauseGame, b32 pauseMusic);
-    i32 FillSaveInfo(SaveSlot* dst, const char* snapshot);
+    i32 RunMfcDialog(CDialog* dlg, b32 notify);
+    b32 FinishLevel(b32 pauseGame, b32 pauseMusic);
+    b32 FillSaveInfo(SaveSlot* slot, const char* name);
     CSaveMgr* GetSaveGame() const {
         return m_saveGame;
     }
@@ -259,8 +257,8 @@ public:
         m_loadingSaveGame = loading;
     }
 
-    i32 Save(CArchiver* ar);
-    i32 Load(CArchiver* ar);
+    b32 Save(CArchiver* ar);
+    b32 Load(CArchiver* ar);
 
     RECT* GetViewRect(RECT* out);
 
@@ -273,41 +271,41 @@ public:
     );
     void UpdateStats();
 
-    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
     void RecomputeViewScale();
 
-    i32 MakeRezPath();
+    b32 MakeRezPath();
 
-    i32 HandleDebugPosition();
+    b32 SetDebugPosition();
 
     CString GetRezPath();
 
     void SetTimes(unsigned long now, unsigned long delta, unsigned long abs);
     void ClearCheats();
-    i32 UpdateGameplayInput();
+    b32 UpdateGameplayInput();
     void SetSound(b32 enabled);
-    i32 RestoreVideoResolution();
-    i32 OnPaint();
+    b32 RestoreVideoResolution();
+    b32 OnPaint();
     void OnMusicMuteBegin();
     void OnMusicMuteEnd();
     void OnMusicFadeStep(i32 value);
-    i32 PlayLogoMovie();
+    b32 PlayLogoMovie();
 
     CPlay* FindPlayState();
     CState* GetCurState();
 
     i32 DoDialog(const char* tmpl, DLGPROC dlgProc, b32 notify);
 
-    virtual i32 OnCommand(u16 notifyCode, u32 nID, long lParam) OVERRIDE;
+    virtual b32 OnCommand(u16 notifyCode, u32 nID, long lParam) OVERRIDE;
 
     void SetMusic(b32 enabled);
-    i32 DoLoadDialog();
-    i32 DoQuickSave();
+    b32 DoLoadDialog();
+    b32 DoQuickSave();
 
-    i32 DoQuickLoad();
-    i32 RunDebugGruntTypeDialog();
+    b32 DoQuickLoad();
+    b32 SetGruntType();
 
-    i32 SetInactivePlayerName(
+    b32 SetInactivePlayerName(
         i32 slot,
         i32 unusedB,
         i32 unusedC,
@@ -319,20 +317,20 @@ public:
     i32 CountActivePlayers(b32 includeComputerPlayers);
 
     CPlayerSlot* FindPlayerByNetworkId(i32 networkPlayerId);
-    i32 ResetPlayerSlot(i32 slot);
+    b32 RemovePlayer(u32 slot);
     void RemoveAllPlayers();
-    i32 IsStandardVideoMode();
-    i32 DebugJumpLevel();
-    i32 PostSlotCommandB1(i32 slot);
-    i32 PostSlotCommandB6(i32 slot);
+    b32 IsDefVideoResolution();
+    b32 DoJumpLevelDialog();
+    b32 PostAddPlayerCommand(i32 player);
+    b32 PostMenuPlayerCommand(i32 player);
 
-    i32 DoSaveDialog();
+    b32 DoSaveDialog();
 
-    i32 IsCustomBattlezLevel(CString path);
+    b32 IsCustomBattlezLevel(CString path);
 
-    i32 PlayMovie(i32 entryId);
+    b32 PlayMovie(i32 entryId);
 
-    i32 LaunchWebBrowser(char* url);
+    b32 BrowseWeb(char* url);
 
     tagSIZE GetModeSize() {
         return m_modeSize;
@@ -440,7 +438,7 @@ public:
     ColorDepth m_colorDepth;
     tagSIZE m_modeSize;
     tagSIZE m_savedModeSize;
-    i32 m_lobbyResult;
+    b32 m_lobbyResult;
     b32 m_lobbyProbed;
     b32 m_delayedQuitPending;
     // @identity-TODO: initialized to zero; no reader identifies this word.
@@ -493,17 +491,17 @@ public:
 
 extern i32 g_roundStartTimeMs;
 
-i32 RestoreGameGraphics();
+b32 RestoreGameGraphics();
 
 extern b32 g_monolithOverlayVisible;
 
 extern char g_msgScratch[256];
 
-extern u32 g_gruntDestruction;
-extern u32 g_gruntCreation;
-extern u32 g_gooPuddlez;
-extern u32 g_explosionz;
-extern u32 g_resolutionChanged;
+extern b32 g_gruntDestruction;
+extern b32 g_gruntCreation;
+extern b32 g_gooPuddlez;
+extern b32 g_explosionz;
+extern b32 g_resolutionChanged;
 
 extern DebugDisplayFlags g_debugDisplayFlags;
 
@@ -511,7 +509,7 @@ extern i32 g_warpX;
 extern i32 g_warpY;
 
 CString RunCustomWorldDialog(HWND parent, CString* out);
-i32 __stdcall LaunchPortalExe(char* outPath);
+b32 __stdcall GetPortalPath(char* path);
 
 char GetGruntzDriveLetter();
 void ResetPlayerColorAvailability();
