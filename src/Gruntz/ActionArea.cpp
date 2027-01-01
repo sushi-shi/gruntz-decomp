@@ -9,6 +9,7 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/HaznColl.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>

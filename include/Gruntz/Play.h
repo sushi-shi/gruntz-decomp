@@ -456,8 +456,6 @@ GZ_ENUM_CONST_BEGIN(SecretLevel)
 GZ_ENUM_CONST_END(SecretLevel)
 
 extern b32 g_levelBias100;
-extern char* g_colorNames[];
-extern char* g_difficultyNames[];
 
 void StartScreenShake(
     i32 durationMs,

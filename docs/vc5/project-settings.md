@@ -101,7 +101,7 @@ that the units' header classes were in one; that it was `/YX` and not a shared
 | DDrawMgr | `dirsurf`, `ddrawmgrreporterror`, `ddrawmgr`, `fileimage`, `imagepolyclip`, `dirpal`; `ddsurfacekinds` | `cpp` | 1 P | P | `/YX` P | P |
 | the shade blitter (`ShadeBlit`) | `ddrawshadeblit` | `cpp` | - | - | - | P |
 | the shade tables (`ShadeTable`) | `shadetablecache`, `shadetable` | `cpp` | 1 P | - | - | P |
-| the world framework, two libraries (`Wap`, `Wwd`) | the 20 units of the next table | `cpp-ob2` | **2** P | P | `/YX` P | P |
+| the world framework, two libraries (`Wap`, `Wwd`) | the units of the next table | `cpp-ob2` | **2** P | P | `/YX` P | P |
 | the motion streams (`Motion`) | `movinglogicserial` | `cpp` | - | - | - | - |
 | zTools | `ptlook` to `ptdiff`, `pttrav`, `ptins`, `bitarray`, `bitarraystream` | `cpp` | 1 P | P | - | P |
 | the logic library (`Logic`) | `logiceventdispatch` (`LogicEventDispatch.cpp`), `movinglogic` | `cpp-noeh` | - | - | - | **without** P |
@@ -126,14 +126,14 @@ define have no locator in front, and the game's own have one.
 
 ### The world framework
 
-Its files lie in four folders of ours. By the arrival order they are two
-libraries, next to each other on the link line and both with the one setting no
-other project has:
+By the arrival order it is two libraries, next to each other on the link line
+and both with the one setting no other project has. Their files stand in
+`src/Wap` and `src/Wwd`, one class in each as a rule:
 
 | | span | units | contents |
 | :-- | :-- | :-- | :-- |
 | `Wap` | 0x1504d0 to 0x1588f0 | `wwdgameobject`, `animgr`, `cimage`, `imagesetmgr`, `wap`, `soundmgr`; inferred: `wwdgrid` | `CSprite`, `CDynamic`, `CImageSet`; `CAniMgr`; `CImage`; `CImageSetMgr`; `CWap`; `CSoundMgr`, `CSound`; `CWwdGrid` |
-| `Wwd` | 0x1588f0 to 0x169000 | `pagemgr`, `dynamicmgr`, `aniadvancecursor`, `gamelevel`, `levelplane`, `ddrawsurfacepair`, `wwdgameobjectrender`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `gamelevelmove`, `wwdspatialmgr`, `anirecord` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CGameLevel`; `CLevelPlane`; the pages, `CLogic`, `CAni`, the palettes, `CFileMem`; `CWwdGameObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord` |
+| `Wwd` | 0x1588f0 to 0x169000 | `pagemgr`, `dynamicmgr`, `aniadvancecursor`, `gamelevel`, `levelplane`, `transientdrawlist`, `virtpage`, `ddrawfrontsurface`, `renderstate`, `logic`, `logicmgr`, `ani`, `ddrawpaletteregistry`, `filemem`, `transientitems`, `wwdgameobjectrender`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `gamelevelmove`, `wwdspatialmgr`, `anirecord` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CGameLevel`; `CLevelPlane`; the draw list, the pages, `CRenderState`, `CLogic`, `CLogicMgr`, `CAni`, the palettes, `CFileMem`, the transient items; `CWwdGameObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord` |
 
 The boundary is behind `CSound`: only `CSoundMgr` asks for it, so it
 comes last in its library, and retail has the pages behind it. `wwdgrid` arrives

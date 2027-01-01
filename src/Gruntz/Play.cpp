@@ -197,12 +197,6 @@ static u32 s_deactivateProfileMs = 0;
 DATA(0x0024c288)
 static u32 s_flipProfileMs = 0;
 
-DATA(0x00212f78)
-char* g_colorNames[] =
-    {"Color 0", "Color 1", "Color 2", "Color 3", "Color 4", "Color 5", "Color 6", "Color 7"};
-DATA(0x00212fc0)
-char* g_difficultyNames[] = {"Easy", "Normal", "Hard"};
-
 DATA(0x0024c020)
 static char s_szCustomText[512];
 

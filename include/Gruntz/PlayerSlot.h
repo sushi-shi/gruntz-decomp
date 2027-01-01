@@ -163,4 +163,7 @@ public:
     PlayerLatency m_latency;
 };
 
+extern char* g_colorNames[];
+extern char* g_difficultyNames[];
+
 #endif // GRUNTZ_PLAYERSLOT_H
