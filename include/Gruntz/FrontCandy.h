@@ -9,17 +9,17 @@
 
 class CFrontCandy : public CUserLogic, public CWapX {
 public:
+    CFrontCandy() : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CFrontCandy(CDynamic* obj);
+
     RVA(0x0000fa40, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_FRONTCANDY;
     }
     RVA(0x0000fa60, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
-        OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
-
-    CFrontCandy()
-        : CUserLogic(CUserLogic::INLINE_BASE) {}
-    CFrontCandy(CDynamic* obj);
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
+        SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
+    }
 };
 
 #endif // GRUNTZ_CFRONTCANDY_H

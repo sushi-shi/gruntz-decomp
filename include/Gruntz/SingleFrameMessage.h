@@ -10,17 +10,17 @@
 
 class CSingleFrameMessage : public CUserLogic, public CWapX {
 public:
+    CSingleFrameMessage() : CUserLogic(CUserLogic::INLINE_BASE) {}
+    CSingleFrameMessage(CDynamic* obj);
+
     RVA(0x0000f580, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_SINGLEFRAMEMESSAGE;
     }
     RVA(0x0000f5a0, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
-        OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
-
-    CSingleFrameMessage()
-        : CUserLogic(CUserLogic::INLINE_BASE) {}
-    CSingleFrameMessage(CDynamic* obj);
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
+        SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
+    }
 
     virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;

@@ -57,7 +57,7 @@ i32 AniCycle(CDynamic* owner) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000a9b80, 0xf1)
-i32 DispatchSingleFrameMessageLogic(CDynamic* owner) {
+i32 SingleFrameMessage(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CSingleFrameMessage)
 }
 
@@ -227,7 +227,7 @@ void CSimpleAnimation::ProcessState(u32 id) {
 
 RVA(0x000abd70, 0x18d)
 void CSimpleAnimation::BuildStateMap() {
-    REGISTER_ACT(CSimpleAnimation::m_stateMap, "A", &CSimpleAnimation::Wait);
+    REGISTER_ACT(m_stateMap, "A", &CSimpleAnimation::Wait);
 }
 
 RVA(0x000abf70, 0x17)
@@ -258,7 +258,8 @@ RVA(0x000ac620, 0x1cf)
 CEyeCandy::CEyeCandy(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     if (m_object->GetSortKey() == 0 && m_object->GetFrameImage() != NULL) {
         m_object->SetSortKey(
-            ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY() + 100000
+            ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY()
+            + SORTKEY_ROLLING_BALL_BASE
         );
     }
     CheckLargeAnimation(this);
@@ -269,7 +270,8 @@ CEyeCandyAni::CEyeCandyAni(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_B
     INITIALIZE_DEFAULT_CYCLE_ANIMATION
     if (m_object->GetSortKey() == 0 && m_object->GetFrameImage() != NULL) {
         m_object->SetSortKey(
-            ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY() + 100000
+            ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY()
+            + SORTKEY_ROLLING_BALL_BASE
         );
     }
     CheckLargeAnimation(this);
@@ -395,7 +397,7 @@ void CMenuSparkle::ProcessState(u32 id) {
 
 RVA(0x000adfc0, 0x18d)
 void CMenuSparkle::BuildStateMap() {
-    REGISTER_ACT(CMenuSparkle::m_stateMap, "A", &CMenuSparkle::Wait);
+    REGISTER_ACT(m_stateMap, "A", &CMenuSparkle::Wait);
 }
 
 RVA(0x000ae1c0, 0xae)
@@ -446,21 +448,21 @@ i32 CMenuSparkle::Wait() {
 RVA(0x000ae360, 0x6f)
 i32 GameIconFlashEffect(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
-    GameIconFlashState state = static_cast<GameIconFlashState>(record->EventCode());
-    if (state != GAME_ICON_FLASH_IDLE) {
-        if (state == GAME_ICON_FLASH_ACTIVE) {
+    switch (static_cast<GameIconFlashState>(record->EventCode())) {
+        case GAME_ICON_FLASH_IDLE:
+            obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
+            static_cast<CSprite*>(obj)->SetAnimationByName("GAME_ICONFLASH", 0);
+            record->SetEventCode(IDX(GAME_ICON_FLASH_ACTIVE));
+            break;
+        case GAME_ICON_FLASH_ACTIVE: {
             CAniAdvanceCursor* cursor = &static_cast<CSprite*>(obj)->GetAnimationCursor();
             cursor->Advance(g_engineFrameDelta);
             if (cursor->IsComplete()) {
                 obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-                return 1;
             }
+            break;
         }
-        return 1;
     }
-    obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
-    static_cast<CSprite*>(obj)->SetAnimationByName("GAME_ICONFLASH", 0);
-    record->SetEventCode(IDX(GAME_ICON_FLASH_ACTIVE));
     return 1;
 }
 

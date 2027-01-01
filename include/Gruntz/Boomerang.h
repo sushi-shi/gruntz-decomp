@@ -12,13 +12,13 @@ public:
     CBoomerang() {}
     CBoomerang(CDynamic* owner);
 
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x000129b0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_BOOMERANG;
     }
     virtual void Move() OVERRIDE;
-    virtual i32 Init(
+    virtual b32 Init(
         i32 weaponType,
         i32 sourcePlayerIndex,
         i32 sourceUnitIndex,
