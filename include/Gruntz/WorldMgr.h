@@ -75,6 +75,12 @@ public:
         );
     }
 
+    void ViewportToWorld(i32 x, i32 y, i32* worldX, i32* worldY) const {
+        const RECT* planeView = m_mainPlane->GetPlaneViewRect();
+        *worldX = planeView->left - m_viewportRect.left + x;
+        *worldY = planeView->top - m_viewportRect.top + y;
+    }
+
     LevelCoordRect GetViewportRect() const {
         return m_viewportRect;
     }

@@ -2264,6 +2264,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
         return m_statusBar->OnLButtonDown(keyFlags, x, y);
     }
 
+    // Retail leaves both without a value while the game is paused; nothing reads them then.
     i32 worldX;
     i32 worldY;
     if (m_mgr->IsPaused() == false) {
@@ -2273,9 +2274,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                 return true;
             }
         }
-        CPoint point = m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(x, y));
-        worldX = point.x;
-        worldY = point.y;
+        m_mgr->World()->GetLevel()->ViewportToWorld(x, y, &worldX, &worldY);
 
         if (m_gruntPlacementActive != false && m_playerCommandPending == false) {
             b32 placed = false;
@@ -2352,8 +2351,6 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
             SelectCursor(IDX(CURSOR_POINTER));
             return true;
         }
-    } else {
-        worldX = worldY = y;
     }
 
     if (m_statusBar == NULL) {
