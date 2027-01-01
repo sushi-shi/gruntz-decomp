@@ -57,6 +57,7 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x083450	gruntzmgr	72354	72354	-	-	-	0x083450	99.7523	?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z
 0x0b1ee0	hazardlogic	68169	68169	-	-	-	0x0b1ee0	92.7191	?Stop@CSpotLight@@QAEHXZ
 0x0b4020	hazardlogic	-	-	-	-	-	0x0b1ee0	99.9899	?Moving@CPathHazard@@UAEHXZ
+0x1471d0	imagepolyclip	39565	39561 to 39567	-	-	-	0x1471d0	96.4748	?ProjectWallQuad@@YAHPAVCDirectDrawSurface@@HHHHHFUtagRECT@@@Z
 0x1523f0	imageset	40849	40848 to 40851	-	-	-	0x1523f0	99.9623	?GetMemoryUsage@CImageSet@@QAEHH@Z
 0x09b430	initlevel	61807	61695 to 61950	-	-	-	0x09b430	58.5000	?IsSameArea@CInitLevel@@QAEHH@Z
 0x183b60	menupage	42310	42303 to 42352	-	-	-	0x183b60	99.9806	?Draw@CMenuPage@@QAEHPAVCVirtPage@@@Z

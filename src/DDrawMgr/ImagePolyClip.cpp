@@ -56,7 +56,6 @@ b32 IsPowerOf2(i32 x) {
     return bits == 1;
 }
 
-// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00145e30, 0x125)
@@ -71,13 +70,14 @@ b32 PolyIsConvexCW(ClipVtx* verts, i32 count) {
         float y0 = v0->m_y;
         float x1 = v1->m_x;
         float y1 = v1->m_y;
-        float x2 = v2->m_x;
-        float y2 = v2->m_y;
         float dx2, dy2, dx1, dy1;
         dx1 = x1 - x0;
         dy1 = y1 - y0;
-        dx2 = x2 - x0;
-        dy2 = y2 - y0;
+        dx2 = v2->m_x - x0;
+        dy2 = v2->m_y - y0;
+        if (dx1 == 0.0f && dy1 == 0.0f) {
+            TRACE("two points of the polygon coincide\n");
+        }
         float cross = (-dy1) * dx2 + dx1 * dy2;
         if (cross != 0.0f) {
             if (cross > 0.0f) {
