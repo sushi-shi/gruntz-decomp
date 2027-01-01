@@ -88,18 +88,19 @@ CGruntVoice::CGruntVoice(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 RVA_COMPGEN(0x00119ab0, 0x1e, ??_GCGruntVoice@@UAEPAXI@Z)
 RVA_COMPGEN(0x00119ae0, 0x44, ??1CGruntVoice@@UAE@XZ)
 
-// @early-stop
 RVA(0x00119b50, 0x1ce)
 CVoiceTrigger::CVoiceTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     Hide();
     SET_ANIMATION_ACT("A");
     CENTER_OBJECT_ON_TILE(m_object);
-    m_object->m_area.left = m_object->m_screenX - (m_object->m_extent.left << TILE_SHIFT_PX) - 7;
-    m_object->m_area.right = m_object->m_screenX + (m_object->m_extent.right << TILE_SHIFT_PX) + 7;
-    m_object->m_area.top = m_object->m_screenY - (m_object->m_extent.top << TILE_SHIFT_PX) - 7;
+    m_object->m_area.left =
+        ScreenPos(m_object).m_x - (m_object->m_extent.left << TILE_SHIFT_PX) - 7;
+    m_object->m_area.right =
+        ScreenPos(m_object).m_x + (m_object->m_extent.right << TILE_SHIFT_PX) + 7;
+    m_object->m_area.top = ScreenPos(m_object).m_y - (m_object->m_extent.top << TILE_SHIFT_PX) - 7;
     m_object->m_area.bottom =
-        m_object->m_screenY + (m_object->m_extent.bottom << TILE_SHIFT_PX) + 7;
+        ScreenPos(m_object).m_y + (m_object->m_extent.bottom << TILE_SHIFT_PX) + 7;
 }
 
 RVA_DYNINIT(0x00119da0, 0xa, CGruntVoice::m_stateMap)

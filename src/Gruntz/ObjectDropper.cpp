@@ -265,7 +265,7 @@ CDroppedObject::CDroppedObject(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_landY = landY;
     m_object->SetScreenX(landX);
     m_object->SetScreenY(landY - g_buteMgr.GetInt("Hazardz", "DroppedObjectYOffset", 320));
-    m_fallY = m_object->m_screenY;
+    m_fallY = ScreenPos(m_object).m_y;
     m_object->SetSortKey(SORTKEY_ACTOR_FRONT);
     u32 timePerTile = g_buteMgr.GetDword("Hazardz", "DroppedObjectTimePerTile", 1000);
     m_fallSpeed = static_cast<double>(TILE_SIZE_PX) / timePerTile;

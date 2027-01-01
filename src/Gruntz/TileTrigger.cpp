@@ -30,6 +30,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellInline.h>
 #include <Gruntz/MapMgr.h>
+#include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
@@ -175,8 +176,8 @@ CTileTrigger::CTileTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     Hide();
 
-    i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
-    i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
+    i32 tileX = ScreenPos(m_object).m_x >> TILE_SHIFT_PX;
+    i32 tileY = ScreenPos(m_object).m_y >> TILE_SHIFT_PX;
     m_object->SetSpeedX(tileX);
     m_object->SetSpeedY(tileY);
     m_object->m_id = CellKey(tileX, tileY);
@@ -207,8 +208,8 @@ CBrickz::CBrickz(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     Hide();
 
-    i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
-    i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
+    i32 tileX = ScreenPos(m_object).m_x >> TILE_SHIFT_PX;
+    i32 tileY = ScreenPos(m_object).m_y >> TILE_SHIFT_PX;
     m_object->SetSpeedX(tileX);
     m_object->SetSpeedY(tileY);
     m_object->m_id = CellKey(tileX, tileY);
