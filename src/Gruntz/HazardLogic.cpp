@@ -29,7 +29,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/KitchenSlime.h>
 #include <Gruntz/LevelArea.h>
-#include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LightMgr.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
@@ -233,8 +232,7 @@ i32 CRollingBall::Idle() {
             i32 targetTileX = m_target.m_x >> TILE_SHIFT_PX;
             CLAMP_TILE_TO_PLANE(targetTileX, targetTileY, level->m_mainPlane);
             CLevelPlane* plane = level->m_mainPlane;
-            i32 tileHandle =
-                plane->m_tileHandles[plane->m_tileRowOffsets[targetTileY] + targetTileX];
+            i32 tileHandle = plane->GetTileHandle(targetTileX, targetTileY);
             TileCollisionKind collision = level->CollisionAtHandle(tileHandle, 0, 0);
 
             switch (collision) {
@@ -384,7 +382,7 @@ i32 CRollingBall::Idle() {
 
         i32 oldDirection = m_object->m_direction;
         if ((cellFlags & IDX(CELL_FLAG_ARROW)) != 0) {
-            switch (LookupTileOriginCollisionDirect(g_gameReg->World()->GetLevel(), tileX, tileY)) {
+            switch (g_gameReg->World()->GetLevel()->LookupTile(tileX, tileY)) {
                 case TILEKIND_ARROW_UP_A:
                 case TILEKIND_ARROW_UP_B:
                     m_object->m_direction = IDX(CARDINAL_NORTH);

@@ -18,7 +18,6 @@
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
-#include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundMgr.h>

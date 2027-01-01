@@ -53,7 +53,6 @@
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LevelArea.h>
-#include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LightFx.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
@@ -503,8 +502,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
     }
 
     CGameLevel* level = m_world->GetLevel();
-    TileCollisionKind tag;
-    PROBE_TILE(level, x, y, tag);
+    TileCollisionKind tag = level->AxisProbe(x, y);
 
     CTileTriggerSwitchLogic* sw;
     POSITION pos;
@@ -904,8 +902,7 @@ RVA(0x0006d300, 0x5db)
 b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     CGameLevel* view = m_world->GetLevel();
-    TileCollisionKind kind;
-    PROBE_TILE(view, sx, sy, kind);
+    TileCollisionKind kind = view->AxisProbe(sx, sy);
     switch (kind) {
         case TILEKIND_TIME_SWITCH_UP: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
@@ -2614,23 +2611,6 @@ CGrunt* CGruntMgr::FindGruntInArea(
     return NULL;
 }
 
-static inline void
-RevealSpyTile(CGruntMgr* triggers, CPlay* state, i32 x, i32 y, i32 playerIndex, i32 layer) {
-    if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
-        && playerIndex == g_curPlayer) {
-        CreateLightFx(
-            triggers->m_world->ChildGroup(),
-            TileCenterPixel(x),
-            TileCenterPixel(y),
-            layer,
-            "GAME_LIGHTING_HIDDENITEM",
-            "GAME_HIDDENITEM",
-            2,
-            true
-        );
-    }
-}
-
 static inline CDynamic* LookupSpyObject(i32 objectId) {
     CDynamic* found = NULL;
     CDynamic* object = NULL;
@@ -2638,38 +2618,6 @@ static inline CDynamic* LookupSpyObject(i32 objectId) {
         object = found;
     }
     return object;
-}
-
-static inline void
-ShowSpyToy(CGruntMgr* triggers, CDynamic* mapped, i32 x, i32 y, i32 playerIndex, i32 layer) {
-    CInGameIcon* icon = static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
-    if (icon->GetPickupType() == PICKUP_TOYBOX) {
-        icon->SetPlayerIndex(playerIndex);
-        icon->SetColor();
-        if (playerIndex == g_curPlayer) {
-            CreateLightFx(
-                triggers->m_world->ChildGroup(),
-                TileCenterPixel(x),
-                TileCenterPixel(y),
-                SORTKEY_OVERLAY,
-                "GAME_LIGHTING_HIDDENITEM",
-                "GAME_HIDDENITEM",
-                2,
-                true
-            );
-            CSprite* peek = triggers->m_world->ChildGroup()->CreateSprite(
-                0,
-                TileCenterPixel(x),
-                TileCenterPixel(y),
-                layer,
-                "ToyPeek",
-                WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
-            );
-            if (peek != NULL) {
-                peek->SetSmarts(IDX(icon->GetToyType()));
-            }
-        }
-    }
 }
 
 RVA(0x00075e90, 0x1400)
@@ -2685,7 +2633,7 @@ i32 CGruntMgr::GruntUsingItem(
     CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     CGameLevel* grid = m_world->GetLevel();
 
-    TileCollisionKind cellType = LookupTileOriginCollisionDirect(grid, tileX, tileY);
+    TileCollisionKind cellType = grid->LookupTile(tileX, tileY);
 
     i32 px = TileCenterPixel(tileX);
     i32 py = TileCenterPixel(tileY);
@@ -2718,19 +2666,13 @@ i32 CGruntMgr::GruntUsingItem(
                     state->GetTileTriggers()->RemoveTrigger(found);
                     return 1;
                 }
-                CGruntzMgr* reg = g_gameReg;
-                i32 uncovered = m_world->m_level->m_mainPlane->m_tileHandles
-                                    [m_world->m_level->m_mainPlane->m_tileRowOffsets[tileY] + tileX]
-                                + 1;
-                reg->m_world->m_level->m_mainPlane->SetCell(tileX, tileY, uncovered);
-                reg->GetMapMgr()->ComputeCellFlags(tileX, tileY, uncovered);
+                i32 uncovered = m_world->m_level->m_mainPlane->GetTileHandle(tileX, tileY) + 1;
+                g_gameReg->SetTileHandle(tileX, tileY, uncovered);
                 return 1;
             }
             if (cellType == TILEKIND_REVEALED_POWERUP) {
-                i32 recovered = m_world->m_level->m_mainPlane->m_tileHandles
-                                    [m_world->m_level->m_mainPlane->m_tileRowOffsets[tileY] + tileX]
-                                - 1;
-                SetMainPlaneTile(g_gameReg, tileX, tileY, recovered);
+                i32 recovered = m_world->m_level->m_mainPlane->GetTileHandle(tileX, tileY) - 1;
+                g_gameReg->SetTileHandle(tileX, tileY, recovered);
                 return 1;
             }
             return 0;
@@ -2773,9 +2715,9 @@ i32 CGruntMgr::GruntUsingItem(
                     found->UncoverPickup(cellType);
                     state->GetTileTriggers()->RemoveTrigger(found);
                 } else if (cellType == TILEKIND_GAUNTLET_ROCK_A) {
-                    SetMainPlaneTile(g_gameReg, tileX, tileY, 0x5a);
+                    g_gameReg->SetTileHandle(tileX, tileY, 0x5a);
                 } else {
-                    SetMainPlaneTile(g_gameReg, tileX, tileY, 0x5b);
+                    g_gameReg->SetTileHandle(tileX, tileY, 0x5b);
                 }
             } else if (cellType == TILEKIND_GIANT_ROCK) {
                 CGiantRockLogic* rock = state->GetTileTriggers()->GetGiantRock(tileX, tileY);
@@ -2870,7 +2812,19 @@ i32 CGruntMgr::GruntUsingItem(
                 for (i32 col = 0; col < span + 2; col++) {
                     i32 x = tileX - ring - 1 + col;
                     i32 y = firstRow - 1;
-                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
+                    if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
+                        && playerIndex == g_curPlayer) {
+                        CreateLightFx(
+                            m_world->ChildGroup(),
+                            TileCenterPixel(x),
+                            TileCenterPixel(y),
+                            SORTKEY_OVERLAY,
+                            "GAME_LIGHTING_HIDDENITEM",
+                            "GAME_HIDDENITEM",
+                            2,
+                            true
+                        );
+                    }
 
                     i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
@@ -2878,12 +2832,52 @@ i32 CGruntMgr::GruntUsingItem(
                         if (mapped == NULL) {
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
-                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_GRUNT_HUD);
+                            CInGameIcon* icon =
+                                static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
+                            if (icon->GetPickupType() == PICKUP_TOYBOX) {
+                                icon->SetPlayerIndex(playerIndex);
+                                icon->SetColor();
+                                if (playerIndex == g_curPlayer) {
+                                    CreateLightFx(
+                                        m_world->ChildGroup(),
+                                        TileCenterPixel(x),
+                                        TileCenterPixel(y),
+                                        SORTKEY_OVERLAY,
+                                        "GAME_LIGHTING_HIDDENITEM",
+                                        "GAME_HIDDENITEM",
+                                        2,
+                                        true
+                                    );
+                                    CSprite* peek = m_world->ChildGroup()->CreateSprite(
+                                        0,
+                                        TileCenterPixel(x),
+                                        TileCenterPixel(y),
+                                        SORTKEY_GRUNT_HUD,
+                                        "ToyPeek",
+                                        WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
+                                    );
+                                    if (peek != NULL) {
+                                        peek->SetSmarts(IDX(icon->GetToyType()));
+                                    }
+                                }
+                            }
                         }
                     }
 
                     y = tileY + ring + 1;
-                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
+                    if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
+                        && playerIndex == g_curPlayer) {
+                        CreateLightFx(
+                            m_world->ChildGroup(),
+                            TileCenterPixel(x),
+                            TileCenterPixel(y),
+                            SORTKEY_OVERLAY,
+                            "GAME_LIGHTING_HIDDENITEM",
+                            "GAME_HIDDENITEM",
+                            2,
+                            true
+                        );
+                    }
 
                     objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
@@ -2891,7 +2885,35 @@ i32 CGruntMgr::GruntUsingItem(
                         if (mapped == NULL) {
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
-                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_GRUNT_HUD);
+                            CInGameIcon* icon =
+                                static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
+                            if (icon->GetPickupType() == PICKUP_TOYBOX) {
+                                icon->SetPlayerIndex(playerIndex);
+                                icon->SetColor();
+                                if (playerIndex == g_curPlayer) {
+                                    CreateLightFx(
+                                        m_world->ChildGroup(),
+                                        TileCenterPixel(x),
+                                        TileCenterPixel(y),
+                                        SORTKEY_OVERLAY,
+                                        "GAME_LIGHTING_HIDDENITEM",
+                                        "GAME_HIDDENITEM",
+                                        2,
+                                        true
+                                    );
+                                    CSprite* peek = m_world->ChildGroup()->CreateSprite(
+                                        0,
+                                        TileCenterPixel(x),
+                                        TileCenterPixel(y),
+                                        SORTKEY_GRUNT_HUD,
+                                        "ToyPeek",
+                                        WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
+                                    );
+                                    if (peek != NULL) {
+                                        peek->SetSmarts(IDX(icon->GetToyType()));
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -2899,7 +2921,19 @@ i32 CGruntMgr::GruntUsingItem(
                 for (i32 row = 0; row < span; row++) {
                     i32 y = firstRow + row;
                     i32 x = tileX - ring - 1;
-                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_GRUNT_HUD);
+                    if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
+                        && playerIndex == g_curPlayer) {
+                        CreateLightFx(
+                            m_world->ChildGroup(),
+                            TileCenterPixel(x),
+                            TileCenterPixel(y),
+                            SORTKEY_GRUNT_HUD,
+                            "GAME_LIGHTING_HIDDENITEM",
+                            "GAME_HIDDENITEM",
+                            2,
+                            true
+                        );
+                    }
 
                     i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
@@ -2907,12 +2941,52 @@ i32 CGruntMgr::GruntUsingItem(
                         if (mapped == NULL) {
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
-                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_OVERLAY);
+                            CInGameIcon* icon =
+                                static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
+                            if (icon->GetPickupType() == PICKUP_TOYBOX) {
+                                icon->SetPlayerIndex(playerIndex);
+                                icon->SetColor();
+                                if (playerIndex == g_curPlayer) {
+                                    CreateLightFx(
+                                        m_world->ChildGroup(),
+                                        TileCenterPixel(x),
+                                        TileCenterPixel(y),
+                                        SORTKEY_OVERLAY,
+                                        "GAME_LIGHTING_HIDDENITEM",
+                                        "GAME_HIDDENITEM",
+                                        2,
+                                        true
+                                    );
+                                    CSprite* peek = m_world->ChildGroup()->CreateSprite(
+                                        0,
+                                        TileCenterPixel(x),
+                                        TileCenterPixel(y),
+                                        SORTKEY_OVERLAY,
+                                        "ToyPeek",
+                                        WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
+                                    );
+                                    if (peek != NULL) {
+                                        peek->SetSmarts(IDX(icon->GetToyType()));
+                                    }
+                                }
+                            }
                         }
                     }
 
                     x = tileX + ring + 1;
-                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
+                    if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
+                        && playerIndex == g_curPlayer) {
+                        CreateLightFx(
+                            m_world->ChildGroup(),
+                            TileCenterPixel(x),
+                            TileCenterPixel(y),
+                            SORTKEY_OVERLAY,
+                            "GAME_LIGHTING_HIDDENITEM",
+                            "GAME_HIDDENITEM",
+                            2,
+                            true
+                        );
+                    }
 
                     objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
@@ -2920,7 +2994,35 @@ i32 CGruntMgr::GruntUsingItem(
                         if (mapped == NULL) {
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
-                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_OVERLAY);
+                            CInGameIcon* icon =
+                                static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
+                            if (icon->GetPickupType() == PICKUP_TOYBOX) {
+                                icon->SetPlayerIndex(playerIndex);
+                                icon->SetColor();
+                                if (playerIndex == g_curPlayer) {
+                                    CreateLightFx(
+                                        m_world->ChildGroup(),
+                                        TileCenterPixel(x),
+                                        TileCenterPixel(y),
+                                        SORTKEY_OVERLAY,
+                                        "GAME_LIGHTING_HIDDENITEM",
+                                        "GAME_HIDDENITEM",
+                                        2,
+                                        true
+                                    );
+                                    CSprite* peek = m_world->ChildGroup()->CreateSprite(
+                                        0,
+                                        TileCenterPixel(x),
+                                        TileCenterPixel(y),
+                                        SORTKEY_OVERLAY,
+                                        "ToyPeek",
+                                        WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
+                                    );
+                                    if (peek != NULL) {
+                                        peek->SetSmarts(IDX(icon->GetToyType()));
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -3005,41 +3107,6 @@ i32 CGruntMgr::GruntUsingItem(
         }
     }
     return 0;
-}
-
-// @early-stop
-RVA(0x00077790, 0x4f0)
-void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
-
-    BrickzCell* cell = &m_rows[y][x];
-    TileCollisionKind typeCode = LookupTileOriginCollisionDirect(m_attrMgr->GetLevel(), x, y);
-    cell->SetTileAttributes(tileId, typeCode);
-
-    for (i32 c = x - 1; c <= x + 1; c++) {
-        for (i32 r = y - 1; r <= y + 1; r++) {
-            if (r < 0 || static_cast<u32>(r) >= m_height) {
-                continue;
-            }
-            if (c <= 0 || static_cast<u32>(c) >= m_width) {
-                continue;
-            }
-            BrickzCell* nc = &m_rows[r][c];
-            i32 nf = nc->m_flags & ~IDX(CELL_FLAG_WATER_CROSSING);
-            nc->m_flags = nf;
-            if ((nf & IDX(CELL_FLAG_WATER)) == 0) {
-                continue;
-            }
-            DECLARE_BRICKZ_NEIGHBORS(nc, c, r)
-            if (BRICKZ_OPPOSITE_NEIGHBORS_OPEN) {
-                nc->m_flags = nf | IDX(CELL_FLAG_WATER_CROSSING);
-            }
-        }
-    }
-}
-
-RVA(0x00077dc0, 0x1d)
-void CLevelPlane::SetCell(i32 x, i32 y, i32 id) {
-    SET_LEVEL_PLANE_CELL(this, x, y, id);
 }
 
 RVA(0x00077df0, 0x13d)
@@ -3433,7 +3500,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
 
     i32 tx = x >> TILE_SHIFT_PX;
     i32 ty = y >> TILE_SHIFT_PX;
-    TileCollisionKind collision = LookupTileOriginCollisionDirect(m_world->GetLevel(), tx, ty);
+    TileCollisionKind collision = m_world->GetLevel()->LookupTile(tx, ty);
 
     i32 targetingCursorId = m_targetingCursorId;
     if (targetingCursorId >= kPickupCursorIdBase + IDX(PICKUP_TOYZ_FIRST)) {
@@ -4529,7 +4596,7 @@ b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 kil
                 || ty >= m_world->GetLevel()->m_mainPlane->GetPlanePixelHeight()) {
                 continue;
             }
-            TileCollisionKind type = LookupTileOriginCollisionDirect(m_world->GetLevel(), tx, ty);
+            TileCollisionKind type = m_world->GetLevel()->LookupTile(tx, ty);
 
             if (type != TILEKIND_GAUNTLET_ROCK_A && type != TILEKIND_GAUNTLET_ROCK_B) {
                 if (type == TILEKIND_GIANT_ROCK) {
@@ -4567,9 +4634,9 @@ b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 kil
                 play->GetTileTriggers()->RemoveTrigger(lo);
             } else {
                 if (type == TILEKIND_GAUNTLET_ROCK_A) {
-                    SetMainPlaneTile(g_gameReg, tx, ty, 0x5a);
+                    g_gameReg->SetTileHandle(tx, ty, 0x5a);
                 } else {
-                    SetMainPlaneTile(g_gameReg, tx, ty, 0x5b);
+                    g_gameReg->SetTileHandle(tx, ty, 0x5b);
                 }
             }
 

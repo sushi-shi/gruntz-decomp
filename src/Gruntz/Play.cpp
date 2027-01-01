@@ -4279,15 +4279,15 @@ b32 CPlay::AddObjects() {
 
         if (dispatch == TileTriggerSwitch) {
             CGameLevel* level = m_world->GetLevel();
-            PROBE_TILE_VIA_HANDLE(level, object->m_screenX, object->m_screenY, type);
+            type = level->AxisProbe(object->GetScreenX(), object->GetScreenY());
             if (type == TILEKIND_GIANT_ROCK) {
 
-                i32 tileX = object->m_speedX - 1;
-                i32 tileY = object->m_speedY - 1;
+                i32 tileX = object->GetSpeedX() - 1;
+                i32 tileY = object->GetSpeedY() - 1;
                 b32 found = false;
-                while (found == false && tileX < object->m_speedX + 2) {
-                    tileY = object->m_speedY - 1;
-                    while (found == false && tileY < object->m_speedY + 2) {
+                while (found == false && tileX < object->GetSpeedX() + 2) {
+                    tileY = object->GetSpeedY() - 1;
+                    while (found == false && tileY < object->GetSpeedY() + 2) {
                         rock =
                             m_tileTriggers->FindLogic((tileX << 8) + tileY, TRIGID_GIANT_ROCK_22);
                         if (rock != NULL) {
@@ -4304,18 +4304,18 @@ b32 CPlay::AddObjects() {
                 if (found == false) {
                     MODAL_REPORT_AT(
                         "Bad switch at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
-                i32 cell = (object->m_speedY - tileY) * 3 - tileX + object->m_speedX;
+                i32 cell = (object->GetSpeedY() - tileY) * 3 - tileX + object->GetSpeedX();
                 i32 tile = (static_cast<CGiantRockLogic*>(rock))->m_replacementTiles[cell + 4];
                 if (tile == 0) {
                     MODAL_REPORT_AT(
                         "Bad switch at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
@@ -4330,8 +4330,8 @@ b32 CPlay::AddObjects() {
                 if (cover == NULL) {
                     MODAL_REPORT_AT(
                         "Bad switch at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
@@ -4339,8 +4339,8 @@ b32 CPlay::AddObjects() {
                 if (tile == 0) {
                     MODAL_REPORT_AT(
                         "Bad switch at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
@@ -4354,8 +4354,8 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_MULTI_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_MULTI_SWITCH_3,
-                            object->m_speedX,
-                            object->m_speedY,
+                            object->GetSpeedX(),
+                            object->GetSpeedY(),
                             object->m_id,
                             object->m_extent,
                             object->m_area,
@@ -4369,8 +4369,8 @@ b32 CPlay::AddObjects() {
                         )) {
                         MODAL_REPORT_AT(
                             "Bad multi switch at: x=%d, y=%d",
-                            object->m_screenX,
-                            object->m_screenY
+                            object->GetScreenX(),
+                            object->GetScreenY()
                         );
                         return false;
                     }
@@ -4381,8 +4381,8 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_EXCLUSIVE_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_EXCLUSIVE_SWITCH_4,
-                            object->m_speedX,
-                            object->m_speedY,
+                            object->GetSpeedX(),
+                            object->GetSpeedY(),
                             object->m_id,
                             object->m_extent,
                             object->m_area,
@@ -4396,8 +4396,8 @@ b32 CPlay::AddObjects() {
                         )) {
                         MODAL_REPORT_AT(
                             "Bad up-down switch at: x=%d, y=%d",
-                            object->m_screenX,
-                            object->m_screenY
+                            object->GetScreenX(),
+                            object->GetScreenY()
                         );
                         return false;
                     }
@@ -4410,8 +4410,8 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_SECRET_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_SECRET_SWITCH_6,
-                            object->m_speedX,
-                            object->m_speedY,
+                            object->GetSpeedX(),
+                            object->GetSpeedY(),
                             object->m_id,
                             object->m_extent,
                             object->m_area,
@@ -4425,8 +4425,8 @@ b32 CPlay::AddObjects() {
                         )) {
                         MODAL_REPORT_AT(
                             "Bad secret switch at: x=%d, y=%d",
-                            object->m_screenX,
-                            object->m_screenY
+                            object->GetScreenX(),
+                            object->GetScreenY()
                         );
                         return false;
                     }
@@ -4437,8 +4437,8 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_TIME_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_TIME_SWITCH_7,
-                            object->m_speedX,
-                            object->m_speedY,
+                            object->GetSpeedX(),
+                            object->GetSpeedY(),
                             object->m_id,
                             object->m_extent,
                             object->m_area,
@@ -4452,8 +4452,8 @@ b32 CPlay::AddObjects() {
                         )) {
                         MODAL_REPORT_AT(
                             "Bad time switch at: x=%d, y=%d",
-                            object->m_screenX,
-                            object->m_screenY
+                            object->GetScreenX(),
+                            object->GetScreenY()
                         );
                         return false;
                     }
@@ -4464,8 +4464,8 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_CHECKPOINT_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_CHECKPOINT_SWITCH_8,
-                            object->m_speedX,
-                            object->m_speedY,
+                            object->GetSpeedX(),
+                            object->GetSpeedY(),
                             object->m_id,
                             object->m_extent,
                             object->m_area,
@@ -4479,8 +4479,8 @@ b32 CPlay::AddObjects() {
                         )) {
                         MODAL_REPORT_AT(
                             "Bad pressure plate at: x=%d, y=%d",
-                            object->m_screenX,
-                            object->m_screenY
+                            object->GetScreenX(),
+                            object->GetScreenY()
                         );
                         return false;
                     }
@@ -4491,8 +4491,8 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_SWITCH_A_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_SWITCH_1,
-                            object->m_speedX,
-                            object->m_speedY,
+                            object->GetSpeedX(),
+                            object->GetSpeedY(),
                             object->m_id,
                             object->m_extent,
                             object->m_area,
@@ -4508,8 +4508,8 @@ b32 CPlay::AddObjects() {
                         )) {
                         MODAL_REPORT_AT(
                             "Bad toggle switch at: x=%d, y=%d",
-                            object->m_screenX,
-                            object->m_screenY
+                            object->GetScreenX(),
+                            object->GetScreenY()
                         );
                         return false;
                     }
@@ -4520,8 +4520,8 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_SWITCH_B_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_SWITCH_2,
-                            object->m_speedX,
-                            object->m_speedY,
+                            object->GetSpeedX(),
+                            object->GetSpeedY(),
                             object->m_id,
                             object->m_extent,
                             object->m_area,
@@ -4537,8 +4537,8 @@ b32 CPlay::AddObjects() {
                         )) {
                         MODAL_REPORT_AT(
                             "Bad hold switch at: x=%d, y=%d",
-                            object->m_screenX,
-                            object->m_screenY
+                            object->GetScreenX(),
+                            object->GetScreenY()
                         );
                         return false;
                     }
@@ -4549,8 +4549,8 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_SWITCH_C_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_SWITCH_5,
-                            object->m_speedX,
-                            object->m_speedY,
+                            object->GetSpeedX(),
+                            object->GetSpeedY(),
                             object->m_id,
                             object->m_extent,
                             object->m_area,
@@ -4566,8 +4566,8 @@ b32 CPlay::AddObjects() {
                         )) {
                         MODAL_REPORT_AT(
                             "Bad once-only switch at: x=%d, y=%d",
-                            object->m_screenX,
-                            object->m_screenY
+                            object->GetScreenX(),
+                            object->GetScreenY()
                         );
                         return false;
                     }
@@ -4577,23 +4577,23 @@ b32 CPlay::AddObjects() {
                 default: {
                     MODAL_REPORT_AT(
                         "Switch on an unknown tile at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
             }
         } else if (dispatch == TileTrigger) {
             CGameLevel* level = m_world->GetLevel();
-            PROBE_TILE(level, object->m_screenX, object->m_screenY, type);
+            type = level->AxisProbe(object->GetScreenX(), object->GetScreenY());
             if (type == TILEKIND_GIANT_ROCK) {
 
-                i32 tileX = object->m_speedX - 1;
-                i32 tileY = object->m_speedY - 1;
+                i32 tileX = object->GetSpeedX() - 1;
+                i32 tileY = object->GetSpeedY() - 1;
                 b32 found = false;
-                while (found == false && tileX < object->m_speedX + 2) {
-                    tileY = object->m_speedY - 1;
-                    while (found == false && tileY < object->m_speedY + 2) {
+                while (found == false && tileX < object->GetSpeedX() + 2) {
+                    tileY = object->GetSpeedY() - 1;
+                    while (found == false && tileY < object->GetSpeedY() + 2) {
                         rock =
                             m_tileTriggers->FindLogic((tileX << 8) + tileY, TRIGID_GIANT_ROCK_22);
                         if (rock != NULL) {
@@ -4610,18 +4610,18 @@ b32 CPlay::AddObjects() {
                 if (found == false) {
                     MODAL_REPORT_AT(
                         "Bad trigger at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
-                i32 cell = (object->m_speedX - tileX) * 3 - tileY + object->m_speedY;
+                i32 cell = (object->GetSpeedX() - tileX) * 3 - tileY + object->GetSpeedY();
                 i32 tile = (static_cast<CGiantRockLogic*>(rock))->m_replacementTiles[cell + 4];
                 if (tile == 0) {
                     MODAL_REPORT_AT(
                         "Bad trigger at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
@@ -4636,8 +4636,8 @@ b32 CPlay::AddObjects() {
                 if (cover == NULL) {
                     MODAL_REPORT_AT(
                         "Bad trigger at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
@@ -4645,8 +4645,8 @@ b32 CPlay::AddObjects() {
                 if (tile == 0) {
                     MODAL_REPORT_AT(
                         "Bad trigger at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
@@ -4659,8 +4659,8 @@ b32 CPlay::AddObjects() {
                 if (!m_tileTriggers->AddTrigger(
                         type,
                         TRIGID_TIME_TRIGGER_23,
-                        object->m_speedX,
-                        object->m_speedY,
+                        object->GetSpeedX(),
+                        object->GetSpeedY(),
                         object->m_id,
                         object->m_extent,
                         object->m_area,
@@ -4675,8 +4675,8 @@ b32 CPlay::AddObjects() {
                     )) {
                     MODAL_REPORT_AT(
                         "Bad toggle-bridge trigger at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
@@ -4686,8 +4686,8 @@ b32 CPlay::AddObjects() {
                 if (!m_tileTriggers->AddTrigger(
                         type,
                         TRIGID_TILE_TRIGGER_21,
-                        object->m_speedX,
-                        object->m_speedY,
+                        object->GetSpeedX(),
+                        object->GetSpeedY(),
                         object->m_id,
                         object->m_extent,
                         object->m_area,
@@ -4702,8 +4702,8 @@ b32 CPlay::AddObjects() {
                     )) {
                     MODAL_REPORT_AT(
                         "Bad trigger at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
@@ -4712,12 +4712,12 @@ b32 CPlay::AddObjects() {
             }
         } else if (dispatch == TileSecretTrigger) {
             CGameLevel* level = m_world->GetLevel();
-            PROBE_TILE(level, object->m_screenX, object->m_screenY, type);
+            type = level->AxisProbe(object->GetScreenX(), object->GetScreenY());
             if (!m_tileTriggers->AddTrigger(
                     type,
                     TRIGID_SECRET_TRIGGER_25,
-                    object->m_speedX,
-                    object->m_speedY,
+                    object->GetSpeedX(),
+                    object->GetSpeedY(),
                     object->m_id,
                     object->m_extent,
                     object->m_area,
@@ -4732,8 +4732,8 @@ b32 CPlay::AddObjects() {
                 )) {
                 MODAL_REPORT_AT(
                     "Bad secret trigger at: x=%d, y=%d",
-                    object->m_screenX,
-                    object->m_screenY
+                    object->GetScreenX(),
+                    object->GetScreenY()
                 );
                 return false;
             }
@@ -4761,41 +4761,40 @@ b32 CPlay::AddObjects() {
         } else if (dispatch == GruntCreationPoint) {
             if (object->GetSmarts() == g_curPlayer) {
                 Coord* marker = g_coordPool.Pop();
-                marker->m_x = (object->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
-                marker->m_y = (object->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
+                marker->m_x = (object->GetScreenX() & ~TILE_MASK_PX) + TILE_HALF_PX;
+                marker->m_y = (object->GetScreenY() & ~TILE_MASK_PX) + TILE_HALF_PX;
                 m_startMarkers.Add(marker);
             }
         } else if (dispatch == Brickz) {
             CLevelPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
-            i32 tile = mainPlane->m_tileHandles
-                           [mainPlane->m_tileRowOffsets[object->m_speedY] + object->m_speedX];
+            i32 tile = mainPlane->GetTileHandle(object->GetSpeedX(), object->GetSpeedY());
             if (tile >= IDX(BRICKTILE_BROWN_1) && tile <= IDX(BRICKTILE_BLACK_3_TOP)) {
                 if (m_tileTriggers->AddBrickz(
                         static_cast<BrickTileId>(tile),
-                        object->m_speedX,
-                        object->m_speedY,
+                        object->GetSpeedX(),
+                        object->GetSpeedY(),
                         object->m_id,
                         object->m_extent
                     )
                     == NULL) {
                     MODAL_REPORT_AT(
                         "Bad brickz at: x=%d, y=%d",
-                        object->m_screenX,
-                        object->m_screenY
+                        object->GetScreenX(),
+                        object->GetScreenY()
                     );
                     return false;
                 }
                 validCount++;
                 object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             } else {
-                MODAL_REPORT_AT("Bad brickz at: x=%d, y=%d", object->m_screenX, object->m_screenY);
+                MODAL_REPORT_AT("Bad brickz at: x=%d, y=%d", object->GetScreenX(), object->GetScreenY());
                 return false;
             }
         } else if (dispatch == GruntPuddle) {
             m_mgr->GetTriggerMgr()->AddGruntPuddle(object, false);
         } else if (dispatch == GuardPoint) {
-            i32 centerX = object->m_screenX >> TILE_SHIFT_PX;
-            i32 centerY = object->m_screenY >> TILE_SHIFT_PX;
+            i32 centerX = object->GetScreenX() >> TILE_SHIFT_PX;
+            i32 centerY = object->GetScreenY() >> TILE_SHIFT_PX;
             for (i32 dx = -1; dx < 2; dx++) {
                 i32 x = centerX + dx;
                 for (i32 dy = -1; dy < 2; dy++) {
@@ -4830,8 +4829,8 @@ b32 CPlay::AddObjects() {
             }
         } else if (dispatch == ToobSpikez) {
             CGruntzMapMgr* mapMgr = g_gameReg->GetMapMgr();
-            i32 tileX = object->m_screenX >> TILE_SHIFT_PX;
-            i32 tileY = object->m_screenY >> TILE_SHIFT_PX;
+            i32 tileX = object->GetScreenX() >> TILE_SHIFT_PX;
+            i32 tileY = object->GetScreenY() >> TILE_SHIFT_PX;
             if (static_cast<u32>(tileX) < mapMgr->GetWidth()
                 && static_cast<u32>(tileY) < mapMgr->GetHeight()) {
                 mapMgr->CellFlagsAtUnchecked(tileX, tileY) |= 0x2000000;
@@ -4839,8 +4838,8 @@ b32 CPlay::AddObjects() {
         } else if (dispatch == WarpStonePad) {
             if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
                 Coord* cell = g_coordPool.Pop();
-                cell->m_x = object->m_screenX >> TILE_SHIFT_PX;
-                cell->m_y = object->m_screenY >> TILE_SHIFT_PX;
+                cell->m_x = object->GetScreenX() >> TILE_SHIFT_PX;
+                cell->m_y = object->GetScreenY() >> TILE_SHIFT_PX;
                 m_placedObjectCells[object->GetScore()].Add(cell);
             }
         }
@@ -4903,8 +4902,7 @@ b32 CPlay::BuildRockAndCoveredPowerupLogics() {
             object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         } else if (dispatch == CoveredPowerup) {
             CGameLevel* level = m_world->GetLevel();
-            TileCollisionKind tile;
-            PROBE_TILE(level, object->m_screenX, object->m_screenY, tile);
+            TileCollisionKind tile = level->AxisProbe(object->m_screenX, object->m_screenY);
             if (m_tileTriggers->AddTrigger(
                     tile,
                     TRIGID_COVERED_POWERUP_26,

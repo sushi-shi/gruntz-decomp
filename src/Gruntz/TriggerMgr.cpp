@@ -14,7 +14,6 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TileActionEvent.h>
@@ -834,8 +833,7 @@ void* CTriggerMgr::DeserializeLogic(
             obj->SetType(id);
 
             CGameLevel* level = g_gameReg->World()->GetLevel();
-            TileCollisionKind tileKind =
-                LookupTileOriginCollisionDirect(level, obj->GetTileX(), obj->GetTileY());
+            TileCollisionKind tileKind = level->LookupTile(obj->GetTileX(), obj->GetTileY());
             if (tileKind == TILEKIND_PYRAMID_LATCH_A || tileKind == TILEKIND_PYRAMID_LATCH_B) {
                 this->m_latchedLeaf = obj;
             }

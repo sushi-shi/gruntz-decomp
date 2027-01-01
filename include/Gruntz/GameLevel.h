@@ -19,37 +19,6 @@ struct WwdTileImageRecord;
 
 static const i32 s_tileInvisible = -1;
 
-#define PROBE_TILE(LVL, X, Y, RESULT)                                                              \
-    do {                                                                                           \
-        i32 py_ = (Y);                                                                             \
-        i32 px_ = (X);                                                                             \
-        CLAMP_PIXEL_TO_PLANE(px_, py_, (LVL)->m_mainPlane);                                        \
-        CLevelPlane* pl_ = (LVL)->m_mainPlane;                                                     \
-        i32 qx_ = px_ >> pl_->m_shiftX;                                                            \
-        i32 qy_ = py_ >> pl_->m_shiftY;                                                            \
-        i32 col_ = qx_;                                                                            \
-        i32 subX_ = px_ - (qx_ << pl_->m_shiftX);                                                  \
-        i32 idx_ = pl_->m_tileRowOffsets[qy_] + col_;                                              \
-        i32 subY_ = py_ - (qy_ << pl_->m_shiftY);                                                  \
-        i32 tile_ = pl_->m_tileHandles[idx_];                                                      \
-        (RESULT) = (LVL)->CollisionAtHandle(tile_, subX_, subY_);                                  \
-    } while (0)
-
-#define PROBE_TILE_VIA_HANDLE(LVL, X, Y, RESULT)                                                   \
-    do {                                                                                           \
-        i32 py_ = (Y);                                                                             \
-        i32 px_ = (X);                                                                             \
-        CLAMP_PIXEL_TO_PLANE(px_, py_, (LVL)->m_mainPlane);                                        \
-        CLevelPlane* pl_ = (LVL)->m_mainPlane;                                                     \
-        i32 qx_ = px_ >> pl_->m_shiftX;                                                            \
-        i32 qy_ = py_ >> pl_->m_shiftY;                                                            \
-        i32 col_ = qx_;                                                                            \
-        i32 subX_ = px_ - (qx_ << pl_->m_shiftX);                                                  \
-        i32 subY_ = py_ - (qy_ << pl_->m_shiftY);                                                  \
-        i32 tile_ = pl_->GetTileHandle(col_, qy_);                                                 \
-        (RESULT) = (LVL)->CollisionAtHandle(tile_, subX_, subY_);                                  \
-    } while (0)
-
 #include <Gruntz/ImageSets.h>
 #include <Wap32/CoordUnset.h>
 
@@ -155,7 +124,36 @@ public:
     i32 ActivateVisibleObjectsOnMainPlane();
     i32 DeactivateDistantObjectsOnMainPlane();
 
-    TileCollisionKind LookupTile(i32 x, i32 y);
+    CLevelPlane* const& GetMainPlane() const {
+        return m_mainPlane;
+    }
+
+    RVA(0x00082600, 0x73)
+    TileCollisionKind LookupTile(i32 x, i32 y) {
+        CLAMP_TILE_TO_PLANE(x, y, GetMainPlane());
+        i32 tile = GetMainPlane()->GetTileHandle(x, y);
+        if (tile == WWD_TILE_FILLED || tile == s_tileInvisible) {
+            return TILEKIND_CLEAR;
+        }
+        CTileImageSet* image =
+            static_cast<CTileImageSet*>(m_imageSets[tile & WWD_TILE_IMAGE_SET_INDEX_MASK]);
+        return image->GetCollisionAt(0, 0);
+    }
+
+    RVA(0x00161270, 0xb2)
+    TileCollisionKind AxisProbe(i32 x, i32 y) {
+        CLAMP_PIXEL_TO_PLANE(x, y, m_mainPlane);
+        CLevelPlane* plane = m_mainPlane;
+        i32 tileX = x >> plane->m_shiftX;
+        i32 tileY = y >> plane->m_shiftY;
+        i32 subX = x - (tileX << plane->m_shiftX);
+        i32 subY = y - (tileY << plane->m_shiftY);
+        i32 tile = plane->GetTileHandle(tileX, tileY);
+        if (tile == WWD_TILE_FILLED || tile == s_tileInvisible) {
+            return TILEKIND_CLEAR;
+        }
+        return TileImageAt(tile)->GetCollisionAt(subX, subY);
+    }
 
     CTileImageSet* TileImageAt(i32 handle) const {
         return static_cast<CTileImageSet*>(
@@ -199,7 +197,6 @@ private:
     void DrawThroughMainPlane(CVirtPage* target);
     void DrawAfterMainPlane(CVirtPage* target);
 
-    TileCollisionKind AxisProbe(i32 x, i32 y);
     b32 GetTileSpan(i32 x, i32 y, i32* left, i32* right);
 
     i32 DispatchMove(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);

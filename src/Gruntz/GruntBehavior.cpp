@@ -56,7 +56,6 @@
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LevelArea.h>
-#include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LightFx.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/MapCellFlags.h>
@@ -387,8 +386,7 @@ void CGrunt::StepBehavior(char*) {
             i32 hazardTileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
             i32 hazardTileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
             CGameLevel* level = g_gameReg->World()->GetLevel();
-            TileCollisionKind tileKind =
-                LookupTileOriginCollisionDirect(level, hazardTileX, hazardTileY);
+            TileCollisionKind tileKind = level->LookupTile(hazardTileX, hazardTileY);
 
             b32 lethal = true;
             GruntDeathType hazard;

@@ -95,6 +95,12 @@ public:
         m_points = points;
     }
 
+    i32 GetSpeedX() const {
+        return m_speedX;
+    }
+    i32 GetSpeedY() const {
+        return m_speedY;
+    }
     void SetSpeedX(i32 speed) {
         m_speedX = speed;
     }

@@ -278,7 +278,12 @@ public:
     }
     b32 UpdateBattlez();
     b32 SetupBattlez();
-    void SetTileHandle(i32 x, i32 y, i32 tileHandle);
+    RVA(0x00111ec0, 0x37)
+    void SetTileHandle(i32 x, i32 y, i32 tileHandle) {
+        CLevelPlane* plane = World()->GetLevel()->GetMainPlane();
+        plane->SetCell(x, y, tileHandle);
+        GetMapMgr()->ComputeCellFlags(x, y, tileHandle);
+    }
     b32 SetGameLevel(i32 level, b32 forceTransition, i32 unused);
     b32 SetPrevGameState();
 

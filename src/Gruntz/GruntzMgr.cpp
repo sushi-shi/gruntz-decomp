@@ -58,7 +58,6 @@
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/InputDeviceSel.h>
 #include <Gruntz/LevelArea.h>
-#include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LightMgr.h>
 #include <Gruntz/LoadGameMenu.h>
 #include <Gruntz/LogicTypeId.h>
@@ -3642,7 +3641,7 @@ b32 CGruntzMgr::ToggleMonolithOverlay() {
             for (i32 j = 0; j < newPlane->GetTileColumns(); j++) {
                 i32 tile = covered ? frameIndex : s_tileInvisible;
                 covered ^= 1;
-                SET_LEVEL_PLANE_CELL(newPlane, j, i, tile);
+                newPlane->SetCell(j, i, tile);
             }
             covered ^= 1;
         }

@@ -91,7 +91,11 @@ public:
 
     void SetImageSetByName(char index, const char* key);
 
-    void SetCell(i32 tileX, i32 tileY, i32 tileHandle);
+    RVA(0x00077dc0, 0x1d)
+    void SetCell(i32 tileX, i32 tileY, i32 tileHandle) {
+        i32 index = m_tileRowOffsets[tileY] + tileX;
+        m_tileHandles[index] = tileHandle;
+    }
     void UpdatePlaneViewRect();
     void SetScrollPosition(i32 x, i32 y) {
         if (!HAS(static_cast<WwdPlaneFlags>(m_flags), WWD_PLANE_FLAG_MAIN_PLANE)) {
@@ -130,7 +134,11 @@ public:
     void WorldToViewport(LONG* px, LONG* py);
 
     void SnapToTileCenter(struct Coord* out, i32 x, i32 y);
-    i32 GetTileHandle(i32 tileX, i32 tileY);
+    RVA(0x000d53a0, 0x19)
+    i32 GetTileHandle(i32 tileX, i32 tileY) {
+        i32 index = m_tileRowOffsets[tileY] + tileX;
+        return m_tileHandles[index];
+    }
 
     CImageSet* ImageSetAt(u32 index) {
 
@@ -172,9 +180,6 @@ public:
 
     DDBLTFX m_fillFx;
 };
-
-#define SET_LEVEL_PLANE_CELL(plane, x, y, id)                                                      \
-    (plane)->m_tileHandles[(plane)->m_tileRowOffsets[y] + x] = id
 
 #define TILE_SHIFT_INTO(shift, scratch, extent)                                                    \
     (shift) = 0;                                                                                   \

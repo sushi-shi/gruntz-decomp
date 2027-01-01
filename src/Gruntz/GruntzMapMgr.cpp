@@ -51,9 +51,3 @@ b32 CGruntzMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
 
     return CMapMgr::Archive(ar, mode, typeId, payload) != 0;
 }
-
-RVA(0x00082600, 0x73)
-TileCollisionKind CGameLevel::LookupTile(i32 x, i32 y) {
-    CLAMP_TILE_TO_PLANE(x, y, m_mainPlane);
-    return CollisionAtHandle(m_mainPlane->GetTileHandle(x, y), 0, 0);
-}

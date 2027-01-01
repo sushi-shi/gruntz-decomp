@@ -12,12 +12,6 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
-static inline void SetMainPlaneTile(CGruntzMgr* reg, i32 tileX, i32 tileY, i32 tile) {
-    CLevelPlane* plane = reg->m_world->GetLevel()->m_mainPlane;
-    SET_LEVEL_PLANE_CELL(plane, tileX, tileY, tile);
-    reg->GetMapMgr()->ComputeCellFlags(tileX, tileY, tile);
-}
-
 inline SIZE
 CGruntzMapMgr::GetGridSize() const {
     SIZE
