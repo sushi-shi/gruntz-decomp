@@ -28,7 +28,16 @@ class Compile(unittest.TestCase):
                     patch.object(cl, "frozen_clock", lambda second: {"AT": second}):
                 cl.compile(source, out, ["/c"])
         self.assertEqual(steps[0], "boot")
-        self.assertEqual(steps[1][:3], ["env", f"AT={cl.CLOCK}", "wine"])
+        self.assertEqual(steps[1][:5], ["env", f"AT={cl.CLOCK}", "wine", "cmd", "/c"])
+        self.assertTrue(steps[1][5].startswith(f"set TMP={cl.TEMP}&&cl.exe "))
+
+    def test_a_word_the_shell_would_change_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder, "u.cpp")
+            source.write_text("int u;\n")
+            with patch.object(cl, "era_tool", Path), patch.object(cl, "winepath", str), \
+                    self.assertRaisesRegex(cl.ToolError, "cmd.exe"):
+                cl.compile(source, Path(folder, "u.obj"), ["/DNAME=a b"])
 
 
 class Boot(unittest.TestCase):

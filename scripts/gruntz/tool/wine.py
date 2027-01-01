@@ -224,10 +224,6 @@ def run(argv: list[str], *, cwd: Path | None = None,
 
 _ENV_KEY = (r"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control"
             r"\Session Manager\Environment")
-#: Where cl writes the files it hands from pass to pass. Wine's default has
-#: the name of the user in it, and its length reaches some objects
-#: (docs/vc5/comdat-order.md). Wine takes TMP from the registry only.
-TEMP = r"C:\windows\temp"
 
 
 def _reg(*args: str, capture: bool = False) -> subprocess.CompletedProcess:
@@ -258,11 +254,8 @@ def configured() -> bool:
     """
     try:
         text = (prefix() / "system.reg").read_text(errors="replace")
-        user = (prefix() / "user.reg").read_text(errors="replace")
         wanted = _wanted_environment()
     except (OSError, ToolError):
-        return False
-    if '"TMP"="' + TEMP.replace("\\", "\\\\") + '"' not in user:
         return False
     section = text.partition("Session Manager\\\\Environment]")[2].partition("\n[")[0]
     held = {}
@@ -296,7 +289,7 @@ def ensure_link_deps() -> None:
 
 def init_prefix(force: bool = False) -> None:
     """Boot the prefix and set PATH/INCLUDE/LIB in the wine registry so era
-    tools find binaries/headers/libs, and TMP. DX6 comes FIRST in INCLUDE/LIB: VC5
+    tools find binaries/headers/libs. DX6 comes FIRST in INCLUDE/LIB: VC5
     ships DirectX 3-era DDRAW.H/DPLAY.H which would shadow the DX6 SDK's
     (IID_IDirectPlay4A would not resolve)."""
     place = prefix()
@@ -327,8 +320,6 @@ def init_prefix(force: bool = False) -> None:
              "/d", f"{vc_bin};{cur_path}", "/f")
     _reg("add", _ENV_KEY, "/v", "INCLUDE", "/t", "REG_SZ", "/d", include, "/f")
     _reg("add", _ENV_KEY, "/v", "LIB", "/t", "REG_SZ", "/d", lib, "/f")
-    _reg("add", r"HKEY_CURRENT_USER\Environment", "/v", "TMP", "/t", "REG_SZ",
-         "/d", TEMP, "/f")
     ensure_link_deps()
 
 
