@@ -59,3 +59,26 @@
 - `COPY_RGB_PALETTE_DO` in `DirPal.h` has no user left.
 - `Bmp256Info`: fields `hdr` and `colors`, as `DIB_BMI256` in `dib.h`;
   `DIRPAL.cpp` uses `m_bmiColors`.
+
+## CImage
+
+- **`CDDrawShadeBlit::~CDDrawShadeBlit() { Teardown(); }`, inline in
+  `DDrawShadeBlit.h`.** `CImage::Unload` writes `Teardown()` and a `delete`
+  through a local; with the destructor it is `delete m_shadeBlitter;
+  m_shadeBlitter = NULL;`, which is exact (76.25 without the destructor). It is
+  the only place that deletes one. Measured, then reverted: the header is the
+  ddraw-core lane's.
+- **Inline members of `CDDSurface` for the DirectDraw surface's own calls.**
+  `CImage::Reload` is exact only when `Restore()` of the surface is an expanded
+  call (99.40 for eight other spellings); the lane wrote it as the file-local
+  `RestoreSurface(CDDSurface*)`. `DDrawSurfacePair.cpp` has the same two steps
+  twice (`IsLost()` and `Restore()` through a pointer of the surface).
+- `g_resourceInstallActive` is `g_imagesInSystemMemory`: see its globals row.
+  It is set in `PlayAssetLoad.cpp`, `DDrawWorkerRegistry.cpp`, `InitLevel.cpp`,
+  `MenuState.cpp`, `State.cpp` and `Play.cpp`.
+- A name for the `-1` that means "no colour key": `CImage.cpp`,
+  `DDSurfaceKinds.cpp`, `DIRSURF.cpp`, `DDrawShadeBlit.cpp` and
+  `DDrawSurfacePair.cpp` compare with it or pass it.
+- Still open from the status bar lane: `CImage::SetShadeMode` and
+  `SetShadeTable` as members. The two bodies are in `Image/CImageShade.h`;
+  sixteen calls in `SBI_WellGoo.cpp` and `SBI_WarlordHead.cpp` change with it.

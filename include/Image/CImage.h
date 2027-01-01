@@ -13,7 +13,6 @@ class CRezItm;
 
 class CDirectDrawMgr;
 
-class CString;
 class CRenderState;
 class CVirtPage;
 
@@ -23,14 +22,10 @@ class CDDSurface;
 
 class CDDrawShadeBlit;
 
-typedef struct tagRECT BlitRect;
-
 struct PidHeader;
 
 extern b32 g_resourceInstallActive;
 extern i32 g_surfaceColorKey;
-
-class CRenderState;
 
 class CImage : public CWapObj {
 public:
@@ -38,40 +33,40 @@ public:
         m_width = 0;
         m_height = 0;
         m_surface = NULL;
-        m_owned = NULL;
+        m_shadeBlitter = NULL;
     }
 
     virtual ~CImage() OVERRIDE;
 
-    virtual i32 IsValid() OVERRIDE;
+    virtual b32 IsValid() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
-    virtual i32 CreateBlankSurface(i32 width, i32 height, i32 keyed);
-    virtual i32 LoadDispatch(PidHeader* desc, FileImageFormat mode, u32 size, i32 keyed);
-    virtual i32 Resolve(CRezItm* src, i32 keyed);
-    virtual i32 Create(char* path, i32 keyed);
-    virtual i32 Reload(CRezItm* src, i32 keyed);
+    virtual b32 CreateBlankSurface(i32 width, i32 height, b32 keyed);
+    virtual b32 LoadDispatch(void* data, FileImageFormat format, u32 size, b32 keyed);
+    virtual b32 Resolve(CRezItm* src, b32 keyed);
+    virtual b32 Create(char* path, b32 keyed);
+    virtual b32 Reload(CRezItm* src, b32 keyed);
     virtual void RenderImage(CRenderState* info, CVirtPage* dst);
     virtual void FlipVertical(void* unused);
     virtual void FlipHorizontal(void* unused);
     virtual void FlipBoth(void* unused);
 
-    i32 BuildShadeBlitter(PidHeader* desc, u32 size);
-    i32 CopyFrom(CImage* other);
-    i32 SetOrigin(PidHeader* desc, FileImageFormat mode);
+    b32 BuildShadeBlitter(PidHeader* desc, u32 size);
+    b32 CopyFrom(CImage* other);
+    b32 SetOrigin(void* data, FileImageFormat format);
     void SetBltFastFlags(CDDSurface* surface);
-    void RenderFrame(CVirtPage* target, i32 x, i32 y, i32 flags);
-    void RenderFrameClipped(CVirtPage* target, i32 x, i32 y, RECT* clipRect, i32 flags);
+    void RenderFrame(CVirtPage* target, i32 x, i32 y, i32 stateFlags);
+    void RenderFrameClipped(CVirtPage* target, i32 x, i32 y, RECT* clipRect, i32 stateFlags);
 
-    void BlitNorm(CRenderState* info, CVirtPage* dst);
-    void BlitFlipV(CRenderState* info, CVirtPage* dst);
-    void BlitFlipH(CRenderState* info, CVirtPage* dst);
-    void BlitShadeFlipHV(CRenderState* info, CVirtPage* dst);
-    void BlitShadeNorm(CRenderState* info, CVirtPage* dst);
-    void BlitShadeFlipV(CRenderState* info, CVirtPage* dst);
-    void BlitShadeFlipH(CRenderState* info, CVirtPage* dst);
+    void BlitMirrorInvert(CRenderState* info, CVirtPage* dst);
+    void BlitMirror(CRenderState* info, CVirtPage* dst);
+    void BlitInvert(CRenderState* info, CVirtPage* dst);
+    void BlitShade(CRenderState* info, CVirtPage* dst);
+    void BlitShadeMirrorInvert(CRenderState* info, CVirtPage* dst);
+    void BlitShadeMirror(CRenderState* info, CVirtPage* dst);
+    void BlitShadeInvert(CRenderState* info, CVirtPage* dst);
 
     const i32& GetWidth() const {
         return m_width;
@@ -82,7 +77,7 @@ public:
     }
 
     CDDrawShadeBlit* GetShadeBlitter() const {
-        return m_owned;
+        return m_shadeBlitter;
     }
 
     const i32& GetAnchorX() const {
@@ -101,7 +96,7 @@ public:
     i32 m_originY;
     i32 m_bltFastFlags;
     CDDSurface* m_surface;
-    CDDrawShadeBlit* m_owned;
+    CDDrawShadeBlit* m_shadeBlitter;
 };
 
 inline CImage::~CImage() {
@@ -109,7 +104,7 @@ inline CImage::~CImage() {
 }
 
 RVA(0x000d5dc0, 0xb)
-inline i32 CImage::IsValid() {
+inline b32 CImage::IsValid() {
     return m_width > 0;
 }
 

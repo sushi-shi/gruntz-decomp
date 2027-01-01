@@ -3,6 +3,11 @@ globals	0x0021aeb0	ok	renamed to bf_P, the name of the surviving file and of NOL
 globals	0x0021aef8	ok	renamed to bf_S, the name of the surviving file and of NOLF's CryptMgr.lib
 globals	0x0021bef8	ok	renamed to bf_P_Orig, the name of the surviving file and of NOLF's CryptMgr.lib
 globals	0x0021bf40	ok	renamed to bf_S_Orig, the name of the surviving file and of NOLF's CryptMgr.lib
+globals	0x002bf228	ok	now s_state, the render state it is; with that name both statics stand in retail's .bss order
+globals	0x002bf2a0	ok	now s_state, the render state it is; with that name both statics stand in retail's .bss order
+globals	0x002bf318	ok	the effects block of the three mirrored blits; only CImage.cpp uses it, so the extern in CImage.h can go with the next change of that header
+globals	0x002bf37c	rename	to g_imagesInSystemMemory: while it is set, CImage creates its surfaces with DDSCAPS_SYSTEMMEMORY, and nothing else reads it; nine files set it (proposals)
+globals	0x002bf380	ok	the colour key of keyed images
 globals	0x00283ef0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
 globals	0x002842f0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
 globals	0x002846f0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
@@ -63,6 +68,48 @@ names	method:FecEntry::PayloadLength	todo	deleted: our own accessors; the plain 
 names	method:FecEntry::Scramble	todo	deleted: our own accessors; the plain members compile to the same bytes or better ones
 names	struct:FecArchiveHeader	keep	the two records of the file
 names	struct:FecEntry	keep	the two records of the file
+names	file:CImage.h	keep	named for its class, which RTTI proves
+names	field:CImage::m_anchorX	keep	half the size: the centre, which the position names
+names	field:CImage::m_anchorY	keep	half the size: the centre, which the position names
+names	field:CImage::m_bltFastFlags	keep	fits every reader and writer
+names	field:CImage::m_height	keep	fits every reader and writer
+names	field:CImage::m_originX	keep	the offset stored in a PID or RID file
+names	field:CImage::m_originY	keep	the offset stored in a PID or RID file
+names	field:CImage::m_owned	rename:m_shadeBlitter	applied: the accessor's own word
+names	field:CImage::m_surface	keep	fits every reader and writer
+names	field:CImage::m_width	keep	fits every reader and writer
+names	global:g_bltFx	keep	zero-initialised, so the .bss order says nothing about the name
+names	global:g_resourceInstallActive	rename:g_imagesInSystemMemory	cross-file: see the globals row
+names	global:g_surfaceColorKey	keep	zero-initialised, so the .bss order says nothing about the name
+names	method:CImage::BlitFlipH	rename:BlitInvert	applied: DDBLTFX_MIRRORUPDOWN, called for SPRITE_STATE_INVERT (the level editor's word)
+names	method:CImage::BlitFlipV	rename:BlitMirror	applied: DDBLTFX_MIRRORLEFTRIGHT, called for SPRITE_STATE_MIRROR (the level editor's word)
+names	method:CImage::BlitNorm	rename:BlitMirrorInvert	applied: it mirrors left-right and up-down; RenderImage calls it for SPRITE_STATE_MIRROR and SPRITE_STATE_INVERT together
+names	method:CImage::BlitShadeFlipH	rename:BlitShadeInvert	applied: see BlitInvert
+names	method:CImage::BlitShadeFlipHV	rename:BlitShade	applied: the one that turns nothing; the old name said the opposite
+names	method:CImage::BlitShadeFlipV	rename:BlitShadeMirror	applied: see BlitMirror
+names	method:CImage::BlitShadeNorm	rename:BlitShadeMirrorInvert	applied: mirror and flip are both set; the old name said the opposite
+names	method:CImage::BuildShadeBlitter	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::CopyFrom	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::Create	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::CreateBlankSurface	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::FlipBoth	keep	refuted by the jump table. 720 plain names of turning with 45 parameter types, three results and three accesses give no pair for the two slots that makes sense together; only Mirror(int) alone fits, which 2 of 400 words do by chance
+names	method:CImage::FlipHorizontal	keep	refuted by the jump table. 720 plain names of turning with 45 parameter types, three results and three accesses give no pair for the two slots that makes sense together; only Mirror(int) alone fits, which 2 of 400 words do by chance
+names	method:CImage::FlipVertical	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::GetAnchorX	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::GetAnchorY	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::GetHeight	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::GetShadeBlitter	keep	returns m_shadeBlitter
+names	method:CImage::GetWidth	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::LoadDispatch	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::Reload	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::RenderFrame	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::RenderFrameClipped	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::RenderImage	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::Resolve	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::SetBltFastFlags	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::SetOrigin	keep	says what it does; library object without a jump, no name in any build
+names	method:CImage::Unload	keep	says what it does; library object without a jump, no name in any build
+names	typedef:BlitRect	todo	deleted: nothing used it
 names	file:FileImage.h	todo	deleted: it declared two of the six palettes, which only FileImage.cpp used
 names	global:g_grayRamp	rename:s_palette	applied: a static of its one function
 names	global:g_paletteRampBuf	rename:s_palette	applied: a static of its one function
@@ -123,6 +170,8 @@ names	macro:bf_N@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	union:aword@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	file:CryptMgr.cpp	proven	lineage src-libs-cryptmgr-cryptmgr-cpp; NOLF's debug library names C:\proj\NOLF\lt2\lithshared\cryptmgr\CryptMgr.cpp
 names	file:FecCrypt.cpp	todo	rename FecMgr: CFecMgr fits retail's jump table, and a .FEC file is the movie container (Gruntz.FEC, GruntzLo.FEC), not an encrypted level (proposals)
+names	file:CImage.cpp	keep	named for its class, which RTTI proves
+names	function:SurfaceColorKey@CImage.cpp	keep	the key of a keyed image or -1; three callers, expanded in all of them
 names	file:FileImage.cpp	keep	the file formats of CDDSurface: one object of DDrawMgr.lib between DDRAWMGR.CPP and DIRPAL.CPP; no path or string names it
 names	global:s_palBmp@FileImage.cpp	rename:s_palette	applied: a static of its one function
 names	global:s_palPcx@FileImage.cpp	rename:s_palette	applied: a static of its one function
@@ -133,6 +182,8 @@ names	file:BitArrayStream.cpp	todo	move to src/ZTools: one object of the zTools 
 names	file:DebugTiming.cpp	todo	move to src/Wap32: the object arrives inside the span of the archive that holds GameWnd and GameApp (config/link_archives.tsv, anon07); the file name is ours (proposals)
 names	function:DebugTrace@DebugTiming.cpp	keep	formats and passes the text to OutputDebugString; no caller in retail, no name in any build, library object without a jump
 constants	unparsed:BlowfishPi.h	keep	the digits of pi of Blowfish's initial tables; they stand in blowfish.cpp now
+constants	value:c:@S@CImage@FI@m_height	count/size	an empty image
+constants	value:c:@S@CImage@FI@m_width	count/size	an empty image
 constants	unparsed:FileImageParse.h	keep	return 0 of a function that returns b32, and a null test written NULL
 constants	extent:c:@S@Bmp256Info@FI@m_bmiColors	count/size	256 palette entries
 constants	extent:c:@S@PcxHeader@FI@m_filler	count/size	fills the PCX header up to 128 bytes, as in DIB_PCXHDR
@@ -196,6 +247,30 @@ constants	value:c:@S@FecArchiveHeader@FI@m_versionMinor	keep	a new archive: vers
 constants	value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@enc/via:+[1]	arithmetic	terminator
 constants	value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@slash/via:UNARY_OPERATOR	keep	CString::ReverseFind: not found
 constants	value:c:FecCrypt.cpp@S@CFecMgr@F@Lookup#i#@idx	keep	files are counted from 1
+constants	call:c:@S@CRenderState@F@Init#*$@S@CWap#I#I#I#I#I#:argument:2	keep	no object id
+constants	call:c:@S@CRenderState@F@Init#*$@S@CWap#I#I#I#I#I#:argument:6	keep	no object flags: screen space
+constants	initializer:c:@g_bltFx	keep	zero-initialised
+constants	return:c:@S@CImage@F@BuildShadeBlitter#*$@S@PidHeader#i#	keep	boolean, b32 true/false now
+constants	return:c:@S@CImage@F@CopyFrom#*$@S@CImage#	keep	boolean, b32 true/false now
+constants	return:c:@S@CImage@F@Create#*C#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CImage@F@CreateBlankSurface#I#I#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CImage@F@LoadDispatch#*$@S@PidHeader#$@E@FileImageFormat#i#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CImage@F@Reload#*$@S@CRezItm#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CImage@F@SetOrigin#*$@S@PidHeader#$@E@FileImageFormat#	keep	boolean, b32 true/false now
+constants	return:c:CImage.cpp@F@SurfaceColorKey#I#/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	keep	-1 is "no colour key" in six files and has no name (proposals)
+constants	value:c:@S@CImage@FI@m_anchorX/via:>>[1]	arithmetic	half the size
+constants	value:c:@S@CImage@FI@m_anchorY/via:>>[1]	arithmetic	half the size
+constants	value:c:@S@CImage@FI@m_originX	keep	no offset
+constants	value:c:@S@CImage@FI@m_originY	keep	no offset
+constants	value:c:@S@tagRECT@FI@bottom/via:+=	arithmetic	last pixel against one past it
+constants	value:c:@S@tagRECT@FI@bottom/via:-=	arithmetic	last pixel against one past it
+constants	value:c:@S@tagRECT@FI@bottom/via:-[1]	arithmetic	last pixel against one past it
+constants	value:c:@S@tagRECT@FI@right/via:+=	arithmetic	last pixel against one past it
+constants	value:c:@S@tagRECT@FI@right/via:-=	arithmetic	last pixel against one past it
+constants	value:c:CImage.cpp@F@SurfaceColorKey#I#@keyed	keep	boolean, b32 now
+constants	value:c:CImage.cpp@S@CImage@F@CopyFrom#*$@S@CImage#@ok	keep	boolean, b32 now
+constants	value:c:CImage.cpp@S@CImage@F@RenderImage#*$@S@CRenderState#*$@S@CVirtPage#@h/via:+[1]	arithmetic	last minus first plus one
+constants	value:c:CImage.cpp@S@CImage@F@RenderImage#*$@S@CRenderState#*$@S@CVirtPage#@w/via:+[1]	arithmetic	last minus first plus one
 constants	call:c:@S@CFile@F@Write#*1v#i#:argument:2/via:*[0]	count/size	three bytes a pixel
 constants	call:c:@S@CFile@F@Write#*1v#i#:argument:2/via:*[1]	count/size	three bytes a pixel
 constants	extent:c:@g_grayRamp	named	PALETTE_ENTRY_COUNT

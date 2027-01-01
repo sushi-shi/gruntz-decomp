@@ -1,2 +1,4 @@
 rva	unit	function	lost_max	cur	cause
 0x144ee0	fileimage	?DecodePcx@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z	100.0000	99.8775	same score as before the edit (an unedited dip on main); the order of the two movsx pairs of width and height, which CreateFromPcxData with the same statements has right
+0x154270	cimage	?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	99.8571	renames in front of it and of it (BlitShadeNorm, m_owned) and true/true for 1/1; its statements are those of BlitShade, which rises from 97.13 to 100 with the same renames
+0x154750	cimage	?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	99.9809	99.8851	the same renames; same statements as before

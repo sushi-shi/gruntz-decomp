@@ -17,7 +17,6 @@
 #include <Gruntz/State.h>
 #include <Image/FileImageParse.h>
 #include <Image/ImageClipMacros.h>
-#include <Pix16.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
@@ -34,12 +33,16 @@ b32 g_resourceInstallActive = false;
 DATA(0x002bf380)
 i32 g_surfaceColorKey = 0;
 
-static inline i32 SurfaceColorKey(i32 keyed) {
-    return (keyed != 0) ? g_surfaceColorKey : -1;
+static inline i32 SurfaceColorKey(b32 keyed) {
+    return keyed ? g_surfaceColorKey : -1;
+}
+
+static inline HRESULT RestoreSurface(CDDSurface* surface) {
+    return surface->GetDirectDrawSurface()->Restore();
 }
 
 inline void CImage::SetBltFastFlags(CDDSurface* surface) {
-    if (surface->m_hasColorKey != false) {
+    if (surface->m_hasColorKey) {
         m_bltFastFlags = DDBLTFAST_WAIT | DDBLTFAST_SRCCOLORKEY;
     } else {
         m_bltFastFlags = DDBLTFAST_WAIT;
@@ -47,141 +50,137 @@ inline void CImage::SetBltFastFlags(CDDSurface* surface) {
 }
 
 RVA(0x00152e90, 0x8b)
-i32 CImage::Create(char* path, i32 keyed) {
+b32 CImage::Create(char* path, b32 keyed) {
     i32 colorKey = SurfaceColorKey(keyed);
     i32 surfaceCaps = 0;
-    if (g_resourceInstallActive != false) {
+    if (g_resourceInstallActive) {
         surfaceCaps = DDSCAPS_SYSTEMMEMORY;
     }
-    CDDSurface* item = GetWorld()->GetDeviceManager()->LoadFileSurface(path, surfaceCaps, colorKey);
-    m_surface = item;
-    if (item == NULL) {
-        return 0;
+
+    CDDSurface* surface =
+        GetWorld()->GetDeviceManager()->LoadFileSurface(path, surfaceCaps, colorKey);
+    m_surface = surface;
+    if (surface == NULL) {
+        return false;
     }
 
-    m_width = item->GetWidth();
-    m_height = item->GetHeight();
+    m_width = surface->GetWidth();
+    m_height = surface->GetHeight();
     m_anchorX = m_width >> 1;
     m_anchorY = m_height >> 1;
-    SetBltFastFlags(item);
+    SetBltFastFlags(surface);
     m_originX = 0;
     m_originY = 0;
-    return 1;
+    return true;
 }
 
 RVA(0x00152f20, 0x86)
-i32 CImage::Resolve(CRezItm* src, i32 keyed) {
-    BEGIN_FILE_IMAGE_PARSE(src, index, resolved)
+b32 CImage::Resolve(CRezItm* src, b32 keyed) {
+    BEGIN_FILE_IMAGE_PARSE(src, format, data)
 
-    RecordBytes<PidHeader> blob;
-    blob.m_bytes = resolved;
-    i32 result = this->LoadDispatch(
-
-        static_cast<PidHeader*>(blob.m_rec),
-        index,
-        src->GetSize(),
-        keyed
-    );
+    b32 loaded = LoadDispatch(data, format, src->GetSize(), keyed);
     src->UnLoad();
-    return result;
+    return loaded;
 }
 
 RVA(0x00152fb0, 0x123)
-i32 CImage::LoadDispatch(PidHeader* desc, FileImageFormat mode, u32 size, i32 keyed) {
-    if (mode != FMT_BMP && mode != FMT_PCX && mode != FMT_RID && mode != FMT_PID) {
-        return 0;
+b32 CImage::LoadDispatch(void* data, FileImageFormat format, u32 size, b32 keyed) {
+    PidHeader* desc = static_cast<PidHeader*>(data);
+    if (format != FMT_BMP && format != FMT_PCX && format != FMT_RID && format != FMT_PID) {
+        return false;
     }
 
-    if (mode == FMT_PID && (HAS(desc->m_flags, PID_GRAMMAR_SKIPRUN))) {
+    if (format == FMT_PID && HAS(desc->m_flags, PID_GRAMMAR_SKIPRUN)) {
         if (!BuildShadeBlitter(desc, size)) {
-            return 0;
+            return false;
         }
 
-        if (m_owned != NULL && (HAS(desc->m_flags, PID_SRC_8BPP_SHADE))) {
-            m_owned->Select(SHADE_DST_BY_SRC, NULL);
-            return 1;
+        if (m_shadeBlitter != NULL && HAS(desc->m_flags, PID_SRC_8BPP_SHADE)) {
+            m_shadeBlitter->Select(SHADE_DST_BY_SRC, NULL);
+            return true;
         }
-        return 1;
+        return true;
     }
+
     i32 colorKey = SurfaceColorKey(keyed);
-    if (mode == FMT_PID || mode == FMT_RID) {
-        i32 imageOffsetX = desc->m_offsetX;
-        i32 imageOffsetY = desc->m_offsetY;
-        m_originX = imageOffsetX;
-        m_originY = imageOffsetY;
+    if (format == FMT_PID || format == FMT_RID) {
+        i32 x = desc->m_offsetX;
+        i32 y = desc->m_offsetY;
+        m_originX = x;
+        m_originY = y;
     } else {
         m_originX = 0;
         m_originY = 0;
     }
     i32 surfaceCaps = 0;
-    if (g_resourceInstallActive != false) {
+    if (g_resourceInstallActive) {
         surfaceCaps = DDSCAPS_SYSTEMMEMORY;
     }
 
-    CDDSurface* item =
-        GetWorld()->GetDeviceManager()->LoadSurfaceFromPid(desc, mode, size, surfaceCaps, colorKey);
-    m_surface = item;
-    if (item == NULL) {
-        return 0;
+    CDDSurface* surface = GetWorld()
+                              ->GetDeviceManager()
+                              ->LoadSurfaceFromPid(desc, format, size, surfaceCaps, colorKey);
+    m_surface = surface;
+    if (surface == NULL) {
+        return false;
     }
-    i32 w = item->GetWidth();
-    m_width = w;
-    i32 h = item->GetHeight();
-    m_height = h;
-    m_anchorX = w >> 1;
-    m_anchorY = h >> 1;
-    SetBltFastFlags(item);
-    return 1;
+
+    m_width = surface->GetWidth();
+    m_height = surface->GetHeight();
+    m_anchorX = m_width >> 1;
+    m_anchorY = m_height >> 1;
+    SetBltFastFlags(surface);
+    return true;
 }
 
 RVA(0x001530e0, 0x92)
-i32 CImage::CreateBlankSurface(i32 width, i32 height, i32 keyed) {
+b32 CImage::CreateBlankSurface(i32 width, i32 height, b32 keyed) {
     i32 colorKey = SurfaceColorKey(keyed);
     i32 surfaceCaps = 0;
-    if (g_resourceInstallActive != false) {
+    if (g_resourceInstallActive) {
         surfaceCaps = DDSCAPS_SYSTEMMEMORY;
     }
-    CDDSurface* item = GetWorld()
-                           ->GetDeviceManager()
-                           ->CreateKeyedSurface(width, height, BPP_UNSET, surfaceCaps, colorKey);
-    m_surface = item;
-    if (item == NULL) {
-        return 0;
+
+    CDDSurface* surface = GetWorld()
+                              ->GetDeviceManager()
+                              ->CreateKeyedSurface(width, height, BPP_UNSET, surfaceCaps, colorKey);
+    m_surface = surface;
+    if (surface == NULL) {
+        return false;
     }
-    i32 w = item->GetWidth();
-    m_width = w;
-    i32 h = item->GetHeight();
-    m_height = h;
-    m_anchorX = w >> 1;
-    m_anchorY = h >> 1;
-    SetBltFastFlags(item);
+
+    m_width = surface->GetWidth();
+    m_height = surface->GetHeight();
+    m_anchorX = m_width >> 1;
+    m_anchorY = m_height >> 1;
+    SetBltFastFlags(surface);
     m_originX = 0;
     m_originY = 0;
-    return 1;
+    return true;
 }
 
 RVA(0x00153180, 0xda)
-i32 CImage::BuildShadeBlitter(PidHeader* desc, u32 size) {
-    CDDrawShadeBlit* owned = new CDDrawShadeBlit();
-    m_owned = owned;
-    if (owned == NULL) {
-        return 0;
+b32 CImage::BuildShadeBlitter(PidHeader* desc, u32 size) {
+    m_shadeBlitter = new CDDrawShadeBlit();
+    if (m_shadeBlitter == NULL) {
+        return false;
     }
 
-    ColorDepth fmt = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->m_bpp;
-    if (!owned->Build(desc, static_cast<i32>(size), fmt)) {
-        return 0;
+    ColorDepth depth = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->m_bpp;
+    if (!m_shadeBlitter->Build(desc, size, depth)) {
+        return false;
     }
-    i32 w = m_owned->m_width;
-    m_width = w;
-    i32 h = m_owned->m_height;
-    m_height = h;
+
+    i32 width = m_shadeBlitter->m_width;
+    m_width = width;
+    i32 height = m_shadeBlitter->m_height;
+    m_height = height;
     m_bltFastFlags = DDBLTFAST_WAIT | DDBLTFAST_SRCCOLORKEY;
-    m_anchorX = w >> 1;
-    m_anchorY = h >> 1;
+    m_anchorX = width >> 1;
+    m_anchorY = height >> 1;
     m_originX = desc->m_offsetX;
     m_originY = desc->m_offsetY;
-    return 1;
+    return true;
 }
 
 RVA(0x00153260, 0x41)
@@ -192,94 +191,84 @@ void CImage::Unload() {
         GetWorld()->GetDeviceManager()->RemoveSurface(m_surface);
         m_surface = NULL;
     }
-    CDDrawShadeBlit* owned = m_owned;
-    if (owned != NULL) {
-        owned->Teardown();
-        delete owned;
-        m_owned = NULL;
+    CDDrawShadeBlit* shadeBlitter = m_shadeBlitter;
+    if (shadeBlitter != NULL) {
+        shadeBlitter->Teardown();
+        delete shadeBlitter;
+        m_shadeBlitter = NULL;
     }
 }
 
 RVA(0x001532b0, 0x80)
-i32 CImage::CopyFrom(CImage* other) {
+b32 CImage::CopyFrom(CImage* other) {
     if (other == NULL) {
-        return 0;
+        return false;
     }
-    if (other->m_owned != NULL) {
-        return 0;
+    if (other->m_shadeBlitter != NULL) {
+        return false;
     }
     if (m_surface == NULL) {
-        return 0;
+        return false;
     }
-    if (m_owned != NULL) {
-        return 0;
+    if (m_shadeBlitter != NULL) {
+        return false;
     }
     if (m_width != other->m_width) {
-        return 0;
+        return false;
     }
     if (m_height != other->m_height) {
-        return 0;
+        return false;
     }
     m_surface->Fill(0);
-    i32 ok = m_surface->Blt(other->m_surface);
-    return ok != 0;
+    b32 copied = m_surface->Blt(other->m_surface);
+    return copied != 0;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00153330, 0x36)
-i32 CImage::SetOrigin(PidHeader* desc, FileImageFormat mode) {
-    if (mode == FMT_PID || mode == FMT_RID) {
-        i32 oy = desc->m_offsetY;
-        i32 ox = desc->m_offsetX;
-        m_originX = ox;
-        m_originY = oy;
+b32 CImage::SetOrigin(void* data, FileImageFormat format) {
+    PidHeader* desc = static_cast<PidHeader*>(data);
+    if (format == FMT_PID || format == FMT_RID) {
+        i32 x = desc->m_offsetX;
+        i32 y = desc->m_offsetY;
+        m_originX = x;
+        m_originY = y;
     } else {
         m_originX = 0;
         m_originY = 0;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00153370, 0xf)
 void CImage::FlipVertical(void*) {
-    if (m_surface) {
+    if (m_surface != NULL) {
         m_surface->FlipVertical();
     }
 }
 
 RVA(0x00153380, 0xeb)
-i32 CImage::Reload(CRezItm* src, i32 keyed) {
-
-    CDDSurface* surf = m_surface;
-    if (surf == NULL) {
-        return 1;
+b32 CImage::Reload(CRezItm* src, b32 keyed) {
+    if (m_surface == NULL) {
+        return true;
     }
-    IDirectDrawSurface* s = surf->GetDirectDrawSurface();
-    if (s != NULL) {
-        if (s->IsLost() == 0) {
-            return 1;
-        }
+    if (m_surface->GetDirectDrawSurface() != NULL
+        && m_surface->GetDirectDrawSurface()->IsLost() == DD_OK) {
+        return true;
     }
-    surf = m_surface;
-    // The direct COM receiver preserves the restoration-path load lifetime.
-    if (surf->m_ddSurface->Restore() != 0) {
-        this->Unload();
-        return this->Resolve(src, keyed);
+    if (RestoreSurface(m_surface) != DD_OK) {
+        Unload();
+        return Resolve(src, keyed);
     }
 
-    BEGIN_FILE_IMAGE_PARSE(src, index, resolved)
+    BEGIN_FILE_IMAGE_PARSE(src, format, data)
     if (src->GetSize() == 0) {
-        return 0;
+        return false;
     }
 
-    return m_surface->Resolve(
-        GetWorld()->GetDeviceManager(),
-        resolved,
-        index,
-        static_cast<u32>(src->GetSize()),
-        g_surfaceColorKey
-    );
+    return m_surface
+        ->Resolve(GetWorld()->GetDeviceManager(), data, format, src->GetSize(), g_surfaceColorKey);
 }
 
 RVA(0x00153470, 0x31a)
@@ -303,34 +292,34 @@ void CImage::RenderImage(CRenderState* info, CVirtPage* dst) {
             return;
         }
     }
-    i32 mirrorX = HAS(mode, SPRITE_STATE_MIRROR);
-    i32 mirrorY = HAS(mode, SPRITE_STATE_INVERT);
-    if (mirrorX && mirrorY) {
-        if (m_owned) {
-            BlitShadeNorm(info, dst);
+    b32 mirror = HAS(mode, SPRITE_STATE_MIRROR);
+    b32 invert = HAS(mode, SPRITE_STATE_INVERT);
+    if (mirror && invert) {
+        if (m_shadeBlitter) {
+            BlitShadeMirrorInvert(info, dst);
         } else {
-            BlitNorm(info, dst);
+            BlitMirrorInvert(info, dst);
         }
         return;
     }
-    if (mirrorX) {
-        if (m_owned) {
-            BlitShadeFlipV(info, dst);
+    if (mirror) {
+        if (m_shadeBlitter) {
+            BlitShadeMirror(info, dst);
         } else {
-            BlitFlipV(info, dst);
+            BlitMirror(info, dst);
         }
         return;
     }
-    if (mirrorY) {
-        if (m_owned) {
-            BlitShadeFlipH(info, dst);
+    if (invert) {
+        if (m_shadeBlitter) {
+            BlitShadeInvert(info, dst);
         } else {
-            BlitFlipH(info, dst);
+            BlitInvert(info, dst);
         }
         return;
     }
-    if (m_owned) {
-        BlitShadeFlipHV(info, dst);
+    if (m_shadeBlitter) {
+        BlitShade(info, dst);
         return;
     }
 
@@ -399,30 +388,30 @@ void CImage::RenderImage(CRenderState* info, CVirtPage* dst) {
 }
 
 RVA(0x00153790, 0x6a)
-void CImage::RenderFrame(CVirtPage* target, i32 x, i32 y, i32 flags) {
-    RVA_DYNINIT(0x00153800, 0x10, s_clip)
+void CImage::RenderFrame(CVirtPage* target, i32 x, i32 y, i32 stateFlags) {
+    RVA_DYNINIT(0x00153800, 0x10, s_state)
     DATA(0x002bf2a0)
-    static CRenderState s_clip;
-    if (s_clip.Init(GetWorld(), 0, x, y, flags, 0)) {
-        this->RenderImage(&s_clip, target);
+    static CRenderState s_state;
+    if (s_state.Init(GetWorld(), 0, x, y, stateFlags, 0)) {
+        RenderImage(&s_state, target);
     }
 }
 
 RVA(0x00153810, 0x95)
-void CImage::RenderFrameClipped(CVirtPage* target, i32 x, i32 y, RECT* clipRect, i32 flags) {
-    RVA_DYNINIT(0x001538b0, 0x10, s_clip)
+void CImage::RenderFrameClipped(CVirtPage* target, i32 x, i32 y, RECT* clipRect, i32 stateFlags) {
+    RVA_DYNINIT(0x001538b0, 0x10, s_state)
     DATA(0x002bf228)
-    static CRenderState s_clip;
-    if (s_clip.Init(GetWorld(), 0, x, y, flags, 0)) {
+    static CRenderState s_state;
+    if (s_state.Init(GetWorld(), 0, x, y, stateFlags, 0)) {
         if (clipRect != NULL) {
-            s_clip.m_clip = *clipRect;
+            s_state.m_clip = *clipRect;
         }
-        this->RenderImage(&s_clip, target);
+        RenderImage(&s_state, target);
     }
 }
 
 RVA(0x001538c0, 0x257)
-void CImage::BlitNorm(CRenderState* info, CVirtPage* dst) {
+void CImage::BlitMirrorInvert(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_screenX - m_originX - info->m_imageOffsetX - m_anchorX;
     LONG y = info->m_screenY - m_originY - info->m_imageOffsetY - m_anchorY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
@@ -442,7 +431,7 @@ void CImage::BlitNorm(CRenderState* info, CVirtPage* dst) {
 }
 
 RVA(0x00153b20, 0x270)
-void CImage::BlitFlipV(CRenderState* info, CVirtPage* dst) {
+void CImage::BlitMirror(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_screenX - info->m_imageOffsetX - m_anchorX - m_originX;
     LONG y = m_originY - m_anchorY + info->m_imageOffsetY + info->m_screenY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
@@ -459,7 +448,7 @@ void CImage::BlitFlipV(CRenderState* info, CVirtPage* dst) {
 }
 
 RVA(0x00153d90, 0x259)
-void CImage::BlitFlipH(CRenderState* info, CVirtPage* dst) {
+void CImage::BlitInvert(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_imageOffsetX - m_anchorX + m_originX + info->m_screenX;
     LONG y = info->m_screenY - m_originY - m_anchorY - info->m_imageOffsetY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
@@ -476,7 +465,7 @@ void CImage::BlitFlipH(CRenderState* info, CVirtPage* dst) {
 }
 
 RVA(0x00153ff0, 0x280)
-void CImage::BlitShadeFlipHV(CRenderState* info, CVirtPage* dst) {
+void CImage::BlitShade(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_screenX - m_anchorX + m_originX + info->m_imageOffsetX;
     LONG y = info->m_screenY - m_anchorY + m_originY + info->m_imageOffsetY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
@@ -487,15 +476,15 @@ void CImage::BlitShadeFlipHV(CRenderState* info, CVirtPage* dst) {
     s.right = s.left + w - 1;
     s.bottom = s.top + h - 1;
     if (info->m_hasShadeOverride) {
-        m_owned->Select(info->GetShadeMode(), info->m_shadeTable);
-        m_owned->m_light = info->m_fillFraction;
+        m_shadeBlitter->Select(info->GetShadeMode(), info->m_shadeTable);
+        m_shadeBlitter->m_light = info->m_fillFraction;
     }
-    m_owned->Blit(&d, dst->GetSurface(), &s, 0, 0);
+    m_shadeBlitter->Blit(&d, dst->GetSurface(), &s, false, false);
     info->m_dirty.Set(d, w, h);
 }
 
 RVA(0x00154270, 0x257)
-void CImage::BlitShadeNorm(CRenderState* info, CVirtPage* dst) {
+void CImage::BlitShadeMirrorInvert(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_screenX - m_originX - m_anchorX - info->m_imageOffsetX;
     LONG y = info->m_screenY - m_originY - m_anchorY - info->m_imageOffsetY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
@@ -506,14 +495,14 @@ void CImage::BlitShadeNorm(CRenderState* info, CVirtPage* dst) {
     s.right = s.left + w - 1;
     s.bottom = s.top + h - 1;
     if (info->m_hasShadeOverride) {
-        m_owned->Select(info->GetShadeMode(), info->m_shadeTable);
+        m_shadeBlitter->Select(info->GetShadeMode(), info->m_shadeTable);
     }
-    m_owned->Blit(&d, dst->GetSurface(), &s, 1, 1);
+    m_shadeBlitter->Blit(&d, dst->GetSurface(), &s, true, true);
     info->m_dirty.Set(d, w, h);
 }
 
 RVA(0x001544d0, 0x275)
-void CImage::BlitShadeFlipV(CRenderState* info, CVirtPage* dst) {
+void CImage::BlitShadeMirror(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_screenX - m_anchorX - info->m_imageOffsetX - m_originX;
     LONG y = m_originY + info->m_imageOffsetY + info->m_screenY - m_anchorY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
@@ -524,14 +513,14 @@ void CImage::BlitShadeFlipV(CRenderState* info, CVirtPage* dst) {
     s.right = s.left + w - 1;
     s.bottom = s.top + h - 1;
     if (info->m_hasShadeOverride) {
-        m_owned->Select(info->GetShadeMode(), info->m_shadeTable);
+        m_shadeBlitter->Select(info->GetShadeMode(), info->m_shadeTable);
     }
-    m_owned->Blit(&d, dst->GetSurface(), &s, 1, 0);
+    m_shadeBlitter->Blit(&d, dst->GetSurface(), &s, true, false);
     info->m_dirty.Set(d, w, h);
 }
 
 RVA(0x00154750, 0x275)
-void CImage::BlitShadeFlipH(CRenderState* info, CVirtPage* dst) {
+void CImage::BlitShadeInvert(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_imageOffsetX + m_originX + info->m_screenX - m_anchorX;
     LONG y = info->m_screenY - m_originY - info->m_imageOffsetY - m_anchorY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
@@ -542,9 +531,9 @@ void CImage::BlitShadeFlipH(CRenderState* info, CVirtPage* dst) {
     s.right = s.left + w - 1;
     s.bottom = s.top + h - 1;
     if (info->m_hasShadeOverride) {
-        m_owned->Select(info->GetShadeMode(), info->m_shadeTable);
+        m_shadeBlitter->Select(info->GetShadeMode(), info->m_shadeTable);
     }
-    m_owned->Blit(&d, dst->GetSurface(), &s, 0, 1);
+    m_shadeBlitter->Blit(&d, dst->GetSurface(), &s, false, true);
     info->m_dirty.Set(d, w, h);
 }
 
