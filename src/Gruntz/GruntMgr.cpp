@@ -1291,7 +1291,13 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
 
         CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
         grunt->FaceTowardPixel(destination.m_x, destination.m_y);
-        grunt->FinishCombat();
+        if (grunt->IsInCombat() != false && grunt->IsAttackQueued() == false) {
+            grunt->m_busy = false;
+            grunt->m_attackWindupActive = false;
+            grunt->m_attackQueued = false;
+            grunt->m_inCombat = false;
+            grunt->ResetIdleAnimation(true, false, false);
+        }
         grunt->SetCarriedToy(PICKUP_NONE);
         return UNIT_ACTION_DONE;
     }
@@ -1314,7 +1320,13 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     }
     grunt->FaceTowardPixel(destination.m_x, destination.m_y);
     grunt->m_attackQueued = false;
-    grunt->FinishCombat();
+    if (grunt->IsInCombat() != false) {
+        grunt->m_busy = false;
+        grunt->m_attackWindupActive = false;
+        grunt->m_attackQueued = false;
+        grunt->m_inCombat = false;
+        grunt->ResetIdleAnimation(true, false, false);
+    }
 
     CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
     if (hit->GiveItem(grunt->GetCarriedToyType(), 1, scrollSpell, 0) != false) {
