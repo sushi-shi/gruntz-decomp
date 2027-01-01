@@ -7,7 +7,6 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
-#include <DDrawMgr/DDrawWorkerHostBuildInline.h>
 #include <DDrawMgr/DDrawWorkerHostDrawMacros.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
@@ -35,6 +34,7 @@
 #include <Wwd/WwdSpatialMgr.h>
 
 #include <new>
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -54,9 +54,9 @@ CLevelPlane::CLevelPlane(CWap* owner, i32 id, i32 flags)
 
 // @early-stop
 RVA(0x00161640, 0x3a2)
-i32 CLevelPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect* bounds) {
+b32 CLevelPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect* bounds) {
     if (pd->m_headerSize != WWD_PLANE_HEADER_SIZE) {
-        return 0;
+        return false;
     }
 
     char nameBuf[0x80];
@@ -74,8 +74,7 @@ i32 CLevelPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoor
         }
         nameBuf[len] = 0;
         if (len > 0) {
-
-            m_imageSets.SetAtGrow(static_cast<char>(n), (GetWorld())->FindImageSet(nameBuf));
+            SetImageSetByName(static_cast<char>(n), nameBuf);
         }
     }
 
@@ -96,15 +95,8 @@ i32 CLevelPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoor
     m_planePixelHeight = m_tileHeightPx * m_tileRows;
 
     if (m_flags & IDX(WWD_PLANE_FLAG_AUTO_TILE_SIZE)) {
-
         CImageSet* set = (m_imageSets.GetSize() > 0) ? ImageSetAt(0) : NULL;
-        for (i32 f = 0; f < set->m_frames.GetSize(); f++) {
-            if (set->GetAt(f) != NULL) {
-                CImage* first = set->GetAt(f);
-                SET_TILE_SIZE_FROM_IMAGE(first);
-                break;
-            }
-        }
+        SetTileSizeFromImageSet(set);
     } else {
         SetTileSize(pd->m_tilePixelWidth, pd->m_tilePixelHeight);
     }
@@ -113,14 +105,13 @@ i32 CLevelPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoor
     m_fillFx.dwFillColor = pd->m_fillColor;
     m_flags = IDX(pd->m_flags);
 
-    APPLY_LEVEL_PLANE_VIEWPORT(bounds);
+    SetViewportRect(bounds);
 
     m_scrollScaleX = static_cast<float>(m_movementXPercent) * 0.01f;
     m_scrollScaleY = static_cast<float>(m_movementYPercent) * 0.01f;
 
     m_tileHandles = new i32[m_tileRows * m_tileColumns];
     // Byte-forced view of packed WWD storage.
-
     const i32* cell = reinterpret_cast<const i32*>(blockBase + pd->m_tilesOffset);
     for (u32 t = 0; t < static_cast<u32>(m_tileRows * m_tileColumns); t++) {
         m_tileHandles[t] = *cell;
@@ -132,29 +123,19 @@ i32 CLevelPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoor
         m_tileRowOffsets[c] = c * m_tileColumns;
     }
 
-    i32 originY = pd->m_scrollY;
-    i32 originX = pd->m_scrollX;
-    float sy = static_cast<float>(originY);
-    float sx = static_cast<float>(originX);
-    if ((m_flags & IDX(WWD_PLANE_FLAG_MAIN_PLANE)) == 0) {
-        sx *= m_scrollScaleX;
-        sy *= m_scrollScaleY;
-    }
-    m_scrollCenterX = sx;
-    m_scrollCenterY = sy;
-    UpdatePlaneViewRect();
+    SetScrollPosition(pd->m_scrollX, pd->m_scrollY);
 
     if (pd->m_objectsOffset != 0) {
-        if (LoadObjectRecords(blockBase + pd->m_objectsOffset, pd->m_objectsCount) == 0) {
-            return 0;
+        if (!LoadObjectRecords(blockBase + pd->m_objectsOffset, pd->m_objectsCount)) {
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 // @early-stop
 RVA(0x001619f0, 0x1f7)
-i32 CLevelPlane::InitGeometry(
+b32 CLevelPlane::InitGeometry(
     i32 tileColumns,
     i32 tileRows,
     i32 tileWidthPx,
@@ -193,7 +174,7 @@ i32 CLevelPlane::InitGeometry(
     if (planeName != NULL) {
         strcpy(m_planeName, planeName);
     }
-    APPLY_LEVEL_PLANE_VIEWPORT(viewportRect);
+    SetViewportRect(viewportRect);
     m_scrollScaleX = static_cast<float>(m_movementXPercent) * 0.01f;
     m_scrollScaleY = static_cast<float>(m_movementYPercent) * 0.01f;
     m_tileHandles = new i32[m_tileColumns * m_tileRows];
@@ -202,14 +183,12 @@ i32 CLevelPlane::InitGeometry(
         m_tileRowOffsets[i] = i * m_tileColumns;
     }
     SetScrollPosition(0, 0);
-    return 1;
+    return true;
 }
 
 RVA(0x00161bf0, 0x5e)
 void CLevelPlane::Unload() {
-    if (m_spatialMgr != NULL) {
-        m_spatialMgr->Clear();
-    }
+    Prune();
     CWwdSpatialMgr* g = m_spatialMgr;
     delete g;
     if (m_tileHandles != NULL) {
@@ -237,17 +216,11 @@ void CLevelPlane::UpdatePlaneViewRect() {
     wrapX = HAS(flags, WWD_PLANE_FLAG_X_WRAPPING);
 
     if (wrapX) {
-        if (m_scrollCenterX < 0.0f) {
-            do {
-                m_scrollCenterX += static_cast<float>(m_planePixelWidth);
-            } while (m_scrollCenterX < 0.0f);
+        while (m_scrollCenterX < 0.0f) {
+            m_scrollCenterX += static_cast<float>(m_planePixelWidth);
         }
-        if (m_scrollCenterX >= static_cast<float>(m_planePixelWidth)) {
-            float t = m_scrollCenterX;
-            do {
-                t -= static_cast<float>(m_planePixelWidth);
-            } while (t >= static_cast<float>(m_planePixelWidth));
-            m_scrollCenterX = t;
+        while (m_scrollCenterX >= static_cast<float>(m_planePixelWidth)) {
+            m_scrollCenterX -= static_cast<float>(m_planePixelWidth);
         }
     } else {
         if (m_scrollCenterX < 0.0f) {
@@ -259,17 +232,11 @@ void CLevelPlane::UpdatePlaneViewRect() {
 
     wrapY = HAS(flags, WWD_PLANE_FLAG_Y_WRAPPING);
     if (wrapY) {
-        if (m_scrollCenterY < 0.0f) {
-            do {
-                m_scrollCenterY += static_cast<float>(m_planePixelHeight);
-            } while (m_scrollCenterY < 0.0f);
+        while (m_scrollCenterY < 0.0f) {
+            m_scrollCenterY += static_cast<float>(m_planePixelHeight);
         }
-        if (m_scrollCenterY >= static_cast<float>(m_planePixelHeight)) {
-            float t = m_scrollCenterY;
-            do {
-                t -= static_cast<float>(m_planePixelHeight);
-            } while (t >= static_cast<float>(m_planePixelHeight));
-            m_scrollCenterY = t;
+        while (m_scrollCenterY >= static_cast<float>(m_planePixelHeight)) {
+            m_scrollCenterY -= static_cast<float>(m_planePixelHeight);
         }
     } else {
         if (m_scrollCenterY < 0.0f) {
@@ -320,7 +287,16 @@ void CLevelPlane::UpdatePlaneViewRect() {
 
 RVA(0x00161e80, 0x79)
 void CLevelPlane::SetViewportRect(LevelCoordRect* coords) {
-    APPLY_LEVEL_PLANE_VIEWPORT(coords);
+    if (coords->left != COORD_UNSET) {
+        LevelCoordRect local;
+        CopyRect(&local, coords);
+        m_viewportRect = local;
+        m_viewportWidth = m_viewportRect.right - m_viewportRect.left + 1;
+        m_viewportHeight = m_viewportRect.bottom - m_viewportRect.top + 1;
+        m_viewHalfWidth = m_viewportWidth / 2;
+        m_viewHalfHeight = m_viewportHeight / 2;
+        UpdatePlaneViewRect();
+    }
 }
 
 RVA(0x00161f00, 0x75)
@@ -339,7 +315,7 @@ void CLevelPlane::SetTileSize(i32 tileWidthPx, i32 tileHeightPx) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161f80, 0x14)
 void CLevelPlane::SetTileSizeFromImage(CImage* image) {
-    SET_TILE_SIZE_FROM_IMAGE(image);
+    SetTileSize(image->GetWidth(), image->GetHeight());
 }
 
 // @dead-code
@@ -349,7 +325,7 @@ void CLevelPlane::SetTileSizeFromImageSet(CImageSet* set) {
     for (i32 i = 0; i < set->m_frames.GetSize(); i++) {
         if (set->GetAt(i) != NULL) {
             CImage* f = set->GetAt(i);
-            SET_TILE_SIZE_FROM_IMAGE(f);
+            SetTileSizeFromImage(f);
             break;
         }
     }
@@ -473,9 +449,9 @@ i32 CLevelPlane::Prune() {
 
 // @early-stop
 RVA(0x001628f0, 0x1fc)
-i32 CLevelPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
+b32 CLevelPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
     if (recordCursor == NULL) {
-        return 0;
+        return false;
     }
 
     if (m_spatialMgr) {
@@ -489,35 +465,58 @@ i32 CLevelPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
     CWap* world = GetWorld();
     CDynamicMgr* activeGroup = world->ChildGroup();
     if (activeGroup == NULL) {
-        return 0;
+        return false;
     }
     CGameLevel* level = world->GetLevel();
     if (level == NULL) {
-        return 0;
+        return false;
     }
 
     SIZE
-    defaultCellSize = {
+    defaultCellSize;
+    SET_SIZE_COMPONENTS(
+        defaultCellSize,
         level->m_defaultActiveGridCellSize[0],
         level->m_defaultActiveGridCellSize[1]
-    };
+    );
     SIZE
-    largeCellSize = {level->m_largeActiveGridCellSize[0], level->m_largeActiveGridCellSize[1]};
+    largeCellSize;
+    SET_SIZE_COMPONENTS(
+        largeCellSize,
+        level->m_largeActiveGridCellSize[0],
+        level->m_largeActiveGridCellSize[1]
+    );
     SIZE
-    smallCellSize = {level->m_smallActiveGridCellSize[0], level->m_smallActiveGridCellSize[1]};
+    smallCellSize;
+    SET_SIZE_COMPONENTS(
+        smallCellSize,
+        level->m_smallActiveGridCellSize[0],
+        level->m_smallActiveGridCellSize[1]
+    );
     SIZE
-    defaultRegionSize = {
+    defaultRegionSize;
+    SET_SIZE_COMPONENTS(
+        defaultRegionSize,
         level->m_defaultActiveRegionSize.m_w,
         level->m_defaultActiveRegionSize.m_h
-    };
+    );
     SIZE
-    largeRegionSize = {level->m_largeActiveRegionSize.m_w, level->m_largeActiveRegionSize.m_h};
+    largeRegionSize;
+    SET_SIZE_COMPONENTS(
+        largeRegionSize,
+        level->m_largeActiveRegionSize.m_w,
+        level->m_largeActiveRegionSize.m_h
+    );
     SIZE
-    smallRegionSize = {level->m_smallActiveRegionSize.m_w, level->m_smallActiveRegionSize.m_h};
+    smallRegionSize;
+    SET_SIZE_COMPONENTS(
+        smallRegionSize,
+        level->m_smallActiveRegionSize.m_w,
+        level->m_smallActiveRegionSize.m_h
+    );
 
-    CWwdSpatialMgr* newSpatialMgr = new CWwdSpatialMgr;
-    m_spatialMgr = newSpatialMgr;
-    if (newSpatialMgr->Init(
+    m_spatialMgr = new CWwdSpatialMgr;
+    if (m_spatialMgr->Init(
             activeGroup,
             &planeBounds,
             &defaultCellSize,
@@ -530,19 +529,18 @@ i32 CLevelPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
         == 0) {
         delete m_spatialMgr;
         m_spatialMgr = NULL;
-        return 0;
+        return false;
     }
 
     for (i32 objectIndex = 0; objectIndex < objectCount; objectIndex++) {
         // Byte-forced view of packed WWD storage.
-
         i32 bytesRead = ReadObjectRecord(reinterpret_cast<const PlaneObjectRecord*>(recordCursor));
         if (bytesRead == 0) {
-            return 0;
+            return false;
         }
         recordCursor += bytesRead;
     }
-    return 1;
+    return true;
 }
 
 static inline void ReadPlaneString(char* buf, const char*& cursor, i32 len) {
@@ -557,7 +555,6 @@ static inline void ReadPlaneString(char* buf, const char*& cursor, i32 len) {
 
 // @early-stop
 RVA(0x00162af0, 0x806)
-
 i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     if (record == NULL) {
         return 0;
@@ -595,26 +592,25 @@ i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     CString animationAndSoundName(stringBuffer);
 
     if (x < 0 || x >= m_planePixelWidth || y < 0 || y >= m_planePixelHeight) {
-        i32 bytesRead = static_cast<i32>((strCursor - record->m_strings)) + 0x11c;
+        i32 bytesRead = strCursor - record->m_strings + offsetof(PlaneObjectRecord, m_strings);
         delete obj;
         return bytesRead;
     }
 
     if (logicTypeName.IsEmpty()) {
-        i32 bytesRead = static_cast<i32>((strCursor - record->m_strings)) + 0x11c;
+        i32 bytesRead = strCursor - record->m_strings + offsetof(PlaneObjectRecord, m_strings);
         delete obj;
         return bytesRead;
     }
 
-    CLogic* logicTemplate =
-        GetWorld()->GetLogicRegistry()->FindTemplate(static_cast<const char*>(logicTypeName));
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(logicTypeName);
     if (logicTemplate == NULL) {
-        i32 bytesRead = static_cast<i32>((strCursor - record->m_strings)) + 0x11c;
+        i32 bytesRead = strCursor - record->m_strings + offsetof(PlaneObjectRecord, m_strings);
         delete obj;
         return bytesRead;
     }
 
-    if (obj->Setup(x, y, z, logicTemplate) == 0) {
+    if (!obj->Setup(x, y, z, logicTemplate)) {
         delete obj;
         return 0;
     }
@@ -629,15 +625,15 @@ i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
 
     if (!imageSetName.IsEmpty()) {
         if (frameIndex != -1) {
-            obj->SetImageFrameByName(static_cast<const char*>(imageSetName), frameIndex);
+            obj->SetImageFrameByName(imageSetName, frameIndex);
         } else {
-            obj->SetImageSetByName(static_cast<const char*>(imageSetName));
+            obj->SetImageSetByName(imageSetName);
         }
     }
 
     if (!animationAndSoundName.IsEmpty()) {
-        obj->SetAnimationByName(static_cast<const char*>(animationAndSoundName), 0);
-        obj->SetSoundCueByName(static_cast<const char*>(animationAndSoundName));
+        obj->SetAnimationByName(animationAndSoundName, false);
+        obj->SetSoundCueByName(animationAndSoundName);
     }
 
     if (!name.IsEmpty()) {
@@ -645,17 +641,16 @@ i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     }
 
     fields++;
-
-    obj->AddFlags(static_cast<u32>(*fields++));
+    obj->AddFlags(*fields++);
     obj->m_stateFlags = static_cast<SpriteStateFlags>(*fields++);
     logicRecord->m_userFlags = *fields++;
 
-    obj->m_score = *fields++;
-    obj->m_points = *fields++;
-    obj->m_powerup = *fields++;
-    obj->m_damage = *fields++;
-    obj->m_smarts = *fields++;
-    obj->m_health = *fields++;
+    obj->SetScore(*fields++);
+    obj->SetPoints(*fields++);
+    obj->SetPowerup(*fields++);
+    obj->SetDamage(*fields++);
+    obj->SetSmarts(*fields++);
+    obj->SetHealth(*fields++);
     SET_RECT_COMPONENTS(obj->m_extent, *fields++, *fields++, *fields++, *fields++);
     SET_RECT_COMPONENTS(obj->m_area, *fields++, *fields++, *fields++, *fields++);
     SET_RECT_COMPONENTS(obj->m_switchRect, *fields++, *fields++, *fields++, *fields++);
@@ -703,68 +698,58 @@ i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     obj->m_objectType = static_cast<WwdObjectType>(*fields++);
     obj->m_hitTypeFlags = static_cast<WwdObjectType>(*fields++);
 
-    u32 w = static_cast<u32>(*fields++);
-    if (w > 0) {
-        obj->m_strideX = static_cast<i32>(w);
+    u32 moveResX = *fields++;
+    if (moveResX > 0) {
+        obj->m_strideX = moveResX;
     }
-    u32 h = static_cast<u32>(*fields++);
-    if (h > 0) {
-        obj->m_strideY = static_cast<i32>(h);
+    u32 moveResY = *fields++;
+    if (moveResY > 0) {
+        obj->m_strideY = moveResY;
     }
 
     m_spatialMgr->ParkObject(obj);
 
-    return static_cast<i32>((strCursor - record->m_strings)) + 0x11c;
+    return strCursor - record->m_strings + offsetof(PlaneObjectRecord, m_strings);
 }
 
 RVA(0x00163300, 0x70)
 i32 CLevelPlane::ActivateVisibleObjects() {
-    CWwdSpatialMgr* scroll = m_spatialMgr;
-    if (scroll == NULL) {
+    if (m_spatialMgr == NULL) {
         return 0;
     }
 
-    u32 flags = m_flags;
-
     i32 x, y;
-    if (flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
+    if (m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
         x = static_cast<i32>(m_scrollCenterX);
     } else {
-        i32 right = m_planeViewRect.right;
-        x = (right + m_planeViewRect.left) / 2 + 1;
+        x = (m_planeViewRect.left + m_planeViewRect.right) / 2 + 1;
     }
-    if (flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
+    if (m_flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
         y = static_cast<i32>(m_scrollCenterY);
     } else {
-        i32 bottom = m_planeViewRect.bottom;
-        y = (bottom + m_planeViewRect.top) / 2 + 1;
+        y = (m_planeViewRect.top + m_planeViewRect.bottom) / 2 + 1;
     }
-    return scroll->ActivateAt(x, y);
+    return m_spatialMgr->ActivateAt(x, y);
 }
 
 RVA(0x00163370, 0x70)
 i32 CLevelPlane::DeactivateDistantObjects() {
-    CWwdSpatialMgr* scroll = m_spatialMgr;
-    if (scroll == NULL) {
+    if (m_spatialMgr == NULL) {
         return 0;
     }
 
-    u32 flags = m_flags;
-
     i32 x, y;
-    if (flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
+    if (m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
         x = static_cast<i32>(m_scrollCenterX);
     } else {
-        i32 right = m_planeViewRect.right;
-        x = (right + m_planeViewRect.left) / 2 + 1;
+        x = (m_planeViewRect.left + m_planeViewRect.right) / 2 + 1;
     }
-    if (flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
+    if (m_flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
         y = static_cast<i32>(m_scrollCenterY);
     } else {
-        i32 bottom = m_planeViewRect.bottom;
-        y = (bottom + m_planeViewRect.top) / 2 + 1;
+        y = (m_planeViewRect.top + m_planeViewRect.bottom) / 2 + 1;
     }
-    return scroll->DeactivateOutside(x, y);
+    return m_spatialMgr->DeactivateOutside(x, y);
 }
 
 RVA(0x001633e0, 0x12)
@@ -824,23 +809,23 @@ void CLevelPlane::UpdateActiveRegionSizes() {
 
 // @early-stop
 RVA(0x00163510, 0x156)
-i32 CLevelPlane::ValidateTiles(char* errOut) {
-    if (IsValid() == 0) {
-        return 0;
+b32 CLevelPlane::ValidateTiles(char* errOut) {
+    if (!IsValid()) {
+        return false;
     }
 
     char msg[0x80];
-    i32 result = 1;
+    b32 result = true;
     for (i32 row = 0; row < m_tileRows; row++) {
         for (i32 col = 0; col < m_tileColumns; col++) {
-            i32 handle = m_tileHandles[m_tileRowOffsets[row] + col];
+            i32 handle = GetTileHandle(col, row);
             if (handle == s_tileInvisible || static_cast<u32>(handle) == WWD_TILE_FILLED) {
                 continue;
             }
             u32 setIdx = static_cast<u32>(handle) >> 16;
             CImageSet* frame = ImageSetAt(setIdx);
             if (frame == NULL) {
-                result = 0;
+                result = false;
                 if (errOut != NULL) {
                     sprintf(
                         msg,
@@ -857,7 +842,7 @@ i32 CLevelPlane::ValidateTiles(char* errOut) {
             i32 tile = handle & WWD_TILE_IMAGE_SET_INDEX_MASK;
             CImage* resolved = frame->GetAt(tile);
             if (resolved == NULL) {
-                result = 0;
+                result = false;
                 if (errOut != NULL) {
                     sprintf(
                         msg,
@@ -907,44 +892,44 @@ void CLevelPlane::ResolveColorKey() {
 }
 
 RVA(0x00163710, 0x60)
-i32 CLevelPlane::Archive(CArchiver* ar, i32 mode, u32, long) {
+b32 CLevelPlane::Archive(CArchiver* ar, i32 mode, u32, long) {
     if (!ar) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_PRESAVE:
-            return 1;
+            return true;
         case SERIAL_SAVE:
             if (!Save(ar)) {
-                return 0;
+                return false;
             }
             break;
         case SERIAL_POSTSAVE:
-            return 1;
+            return true;
         case SERIAL_PRELOAD:
-            return 1;
+            return true;
         case SERIAL_LOAD:
             if (!Load(ar)) {
-                return 0;
+                return false;
             }
             break;
         case SERIAL_POSTLOAD:
-            return 1;
+            return true;
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00163770, 0xe)
-i32 CLevelPlane::CanSave(CArchiver* s) {
+b32 CLevelPlane::CanSave(CArchiver* s) {
     return s != NULL;
 }
 
 RVA(0x00163780, 0x134)
-i32 CLevelPlane::Save(CArchiver* s) {
+b32 CLevelPlane::Save(CArchiver* s) {
     if (s == NULL) {
-        return 0;
+        return false;
     }
 
     s->Write(&m_scrollCenterX, sizeof(m_scrollCenterX));
@@ -958,7 +943,7 @@ i32 CLevelPlane::Save(CArchiver* s) {
     s->Write(&m_movementXPercent, sizeof(m_movementXPercent));
     s->Write(&m_movementYPercent, sizeof(m_movementYPercent));
 
-    i32 gridSize = m_tileColumns * m_tileRows * 4;
+    i32 gridSize = m_tileColumns * m_tileRows * sizeof(i32);
     s->Write(&gridSize, sizeof(gridSize));
     s->Write(m_tileHandles, gridSize);
 
@@ -966,13 +951,13 @@ i32 CLevelPlane::Save(CArchiver* s) {
     memset(buf, 0, sizeof(buf));
     strcpy(buf, m_planeName);
     s->Write(buf, SERIAL_NAME_LEN);
-    return 1;
+    return true;
 }
 
 RVA(0x001638c0, 0x140)
-i32 CLevelPlane::Load(CArchiver* s) {
+b32 CLevelPlane::Load(CArchiver* s) {
     if (s == NULL) {
-        return 0;
+        return false;
     }
 
     s->Read(&m_scrollCenterX, sizeof(m_scrollCenterX));
@@ -988,21 +973,21 @@ i32 CLevelPlane::Load(CArchiver* s) {
 
     i32 gridSize = 0;
     s->Read(&gridSize, sizeof(gridSize));
-    if (gridSize != m_tileRows * m_tileColumns * 4) {
-        return 0;
+    if (gridSize != static_cast<i32>(m_tileRows * m_tileColumns * sizeof(i32))) {
+        return false;
     }
     s->Read(m_tileHandles, gridSize);
 
     char buf[SERIAL_NAME_LEN];
     s->Read(buf, SERIAL_NAME_LEN);
     strcpy(m_planeName, buf);
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00163a00, 0xe)
-i32 CLevelPlane::CanLoad(CArchiver* s) {
+b32 CLevelPlane::CanLoad(CArchiver* s) {
     return s != NULL;
 }
 

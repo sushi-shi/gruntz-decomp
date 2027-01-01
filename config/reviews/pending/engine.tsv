@@ -308,3 +308,98 @@ constants	return:c:@S@CDynamicMgr@F@RectsOverlap#*$@S@tagRECT#S0_#	named	b32 wit
 constants	value:c:@S@CLogic@FI@m_frameDelay	count/size	updates left to wait
 constants	value:c:@S@WwdGridNode@FI@m_reserved08	keep	the only value it gets
 constants	value:c:@S@CLogic@FI@m_payloadSize	count/size	bytes of the payload
+names	file:DDrawWorkerHostBuildInline.h	keep	gone: Read and InitGeometry call SetViewportRect, and the tile-size loop calls SetTileSizeFromImage
+names	macro:APPLY_LEVEL_PLANE_VIEWPORT	keep	gone: it was the body of SetViewportRect, which retail expands in Read and InitGeometry
+names	macro:SET_TILE_SIZE_FROM_IMAGE	keep	gone: it was the body of SetTileSizeFromImage
+names	file:DDrawWorkerHostDrawMacros.h	todo	one macro that LevelPlane.cpp alone uses; named for the class's old name
+names	macro:DRAW_CELL	keep	ours: draws one tile, fills it or leaves it out; nine times in Draw
+names	file:LevelPlane.cpp	todo	CPlane is the likely class name, so Plane.cpp
+names	function:ReadPlaneString@LevelPlane.cpp	keep	ours: one of the four strings behind an object record
+names	class:CLevelPlane	rename:CPlane	jump table: SetValue (0.20%), GetValue (0.30%) and Align (1.0%) fit CPlane, plain names for SetCell, GetTileHandle and SnapToTileCenter; the editors say Plane; no constructor or destructor of the class has a jump; likely
+names	class:CGameLevel	rename:CWorldMgr	jump table: ActivateObjects (0.25%) and DeactivateObjects (0.55%) fit CWorldMgr in the two functions that do it; LookupTile (0x82600) fits with no name tried; likely
+names	method:CLogicMgr::FindTemplate	rename:GetLogic	jump table: ?GetLogic@CLogicMgr@@QAEPAVCLogic@@PBD@Z fits 0x9cab0 (0.17%), one of the family GetSound, GetAni, GetLogic; proven
+constants	unparsed:DDrawWorkerHostBuildInline.h	keep	gone with the file
+constants	unparsed:DDrawWorkerHostDrawMacros.h	keep	do while (0), and the image set in the high word of a tile
+constants	call:c:@S@CLevelPlane@F@ImageSetAt#i#:argument:1	keep	the first image set
+constants	call:c:@S@CLevelPlane@F@SetScrollPosition#I#I#:argument:1	keep	the origin
+constants	call:c:@S@CLevelPlane@F@SetScrollPosition#I#I#:argument:2	keep	the origin
+constants	call:c:@S@CSprite@F@CSprite#*$@S@CWap#I#I#:argument:3	keep	no flags yet
+constants	extent:c:LevelPlane.cpp@S@CLevelPlane@F@LoadObjectRecords#*1C#I#@defaultCellSize	named	a SIZE now
+constants	extent:c:LevelPlane.cpp@S@CLevelPlane@F@LoadObjectRecords#*1C#I#@defaultRegionSize	named	a SIZE now
+constants	extent:c:LevelPlane.cpp@S@CLevelPlane@F@LoadObjectRecords#*1C#I#@largeCellSize	named	a SIZE now
+constants	extent:c:LevelPlane.cpp@S@CLevelPlane@F@LoadObjectRecords#*1C#I#@largeRegionSize	named	a SIZE now
+constants	extent:c:LevelPlane.cpp@S@CLevelPlane@F@LoadObjectRecords#*1C#I#@smallCellSize	named	a SIZE now
+constants	extent:c:LevelPlane.cpp@S@CLevelPlane@F@LoadObjectRecords#*1C#I#@smallRegionSize	named	a SIZE now
+constants	extent:c:LevelPlane.cpp@S@CLevelPlane@F@Read#*1$@S@WwdPlaneHeader#*1C#*$@S@tagRECT#@nameBuf	count/size	buffer for one image set name
+constants	extent:c:LevelPlane.cpp@S@CLevelPlane@F@ReadObjectRecord#*1$@S@PlaneObjectRecord#@stringBuffer	count/size	buffer for one string of the record
+constants	extent:c:LevelPlane.cpp@S@CLevelPlane@F@ValidateTiles#*C#@msg	count/size	buffer for one message
+constants	index:c:@S@CGameLevel@FI@m_defaultActiveGridCellSize	keep	width and height; the member is a SIZE (proposal)
+constants	index:c:@S@CGameLevel@FI@m_largeActiveGridCellSize	keep	width and height; the member is a SIZE (proposal)
+constants	index:c:@S@CGameLevel@FI@m_smallActiveGridCellSize	keep	width and height; the member is a SIZE (proposal)
+constants	initializer:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@botSrc	keep	origin of a tile's image
+constants	initializer:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@rightSrc	keep	origin of a tile's image
+constants	nodest:LevelPlane.cpp:Draw(CVirtPage *):trivial-function-literal	count/size	tiles left in a row or column
+constants	nodest:LevelPlane.cpp:Read(const WwdPlaneHeader *, const char *, LevelCoordRect *):comparison-or-bound	keep	end of the ASCII characters an image set name may hold
+constants	nodest:LevelPlane.cpp:Read(const WwdPlaneHeader *, const char *, LevelCoordRect *):trivial-function-literal	keep	end of string, and a length above 0
+constants	nodest:LevelPlane.cpp:ReadPlaneString(char *, const char *&, i32):trivial-function-literal	count/size	a length above 0
+constants	operand(>):c:LevelPlane.cpp@S@CLevelPlane@F@ResolveColorKey#@idx	count/size	last entry of a palette
+constants	return:c:@S@CLevelPlane@F@ActivateAllObjects#	count/size	number of objects
+constants	return:c:@S@CLevelPlane@F@ActivateKeepActiveObjects#	count/size	number of objects
+constants	return:c:@S@CLevelPlane@F@ActivateVisibleObjects#	count/size	number of objects
+constants	return:c:@S@CLevelPlane@F@Archive#*$@S@CArchiver#I#i#L#	named	b32 with true and false
+constants	return:c:@S@CLevelPlane@F@DeactivateDistantObjects#	count/size	number of objects
+constants	return:c:@S@CLevelPlane@F@InitGeometry#I#I#I#I#I#I#*$@S@tagRECT#*1C#	named	b32 with true
+constants	return:c:@S@CLevelPlane@F@Load#*$@S@CArchiver#	named	b32 with true and false
+constants	return:c:@S@CLevelPlane@F@LoadObjectRecords#*1C#I#	named	b32 with true and false
+constants	return:c:@S@CLevelPlane@F@Prune#	count/size	number of objects
+constants	return:c:@S@CLevelPlane@F@Read#*1$@S@WwdPlaneHeader#*1C#*$@S@tagRECT#	named	b32 with true and false
+constants	return:c:@S@CLevelPlane@F@ReadObjectRecord#*1$@S@PlaneObjectRecord#	count/size	bytes read, 0 for a failure
+constants	return:c:@S@CLevelPlane@F@ReadObjectRecord#*1$@S@PlaneObjectRecord#/via:+[1]	named	offsetof(PlaneObjectRecord, m_strings)
+constants	return:c:@S@CLevelPlane@F@Save#*$@S@CArchiver#	named	b32 with true and false
+constants	return:c:@S@CLevelPlane@F@ValidateTiles#*C#	named	b32 with false
+constants	value:c:@S@CLevelPlane@F@LoadObjectRecords#*1C#I#	named	tested as a boolean
+constants	value:c:@S@CLevelPlane@FI@m_scrollCenterX	keep	a coordinate
+constants	value:c:@S@CLevelPlane@FI@m_scrollCenterX/via:CXX_STATIC_CAST_EXPR/-[1]	arithmetic	the last pixel
+constants	value:c:@S@CLevelPlane@FI@m_scrollCenterY	keep	a coordinate
+constants	value:c:@S@CLevelPlane@FI@m_scrollCenterY/via:CXX_STATIC_CAST_EXPR/-[1]	arithmetic	the last pixel
+constants	value:c:@S@CLevelPlane@FI@m_viewHalfHeight/via:/[1]	arithmetic	half
+constants	value:c:@S@CLevelPlane@FI@m_viewHalfWidth/via:/[1]	arithmetic	half
+constants	value:c:@S@CLevelPlane@FI@m_viewportHeight/via:+[1]	arithmetic	the rectangle holds its last row
+constants	value:c:@S@CLevelPlane@FI@m_viewportWidth/via:+[1]	arithmetic	the rectangle holds its last column
+constants	value:c:@S@CLevelPlane@FI@m_zCoord/via:UNARY_OPERATOR	keep	behind every plane until the header's value is read four lines on
+constants	value:c:@S@CWwdSpatialMgr@FI@m_defaultRegionHalfHeight/via:/[1]	arithmetic	half
+constants	value:c:@S@CWwdSpatialMgr@FI@m_defaultRegionHalfWidth/via:/[1]	arithmetic	half
+constants	value:c:@S@CWwdSpatialMgr@FI@m_largeRegionHalfHeight/via:/[1]	arithmetic	half
+constants	value:c:@S@CWwdSpatialMgr@FI@m_largeRegionHalfWidth/via:/[1]	arithmetic	half
+constants	value:c:@S@CWwdSpatialMgr@FI@m_smallRegionHalfHeight/via:/[1]	arithmetic	half
+constants	value:c:@S@CWwdSpatialMgr@FI@m_smallRegionHalfWidth/via:/[1]	arithmetic	half
+constants	value:c:@S@WwdPlaneHeader@FI@m_objectsOffset	keep	no objects in the plane
+constants	value:c:@S@tagRECT@FI@left	keep	coordinates of many functions
+constants	value:c:@S@tagRECT@FI@top	keep	coordinates of many functions
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@ActivateVisibleObjects#@x/via:+[0]//[1]	arithmetic	the middle
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@ActivateVisibleObjects#@x/via:+[1]	arithmetic	the middle
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@ActivateVisibleObjects#@y/via:+[0]//[1]	arithmetic	the middle
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@ActivateVisibleObjects#@y/via:+[1]	arithmetic	the middle
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@DeactivateDistantObjects#@x/via:+[0]//[1]	arithmetic	the middle
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@DeactivateDistantObjects#@x/via:+[1]	arithmetic	the middle
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@DeactivateDistantObjects#@y/via:+[0]//[1]	arithmetic	the middle
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@DeactivateDistantObjects#@y/via:+[1]	arithmetic	the middle
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@botH/via:+[1]	arithmetic	tiles and pixels of the view
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@col/via:+[1]	arithmetic	tiles and pixels of the view
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@leftW/via:-[0]/<<[0]/+[1]	arithmetic	tiles and pixels of the view
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@nCols/via:-[1]	arithmetic	tiles and pixels of the view
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@nRows/via:-[1]	arithmetic	tiles and pixels of the view
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@rightW/via:+[1]	arithmetic	tiles and pixels of the view
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@row/via:+[1]	arithmetic	tiles and pixels of the view
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@Draw#*$@S@CVirtPage#@topH/via:-[0]/<<[0]/+[1]	arithmetic	tiles and pixels of the view
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@Load#*$@S@CArchiver#@gridSize/via:*[1]	named	sizeof the tile handle
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@ReadObjectRecord#*1$@S@PlaneObjectRecord#@bytesRead/via:+[1]	named	offsetof(PlaneObjectRecord, m_strings)
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@ReadObjectRecord#*1$@S@PlaneObjectRecord#@frameIndex/via:UNARY_OPERATOR	keep	no frame given: the set's first
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@Save#*$@S@CArchiver#@gridSize/via:*[1]	named	sizeof the tile handle
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@UpdatePlaneViewRect#@ex/via:-[1]	arithmetic	last pixel of the view
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@UpdatePlaneViewRect#@ey/via:-[1]	arithmetic	last pixel of the view
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@UpdatePlaneViewRect#@over/via:+[1]	arithmetic	pixels beyond the edge
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@UpdatePlaneViewRect#@wrapX	keep	a flag tested for none
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@UpdatePlaneViewRect#@wrapY	keep	a flag tested for none
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@ValidateTiles#*C#@result	named	b32 with true and false
+constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@ValidateTiles#*C#@setIdx/via:>>[1]	keep	the image set stands in the high word of a tile handle
