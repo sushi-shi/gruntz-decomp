@@ -203,7 +203,7 @@ b32 CGrunt::UpdateGauntletz() {
             if (!CoordsEmpty()) {
                 RecycleCoords();
             }
-            g_gameReg->GetTriggerMgr()->UseTool(
+            g_gameReg->GetGruntMgr()->UseTool(
                 m_playerIndex,
                 m_unitIndex,
                 TileCenterPixel(step->m_x),

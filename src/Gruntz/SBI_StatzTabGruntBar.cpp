@@ -216,7 +216,7 @@ b32 CSBI_StatzTabGruntBar::UpdateIcons() {
     b32 iconsChanged = false;
     i32 playerIndex = m_playerIndex;
     i32 unitIndex = m_unitIndex;
-    CGruntMgr* triggerMgr = g_gameReg->GetTriggerMgr();
+    CGruntMgr* triggerMgr = g_gameReg->GetGruntMgr();
     CGrunt* unit = triggerMgr->UnitAt(playerIndex, unitIndex);
 
     i32 healthIconIndex;

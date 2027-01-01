@@ -2763,7 +2763,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
     if (GetAnimationActName() != "A" && GetAnimationActName() != "D") {
         if (GetAnimationActName() == "I") {
             if (m_activePickupType == PICKUP_WAND) {
-                g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+                g_gameReg->GetVoiceMgr()->StopVoice(m_object->GetObjectId());
             }
             CancelToolAnimationEffects();
             if (m_activePickupType == PICKUP_BOMB) {
@@ -2857,7 +2857,7 @@ i32 CGrunt::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             }
             break;
         case SERIAL_POSTLOAD:
-            m_triggerMgr = g_gameReg->GetTriggerMgr();
+            m_triggerMgr = g_gameReg->GetGruntMgr();
             break;
     }
     m_facing.Archive(ar, mode, typeId, object);

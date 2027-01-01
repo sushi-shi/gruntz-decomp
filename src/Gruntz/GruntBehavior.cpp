@@ -1024,7 +1024,7 @@ i32 CGrunt::SetDeath(i32 deathType, i32 killerPlayerIndex) {
 
     if (killerPlayerIndex != -1) {
         m_killerPlayerIndex = killerPlayerIndex;
-        g_gameReg->GetGameStats()->IncreaseKillz(killerPlayerIndex, m_playerIndex);
+        g_gameReg->GetStatsMgr()->IncreaseKillz(killerPlayerIndex, m_playerIndex);
     }
 
     switch (deathType) {
@@ -2134,7 +2134,7 @@ i32 CGrunt::SetStruck(
     if (IsNotAnimationAct("A") && IsNotAnimationAct("D")) {
         if (IsAnimationAct("I")) {
             if (m_activePickupType == PICKUP_WAND) {
-                g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+                g_gameReg->GetVoiceMgr()->StopVoice(m_object->GetObjectId());
             }
             CancelToolAnimationEffects();
         } else if (GRUNT_IS_USING_TOY()) {
@@ -2468,16 +2468,16 @@ b32 CGrunt::BeginPickupAnimation(
     if (countStats != false) {
         if (type >= PICKUP_EQUIPPABLE_FIRST && type <= PICKUP_EQUIPPABLE_LAST
             && type != PICKUP_WARPSTONE) {
-            g_gameReg->GetGameStats()->m_toolzCollected++;
-            g_gameReg->GetGameStats()->RecordToolPickup(m_playerIndex, type);
+            g_gameReg->GetStatsMgr()->m_toolzCollected++;
+            g_gameReg->GetStatsMgr()->RecordToolPickup(m_playerIndex, type);
         } else if (type >= PICKUP_TOYZ_FIRST && type <= PICKUP_TOYZ_LAST) {
-            g_gameReg->GetGameStats()->m_toyzCollected++;
-            g_gameReg->GetGameStats()->RecordToyPickup(m_playerIndex, type);
+            g_gameReg->GetStatsMgr()->m_toyzCollected++;
+            g_gameReg->GetStatsMgr()->RecordToyPickup(m_playerIndex, type);
         } else if (type >= PICKUP_TIMEDPOWERUP_FIRST && type <= PICKUP_TIMEDPOWERUP_LAST) {
-            g_gameReg->GetGameStats()->m_powerupzCollected++;
-            g_gameReg->GetGameStats()->RecordTimedPowerupPickup(m_playerIndex, type);
+            g_gameReg->GetStatsMgr()->m_powerupzCollected++;
+            g_gameReg->GetStatsMgr()->RecordTimedPowerupPickup(m_playerIndex, type);
         } else if (type >= PICKUP_CURSEZ_FIRST && type <= PICKUP_CURSEZ_LAST) {
-            g_gameReg->GetGameStats()->RecordCursePickup(m_playerIndex, type);
+            g_gameReg->GetStatsMgr()->RecordCursePickup(m_playerIndex, type);
         }
     }
 
@@ -2634,11 +2634,11 @@ b32 CGrunt::BeginPickupAnimation(
             if (countStats != false) {
                 if (n >= PICKUP_EQUIPPABLE_FIRST && n <= PICKUP_EQUIPPABLE_LAST
                     && n != PICKUP_WARPSTONE) {
-                    g_gameReg->GetGameStats()->m_toolzCollected++;
-                    g_gameReg->GetGameStats()->RecordToolPickup(m_playerIndex, n);
+                    g_gameReg->GetStatsMgr()->m_toolzCollected++;
+                    g_gameReg->GetStatsMgr()->RecordToolPickup(m_playerIndex, n);
                 } else if (n >= PICKUP_TOYZ_FIRST && n <= PICKUP_TOYZ_LAST) {
-                    g_gameReg->GetGameStats()->m_toyzCollected++;
-                    g_gameReg->GetGameStats()->RecordToyPickup(m_playerIndex, n);
+                    g_gameReg->GetStatsMgr()->m_toyzCollected++;
+                    g_gameReg->GetStatsMgr()->RecordToyPickup(m_playerIndex, n);
                 }
             }
             switch (n) {
@@ -2815,7 +2815,7 @@ b32 CGrunt::BeginPickupAnimation(
     if (id != 0) {
         if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)
             || alwaysPlay != false) {
-            g_gameReg->VoiceMgr()->PlayVoice(this, id, -1, false, -1, -1);
+            g_gameReg->GetVoiceMgr()->PlayVoice(this, id, -1, false, -1, -1);
         }
     }
     m_busy = true;
@@ -2902,7 +2902,7 @@ i32 CGrunt::SetEnter(i32 mode) {
         b32 playVoice = false;
         if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
             playVoice = true;
-        } else if (this == g_gameReg->GetTriggerMgr()->SoleSelectedGrunt()
+        } else if (this == g_gameReg->GetGruntMgr()->SoleSelectedGrunt()
                    && m_playerIndex == g_curPlayer) {
             playVoice = true;
         }
@@ -2914,7 +2914,7 @@ i32 CGrunt::SetEnter(i32 mode) {
                 "GRUNTZ_ENTRANCEZ_ONE"
             );
             if (playVoice != false) {
-                g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_ONE, -1, false, -1, -1);
+                g_gameReg->GetVoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_ONE, -1, false, -1, -1);
             }
             imageSetName = "GRUNTZ_ENTRANCEZ";
         } else if (roll > 160) {
@@ -2923,7 +2923,7 @@ i32 CGrunt::SetEnter(i32 mode) {
                 "GRUNTZ_ENTRANCEZ_TWO"
             );
             if (playVoice != false) {
-                g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_TWO, -1, false, -1, -1);
+                g_gameReg->GetVoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_TWO, -1, false, -1, -1);
             }
             imageSetName = "GRUNTZ_ENTRANCEZ";
         } else {
@@ -2932,7 +2932,7 @@ i32 CGrunt::SetEnter(i32 mode) {
                 "GRUNTZ_ENTRANCEZ_THREE"
             );
             if (playVoice != false) {
-                g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_THREE, -1, false, -1, -1);
+                g_gameReg->GetVoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_THREE, -1, false, -1, -1);
             }
             imageSetName = "GRUNTZ_ENTRANCEZ";
         }
@@ -2984,7 +2984,7 @@ i32 CGrunt::SetEnter(i32 mode) {
                 "GRUNTZ_ENTRANCEZ_DROP"                                                            \
             )) {                                                                                   \
             if (m_playerIndex == g_curPlayer) {                                                    \
-                g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_CURSOR_GOOD, -1, false, -1, -1);      \
+                g_gameReg->GetVoiceMgr()->PlayVoice(this, VOICE_CURSOR_GOOD, -1, false, -1, -1);   \
                 m_triggerMgr->SelectGrunt(m_playerIndex, m_unitIndex, false, false);               \
             }                                                                                      \
             m_spawnProtectionActive = true;                                                        \
@@ -3266,7 +3266,7 @@ i32 CGrunt::SetFreeze() {
     if (IsNotAnimationAct("A") && IsNotAnimationAct("D")) {
         if (IsAnimationAct("I")) {
             if (m_activePickupType == PICKUP_WAND) {
-                g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+                g_gameReg->GetVoiceMgr()->StopVoice(m_object->GetObjectId());
             }
             CancelToolAnimationEffects();
             if (m_activePickupType == PICKUP_BOMB) {
@@ -3502,7 +3502,7 @@ b32 CGrunt::FinishActiveAction() {
     if (IsNotAnimationAct("A") && IsNotAnimationAct("D")) {
         if (IsAnimationAct("I")) {
             if (m_activePickupType == PICKUP_WAND) {
-                g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+                g_gameReg->GetVoiceMgr()->StopVoice(m_object->GetObjectId());
             }
             CancelToolAnimationEffects();
             return true;

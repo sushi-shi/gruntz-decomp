@@ -109,7 +109,7 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
         CPlay* ls = static_cast<CPlay*>(g_gameReg->GetCurrentState());
         ls->m_levelTimeExpired = true;
         ls->m_messageBlinkTimer.Start(0x1f4);
-        g_gameReg->GetTriggerMgr()->StartPlayerDefeatSequence(g_curPlayer);
+        g_gameReg->GetGruntMgr()->StartPlayerDefeatSequence(g_curPlayer);
         CPlayerSlot* slot = &g_gameReg->GetPlayer(g_curPlayer);
         if (slot != NULL) {
             slot->SetEliminated(true);

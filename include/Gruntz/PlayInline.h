@@ -22,9 +22,9 @@
 
 #define SELECTION_GROUP_KEY(slot)                                                                  \
     if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) {                                  \
-        g_gameReg->GetTriggerMgr()->SaveSelectionGroup(slot);                                      \
+        g_gameReg->GetGruntMgr()->SaveSelectionGroup(slot);                                        \
     } else {                                                                                       \
-        g_gameReg->GetTriggerMgr()->SelectGroup(slot);                                             \
+        g_gameReg->GetGruntMgr()->SelectGroup(slot);                                               \
     }
 
 inline void CPlay::FreeLevelTimer() {

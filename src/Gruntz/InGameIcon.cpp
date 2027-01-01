@@ -528,7 +528,7 @@ b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
                 fresh = false;
             }
             i32 scrollSpell = m_object->m_faceDirection;
-            CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
+            CGrunt* grunt = g_gameReg->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             b32 given;
             if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
                 given = false;
@@ -550,11 +550,11 @@ b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
         } else {
             i32 scrollSpell = m_object->m_faceDirection;
             b32 given =
-                g_gameReg->GetTriggerMgr()
+                g_gameReg->GetGruntMgr()
                     ->GivePickup(playerIndex, unitIndex, pickupType, false, scrollSpell, true);
             if (given != false) {
                 if (pickupType == PICKUP_WARPSTONE) {
-                    CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
+                    CGrunt* grunt = g_gameReg->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
                     if (grunt != NULL) {
                         grunt->m_warpstoneAnchorIndex = m_object->m_health;
                     }
@@ -710,7 +710,7 @@ i32 CInGameText::Idle() {
 
     i32 playerIndex;
     i32 unitIndex;
-    CGrunt* reader = g_gameReg->GetTriggerMgr()->FindGruntAtPoint(
+    CGrunt* reader = g_gameReg->GetGruntMgr()->FindGruntAtPoint(
         m_object->m_screenX,
         m_object->m_screenY,
         &playerIndex,

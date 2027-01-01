@@ -81,7 +81,7 @@ void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
                 CString text;
                 text.Format("STATEZ_CREDITZ_PALETTEZ_%s", static_cast<const char*>(resourceName));
 
-                CRezItm* source = g_gameReg->ResourceArchive()->GetRezFromPath(
+                CRezItm* source = g_gameReg->GetRezMgr()->GetRezFromPath(
                     static_cast<const char*>(text),
                     REZ_TAG_TXT
                 );

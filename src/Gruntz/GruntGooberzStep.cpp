@@ -42,7 +42,7 @@
 
 RVA(0x000f0db0, 0x48)
 b32 CellTargetable(i32 tileX, i32 tileY) {
-    CGruntMgr* manager = g_gameReg->GetTriggerMgr();
+    CGruntMgr* manager = g_gameReg->GetGruntMgr();
     Coord tile = {tileX, tileY};
     POSITION pos = manager->GetPuddleHeadPosition();
     while (pos != NULL) {

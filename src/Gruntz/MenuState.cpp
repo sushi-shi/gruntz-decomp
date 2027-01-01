@@ -84,7 +84,7 @@ b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateI
         return false;
     }
     m_mgr->EnsureStandardVideoMode(false);
-    m_stateResources = ResourceArchive()->GetDirFromPath("STATEZ_MENU");
+    m_stateResources = GetRezMgr()->GetDirFromPath("STATEZ_MENU");
     if (m_stateResources == NULL) {
         return false;
     }
@@ -175,7 +175,7 @@ b32 CMenuState::OnEnter(i32 previousState) {
         sprintf(titleName, "TITLE%d", titleNumber);
 
         CRezDir* menuResources = StateResources();
-        m_stateResources = ResourceArchive()->GetDirFromPath(stateName);
+        m_stateResources = GetRezMgr()->GetDirFromPath(stateName);
         if (m_stateResources == NULL) {
             return false;
         }
@@ -321,7 +321,7 @@ b32 CMenuState::OnRebuild() {
     sprintf(titleName, "TITLE%d", titleNumber);
 
     CRezDir* menuResources = StateResources();
-    m_stateResources = ResourceArchive()->GetDirFromPath(stateName);
+    m_stateResources = GetRezMgr()->GetDirFromPath(stateName);
     if (m_stateResources == NULL) {
         return false;
     }

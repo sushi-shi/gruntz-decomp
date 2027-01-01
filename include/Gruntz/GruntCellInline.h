@@ -6,7 +6,7 @@
 #include <Gruntz/GruntzMgr.h>
 
 inline CGrunt* FindGruntByIdentity(CGruntzMgr* reg, const GruntIdentity& identity) {
-    return reg->GetTriggerMgr()->UnitAt(identity.m_playerIndex, identity.m_unitIndex);
+    return reg->GetGruntMgr()->UnitAt(identity.m_playerIndex, identity.m_unitIndex);
 }
 
 #endif // GRUNTZ_GRUNTZ_GRUNTCELLINLINE_H

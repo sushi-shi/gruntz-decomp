@@ -53,7 +53,7 @@ b32 CGrunt::UpdateScrollz() {
                     enemy->GetSpriteObject()->m_screenY
                 )) {
                 if (m_carriedToyType == PICKUP_SCROLL) {
-                    g_gameReg->GetTriggerMgr()->UseToy(
+                    g_gameReg->GetGruntMgr()->UseToy(
                         m_playerIndex,
                         m_unitIndex,
                         enemy->GetSpriteObject()->m_screenX,
@@ -116,7 +116,7 @@ b32 CGrunt::UpdateScrollz() {
                             target->GetSpriteObject()->m_screenY
                         )) {
                         if (m_carriedToyType == PICKUP_SCROLL) {
-                            g_gameReg->GetTriggerMgr()->UseToy(
+                            g_gameReg->GetGruntMgr()->UseToy(
                                 m_playerIndex,
                                 m_unitIndex,
                                 target->GetSpriteObject()->m_screenX,
@@ -152,7 +152,7 @@ b32 CGrunt::UpdateScrollz() {
                     )
                     && IsGruntAtSavedScreenPos(target)) {
                     if (m_carriedToyType == PICKUP_SCROLL) {
-                        g_gameReg->GetTriggerMgr()->UseToy(
+                        g_gameReg->GetGruntMgr()->UseToy(
                             m_playerIndex,
                             m_unitIndex,
                             target->GetSpriteObject()->m_screenX,

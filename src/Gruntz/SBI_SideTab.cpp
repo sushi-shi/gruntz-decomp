@@ -94,7 +94,7 @@ b32 CSBI_SideTab::UpdateSampleIcon() {
     if (m_sampleMode == STATUS_SAMPLE_NONE) {
         return false;
     }
-    CGrunt* unit = g_gameReg->GetTriggerMgr()->UnitAt(m_playerIndex, m_unitIndex);
+    CGrunt* unit = g_gameReg->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
     if (unit == NULL) {
         m_owner->HideSideTab(m_unitIndex);
         return false;

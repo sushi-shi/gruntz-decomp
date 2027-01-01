@@ -204,7 +204,7 @@ BOOL CALLBACK Config_AudioDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
                 EnableWindow(g_hwndVoice, false);
                 EnableWindow(g_hwndVoiceVolume, false);
             }
-            if (g_disableMusic || !g_gameReg->GetMidiManager()->m_midiAvailable) {
+            if (g_disableMusic || !g_gameReg->GetMidiMgr()->m_midiAvailable) {
                 EnableWindow(g_hwndMusic, false);
                 EnableWindow(g_hwndMusicVolume, false);
             }
@@ -224,7 +224,7 @@ void Audio_FillDialog(HWND hDlg) {
     s_bOrgSound = g_gameReg->IsSoundEnabled();
     s_nOrgVoiceVolume = g_gameReg->GetVoiceVolume();
     s_bOrgVoice = g_gameReg->IsVoiceEnabled();
-    s_nOrgMusicVolume = g_gameReg->GetMidiManager()->GetMasterVolume();
+    s_nOrgMusicVolume = g_gameReg->GetMidiMgr()->GetMasterVolume();
     s_bOrgMusic = g_gameReg->IsMusicEnabled();
     s_nOrgScrollSpeed = g_gameReg->GetScrollSpeed();
     s_nOrgMidiPlaying = g_gameReg->IsMusicEnabled();
@@ -238,7 +238,7 @@ void Audio_FillDialog(HWND hDlg) {
     CheckDlgButton(hDlg, IDC_VOICE, g_gameReg->IsVoiceEnabled());
     InitScrollBar(hDlg, IDC_VOICE_VOLUME, g_gameReg->GetVoiceVolume(), 80);
     CheckDlgButton(hDlg, IDC_MUSIC, g_gameReg->IsMusicEnabled());
-    InitScrollBar(hDlg, IDC_MUSIC_VOLUME, g_gameReg->GetMidiManager()->GetMasterVolume(), 100);
+    InitScrollBar(hDlg, IDC_MUSIC_VOLUME, g_gameReg->GetMidiMgr()->GetMasterVolume(), 100);
     InitScrollBar(hDlg, IDC_SCROLL_SPEED, g_gameReg->GetScrollSpeed(), 100);
 }
 
@@ -265,11 +265,11 @@ void Audio_ReadDialog(HWND hDlg) {
                 g_gameReg->SetVoiceVolume(volume);
             }
         }
-        if (!g_disableAudio && !g_disableMusic && g_gameReg->GetMidiManager()->m_midiAvailable) {
+        if (!g_disableAudio && !g_disableMusic && g_gameReg->GetMidiMgr()->m_midiAvailable) {
             g_gameReg->SetMusic(IsDlgButtonChecked(hDlg, IDC_MUSIC));
             i32 volume = GetScrollBarPos(hDlg, IDC_MUSIC_VOLUME);
             if (volume >= 0 && volume <= 100) {
-                g_gameReg->GetMidiManager()->SetMasterVolume(volume);
+                g_gameReg->GetMidiMgr()->SetMasterVolume(volume);
             }
         }
     }
@@ -293,9 +293,9 @@ void Audio_RestoreSettings() {
             g_gameReg->SetVoiceEnabled(s_bOrgVoice);
             g_gameReg->SetVoiceVolume(s_nOrgVoiceVolume);
         }
-        if (!g_disableAudio && !g_disableMusic && g_gameReg->GetMidiManager()->m_midiAvailable) {
+        if (!g_disableAudio && !g_disableMusic && g_gameReg->GetMidiMgr()->m_midiAvailable) {
             g_gameReg->SetMusic(s_bOrgMusic);
-            g_gameReg->GetMidiManager()->SetMasterVolume(s_nOrgMusicVolume);
+            g_gameReg->GetMidiMgr()->SetMasterVolume(s_nOrgMusicVolume);
         }
     }
     g_gameReg->SetScrollSpeed(s_nOrgScrollSpeed);
@@ -459,7 +459,7 @@ void UpdateScrollBar(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
     si.nPos = pos;
     SetScrollInfo(hCtrl, SB_CTL, &si, true);
     if (hCtrl == GetDlgItem(hDlg, IDC_MUSIC_VOLUME)) {
-        g_gameReg->GetMidiManager()->SetMasterVolume(pos);
+        g_gameReg->GetMidiMgr()->SetMasterVolume(pos);
         return;
     }
     if (hCtrl == GetDlgItem(hDlg, IDC_SCROLL_SPEED)) {

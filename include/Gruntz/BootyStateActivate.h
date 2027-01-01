@@ -37,9 +37,9 @@ struct BootyCheatInfo {
 };
 
 #define STAT(getter, field)                                                                        \
-    ((m_showAreaSummary && g_gameReg->GetGameStats()->IsCurrentAreaComplete())                     \
-         ? g_gameReg->GetGameStats()->getter()                                                     \
-         : g_gameReg->GetGameStats()->field)
+    ((m_showAreaSummary && g_gameReg->GetStatsMgr()->IsCurrentAreaComplete())                      \
+         ? g_gameReg->GetStatsMgr()->getter()                                                      \
+         : g_gameReg->GetStatsMgr()->field)
 
 inline CSprite* CreateSimpleAnimationSprite(i32 sortKey) {
     return g_gameReg->World()->ChildGroup()->CreateSprite(

@@ -479,7 +479,7 @@ i32 DrawCenteredPageText(
 
     HDC hdc = NULL;
     surface->GetDirectDrawSurface()->GetDC(&hdc);
-    g_gameReg->ChatLog()
+    g_gameReg->GetChatMgr()
         ->DrawCenteredString(text, hdc, bounds, useMessageFont, red, green, blue, 1, 2, 3);
     surface->GetDirectDrawSurface()->ReleaseDC(hdc);
     return 1;

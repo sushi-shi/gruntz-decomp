@@ -139,7 +139,7 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
     m_resourceTimer = 0;
     m_game = mgr;
     m_playerIndex = playerIndex;
-    m_triggerMgr = mgr->GetTriggerMgr();
+    m_triggerMgr = mgr->GetGruntMgr();
     m_tileGrid = mgr->GetMapMgr();
     m_play = static_cast<CPlay*>(mgr->GetCurrentState());
     m_tileTriggers = m_play->GetTileTriggers();
@@ -308,7 +308,7 @@ b32 CCompConAI::Update() {
     if (m_active == false) {
         return true;
     }
-    if (m_game->GetTriggerMgr() == NULL) {
+    if (m_game->GetGruntMgr() == NULL) {
         return false;
     }
     if (m_spawnTimer - m_spawnLastFire > m_gruntCreationTime) {
@@ -495,7 +495,7 @@ candidateFound:
     );
     i32 cell;
     if (allowReserved != false) {
-        cell = m_game->GetTriggerMgr()->AddGrunt(
+        cell = m_game->GetGruntMgr()->AddGrunt(
             m_playerIndex,
             screen.m_x,
             screen.m_y,
@@ -511,7 +511,7 @@ candidateFound:
             NULL
         );
     } else {
-        cell = m_game->GetTriggerMgr()->AddGrunt(
+        cell = m_game->GetGruntMgr()->AddGrunt(
             m_playerIndex,
             screen.m_x,
             screen.m_y,
@@ -531,7 +531,7 @@ candidateFound:
         return false;
     }
 
-    CGrunt* unit = m_game->GetTriggerMgr()->UnitAt(m_playerIndex, cell);
+    CGrunt* unit = m_game->GetGruntMgr()->UnitAt(m_playerIndex, cell);
     if (unit == NULL) {
         return false;
     }
@@ -2502,7 +2502,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
 
                         RECT* hit = g_gameReg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect();
                         if (::PtInRect(hit, lvl->m_screenX, lvl->m_screenY)) {
-                            g_gameReg->VoiceMgr()->PlayVoice(unit, 0x366, -1, 0, -1, -1);
+                            g_gameReg->GetVoiceMgr()->PlayVoice(unit, 0x366, -1, 0, -1, -1);
                         }
                         m_blockedVoiceTiming.Clear();
                         m_blockedVoiceTiming.m_intervalLo = BLOCKED_VOICE_INTERVAL_MS;
@@ -3096,7 +3096,7 @@ b32 CCompConAI::TryResurrectGruntAt(i32 tileX, i32 tileY) {
     if (unitIndex == -1) {
         return false;
     }
-    CGrunt* unit = m_game->GetTriggerMgr()->UnitAt(m_playerIndex, unitIndex);
+    CGrunt* unit = m_game->GetGruntMgr()->UnitAt(m_playerIndex, unitIndex);
     if (unit == NULL) {
         return false;
     }

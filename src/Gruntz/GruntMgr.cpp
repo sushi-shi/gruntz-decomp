@@ -325,7 +325,7 @@ i32 CGruntMgr::AddGrunt(
             m_units[base + unitIndex] = logic;
             m_unitCountByPlayer[playerIndex] += 1;
             m_unitExited[base + unitIndex] = false;
-            game->GetGameStats()->m_gruntzSpawnedByPlayer[playerIndex] += 1;
+            game->GetStatsMgr()->m_gruntzSpawnedByPlayer[playerIndex] += 1;
             return unitIndex;
         }
     }
@@ -589,16 +589,16 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                 );
                 return false;
             }
-            g_gameReg->GetGameStats()->RecordSecretFound();
+            g_gameReg->GetStatsMgr()->RecordSecretFound();
             m_world->SoundRegistry()->PlaySound("GAME_SECRETSWITCH");
             if (g != NULL) {
                 i32 cueX = g->GetSpriteObject()->m_screenX;
                 i32 cueY = g->GetSpriteObject()->m_screenY;
                 if (::PtInRect(g_gameReg->GetViewBounds(), cueX, cueY)) {
-                    g_gameReg->VoiceMgr()->PlayVoice(g, 0x3f2, -1, 0, -1, -1);
+                    g_gameReg->GetVoiceMgr()->PlayVoice(g, 0x3f2, -1, 0, -1, -1);
                 }
             } else if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                g_gameReg->VoiceMgr()->PlayVoice(NULL, 0x3f2, -1, 1, -1, -1);
+                g_gameReg->GetVoiceMgr()->PlayVoice(NULL, 0x3f2, -1, 1, -1, -1);
             }
             return true;
 
@@ -864,7 +864,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                             gx,
                             gy
                         )) {
-                        g_gameReg->VoiceMgr()->PlayVoice(g, 0x335, -1, 0, -1, -1);
+                        g_gameReg->GetVoiceMgr()->PlayVoice(g, 0x335, -1, 0, -1, -1);
                     }
                 }
             }
@@ -1336,7 +1336,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
             i32 sx = obj->m_screenX;
             RECT* vr = g_gameReg->World()->m_level->m_mainPlane->GetPlaneViewRect();
             if (::PtInRect(vr, sx, sy)) {
-                g_gameReg->VoiceMgr()->PlayVoice(grunt, 0x38e, -1, 0, -1, -1);
+                g_gameReg->GetVoiceMgr()->PlayVoice(grunt, 0x38e, -1, 0, -1, -1);
             }
         }
         return UNIT_ACTION_DONE;
@@ -1521,7 +1521,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                         }
                     } else {
                         if (g_curPlayer == i) {
-                            g_gameReg->GetTriggerMgr()->BeginLevelFinish(
+                            g_gameReg->GetGruntMgr()->BeginLevelFinish(
                                 FINISH_REASON_BATTLEZ_VICTORY
                             );
                         }
@@ -1542,7 +1542,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                         }
                     }
                 }
-                g_gameReg->GetGameStats()->RecordFlagCapture(idx, i);
+                g_gameReg->GetStatsMgr()->RecordFlagCapture(idx, i);
                 return 0;
             }
         }
@@ -3791,7 +3791,7 @@ b32 CGruntMgr::HandleTargetSelection(
             return true;
     }
 
-    g_gameReg->VoiceMgr()->PlayVoice(selectedGrunt, 0x324, -1, 0, -1, -1);
+    g_gameReg->GetVoiceMgr()->PlayVoice(selectedGrunt, 0x324, -1, 0, -1, -1);
     return false;
 }
 
@@ -4435,7 +4435,7 @@ b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
     if (kind == ACTIONOPTION_HIT_PRIMARY) {
         PickupType alt = grunt->GetEquippedToolType();
         if (alt == PICKUP_WAND) {
-            g_gameReg->GetTriggerMgr()->HandleTargetSelection(
+            g_gameReg->GetGruntMgr()->HandleTargetSelection(
                 grunt->LastTilePx().m_x,
                 grunt->LastTilePx().m_y,
                 0,
@@ -4454,7 +4454,7 @@ b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
         PickupType alt = grunt->GetCarriedToyType();
         if (alt == PICKUP_SCROLL) {
             CDynamic* o = grunt->GetSpriteObject();
-            g_gameReg->GetTriggerMgr()->HandleTargetSelection(
+            g_gameReg->GetGruntMgr()->HandleTargetSelection(
                 o->m_screenX,
                 o->m_screenY,
                 0,
@@ -5443,7 +5443,7 @@ b32 CGruntMgr::ToggleToolTargeting() {
         } else {
             PickupType v = grunt->GetEquippedToolType();
             if (v == PICKUP_WAND) {
-                g_gameReg->GetTriggerMgr()->HandleTargetSelection(
+                g_gameReg->GetGruntMgr()->HandleTargetSelection(
                     grunt->LastTilePx().m_x,
                     grunt->LastTilePx().m_y,
                     0,
@@ -5479,7 +5479,7 @@ b32 CGruntMgr::ToggleToyTargeting() {
             PickupType kind = grunt->GetCarriedToyType();
             if (kind == PICKUP_SCROLL) {
                 CDynamic* o = grunt->GetSpriteObject();
-                g_gameReg->GetTriggerMgr()->HandleTargetSelection(
+                g_gameReg->GetGruntMgr()->HandleTargetSelection(
                     o->m_screenX,
                     o->m_screenY,
                     0,

@@ -263,7 +263,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
 
     m_chatBox = new CGruntzChatBox();
 
-    if (!m_chatBox->Init(m_world, m_mgr->ChatLog())) {
+    if (!m_chatBox->Init(m_world, m_mgr->GetChatMgr())) {
         SAFE_DELETE(m_chatBox)
         return false;
     }
@@ -301,7 +301,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     g_lastNow = 0;
     g_frameTime = 0;
     m_savedGameTimeMs = 0;
-    m_mgr->ChatLog()->RemoveAll();
+    m_mgr->GetChatMgr()->RemoveAll();
     m_gameStarted = true;
     return true;
 }
@@ -364,7 +364,7 @@ b32 CMulti::OnEnter(i32 previousState) {
 
 RVA(0x000b63f0, 0x11b)
 b32 CMulti::OnExit(i32 nextState) {
-    m_mgr->VoiceMgr()->StopAll();
+    m_mgr->GetVoiceMgr()->StopAll();
     m_savedGameTimeMs = static_cast<i32>(g_frameTime);
     if (m_returningToMenu) {
         PrepareReturnToMenu();
@@ -381,8 +381,8 @@ b32 CMulti::OnExit(i32 nextState) {
         r.top = 0;
         DrawTextToOverlaySurface(m_world, &s, &r, 120, 1, 255, 255, 0, 1);
         FadeSineToBuffer(80, 1000, 0, true);
-        if (m_mgr && m_mgr->GetTriggerMgr()) {
-            m_mgr->GetTriggerMgr()->RemoveAllGruntz(PLAYER_SLOT_ALL);
+        if (m_mgr && m_mgr->GetGruntMgr()) {
+            m_mgr->GetGruntMgr()->RemoveAllGruntz(PLAYER_SLOT_ALL);
         }
     }
     return true;
@@ -438,9 +438,9 @@ b32 CMulti::SetLevel(i32 level, i32 unused) {
     ResetFrameTiming();
     m_processedCommandTick = m_session->GetCommandTick() - 1;
     m_outOfSync = false;
-    m_mgr->ChatLog()->RemoveAll();
+    m_mgr->GetChatMgr()->RemoveAll();
     m_session->Reset();
-    m_mgr->VoiceMgr()->StopAll();
+    m_mgr->GetVoiceMgr()->StopAll();
     return true;
 }
 
@@ -644,7 +644,7 @@ void CMulti::DrawGameFrame() {
         m_minimap->Update(g_frameDelta, false);
         m_minimap->Draw(m_world->GetDisplayBuffers()->GetBackBuffer(), &rc);
     }
-    m_mgr->ChatLog()->Update(g_frameDelta);
+    m_mgr->GetChatMgr()->Update(g_frameDelta);
     CVirtPage* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
     if (backBuffer == NULL) {
         return;
@@ -1516,7 +1516,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             if (player == NULL) {
                 return true;
             }
-            m_mgr->ChatLog()
+            m_mgr->GetChatMgr()
                 ->AddMessage(text, GAME_TEXT_COLORED | GAME_TEXT_SHADOW, IDX(player->GetColor()));
             m_world->SoundRegistry()->PlaySound("GAME_CHAT");
             break;
@@ -1741,7 +1741,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             if (g_netMessageEditHwnd != NULL) {
                 AppendEditLine(g_netMessageEditHwnd, result);
             } else {
-                m_mgr->ChatLog()->AddMessage(result, GAME_TEXT_FLAGS_NONE, 17);
+                m_mgr->GetChatMgr()->AddMessage(result, GAME_TEXT_FLAGS_NONE, 17);
             }
             break;
         }
@@ -1815,7 +1815,7 @@ b32 CMulti::RemovePlayer(unsigned long playerId) {
     SetPlayerColorAvailable(slot->GetColor(), true);
 
     CString line = slot->GetName() + " has left the game.";
-    m_mgr->ChatLog()->AddMessage(line, GAME_TEXT_SHADOW, 17);
+    m_mgr->GetChatMgr()->AddMessage(line, GAME_TEXT_SHADOW, 17);
 
     if (player != NULL) {
         m_netMgr->RemovePlayer(player);
@@ -2247,7 +2247,7 @@ b32 CMulti::SendChatMessage(char* text, b32 prefixPlayerName, b32 echoLocally, H
         if (player == NULL) {
             return false;
         }
-        m_mgr->ChatLog()
+        m_mgr->GetChatMgr()
             ->AddMessage(line, GAME_TEXT_COLORED | GAME_TEXT_SHADOW, IDX(player->GetColor()));
     }
 
@@ -2428,7 +2428,7 @@ b32 CMulti::WaitForOtherPlayers() {
             if (g_gameReg->IsMusicEnabled()) {
                 char sequenceName[64];
                 wsprintfA(sequenceName, "AMBIENT%d", GetMidi());
-                m_mgr->GetMidiManager()->PlaySequence(sequenceName, true);
+                m_mgr->GetMidiMgr()->PlaySequence(sequenceName, true);
             }
             return true;
         }
@@ -2660,7 +2660,7 @@ i32 CMulti::DoDialog(const char* tmpl, DLGPROC handler, b32 notify) {
     if (!m_mgr) {
         return IDCANCEL;
     }
-    m_mgr->VoiceMgr()->StopAll();
+    m_mgr->GetVoiceMgr()->StopAll();
     i32 result = m_mgr->DoDialog(tmpl, handler, notify);
     SetActiveAndFocus(m_mgr->GetGameWindow()->GetHwnd());
     SendKeepAliveMessage();
@@ -3013,15 +3013,15 @@ RVA(0x000bd210, 0x14d)
 b32 CMulti::OnChar(i32 charCode, long keyData) {
     if (m_chatBox && m_chatBox->IsInputActive()) {
         if (m_gameStarted) {
-            if (m_mgr->ChatLog()->OnChar(charCode, keyData)) {
-                CString line = m_mgr->ChatLog()->GetInputText();
+            if (m_mgr->GetChatMgr()->OnChar(charCode, keyData)) {
+                CString line = m_mgr->GetChatMgr()->GetInputText();
                 i32 n = line.GetLength();
                 if (n > 9) {
                     CString text = line.Right(n - 9);
                     char buf[256];
                     strcpy(buf, text);
                     SendChatMessage(buf, true, true, NULL);
-                    m_mgr->ChatLog()->m_inputText.Empty();
+                    m_mgr->GetChatMgr()->m_inputText.Empty();
                 }
             }
         }

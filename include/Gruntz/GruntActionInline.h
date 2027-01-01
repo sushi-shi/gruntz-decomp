@@ -110,7 +110,7 @@ inline bool CGrunt::SettleActiveKnockback() {
 
 #define RESTORE_TOOL_AFTER_TOY_USE(defer)                                                          \
     if (m_activePickupType == PICKUP_SCROLL) {                                                     \
-        g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());                                 \
+        g_gameReg->GetVoiceMgr()->StopVoice(m_object->GetObjectId());                              \
     }                                                                                              \
     GiveItem(m_savedToolType, 1, 0, defer);                                                        \
     {                                                                                              \

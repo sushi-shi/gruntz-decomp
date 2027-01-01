@@ -19,7 +19,7 @@ RVA(0x0009dff0, 0x8c)
 BOOL CALLBACK SaveMgr_LoadDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
-            s_loadDlgSaveGame = g_gameReg->GetSaveGame();
+            s_loadDlgSaveGame = g_gameReg->GetSaveMgr();
             Load_InitDialog(hDlg, s_loadDlgSaveGame);
             return true;
 

@@ -54,7 +54,7 @@ b32 CGrunt::StepToyerBehavior() {
     }
     if (IsGruntAtSavedScreenPos(enemy)
         && IsPtInToyAA(enemy->GetSpriteObject()->m_screenX, enemy->GetSpriteObject()->m_screenY)) {
-        g_gameReg->GetTriggerMgr()->UseToy(
+        g_gameReg->GetGruntMgr()->UseToy(
             m_playerIndex,
             m_unitIndex,
             enemy->GetSpriteObject()->m_screenX,

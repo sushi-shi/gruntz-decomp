@@ -37,7 +37,7 @@ b32 CMiniMap::Init(CGruntzMgr* gameMgr, unsigned long refreshIntervalMs) {
         return false;
     }
     m_gameMgr = gameMgr;
-    m_gruntMgr = gameMgr->GetTriggerMgr();
+    m_gruntMgr = gameMgr->GetGruntMgr();
     m_mapMgr = gameMgr->GetMapMgr();
     m_world = gameMgr->World();
     m_refreshInterval = refreshIntervalMs;
@@ -1031,7 +1031,7 @@ b32 CMiniMap::OnRButtonUp(u16, i32 cursorX, i32 cursorY) {
     if (!ScreenPointToCell(cursorX, cursorY, &cell, MINIMAP_SNAP_MARGIN_PX)) {
         return false;
     }
-    g_gameReg->GetTriggerMgr()->HandleTargetSelection(
+    g_gameReg->GetGruntMgr()->HandleTargetSelection(
         cell.m_x * TILE_SIZE_PX + TILE_HALF_PX,
         cell.m_y * TILE_SIZE_PX + TILE_HALF_PX,
         0,

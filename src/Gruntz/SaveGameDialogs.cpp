@@ -46,7 +46,7 @@ RVA(0x000e35f0, 0x77)
 BOOL CALLBACK SaveMgr_SaveDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
-            g_saveDlgSaveGame = g_gameReg->GetSaveGame();
+            g_saveDlgSaveGame = g_gameReg->GetSaveMgr();
             g_focusedSlotCommand = -1;
             Save_InitDialog(hDlg, g_saveDlgSaveGame);
             return true;
@@ -106,7 +106,7 @@ BOOL CALLBACK SaveMgr_InfoDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
             if (!g_pDibMgr->Init(g_gameReg->m_owner->m_hInstance, hDlg, 0)) {
                 break;
             }
-            Info_InitDialog(hDlg, g_gameReg->GetSaveGame(), g_dialogSaveSlot);
+            Info_InitDialog(hDlg, g_gameReg->GetSaveMgr(), g_dialogSaveSlot);
             return true;
         case WM_COMMAND:
             if (wParam != IDCANCEL && wParam != IDOK) {
@@ -133,7 +133,7 @@ BOOL CALLBACK SaveMgr_DeleteDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPara
                 EndDialog(hDlg, 0);
                 return true;
             }
-            SetSaveSlotDialogName(hDlg, g_gameReg->GetSaveGame(), g_dialogSaveSlot);
+            SetSaveSlotDialogName(hDlg, g_gameReg->GetSaveMgr(), g_dialogSaveSlot);
             return true;
         case WM_COMMAND:
             if (wParam == IDCANCEL) {
@@ -141,8 +141,8 @@ BOOL CALLBACK SaveMgr_DeleteDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPara
                 return true;
             }
             if (wParam == IDOK) {
-                g_gameReg->GetSaveGame()->DeleteSlot(g_dialogSaveSlot);
-                g_gameReg->GetSaveGame()->Save(NULL, IDS_SAVING_GAME);
+                g_gameReg->GetSaveMgr()->DeleteSlot(g_dialogSaveSlot);
+                g_gameReg->GetSaveMgr()->Save(NULL, IDS_SAVING_GAME);
                 EndDialog(hDlg, 1);
                 return true;
             }
@@ -159,7 +159,7 @@ BOOL CALLBACK SaveMgr_OverwriteDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lP
                 EndDialog(hDlg, 0);
                 return true;
             }
-            SetSaveSlotDialogName(hDlg, g_gameReg->GetSaveGame(), g_dialogSaveSlot);
+            SetSaveSlotDialogName(hDlg, g_gameReg->GetSaveMgr(), g_dialogSaveSlot);
             return true;
         case WM_COMMAND:
             if (wParam == IDCANCEL) {

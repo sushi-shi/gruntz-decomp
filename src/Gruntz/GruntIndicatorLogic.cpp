@@ -190,7 +190,7 @@ i32 CGruntHealthSprite::GetValue(CGrunt* grunt) {
 
 RVA(0x0007f180, 0xb4)
 i32 CGruntHealthSprite::Idle() {
-    CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(
+    CGrunt* grunt = g_gameReg->GetGruntMgr()->UnitAt(
         m_gruntIdentity.m_playerIndex,
         m_gruntIdentity.m_unitIndex
     );
@@ -364,7 +364,7 @@ b32 CGruntPowerupSprite::Init(CPoint identity, i32 powerupId) {
     m_gruntIdentity.m_playerIndex = identity.x;
     m_gruntIdentity.m_unitIndex = identity.y;
     m_powerupId = powerupId;
-    CShadeTable* shadeTable = g_gameReg->GetLightFxMgr()->GetShadeTable(powerupId);
+    CShadeTable* shadeTable = g_gameReg->GetLightMgr()->GetShadeTable(powerupId);
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, shadeTable);
     m_wwdObject->Show();
     SET_ANIMATION_ACT("A");
@@ -393,7 +393,7 @@ i32 CGruntPowerupSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long objec
         case SERIAL_LOAD: {
             ar->Read(&m_gruntIdentity, sizeof(m_gruntIdentity));
             ar->Read(&m_powerupId, sizeof(m_powerupId));
-            CShadeTable* shadeTable = g_gameReg->GetLightFxMgr()->GetShadeTable(m_powerupId);
+            CShadeTable* shadeTable = g_gameReg->GetLightMgr()->GetShadeTable(m_powerupId);
             m_object->SetDrawFillReversed(SHADE_DST_BY_SRC_16, shadeTable);
             break;
         }

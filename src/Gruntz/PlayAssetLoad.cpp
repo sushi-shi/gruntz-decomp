@@ -259,7 +259,7 @@ i32 CPlay::LoadGameAnis(i32 force) {
 
 RVA(0x000dba30, 0x1ca)
 i32 CPlay::LoadMusic(i32) {
-    m_mgr->GetMidiManager()->ClearSequences();
+    m_mgr->GetMidiMgr()->ClearSequences();
 
     CRezDir* levelSet = m_levelResources->GetDirFromPath("MIDIZ");
     if (levelSet) {
@@ -267,28 +267,28 @@ i32 CPlay::LoadMusic(i32) {
         if (e) {
             u8* res = e->Load();
             if (res) {
-                m_mgr->GetMidiManager()->LoadBuffer(res, e->GetSize(), "AMBIENT0");
+                m_mgr->GetMidiMgr()->LoadBuffer(res, e->GetSize(), "AMBIENT0");
             }
         }
         e = levelSet->GetRez("AMBIENT1", REZ_TAG_XMI);
         if (e) {
             u8* res = e->Load();
             if (res) {
-                m_mgr->GetMidiManager()->LoadBuffer(res, e->GetSize(), "AMBIENT1");
+                m_mgr->GetMidiMgr()->LoadBuffer(res, e->GetSize(), "AMBIENT1");
             }
         }
         e = levelSet->GetRez("INTRO0", REZ_TAG_XMI);
         if (e) {
             u8* res = e->Load();
             if (res) {
-                m_mgr->GetMidiManager()->LoadBuffer(res, e->GetSize(), "INTRO0");
+                m_mgr->GetMidiMgr()->LoadBuffer(res, e->GetSize(), "INTRO0");
             }
         }
         e = levelSet->GetRez("INTRO1", REZ_TAG_XMI);
         if (e) {
             u8* res = e->Load();
             if (res) {
-                m_mgr->GetMidiManager()->LoadBuffer(res, e->GetSize(), "INTRO1");
+                m_mgr->GetMidiMgr()->LoadBuffer(res, e->GetSize(), "INTRO1");
             }
         }
     }
@@ -299,21 +299,21 @@ i32 CPlay::LoadMusic(i32) {
         if (e) {
             u8* res = e->Load();
             if (res) {
-                m_mgr->GetMidiManager()->LoadBuffer(res, e->GetSize(), "POWERUP");
+                m_mgr->GetMidiMgr()->LoadBuffer(res, e->GetSize(), "POWERUP");
             }
         }
         e = gameSet->GetRez("CURSE", REZ_TAG_XMI);
         if (e) {
             u8* res = e->Load();
             if (res) {
-                m_mgr->GetMidiManager()->LoadBuffer(res, e->GetSize(), "CURSE");
+                m_mgr->GetMidiMgr()->LoadBuffer(res, e->GetSize(), "CURSE");
             }
         }
         e = gameSet->GetRez("MONOLITH", REZ_TAG_XMI);
         if (e) {
             u8* res = e->Load();
             if (res) {
-                m_mgr->GetMidiManager()->LoadBuffer(res, e->GetSize(), "MONOLITH");
+                m_mgr->GetMidiMgr()->LoadBuffer(res, e->GetSize(), "MONOLITH");
             }
         }
     }
@@ -641,8 +641,8 @@ i32 CState::SetAssetGroupLoaded(
     i32 result;
     if (loadAssets != 0) {
         if (m_world->GetImageRegistry()->HasWithPrefix("GRUNTZ_" + resourceGroup) == 0) {
-            g_gameReg->VoiceMgr()->StopAll();
-            (static_cast<CGruntMgr*>(g_gameReg->GetTriggerMgr()))->DestroyAllAnims();
+            g_gameReg->GetVoiceMgr()->StopAll();
+            (static_cast<CGruntMgr*>(g_gameReg->GetGruntMgr()))->DestroyAllAnims();
             if (showLoadingText != 0) {
                 CString cs;
                 cs.LoadString(IDS_LOADING);

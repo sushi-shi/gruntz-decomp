@@ -185,7 +185,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                 if (static_cast<u32>(m_arrivalCell.m_x) < PLAYER_SLOT_COUNT
                     && static_cast<u32>(m_arrivalCell.m_y) < TM_UNITS_PER_PLAYER) {
                     CGrunt* target =
-                        g_gameReg->GetTriggerMgr()->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+                        g_gameReg->GetGruntMgr()->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
                     if (target != NULL) {
                         CRect targetArea(
                             ScreenTile(target).m_x - 2,

@@ -463,7 +463,7 @@ b32 CBoomerang::Init(
     m_orbitRadius.Init(m_orbitCenter.m_x - m_launchX, m_orbitCenter.m_y - m_launchY);
     m_orbitAngle = 0.0;
     m_speed = angularRate;
-    CGrunt* sourceGrunt = g_gameReg->GetTriggerMgr()->UnitAt(sourcePlayerIndex, sourceUnitIndex);
+    CGrunt* sourceGrunt = g_gameReg->GetGruntMgr()->UnitAt(sourcePlayerIndex, sourceUnitIndex);
     if (sourceGrunt != NULL) {
         double holdMs = timePerTile * m_flightDist / TILE_HALF_PX;
         sourceGrunt->StartHold(static_cast<i32>(holdMs + 500));
@@ -530,7 +530,7 @@ void CProjectile::ScanTargets(b32 returned) {
     );
     for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
         for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
-            CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
+            CGrunt* grunt = g_gameReg->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
                 continue;
             }
@@ -768,7 +768,7 @@ i32 CTimeBomb::Idle() {
         } else {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             TBombGridClear(m_object);
-            g_gameReg->GetTriggerMgr()->SpawnExplosion(
+            g_gameReg->GetGruntMgr()->SpawnExplosion(
                 m_object->m_screenX,
                 m_object->m_screenY,
                 m_object->GetSmarts(),

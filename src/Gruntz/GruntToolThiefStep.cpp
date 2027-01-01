@@ -45,14 +45,14 @@
 RVA(0x000f71c0, 0x721)
 b32 CGrunt::UpdateToolThief() {
     m_defenderPx = m_lastTilePx;
-    if (!CoordsEmpty() && g_gameReg->GetTriggerMgr()->UnitAt(0, m_arrivalCell.m_x) == NULL) {
+    if (!CoordsEmpty() && g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x) == NULL) {
         RecycleCoords();
         m_arrivalCell.m_x = 0;
     }
 
     if (GetEquippedToolType() == PICKUP_NONE && m_arrivalCell.m_x >= 0
         && m_arrivalCell.m_x < TM_UNITS_PER_PLAYER) {
-        CGrunt* target = g_gameReg->GetTriggerMgr()->UnitAt(0, m_arrivalCell.m_x);
+        CGrunt* target = g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x);
         if (target != NULL && target->IsEntranceCommitted() != false) {
             i32 dx = abs(target->ScanCell().m_x - ScanCell().m_x);
             i32 dy = abs(target->ScanCell().m_y - ScanCell().m_y);
@@ -141,7 +141,7 @@ b32 CGrunt::UpdateToolThief() {
             i32 best = INT_MAX;
             i32 bestUnit = -1;
             for (i32 unit = 0; unit < TM_UNITS_PER_PLAYER; unit++) {
-                CGrunt* candidate = g_gameReg->GetTriggerMgr()->UnitAt(0, unit);
+                CGrunt* candidate = g_gameReg->GetGruntMgr()->UnitAt(0, unit);
                 if (candidate != NULL && candidate->IsEntranceCommitted() != false) {
                     PickupType active = candidate->GetActivePickupType();
                     if (EQUIPPED_TOOL_OF_TERNARY_LE(candidate, active) != PICKUP_NONE
@@ -172,7 +172,7 @@ b32 CGrunt::UpdateToolThief() {
             }
             if (bestUnit != -1) {
                 m_arrivalCell.m_x = bestUnit;
-                Coord targetTile = ScreenTile(g_gameReg->GetTriggerMgr()->UnitAt(0, bestUnit));
+                Coord targetTile = ScreenTile(g_gameReg->GetGruntMgr()->UnitAt(0, bestUnit));
                 if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                 }
@@ -180,7 +180,7 @@ b32 CGrunt::UpdateToolThief() {
             m_dwell = 0;
         }
     } else if (m_aiState == AISTATE_SEEK && static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
-        Coord targetTile = ScreenTile(g_gameReg->GetTriggerMgr()->UnitAt(0, m_arrivalCell.m_x));
+        Coord targetTile = ScreenTile(g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x));
         MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0);
         m_dwell = 0;
     }

@@ -53,7 +53,7 @@ b32 CGrunt::UpdateSmartChaser() {
             continue;
         }
         for (i32 candidateUnit = 0; candidateUnit < TM_UNITS_PER_PLAYER; candidateUnit++) {
-            CGrunt* candidate = g_gameReg->GetTriggerMgr()->UnitAt(candidatePlayer, candidateUnit);
+            CGrunt* candidate = g_gameReg->GetGruntMgr()->UnitAt(candidatePlayer, candidateUnit);
             if (candidate != NULL && candidate->IsEntranceCommitted() != false
                 && candidate->GetPowerupType() != GRUNT_GHOST) {
                 i32 ownRank;

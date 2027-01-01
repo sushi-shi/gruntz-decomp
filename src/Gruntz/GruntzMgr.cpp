@@ -641,16 +641,16 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
 
     SAFE_DELETE(m_resourceArchive);
     m_resourceArchive = new CRezMgr;
-    if (!ResourceArchive()->Open(GetRezPath(), true, false)) {
+    if (!GetRezMgr()->Open(GetRezPath(), true, false)) {
         ReportError(IDX(IDS_LOAD_RESOURCE_FILE), 1033);
         return false;
     }
-    if (!ResourceArchive()->OpenAdditional("GRUNTZ.VRZ", false)) {
+    if (!GetRezMgr()->OpenAdditional("GRUNTZ.VRZ", false)) {
         ReportError(IDX(IDS_LOAD_VOICE_RESOURCE_FILE), 1120);
         return false;
     }
-    ResourceArchive()->OpenAdditional("GRUNTZ.ZZZ", true);
-    ResourceArchive()->OpenAdditional("GRUNTZ.XXX", true);
+    GetRezMgr()->OpenAdditional("GRUNTZ.ZZZ", true);
+    GetRezMgr()->OpenAdditional("GRUNTZ.XXX", true);
     ConfigureSurfaceColorKey(m_colorDepth);
 
     m_faderMgr = new CFaderMgr;
@@ -791,8 +791,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     }
 
     {
-        CRezItm* stream =
-            g_gameReg->ResourceArchive()->GetRezFromPath("GAME_ATTRIBUTEZ", REZ_TAG_TXT);
+        CRezItm* stream = g_gameReg->GetRezMgr()->GetRezFromPath("GAME_ATTRIBUTEZ", REZ_TAG_TXT);
         // Dead trace: retail keeps two NULL-action unwind states and no conditional-temporary flag.
         if (0) {
             AfxTrace("%s\n", static_cast<LPCTSTR>(CString("parsing ") + "GAME_ATTRIBUTEZ"));
@@ -806,7 +805,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
 
     GetCheatMgr()->RegisterCheats();
     m_chatLog = new CChatMgr;
-    if (!ChatLog()->Init(5000, 3000)) {
+    if (!GetChatMgr()->Init(5000, 3000)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1050);
         return false;
     }
@@ -820,11 +819,11 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         g_buteMgr.GetDword("General", "RezSync", static_cast<u32>(g_localVersion))
     );
     m_voiceManager = new CVoiceMgr;
-    if (!VoiceMgr()->Init(this)) {
+    if (!GetVoiceMgr()->Init(this)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1119);
         return false;
     }
-    VoiceMgr()->SetVolume(voiceVolume);
+    GetVoiceMgr()->SetVolume(voiceVolume);
     m_musicEnabled = musicEnabled;
     m_soundEnabled = soundEnabled;
     g_soundEnabled = soundEnabled;
@@ -834,7 +833,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     m_isHighDetail = highDetail;
     m_isEffectsEnabled = effectsEnabled;
     if (!World()->SoundRegistry()->HasWithPrefix("GAME")) {
-        CRezDir* soundz = ResourceArchive()->GetDirFromPath("GAME_SOUNDZ");
+        CRezDir* soundz = GetRezMgr()->GetDirFromPath("GAME_SOUNDZ");
         if (!soundz) {
             return false;
         }
@@ -857,7 +856,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         }
     }
 
-    CRezDir* attract = ResourceArchive()->GetDirFromPath("STATEZ_ATTRACT");
+    CRezDir* attract = GetRezMgr()->GetDirFromPath("STATEZ_ATTRACT");
     g_attractStateCount = 0;
     CString title;
     title.Format("\\SCREENZ\\TITLE%d", g_attractStateCount + 1);
@@ -922,7 +921,7 @@ void CGruntzMgr::Term() {
             m_settings->Set("Music Volume", m_midi->GetMasterVolume());
         }
         if (m_voiceManager) {
-            m_settings->Set("Voice Volume", VoiceMgr()->m_voiceVolume);
+            m_settings->Set("Voice Volume", GetVoiceMgr()->m_voiceVolume);
         }
         if (m_world && World()->SoundRegistry()) {
             m_settings->Set("Sound Volume", g_soundVolumePercent);
@@ -3190,7 +3189,7 @@ b32 CGruntzMgr::PlayMovie(i32 entryId) {
     IDirectDraw2* dd2 = World()->GetDeviceManager()->GetDirectDraw();
 
     if (!World()->SoundRegistry()->HasWithPrefix("GAME")) {
-        CRezDir* soundz = ResourceArchive()->GetDirFromPath("GAME_SOUNDZ");
+        CRezDir* soundz = GetRezMgr()->GetDirFromPath("GAME_SOUNDZ");
         if (soundz == NULL) {
             return false;
         }
@@ -3325,7 +3324,7 @@ i32 CGruntzMgr::DoDialog(const char* tmpl, DLGPROC dlgProc, b32 notify) {
         return 0;
     }
     if (m_voiceManager) {
-        VoiceMgr()->StopAll();
+        GetVoiceMgr()->StopAll();
     }
     if (m_triggerMgr && IsSoundEnabled()) {
         m_triggerMgr->DestroyAllAnims();
@@ -3371,7 +3370,7 @@ i32 CGruntzMgr::DoDialog(const char* tmpl, DLGPROC dlgProc, b32 notify) {
 RVA(0x000903f0, 0x10c)
 i32 CGruntzMgr::RunMfcDialog(CDialog* dlg, b32 notify) {
     if (m_voiceManager) {
-        VoiceMgr()->StopAll();
+        GetVoiceMgr()->StopAll();
     }
     if (m_triggerMgr && IsSoundEnabled()) {
         m_triggerMgr->DestroyAllAnims();
@@ -4257,7 +4256,7 @@ b32 CGruntzMgr::DoQuickSave() {
         return false;
     }
     if (m_voiceManager) {
-        VoiceMgr()->StopAll();
+        GetVoiceMgr()->StopAll();
     }
     FillSaveInfo(m_saveInfoRec, NULL);
 
@@ -4265,7 +4264,7 @@ b32 CGruntzMgr::DoQuickSave() {
         DisplayMessage("ERROR - Cannot Save Game.");
         return true;
     }
-    ChatLog()->AddMessage("Game Quicksaved successfully.", GAME_TEXT_FLAGS_NONE, 17);
+    GetChatMgr()->AddMessage("Game Quicksaved successfully.", GAME_TEXT_FLAGS_NONE, 17);
     return true;
 }
 
@@ -4275,14 +4274,14 @@ b32 CGruntzMgr::DoQuickLoad() {
         return false;
     }
     if (m_voiceManager) {
-        VoiceMgr()->StopAll();
+        GetVoiceMgr()->StopAll();
     }
     if (m_saveInfoRec && (m_saveInfoRec->m_flags & SAVESLOT_PRESENT)) {
         if (!m_saveGame->VerifySlot(m_saveInfoRec)) {
             return true;
         }
         PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_LOAD_SAVED_GAME), 0);
-        ChatLog()->AddMessage("Game Quickloaded successfully.", GAME_TEXT_FLAGS_NONE, 17);
+        GetChatMgr()->AddMessage("Game Quickloaded successfully.", GAME_TEXT_FLAGS_NONE, 17);
         return true;
     }
     return DoLoadDialog();
@@ -4591,7 +4590,7 @@ b32 CGruntzMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             if (!Load(ar)) {
                 return false;
             }
-            VoiceMgr()->ClearVoiceSprites();
+            GetVoiceMgr()->ClearVoiceSprites();
             break;
     }
 

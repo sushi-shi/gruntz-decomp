@@ -508,7 +508,7 @@ CRezItm* CVoiceMgr::SelectVoiceVariant(i32 voiceGroup, i32 variantIndex) {
     if (variant == NULL) {
         return NULL;
     }
-    return m_game->ResourceArchive()->GetRezFromPath(variant->GetSetString(), REZ_TAG_WAV);
+    return m_game->GetRezMgr()->GetRezFromPath(variant->GetSetString(), REZ_TAG_WAV);
 }
 
 RVA(0x0011c1a0, 0x46)
@@ -552,8 +552,7 @@ CSetList* CVoiceMgr::BuildVoiceGroup(i32 voiceGroup) {
                         static_cast<LPCTSTR>(soundName)
                     );
                 }
-                CRezItm* source =
-                    m_game->ResourceArchive()->GetRezFromPath(resourceName, REZ_TAG_WAV);
+                CRezItm* source = m_game->GetRezMgr()->GetRezFromPath(resourceName, REZ_TAG_WAV);
                 if (source != NULL) {
                     group->AddSetInfo(resourceName, 0);
                     key.Format("S%i", i);

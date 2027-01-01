@@ -165,7 +165,7 @@ b32 CGrunt::UpdateTimeBombz() {
         if ((g_gameReg->GetMapMgr()->CellFlagsAt(next.m_x, next.m_y) & IDX(CELL_FLAG_BREAKABLE))
             != 0) {
             RecycleCoords();
-            g_gameReg->GetTriggerMgr()->UseTool(
+            g_gameReg->GetGruntMgr()->UseTool(
                 m_playerIndex,
                 m_unitIndex,
                 TileCenterPixel(step.m_x),

@@ -234,7 +234,7 @@ b32 CPlay::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     }
 
     m_chatBox = new CGruntzChatBox;
-    if (!m_chatBox->Init(m_world, m_mgr->ChatLog())) {
+    if (!m_chatBox->Init(m_world, m_mgr->GetChatMgr())) {
         SAFE_DELETE(m_chatBox)
         return false;
     }
@@ -307,8 +307,8 @@ void CPlay::Term() {
     for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
         g_gameReg->GetPlayer(playerIndex).m_active = false;
     }
-    if (m_mgr && m_mgr->ChatLog()) {
-        m_mgr->ChatLog()->RemoveAll();
+    if (m_mgr && m_mgr->GetChatMgr()) {
+        m_mgr->GetChatMgr()->RemoveAll();
     }
     SAFE_DELETE(m_statusBar)
     SAFE_DELETE(m_chatBox)
@@ -360,15 +360,15 @@ b32 CPlay::OnEnter(i32 previousState) {
         if (previousState != GAMESTATE_HELP) {
             m_mgr->m_worldSounds->Restart();
         }
-        m_mgr->GetTriggerMgr()->DestroyAllAnims();
-        m_mgr->VoiceMgr()->StopAll();
+        m_mgr->GetGruntMgr()->DestroyAllAnims();
+        m_mgr->GetVoiceMgr()->StopAll();
     }
     return true;
 }
 
 RVA(0x000c8b80, 0x11b)
 b32 CPlay::OnExit(i32 nextState) {
-    m_mgr->VoiceMgr()->StopAll();
+    m_mgr->GetVoiceMgr()->StopAll();
     m_savedGameTimeMs = g_frameTime;
     if (m_returningToMenu) {
         PrepareReturnToMenu();
@@ -386,8 +386,8 @@ b32 CPlay::OnExit(i32 nextState) {
         textRect.top = 0;
         DrawTextToOverlaySurface(m_world, &text, &textRect, 120, true, 255, 255, 0, true);
         FadeSineToBuffer(80, 1000, 0, true);
-        if (m_mgr && m_mgr->GetTriggerMgr()) {
-            m_mgr->GetTriggerMgr()->RemoveAllGruntz(PLAYER_SLOT_ALL);
+        if (m_mgr && m_mgr->GetGruntMgr()) {
+            m_mgr->GetGruntMgr()->RemoveAllGruntz(PLAYER_SLOT_ALL);
         }
     }
     return true;
@@ -455,7 +455,7 @@ b32 CPlay::OnUpdate() {
 
         if (m_cursorId == IDX(CURSOR_FLAILINGGRUNT)) {
             if (m_carriedGruntVoiceTimer.Expired()) {
-                g_gameReg->VoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_SCARED, -1, true, -1, -1);
+                g_gameReg->GetVoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_SCARED, -1, true, -1, -1);
                 m_carriedGruntVoiceTimer.Start(CARRIED_GRUNT_VOICE_INTERVAL_MS);
             }
         }
@@ -518,7 +518,7 @@ b32 CPlay::OnUpdate() {
             m_minimap->Draw(m_world->GetDisplayBuffers()->GetBackBuffer(), &minimapRect);
         }
 
-        m_mgr->ChatLog()->Update(g_frameDelta);
+        m_mgr->GetChatMgr()->Update(g_frameDelta);
         CVirtPage* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
         if (backBuffer == NULL) {
             return false;
@@ -666,7 +666,7 @@ void CPlay::UpdateWorldFrame() {
     g_engineTimeMs = g_lastNow;
     g_engineFrameDelta = g_frameDelta;
     m_world->ChildGroup()->UpdateObjects(false);
-    m_mgr->GetTriggerMgr()->Update(g_frameDelta);
+    m_mgr->GetGruntMgr()->Update(g_frameDelta);
     if (g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
         g_gameReg->UpdateBattlez();
     }
@@ -704,7 +704,7 @@ i32 CPlay::UpdateLogic() {
             level->m_mainPlane->ActivateVisibleObjects();
         }
         m_world->ChildGroup()->UpdateObjects(false);
-        m_mgr->GetTriggerMgr()->Update(g_frameDelta);
+        m_mgr->GetGruntMgr()->Update(g_frameDelta);
         if (g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
             g_gameReg->UpdateBattlez();
         }
@@ -735,7 +735,7 @@ b32 CPlay::ProfileInputFrame() {
 
     u32 updateMs = timeGetTime();
     m_world->ChildGroup()->UpdateObjects(true);
-    m_mgr->GetTriggerMgr()->Update(g_frameDelta);
+    m_mgr->GetGruntMgr()->Update(g_frameDelta);
     m_statusBar->Update(g_frameDelta);
     updateMs = timeGetTime() - updateMs;
 
@@ -846,10 +846,10 @@ b32 CPlay::SetLevel(i32 level, i32) {
     }
 
     m_world->SoundRegistry()->StopAllStreams();
-    m_mgr->GetMidiManager()->ClearSequences();
+    m_mgr->GetMidiMgr()->ClearSequences();
     m_mgr->m_worldSounds->RemoveAll();
-    m_mgr->VoiceMgr()->StopAll();
-    m_mgr->VoiceMgr()->ClearVoiceSprites();
+    m_mgr->GetVoiceMgr()->StopAll();
+    m_mgr->GetVoiceMgr()->ClearVoiceSprites();
     m_mgr->EnsureStandardVideoMode(false);
 
     if (g_gameReg->GetGameMode() != GAMEMODE_MULTIPLAYER) {
@@ -894,7 +894,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     }
     g_resourceInstallActive = false;
     Cmd_ResetScroll();
-    g_gameReg->GetGameStats()->Reset();
+    g_gameReg->GetStatsMgr()->Reset();
     g_gameReg->GetCommandMgr()->m_pendingLocalCommands.RemoveAll();
     g_gameReg->GetCommandMgr()->RecycleQueuedCommands();
     g_frameTicks = 0;
@@ -1201,14 +1201,14 @@ b32 CPlay::SetLevel(i32 level, i32) {
     if (m_mgr->GetGameMode() == GAMEMODE_BATTLEZ) {
         m_mgr->SetupBattlez();
     }
-    m_mgr->GetSaveGame()->InitializeLevelSlot(&m_saveSlot, m_levelIndex, m_mgr);
+    m_mgr->GetSaveMgr()->InitializeLevelSlot(&m_saveSlot, m_levelIndex, m_mgr);
 
     CString key;
-    g_gameReg->GetTriggerMgr()->SetLocalWarlord(NULL);
+    g_gameReg->GetGruntMgr()->SetLocalWarlord(NULL);
     i32 stage = m_levelIndex - (m_levelIndex - 1) % QUESTLEVEL_PER_AREA;
     for (; stage < m_levelIndex; stage++) {
         key.Format("Level%i", stage);
-        g_gameReg->GetTriggerMgr()->AddWarpStoneFragment(
+        g_gameReg->GetGruntMgr()->AddWarpStoneFragment(
             static_cast<WarpStoneFragment>(g_buteMgr.GetInt("WarpStone", key))
         );
     }
@@ -1325,7 +1325,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
         m_loadingScreenVisible = false;
         m_mgr->RestoreVideoResolution();
     }
-    m_mgr->ChatLog()->RemoveAll();
+    m_mgr->GetChatMgr()->RemoveAll();
     return true;
 }
 
@@ -1355,15 +1355,15 @@ void CPlay::ClearLevelState() {
     if (m_mgr == NULL) {
         return;
     }
-    if (m_mgr->GetTriggerMgr() != NULL) {
-        m_mgr->GetTriggerMgr()->RemoveAllGruntz(PLAYER_SLOT_ALL);
+    if (m_mgr->GetGruntMgr() != NULL) {
+        m_mgr->GetGruntMgr()->RemoveAllGruntz(PLAYER_SLOT_ALL);
     }
     ForwardReady();
     m_world->SoundRegistry()->StopAllStreams();
-    m_mgr->GetMidiManager()->ClearSequences();
+    m_mgr->GetMidiMgr()->ClearSequences();
     m_mgr->m_worldSounds->RemoveAll();
-    m_mgr->VoiceMgr()->ClearVoiceSprites();
-    g_gameReg->GetTriggerMgr()->DestroyAllAnims();
+    m_mgr->GetVoiceMgr()->ClearVoiceSprites();
+    g_gameReg->GetGruntMgr()->DestroyAllAnims();
     m_world->GetLevel()->ReleaseChildren();
     (m_world->ChildGroup())->PruneList();
     if (m_statusBar != NULL) {
@@ -1376,13 +1376,13 @@ void CPlay::ClearLevelState() {
         m_levelTimer->Term();
     }
     m_cursorSnapSprite = NULL;
-    m_mgr->GetTriggerMgr()->CloseActionOptionsMenu();
-    CGruntMgr* triggerManager = m_mgr->GetTriggerMgr();
+    m_mgr->GetGruntMgr()->CloseActionOptionsMenu();
+    CGruntMgr* triggerManager = m_mgr->GetGruntMgr();
 
     triggerManager->m_collectedWarpStoneFragments.RemoveAll();
     triggerManager->m_levelWarpStoneCollected = false;
-    m_mgr->GetTriggerMgr()->m_puddles.RemoveAll();
-    m_mgr->GetTriggerMgr()->SetLocalWarlord(NULL);
+    m_mgr->GetGruntMgr()->m_puddles.RemoveAll();
+    m_mgr->GetGruntMgr()->SetLocalWarlord(NULL);
     (static_cast<CTransientDrawList*>(m_world->m_transientDrawList))->Clear();
     FreeStartMarkers();
     for (k = 0; k < 4; k++) {
@@ -1409,7 +1409,7 @@ void CPlay::ModeCleanup() {
         m_world->SoundRegistry()->ClearCues();
     }
     if (m_mgr) {
-        m_mgr->GetMidiManager()->ClearSequences();
+        m_mgr->GetMidiMgr()->ClearSequences();
 
         m_mgr->m_worldSounds->RemoveAll();
     }
@@ -1528,7 +1528,7 @@ b32 CPlay::OnChar(i32 charCode, long keyData) {
 
     if (m_mgr->GetFrameGate() == false) {
         if (m_chatBox->IsInputActive() != false) {
-            m_mgr->ChatLog()->OnChar(charCode, keyData);
+            m_mgr->GetChatMgr()->OnChar(charCode, keyData);
             return true;
         }
         if (charCode == ']') {
@@ -1581,7 +1581,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (vk == 'Y' || vk == VK_RETURN) {
                 if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
                     m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
-                    if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+                    if (g_gameReg->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                         g_gameReg->UpdateStats();
                     }
                     PostMessageA(
@@ -1605,7 +1605,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (vk == 'Q') {
                 if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
                     m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
-                    if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+                    if (g_gameReg->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                         g_gameReg->UpdateStats();
                     }
                     PostMessageA(
@@ -1623,7 +1623,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             }
             if (vk == 'R') {
                 if (m_mgr->GetGameMode() == GAMEMODE_QUESTZ
-                    && g_gameReg->GetTriggerMgr()->GetFinishState() != FINISH_STATE_VICTORY) {
+                    && g_gameReg->GetGruntMgr()->GetFinishState() != FINISH_STATE_VICTORY) {
                     g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
@@ -1636,7 +1636,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             }
             if (vk == 'N') {
                 if (m_mgr->GetGameMode() == GAMEMODE_QUESTZ
-                    && g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+                    && g_gameReg->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                     g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     g_gameReg->FinalizeLevelAndShowResults();
                 }
@@ -1666,7 +1666,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
 
     if (vk == VK_ESCAPE) {
-        m_mgr->GetTriggerMgr()->StopCameraTracking();
+        m_mgr->GetGruntMgr()->StopCameraTracking();
         if (m_chatBox->IsInputActive() != false) {
             ResetCursor();
             CGruntzChatBox* chatBox = m_chatBox;
@@ -1687,7 +1687,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     if (m_chatBox->IsInputActive() != false) {
         return true;
     }
-    if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
+    if (g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() == false) {
         return true;
     }
 
@@ -1759,12 +1759,12 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
 
     if (vk == 'Z') {
-        g_gameReg->GetTriggerMgr()->StopSelectedGruntz();
+        g_gameReg->GetGruntMgr()->StopSelectedGruntz();
         return true;
     }
 
     if (vk == 'C') {
-        g_gameReg->GetTriggerMgr()->CenterOnGroup(
+        g_gameReg->GetGruntMgr()->CenterOnGroup(
             g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)
         );
         return true;
@@ -1772,13 +1772,13 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
 
     if (vk == 'T') {
         ResetCursor();
-        g_gameReg->GetTriggerMgr()->ToggleToolTargeting();
+        g_gameReg->GetGruntMgr()->ToggleToolTargeting();
         return true;
     }
 
     if (vk == 'Y') {
         ResetCursor();
-        g_gameReg->GetTriggerMgr()->ToggleToyTargeting();
+        g_gameReg->GetGruntMgr()->ToggleToyTargeting();
         return true;
     }
 
@@ -1991,7 +1991,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (player == NULL) {
                 return true;
             }
-            if (g_gameReg->GetTriggerMgr()->m_unitCountByPlayer[g_curPlayer]
+            if (g_gameReg->GetGruntMgr()->m_unitCountByPlayer[g_curPlayer]
                 >= player->GetMaxGruntz()) {
                 return true;
             }
@@ -2014,7 +2014,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (::PtInRect(&viewport, m_cursorX, m_cursorY)) {
                 CPoint point =
                     m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
-                m_mgr->GetTriggerMgr()->AddGruntPuddle(point.x, point.y, 0, 0, true, 25);
+                m_mgr->GetGruntMgr()->AddGruntPuddle(point.x, point.y, 0, 0, true, 25);
             }
         }
 
@@ -2024,7 +2024,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             }
             CPoint point =
                 m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
-            g_gameReg->GetTriggerMgr()->SpawnExplosion(
+            g_gameReg->GetGruntMgr()->SpawnExplosion(
                 (point.x & ~TILE_MASK_PX) + TILE_HALF_PX,
                 (point.y & ~TILE_MASK_PX) + TILE_HALF_PX,
                 -1,
@@ -2039,7 +2039,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             }
             i32 playerIndex;
             i32 unitIndex;
-            if (m_mgr->GetTriggerMgr()->PickGruntAtScreenPoint(
+            if (m_mgr->GetGruntMgr()->PickGruntAtScreenPoint(
                     m_cursorX,
                     m_cursorY,
                     &playerIndex,
@@ -2049,7 +2049,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
                 == NULL) {
                 return true;
             }
-            m_mgr->GetTriggerMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_DROP, -1);
+            m_mgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_DROP, -1);
             return true;
         }
 
@@ -2176,7 +2176,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         }
     }
 
-    g_gameReg->GetTriggerMgr()->m_targetingCursorId = 0;
+    g_gameReg->GetGruntMgr()->m_targetingCursorId = 0;
     SetCursor(IDX(CURSOR_POINTER), false);
     if (m_statusBar->m_gameplayControlsDisabled != false) {
         return true;
@@ -2274,7 +2274,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
         return true;
     }
     if (m_levelOverlayOpen != false
-        || g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
+        || g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() == false) {
         return m_statusBar->OnLButtonDown(keyFlags, x, y);
     }
 
@@ -2305,7 +2305,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                 }
             }
             if (!placed) {
-                g_gameReg->VoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_BAD, -1, true, -1, -1);
+                g_gameReg->GetVoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_BAD, -1, true, -1, -1);
             }
             m_gruntPlacementActive = false;
             m_statusBar->FinishGruntPlacement(placed);
@@ -2326,7 +2326,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                     CPoint target = m_world->GetLevel()->ViewportToWorld(CPoint(x, y));
                     i32 playerIndex;
                     i32 unitIndex;
-                    if (g_gameReg->GetTriggerMgr()->PickGruntAtWorldPoint(
+                    if (g_gameReg->GetGruntMgr()->PickGruntAtWorldPoint(
                             target.x,
                             target.y,
                             &playerIndex,
@@ -2346,7 +2346,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                     box.right = target.x + 15;
                     box.bottom = target.y + 15;
                     RECT tileExtents = {0, 0, 0, 0};
-                    CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
+                    CGrunt* grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
                         target.x,
                         target.y,
                         &tileExtents,
@@ -2406,7 +2406,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
             i32 tileY = (worldY & ~TILE_MASK_PX) + TILE_HALF_PX;
             PickupType pickup = static_cast<PickupType>(m_cursorId - IDX(CURSOR_TOOL_FIRST));
             if (pickup <= PICKUP_EQUIPPABLE_LAST) {
-                g_gameReg->GetTriggerMgr()->HandleTargetSelection(
+                g_gameReg->GetGruntMgr()->HandleTargetSelection(
                     tileX,
                     tileY,
                     0,
@@ -2416,10 +2416,10 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                     true
                 );
             } else if (pickup >= PICKUP_TOYZ_FIRST && pickup <= PICKUP_TOYZ_LAST) {
-                g_gameReg->GetTriggerMgr()
+                g_gameReg->GetGruntMgr()
                     ->HandleTargetSelection(tileX, tileY, 0, 0, false, TARGET_SELECTION_TOY, true);
             }
-            g_gameReg->GetTriggerMgr()->m_targetingCursorId = 0;
+            g_gameReg->GetGruntMgr()->m_targetingCursorId = 0;
             SetCursor(IDX(CURSOR_POINTER), false);
             m_selectionAnchorX = x;
             m_selectionAnchorY = y;
@@ -2430,14 +2430,14 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
             m_selectionDragActive = true;
             return true;
         }
-        if (g_gameReg->GetTriggerMgr()->CheckActionOptions(worldX, worldY)) {
+        if (g_gameReg->GetGruntMgr()->CheckActionOptions(worldX, worldY)) {
             return true;
         }
 
         if (m_cursorId >= IDX(CURSOR_TOOL_FIRST)) {
-            CGrunt* selected = g_gameReg->GetTriggerMgr()->SoleSelectedGrunt();
+            CGrunt* selected = g_gameReg->GetGruntMgr()->SoleSelectedGrunt();
             if (selected != NULL && selected->IsEntranceCommitted() != false) {
-                g_gameReg->VoiceMgr()
+                g_gameReg->GetVoiceMgr()
                     ->PlayVoice(selected, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
             }
         }
@@ -2451,10 +2451,10 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
         i32 playerIndex;
         i32 unitIndex;
         CGrunt* grunt =
-            m_mgr->GetTriggerMgr()
+            m_mgr->GetGruntMgr()
                 ->PickGruntAtScreenPoint(x, y, &playerIndex, &unitIndex, IDX(PLAYER_SLOT_ALL));
         if (grunt != NULL) {
-            m_mgr->GetTriggerMgr()->SelectGrunt(
+            m_mgr->GetGruntMgr()->SelectGrunt(
                 playerIndex,
                 unitIndex,
                 g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5),
@@ -2488,7 +2488,7 @@ b32 CPlay::OnLButtonUp(u16 keyFlags, i32 x, i32 y) {
             m_minimap->OnLButtonUp(keyFlags, x, y);
         }
         if (m_selectionDragActive != false) {
-            m_mgr->GetTriggerMgr()->SelectGruntzInRect(
+            m_mgr->GetGruntMgr()->SelectGruntzInRect(
                 m_selectionRect,
                 g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)
             );
@@ -2512,7 +2512,7 @@ b32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
         return true;
     }
     if (m_levelOverlayOpen != false
-        || g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
+        || g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() == false) {
         return m_statusBar->OnLButtonDblClick(keyFlags, x, y);
     }
     if (m_gruntPlacementActive != false || m_pickupPlacementActive != false) {
@@ -2541,7 +2541,7 @@ b32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
     if (x >= viewport.left && x <= viewport.right && y >= viewport.top && y <= viewport.bottom) {
         i32 playerIndex;
         i32 unitIndex;
-        if (m_mgr->GetTriggerMgr()
+        if (m_mgr->GetGruntMgr()
                 ->PickGruntAtScreenPoint(x, y, &playerIndex, &unitIndex, IDX(PLAYER_SLOT_ALL))
             && g_curPlayer == playerIndex) {
             m_statusBar->ToggleSideTab(unitIndex);
@@ -2554,7 +2554,7 @@ b32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
         playerIndex = g_curPlayer;
         CPlayerSlot* player = &g_gameReg->GetPlayer(playerIndex);
         if (player == NULL
-            || g_gameReg->GetTriggerMgr()->m_unitCountByPlayer[playerIndex]
+            || g_gameReg->GetGruntMgr()->m_unitCountByPlayer[playerIndex]
                    >= player->GetMaxGruntz()) {
             return false;
         }
@@ -2621,7 +2621,7 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
     if (m_levelOverlayOpen != false) {
         return true;
     }
-    if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
+    if (g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() == false) {
         return true;
     }
 
@@ -2638,10 +2638,10 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
         i32 tab = m_statusBar->HitTestSideTabs(x, y);
         if (tab != -1) {
             m_statusBar->HideSideTab(tab);
-            m_mgr->GetTriggerMgr()->StopCameraTracking();
+            m_mgr->GetGruntMgr()->StopCameraTracking();
             return true;
         }
-        if (m_mgr->GetTriggerMgr()->m_selectedUnitIds.IsEmpty()) {
+        if (m_mgr->GetGruntMgr()->m_selectedUnitIds.IsEmpty()) {
             return true;
         }
         LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
@@ -2649,7 +2649,7 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
             CPoint point = m_world->GetLevel()->ViewportToWorld(CPoint(x, y));
             m_tileClick.m_x = (point.x & ~TILE_MASK_PX) + TILE_HALF_PX;
             m_tileClick.m_y = (point.y & ~TILE_MASK_PX) + TILE_HALF_PX;
-            CGruntMgr* gruntMgr = m_mgr->GetTriggerMgr();
+            CGruntMgr* gruntMgr = m_mgr->GetGruntMgr();
             if (gruntMgr->m_actionOptionsMenu != NULL
                 && gruntMgr->m_actionOptionsMenu->IsActive() != false) {
                 gruntMgr->CloseActionOptionsMenu();
@@ -2965,9 +2965,9 @@ b32 CPlay::OnNextLevel() {
         m_returningToMenu = true;
 
         m_world->SoundRegistry()->StopAllStreams();
-        m_mgr->GetMidiManager()->ClearSequences();
+        m_mgr->GetMidiMgr()->ClearSequences();
         m_mgr->m_worldSounds->RemoveAll();
-        m_mgr->VoiceMgr()->ClearVoiceSprites();
+        m_mgr->GetVoiceMgr()->ClearVoiceSprites();
         PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
         return true;
     }
@@ -3083,7 +3083,7 @@ i32 CPlay::CountObjectsByCategory(WwdObjectType category) {
 RVA(0x000d00a0, 0x5a)
 void CPlay::DisplayChatMessages(HDC dc) {
     CRect viewport(m_world->GetLevel()->GetViewportRect());
-    m_mgr->ChatLog()->DrawMessages(8, dc, &viewport, DT_WORDBREAK);
+    m_mgr->GetChatMgr()->DrawMessages(8, dc, &viewport, DT_WORDBREAK);
 }
 
 RVA(0x000d0120, 0x65c)
@@ -3124,7 +3124,7 @@ b32 CPlay::SetCursor(i32 cursorId, b32 targetValid) {
         m_cursorOffset.m_y = 0;
         m_gruntPlacementActive = true;
         m_cursorTargetValid = false;
-        g_gameReg->VoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_SCARED, -1, true, -1, -1);
+        g_gameReg->GetVoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_SCARED, -1, true, -1, -1);
         m_carriedGruntVoiceTimer.Start(CARRIED_GRUNT_VOICE_INTERVAL_MS);
     } else {
         if (cursorId < IDX(CURSOR_TOOL_FIRST)) {
@@ -3507,7 +3507,7 @@ b32 CPlay::HandleDragMove(i32 keyFlags, i32 x, i32 y) {
                 }
             }
             CPoint point = m_world->GetLevel()->ViewportToWorld(CPoint(x, y));
-            m_mgr->GetTriggerMgr()->OnMouseMove(point.x, point.y);
+            m_mgr->GetGruntMgr()->OnMouseMove(point.x, point.y);
             return true;
         }
         if (m_cursorSnapSprite != NULL) {
@@ -3531,7 +3531,7 @@ b32 CPlay::HandleDragMove(i32 keyFlags, i32 x, i32 y) {
         m_selectionRect.bottom = min(m_cursorY, viewport.bottom);
         m_selectionRect.bottom = max(m_selectionRect.bottom, m_selectionAnchorY);
     }
-    if (m_cursorTargetValid != false && m_mgr->GetTriggerMgr()->IsTargeting() == false) {
+    if (m_cursorTargetValid != false && m_mgr->GetGruntMgr()->IsTargeting() == false) {
         ResetCursor();
     }
     return true;
@@ -3786,7 +3786,7 @@ b32 CPlay::ProcessGruntzCommand(
     switch (commandKind) {
         case PLAYERCMD_PLACE_GRUNT: {
             i32 currentPlayer = g_curPlayer;
-            if (m_mgr->GetTriggerMgr()->AddGrunt(
+            if (m_mgr->GetGruntMgr()->AddGrunt(
                     playerIndex,
                     targetXOrPlayerIndex,
                     targetYOrUnitIndex,
@@ -3806,17 +3806,17 @@ b32 CPlay::ProcessGruntzCommand(
                 return false;
             }
             if (playerIndex == currentPlayer) {
-                g_gameReg->GetTriggerMgr()->DeselectAllGruntz();
+                g_gameReg->GetGruntMgr()->DeselectAllGruntz();
             }
             return true;
         }
 
         case PLAYERCMD_MOVE: {
-            CGrunt* grunt = m_mgr->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             if (grunt != NULL && grunt->IsEntranceCommitted() != false) {
                 grunt->ClearGruntActionTarget();
             }
-            if (!m_mgr->GetTriggerMgr()->MoveUnitTo(
+            if (!m_mgr->GetGruntMgr()->MoveUnitTo(
                     playerIndex,
                     unitIndex,
                     targetXOrPlayerIndex,
@@ -3827,7 +3827,7 @@ b32 CPlay::ProcessGruntzCommand(
                     || grunt->IsEntranceCommitted() == false) {
                     return false;
                 }
-                g_gameReg->VoiceMgr()
+                g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
@@ -3835,13 +3835,13 @@ b32 CPlay::ProcessGruntzCommand(
                 || grunt->IsEntranceCommitted() == false) {
                 return true;
             }
-            g_gameReg->VoiceMgr()
+            g_gameReg->GetVoiceMgr()
                 ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
             return true;
         }
 
         case PLAYERCMD_GUARD_BEGIN: {
-            CGrunt* grunt = m_mgr->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             if (grunt != NULL) {
                 if (grunt->IsGuarding() != true) {
                     BEGIN_GUARD(grunt);
@@ -3852,7 +3852,7 @@ b32 CPlay::ProcessGruntzCommand(
         }
 
         case PLAYERCMD_GUARD_END: {
-            CGrunt* grunt = m_mgr->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             if (grunt != NULL && grunt->IsGuarding() != false) {
                 END_GUARD(grunt);
             }
@@ -3862,7 +3862,7 @@ b32 CPlay::ProcessGruntzCommand(
         case PLAYERCMD_USE_TOOL_AT_POINT: {
             i32 player = playerIndex;
             i32 unit = unitIndex;
-            CGrunt* grunt = m_mgr->GetTriggerMgr()->UnitAt(player, unit);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unit);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
                 return false;
             }
@@ -3871,7 +3871,7 @@ b32 CPlay::ProcessGruntzCommand(
             }
             i32 targetPlayerIndex;
             i32 targetUnitIndex;
-            CGrunt* target = m_mgr->GetTriggerMgr()->PickGruntAtWorldPoint(
+            CGrunt* target = m_mgr->GetGruntMgr()->PickGruntAtWorldPoint(
                 targetXOrPlayerIndex,
                 targetYOrUnitIndex,
                 &targetPlayerIndex,
@@ -3888,18 +3888,18 @@ b32 CPlay::ProcessGruntzCommand(
             } else {
                 grunt->ClearGruntActionTarget();
             }
-            i32 result = m_mgr->GetTriggerMgr()
+            i32 result = m_mgr->GetGruntMgr()
                              ->UseTool(player, unit, targetXOrPlayerIndex, targetYOrUnitIndex);
             if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
                 }
-                g_gameReg->VoiceMgr()
+                g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
-                if (!m_mgr->GetTriggerMgr()->MoveUnitTo(
+                if (!m_mgr->GetGruntMgr()->MoveUnitTo(
                         player,
                         unit,
                         targetXOrPlayerIndex,
@@ -3909,21 +3909,21 @@ b32 CPlay::ProcessGruntzCommand(
                     if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                         return false;
                     }
-                    g_gameReg->VoiceMgr()
+                    g_gameReg->GetVoiceMgr()
                         ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     return false;
                 }
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return true;
                 }
-                g_gameReg->VoiceMgr()
+                g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
                 return true;
             }
             if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                 return true;
             }
-            g_gameReg->VoiceMgr()
+            g_gameReg->GetVoiceMgr()
                 ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
             return true;
         }
@@ -3931,7 +3931,7 @@ b32 CPlay::ProcessGruntzCommand(
         case PLAYERCMD_USE_TOOL_ON_GRUNT: {
             i32 player = playerIndex;
             i32 unit = unitIndex;
-            CGrunt* grunt = m_mgr->GetTriggerMgr()->UnitAt(player, unit);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unit);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
                 return false;
             }
@@ -3940,7 +3940,7 @@ b32 CPlay::ProcessGruntzCommand(
             }
             i32 targetPlayerIndex = targetXOrPlayerIndex;
             i32 targetUnitIndex = targetYOrUnitIndex;
-            CGrunt* target = m_mgr->GetTriggerMgr()->UnitAt(targetPlayerIndex, targetUnitIndex);
+            CGrunt* target = m_mgr->GetGruntMgr()->UnitAt(targetPlayerIndex, targetUnitIndex);
             if (target == NULL || grunt->IsBusy() != false) {
                 grunt->ClearGruntActionTarget();
                 return false;
@@ -3948,22 +3948,22 @@ b32 CPlay::ProcessGruntzCommand(
             i32 targetX = target->GetSpriteObject()->m_screenX;
             i32 targetY = target->GetSpriteObject()->m_screenY;
             grunt->SetGruntActionTarget(targetPlayerIndex, targetUnitIndex, targetX, targetY);
-            i32 result = m_mgr->GetTriggerMgr()->UseTool(player, unit, targetX, targetY);
+            i32 result = m_mgr->GetGruntMgr()->UseTool(player, unit, targetX, targetY);
             if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
                 }
-                g_gameReg->VoiceMgr()
+                g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
-                if (!m_mgr->GetTriggerMgr()
+                if (!m_mgr->GetGruntMgr()
                          ->MoveUnitTo(player, unit, targetX, targetY, ARRIVAL_ACTION_USE_TOOL)) {
                     if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                         return false;
                     }
-                    g_gameReg->VoiceMgr()
+                    g_gameReg->GetVoiceMgr()
                         ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     return false;
                 }
@@ -3971,7 +3971,7 @@ b32 CPlay::ProcessGruntzCommand(
                     || grunt->IsEntranceCommitted() == false) {
                     return true;
                 }
-                g_gameReg->VoiceMgr()
+                g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
                 return true;
             }
@@ -3979,7 +3979,7 @@ b32 CPlay::ProcessGruntzCommand(
                 || grunt->IsEntranceCommitted() == false) {
                 return true;
             }
-            g_gameReg->VoiceMgr()
+            g_gameReg->GetVoiceMgr()
                 ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
             return true;
         }
@@ -3987,7 +3987,7 @@ b32 CPlay::ProcessGruntzCommand(
         case PLAYERCMD_USE_TOY_AT_POINT: {
             i32 player = playerIndex;
             i32 unit = unitIndex;
-            CGrunt* grunt = m_mgr->GetTriggerMgr()->UnitAt(player, unit);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unit);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false
                 || grunt->IsBusy() != false) {
                 return false;
@@ -3997,7 +3997,7 @@ b32 CPlay::ProcessGruntzCommand(
             }
             i32 targetPlayerIndex;
             i32 targetUnitIndex;
-            CGrunt* target = m_mgr->GetTriggerMgr()->PickGruntAtWorldPoint(
+            CGrunt* target = m_mgr->GetGruntMgr()->PickGruntAtWorldPoint(
                 targetXOrPlayerIndex,
                 targetYOrUnitIndex,
                 &targetPlayerIndex,
@@ -4014,18 +4014,18 @@ b32 CPlay::ProcessGruntzCommand(
             } else {
                 grunt->ClearGruntActionTarget();
             }
-            i32 result = m_mgr->GetTriggerMgr()
+            i32 result = m_mgr->GetGruntMgr()
                              ->UseToy(player, unit, targetXOrPlayerIndex, targetYOrUnitIndex);
             if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
                 }
-                g_gameReg->VoiceMgr()
+                g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
-                if (!m_mgr->GetTriggerMgr()->MoveUnitTo(
+                if (!m_mgr->GetGruntMgr()->MoveUnitTo(
                         player,
                         unit,
                         targetXOrPlayerIndex,
@@ -4035,21 +4035,21 @@ b32 CPlay::ProcessGruntzCommand(
                     if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                         return false;
                     }
-                    g_gameReg->VoiceMgr()
+                    g_gameReg->GetVoiceMgr()
                         ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     return false;
                 }
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return true;
                 }
-                g_gameReg->VoiceMgr()
+                g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
                 return true;
             }
             if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                 return true;
             }
-            g_gameReg->VoiceMgr()
+            g_gameReg->GetVoiceMgr()
                 ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
             return true;
         }
@@ -4057,7 +4057,7 @@ b32 CPlay::ProcessGruntzCommand(
         case PLAYERCMD_USE_TOY_ON_GRUNT: {
             i32 player = playerIndex;
             i32 unit = unitIndex;
-            CGrunt* grunt = m_mgr->GetTriggerMgr()->UnitAt(player, unit);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unit);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false
                 || grunt->IsBusy() != false) {
                 return false;
@@ -4067,7 +4067,7 @@ b32 CPlay::ProcessGruntzCommand(
             }
             i32 targetPlayerIndex = targetXOrPlayerIndex;
             i32 targetUnitIndex = targetYOrUnitIndex;
-            CGrunt* target = m_mgr->GetTriggerMgr()->UnitAt(targetPlayerIndex, targetUnitIndex);
+            CGrunt* target = m_mgr->GetGruntMgr()->UnitAt(targetPlayerIndex, targetUnitIndex);
             if (target == NULL || grunt->IsBusy() != false) {
                 grunt->ClearGruntActionTarget();
                 return false;
@@ -4075,22 +4075,22 @@ b32 CPlay::ProcessGruntzCommand(
             i32 targetX = target->GetSpriteObject()->m_screenX;
             i32 targetY = target->GetSpriteObject()->m_screenY;
             grunt->SetGruntActionTarget(targetPlayerIndex, targetUnitIndex, targetX, targetY);
-            i32 result = m_mgr->GetTriggerMgr()->UseToy(player, unit, targetX, targetY);
+            i32 result = m_mgr->GetGruntMgr()->UseToy(player, unit, targetX, targetY);
             if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
                 }
-                g_gameReg->VoiceMgr()
+                g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
-                if (!m_mgr->GetTriggerMgr()
+                if (!m_mgr->GetGruntMgr()
                          ->MoveUnitTo(player, unit, targetX, targetY, ARRIVAL_ACTION_USE_TOY)) {
                     if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                         return false;
                     }
-                    g_gameReg->VoiceMgr()
+                    g_gameReg->GetVoiceMgr()
                         ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     return false;
                 }
@@ -4098,7 +4098,7 @@ b32 CPlay::ProcessGruntzCommand(
                     || grunt->IsEntranceCommitted() == false) {
                     return true;
                 }
-                g_gameReg->VoiceMgr()
+                g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
                 return true;
             }
@@ -4106,7 +4106,7 @@ b32 CPlay::ProcessGruntzCommand(
                 || grunt->IsEntranceCommitted() == false) {
                 return true;
             }
-            g_gameReg->VoiceMgr()
+            g_gameReg->GetVoiceMgr()
                 ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
             return true;
         }
@@ -4115,14 +4115,14 @@ b32 CPlay::ProcessGruntzCommand(
             if (playerIndex == g_curPlayer) {
                 m_playerCommandPending = false;
             }
-            CGrunt* grunt = m_mgr->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             if (grunt != NULL && grunt->IsEntranceCommitted() != false
                 && grunt->IsGuarding() != false) {
                 END_GUARD(grunt);
             }
             b32 consumed = false;
             b32 countStats = g_gameReg->GetGameMode() != GAMEMODE_QUESTZ;
-            b32 taken = m_mgr->GetTriggerMgr()->GivePickup(
+            b32 taken = m_mgr->GetGruntMgr()->GivePickup(
                 playerIndex,
                 unitIndex,
                 static_cast<PickupType>(pickupType),
@@ -4132,7 +4132,7 @@ b32 CPlay::ProcessGruntzCommand(
             );
             if (taken) {
                 if (playerIndex == g_curPlayer) {
-                    m_mgr->GetTriggerMgr()->SelectGrunt(playerIndex, unitIndex, false, false);
+                    m_mgr->GetGruntMgr()->SelectGrunt(playerIndex, unitIndex, false, false);
                 }
                 consumed = true;
             }
@@ -4145,7 +4145,7 @@ b32 CPlay::ProcessGruntzCommand(
         }
 
         case PLAYERCMD_STOP: {
-            CGrunt* grunt = m_mgr->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false
                 || grunt->IsBusy() != false) {
                 return false;
@@ -4182,7 +4182,7 @@ b32 CPlay::AddGruntz() {
         LogicRecordDispatchFn dispatch = logicRecord->GetDispatch();
         if (dispatch == GruntStartingPoint) {
             DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, x, y)
-            i32 unitIndex = m_mgr->GetTriggerMgr()->AddGrunt(
+            i32 unitIndex = m_mgr->GetGruntMgr()->AddGrunt(
                 object->GetSmarts(),
                 x,
                 y,
@@ -4375,7 +4375,7 @@ b32 CPlay::AddObjects() {
                     object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 case TILEKIND_SECRET_SWITCH:
-                    g_gameReg->GetGameStats()->AddAvailableSecret();
+                    g_gameReg->GetStatsMgr()->AddAvailableSecret();
                     // fall through
                 case TILEKIND_SECRET_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
@@ -4765,7 +4765,7 @@ b32 CPlay::AddObjects() {
                 return false;
             }
         } else if (dispatch == GruntPuddle) {
-            m_mgr->GetTriggerMgr()->AddGruntPuddle(object, false);
+            m_mgr->GetGruntMgr()->AddGruntPuddle(object, false);
         } else if (dispatch == GuardPoint) {
             i32 centerX = object->GetScreenX() >> TILE_SHIFT_PX;
             i32 centerY = object->GetScreenY() >> TILE_SHIFT_PX;
@@ -4930,7 +4930,7 @@ b32 CPlay::AddEnemyGruntz() {
             continue;
         }
         DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, x, y)
-        if (m_mgr->GetTriggerMgr()->AddGrunt(
+        if (m_mgr->GetGruntMgr()->AddGrunt(
                 object->GetSmarts(),
                 x,
                 y,
@@ -4990,9 +4990,9 @@ b32 CPlay::OnStatusBarMove(i32 dock, i32) {
         }
     }
 
-    if (m_mgr->GetTriggerMgr()->m_cameraSprite != NULL) {
-        m_mgr->GetTriggerMgr()->ClearCameraSprite();
-        m_mgr->GetTriggerMgr()->AddCameraSprite();
+    if (m_mgr->GetGruntMgr()->m_cameraSprite != NULL) {
+        m_mgr->GetGruntMgr()->ClearCameraSprite();
+        m_mgr->GetGruntMgr()->AddCameraSprite();
     }
     return true;
 }
@@ -5028,7 +5028,7 @@ RVA_COMPGEN(0x000d5e80, 0x5b, ??1CImage@@UAE@XZ)
 
 RVA(0x000d5f00, 0x69)
 b32 CPlay::SetCameraPosition(i32 worldX, i32 worldY) {
-    m_mgr->GetTriggerMgr()->StopCameraTracking();
+    m_mgr->GetGruntMgr()->StopCameraTracking();
     m_mgr->World()->GetLevel()->m_mainPlane->SetScrollPosition(worldX, worldY);
     return true;
 }
@@ -5038,7 +5038,7 @@ b32 CPlay::FindStartPointAt(i32 x, i32 y, i32* outX, i32* outY) {
     i32 playerIndex = g_curPlayer;
     CPlayerSlot* player = &g_gameReg->GetPlayer(playerIndex);
     if (player != NULL
-        && g_gameReg->GetTriggerMgr()->m_unitCountByPlayer[playerIndex] < player->GetMaxGruntz()) {
+        && g_gameReg->GetGruntMgr()->m_unitCountByPlayer[playerIndex] < player->GetMaxGruntz()) {
         for (i32 i = 0; i < StartMarkerCount(); i++) {
             Coord* marker = StartMarkerAt(i);
             if (marker != NULL) {
@@ -5068,28 +5068,28 @@ b32 CPlay::StartLevelPlay() {
         m_introMusicTimer.Start(INTRO_MUSIC_DURATION_MS);
         wsprintfA(sequenceName, "INTRO%d", GetMidi());
         if (g_gameReg->IsMusicEnabled() != false) {
-            m_mgr->GetMidiManager()->PlaySequence(sequenceName, false);
+            m_mgr->GetMidiMgr()->PlaySequence(sequenceName, false);
         }
         m_introMusicComplete = false;
     } else {
         wsprintfA(sequenceName, "AMBIENT%d", GetMidi());
-        m_mgr->GetMidiManager()->SelectSequence(sequenceName);
-        m_mgr->GetMidiManager()->SetCurrentLooping(true);
+        m_mgr->GetMidiMgr()->SelectSequence(sequenceName);
+        m_mgr->GetMidiMgr()->SetCurrentLooping(true);
         if (g_gameReg->IsMusicEnabled() != false && g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
-            m_mgr->GetMidiManager()->PlaySequence(sequenceName, true);
+            m_mgr->GetMidiMgr()->PlaySequence(sequenceName, true);
         }
         m_introMusicTimer.Clear();
         m_introMusicComplete = true;
     }
     if (m_mgr->GetGameMode() == GAMEMODE_QUESTZ) {
         if (g_gameReg->m_strWorldFile.IsEmpty()) {
-            m_mgr->GetGameStats()->UpdateLevelStats(m_levelIndex, true);
+            m_mgr->GetStatsMgr()->UpdateLevelStats(m_levelIndex, true);
             if (g_gameReg->GetCheatMgr()->HasUsedCheats() == false) {
                 if (m_levelIndex > IDX(QUESTLEVEL_LAST) || m_levelIndex == IDX(QUESTLEVEL_FIRST)) {
-                    g_gameReg->GetSaveGame()->UpdateLastLevel(CurrentQuestLevel());
+                    g_gameReg->GetSaveMgr()->UpdateLastLevel(CurrentQuestLevel());
                 }
             }
-            g_gameReg->GetSaveGame()->Save(NULL, IDS_SAVING_GAME);
+            g_gameReg->GetSaveMgr()->Save(NULL, IDS_SAVING_GAME);
         }
         CGameLevel* level = m_mgr->World()->GetLevel();
         SetCameraPosition(level->m_header.m_startX, level->m_header.m_startY);
@@ -5116,7 +5116,7 @@ b32 CPlay::StartLevelPlay() {
     if (m_levelTimer != NULL) {
         m_levelTimer->Start();
     }
-    CGruntMgr* gruntMgr = m_mgr->GetTriggerMgr();
+    CGruntMgr* gruntMgr = m_mgr->GetGruntMgr();
     gruntMgr->m_countdownActive = true;
     gruntMgr->m_finishState = FINISH_STATE_ACTIVE;
     gruntMgr->m_targetingCursorId = 0;
@@ -5338,14 +5338,14 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                                          : pickup;
                 if (carried >= PICKUP_EQUIPPABLE_FIRST && carried <= PICKUP_EQUIPPABLE_LAST
                     && carried != PICKUP_WARPSTONE) {
-                    m_mgr->GetGameStats()->m_toolzAvailable++;
+                    m_mgr->GetStatsMgr()->m_toolzAvailable++;
                 } else if (carried >= PICKUP_TOYZ_FIRST && carried <= PICKUP_TOYZ_LAST) {
-                    m_mgr->GetGameStats()->m_toyzAvailable++;
+                    m_mgr->GetStatsMgr()->m_toyzAvailable++;
                 } else if (carried >= PICKUP_TIMEDPOWERUP_FIRST
                            && carried <= PICKUP_TIMEDPOWERUP_LAST) {
-                    m_mgr->GetGameStats()->m_powerupzAvailable++;
+                    m_mgr->GetStatsMgr()->m_powerupzAvailable++;
                 } else if (carried == PICKUP_COIN) {
-                    m_mgr->GetGameStats()->m_coinsAvailable++;
+                    m_mgr->GetStatsMgr()->m_coinsAvailable++;
                 }
                 PickupType item = static_cast<PickupType>(object->GetSmarts());
                 if (item <= PICKUP_TOYZ_LAST) {
@@ -5396,14 +5396,14 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                                          : powerup;
                 if (carried >= PICKUP_EQUIPPABLE_FIRST && carried <= PICKUP_EQUIPPABLE_LAST
                     && carried != PICKUP_WARPSTONE) {
-                    m_mgr->GetGameStats()->m_toolzAvailable++;
+                    m_mgr->GetStatsMgr()->m_toolzAvailable++;
                 } else if (carried >= PICKUP_TOYZ_FIRST && carried <= PICKUP_TOYZ_LAST) {
-                    m_mgr->GetGameStats()->m_toyzAvailable++;
+                    m_mgr->GetStatsMgr()->m_toyzAvailable++;
                 } else if (carried >= PICKUP_TIMEDPOWERUP_FIRST
                            && carried <= PICKUP_TIMEDPOWERUP_LAST) {
-                    m_mgr->GetGameStats()->m_powerupzAvailable++;
+                    m_mgr->GetStatsMgr()->m_powerupzAvailable++;
                 } else if (carried == PICKUP_COIN) {
-                    m_mgr->GetGameStats()->m_coinsAvailable++;
+                    m_mgr->GetStatsMgr()->m_coinsAvailable++;
                 }
                 PickupType item = static_cast<PickupType>(object->GetPowerup());
                 if (item <= PICKUP_TOYZ_LAST) {
@@ -5630,7 +5630,7 @@ b32 CPlay::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             char sequenceName[64];
             wsprintfA(sequenceName, "AMBIENT%d", GetMidi());
             if (g_gameReg->IsMusicEnabled()) {
-                m_mgr->GetMidiManager()->PlaySequence(sequenceName, true);
+                m_mgr->GetMidiMgr()->PlaySequence(sequenceName, true);
             }
             m_introMusicComplete = true;
             break;
@@ -5884,11 +5884,11 @@ b32 CPlay::Load(CArchiver* ar) {
 RVA(0x000d88f0, 0x44)
 void CPlay::StartCurseMidi() {
     if (m_savedMusicSequence == NULL) {
-        m_savedMusicSequence = m_mgr->GetMidiManager()->m_currentSequence;
-        m_mgr->GetMidiManager()->PauseCurrent();
+        m_savedMusicSequence = m_mgr->GetMidiMgr()->m_currentSequence;
+        m_mgr->GetMidiMgr()->PauseCurrent();
     }
     if (g_gameReg->IsMusicEnabled() != false) {
-        m_mgr->GetMidiManager()->PlaySequence("CURSE", false);
+        m_mgr->GetMidiMgr()->PlaySequence("CURSE", false);
     }
 }
 
@@ -5897,10 +5897,10 @@ void CPlay::StopCurseMidi() {
     if (m_tinyViewportCurseActive == false && m_darknessCurseActive == false
         && m_monitorCurseActive == false && m_randomColorsCurseActive == false
         && m_savedMusicSequence != NULL) {
-        m_mgr->GetMidiManager()->EndCurrent();
-        m_mgr->GetMidiManager()->m_currentSequence = m_savedMusicSequence;
+        m_mgr->GetMidiMgr()->EndCurrent();
+        m_mgr->GetMidiMgr()->m_currentSequence = m_savedMusicSequence;
         if (g_gameReg->IsMusicEnabled() != false) {
-            m_mgr->GetMidiManager()->RestartCurrent(true);
+            m_mgr->GetMidiMgr()->RestartCurrent(true);
         }
         m_savedMusicSequence = NULL;
     }
@@ -5956,7 +5956,7 @@ b32 CPlay::DoRandomColors(b32 active) {
     } else {
         m_randomColorsCurseActive = false;
         StopCurseMidi();
-        g_gameReg->GetTriggerMgr()->DoRandomColors(-1, false);
+        g_gameReg->GetGruntMgr()->DoRandomColors(-1, false);
     }
     m_randomColorsCurseTimer.Start(CURSE_DURATION_MS);
     return true;
@@ -6480,10 +6480,10 @@ b32 CPlay::ResetCursor() {
         SelectCursor(IDX(CURSOR_POINTER));
         changed = true;
     }
-    if (g_gameReg->GetTriggerMgr()->IsTargeting() != false) {
+    if (g_gameReg->GetGruntMgr()->IsTargeting() != false) {
         changed = true;
     }
-    g_gameReg->GetTriggerMgr()->m_targetingCursorId = 0;
+    g_gameReg->GetGruntMgr()->m_targetingCursorId = 0;
     SetCursor(IDX(CURSOR_POINTER), false);
     return changed;
 }
@@ -6494,7 +6494,7 @@ b32 CPlay::CanQuickSave() {
         && m_defeatCountdownActive == false && m_statusBar->m_layoutLocked == false
         && m_statusBar->m_levelOverlayActive == false
         && m_statusBar->m_quitConfirmationActive == false && g_gameReg->GetFrameGate() == false
-        && g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() != false) {
+        && g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() != false) {
         return true;
     }
     return false;
@@ -6503,7 +6503,7 @@ b32 CPlay::CanQuickSave() {
 RVA(0x000da440, 0x60)
 b32 CPlay::FinishSelectionDrag() {
     if (m_selectionDragActive != false) {
-        m_mgr->GetTriggerMgr()->SelectGruntzInRect(
+        m_mgr->GetGruntMgr()->SelectGruntzInRect(
             m_selectionRect,
             g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)
         );

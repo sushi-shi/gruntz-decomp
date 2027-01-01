@@ -87,8 +87,7 @@ b32 CCreditsState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousSta
         if (creditsEntry) {
             u8* creditsData = creditsEntry->Load();
             if (creditsData) {
-                m_mgr->GetMidiManager()
-                    ->LoadBuffer(creditsData, creditsEntry->GetSize(), "CREDITZ");
+                m_mgr->GetMidiMgr()->LoadBuffer(creditsData, creditsEntry->GetSize(), "CREDITZ");
             }
         }
     }
@@ -98,8 +97,7 @@ b32 CCreditsState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousSta
         if (monolithEntry) {
             u8* monolithData = monolithEntry->Load();
             if (monolithData) {
-                m_mgr->GetMidiManager()
-                    ->LoadBuffer(monolithData, monolithEntry->GetSize(), "MONOLITH");
+                m_mgr->GetMidiMgr()->LoadBuffer(monolithData, monolithEntry->GetSize(), "MONOLITH");
             }
         }
     }
@@ -149,9 +147,9 @@ b32 CCreditsState::OnEnter(i32 previousState) {
 
 RVA(0x00039160, 0x46)
 b32 CCreditsState::OnExit(i32 nextState) {
-    GetGameManager()->GetMidiManager()->EndCurrent();
-    GetGameManager()->GetMidiManager()->ClearSequences();
-    m_stateResources = ResourceArchive()->GetDirFromPath("STATEZ_ATTRACT");
+    GetGameManager()->GetMidiMgr()->EndCurrent();
+    GetGameManager()->GetMidiMgr()->ClearSequences();
+    m_stateResources = GetRezMgr()->GetDirFromPath("STATEZ_ATTRACT");
     LoadAndPresentTitlePage("TITLE", 0, 0, 1, 0);
     return true;
 }
@@ -206,13 +204,12 @@ b32 CCreditsState::OnUpdate() {
     buffers->GetBackBuffer()->Copy(buffers->GetOverlayBuffer());
 
     if (!m_musicStarted && GetGameManager()->IsMusicEnabled()) {
-        GetGameManager()->GetMidiManager()->PlaySequence("CREDITZ", true);
+        GetGameManager()->GetMidiMgr()->PlaySequence("CREDITZ", true);
         m_musicStarted = true;
     }
 
     if (m_fxEnabled) {
-        MidiSequence* monolithSequence =
-            GetGameManager()->GetMidiManager()->FindSequence("MONOLITH");
+        MidiSequence* monolithSequence = GetGameManager()->GetMidiMgr()->FindSequence("MONOLITH");
         if (monolithSequence && !monolithSequence->IsPlaying()) {
             LoadCreditzAssets();
         }
@@ -464,26 +461,26 @@ void CCreditsState::LoadCreditzAssets() {
     if (m_fxEnabled) {
         m_flashTimer = 0;
         m_fadeCountdown = 3000;
-        MidiSequence* creditsSequence = m_mgr->GetMidiManager()->FindSequence("CREDITZ");
+        MidiSequence* creditsSequence = m_mgr->GetMidiMgr()->FindSequence("CREDITZ");
         if (creditsSequence != NULL && creditsSequence->IsPlaying()) {
             creditsSequence->Pause();
         }
-        MidiSequence* monolithSequence = m_mgr->GetMidiManager()->FindSequence("MONOLITH");
+        MidiSequence* monolithSequence = m_mgr->GetMidiMgr()->FindSequence("MONOLITH");
         if (monolithSequence != NULL) {
-            g_gameReg->GetMidiManager()->m_currentSequence = monolithSequence;
-            g_gameReg->GetMidiManager()->RestartCurrent(false);
+            g_gameReg->GetMidiMgr()->m_currentSequence = monolithSequence;
+            g_gameReg->GetMidiMgr()->RestartCurrent(false);
         }
     } else {
         m_fadeCountdown = 0;
-        MidiSequence* currentSequence = m_mgr->GetMidiManager()->m_currentSequence;
-        MidiSequence* monolithSequence = g_gameReg->GetMidiManager()->FindSequence("MONOLITH");
+        MidiSequence* currentSequence = m_mgr->GetMidiMgr()->m_currentSequence;
+        MidiSequence* monolithSequence = g_gameReg->GetMidiMgr()->FindSequence("MONOLITH");
         if (currentSequence == monolithSequence && monolithSequence != NULL
             && monolithSequence->IsPlaying()) {
             monolithSequence->End();
         }
-        MidiSequence* creditsSequence = m_mgr->GetMidiManager()->FindSequence("CREDITZ");
+        MidiSequence* creditsSequence = m_mgr->GetMidiMgr()->FindSequence("CREDITZ");
         if (creditsSequence != NULL && currentSequence != creditsSequence) {
-            m_mgr->GetMidiManager()->m_currentSequence = creditsSequence;
+            m_mgr->GetMidiMgr()->m_currentSequence = creditsSequence;
             if (!creditsSequence->IsPlaying()) {
                 creditsSequence->Resume(0);
             }

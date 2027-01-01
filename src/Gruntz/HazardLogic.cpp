@@ -195,11 +195,11 @@ i32 CRollingBall::Idle() {
 
     if (m_fallLatch == false) {
         if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
-            g_gameReg->GetTriggerMgr()->m_rollingballWanted = true;
+            g_gameReg->GetGruntMgr()->m_rollingballWanted = true;
         }
         i32 playerIndex;
         i32 unitIndex;
-        if (g_gameReg->GetTriggerMgr()->FindGruntInArea(
+        if (g_gameReg->GetGruntMgr()->FindGruntInArea(
                 m_object->m_screenX,
                 m_object->m_screenY,
                 &m_object->m_area,
@@ -207,13 +207,13 @@ i32 CRollingBall::Idle() {
                 &unitIndex,
                 NULL
             )) {
-            g_gameReg->GetTriggerMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_SQUASH, -1);
+            g_gameReg->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_SQUASH, -1);
         }
     }
 
     if (IsObjectAt(m_object, m_target)) {
-        g_gameReg->GetTriggerMgr()->WireTileSwitchLogic(NULL, m_target.m_x, m_target.m_y);
-        g_gameReg->GetTriggerMgr()->ApplySwitch(NULL, m_target.m_x, m_target.m_y);
+        g_gameReg->GetGruntMgr()->WireTileSwitchLogic(NULL, m_target.m_x, m_target.m_y);
+        g_gameReg->GetGruntMgr()->ApplySwitch(NULL, m_target.m_x, m_target.m_y);
 
         i32 tileX = m_target.m_x >> TILE_SHIFT_PX;
         i32 tileY = m_target.m_y >> TILE_SHIFT_PX;
@@ -580,7 +580,7 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     } else {
         m_orbitAngle = 0;
     }
-    CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(m_object->GetPowerup());
+    CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(m_object->GetPowerup());
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     m_orbitCenterObject = NULL;
     CLEAR_OBJECT_AREA
@@ -616,7 +616,7 @@ void CSpotLight::BuildStateMap() {
 RVA(0x000b1af0, 0x318)
 i32 CSpotLight::Idle() {
     if (!g_gameReg->IsEasyMode()) {
-        CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
+        CGrunt* grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
             m_object->m_screenX,
             m_object->m_screenY,
             &m_object->m_area,
@@ -630,7 +630,7 @@ i32 CSpotLight::Idle() {
             m_object->SetScreenX(grunt->GetSpriteObject()->m_screenX);
             m_object->SetScreenY(grunt->GetSpriteObject()->m_screenY);
             if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {
-                g_gameReg->GetTriggerMgr()
+                g_gameReg->GetGruntMgr()
                     ->RemoveGrunt(m_targetPlayerIndex, m_targetUnitIndex, DEATH_MELT, -1);
                 i32 laser = g_gameReg->GetRandomNumber(1, 2);
                 CString name;
@@ -639,7 +639,7 @@ i32 CSpotLight::Idle() {
                 return 0;
             } else {
                 grunt->SnapForward(1);
-                g_gameReg->GetTriggerMgr()
+                g_gameReg->GetGruntMgr()
                     ->RemoveGrunt(m_targetPlayerIndex, m_targetUnitIndex, DEATH_KAROKE, -1);
                 return 0;
             }
@@ -690,7 +690,7 @@ i32 CSpotLight::UpdateHolding() {
         m_position.m_y = m_orbitCenter.m_y + y;
         m_orbitAngle += angleStep;
     }
-    if (g_gameReg->GetTriggerMgr()->UnitAt(m_targetPlayerIndex, m_targetUnitIndex) == NULL) {
+    if (g_gameReg->GetGruntMgr()->UnitAt(m_targetPlayerIndex, m_targetUnitIndex) == NULL) {
         SET_ANIMATION_ACT("A");
     }
     return 0;
@@ -748,7 +748,7 @@ b32 CSpotLight::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             break;
         case SERIAL_POSTLOAD: {
             CSprite* o = m_object;
-            CShadeTable* fill = reg->GetLightFxMgr()->GetShadeTable(o->GetPowerup());
+            CShadeTable* fill = reg->GetLightMgr()->GetShadeTable(o->GetPowerup());
             o->SetDrawFillReversed(SHADE_DST_BY_SRC_16, fill);
             break;
         }
@@ -834,7 +834,7 @@ i32 CKitchenSlime::Idle() {
     if (!g_gameReg->IsEasyMode()) {
         i32 playerIndex;
         i32 unitIndex;
-        CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
+        CGrunt* grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
             m_object->m_screenX,
             m_object->m_screenY,
             &m_object->m_area,
@@ -843,7 +843,7 @@ i32 CKitchenSlime::Idle() {
             NULL
         );
         if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
-            g_gameReg->GetTriggerMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_MELT, -1);
+            g_gameReg->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_MELT, -1);
         }
     }
 
@@ -1136,7 +1136,7 @@ inline b32 CPathHazard::CheckGruntContact() {
     if (!reg->IsEasyMode()) {
         i32 playerIndex;
         i32 unitIndex;
-        CGrunt* grunt = reg->GetTriggerMgr()->FindGruntInArea(
+        CGrunt* grunt = reg->GetGruntMgr()->FindGruntInArea(
             object->m_screenX,
             object->m_screenY,
             &object->m_area,
@@ -1165,7 +1165,7 @@ inline void CPathHazard::UpdateFlash() {
         } else {
             m_flashActive = false;
         }
-        CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(shade);
+        CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(shade);
         m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     }
 }
@@ -1242,7 +1242,7 @@ i32 CPathHazard::Pause() {
     }
 
     if (m_waypointPauseTimer.Expired()) {
-        CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+        CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
         m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
         StartWaypointMovement();
         SET_ANIMATION_ACT("A");
@@ -1255,7 +1255,7 @@ RVA(0x000b4640, 0x104)
 b32 CRainCloud::HandleCollision(i32 playerIndex, i32 unitIndex) {
     m_flashActive = true;
     m_flashTimer.Start(g_buteMgr.GetDword("Hazardz", "RainCloudFlashTime", 2000));
-    g_gameReg->GetTriggerMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_ELECTROCUTE, -1);
+    g_gameReg->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_ELECTROCUTE, -1);
 
     g_gameReg->PlaySoundInView("LEVEL_CLOUDHAZARDKILL", m_object->m_screenX, m_object->m_screenY);
     return true;
@@ -1294,7 +1294,7 @@ b32 CPathHazard::StartWaypointMovement() {
 
 RVA(0x000b49b0, 0xa8)
 CRainCloud::CRainCloud(CDynamic* obj) : CPathHazard(obj) {
-    CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+    CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     SwitchAnimationByName("LEVEL_RAINCLOUD", 0);
     SET_OBJECT_AREA(1)
@@ -1352,7 +1352,7 @@ b32 CRainCloud::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         return false;
     }
     if (mode == SERIAL_POSTLOAD) {
-        CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+        CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
         m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     }
     return true;

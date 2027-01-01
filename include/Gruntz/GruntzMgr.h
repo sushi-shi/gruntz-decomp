@@ -110,7 +110,7 @@ public:
         return m_players[playerIndex];
     }
 
-    CGruntMgr* GetTriggerMgr() {
+    CGruntMgr* GetGruntMgr() {
         return m_triggerMgr;
     }
 
@@ -219,7 +219,7 @@ public:
         }
         return lo + GetRandomNumber() % (hi - lo + 1);
     }
-    CMidiMgr* GetMidiManager() const {
+    CMidiMgr* GetMidiMgr() const {
         return m_midi;
     }
 
@@ -294,7 +294,7 @@ public:
     i32 RunMfcDialog(CDialog* dlg, b32 notify);
     b32 FinishLevel(b32 pauseGame, b32 pauseMusic);
     b32 FillSaveInfo(SaveSlot* slot, const char* name);
-    CSaveMgr* GetSaveGame() const {
+    CSaveMgr* GetSaveMgr() const {
         return m_saveGame;
     }
     void SetSaveSlot(SaveSlot* const& slot) {
@@ -401,11 +401,11 @@ public:
         m_isEasyMode = easyMode;
     }
 
-    CStatsMgr* GetGameStats() const {
+    CStatsMgr* GetStatsMgr() const {
         return m_gameStats;
     }
 
-    CLightMgr* GetLightFxMgr() const {
+    CLightMgr* GetLightMgr() const {
         return m_lightFxMgr;
     }
 
@@ -433,7 +433,7 @@ public:
         return m_world;
     }
 
-    CVoiceMgr* VoiceMgr() {
+    CVoiceMgr* GetVoiceMgr() {
         return m_voiceManager;
     }
 
@@ -441,11 +441,11 @@ public:
         return m_gruntPalettes;
     }
 
-    CRezMgr* ResourceArchive() {
+    CRezMgr* GetRezMgr() {
         return m_resourceArchive;
     }
 
-    CChatMgr* ChatLog() {
+    CChatMgr* GetChatMgr() {
         return m_chatLog;
     }
 

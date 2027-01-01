@@ -355,7 +355,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (m_gameplayControlsDisabled != false) {
                 break;
             }
-            if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
+            if (g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() == false) {
                 break;
             }
             switch (command) {
@@ -483,7 +483,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (m_gameplayControlsDisabled != false) {
                 break;
             }
-            if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
+            if (g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() == false) {
                 break;
             }
             switch (command) {
@@ -534,7 +534,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (m_gameplayControlsDisabled != false) {
                 break;
             }
-            if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
+            if (g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() == false) {
                 break;
             }
             if (command < SBICMD_MULTIPLAYER_HEAD_FIRST || command > SBICMD_MULTIPLAYER_HEAD_LAST) {
@@ -551,7 +551,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (m_gameplayControlsDisabled != false) {
                 break;
             }
-            if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
+            if (g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() == false) {
                 break;
             }
             if (command < SBICMD_GRUNT_SLOT_FIRST || command > SBICMD_GRUNT_SLOT_LAST) {
@@ -564,7 +564,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (m_gameplayControlsDisabled != false) {
                 break;
             }
-            if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
+            if (g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() == false) {
                 break;
             }
             switch (command) {
@@ -592,7 +592,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
         case TAB_DIALOG:
             switch (command) {
                 case SBICMD_DIALOG_PRIMARY:
-                    if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+                    if (g_gameReg->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                         g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                         g_gameReg->FinalizeLevelAndShowResults();
                     } else if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
@@ -610,7 +610,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     break;
                 case SBICMD_DIALOG_SECONDARY:
                     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                        if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+                        if (g_gameReg->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                             g_gameReg->UpdateStats();
                         }
                         g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
@@ -627,7 +627,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     break;
                 case SBICMD_DIALOG_YES:
                     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                        if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+                        if (g_gameReg->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                             g_gameReg->UpdateStats();
                         }
                         g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
@@ -668,7 +668,7 @@ b32 CGruntzStatusBar::OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY) 
     switch (item->GetTab()) {
         case TAB_STATZ:
             if (m_gameplayControlsDisabled == false
-                && g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() != false
+                && g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() != false
                 && command >= SBICMD_CURSOR_TARGET_FIRST && command <= SBICMD_CURSOR_TARGET_LAST) {
                 g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                 SelectUnitAndCenterCamera(IDX(command) - IDX(SBICMD_CURSOR_TARGET_FIRST), true);
@@ -1327,7 +1327,7 @@ b32 CGruntzStatusBar::AddGameTabItems() {
     switch (m_gameTabContent) {
         case GAME_TAB_MISSION_STATUS: {
             CSBI_ImageSet* missionStatusImage;
-            if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+            if (g_gameReg->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                 NEW_STATUS_BAR_ITEM(
                     missionStatusImage,
                     CSBI_ImageSet,
@@ -2152,7 +2152,7 @@ b32 CGruntzStatusBar::BuildActiveTabContent() {
                 0
             );
             AddTabItem(TAB_GAME, imageItem);
-            if (g_gameReg->GetTriggerMgr()->HasWarpStone(WARPSTONE_FRAGMENT_FIRST)) {
+            if (g_gameReg->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_FIRST)) {
                 NEW_STATUS_BAR_ITEM(
                     imageItem,
                     CSBI_ImageSet,
@@ -2165,7 +2165,7 @@ b32 CGruntzStatusBar::BuildActiveTabContent() {
                     0
                 );
                 AddTabItem(TAB_GAME, imageItem);
-                if (g_gameReg->GetTriggerMgr()->HasWarpStone(WARPSTONE_FRAGMENT_SECOND)) {
+                if (g_gameReg->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_SECOND)) {
                     NEW_STATUS_BAR_ITEM(
                         imageItem,
                         CSBI_ImageSet,
@@ -2178,7 +2178,7 @@ b32 CGruntzStatusBar::BuildActiveTabContent() {
                         0
                     );
                     AddTabItem(TAB_GAME, imageItem);
-                    if (g_gameReg->GetTriggerMgr()->HasWarpStone(WARPSTONE_FRAGMENT_THIRD)) {
+                    if (g_gameReg->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_THIRD)) {
                         NEW_STATUS_BAR_ITEM(
                             imageItem,
                             CSBI_ImageSet,
@@ -2191,7 +2191,7 @@ b32 CGruntzStatusBar::BuildActiveTabContent() {
                             0
                         );
                         AddTabItem(TAB_GAME, imageItem);
-                        if (g_gameReg->GetTriggerMgr()->HasWarpStone(WARPSTONE_FRAGMENT_FOURTH)) {
+                        if (g_gameReg->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_FOURTH)) {
                             NEW_STATUS_BAR_ITEM(
                                 imageItem,
                                 CSBI_ImageSet,
@@ -2262,7 +2262,7 @@ b32 CGruntzStatusBar::AddSideTab(i32 unitIndex, i32 sampleMode) {
         return true;
     }
 
-    if (g_gameReg->GetTriggerMgr()->UnitAt(g_curPlayer, unitIndex) == NULL) {
+    if (g_gameReg->GetGruntMgr()->UnitAt(g_curPlayer, unitIndex) == NULL) {
         return false;
     }
 
@@ -2477,8 +2477,8 @@ void CGruntzStatusBar::SetWellLevel(i32 value) {
 RVA(0x00105800, 0x9e)
 b32 CGruntzStatusBar::SelectUnitAndCenterCamera(i32 unitIndex, b32 trackUnit) {
     i32 playerIndex = g_curPlayer;
-    if (g_gameReg->GetTriggerMgr()->SelectGrunt(playerIndex, unitIndex, 0, 0)) {
-        CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
+    if (g_gameReg->GetGruntMgr()->SelectGrunt(playerIndex, unitIndex, 0, 0)) {
+        CGrunt* grunt = g_gameReg->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
         if (grunt != NULL) {
             (static_cast<CPlay*>(g_gameReg->GetCurrentState()))
                 ->SetCameraPosition(
@@ -2486,7 +2486,7 @@ b32 CGruntzStatusBar::SelectUnitAndCenterCamera(i32 unitIndex, b32 trackUnit) {
                     grunt->GetSpriteObject()->m_screenY
                 );
             if (trackUnit) {
-                CGruntMgr* triggerMgr = g_gameReg->GetTriggerMgr();
+                CGruntMgr* triggerMgr = g_gameReg->GetGruntMgr();
                 if (triggerMgr->IsGruntSelected(playerIndex, unitIndex)) {
                     triggerMgr->SetCameraTarget(playerIndex, unitIndex);
                 }
@@ -3754,7 +3754,7 @@ b32 CFlyingWarpStone::Update(unsigned long dt) {
     i32 currentX = static_cast<i32>(m_currentX);
     if (currentX == m_targetX && currentY == m_targetY) {
         WarpStoneFragment fragment = m_fragment;
-        g_gameReg->GetTriggerMgr()->AddWarpStoneFragment(fragment);
+        g_gameReg->GetGruntMgr()->AddWarpStoneFragment(fragment);
         m_owner->m_layoutLocked = false;
         if (m_owner->GetDockState() != STATUSBAR_HIDDEN && m_owner->GetActiveTab() == TAB_GAME) {
             m_owner->RemoveAllItems(false);
@@ -3867,7 +3867,7 @@ b32 CGruntzStatusBar::AddDialogItems() {
     cx -= 0x8e;
     cy -= 0x48;
 
-    FinishLevelReason reason = g_gameReg->GetTriggerMgr()->GetFinishReason();
+    FinishLevelReason reason = g_gameReg->GetGruntMgr()->GetFinishReason();
 
     CSBI_Image* dialog;
     NEW_STATUS_BAR_ITEM(
@@ -3883,7 +3883,7 @@ b32 CGruntzStatusBar::AddDialogItems() {
     );
     AddTabItem(TAB_DIALOG, dialog);
 
-    if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+    if (g_gameReg->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
         CSBI_ImageSet* status;
         NEW_STATUS_BAR_ITEM(
             status,

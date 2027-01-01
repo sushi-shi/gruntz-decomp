@@ -38,7 +38,7 @@ inline void HideSprite(CSprite*& sprite) {
                 m_object->m_screenX,                                                               \
                 m_object->m_screenY                                                                \
             )) {                                                                                   \
-            _g->VoiceMgr()->PlayVoice(this, (tag), -1, 0, -1, -1);                                 \
+            _g->GetVoiceMgr()->PlayVoice(this, (tag), -1, 0, -1, -1);                              \
         }                                                                                          \
     } while (0)
 
@@ -50,7 +50,7 @@ inline void HideSprite(CSprite*& sprite) {
                 m_object->m_screenX,                                                               \
                 m_object->m_screenY                                                                \
             )) {                                                                                   \
-            _g->VoiceMgr()->PlayGruntVoice(this, (cue), -1, -1, -1);                               \
+            _g->GetVoiceMgr()->PlayGruntVoice(this, (cue), -1, -1, -1);                            \
         }                                                                                          \
     } while (0)
 
@@ -61,7 +61,7 @@ inline void CGrunt::PlayVoiceInView(i32 tag) {
             m_object->m_screenX,
             m_object->m_screenY
         )) {
-        reg->VoiceMgr()->PlayVoice(this, tag, -1, 0, -1, -1);
+        reg->GetVoiceMgr()->PlayVoice(this, tag, -1, 0, -1, -1);
     }
 }
 
@@ -72,7 +72,7 @@ inline void CGrunt::PlayGruntVoiceInView(i32 cue) {
             m_object->m_screenX,
             m_object->m_screenY
         )) {
-        reg->VoiceMgr()->PlayGruntVoice(this, cue, -1, -1, -1);
+        reg->GetVoiceMgr()->PlayGruntVoice(this, cue, -1, -1, -1);
     }
 }
 

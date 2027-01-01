@@ -43,7 +43,7 @@ b32 CAttract::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId)
 
     GetGameManager()->EnsureStandardVideoMode(false);
 
-    CRezDir* stateResources = ResourceArchive()->GetDirFromPath("STATEZ_ATTRACT");
+    CRezDir* stateResources = GetRezMgr()->GetDirFromPath("STATEZ_ATTRACT");
     m_stateResources = stateResources;
     if (stateResources == NULL) {
         return false;

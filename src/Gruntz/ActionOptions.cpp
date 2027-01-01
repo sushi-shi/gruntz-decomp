@@ -122,7 +122,7 @@ i32 CActionOptions::RefreshIfActive(i32 unusedDeltaMs) {
 
 RVA(0x00009330, 0x140)
 i32 CActionOptions::Refresh() {
-    CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(m_playerIndex, m_unitIndex);
+    CGrunt* grunt = g_gameReg->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
     if (grunt == NULL) {
         m_buttonIcon[1] = PICKUP_NONE;
         m_buttonIcon[0] = PICKUP_NONE;
@@ -201,7 +201,7 @@ i32 CActionOptions::OnMouseMove(i32 mx, i32 my) {
     if (!m_active) {
         return 1;
     }
-    CGrunt* unit = g_gameReg->GetTriggerMgr()->UnitAt(m_playerIndex, m_unitIndex);
+    CGrunt* unit = g_gameReg->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
     if (unit == NULL) {
         return 1;
     }

@@ -182,7 +182,7 @@ i32 CStaticHazard::UpdateActiveState() {
     if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_EFFECT_FRAME) {
         i32 playerIndex;
         i32 unitIndex;
-        CGrunt* victim = g_gameReg->GetTriggerMgr()->FindGruntAtPoint(
+        CGrunt* victim = g_gameReg->GetGruntMgr()->FindGruntAtPoint(
             m_object->m_screenX,
             m_object->m_screenY,
             &playerIndex,
@@ -190,7 +190,7 @@ i32 CStaticHazard::UpdateActiveState() {
             false
         );
         if (victim != NULL) {
-            g_gameReg->GetTriggerMgr()->RemoveGrunt(
+            g_gameReg->GetGruntMgr()->RemoveGrunt(
                 playerIndex,
                 unitIndex,
                 static_cast<GruntDeathType>(m_object->GetSmarts()),

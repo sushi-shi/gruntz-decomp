@@ -108,10 +108,7 @@ CObjectDropper::CObjectDropper(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         m_scrollMode = OBJECT_DROP_PLAYER_ZERO_ONLY;
     }
-    m_object->SetDrawFill(
-        SHADE_DST_BY_SRC_16,
-        g_gameReg->GetLightFxMgr()->GetShadeTable(LMCT_BLACK)
-    );
+    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, g_gameReg->GetLightMgr()->GetShadeTable(LMCT_BLACK));
     m_dropTiming.Clear();
     SET_OBJECT_AREA(1)
 }
@@ -148,7 +145,7 @@ i32 CObjectDropper::Idle() {
         );
         i32 playerIndex;
         i32 unitIndex;
-        CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
+        CGrunt* grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
             object->m_screenX,
             object->m_screenY,
             &object->m_area,
@@ -249,7 +246,7 @@ b32 CObjectDropper::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         case SERIAL_POSTLOAD:
             m_object->SetDrawFill(
                 SHADE_DST_BY_SRC_16,
-                g_gameReg->GetLightFxMgr()->GetShadeTable(LMCT_BLACK)
+                g_gameReg->GetLightMgr()->GetShadeTable(LMCT_BLACK)
             );
             break;
     }
@@ -345,7 +342,7 @@ i32 CDroppedObject::Dropping() {
         }
         SwitchAnimationByName("LEVEL_DROPPEDOBJECTHIT", false);
         SET_ANIMATION_ACT("B");
-        g_gameReg->GetTriggerMgr()
+        g_gameReg->GetGruntMgr()
             ->ApplyGruntAreaEffect(m_object->m_screenX, m_landY, 1, GRUNT_AREA_EFFECT_SQUASH, -1);
         return 0;
     }
@@ -386,10 +383,7 @@ CDroppedObjectShadow::CDroppedObjectShadow(CDynamic* obj) : CUserLogic(obj), CWa
     SetImageSetByName("LEVEL_OBJECTDROPPER_SHADOW");
     SwitchAnimationByName("LEVEL_DROPPEDOBJECTSHADOW", false);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
-    m_object->SetDrawFill(
-        SHADE_DST_BY_SRC_16,
-        g_gameReg->GetLightFxMgr()->GetShadeTable(LMCT_BLACK)
-    );
+    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, g_gameReg->GetLightMgr()->GetShadeTable(LMCT_BLACK));
     m_object->SetSortKey(SORTKEY_ACTOR_BEHIND);
 }
 
@@ -436,7 +430,7 @@ b32 CDroppedObjectShadow::Archive(CArchiver* ar, i32 mode, u32 typeId, long obje
     if (mode == SERIAL_POSTLOAD) {
         m_object->SetDrawFill(
             SHADE_DST_BY_SRC_16,
-            g_gameReg->GetLightFxMgr()->GetShadeTable(LMCT_BLACK)
+            g_gameReg->GetLightMgr()->GetShadeTable(LMCT_BLACK)
         );
     }
     return true;

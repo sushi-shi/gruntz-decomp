@@ -170,7 +170,7 @@ public:
     CWap* World() {
         return m_world;
     }
-    CRezMgr* ResourceArchive() {
+    CRezMgr* GetRezMgr() {
         return m_resourceArchive;
     }
     CRezDir* StateResources() {

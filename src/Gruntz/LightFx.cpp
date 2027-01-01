@@ -68,7 +68,7 @@ void CLightFx::Init(
     b32 deleteWhenComplete
 ) {
     CImageSet* imageSet = m_ownerLogicRecord->GetWorld()->FindImageSet(imageSetName);
-    g_gameReg->GetLightFxMgr()->ApplyShadeTable(imageSet, shadeTableIndex, SHADE_DST_BY_SRC_16);
+    g_gameReg->GetLightMgr()->ApplyShadeTable(imageSet, shadeTableIndex, SHADE_DST_BY_SRC_16);
     CSprite* object = m_wwdObject;
     if (imageSet != NULL) {
 
@@ -108,7 +108,7 @@ i32 CLightFx::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             break;
         case SERIAL_POSTLOAD:
             g_gameReg
-                ->GetLightFxMgr()
+                ->GetLightMgr()
 
                 ->ApplyShadeTable(
                     m_wwdObject->GetImageSet(),

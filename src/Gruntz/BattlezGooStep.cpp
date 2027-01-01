@@ -101,7 +101,7 @@ b32 CCompConAI::RouteToNearestGooPuddle(CGrunt* unit) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00035210, 0x4f)
 b32 CCompConAI::HasAvailableGooPuddleAt(i32 tileX, i32 tileY) {
-    CGruntMgr* manager = m_game->GetTriggerMgr();
+    CGruntMgr* manager = m_game->GetGruntMgr();
     POSITION pos = manager->GetPuddleHeadPosition();
     while (pos != NULL) {
         CGruntPuddle* puddle = manager->GetNextPuddle(pos);

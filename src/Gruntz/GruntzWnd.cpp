@@ -66,10 +66,10 @@ b32 CGruntzWnd::OnMessage(UINT msg, WPARAM wParam, LPARAM lParam) {
             if (mgr == NULL) {
                 return true;
             }
-            if (mgr->GetMidiManager() == NULL) {
+            if (mgr->GetMidiMgr() == NULL) {
                 return true;
             }
-            mgr->GetMidiManager()->HandleMciNotify(wParam, lParam);
+            mgr->GetMidiMgr()->HandleMciNotify(wParam, lParam);
             if (wParam == MCI_NOTIFY_SUCCESSFUL) {
                 GameMgr()->RefreshGameClock();
             }
