@@ -2496,7 +2496,6 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, Coord tile)
     return false;
 }
 
-// @early-stop
 RVA(0x0002f620, 0x871)
 b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
     if (unit->IsEntranceCommitted() == false) {
@@ -2541,7 +2540,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
             return true;
         }
         i32 roll = GetRandom(1, m_wingzPct);
-        PickupType mode = PICKUP_WINGZ;
+        PickupType mode;
         if (roll <= m_bombzPct) {
             mode = PICKUP_BOMB;
         } else if (roll <= m_boomerangzPct) {
@@ -2582,8 +2581,11 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
             mode = PICKUP_WAND;
         } else if (roll <= m_welderzPct) {
             mode = PICKUP_WELDER;
+        } else {
+            mode = PICKUP_WINGZ;
         }
-        if (mode == PICKUP_WARPSTONE) {
+        PickupType pick = mode;
+        if (pick == PICKUP_WARPSTONE) {
             mode = PICKUP_GAUNTLETZ;
         }
         if (mode == PICKUP_BRICK) {
@@ -2659,15 +2661,18 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
     } else {
 
         i32 roll = GetRandom(1, m_blackBrickPct);
-        PickupType mode = PICKUP_BLACKBRICK;
+        PickupType mode;
         if (roll <= m_redBrickPct) {
             mode = PICKUP_REDBRICK;
         } else if (roll <= m_blueBrickPct) {
             mode = PICKUP_BLUEBRICK;
         } else if (roll <= m_goldBrickPct) {
             mode = PICKUP_GOLDBRICK;
+        } else {
+            mode = PICKUP_BLACKBRICK;
         }
-        if (mode >= PICKUP_BRICKZ_FIRST) {
+        PickupType pick = mode;
+        if (pick >= PICKUP_BRICKZ_FIRST) {
             unit->SetBrickPickupType(mode);
             unit->SetPendingPickupType(PICKUP_INVALID);
         }
