@@ -1571,8 +1571,8 @@ i32 CGrunt::StartToyUseAnimation(b32 walking, b32 commit) {
                 toyPose != IDX(GRUNT_TOY1) ? VOICE_SCROLLSPELL_FREEZE2 : VOICE_SCROLLSPELL_FREEZE;
             i32 activeSpell = m_activeSpell;
             if (activeSpell != IDX(SPELL_RANDOM)) {
-                i32 voiceGroup = firstVoice + activeSpell - IDX(SPELL_FREEZE);
-                PlayVoiceInView(voiceGroup);
+                firstVoice += activeSpell - IDX(SPELL_FREEZE);
+                PlayVoiceInView(firstVoice);
             } else {
                 if (m_scrollSpell == IDX(SPELL_RANDOM)) {
                     i32 spellCount = SPELL_COUNT_QUESTZ;
