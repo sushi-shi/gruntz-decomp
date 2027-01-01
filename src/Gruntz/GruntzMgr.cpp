@@ -3702,7 +3702,6 @@ b32 CGruntzMgr::ConfigureSurfaceColorKey(ColorDepth depth) {
     return true;
 }
 
-// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00091250, 0x100)
@@ -3714,15 +3713,13 @@ void CGruntzMgr::DoSpookyGruntz() {
             if (frame) {
                 CDDrawShadeBlit* blitter = frame->GetShadeBlitter();
                 if (blitter) {
-                    switch (blitter->m_shadeMode) {
-                        case SHADE_DST_BY_SRC:
-                            set->SetAllShadeModes(SHADE_COPY);
-                            AddChatText("Back from the dead?");
-                            break;
-                        default:
-                            set->SetAllShadeModes(SHADE_DST_BY_SRC);
-                            AddChatText("You're scaring me...");
-                            break;
+                    ShadeMode mode = blitter->m_shadeMode;
+                    if (mode != SHADE_DST_BY_SRC) {
+                        set->SetAllShadeModes(SHADE_DST_BY_SRC);
+                        AddChatText("You're scaring me...");
+                    } else if (mode == SHADE_DST_BY_SRC) {
+                        set->SetAllShadeModes(SHADE_COPY);
+                        AddChatText("Back from the dead?");
                     }
                     World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
                 }
