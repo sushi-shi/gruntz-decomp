@@ -2646,7 +2646,7 @@ ShowSpyToy(CGruntMgr* triggers, CDynamic* mapped, i32 x, i32 y, i32 playerIndex,
     CInGameIcon* icon = static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
     if (icon->GetPickupType() == PICKUP_TOYBOX) {
         icon->SetPlayerIndex(playerIndex);
-        icon->ApplyPickupPalette();
+        icon->SetColor();
         if (playerIndex == g_curPlayer) {
             CreateLightFx(
                 triggers->m_world->ChildGroup(),

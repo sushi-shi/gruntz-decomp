@@ -351,7 +351,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BAS
         m_glitterSprite->SetAnimationByName("GAME_CYCLE100", false);
     }
 
-    if (ApplyPickupPalette() == false) {
+    if (SetColor() == false) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         return;
     }
@@ -365,7 +365,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BAS
 }
 
 RVA(0x00097680, 0x110)
-b32 CInGameIcon::ApplyPickupPalette() {
+b32 CInGameIcon::SetColor() {
     PickupType pickupType = GetPickupType();
     CShadeTable* palette;
     if (pickupType == PICKUP_TOYBOX) {
@@ -672,7 +672,7 @@ b32 CInGameIcon::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             break;
         }
         case SERIAL_POSTLOAD:
-            if (ApplyPickupPalette() == false) {
+            if (SetColor() == false) {
                 return false;
             }
             break;

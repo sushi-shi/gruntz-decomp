@@ -62,7 +62,7 @@ public:
 
     void SetPickupSoundCue(const char* soundKey);
 
-    b32 ApplyPickupPalette();
+    b32 SetColor();
     virtual void ProcessState(u32 id) OVERRIDE;
 
     i32 Idle();
