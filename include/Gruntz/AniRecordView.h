@@ -28,18 +28,23 @@ GZ_ENUM_CONST_BEGIN(AniRecordTiming)
 GZ_ENUM_CONST_END(AniRecordTiming)
 
 // @identity-TODO: original class spelling is unavailable; retail vtable has no RTTI.
-struct CAniFrameRecord : public CObject {
+class CAniFrameRecord : public CObject {
+public:
+    CAniFrameRecord() {
+        m_cueCount = 0;
+        m_cues = NULL;
+        m_loopMode = WWDLOOP_INVALID;
+    }
     virtual ~CAniFrameRecord() OVERRIDE {
-        CAniFrameRecord* r = this;
-        if (r->m_cues != NULL) {
-            delete[] r->m_cues;
+        if (m_cues != NULL) {
+            delete[] m_cues;
         }
-        r->m_loopMode = WWDLOOP_INVALID;
-        r->m_cueCount = 0;
-        r->m_cues = NULL;
+        m_loopMode = WWDLOOP_INVALID;
+        m_cueCount = 0;
+        m_cues = NULL;
     }
 
-    i32 Parse(CSoundMgr* soundRegistry, const i16* recordWords);
+    b32 Parse(CSoundMgr* soundRegistry, const i16* recordWords);
     i32 GetDurationMs();
     void ResolveSoundCues(CSoundMgr* soundRegistry, const char* cueNames);
 
@@ -72,12 +77,6 @@ struct CAniFrameRecord : public CObject {
         if (cue != NULL) {
             cue->Play(g_soundVolumePercent, 0, 0, false);
         }
-    }
-
-    inline CAniFrameRecord() {
-        m_cueCount = 0;
-        m_cues = NULL;
-        m_loopMode = WWDLOOP_INVALID;
     }
 
     GZ_ENUM_STORAGE(AniRecordFlags, u16) m_flags;

@@ -12,7 +12,7 @@
 
 class CSprite;
 class CDynamic;
-struct CAniFrameRecord;
+class CAniFrameRecord;
 class CAni;
 class CArchiver;
 

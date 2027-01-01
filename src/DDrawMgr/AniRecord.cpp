@@ -26,7 +26,7 @@ DATA(0x002bf3c4)
 i32 g_aniParsedCueListBytes = 0;
 
 RVA(0x00168c60, 0xa0)
-i32 CAniFrameRecord::Parse(CSoundMgr* soundRegistry, const i16* recordWords) {
+b32 CAniFrameRecord::Parse(CSoundMgr* soundRegistry, const i16* recordWords) {
     const i16* p = recordWords;
     m_flags = static_cast<u16>(*p++);
     m_stepMode = static_cast<WwdAnimStepMode>(*p++);
@@ -46,10 +46,10 @@ i32 CAniFrameRecord::Parse(CSoundMgr* soundRegistry, const i16* recordWords) {
         Pix16CPtr cueNameBytes;
         cueNameBytes.m_swords = p;
         const char* cueNames = cueNameBytes.m_chars;
-        g_aniParsedCueListBytes = static_cast<i32>(strlen(cueNames)) + 1;
+        g_aniParsedCueListBytes = strlen(cueNames) + 1;
         ResolveSoundCues(soundRegistry, cueNames);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00168d00, 0x14c)
@@ -89,13 +89,12 @@ void CAniFrameRecord::ResolveSoundCues(CSoundMgr* soundRegistry, const char* cue
 
 RVA(0x00168e50, 0x1e)
 i32 CAniFrameRecord::GetDurationMs() {
-    i32 duration = m_duration;
     i32 durationMs = ANI_FRAME_QUANTUM_MS;
-    if (duration > 0) {
+    if (m_duration > 0) {
         if (HAS(m_flags, ANI_RECORD_FLAG_FRAME_COUNT)) {
-            durationMs = duration * ANI_FRAME_QUANTUM_MS;
+            durationMs = m_duration * ANI_FRAME_QUANTUM_MS;
         } else {
-            durationMs = duration;
+            durationMs = m_duration;
         }
     }
     return durationMs;
@@ -104,84 +103,79 @@ i32 CAniFrameRecord::GetDurationMs() {
 RVA_COMPGEN(0x00168e70, 0x27, ?GetAt@CStringArray@@QBE?AVCString@@H@Z)
 
 RVA(0x00168ea0, 0x40)
-i32 CDDrawPaletteResource::LoadPaletteFromFile(char* path, i32 flag) {
-    CDDPalette* buf =
+b32 CDDrawPaletteResource::LoadPaletteFromFile(char* path, i32 flag) {
+    m_palette =
         GetWorld()->GetDeviceManager()->LoadPaletteFromFile(path, DDPCAPS_8BIT | DDPCAPS_ALLOW256);
-    m_palette = buf;
-    if (buf == NULL) {
-        return 0;
+    if (m_palette == NULL) {
+        return false;
     }
     if (flag & 0x1) {
         m_flags |= 0x1;
-        buf->CaptureSystemPalette();
+        m_palette->CaptureSystemPalette();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00168ee0, 0x40)
-i32 CDDrawPaletteResource::CreatePaletteFromRgb(u8* data, i32 flag) {
-    CDDPalette* buf =
+b32 CDDrawPaletteResource::CreatePaletteFromRgb(u8* data, i32 flag) {
+    m_palette =
         GetWorld()->GetDeviceManager()->CreateRgbPalette(data, DDPCAPS_8BIT | DDPCAPS_ALLOW256);
-    m_palette = buf;
-    if (buf == NULL) {
-        return 0;
+    if (m_palette == NULL) {
+        return false;
     }
     if (flag & 0x1) {
         m_flags |= 0x1;
-        buf->CaptureSystemPalette();
+        m_palette->CaptureSystemPalette();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00168f20, 0x40)
-i32 CDDrawPaletteResource::CreatePaletteFromEntries(PALETTEENTRY* entries, i32 flag) {
-    CDDPalette* buf = GetWorld()->GetDeviceManager()->CreatePaletteFromEntries(
+b32 CDDrawPaletteResource::CreatePaletteFromEntries(PALETTEENTRY* entries, i32 flag) {
+    m_palette = GetWorld()->GetDeviceManager()->CreatePaletteFromEntries(
         entries,
         DDPCAPS_8BIT | DDPCAPS_ALLOW256
     );
-    m_palette = buf;
-    if (buf == NULL) {
-        return 0;
+    if (m_palette == NULL) {
+        return false;
     }
     if (flag & 0x1) {
         m_flags |= 0x1;
-        buf->CaptureSystemPalette();
+        m_palette->CaptureSystemPalette();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00168f60, 0x45)
-i32 CDDrawPaletteResource::CreatePaletteFromTrailingData(void* data, i32 size, i32 flag) {
-    CDDPalette* buf = GetWorld()->GetDeviceManager()->CreatePaletteFromTrailingData(
+b32 CDDrawPaletteResource::CreatePaletteFromTrailingData(void* data, i32 size, i32 flag) {
+    m_palette = GetWorld()->GetDeviceManager()->CreatePaletteFromTrailingData(
         data,
         size,
         DDPCAPS_8BIT | DDPCAPS_ALLOW256
     );
-    m_palette = buf;
-    if (buf == NULL) {
-        return 0;
+    if (m_palette == NULL) {
+        return false;
     }
     if (flag & 0x1) {
         m_flags |= 0x1;
-        buf->CaptureSystemPalette();
+        m_palette->CaptureSystemPalette();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00168fb0, 0x1f)
 void CDDrawPaletteResource::Unload() {
-    CDDPalette* buf = m_palette;
-    if (buf != NULL) {
-        GetWorld()->GetDeviceManager()->RemovePalette(buf);
+    if (m_palette != NULL) {
+        GetWorld()->GetDeviceManager()->RemovePalette(m_palette);
         m_palette = NULL;
     }
 }
 
 RVA(0x00168fd0, 0x24)
-i32 CDDrawPaletteResource::ApplyToFrontSurface() {
-    CDDrawFrontSurface* sd = GetWorld()->GetDisplayBuffers()->GetFrontSurface();
-    if (sd->m_bpp != BPP_PALETTED_8) {
-        return 1;
+b32 CDDrawPaletteResource::ApplyToFrontSurface() {
+    CDDrawFrontSurface* front = GetWorld()->GetDisplayBuffers()->GetFrontSurface();
+    if (front->m_bpp != BPP_PALETTED_8) {
+        return true;
     }
-    return sd->GetSurface()->SetPalette(m_palette, 0);
+    return front->GetSurface()->SetPalette(m_palette, 0);
 }

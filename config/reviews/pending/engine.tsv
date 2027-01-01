@@ -7,3 +7,47 @@ globals	0x00253c80	ok	u32 now, as the countdown it reloads
 names	method:CGameApp::InitDefault	rename:Init	jump table: ?Init@CGameApp@@UAEHPAXPBD@Z fits 0x80d20 (0.22%); with the same types, HANDLE and LPCSTR, ?Init@CGruntzApp@@UAEHPAXPBD1PADKHH@Z fits 0x80930 (0.27%); three overloads side by side in the vtable; proven
 names	method:CGameApp::InitInstance	rename:Init	the third overload of Init: slot 1 stands beside the two proven ones, where cl 5.0 groups overloads; inferred
 names	method:CGameWnd::Destroy	rename:Term	CGruntzWnd::Term (proven, 0x94750) is the override-like twin that calls it, and Init, its counterpart, is proven; inferred
+globals	0x002bf3c4	ok	written by CAniFrameRecord::Parse only, read by CAni::Build in the next object to step over the cue names: one extern, one header
+names	file:AniRecord.h	todo	declares one global of AniRecord.cpp; joins AniRecordView.h as the header of CAniFrameRecord (proposal)
+names	global:g_aniParsedCueListBytes	keep	ours: bytes of the cue-name list the last Parse met, which CAni::Build adds to the record size
+names	file:AniRecordView.h	todo	holds the real class CAniFrameRecord, no view; joins AniRecord.h (proposal)
+names	enumerator:ANI_FRAME_QUANTUM_MS	keep	ours: 22 ms, the length of a record whose duration counts frames
+names	enumerator:ANI_RECORD_FLAG_CULL_CUE_WHEN_NOT_DRAWN	keep	ours: Advance skips the cue when the sprite was not drawn
+names	enumerator:ANI_RECORD_FLAG_FRAME_COUNT	keep	ours: the duration counts updates, not milliseconds
+names	enumerator:ANI_RECORD_FLAG_HAS_CUES	keep	ours: a string of sound names follows the record
+names	enumerator:ANI_RECORD_FLAG_POSITIONAL_CUE	keep	ours: the cue is played at the sprite's x
+names	field:CAniFrameRecord::m_cueCount	keep	ours: entries of m_cues
+names	field:CAniFrameRecord::m_cues	keep	ours: the sounds one of which a step plays
+names	field:CAniFrameRecord::m_duration	keep	ours: milliseconds or updates, by ANI_RECORD_FLAG_FRAME_COUNT
+names	field:CAniFrameRecord::m_eventCode	keep	ours: the event Advance returns while the record runs
+names	field:CAniFrameRecord::m_flags	keep	first word of the record
+names	field:CAniFrameRecord::m_frameParameter	keep	ours: a frame number for SET, a count for FORWARD_BY and BACK_BY, and the frame a loop waits for
+names	field:CAniFrameRecord::m_loopMode	keep	ours: fits its nine cases in Advance
+names	field:CAniFrameRecord::m_positionMode	keep	ours: what the two position parameters mean
+names	field:CAniFrameRecord::m_positionParameterX	keep	ours: offset, step or position by m_positionMode
+names	field:CAniFrameRecord::m_positionParameterY	keep	ours: offset, step or position by m_positionMode
+names	field:CAniFrameRecord::m_reserved28	todo	last word of the record, stored by Parse and read by nobody in Gruntz
+names	field:CAniFrameRecord::m_stepMode	keep	ours: how the frame changes when the record begins
+names	method:CAniFrameRecord::GetDurationMs	keep	ours: m_duration in milliseconds either way
+names	method:CAniFrameRecord::GetFrameParameter	keep	ours: accessor of m_frameParameter
+names	method:CAniFrameRecord::Parse	keep	ours: reads one record of the file and resolves its cues
+names	method:CAniFrameRecord::PickCue	keep	ours: one cue at random
+names	method:CAniFrameRecord::ResolveSoundCues	keep	ours: looks the named cues up in the sound manager
+names	struct:CAniFrameRecord	todo	now a class, as the engine's other classes are. Ours: no RTTI in any build, no string. Its one test is the slot of CAni::RecordAt (0x6b270, 0.42%): 400,000 pairs of a class name and a getter give only chance hits; of the scheme Get<X> / C<X> the plainest left are CAniPage and CNode, and GetStep fits with CAniElement
+names	typedef:AniRecordFlags	keep	ours: flag word of a record
+names	file:AniRecord.cpp	todo	two objects: CAniFrameRecord, and CDDrawPaletteResource from 0x168ea0 (flags lane, by the inline copy of CStringArray::GetAt between them)
+constants	return:c:@S@CAniFrameRecord@F@GetRandomNumber#/via:&[0]/>>[1]	keep	rand() of the C runtime
+constants	return:c:@S@CAniFrameRecord@F@GetRandomNumber#/via:&[1]	keep	rand() of the C runtime
+constants	value:c:@S@CAniFrameRecord@F@GetRandomNumber#@s_holdrand/via:+[0]/*[1]	keep	rand() of the C runtime
+constants	value:c:@S@CAniFrameRecord@F@GetRandomNumber#@s_holdrand/via:+[1]	keep	rand() of the C runtime
+constants	value:c:@S@CAniFrameRecord@FI@m_cueCount	count/size	a count
+constants	call:c:@S@CDDSurface@F@SetPalette#*$@S@CDDPalette#I#:argument:2	keep	the parameter is never read
+constants	extent:c:AniRecord.cpp@S@CAniFrameRecord@F@ResolveSoundCues#*$@S@CSoundMgr#*1C#@cueNameBuffer	count/size	buffer for one cue name
+constants	nodest:AniRecord.cpp:ResolveSoundCues(CSoundMgr *, const char *):trivial-function-literal	keep	end of string, and a length above 0
+constants	operand(&):c:AniRecord.cpp@S@CDDrawPaletteResource@F@CreatePaletteFromEntries#*$@S@tagPALETTEENTRY#I#@flag	keep	bit 1: take the system's twenty fixed colours; its name belongs in DDrawPaletteResource.h (proposal)
+constants	operand(&):c:AniRecord.cpp@S@CDDrawPaletteResource@F@CreatePaletteFromRgb#*c#I#@flag	keep	bit 1: take the system's twenty fixed colours; its name belongs in DDrawPaletteResource.h (proposal)
+constants	operand(&):c:AniRecord.cpp@S@CDDrawPaletteResource@F@CreatePaletteFromTrailingData#*v#I#I#@flag	keep	bit 1: take the system's twenty fixed colours; its name belongs in DDrawPaletteResource.h (proposal)
+constants	operand(&):c:AniRecord.cpp@S@CDDrawPaletteResource@F@LoadPaletteFromFile#*C#I#@flag	keep	bit 1: take the system's twenty fixed colours; its name belongs in DDrawPaletteResource.h (proposal)
+constants	value:c:@g_aniParsedCueListBytes	count/size	a byte count
+constants	value:c:@g_aniParsedCueListBytes/via:+[1]	count/size	the terminator
+constants	value:c:@S@CWapObj@FI@m_flags/via:|=	keep	the same bit kept in the object
