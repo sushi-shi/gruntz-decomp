@@ -3832,8 +3832,7 @@ b32 CPlay::ProcessGruntzCommand(
 
         case PLAYERCMD_USE_TOOL_AT_POINT: {
             i32 player = playerIndex;
-            i32 unit = unitIndex;
-            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unit);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unitIndex);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
                 return false;
             }
@@ -3860,7 +3859,7 @@ b32 CPlay::ProcessGruntzCommand(
                 grunt->ClearGruntActionTarget();
             }
             i32 result = m_mgr->GetGruntMgr()
-                             ->UseTool(player, unit, targetXOrPlayerIndex, targetYOrUnitIndex);
+                             ->UseTool(player, unitIndex, targetXOrPlayerIndex, targetYOrUnitIndex);
             if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
@@ -3872,7 +3871,7 @@ b32 CPlay::ProcessGruntzCommand(
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
                 if (!m_mgr->GetGruntMgr()->MoveUnitTo(
                         player,
-                        unit,
+                        unitIndex,
                         targetXOrPlayerIndex,
                         targetYOrUnitIndex,
                         ARRIVAL_ACTION_USE_TOOL
@@ -3901,8 +3900,7 @@ b32 CPlay::ProcessGruntzCommand(
 
         case PLAYERCMD_USE_TOOL_ON_GRUNT: {
             i32 player = playerIndex;
-            i32 unit = unitIndex;
-            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unit);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unitIndex);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
                 return false;
             }
@@ -3919,7 +3917,7 @@ b32 CPlay::ProcessGruntzCommand(
             i32 targetX = target->GetSpriteObject()->m_screenX;
             i32 targetY = target->GetSpriteObject()->m_screenY;
             grunt->SetGruntActionTarget(targetPlayerIndex, targetUnitIndex, targetX, targetY);
-            i32 result = m_mgr->GetGruntMgr()->UseTool(player, unit, targetX, targetY);
+            i32 result = m_mgr->GetGruntMgr()->UseTool(player, unitIndex, targetX, targetY);
             if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
@@ -3929,8 +3927,13 @@ b32 CPlay::ProcessGruntzCommand(
                 return false;
             }
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
-                if (!m_mgr->GetGruntMgr()
-                         ->MoveUnitTo(player, unit, targetX, targetY, ARRIVAL_ACTION_USE_TOOL)) {
+                if (!m_mgr->GetGruntMgr()->MoveUnitTo(
+                        player,
+                        unitIndex,
+                        targetX,
+                        targetY,
+                        ARRIVAL_ACTION_USE_TOOL
+                    )) {
                     if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                         return false;
                     }
@@ -3957,8 +3960,7 @@ b32 CPlay::ProcessGruntzCommand(
 
         case PLAYERCMD_USE_TOY_AT_POINT: {
             i32 player = playerIndex;
-            i32 unit = unitIndex;
-            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unit);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unitIndex);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false
                 || grunt->IsBusy() != false) {
                 return false;
@@ -3986,7 +3988,7 @@ b32 CPlay::ProcessGruntzCommand(
                 grunt->ClearGruntActionTarget();
             }
             i32 result = m_mgr->GetGruntMgr()
-                             ->UseToy(player, unit, targetXOrPlayerIndex, targetYOrUnitIndex);
+                             ->UseToy(player, unitIndex, targetXOrPlayerIndex, targetYOrUnitIndex);
             if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
@@ -3998,7 +4000,7 @@ b32 CPlay::ProcessGruntzCommand(
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
                 if (!m_mgr->GetGruntMgr()->MoveUnitTo(
                         player,
-                        unit,
+                        unitIndex,
                         targetXOrPlayerIndex,
                         targetYOrUnitIndex,
                         ARRIVAL_ACTION_USE_TOY
@@ -4027,8 +4029,7 @@ b32 CPlay::ProcessGruntzCommand(
 
         case PLAYERCMD_USE_TOY_ON_GRUNT: {
             i32 player = playerIndex;
-            i32 unit = unitIndex;
-            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unit);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unitIndex);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false
                 || grunt->IsBusy() != false) {
                 return false;
@@ -4046,7 +4047,7 @@ b32 CPlay::ProcessGruntzCommand(
             i32 targetX = target->GetSpriteObject()->m_screenX;
             i32 targetY = target->GetSpriteObject()->m_screenY;
             grunt->SetGruntActionTarget(targetPlayerIndex, targetUnitIndex, targetX, targetY);
-            i32 result = m_mgr->GetGruntMgr()->UseToy(player, unit, targetX, targetY);
+            i32 result = m_mgr->GetGruntMgr()->UseToy(player, unitIndex, targetX, targetY);
             if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
@@ -4056,8 +4057,13 @@ b32 CPlay::ProcessGruntzCommand(
                 return false;
             }
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
-                if (!m_mgr->GetGruntMgr()
-                         ->MoveUnitTo(player, unit, targetX, targetY, ARRIVAL_ACTION_USE_TOY)) {
+                if (!m_mgr->GetGruntMgr()->MoveUnitTo(
+                        player,
+                        unitIndex,
+                        targetX,
+                        targetY,
+                        ARRIVAL_ACTION_USE_TOY
+                    )) {
                     if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                         return false;
                     }
