@@ -30,12 +30,16 @@
 #include <Ints.h>
 #include <MakeRect.h>
 
+class CDirectSoundBuffer;
+class CSBI_SideTab;
+class CSBI_StatzTabArrow;
+class CSBI_MenuItem;
 class CSBI_ImageSet;
 class CSBI_WellGoo;
-class CFlyingWarpStone;
-class CSBI_MenuItem;
 class CSBI_GruntMachine;
-class CDirectSoundBuffer;
+class CSBI_WarlordHead;
+class CFlyingWarpStone;
+
 GZ_ENUM_BEGIN(GruntOvenSlotState)
     GRUNT_OVEN_EMPTY = 0,
     GRUNT_OVEN_COOKING = 1,
@@ -66,11 +70,6 @@ struct GruntMachineAnimation {
     i32 m_frameIndex;
     CTimer m_clock;
 };
-
-class CSBI_SideTab;
-class CSBI_StatzTabArrow;
-class CSBI_WarlordHead;
-class CFlyingWarpStone;
 
 GZ_ENUM_CONST_BEGIN(StatusBarErrorString)
     IDS_ADD_STATUS_BAR_ITEMS = 0x80e4
