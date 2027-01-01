@@ -26,9 +26,9 @@
 
 #include <stddef.h>
 
-RVA_DYNINIT(0x000ebd00, 0x17, g_scrollPace)
+RVA_DYNINIT(0x000ebd00, 0x17, g_scrollStepTimer)
 DATA(0x0024cfb0)
-CTimer g_scrollPace;
+CTimer g_scrollStepTimer;
 
 DATA(0x0024cfc0)
 u32 g_screenShakeEndTime;
@@ -52,7 +52,7 @@ RVA(0x000ebd30, 0x21)
 void ScreenPos_Reset() {
     g_screenShakeEndTime = 0;
     g_screenShakeDelayRemainingMs = 0;
-    g_scrollPace.Clear();
+    g_scrollStepTimer.Clear();
 }
 RVA(0x000ebd70, 0x366)
 void ScreenPos_Update(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) {
@@ -112,12 +112,12 @@ void ScreenPos_Update(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag)
         // Retail bug: the place worked out above is used only here. In every frame between two
         // steps of its own the background does not follow the camera, and that part of the way is
         // lost.
-        if (g_scrollPace.Expired()) {
+        if (g_scrollStepTimer.Expired()) {
             nx += g_ButeMgr.GetDword("BackPlane", "ScrollDistX");
             ny += g_ButeMgr.GetDword("BackPlane", "ScrollDistY");
             CPlane* g2 = g_backView;
             g2->SetScrollPosition(nx, ny);
-            g_scrollPace.Start(g_ButeMgr.GetDword("BackPlane", "ScrollTime"));
+            g_scrollStepTimer.Start(g_ButeMgr.GetDword("BackPlane", "ScrollTime"));
         }
     }
 
@@ -154,12 +154,12 @@ i32 ScreenPos_Archive(CArchiver* ar, i32 mode, u32, long) {
     }
     switch (mode) {
         case SERIAL_SAVE:
-            ar->Write(&g_scrollPace.m_start, sizeof(g_scrollPace.m_start));
-            ar->Write(&g_scrollPace.m_interval, sizeof(g_scrollPace.m_interval));
+            ar->Write(&g_scrollStepTimer.m_start, sizeof(g_scrollStepTimer.m_start));
+            ar->Write(&g_scrollStepTimer.m_interval, sizeof(g_scrollStepTimer.m_interval));
             break;
         case SERIAL_LOAD:
-            ar->Read(&g_scrollPace.m_start, sizeof(g_scrollPace.m_start));
-            ar->Read(&g_scrollPace.m_interval, sizeof(g_scrollPace.m_interval));
+            ar->Read(&g_scrollStepTimer.m_start, sizeof(g_scrollStepTimer.m_start));
+            ar->Read(&g_scrollStepTimer.m_interval, sizeof(g_scrollStepTimer.m_interval));
             break;
     }
     switch (mode) {

@@ -81,7 +81,7 @@ RVA(0x00014120, 0x1a9)
 b32 CAttract::OnEnter(i32 previousState) {
     while (ShowCursor(false) >= 0) {
     }
-    i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
+    i32 titleNumber = g_gameReg->m_numRuns % g_nAttractScreens + 1;
     CString titleName;
     titleName.Format("TITLE%d", titleNumber);
     LoadAndDisplayScreen(titleName, 0, 0, 1, 0);
@@ -167,7 +167,7 @@ b32 CAttract::OnRestore() {
 
     while (ShowCursor(false) >= 0) {
     }
-    i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
+    i32 titleNumber = g_gameReg->m_numRuns % g_nAttractScreens + 1;
     CString titleName;
     titleName.Format("TITLE%d", titleNumber);
     return LoadAndDisplayScreen(titleName, 0, 0, 1, 0);
@@ -181,7 +181,7 @@ b32 CAttract::OnRebuild() {
 
     while (ShowCursor(false) >= 0) {
     }
-    i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
+    i32 titleNumber = g_gameReg->m_numRuns % g_nAttractScreens + 1;
     CString titleName;
     titleName.Format("TITLE%d", titleNumber);
     return LoadAndDisplayScreen(titleName, 0, 0, 1, 0);

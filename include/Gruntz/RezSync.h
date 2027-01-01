@@ -7,7 +7,7 @@ class CVoiceMgr;
 
 void DisplayMessage(const char* msg);
 
-extern i32 g_attractStateCount;
+extern i32 g_nAttractScreens;
 
 extern i32 g_rezSync;
 extern i32 g_gameVersion;

@@ -398,7 +398,7 @@ b32 CPlay::OnUpdate() {
         LoadScrollSpeedOptions();
         m_world->m_level->ActivateObjects();
 
-        g_engineTimeMs = g_lastNow;
+        g_engineTimeMs = g_gameClockMs;
         g_engineFrameDelta = g_frameDelta;
 
         m_world->GetDynamicMgr()->UpdateObjects(false);
@@ -649,7 +649,7 @@ void CPlay::UpdateWorldFrame() {
     if (level->m_mainPlane != NULL) {
         level->m_mainPlane->ActivateVisibleObjects();
     }
-    g_engineTimeMs = g_lastNow;
+    g_engineTimeMs = g_gameClockMs;
     g_engineFrameDelta = g_frameDelta;
     m_world->GetDynamicMgr()->UpdateObjects(false);
     m_mgr->GetGruntMgr()->Update(g_frameDelta);
@@ -661,7 +661,7 @@ void CPlay::UpdateWorldFrame() {
 
 RVA(0x000c9cc0, 0x12e)
 i32 CPlay::UpdateLogic() {
-    u32 savedNow = g_lastNow;
+    u32 savedNow = g_gameClockMs;
     u32 savedDelta = g_frameDelta;
     u32 savedTime = g_frameTime;
 
@@ -819,7 +819,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
 
     m_inputBlocked = true;
     g_frameDelta = 0;
-    g_lastNow = 0;
+    g_gameClockMs = 0;
     g_frameTime = 0;
     g_isSecretLevel = false;
     if (level > SECRET_LEVEL_OFFSET) {
@@ -850,7 +850,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
         m_warpStonePositions[anchor].y = -1;
     }
 
-    g_engineTimeMs = g_lastNow;
+    g_engineTimeMs = g_gameClockMs;
     g_engineFrameDelta = g_frameDelta;
 
     for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {

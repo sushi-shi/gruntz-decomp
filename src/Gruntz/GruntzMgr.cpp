@@ -234,7 +234,7 @@ DATA(0x00245520)
 CString g_sDebug8;
 
 DATA(0x00245534)
-i32 g_attractStateCount;
+i32 g_nAttractScreens;
 DATA(0x0024553c)
 GruntDeathType g_nHazardDeath;
 
@@ -287,7 +287,7 @@ namespace NetLobby {
 } // namespace NetLobby
 
 DATA(0x00245580)
-i32 g_lastNow = 0;
+i32 g_gameClockMs = 0;
 DATA(0x00245584)
 u32 g_frameDelta = 0;
 DATA(0x00245588)
@@ -771,7 +771,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     }
 
     g_gameReg = this;
-    g_lastNow = timeGetTime();
+    g_gameClockMs = timeGetTime();
     g_frameDelta = 0;
     for (i32 slot = 0; slot < PLAYER_SLOT_COUNT; ++slot) {
         if (!m_players[slot].Init(slot)) {
@@ -846,13 +846,13 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     }
 
     CRezDir* attract = GetRezMgr()->GetDirFromPath("STATEZ_ATTRACT");
-    g_attractStateCount = 0;
+    g_nAttractScreens = 0;
     CString title;
-    title.Format("\\SCREENZ\\TITLE%d", g_attractStateCount + 1);
+    title.Format("\\SCREENZ\\TITLE%d", g_nAttractScreens + 1);
     CRezItm* titleImage = attract->GetRezFromPath(title, IMGTAG_XCP);
     while (titleImage != NULL) {
-        g_attractStateCount++;
-        title.Format("\\SCREENZ\\TITLE%d", g_attractStateCount + 1);
+        g_nAttractScreens++;
+        title.Format("\\SCREENZ\\TITLE%d", g_nAttractScreens + 1);
         titleImage = attract->GetRezFromPath(title, IMGTAG_XCP);
     }
     if (!SetGameState(mode, 1, false, 0)) {
@@ -1893,7 +1893,7 @@ b32 CGruntzMgr::OnUpdate() {
     CGameMgr::OnUpdate();
 
     if (m_curState->GetType() != GAMESTATE_MULTI) {
-        g_lastNow = g_gameAppNowMs;
+        g_gameClockMs = g_gameAppNowMs;
         g_frameDelta = g_gameAppFrameDeltaMs;
         if (g_frameDelta > 100) {
             g_frameDelta = 100;
@@ -3012,7 +3012,7 @@ void CGruntzMgr::ResetGameTime() {
         g_engineFrameDelta = 0;
     }
 
-    g_lastNow = g_gameAppNowMs;
+    g_gameClockMs = g_gameAppNowMs;
     g_frameDelta = g_gameAppFrameDeltaMs;
 }
 
@@ -3061,7 +3061,7 @@ void CGruntzMgr::StopAudio() {
 
 RVA(0x0008f7b0, 0x2b)
 void CGruntzMgr::SetTimes(unsigned long now, unsigned long delta, unsigned long abs) {
-    g_lastNow = now;
+    g_gameClockMs = now;
     g_frameDelta = delta;
     g_frameTime = abs;
     g_engineTimeMs = now;
@@ -4622,7 +4622,7 @@ b32 CGruntzMgr::Save(CArchiver* ar) {
     ar->Write(&m_gameMode, sizeof(m_gameMode));
     ar->Write(&m_computerPlayerCount, sizeof(m_computerPlayerCount));
     ar->Write(&m_viewBounds, sizeof(m_viewBounds));
-    ar->Write(&g_lastNow, sizeof(g_lastNow));
+    ar->Write(&g_gameClockMs, sizeof(g_gameClockMs));
     ar->Write(&g_frameDelta, sizeof(g_frameDelta));
     ar->Write(&g_frameTime, sizeof(g_frameTime));
     ar->Write(&g_frameTicks, sizeof(g_frameTicks));
@@ -4672,7 +4672,7 @@ b32 CGruntzMgr::Load(CArchiver* ar) {
     ar->Read(&m_gameMode, sizeof(m_gameMode));
     ar->Read(&m_computerPlayerCount, sizeof(m_computerPlayerCount));
     ar->Read(&m_viewBounds, sizeof(m_viewBounds));
-    ar->Read(&g_lastNow, sizeof(g_lastNow));
+    ar->Read(&g_gameClockMs, sizeof(g_gameClockMs));
     ar->Read(&g_frameDelta, sizeof(g_frameDelta));
     ar->Read(&g_frameTime, sizeof(g_frameTime));
     ar->Read(&g_frameTicks, sizeof(g_frameTicks));

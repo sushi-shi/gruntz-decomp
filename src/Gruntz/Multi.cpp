@@ -298,7 +298,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     ReceiveMessages();
     srand(m_rngSeed);
     g_frameDelta = 0;
-    g_lastNow = 0;
+    g_gameClockMs = 0;
     g_frameTime = 0;
     m_savedGameTimeMs = 0;
     m_mgr->GetChatMgr()->RemoveAll();
@@ -400,7 +400,7 @@ b32 CMulti::SetLevel(i32 level, i32 unused) {
     srand(m_rngSeed);
     g_playersInOptionsCount = 0;
     g_frameDelta = 0;
-    g_lastNow = 0;
+    g_gameClockMs = 0;
     g_frameTime = 0;
     m_savedGameTimeMs = 0;
     m_reserved5d0 = 0;
@@ -427,7 +427,7 @@ b32 CMulti::SetLevel(i32 level, i32 unused) {
     StartGame();
     srand(m_rngSeed);
     g_frameDelta = 0;
-    g_lastNow = 0;
+    g_gameClockMs = 0;
     g_frameTime = 0;
     m_savedGameTimeMs = 0;
     m_reserved5d0 = 0;
@@ -543,9 +543,9 @@ b32 CMulti::UpdateGameFrame() {
     }
 
     g_frameDelta = MULTI_FRAME_MS;
-    g_lastNow += MULTI_FRAME_MS;
+    g_gameClockMs += MULTI_FRAME_MS;
     g_frameTime += MULTI_FRAME_MS;
-    g_engineTimeMs = g_lastNow;
+    g_engineTimeMs = g_gameClockMs;
     g_engineFrameDelta = MULTI_FRAME_MS;
     UpdateAmbientMusic();
     m_mgr->m_commandMgr->ProcessAllCommands(m_processedGameFrame % NET_FRAME_RING);
@@ -687,7 +687,7 @@ b32 CMulti::SetupLobbyConnection() {
     if (!m_stateResources) {
         return false;
     }
-    i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
+    i32 titleNumber = g_gameReg->m_numRuns % g_nAttractScreens + 1;
     CString title;
     title.Format("TITLE%d", titleNumber);
 

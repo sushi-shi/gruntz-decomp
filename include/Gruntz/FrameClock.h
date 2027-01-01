@@ -12,7 +12,7 @@ GZ_ENUM_CONST_BEGIN(FrameClockPeriod)
     FRAME_CLOCK_PERIOD_500_MS = 500
 GZ_ENUM_CONST_END(FrameClockPeriod)
 
-extern i32 g_lastNow;
+extern i32 g_gameClockMs;
 
 extern u32 g_frameDelta;
 extern u32 g_frameTime;
