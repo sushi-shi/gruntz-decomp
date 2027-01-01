@@ -7,6 +7,7 @@
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
+#include <DDrawMgr/DDrawSurfaceMgrInline.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorkerList.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
@@ -25,7 +26,6 @@
 #include <SafeDelete.h>
 #include <Wap32/Object.h>
 #include <Wap32/WapObj.h>
-#include <Wap32/WapObjInline.h>
 #include <Wwd/WwdObjMgr.h>
 
 #include <dsound.h>
@@ -103,7 +103,7 @@ i32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
         return 0;
     }
     if (HAS(static_cast<DDrawSurfaceMgrFlags>(flags), SURFACEMGR_DIRECT_OBJECT_MOVEMENT)) {
-        m_level->m_flags |= 4;
+        m_level->AddFlags(4);
     }
     if (!m_displayBuffers->CreateChildren(w, h, bpp, flags)) {
         SetInitError(WORLDERR_CREATE_PAGES);
@@ -382,6 +382,16 @@ LoadRecordFile(const char* name, CSnapshotHeader* hdrOut, void* buf, u32 len, i3
     return 1;
 }
 
+RVA_COMPGEN(0x00156d00, 0x1e, ??_GCDDrawPaletteRegistry@@UAEPAXI@Z)
+RVA_COMPGEN(0x00156df0, 0x1e, ??_GCImageSetRegistry@@UAEPAXI@Z)
+RVA_COMPGEN(0x00156f30, 0x1e, ??_GCTransientDrawList@@UAEPAXI@Z)
+RVA_COMPGEN(0x001570b0, 0x1e, ??_GCTransientPixel@@UAEPAXI@Z)
+RVA_COMPGEN(0x00157220, 0x1e, ??_GCTransientImage@@UAEPAXI@Z)
+RVA_COMPGEN(0x001574b0, 0x1e, ??_GCDisplayBuffers@@UAEPAXI@Z)
+RVA_COMPGEN(0x00157550, 0x1e, ??_GCSoundMgr@@UAEPAXI@Z)
+RVA_COMPGEN(0x00157610, 0x1e, ??_GCDynamicMgr@@UAEPAXI@Z)
+RVA_COMPGEN(0x00157700, 0x1e, ??_GCLogicMgr@@UAEPAXI@Z)
+RVA_COMPGEN(0x001577c0, 0x1e, ??_GCAniMgr@@UAEPAXI@Z)
 RVA_COMPGEN(0x001578b0, 0x51, ??1CArchiver@@UAE@XZ)
 RVA_COMPGEN(0x00157960, 0x1e, ??_GCArchiver@@UAEPAXI@Z)
 RVA_COMPGEN(0x00157980, 0x74, ??1CFileMem@@UAE@XZ)

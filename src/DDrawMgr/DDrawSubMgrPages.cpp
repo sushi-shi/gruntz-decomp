@@ -9,7 +9,6 @@
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DDrawPlacedWorker.h>
-#include <DDrawMgr/DDrawSubMgr.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorker.h>
@@ -42,7 +41,7 @@
 #include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/Object.h>
-#include <Wap32/WapObj.h>
+#include <Wap32/WapObjInline.h>
 
 #include <new>
 #include <stdio.h>
@@ -291,71 +290,6 @@ i32 CDisplayBuffers::CopyOverlayToBack() {
     return 1;
 }
 
-RVA(0x00158f30, 0x27)
-CRenderSurface::CRenderSurface(CWap* owner, i32 id, i32 flags)
-    : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
-    m_width = 0;
-}
-RVA(0x00158f60, 0x1d)
-i32 CRenderSurface::IsValid() {
-    if (m_width <= 0) {
-        return 0;
-    }
-    if (m_world != NULL && m_id != -1) {
-        return 1;
-    }
-    return 0;
-}
-
-RVA(0x00158f80, 0x6)
-unsigned long CRenderSurface::GetType() {
-    return CLASSID_RENDER_SURFACE;
-}
-
 RVA_COMPGEN(0x00158f90, 0x1e, ??_GCRenderSurface@@UAEPAXI@Z)
-
-RVA_COMPGEN(0x00158fb0, 0x19, ??1CRenderSurface@@UAE@XZ)
-
-RVA(0x00159080, 0x8)
-void CRenderSurface::Unload() {
-    m_width = 0;
-}
-
-RVA(0x00159090, 0x24)
-i32 CVirtPage::IsValid() {
-    if (m_surface != NULL && m_width > 0 && m_world != NULL && m_id != -1) {
-        return 1;
-    }
-    return 0;
-}
-
-RVA(0x001590c0, 0x6)
-unsigned long CVirtPage::GetType() {
-    return CLASSID_RENDER_BUFFER;
-}
-
 RVA_COMPGEN(0x001590d0, 0x1e, ??_GCVirtPage@@UAEPAXI@Z)
-RVA(0x001590f0, 0x56)
-CVirtPage::~CVirtPage() {
-    Unload();
-}
-
-RVA(0x00159150, 0x24)
-i32 CDDrawFrontSurface::IsValid() {
-    if (m_surface != NULL && m_width > 0 && m_world != NULL && m_id != -1) {
-        return 1;
-    }
-    return 0;
-}
-
-RVA(0x00159180, 0x6)
-unsigned long CDDrawFrontSurface::GetType() {
-    return CLASSID_FRONT_SURFACE;
-}
-
 RVA_COMPGEN(0x00159190, 0x1e, ??_GCDDrawFrontSurface@@UAEPAXI@Z)
-RVA_COMPGEN(0x001591b0, 0x19, ??1CDDrawFrontSurface@@UAE@XZ)
-RVA(0x001591d0, 0x8)
-void CDDrawFrontSurface::Unload() {
-    m_width = 0;
-}

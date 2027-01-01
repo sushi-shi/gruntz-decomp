@@ -13,9 +13,7 @@
 
 class CDDrawPaletteRegistry : public CWapObj {
 public:
-    CDDrawPaletteRegistry(CWap* owner) : CWapObj(owner, 0, 0) {
-        m_activePalette = NULL;
-    }
+    CDDrawPaletteRegistry(CWap* owner);
     virtual i32 IsValid() OVERRIDE;
     virtual i32 IsReady() OVERRIDE;
     virtual void Unload() OVERRIDE;

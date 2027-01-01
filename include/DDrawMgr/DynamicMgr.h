@@ -28,10 +28,7 @@ class CDynamicMgr : public CWapObj {
 public:
     inline CDynamic* NextChild();
     inline CDynamic* FirstChild();
-    CDynamicMgr(CWap* owner) : CWapObj(owner, 0, 0) {
-        m_walkCursor = NULL;
-        m_spriteScanCursor = NULL;
-    }
+    CDynamicMgr(CWap* owner);
 
     virtual ~CDynamicMgr() OVERRIDE;
     virtual i32 IsValid() OVERRIDE;

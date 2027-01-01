@@ -25,11 +25,20 @@ public:
     }
 
     virtual void Reset();
-    virtual CString GetName();
+    RVA(0x00157920, 0x20)
+    virtual CString GetName() {
+        return m_name;
+    }
     virtual i32 GetLength() = 0;
     virtual i32 GetOffset() = 0;
-    virtual i32 WantRead();
-    virtual i32 WantCreate();
+    RVA(0x00157940, 0x4)
+    virtual i32 WantRead() {
+        return m_mode;
+    }
+    RVA(0x00157950, 0xb)
+    virtual i32 WantCreate() {
+        return m_mode == 0;
+    }
     virtual i32 Open() = 0;
     virtual i32 Ready() = 0;
     virtual i32 Read(void* buf, i32 n) = 0;
@@ -48,20 +57,16 @@ public:
     virtual ~CFileMem() OVERRIDE {
         Close();
     }
-    RVA(0x00157a70, 0x5)
-    virtual void Close() OVERRIDE {
-        Reset();
+    virtual void Close() OVERRIDE;
+    virtual void Reset() OVERRIDE;
+    RVA(0x00157a00, 0x4)
+    virtual i32 GetLength() OVERRIDE {
+        return m_length;
     }
-    RVA(0x00157a50, 0x16)
-    virtual void Reset() OVERRIDE {
-        m_length = 0;
-        m_offset = 0;
-        m_option = 0;
-        m_mode = 0;
-        m_name.Empty();
+    RVA(0x00157a10, 0x4)
+    virtual i32 GetOffset() OVERRIDE {
+        return m_offset;
     }
-    virtual i32 GetLength() OVERRIDE;
-    virtual i32 GetOffset() OVERRIDE;
     virtual i32 Open() OVERRIDE;
     virtual i32 Ready() OVERRIDE;
     virtual i32 Read(void* buf, i32 n) OVERRIDE;
@@ -71,5 +76,26 @@ public:
     i32 m_length;
     i32 m_offset;
 };
+
+RVA(0x00157a40, 0x10)
+inline void CArchiver::Reset() {
+    m_option = 0;
+    m_mode = 0;
+    m_name.Empty();
+}
+
+RVA(0x00157a50, 0x16)
+inline void CFileMem::Reset() {
+    m_length = 0;
+    m_offset = 0;
+    m_option = 0;
+    m_mode = 0;
+    m_name.Empty();
+}
+
+RVA(0x00157a70, 0x5)
+inline void CFileMem::Close() {
+    Reset();
+}
 
 #endif // SRC_IO_FILEMEM_H

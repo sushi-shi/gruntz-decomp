@@ -829,6 +829,7 @@ flags = "cpp"
 unit = "ddrawsurfacemgr"
 source = "src/DDrawMgr/DDrawSurfaceMgr.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "ddrawworkerregistry"
@@ -896,14 +897,16 @@ source = "src/Wwd/WwdGameObjectRender.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "ddrawsubmgr"
-source = "src/DDrawMgr/DDrawSubMgr.cpp"
+unit = "soundmgr"
+source = "src/DDrawMgr/SoundMgr.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "ddrawsubmgrpages"
 source = "src/DDrawMgr/DDrawSubMgrPages.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "dynamicmgr"

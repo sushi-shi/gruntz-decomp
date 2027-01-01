@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/AniAdvance.h>
-#include <DDrawMgr/DDrawSubMgr.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>

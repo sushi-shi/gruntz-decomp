@@ -24,19 +24,28 @@ GZ_ENUM_FLAGS_OPS(RenderBufferFlags)
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CVirtPage : public CRenderSurface {
 public:
-    virtual i32 IsValid() OVERRIDE;
+    RVA(0x00159090, 0x24)
+    virtual i32 IsValid() OVERRIDE {
+        if (m_surface != NULL && m_width > 0 && m_world != NULL && m_id != WAPOBJ_ID_NONE) {
+            return 1;
+        }
+        return 0;
+    }
 
     void DrawCount(RECT* rc, i32 n);
     void DrawLabel(RECT* rc, char* text);
 
 public:
-    CVirtPage(CWap* mgr, i32 kind, i32 flags) : CRenderSurface(INLINE_CTOR, mgr, kind, flags) {
+    CVirtPage(CWap* mgr, i32 kind, i32 flags) : CRenderSurface(mgr, kind, flags) {
         m_surface = NULL;
         m_ownsSurface = true;
     }
 
     virtual void Unload() OVERRIDE;
-    virtual unsigned long GetType() OVERRIDE;
+    RVA(0x001590c0, 0x6)
+    virtual unsigned long GetType() OVERRIDE {
+        return CLASSID_RENDER_BUFFER;
+    }
 
     virtual i32 SetGeom(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
     virtual i32 InitFromSurface(CDDSurface* src);
@@ -56,6 +65,11 @@ public:
 
     b32 m_ownsSurface;
 };
+
+RVA(0x001590f0, 0x56)
+inline CVirtPage::~CVirtPage() {
+    Unload();
+}
 
 #define COPY_RENDER_BUFFER(dst, src)                                                               \
     (dst)->GetSurface()->BltFast(0, 0, (src)->GetSurface(), &(src)->m_srcRect, DDBLTFAST_WAIT)

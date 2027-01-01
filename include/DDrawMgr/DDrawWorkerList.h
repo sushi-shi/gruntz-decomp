@@ -14,7 +14,7 @@ class CImageSet;
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CTransientDrawList : public CWapObj {
 public:
-    CTransientDrawList(CWap* owner) : CWapObj(owner, 0, 0) {}
+    CTransientDrawList(CWap* owner);
 
     virtual ~CTransientDrawList() OVERRIDE;
 

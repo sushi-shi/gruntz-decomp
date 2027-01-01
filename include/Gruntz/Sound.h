@@ -44,10 +44,15 @@ public:
     i32 m_lastPlayTimeMs;
     i32 m_replayDelayMs;
 };
-inline CSound::CSound(i32 cueId, CWap* owner) : CWapObj(owner, cueId, 0, CWapObj::NO_SEED) {
+inline CSound::CSound(i32 cueId, CWap* owner) : CWapObj(owner, cueId, 0) {
     m_sound = NULL;
     m_replayDelayMs = 0;
     m_lastPlayTimeMs = 0;
+}
+
+RVA(0x00158680, 0x5b)
+inline CSound::~CSound() {
+    Unload();
 }
 
 #endif // GRUNTZ_SOUND_H

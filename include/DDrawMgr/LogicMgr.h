@@ -12,32 +12,14 @@
 
 class CLogicMgr : public CWapObj {
 public:
-    CLogicMgr(CWap* owner) : CWapObj(owner, 0, 0, CWapObj::NO_SEED) {}
+    CLogicMgr(CWap* owner);
     virtual ~CLogicMgr() OVERRIDE;
 
-    RVA(0x001576d0, 0x16)
-    virtual i32 IsValid() OVERRIDE {
-        if (m_world == NULL) {
-            goto fail;
-        }
-        if (m_id != -1) {
-            return 1;
-        }
-
-    fail:
-        return 0;
-    }
-
-    RVA(0x00157790, 0x6)
-    virtual i32 IsReady() OVERRIDE {
-        return 1;
-    }
+    virtual i32 IsValid() OVERRIDE;
+    virtual i32 IsReady() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
-    RVA(0x001576f0, 0x6)
-    virtual unsigned long GetType() OVERRIDE {
-        return CLASSID_LOGICRECORDREGISTRY;
-    }
+    virtual unsigned long GetType() OVERRIDE;
 
     virtual CLogic* RegisterLogicType(LogicRecordDispatchFn dispatch, const char* key, i32 flags);
 

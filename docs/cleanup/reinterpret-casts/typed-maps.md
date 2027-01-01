@@ -9,35 +9,16 @@ The original [MapTyped.h](../../../include/Utils/MapTyped.h) expressions were:
 | Wrapper | Original expression | Status |
 | --- | --- | --- |
 | `MapLookup(CMapStringToPtr&, LPCTSTR, T*&)` | `map.Lookup(key, reinterpret_cast<void*&>(out))` | Retained unsafe seam; temporary-output repair reverted |
-| `MapLookup(CMapPtrToPtr&, void*, T*&)` | `map.Lookup(key, reinterpret_cast<void*&>(out))` | Fixed |
-| `MapGetNext(CMapStringToPtr&, POSITION&, K&, T*&)` | `map.GetNextAssoc(pos, key, reinterpret_cast<void*&>(out))` | Fixed |
-| `MapGetNext(CMapPtrToPtr&, POSITION&, K&, T*&)` | `map.GetNextAssoc(pos, key, reinterpret_cast<void*&>(out))` | Fixed |
+| `MapLookup(CMapPtrToPtr&, void*, T*&)` | `map.Lookup(key, reinterpret_cast<void*&>(out))` | Retained unsafe seam; retail's bytes need it |
+| `MapGetNext(CMapStringToPtr&, POSITION&, K&, T*&)` | `map.GetNextAssoc(pos, key, reinterpret_cast<void*&>(out))` | Retained unsafe seam; retail's bytes need it |
+| `MapGetNext(CMapPtrToPtr&, POSITION&, K&, T*&)` | `map.GetNextAssoc(pos, key, reinterpret_cast<void*&>(out))` | Retained unsafe seam; retail's bytes need it |
 | `MapLookupById(CMapPtrToPtr&, i32, T*&)` | `map.Lookup(reinterpret_cast<void*>(id), reinterpret_cast<void*&>(out))` | Both casts retained; output temporary repair reverted |
 
 The parameter `out` designates a caller-owned pointer object of type `T*`. Casting its reference to `void*&` does not convert that pointer's value: it asks MFC to access the **same pointer object** as `void*`. For non-void `T`, equal size/alignment under VC5 does not establish type accessibility. A successful write through the punned reference is not justified by standard C++ aliasing rules. No extra object is created by the cast. See [type accessibility](https://eel.is/c++draft/basic.lval) and [reference reinterpretation](https://eel.is/c++draft/expr.reinterpret.cast#11).
 
-The pointer-key `MapLookup` overload uses real output storage:
+All of them hand MFC the caller's own pointer. A local `void*` that is copied afterwards is the safe spelling, and it is not what the original compiled from: retail keeps the store of the initial `NULL` into the pointer whose address it passes, which the compiler drops when a local is passed instead.
 
-```cpp
-void* value;
-BOOL found = map.Lookup(key, value);
-if (found) {
-    out = static_cast<T*>(value);
-}
-return found;
-```
-
-Failure leaves `out` untouched and returns the original `BOOL`, rather than overwriting it with null or normalizing the result. Both iteration wrappers now use:
-
-```cpp
-void* value;
-map.GetNextAssoc(pos, key, value);
-out = static_cast<T*>(value);
-```
-
-Valid iteration always writes a value. The temporary ends after the call; it neither owns nor extends the pointed-to object's lifetime. A successful conversion still requires that the map's erased value represents the intended `T` object/address. It does not perform RTTI checking or a multiple-inheritance adjustment from an unrelated base pointer. This fix addresses output-slot aliasing, not corrupt maps or stale pointees.
-
-The string-key lookup currently retains its earlier implementation:
+The string-key lookup:
 
 ```cpp
 template<class T> inline BOOL MapLookup(CMapStringToPtr& map, LPCTSTR key, T*& out) {
@@ -55,7 +36,7 @@ template<class T> inline BOOL MapLookupById(CMapPtrToPtr& map, i32 id, T*& out) 
 }
 ```
 
-[CGruntMgr::UpdateTargetingCursor](../../../src/Gruntz/GruntMgr.cpp) reaches this wrapper through [ChildGroup::LookupRegisteredObject](../../../include/DDrawMgr/DynamicMgr.h). Its temporary-output repair also changed the cursor's compiler output. A focused comparison restored this wrapper alone and recovered the prior cursor result. Reapplying the separate, type-correct `LONG` coordinate parameters then preserved that result, so the [coordinate repair](trigger-coordinates.md) remains. The ID wrapper's output-slot aliasing hazard is still outstanding; its separate integer-to-pointer key representation is described below. Three safe wrappers remain: pointer-key `MapLookup` and both `MapGetNext` overloads.
+[CGruntMgr::UpdateTargetingCursor](../../../src/Gruntz/GruntMgr.cpp) reaches this wrapper through [ChildGroup::LookupRegisteredObject](../../../include/DDrawMgr/DynamicMgr.h). Its temporary-output repair also changed the cursor's compiler output. A focused comparison restored this wrapper alone and recovered the prior cursor result. Reapplying the separate, type-correct `LONG` coordinate parameters then preserved that result, so the [coordinate repair](trigger-coordinates.md) remains. The ID wrapper's output-slot aliasing hazard is still outstanding; its separate integer-to-pointer key representation is described below. The pointer-key `MapLookup` and both `MapGetNext` overloads had a local output variable for a while. Retail stores the initial `NULL` into the very pointer it then hands to MFC: with the pun fourteen functions of `SoundMgr.cpp`, `DynamicMgr.cpp` and `WwdGameObject.cpp` are exact that were not with the local.
 
 ## SDK and GitHub comparison
 

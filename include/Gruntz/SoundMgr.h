@@ -16,19 +16,9 @@ class CRezItm;
 class CSoundMgr : public CWapObj {
 public:
     inline void TickVolumeRamps();
-    CSoundMgr(CWap* owner) : CWapObj(owner, 0, 0, CWapObj::NO_SEED) {
-        m_soundStream = NULL;
-        m_defaultReplayDelayMs = 0;
-    }
+    CSoundMgr(CWap* owner);
 
-    RVA(0x00157530, 0x17)
-    virtual i32 IsValid() OVERRIDE {
-
-        if (m_soundStream == NULL && m_silentMode == false) {
-            return 0;
-        }
-        return 1;
-    }
+    virtual i32 IsValid() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
 
