@@ -2848,13 +2848,12 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 return true;
             }
 
-            POINT source = {
-                grunt->GetSpriteObject()->m_screenX,
-                grunt->GetSpriteObject()->m_screenY
-            };
-            m_world->GetLevel()->WorldToViewport(&source.x, &source.y);
-            POINT destination = {x, y};
-            m_world->GetLevel()->WorldToViewport(&destination.x, &destination.y);
+            LONG sourceX = grunt->GetSpriteObject()->m_screenX;
+            LONG sourceY = grunt->GetSpriteObject()->m_screenY;
+            LONG targetX = x;
+            LONG targetY = y;
+            m_world->GetLevel()->WorldToViewport(&sourceX, &sourceY);
+            m_world->GetLevel()->WorldToViewport(&targetX, &targetY);
             u16 color;
             if (grunt->IsPtInToolAA(x, y)) {
                 color = PackRgb16(0xff, 0, 0);
@@ -2863,7 +2862,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 color = PackRgb16(0x20, 0x20, 0x20);
                 play->SetCursor(m_targetingCursorId, false);
             }
-            play->ShowPathPreview(source, destination, color);
+            play->ShowPathPreview(sourceX, sourceY, targetX, targetY, color);
             return true;
         }
     } else {
@@ -2967,13 +2966,12 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
             case PICKUP_WELDER:
             case PICKUP_WINGZ:
                 if (targetingCursorId != 0) {
-                    POINT source = {
-                        grunt->GetSpriteObject()->m_screenX,
-                        grunt->GetSpriteObject()->m_screenY
-                    };
-                    m_world->GetLevel()->WorldToViewport(&source.x, &source.y);
-                    POINT destination = {x, y};
-                    m_world->GetLevel()->WorldToViewport(&destination.x, &destination.y);
+                    LONG sourceX = grunt->GetSpriteObject()->m_screenX;
+                    LONG sourceY = grunt->GetSpriteObject()->m_screenY;
+                    LONG targetX = x;
+                    LONG targetY = y;
+                    m_world->GetLevel()->WorldToViewport(&sourceX, &sourceY);
+                    m_world->GetLevel()->WorldToViewport(&targetX, &targetY);
                     u16 color;
                     if (grunt->IsPtInToolAA(x, y)) {
                         color = PackRgb16(0xff, 0, 0);
@@ -2982,7 +2980,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                         color = PackRgb16(0x20, 0x20, 0x20);
                         play->SetCursor(m_targetingCursorId, false);
                     }
-                    play->ShowPathPreview(source, destination, color);
+                    play->ShowPathPreview(sourceX, sourceY, targetX, targetY, color);
                     return true;
                 }
                 break;
