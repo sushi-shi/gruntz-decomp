@@ -2141,7 +2141,7 @@ class:CCommandMgr	class	CCommandMgr	include/Gruntz/CommandMgr.h	18	ours			fits	8
 field:CCommandMgr::m_manager	field	CCommandMgr::m_manager	include/Gruntz/CommandMgr.h	8	ours				aee53b38e1c4	keep	the CGruntzMgr given to Init
 field:CCommandMgr::m_pendingLocalCommands	field	CCommandMgr::m_pendingLocalCommands	include/Gruntz/CommandMgr.h	6	ours				aee53b38e1c4	keep	local commands CMulti::Render takes one a tick and gives a slot
 field:CCommandMgr::m_queuedCommands	field	CCommandMgr::m_queuedCommands	include/Gruntz/CommandMgr.h	15	ours				aee53b38e1c4	keep	every command until it is processed
-method:CCommandMgr::AddCommand	method	CCommandMgr::AddCommand	include/Gruntz/CommandMgr.h	19	ours			fits	d50ca9a63d40	proven	jump table: the class is `CCommandMgr` (was EnqueueCommand)
+method:CCommandMgr::AddCommand	method	CCommandMgr::AddCommand	include/Gruntz/CommandMgr.h	20	ours			fits	d50ca9a63d40	proven	jump table: the class is `CCommandMgr` (was EnqueueCommand)
 method:CCommandMgr::Archive	method	CCommandMgr::Archive	include/Gruntz/CommandMgr.h	1	ours			fits	d50ca9a63d40	proven	jump table: the family Archive, fits its slot (was Serialize)
 method:CCommandMgr::BeginGuard	method	CCommandMgr::BeginGuard	include/Gruntz/CommandMgr.h	1	ours			not judged: no retail address	d50ca9a63d40	keep	inferred: PLAYERCMD_GUARD_BEGIN through the protected AddCommand
 method:CCommandMgr::EndGuard	method	CCommandMgr::EndGuard	include/Gruntz/CommandMgr.h	1	ours			not judged: no retail address	d50ca9a63d40	keep	inferred: PLAYERCMD_GUARD_END
@@ -4177,13 +4177,13 @@ method:CGruntzApp::OnCreateGameWindow	method	CGruntzApp::OnCreateGameWindow	incl
 method:CGruntzApp::ShowError	method	CGruntzApp::ShowError	include/Gruntz/GruntzApp.h	0	ours			out	eb030e15e2f0	todo	DisplayError fits the wide slot only and misses the slot of CGameApp; int ShowError() fits CGameApp and not this class: no name of 3,200 fits both
 method:CGruntzApp::Term	method	CGruntzApp::Term	include/Gruntz/GruntzApp.h	1	ours			fits	eb030e15e2f0	proven	jump table: 2 of 2 with CGruntzWnd::Term (was CloseResources)
 file:GruntzCommand.h	file	GruntzCommand.h	include/Gruntz/GruntzCommand.h	104	ours				f8ec217570bb	keep	the three command classes
-class:CGruntzCommand	class	CGruntzCommand	include/Gruntz/GruntzCommand.h	29	rtti	RTTI class CGruntzCommand		fits	5b6c595f0fc9	auto:rtti	
-class:CGruntzMultiCommand	class	CGruntzMultiCommand	include/Gruntz/GruntzCommand.h	21	rtti	RTTI class CGruntzMultiCommand		fits	5b6c595f0fc9	auto:rtti	
-class:CGruntzSingleCommand	class	CGruntzSingleCommand	include/Gruntz/GruntzCommand.h	21	rtti	RTTI class CGruntzSingleCommand		fits	5b6c595f0fc9	auto:rtti	
+class:CGruntzCommand	class	CGruntzCommand	include/Gruntz/GruntzCommand.h	28	rtti	RTTI class CGruntzCommand		fits	5b6c595f0fc9	auto:rtti	
+class:CGruntzMultiCommand	class	CGruntzMultiCommand	include/Gruntz/GruntzCommand.h	22	rtti	RTTI class CGruntzMultiCommand		fits	5b6c595f0fc9	auto:rtti	
+class:CGruntzSingleCommand	class	CGruntzSingleCommand	include/Gruntz/GruntzCommand.h	22	rtti	RTTI class CGruntzSingleCommand		fits	5b6c595f0fc9	auto:rtti	
 enum:GruntzCommandRecordKind	enum	GruntzCommandRecordKind	include/Gruntz/GruntzCommand.h	0	ours				0cef188b9138	keep	tested and set by the command manager and the network code
 enumerator:COMMAND_SUBMIT_IMMEDIATE	enumerator	COMMAND_SUBMIT_IMMEDIATE	include/Gruntz/GruntzCommand.h	2	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
 enumerator:COMMAND_SUBMIT_PENDING_SLOT	enumerator	COMMAND_SUBMIT_PENDING_SLOT	include/Gruntz/GruntzCommand.h	1	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
-enumerator:COMMAND_SUBMIT_SCHEDULED	enumerator	COMMAND_SUBMIT_SCHEDULED	include/Gruntz/GruntzCommand.h	3	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
+enumerator:COMMAND_SUBMIT_SCHEDULED	enumerator	COMMAND_SUBMIT_SCHEDULED	include/Gruntz/GruntzCommand.h	4	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
 enumerator:GruntzCommandRecordKind::COMMAND_RECORD_INVALID	enumerator	GruntzCommandRecordKind::COMMAND_RECORD_INVALID	include/Gruntz/GruntzCommand.h	0	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
 enumerator:GruntzCommandRecordKind::COMMAND_RECORD_MULTI	enumerator	GruntzCommandRecordKind::COMMAND_RECORD_MULTI	include/Gruntz/GruntzCommand.h	3	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
 enumerator:GruntzCommandRecordKind::COMMAND_RECORD_SINGLE	enumerator	GruntzCommandRecordKind::COMMAND_RECORD_SINGLE	include/Gruntz/GruntzCommand.h	3	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
@@ -4191,7 +4191,7 @@ enumerator:MULTI_COMMAND_UNIT_MAX	enumerator	MULTI_COMMAND_UNIT_MAX	include/Grun
 field:CGruntzCommand::m_commandKind	field	CGruntzCommand::m_commandKind	include/Gruntz/GruntzCommand.h	17	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzCommand::m_playerIndex	field	CGruntzCommand::m_playerIndex	include/Gruntz/GruntzCommand.h	17	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzCommand::m_scheduleSlot	field	CGruntzCommand::m_scheduleSlot	include/Gruntz/GruntzCommand.h	18	ours				1e86b7cd4056	keep	fits every reader and writer
-field:CGruntzCommand::m_submitFlags	field	CGruntzCommand::m_submitFlags	include/Gruntz/GruntzCommand.h	14	ours				1e86b7cd4056	keep	fits every reader and writer
+field:CGruntzCommand::m_submitFlags	field	CGruntzCommand::m_submitFlags	include/Gruntz/GruntzCommand.h	15	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzCommand::m_targetXOrPlayerIndex	field	CGruntzCommand::m_targetXOrPlayerIndex	include/Gruntz/GruntzCommand.h	15	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzCommand::m_targetYOrUnitIndex	field	CGruntzCommand::m_targetYOrUnitIndex	include/Gruntz/GruntzCommand.h	15	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzMultiCommand::m_unitMask	field	CGruntzMultiCommand::m_unitMask	include/Gruntz/GruntzCommand.h	9	ours				1e86b7cd4056	keep	one bit for each unit the command is for
@@ -4202,7 +4202,7 @@ global:CGruntzSingleCommand::s_freeList	global	CGruntzSingleCommand::s_freeList	
 method:CGruntzCommand::Archive	method	CGruntzCommand::Archive	include/Gruntz/GruntzCommand.h	3	ours			not judged: no retail address	15aac5c7f55a	todo	renamed from CGruntzCommand::Serialize. not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
 method:CGruntzCommand::Free	method	CGruntzCommand::Free	include/Gruntz/GruntzCommand.h	4	ours			not judged: no retail address	15aac5c7f55a	proven	pure virtual of two overrides that both fit the jump table
 method:CGruntzCommand::GetType	method	CGruntzCommand::GetType	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	proven	pure virtual of two overrides that both fit the jump table
-method:CGruntzCommand::In	method	CGruntzCommand::In	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	proven	pure virtual of two overrides that both fit the jump table
+method:CGruntzCommand::In	method	CGruntzCommand::In	include/Gruntz/GruntzCommand.h	0	ours			not judged: no retail address	15aac5c7f55a	proven	pure virtual of two overrides that both fit the jump table
 method:CGruntzCommand::Init	method	CGruntzCommand::Init	include/Gruntz/GruntzCommand.h	2	ours			fits	15aac5c7f55a	proven	jump table: fits
 method:CGruntzCommand::Load	method	CGruntzCommand::Load	include/Gruntz/GruntzCommand.h	0	ours			not judged: no retail address	15aac5c7f55a	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
 method:CGruntzCommand::Out	method	CGruntzCommand::Out	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	proven	pure virtual of two overrides that both fit the jump table
@@ -4214,7 +4214,7 @@ method:CGruntzMultiCommand::Free	method	CGruntzMultiCommand::Free	include/Gruntz
 method:CGruntzMultiCommand::FreeAll	method	CGruntzMultiCommand::FreeAll	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 method:CGruntzMultiCommand::GetFreeCommand	method	CGruntzMultiCommand::GetFreeCommand	include/Gruntz/GruntzCommand.h	3	ours			fits	15aac5c7f55a	proven	jump table: 2 of 2, beside `Free` and `FreeAll` (was Allocate)
 method:CGruntzMultiCommand::GetType	method	CGruntzMultiCommand::GetType	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
-method:CGruntzMultiCommand::In	method	CGruntzMultiCommand::In	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
+method:CGruntzMultiCommand::In	method	CGruntzMultiCommand::In	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
 method:CGruntzMultiCommand::Init	method	CGruntzMultiCommand::Init	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 method:CGruntzMultiCommand::Load	method	CGruntzMultiCommand::Load	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
 method:CGruntzMultiCommand::Out	method	CGruntzMultiCommand::Out	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
@@ -4226,7 +4226,7 @@ method:CGruntzSingleCommand::Free	method	CGruntzSingleCommand::Free	include/Grun
 method:CGruntzSingleCommand::FreeAll	method	CGruntzSingleCommand::FreeAll	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 method:CGruntzSingleCommand::GetFreeCommand	method	CGruntzSingleCommand::GetFreeCommand	include/Gruntz/GruntzCommand.h	3	ours			fits	15aac5c7f55a	proven	jump table: 2 of 2, beside `Free` and `FreeAll` (was Allocate)
 method:CGruntzSingleCommand::GetType	method	CGruntzSingleCommand::GetType	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
-method:CGruntzSingleCommand::In	method	CGruntzSingleCommand::In	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
+method:CGruntzSingleCommand::In	method	CGruntzSingleCommand::In	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
 method:CGruntzSingleCommand::Init	method	CGruntzSingleCommand::Init	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	proven	jump table: both classes fit
 method:CGruntzSingleCommand::Load	method	CGruntzSingleCommand::Load	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
 method:CGruntzSingleCommand::Out	method	CGruntzSingleCommand::Out	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
@@ -4520,7 +4520,7 @@ field:CGruntzMgr::m_lobbyProbed	field	CGruntzMgr::m_lobbyProbed	include/Gruntz/G
 field:CGruntzMgr::m_mapMgr	field	CGruntzMgr::m_mapMgr	include/Gruntz/GruntzMgr.h	7	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_tileGrid. proposal: a CGruntzMapMgr, its accessor is GetMapMgr
 field:CGruntzMgr::m_midi	field	CGruntzMgr::m_midi	include/Gruntz/GruntzMgr.h	36	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_modalBusy	field	CGruntzMgr::m_modalBusy	include/Gruntz/GruntzMgr.h	17	ours				53f2bbf27f55	keep	fits every reader and writer
-field:CGruntzMgr::m_modeSize	field	CGruntzMgr::m_modeSize	include/Gruntz/GruntzMgr.h	26	ours				53f2bbf27f55	keep	fits every reader and writer
+field:CGruntzMgr::m_modeSize	field	CGruntzMgr::m_modeSize	include/Gruntz/GruntzMgr.h	24	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_moviezOnCd	field	CGruntzMgr::m_moviezOnCd	include/Gruntz/GruntzMgr.h	3	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_haveMoviez. done: true only when the archive is found on the CD
 field:CGruntzMgr::m_numMovies	field	CGruntzMgr::m_numMovies	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	the registry key it is read from and written to
 field:CGruntzMgr::m_numRuns	field	CGruntzMgr::m_numRuns	include/Gruntz/GruntzMgr.h	12	ours				53f2bbf27f55	keep	the registry key it is read from and written to
@@ -4610,7 +4610,7 @@ method:CGruntzMgr::FindState	method	CGruntzMgr::FindState	include/Gruntz/GruntzM
 method:CGruntzMgr::GetCdRomDriveLetter	method	CGruntzMgr::GetCdRomDriveLetter	include/Gruntz/GruntzMgr.h	4	ours			fits	ea12605d6fc3	keep	inferred: fits its narrow slot in the jump table (0.37%); the registry value it asks for is CdRom Drive (was GetGruntzDriveLetter)
 method:CGruntzMgr::GetChatMgr	method	CGruntzMgr::GetChatMgr	include/Gruntz/GruntzMgr.h	24	ours			not judged: no retail address	ea12605d6fc3	keep	renamed from CGruntzMgr::ChatLog. proposal: the class is CChatMgr, as GetMapMgr and GetCheatMgr
 method:CGruntzMgr::GetCheatMgr	method	CGruntzMgr::GetCheatMgr	include/Gruntz/GruntzMgr.h	11	ours			fits	ea12605d6fc3	proven	jump table: with `GetMapMgr` (was CheatMgr)
-method:CGruntzMgr::GetCommandMgr	method	CGruntzMgr::GetCommandMgr	include/Gruntz/GruntzMgr.h	24	ours			not judged: no retail address	ea12605d6fc3	keep	the class is CCommandMgr, as GetMapMgr and GetCheatMgr
+method:CGruntzMgr::GetCommandMgr	method	CGruntzMgr::GetCommandMgr	include/Gruntz/GruntzMgr.h	25	ours			not judged: no retail address	ea12605d6fc3	keep	the class is CCommandMgr, as GetMapMgr and GetCheatMgr
 method:CGruntzMgr::GetCurState	method	CGruntzMgr::GetCurState	include/Gruntz/GruntzMgr.h	3	ours			fits	ea12605d6fc3	keep	inferred: jump table: with `GetPrevState` (was PickPausedThenPlayState)
 method:CGruntzMgr::GetCurrentState	method	CGruntzMgr::GetCurrentState	include/Gruntz/GruntzMgr.h	105	ours			not judged: no retail address	ea12605d6fc3	keep	the accessor of m_curState; not the proven GetCurState, which looks for the play or multiplayer state
 method:CGruntzMgr::GetDvdMoviePath	method	CGruntzMgr::GetDvdMoviePath	include/Gruntz/GruntzMgr.h	0	ours			fits	ea12605d6fc3	keep	renamed from CGruntzMgr::BuildMoviePath. done with an int parameter, inferred; fits its slot in retail's jump table (0.22%); it finds the .vob files of a DVD
@@ -4622,7 +4622,7 @@ method:CGruntzMgr::GetLevelCRC	method	CGruntzMgr::GetLevelCRC	include/Gruntz/Gru
 method:CGruntzMgr::GetLightMgr	method	CGruntzMgr::GetLightMgr	include/Gruntz/GruntzMgr.h	20	ours			not judged: no retail address	ea12605d6fc3	keep	renamed from CGruntzMgr::GetLightFxMgr. proposal: the class is CLightMgr, as GetMapMgr and GetCheatMgr
 method:CGruntzMgr::GetMapMgr	method	CGruntzMgr::GetMapMgr	include/Gruntz/GruntzMgr.h	273	ours			fits	ea12605d6fc3	proven	jump table: with `GetCheatMgr` (was GetTileGrid)
 method:CGruntzMgr::GetMidiMgr	method	CGruntzMgr::GetMidiMgr	include/Gruntz/GruntzMgr.h	48	ours			not judged: no retail address	ea12605d6fc3	keep	renamed from CGruntzMgr::GetMidiManager. proposal: the class is CMidiMgr, as GetMapMgr and GetCheatMgr
-method:CGruntzMgr::GetModeSize	method	CGruntzMgr::GetModeSize	include/Gruntz/GruntzMgr.h	25	ours			not judged: no retail address	ea12605d6fc3	keep	fits every reader
+method:CGruntzMgr::GetModeSize	method	CGruntzMgr::GetModeSize	include/Gruntz/GruntzMgr.h	26	ours			not judged: no retail address	ea12605d6fc3	keep	fits every reader
 method:CGruntzMgr::GetPlayer	method	CGruntzMgr::GetPlayer	include/Gruntz/GruntzMgr.h	147	ours			not judged: no retail address	ea12605d6fc3	keep	fits every reader
 method:CGruntzMgr::GetPrevState	method	CGruntzMgr::GetPrevState	include/Gruntz/GruntzMgr.h	1	ours			fits	ea12605d6fc3	proven	jump table: with `AddPrevState` and `RemovePrevState` (was TopState)
 method:CGruntzMgr::GetRandomNumber	method	CGruntzMgr::GetRandomNumber	include/Gruntz/GruntzMgr.h	49	ours			fits	ea12605d6fc3	proven	jump table: both overloads (was RandRange)
@@ -5220,7 +5220,7 @@ field:CLevelTimer::m_frameMinOnes	field	CLevelTimer::m_frameMinOnes	include/Grun
 field:CLevelTimer::m_frameMinTens	field	CLevelTimer::m_frameMinTens	include/Gruntz/LevelTimer.h	9	ours				6c04f8d7d938	pending	
 field:CLevelTimer::m_frameSecOnes	field	CLevelTimer::m_frameSecOnes	include/Gruntz/LevelTimer.h	9	ours				6c04f8d7d938	pending	
 field:CLevelTimer::m_frameSecTens	field	CLevelTimer::m_frameSecTens	include/Gruntz/LevelTimer.h	9	ours				6c04f8d7d938	pending	
-field:CLevelTimer::m_remainingMs	field	CLevelTimer::m_remainingMs	include/Gruntz/LevelTimer.h	13	ours				6c04f8d7d938	pending	
+field:CLevelTimer::m_remainingMs	field	CLevelTimer::m_remainingMs	include/Gruntz/LevelTimer.h	12	ours				6c04f8d7d938	pending	
 field:CLevelTimer::m_running	field	CLevelTimer::m_running	include/Gruntz/LevelTimer.h	11	ours				6c04f8d7d938	pending	
 field:CLevelTimer::m_sprite	field	CLevelTimer::m_sprite	include/Gruntz/LevelTimer.h	6	ours				6c04f8d7d938	pending	
 field:CLevelTimer::m_stamp	field	CLevelTimer::m_stamp	include/Gruntz/LevelTimer.h	7	ours				6c04f8d7d938	pending	
@@ -5228,6 +5228,7 @@ macro:RESET_TIMER_SPRITES	macro	RESET_TIMER_SPRITES	include/Gruntz/LevelTimer.h	
 method:CLevelTimer::AddTime	method	CLevelTimer::AddTime	include/Gruntz/LevelTimer.h	2	ours			fits	a92be91c16fa	proven	jump table, narrow slot 0.10%: a pair, `unsigned long` for both
 method:CLevelTimer::Archive	method	CLevelTimer::Archive	include/Gruntz/LevelTimer.h	1	ours			fits	a92be91c16fa	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CLevelTimer::Draw	method	CLevelTimer::Draw	include/Gruntz/LevelTimer.h	4	ours			fits	a92be91c16fa	proven	jump table: 3 slots of `CVirtPage`
+method:CLevelTimer::GetRemainingMs	method	CLevelTimer::GetRemainingMs	include/Gruntz/LevelTimer.h	2	ours			not judged: no retail address	a92be91c16fa	pending	
 method:CLevelTimer::Init	method	CLevelTimer::Init	include/Gruntz/LevelTimer.h	1	ours			fits	a92be91c16fa	proven	jump table: common to the managers (was LoadTimerSprite)
 method:CLevelTimer::Load	method	CLevelTimer::Load	include/Gruntz/LevelTimer.h	1	ours			fits	a92be91c16fa	proven	jump table: the family Load, fits its slot (was Deserialize)
 method:CLevelTimer::Save	method	CLevelTimer::Save	include/Gruntz/LevelTimer.h	1	ours			fits	a92be91c16fa	proven	jump table: the family Save, fits its slot (was Serialize)
@@ -5956,7 +5957,7 @@ method:CMulti::IsHost	method	CMulti::IsHost	include/Gruntz/Multi.h	11	ours			not
 method:CMulti::IsLoggingEnabled	method	CMulti::IsLoggingEnabled	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	todo	returns false, no caller; marked @identity-TODO; was CFileLog's
 method:CMulti::JoinLobbySession	method	CMulti::JoinLobbySession	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	keep	renamed from CMulti::CreateLocalPlayer. done; fits its slot in the jump table; pair of HostLobbySession, both first tries
 method:CMulti::JoinSession	method	CMulti::JoinSession	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	keep	inferred: jump table: our own name, private
-method:CMulti::Mgr	method	CMulti::Mgr	include/Gruntz/Multi.h	3	ours			not judged: no retail address	58c2787434ec	keep	ours; says what it is
+method:CMulti::Mgr	method	CMulti::Mgr	include/Gruntz/Multi.h	4	ours			not judged: no retail address	58c2787434ec	keep	ours; says what it is
 method:CMulti::MultiMgr	method	CMulti::MultiMgr	include/Gruntz/Multi.h	4	ours			not judged: no retail address	58c2787434ec	keep	done; the CMultiMgr that the proven CreateMultiMgr makes
 method:CMulti::OnChar	method	CMulti::OnChar	include/Gruntz/Multi.h	0	ours			fits	58c2787434ec	proven	jump table: 3 of 3 states
 method:CMulti::OnDropPlayer	method	CMulti::OnDropPlayer	include/Gruntz/Multi.h	2	ours			fits	58c2787434ec	keep	renamed from CMulti::ApplyPlayerDrop. done; fits its slot in the jump table with unsigned long
@@ -6087,9 +6088,9 @@ method:CMultiMgr::SetEveryoneNetFrameReady	method	CMultiMgr::SetEveryoneNetFrame
 method:CMultiMgr::SetFrameCommand	method	CMultiMgr::SetFrameCommand	include/Gruntz/MultiMgr.h	1	ours			fits	db45ec4e3ff9	proven	jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 6 and 3 buckets, and the getter takes an unsigned char, which is the low-byte mask its body has
 method:CMultiMgr::SetLocalPlayer	method	CMultiMgr::SetLocalPlayer	include/Gruntz/MultiMgr.h	1	ours			not judged: no retail address	db45ec4e3ff9	keep	ours; the CPlayer of this machine, who sends every message
 method:CMultiMgr::Term	method	CMultiMgr::Term	include/Gruntz/MultiMgr.h	1	ours			fits	db45ec4e3ff9	proven	jump table: common to the managers (was Shutdown); moved with its class, fits the narrowed slot too
-struct:NetFrame	struct	NetFrame	include/Gruntz/MultiMgr.h	37	ours			not judged: no destructor or default constructor has a jump	94b0c47de4c0	keep	ours, the proven noun of its functions; as struct, class or union with 500 spellings it does not fit AddNetFrame
+struct:NetFrame	struct	NetFrame	include/Gruntz/MultiMgr.h	35	ours			not judged: no destructor or default constructor has a jump	94b0c47de4c0	keep	ours, the proven noun of its functions; as struct, class or union with 500 spellings it does not fit AddNetFrame
 file:MultiPlayer.h	file	MultiPlayer.h	include/Gruntz/MultiPlayer.h	14	ours				c3d68c76c561	keep	inferred: named after its class, which the jump table names (was NetCmdSlot.h)
-class:CMultiPlayer	class	CMultiPlayer	include/Gruntz/MultiPlayer.h	61	asset-key	"Multiplayer"		fits	d459448a1498	proven	jump table: constructor, destructor, GetName, Term, Init(CMulti*, CPlayerSlot*, int), Reset, Clear; moved with its class, fits the narrowed slot too
+class:CMultiPlayer	class	CMultiPlayer	include/Gruntz/MultiPlayer.h	60	asset-key	"Multiplayer"		fits	d459448a1498	proven	jump table: constructor, destructor, GetName, Term, Init(CMulti*, CPlayerSlot*, int), Reset, Clear; moved with its class, fits the narrowed slot too
 enum:NetSlotState	enum	NetSlotState	include/Gruntz/MultiPlayer.h	4	ours				689d2ab78fa8	keep	ours; the four values of CMultiPlayer::m_state; the second names of two of them are gone
 enumerator:NET_ADVANCE_COUNT	enumerator	NET_ADVANCE_COUNT	include/Gruntz/MultiPlayer.h	7	ours				46c15da6219d	keep	ours; extent and empty value of the lists of the proven AddAdvance family
 enumerator:NET_ADVANCE_NONE	enumerator	NET_ADVANCE_NONE	include/Gruntz/MultiPlayer.h	4	ours				46c15da6219d	keep	ours; extent and empty value of the lists of the proven AddAdvance family
@@ -6104,10 +6105,10 @@ field:CMultiPlayer::m_dropNetFrame	field	CMultiPlayer::m_dropNetFrame	include/Gr
 field:CMultiPlayer::m_dropping	field	CMultiPlayer::m_dropping	include/Gruntz/MultiPlayer.h	12	ours				240a07cd57e9	keep	ours; the proven Drop sets it
 field:CMultiPlayer::m_msSinceMessage	field	CMultiPlayer::m_msSinceMessage	include/Gruntz/MultiPlayer.h	13	ours				240a07cd57e9	keep	ours; grows by the elapsed time and a message clears it: no latency, which is CPlayerSlot::m_latency
 field:CMultiPlayer::m_netFrames	field	CMultiPlayer::m_netFrames	include/Gruntz/MultiPlayer.h	12	ours				240a07cd57e9	keep	ours: what the proven RemoveNetFrame and ClearNetFrames work on
-field:CMultiPlayer::m_owner	field	CMultiPlayer::m_owner	include/Gruntz/MultiPlayer.h	10	ours				240a07cd57e9	keep	ours; the parameter of the proven Init it keeps
+field:CMultiPlayer::m_owner	field	CMultiPlayer::m_owner	include/Gruntz/MultiPlayer.h	11	ours				240a07cd57e9	keep	ours; the parameter of the proven Init it keeps
 field:CMultiPlayer::m_player	field	CMultiPlayer::m_player	include/Gruntz/MultiPlayer.h	8	ours				240a07cd57e9	keep	ours; the parameter of the proven Init it keeps
 field:CMultiPlayer::m_readyAdvance	field	CMultiPlayer::m_readyAdvance	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	keep	ours: the net frames past the ready or acknowledged one, in the lists of the proven AddAdvance and IsAdvance
-field:CMultiPlayer::m_readyNetFrame	field	CMultiPlayer::m_readyNetFrame	include/Gruntz/MultiPlayer.h	15	ours				240a07cd57e9	keep	ours; what the proven SetNetFrameReady and SetNetFrameAck advance
+field:CMultiPlayer::m_readyNetFrame	field	CMultiPlayer::m_readyNetFrame	include/Gruntz/MultiPlayer.h	11	ours				240a07cd57e9	keep	ours; what the proven SetNetFrameReady and SetNetFrameAck advance
 field:CMultiPlayer::m_state	field	CMultiPlayer::m_state	include/Gruntz/MultiPlayer.h	30	ours				240a07cd57e9	keep	ours; nobody, out of play, the local player or a remote one
 method:CMultiPlayer::AckAdvance	method	CMultiPlayer::AckAdvance	include/Gruntz/MultiPlayer.h	10	ours			not judged: no retail address	c2d85cf52923	keep	ours: the net frames past the ready or acknowledged one, in the lists of the proven AddAdvance and IsAdvance
 method:CMultiPlayer::AddAdvance	method	CMultiPlayer::AddAdvance	include/Gruntz/MultiPlayer.h	3	ours			fits	c2d85cf52923	keep	fits its slot in the jump table; AddAdvance, RemoveAdvance, IsAdvance and ClearAdvance all fit as public members; moved with its class, fits the narrowed slot too
@@ -6122,14 +6123,13 @@ method:CMultiPlayer::FindNetFrame	method	CMultiPlayer::FindNetFrame	include/Grun
 method:CMultiPlayer::GetName	method	CMultiPlayer::GetName	include/Gruntz/MultiPlayer.h	1	ours			fits	c2d85cf52923	proven	jump table: common to the managers (was GetPlayerName); moved with its class, fits the narrowed slot too
 method:CMultiPlayer::GetNetFrameExtents	method	CMultiPlayer::GetNetFrameExtents	include/Gruntz/MultiPlayer.h	1	ours			fits	c2d85cf52923	keep	inferred: jump table, slots narrowed by the 2,077 names that stand in one order: fits 6 buckets with the proven NetFrame; GetFirstAndLastNetFrame fits them too
 method:CMultiPlayer::GetPlayer	method	CMultiPlayer::GetPlayer	include/Gruntz/MultiPlayer.h	9	ours			not judged: no retail address	c2d85cf52923	keep	ours; returns m_player, by value now
-method:CMultiPlayer::GetReadyNetFrame	method	CMultiPlayer::GetReadyNetFrame	include/Gruntz/MultiPlayer.h	4	ours			not judged: no retail address	c2d85cf52923	keep	ours, after the proven SetNetFrameReady, which writes the member
+method:CMultiPlayer::GetReadyNetFrame	method	CMultiPlayer::GetReadyNetFrame	include/Gruntz/MultiPlayer.h	8	ours			not judged: no retail address	c2d85cf52923	keep	ours, after the proven SetNetFrameReady, which writes the member
 method:CMultiPlayer::Init	method	CMultiPlayer::Init	include/Gruntz/MultiPlayer.h	1	ours			fits	c2d85cf52923	proven	jump table: common to the managers (was Initialize); moved with its class, fits the narrowed slot too
 method:CMultiPlayer::IsAdvance	method	CMultiPlayer::IsAdvance	include/Gruntz/MultiPlayer.h	9	ours			fits	c2d85cf52923	keep	fits its slot in the jump table; one of four; moved with its class, fits the narrowed slot too
 method:CMultiPlayer::IsDropAcknowledged	method	CMultiPlayer::IsDropAcknowledged	include/Gruntz/MultiPlayer.h	1	ours			out	c2d85cf52923	keep	ours; out of its slot, 60,000 names with Drop, Ack and NetFrame give nothing that reads as one; every other player has sent the last message of the dropped one
 method:CMultiPlayer::IsDropping	method	CMultiPlayer::IsDropping	include/Gruntz/MultiPlayer.h	15	ours			not judged: no retail address	c2d85cf52923	keep	ours; the proven Drop sets it
 method:CMultiPlayer::IsNetFrameReady	method	CMultiPlayer::IsNetFrameReady	include/Gruntz/MultiPlayer.h	2	ours			not judged: no retail address	c2d85cf52923	keep	ours, after the proven SetNetFrameReady, which writes the member
 method:CMultiPlayer::ProcessMsg	method	CMultiPlayer::ProcessMsg	include/Gruntz/MultiPlayer.h	1	ours			fits	c2d85cf52923	keep	inferred: fits its narrow slot in the jump table (0.10%); it hands application packets to the proven CMultiMgr::ProcessMessage, with the same types (was ProcessPacket)
-method:CMultiPlayer::QueueNetFrame	method	CMultiPlayer::QueueNetFrame	include/Gruntz/MultiPlayer.h	1	ours			not judged: no retail address	c2d85cf52923	keep	ours; keeps the net frame and hands its commands to the command manager
 method:CMultiPlayer::ReadyAdvance	method	CMultiPlayer::ReadyAdvance	include/Gruntz/MultiPlayer.h	10	ours			not judged: no retail address	c2d85cf52923	keep	ours: the net frames past the ready or acknowledged one, in the lists of the proven AddAdvance and IsAdvance
 method:CMultiPlayer::RemoveAdvance	method	CMultiPlayer::RemoveAdvance	include/Gruntz/MultiPlayer.h	3	ours			fits	c2d85cf52923	keep	fits its slot in the jump table; one of four; moved with its class, fits the narrowed slot too
 method:CMultiPlayer::RemoveNetFrame	method	CMultiPlayer::RemoveNetFrame	include/Gruntz/MultiPlayer.h	2	ours			fits	c2d85cf52923	proven	jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 5 and 2 buckets; NetFrame is proven by six other slots
@@ -6856,7 +6856,7 @@ enumerator:PlayerSlot::PLAYER_SLOT_1	enumerator	PlayerSlot::PLAYER_SLOT_1	includ
 enumerator:PlayerSlot::PLAYER_SLOT_2	enumerator	PlayerSlot::PLAYER_SLOT_2	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_3	enumerator	PlayerSlot::PLAYER_SLOT_3	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_ALL	enumerator	PlayerSlot::PLAYER_SLOT_ALL	include/Gruntz/PlayerSlot.h	22	ours				c73ddb583a60	pending	
-field:CPlayerSlot::m_active	field	CPlayerSlot::m_active	include/Gruntz/PlayerSlot.h	30	ours				affbd301d2b4	keep	says what the member holds
+field:CPlayerSlot::m_active	field	CPlayerSlot::m_active	include/Gruntz/PlayerSlot.h	32	ours				affbd301d2b4	keep	says what the member holds
 field:CPlayerSlot::m_color	field	CPlayerSlot::m_color	include/Gruntz/PlayerSlot.h	23	ours				affbd301d2b4	keep	says what the member holds
 field:CPlayerSlot::m_compConAI	field	CPlayerSlot::m_compConAI	include/Gruntz/PlayerSlot.h	1	ours				affbd301d2b4	keep	the CCompConAI of the slot
 field:CPlayerSlot::m_difficulty	field	CPlayerSlot::m_difficulty	include/Gruntz/PlayerSlot.h	18	ours				affbd301d2b4	keep	says what the member holds
@@ -6864,7 +6864,7 @@ field:CPlayerSlot::m_dropped	field	CPlayerSlot::m_dropped	include/Gruntz/PlayerS
 field:CPlayerSlot::m_eliminated	field	CPlayerSlot::m_eliminated	include/Gruntz/PlayerSlot.h	6	ours				affbd301d2b4	keep	says what the member holds
 field:CPlayerSlot::m_focusX	field	CPlayerSlot::m_focusX	include/Gruntz/PlayerSlot.h	9	ours				affbd301d2b4	keep	says what the member holds
 field:CPlayerSlot::m_focusY	field	CPlayerSlot::m_focusY	include/Gruntz/PlayerSlot.h	9	ours				affbd301d2b4	keep	says what the member holds
-field:CPlayerSlot::m_humanControlled	field	CPlayerSlot::m_humanControlled	include/Gruntz/PlayerSlot.h	10	ours				affbd301d2b4	keep	says what the member holds
+field:CPlayerSlot::m_humanControlled	field	CPlayerSlot::m_humanControlled	include/Gruntz/PlayerSlot.h	11	ours				affbd301d2b4	keep	says what the member holds
 field:CPlayerSlot::m_joined	field	CPlayerSlot::m_joined	include/Gruntz/PlayerSlot.h	9	ours				affbd301d2b4	keep	says what the member holds
 field:CPlayerSlot::m_latency	field	CPlayerSlot::m_latency	include/Gruntz/PlayerSlot.h	9	ours				affbd301d2b4	keep	says what the member holds
 field:CPlayerSlot::m_maxGruntz	field	CPlayerSlot::m_maxGruntz	include/Gruntz/PlayerSlot.h	23	ours				affbd301d2b4	keep	says what the member holds
@@ -6897,9 +6897,9 @@ method:CPlayerSlot::GetWarlordObjectId	method	CPlayerSlot::GetWarlordObjectId	in
 method:CPlayerSlot::HasDropped	method	CPlayerSlot::HasDropped	include/Gruntz/PlayerSlot.h	11	ours			not judged: no retail address	af2e2b5a9915	keep	ours: an inline accessor, no address in retail
 method:CPlayerSlot::HasJoinedRound	method	CPlayerSlot::HasJoinedRound	include/Gruntz/PlayerSlot.h	15	ours			not judged: no retail address	af2e2b5a9915	keep	ours: an inline accessor, no address in retail
 method:CPlayerSlot::Init	method	CPlayerSlot::Init	include/Gruntz/PlayerSlot.h	2	ours			fits	af2e2b5a9915	proven	jump table: common to the managers (was SeedForSlot)
-method:CPlayerSlot::IsActive	method	CPlayerSlot::IsActive	include/Gruntz/PlayerSlot.h	35	ours			not judged: no retail address	af2e2b5a9915	keep	ours: an inline accessor, no address in retail
+method:CPlayerSlot::IsActive	method	CPlayerSlot::IsActive	include/Gruntz/PlayerSlot.h	33	ours			not judged: no retail address	af2e2b5a9915	keep	ours: an inline accessor, no address in retail
 method:CPlayerSlot::IsEliminated	method	CPlayerSlot::IsEliminated	include/Gruntz/PlayerSlot.h	14	ours			not judged: no retail address	af2e2b5a9915	keep	ours: an inline accessor, no address in retail
-method:CPlayerSlot::IsHumanControlled	method	CPlayerSlot::IsHumanControlled	include/Gruntz/PlayerSlot.h	29	ours			not judged: no retail address	af2e2b5a9915	keep	ours: an inline accessor, no address in retail
+method:CPlayerSlot::IsHumanControlled	method	CPlayerSlot::IsHumanControlled	include/Gruntz/PlayerSlot.h	28	ours			not judged: no retail address	af2e2b5a9915	keep	ours: an inline accessor, no address in retail
 method:CPlayerSlot::Reset	method	CPlayerSlot::Reset	include/Gruntz/PlayerSlot.h	2	ours			out	af2e2b5a9915	keep	ours: says what it does; none of 2,800 names fits with a reason (DeactivateCompCon fits Deactivate's slot, a lead)
 method:CPlayerSlot::SetEliminated	method	CPlayerSlot::SetEliminated	include/Gruntz/PlayerSlot.h	6	ours			not judged: no retail address	af2e2b5a9915	keep	ours: an inline accessor, no address in retail
 method:CPlayerSlot::SetFocus	method	CPlayerSlot::SetFocus	include/Gruntz/PlayerSlot.h	1	ours			not judged: no retail address	af2e2b5a9915	pending	
@@ -7740,7 +7740,7 @@ field:CState::m_gruntResources	field	CState::m_gruntResources	include/Gruntz/Sta
 field:CState::m_levelArea	field	CState::m_levelArea	include/Gruntz/State.h	13	ours				af2086da2056	keep	says what the member holds
 field:CState::m_levelIndex	field	CState::m_levelIndex	include/Gruntz/State.h	49	ours				af2086da2056	keep	says what the member holds
 field:CState::m_levelResources	field	CState::m_levelResources	include/Gruntz/State.h	19	ours				af2086da2056	keep	says what the member holds
-field:CState::m_mgr	field	CState::m_mgr	include/Gruntz/State.h	436	ours				af2086da2056	keep	says what the member holds
+field:CState::m_mgr	field	CState::m_mgr	include/Gruntz/State.h	435	ours				af2086da2056	keep	says what the member holds
 field:CState::m_ownedSurface0	field	CState::m_ownedSurface0	include/Gruntz/State.h	4	ours				af2086da2056	keep	released by Term, never created in this build
 field:CState::m_ownedSurface1	field	CState::m_ownedSurface1	include/Gruntz/State.h	4	ours				af2086da2056	keep	released by Term, never created in this build
 field:CState::m_previousStateId	field	CState::m_previousStateId	include/Gruntz/State.h	9	ours				af2086da2056	keep	says what the member holds
@@ -7755,7 +7755,7 @@ field:CState::m_stateResources	field	CState::m_stateResources	include/Gruntz/Sta
 field:CState::m_statusBarDragOffsetX	field	CState::m_statusBarDragOffsetX	include/Gruntz/State.h	6	ours				af2086da2056	keep	says what the member holds
 field:CState::m_statusBarDragOffsetY	field	CState::m_statusBarDragOffsetY	include/Gruntz/State.h	6	ours				af2086da2056	keep	says what the member holds
 field:CState::m_versionString	field	CState::m_versionString	include/Gruntz/State.h	6	ours				af2086da2056	keep	says what the member holds
-field:CState::m_world	field	CState::m_world	include/Gruntz/State.h	518	ours				af2086da2056	keep	says what the member holds
+field:CState::m_world	field	CState::m_world	include/Gruntz/State.h	517	ours				af2086da2056	keep	says what the member holds
 method:CState::Archive	method	CState::Archive	include/Gruntz/State.h	1	ours			fits	7062cb6e687d	keep	renamed from CPlay::SerializeHeader. done: proven, the function every class has, int Archive(CArchiver*, int, unsigned int, long); fits its slot, stands in the object of State.cpp, and is exact with these types (99.52 before)
 method:CState::CircleFadeIn	method	CState::CircleFadeIn	include/Gruntz/State.h	0	ours			fits	7062cb6e687d	keep	inferred: jump table: the pair, in and out, with one signature (was FadeLightToBackBuffer)
 method:CState::CircleFadeOut	method	CState::CircleFadeOut	include/Gruntz/State.h	0	ours			fits	7062cb6e687d	keep	inferred: jump table: the pair, in and out, with one signature (was FadeLightToBlack)
@@ -8186,7 +8186,7 @@ class:CCoveredPowerupLogic	class	CCoveredPowerupLogic	include/Gruntz/TileTrigger
 class:CGiantRockLogic	class	CGiantRockLogic	include/Gruntz/TileTriggerLogic.h	21	rtti	RTTI class CGiantRockLogic		fits	a03a4fa584d8	auto:rtti	
 class:CTileSecretTriggerLogic	class	CTileSecretTriggerLogic	include/Gruntz/TileTriggerLogic.h	4	rtti	RTTI class CTileSecretTriggerLogic		fits	a03a4fa584d8	auto:rtti	
 class:CTileTimeTriggerLogic	class	CTileTimeTriggerLogic	include/Gruntz/TileTriggerLogic.h	3	rtti	RTTI class CTileTimeTriggerLogic		fits	a03a4fa584d8	auto:rtti	
-class:CTileTriggerLogic	class	CTileTriggerLogic	include/Gruntz/TileTriggerLogic.h	83	rtti	RTTI class CTileTriggerLogic		fits	a03a4fa584d8	auto:rtti	
+class:CTileTriggerLogic	class	CTileTriggerLogic	include/Gruntz/TileTriggerLogic.h	84	rtti	RTTI class CTileTriggerLogic		fits	a03a4fa584d8	auto:rtti	
 enum:TrigErrClass	enum	TrigErrClass	include/Gruntz/TileTriggerLogic.h	0	ours				fced28796c2c	keep	report class or site, named for the scan that reports it
 enum:TrigErrSite	enum	TrigErrSite	include/Gruntz/TileTriggerLogic.h	0	ours				fced28796c2c	keep	report class or site, named for the scan that reports it
 enum:TrigLogicId	enum	TrigLogicId	include/Gruntz/TileTriggerLogic.h	18	ours				fced28796c2c	keep	our name for an int of the original: Init fits with int
@@ -8352,7 +8352,7 @@ method:CTimeBomb::GetUserClassType	method	CTimeBomb::GetUserClassType	include/Gr
 method:CTimeBomb::Idle	method	CTimeBomb::Idle	include/Gruntz/TimeBomb.h	1	ours			fits	1793e27b09a5	proven	jump table: state "A", as the third list says (was UpdateCountdown)
 method:CTimeBomb::ProcessState	method	CTimeBomb::ProcessState	include/Gruntz/TimeBomb.h	0	ours			fits	1793e27b09a5	proven	jump table: 52 of 52 logics (was FireActivation)
 file:Timer.h	file	Timer.h	include/Gruntz/Timer.h	110	ours				5527a97ebf9c	keep	Timer.h holds CTimer (was ClockInterval.h); CLevelTimer stands in LevelTimer.h
-class:CTimer	class	CTimer	include/Gruntz/Timer.h	60	ours			not judged: no destructor or default constructor has a jump	96dd5cf9476b	keep	inferred: jump table, one Archive slot (likely)
+class:CTimer	class	CTimer	include/Gruntz/Timer.h	61	ours			not judged: no destructor or default constructor has a jump	96dd5cf9476b	keep	inferred: jump table, one Archive slot (likely)
 field:CTimer::m_interval	field	CTimer::m_interval	include/Gruntz/Timer.h	18	ours				5951b7b3c29b	keep	g_scrollPace is a CTimer now; the field keeps its name
 field:CTimer::m_intervalHi	field	CTimer::m_intervalHi	include/Gruntz/Timer.h	3	ours				5951b7b3c29b	pending	
 field:CTimer::m_intervalLo	field	CTimer::m_intervalLo	include/Gruntz/Timer.h	3	ours				5951b7b3c29b	pending	
@@ -8920,7 +8920,7 @@ global:g_versionMajor	global	g_versionMajor	include/Gruntz/WinMain.h	3	ours				a
 global:g_versionMid	global	g_versionMid	include/Gruntz/WinMain.h	3	ours				ae81f083c213	pending	
 global:g_versionMinor	global	g_versionMinor	include/Gruntz/WinMain.h	3	ours				ae81f083c213	pending	
 file:WorldMgr.h	file	WorldMgr.h	include/Gruntz/WorldMgr.h	118	ours				9e9e4564c84f	keep	named for its class, as Monolith names its files
-class:CWorldMgr	class	CWorldMgr	include/Gruntz/WorldMgr.h	125	ours			not judged: no destructor or default constructor has a jump	b069a76ecba3	proven	jump table: ActivateObjects (0.10%) and DeactivateObjects (0.05%), a pair in plain words, fit their narrow slots with this class
+class:CWorldMgr	class	CWorldMgr	include/Gruntz/WorldMgr.h	126	ours			not judged: no destructor or default constructor has a jump	b069a76ecba3	proven	jump table: ActivateObjects (0.10%) and DeactivateObjects (0.05%), a pair in plain words, fit their narrow slots with this class
 enumerator:LEVEL_EXTENDED_PLANE_COUNT	enumerator	LEVEL_EXTENDED_PLANE_COUNT	include/Gruntz/WorldMgr.h	1	ours				92c352f7f369	keep	fewer than four planes means no extended planes to read
 field:CWorldMgr::m_checksum	field	CWorldMgr::m_checksum	include/Gruntz/WorldMgr.h	2	ours				6585a813fa13	keep	renamed from CGameLevel::m_checksum. the checksum word of the loaded WWD header
 field:CWorldMgr::m_defaultActiveGridCellSize	field	CWorldMgr::m_defaultActiveGridCellSize	include/Gruntz/WorldMgr.h	3	ours				6585a813fa13	keep	renamed from CGameLevel::m_defaultActiveGridCellSize. cell size of the default grid of CWwdSpatialMgr; a SIZE once LevelPlane.cpp and GruntzMgr.cpp can follow
@@ -9232,13 +9232,13 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	257	ours				147c9098506d	pending	
 typedef:b32	typedef	b32	include/Ints.h	3755	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	10105	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	10101	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	563	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1328	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1330	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
-typedef:u8	typedef	u8	include/Ints.h	882	ours				384d2ce2574b	pending	
+typedef:u8	typedef	u8	include/Ints.h	877	ours				384d2ce2574b	pending	
 file:FecMgr.h	file	FecMgr.h	include/Io/FecMgr.h	4	ours				a64768808808	keep	renamed from FecCrypt.h. done: FecMgr.h, beside SmackMgr.h
 class:CFecMgr	class	CFecMgr	include/Io/FecMgr.h	14	ours			fits	66221181aa66	keep	inferred: jump table, constructor and destructor fit and every other manager is a C...Mgr; the second search found no name that stands out
 enumerator:FEC_COPY_BUFFER_SIZE	enumerator	FEC_COPY_BUFFER_SIZE	include/Io/FecMgr.h	1	ours				e82d6a36cd29	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
@@ -10139,9 +10139,6 @@ file:MillisPer.h	file	MillisPer.h	include/Utils/MillisPer.h	134	ours				fa20f317
 enumerator:MILLIS_PER_HOUR	enumerator	MILLIS_PER_HOUR	include/Utils/MillisPer.h	0	ours				da15d7d545d2	pending	
 enumerator:MILLIS_PER_MINUTE	enumerator	MILLIS_PER_MINUTE	include/Utils/MillisPer.h	5	ours				da15d7d545d2	pending	
 enumerator:MILLIS_PER_SECOND	enumerator	MILLIS_PER_SECOND	include/Utils/MillisPer.h	16	ours				da15d7d545d2	pending	
-file:PackedReadWrite.h	file	PackedReadWrite.h	include/Utils/PackedReadWrite.h	1	ours				ddd402666e78	keep	ours; what is left reads an unaligned dword of a packet or a file
-function:PeekI32	function	PeekI32	include/Utils/PackedReadWrite.h	2	ours			not judged: no retail address	599797c6d4d3	keep	reads one dword of a command packet; MultiPlayer.cpp uses it
-function:ReadPackedDWORD	function	ReadPackedDWORD	include/Utils/PackedReadWrite.h	1	ours			not judged: no retail address	599797c6d4d3	keep	reads one unaligned dword
 file:Square.h	file	Square.h	include/Utils/Square.h	1	ours				f90bb2083515	keep	one template, one user (Projectile.cpp)
 function:Sqr	function	Sqr	include/Utils/Square.h	0	ours			not judged: no retail address	dba53858becb	keep	square of an expression; Projectile.cpp squares its two deltas twice with it. BDefs.h has the macro SQR of the surviving source, which TileGeometry.h uses
 file:CallbackObject.h	file	CallbackObject.h	include/Wap/CallbackObject.h	5	ours				e786aaaf6e04	keep	renamed from WwdGameObject.h. done: CallbackObject.h; holds CCallbackObject and the record of a saved object
@@ -10425,7 +10422,7 @@ field:CWap::m_flags	field	CWap::m_flags	include/Wap/Wap.h	10	ours				c79cdddac5b
 field:CWap::m_hWnd	field	CWap::m_hWnd	include/Wap/Wap.h	4	ours				c79cdddac5bb	keep	fits its type and its readers
 field:CWap::m_imageRegistry	field	CWap::m_imageRegistry	include/Wap/Wap.h	6	ours				c79cdddac5bb	keep	fits its type and its readers
 field:CWap::m_lastError	field	CWap::m_lastError	include/Wap/Wap.h	4	ours				c79cdddac5bb	keep	fits its type and its readers
-field:CWap::m_level	field	CWap::m_level	include/Wap/Wap.h	34	ours				c79cdddac5bb	keep	fits its type and its readers
+field:CWap::m_level	field	CWap::m_level	include/Wap/Wap.h	32	ours				c79cdddac5bb	keep	fits its type and its readers
 field:CWap::m_logicMgr	field	CWap::m_logicMgr	include/Wap/Wap.h	6	ours				c79cdddac5bb	keep	renamed from CWap::m_logicRegistry. a CLogicMgr
 field:CWap::m_pageMgr	field	CWap::m_pageMgr	include/Wap/Wap.h	10	ours				c79cdddac5bb	keep	renamed from CWap::m_displayBuffers. follows the class
 field:CWap::m_paletteRegistry	field	CWap::m_paletteRegistry	include/Wap/Wap.h	8	ours				c79cdddac5bb	keep	fits its type and its readers
@@ -10442,7 +10439,7 @@ method:CWap::GetAniMgr	method	CWap::GetAniMgr	include/Wap/Wap.h	92	ours			not ju
 method:CWap::GetDirectDrawMgr	method	CWap::GetDirectDrawMgr	include/Wap/Wap.h	48	ours			not judged: no retail address	5aafbafa856b	keep	returns the CDirectDrawMgr (was GetDeviceManager)
 method:CWap::GetDynamicMgr	method	CWap::GetDynamicMgr	include/Wap/Wap.h	201	ours			not judged: no retail address	5aafbafa856b	keep	returns the CDynamicMgr (was ChildGroup)
 method:CWap::GetImageRegistry	method	CWap::GetImageRegistry	include/Wap/Wap.h	89	ours			not judged: no retail address	5aafbafa856b	keep	read with every caller; the name fits
-method:CWap::GetLevel	method	CWap::GetLevel	include/Wap/Wap.h	200	ours			not judged: no retail address	5aafbafa856b	keep	read with every caller; the name fits
+method:CWap::GetLevel	method	CWap::GetLevel	include/Wap/Wap.h	201	ours			not judged: no retail address	5aafbafa856b	keep	read with every caller; the name fits
 method:CWap::GetLogicMgr	method	CWap::GetLogicMgr	include/Wap/Wap.h	97	ours			not judged: no retail address	5aafbafa856b	keep	renamed from CWap::GetLogicRegistry. returns the CLogicMgr
 method:CWap::GetPageMgr	method	CWap::GetPageMgr	include/Wap/Wap.h	181	ours			not judged: no retail address	5aafbafa856b	keep	follows the class (was GetDisplayBuffers)
 method:CWap::GetSoundMgr	method	CWap::GetSoundMgr	include/Wap/Wap.h	358	ours			not judged: no retail address	5aafbafa856b	keep	renamed from CWap::SoundRegistry. returns the CSoundMgr
@@ -11386,7 +11383,7 @@ method:_zvec::get	method	_zvec::get	include/ZTools/ZVec.h	0	lineage	reassess-zve
 method:_zvec::high	method	_zvec::high	include/ZTools/ZVec.h	0	lineage	reassess-zvec-high-low		not judged: no retail address	c061979c5863	auto:lineage	
 method:_zvec::low	method	_zvec::low	include/ZTools/ZVec.h	0	ours			not judged: no retail address	fc3193d3f7f8	pending	
 file:rva.h	file	rva.h	include/rva.h	262	ours				200f902e2fda	pending	
-macro:DATA	macro	DATA	include/rva.h	470	ours				a653078ff8e7	pending	
+macro:DATA	macro	DATA	include/rva.h	468	ours				a653078ff8e7	pending	
 macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	5	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	721	ours				a653078ff8e7	pending	
@@ -11652,8 +11649,6 @@ file:Config_Display.cpp	file	Config_Display.cpp	src/Gruntz/Config_Display.cpp	1	
 file:ControlMgr.cpp	file	ControlMgr.cpp	src/Gruntz/ControlMgr.cpp	1	ours				4ed89e70ee0a	keep	inferred: named after its class, which the jump table names (was InputState.cpp)
 file:CreditsState.cpp	file	CreditsState.cpp	src/Gruntz/CreditsState.cpp	1	ours				df1df8bb6380	keep	holds CCreditsState
 global:g_clipRegionEnabled@CreditsState.cpp	global	g_clipRegionEnabled	src/Gruntz/CreditsState.cpp	2	ours				e57d7d844d3a	keep	selects m_clipRegion around the credits text; never written
-global:s_msPerSecond@CreditsState.cpp	global	s_msPerSecond	src/Gruntz/CreditsState.cpp	1	ours				e57d7d844d3a	keep	1000.0
-global:s_msToSeconds@CreditsState.cpp	global	s_msToSeconds	src/Gruntz/CreditsState.cpp	1	ours				e57d7d844d3a	keep	0.001 applied to milliseconds
 global:s_screenHeight@CreditsState.cpp	global	s_screenHeight	src/Gruntz/CreditsState.cpp	3	ours				e57d7d844d3a	keep	480.0
 global:s_scrollPixelsPerMs@CreditsState.cpp	global	s_scrollPixelsPerMs	src/Gruntz/CreditsState.cpp	2	ours				e57d7d844d3a	keep	0.025
 file:CursorSnapSprite.cpp	file	CursorSnapSprite.cpp	src/Gruntz/CursorSnapSprite.cpp	1	ours				6c77f1a06815	keep	named for its one class (RTTI)
