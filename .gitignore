@@ -14,6 +14,7 @@
 # Generated build / diff outputs: delinked COFF, synthesised PDBs, the objdiff
 # project, recompiled objects, and the Wine prefix.
 /build/
+/.lane/
 /out/
 **/.wineprefix/
 *.exe

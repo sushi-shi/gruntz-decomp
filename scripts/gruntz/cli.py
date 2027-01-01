@@ -18,6 +18,9 @@
     gruntz worktree <sub>            create, adopt, remove and list checkouts
                                      that are ready to match (new, adopt,
                                      clean, remove, list)
+    gruntz lane <sub>                one worker's files: a worktree with a file
+                                     list its commits are held to (new, status,
+                                     allow, check)
     gruntz ripple <sub>              carry a change through the branches of
                                      config/branches.toml (status, export,
                                      merge)
@@ -111,7 +114,7 @@ def _run(cmd: str, rest: list[str]) -> int:
         sys.argv = [f"gruntz {cmd}", *rest]
         return mod.main()
     if cmd in ("sema", "walls", "ghidra", "verify", "rsrc", "lsp", "lineage", "clean",
-               "sibling", "ripple", "worktree"):
+               "sibling", "ripple", "worktree", "lane"):
         import importlib
         return importlib.import_module(f"gruntz.{cmd}").main(rest)
     if cmd == "permute":
