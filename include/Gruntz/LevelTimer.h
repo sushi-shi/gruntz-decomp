@@ -31,17 +31,17 @@ public:
 
     void Start() {
         if (GetRemainingMs() != 0) {
-            m_stamp.Start(0xffffffff);
+            m_elapsedTimer.Start(0xffffffff);
             m_countdown.Start(GetRemainingMs());
             m_running = true;
         } else {
-            m_stamp.Start(0xffffffff);
+            m_elapsedTimer.Start(0xffffffff);
         }
     }
 
     void Stop() {
-        m_stamp.m_intervalLo = 0;
-        m_stamp.m_intervalHi = 0;
+        m_elapsedTimer.m_intervalLo = 0;
+        m_elapsedTimer.m_intervalHi = 0;
         m_countdown.m_intervalLo = 0;
         m_countdown.m_intervalHi = 0;
         m_running = false;
@@ -50,7 +50,7 @@ public:
 
     i32 m_baseX;
     i32 m_baseY;
-    CImageSet* m_sprite;
+    CImageSet* m_timerImages;
     b32 m_active;
 
     CImage* m_frameMinTens;
@@ -60,13 +60,13 @@ public:
     CImage* m_frameColon;
 
     CTimer m_countdown;
-    CTimer m_stamp; // interval: only 0/-1 sentinel writes; never read
+    CTimer m_elapsedTimer; // interval: only 0/-1 sentinel writes; never read
     b32 m_running;
     u32 m_remainingMs;
 };
 
-#define RESET_TIMER_SPRITES                                                                        \
-    m_sprite = NULL;                                                                               \
+#define RESET_TIMER_IMAGES                                                                         \
+    m_timerImages = NULL;                                                                          \
     m_frameMinTens = NULL;                                                                         \
     m_frameMinOnes = NULL;                                                                         \
     m_frameColon = NULL;                                                                           \

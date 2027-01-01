@@ -47,14 +47,14 @@ CLevelTime::CLevelTime(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
 RVA(0x0009bab0, 0x35)
 CLevelTimer::CLevelTimer() {
-    RESET_TIMER_SPRITES;
+    RESET_TIMER_IMAGES;
     m_running = false;
 }
 
 RVA(0x0009bb00, 0x119)
 i32 CLevelTimer::Init(i32 originX, i32 originY) {
     CImageSet* spr = g_gameReg->World()->FindImageSet("GAME_TIMER");
-    m_sprite = spr;
+    m_timerImages = spr;
     if (!spr) {
         return 0;
     }
@@ -89,7 +89,7 @@ i32 CLevelTimer::Init(i32 originX, i32 originY) {
 
 RVA(0x0009bc70, 0x18)
 void CLevelTimer::Term() {
-    RESET_TIMER_SPRITES;
+    RESET_TIMER_IMAGES;
 }
 
 RVA(0x0009bca0, 0x25d)
@@ -153,7 +153,7 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
         d1sec = 10;
     }
 
-    CImageSet* spr = m_sprite;
+    CImageSet* spr = m_timerImages;
     m_frameMinTens = spr->GetAt(d10min);
     m_frameMinOnes = spr->GetAt(d1min);
     m_frameSecTens = spr->GetAt(d10sec);
@@ -245,7 +245,7 @@ i32 CLevelTimer::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
 
     SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_countdown);
 
-    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_stamp);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_elapsedTimer);
     return 1;
 }
 
@@ -264,7 +264,7 @@ i32 CLevelTimer::Save(CArchiver* ar) {
 
     char tmp[SERIAL_NAME_LEN];
 
-    SERIAL_WRITE_IMAGE_SET(ar, tmp, m_sprite);
+    SERIAL_WRITE_IMAGE_SET(ar, tmp, m_timerImages);
 
     ar->Write(&m_active, sizeof(m_active));
 
@@ -314,7 +314,7 @@ i32 CLevelTimer::Load(CArchiver* s) {
     s->Read(&m_baseX, sizeof(m_baseX));
     s->Read(&m_baseY, sizeof(m_baseY));
 
-    SERIAL_READ_IMAGE_SET(s, reg, buf, m_sprite);
+    SERIAL_READ_IMAGE_SET(s, reg, buf, m_timerImages);
 
     s->Read(&m_active, sizeof(m_active));
 

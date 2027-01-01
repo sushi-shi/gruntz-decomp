@@ -1009,7 +1009,7 @@ void CGruntzMgr::FinalizeLevelAndShowResults() {
     if (m_gameMode == GAMEMODE_BATTLEZ) {
 
         g_gameReg->m_statsMgr->m_elapsedTimeMs +=
-            static_cast<CPlay*>(currentState)->m_levelTimer->m_stamp.Elapsed();
+            static_cast<CPlay*>(currentState)->m_levelTimer->m_elapsedTimer.Elapsed();
         SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
         return;
     }
