@@ -1,7 +1,10 @@
 """A lane's verdict file: its vocabulary, its errors, and what it changes."""
+import contextlib
+import io
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from gruntz.verify import ledger, pending
 
@@ -62,6 +65,50 @@ class Pending(unittest.TestCase):
         self.assertEqual(found, [])
         self.assertEqual([e.split(": ")[0] for e in errors],
                          [f"lane.tsv:{n}" for n in range(2, 8)])
+
+    def test_a_verdict_under_the_key_a_local_had_before(self):
+        """The list has the new key already; the changes file knows the old one."""
+        constants = ledger.Spec(**{**vars(self.known["constants"]), "holds_locals": True})
+        self.known["constants"] = constants
+        merged = ledger.Merge([dict(key=k, verdict="pending", note="") for k in ("a", "b")],
+                              carried=[("old a", "a", "pending"), ("old b", "gone", "keep")])
+        with mock.patch.object(ledger, "CHANGES", self.root):
+            merged.rows.append(dict(key="gone", verdict="keep", note=""))
+            ledger.write_changes(constants, merged, ledger.changes_file(constants))
+            found, _ = self.parse("constants\told a\tkeep\ta step", "constants\told b\tkeep\t",
+                                  "names\told a\tkeep\t")
+            path = self.root / "lane.tsv"
+            out = io.StringIO()
+            with mock.patch.object(pending, "specs", lambda: self.known), \
+                    contextlib.redirect_stdout(out):
+                self.assertEqual(pending.main(["--check", str(path)]), 0)
+            self.assertNotIn("constants has no row 'old a'", out.getvalue())
+            self.assertIn("constants has no row 'old b'", out.getvalue())
+            applied, missing = pending.apply(found, self.known)
+        self.assertEqual(dict(applied), {"constants": 1})
+        self.assertEqual([(v.name, v.key) for v in missing],
+                         [("names", "old a"), ("constants", "old b")])
+        rows = {r["key"]: r for r in ledger.load(constants)}
+        self.assertEqual((rows["a"]["verdict"], rows["a"]["note"]),
+                         ("keep", "renamed from old a. a step"))
+
+    def test_verdicts_follow_two_locals_that_exchanged_names(self):
+        constants = ledger.Spec(**{**vars(self.known["constants"]), "holds_locals": True})
+        self.known["constants"] = constants
+        found, _ = self.parse("constants\ta\tkeep\tone", "constants\tb\tnamed\ttwo")
+        merged = ledger.Merge(
+            [dict(key="a", file="A.h", verdict="named", note="renamed from b. two"),
+             dict(key="b", file="A.h", verdict="keep", note="renamed from a. one")],
+            carried=[("b", "a", "named"), ("a", "b", "keep")])
+        with mock.patch.object(ledger, "CHANGES", self.root):
+            ledger.write_changes(constants, merged, ledger.changes_file(constants))
+            pending.apply(found, self.known)       # the list is not regenerated yet
+            first = {r["key"]: r["verdict"] for r in ledger.load(constants)}
+            ledger.save(constants, [dict(r, fingerprint="f") for r in merged.rows])
+            pending.apply(found, self.known)
+            second = {r["key"]: r["verdict"] for r in ledger.load(constants)}
+        self.assertEqual(first, {"a": "keep", "b": "named"})
+        self.assertEqual(second, {"a": "named", "b": "keep"})
 
     def test_a_key_that_is_gone_is_reported_not_applied(self):
         found, _ = self.parse("names\tgone\tkeep\told name")

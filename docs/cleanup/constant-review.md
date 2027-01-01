@@ -36,7 +36,7 @@ value. Groups that hold only `0`, `1` or `-1` have rows like every other.
 
 | column | meaning |
 | :-- | :-- |
-| `key` | the census's declaration identity. The byte offset that the identity of a local or of a file static carries is removed, so an edit above it keeps the row. A rename or a changed signature gives the row another key and [keeps its review](README.md#renames-keep-the-review) |
+| `key` | the census's declaration identity. The byte offset that the identity of a local or of a file static carries is removed, so an edit above it keeps the row. A rename (of the local too) or a changed signature gives the row another key and [keeps its review](README.md#renames-keep-the-review) |
 | `kind` | `call`, `value` (assignment, initializer, `==`, `!=`, `case`), `operand(<)` and the other ordered or mask operators, `index`, `extent`, `return`, `initializer`; `nodest` for literals with no identified destination, grouped by function and expression role; `unparsed`, `preprocessor` and `resource` for literals no AST reaches, grouped by file |
 | `destination`, `type` | the readable destination and its declared type |
 | `values`, `sites`, `files` | distinct values (the first twelve), literal sites, files that hold them |

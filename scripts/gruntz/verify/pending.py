@@ -19,8 +19,11 @@ was guessed would certify what nobody decided.
 
 A lane that renames a thing writes its verdict under the old key. A landing
 therefore applies the file before it regenerates the lists, so that the renamed
-row takes the verdict along, and once more after it. A key that is in no list
-is reported and skipped.
+row takes the verdict along, and once more after it. In the bare-number list,
+whose keys end with the name of a local variable, a verdict under the old key
+then finds the row by its new one (the changes file of the last
+`--extend-ledger` says which). A key that is in no list is reported and
+skipped.
 """
 
 from __future__ import annotations
@@ -106,6 +109,20 @@ def parse(path: Path, known: dict[str, ledger.Spec] | None = None
     return out, errors
 
 
+def _places(spec: ledger.Spec, verdicts: dict[str, Verdict], rows: list[dict]
+            ) -> dict[str, Verdict]:
+    """{key in the list: verdict}. A verdict can stand under the key its row
+    had before a local variable was renamed. The other lists do not follow it:
+    there a rename is what the verdict asked for, and carries it out."""
+    keys = {row[spec.key] for row in rows}
+    now = ledger.renamed_keys(spec, rows) if spec.holds_locals else {}
+    out = {now[key]: verdict for key, verdict in verdicts.items() if key in now}
+    for key, verdict in verdicts.items():
+        if key in keys and key not in now:
+            out[key] = verdict
+    return out
+
+
 def apply(verdicts: list[Verdict], known: dict[str, ledger.Spec] | None = None
           ) -> tuple[Counter, list[Verdict]]:
     """Write the verdicts into the lists: (rows written per list, verdicts
@@ -118,11 +135,20 @@ def apply(verdicts: list[Verdict], known: dict[str, ledger.Spec] | None = None
         if not wanted:
             continue
         rows = ledger.load(spec)
+        places = _places(spec, wanted, rows)
         for row in rows:
-            verdict = wanted.pop(row[spec.key], None)
-            if verdict is not None:
+            verdict = places.get(row[spec.key])
+            if verdict is None:
+                continue
+            wanted.pop(verdict.key, None)
+            applied[name] += 1
+            if verdict.key == row[spec.key]:
                 row[ledger.VERDICT], row[ledger.NOTE] = verdict.verdict, verdict.note
-                applied[name] += 1
+            elif row[ledger.VERDICT] != verdict.verdict \
+                    or not row[ledger.NOTE].endswith(verdict.note):
+                # else the row took it along, with its own word on the rename
+                row[ledger.VERDICT] = verdict.verdict
+                row[ledger.NOTE] = f"renamed from {verdict.key}. {verdict.note}".strip()
         missing += wanted.values()
         ledger.save(spec, rows)
     return applied, missing
@@ -150,8 +176,9 @@ def main(argv=None) -> int:
               file=sys.stderr)
         return 1
     if args.check:
-        keys = {name: {row[spec.key] for row in ledger.load(spec)}
-                for name, spec in known.items()}
+        found = {name: _places(spec, {v.key: v for v in verdicts if v.name == name},
+                               ledger.load(spec)) for name, spec in known.items()}
+        keys = {name: {v.key for v in placed.values()} for name, placed in found.items()}
         missing = [v for v in verdicts if v.key not in keys[v.name]]
         counts = Counter(v.name for v in verdicts)
     else:

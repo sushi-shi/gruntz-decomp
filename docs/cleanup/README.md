@@ -121,7 +121,17 @@ gruntz verify constants --extend-ledger --renames FILE     # lines `old<TAB>new`
   An `undecided` line names the keys it could not choose between; say which
   with `--rename` or `--renames`.
 - In the bare-number list a function whose **parameter types** changed keeps
-  the rows of its locals and arguments when the match is unique.
+  the rows of its arguments when the match is unique.
+- **A local variable or parameter** in a bare-number key is followed by the
+  function's own text, not by its name
+  ([ledger_locals.py](../../scripts/gruntz/verify/ledger_locals.py)): the
+  function as the list knew it and as it is now are laid side by side, and the
+  row goes to the name that stands in most places of the old one, at the same
+  kind of site. So the verdicts of two locals that exchanged their names change
+  places, a function that was renamed, got other parameter types or moved to
+  another file keeps the rows of its locals, and a local that was removed
+  leaves its verdict to nobody. Locals of a body that was rewritten beyond
+  recognition, or that moved into a new helper, are new rows.
 
 What changed only by the same renames (the owner's file, a type in a decorated
 name, the definition text) reopens nothing. Any other changed fact reopens the
@@ -129,6 +139,11 @@ renamed row as it would the old one. A carried-out `rename:<new>` of the names
 list becomes `keep`, or `auto:<provenance>` when the new name is proven; a
 `rename` of the globals list whose note names the new name becomes `ok`. A row
 that got another name than its verdict asked for reopens.
+
+`gruntz verify apply-verdicts` takes a verdict of the bare-number list under
+the key the row had before its local was renamed, and notes `renamed from <old
+key>`. It knows the old key from `build/gen/reviews/constants-changes.tsv`,
+which the last `--extend-ledger` in the same worktree wrote.
 
 The lists parse every translation unit through
 `build/clangd/compile_commands.json`. A database written for another checkout

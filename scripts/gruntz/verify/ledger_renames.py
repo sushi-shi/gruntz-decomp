@@ -12,6 +12,8 @@ carries the verdict and the note over. The renames come from
                           line. Default: the last commit that wrote the list
     the list itself       a vanished row whose verdict is `rename:<new>`
 
+    the two texts         of a function, for its local variables (ledger_locals)
+
 Every source only PROPOSES spellings. A pair is made when the tree has a row
 under the proposed key, the list has none (or one that moves on itself), and no
 other proposal is as good. So a word that was renamed in one class and not in
@@ -26,8 +28,10 @@ import subprocess
 import tomllib
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
+from functools import lru_cache, partial
 from itertools import product
 from pathlib import Path
+from typing import Callable
 
 from gruntz.core import cxx
 from gruntz.core.paths import REPO
@@ -48,6 +52,9 @@ class Renames:
         self.back: dict[str, Counter] = defaultdict(Counter)    # new word -> old words
         self.texts: dict[str, str] = {}                         # whole keys and names
         self.files: dict[str, str] = {}                         # old path -> new path
+        # path -> its text in the revision the list describes, and in the tree
+        self.before: Callable[[str], str] | None = None
+        self.now: Callable[[str], str] = tree_text
 
     def word(self, old: str, new: str, weight: int = 1) -> None:
         if old != new:
@@ -93,6 +100,22 @@ class Renames:
 
     def leads(self, old: str, new: str) -> bool:
         return old == new or new in self.later(old)
+
+
+def tree_text(path: str) -> str:
+    try:
+        return (REPO / path).read_text(errors="replace")
+    except OSError:
+        return ""
+
+
+@lru_cache(maxsize=None)
+def text_at(rev: str, path: str) -> str:
+    """A file of a revision, "" where it has none."""
+    try:
+        return _git("show", f"{rev}:{path}")
+    except ValueError:
+        return ""
 
 
 def identifier_votes(before: str, after: str) -> Counter:
@@ -201,6 +224,7 @@ def from_arguments(path: Path, args) -> Renames:
         except ValueError:
             before = {}                    # the revision had no manifest
         read_units(renames, before.get("unit", []), manifest.units())
+        renames.before = partial(text_at, since)
     pairs = [text.split("=", 1) for text in args.rename]
     if args.renames is not None:
         try:
@@ -230,14 +254,21 @@ def _target(name: str, verdict: str) -> str:
 
 
 def pair(spec, old_rows: dict[str, dict], fresh: dict[str, dict], renames: Renames):
-    """({new key: old row}, [(old key, [new keys])] that stay undecided) for the
-    rows of a list (`old_rows`, by key) and the tree's rows now (`fresh`).
+    """({new key: old row}, [(old key, [new keys])] that stay undecided, old
+    keys whose row is not the one that has the key now) for the rows of a list
+    (`old_rows`, by key) and the tree's rows now (`fresh`).
 
     A key can change hands: CTriggerMgr becomes CGruntMgr and another class
     CTriggerMgr. The row under that key then belongs to the class that left it,
     and is given on only when it has a new place itself."""
-    vanished = [row for key, row in old_rows.items() if key not in fresh]
-    added = {key for key in fresh if key not in old_rows}
+    pairs: dict[str, dict] = {}
+    settled: set[str] = set()
+    if spec.holds_locals:
+        from gruntz.verify import ledger_locals
+        pairs, settled = ledger_locals.moves(old_rows, fresh, renames, spec.skeleton)
+    vanished = [row for key, row in old_rows.items()
+                if key not in fresh and key not in settled]
+    added = {key for key in fresh if key not in old_rows and key not in pairs}
     by_label = defaultdict(list)
     if spec.label_identifies:
         for key, row in fresh.items():
@@ -251,7 +282,6 @@ def pair(spec, old_rows: dict[str, dict], fresh: dict[str, dict], renames: Renam
         for key in added:
             same[spec.skeleton(key)].append(key)
     claims = Counter(spec.skeleton(old[spec.key]) for old in vanished) if same else {}
-    pairs: dict[str, dict] = {}
     support: dict[str, float] = {}
     undecided = []
 
@@ -301,7 +331,8 @@ def pair(spec, old_rows: dict[str, dict], fresh: dict[str, dict], renames: Renam
             return True
         # every place is a key the list has already: does its row move on?
         taken = {key: weight for key, weight in found.items()
-                 if key in old_rows and key not in pairs and key not in moving}
+                 if key in old_rows and key not in pairs and key not in moving
+                 and key not in settled}
         keys = best(taken)
         if len(keys) == 1 and settle(old_rows[keys[0]], moving | {old[spec.key]}):
             pairs[keys[0]], support[keys[0]] = old, taken[keys[0]]
@@ -309,4 +340,4 @@ def pair(spec, old_rows: dict[str, dict], fresh: dict[str, dict], renames: Renam
         return False
     for old in vanished:
         settle(old, frozenset())
-    return {key: row for key, row in pairs.items() if row is not None}, undecided
+    return {key: row for key, row in pairs.items() if row is not None}, undecided, settled

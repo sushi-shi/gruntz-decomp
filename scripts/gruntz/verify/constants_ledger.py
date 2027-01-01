@@ -98,6 +98,7 @@ SPEC = ledger.Spec(
     coarse={"sites": bucket},
     label="destination",
     skeleton=skeleton,
+    holds_locals=True,
 )
 
 _USR_OFFSET = re.compile(r"(c:[^@#/:]+\.\w+)@\d+@")

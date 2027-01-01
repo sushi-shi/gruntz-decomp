@@ -67,6 +67,8 @@ class Spec:
     label_identifies: bool = False
     #: a key without what a signature change moves, to find the row again
     skeleton: Callable[[str], str] | None = None
+    #: whether a key can end with the name of a local variable
+    holds_locals: bool = False
     #: a row's SPELLED text -> its HIDDEN material
     hidden_of: Callable[[str], str] = str
     #: (old row, renamed row) -> the verdict a carried-out rename leaves, or None
@@ -174,18 +176,20 @@ def merge(spec: Spec, committed: list[dict], current: list[dict],
     old_rows = {row[spec.key]: row for row in committed}
     result = Merge([])
     seen = set()
-    renamed = {}
+    renamed, decided = {}, set()
     if renames is not None:
         from gruntz.verify import ledger_renames
         fresh = {clean(row[spec.key]): row for row in current}
-        renamed, result.undecided = ledger_renames.pair(spec, old_rows, fresh, renames)
+        renamed, result.undecided, decided = ledger_renames.pair(
+            spec, old_rows, fresh, renames)
     for new in current:
         key = clean(new[spec.key])
         if key in seen:
             raise ValueError(f"{spec.name}: duplicate row key {key!r}")
         seen.add(key)
         before = renamed.get(key)          # the vanished row this one was
-        old = old_rows.pop(before[spec.key] if before else key, None)
+        old = old_rows.pop(before[spec.key], None) if before else \
+            None if key in decided else old_rows.pop(key, None)
         row = _mechanical(spec, new, old)
         digest = fingerprint(spec, row)
         machine = new.get(MACHINE, PENDING)
@@ -369,6 +373,24 @@ SHOWN = 8
 CHANGES = BUILD / "gen/reviews"
 
 
+def changes_file(spec: Spec) -> Path:
+    return CHANGES / f"{spec.name}-changes.tsv"
+
+
+def renamed_keys(spec: Spec, rows: list[dict]) -> dict[str, str]:
+    """{old key: new key} of the rows the last report carried to another key, as
+    far as the list (`rows`) has taken them over. An old key that is a row's
+    key again counts when the list has the note the report gave the new one."""
+    path = changes_file(spec)
+    if not path.is_file():
+        return {}
+    notes = {row[spec.key]: row[NOTE] for row in rows}
+    return {row["before"]: row["key"] for row in tsv.read(path)[2]
+            if row["change"] == "renamed" and row["key"] in notes
+            and (row["before"] not in notes
+                 or row["note"] and row["note"] == notes[row["key"]])}
+
+
 def write_changes(spec: Spec, merged: Merge, path: Path) -> None:
     """Every row a merge adds, drops, renames or reopens, one per line."""
     notes = {row[spec.key]: row[NOTE] for row in merged.rows}
@@ -417,7 +439,7 @@ def report(spec: Spec, committed: list[dict], current: list[dict], *,
     for before, keys in merged.undecided[:SHOWN]:
         print(f"   undecided {before}: {' or '.join(keys)}; say which with --renames")
     if not gate and not merged.in_step:
-        changes = CHANGES / f"{spec.name}-changes.tsv"
+        changes = changes_file(spec)
         write_changes(spec, merged, changes)
         print(f"{tag} all of them, not only the first {SHOWN} of a kind: "
               f"{_relative(changes)}")
