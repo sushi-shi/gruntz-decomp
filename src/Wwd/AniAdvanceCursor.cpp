@@ -38,75 +38,52 @@
 // @early-stop
 RVA(0x0015c290, 0x2f)
 void CAniAdvanceCursor::BindSprite(CSprite* sprite) {
-    m_boundObject = sprite;
+    m_sprite = sprite;
     m_finished = true;
     m_animation = NULL;
     m_durationScale = 1.0f;
-    m_consumeEvents =
-        HAS(static_cast<DDrawSurfaceMgrFlags>(sprite->GetWorld()->m_flags),
-            SURFACEMGR_CONSUME_ANIMATION_EVENTS);
+    m_consumeEvents = sprite->GetWorld()->m_flags & SURFACEMGR_CONSUME_ANIMATION_EVENTS;
     m_useElapsedTime = true;
 }
 
 RVA(0x0015c2c0, 0xc)
 void CAniAdvanceCursor::Unload() {
-    m_boundObject = NULL;
+    m_sprite = NULL;
     m_animation = NULL;
     m_currentRecord = NULL;
 }
 
 RVA(0x0015c2d0, 0x45)
 void CAniAdvanceCursor::SetAnimation(CAni* animation) {
-    CAniFrameRecord* firstRecord;
-    i32 eventCode;
     m_animation = animation;
-    if (!animation) {
-        return;
-    }
-    m_recordIndex = 0;
-    firstRecord = animation->RecordAt(0);
-    m_currentRecord = firstRecord;
-    m_recordDurationRemaining = 0;
-    m_finished = false;
-    eventCode = firstRecord->m_eventCode;
-    m_pendingEventCode = eventCode;
-    m_currentEventCode = eventCode;
-    {
-        float durationScale = animation->m_durationScale;
-        m_durationScale = durationScale;
-    }
-}
-
-RVA(0x0015c320, 0x40)
-
-void CAniAdvanceCursor::RestartAnimation(i32 resetElapsedTime) {
-    CAni* animation = m_animation;
     if (animation == NULL) {
         return;
     }
     m_recordIndex = 0;
-    CAniFrameRecord* firstRecord;
-    firstRecord = animation->RecordAt(0);
-    m_currentRecord = firstRecord;
+    m_currentRecord = animation->RecordAt(0);
+    m_recordDurationRemaining = 0;
     m_finished = false;
-    i32 eventCode = firstRecord->m_eventCode;
+    i32 eventCode = m_currentRecord->m_eventCode;
+    m_pendingEventCode = eventCode;
+    m_currentEventCode = eventCode;
+    float durationScale = animation->m_durationScale;
+    m_durationScale = durationScale;
+}
+
+RVA(0x0015c320, 0x40)
+void CAniAdvanceCursor::RestartAnimation(b32 resetElapsedTime) {
+    if (m_animation == NULL) {
+        return;
+    }
+    m_recordIndex = 0;
+    m_currentRecord = m_animation->RecordAt(0);
+    m_finished = false;
+    i32 eventCode = m_currentRecord->m_eventCode;
     m_durationScale = 1.0f;
     m_pendingEventCode = eventCode;
     m_currentEventCode = eventCode;
-    if (resetElapsedTime != 0) {
+    if (resetElapsedTime) {
         m_recordDurationRemaining = 0;
-    }
-}
-
-inline void CAniAdvanceCursor::Restart() {
-    if (m_animation != NULL) {
-        m_recordIndex = 0;
-        m_currentRecord = m_animation->RecordAt(0);
-        m_finished = false;
-        i32 eventCode = m_currentRecord->m_eventCode;
-        m_durationScale = 1.0f;
-        m_pendingEventCode = eventCode;
-        m_currentEventCode = eventCode;
     }
 }
 
@@ -126,15 +103,12 @@ inline void CAniAdvanceCursor::RestartAtSecond() {
 }
 
 inline void CAniAdvanceCursor::StartTiming() {
-    CAniFrameRecord* timingRecord = m_currentRecord;
-    i32 recordDuration = timingRecord->m_duration;
-    m_recordDurationRemaining = recordDuration;
-    m_useElapsedTime = static_cast<u8>(!HAS(timingRecord->m_flags, ANI_RECORD_FLAG_FRAME_COUNT));
+    u32 duration = m_currentRecord->m_duration;
+    m_recordDurationRemaining = duration;
+    m_useElapsedTime = !HAS(m_currentRecord->m_flags, ANI_RECORD_FLAG_FRAME_COUNT);
 
-    if (m_durationScaleBits != ANI_DURATION_SCALE_ONE_BITS) {
-        m_recordDurationRemaining = static_cast<i32>(
-            (static_cast<double>(static_cast<u32>(recordDuration)) * m_durationScale)
-        );
+    if (m_durationScale != 1.0f) {
+        m_recordDurationRemaining = static_cast<i32>((duration * m_durationScale));
     }
 }
 
@@ -165,55 +139,50 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
         CAniFrameRecord* stepRecord = m_currentRecord;
         switch (stepRecord->m_stepMode) {
             case WWDSTEP_NEXT:
-                m_boundObject->NextFrame();
+                m_sprite->NextFrame();
                 break;
             case WWDSTEP_PREV:
-                m_boundObject->PrevFrame();
+                m_sprite->PrevFrame();
                 break;
             case WWDSTEP_SET:
-                m_boundObject->SetFrame(stepRecord->GetFrameParameter());
+                m_sprite->SetFrame(stepRecord->GetFrameParameter());
                 break;
             case WWDSTEP_FIRST:
-                m_boundObject->ClampToFirstFrame();
+                m_sprite->ClampToFirstFrame();
                 break;
             case WWDSTEP_LAST:
-                m_boundObject->ClampToLastFrame();
+                m_sprite->ClampToLastFrame();
                 break;
             case WWDSTEP_FORWARD_BY:
-                m_boundObject->AdvanceFrame(stepRecord->GetFrameParameter());
+                m_sprite->AdvanceFrame(stepRecord->GetFrameParameter());
                 break;
             case WWDSTEP_BACK_BY:
-                m_boundObject->RewindFrame(stepRecord->GetFrameParameter());
-                break;
-            default:
+                m_sprite->RewindFrame(stepRecord->GetFrameParameter());
                 break;
         }
 
-        m_boundObject->SetImageOffset(0, 0);
+        m_sprite->SetImageOffset(0, 0);
         switch (m_currentRecord->m_positionMode) {
             case WWDPOS_PLOT_OFFSET:
-                m_boundObject->SetImageOffset(
+                m_sprite->SetImageOffset(
                     m_currentRecord->m_positionParameterX,
                     m_currentRecord->m_positionParameterY
                 );
                 break;
             case WWDPOS_MOVE_RELATIVE:
-                m_boundObject->MoveBy(
+                m_sprite->MoveBy(
                     m_currentRecord->m_positionParameterX,
                     m_currentRecord->m_positionParameterY
                 );
                 break;
             case WWDPOS_MOVE_ABSOLUTE:
-                m_boundObject->SetScreenX(m_currentRecord->m_positionParameterX);
-                m_boundObject->SetScreenY(m_currentRecord->m_positionParameterY);
-                break;
-            default:
+                m_sprite->SetScreenX(m_currentRecord->m_positionParameterX);
+                m_sprite->SetScreenY(m_currentRecord->m_positionParameterY);
                 break;
         }
-        CSprite* sprite = m_boundObject;
+        CSprite* sprite = m_sprite;
         b32 shouldPlayCue = true;
-        if (HAS(static_cast<WwdGameObjectFlags>(sprite->m_flags),
-                WWD_GAME_OBJECT_FLAG_CULL_SOUND_WHEN_NOT_DRAWN)
+        if (sprite->HasFlags(WWD_GAME_OBJECT_FLAG_CULL_SOUND_WHEN_NOT_DRAWN)
             || HAS(m_currentRecord->m_flags, ANI_RECORD_FLAG_CULL_CUE_WHEN_NOT_DRAWN)) {
             if (!sprite->m_dirty.IsValid()) {
                 shouldPlayCue = false;
@@ -235,16 +204,14 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             case WWDLOOP_FINISH:
                 m_finished = true;
                 break;
-            case WWDLOOP_RESET_ANIMATION: {
-                Restart();
+            case WWDLOOP_RESET_ANIMATION:
+                RestartAnimation(false);
                 break;
-            }
-            case WWDLOOP_RESTART_AT_SECOND: {
+            case WWDLOOP_RESTART_AT_SECOND:
                 RestartAtSecond();
                 break;
-            }
             case WWDLOOP_AT_PARAM: {
-                if (m_boundObject->GetFrameIndex() == m_currentRecord->GetFrameParameter()) {
+                if (m_sprite->GetFrameIndex() == m_currentRecord->GetFrameParameter()) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
                         AdvanceToNextRecord();
                     }
@@ -252,7 +219,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDLOOP_AT_FIRST: {
-                CSprite* loopSprite = m_boundObject;
+                CSprite* loopSprite = m_sprite;
                 CImageSet* imageSet = loopSprite->GetImageSet();
                 if (loopSprite->GetFrameIndex() == imageSet->GetMinIndex()) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
@@ -262,7 +229,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDLOOP_AT_LAST: {
-                CSprite* loopSprite = m_boundObject;
+                CSprite* loopSprite = m_sprite;
                 CImageSet* imageSet = loopSprite->GetImageSet();
                 if (loopSprite->GetFrameIndex() == imageSet->GetMaxIndex()) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
@@ -272,7 +239,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDLOOP_AFTER_FIRST: {
-                CSprite* loopSprite = m_boundObject;
+                CSprite* loopSprite = m_sprite;
                 CImageSet* imageSet = loopSprite->GetImageSet();
                 if (loopSprite->GetFrameIndex() == imageSet->GetMinIndex() + 1) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
@@ -287,7 +254,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 }
                 break;
             case WWDLOOP_BEFORE_LAST: {
-                CSprite* loopSprite = m_boundObject;
+                CSprite* loopSprite = m_sprite;
                 CImageSet* imageSet = loopSprite->GetImageSet();
                 if (loopSprite->GetFrameIndex() == imageSet->GetMaxIndex() - 1) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
@@ -296,19 +263,18 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 }
                 break;
             }
-            default:
-                break;
         }
     }
 
-    if (m_consumeEvents != 0) {
+    if (m_consumeEvents != false) {
+        i32 eventCode;
         if (m_recordDurationRemaining > 0) {
-            i32 eventCode = m_currentEventCode;
-            m_currentEventCode = 0;
-            return eventCode;
+            eventCode = m_currentEventCode;
+            m_currentEventCode = IDX(ANIM_EVENT_NONE);
+        } else {
+            eventCode = m_pendingEventCode;
+            m_pendingEventCode = IDX(ANIM_EVENT_NONE);
         }
-        i32 eventCode = m_pendingEventCode;
-        m_pendingEventCode = 0;
         return eventCode;
     }
     if (m_recordDurationRemaining > 0) {
@@ -318,91 +284,88 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
 }
 
 RVA(0x0015c900, 0x5c)
-i32 CAniAdvanceCursor::Archive(CArchiver* archive, i32 mode, u32 typeId, long object) {
-    if (archive == NULL) {
-        return 0;
+b32 CAniAdvanceCursor::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+    if (ar == NULL) {
+        return false;
     }
     switch (mode) {
         case SERIAL_PRESAVE:
-            return 1;
+            return true;
         case SERIAL_SAVE:
-            if (Serialize(archive) == 0) {
-                return 0;
+            if (!Serialize(ar)) {
+                return false;
             }
             break;
         case SERIAL_POSTSAVE:
-            return 1;
+            return true;
         case SERIAL_PRELOAD:
-            return 1;
+            return true;
         case SERIAL_LOAD:
-            if (Deserialize(archive) == 0) {
-                return 0;
+            if (!Deserialize(ar)) {
+                return false;
             }
             break;
         case SERIAL_POSTLOAD:
-            return 1;
+            return true;
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015c960, 0xe)
-i32 CAniAdvanceCursor::CanSerialize(CArchiver* archive) {
-    return archive != NULL;
+b32 CAniAdvanceCursor::CanSerialize(CArchiver* ar) {
+    return ar != NULL;
 }
 
 RVA(0x0015c970, 0xfe)
-i32 CAniAdvanceCursor::Serialize(CArchiver* archive) {
-    if (archive == NULL) {
-        return 0;
+b32 CAniAdvanceCursor::Serialize(CArchiver* ar) {
+    if (ar == NULL) {
+        return false;
     }
-    archive->Write(&m_recordIndex, sizeof(m_recordIndex));
-    archive->Write(&m_recordDurationRemaining, sizeof(m_recordDurationRemaining));
-    archive->Write(&m_useElapsedTime, sizeof(m_useElapsedTime));
-    archive->Write(&m_finished, sizeof(m_finished));
-    archive->Write(&m_consumeEvents, sizeof(m_consumeEvents));
-    archive->Write(&m_pendingEventCode, sizeof(m_pendingEventCode));
-    archive->Write(&m_currentEventCode, sizeof(m_currentEventCode));
-    archive->Write(&m_durationScale, sizeof(m_durationScale));
+    ar->Write(&m_recordIndex, sizeof(m_recordIndex));
+    ar->Write(&m_recordDurationRemaining, sizeof(m_recordDurationRemaining));
+    ar->Write(&m_useElapsedTime, sizeof(m_useElapsedTime));
+    ar->Write(&m_finished, sizeof(m_finished));
+    ar->Write(&m_consumeEvents, sizeof(m_consumeEvents));
+    ar->Write(&m_pendingEventCode, sizeof(m_pendingEventCode));
+    ar->Write(&m_currentEventCode, sizeof(m_currentEventCode));
+    ar->Write(&m_durationScale, sizeof(m_durationScale));
     char animationKey[SERIAL_NAME_LEN];
     memset(animationKey, 0, sizeof(animationKey));
     if (m_animation != NULL) {
-
         strcpy(animationKey, GetWorld()->GetAnimationRegistry()->FindAnimationKey(m_animation));
     }
-    archive->Write(animationKey, SERIAL_NAME_LEN);
-    return 1;
+    ar->Write(animationKey, SERIAL_NAME_LEN);
+    return true;
 }
 
 // @early-stop
 RVA(0x0015ca70, 0x15b)
-i32 CAniAdvanceCursor::Deserialize(CArchiver* archive) {
-    if (archive == NULL) {
-        return 0;
+b32 CAniAdvanceCursor::Deserialize(CArchiver* ar) {
+    if (ar == NULL) {
+        return false;
     }
-    archive->Read(&m_recordIndex, sizeof(m_recordIndex));
-    archive->Read(&m_recordDurationRemaining, sizeof(m_recordDurationRemaining));
-    archive->Read(&m_useElapsedTime, sizeof(m_useElapsedTime));
-    archive->Read(&m_finished, sizeof(m_finished));
-    archive->Read(&m_consumeEvents, sizeof(m_consumeEvents));
-    archive->Read(&m_pendingEventCode, sizeof(m_pendingEventCode));
-    archive->Read(&m_currentEventCode, sizeof(m_currentEventCode));
-    archive->Read(&m_durationScale, sizeof(m_durationScale));
+    ar->Read(&m_recordIndex, sizeof(m_recordIndex));
+    ar->Read(&m_recordDurationRemaining, sizeof(m_recordDurationRemaining));
+    ar->Read(&m_useElapsedTime, sizeof(m_useElapsedTime));
+    ar->Read(&m_finished, sizeof(m_finished));
+    ar->Read(&m_consumeEvents, sizeof(m_consumeEvents));
+    ar->Read(&m_pendingEventCode, sizeof(m_pendingEventCode));
+    ar->Read(&m_currentEventCode, sizeof(m_currentEventCode));
+    ar->Read(&m_durationScale, sizeof(m_durationScale));
     char animationKey[SERIAL_NAME_LEN];
-    archive->Read(animationKey, SERIAL_NAME_LEN);
+    ar->Read(animationKey, SERIAL_NAME_LEN);
     if (strlen(animationKey) == 0) {
         m_animation = NULL;
     } else {
         m_animation = MapFind<CAni>(GetWorld()->GetAnimationRegistry()->m_animations, animationKey);
     }
-    CAni* animation = m_animation;
-    if (animation != NULL) {
-        CAniFrameRecord* record = animation->RecordAt(m_recordIndex);
-        m_currentRecord = record;
-        if (record == NULL) {
+    if (m_animation != NULL) {
+        m_currentRecord = m_animation->RecordAt(m_recordIndex);
+        if (m_currentRecord == NULL) {
             m_recordIndex = 0;
-            m_currentRecord = animation->RecordAt(0);
+            m_currentRecord = m_animation->RecordAt(0);
         }
         if (m_currentRecord != NULL) {
             m_finished = false;
@@ -411,12 +374,12 @@ i32 CAniAdvanceCursor::Deserialize(CArchiver* archive) {
             m_pendingEventCode = m_currentRecord->m_eventCode;
         }
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015cbd0, 0xe)
-i32 CAniAdvanceCursor::CanDeserialize(CArchiver* archive) {
-    return archive != NULL;
+b32 CAniAdvanceCursor::CanDeserialize(CArchiver* ar) {
+    return ar != NULL;
 }

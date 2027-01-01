@@ -403,3 +403,38 @@ constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@UpdatePlaneViewRect#@wrapX	keep
 constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@UpdatePlaneViewRect#@wrapY	keep	a flag tested for none
 constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@ValidateTiles#*C#@result	named	b32 with true and false
 constants	value:c:LevelPlane.cpp@S@CLevelPlane@F@ValidateTiles#*C#@setIdx/via:>>[1]	keep	the image set stands in the high word of a tile handle
+names	file:AniAdvanceCursor.h	keep	ours: declares CAniAdvanceCursor
+names	file:AniAdvanceCursorInline.h	keep	ours: its inline members that need CAni
+names	class:CAniAdvanceCursor	todo	ours: derives from CWapObj (vtable), no RTTI, no string, and none of its functions has a jump in retail; "cursor" says what it is, the place of a sprite in its animation
+names	enumerator:ANI_DURATION_SCALE_ONE_BITS	keep	gone: cl 5.0 compares a float with a constant as an integer by itself, the source says m_durationScale != 1.0f
+names	field:CAniAdvanceCursor::m_durationScaleBits	keep	gone with the union: the member is the float
+names	field:CAniAdvanceCursor::m_animation	keep	ours: the CAni it plays
+names	field:CAniAdvanceCursor::m_boundObject	rename:m_sprite	done: a CSprite*, set by BindSprite; only AniAdvanceCursor.cpp and its header use it
+names	field:CAniAdvanceCursor::m_consumeEvents	keep	ours: an event is returned once
+names	field:CAniAdvanceCursor::m_currentEventCode	keep	ours: returned while the record runs
+names	field:CAniAdvanceCursor::m_currentRecord	keep	ours
+names	field:CAniAdvanceCursor::m_durationScale	keep	ours: CAni's factor for every duration
+names	field:CAniAdvanceCursor::m_finished	keep	ours: the last record has begun
+names	field:CAniAdvanceCursor::m_pendingEventCode	keep	ours: event of the record that begins, returned when the time of the one before is up
+names	field:CAniAdvanceCursor::m_recordDurationRemaining	keep	ours: milliseconds or updates, by m_useElapsedTime
+names	field:CAniAdvanceCursor::m_recordIndex	keep	ours
+names	field:CAniAdvanceCursor::m_useElapsedTime	keep	ours: the record counts milliseconds
+names	method:CAniAdvanceCursor::Advance	keep	ours: the family's Update(unsigned long) is as likely, no jump tests it
+names	method:CAniAdvanceCursor::AdvanceToNextRecord	keep	ours: the next record, or the first behind the last
+names	method:CAniAdvanceCursor::BindSprite	keep	ours
+names	method:CAniAdvanceCursor::CanDeserialize	keep	ours: the empty step beside Deserialize, as CLevelPlane::CanLoad; no caller
+names	method:CAniAdvanceCursor::CanSerialize	keep	ours: the empty step beside Serialize, as CLevelPlane::CanSave; no caller
+names	method:CAniAdvanceCursor::Deserialize	keep	ours; the family's Load(CArchiver*) is the likely name, no jump tests it
+names	method:CAniAdvanceCursor::GetAnimation	keep	accessor of m_animation
+names	method:CAniAdvanceCursor::IsComplete	keep	ours: the last record has begun and its time is up
+names	method:CAniAdvanceCursor::RestartAnimation	keep	ours: first record again; Advance calls it with false and retail expands it there
+names	method:CAniAdvanceCursor::Restart	keep	gone: it was RestartAnimation(false)
+names	method:CAniAdvanceCursor::SetAnimation	keep	ours; CSprite::SetAni is the proven name of the function around it
+names	method:CAniAdvanceCursor::SetConsumeAnimationEvents	keep	accessor of m_consumeEvents
+names	method:CAniAdvanceCursor::Unload	rename:Term	the override of CWapObj::Unload (inferred: Term)
+constants	call:c:@S@CAni@F@RecordAt#I#1:argument:1	keep	the first record, and the second after a loop
+constants	call:c:@S@CSprite@F@SetImageOffset#I#I#:argument:1	keep	no offset
+constants	call:c:@S@CSprite@F@SetImageOffset#I#I#:argument:2	keep	no offset
+constants	value:c:@S@CAniAdvanceCursor@FI@m_recordIndex	keep	the first record, and the second after a loop
+constants	value:c:@S@CSprite@F@GetFrameIndex#1/via:+[1]	arithmetic	the frame behind the first
+constants	value:c:@S@CSprite@F@GetFrameIndex#1/via:-[1]	arithmetic	the frame in front of the last

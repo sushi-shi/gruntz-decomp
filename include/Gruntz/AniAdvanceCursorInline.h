@@ -5,8 +5,8 @@
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniElementInline.h>
 
-inline i32 CAniAdvanceCursor::IsComplete() const {
-    return m_finished != false && m_recordDurationRemaining == 0;
+inline b32 CAniAdvanceCursor::IsComplete() const {
+    return m_finished && m_recordDurationRemaining == 0;
 }
 
 inline void CAniAdvanceCursor::AdvanceToNextRecord() {
