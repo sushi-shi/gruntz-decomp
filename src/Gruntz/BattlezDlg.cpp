@@ -205,6 +205,8 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         if (customMap != CUSTOM_MAP_UNINITIALIZED) {
             DWORD size = sizeof(text);
             reg->Get("LastMap", text, size, "");
+            // Retail bug: this stays set when the file below is gone. The dialog then shows the
+            // first map of the game, looks for it among the custom ones and cannot load it.
             m_usesCustomMap = IDX(customMap);
             if (customMap != CUSTOM_MAP_STANDARD) {
                 char path[256];

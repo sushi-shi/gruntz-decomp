@@ -16,6 +16,11 @@ statement is retail's. This list holds the rest.
 - `CGrunt::UpdateGooberz`: the same area as `UpdateBrickz` (`tileX + r`, `tileY + r`
   without + 1), so the last column and row of the radius are left out; and the
   same `m_enemyDetectVoicePending = false` with no enemy near.
+- `CProjectile::Init` (wingz arm): the loop started is `WINGZGRUNTLOOP`, the one
+  `Move` starts is `PROJECTILELOOP`; as the first plays already, the second is
+  heard only after the projectile has left the view once.
+- `CGrunt::UpdateTimeBombz`: `m_enemyDetectVoicePending = false` with no enemy near, as in
+  the marked steps of the other computer gruntz.
 
 ## 2. Doubtful cases, not marked
 
@@ -33,6 +38,14 @@ statement is retail's. This list holds the rest.
   other kind of computer grunt has a colour of its own.
 - `SF_Init`: `g_sfDeviceRatings` has 16 places and the number of devices is not
   held to it.
+- `CRandomAmbientSound::SetTimes`: a sound begins in its playing phase but
+  nothing starts it, so its first play time passes in silence. Retail bug, or
+  meant as a random delay.
+- `CInGameIcon::GiveToGrunt`: an icon that comes back after a while is hidden, but its
+  glitter stays and is removed only with an icon that does not come back.
+  Retail bug, or meant: the glitter marks the place.
+- `CGrunt::UpdateToolThief`: when the victim is gone, `m_arrivalCell.x = 0` names the
+  first grunt; the same case below sets -1. The next pass mends it.
 
 ## 3. Statements of exact functions that look like a fault of ours
 

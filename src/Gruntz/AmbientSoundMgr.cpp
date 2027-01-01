@@ -339,6 +339,8 @@ RVA(0x0000c090, 0x118)
 void CAmbientSound::Update(i32 x, i32 y, b32 immediate) {
     if (m_primaryRegion.left == COORD_UNSET) {
         if (m_isPlaying == false) {
+            // Retail bug: the volume stands where true should, and the full volume where the
+            // sound's own should. Both have the same value for every sound the game makes.
             SetPlaying(m_volumeLevel, VOLUME_PCT_MAX, 0);
         }
         return;
@@ -572,6 +574,8 @@ void CRandomAmbientSound::Update(i32 x, i32 y, b32 immediate) {
         return;
     }
 
+    // Retail bug: Restart, the only caller that asks for this, has just cleared m_isPlaying. A
+    // sound that was playing stays silent until its next turn.
     if (immediate != false && m_playPhase != false && m_isPlaying != false) {
         SetPlaying(true, VOLUME_PCT_MAX, 0);
         return;

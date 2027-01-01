@@ -56,6 +56,9 @@ b32 CGrunt::UpdateToolThief() {
             i32 dy = abs(target->GetCurLocation().y - GetCurLocation().y);
             if (dx <= 1 && dy <= 1) {
                 PickupType tool = target->GetEquippedToolType();
+                // Retail bug: a victim that has lost its tool on the way is not left out as it is
+                // in the search below. The thief takes nothing, believes that it has stolen and
+                // never looks for another one.
                 if (tool != PICKUP_WARPSTONE && tool != PICKUP_BOMB) {
                     GiveItem(tool, 1, 0, 0);
                     target->GiveItem(PICKUP_NONE, 1, 0, 0);
@@ -120,6 +123,8 @@ b32 CGrunt::UpdateToolThief() {
                 }
             }
         } else {
+            // Retail bug: with no enemy near the cry should be made ready again. Nothing here sets
+            // it.
             m_enemyDetectVoicePending = false;
         }
     } else if (CoordsEmpty()) {

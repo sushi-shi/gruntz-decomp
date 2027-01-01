@@ -535,6 +535,9 @@ void CProjectile::ScanTargets(b32 returned) {
             for (POSITION pos = m_hitList.GetHeadPosition(); pos != NULL;) {
                 CPoint* hitGrunt = static_cast<CPoint*>(m_hitList.GetNext(pos));
                 if (hitGrunt->x == hitPlayerIndex && hitGrunt->y == hitUnitIndex) {
+                    // Retail bug: the search ends at a grunt that was hit before, and the ones
+                    // behind it are not hit while it is in the way. It should go on with the next
+                    // one.
                     return;
                 }
             }

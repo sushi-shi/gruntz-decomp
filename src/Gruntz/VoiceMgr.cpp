@@ -113,6 +113,8 @@ b32 CVoiceMgr::PlayGruntVoice(
             percent = g_ButeMgr.GetInt("GruntPercent", cueKey, 0);
         }
     }
+    // Retail bug: the roll has 101 values and 0 passes, so a voice of 0 percent, as every one
+    // without an entry is, is still heard one time in 101. It should be held against 1 to 100.
     if (percent < 100 && g_gameReg->GetRandomNumber(0, 100) > percent) {
         return false;
     }
@@ -244,6 +246,8 @@ b32 CVoiceMgr::PlayVoice(
             if (firstPriority != 0 && m_streamVoices[0] != NULL) {
                 m_streamVoices[0]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
             }
+            // Retail bug: the other three arms test the stream here. A voice without a speaker does
+            // not turn this one down.
         } else if (secondPriority != 0 && sourceObjectId != 0) {
             m_streamVoices[1]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
         }
@@ -604,6 +608,8 @@ b32 CVoiceMgr::IsVoicePlaying(i32 slotIndex) {
 
 RVA(0x0011c730, 0x5c)
 void CVoiceMgr::StopGruntTalking(i32 sourceObjectId) {
+    // Retail bug: the two sprites are read before they are tested below, and there are none until
+    // the first voice after the start of a level or the loading of a game.
     i32 firstSourceObjectId = m_voiceSprites[0]->GetSourceObjectId();
     i32 secondSourceObjectId = m_voiceSprites[1]->GetSourceObjectId();
     if (firstSourceObjectId == sourceObjectId) {

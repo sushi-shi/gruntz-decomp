@@ -52,6 +52,7 @@ public:
     void SetVolume(i32 volumeLevel, unsigned long rampMs, b32 stopAndRewind) {
         m_volumeLevel = volumeLevel;
         i32 scale = m_masterVolume;
+        // Retail bug: 6 to 15 percent come out as silence, and 1 to 5 percent are heard.
         if (scale > 5) {
             scale -= 15;
         }

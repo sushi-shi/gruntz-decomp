@@ -70,6 +70,8 @@ b32 CGrunt::UpdateToyThief() {
                 m_enemyDetectVoicePending = false;
             }
         } else {
+            // Retail bug: with no enemy near the cry should be made ready again. Nothing here sets
+            // it.
             m_enemyDetectVoicePending = false;
         }
     }

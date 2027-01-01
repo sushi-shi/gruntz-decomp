@@ -83,6 +83,8 @@ b32 CGrunt::UpdateShovelz() {
     }
 
     if (enemy == NULL || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+        // Retail bug: with no enemy near the cry should be made ready again. Nothing here sets it,
+        // so a digger that has seen no enemy at once never cries out.
         m_enemyDetectVoicePending = false;
     } else if (m_inCombat == false) {
         if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
@@ -109,6 +111,8 @@ b32 CGrunt::UpdateShovelz() {
     if (CoordsEmpty()) {
         if ((m_inCombat == false) & (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS)) {
             i32 r = GetDefenderRadius();
+            // Retail bug: the right and the lower edge are left out below, so the last column and
+            // row of the radius are never searched. The area should end at r + 1.
             CRect area(tileX - r, tileY - r, tileX + r, tileY + r);
             CRect map(0, 0, grid->GetWidth(), grid->GetHeight());
             CRect search;

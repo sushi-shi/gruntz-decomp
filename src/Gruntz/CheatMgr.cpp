@@ -95,6 +95,8 @@ void CCheatMgr::AddButeCheatz() {
         section.Format("Cheat%i", i);
         i32 expMonth = g_ButeMgr.GetInt(section, "ExpMonth", 0);
         i32 expYear = g_ButeMgr.GetInt(section, "ExpYear", 0);
+        // Retail bug: the month is compared in every year, so a cheat that has run out comes back
+        // each year until that month. It should count only in the year expYear.
         if (expMonth == 0 || expYear == 0 || expYear > now.wYear || expMonth > now.wMonth) {
             if (g_ButeMgr.Exist(section, "Text")) {
                 if (g_ButeMgr.GetInt(section, "NonCheat", 0) == 1) {
