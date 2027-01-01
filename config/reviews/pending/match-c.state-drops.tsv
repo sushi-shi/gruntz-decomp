@@ -1,0 +1,4 @@
+rva	unit	function	lost_max	cur	cause
+0x02e3a0	compconai	?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z	88.1000	83.0500	inline budget: GetScreenPos is inline now and all ten of its calls and the first Clip agree with retail; about 850 units too many are left in front of the last two Clip, in the block of the blocked voice; it compiled at 84.32 before the lane
+0x02c690	compconai	?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z	88.7600	87.8900	its tiles stand in the arguments now; it compiled at 86.04 before the lane, the best score was compiler state
+0x02edb0	compconai	?SendTeammateToSwitch@CCompConAI@@QAEHPAVCGrunt@@HHH@Z	95.1600	93.8200	inline budget: GetScreenPos is inline now and is expanded for the candidate, where retail calls it; about 1000 units too many in front of it

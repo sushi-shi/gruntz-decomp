@@ -2397,16 +2397,8 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             if (!box.PtInRect(wpt)) {
                 continue;
             }
-            Coord unitPos1;
-            unit->GetScreenTile(&unitPos1);
-            Coord candidatePos1;
-            u->GetScreenTile(&candidatePos1);
-            i32 dx = abs(unitPos1.m_x - candidatePos1.m_x);
-            Coord unitPos2;
-            unit->GetScreenTile(&unitPos2);
-            Coord candidatePos2;
-            u->GetScreenTile(&candidatePos2);
-            i32 dy = abs(unitPos2.m_y - candidatePos2.m_y);
+            i32 dx = abs(unit->GetScreenTile().m_x - u->GetScreenTile().m_x);
+            i32 dy = abs(unit->GetScreenTile().m_y - u->GetScreenTile().m_y);
             i32 dist = SquaredDistance(dx, dy);
             if (dist >= bestDist) {
                 continue;
