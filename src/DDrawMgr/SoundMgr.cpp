@@ -16,24 +16,29 @@
 #include <Utils/MapTyped.h>
 #include <Wap32/WapObjInline.h>
 
+#include <dsound.h>
+
+#define SAMPLE_BUFFER_CAPS                                                                         \
+    (DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_CTRLDEFAULT | DSBCAPS_LOCSOFTWARE | DSBCAPS_STATIC)
+
 DATA(0x0021ab20)
 b32 g_soundEnabled = true;
 DATA(0x0021ab24)
 i32 g_soundVolumePercent = VOLUME_PCT_MAX;
 
 RVA(0x00157a80, 0x51)
-i32 CSoundMgr::BindSoundStream(b32 allowUnavailable) {
+b32 CSoundMgr::BindSoundStream(b32 allowUnavailable) {
     CWap* mgr = GetWorld();
     if (mgr == NULL) {
-        return 0;
+        return false;
     }
     SoundStream* stream = mgr->GetSoundStream();
-    if (allowUnavailable == false) {
+    if (!allowUnavailable) {
         if (stream == NULL) {
-            return 0;
+            return false;
         }
-        if (stream->m_initialized == false) {
-            return 0;
+        if (!stream->m_initialized) {
+            return false;
         }
     }
     if (stream == NULL) {
@@ -43,7 +48,7 @@ i32 CSoundMgr::BindSoundStream(b32 allowUnavailable) {
     }
     m_soundStream = stream;
     g_soundVolumePercent = VOLUME_PCT_MAX;
-    return 1;
+    return true;
 }
 
 RVA(0x00157ae0, 0x11)
@@ -75,13 +80,11 @@ void CSoundMgr::ClearCues() {
     POSITION pos = m_cues.GetStartPosition();
     CString key;
     CSound* cue = NULL;
-    if (pos != NULL) {
-        do {
-            MapGetNext(m_cues, pos, key, cue);
-            if (cue != NULL) {
-                delete cue;
-            }
-        } while (pos != NULL);
+    while (pos != NULL) {
+        MapGetNext(m_cues, pos, key, cue);
+        if (cue != NULL) {
+            delete cue;
+        }
     }
     m_cues.RemoveAll();
 }
@@ -110,14 +113,14 @@ i32 CSoundMgr::RemoveWithPrefix(const char* prefix, const char* separator) {
 
 RVA(0x00157d70, 0x90)
 CSound* CSoundMgr::LoadCueFromSource(const char* key, CRezItm* source) {
-    if (m_silentMode != false) {
+    if (m_silentMode) {
         return NULL;
     }
     CSound* cue = new CSound(CueCount(), m_world);
     if (cue == NULL) {
         return NULL;
     }
-    if (cue->LoadFromSource(source) == 0) {
+    if (!cue->LoadFromSource(source)) {
         delete cue;
         return NULL;
     }
@@ -129,14 +132,14 @@ CSound* CSoundMgr::LoadCueFromSource(const char* key, CRezItm* source) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00157e00, 0x90)
 CSound* CSoundMgr::LoadCueFromFile(const char* key, char* path) {
-    if (m_silentMode != false) {
+    if (m_silentMode) {
         return NULL;
     }
     CSound* cue = new CSound(CueCount(), m_world);
     if (cue == NULL) {
         return NULL;
     }
-    if (cue->LoadFromFile(path) == 0) {
+    if (!cue->LoadFromFile(path)) {
         delete cue;
         return NULL;
     }
@@ -148,7 +151,7 @@ CSound* CSoundMgr::LoadCueFromFile(const char* key, char* path) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00157e90, 0x23)
 CSound* CSoundMgr::LoadNamedCue(CRezItm* source) {
-    if (m_silentMode != false) {
+    if (m_silentMode) {
         return NULL;
     }
     if (source == NULL) {
@@ -166,7 +169,7 @@ void CSoundMgr::AddCue(CSound* cue, const char* key) {
 
 RVA(0x00157ee0, 0x1c6)
 i32 CSoundMgr::LoadFromTree(CRezDir* tree, const char* prefix, const char* separator) {
-    if (m_silentMode != false) {
+    if (m_silentMode) {
         return 0;
     }
     i32 count = 0;
@@ -187,27 +190,25 @@ i32 CSoundMgr::LoadFromTree(CRezDir* tree, const char* prefix, const char* separ
     }
 
     CRezTyp* file = tree->GetFirstType();
-    if (file != NULL) {
-        do {
-            CRezItm* source = tree->GetFirstItem(file);
-            while (source != NULL) {
-                if (source->GetType() == REZ_TAG_WAV) {
-                    if (prefix != NULL && *prefix != 0) {
-                        sprintf(cueKey, "%s%s%s", prefix, separator, source->GetName());
-                    } else {
-                        strcpy(cueKey, source->GetName());
-                    }
-                    CSound* cue = GetSound(cueKey);
-                    if (cue == NULL) {
-                        if (LoadCueFromSource(cueKey, source) != NULL) {
-                            ++count;
-                        }
+    while (file != NULL) {
+        CRezItm* source = tree->GetFirstItem(file);
+        while (source != NULL) {
+            if (source->GetType() == REZ_TAG_WAV) {
+                if (prefix != NULL && *prefix != 0) {
+                    sprintf(cueKey, "%s%s%s", prefix, separator, source->GetName());
+                } else {
+                    strcpy(cueKey, source->GetName());
+                }
+                CSound* cue = GetSound(cueKey);
+                if (cue == NULL) {
+                    if (LoadCueFromSource(cueKey, source) != NULL) {
+                        ++count;
                     }
                 }
-                source = tree->GetNextItem(source);
             }
-            file = tree->GetNextType(file);
-        } while (file != NULL);
+            source = tree->GetNextItem(source);
+        }
+        file = tree->GetNextType(file);
     }
     delete[] cueKey;
     return count;
@@ -215,7 +216,7 @@ i32 CSoundMgr::LoadFromTree(CRezDir* tree, const char* prefix, const char* separ
 
 RVA(0x001580b0, 0xf6)
 i32 CSoundMgr::SumAudioBytes(const char* prefix) {
-    if (m_silentMode != false) {
+    if (m_silentMode) {
         return 0;
     }
     POSITION pos = m_cues.GetStartPosition();
@@ -235,28 +236,29 @@ i32 CSoundMgr::SumAudioBytes(const char* prefix) {
     }
     return sum;
 }
+
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001581b0, 0x5b)
-i32 CSoundMgr::PlaySpatializedCue(
+b32 CSoundMgr::PlaySpatializedCue(
     const char* key,
     i32 sourceX,
     i32 maxPanOffsetPx,
     i32 fullPanOffsetPx
 ) {
     CGameLevel* level = GetWorld()->GetLevel();
-    if (level != NULL && level->m_mainPlane != NULL && m_silentMode == false) {
+    if (level != NULL && level->m_mainPlane != NULL && !m_silentMode) {
         CSound* cue = GetSound(key);
         if (cue != NULL) {
             return cue->PlaySpatialized(sourceX, -1, maxPanOffsetPx, fullPanOffsetPx);
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00158210, 0xaa)
 CSound* CSoundMgr::GetFirstCue() {
-    if (m_silentMode != false) {
+    if (m_silentMode) {
         return NULL;
     }
     POSITION pos = m_cues.GetStartPosition();
@@ -276,7 +278,7 @@ CSound* CSoundMgr::GetNextCueAfter(CSound* target) {
     if (target == NULL) {
         return NULL;
     }
-    if (m_silentMode != false) {
+    if (m_silentMode) {
         return NULL;
     }
     POSITION pos = m_cues.GetStartPosition();
@@ -300,7 +302,7 @@ CSound* CSoundMgr::GetNextCueAfter(CSound* target) {
 }
 
 RVA(0x001583c0, 0xdc)
-i32 CSoundMgr::HasWithPrefix(const char* prefix) {
+b32 CSoundMgr::HasWithPrefix(const char* prefix) {
     i32 prefixLength = strlen(prefix);
     CString key;
     CSound* cue = NULL;
@@ -308,52 +310,52 @@ i32 CSoundMgr::HasWithPrefix(const char* prefix) {
     while (pos != NULL) {
         MapGetNext(m_cues, pos, key, cue);
         if (strncmp(key, prefix, prefixLength) == 0) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001584a0, 0x43)
-i32 CSoundMgr::ConfigurePrimaryFromFirstCue(i32 startPrimary) {
+b32 CSoundMgr::ConfigurePrimaryFromFirstCue(b32 startPrimary) {
     if (m_soundStream == NULL) {
-        return 0;
+        return false;
     }
     CSound* cue = GetFirstCue();
     if (cue == NULL) {
-        return 0;
+        return false;
     }
 
     if (cue->GetSound() == NULL) {
-        return 0;
+        return false;
     }
     return ConfigurePrimaryFromCue(cue, startPrimary) != 0;
 }
 
 RVA(0x001584f0, 0x80)
-i32 CSoundMgr::ConfigurePrimaryFromCue(CSound* cue, i32 startPrimary) {
+b32 CSoundMgr::ConfigurePrimaryFromCue(CSound* cue, b32 startPrimary) {
     if (cue == NULL) {
-        return 0;
+        return false;
     }
     if (m_soundStream == NULL) {
-        return 0;
+        return false;
     }
 
     WAVEFORMATEX fmt;
-    if (cue->GetSound()->GetFormat(&fmt, sizeof(fmt), NULL) == 0) {
-        return 0;
+    if (!cue->GetSound()->GetFormat(&fmt, sizeof(fmt), NULL)) {
+        return false;
     }
-    if (m_soundStream->SetPrimaryFormat(&fmt) == 0) {
-        return 0;
+    if (!m_soundStream->SetPrimaryFormat(&fmt)) {
+        return false;
     }
-    if (startPrimary != 0) {
-        if (m_soundStream->StartPrimaryBuffer() == 0) {
-            return 0;
+    if (startPrimary) {
+        if (!m_soundStream->StartPrimaryBuffer()) {
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00158570, 0xd4)
@@ -379,43 +381,43 @@ RVA_COMPGEN(0x00158660, 0x1e, ??_GCSound@@UAEPAXI@Z)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001586e0, 0x34)
-i32 CSound::LoadFromWave(RiffWaveHeader* riff) {
+b32 CSound::LoadFromWave(RiffWaveHeader* riff) {
     CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
     if (!dev) {
-        return 0;
+        return false;
     }
-    m_sound = dev->LoadSample(riff, 0x100ea, 0);
+    m_sound = dev->LoadSample(riff, SAMPLE_BUFFER_CAPS, 0);
     return m_sound != NULL;
 }
 
 RVA(0x00158720, 0x34)
-i32 CSound::LoadFromFile(char* path) {
+b32 CSound::LoadFromFile(char* path) {
     CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
     if (!dev) {
-        return 0;
+        return false;
     }
-    m_sound = dev->LoadSampleFile(path, 0x100ea, 0);
+    m_sound = dev->LoadSampleFile(path, SAMPLE_BUFFER_CAPS, 0);
     return m_sound != NULL;
 }
 
 RVA(0x00158760, 0x59)
-i32 CSound::LoadFromSource(CRezItm* source) {
+b32 CSound::LoadFromSource(CRezItm* source) {
     u8* blob = source->Load();
     if (blob == NULL) {
-        return 0;
+        return false;
     }
     CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
-    b32 ok;
+    b32 loaded;
     if (dev == NULL) {
-        ok = false;
+        loaded = false;
     } else {
         RecordBytes<RiffWaveHeader> riff;
         riff.m_bytes = blob;
-        m_sound = dev->LoadSample(riff.m_rec, 0x100ea, 0);
-        ok = m_sound != NULL;
+        m_sound = dev->LoadSample(riff.m_rec, SAMPLE_BUFFER_CAPS, 0);
+        loaded = m_sound != NULL;
     }
     source->UnLoad();
-    return ok;
+    return loaded;
 }
 
 RVA(0x001587c0, 0x23)
@@ -430,15 +432,15 @@ void CSound::Unload() {
 }
 
 RVA(0x001587f0, 0xf1)
-i32 CSound::PlaySpatialized(i32 sourceX, i32 listenerX, i32 maxPanOffsetPx, i32 fullPanOffsetPx) {
-    if (g_soundEnabled == false) {
-        return 0;
+b32 CSound::PlaySpatialized(i32 sourceX, i32 listenerX, i32 maxPanOffsetPx, i32 fullPanOffsetPx) {
+    if (!g_soundEnabled) {
+        return false;
     }
     if (listenerX <= 0) {
         listenerX = GetWorld()->GetLevel()->m_mainPlane->GetScrollPixelX();
     }
     if (maxPanOffsetPx <= 0) {
-        maxPanOffsetPx = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->GetWidth() << 2;
+        maxPanOffsetPx = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->GetWidth() * 4;
     }
     if (fullPanOffsetPx <= 0) {
         fullPanOffsetPx = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->GetWidth() / 3;
@@ -446,13 +448,10 @@ i32 CSound::PlaySpatialized(i32 sourceX, i32 listenerX, i32 maxPanOffsetPx, i32 
 
     i32 panOffsetPx = sourceX - listenerX;
     if (panOffsetPx >= 0) {
-
         if (panOffsetPx >= maxPanOffsetPx || panOffsetPx >= fullPanOffsetPx) {
-
             panOffsetPx = min(maxPanOffsetPx, fullPanOffsetPx);
         }
     } else {
-
         i32 absPanOffsetPx = abs(panOffsetPx);
         if (absPanOffsetPx >= maxPanOffsetPx || absPanOffsetPx >= fullPanOffsetPx) {
             panOffsetPx = -min(maxPanOffsetPx, fullPanOffsetPx);

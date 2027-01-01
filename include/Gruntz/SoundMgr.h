@@ -17,7 +17,7 @@ class CSoundMgr : public CWapObj {
 public:
     CSoundMgr(CWap* owner);
 
-    virtual i32 IsValid() OVERRIDE;
+    virtual b32 IsValid() OVERRIDE;
 
     virtual void Unload() OVERRIDE;
 
@@ -30,24 +30,24 @@ public:
     }
 
     RVA(0x00114120, 0x70)
-    i32 PlaySound(const char* key) {
+    b32 PlaySound(const char* key) {
         if (!m_silentMode) {
             CSound* cue = GetSound(key);
             if (cue != NULL) {
                 return cue->Play(g_soundVolumePercent, 0, 0, false);
             }
         }
-        return 0;
+        return false;
     }
 
-    i32 PlaySound(const char* key, i32 volumePercent, b32 looping = false) {
+    b32 PlaySound(const char* key, i32 volumePercent, b32 looping = false) {
         if (!m_silentMode) {
             CSound* cue = GetSound(key);
             if (cue != NULL) {
                 return cue->Play(volumePercent, 0, 0, looping);
             }
         }
-        return 0;
+        return false;
     }
 
     void StopAllStreams() {
@@ -80,10 +80,10 @@ public:
     i32 SumAudioBytes(const char* prefix);
     CSound* GetFirstCue();
     CSound* GetNextCueAfter(CSound* target);
-    i32 ConfigurePrimaryFromFirstCue(i32 startPrimary);
-    i32 HasWithPrefix(const char* prefix);
+    b32 ConfigurePrimaryFromFirstCue(b32 startPrimary);
+    b32 HasWithPrefix(const char* prefix);
     CString FindCueKey(CSound* target);
-    i32 ConfigurePrimaryFromCue(CSound* cue, i32 startPrimary);
+    b32 ConfigurePrimaryFromCue(CSound* cue, b32 startPrimary);
 
     i32 CueCount() const {
         return m_cues.GetCount();
@@ -95,9 +95,9 @@ public:
 
     virtual ~CSoundMgr() OVERRIDE;
 
-    i32 PlaySpatializedCue(const char* key, i32 sourceX, i32 maxPanOffsetPx, i32 fullPanOffsetPx);
+    b32 PlaySpatializedCue(const char* key, i32 sourceX, i32 maxPanOffsetPx, i32 fullPanOffsetPx);
 
-    i32 BindSoundStream(b32 allowUnavailable);
+    b32 BindSoundStream(b32 allowUnavailable);
 
     CMapStringToPtr m_cues;
     SoundStream* m_soundStream;

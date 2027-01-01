@@ -77,3 +77,64 @@ constants	return:c:@S@CAniMgr@F@LoadFromTree#*$@S@CRezDir#*1C#S2_#	count/size	nu
 constants	value:c:@S@CAni@F@LoadFile#*$@S@CSoundMgr#*1C#I#	named	tested as a boolean
 constants	value:c:@S@CAni@F@LoadResource#*$@S@CSoundMgr#*$@S@CRezItm#I#	named	tested as a boolean
 constants	value:c:AniMgr.cpp@S@CAniMgr@F@LoadFromTree#*$@S@CRezDir#*1C#S2_#@keyBuffer	count/size	buffer for one key
+names	field:CSoundMgr::m_cues	rename:m_sounds	GetSound is proven (jump table) and returns the CSound of this map: what the manager holds is a sound; cross-file (InitLevel.cpp)
+names	field:CSoundMgr::m_defaultReplayDelayMs	keep	ours: the delay a sound gets when it is added
+names	field:CSoundMgr::m_silentMode	keep	ours: set when the world has no sound stream; loads and plays then do nothing
+names	field:CSoundMgr::m_soundStream	keep	the SoundStream of the world
+names	macro:ADD_SOUND_CUE_ENTRY	todo	the body of AddCue, which both loaders call in retail; goes when Sound.cpp is a file of its own and the unit gets cpp-ob2 (flags lane)
+names	method:CSoundMgr::AddCue	rename:AddSound	with GetSound, proven; only SoundMgr.cpp
+names	method:CSoundMgr::BindSoundStream	keep	ours: takes the world's stream; called by CWap::Init
+names	method:CSoundMgr::ClearCues	rename:ClearSounds	with GetSound, proven; cross-file
+names	method:CSoundMgr::ConfigurePrimaryFromCue	rename:ConfigurePrimaryFromSound	with GetSound, proven; cross-file
+names	method:CSoundMgr::ConfigurePrimaryFromFirstCue	rename:ConfigurePrimaryFromFirstSound	with GetSound, proven; only SoundMgr.cpp
+names	method:CSoundMgr::CueCount	rename:GetCount	with GetSound, proven; only SoundMgr.cpp
+names	method:CSoundMgr::FindCueKey	rename:FindSoundKey	with GetSound, proven; cross-file
+names	method:CSoundMgr::GetFirstCue	rename:GetFirstSound	with GetSound, proven; CDibMgr::GetFirstDib of the surviving source is the same function; only SoundMgr.cpp
+names	method:CSoundMgr::GetNextCueAfter	rename:GetNextSound	with GetSound, proven; CDibMgr::GetNextDib is the same function; only SoundMgr.cpp
+names	method:CSoundMgr::GetSoundStream	keep	accessor of m_soundStream
+names	method:CSoundMgr::HasWithPrefix	keep	ours: whether a key starts with the prefix
+names	method:CSoundMgr::IsSilent	keep	accessor of m_silentMode
+names	method:CSoundMgr::LoadCueFromFile	rename:LoadSoundFromFile	with GetSound, proven; only SoundMgr.cpp
+names	method:CSoundMgr::LoadCueFromSource	rename:LoadSoundFromSource	with GetSound, proven; only SoundMgr.cpp
+names	method:CSoundMgr::LoadFromTree	keep	ours: every sound of a resource directory and its subdirectories
+names	method:CSoundMgr::LoadNamedCue	rename:LoadNamedSound	with GetSound, proven; only SoundMgr.cpp
+names	method:CSoundMgr::PlaySpatializedCue	rename:PlaySpatializedSound	with GetSound, proven; only SoundMgr.cpp
+names	method:CSoundMgr::RemoveCue	rename:RemoveSound	with GetSound, proven; cross-file
+names	method:CSoundMgr::RemoveWithPrefix	keep	ours: takes out every sound whose key starts with prefix and separator
+names	method:CSoundMgr::SumAudioBytes	keep	ours: size of the samples whose key starts with the prefix
+names	method:CSoundMgr::TickVolumeRamps	keep	passes on to the stream's function of that name
+names	method:CSoundMgr::Unload	rename:Term	the override of CWapObj::Unload (inferred: Term)
+constants	call:c:@S@CDirectSoundMgr@F@TickVolumeRamps#I#:argument:1/via:UNARY_OPERATOR	keep	no time given: the stream takes the clock
+constants	call:c:@S@CSound@F@Play#I#I#I#I#:argument:2	keep	pan in percent, 0 is the middle
+constants	call:c:@S@CSound@F@Play#I#I#I#I#:argument:3	keep	frequency offset in percent, 0 is none
+constants	return:c:@S@CSoundMgr@F@PlaySoundA#*1C#	named	b32 with false
+constants	return:c:@S@CSoundMgr@F@PlaySoundA#*1C#I#I#	named	b32 with false
+constants	call:c:@S@CDirectSoundMgr@F@LoadSample#*$@S@RiffWaveHeader#i#i#:argument:2	sdk:DSBCAPS	DSBCAPS_GETCURRENTPOSITION2, CTRLDEFAULT, LOCSOFTWARE and STATIC, in SAMPLE_BUFFER_CAPS
+constants	call:c:@S@CDirectSoundMgr@F@LoadSample#*$@S@RiffWaveHeader#i#i#:argument:3	keep	no load option
+constants	call:c:@S@CDirectSoundMgr@F@LoadSampleFile#*C#i#i#:argument:2	sdk:DSBCAPS	DSBCAPS_GETCURRENTPOSITION2, CTRLDEFAULT, LOCSOFTWARE and STATIC, in SAMPLE_BUFFER_CAPS
+constants	call:c:@S@CDirectSoundMgr@F@LoadSampleFile#*C#i#i#:argument:3	keep	no load option
+constants	call:c:@S@CSound@F@PlaySpatialized#I#I#I#I#:argument:2/via:UNARY_OPERATOR	keep	no listener given: the middle of the main plane
+constants	call:c:@S@SoundSample@F@AcquireAndPlay#I#I#I#I#:argument:3	keep	frequency offset in percent, 0 is none
+constants	nodest:SoundMgr.cpp:LoadFromTree(CRezDir *, const char *, const char *):trivial-function-literal	keep	an empty string
+constants	nodest:SoundMgr.cpp:SumAudioBytes(const char *):trivial-function-literal	keep	an empty string
+constants	return:c:@S@CSound@F@LoadFromFile#*C#	named	b32 with false
+constants	return:c:@S@CSound@F@LoadFromSource#*$@S@CRezItm#	named	b32 with false
+constants	return:c:@S@CSound@F@LoadFromWave#*$@S@RiffWaveHeader#	named	b32 with false
+constants	return:c:@S@CSound@F@PlaySpatialized#I#I#I#I#	named	b32 with false
+constants	return:c:@S@CSoundMgr@F@BindSoundStream#I#	named	b32 with true and false
+constants	return:c:@S@CSoundMgr@F@ConfigurePrimaryFromCue#*$@S@CSound#I#	named	b32 with true and false
+constants	return:c:@S@CSoundMgr@F@ConfigurePrimaryFromFirstCue#I#	named	b32 with false
+constants	return:c:@S@CSoundMgr@F@HasWithPrefix#*1C#	named	b32 with true and false
+constants	return:c:@S@CSoundMgr@F@LoadFromTree#*$@S@CRezDir#*1C#S2_#	count/size	number loaded
+constants	return:c:@S@CSoundMgr@F@PlaySpatializedCue#*1C#I#I#I#	named	b32 with false
+constants	return:c:@S@CSoundMgr@F@SumAudioBytes#*1C#	count/size	bytes
+constants	value:c:@S@CDirectSoundBuffer@F@GetFormat#*$@S@tWAVEFORMATEX#i#*l#	named	tested as a boolean
+constants	value:c:@S@CDirectSoundMgr@F@SetPrimaryFormat#*$@S@tWAVEFORMATEX#	named	tested as a boolean
+constants	value:c:@S@CDirectSoundMgr@F@StartPrimaryBuffer#	named	tested as a boolean
+constants	value:c:@S@CSound@F@LoadFromFile#*C#	named	tested as a boolean
+constants	value:c:@S@CSound@F@LoadFromSource#*$@S@CRezItm#	named	tested as a boolean
+constants	value:c:@S@CSoundMgr@F@ConfigurePrimaryFromCue#*$@S@CSound#I#	keep	BOOL of the callee made 0 or 1, as retail does
+constants	value:c:SoundMgr.cpp@S@CSound@F@PlaySpatialized#I#I#I#I#@fullPanOffsetPx/via:/[1]	arithmetic	a third of the screen's width
+constants	value:c:SoundMgr.cpp@S@CSound@F@PlaySpatialized#I#I#I#I#@maxPanOffsetPx/via:<<[1]	arithmetic	four screen widths, written as a product now
+constants	value:c:SoundMgr.cpp@S@CSoundMgr@F@ConfigurePrimaryFromCue#*$@S@CSound#I#@startPrimary	named	tested as a boolean
+constants	value:c:SoundMgr.cpp@S@CSoundMgr@F@LoadFromTree#*$@S@CRezDir#*1C#S2_#@cueKey	count/size	buffer for one key
