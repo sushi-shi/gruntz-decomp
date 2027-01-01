@@ -5609,9 +5609,9 @@ method:CUniformTileImageSet::ScanRunLeft	method	CUniformTileImageSet::ScanRunLef
 method:CUniformTileImageSet::ScanRunLeftForValue	method	CUniformTileImageSet::ScanRunLeftForValue	include/Gruntz/ImageSets.h	0	ours			not judged: library object	f875308b6f1c	pending	
 method:CUniformTileImageSet::ScanUp	method	CUniformTileImageSet::ScanUp	include/Gruntz/ImageSets.h	0	ours			not judged: library object	f875308b6f1c	pending	
 method:CUniformTileImageSet::ScanUpForValue	method	CUniformTileImageSet::ScanUpForValue	include/Gruntz/ImageSets.h	0	ours			not judged: library object	f875308b6f1c	pending	
-struct:CPixelTileImageSet	struct	CPixelTileImageSet	include/Gruntz/ImageSets.h	13	ours		no-rtti	not judged: no destructor or default constructor has a jump	e00fe2b595ba	pending	
-struct:CRectTileImageSet	struct	CRectTileImageSet	include/Gruntz/ImageSets.h	12	ours		no-rtti	not judged: no destructor or default constructor has a jump	e00fe2b595ba	pending	
-struct:CUniformTileImageSet	struct	CUniformTileImageSet	include/Gruntz/ImageSets.h	16	ours		no-rtti	not judged: no destructor or default constructor has a jump	e00fe2b595ba	pending	
+struct:CPixelTileImageSet	struct	CPixelTileImageSet	include/Gruntz/ImageSets.h	13	ours			not judged: no destructor or default constructor has a jump	de1c6db7efe2	pending	
+struct:CRectTileImageSet	struct	CRectTileImageSet	include/Gruntz/ImageSets.h	12	ours			not judged: no destructor or default constructor has a jump	de1c6db7efe2	pending	
+struct:CUniformTileImageSet	struct	CUniformTileImageSet	include/Gruntz/ImageSets.h	16	ours			not judged: no destructor or default constructor has a jump	de1c6db7efe2	pending	
 struct:WwdTileImageRecord	struct	WwdTileImageRecord	include/Gruntz/ImageSets.h	13	ours			not judged: no destructor or default constructor has a jump	de1c6db7efe2	pending	
 file:InGameIcon.h	file	InGameIcon.h	include/Gruntz/InGameIcon.h	11	ours				bc4de14403d8	keep	named for CInGameIcon (RTTI)
 class:CInGameIcon	class	CInGameIcon	include/Gruntz/InGameIcon.h	30	rtti	RTTI class CInGameIcon		fits	5d0ae294c2df	auto:rtti	
