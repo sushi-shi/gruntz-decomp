@@ -58,7 +58,7 @@
 #include <Gruntz/InputDeviceSel.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LightMgr.h>
-#include <Gruntz/LoadGameMenu.h>
+#include <Gruntz/LoadGameDialog.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapLogic.h>
 #include <Gruntz/MgrAutoScroll.h>

@@ -230,7 +230,7 @@ of the local cursor. Both kinds of register decisions are observational.
 
 ### Stack storage
 
-Run `gruntz walls stack-trace battlezmapconfig --root ClaimTilesAround`
+Run `gruntz walls stack-trace compconai --root ClaimTilesAround`
 when the frame size or a group of stack offsets differs. The command records
 the members of each VC5 stack slot before assignment, then reads each value's
 offset after assignment. It rejects a compile that changes the build object.

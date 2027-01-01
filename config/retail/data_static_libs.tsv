@@ -14,7 +14,7 @@ rva	size	name	unit	note
 0x1eafd4	0x14	??_7CMapStringToOb@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1eb014	0x14	??_7CMapStringToPtr@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1eb054	0x14	??_7CPtrList@@6B@		MFC/CRT (statically linked; not reconstructed)
-0x1eb068	0x8	?messageMap@CDialog@@1UAFX_MSGMAP@@B	library_data	MFC AFX_MSGMAP {pBaseMessageMap=&CWnd::messageMap 0x1eb2e0, lpEntries=0x1eb070}; every CDialog-derived map chains to it - dialogs/battlezdlgcolors/customleveldlg/checkpointdlg/multihelpdlg/multistartdlg
+0x1eb068	0x8	?messageMap@CDialog@@1UAFX_MSGMAP@@B	library_data	MFC AFX_MSGMAP {pBaseMessageMap=&CWnd::messageMap 0x1eb2e0, lpEntries=0x1eb070}; every CDialog-derived map chains to it - battlezdlg/battlezdlgcolors/battlezdlgcustom/checkpointdlg/multihelpdlg/multistartdlg
 0x1eb070	0xd8	?_messageEntries@CDialog@@0PBUAFX_MSGMAP_ENTRY@@B	library_data	CDialog map entries: 9 x 24-B AFX_MSGMAP_ENTRY, ends 0x1eb148 (NAFXCW dgcore.obj)
 0x1eb174	0xd8	??_7CDialog@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1eb2e0	0x8	?messageMap@CWnd@@1UAFX_MSGMAP@@B	library_data	CWnd AFX_MSGMAP {pBase=&CCmdTarget::messageMap 0x1eb6c8, lpEntries=0x1eb2e8}

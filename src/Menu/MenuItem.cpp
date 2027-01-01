@@ -6,7 +6,7 @@
 #include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Gruntz/AnimatedMenuItem.h>
-#include <Gruntz/ChatBoxOwner.h>
+#include <Gruntz/ChatBox.h>
 #include <Gruntz/MenuItem.h>
 #include <Gruntz/MenuItemState.h>
 #include <Gruntz/MenuPage.h>

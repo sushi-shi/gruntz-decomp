@@ -17,7 +17,7 @@
 #include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CBrickz.h>
-#include <Gruntz/ChatBoxOwner.h>
+#include <Gruntz/ChatBox.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/ColorTint.h>

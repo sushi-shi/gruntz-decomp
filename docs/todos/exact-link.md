@@ -24,7 +24,7 @@ every item here that is recovered takes rows out of that table.
 - The line has three unsigned objects fewer than retail's count (1,054 of
   1,057). Objects that leave nothing in the image are the only candidates.
   `OLDNAMES.LIB` gives one for each old CRT name an object uses: `getcwd`
-  (`customleveldlg`, `customworlddialog`, `feccrypt`), `filelength`
+  (`battlezdlgcustom`, `customworlddialog`, `fecmgr`), `filelength`
   (`dsndmgr`) and `stat` (`rezmgr`) are spelled with the underscore in ours,
   and the arrival order allows either spelling.
 
@@ -61,7 +61,7 @@ surplus is data, or functions of the archived objects.
   symbols` in the exact link's table).
 - 105 globals have external linkage although no header declares them and only
   their own file uses them (`linkage` `extern`, `declared` `0` in
-  `config/reviews/globals.tsv`; `cheatmgr`, `videoconfig`,
+  `config/reviews/globals.tsv`; `cheatmgr`, `config_audio`,
   `customworlddialog` and the error-text buffers of the
   libraries have the most). `static` on them alone would close the gap. The
   image does not say which of them were static; the `.bss` order does not
@@ -74,13 +74,13 @@ undefined symbols. `python3 -m gruntz.graph.archives` names the archived
 units that leave retail's arrival order, and `--rename UNIT:OLD:NEW` replays
 a change before it is made. 446 of the 456 IAT slots hold retail's import.
 
-- `dialogs` references `EnableWindow` (through `CWnd::BeginModalState`) ten
+- `battlezdlg` references `EnableWindow` (through `CWnd::BeginModalState`) ten
   slots later than retail: the two inline virtuals stand two functions later
   in the object since the game is compiled from its precompiled header (see
   below).
 - Spellings the arrival order does not decide, because either gives retail's
   order: `_getcwd` in `customworlddialog`, `_chdir` and `_getcwd` in
-  `feccrypt`, and each `stricmp` call.
+  `fecmgr`, and each `stricmp` call.
 
 ## Source: preludes and precompiled headers
 
@@ -97,9 +97,9 @@ an MFC application with `/Yu"stdafx.h"`, both with
 
 | project | built | evidence | open |
 | --- | --- | --- | --- |
-| Gruntz (the command-line objects) | `/Yu` from `Gruntz/StdAfx.h` | retail has `CUserBase`, `CUserLogic` and `BuildLogicTypeTable` (`actionarea`), `CGameApp` (`gruntzapp`), `CGameWnd` (`gruntzwnd`), `CButeMgr` with its iostream and zTools bases (`chatboxowner`), `CRegMgr` (`winapicdrom`) and `CWaitCursor` (`customleveldlg`) behind the unit's own functions; no function of the game calls `_mbscmp`, which an inline `CString::Compare` would under `_MBCS` | what else the header held: `dialogs` has `CWnd::BeginModalState` and `EndModalState` two functions later than retail (and with them the import slot of `EnableWindow`), `fontconfig` has `CPen::~CPen` at the end and `triggermgrhittest` one inline accessor later, where retail has them in place |
+| Gruntz (the command-line objects) | `/Yu` from `Gruntz/StdAfx.h` | retail has `CUserBase`, `CUserLogic` and `BuildLogicTypeTable` (`actionarea`), `CGameApp` (`gruntzapp`), `CGameWnd` (`gruntzwnd`), `CButeMgr` with its iostream and zTools bases (`chatbox`), `CRegMgr` (`winapicdrom`) and `CWaitCursor` (`battlezdlgcustom`) behind the unit's own functions; no function of the game calls `_mbscmp`, which an inline `CString::Compare` would under `_MBCS` | what else the header held: `battlezdlg` has `CWnd::BeginModalState` and `EndModalState` two functions later than retail (and with them the import slot of `EnableWindow`), `chatmgr` has `CPen::~CPen` at the end and `triggermgrhittest` one inline accessor later, where retail has them in place |
 | lith (`basehash`, `baselist`, `dprintf`, `virtlist`) | `Lith/StdAfx.h`: `windows.h` and `lithtypes.h`, no MFC, no precompiled header | the sources include `"windows.h"`; with these names in front and none of ours all thirteen `basehash` bodies are exact, inside the one run of eight counts in 512 that has all of them | the lith headers read `lithtypes.h` themselves in the source; here only lith's own units get its seven names |
-| Dsndmgr, the MIDI manager, DDrawMgr (`dirsurf`, `ddrawmgr`, `ddrawmgrerror`, `fileimage`, `imagepolyclip`, `dirpal`), `cimage`, `font`, the menu units | `/YX` | the unit's own header classes stand behind its functions in retail (`MidiSequence`, `CDDSurface`, `CRenderState`, `CMenuItem`, `CAnimatedMenuItem`, `CMenuPage`, `SoundTask`), and with every header precompiled the object has that order; no function scores lower | whether it was `/YX` or `/Yu` with a `stdafx.h` that named the library header: both give this object |
+| Dsndmgr, the MIDI manager, DDrawMgr (`dirsurf`, `ddrawmgr`, `ddrawmgrreporterror`, `fileimage`, `imagepolyclip`, `dirpal`), `cimage`, `font`, the menu units | `/YX` | the unit's own header classes stand behind its functions in retail (`MidiSequence`, `CDDSurface`, `CRenderState`, `CMenuItem`, `CAnimatedMenuItem`, `CMenuPage`, `SoundTask`), and with every header precompiled the object has that order; no function scores lower | whether it was `/YX` or `/Yu` with a `stdafx.h` that named the library header: both give this object |
 | the world framework (the units of `Wap` and `Wwd`) | `/YX` | the inline bodies of the unit's header classes stand in class order behind its functions in retail, and ours have that order since the classes define them inline | |
 | NetMgr | `/YX` | `ProviderName` and the destructors of `CNetProviderNode`, `CSession` and `CPlayer` stand behind the last plain function, in class order | |
 | DinMgr2 | `/YX` | the inline members of the device classes stand behind the last plain function | |
@@ -145,7 +145,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
   - RTTI records stand in the order of the compiler's own addresses modulo
     16 KB, which every name declared in front of a class moves
     ([the rule](../vc5/comdat-order.md)): `serialobjectfactory` (254
-    records), `gruntzmgr`, `statusbarmgr`, `dialogs`. No path and no setting
+    records), `gruntzmgr`, `gruntzstatusbar`, `battlezdlg`. No path and no setting
     of the compile gives retail's order; only the original headers would.
   - Constants retail has inside the FP literal pool are named `const`
     objects, which cl emits in front of every literal: the four slope
@@ -153,7 +153,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
     `g_titleBuf` (`helpstate`) and `g_usingCmdDelay` (`multistartdlg`) stand where a string literal of
     the function that uses them would.
   - Definitions inside another unit's band: `g_colorNames` and
-    `g_difficultyNames` (`play`) head `gruntzplayer`, the only unit that reads
+    `g_difficultyNames` (`play`) head `playerslot`, the only unit that reads
     them.
   - `zbitsetctdt`: retail has the constructor's `" ,-"` literal in front of
     `zBitSet::defcap` in `.data`; ours has `defcap` first although it is
@@ -163,7 +163,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
   * `play` from `gruntzmgr` (`CPlay::OnSharedAssetDirectoriesResolved`,
     `0x0d0030`).
   * `actionarea` from `grunt` (`CWapX::Archive`, `0x008c00`) and from
-    `battlezmapconfig` (cl's vector constructor iterator, `0x007c20`).
+    `compconai` (cl's vector constructor iterator, `0x007c20`).
 - `.bss`: storage retail keeps that no retail instruction reads or writes, so
   no global can be given to it. `gruntz exact marks --source` lists it with
   the number of bytes, which the free fifth of each object gives to within
@@ -171,8 +171,8 @@ an MFC application with `/Yu"stdafx.h"`, both with
   1,276 bytes behind the byte `NetDlgSessionStop` clears (`multi`), 1,024
   before `g_netGruntRecMsg` and about 1,160 behind `s_freeList` of
   `CPtrListPool<GruntRec>` (`netsessionmgr`), 1,088 behind
-  `g_sequenceListBuffer` (`netcmdslot`), about 128 at the end of
-  `gruntbehavior`, `netcmdslot`, `multi` and `gruntzplayer`, and about 104 at
+  `g_sequenceListBuffer` (`multiplayer`), about 128 at the end of
+  `gruntbehavior`, `multiplayer`, `multi` and `playerslot`, and about 104 at
   the end of `winapicdrom`, `attract`, `checkpointdlg`, `battlezswitchstep`,
   `gruntcombat`, `brickzload`, `multihelpdlg`, `hazardlogic` and `play`.
 
@@ -222,4 +222,4 @@ Byte-equal functions whose masked fields name something else than retail's:
   `ehling` and `ehctdt` are counted on both sides instead of paired: the
   units' `link_order.tsv` rows carry no `xcu:` slot for the report to pair
   them by. Retail's slots 1486 to 1490 are theirs, in that order; the row of
-  `typekeycoll` carries `xcu:1486`, although that object has no initializer.
+  `movinglogicserial` carries `xcu:1486`, although that object has no initializer.

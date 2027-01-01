@@ -15,7 +15,7 @@
 #include <Gruntz/Attract.h>
 #include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/Brickz.h>
-#include <Gruntz/ChatBoxOwner.h>
+#include <Gruntz/ChatBox.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/CommandMgr.h>
 #include <Gruntz/CurPlayer.h>
@@ -33,8 +33,8 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
-#include <Gruntz/LobbyDialogs.h>
 #include <Gruntz/MiniMap.h>
+#include <Gruntz/MultiDialogs.h>
 #include <Gruntz/MultiMgr.h>
 #include <Gruntz/MultiPlayer.h>
 #include <Gruntz/NetLobby.h>

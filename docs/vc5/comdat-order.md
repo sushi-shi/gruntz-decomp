@@ -163,7 +163,7 @@ The order of retail's functions is evidence about its source, and the
 are work for it.
 
 The order of its type records is not. Four units have a group of them out of
-retail's order. In `dialogs` it is three records of MFC's, and half of 40
+retail's order. In `battlezdlg` it is three records of MFC's, and half of 40
 lengths of the path to the compiler's headers put them right, though not the
 path its setup gives. In the other three no setting of the compile brings the
 group back. Type records in the longest run that is in retail's order:
@@ -171,7 +171,7 @@ group back. Type records in the longest run that is in retail's order:
 | unit | records | `G:` | `C:\Proj` | 48 lengths of the project's path: mean, best | any order at random: mean |
 | :-- | --: | --: | --: | :-- | --: |
 | `serialobjectfactory` | 65 | 18 | 14 | 14.8, 19 | 13.2 |
-| `statusbarmgr` | 2 and 6 | 5 | 6 | 5.2, 6 | 4.7 |
+| `gruntzstatusbar` | 2 and 6 | 5 | 6 | 5.2, 6 | 4.7 |
 | `gruntzmgr` | 7 | 3 | 4 | 3.3, 5 | 3.4 |
 
 `C:\Proj\Gruntz\GruntzMgr.cpp` is the path retail's own strings give, with

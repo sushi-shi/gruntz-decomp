@@ -67,8 +67,8 @@ different order of two loads is
 | :-- | :-- | :-- |
 | `/Ot`, not `/Os` | `CInputDevice::IsValid`, `CRegMgr::Delete`; every project has one | |
 | `/Oy`, `/Og` | `CMidiMgr::HandleMciNotify`, `CRezMgr::Free` (three bytes each); every project | |
-| `/Oi` | `CDirectDrawMgr::ResetSurfaceDesc`, `CRegMgr::Set`, `_inflate_set_dictionary` | ButeMgr, Font, `typekeycoll` |
-| `/Gs` | `CRezMgr::GetCurTime`, `CDirectSoundBuffer::GetPan` | `typekeycoll` |
+| `/Oi` | `CDirectDrawMgr::ResetSurfaceDesc`, `CRegMgr::Set`, `_inflate_set_dictionary` | ButeMgr, Font, `movinglogicserial` |
+| `/Gs` | `CRezMgr::GetCurTime`, `CDirectSoundBuffer::GetPan` | `movinglogicserial` |
 | `/Gf` | `C:\Proj\NetMgr\NetMgr.cpp` once for 21 uses; `1.0.4` once for three files of zlib; the four error formats once for DinMgr2, Dsndmgr, DDrawMgr and NetMgr. No literal of two or more characters stands twice | RegMgr, CryptMgr, Font, `ddrawshadeblit`, the shade tables, the logic library: no literal of theirs is used twice |
 | `/G5` or `/GB` | the two give the same bytes; `/G6` is refuted in every project with more than a few lines | |
 | `/Zp8` | `deflate`, `zPTree`, most of ButeMgr, `CFaderRadial::Init`, `SoundStream`, `CAniAdvanceCursor` | DinMgr2, MidiMgr, lith, RegMgr, RezMgr, the application framework, DDrawMgr, the shade tables, CryptMgr, dibmgr, NetMgr, Font, SmackMgr, the menus |
@@ -91,26 +91,26 @@ that the units' header classes were in one; that it was `/YX` and not a shared
 | project | units | profile | `/Ob` | `/Gy` | precompiled header | `/GX` |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | Gruntz | the 136 objects of the command line | `cpp-rtti` | 1 P | P | `/Yu` P | P |
-| DinMgr2 | `dinmgr2`, `dinmgr2error`, `keyboarddevice`, `gamedevice`, `mousedevice`, `joystickdevice`, `inputdevicegroup`, `inputdevice` | `cpp` | 1 P | I | `/YX` P | P |
+| DinMgr2 | `dinmgr2`, `dinmgr2reporterror`, `keyboarddevice`, `gamedevice`, `mousedevice`, `joystickdevice`, `inputdevicegroup`, `inputdevice` | `cpp` | 1 P | I | `/YX` P | P |
 | Dsndmgr | `dsndmgr`, `dsndmgsr`, `dsmstrm`, `dsnderr` | `cpp` | 1 P | P | `/YX` P | P |
 | MidiMgr | `midimgr`, `midi` | `cpp` | 1 P | I | `/YX` I | P |
 | lith (`BaseList` and a part of `Menu`) | `baselist`; `basehash`, `dprintf`, `virtlist` | `cpp` | 1 P | P | - | P |
-| RegMgr | `registryhelper` | `cpp` | 1 P | - | - | - |
+| RegMgr | `regmgr` | `cpp` | 1 P | - | - | - |
 | RezMgr | `rezmgr`, `rezhash`, `rezfile` | `cpp` | 1 P | P | - | P |
 | the application framework (`Wap32`) | `gamewnd`, `gameapp`, `debugtiming` | `cpp` | 1 P | - | - | P |
-| DDrawMgr | `dirsurf`, `ddrawmgrerror`, `ddrawmgr`, `fileimage`, `imagepolyclip`, `dirpal`; `ddsurfacekinds` | `cpp` | 1 P | P | `/YX` P | P |
+| DDrawMgr | `dirsurf`, `ddrawmgrreporterror`, `ddrawmgr`, `fileimage`, `imagepolyclip`, `dirpal`; `ddsurfacekinds` | `cpp` | 1 P | P | `/YX` P | P |
 | the shade blitter (`ShadeBlit`) | `ddrawshadeblit` | `cpp` | - | - | - | P |
-| the shade tables (`ShadeTable`) | `shadetablecache`, `databuffer` | `cpp` | 1 P | - | - | P |
+| the shade tables (`ShadeTable`) | `shadetablecache`, `shadetable` | `cpp` | 1 P | - | - | P |
 | the world framework, two libraries (`Wap`, `Wwd`) | the 20 units of the next table | `cpp-ob2` | **2** P | P | `/YX` P | P |
-| the motion streams (`Motion`) | `typekeycoll` | `cpp` | - | - | - | - |
+| the motion streams (`Motion`) | `movinglogicserial` | `cpp` | - | - | - | - |
 | zTools | `ptlook` to `ptdiff`, `pttrav`, `ptins`, `bitarray`, `bitarraystream` | `cpp` | 1 P | P | - | P |
-| the logic library (`Logic`) | `buteglobals` (`LogicEventDispatch.cpp`), `movinglogic` | `cpp-noeh` | - | - | - | **without** P |
+| the logic library (`Logic`) | `logiceventdispatch` (`LogicEventDispatch.cpp`), `movinglogic` | `cpp-noeh` | - | - | - | **without** P |
 | CryptMgr | `cryptmgr`, `blowfish` | `cpp` | - | - | - | - |
 | ButeMgr | `butemgr` | `cpp` | 1 P | P | not its own header P | P |
 | dibmgr | `dibmgr`, `dib`, `dibpal` | `cpp` | 1 P | - | - | P |
-| NetMgr | `netmgr`, `netmgrerror`, `netmgrnodes` | `cpp` | 1 P | I | `/YX` P | P |
+| NetMgr | `netmgr`, `netmgrreporterror`, `netmgrnodes` | `cpp` | 1 P | I | `/YX` P | P |
 | Font | `font` | `cpp` | 1 P | - | `/YX` or `/Yu` P | P |
-| the coder and the Smacker manager (`SmackMgr`) | `feccrypt`; `ddpagemgr` | `cpp` | 1 P | - | - | P |
+| the coder and the Smacker manager (`SmackMgr`) | `fecmgr`; `smackmgr` | `cpp` | 1 P | - | - | P |
 | the faders (`FaderMgr`) | `fadermgr`, the eight `fader*`, `scattersamples` | `cpp` | 1 P | P | - | P |
 | the menus (`Menu`) | `menutree`, `menupage`, `menuitem` | `cpp` | 1 P | - | `/YX` or `/Yu` P | P |
 | zlib (in `Menu`) | the twelve C files | `c` | 1 P | - | - | |
@@ -132,8 +132,8 @@ other project has:
 
 | | span | units | contents |
 | :-- | :-- | :-- | :-- |
-| `Wap` | 0x1504d0 to 0x1588f0 | `wwdgameobject`, `animgr`, `cimage`, `ddrawworkerregistry`, `ddrawsurfacemgr`, `soundmgr`; inferred: `wwdgrid` | `CSprite`, `CDynamic`, `CImageSet`; `CAniMgr`; `CImage`; `CImageSetMgr`; `CWap`; `CSoundMgr`, `CSound`; `CWwdGrid` |
-| `Wwd` | 0x1588f0 to 0x169000 | `ddrawsubmgrpages`, `dynamicmgr`, `aniadvancecursor`, `gamelevel`, `levelplane`, `ddrawsurfacepair`, `wwdgameobjectrender`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `gamelevelmove`, `wwdspatialmgr`, `anirecord` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CGameLevel`; `CLevelPlane`; the pages, `CLogic`, `CAni`, the palettes, `CFileMem`; `CWwdGameObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord` |
+| `Wap` | 0x1504d0 to 0x1588f0 | `wwdgameobject`, `animgr`, `cimage`, `imagesetmgr`, `wap`, `soundmgr`; inferred: `wwdgrid` | `CSprite`, `CDynamic`, `CImageSet`; `CAniMgr`; `CImage`; `CImageSetMgr`; `CWap`; `CSoundMgr`, `CSound`; `CWwdGrid` |
+| `Wwd` | 0x1588f0 to 0x169000 | `pagemgr`, `dynamicmgr`, `aniadvancecursor`, `gamelevel`, `levelplane`, `ddrawsurfacepair`, `wwdgameobjectrender`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `gamelevelmove`, `wwdspatialmgr`, `anirecord` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CGameLevel`; `CLevelPlane`; the pages, `CLogic`, `CAni`, the palettes, `CFileMem`; `CWwdGameObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord` |
 
 The boundary is behind `CSound`: only `CSoundMgr` asks for it, so it
 comes last in its library, and retail has the pages behind it. `wwdgrid` arrives
@@ -249,7 +249,7 @@ both, and not `/Ox`, which holds neither.
   before. It calls `AttachSprite`, whose cost is 169 with our `MapFind` and 175
   with the plain `Lookup`, which keeps the call.
 - **The shade blitter** has no function that decides `/Ob`, and
-  neither have CryptMgr, the logic library and `typekeycoll`. A small plain
+  neither have CryptMgr, the logic library and `movinglogicserial`. A small plain
   function that retail calls, or an uncalled body, in a file still missing from
   these projects would.
 - **lith** arrives in two archives, `baselist` beside the MIDI manager and the

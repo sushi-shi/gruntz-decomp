@@ -22,7 +22,7 @@ rva	name	lib	confidence	source
 0x003936	Ilt_EngRegionCueA_3936	MSVC-THUNK	HIGH	asm-carveout
 0x003cab	Ilt_MultiDispatch_3cab	MSVC-THUNK	HIGH	asm-carveout
 0x007c20	??_H@YGXPAXIHP6EX0@Z@Z	NAFXCW	HIGH	vector-ctor-iterator
-0x018430	??1CWaitCursor@@QAE@XZ	NAFXCW	HIGH	mfc-4.2-header-inline: afxwin2.inl; the copy customleveldlg emitted, which wincore.obj and doccore.obj unwind funclets also reach
+0x018430	??1CWaitCursor@@QAE@XZ	NAFXCW	HIGH	mfc-4.2-header-inline: afxwin2.inl; the copy battlezdlgcustom emitted, which wincore.obj and doccore.obj unwind funclets also reach
 0x021280	?out_waiting@streambuf@@QBEHXZ	LIBCIMT	HIGH	manual-crt-reclass
 0x0213a0	?rdbuf@ostrstream@@QBEPAVstrstreambuf@@XZ	LIBCIMT	HIGH	manual-crt-reclass
 0x029a30	?GetNext@CPtrList@@QAEAAPAXAAPAU__POSITION@@@Z	NAFXCW	HIGH	mfc-4.2-header-inline

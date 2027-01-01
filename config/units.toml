@@ -330,7 +330,7 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntspawnconfig"
+unit = "voicemgr"
 source = "src/Gruntz/VoiceMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
@@ -376,8 +376,8 @@ source = "src/Logic/MovingLogic.cpp"
 flags = "cpp-noeh"
 
 [[unit]]
-unit = "dialogs"
-source = "src/Gruntz/Dialogs.cpp"
+unit = "battlezdlg"
+source = "src/Gruntz/BattlezDlg.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -464,7 +464,7 @@ flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "registryhelper"
+unit = "regmgr"
 source = "src/RegMgr/RegMgr.cpp"
 flags = "cpp"
 
@@ -487,7 +487,7 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "statemgrbz"
+unit = "controlmgr"
 source = "src/Gruntz/ControlMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
@@ -586,8 +586,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "loadgamemenu"
-source = "src/Gruntz/LoadGameMenu.cpp"
+unit = "loadgamedialog"
+source = "src/Gruntz/LoadGameDialog.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -611,7 +611,7 @@ flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "netmgrerror"
+unit = "netmgrreporterror"
 source = "src/NetMgr/NetMgrReportError.cpp"
 flags = "cpp"
 pch = "auto"
@@ -694,8 +694,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "battlezmapconfig"
-source = "src/Gruntz/BattlezMapConfig.cpp"
+unit = "compconai"
+source = "src/Gruntz/CompConAI.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -755,8 +755,8 @@ pch = "gruntz"
 
 
 [[unit]]
-unit = "droppedobject"
-source = "src/Gruntz/DroppedObject.cpp"
+unit = "objectdropper"
+source = "src/Gruntz/ObjectDropper.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -798,8 +798,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "tilelogicpump"
-source = "src/Gruntz/TileLogicPump.cpp"
+unit = "tiletrigger"
+source = "src/Gruntz/TileTrigger.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -839,7 +839,7 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "tileswitchlogic"
+unit = "tiletriggerswitchlogic"
 source = "src/Gruntz/TileTriggerSwitchLogic.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
@@ -929,7 +929,7 @@ flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "ddrawmgrerror"
+unit = "ddrawmgrreporterror"
 source = "src/DDrawMgr/DDrawMgrReportError.cpp"
 flags = "cpp"
 pch = "auto"
@@ -1013,7 +1013,7 @@ flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "dinmgr2error"
+unit = "dinmgr2reporterror"
 source = "src/DinMgr2/DinMgr2ReportError.cpp"
 flags = "cpp"
 pch = "auto"
@@ -1109,8 +1109,8 @@ pch = "auto"
 
 
 [[unit]]
-unit = "chatboxowner"
-source = "src/Gruntz/ChatBoxOwner.cpp"
+unit = "chatbox"
+source = "src/Gruntz/ChatBox.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1121,7 +1121,7 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "lightfxrender"
+unit = "minimap"
 source = "src/Gruntz/MiniMap.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
@@ -1271,7 +1271,7 @@ source = "src/Lith/basehash.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "typekeycoll"
+unit = "movinglogicserial"
 source = "src/Motion/MovingLogicSerial.cpp"
 flags = "cpp"
 
@@ -1381,7 +1381,7 @@ source = "src/ZTools/ptree/ptins.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "buteglobals"
+unit = "logiceventdispatch"
 source = "src/Logic/LogicEventDispatch.cpp"
 flags = "cpp-noeh"
 
@@ -1408,8 +1408,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "netlobbydialogs"
-source = "src/Gruntz/LobbyDialogs.cpp"
+unit = "multidialogs"
+source = "src/Gruntz/MultiDialogs.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1509,7 +1509,7 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "customleveldlg"
-source = "src/Gruntz/CustomLevelDlg.cpp"
+unit = "battlezdlgcustom"
+source = "src/Gruntz/BattlezDlgCustom.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"

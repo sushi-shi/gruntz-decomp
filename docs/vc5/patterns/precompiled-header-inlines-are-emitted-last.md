@@ -117,7 +117,7 @@ include lists precompiles every file's own headers.
 come one at a time between the functions that follow the first user, and a
 change of the image's content moves them: with one more header in the image,
 `CWnd::BeginModalState` and `EndModalState` stand two functions later in
-`dialogs`. The classes of the image decide which bodies are held back; the
+`battlezdlg`. The classes of the image decide which bodies are held back; the
 whole content of the image decides where they land.
 
 The image also counts as one more name in front of the unit

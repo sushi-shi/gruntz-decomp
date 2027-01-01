@@ -7,8 +7,8 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/LobbyDialogs.h>
 #include <Gruntz/Multi.h>
+#include <Gruntz/MultiDialogs.h>
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/NetLobbyCtrlId.h>
 #include <Ints.h>

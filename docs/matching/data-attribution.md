@@ -73,7 +73,7 @@ Linkage and all emitters decide whether state is shared or per-TU.
 
 After a build, run `gruntz walls initializers` to compare the constant stores
 reached from the retail startup table and the raw objects' `.CRT$XCU` sections.
-Use `--unit dialogs` to see the retail startup slot, helper address and object
+Use `--unit battlezdlg` to see the retail startup slot, helper address and object
 offset for each pair. The check pairs each destination by unit and symbol,
 then compares instruction bytes, relocation sites, field offsets and relative
 initialization order within that unit. An include can emit these helpers even

@@ -107,7 +107,7 @@ the same amount, for every count from 0 to 511:
 | `CLevelPlane::ActivateVisibleObjects` | `levelplane` | 3 to 10, then every 16 | 256 | 16 |
 | `CImageSet::GetMemoryUsage` | `wwdgameobject` | 1 to 4, then every 8 | 256 | 8 |
 | `CDynamicMgr::SumWeighted` | `dynamicmgr` | 57 to 72, then every 128 | 64 | 128 |
-| `CMiniMap::BuildHoneyPalette` | `lightfxrender` | 5, then every 16 | 32 | 16 |
+| `CMiniMap::BuildHoneyPalette` | `minimap` | 5, then every 16 | 32 | 16 |
 | `CLevelTimer::AddTime` | `leveltimer` | 12, 28, 44, 52, 60, then nearly every 64 | 39 | 512 |
 
 - **A choice is right for half of the counts.** The plain case is one choice

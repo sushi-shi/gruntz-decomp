@@ -2,7 +2,7 @@
 
 ## Site and verdict
 
-[CGruntzChatBox::HandleTextInputKey](../../../src/Gruntz/ChatBoxOwner.cpp#L63) contains:
+[CGruntzChatBox::HandleTextInputKey](../../../src/Gruntz/ChatBox.cpp#L63) contains:
 
 ```cpp
 char* input = const_cast<char*>(static_cast<const char*>(m_gameText->GetInputText()));

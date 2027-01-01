@@ -33,7 +33,7 @@ counts too.
 - Then test a name: `check16` is in `gruntz.verify.bss_order`.
 
 Two functions show it. In `FillCustomLevelList` (`CustomWorldDialog.cpp`) and
-`CBattlezDlgCustom::DoDataExchange` (`CustomLevelDlg.cpp`) a cursor named
+`CBattlezDlgCustom::DoDataExchange` (`BattlezDlgCustom.cpp`) a cursor named
 `wait` (bucket 1) stands first in its scope and gives `[ebp-4]` and
 `[ebp-0ch]`. Named `cursor` (bucket 3) it stands behind `fd`, `buf` and
 `bContinue` (bucket 2) and gives retail's `[ebp-120h]` and, with the list
