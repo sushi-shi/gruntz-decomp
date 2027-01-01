@@ -5290,9 +5290,10 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                 }
             } else if (dispatch == InGameIcon) {
                 PickupType pickup = static_cast<PickupType>(object->GetSmarts());
-                PickupType carried = pickup == PICKUP_MEGAPHONE
-                                         ? static_cast<PickupType>(object->GetPoints())
-                                         : pickup;
+                PickupType carried = pickup;
+                if (pickup == PICKUP_MEGAPHONE) {
+                    carried = static_cast<PickupType>(object->GetPoints());
+                }
                 if (carried >= PICKUP_EQUIPPABLE_FIRST && carried <= PICKUP_EQUIPPABLE_LAST
                     && carried != PICKUP_WARPSTONE) {
                     m_mgr->GetStatsMgr()->m_toolzAvailable++;
@@ -5348,9 +5349,10 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                 }
             } else if (dispatch == CoveredPowerup || dispatch == GiantRock) {
                 PickupType powerup = static_cast<PickupType>(object->GetPowerup());
-                PickupType carried = powerup == PICKUP_MEGAPHONE
-                                         ? static_cast<PickupType>(object->GetPoints())
-                                         : powerup;
+                PickupType carried = powerup;
+                if (powerup == PICKUP_MEGAPHONE) {
+                    carried = static_cast<PickupType>(object->GetPoints());
+                }
                 if (carried >= PICKUP_EQUIPPABLE_FIRST && carried <= PICKUP_EQUIPPABLE_LAST
                     && carried != PICKUP_WARPSTONE) {
                     m_mgr->GetStatsMgr()->m_toolzAvailable++;
