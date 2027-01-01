@@ -4,10 +4,7 @@
 
 #include <Gruntz/SBI_MenuItem.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorker.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Globals.h>
@@ -29,6 +26,9 @@
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
 
 RVA(0x000e80e0, 0x8c)
 b32 CSBI_MenuItem::Init(

@@ -2,9 +2,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CurPlayer.h>
@@ -22,6 +19,9 @@
 #include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
 
 // @early-stop
 RVA(0x000e8a70, 0x18c)

@@ -5,10 +5,6 @@
 #include <Gruntz/CreditsState.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <Dsndmgr/SoundStream.h>
@@ -38,8 +34,12 @@
 #include <MidiMgr/MidiMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
 #include <Wap32/ScreenGeometry.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 
 #include <ddraw.h>
 #include <stdio.h>
@@ -199,7 +199,7 @@ b32 CCreditsState::OnUpdate() {
     StepVideo();
     DrawScrollingCredits();
 
-    CDisplayBuffers* buffers = m_world->GetDisplayBuffers();
+    CPageMgr* buffers = m_world->GetDisplayBuffers();
     buffers->GetFrontSurface()->GetSurface()->Flip(NULL);
     buffers->GetBackBuffer()->Copy(buffers->GetOverlayBuffer());
 
@@ -423,7 +423,7 @@ b32 CCreditsState::StepVideo() {
     }
     b32 finished = false;
     if (m_videoHandle) {
-        CDisplayBuffers* buffers = m_world->GetDisplayBuffers();
+        CPageMgr* buffers = m_world->GetDisplayBuffers();
         CVirtPage* overlay = buffers->GetOverlayBuffer();
         CVirtPage* back = buffers->GetBackBuffer();
         if (!m_videoHandle->Advance(overlay->GetSurface()->GetDirectDrawSurface(), -1)) {

@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -13,6 +12,7 @@
 #include <Gruntz/String.h>
 #include <Gruntz/WarpLetter.h>
 #include <Ints.h>
+#include <Wap/Wap.h>
 #include <Wwd/WwdGameObjectFlags.h>
 
 class CWap;

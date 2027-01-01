@@ -2,16 +2,17 @@
 
 #include <rva.h>
 
+#include <Wwd/VirtPage.h>
+
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DDSurfaceCaps.h>
 #include <Enums.h>
 #include <Image/FileImageParse.h>
 #include <RezMgr/rezmgr.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
 
 #include <ddraw.h>
 #include <stdio.h>

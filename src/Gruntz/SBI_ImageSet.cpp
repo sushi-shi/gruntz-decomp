@@ -4,9 +4,6 @@
 
 #include <Gruntz/SBI_ImageSet.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Globals.h>
 #include <Gruntz/GameRegistry.h>
@@ -21,6 +18,9 @@
 #include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
 
 RVA(0x000e72f0, 0xc4)
 b32 CSBI_ImageSet::Init(

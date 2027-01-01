@@ -6,11 +6,6 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
-#include <DDrawMgr/DDrawWorkerList.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
@@ -70,7 +65,12 @@
 #include <SafeDelete.h>
 #include <Utils/DebugTiming.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/TransientDrawList.h>
+#include <Wwd/VirtPage.h>
 #include <Wwd/WwdFile.h>
 
 #include <ddraw.h>

@@ -11,7 +11,7 @@ Example manifest::
 
     {
       "schema": 1,
-      "source": "src/Gruntz/GameLevel.cpp",
+      "source": "src/Wwd/GameLevel.cpp",
       "rva": "0x160450",
       "axes": [
         {
@@ -27,7 +27,7 @@ Example manifest::
 
 Run inside ``nix develop .#build``::
 
-    gruntz permute variants src/Gruntz/GameLevel.cpp 0x160450 \
+    gruntz permute variants src/Wwd/GameLevel.cpp 0x160450 \
         --axes-from /tmp/gamelevel-variants.json -o /tmp/generated.json --run
 
 The real source is restored after every compile and on interruption.  Results contain

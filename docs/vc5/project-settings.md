@@ -132,8 +132,8 @@ other project has:
 
 | | span | units | contents |
 | :-- | :-- | :-- | :-- |
-| `Wap` | 0x1504d0 to 0x1588f0 | `wwdgameobject`, `animgr`, `cimage`, `ddrawworkerregistry`, `ddrawsurfacemgr`, `soundmgr`; inferred: `wwdgrid` | `CSprite`, `CDynamic`, `CImageSet`; `CAniMgr`; `CImage`; `CImageSetRegistry`; `CWap`; `CSoundMgr`, `CSound`; `CWwdGrid` |
-| `Wwd` | 0x1588f0 to 0x169000 | `ddrawsubmgrpages`, `dynamicmgr`, `aniadvancecursor`, `gamelevel`, `levelplane`, `ddrawsurfacepair`, `wwdgameobjectrender`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `gamelevelmove`, `wwdspatialmgr`, `anirecord` | `CDisplayBuffers`; `CDynamicMgr`; `CAniAdvanceCursor`; `CGameLevel`; `CLevelPlane`; the pages, `CLogic`, `CAni`, the palettes, `CFileMem`; `CWwdGameObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord` |
+| `Wap` | 0x1504d0 to 0x1588f0 | `wwdgameobject`, `animgr`, `cimage`, `ddrawworkerregistry`, `ddrawsurfacemgr`, `soundmgr`; inferred: `wwdgrid` | `CSprite`, `CDynamic`, `CImageSet`; `CAniMgr`; `CImage`; `CImageSetMgr`; `CWap`; `CSoundMgr`, `CSound`; `CWwdGrid` |
+| `Wwd` | 0x1588f0 to 0x169000 | `ddrawsubmgrpages`, `dynamicmgr`, `aniadvancecursor`, `gamelevel`, `levelplane`, `ddrawsurfacepair`, `wwdgameobjectrender`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `gamelevelmove`, `wwdspatialmgr`, `anirecord` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CGameLevel`; `CLevelPlane`; the pages, `CLogic`, `CAni`, the palettes, `CFileMem`; `CWwdGameObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord` |
 
 The boundary is behind `CSound`: only `CSoundMgr` asks for it, so it
 comes last in its library, and retail has the pages behind it. `wwdgrid` arrives

@@ -4,9 +4,6 @@
 
 #include <Gruntz/SBI_SideTab.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -29,6 +26,9 @@
 #include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
 
 RVA(0x000e9600, 0x18c)
 b32 CSBI_SideTab::Init(

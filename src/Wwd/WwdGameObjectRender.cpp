@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DrawSubWorkerInline.h>
 #include <DDrawMgr/DynamicMgr.h>
@@ -13,7 +11,9 @@
 #include <Enums.h>
 #include <Gruntz/WwdGameObject.h>
 #include <Ints.h>
+#include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
+#include <Wwd/VirtPage.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdGameObjectFamilyInline.h>
 

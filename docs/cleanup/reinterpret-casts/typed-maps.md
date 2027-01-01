@@ -48,7 +48,7 @@ VC5 `AFXTEMPL.H:1621–1649` implements `CTypedPtrMap` using reference casts too
 
 1. [MapTyped.h](../../../include/Utils/MapTyped.h), `MapLookupById`: `reinterpret_cast<void*>(id)`, from an `i32` ID to opaque map key.
 2. [WwdObjMgrInline.h](../../../include/Wwd/WwdObjMgrInline.h), `WwdKey`: `reinterpret_cast<void*>(o->GetObjectId())`, from the object's `i32` identity to the same key domain.
-3. [WwdGameObject.cpp](../../../src/Wwd/WwdGameObject.cpp), post-load serialization: `reinterpret_cast<void*>(node)`, where `i32 node = m_carrierId`.
+3. [WwdGameObject.cpp](../../../src/Wap/WwdGameObject.cpp), post-load serialization: `reinterpret_cast<void*>(node)`, where `i32 node = m_carrierId`.
 
 The misleading local name `node` in item 3 is **not a node pointer**. Presave writes the carrier's `GetObjectId()` to `m_carrierId`; postload looks it up and assigns the returned `CWwdGameObject*` to `m_carrier`. [ChildGroup](../../../include/DDrawMgr/DynamicMgr.h) owns `CMapPtrToPtr m_registeredGameObjectsById`; [registration macros](../../../include/Wwd/WwdObjMgrMacros.h) and [WwdObjMgr.cpp](../../../src/Wwd/DynamicMgr.cpp) insert/remove using `WwdKey`. Registration, lookup and removal therefore share the integer-ID encoding. The pointer-shaped key is not the object's actual allocation address and must never be dereferenced.
 

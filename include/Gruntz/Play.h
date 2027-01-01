@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Gruntz/ClockInterval.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordNode.h>
@@ -23,6 +22,7 @@
 #include <Gruntz/Timer.h>
 #include <Gruntz/View.h>
 #include <Gruntz/ViewportResizeMode.h>
+#include <Wap/Wap.h>
 #include <Wwd/WwdObjectType.h>
 
 class CMidiMgr;

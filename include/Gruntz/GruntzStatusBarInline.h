@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_GRUNTZSTATUSBARINLINE_H
 #define GRUNTZ_GRUNTZ_GRUNTZSTATUSBARINLINE_H
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntzCommandId.h>
@@ -15,6 +14,7 @@
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
+#include <Wap/Wap.h>
 
 #define PLAY_TAB_SOUND(tab, key)                                                                   \
     if (m_activeTab == tab && m_position != STATUSBAR_HIDDEN) {                                    \

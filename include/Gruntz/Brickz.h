@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Enums.h>
 #include <Gruntz/BrickzNeighborMacros.h>
 #include <Gruntz/GameLevel.h>
@@ -11,6 +10,7 @@
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Ints.h>
+#include <Wap/Wap.h>
 
 #include <string.h>
 

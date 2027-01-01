@@ -3,10 +3,10 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/LogicMgrFindInline.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/UserLogic.h>
+#include <Wap/Wap.h>
 
 RVA(0x00008a40, 0xc8)
 inline void CUserLogic::BuildLogicTypeTable(CDynamic* obj) {

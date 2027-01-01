@@ -6,7 +6,6 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/AniAdvance.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
@@ -74,7 +73,6 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/Projectile.h>
-#include <Gruntz/ResolveNodeInline.h>
 #include <Gruntz/RockNeighborMask.h>
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/ScanGridMacros.h>
@@ -113,12 +111,14 @@
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/Object.h>
 #include <Wap32/TileGeometry.h>
 #include <Wap32/Wap32.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/MoveMode.h>
+#include <Wwd/RenderStateInline.h>
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdObjectType.h>

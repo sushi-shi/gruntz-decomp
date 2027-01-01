@@ -5,7 +5,6 @@
 #include <Gruntz/Projectile.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Globals.h>
@@ -62,6 +61,7 @@
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Utils/Square.h>
+#include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/MoveMode.h>
 #include <ZTools/BitSet.h>

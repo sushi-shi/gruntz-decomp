@@ -1,10 +1,10 @@
 #ifndef GRUNTZ_WWD_WWDOBJMGRINLINE_H
 #define GRUNTZ_WWD_WWDOBJMGRINLINE_H
 
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
 #include <Ints.h>
 #include <Utils/MapTyped.h>
+#include <Wwd/VirtPage.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdObjMgr.h>
 

@@ -4,8 +4,6 @@
 
 #include <Gruntz/LightFx.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
@@ -27,6 +25,8 @@
 #include <Image/ImageSet.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 #include <ZTools/ZDArray.h>
 
 #include <stddef.h>

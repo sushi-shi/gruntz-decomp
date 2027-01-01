@@ -29,7 +29,6 @@
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
-#include <Gruntz/ResolveNodeInline.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/Sprite.h>
@@ -40,6 +39,7 @@
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
 #include <Wwd/LogicRecordEvent.h>
+#include <Wwd/RenderStateInline.h>
 #include <ZTools/ZDArray.h>
 
 #include <stddef.h>

@@ -6,10 +6,6 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
 #include <Gruntz/AniMgr.h>
@@ -38,7 +34,11 @@
 #include <Io/FileMem.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 
 #include <ddraw.h>
 #include <stddef.h>
@@ -175,7 +175,7 @@ b32 CState::LoadScreen(
         page = DDRAW_PAGE_OVERLAY;
     }
 
-    CDisplayBuffers* buffers = m_world->GetDisplayBuffers();
+    CPageMgr* buffers = m_world->GetDisplayBuffers();
     if (!buffers->LoadPageImage(imageResource, page)) {
         if (useOverlay) {
             if (!m_world->GetDisplayBuffers()->LoadPageImage(imageResource, DDRAW_PAGE_BACK)) {
@@ -495,7 +495,7 @@ b32 CState::LoadPreviewImage(char* imageName, b32 present, i32 unused3, i32 unus
     if (imageResource == NULL) {
         return false;
     }
-    CDisplayBuffers* buffers = m_world->GetDisplayBuffers();
+    CPageMgr* buffers = m_world->GetDisplayBuffers();
     if (!buffers->LoadPageImage(imageResource, DDRAW_PAGE_BACK)) {
         return false;
     }

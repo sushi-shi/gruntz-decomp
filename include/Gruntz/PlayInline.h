@@ -1,9 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_PLAYINLINE_H
 #define GRUNTZ_GRUNTZ_PLAYINLINE_H
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawWorkerList.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <Gruntz/ControlMgr.h>
@@ -17,6 +14,9 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/Timer.h>
 #include <MidiMgr/MidiMgr.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/TransientDrawList.h>
 
 #include <string.h>
 

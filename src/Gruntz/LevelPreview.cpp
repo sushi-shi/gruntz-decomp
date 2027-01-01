@@ -4,8 +4,6 @@
 
 #include <Gruntz/LevelPreview.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
@@ -27,6 +25,8 @@
 #include <Utils/MapTyped.h>
 #include <Wap32/GameApp.h>
 #include <Wap32/Wap32.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 
 #include <ddraw.h>
 #include <stdio.h>

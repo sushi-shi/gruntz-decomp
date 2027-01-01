@@ -2,10 +2,11 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawPlacedWorker.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
-#include <DDrawMgr/DDrawWorkerList.h>
+#include <Wwd/TransientDrawList.h>
+
 #include <Enums.h>
+#include <Wwd/TransientItems.h>
+#include <Wwd/VirtPage.h>
 
 RVA(0x00163bc0, 0x2c)
 void CTransientDrawList::Unload() {

@@ -6,13 +6,13 @@
 
 #include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DDrawPaletteResource.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/ShadeTableCache.h>
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Wap.h>
 
 #include <stdio.h>
 

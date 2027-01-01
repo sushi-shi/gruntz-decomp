@@ -2,10 +2,11 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <Wwd/RenderState.h>
+
 #include <Enums.h>
-#include <Gruntz/ResolveNode.h>
-#include <Gruntz/ResolveNodeInline.h>
+#include <Wap/Wap.h>
+#include <Wwd/RenderStateInline.h>
 
 const i32 DEFAULT_FLASH_INTERVAL_MS = 50;
 

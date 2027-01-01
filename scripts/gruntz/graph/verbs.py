@@ -277,7 +277,7 @@ def print_changed(report: dict, units: list[str], *, functions: bool = True,
 
 def resolve_units(specs: list[str]) -> list[str]:
     """Unit stems from stems, source paths or base names (`fader`,
-    `src/DDrawMgr/Fader.cpp`, `Fader`); gruntz.manifest.find_unit."""
+    `src/FaderMgr/Fader.cpp`, `Fader`); gruntz.manifest.find_unit."""
     from argparse import ArgumentTypeError
 
     from gruntz.manifest import unit_name

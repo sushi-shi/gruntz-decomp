@@ -188,19 +188,19 @@ pch = "gruntz"
 
 [[unit]]
 unit = "menupage"
-source = "src/Gruntz/MenuPage.cpp"
+source = "src/Menu/MenuPage.cpp"
 flags = "cpp"
 pch = "auto"
 
 [[unit]]
 unit = "menuitem"
-source = "src/Gruntz/MenuItem.cpp"
+source = "src/Menu/MenuItem.cpp"
 flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "databuffer"
-source = "src/DDrawMgr/DataBuffer.cpp"
+unit = "shadetable"
+source = "src/ShadeTable/ShadeTable.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -372,7 +372,7 @@ pch = "gruntz"
 
 [[unit]]
 unit = "movinglogic"
-source = "src/Gruntz/MovingLogic.cpp"
+source = "src/Logic/MovingLogic.cpp"
 flags = "cpp-noeh"
 
 [[unit]]
@@ -400,7 +400,7 @@ pch = "gruntz"
 
 [[unit]]
 unit = "gamelevel"
-source = "src/Gruntz/GameLevel.cpp"
+source = "src/Wwd/GameLevel.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
@@ -412,25 +412,25 @@ pch = "auto"
 
 [[unit]]
 unit = "levelplane"
-source = "src/DDrawMgr/LevelPlane.cpp"
+source = "src/Wwd/LevelPlane.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
 unit = "uniformtileimageset"
-source = "src/Gruntz/UniformTileImageSet.cpp"
+source = "src/Wwd/UniformTileImageSet.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
 unit = "recttileimageset"
-source = "src/Gruntz/RectTileImageSet.cpp"
+source = "src/Wwd/RectTileImageSet.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
 unit = "pixeltileimageset"
-source = "src/Gruntz/PixelTileImageSet.cpp"
+source = "src/Wwd/PixelTileImageSet.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
@@ -453,13 +453,13 @@ flags = "cpp"
 
 [[unit]]
 unit = "cimage"
-source = "src/Image/CImage.cpp"
+source = "src/Wap/CImage.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
 unit = "fileimage"
-source = "src/Image/FileImage.cpp"
+source = "src/DDrawMgr/FileImage.cpp"
 flags = "cpp"
 pch = "auto"
 
@@ -540,7 +540,7 @@ flags = "cpp"
 
 [[unit]]
 unit = "debugtiming"
-source = "src/Utils/DebugTiming.cpp"
+source = "src/Wap32/DebugTiming.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -817,18 +817,18 @@ pch = "gruntz"
 
 [[unit]]
 unit = "ddrawshadeblit"
-source = "src/DDrawMgr/DDrawShadeBlit.cpp"
+source = "src/ShadeBlit/DDrawShadeBlit.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "ddrawsurfacemgr"
-source = "src/DDrawMgr/DDrawSurfaceMgr.cpp"
+unit = "wap"
+source = "src/Wap/Wap.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
-unit = "ddrawworkerregistry"
-source = "src/DDrawMgr/DDrawWorkerRegistry.cpp"
+unit = "imagesetmgr"
+source = "src/Wap/ImageSetMgr.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
@@ -858,13 +858,13 @@ pch = "gruntz"
 
 [[unit]]
 unit = "animgr"
-source = "src/DDrawMgr/AniMgr.cpp"
+source = "src/Wap/AniMgr.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
 unit = "anirecord"
-source = "src/DDrawMgr/AniRecord.cpp"
+source = "src/Wwd/AniRecord.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
@@ -876,13 +876,13 @@ pch = "auto"
 
 [[unit]]
 unit = "wwdgrid"
-source = "src/Wwd/WwdGrid.cpp"
+source = "src/Wap/WwdGrid.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
 unit = "wwdgameobject"
-source = "src/Wwd/WwdGameObject.cpp"
+source = "src/Wap/WwdGameObject.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
@@ -900,13 +900,13 @@ pch = "auto"
 
 [[unit]]
 unit = "soundmgr"
-source = "src/DDrawMgr/SoundMgr.cpp"
+source = "src/Wap/SoundMgr.cpp"
 flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "ddrawsubmgrpages"
-source = "src/DDrawMgr/DDrawSubMgrPages.cpp"
+unit = "pagemgr"
+source = "src/Wwd/PageMgr.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
@@ -1103,7 +1103,7 @@ pch = "gruntz"
 
 [[unit]]
 unit = "menutree"
-source = "src/Gruntz/MenuTree.cpp"
+source = "src/Menu/MenuTree.cpp"
 flags = "cpp"
 pch = "auto"
 
@@ -1160,7 +1160,7 @@ pch = "gruntz"
 
 [[unit]]
 unit = "shadetablecache"
-source = "src/DDrawMgr/ShadeTableCache.cpp"
+source = "src/ShadeTable/ShadeTableCache.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1171,7 +1171,7 @@ pch = "gruntz"
 
 [[unit]]
 unit = "fadermgr"
-source = "src/DDrawMgr/FaderMgr.cpp"
+source = "src/FaderMgr/FaderMgr.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1188,22 +1188,22 @@ pch = "gruntz"
 
 [[unit]]
 unit = "scattersamples"
-source = "src/Gruntz/ScatterSamples.cpp"
+source = "src/FaderMgr/ScatterSamples.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "fader"
-source = "src/DDrawMgr/Fader.cpp"
+source = "src/FaderMgr/Fader.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "fadermesh"
-source = "src/DDrawMgr/FaderMesh.cpp"
+source = "src/FaderMgr/FaderMesh.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "faderflat"
-source = "src/DDrawMgr/FaderFlat.cpp"
+source = "src/FaderMgr/FaderFlat.cpp"
 # NOT cpp-rtti: retail's five CFader* vtables carry no Complete Object Locator at
 # [-4] (0x1f07f8/0x1f0810/0x1f0848/0x1f0870/0x1f0890 hold FP-pool constants there),
 # and retail's .data has no .?AVCFader* type descriptor at all. One TU per effect:
@@ -1213,22 +1213,22 @@ flags = "cpp"
 
 [[unit]]
 unit = "faderradial"
-source = "src/DDrawMgr/FaderRadial.cpp"
+source = "src/FaderMgr/FaderRadial.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "fadersine"
-source = "src/DDrawMgr/FaderSine.cpp"
+source = "src/FaderMgr/FaderSine.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "faderlight"
-source = "src/DDrawMgr/FaderLight.cpp"
+source = "src/FaderMgr/FaderLight.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "fadershape"
-source = "src/DDrawMgr/FaderShape.cpp"
+source = "src/FaderMgr/FaderShape.cpp"
 flags = "cpp"
 [[unit]]
 unit = "tools"
@@ -1272,7 +1272,7 @@ flags = "cpp"
 
 [[unit]]
 unit = "typekeycoll"
-source = "src/Gruntz/MovingLogicSerial.cpp"
+source = "src/Motion/MovingLogicSerial.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1382,17 +1382,17 @@ flags = "cpp"
 
 [[unit]]
 unit = "buteglobals"
-source = "src/Gruntz/LogicEventDispatch.cpp"
+source = "src/Logic/LogicEventDispatch.cpp"
 flags = "cpp-noeh"
 
 [[unit]]
-unit = "feccrypt"
-source = "src/Crypto/FecCrypt.cpp"
+unit = "fecmgr"
+source = "src/SmackMgr/FecMgr.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "ddpagemgr"
-source = "src/DDrawMgr/DDPageMgr.cpp"
+unit = "smackmgr"
+source = "src/SmackMgr/SmackMgr.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1447,7 +1447,7 @@ flags = "cpp"
 
 [[unit]]
 unit = "imagepolyclip"
-source = "src/Image/ImagePolyClip.cpp"
+source = "src/DDrawMgr/ImagePolyClip.cpp"
 flags = "cpp"
 pch = "auto"
 
@@ -1477,11 +1477,11 @@ pch = "gruntz"
 
 [[unit]]
 unit = "bitarray"
-source = "src/Utils/BitArray.cpp"
+source = "src/ZTools/BitArray.cpp"
 flags = "cpp"
 [[unit]]
 unit = "bitarraystream"
-source = "src/Utils/BitArrayStream.cpp"
+source = "src/ZTools/BitArrayStream.cpp"
 flags = "cpp"
 
 

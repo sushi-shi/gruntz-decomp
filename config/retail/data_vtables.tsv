@@ -178,10 +178,10 @@ rva	size	name	kind	note
 0x1efca0	0x24	??_7CSoundMgr@@6B@	primary	sound-cue registry
 0x1efcc8	0x34	??_7CDDrawPaletteRegistry@@6B@	primary	palette registry
 0x1efd00	0x28	??_7CLogicMgr@@6B@	primary	
-0x1efd28	0x5c	??_7CImageSetRegistry@@6B@	primary	
+0x1efd28	0x5c	??_7CImageSetMgr@@6B@	primary	
 0x1efd88	0x38	??_7CTransientDrawList@@6B@	primary	
 0x1efdc0	0x44	??_7CDynamicMgr@@6B@	primary	
-0x1efe08	0x28	??_7CDisplayBuffers@@6B@	primary	
+0x1efe08	0x28	??_7CPageMgr@@6B@	primary	
 0x1efe30	0x34	??_7CFileMem@@6B@	primary	
 0x1efe68	0x34	??_7CArchiver@@6B@	primary	
 0x1efea0	0x30	??_7CTransientPixel@@6B@	primary	transient pixel

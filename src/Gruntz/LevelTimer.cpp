@@ -2,10 +2,7 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorker.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameObjectLogicTypes.h>
@@ -29,7 +26,10 @@
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/PageMgr.h>
 
 #include <string.h>
 

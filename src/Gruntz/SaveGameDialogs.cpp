@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DibMgr/DibMgr.h>
 #include <Enums.h>
 #include <Gruntz/CheatMgr.h>
@@ -22,6 +21,7 @@
 #include <RectMacros.h>
 #include <RegMgr/RegMgr.h>
 #include <Wap32/ScreenGeometry.h>
+#include <Wwd/PageMgr.h>
 
 #include <stdio.h>
 #include <stdlib.h>

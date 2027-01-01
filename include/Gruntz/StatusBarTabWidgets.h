@@ -4,10 +4,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <Gruntz/ClockInterval.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SBI_Image.h>
@@ -21,6 +17,10 @@
 #include <Image/ImageSet.h>
 #include <Ints.h>
 #include <MakeRect.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 
 #include <stddef.h>
 

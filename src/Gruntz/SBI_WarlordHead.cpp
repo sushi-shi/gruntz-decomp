@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/GameRegistry.h>
@@ -18,6 +16,8 @@
 #include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
 
 GZ_ENUM_CONST_BEGIN(WarlordHeadFrame)
     WARLORD_HEAD_FRAME_NORMAL = 1,

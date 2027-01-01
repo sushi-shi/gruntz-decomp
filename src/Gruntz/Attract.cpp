@@ -4,9 +4,6 @@
 
 #include <Gruntz/Attract.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
@@ -28,6 +25,9 @@
 #include <Gruntz/String.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 
 #include <ddraw.h>
 #include <stddef.h>
@@ -85,7 +85,7 @@ b32 CAttract::OnEnter(i32 previousState) {
     CString titleName;
     titleName.Format("TITLE%d", titleNumber);
     LoadAndPresentTitlePage(titleName, 0, 0, 1, 0);
-    CDisplayBuffers* buffers = World()->GetDisplayBuffers();
+    CPageMgr* buffers = World()->GetDisplayBuffers();
     buffers->CopyFrontToSurface(buffers->GetBackBuffer());
 
     i32 r = g_gameReg->GetRandomNumber();

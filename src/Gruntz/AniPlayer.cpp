@@ -4,9 +4,6 @@
 
 #include <Gruntz/AniPlayer.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -18,6 +15,9 @@
 #include <Gruntz/SerialRecords.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.

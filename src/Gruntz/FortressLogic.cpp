@@ -4,7 +4,6 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/AniAdvance.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
@@ -50,7 +49,6 @@
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/Particlez.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/ResolveNodeInline.h>
 #include <Gruntz/SecretLevelTrigger.h>
 #include <Gruntz/SecretTeleporterTrigger.h>
 #include <Gruntz/SerialArchive.h>
@@ -75,8 +73,10 @@
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/LogicRecordEvent.h>
+#include <Wwd/RenderStateInline.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdObjMgrInline.h>
 #include <ZTools/BitSet.h>

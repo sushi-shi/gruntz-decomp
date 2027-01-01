@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/DebugDisplayFlags.h>
@@ -15,6 +14,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/TileTriggerLogic.h>
+#include <Wap/Wap.h>
 #include <Wwd/WwdObjectType.h>
 
 #include <dplay.h>
@@ -46,7 +46,7 @@ class CArchiver;
 
 class CSoundMgr;
 
-class CImageSetRegistry;
+class CImageSetMgr;
 
 class CImageSet;
 

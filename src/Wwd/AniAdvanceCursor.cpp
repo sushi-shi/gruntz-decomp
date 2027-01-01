@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/AniAdvance.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Gruntz/AniAdvanceCursor.h>
@@ -14,7 +13,6 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/ResolveNode.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundState.h>
@@ -25,9 +23,11 @@
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/LogicRecordEvent.h>
+#include <Wwd/RenderState.h>
 #include <Wwd/WwdAniDrawValue.h>
 #include <Wwd/WwdAnimStepMode.h>
 #include <Wwd/WwdGameObjectFamily.h>

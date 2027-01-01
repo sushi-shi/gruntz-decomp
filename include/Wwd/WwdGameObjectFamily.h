@@ -9,12 +9,12 @@
 #include <Enums.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/ResolveNode.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/WwdGridIter.h>
 #include <Ints.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/RenderState.h>
 #include <Wwd/WwdGameObjectFlags.h>
 #include <Wwd/WwdObjectType.h>
 #include <Wwd/WwdObjMgr.h>

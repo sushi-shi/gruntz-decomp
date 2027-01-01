@@ -5,11 +5,6 @@
 #include <Gruntz/BootyStateActivate.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSubMgrPagesInline.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
@@ -48,7 +43,6 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/QuestLevel.h>
-#include <Gruntz/ResolveNodeInline.h>
 #include <Gruntz/RezSync.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/Sound.h>
@@ -73,7 +67,13 @@
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 #include <Wap32/ScreenGeometry.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/PageMgrInline.h>
+#include <Wwd/RenderStateInline.h>
+#include <Wwd/VirtPage.h>
 
 #include <ddraw.h>
 #include <math.h>

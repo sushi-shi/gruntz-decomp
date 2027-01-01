@@ -2,10 +2,7 @@
 
 #include <Gruntz/ActionOptions.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Gruntz/GameLevel.h>
@@ -21,6 +18,9 @@
 #include <Gruntz/Sprite.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
 #include <Wwd/WwdFile.h>
 
 #include <string.h>

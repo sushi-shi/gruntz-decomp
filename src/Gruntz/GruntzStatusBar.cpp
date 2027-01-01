@@ -4,11 +4,7 @@
 
 #include <Gruntz/GruntzStatusBar.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorker.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/WorkerLookup.h>
@@ -77,8 +73,12 @@
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 
 #include <limits.h>
 #include <math.h>
@@ -271,7 +271,7 @@ b32 CGruntzStatusBar::Draw() {
                 CImage* mainBarImage =
                     IMAGE_SET_FRAME_AT_UNCHECKED(mainBar, mainBar->GetMinIndex());
                 if (mainBarImage) {
-                    CDisplayBuffers* displayBuffers = g_gameReg->World()->GetDisplayBuffers();
+                    CPageMgr* displayBuffers = g_gameReg->World()->GetDisplayBuffers();
                     mainBarImage->RenderFrame(
                         displayBuffers->GetBackBuffer(),
                         mainBarImage->GetAnchorX() + m_barRect.left,

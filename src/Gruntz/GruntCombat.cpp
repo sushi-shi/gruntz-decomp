@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
@@ -55,7 +54,6 @@
 #include <Gruntz/MovingLogicSerial.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/ResolveNodeInline.h>
 #include <Gruntz/ScanGridMacros.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
@@ -75,9 +73,11 @@
 #include <Lith/BDefs.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Wap.h>
 #include <Wap32/Object.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/LogicRecordEvent.h>
+#include <Wwd/RenderStateInline.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
 #include <math.h>

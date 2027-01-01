@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_GRUNTVOICEINLINE_H
 #define GRUNTZ_GRUNTZ_GRUNTVOICEINLINE_H
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntVoice.h>
@@ -11,6 +10,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Image/CImage.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Wap.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
 inline b32 CGruntVoice::PositionIndicatorAtLogicObject() {

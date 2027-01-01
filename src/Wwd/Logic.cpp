@@ -2,12 +2,12 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 #include <Io/FileMem.h>
+#include <Wap/Wap.h>
 #include <Wwd/WwdObjMgrInline.h>
 
 RVA(0x00164830, 0xec)

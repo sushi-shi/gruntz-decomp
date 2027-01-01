@@ -1,0 +1,180 @@
+#include <StdAfx.h>
+
+#include <rva.h>
+
+#include <DDrawMgr/AniRecord.h>
+#include <DDrawMgr/ColorDepth.h>
+#include <DDrawMgr/ddrawmgr.h>
+#include <DDrawMgr/DDrawPaletteResource.h>
+#include <DDrawMgr/DDSurface.h>
+#include <DDrawMgr/DirectDrawMgr.h>
+#include <Enums.h>
+#include <Gruntz/AniRecordView.h>
+#include <Gruntz/SoundMgr.h>
+#include <Ints.h>
+#include <Pix16.h>
+#include <Wap/Wap.h>
+#include <Wap32/Object.h>
+#include <Wap32/WapObj.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
+
+#include <string.h>
+
+DATA(0x002bf3c4)
+i32 g_aniParsedCueListBytes = 0;
+
+RVA(0x00168c60, 0xa0)
+b32 CAniFrameRecord::Parse(CSoundMgr* soundRegistry, const i16* recordWords) {
+    const i16* p = recordWords;
+    m_flags = static_cast<u16>(*p++);
+    m_stepMode = static_cast<WwdAnimStepMode>(*p++);
+    m_loopMode = static_cast<WwdAnimLoopMode>(*p++);
+    m_positionMode = static_cast<WwdAnimPositionMode>(*p++);
+    m_frameParameter = *p++;
+    m_duration = *p++;
+    m_eventCode = *p++;
+    m_positionParameterX = *p++;
+    m_positionParameterY = *p++;
+    m_reserved28 = static_cast<u16>(*p++);
+    m_cues = NULL;
+    m_cueCount = 0;
+    g_aniParsedCueListBytes = 0;
+    if (HAS(m_flags, ANI_RECORD_FLAG_HAS_CUES)) {
+
+        Pix16CPtr cueNameBytes;
+        cueNameBytes.m_swords = p;
+        const char* cueNames = cueNameBytes.m_chars;
+        g_aniParsedCueListBytes = strlen(cueNames) + 1;
+        ResolveSoundCues(soundRegistry, cueNames);
+    }
+    return true;
+}
+
+RVA(0x00168d00, 0x14c)
+void CAniFrameRecord::ResolveSoundCues(CSoundMgr* soundRegistry, const char* cueNames) {
+    if (soundRegistry == NULL || cueNames == NULL) {
+        return;
+    }
+    CStringArray cueNamesByIndex;
+    char cueNameBuffer[0x80];
+    i32 cueNameLength = 0;
+    const char* cursor = cueNames;
+    while (*cursor != 0) {
+        char character = *cursor;
+        if (character > '!') {
+            cueNameBuffer[cueNameLength++] = character;
+        } else {
+            cueNameBuffer[cueNameLength] = 0;
+            if (cueNameLength > 0) {
+                cueNamesByIndex.Add(cueNameBuffer);
+            }
+            cueNameLength = 0;
+        }
+        cursor++;
+    }
+    cueNameBuffer[cueNameLength] = 0;
+    if (cueNameLength > 0) {
+        cueNamesByIndex.Add(cueNameBuffer);
+    }
+    m_cueCount = cueNamesByIndex.GetSize();
+    if (m_cueCount > 0) {
+        m_cues = new CSound*[m_cueCount];
+        for (i32 i = 0; i < m_cueCount; i++) {
+            m_cues[i] = soundRegistry->GetSound(cueNamesByIndex.GetAt(i));
+        }
+    }
+}
+
+RVA(0x00168e50, 0x1e)
+i32 CAniFrameRecord::GetDurationMs() {
+    i32 durationMs = ANI_FRAME_QUANTUM_MS;
+    if (m_duration > 0) {
+        if (HAS(m_flags, ANI_RECORD_FLAG_FRAME_COUNT)) {
+            durationMs = m_duration * ANI_FRAME_QUANTUM_MS;
+        } else {
+            durationMs = m_duration;
+        }
+    }
+    return durationMs;
+}
+
+RVA_COMPGEN(0x00168e70, 0x27, ?GetAt@CStringArray@@QBE?AVCString@@H@Z)
+
+RVA(0x00168ea0, 0x40)
+b32 CDDrawPaletteResource::LoadPaletteFromFile(char* path, i32 flag) {
+    m_palette =
+        GetWorld()->GetDeviceManager()->LoadPaletteFromFile(path, DDPCAPS_8BIT | DDPCAPS_ALLOW256);
+    if (m_palette == NULL) {
+        return false;
+    }
+    if (flag & 0x1) {
+        m_flags |= 0x1;
+        m_palette->CaptureSystemPalette();
+    }
+    return true;
+}
+
+RVA(0x00168ee0, 0x40)
+b32 CDDrawPaletteResource::CreatePaletteFromRgb(u8* data, i32 flag) {
+    m_palette =
+        GetWorld()->GetDeviceManager()->CreateRgbPalette(data, DDPCAPS_8BIT | DDPCAPS_ALLOW256);
+    if (m_palette == NULL) {
+        return false;
+    }
+    if (flag & 0x1) {
+        m_flags |= 0x1;
+        m_palette->CaptureSystemPalette();
+    }
+    return true;
+}
+
+RVA(0x00168f20, 0x40)
+b32 CDDrawPaletteResource::CreatePaletteFromEntries(PALETTEENTRY* entries, i32 flag) {
+    m_palette = GetWorld()->GetDeviceManager()->CreatePaletteFromEntries(
+        entries,
+        DDPCAPS_8BIT | DDPCAPS_ALLOW256
+    );
+    if (m_palette == NULL) {
+        return false;
+    }
+    if (flag & 0x1) {
+        m_flags |= 0x1;
+        m_palette->CaptureSystemPalette();
+    }
+    return true;
+}
+
+RVA(0x00168f60, 0x45)
+b32 CDDrawPaletteResource::CreatePaletteFromTrailingData(void* data, i32 size, i32 flag) {
+    m_palette = GetWorld()->GetDeviceManager()->CreatePaletteFromTrailingData(
+        data,
+        size,
+        DDPCAPS_8BIT | DDPCAPS_ALLOW256
+    );
+    if (m_palette == NULL) {
+        return false;
+    }
+    if (flag & 0x1) {
+        m_flags |= 0x1;
+        m_palette->CaptureSystemPalette();
+    }
+    return true;
+}
+
+RVA(0x00168fb0, 0x1f)
+void CDDrawPaletteResource::Unload() {
+    if (m_palette != NULL) {
+        GetWorld()->GetDeviceManager()->RemovePalette(m_palette);
+        m_palette = NULL;
+    }
+}
+
+RVA(0x00168fd0, 0x24)
+b32 CDDrawPaletteResource::ApplyToFrontSurface() {
+    CDDrawFrontSurface* front = GetWorld()->GetDisplayBuffers()->GetFrontSurface();
+    if (front->m_bpp != BPP_PALETTED_8) {
+        return true;
+    }
+    return front->GetSurface()->SetPalette(m_palette, 0);
+}

@@ -1,10 +1,10 @@
 #ifndef GRUNTZ_DDRAWMGR_DRAWSUBWORKERINLINE_H
 #define GRUNTZ_DDRAWMGR_DRAWSUBWORKERINLINE_H
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Ints.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 
 #include <ddraw.h>
 #include <stddef.h>

@@ -36,7 +36,6 @@
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/ObjectDropper.h>
 #include <Gruntz/Particlez.h>
-#include <Gruntz/ResolveNodeInline.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/State.h>
@@ -47,6 +46,7 @@
 #include <Io/FileMem.h>
 #include <RectMacros.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/RenderStateInline.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

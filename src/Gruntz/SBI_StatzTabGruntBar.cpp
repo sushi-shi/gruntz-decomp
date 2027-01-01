@@ -2,9 +2,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
@@ -25,6 +22,9 @@
 #include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
 
 GZ_ENUM_CONST_BEGIN(SelectedBarFrame)
     SELECTED_BAR_NONE = -1,

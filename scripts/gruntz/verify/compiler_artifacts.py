@@ -58,7 +58,7 @@ ALLOCATION_CALL_ALLOW = Counter({
 })
 
 LOW_LEVEL_ALLOW = Counter({
-    ("src/Image/ImagePolyClip.cpp", "asm"): 4,
+    ("src/DDrawMgr/ImagePolyClip.cpp", "asm"): 4,
     ("src/ZTools/errclass/__cipp.cpp", "naked"): 1,
     ("src/ZTools/errclass/__cipp.cpp", "asm"): 1,
     ("src/ZTools/errclass/__ip.cpp", "naked"): 1,

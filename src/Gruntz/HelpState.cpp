@@ -4,8 +4,6 @@
 
 #include <Gruntz/HelpState.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <Enums.h>
@@ -19,6 +17,8 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
 #include <RezMgr/rezmgr.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 
 #include <ddraw.h>
 

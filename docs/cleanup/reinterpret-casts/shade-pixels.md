@@ -1,7 +1,7 @@
 # Shade-row byte buffers viewed as 16-bit pixels
 
 All sixteen expressions are in
-[DDrawShadeBlit.cpp](../../../src/DDrawMgr/DDrawShadeBlit.cpp). Each row below
+[DDrawShadeBlit.cpp](../../../src/ShadeBlit/DDrawShadeBlit.cpp). Each row below
 identifies one retained cast, including repeated expressions in different arms.
 The current implementation uses typed word pointers to traverse byte buffers.
 

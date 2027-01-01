@@ -1,10 +1,10 @@
 #ifndef GRUNTZ_GRUNTZ_CGAMEREGISTRY_H
 #define GRUNTZ_GRUNTZ_CGAMEREGISTRY_H
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/TileGrid.h>
 #include <Ints.h>
+#include <Wap/Wap.h>
 
 class CDynamicMgr;
 class CRegMgr;
@@ -14,8 +14,8 @@ class CState;
 class CAmbientSoundMgr;
 class CGruntMgr;
 class CStatsMgr;
-struct CDisplayBuffers;
-class CImageSetRegistry;
+struct CPageMgr;
+class CImageSetMgr;
 
 class CGruntPaletteTable;
 class CLightMgr;

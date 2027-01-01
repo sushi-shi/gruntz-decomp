@@ -3,12 +3,7 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
-#include <DDrawMgr/DDrawWorkerList.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
@@ -92,11 +87,16 @@
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/EngStr.h>
 #include <Wap32/Object.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/TransientDrawList.h>
+#include <Wwd/VirtPage.h>
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
@@ -114,15 +114,13 @@ i32 CPlay::LoadLevelTiles(i32 force) {
         return 0;
     }
     if (!force
-        && (static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
+        && (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
                ->HasWithPrefix("ACTION")) {
         return 1;
     }
 
-    (static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
-        ->RemoveWithPrefix("ACTION", "");
-    (static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
-        ->RemoveWithPrefix("BACK", "");
+    (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))->RemoveWithPrefix("ACTION", "");
+    (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))->RemoveWithPrefix("BACK", "");
     g_resourceInstallActive = false;
 
     CRezDir* tiles = (self->m_levelResources)->GetDirFromPath("TILEZ");
@@ -181,13 +179,12 @@ i32 CPlay::LoadLevelImages(i32 force) {
         return 0;
     }
     if (!force
-        && (static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
+        && (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
                ->HasWithPrefix("LEVEL")) {
         return 1;
     }
 
-    (static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
-        ->RemoveWithPrefix("LEVEL", "_");
+    (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))->RemoveWithPrefix("LEVEL", "_");
     g_resourceInstallActive = false;
 
     CRezDir* images = (self->m_levelResources)->GetDirFromPath("IMAGEZ");
@@ -205,8 +202,7 @@ i32 CPlay::LoadGameImages(i32 force) {
     if (!self->m_world) {
         return 0;
     }
-    if ((static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
-            ->HasWithPrefix("GAME")) {
+    if ((static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))->HasWithPrefix("GAME")) {
         return 1;
     }
 
@@ -773,7 +769,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
         return 0;
     }
     g_resourceInstallActive = true;
-    if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
+    if (!(static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
              ->HasWithPrefix("GRUNTZ_NORMALGRUNT")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_NORMALGRUNT");
         if (!s) {
@@ -784,7 +780,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
             multiplayerSession->SendKeepAliveMessage();
         }
     }
-    if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
+    if (!(static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
              ->HasWithPrefix("GRUNTZ_DEATHZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_DEATHZ");
         if (!s) {
@@ -795,7 +791,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
             multiplayerSession->SendKeepAliveMessage();
         }
     }
-    if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
+    if (!(static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
              ->HasWithPrefix("GRUNTZ_ENTRANCEZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_ENTRANCEZ");
         if (!s) {
@@ -806,7 +802,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
             multiplayerSession->SendKeepAliveMessage();
         }
     }
-    if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
+    if (!(static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
              ->HasWithPrefix("GRUNTZ_EXITZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_EXITZ");
         if (!s) {
@@ -817,7 +813,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
             multiplayerSession->SendKeepAliveMessage();
         }
     }
-    if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
+    if (!(static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
              ->HasWithPrefix("GRUNTZ_GRUNTPUDDLE")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_GRUNTPUDDLE");
         if (!s) {
@@ -828,7 +824,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
             multiplayerSession->SendKeepAliveMessage();
         }
     }
-    if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
+    if (!(static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
              ->HasWithPrefix("GRUNTZ_PICKUPS")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_PICKUPS");
         if (!s) {
@@ -839,7 +835,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
             multiplayerSession->SendKeepAliveMessage();
         }
     }
-    if (!(static_cast<CImageSetRegistry*>(self->m_world->GetImageRegistry()))
+    if (!(static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
              ->HasWithPrefix("GRUNTZ_BOMBGRUNT")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_BOMBGRUNT");
         if (!s) {

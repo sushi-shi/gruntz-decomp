@@ -4,9 +4,6 @@
 
 #include <Gruntz/SplashState.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <Dsndmgr/SoundStream.h>
@@ -24,7 +21,10 @@
 #include <Gruntz/State.h>
 #include <Gruntz/View.h>
 #include <RezMgr/rezmgr.h>
+#include <Wap/Wap.h>
 #include <Wap32/GameApp.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 
 #include <ddraw.h>
 

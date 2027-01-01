@@ -5,7 +5,6 @@
 #include <Gruntz/Demo.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <Gruntz/DemoMoverState.h>
@@ -37,6 +36,7 @@
 #include <Io/FileMem.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
+#include <Wap/Wap.h>
 #include <Wwd/LogicRecordEvent.h>
 
 #include <fstream.h>

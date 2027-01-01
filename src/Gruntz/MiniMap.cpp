@@ -5,7 +5,6 @@
 #include <Gruntz/MiniMap.h>
 
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/PixelShift.h>
 #include <Globals.h>
@@ -28,6 +27,7 @@
 #include <Pix16.h>
 #include <RectMacros.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/VirtPage.h>
 
 #include <ddraw.h>
 

@@ -6,7 +6,6 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/ResolveNode.h>
 #include <Gruntz/WwdGridIter.h>
 #include <Image/CImage.h>
 #include <Ints.h>
@@ -14,6 +13,7 @@
 #include <Wap32/WapObj.h>
 #include <Wap32/WapObjInline.h>
 #include <Wwd/LogicRecordEvent.h>
+#include <Wwd/RenderState.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
 RVA(0x0015b2a0, 0xb)

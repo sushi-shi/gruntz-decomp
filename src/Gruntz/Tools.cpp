@@ -5,11 +5,6 @@
 #include <Gruntz/Tools.h>
 
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
-#include <DDrawMgr/DDrawWorkerList.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
 #include <Font/Font.h>
@@ -26,7 +21,12 @@
 #include <Ints.h>
 #include <RectMacros.h>
 #include <RegMgr/RegMgr.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/TransientDrawList.h>
+#include <Wwd/VirtPage.h>
 
 #include <stddef.h>
 #include <string.h>

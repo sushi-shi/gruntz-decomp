@@ -3,8 +3,8 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Gruntz/GameRegistry.h>
 #include <Image/ImageSet.h>
+#include <Wap/Wap.h>
 
 #endif // GRUNTZ_SBICONFIG_H

@@ -9,10 +9,10 @@ It is an evidence generator, not a substitute for reconstruction.
 Two bounded modes are supported:
 
 ```sh
-gruntz permute state --source src/Gruntz/GameLevel.cpp --rva 0x160450 \
+gruntz permute state --source src/Wwd/GameLevel.cpp --rva 0x160450 \
   --trials 60 --jobs 4 --state-summary /tmp/probe-head-states.json
 
-gruntz permute variants src/Gruntz/GameLevel.cpp 0x160450 \
+gruntz permute variants src/Wwd/GameLevel.cpp 0x160450 \
   --axes-from /tmp/probe-head-axes.json --min-depth 0 --max-depth 2 \
   --state-trials 32 --state-insertion target --jobs 4 \
   --wall-time-seconds 900 -o /tmp/probe-head-manifest.json --run

@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/HealthGlyph.h>
 #include <Gruntz/LogicTypeId.h>
@@ -13,6 +12,7 @@
 #include <Gruntz/StatusSampleMode.h>
 #include <Image/CImage.h>
 #include <Ints.h>
+#include <Wap/Wap.h>
 
 #include <stddef.h>
 

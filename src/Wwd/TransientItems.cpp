@@ -2,13 +2,14 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawPlacedWorker.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
+#include <Wwd/TransientItems.h>
+
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Image/CImage.h>
+#include <Wap/Wap.h>
+#include <Wwd/VirtPage.h>
 
 RVA(0x00165fa0, 0x93)
 void CTransientPixel::Render(CVirtPage* backBuffer, CVirtPage* overlay) {

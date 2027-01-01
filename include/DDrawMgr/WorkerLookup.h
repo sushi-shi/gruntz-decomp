@@ -1,10 +1,10 @@
 #ifndef DDRAWMGR_WORKERLOOKUP_H
 #define DDRAWMGR_WORKERLOOKUP_H
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorker.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 
 inline CImageSet* CWap::FindImageSet(LPCTSTR name) {
     return MapFind<CImageSet>(m_imageRegistry->m_imageSetsByName, name);

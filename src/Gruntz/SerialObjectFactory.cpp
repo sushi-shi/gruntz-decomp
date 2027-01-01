@@ -4,7 +4,7 @@
 
 #include <Gruntz/SerialObjectFactory.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <Wap/Wap.h>
 #include <Enums.h>
 #include <Gruntz/ActionArea.h>
 #include <Gruntz/GameRegistry.h>

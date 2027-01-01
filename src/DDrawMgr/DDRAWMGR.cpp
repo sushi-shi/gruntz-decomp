@@ -8,7 +8,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DirPal.h>
@@ -16,6 +15,7 @@
 #include <DDrawMgr/PixelShift.h>
 #include <Image/Image.h>
 #include <SafeDelete.h>
+#include <Wap/Wap.h>
 
 #include <d3d.h>
 #include <ddraw.h>

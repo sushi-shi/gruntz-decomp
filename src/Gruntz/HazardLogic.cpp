@@ -38,7 +38,6 @@
 #include <Gruntz/PathHazard.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/RainCloud.h>
-#include <Gruntz/ResolveNodeInline.h>
 #include <Gruntz/RollingBall.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
@@ -60,6 +59,7 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/RenderStateInline.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

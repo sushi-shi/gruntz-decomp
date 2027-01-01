@@ -4,8 +4,6 @@
 
 #include <Gruntz/InitLevel.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <Enums.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/LevelArea.h>
@@ -16,6 +14,8 @@
 #include <Image/CImage.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 
 #include <stdio.h>
 #include <string.h>

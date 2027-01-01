@@ -3,8 +3,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
@@ -22,6 +20,8 @@
 #include <Image/CImageShade.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 
 GZ_ENUM_CONST_BEGIN(WellGooFrame)
     WELL_GOO_FRAME_BOTTOM = 2,

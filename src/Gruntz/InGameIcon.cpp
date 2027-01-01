@@ -36,7 +36,6 @@
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/ResolveNodeInline.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SerialRefLookup.h>
@@ -56,6 +55,7 @@
 #include <Utils/MapTyped.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/LogicRecordEvent.h>
+#include <Wwd/RenderStateInline.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

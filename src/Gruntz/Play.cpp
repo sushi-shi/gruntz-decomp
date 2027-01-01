@@ -5,13 +5,8 @@
 #include <Gruntz/Play.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorker.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
-#include <DDrawMgr/DDrawWorkerList.h>
-#include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DDSurfaceCaps.h>
 #include <DDrawMgr/DirectDrawMgr.h>
@@ -121,11 +116,16 @@
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
+#include <Wap/ImageSetMgr.h>
+#include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/EngStr.h>
 #include <Wap32/Object.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/TransientDrawList.h>
+#include <Wwd/VirtPage.h>
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdObjMgrInline.h>

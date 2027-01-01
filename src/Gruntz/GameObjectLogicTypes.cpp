@@ -4,11 +4,11 @@
 
 #include <Gruntz/GameObjectLogicTypes.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/LogicMgr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/ObjTypeRegistrars.h>
 #include <Gruntz/StaticHazard.h>
+#include <Wap/Wap.h>
 
 RVA(0x0000a3b0, 0x6e2)
 void RegisterGameObjectLogicTypes(CWap* ctx) {

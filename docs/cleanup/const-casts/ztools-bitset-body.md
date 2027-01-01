@@ -27,7 +27,7 @@ records the source revision and blob under `hs-bitset-body`.
   `memcpy`'s const input.
 - [Bit lookup](../../../include/ZTools/BitSet.h) reads a word. Adding a bit
   writes to the receiving set, either inline or through `extend`.
-- [Set union](../../../src/Utils/BitArray.cpp) reads the other set through
+- [Set union](../../../src/ZTools/BitArray.cpp) reads the other set through
   a `const u32*` and updates the receiving set.
 
 Writing through this pointer into the inline storage of a const object

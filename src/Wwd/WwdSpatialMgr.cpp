@@ -4,13 +4,13 @@
 
 #include <Wwd/WwdSpatialMgr.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/WwdGameObject.h>
 #include <Gruntz/WwdGrid.h>
 #include <Gruntz/WwdGridIter.h>
 #include <RectMacros.h>
 #include <SafeDelete.h>
+#include <Wap/Wap.h>
 #include <Wap32/Object.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/WwdGridShell.h>

@@ -4,9 +4,6 @@
 
 #include <Gruntz/TriggerMgr.h>
 
-#include <DDrawMgr/DDrawSubMgrPages.h>
-#include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Gruntz/FontConfig.h>
 #include <Gruntz/FrameClock.h>
@@ -21,7 +18,10 @@
 #include <Gruntz/TileTriggerLogicInline.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Io/FileMem.h>
+#include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
 #include <new>
