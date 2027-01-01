@@ -3169,6 +3169,8 @@ i32 CGrunt::UsingScroll() {
     return 0;
 }
 
+// @early-stop
+// The object and the key of the second SetSortKey stand in each other's register.
 RVA(0x000692f0, 0x850)
 i32 CGrunt::SetFreeze() {
     if (m_entranceCommitted == false) {
@@ -3212,8 +3214,8 @@ i32 CGrunt::SetFreeze() {
     SwitchAnimationByName("GRUNTZ_DEATHZ_FREEZE", false);
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
     APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FREEZE", frame);
-    m_freezeUnfrozen = false;
     m_freezeDelayDone = true;
+    m_freezeUnfrozen = false;
     return 0;
 }
 
