@@ -23,7 +23,8 @@ checks folded into one tier module:
     gruntz verify link-tier --census    # the section table only
     gruntz verify link-tier --segments  # per-segment report against retail:
                                         # symbols, order, content (exit 0);
-                                        # --tsv DIR writes the detailed rows
+                                        # --tsv DIR writes the detailed rows,
+                                        # --exact reads the exact link's image
                                         # (gruntz.verify.link_segments)
 """
 
@@ -269,6 +270,8 @@ def main(argv=None) -> int:
     ap.add_argument("--segments", action="store_true",
                     help="print the per-segment comparison (symbol accounting,"
                          " order, content) and stop; a report, exit 0")
+    ap.add_argument("--exact", action="store_true",
+                    help="with --segments: the image of `gruntz link --exact`")
     ap.add_argument("--tsv", metavar="DIR",
                     help="with --segments: also write the detailed rows to DIR")
     ap.add_argument("--top", type=int, metavar="N",
@@ -278,9 +281,10 @@ def main(argv=None) -> int:
         from gruntz.verify import link_segments
         return link_segments.main(
             (["--tsv", a.tsv] if a.tsv else [])
-            + (["--top", str(a.top)] if a.top else []))
-    if a.tsv or a.top:
-        ap.error("--tsv and --top belong to --segments")
+            + (["--top", str(a.top)] if a.top else [])
+            + (["--exact"] if a.exact else []))
+    if a.tsv or a.top or a.exact:
+        ap.error("--tsv, --top and --exact belong to --segments")
     if a.census:
         print(f"{'section':<10} {'retail':>10} {'candidate':>10} {'delta':>9}")
         for n, r, c in census():

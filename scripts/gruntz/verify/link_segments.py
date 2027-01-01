@@ -3,6 +3,8 @@ is from retail, and why.
 
     gruntz verify link-tier --segments             # the report (exit 0)
     gruntz verify link-tier --segments --tsv DIR   # plus the detailed rows
+    gruntz verify link-tier --segments --exact     # the same of the image of
+                                                   # `gruntz link --exact`
 
 Per-function scores are per object file. This report compares the two LINKED
 images segment by segment (`.text`, `.rdata`, `.data`, the zero-filled `.bss`
@@ -441,9 +443,21 @@ def _extent(ritem: Item, citem: Item) -> tuple[int, int, int]:
     item of unknown size is compared over the candidate's own extent; when
     neither is known, over the shorter footprint."""
     csize = citem.size or citem.foot
+    if citem.segment == ".text" and 0 < citem.foot < csize:
+        # a library object names only some of the functions in its one code
+        # section: what the map places inside this extent is another item
+        csize = citem.foot
     rsize = ritem.size or (csize if citem.size or ritem.foot <= 1
                            else ritem.foot)
     return rsize, csize, min(rsize, csize)
+
+
+def cut_fields(r_rva: int, c_rva: int, length: int, retail: Side, cand: Side
+               ) -> set[int]:
+    """Offsets of the fields the end of a comparison cuts through."""
+    tail = max(length - 3, 0)
+    return {tail + site for side, rva in ((retail, r_rva), (cand, c_rva))
+            for site in sites_within(side.sites, rva + tail, rva + length + 3)}
 
 
 def judge(ritem: Item, retail: Side, cand: Side) -> None:
@@ -457,7 +471,10 @@ def judge(ritem: Item, retail: Side, cand: Side) -> None:
             ritem.segment in STORAGE and citem.segment in STORAGE):
         verdict = "segment"
     elif zero:
-        if ritem.size and citem.size and not rsize <= csize < rsize + 16:
+        # room behind a variable is no part of it: what retail's footprint
+        # holds is not too long
+        if ritem.size and citem.size and not rsize <= csize < max(
+                rsize + 16, ritem.foot + 1):
             verdict = "size"
     else:
         got = _fields(ritem.rva, citem, length, retail, cand)
@@ -465,7 +482,8 @@ def judge(ritem: Item, retail: Side, cand: Side) -> None:
             verdict = "unreadable"
         else:
             rb, cb, rs, cs, rel = got
-            first = compare_bytes(rb, cb, set(rs) | set(cs) | set(rel))
+            first = compare_bytes(rb, cb, set(rs) | set(cs) | set(rel) | cut_fields(
+                ritem.rva, citem.rva, length, retail, cand))
             if first >= 0:
                 verdict = "bytes"
             elif rs != cs:
@@ -2248,14 +2266,26 @@ def main(argv=None) -> int:
     ap.add_argument("--exe", type=Path,
                     help="candidate image (default build/exe/GRUNTZ.candidate.EXE;"
                          " its map is the same path with .map)")
+    ap.add_argument("--exact", action="store_true",
+                    help="the image of `gruntz link --exact`, whose objects "
+                         "were told config/exact/link-marks.tsv")
     a = ap.parse_args(argv)
-    exe = a.exe or BUILD / "exe/GRUNTZ.candidate.EXE"
+    exe = a.exe or BUILD / f"exe/GRUNTZ.{'exact' if a.exact else 'candidate'}.EXE"
     if not exe.is_file() or not exe.with_suffix(".map").is_file():
         print(f"link-segments: no candidate image and map at {exe} - run "
-              f"`gruntz link` first", file=sys.stderr)
+              f"`gruntz link{' --exact' if a.exact else ''}` first",
+              file=sys.stderr)
         return 0
-    comp = load(exe)
+    comp = load(exe, exact=a.exact)
+    told = ""
+    if a.exact:
+        from gruntz.exact import apply
+        told = apply.told_last()
+        told = f"with {told} told" if told else ""
+    from gruntz.verify import link_distance
     print("\n".join(report(comp, a.top)))
+    print()
+    print("\n".join(link_distance.report(comp, told)))
     if a.tsv:
         made = write_tsv(comp, a.tsv)
         print(f"\nwrote {len(made)} tables to {a.tsv}/: "

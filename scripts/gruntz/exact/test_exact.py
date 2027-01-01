@@ -18,8 +18,8 @@ from gruntz.exact.copy import ObjectCopy
 from gruntz.exact.sections import Move
 from gruntz.exact.table import BSS, EVERY, ORDER, THUNK, Mark
 from gruntz.exact.variables import Told, Variable
-from gruntz.verify import thunk_order
-from gruntz.verify.test_link_segments import coff
+from gruntz.verify import link_segments, thunk_order
+from gruntz.verify.test_link_segments import coff, compared
 
 CODE, DATA, BSS_ = 0x60501020, 0xC0301040, 0xC0400080
 FOLLOWS = 0x60501020
@@ -395,6 +395,19 @@ class Table(unittest.TestCase):
                 self.assertEqual((out / "u.obj").read_bytes(), sample())
             finally:
                 apply.TOLD = told
+
+
+class Distance(unittest.TestCase):
+    def test_the_two_readings_of_a_comparison(self):
+        from gruntz.verify import link_distance
+        comp = compared()
+        rows = {row.segment: row for row in link_distance.measure(comp)}
+        self.assertEqual(set(rows), {"headers", *link_segments.SEGMENTS})
+        self.assertEqual(rows[".text"].thing["unmatched"], 0)
+        self.assertEqual(link_distance.unmatched(comp), 0)
+        self.assertGreater(sum(rows[".text"].place.values()), 0)
+        last = link_distance.report(comp, "with 3 rows told")
+        self.assertIn("with 3 rows told: byte for byte", last[-2])
 
 
 if __name__ == "__main__":

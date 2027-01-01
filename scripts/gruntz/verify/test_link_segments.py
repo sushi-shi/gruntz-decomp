@@ -237,6 +237,24 @@ class Masking(unittest.TestCase):
         self.assertFalse(ll.masked_equal(a, b, [(2, 3)]))
 
 
+    def test_a_function_ends_where_the_next_item_begins(self):
+        # a library's one code section names few of its functions
+        retail = ls.Item(0x1040, 0, ("f",), "f", foot=0x20)
+        ours = ls.Item(0x1060, 0x200, ("f",), "f", foot=0x20, segment=".text")
+        self.assertEqual(ls._extent(retail, ours), (0x20, 0x20, 0x20))
+        datum = ls.Item(0x3000, 0x200, ("d",), "d", foot=0x20, segment=".data")
+        self.assertEqual(ls._extent(ls.Item(0x3000, 0, (), "d", foot=0x20),
+                                    datum)[1], 0x200)
+
+    def test_a_field_cut_by_the_end_of_a_comparison_is_a_hole(self):
+        side = ls.Side(FakePe([(".text", 0x1000, bytes(64), 64)]), [],
+                       sites=[0x100D], thunks={})
+        other = ls.Side(FakePe([(".text", 0x1000, bytes(64), 64)]), [],
+                        sites=[0x1008], thunks={})
+        self.assertEqual(ls.cut_fields(0x1000, 0x1000, 15, side, other), {13})
+        self.assertEqual(ls.cut_fields(0x1000, 0x1000, 32, side, other), set())
+
+
 class Order(unittest.TestCase):
     def test_longest_increasing_subsequence(self):
         self.assertEqual(ls.lis_indices([]), [])
