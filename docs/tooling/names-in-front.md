@@ -24,6 +24,7 @@ gruntz build                                   # first, so that the scores are t
 gruntz names-in-front --write                  # the table made again
 gruntz names-in-front --write --units-from F   # only the rows of the units listed in file F
 gruntz names-in-front --write bitarray         # only this unit's rows
+gruntz names-in-front --refresh                # after a change of headers: only what stopped fitting
 gruntz names-in-front                          # is each row right, and needed? rc 1 if not
 gruntz names-in-front bitarray                 # what the counts do to each function below 100
 gruntz names-in-front bitarray --counts 24-40  # its score with so many names more
@@ -36,23 +37,25 @@ gruntz names-in-front --prove bitarray         # the told compiler against the p
 functions of a unit are searched together, since what one is told changes no
 other, and each is compared with retail as `gruntz match` does:
 
-1. each count alone: the next 512, and one count out of each of the 127
+1. the next 2,048 numbers of names in front of everything. Such a number moves
+   all names of a function, as missing names in the headers would. A function
+   that one of them makes exact is done;
+2. each count alone: the next 512, and one count out of each of the 127
    further windows of 512, which together are the 65,536 values that the sixteen
    bits of a hash have;
-2. while none is exact, the whole of each window that gave other code, and every
+3. while none is exact, the whole of each window that gave other code, and every
    count at which key 65,536 falls between two names of the function; then the two
    counts together, each code of the one with each of the other;
-3. while none is exact, both counts moved by the same number, as real names in
+4. while none is exact, both counts moved by the same number, as real names in
    front of the function move them;
-4. while none is exact, the names in front: their keys, all moved together by -256
+5. while none is exact, the names in front: their keys, all moved together by -256
    to 255 and into the other windows, alone and with the two counts;
-5. around an exact place, the whole window of each kind. The told count is the
-   middle of its run;
-6. in a unit that is told several numbers, the next 8,192 numbers of names in
-   front of everything, for the fewest of them that make the functions exact.
+6. for a function that is exact somewhere, the numbers of step 1 up to 8,192. If
+   none fits, the whole window of each kind around the exact place. The told
+   count is the middle of its run.
 
 **What "no count" means.** A function that the findings call never exact, or
-changed by no count, went through steps 1 to 4. So for each of the two counts
+changed by no count, went through steps 1 to 5. So for each of the two counts
 alone, for both moved together and for the names in front, every window of the
 65,536 values was entered, and searched whole where it gave other code than ours.
 A told count may have any of these values; there is no limit at 511. Not tried
@@ -62,8 +65,16 @@ Of each different code that comes out, the one comparison with retail is that
 of `gruntz match`; of more than 48 codes of one function, the 48 that differ
 from retail in the fewest bytes get it.
 
-Then it builds the units whose rows changed. A row that still makes its
-function exact stays as it is.
+Then it builds the units whose rows changed.
+
+`--refresh` is for a tree in which a header or the prelude changed, or functions
+were renamed. It checks every row and drops those whose function is exact
+without one. Then it searches only the units with a row that is not exact any
+more, or with a function that has left exact (MAX 100, and below it now). A
+told count is an absolute number, and a verdict of a search is about all its
+values, so both outlive most changes in front of a function. A unit whose own
+source file changed since its search is searched again. Use `--write` after work
+on functions that were below 100 before.
 
 - **It says what it does.** One line as a unit begins, one for each round of
   trials with its size, one every 20 seconds within a round, and the unit's
@@ -91,7 +102,7 @@ by its address in the bank. It writes nothing.
 `--findings` sorts every function below 100 by its best banked score (is it
 proven by a count, or brought back by one), and into those that are exact with a
 count, those that change and are never exact, and those that no count changes,
-in [names-in-front-findings.md](../todos/names-in-front-findings.md).
+and lists the numbers of names that are missing in front, unit by unit, in [names-in-front-findings.md](../todos/names-in-front-findings.md).
 
 ## The table
 
@@ -126,22 +137,27 @@ function's own text.
 
 **As few numbers as will do.** Each told number is a forced decision. Names that
 are missing in front of a unit move the keys of everything behind them by as
-much. So where the same move makes several functions of a unit exact, the table
-tells it once: the function that is compiled first has it as its `names`, and
-all of them have the address of that one in `together`. All keys of these
-functions, of own, made and header names, then count as much higher as that
-number is above our own. A single function that would be told two or more numbers
-has such a row too if one move does for it. Functions of the unit that are not in
-a group are compiled as the plain compiler compiles them. The search looks for
-the move that fits the most functions, then for the next; a function that is left
-over keeps a row of its own. A number that explains several functions is a hint
-about the original's headers, a number for one is not. The check, the end of a
-build, `gruntz verify status` and the README say how many functions are exact
-only by the table, and by how many numbers.
+much. So where such a move makes a function exact, that is what the table tells:
+the function has the number as its `names` and its own address in `together`, and
+all its keys, of own, made and header names, count as much higher as that number
+is above our own. Where one move does for several functions of a unit, it is told
+once: the function that is compiled first has the number, and the others have its
+address in `together`. The search looks for the move that fits the most functions
+of a unit, then for the next. Among the moves that do as well it takes one that
+fits other units too. Functions without a row are compiled as the plain compiler
+compiles them, and a function that no such move makes exact has a row with the
+counts that it needs, each told by itself.
 
-A group is less steady than a row of its own: when a function in front of a
-member gets or loses names, that member moves against the first one. Then the
-check names it, and `--write UNIT` finds the numbers again.
+The command ends with the different numbers of the tree: so many names more in
+front, and the units in which they make functions exact. A number that fits many
+units is a hint about the headers that these have in common, and a number for one
+function is not. The check, the end of a build, `gruntz verify status` and the
+README say how many functions are exact only by the table, and by how many told
+numbers.
+
+When a function between two members of a group gets or loses names, the one
+moves against the other. Then the check names it, and `--refresh` finds the
+numbers again.
 
 **Names of headers.** Some functions compare the key of a name that is declared in
 front of them, such as a global, with that of another or with one of their own.
@@ -157,9 +173,9 @@ exact has the told keys.
 
 `gruntz match UNIT` says for a unit with rows how many functions are exact only
 by the table, and names them. The end of `gruntz build` has the sum. Both say
-when a function with a row is not exact: run `--write UNIT` again. That also
-follows a rename, which leaves the row with the old name and the compiler with
-nothing to tell.
+when a function with a row is not exact: run `--refresh`, or `--write UNIT` for
+your own unit. Both also follow a rename by the function's address; until then
+the row has the old name and the compiler nothing to tell.
 
 ## What is told, and how
 

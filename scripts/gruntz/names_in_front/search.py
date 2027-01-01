@@ -10,24 +10,25 @@ looks at the low 16 bits of a key: the lowest against each other, the rest
 against the keys of other names (docs/vc5/names-in-front.md). So 512 counts in
 a row are a window, and there are 128.
 
-    1  each of the two counts alone: every one of our window, and one of every
+    1  so many names more in front of everything, each number below UNIFORM[0].
+       Such a number moves every name of a function, as missing names would. A
+       function that one makes exact is done. The number is told once for all
+       functions of the unit that it makes exact (`groups`), and the same one in
+       as many units as it fits (`levelled`)
+    2  each of the two counts alone: every one of our window, and one of every
        other
-    2  nothing exact yet: the whole of each window that gave other code, and each
+    3  nothing exact yet: the whole of each window that gave other code, and each
        count with which key 65,536 falls between two names of the function; then
        every code that one count gives with every code that the other gives
-    3  nothing exact yet: the two counts moved together, as names in front of
+    4  nothing exact yet: the two counts moved together, as names in front of
        the function move them, again with the whole windows that give other code
-    4  nothing exact yet: the same with the names in front, alone and together
+    5  nothing exact yet: the same with the names in front, alone and together
        with the two counts, then every code of each of the three
-    5  an exact point: the whole windows around it, which shows the runs and
-       lets the told counts stand in their middle
-    6  where the function looks at names in front: which ones, one by one. Each
+    6  an exact point: the numbers of step 1 up to UNIFORM[1]. If none fits, the
+       whole windows around the point, which shows the runs and lets the told
+       counts stand in their middle
+    7  where the function looks at names in front: which ones, one by one. Each
        that matters is told its key
-    7  for the functions that are exact somewhere: the next UNIFORM numbers of
-       names in front of everything. Such a number moves every name of a
-       function as missing names would, so it is told where there is one, once
-       for all functions of the unit that it makes exact (`groups`), and the same
-       one in as many units as it fits (`levelled`)
 
 Names of headers have no count of their own: they stand anywhere in front of
 the function, each at its distance. The search moves them all together, a row
@@ -57,8 +58,8 @@ FAR = [PERIOD * number for number in range(1, WINDOWS)]
 #: So far is the key of one name moved, to see whether it matters: to other
 #: values of each of its bits.
 MOVES = [sign * (1 << bit) for bit in range(13) for sign in (1, -1)]
-#: So many numbers of names in front of everything are tried; the second as well
-#: if none of the first fits all functions of the unit.
+#: So many numbers of names in front of everything are tried for every function,
+#: and for one that is exact with other counts.
 UNIFORM = (2048, 8192)
 #: At most so many compiles for it.
 UNIFORM_COMPILES = 512
@@ -103,7 +104,7 @@ class Function:
     scores: dict[str, float] = field(default_factory=dict)      # digest -> percent
     apart: dict[str, int] = field(default_factory=dict)         # digest -> bytes unlike retail's
     #: The names in front that matter at `final`, with their keys; None until
-    #: step 5 has looked.
+    #: step 7 has looked.
     headers: tuple[tuple[str, int], ...] | None = None
     sayable: bool = True        # whether these keys give the code of `final`
     #: Where the names of the next function begin, of each kind: between `count`
@@ -111,8 +112,10 @@ class Function:
     ends: tuple[int, int] = (0, 0)
     #: How many pairs of its operands a name orders, and temporaries alone.
     orders: tuple[int, int] | None = None
-    #: The moves of every name together that make it exact, as far as they were tried.
-    uniform: list[table.Run] | None = None
+    #: The moves of every name together that make it exact, of those below
+    #: `reach`.
+    uniform: list[table.Run] = field(default_factory=list)
+    reach: int = 0
     #: Its score today, where the search is older than what stands in front of it.
     now: float | None = None
     #: The move of the names in front that the functions of the unit agree on.
@@ -123,6 +126,23 @@ class Function:
         """What can be told. A function without a name of its own has no count
         in front."""
         return (NAMES, MADE) if self.count.names else (MADE,)
+
+    @property
+    def fitting(self) -> frozenset[int]:
+        """The numbers of names more in front of everything that make it exact."""
+        return frozenset(move for first, last in self.uniform
+                         for move in range(first, last + 1)) - {0}
+
+    def solved(self) -> bool:
+        """Whether a row makes it exact, if the row can be said."""
+        return bool(self.fitting) or self.settled() is not None
+
+    def done(self) -> bool:
+        """Whether a search has nothing left to do for it beside `wanted`."""
+        if self.fitting:
+            return True
+        tried = self.reach >= UNIFORM[self.settled() is not None] or not self.count.names
+        return tried and self.headers is not None and (self.solved() or self.orders is not None)
 
     def told(self, point: Point) -> Count:
         return Count(self.count.names and self.count.names + point[NAMES],
@@ -240,6 +260,8 @@ class Function:
     def wanted(self) -> list[Point]:
         """The points to try next; none when nothing is left to learn from the
         codes compared so far."""
+        if self.fitting:
+            return []
         if points := self._base():
             return points
         if self.unscored():
@@ -265,14 +287,18 @@ class Function:
 
     def final(self) -> Point:
         """The point to tell, or the one with the best score."""
+        if self.fitting:
+            return (table.middle(table.longest(self.fitting)),) * 3
         return self.settled() or self.best()[1]
 
     def changes(self) -> bool:
         """Whether any count gives other code than ours."""
-        return len(set(self.points.values())) > 1
+        return bool(self.fitting) or len(set(self.points.values())) > 1
 
     def best(self) -> tuple[float, Point]:
         """The best score, and the point nearest to ours that gives it."""
+        if self.fitting:
+            return EXACT, self.final()
         scores = {point: self.scores.get(digest, 0.0) for point, digest in self.points.items()}
         most = max(scores.values())
         return most, min((point for point, score in scores.items() if score >= most - table.EPS),
@@ -292,12 +318,19 @@ def agree(functions: dict[str, Function]) -> None:
 
 def counts_of(function: Function) -> Count:
     """What gives the function its best code: exact, or the best score."""
+    if function.fitting:
+        return Count(shift=function.final()[NAMES])
     return function.told(function.final())._replace(headers=function.headers or (), shift=0)
 
 
 def row(rva: int, unit: str, name: str, function: Function) -> table.Row | None:
     """What the table says for the function; None when it needs no row or none
     helps."""
+    if function.fitting and function.without() < EXACT:
+        first, last = table.longest(function.fitting)
+        ours = function.count.names
+        return table.Row(rva, unit, name, Count(ours + table.middle((first, last))),
+                         (ours + first, ours + last), None, function.without(), rva)
     point = function.settled()
     if point is None or function.without() >= EXACT or not function.sayable:
         return None
@@ -318,9 +351,7 @@ Group = tuple[tuple[str, ...], frozenset[int]]      # functions, the moves that 
 def groups(functions: dict[str, Function]) -> list[Group]:
     """The functions with a move that makes them exact, by as few moves as will
     do: again and again the one that fits the most of them."""
-    left, found = {name: frozenset(move for first, last in function.uniform or []
-                                   for move in range(first, last + 1)) - {0}
-                   for name, function in functions.items() if function.count.names}, []
+    left, found = {name: function.fitting for name, function in functions.items()}, []
     while left := {name: moves for name, moves in left.items() if moves}:
         fits = Counter(move for moves in left.values() for move in moves)
         most, sets = max(fits.values()), {}
@@ -372,12 +403,6 @@ def grouped(rows: list[table.Row], functions: dict[str, Function], unit_groups: 
 # --------------------------------------------------------------------------- #
 # the run over a unit
 # --------------------------------------------------------------------------- #
-def to_group(functions: dict[str, Function]) -> list[str]:
-    """The functions for which a number of names in front of everything is
-    looked for: those with a row."""
-    return [name for name, function in functions.items() if row(0, "", name, function)]
-
-
 def ends(counts: dict[str, Count], name: str) -> tuple[int, int]:
     """Where the next function's names begin, of each kind."""
     own = counts[name]
@@ -393,10 +418,12 @@ class Search:
     """Units tried with other counts. What is found is saved as it comes in
     build/told/trial/<unit>.json: a search that is stopped goes on from there,
     as long as the unit's source, headers, flags and retail object are the
-    same. `tell` gets a line for each round of trials as it begins."""
+    same. `tell` gets a line for each round of trials as it begins. With `keep`
+    a function that no count made exact is not searched again as long as the
+    unit's source is the same (`verdicts`)."""
 
-    def __init__(self, jobs: int, tell=lambda line: None):
-        self.jobs, self.tell = jobs, tell
+    def __init__(self, jobs: int, tell=lambda line: None, keep: bool = False):
+        self.jobs, self.tell, self.keep = jobs, tell, keep
         self.pool: ProcessPoolExecutor | None = None
 
     def __enter__(self) -> "Search":
@@ -413,61 +440,59 @@ class Search:
         key = trial.key(unit)
         functions = loaded(trial.saved(unit), key)
         if functions is not None and all(any(f.ends) for f in functions.values()) \
-                and not self._next(functions, more) and not (
-                more is None and (any(f.headers is None or not (f.settled() or f.orders)
-                                      for f in functions.values())
-                                  or any(functions[name].uniform is None
-                                         for name in to_group(functions)))):
+                and not self._next(functions, more) \
+                and (more is not None or all(f.done() for f in functions.values())):
             return functions
         with trial.front(unit) as front:
             if functions is None:
                 functions = self._begin(front)
+                if self.keep:
+                    known = verdicts(unit)
+                    functions.update({name: known[name] for name in functions if name in known})
             for name, function in functions.items():
-                function.ends = ends(front.counts, name)
+                if function.count == front.counts[name] or not any(function.ends):
+                    function.ends = ends(front.counts, name)
             self._singles(front, functions)
+            if more is None:
+                self._uniform(front, functions, UNIFORM[0])
             self._save(unit, key, functions)
             while points := self._next(functions, more):
                 self._try(front, functions, points)
                 self._save(unit, key, functions)
             for name, function in functions.items():
-                if more is None and function.headers is None:
+                if more is None and function.headers is None and not function.fitting:
                     function.headers, function.sayable = self._in_front(front, name, function)
             if open_ := {name: f.count for name, f in functions.items()
-                         if more is None and f.orders is None and not f.settled()}:
+                         if more is None and f.orders is None and not f.solved()}:
                 for name, found in trial.orders(front, open_).items():
                     functions[name].orders = found
             if more is None:
-                self._uniform(front, {name: functions[name] for name in to_group(functions)
-                                      if functions[name].uniform is None})
+                self._uniform(front, {name: f for name, f in functions.items() if f.settled()},
+                              UNIFORM[1])
             self._save(unit, key, functions)
         return functions
 
-    def _uniform(self, front, functions: dict[str, Function]) -> None:
-        """Step 7. A code that was not met before is compared when it has
+    def _uniform(self, front, functions: dict[str, Function], end: int) -> None:
+        """Step 1: every number below `end`, for the functions that no smaller
+        one makes exact. A code that was not met before is compared when it has
         retail's bytes: the names that they refer to can still be others. A
         function of which few copies fit into a compile gets fewer numbers."""
-        for first, last in zip((0, *UNIFORM), UNIFORM):
-            self._uniform_between(front, functions, first, last)
-            if not functions or frozenset.intersection(*(
-                    frozenset(move for run in function.uniform or []
-                              for move in range(run[0], run[1] + 1)) - {0}
-                    for function in functions.values())):
-                break
-
-    def _uniform_between(self, front, functions: dict[str, Function], start: int, end: int) -> None:
         from gruntz.names_in_front import trial
+        functions = {name: function for name, function in functions.items()
+                     if function.count.names and not function.fitting and function.reach < end}
         def moved(name: str, moves) -> list[Count]:
             return [functions[name].told((n, n, n)) for n in moves]
         size = {name: front.copies[name] for name in functions}
-        reach = {name: max(0, min(end, UNIFORM_COMPILES * size[name]) - start) for name in functions}
-        rounds = [{name: range(start + at * size[name], start + min((at + 1) * size[name], reach[name]))
-                   for name in functions if at * size[name] < reach[name]}
-                  for at in range(max((-(-reach[name] // size[name]) for name in functions),
+        todo = {name: range(function.reach, max(function.reach, min(end, UNIFORM_COMPILES * size[name])))
+                for name, function in functions.items()}
+        rounds = [{name: part for name in functions
+                   if (part := todo[name][at * size[name]:(at + 1) * size[name]])}
+                  for at in range(max((-(-len(todo[name]) // size[name]) for name in functions),
                                       default=0))]
         tasks = [(front, {name: moved(name, moves) for name, moves in round_.items()})
                  for round_ in rounds]
         if tasks:
-            self._say(front, tasks, sum(reach.values()), "numbers in front of everything tried",
+            self._say(front, tasks, sum(map(len, todo.values())), "numbers in front of everything tried",
                       len(functions))
         codes: dict[str, dict[str, list[int]]] = {name: {} for name in functions}
         for round_, made in zip(rounds, self._map(front, trial.digests, tasks)):
@@ -482,13 +507,13 @@ class Search:
                 for name, digest in new])):
             functions[name].scores[digest] = scores.get(name, 0.0)
         for name, function in functions.items():
-            known = {move for run in function.uniform or [] for move in range(run[0], run[1] + 1)}
-            function.uniform = table.runs(known.union(
+            function.uniform = table.runs(
                 move for digest, moves in codes[name].items()
-                if function.scores.get(digest, 0.0) >= EXACT for move in moves))
+                if function.scores.get(digest, 0.0) >= EXACT for move in moves)
+            function.reach = end
 
     def _in_front(self, front, name: str, function: Function) -> tuple[tuple, bool]:
-        """Step 5: the names in front that the function looks at and that matter
+        """Step 7: the names in front that the function looks at and that matter
         at its final point, with their keys there; whether telling these keys
         gives the code that moving all names gave."""
         from gruntz.names_in_front import trial
@@ -618,9 +643,21 @@ class Search:
         trial.save(unit, {"key": key, "source": trial.source(unit), "functions": {
             name: {"count": [f.count.names, f.count.made], "scores": f.scores, "apart": f.apart, "headers": f.headers,
                    "sayable": f.sayable, "ends": f.ends, "orders": f.orders,
-                   "uniform": f.uniform,
+                   "uniform": f.uniform, "reach": f.reach,
                    "points": [[*point, digest] for point, digest in sorted(f.points.items())]}
             for name, f in functions.items()}})
+
+
+def verdicts(unit: str) -> dict[str, Function]:
+    """The functions for which the last search found no count, if the unit's
+    source is still the one that it had. Such a verdict is about all values of
+    a count, so another number of names in front does not change it."""
+    from gruntz.names_in_front import trial
+    data = trial.saved(unit)
+    if data is None or data.get("source") != trial.source(unit):
+        return {}
+    return {name: function for name, function in loaded(data, None).items()
+            if not function.solved() and function.done()}
 
 
 def loaded(data: dict | None, key: str | None) -> dict[str, Function] | None:
@@ -631,6 +668,6 @@ def loaded(data: dict | None, key: str | None) -> dict[str, Function] | None:
                            dict(f["scores"]), dict(f["apart"]),
                            None if f["headers"] is None else tuple(map(tuple, f["headers"])),
                            f["sayable"], tuple(f.get("ends", (0, 0))),
-                           f.get("orders") and tuple(f["orders"]), uniform=f.get("uniform")
-                           and [tuple(run) for run in f["uniform"]])
+                           f.get("orders") and tuple(f["orders"]),
+                           [tuple(run) for run in f.get("uniform") or []], f.get("reach", 0))
             for name, f in data["functions"].items()}

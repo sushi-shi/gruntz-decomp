@@ -79,6 +79,8 @@ def _orders(function: search.Function) -> list[str]:
 def moved(function: search.Function) -> str:
     """How far the told counts are from ours: `names +74, made 0`."""
     point = function.final()
+    if function.fitting:
+        return f"all {point[0]:+d}"
     return ", ".join(f"{kind} {point[number]:+d}".replace("+0", "0")
                      for number, kind in enumerate(("names", "made", "headers"))
                      if function.tells(number, point))
@@ -110,7 +112,7 @@ def shared(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
                     continue
                 # the search may be older than a change of what stands in front
                 since = function.count.names - ours[unit, name]
-                moves = {move + since for first, last in function.uniform or []
+                moves = {move + since for first, last in function.uniform
                          for move in range(first, last + 1)}
                 fit = moves if fit is None else fit & moves
             runs = table.runs(move for move in fit or () if move > 0)

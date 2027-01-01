@@ -66,6 +66,8 @@ def chosen(text: str) -> list[int]:
 # what a search says
 # --------------------------------------------------------------------------- #
 def told_as(count: Count) -> str:
+    if count.shift:
+        return f"{count.shift} names more in front of everything"
     return " and ".join(part for part in (
         f"{count.names} names in front" if count.names else "",
         f"{count.made} made" if count.made else "",
@@ -77,7 +79,7 @@ def said(name: str, function: search.Function, row: table.Row | None) -> str:
     """One line for one function."""
     now = function.without()
     if row:
-        return f"{now:.2f}, 100 with {told_as(row.count)}: {name}"
+        return f"{now:.2f}, 100 with {told_as(search.counts_of(function))}: {name}"
     if not function.changes():
         return f"{now:.2f} with every count: {name}"
     best, point = function.best()
@@ -104,7 +106,7 @@ def rows_of(unit: str, functions: dict[str, search.Function], where: dict,
     made = []
     for name, function in functions.items():
         old = before.get(name)
-        if old and not old.leader and function.without() < table.EXACT \
+        if old and not (old.leader or function.fitting) and function.without() < table.EXACT \
                 and fits(function, old.count):
             made.append(old._replace(without=function.without()))
         elif new := search.row(where[unit, name], unit, name, function):
@@ -157,22 +159,10 @@ def refresh(given: list[str], jobs: int) -> int:
     asked = sorted({*(asked_units(given) if given else []),
                     *(unit for unit, kind, _name, _text in found if kind == WRONG),
                     *(row.unit for row in kept if row.leader and (row.unit, row.leader) not in leaders),
-                    *(unit for unit, name in fallen if not never(unit, name))})
+                    *(unit for unit, name in fallen if name not in search.verdicts(unit))})
     print(f"{TAG} {len(spare)} row(s) not needed any more; to search: {' '.join(asked) or 'nothing'}",
           flush=True)
-    return searched(asked, kept, before, where, ours, jobs)
-
-
-def never(unit: str, name: str) -> bool:
-    """Whether the last search found no count for the function, and the unit's
-    source is still the one that it had. Such a verdict is about all values of
-    a count, so another number of names in front does not change it."""
-    from gruntz.names_in_front import trial
-    data = trial.saved(unit)
-    if data is None or data.get("source") != trial.source(unit):
-        return False
-    function = search.loaded(data, None).get(name)
-    return function is not None and function.headers is not None and not function.settled()
+    return searched(asked, kept, before, where, ours, jobs, keep=True)
 
 
 Own = dict[tuple[str, str], int]        # (unit, function) -> the key of its first own name
@@ -220,14 +210,14 @@ def say_missing(rows: list[table.Row], ours: Own) -> None:
 
 
 def searched(asked: list[str], rows: list[table.Row], before: list[table.Row], where: dict,
-             ours: Own, jobs: int) -> int:
+             ours: Own, jobs: int, keep: bool = False) -> int:
     """Search the units, write the table with their rows and those that `rows`
     has of the others, and build what is told something else than `before`."""
     from gruntz.graph import verbs
     kept = [row for row in rows if row.unit not in asked]
     print(f"{TAG} {len(asked)} unit(s), {jobs} compiles at a time", flush=True)
     made, groups, every = {}, {}, {}
-    with search.Search(jobs, progress) as tries:
+    with search.Search(jobs, progress, keep) as tries:
         for number, unit in enumerate(asked, 1):
             print(f"{TAG} {number}/{len(asked)} {unit}", flush=True)
             functions = tries.unit(unit)
