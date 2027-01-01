@@ -1,5 +1,7 @@
 rva	unit	function	lost_max	cur	cause
 0x01d440	bootystate	?Init@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z	99.0990	99.0177	the count: header order in GruntzMgr.h
+0x021f20	chatmgr	?DrawCursor@CChatMgr@@QAEHPAUHDC__@@PAUtagRECT@@@Z	100.0000	96.1518	the count: ChatMgr.cpp reads GruntzMgr.h
+0x022810	chatmgr	?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z	96.5885	93.6406	the count: ChatMgr.cpp reads GruntzMgr.h
 0x04b370	grunt	?MoveTo@CGrunt@@QAEHUCoord@@HHHH@Z	99.3428	92.7527	the count: header order in GruntzMgr.h
 0x05f310	gruntbehavior	?Move@CGrunt@@UAEXXZ	99.9570	97.6337	the count: header order in GruntzMgr.h
 0x062110	gruntbehavior	?StartToyUseAnimation@CGrunt@@QAEHHH@Z	100.0000	98.2770	the count: header order in GruntzMgr.h

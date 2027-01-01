@@ -12,6 +12,7 @@
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntzMgr.h>
 #include <RectMacros.h>
 
 #include <string.h>
