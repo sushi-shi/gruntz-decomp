@@ -1,4 +1,4 @@
-#include <StdAfx.h>
+#include <ButeMgr/StdAfx.h>
 
 #include <rva.h>
 

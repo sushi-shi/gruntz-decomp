@@ -35,3 +35,4 @@ include/CryptMgr/CryptMgr.h	src-libs-cryptmgr-cryptmgr-h
 include/CryptMgr/blowfishinternals.h	src-libs-cryptmgr-blowfish-cpp
 include/RegMgr/StdAfx.h	src-libs-regmgr32-stdafx-h
 include/RezMgr/StdAfx.h	avp2-rezmgr-stdafx-h
+include/ButeMgr/StdAfx.h	avp2-butemgr-stdafx-h
