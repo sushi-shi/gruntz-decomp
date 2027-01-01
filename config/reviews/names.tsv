@@ -121,64 +121,79 @@ field:ComOutRef::m_asVoid	field	ComOutRef::m_asVoid	include/ComOutRef.h	0	ours		
 function:PtrOut	function	PtrOut	include/ComOutRef.h	0	ours			not judged: no retail address	dd2765b553ce	pending	
 file:BitStreamBlowfish.h	file	BitStreamBlowfish.h	include/CryptMgr/BitStreamBlowfish.h	2	ours				c0f906735b4f	pending	
 function:BitStreamBlowfishDecode	function	BitStreamBlowfishDecode	include/CryptMgr/BitStreamBlowfish.h	0	ours			not judged: no retail address	e58a936b210d	pending	
-file:Blowfish.h	file	Blowfish.h	include/CryptMgr/Blowfish.h	4	ours				8b20e0e1337f	pending	
-function:Blowfish_decipher	function	Blowfish_decipher	include/CryptMgr/Blowfish.h	1	ours			not judged: library object	054363b4ce5d	pending	
-function:Blowfish_encipher	function	Blowfish_encipher	include/CryptMgr/Blowfish.h	3	ours			not judged: library object	054363b4ce5d	pending	
-function:InitializeBlowfish	function	InitializeBlowfish	include/CryptMgr/Blowfish.h	2	ours			not judged: library object	054363b4ce5d	pending	
-file:BlowfishApi.h	file	BlowfishApi.h	include/CryptMgr/BlowfishApi.h	0	ours				70fbd55d2848	pending	
-file:BlowfishPi.h	file	BlowfishPi.h	include/CryptMgr/BlowfishPi.h	1	ours				e42d287c5bf3	pending	
-macro:BF_PI_P_INIT	macro	BF_PI_P_INIT	include/CryptMgr/BlowfishPi.h	2	ours				fd1cfd728bd8	pending	
-macro:BF_PI_S_INIT	macro	BF_PI_S_INIT	include/CryptMgr/BlowfishPi.h	2	ours				fd1cfd728bd8	pending	
-file:CryptMgr.h	file	CryptMgr.h	include/CryptMgr/CryptMgr.h	149	ours				627d00fd92c9	pending	
-class:CCryptMgr	class	CCryptMgr	include/CryptMgr/CryptMgr.h	7	lineage	crypt-authentic-family		not judged: no destructor or default constructor has a jump	9813dc2992b7	auto:lineage	
-method:CCryptMgr::Decrypt	method	CCryptMgr::Decrypt	include/CryptMgr/CryptMgr.h	2	lineage	crypt-stream-buffer-body		not judged: library object	c1cc8847d305	auto:lineage	
-method:CCryptMgr::Encrypt	method	CCryptMgr::Encrypt	include/CryptMgr/CryptMgr.h	1	lineage	crypt-stream-buffer-body		not judged: library object	c1cc8847d305	auto:lineage	
-method:CCryptMgr::SetKey	method	CCryptMgr::SetKey	include/CryptMgr/CryptMgr.h	1	ours			not judged: library object	072e3db38c16	pending	
-file:FecCrypt.h	file	FecCrypt.h	include/Crypto/FecCrypt.h	4	ours				6061f455b1fc	pending	
+file:Blowfish.h	file	Blowfish.h	include/CryptMgr/Blowfish.h	3	lineage	src-libs-cryptmgr-blowfish-h			79dece08e73d	proven	lineage src-libs-cryptmgr-blowfish-h: the surviving header, word for word
+function:Blowfish_decipher	function	Blowfish_decipher	include/CryptMgr/Blowfish.h	1	lineage	src-libs-cryptmgr-blowfish-h		not judged: library object	52e0d7e3ba99	proven	surviving blowfish.cpp and the symbols of NOLF's and AVP2's CryptMgr.lib (?Blowfish_encipher@@YAXPAK0@Z)
+function:Blowfish_encipher	function	Blowfish_encipher	include/CryptMgr/Blowfish.h	3	lineage	src-libs-cryptmgr-blowfish-h		not judged: library object	52e0d7e3ba99	proven	surviving blowfish.cpp and the symbols of NOLF's and AVP2's CryptMgr.lib (?Blowfish_encipher@@YAXPAK0@Z)
+function:InitializeBlowfish	function	InitializeBlowfish	include/CryptMgr/Blowfish.h	2	lineage	src-libs-cryptmgr-blowfish-h		not judged: library object	52e0d7e3ba99	proven	surviving blowfish.cpp and the symbol ?InitializeBlowfish@@YAFQAEF@Z of NOLF's and AVP2's CryptMgr.lib; the const char* key was our own guess
+macro:UBYTE_08bits	macro	UBYTE_08bits	include/CryptMgr/Blowfish.h	5	lineage	src-libs-cryptmgr-blowfish-h			83eff8633bde	auto:lineage	
+macro:UWORD_16bits	macro	UWORD_16bits	include/CryptMgr/Blowfish.h	0	lineage	src-libs-cryptmgr-blowfish-h			83eff8633bde	auto:lineage	
+macro:UWORD_32bits	macro	UWORD_32bits	include/CryptMgr/Blowfish.h	22	lineage	src-libs-cryptmgr-blowfish-h			83eff8633bde	auto:lineage	
+file:CryptMgr.h	file	CryptMgr.h	include/CryptMgr/CryptMgr.h	149	lineage	src-libs-cryptmgr-cryptmgr-h			e9f0ffb8700f	proven	lineage src-libs-cryptmgr-cryptmgr-h: the surviving header, word for word
+class:CCryptMgr	class	CCryptMgr	include/CryptMgr/CryptMgr.h	7	lineage	src-libs-cryptmgr-cryptmgr-h		not judged: no destructor or default constructor has a jump	9813dc2992b7	auto:lineage	
+method:CCryptMgr::Decrypt	method	CCryptMgr::Decrypt	include/CryptMgr/CryptMgr.h	2	lineage	src-libs-cryptmgr-cryptmgr-h		not judged: library object	c1cc8847d305	auto:lineage	
+method:CCryptMgr::Encrypt	method	CCryptMgr::Encrypt	include/CryptMgr/CryptMgr.h	1	lineage	src-libs-cryptmgr-cryptmgr-h		not judged: library object	c1cc8847d305	auto:lineage	
+method:CCryptMgr::SetKey	method	CCryptMgr::SetKey	include/CryptMgr/CryptMgr.h	1	lineage	src-libs-cryptmgr-cryptmgr-h		not judged: library object	c1cc8847d305	proven	surviving cryptmgr.h; symbol ?SetKey@CCryptMgr@@QAEXPBD@Z in NOLF's CryptMgr.lib
+file:CryptMgr/StdAfx.h	file	StdAfx.h	include/CryptMgr/StdAfx.h	2	ours				3f466a8ccecd	keep	the prelude of the CryptMgr library, which had none of its own: as Lith/StdAfx.h
+file:blowfishinternals.h	file	blowfishinternals.h	include/CryptMgr/blowfishinternals.h	1	lineage	src-libs-cryptmgr-blowfish-cpp			260bcee21d36	auto:lineage	
+field:aword	field	aword	include/CryptMgr/blowfishinternals.h	36	lineage	src-libs-cryptmgr-blowfish-cpp			1207d5ff4d54	auto:lineage	
+field:aword::byte	field	aword::byte	include/CryptMgr/blowfishinternals.h	0	lineage	src-libs-cryptmgr-blowfish-cpp			1207d5ff4d54	auto:lineage	renamed from aword::m_byte. applied: the surviving text has byte[4] and byte0 to byte3 without m_
+field:aword::byte0	field	aword::byte0	include/CryptMgr/blowfishinternals.h	33	lineage	src-libs-cryptmgr-blowfish-cpp			1207d5ff4d54	auto:lineage	renamed from aword::m_byte0. applied: the surviving text has byte[4] and byte0 to byte3 without m_
+field:aword::byte1	field	aword::byte1	include/CryptMgr/blowfishinternals.h	33	lineage	src-libs-cryptmgr-blowfish-cpp			1207d5ff4d54	auto:lineage	renamed from aword::m_byte1. applied: the surviving text has byte[4] and byte0 to byte3 without m_
+field:aword::byte2	field	aword::byte2	include/CryptMgr/blowfishinternals.h	33	lineage	src-libs-cryptmgr-blowfish-cpp			1207d5ff4d54	auto:lineage	renamed from aword::m_byte2. applied: the surviving text has byte[4] and byte0 to byte3 without m_
+field:aword::byte3	field	aword::byte3	include/CryptMgr/blowfishinternals.h	33	lineage	src-libs-cryptmgr-blowfish-cpp			1207d5ff4d54	auto:lineage	renamed from aword::m_byte3. applied: the surviving text has byte[4] and byte0 to byte3 without m_
+field:aword::word	field	aword::word	include/CryptMgr/blowfishinternals.h	46	lineage	src-libs-cryptmgr-blowfish-cpp			1207d5ff4d54	auto:lineage	renamed from aword::m_word. applied: the surviving text
+function:F	function	F	include/CryptMgr/blowfishinternals.h	0	lineage	src-libs-cryptmgr-blowfish-cpp		not judged: no retail address	b333c9f03e42	auto:lineage	
+function:opensubkeyfile	function	opensubkeyfile	include/CryptMgr/blowfishinternals.h	0	lineage	src-libs-cryptmgr-blowfish-cpp		not judged: no retail address	b333c9f03e42	auto:lineage	
+macro:DATAERROR	macro	DATAERROR	include/CryptMgr/blowfishinternals.h	0	lineage	src-libs-cryptmgr-blowfish-cpp			18563f5baeba	auto:lineage	
+macro:KEYBYTES	macro	KEYBYTES	include/CryptMgr/blowfishinternals.h	0	lineage	src-libs-cryptmgr-blowfish-cpp			18563f5baeba	auto:lineage	
+macro:MAXKEYBYTES	macro	MAXKEYBYTES	include/CryptMgr/blowfishinternals.h	0	lineage	src-libs-cryptmgr-blowfish-cpp			18563f5baeba	auto:lineage	
+macro:ORDER_DCBA	macro	ORDER_DCBA	include/CryptMgr/blowfishinternals.h	1	lineage	src-libs-cryptmgr-blowfish-cpp			18563f5baeba	auto:lineage	
+macro:bf_N	macro	bf_N	include/CryptMgr/blowfishinternals.h	5	lineage	src-libs-cryptmgr-blowfish-cpp			18563f5baeba	auto:lineage	renamed from macro:bf_N@Blowfish.cpp. reopened (was proven; changed: owner, provenance) surviving blowfish.cpp, word for word
+macro:noErr	macro	noErr	include/CryptMgr/blowfishinternals.h	0	lineage	src-libs-cryptmgr-blowfish-cpp			18563f5baeba	auto:lineage	
+macro:subkeyfilename	macro	subkeyfilename	include/CryptMgr/blowfishinternals.h	0	lineage	src-libs-cryptmgr-blowfish-cpp			18563f5baeba	auto:lineage	
+union:aword	union	aword	include/CryptMgr/blowfishinternals.h	5	lineage	src-libs-cryptmgr-blowfish-cpp			f9f90bfc8d6e	auto:lineage	
+file:FecCrypt.h	file	FecCrypt.h	include/Crypto/FecCrypt.h	4	ours				6061f455b1fc	todo	rename FecMgr: CFecMgr fits retail's jump table, and a .FEC file is the movie container (Gruntz.FEC, GruntzLo.FEC), not an encrypted level (proposals)
 class:CFecMgr	class	CFecMgr	include/Crypto/FecCrypt.h	14	ours			fits	1d6e7d293bef	keep	inferred: jump table, constructor and destructor fit and every other manager is a C...Mgr; the second search found no name that stands out
-enumerator:FEC_COPY_BUFFER_SIZE	enumerator	FEC_COPY_BUFFER_SIZE	include/Crypto/FecCrypt.h	5	ours				c0a19727697f	pending	
-enumerator:FEC_ENTRY_NAME_CAPACITY	enumerator	FEC_ENTRY_NAME_CAPACITY	include/Crypto/FecCrypt.h	5	ours				c0a19727697f	pending	
-enumerator:FEC_ENTRY_TABLE_OFFSET	enumerator	FEC_ENTRY_TABLE_OFFSET	include/Crypto/FecCrypt.h	2	ours				c0a19727697f	pending	
-enumerator:FEC_FILE_COUNT_OFFSET	enumerator	FEC_FILE_COUNT_OFFSET	include/Crypto/FecCrypt.h	1	ours				c0a19727697f	pending	
-enumerator:FEC_FIRST_PAYLOAD_ADJUSTMENT	enumerator	FEC_FIRST_PAYLOAD_ADJUSTMENT	include/Crypto/FecCrypt.h	2	ours				c0a19727697f	pending	
-enumerator:FEC_MAGIC_SIZE	enumerator	FEC_MAGIC_SIZE	include/Crypto/FecCrypt.h	4	ours				c0a19727697f	pending	
-enumerator:FEC_NEXT_PAYLOAD_ADJUSTMENT	enumerator	FEC_NEXT_PAYLOAD_ADJUSTMENT	include/Crypto/FecCrypt.h	2	ours				c0a19727697f	pending	
-enumerator:FEC_RANDOM_BYTE_MODULUS	enumerator	FEC_RANDOM_BYTE_MODULUS	include/Crypto/FecCrypt.h	2	ours				c0a19727697f	pending	
-enumerator:FEC_SCRAMBLE_BASE	enumerator	FEC_SCRAMBLE_BASE	include/Crypto/FecCrypt.h	8	ours				c0a19727697f	pending	
-enumerator:FEC_SCRAMBLE_RANGE	enumerator	FEC_SCRAMBLE_RANGE	include/Crypto/FecCrypt.h	1	ours				c0a19727697f	pending	
-field:CFecMgr::m_copyBuf	field	CFecMgr::m_copyBuf	include/Crypto/FecCrypt.h	6	ours				ea070bd35c09	pending	
-field:CFecMgr::m_entry	field	CFecMgr::m_entry	include/Crypto/FecCrypt.h	38	ours				ea070bd35c09	pending	
-field:CFecMgr::m_header	field	CFecMgr::m_header	include/Crypto/FecCrypt.h	20	ours				ea070bd35c09	pending	
-field:CFecMgr::m_index	field	CFecMgr::m_index	include/Crypto/FecCrypt.h	6	ours				ea070bd35c09	pending	
-field:CFecMgr::m_nextIndex	field	CFecMgr::m_nextIndex	include/Crypto/FecCrypt.h	8	ours				ea070bd35c09	pending	
-field:CFecMgr::m_openGate	field	CFecMgr::m_openGate	include/Crypto/FecCrypt.h	11	ours				ea070bd35c09	pending	
-field:CFecMgr::m_readOpen	field	CFecMgr::m_readOpen	include/Crypto/FecCrypt.h	8	ours				ea070bd35c09	pending	
-field:CFecMgr::m_stream	field	CFecMgr::m_stream	include/Crypto/FecCrypt.h	26	ours				ea070bd35c09	pending	
-field:CFecMgr::m_writeOpen	field	CFecMgr::m_writeOpen	include/Crypto/FecCrypt.h	7	ours				ea070bd35c09	pending	
-field:FecArchiveHeader::m_fileCount	field	FecArchiveHeader::m_fileCount	include/Crypto/FecCrypt.h	5	ours				ea070bd35c09	pending	
-field:FecArchiveHeader::m_versionMajor	field	FecArchiveHeader::m_versionMajor	include/Crypto/FecCrypt.h	3	ours				ea070bd35c09	pending	
-field:FecArchiveHeader::m_versionMinor	field	FecArchiveHeader::m_versionMinor	include/Crypto/FecCrypt.h	3	ours				ea070bd35c09	pending	
-field:FecEntry::m_index	field	FecEntry::m_index	include/Crypto/FecCrypt.h	1	ours				ea070bd35c09	pending	
-field:FecEntry::m_name	field	FecEntry::m_name	include/Crypto/FecCrypt.h	3	ours				ea070bd35c09	pending	
-field:FecEntry::m_nameLen	field	FecEntry::m_nameLen	include/Crypto/FecCrypt.h	2	ours				ea070bd35c09	pending	
-field:FecEntry::m_payloadLen	field	FecEntry::m_payloadLen	include/Crypto/FecCrypt.h	2	ours				ea070bd35c09	pending	
-field:FecEntry::m_scramble	field	FecEntry::m_scramble	include/Crypto/FecCrypt.h	2	ours				ea070bd35c09	pending	
-method:CFecMgr::AddFile	method	CFecMgr::AddFile	include/Crypto/FecCrypt.h	0	ours			not judged: library object	76464fd21c21	pending	
-method:CFecMgr::Close	method	CFecMgr::Close	include/Crypto/FecCrypt.h	5	ours			not judged: library object	76464fd21c21	pending	
-method:CFecMgr::CreateArchive	method	CFecMgr::CreateArchive	include/Crypto/FecCrypt.h	0	ours			not judged: library object	76464fd21c21	pending	
-method:CFecMgr::EntryOffset	method	CFecMgr::EntryOffset	include/Crypto/FecCrypt.h	5	ours			not judged: no retail address	76464fd21c21	pending	
-method:CFecMgr::ExtractArchive	method	CFecMgr::ExtractArchive	include/Crypto/FecCrypt.h	0	ours			not judged: library object	76464fd21c21	pending	
-method:CFecMgr::FecDecode	method	CFecMgr::FecDecode	include/Crypto/FecCrypt.h	1	ours			not judged: library object	76464fd21c21	pending	
-method:CFecMgr::FecEncode	method	CFecMgr::FecEncode	include/Crypto/FecCrypt.h	1	ours			not judged: library object	76464fd21c21	pending	
-method:CFecMgr::Init	method	CFecMgr::Init	include/Crypto/FecCrypt.h	1	ours			not judged: library object	76464fd21c21	pending	renamed from CCommandMgr::SetManager. retail's jump table (gruntz verify thunk-order): CCommandMgr::Init(CGruntzMgr*) fits (0.3 percent)
-method:CFecMgr::Lookup	method	CFecMgr::Lookup	include/Crypto/FecCrypt.h	1	ours			not judged: library object	76464fd21c21	pending	
-method:CFecMgr::OnFail	method	CFecMgr::OnFail	include/Crypto/FecCrypt.h	2	ours			not judged: library object	76464fd21c21	pending	
-method:CFecMgr::Random	method	CFecMgr::Random	include/Crypto/FecCrypt.h	3	ours			not judged: library object	76464fd21c21	pending	
-method:CFecMgr::ReadArchive	method	CFecMgr::ReadArchive	include/Crypto/FecCrypt.h	1	ours			not judged: library object	76464fd21c21	pending	
-method:FecEntry::PayloadLength	method	FecEntry::PayloadLength	include/Crypto/FecCrypt.h	6	ours			not judged: no retail address	76464fd21c21	pending	
-method:FecEntry::Scramble	method	FecEntry::Scramble	include/Crypto/FecCrypt.h	7	ours			not judged: no retail address	76464fd21c21	pending	
-struct:FecArchiveHeader	struct	FecArchiveHeader	include/Crypto/FecCrypt.h	2	ours			not judged: no destructor or default constructor has a jump	016871d3a846	pending	
-struct:FecEntry	struct	FecEntry	include/Crypto/FecCrypt.h	3	ours			not judged: no destructor or default constructor has a jump	016871d3a846	pending	
+enumerator:FEC_COPY_BUFFER_SIZE	enumerator	FEC_COPY_BUFFER_SIZE	include/Crypto/FecCrypt.h	1	ours				c0a19727697f	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+enumerator:FEC_ENTRY_NAME_CAPACITY	enumerator	FEC_ENTRY_NAME_CAPACITY	include/Crypto/FecCrypt.h	3	ours				c0a19727697f	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+enumerator:FEC_ENTRY_TABLE_OFFSET	enumerator	FEC_ENTRY_TABLE_OFFSET	include/Crypto/FecCrypt.h	3	ours				c0a19727697f	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+enumerator:FEC_EVEN_NAME_SHIFT	enumerator	FEC_EVEN_NAME_SHIFT	include/Crypto/FecCrypt.h	2	ours				c0a19727697f	keep	added to the bytes of a file name at even positions
+enumerator:FEC_FILE_COUNT_OFFSET	enumerator	FEC_FILE_COUNT_OFFSET	include/Crypto/FecCrypt.h	1	ours				c0a19727697f	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+enumerator:FEC_MAGIC_SIZE	enumerator	FEC_MAGIC_SIZE	include/Crypto/FecCrypt.h	4	ours				c0a19727697f	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+enumerator:FEC_ODD_NAME_SHIFT	enumerator	FEC_ODD_NAME_SHIFT	include/Crypto/FecCrypt.h	2	ours				c0a19727697f	keep	added to the bytes of a file name at odd positions
+enumerator:FEC_PADDING_BIAS	enumerator	FEC_PADDING_BIAS	include/Crypto/FecCrypt.h	10	ours				c0a19727697f	keep	renamed from FEC_SCRAMBLE_BASE. applied: the stored word is the number of random bytes behind the entry plus this
+enumerator:FEC_PADDING_RANGE	enumerator	FEC_PADDING_RANGE	include/Crypto/FecCrypt.h	1	ours				c0a19727697f	keep	renamed from FEC_SCRAMBLE_RANGE. applied
+enumerator:FEC_RANDOM_BYTE_MODULUS	enumerator	FEC_RANDOM_BYTE_MODULUS	include/Crypto/FecCrypt.h	2	ours				c0a19727697f	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+field:CFecMgr::m_copyBuf	field	CFecMgr::m_copyBuf	include/Crypto/FecCrypt.h	10	ours				ea070bd35c09	keep	fits every reader and writer
+field:CFecMgr::m_entry	field	CFecMgr::m_entry	include/Crypto/FecCrypt.h	45	ours				ea070bd35c09	keep	fits every reader and writer
+field:CFecMgr::m_file	field	CFecMgr::m_file	include/Crypto/FecCrypt.h	26	ours				ea070bd35c09	keep	renamed from CFecMgr::m_stream. applied: a CFile
+field:CFecMgr::m_header	field	CFecMgr::m_header	include/Crypto/FecCrypt.h	20	ours				ea070bd35c09	keep	fits every reader and writer
+field:CFecMgr::m_nextIndex	field	CFecMgr::m_nextIndex	include/Crypto/FecCrypt.h	8	ours				ea070bd35c09	keep	number of the last file added; AddFile writes it as the header's file count
+field:CFecMgr::m_offsets	field	CFecMgr::m_offsets	include/Crypto/FecCrypt.h	11	ours				ea070bd35c09	keep	renamed from CFecMgr::m_index. applied: where the contents of each file start
+field:CFecMgr::m_openGate	field	CFecMgr::m_openGate	include/Crypto/FecCrypt.h	11	ours				ea070bd35c09	rename:m_initialized	Init sets it, Close clears it and every method tests it; the constructor in GruntzMgr.cpp writes it (proposals)
+field:CFecMgr::m_readOpen	field	CFecMgr::m_readOpen	include/Crypto/FecCrypt.h	8	ours				ea070bd35c09	keep	fits every reader and writer
+field:CFecMgr::m_writeOpen	field	CFecMgr::m_writeOpen	include/Crypto/FecCrypt.h	7	ours				ea070bd35c09	keep	fits every reader and writer
+field:FecArchiveHeader::m_fileCount	field	FecArchiveHeader::m_fileCount	include/Crypto/FecCrypt.h	5	ours				ea070bd35c09	proven	string: "FEC File Version: %d.%d\\nNumber of Files: %d\\n" is printed from these three
+field:FecArchiveHeader::m_versionMajor	field	FecArchiveHeader::m_versionMajor	include/Crypto/FecCrypt.h	3	ours				ea070bd35c09	proven	string: "FEC File Version: %d.%d\\nNumber of Files: %d\\n" is printed from these three
+field:FecArchiveHeader::m_versionMinor	field	FecArchiveHeader::m_versionMinor	include/Crypto/FecCrypt.h	3	ours				ea070bd35c09	proven	string: "FEC File Version: %d.%d\\nNumber of Files: %d\\n" is printed from these three
+field:FecEntry::m_fileSize	field	FecEntry::m_fileSize	include/Crypto/FecCrypt.h	8	ours				ea070bd35c09	keep	renamed from FecEntry::m_payloadLen. applied: AddFile stores the length of the file
+field:FecEntry::m_index	field	FecEntry::m_index	include/Crypto/FecCrypt.h	1	ours				ea070bd35c09	keep	fits every reader and writer
+field:FecEntry::m_name	field	FecEntry::m_name	include/Crypto/FecCrypt.h	3	ours				ea070bd35c09	keep	fits every reader and writer
+field:FecEntry::m_nameLen	field	FecEntry::m_nameLen	include/Crypto/FecCrypt.h	2	ours				ea070bd35c09	keep	fits every reader and writer
+field:FecEntry::m_padding	field	FecEntry::m_padding	include/Crypto/FecCrypt.h	10	ours				ea070bd35c09	keep	renamed from FecEntry::m_scramble. applied: the number of random bytes behind the entry, biased by FEC_PADDING_BIAS
+method:CFecMgr::AddFile	method	CFecMgr::AddFile	include/Crypto/FecCrypt.h	0	ours			not judged: library object	76464fd21c21	keep	says what it does; library object without a jump, no name in any build
+method:CFecMgr::Close	method	CFecMgr::Close	include/Crypto/FecCrypt.h	5	ours			not judged: library object	76464fd21c21	keep	says what it does; library object without a jump, no name in any build
+method:CFecMgr::CloseArchive	method	CFecMgr::CloseArchive	include/Crypto/FecCrypt.h	9	ours			not judged: library object	76464fd21c21	keep	renamed from CFecMgr::OnFail. applied: closes the archive file and clears both open flags; Close calls it too
+method:CFecMgr::CreateArchive	method	CFecMgr::CreateArchive	include/Crypto/FecCrypt.h	0	ours			not judged: library object	76464fd21c21	keep	says what it does; library object without a jump, no name in any build
+method:CFecMgr::DecodeName	method	CFecMgr::DecodeName	include/Crypto/FecCrypt.h	1	ours			not judged: library object	76464fd21c21	keep	renamed from CFecMgr::FecDecode. applied: only file names go through it
+method:CFecMgr::EncodeName	method	CFecMgr::EncodeName	include/Crypto/FecCrypt.h	1	ours			not judged: library object	76464fd21c21	keep	renamed from CFecMgr::FecEncode. applied: only file names go through it
+method:CFecMgr::ExtractArchive	method	CFecMgr::ExtractArchive	include/Crypto/FecCrypt.h	0	ours			not judged: library object	76464fd21c21	keep	says what it does; library object without a jump, no name in any build
+method:CFecMgr::Init	method	CFecMgr::Init	include/Crypto/FecCrypt.h	1	ours			not judged: library object	76464fd21c21	keep	says what it does; library object without a jump, no name in any build
+method:CFecMgr::Lookup	method	CFecMgr::Lookup	include/Crypto/FecCrypt.h	1	ours			not judged: library object	76464fd21c21	rename:SeekFile	moves the archive to file idx and returns its handle for SmackOpen; DDPageMgr.cpp calls it (proposals)
+method:CFecMgr::Random	method	CFecMgr::Random	include/Crypto/FecCrypt.h	3	ours			not judged: library object	76464fd21c21	keep	says what it does; library object without a jump, no name in any build
+method:CFecMgr::ReadArchive	method	CFecMgr::ReadArchive	include/Crypto/FecCrypt.h	1	ours			not judged: library object	76464fd21c21	rename:OpenArchive	counterpart of CreateArchive; the text it formats is "Opened FEC File %s". DDPageMgr.cpp calls it (proposals)
+struct:FecArchiveHeader	struct	FecArchiveHeader	include/Crypto/FecCrypt.h	2	ours			not judged: no destructor or default constructor has a jump	016871d3a846	keep	the two records of the file
+struct:FecEntry	struct	FecEntry	include/Crypto/FecCrypt.h	1	ours			not judged: no destructor or default constructor has a jump	016871d3a846	keep	the two records of the file
 file:AniAdvance.h	file	AniAdvance.h	include/DDrawMgr/AniAdvance.h	6	ours				aaf8c7d27671	pending	
 file:AniRecord.h	file	AniRecord.h	include/DDrawMgr/AniRecord.h	15	ours				93b2d656602f	pending	
 global:g_aniParsedCueListBytes	global	g_aniParsedCueListBytes	include/DDrawMgr/AniRecord.h	3	ours				f19f3267d372	pending	
@@ -195,15 +210,15 @@ macro:BLEND565_GREEN_INDEX	macro	BLEND565_GREEN_INDEX	include/DDrawMgr/BlendTabl
 macro:BLEND565_RED_INDEX	macro	BLEND565_RED_INDEX	include/DDrawMgr/BlendTable.h	7	ours				8487da0f11b5	pending	
 macro:BLEND_BLUE_INDEX	macro	BLEND_BLUE_INDEX	include/DDrawMgr/BlendTable.h	14	ours				8487da0f11b5	pending	
 file:ColorDepth.h	file	ColorDepth.h	include/DDrawMgr/ColorDepth.h	175	ours				3e32a7c9f70c	pending	
-enum:ColorDepth	enum	ColorDepth	include/DDrawMgr/ColorDepth.h	87	ours				786f43a481d7	pending	
+enum:ColorDepth	enum	ColorDepth	include/DDrawMgr/ColorDepth.h	86	ours				786f43a481d7	pending	
 enumerator:ColorDepth::BPP_MONO_1	enumerator	ColorDepth::BPP_MONO_1	include/DDrawMgr/ColorDepth.h	2	ours				e0d1e9502c30	pending	
 enumerator:ColorDepth::BPP_PALETTED_2	enumerator	ColorDepth::BPP_PALETTED_2	include/DDrawMgr/ColorDepth.h	2	ours				e0d1e9502c30	pending	
 enumerator:ColorDepth::BPP_PALETTED_4	enumerator	ColorDepth::BPP_PALETTED_4	include/DDrawMgr/ColorDepth.h	2	ours				e0d1e9502c30	pending	
-enumerator:ColorDepth::BPP_PALETTED_8	enumerator	ColorDepth::BPP_PALETTED_8	include/DDrawMgr/ColorDepth.h	56	ours				e0d1e9502c30	pending	
+enumerator:ColorDepth::BPP_PALETTED_8	enumerator	ColorDepth::BPP_PALETTED_8	include/DDrawMgr/ColorDepth.h	57	ours				e0d1e9502c30	pending	
 enumerator:ColorDepth::BPP_RGB_16	enumerator	ColorDepth::BPP_RGB_16	include/DDrawMgr/ColorDepth.h	37	ours				e0d1e9502c30	pending	
 enumerator:ColorDepth::BPP_RGB_24	enumerator	ColorDepth::BPP_RGB_24	include/DDrawMgr/ColorDepth.h	21	ours				e0d1e9502c30	pending	
 enumerator:ColorDepth::BPP_RGB_32	enumerator	ColorDepth::BPP_RGB_32	include/DDrawMgr/ColorDepth.h	7	ours				e0d1e9502c30	pending	
-enumerator:ColorDepth::BPP_UNSET	enumerator	ColorDepth::BPP_UNSET	include/DDrawMgr/ColorDepth.h	26	ours				e0d1e9502c30	pending	
+enumerator:ColorDepth::BPP_UNSET	enumerator	ColorDepth::BPP_UNSET	include/DDrawMgr/ColorDepth.h	21	ours				e0d1e9502c30	pending	
 file:ColorHsv.h	file	ColorHsv.h	include/DDrawMgr/ColorHsv.h	1	ours				e0d05262df6b	keep	names what the unit holds; no string quotes a file name
 field:ColorHSV::m_h	field	ColorHSV::m_h	include/DDrawMgr/ColorHsv.h	6	ours				29d5d8102673	keep	read with every reader and writer in the lane; the name fits
 field:ColorHSV::m_s	field	ColorHSV::m_s	include/DDrawMgr/ColorHsv.h	2	ours				29d5d8102673	keep	read with every reader and writer in the lane; the name fits
@@ -234,11 +249,11 @@ enumerator:PID_SRC_8BPP_SHADE	enumerator	PID_SRC_8BPP_SHADE	include/DDrawMgr/DDS
 enumerator:PID_SYSTEM_MEMORY	enumerator	PID_SYSTEM_MEMORY	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	pending	
 enumerator:PID_TRANSPARENCY	enumerator	PID_TRANSPARENCY	include/DDrawMgr/DDSurface.h	3	ours				65f4d7fa0b1f	pending	
 enumerator:PID_VIDEO_MEMORY	enumerator	PID_VIDEO_MEMORY	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
-field:CDDSurface::m_apiDesc	field	CDDSurface::m_apiDesc	include/DDrawMgr/DDSurface.h	159	ours				5f8bb4b2280f	pending	
+field:CDDSurface::m_apiDesc	field	CDDSurface::m_apiDesc	include/DDrawMgr/DDSurface.h	136	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_bitDepth	field	CDDSurface::m_bitDepth	include/DDrawMgr/DDSurface.h	10	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_bytesPerPixel	field	CDDSurface::m_bytesPerPixel	include/DDrawMgr/DDSurface.h	35	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_bytesPerRow	field	CDDSurface::m_bytesPerRow	include/DDrawMgr/DDSurface.h	16	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_ddSurface	field	CDDSurface::m_ddSurface	include/DDrawMgr/DDSurface.h	34	ours				5f8bb4b2280f	pending	
+field:CDDSurface::m_ddSurface	field	CDDSurface::m_ddSurface	include/DDrawMgr/DDSurface.h	33	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_ddSurfaceBack	field	CDDSurface::m_ddSurfaceBack	include/DDrawMgr/DDSurface.h	6	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_dontOwn	field	CDDSurface::m_dontOwn	include/DDrawMgr/DDSurface.h	5	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_elements	field	CDDSurface::m_elements	include/DDrawMgr/DDSurface.h	8	ours				5f8bb4b2280f	pending	
@@ -298,12 +313,12 @@ method:CDDSurface::FreeSurfaces	method	CDDSurface::FreeSurfaces	include/DDrawMgr
 method:CDDSurface::GetBitDepth	method	CDDSurface::GetBitDepth	include/DDrawMgr/DDSurface.h	7	ours			not judged: no retail address	d9f0ac47f317	pending	
 method:CDDSurface::GetColorKey	method	CDDSurface::GetColorKey	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::GetDescription	method	CDDSurface::GetDescription	include/DDrawMgr/DDSurface.h	2	ours		accessor:m_apiDesc	not judged: no retail address	898427ce70c5	pending	
-method:CDDSurface::GetDirectDrawSurface	method	CDDSurface::GetDirectDrawSurface	include/DDrawMgr/DDSurface.h	45	ours			not judged: no retail address	d9f0ac47f317	pending	
+method:CDDSurface::GetDirectDrawSurface	method	CDDSurface::GetDirectDrawSurface	include/DDrawMgr/DDSurface.h	47	ours			not judged: no retail address	d9f0ac47f317	pending	
 method:CDDSurface::GetElementAt	method	CDDSurface::GetElementAt	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::GetHeight	method	CDDSurface::GetHeight	include/DDrawMgr/DDSurface.h	61	ours			not judged: library object	d9f0ac47f317	pending	
+method:CDDSurface::GetHeight	method	CDDSurface::GetHeight	include/DDrawMgr/DDSurface.h	73	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::GetPixel	method	CDDSurface::GetPixel	include/DDrawMgr/DDSurface.h	2	ours			not judged: no retail address	d9f0ac47f317	pending	
 method:CDDSurface::GetPoolKind	method	CDDSurface::GetPoolKind	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::GetWidth	method	CDDSurface::GetWidth	include/DDrawMgr/DDSurface.h	63	ours			not judged: library object	d9f0ac47f317	pending	
+method:CDDSurface::GetWidth	method	CDDSurface::GetWidth	include/DDrawMgr/DDSurface.h	78	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::IsValid	method	CDDSurface::IsValid	include/DDrawMgr/DDSurface.h	6	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::Load	method	CDDSurface::Load	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::LoadBmp	method	CDDSurface::LoadBmp	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
@@ -325,7 +340,7 @@ method:CDDSurface::SaveDispatch	method	CDDSurface::SaveDispatch	include/DDrawMgr
 method:CDDSurface::SaveFile	method	CDDSurface::SaveFile	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::SaveRle16	method	CDDSurface::SaveRle16	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::SaveTga	method	CDDSurface::SaveTga	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Scale	method	CDDSurface::Scale	include/DDrawMgr/DDSurface.h	8	ours			not judged: library object	d9f0ac47f317	pending	
+method:CDDSurface::Scale	method	CDDSurface::Scale	include/DDrawMgr/DDSurface.h	10	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::ScaleBlit	method	CDDSurface::ScaleBlit	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::SetColorKey	method	CDDSurface::SetColorKey	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::SetColorKeyRange	method	CDDSurface::SetColorKeyRange	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
@@ -338,7 +353,7 @@ method:CDDSurface::StretchBlit	method	CDDSurface::StretchBlit	include/DDrawMgr/D
 method:CDDSurface::Tile	method	CDDSurface::Tile	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::Unlock	method	CDDSurface::Unlock	include/DDrawMgr/DDSurface.h	53	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::WaitFlip	method	CDDSurface::WaitFlip	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-struct:PidHeader	struct	PidHeader	include/DDrawMgr/DDSurface.h	29	ours			not judged: no destructor or default constructor has a jump	52d21280fa83	pending	
+struct:PidHeader	struct	PidHeader	include/DDrawMgr/DDSurface.h	19	ours			not judged: no destructor or default constructor has a jump	52d21280fa83	pending	
 typedef:PidFlags	typedef	PidFlags	include/DDrawMgr/DDSurface.h	6	ours				d52ceda446fd	pending	
 file:DDSurfaceCaps.h	file	DDSurfaceCaps.h	include/DDrawMgr/DDSurfaceCaps.h	2	ours				e6bf347849ed	pending	
 function:SurfaceCaps	function	SurfaceCaps	include/DDrawMgr/DDSurfaceCaps.h	3	ours			not judged: no retail address	d18d8a64d893	pending	
@@ -390,9 +405,8 @@ method:CTransientPixel::Render	method	CTransientPixel::Render	include/DDrawMgr/D
 method:CTransientPixel::Unload	method	CTransientPixel::Unload	include/DDrawMgr/DDrawPlacedWorker.h	1	ours			not judged: library object	7a329786651d	pending	
 struct:CTransientImage	struct	CTransientImage	include/DDrawMgr/DDrawPlacedWorker.h	22	ours			not judged: no destructor or default constructor has a jump	e1bc3ae2c854	pending	
 struct:CTransientPixel	struct	CTransientPixel	include/DDrawMgr/DDrawPlacedWorker.h	10	ours			not judged: no destructor or default constructor has a jump	e1bc3ae2c854	pending	
-file:DDrawPolyFill.h	file	DDrawPolyFill.h	include/DDrawMgr/DDrawPolyFill.h	1	ours				f662d7a9b706	pending	
 file:DDrawShadeBlit.h	file	DDrawShadeBlit.h	include/DDrawMgr/DDrawShadeBlit.h	6	ours				e8e56f77faf1	keep	names what the unit holds; no string quotes a file name
-class:CDDrawShadeBlit	class	CDDrawShadeBlit	include/DDrawMgr/DDrawShadeBlit.h	33	ours			not judged: no destructor or default constructor has a jump	6ca7b524e97f	keep	read with every reader and writer in the lane; the name fits
+class:CDDrawShadeBlit	class	CDDrawShadeBlit	include/DDrawMgr/DDrawShadeBlit.h	32	ours			not judged: no destructor or default constructor has a jump	6ca7b524e97f	keep	read with every reader and writer in the lane; the name fits
 enumerator:SHADE16_LEVEL_INDEX_SHIFT	enumerator	SHADE16_LEVEL_INDEX_SHIFT	include/DDrawMgr/DDrawShadeBlit.h	4	ours				ec2d98a05f1e	keep	one light level of a 16-bit table holds 4096 colours
 enumerator:SHADE16_LEVEL_SHIFT	enumerator	SHADE16_LEVEL_SHIFT	include/DDrawMgr/DDrawShadeBlit.h	4	ours				ec2d98a05f1e	keep	the light level is the high four bits of the source byte
 enumerator:SHADE_LIGHT_MAX	enumerator	SHADE_LIGHT_MAX	include/DDrawMgr/DDrawShadeBlit.h	2	ours				ec2d98a05f1e	keep	the light value at which SHADE_LERP_LEVEL gives the source
@@ -446,7 +460,7 @@ method:CDDrawShadeBlit::Select	method	CDDrawShadeBlit::Select	include/DDrawMgr/D
 method:CDDrawShadeBlit::Teardown	method	CDDrawShadeBlit::Teardown	include/DDrawMgr/DDrawShadeBlit.h	1	ours			not judged: library object	c6c21d9c9a3e	rename:~CDDrawShadeBlit	proposal: it is the destructor. CImage::Unload calls it and then operator delete under one null test, which is what delete m_owned compiles to (measured); CImage.cpp is on another lane
 method:CDDrawShadeBlit::WritePidFile	method	CDDrawShadeBlit::WritePidFile	include/DDrawMgr/DDrawShadeBlit.h	1	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
 struct:PidWriteHeader	struct	PidWriteHeader	include/DDrawMgr/DDrawShadeBlit.h	4	ours			not judged: no destructor or default constructor has a jump	7ae4e7f923fe	keep	read with every reader and writer in the lane; the name fits
-typedef:ShadeRect	typedef	ShadeRect	include/DDrawMgr/DDrawShadeBlit.h	8	ours				d942319f42a4	rename:RECT	proposal: an alias of tagRECT that only CImage.cpp still uses; drop it there and here
+typedef:ShadeRect	typedef	ShadeRect	include/DDrawMgr/DDrawShadeBlit.h	0	ours				d942319f42a4	rename:RECT	proposal: an alias of tagRECT that only CImage.cpp still uses; drop it there and here
 file:DDrawSubMgrPages.h	file	DDrawSubMgrPages.h	include/DDrawMgr/DDrawSubMgrPages.h	47	ours				64b6f1268ece	pending	
 class:CDDrawFrontSurface	class	CDDrawFrontSurface	include/DDrawMgr/DDrawSubMgrPages.h	14	ours			not judged: no destructor or default constructor has a jump	976ad345e945	pending	
 class:CDisplayBuffers	class	CDisplayBuffers	include/DDrawMgr/DDrawSubMgrPages.h	33	ours			not judged: no destructor or default constructor has a jump	976ad345e945	pending	
@@ -748,8 +762,8 @@ field:LogPal256::pes	field	LogPal256::pes	include/DDrawMgr/DirPal.h	12	ours				b
 field:LogPal256::version	field	LogPal256::version	include/DDrawMgr/DirPal.h	2	ours				b037fdf1c559	keep	renamed from LogPal256::m_palVersion. read with every reader and writer in the lane; the name fits
 global:g_resModule	global	g_resModule	include/DDrawMgr/DirPal.h	4	ours				5154b8a2bfee	keep	read with every reader and writer in the lane; the name fits
 macro:COPY_BGRX_PALETTE	macro	COPY_BGRX_PALETTE	include/DDrawMgr/DirPal.h	4	ours				efe861d0f271	keep	does what its name says at every use
-macro:COPY_RGB_PALETTE	macro	COPY_RGB_PALETTE	include/DDrawMgr/DirPal.h	8	ours				efe861d0f271	keep	does what its name says at every use
-macro:COPY_RGB_PALETTE_DO	macro	COPY_RGB_PALETTE_DO	include/DDrawMgr/DirPal.h	3	ours				efe861d0f271	keep	does what its name says at every use
+macro:COPY_RGB_PALETTE	macro	COPY_RGB_PALETTE	include/DDrawMgr/DirPal.h	11	ours				efe861d0f271	keep	does what its name says at every use
+macro:COPY_RGB_PALETTE_DO	macro	COPY_RGB_PALETTE_DO	include/DDrawMgr/DirPal.h	0	ours				efe861d0f271	keep	does what its name says at every use
 struct:LogPal256	struct	LogPal256	include/DDrawMgr/DirPal.h	2	ours			not judged: no destructor or default constructor has a jump	f4cc4a64d5aa	keep	renamed from union:LogPal256. read with every reader and writer in the lane; the name fits
 file:DirectDrawMgr.h	file	DirectDrawMgr.h	include/DDrawMgr/DirectDrawMgr.h	20	ours				56c1ec62747f	pending	
 field:CDDPalette::m_active	field	CDDPalette::m_active	include/DDrawMgr/DirectDrawMgr.h	9	ours				146fc94c6050	keep	a fade is running
@@ -1002,9 +1016,9 @@ function:FindNearestColor	function	FindNearestColor	include/DDrawMgr/PaletteColo
 function:WeightedPaletteChannel	function	WeightedPaletteChannel	include/DDrawMgr/PaletteColorInline.h	3	ours			not judged: no retail address	92f254220cec	keep	read with every reader and writer in the lane; the name fits
 file:PaletteSize.h	file	PaletteSize.h	include/DDrawMgr/PaletteSize.h	35	ours				72b99cda5c6b	keep	names what the unit holds; no string quotes a file name
 enumerator:LOGICAL_PALETTE_VERSION	enumerator	LOGICAL_PALETTE_VERSION	include/DDrawMgr/PaletteSize.h	2	ours				54ee709d6097	keep	fits every use
-enumerator:PALETTE_ENTRY_COUNT	enumerator	PALETTE_ENTRY_COUNT	include/DDrawMgr/PaletteSize.h	91	ours				54ee709d6097	keep	fits every use
+enumerator:PALETTE_ENTRY_COUNT	enumerator	PALETTE_ENTRY_COUNT	include/DDrawMgr/PaletteSize.h	104	ours				54ee709d6097	keep	fits every use
 enumerator:PALETTE_INDEX_BITS	enumerator	PALETTE_INDEX_BITS	include/DDrawMgr/PaletteSize.h	14	ours				54ee709d6097	keep	fits every use
-enumerator:PALETTE_RGB_BYTE_COUNT	enumerator	PALETTE_RGB_BYTE_COUNT	include/DDrawMgr/PaletteSize.h	19	ours				54ee709d6097	keep	fits every use
+enumerator:PALETTE_RGB_BYTE_COUNT	enumerator	PALETTE_RGB_BYTE_COUNT	include/DDrawMgr/PaletteSize.h	25	ours				54ee709d6097	keep	fits every use
 file:PixelFormatMacros.h	file	PixelFormatMacros.h	include/DDrawMgr/PixelFormatMacros.h	26	ours				0973e01ea306	keep	names what the unit holds; no string quotes a file name
 macro:PIXEL_FORMAT_IS_RGB555	macro	PIXEL_FORMAT_IS_RGB555	include/DDrawMgr/PixelFormatMacros.h	5	ours				4a5857072c60	keep	does what its name says at every use
 macro:PIXEL_FORMAT_IS_RGB565	macro	PIXEL_FORMAT_IS_RGB565	include/DDrawMgr/PixelFormatMacros.h	2	ours				4a5857072c60	pending	
@@ -1037,16 +1051,16 @@ enumerator:RGB565_GREEN_TO_4_SHIFT	enumerator	RGB565_GREEN_TO_4_SHIFT	include/DD
 enumerator:RGB565_GREEN_TO_5_SHIFT	enumerator	RGB565_GREEN_TO_5_SHIFT	include/DDrawMgr/PixelShift.h	16	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB565_RED_TO_4_SHIFT	enumerator	RGB565_RED_TO_4_SHIFT	include/DDrawMgr/PixelShift.h	1	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB565_RED_UP	enumerator	RGB565_RED_UP	include/DDrawMgr/PixelShift.h	9	ours				4714f0ac3664	keep	fits every use
-function:PackPalEntry16	function	PackPalEntry16	include/DDrawMgr/PixelShift.h	7	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
+function:PackPalEntry16	function	PackPalEntry16	include/DDrawMgr/PixelShift.h	8	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
 function:PackPixel16	function	PackPixel16	include/DDrawMgr/PixelShift.h	2	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
 function:PackRgb16	function	PackRgb16	include/DDrawMgr/PixelShift.h	175	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
 function:UnpackPixel16	function	UnpackPixel16	include/DDrawMgr/PixelShift.h	6	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
 global:g_dwLeftShiftB	global	g_dwLeftShiftB	include/DDrawMgr/PixelShift.h	4	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_bUp)
-global:g_dwLeftShiftG	global	g_dwLeftShiftG	include/DDrawMgr/PixelShift.h	18	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_gUp)
-global:g_dwLeftShiftR	global	g_dwLeftShiftR	include/DDrawMgr/PixelShift.h	18	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_rUp)
-global:g_dwRightShiftB	global	g_dwRightShiftB	include/DDrawMgr/PixelShift.h	17	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_bDown)
-global:g_dwRightShiftG	global	g_dwRightShiftG	include/DDrawMgr/PixelShift.h	17	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_gDown)
-global:g_dwRightShiftR	global	g_dwRightShiftR	include/DDrawMgr/PixelShift.h	17	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_rDown)
+global:g_dwLeftShiftG	global	g_dwLeftShiftG	include/DDrawMgr/PixelShift.h	17	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_gUp)
+global:g_dwLeftShiftR	global	g_dwLeftShiftR	include/DDrawMgr/PixelShift.h	17	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_rUp)
+global:g_dwRightShiftB	global	g_dwRightShiftB	include/DDrawMgr/PixelShift.h	16	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_bDown)
+global:g_dwRightShiftG	global	g_dwRightShiftG	include/DDrawMgr/PixelShift.h	16	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_gDown)
+global:g_dwRightShiftR	global	g_dwRightShiftR	include/DDrawMgr/PixelShift.h	16	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_rDown)
 file:RasterRowOrder.h	file	RasterRowOrder.h	include/DDrawMgr/RasterRowOrder.h	174	ours				ab97714c3725	pending	
 enum:RasterRowOrder	enum	RasterRowOrder	include/DDrawMgr/RasterRowOrder.h	16	ours				ce5ece110e4f	pending	
 enumerator:RasterRowOrder::RASTER_ROWS_BOTTOM_UP	enumerator	RasterRowOrder::RASTER_ROWS_BOTTOM_UP	include/DDrawMgr/RasterRowOrder.h	12	ours				612b302ade22	pending	
@@ -1112,9 +1126,6 @@ struct:CShadeTable	struct	CShadeTable	include/DDrawMgr/ShadeTableCache.h	141	our
 typedef:CShadeTableArray	typedef	CShadeTableArray	include/DDrawMgr/ShadeTableCache.h	1	ours				d705c7b5e29f	keep	fits every use
 file:WallProject.h	file	WallProject.h	include/DDrawMgr/WallProject.h	2	ours				d5b837b5363b	keep	names what the unit holds; no string quotes a file name
 function:ProjectWallQuad	function	ProjectWallQuad	include/DDrawMgr/WallProject.h	1	ours			not judged: library object	417940b22317	keep	read with every reader and writer in the lane; the name fits
-global:g_negativePi	global	g_negativePi	include/DDrawMgr/WallProject.h	1	ours				9a34f17ae319	todo	proposal: probably a pooled literal, x + 3.1415927f compiled as a subtraction; the definition is in ImagePolyClip.cpp
-global:g_rasterZero	global	g_rasterZero	include/DDrawMgr/WallProject.h	5	ours				9a34f17ae319	todo	proposal: probably a pooled 0.0f literal like the eight of ShadeTableCache.cpp; the definition is in ImagePolyClip.cpp
-global:g_wallHalf	global	g_wallHalf	include/DDrawMgr/WallProject.h	1	ours				9a34f17ae319	todo	proposal: probably a pooled 0.5f literal; the definition is in ImagePolyClip.cpp
 file:WorkerLookup.h	file	WorkerLookup.h	include/DDrawMgr/WorkerLookup.h	25	ours				95f3049a86d0	pending	
 file:WorldInitError.h	file	WorldInitError.h	include/DDrawMgr/WorldInitError.h	167	ours				3b920f849602	pending	
 enum:DDrawDeviceError	enum	DDrawDeviceError	include/DDrawMgr/WorldInitError.h	3	ours				a82ebad5076c	pending	
@@ -1166,7 +1177,7 @@ field:CDirectDrawMgr::m_directDraw1	field	CDirectDrawMgr::m_directDraw1	include/
 field:CDirectDrawMgr::m_displayColorDepth	field	CDirectDrawMgr::m_displayColorDepth	include/DDrawMgr/ddrawmgr.h	13	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_displayModes	field	CDirectDrawMgr::m_displayModes	include/DDrawMgr/ddrawmgr.h	12	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_driverCaps	field	CDirectDrawMgr::m_driverCaps	include/DDrawMgr/ddrawmgr.h	6	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
-field:CDirectDrawMgr::m_hasPalette	field	CDirectDrawMgr::m_hasPalette	include/DDrawMgr/ddrawmgr.h	11	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
+field:CDirectDrawMgr::m_hasPalette	field	CDirectDrawMgr::m_hasPalette	include/DDrawMgr/ddrawmgr.h	12	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_helCaps	field	CDirectDrawMgr::m_helCaps	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_lastError	field	CDirectDrawMgr::m_lastError	include/DDrawMgr/ddrawmgr.h	4	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_palette	field	CDirectDrawMgr::m_palette	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
@@ -1223,7 +1234,7 @@ method:CDirectDrawMgr::GetFreeVidMem	method	CDirectDrawMgr::GetFreeVidMem	includ
 method:CDirectDrawMgr::GetGDISurface	method	CDirectDrawMgr::GetGDISurface	include/DDrawMgr/ddrawmgr.h	0	string	CDirectDrawMgr::GetGDISurface() - Cannot get the GDI surface!		not judged: library object	d7c55098d861	auto:string	
 method:CDirectDrawMgr::GetModeDesc	method	CDirectDrawMgr::GetModeDesc	include/DDrawMgr/ddrawmgr.h	8	ours			not judged: no retail address	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::GetPaletteEntries	method	CDirectDrawMgr::GetPaletteEntries	include/DDrawMgr/ddrawmgr.h	0	ours			not judged: no retail address	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
-method:CDirectDrawMgr::HasPalette	method	CDirectDrawMgr::HasPalette	include/DDrawMgr/ddrawmgr.h	2	ours			not judged: no retail address	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
+method:CDirectDrawMgr::HasPalette	method	CDirectDrawMgr::HasPalette	include/DDrawMgr/ddrawmgr.h	1	ours			not judged: no retail address	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::Init	method	CDirectDrawMgr::Init	include/DDrawMgr/ddrawmgr.h	0	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::LoadDisplayPaletteFromFile	method	CDirectDrawMgr::LoadDisplayPaletteFromFile	include/DDrawMgr/ddrawmgr.h	0	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::LoadFileSurface	method	CDirectDrawMgr::LoadFileSurface	include/DDrawMgr/ddrawmgr.h	3	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
@@ -1783,48 +1794,46 @@ macro:GZ_ENUM_FORWARD_SPLIT	macro	GZ_ENUM_FORWARD_SPLIT	include/Enums.h	1	ours		
 macro:GZ_ENUM_PARAM	macro	GZ_ENUM_PARAM	include/Enums.h	24	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_RETURN	macro	GZ_ENUM_RETURN	include/Enums.h	2	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	34	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	33	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	136	ours				b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1873	ours				b6a495f506f5	pending	
-file:Font.h	file	Font.h	include/Font/Font.h	2	ours				f082d3d92718	pending	
-class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	pending	
-class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	pending	
-field:Font::m_glyphBitmaps	field	Font::m_glyphBitmaps	include/Font/Font.h	12	ours				752748834fa3	pending	
-field:Font::m_glyphCount	field	Font::m_glyphCount	include/Font/Font.h	13	ours				752748834fa3	pending	
-field:Font::m_glyphSizes	field	Font::m_glyphSizes	include/Font/Font.h	15	ours				752748834fa3	pending	
-field:Font::m_maxHeight	field	Font::m_maxHeight	include/Font/Font.h	3	ours				752748834fa3	pending	
-field:Font::m_storageAllocated	field	Font::m_storageAllocated	include/Font/Font.h	4	ours				752748834fa3	pending	
-field:FontRenderer::m_color	field	FontRenderer::m_color	include/Font/Font.h	6	ours				752748834fa3	pending	
-field:FontRenderer::m_font	field	FontRenderer::m_font	include/Font/Font.h	28	ours				752748834fa3	pending	
-field:FontRenderer::m_highlightEnabled	field	FontRenderer::m_highlightEnabled	include/Font/Font.h	2	ours				752748834fa3	pending	
-field:FontRenderer::m_shadowEnabled	field	FontRenderer::m_shadowEnabled	include/Font/Font.h	2	ours				752748834fa3	pending	
-global:g_largeFont	global	g_largeFont	include/Font/Font.h	3	ours				fd081961c8e7	pending	
-global:g_mediumFont	global	g_mediumFont	include/Font/Font.h	3	ours				fd081961c8e7	pending	
-global:g_smallFont	global	g_smallFont	include/Font/Font.h	3	ours				fd081961c8e7	pending	
-global:g_tinyFont	global	g_tinyFont	include/Font/Font.h	3	ours				fd081961c8e7	pending	
-macro:SET_FONT_GLYPH_SIZE	macro	SET_FONT_GLYPH_SIZE	include/Font/Font.h	2	ours				b777e8e06203	pending	
-method:Font::AllocateMemory	method	Font::AllocateMemory	include/Font/Font.h	1	ours			not judged: library object	4b20ab4b8873	pending	
-method:Font::FreeMemory	method	Font::FreeMemory	include/Font/Font.h	7	ours			not judged: library object	4b20ab4b8873	pending	
-method:Font::GetGlyphBitmap	method	Font::GetGlyphBitmap	include/Font/Font.h	1	ours			not judged: library object	4b20ab4b8873	pending	
-method:Font::GetGlyphSize	method	Font::GetGlyphSize	include/Font/Font.h	4	ours			not judged: library object	4b20ab4b8873	pending	
-method:Font::GetMaxHeight	method	Font::GetMaxHeight	include/Font/Font.h	18	ours			not judged: library object	4b20ab4b8873	pending	
-method:Font::LoadFont	method	Font::LoadFont	include/Font/Font.h	4	ours			not judged: library object	4b20ab4b8873	pending	
-method:Font::SaveFont	method	Font::SaveFont	include/Font/Font.h	0	ours			not judged: library object	4b20ab4b8873	pending	
-method:Font::SetGlyphSize	method	Font::SetGlyphSize	include/Font/Font.h	0	ours			not judged: library object	4b20ab4b8873	pending	
-method:FontRenderer::DrawGlyphRun	method	FontRenderer::DrawGlyphRun	include/Font/Font.h	3	ours			not judged: library object	4b20ab4b8873	pending	
-method:FontRenderer::DrawLine	method	FontRenderer::DrawLine	include/Font/Font.h	10	ours			not judged: library object	4b20ab4b8873	pending	
-method:FontRenderer::DrawLineClipped	method	FontRenderer::DrawLineClipped	include/Font/Font.h	1	ours			not judged: library object	4b20ab4b8873	pending	
-method:FontRenderer::DrawWrapped	method	FontRenderer::DrawWrapped	include/Font/Font.h	2	ours			not judged: library object	4b20ab4b8873	pending	
-method:FontRenderer::LayoutWrapped	method	FontRenderer::LayoutWrapped	include/Font/Font.h	0	ours			not judged: library object	4b20ab4b8873	pending	
-method:FontRenderer::MeasureText	method	FontRenderer::MeasureText	include/Font/Font.h	19	ours			not judged: library object	4b20ab4b8873	pending	
-method:FontRenderer::MeasureWrapped	method	FontRenderer::MeasureWrapped	include/Font/Font.h	1	ours			not judged: library object	4b20ab4b8873	pending	
-method:FontRenderer::SetColor	method	FontRenderer::SetColor	include/Font/Font.h	5	ours			not judged: library object	4b20ab4b8873	pending	
-method:FontRenderer::SetFont	method	FontRenderer::SetFont	include/Font/Font.h	4	ours			not judged: library object	4b20ab4b8873	pending	
-file:FontBlendInline.h	file	FontBlendInline.h	include/Font/FontBlendInline.h	1	ours				dc06e46a0711	pending	
-function:BlendChannel	function	BlendChannel	include/Font/FontBlendInline.h	3	ours			not judged: no retail address	3d09bf0bfaac	pending	
-function:BlendPixel16	function	BlendPixel16	include/Font/FontBlendInline.h	1	ours			not judged: no retail address	3d09bf0bfaac	pending	
-function:RunRightEdge	function	RunRightEdge	include/Font/FontBlendInline.h	1	ours			not judged: no retail address	3d09bf0bfaac	pending	
+macro:IDX	macro	IDX	include/Enums.h	1875	ours				b6a495f506f5	pending	
+file:Font.h	file	Font.h	include/Font/Font.h	2	ours				f082d3d92718	keep	the font file and its renderer: the whole of one archive between NetMgr.lib and the FEC archive (config/link_archives.tsv, anon26)
+class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	keep	our name: a library class without RTTI or a jump. LithTech's later LithFont shares nothing with it
+class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	keep	our name: a library class without RTTI or a jump; draws and measures with the font it is given
+field:Font::m_glyphBitmaps	field	Font::m_glyphBitmaps	include/Font/Font.h	12	ours				752748834fa3	keep	fits every reader and writer
+field:Font::m_glyphCount	field	Font::m_glyphCount	include/Font/Font.h	13	ours				752748834fa3	keep	fits every reader and writer
+field:Font::m_glyphSizes	field	Font::m_glyphSizes	include/Font/Font.h	15	ours				752748834fa3	keep	fits every reader and writer
+field:Font::m_maxHeight	field	Font::m_maxHeight	include/Font/Font.h	3	ours				752748834fa3	keep	fits every reader and writer
+field:Font::m_storageAllocated	field	Font::m_storageAllocated	include/Font/Font.h	4	ours				752748834fa3	keep	fits every reader and writer
+field:FontRenderer::m_color	field	FontRenderer::m_color	include/Font/Font.h	6	ours				752748834fa3	keep	fits every reader and writer
+field:FontRenderer::m_font	field	FontRenderer::m_font	include/Font/Font.h	28	ours				752748834fa3	keep	fits every reader and writer
+field:FontRenderer::m_highlightEnabled	field	FontRenderer::m_highlightEnabled	include/Font/Font.h	2	ours				752748834fa3	keep	fits every reader and writer
+field:FontRenderer::m_shadowEnabled	field	FontRenderer::m_shadowEnabled	include/Font/Font.h	2	ours				752748834fa3	keep	fits every reader and writer
+global:g_largeFont	global	g_largeFont	include/Font/Font.h	3	ours				fd081961c8e7	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
+global:g_mediumFont	global	g_mediumFont	include/Font/Font.h	3	ours				fd081961c8e7	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
+global:g_smallFont	global	g_smallFont	include/Font/Font.h	3	ours				fd081961c8e7	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
+global:g_tinyFont	global	g_tinyFont	include/Font/Font.h	3	ours				fd081961c8e7	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
+method:Font::AllocateMemory	method	Font::AllocateMemory	include/Font/Font.h	1	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:Font::FreeMemory	method	Font::FreeMemory	include/Font/Font.h	7	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:Font::GetGlyphBitmap	method	Font::GetGlyphBitmap	include/Font/Font.h	1	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:Font::GetGlyphSize	method	Font::GetGlyphSize	include/Font/Font.h	4	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:Font::GetMaxHeight	method	Font::GetMaxHeight	include/Font/Font.h	18	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:Font::LoadFont	method	Font::LoadFont	include/Font/Font.h	4	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:Font::SaveFont	method	Font::SaveFont	include/Font/Font.h	0	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:Font::SetGlyphSize	method	Font::SetGlyphSize	include/Font/Font.h	0	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:FontRenderer::DrawGlyphRun	method	FontRenderer::DrawGlyphRun	include/Font/Font.h	3	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:FontRenderer::DrawLine	method	FontRenderer::DrawLine	include/Font/Font.h	10	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:FontRenderer::DrawLineClipped	method	FontRenderer::DrawLineClipped	include/Font/Font.h	1	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:FontRenderer::DrawWrapped	method	FontRenderer::DrawWrapped	include/Font/Font.h	2	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:FontRenderer::LayoutWrapped	method	FontRenderer::LayoutWrapped	include/Font/Font.h	0	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:FontRenderer::MeasureText	method	FontRenderer::MeasureText	include/Font/Font.h	19	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:FontRenderer::MeasureWrapped	method	FontRenderer::MeasureWrapped	include/Font/Font.h	1	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:FontRenderer::SetColor	method	FontRenderer::SetColor	include/Font/Font.h	5	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+method:FontRenderer::SetFont	method	FontRenderer::SetFont	include/Font/Font.h	4	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
+file:FontBlendInline.h	file	FontBlendInline.h	include/Font/FontBlendInline.h	1	ours				dc06e46a0711	keep	the two blend helpers of DrawGlyphRun
+function:BlendChannel	function	BlendChannel	include/Font/FontBlendInline.h	3	ours			not judged: no retail address	3d09bf0bfaac	keep	weight one channel, one pixel by the coverage of a glyph byte
+function:BlendPixel16	function	BlendPixel16	include/Font/FontBlendInline.h	1	ours			not judged: no retail address	3d09bf0bfaac	keep	weight one channel, one pixel by the coverage of a glyph byte
 file:FontSel.h	file	FontSel.h	include/Font/FontSel.h	2	ours				7e79d01605cd	pending	
 enum:FontSel	enum	FontSel	include/Font/FontSel.h	2	ours				f43f351ba104	pending	
 enumerator:FontSel::FONTSEL_LARGE	enumerator	FontSel::FONTSEL_LARGE	include/Font/FontSel.h	8	ours				72f5e1cb6903	pending	
@@ -9409,94 +9418,87 @@ enumerator:BYTE_RUN_CONTROL_MASK	enumerator	BYTE_RUN_CONTROL_MASK	include/Image/
 enumerator:BYTE_RUN_LENGTH_MASK	enumerator	BYTE_RUN_LENGTH_MASK	include/Image/ByteRunEncoding.h	8	ours				6398c0ba4832	pending	
 enumerator:BYTE_RUN_MARKER	enumerator	BYTE_RUN_MARKER	include/Image/ByteRunEncoding.h	8	ours				6398c0ba4832	pending	
 macro:DECODE_BYTE_RUN_LINE	macro	DECODE_BYTE_RUN_LINE	include/Image/ByteRunEncoding.h	8	ours				b61bf484bee5	pending	
-file:CImage.h	file	CImage.h	include/Image/CImage.h	155	ours				421c744cf600	pending	
+file:CImage.h	file	CImage.h	include/Image/CImage.h	155	ours				421c744cf600	keep	named for its class, which RTTI proves
 class:CImage	class	CImage	include/Image/CImage.h	206	rtti	RTTI class CImage		fits	4346059bdc2e	auto:rtti	
-field:CImage::m_anchorX	field	CImage::m_anchorX	include/Image/CImage.h	13	ours				eb3ee97e6927	pending	
-field:CImage::m_anchorY	field	CImage::m_anchorY	include/Image/CImage.h	13	ours				eb3ee97e6927	pending	
-field:CImage::m_bltFastFlags	field	CImage::m_bltFastFlags	include/Image/CImage.h	13	ours				eb3ee97e6927	pending	
-field:CImage::m_height	field	CImage::m_height	include/Image/CImage.h	18	ours				eb3ee97e6927	pending	
-field:CImage::m_originX	field	CImage::m_originX	include/Image/CImage.h	16	ours				eb3ee97e6927	pending	
-field:CImage::m_originY	field	CImage::m_originY	include/Image/CImage.h	16	ours				eb3ee97e6927	pending	
-field:CImage::m_owned	field	CImage::m_owned	include/Image/CImage.h	24	ours				eb3ee97e6927	pending	
-field:CImage::m_surface	field	CImage::m_surface	include/Image/CImage.h	38	ours				eb3ee97e6927	pending	
-field:CImage::m_width	field	CImage::m_width	include/Image/CImage.h	19	ours				eb3ee97e6927	pending	
-global:g_bltFx	global	g_bltFx	include/Image/CImage.h	9	ours				7c7cac1404c8	pending	
-global:g_resourceInstallActive	global	g_resourceInstallActive	include/Image/CImage.h	20	ours				7c7cac1404c8	pending	
-global:g_surfaceColorKey	global	g_surfaceColorKey	include/Image/CImage.h	6	ours				7c7cac1404c8	pending	
-method:CImage::BlitFlipH	method	CImage::BlitFlipH	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::BlitFlipV	method	CImage::BlitFlipV	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::BlitNorm	method	CImage::BlitNorm	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::BlitShadeFlipH	method	CImage::BlitShadeFlipH	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::BlitShadeFlipHV	method	CImage::BlitShadeFlipHV	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::BlitShadeFlipV	method	CImage::BlitShadeFlipV	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::BlitShadeNorm	method	CImage::BlitShadeNorm	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::BuildShadeBlitter	method	CImage::BuildShadeBlitter	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::CopyFrom	method	CImage::CopyFrom	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::Create	method	CImage::Create	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::CreateBlankSurface	method	CImage::CreateBlankSurface	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::FlipBoth	method	CImage::FlipBoth	include/Image/CImage.h	0	ours			out	9edafbd06ba7	pending	
-method:CImage::FlipHorizontal	method	CImage::FlipHorizontal	include/Image/CImage.h	1	ours			out	9edafbd06ba7	pending	
-method:CImage::FlipVertical	method	CImage::FlipVertical	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::GetAnchorX	method	CImage::GetAnchorX	include/Image/CImage.h	32	ours			not judged: no retail address	9edafbd06ba7	pending	
-method:CImage::GetAnchorY	method	CImage::GetAnchorY	include/Image/CImage.h	40	ours			not judged: no retail address	9edafbd06ba7	pending	
-method:CImage::GetHeight	method	CImage::GetHeight	include/Image/CImage.h	12	ours			not judged: no retail address	9edafbd06ba7	pending	
-method:CImage::GetShadeBlitter	method	CImage::GetShadeBlitter	include/Image/CImage.h	18	ours		accessor:m_owned	not judged: no retail address	ebaa22e2f3e8	pending	
+field:CImage::m_anchorX	field	CImage::m_anchorX	include/Image/CImage.h	13	ours				eb3ee97e6927	keep	half the size: the centre, which the position names
+field:CImage::m_anchorY	field	CImage::m_anchorY	include/Image/CImage.h	13	ours				eb3ee97e6927	keep	half the size: the centre, which the position names
+field:CImage::m_bltFastFlags	field	CImage::m_bltFastFlags	include/Image/CImage.h	13	ours				eb3ee97e6927	keep	fits every reader and writer
+field:CImage::m_height	field	CImage::m_height	include/Image/CImage.h	20	ours				eb3ee97e6927	keep	fits every reader and writer
+field:CImage::m_originX	field	CImage::m_originX	include/Image/CImage.h	16	ours				eb3ee97e6927	keep	the offset stored in a PID or RID file
+field:CImage::m_originY	field	CImage::m_originY	include/Image/CImage.h	16	ours				eb3ee97e6927	keep	the offset stored in a PID or RID file
+field:CImage::m_shadeBlitter	field	CImage::m_shadeBlitter	include/Image/CImage.h	26	ours				eb3ee97e6927	keep	renamed from CImage::m_owned. applied: the accessor's own word
+field:CImage::m_surface	field	CImage::m_surface	include/Image/CImage.h	40	ours				eb3ee97e6927	keep	fits every reader and writer
+field:CImage::m_width	field	CImage::m_width	include/Image/CImage.h	21	ours				eb3ee97e6927	keep	fits every reader and writer
+global:g_bltFx	global	g_bltFx	include/Image/CImage.h	9	ours				7c7cac1404c8	keep	zero-initialised, so the .bss order says nothing about the name
+global:g_resourceInstallActive	global	g_resourceInstallActive	include/Image/CImage.h	20	ours				7c7cac1404c8	rename:g_imagesInSystemMemory	cross-file: see the globals row
+global:g_surfaceColorKey	global	g_surfaceColorKey	include/Image/CImage.h	6	ours				7c7cac1404c8	keep	zero-initialised, so the .bss order says nothing about the name
+method:CImage::BlitInvert	method	CImage::BlitInvert	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	renamed from CImage::BlitFlipH. applied: DDBLTFX_MIRRORUPDOWN, called for SPRITE_STATE_INVERT (the level editor's word)
+method:CImage::BlitMirror	method	CImage::BlitMirror	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	renamed from CImage::BlitFlipV. applied: DDBLTFX_MIRRORLEFTRIGHT, called for SPRITE_STATE_MIRROR (the level editor's word)
+method:CImage::BlitMirrorInvert	method	CImage::BlitMirrorInvert	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	renamed from CImage::BlitNorm. applied: it mirrors left-right and up-down; RenderImage calls it for SPRITE_STATE_MIRROR and SPRITE_STATE_INVERT together
+method:CImage::BlitShade	method	CImage::BlitShade	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	renamed from CImage::BlitShadeFlipHV. applied: the one that turns nothing; the old name said the opposite
+method:CImage::BlitShadeInvert	method	CImage::BlitShadeInvert	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	renamed from CImage::BlitShadeFlipH. applied: see BlitInvert
+method:CImage::BlitShadeMirror	method	CImage::BlitShadeMirror	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	renamed from CImage::BlitShadeFlipV. applied: see BlitMirror
+method:CImage::BlitShadeMirrorInvert	method	CImage::BlitShadeMirrorInvert	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	renamed from CImage::BlitShadeNorm. applied: mirror and flip are both set; the old name said the opposite
+method:CImage::BuildShadeBlitter	method	CImage::BuildShadeBlitter	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::CopyFrom	method	CImage::CopyFrom	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::Create	method	CImage::Create	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::CreateBlankSurface	method	CImage::CreateBlankSurface	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::FlipBoth	method	CImage::FlipBoth	include/Image/CImage.h	0	ours			out	9edafbd06ba7	keep	refuted by the jump table. 720 plain names of turning with 45 parameter types, three results and three accesses give no pair for the two slots that makes sense together; only Mirror(int) alone fits, which 2 of 400 words do by chance
+method:CImage::FlipHorizontal	method	CImage::FlipHorizontal	include/Image/CImage.h	1	ours			out	9edafbd06ba7	keep	refuted by the jump table. 720 plain names of turning with 45 parameter types, three results and three accesses give no pair for the two slots that makes sense together; only Mirror(int) alone fits, which 2 of 400 words do by chance
+method:CImage::FlipVertical	method	CImage::FlipVertical	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::GetAnchorX	method	CImage::GetAnchorX	include/Image/CImage.h	32	ours			not judged: no retail address	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::GetAnchorY	method	CImage::GetAnchorY	include/Image/CImage.h	40	ours			not judged: no retail address	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::GetHeight	method	CImage::GetHeight	include/Image/CImage.h	12	ours			not judged: no retail address	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::GetShadeBlitter	method	CImage::GetShadeBlitter	include/Image/CImage.h	18	ours			not judged: no retail address	9edafbd06ba7	keep	returns m_shadeBlitter
 method:CImage::GetType	method	CImage::GetType	include/Image/CImage.h	0	ours			fits	9edafbd06ba7	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
-method:CImage::GetWidth	method	CImage::GetWidth	include/Image/CImage.h	12	ours			not judged: no retail address	9edafbd06ba7	pending	
+method:CImage::GetWidth	method	CImage::GetWidth	include/Image/CImage.h	12	ours			not judged: no retail address	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
 method:CImage::IsValid	method	CImage::IsValid	include/Image/CImage.h	0	ours			fits	9edafbd06ba7	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
-method:CImage::LoadDispatch	method	CImage::LoadDispatch	include/Image/CImage.h	2	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::Reload	method	CImage::Reload	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::RenderFrame	method	CImage::RenderFrame	include/Image/CImage.h	41	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::RenderFrameClipped	method	CImage::RenderFrameClipped	include/Image/CImage.h	3	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::RenderImage	method	CImage::RenderImage	include/Image/CImage.h	5	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::Resolve	method	CImage::Resolve	include/Image/CImage.h	3	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::SetBltFastFlags	method	CImage::SetBltFastFlags	include/Image/CImage.h	3	ours			not judged: no retail address	9edafbd06ba7	pending	
-method:CImage::SetOrigin	method	CImage::SetOrigin	include/Image/CImage.h	0	ours			not judged: library object	9edafbd06ba7	pending	
-method:CImage::Unload	method	CImage::Unload	include/Image/CImage.h	2	ours			not judged: library object	9edafbd06ba7	pending	
-typedef:BlitRect	typedef	BlitRect	include/Image/CImage.h	0	ours				72c43e3a6241	pending	
+method:CImage::LoadDispatch	method	CImage::LoadDispatch	include/Image/CImage.h	2	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::Reload	method	CImage::Reload	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::RenderFrame	method	CImage::RenderFrame	include/Image/CImage.h	41	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::RenderFrameClipped	method	CImage::RenderFrameClipped	include/Image/CImage.h	3	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::RenderImage	method	CImage::RenderImage	include/Image/CImage.h	5	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::Resolve	method	CImage::Resolve	include/Image/CImage.h	3	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::SetBltFastFlags	method	CImage::SetBltFastFlags	include/Image/CImage.h	3	ours			not judged: no retail address	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::SetOrigin	method	CImage::SetOrigin	include/Image/CImage.h	0	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
+method:CImage::Unload	method	CImage::Unload	include/Image/CImage.h	2	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
 file:CImageShade.h	file	CImageShade.h	include/Image/CImageShade.h	2	ours				9f8be73d517f	keep	new key; the two shade helpers of one image until they are CImage members
 function:SetImageShadeMode	function	SetImageShadeMode	include/Image/CImageShade.h	8	ours			not judged: no retail address	784fc1e3ff6a	keep	new key; proposal: CImage::SetShadeMode
 function:SetImageShadeTable	function	SetImageShadeTable	include/Image/CImageShade.h	8	ours			not judged: no retail address	784fc1e3ff6a	keep	new key; proposal: CImage::SetShadeTable
-file:FileImage.h	file	FileImage.h	include/Image/FileImage.h	1	ours				125a26b33978	pending	
-global:g_grayRamp	global	g_grayRamp	include/Image/FileImage.h	2	ours				214db948d95f	pending	
-global:g_paletteRampBuf	global	g_paletteRampBuf	include/Image/FileImage.h	2	ours				214db948d95f	pending	
-file:FileImageParse.h	file	FileImageParse.h	include/Image/FileImageParse.h	2	ours				ef5b099f4c6a	pending	
-macro:BEGIN_FILE_IMAGE_PARSE	macro	BEGIN_FILE_IMAGE_PARSE	include/Image/FileImageParse.h	3	ours				3280fbde35aa	pending	
-file:FileImageRecords.h	file	FileImageRecords.h	include/Image/FileImageRecords.h	2	ours				d9f0d8fd669e	pending	
-field:Bmp256Info::m_bmiColors	field	Bmp256Info::m_bmiColors	include/Image/FileImageRecords.h	9	ours				a12bd04e566e	pending	
-field:Bmp256Info::m_bmiHeader	field	Bmp256Info::m_bmiHeader	include/Image/FileImageRecords.h	11	ours				a12bd04e566e	pending	
-field:BmpFileHeaderStamp::m_bytes	field	BmpFileHeaderStamp::m_bytes	include/Image/FileImageRecords.h	3	ours				a12bd04e566e	pending	
-field:BmpFileHeaderStamp::m_hdr	field	BmpFileHeaderStamp::m_hdr	include/Image/FileImageRecords.h	12	ours				a12bd04e566e	pending	
-field:BmpFileImage::m_fh	field	BmpFileImage::m_fh	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	pending	
-field:BmpFileImage::m_info	field	BmpFileImage::m_info	include/Image/FileImageRecords.h	3	ours				a12bd04e566e	pending	
-field:PcxHeader::m_bitsPerPixel	field	PcxHeader::m_bitsPerPixel	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_bytesPerLine	field	PcxHeader::m_bytesPerLine	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_encoding	field	PcxHeader::m_encoding	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_filler	field	PcxHeader::m_filler	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_magic	field	PcxHeader::m_magic	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_palette	field	PcxHeader::m_palette	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_paletteInfo	field	PcxHeader::m_paletteInfo	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_planes	field	PcxHeader::m_planes	include/Image/FileImageRecords.h	3	ours				a12bd04e566e	pending	
-field:PcxHeader::m_reserved	field	PcxHeader::m_reserved	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_version	field	PcxHeader::m_version	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_xDpi	field	PcxHeader::m_xDpi	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_xMax	field	PcxHeader::m_xMax	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	pending	
-field:PcxHeader::m_xMin	field	PcxHeader::m_xMin	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	pending	
-field:PcxHeader::m_xScreenSize	field	PcxHeader::m_xScreenSize	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_yDpi	field	PcxHeader::m_yDpi	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxHeader::m_yMax	field	PcxHeader::m_yMax	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	pending	
-field:PcxHeader::m_yMin	field	PcxHeader::m_yMin	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	pending	
-field:PcxHeader::m_yScreenSize	field	PcxHeader::m_yScreenSize	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxRgb::m_blue	field	PcxRgb::m_blue	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxRgb::m_green	field	PcxRgb::m_green	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-field:PcxRgb::m_red	field	PcxRgb::m_red	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	pending	
-struct:Bmp256Info	struct	Bmp256Info	include/Image/FileImageRecords.h	3	ours			not judged: no destructor or default constructor has a jump	1bd7e415fd99	pending	
-struct:BmpFileImage	struct	BmpFileImage	include/Image/FileImageRecords.h	9	ours			not judged: no destructor or default constructor has a jump	1bd7e415fd99	pending	
-struct:PcxHeader	struct	PcxHeader	include/Image/FileImageRecords.h	12	ours			not judged: no destructor or default constructor has a jump	1bd7e415fd99	pending	
-struct:PcxRgb	struct	PcxRgb	include/Image/FileImageRecords.h	1	ours			not judged: no destructor or default constructor has a jump	1bd7e415fd99	pending	
-union:BmpFileHeaderStamp	union	BmpFileHeaderStamp	include/Image/FileImageRecords.h	3	ours				42846d59a642	pending	
+file:FileImageParse.h	file	FileImageParse.h	include/Image/FileImageParse.h	2	ours				ef5b099f4c6a	keep	the one macro that CImage.cpp and DDrawSurfacePair.cpp share
+macro:BEGIN_FILE_IMAGE_PARSE	macro	BEGIN_FILE_IMAGE_PARSE	include/Image/FileImageParse.h	3	ours				3280fbde35aa	keep	file type to image format, then the bytes; the same text in three functions, and the local it declares shows in all of them
+file:FileImageRecords.h	file	FileImageRecords.h	include/Image/FileImageRecords.h	2	ours				d9f0d8fd669e	keep	the BMP and PCX records of the surface loaders
+field:Bmp256Info::m_bmiColors	field	Bmp256Info::m_bmiColors	include/Image/FileImageRecords.h	9	ours				a12bd04e566e	rename:colors	the surviving twin DIB_BMI256 of dib.h has hdr and colors; DIRPAL.cpp uses it (proposals)
+field:Bmp256Info::m_bmiHeader	field	Bmp256Info::m_bmiHeader	include/Image/FileImageRecords.h	16	ours				a12bd04e566e	rename:hdr	the surviving twin DIB_BMI256 of dib.h has hdr and colors; goes with colors (proposals)
+field:BmpFileImage::m_fh	field	BmpFileImage::m_fh	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	keep	a .BMP file of 256 colours from its first byte
+field:BmpFileImage::m_info	field	BmpFileImage::m_info	include/Image/FileImageRecords.h	8	ours				a12bd04e566e	keep	a .BMP file of 256 colours from its first byte
+field:PcxHeader::bitsPerPixel	field	PcxHeader::bitsPerPixel	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_bitsPerPixel. applied: the PCX header of Monolith's dib.h and load_pcx.h (DIB_PCXHDR, REZ_PCXHDR) has the same fields under these names
+field:PcxHeader::bytesPerLine	field	PcxHeader::bytesPerLine	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_bytesPerLine. applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+field:PcxHeader::encoding	field	PcxHeader::encoding	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_encoding. applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+field:PcxHeader::filler	field	PcxHeader::filler	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	proven	DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+field:PcxHeader::manufacturer	field	PcxHeader::manufacturer	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_magic. applied: DIB_PCXHDR and REZ_PCXHDR
+field:PcxHeader::pal16	field	PcxHeader::pal16	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_palette. applied: DIB_PCXHDR and REZ_PCXHDR
+field:PcxHeader::paletteInfo	field	PcxHeader::paletteInfo	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_paletteInfo. applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+field:PcxHeader::planes	field	PcxHeader::planes	include/Image/FileImageRecords.h	4	ours				a12bd04e566e	keep	renamed from PcxHeader::m_planes. applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+field:PcxHeader::reserved	field	PcxHeader::reserved	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_reserved. applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+field:PcxHeader::version	field	PcxHeader::version	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_version. applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+field:PcxHeader::x0	field	PcxHeader::x0	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	keep	renamed from PcxHeader::m_xMin. applied: DIB_PCXHDR and REZ_PCXHDR
+field:PcxHeader::x1	field	PcxHeader::x1	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	keep	renamed from PcxHeader::m_xMax. applied: DIB_PCXHDR and REZ_PCXHDR
+field:PcxHeader::xDPI	field	PcxHeader::xDPI	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	proven	DIB_PCXHDR and REZ_PCXHDR
+field:PcxHeader::xScreenSize	field	PcxHeader::xScreenSize	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	proven	DIB_PCXHDR and REZ_PCXHDR
+field:PcxHeader::y0	field	PcxHeader::y0	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	keep	renamed from PcxHeader::m_yMin. applied: DIB_PCXHDR and REZ_PCXHDR
+field:PcxHeader::y1	field	PcxHeader::y1	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	keep	renamed from PcxHeader::m_yMax. applied: DIB_PCXHDR and REZ_PCXHDR
+field:PcxHeader::yDPI	field	PcxHeader::yDPI	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	proven	DIB_PCXHDR and REZ_PCXHDR
+field:PcxHeader::yScreenSize	field	PcxHeader::yScreenSize	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	proven	DIB_PCXHDR and REZ_PCXHDR
+field:PcxRgb::blue	field	PcxRgb::blue	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxRgb::m_blue. applied: DIB_PCXRGB and REZ_PCXRGB
+field:PcxRgb::green	field	PcxRgb::green	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxRgb::m_green. applied: DIB_PCXRGB and REZ_PCXRGB
+field:PcxRgb::red	field	PcxRgb::red	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxRgb::m_red. applied: DIB_PCXRGB and REZ_PCXRGB
+struct:Bmp256Info	struct	Bmp256Info	include/Image/FileImageRecords.h	3	ours			not judged: no destructor or default constructor has a jump	1bd7e415fd99	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
+struct:BmpFileImage	struct	BmpFileImage	include/Image/FileImageRecords.h	6	ours			not judged: no destructor or default constructor has a jump	1bd7e415fd99	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
+struct:PcxHeader	struct	PcxHeader	include/Image/FileImageRecords.h	8	ours			not judged: no destructor or default constructor has a jump	1bd7e415fd99	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
+struct:PcxRgb	struct	PcxRgb	include/Image/FileImageRecords.h	1	ours			not judged: no destructor or default constructor has a jump	1bd7e415fd99	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
 file:Image.h	file	Image.h	include/Image/Image.h	6	ours				02ded5cc949e	pending	
-class:CFileImagePal	class	CFileImagePal	include/Image/Image.h	11	ours			not judged: no destructor or default constructor has a jump	e343d7f12192	pending	
+class:CFileImagePal	class	CFileImagePal	include/Image/Image.h	10	ours			not judged: no destructor or default constructor has a jump	e343d7f12192	pending	
 class:CFileImageSurface	class	CFileImageSurface	include/Image/Image.h	12	ours			not judged: no destructor or default constructor has a jump	e343d7f12192	pending	
 field:CFileImagePal::m_reserved	field	CFileImagePal::m_reserved	include/Image/Image.h	0	ours				c26707797b22	pending	
 field:CFileImagePal::m_srcPalette	field	CFileImagePal::m_srcPalette	include/Image/Image.h	2	ours				c26707797b22	pending	
@@ -9504,9 +9506,9 @@ method:CFileImageSurface::GetPoolKind	method	CFileImageSurface::GetPoolKind	incl
 method:CFileImageSurface::LoadByExt	method	CFileImageSurface::LoadByExt	include/Image/Image.h	1	ours			not judged: library object	f453e5b9557a	pending	
 method:CFileImageSurface::LoadKeyed	method	CFileImageSurface::LoadKeyed	include/Image/Image.h	1	ours			not judged: library object	f453e5b9557a	pending	
 method:CFileImageSurface::ResolveEx	method	CFileImageSurface::ResolveEx	include/Image/Image.h	1	ours			not judged: library object	f453e5b9557a	pending	
-file:ImageClipMacros.h	file	ImageClipMacros.h	include/Image/ImageClipMacros.h	1	ours				f030a3ea05f7	pending	
-macro:DECLARE_CLIPPED_IMAGE_RECT	macro	DECLARE_CLIPPED_IMAGE_RECT	include/Image/ImageClipMacros.h	7	ours				d2c5b313e3d2	pending	
-macro:DECLARE_IMAGE_DEST_EXTENTS	macro	DECLARE_IMAGE_DEST_EXTENTS	include/Image/ImageClipMacros.h	8	ours				d2c5b313e3d2	pending	
+file:ImageClipMacros.h	file	ImageClipMacros.h	include/Image/ImageClipMacros.h	1	ours				f030a3ea05f7	keep	the two macros of the eight blits of CImage
+macro:DECLARE_CLIPPED_IMAGE_RECT	macro	DECLARE_CLIPPED_IMAGE_RECT	include/Image/ImageClipMacros.h	7	ours				d2c5b313e3d2	keep	the same text in eight blits; a macro, because it declares the locals that the rest of the function uses. No other build keeps a helper for it
+macro:DECLARE_IMAGE_DEST_EXTENTS	macro	DECLARE_IMAGE_DEST_EXTENTS	include/Image/ImageClipMacros.h	8	ours				d2c5b313e3d2	keep	the same text in eight blits; a macro, because it declares the locals that the rest of the function uses. No other build keeps a helper for it
 file:ImageRotate.h	file	ImageRotate.h	include/Image/ImageRotate.h	1	ours				88dd1a6559e1	pending	
 function:ImageRotateBlit	function	ImageRotateBlit	include/Image/ImageRotate.h	3	ours			not judged: library object	2cda4f0b4b06	pending	
 file:ImageSet.h	file	ImageSet.h	include/Image/ImageSet.h	34	ours				53f3018fec17	pending	
@@ -9517,12 +9519,16 @@ enumerator:PCX_HEADER_SIZE	enumerator	PCX_HEADER_SIZE	include/Image/PcxFormat.h	
 enumerator:PcxBitsPerPlane::PCX_BITS_PER_PLANE_8	enumerator	PcxBitsPerPlane::PCX_BITS_PER_PLANE_8	include/Image/PcxFormat.h	0	ours				8c72f808660c	pending	
 enumerator:PcxPlaneCount::PCX_PLANES_PALETTED	enumerator	PcxPlaneCount::PCX_PLANES_PALETTED	include/Image/PcxFormat.h	2	ours				8c72f808660c	pending	
 enumerator:PcxPlaneCount::PCX_PLANES_RGB	enumerator	PcxPlaneCount::PCX_PLANES_RGB	include/Image/PcxFormat.h	2	ours				8c72f808660c	pending	
-file:PolygonWinding.h	file	PolygonWinding.h	include/Image/PolygonWinding.h	1	ours				5bca2f6aec02	pending	
-enum:PolygonWinding	enum	PolygonWinding	include/Image/PolygonWinding.h	2	ours				db6bfca30e1b	pending	
-enumerator:PolygonWinding::POLYGON_WINDING_CLOCKWISE	enumerator	PolygonWinding::POLYGON_WINDING_CLOCKWISE	include/Image/PolygonWinding.h	2	ours				8f7e50ad1aef	pending	
-enumerator:PolygonWinding::POLYGON_WINDING_COUNTERCLOCKWISE	enumerator	PolygonWinding::POLYGON_WINDING_COUNTERCLOCKWISE	include/Image/PolygonWinding.h	1	ours				8f7e50ad1aef	pending	
-enumerator:PolygonWinding::POLYGON_WINDING_UNSET	enumerator	PolygonWinding::POLYGON_WINDING_UNSET	include/Image/PolygonWinding.h	4	ours				8f7e50ad1aef	pending	
+file:PolygonWinding.h	file	PolygonWinding.h	include/Image/PolygonWinding.h	1	ours				5bca2f6aec02	keep	the one enum of PolyIsConvexCW
+enum:PolygonWinding	enum	PolygonWinding	include/Image/PolygonWinding.h	2	ours				db6bfca30e1b	keep	the sign of a cross product and no sign yet
+enumerator:PolygonWinding::POLYGON_WINDING_CLOCKWISE	enumerator	PolygonWinding::POLYGON_WINDING_CLOCKWISE	include/Image/PolygonWinding.h	2	ours				8f7e50ad1aef	keep	see the enum
+enumerator:PolygonWinding::POLYGON_WINDING_COUNTERCLOCKWISE	enumerator	PolygonWinding::POLYGON_WINDING_COUNTERCLOCKWISE	include/Image/PolygonWinding.h	1	ours				8f7e50ad1aef	keep	see the enum
+enumerator:PolygonWinding::POLYGON_WINDING_UNSET	enumerator	PolygonWinding::POLYGON_WINDING_UNSET	include/Image/PolygonWinding.h	4	ours				8f7e50ad1aef	keep	see the enum
 file:RasterVtx.h	file	RasterVtx.h	include/Image/RasterVtx.h	2	ours				751bce41879e	pending	
+enumerator:CLIP_VERTEX_CAPACITY	enumerator	CLIP_VERTEX_CAPACITY	include/Image/RasterVtx.h	2	ours				40ad37e4a1be	keep	vertices that one clip buffer holds
+enumerator:RASTER_CLIP_NONE	enumerator	RASTER_CLIP_NONE	include/Image/RasterVtx.h	5	ours				40ad37e4a1be	keep	given for the sides: clip to the destination surface
+enumerator:RASTER_FRACTION_BITS	enumerator	RASTER_FRACTION_BITS	include/Image/RasterVtx.h	13	ours				40ad37e4a1be	keep	renamed from WARP_TEXTURE_FRACTION_BITS. applied: FillPolygon steps in the same 18.14 numbers and has no texture
+enumerator:RASTER_ROW_COUNT	enumerator	RASTER_ROW_COUNT	include/Image/RasterVtx.h	4	ours				40ad37e4a1be	keep	rows that one edge table holds
 field:ClipVtx::m_fu	field	ClipVtx::m_fu	include/Image/RasterVtx.h	7	ours				837d63ecaaae	pending	
 field:ClipVtx::m_fv	field	ClipVtx::m_fv	include/Image/RasterVtx.h	7	ours				837d63ecaaae	pending	
 field:ClipVtx::m_fx	field	ClipVtx::m_fx	include/Image/RasterVtx.h	10	ours				837d63ecaaae	pending	
@@ -9530,38 +9536,21 @@ field:ClipVtx::m_u	field	ClipVtx::m_u	include/Image/RasterVtx.h	26	ours				837d6
 field:ClipVtx::m_v	field	ClipVtx::m_v	include/Image/RasterVtx.h	26	ours				837d63ecaaae	pending	
 field:ClipVtx::m_x	field	ClipVtx::m_x	include/Image/RasterVtx.h	90	ours				837d63ecaaae	pending	
 field:ClipVtx::m_y	field	ClipVtx::m_y	include/Image/RasterVtx.h	100	ours				837d63ecaaae	pending	
+function:ClipPolygonToRect	function	ClipPolygonToRect	include/Image/RasterVtx.h	1	ours			not judged: library object	b7184d8200f0	pending	
+function:DrawTexturedPolygon	function	DrawTexturedPolygon	include/Image/RasterVtx.h	1	ours			not judged: library object	b7184d8200f0	pending	
 function:FillPolygon	function	FillPolygon	include/Image/RasterVtx.h	1	ours			not judged: library object	b7184d8200f0	pending	
-function:ImagePolyClipRect	function	ImagePolyClipRect	include/Image/RasterVtx.h	1	ours			not judged: library object	b7184d8200f0	pending	
 function:RotateRasterize	function	RotateRasterize	include/Image/RasterVtx.h	2	ours			not judged: library object	b7184d8200f0	pending	
-function:WarpTextureBlit	function	WarpTextureBlit	include/Image/RasterVtx.h	1	ours			not judged: library object	b7184d8200f0	pending	
-global:g_rasterDestPtr	global	g_rasterDestPtr	include/Image/RasterVtx.h	8	ours				17720316696e	pending	
-global:g_rasterDestRow	global	g_rasterDestRow	include/Image/RasterVtx.h	12	ours				17720316696e	pending	
-global:g_rasterEdgeL	global	g_rasterEdgeL	include/Image/RasterVtx.h	4	ours				17720316696e	pending	
-global:g_rasterEdgeR	global	g_rasterEdgeR	include/Image/RasterVtx.h	6	ours				17720316696e	pending	
-global:g_rasterEvenClipPassBuffer	global	g_rasterEvenClipPassBuffer	include/Image/RasterVtx.h	24	ours				17720316696e	pending	
-global:g_rasterOddClipPassBuffer	global	g_rasterOddClipPassBuffer	include/Image/RasterVtx.h	16	ours				17720316696e	pending	
-global:g_rasterVtxCount	global	g_rasterVtxCount	include/Image/RasterVtx.h	2	ours				17720316696e	pending	
-struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	58	ours			not judged: no destructor or default constructor has a jump	3b16a4205eb7	pending	
-file:WarpTextureBlit.h	file	WarpTextureBlit.h	include/Image/WarpTextureBlit.h	1	ours				dfb7384c2b4a	pending	
-enumerator:WARP_TEXTURE_FRACTION_BITS	enumerator	WARP_TEXTURE_FRACTION_BITS	include/Image/WarpTextureBlit.h	13	ours				45b8c70ee76e	pending	
-function:WarpIsPow2	function	WarpIsPow2	include/Image/WarpTextureBlit.h	1	ours			not judged: library object	54e04ff3c53c	pending	
-global:g_warpColorkey	global	g_warpColorkey	include/Image/WarpTextureBlit.h	3	ours				d8aebb2726a1	pending	
-global:g_warpTexBase	global	g_warpTexBase	include/Image/WarpTextureBlit.h	4	ours				d8aebb2726a1	pending	
-global:g_warpU	global	g_warpU	include/Image/WarpTextureBlit.h	9	ours				d8aebb2726a1	pending	
-global:g_warpUMask	global	g_warpUMask	include/Image/WarpTextureBlit.h	4	ours				d8aebb2726a1	pending	
-global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours				d8aebb2726a1	pending	
-global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours				d8aebb2726a1	pending	
-global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours				d8aebb2726a1	pending	
-file:Ints.h	file	Ints.h	include/Ints.h	238	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	3360	ours				384d2ce2574b	pending	
-typedef:i16	typedef	i16	include/Ints.h	55	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	11022	ours				384d2ce2574b	pending	
+struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no destructor or default constructor has a jump	3b16a4205eb7	pending	
+file:Ints.h	file	Ints.h	include/Ints.h	236	ours				147c9098506d	pending	
+typedef:b32	typedef	b32	include/Ints.h	3509	ours				384d2ce2574b	pending	
+typedef:i16	typedef	i16	include/Ints.h	41	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	10814	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	14	ours				384d2ce2574b	pending	
-typedef:i8	typedef	i8	include/Ints.h	3	ours				384d2ce2574b	pending	
-typedef:u16	typedef	u16	include/Ints.h	568	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1365	ours				384d2ce2574b	pending	
+typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	pending	
+typedef:u16	typedef	u16	include/Ints.h	567	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1336	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
-typedef:u8	typedef	u8	include/Ints.h	872	ours				384d2ce2574b	pending	
+typedef:u8	typedef	u8	include/Ints.h	862	ours				384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	90	ours				96f42def7bbf	pending	
 class:CArchiver	class	CArchiver	include/Io/FileMem.h	333	ours			not judged: no destructor or default constructor has a jump	00744439eeba	proven	jump table: 125 slots, every Archive, Save and Load
 class:CFileMem	class	CFileMem	include/Io/FileMem.h	9	ours			not judged: no destructor or default constructor has a jump	00744439eeba	pending	
@@ -10243,8 +10232,8 @@ enumerator:NetSlotState::NETSLOT_EMPTY	enumerator	NetSlotState::NETSLOT_EMPTY	in
 enumerator:NetSlotState::NETSLOT_INACTIVE	enumerator	NetSlotState::NETSLOT_INACTIVE	include/NetMgr/NetSlotState.h	2	ours				e126746c1ac9	pending	
 enumerator:NetSlotState::NETSLOT_LOCAL	enumerator	NetSlotState::NETSLOT_LOCAL	include/NetMgr/NetSlotState.h	1	ours				e126746c1ac9	pending	
 enumerator:NetSlotState::NETSLOT_REMOTE	enumerator	NetSlotState::NETSLOT_REMOTE	include/NetMgr/NetSlotState.h	2	ours				e126746c1ac9	pending	
-file:Pix16.h	file	Pix16.h	include/Pix16.h	20	ours				a4aad1df807c	pending	
-class:RecordBytes	class	RecordBytes	include/Pix16.h	23	ours			not judged: no destructor or default constructor has a jump	11e30891699b	pending	
+file:Pix16.h	file	Pix16.h	include/Pix16.h	19	ours				a4aad1df807c	pending	
+class:RecordBytes	class	RecordBytes	include/Pix16.h	12	ours			not judged: no destructor or default constructor has a jump	11e30891699b	pending	
 field:Pix16CPtr::m_bytes	field	Pix16CPtr::m_bytes	include/Pix16.h	1	ours				1302d61b02f5	pending	
 field:Pix16CPtr::m_chars	field	Pix16CPtr::m_chars	include/Pix16.h	2	ours				1302d61b02f5	pending	
 field:Pix16CPtr::m_dwords	field	Pix16CPtr::m_dwords	include/Pix16.h	0	ours				1302d61b02f5	pending	
@@ -10259,9 +10248,9 @@ field:RecordBytes::m_bytes	field	RecordBytes::m_bytes	include/Pix16.h	0	ours				
 field:RecordBytes::m_chars	field	RecordBytes::m_chars	include/Pix16.h	0	ours				1302d61b02f5	pending	
 field:RecordBytes::m_dwords	field	RecordBytes::m_dwords	include/Pix16.h	0	ours				1302d61b02f5	pending	
 field:RecordBytes::m_rec	field	RecordBytes::m_rec	include/Pix16.h	0	ours				1302d61b02f5	pending	
-function:Load16	function	Load16	include/Pix16.h	1	ours			not judged: no retail address	55263c26be4b	pending	
+function:Load16	function	Load16	include/Pix16.h	0	ours			not judged: no retail address	55263c26be4b	pending	
 function:Pix16	function	Pix16	include/Pix16.h	9	ours			not judged: no retail address	55263c26be4b	pending	
-function:Row16	function	Row16	include/Pix16.h	6	ours			not judged: no retail address	55263c26be4b	pending	
+function:Row16	function	Row16	include/Pix16.h	7	ours			not judged: no retail address	55263c26be4b	pending	
 function:Span16	function	Span16	include/Pix16.h	4	ours			not judged: no retail address	55263c26be4b	pending	
 function:Store16	function	Store16	include/Pix16.h	0	ours			not judged: no retail address	55263c26be4b	pending	
 union:Pix16CPtr	union	Pix16CPtr	include/Pix16.h	3	ours				7dc074794c15	pending	
@@ -10646,7 +10635,7 @@ file:SafeDelete.h	file	SafeDelete.h	include/SafeDelete.h	24	ours				bb9115cb3792
 macro:SAFE_DELETE	macro	SAFE_DELETE	include/SafeDelete.h	74	ours				32d02f592cda	pending	
 macro:SAFE_DELETE_ARRAY	macro	SAFE_DELETE_ARRAY	include/SafeDelete.h	11	ours				32d02f592cda	pending	
 macro:SAFE_RELEASE	macro	SAFE_RELEASE	include/SafeDelete.h	16	ours				32d02f592cda	pending	
-file:include/StdAfx.h	file	StdAfx.h	include/StdAfx.h	237	ours				3f466a8ccecd	pending	
+file:include/StdAfx.h	file	StdAfx.h	include/StdAfx.h	235	ours				3f466a8ccecd	pending	
 function:timeGetTime	function	timeGetTime	include/StdAfx.h	27	ours			not judged: no retail address	930bce34d0c8	pending	
 macro:MFC_MESSAGE_MAP_CLASS	macro	MFC_MESSAGE_MAP_CLASS	include/StdAfx.h	3	ours				35d37e2e29aa	pending	
 typedef:CBattlezDlg::MfcMessageMapClass	typedef	CBattlezDlg::MfcMessageMapClass	include/StdAfx.h	3	ours				d2b32c01a764	pending	
@@ -10654,11 +10643,11 @@ typedef:CBattlezDlgColors::MfcMessageMapClass	typedef	CBattlezDlgColors::MfcMess
 typedef:CMultiStartDlg::MfcMessageMapClass	typedef	CMultiStartDlg::MfcMessageMapClass	include/StdAfx.h	3	ours				d2b32c01a764	pending	
 file:AsyncKeyState.h	file	AsyncKeyState.h	include/Utils/AsyncKeyState.h	148	ours				be51457c15c6	pending	
 enumerator:ASYNC_KEYSTATE_DOWN	enumerator	ASYNC_KEYSTATE_DOWN	include/Utils/AsyncKeyState.h	19	ours				39db53018343	pending	
-file:BitArrayWord.h	file	BitArrayWord.h	include/Utils/BitArrayWord.h	151	ours				4d099686ea03	pending	
-enumerator:BITARRAY_BIT_MASK	enumerator	BITARRAY_BIT_MASK	include/Utils/BitArrayWord.h	8	ours				5615948e6c1e	pending	
-enumerator:BITARRAY_WORD_BITS	enumerator	BITARRAY_WORD_BITS	include/Utils/BitArrayWord.h	11	ours				5615948e6c1e	pending	
-enumerator:BITARRAY_WORD_SHIFT	enumerator	BITARRAY_WORD_SHIFT	include/Utils/BitArrayWord.h	11	ours				5615948e6c1e	pending	
-file:DebugTiming.h	file	DebugTiming.h	include/Utils/DebugTiming.h	2	ours				fb95e7c31c77	pending	
+file:BitArrayWord.h	file	BitArrayWord.h	include/Utils/BitArrayWord.h	151	ours				4d099686ea03	todo	delete with its enum once BitSet.h has the surviving header's UB and UPB (proposals)
+enumerator:BITARRAY_BIT_MASK	enumerator	BITARRAY_BIT_MASK	include/Utils/BitArrayWord.h	8	ours				5615948e6c1e	todo	delete: the surviving ztools.h writes n & 31 (proposals)
+enumerator:BITARRAY_WORD_BITS	enumerator	BITARRAY_WORD_BITS	include/Utils/BitArrayWord.h	11	ours				5615948e6c1e	rename:UPB	surviving ztools.h: const int UB = 8*sizeof(unsigned), UPB = 8*sizeof(unsigned *). Cross-file: BitSet.h and src/ZTools use it (proposals)
+enumerator:BITARRAY_WORD_SHIFT	enumerator	BITARRAY_WORD_SHIFT	include/Utils/BitArrayWord.h	11	ours				5615948e6c1e	todo	delete: the surviving ztools.h writes n >> 5 (proposals)
+file:DebugTiming.h	file	DebugTiming.h	include/Utils/DebugTiming.h	2	ours				fb95e7c31c77	keep	one declaration, for WinMain, Multi, Play and State
 file:FreeNodePool.h	file	FreeNodePool.h	include/Utils/FreeNodePool.h	108	ours				a2acc8b7d788	pending	
 class:FreeNodePool	class	FreeNodePool	include/Utils/FreeNodePool.h	6	ours			not judged: no destructor or default constructor has a jump	3abda2740bf6	pending	
 field:FreeNodePool::Node::m_next	field	FreeNodePool::Node::m_next	include/Utils/FreeNodePool.h	0	ours				468c99c6d8e4	pending	
@@ -11500,8 +11489,8 @@ method:_zvec::get	method	_zvec::get	include/ZTools/ZVec.h	0	lineage	reassess-zve
 method:_zvec::high	method	_zvec::high	include/ZTools/ZVec.h	0	lineage	reassess-zvec-high-low		not judged: no retail address	c061979c5863	auto:lineage	
 method:_zvec::low	method	_zvec::low	include/ZTools/ZVec.h	0	ours			not judged: no retail address	fc3193d3f7f8	pending	
 file:rva.h	file	rva.h	include/rva.h	241	ours				200f902e2fda	pending	
-macro:DATA	macro	DATA	include/rva.h	475	ours				a653078ff8e7	pending	
-macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	0	ours				a653078ff8e7	pending	
+macro:DATA	macro	DATA	include/rva.h	471	ours				a653078ff8e7	pending	
+macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	2	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	720	ours				a653078ff8e7	pending	
 macro:RVA	macro	RVA	include/rva.h	3957	ours				a653078ff8e7	pending	
@@ -11535,25 +11524,16 @@ macro:MoveNoAppend@ButeMgr.cpp	macro	MoveNoAppend	src/ButeMgr/ButeMgr.cpp	1	ours
 macro:NumClasses@ButeMgr.cpp	macro	NumClasses	src/ButeMgr/ButeMgr.cpp	1	lineage	bute18-scanner-constants			41cffae56d3b	auto:lineage	
 macro:NumStates@ButeMgr.cpp	macro	NumStates	src/ButeMgr/ButeMgr.cpp	1	lineage	bute18-scanner-constants			41cffae56d3b	auto:lineage	
 macro:StartState@ButeMgr.cpp	macro	StartState	src/ButeMgr/ButeMgr.cpp	1	lineage	bute18-scanner-constants			41cffae56d3b	auto:lineage	
-file:Blowfish.cpp	file	Blowfish.cpp	src/CryptMgr/Blowfish.cpp	1	ours				4312620384ff	pending	
-field:aword::m_byte0@Blowfish.cpp	field	aword::m_byte0	src/CryptMgr/Blowfish.cpp	33	ours		ordinal-name		f286d8166e24	pending	
-field:aword::m_byte1@Blowfish.cpp	field	aword::m_byte1	src/CryptMgr/Blowfish.cpp	33	ours		ordinal-name		f286d8166e24	pending	
-field:aword::m_byte2@Blowfish.cpp	field	aword::m_byte2	src/CryptMgr/Blowfish.cpp	33	ours		ordinal-name		f286d8166e24	pending	
-field:aword::m_byte3@Blowfish.cpp	field	aword::m_byte3	src/CryptMgr/Blowfish.cpp	33	ours		ordinal-name		f286d8166e24	pending	
-field:aword::m_byte@Blowfish.cpp	field	aword::m_byte	src/CryptMgr/Blowfish.cpp	0	ours				54f24293a3d6	pending	
-field:aword::m_word@Blowfish.cpp	field	aword::m_word	src/CryptMgr/Blowfish.cpp	46	ours				54f24293a3d6	pending	
-field:aword@Blowfish.cpp	field	aword	src/CryptMgr/Blowfish.cpp	36	ours				54f24293a3d6	pending	
-global:s_bf_P@Blowfish.cpp	global	s_bf_P	src/CryptMgr/Blowfish.cpp	41	ours				e7968e8aaa64	pending	
-global:s_bf_P_Orig@Blowfish.cpp	global	s_bf_P_Orig	src/CryptMgr/Blowfish.cpp	1	ours				e7968e8aaa64	pending	
-global:s_bf_S@Blowfish.cpp	global	s_bf_S	src/CryptMgr/Blowfish.cpp	35	ours				e7968e8aaa64	pending	
-global:s_bf_S_Orig@Blowfish.cpp	global	s_bf_S_Orig	src/CryptMgr/Blowfish.cpp	1	ours				e7968e8aaa64	pending	
-macro:ROUND@Blowfish.cpp	macro	ROUND	src/CryptMgr/Blowfish.cpp	32	lineage	blowfish-authentic-source-layer			f63b62c02699	auto:lineage	
-macro:S@Blowfish.cpp	macro	S	src/CryptMgr/Blowfish.cpp	0	ours				c12c70b7701e	pending	
-macro:bf_F@Blowfish.cpp	macro	bf_F	src/CryptMgr/Blowfish.cpp	0	lineage	blowfish-authentic-source-layer			f63b62c02699	auto:lineage	
-macro:bf_N@Blowfish.cpp	macro	bf_N	src/CryptMgr/Blowfish.cpp	5	ours				c12c70b7701e	pending	
-union:aword@Blowfish.cpp	union	aword	src/CryptMgr/Blowfish.cpp	5	ours				150a0bc8b8b5	pending	
-file:CryptMgr.cpp	file	CryptMgr.cpp	src/CryptMgr/CryptMgr.cpp	1	ours				98f7b3c1268f	pending	
-file:FecCrypt.cpp	file	FecCrypt.cpp	src/Crypto/FecCrypt.cpp	1	ours				36b347f35ebf	pending	
+file:Blowfish.cpp	file	Blowfish.cpp	src/CryptMgr/Blowfish.cpp	1	lineage	src-libs-cryptmgr-blowfish-cpp			18bd6ad2e1ed	proven	lineage src-libs-cryptmgr-blowfish-cpp; NOLF's debug library names C:\proj\NOLF\lt2\lithshared\cryptmgr\blowfish.cpp
+global:bf_P@Blowfish.cpp	global	bf_P	src/CryptMgr/Blowfish.cpp	41	lineage	src-libs-cryptmgr-blowfish-cpp			0911b6e58095	auto:lineage	
+global:bf_P_Orig@Blowfish.cpp	global	bf_P_Orig	src/CryptMgr/Blowfish.cpp	1	lineage	src-libs-cryptmgr-blowfish-cpp			0911b6e58095	auto:lineage	renamed from s_bf_P_Orig. applied: surviving text, and _bf_P_Orig in NOLF's CryptMgr.lib
+global:bf_S@Blowfish.cpp	global	bf_S	src/CryptMgr/Blowfish.cpp	35	lineage	src-libs-cryptmgr-blowfish-cpp			0911b6e58095	auto:lineage	
+global:bf_S_Orig@Blowfish.cpp	global	bf_S_Orig	src/CryptMgr/Blowfish.cpp	1	lineage	src-libs-cryptmgr-blowfish-cpp			0911b6e58095	auto:lineage	renamed from s_bf_S_Orig. applied: surviving text, and _bf_S_Orig in NOLF's CryptMgr.lib
+macro:ROUND@Blowfish.cpp	macro	ROUND	src/CryptMgr/Blowfish.cpp	32	lineage	src-libs-cryptmgr-blowfish-cpp			f63b62c02699	auto:lineage	
+macro:S@Blowfish.cpp	macro	S	src/CryptMgr/Blowfish.cpp	0	lineage	src-libs-cryptmgr-blowfish-cpp			f63b62c02699	proven	surviving blowfish.cpp, word for word
+macro:bf_F@Blowfish.cpp	macro	bf_F	src/CryptMgr/Blowfish.cpp	0	lineage	src-libs-cryptmgr-blowfish-cpp			f63b62c02699	auto:lineage	
+file:CryptMgr.cpp	file	CryptMgr.cpp	src/CryptMgr/CryptMgr.cpp	1	lineage	src-libs-cryptmgr-cryptmgr-cpp			55193c69b611	proven	lineage src-libs-cryptmgr-cryptmgr-cpp; NOLF's debug library names C:\proj\NOLF\lt2\lithshared\cryptmgr\CryptMgr.cpp
+file:FecCrypt.cpp	file	FecCrypt.cpp	src/Crypto/FecCrypt.cpp	1	ours				36b347f35ebf	todo	rename FecMgr: CFecMgr fits retail's jump table, and a .FEC file is the movie container (Gruntz.FEC, GruntzLo.FEC), not an encrypted level (proposals)
 file:AniMgr.cpp	file	AniMgr.cpp	src/DDrawMgr/AniMgr.cpp	1	ours				a81d563d8668	keep	inferred: named after its class, which the jump table names (was AnimationRegistry.cpp)
 file:AniRecord.cpp	file	AniRecord.cpp	src/DDrawMgr/AniRecord.cpp	1	ours				6683e56f3877	pending	
 file:DDPageMgr.cpp	file	DDPageMgr.cpp	src/DDrawMgr/DDPageMgr.cpp	1	ours				f272436a66f6	pending	
@@ -11644,7 +11624,7 @@ file:DSndMgr.cpp	file	DSndMgr.cpp	src/Dsndmgr/DSndMgr.cpp	1	string	DSNDMGR.CPP		
 global:SOUND_LOAD_8BIT@DSndMgr.cpp	global	SOUND_LOAD_8BIT	src/Dsndmgr/DSndMgr.cpp	4	ours				032aae714132	keep	the option converts 16-bit samples
 global:s_volumeTable@DSndMgr.cpp	global	s_volumeTable	src/Dsndmgr/DSndMgr.cpp	4	ours				032aae714132	keep	renamed from g_volumeTable. done: file static
 macro:DSNDMGR_FILE@DSndMgr.cpp	macro	DSNDMGR_FILE	src/Dsndmgr/DSndMgr.cpp	34	ours				38b5b33d347c	proven	retail quotes the path
-file:Font.cpp	file	Font.cpp	src/Font/Font.cpp	1	ours				504aa8a66b5b	pending	
+file:Font.cpp	file	Font.cpp	src/Font/Font.cpp	1	ours				504aa8a66b5b	keep	the font file and its renderer: the whole of one archive between NetMgr.lib and the FEC archive (config/link_archives.tsv, anon26)
 file:ActionArea.cpp	file	ActionArea.cpp	src/Gruntz/ActionArea.cpp	1	ours				784d0d73bb4c	keep	named for its one class (RTTI)
 enumerator:ACTION_AREA_LIGHT_MIN@ActionArea.cpp	enumerator	ACTION_AREA_LIGHT_MIN	src/Gruntz/ActionArea.cpp	2	ours				1d2f532b8450	keep	new key; darkest light level of the pulse
 enumerator:ACTION_AREA_LIGHT_RANGE@ActionArea.cpp	enumerator	ACTION_AREA_LIGHT_RANGE	src/Gruntz/ActionArea.cpp	2	ours				1d2f532b8450	keep	new key; the pulse adds up to this
@@ -12132,16 +12112,27 @@ global:g_cdDriveLetter@WinAPICdRom.cpp	global	g_cdDriveLetter	src/Gruntz/WinAPIC
 file:WinMain.cpp	file	WinMain.cpp	src/Gruntz/WinMain.cpp	1	ours				cfe65c2c18f4	keep	WinMain and the start-up globals
 function:WinMain@WinMain.cpp	function	WinMain	src/Gruntz/WinMain.cpp	0	ours			fits	1a172c38ff71	pending	
 global:g_pApp@WinMain.cpp	global	g_pApp	src/Gruntz/WinMain.cpp	13	ours				15eeb92c87b5	keep	the application
-file:CImage.cpp	file	CImage.cpp	src/Image/CImage.cpp	1	ours				1a3505c0f610	pending	
-function:SurfaceColorKey@CImage.cpp	function	SurfaceColorKey	src/Image/CImage.cpp	3	ours			not judged: no retail address	b0296b04da6a	pending	
-file:FileImage.cpp	file	FileImage.cpp	src/Image/FileImage.cpp	1	ours				3a85ed57b2b2	pending	
-global:s_palBmp@FileImage.cpp	global	s_palBmp	src/Image/FileImage.cpp	2	ours				9ca09a3f199c	pending	
-global:s_palPcx@FileImage.cpp	global	s_palPcx	src/Image/FileImage.cpp	2	ours				9ca09a3f199c	pending	
-global:s_palPcxData@FileImage.cpp	global	s_palPcxData	src/Image/FileImage.cpp	2	ours				9ca09a3f199c	pending	
-global:s_palPidData@FileImage.cpp	global	s_palPidData	src/Image/FileImage.cpp	2	ours				9ca09a3f199c	pending	
-file:ImagePolyClip.cpp	file	ImagePolyClip.cpp	src/Image/ImagePolyClip.cpp	1	ours				a97f86e6a2ba	pending	
-function:PolyIsConvexCW@ImagePolyClip.cpp	function	PolyIsConvexCW	src/Image/ImagePolyClip.cpp	0	ours			not judged: library object	7eaea73a81d7	pending	
-global:s_degToRadNeg@ImagePolyClip.cpp	global	s_degToRadNeg	src/Image/ImagePolyClip.cpp	1	ours				02df47a187f5	pending	
+file:CImage.cpp	file	CImage.cpp	src/Image/CImage.cpp	1	ours				1a3505c0f610	keep	named for its class, which RTTI proves
+function:RestoreSurface@CImage.cpp	function	RestoreSurface	src/Image/CImage.cpp	1	ours			not judged: no retail address	b0296b04da6a	keep	an inline call that Reload's bytes need; belongs to CDDSurface (proposals)
+function:SurfaceColorKey@CImage.cpp	function	SurfaceColorKey	src/Image/CImage.cpp	3	ours			not judged: no retail address	b0296b04da6a	keep	the key of a keyed image or -1; three callers, expanded in all of them
+file:FileImage.cpp	file	FileImage.cpp	src/Image/FileImage.cpp	1	ours				3a85ed57b2b2	keep	the file formats of CDDSurface: one object of DDrawMgr.lib between DDRAWMGR.CPP and DIRPAL.CPP; no path or string names it
+file:ImagePolyClip.cpp	file	ImagePolyClip.cpp	src/Image/ImagePolyClip.cpp	1	ours				a97f86e6a2ba	keep	the polygon clipper and its two rasterizers; one object of DDrawMgr.lib behind FileImage.cpp. In no build of Claw or Get Medieval
+function:IsPowerOf2@ImagePolyClip.cpp	function	IsPowerOf2	src/Image/ImagePolyClip.cpp	1	ours			not judged: library object	7eaea73a81d7	keep	renamed from WarpIsPow2. applied
+function:PolyIsConvexCW@ImagePolyClip.cpp	function	PolyIsConvexCW	src/Image/ImagePolyClip.cpp	0	ours			not judged: library object	7eaea73a81d7	keep	says what it does; no caller in retail
+global:s_clipCount@ImagePolyClip.cpp	global	s_clipCount	src/Image/ImagePolyClip.cpp	2	ours				02df47a187f5	pending	
+global:s_clipEven@ImagePolyClip.cpp	global	s_clipEven	src/Image/ImagePolyClip.cpp	31	ours				02df47a187f5	pending	
+global:s_clipOdd@ImagePolyClip.cpp	global	s_clipOdd	src/Image/ImagePolyClip.cpp	16	ours				02df47a187f5	pending	
+global:s_destPixels@ImagePolyClip.cpp	global	s_destPixels	src/Image/ImagePolyClip.cpp	8	ours				02df47a187f5	pending	
+global:s_destRow@ImagePolyClip.cpp	global	s_destRow	src/Image/ImagePolyClip.cpp	12	ours				02df47a187f5	pending	
+global:s_leftEdge@ImagePolyClip.cpp	global	s_leftEdge	src/Image/ImagePolyClip.cpp	6	ours				02df47a187f5	pending	
+global:s_rightEdge@ImagePolyClip.cpp	global	s_rightEdge	src/Image/ImagePolyClip.cpp	4	ours				02df47a187f5	pending	
+global:s_texBase@ImagePolyClip.cpp	global	s_texBase	src/Image/ImagePolyClip.cpp	4	ours				02df47a187f5	keep	renamed from g_warpTexBase. applied
+global:s_texColorKey@ImagePolyClip.cpp	global	s_texColorKey	src/Image/ImagePolyClip.cpp	3	ours				02df47a187f5	keep	renamed from g_warpColorkey. applied
+global:s_texU@ImagePolyClip.cpp	global	s_texU	src/Image/ImagePolyClip.cpp	9	ours				02df47a187f5	keep	renamed from g_warpU. applied
+global:s_texUStep@ImagePolyClip.cpp	global	s_texUStep	src/Image/ImagePolyClip.cpp	6	ours				02df47a187f5	keep	renamed from g_warpUStep. applied
+global:s_texV@ImagePolyClip.cpp	global	s_texV	src/Image/ImagePolyClip.cpp	12	ours				02df47a187f5	keep	renamed from g_warpV. applied
+global:s_texVMask@ImagePolyClip.cpp	global	s_texVMask	src/Image/ImagePolyClip.cpp	4	ours				02df47a187f5	keep	renamed from g_warpUMask. applied: the loop masks V with it, to the bits above the width
+global:s_texVStep@ImagePolyClip.cpp	global	s_texVStep	src/Image/ImagePolyClip.cpp	9	ours				02df47a187f5	keep	renamed from g_warpVStep. applied
 file:basehash.cpp	file	basehash.cpp	src/Lith/basehash.cpp	1	lineage	src-libs-lith-basehash-cpp			550cfbf0fe53	auto:lineage	
 file:baselist.cpp	file	baselist.cpp	src/Lith/baselist.cpp	1	lineage	src-libs-lith-baselist-cpp			3c6427563d79	auto:lineage	
 file:dprintf.cpp	file	dprintf.cpp	src/Lith/dprintf.cpp	1	lineage	src-libs-lith-dprintf-cpp			e1173ff3f000	auto:lineage	
@@ -12183,10 +12174,10 @@ file:rezfile.cpp	file	rezfile.cpp	src/RezMgr/rezfile.cpp	1	lineage	src-libs-rezm
 file:rezhash.cpp	file	rezhash.cpp	src/RezMgr/rezhash.cpp	1	lineage	src-libs-rezmgr-rezhash-cpp			a020022e2dd5	auto:lineage	
 file:rezmgr.cpp	file	rezmgr.cpp	src/RezMgr/rezmgr.cpp	1	lineage	src-libs-rezmgr-rezmgr-cpp			3eb350d46ab5	auto:lineage	
 macro:TRACE@rezmgr.cpp	macro	TRACE	src/RezMgr/rezmgr.cpp	1	lineage	src-libs-rezmgr-rezmgr-cpp			7ed9eea12ba4	auto:lineage	
-file:BitArray.cpp	file	BitArray.cpp	src/Utils/BitArray.cpp	1	ours				36798f28522a	pending	
-file:BitArrayStream.cpp	file	BitArrayStream.cpp	src/Utils/BitArrayStream.cpp	1	ours				e904b32528ba	pending	
-file:DebugTiming.cpp	file	DebugTiming.cpp	src/Utils/DebugTiming.cpp	1	ours				5a098e9430de	pending	
-function:DebugTrace@DebugTiming.cpp	function	DebugTrace	src/Utils/DebugTiming.cpp	0	ours			not judged: library object	eade65a8e0c5	pending	
+file:BitArray.cpp	file	BitArray.cpp	src/Utils/BitArray.cpp	1	ours				36798f28522a	todo	move to src/ZTools: one object of the zTools library, zBitSet's extend, operator+= and realloc; the library's own file name is unknown (proposals)
+file:BitArrayStream.cpp	file	BitArrayStream.cpp	src/Utils/BitArrayStream.cpp	1	ours				e904b32528ba	todo	move to src/ZTools: one object of the zTools library, zBitSet's two stream operators; the library's own file name is unknown (proposals)
+file:DebugTiming.cpp	file	DebugTiming.cpp	src/Utils/DebugTiming.cpp	1	ours				5a098e9430de	todo	move to src/Wap32: the object arrives inside the span of the archive that holds GameWnd and GameApp (config/link_archives.tsv, anon07); the file name is ours (proposals)
+function:DebugTrace@DebugTiming.cpp	function	DebugTrace	src/Utils/DebugTiming.cpp	0	ours			not judged: library object	eade65a8e0c5	keep	formats and passes the text to OutputDebugString; no caller in retail, no name in any build, library object without a jump
 file:GameApp.cpp	file	GameApp.cpp	src/Wap32/GameApp.cpp	1	ours				f914b1c2e728	keep	holds CGameApp and CGameMgr (RTTI names in Gruntz, Claw and Get Medieval); 18 of its functions are byte-identical in both sibling games; original file name not quoted anywhere
 function:WaitKeyEdge@GameApp.cpp	function	WaitKeyEdge	src/Wap32/GameApp.cpp	0	ours			not judged: library object	86c6125ac2e4	keep	dead helper (no caller in retail): waits for a key press and release with an optional deadline; name describes it; original unknown
 file:GameWnd.cpp	file	GameWnd.cpp	src/Wap32/GameWnd.cpp	1	ours				f456e539af5f	keep	holds CGameWnd and the window procedure; 7 functions byte-identical in Claw and Get Medieval; original file name not quoted anywhere

@@ -4,7 +4,13 @@
 key	kind	destination	type	values	sites	owner	files	candidates	named_here	fingerprint	verdict	note
 extent:c:@S@CButeMgr@FI@m_szTokenString	extent	extent CButeMgr::m_szTokenString	char[80]	80	1	include/ButeMgr/ButeMgr.h	1		0	8b9436e7b7b1	pending	
 value:c:ButeMgr.h@S@CButeMgr@F@Parse#$@S@CString#I#@decryptCode	value	value Parse::decryptCode	int	0	1	include/ButeMgr/ButeMgr.h	1		0	403232f495c3	pending	
-unparsed:BlowfishPi.h	unparsed	include/CryptMgr/BlowfishPi.h		2428461,6314154,18198404,18488651,25011837,26017576,29584100,33600511,35572830,36408145,48312990,48609733,+1030	1042	include/CryptMgr/BlowfishPi.h	1		0	7485b921e13a	pending	
+extent:c:@U@aword@FI@byte	extent	extent aword::byte	unsigned char[4]	4	1	include/CryptMgr/blowfishinternals.h	1		0	ea778f18a532	keep	renamed from extent aword::m_byte. surviving blowfish.cpp, word for word
+preprocessor:blowfishinternals.h	preprocessor	include/CryptMgr/blowfishinternals.h		0,1,8,16,56	6	include/CryptMgr/blowfishinternals.h	1		0	c90713fb056b	keep	surviving blowfish.cpp, word for word
+unparsed:blowfishinternals.h	unparsed	include/CryptMgr/blowfishinternals.h		4,8	10	include/CryptMgr/blowfishinternals.h	1		0	7f47705421a1	keep	surviving blowfish.cpp, word for word
+value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte0	value	value (unnamed struct at include/CryptMgr/blowfishinternals.h)::byte0	unsigned int	8	1	include/CryptMgr/blowfishinternals.h	1		0	b2deb11aa622	keep	surviving blowfish.cpp, word for word
+value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte1	value	value (unnamed struct at include/CryptMgr/blowfishinternals.h)::byte1	unsigned int	8	1	include/CryptMgr/blowfishinternals.h	1		0	d35f08868eef	keep	surviving blowfish.cpp, word for word
+value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte2	value	value (unnamed struct at include/CryptMgr/blowfishinternals.h)::byte2	unsigned int	8	1	include/CryptMgr/blowfishinternals.h	1		0	1d3aafa722e0	keep	surviving blowfish.cpp, word for word
+value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte3	value	value (unnamed struct at include/CryptMgr/blowfishinternals.h)::byte3	unsigned int	8	1	include/CryptMgr/blowfishinternals.h	1		0	b36d8c6bfb1f	keep	surviving blowfish.cpp, word for word
 extent:c:@S@PidHeader@FI@m_pixels	extent	extent PidHeader::m_pixels	u8[1]	1	1	include/DDrawMgr/DDSurface.h	1		0	dfd7334d0dda	pending	
 extent:c:@g_lut16	extent	extent g_lut16	u16[256]	256	2	include/DDrawMgr/DDSurface.h	2		0	e9f7b5d8abe4	pending	
 return:c:@S@CDDSurface@F@GetPixel#I#I#	return	return CDDSurface::GetPixel(i32, i32)	u8	0	1	include/DDrawMgr/DDSurface.h	1		0	44b926b428ab	pending	
@@ -199,9 +205,9 @@ return:c:@F@MidiVolumeToPercent#I#	return	return MidiVolumeToPercent(i32)	i32	0	
 return:c:@F@PercentToMidiVolume#I#	return	return PercentToMidiVolume(i32)	i32	0	1	include/Dsndmgr/VolumeScale.h	1		1	fa7e16043cc5	pending	
 preprocessor:Enums.h	preprocessor	include/Enums.h		0,1,202002	5	include/Enums.h	1		0	9093dec5b790	pending	
 unparsed:Enums.h	unparsed	include/Enums.h		1	2	include/Enums.h	1		0	cf5a38f76f7a	pending	
-return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[0]//[0]/*[1]/-[0]	return	return BlendChannel(u8, i32, u8) via CXX_STATIC_CAST_EXPR/+[0]//[0]/*[1]/-[0]	u8	255	1	include/Font/FontBlendInline.h	1		0	8eb0d08a7872	pending	
-return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[0]//[1]	return	return BlendChannel(u8, i32, u8) via CXX_STATIC_CAST_EXPR/+[0]//[1]	u8	256	1	include/Font/FontBlendInline.h	1		0	57d2c8b81c89	pending	
-return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[1]//[1]	return	return BlendChannel(u8, i32, u8) via CXX_STATIC_CAST_EXPR/+[1]//[1]	u8	256	1	include/Font/FontBlendInline.h	1		0	45cad813e6f5	pending	
+return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[0]//[0]/*[1]/-[0]	return	return BlendChannel(u8, i32, u8) via CXX_STATIC_CAST_EXPR/+[0]//[0]/*[1]/-[0]	u8	255	1	include/Font/FontBlendInline.h	1		0	8eb0d08a7872	arithmetic	8-bit weights: cover and 255 - cover over 256
+return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[0]//[1]	return	return BlendChannel(u8, i32, u8) via CXX_STATIC_CAST_EXPR/+[0]//[1]	u8	256	1	include/Font/FontBlendInline.h	1		0	57d2c8b81c89	arithmetic	8-bit weights: cover and 255 - cover over 256
+return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[1]//[1]	return	return BlendChannel(u8, i32, u8) via CXX_STATIC_CAST_EXPR/+[1]//[1]	u8	256	1	include/Font/FontBlendInline.h	1		0	45cad813e6f5	arithmetic	8-bit weights: cover and 255 - cover over 256
 unparsed:ActNameRegistry.h	unparsed	include/Gruntz/ActNameRegistry.h		0	1	include/Gruntz/ActNameRegistry.h	1		0	927e631673a2	pending	
 extent:c:@S@CActionOptions@FI@m_buttonFrame	extent	extent CActionOptions::m_buttonFrame	CImage *[2]	2	1	include/Gruntz/ActionOptions.h	1		0	c8eea908ca51	pending	
 extent:c:@S@CActionOptions@FI@m_buttonIcon	extent	extent CActionOptions::m_buttonIcon	PickupType[2]	2	1	include/Gruntz/ActionOptions.h	1		0	01a52e6b1894	pending	
@@ -553,20 +559,15 @@ extent:c:@S@WwdSnapshot@FI@m_logicTypeName	extent	extent WwdSnapshot::m_logicTyp
 unparsed:WwdGrid.h	unparsed	include/Gruntz/WwdGrid.h		0	1	include/Gruntz/WwdGrid.h	1		0	34d070ebb382	pending	
 unparsed:ByteRunEncoding.h	unparsed	include/Image/ByteRunEncoding.h		0	5	include/Image/ByteRunEncoding.h	1		0	35a3ec68959c	pending	
 operand(>):c:@S@CImage@FI@m_width	operand(>)	operand(>) CImage::m_width	i32	0	1	include/Image/CImage.h	1		0	ce838027e837	auto:sign-test	
-value:c:@S@CImage@FI@m_height	value	value CImage::m_height	i32	0	2	include/Image/CImage.h	2		0	40f46fc78209	pending	
-value:c:@S@CImage@FI@m_width	value	value CImage::m_width	i32	0	2	include/Image/CImage.h	2		0	487a12fb8cd6	pending	
-unparsed:FileImageParse.h	unparsed	include/Image/FileImageParse.h		0	2	include/Image/FileImageParse.h	1		0	b93f75f8dcec	pending	
-extent:c:@S@Bmp256Info@FI@m_bmiColors	extent	extent Bmp256Info::m_bmiColors	RGBQUAD[256]	256	1	include/Image/FileImageRecords.h	1		0	b15e97a56f85	pending	
-extent:c:@S@PcxHeader@FI@m_filler	extent	extent PcxHeader::m_filler	u8[54]	54	1	include/Image/FileImageRecords.h	1		0	e34bbd35b87c	pending	
-extent:c:@S@PcxHeader@FI@m_palette	extent	extent PcxHeader::m_palette	PcxRgb[16]	16	1	include/Image/FileImageRecords.h	1		0	f6e30dedd19f	pending	
-extent:c:@U@BmpFileHeaderStamp@FI@m_bytes	extent	extent BmpFileHeaderStamp::m_bytes	char[14]	14	1	include/Image/FileImageRecords.h	1		0	c6d3eaafe0c6	pending	
-preprocessor:FileImageRecords.h	preprocessor	include/Image/FileImageRecords.h		1	2	include/Image/FileImageRecords.h	1		0	e7ef3c143966	pending	
+value:c:@S@CImage@FI@m_height	value	value CImage::m_height	i32	0	2	include/Image/CImage.h	2		0	40f46fc78209	count/size	an empty image
+value:c:@S@CImage@FI@m_width	value	value CImage::m_width	i32	0	2	include/Image/CImage.h	2		0	487a12fb8cd6	count/size	an empty image
+unparsed:FileImageParse.h	unparsed	include/Image/FileImageParse.h		0	2	include/Image/FileImageParse.h	1		0	b93f75f8dcec	keep	return 0 of a function that returns b32, and a null test written NULL
+extent:c:@S@Bmp256Info@FI@m_bmiColors	extent	extent Bmp256Info::m_bmiColors	RGBQUAD[256]	256	1	include/Image/FileImageRecords.h	1		0	b15e97a56f85	count/size	256 palette entries
+extent:c:@S@PcxHeader@FI@filler	extent	extent PcxHeader::filler	i8[54]	54	1	include/Image/FileImageRecords.h	1		0	bb613739ea91	count/size	fills the PCX header up to 128 bytes, as in DIB_PCXHDR
+extent:c:@S@PcxHeader@FI@pal16	extent	extent PcxHeader::pal16	PcxRgb[16]	16	1	include/Image/FileImageRecords.h	1		0	a12e09071cf0	count/size	renamed from extent PcxHeader::m_palette. the 16 colours of the PCX header
+preprocessor:FileImageRecords.h	preprocessor	include/Image/FileImageRecords.h		1	1	include/Image/FileImageRecords.h	1		0	013031d9590f	keep	pack(1): file records
 extent:c:@S@CFileImagePal@FI@m_reserved	extent	extent CFileImagePal::m_reserved	char[12]	12	1	include/Image/Image.h	1		0	c65b54c18582	pending	
-unparsed:ImageClipMacros.h	unparsed	include/Image/ImageClipMacros.h		0,1	12	include/Image/ImageClipMacros.h	1		0	33e7ff0de4be	pending	
-extent:c:@g_rasterEdgeL	extent	extent g_rasterEdgeL	ClipVtx[4096]	4096	2	include/Image/RasterVtx.h	2		0	0e2f0c40ab95	pending	
-extent:c:@g_rasterEdgeR	extent	extent g_rasterEdgeR	ClipVtx[4096]	4096	2	include/Image/RasterVtx.h	2		0	b8107cf98fc3	pending	
-extent:c:@g_rasterEvenClipPassBuffer	extent	extent g_rasterEvenClipPassBuffer	ClipVtx[100]	100	2	include/Image/RasterVtx.h	2		0	2c6325c097b0	pending	
-extent:c:@g_rasterOddClipPassBuffer	extent	extent g_rasterOddClipPassBuffer	ClipVtx[100]	100	2	include/Image/RasterVtx.h	2		0	01e3fa677681	pending	
+unparsed:ImageClipMacros.h	unparsed	include/Image/ImageClipMacros.h		0,1	12	include/Image/ImageClipMacros.h	1		0	33e7ff0de4be	arithmetic	last pixel against one past it, and the edge of the surface
 unparsed:FileMem.h	unparsed	include/Io/FileMem.h		0	6	include/Io/FileMem.h	1		0	6d3ff0bb64b2	pending	
 value:c:@S@CArchiver@FI@m_mode	value	value CArchiver::m_mode	i32	0	4	include/Io/FileMem.h	1		0	9b3d44893072	pending	
 value:c:@S@CArchiver@FI@m_option	value	value CArchiver::m_option	i32	0	3	include/Io/FileMem.h	1		0	04f82f28ad98	pending	
@@ -724,81 +725,72 @@ value:c:ButeMgr.cpp@StringTok	value	value StringTok	int	9	1	src/ButeMgr/ButeMgr.
 value:c:ButeMgr.cpp@TagBegTok	value	value TagBegTok	int	2	1	src/ButeMgr/ButeMgr.cpp	1		0	769bce80fd12	auto:named-definition	
 value:c:ButeMgr.cpp@TagEndTok	value	value TagEndTok	int	3	1	src/ButeMgr/ButeMgr.cpp	1		0	c7ee4b92e821	auto:named-definition	
 value:c:ButeMgr.cpp@VectorTok	value	value VectorTok	int	12	1	src/ButeMgr/ButeMgr.cpp	1		0	f2c90e597541	auto:named-definition	
-call:c:@F@memcpy:argument:3/via:*[0]/*[0]	call	call memcpy(void *, const void *, size_t):argument:3 via *[0]/*[0]	size_t	4	1	src/CryptMgr/Blowfish.cpp	1		0	d852cc199acf	pending	
-call:c:@F@memcpy:argument:3/via:*[0]/*[1]	call	call memcpy(void *, const void *, size_t):argument:3 via *[0]/*[1]	size_t	256	1	src/CryptMgr/Blowfish.cpp	1		0	f9c5be421272	pending	
-call:c:@F@memcpy:argument:3/via:*[0]/+[1]	call	call memcpy(void *, const void *, size_t):argument:3 via *[0]/+[1]	size_t	2	1	src/CryptMgr/Blowfish.cpp	1		0	e0783eb0f552	pending	
-extent:c:@U@aword@FI@m_byte	extent	extent aword::m_byte	u8[4]	4	1	src/CryptMgr/Blowfish.cpp	1		0	4cb646458ae8	pending	
-extent:c:Blowfish.cpp@s_bf_P/via:+[1]	extent	extent s_bf_P via +[1]	u32[18]	2	1	src/CryptMgr/Blowfish.cpp	1		0	3d62de125edf	pending	
-extent:c:Blowfish.cpp@s_bf_P_Orig/via:+[1]	extent	extent s_bf_P_Orig via +[1]	u32[18]	2	1	src/CryptMgr/Blowfish.cpp	1		0	bcea09be2489	pending	
-extent:c:Blowfish.cpp@s_bf_S	extent	extent s_bf_S	u32[4][256]	4,256	2	src/CryptMgr/Blowfish.cpp	1		0	50795cbb227e	pending	
-extent:c:Blowfish.cpp@s_bf_S_Orig	extent	extent s_bf_S_Orig	u32[4][256]	4,256	2	src/CryptMgr/Blowfish.cpp	1		0	1ba140dec93c	pending	
-index:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@key/via:%[0]/+[1]	index	index InitializeBlowfish::key via %[0]/+[1]		1,2,3	3	src/CryptMgr/Blowfish.cpp	1		0	6dc78e6c4bf3	pending	
-index:c:Blowfish.cpp@s_bf_P	index	index s_bf_P		0,1,2,3,4,5,6,7,8,9,10,11,+6	36	src/CryptMgr/Blowfish.cpp	1		0	1cacfcf5c177	pending	
-index:c:Blowfish.cpp@s_bf_P/via:+[1]	index	index s_bf_P via +[1]		1	1	src/CryptMgr/Blowfish.cpp	1		0	ed906f2556c4	pending	
-nodest:Blowfish.cpp:InitializeBlowfish(const char *, i16):trivial-function-literal	nodest	InitializeBlowfish(const char *, i16): trivial-function-literal		1	1	src/CryptMgr/Blowfish.cpp	1		0	6056c67140cc	pending	
-operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@i	operand(<)	operand(<) InitializeBlowfish::i	i16	4	1	src/CryptMgr/Blowfish.cpp	1		0	9e6226c767d3	pending	
-operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@i/via:+[1]	operand(<)	operand(<) InitializeBlowfish::i via +[1]	i16	2	2	src/CryptMgr/Blowfish.cpp	1		0	0bc1538ff5ae	pending	
-operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j	operand(<)	operand(<) InitializeBlowfish::j	i16	256	1	src/CryptMgr/Blowfish.cpp	1		0	69af7ddecc9d	pending	
-preprocessor:Blowfish.cpp	preprocessor	src/CryptMgr/Blowfish.cpp		0,1,2,3,16	5	src/CryptMgr/Blowfish.cpp	1		0	11a8b5dc1f97	pending	
-return:c:@F@InitializeBlowfish#*1C#S#	return	return InitializeBlowfish(const char *, i16)	i16	0	1	src/CryptMgr/Blowfish.cpp	1		0	8b3792ad58f2	pending	
-value:c:@U@aword@FI@m_word	value	value aword::m_word	u32	0	1	src/CryptMgr/Blowfish.cpp	1		0	a19522408f17	pending	
-value:c:@U@aword@S@Blowfish.cpp@486@FI@m_byte0	value	value (unnamed struct at src/CryptMgr/Blowfish.cpp)::m_byte0	unsigned int	8	1	src/CryptMgr/Blowfish.cpp	1		0	34fd4a7ab83e	pending	
-value:c:@U@aword@S@Blowfish.cpp@486@FI@m_byte1	value	value (unnamed struct at src/CryptMgr/Blowfish.cpp)::m_byte1	unsigned int	8	1	src/CryptMgr/Blowfish.cpp	1		0	b85aabba5879	pending	
-value:c:@U@aword@S@Blowfish.cpp@486@FI@m_byte2	value	value (unnamed struct at src/CryptMgr/Blowfish.cpp)::m_byte2	unsigned int	8	1	src/CryptMgr/Blowfish.cpp	1		0	40ad5e546c9e	pending	
-value:c:@U@aword@S@Blowfish.cpp@486@FI@m_byte3	value	value (unnamed struct at src/CryptMgr/Blowfish.cpp)::m_byte3	unsigned int	8	1	src/CryptMgr/Blowfish.cpp	1		0	b9ced1ecb385	pending	
-value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@datal	value	value InitializeBlowfish::datal	u32	0	1	src/CryptMgr/Blowfish.cpp	1		0	5822aadb750a	auto:local-zero-init	
-value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@datar	value	value InitializeBlowfish::datar	u32	0	1	src/CryptMgr/Blowfish.cpp	1		0	9ce552b7f88a	auto:local-zero-init	
-value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@i	value	value InitializeBlowfish::i	i16	0	3	src/CryptMgr/Blowfish.cpp	1		0	22080466ea33	auto:loop-counter	
-value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@i/via:+=	value	value InitializeBlowfish::i via +=	i16	2	1	src/CryptMgr/Blowfish.cpp	1		0	fc4878371f97	pending	
-value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j	value	value InitializeBlowfish::j	i16	0	2	src/CryptMgr/Blowfish.cpp	1		0	808f24d875db	auto:local-zero-init	
-value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j/via:%[0]/+[1]	value	value InitializeBlowfish::j via %[0]/+[1]	i16	4	1	src/CryptMgr/Blowfish.cpp	1		0	6a65a2bf115b	pending	
-value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j/via:+=	value	value InitializeBlowfish::j via +=	i16	2	1	src/CryptMgr/Blowfish.cpp	1		0	a1c1efd94815	pending	
-call:c:@F@memcpy:argument:3	call	call memcpy(void *, const void *, size_t):argument:3	size_t	8	1	src/CryptMgr/CryptMgr.cpp	1		0	ac5c403a9c75	pending	
-call:c:@F@memset:argument:3	call	call memset(void *, int, size_t):argument:3	size_t	8	1	src/CryptMgr/CryptMgr.cpp	1		1	eea84bb5f969	pending	
-call:c:@S@istream@F@read#*C#I#:argument:2	call	call istream::read(char *, int):argument:2	int	8,4096	3	src/CryptMgr/CryptMgr.cpp	2		0	63416f944f3a	pending	
-call:c:@S@ostream@F@write#*1C#I#:argument:2	call	call ostream::write(const char *, int):argument:2	int	8	1	src/CryptMgr/CryptMgr.cpp	1		0	7c132c09ebb2	pending	
-extent:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@buf	extent	extent Decrypt::buf	char[8]	8	1	src/CryptMgr/CryptMgr.cpp	1		0	8f10c0e40704	pending	
-extent:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@tbuf	extent	extent Decrypt::tbuf	char[8]	8	1	src/CryptMgr/CryptMgr.cpp	1		0	f2b893e6b124	pending	
-extent:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#@buf	extent	extent Encrypt::buf	char[8]	8	1	src/CryptMgr/CryptMgr.cpp	1		0	9d4246e59ef8	pending	
-index:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@buf	index	index Decrypt::buf		0,4	2	src/CryptMgr/CryptMgr.cpp	1		0	0b3cead57a30	pending	
-index:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#@buf	index	index Encrypt::buf		4	1	src/CryptMgr/CryptMgr.cpp	1		0	f5bf82507b08	pending	
-value:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@n	value	value Decrypt::n	int	0,1	2	src/CryptMgr/CryptMgr.cpp	1		0	316409c9b688	pending	
+call:c:@F@memcpy:argument:3/via:*[0]/*[0]	call	call memcpy(void *, const void *, size_t):argument:3 via *[0]/*[0]	size_t	4	1	src/CryptMgr/Blowfish.cpp	1		0	d852cc199acf	keep	surviving blowfish.cpp and cryptmgr.cpp: sizes of the tables and of one block
+call:c:@F@memcpy:argument:3/via:*[0]/*[1]	call	call memcpy(void *, const void *, size_t):argument:3 via *[0]/*[1]	size_t	256	1	src/CryptMgr/Blowfish.cpp	1		0	f9c5be421272	keep	surviving blowfish.cpp and cryptmgr.cpp: sizes of the tables and of one block
+call:c:@F@memcpy:argument:3/via:*[0]/+[1]	call	call memcpy(void *, const void *, size_t):argument:3 via *[0]/+[1]	size_t	2	1	src/CryptMgr/Blowfish.cpp	1		0	e0783eb0f552	keep	surviving blowfish.cpp and cryptmgr.cpp: sizes of the tables and of one block
+extent:c:Blowfish.cpp@bf_P/via:+[1]	extent	extent bf_P via +[1]	unsigned long[18]	2	1	src/CryptMgr/Blowfish.cpp	1		0	01727d448a01	keep	renamed from extent s_bf_P via +[1]. surviving blowfish.cpp, word for word
+extent:c:Blowfish.cpp@bf_P_Orig/via:+[1]	extent	extent bf_P_Orig via +[1]	unsigned long[18]	2	1	src/CryptMgr/Blowfish.cpp	1		0	31835112d1d6	keep	renamed from extent s_bf_P_Orig via +[1]. surviving blowfish.cpp, word for word
+extent:c:Blowfish.cpp@bf_S	extent	extent bf_S	unsigned long[4][256]	4,256	2	src/CryptMgr/Blowfish.cpp	1		0	c4b53c5595be	keep	renamed from extent s_bf_S. surviving blowfish.cpp, word for word
+extent:c:Blowfish.cpp@bf_S_Orig	extent	extent bf_S_Orig	unsigned long[4][256]	4,256	2	src/CryptMgr/Blowfish.cpp	1		0	52dfeac694da	keep	renamed from extent s_bf_S_Orig. surviving blowfish.cpp, word for word
+index:c:Blowfish.cpp@F@InitializeBlowfish#*c#S#@key/via:%[0]/+[1]	index	index InitializeBlowfish::key via %[0]/+[1]		1,2,3	3	src/CryptMgr/Blowfish.cpp	1		0	eedaaccb11c0	keep	renamed from index:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@key/via:%[0]/+[1]. surviving blowfish.cpp, word for word
+index:c:Blowfish.cpp@bf_P	index	index bf_P		0,1,2,3,4,5,6,7,8,9,10,11,+6	36	src/CryptMgr/Blowfish.cpp	1		0	c6bfd983f409	keep	renamed from index s_bf_P. surviving blowfish.cpp, word for word
+index:c:Blowfish.cpp@bf_P/via:+[1]	index	index bf_P via +[1]		1	1	src/CryptMgr/Blowfish.cpp	1		0	7cd4d104e659	keep	renamed from index s_bf_P via +[1]. surviving blowfish.cpp, word for word
+initializer:c:Blowfish.cpp@bf_P	initializer	initializer bf_P	unsigned long[18]	57701188,137296536,320440878,608135816,698298832,887688300,953160567,1065670069,1160258022,2242054355,2306472731,2450970073,+6	18	src/CryptMgr/Blowfish.cpp	1		0	73ecc62f85dc	keep	the digits of pi of Blowfish's initial tables
+initializer:c:Blowfish.cpp@bf_P_Orig	initializer	initializer bf_P_Orig	unsigned long[18]	57701188,137296536,320440878,608135816,698298832,887688300,953160567,1065670069,1160258022,2242054355,2306472731,2450970073,+6	18	src/CryptMgr/Blowfish.cpp	1		0	321d1820ac54	keep	the digits of pi of Blowfish's initial tables
+initializer:c:Blowfish.cpp@bf_S	initializer	initializer bf_S	unsigned long[4][256]	2428461,6314154,18198404,18488651,25011837,26017576,29584100,33600511,35572830,36408145,48312990,48609733,+1012	1024	src/CryptMgr/Blowfish.cpp	1		0	f6be33efc1b0	keep	the digits of pi of Blowfish's initial tables
+initializer:c:Blowfish.cpp@bf_S_Orig	initializer	initializer bf_S_Orig	unsigned long[4][256]	2428461,6314154,18198404,18488651,25011837,26017576,29584100,33600511,35572830,36408145,48312990,48609733,+1012	1024	src/CryptMgr/Blowfish.cpp	1		0	9320f9c8e8b5	keep	the digits of pi of Blowfish's initial tables
+nodest:Blowfish.cpp:InitializeBlowfish(unsigned char *, short):trivial-function-literal	nodest	InitializeBlowfish(unsigned char *, short): trivial-function-literal		1	1	src/CryptMgr/Blowfish.cpp	1		0	86301063d926	keep	surviving blowfish.cpp, word for word
+operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*c#S#@i	operand(<)	operand(<) InitializeBlowfish::i	short	4	1	src/CryptMgr/Blowfish.cpp	1		0	7731d9675c7f	keep	renamed from operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@i. surviving blowfish.cpp, word for word
+operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*c#S#@i/via:+[1]	operand(<)	operand(<) InitializeBlowfish::i via +[1]	short	2	2	src/CryptMgr/Blowfish.cpp	1		0	5bdb6abb0347	keep	renamed from operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@i/via:+[1]. surviving blowfish.cpp, word for word
+operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*c#S#@j	operand(<)	operand(<) InitializeBlowfish::j	short	256	1	src/CryptMgr/Blowfish.cpp	1		0	fde269fdda33	keep	renamed from operand(<):c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j. surviving blowfish.cpp, word for word
+preprocessor:Blowfish.cpp	preprocessor	src/CryptMgr/Blowfish.cpp		0,1,2,3	4	src/CryptMgr/Blowfish.cpp	1		0	3bf00d17d5af	keep	surviving blowfish.cpp, word for word
+return:c:@F@InitializeBlowfish#*c#S#	return	return InitializeBlowfish(unsigned char *, short)	short	0	1	src/CryptMgr/Blowfish.cpp	1		0	6a27f3ddaf04	keep	renamed from return InitializeBlowfish(const char *, i16). surviving blowfish.cpp, word for word
+value:c:@U@aword@FI@word	value	value aword::word	unsigned long	0	1	src/CryptMgr/Blowfish.cpp	1		0	345c5116e062	keep	renamed from value aword::m_word. surviving blowfish.cpp, word for word
+value:c:Blowfish.cpp@F@InitializeBlowfish#*c#S#@datal	value	value InitializeBlowfish::datal	unsigned long	0	1	src/CryptMgr/Blowfish.cpp	1		0	396f23dd0f14	auto:local-zero-init	
+value:c:Blowfish.cpp@F@InitializeBlowfish#*c#S#@datar	value	value InitializeBlowfish::datar	unsigned long	0	1	src/CryptMgr/Blowfish.cpp	1		0	5b215953d1ed	auto:local-zero-init	
+value:c:Blowfish.cpp@F@InitializeBlowfish#*c#S#@i	value	value InitializeBlowfish::i	short	0	3	src/CryptMgr/Blowfish.cpp	1		0	fc692c987b16	auto:loop-counter	
+value:c:Blowfish.cpp@F@InitializeBlowfish#*c#S#@i/via:+=	value	value InitializeBlowfish::i via +=	short	2	1	src/CryptMgr/Blowfish.cpp	1		0	3ca51e23b168	keep	renamed from value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@i/via:+=. surviving blowfish.cpp, word for word
+value:c:Blowfish.cpp@F@InitializeBlowfish#*c#S#@j	value	value InitializeBlowfish::j	short	0	2	src/CryptMgr/Blowfish.cpp	1		0	8612368ec863	auto:local-zero-init	
+value:c:Blowfish.cpp@F@InitializeBlowfish#*c#S#@j/via:%[0]/+[1]	value	value InitializeBlowfish::j via %[0]/+[1]	short	4	1	src/CryptMgr/Blowfish.cpp	1		0	74a3309286a1	keep	renamed from value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j/via:%[0]/+[1]. surviving blowfish.cpp, word for word
+value:c:Blowfish.cpp@F@InitializeBlowfish#*c#S#@j/via:+=	value	value InitializeBlowfish::j via +=	short	2	1	src/CryptMgr/Blowfish.cpp	1		0	0e14a6288811	keep	renamed from value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j/via:+=. surviving blowfish.cpp, word for word
+call:c:@F@memcpy:argument:3	call	call memcpy(void *, const void *, size_t):argument:3	size_t	8	1	src/CryptMgr/CryptMgr.cpp	1		0	ac5c403a9c75	keep	surviving blowfish.cpp and cryptmgr.cpp: sizes of the tables and of one block
+call:c:@F@memset:argument:3	call	call memset(void *, int, size_t):argument:3	size_t	1,8	2	src/CryptMgr/CryptMgr.cpp	2		1	794605d971dc	keep	surviving cryptmgr.cpp: one block
+call:c:@S@istream@F@read#*C#I#:argument:2	call	call istream::read(char *, int):argument:2	int	8,4096	3	src/CryptMgr/CryptMgr.cpp	2		0	63416f944f3a	count/size	one Blowfish block in cryptmgr.cpp, a buffer in ButeMgr.cpp
+call:c:@S@ostream@F@write#*1C#I#:argument:2	call	call ostream::write(const char *, int):argument:2	int	8	1	src/CryptMgr/CryptMgr.cpp	1		0	7c132c09ebb2	count/size	one Blowfish block
+extent:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@buf	extent	extent Decrypt::buf	char[8]	8	1	src/CryptMgr/CryptMgr.cpp	1		0	8f10c0e40704	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+extent:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@tbuf	extent	extent Decrypt::tbuf	char[8]	8	1	src/CryptMgr/CryptMgr.cpp	1		0	f2b893e6b124	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+extent:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#@buf	extent	extent Encrypt::buf	char[8]	8	1	src/CryptMgr/CryptMgr.cpp	1		0	9d4246e59ef8	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+index:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@buf	index	index Decrypt::buf		0,4	2	src/CryptMgr/CryptMgr.cpp	1		0	0b3cead57a30	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+index:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#@buf	index	index Encrypt::buf		4	1	src/CryptMgr/CryptMgr.cpp	1		0	f5bf82507b08	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+value:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@n	value	value Decrypt::n	int	0,1	2	src/CryptMgr/CryptMgr.cpp	1		0	316409c9b688	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
 value:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#@n	value	value Encrypt::n	int	0	1	src/CryptMgr/CryptMgr.cpp	1		0	42fc14b21b6e	auto:local-zero-init	
-call:c:@F@PeekMessageA:argument:3	call	call PeekMessageA(LPMSG, HWND, UINT, UINT, UINT):argument:3	UINT	0	5	src/Crypto/FecCrypt.cpp	3		0	6f30e6c4eeea	pending	
-call:c:@F@PeekMessageA:argument:4	call	call PeekMessageA(LPMSG, HWND, UINT, UINT, UINT):argument:4	UINT	0	5	src/Crypto/FecCrypt.cpp	3		0	728de1673290	pending	
-call:c:@S@CDWordArray@F@ElementAt#I#:argument:1/via:-[1]	call	call CDWordArray::ElementAt(int):argument:1 via -[1]	int	1	1	src/Crypto/FecCrypt.cpp	1		0	8b1d73cd71a0	pending	
-call:c:@S@CFecMgr@F@EntryOffset#I#:argument:1/via:-[1]	call	call CFecMgr::EntryOffset(i32):argument:1 via -[1]	i32	1	3	src/Crypto/FecCrypt.cpp	1		0	6f3ad0b1b5e0	pending	
-call:c:@S@CFile@F@Seek#L#i#:argument:1	call	call CFile::Seek(LONG, UINT):argument:1	LONG	0	6	src/Crypto/FecCrypt.cpp	2		2	ff436246efa1	pending	
-index:c:FecCrypt.cpp@S@CFecMgr@F@CreateArchive#*1C#@magic	index	index CreateArchive::magic		0,1,2	3	src/Crypto/FecCrypt.cpp	1		0	a3fa54c70b9a	pending	
-index:c:FecCrypt.cpp@S@CFecMgr@F@ReadArchive#*1C#@magic	index	index ReadArchive::magic		0,1,2	3	src/Crypto/FecCrypt.cpp	1		0	57945a8dace9	pending	
-nodest:FecCrypt.cpp:AddFile(const char *, i32 *, void *):trivial-function-literal	nodest	AddFile(const char *, i32 *, void *): trivial-function-literal		0	1	src/Crypto/FecCrypt.cpp	1		0	ceaf2e186edf	pending	
-nodest:FecCrypt.cpp:ExtractArchive(const char *, i32 *, void *):trivial-function-literal	nodest	ExtractArchive(const char *, i32 *, void *): trivial-function-literal		0	1	src/Crypto/FecCrypt.cpp	1		0	e2aa2dc914e1	pending	
-nodest:FecCrypt.cpp:FecDecode(const char *, char *, u16):arithmetic	nodest	FecDecode(const char *, char *, u16): arithmetic		2,79,83	3	src/Crypto/FecCrypt.cpp	1		0	4e81d7743e81	pending	
-nodest:FecCrypt.cpp:FecDecode(const char *, char *, u16):trivial-function-literal	nodest	FecDecode(const char *, char *, u16): trivial-function-literal		0	2	src/Crypto/FecCrypt.cpp	1		0	91d27453a79d	pending	
-nodest:FecCrypt.cpp:FecEncode(const char *, char *):arithmetic	nodest	FecEncode(const char *, char *): arithmetic		2,79,83	3	src/Crypto/FecCrypt.cpp	1		0	3d900a69fea0	pending	
-nodest:FecCrypt.cpp:FecEncode(const char *, char *):trivial-function-literal	nodest	FecEncode(const char *, char *): trivial-function-literal		0	1	src/Crypto/FecCrypt.cpp	1		0	8305f752274f	pending	
-return:c:@S@CFecMgr@F@AddFile#*1C#*I#*v#	return	return CFecMgr::AddFile(const char *, i32 *, void *)	i32	0,1	5	src/Crypto/FecCrypt.cpp	1		0	f85103b6f004	pending	
-return:c:@S@CFecMgr@F@CreateArchive#*1C#	return	return CFecMgr::CreateArchive(const char *)	i32	0,1	2	src/Crypto/FecCrypt.cpp	1		0	b59ff62f55af	pending	
-return:c:@S@CFecMgr@F@ExtractArchive#*1C#*I#*v#	return	return CFecMgr::ExtractArchive(const char *, i32 *, void *)	i32	0,1	9	src/Crypto/FecCrypt.cpp	1		0	62946666431e	pending	
-return:c:@S@CFecMgr@F@Init#	return	return CFecMgr::Init()	i32	0,1	2	src/Crypto/FecCrypt.cpp	1		0	e500fea78e9a	pending	
-return:c:@S@CFecMgr@F@Lookup#i#	return	return CFecMgr::Lookup(u32)	i32	0	1	src/Crypto/FecCrypt.cpp	1		0	e9641f230dec	pending	
-return:c:@S@CFecMgr@F@OnFail#	return	return CFecMgr::OnFail()	i32	0,1	2	src/Crypto/FecCrypt.cpp	1		0	4dbf16fc3f24	pending	
-return:c:@S@CFecMgr@F@ReadArchive#*1C#	return	return CFecMgr::ReadArchive(const char *)	i32	0,1	6	src/Crypto/FecCrypt.cpp	1		0	ea02e3775dfb	pending	
-value:c:@F@_chdir	value	value _chdir(const char *)	int	0	1	src/Crypto/FecCrypt.cpp	1		0	ebb39a68e4b8	pending	
-value:c:@S@CFecMgr@FI@m_nextIndex	value	value CFecMgr::m_nextIndex	i32	0	3	src/Crypto/FecCrypt.cpp	2		0	adc0d0f5fc6e	pending	
-value:c:@S@CFile@F@Seek#L#i#	value	value CFile::Seek(LONG, UINT)	LONG	0	1	src/Crypto/FecCrypt.cpp	1		0	ae99619c8f62	pending	
-value:c:@S@FecArchiveHeader@FI@m_fileCount	value	value FecArchiveHeader::m_fileCount	i32	0	1	src/Crypto/FecCrypt.cpp	1		0	c27c35bbcc16	pending	
-value:c:@S@FecArchiveHeader@FI@m_versionMajor	value	value FecArchiveHeader::m_versionMajor	i32	1	2	src/Crypto/FecCrypt.cpp	1		0	7615ff21140e	pending	
-value:c:@S@FecArchiveHeader@FI@m_versionMinor	value	value FecArchiveHeader::m_versionMinor	i32	0,1	2	src/Crypto/FecCrypt.cpp	1		0	a63cf6599e4e	pending	
+call:c:@F@PeekMessageA:argument:3	call	call PeekMessageA(LPMSG, HWND, UINT, UINT, UINT):argument:3	UINT	0	5	src/Crypto/FecCrypt.cpp	3		0	6f30e6c4eeea	keep	no message filter
+call:c:@F@PeekMessageA:argument:4	call	call PeekMessageA(LPMSG, HWND, UINT, UINT, UINT):argument:4	UINT	0	5	src/Crypto/FecCrypt.cpp	3		0	728de1673290	keep	no message filter
+call:c:@S@CDWordArray@F@operator[]#I#:argument:2/via:-[1]	call	call CDWordArray::operator[](int):argument:2 via -[1]		1	5	src/Crypto/FecCrypt.cpp	1		0	29adf0e6ef4f	arithmetic	the entry before, and files counted from 1
+call:c:@S@CFile@F@Seek#L#i#:argument:1	call	call CFile::Seek(LONG, UINT):argument:1	LONG	0	6	src/Crypto/FecCrypt.cpp	2		2	ff436246efa1	keep	offset 0 from the beginning or the end
+extent:c:FecCrypt.cpp@S@CFecMgr@F@ReadArchive#*1C#@buf	extent	extent ReadArchive::buf	char[256]	256	1	src/Crypto/FecCrypt.cpp	1		0	8ceaf84aa6dc	count/size	text buffer
+index:c:FecCrypt.cpp@S@CFecMgr@F@CreateArchive#*1C#@magic	index	index CreateArchive::magic		0,1,2	3	src/Crypto/FecCrypt.cpp	1		0	a3fa54c70b9a	keep	the three letters FEC
+index:c:FecCrypt.cpp@S@CFecMgr@F@ReadArchive#*1C#@magic	index	index ReadArchive::magic		0,1,2	3	src/Crypto/FecCrypt.cpp	1		0	57945a8dace9	keep	the three letters FEC
+nodest:FecCrypt.cpp:DecodeName(const char *, char *, u16):arithmetic	nodest	DecodeName(const char *, char *, u16): arithmetic		2	1	src/Crypto/FecCrypt.cpp	1		0	29476937826b	named	renamed from nodest:FecCrypt.cpp:FecDecode(const char *, char *, u16):arithmetic. FEC_EVEN_NAME_SHIFT and FEC_ODD_NAME_SHIFT; the 2 tells even from odd
+nodest:FecCrypt.cpp:DecodeName(const char *, char *, u16):trivial-function-literal	nodest	DecodeName(const char *, char *, u16): trivial-function-literal		0	1	src/Crypto/FecCrypt.cpp	1		0	3fda010bd0c8	arithmetic	renamed from nodest:FecCrypt.cpp:FecDecode(const char *, char *, u16):trivial-function-literal. remainder 0 is an even position
+nodest:FecCrypt.cpp:EncodeName(const char *, char *):arithmetic	nodest	EncodeName(const char *, char *): arithmetic		2	1	src/Crypto/FecCrypt.cpp	1		0	5cb42f7b4d6a	named	renamed from nodest:FecCrypt.cpp:FecEncode(const char *, char *):arithmetic. FEC_EVEN_NAME_SHIFT and FEC_ODD_NAME_SHIFT; the 2 tells even from odd
+nodest:FecCrypt.cpp:EncodeName(const char *, char *):trivial-function-literal	nodest	EncodeName(const char *, char *): trivial-function-literal		0	1	src/Crypto/FecCrypt.cpp	1		0	e168d61b0694	arithmetic	renamed from FecEncode(const char *, char *): trivial-function-literal. remainder 0 is an even position
+return:c:@S@CFecMgr@F@Lookup#i#	return	return CFecMgr::Lookup(u32)	HFILE	0	1	src/Crypto/FecCrypt.cpp	1		0	e9641f230dec	keep	no handle
+value:c:@F@_chdir	value	value _chdir(const char *)	int	0	1	src/Crypto/FecCrypt.cpp	1		0	ebb39a68e4b8	sdk:0	_chdir returns 0 when it succeeds
+value:c:@S@CFecMgr@FI@m_nextIndex	value	value CFecMgr::m_nextIndex	u32	0	3	src/Crypto/FecCrypt.cpp	2		0	adc0d0f5fc6e	count/size	no file yet
+value:c:@S@CFile@F@Seek#L#i#	value	value CFile::Seek(LONG, UINT)	LONG	0	1	src/Crypto/FecCrypt.cpp	1		0	ae99619c8f62	keep	position 0, the beginning
+value:c:@S@FecArchiveHeader@FI@m_fileCount	value	value FecArchiveHeader::m_fileCount	u32	0	1	src/Crypto/FecCrypt.cpp	1		0	c27c35bbcc16	keep	a new archive: version 1.1, no files
+value:c:@S@FecArchiveHeader@FI@m_versionMajor	value	value FecArchiveHeader::m_versionMajor	u32	1	2	src/Crypto/FecCrypt.cpp	1		0	7615ff21140e	keep	a new archive: version 1.1, no files
+value:c:@S@FecArchiveHeader@FI@m_versionMinor	value	value FecArchiveHeader::m_versionMinor	u32	0,1	2	src/Crypto/FecCrypt.cpp	1		0	a63cf6599e4e	keep	a new archive: version 1.1, no files
 value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@copied	value	value AddFile::copied	u32	0	1	src/Crypto/FecCrypt.cpp	1		0	92df24e86a53	auto:local-zero-init	
-value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@enc/via:+[1]	value	value AddFile::enc via +[1]	char *	1	1	src/Crypto/FecCrypt.cpp	1		0	f8e3b213f0a6	pending	
+value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@enc/via:+[1]	value	value AddFile::enc via +[1]	char *	1	1	src/Crypto/FecCrypt.cpp	1		0	f8e3b213f0a6	arithmetic	terminator
 value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@i	value	value AddFile::i	i32	0	1	src/Crypto/FecCrypt.cpp	1		0	a9ea63eecb28	auto:loop-counter	
-value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@slash/via:UNARY_OPERATOR	value	value AddFile::slash via UNARY_OPERATOR	i32	-1	1	src/Crypto/FecCrypt.cpp	1		0	12e1d7c000d4	pending	
+value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@slash/via:UNARY_OPERATOR	value	value AddFile::slash via UNARY_OPERATOR	i32	-1	1	src/Crypto/FecCrypt.cpp	1		0	12e1d7c000d4	keep	CString::ReverseFind: not found
+value:c:FecCrypt.cpp@S@CFecMgr@F@DecodeName#*1C#*C#s#@i	value	value DecodeName::i	u16	0	1	src/Crypto/FecCrypt.cpp	1		0	b5b6ead5062c	auto:loop-counter	
+value:c:FecCrypt.cpp@S@CFecMgr@F@EncodeName#*1C#*C#@i	value	value EncodeName::i	u16	0	1	src/Crypto/FecCrypt.cpp	1		0	86ff7c1f6965	auto:loop-counter	
 value:c:FecCrypt.cpp@S@CFecMgr@F@ExtractArchive#*1C#*I#*v#@copied	value	value ExtractArchive::copied	u32	0	1	src/Crypto/FecCrypt.cpp	1		0	63a833460503	auto:local-zero-init	
 value:c:FecCrypt.cpp@S@CFecMgr@F@ExtractArchive#*1C#*I#*v#@i	value	value ExtractArchive::i	u16	0	1	src/Crypto/FecCrypt.cpp	1		0	470c523ebfae	auto:loop-counter	
-value:c:FecCrypt.cpp@S@CFecMgr@F@FecDecode#*1C#*C#s#@i	value	value FecDecode::i	unsigned short	0	1	src/Crypto/FecCrypt.cpp	1		0	07d92dfa5a52	auto:loop-counter	
-value:c:FecCrypt.cpp@S@CFecMgr@F@FecEncode#*1C#*C#@i	value	value FecEncode::i	unsigned short	0	1	src/Crypto/FecCrypt.cpp	1		0	4ad6222edd9a	auto:loop-counter	
-value:c:FecCrypt.cpp@S@CFecMgr@F@Lookup#i#@idx	value	value Lookup::idx	u32	0	1	src/Crypto/FecCrypt.cpp	1		0	ca61a811a0d0	pending	
+value:c:FecCrypt.cpp@S@CFecMgr@F@Lookup#i#@idx	value	value Lookup::idx	u32	0	1	src/Crypto/FecCrypt.cpp	1		0	ca61a811a0d0	keep	files are counted from 1
 value:c:FecCrypt.cpp@S@CFecMgr@F@ReadArchive#*1C#@i	value	value ReadArchive::i	u16	1	1	src/Crypto/FecCrypt.cpp	1		0	44223db77299	auto:loop-counter	
 call:c:@S@CAni@F@LoadFile#*$@S@CSoundMgr#*1C#I#:argument:3	call	call CAni::LoadFile(CSoundMgr *, const char *, i32):argument:3	i32	0	1	src/DDrawMgr/AniMgr.cpp	1		0	55d3dfb450b5	pending	
 call:c:@S@CAni@F@LoadResource#*$@S@CSoundMgr#*$@S@CRezItm#I#:argument:3	call	call CAni::LoadResource(CSoundMgr *, CRezItm *, i32):argument:3	i32	0	1	src/DDrawMgr/AniMgr.cpp	1		0	925be252bab5	pending	
@@ -893,7 +885,7 @@ value:c:@S@IDirectDraw2@F@SetCooperativeLevel#*$@S@HWND__#l#	value	value IDirect
 value:c:@S@IDirectDraw2@F@SetDisplayMode#l#l#l#l#l#	value	value IDirectDraw2::SetDisplayMode(DWORD, DWORD, DWORD, DWORD, DWORD)	HRESULT	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	bcecc1b87620	pending	
 value:c:@S@IDirectDraw@F@QueryInterface#&1$@S@_GUID#**v#	value	value IDirectDraw::QueryInterface(const IID &, LPVOID *)	HRESULT	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	90c0e4c7aa6f	pending	
 value:c:@S@IDirectDrawSurface@F@QueryInterface#&1$@S@_GUID#**v#	value	value IDirectDrawSurface::QueryInterface(const IID &, LPVOID *)	HRESULT	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	8b7f31f8f73f	pending	
-value:c:@S@IDirectDrawSurface@F@Restore#	value	value IDirectDrawSurface::Restore()	HRESULT	0	6	src/DDrawMgr/DDPageMgr.cpp	4		0	d2fb7ee3e808	pending	
+value:c:@S@IDirectDrawSurface@F@Restore#	value	value IDirectDrawSurface::Restore()	HRESULT	0	5	src/DDrawMgr/DDPageMgr.cpp	3		0	d2fb7ee3e808	pending	
 value:c:@S@PLAYLISTINFOSTRUCT@FI@m_openArg	value	value PLAYLISTINFOSTRUCT::m_openArg	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	8d4274930653	pending	
 value:c:@S@PLAYLISTINFOSTRUCT@FI@m_src/via:+[1]	value	value PLAYLISTINFOSTRUCT::m_src via +[1]	char *	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	5f6967d2a0c3	pending	
 value:c:@S@SmackTag@FI@FrameNum/via:-[1]	value	value SmackTag::FrameNum via -[1]	unsigned long	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	66e3909462e6	pending	
@@ -1169,7 +1161,7 @@ value:c:@S@CRenderState@FI@m_imageOffsetX	value	value CRenderState::m_imageOffse
 value:c:@S@CRenderState@FI@m_imageOffsetY	value	value CRenderState::m_imageOffsetY	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	498fa341a00e	pending	
 value:c:@S@CUserLogic@F@Archive#*$@S@CArchiver#I#i#L#	value	value CUserLogic::Archive(CArchiver *, i32, u32, long)	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	b48d9cd445f0	pending	
 value:c:@S@CWapObj@FI@m_id	value	value CWapObj::m_id	i32	99	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		2	572215a5ad3e	pending	
-value:c:@S@IDirectDrawSurface@F@IsLost#	value	value IDirectDrawSurface::IsLost()	HRESULT	0	3	src/DDrawMgr/DDrawSurfacePair.cpp	2	DD_OK=0	1	783565aa7bc2	pending	
+value:c:@S@IDirectDrawSurface@F@IsLost#	value	value IDirectDrawSurface::IsLost()	HRESULT	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1	DD_OK=0	1	783565aa7bc2	pending	
 value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#@cursor/via:+=/+[1]	value	value Build::cursor via +=/+[1]	char *	20	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	7e5a8c913967	pending	
 value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#@nameIndex	value	value Build::nameIndex	u32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	e8a9e21e99ad	auto:loop-counter	
 value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#@recordIndex	value	value Build::recordIndex	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	57f454234516	auto:loop-counter	
@@ -1239,11 +1231,11 @@ value:c:DIRPAL.cpp@S@CDDPalette@F@StartFadeToColor#I#I#c#c#c#I#@hr	value	value S
 value:c:DIRPAL.cpp@S@CDDPalette@F@StartFadeToColor#I#I#c#c#c#I#@i	value	value StartFadeToColor::i	i32	0	1	src/DDrawMgr/DIRPAL.cpp	1		0	345f130c1794	auto:loop-counter	
 value:c:DIRPAL.cpp@S@CDDPalette@F@StartFadeToPalette#I#I#*$@S@tagPALETTEENTRY#I#@hr	value	value StartFadeToPalette::hr	HRESULT	0	2	src/DDrawMgr/DIRPAL.cpp	1	DD_OK=0	2	e03eea54f919	sdk:DD_OK	compared with DD_OK
 value:c:DIRPAL.cpp@S@CDDPalette@F@StartFadeToPalette#I#I#*$@S@tagPALETTEENTRY#I#@i	value	value StartFadeToPalette::i	i32	0	1	src/DDrawMgr/DIRPAL.cpp	1		0	bebe0fabe59a	auto:loop-counter	
-call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:10/via:UNARY_OPERATOR	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32, i32, i32, i32, i32):argument:10 via UNARY_OPERATOR	i32	-1	2	src/DDrawMgr/DIRSURF.cpp	2		0	9ab5ea9c75f5	keep	the rasterizer's unset optional arguments
-call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:2	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32, i32, i32, i32, i32):argument:2	i32	4	2	src/DDrawMgr/DIRSURF.cpp	2		0	2a4f90894602	count/size	the four corners of the quad
-call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:7/via:UNARY_OPERATOR	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32, i32, i32, i32, i32):argument:7 via UNARY_OPERATOR	i32	-1	2	src/DDrawMgr/DIRSURF.cpp	2		0	02b60c28a471	keep	the rasterizer's unset optional arguments
-call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:8/via:UNARY_OPERATOR	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32, i32, i32, i32, i32):argument:8 via UNARY_OPERATOR	i32	-1	2	src/DDrawMgr/DIRSURF.cpp	2		0	74c160c212ab	keep	the rasterizer's unset optional arguments
-call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:9/via:UNARY_OPERATOR	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32, i32, i32, i32, i32):argument:9 via UNARY_OPERATOR	i32	-1	2	src/DDrawMgr/DIRSURF.cpp	2		0	de960c526d0b	keep	the rasterizer's unset optional arguments
+call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:10/via:UNARY_OPERATOR	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, b32, i32, i32, i32, i32, i32):argument:10 via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DIRSURF.cpp	1		0	3f1897bb4682	named	RASTER_CLIP_NONE in ImagePolyClip.cpp; DIRSURF.cpp still passes -1 (proposals)
+call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:2	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, b32, i32, i32, i32, i32, i32):argument:2	i32	4	2	src/DDrawMgr/DIRSURF.cpp	2		0	2a4f90894602	count/size	the four corners of the quad
+call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:7/via:UNARY_OPERATOR	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, b32, i32, i32, i32, i32, i32):argument:7 via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DIRSURF.cpp	1		0	2d5fec487894	named	RASTER_CLIP_NONE in ImagePolyClip.cpp; DIRSURF.cpp still passes -1 (proposals)
+call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:8/via:UNARY_OPERATOR	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, b32, i32, i32, i32, i32, i32):argument:8 via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DIRSURF.cpp	1		0	e7af5ae5672b	named	RASTER_CLIP_NONE in ImagePolyClip.cpp; DIRSURF.cpp still passes -1 (proposals)
+call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:9/via:UNARY_OPERATOR	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, b32, i32, i32, i32, i32, i32):argument:9 via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DIRSURF.cpp	1		0	d628f3c2c6c5	named	RASTER_CLIP_NONE in ImagePolyClip.cpp; DIRSURF.cpp still passes -1 (proposals)
 call:c:@S@CDDSurface@F@Scale#I#:argument:1/via:-[1]	call	call CDDSurface::Scale(i32):argument:1 via -[1]	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	858fe8b0933b	pending	
 call:c:@S@CDirectDrawMgr@F@ReportError#*C#I#L#S:argument:2	call	call CDirectDrawMgr::ReportError(char *, i32, HRESULT):argument:2	i32	0,75,126,136,173,194,213,235,244,288,309,466,+26	41	src/DDrawMgr/DIRSURF.cpp	6		0	f846961fb150	keep	renamed from call CDirectDrawMgr::ReportError(char *, i32, i32):argument:2. the original source line numbers
 extent:c:DIRSURF.cpp@S@CDDSurface@F@DumpSurfaceInfo#I#@buf	extent	extent DumpSurfaceInfo::buf	char[32]	32	1	src/DDrawMgr/DIRSURF.cpp	1		0	1b76be0425b7	count/size	a local buffer or table
@@ -1714,7 +1706,7 @@ value:c:@S@CDib@FI@m_nPitch/via:*[0]//[1]	value	value CDib::m_nPitch via *[0]//[
 value:c:@S@CDib@FI@m_nPitch/via:*[1]	value	value CDib::m_nPitch via *[1]	int	4	1	src/DibMgr/Dib.cpp	1		0	d3d487b8bb4a	pending	
 value:c:@S@DIB_PCXHDR_struct@FI@bitsPerPixel	value	value DIB_PCXHDR_struct::bitsPerPixel	BYTE	8	1	src/DibMgr/Dib.cpp	1		0	9d385466baca	pending	
 value:c:@S@DIB_PCXHDR_struct@FI@planes	value	value DIB_PCXHDR_struct::planes	char	1,3	2	src/DibMgr/Dib.cpp	1		0	af16c02dc796	pending	
-value:c:@S@tagBITMAPINFOHEADER@FI@biBitCount	value	value tagBITMAPINFOHEADER::biBitCount	WORD	8	2	src/DibMgr/Dib.cpp	2		1	e606aa0be430	pending	
+value:c:@S@tagBITMAPINFOHEADER@FI@biBitCount	value	value tagBITMAPINFOHEADER::biBitCount	WORD	8	1	src/DibMgr/Dib.cpp	1	BPP_PALETTED_8=8	2	c6a2522cbc5f	pending	
 value:c:@S@tagBITMAPINFOHEADER@FI@biClrImportant	value	value tagBITMAPINFOHEADER::biClrImportant	DWORD	0	1	src/DibMgr/Dib.cpp	1		0	a4294348dc18	pending	
 value:c:@S@tagBITMAPINFOHEADER@FI@biClrUsed	value	value tagBITMAPINFOHEADER::biClrUsed	DWORD	0	1	src/DibMgr/Dib.cpp	1		0	e9e854140799	pending	
 value:c:Dib.cpp@S@CDib@F@Blt#*$@S@CDib#I#I#@x	value	value Blt::x	int	0	1	src/DibMgr/Dib.cpp	1		0	cc8e6ac661fc	auto:loop-counter	
@@ -1915,83 +1907,65 @@ value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@TickVolumeRamps#I#@timestampMs/via:UNARY
 value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@VolumeToAttenuation#I#S@volumePct	value	value VolumeToAttenuation::volumePct	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		1	ccafe73f7538	keep	BOOL result, tested with ! now
 value:c:DSndMgr.cpp@S@SoundVolumeRamp@F@SoundVolumeRamp#I#I#i#*$@S@CDirectSoundBuffer#I#i#@startTime/via:UNARY_OPERATOR	value	value SoundVolumeRamp::startTime via UNARY_OPERATOR	u32	-1	1	src/Dsndmgr/DSndMgr.cpp	1		0	9d784c36d28d	keep	renamed from value:c:DSndMgr.cpp@S@SoundVolumeRamp@F@SoundVolumeRamp#I#I#I#*$@S@CDirectSoundBuffer#I#I#@startTime/via:UNARY_OPERATOR. -1 asks for timeGetTime(); the debug build passes and tests it the same way
 value:c:DSndMgr.cpp@SOUND_LOAD_8BIT	value	value SOUND_LOAD_8BIT	u32	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	d5599a6482dd	auto:named-definition	
-call:c:@S@CPoint@F@CPoint#I#I#:argument:1	call	call CPoint::CPoint(int, int):argument:1	int	0	1	src/Font/Font.cpp	1		1	29a09367e5cf	pending	
-call:c:@S@CPoint@F@CPoint#I#I#:argument:2	call	call CPoint::CPoint(int, int):argument:2	int	0	1	src/Font/Font.cpp	1		1	433f2c300bba	pending	
-call:c:@S@CSize@F@CSize#I#I#:argument:1	call	call CSize::CSize(int, int):argument:1	int	0	1	src/Font/Font.cpp	1		0	0214ea911a51	pending	
-call:c:@S@CSize@F@CSize#I#I#:argument:1/via:+[1]	call	call CSize::CSize(int, int):argument:1 via +[1]	int	1	2	src/Font/Font.cpp	2		0	9843097a1547	pending	
-call:c:@S@CSize@F@CSize#I#I#:argument:2	call	call CSize::CSize(int, int):argument:2	int	0	1	src/Font/Font.cpp	1		0	385e9d52c38f	pending	
-call:c:@S@CSize@F@CSize#I#I#:argument:2/via:+[1]	call	call CSize::CSize(int, int):argument:2 via +[1]	int	1	3	src/Font/Font.cpp	2		0	cd7b540996fe	pending	
-call:c:@S@CString@F@CString#C#I#:argument:2	call	call CString::CString(TCHAR, int):argument:2	int	1	3	src/Font/Font.cpp	1		0	eac795ae0173	pending	
-call:c:@S@CString@F@GetAt#I#1:argument:1	call	call CString::GetAt(int):argument:1	int	0	2	src/Font/Font.cpp	1		0	850d730ebc9e	pending	
-call:c:@S@CString@F@Left#I#1:argument:1/via:+[1]	call	call CString::Left(int):argument:1 via +[1]	int	1	3	src/Font/Font.cpp	1		0	51d3a6d6fe03	pending	
-call:c:@S@CString@F@Right#I#1:argument:1/via:-[1]	call	call CString::Right(int):argument:1 via -[1]	int	1,9,18	7	src/Font/Font.cpp	4		0	a5b58a674702	pending	
-call:c:@S@CString@F@operator[]#I#1:argument:2	call	call CString::operator[](int):argument:2		0	2	src/Font/Font.cpp	1		0	fefd103cf9ab	pending	
-call:c:@S@FontRenderer@F@DrawLine#$@S@CString#*$@S@CDDSurface#I#I#I#:argument:3/via:-[0]/+[1]//[1]	call	call FontRenderer::DrawLine(CString, CDDSurface *, i32, i32, i32):argument:3 via -[0]/+[1]//[1]	i32	2	5	src/Font/Font.cpp	1		0	3049466445fa	pending	
-call:c:@S@FontRenderer@F@DrawLine#$@S@CString#*$@S@CDDSurface#I#I#I#:argument:3/via:-[1]//[1]	call	call FontRenderer::DrawLine(CString, CDDSurface *, i32, i32, i32):argument:3 via -[1]//[1]	i32	2	5	src/Font/Font.cpp	1		0	997f1efe1c82	pending	
-call:c:@S@FontRenderer@F@SetColor#I#:argument:1/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	call	call FontRenderer::SetColor(i32):argument:1 via CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	i32	0,255	2	src/Font/Font.cpp	1		0	2adec443cf4d	pending	
-call:c:@S@FontRenderer@F@SetColor#I#:argument:1/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call FontRenderer::SetColor(i32):argument:1 via CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	i32	0,255	2	src/Font/Font.cpp	1		0	b5dbd54f71c9	pending	
-call:c:@S@FontRenderer@F@SetColor#I#:argument:1/via:CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call FontRenderer::SetColor(i32):argument:1 via CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	i32	0,255	2	src/Font/Font.cpp	1		0	3d2fe9d28c72	pending	
-index:c:@S@Font@F@GetGlyphBitmap#c#	index	index Font::GetGlyphBitmap(u8)		0	1	src/Font/Font.cpp	1		0	394c5286eab8	auto:index-zero	
-nodest:Font.cpp:DrawGlyphRun(CString, CDDSurface *, CRect, i32, i32, i32):trivial-function-literal	nodest	DrawGlyphRun(CString, CDDSurface *, CRect, i32, i32, i32): trivial-function-literal		0	1	src/Font/Font.cpp	1		0	7dfd41c82a94	pending	
-operand(<):c:Font.cpp@S@Font@F@AllocateMemory#I#@glyphCount	operand(<)	operand(<) AllocateMemory::glyphCount	i32	1	1	src/Font/Font.cpp	1		0	93093992c757	pending	
+call:c:@S@CPoint@F@CPoint#I#I#:argument:1	call	call CPoint::CPoint(int, int):argument:1	int	0	1	src/Font/Font.cpp	1		1	29a09367e5cf	keep	origin, and an empty size
+call:c:@S@CPoint@F@CPoint#I#I#:argument:2	call	call CPoint::CPoint(int, int):argument:2	int	0	1	src/Font/Font.cpp	1		1	433f2c300bba	keep	origin, and an empty size
+call:c:@S@CSize@F@CSize#I#I#:argument:1	call	call CSize::CSize(int, int):argument:1	int	0	2	src/Font/Font.cpp	1		0	f871696b1b6a	keep	origin, and an empty size
+call:c:@S@CSize@F@CSize#I#I#:argument:1/via:+[1]	call	call CSize::CSize(int, int):argument:1 via +[1]	int	1	2	src/Font/Font.cpp	2		0	9843097a1547	arithmetic	one more than the last pixel
+call:c:@S@CSize@F@CSize#I#I#:argument:2	call	call CSize::CSize(int, int):argument:2	int	0	2	src/Font/Font.cpp	1		0	a7ef726f3941	keep	origin, and an empty size
+call:c:@S@CSize@F@CSize#I#I#:argument:2/via:+[1]	call	call CSize::CSize(int, int):argument:2 via +[1]	int	1	3	src/Font/Font.cpp	2		0	cd7b540996fe	arithmetic	one more than the last pixel
+call:c:@S@CString@F@CString#C#I#:argument:2	call	call CString::CString(TCHAR, int):argument:2	int	1	3	src/Font/Font.cpp	1		0	eac795ae0173	count/size	a string of one character
+call:c:@S@CString@F@GetAt#I#1:argument:1	call	call CString::GetAt(int):argument:1	int	0	2	src/Font/Font.cpp	1		0	850d730ebc9e	keep	the first character
+call:c:@S@CString@F@Left#I#1:argument:1/via:+[1]	call	call CString::Left(int):argument:1 via +[1]	int	1	3	src/Font/Font.cpp	1		0	51d3a6d6fe03	arithmetic	lengths of a word with and without its separator
+call:c:@S@CString@F@Right#I#1:argument:1/via:-[1]	call	call CString::Right(int):argument:1 via -[1]	int	1,9,18	7	src/Font/Font.cpp	4		0	a5b58a674702	arithmetic	lengths of a word with and without its separator
+call:c:@S@CString@F@operator[]#I#1:argument:2	call	call CString::operator[](int):argument:2		0	2	src/Font/Font.cpp	1		0	fefd103cf9ab	keep	the first character
+call:c:@S@FontRenderer@F@DrawLine#$@S@CString#*$@S@CDDSurface#I#I#I#:argument:3/via:-[0]/+[1]//[1]	call	call FontRenderer::DrawLine(CString, CDDSurface *, i32, i32, b32):argument:3 via -[0]/+[1]//[1]	i32	2	5	src/Font/Font.cpp	1		0	3049466445fa	arithmetic	half, to centre the line
+call:c:@S@FontRenderer@F@DrawLine#$@S@CString#*$@S@CDDSurface#I#I#I#:argument:3/via:-[1]//[1]	call	call FontRenderer::DrawLine(CString, CDDSurface *, i32, i32, b32):argument:3 via -[1]//[1]	i32	2	5	src/Font/Font.cpp	1		0	997f1efe1c82	arithmetic	half, to centre the line
+call:c:@S@FontRenderer@F@SetColor#l#:argument:1/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	call	call FontRenderer::SetColor(COLORREF):argument:1 via CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	COLORREF	0,255	2	src/Font/Font.cpp	1		0	aab9307dac6b	sdk:RGB	renamed from call FontRenderer::SetColor(i32):argument:1 via CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR. black and white
+call:c:@S@FontRenderer@F@SetColor#l#:argument:1/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call FontRenderer::SetColor(COLORREF):argument:1 via CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	0,255	2	src/Font/Font.cpp	1		0	b352d3ed8d3e	sdk:RGB	renamed from call FontRenderer::SetColor(i32):argument:1 via CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR. black and white
+call:c:@S@FontRenderer@F@SetColor#l#:argument:1/via:CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call FontRenderer::SetColor(COLORREF):argument:1 via CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	0,255	2	src/Font/Font.cpp	1		0	d03da73eb6ad	sdk:RGB	renamed from call FontRenderer::SetColor(i32):argument:1 via CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR. black and white
+nodest:Font.cpp:DrawGlyphRun(CString, CDDSurface *, CRect, i32, i32, b32):trivial-function-literal	nodest	DrawGlyphRun(CString, CDDSurface *, CRect, i32, i32, b32): trivial-function-literal		0	1	src/Font/Font.cpp	1		0	6466198490b9	keep	a glyph byte of 0 is not drawn
+operand(<):c:Font.cpp@S@Font@F@AllocateMemory#I#@glyphCount	operand(<)	operand(<) AllocateMemory::glyphCount	i32	1	1	src/Font/Font.cpp	1		0	93093992c757	keep	a font needs at least one glyph
 operand(<):c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@x	operand(<)	operand(<) DrawGlyphRun::x	i32	0	1	src/Font/Font.cpp	1		0	3e5136bc9740	auto:sign-test	
 operand(<):c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@y	operand(<)	operand(<) DrawGlyphRun::y	i32	0	1	src/Font/Font.cpp	1		0	5852510f40be	auto:sign-test	
 operand(<=):c:Font.cpp@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@textLength	operand(<=)	operand(<=) DrawWrapped::textLength	i32	0	1	src/Font/Font.cpp	1		0	efff64036cfb	auto:sign-test	
 operand(<=):c:Font.cpp@S@FontRenderer@F@LayoutWrapped#$@S@CString#$@S@CRect#*I#@textLength	operand(<=)	operand(<=) LayoutWrapped::textLength	i32	0	1	src/Font/Font.cpp	1		0	1ce45d8a1033	auto:sign-test	
 operand(<=):c:Font.cpp@S@FontRenderer@F@MeasureWrapped#$@S@CString#$@S@CRect#@textLength	operand(<=)	operand(<=) MeasureWrapped::textLength	i32	0	1	src/Font/Font.cpp	1		0	9e32d75416a6	auto:sign-test	
 operand(>):c:@S@CString@F@GetLength#1	operand(>)	operand(>) CString::GetLength()	int	0	4	src/Font/Font.cpp	1		0	f58f169ab395	auto:sign-test	
-operand(>=):c:@S@tagRECT@FI@right	operand(>=)	operand(>=) tagRECT::right	LONG	0	1	src/Font/Font.cpp	1		0	a3b3117d1466	auto:sign-test	
-return:c:@S@Font@F@AllocateMemory#I#	return	return Font::AllocateMemory(i32)	i32	0,1	2	src/Font/Font.cpp	1		0	24a02db2596f	pending	
-return:c:@S@Font@F@LoadFont#$@S@CString#	return	return Font::LoadFont(CString)	i32	0,1	2	src/Font/Font.cpp	1		0	a4bbfb52d213	pending	
-return:c:@S@Font@F@SaveFont#$@S@CString#	return	return Font::SaveFont(CString)	i32	0,1	2	src/Font/Font.cpp	1		0	4c93f6d592b8	pending	
-value:c:@S@Font@FI@m_glyphCount	value	value Font::m_glyphCount	i32	0	2	src/Font/Font.cpp	1		0	8beaddb3b4fb	pending	
-value:c:@S@Font@FI@m_maxHeight	value	value Font::m_maxHeight	i32	0	1	src/Font/Font.cpp	1		0	e470f974ed54	pending	
-value:c:@S@FontRenderer@FI@m_color/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	value	value FontRenderer::m_color via CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	COLORREF	255	1	src/Font/Font.cpp	1		0	0bdb5ea0f4eb	pending	
-value:c:@S@FontRenderer@FI@m_color/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	value	value FontRenderer::m_color via CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	255	1	src/Font/Font.cpp	1		0	9545895bfabb	pending	
-value:c:@S@FontRenderer@FI@m_color/via:CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	value	value FontRenderer::m_color via CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	255	1	src/Font/Font.cpp	1		0	089c7183868a	pending	
-value:c:@S@FontRenderer@FI@m_highlightEnabled	value	value FontRenderer::m_highlightEnabled	i32	0	1	src/Font/Font.cpp	1		0	ef72fadeb670	pending	
-value:c:@S@FontRenderer@FI@m_shadowEnabled	value	value FontRenderer::m_shadowEnabled	i32	0	1	src/Font/Font.cpp	1		0	25de9bd1ddc5	pending	
-value:c:@S@tagRECT@FI@top/via:-[0]/+[1]//[1]	value	value tagRECT::top via -[0]/+[1]//[1]	LONG	2	1	src/Font/Font.cpp	1		0	9af9f5ddfea8	pending	
-value:c:@S@tagRECT@FI@top/via:-[1]//[1]	value	value tagRECT::top via -[1]//[1]	LONG	2	2	src/Font/Font.cpp	2		0	085fa00f45ca	pending	
-value:c:@S@tagSIZE@FI@cx	value	value tagSIZE::cx	LONG	0,1	3	src/Font/Font.cpp	3		3	cab8dac01e21	pending	
-value:c:@S@tagSIZE@FI@cy	value	value tagSIZE::cy	LONG	0,1	3	src/Font/Font.cpp	3		3	f7c6292e6109	pending	
-value:c:Font.cpp@S@Font@F@AllocateMemory#I#@glyphSize	value	value AllocateMemory::glyphSize	CSize	0	2	src/Font/Font.cpp	1		0	69e7c0614ae4	pending	
+value:c:@S@Font@FI@m_glyphCount	value	value Font::m_glyphCount	i32	0	2	src/Font/Font.cpp	1		0	8beaddb3b4fb	count/size	an empty font
+value:c:@S@Font@FI@m_maxHeight	value	value Font::m_maxHeight	i32	0	1	src/Font/Font.cpp	1		0	e470f974ed54	count/size	an empty font
+value:c:@S@FontRenderer@FI@m_color/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	value	value FontRenderer::m_color via CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	COLORREF	255	1	src/Font/Font.cpp	1		0	0bdb5ea0f4eb	sdk:RGB	white
+value:c:@S@FontRenderer@FI@m_color/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	value	value FontRenderer::m_color via CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	255	1	src/Font/Font.cpp	1		0	9545895bfabb	sdk:RGB	white
+value:c:@S@FontRenderer@FI@m_color/via:CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	value	value FontRenderer::m_color via CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	255	1	src/Font/Font.cpp	1		0	089c7183868a	sdk:RGB	white
+value:c:@S@tagRECT@FI@top/via:-[0]/+[1]//[1]	value	value tagRECT::top via -[0]/+[1]//[1]	LONG	2	1	src/Font/Font.cpp	1		0	9af9f5ddfea8	arithmetic	half, to centre the text
+value:c:@S@tagRECT@FI@top/via:-[1]//[1]	value	value tagRECT::top via -[1]//[1]	LONG	2	2	src/Font/Font.cpp	2		0	085fa00f45ca	arithmetic	half, to centre the text
+value:c:@S@tagSIZE@FI@cx	value	value tagSIZE::cx	LONG	0,1	3	src/Font/Font.cpp	3		3	cab8dac01e21	count/size	an empty size
 value:c:Font.cpp@S@Font@F@AllocateMemory#I#@i	value	value AllocateMemory::i	i32	0	1	src/Font/Font.cpp	1		0	f6558d610317	auto:loop-counter	
 value:c:Font.cpp@S@Font@F@FreeMemory#@i	value	value FreeMemory::i	i32	0	1	src/Font/Font.cpp	1		0	aae4edc0cead	auto:loop-counter	
-value:c:Font.cpp@S@Font@F@LoadFont#$@S@CString#@ar	value	value LoadFont::ar	CArchive	4096	1	src/Font/Font.cpp	1		2	e5989662953e	pending	
 value:c:Font.cpp@S@Font@F@LoadFont#$@S@CString#@i	value	value LoadFont::i	i32	0	1	src/Font/Font.cpp	1		0	151d18740cf5	auto:loop-counter	
 value:c:Font.cpp@S@Font@F@LoadFont#$@S@CString#@j	value	value LoadFont::j	i32	0	1	src/Font/Font.cpp	1		0	5d84165125ea	auto:loop-counter	
 value:c:Font.cpp@S@Font@F@LoadFont#$@S@CString#@maxHeight	value	value LoadFont::maxHeight	i32	0	1	src/Font/Font.cpp	1		0	8d969553a3ab	auto:local-zero-init	
-value:c:Font.cpp@S@Font@F@SaveFont#$@S@CString#@ar	value	value SaveFont::ar	CArchive	4096	1	src/Font/Font.cpp	1		2	79cdb683428c	pending	
 value:c:Font.cpp@S@Font@F@SaveFont#$@S@CString#@i	value	value SaveFont::i	i32	0	1	src/Font/Font.cpp	1		0	75aa7d2d2445	auto:loop-counter	
-value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@characterIndex/via:-[1]	value	value DrawGlyphRun::characterIndex via -[1]	i32	1	1	src/Font/Font.cpp	1		0	676237d531a4	pending	
-value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@coverage	value	value DrawGlyphRun::coverage	u8	0	1	src/Font/Font.cpp	1		0	22f5f366499d	pending	
+value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@characterIndex/via:-[1]	value	value DrawGlyphRun::characterIndex via -[1]	i32	1	1	src/Font/Font.cpp	1		0	676237d531a4	arithmetic	halves, the last character, and a glyph byte of 0
+value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@coverage	value	value DrawGlyphRun::coverage	u8	0	1	src/Font/Font.cpp	1		0	22f5f366499d	arithmetic	halves, the last character, and a glyph byte of 0
 value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@cumulativeWidth	value	value DrawGlyphRun::cumulativeWidth	i32	0	2	src/Font/Font.cpp	1		0	3c6ed2b3adba	auto:local-zero-init	
-value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@destination/via:+[0]/+[1]//[1]	value	value DrawGlyphRun::destination via +[0]/+[1]//[1]	u16 *	2	2	src/Font/Font.cpp	1		0	d4b9cd09cfa6	pending	
+value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@destination/via:+[0]/+[1]//[1]	value	value DrawGlyphRun::destination via +[0]/+[1]//[1]	u16 *	2	2	src/Font/Font.cpp	1		0	d4b9cd09cfa6	arithmetic	halves, the last character, and a glyph byte of 0
 value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@endCharacterIndex	value	value DrawGlyphRun::endCharacterIndex	i32	0	1	src/Font/Font.cpp	1		0	497781379b9f	auto:local-zero-init	
 value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@firstCharacterIndex	value	value DrawGlyphRun::firstCharacterIndex	i32	0	2	src/Font/Font.cpp	1		0	3efbcc1ce3f2	auto:local-zero-init	
 value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@firstGlyphColumn	value	value DrawGlyphRun::firstGlyphColumn	i32	0	2	src/Font/Font.cpp	1		0	019f0985f1b1	auto:local-zero-init	
 value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@previousWidth	value	value DrawGlyphRun::previousWidth	i32	0	1	src/Font/Font.cpp	1		0	5fd018d9c4d5	auto:local-zero-init	
 value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@rightClipPixels	value	value DrawGlyphRun::rightClipPixels	i32	0	1	src/Font/Font.cpp	1		0	4ce2af5ab3d7	auto:local-zero-init	
-value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@scanIndex	value	value DrawGlyphRun::scanIndex	i32	0	1	src/Font/Font.cpp	1		0	b91ecf36081f	auto:local-zero-init	
-value:c:Font.cpp@S@FontRenderer@F@DrawLineClipped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@x/via:+=	value	value DrawLineClipped::x via +=	i32	2	1	src/Font/Font.cpp	1		0	d21be9bde2ae	pending	
-value:c:Font.cpp@S@FontRenderer@F@DrawLineClipped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@x/via:-=	value	value DrawLineClipped::x via -=	i32	2	1	src/Font/Font.cpp	1		0	9c94ae4b56f1	pending	
+value:c:Font.cpp@S@FontRenderer@F@DrawLineClipped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@x/via:+=	value	value DrawLineClipped::x via +=	i32	2	1	src/Font/Font.cpp	1		0	d21be9bde2ae	arithmetic	the shadow lies two pixels to the right
+value:c:Font.cpp@S@FontRenderer@F@DrawLineClipped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@x/via:-=	value	value DrawLineClipped::x via -=	i32	2	1	src/Font/Font.cpp	1		0	9c94ae4b56f1	arithmetic	the shadow lies two pixels to the right
 value:c:Font.cpp@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@characterIndex	value	value DrawWrapped::characterIndex	i32	0	1	src/Font/Font.cpp	1		0	9a7865b6445a	auto:loop-counter	
-value:c:Font.cpp@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@hasNewline	value	value DrawWrapped::hasNewline	i32	0,1	2	src/Font/Font.cpp	1		0	803b0d9fe529	pending	
-value:c:Font.cpp@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@newlineAfterWord	value	value DrawWrapped::newlineAfterWord	i32	0,1	2	src/Font/Font.cpp	1		0	3963be311be9	pending	
 value:c:Font.cpp@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@wordLength	value	value DrawWrapped::wordLength	i32	0	1	src/Font/Font.cpp	1		0	6deadf1fd3cb	auto:local-zero-init	
-value:c:Font.cpp@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@x/via:-[0]/+[1]//[1]	value	value DrawWrapped::x via -[0]/+[1]//[1]	i32	2	1	src/Font/Font.cpp	1		0	183c35af18cc	pending	
+value:c:Font.cpp@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@x/via:-[0]/+[1]//[1]	value	value DrawWrapped::x via -[0]/+[1]//[1]	i32	2	1	src/Font/Font.cpp	1		0	183c35af18cc	arithmetic	halves, the last character, and a glyph byte of 0
 value:c:Font.cpp@S@FontRenderer@F@LayoutWrapped#$@S@CString#$@S@CRect#*I#@characterCount	value	value LayoutWrapped::characterCount	i32	0	1	src/Font/Font.cpp	1		0	ade042e5078f	auto:local-zero-init	
 value:c:Font.cpp@S@FontRenderer@F@LayoutWrapped#$@S@CString#$@S@CRect#*I#@characterIndex	value	value LayoutWrapped::characterIndex	i32	0	1	src/Font/Font.cpp	1		0	d7c11ce2134e	auto:loop-counter	
-value:c:Font.cpp@S@FontRenderer@F@LayoutWrapped#$@S@CString#$@S@CRect#*I#@hasNewline	value	value LayoutWrapped::hasNewline	i32	0,1	2	src/Font/Font.cpp	1		0	d6d499cec51e	pending	
-value:c:Font.cpp@S@FontRenderer@F@LayoutWrapped#$@S@CString#$@S@CRect#*I#@newlineAfterWord	value	value LayoutWrapped::newlineAfterWord	i32	0,1	2	src/Font/Font.cpp	1		0	a2061fec725e	pending	
 value:c:Font.cpp@S@FontRenderer@F@LayoutWrapped#$@S@CString#$@S@CRect#*I#@wordLength	value	value LayoutWrapped::wordLength	i32	0	1	src/Font/Font.cpp	1		0	04abe261706f	auto:local-zero-init	
-value:c:Font.cpp@S@FontRenderer@F@MeasureText#$@S@CString#@characterIndex	value	value MeasureText::characterIndex	i32	0	1	src/Font/Font.cpp	1		0	3ac0af3df6bc	auto:local-zero-init	
-value:c:Font.cpp@S@FontRenderer@F@MeasureText#$@S@CString#@textWidth	value	value MeasureText::textWidth	i32	0	1	src/Font/Font.cpp	1		0	b3aa6d58334d	auto:local-zero-init	
+value:c:Font.cpp@S@FontRenderer@F@MeasureText#$@S@CString#@extent	value	value MeasureText::extent	CSize	0	2	src/Font/Font.cpp	1		0	ae819c3987e6	count/size	an empty size
+value:c:Font.cpp@S@FontRenderer@F@MeasureText#$@S@CString#@i	value	value MeasureText::i	i32	0	1	src/Font/Font.cpp	1		0	6ba0a31cb8af	auto:loop-counter	
 value:c:Font.cpp@S@FontRenderer@F@MeasureWrapped#$@S@CString#$@S@CRect#@characterIndex	value	value MeasureWrapped::characterIndex	i32	0	1	src/Font/Font.cpp	1		0	807378cb312a	auto:loop-counter	
 value:c:Font.cpp@S@FontRenderer@F@MeasureWrapped#$@S@CString#$@S@CRect#@glyphIndex	value	value MeasureWrapped::glyphIndex	i32	0	1	src/Font/Font.cpp	1		0	2b1c097b6693	auto:loop-counter	
-value:c:Font.cpp@S@FontRenderer@F@MeasureWrapped#$@S@CString#$@S@CRect#@hasNewline	value	value MeasureWrapped::hasNewline	i32	0,1	2	src/Font/Font.cpp	1		0	e71eeab7f8d4	pending	
-value:c:Font.cpp@S@FontRenderer@F@MeasureWrapped#$@S@CString#$@S@CRect#@newlineAfterWord	value	value MeasureWrapped::newlineAfterWord	i32	0,1	2	src/Font/Font.cpp	1		0	2a599c613457	pending	
 value:c:Font.cpp@S@FontRenderer@F@MeasureWrapped#$@S@CString#$@S@CRect#@wordLength	value	value MeasureWrapped::wordLength	i32	0	1	src/Font/Font.cpp	1		0	2133c90ccbec	auto:local-zero-init	
 return:c:@S@CActionArea@F@Idle#	return	return CActionArea::Idle()	i32	0	1	src/Gruntz/ActionArea.cpp	1		0	d3751be02c75	keep	renamed from return CActionArea::UpdateLightPulse(). act callback: the result is always 0 and DispatchRegisteredAct does not read it
 call:c:@S@CArchiver@F@Read#*v#I#:argument:2	call	call CArchiver::Read(void *, i32):argument:2	i32	8	1	src/Gruntz/ActionOptions.cpp	1		1	86282c9b1132	count/size	byte sizes
@@ -3568,6 +3542,7 @@ value:c:@S@CGruntzMgr@FI@m_reserveda8	value	value CGruntzMgr::m_reserveda8	i32	0
 value:c:@S@CGruntzMgr@FI@m_reservedb4	value	value CGruntzMgr::m_reservedb4	i32	0	2	src/Gruntz/GruntzMgr.cpp	1		0	f8c6ecf063cc	keep	its meaning is not known
 value:c:@S@CGruntzMgr@FI@m_reservedcc	value	value CGruntzMgr::m_reservedcc	i32	30	1	src/Gruntz/GruntzMgr.cpp	1		0	0c67c78dc05c	keep	its meaning is not known
 value:c:@S@CLevelPlane@FI@m_zCoord	value	value CLevelPlane::m_zCoord	i32	1000001	1	src/Gruntz/GruntzMgr.cpp	1		0	1290ec02683a	keep	decimal now: in front of SORTKEY_OVERLAY, 1000000
+value:c:@S@tagSIZE@FI@cy	value	value tagSIZE::cy	LONG	0,1	2	src/Gruntz/GruntzMgr.cpp	2		3	f7c6292e6109	count/size	an empty size
 value:c:@g_attractStateCount	value	value g_attractStateCount	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	33a849a910a7	keep	a count that starts at zero
 value:c:@g_battlezTurnPlayerIndex	value	value g_battlezTurnPlayerIndex	i32	0	3	src/Gruntz/GruntzMgr.cpp	2		0	a040b50cbad4	keep	0: reset or empty
 value:c:@g_debugGruntMoveBottom	value	value g_debugGruntMoveBottom	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	21755d08d7b8	keep	an empty rectangle
@@ -4564,7 +4539,7 @@ call:c:@S@CGruntzStatusBar@F@Update#l#:argument:1	call	call CGruntzStatusBar::Up
 call:c:@S@CImage@F@RenderFrame#*$@S@CVirtPage#I#I#I#:argument:2/via:/[1]	call	call CImage::RenderFrame(CVirtPage *, i32, i32, i32):argument:2 via /[1]	i32	2	1	src/Gruntz/Play.cpp	1		0	029b598a157b	arithmetic	half the page: centred
 call:c:@S@CImage@F@RenderFrame#*$@S@CVirtPage#I#I#I#:argument:3	call	call CImage::RenderFrame(CVirtPage *, i32, i32, i32):argument:3	i32	344	1	src/Gruntz/Play.cpp	1		0	58d5b3f84339	keep	the row the message is drawn at
 call:c:@S@CImage@F@RenderFrame#*$@S@CVirtPage#I#I#I#:argument:3/via:/[1]	call	call CImage::RenderFrame(CVirtPage *, i32, i32, i32):argument:3 via /[1]	i32	2	1	src/Gruntz/Play.cpp	1		0	819ffb33977c	arithmetic	half the page: centred
-call:c:@S@CImage@F@Resolve#*$@S@CRezItm#I#:argument:2	call	call CImage::Resolve(CRezItm *, i32):argument:2	i32	1	1	src/Gruntz/Play.cpp	1		0	80e95279ee08	keep	boolean: the image has a transparent colour
+call:c:@S@CImage@F@Resolve#*$@S@CRezItm#I#:argument:2	call	call CImage::Resolve(CRezItm *, b32):argument:2	b32	1	1	src/Gruntz/Play.cpp	1		0	80e95279ee08	keep	boolean: the image has a transparent colour
 call:c:@S@CMiniMap@F@Init#*$@S@CGruntzMgr#l#:argument:2	call	call CMiniMap::Init(CGruntzMgr *, unsigned long):argument:2	unsigned long	250	1	src/Gruntz/Play.cpp	1		0	a313aaf1f899	keep	renamed from call CMiniMap::Init(CGruntzMgr *, i32):argument:2. refresh interval in milliseconds
 call:c:@S@CPlay@F@CameraBookmarkAt#I#:argument:1	call	call CPlay::CameraBookmarkAt(i32):argument:1	i32	0	1	src/Gruntz/Play.cpp	1		0	af17137b1f76	keep	the first element
 call:c:@S@CPlay@F@DrawMessageText#I#I#I#I#I#I#I#*$@S@tagRECT#:argument:2	call	call CPlay::DrawMessageText(i32, i32, b32, i32, i32, i32, b32, RECT *):argument:2	i32	120	4	src/Gruntz/Play.cpp	1		0	cc3c09389bd6	keep	font size step
@@ -4833,6 +4808,8 @@ operand(>):c:SBI_StatzTabGruntBar.cpp@S@CSBI_StatzTabGruntBar@F@UpdateIcons#@sel
 value:c:SBI_StatzTabGruntBar.cpp@S@CSBI_StatzTabGruntBar@F@Draw#@toyIconOffsetX	value	value Draw::toyIconOffsetX	i32	0	1	src/Gruntz/SBI_StatzTabGruntBar.cpp	1		0	2bcc06a628f7	auto:local-zero-init	
 value:c:SBI_StatzTabGruntBar.cpp@S@CSBI_StatzTabGruntBar@F@Draw#@toyIconOffsetX/via:UNARY_OPERATOR	value	value Draw::toyIconOffsetX via UNARY_OPERATOR	i32	-1	1	src/Gruntz/SBI_StatzTabGruntBar.cpp	1		0	757cbb342869	keep	one pixel: the right-hand cell is one pixel narrower
 value:c:SBI_StatzTabGruntBar.cpp@S@CSBI_StatzTabGruntBar@F@UpdateIcons#@groupMarker	value	value UpdateIcons::groupMarker	i32	0	3	src/Gruntz/SBI_StatzTabGruntBar.cpp	1		0	ca159fdaf227	keep	0 is no selection group; CGruntMgr returns 1 to 9 for a group and 10 for several, the art has a star for 10
+call:c:@S@CDDrawShadeBlit@F@Blit#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#I#:argument:4	call	call CDDrawShadeBlit::Blit(RECT *, CDDSurface *, RECT *, b32, b32):argument:4	b32	0	1	src/Gruntz/SBI_WellGoo.cpp	1		0	a63be4b02679	auto:proven-replacement	
+call:c:@S@CDDrawShadeBlit@F@Blit#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#I#:argument:5	call	call CDDrawShadeBlit::Blit(RECT *, CDDSurface *, RECT *, b32, b32):argument:5	b32	0	1	src/Gruntz/SBI_WellGoo.cpp	1		0	5f65f6c091d2	auto:proven-replacement	
 call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:1	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:1	i32	20	2	src/Gruntz/SBI_WellGoo.cpp	1		1	c86411161e8b	pending	
 call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:2	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:2	i32	5	2	src/Gruntz/SBI_WellGoo.cpp	1		1	2bbff65b85ea	pending	
 call:c:@S@CImage@F@RenderFrame#*$@S@CVirtPage#I#I#I#:argument:3/via:-[1]	call	call CImage::RenderFrame(CVirtPage *, i32, i32, i32):argument:3 via -[1]	i32	2	1	src/Gruntz/SBI_WellGoo.cpp	1		0	65018dcd57e9	keep	pixel offset
@@ -5133,8 +5110,8 @@ call:c:@S@CChatMgr@F@DrawCenteredString#*1$@S@CString#*$@S@HDC__#*$@S@tagRECT#I#
 call:c:@S@CChatMgr@F@DrawCenteredString#*1$@S@CString#*$@S@HDC__#*$@S@tagRECT#I#I#I#I#I#I#I#:argument:8	call	call CChatMgr::DrawCenteredString(const CString *, HDC, RECT *, b32, i32, i32, i32, b32, i32, i32):argument:8	b32	1	1	src/Gruntz/Tools.cpp	1		0	2ecbce9dc10c	auto:proven-replacement	
 call:c:@S@CChatMgr@F@DrawCenteredString#*1$@S@CString#*$@S@HDC__#*$@S@tagRECT#I#I#I#I#I#I#I#:argument:9	call	call CChatMgr::DrawCenteredString(const CString *, HDC, RECT *, b32, i32, i32, i32, b32, i32, i32):argument:9	i32	2	1	src/Gruntz/Tools.cpp	1		0	d24f6ab87db1	pending	
 call:c:@S@CTransientDrawList@F@AddImage#I#I#*$@S@CImage#I#:argument:4	call	call CTransientDrawList::AddImage(i32, i32, CImage *, i32):argument:4	i32	0	1	src/Gruntz/Tools.cpp	1		0	f2bd1aa328dc	pending	
-call:c:@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#:argument:4	call	call FontRenderer::DrawWrapped(CString, CDDSurface *, CRect, i32, i32, i32):argument:4	i32	1	2	src/Gruntz/Tools.cpp	1		0	1629064eb47a	pending	
-call:c:@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#:argument:6	call	call FontRenderer::DrawWrapped(CString, CDDSurface *, CRect, i32, i32, i32):argument:6	i32	0	2	src/Gruntz/Tools.cpp	1		0	f93bce6a0a60	pending	
+call:c:@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#:argument:4	call	call FontRenderer::DrawWrapped(CString, CDDSurface *, CRect, b32, b32, i32):argument:4	b32	1	2	src/Gruntz/Tools.cpp	1		0	1629064eb47a	auto:proven-replacement	
+call:c:@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#:argument:6	call	call FontRenderer::DrawWrapped(CString, CDDSurface *, CRect, b32, b32, i32):argument:6	i32	0	2	src/Gruntz/Tools.cpp	1		0	f93bce6a0a60	pending	
 extent:c:Tools.cpp@F@SaveScreenshot#*$@S@CDDSurface#*$@S@CRegMgr#*$@S@CGruntzMgr#I#I#*C#I#@nameBuf	extent	extent SaveScreenshot::nameBuf	char[128]	128	1	src/Gruntz/Tools.cpp	1		0	ec0928f95d9c	pending	
 operand(<=):c:Tools.cpp@F@DrawGlyphString#*$@S@CWap#I#I#*1C#*$@S@CImageSet#I#@len	operand(<=)	operand(<=) DrawGlyphString::len	i32	0	1	src/Gruntz/Tools.cpp	1		0	23a59b44a44e	auto:sign-test	
 return:c:@F@DrawCenteredPageText#*$@S@CWap#*1$@S@CString#*$@S@tagRECT#I#I#I#I#I#	return	return DrawCenteredPageText(CWap *, const CString *, RECT *, i32, b32, i32, i32, i32)	i32	0,1	5	src/Gruntz/Tools.cpp	1		0	ec0fab711728	pending	
@@ -5320,200 +5297,127 @@ value:c:@g_buildNumber	value	value g_buildNumber	i32	0	1	src/Gruntz/WinMain.cpp	
 value:c:@g_versionMajor	value	value g_versionMajor	i32	0	1	src/Gruntz/WinMain.cpp	1		0	856dffd4f527	keep	version numbers; the middle one is printed only when it is not 0
 value:c:@g_versionMinor	value	value g_versionMinor	i32	0	1	src/Gruntz/WinMain.cpp	1		0	f2e366285fe5	keep	version numbers; the middle one is printed only when it is not 0
 value:c:WinMain.cpp@F@WinMain@nDlgResult	value	value WinMain::nDlgResult	int	0	1	src/Gruntz/WinMain.cpp	1		0	9a96442ee480	keep	EndDialog(hWnd, 0) is Cancel; the test needs the local, which retail compares with a register
-call:c:@S@CDDrawShadeBlit@F@Blit#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#I#:argument:4	call	call CDDrawShadeBlit::Blit(RECT *, CDDSurface *, RECT *, b32, b32):argument:4	b32	0,1	5	src/Image/CImage.cpp	2		0	f8f174c11879	auto:proven-replacement	
-call:c:@S@CDDrawShadeBlit@F@Blit#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#I#:argument:5	call	call CDDrawShadeBlit::Blit(RECT *, CDDSurface *, RECT *, b32, b32):argument:5	b32	0,1	5	src/Image/CImage.cpp	2		0	80347980988c	auto:proven-replacement	
-call:c:@S@CRenderState@F@Init#*$@S@CWap#I#I#I#I#I#:argument:2	call	call CRenderState::Init(CWap *, i32, i32, i32, i32, i32):argument:2	i32	0	2	src/Image/CImage.cpp	1		0	4f661d81d7cc	pending	
-call:c:@S@CRenderState@F@Init#*$@S@CWap#I#I#I#I#I#:argument:6	call	call CRenderState::Init(CWap *, i32, i32, i32, i32, i32):argument:6	i32	0	2	src/Image/CImage.cpp	1		0	588ed9242516	pending	
-initializer:c:@g_bltFx	initializer	initializer g_bltFx	DDBLTFX	0	1	src/Image/CImage.cpp	1		0	ebff12b0129c	pending	
+call:c:@S@CRenderState@F@Init#*$@S@CWap#I#I#I#I#I#:argument:2	call	call CRenderState::Init(CWap *, i32, i32, i32, i32, i32):argument:2	i32	0	2	src/Image/CImage.cpp	1		0	4f661d81d7cc	keep	no object id
+call:c:@S@CRenderState@F@Init#*$@S@CWap#I#I#I#I#I#:argument:6	call	call CRenderState::Init(CWap *, i32, i32, i32, i32, i32):argument:6	i32	0	2	src/Image/CImage.cpp	1		0	588ed9242516	keep	no object flags: screen space
+initializer:c:@g_bltFx	initializer	initializer g_bltFx	DDBLTFX	0	1	src/Image/CImage.cpp	1		0	ebff12b0129c	keep	zero-initialised
 operand(<):c:CImage.cpp@S@CImage@F@RenderImage#*$@S@CRenderState#*$@S@CVirtPage#@x	operand(<)	operand(<) RenderImage::x	LONG	0	1	src/Image/CImage.cpp	1		0	c4ea11709700	auto:sign-test	
 operand(<):c:CImage.cpp@S@CImage@F@RenderImage#*$@S@CRenderState#*$@S@CVirtPage#@y	operand(<)	operand(<) RenderImage::y	LONG	0	1	src/Image/CImage.cpp	1		0	e5d1a306d7a3	auto:sign-test	
 operand(<=):c:CImage.cpp@S@CImage@F@RenderImage#*$@S@CRenderState#*$@S@CVirtPage#@h	operand(<=)	operand(<=) RenderImage::h	i32	0	1	src/Image/CImage.cpp	1		0	c3d88153dd27	auto:sign-test	
 operand(<=):c:CImage.cpp@S@CImage@F@RenderImage#*$@S@CRenderState#*$@S@CVirtPage#@w	operand(<=)	operand(<=) RenderImage::w	i32	0	1	src/Image/CImage.cpp	1		0	e50ee55647fd	auto:sign-test	
-return:c:@S@CImage@F@BuildShadeBlitter#*$@S@PidHeader#i#	return	return CImage::BuildShadeBlitter(PidHeader *, u32)	i32	0,1	3	src/Image/CImage.cpp	1		0	126f5c57c71c	pending	
-return:c:@S@CImage@F@CopyFrom#*$@S@CImage#	return	return CImage::CopyFrom(CImage *)	i32	0	6	src/Image/CImage.cpp	1		0	5e81d6fd655e	pending	
-return:c:@S@CImage@F@Create#*C#I#	return	return CImage::Create(char *, i32)	i32	0,1	2	src/Image/CImage.cpp	1		0	788b481aee5a	pending	
-return:c:@S@CImage@F@CreateBlankSurface#I#I#I#	return	return CImage::CreateBlankSurface(i32, i32, i32)	i32	0,1	2	src/Image/CImage.cpp	1		0	71f939d793e8	pending	
-return:c:@S@CImage@F@LoadDispatch#*$@S@PidHeader#$@E@FileImageFormat#i#I#	return	return CImage::LoadDispatch(PidHeader *, FileImageFormat, u32, i32)	i32	0,1	6	src/Image/CImage.cpp	1		0	c0124ac13e04	pending	
-return:c:@S@CImage@F@Reload#*$@S@CRezItm#I#	return	return CImage::Reload(CRezItm *, i32)	i32	0,1	3	src/Image/CImage.cpp	1		0	29275437e425	pending	
-return:c:@S@CImage@F@SetOrigin#*$@S@PidHeader#$@E@FileImageFormat#	return	return CImage::SetOrigin(PidHeader *, FileImageFormat)	i32	1	1	src/Image/CImage.cpp	1		0	f6c2fdd42b93	pending	
-return:c:CImage.cpp@F@SurfaceColorKey#I#/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	return	return SurfaceColorKey(i32) via CONDITIONAL_OPERATOR/UNARY_OPERATOR	i32	-1	1	src/Image/CImage.cpp	1		0	56bf6c03a3a8	pending	
-value:c:@S@CImage@FI@m_anchorX/via:>>[1]	value	value CImage::m_anchorX via >>[1]	i32	1	4	src/Image/CImage.cpp	1		0	a2d2e23e649c	pending	
-value:c:@S@CImage@FI@m_anchorY/via:>>[1]	value	value CImage::m_anchorY via >>[1]	i32	1	4	src/Image/CImage.cpp	1		0	be3477c14d2c	pending	
-value:c:@S@CImage@FI@m_originX	value	value CImage::m_originX	i32	0	4	src/Image/CImage.cpp	1		0	3b6b60b1bb99	pending	
-value:c:@S@CImage@FI@m_originY	value	value CImage::m_originY	i32	0	4	src/Image/CImage.cpp	1		0	b7772761983f	pending	
+return:c:CImage.cpp@F@SurfaceColorKey#I#/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	return	return SurfaceColorKey(b32) via CONDITIONAL_OPERATOR/UNARY_OPERATOR	i32	-1	1	src/Image/CImage.cpp	1		0	56bf6c03a3a8	keep	-1 is "no colour key" in six files and has no name (proposals)
+value:c:@S@CImage@FI@m_anchorX/via:>>[1]	value	value CImage::m_anchorX via >>[1]	i32	1	4	src/Image/CImage.cpp	1		0	a2d2e23e649c	arithmetic	half the size
+value:c:@S@CImage@FI@m_anchorY/via:>>[1]	value	value CImage::m_anchorY via >>[1]	i32	1	4	src/Image/CImage.cpp	1		0	be3477c14d2c	arithmetic	half the size
+value:c:@S@CImage@FI@m_originX	value	value CImage::m_originX	i32	0	4	src/Image/CImage.cpp	1		0	3b6b60b1bb99	keep	no offset
+value:c:@S@CImage@FI@m_originY	value	value CImage::m_originY	i32	0	4	src/Image/CImage.cpp	1		0	b7772761983f	keep	no offset
 value:c:@S@CRezItm@F@GetSize#	value	value CRezItm::GetSize()	REZSIZE	0	1	src/Image/CImage.cpp	1		0	6dd32fd4c021	auto:zero-count-compare	
-value:c:@S@tagRECT@FI@bottom/via:+=	value	value tagRECT::bottom via +=	LONG	1	4	src/Image/CImage.cpp	2		0	db6f19b0144e	pending	
-value:c:@S@tagRECT@FI@bottom/via:-=	value	value tagRECT::bottom via -=	LONG	1,2	4	src/Image/CImage.cpp	2		0	f8a3abbd0867	pending	
-value:c:@S@tagRECT@FI@bottom/via:-[1]	value	value tagRECT::bottom via -[1]	LONG	1	20	src/Image/CImage.cpp	10		2	17c3fd77f4a4	pending	
-value:c:@S@tagRECT@FI@right/via:+=	value	value tagRECT::right via +=	LONG	1	4	src/Image/CImage.cpp	2		0	8af592625072	pending	
-value:c:@S@tagRECT@FI@right/via:-=	value	value tagRECT::right via -=	LONG	1,2	4	src/Image/CImage.cpp	2		0	537d21db076a	pending	
-value:c:CImage.cpp@F@SurfaceColorKey#I#@keyed	value	value SurfaceColorKey::keyed	i32	0	1	src/Image/CImage.cpp	1		0	e9664a7f23a8	pending	
-value:c:CImage.cpp@S@CImage@F@CopyFrom#*$@S@CImage#@ok	value	value CopyFrom::ok	i32	0	1	src/Image/CImage.cpp	1		0	c3ba79c03aa9	pending	
+value:c:@S@tagRECT@FI@bottom/via:+=	value	value tagRECT::bottom via +=	LONG	1	4	src/Image/CImage.cpp	2		0	db6f19b0144e	arithmetic	last pixel against one past it
+value:c:@S@tagRECT@FI@bottom/via:-=	value	value tagRECT::bottom via -=	LONG	1,2	4	src/Image/CImage.cpp	2		0	f8a3abbd0867	arithmetic	last pixel against one past it
+value:c:@S@tagRECT@FI@bottom/via:-[1]	value	value tagRECT::bottom via -[1]	LONG	1	20	src/Image/CImage.cpp	10		2	17c3fd77f4a4	arithmetic	last pixel against one past it
+value:c:@S@tagRECT@FI@right/via:+=	value	value tagRECT::right via +=	LONG	1	4	src/Image/CImage.cpp	2		0	8af592625072	arithmetic	last pixel against one past it
+value:c:@S@tagRECT@FI@right/via:-=	value	value tagRECT::right via -=	LONG	1,2	4	src/Image/CImage.cpp	2		0	537d21db076a	arithmetic	last pixel against one past it
+value:c:CImage.cpp@S@CImage@F@CopyFrom#*$@S@CImage#@copied	value	value CopyFrom::copied	b32	0	1	src/Image/CImage.cpp	1		0	e39b9ee19952	keep	renamed from value CopyFrom::ok. boolean, b32 now
 value:c:CImage.cpp@S@CImage@F@Create#*C#I#@surfaceCaps	value	value Create::surfaceCaps	i32	0	1	src/Image/CImage.cpp	1		1	0644a4a27a4c	auto:local-zero-init	
 value:c:CImage.cpp@S@CImage@F@CreateBlankSurface#I#I#I#@surfaceCaps	value	value CreateBlankSurface::surfaceCaps	i32	0	1	src/Image/CImage.cpp	1		1	e4145e317a8c	auto:local-zero-init	
-value:c:CImage.cpp@S@CImage@F@LoadDispatch#*$@S@PidHeader#$@E@FileImageFormat#i#I#@surfaceCaps	value	value LoadDispatch::surfaceCaps	i32	0	1	src/Image/CImage.cpp	1		1	55ac6adb19e8	auto:local-zero-init	
-value:c:CImage.cpp@S@CImage@F@RenderImage#*$@S@CRenderState#*$@S@CVirtPage#@h/via:+[1]	value	value RenderImage::h via +[1]	i32	1	1	src/Image/CImage.cpp	1		0	147d7efeb88d	pending	
-value:c:CImage.cpp@S@CImage@F@RenderImage#*$@S@CRenderState#*$@S@CVirtPage#@w/via:+[1]	value	value RenderImage::w via +[1]	i32	1	1	src/Image/CImage.cpp	1		0	b5eb222f838a	pending	
-call:c:@S@CDDSurface@F@BlitDirect#*c#$@E@RasterRowOrder#:argument:1/via:+[1]/*[0]	call	call CDDSurface::BlitDirect(u8 *, RasterRowOrder):argument:1 via +[1]/*[0]	u8 *	256	1	src/Image/FileImage.cpp	1		0	c58cd2356702	auto:sizeof-arithmetic	
-call:c:@S@CFile@F@Write#*1v#i#:argument:2/via:*[0]	call	call CFile::Write(const void *, UINT):argument:2 via *[0]	UINT	3	1	src/Image/FileImage.cpp	1		0	1e4c0408aed7	pending	
-call:c:@S@CFile@F@Write#*1v#i#:argument:2/via:*[1]	call	call CFile::Write(const void *, UINT):argument:2 via *[1]	UINT	3	1	src/Image/FileImage.cpp	1		0	06d746eae7a5	pending	
-extent:c:@g_grayRamp	extent	extent g_grayRamp	PALETTEENTRY[256]	256	1	src/Image/FileImage.cpp	1		0	839befcf9e4f	pending	
-extent:c:@g_paletteRampBuf	extent	extent g_paletteRampBuf	PALETTEENTRY[256]	256	1	src/Image/FileImage.cpp	1		0	4968892a9511	pending	
-extent:c:FileImage.cpp@s_palBmp	extent	extent s_palBmp	PALETTEENTRY[256]	256	1	src/Image/FileImage.cpp	1		0	7bdcb9a0dc28	pending	
-extent:c:FileImage.cpp@s_palPcx	extent	extent s_palPcx	PALETTEENTRY[256]	256	1	src/Image/FileImage.cpp	1		0	b807bef33366	pending	
-extent:c:FileImage.cpp@s_palPcxData	extent	extent s_palPcxData	PALETTEENTRY[256]	256	1	src/Image/FileImage.cpp	1		0	02fc24aef39f	pending	
-extent:c:FileImage.cpp@s_palPidData	extent	extent s_palPidData	PALETTEENTRY[256]	256	1	src/Image/FileImage.cpp	1		0	2ec95fb483e6	pending	
-nodest:FileImage.cpp:CreateFromPcxData(CDirectDrawMgr *, PcxHeader *, i32, i32):arithmetic	nodest	CreateFromPcxData(CDirectDrawMgr *, PcxHeader *, i32, i32): arithmetic		2	2	src/Image/FileImage.cpp	1		0	bdb1c876bfa8	pending	
-nodest:FileImage.cpp:CreateFromPcxData(CDirectDrawMgr *, PcxHeader *, i32, i32):trivial-function-literal	nodest	CreateFromPcxData(CDirectDrawMgr *, PcxHeader *, i32, i32): trivial-function-literal		0	2	src/Image/FileImage.cpp	1		0	57cabbfdb1be	pending	
-nodest:FileImage.cpp:DecodePcxData(CDirectDrawMgr *, PidHeader *, i32, i32, u32):comparison-or-bound	nodest	DecodePcxData(CDirectDrawMgr *, PidHeader *, i32, i32, u32): comparison-or-bound		768	1	src/Image/FileImage.cpp	1		0	6872048da07d	pending	
-nodest:FileImage.cpp:SaveBmp(const char *, CFileImagePal *, i32):trivial-function-literal	nodest	SaveBmp(const char *, CFileImagePal *, i32): trivial-function-literal		0	2	src/Image/FileImage.cpp	1		0	f0861f2ae3d9	pending	
-nodest:FileImage.cpp:SaveRle16(char *, CFileImagePal *, i32):trivial-function-literal	nodest	SaveRle16(char *, CFileImagePal *, i32): trivial-function-literal		0	2	src/Image/FileImage.cpp	1		0	6f789012947a	pending	
-nodest:FileImage.cpp:SaveTga(const char *, CFileImagePal *, i32):trivial-function-literal	nodest	SaveTga(const char *, CFileImagePal *, i32): trivial-function-literal		0	2	src/Image/FileImage.cpp	1		0	475304aa90c6	pending	
-operand(&):c:FileImage.cpp@S@CDDSurface@F@DecodePcxData#*$@S@CDirectDrawMgr#*$@S@PidHeader#I#I#i#@width	operand(&)	operand(&) DecodePcxData::width	i32	3	1	src/Image/FileImage.cpp	1		0	715c6c47e7f0	pending	
-operand(&):c:FileImage.cpp@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#@width	operand(&)	operand(&) DecodePid::width	DWORD	3	1	src/Image/FileImage.cpp	1		0	b3bec07a5456	pending	
-operand(<):c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@i	operand(<)	operand(<) CreateFromPcxData::i	i32	256	1	src/Image/FileImage.cpp	1		0	0820080c5d17	pending	
-operand(<):c:FileImage.cpp@S@CDDSurface@F@DecodeBmp#*$@S@CDirectDrawMgr#*$@S@BmpFileImage#i#@i	operand(<)	operand(<) DecodeBmp::i	i32	256	1	src/Image/FileImage.cpp	1		0	03cae91d2095	pending	
-operand(<):c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@i	operand(<)	operand(<) DecodePcx::i	i32	256	1	src/Image/FileImage.cpp	1		0	d0ad12f23f42	pending	
-operand(<):c:FileImage.cpp@S@CDDSurface@F@DecodePcxData#*$@S@CDirectDrawMgr#*$@S@PidHeader#I#I#i#@i	operand(<)	operand(<) DecodePcxData::i	i32	256	1	src/Image/FileImage.cpp	1		0	3465fae8287b	pending	
-operand(<):c:FileImage.cpp@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#@i	operand(<)	operand(<) DecodePid::i	i32	256	1	src/Image/FileImage.cpp	1		0	0fa01e0bc005	pending	
-operand(<):c:FileImage.cpp@S@CDDSurface@F@SaveBmp#*1C#*$@S@CFileImagePal#I#@i	operand(<)	operand(<) SaveBmp::i	i32	256	1	src/Image/FileImage.cpp	1		0	aa68255c5ee9	pending	
-operand(<=):c:FileImage.cpp@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#@dataSize	operand(<=)	operand(<=) DecodePid::dataSize	u32	768	1	src/Image/FileImage.cpp	1		0	22c3f4db7022	pending	
-operand(>=):c:FileImage.cpp@S@CDDSurface@F@SaveTga#*1C#*$@S@CFileImagePal#I#@row	operand(>=)	operand(>=) SaveTga::row	i32	0	1	src/Image/FileImage.cpp	1		0	d8c4523d20c0	auto:sign-test	
-return:c:@S@CDDSurface@F@CreateFromBmpData#*$@S@CDirectDrawMgr#*$@S@BmpFileImage#I#I#	return	return CDDSurface::CreateFromBmpData(CDirectDrawMgr *, BmpFileImage *, i32, i32)	i32	0,1	6	src/Image/FileImage.cpp	1		0	c687637bf755	pending	
-return:c:@S@CDDSurface@F@CreateFromBmpFile#*$@S@CDirectDrawMgr#*1C#I#	return	return CDDSurface::CreateFromBmpFile(CDirectDrawMgr *, const char *, i32)	i32	0	4	src/Image/FileImage.cpp	1		0	25703d958032	pending	
-return:c:@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#	return	return CDDSurface::CreateFromPcxData(CDirectDrawMgr *, PcxHeader *, i32, i32)	i32	0,1	13	src/Image/FileImage.cpp	1		0	93d6e9f542a6	pending	
-return:c:@S@CDDSurface@F@CreateFromPcxFile#*$@S@CDirectDrawMgr#*1C#I#	return	return CDDSurface::CreateFromPcxFile(CDirectDrawMgr *, const char *, i32)	i32	0	4	src/Image/FileImage.cpp	1		0	ec05fefd2507	pending	
-return:c:@S@CDDSurface@F@DecodeBmp#*$@S@CDirectDrawMgr#*$@S@BmpFileImage#i#	return	return CDDSurface::DecodeBmp(CDirectDrawMgr *, BmpFileImage *, u32)	i32	0,1	4	src/Image/FileImage.cpp	1		0	a0ba033917f7	pending	
-return:c:@S@CDDSurface@F@DecodeByteRun1Plane#*c#S0_#I#I#	return	return CDDSurface::DecodeByteRun1Plane(u8 *, u8 *, i32, i32)	i32	0,1	3	src/Image/FileImage.cpp	1		0	46b5166793b7	pending	
-return:c:@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#	return	return CDDSurface::DecodeByteRun3Planes(u8 *, u8 *, i32, i32)	i32	0,1	3	src/Image/FileImage.cpp	1		0	c9796afce6fe	pending	
-return:c:@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#	return	return CDDSurface::DecodePcx(CDirectDrawMgr *, PcxHeader *, u32)	i32	0,1	8	src/Image/FileImage.cpp	1		0	4ee9e711e8f8	pending	
-return:c:@S@CDDSurface@F@DecodePcxData#*$@S@CDirectDrawMgr#*$@S@PidHeader#I#I#i#	return	return CDDSurface::DecodePcxData(CDirectDrawMgr *, PidHeader *, i32, i32, u32)	i32	0,1	10	src/Image/FileImage.cpp	1		0	fb5b24485936	pending	
-return:c:@S@CDDSurface@F@DecodePcxEx#*$@S@CDirectDrawMgr#*C#I#i#	return	return CDDSurface::DecodePcxEx(CDirectDrawMgr *, char *, i32, u32)	i32	0	3	src/Image/FileImage.cpp	1		0	d116096df799	pending	
-return:c:@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#	return	return CDDSurface::DecodePid(CDirectDrawMgr *, PidHeader *, u32, u32)	i32	0,1	8	src/Image/FileImage.cpp	1		0	72aacfb8963c	pending	
-return:c:@S@CDDSurface@F@Load#*$@S@CDirectDrawMgr#*C#I#	return	return CDDSurface::Load(CDirectDrawMgr *, char *, i32)	i32	0,1	6	src/Image/FileImage.cpp	1		0	555b2f897483	pending	
-return:c:@S@CDDSurface@F@LoadBmp#*$@S@CDirectDrawMgr#*C#	return	return CDDSurface::LoadBmp(CDirectDrawMgr *, char *)	i32	0	4	src/Image/FileImage.cpp	1		0	431a0aa9febc	pending	
-return:c:@S@CDDSurface@F@LoadPcx#*$@S@CDirectDrawMgr#*C#	return	return CDDSurface::LoadPcx(CDirectDrawMgr *, char *)	i32	0	4	src/Image/FileImage.cpp	1		0	b4f18b2b5baa	pending	
-return:c:@S@CDDSurface@F@LoadPid#*$@S@CDirectDrawMgr#*C#i#	return	return CDDSurface::LoadPid(CDirectDrawMgr *, char *, u32)	i32	0	3	src/Image/FileImage.cpp	1		0	084825c1cb63	pending	
-return:c:@S@CDDSurface@F@SaveBmp#*1C#*$@S@CFileImagePal#I#	return	return CDDSurface::SaveBmp(const char *, CFileImagePal *, i32)	i32	0,1	11	src/Image/FileImage.cpp	1		0	f9c9bc5a734b	pending	
-return:c:@S@CDDSurface@F@SaveDispatch#*C#*$@S@CFileImagePal#I#	return	return CDDSurface::SaveDispatch(char *, CFileImagePal *, i32)	i32	0	1	src/Image/FileImage.cpp	1		0	87b884dd6597	pending	
-return:c:@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#	return	return CDDSurface::SaveRle16(char *, CFileImagePal *, i32)	i32	0,1	9	src/Image/FileImage.cpp	1		0	dc9103f0c132	pending	
-return:c:@S@CDDSurface@F@SaveTga#*1C#*$@S@CFileImagePal#I#	return	return CDDSurface::SaveTga(const char *, CFileImagePal *, i32)	i32	0,1	8	src/Image/FileImage.cpp	1		0	9d2bc6714089	pending	
-value:c:@S@CDDSurface@F@BlitDirect#*c#$@E@RasterRowOrder#	value	value CDDSurface::BlitDirect(u8 *, RasterRowOrder)	i32	0	2	src/Image/FileImage.cpp	1		0	634eb4b8da90	pending	
-value:c:@S@CDDSurface@F@DecodeRun24#*c#	value	value CDDSurface::DecodeRun24(u8 *)	i32	0	1	src/Image/FileImage.cpp	1		0	c950ae5bc675	pending	
-value:c:@S@CDDSurface@F@DecodeRun8#*c#	value	value CDDSurface::DecodeRun8(u8 *)	i32	0	1	src/Image/FileImage.cpp	1		0	d4d2f6926bef	pending	
-value:c:@S@CDDSurface@F@IsValid#	value	value CDDSurface::IsValid()	i32	0	3	src/Image/FileImage.cpp	1		0	d364865caa8b	pending	
-value:c:@S@CDirectDrawMgr@F@HasPalette#1	value	value CDirectDrawMgr::HasPalette()	b32	0	1	src/Image/FileImage.cpp	1		0	97d962168dcc	auto:proven-replacement	
-value:c:@S@tagBITMAPFILEHEADER@FI@bfOffBits	value	value tagBITMAPFILEHEADER::bfOffBits	DWORD	58,1078	3	src/Image/FileImage.cpp	1		0	fa3cf1486224	pending	
-value:c:@S@tagBITMAPFILEHEADER@FI@bfSize/via:+[0]/*[1]	value	value tagBITMAPFILEHEADER::bfSize via +[0]/*[1]	DWORD	3	2	src/Image/FileImage.cpp	1		0	a05de592bbc1	pending	
-value:c:@S@tagBITMAPFILEHEADER@FI@bfSize/via:+[1]	value	value tagBITMAPFILEHEADER::bfSize via +[1]	DWORD	58,1078	3	src/Image/FileImage.cpp	1		0	509ab976278e	pending	
-value:c:@S@tagBITMAPINFOHEADER@FI@biPlanes	value	value tagBITMAPINFOHEADER::biPlanes	WORD	1	5	src/Image/FileImage.cpp	2		0	103be20eb40a	pending	
-value:c:@S@tagBITMAPINFOHEADER@FI@biSizeImage	value	value tagBITMAPINFOHEADER::biSizeImage	DWORD	0	5	src/Image/FileImage.cpp	2		0	1694ec812c49	pending	
-value:c:@U@RecordBytes>#$@S@PidHeader@FI@m_dwords/via:+=	value	value RecordBytes::m_dwords via +=	i32 *	4	1	src/Image/FileImage.cpp	1		0	6bec64934897	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@CreateFromBmpData#*$@S@CDirectDrawMgr#*$@S@BmpFileImage#I#I#@convert	value	value CreateFromBmpData::convert	i32	0,1	2	src/Image/FileImage.cpp	1		0	a682ad2ab2be	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@CreateFromBmpFile#*$@S@CDirectDrawMgr#*1C#I#@len	value	value CreateFromBmpFile::len	u32	0	1	src/Image/FileImage.cpp	1		0	68203f6ff5a3	auto:zero-count-compare	
-value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@buf/via:*[1]	value	value CreateFromPcxData::buf via *[1]	u8 *	3	1	src/Image/FileImage.cpp	1		0	b9c69406bef0	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@convert	value	value CreateFromPcxData::convert	i32	0,1	3	src/Image/FileImage.cpp	1		0	068baf3099c3	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@height/via:+[1]	value	value CreateFromPcxData::height via +[1]	i32	1	1	src/Image/FileImage.cpp	1		0	f1d529c17e92	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@p/via:-[1]	value	value CreateFromPcxData::p via -[1]	u8 *	768	1	src/Image/FileImage.cpp	1		0	21f327a6c9c2	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@result	value	value CreateFromPcxData::result	i32	0	1	src/Image/FileImage.cpp	1		0	1a5fb00abb1b	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@width/via:+[1]	value	value CreateFromPcxData::width via +[1]	i32	1	1	src/Image/FileImage.cpp	1		0	1918a068b0a1	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxFile#*$@S@CDirectDrawMgr#*1C#I#@len	value	value CreateFromPcxFile::len	u32	0	1	src/Image/FileImage.cpp	1		0	5987ae08b487	auto:zero-count-compare	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodeBmp#*$@S@CDirectDrawMgr#*$@S@BmpFileImage#i#@remap	value	value DecodeBmp::remap	i32	0,1	2	src/Image/FileImage.cpp	1		0	bfbd2d3a1d66	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun1Plane#*c#S0_#I#I#@dstp/via:+=	value	value DecodeByteRun1Plane::dstp via +=	u8 *	1	1	src/Image/FileImage.cpp	1		0	924a78161b5d	pending	
+value:c:CImage.cpp@S@CImage@F@LoadDispatch#*v#$@E@FileImageFormat#i#I#@surfaceCaps	value	value LoadDispatch::surfaceCaps	i32	0	1	src/Image/CImage.cpp	1		1	f9f183be0e7c	auto:local-zero-init	
+value:c:CImage.cpp@S@CImage@F@RenderImage#*$@S@CRenderState#*$@S@CVirtPage#@h/via:+[1]	value	value RenderImage::h via +[1]	i32	1	1	src/Image/CImage.cpp	1		0	147d7efeb88d	arithmetic	last minus first plus one
+value:c:CImage.cpp@S@CImage@F@RenderImage#*$@S@CRenderState#*$@S@CVirtPage#@w/via:+[1]	value	value RenderImage::w via +[1]	i32	1	1	src/Image/CImage.cpp	1		0	b5eb222f838a	arithmetic	last minus first plus one
+call:c:@S@CFile@F@Write#*1v#i#:argument:2/via:*[1]	call	call CFile::Write(const void *, UINT):argument:2 via *[1]	UINT	3	2	src/Image/FileImage.cpp	1		0	d623c95aa72b	count/size	three bytes a pixel
+nodest:FileImage.cpp:CreateFromPcxData(CDirectDrawMgr *, void *, i32, i32):arithmetic	nodest	CreateFromPcxData(CDirectDrawMgr *, void *, i32, i32): arithmetic		2	2	src/Image/FileImage.cpp	1		0	45cf727c192f	arithmetic	renamed from CreateFromPcxData(CDirectDrawMgr *, PcxHeader *, i32, i32): arithmetic. only an even width is decoded through a buffer
+nodest:FileImage.cpp:CreateFromPcxData(CDirectDrawMgr *, void *, i32, i32):trivial-function-literal	nodest	CreateFromPcxData(CDirectDrawMgr *, void *, i32, i32): trivial-function-literal		0	2	src/Image/FileImage.cpp	1		0	76246db8f91b	arithmetic	renamed from CreateFromPcxData(CDirectDrawMgr *, PcxHeader *, i32, i32): trivial-function-literal. only an even width is decoded through a buffer
+nodest:FileImage.cpp:DecodePcxData(CDirectDrawMgr *, void *, i32, i32, u32):arithmetic	nodest	DecodePcxData(CDirectDrawMgr *, void *, i32, i32, u32): arithmetic		4	1	src/Image/FileImage.cpp	1		0	d2e939348a97	arithmetic	a PID is a multiple of four pixels wide
+nodest:FileImage.cpp:DecodePcxData(CDirectDrawMgr *, void *, i32, i32, u32):trivial-function-literal	nodest	DecodePcxData(CDirectDrawMgr *, void *, i32, i32, u32): trivial-function-literal		0	1	src/Image/FileImage.cpp	1		0	2e0bd499f6be	arithmetic	no remainder
+nodest:FileImage.cpp:DecodePid(CDirectDrawMgr *, void *, u32, u32):arithmetic	nodest	DecodePid(CDirectDrawMgr *, void *, u32, u32): arithmetic		4	1	src/Image/FileImage.cpp	1		0	afceca056553	arithmetic	a PID is a multiple of four pixels wide
+nodest:FileImage.cpp:DecodePid(CDirectDrawMgr *, void *, u32, u32):trivial-function-literal	nodest	DecodePid(CDirectDrawMgr *, void *, u32, u32): trivial-function-literal		0	1	src/Image/FileImage.cpp	1		0	696916f5337b	arithmetic	no remainder
+operand(>=):c:FileImage.cpp@S@CDDSurface@F@SaveBmp#*1C#*$@S@CFileImagePal#I#@y	operand(>=)	operand(>=) SaveBmp::y	i32	0	1	src/Image/FileImage.cpp	1		0	dc448404dd91	auto:sign-test	
+operand(>=):c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@y	operand(>=)	operand(>=) SaveRle16::y	i32	0	1	src/Image/FileImage.cpp	1		0	3e8de96557a8	auto:sign-test	
+operand(>=):c:FileImage.cpp@S@CDDSurface@F@SaveTga#*1C#*$@S@CFileImagePal#I#@y	operand(>=)	operand(>=) SaveTga::y	i32	0	1	src/Image/FileImage.cpp	1		0	625b42541b92	auto:sign-test	
+value:c:@S@tagBITMAPFILEHEADER@FI@bfSize/via:+[1]/*[1]	value	value tagBITMAPFILEHEADER::bfSize via +[1]/*[1]	DWORD	3	2	src/Image/FileImage.cpp	1		0	fe4587c7b5dd	count/size	three bytes a pixel
+value:c:@S@tagBITMAPINFOHEADER@FI@biPlanes	value	value tagBITMAPINFOHEADER::biPlanes	WORD	1	5	src/Image/FileImage.cpp	2		0	103be20eb40a	keep	always 1 in a bitmap
+value:c:@S@tagBITMAPINFOHEADER@FI@biSizeImage	value	value tagBITMAPINFOHEADER::biSizeImage	DWORD	0	5	src/Image/FileImage.cpp	2		0	1694ec812c49	keep	may be 0 for BI_RGB
+value:c:FileImage.cpp@S@CDDSurface@F@CreateFromBmpFile#*$@S@CDirectDrawMgr#*1C#I#@size	value	value CreateFromBmpFile::size	DWORD	0	1	src/Image/FileImage.cpp	1		0	d853ea3429bc	auto:zero-count-compare	
+value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*v#I#I#@height/via:+[1]	value	value CreateFromPcxData::height via +[1]	i32	1	1	src/Image/FileImage.cpp	1		0	abe43533c4f5	arithmetic	renamed from value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@height/via:+[1]. last minus first plus one
+value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*v#I#I#@pixels/via:*[1]	value	value CreateFromPcxData::pixels via *[1]	u8 *	3	1	src/Image/FileImage.cpp	1		0	94dedd26d4e7	count/size	renamed from value CreateFromPcxData::buf via *[1]. three bytes a pixel, one or three apart
+value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*v#I#I#@width/via:+[1]	value	value CreateFromPcxData::width via +[1]	i32	1	1	src/Image/FileImage.cpp	1		0	9fde83d900f9	arithmetic	renamed from value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@width/via:+[1]. last minus first plus one
+value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxFile#*$@S@CDirectDrawMgr#*1C#I#@size	value	value CreateFromPcxFile::size	DWORD	0	1	src/Image/FileImage.cpp	1		0	1f06089626dd	auto:zero-count-compare	
+value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun1Plane#*c#S0_#I#I#@dstp/via:+=	value	value DecodeByteRun1Plane::dstp via +=	u8 *	1	1	src/Image/FileImage.cpp	1		0	924a78161b5d	count/size	three bytes a pixel, one or three apart
 value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun1Plane#*c#S0_#I#I#@hold	value	value DecodeByteRun1Plane::hold	i32	0	1	src/Image/FileImage.cpp	1		0	92e6fa2bea79	auto:local-zero-init	
 value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun1Plane#*c#S0_#I#I#@y	value	value DecodeByteRun1Plane::y	i32	0	1	src/Image/FileImage.cpp	1		0	c260f740924a	auto:loop-counter	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#@base/via:*[1]	value	value DecodeByteRun3Planes::base via *[1]	i32	3	1	src/Image/FileImage.cpp	1		0	1302a42c782f	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#@dstp/via:+=	value	value DecodeByteRun3Planes::dstp via +=	u8 *	3	3	src/Image/FileImage.cpp	1		0	045f3f2791f9	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#@dstp/via:+[1]	value	value DecodeByteRun3Planes::dstp via +[1]	u8 *	1,2	2	src/Image/FileImage.cpp	1		0	caaca54e9630	pending	
+value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#@base/via:*[1]	value	value DecodeByteRun3Planes::base via *[1]	i32	3	1	src/Image/FileImage.cpp	1		0	1302a42c782f	count/size	three bytes a pixel, one or three apart
+value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#@dstp/via:+=	value	value DecodeByteRun3Planes::dstp via +=	u8 *	3	3	src/Image/FileImage.cpp	1		0	045f3f2791f9	count/size	three bytes a pixel, one or three apart
+value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#@dstp/via:+[1]	value	value DecodeByteRun3Planes::dstp via +[1]	u8 *	1,2	2	src/Image/FileImage.cpp	1		0	caaca54e9630	count/size	three bytes a pixel, one or three apart
 value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#@hold	value	value DecodeByteRun3Planes::hold	i32	0	1	src/Image/FileImage.cpp	1		0	d736f2ad2212	auto:local-zero-init	
 value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#@y	value	value DecodeByteRun3Planes::y	i32	0	1	src/Image/FileImage.cpp	1		0	12cde87a5b84	auto:loop-counter	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@decoded/via:*[1]	value	value DecodePcx::decoded via *[1]	u8 *	3	1	src/Image/FileImage.cpp	1		0	1132fd495e0f	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@height/via:+[1]	value	value DecodePcx::height via +[1]	i32	1	1	src/Image/FileImage.cpp	1		0	2dae4daf466a	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@src/via:-[1]	value	value DecodePcx::src via -[1]	u8 *	768	1	src/Image/FileImage.cpp	1		0	cf7bad928711	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@width/via:+[1]	value	value DecodePcx::width via +[1]	i32	1	1	src/Image/FileImage.cpp	1		0	017e22a05b45	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodePcxData#*$@S@CDirectDrawMgr#*$@S@PidHeader#I#I#i#@remap	value	value DecodePcxData::remap	i32	0,1	2	src/Image/FileImage.cpp	1		0	1dfe7eeb6e51	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodePcxData#*$@S@CDirectDrawMgr#*$@S@PidHeader#I#I#i#@src/via:-[1]	value	value DecodePcxData::src via -[1]	u8 *	768	1	src/Image/FileImage.cpp	1		0	13ead24dc3a6	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#@remap	value	value DecodePid::remap	i32	0,1	2	src/Image/FileImage.cpp	1		0	84e1e1a50e7c	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#@src/via:-[1]	value	value DecodePid::src via -[1]	u8 *	768	1	src/Image/FileImage.cpp	1		0	31f8fd0ddc75	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@LoadBmp#*$@S@CDirectDrawMgr#*C#@len	value	value LoadBmp::len	u32	0	1	src/Image/FileImage.cpp	1		0	947cbaed82ed	auto:zero-count-compare	
-value:c:FileImage.cpp@S@CDDSurface@F@LoadPcx#*$@S@CDirectDrawMgr#*C#@len	value	value LoadPcx::len	u32	0	1	src/Image/FileImage.cpp	1		0	4cb9be9aff4e	auto:zero-count-compare	
+value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*v#i#@height/via:+[1]	value	value DecodePcx::height via +[1]	i32	1	1	src/Image/FileImage.cpp	1		0	f189c3fdc974	arithmetic	renamed from value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@height/via:+[1]. last minus first plus one
+value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*v#i#@pixels/via:*[1]	value	value DecodePcx::pixels via *[1]	u8 *	3	1	src/Image/FileImage.cpp	1		0	83247f94a870	count/size	renamed from value DecodePcx::decoded via *[1]. three bytes a pixel, one or three apart
+value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*v#i#@width/via:+[1]	value	value DecodePcx::width via +[1]	i32	1	1	src/Image/FileImage.cpp	1		0	4f3f342f2d20	arithmetic	renamed from value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@width/via:+[1]. last minus first plus one
+value:c:FileImage.cpp@S@CDDSurface@F@LoadBmp#*$@S@CDirectDrawMgr#*C#@size	value	value LoadBmp::size	DWORD	0	1	src/Image/FileImage.cpp	1		0	36d1bff916a0	auto:zero-count-compare	
+value:c:FileImage.cpp@S@CDDSurface@F@LoadPcx#*$@S@CDirectDrawMgr#*C#@size	value	value LoadPcx::size	DWORD	0	1	src/Image/FileImage.cpp	1		0	ecbbaef3e383	auto:zero-count-compare	
 value:c:FileImage.cpp@S@CDDSurface@F@SaveBmp#*1C#*$@S@CFileImagePal#I#@i	value	value SaveBmp::i	i32	0	1	src/Image/FileImage.cpp	1		0	f191543e0bc4	auto:loop-counter	
-value:c:FileImage.cpp@S@CDDSurface@F@SaveBmp#*1C#*$@S@CFileImagePal#I#@mode	value	value SaveBmp::mode	i32	0	1	src/Image/FileImage.cpp	1		0	e0686d26de5b	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@flag	value	value SaveRle16::flag	i32	0	1	src/Image/FileImage.cpp	1		0	0e13be9bac1d	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@line/via:*[0]	value	value SaveRle16::line via *[0]	u8 *	3	1	src/Image/FileImage.cpp	1		0	1af6a4832dcb	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@src/via:+=	value	value SaveRle16::src via +=	u8 *	2	1	src/Image/FileImage.cpp	1		0	fe308b6aef8d	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@x	value	value SaveRle16::x	i32	0	1	src/Image/FileImage.cpp	1		0	c110fa8d1a4a	auto:local-zero-init	
-value:c:FileImage.cpp@S@CDDSurface@F@SaveTga#*1C#*$@S@CFileImagePal#I#@col	value	value SaveTga::col	i32	0	1	src/Image/FileImage.cpp	1		0	547c16767c9a	auto:local-zero-init	
-value:c:FileImage.cpp@S@CDDSurface@F@SaveTga#*1C#*$@S@CFileImagePal#I#@mode	value	value SaveTga::mode	i32	0	1	src/Image/FileImage.cpp	1		0	2cb60d0bace9	pending	
-value:c:FileImage.cpp@S@CDDSurface@F@SaveTga#*1C#*$@S@CFileImagePal#I#@row/via:-[1]	value	value SaveTga::row via -[1]	i32	1	1	src/Image/FileImage.cpp	1		0	edbf419492a7	auto:loop-counter	
-call:c:@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#:argument:2	call	call ImagePolyClipRect(ClipVtx *, i32, i32, i32, i32, i32):argument:2	i32	4	1	src/Image/ImagePolyClip.cpp	1		0	0fa95c5abd35	pending	
-extent:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@mtx	extent	extent ImageRotateBlit::mtx	ClipVtx[4]	4	1	src/Image/ImagePolyClip.cpp	1		0	2ce11696127d	pending	
-extent:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@prod	extent	extent ImageRotateBlit::prod	ClipVtx[4]	4	1	src/Image/ImagePolyClip.cpp	1		0	b53b9c960d01	pending	
-extent:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@sq	extent	extent ImageRotateBlit::sq	i32[4]	4	1	src/Image/ImagePolyClip.cpp	1		0	2700f96c2129	pending	
-index:c:@g_rasterEvenClipPassBuffer/via:-[1]	index	index g_rasterEvenClipPassBuffer via -[1]		1	2	src/Image/ImagePolyClip.cpp	1		0	847d924f349d	pending	
-index:c:@g_rasterOddClipPassBuffer/via:-[1]	index	index g_rasterOddClipPassBuffer via -[1]		1	4	src/Image/ImagePolyClip.cpp	1		0	20b07445082a	pending	
-index:c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@verts/via:-[1]	index	index FillPolygon::verts via -[1]		1	1	src/Image/ImagePolyClip.cpp	1		0	6b92d4ef6bd3	pending	
-index:c:ImagePolyClip.cpp@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#@poly/via:-[1]	index	index ImagePolyClipRect::poly via -[1]		1	1	src/Image/ImagePolyClip.cpp	1		0	ea738a7ed456	pending	
-index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@mtx	index	index ImageRotateBlit::mtx		0,1,2,3	8	src/Image/ImagePolyClip.cpp	1		0	1c3be0ccc81a	pending	
-index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@pivot	index	index ImageRotateBlit::pivot		0,1,2,3	4	src/Image/ImagePolyClip.cpp	1		0	06a830fa2ea6	pending	
-index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@prod	index	index ImageRotateBlit::prod		0,1,2,3	8	src/Image/ImagePolyClip.cpp	1		0	7096c3b0e44e	pending	
-index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@sq	index	index ImageRotateBlit::sq		0,1,2,3	16	src/Image/ImagePolyClip.cpp	1		0	73e2a0eb51c1	pending	
-index:c:ImagePolyClip.cpp@F@PolyIsConvexCW#*$@S@ClipVtx#I#@verts/via:%[0]/+[1]	index	index PolyIsConvexCW::verts via %[0]/+[1]		1,2	2	src/Image/ImagePolyClip.cpp	1		0	15655c9eb5db	pending	
-index:c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#@wall	index	index ProjectWallQuad::wall		0,1,2,3	8	src/Image/ImagePolyClip.cpp	1		0	f9e2e88a8d84	pending	
-index:c:ImagePolyClip.cpp@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#@verts/via:-[1]	index	index RotateRasterize::verts via -[1]		1	1	src/Image/ImagePolyClip.cpp	1		0	073c2e165317	pending	
-index:c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@va/via:-[1]	index	index WarpTextureBlit::va via -[1]		1	1	src/Image/ImagePolyClip.cpp	1		0	0382d6fb5add	pending	
-nodest:ImagePolyClip.cpp:ImageRotateBlit(i32, i32, i32 *, CDDSurface *, CDDSurface *, float, float, i32, i32):trivial-function-literal	nodest	ImageRotateBlit(i32, i32, i32 *, CDDSurface *, CDDSurface *, float, float, i32, i32): trivial-function-literal		0,1	4	src/Image/ImagePolyClip.cpp	1		0	c0f4e72b55ea	pending	
-nodest:ImagePolyClip.cpp:WarpIsPow2(i32):trivial-function-literal	nodest	WarpIsPow2(i32): trivial-function-literal		1	2	src/Image/ImagePolyClip.cpp	1		0	aa647b767eb0	pending	
-nodest:ImagePolyClip.cpp:WarpTextureBlit(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32):comparison-or-bound	nodest	WarpTextureBlit(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32): comparison-or-bound		32	1	src/Image/ImagePolyClip.cpp	1		0	e8563120da58	pending	
-nodest:ImagePolyClip.cpp:WarpTextureBlit(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32):trivial-function-literal	nodest	WarpTextureBlit(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32): trivial-function-literal		0,1	2	src/Image/ImagePolyClip.cpp	1		0	68aa20609344	pending	
-operand(&):c:ImagePolyClip.cpp@F@WarpIsPow2#I#@x	operand(&)	operand(&) WarpIsPow2::x	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	4740ede871ca	pending	
-operand(<):c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@k	operand(<)	operand(<) ImageRotateBlit::k	i32	4	1	src/Image/ImagePolyClip.cpp	1		0	af8b5f7dc5b9	pending	
-operand(<):c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#@i	operand(<)	operand(<) ProjectWallQuad::i	i32	4	1	src/Image/ImagePolyClip.cpp	1		0	96f085f9f840	pending	
-operand(<):c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#@j	operand(<)	operand(<) ProjectWallQuad::j	i32	4	1	src/Image/ImagePolyClip.cpp	1		0	237a29c47293	pending	
+value:c:FileImage.cpp@S@CDDSurface@F@SaveBmp#*1C#*$@S@CFileImagePal#I#@y/via:-[1]	value	value SaveBmp::y via -[1]	i32	1	1	src/Image/FileImage.cpp	1		0	6f068b5eb26c	auto:loop-counter	
+value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@line/via:*[1]	value	value SaveRle16::line via *[1]	u8 *	3	1	src/Image/FileImage.cpp	1		0	00f3bed5f4f1	count/size	three bytes a pixel
+value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@x	value	value SaveRle16::x	i32	0	1	src/Image/FileImage.cpp	1		0	c110fa8d1a4a	auto:loop-counter	
+value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@y/via:-[1]	value	value SaveRle16::y via -[1]	i32	1	1	src/Image/FileImage.cpp	1		0	d4072dc648d3	auto:loop-counter	
+value:c:FileImage.cpp@S@CDDSurface@F@SaveTga#*1C#*$@S@CFileImagePal#I#@x	value	value SaveTga::x	i32	0	1	src/Image/FileImage.cpp	1		0	abca973d38c5	auto:loop-counter	
+value:c:FileImage.cpp@S@CDDSurface@F@SaveTga#*1C#*$@S@CFileImagePal#I#@y/via:-[1]	value	value SaveTga::y via -[1]	i32	1	1	src/Image/FileImage.cpp	1		0	3145bac11731	auto:loop-counter	
+call:c:@F@ClipPolygonToRect#*$@S@ClipVtx#I#I#I#I#I#:argument:2	call	call ClipPolygonToRect(ClipVtx *, i32, i32, i32, i32, i32):argument:2	i32	4	1	src/Image/ImagePolyClip.cpp	1		0	e431e8aba80e	count/size	renamed from call ImagePolyClipRect(ClipVtx *, i32, i32, i32, i32, i32):argument:2. the four corners of a quad, the vertex before the first, and the sides of a rectangle
+extent:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@mtx	extent	extent ImageRotateBlit::mtx	ClipVtx[4]	4	1	src/Image/ImagePolyClip.cpp	1		0	2ce11696127d	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+extent:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@prod	extent	extent ImageRotateBlit::prod	ClipVtx[4]	4	1	src/Image/ImagePolyClip.cpp	1		0	b53b9c960d01	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+extent:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@sq	extent	extent ImageRotateBlit::sq	i32[4]	4	1	src/Image/ImagePolyClip.cpp	1		0	2700f96c2129	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+index:c:ImagePolyClip.cpp@F@ClipPolygonToRect#*$@S@ClipVtx#I#I#I#I#I#@poly/via:-[1]	index	index ClipPolygonToRect::poly via -[1]		1	1	src/Image/ImagePolyClip.cpp	1		0	3add8e977389	count/size	renamed from index ImagePolyClipRect::poly via -[1]. the four corners of a quad, the vertex before the first, and the sides of a rectangle
+index:c:ImagePolyClip.cpp@F@DrawTexturedPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@va/via:-[1]	index	index DrawTexturedPolygon::va via -[1]		1	1	src/Image/ImagePolyClip.cpp	1		0	813106f12c9e	count/size	renamed from index WarpTextureBlit::va via -[1]. the four corners of a quad, the vertex before the first, and the sides of a rectangle
+index:c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@verts/via:-[1]	index	index FillPolygon::verts via -[1]		1	1	src/Image/ImagePolyClip.cpp	1		0	6b92d4ef6bd3	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@mtx	index	index ImageRotateBlit::mtx		0,1,2,3	8	src/Image/ImagePolyClip.cpp	1		0	1c3be0ccc81a	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@pivot	index	index ImageRotateBlit::pivot		0,1,2,3	4	src/Image/ImagePolyClip.cpp	1		0	06a830fa2ea6	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@prod	index	index ImageRotateBlit::prod		0,1,2,3	8	src/Image/ImagePolyClip.cpp	1		0	7096c3b0e44e	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@sq	index	index ImageRotateBlit::sq		0,1,2,3	16	src/Image/ImagePolyClip.cpp	1		0	73e2a0eb51c1	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+index:c:ImagePolyClip.cpp@F@PolyIsConvexCW#*$@S@ClipVtx#I#@verts/via:%[0]/+[1]	index	index PolyIsConvexCW::verts via %[0]/+[1]		1,2	2	src/Image/ImagePolyClip.cpp	1		0	15655c9eb5db	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+index:c:ImagePolyClip.cpp@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#@verts/via:-[1]	index	index RotateRasterize::verts via -[1]		1	1	src/Image/ImagePolyClip.cpp	1		0	073c2e165317	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+index:c:ImagePolyClip.cpp@s_clipEven	index	index s_clipEven		0,1,2,3	8	src/Image/ImagePolyClip.cpp	1		0	8ba1c4ad7a3f	count/size	the four corners of a quad
+index:c:ImagePolyClip.cpp@s_clipEven/via:-[1]	index	index s_clipEven via -[1]		1	2	src/Image/ImagePolyClip.cpp	1		0	7cc2626e270f	arithmetic	the last vertex stands before the first
+index:c:ImagePolyClip.cpp@s_clipOdd/via:-[1]	index	index s_clipOdd via -[1]		1	4	src/Image/ImagePolyClip.cpp	1		0	3b2df48c2b46	arithmetic	the last vertex stands before the first
+nodest:ImagePolyClip.cpp:DrawTexturedPolygon(ClipVtx *, i32, CDDSurface *, CDDSurface *, b32, i32):trivial-function-literal	nodest	DrawTexturedPolygon(ClipVtx *, i32, CDDSurface *, CDDSurface *, b32, i32): trivial-function-literal		1	1	src/Image/ImagePolyClip.cpp	1		0	567cf03a2586	arithmetic	the row before the first, an empty range
+nodest:ImagePolyClip.cpp:ImageRotateBlit(i32, i32, i32 *, CDDSurface *, CDDSurface *, float, float, b32, i32):trivial-function-literal	nodest	ImageRotateBlit(i32, i32, i32 *, CDDSurface *, CDDSurface *, float, float, b32, i32): trivial-function-literal		0,1	4	src/Image/ImagePolyClip.cpp	1		0	84fd2c0f1e19	count/size	last pixel against size
+nodest:ImagePolyClip.cpp:IsPowerOf2(i32):trivial-function-literal	nodest	IsPowerOf2(i32): trivial-function-literal		1	2	src/Image/ImagePolyClip.cpp	1		0	d9b0df333d2c	arithmetic	renamed from WarpIsPow2(i32): trivial-function-literal. bits of an int, zero tests and the loop over them
+operand(&):c:ImagePolyClip.cpp@F@IsPowerOf2#I#@x	operand(&)	operand(&) IsPowerOf2::x	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	fad4b4666e45	arithmetic	renamed from operand(&) WarpIsPow2::x. lowest bit
+operand(<):c:ImagePolyClip.cpp@F@DrawTexturedPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@shift	operand(<)	operand(<) DrawTexturedPolygon::shift	u32	32	1	src/Image/ImagePolyClip.cpp	1		0	50986be2d558	count/size	bits of an int
+operand(<):c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@k	operand(<)	operand(<) ImageRotateBlit::k	i32	4	1	src/Image/ImagePolyClip.cpp	1		0	af8b5f7dc5b9	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+operand(<):c:ImagePolyClip.cpp@F@IsPowerOf2#I#@i	operand(<)	operand(<) IsPowerOf2::i	i32	32	1	src/Image/ImagePolyClip.cpp	1		0	41501f7fca5e	count/size	bits of an int
+operand(<):c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#@i	operand(<)	operand(<) ProjectWallQuad::i	i32	4	1	src/Image/ImagePolyClip.cpp	1		0	96f085f9f840	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+operand(<):c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#@j	operand(<)	operand(<) ProjectWallQuad::j	i32	4	1	src/Image/ImagePolyClip.cpp	1		0	237a29c47293	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+operand(>):c:ImagePolyClip.cpp@F@ClipPolygonToRect#*$@S@ClipVtx#I#I#I#I#I#@i	operand(>)	operand(>) ClipPolygonToRect::i	i32	0	4	src/Image/ImagePolyClip.cpp	1		0	fbd8c96753c6	auto:sign-test	
+operand(>):c:ImagePolyClip.cpp@F@DrawTexturedPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@i	operand(>)	operand(>) DrawTexturedPolygon::i	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	6ee46bee0606	auto:sign-test	
+operand(>):c:ImagePolyClip.cpp@F@DrawTexturedPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@span	operand(>)	operand(>) DrawTexturedPolygon::span	i32	0	3	src/Image/ImagePolyClip.cpp	1		0	1411b146891f	auto:sign-test	
 operand(>):c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@i	operand(>)	operand(>) FillPolygon::i	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	a2ed480e6671	auto:sign-test	
 operand(>):c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@width	operand(>)	operand(>) FillPolygon::width	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	fa403553ebc2	auto:sign-test	
-operand(>):c:ImagePolyClip.cpp@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#@i	operand(>)	operand(>) ImagePolyClipRect::i	i32	0	4	src/Image/ImagePolyClip.cpp	1		0	1f5348927805	auto:sign-test	
 operand(>):c:ImagePolyClip.cpp@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#@i	operand(>)	operand(>) RotateRasterize::i	i32	0	4	src/Image/ImagePolyClip.cpp	1		0	79a95c871ee3	auto:sign-test	
-operand(>):c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@n	operand(>)	operand(>) WarpTextureBlit::n	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	a8c9ec4935b6	auto:sign-test	
-operand(>):c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@span	operand(>)	operand(>) WarpTextureBlit::span	i32	0	3	src/Image/ImagePolyClip.cpp	1		0	17f64bfa2d75	auto:sign-test	
-return:c:@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#	return	return FillPolygon(ClipVtx *, i32, CDDSurface *, i16)	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	9517dd4ece85	pending	
-return:c:@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#	return	return ImagePolyClipRect(ClipVtx *, i32, i32, i32, i32, i32)	i32	0,1	5	src/Image/ImagePolyClip.cpp	1		0	fbb683727ce7	pending	
-return:c:@F@PolyIsConvexCW#*$@S@ClipVtx#I#	return	return PolyIsConvexCW(ClipVtx *, i32)	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	dbb1ddaa55ae	pending	
-return:c:@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#	return	return ProjectWallQuad(CDDSurface *, i32, i32, i32, i32, i32, i16, RECT)	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	5f8a7c0517a0	pending	
-return:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#	return	return RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32, i32, i32, i32, i32)	i32	0,1	5	src/Image/ImagePolyClip.cpp	1		0	1ab035eb2a55	pending	
-return:c:@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#	return	return WarpTextureBlit(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32)	i32	0,1	2	src/Image/ImagePolyClip.cpp	1		0	e10c12c242fa	pending	
-unparsed:ImagePolyClip.cpp	unparsed	src/Image/ImagePolyClip.cpp		2	3	src/Image/ImagePolyClip.cpp	1		0	c899ed281b70	pending	
-value:c:@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#	value	value ImagePolyClipRect(ClipVtx *, i32, i32, i32, i32, i32)	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	b1645bcdf225	pending	
-value:c:@F@WarpIsPow2#I#	value	value WarpIsPow2(i32)	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	669d3811faf7	pending	
-value:c:@g_rasterVtxCount	value	value g_rasterVtxCount	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	74b05c5a78b1	pending	
-value:c:@g_warpColorkey	value	value g_warpColorkey	i16	0	2	src/Image/ImagePolyClip.cpp	1		0	f9e65ccf15a0	pending	
-value:c:@g_warpU	value	value g_warpU	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	e1aece6328e2	pending	
-value:c:@g_warpUMask	value	value g_warpUMask	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	ed9de747b129	pending	
-value:c:@g_warpUMask/via:<<[0]/<<[0]/+[1]	value	value g_warpUMask via <<[0]/<<[0]/+[1]	i32	262143	1	src/Image/ImagePolyClip.cpp	1		0	2987886f04c3	pending	
-value:c:@g_warpUStep	value	value g_warpUStep	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	6797f076d7bc	pending	
-value:c:@g_warpV	value	value g_warpV	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	6ca84c38594b	pending	
-value:c:@g_warpVStep	value	value g_warpVStep	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	95a4e318d308	pending	
-value:c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@maxYi/via:UNARY_OPERATOR	value	value FillPolygon::maxYi via UNARY_OPERATOR	i32	-1	1	src/Image/ImagePolyClip.cpp	1		0	db8c11663738	pending	
-value:c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@minYi	value	value FillPolygon::minYi	i32	4097	1	src/Image/ImagePolyClip.cpp	1		0	711eb1f7eef8	pending	
-value:c:ImagePolyClip.cpp@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#@n1	value	value ImagePolyClipRect::n1	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	f07c515e374b	pending	
-value:c:ImagePolyClip.cpp@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#@n2	value	value ImagePolyClipRect::n2	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	959b64322173	pending	
-value:c:ImagePolyClip.cpp@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#@n3	value	value ImagePolyClipRect::n3	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	5dea0c00b649	pending	
-value:c:ImagePolyClip.cpp@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#@n4	value	value ImagePolyClipRect::n4	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	3cd3757cf06a	pending	
-value:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@cx/via:>>[1]	value	value ImageRotateBlit::cx via >>[1]	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	7f829c91c4e3	pending	
-value:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@cy/via:>>[1]	value	value ImageRotateBlit::cy via >>[1]	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	12d7ac52b0c6	pending	
+unparsed:ImagePolyClip.cpp	unparsed	src/Image/ImagePolyClip.cpp		2	3	src/Image/ImagePolyClip.cpp	1		0	c899ed281b70	arithmetic	two bytes a pixel in the inline assembly
+value:c:ImagePolyClip.cpp@F@ClipPolygonToRect#*$@S@ClipVtx#I#I#I#I#I#@n1	value	value ClipPolygonToRect::n1	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	3cbea4fdc25a	keep	renamed from value ImagePolyClipRect::n1. nothing left of the polygon
+value:c:ImagePolyClip.cpp@F@ClipPolygonToRect#*$@S@ClipVtx#I#I#I#I#I#@n2	value	value ClipPolygonToRect::n2	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	875336a9f9b0	keep	renamed from value ImagePolyClipRect::n2. nothing left of the polygon
+value:c:ImagePolyClip.cpp@F@ClipPolygonToRect#*$@S@ClipVtx#I#I#I#I#I#@n3	value	value ClipPolygonToRect::n3	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	6572efbabe5c	keep	renamed from value ImagePolyClipRect::n3. nothing left of the polygon
+value:c:ImagePolyClip.cpp@F@ClipPolygonToRect#*$@S@ClipVtx#I#I#I#I#I#@n4	value	value ClipPolygonToRect::n4	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	5ee982f3ae59	keep	renamed from value ImagePolyClipRect::n4. nothing left of the polygon
+value:c:ImagePolyClip.cpp@F@DrawTexturedPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@bit	value	value DrawTexturedPolygon::bit	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	a22893d90f7f	arithmetic	renamed from value WarpTextureBlit::m. count of set bits and the bit itself
+value:c:ImagePolyClip.cpp@F@DrawTexturedPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@maxY/via:UNARY_OPERATOR	value	value DrawTexturedPolygon::maxY via UNARY_OPERATOR	i32	-1	1	src/Image/ImagePolyClip.cpp	1		0	b0725a500c21	named	renamed from value WarpTextureBlit::maxY via UNARY_OPERATOR. RASTER_ROW_COUNT + 1, and -1 for the row before the first: the ends of an empty range
+value:c:ImagePolyClip.cpp@F@DrawTexturedPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@minY/via:+[1]	value	value DrawTexturedPolygon::minY via +[1]	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	1b97c86983e0	arithmetic	past the last row: an empty range
+value:c:ImagePolyClip.cpp@F@DrawTexturedPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@shift	value	value DrawTexturedPolygon::shift	u32	0	1	src/Image/ImagePolyClip.cpp	1		0	4e980657770f	auto:local-zero-init	
+value:c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@maxY/via:UNARY_OPERATOR	value	value FillPolygon::maxY via UNARY_OPERATOR	i32	-1	1	src/Image/ImagePolyClip.cpp	1		0	c7bce3b306a8	named	renamed from value FillPolygon::maxYi via UNARY_OPERATOR. RASTER_ROW_COUNT + 1, and -1 for the row before the first: the ends of an empty range
+value:c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@minY/via:+[1]	value	value FillPolygon::minY via +[1]	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	739bb7905015	arithmetic	past the last row: an empty range
+value:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@cx/via:>>[1]	value	value ImageRotateBlit::cx via >>[1]	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	7f829c91c4e3	arithmetic	half the size
+value:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@cy/via:>>[1]	value	value ImageRotateBlit::cy via >>[1]	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	12d7ac52b0c6	arithmetic	half the size
 value:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@k	value	value ImageRotateBlit::k	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	abca26e377ee	auto:loop-counter	
+value:c:ImagePolyClip.cpp@F@IsPowerOf2#I#@bits	value	value IsPowerOf2::bits	i32	0,1	2	src/Image/ImagePolyClip.cpp	1		0	3890e8307e62	count/size	exactly one bit is set
+value:c:ImagePolyClip.cpp@F@IsPowerOf2#I#@i	value	value IsPowerOf2::i	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	faa648279973	arithmetic	renamed from value:c:ImagePolyClip.cpp@F@WarpIsPow2#I#@i. count of set bits and the bit itself
 value:c:ImagePolyClip.cpp@F@PolyIsConvexCW#*$@S@ClipVtx#I#@i	value	value PolyIsConvexCW::i	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	3efabb8c0684	auto:loop-counter	
 value:c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#@i	value	value ProjectWallQuad::i	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	57fe8499dbe9	auto:loop-counter	
 value:c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#@j	value	value ProjectWallQuad::j	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	89bf55f49208	auto:loop-counter	
-value:c:ImagePolyClip.cpp@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#@clipLeft/via:UNARY_OPERATOR	value	value RotateRasterize::clipLeft via UNARY_OPERATOR	i32	-1	1	src/Image/ImagePolyClip.cpp	1		0	233685610658	pending	
-value:c:ImagePolyClip.cpp@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#@n	value	value RotateRasterize::n	i32	0	4	src/Image/ImagePolyClip.cpp	1		0	33a5579581db	pending	
-value:c:ImagePolyClip.cpp@F@WarpIsPow2#I#@c	value	value WarpIsPow2::c	i32	0,1	2	src/Image/ImagePolyClip.cpp	1		0	b695e88534e5	pending	
-value:c:ImagePolyClip.cpp@F@WarpIsPow2#I#@i	value	value WarpIsPow2::i	i32	32	1	src/Image/ImagePolyClip.cpp	1		0	34e96f9dc2b1	pending	
-value:c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@m	value	value WarpTextureBlit::m	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	83a4d7f707f1	pending	
-value:c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@maxY/via:UNARY_OPERATOR	value	value WarpTextureBlit::maxY via UNARY_OPERATOR	i32	-1	1	src/Image/ImagePolyClip.cpp	1		0	68ceb279f441	pending	
-value:c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@minY	value	value WarpTextureBlit::minY	i32	4097	1	src/Image/ImagePolyClip.cpp	1		0	d7ca4db728e5	pending	
-value:c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@mode	value	value WarpTextureBlit::mode	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	5e5b2b81fa57	pending	
-value:c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@shift	value	value WarpTextureBlit::shift	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	9553ed4bf095	auto:local-zero-init	
+value:c:ImagePolyClip.cpp@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#@n	value	value RotateRasterize::n	i32	0	4	src/Image/ImagePolyClip.cpp	1		0	33a5579581db	keep	nothing left of the polygon
+value:c:ImagePolyClip.cpp@s_clipCount	value	value s_clipCount	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	7f27a3f7dc31	count/size	zero before use
+value:c:ImagePolyClip.cpp@s_texColorKey	value	value s_texColorKey	i16	0	2	src/Image/ImagePolyClip.cpp	1		0	8a0c6c15ece1	keep	a colour key of 0 has its own loop
+value:c:ImagePolyClip.cpp@s_texU	value	value s_texU	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	9af28c885102	keep	zero before use
+value:c:ImagePolyClip.cpp@s_texUStep	value	value s_texUStep	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	645f3bee9c2a	keep	zero before use
+value:c:ImagePolyClip.cpp@s_texV	value	value s_texV	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	2142d575f727	keep	zero before use
+value:c:ImagePolyClip.cpp@s_texVMask	value	value s_texVMask	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	325420bb249f	keep	zero before use
+value:c:ImagePolyClip.cpp@s_texVMask/via:<<[0]/<<[0]/-[1]	value	value s_texVMask via <<[0]/<<[0]/-[1]	i32	1	1	src/Image/ImagePolyClip.cpp	1		0	e7a8ddcd66c1	arithmetic	width - 1, the mask of a power of two
+value:c:ImagePolyClip.cpp@s_texVStep	value	value s_texVStep	i32	0	1	src/Image/ImagePolyClip.cpp	1		0	1151e002f42d	keep	zero before use
 operand(>):c:basehash.cpp@S@CBaseHash@F@GetLast#@Bin	operand(>)	operand(>) GetLast::Bin	unsigned int	0	1	src/Lith/basehash.cpp	1		0	8d246d1b3662	auto:sign-test	
 operand(>):c:basehash.cpp@S@CBaseHashItem@F@Prev#@Bin	operand(>)	operand(>) Prev::Bin	unsigned int	0	1	src/Lith/basehash.cpp	1		0	00046c968973	auto:sign-test	
 value:c:@S@CBaseHash@FI@m_nNumBins	value	value CBaseHash::m_nNumBins	unsigned int	0	1	src/Lith/basehash.cpp	1		0	72544a426998	pending	
@@ -5723,17 +5627,16 @@ value:c:rezmgr.cpp@S@CRezMgr@F@AllocateRezItm#@i	value	value AllocateRezItm::i	u
 value:c:rezmgr.cpp@S@CRezMgr@F@IsDirectory#*1C#@result	value	value IsDirectory::result	int	0	1	src/RezMgr/rezmgr.cpp	1		0	2628eaa68227	pending	
 value:c:rezmgr.cpp@S@CRezMgr@F@ReadEmulationDirectory#*$@S@CRezFileDirectoryEmulation#*$@S@CRezDir#*C#I#@i	value	value ReadEmulationDirectory::i	int	0	1	src/RezMgr/rezmgr.cpp	1		0	310ed89b7969	auto:loop-counter	
 value:c:rezmgr.cpp@S@CRezMgr@F@TypeToStr#$@E@RezTypeTag#*C#@nStrLen	value	value TypeToStr::nStrLen	int	0,1,2,3,4	5	src/RezMgr/rezmgr.cpp	1		0	91422c7370ea	pending	
-call:c:@S@zBitSet@F@realloc#i#:argument:1/via:+[1]	call	call zBitSet::realloc(u32):argument:1 via +[1]	u32	1	1	src/Utils/BitArray.cpp	1		0	4a1c1f85cd04	pending	
-nodest:BitArray.cpp:extend(u32):trivial-function-literal	nodest	extend(u32): trivial-function-literal		1	1	src/Utils/BitArray.cpp	1		0	a01f0c5c6d00	pending	
-return:c:@S@zBitSet@F@realloc#i#	return	return zBitSet::realloc(u32)	i32	0,1	2	src/Utils/BitArray.cpp	1		0	8658008379df	pending	
+call:c:@S@zBitSet@F@realloc#i#:argument:1/via:+[1]	call	call zBitSet::realloc(u32):argument:1 via +[1]	u32	1	1	src/Utils/BitArray.cpp	1		0	4a1c1f85cd04	arithmetic	room for bit idx is idx + 1 bits
+nodest:BitArray.cpp:extend(u32):trivial-function-literal	nodest	extend(u32): trivial-function-literal		1	1	src/Utils/BitArray.cpp	1		0	a01f0c5c6d00	arithmetic	one bit shifted to its place
+return:c:@S@zBitSet@F@realloc#i#	return	return zBitSet::realloc(u32)	i32	0,1	2	src/Utils/BitArray.cpp	1		0	8658008379df	keep	int 1 or 0 as the surviving declaration int realloc(unsigned) has it
 value:c:BitArray.cpp@S@zBitSet@F@operator+=#&1$@S@zBitSet#@i	value	value operator+=::i	i32	0	1	src/Utils/BitArray.cpp	1		0	06d6b150fb57	auto:loop-counter	
-value:c:BitArray.cpp@S@zBitSet@F@operator+=#&1$@S@zBitSet#@nwords/via:CXX_STATIC_CAST_EXPR/>>[0]/+[1]	value	value operator+=::nwords via CXX_STATIC_CAST_EXPR/>>[0]/+[1]	i32	1	1	src/Utils/BitArray.cpp	1		0	726d4c8adf2d	pending	
-value:c:BitArray.cpp@S@zBitSet@F@realloc#i#@ndwords/via:+[1]/!=[1]	value	value realloc::ndwords via +[1]/!=[1]	u32	0	1	src/Utils/BitArray.cpp	1		0	fae5ce04577c	pending	
-call:c:@S@istream@F@ipfx#I#:argument:1	call	call istream::ipfx(int):argument:1	int	0	1	src/Utils/BitArrayStream.cpp	1		0	7b4eb8f46567	pending	
-value:c:BitArrayStream.cpp@F@operator<<#&$@S@ostream#&1$@S@zBitSet#@first	value	value operator<<::first	i32	0,1	2	src/Utils/BitArrayStream.cpp	1		0	93f871e4ab2a	pending	
+value:c:BitArray.cpp@S@zBitSet@F@operator+=#&1$@S@zBitSet#@nwords/via:>>[0]/+[1]	value	value operator+=::nwords via >>[0]/+[1]	i32	1	1	src/Utils/BitArray.cpp	1		0	03e61364575c	arithmetic	(max + 1) >> 5 is the retail expression
+value:c:BitArray.cpp@S@zBitSet@F@realloc#i#@ndwords/via:+[1]/!=[1]	value	value realloc::ndwords via +[1]/!=[1]	i32	0	1	src/Utils/BitArray.cpp	1		0	fae5ce04577c	arithmetic	one word more for the remaining bits
+call:c:@S@istream@F@ipfx#I#:argument:1	call	call istream::ipfx(int):argument:1	int	0	1	src/Utils/BitArrayStream.cpp	1		0	7b4eb8f46567	keep	ipfx(0), the formatted-input prefix of iostream.h
 value:c:BitArrayStream.cpp@F@operator<<#&$@S@ostream#&1$@S@zBitSet#@i	value	value operator<<::i	u32	0	1	src/Utils/BitArrayStream.cpp	1		0	ccd5d0e2ee4d	auto:loop-counter	
-value:c:BitArrayStream.cpp@F@operator>>#&$@S@istream#&$@S@zBitSet#@bit/via:UNARY_OPERATOR	value	value operator>>::bit via UNARY_OPERATOR	i32	-1	2	src/Utils/BitArrayStream.cpp	1		0	3e09c7dfc9be	pending	
-extent:c:DebugTiming.cpp@F@DebugTrace#*1C.#@buf	extent	extent DebugTrace::buf	char[256]	256	1	src/Utils/DebugTiming.cpp	1		0	3201b4d997f5	pending	
+value:c:BitArrayStream.cpp@F@operator>>#&$@S@istream#&$@S@zBitSet#@bit/via:UNARY_OPERATOR	value	value operator>>::bit via UNARY_OPERATOR	i32	-1	2	src/Utils/BitArrayStream.cpp	1		0	3e09c7dfc9be	keep	-1 stays when no number could be read
+extent:c:DebugTiming.cpp@F@DebugTrace#*1C.#@buf	extent	extent DebugTrace::buf	char[256]	256	1	src/Utils/DebugTiming.cpp	1		0	3201b4d997f5	count/size	text buffer
 call:c:@S@CGameMgr@F@SetFrameRate#I#:argument:1	call	call CGameMgr::SetFrameRate(i32):argument:1	i32	0	1	src/Wap32/GameApp.cpp	1		0	a012d85fe915	keep	0 frames per second = pacing off (TrySetFrameRate toggles it)
 index:c:@S@GameInfo@FI@m_szWindowClassName	index	index GameInfo::m_szWindowClassName		0	1	src/Wap32/GameApp.cpp	1		0	f15d2b44edf1	auto:index-zero	
 index:c:@S@GameInfo@FI@m_szWindowName	index	index GameInfo::m_szWindowName		0	1	src/Wap32/GameApp.cpp	1		0	1a2517e86232	auto:index-zero	
@@ -5835,7 +5738,7 @@ value:c:GameLevelMove.cpp@S@CGameLevel@F@MoveStepXHi#*$@S@CDynamic#I#I#*I#I#@sta
 value:c:GameLevelMove.cpp@S@CGameLevel@F@MoveStepXLo#*$@S@CDynamic#I#I#*I#I#@state	value	value MoveStepXLo::state	i32	0	1	src/Wwd/GameLevelMove.cpp	1		0	ee724a8967d6	auto:local-zero-init	
 value:c:GameLevelMove.cpp@S@CGameLevel@F@MoveStepYHi#*$@S@CDynamic#I#I#*I#I#@state	value	value MoveStepYHi::state	i32	0	1	src/Wwd/GameLevelMove.cpp	1		0	cbf8413417dc	auto:local-zero-init	
 value:c:GameLevelMove.cpp@S@CGameLevel@F@MoveStepYLo#*$@S@CDynamic#I#I#*I#I#@state	value	value MoveStepYLo::state	i32	0	1	src/Wwd/GameLevelMove.cpp	1		0	fd698c076423	auto:local-zero-init	
-call:c:@S@CImage@F@LoadDispatch#*$@S@PidHeader#$@E@FileImageFormat#i#I#:argument:4	call	call CImage::LoadDispatch(PidHeader *, FileImageFormat, u32, i32):argument:4	i32	1	1	src/Wwd/WwdGameObject.cpp	1		0	0d08ea3d3b5b	keep	fourth argument 1 at the only site; parameter belongs to CImage (Image lane)
+call:c:@S@CImage@F@LoadDispatch#*v#$@E@FileImageFormat#i#I#:argument:4	call	call CImage::LoadDispatch(void *, FileImageFormat, u32, b32):argument:4	b32	1	1	src/Wwd/WwdGameObject.cpp	1		0	f9e37cfa9958	keep	renamed from call CImage::LoadDispatch(PidHeader *, FileImageFormat, u32, i32):argument:4. fourth argument 1 at the only site; parameter belongs to CImage (Image lane)
 call:c:@S@CImageSet@F@InsertFrame#*$@S@CRezItm#I#I#:argument:3	call	call CImageSet::InsertFrame(CRezItm *, i32, i32):argument:3	i32	1	1	src/Wwd/WwdGameObject.cpp	1		0	8bfbe3e582a4	keep	mode 1 passed on to CImage::Resolve; parameter meaning belongs to the Image lane
 call:c:@S@CImageSet@F@ReloadFrame#*$@S@CRezItm#I#I#:argument:3	call	call CImageSet::ReloadFrame(CRezItm *, i32, i32):argument:3	i32	1	1	src/Wwd/WwdGameObject.cpp	1		0	aae0de33231c	keep	flag 1 passed on to CImage::Reload; parameter meaning belongs to the Image lane
 call:c:@S@CLogic@F@Init#*FI(#*$@S@CDynamic)#I#:argument:2	call	call CLogic::Init(LogicRecordDispatchFn, i32):argument:2	i32	0	3	src/Wwd/WwdGameObject.cpp	1		0	c1e4297a694d	keep	flags 0 = no LogicRecordFlags for hit, attack and bump records; parameter is i32 in DDrawMgr/LogicRecord.h
@@ -5875,10 +5778,10 @@ value:c:@S@CDynamic@FI@m_speedX	value	value CDynamic::m_speedX	i32	0	1	src/Wwd/W
 value:c:@S@CDynamic@FI@m_speedY	value	value CDynamic::m_speedY	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	711fda845ee2	keep	zero initial value of an object property in CDynamic::Setup
 value:c:@S@CDynamic@FI@m_strideX	value	value CDynamic::m_strideX	i32	10	1	src/Wwd/WwdGameObject.cpp	1		0	9aa779301218	keep	default move resolution of 10 pixels (editor label xMoveRes); proposal rename m_strideX to m_moveResX
 value:c:@S@CDynamic@FI@m_strideY	value	value CDynamic::m_strideY	i32	10	1	src/Wwd/WwdGameObject.cpp	1		0	685f083001e3	keep	default move resolution of 10 pixels (editor label yMoveRes); proposal rename m_strideY to m_moveResY
-value:c:@S@CImage@F@Create#*C#I#	value	value CImage::Create(char *, i32)	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	d29538f600ee	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
-value:c:@S@CImage@F@CreateBlankSurface#I#I#I#	value	value CImage::CreateBlankSurface(i32, i32, i32)	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	6958af2a0931	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
-value:c:@S@CImage@F@LoadDispatch#*$@S@PidHeader#$@E@FileImageFormat#i#I#	value	value CImage::LoadDispatch(PidHeader *, FileImageFormat, u32, i32)	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	3324ee36fa05	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
-value:c:@S@CImage@F@Reload#*$@S@CRezItm#I#	value	value CImage::Reload(CRezItm *, i32)	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	5b802117012c	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+value:c:@S@CImage@F@Create#*C#I#	value	value CImage::Create(char *, b32)	b32	0	1	src/Wwd/WwdGameObject.cpp	1		0	d29538f600ee	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+value:c:@S@CImage@F@CreateBlankSurface#I#I#I#	value	value CImage::CreateBlankSurface(i32, i32, b32)	b32	0	1	src/Wwd/WwdGameObject.cpp	1		0	6958af2a0931	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+value:c:@S@CImage@F@LoadDispatch#*v#$@E@FileImageFormat#i#I#	value	value CImage::LoadDispatch(void *, FileImageFormat, u32, b32)	b32	0	1	src/Wwd/WwdGameObject.cpp	1		0	2cf186e16781	keep	renamed from value CImage::LoadDispatch(PidHeader *, FileImageFormat, u32, i32). result of the call compared with 0 at its call sites in this file; boolean result, left as written
+value:c:@S@CImage@F@Reload#*$@S@CRezItm#I#	value	value CImage::Reload(CRezItm *, b32)	b32	0	1	src/Wwd/WwdGameObject.cpp	1		0	5b802117012c	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:@S@CImageSet@F@ReloadFrame#*$@S@CRezItm#I#I#	value	value CImageSet::ReloadFrame(CRezItm *, i32, i32)	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	c42ecbf2cf76	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:@S@CLogic@F@Archive#*$@S@CArchiver#I#i#L#	value	value CLogic::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	8db26637199f	keep	renamed from value CLogic::SerializeDispatch(CArchiver *, SerialMode, LogicTypeId, CDynamic *). result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:@S@CLogic@FI@m_maxX	value	value CLogic::m_maxX	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	834715748537	keep	zero initial value in CLogic::Init
@@ -5959,7 +5862,7 @@ value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@ForEachGrid#*$@S@CWwdGrid#*Fv(#*$@S
 value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@GetFirstObject#@n	value	value GetFirstObject::n	WwdRegion *	0	1	src/Wwd/WwdSpatialMgr.cpp	1		0	b294be58a232	keep	boolean remove = 0 of CWwdGridIter::Start
 value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@PruneCount#@n	value	value PruneCount::n	i32	0	1	src/Wwd/WwdSpatialMgr.cpp	1		0	15730d5589b2	auto:local-zero-init	
 call:c:@F@memmove:argument:3/via:>>[1]	call	call memmove(void *, const void *, size_t):argument:3 via >>[1]	size_t	3	1	src/ZTools/ZBitSetCtDt.cpp	1		0	f34c075d633b	pending	
-call:c:@S@zErrHandling@F@handle#*1C#I#1:argument:2	call	call zErrHandling::handle(const char *, i32):argument:2	i32	12,22,34	19	src/ZTools/ZBitSetCtDt.cpp	7		0	36a845a62ef4	pending	
+call:c:@S@zErrHandling@F@handle#*1C#I#1:argument:2	call	call zErrHandling::handle(const char *, i32):argument:2	i32	12,22,34	18	src/ZTools/ZBitSetCtDt.cpp	6	ENOMEM=12	1	36a845a62ef4	pending	
 nodest:ZBitSetCtDt.cpp:zBitSet(const char *, u32):trivial-function-literal	nodest	zBitSet(const char *, u32): trivial-function-literal		0,1	11	src/ZTools/ZBitSetCtDt.cpp	1		0	2daa0e2cb485	pending	
 nodest:ZBitSetCtDt.cpp:zBitSet(u32, u32):trivial-function-literal	nodest	zBitSet(u32, u32): trivial-function-literal		1	1	src/ZTools/ZBitSetCtDt.cpp	1		0	15cfeb152cb5	pending	
 value:c:ZBitSetCtDt.cpp@S@zBitSet@F@zBitSet#*1C#i#@maxv	value	value zBitSet::maxv	u32	0	1	src/ZTools/ZBitSetCtDt.cpp	1		0	bbe4800f391f	auto:local-zero-init	
