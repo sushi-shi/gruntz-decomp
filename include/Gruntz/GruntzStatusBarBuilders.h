@@ -14,7 +14,7 @@
 
 #define NEW_STATUS_BAR_ITEM(item, type, host, cmd, tab, rect, key, frame, flags)                   \
     item = new type;                                                                               \
-    if (!item->Init(this, host, cmd, tab, rect, key, frame, flags)) {                              \
+    if (item->Init(this, host, cmd, tab, rect, key, frame, flags) == false) {                      \
         delete item;                                                                               \
         return 0;                                                                                  \
     }

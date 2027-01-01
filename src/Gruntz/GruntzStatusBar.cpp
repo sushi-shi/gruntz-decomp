@@ -1560,18 +1560,10 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
     i32 barLeft = m_barRect.left;
     i32 barTop = m_barRect.top;
 
-    CSBI_Image* imageItem;
-    CSBI_ImageSet* imageSetItem;
-    CSBI_WellGoo* wellGoo;
-    CSBI_WarlordHead* warlordHead;
-    CSBI_ImageSetAni* shredderAnimation;
-    CSBI_StatzTabArrow* sampleArrow;
-    CSBI_GruntMachine* gruntMachine;
-    CSBI_StatzTabGruntBar* gruntBar;
-    i32 i;
-
     switch (m_activeTab) {
-        case TAB_GRUNTZ:
+        case TAB_GRUNTZ: {
+            CSBI_Image* imageItem;
+            CSBI_WellGoo* wellGoo;
             NEW_STATUS_BAR_ITEM(
                 imageItem,
                 CSBI_Image,
@@ -1586,10 +1578,7 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
             AddTabItem(2, imageItem);
 
             {
-                CSBI_ImageSet** ovenImageSlot = m_gruntOvenImages;
-                GruntOvenSlot* ovenSlot = m_gruntOvenSlots;
-                i32 rowBottom = barTop + 0xfe;
-                for (i = 0; i < 5; i++) {
+                for (i32 i = 0; i < 5; i++) {
                     CSBI_ImageSet* ovenImage;
                     NEW_STATUS_BAR_ITEM(
                         ovenImage,
@@ -1597,13 +1586,18 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                         world,
                         static_cast<SbiCommandId>(IDX(SBICMD_GRUNT_SLOT_FIRST) + i),
                         TAB_GRUNTZ,
-                        CRect(barLeft + 0xe, rowBottom - 0x32, barLeft + 0x39, rowBottom),
+                        CRect(
+                            barLeft + 0xe,
+                            barTop + 0xcc + i * 0x36,
+                            barLeft + 0x39,
+                            barTop + 0xfe + i * 0x36
+                        ),
                         "GAME_STATUSBAR_TABZ_GRUNTZTAB_GRUNTOVEN",
-                        ovenSlot->m_frameIndex,
+                        m_gruntOvenSlots[i].m_frameIndex,
                         0
                     );
                     AddTabItem(2, ovenImage);
-                    *ovenImageSlot = ovenImage;
+                    m_gruntOvenImages[i] = ovenImage;
                     CShadeTable* shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(
                         IDX(g_gameReg->m_players[g_curPlayer].GetColor()),
                         0
@@ -1611,11 +1605,8 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                     if (shadeTable == NULL) {
                         shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(1, 0);
                     }
-                    ovenImage->GetFrameSet()->SetAllShadeModes(SHADE_PAL_16);
-                    ovenImage->GetFrameSet()->SetAllShadeTables(shadeTable);
-                    ovenImageSlot++;
-                    ovenSlot++;
-                    rowBottom += 0x36;
+                    m_gruntOvenImages[i]->GetFrameSet()->SetAllShadeModes(SHADE_PAL_16);
+                    m_gruntOvenImages[i]->GetFrameSet()->SetAllShadeTables(shadeTable);
                 }
             }
             NEW_STATUS_BAR_ITEM(
@@ -1672,8 +1663,13 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
             m_gruntWellGoo = wellGoo;
             AddTabItem(2, wellGoo);
             return 1;
+        }
 
-        case TAB_RESOURCE:
+        case TAB_RESOURCE: {
+            CSBI_Image* imageItem;
+            CSBI_ImageSet* imageSetItem;
+            CSBI_ImageSetAni* shredderAnimation;
+            CSBI_GruntMachine* gruntMachine;
             NEW_STATUS_BAR_ITEM(
                 imageItem,
                 CSBI_Image,
@@ -1787,10 +1783,7 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
             imageSetItem->SetEnabled(0);
 
             {
-                i32* toySlotValue = &m_resourceSlots[4].m_value;
-                CSBI_ImageSet** toyImageSlot = &m_resourceSlotSprites[4];
-                i32 rowBottom = barTop + 0x155;
-                for (i = 0; i < 4; i++) {
+                for (i32 i = 0; i < 4; i++) {
                     CSBI_ImageSet* toolIcon;
                     NEW_STATUS_BAR_ITEM(
                         toolIcon,
@@ -1798,13 +1791,18 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                         world,
                         static_cast<SbiCommandId>(IDX(SBICMD_TOOL_RESOURCE_FIRST) + i),
                         TAB_RESOURCE,
-                        CRect(barLeft + 0x1d, rowBottom - 0x17, barLeft + 0x34, rowBottom),
+                        CRect(
+                            barLeft + 0x1d,
+                            barTop + 0x13e + i * 0x20,
+                            barLeft + 0x34,
+                            barTop + 0x155 + i * 0x20
+                        ),
                         "GAME_INGAMEICONZ_NORMCHIPZ",
-                        toySlotValue[-24],
+                        m_resourceSlots[0][i].m_value,
                         0
                     );
                     AddTabItem(3, toolIcon);
-                    toyImageSlot[-4] = toolIcon;
+                    m_resourceSlotSprites[0][i] = toolIcon;
                     CSBI_ImageSet* toyIcon;
                     NEW_STATUS_BAR_ITEM(
                         toyIcon,
@@ -1812,13 +1810,18 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                         world,
                         static_cast<SbiCommandId>(IDX(SBICMD_TOY_RESOURCE_FIRST) + i),
                         TAB_RESOURCE,
-                        CRect(barLeft + 0x45, rowBottom - 0x17, barLeft + 0x5c, rowBottom),
+                        CRect(
+                            barLeft + 0x45,
+                            barTop + 0x13e + i * 0x20,
+                            barLeft + 0x5c,
+                            barTop + 0x155 + i * 0x20
+                        ),
                         "GAME_INGAMEICONZ_NORMCHIPZ",
-                        toySlotValue[0],
+                        m_resourceSlots[1][i].m_value,
                         0
                     );
                     AddTabItem(3, toyIcon);
-                    toyImageSlot[0] = toyIcon;
+                    m_resourceSlotSprites[1][i] = toyIcon;
                     CSBI_ImageSet* brickIcon;
                     NEW_STATUS_BAR_ITEM(
                         brickIcon,
@@ -1826,16 +1829,18 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                         world,
                         static_cast<SbiCommandId>(IDX(SBICMD_BRICK_RESOURCE_FIRST) + i),
                         TAB_RESOURCE,
-                        CRect(barLeft + 0x6d, rowBottom - 0x17, barLeft + 0x84, rowBottom),
+                        CRect(
+                            barLeft + 0x6d,
+                            barTop + 0x13e + i * 0x20,
+                            barLeft + 0x84,
+                            barTop + 0x155 + i * 0x20
+                        ),
                         "GAME_INGAMEICONZ_NORMCHIPZ",
-                        toySlotValue[24],
+                        m_resourceSlots[2][i].m_value,
                         0
                     );
                     AddTabItem(3, brickIcon);
-                    toyImageSlot[4] = brickIcon;
-                    toySlotValue += 6;
-                    toyImageSlot += 1;
-                    rowBottom += 0x20;
+                    m_resourceSlotSprites[2][i] = brickIcon;
                 }
             }
 
@@ -1928,8 +1933,12 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
             }
             AddTabItem(3, shredderAnimation);
             return 1;
+        }
 
-        case TAB_MULTIPLAYER:
+        case TAB_MULTIPLAYER: {
+            CSBI_Image* imageItem;
+            CSBI_WarlordHead* warlordHead;
+            CSBI_StatzTabGruntBar* gruntBar;
             NEW_STATUS_BAR_ITEM(
                 imageItem,
                 CSBI_Image,
@@ -1997,40 +2006,38 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
             AddTabItem(4, warlordHead);
 
             {
-                CSBI_WarlordHead** headButtonSlot = m_multiplayerHeadButtons;
-                i32 playerIndex = 0;
-                do {
+                for (i32 playerIndex = 0; playerIndex < 4; playerIndex++) {
                     CPlayerSlot* player = &g_gameReg->m_players[playerIndex];
                     CShadeTable* shadeTable;
                     if (player->HasJoinedRound() != false && player->HasDropped() == false) {
                         shadeTable =
                             g_gameReg->GruntPalettes()->GetShadeTable(IDX(player->GetColor()), 0);
                         if (playerIndex == m_multiplayerPlayerIndex) {
-                            (*headButtonSlot)->SetState(1);
+                            m_multiplayerHeadButtons[playerIndex]->SetState(1);
                         }
                     } else {
                         shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(1, 0);
-                        (*headButtonSlot)->SetState(2);
+                        m_multiplayerHeadButtons[playerIndex]->SetState(2);
                     }
 
-                    (*headButtonSlot)->SetHeadShading(SHADE_PAL_16, shadeTable);
-                    headButtonSlot++;
-                    playerIndex++;
-                } while (playerIndex < 4);
+                    m_multiplayerHeadButtons[playerIndex]->SetHeadShading(SHADE_PAL_16, shadeTable);
+                }
             }
 
             {
-                i32 gruntBarLeft = barLeft + 0x17;
-                i32 gruntBarRight = barLeft + 0x52;
-                i32 rowBottom = barTop + 0xd9;
-                for (i = 0; i < TM_UNITS_PER_PLAYER; i++) {
+                for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
                     gruntBar = new CSBI_StatzTabGruntBar;
                     if (!gruntBar->Init(
                             this,
                             world,
                             static_cast<SbiCommandId>(IDX(SBICMD_CURSOR_TARGET_FIRST) + i),
                             TAB_MULTIPLAYER,
-                            CRect(gruntBarLeft, rowBottom - 0x11, gruntBarRight, rowBottom),
+                            CRect(
+                                barLeft + 0x17,
+                                barTop + 0xc8 + i * 0x12,
+                                barLeft + 0x52,
+                                barTop + 0xd9 + i * 0x12
+                            ),
                             "GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ",
                             m_multiplayerPlayerIndex,
                             i,
@@ -2040,12 +2047,15 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                         return 0;
                     }
                     AddTabItem(4, gruntBar);
-                    rowBottom += 0x12;
                 }
             }
             return 1;
+        }
 
-        case TAB_STATZ:
+        case TAB_STATZ: {
+            CSBI_Image* imageItem;
+            CSBI_StatzTabArrow* sampleArrow;
+            CSBI_StatzTabGruntBar* gruntBar;
             NEW_STATUS_BAR_ITEM(
                 imageItem,
                 CSBI_Image,
@@ -2068,8 +2078,7 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 }
                 i32 arrowLeft = barLeft + arrowLeftOffset;
                 i32 arrowRight = barLeft + arrowRightOffset;
-                i32 rowBottom = barTop + 0xd9;
-                for (i = 0; i < TM_UNITS_PER_PLAYER; i++) {
+                for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
                     SbiCommandId gruntCommand =
                         static_cast<SbiCommandId>(IDX(SBICMD_CURSOR_TARGET_FIRST) + i);
                     sampleArrow = new CSBI_StatzTabArrow;
@@ -2078,7 +2087,12 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                             world,
                             static_cast<SbiCommandId>(IDX(SBICMD_STAT_TOGGLE_FIRST) + i),
                             TAB_STATZ,
-                            CRect(arrowLeft, rowBottom - 0x11, arrowRight, rowBottom),
+                            CRect(
+                                arrowLeft,
+                                barTop + 0xc8 + i * 0x12,
+                                arrowRight,
+                                barTop + 0xd9 + i * 0x12
+                            ),
                             "GAME_STATUSBAR_TABZ_STATZTAB_ARROW",
                             -1,
                             -1,
@@ -2102,7 +2116,12 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                             world,
                             gruntCommand,
                             TAB_STATZ,
-                            CRect(barLeft + 0x28, rowBottom - 0x11, barLeft + 0x77, rowBottom),
+                            CRect(
+                                barLeft + 0x28,
+                                barTop + 0xc8 + i * 0x12,
+                                barLeft + 0x77,
+                                barTop + 0xd9 + i * 0x12
+                            ),
                             "GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ",
                             g_curPlayer,
                             i,
@@ -2112,12 +2131,13 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                         return 0;
                     }
                     AddTabItem(1, gruntBar);
-                    rowBottom += 0x12;
                 }
             }
             return 1;
+        }
 
-        case TAB_GAME:
+        case TAB_GAME: {
+            CSBI_Image* imageItem;
             NEW_STATUS_BAR_ITEM(
                 imageItem,
                 CSBI_Image,
@@ -2205,6 +2225,7 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
             }
             AddGameTabItems();
             return 1;
+        }
     }
     return 1;
 }
@@ -2728,7 +2749,7 @@ void CGruntzStatusBar::UpdateGruntMachine() {
                         if (r < 0) {
                             break;
                         }
-                        if (m_resourceSlots[col * 4 + r].m_state == IDX(HLROW_OFF)) {
+                        if (m_resourceSlots[col][r].m_state == IDX(HLROW_OFF)) {
                             found = true;
                         } else {
                             r--;
@@ -2838,16 +2859,15 @@ void CGruntzStatusBar::FinishResourcePlacement(i32 consumed, i32 pickupValue) {
     if (consumed != 0) {
         ClearResourceSlot(category, m_selectedResourceRow);
         for (i32 row = IDX(m_selectedResourceRow) - 1; row >= 0; row--) {
-            StatusBarResourceSlot* cell = &m_resourceSlots[row + category * 4];
-            if (cell->m_state == IDX(HLROW_IDLE_CYCLE)) {
-                m_resourceSlots[row + category * 4 + 1].m_state = IDX(HLROW_IDLE_CYCLE);
-                cell[1].m_value = cell->m_value;
-                cell->m_state = IDX(HLROW_OFF);
-                cell->m_value = 0;
+            if (m_resourceSlots[category][row].m_state == IDX(HLROW_IDLE_CYCLE)) {
+                m_resourceSlots[category][row + 1].m_state = IDX(HLROW_IDLE_CYCLE);
+                m_resourceSlots[category][row + 1].m_value = m_resourceSlots[category][row].m_value;
+                m_resourceSlots[category][row].m_state = IDX(HLROW_OFF);
+                m_resourceSlots[category][row].m_value = 0;
             }
         }
     } else {
-        m_resourceSlots[IDX(m_selectedResourceRow) + category * 4].m_value = pickupValue;
+        m_resourceSlots[category][IDX(m_selectedResourceRow)].m_value = pickupValue;
     }
     RefreshResourceImages();
     m_selectedResourceRow = RESOURCE_ROW_NONE;
@@ -2872,9 +2892,8 @@ void CGruntzStatusBar::ResetResourceSlots() {
 
 RVA(0x001069c0, 0x2e)
 void CGruntzStatusBar::ClearResourceSlot(i32 category, ResourceSlotRow row) {
-    i32 idx = IDX(row) + category * 4;
-    m_resourceSlots[idx].m_state = IDX(HLROW_OFF);
-    m_resourceSlots[idx].m_value = 0;
+    m_resourceSlots[category][IDX(row)].m_state = IDX(HLROW_OFF);
+    m_resourceSlots[category][IDX(row)].m_value = 0;
     RefreshResourceImages();
 }
 
@@ -2893,18 +2912,16 @@ void CGruntzStatusBar::RefreshResourceImages() {
         m_deliveryItemDisplay->SetFrameIndex(m_deliveryPickupType);
     }
 
-    CSBI_ImageSet** p = &m_resourceSlotSprites[4];
-    for (i32 n = 0; n < 4; n++) {
-        if (p[-4]) {
-            p[-4]->SetFrameIndex(m_resourceSlots[n].m_value);
+    for (i32 row = 0; row < 4; row++) {
+        if (m_resourceSlotSprites[0][row]) {
+            m_resourceSlotSprites[0][row]->SetFrameIndex(m_resourceSlots[0][row].m_value);
         }
-        if (p[0]) {
-            p[0]->SetFrameIndex(m_resourceSlots[n + 4].m_value);
+        if (m_resourceSlotSprites[1][row]) {
+            m_resourceSlotSprites[1][row]->SetFrameIndex(m_resourceSlots[1][row].m_value);
         }
-        if (p[4]) {
-            p[4]->SetFrameIndex(m_resourceSlots[n + 8].m_value);
+        if (m_resourceSlotSprites[2][row]) {
+            m_resourceSlotSprites[2][row]->SetFrameIndex(m_resourceSlots[2][row].m_value);
         }
-        p++;
     }
 
     if (m_resourceMachineFramework) {
@@ -2931,12 +2948,11 @@ i32 CGruntzStatusBar::AddResourceToRow(i32 pickupValue, i32 row) {
 
 RVA(0x00106b40, 0x44)
 i32 CGruntzStatusBar::AddResourceToSlot(i32 category, i32 pickupValue, i32 row) {
-    i32 idx = row + category * 4;
-    if (m_resourceSlots[idx].m_state != IDX(HLROW_OFF)) {
+    if (m_resourceSlots[category][row].m_state != IDX(HLROW_OFF)) {
         return 0;
     }
-    m_resourceSlots[idx].m_value = pickupValue;
-    m_resourceSlots[idx].m_state = IDX(HLROW_IDLE_CYCLE);
+    m_resourceSlots[category][row].m_value = pickupValue;
+    m_resourceSlots[category][row].m_state = IDX(HLROW_IDLE_CYCLE);
     RefreshResourceImages();
     return 1;
 }
@@ -3054,9 +3070,8 @@ void CGruntzStatusBar::UpdateNextItem() {
                 col = (item2 >= PICKUP_TOYZ_FIRST) ? 1 : 0;
             }
             i32 row;
-            StatusBarResourceSlot* cell = &m_resourceSlots[col * 4 + 3];
-            for (row = 3; row >= 0; row--, cell--) {
-                if (cell->m_state != IDX(HLROW_IDLE_CYCLE)) {
+            for (row = 3; row >= 0; row--) {
+                if (m_resourceSlots[col][row].m_state != IDX(HLROW_IDLE_CYCLE)) {
                     break;
                 }
             }
@@ -3457,33 +3472,19 @@ i32 CGruntzStatusBar::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) 
     SerializeClockPair(s, static_cast<SerialMode>(mode), &m_leftMachine.m_clock);
     SerializeClockPair(s, static_cast<SerialMode>(mode), &m_destructWarningClock);
 
-    GruntOvenSlot* p = m_gruntOvenSlots;
-    i32 n = 5;
-    do {
-        SerializeClockPair(s, static_cast<SerialMode>(mode), &p->m_cookingClock);
-        p++;
-        n--;
-    } while (n != 0);
-
-    n = 3;
-    StatusBarResourceSlot* r = m_conveyorSlots;
-    do {
-        SerializeClockPair(s, static_cast<SerialMode>(mode), &r->m_clock);
-        r++;
-        n--;
-    } while (n != 0);
-
-    i32 outer = 3;
-    StatusBarResourceSlot* g = m_resourceSlots;
-    do {
-        n = 4;
-        do {
-            SerializeClockPair(s, static_cast<SerialMode>(mode), &g->m_clock);
-            g++;
-            n--;
-        } while (n != 0);
-        outer--;
-    } while (outer != 0);
+    i32 i;
+    i32 j;
+    for (i = 0; i < 5; i++) {
+        SerializeClockPair(s, static_cast<SerialMode>(mode), &m_gruntOvenSlots[i].m_cookingClock);
+    }
+    for (i = 0; i < 3; i++) {
+        SerializeClockPair(s, static_cast<SerialMode>(mode), &m_conveyorSlots[i].m_clock);
+    }
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 4; j++) {
+            SerializeClockPair(s, static_cast<SerialMode>(mode), &m_resourceSlots[i][j].m_clock);
+        }
+    }
 
     SerializeClockPair(s, static_cast<SerialMode>(mode), &m_reserved2a0);
     SerializeClockPair(s, static_cast<SerialMode>(mode), &m_reserved2b0);
@@ -3491,55 +3492,23 @@ i32 CGruntzStatusBar::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) 
         AddAllItems();
     }
 
-    {
-        i32 i = 0;
-        do {
-            SER(m_unitSideTabs[i])
-            SER(m_unitSampleArrows[i])
-            i++;
-        } while (i < 0xf);
+    for (i = 0; i < TM_UNITS_PER_PLAYER; i++) {
+        SER(m_unitSideTabs[i])
+        SER(m_unitSampleArrows[i])
     }
-    {
-        i32 i = 0;
-        CSBI_ImageSet** q = m_gruntOvenImages;
-        do {
-            SER(*q)
-            i++;
-            q++;
-        } while (i < 5);
+    for (i = 0; i < 5; i++) {
+        SER(m_gruntOvenImages[i])
     }
-    {
-        i32 i = 0;
-        CSBI_ImageSet** q = m_conveyorSprites;
-        do {
-            SER(*q)
-            i++;
-            q++;
-        } while (i < 3);
+    for (i = 0; i < 3; i++) {
+        SER(m_conveyorSprites[i])
     }
-    {
-        i32 row = 0;
-        CSBI_ImageSet** base = m_resourceSlotSprites;
-        do {
-            i32 i = 0;
-            CSBI_ImageSet** q = base;
-            do {
-                SER(*q)
-                i++;
-                q++;
-            } while (i < 4);
-            row++;
-            base += 4;
-        } while (row < 3);
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 4; j++) {
+            SER(m_resourceSlotSprites[i][j])
+        }
     }
-    {
-        i32 i = 0;
-        CSBI_WarlordHead** q = m_multiplayerHeadButtons;
-        do {
-            SER(*q)
-            i++;
-            q++;
-        } while (i < 4);
+    for (i = 0; i < 4; i++) {
+        SER(m_multiplayerHeadButtons[i])
     }
 
     SER(m_statzTabButton)
@@ -3647,16 +3616,11 @@ i32 CGruntzStatusBar::Save(CArchiver* s) {
         s->Write(&m_conveyorSlots[k].m_state, sizeof(m_conveyorSlots[k].m_state));
         s->Write(&m_conveyorSlots[k].m_value, sizeof(m_conveyorSlots[k].m_value));
     }
-    {
-        StatusBarResourceSlot* nb = m_resourceSlots;
-        i32 cnt = 3;
-        do {
-            for (i32 m = 0; m < 4; m++) {
-                s->Write(&nb[m].m_state, sizeof(nb[m].m_state));
-                s->Write(&nb[m].m_value, sizeof(nb[m].m_value));
-            }
-            nb += 4;
-        } while (--cnt);
+    for (i32 m = 0; m < 3; m++) {
+        for (i32 r = 0; r < 4; r++) {
+            s->Write(&m_resourceSlots[m][r].m_state, sizeof(m_resourceSlots[m][r].m_state));
+            s->Write(&m_resourceSlots[m][r].m_value, sizeof(m_resourceSlots[m][r].m_value));
+        }
     }
 
     i32 ptrCount = m_rewardQueue.GetSize();
@@ -3735,15 +3699,12 @@ i32 CGruntzStatusBar::Load(CArchiver* ar) {
         ar->Read(&m_conveyorSlots[k].m_state, sizeof(m_conveyorSlots[k].m_state));
         ar->Read(&m_conveyorSlots[k].m_value, sizeof(m_conveyorSlots[k].m_value));
     }
-    StatusBarResourceSlot* nb = m_resourceSlots;
-    i32 seq = 3;
-    do {
-        for (i32 m = 0; m < 4; m++) {
-            ar->Read(&nb[m].m_state, sizeof(nb[m].m_state));
-            ar->Read(&nb[m].m_value, sizeof(nb[m].m_value));
+    for (i32 m = 0; m < 3; m++) {
+        for (i32 r = 0; r < 4; r++) {
+            ar->Read(&m_resourceSlots[m][r].m_state, sizeof(m_resourceSlots[m][r].m_state));
+            ar->Read(&m_resourceSlots[m][r].m_value, sizeof(m_resourceSlots[m][r].m_value));
         }
-        nb += 4;
-    } while (--seq);
+    }
 
     ClearRewardQueue();
 
@@ -4335,9 +4296,9 @@ RVA(0x0010b5d0, 0xdd)
 i32 CGruntzStatusBar::SelectToolResource(ResourceSlotRow row) {
     i32 rowIndex = IDX(row);
     if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_playerCommandPending == false
-        && m_resourceSlots[rowIndex].m_state == IDX(HLROW_IDLE_CYCLE)) {
-        i32 handle = m_resourceSlots[rowIndex].m_value;
-        i32* slot = &m_resourceSlots[rowIndex].m_value;
+        && m_resourceSlots[0][rowIndex].m_state == IDX(HLROW_IDLE_CYCLE)) {
+        i32 handle = m_resourceSlots[0][rowIndex].m_value;
+        i32* slot = &m_resourceSlots[0][rowIndex].m_value;
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->SelectCursor(handle)) {
             HiCueTimed();
             m_selectedResourceRow = row;
@@ -4353,9 +4314,9 @@ RVA(0x0010b6f0, 0xdd)
 i32 CGruntzStatusBar::SelectToyResource(ResourceSlotRow row) {
     i32 rowIndex = IDX(row);
     if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_playerCommandPending == false
-        && m_resourceSlots[rowIndex + 4].m_state == IDX(HLROW_IDLE_CYCLE)) {
-        i32 handle = m_resourceSlots[rowIndex + 4].m_value;
-        i32* slot = &m_resourceSlots[rowIndex + 4].m_value;
+        && m_resourceSlots[1][rowIndex].m_state == IDX(HLROW_IDLE_CYCLE)) {
+        i32 handle = m_resourceSlots[1][rowIndex].m_value;
+        i32* slot = &m_resourceSlots[1][rowIndex].m_value;
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->SelectCursor(handle)) {
             HiCueTimed();
             m_selectedResourceRow = row;
@@ -4371,9 +4332,9 @@ RVA(0x0010b810, 0xdd)
 i32 CGruntzStatusBar::SelectBrickResource(ResourceSlotRow row) {
     i32 rowIndex = IDX(row);
     if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_playerCommandPending == false
-        && m_resourceSlots[rowIndex + 8].m_state == IDX(HLROW_IDLE_CYCLE)) {
-        i32 handle = m_resourceSlots[rowIndex + 8].m_value;
-        i32* slot = &m_resourceSlots[rowIndex + 8].m_value;
+        && m_resourceSlots[2][rowIndex].m_state == IDX(HLROW_IDLE_CYCLE)) {
+        i32 handle = m_resourceSlots[2][rowIndex].m_value;
+        i32* slot = &m_resourceSlots[2][rowIndex].m_value;
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->SelectCursor(handle)) {
             HiCueTimed();
             m_selectedResourceRow = row;

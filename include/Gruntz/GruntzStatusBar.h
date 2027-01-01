@@ -294,8 +294,8 @@ public:
     CStatusBarItem* m_resourceMachineFramework;
     CStatusBarItem* m_resourceUpperBackground;
     CStatusBarItem* m_resourceWindowBackground;
-    StatusBarResourceSlot m_resourceSlots[12];
-    CSBI_ImageSet* m_resourceSlotSprites[12];
+    StatusBarResourceSlot m_resourceSlots[3][4];
+    CSBI_ImageSet* m_resourceSlotSprites[3][4];
     SbiBeltPhase m_resourceDeliveryPhase;
     i32 m_deliveryPickupType;
     CTimer m_resourceDeliveryClock;
