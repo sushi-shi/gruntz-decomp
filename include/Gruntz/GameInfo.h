@@ -27,7 +27,7 @@ struct CUserBody {
     char m_pad08[0x10 - 0x08];
     char m_name[0x32 - 0x10];
     char m_location[0xb4 - 0x32];
-    CUserScore m_time;
+    CUserScore m_bestScore;
     u32 m_type;
 };
 

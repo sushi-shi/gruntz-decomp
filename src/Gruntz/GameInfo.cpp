@@ -66,7 +66,7 @@ i32 CUser::CopyBody(char* body) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001181a0, 0x14)
 void CUser::Reset() {
-    memset(&m_body.m_time, 0, sizeof(m_body.m_time));
+    memset(&m_body.m_bestScore, 0, sizeof(m_body.m_bestScore));
 }
 
 // @dead-code
@@ -79,7 +79,7 @@ i32 CUser::UpdateBestScore(i32 score, i32 timeMs, i32 gameType) {
     if (timeMs == 0) {
         return 0;
     }
-    CUserScore* best = &m_body.m_time;
+    CUserScore* best = &m_body.m_bestScore;
     if (best == NULL) {
         return 0;
     }
@@ -103,7 +103,7 @@ i32 CUser::CopyIfLarger(CUserScore* src, i32 type) {
     if (src == NULL) {
         return 0;
     }
-    CUserScore* best = &m_body.m_time;
+    CUserScore* best = &m_body.m_bestScore;
     if (best == NULL) {
         return 0;
     }
@@ -174,7 +174,7 @@ i32 CUser::FormatGameInfoString() {
     );
     strcat(g_infoMaster, g_infoScratch);
 
-    CUserScore* t = &m_body.m_time;
+    CUserScore* t = &m_body.m_bestScore;
     if (t == NULL) {
         return 0;
     }
