@@ -276,14 +276,23 @@ def pair_lines(token: str):
     b, why = _locate(token)
     if b is None:
         raise SystemExit(f"[semdiff] {why}")
-    base = Obj(NORM / "base" / f"{b.unit}.obj")
-    tgt_path = NORM / "target" / f"{b.unit}.c.obj"
+    return b, *function_lines(b.unit, b.name)
+
+
+def function_lines(unit: str, name: str, pair=NORM) -> tuple[list[Line], list[Line]]:
+    """(base lines, target lines) of a function in a folder of normalized
+    pairs: the build's, or a trial's."""
+    base = Obj(pair / "base" / f"{unit}.obj")
+    tgt_path = pair / "target" / f"{unit}.c.obj"
     if not tgt_path.exists():
-        tgt_path = NORM / "target" / f"{b.unit}.obj"
+        tgt_path = pair / "target" / f"{unit}.obj"
     tgt = Obj(tgt_path)
-    bb, brel, _bs = _find_function(base, b.name)
-    tb, trel, _ts = _find_function(tgt, b.name)
-    return b, _decode(bb, brel, b.name), _decode(tb, trel, b.name)
+    bb, brel, _bs = _find_function(base, name)
+    tb, trel, _ts = _find_function(tgt, name)
+    if bb is None or tb is None:
+        raise ValueError(f"{'our' if bb is None else 'the retail'} object of {unit} "
+                         f"does not define {name}")
+    return _decode(bb, brel, name), _decode(tb, trel, name)
 
 
 def eh_state_lines(lines: list[Line]) -> set[int]:

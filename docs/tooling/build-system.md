@@ -75,6 +75,11 @@ soundfont: 4/5 at MAX 100, 1 below 100 now, 1 moved in this run
 
 - **below 100 now**: where the unit stands: the score of this compile, the
   banked MAX and the all-time peak (HIST). `--scores` lists every function.
+  Below 50 the line ends with the instructions that stand beside one of
+  retail's, of the longer side, and how many of them are the same
+  (`[105/119 aligned, 71 the same]`, the alignment of `gruntz walls diff`):
+  objdiff gives every version of a hard function 0.00, and this still moves.
+  `--try` prints it for each column.
 - **moved in this run**: what the edit did, against the report the run
   replaced. Another compile of the same source moves nothing.
 - **MAX changes**: what a bank would write. An unedited function keeps its

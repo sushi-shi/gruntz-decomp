@@ -2,7 +2,8 @@
 
 import unittest
 
-from gruntz.graph.match_report import Previous, functions, judge, trial_lines, unit_lines
+from gruntz.graph.match_report import (Previous, functions, hard, judge, trial_lines,
+                                       unit_lines)
 
 
 def row(best, cur=None, hist=None, fp="old", addr=0x1000):
@@ -90,6 +91,16 @@ class Trials(unittest.TestCase):
                                   ("try3", "C.cpp", {"a": 100.0})],
                             {"a": 100.0}, {}, {})
         self.assertEqual(lines[3].split()[:3], ["try1", "try3", "tree"])
+
+    def test_a_hard_function_says_how_much_of_it_is_aligned(self):
+        lines = trial_lines("u", [("try1", "A.cpp", {"a": 0.0}), ("try2", "B.cpp", {"a": 0.0})],
+                            {"a": 0.0, "b": 100.0}, {}, {}, tallies={
+                                "try1": {"a": "60/120 aligned"}, "try2": {"a": "75/120 aligned"},
+                                "tree": {"a": "58/120 aligned"}})
+        at = next(i for i, line in enumerate(lines) if line.endswith("  a"))
+        self.assertEqual([line.strip() for line in lines[at + 1:at + 4]], [
+            "try1: 60/120 aligned", "try2: 75/120 aligned", "tree: 58/120 aligned"])
+        self.assertEqual(hard({"a": 0.0, "b": 49.9, "c": 50.0}), ["a", "b"])
 
     def test_nothing_to_list(self):
         lines = trial_lines("u", [("try", "A.cpp", {"a": 100.0})],

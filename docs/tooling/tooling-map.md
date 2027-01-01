@@ -160,7 +160,7 @@ differs starts with its class:
 
 ```
 ?ConsiderArrival@CGrunt@@QAEXH@Z  0x052f40  [grunt]
-  ours 30 instructions, retail 30, 23 the same; register 5, order 2
+  ours 30 instructions, retail 30: 28/30 aligned, 23 the same; register 5, order 2
   ours                                               | retail
     12  mov edi,DWORD PTR [esi+0x180]                |   12  =
 O [ours 1b]                                          |   18  mov eax,DWORD PTR [ecx+0x5c]
@@ -180,7 +180,8 @@ R   18  mov eax,DWORD PTR [ecx+0x60]                 |   1b  mov ecx,DWORD PTR [
 
 Branches are compared by where they lead, so a longer instruction above them
 is no difference. `-C 3` shows the differences with three rows around each,
-`--summary` only the counts. The pair is that of the last `gruntz match` of the
+`--summary` only the counts. `aligned` counts the instructions with a partner
+beside them, of the longer side. The pair is that of the last `gruntz match` of the
 unit. The marks say what differs, not why: many `R` rows usually follow from
 one `O`, `V`, `<` or `>` above them, so read from the top.
 

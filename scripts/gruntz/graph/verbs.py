@@ -375,12 +375,15 @@ def print_unit_functions(units: list[str], after: dict, previous, *,
     fp, _cpp_of, _stale = fingerprinter()
     bank, rvas = baseline.load(), scored_rvas(after)
     resets = []
+    from gruntz.walls import wholediff
     for unit in units:
         rows = match_report.functions(unit, after, previous, bank, rvas, fp)
+        table = len(units) <= LISTED_UNITS
         print()
         print("\n".join(match_report.unit_lines(
-            unit, rows, told=told.get(unit, []), every=every,
-            table=len(units) <= LISTED_UNITS)))
+            unit, rows, told=told.get(unit, []), every=every, table=table,
+            tallies=wholediff.tallies(unit, match_report.hard(
+                {f.name: f.now for f in rows})) if table else {})))
         resets += [(f.rva, unit, f.name, f.best, f.now) for f in rows if f.kind == "reset"]
     if resets and record:
         record_resets(resets)
@@ -421,6 +424,12 @@ def try_sources(units: list[str], trials: list, *, every: bool) -> int:
     from gruntz.graph import match_report, trial
     from gruntz.verify import baseline, scores
     from gruntz.verify.classify import scored_rvas
+    from gruntz.walls import wholediff
+
+    def use(made):
+        scored = trial.score(made)
+        return scored, wholediff.tallies(made.unit, wanted.union(
+            match_report.hard(scored)), made.work)
 
     started = time.monotonic()
     if trial.missing(trials, "match"):
@@ -432,15 +441,19 @@ def try_sources(units: list[str], trials: list, *, every: bool) -> int:
     held = scores.functions(scores.load(REPO / graph.REPORT_JSON))
     bank, rvas, failed = baseline.load(), scored_rvas(()), 0
     for unit in units:
-        found, wrong = trial.each(unit, trials, "match", trial.score)
+        tree = {name: pct for (owner, name), pct in held.items() if owner == unit}
+        wanted = set(match_report.hard(tree))
+        found, wrong = trial.each(unit, trials, "match", use)
         failed += wrong
         if not found:
             continue
+        heads = [f"try{number}" if len(trials) > 1 else "try" for number, *_rest in found]
+        tallies = {head: counted for head, (_n, _given, (_s, counted)) in zip(heads, found)}
+        # the tree's own count beside every one a trial has
+        tallies["tree"] = wholediff.tallies(unit, set().union(wanted, *tallies.values()))
         print("\n".join(match_report.trial_lines(
-            unit, [(f"try{number}" if len(trials) > 1 else "try", given, scored)
-                   for number, given, scored in found],
-            {name: pct for (owner, name), pct in held.items() if owner == unit},
-            bank, rvas, every=every)))
+            unit, [(head, given, scored) for head, (_n, given, (scored, _c))
+                   in zip(heads, found)], tree, bank, rvas, every=every, tallies=tallies)))
         if not built_from_the_tree(unit):
             print(f"[match] the tree column is the last build's; {unit} or a header of "
                   f"it has been edited since (`gruntz match {unit}` refreshes it)")

@@ -3,7 +3,8 @@
 import unittest
 
 from gruntz.walls.semdiff import Line
-from gruntz.walls.wholediff import align, counts, instructions, listing, summary
+from gruntz.walls.wholediff import (align, counts, instructions, listing, summary,
+                                    tally)
 
 ME = "?Fn@C@@QAEHXZ"
 
@@ -30,6 +31,13 @@ class Classes(unittest.TestCase):
         retail = side("mov ecx,DWORD PTR [esi+0x10]", "mov ecx,DWORD PTR [esp+0xc]",
                       "add ecx,0x8", "ret")
         self.assertEqual(marks(ours, retail), "RSV ")
+
+    def test_the_tally_counts_partners_and_the_same(self):
+        ours = side("push ebx", "mov eax,esi", "cdq", "nop", "ret")
+        retail = side("push ebx", "mov ecx,esi", "ret")
+        found = tally(align(ours, retail))
+        self.assertEqual(found, (3, 2, 5))
+        self.assertEqual(str(found), "3/5 aligned, 2 the same")
 
     def test_call_targets_and_other_referents(self):
         ours = side(("call 0x9", "?G@@YAXXZ"), ("push 0x0", "??_C@one"), "ret")

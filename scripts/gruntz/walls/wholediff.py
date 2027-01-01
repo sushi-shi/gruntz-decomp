@@ -241,6 +241,38 @@ def counts(rows: list[Row]) -> Counter:
     return out
 
 
+class Tally(NamedTuple):
+    """How much of a function stands beside its counterpart. It still moves
+    where objdiff gives two versions of a hard function the same 0.00."""
+    aligned: int                  # instructions with one of the other side beside them
+    same: int                     # of those, the ones without a difference
+    total: int                    # of the longer side
+
+    def __str__(self) -> str:
+        return f"{self.aligned}/{self.total} aligned, {self.same} the same"
+
+
+def tally(rows: list[Row]) -> Tally:
+    ours = sum(row.ours is not None for row in rows)
+    retail = sum(row.retail is not None for row in rows)
+    return Tally(sum(row.ours is not None and row.retail is not None for row in rows),
+                 sum(row.mark == SAME for row in rows), max(ours, retail))
+
+
+def tallies(unit: str, names, pair=None) -> dict[str, Tally]:
+    """The tallies of some functions of a unit; one that a side lacks has none."""
+    from gruntz.walls import semdiff
+    out = {}
+    for name in names:
+        try:
+            ours, retail = semdiff.function_lines(unit, name, pair or semdiff.NORM)
+        except (OSError, ValueError):
+            continue                   # no such object, or not in it
+        if ours and retail:
+            out[name] = tally(align(instructions(ours, name), instructions(retail, name)))
+    return out
+
+
 def summary(rows: list[Row]) -> str:
     found = counts(rows)
     return ", ".join(f"{name} {found[mark]}" for mark, name in CLASSES if found[mark]) \
@@ -298,10 +330,10 @@ def main(argv=None) -> int:
     binding, ours, retail = pair_lines(args.token)
     a, b = instructions(ours, binding.name), instructions(retail, binding.name)
     rows = align(a, b)
-    same = sum(row.mark == SAME for row in rows)
+    found = tally(rows)
     print(f"{binding.name}  0x{binding.rva:06x}  [{binding.unit}]")
-    print(f"  ours {len(a)} instructions, retail {len(b)}, {same} the same; {summary(rows)}")
-    if args.summary or same == len(a) == len(b):
+    print(f"  ours {len(a)} instructions, retail {len(b)}: {found}; {summary(rows)}")
+    if args.summary or found.same == len(a) == len(b):
         return 0
     print(f"  {'ours':<{WIDTH}} | retail")
     print("\n".join(listing(rows, args.context)))
