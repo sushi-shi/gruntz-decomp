@@ -620,7 +620,7 @@ void CMulti::DrawGameFrame() {
             LoadScrollSpeedOptions();
         }
     }
-    StepScroll();
+    UpdateCursorSnap();
     m_mgr->m_worldSounds->SetPosition(
         m_world->m_level->m_mainPlane->GetScrollPixelX(),
         m_world->m_level->m_mainPlane->GetScrollPixelY()

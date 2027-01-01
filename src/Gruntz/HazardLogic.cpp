@@ -638,7 +638,7 @@ i32 CSpotLight::Idle() {
                 g_gameReg->World()->SoundRegistry()->PlaySound(name);
                 return 0;
             } else {
-                grunt->SnapToLastTile(1);
+                grunt->SnapForward(1);
                 g_gameReg->GetTriggerMgr()
                     ->RemoveGrunt(m_targetPlayerIndex, m_targetUnitIndex, DEATH_KAROKE, -1);
                 return 0;

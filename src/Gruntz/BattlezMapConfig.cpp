@@ -577,7 +577,7 @@ inline bool CCompConAI::CheckUnitContact(CGrunt* unit) {
             for (i32 i = 0; i < TM_UNITS_PER_PLAYER; ++i) {
                 CGrunt* other = m_triggerMgr->UnitAt(player, i);
                 if (other != NULL
-                    && unit->IsWithinReach(
+                    && unit->IsPtInToolAA(
                         other->GetSpriteObject()->m_screenX,
                         other->GetSpriteObject()->m_screenY
                     )
@@ -1252,7 +1252,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
                 if (cand->IsPending() == false) {
                     i32 ox = cand->GetTileX();
                     i32 oy = cand->GetTileY();
-                    if (unit->IsWithinReach(
+                    if (unit->IsPtInToolAA(
                             ox * TILE_SIZE_PX + TILE_HALF_PX,
                             oy * TILE_SIZE_PX + TILE_HALF_PX
                         )
@@ -1465,7 +1465,7 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
     i32 roll = GetRandom(3);
     if (actor->GetCarriedToyType() != PICKUP_NONE && roll == 0) {
         CDynamic* ul = other->GetSpriteObject();
-        if (actor->IsInToyUseRange(ul->m_screenX, ul->m_screenY) != 0) {
+        if (actor->IsPtInToyAA(ul->m_screenX, ul->m_screenY) != 0) {
             if (actor->GetCarriedToyType() == PICKUP_SCROLL) {
                 CDynamic* tl = actor->GetSpriteObject();
                 m_triggerMgr->UseToy(
@@ -2067,7 +2067,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                                 return true;
                             }
                             DECLARE_TILE_CENTER_PIXEL_PAIR(hitX, hitY, col, row)
-                            if (g->IsWithinReach(hitX, hitY) != 0) {
+                            if (g->IsPtInToolAA(hitX, hitY) != 0) {
                                 m_triggerMgr
                                     ->UseTool(g->GetPlayerIndex(), g->GetUnitIndex(), hitX, hitY);
                             }

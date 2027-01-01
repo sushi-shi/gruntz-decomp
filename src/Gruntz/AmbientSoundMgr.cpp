@@ -244,7 +244,7 @@ void CAmbientSoundMgr::StopAll() {
 }
 
 RVA(0x0000bcf0, 0x43)
-void CAmbientSoundMgr::Resume() {
+void CAmbientSoundMgr::Restart() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CAmbientSound* sound = static_cast<CAmbientSound*>(m_list.GetNext(pos));

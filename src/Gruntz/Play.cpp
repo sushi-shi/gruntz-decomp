@@ -358,7 +358,7 @@ b32 CPlay::OnEnter(i32 previousState) {
     m_selectionDragActive = false;
     if (m_loadingScreenVisible == false) {
         if (previousState != GAMESTATE_HELP) {
-            m_mgr->m_worldSounds->Resume();
+            m_mgr->m_worldSounds->Restart();
         }
         m_mgr->GetTriggerMgr()->DestroyAllAnims();
         m_mgr->VoiceMgr()->StopAll();
@@ -477,7 +477,7 @@ b32 CPlay::OnUpdate() {
             LoadScrollSpeedOptions();
         }
 
-        StepScroll();
+        UpdateCursorSnap();
 
         if (g_frameDelta > FIXED_SUBSTEP_MS && g_frameDelta < MAX_SUBSTEPPED_FRAME_MS) {
             UpdateLogic();
@@ -2184,48 +2184,48 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     switch (vk) {
         case VK_END:
         case VK_NUMPAD1:
-            m_statusBar->SelectToolResource(RESOURCE_ROW_BOTTOM);
+            m_statusBar->GrabToolChip(IDX(RESOURCE_ROW_BOTTOM));
             return true;
         case VK_DOWN:
         case VK_NUMPAD2:
-            m_statusBar->SelectToyResource(RESOURCE_ROW_BOTTOM);
+            m_statusBar->GrabToyChip(IDX(RESOURCE_ROW_BOTTOM));
             return true;
         case VK_NEXT:
         case VK_NUMPAD3:
-            m_statusBar->SelectBrickResource(RESOURCE_ROW_BOTTOM);
+            m_statusBar->GrabBrickChip(IDX(RESOURCE_ROW_BOTTOM));
             return true;
         case VK_LEFT:
         case VK_NUMPAD4:
-            m_statusBar->SelectToolResource(RESOURCE_ROW_LOWER_MIDDLE);
+            m_statusBar->GrabToolChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
             return true;
         case VK_CLEAR:
         case VK_NUMPAD5:
-            m_statusBar->SelectToyResource(RESOURCE_ROW_LOWER_MIDDLE);
+            m_statusBar->GrabToyChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
             return true;
         case VK_RIGHT:
         case VK_NUMPAD6:
-            m_statusBar->SelectBrickResource(RESOURCE_ROW_LOWER_MIDDLE);
+            m_statusBar->GrabBrickChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
             return true;
         case VK_HOME:
         case VK_NUMPAD7:
-            m_statusBar->SelectToolResource(RESOURCE_ROW_UPPER_MIDDLE);
+            m_statusBar->GrabToolChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
             return true;
         case VK_UP:
         case VK_NUMPAD8:
-            m_statusBar->SelectToyResource(RESOURCE_ROW_UPPER_MIDDLE);
+            m_statusBar->GrabToyChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
             return true;
         case VK_PRIOR:
         case VK_NUMPAD9:
-            m_statusBar->SelectBrickResource(RESOURCE_ROW_UPPER_MIDDLE);
+            m_statusBar->GrabBrickChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
             return true;
         case VK_NUMLOCK:
-            m_statusBar->SelectToolResource(RESOURCE_ROW_TOP);
+            m_statusBar->GrabToolChip(IDX(RESOURCE_ROW_TOP));
             return true;
         case VK_DIVIDE:
-            m_statusBar->SelectToyResource(RESOURCE_ROW_TOP);
+            m_statusBar->GrabToyChip(IDX(RESOURCE_ROW_TOP));
             return true;
         case VK_MULTIPLY:
-            m_statusBar->SelectBrickResource(RESOURCE_ROW_TOP);
+            m_statusBar->GrabBrickChip(IDX(RESOURCE_ROW_TOP));
             return true;
         case VK_INSERT:
             m_statusBar->SelectGruntOvenForPlacement(-1);
@@ -3754,7 +3754,7 @@ void CPlay::DrawMessageText(
 }
 
 RVA(0x000d1ac0, 0x4f)
-void CPlay::StepScroll() {
+void CPlay::UpdateCursorSnap() {
     CPoint point = m_world->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
     point.x = (point.x & ~TILE_MASK_PX) + TILE_HALF_PX;
     point.y = (point.y & ~TILE_MASK_PX) + TILE_HALF_PX;
@@ -3770,7 +3770,7 @@ b32 CPlay::SelectCursor(i32 cursorId) {
 }
 
 RVA(0x000d1b60, 0xc90)
-b32 CPlay::ExecuteCommand(
+b32 CPlay::ProcessGruntzCommand(
     u8 playerIndex,
     u8 unitIndex,
     u8 commandKind,
@@ -4958,7 +4958,7 @@ b32 CPlay::AddEnemyGruntz() {
 
 // @early-stop
 RVA(0x000d5b20, 0xbb)
-b32 CPlay::OnStatusBarDockChanged(StatusBarDock dock, StatusBarDock) {
+b32 CPlay::OnStatusBarMove(i32 dock, i32) {
     i32 timerX = m_mgr->m_modeSize.cx;
     i32 timerY = m_mgr->m_modeSize.cy;
     if (dock == STATUSBAR_DOCK_LEFT) {
@@ -5496,7 +5496,7 @@ b32 CPlay::EnterMode(GameStateId previousState) {
     m_cursorSavedSurfaceValid[1] = false;
     m_cursorBufferIndex = 0;
     if (m_mgr->m_soundEnabled != false && previousState != GAMESTATE_HELP) {
-        m_mgr->m_worldSounds->Resume();
+        m_mgr->m_worldSounds->Restart();
     }
     if (previousState == GAMESTATE_HELP) {
         g_frameTime = m_savedGameTimeMs;

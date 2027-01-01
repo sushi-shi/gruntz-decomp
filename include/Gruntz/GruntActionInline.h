@@ -83,12 +83,12 @@ inline void CGrunt::SettleTubeMove() {
     DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, pixelX, pixelY)
     i32 redo = 1;
     if (PIXEL_PAIR_NOT_AT_POSITION(pixelX, pixelY, saved.m_x, saved.m_y)) {
-        if (IsDropReady(1)) {
+        if (SnapBack(1)) {
             m_toobWaterMode = (m_toobWaterMode == false);
             redo = 0;
         }
     }
-    SnapToLastTile(1);
+    SnapForward(1);
     if (redo) {
         SET_ANIMATION_ACT("D");
         SetToobWaterMode(m_toobWaterMode);
@@ -96,7 +96,7 @@ inline void CGrunt::SettleTubeMove() {
 }
 
 inline void CGrunt::SettleKnockback() {
-    SnapToLastTile(1);
+    SnapForward(1);
     m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
 }
 

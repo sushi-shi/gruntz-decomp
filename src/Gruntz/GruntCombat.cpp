@@ -180,12 +180,12 @@ b32 CGrunt::HandleCombatContact(
                 i32 targetPxY = (screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
                 i32 useResult;
                 if (arrivalAction == ARRIVAL_ACTION_USE_TOY) {
-                    if (IsInToyUseRange(targetPxX, targetPxY) != 0) {
+                    if (IsPtInToyAA(targetPxX, targetPxY) != 0) {
                         FinishActiveAction();
                     }
                     useResult = m_triggerMgr->UseToy(m_playerIndex, m_unitIndex, screenX, screenY);
                 } else {
-                    if (IsWithinReach(targetPxX, targetPxY) != 0) {
+                    if (IsPtInToolAA(targetPxX, targetPxY) != 0) {
                         FinishActiveAction();
                     }
                     useResult = m_triggerMgr->UseTool(m_playerIndex, m_unitIndex, screenX, screenY);
@@ -734,7 +734,7 @@ CGrunt* CGrunt::TryAttackRememberedTarget(b32 requireTargetAtTile) {
         if (requireTargetAtTile != false && !IsGruntAtSavedScreenPos(target)) {
             return NULL;
         }
-        if (IsWithinReach(
+        if (IsPtInToolAA(
                 target->GetSpriteObject()->m_screenX,
                 target->GetSpriteObject()->m_screenY
             )) {

@@ -111,7 +111,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
     }
 
     if (target != NULL) {
-        if (unit->IsWithinReach(
+        if (unit->IsPtInToolAA(
                 target->GetSpriteObject()->m_screenX,
                 target->GetSpriteObject()->m_screenY
             )) {
@@ -177,7 +177,7 @@ b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
     CGrunt* target = FindAssignedEnemy(m_triggerMgr, unit);
     if (target != NULL) {
         CDynamic* sprite = target->GetSpriteObject();
-        if (unit->IsWithinReach(sprite->m_screenX, sprite->m_screenY) != 0) {
+        if (unit->IsPtInToolAA(sprite->m_screenX, sprite->m_screenY) != 0) {
             unit->RecycleCoords();
             Coord cell;
             unit->SetArrivalCell(*cell.Set(-1, -1));

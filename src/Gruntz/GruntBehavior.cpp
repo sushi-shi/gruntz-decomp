@@ -446,7 +446,7 @@ void CGrunt::StepBehavior(char*) {
                     }
                     m_health = health;
                     if (health <= 0) {
-                        ConsiderArrival(true);
+                        SnapGrunt(true);
                         m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
                         return;
                     }
@@ -576,7 +576,7 @@ void CGrunt::StepBehavior(char*) {
         m_wingzTime =
             static_cast<i32>(static_cast<double>(m_wingzTiming.Remaining()) * 0.01 - (-0.5));
         if (m_wingzTiming.Remaining() == 0) {
-            ConsiderArrival(true);
+            SnapGrunt(true);
             m_wingzTime = 0;
             SetWingz(false);
             LoseItem();
@@ -606,7 +606,7 @@ void CGrunt::StepBehavior(char*) {
             health = max(0, health);
             m_health = health;
             if (health <= 0) {
-                ConsiderArrival(true);
+                SnapGrunt(true);
                 m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
                 return;
             }
@@ -873,11 +873,11 @@ void CGrunt::Move() {
                             Coord last = other->LastTilePx();
                             i32 targetPxX;
                             i32 targetPxY;
-                            if (IsWithinReach(x, y) != 0) {
+                            if (IsPtInToolAA(x, y) != 0) {
                                 targetPxX = otherPxX;
                                 targetPxY = otherPxY;
-                            } else if (IsWithinReach(last.m_x, last.m_y) != 0) {
-                                other->SnapToLastTile(false);
+                            } else if (IsPtInToolAA(last.m_x, last.m_y) != 0) {
+                                other->SnapForward(false);
                                 targetPxX = last.m_x;
                                 targetPxY = last.m_y;
                             } else {
@@ -924,11 +924,11 @@ void CGrunt::Move() {
                             Coord last = other->LastTilePx();
                             i32 targetPxX;
                             i32 targetPxY;
-                            if (IsInToyUseRange(x, y) != 0) {
+                            if (IsPtInToyAA(x, y) != 0) {
                                 targetPxX = otherPxX;
                                 targetPxY = otherPxY;
-                            } else if (IsInToyUseRange(last.m_x, last.m_y) != 0) {
-                                other->SnapToLastTile(false);
+                            } else if (IsPtInToyAA(last.m_x, last.m_y) != 0) {
+                                other->SnapForward(false);
                                 targetPxX = last.m_x;
                                 targetPxY = last.m_y;
                             } else {
@@ -1170,7 +1170,7 @@ i32 CGrunt::SetDeath(i32 deathType, i32 killerPlayerIndex) {
             break;
 
         case DEATH_MELT:
-            SnapToLastTile(true);
+            SnapForward(true);
             m_poseDeath = MapFind<CAni>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_DEATHZ_MELT"
@@ -1341,7 +1341,7 @@ i32 CGrunt::AttackIdle() {
             CGrunt* target =
                 m_triggerMgr->UnitAt(m_attackTarget.m_playerIndex, m_attackTarget.m_unitIndex);
             if (target != NULL && target->IsEntranceCommitted() != false) {
-                if (IsWithinReach(
+                if (IsPtInToolAA(
                         target->GetSpriteObject()->m_screenX,
                         target->GetSpriteObject()->m_screenY
                     )) {
@@ -1580,7 +1580,7 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
                 CDynamic* sprite = target->GetSpriteObject();
                 i32 screenX = sprite->m_screenX;
                 i32 screenY = sprite->m_screenY;
-                if (IsInToyUseRange(
+                if (IsPtInToyAA(
                         (screenX & ~TILE_MASK_PX) + TILE_HALF_PX,
                         (screenY & ~TILE_MASK_PX) + TILE_HALF_PX
                     )
@@ -2154,7 +2154,7 @@ i32 CGrunt::SetStruck(
     ShowHealthSprite();
     ArmCombatTimeout();
     if (GRUNT_NOT_AT_SAVED_SCREEN_POS(this)) {
-        ConsiderArrival(true);
+        SnapGrunt(true);
     }
     if (ApplyCombatHitEffects(
             static_cast<PickupType>(attackKind),
@@ -2182,7 +2182,7 @@ i32 CGrunt::SetStruck(
             i32 attackerPxX = sprite->m_screenX;
             i32 attackerPxY = sprite->m_screenY;
             if (m_neighborScanEnabled != false && m_entranceCommitted != false
-                && IsWithinReach(attackerPxX, attackerPxY)) {
+                && IsPtInToolAA(attackerPxX, attackerPxY)) {
                 if (!(g_gameReg->GetMapMgr()->CellFlagsAt(
                           m_lastTilePx.m_x >> TILE_SHIFT_PX,
                           m_lastTilePx.m_y >> TILE_SHIFT_PX
@@ -2245,7 +2245,7 @@ i32 CGrunt::MovingStruck() {
         return 0;
     }
     m_busy = false;
-    SnapToLastTile(true);
+    SnapForward(true);
     SetEntrancePos(true, true);
 
     m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
@@ -3081,7 +3081,7 @@ i32 CGrunt::StartBombGruntRun() {
         RESET_GRUNT_COMBAT_STATE(this)
     }
     SetBusyAndDeselect();
-    SnapToLastTile(true);
+    SnapForward(true);
     SetEntrancePos(true, true);
     if (GiveItem(PICKUP_BOMB, true, 0, true) == 0) {
         m_triggerMgr->SpawnExplosion(m_object->m_screenX, m_object->m_screenY, -1, 0);
@@ -3287,7 +3287,7 @@ i32 CGrunt::SetFreeze() {
             return 0;
         }
     }
-    ConsiderArrival(true);
+    SnapGrunt(true);
     HIDE_AND_CLEAR_GRUNT_SPRITE(m_healthSprite)
     HIDE_AND_CLEAR_GRUNT_SPRITE(m_staminaSprite)
     HIDE_AND_CLEAR_GRUNT_SPRITE(m_toySprite)

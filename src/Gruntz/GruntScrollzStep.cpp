@@ -48,7 +48,7 @@ b32 CGrunt::UpdateScrollz() {
             CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (enemy != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
                 && IsGruntAtSavedScreenPos(enemy)
-                && IsWithinReach(
+                && IsPtInToolAA(
                     enemy->GetSpriteObject()->m_screenX,
                     enemy->GetSpriteObject()->m_screenY
                 )) {
@@ -111,7 +111,7 @@ b32 CGrunt::UpdateScrollz() {
                 } else {
                     RepathToward(target);
                     if (m_inCombat == false && m_stamina >= STAMINA_FULL
-                        && IsWithinReach(
+                        && IsPtInToolAA(
                             target->GetSpriteObject()->m_screenX,
                             target->GetSpriteObject()->m_screenY
                         )) {
@@ -146,7 +146,7 @@ b32 CGrunt::UpdateScrollz() {
                     || m_stamina < STAMINA_FULL) {
                     break;
                 }
-                if (IsWithinReach(
+                if (IsPtInToolAA(
                         target->GetSpriteObject()->m_screenX,
                         target->GetSpriteObject()->m_screenY
                     )

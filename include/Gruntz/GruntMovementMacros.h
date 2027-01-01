@@ -64,7 +64,7 @@
 #define MARK_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)                                              \
     if (grunt != NULL) {                                                                           \
         if (IsGruntAtSavedScreenPos(grunt)                                                         \
-            && IsWithinReach(                                                                      \
+            && IsPtInToolAA(                                                                       \
                    grunt->GetSpriteObject()->m_screenX,                                            \
                    grunt->GetSpriteObject()->m_screenY                                             \
                ) != 0) {                                                                           \

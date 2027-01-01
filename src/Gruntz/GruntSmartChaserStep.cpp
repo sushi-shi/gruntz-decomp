@@ -126,7 +126,7 @@ b32 CGrunt::UpdateSmartChaser() {
                 i32 enemyRank;
                 PRIO(enemyRank, enemy->GetActivePickupType());
                 if (ownRank <= enemyRank
-                    && IsWithinReach(
+                    && IsPtInToolAA(
                         enemy->GetSpriteObject()->m_screenX,
                         enemy->GetSpriteObject()->m_screenY
                     )) {
@@ -195,7 +195,7 @@ b32 CGrunt::UpdateSmartChaser() {
                         && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
                         RepathToward(target);
                         if (m_inCombat == false && m_stamina >= STAMINA_FULL
-                            && IsWithinReach(
+                            && IsPtInToolAA(
                                 target->GetSpriteObject()->m_screenX,
                                 target->GetSpriteObject()->m_screenY
                             )
@@ -232,7 +232,7 @@ b32 CGrunt::UpdateSmartChaser() {
                         || m_stamina < STAMINA_FULL) {
                         break;
                     }
-                    if (IsWithinReach(
+                    if (IsPtInToolAA(
                             target->GetSpriteObject()->m_screenX,
                             target->GetSpriteObject()->m_screenY
                         )

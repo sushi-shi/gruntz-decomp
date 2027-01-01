@@ -75,7 +75,7 @@ b32 CGrunt::UpdateDumbChaser() {
         case AISTATE_SEEK: {
             if (enemy != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
                 && IsGruntAtSavedScreenPos(enemy)
-                && IsWithinReach(
+                && IsPtInToolAA(
                     enemy->GetSpriteObject()->m_screenX,
                     enemy->GetSpriteObject()->m_screenY
                 )) {
@@ -123,7 +123,7 @@ b32 CGrunt::UpdateDumbChaser() {
                 } else {
                     RepathToward(target);
                     if (m_inCombat == false && m_stamina >= STAMINA_FULL
-                        && IsWithinReach(
+                        && IsPtInToolAA(
                             target->GetSpriteObject()->m_screenX,
                             target->GetSpriteObject()->m_screenY
                         )
@@ -151,7 +151,7 @@ b32 CGrunt::UpdateDumbChaser() {
                     || m_stamina < STAMINA_FULL) {
                     break;
                 }
-                if (IsWithinReach(
+                if (IsPtInToolAA(
                         target->GetSpriteObject()->m_screenX,
                         target->GetSpriteObject()->m_screenY
                     )

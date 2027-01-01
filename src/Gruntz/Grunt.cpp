@@ -1754,7 +1754,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             ResetToyMovement();
             m_animSetName = "BABYWALKERGRUNT";
             if (GetAnimationActName() == "D") {
-                ConsiderArrival(false);
+                SnapGrunt(false);
             }
             toyMode = true;
             mobileToy = true;
@@ -1764,7 +1764,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             ResetToyMovement();
             m_animSetName = "BEACHBALLGRUNT";
             if (GetAnimationActName() == "D") {
-                ConsiderArrival(false);
+                SnapGrunt(false);
             }
             toyMode = true;
             break;
@@ -1773,7 +1773,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             ResetToyMovement();
             m_animSetName = "BIGWHEELGRUNT";
             if (GetAnimationActName() == "D") {
-                ConsiderArrival(false);
+                SnapGrunt(false);
             }
             toyMode = true;
             mobileToy = true;
@@ -1783,7 +1783,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             ResetToyMovement();
             m_animSetName = "GOKARTGRUNT";
             if (GetAnimationActName() == "D") {
-                ConsiderArrival(false);
+                SnapGrunt(false);
             }
             toyMode = true;
             mobileToy = true;
@@ -1793,7 +1793,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             ResetToyMovement();
             m_animSetName = "JACKINTHEBOXGRUNT";
             if (GetAnimationActName() == "D") {
-                ConsiderArrival(false);
+                SnapGrunt(false);
             }
             toyMode = true;
             break;
@@ -1802,7 +1802,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             ResetToyMovement();
             m_animSetName = "JUMPROPEGRUNT";
             if (GetAnimationActName() == "D") {
-                ConsiderArrival(false);
+                SnapGrunt(false);
             }
             toyMode = true;
             break;
@@ -1811,7 +1811,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             ResetToyMovement();
             m_animSetName = "POGOSTICKGRUNT";
             if (GetAnimationActName() == "D") {
-                ConsiderArrival(false);
+                SnapGrunt(false);
             }
             toyMode = true;
             mobileToy = true;
@@ -1824,7 +1824,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_activeSpell = scrollSpell;
             m_animSetName = "SCROLLGRUNT";
             if (GetAnimationActName() == "D") {
-                ConsiderArrival(false);
+                SnapGrunt(false);
             }
             toyMode = true;
             break;
@@ -1833,7 +1833,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             ResetToyMovement();
             m_animSetName = "SQUEAKTOYGRUNT";
             if (GetAnimationActName() == "D") {
-                ConsiderArrival(false);
+                SnapGrunt(false);
             }
             toyMode = true;
             break;
@@ -1842,7 +1842,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             ResetToyMovement();
             m_animSetName = "YOYOGRUNT";
             if (GetAnimationActName() == "D") {
-                ConsiderArrival(false);
+                SnapGrunt(false);
             }
             toyMode = true;
             break;
@@ -2262,7 +2262,7 @@ void CGrunt::FaceTowardTile(i32 tileX, i32 tileY) {
 }
 
 RVA(0x00051510, 0x20f)
-b32 CGrunt::IsDropReady(b32 clearArrivalState) {
+b32 CGrunt::SnapBack(b32 clearArrivalState) {
     {
         CGruntzMapMgr* board = g_gameReg->GetMapMgr();
         i32 x = m_commitPx.m_x >> TILE_SHIFT_PX;
@@ -2313,7 +2313,7 @@ b32 CGrunt::IsDropReady(b32 clearArrivalState) {
 }
 
 RVA(0x000517b0, 0x7d)
-void CGrunt::SnapToLastTile(b32 clearArrivalState) {
+void CGrunt::SnapForward(b32 clearArrivalState) {
     m_object->SetScreenX(m_lastTilePx.m_x);
     m_object->SetScreenY(m_lastTilePx.m_y);
     CSprite* object = m_object;
@@ -2327,7 +2327,7 @@ void CGrunt::SnapToLastTile(b32 clearArrivalState) {
 }
 
 RVA(0x00051850, 0x165)
-b32 CGrunt::IsWithinReach(i32 x, i32 y) {
+b32 CGrunt::IsPtInToolAA(i32 x, i32 y) {
     i32 originTileX = LastTilePx().m_x >> TILE_SHIFT_PX;
     i32 originTileY = LastTilePx().m_y >> TILE_SHIFT_PX;
     x >>= TILE_SHIFT_PX;
@@ -2361,7 +2361,7 @@ b32 CGrunt::IsWithinReach(i32 x, i32 y) {
 }
 
 RVA(0x00051a20, 0x17d)
-b32 CGrunt::IsInToyUseRange(i32 x, i32 y) {
+b32 CGrunt::IsPtInToyAA(i32 x, i32 y) {
     i32 originTileX = LastTilePx().m_x >> TILE_SHIFT_PX;
     i32 originTileY = LastTilePx().m_y >> TILE_SHIFT_PX;
     x >>= TILE_SHIFT_PX;
@@ -2738,15 +2738,15 @@ b32 CGrunt::SetGruntActionTarget(
 }
 
 RVA(0x00052f40, 0x4b)
-void CGrunt::ConsiderArrival(b32 clearArrivalState) {
+void CGrunt::SnapGrunt(b32 clearArrivalState) {
     Coord center = ScreenPos(m_object);
     Coord tile = LastTilePx();
     center.m_x = (center.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
     center.m_y = (center.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
-    if ((center.m_x != tile.m_x || center.m_y != tile.m_y) && IsDropReady(clearArrivalState)) {
+    if ((center.m_x != tile.m_x || center.m_y != tile.m_y) && SnapBack(clearArrivalState)) {
         return;
     }
-    SnapToLastTile(clearArrivalState);
+    SnapForward(clearArrivalState);
 }
 
 RVA(0x00052fb0, 0x96e)

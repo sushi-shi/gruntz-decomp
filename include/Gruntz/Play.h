@@ -216,7 +216,7 @@ public:
     inline void UpdateAmbientMusic();
     inline void DrawVisibleWorld();
     inline void DrawWorldView();
-    void StepScroll();
+    void UpdateCursorSnap();
     b32 DoBlackScreen(b32 active);
     b32 SetTinyViewportCurse(b32 active);
     b32 DoScreenShake(b32 active);
@@ -246,7 +246,7 @@ public:
     b32 AdvanceCursorAnimation(i32 elapsedMs);
     b32 SetCameraPosition(i32 worldX, i32 worldY);
 
-    b32 OnStatusBarDockChanged(StatusBarDock dock, StatusBarDock unused);
+    b32 OnStatusBarMove(i32 dock, i32 unused);
 
     b32 AddGruntz();
     b32 AddObjects();
@@ -269,7 +269,7 @@ public:
 
     b32 SelectCursor(i32 cursorId);
 
-    b32 ExecuteCommand(
+    b32 ProcessGruntzCommand(
         u8 playerIndex,
         u8 unitIndex,
         u8 commandKind,

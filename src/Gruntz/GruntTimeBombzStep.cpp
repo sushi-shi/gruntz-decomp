@@ -66,7 +66,7 @@ b32 CGrunt::UpdateTimeBombz() {
             if (enemy != NULL && enemy->IsEntranceCommitted() != false) {
                 if (m_inCombat == false && m_stamina >= STAMINA_FULL
                     && IsGruntAtSavedScreenPos(enemy)
-                    && IsWithinReach(
+                    && IsPtInToolAA(
                         enemy->GetSpriteObject()->m_screenX,
                         enemy->GetSpriteObject()->m_screenY
                     )) {

@@ -53,7 +53,7 @@ b32 CGrunt::UpdatePostGuard() {
             } else {
                 CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
                 if (enemy != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
-                    && IsWithinReach(
+                    && IsPtInToolAA(
                         enemy->GetSpriteObject()->m_screenX,
                         enemy->GetSpriteObject()->m_screenY
                     )

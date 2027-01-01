@@ -80,7 +80,7 @@ b32 CGrunt::UpdateGauntletz() {
         case AISTATE_SEEK: {
             if (enemy != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
                 && IsGruntAtSavedScreenPos(enemy)
-                && IsWithinReach(
+                && IsPtInToolAA(
                     enemy->GetSpriteObject()->m_screenX,
                     enemy->GetSpriteObject()->m_screenY
                 )) {
@@ -148,7 +148,7 @@ b32 CGrunt::UpdateGauntletz() {
                         IDX(CELL_FLAG_BREAKABLE)
                     );
                     if (m_inCombat == false && m_stamina >= STAMINA_FULL
-                        && IsWithinReach(
+                        && IsPtInToolAA(
                             target->GetSpriteObject()->m_screenX,
                             target->GetSpriteObject()->m_screenY
                         )
@@ -175,7 +175,7 @@ b32 CGrunt::UpdateGauntletz() {
                     || m_stamina < STAMINA_FULL) {
                     break;
                 }
-                if (IsWithinReach(
+                if (IsPtInToolAA(
                         target->GetSpriteObject()->m_screenX,
                         target->GetSpriteObject()->m_screenY
                     )

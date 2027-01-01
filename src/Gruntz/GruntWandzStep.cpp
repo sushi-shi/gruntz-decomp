@@ -89,7 +89,7 @@ b32 CGrunt::UpdateWandz() {
                 } else {
                     RepathToward(target);
                     if (m_inCombat == false && m_stamina >= STAMINA_FULL
-                        && IsWithinReach(
+                        && IsPtInToolAA(
                             target->GetSpriteObject()->m_screenX,
                             target->GetSpriteObject()->m_screenY
                         )
@@ -115,7 +115,7 @@ b32 CGrunt::UpdateWandz() {
                 if (m_attackWindupActive != false || m_stamina < STAMINA_FULL) {
                     break;
                 }
-                if (IsWithinReach(
+                if (IsPtInToolAA(
                         target->GetSpriteObject()->m_screenX,
                         target->GetSpriteObject()->m_screenY
                     )

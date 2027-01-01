@@ -1858,7 +1858,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             g_soundEnabled = IsSoundEnabled();
             b32 enabled = IsSoundEnabled();
             if (enabled) {
-                m_worldSounds->Resume();
+                m_worldSounds->Restart();
             } else {
                 m_worldSounds->StopAll();
             }
@@ -2679,7 +2679,7 @@ b32 CGruntzMgr::FinishLevel(b32 pauseGame, b32 pauseMusic) {
         }
     }
     if (IsSoundEnabled()) {
-        m_worldSounds->Resume();
+        m_worldSounds->Restart();
         if (m_triggerMgr && IsSoundEnabled()) {
             m_triggerMgr->DestroyAllAnims();
         }
@@ -4186,7 +4186,7 @@ void CGruntzMgr::SetSound(b32 enabled) {
     b32 soundEnabled = IsSoundEnabled();
     g_soundEnabled = soundEnabled;
     if (IsSoundEnabled()) {
-        m_worldSounds->Resume();
+        m_worldSounds->Restart();
     } else {
         m_worldSounds->StopAll();
     }

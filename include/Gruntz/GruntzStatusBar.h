@@ -191,9 +191,9 @@ public:
     void Term();
     b32 TryActivate();
     b32 Redraw();
-    b32 SelectToolResource(ResourceSlotRow row);
-    b32 SelectToyResource(ResourceSlotRow row);
-    b32 SelectBrickResource(ResourceSlotRow row);
+    b32 GrabToolChip(i32 row);
+    b32 GrabToyChip(i32 row);
+    b32 GrabBrickChip(i32 row);
     b32 SetGameTabContent(GameTabContent content, b32 forceReload);
     b32 ClearButtonHighlights(StatusBarTab tab);
     i32 HitTestSideTabs(i32 screenX, i32 screenY);

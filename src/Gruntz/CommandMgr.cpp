@@ -386,7 +386,7 @@ b32 CGruntzSingleCommand::Process(CPlay* play) {
         return false;
     }
 
-    return play->ExecuteCommand(
+    return play->ProcessGruntzCommand(
         m_playerIndex,
         m_unitIndex,
         m_commandKind,
@@ -405,7 +405,7 @@ b32 CGruntzMultiCommand::Process(CPlay* play) {
     b32 ok = true;
     for (i32 i = 0; i < MULTI_COMMAND_UNIT_MAX; i++) {
         if (g_unitIndexBitTable[i] & m_unitMask) {
-            if (!play->ExecuteCommand(
+            if (!play->ProcessGruntzCommand(
                     m_playerIndex,
                     i,
                     m_commandKind,

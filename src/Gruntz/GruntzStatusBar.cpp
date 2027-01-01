@@ -183,8 +183,7 @@ b32 CGruntzStatusBar::SetPos(i32 state) {
     }
     StatusBarDock oldPosition = m_position;
     m_position = static_cast<StatusBarDock>(state);
-    (static_cast<CPlay*>(g_gameReg->GetCurrentState()))
-        ->OnStatusBarDockChanged(static_cast<StatusBarDock>(state), oldPosition);
+    (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->OnStatusBarMove(state, oldPosition);
     return true;
 }
 
@@ -573,27 +572,19 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 case SBICMD_TOOL_RESOURCE_UPPER_MIDDLE:
                 case SBICMD_TOOL_RESOURCE_LOWER_MIDDLE:
                 case SBICMD_TOOL_RESOURCE_BOTTOM:
-                    SelectToolResource(
-                        static_cast<ResourceSlotRow>(IDX(command) - IDX(SBICMD_TOOL_RESOURCE_FIRST))
-                    );
+                    GrabToolChip(IDX(command) - IDX(SBICMD_TOOL_RESOURCE_FIRST));
                     return true;
                 case SBICMD_TOY_RESOURCE_TOP:
                 case SBICMD_TOY_RESOURCE_UPPER_MIDDLE:
                 case SBICMD_TOY_RESOURCE_LOWER_MIDDLE:
                 case SBICMD_TOY_RESOURCE_BOTTOM:
-                    SelectToyResource(
-                        static_cast<ResourceSlotRow>(IDX(command) - IDX(SBICMD_TOY_RESOURCE_FIRST))
-                    );
+                    GrabToyChip(IDX(command) - IDX(SBICMD_TOY_RESOURCE_FIRST));
                     return true;
                 case SBICMD_BRICK_RESOURCE_TOP:
                 case SBICMD_BRICK_RESOURCE_UPPER_MIDDLE:
                 case SBICMD_BRICK_RESOURCE_LOWER_MIDDLE:
                 case SBICMD_BRICK_RESOURCE_BOTTOM:
-                    SelectBrickResource(
-                        static_cast<ResourceSlotRow>(
-                            IDX(command) - IDX(SBICMD_BRICK_RESOURCE_FIRST)
-                        )
-                    );
+                    GrabBrickChip(IDX(command) - IDX(SBICMD_BRICK_RESOURCE_FIRST));
                     return true;
             }
             break;
@@ -4189,14 +4180,14 @@ void CGruntzStatusBar::CycleMultiplayerPlayer(b32 reverse) {
 }
 
 RVA(0x0010b5d0, 0xdd)
-b32 CGruntzStatusBar::SelectToolResource(ResourceSlotRow row) {
+b32 CGruntzStatusBar::GrabToolChip(i32 row) {
     if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_playerCommandPending == false
-        && m_resourceChips[RESOURCE_TOOLZ][IDX(row)].m_state == RESOURCE_CHIP_STORED) {
+        && m_resourceChips[RESOURCE_TOOLZ][row].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
-                ->SelectCursor(m_resourceChips[RESOURCE_TOOLZ][IDX(row)].m_frameIndex)) {
+                ->SelectCursor(m_resourceChips[RESOURCE_TOOLZ][row].m_frameIndex)) {
             g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
-            m_selectedResourceRow = row;
-            m_resourceChips[RESOURCE_TOOLZ][IDX(row)].m_frameIndex = IDX(PICKUP_NONE);
+            m_selectedResourceRow = static_cast<ResourceSlotRow>(row);
+            m_resourceChips[RESOURCE_TOOLZ][row].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();
             return true;
         }
@@ -4205,14 +4196,14 @@ b32 CGruntzStatusBar::SelectToolResource(ResourceSlotRow row) {
 }
 
 RVA(0x0010b6f0, 0xdd)
-b32 CGruntzStatusBar::SelectToyResource(ResourceSlotRow row) {
+b32 CGruntzStatusBar::GrabToyChip(i32 row) {
     if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_playerCommandPending == false
-        && m_resourceChips[RESOURCE_TOYZ][IDX(row)].m_state == RESOURCE_CHIP_STORED) {
+        && m_resourceChips[RESOURCE_TOYZ][row].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
-                ->SelectCursor(m_resourceChips[RESOURCE_TOYZ][IDX(row)].m_frameIndex)) {
+                ->SelectCursor(m_resourceChips[RESOURCE_TOYZ][row].m_frameIndex)) {
             g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
-            m_selectedResourceRow = row;
-            m_resourceChips[RESOURCE_TOYZ][IDX(row)].m_frameIndex = IDX(PICKUP_NONE);
+            m_selectedResourceRow = static_cast<ResourceSlotRow>(row);
+            m_resourceChips[RESOURCE_TOYZ][row].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();
             return true;
         }
@@ -4221,14 +4212,14 @@ b32 CGruntzStatusBar::SelectToyResource(ResourceSlotRow row) {
 }
 
 RVA(0x0010b810, 0xdd)
-b32 CGruntzStatusBar::SelectBrickResource(ResourceSlotRow row) {
+b32 CGruntzStatusBar::GrabBrickChip(i32 row) {
     if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_playerCommandPending == false
-        && m_resourceChips[RESOURCE_BRICKZ][IDX(row)].m_state == RESOURCE_CHIP_STORED) {
+        && m_resourceChips[RESOURCE_BRICKZ][row].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
-                ->SelectCursor(m_resourceChips[RESOURCE_BRICKZ][IDX(row)].m_frameIndex)) {
+                ->SelectCursor(m_resourceChips[RESOURCE_BRICKZ][row].m_frameIndex)) {
             g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
-            m_selectedResourceRow = row;
-            m_resourceChips[RESOURCE_BRICKZ][IDX(row)].m_frameIndex = IDX(PICKUP_NONE);
+            m_selectedResourceRow = static_cast<ResourceSlotRow>(row);
+            m_resourceChips[RESOURCE_BRICKZ][row].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();
             return true;
         }

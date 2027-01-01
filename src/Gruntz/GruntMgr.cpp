@@ -1131,7 +1131,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         }
         i32 by = (worldY & ~TILE_MASK_PX) + TILE_HALF_PX;
         i32 bx = (worldX & ~TILE_MASK_PX) + TILE_HALF_PX;
-        if (grunt->IsWithinReach(bx, by) == false) {
+        if (grunt->IsPtInToolAA(bx, by) == false) {
             goto outOfRange;
         }
         grunt->ClearArrivalAction();
@@ -1269,7 +1269,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         (worldX & ~TILE_MASK_PX) + TILE_HALF_PX,
         (worldY & ~TILE_MASK_PX) + TILE_HALF_PX
     );
-    if (grunt->IsInToyUseRange(destination.m_x, destination.m_y) == false) {
+    if (grunt->IsPtInToyAA(destination.m_x, destination.m_y) == false) {
         goto outOfRange;
     }
 
@@ -3476,7 +3476,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
             POINT destination = {x, y};
             m_world->GetLevel()->m_mainPlane->WorldToViewport(&destination.x, &destination.y);
             u16 color;
-            if (grunt->IsWithinReach(x, y)) {
+            if (grunt->IsPtInToolAA(x, y)) {
                 color = PackRgb16(0xff, 0, 0);
                 play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
             } else {
@@ -3625,7 +3625,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                     dx += plane->m_viewportRect.left - plane->m_planeViewRect.left;
                     dy += plane->m_viewportRect.top - plane->m_planeViewRect.top;
                     u16 color;
-                    if (grunt->IsWithinReach(x, y)) {
+                    if (grunt->IsPtInToolAA(x, y)) {
                         color = PackRgb16(0xff, 0, 0);
                         play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
                     } else {

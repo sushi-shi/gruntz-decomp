@@ -81,7 +81,7 @@ b32 CGrunt::UpdateObjectGuard() {
             CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (nearest != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
                 && IsGruntAtSavedScreenPos(nearest)
-                && IsWithinReach(
+                && IsPtInToolAA(
                     nearest->GetSpriteObject()->m_screenX,
                     nearest->GetSpriteObject()->m_screenY
                 )) {
@@ -152,7 +152,7 @@ b32 CGrunt::UpdateObjectGuard() {
                         0
                     );
                     if (m_inCombat == false && m_stamina >= STAMINA_FULL
-                        && IsWithinReach(
+                        && IsPtInToolAA(
                             target->GetSpriteObject()->m_screenX,
                             target->GetSpriteObject()->m_screenY
                         )
@@ -183,7 +183,7 @@ b32 CGrunt::UpdateObjectGuard() {
             if (nearest != NULL) {
                 if (m_inCombat == false && m_stamina >= STAMINA_FULL
                     && IsGruntAtSavedScreenPos(nearest)
-                    && IsWithinReach(
+                    && IsPtInToolAA(
                         nearest->GetSpriteObject()->m_screenX,
                         nearest->GetSpriteObject()->m_screenY
                     )) {

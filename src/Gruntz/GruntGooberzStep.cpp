@@ -111,7 +111,7 @@ b32 CGrunt::UpdateGooberz() {
         m_blockedVoicePending = false;
     } else if (IsInCombat() == false) {
         if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
-            && IsWithinReach(
+            && IsPtInToolAA(
                 enemy->GetSpriteObject()->m_screenX,
                 enemy->GetSpriteObject()->m_screenY
             )) {
@@ -153,7 +153,7 @@ b32 CGrunt::UpdateGooberz() {
             if (puddle->IsPending() == false) {
                 i32 puddleX = puddle->GetTileX();
                 i32 puddleY = puddle->GetTileY();
-                if (IsWithinReach(TileCenterPixel(puddleX), TileCenterPixel(puddleY))) {
+                if (IsPtInToolAA(TileCenterPixel(puddleX), TileCenterPixel(puddleY))) {
                     m_triggerMgr->UseTool(
                         GetPlayerIndex(),
                         GetUnitIndex(),

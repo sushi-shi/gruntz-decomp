@@ -33,7 +33,7 @@ public:
     void RemoveAll();
     void SetMasterVolume(i32 masterVolume);
     void StopAll();
-    void Resume();
+    void Restart();
     void SetEnabled(b32 enabled);
     b32 IsEnabled() const {
         return m_enabled;
@@ -114,7 +114,7 @@ inline void CAmbientSoundMgr::SetEnabled(b32 enabled) {
     if (enabled != false) {
         if (m_enabled == false) {
             m_enabled = true;
-            Resume();
+            Restart();
         }
     } else if (m_enabled != false) {
         m_enabled = false;

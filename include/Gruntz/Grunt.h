@@ -375,11 +375,11 @@ public:
     b32 SetMovingDeath();
     void SetAnis(b32 toyMode, b32 mobileToy);
 
-    b32 IsWithinReach(i32 x, i32 y);
+    b32 IsPtInToolAA(i32 x, i32 y);
 
     void RecycleCoords();
     void RecycleHeadCoord();
-    b32 IsInToyUseRange(i32 x, i32 y);
+    b32 IsPtInToyAA(i32 x, i32 y);
     void SetAttackTargetIdentity(i32 playerIndex, i32 unitIndex);
     b32 AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY);
     CGrunt* TryAttackRememberedTarget(b32 requireTargetAtTile);
@@ -427,11 +427,11 @@ public:
     b32 ApplyPickupAndClearPending(PickupType pickupType);
 
     void FaceTowardTile(i32 tileX, i32 tileY);
-    void SnapToLastTile(b32 clearArrivalState);
+    void SnapForward(b32 clearArrivalState);
     b32 ClaimSwitchTile();
     b32
     SetGruntActionTarget(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY);
-    void ConsiderArrival(b32 clearArrivalState);
+    void SnapGrunt(b32 clearArrivalState);
     void SetColor(i32 colorIndex);
     b32 DropTool();
 
@@ -813,7 +813,7 @@ public:
 
     i32 Exit();
 
-    b32 IsDropReady(b32 clearArrivalState = false);
+    b32 SnapBack(b32 clearArrivalState = false);
 
     void SettleTubeMove();
     void SettleKnockback();

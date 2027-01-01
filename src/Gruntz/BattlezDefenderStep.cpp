@@ -88,7 +88,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
         CGrunt* target = FindAssignedEnemy(m_triggerMgr, defender);
         if (target != NULL) {
             CDynamic* targetSprite = target->GetSpriteObject();
-            if (defender->IsWithinReach(targetSprite->m_screenX, targetSprite->m_screenY)) {
+            if (defender->IsPtInToolAA(targetSprite->m_screenX, targetSprite->m_screenY)) {
                 defender->RecycleCoords();
                 Coord none;
                 defender->SetArrivalCell(*none.Set(-1, -1));
