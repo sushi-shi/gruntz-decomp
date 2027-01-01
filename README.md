@@ -1,6 +1,6 @@
-# Gruntz source
+# Gruntz: monolith
 
-The clean C++ base for building and extending Gruntz.
+The port of Gruntz away from its 1998 platform, on one branch.
 
 ```text
        main
@@ -9,13 +9,32 @@ The clean C++ base for building and extending Gruntz.
       source
          |
          v
-     port-mfc-stdlib (this branch)
+     monolith (this branch)
 ```
 
-[`main`](https://github.com/sushi-shi/gruntz-decomp/tree/main) owns reconstruction
-and the exporter. [`source`](https://github.com/sushi-shi/gruntz-decomp/tree/source)
-is a generated, single-commit snapshot. Create your own branch from `source`
-for ongoing development; regeneration replaces the snapshot.
+[`main`](https://github.com/sushi-shi/gruntz-decomp/tree/main) owns the
+reconstruction and the exporter.
+[`source`](https://github.com/sushi-shi/gruntz-decomp/tree/source) is the
+generated C++ project without labels or matching tools. This branch starts from
+it and replaces the original platform piece by piece: MFC strings, collections
+and files, registry preferences, frame timing and shutdown, saved games, archive
+and image decoding, and the blocking loops of the state machine. "Port
+development" below describes each piece and what its checks cover.
+
+All port work lives here. It used to be a stack of sixteen `port-*` branches,
+one per step; this branch is the top of that stack and contains every one of
+them in order.
+
+## Status
+
+Paused while the reconstruction on `main` is being finished. This branch stands
+on the October 2026 snapshot of `source`. The reconstruction has changed a great
+deal since then (names, file layout, library boundaries), so the port will be
+carried onto a current export of `source` before work on it resumes.
+
+The build is the Windows game with the portable pieces in place. No whole-game
+Linux or WebAssembly build exists yet; the component suites below run on native
+Linux and wasm32 and launch no game.
 
 ## Play
 
@@ -50,7 +69,7 @@ Objects are cached against source, header, build-script and toolchain inputs.
 
 ## Port development
 
-This branch replaces game-owned MFC strings and collections with `std::string`,
+The first step replaces game-owned MFC strings and collections with `std::string`,
 `std::vector`, `std::list`, and typed `std::map` instances. It still uses the
 Windows application, graphics, audio, and networking backends. A complete Linux
 or WebAssembly game build requires the later platform work.
