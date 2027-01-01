@@ -1,6 +1,7 @@
 """gruntz.graph.link - PHASE 2: base objs -> candidate GRUNTZ.EXE + .map.
 
     python3 -m gruntz.graph.link [--out E] [--objs-dir D] [--res R] [--flat]
+                                 [--exact [--kinds K]]
 
 Graph phase 2, opt-in (`ninja candidate` / `gruntz link`): the genuine VC5
 link.exe (5.10.7303 - the linker that built retail) run under wine over our
@@ -48,6 +49,11 @@ THE LINKER'S CLOCK STANDS AT RETAIL'S LINK SECOND, read from the TimeDateStamp
 of retail's header. libfaketime freezes it for link.exe alone, so the image is
 a function of its inputs and two links of one tree are byte-identical.
 `--host-clock` stamps the present time.
+
+`--exact` IS ANOTHER LINK, never the candidate: the same linker on the same
+line reads COPIES of the objects to which config/exact/link-marks.tsv is
+applied, and writes build/exe/GRUNTZ.exact.EXE (gruntz.exact,
+docs/tooling/exact-link.md).
 
 EVERY LINK IS A FRESH LINK. `/INCREMENTAL:YES` stays on because retail is an
 incremental link (the E9 thunk band at the top of .text, the padded IAT, the
@@ -586,6 +592,41 @@ def candidate(out: Path, objs_dir: Path, *, mapfile: Path | None = None,
             "duplicates": dups, "exe": out, "map": mapf}
 
 
+def exact(objs_dir: Path, kinds: str = "", table: Path | None = None,
+          **line) -> dict:
+    """Link copies of the objects with the told table applied; `line` is what
+    `candidate` takes besides. One such link runs at a time: the copies have
+    one place."""
+    import fcntl
+    from gruntz.exact import apply, table as marks_table
+    wanted = [kind for kind in kinds.split(",") if kind] or marks_table.KINDS
+    if set(wanted) - set(marks_table.KINDS):
+        raise ToolError(f"--kinds takes {', '.join(marks_table.KINDS)}")
+    try:
+        marks = [mark for mark in marks_table.read(table or marks_table.TABLE)
+                 if mark.kind in wanted]
+    except ValueError as error:
+        raise ToolError(str(error)) from error
+    apply.COPIES.parent.mkdir(parents=True, exist_ok=True)
+    with open(apply.COPIES.parent / ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _exact(marks, Path(objs_dir), line)
+
+
+def _exact(marks, objs_dir: Path, line: dict) -> dict:
+    from gruntz.exact import apply, table as marks_table
+    stale = apply.copies(marks, objs_dir)
+    print(f"[link] exact: {marks_table.counted(marks)} row(s) told in copies "
+          f"of the objects under {apply.COPIES.relative_to(REPO)}")
+    for mark in stale[:10]:
+        print(f"[link] exact: stale, no object has it: {mark.kind} {mark.unit} "
+              f"{mark.name}")
+    if stale:
+        print(f"[link] exact: {len(stale)} stale row(s); `gruntz exact marks "
+              "--write` makes the table again")
+    return candidate(apply.EXE, apply.COPIES, **line)
+
+
 def main() -> int:
     import argparse
     from gruntz import graph
@@ -623,13 +664,32 @@ def main() -> int:
     ap.add_argument("--base", default="0x400000", help="image base (/BASE)")
     ap.add_argument("--opt-ref", dest="keep_all", action="store_false",
                     help="let the linker strip/fold unreferenced COMDATs")
+    ap.add_argument("--exact", action="store_true",
+                    help="link copies of the objects to which "
+                         "config/exact/link-marks.tsv is applied, to "
+                         "build/exe/GRUNTZ.exact.EXE")
+    ap.add_argument("--kinds", default="", metavar="K[,K]",
+                    help="with --exact: only these kinds of rows "
+                         "(thunk, bss, order)")
+    ap.add_argument("--marks", type=Path, metavar="TABLE",
+                    help="with --exact: another table")
     ap.add_argument("--dry-run", action="store_true",
                     help="assemble the response file and stop before link.exe")
     ap.add_argument("flags", nargs=argparse.REMAINDER,
                     help="extra link flags after `--`")
     a = ap.parse_args()
     extra = a.flags[1:] if a.flags and a.flags[0] == "--" else a.flags
+    if a.exact and (a.order or a.obj or a.flat):
+        ap.error("--exact links retail's line: not with --order, --obj or --flat")
+    if (a.kinds or a.marks) and not a.exact:
+        ap.error("--kinds and --marks belong to --exact")
     try:
+        if a.exact:
+            exact(a.objs_dir, a.kinds, a.marks, res=a.res, extra_libs=a.lib,
+                  plan=a.plan, host_qsort=a.host_qsort, host_clock=a.host_clock,
+                  incremental=not a.no_incremental, base=a.base,
+                  keep_all=a.keep_all, extra_flags=extra, dry_run=a.dry_run)
+            return 0
         candidate(a.out, a.objs_dir, mapfile=a.mapfile, res=a.res, order=a.order,
                   explicit=a.obj, extra_libs=a.lib, flat=a.flat, plan=a.plan,
                   host_qsort=a.host_qsort, host_clock=a.host_clock,

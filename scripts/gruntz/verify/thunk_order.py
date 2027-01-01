@@ -624,14 +624,14 @@ def survey() -> Survey:
     return Survey(table, unjudged)
 
 
-def _external_functions(units) -> dict[str, set[str]]:
+def _external_functions(units, objs_dir: Path | None = None) -> dict[str, set[str]]:
     """unit -> what of its object gets a jump: external code and the weak
     externals (`??_E`) that stand for it."""
     from gruntz.core.coff import IMAGE_SCN_CNT_CODE, Coff
     from gruntz.core.paths import BUILD
     out = {}
     for unit in units:
-        path = BUILD / "objdiff/base" / f"{unit}.obj"
+        path = (objs_dir or BUILD / "objdiff/base") / f"{unit}.obj"
         if not path.is_file():
             continue
         coff = Coff(path)
@@ -706,30 +706,52 @@ def compare_own(externals, defined: set[str], destinations: list[int],
     return Proof(same, slots, len(names), buckets, first=first)
 
 
-def prove() -> Proof:
+class OwnLink(NamedTuple):
+    """Our own link, replayed: the table link.exe makes of our objects."""
+    line: object              # archives.LinkLine
+    state: object             # archives.Search, run
+    defined: set              # the functions that get a jump
+
+
+def own_link(objs_dir: Path | None = None, archives_dir: Path | None = None
+             ) -> OwnLink:
+    """Replay the link of the objects in `objs_dir` (default: the build's);
+    `archives_dir` holds the archives LIB.EXE made of them, where they exist."""
+    from gruntz import graph
+    from gruntz.core.paths import REPO
+    from gruntz.graph import archives, link
+    from gruntz.verify import link_tier
+    objs_dir = objs_dir or REPO / graph.BASE_DIR
+    built = archives_dir or link_tier.CAND.with_suffix(".archives")
+    line = archives.link_line(link.collect_objs(objs_dir))
+    state = archives.predict(line, built={
+        library.name: built / library.name for library, _members in line.libraries
+        if library.kind == "archive" and (built / library.name).is_file()})
+    return OwnLink(line, state, set().union(*_external_functions(
+        (p.stem for p in line.cmdline), objs_dir).values()))
+
+
+def prove(exe: Path | None = None, objs_dir: Path | None = None) -> Proof:
     """Replay our own link and compare its jump table."""
     from gruntz import graph
     from gruntz.core.paths import REPO
     from gruntz.core.pe import Pe
-    from gruntz.graph import archives, link
+    from gruntz.graph import link
     from gruntz.verify import link_tier
+    exe, objs_dir = exe or link_tier.CAND, objs_dir or REPO / graph.BASE_DIR
+    mapfile = exe.with_suffix(".map")
 
     def refuse(reason):
         return Proof(0, 0, 0, 0, reason)
-    if not link_tier.CAND.is_file() or not link_tier.CMAP.is_file():
+    if not exe.is_file() or not mapfile.is_file():
         return refuse("no candidate image: run `gruntz link`")
-    objs = link.collect_objs(REPO / graph.BASE_DIR)
-    if any(p.stat().st_mtime > link_tier.CAND.stat().st_mtime for p in objs):
+    if any(p.stat().st_mtime > exe.stat().st_mtime
+           for p in link.collect_objs(objs_dir)):
         return refuse("the candidate is older than the objects: run `gruntz link`")
-    line = archives.link_line(objs)
-    built = link_tier.CAND.with_suffix(".archives")
-    state = archives.predict(line, built={
-        library.name: built / library.name for library, _members in line.libraries
-        if library.kind == "archive" and (built / library.name).is_file()})
-    defined = set().union(*_external_functions(p.stem for p in line.cmdline).values())
-    return compare_own(state.externals, defined,
-                       [target for _stub, target in jumps(Pe(link_tier.CAND))],
-                       link_tier.parse_map())
+    own = own_link(objs_dir, exe.with_suffix(".archives"))
+    return compare_own(own.state.externals, own.defined,
+                       [target for _stub, target in jumps(Pe(exe))],
+                       link_tier.parse_map(mapfile))
 
 
 # --- reporting ----------------------------------------------------------------

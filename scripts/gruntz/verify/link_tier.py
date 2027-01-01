@@ -42,14 +42,16 @@ UNRESOLVED = BUILD / "exe/GRUNTZ.candidate.unresolved.txt"
 _MAP_ROW = re.compile(r"^ (\d{4}):([0-9a-f]{8})\s+(\S+)\s+([0-9a-f]{8})")
 
 
-def parse_map() -> dict[str, int]:
-    """{symbol: candidate rva} from the .map's Publics-by-Value table."""
+def parse_map(path=None) -> dict[str, int]:
+    """{symbol: candidate rva} from a .map's Publics-by-Value table (default:
+    the candidate's)."""
     out: dict[str, int] = {}
-    if not CMAP.is_file():
+    path = path or CMAP
+    if not path.is_file():
         return out
     base = None
     in_publics = False
-    for ln in CMAP.read_text(errors="replace").splitlines():
+    for ln in path.read_text(errors="replace").splitlines():
         if "Publics by Value" in ln:
             in_publics = True
             continue

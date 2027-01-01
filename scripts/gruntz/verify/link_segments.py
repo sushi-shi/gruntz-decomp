@@ -1727,30 +1727,39 @@ def own_members(mapfile, archives: Path):
     return mapfile
 
 
-def load(cand_exe: Path | None = None, cand_map: Path | None = None) -> Comparison:
-    """Build the comparison from the standard build outputs."""
+def load(cand_exe: Path | None = None, cand_map: Path | None = None,
+         exact: bool = False) -> Comparison:
+    """Build the comparison from the standard build outputs; `exact` reads the
+    image of `gruntz link --exact`, whose objects are told copies and whose
+    functions can have stand-in names."""
     import os
     from gruntz.core.pe import Pe, image
     from gruntz.model import _SIZE_AUTHORITY, resolve
+    base_dir, spelled = BUILD / "objdiff/base", str
+    sources = [*base_dir.glob("*.obj")]
+    if exact:
+        from gruntz.exact import apply, table, thunks
+        cand_exe = cand_exe or apply.EXE
+        base_dir, spelled = apply.COPIES, thunks.real_name
+        sources.append(table.TABLE)
     cand_exe = cand_exe or BUILD / "exe/GRUNTZ.candidate.EXE"
     cand_map = cand_map or cand_exe.with_suffix(".map")
     retail_pe, cand_pe = image(), Pe(cand_exe)
     mapfile = own_members(
-        link_layout.parse_map(cand_map.read_text(errors="replace")),
+        link_layout.parse_map(cand_map.read_text(errors="replace"), spelled),
         cand_exe.with_suffix(".archives"))
     dirs = [cand_exe.with_suffix(".archives"), BUILD / "lib"]
     for env in ("MSVC_DIR", "DXSDK_DIR"):
         root = os.environ.get(env)
         if root:
             dirs += [Path(root) / "lib", Path(root) / "Lib"]
-    base_dir = BUILD / "objdiff/base"
-    members = link_layout.load_members(mapfile, base_dir, dirs)
+    members = link_layout.load_members(mapfile, base_dir, dirs, spelled)
     layout = Layout(cand_pe, mapfile, members).run()
     linked = cand_exe.stat().st_mtime
     stale = sorted(
         {p.owner for p in mapfile.publics if not p.lib and p.obj.endswith(".obj")
          and not (base_dir / p.obj).is_file()}
-        | {p.name for p in base_dir.glob("*.obj") if p.stat().st_mtime > linked})
+        | {p.name for p in sources if p.is_file() and p.stat().st_mtime > linked})
     model = resolve()
     r_items = retail_items(
         model, read_manifest(BUILD / "gen/delink_data_manifest.tsv"), retail_pe,

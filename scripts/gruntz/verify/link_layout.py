@@ -85,8 +85,10 @@ class MapFile:
     entry: tuple[int, int] | None = None
 
 
-def parse_map(text: str) -> MapFile:
-    """The link 5.10 map: preferred base, the group table and Publics by Value."""
+def parse_map(text: str, spelled=str) -> MapFile:
+    """The link 5.10 map: preferred base, the group table and Publics by Value.
+    `spelled` turns a symbol table name into the one it is known by (the exact
+    link's stand-ins)."""
     out = MapFile()
     in_publics = False
     for raw in text.splitlines():
@@ -114,7 +116,7 @@ def parse_map(text: str) -> MapFile:
         flags, owner = tail[:5], tail[5:].strip()
         lib, _, obj = owner.rpartition(":") if not owner.startswith("<") \
             else ("", "", owner)
-        out.publics.append(MapSym(int(m[1], 16), int(m[2], 16), m[3],
+        out.publics.append(MapSym(int(m[1], 16), int(m[2], 16), spelled(m[3]),
                                   int(m[4], 16) - out.base,
                                   "f" in flags, "i" in flags, lib, obj))
     return out
@@ -151,9 +153,10 @@ def archive_members(blob: bytes) -> list[tuple[str, bytes]]:
 class Member:
     """One contributing object: a COFF plus where its sections landed."""
 
-    def __init__(self, label: str, obj: Obj):
+    def __init__(self, label: str, obj: Obj, spelled=str):
         self.label = label
         self.obj = obj
+        self.spelled = spelled                  # symbol table name -> ours
         self.placed: dict[int, int] = {}        # secnum -> rva
         self.how: dict[int, str] = {}           # secnum -> anchor|reference|...
         self.rejected: dict[int, str] = {}      # secnum -> why a placement failed
@@ -173,7 +176,7 @@ class Member:
             table: list = [None] * o.nsym
             for idx, value, secnum in o.iter_symbols():
                 scl = o.buf[o.symptr + idx * 18 + 16]
-                table[idx] = (o.sym_name(idx), value, secnum, scl)
+                table[idx] = (self.spelled(o.sym_name(idx)), value, secnum, scl)
             self._symbols = table
         return self._symbols
 
@@ -182,7 +185,7 @@ class Member:
         if self._functions is None:
             o = self.obj
             self._functions = {
-                (o.sym_name(idx), secnum_)
+                (self.spelled(o.sym_name(idx)), secnum_)
                 for idx, _value, secnum_ in o.iter_symbols()
                 if struct.unpack_from("<H", o.buf, o.symptr + idx * 18 + 14)[0]
                 == 0x20}
@@ -613,8 +616,8 @@ def thunk_reserve(pe) -> tuple[int, int]:
     return lo, lo + thunk_span(blob)[2]
 
 
-def load_members(mapfile: MapFile, base_dir: Path,
-                 lib_dirs: list[Path]) -> dict[str, list[Member]]:
+def load_members(mapfile: MapFile, base_dir: Path, lib_dirs: list[Path],
+                 spelled=str) -> dict[str, list[Member]]:
     """{owner label: [Member]} for every object the map names and a COFF can
     be found for. Import-library members are not COFF objects and are absent."""
     out: dict[str, list[Member]] = {}
@@ -633,7 +636,7 @@ def load_members(mapfile: MapFile, base_dir: Path,
             if not lib:
                 path = base_dir / name
                 if path.is_file():
-                    out[label] = [Member(label, Obj(path))]
+                    out[label] = [Member(label, Obj(path), spelled)]
                 continue
             key = lib.lower()
             if key not in archives:
