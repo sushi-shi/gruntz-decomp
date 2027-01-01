@@ -493,7 +493,7 @@ fit the narrow one. Drop them:
 | `CPlay::EnterMode` | `EnterGame(int)`, which does not fit the wide slot either |
 | `CGruntzStatusBar::HitTestItems` | `GetItemUnderMouse`; `GetItemByPoint` stays |
 | `CGruntzStatusBar::FinishResourcePlacement` | `OnPlacedItem`, `OnItemDrop` |
-| `CVoiceMgr::BuildVoiceGroups` | a protected `BuildVoiceGroups`; it is `AddSetLists` |
+| `CVoiceMgr::BuildVoiceGroups` | a protected `BuildVoiceGroups`; `AddSetLists` is likely |
 | `CMultiPlayer::GetNetFrameExtents` | `GetFirstAndLastNetFrame`, which excludes `MakeExplosion`; our name keeps fitting |
 
 ## How sure the list is
