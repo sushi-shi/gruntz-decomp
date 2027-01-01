@@ -1,0 +1,9 @@
+list	key	verdict	note
+globals	0x00253c70	ok	u32 now, no reader casts it
+globals	0x00253c74	ok	u32 now, no reader casts it in GameApp.cpp; LevelPreview.cpp and SplashState.cpp can drop their casts
+globals	0x00253c78	ok	u32 now
+globals	0x00253c7c	ok	u32 now
+globals	0x00253c80	ok	u32 now, as the countdown it reloads
+names	method:CGameApp::InitDefault	rename:Init	jump table: ?Init@CGameApp@@UAEHPAXPBD@Z fits 0x80d20 (0.22%); with the same types, HANDLE and LPCSTR, ?Init@CGruntzApp@@UAEHPAXPBD1PADKHH@Z fits 0x80930 (0.27%); three overloads side by side in the vtable; proven
+names	method:CGameApp::InitInstance	rename:Init	the third overload of Init: slot 1 stands beside the two proven ones, where cl 5.0 groups overloads; inferred
+names	method:CGameWnd::Destroy	rename:Term	CGruntzWnd::Term (proven, 0x94750) is the override-like twin that calls it, and Init, its counterpart, is proven; inferred

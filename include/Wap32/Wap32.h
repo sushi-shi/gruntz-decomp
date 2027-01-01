@@ -134,7 +134,7 @@ public:
         return m_frameGate;
     }
 
-    void SpinWaitForMs(i32 ms);
+    void SpinWaitForMs(u32 ms);
     void SetFrameRate(i32 fps);
     b32 TrySetFrameRate(i32 fps);
 
@@ -147,10 +147,10 @@ public:
 
     i32 m_targetFps;
 
-    i32 m_fpsSampleFrameCount;
+    u32 m_fpsSampleFrameCount;
 
-    i32 m_fpsSampleStartMs;
-    i32 m_frameBudgetMs;
+    u32 m_fpsSampleStartMs;
+    u32 m_frameBudgetMs;
 };
 
 GZ_ENUM_FLAGS_BEGIN(GameWindowFlags, i32)

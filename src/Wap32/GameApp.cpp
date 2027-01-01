@@ -13,15 +13,15 @@
 DATA(0x00253c6c)
 i32 g_gameAppInstanceCount = 0;
 DATA(0x00253c70)
-i32 g_gameAppNowMs = 0;
+u32 g_gameAppNowMs = 0;
 DATA(0x00253c74)
-i32 g_gameAppFrameDeltaMs = 0;
+u32 g_gameAppFrameDeltaMs = 0;
 DATA(0x00253c78)
-i32 g_framePacingEpochMs = 0;
+u32 g_framePacingEpochMs = 0;
 DATA(0x00253c7c)
-i32 g_gameAppTimerRemainingMs = 0;
+u32 g_gameAppTimerRemainingMs = 0;
 DATA(0x00253c80)
-i32 g_gameAppTimerPeriodMs = 0;
+u32 g_gameAppTimerPeriodMs = 0;
 
 RVA(0x0013d590, 0x3c)
 CGameApp::CGameApp() {
@@ -304,18 +304,18 @@ void CGameApp::FreeGameManager() {
 }
 
 RVA(0x0013dcb0, 0x57)
-void CGameApp::ReportError(WPARAM wParam, LPARAM lParam) {
-    if (m_errorReported != false) {
+void CGameApp::ReportError(WPARAM errorCode, LPARAM errorDetail) {
+    if (m_errorReported) {
         return;
     }
     CGameWnd* wnd = m_gameWnd;
     m_errorReported = true;
-    if (wnd != NULL && wnd->m_closeGuard == false) {
+    if (wnd != NULL && !wnd->m_closeGuard) {
         PostMessageA(wnd->GetHwnd(), WM_CLOSE, 0, 0);
     }
     m_running = false;
-    m_errorCode = wParam;
-    m_errorDetail = lParam;
+    m_errorCode = errorCode;
+    m_errorDetail = errorDetail;
 }
 
 RVA(0x0013dd10, 0x35)
@@ -358,33 +358,30 @@ void CGameMgr::Term() {
 RVA(0x0013ddc0, 0xaa)
 b32 CGameMgr::OnUpdate() {
     u32 now = timeGetTime();
-    u32 delta = now - static_cast<u32>(g_gameAppNowMs);
+    u32 delta = now - g_gameAppNowMs;
     g_gameAppNowMs = now;
     g_gameAppFrameDeltaMs = delta;
-    u32 timerRemainingMs = static_cast<u32>(g_gameAppTimerRemainingMs);
-    if (timerRemainingMs == 0) {
+    if (g_gameAppTimerRemainingMs == 0) {
         g_gameAppTimerRemainingMs = g_gameAppTimerPeriodMs;
-    } else if (delta >= timerRemainingMs) {
+    } else if (delta >= g_gameAppTimerRemainingMs) {
         g_gameAppTimerRemainingMs = 0;
     } else {
-        g_gameAppTimerRemainingMs = timerRemainingMs - delta;
+        g_gameAppTimerRemainingMs -= delta;
     }
 
     if (m_targetFps > 0) {
-        if (static_cast<u32>(g_framePacingEpochMs) > 0) {
-            u32 elapsed = timeGetTime() - static_cast<u32>(g_framePacingEpochMs);
-            if (elapsed < static_cast<u32>(m_frameBudgetMs)) {
+        if (g_framePacingEpochMs > 0) {
+            u32 elapsed = timeGetTime() - g_framePacingEpochMs;
+            if (elapsed < m_frameBudgetMs) {
                 SpinWaitForMs(m_frameBudgetMs - elapsed);
             }
         }
         g_framePacingEpochMs = timeGetTime();
     }
 
-    u32 count = m_fpsSampleFrameCount + 1;
-    m_fpsSampleFrameCount = count;
-    if (static_cast<u32>(g_gameAppNowMs) - static_cast<u32>(m_fpsSampleStartMs)
-        >= GAMEAPP_FPS_SAMPLE_INTERVAL_MS) {
-        m_fps = count / GAMEAPP_FPS_SAMPLE_SECONDS;
+    m_fpsSampleFrameCount++;
+    if (g_gameAppNowMs - m_fpsSampleStartMs >= GAMEAPP_FPS_SAMPLE_INTERVAL_MS) {
+        m_fps = m_fpsSampleFrameCount / GAMEAPP_FPS_SAMPLE_SECONDS;
         ResetFpsSampleWindow(false);
     }
     return true;
@@ -407,13 +404,11 @@ void CGameMgr::ResetFrameTiming() {
 }
 
 RVA(0x0013dec0, 0x20)
-void CGameMgr::SpinWaitForMs(i32 ms) {
+void CGameMgr::SpinWaitForMs(u32 ms) {
     u32 now = timeGetTime();
-    u32 end = now + static_cast<u32>(ms);
-    if (now <= end) {
-        do {
-            now = timeGetTime();
-        } while (now <= end);
+    u32 end = now + ms;
+    while (now <= end) {
+        now = timeGetTime();
     }
 }
 
