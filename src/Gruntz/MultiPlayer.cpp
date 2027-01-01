@@ -27,10 +27,10 @@
 #include <string.h>
 
 DATA(0x0024b6a0)
-char g_sequenceScratch[0x10];
+char g_advanceNum[0x10];
 
 DATA(0x0024b6b0)
-char g_sequenceListBuffer[0x40];
+char g_advanceListBuffer[0x40];
 
 RVA(0x000c0b10, 0x72)
 i32 CMultiPlayer::Init(CMulti* owner, CPlayerSlot* player, i32 state) {
@@ -157,16 +157,16 @@ i32 CMultiPlayer::ProcessPacket(i32 playerId, char* packet, i32 packetSize) {
 
     RecordPeerWindowBase(windowBase);
     if (opcode & 0x10) {
-        AddSequence(PeerReceivedAhead(), windowBase + 2);
+        AddAdvance(PeerReceivedAhead(), windowBase + 2);
     } else if (opcode & 0x20) {
-        AddSequence(PeerReceivedAhead(), windowBase + 3);
+        AddAdvance(PeerReceivedAhead(), windowBase + 3);
     }
-    RemoveSequence(PeerReceivedAhead(), windowBase + 1);
+    RemoveAdvance(PeerReceivedAhead(), windowBase + 1);
 
     if (HasReceivedThrough(sequence)) {
         return 1;
     }
-    if (ContainsSequence(ReceivedAhead(), sequence)) {
+    if (IsAdvance(ReceivedAhead(), sequence)) {
         return 1;
     }
     RecordReceivedSequence(sequence);
@@ -185,14 +185,14 @@ i32 CMultiPlayer::ProcessPacket(i32 playerId, char* packet, i32 packetSize) {
 RVA(0x000c0f10, 0x6e)
 void CMultiPlayer::RecordReceivedSequence(i32 sequence) {
     if (m_contiguousSequence + 1 == sequence) {
-        RemoveSequence(ReceivedAhead(), m_contiguousSequence);
+        RemoveAdvance(ReceivedAhead(), m_contiguousSequence);
         m_contiguousSequence++;
-        while (ContainsSequence(ReceivedAhead(), m_contiguousSequence + 1)) {
+        while (IsAdvance(ReceivedAhead(), m_contiguousSequence + 1)) {
             m_contiguousSequence++;
-            RemoveSequence(ReceivedAhead(), m_contiguousSequence);
+            RemoveAdvance(ReceivedAhead(), m_contiguousSequence);
         }
     } else {
-        AddSequence(ReceivedAhead(), sequence);
+        AddAdvance(ReceivedAhead(), sequence);
     }
 }
 
@@ -204,7 +204,7 @@ void CMultiPlayer::RecordPeerWindowBase(i32 sequence) {
 }
 
 RVA(0x000c0fd0, 0x24)
-i32 CMultiPlayer::ContainsSequence(i32* sequences, i32 sequence) {
+i32 CMultiPlayer::IsAdvance(i32* sequences, i32 sequence) {
     for (i32 i = 0; i < 3; i++) {
         if (sequence == sequences[i]) {
             return 1;
@@ -214,8 +214,8 @@ i32 CMultiPlayer::ContainsSequence(i32* sequences, i32 sequence) {
 }
 
 RVA(0x000c1010, 0x32)
-void CMultiPlayer::AddSequence(i32* sequences, i32 sequence) {
-    if (ContainsSequence(sequences, sequence)) {
+void CMultiPlayer::AddAdvance(i32* sequences, i32 sequence) {
+    if (IsAdvance(sequences, sequence)) {
         return;
     }
     for (i32 i = 0; i < 3; i++) {
@@ -227,7 +227,7 @@ void CMultiPlayer::AddSequence(i32* sequences, i32 sequence) {
 }
 
 RVA(0x000c1060, 0x29)
-void CMultiPlayer::RemoveSequence(i32* sequences, i32 sequence) {
+void CMultiPlayer::RemoveAdvance(i32* sequences, i32 sequence) {
     for (i32 i = 0; i < 3; i++) {
         if (sequence == sequences[i]) {
             sequences[i] = -1;
@@ -237,7 +237,7 @@ void CMultiPlayer::RemoveSequence(i32* sequences, i32 sequence) {
 }
 
 RVA(0x000c10a0, 0x12)
-void CMultiPlayer::ClearSequenceSet(i32* sequences) {
+void CMultiPlayer::ClearAdvance(i32* sequences) {
 
     for (i32 i = 0; i < 3; i++) {
         sequences[i] = -1;
@@ -248,14 +248,14 @@ void CMultiPlayer::ClearSequenceSet(i32* sequences) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000c10d0, 0x7c)
 char* __stdcall SequenceSetToString(i32* sequences) {
-    g_sequenceListBuffer[0] = 0;
+    g_advanceListBuffer[0] = 0;
     for (i32 i = 0; i < 3; i++) {
         if (sequences[i] != -1) {
-            wsprintfA(g_sequenceScratch, "%d,", sequences[i]);
-            strcat(g_sequenceListBuffer, g_sequenceScratch);
+            wsprintfA(g_advanceNum, "%d,", sequences[i]);
+            strcat(g_advanceListBuffer, g_advanceNum);
         }
     }
-    return g_sequenceListBuffer;
+    return g_advanceListBuffer;
 }
 
 RVA(0x000c1170, 0x26)

@@ -8,8 +8,8 @@ inline void ResetNetCmdSlotCommandWindow(CMultiPlayer* slot) {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         slot->m_drainAckFlags[i] = 0;
     }
-    slot->ClearSequenceSet(slot->ReceivedAhead());
-    slot->ClearSequenceSet(slot->PeerReceivedAhead());
+    slot->ClearAdvance(slot->ReceivedAhead());
+    slot->ClearAdvance(slot->PeerReceivedAhead());
 }
 
 #endif // GRUNTZ_NET_MULTIPLAYERINLINE_H

@@ -52,7 +52,7 @@ i32 CNetProviderNode::MatchesUnclassifiedProvider() {
 }
 
 RVA(0x001795a0, 0xdb)
-i32 CNetSessionListNode::Initialize(LPCDPSESSIONDESC2 sessionDesc) {
+i32 CSession::Initialize(LPCDPSESSIONDESC2 sessionDesc) {
     if (!sessionDesc) {
         return 0;
     }
@@ -72,22 +72,17 @@ i32 CNetSessionListNode::Initialize(LPCDPSESSIONDESC2 sessionDesc) {
 }
 
 RVA(0x00179680, 0x3a)
-void CNetSessionListNode::FreeSessionStrings() {
+void CSession::FreeSessionStrings() {
     SAFE_DELETE_ARRAY(m_sessionDesc.lpszSessionNameA);
     SAFE_DELETE_ARRAY(m_sessionDesc.lpszPasswordA);
     m_sessionDesc.dwSize = 0;
 }
 
 RVA(0x001796c0, 0x3f)
-i32 CNetPlayerNode::Initialize(
-    DPID playerId,
-    const char* shortName,
-    const char* longName,
-    DWORD flags
-) {
+i32 CPlayer::Initialize(DPID playerId, const char* shortName, const char* longName, DWORD flags) {
     m_playerId = playerId;
-    m_shortName = shortName;
-    m_longName = longName;
+    m_friendlyName = shortName;
+    m_formalName = longName;
     m_flags = flags;
     m_ownedBufferA = NULL;
     m_reserved1c = 0;

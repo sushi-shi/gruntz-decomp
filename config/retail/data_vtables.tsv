@@ -222,8 +222,8 @@ rva	size	name	kind	note
 0x1f051c	0x4	??_7?$zSymTab@VCSymTabItem@CButeMgr@@@@6B@	primary	typed Bute item table specialization
 0x1f051c	0x4	??_7?$zSymTab@VCSymTabItem@CButeMgr@@@@6BzErrHandling@@@	secondary	primary-base alias for typed Bute item table
 0x1f0748	0x14	??_7CNetProviderNode@@6B@	primary	DirectPlay provider node
-0x1f0760	0x14	??_7CNetSessionListNode@@6B@	primary	DirectPlay session listing
-0x1f0778	0x14	??_7CNetPlayerNode@@6B@	primary	DirectPlay player node
+0x1f0760	0x14	??_7CSession@@6B@	primary	DirectPlay session listing
+0x1f0778	0x14	??_7CPlayer@@6B@	primary	DirectPlay player node
 0x1f0790	0x14	??_7?$CArray@PAVCFader@@PAV1@@@6B@	primary	MFC CArray instantiation
 0x1f07a8	0x14	??_7CFader@@6B@	primary	
 0x1f07c0	0x14	??_7CFaderMesh@@6B@	primary	

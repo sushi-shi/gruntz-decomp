@@ -31,8 +31,8 @@ struct NetGruntRecMsg {
 };
 #pragma pack(pop)
 
-extern char g_lobbyRecvBuf[NET_RECEIVE_BUFFER_BYTES];
-extern NetCmdSendMsg g_netCmdSendMsg;
-extern NetGruntRecMsg g_netGruntRecMsg;
+extern char g_gameRecvBuf[NET_RECEIVE_BUFFER_BYTES];
+extern NetCmdSendMsg g_sendNormalMsg;
+extern NetGruntRecMsg g_sendDropMsg;
 
 #endif // GRUNTZ_NET_MULTIPLAYER_H

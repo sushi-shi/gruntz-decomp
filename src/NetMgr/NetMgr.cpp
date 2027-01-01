@@ -347,12 +347,12 @@ NetEnumSessionCallback(
 
 // @early-stop
 RVA(0x001786d0, 0x77)
-CNetSessionListNode* CNetMgr::AddSessionListing(LPCDPSESSIONDESC2 sessionDesc) {
+CSession* CNetMgr::AddSessionListing(LPCDPSESSIONDESC2 sessionDesc) {
     if (sessionDesc == NULL) {
         return NULL;
     }
 
-    CNetSessionListNode* node = new CNetSessionListNode();
+    CSession* node = new CSession();
 
     if (node->Initialize(sessionDesc) == 0) {
         delete node;
@@ -369,7 +369,7 @@ void CNetMgr::ClearSessionListings() {
     POSITION pos = m_sessionListings.GetHeadPosition();
     while (pos != NULL) {
 
-        delete static_cast<CNetSessionListNode*>(m_sessionListings.GetNext(pos));
+        delete static_cast<CSession*>(m_sessionListings.GetNext(pos));
     }
     m_sessionListings.RemoveAll();
     m_sessionCursor = NULL;
@@ -393,7 +393,7 @@ void CNetMgr::PopulateSessionList(HWND hList) {
 
     ListBox_ResetContent(hList);
 
-    CNetSessionListNode* listing = GetFirstSession();
+    CSession* listing = GetFirstSession();
 
     while (listing != NULL) {
         MsgParam name;
@@ -437,7 +437,7 @@ i32 CNetMgr::ReadSessionSelection(HWND hList) {
     }
 
     // API-forced: the list box keeps the node pointer as its item data.
-    m_selectedSession = reinterpret_cast<CNetSessionListNode*>(itemData);
+    m_selectedSession = reinterpret_cast<CSession*>(itemData);
     return itemData;
 }
 
@@ -453,7 +453,7 @@ i32 CNetMgr::ReadSessionSelection(HWND hList) {
 
 
 RVA(0x001788a0, 0x13c)
-CNetSessionListNode*
+CSession*
 CNetMgr::CreateSession(
     i32 maxPlayers,
     char* sessionName,
@@ -499,16 +499,16 @@ CNetMgr::CreateSession(
     }
     // byte-forced: the session description is variable length - the record and
     // then the strings it points into - so bytes are the allocation unit.
-    CNetSessionListNode* listing =
+    CSession* listing =
         AddSessionListing(reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes));
     delete[] descriptionBytes;
     return listing;
 }
 
 RVA(0x001789e0, 0x59)
-CNetPlayerNode*
+CPlayer*
 CNetMgr::JoinSessionAndCreatePlayer(
-    CNetSessionListNode* session,
+    CSession* session,
     const char* shortName,
     const char* longName,
     HANDLE eventHandle
@@ -547,7 +547,7 @@ i32 CNetMgr::EnumerateAllPlayers() {
 
 
 RVA(0x00178a80, 0x73)
-i32 CNetMgr::EnumerateSessionPlayers(CNetSessionListNode* session, DWORD flags) {
+i32 CNetMgr::EnumerateSessionPlayers(CSession* session, DWORD flags) {
     ClearPlayers();
 
 
@@ -594,9 +594,9 @@ BOOL __stdcall NetEnumPlayerCallback(
 
 
 RVA(0x00178b30, 0x140)
-CNetPlayerNode*
+CPlayer*
 CNetMgr::AddPlayer(DPID playerId, const char* shortName, const char* longName, DWORD flags) {
-    CNetPlayerNode* node = new CNetPlayerNode();
+    CPlayer* node = new CPlayer();
 
     if (node->Initialize(playerId, shortName, longName, flags) == 0) {
         delete node;
@@ -625,7 +625,7 @@ void CNetMgr::ClearPlayers() {
     POSITION pos = m_players.GetHeadPosition();
     while (pos != NULL) {
 
-        delete static_cast<CNetPlayerNode*>(m_players.GetNext(pos));
+        delete static_cast<CPlayer*>(m_players.GetNext(pos));
     }
     m_players.RemoveAll();
     m_playerCursor = NULL;
@@ -644,7 +644,7 @@ void CNetMgr::ClearPlayers() {
 
 
 RVA(0x00178cb0, 0x8b)
-CNetPlayerNode*
+CPlayer*
 CNetMgr::CreatePlayer(const char* shortName, const char* longName, HANDLE eventHandle) {
     DPID playerId;
     DPNAME name;
@@ -687,13 +687,13 @@ void CNetMgr::PopulatePlayerList(HWND hList) {
 
     ListBox_ResetContent(hList);
 
-    CNetPlayerNode* player = GetFirstPlayer();
+    CPlayer* player = GetFirstPlayer();
 
     while (player != NULL) {
         MsgParam name;
         i32 itemIndex = ListBox_AddString(
             hList,
-            (name.m_str = static_cast<const char*>(player->ShortName()), name.m_lparam)
+            (name.m_str = static_cast<const char*>(player->GetFriendlyName()), name.m_lparam)
         );
         if (itemIndex != LB_ERR) {
             MsgParam cookie;
@@ -708,7 +708,7 @@ void CNetMgr::PopulatePlayerList(HWND hList) {
 }
 
 RVA(0x00178e20, 0x33)
-i32 CNetMgr::RemovePlayer(CNetPlayerNode* player) {
+i32 CNetMgr::RemovePlayer(CPlayer* player) {
     if (player == NULL) {
         return 0;
     }
@@ -725,7 +725,7 @@ i32 CNetMgr::RemovePlayer(CNetPlayerNode* player) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00178e60, 0x23)
 i32 CNetMgr::RemovePlayerById(DPID playerId) {
-    CNetPlayerNode* player = GetPlayerNodeData(playerId);
+    CPlayer* player = GetPlayerNodeData(playerId);
     if (player != NULL) {
         return RemovePlayer(player);
     }
@@ -733,10 +733,10 @@ i32 CNetMgr::RemovePlayerById(DPID playerId) {
 }
 
 RVA(0x00178e90, 0x20)
-CNetPlayerNode* CNetMgr::FindPlayerById(DPID playerId) {
+CPlayer* CNetMgr::FindPlayerById(DPID playerId) {
     POSITION pos = m_players.GetHeadPosition();
     while (pos != NULL) {
-        CNetPlayerNode* entry = static_cast<CNetPlayerNode*>(m_players.GetNext(pos));
+        CPlayer* entry = static_cast<CPlayer*>(m_players.GetNext(pos));
         if (entry->GetPlayerId() == playerId) {
             return entry;
         }
@@ -745,21 +745,21 @@ CNetPlayerNode* CNetMgr::FindPlayerById(DPID playerId) {
 }
 
 RVA(0x00178eb0, 0x3f)
-CNetPlayerNode* CNetMgr::GetPlayerNodeData(DPID playerId) {
-    CNetPlayerNode* player = NULL;
+CPlayer* CNetMgr::GetPlayerNodeData(DPID playerId) {
+    CPlayer* player = NULL;
     DWORD dataSize = 4;
     i32 hr = m_directPlay->GetPlayerData(playerId, &player, &dataSize, DPGET_LOCAL);
     return hr ? NULL : player;
 }
 
-static inline DPID PlayerIdOf(CNetPlayerNode* player) {
+static inline DPID PlayerIdOf(CPlayer* player) {
     return player ? player->GetPlayerId() : 0;
 }
 
 RVA(0x00178ef0, 0x5c)
 i32 CNetMgr::Send(
-    CNetPlayerNode* sender,
-    CNetPlayerNode* recipient,
+    CPlayer* sender,
+    CPlayer* recipient,
     DWORD flags,
     void* message,
     DWORD messageSize
@@ -823,8 +823,8 @@ i32 CNetMgr::SendById(
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00179010, 0x78)
 i32 CNetMgr::Receive(
-    CNetPlayerNode* sender,
-    CNetPlayerNode* recipient,
+    CPlayer* sender,
+    CPlayer* recipient,
     DWORD flags,
     void* message,
     LPDWORD messageSize
@@ -840,7 +840,7 @@ i32 CNetMgr::Receive(
 
 RVA(0x00179090, 0x4c)
 i32 CNetMgr::BroadcastFrom(
-    CNetPlayerNode* sender,
+    CPlayer* sender,
     DWORD flags,
     void* message,
     DWORD messageSize
@@ -856,7 +856,7 @@ i32 CNetMgr::BroadcastFrom(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001790e0, 0x4f)
-i32 CNetMgr::RemoveSessionListing(CNetSessionListNode* node) {
+i32 CNetMgr::RemoveSessionListing(CSession* node) {
     if (node == NULL) {
         return 0;
     }
@@ -891,7 +891,7 @@ i32 CNetMgr::GetCaps(LPDPCAPS caps, DWORD flags) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00179190, 0x84)
-i32 CNetMgr::GetPlayerCaps(CNetPlayerNode* player, LPDPCAPS caps, DWORD flags) {
+i32 CNetMgr::GetPlayerCaps(CPlayer* player, LPDPCAPS caps, DWORD flags) {
     if (!player) {
         return 0;
     }
@@ -992,17 +992,17 @@ CNetProviderNode::~CNetProviderNode() {
     m_listPosition = NULL;
 }
 
-RVA_COMPGEN(0x00179390, 0x1e, ??_GCNetSessionListNode@@UAEPAXI@Z)
+RVA_COMPGEN(0x00179390, 0x1e, ??_GCSession@@UAEPAXI@Z)
 
 RVA(0x001793b0, 0x46)
-CNetSessionListNode::~CNetSessionListNode() {
+CSession::~CSession() {
     FreeSessionStrings();
 }
 
-RVA_COMPGEN(0x00179400, 0x1e, ??_GCNetPlayerNode@@UAEPAXI@Z)
+RVA_COMPGEN(0x00179400, 0x1e, ??_GCPlayer@@UAEPAXI@Z)
 
 RVA(0x00179420, 0x8a)
-CNetPlayerNode::~CNetPlayerNode() {
+CPlayer::~CPlayer() {
     m_playerId = 0;
     m_listPosition = NULL;
     if (m_ownedBufferA) {

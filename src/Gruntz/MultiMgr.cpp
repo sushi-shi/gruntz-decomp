@@ -26,11 +26,11 @@
 #include <string.h>
 
 DATA(0x00249858)
-char g_lobbyRecvBuf[NET_RECEIVE_BUFFER_BYTES];
+char g_gameRecvBuf[NET_RECEIVE_BUFFER_BYTES];
 DATA(0x0024a058)
-NetCmdSendMsg g_netCmdSendMsg;
+NetCmdSendMsg g_sendNormalMsg;
 DATA(0x0024a8a8)
-NetGruntRecMsg g_netGruntRecMsg;
+NetGruntRecMsg g_sendDropMsg;
 
 RVA_DYNINIT(0x000beef0, 0xa, s_freeList)
 RVA_DYNINIT(0x000bef10, 0xd, s_freeList)
@@ -56,7 +56,7 @@ i32 CMultiMgr::Init(CGruntzMgr* mgr, CMulti* owner, CNetMgr* netMgr) {
     m_owner = owner;
     m_netMgr = netMgr;
     Reset();
-    m_commandPeriod = owner->m_commandDelay;
+    m_commandPeriod = owner->m_cmdDelay;
     return 1;
 }
 
@@ -82,8 +82,8 @@ void CMultiMgr::Term() {
         slot->m_owner = NULL;
         slot->ClearRecords();
         slot->Clear();
-        slot->ClearSequenceSet(slot->ReceivedAhead());
-        slot->ClearSequenceSet(slot->PeerReceivedAhead());
+        slot->ClearAdvance(slot->ReceivedAhead());
+        slot->ClearAdvance(slot->PeerReceivedAhead());
     }
     for (i32 j = 0; j < 0x80; j++) {
         m_commandByTick[j] = NULL;
@@ -179,7 +179,7 @@ void CMultiMgr::BuildGruntzCrcInfo() {
             info += szLine;
         }
     }
-    m_owner->ShowNetworkMessage(static_cast<const char*>(info), 0);
+    m_owner->DisplayError(static_cast<const char*>(info), 0);
 }
 
 RVA(0x000bf530, 0x3b)
@@ -212,18 +212,18 @@ i32 CMultiMgr::ReceiveMessages(unsigned long elapsedMs) {
     i32 availableCount = m_netMgr->GetMessageCount(m_localPlayer);
 
     DPID senderId = 0;
-    DWORD messageSize = sizeof(g_lobbyRecvBuf);
+    DWORD messageSize = sizeof(g_gameRecvBuf);
     i32 received = 0;
     while (status == 0 && availableCount > 0 && m_owner->m_pollAbort == false) {
-        messageSize = sizeof(g_lobbyRecvBuf);
-        status = m_netMgr->ReceiveMessage(&senderId, m_localPlayer, g_lobbyRecvBuf, &messageSize);
+        messageSize = sizeof(g_gameRecvBuf);
+        status = m_netMgr->ReceiveMessage(&senderId, m_localPlayer, g_gameRecvBuf, &messageSize);
         if (status == 0) {
             availableCount--;
             received++;
             if (senderId != m_localPlayer->GetPlayerId()) {
 
                 CNetWireMsg wire;
-                wire.m_bytes = g_lobbyRecvBuf;
+                wire.m_bytes = g_gameRecvBuf;
                 Dispatch(senderId, wire.m_prefix, messageSize);
             }
         }
@@ -275,7 +275,7 @@ i32 CMultiMgr::DispatchSystemMessage(LPDPMSG_GENERIC message, i32 messageSize) {
             wire.m_system = message;
             if (wire.m_playerDestroyed->dwPlayerType == DPPLAYERTYPE_PLAYER) {
                 i32 playerId = wire.m_playerDestroyed->dpId;
-                m_owner->OnPlayerLeft(playerId);
+                m_owner->RemovePlayer(playerId);
                 m_owner->ResetPlayerCommands(playerId);
                 return 1;
             }
@@ -321,8 +321,8 @@ i32 CMultiMgr::SendMessages() {
             static_cast<i32>(payload - recordBytes.m_chars - offsetof(GruntRec, m_payload));
         m_batchBuilt = true;
     }
-    i32 sentCount = SendPendingRecords();
-    sentCount += RelayDrainingRecords();
+    i32 sentCount = SendNormalMessages();
+    sentCount += SendDropMessages();
     return sentCount;
 }
 
@@ -330,7 +330,7 @@ RVA(0x000bfb20, 0x1)
 static void NoopSync(CGruntzCommand*) {}
 
 RVA(0x000bfb40, 0xe2)
-i32 CMultiMgr::RelayDrainingRecords() {
+i32 CMultiMgr::SendDropMessages() {
     i32 count = 0;
     CMultiPlayer* source = m_slots;
     for (i32 sourceIndex = 0; sourceIndex < 4; sourceIndex++, source++) {
@@ -350,7 +350,7 @@ i32 CMultiMgr::RelayDrainingRecords() {
                             if (sequence == lastSequence) {
                                 flags = 3;
                             }
-                            if (SendGruntRecord(
+                            if (SendDropMessage(
                                     sequence,
                                     record,
                                     flags,
@@ -370,7 +370,7 @@ i32 CMultiMgr::RelayDrainingRecords() {
 }
 
 RVA(0x000bfc70, 0x9c)
-i32 CMultiMgr::SendGruntRecord(
+i32 CMultiMgr::SendDropMessage(
     i32 sequence,
     GruntRec* record,
     u8 flags,
@@ -383,25 +383,25 @@ i32 CMultiMgr::SendGruntRecord(
     if (sequence < 0) {
         return 1;
     }
-    g_netGruntRecMsg.m_flags = flags;
-    g_netGruntRecMsg.m_sequence = sequence;
-    g_netGruntRecMsg.m_slot = static_cast<unsigned char>(sourceSlot);
-    g_netGruntRecMsg.m_checksum = record->m_checksum;
-    g_netGruntRecMsg.m_entryCount = record->m_entryCount;
-    memcpy(g_netGruntRecMsg.m_payload, record->m_payload, record->m_payloadLength);
+    g_sendDropMsg.m_flags = flags;
+    g_sendDropMsg.m_sequence = sequence;
+    g_sendDropMsg.m_slot = static_cast<unsigned char>(sourceSlot);
+    g_sendDropMsg.m_checksum = record->m_checksum;
+    g_sendDropMsg.m_entryCount = record->m_entryCount;
+    memcpy(g_sendDropMsg.m_payload, record->m_payload, record->m_payloadLength);
 
     i32 result = m_netMgr->SendById(
         m_localPlayer->GetPlayerId(),
         recipientId,
         0,
-        &g_netGruntRecMsg,
+        &g_sendDropMsg,
         record->m_payloadLength + offsetof(NetGruntRecMsg, m_payload)
     );
     return result == 0;
 }
 
 RVA(0x000bfd40, 0x116)
-i32 CMultiMgr::SendPendingRecords() {
+i32 CMultiMgr::SendNormalMessages() {
     i32 count = 0;
     CMultiPlayer* slot = m_slots;
     i32 slotsRemaining = 4;
@@ -409,35 +409,35 @@ i32 CMultiMgr::SendPendingRecords() {
         if (slot && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() == false) {
             i32 candidateSequence = m_sequence + 2;
             if (m_batchBuilt == false && (m_commandTick + 1) % m_commandPeriod == 0) {
-                if (SendRecord(slot, candidateSequence)) {
+                if (SendNormalMessage(slot, candidateSequence)) {
                     count++;
                 }
             }
             candidateSequence = m_sequence + 1;
             if (slot->m_peerWindowBase < candidateSequence
-                && slot->ContainsSequence(slot->PeerReceivedAhead(), candidateSequence) == 0) {
-                if (SendRecord(slot, candidateSequence)) {
+                && slot->IsAdvance(slot->PeerReceivedAhead(), candidateSequence) == 0) {
+                if (SendNormalMessage(slot, candidateSequence)) {
                     count++;
                 }
             }
             candidateSequence = m_sequence;
             if (slot->m_peerWindowBase < candidateSequence
-                && slot->ContainsSequence(slot->PeerReceivedAhead(), candidateSequence) == 0) {
-                if (SendRecord(slot, candidateSequence)) {
+                && slot->IsAdvance(slot->PeerReceivedAhead(), candidateSequence) == 0) {
+                if (SendNormalMessage(slot, candidateSequence)) {
                     count++;
                 }
             }
             candidateSequence = m_sequence - 1;
             if (slot->m_peerWindowBase < candidateSequence
-                && slot->ContainsSequence(slot->PeerReceivedAhead(), candidateSequence) == 0) {
-                if (SendRecord(slot, candidateSequence)) {
+                && slot->IsAdvance(slot->PeerReceivedAhead(), candidateSequence) == 0) {
+                if (SendNormalMessage(slot, candidateSequence)) {
                     count++;
                 }
             }
             candidateSequence = m_sequence - 2;
             if (slot->m_peerWindowBase < candidateSequence
-                && slot->ContainsSequence(slot->PeerReceivedAhead(), candidateSequence) == 0) {
-                if (SendRecord(slot, candidateSequence)) {
+                && slot->IsAdvance(slot->PeerReceivedAhead(), candidateSequence) == 0) {
+                if (SendNormalMessage(slot, candidateSequence)) {
                     count++;
                 }
             }
@@ -448,7 +448,7 @@ i32 CMultiMgr::SendPendingRecords() {
 }
 
 RVA(0x000bfeb0, 0xfa)
-i32 CMultiMgr::SendRecord(CMultiPlayer* slot, i32 sequence) {
+i32 CMultiMgr::SendNormalMessage(CMultiPlayer* slot, i32 sequence) {
     if (!slot) {
         return 0;
     }
@@ -457,25 +457,25 @@ i32 CMultiMgr::SendRecord(CMultiPlayer* slot, i32 sequence) {
     }
     unsigned char flags = 0;
     i32 baseSeq = slot->GetContiguousSequence();
-    if (slot->ContainsSequence(slot->ReceivedAhead(), baseSeq + 2)) {
+    if (slot->IsAdvance(slot->ReceivedAhead(), baseSeq + 2)) {
         flags = 0x10;
     }
-    if (slot->ContainsSequence(slot->ReceivedAhead(), baseSeq + 3)) {
+    if (slot->IsAdvance(slot->ReceivedAhead(), baseSeq + 3)) {
         flags |= 0x20;
     }
     GruntRec* entry = &m_commandRecords[sequence % 0x80];
-    g_netCmdSendMsg.m_flags = flags;
-    g_netCmdSendMsg.m_sequence = sequence;
-    g_netCmdSendMsg.m_windowBase = slot->GetContiguousSequence();
-    g_netCmdSendMsg.m_checksum = entry->m_checksum;
-    g_netCmdSendMsg.m_entryCount = entry->m_entryCount;
-    memcpy(g_netCmdSendMsg.m_payload, entry->m_payload, entry->m_payloadLength);
+    g_sendNormalMsg.m_flags = flags;
+    g_sendNormalMsg.m_sequence = sequence;
+    g_sendNormalMsg.m_windowBase = slot->GetContiguousSequence();
+    g_sendNormalMsg.m_checksum = entry->m_checksum;
+    g_sendNormalMsg.m_entryCount = entry->m_entryCount;
+    memcpy(g_sendNormalMsg.m_payload, entry->m_payload, entry->m_payloadLength);
 
     i32 status = m_netMgr->SendById(
         m_localPlayer->GetPlayerId(),
         slot->GetPlayer()->GetNetworkPlayerId(),
         0,
-        &g_netCmdSendMsg,
+        &g_sendNormalMsg,
         entry->m_payloadLength + offsetof(NetCmdSendMsg, m_payload)
     );
     return status == 0;
@@ -495,7 +495,7 @@ CMultiPlayer* CMultiMgr::AddPlayer(i32 index, i32 state) {
 }
 
 RVA(0x000c0070, 0x15)
-void CMultiMgr::ResetLatencies() {
+void CMultiMgr::KeepEveryoneAlive() {
     for (i32 i = 0; i < 4; i++) {
         m_slots[i].m_latency = 0;
     }
@@ -659,7 +659,7 @@ CGruntzCommand* CMultiMgr::GetCommandAtTick(i32 commandTick) {
 }
 
 RVA(0x000c0460, 0x2e)
-CMultiPlayer* CMultiMgr::FindLaggingSlot(u32 latencyThreshold) {
+CMultiPlayer* CMultiMgr::GetDeadPlayer(u32 latencyThreshold) {
 
     for (i32 i = 0; i < 4; i++) {
         CMultiPlayer* slot = &m_slots[i];
@@ -672,7 +672,7 @@ CMultiPlayer* CMultiMgr::FindLaggingSlot(u32 latencyThreshold) {
 }
 
 RVA(0x000c04a0, 0x37)
-i32 CMultiMgr::AllActiveLatenciesWithin(i32 latencyLimit) {
+i32 CMultiMgr::IsEveryoneAlive(i32 latencyLimit) {
     for (i32 i = 0; i < 4; i++) {
         CMultiPlayer* slot = &m_slots[i];
         if (slot != NULL && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() == false

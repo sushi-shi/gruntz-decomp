@@ -42,7 +42,7 @@ DATA(0x0024bdc0)
 WNDPROC g_savedMultiMapEditProc = NULL;
 
 DATA(0x0024bd5c)
-CMulti* g_multiState;
+CMulti* g_multi;
 
 DATA(0x0024bdc4)
 b32 g_updateBusy = false;
@@ -58,7 +58,7 @@ CMultiStartDlg::CMultiStartDlg(CGruntzMgr* gameManager, CWnd* pParent) : CDialog
     m_gameManager = gameManager;
     m_usesCustomMap = false;
     m_latencyList = NULL;
-    g_multiState = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+    g_multi = static_cast<CMulti*>(g_gameReg->GetCurrentState());
 }
 
 RVA_COMPGEN(0x000c1810, 0x1e, ??_GCMultiStartDlg@@UAEPAXI@Z)
@@ -106,7 +106,7 @@ static LRESULT CALLBACK MultiMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam
 // @early-stop
 RVA(0x000c1aa0, 0x2f8)
 b32 CMultiStartDlg::UpdateMapControls() {
-    if (g_multiState->m_isHost) {
+    if (g_multi->m_isHost) {
         CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MULTI_WORLD));
         CWnd* mapEdit = GetDlgItem(IDC_MULTI_WORLD)->GetWindow(GW_CHILD);
         CWnd* customButton = GetDlgItem(IDC_MULTI_CUSTOM_WORLD);
@@ -147,14 +147,14 @@ b32 CMultiStartDlg::UpdateMapControls() {
         return false;
     }
     mapList->SetCurSel(-1);
-    m_usesCustomMap = g_multiState->m_usesCustomLevel;
+    m_usesCustomMap = g_multi->m_usesCustomLevel;
     if (m_usesCustomMap) {
-        mapEdit->SetWindowTextA(g_multiState->GetCustomLevelName());
+        mapEdit->SetWindowTextA(g_multi->GetCustomLevelName());
     } else {
         CString currentName;
         mapEdit->GetWindowTextA(currentName);
-        if (currentName.Compare(g_multiState->GetLevelName())) {
-            mapEdit->SetWindowTextA(g_multiState->GetLevelName());
+        if (currentName.Compare(g_multi->GetLevelName())) {
+            mapEdit->SetWindowTextA(g_multi->GetLevelName());
         }
     }
     mapList->EnableWindow(false);
@@ -166,7 +166,7 @@ b32 CMultiStartDlg::UpdateMapControls() {
 RVA(0x000c1e60, 0x115)
 b32 CMultiStartDlg::InitNetControls() {
     m_latencyList = new CConMgr;
-    CMulti* multi = g_multiState;
+    CMulti* multi = g_multi;
     NetConnectionType connectionType = NETCONN_GENERIC;
     CNetProviderNode* provider = multi->m_netMgr->m_selectedProvider;
     if (multi->m_lobbyLaunch) {
@@ -189,7 +189,7 @@ b32 CMultiStartDlg::InitNetControls() {
     HWND dialogHwnd = GetSafeHwnd();
     m_latencyList->FillComboBox(dialogHwnd, IDC_MULTI_LATENCY);
     m_latencyList->SelectItem(dialogHwnd, IDC_MULTI_LATENCY, 0, 0);
-    g_multiState->m_autoCommandDelay = true;
+    g_multi->m_dynCmdDelay = true;
     return true;
 }
 
@@ -199,7 +199,7 @@ b32 CMultiStartDlg::UpdateNetControls() {
     if (netList == NULL) {
         return false;
     }
-    CMulti* multi = g_multiState;
+    CMulti* multi = g_multi;
     if (multi->m_isHost) {
         i32 localSlot = GetLocalSlot();
         netList->EnableWindow(!m_gameManager->GetPlayer(localSlot).m_ready);
@@ -207,14 +207,14 @@ b32 CMultiStartDlg::UpdateNetControls() {
         netList->EnableWindow(false);
     }
     HWND dialogHwnd = GetSafeHwnd();
-    if (g_multiState->m_autoCommandDelay) {
+    if (g_multi->m_dynCmdDelay) {
         m_latencyList->SelectItem(dialogHwnd, IDC_MULTI_LATENCY, 0, 0);
     } else {
         m_latencyList->SelectItem(
             dialogHwnd,
             IDC_MULTI_LATENCY,
-            g_multiState->m_commandDelay,
-            g_multiState->m_resendInterval
+            g_multi->m_cmdDelay,
+            g_multi->m_resendDelay
         );
     }
     return true;
@@ -224,7 +224,7 @@ RVA(0x000c20a0, 0x45a)
 void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
     CRegMgr* reg = static_cast<CRegMgr*>(g_gameReg->m_settings);
     if (!pDX->m_bSaveAndValidate) {
-        GetDlgItem(IDC_MULTI_GAME_NAME)->SetWindowTextA(g_multiState->GetSessionName());
+        GetDlgItem(IDC_MULTI_GAME_NAME)->SetWindowTextA(g_multi->GetSessionName());
         NetLobby::g_curDlg = GetSafeHwnd();
         if (!InitMapControls()) {
             return;
@@ -255,7 +255,7 @@ void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
         CustomMapSelection customFlag = static_cast<CustomMapSelection>(
             reg->Get("CustomMultiMap", IDX(CUSTOM_MAP_UNINITIALIZED))
         );
-        if (g_multiState->m_isHost && customFlag != CUSTOM_MAP_UNINITIALIZED) {
+        if (g_multi->m_isHost && customFlag != CUSTOM_MAP_UNINITIALIZED) {
             char mapName[256];
             DWORD size = sizeof(mapName);
             reg->Get("LastMultiMap", mapName, size, "");
@@ -271,9 +271,9 @@ void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
                         return;
                     }
                     mapEdit->SetWindowTextA(mapName);
-                    g_multiState->m_usesCustomLevel = true;
-                    g_multiState->m_customLevelName = mapName;
-                    g_multiState->m_builtInLevelName = "";
+                    g_multi->m_usesCustomLevel = true;
+                    g_multi->m_customLevelName = mapName;
+                    g_multi->m_builtInLevelName = "";
                     fclose(file);
                 }
             } else {
@@ -282,14 +282,14 @@ void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
                     return;
                 }
                 mapEdit->SetWindowTextA(mapName);
-                g_multiState->m_usesCustomLevel = false;
-                g_multiState->m_customLevelName = "";
-                g_multiState->m_builtInLevelName = mapName;
+                g_multi->m_usesCustomLevel = false;
+                g_multi->m_customLevelName = "";
+                g_multi->m_builtInLevelName = mapName;
             }
         }
         g_netMessageEditHwnd = GetDlgItem(IDC_MULTI_CHAT_LOG)->GetSafeHwnd();
-        g_multiState->m_netMgr->m_selectedPlayer = NULL;
-        g_multiState->PollSession();
+        g_multi->m_netMgr->m_selectedPlayer = NULL;
+        g_multi->ReceiveMessages();
         if (!UpdateMapControls()) {
             return;
         }
@@ -306,7 +306,7 @@ void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
             return;
         }
         mapEdit->GetWindowTextA(m_mapName);
-        if (g_multiState->m_isHost) {
+        if (g_multi->m_isHost) {
             reg->Set("LastMultiMap", m_mapName);
             reg->Set("CustomMultiMap", m_usesCustomMap);
         }
@@ -542,7 +542,7 @@ void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
     CPlayerSlot* player = &m_gameManager->GetPlayer(slot);
     if (typeControl->GetCurSel() == IDX(MULTI_PLAYER_SLOT_CLOSED)) {
         if (player->IsHumanControlled() && player->IsActive()) {
-            g_multiState->DropLobbyPlayer(player->GetPlayerIndex());
+            g_multi->DropLobbyPlayer(player->GetPlayerIndex());
         } else if (!player->IsHumanControlled() && player->IsActive()) {
             SetPlayerColorAvailable(player->GetColor(), true);
         }
@@ -554,7 +554,7 @@ void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
         if (typeControl->GetCurSel() != IDX(MULTI_PLAYER_HUMAN)) {
             if (player->IsHumanControlled()) {
                 if (player->IsActive()) {
-                    g_multiState->DropLobbyPlayer(player->GetPlayerIndex());
+                    g_multi->DropLobbyPlayer(player->GetPlayerIndex());
                 }
                 player->m_color = FindAvailablePlayerColor();
                 SetPlayerColorAvailable(player->GetColor(), false);
@@ -696,7 +696,7 @@ void CMultiStartDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
 
 RVA(0x000c3830, 0xd1)
 void CMultiStartDlg::OnColor1() {
-    CMulti* multi = g_multiState;
+    CMulti* multi = g_multi;
     if ((!multi->m_isHost || m_gameManager->GetPlayer(0).IsHumanControlled())
         && (m_gameManager->GetPlayer(0).m_ready
             || m_gameManager->GetPlayer(0).GetNetworkPlayerId() != multi->m_localPlayerId)) {
@@ -713,7 +713,7 @@ void CMultiStartDlg::OnColor1() {
 
 RVA(0x000c3950, 0xd1)
 void CMultiStartDlg::OnColor2() {
-    CMulti* multi = g_multiState;
+    CMulti* multi = g_multi;
     if ((!multi->m_isHost || m_gameManager->GetPlayer(1).IsHumanControlled())
         && (m_gameManager->GetPlayer(1).m_ready
             || m_gameManager->GetPlayer(1).GetNetworkPlayerId() != multi->m_localPlayerId)) {
@@ -730,7 +730,7 @@ void CMultiStartDlg::OnColor2() {
 
 RVA(0x000c3a70, 0xd1)
 void CMultiStartDlg::OnColor3() {
-    CMulti* multi = g_multiState;
+    CMulti* multi = g_multi;
     if ((!multi->m_isHost || m_gameManager->GetPlayer(2).IsHumanControlled())
         && (m_gameManager->GetPlayer(2).m_ready
             || m_gameManager->GetPlayer(2).GetNetworkPlayerId() != multi->m_localPlayerId)) {
@@ -747,7 +747,7 @@ void CMultiStartDlg::OnColor3() {
 
 RVA(0x000c3b90, 0xd1)
 void CMultiStartDlg::OnColor4() {
-    CMulti* multi = g_multiState;
+    CMulti* multi = g_multi;
     if ((!multi->m_isHost || m_gameManager->GetPlayer(3).IsHumanControlled())
         && (m_gameManager->GetPlayer(3).m_ready
             || m_gameManager->GetPlayer(3).GetNetworkPlayerId() != multi->m_localPlayerId)) {
@@ -764,7 +764,7 @@ void CMultiStartDlg::OnColor4() {
 
 RVA(0x000c3cb0, 0x128)
 void CMultiStartDlg::OnLoadCustom() {
-    if (!g_multiState->m_isHost) {
+    if (!g_multi->m_isHost) {
         return;
     }
     CBattlezDlgCustom dlg(NULL);
@@ -777,16 +777,16 @@ void CMultiStartDlg::OnLoadCustom() {
         dlg.m_customName.MakeLower();
         mapEdit->SetWindowTextA(dlg.m_customName);
         m_usesCustomMap = true;
-        g_multiState->m_usesCustomLevel = true;
-        g_multiState->m_customLevelName = static_cast<LPCTSTR>(dlg.m_customName);
-        g_multiState->m_builtInLevelName = "";
-        g_multiState->SendGameConfig(NULL);
+        g_multi->m_usesCustomLevel = true;
+        g_multi->m_customLevelName = static_cast<LPCTSTR>(dlg.m_customName);
+        g_multi->m_builtInLevelName = "";
+        g_multi->SendGameSettings(NULL);
     }
 }
 
 RVA(0x000c3e30, 0xfe)
 void CMultiStartDlg::OnSelchangeMaplist() {
-    if (g_multiState->m_isHost) {
+    if (g_multi->m_isHost) {
         CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MULTI_WORLD));
         if (mapList != NULL) {
             i32 selection = mapList->GetCurSel();
@@ -796,10 +796,10 @@ void CMultiStartDlg::OnSelchangeMaplist() {
                 if (!mapName.IsEmpty()) {
                     m_usesCustomMap = false;
                 }
-                g_multiState->m_usesCustomLevel = false;
-                g_multiState->m_customLevelName = "";
-                g_multiState->m_builtInLevelName = static_cast<LPCTSTR>(mapName);
-                g_multiState->SendGameConfig(NULL);
+                g_multi->m_usesCustomLevel = false;
+                g_multi->m_customLevelName = "";
+                g_multi->m_builtInLevelName = static_cast<LPCTSTR>(mapName);
+                g_multi->SendGameSettings(NULL);
             }
         }
     }
@@ -821,7 +821,7 @@ void CMultiStartDlg::OnSend() {
         input->SetWindowTextA("");
         // Broadcast truncation writes into the CString buffer without updating its length;
         // this local is destroyed immediately afterward.
-        g_multiState->SendChatMessage(
+        g_multi->SendChatMessage(
             const_cast<char*>(static_cast<const char*>(message)),
             false,
             false,
@@ -832,12 +832,12 @@ void CMultiStartDlg::OnSend() {
 
 RVA(0x000c40b0, 0x42)
 void CMultiStartDlg::BroadcastPlayerSlotChanges() {
-    CMulti* multi = g_multiState;
+    CMulti* multi = g_multi;
     if (multi->m_isHost) {
         multi->BroadcastPlayerTable(NULL);
         UpdatePlayers(true);
     } else {
-        g_multiState->BroadcastPlayerUpdate(
+        g_multi->BroadcastPlayerUpdate(
             m_gameManager->FindPlayerByNetworkId(multi->m_localPlayerId)
         );
     }
@@ -854,7 +854,7 @@ b32 CMultiStartDlg::EnableChatControls() {
     control = GetDlgItem(IDC_MULTI_CHAT_LOG);
     control->EnableWindow(true);
     CString mapName;
-    if (!g_multiState->m_usesCustomLevel) {
+    if (!g_multi->m_usesCustomLevel) {
         CString builtInName;
     }
     return true;
@@ -866,31 +866,30 @@ b32 CMultiStartDlg::UpdatePlayers(b32 force) {
     b32 allLivePlayersReady = true;
     b32 hasRemoteHumanPlayer = false;
     i32 localSlot = GetLocalSlot();
-    b32 localReadyFlag =
-        g_multiState->m_isHost ? m_gameManager->GetPlayer(localSlot).m_ready : true;
+    b32 localReadyFlag = g_multi->m_isHost ? m_gameManager->GetPlayer(localSlot).m_ready : true;
     for (i32 slot = 0; slot < PLAYER_SLOT_COUNT; slot++) {
         CPlayerSlot* player = &g_gameReg->GetPlayer(slot);
         if (player) {
-            if (player->GetNetworkPlayerId() != g_multiState->m_localPlayerId
+            if (player->GetNetworkPlayerId() != g_multi->m_localPlayerId
                 && player->IsHumanControlled() && player->IsActive()) {
                 hasRemoteHumanPlayer = true;
             }
             CEdit* nameControl = GetNameEditCtrl(slot);
-            if ((g_multiState->m_isHost && !player->IsHumanControlled())
-                || player->GetNetworkPlayerId() == g_multiState->m_localPlayerId) {
+            if ((g_multi->m_isHost && !player->IsHumanControlled())
+                || player->GetNetworkPlayerId() == g_multi->m_localPlayerId) {
                 nameControl->EnableWindow(true);
             } else {
                 nameControl->EnableWindow(false);
             }
             CComboBox* typeControl = GetTypeComboBox(slot);
-            if (g_multiState->m_isHost && !localReadyFlag
-                && player->GetNetworkPlayerId() != g_multiState->m_localPlayerId) {
+            if (g_multi->m_isHost && !localReadyFlag
+                && player->GetNetworkPlayerId() != g_multi->m_localPlayerId) {
                 typeControl->EnableWindow(true);
             } else {
                 typeControl->EnableWindow(false);
             }
             CButton* readyControl = GetReadyCheck(slot);
-            if (player->GetNetworkPlayerId() == g_multiState->m_localPlayerId) {
+            if (player->GetNetworkPlayerId() == g_multi->m_localPlayerId) {
                 readyControl->EnableWindow(true);
             } else {
                 readyControl->EnableWindow(false);
@@ -905,14 +904,14 @@ b32 CMultiStartDlg::UpdatePlayers(b32 force) {
             }
             CComboBox* maxGruntzControl = GetMaxGruntzComboBox(slot);
             maxGruntzControl->EnableWindow(
-                g_multiState->m_isHost && player->IsActive() && !localReadyFlag
+                g_multi->m_isHost && player->IsActive() && !localReadyFlag
             );
             SetMaxGruntz(slot, player->IsActive() ? player->GetMaxGruntz() : 0);
             if (!force) {
                 if (GetLocalSlot() == slot) {
                     continue;
                 }
-                if (g_multiState->m_isHost && !player->IsHumanControlled()) {
+                if (g_multi->m_isHost && !player->IsHumanControlled()) {
                     continue;
                 }
             }
@@ -935,7 +934,7 @@ b32 CMultiStartDlg::UpdatePlayers(b32 force) {
             }
         }
     }
-    if (g_multiState->m_isHost) {
+    if (g_multi->m_isHost) {
         CWnd* ok = GetDlgItem(IDOK);
         if (ok == NULL) {
             return false;
@@ -955,22 +954,21 @@ void CMultiStartDlg::OnUpdate() {
         return;
     }
     g_updateBusy = true;
-    CNetSessionListNode* session = g_multiState->m_netMgr->GetSelectedSession();
+    CSession* session = g_multi->m_netMgr->GetSelectedSession();
     if (session == NULL) {
         return;
     }
-    g_multiState->m_netMgr->EnumerateSessionPlayers(session, DPENUMPLAYERS_ALL);
-    g_multiState->ResolveLocalPlayer();
+    g_multi->m_netMgr->EnumerateSessionPlayers(session, DPENUMPLAYERS_ALL);
+    g_multi->UpdateLocalPlayer();
     if (g_netStatsTick == 0) {
-        g_multiState->BroadcastValueMessage(NETMSG_LATENCY_PROBE, timeGetTime(), 0);
+        g_multi->SendDataToOthers(NETMSG_LATENCY_PROBE, timeGetTime(), 0);
     }
-    if (!g_multiState->m_isHost) {
+    if (!g_multi->m_isHost) {
         if (g_netStatsTick == 0) {
-            g_multiState->ReportMaxAckLatency();
+            g_multi->ReportMaxAckLatency();
         }
         EnableWindow(false);
-        i32 verificationResult =
-            g_multiState->VerifyCustomLevel(session, g_multiState->m_localPlayer);
+        i32 verificationResult = g_multi->VerifyCustomLevel(session, g_multi->m_localPlayer);
         EnableWindow(true);
         if (verificationResult != 0) {
             EndDialog(IDOK);
@@ -978,9 +976,9 @@ void CMultiStartDlg::OnUpdate() {
             return;
         }
     } else {
-        g_multiState->PollSession();
-        if (g_multiState->m_autoCommandDelay) {
-            g_multiState->AutoTuneCmdDelay();
+        g_multi->ReceiveMessages();
+        if (g_multi->m_dynCmdDelay) {
+            g_multi->AutoTuneCmdDelay();
         }
     }
     if (++g_netStatsTick > 3) {
@@ -1023,30 +1021,30 @@ void CMultiStartDlg::OnUpdate() {
     if (++g_latencyDisplayTick > 49) {
         g_latencyDisplayTick = 0;
     }
-    if (g_multiState->m_sessionTerminated) {
+    if (g_multi->m_sessionTerminated) {
         KillTimer(MULTI_START_UPDATE_TIMER);
-        g_multiState->ShowNetworkMessage("The game session has been terminated.", 0);
+        g_multi->DisplayError("The game session has been terminated.", 0);
         g_updateBusy = false;
         return;
     }
-    if (g_multiState->m_colorSelectionRejected) {
-        g_multiState->m_colorSelectionRejected = false;
-        g_multiState->ShowNetworkMessage("Someone has already selected that color.", 0);
+    if (g_multi->m_colorSelectionRejected) {
+        g_multi->m_colorSelectionRejected = false;
+        g_multi->DisplayError("Someone has already selected that color.", 0);
         g_updateBusy = false;
         return;
     }
-    if (g_multiState->m_removedByHost) {
+    if (g_multi->m_removedByHost) {
         KillTimer(MULTI_START_UPDATE_TIMER);
-        g_multiState->ShowNetworkMessage("You have been removed from the game by the host.", 0);
-    } else if (g_multiState->m_gameClosed) {
+        g_multi->DisplayError("You have been removed from the game by the host.", 0);
+    } else if (g_multi->m_gameClosed) {
         KillTimer(MULTI_START_UPDATE_TIMER);
-        g_multiState->ShowNetworkMessage("This game is closed.", 0);
-    } else if (g_multiState->m_gameFull) {
+        g_multi->DisplayError("This game is closed.", 0);
+    } else if (g_multi->m_gameFull) {
         KillTimer(MULTI_START_UPDATE_TIMER);
-        g_multiState->ShowNetworkMessage("This game is already full.", 0);
-    } else if (g_multiState->m_versionMismatch) {
+        g_multi->DisplayError("This game is already full.", 0);
+    } else if (g_multi->m_versionMismatch) {
         KillTimer(MULTI_START_UPDATE_TIMER);
-        g_multiState->ShowNetworkMessage(
+        g_multi->DisplayError(
             "This version is not the same as the host computer's version of the game.",
             0
         );
@@ -1058,11 +1056,11 @@ void CMultiStartDlg::OnUpdate() {
             UpdateNetControls();
             g_playerRosterChanged = false;
         }
-        if (g_multiState->m_gameConfigUpdated) {
+        if (g_multi->m_gameConfigUpdated) {
             EnableChatControls();
             UpdateMapControls();
             UpdateNetControls();
-            g_multiState->m_gameConfigUpdated = false;
+            g_multi->m_gameConfigUpdated = false;
         }
         g_updateBusy = false;
         return;
@@ -1073,7 +1071,7 @@ void CMultiStartDlg::OnUpdate() {
 
 RVA(0x000c4b30, 0x1f)
 i32 CMultiStartDlg::GetLocalSlot() {
-    CPlayerSlot* player = m_gameManager->FindPlayerByNetworkId(g_multiState->m_localPlayerId);
+    CPlayerSlot* player = m_gameManager->FindPlayerByNetworkId(g_multi->m_localPlayerId);
     if (player == NULL) {
         return -1;
     }
@@ -1084,9 +1082,9 @@ RVA(0x000c4b60, 0x77)
 b32 CMultiStartDlg::ChangeColor(i32 slot, i32 color) {
     CPlayerSlot* player = &m_gameManager->GetPlayer(slot);
     ColorTint tint = static_cast<ColorTint>(color);
-    if (g_multiState->m_isHost) {
+    if (g_multi->m_isHost) {
         if (!IsPlayerColorAvailable(tint)) {
-            g_multiState->ShowNetworkMessage("Someone has already selected that color.", 0);
+            g_multi->DisplayError("Someone has already selected that color.", 0);
             return false;
         }
         SetPlayerColorAvailable(player->GetColor(), true);
@@ -1098,7 +1096,7 @@ b32 CMultiStartDlg::ChangeColor(i32 slot, i32 color) {
 
 RVA(0x000c4c00, 0x190)
 void CMultiStartDlg::OnOK() {
-    if (!g_multiState->m_isHost) {
+    if (!g_multi->m_isHost) {
         return;
     }
     // The original tests the addresses of the two functions, not their results.
@@ -1108,42 +1106,32 @@ void CMultiStartDlg::OnOK() {
     if (&CMulti::GetResendDelay == NULL) {
         return;
     }
-    g_multiState->BroadcastPlayerIdMessage(NETMSG_VERIFY_CUSTOM_LEVEL, DPSEND_GUARANTEED);
-    b32 usesCustomLevel = g_multiState->m_usesCustomLevel;
+    g_multi->SendToOthers(NETMSG_VERIFY_CUSTOM_LEVEL, DPSEND_GUARANTEED);
+    b32 usesCustomLevel = g_multi->m_usesCustomLevel;
     i32 levelChecksum = g_gameReg->GetLevelCRC(
         false,
         false,
         usesCustomLevel,
         0,
-        usesCustomLevel ? g_multiState->GetCustomLevelName() : g_multiState->GetLevelName()
+        usesCustomLevel ? g_multi->GetCustomLevelName() : g_multi->GetLevelName()
     );
-    g_multiState->m_levelChecksumsMatch = false;
-    if (!g_multiState->ExchangeLevelChecksums(levelChecksum)) {
-        g_multiState->m_customLevelVerificationPending = false;
+    g_multi->m_levelChecksumsMatch = false;
+    if (!g_multi->ExchangeLevelChecksums(levelChecksum)) {
+        g_multi->m_customLevelVerificationPending = false;
         EnableWindow(false);
         g_gameReg->DisplayMessage(
             "Unable to verify custom level with other players. The game will not start."
         );
         EnableWindow(true);
-    } else if (g_multiState->m_levelChecksumsMatch) {
-        g_multiState->m_customLevelVerificationPending = true;
+    } else if (g_multi->m_levelChecksumsMatch) {
+        g_multi->m_customLevelVerificationPending = true;
         CDialog::OnOK();
     } else {
-        g_multiState->m_customLevelVerificationPending = false;
+        g_multi->m_customLevelVerificationPending = false;
         EnableWindow(false);
         g_gameReg->DisplayMessage("Not all players have the (same) custom level.");
         EnableWindow(true);
     }
-}
-
-RVA(0x000c4e00, 0x7)
-i32 CMulti::GetCmdDelay() {
-    return m_commandDelay;
-}
-
-RVA(0x000c4e20, 0x7)
-i32 CMulti::GetResendDelay() {
-    return m_resendInterval;
 }
 
 RVA(0x000c4e40, 0x8)
@@ -1199,19 +1187,19 @@ void CMultiStartDlg::OnSelchangeMaxgruntz4() {
 
 RVA(0x000c5020, 0x95)
 void CMultiStartDlg::OnSelchangeNetlist() {
-    if (!g_multiState->m_isHost) {
+    if (!g_multi->m_isHost) {
         return;
     }
     i32 cmdDelay, resendDelay;
     HWND dialogHwnd = GetSafeHwnd();
     m_latencyList->GetSelItemData(dialogHwnd, IDC_MULTI_LATENCY, &cmdDelay, &resendDelay);
     if (cmdDelay != 0 || resendDelay != 0) {
-        g_multiState->m_commandDelay = cmdDelay;
-        g_multiState->m_resendInterval = resendDelay;
-        g_multiState->m_autoCommandDelay = false;
-        g_multiState->SendGameConfig(NULL);
+        g_multi->m_cmdDelay = cmdDelay;
+        g_multi->m_resendDelay = resendDelay;
+        g_multi->m_dynCmdDelay = false;
+        g_multi->SendGameSettings(NULL);
     } else {
-        g_multiState->m_autoCommandDelay = true;
+        g_multi->m_dynCmdDelay = true;
     }
 }
 
@@ -1231,14 +1219,14 @@ void CMultiStartDlg::CommitReadySelection(i32 slot) {
     } else {
         player->m_ready = false;
     }
-    if (g_multiState->m_isHost) {
-        g_multiState->BroadcastPlayerTable(NULL);
+    if (g_multi->m_isHost) {
+        g_multi->BroadcastPlayerTable(NULL);
         UpdatePlayers(true);
         EnableChatControls();
         UpdateMapControls();
         UpdateNetControls();
     } else {
-        g_multiState->BroadcastPlayerUpdate(player);
+        g_multi->BroadcastPlayerUpdate(player);
     }
 }
 
@@ -1277,8 +1265,8 @@ void CMultiStartDlg::OnMultihelp() {
     wsprintfA(
         message,
         "Using CmdDelay of %d and ResendDelay of %d.",
-        g_multiState->m_commandDelay,
-        g_multiState->m_resendInterval
+        g_multi->m_cmdDelay,
+        g_multi->m_resendDelay
     );
     AddChatMessage(message);
 }

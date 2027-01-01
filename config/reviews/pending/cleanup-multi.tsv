@@ -1,0 +1,100 @@
+list	key	verdict	note
+names	method:CMulti::LoadAndSynchronizeLevel	rename:RestartLevel	fits its slot in the jump table; the level the Restart button loads; not done: its one caller is in GruntzMgr.cpp, which another lane owns
+names	method:CMulti::SendPlayerIdMessageTo	rename:SendToPlayer	done; fits its slot in the jump table with CPlayer*; overload of the proven SendToPlayer
+names	method:CMulti::SendValueMessageTo	rename:SendDataToPlayer	done; fits its slot in the jump table; three overloads of one name fit (0xb9490, 0xb9500, 0xb9570)
+names	method:CMulti::SendValueMessageToId	rename:SendDataToPlayer	done; fits its slot in the jump table; three overloads of one name fit, this one without any class of ours
+names	method:CMulti::SendPacketTo	rename:SendDataToPlayer	done; fits its slot in the jump table; three overloads of one name fit
+names	method:CMulti::SendValuePacketTo	rename:SendDataToPlayer	done; inferred: the overload its two siblings call; the name of the packet type is not known, so the slot cannot say
+names	method:CMulti::BroadcastPlayerIdMessage	rename:SendToOthers	done; fits its slot in the jump table; pair of SendToPlayer
+names	method:CMulti::BroadcastValueMessage	rename:SendDataToOthers	done; fits its slot in the jump table; two overloads fit (0xb9290, 0xb92e0); pair of SendDataToPlayer
+names	method:CMulti::BroadcastPacket	rename:SendDataToOthers	done; fits its slot in the jump table; two overloads fit
+names	method:CMulti::BroadcastValuePacket	rename:SendDataToOthers	done; inferred: the overload its siblings call; the packet type is not known
+names	method:CMulti::PollSession	rename:ReceiveMessages	done; fits its slot in the jump table; the same name and work as the proven CMultiMgr::ReceiveMessages
+names	method:CMulti::ShowNetworkMessage	rename:DisplayError	done; fits its slot in the jump table; both overloads fit
+names	method:CMulti::ShowNetworkMessageById	rename:DisplayError	done; fits its slot in the jump table; both overloads fit
+names	method:CMulti::ReportNetError	rename:DisplayDirectPlayError	done; fits its slot in the jump table; inferred: shows the DirectPlay error through DisplayError
+names	method:CMulti::DetectConnectionConfig	rename:HostSession	done; fits its slot in the jump table as a private member, like its pair JoinSession
+names	method:CMulti::CreateHostSessionAndPlayer	rename:CreateSession	done; fits its slot in the jump table with the result CSession*
+names	method:CMulti::CreateSession	rename:CreateMultiMgr	done; fits its slot in the jump table as a private member; creates the CMultiMgr
+names	method:CMulti::SetupTcpIpConfig	rename:HostLobbySession	done; fits its slot in the jump table; pair of JoinLobbySession, both first tries
+names	method:CMulti::CreateLocalPlayer	rename:JoinLobbySession	done; fits its slot in the jump table; pair of HostLobbySession, both first tries
+names	method:CMulti::RunErrorDialog	rename:DoDialog	done; fits its slot in the jump table; passes to the proven CGruntzMgr::DoDialog
+names	method:CMulti::ShowMultiplayerOptionsDialog	rename:DoOptionzDialog	done; fits its slot in the jump table; runs MULTI_OPTIONZ, as DoPauseDialog runs MULTI_PAUSE
+names	method:CMulti::OnPlayerLeft	rename:RemovePlayer	done; fits its slot in the jump table with unsigned long
+names	method:CMulti::ApplyPlayerDrop	rename:OnDropPlayer	done; fits its slot in the jump table with unsigned long
+names	method:CMulti::ResolveLocalPlayer	rename:UpdateLocalPlayer	done; fits its slot in the jump table; inferred
+names	method:CMulti::SendGameConfig	rename:SendGameSettings	done; fits its slot in the jump table with CPlayer*; the program says "Can't get game settings" when they do not come
+names	method:CMulti::SendVersionCheck	rename:SendVersionInfo	done; fits its slot in the jump table with CPlayer*
+names	method:CMulti::ApplyCmdDelayDefaults	rename:SaveDelaySettings	done; ours: it writes the delays to the registry; WriteSettings fits the slot, a lead
+names	method:CMultiMgr::InitializeFields	rename:Clear	done; fits its slot in the jump table; the constructor calls it, as CMultiPlayer has a Clear
+names	method:CMultiMgr::SendPendingRecords	rename:SendNormalMessages	done; fits its slot in the jump table; SendMessages calls it and SendDropMessages, and it SendNormalMessage: all three fit
+names	method:CMultiMgr::RelayDrainingRecords	rename:SendDropMessages	done; fits its slot in the jump table; pair of SendNormalMessages
+names	method:CMultiMgr::SendRecord	rename:SendNormalMessage	done; fits its slot in the jump table; the one message of SendNormalMessages
+names	method:CMultiMgr::SendGruntRecord	rename:SendDropMessage	done; inferred: the one message of SendDropMessages; the record type is not known
+names	method:CMultiMgr::AllActiveLatenciesWithin	rename:IsEveryoneAlive	done; fits its slot in the jump table with unsigned long; with GetDeadPlayer and KeepEveryoneAlive one set of names, all fit
+names	method:CMultiMgr::FindLaggingSlot	rename:GetDeadPlayer	done; fits its slot in the jump table with unsigned long; one set with IsEveryoneAlive
+names	method:CMultiMgr::ResetLatencies	rename:KeepEveryoneAlive	done; fits its slot in the jump table; one set with IsEveryoneAlive
+names	method:CMultiPlayer::AddSequence	rename:AddAdvance	done; fits its slot in the jump table; AddAdvance, RemoveAdvance, IsAdvance and ClearAdvance all fit as public members
+names	method:CMultiPlayer::RemoveSequence	rename:RemoveAdvance	done; fits its slot in the jump table; one of four
+names	method:CMultiPlayer::ContainsSequence	rename:IsAdvance	done; fits its slot in the jump table; one of four
+names	method:CMultiPlayer::ClearSequenceSet	rename:ClearAdvance	done; fits its slot in the jump table; one of four
+names	method:CNetPlayerNode::ShortName	rename:GetFriendlyName	done; fits its slot in the jump table with class CPlayer; the friendly name of DirectPlay
+names	method:CNetSessionListNode::SessionName	rename:GetName	done; fits its slot in the jump table with class CSession
+names	class:CNetPlayerNode	rename:CPlayer	done; six functions that mention it fit, among them SendDataToPlayer, whose name a seventh proves without it
+names	class:CNetSessionListNode	rename:CSession	done; CSession::GetName and CMulti::CreateSession fit, each the first name tried
+names	field:CMulti::m_commandDelay	rename:m_cmdDelay	done; named after GetCmdDelay and _CmdDelay
+names	field:CNetGameConfigPacket::m_commandDelay	rename:m_cmdDelay	done; named after GetCmdDelay and _CmdDelay
+names	field:CMulti::m_resendInterval	rename:m_resendDelay	done; named after GetResendDelay and the text "ResendDelay of %d"
+names	field:CNetGameConfigPacket::m_resendInterval	rename:m_resendDelay	done; named after GetResendDelay and the text "ResendDelay of %d"
+names	field:CMulti::m_autoCommandDelay	rename:m_dynCmdDelay	done; named after the registry value _DynCmdDelay
+names	field:CNetGameConfigPacket::m_autoCommandDelay	rename:m_dynCmdDelay	done; named after the registry value _DynCmdDelay
+names	field:CMulti::m_gameName	rename:m_sessionName	done; GetSessionName and SetSessionName, both proven, read and write it
+names	field:CMulti::m_lastSenderId	rename:m_waitDialogReply	done; the value of NETMSG_WAIT_DIALOG_REPLY
+names	field:CMulti::m_syncGate	rename:m_frameSkipEnabled	done; lets FrameSyncWait skip every other frame; never set
+names	field:CMulti::m_p5c4	rename:m_reserved5c8	done; one word at 0x5c8, nothing uses it
+names	field:CNetPlayerNode::m_shortName	rename:m_friendlyName	done; GetFriendlyName returns it
+names	field:CNetPlayerNode::m_longName	rename:m_formalName	done; the formal name of DirectPlay, beside m_friendlyName
+globals	0x00246378	rename	to g_optionsClosedMsg; done; bucket 0x104 fits in front of NE
+names	global:g_optionsClosedPacket	rename:g_optionsClosedMsg	done; bucket 0x104 fits in front of NE
+globals	0x00246fd8	rename	to g_optionsOpenMsg; done; pair of g_optionsClosedMsg; fits
+names	global:g_optionsOpenedPacket	rename:g_optionsOpenMsg	done; pair of g_optionsClosedMsg; fits
+globals	0x002467d8	rename	to g_receiveBuffer; done; bucket 0x1c8 fits behind SW
+names	global:g_recvBuffer	rename:g_receiveBuffer	done; bucket 0x1c8 fits behind SW
+globals	0x002473d8	rename	to g_dropPlayerName; done; holds the name of the player to drop, never a session; fits
+names	global:g_sessionName	rename:g_dropPlayerName	done; holds the name of the player to drop, never a session; fits
+globals	0x002473e0	rename	to g_chatMessage; done; fits behind g_dropPlayerName
+names	global:g_netChatPacket	rename:g_chatMessage	done; fits behind g_dropPlayerName
+globals	0x00248cf8	rename	to g_connectMulti; done; the CMulti the connection dialogs work on; zero initializer, so its name is not tested
+names	global:g_connectRptMgr	rename:g_connectMulti	done; the CMulti the connection dialogs work on; zero initializer, so its name is not tested
+globals	0x0024bd5c	rename	to g_multi; done; bucket 0x128 fits; only MultiStartDlg.cpp uses it, its extern is gone
+names	global:g_multiState	rename:g_multi	done; bucket 0x128 fits; only MultiStartDlg.cpp uses it, its extern is gone
+globals	0x00249858	rename	to g_gameRecvBuf; done; the running game receives into it; fits
+names	global:g_lobbyRecvBuf	rename:g_gameRecvBuf	done; the running game receives into it; fits
+globals	0x0024a058	rename	to g_sendNormalMsg; done; the message of SendNormalMessage; fits
+names	global:g_netCmdSendMsg	rename:g_sendNormalMsg	done; the message of SendNormalMessage; fits
+globals	0x0024a8a8	rename	to g_sendDropMsg; done; the message of SendDropMessage; fits
+names	global:g_netGruntRecMsg	rename:g_sendDropMsg	done; the message of SendDropMessage; fits
+globals	0x0024b6a0	rename	to g_advanceNum; done; one number of the advance list as text; fits
+names	global:g_sequenceScratch@MultiPlayer.cpp	rename:g_advanceNum	done; one number of the advance list as text; fits
+globals	0x0024b6b0	rename	to g_advanceListBuffer; done; the advance list as text; fits
+names	global:g_sequenceListBuffer@MultiPlayer.cpp	rename:g_advanceListBuffer	done; the advance list as text; fits
+globals	0x00211ec4	not-a-global	done; the literal "GAME_KEY" of ShowMultiStartDlg: one reference, between literals of this unit
+names	global:g_gameKey	keep	gone: the literal of ShowMultiStartDlg
+names	function:MultiJoinHandler	keep	gone: declared, never defined or called
+names	method:CMulti::ReadGroupSel	keep	gone: declared, never defined or called
+names	method:CMulti::NetGameMgr	keep	gone: the members are read directly; the code is the same
+names	method:CMulti::SelectedLevelIndex	keep	gone: the members are read directly; the code is the same
+names	method:CMulti::Network	keep	gone: the members are read directly; the code is the same
+names	method:CMulti::LocalPlayer	keep	gone: the members are read directly; the code is the same
+globals	0x00248ce0	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+globals	0x00248ce4	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+globals	0x00248ce8	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+globals	0x00248cec	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+globals	0x00248cf0	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+globals	0x00248cf4	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+globals	0x00248d00	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+globals	0x00248d04	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+globals	0x00248d08	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+globals	0x00248d0c	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+globals	0x00248d10	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+globals	0x00248d14	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order

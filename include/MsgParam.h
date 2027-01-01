@@ -3,8 +3,8 @@
 
 struct CNetProviderNode;
 struct SaveSlot;
-class CNetSessionListNode;
-class CNetPlayerNode;
+class CSession;
+class CPlayer;
 
 union MsgParam {
     LPARAM m_lparam;
@@ -12,8 +12,8 @@ union MsgParam {
     LONG m_long;
     const char* m_str;
     CNetProviderNode* m_provider;
-    CNetSessionListNode* m_sessionListing;
-    CNetPlayerNode* m_player;
+    CSession* m_sessionListing;
+    CPlayer* m_player;
     HICON m_icon;
     HWND m_hwnd;
     SaveSlot* m_slot;

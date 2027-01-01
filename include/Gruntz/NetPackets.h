@@ -12,9 +12,9 @@ struct CNetGameConfigPacket {
     b32 m_usesCustomLevel;
     char m_builtInLevelName[0x80];
     char m_customLevelName[0x80];
-    i32 m_commandDelay;
-    i32 m_resendInterval;
-    b32 m_autoCommandDelay;
+    i32 m_cmdDelay;
+    i32 m_resendDelay;
+    b32 m_dynCmdDelay;
     i32 m_rngSeed;
 };
 

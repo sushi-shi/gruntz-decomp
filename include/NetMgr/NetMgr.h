@@ -50,14 +50,14 @@ struct CNetVersionPacket {
     NetMsgId m_messageId;
     i32 m_butePos;
     i32 m_cfgWord;
-    // @identity-TODO: sent zero by SendVersionCheck and ignored by HandleVersionCheck;
+    // @identity-TODO: sent zero by SendVersionInfo and ignored by HandleVersionCheck;
     // the transmitted packet size and following version fields require this storage.
     char m_pad10[8];
     i32 m_remoteVersion;
     i32 m_localVersion;
 };
 
-class CNetPlayerNode;
+class CPlayer;
 
 struct CNetValuePacket {
     GZ_ENUM_STORAGE(NetPacketFlags, u8) m_flags;
@@ -153,11 +153,11 @@ public:
     void Term();
     void RecordReceivedSequence(i32 sequence);
     void RecordPeerWindowBase(i32 sequence);
-    void ClearSequenceSet(i32* sequences);
+    void ClearAdvance(i32* sequences);
 
-    i32 ContainsSequence(i32* sequences, i32 sequence);
-    void AddSequence(i32* sequences, i32 sequence);
-    void RemoveSequence(i32* sequences, i32 sequence);
+    i32 IsAdvance(i32* sequences, i32 sequence);
+    void AddAdvance(i32* sequences, i32 sequence);
+    void RemoveAdvance(i32* sequences, i32 sequence);
     void AddRecord(GruntRec* record);
     void RemoveRecord(i32 sequence);
     void GetRecordRange(i32* minimum, i32* maximum);
@@ -227,7 +227,7 @@ void RecycleGruntRecord(GruntRec* cmd);
 
 class CMultiMgr {
 public:
-    void SetLocalPlayer(CNetPlayerNode* player) {
+    void SetLocalPlayer(CPlayer* player) {
         m_localPlayer = player;
     }
     i32 GetCommandTick() const {
@@ -238,7 +238,7 @@ public:
 
     CMulti* m_owner;
     CNetMgr* m_netMgr;
-    CNetPlayerNode* m_localPlayer;
+    CPlayer* m_localPlayer;
 
     i32 m_commandTick;
     b32 m_batchBuilt;
@@ -249,18 +249,18 @@ public:
     GruntRec m_commandRecords[0x80];
 
     CMultiPlayer* FindSlotByPlayerId(i32 playerId);
-    void ResetLatencies();
+    void KeepEveryoneAlive();
     i32 AllPeerWindowsReached(i32 sequence);
     void RecordSequenceForAllSlots(i32 sequence);
     void RecordPeerWindowForAllSlots(i32 sequence);
-    i32 AllActiveLatenciesWithin(i32 latencyLimit);
+    i32 IsEveryoneAlive(i32 latencyLimit);
     CMultiPlayer* AddPlayer(i32 index, i32 state);
     i32 VerifyChecksums();
-    void InitializeFields();
+    void Clear();
     void Reset();
     i32 ReadyForSequence(i32 sequence);
 
-    CMultiPlayer* FindLaggingSlot(u32 latencyThreshold);
+    CMultiPlayer* GetDeadPlayer(u32 latencyThreshold);
 
     i32 Init(CGruntzMgr* mgr, class CMulti* owner, CNetMgr* netMgr);
 
@@ -270,11 +270,11 @@ public:
     i32 Dispatch(i32 senderId, CNetPacketPrefix* message, i32 messageSize);
     i32 DispatchSystemMessage(LPDPMSG_GENERIC message, i32 messageSize);
     i32 SendMessages();
-    i32 RelayDrainingRecords();
+    i32 SendDropMessages();
 
-    i32 SendGruntRecord(i32 sequence, GruntRec* record, u8 flags, i32 sourceSlot, i32 recipientId);
-    i32 SendPendingRecords();
-    i32 SendRecord(CMultiPlayer* slot, i32 sequence);
+    i32 SendDropMessage(i32 sequence, GruntRec* record, u8 flags, i32 sourceSlot, i32 recipientId);
+    i32 SendNormalMessages();
+    i32 SendNormalMessage(CMultiPlayer* slot, i32 sequence);
     void CheckDroppedPlayers();
     i32 AdvanceFrame();
     CGruntzCommand* GetCommandAtTick(i32 commandTick);
@@ -286,35 +286,35 @@ public:
     void BuildGruntzCrcInfo();
 
     CMultiMgr() {
-        InitializeFields();
+        Clear();
     }
 };
 
-class CNetSessionListNode;
+class CSession;
 
-class CNetSessionListNode : public CObject {
+class CSession : public CObject {
 public:
     DPSESSIONDESC2 m_sessionDesc;
 
     __POSITION* m_listPosition;
 
-    CNetSessionListNode() {
+    CSession() {
         memset(&m_sessionDesc, 0, sizeof(m_sessionDesc));
         m_listPosition = NULL;
     }
-    virtual ~CNetSessionListNode() OVERRIDE;
+    virtual ~CSession() OVERRIDE;
     i32 Initialize(LPCDPSESSIONDESC2 sessionDesc);
 
     void FreeSessionStrings();
 
-    char* SessionName();
+    char* GetName();
 };
 
-class CNetPlayerNode : public CObject {
+class CPlayer : public CObject {
 public:
     DPID m_playerId;
-    CString m_shortName;
-    CString m_longName;
+    CString m_friendlyName;
+    CString m_formalName;
     DWORD m_flags;
     // @identity-TODO: both slots are independently zeroed and deleted, but no
     // surviving retail writer or reader proves what either buffer contains.
@@ -325,13 +325,13 @@ public:
     i32 m_reserved1c;
     __POSITION* m_listPosition;
 
-    CNetPlayerNode() {
+    CPlayer() {
         m_playerId = 0;
         m_listPosition = NULL;
         m_ownedBufferA = NULL;
         m_ownedBufferB = NULL;
     }
-    virtual ~CNetPlayerNode() OVERRIDE;
+    virtual ~CPlayer() OVERRIDE;
 
     i32 Initialize(DPID playerId, const char* shortName, const char* longName, DWORD flags);
 
@@ -339,7 +339,7 @@ public:
         return m_playerId;
     }
 
-    CString ShortName();
+    CString GetFriendlyName();
 };
 
 extern BOOL __stdcall NetEnumSessionCallback(
@@ -359,10 +359,10 @@ struct CNetPacketPrefix {
 
 class CChatMgr;
 
-extern char g_recvBuffer[NET_RECEIVE_BUFFER_BYTES];
+extern char g_receiveBuffer[NET_RECEIVE_BUFFER_BYTES];
 
-extern CNetOptionsStatePacket g_optionsOpenedPacket;
-extern CNetOptionsStatePacket g_optionsClosedPacket;
+extern CNetOptionsStatePacket g_optionsOpenMsg;
+extern CNetOptionsStatePacket g_optionsClosedMsg;
 
 struct CNetChatPacket {
     GZ_ENUM_STORAGE(NetPacketFlags, u8) m_flags;
@@ -371,7 +371,7 @@ struct CNetChatPacket {
     char m_text[NET_COMMAND_WIRE_BUFFER_BYTES - 3 * sizeof(i32)];
 };
 
-extern CNetChatPacket g_netChatPacket;
+extern CNetChatPacket g_chatMessage;
 
 extern b32 g_playerRosterChanged;
 extern i32 g_playersInOptionsCount;
@@ -385,22 +385,16 @@ class CNetMgr : public CObject {
 public:
     virtual ~CNetMgr() OVERRIDE;
 
-    CNetPlayerNode* FindPlayerById(DPID playerId);
+    CPlayer* FindPlayerById(DPID playerId);
     struct CNetProviderNode* FindProvider(i32 providerKind);
 
-    i32 RemovePlayer(CNetPlayerNode* player);
+    i32 RemovePlayer(CPlayer* player);
     i32 RemovePlayerById(DPID playerId);
-    i32 RemoveSessionListing(CNetSessionListNode* node);
+    i32 RemoveSessionListing(CSession* node);
     i32 GetMaxPlayers();
     i32 GetConnectionLatency(DWORD flags);
-    CNetPlayerNode* GetPlayerNodeData(DPID playerId);
-    i32 Send(
-        CNetPlayerNode* sender,
-        CNetPlayerNode* recipient,
-        DWORD flags,
-        void* message,
-        DWORD messageSize
-    );
+    CPlayer* GetPlayerNodeData(DPID playerId);
+    i32 Send(CPlayer* sender, CPlayer* recipient, DWORD flags, void* message, DWORD messageSize);
 
     i32 SendEx(
         DPID senderId,
@@ -414,15 +408,10 @@ public:
         LPDWORD messageId
     );
     i32 SendById(DPID senderId, DPID recipientId, DWORD flags, void* message, DWORD messageSize);
-    i32 Receive(
-        CNetPlayerNode* sender,
-        CNetPlayerNode* recipient,
-        DWORD flags,
-        void* message,
-        LPDWORD messageSize
-    );
-    i32 BroadcastFrom(CNetPlayerNode* sender, DWORD flags, void* message, DWORD messageSize);
-    i32 GetPlayerCaps(CNetPlayerNode* player, LPDPCAPS caps, DWORD flags);
+    i32
+    Receive(CPlayer* sender, CPlayer* recipient, DWORD flags, void* message, LPDWORD messageSize);
+    i32 BroadcastFrom(CPlayer* sender, DWORD flags, void* message, DWORD messageSize);
+    i32 GetPlayerCaps(CPlayer* player, LPDPCAPS caps, DWORD flags);
     i32 GetCaps(LPDPCAPS caps, DWORD flags);
 
     void Destroy();
@@ -433,10 +422,10 @@ public:
     i32 ReadProviderSelection(HWND hList);
     i32 ReadSessionSelection(HWND hList);
 
-    CNetSessionListNode* GetSelectedSession() const {
+    CSession* GetSelectedSession() const {
         return m_selectedSession;
     }
-    void SetSelectedSession(CNetSessionListNode* session) {
+    void SetSelectedSession(CSession* session) {
         m_selectedSession = session;
     }
 
@@ -444,26 +433,25 @@ public:
 
     i32 Initialize(void* lobby, GUID appGuid);
 
-    CNetSessionListNode* AddSessionListing(LPCDPSESSIONDESC2 sessionDesc);
+    CSession* AddSessionListing(LPCDPSESSIONDESC2 sessionDesc);
     void PopulateSessionList(HWND hList);
-    CNetPlayerNode* JoinSessionAndCreatePlayer(
-        CNetSessionListNode* session,
+    CPlayer* JoinSessionAndCreatePlayer(
+        CSession* session,
         const char* shortName,
         const char* longName,
         HANDLE eventHandle
     );
     i32 EnumerateAllPlayers();
-    i32 EnumerateSessionPlayers(CNetSessionListNode* session, DWORD flags);
-    CNetPlayerNode*
-    AddPlayer(DPID playerId, const char* shortName, const char* longName, DWORD flags);
+    i32 EnumerateSessionPlayers(CSession* session, DWORD flags);
+    CPlayer* AddPlayer(DPID playerId, const char* shortName, const char* longName, DWORD flags);
 
-    CNetPlayerNode* CreatePlayer(const char* shortName, const char* longName, HANDLE eventHandle);
+    CPlayer* CreatePlayer(const char* shortName, const char* longName, HANDLE eventHandle);
     void PopulatePlayerList(HWND hList);
 
     i32 InitializeFromProvider(CNetProviderNode* provider, GUID appGuid);
     i32 EnumServiceProviders(b32 validateProviders);
     CNetProviderNode* AddProvider(GUID* providerGuid, const char* providerName);
-    CNetSessionListNode*
+    CSession*
     CreateSession(i32 maxPlayers, char* sessionName, i32 applicationData, const char* password);
 
     static void ReportError(const char* file, i32 line, HRESULT hr, HWND hWnd);
@@ -481,8 +469,8 @@ public:
 
     CNetProviderNode* m_selectedProvider;
 
-    CNetSessionListNode* m_selectedSession;
-    CNetPlayerNode* m_selectedPlayer;
+    CSession* m_selectedSession;
+    CPlayer* m_selectedPlayer;
     POSITION m_providerCursor;
     POSITION m_sessionCursor;
     POSITION m_playerCursor;
@@ -504,37 +492,35 @@ public:
         }
         return NULL;
     }
-    CNetSessionListNode* GetFirstSession() {
+    CSession* GetFirstSession() {
         m_sessionCursor = m_sessionListings.GetHeadPosition();
         return m_sessionCursor != NULL
-                   ? static_cast<CNetSessionListNode*>(m_sessionListings.GetNext(m_sessionCursor))
+                   ? static_cast<CSession*>(m_sessionListings.GetNext(m_sessionCursor))
                    : NULL;
     }
-    CNetSessionListNode* GetNextSession() {
+    CSession* GetNextSession() {
         if (m_sessionCursor != NULL) {
-            CNetSessionListNode* next =
-                static_cast<CNetSessionListNode*>(m_sessionListings.GetAt(m_sessionCursor));
+            CSession* next = static_cast<CSession*>(m_sessionListings.GetAt(m_sessionCursor));
             m_sessionListings.GetNext(m_sessionCursor);
             return next;
         }
         return NULL;
     }
-    CNetPlayerNode* GetFirstPlayer() {
+    CPlayer* GetFirstPlayer() {
         m_playerCursor = m_players.GetHeadPosition();
-        return m_playerCursor != NULL
-                   ? static_cast<CNetPlayerNode*>(m_players.GetNext(m_playerCursor))
-                   : NULL;
+        return m_playerCursor != NULL ? static_cast<CPlayer*>(m_players.GetNext(m_playerCursor))
+                                      : NULL;
     }
-    CNetPlayerNode* GetNextPlayer() {
+    CPlayer* GetNextPlayer() {
         if (m_playerCursor != NULL) {
-            CNetPlayerNode* next = static_cast<CNetPlayerNode*>(m_players.GetAt(m_playerCursor));
+            CPlayer* next = static_cast<CPlayer*>(m_players.GetAt(m_playerCursor));
             m_players.GetNext(m_playerCursor);
             return next;
         }
         return NULL;
     }
 
-    i32 GetMessageCount(CNetPlayerNode* player) {
+    i32 GetMessageCount(CPlayer* player) {
         if (player == NULL) {
             return 0;
         }
@@ -542,8 +528,7 @@ public:
         i32 hr = m_directPlay->GetMessageCount(player->GetPlayerId(), &messageCount);
         return hr ? 0 : messageCount;
     }
-    i32
-    ReceiveMessage(DPID* sender, CNetPlayerNode* recipient, void* message, LPDWORD messageSize) {
+    i32 ReceiveMessage(DPID* sender, CPlayer* recipient, void* message, LPDWORD messageSize) {
         DPID recipientId = recipient->GetPlayerId();
         i32 hr = m_directPlay->Receive(sender, &recipientId, DPRECEIVE_ALL, message, messageSize);
         if (hr) {
