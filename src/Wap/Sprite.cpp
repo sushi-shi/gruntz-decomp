@@ -135,7 +135,7 @@ b32 CSprite::IntersectsViewport() {
         }
         return top <= r->bottom;
     } else {
-        CDDrawFrontSurface* g = GetWorld()->GetPageMgr()->GetFrontPage();
+        CFrontPage* g = GetWorld()->GetPageMgr()->GetFrontPage();
 
         i32 gw = g->GetWidth();
         i32 gh = g->GetHeight();

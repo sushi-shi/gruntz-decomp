@@ -18,7 +18,7 @@ class CVirtPage;
 
 class CWap;
 
-class CDDSurface;
+class CDirectDrawSurface;
 
 class CDDrawShadeBlit;
 
@@ -56,7 +56,7 @@ public:
     b32 BuildShadeBlitter(PidHeader* desc, u32 size);
     b32 CopyFrom(CImage* other);
     b32 SetOrigin(void* data, FileImageFormat format);
-    void SetBltFastFlags(CDDSurface* surface);
+    void SetBltFastFlags(CDirectDrawSurface* surface);
     void RenderFrame(CVirtPage* target, i32 x, i32 y, i32 stateFlags);
     void RenderFrameClipped(CVirtPage* target, i32 x, i32 y, RECT* clipRect, i32 stateFlags);
 
@@ -95,7 +95,7 @@ public:
     i32 m_originX;
     i32 m_originY;
     i32 m_bltFastFlags;
-    CDDSurface* m_surface;
+    CDirectDrawSurface* m_surface;
     CDDrawShadeBlit* m_shadeBlitter;
 };
 

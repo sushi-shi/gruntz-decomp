@@ -44,7 +44,7 @@ typedef i32(__cdecl* WorldSerializationCallback)(CWap*, CArchiver*, SerialMode, 
 
 typedef b32(__cdecl* SurfaceRestoreFn)();
 
-GZ_ENUM_FLAGS_BEGIN(DDrawSurfaceMgrFlags, i32)
+GZ_ENUM_FLAGS_BEGIN(WapFlags, i32)
     SURFACEMGR_SKIP_OVERLAY = 0x01,
     SURFACEMGR_TRIPLE_BUFFER = 0x02,
     SURFACEMGR_DISABLE_SOUND = 0x04,
@@ -54,8 +54,8 @@ GZ_ENUM_FLAGS_BEGIN(DDrawSurfaceMgrFlags, i32)
     SURFACEMGR_CONSUME_ANIMATION_EVENTS = 0x40,
     SURFACEMGR_SOUND_PRIORITY = 0x80,
     SURFACEMGR_SINGLE_FRAME_IMAGE_SETS = 0x100
-GZ_ENUM_FLAGS_END(DDrawSurfaceMgrFlags, i32)
-GZ_ENUM_FLAGS_OPS(DDrawSurfaceMgrFlags)
+GZ_ENUM_FLAGS_END(WapFlags, i32)
+GZ_ENUM_FLAGS_OPS(WapFlags)
 
 class CWap : public CObject {
 public:
@@ -160,7 +160,7 @@ public:
     CAniMgr* m_animRegistry;
 
     HWND m_hWnd;
-    DDrawSurfaceMgrFlags m_flags;
+    WapFlags m_flags;
     GZ_ENUM_STORAGE(WorldInitError, u32) m_lastError;
     WorldSerializationCallback m_serializationCallback;
 };

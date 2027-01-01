@@ -99,7 +99,7 @@ CONTROL = (("grunt", "?IsWithinReach@CGrunt@@QAEHHH@Z", 0x17C, "bt"),
 # which is the alias fact that keeps the store alive. It is at 100.00%, so both
 # sides carry it and this controls the walker, not the asymmetry.
 PROV_CONTROL = (("tools",
-                 "?SaveScreenshot@@YAHPAVCDDSurface@@PAVCRegMgr@@"
+                 "?SaveScreenshot@@YAHPAVCDirectDrawSurface@@PAVCRegMgr@@"
                  "PAVCGruntzMgr@@HHPADH@Z", 0x8C, "glob"),)
 LOOKBACK = 40
 # One temp is emitted as one run, so its two dead stores are neighbours. Without

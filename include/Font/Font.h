@@ -29,7 +29,7 @@ extern Font g_mediumFont;
 extern Font g_smallFont;
 extern Font g_tinyFont;
 
-class CDDSurface;
+class CDirectDrawSurface;
 
 class FontRenderer {
 public:
@@ -40,13 +40,19 @@ public:
 
     CSize MeasureText(CString text);
 
-    void
-    DrawGlyphRun(CString text, CDDSurface* surface, CRect clipRect, i32 x, i32 y, b32 blendGlyphs);
+    void DrawGlyphRun(
+        CString text,
+        CDirectDrawSurface* surface,
+        CRect clipRect,
+        i32 x,
+        i32 y,
+        b32 blendGlyphs
+    );
 
-    void DrawLine(CString text, CDDSurface* surface, i32 x, i32 y, b32 blendGlyphs);
+    void DrawLine(CString text, CDirectDrawSurface* surface, i32 x, i32 y, b32 blendGlyphs);
     void DrawLineClipped(
         CString text,
-        CDDSurface* surface,
+        CDirectDrawSurface* surface,
         CRect clipRect,
         i32 x,
         i32 y,
@@ -57,7 +63,7 @@ public:
 
     void DrawWrapped(
         CString remainingText,
-        CDDSurface* surface,
+        CDirectDrawSurface* surface,
         CRect bounds,
         b32 blendGlyphs,
         b32 centerText,

@@ -3,9 +3,9 @@
 
 #include <rva.h>
 
+#include <Gruntz/BrickzLogic.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/TileActionEvent.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Ints.h>
 

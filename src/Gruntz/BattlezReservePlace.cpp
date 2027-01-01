@@ -10,6 +10,7 @@
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/BrickzLogic.h>
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
@@ -31,7 +32,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StaminaPct.h>
-#include <Gruntz/TileActionEvent.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>

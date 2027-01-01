@@ -25,8 +25,8 @@ CFaderRadial::~CFaderRadial() {
 }
 
 RVA(0x0017fa40, 0x1f3)
-b32 CFaderRadial::Init(CFaderConfig* pInit) {
-    CRadialFaderConfig* init = static_cast<CRadialFaderConfig*>(pInit);
+b32 CFaderRadial::Init(CFaderInit* pInit) {
+    CFaderRadialInit* init = static_cast<CFaderRadialInit*>(pInit);
     SelectTarget(m_targetSurface, init->m_targetSurface);
     SelectSource(m_sourceSurface, init->m_sourceSurface);
 

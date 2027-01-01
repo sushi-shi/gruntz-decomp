@@ -3181,7 +3181,7 @@ b32 CGruntzMgr::PlayMovie(i32 entryId) {
     CSmackMgr player;
     IDirectSound* dsound = NULL;
 
-    CDDSurface* front = World()->GetPageMgr()->GetFrontPage()->GetSurface();
+    CDirectDrawSurface* front = World()->GetPageMgr()->GetFrontPage()->GetSurface();
     IDirectDraw2* dd2 = World()->GetDirectDrawMgr()->GetDirectDraw();
 
     if (!World()->GetSoundMgr()->HasWithPrefix("GAME")) {
@@ -4198,7 +4198,7 @@ void CGruntzMgr::SetMusic(b32 enabled) {
         return;
     }
     if (enabled) {
-        MidiSequence* sequence = midi->m_currentSequence;
+        CMidi* sequence = midi->m_currentSequence;
         if (sequence == NULL) {
             return;
         }

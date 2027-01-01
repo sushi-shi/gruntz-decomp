@@ -164,7 +164,7 @@ void CWap::SetRestoreHandler(SurfaceRestoreFn handler) {
 
 RVA(0x00155f60, 0x56)
 b32 CWap::SetDimensions(i32 w, i32 h, ColorDepth bpp) {
-    CDDrawFrontSurface* front = m_displayBuffers->GetFrontPage();
+    CFrontPage* front = m_displayBuffers->GetFrontPage();
     if (front->GetWidth() != w || front->GetHeight() != h) {
         if (!m_displayBuffers->ResizePages(w, h, bpp)) {
             return false;

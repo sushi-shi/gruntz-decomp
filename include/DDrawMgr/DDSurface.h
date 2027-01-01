@@ -67,11 +67,11 @@ GZ_ENUM_BEGIN(DDSurfacePoolKind)
     POOLKIND_ZBUFFER = 4
 GZ_ENUM_END(DDSurfacePoolKind)
 
-class CDDSurface {
+class CDirectDrawSurface {
 public:
-    CDDSurface();
+    CDirectDrawSurface();
 
-    virtual ~CDDSurface();
+    virtual ~CDirectDrawSurface();
     virtual i32 Init(CDirectDrawMgr* manager, i32 width, i32 height, ColorDepth bitDepth, i32 caps);
     virtual i32 Init(CDirectDrawMgr* manager, const DDSURFACEDESC* desc);
     virtual i32 Init(IDirectDrawSurface* surface);
@@ -107,10 +107,10 @@ public:
     void PutPixel(i32 x, i32 y, u8 color);
     i32 SetPalette(CDDPalette* palette, i32 unused);
     i32 FillRect(RECT* dstRect, i32 fillColor);
-    i32 Flip(CDDSurface* target);
+    i32 Flip(CDirectDrawSurface* target);
 
     void EnumAttachedSurfaces();
-    CDDSurface* GetAttachedSurface(i32 i);
+    CDirectDrawSurface* GetAttachedSurface(i32 i);
     i32 SetColorKey(u32 flags, DDCOLORKEY* key);
 
     i32 SetColorKeyVal(u32 flags, u32 key);
@@ -118,12 +118,13 @@ public:
     i32 SetDestColorKey(u32 key);
 
     void WaitForFlip();
-    i32 Blt(CDDSurface* src);
-    i32 BltEx(RECT* dstRect, CDDSurface* src, RECT* srcRect, u32 flags, DDBLTFX* fx);
-    i32 BltFast(u32 x, u32 y, CDDSurface* src, RECT* srcRect, u32 trans);
-    void Tile(CDDSurface* src, b32 useColorKey);
+    i32 Blt(CDirectDrawSurface* src);
+    i32 BltEx(RECT* dstRect, CDirectDrawSurface* src, RECT* srcRect, u32 flags, DDBLTFX* fx);
+    i32 BltFast(u32 x, u32 y, CDirectDrawSurface* src, RECT* srcRect, u32 trans);
+    void Tile(CDirectDrawSurface* src, b32 useColorKey);
     void DumpSurfaceInfo(i32 detailed);
-    i32 ShadeBlt(struct tagRECT* dstRect, CDDSurface* src, struct tagRECT* srcRect, i32 shade);
+    i32
+    ShadeBlt(struct tagRECT* dstRect, CDirectDrawSurface* src, struct tagRECT* srcRect, i32 shade);
     i32 GetColorKey();
 
     i32 Fill(u32 color);
@@ -170,7 +171,7 @@ public:
     void FlipVertical();
 
     i32 ScaleBlit(
-        CDDSurface* src,
+        CDirectDrawSurface* src,
         i32* pivot,
         i32 destX,
         i32 destY,
@@ -179,7 +180,7 @@ public:
         i32 colorkey
     );
     i32 RotateBlit(
-        CDDSurface* src,
+        CDirectDrawSurface* src,
         i32* pivot,
         i32 destX,
         i32 destY,
@@ -188,7 +189,7 @@ public:
         i32 colorkey
     );
     i32 RotateScaleBlit(
-        CDDSurface* src,
+        CDirectDrawSurface* src,
         i32* pivot,
         i32 destX,
         i32 destY,
@@ -198,7 +199,7 @@ public:
         i32 colorkey
     );
 
-    i32 StretchBlit(CDDSurface* src, RECT* srcRect, RECT* dstRect, i32 mode, i32 colorkey);
+    i32 StretchBlit(CDirectDrawSurface* src, RECT* srcRect, RECT* dstRect, i32 mode, i32 colorkey);
 
     void DrawWall(i32 x0, i32 y0, i32 x1, i32 y1, i32 halfWidth, i16 color, RECT clip);
     b32 InitBmp(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);
@@ -237,21 +238,21 @@ public:
     i32 m_bytesPerPixel;
     i32 m_pixelsPerRow;
 
-    i32(__cdecl* m_restoreCallback)(CDDSurface*);
+    i32(__cdecl* m_restoreCallback)(CDirectDrawSurface*);
     b32 m_hasColorKey;
 };
 
 RVA(0x00141310, 0x4)
-inline i32 CDDSurface::GetWidth() {
+inline i32 CDirectDrawSurface::GetWidth() {
     return m_apiDesc.dwWidth;
 }
 
 RVA(0x00141320, 0x4)
-inline i32 CDDSurface::GetHeight() {
+inline i32 CDirectDrawSurface::GetHeight() {
     return m_apiDesc.dwHeight;
 }
 
-inline CDDSurface::CDDSurface() {
+inline CDirectDrawSurface::CDirectDrawSurface() {
     m_ddSurface = NULL;
     m_ddSurfaceBack = NULL;
     m_pos = NULL;
@@ -260,21 +261,21 @@ inline CDDSurface::CDDSurface() {
     m_restoreCallback = NULL;
 }
 
-inline CDDSurface::~CDDSurface() {
+inline CDirectDrawSurface::~CDirectDrawSurface() {
     Term();
 }
 
 RVA(0x001413b0, 0xf)
-inline void CDDSurface::Unlock() {
+inline void CDirectDrawSurface::Unlock() {
     m_ddSurface->Unlock(NULL);
 }
 
 RVA(0x001413c0, 0xb)
-inline i32 CDDSurface::GetRowOffset(i32 n) {
+inline i32 CDirectDrawSurface::GetRowOffset(i32 n) {
     return m_apiDesc.lPitch * n;
 }
 
-inline u8 CDDSurface::GetPixel(i32 x, i32 y) {
+inline u8 CDirectDrawSurface::GetPixel(i32 x, i32 y) {
     u8* bits = static_cast<u8*>(Lock(NULL));
     if (bits != NULL) {
         i32 offset = m_bytesPerPixel * x;
@@ -286,7 +287,7 @@ inline u8 CDDSurface::GetPixel(i32 x, i32 y) {
     return 0;
 }
 
-inline void CDDSurface::PutPixel(i32 x, i32 y, u8 color) {
+inline void CDirectDrawSurface::PutPixel(i32 x, i32 y, u8 color) {
     u8* bits = static_cast<u8*>(Lock(NULL));
     if (bits != NULL) {
         i32 offset = m_bytesPerPixel * x;

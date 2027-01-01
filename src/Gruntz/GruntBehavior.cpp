@@ -14,7 +14,7 @@
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/AniMgr.h>
-#include <Gruntz/ArrivalFlagsPreset.h>
+#include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CompConAI.h>

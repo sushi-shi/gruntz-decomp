@@ -5,22 +5,22 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
+#include <Gruntz/ConveyorBeltState.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/DestructWarningState.h>
+#include <Gruntz/FallingItemState.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameTabContent.h>
+#include <Gruntz/GruntMachineState.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/LogicTypeId.h>
+#include <Gruntz/NextItemState.h>
 #include <Gruntz/PickupType.h>
-#include <Gruntz/SbiBeltPhase.h>
+#include <Gruntz/ResourceSlotRow.h>
 #include <Gruntz/SbiConfig.h>
-#include <Gruntz/SbiFallingItemState.h>
-#include <Gruntz/SbiHlRowState.h>
-#include <Gruntz/SbiMachineState.h>
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/StatusBarDock.h>
-#include <Gruntz/StatusBarHighlightRow.h>
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/StatusSampleMode.h>

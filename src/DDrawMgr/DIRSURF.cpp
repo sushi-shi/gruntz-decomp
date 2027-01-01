@@ -62,7 +62,7 @@ DATA(0x00283eb4)
 i32 g_dwRightShiftB;
 
 RVA(0x0013e0a0, 0x27)
-b32 CDDSurface::Init(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
+b32 CDirectDrawSurface::Init(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
     if (desc != NULL) {
         memcpy(&m_apiDesc, desc, sizeof(m_apiDesc));
     }
@@ -70,7 +70,7 @@ b32 CDDSurface::Init(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
 }
 
 RVA(0x0013e0d0, 0x66)
-b32 CDDSurface::Init(
+b32 CDirectDrawSurface::Init(
     CDirectDrawMgr* manager,
     i32 width,
     i32 height,
@@ -92,7 +92,7 @@ b32 CDDSurface::Init(
 }
 
 RVA(0x0013e140, 0x1a0)
-b32 CDDSurface::Init(IDirectDrawSurface* surface) {
+b32 CDirectDrawSurface::Init(IDirectDrawSurface* surface) {
     m_ddSurface = surface;
     memset(&m_apiDesc, 0, sizeof(m_apiDesc));
     m_apiDesc.dwSize = sizeof(DDSURFACEDESC);
@@ -152,7 +152,7 @@ b32 CDDSurface::Init(IDirectDrawSurface* surface) {
 }
 
 RVA(0x0013e2e0, 0x1f0)
-b32 CDDSurface::CreateSurface(CDirectDrawMgr* manager) {
+b32 CDirectDrawSurface::CreateSurface(CDirectDrawMgr* manager) {
     if (manager->GetDirectDraw() == NULL) {
         return false;
     }
@@ -225,9 +225,9 @@ b32 CDDSurface::CreateSurface(CDirectDrawMgr* manager) {
 }
 
 RVA(0x0013e4d0, 0x7e)
-void CDDSurface::Term() {
+void CDirectDrawSurface::Term() {
     for (u32 i = 0; i < static_cast<u32>(m_elements.GetSize()); i++) {
-        CDDSurface* e = static_cast<CDDSurface*>(m_elements[i]);
+        CDirectDrawSurface* e = static_cast<CDirectDrawSurface*>(m_elements[i]);
         delete e;
     }
     m_elements.RemoveAll();
@@ -247,7 +247,7 @@ void CDDSurface::Term() {
 }
 
 RVA(0x0013e550, 0x71)
-b32 CDDSurface::LoadFromMemory(
+b32 CDirectDrawSurface::LoadFromMemory(
     CDirectDrawMgr* manager,
     void* data,
     FileImageFormat format,
@@ -280,7 +280,7 @@ b32 CDDSurface::LoadFromMemory(
 }
 
 RVA(0x0013e5d0, 0xb1)
-b32 CDDSurface::LoadFromFile(CDirectDrawMgr* manager, char* sFile, u32 colorKey) {
+b32 CDirectDrawSurface::LoadFromFile(CDirectDrawMgr* manager, char* sFile, u32 colorKey) {
     char* pExt = strrchr(sFile, '.');
     if (pExt && stricmp(pExt, ".BMP") == 0) {
         if (!LoadBmp(manager, sFile)) {
@@ -299,7 +299,7 @@ b32 CDDSurface::LoadFromFile(CDirectDrawMgr* manager, char* sFile, u32 colorKey)
 }
 
 RVA(0x0013e690, 0x35)
-b32 CDDSurface::SetPalette(CDDPalette* palette, i32 unused) {
+b32 CDirectDrawSurface::SetPalette(CDDPalette* palette, i32 unused) {
     HRESULT hr = m_ddSurface->SetPalette(palette->m_palette);
     if (hr == DD_OK) {
         return true;
@@ -309,7 +309,7 @@ b32 CDDSurface::SetPalette(CDDPalette* palette, i32 unused) {
 }
 
 RVA(0x0013e6d0, 0x88)
-void* CDDSurface::Lock(RECT* rect) {
+void* CDirectDrawSurface::Lock(RECT* rect) {
     HRESULT hr = m_ddSurface->Lock(rect, &m_apiDesc, DDLOCK_WAIT, NULL);
     if (hr == DD_OK) {
         return m_apiDesc.lpSurface;
@@ -330,7 +330,7 @@ void* CDDSurface::Lock(RECT* rect) {
 }
 
 RVA(0x0013e760, 0x63)
-b32 CDDSurface::Fill(u32 color) {
+b32 CDirectDrawSurface::Fill(u32 color) {
     DDBLTFX fx;
     memset(&fx, 0, sizeof(fx));
     fx.dwSize = sizeof(fx);
@@ -343,7 +343,7 @@ b32 CDDSurface::Fill(u32 color) {
 }
 
 RVA(0x0013e7d0, 0x73)
-b32 CDDSurface::FillRect(RECT* dstRect, i32 fillColor) {
+b32 CDirectDrawSurface::FillRect(RECT* dstRect, i32 fillColor) {
     if (dstRect == NULL) {
         return false;
     }
@@ -359,7 +359,7 @@ b32 CDDSurface::FillRect(RECT* dstRect, i32 fillColor) {
 }
 
 RVA(0x0013e850, 0x93)
-i32 CDDSurface::Flip(CDDSurface* target) {
+i32 CDirectDrawSurface::Flip(CDirectDrawSurface* target) {
     IDirectDrawSurface* tsurf = NULL;
     if (target != NULL) {
         tsurf = target->GetDirectDrawSurface();
@@ -386,9 +386,9 @@ i32 CDDSurface::Flip(CDDSurface* target) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013e8f0, 0xb0)
-void CDDSurface::EnumAttachedSurfaces() {
+void CDirectDrawSurface::EnumAttachedSurfaces() {
     for (u32 i = 0; i < static_cast<u32>(m_elements.GetSize()); i++) {
-        CDDSurface* item = static_cast<CDDSurface*>(g_imageCache[i]);
+        CDirectDrawSurface* item = static_cast<CDirectDrawSurface*>(g_imageCache[i]);
         delete item;
     }
     m_elements.RemoveAll();
@@ -409,7 +409,7 @@ EnumAttachedSurfacesCallback(IDirectDrawSurface* surf, DDSURFACEDESC* desc, void
     IDirectDrawSurface* payload = NULL;
     HRESULT hr = surf->QueryInterface(IID_IDirectDrawSurface3, PtrOut(&payload));
     if (hr == DD_OK) {
-        CDDSurface* item = new CDDSurface;
+        CDirectDrawSurface* item = new CDirectDrawSurface;
 
         if (!item->Init(payload)) {
             delete item;
@@ -423,15 +423,15 @@ EnumAttachedSurfacesCallback(IDirectDrawSurface* surf, DDSURFACEDESC* desc, void
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013ea70, 0x21)
-CDDSurface* CDDSurface::GetAttachedSurface(i32 i) {
+CDirectDrawSurface* CDirectDrawSurface::GetAttachedSurface(i32 i) {
     if (i >= 0 && i < m_elements.GetSize()) {
-        return static_cast<CDDSurface*>(m_elements.GetAt(i));
+        return static_cast<CDirectDrawSurface*>(m_elements.GetAt(i));
     }
     return NULL;
 }
 
 RVA(0x0013eaa0, 0x39)
-i32 CDDSurface::SetColorKey(u32 flags, DDCOLORKEY* key) {
+i32 CDirectDrawSurface::SetColorKey(u32 flags, DDCOLORKEY* key) {
     HRESULT hr = m_ddSurface->SetColorKey(flags, key);
     if (hr != DD_OK) {
         CDirectDrawMgr::ReportError(DIRSURF_FILE, 851, hr);
@@ -443,7 +443,7 @@ i32 CDDSurface::SetColorKey(u32 flags, DDCOLORKEY* key) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013eae0, 0x24)
-i32 CDDSurface::SetColorKeyVal(u32 flags, u32 key) {
+i32 CDirectDrawSurface::SetColorKeyVal(u32 flags, u32 key) {
     DDCOLORKEY ck;
     ck.dwColorSpaceLowValue = key;
     ck.dwColorSpaceHighValue = key;
@@ -452,7 +452,7 @@ i32 CDDSurface::SetColorKeyVal(u32 flags, u32 key) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013eb10, 0x28)
-i32 CDDSurface::SetColorKeyRange(u32 flags, u32 lo, u32 hi) {
+i32 CDirectDrawSurface::SetColorKeyRange(u32 flags, u32 lo, u32 hi) {
     DDCOLORKEY ck;
     ck.dwColorSpaceLowValue = lo;
     ck.dwColorSpaceHighValue = hi;
@@ -460,7 +460,7 @@ i32 CDDSurface::SetColorKeyRange(u32 flags, u32 lo, u32 hi) {
 }
 
 RVA(0x0013eb40, 0x3c)
-void CDDSurface::SetSrcColorKey(u32 key) {
+void CDirectDrawSurface::SetSrcColorKey(u32 key) {
     DDCOLORKEY ck;
     ck.dwColorSpaceLowValue = key;
     ck.dwColorSpaceHighValue = key;
@@ -475,7 +475,7 @@ void CDDSurface::SetSrcColorKey(u32 key) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013eb80, 0x21)
-i32 CDDSurface::SetDestColorKey(u32 key) {
+i32 CDirectDrawSurface::SetDestColorKey(u32 key) {
     DDCOLORKEY ck;
     ck.dwColorSpaceLowValue = key;
     ck.dwColorSpaceHighValue = key;
@@ -484,7 +484,7 @@ i32 CDDSurface::SetDestColorKey(u32 key) {
 
 // @early-stop
 RVA(0x0013ebb0, 0x126)
-void CDDSurface::FlipVertical() {
+void CDirectDrawSurface::FlipVertical() {
     if (GetHeight() <= 1) {
         return;
     }
@@ -524,7 +524,7 @@ void CDDSurface::FlipVertical() {
 }
 
 RVA(0x0013ece0, 0xc7)
-b32 CDDSurface::BlitDirect(u8* src, RasterRowOrder rowOrder) {
+b32 CDirectDrawSurface::BlitDirect(u8* src, RasterRowOrder rowOrder) {
     u8* locked = static_cast<u8*>(Lock(NULL));
     if (locked == NULL) {
         return false;
@@ -555,7 +555,7 @@ b32 CDDSurface::BlitDirect(u8* src, RasterRowOrder rowOrder) {
 }
 
 RVA(0x0013edb0, 0x78)
-void CDDSurface::Clear(b32 white) {
+void CDirectDrawSurface::Clear(b32 white) {
     DDBLTFX fx;
     memset(&fx, 0, sizeof(fx));
     fx.dwSize = sizeof(fx);
@@ -574,13 +574,13 @@ void CDDSurface::Clear(b32 white) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013ee30, 0x29)
-void CDDSurface::WaitForFlip() {
+void CDirectDrawSurface::WaitForFlip() {
     while (m_ddSurface->GetFlipStatus(DDGFS_ISFLIPDONE) == DDERR_WASSTILLDRAWING) {
     }
 }
 
 RVA(0x0013ee60, 0x8d)
-i32 CDDSurface::Blt(CDDSurface* src) {
+i32 CDirectDrawSurface::Blt(CDirectDrawSurface* src) {
     LPRECT srcRect = &src->m_fullRect;
     LPRECT dstRect = &m_fullRect;
     HRESULT hr = m_ddSurface->Blt(dstRect, src->GetDirectDrawSurface(), srcRect, DDBLT_WAIT, NULL);
@@ -598,7 +598,13 @@ i32 CDDSurface::Blt(CDDSurface* src) {
 }
 
 RVA(0x0013eef0, 0x98)
-i32 CDDSurface::BltEx(RECT* dstRect, CDDSurface* src, RECT* srcRect, u32 flags, DDBLTFX* fx) {
+i32 CDirectDrawSurface::BltEx(
+    RECT* dstRect,
+    CDirectDrawSurface* src,
+    RECT* srcRect,
+    u32 flags,
+    DDBLTFX* fx
+) {
     HRESULT hr;
     if (src != NULL) {
         hr = m_ddSurface->Blt(dstRect, src->GetDirectDrawSurface(), srcRect, flags, fx);
@@ -619,7 +625,7 @@ i32 CDDSurface::BltEx(RECT* dstRect, CDDSurface* src, RECT* srcRect, u32 flags, 
 }
 
 RVA(0x0013ef90, 0x8b)
-i32 CDDSurface::BltFast(u32 x, u32 y, CDDSurface* src, RECT* srcRect, u32 trans) {
+i32 CDirectDrawSurface::BltFast(u32 x, u32 y, CDirectDrawSurface* src, RECT* srcRect, u32 trans) {
     HRESULT hr = m_ddSurface->BltFast(x, y, src->GetDirectDrawSurface(), srcRect, trans);
     if (hr == DDERR_SURFACELOST) {
         if (RestoreSurface()) {
@@ -638,7 +644,7 @@ i32 CDDSurface::BltFast(u32 x, u32 y, CDDSurface* src, RECT* srcRect, u32 trans)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013f020, 0x43f)
-b32 CDDSurface::ShadeBlt(RECT* dstRect, CDDSurface* src, RECT* srcRect, i32 shade) {
+b32 CDirectDrawSurface::ShadeBlt(RECT* dstRect, CDirectDrawSurface* src, RECT* srcRect, i32 shade) {
     RECT dr, sr;
     CopyRect(&dr, dstRect);
     CopyRect(&sr, srcRect);
@@ -719,7 +725,7 @@ b32 CDDSurface::ShadeBlt(RECT* dstRect, CDDSurface* src, RECT* srcRect, i32 shad
 }
 
 RVA(0x0013f460, 0x2da)
-b32 CDDSurface::ShadeRect(i32 pct, RECT* clip) {
+b32 CDirectDrawSurface::ShadeRect(i32 pct, RECT* clip) {
     if (pct > 100) {
         return false;
     }
@@ -819,7 +825,7 @@ void BuildColorChannelTables() {
 }
 
 RVA(0x0013f910, 0x4a)
-b32 CDDSurface::SaveFile(char* path, FileImageFormat type, CFileImagePal* pal, b32 append) {
+b32 CDirectDrawSurface::SaveFile(char* path, FileImageFormat type, CFileImagePal* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }
@@ -838,7 +844,7 @@ b32 CDDSurface::SaveFile(char* path, FileImageFormat type, CFileImagePal* pal, b
 }
 
 RVA(0x0013f960, 0x22)
-b32 CDDSurface::RestoreSurface() {
+b32 CDirectDrawSurface::RestoreSurface() {
     if (m_restoreCallback != NULL) {
         if (m_restoreCallback(this)) {
             return true;
@@ -851,7 +857,7 @@ b32 CDDSurface::RestoreSurface() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013f990, 0xc4)
-void CDDSurface::Tile(CDDSurface* src, b32 useColorKey) {
+void CDirectDrawSurface::Tile(CDirectDrawSurface* src, b32 useColorKey) {
     DWORD dwTrans = useColorKey ? DDBLTFAST_WAIT | DDBLTFAST_SRCCOLORKEY : DDBLTFAST_WAIT;
     for (i32 y = 0; y < GetHeight(); y += src->GetHeight()) {
         for (i32 x = 0; x < GetWidth(); x += src->GetWidth()) {
@@ -874,7 +880,7 @@ void CDDSurface::Tile(CDDSurface* src, b32 useColorKey) {
 }
 
 RVA(0x0013fa60, 0x40)
-i32 CDDSurface::GetColorKey() {
+i32 CDirectDrawSurface::GetColorKey() {
     DDCOLORKEY key;
     HRESULT hr = m_ddSurface->GetColorKey(DDCKEY_SRCBLT, &key);
     if (hr != DDERR_NOCOLORKEY) {
@@ -887,7 +893,12 @@ i32 CDDSurface::GetColorKey() {
 }
 
 RVA(0x0013faa0, 0x108)
-b32 CDDSurface::Blit(u8* src, ColorDepth bitcount, PALETTEENTRY* palette, RasterRowOrder rowOrder) {
+b32 CDirectDrawSurface::Blit(
+    u8* src,
+    ColorDepth bitcount,
+    PALETTEENTRY* palette,
+    RasterRowOrder rowOrder
+) {
     if (!IDX(m_bitDepth) == IDX(bitcount)) {
         return BlitDirect(src, rowOrder);
     }
@@ -921,7 +932,7 @@ b32 CDDSurface::Blit(u8* src, ColorDepth bitcount, PALETTEENTRY* palette, Raster
 }
 
 RVA(0x0013fbb0, 0x126)
-b32 CDDSurface::Blit168(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
+b32 CDirectDrawSurface::Blit168(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
     if (pal == NULL) {
         return false;
     }
@@ -955,7 +966,7 @@ b32 CDDSurface::Blit168(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
 }
 
 RVA(0x0013fce0, 0x17f)
-b32 CDDSurface::Blit1624(u8* srcv, RasterRowOrder rowOrder) {
+b32 CDirectDrawSurface::Blit1624(u8* srcv, RasterRowOrder rowOrder) {
     u8* locked = static_cast<u8*>(Lock(NULL));
     if (locked == NULL) {
         return false;
@@ -986,7 +997,7 @@ b32 CDDSurface::Blit1624(u8* srcv, RasterRowOrder rowOrder) {
 }
 
 RVA(0x0013fe60, 0x11e)
-b32 CDDSurface::Blit248(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
+b32 CDirectDrawSurface::Blit248(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
     if (pal == NULL) {
         return false;
     }
@@ -1020,7 +1031,7 @@ b32 CDDSurface::Blit248(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
 }
 
 RVA(0x0013ff80, 0x184)
-b32 CDDSurface::Blit2416(u8* srcv, RasterRowOrder rowOrder) {
+b32 CDirectDrawSurface::Blit2416(u8* srcv, RasterRowOrder rowOrder) {
     u8* locked = static_cast<u8*>(Lock(NULL));
     if (locked == NULL) {
         return false;
@@ -1062,7 +1073,7 @@ b32 CDDSurface::Blit2416(u8* srcv, RasterRowOrder rowOrder) {
 }
 
 RVA(0x00140110, 0x30b)
-b32 CDDSurface::Blit824(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
+b32 CDirectDrawSurface::Blit824(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
     if (pal == NULL) {
         return false;
     }
@@ -1096,7 +1107,7 @@ b32 CDDSurface::Blit824(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
 }
 
 RVA(0x00140420, 0x34f)
-b32 CDDSurface::Blit816(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
+b32 CDirectDrawSurface::Blit816(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
     if (pal == NULL) {
         return false;
     }
@@ -1136,7 +1147,7 @@ b32 CDDSurface::Blit816(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowOrder) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00140770, 0x326)
-void CDDSurface::DumpSurfaceInfo(b32 detailed) {
+void CDirectDrawSurface::DumpSurfaceInfo(b32 detailed) {
     memset(&m_apiDesc, 0, sizeof(m_apiDesc));
     m_apiDesc.dwSize = sizeof(DDSURFACEDESC);
     LPDDSURFACEDESC desc = &m_apiDesc;
@@ -1289,7 +1300,7 @@ void CDDSurface::DumpSurfaceInfo(b32 detailed) {
 #pragma optimize("", off)
 
 RVA(0x00140aa0, 0x1a3)
-b32 CDDSurface::DecodeRun8(u8* src) {
+b32 CDirectDrawSurface::DecodeRun8(u8* src) {
     u8* sp;
     i32 hold;
     u8* pbits;
@@ -1322,7 +1333,7 @@ b32 CDDSurface::DecodeRun8(u8* src) {
 }
 
 RVA(0x00140c50, 0x3e2)
-b32 CDDSurface::DecodeRun24(u8* src) {
+b32 CDirectDrawSurface::DecodeRun24(u8* src) {
     u8* inp;
     i32 rest;
     u8* dst;
@@ -1362,8 +1373,8 @@ b32 CDDSurface::DecodeRun24(u8* src) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00141040, 0x36)
-b32 CDDSurface::ScaleBlit(
-    CDDSurface* src,
+b32 CDirectDrawSurface::ScaleBlit(
+    CDirectDrawSurface* src,
     i32* pivot,
     i32 destX,
     i32 destY,
@@ -1378,7 +1389,13 @@ b32 CDDSurface::ScaleBlit(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00141080, 0x174)
-b32 CDDSurface::StretchBlit(CDDSurface* src, RECT* srcRect, RECT* dstRect, i32 mode, i32 colorkey) {
+b32 CDirectDrawSurface::StretchBlit(
+    CDirectDrawSurface* src,
+    RECT* srcRect,
+    RECT* dstRect,
+    i32 mode,
+    i32 colorkey
+) {
     RECT sr;
     ClipVtx v[4];
 
@@ -1412,8 +1429,8 @@ b32 CDDSurface::StretchBlit(CDDSurface* src, RECT* srcRect, RECT* dstRect, i32 m
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00141200, 0x39)
-b32 CDDSurface::RotateBlit(
-    CDDSurface* src,
+b32 CDirectDrawSurface::RotateBlit(
+    CDirectDrawSurface* src,
     i32* pivot,
     i32 destX,
     i32 destY,
@@ -1428,8 +1445,8 @@ b32 CDDSurface::RotateBlit(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00141240, 0x39)
-b32 CDDSurface::RotateScaleBlit(
-    CDDSurface* src,
+b32 CDirectDrawSurface::RotateScaleBlit(
+    CDirectDrawSurface* src,
     i32* pivot,
     i32 destX,
     i32 destY,
@@ -1443,12 +1460,20 @@ b32 CDDSurface::RotateScaleBlit(
 }
 
 RVA(0x00141280, 0x4a)
-void CDDSurface::DrawWall(i32 x0, i32 y0, i32 x1, i32 y1, i32 halfWidth, i16 color, RECT clip) {
+void CDirectDrawSurface::DrawWall(
+    i32 x0,
+    i32 y0,
+    i32 x1,
+    i32 y1,
+    i32 halfWidth,
+    i16 color,
+    RECT clip
+) {
     ProjectWallQuad(this, x0, y0, x1, y1, halfWidth, color, clip);
 }
 
 RVA(0x001412d0, 0x24)
-b32 CDDSurface::IsValid() {
+b32 CDirectDrawSurface::IsValid() {
     if (m_ddSurface != NULL && m_fullRect.right > 0 && m_fullRect.bottom > 0) {
         return true;
     }
@@ -1456,9 +1481,9 @@ b32 CDDSurface::IsValid() {
 }
 
 RVA(0x00141300, 0x3)
-DDSurfacePoolKind CDDSurface::GetPoolKind() {
+DDSurfacePoolKind CDirectDrawSurface::GetPoolKind() {
     return POOLKIND_PLAIN;
 }
 
-RVA_COMPGEN(0x00141330, 0x1e, ??_GCDDSurface@@UAEPAXI@Z)
-RVA_COMPGEN(0x00141350, 0x53, ??1CDDSurface@@UAE@XZ)
+RVA_COMPGEN(0x00141330, 0x1e, ??_GCDirectDrawSurface@@UAEPAXI@Z)
+RVA_COMPGEN(0x00141350, 0x53, ??1CDirectDrawSurface@@UAE@XZ)

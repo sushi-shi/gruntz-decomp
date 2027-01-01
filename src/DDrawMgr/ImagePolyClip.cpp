@@ -101,8 +101,8 @@ void ImageRotateBlit(
     i32 destX,
     i32 destY,
     i32* pivot,
-    CDDSurface* dst,
-    CDDSurface* src,
+    CDirectDrawSurface* dst,
+    CDirectDrawSurface* src,
     float rot,
     float scale,
     b32 useColorKey,
@@ -280,8 +280,8 @@ RVA(0x00146550, 0x4ca)
 b32 RotateRasterize(
     ClipVtx* verts,
     i32 n,
-    CDDSurface* dst,
-    CDDSurface* src,
+    CDirectDrawSurface* dst,
+    CDirectDrawSurface* src,
     b32 useColorKey,
     i32 colorkey,
     i32 clipLeft,
@@ -429,8 +429,8 @@ RVA(0x00146a20, 0x5b7)
 b32 DrawTexturedPolygon(
     ClipVtx* va,
     i32 n,
-    CDDSurface* dst,
-    CDDSurface* src,
+    CDirectDrawSurface* dst,
+    CDirectDrawSurface* src,
     b32 useColorKey,
     i32 colorkey
 ) {
@@ -636,7 +636,7 @@ b32 DrawTexturedPolygon(
 
 // @early-stop
 RVA(0x00146fe0, 0x1e2)
-b32 FillPolygon(ClipVtx* verts, i32 count, CDDSurface* surf, i16 color) {
+b32 FillPolygon(ClipVtx* verts, i32 count, CDirectDrawSurface* surf, i16 color) {
     i32 minY = RASTER_ROW_COUNT + 1;
     i32 maxY = -1;
     ClipVtx* prev = &verts[count - 1];
@@ -704,7 +704,7 @@ b32 FillPolygon(ClipVtx* verts, i32 count, CDDSurface* surf, i16 color) {
 // @early-stop
 RVA(0x001471d0, 0x1b4)
 b32 ProjectWallQuad(
-    CDDSurface* surface,
+    CDirectDrawSurface* surface,
     i32 x0,
     i32 y0,
     i32 x1,

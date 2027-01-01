@@ -18,8 +18,8 @@ RVA(0x0017fdf0, 0xb)
 CFaderSine::~CFaderSine() {}
 
 RVA(0x0017fe00, 0x12d)
-b32 CFaderSine::Init(CFaderConfig* pInit) {
-    CSineFaderConfig* init = static_cast<CSineFaderConfig*>(pInit);
+b32 CFaderSine::Init(CFaderInit* pInit) {
+    CFaderSineInit* init = static_cast<CFaderSineInit*>(pInit);
     m_previousFrame = 0;
     m_clearToBlack = init->m_clearToBlack;
     SelectTarget(m_targetSurface, init->m_targetSurface);

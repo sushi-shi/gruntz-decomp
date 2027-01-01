@@ -16,7 +16,7 @@ i32 EngStr_RenderText(
     void* worldContext,
     class CString* text,
     struct tagRECT* bounds,
-    class CDDSurface* drawSurface,
+    class CDirectDrawSurface* drawSurface,
     i32 fontSelection,
     i32 drawShadow,
     i32 red,

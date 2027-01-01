@@ -16,7 +16,7 @@
 const i32 MODEX_MAX_WIDTH = 320;
 
 RVA(0x001644a0, 0x1b0)
-b32 CDDrawFrontSurface::Init(i32 w, i32 h, ColorDepth bpp) {
+b32 CFrontPage::Init(i32 w, i32 h, ColorDepth bpp) {
     CWap* world = GetWorld();
     m_width = w;
     m_height = h;
@@ -78,7 +78,7 @@ RVA(0x00164650, 0x3)
 void CVirtPage::BlitDirtyRect(CVirtPage* other, const POINT& pos, const SIZE& size) {}
 
 RVA(0x00164660, 0x46)
-b32 CDDrawFrontSurface::RestoreIfLost() {
+b32 CFrontPage::RestoreIfLost() {
     if (m_surface != NULL) {
         if (m_surface->IsLost()) {
             if (m_surface->Restore() != DD_OK) {
@@ -92,7 +92,7 @@ b32 CDDrawFrontSurface::RestoreIfLost() {
 }
 
 RVA(0x001646b0, 0xde)
-b32 CDDrawFrontSurface::Resize(i32 w, i32 h, ColorDepth bpp) {
+b32 CFrontPage::Resize(i32 w, i32 h, ColorDepth bpp) {
     if (m_width == w && m_height == h && m_bpp == bpp) {
         return true;
     }

@@ -30,10 +30,10 @@ public:
         return m_ownerWindow != NULL;
     }
     i32 GetMasterVolume();
-    MidiSequence* LoadFile(const char* path, const char* name);
-    MidiSequence* LoadBuffer(const void* data, u32 dataBytes, const char* name);
-    void RegisterSequence(MidiSequence* sequence);
-    MidiSequence* FindSequence(const char* name);
+    CMidi* LoadFile(const char* path, const char* name);
+    CMidi* LoadBuffer(const void* data, u32 dataBytes, const char* name);
+    void RegisterSequence(CMidi* sequence);
+    CMidi* FindSequence(const char* name);
     b32 LoadAndPlayFile(const char* path, b32 looping, const char* name);
     b32 LoadAndPlayBuffer(const void* data, u32 dataBytes, b32 looping, const char* name);
     b32 PlaySequence(const char* name, b32 looping);
@@ -49,7 +49,7 @@ public:
         return m_currentSequence ? m_currentSequence->IsPlaying() : false;
     }
     void SelectSequence(const char* name) {
-        MidiSequence* sequence = FindSequence(name);
+        CMidi* sequence = FindSequence(name);
         if (sequence != NULL) {
             m_currentSequence = sequence;
         }
@@ -66,7 +66,7 @@ public:
     }
 
     CMapStringToOb m_sequences;
-    MidiSequence* m_currentSequence;
+    CMidi* m_currentSequence;
     HWND m_ownerWindow;
     HINSTANCE m_instanceHandle;
     b32 m_midiAvailable;

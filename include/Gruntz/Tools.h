@@ -4,7 +4,7 @@
 #include <Enums.h>
 #include <Ints.h>
 
-class CDDSurface;
+class CDirectDrawSurface;
 class CGruntzMgr;
 class CRegMgr;
 
@@ -41,7 +41,7 @@ b32 SaveOverlayBufferShot(
     b32 append
 );
 b32 SaveScreenshot(
-    CDDSurface* src,
+    CDirectDrawSurface* src,
     CRegMgr* settings,
     CGruntzMgr* mgr,
     i32 width,

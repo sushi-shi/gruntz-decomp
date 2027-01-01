@@ -24,7 +24,7 @@
 
 #include <stddef.h>
 
-class CDDSurface;
+class CDirectDrawSurface;
 class CDDrawShadeBlit;
 class CArchiver;
 class CWap;
@@ -163,7 +163,7 @@ public:
     virtual i32 Update(unsigned long deltaMs) OVERRIDE;
     virtual i32 Draw() OVERRIDE;
 
-    CDDSurface* m_fillSurface;
+    CDirectDrawSurface* m_fillSurface;
     CDDrawShadeBlit* m_fillBlitter;
     CImage* m_topImage;
     CImage* m_bottomImage;

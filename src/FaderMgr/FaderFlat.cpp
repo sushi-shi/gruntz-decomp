@@ -22,8 +22,8 @@ CFaderFlat::~CFaderFlat() {
 }
 
 RVA(0x0017f5e0, 0x7d)
-b32 CFaderFlat::Init(CFaderConfig* pInit) {
-    CFlatFaderConfig* init = static_cast<CFlatFaderConfig*>(pInit);
+b32 CFaderFlat::Init(CFaderInit* pInit) {
+    CFaderFlatInit* init = static_cast<CFaderFlatInit*>(pInit);
     SelectTarget(m_targetSurface, init->m_targetSurface);
     SelectSource(m_sourceSurface, init->m_sourceSurface);
     m_unusedOption = init->m_unusedOption;

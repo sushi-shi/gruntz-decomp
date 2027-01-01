@@ -167,7 +167,7 @@ void CDirectDrawMgr::Clear(b32 restoreDisplayMode) {
 }
 
 RVA(0x00142100, 0x18)
-void CDirectDrawMgr::RegisterSurface(CDDSurface* item) {
+void CDirectDrawMgr::RegisterSurface(CDirectDrawSurface* item) {
     item->m_pos = m_surfaces.AddTail(item);
 }
 
@@ -175,14 +175,14 @@ RVA(0x00142120, 0x31)
 void CDirectDrawMgr::ClearSurfaces() {
     POSITION pos = m_surfaces.GetHeadPosition();
     while (pos != NULL) {
-        CDDSurface* item = static_cast<CDDSurface*>(m_surfaces.GetNext(pos));
+        CDirectDrawSurface* item = static_cast<CDirectDrawSurface*>(m_surfaces.GetNext(pos));
         delete item;
     }
     m_surfaces.RemoveAll();
 }
 
 RVA(0x00142160, 0x24)
-void CDirectDrawMgr::RemoveSurface(CDDSurface* item) {
+void CDirectDrawMgr::RemoveSurface(CDirectDrawSurface* item) {
     m_surfaces.RemoveAt(item->m_pos);
     delete item;
 }
@@ -196,8 +196,8 @@ void CDirectDrawMgr::NoOpSurfacePoolHook() {}
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001421a0, 0xbe)
-CDDSurface* CDirectDrawMgr::CreateSurfaceFromDesc(const DDSURFACEDESC* desc) {
-    CDDSurface* item = new CDDSurface;
+CDirectDrawSurface* CDirectDrawMgr::CreateSurfaceFromDesc(const DDSURFACEDESC* desc) {
+    CDirectDrawSurface* item = new CDirectDrawSurface;
     if (!item->Init(this, desc)) {
         delete item;
         return NULL;
@@ -207,7 +207,7 @@ CDDSurface* CDirectDrawMgr::CreateSurfaceFromDesc(const DDSURFACEDESC* desc) {
 }
 
 RVA(0x00142260, 0xd2)
-CDDSurface* CDirectDrawMgr::LoadSurfaceFromPid(
+CDirectDrawSurface* CDirectDrawMgr::LoadSurfaceFromPid(
     PidHeader* hdr,
     FileImageFormat type,
     u32 size,
@@ -228,7 +228,7 @@ RVA_COMPGEN(0x00142340, 0x1e, ??_GCFileImageSurface@@UAEPAXI@Z)
 RVA_COMPGEN(0x00142360, 0x53, ??1CFileImageSurface@@UAE@XZ)
 
 RVA(0x001423c0, 0xd2)
-CDDSurface*
+CDirectDrawSurface*
 CDirectDrawMgr::CreateKeyedSurface(i32 width, i32 height, ColorDepth bitDepth, i32 caps, i32 key) {
     CFileImageSurface* item = new CFileImageSurface;
     if (!item->LoadKeyed(this, width, height, bitDepth, caps, key)) {
@@ -242,7 +242,7 @@ CDirectDrawMgr::CreateKeyedSurface(i32 width, i32 height, ColorDepth bitDepth, i
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001424a0, 0xbe)
-CDDSurface* CDirectDrawMgr::CreateFileSurfaceFromDesc(const DDSURFACEDESC* desc) {
+CDirectDrawSurface* CDirectDrawMgr::CreateFileSurfaceFromDesc(const DDSURFACEDESC* desc) {
     CFileImageSurface* item = new CFileImageSurface;
     if (!item->Init(this, desc)) {
         delete item;
@@ -253,7 +253,7 @@ CDDSurface* CDirectDrawMgr::CreateFileSurfaceFromDesc(const DDSURFACEDESC* desc)
 }
 
 RVA(0x00142560, 0xc8)
-CDDSurface* CDirectDrawMgr::LoadFileSurface(char* path, i32 caps, i32 colorKey) {
+CDirectDrawSurface* CDirectDrawMgr::LoadFileSurface(char* path, i32 caps, i32 colorKey) {
     CFileImageSurface* item = new CFileImageSurface;
     if (!item->LoadByExt(this, path, caps, colorKey)) {
         delete item;
@@ -267,7 +267,7 @@ CDDSurface* CDirectDrawMgr::LoadFileSurface(char* path, i32 caps, i32 colorKey) 
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00142630, 0xfe)
 i32 CDirectDrawMgr::LoadNumberedSurfaces(
-    CDDSurface** out,
+    CDirectDrawSurface** out,
     i32 start,
     i32 count,
     char* baseName,
@@ -286,7 +286,7 @@ i32 CDirectDrawMgr::LoadNumberedSurfaces(
             }
             strcat(buf, suffix);
         }
-        CDDSurface* item = LoadFileSurface(buf, caps, colorKey);
+        CDirectDrawSurface* item = LoadFileSurface(buf, caps, colorKey);
         if (item == NULL) {
             break;
         }
@@ -299,7 +299,7 @@ i32 CDirectDrawMgr::LoadNumberedSurfaces(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00142730, 0xc8)
-CDDSurface* CDirectDrawMgr::CreateOverlaySurface(i32 width, i32 height, i32 caps) {
+CDirectDrawSurface* CDirectDrawMgr::CreateOverlaySurface(i32 width, i32 height, i32 caps) {
     CDDrawOverlaySurface* item = new CDDrawOverlaySurface;
     if (!item->CreateOverlay(this, width, height, caps)) {
         delete item;
@@ -315,7 +315,7 @@ RVA_COMPGEN(0x00142820, 0x53, ??1CDDrawOverlaySurface@@UAE@XZ)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00142880, 0xbe)
-CDDSurface* CDirectDrawMgr::CreateOverlaySurfaceFromDesc(const DDSURFACEDESC* desc) {
+CDirectDrawSurface* CDirectDrawMgr::CreateOverlaySurfaceFromDesc(const DDSURFACEDESC* desc) {
     CDDrawOverlaySurface* item = new CDDrawOverlaySurface;
     if (!item->Init(this, desc)) {
         delete item;
@@ -328,7 +328,8 @@ CDDSurface* CDirectDrawMgr::CreateOverlaySurfaceFromDesc(const DDSURFACEDESC* de
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00142940, 0xd4)
-CDDSurface* CDirectDrawMgr::CreatePrimarySurface(i32 caps, i32 descFlags, i32 backBufferCount) {
+CDirectDrawSurface*
+CDirectDrawMgr::CreatePrimarySurface(i32 caps, i32 descFlags, i32 backBufferCount) {
     CDDrawPrimarySurface* item = new CDDrawPrimarySurface;
     if (!item->CreatePrimary(this, caps, descFlags, backBufferCount)) {
         delete item;
@@ -345,7 +346,7 @@ RVA_COMPGEN(0x00142a40, 0x53, ??1CDDrawPrimarySurface@@UAE@XZ)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00142aa0, 0xca)
-CDDSurface* CDirectDrawMgr::CreatePrimarySurfaceFromDesc(const DDSURFACEDESC* desc) {
+CDirectDrawSurface* CDirectDrawMgr::CreatePrimarySurfaceFromDesc(const DDSURFACEDESC* desc) {
     CDDrawPrimarySurface* item = new CDDrawPrimarySurface;
     if (!item->Init(this, desc)) {
         delete item;
@@ -357,7 +358,7 @@ CDDSurface* CDirectDrawMgr::CreatePrimarySurfaceFromDesc(const DDSURFACEDESC* de
 }
 
 RVA(0x00142b70, 0xce)
-CDDSurface* CDirectDrawMgr::CreateFlippingPrimarySurface(i32 backBufferCount) {
+CDirectDrawSurface* CDirectDrawMgr::CreateFlippingPrimarySurface(i32 backBufferCount) {
     CDDrawPrimarySurface* item = new CDDrawPrimarySurface;
     if (!item->CreatePrimary(
             this,
@@ -376,7 +377,7 @@ CDDSurface* CDirectDrawMgr::CreateFlippingPrimarySurface(i32 backBufferCount) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00142c40, 0xd7)
-CDDSurface* CDirectDrawMgr::CreateZBufferSurface(
+CDirectDrawSurface* CDirectDrawMgr::CreateZBufferSurface(
     i32 width,
     i32 height,
     i32 caps,
@@ -399,7 +400,7 @@ RVA_COMPGEN(0x00142d40, 0x53, ??1CDDrawZBufferSurface@@UAE@XZ)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00142da0, 0xbe)
-CDDSurface* CDirectDrawMgr::CreateZBufferSurfaceFromDesc(const DDSURFACEDESC* desc) {
+CDirectDrawSurface* CDirectDrawMgr::CreateZBufferSurfaceFromDesc(const DDSURFACEDESC* desc) {
     CDDrawZBufferSurface* item = new CDDrawZBufferSurface;
     if (!item->Init(this, desc)) {
         delete item;
@@ -410,7 +411,7 @@ CDDSurface* CDirectDrawMgr::CreateZBufferSurfaceFromDesc(const DDSURFACEDESC* de
 }
 
 RVA(0x00142e60, 0x27)
-CDDSurface* CDirectDrawMgr::CreateOffscreenSurface(
+CDirectDrawSurface* CDirectDrawMgr::CreateOffscreenSurface(
     i32 width,
     i32 height,
     ColorDepth bitDepth,
@@ -429,7 +430,7 @@ CDDSurface* CDirectDrawMgr::CreateOffscreenSurface(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00142e90, 0x1d)
-CDDSurface* CDirectDrawMgr::LoadSystemMemorySurface(char* path, i32 caps, i32 colorKey) {
+CDirectDrawSurface* CDirectDrawMgr::LoadSystemMemorySurface(char* path, i32 caps, i32 colorKey) {
     return LoadFileSurface(path, caps | DDSCAPS_SYSTEMMEMORY | DDSCAPS_OFFSCREENPLAIN, colorKey);
 }
 
@@ -664,7 +665,7 @@ DDSURFACEDESC* CDirectDrawMgr::ResetSurfaceDesc() {
 }
 
 RVA(0x00143630, 0x10d)
-CDDSurface* CDirectDrawMgr::WrapAttachedSurface(CDDSurface* srcSurface, i32 caps) {
+CDirectDrawSurface* CDirectDrawMgr::WrapAttachedSurface(CDirectDrawSurface* srcSurface, i32 caps) {
     IDirectDrawSurface* attached = NULL;
     DDSCAPS want;
     want.dwCaps = caps;
@@ -674,7 +675,7 @@ CDDSurface* CDirectDrawMgr::WrapAttachedSurface(CDDSurface* srcSurface, i32 caps
         return NULL;
     }
 
-    CDDSurface* item = new CDDSurface;
+    CDirectDrawSurface* item = new CDirectDrawSurface;
     if (!item->Init(attached)) {
         delete item;
         return NULL;

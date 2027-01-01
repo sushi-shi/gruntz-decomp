@@ -15,8 +15,8 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniMgr.h>
-#include <Gruntz/ArrivalFlagsPreset.h>
 #include <Gruntz/BattlezTask.h>
+#include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CompConAI.h>
@@ -63,6 +63,7 @@
 #include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapCellInline.h>
+#include <Gruntz/MapMgr.h>
 #include <Gruntz/MapTraversalInline.h>
 #include <Gruntz/MotionMgr.h>
 #include <Gruntz/MovingLogicSerial.h>
@@ -92,7 +93,6 @@
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileCoordMacros.h>
-#include <Gruntz/TileGrid.h>
 #include <Gruntz/TraitorMode.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>

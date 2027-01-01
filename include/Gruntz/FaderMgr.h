@@ -7,7 +7,7 @@
 #include <Ints.h>
 #include <Wap32/Object.h>
 
-GZ_ENUM_FORWARD(FaderKind);
+GZ_ENUM_FORWARD(FaderType);
 
 typedef CArray<CFader*, CFader*> CFaderArray;
 
@@ -15,9 +15,13 @@ class CFaderMgr {
 public:
     CFaderMgr();
     ~CFaderMgr();
-    b32 Init(class CDDSurface* target, class CDDSurface* source, class CDirectDrawMgr* manager);
+    b32 Init(
+        class CDirectDrawSurface* target,
+        class CDirectDrawSurface* source,
+        class CDirectDrawMgr* manager
+    );
     void Term();
-    CFader* Add(FaderKind nFaderType, class CFaderConfig* pInit);
+    CFader* Add(FaderType nFaderType, class CFaderInit* pInit);
 
     void Remove(CFader* pFader);
     void DeleteAll();
@@ -25,8 +29,8 @@ public:
     void SetTraceEnabled(b32 enabled);
     void Trace(CString s);
 
-    class CDDSurface* m_defaultTarget;
-    class CDDSurface* m_defaultSource;
+    class CDirectDrawSurface* m_defaultTarget;
+    class CDirectDrawSurface* m_defaultSource;
     b32 m_initialized;
     b32 m_traceEnabled;
     CFaderArray m_faders;

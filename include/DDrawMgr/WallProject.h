@@ -3,10 +3,10 @@
 
 #include <Ints.h>
 
-class CDDSurface;
+class CDirectDrawSurface;
 
 b32 ProjectWallQuad(
-    CDDSurface* surface,
+    CDirectDrawSurface* surface,
     i32 x0,
     i32 y0,
     i32 x1,

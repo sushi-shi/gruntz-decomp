@@ -84,7 +84,7 @@ void CDDrawPaletteResource::Term() {
 
 RVA(0x00168fd0, 0x24)
 b32 CDDrawPaletteResource::ApplyToFrontSurface() {
-    CDDrawFrontSurface* front = GetWorld()->GetPageMgr()->GetFrontPage();
+    CFrontPage* front = GetWorld()->GetPageMgr()->GetFrontPage();
     if (front->m_bpp != BPP_PALETTED_8) {
         return true;
     }

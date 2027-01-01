@@ -52,7 +52,7 @@ b32 SaveFrontBufferShotImpl(
     char* name,
     b32 append
 ) {
-    CDDrawFrontSurface* front = mgr->World()->GetPageMgr()->GetFrontPage();
+    CFrontPage* front = mgr->World()->GetPageMgr()->GetFrontPage();
     if (front == NULL) {
         return false;
     }
@@ -78,7 +78,7 @@ b32 SaveBackBufferShot(
     if (buffer == NULL) {
         return false;
     }
-    CDDSurface* surface = buffer->GetSurface();
+    CDirectDrawSurface* surface = buffer->GetSurface();
     if (surface == NULL) {
         return false;
     }
@@ -98,7 +98,7 @@ b32 SaveOverlayBufferShot(
     if (buffer == NULL) {
         return false;
     }
-    CDDSurface* surface = buffer->GetSurface();
+    CDirectDrawSurface* surface = buffer->GetSurface();
     if (surface == NULL) {
         return false;
     }
@@ -107,7 +107,7 @@ b32 SaveOverlayBufferShot(
 
 RVA(0x00114ff0, 0x1b3)
 b32 SaveScreenshot(
-    CDDSurface* src,
+    CDirectDrawSurface* src,
     CRegMgr* settings,
     CGruntzMgr* mgr,
     i32 width,
@@ -142,7 +142,8 @@ b32 SaveScreenshot(
     if (deviceManager == NULL) {
         return false;
     }
-    CDDSurface* image = deviceManager->CreateOffscreenSurface(width, height, BPP_RGB_16, 0, -1);
+    CDirectDrawSurface* image =
+        deviceManager->CreateOffscreenSurface(width, height, BPP_RGB_16, 0, -1);
     if (image == NULL) {
         return false;
     }
@@ -211,11 +212,11 @@ i32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b3
             return 0;
         }
     }
-    CDDSurface* dst = node->GetSurface();
+    CDirectDrawSurface* dst = node->GetSurface();
     if (!dst) {
         return 0;
     }
-    CDDSurface* srcHandle = src->m_surface;
+    CDirectDrawSurface* srcHandle = src->m_surface;
     if (!srcHandle) {
         return 0;
     }
@@ -244,7 +245,7 @@ i32 DrawTextToFrontSurface(
     i32 blue,
     i32 centerText
 ) {
-    CDDrawFrontSurface* frontSurface = surfaceMgr->GetPageMgr()->GetFrontPage();
+    CFrontPage* frontSurface = surfaceMgr->GetPageMgr()->GetFrontPage();
 
     if (frontSurface == NULL) {
         return 0;
@@ -392,7 +393,7 @@ i32 EngStr_RenderText(
     void* worldContext,
     CString* text,
     RECT* bounds,
-    CDDSurface* drawSurface,
+    CDirectDrawSurface* drawSurface,
     i32 fontSelection,
     i32 drawShadow,
     i32 red,
@@ -472,7 +473,7 @@ i32 DrawCenteredPageText(
             return 0;
         }
     }
-    CDDSurface* surface = renderSurface->GetSurface();
+    CDirectDrawSurface* surface = renderSurface->GetSurface();
     if (surface == NULL) {
         return 0;
     }

@@ -3,14 +3,14 @@
 
 #include <Ints.h>
 
-class CDDSurface;
+class CDirectDrawSurface;
 
 void ImageRotateBlit(
     i32 destX,
     i32 destY,
     i32* pivot,
-    CDDSurface* dst,
-    CDDSurface* src,
+    CDirectDrawSurface* dst,
+    CDirectDrawSurface* src,
     float rot,
     float scale,
     i32 mode,

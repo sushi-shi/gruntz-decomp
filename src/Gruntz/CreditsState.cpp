@@ -208,7 +208,7 @@ b32 CCreditsState::OnUpdate() {
     }
 
     if (m_fxEnabled) {
-        MidiSequence* monolithSequence = GetGameManager()->GetMidiMgr()->FindSequence("MONOLITH");
+        CMidi* monolithSequence = GetGameManager()->GetMidiMgr()->FindSequence("MONOLITH");
         if (monolithSequence && !monolithSequence->IsPlaying()) {
             LoadCreditzAssets();
         }
@@ -306,7 +306,7 @@ b32 CCreditsState::InitAttractTitle() {
         return false;
     }
     m_stateResources = creditsResources;
-    CDDSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
+    CDirectDrawSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
     surface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
     m_world->GetPageMgr()->CopyBackToOverlay();
     DissolveFadeIn(80, 1000, 0, true);
@@ -320,7 +320,7 @@ b32 CCreditsState::UpdateCredits() {
         return false;
     }
 
-    CDDSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
+    CDirectDrawSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
 
     CountDown(m_scrollReseedTimer, g_frameDelta);
     if (m_fxEnabled != false) {
@@ -393,7 +393,7 @@ b32 CCreditsState::SetupTitle() {
         delete[] text;
     }
     m_clipRegion.CreateRectRgn(50, 0, 590, SCREEN_H_PX);
-    CDDSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
+    CDirectDrawSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
     HDC hdc = NULL;
     surface->GetDirectDrawSurface()->GetDC(&hdc);
     if (hdc) {
@@ -460,24 +460,24 @@ void CCreditsState::LoadCreditzAssets() {
     if (m_fxEnabled) {
         m_flashTimer = 0;
         m_fadeCountdown = 3000;
-        MidiSequence* creditsSequence = m_mgr->GetMidiMgr()->FindSequence("CREDITZ");
+        CMidi* creditsSequence = m_mgr->GetMidiMgr()->FindSequence("CREDITZ");
         if (creditsSequence != NULL && creditsSequence->IsPlaying()) {
             creditsSequence->Pause();
         }
-        MidiSequence* monolithSequence = m_mgr->GetMidiMgr()->FindSequence("MONOLITH");
+        CMidi* monolithSequence = m_mgr->GetMidiMgr()->FindSequence("MONOLITH");
         if (monolithSequence != NULL) {
             g_gameReg->GetMidiMgr()->m_currentSequence = monolithSequence;
             g_gameReg->GetMidiMgr()->RestartCurrent(false);
         }
     } else {
         m_fadeCountdown = 0;
-        MidiSequence* currentSequence = m_mgr->GetMidiMgr()->m_currentSequence;
-        MidiSequence* monolithSequence = g_gameReg->GetMidiMgr()->FindSequence("MONOLITH");
+        CMidi* currentSequence = m_mgr->GetMidiMgr()->m_currentSequence;
+        CMidi* monolithSequence = g_gameReg->GetMidiMgr()->FindSequence("MONOLITH");
         if (currentSequence == monolithSequence && monolithSequence != NULL
             && monolithSequence->IsPlaying()) {
             monolithSequence->End();
         }
-        MidiSequence* creditsSequence = m_mgr->GetMidiMgr()->FindSequence("CREDITZ");
+        CMidi* creditsSequence = m_mgr->GetMidiMgr()->FindSequence("CREDITZ");
         if (creditsSequence != NULL && currentSequence != creditsSequence) {
             m_mgr->GetMidiMgr()->m_currentSequence = creditsSequence;
             if (!creditsSequence->IsPlaying()) {

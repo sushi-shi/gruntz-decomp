@@ -22,8 +22,8 @@ CFaderLight::~CFaderLight() {
 }
 
 RVA(0x001804a0, 0x182)
-b32 CFaderLight::Init(CFaderConfig* pInit) {
-    CLightFaderConfig* init = static_cast<CLightFaderConfig*>(pInit);
+b32 CFaderLight::Init(CFaderInit* pInit) {
+    CFaderLightInit* init = static_cast<CFaderLightInit*>(pInit);
     m_previousFrame = 0;
     SelectTarget(m_targetSurface, init->m_targetSurface);
     SelectSource(m_sourceSurface, init->m_sourceSurface);

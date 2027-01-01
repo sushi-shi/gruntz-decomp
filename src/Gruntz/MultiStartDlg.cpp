@@ -535,7 +535,7 @@ void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
     GetMaxGruntzComboBox(slot);
     GetReadyCheck(slot);
     CPlayerSlot* player = &m_gameManager->GetPlayer(slot);
-    if (typeControl->GetCurSel() == IDX(MULTI_PLAYER_SLOT_CLOSED)) {
+    if (typeControl->GetCurSel() == IDX(PLAYER_TYPE_NONE)) {
         if (player->IsHumanControlled() && player->IsActive()) {
             g_multi->DropLobbyPlayer(player->GetPlayerIndex());
         } else if (!player->IsHumanControlled() && player->IsActive()) {
@@ -546,7 +546,7 @@ void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
         nameControl->EnableWindow(false);
         colourControl->EnableWindow(false);
     } else {
-        if (typeControl->GetCurSel() != IDX(MULTI_PLAYER_HUMAN)) {
+        if (typeControl->GetCurSel() != IDX(PLAYER_TYPE_HUMAN)) {
             if (player->IsHumanControlled()) {
                 if (player->IsActive()) {
                     g_multi->DropLobbyPlayer(player->GetPlayerIndex());
@@ -560,7 +560,7 @@ void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
             player->m_ready = true;
             player->SetHumanControlled(false);
             player->m_difficulty = static_cast<BattlezDifficulty>(
-                typeControl->GetCurSel() - IDX(MULTI_PLAYER_COMPUTER_EASY)
+                typeControl->GetCurSel() - IDX(PLAYER_TYPE_COMPUTER_EASY)
             );
             player->m_active = true;
             player->m_name = g_computerNames[slot];
@@ -912,17 +912,17 @@ b32 CMultiStartDlg::UpdatePlayers(b32 force) {
                 GetNameEditCtrl(slot)->SetWindowTextA(player->GetName());
                 if (player->IsHumanControlled()) {
                     CComboBox* typeCombo = GetTypeComboBox(slot);
-                    typeCombo->SetCurSel(IDX(MULTI_PLAYER_HUMAN));
+                    typeCombo->SetCurSel(IDX(PLAYER_TYPE_HUMAN));
                 } else {
                     i32 difficulty = IDX(player->GetDifficulty());
                     CComboBox* typeCombo = GetTypeComboBox(slot);
-                    typeCombo->SetCurSel(difficulty + IDX(MULTI_PLAYER_COMPUTER_EASY));
+                    typeCombo->SetCurSel(difficulty + IDX(PLAYER_TYPE_COMPUTER_EASY));
                 }
                 HandleTypeSelchange(slot);
             } else {
                 GetNameEditCtrl(slot)->SetWindowTextA("");
                 CComboBox* typeCombo = GetTypeComboBox(slot);
-                typeCombo->SetCurSel(IDX(MULTI_PLAYER_SLOT_CLOSED));
+                typeCombo->SetCurSel(IDX(PLAYER_TYPE_NONE));
                 HandleTypeSelchange(slot);
             }
         }

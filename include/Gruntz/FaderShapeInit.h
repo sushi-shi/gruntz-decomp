@@ -1,16 +1,16 @@
-#ifndef GRUNTZ_GRUNTZ_SHAPEFADERCONFIG_H
-#define GRUNTZ_GRUNTZ_SHAPEFADERCONFIG_H
+#ifndef GRUNTZ_GRUNTZ_FADERSHAPEINIT_H
+#define GRUNTZ_GRUNTZ_FADERSHAPEINIT_H
 
 #include <rva.h>
 
-#include <Gruntz/FaderConfig.h>
+#include <Gruntz/FaderInit.h>
 
 GZ_ENUM_FORWARD(FaderMode);
 
-class CShapeFaderConfig : public CFaderConfig {
+class CFaderShapeInit : public CFaderInit {
 public:
-    CShapeFaderConfig();
-    class CDDSurface* m_warpSurface;
+    CFaderShapeInit();
+    class CDirectDrawSurface* m_warpSurface;
     i32 m_halfWidth;
     GZ_ENUM_STORAGE(FaderMode, u32) m_mode;
     b32 m_stripCopy;
@@ -20,4 +20,4 @@ public:
     class CDDPalette* m_palette;
 };
 
-#endif // GRUNTZ_GRUNTZ_SHAPEFADERCONFIG_H
+#endif // GRUNTZ_GRUNTZ_FADERSHAPEINIT_H

@@ -10,11 +10,11 @@
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/HealthGlyph.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRefMacros.h>
+#include <Gruntz/SmallIconFrame.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Image/CImage.h>

@@ -6,7 +6,7 @@
 #include <Enums.h>
 #include <Ints.h>
 
-class CDDSurface;
+class CDirectDrawSurface;
 
 struct ClipVtx {
     float m_x, m_y, m_u, m_v;
@@ -24,8 +24,8 @@ GZ_ENUM_CONST_END(RasterLimits)
 b32 RotateRasterize(
     ClipVtx* verts,
     i32 n,
-    CDDSurface* dst,
-    CDDSurface* src,
+    CDirectDrawSurface* dst,
+    CDirectDrawSurface* src,
     b32 useColorKey,
     i32 colorkey,
     i32 clipLeft,
@@ -37,8 +37,8 @@ b32 RotateRasterize(
 b32 DrawTexturedPolygon(
     ClipVtx* va,
     i32 n,
-    CDDSurface* dst,
-    CDDSurface* src,
+    CDirectDrawSurface* dst,
+    CDirectDrawSurface* src,
     b32 useColorKey,
     i32 colorkey
 );
@@ -52,6 +52,6 @@ b32 ClipPolygonToRect(
     i32 clipBottom
 );
 
-b32 FillPolygon(ClipVtx* verts, i32 count, CDDSurface* surf, i16 color);
+b32 FillPolygon(ClipVtx* verts, i32 count, CDirectDrawSurface* surf, i16 color);
 
 #endif

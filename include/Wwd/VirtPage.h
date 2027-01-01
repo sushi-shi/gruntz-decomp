@@ -11,7 +11,7 @@
 
 #include <stddef.h>
 
-class CDDSurface;
+class CDirectDrawSurface;
 class CWap;
 class CRezItm;
 
@@ -44,7 +44,7 @@ public:
 
     virtual b32 Resize(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
     virtual b32 Init(i32 w, i32 h, ColorDepth bpp, i32 flags);
-    virtual b32 Init(CDDSurface* src);
+    virtual b32 Init(CDirectDrawSurface* src);
     virtual b32 LoadImage(CRezItm* src);
     virtual b32 LoadImageFile(char* path);
 
@@ -66,13 +66,13 @@ inline CVirtPage::~CVirtPage() {
     Term();
 }
 
-class CDDrawFrontSurface : public CPage {
+class CFrontPage : public CPage {
 public:
-    CDDrawFrontSurface(CWap* owner, i32 id, i32 flags) : CPage(owner, id, flags) {
+    CFrontPage(CWap* owner, i32 id, i32 flags) : CPage(owner, id, flags) {
         m_surface = NULL;
     }
 
-    virtual ~CDDrawFrontSurface() OVERRIDE;
+    virtual ~CFrontPage() OVERRIDE;
 
     RVA(0x00159150, 0x24)
     virtual b32 IsValid() OVERRIDE {
@@ -91,12 +91,12 @@ public:
 };
 
 RVA(0x001591b0, 0x19)
-inline CDDrawFrontSurface::~CDDrawFrontSurface() {
+inline CFrontPage::~CFrontPage() {
     Term();
 }
 
 RVA(0x001591d0, 0x8)
-inline void CDDrawFrontSurface::Term() {
+inline void CFrontPage::Term() {
     m_width = 0;
 }
 

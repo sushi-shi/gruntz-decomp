@@ -15,7 +15,12 @@
 #include <string.h>
 
 RVA(0x00143cf0, 0x16b)
-b32 CDDSurface::InitBmp(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps) {
+b32 CDirectDrawSurface::InitBmp(
+    CDirectDrawMgr* manager,
+    void* data,
+    i32 dataSize,
+    i32 surfaceCaps
+) {
     BmpFileImage* image = static_cast<BmpFileImage*>(data);
     ColorDepth sourceDepth = static_cast<ColorDepth>(image->m_info.m_bmiHeader.biBitCount);
     i32 width = image->m_info.m_bmiHeader.biWidth;
@@ -44,7 +49,7 @@ b32 CDDSurface::InitBmp(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 s
         palette = manager->GetActivePalette();
     }
 
-    if (!CDDSurface::Init(manager, width, height, BPP_UNSET, surfaceCaps)) {
+    if (!CDirectDrawSurface::Init(manager, width, height, BPP_UNSET, surfaceCaps)) {
         return false;
     }
 
@@ -62,7 +67,7 @@ b32 CDDSurface::InitBmp(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 s
 }
 
 RVA(0x00143e60, 0x15b)
-b32 CDDSurface::InitBmp(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
+b32 CDirectDrawSurface::InitBmp(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
     CFile file;
     if (!file.Open(path, CFile::modeRead)) {
         return false;
@@ -89,7 +94,7 @@ b32 CDDSurface::InitBmp(CDirectDrawMgr* manager, const char* path, i32 surfaceCa
 
 // @early-stop
 RVA(0x00143fc0, 0x142)
-b32 CDDSurface::DecodeBmp(CDirectDrawMgr* manager, void* data, u32 dataSize) {
+b32 CDirectDrawSurface::DecodeBmp(CDirectDrawMgr* manager, void* data, u32 dataSize) {
     BmpFileImage* image = static_cast<BmpFileImage*>(data);
     i32 width = image->m_info.m_bmiHeader.biWidth;
     i32 height = image->m_info.m_bmiHeader.biHeight;
@@ -135,7 +140,7 @@ b32 CDDSurface::DecodeBmp(CDirectDrawMgr* manager, void* data, u32 dataSize) {
 }
 
 RVA(0x00144110, 0x156)
-b32 CDDSurface::LoadBmp(CDirectDrawMgr* manager, char* path) {
+b32 CDirectDrawSurface::LoadBmp(CDirectDrawMgr* manager, char* path) {
     CFile file;
     if (!file.Open(path, CFile::modeRead)) {
         return false;
@@ -161,7 +166,7 @@ b32 CDDSurface::LoadBmp(CDirectDrawMgr* manager, char* path) {
 }
 
 RVA(0x00144270, 0xd2)
-b32 CDDSurface::InitRes(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCaps) {
+b32 CDirectDrawSurface::InitRes(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCaps) {
     HRSRC resource = FindResource(g_resModule, resourceName, RT_BITMAP);
     if (resource == NULL) {
         return false;
@@ -188,7 +193,7 @@ b32 CDDSurface::InitRes(CDirectDrawMgr* manager, char* resourceName, i32 surface
     m_apiDesc.ddsCaps.dwCaps = surfaceCaps | DDSCAPS_OFFSCREENPLAIN;
     m_apiDesc.dwWidth = width;
     m_apiDesc.dwHeight = height;
-    if (!CDDSurface::Init(manager, NULL)) {
+    if (!CDirectDrawSurface::Init(manager, NULL)) {
         return false;
     }
 
@@ -200,7 +205,7 @@ b32 CDDSurface::InitRes(CDirectDrawMgr* manager, char* resourceName, i32 surface
 }
 
 RVA(0x00144350, 0x5f)
-b32 CDDSurface::SaveBmp(char* path, CFileImagePal* pal, b32 append) {
+b32 CDirectDrawSurface::SaveBmp(char* path, CFileImagePal* pal, b32 append) {
     switch (m_bitDepth) {
         case BPP_RGB_24:
             return SaveBmp24(path, pal, append);
@@ -214,7 +219,7 @@ b32 CDDSurface::SaveBmp(char* path, CFileImagePal* pal, b32 append) {
 }
 
 RVA(0x001443b0, 0x284)
-b32 CDDSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 append) {
+b32 CDirectDrawSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }
@@ -295,7 +300,7 @@ b32 CDDSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 append) {
 
 // @early-stop
 RVA(0x00144640, 0x2be)
-b32 CDDSurface::SaveBmp16(char* path, CFileImagePal* pal, b32 append) {
+b32 CDirectDrawSurface::SaveBmp16(char* path, CFileImagePal* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }
@@ -379,7 +384,7 @@ b32 CDDSurface::SaveBmp16(char* path, CFileImagePal* pal, b32 append) {
 }
 
 RVA(0x00144900, 0x227)
-b32 CDDSurface::SaveBmp24(const char* path, CFileImagePal* pal, b32 append) {
+b32 CDirectDrawSurface::SaveBmp24(const char* path, CFileImagePal* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }
@@ -444,7 +449,12 @@ b32 CDDSurface::SaveBmp24(const char* path, CFileImagePal* pal, b32 append) {
 }
 
 RVA(0x00144b30, 0x250)
-b32 CDDSurface::InitPcx(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps) {
+b32 CDirectDrawSurface::InitPcx(
+    CDirectDrawMgr* manager,
+    void* data,
+    i32 dataSize,
+    i32 surfaceCaps
+) {
     PcxHeader* image = static_cast<PcxHeader*>(data);
     if (image == NULL) {
         return false;
@@ -538,7 +548,7 @@ b32 CDDSurface::InitPcx(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 s
 }
 
 RVA(0x00144d80, 0x15b)
-b32 CDDSurface::InitPcx(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
+b32 CDirectDrawSurface::InitPcx(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
     CFile file;
     if (!file.Open(path, CFile::modeRead)) {
         return false;
@@ -564,7 +574,7 @@ b32 CDDSurface::InitPcx(CDirectDrawMgr* manager, const char* path, i32 surfaceCa
 }
 
 RVA(0x00144ee0, 0x225)
-b32 CDDSurface::DecodePcx(CDirectDrawMgr* manager, void* data, u32 dataSize) {
+b32 CDirectDrawSurface::DecodePcx(CDirectDrawMgr* manager, void* data, u32 dataSize) {
     PcxHeader* image = static_cast<PcxHeader*>(data);
     if (image == NULL) {
         return false;
@@ -652,7 +662,7 @@ b32 CDDSurface::DecodePcx(CDirectDrawMgr* manager, void* data, u32 dataSize) {
 }
 
 RVA(0x00145110, 0x156)
-b32 CDDSurface::LoadPcx(CDirectDrawMgr* manager, char* path) {
+b32 CDirectDrawSurface::LoadPcx(CDirectDrawMgr* manager, char* path) {
     CFile file;
     if (!file.Open(path, CFile::modeRead)) {
         return false;
@@ -680,7 +690,7 @@ b32 CDDSurface::LoadPcx(CDirectDrawMgr* manager, char* path) {
 #pragma optimize("", off)
 
 RVA(0x00145270, 0x17a)
-b32 CDDSurface::DecodeByteRun1Plane(u8* dstBuf, u8* src, i32 width, i32 height) {
+b32 CDirectDrawSurface::DecodeByteRun1Plane(u8* dstBuf, u8* src, i32 width, i32 height) {
     u8* sp;
     i32 y;
     u8 tok;
@@ -707,7 +717,7 @@ b32 CDDSurface::DecodeByteRun1Plane(u8* dstBuf, u8* src, i32 width, i32 height) 
 }
 
 RVA(0x001453f0, 0x3ac)
-b32 CDDSurface::DecodeByteRun3Planes(u8* dstBuf, u8* src, i32 width, i32 height) {
+b32 CDirectDrawSurface::DecodeByteRun3Planes(u8* dstBuf, u8* src, i32 width, i32 height) {
     u8* sp;
     i32 y;
     u8 tok;
@@ -744,7 +754,7 @@ b32 CDDSurface::DecodeByteRun3Planes(u8* dstBuf, u8* src, i32 width, i32 height)
 #pragma optimize("", on)
 
 RVA(0x001457a0, 0x22c)
-b32 CDDSurface::InitPid(
+b32 CDirectDrawSurface::InitPid(
     CDirectDrawMgr* manager,
     void* data,
     i32 dataSize,
@@ -798,7 +808,7 @@ b32 CDDSurface::InitPid(
         }
     }
 
-    if (!CDDSurface::Init(manager, width, height, BPP_UNSET, surfaceCaps)) {
+    if (!CDirectDrawSurface::Init(manager, width, height, BPP_UNSET, surfaceCaps)) {
         return false;
     }
 
@@ -834,7 +844,12 @@ b32 CDDSurface::InitPid(
 }
 
 RVA(0x001459d0, 0x135)
-b32 CDDSurface::InitPid(CDirectDrawMgr* manager, char* path, i32 surfaceCaps, u32 colorKey) {
+b32 CDirectDrawSurface::InitPid(
+    CDirectDrawMgr* manager,
+    char* path,
+    i32 surfaceCaps,
+    u32 colorKey
+) {
     CFile file;
     if (!file.Open(path, CFile::modeRead)) {
         return false;
@@ -856,7 +871,7 @@ b32 CDDSurface::InitPid(CDirectDrawMgr* manager, char* path, i32 surfaceCaps, u3
 }
 
 RVA(0x00145b10, 0x1b5)
-b32 CDDSurface::DecodePid(CDirectDrawMgr* manager, void* data, u32 dataSize, u32 colorKey) {
+b32 CDirectDrawSurface::DecodePid(CDirectDrawMgr* manager, void* data, u32 dataSize, u32 colorKey) {
     DWORD* dwords = static_cast<DWORD*>(data);
     DWORD id = *dwords++;
     PidFlags flags = static_cast<PidFlags>(*dwords++);
@@ -935,7 +950,7 @@ b32 CDDSurface::DecodePid(CDirectDrawMgr* manager, void* data, u32 dataSize, u32
 }
 
 RVA(0x00145cd0, 0x130)
-b32 CDDSurface::LoadPid(CDirectDrawMgr* manager, char* path, u32 colorKey) {
+b32 CDirectDrawSurface::LoadPid(CDirectDrawMgr* manager, char* path, u32 colorKey) {
     CFile file;
     if (!file.Open(path, CFile::modeRead)) {
         return false;

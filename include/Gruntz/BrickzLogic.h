@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_TILEACTIONEVENT_H
-#define GRUNTZ_TILEACTIONEVENT_H
+#ifndef GRUNTZ_BRICKZLOGIC_H
+#define GRUNTZ_BRICKZLOGIC_H
 
 #include <rva.h>
 
@@ -105,4 +105,4 @@ public:
     b32 m_revealedToPlayer[PLAYER_SLOT_COUNT];
 };
 
-#endif // GRUNTZ_TILEACTIONEVENT_H
+#endif // GRUNTZ_BRICKZLOGIC_H

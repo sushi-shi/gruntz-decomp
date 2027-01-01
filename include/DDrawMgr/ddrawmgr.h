@@ -14,16 +14,21 @@ struct CDDPalette;
 struct IDirectDraw;
 struct IDirectDraw2;
 
-class CDDrawOverlaySurface : public CDDSurface {
+class CDDrawOverlaySurface : public CDirectDrawSurface {
 public:
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
     virtual b32 CreateOverlay(CDirectDrawMgr* manager, i32 width, i32 height, i32 caps);
 
-    virtual i32
-    UpdateOverlay(RECT* srcRect, CDDSurface* dest, RECT* destRect, u32 flags, DDOVERLAYFX* fx);
+    virtual i32 UpdateOverlay(
+        RECT* srcRect,
+        CDirectDrawSurface* dest,
+        RECT* destRect,
+        u32 flags,
+        DDOVERLAYFX* fx
+    );
 };
 
-class CDDrawPrimarySurface : public CDDSurface {
+class CDDrawPrimarySurface : public CDirectDrawSurface {
 public:
     virtual b32 Init(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
@@ -32,7 +37,7 @@ public:
     virtual b32 InstallColorFormat();
 };
 
-class CDDrawZBufferSurface : public CDDSurface {
+class CDDrawZBufferSurface : public CDirectDrawSurface {
 public:
     virtual b32 Init(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
@@ -120,7 +125,7 @@ public:
 
     void EnumerateDisplayModes();
 
-    CDDSurface* WrapAttachedSurface(CDDSurface* srcSurface, i32 caps);
+    CDirectDrawSurface* WrapAttachedSurface(CDirectDrawSurface* srcSurface, i32 caps);
 
     b32 ShouldSwapDisplayModes(DDSURFACEDESC* first, DDSURFACEDESC* second);
 
@@ -144,23 +149,24 @@ public:
     void Clear(b32 restoreDisplayMode);
     void ClearSurfaces();
     void ClearPalettes();
-    void RegisterSurface(CDDSurface* item);
+    void RegisterSurface(CDirectDrawSurface* item);
     void RegisterPalette(CDDPalette* item);
-    void RemoveSurface(CDDSurface* item);
+    void RemoveSurface(CDirectDrawSurface* item);
     void NoOpSurfacePoolHook();
     void RemovePalette(CDDPalette* item);
-    CDDSurface* CreateSurfaceFromDesc(const DDSURFACEDESC* desc);
+    CDirectDrawSurface* CreateSurfaceFromDesc(const DDSURFACEDESC* desc);
 
-    CDDSurface*
+    CDirectDrawSurface*
     LoadSurfaceFromPid(PidHeader* hdr, FileImageFormat type, u32 size, i32 ctrl, i32 trans);
-    CDDSurface* CreateKeyedSurface(i32 width, i32 height, ColorDepth bitDepth, i32 caps, i32 key);
-    CDDSurface* CreateFileSurfaceFromDesc(const DDSURFACEDESC* desc);
+    CDirectDrawSurface*
+    CreateKeyedSurface(i32 width, i32 height, ColorDepth bitDepth, i32 caps, i32 key);
+    CDirectDrawSurface* CreateFileSurfaceFromDesc(const DDSURFACEDESC* desc);
 
-    CDDSurface* LoadFileSurface(char* path, i32 caps, i32 colorKey);
-    CDDSurface* LoadSystemMemorySurface(char* path, i32 caps, i32 colorKey);
+    CDirectDrawSurface* LoadFileSurface(char* path, i32 caps, i32 colorKey);
+    CDirectDrawSurface* LoadSystemMemorySurface(char* path, i32 caps, i32 colorKey);
 
     i32 LoadNumberedSurfaces(
-        CDDSurface** out,
+        CDirectDrawSurface** out,
         i32 start,
         i32 count,
         char* baseName,
@@ -168,12 +174,12 @@ public:
         i32 caps,
         i32 colorKey
     );
-    CDDSurface* CreateOverlaySurface(i32 width, i32 height, i32 caps);
-    CDDSurface* CreateOverlaySurfaceFromDesc(const DDSURFACEDESC* desc);
-    CDDSurface* CreatePrimarySurface(i32 caps, i32 descFlags, i32 backBufferCount);
-    CDDSurface* CreatePrimarySurfaceFromDesc(const DDSURFACEDESC* desc);
-    CDDSurface* CreateFlippingPrimarySurface(i32 backBufferCount);
-    CDDSurface* CreateZBufferSurface(
+    CDirectDrawSurface* CreateOverlaySurface(i32 width, i32 height, i32 caps);
+    CDirectDrawSurface* CreateOverlaySurfaceFromDesc(const DDSURFACEDESC* desc);
+    CDirectDrawSurface* CreatePrimarySurface(i32 caps, i32 descFlags, i32 backBufferCount);
+    CDirectDrawSurface* CreatePrimarySurfaceFromDesc(const DDSURFACEDESC* desc);
+    CDirectDrawSurface* CreateFlippingPrimarySurface(i32 backBufferCount);
+    CDirectDrawSurface* CreateZBufferSurface(
         i32 width,
         i32 height,
         i32 caps,
@@ -181,8 +187,8 @@ public:
         i32 unused,
         i32 zBufferBitDepth
     );
-    CDDSurface* CreateZBufferSurfaceFromDesc(const DDSURFACEDESC* desc);
-    CDDSurface*
+    CDirectDrawSurface* CreateZBufferSurfaceFromDesc(const DDSURFACEDESC* desc);
+    CDirectDrawSurface*
     CreateOffscreenSurface(i32 width, i32 height, ColorDepth bitDepth, i32 caps, i32 key);
     CDDPalette* CreateRgbPalette(u8* rgb, i32 flags);
     CDDPalette* CreatePaletteFromEntries(PALETTEENTRY* entries, i32 flags);

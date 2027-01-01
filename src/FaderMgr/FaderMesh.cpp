@@ -15,8 +15,8 @@ RVA(0x0017e990, 0x6b)
 CFaderMesh::~CFaderMesh() {}
 
 RVA(0x0017ea00, 0x4fc)
-b32 CFaderMesh::Init(CFaderConfig* pInit) {
-    CMeshFaderConfig* init = static_cast<CMeshFaderConfig*>(pInit);
+b32 CFaderMesh::Init(CFaderInit* pInit) {
+    CFaderMeshInit* init = static_cast<CFaderMeshInit*>(pInit);
 
     SelectTarget(m_targetSurface, init->m_targetSurface);
     SelectSource(m_sourceSurface, init->m_sourceSurface);

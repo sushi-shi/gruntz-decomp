@@ -17,9 +17,9 @@ inline void SetMidiResourceModule(HINSTANCE module) {
     g_midiResourceModule = module;
 }
 
-class MidiSequence : public CObject {
+class CMidi : public CObject {
 public:
-    MidiSequence() {
+    CMidi() {
         m_name[0] = 0;
         m_pauseDepth = 0;
         m_looping = false;
@@ -30,7 +30,7 @@ public:
         m_ownedData = NULL;
     }
     RVA(0x00138a50, 0x46)
-    virtual ~MidiSequence() OVERRIDE {
+    virtual ~CMidi() OVERRIDE {
         Term();
     }
 

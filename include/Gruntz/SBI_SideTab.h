@@ -4,10 +4,10 @@
 #include <rva.h>
 
 #include <Gruntz/CoordNode.h>
-#include <Gruntz/HealthGlyph.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/SmallIconFrame.h>
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/StatusSampleMode.h>
 #include <Image/CImage.h>

@@ -57,7 +57,7 @@ b32 CVirtPage::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
 }
 
 RVA(0x00163db0, 0x64)
-b32 CVirtPage::Init(CDDSurface* src) {
+b32 CVirtPage::Init(CDirectDrawSurface* src) {
     if (src == NULL) {
         return false;
     }
@@ -252,7 +252,7 @@ void CVirtPage::DrawCount(RECT* rc, i32 n) {
 
 RVA(0x00164420, 0x79)
 void CVirtPage::DrawLabel(RECT* rc, char* text) {
-    CDDSurface* surface = m_surface;
+    CDirectDrawSurface* surface = m_surface;
     if (surface == NULL) {
         return;
     }

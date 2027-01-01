@@ -75,7 +75,7 @@ struct WwdPlaneHeader {
     u32 m_reserved94[3];
 };
 
-class CDDSurface;
+class CDirectDrawSurface;
 
 struct PlaneObjectRecord {
     i32 m_id;

@@ -8,7 +8,7 @@
 
 class CDirectDrawMgr;
 
-class CFileImageSurface : public CDDSurface {
+class CFileImageSurface : public CDirectDrawSurface {
 public:
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
 

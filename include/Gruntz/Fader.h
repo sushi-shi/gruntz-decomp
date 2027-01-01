@@ -6,7 +6,7 @@
 #include <DDrawMgr/ShadeTableCache.h>
 #include <Ints.h>
 
-class CDDSurface;
+class CDirectDrawSurface;
 class CDirectDrawMgr;
 
 class CFader {
@@ -20,21 +20,21 @@ public:
     virtual void EndFade();
 
     void Wait(i32 delayMs);
-    void SetDefaultSurfaces(CDDSurface* target, CDDSurface* source);
+    void SetDefaultSurfaces(CDirectDrawSurface* target, CDirectDrawSurface* source);
     void SetDeviceManager(CDirectDrawMgr* manager);
 
     void RunFadeStepped(i32 step, i32 leadMs, b32 waitVBlank);
 
     void RunFade(u32 durationMs, i32 leadMs, b32 waitVBlank);
 
-    void SelectTarget(CDDSurface*& dst, CDDSurface* target) {
+    void SelectTarget(CDirectDrawSurface*& dst, CDirectDrawSurface* target) {
         if (target == NULL) {
             dst = m_defaultTarget;
         } else {
             dst = target;
         }
     }
-    void SelectSource(CDDSurface*& dst, CDDSurface* source) {
+    void SelectSource(CDirectDrawSurface*& dst, CDirectDrawSurface* source) {
         if (source == NULL) {
             dst = m_defaultSource;
         } else {
@@ -45,8 +45,8 @@ public:
     CShadeTableCache m_cache;
     CShadeTable* m_shadeTable;
     i32 m_previousFrame;
-    CDDSurface* m_defaultTarget;
-    CDDSurface* m_defaultSource;
+    CDirectDrawSurface* m_defaultTarget;
+    CDirectDrawSurface* m_defaultSource;
 
     CDirectDrawMgr* m_deviceManager;
     b32 m_ownsTable;

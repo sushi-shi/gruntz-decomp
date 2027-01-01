@@ -11,6 +11,7 @@
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ChatBox.h>
+#include <Gruntz/ConveyorBeltState.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/FlyingWarpStone.h>
@@ -19,12 +20,14 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMachineState.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBarBuilders.h>
 #include <Gruntz/GruntzStatusBarInline.h>
 #include <Gruntz/LevelTimer.h>
 #include <Gruntz/LogicTypeId.h>
+#include <Gruntz/NextItemState.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerSlot.h>
@@ -33,10 +36,7 @@
 #include <Gruntz/SBI_ImageSetAni.h>
 #include <Gruntz/SBI_MenuItem.h>
 #include <Gruntz/SBI_SideTab.h>
-#include <Gruntz/SbiBeltPhase.h>
 #include <Gruntz/SbiCommandId.h>
-#include <Gruntz/SbiHlRowState.h>
-#include <Gruntz/SbiMachineState.h>
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
@@ -256,7 +256,7 @@ b32 CGruntzStatusBar::Draw() {
         if (m_redrawFrames > 0) {
             m_redrawFrames--;
             if (m_displayHeight > SCREEN_H_PX) {
-                CDDSurface* backSurface =
+                CDirectDrawSurface* backSurface =
                     g_gameReg->World()->GetPageMgr()->GetBackPage()->GetSurface();
                 RECT below;
                 below.left = m_barRect.left;

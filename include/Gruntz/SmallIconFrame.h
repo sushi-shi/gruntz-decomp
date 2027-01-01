@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_GRUNTZ_HEALTHGLYPH_H
-#define GRUNTZ_GRUNTZ_HEALTHGLYPH_H
+#ifndef GRUNTZ_GRUNTZ_SMALLICONFRAME_H
+#define GRUNTZ_GRUNTZ_SMALLICONFRAME_H
 
 #include <Enums.h>
 #include <Ints.h>
@@ -27,4 +27,4 @@ inline i32 HealthIconFrame(i32 health) {
     return health <= 0 ? SMALLICON_DEAD : SMALLICON_HEALTH_RED;
 }
 
-#endif // GRUNTZ_GRUNTZ_HEALTHGLYPH_H
+#endif // GRUNTZ_GRUNTZ_SMALLICONFRAME_H

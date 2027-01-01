@@ -36,7 +36,7 @@ static inline i32 SurfaceColorKey(b32 keyed) {
     return keyed ? g_surfaceColorKey : -1;
 }
 
-inline void CImage::SetBltFastFlags(CDDSurface* surface) {
+inline void CImage::SetBltFastFlags(CDirectDrawSurface* surface) {
     if (surface->m_hasColorKey) {
         m_bltFastFlags = DDBLTFAST_WAIT | DDBLTFAST_SRCCOLORKEY;
     } else {
@@ -52,7 +52,7 @@ b32 CImage::Create(char* path, b32 keyed) {
         surfaceCaps = DDSCAPS_SYSTEMMEMORY;
     }
 
-    CDDSurface* surface =
+    CDirectDrawSurface* surface =
         GetWorld()->GetDirectDrawMgr()->LoadFileSurface(path, surfaceCaps, colorKey);
     m_surface = surface;
     if (surface == NULL) {
@@ -112,9 +112,10 @@ b32 CImage::LoadDispatch(void* data, FileImageFormat format, u32 size, b32 keyed
         surfaceCaps = DDSCAPS_SYSTEMMEMORY;
     }
 
-    CDDSurface* surface = GetWorld()
-                              ->GetDirectDrawMgr()
-                              ->LoadSurfaceFromPid(desc, format, size, surfaceCaps, colorKey);
+    CDirectDrawSurface* surface =
+        GetWorld()
+            ->GetDirectDrawMgr()
+            ->LoadSurfaceFromPid(desc, format, size, surfaceCaps, colorKey);
     m_surface = surface;
     if (surface == NULL) {
         return false;
@@ -136,9 +137,10 @@ b32 CImage::CreateBlankSurface(i32 width, i32 height, b32 keyed) {
         surfaceCaps = DDSCAPS_SYSTEMMEMORY;
     }
 
-    CDDSurface* surface = GetWorld()
-                              ->GetDirectDrawMgr()
-                              ->CreateKeyedSurface(width, height, BPP_UNSET, surfaceCaps, colorKey);
+    CDirectDrawSurface* surface =
+        GetWorld()
+            ->GetDirectDrawMgr()
+            ->CreateKeyedSurface(width, height, BPP_UNSET, surfaceCaps, colorKey);
     m_surface = surface;
     if (surface == NULL) {
         return false;

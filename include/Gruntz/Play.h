@@ -26,7 +26,7 @@
 #include <Wwd/WwdObjectType.h>
 
 class CMidiMgr;
-class MidiSequence;
+class CMidi;
 class CStatsMgr;
 class CGruntzChatBox;
 class CChatMgr;
@@ -434,7 +434,7 @@ public:
     i32 m_lastScrollTimeY;
     i32 m_stepCountdown;
     i32 m_focusPlayerIndex;
-    MidiSequence* m_savedMusicSequence;
+    CMidi* m_savedMusicSequence;
 
 protected:
     b32 DrawCursor(CVirtPage* page);

@@ -150,7 +150,7 @@ rva	size	name	kind	note
 0x1ef6e0	0xc	??_7StreamVoiceFeeder@@6B@	primary	
 0x1ef6ec	0x4	??_7SoundStream@@6B@	primary	
 0x1ef6f0	0xc	??_7CDirectSoundMgrStream@@6B@	primary	class name inferred, not quoted: Shogo SoftSnd.dll names the derived CDirectSoundMgrStreamThread, softsound.dll names DSMStrm.cpp, the error dialog caption is DirectSoundMgr
-0x1ef700	0x40	??_7MidiSequence@@6B@	primary	
+0x1ef700	0x40	??_7CMidi@@6B@	primary	
 0x1ef740	0x4	??_7CRezItmHashByName@@6B@	primary	surviving-lineage
 0x1ef744	0x4	??_7CRezTypeHash@@6B@	primary	surviving-lineage
 0x1ef748	0x4	??_7CRezDirHash@@6B@	primary	surviving-lineage
@@ -162,7 +162,7 @@ rva	size	name	kind	note
 0x1ef7a8	0x20	??_7CRezFileDirectoryEmulation@@6B@	primary	surviving-lineage
 0x1ef7c8	0x4	??_7CRezFileSingleFileList@@6B@	primary	surviving-lineage
 0x1ef7d0	0x20	??_7CRezFileSingleFile@@6B@	primary	surviving-lineage
-0x1ef7f0	0x24	??_7CDDSurface@@6B@	primary	
+0x1ef7f0	0x24	??_7CDirectDrawSurface@@6B@	primary	
 0x1efa58	0x30	??_7CFileImageSurface@@6B@	primary	
 0x1efa88	0x2c	??_7CDDrawOverlaySurface@@6B@	primary	
 0x1efab8	0x2c	??_7CDDrawPrimarySurface@@6B@	primary	
@@ -188,7 +188,7 @@ rva	size	name	kind	note
 0x1efed0	0x38	??_7CTransientImage@@6B@	primary	transient image
 0x1eff08	0x24	??_7CSound@@6B@	primary	sound cue
 0x1eff30	0x3c	??_7CVirtPage@@6B@	primary	
-0x1eff70	0x2c	??_7CDDrawFrontSurface@@6B@	primary	front surface
+0x1eff70	0x2c	??_7CFrontPage@@6B@	primary	front surface
 0x1effa0	0x2c	??_7CPage@@6B@	primary	
 0x1effd0	0x4c	??_7CDotObject@@6B@	primary	dot object
 0x1f0020	0x40	??_7CDynamic@@6B@	primary	

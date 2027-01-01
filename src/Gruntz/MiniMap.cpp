@@ -263,7 +263,7 @@ void CMiniMap::DrawBorderRaw(RECT* rect, char* pixels, u16 color) {
 
 RVA(0x000a3b50, 0xfa)
 void CMiniMap::DrawBorder(RECT* rect, CVirtPage* target, u16 color) {
-    CDDSurface* surface = target->GetSurface();
+    CDirectDrawSurface* surface = target->GetSurface();
     char* pixels = static_cast<char*>(surface->Lock(NULL));
     if (pixels == NULL) {
         return;

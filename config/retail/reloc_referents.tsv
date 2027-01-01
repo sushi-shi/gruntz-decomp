@@ -3,11 +3,11 @@
 # spelled as the array's end. Retail evidence; consumed by the delinker.
 function_rva	target_rva	site_rva	owner	addend	occurrences	provenance
 0x00024190	0x001e9628	0x000241eb	_g_unitIndexBitTable$S	0x20	1	retail loop bound equals DATA-sized array end
-0x00143fc0	0x002846f0	0x00144082	_?s_palette@?1??DecodeBmp@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z@4PAUtagPALETTEENTRY@@A$S	0x400	1	one-past the function's s_palette, entry loop bound (base obj fileimage.obj: stored=+0x400)
-0x00144b30	0x00284ef1	0x00144bf5	_?s_palette@?1??InitPcx@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXHH@Z@4PAUtagPALETTEENTRY@@A$S	0x401	1	one-past the function's s_palette, byte-cursor loop bound (base obj fileimage.obj: stored=+0x401)
-0x00144ee0	0x00284af1	0x00144fc2	_?s_palette@?1??DecodePcx@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z@4PAUtagPALETTEENTRY@@A$S	0x401	1	one-past the function's s_palette, byte-cursor loop bound (base obj fileimage.obj: stored=+0x401)
-0x001457a0	0x002856f1	0x00145885	_?s_palette@?1??InitPid@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXHHI@Z@4PAUtagPALETTEENTRY@@A$S	0x401	1	one-past the function's s_palette, byte-cursor loop bound (base obj fileimage.obj: stored=+0x401)
-0x00145b10	0x002852f1	0x00145bc2	_?s_palette@?1??DecodePid@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXII@Z@4PAUtagPALETTEENTRY@@A$S	0x401	1	one-past the function's s_palette, byte-cursor loop bound (base obj fileimage.obj: stored=+0x401)
+0x00143fc0	0x002846f0	0x00144082	_?s_palette@?1??DecodeBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z@4PAUtagPALETTEENTRY@@A$S	0x400	1	one-past the function's s_palette, entry loop bound (base obj fileimage.obj: stored=+0x400)
+0x00144b30	0x00284ef1	0x00144bf5	_?s_palette@?1??InitPcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXHH@Z@4PAUtagPALETTEENTRY@@A$S	0x401	1	one-past the function's s_palette, byte-cursor loop bound (base obj fileimage.obj: stored=+0x401)
+0x00144ee0	0x00284af1	0x00144fc2	_?s_palette@?1??DecodePcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z@4PAUtagPALETTEENTRY@@A$S	0x401	1	one-past the function's s_palette, byte-cursor loop bound (base obj fileimage.obj: stored=+0x401)
+0x001457a0	0x002856f1	0x00145885	_?s_palette@?1??InitPid@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXHHI@Z@4PAUtagPALETTEENTRY@@A$S	0x401	1	one-past the function's s_palette, byte-cursor loop bound (base obj fileimage.obj: stored=+0x401)
+0x00145b10	0x002852f1	0x00145bc2	_?s_palette@?1??DecodePid@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXII@Z@4PAUtagPALETTEENTRY@@A$S	0x401	1	one-past the function's s_palette, byte-cursor loop bound (base obj fileimage.obj: stored=+0x401)
 0x001884c0	0x002bf8e7	0x0018852b	_length_code$S	0xffffffff	1	cl spells the 1-based loop as array-1 (base obj trees.obj: sym=_length_code stored=-1); containment cannot name one-before-start
 0x001884c0	0x002c0158	0x00188696	_static_dtree$S	0x78	1	one-past-the-end loop bound equals the next datum's start (base obj trees.obj: sym=_static_dtree stored=+0x78)
 0x00189b90	0x002252a8	0x00189c6b	_extra_dbits$S	0x78	1	one-past-the-end loop bound equals the next datum's start (base obj trees.obj: sym=_extra_dbits stored=+0x78)
@@ -28,7 +28,7 @@ function_rva	target_rva	site_rva	owner	addend	occurrences	provenance
 0x000f8f30	0x0024df9f	0x000f8f63	_g_sfDir$S	0xffffffff	1	g_sfDir[len - 1] folded to g_sfDir-1 (base obj soundfont.obj stored=-0x1)
 0x000f8f30	0x0024df9f	0x000f8f6c	_g_sfDir$S	0xffffffff	1	g_sfDir[len - 1] folded to g_sfDir-1 (base obj soundfont.obj stored=-0x1)
 0x0001c9d0	0x00229f18	0x0001caf3	_s_scoreLabels$S	0x20	1	one-past s_scoreLabels loop bound (base obj bootystate.obj stored=+0x20)
-0x00143cf0	0x002842f0	0x00143db0	_?s_palette@?1??InitBmp@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXHH@Z@4PAUtagPALETTEENTRY@@A$S	0x400	1	one-past the function's s_palette, entry loop bound (base obj fileimage.obj: stored=+0x400)
+0x00143cf0	0x002842f0	0x00143db0	_?s_palette@?1??InitBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXHH@Z@4PAUtagPALETTEENTRY@@A$S	0x400	1	one-past the function's s_palette, entry loop bound (base obj fileimage.obj: stored=+0x400)
 0x00018830	0x0022aef0	0x000189bf	_s_cheatInfo$S	0xfc0	1	s_cheatInfo[25].m_description cursor bound (base obj bootystate.obj stored=+0xfc0)
 0x001461b0	0x002a16ec	0x001462bf	_s_clipOdd$S	0xffffffe4	1	before-start vertex s_clipOdd[-1] (base obj imagepolyclip.obj stored=-0x1c)
 0x001461b0	0x002a16ec	0x00146470	_s_clipOdd$S	0xffffffe4	1	before-start vertex s_clipOdd[-1] (base obj imagepolyclip.obj stored=-0x1c)

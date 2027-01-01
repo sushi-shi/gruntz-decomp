@@ -11,10 +11,10 @@
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/Fader.h>
-#include <Gruntz/FaderConfig.h>
-#include <Gruntz/FaderKind.h>
+#include <Gruntz/FaderInit.h>
 #include <Gruntz/FaderMgr.h>
 #include <Gruntz/FaderSettings.h>
+#include <Gruntz/FaderType.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
@@ -245,18 +245,18 @@ b32 CState::CircleFadeOut(
     if (m_world->GetDirectDrawMgr() == NULL) {
         return false;
     }
-    CDDSurface* surface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
+    CDirectDrawSurface* surface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (surface == NULL) {
         return false;
     }
 
-    CLightFaderConfig config;
+    CFaderLightInit config;
     config.m_clearMode = true;
     config.m_center.x = centerX;
     config.m_center.y = centerY;
     config.m_targetSurface = surface;
     config.m_sourceSurface = NULL;
-    CFader* fader = faderMgr->Add(FADERKIND_LIGHT, &config);
+    CFader* fader = faderMgr->Add(FADER_TYPE_LIGHT, &config);
     if (fader == NULL) {
         return false;
     }
@@ -275,7 +275,7 @@ b32 CState::CircleFadeOut(
 
 // @identity-TODO: an inline of the render surface's class; its callers here show
 // that it has a second arm, taken when a rectangle is given, but not that arm's body.
-static inline void BltToSurface(CPage* target, CDDSurface* source, RECT* rect) {
+static inline void BltToSurface(CPage* target, CDirectDrawSurface* source, RECT* rect) {
     if (rect == NULL) {
         target->GetSurface()->Blt(source);
     } else {
@@ -294,22 +294,22 @@ b32 CState::CircleFadeIn(i32 centerX, i32 centerY, unsigned long durationMs, uns
     if (m_world->GetDirectDrawMgr() == NULL) {
         return false;
     }
-    CDDSurface* targetSurface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
+    CDirectDrawSurface* targetSurface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (targetSurface == NULL) {
         return false;
     }
-    CDDSurface* sourceSurface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
+    CDirectDrawSurface* sourceSurface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
     if (sourceSurface == NULL) {
         return false;
     }
 
-    CLightFaderConfig config;
+    CFaderLightInit config;
     config.m_clearMode = false;
     config.m_center.x = centerX;
     config.m_center.y = centerY;
     config.m_targetSurface = targetSurface;
     config.m_sourceSurface = sourceSurface;
-    CFader* fader = faderMgr->Add(FADERKIND_LIGHT, &config);
+    CFader* fader = faderMgr->Add(FADER_TYPE_LIGHT, &config);
     if (fader == NULL) {
         return false;
     }
@@ -331,7 +331,7 @@ b32 CState::DrawStateText(i32 x, i32 y, char* str, i32 color, i32 bkMode) {
     if (str == NULL) {
         return false;
     }
-    CDDSurface* surface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
+    CDirectDrawSurface* surface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (surface == NULL) {
         return false;
     }
@@ -358,21 +358,21 @@ b32 CState::DissolveFade(i32 intensityPercent, unsigned long durationMs, unsigne
     if (m_world->GetDirectDrawMgr() == NULL) {
         return false;
     }
-    CDDSurface* targetSurface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
+    CDirectDrawSurface* targetSurface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (targetSurface == NULL) {
         return false;
     }
-    CDDSurface* sourceSurface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
+    CDirectDrawSurface* sourceSurface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
     if (sourceSurface == NULL) {
         return false;
     }
 
-    CSineFaderConfig config;
+    CFaderSineInit config;
     config.m_clearToBlack = false;
     config.m_intensityPercent = intensityPercent;
     config.m_targetSurface = targetSurface;
     config.m_sourceSurface = sourceSurface;
-    CFader* fader = faderMgr->Add(FADERKIND_SINE, &config);
+    CFader* fader = faderMgr->Add(FADER_TYPE_SINE, &config);
     if (fader == NULL) {
         return false;
     }
@@ -403,11 +403,11 @@ b32 CState::DissolveFadeIn(
     if (m_world->GetDirectDrawMgr() == NULL) {
         return false;
     }
-    CDDSurface* targetSurface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
+    CDirectDrawSurface* targetSurface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (targetSurface == NULL) {
         return false;
     }
-    CDDSurface* sourceSurface;
+    CDirectDrawSurface* sourceSurface;
     if (useOverlay && m_world->GetPageMgr()->HasOverlay()) {
         sourceSurface = m_world->GetPageMgr()->GetOverlayPage()->GetSurface();
     } else {
@@ -417,12 +417,12 @@ b32 CState::DissolveFadeIn(
         return false;
     }
 
-    CSineFaderConfig config;
+    CFaderSineInit config;
     config.m_clearToBlack = false;
     config.m_intensityPercent = intensityPercent;
     config.m_targetSurface = targetSurface;
     config.m_sourceSurface = sourceSurface;
-    CFader* fader = faderMgr->Add(FADERKIND_SINE, &config);
+    CFader* fader = faderMgr->Add(FADER_TYPE_SINE, &config);
     if (fader == NULL) {
         return false;
     }
@@ -448,17 +448,17 @@ b32 CState::DissolveFadeOut(i32 intensityPercent, unsigned long durationMs, unsi
     if (m_world->GetDirectDrawMgr() == NULL) {
         return false;
     }
-    CDDSurface* surface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
+    CDirectDrawSurface* surface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (surface == NULL) {
         return false;
     }
 
-    CSineFaderConfig config;
+    CFaderSineInit config;
     config.m_clearToBlack = true;
     config.m_intensityPercent = intensityPercent;
     config.m_targetSurface = surface;
     config.m_sourceSurface = NULL;
-    CFader* fader = faderMgr->Add(FADERKIND_SINE, &config);
+    CFader* fader = faderMgr->Add(FADER_TYPE_SINE, &config);
     if (fader == NULL) {
         return false;
     }

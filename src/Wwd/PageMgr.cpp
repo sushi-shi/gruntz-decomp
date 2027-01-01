@@ -50,7 +50,7 @@
 
 RVA(0x001588f0, 0x1c5)
 b32 CPageMgr::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
-    m_frontSurface = new CDDrawFrontSurface(m_world, IDX(DDRAW_PAGE_FRONT), 0);
+    m_frontSurface = new CFrontPage(m_world, IDX(DDRAW_PAGE_FRONT), 0);
     m_backBuffer = new CVirtPage(m_world, IDX(DDRAW_PAGE_BACK), 0);
     m_overlayBuffer = new CVirtPage(m_world, IDX(DDRAW_PAGE_OVERLAY), 0);
 
@@ -167,11 +167,11 @@ b32 CPageMgr::CopyFrontToSurface(CVirtPage* dst) {
     if (m_frontSurface == NULL) {
         return false;
     }
-    CDDSurface* source = m_frontSurface->GetSurface();
+    CDirectDrawSurface* source = m_frontSurface->GetSurface();
     if (source == NULL) {
         return false;
     }
-    CDDSurface* dest = dst->GetSurface();
+    CDirectDrawSurface* dest = dst->GetSurface();
     if (dest == NULL) {
         return false;
     }
@@ -280,4 +280,4 @@ b32 CPageMgr::CopyOverlayToBack() {
 
 RVA_COMPGEN(0x00158f90, 0x1e, ??_GCPage@@UAEPAXI@Z)
 RVA_COMPGEN(0x001590d0, 0x1e, ??_GCVirtPage@@UAEPAXI@Z)
-RVA_COMPGEN(0x00159190, 0x1e, ??_GCDDrawFrontSurface@@UAEPAXI@Z)
+RVA_COMPGEN(0x00159190, 0x1e, ??_GCFrontPage@@UAEPAXI@Z)

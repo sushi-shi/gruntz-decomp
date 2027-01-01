@@ -131,7 +131,7 @@ b32 CDDrawShadeBlit::BuildRle(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00148f50, 0x61)
-b32 CDDrawShadeBlit::BuildFromSurface(CDDSurface* surf, i32 keyVal, PALETTEENTRY* palette) {
+b32 CDDrawShadeBlit::BuildFromSurface(CDirectDrawSurface* surf, i32 keyVal, PALETTEENTRY* palette) {
     if (surf == NULL) {
         return false;
     }
@@ -399,7 +399,7 @@ u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00149780, 0x69)
-b32 CDDrawShadeBlit::BlitAt(CDDSurface* dstSurf, i32 x, i32 y, b32 mirror, b32 flip) {
+b32 CDDrawShadeBlit::BlitAt(CDirectDrawSurface* dstSurf, i32 x, i32 y, b32 mirror, b32 flip) {
     RECT clip;
     RECT dst;
     SET_RECT_COMPONENTS(clip, 0, 0, m_width - 1, m_height - 1);
@@ -408,7 +408,7 @@ b32 CDDrawShadeBlit::BlitAt(CDDSurface* dstSurf, i32 x, i32 y, b32 mirror, b32 f
 }
 
 RVA(0x001497f0, 0x154)
-b32 CDDrawShadeBlit::Blit(RECT* dst, CDDSurface* surf, RECT* clip, b32 mirror, b32 flip) {
+b32 CDDrawShadeBlit::Blit(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 mirror, b32 flip) {
     if (clip->left < 0 || clip->right > m_width - 1 || clip->top < 0
         || clip->bottom > m_height - 1) {
         return false;
@@ -465,7 +465,7 @@ inline void CDDrawShadeBlit::CopyRow(u8* dst, u8* src, i32 bytes) {
 }
 
 RVA(0x00149950, 0x3a1)
-void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip) {
+void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip) {
     i32 pitch = surf->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
@@ -616,7 +616,7 @@ inline void CDDrawShadeBlit::CopyRowMirrored(u8* dst, u8* src, i32 bytes) {
 }
 
 RVA(0x00149d00, 0x4f8)
-void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip) {
+void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip) {
     i32 pitch = surf->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
@@ -771,7 +771,7 @@ void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDDSurface* surf, RECT* clip, 
 
 // @early-stop
 RVA(0x0014a200, 0x1570)
-void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip) {
+void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip) {
     i32 pitch = surf->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
@@ -925,7 +925,12 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDDSurface* surf, RECT* clip,
 
 // @early-stop
 RVA(0x0014b770, 0x1280)
-void CDDrawShadeBlit::BlitShadedMirrored(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip) {
+void CDDrawShadeBlit::BlitShadedMirrored(
+    RECT* dst,
+    CDirectDrawSurface* surf,
+    RECT* clip,
+    b32 flip
+) {
     i32 pitch = surf->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 

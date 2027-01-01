@@ -7,8 +7,8 @@
 #include <Gruntz/Fader.h>
 #include <Gruntz/FaderBufferInline.h>
 #include <Gruntz/FaderMode.h>
+#include <Gruntz/FaderShapeInit.h>
 #include <Gruntz/FaderSubtypes.h>
-#include <Gruntz/ShapeFaderConfig.h>
 
 #include <io.h>
 #include <math.h>
@@ -48,8 +48,8 @@ CFaderShape::~CFaderShape() {
 }
 
 RVA(0x001817e0, 0x315)
-b32 CFaderShape::Init(CFaderConfig* pInit) {
-    CShapeFaderConfig* init = static_cast<CShapeFaderConfig*>(pInit);
+b32 CFaderShape::Init(CFaderInit* pInit) {
+    CFaderShapeInit* init = static_cast<CFaderShapeInit*>(pInit);
     i32 i;
     m_previousFrame = 0;
     if (init == NULL) {

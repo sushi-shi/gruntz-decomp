@@ -12,7 +12,7 @@ class CGruntzMgr;
 class CGruntMgr;
 class CGruntzMapMgr;
 class CWap;
-class CDDSurface;
+class CDirectDrawSurface;
 class CVirtPage;
 
 GZ_ENUM_CONST_BEGIN(MinimapTileColor)
@@ -70,7 +70,7 @@ public:
     CGruntMgr* m_gruntMgr;
     CGruntzMapMgr* m_mapMgr;
     CWap* m_world;
-    CDDSurface* m_surface;
+    CDirectDrawSurface* m_surface;
     // @identity-TODO: no function of the class touches these sixteen bytes.
     char m_unused[16];
     RECT m_boundsRect;

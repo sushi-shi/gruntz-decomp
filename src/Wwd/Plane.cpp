@@ -341,7 +341,7 @@ void CPlane::Draw(CVirtPage* ctx) {
     RECT rightSrc = {0, 0, rightW, m_tileHeightPx};
     RECT corner;
     RECT dr;
-    CDDSurface* surf = ctx->GetSurface();
+    CDirectDrawSurface* surf = ctx->GetSurface();
     i32 nCols = colR - colL - 1;
     i32 nRows = rowB - rowT - 1;
 

@@ -13,9 +13,10 @@
 #include <Globals.h>
 #include <Gruntz/ActionOptions.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ArrivalFlagsPreset.h>
+#include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/BrickzLogic.h>
 #include <Gruntz/BrickzNeighborMacros.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CommandMgr.h>
@@ -78,7 +79,6 @@
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/String.h>
-#include <Gruntz/TileActionEvent.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileTriggerErrorMacros.h>
 #include <Gruntz/TileTriggerLogic.h>

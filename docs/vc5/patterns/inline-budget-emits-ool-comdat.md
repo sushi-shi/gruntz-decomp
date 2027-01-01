@@ -55,6 +55,6 @@ cost, not only its bytes.
 
 Functions compiled under `#pragma optimize("", off)` call every inline
 out of line. A tiny method whose only callers are such functions, placed among
-the TU's other emitted inline copies, is a header inline: `CDDSurface::Unlock`,
+the TU's other emitted inline copies, is a header inline: `CDirectDrawSurface::Unlock`,
 `GetWidth`, `GetHeight` and `Scale` are called only by the `/Od` RLE decoders,
 and the optimized sites expand them.

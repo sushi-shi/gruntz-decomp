@@ -87,7 +87,7 @@ rva	size	name	unit	note
 0x1ee484	0xb8	??_7CDocument@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1ee54c	0x5c	??_7CMirrorFile@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1ee5ac	0x4	??_7type_info@@6B@	library_data	MFC/CRT (statically linked; not reconstructed)
-0x1ee8ec	0x2	??_C@_01PJCK@?4?$AA@	library_data	CRT read-only "." string (lc_lctostr, init_numeric); the pick-any "." literals of MidiSequence::LoadFile, CRezMgr::ReadEmulationDirectory and CDirectDrawMgr::LoadNumberedSurfaces fold onto it
+0x1ee8ec	0x2	??_C@_01PJCK@?4?$AA@	library_data	CRT read-only "." string (lc_lctostr, init_numeric); the pick-any "." literals of CMidi::LoadFile, CRezMgr::ReadEmulationDirectory and CDirectDrawMgr::LoadNumberedSurfaces fold onto it
 0x1ef3d8	0x10	_CLSID_DirectInput	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
 0x1ef3e8	0x10	_CLSID_DirectInputDevice	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
 0x1ef3f8	0x10	_IID_IDirectInputA	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp

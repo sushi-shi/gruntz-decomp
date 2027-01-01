@@ -5,7 +5,7 @@
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <Gruntz/Fader.h>
 #include <Gruntz/FaderMode.h>
-#include <Gruntz/ShapeFaderConfig.h>
+#include <Gruntz/FaderShapeInit.h>
 #include <Wap32/ScreenGeometry.h>
 
 RVA(0x0017e450, 0x23)
@@ -100,7 +100,7 @@ void CFader::RunFade(u32 durationMs, i32 leadMs, b32 waitVBlank) {
 }
 
 RVA(0x0017e760, 0x11)
-void CFader::SetDefaultSurfaces(CDDSurface* target, CDDSurface* source) {
+void CFader::SetDefaultSurfaces(CDirectDrawSurface* target, CDirectDrawSurface* source) {
     m_defaultTarget = target;
     m_defaultSource = source;
 }
@@ -117,13 +117,13 @@ RVA(0x0017e7a0, 0x1)
 void CFader::EndFade() {}
 
 RVA(0x0017e7b0, 0x9)
-CFaderConfig::CFaderConfig() {
-    m_kind = FADER_CONFIG_UNTAGGED;
+CFaderInit::CFaderInit() {
+    m_kind = FADER_INIT_UNTAGGED;
 }
 
 RVA(0x0017e7c0, 0x7a)
-CShapeFaderConfig::CShapeFaderConfig() {
-    m_kind = FADER_CONFIG_SHAPE;
+CFaderShapeInit::CFaderShapeInit() {
+    m_kind = FADER_INIT_SHAPE;
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
     m_warpSurface = NULL;
@@ -137,8 +137,8 @@ CShapeFaderConfig::CShapeFaderConfig() {
 }
 
 RVA(0x0017e840, 0x37)
-CLightFaderConfig::CLightFaderConfig() {
-    m_kind = FADER_CONFIG_LIGHT;
+CFaderLightInit::CFaderLightInit() {
+    m_kind = FADER_INIT_LIGHT;
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
     m_clearMode = true;
@@ -148,8 +148,8 @@ CLightFaderConfig::CLightFaderConfig() {
 }
 
 RVA(0x0017e880, 0x28)
-CSineFaderConfig::CSineFaderConfig() {
-    m_kind = FADER_CONFIG_SINE;
+CFaderSineInit::CFaderSineInit() {
+    m_kind = FADER_INIT_SINE;
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
     m_clearToBlack = true;
@@ -157,8 +157,8 @@ CSineFaderConfig::CSineFaderConfig() {
 }
 
 RVA(0x0017e8b0, 0x27)
-CRadialFaderConfig::CRadialFaderConfig() {
-    m_kind = FADER_CONFIG_RADIAL;
+CFaderRadialInit::CFaderRadialInit() {
+    m_kind = FADER_INIT_RADIAL;
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
     m_palette = NULL;
@@ -167,8 +167,8 @@ CRadialFaderConfig::CRadialFaderConfig() {
 }
 
 RVA(0x0017e8e0, 0x27)
-CFlatFaderConfig::CFlatFaderConfig() {
-    m_kind = FADER_CONFIG_FLAT;
+CFaderFlatInit::CFaderFlatInit() {
+    m_kind = FADER_INIT_FLAT;
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
     m_unusedOption = 0;
@@ -177,8 +177,8 @@ CFlatFaderConfig::CFlatFaderConfig() {
 }
 
 RVA(0x0017e910, 0x29)
-CMeshFaderConfig::CMeshFaderConfig() {
-    m_kind = FADER_CONFIG_MESH;
+CFaderMeshInit::CFaderMeshInit() {
+    m_kind = FADER_INIT_MESH;
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
     m_flipTarget = NULL;

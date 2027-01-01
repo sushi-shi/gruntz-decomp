@@ -195,7 +195,7 @@
 175	plane	0x001615a0	0x00163bbd	lib	Wwd	26	position
 176	transientdrawlist	0x00163bc0	0x00163c8c	lib	Wwd	3	position
 177	virtpage	0x00163c90	0x00164499	lib	Wwd	11	position
-178	ddrawfrontsurface	0x001644a0	0x0016478e	lib	Wwd	4	position
+178	frontpage	0x001644a0	0x0016478e	lib	Wwd	4	position
 179	renderstate	0x00164790	0x00164828	lib	Wwd	2	position
 180	logic	0x00164830	0x0016520d	lib	Wwd	5	position
 181	logicmgr	0x00165210	0x00165451	lib	Wwd	3	position

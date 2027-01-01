@@ -11,9 +11,9 @@
 #include <stddef.h>
 
 class CWap;
-class CDDSurface;
+class CDirectDrawSurface;
 class CVirtPage;
-class CDDrawFrontSurface;
+class CFrontPage;
 
 GZ_ENUM_BEGIN(DDrawPageKind)
     DDRAW_PAGE_FRONT = 0,
@@ -34,7 +34,7 @@ public:
     virtual unsigned long GetType() OVERRIDE;
     virtual b32 Init(i32 w, i32 h, ColorDepth bpp, i32 flags);
 
-    CDDrawFrontSurface* GetFrontPage() {
+    CFrontPage* GetFrontPage() {
         return m_frontSurface;
     }
 
@@ -61,7 +61,7 @@ public:
         return m_overlayBuffer;
     }
 
-    CDDrawFrontSurface* m_frontSurface;
+    CFrontPage* m_frontSurface;
     CVirtPage* m_backBuffer;
     CVirtPage* m_overlayBuffer;
 };
@@ -92,7 +92,7 @@ public:
     i32 GetHeight() const {
         return m_height;
     }
-    CDDSurface* const& GetSurface() const {
+    CDirectDrawSurface* const& GetSurface() const {
         return m_surface;
     }
 
@@ -104,7 +104,7 @@ public:
     i32 m_height;
     ColorDepth m_bpp;
     CRect m_srcRect;
-    CDDSurface* m_surface;
+    CDirectDrawSurface* m_surface;
 };
 
 RVA(0x00158fb0, 0x19)

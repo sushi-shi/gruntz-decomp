@@ -6,12 +6,12 @@
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
 #include <Gruntz/Fader.h>
-#include <Gruntz/FaderConfig.h>
+#include <Gruntz/FaderInit.h>
 #include <Ints.h>
 
 GZ_ENUM_FORWARD(FaderMode);
 
-class CDDSurface;
+class CDirectDrawSurface;
 struct CDDPalette;
 
 // @identity-TODO: original record spelling is unavailable.
@@ -40,12 +40,12 @@ public:
     virtual void RenderFrame(u32 frame) OVERRIDE;
     virtual u32 GetFrameCount() OVERRIDE;
 
-    b32 Init(CFaderConfig* pInit);
+    b32 Init(CFaderInit* pInit);
 
-    CDDSurface* m_sourceSurface;
-    CDDSurface* m_targetSurface;
-    CDDSurface* m_backgroundSurface;
-    CDDSurface* m_flipTarget;
+    CDirectDrawSurface* m_sourceSurface;
+    CDirectDrawSurface* m_targetSurface;
+    CDirectDrawSurface* m_backgroundSurface;
+    CDirectDrawSurface* m_flipTarget;
     i32 m_unusedOption;
     b32 m_disperse;
     i32 m_cols;
@@ -62,7 +62,7 @@ public:
     virtual void RenderFrame(u32 frame) OVERRIDE;
     virtual u32 GetFrameCount() OVERRIDE;
 
-    b32 Init(CFaderConfig* pInit);
+    b32 Init(CFaderInit* pInit);
 
     i32 GetRandomNumber() {
         static long s_holdrand = timeGetTime();
@@ -72,8 +72,8 @@ public:
         return lo + GetRandomNumber() % (hi - lo + 1);
     }
 
-    CDDSurface* m_targetSurface;
-    CDDSurface* m_sourceSurface;
+    CDirectDrawSurface* m_targetSurface;
+    CDirectDrawSurface* m_sourceSurface;
     b32 m_clearToBlack;
 
     u8* m_targetBits;
@@ -96,12 +96,12 @@ public:
     virtual void RenderFrame(u32 frame) OVERRIDE;
     virtual u32 GetFrameCount() OVERRIDE;
 
-    b32 Init(CFaderConfig* pInit);
+    b32 Init(CFaderInit* pInit);
     void PrepareFrame();
     void FinishFrame();
 
-    CDDSurface* m_targetSurface;
-    CDDSurface* m_sourceSurface;
+    CDirectDrawSurface* m_targetSurface;
+    CDirectDrawSurface* m_sourceSurface;
     i32 m_unusedOption;
     i32 m_bandPercent;
     i32 m_splitPercent;
@@ -119,16 +119,16 @@ public:
     virtual void RenderFrame(u32 frame) OVERRIDE;
     virtual u32 GetFrameCount() OVERRIDE;
 
-    b32 Init(CFaderConfig* pInit);
+    b32 Init(CFaderInit* pInit);
     void Term();
 
     inline void
     RenderEdgeRow(i32 y, i32 radiusSq, i32 radius, u8* lut, u8* targetBits, u8* sourceBits);
 
-    CDDSurface* m_targetSurface;
-    CDDSurface* m_sourceSurface;
+    CDirectDrawSurface* m_targetSurface;
+    CDirectDrawSurface* m_sourceSurface;
 
-    CDDSurface* m_targetCopy;
+    CDirectDrawSurface* m_targetCopy;
     CDDPalette* m_palette;
     b32 m_clearToBlack;
     CPoint m_center;
@@ -150,11 +150,11 @@ public:
     virtual void RenderFrame(u32 frame) OVERRIDE;
     virtual u32 GetFrameCount() OVERRIDE;
 
-    b32 Init(CFaderConfig* pInit);
+    b32 Init(CFaderInit* pInit);
     void Term();
 
-    CDDSurface* m_sourceSurface;
-    CDDSurface* m_targetSurface;
+    CDirectDrawSurface* m_sourceSurface;
+    CDirectDrawSurface* m_targetSurface;
     i32 m_unusedZero;
     i32 m_maxRadius;
     i32 m_unusedOne;
@@ -172,14 +172,14 @@ public:
     virtual void RenderFrame(u32 frame) OVERRIDE;
     virtual u32 GetFrameCount() OVERRIDE;
 
-    b32 Init(CFaderConfig* pInit);
+    b32 Init(CFaderInit* pInit);
 
     void RenderRoll(i32 col, i32 stripWidth);
     void RenderPartialRoll(i32 col, i32 stripWidth);
 
-    CDDSurface* m_targetSurface;
-    CDDSurface* m_sourceSurface;
-    CDDSurface* m_warpSurface;
+    CDirectDrawSurface* m_targetSurface;
+    CDirectDrawSurface* m_sourceSurface;
+    CDirectDrawSurface* m_warpSurface;
     i32* m_targetRowOffsets;
     i32* m_sourceRowOffsets;
     i32* m_warpRowOffsets;

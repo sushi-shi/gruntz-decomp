@@ -1012,8 +1012,8 @@ flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
-unit = "ddrawfrontsurface"
-source = "src/Wwd/DDrawFrontSurface.cpp"
+unit = "frontpage"
+source = "src/Wwd/FrontPage.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 

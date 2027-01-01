@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_GRUNTZ_ARRIVALFLAGSPRESET_H
-#define GRUNTZ_GRUNTZ_ARRIVALFLAGSPRESET_H
+#ifndef GRUNTZ_GRUNTZ_BLOCKEDMASKPRESET_H
+#define GRUNTZ_GRUNTZ_BLOCKEDMASKPRESET_H
 
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
@@ -87,4 +87,4 @@ inline void CGrunt::ResetToyMovement() {
         (grunt)->StopGrunt(1, 1);                                                                  \
     }
 
-#endif // GRUNTZ_GRUNTZ_ARRIVALFLAGSPRESET_H
+#endif // GRUNTZ_GRUNTZ_BLOCKEDMASKPRESET_H

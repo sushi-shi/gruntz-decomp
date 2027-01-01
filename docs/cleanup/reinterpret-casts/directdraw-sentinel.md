@@ -1,7 +1,7 @@
 # DirectDraw's emulation-only sentinel
 
 The single site in
-[`CDDrawFrontSurface::SetGeometry`](../../../src/Wwd/DDrawFrontSurface.cpp)
+[`CFrontPage::SetGeometry`](../../../src/Wwd/FrontPage.cpp)
 is:
 
 ```cpp

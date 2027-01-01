@@ -77,7 +77,7 @@ contract and provenance. Source line numbers can move.
 | [src/ShadeBlit/DDrawShadeBlit.cpp:1634](../../../src/ShadeBlit/DDrawShadeBlit.cpp#L1634) | `reinterpret_cast<u16*>(dst)` | [shade-pixels](shade-pixels.md) |
 | [src/ShadeBlit/DDrawShadeBlit.cpp:1635](../../../src/ShadeBlit/DDrawShadeBlit.cpp#L1635) | `reinterpret_cast<u16*>(src)` | [shade-pixels](shade-pixels.md) |
 | [src/ShadeBlit/DDrawShadeBlit.cpp:1636](../../../src/ShadeBlit/DDrawShadeBlit.cpp#L1636) | `reinterpret_cast<u16*>(&g_scratch[count * 2 - 2])` | [shade-pixels](shade-pixels.md) |
-| [src/Wwd/DDrawFrontSurface.cpp:33](../../../src/Wwd/DDrawFrontSurface.cpp#L33) | `reinterpret_cast<GUID*>(DDCREATE_EMULATIONONLY)` | [directdraw-sentinel](directdraw-sentinel.md) |
+| [src/Wwd/FrontPage.cpp:33](../../../src/Wwd/FrontPage.cpp#L33) | `reinterpret_cast<GUID*>(DDCREATE_EMULATIONONLY)` | [directdraw-sentinel](directdraw-sentinel.md) |
 | [src/Wwd/Plane.cpp:124](../../../src/Wwd/Plane.cpp#L124) | `reinterpret_cast<const i32*>(blockBase + pd->m_tilesOffset)` | [world-records](world-records.md) |
 | [src/Wwd/Plane.cpp:545](../../../src/Wwd/Plane.cpp#L545) | `reinterpret_cast<const PlaneObjectRecord*>(recordCursor)` | [world-records](world-records.md) |
 | [src/Gruntz/BootyState.cpp:233](../../../src/Gruntz/BootyState.cpp#L233) | `reinterpret_cast<i32>( g_bootyCheatMessages[24].m_description + sizeof(BootyCheatMessage) )` | [integer-payloads](integer-payloads.md) |

@@ -17,8 +17,8 @@
 #include <Gruntz/ActionOptions.h>
 #include <Gruntz/AmbientSoundMgr.h>
 #include <Gruntz/AniMgr.h>
-#include <Gruntz/ArrivalFlagsPreset.h>
 #include <Gruntz/BankMgr.h>
+#include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CBrickz.h>
@@ -2805,7 +2805,7 @@ void CPlay::DisplayDebugInfo() {
         strcat(line, text);
     }
 
-    CDDSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
+    CDirectDrawSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
     HDC hdc = NULL;
     surface->GetDirectDrawSurface()->GetDC(&hdc);
     if (hdc == NULL) {
@@ -2903,7 +2903,7 @@ void CPlay::DrawDebugStats() {
         strcat(line, text);
     }
 
-    CDDSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
+    CDirectDrawSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
     HDC hdc = NULL;
     surface->GetDirectDrawSurface()->GetDC(&hdc);
     if (hdc == NULL) {
@@ -2977,7 +2977,7 @@ void CPlay::DrawCustomLevelBanner() {
         }
         sprintf(s_szCustomText, "Custom Level: %s", static_cast<const char*>(levelName));
     }
-    CDDSurface* surface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
+    CDirectDrawSurface* surface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (surface == NULL) {
         return;
     }
@@ -3351,7 +3351,7 @@ b32 CPlay::DrawCursor(CVirtPage* page) {
     i32 x = m_cursorX + m_cursorOffset.m_x;
     i32 y = m_cursorY + m_cursorOffset.m_y;
 
-    CDDSurface* savedPixels;
+    CDirectDrawSurface* savedPixels;
     RECT* screenRect;
     RECT* savedRect;
     if (m_cursorBufferIndex == 0) {
@@ -3385,7 +3385,7 @@ b32 CPlay::DrawCursor(CVirtPage* page) {
     savedRect->right = screenRect->right - screenRect->left;
     savedRect->bottom = screenRect->bottom - screenRect->top;
 
-    CDDSurface* surface = page->GetSurface();
+    CDirectDrawSurface* surface = page->GetSurface();
     if (surface == NULL) {
         return false;
     }
@@ -3521,7 +3521,7 @@ b32 CPlay::RestoreCursorBackground() {
         return true;
     }
 
-    CDDSurface* savedPixels;
+    CDirectDrawSurface* savedPixels;
     RECT* screenRect;
     RECT* savedRect;
     if (m_cursorBufferIndex == 0) {
@@ -3534,7 +3534,7 @@ b32 CPlay::RestoreCursorBackground() {
         savedRect = &m_cursorSavedRects[1];
     }
 
-    CDDSurface* backSurface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
+    CDirectDrawSurface* backSurface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
     if (backSurface == NULL) {
         return false;
     }

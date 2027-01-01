@@ -10,6 +10,7 @@
 #include <Globals.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/BrickzLogic.h>
 #include <Gruntz/BridgeTileId.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/ErrorStringId.h>
@@ -28,7 +29,6 @@
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
-#include <Gruntz/TileActionEvent.h>
 #include <Gruntz/TileCoordMacros.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerTransition.h>

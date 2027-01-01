@@ -23,7 +23,7 @@ DATA(0x00253c64)
 HINSTANCE g_midiResourceModule = NULL;
 
 RVA(0x00138aa0, 0x175)
-b32 MidiSequence::Init(const char* path, const char* name) {
+b32 CMidi::Init(const char* path, const char* name) {
     if (strstr(path, ".") == NULL) {
         return InitRes(path, name);
     }
@@ -46,7 +46,7 @@ b32 MidiSequence::Init(const char* path, const char* name) {
 }
 
 RVA(0x00138c20, 0x122)
-b32 MidiSequence::Init(const void* data, u32 dataBytes, const char* name) {
+b32 CMidi::Init(const void* data, u32 dataBytes, const char* name) {
     if (data == NULL) {
         return false;
     }
@@ -85,7 +85,7 @@ b32 MidiSequence::Init(const void* data, u32 dataBytes, const char* name) {
 }
 
 RVA(0x00138d50, 0x74)
-b32 MidiSequence::InitRes(const char* resourceName, const char* name) {
+b32 CMidi::InitRes(const char* resourceName, const char* name) {
     HRSRC resourceInfo = FindResourceA(g_midiResourceModule, resourceName, "MIDI");
     if (resourceInfo == NULL) {
         return false;
@@ -103,7 +103,7 @@ b32 MidiSequence::InitRes(const char* resourceName, const char* name) {
 }
 
 RVA(0x00138dd0, 0x36)
-void MidiSequence::Term() {
+void CMidi::Term() {
     End();
     if (m_sequenceHandle != NULL) {
         AIL_release_sequence_handle(m_sequenceHandle);
@@ -113,7 +113,7 @@ void MidiSequence::Term() {
 }
 
 RVA(0x00138e10, 0x4a)
-b32 MidiSequence::Play(HWND ownerWindow, b32 looping) {
+b32 CMidi::Play(HWND ownerWindow, b32 looping) {
     if (!IsValid()) {
         return false;
     }
@@ -128,7 +128,7 @@ b32 MidiSequence::Play(HWND ownerWindow, b32 looping) {
 }
 
 RVA(0x00138e60, 0x26)
-b32 MidiSequence::End() {
+b32 CMidi::End() {
     if (!IsValid()) {
         return false;
     }
@@ -138,7 +138,7 @@ b32 MidiSequence::End() {
 }
 
 RVA(0x00138e90, 0x3a)
-b32 MidiSequence::Pause() {
+b32 CMidi::Pause() {
     if (!IsValid()) {
         return false;
     }
@@ -153,7 +153,7 @@ b32 MidiSequence::Pause() {
 }
 
 RVA(0x00138ed0, 0x4f)
-b32 MidiSequence::Resume(b32 resumeAll) {
+b32 CMidi::Resume(b32 resumeAll) {
     if (!IsValid()) {
         return false;
     }
@@ -173,7 +173,7 @@ b32 MidiSequence::Resume(b32 resumeAll) {
 }
 
 RVA(0x00138f20, 0x3a)
-b32 MidiSequence::RestartIfIdle() {
+b32 CMidi::RestartIfIdle() {
     if (!IsValid()) {
         return false;
     }
@@ -186,7 +186,7 @@ b32 MidiSequence::RestartIfIdle() {
 }
 
 RVA(0x00138f60, 0x2d)
-b32 MidiSequence::IsPlaying() {
+b32 CMidi::IsPlaying() {
     if (!IsValid()) {
         return false;
     }
@@ -200,7 +200,7 @@ b32 MidiSequence::IsPlaying() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00138f90, 0x32)
-b32 MidiSequence::SetTempoPercent(i32 tempoPct, i32 durationMs) {
+b32 CMidi::SetTempoPercent(i32 tempoPct, i32 durationMs) {
     if (!IsValid()) {
         return false;
     }
@@ -210,7 +210,7 @@ b32 MidiSequence::SetTempoPercent(i32 tempoPct, i32 durationMs) {
 }
 
 RVA(0x00138fd0, 0x5e)
-b32 MidiSequence::SetVolumePercent(i32 volumePct, i32 durationMs) {
+b32 CMidi::SetVolumePercent(i32 volumePct, i32 durationMs) {
     if (!IsValid()) {
         return false;
     }
@@ -220,7 +220,7 @@ b32 MidiSequence::SetVolumePercent(i32 volumePct, i32 durationMs) {
 }
 
 RVA(0x00139030, 0x4c)
-b32 MidiSequence::SetLooping(b32 looping) {
+b32 CMidi::SetLooping(b32 looping) {
     if (!IsValid()) {
         return false;
     }

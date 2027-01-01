@@ -9,9 +9,7 @@
 #include <Ints.h>
 
 class CString;
-class CDDSurface;
-
-typedef struct tagRECT ShadeRect;
+class CDirectDrawSurface;
 
 struct PidHeader;
 
@@ -50,7 +48,7 @@ public:
     b32 BuildRle(u8* pixels, i32 width, i32 height, i32 stride, i32 keyVal, PALETTEENTRY* palette);
     b32 LoadFromFile(CString name, ColorDepth fmt);
 
-    b32 BuildFromSurface(CDDSurface* surf, i32 keyVal, PALETTEENTRY* palette);
+    b32 BuildFromSurface(CDirectDrawSurface* surf, i32 keyVal, PALETTEENTRY* palette);
     b32 Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u8) fmt);
 
     u8* EncodeRle16(const u8* src);
@@ -60,17 +58,17 @@ public:
     b32 SavePid(CString path, i32 offsetX, i32 offsetY);
     b32 Decompress(u8* dest);
 
-    b32 BlitAt(CDDSurface* dstSurf, i32 x, i32 y, b32 mirror, b32 flip);
-    b32 Blit(RECT* dst, CDDSurface* surf, RECT* clip, b32 mirror, b32 flip);
+    b32 BlitAt(CDirectDrawSurface* dstSurf, i32 x, i32 y, b32 mirror, b32 flip);
+    b32 Blit(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 mirror, b32 flip);
 
     void Select(ShadeMode mode, CShadeTable* descr);
 
     inline void CopyRow(u8* dst, u8* src, i32 bytes);
-    void BlitCopyForward(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip);
-    void BlitCopyMirrored(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip);
+    void BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip);
+    void BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip);
     inline void CopyRowMirrored(u8* dst, u8* src, i32 bytes);
-    void BlitShadedForward(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip);
-    void BlitShadedMirrored(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip);
+    void BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip);
+    void BlitShadedMirrored(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip);
 
     inline void ConvertRow(u8* dst, u8* src, i32 count);
 

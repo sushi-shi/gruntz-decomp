@@ -55,7 +55,7 @@ void CMidiMgr::ClearSequences() {
         CObject* sequenceObject = NULL;
         m_sequences.GetNextAssoc(pos, key, sequenceObject);
         if (sequenceObject != NULL) {
-            delete static_cast<MidiSequence*>(sequenceObject);
+            delete static_cast<CMidi*>(sequenceObject);
         }
     }
     m_sequences.RemoveAll();
@@ -63,11 +63,11 @@ void CMidiMgr::ClearSequences() {
 }
 
 RVA(0x001385e0, 0x85)
-MidiSequence* CMidiMgr::LoadFile(const char* path, const char* name) {
+CMidi* CMidiMgr::LoadFile(const char* path, const char* name) {
     if (!m_midiAvailable) {
         return NULL;
     }
-    MidiSequence* sequence = new MidiSequence();
+    CMidi* sequence = new CMidi();
     if (!sequence->Init(path, name)) {
         delete sequence;
         return NULL;
@@ -77,11 +77,11 @@ MidiSequence* CMidiMgr::LoadFile(const char* path, const char* name) {
 }
 
 RVA(0x00138670, 0x8a)
-MidiSequence* CMidiMgr::LoadBuffer(const void* data, u32 dataBytes, const char* name) {
+CMidi* CMidiMgr::LoadBuffer(const void* data, u32 dataBytes, const char* name) {
     if (!m_midiAvailable) {
         return NULL;
     }
-    MidiSequence* sequence = new MidiSequence();
+    CMidi* sequence = new CMidi();
     if (!sequence->Init(data, dataBytes, name)) {
         delete sequence;
         return NULL;
@@ -91,7 +91,7 @@ MidiSequence* CMidiMgr::LoadBuffer(const void* data, u32 dataBytes, const char* 
 }
 
 RVA(0x00138700, 0x2d)
-void CMidiMgr::RegisterSequence(MidiSequence* sequence) {
+void CMidiMgr::RegisterSequence(CMidi* sequence) {
     if (sequence == NULL) {
         return;
     }
@@ -105,7 +105,7 @@ void CMidiMgr::RegisterSequence(MidiSequence* sequence) {
 }
 
 RVA(0x00138730, 0x41)
-MidiSequence* CMidiMgr::FindSequence(const char* name) {
+CMidi* CMidiMgr::FindSequence(const char* name) {
     if (!IsValid()) {
         return NULL;
     }
@@ -116,8 +116,7 @@ MidiSequence* CMidiMgr::FindSequence(const char* name) {
         return NULL;
     }
     CObject* sequenceObject = NULL;
-    return m_sequences.Lookup(name, sequenceObject) ? static_cast<MidiSequence*>(sequenceObject)
-                                                    : NULL;
+    return m_sequences.Lookup(name, sequenceObject) ? static_cast<CMidi*>(sequenceObject) : NULL;
 }
 
 // @dead-code
@@ -127,7 +126,7 @@ b32 CMidiMgr::LoadAndPlayFile(const char* path, b32 looping, const char* name) {
     if (!m_midiAvailable) {
         return false;
     }
-    MidiSequence* sequence = LoadFile(path, name);
+    CMidi* sequence = LoadFile(path, name);
     if (sequence == NULL) {
         return false;
     }
@@ -146,7 +145,7 @@ b32 CMidiMgr::LoadAndPlayBuffer(const void* data, u32 dataBytes, b32 looping, co
     if (!m_midiAvailable) {
         return false;
     }
-    MidiSequence* sequence = LoadBuffer(data, dataBytes, name);
+    CMidi* sequence = LoadBuffer(data, dataBytes, name);
     if (sequence == NULL) {
         return false;
     }
@@ -163,7 +162,7 @@ b32 CMidiMgr::PlaySequence(const char* name, b32 looping) {
     if (!m_midiAvailable) {
         return false;
     }
-    MidiSequence* sequence = FindSequence(name);
+    CMidi* sequence = FindSequence(name);
     if (sequence == NULL) {
         return false;
     }
@@ -246,4 +245,4 @@ i32 CMidiMgr::GetMasterVolume() {
     return MidiVolumeToPercent(AIL_XMIDI_master_volume(g_ailMidiDriver));
 }
 
-RVA_COMPGEN(0x00138a30, 0x1e, ??_GMidiSequence@@UAEPAXI@Z)
+RVA_COMPGEN(0x00138a30, 0x1e, ??_GCMidi@@UAEPAXI@Z)

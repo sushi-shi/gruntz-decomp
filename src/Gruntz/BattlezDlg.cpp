@@ -138,9 +138,9 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             }
         }
         SetType(0, 0);
-        SetType(1, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
-        SetType(2, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
-        SetType(3, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
+        SetType(1, IDX(PLAYER_TYPE_COMPUTER_NORMAL));
+        SetType(2, IDX(PLAYER_TYPE_COMPUTER_NORMAL));
+        SetType(3, IDX(PLAYER_TYPE_COMPUTER_NORMAL));
 
         if (g_battlezResetOptions) {
             m_gameManager->GetPlayer(1).m_difficulty = BZDIFF_NORMAL;
@@ -149,11 +149,11 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         } else {
             for (i = 1; i < PLAYER_SLOT_COUNT; i++) {
                 if (g_lastDiffs[i] != s_noComputerPlayer) {
-                    SetType(i, g_lastDiffs[i] + IDX(MULTI_PLAYER_COMPUTER_EASY));
+                    SetType(i, g_lastDiffs[i] + IDX(PLAYER_TYPE_COMPUTER_EASY));
                     m_gameManager->GetPlayer(i).m_difficulty =
                         static_cast<BattlezDifficulty>(g_lastDiffs[i]);
                 } else {
-                    SetType(i, IDX(MULTI_PLAYER_SLOT_CLOSED));
+                    SetType(i, IDX(PLAYER_TYPE_NONE));
                 }
             }
         }
@@ -200,7 +200,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             colorControl->EnableWindow(true);
             typeControl->EnableWindow(true);
             maxGruntzControl->EnableWindow(true);
-            if (GetType(i) == IDX(MULTI_PLAYER_SLOT_CLOSED)) {
+            if (GetType(i) == IDX(PLAYER_TYPE_NONE)) {
                 nameControl->EnableWindow(false);
                 if (i != 0) {
                     colorControl->EnableWindow(false);
@@ -251,7 +251,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                 m_gameManager->GetPlayer(2).m_maxGruntz = 1;
                 m_gameManager->GetPlayer(3).m_maxGruntz = 1;
                 for (i = 1; i < PLAYER_SLOT_COUNT; i++) {
-                    SetType(i, IDX(MULTI_PLAYER_COMPUTER_EASY));
+                    SetType(i, IDX(PLAYER_TYPE_COMPUTER_EASY));
                     GetNameEditCtrl(i)->EnableWindow(true);
                     GetTypeComboBox(i)->EnableWindow(true);
                     GetColourButton(i)->EnableWindow(true);
@@ -279,10 +279,10 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         }
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             i32 selection = GetTypeComboBox(i)->GetCurSel();
-            if (selection != IDX(MULTI_PLAYER_SLOT_CLOSED)) {
+            if (selection != IDX(PLAYER_TYPE_NONE)) {
                 m_gameManager->GetPlayer(i).m_active = true;
                 m_gameManager->GetPlayer(i).m_difficulty =
-                    static_cast<BattlezDifficulty>(selection - IDX(MULTI_PLAYER_COMPUTER_EASY));
+                    static_cast<BattlezDifficulty>(selection - IDX(PLAYER_TYPE_COMPUTER_EASY));
             } else {
                 m_gameManager->GetPlayer(i).m_active = false;
                 m_gameManager->GetPlayer(i).m_difficulty = BZDIFF_NORMAL;
@@ -498,7 +498,7 @@ void CBattlezDlg::UpdatePlayerSlotEnabled(i32 slot) {
         return;
     }
     CPlayerSlot* player = &m_gameManager->GetPlayer(slot);
-    if (typeControl->GetCurSel() != IDX(MULTI_PLAYER_SLOT_CLOSED)) {
+    if (typeControl->GetCurSel() != IDX(PLAYER_TYPE_NONE)) {
         nameControl->EnableWindow(true);
         colorControl->EnableWindow(true);
         player->m_active = true;

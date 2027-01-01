@@ -11,7 +11,7 @@
 
 class CWap;
 class CRezMgr;
-class CDDSurface;
+class CDirectDrawSurface;
 class CRezDir;
 class CArchiver;
 class CGruntzMgr;
@@ -191,9 +191,9 @@ public:
     CWap* m_world;
     CFaderMgr* m_faderMgr;
 
-    CDDSurface* m_ownedSurface0;
+    CDirectDrawSurface* m_ownedSurface0;
 
-    CDDSurface* m_ownedSurface1;
+    CDirectDrawSurface* m_ownedSurface1;
     i32 m_levelIndex;
     LevelArea m_levelArea;
 
@@ -225,7 +225,7 @@ public:
     i32 m_statusBarDragOffsetX;
     i32 m_statusBarDragOffsetY;
 
-    CDDSurface* m_cursorSavedSurfaces[2];
+    CDirectDrawSurface* m_cursorSavedSurfaces[2];
 
     RECT m_cursorSavedRects[2];
     RECT m_cursorScreenRects[2];

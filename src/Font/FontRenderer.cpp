@@ -33,7 +33,13 @@ void FontRenderer::SetColor(COLORREF color) {
 }
 
 RVA(0x00179c30, 0xdb)
-void FontRenderer::DrawLine(CString text, CDDSurface* surface, i32 x, i32 y, b32 blendGlyphs) {
+void FontRenderer::DrawLine(
+    CString text,
+    CDirectDrawSurface* surface,
+    i32 x,
+    i32 y,
+    b32 blendGlyphs
+) {
     CSize textExtent = MeasureText(text);
     if (m_font == NULL) {
         return;
@@ -48,7 +54,7 @@ void FontRenderer::DrawLine(CString text, CDDSurface* surface, i32 x, i32 y, b32
 RVA(0x00179d10, 0x15c)
 void FontRenderer::DrawLineClipped(
     CString text,
-    CDDSurface* surface,
+    CDirectDrawSurface* surface,
     CRect clipRect,
     i32 x,
     i32 y,
@@ -75,7 +81,7 @@ void FontRenderer::DrawLineClipped(
 RVA(0x00179e70, 0x5ec)
 void FontRenderer::DrawGlyphRun(
     CString text,
-    CDDSurface* surface,
+    CDirectDrawSurface* surface,
     CRect clipRect,
     i32 x,
     i32 y,
@@ -206,7 +212,7 @@ void FontRenderer::DrawGlyphRun(
 RVA(0x0017a460, 0x7ec)
 void FontRenderer::DrawWrapped(
     CString remainingText,
-    CDDSurface* surface,
+    CDirectDrawSurface* surface,
     CRect bounds,
     b32 blendGlyphs,
     b32 centerText,

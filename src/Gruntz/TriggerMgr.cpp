@@ -5,6 +5,7 @@
 #include <Gruntz/TriggerMgr.h>
 
 #include <DDrawMgr/DDSurface.h>
+#include <Gruntz/BrickzLogic.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -12,7 +13,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/TileActionEvent.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerLogicInline.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>

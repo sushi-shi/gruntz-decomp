@@ -143,7 +143,7 @@ b32 CGruntzChatBox::Draw(CVirtPage* target) {
         return true;
     }
 
-    CDDSurface* surface = target->GetSurface();
+    CDirectDrawSurface* surface = target->GetSurface();
     if (!surface) {
         return false;
     }

@@ -3,6 +3,6 @@
 
 #include <rva.h>
 
-class CDDSurface;
+class CDirectDrawSurface;
 
 #endif // GRUNTZ_GRUNTZ_CVIEW_H

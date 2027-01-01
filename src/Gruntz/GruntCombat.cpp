@@ -11,7 +11,7 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniMgr.h>
-#include <Gruntz/ArrivalFlagsPreset.h>
+#include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordPool.h>

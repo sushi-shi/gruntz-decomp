@@ -4,7 +4,7 @@
 #include <Ints.h>
 
 class CWap;
-class CDDSurface;
+class CDirectDrawSurface;
 class CString;
 struct tagRECT;
 typedef tagRECT RECT;

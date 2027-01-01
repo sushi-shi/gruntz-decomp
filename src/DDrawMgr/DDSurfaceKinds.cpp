@@ -19,7 +19,13 @@ b32 CFileImageSurface::LoadKeyed(
     i32 caps,
     i32 colorKey
 ) {
-    if (!CDDSurface::Init(manager, width, height, bitDepth, caps | DDSCAPS_OFFSCREENPLAIN)) {
+    if (!CDirectDrawSurface::Init(
+            manager,
+            width,
+            height,
+            bitDepth,
+            caps | DDSCAPS_OFFSCREENPLAIN
+        )) {
         return false;
     }
     if (colorKey != -1) {
@@ -115,13 +121,13 @@ b32 CDDrawOverlaySurface::CreateOverlay(CDirectDrawMgr* manager, i32 width, i32 
     desc.ddckCKSrcBlt.dwColorSpaceHighValue = 1;
     desc.dwSize = sizeof(desc);
     desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
-    return CDDSurface::Init(manager, &desc) != 0;
+    return CDirectDrawSurface::Init(manager, &desc) != 0;
 }
 
 RVA(0x00148ac0, 0x2b)
 i32 CDDrawOverlaySurface::UpdateOverlay(
     RECT* srcRect,
-    CDDSurface* dest,
+    CDirectDrawSurface* dest,
     RECT* destRect,
     u32 flags,
     DDOVERLAYFX* fx
@@ -141,7 +147,7 @@ b32 CDDrawPrimarySurface::CreatePrimary(
     m_apiDesc.ddsCaps.dwCaps = caps | DDSCAPS_PRIMARYSURFACE;
     m_apiDesc.dwFlags = descFlags;
     m_apiDesc.dwBackBufferCount = backBufferCount;
-    if (!CDDSurface::Init(manager, NULL)) {
+    if (!CDirectDrawSurface::Init(manager, NULL)) {
         return false;
     }
     InstallColorFormat();
@@ -150,7 +156,7 @@ b32 CDDrawPrimarySurface::CreatePrimary(
 
 RVA(0x00148b50, 0x2c)
 b32 CDDrawPrimarySurface::Init(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
-    if (!CDDSurface::Init(manager, desc)) {
+    if (!CDirectDrawSurface::Init(manager, desc)) {
         return false;
     }
     InstallColorFormat();
@@ -227,10 +233,10 @@ b32 CDDrawZBufferSurface::CreateZBuffer(
     desc.dwZBufferBitDepth = zBufferBitDepth;
     desc.dwSize = sizeof(desc);
     desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_ZBUFFERBITDEPTH;
-    return CDDSurface::Init(manager, &desc) != 0;
+    return CDirectDrawSurface::Init(manager, &desc) != 0;
 }
 
 RVA(0x00148cc0, 0x18)
 b32 CDDrawZBufferSurface::Init(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
-    return CDDSurface::Init(manager, desc) != 0;
+    return CDirectDrawSurface::Init(manager, desc) != 0;
 }

@@ -1,8 +1,8 @@
 #ifndef GRUNTZ_GRUNTZ_CGAMEREGISTRY_H
 #define GRUNTZ_GRUNTZ_CGAMEREGISTRY_H
 
+#include <Gruntz/MapMgr.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/TileGrid.h>
 #include <Ints.h>
 #include <Wap/Wap.h>
 
