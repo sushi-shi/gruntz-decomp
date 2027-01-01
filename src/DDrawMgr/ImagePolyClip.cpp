@@ -36,7 +36,7 @@ static u8* s_destRow = NULL;
 DATA(0x002a2cf0)
 static ClipVtx s_rightEdge[RASTER_ROW_COUNT] = {0};
 DATA(0x002becf0)
-static i32 s_texVMask = 0;
+static u32 s_texVMask = 0;
 DATA(0x002becf4)
 static i16* s_destPixels = NULL;
 DATA(0x002becf8)
@@ -430,7 +430,6 @@ b32 RotateRasterize(
     return true;
 }
 
-// @early-stop
 RVA(0x00146a20, 0x5b7)
 b32 DrawTexturedPolygon(
     ClipVtx* va,
@@ -456,7 +455,8 @@ b32 DrawTexturedPolygon(
 
     ClipVtx* prev = &va[n - 1];
     ClipVtx* cur = va;
-    for (i32 i = n; i > 0; i--) {
+    i32 i = n;
+    while (i-- > 0) {
         ClipVtx* top = prev;
         ClipVtx* bot = cur;
         if (static_cast<i32>(top->m_y) != static_cast<i32>(bot->m_y)) {
@@ -646,7 +646,8 @@ b32 FillPolygon(ClipVtx* verts, i32 count, CDirectDrawSurface* surf, i16 color) 
     i32 maxY = -1;
     ClipVtx* prev = &verts[count - 1];
     ClipVtx* cur = verts;
-    for (i32 i = count; i > 0; i--) {
+    i32 i = count;
+    while (i-- > 0) {
         ClipVtx* top = prev;
         ClipVtx* bottom = cur;
         if (static_cast<i32>(top->m_y) != static_cast<i32>(bottom->m_y)) {
