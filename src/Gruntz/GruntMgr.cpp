@@ -1852,15 +1852,17 @@ CGrunt* CGruntMgr::FindGruntAtPoint(
     if (requireExactPosition == false) {
         CDynamic* object = grunt->GetSpriteObject();
         RECT queryBounds;
-        queryBounds.top = worldY - GRUNT_BODY_HALF_PX;
-        queryBounds.bottom = worldY + GRUNT_BODY_HALF_PX;
         queryBounds.left = worldX - GRUNT_BODY_HALF_PX;
+        queryBounds.top = worldY - GRUNT_BODY_HALF_PX;
         queryBounds.right = worldX + GRUNT_BODY_HALF_PX;
-        i32 gruntLeft = object->m_screenX - GRUNT_BODY_HALF_PX;
-        i32 gruntTop = object->m_screenY - GRUNT_BODY_HALF_PX;
-        if (queryBounds.left > gruntLeft + GRUNT_BODY_HALF_PX * 2 || queryBounds.right < gruntLeft
-            || queryBounds.top > gruntTop + GRUNT_BODY_HALF_PX * 2
-            || queryBounds.bottom < gruntTop) {
+        queryBounds.bottom = worldY + GRUNT_BODY_HALF_PX;
+        RECT gruntBounds;
+        gruntBounds.left = object->m_screenX - GRUNT_BODY_HALF_PX;
+        gruntBounds.top = object->m_screenY - GRUNT_BODY_HALF_PX;
+        gruntBounds.right = gruntBounds.left + GRUNT_BODY_HALF_PX * 2;
+        gruntBounds.bottom = gruntBounds.top + GRUNT_BODY_HALF_PX * 2;
+        if (queryBounds.left > gruntBounds.right || queryBounds.right < gruntBounds.left
+            || queryBounds.top > gruntBounds.bottom || queryBounds.bottom < gruntBounds.top) {
             return NULL;
         }
         *outPlayerIndex = playerIndex;
