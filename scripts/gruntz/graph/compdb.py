@@ -176,6 +176,24 @@ def adapt_mfc_message_macros(real: Path, mirror: Path) -> None:
         dest.write_text(adapted)
 
 
+def adapt_afxwin(mirror: Path) -> None:
+    """Give <afxwin.h> to clang without its inline file, in the mirror only.
+
+    Clang cannot parse afxwin1.inl and its sisters. The preludes of the sources
+    hold no word about that, since some are Monolith's text: the mirror's
+    afxwin.h reads the two headers in front of it, takes the inlines back and
+    then reads the SDK's own file.
+    """
+    dest = mirror / "afxwin.h"
+    real = dest.resolve() if dest.is_symlink() else None
+    if real is None:
+        return
+    dest.unlink()
+    dest.write_text("#include <afx.h>\n#include <afxcoll.h>\n"
+                    "#undef _AFX_ENABLE_INLINES\n"
+                    f'#include "{real}"\n')
+
+
 def generate(quiet: bool = False) -> bool:
     """(Re)write the compdb from config/units.toml. Returns True if changed."""
     from gruntz.manifest import units
@@ -183,6 +201,7 @@ def generate(quiet: bool = False) -> bool:
     msvc_low = build_lowercase_mirror(msvc_inc, MIRROR_DIR / "msvc")
     dx_low = build_lowercase_mirror(dx_inc, MIRROR_DIR / "dx")
     adapt_mfc_message_macros(msvc_inc, msvc_low)
+    adapt_afxwin(msvc_low)
     shared = base_flags(msvc_inc, dx_inc, msvc_low, dx_low)
 
     entries = [{

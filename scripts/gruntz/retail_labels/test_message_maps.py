@@ -129,6 +129,23 @@ int g_unrelated;
             adapt_mfc_message_macros(real, mirror)
             self.assertEqual(dest.stat().st_mtime_ns, stamp)
 
+    def test_clang_mirror_reads_afxwin_without_its_inline_file(self):
+        from gruntz.graph.compdb import adapt_afxwin
+        with tempfile.TemporaryDirectory() as td:
+            mirror = Path(td) / "mirror"
+            mirror.mkdir()
+            real = Path(td).resolve() / "AFXWIN.H"
+            real.write_text("the SDK's\n")
+            dest = mirror / "afxwin.h"
+            dest.symlink_to(real)
+            adapt_afxwin(mirror)
+            self.assertEqual(real.read_text(), "the SDK's\n")
+            lines = dest.read_text().splitlines()
+            self.assertEqual(lines[-2:], ["#undef _AFX_ENABLE_INLINES",
+                                          f'#include "{real}"'])
+            adapt_afxwin(mirror)
+            self.assertEqual(dest.read_text().splitlines(), lines)
+
 
 if __name__ == "__main__":
     unittest.main()
