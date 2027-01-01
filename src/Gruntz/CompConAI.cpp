@@ -31,11 +31,11 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntPuddle.h>
-#include <Gruntz/GruntRouteInline.h>
 #include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
@@ -920,8 +920,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             }
 
             i32 cell = m_mapMgr->CellFlagsAtUnchecked(next.m_x, next.m_y);
-            i32 passableMask = unit->GetPassableMask();
-            if (CAN_ENTER_CELL(cell, unit->GetBlockedMask(), passableMask)
+            if (IsCellPassable(cell, unit->GetBlockedMask(), unit->GetPassableMask())
                 && !(cell & BRICKZ_CELL_OCCUPIED) && !(cell & IDX(CELL_FLAG_REVEALED_POWERUP))) {
                 b32 allowed = true;
                 if (cell & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)) {
