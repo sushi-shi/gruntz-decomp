@@ -451,7 +451,7 @@ b32 CMulti::SetLevel(i32 level, i32 unused) {
 }
 
 RVA(0x000b67f0, 0x74)
-b32 CMulti::LoadAndSynchronizeLevel(i32 level) {
+b32 CMulti::RestartLevel(i32 level) {
     m_gameStarted = false;
     m_allPlayersReady = false;
     if (!m_mgr->SetGameLevel(level, false, 0)) {

@@ -10,12 +10,12 @@
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerSlot.h>
+#include <NetMgr/NetMgr.h>
 #include <NetMgr/NetMsgId.h>
 
 #include <dplay.h>
 
 class CGruntzMgr;
-class CMultiMgr;
 class CNetMgr;
 class CPlayer;
 class CPlayerSlot;
@@ -72,14 +72,23 @@ public:
 
     virtual b32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
     virtual void Term() OVERRIDE;
-    virtual i32 GetType() OVERRIDE;
+    RVA(0x0008d1e0, 0x6)
+    virtual i32 GetType() OVERRIDE {
+        return GAMESTATE_MULTI;
+    }
     virtual b32 OnUpdate() OVERRIDE;
     virtual b32 OnEnter(i32 previousState) OVERRIDE;
     virtual b32 OnExit(i32 nextState) OVERRIDE;
     virtual b32 OnChar(i32 charCode, long keyData) OVERRIDE;
     virtual b32 OnNextLevel() OVERRIDE;
-    virtual i32 UnusedPlayQuery() OVERRIDE;
-    virtual i32 GetGameFrameNumber() OVERRIDE;
+    RVA(0x0008d200, 0x3)
+    virtual i32 UnusedPlayQuery() OVERRIDE {
+        return 0;
+    }
+    RVA(0x0008d220, 0xa)
+    virtual i32 GetGameFrameNumber() OVERRIDE {
+        return m_session->GetCommandTick();
+    }
     virtual b32 SetLevel(i32 level, i32 unused) OVERRIDE;
     virtual void UnloadLevel() OVERRIDE;
     virtual void UpdateGameplayInput() OVERRIDE;
@@ -102,7 +111,7 @@ public:
     b32 ShowMultiStartDlg();
     void SaveDelaySettings();
     b32 UpdateLocalPlayer();
-    b32 LoadAndSynchronizeLevel(i32 level);
+    b32 RestartLevel(i32 level);
     b32 CreateHostPlayer(
         void* hostToken,
         const char* name,

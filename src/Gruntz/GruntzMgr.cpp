@@ -1355,7 +1355,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                         PLAY_CUE("GAME_MINORCHEAT");
                         break;
                     case CHEAT_WAWA:
-                        if (m_world->SoundRegistry()->IsSilent() == false) {
+                        if (!m_world->SoundRegistry()->IsSilent()) {
                             CSound* cue = static_cast<CSound*>(
                                 m_world->SoundRegistry()->GetSound("GAME_WAWA")
                             );
@@ -1510,7 +1510,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             return true;
         case CMD_MULTI_LOAD_LEVEL:
             if (m_curState && m_curState->GetType() == GAMESTATE_MULTI) {
-                static_cast<CMulti*>(m_curState)->LoadAndSynchronizeLevel(lParam);
+                static_cast<CMulti*>(m_curState)->RestartLevel(lParam);
             }
             return true;
         case CMD_LOAD_GAME_DIALOG:
@@ -1915,7 +1915,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                 g_gameReg->GetModeSize().cx,
                 g_gameReg->GetModeSize().cy,
                 NULL,
-                0
+                false
             );
             return true;
         }
@@ -2112,21 +2112,6 @@ RVA_COMPGEN(0x0008cf00, 0x1e, ??_GCHelpState@@UAEPAXI@Z)
 RVA_COMPGEN(0x0008cfd0, 0x1e, ??_GCSplashState@@UAEPAXI@Z)
 
 RVA_COMPGEN(0x0008d0a0, 0x1e, ??_GCDemo@@UAEPAXI@Z)
-
-RVA(0x0008d1e0, 0x6)
-i32 CMulti::GetType() {
-    return GAMESTATE_MULTI;
-}
-
-RVA(0x0008d200, 0x3)
-i32 CMulti::UnusedPlayQuery() {
-    return 0;
-}
-
-RVA(0x0008d220, 0xa)
-i32 CMulti::GetGameFrameNumber() {
-    return m_session->GetCommandTick();
-}
 
 RVA_COMPGEN(0x0008d240, 0x1e, ??_GCMulti@@UAEPAXI@Z)
 
