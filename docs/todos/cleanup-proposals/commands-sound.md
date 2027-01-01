@@ -58,13 +58,6 @@ item when it is done.
 - `CGruntzMgr::GetRandomNumber()` with its unused local still stands in
   `AmbientSoundMgr.cpp`, unchanged.
 
-## The command packets
-
-- `CMultiPlayer::ProcessPacket` takes `char*`; the packet is bytes:
-  `CNetWireMsg::m_bytes`, `ProcessPacket` and `QueueRecord` become `u8*`, which
-  removes the cast in front of `CGruntzCommand::In`. `ProcessPacket` does not fit
-  with either type.
-
 ## Names: leads, not applied
 
 - `struct QuestLevelStats` (`QuestLevelStats.h`, `SaveMgr.h`): the only function

@@ -46,7 +46,7 @@ b32 CMultiPlayer::Init(CMulti* owner, CPlayerSlot* player, i32 state) {
     m_readyNetFrame = 0;
     m_ackNetFrame = 0;
     m_owner = owner;
-    ClearCommandWindow();
+    ClearNetFrameState();
     return true;
 }
 
@@ -60,7 +60,7 @@ void CMultiPlayer::Term() {
     m_readyNetFrame = 0;
     m_ackNetFrame = 0;
     m_owner = NULL;
-    ClearCommandWindow();
+    ClearNetFrameState();
 }
 
 RVA(0x000c0c20, 0x3f)
@@ -70,7 +70,7 @@ void CMultiPlayer::Reset() {
     m_msSinceMessage = 0;
     m_readyNetFrame = 0;
     m_ackNetFrame = 0;
-    ClearCommandWindow();
+    ClearNetFrameState();
 }
 
 inline void

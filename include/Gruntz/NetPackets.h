@@ -49,9 +49,9 @@ struct CNetVersionPacket {
     i32 m_cfgWord;
     // @identity-TODO: sent zero by SendVersionInfo and ignored by HandleVersionCheck;
     // the transmitted packet size and following version fields require this storage.
-    char m_pad10[8];
-    i32 m_remoteVersion;
-    i32 m_localVersion;
+    char m_reserved[8];
+    i32 m_gameVersion;
+    i32 m_rezSync;
 };
 
 struct CNetGameSettingsPacket {
@@ -90,7 +90,7 @@ struct CNetPlayerUpdatePacket {
     GZ_ENUM_STORAGE(BattlezDifficulty, u8) m_difficulty;
     // @identity-TODO: broadcast zero and skipped by ApplyPlayerUpdate. The
     // registration packet uses the corresponding byte for its preferred slot.
-    u8 m_pad10;
+    u8 m_reserved;
     u8 m_maxGruntz;
     u8 m_ready;
     i32 m_networkPlayerId;
@@ -104,7 +104,7 @@ struct CNetPlayerRecord {
     GZ_ENUM_STORAGE(BattlezDifficulty, u8) m_difficulty;
     // @identity-TODO: retained in the player-table wire record, between difficulty
     // and maximum grunt count; the table sender and receiver assign it no meaning.
-    u8 m_pad04;
+    u8 m_reserved;
     u8 m_maxGruntz;
     u8 m_ready;
     i32 m_networkPlayerId;

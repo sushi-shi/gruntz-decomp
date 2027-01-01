@@ -32,7 +32,7 @@ public:
     void Term();
     void Reset();
     void Clear();
-    void ClearCommandWindow() {
+    void ClearNetFrameState() {
         ClearNetFrames();
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
             m_dropAcks[i] = false;
@@ -62,7 +62,7 @@ public:
     void Drop();
 
     CString GetName();
-    CPlayerSlot* const& GetPlayer() const {
+    CPlayerSlot* GetPlayer() const {
         return m_player;
     }
     b32 IsDropping() const {

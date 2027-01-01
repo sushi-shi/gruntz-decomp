@@ -85,7 +85,7 @@ public:
     char* m_ownedBufferA;
     // @identity-TODO: player-node initialization zeroes this word; neither owned
     // buffer management nor list traversal reads it.
-    i32 m_reserved1c;
+    i32 m_reserved;
     POSITION m_listPosition;
 
     CPlayer() {
@@ -110,7 +110,7 @@ public:
 
     b32 Init(DPID playerId, const char* shortName, const char* longName, DWORD flags);
 
-    const DPID& GetPlayerId() const {
+    DPID GetPlayerId() const {
         return m_playerId;
     }
 
@@ -278,7 +278,7 @@ public:
     POSITION m_sessionCursor;
     POSITION m_playerCursor;
     // @identity-TODO: unaccessed tail retained for the CNetMgr allocation in CMulti.
-    i32 m_reserved88;
+    i32 m_reserved;
 };
 
 #endif // NET_NETMGR_H

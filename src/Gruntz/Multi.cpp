@@ -1504,7 +1504,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             break;
         }
 
-        case NETMSG_CHAT_LINE: {
+        case NETMSG_CHAT_MESSAGE: {
             char* text = wire.m_chat->m_text;
             if (g_netMessageEditHwnd != NULL) {
                 AppendEditLine(g_netMessageEditHwnd, text);
@@ -1711,21 +1711,21 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             DoPauseDialog();
             break;
 
-        case NETMSG_REQUEST_CONFIG:
+        case NETMSG_REQUEST_GAME_SETTINGS:
             if (IsHost() == false) {
                 break;
             }
             SendGameSettings(senderPlayer);
             break;
 
-        case NETMSG_CONFIG:
+        case NETMSG_GAME_SETTINGS:
             if (!ApplyGameSettings(wire.m_gameSettings)) {
                 break;
             }
             m_gameSettingsUpdated = true;
             break;
 
-        case NETMSG_VERSION_CHECK:
+        case NETMSG_VERSION_INFO:
             HandleVersionCheck(wire.m_versionCheck);
             break;
 
@@ -2249,7 +2249,7 @@ b32 CMulti::SendChatMessage(char* text, b32 prefixPlayerName, b32 echoLocally, H
             ->AddMessage(line, GAME_TEXT_COLORED | GAME_TEXT_SHADOW, IDX(player->GetColor()));
     }
 
-    g_chatMessage.m_messageId = NETMSG_CHAT_LINE;
+    g_chatMessage.m_messageId = NETMSG_CHAT_MESSAGE;
 
     i32 packetLen = strlen(line) + offsetof(CNetChatPacket, m_text) + 1;
     g_chatMessage.m_value = 0;
@@ -2560,7 +2560,7 @@ CMultiPlayer::CMultiPlayer() {
     m_readyNetFrame = 0;
     m_ackNetFrame = 0;
     m_owner = NULL;
-    ClearCommandWindow();
+    ClearNetFrameState();
 }
 
 RVA(0x000bbf80, 0xb7)
@@ -2585,7 +2585,7 @@ void CMultiMgr::Clear() {
         slot->m_readyNetFrame = 0;
         slot->m_ackNetFrame = 0;
         slot->m_owner = NULL;
-        slot->ClearCommandWindow();
+        slot->ClearNetFrameState();
     }
 
     for (i = 0; i < NET_FRAME_RING; i++) {
@@ -2806,7 +2806,7 @@ b32 CMulti::WaitForGameSettings() {
         return false;
     }
 
-    SendToOthers(NETMSG_REQUEST_CONFIG, DPSEND_GUARANTEED);
+    SendToOthers(NETMSG_REQUEST_GAME_SETTINGS, DPSEND_GUARANTEED);
     m_gameSettingsUpdated = false;
 
     u32 deadline = timeGetTime() + MULTI_SETTINGS_TIMEOUT_MS;
@@ -2877,7 +2877,7 @@ b32 CMulti::SendGameSettings(CPlayer* recipient) {
     CNetGameSettingsPacket packet;
     memset(&packet, 0, sizeof(packet));
     packet.m_flags |= NET_PACKET_APPLICATION;
-    packet.m_messageId = NETMSG_CONFIG;
+    packet.m_messageId = NETMSG_GAME_SETTINGS;
     packet.m_usesCustomLevel = m_usesCustomLevel;
     wsprintfA(packet.m_builtInLevelName, GetLevelName());
     wsprintfA(packet.m_customLevelName, GetCustomLevelName());
@@ -2967,10 +2967,10 @@ void CMulti::HandleVersionCheck(CNetVersionPacket* packet) {
     }
 
     b32 mismatch = false;
-    if (g_localVersion != packet->m_localVersion) {
+    if (g_localVersion != packet->m_rezSync) {
         mismatch = true;
     }
-    if (g_remoteVersion != packet->m_remoteVersion) {
+    if (g_remoteVersion != packet->m_gameVersion) {
         mismatch = true;
     }
 
@@ -2999,10 +2999,10 @@ void CMulti::SendVersionInfo(CPlayer* recipient) {
 
     packet.m_flags |= NET_PACKET_APPLICATION;
     packet.m_cfgWord = g_cfgWord;
-    packet.m_remoteVersion = g_remoteVersion;
+    packet.m_gameVersion = g_remoteVersion;
     packet.m_buteChecksum = g_buteMgr.GetChecksum();
-    packet.m_localVersion = g_localVersion;
-    packet.m_messageId = NETMSG_VERSION_CHECK;
+    packet.m_rezSync = g_localVersion;
+    packet.m_messageId = NETMSG_VERSION_INFO;
 
     SendDataToPlayer(recipient, &packet, sizeof(packet), DPSEND_GUARANTEED);
 }

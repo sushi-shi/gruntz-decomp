@@ -484,7 +484,7 @@ CNetMgr::AddPlayer(DPID playerId, const char* shortName, const char* longName, D
         return NULL;
     }
 
-    HRESULT hr = m_directPlay->SetPlayerData(node->GetPlayerId(), &node, sizeof(node), DPSET_LOCAL);
+    HRESULT hr = m_directPlay->SetPlayerData(node->m_playerId, &node, sizeof(node), DPSET_LOCAL);
     if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 876, hr, NULL);
         delete node;
@@ -581,7 +581,7 @@ CPlayer* CNetMgr::FindPlayerById(DPID playerId) {
     POSITION pos = m_players.GetHeadPosition();
     while (pos != NULL) {
         CPlayer* entry = static_cast<CPlayer*>(m_players.GetNext(pos));
-        if (entry->GetPlayerId() == playerId) {
+        if (entry->m_playerId == playerId) {
             return entry;
         }
     }
@@ -597,7 +597,7 @@ CPlayer* CNetMgr::GetPlayer(DPID playerId) {
 }
 
 static inline DPID PlayerIdOf(CPlayer* player) {
-    return player ? player->GetPlayerId() : 0;
+    return player ? player->m_playerId : 0;
 }
 
 RVA(0x00178ef0, 0x5c)
@@ -724,7 +724,7 @@ b32 CNetMgr::GetPlayerCaps(CPlayer* player, LPDPCAPS caps, DWORD flags) {
     if (!player) {
         return false;
     }
-    if (!player->GetPlayerId()) {
+    if (!player->m_playerId) {
         return false;
     }
     if (!caps) {
@@ -732,7 +732,7 @@ b32 CNetMgr::GetPlayerCaps(CPlayer* player, LPDPCAPS caps, DWORD flags) {
     }
     memset(caps, 0, sizeof(*caps));
     caps->dwSize = sizeof(*caps);
-    DPID playerId = player->GetPlayerId();
+    DPID playerId = player->m_playerId;
     HRESULT hr = m_directPlay->GetPlayerCaps(playerId, caps, flags);
     if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 1363, hr, NULL);

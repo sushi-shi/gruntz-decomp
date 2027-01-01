@@ -84,7 +84,7 @@ b32 CPlayer::Init(DPID playerId, const char* shortName, const char* longName, DW
     m_formalName = longName;
     m_flags = flags;
     m_ownedBufferA = NULL;
-    m_reserved1c = 0;
+    m_reserved = 0;
     m_ownedBufferB = NULL;
     return true;
 }
