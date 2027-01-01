@@ -1,18 +1,26 @@
 #include <Gruntz/StdAfx.h>
 
+#include <rva.h>
+
 #include <Gruntz/GruntMgr.h>
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/Logic.h>
 #include <DDrawMgr/PixelShift.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ActionOptions.h>
+#include <Gruntz/ActReg.h>
+#include <Gruntz/ArrivalFlagsPreset.h>
 #include <Gruntz/BattlezMapConfig.h>
+#include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/BrickzNeighborMacros.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CommandMgr.h>
+#include <Gruntz/CurPlayer.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/GameLevel.h>
@@ -25,23 +33,34 @@
 #include <Gruntz/GruntAreaEffectKind.h>
 #include <Gruntz/GruntCombatClockInline.h>
 #include <Gruntz/GruntDeathType.h>
+#include <Gruntz/GruntDirection.h>
+#include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntMgrCameraInline.h>
 #include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
+#include <Gruntz/GruntNeighborhoodInline.h>
 #include <Gruntz/GruntPickupInline.h>
+#include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntPuddle.h>
+#include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzCommandId.h>
+#include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/InGameIcon.h>
+#include <Gruntz/LevelArea.h>
 #include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LightFx.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapCellInline.h>
 #include <Gruntz/MapMgr.h>
+#include <Gruntz/Multi.h>
+#include <Gruntz/Particlez.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayDefeatCountdown.h>
@@ -57,30 +76,3014 @@
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpriteStateFlags.h>
+#include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/String.h>
 #include <Gruntz/TileActionEvent.h>
+#include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileTriggerErrorMacros.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/TriggerMgr.h>
+#include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
 #include <Io/FileMem.h>
+#include <Lith/BDefs.h>
 #include <RectMacros.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdFile.h>
+#include <Wwd/WwdGameObjectFamily.h>
 
 #include <limits.h>
+#include <stddef.h>
 #include <stdlib.h>
 
+DATA(0x00244c54)
+i32 g_curPlayer;
 DATA(0x00244ca4)
 i32 g_defaultGruntColorIndex;
+
+RVA(0x0006b640, 0x2f)
+b32 CGruntMgr::Init(CWap* world) {
+    if (world == NULL) {
+        return false;
+    }
+    m_world = world;
+    m_cameraTrackingActive = false;
+    m_localWarlord = NULL;
+    m_countdownActive = true;
+    return true;
+}
+
+RVA(0x0006b680, 0x39)
+void CGruntMgr::Term() {
+    CActionOptions* menu = m_actionOptionsMenu;
+    if (menu != NULL) {
+        menu->Term();
+        delete menu;
+        m_actionOptionsMenu = NULL;
+    }
+    ClearSelectedUnitIds();
+    RemoveAllGroups();
+}
+
+// @early-stop
+RVA(0x0006b6d0, 0x434)
+i32 CGruntMgr::AddGrunt(
+    i32 playerIndex,
+    i32 x,
+    i32 y,
+    i32 z,
+    i32 mode,
+    i32 defaultColorIndex,
+    i32 toolType,
+    i32 carriedToyType,
+    i32 aiType,
+    i32 defenderRadiusMinusOne,
+    i32 defenderQueuePosition,
+    i32 defenderPickupType,
+    RECT* span
+) {
+
+    {
+        if (m_world == NULL) {
+            goto fail;
+        }
+        b32 hasToob = false;
+        i32 passableFlags = 0;
+        if (static_cast<PickupType>(toolType) == PICKUP_TOOB) {
+            passableFlags = IDX(CELL_FLAG_WATER);
+            hasToob = true;
+        }
+        CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
+        i32 tx = x >> TILE_SHIFT_PX;
+        i32 ty = y >> TILE_SHIFT_PX;
+        i32 attr = grid->CellFlagsAt(tx, ty);
+        if ((attr & ARRIVAL_FLAGS_PLAYER_SINGLE) != 0 && (passableFlags & attr) == 0) {
+            goto fail;
+        }
+        if ((attr & IDX(CELL_FLAG_SPECIAL | CELL_FLAG_ARROW)) != 0) {
+            goto fail;
+        }
+        if ((attr & IDX(CELL_FLAG_SPIKES)) != 0) {
+            goto fail;
+        }
+
+        i32 unitIndex = 0;
+        b32 inWater;
+        if (hasToob != false && (attr & IDX(CELL_FLAG_WATER)) != 0) {
+            inWater = true;
+            if (mode != GRUNT_ENTRANCE_NONE) {
+                goto fail;
+            }
+        } else {
+            inWater = false;
+        }
+
+        i32 base = playerIndex * TM_UNITS_PER_PLAYER;
+        while (m_units[base + unitIndex] != NULL) {
+            if (unitIndex >= TM_UNITS_PER_PLAYER) {
+                goto fail;
+            }
+            unitIndex++;
+        }
+        if (unitIndex >= TM_UNITS_PER_PLAYER) {
+            goto fail;
+        }
+
+        CSprite* sprite =
+            m_world->ChildGroup()
+                ->CreateSprite(0, x, y, z, "Grunt", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
+        if (sprite == NULL) {
+            goto fail;
+        }
+        sprite->GetLogicRecord()->Dispatch(sprite);
+        CGrunt* logic = static_cast<CGrunt*>(sprite->GetLogicRecord()->UserLogic());
+        CGruntzMgr* game = g_gameReg;
+
+        i32 colorIndex;
+        if (game->GetGameMode() == GAMEMODE_QUESTZ) {
+            switch (aiType) {
+                case IDX(AI_DUMBCHASER):
+                    colorIndex = IDX(TINT_GREEN);
+                    break;
+                case IDX(AI_SMARTCHASER):
+                    colorIndex = IDX(TINT_DKGREEN);
+                    break;
+                case IDX(AI_HITANDRUNNER):
+                    colorIndex = IDX(TINT_YELLOW);
+                    break;
+                case IDX(AI_DEFENDER):
+                    colorIndex = IDX(TINT_PURPLE);
+                    break;
+                case IDX(AI_POSTGUARD):
+                    colorIndex = IDX(TINT_PINK);
+                    break;
+                case IDX(AI_OBJECTGUARD):
+                    colorIndex = IDX(TINT_HOTPINK);
+                    break;
+                case IDX(AI_BOMBER):
+                    colorIndex = IDX(TINT_RED);
+                    toolType = IDX(PICKUP_BOMB);
+                    break;
+                case IDX(AI_BRICKLAYER):
+                    colorIndex = IDX(TINT_DKBLUE);
+                    toolType = IDX(PICKUP_BRICK);
+                    break;
+                case IDX(AI_GOOSUCKER):
+                    colorIndex = IDX(TINT_CYAN);
+                    toolType = IDX(PICKUP_GOOBER);
+                    break;
+                case IDX(AI_DIGGER):
+                    colorIndex = IDX(TINT_TURQ);
+                    toolType = IDX(PICKUP_SHOVEL);
+                    break;
+                case IDX(AI_GAUNTLETZGRUNT):
+                    colorIndex = IDX(TINT_BLUE);
+                    toolType = IDX(PICKUP_GAUNTLETZ);
+                    break;
+                case IDX(AI_TOOLTHIEF):
+                    colorIndex = IDX(TINT_BLACK);
+                    break;
+                case IDX(AI_TOYER):
+                    colorIndex = IDX(TINT_WHITE);
+                    break;
+                case IDX(AI_TIMEBOMBER):
+                    colorIndex = IDX(TINT_DKRED);
+                    toolType = IDX(PICKUP_TIMEBOMB);
+                    break;
+                case IDX(AI_MAGICWANDGRUNT):
+                    colorIndex = IDX(TINT_DKYELLOW);
+                    toolType = IDX(PICKUP_WAND);
+                    break;
+                case IDX(AI_SCROLLGRUNT):
+                    colorIndex = IDX(TINT_DKYELLOW);
+                    carriedToyType = IDX(PICKUP_SCROLL);
+                    break;
+                default:
+                    colorIndex = defaultColorIndex;
+                    break;
+            }
+        } else {
+            colorIndex = defaultColorIndex;
+        }
+
+        if (m_unitCountByPlayer[playerIndex] < game->GetPlayer(playerIndex).GetMaxGruntz()) {
+            if (game->GetPlayer(playerIndex).IsActive() != false
+                || (playerIndex != g_curPlayer
+                    && colorIndex == IDX(game->GetPlayer(g_curPlayer).GetColor()))) {
+                colorIndex = IDX(game->GetPlayer(playerIndex).GetColor());
+            }
+            if (playerIndex == g_curPlayer && aiType != IDX(AI_NONE)) {
+                aiType = IDX(AI_NONE);
+            }
+            if (logic->Init(
+                    this,
+                    playerIndex,
+                    unitIndex,
+                    static_cast<PickupType>(colorIndex),
+                    static_cast<PickupType>(toolType),
+                    carriedToyType,
+                    static_cast<EnemyAiType>(aiType),
+                    defenderRadiusMinusOne,
+                    defenderQueuePosition,
+                    defenderPickupType,
+                    span,
+                    mode
+                )
+                == false) {
+                logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                return -1;
+            }
+
+            if (mode == GRUNT_ENTRANCE_WORMHOLE) {
+                CSprite* hole =
+                    m_world->ChildGroup()
+                        ->CreateSprite(0, x, y, 0, "Wormhole", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
+                if (hole == NULL) {
+                    logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    return -1;
+                }
+                hole->SetSmarts(g_buteMgr.GetInt("Wormhole", "EntranceColor", 0xe));
+            } else if (mode == GRUNT_ENTRANCE_RESURRECT || mode == GRUNT_ENTRANCE_DROP) {
+
+                if (mode == GRUNT_ENTRANCE_RESURRECT) {
+                    logic->SetHealth(HEALTH_RESPAWN);
+                }
+            } else {
+                if (inWater != false) {
+                    logic->SetToobWaterMode(true);
+                }
+                WireTileSwitchLogic(logic, x, y);
+            }
+
+            m_units[base + unitIndex] = logic;
+            m_unitCountByPlayer[playerIndex] += 1;
+            m_unitExited[base + unitIndex] = false;
+            game->GetGameStats()->m_gruntzSpawnedByPlayer[playerIndex] += 1;
+            return unitIndex;
+        }
+    }
+fail:
+    return -1;
+}
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x0006bc20, 0x6f)
+b32 CGruntMgr::RemoveGrunt(CGrunt* unit, i32 playerSelector, i32 deathType, i32 killerPlayerIndex) {
+    i32 lastPlayerIndex;
+    if (playerSelector == PLAYER_SLOT_ALL) {
+        playerSelector = 0;
+        lastPlayerIndex = PLAYER_SLOT_COUNT - 1;
+    } else {
+        lastPlayerIndex = playerSelector;
+    }
+    for (i32 playerIndex = playerSelector; playerIndex <= lastPlayerIndex; playerIndex++) {
+        CGrunt** units = PlayerUnits(playerIndex);
+        for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
+            if (units[unitIndex] == unit) {
+                return RemoveGrunt(playerIndex, unitIndex, deathType, killerPlayerIndex);
+            }
+        }
+    }
+    return false;
+}
+
+RVA(0x0006bcb0, 0x6a)
+b32 CGruntMgr::RemoveGrunt(i32 playerIndex, i32 unitIndex, i32 deathType, i32 killerPlayerIndex) {
+    CGrunt* unit = UnitAt(playerIndex, unitIndex);
+    if (unit == NULL) {
+        return false;
+    }
+    if (unit->IsDeathAnimationStarted() != false) {
+        UnregisterUnit(playerIndex, unitIndex, false);
+        return false;
+    }
+
+    if (deathType == DEATH_EXIT) {
+        unit->SetExit();
+    } else {
+        unit->SetDeath(deathType, killerPlayerIndex);
+    }
+    return true;
+}
+
+RVA(0x0006bd40, 0xb3)
+b32 CGruntMgr::RemoveAllGruntz(i32 playerSelector) {
+    i32 firstPlayerIndex, lastPlayerIndex;
+    if (playerSelector == PLAYER_SLOT_ALL) {
+        firstPlayerIndex = 0;
+        lastPlayerIndex = PLAYER_SLOT_COUNT - 1;
+    } else {
+        lastPlayerIndex = playerSelector;
+        firstPlayerIndex = playerSelector;
+    }
+    DeselectAllGruntz();
+    for (i32 playerIndex = firstPlayerIndex; playerIndex <= lastPlayerIndex; playerIndex++) {
+        CGrunt** units = PlayerUnits(playerIndex);
+        for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
+            CGrunt* unit = units[unitIndex];
+            if (unit != NULL) {
+                unit->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                units[unitIndex] = NULL;
+                m_unitExited[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = false;
+            }
+        }
+        m_unitCountByPlayer[playerIndex] = 0;
+        m_gruntzExitedByPlayer[playerIndex] = 0;
+        m_gruntzLostByPlayer[playerIndex] = 0;
+    }
+    RemoveAllGroups();
+    return true;
+}
+
+RVA(0x0006be30, 0x47)
+CGrunt* CGruntMgr::PickGruntAtScreenPoint(
+    i32 screenX,
+    i32 screenY,
+    i32* outPlayerIndex,
+    i32* outUnitIndex,
+    i32 playerSelector
+) {
+    CGameLevel* level = m_world->GetLevel();
+    CPoint worldPoint = level->ViewportToWorld(CPoint(screenX, screenY));
+    i32 worldX = worldPoint.x;
+    i32 worldY = worldPoint.y;
+    return PickGruntAtWorldPoint(worldX, worldY, outPlayerIndex, outUnitIndex, playerSelector);
+}
+
+RVA(0x0006bea0, 0xe2)
+CGrunt* CGruntMgr::PickGruntAtWorldPoint(
+    i32 worldX,
+    i32 worldY,
+    i32* outPlayerIndex,
+    i32* outUnitIndex,
+    i32 playerSelector
+) {
+    i32 lastPlayerIndex;
+    if (playerSelector == PLAYER_SLOT_ALL) {
+        playerSelector = 0;
+        lastPlayerIndex = PLAYER_SLOT_COUNT - 1;
+    } else {
+        lastPlayerIndex = playerSelector;
+    }
+
+    for (i32 playerIndex = playerSelector; playerIndex <= lastPlayerIndex; playerIndex++) {
+        CGrunt** units = PlayerUnits(playerIndex);
+        for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
+            CGrunt* grunt = units[unitIndex];
+            if (grunt != NULL && grunt->IsEntranceCommitted() != false) {
+                CSprite* object = grunt->GetSpriteObject();
+                if (object->GetFrameImage() != NULL) {
+                    RECT hitBox;
+                    hitBox.left = object->m_screenX - GRUNT_PICK_HALF_PX;
+                    hitBox.top = object->m_screenY - GRUNT_PICK_HALF_PX;
+                    hitBox.right = hitBox.left + GRUNT_PICK_HALF_PX * 2;
+                    hitBox.bottom = hitBox.top + GRUNT_PICK_HALF_PX * 2;
+                    if (::PtInRect(&hitBox, worldX, worldY)) {
+                        if (outPlayerIndex != NULL) {
+                            *outPlayerIndex = playerIndex;
+                        }
+                        if (outUnitIndex != NULL) {
+                            *outUnitIndex = unitIndex;
+                        }
+                        return PlayerUnits(playerIndex)[unitIndex];
+                    }
+                }
+            }
+        }
+    }
+    return NULL;
+}
+
+RVA(0x0006bfd0, 0x106)
+b32 CGruntMgr::SelectGrunt(i32 playerIndex, i32 unitIndex, b32 extendSelection, b32 keepSelected) {
+    CGrunt* grunt = UnitAt(playerIndex, unitIndex);
+    if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
+        return false;
+    }
+    if (playerIndex != g_curPlayer) {
+
+        grunt->ShowHealthSprite();
+        grunt->ShowStaminaSprite();
+        grunt->ShowToySprite();
+        grunt->StartHudRetireTimer();
+        return false;
+    }
+    if (extendSelection == false) {
+
+        DeselectAllGruntz();
+    } else if (keepSelected == false) {
+        if (DeselectGrunt(playerIndex, unitIndex, false) != false) {
+            return true;
+        }
+    }
+    Coord identity;
+    Coord* slot = g_coordPool.PopCopy(*identity.Set(playerIndex, unitIndex));
+    m_selectedUnitIds.AddTail(slot);
+
+    return grunt->Select();
+}
+
+// @early-stop
+RVA(0x0006c130, 0xe38)
+b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
+
+    CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+
+    if (g != NULL) {
+        g->m_neighborScanEnabled = true;
+    }
+
+    CGameLevel* level = m_world->GetLevel();
+    TileCollisionKind tag;
+    PROBE_TILE(level, x, y, tag);
+
+    CTileTriggerSwitchLogic* sw;
+    POSITION pos;
+    b32 found;
+    b32 stop;
+
+    switch (tag) {
+        case TILEKIND_TIME_SWITCH:
+            sw = play->GetTileTriggers()->FindSwitchLogic(
+                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                TRIGID_TIME_SWITCH_7
+            );
+            if (sw == NULL) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No switch logic found for switch at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LOOKUP_MISS,
+                    TRIGSITE_WIRE_TIME_SWITCH
+                );
+                return false;
+            }
+            sw->SetDown();
+            found = false;
+            pos = play->GetTileTriggers()->GetTimedHeadPosition();
+            while (pos != NULL) {
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextTimedLogic(pos);
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    return true;
+                }
+            }
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
+            while (pos != NULL) {
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    el->Start();
+                    found = true;
+                }
+            }
+            if (found == false) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No trigger logic found for switch at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LINK_BROKEN,
+                    TRIGSITE_WIRE_TIME_TRIGGER
+                );
+                return false;
+            }
+            return true;
+
+        case TILEKIND_SECRET_SWITCH:
+            sw = play->GetTileTriggers()->FindSwitchLogic(
+                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                TRIGID_SECRET_SWITCH_6
+            );
+            if (sw == NULL) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No switch logic found for switch at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LOOKUP_MISS,
+                    TRIGSITE_WIRE_SECRET_SWITCH
+                );
+                return false;
+            }
+            sw->SetDown();
+            found = false;
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
+            while (pos != NULL) {
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    el->Start();
+                    found = true;
+                }
+            }
+            if (found == false) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No trigger logic found for switch at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LINK_BROKEN,
+                    TRIGSITE_WIRE_SECRET_TRIGGER
+                );
+                return false;
+            }
+            g_gameReg->GetGameStats()->RecordSecretFound();
+            m_world->SoundRegistry()->PlayCue("GAME_SECRETSWITCH");
+            if (g != NULL) {
+                i32 cueX = g->GetSpriteObject()->m_screenX;
+                i32 cueY = g->GetSpriteObject()->m_screenY;
+                if (::PtInRect(g_gameReg->GetViewBounds(), cueX, cueY)) {
+                    g_gameReg->VoiceMgr()->PlayVoice(g, 0x3f2, -1, 0, -1, -1);
+                }
+            } else if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
+                g_gameReg->VoiceMgr()->PlayVoice(NULL, 0x3f2, -1, 1, -1, -1);
+            }
+            return true;
+
+        case TILEKIND_SWITCH_A:
+        case TILEKIND_SWITCH_B:
+        case TILEKIND_SWITCH_C:
+            sw = play->GetTileTriggers()->FindSwitchLogic(
+                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                TRIGID_ANY
+            );
+            if (sw == NULL) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No switch logic found for switch at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LOOKUP_MISS,
+                    TRIGSITE_WIRE_SWITCH
+                );
+                return false;
+            }
+            sw->SetDown();
+            found = false;
+            stop = false;
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
+            while (pos != NULL && stop == false) {
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    if (el->Toggle() == false) {
+                        stop = true;
+                    }
+                    found = true;
+                }
+            }
+            if (found == false) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No trigger logic found for switch at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LINK_BROKEN,
+                    TRIGSITE_WIRE_TRIGGER
+                );
+                return false;
+            }
+            return true;
+
+        case TILEKIND_MULTI_SWITCH:
+            sw = play->GetTileTriggers()->FindSwitchLogic(
+                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                TRIGID_MULTI_SWITCH_3
+            );
+            if (sw == NULL) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No switch logic found for switch at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LOOKUP_MISS,
+                    TRIGSITE_WIRE_MULTI_SWITCH
+                );
+                return false;
+            }
+            sw->SetDown();
+            if (sw->AreMultiSwitchLinksActive() == false) {
+                return true;
+            }
+            found = false;
+            stop = false;
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
+            while (pos != NULL && stop == false) {
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    if (el->Toggle() == false) {
+                        stop = true;
+                    }
+                    found = true;
+                }
+            }
+            if (found == false) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No trigger logic found for switch at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LINK_BROKEN,
+                    TRIGSITE_WIRE_MULTI_TRIGGER
+                );
+                return false;
+            }
+            return true;
+
+        case TILEKIND_EXCLUSIVE_SWITCH:
+            sw = play->GetTileTriggers()->FindSwitchLogic(
+                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                TRIGID_EXCLUSIVE_SWITCH_4
+            );
+            if (sw == NULL) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No switch logic found for switch at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LOOKUP_MISS,
+                    TRIGSITE_WIRE_EXCLUSIVE_SWITCH
+                );
+                return false;
+            }
+            if (sw->SetDown() == false) {
+                return true;
+            }
+            found = false;
+            stop = false;
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
+            while (pos != NULL && stop == false) {
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    if (el->Toggle() == false) {
+                        stop = true;
+                    }
+                    found = true;
+                }
+            }
+            if (found == false) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No trigger logic found for switch at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LINK_BROKEN,
+                    TRIGSITE_WIRE_EXCLUSIVE_TRIGGER
+                );
+                return false;
+            }
+            return true;
+
+        case TILEKIND_ARROW_UP_A:
+        case TILEKIND_ARROW_UP_B:
+            if (g == NULL || g->IsDeathAnimationStarted() != false) {
+                return true;
+            }
+            g->SetBusy(true);
+            g->MoveTo(x, y - TILE_SIZE_PX, ARRIVAL_ACTION_NONE, -1, 1, 0);
+            return true;
+
+        case TILEKIND_ARROW_RIGHT_A:
+        case TILEKIND_ARROW_RIGHT_B:
+            if (g == NULL || g->IsDeathAnimationStarted() != false) {
+                return true;
+            }
+            g->SetBusy(true);
+            g->MoveTo(x + TILE_SIZE_PX, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
+            return true;
+
+        case TILEKIND_ARROW_DOWN_A:
+        case TILEKIND_ARROW_DOWN_B:
+            if (g == NULL || g->IsDeathAnimationStarted() != false) {
+                return true;
+            }
+            g->SetBusy(true);
+            g->MoveTo(x, y + TILE_SIZE_PX, ARRIVAL_ACTION_NONE, -1, 1, 0);
+            return true;
+
+        case TILEKIND_ARROW_LEFT_A:
+        case TILEKIND_ARROW_LEFT_B:
+            if (g == NULL || g->IsDeathAnimationStarted() != false) {
+                return true;
+            }
+            g->SetBusy(true);
+            g->MoveTo(x - TILE_SIZE_PX, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
+            return true;
+
+        case TILEKIND_ARROW_CURRENT:
+            if (g != NULL && g->IsDeathAnimationStarted() == false) {
+                g->SetBusy(true);
+                switch (g->m_facing.m_direction) {
+                    case DIR_NORTH:
+                        g->MoveTo(x, y - TILE_SIZE_PX, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        break;
+                    case DIR_EAST:
+                        g->MoveTo(x + TILE_SIZE_PX, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        break;
+                    case DIR_SOUTH:
+                        g->MoveTo(x, y + TILE_SIZE_PX, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        break;
+                    case DIR_WEST:
+                        g->MoveTo(x - TILE_SIZE_PX, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        break;
+                    default:
+                        g->MoveTo(x, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        break;
+                }
+                return true;
+            }
+
+        case TILEKIND_CRUMBLEWATERBRIDGE: {
+            CTileTriggerLogic* logic = play->GetTileTriggers()->AddTrigger(
+                tag,
+                TRIGID_TILE_TRIGGER_24,
+                x >> TILE_SHIFT_PX,
+                y >> TILE_SHIFT_PX,
+                0,
+                0x9d,
+                0,
+                g_buteMgr.GetDword("Hazardz", "CrumbleTileDelay"),
+                0
+            );
+            if (logic != NULL) {
+                logic->Start();
+            }
+            return true;
+        }
+
+        case TILEKIND_CRUMBLEDEATHBRIDGE: {
+            i32 tileX = x >> TILE_SHIFT_PX;
+            i32 tileY = y >> TILE_SHIFT_PX;
+            i32 tileToken = 0x75;
+            if (play->GetLevelArea() > AREA_TILESET_A_LAST) {
+                tileToken = 0x72;
+            }
+            CTileTriggerLogic* logic = play->GetTileTriggers()->AddTrigger(
+                tag,
+                TRIGID_TILE_TRIGGER_24,
+                tileX,
+                tileY,
+                0,
+                tileToken,
+                0,
+                g_buteMgr.GetDword("Hazardz", "CrumbleTileDelay"),
+                0
+            );
+            if (logic != NULL) {
+                logic->Start();
+            }
+            return true;
+        }
+
+        case TILEKIND_CHECKPOINT:
+            if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ || g == NULL
+                || g->GetPlayerIndex() != g_curPlayer) {
+                return false;
+            }
+            sw = play->GetTileTriggers()->FindSwitchLogic(
+                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                TRIGID_CHECKPOINT_SWITCH_8
+            );
+            if (sw == NULL) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No switch logic found for plate at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LOOKUP_MISS,
+                    TRIGSITE_WIRE_CHECKPOINT
+                );
+                return false;
+            }
+            if (sw->m_requiredPickupType == 0) {
+                sw->SetDown();
+            } else {
+                PickupType gruntKind = g->GetEquippedToolType();
+                if (IDX(gruntKind) == sw->m_requiredPickupType
+                    || sw->m_requiredPickupType == IDX(g->GetCarriedToyType())) {
+                    sw->SetDown();
+                } else {
+                    i32 gx = g->GetSpriteObject()->m_screenX;
+                    i32 gy = g->GetSpriteObject()->m_screenY;
+                    if (::PtInRect(
+                            g_gameReg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(),
+                            gx,
+                            gy
+                        )) {
+                        g_gameReg->VoiceMgr()->PlayVoice(g, 0x335, -1, 0, -1, -1);
+                    }
+                }
+            }
+            if (sw->AreCheckpointSwitchLinksActive() == false) {
+                return false;
+            }
+            found = false;
+            stop = false;
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
+            while (pos != NULL && stop == false) {
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    if (el->Toggle() == false) {
+                        stop = true;
+                    }
+                    found = true;
+                }
+            }
+            if (found == false) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No trigger logic found for plate at: x=%d, y=%d",
+                    x,
+                    y,
+                    TRIGERR_LINK_BROKEN,
+                    TRIGSITE_WIRE_CHECKPOINT_TRIGGER
+                );
+            }
+            return false;
+    }
+    return false;
+}
+
+// @early-stop
+RVA(0x0006d300, 0x5db)
+b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
+    CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+    CGameLevel* view = m_world->GetLevel();
+    TileCollisionKind kind;
+    PROBE_TILE(view, sx, sy, kind);
+    switch (kind) {
+        case TILEKIND_TIME_SWITCH_UP: {
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
+                CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                TRIGID_TIME_SWITCH_7
+            );
+            if (obj == NULL) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No switch logic found for switch at: x=%d, y=%d",
+                    sx,
+                    sy,
+                    TRIGERR_LOOKUP_MISS,
+                    TRIGSITE_APPLY_SWITCH_40
+                );
+                return false;
+            }
+            obj->SetUp();
+            return true;
+        }
+        case TILEKIND_SWITCH_A_UP: {
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
+                CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                TRIGID_ANY
+            );
+            if (obj == NULL) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No switch logic found for switch at: x=%d, y=%d",
+                    sx,
+                    sy,
+                    TRIGERR_LOOKUP_MISS,
+                    TRIGSITE_APPLY_SWITCH_34
+                );
+                return false;
+            }
+            obj->SetUp();
+            return true;
+        }
+        case TILEKIND_SWITCH_B_UP: {
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
+                CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                TRIGID_ANY
+            );
+            if (obj == NULL) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No switch logic found for switch at: x=%d, y=%d",
+                    sx,
+                    sy,
+                    TRIGERR_LOOKUP_MISS,
+                    TRIGSITE_APPLY_SWITCH_36
+                );
+                return false;
+            }
+            obj->SetUp();
+
+            POSITION pos = play->GetTileTriggers()->GetIdleHeadPosition();
+            b32 found = false;
+            b32 stop = false;
+            while (pos != NULL) {
+                if (stop != false) {
+                    break;
+                }
+                CTileTriggerLogic* child = play->GetTileTriggers()->GetNextIdleLogic(pos);
+                if (child->HasLinkKey(obj->GetCellKey()) != false) {
+                    if (child->Toggle() == false) {
+                        stop = true;
+                    }
+                    found = true;
+                }
+            }
+            if (found == false) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No trigger logic found for switch at: x=%d, y=%d",
+                    sx,
+                    sy,
+                    TRIGERR_LINK_BROKEN,
+                    TRIGSITE_APPLY_TRIGGER_36
+                );
+                return false;
+            }
+            return true;
+        }
+        case TILEKIND_MULTI_SWITCH_UP: {
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
+                CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                TRIGID_MULTI_SWITCH_3
+            );
+            if (obj == NULL) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No switch logic found for switch at: x=%d, y=%d",
+                    sx,
+                    sy,
+                    TRIGERR_LOOKUP_MISS,
+                    TRIGSITE_APPLY_SWITCH_38
+                );
+                return false;
+            }
+            b32 found = false;
+            if (obj->AreMultiSwitchLinksActive() != false) {
+                POSITION pos = play->GetTileTriggers()->GetIdleHeadPosition();
+                b32 stop = false;
+                while (pos != NULL) {
+                    if (stop != false) {
+                        break;
+                    }
+                    CTileTriggerLogic* child = play->GetTileTriggers()->GetNextIdleLogic(pos);
+                    if (child->HasLinkKey(obj->GetCellKey()) != false) {
+                        if (child->Toggle() == false) {
+                            stop = true;
+                        }
+                        found = true;
+                    }
+                }
+                if (found == false) {
+                    REPORT_TILE_TRIGGER_ERROR(
+                        "No trigger logic found for switch at: x=%d, y=%d",
+                        sx,
+                        sy,
+                        TRIGERR_LINK_BROKEN,
+                        TRIGSITE_APPLY_TRIGGER_38
+                    );
+                    return false;
+                }
+            }
+            obj->SetUp();
+            return true;
+        }
+        case TILEKIND_CHECKPOINT_UP: {
+
+            if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+                return false;
+            }
+            if (g == NULL) {
+                return false;
+            }
+            if (g->GetPlayerIndex() != g_curPlayer) {
+                return false;
+            }
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
+                CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                TRIGID_CHECKPOINT_SWITCH_8
+            );
+            if (obj == NULL) {
+                REPORT_TILE_TRIGGER_ERROR(
+                    "No switch logic found for switch at: x=%d, y=%d",
+                    sx,
+                    sy,
+                    TRIGERR_LOOKUP_MISS,
+                    TRIGSITE_APPLY_SWITCH_42
+                );
+                return false;
+            }
+            if (obj->AreCheckpointSwitchLinksActive() != false) {
+                return false;
+            }
+            obj->SetUp();
+            return false;
+        }
+    }
+    return false;
+}
+
+RVA(0x0006da60, 0x27)
+void CGruntMgr::EnqueueGuardBegin(i32 playerIndex, i32 unitIndex) {
+    g_gameReg->GetCommandMgr()->EnqueueSingle(
+        true,
+        playerIndex,
+        unitIndex,
+        static_cast<char>(IDX(PLAYERCMD_GUARD_BEGIN)),
+        0,
+        0,
+        0,
+        0
+    );
+}
+
+RVA(0x0006daa0, 0x27)
+void CGruntMgr::EnqueueGuardEnd(i32 playerIndex, i32 unitIndex) {
+    g_gameReg->GetCommandMgr()->EnqueueSingle(
+        true,
+        playerIndex,
+        unitIndex,
+        static_cast<char>(IDX(PLAYERCMD_GUARD_END)),
+        0,
+        0,
+        0,
+        0
+    );
+}
+
+RVA(0x0006dae0, 0x4f9)
+i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
+    i32 hitPlayerIndex;
+    i32 hitUnitIndex;
+    CGrunt* grunt = UnitAt(playerIndex, unitIndex);
+    if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
+        return UNIT_ACTION_REFUSED;
+    }
+    i32 cellTileX = grunt->LastTilePx().m_x >> TILE_SHIFT_PX;
+    i32 cellTileY = grunt->LastTilePx().m_y >> TILE_SHIFT_PX;
+    i32 argTileX = worldX >> TILE_SHIFT_PX;
+    i32 argTileY = worldY >> TILE_SHIFT_PX;
+    CDynamic* o = grunt->GetSpriteObject();
+    if (o->m_screenX != grunt->m_lastTilePx.m_x) {
+        goto outOfRange;
+    }
+    {
+        if (o->m_screenY != grunt->m_lastTilePx.m_y) {
+            return UNIT_ACTION_OUT_OF_RANGE;
+        }
+        PickupType k = grunt->GetEquippedToolType();
+        if (k == PICKUP_WAND && grunt->CanShowStamina() != false) {
+            if (cellTileX != argTileX || cellTileY != argTileY) {
+                return UNIT_ACTION_REFUSED;
+            }
+            grunt->SetUsingItem(cellTileX, cellTileY + 1);
+            return UNIT_ACTION_DONE;
+        }
+        if (cellTileX == argTileX && cellTileY == argTileY) {
+            PickupType kSame = grunt->GetEquippedToolType();
+            if (kSame != PICKUP_SPY) {
+                return UNIT_ACTION_REFUSED;
+            }
+            if (grunt->CanShowStamina() == false) {
+                return UNIT_ACTION_REFUSED;
+            }
+            grunt->SetUsingItem(cellTileX, cellTileY);
+            return UNIT_ACTION_DONE;
+        }
+        PickupType kDiag = grunt->GetEquippedToolType();
+        if (kDiag == PICKUP_BOMB) {
+
+            if (cellTileY != argTileY && cellTileX != argTileX) {
+                i32 distanceX = abs(argTileX - cellTileX);
+                i32 distanceY = abs(argTileY - cellTileY);
+                if (distanceX != distanceY) {
+                    return UNIT_ACTION_OUT_OF_RANGE;
+                }
+            }
+            if (grunt->CanShowStamina() == false) {
+                return UNIT_ACTION_REFUSED;
+            }
+            grunt->SetUsingItem(argTileX, argTileY);
+            return UNIT_ACTION_DONE;
+        }
+        i32 by = (worldY & ~TILE_MASK_PX) + TILE_HALF_PX;
+        i32 bx = (worldX & ~TILE_MASK_PX) + TILE_HALF_PX;
+        if (grunt->IsWithinReach(bx, by) == false) {
+            goto outOfRange;
+        }
+        grunt->ClearArrivalAction();
+        CGrunt* hit =
+            PickGruntAtWorldPoint(worldX, worldY, &hitPlayerIndex, &hitUnitIndex, PLAYER_SLOT_ALL);
+        if (hit != NULL) {
+            if (hit->GetPlayerIndex() == grunt->GetPlayerIndex() && g_traitorMode == false) {
+                return UNIT_ACTION_REFUSED;
+            }
+            return grunt->AttackGrunt(hitPlayerIndex, hitUnitIndex, bx, by) != false;
+        }
+        if (grunt->CanShowStamina() == false) {
+            return UNIT_ACTION_REFUSED;
+        }
+        CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
+        TileCollisionKind collision = grid->CellTypeAt(bx >> TILE_SHIFT_PX, by >> TILE_SHIFT_PX);
+        PickupType kind = grunt->GetEquippedToolType();
+
+        switch (kind) {
+            case PICKUP_GAUNTLETZ:
+                if (collision == TILEKIND_GAUNTLET_ROCK_A || collision == TILEKIND_GAUNTLET_ROCK_B
+                    || collision == TILEKIND_GIANT_ROCK || collision == TILEKIND_GAUNTLET_BRICK_A
+                    || collision == TILEKIND_GAUNTLET_BRICK_B
+                    || collision == TILEKIND_GAUNTLET_BRICK_C) {
+                    grunt->SetUsingItem(argTileX, argTileY);
+                    return UNIT_ACTION_DONE;
+                }
+                return UNIT_ACTION_REFUSED;
+            case PICKUP_SHOVEL:
+                if (collision == TILEKIND_COVERED_POWERUP
+                    || collision == TILEKIND_REVEALED_POWERUP) {
+                    grunt->SetUsingItem(argTileX, argTileY);
+                    return UNIT_ACTION_DONE;
+                }
+                return UNIT_ACTION_REFUSED;
+            case PICKUP_GOOBER: {
+                POSITION pos = GetPuddleHeadPosition();
+                while (pos != NULL) {
+                    CGruntPuddle* cand = GetNextPuddle(pos);
+                    if (cand->IsPending() == false && cand->GetTileX() == argTileX
+                        && cand->GetTileY() == argTileY) {
+                        grunt->SetUsingItem(argTileX, argTileY);
+                        cand->SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE3", 0);
+                        cand->m_pending = true;
+                        return UNIT_ACTION_DONE;
+                    }
+                }
+                return UNIT_ACTION_REFUSED;
+            }
+            case PICKUP_SPY:
+                grunt->SetUsingItem(cellTileX, cellTileY);
+                return UNIT_ACTION_DONE;
+            case PICKUP_BRICK:
+                if (collision == TILEKIND_HIDDEN_POWERUP || collision == TILEKIND_GAUNTLET_BRICK_A
+                    || collision == TILEKIND_GAUNTLET_BRICK_B) {
+                    grunt->SetUsingItem(argTileX, argTileY);
+                    return UNIT_ACTION_DONE;
+                }
+                return UNIT_ACTION_REFUSED;
+            case PICKUP_BOOMERANG:
+                return grunt->BeginAttack(bx, by) != false;
+            case PICKUP_GUNHAT:
+            case PICKUP_NERFGUN:
+            case PICKUP_ROCK:
+                return grunt->BeginAttack(bx, by) != false;
+            case PICKUP_TIMEBOMB:
+                return grunt->BeginAttack(bx, by) != false;
+            case PICKUP_WELDER:
+            case PICKUP_WINGZ:
+                return grunt->BeginAttack(bx, by) != false;
+            case PICKUP_WARPSTONE: {
+                if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+                    return UNIT_ACTION_REFUSED;
+                }
+                i32 flags = grid->CellFlagsAt(argTileX, argTileY);
+                if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
+                    || (flags & IDX(CELL_FLAG_SPECIAL)) != 0) {
+                    return UNIT_ACTION_REFUSED;
+                }
+                SpawnPickup(PICKUP_WARPSTONE, bx, by, 0, grunt->m_warpstoneAnchorIndex, 0);
+                grunt->FaceTowardPixel(bx, by);
+                if (grunt->IsInCombat() != false && grunt->IsAttackQueued() == false) {
+                    RESET_GRUNT_COMBAT_STATE(grunt)
+                }
+                grunt->GiveItem(PICKUP_NONE, 1, 0, 0);
+                return UNIT_ACTION_DONE;
+            }
+        }
+        return UNIT_ACTION_REFUSED;
+    }
+outOfRange:
+    return UNIT_ACTION_OUT_OF_RANGE;
+}
+
+#define CANCEL_UNIT_TOOL_EFFECTS(unit, player, index)                                              \
+    {                                                                                              \
+        if ((unit)->IsAnimationAct("I")) {                                                         \
+            GruntUsingItem(                                                                        \
+                (player),                                                                          \
+                (index),                                                                           \
+                (unit)->ToolTargetTile().m_x,                                                      \
+                (unit)->ToolTargetTile().m_y,                                                      \
+                (unit)->m_activePickupType,                                                        \
+                ANIM_EVENT_NO_ANIMATION                                                            \
+            );                                                                                     \
+        }                                                                                          \
+    }
+
+RVA(0x0006e120, 0x552)
+i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
+    Coord destination;
+    CGrunt* hit;
+    i32 scrollSpell;
+    CGrunt* grunt = UnitAt(playerIndex, unitIndex);
+    if (grunt == NULL || grunt->IsEntranceCommitted() == false || grunt->IsBusy() != false) {
+        return UNIT_ACTION_REFUSED;
+    }
+    i32 argTileX = worldX >> TILE_SHIFT_PX;
+    i32 argTileY = worldY >> TILE_SHIFT_PX;
+    i32 cellTileX = grunt->LastTilePx().m_x >> TILE_SHIFT_PX;
+    i32 cellTileY = grunt->LastTilePx().m_y >> TILE_SHIFT_PX;
+    CDynamic* o = grunt->m_object;
+    if (o->m_screenX != grunt->LastTilePx().m_x) {
+        goto outOfRange;
+    }
+    if (o->m_screenY != grunt->LastTilePx().m_y) {
+        return UNIT_ACTION_OUT_OF_RANGE;
+    }
+
+    if (cellTileX == argTileX && cellTileY == argTileY
+        && grunt->GetCarriedToyType() != PICKUP_SCROLL && g_traitorMode == false) {
+        return UNIT_ACTION_REFUSED;
+    }
+    destination.Set(
+        (worldX & ~TILE_MASK_PX) + TILE_HALF_PX,
+        (worldY & ~TILE_MASK_PX) + TILE_HALF_PX
+    );
+    if (grunt->IsInToyUseRange(destination.m_x, destination.m_y) == false) {
+        goto outOfRange;
+    }
+
+    grunt->ClearArrivalAction();
+    i32 hitPlayerIndex;
+    i32 hitUnitIndex;
+    hit = PickGruntAtWorldPoint(worldX, worldY, &hitPlayerIndex, &hitUnitIndex, PLAYER_SLOT_ALL);
+    if (hit == NULL) {
+        CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
+        i32 flags = grid->CellFlagsAt(argTileX, argTileY);
+        if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
+            || (flags & IDX(CELL_FLAG_SPECIAL | CELL_FLAG_ARROW)) != 0) {
+            return UNIT_ACTION_REFUSED;
+        }
+
+        PickupType kind = grunt->GetCarriedToyType();
+        i32 scrollSpell = 0;
+        if (kind == PICKUP_SCROLL) {
+            scrollSpell = grunt->m_scrollSpell;
+        }
+        if (SpawnToyBox(destination.m_x, destination.m_y, playerIndex, kind, scrollSpell)
+            == false) {
+            return UNIT_ACTION_REFUSED;
+        }
+
+        CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
+        grunt->FaceTowardPixel(destination.m_x, destination.m_y);
+        if (grunt->IsInCombat() != false && grunt->IsAttackQueued() == false) {
+            RESET_GRUNT_COMBAT_STATE(grunt)
+        }
+        grunt->SetCarriedToy(PICKUP_NONE);
+        return UNIT_ACTION_DONE;
+    }
+
+    Coord hitTile = hit->LastTilePx();
+    if (hitTile != destination) {
+        Coord hitCommit = hit->m_commitPx;
+        if (hitCommit != destination) {
+            return UNIT_ACTION_REFUSED;
+        }
+    }
+
+    if (hit->IsAnimationAct("G") || hit->IsAnimationAct("L") || hit->IsAnimationAct("P")) {
+        return UNIT_ACTION_REFUSED;
+    }
+
+    scrollSpell = 0;
+    if (grunt->GetCarriedToyType() == PICKUP_SCROLL) {
+        scrollSpell = grunt->m_scrollSpell;
+    }
+    grunt->FaceTowardPixel(destination.m_x, destination.m_y);
+    grunt->m_attackQueued = false;
+    if (grunt->IsInCombat() != false) {
+        RESET_GRUNT_COMBAT_STATE(grunt)
+    }
+
+    CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
+    if (hit->GiveItem(grunt->GetCarriedToyType(), 1, scrollSpell, 0) != false) {
+        grunt->SetCarriedToy(PICKUP_NONE);
+
+        if (hit->GetPlayerIndex() != playerIndex) {
+            CDynamic* obj = grunt->m_object;
+            i32 sy = obj->m_screenY;
+            i32 sx = obj->m_screenX;
+            RECT* vr = g_gameReg->World()->m_level->m_mainPlane->GetPlaneViewRect();
+            if (::PtInRect(vr, sx, sy)) {
+                g_gameReg->VoiceMgr()->PlayVoice(grunt, 0x38e, -1, 0, -1, -1);
+            }
+        }
+        return UNIT_ACTION_DONE;
+    }
+    return UNIT_ACTION_REFUSED;
+outOfRange:
+    return UNIT_ACTION_OUT_OF_RANGE;
+}
+
+RVA(0x0006e7e0, 0x5)
+CGrunt* CGruntMgr::FindAtPixel(i32 x, i32 y) {
+    return NULL;
+}
+
+// @early-stop
+RVA(0x0006e800, 0x189)
+b32 CGruntMgr::MoveUnitTo(
+    i32 playerIndex,
+    i32 unitIndex,
+    i32 worldX,
+    i32 worldY,
+    i32 arrivalAction
+) {
+    CGrunt* grunt = UnitAt(playerIndex, unitIndex);
+    if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
+        return false;
+    }
+    if (grunt->IsGuarding() != false) {
+        END_GUARD(grunt);
+    }
+    if (grunt->IsBusy() != false) {
+        return false;
+    }
+    CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
+    grunt->m_coordRetryCount = 0;
+    return grunt->MoveTo(
+               (worldX & ~TILE_MASK_PX) + TILE_HALF_PX,
+               (worldY & ~TILE_MASK_PX) + TILE_HALF_PX,
+               arrivalAction,
+               -1,
+               1,
+               0
+           )
+           != false;
+}
+
+RVA(0x0006ea00, 0x125)
+void CGruntMgr::CheckExit(i32 x, i32 y, RECT* tileExtents) {
+    i32 playerIndex;
+    i32 unitIndex;
+    CGrunt* grunt = FindGruntInArea(x, y, tileExtents, &playerIndex, &unitIndex, NULL);
+    if (grunt == NULL || playerIndex != g_curPlayer) {
+        return;
+    }
+    if (grunt->IsNotAnimationAct("B") && grunt->GetEquippedToolType() == PICKUP_WARPSTONE) {
+        CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+        g_gameReg->m_gameStats->m_elapsedTimeMs += play->m_levelTimer->m_stamp.Elapsed();
+        play->m_levelTimer->Stop();
+        play->CancelDefeatCountdown();
+        StartPlayerVictorySequence(g_curPlayer);
+    }
+}
+
+// @early-stop
+RVA(0x0006eb80, 0x5ef)
+i32 CGruntMgr::Update(unsigned long deltaMs) {
+    if (g_gameReg->IsSoundEnabled()) {
+
+        if (m_rollingballWanted) {
+            if (!m_rollingballLoop) {
+                CSound* out = g_gameReg->World()->SoundRegistry()->FindCue("LEVEL_ROLLINGBALL");
+                if (out && out->GetSound()) {
+                    m_rollingballLoop =
+                        static_cast<CDirectSoundBuffer*>(out->GetSound()->AcquireInstance());
+                    if (m_rollingballLoop) {
+                        m_rollingballLoop->ApplyAndPlay(g_gameReg->GetSoundVolume(), 0, 0, true);
+                    }
+                }
+            }
+        } else if (m_rollingballLoop) {
+            m_rollingballLoop->Stop();
+            m_rollingballLoop = NULL;
+        }
+
+        if (m_teleportWanted) {
+            if (!m_teleportLoop) {
+                CSound* out = g_gameReg->World()->SoundRegistry()->FindCue("GAME_TELEPORTLOOP");
+                if (out && out->GetSound()) {
+                    m_teleportLoop =
+                        static_cast<CDirectSoundBuffer*>(out->GetSound()->AcquireInstance());
+                    if (m_teleportLoop) {
+                        m_teleportLoop->ApplyAndPlay(g_gameReg->GetSoundVolume(), 0, 0, true);
+                    }
+                }
+            }
+        } else if (m_teleportLoop) {
+            m_teleportLoop->Stop();
+            m_teleportLoop = NULL;
+        }
+    }
+    m_rollingballWanted = false;
+    m_teleportWanted = false;
+
+    i32 count = 0;
+    CPlayerSlot* pslot = NULL;
+    for (i32 k = 0; k < 4; k++) {
+        pslot = &g_gameReg->GetPlayer(k);
+        if (pslot->HasJoinedRound() && !pslot->HasDropped() && !pslot->IsEliminated()) {
+            count++;
+        }
+    }
+    if (count <= 1) {
+        CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+        if (m_finishState == FINISH_STATE_DEFEAT && play->m_statusBar->m_levelOverlayActive == false
+            && play->m_statusBar->m_quitConfirmationActive == false && m_localWarlord == NULL) {
+            if (m_finishDelayTiming.Expired()) {
+                play->OpenLevelOverlay(false);
+            }
+        }
+    }
+
+    if (m_countdownActive == false) {
+        return 0;
+    }
+
+    if (m_finishState == FINISH_STATE_DEFEAT) {
+        if (m_localWarlord != NULL) {
+            return 0;
+        }
+        if (m_finishDelayTiming.Expired()) {
+            if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
+
+                (static_cast<CMulti*>(g_gameReg->GetCurrentState()))->m_roundComplete = true;
+            }
+            (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->OpenLevelOverlay(false);
+            m_countdownActive = false;
+            return 0;
+        }
+        return 0;
+    }
+
+    if (m_finishState == FINISH_STATE_VICTORY) {
+        if (!m_finishDelayTiming.Expired()) {
+            goto done;
+        }
+        if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ && m_localWarlord != NULL) {
+            return 0;
+        }
+        (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->OpenLevelOverlay(false);
+        m_countdownActive = false;
+        return 0;
+    }
+
+    {
+        CPlay* obj = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+        if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+            i32 idx = obj->ClearPlacedObjects();
+            if (idx != -1) {
+                CPlayerSlot* lastSlot = pslot;
+                i32 i;
+                for (i = 0; i < 4; i++) {
+                    if (i != idx) {
+                        if (g_curPlayer == i) {
+                            BeginLevelFinish(FINISH_REASON_BATTLEZ_DEFEAT);
+                        }
+                        CPlayerSlot* slot = &g_gameReg->GetPlayer(i);
+                        if (slot && slot->HasJoinedRound() && !slot->HasDropped()
+                            && !slot->IsEliminated()) {
+                            slot->SetEliminated(true);
+                            CDynamic* out = NULL;
+                            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
+                                    slot->GetWarlordObjectId(),
+                                    out
+                                )
+                                && out) {
+                                if (out->GetLogicRecord()->UserLogic()) {
+                                    (static_cast<CWarlord*>(out->GetLogicRecord()->UserLogic()))
+                                        ->SetDeath();
+                                }
+                            }
+                            StartPlayerDefeatSequence(i);
+                        }
+                    } else {
+                        if (g_curPlayer == i) {
+                            g_gameReg->GetTriggerMgr()->BeginLevelFinish(
+                                FINISH_REASON_BATTLEZ_VICTORY
+                            );
+                        }
+                        if (lastSlot && lastSlot->HasJoinedRound() && !lastSlot->HasDropped()
+                            && !lastSlot->IsEliminated()) {
+                            CDynamic* out = NULL;
+                            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
+                                    lastSlot->GetWarlordObjectId(),
+                                    out
+                                )
+                                && out) {
+                                if (out->GetLogicRecord()->UserLogic()) {
+                                    (static_cast<CWarlord*>(out->GetLogicRecord()->UserLogic()))
+                                        ->SetJoy();
+                                }
+                            }
+                            StartPlayerVictorySequence(i);
+                        }
+                    }
+                }
+                g_gameReg->GetGameStats()->RecordFlagCapture(idx, i);
+                return 0;
+            }
+        }
+
+        if (m_actionOptionsMenu) {
+            m_actionOptionsMenu->RefreshIfActive(deltaMs);
+        }
+        if (g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
+            if (obj->m_levelTimeExpired != false && m_unitCountByPlayer[g_curPlayer] == 0) {
+                BeginLevelFinish(FINISH_REASON_TIME_EXPIRED);
+                return 0;
+            }
+        }
+        if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+            if (m_unitCountByPlayer[g_curPlayer] != 0) {
+                return 0;
+            }
+            if (obj->m_levelTimeExpired != false) {
+                BeginLevelFinish(FINISH_REASON_TIME_EXPIRED);
+            } else {
+                BeginLevelFinish(FINISH_REASON_NO_GRUNTZ_REMAIN);
+            }
+            return 0;
+        }
+
+        if (m_gooTimer.Expired()) {
+            obj->m_statusBar->AddWellGoo(1);
+            m_gooTimer.Start(g_buteMgr.GetDword("Multiplayer", "TimePerGoo", 0x258));
+        }
+
+        if (m_resourceTimer.Expired()) {
+            obj->m_statusBar->StartGruntMachine();
+            m_resourceTimer.Start(g_buteMgr.GetDword("Multiplayer", "TimePerResource", 0x7530));
+        }
+
+        for (i32 i = 0; i < 4; i++) {
+            if (i == g_curPlayer) {
+                continue;
+            }
+            CPlayerSlot* slot = &g_gameReg->GetPlayer(i);
+            if (slot->HasJoinedRound() && !slot->HasDropped() && !slot->IsEliminated()) {
+                return 0;
+            }
+        }
+        BeginLevelFinish(FINISH_REASON_BATTLEZ_VICTORY);
+    }
+done:
+    return 0;
+}
+
+#define TRY_DETOUR_STEP(step, x, y, direction)                                                     \
+    {                                                                                              \
+        *pCell = *step.Set(x, y);                                                                  \
+    }                                                                                              \
+    {                                                                                              \
+        i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(                                            \
+            pCell->m_x >> TILE_SHIFT_PX,                                                           \
+            pCell->m_y >> TILE_SHIFT_PX                                                            \
+        );                                                                                         \
+        *pFlags = cell;                                                                            \
+        if (IsCellPassable(cell, blockedMask, passableMask)) {                                     \
+            return direction;                                                                      \
+        }                                                                                          \
+    }
+
+#define TRY_DETOUR_DIAGONAL(step, ySide, xSide, x, y, direction)                                   \
+    {                                                                                              \
+        *pCell = *step.Set(x, y);                                                                  \
+    }                                                                                              \
+    {                                                                                              \
+        i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(                                            \
+            pCell->m_x >> TILE_SHIFT_PX,                                                           \
+            pCell->m_y >> TILE_SHIFT_PX                                                            \
+        );                                                                                         \
+        *pFlags = cell;                                                                            \
+        if (IsCellPassable(cell, blockedMask, passableMask)) {                                     \
+            ySide.Set(lastX, y);                                                                   \
+            xSide.Set(x, lastY);                                                                   \
+            sideY = g_gameReg->GetMapMgr()->CellFlagsAt(                                           \
+                ySide.m_x >> TILE_SHIFT_PX,                                                        \
+                ySide.m_y >> TILE_SHIFT_PX                                                         \
+            );                                                                                     \
+            i32 sideX = g_gameReg->GetMapMgr()->CellFlagsAt(                                       \
+                xSide.m_x >> TILE_SHIFT_PX,                                                        \
+                xSide.m_y >> TILE_SHIFT_PX                                                         \
+            );                                                                                     \
+            if ((sideY & BRICKZ_CELL_ROUTE_MASKB) != 0                                             \
+                && (sideX & BRICKZ_CELL_ROUTE_MASKB) != 0) {                                       \
+                return direction;                                                                  \
+            }                                                                                      \
+        }                                                                                          \
+    }
+
+#define TRY_DETOUR_DIAGONAL_COPY(step, ySide, xSide, x, y, direction)                              \
+    {                                                                                              \
+        *pCell = *step.Set(x, y);                                                                  \
+    }                                                                                              \
+    {                                                                                              \
+        i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(                                            \
+            pCell->m_x >> TILE_SHIFT_PX,                                                           \
+            pCell->m_y >> TILE_SHIFT_PX                                                            \
+        );                                                                                         \
+        *pFlags = cell;                                                                            \
+        if (IsCellPassable(cell, blockedMask, passableMask)) {                                     \
+            Coord sideYStep = *ySide.Set(lastX, y);                                                \
+            Coord sideXStep = *xSide.Set(x, lastY);                                                \
+            sideY = g_gameReg->GetMapMgr()->CellFlagsAt(                                           \
+                sideYStep.m_x >> TILE_SHIFT_PX,                                                    \
+                sideYStep.m_y >> TILE_SHIFT_PX                                                     \
+            );                                                                                     \
+            i32 sideX = g_gameReg->GetMapMgr()->CellFlagsAt(                                       \
+                sideXStep.m_x >> TILE_SHIFT_PX,                                                    \
+                sideXStep.m_y >> TILE_SHIFT_PX                                                     \
+            );                                                                                     \
+            if ((sideY & BRICKZ_CELL_ROUTE_MASKB) != 0                                             \
+                && (sideX & BRICKZ_CELL_ROUTE_MASKB) != 0) {                                       \
+                return direction;                                                                  \
+            }                                                                                      \
+        }                                                                                          \
+    }
+
+// @early-stop
+RVA(0x0006f2f0, 0x5248)
+GruntDirectionCell __stdcall FindDetourStep(
+    CGrunt* grunt,
+    i32 goalX,
+    i32 goalY,
+    i32 unusedX,
+    i32 unusedY,
+    GruntDirection dir,
+    Coord* pCell,
+    i32* pFlags
+) {
+    Coord northEastGoalNorthWestStep;
+    Coord northEastGoalWestStep;
+    Coord northEastGoalNorthEastStep;
+    Coord northEastGoalEastStep;
+    Coord northWestGoalNorthEastStep;
+    Coord northWestGoalEastStep;
+    Coord northWestGoalNorthWestStep;
+    Coord northWestGoalWestStep;
+    Coord northAlignedGoalNorthWestStep;
+    Coord northAlignedGoalNorthEastStep;
+    Coord northAlignedGoalWestStep;
+    Coord northAlignedGoalEastStep;
+    Coord southEastGoalSouthWestStep;
+    Coord southEastGoalWestStep;
+    Coord southEastGoalSouthEastStep;
+    Coord southEastGoalEastStep;
+    Coord southWestGoalSouthEastStep;
+    Coord southWestGoalEastStep;
+    Coord southWestGoalSouthWestStep;
+    Coord southWestGoalWestStep;
+    Coord southAlignedGoalSouthWestStep;
+    Coord southAlignedGoalSouthEastStep;
+    Coord southAlignedGoalWestStep;
+    Coord southAlignedGoalEastStep;
+    Coord eastSouthGoalNorthEastStep;
+    Coord eastSouthGoalNorthStep;
+    Coord eastSouthGoalSouthEastStep;
+    Coord eastSouthGoalSouthStep;
+    Coord eastNorthGoalSouthEastStep;
+    Coord eastNorthGoalSouthStep;
+    Coord eastNorthGoalNorthEastStep;
+    Coord eastNorthGoalNorthStep;
+    Coord eastAlignedGoalNorthEastStep;
+    Coord eastAlignedGoalSouthEastStep;
+    Coord eastAlignedGoalNorthStep;
+    Coord eastAlignedGoalSouthStep;
+    Coord westSouthGoalNorthWestStep;
+    Coord westSouthGoalNorthStep;
+    Coord westSouthGoalSouthWestStep;
+    Coord westSouthGoalSouthStep;
+    Coord westNorthGoalSouthWestStep;
+    Coord westNorthGoalSouthStep;
+    Coord westNorthGoalNorthWestStep;
+    Coord westNorthGoalNorthStep;
+    Coord westAlignedGoalNorthWestStep;
+    Coord westAlignedGoalSouthWestStep;
+    Coord westAlignedGoalNorthStep;
+    Coord westAlignedGoalSouthStep;
+    Coord northEastXDeltaLessNorthStep;
+    Coord northEastXDeltaLessNorthWestStep;
+    Coord northEastXDeltaLessEastStep;
+    Coord northEastXDeltaLessSouthEastStep;
+    Coord northEastXDeltaGreaterEastStep;
+    Coord northEastXDeltaGreaterSouthEastStep;
+    Coord northEastXDeltaGreaterNorthStep;
+    Coord northEastXDeltaGreaterNorthWestStep;
+    Coord northEastEqualDeltasNorthStep;
+    Coord northEastEqualDeltasEastStep;
+    Coord northEastEqualDeltasNorthWestStep;
+    Coord northEastEqualDeltasSouthEastStep;
+    Coord southEastXDeltaLessSouthStep;
+    Coord southEastXDeltaLessSouthWestStep;
+    Coord southEastXDeltaLessEastStep;
+    Coord southEastXDeltaLessNorthEastStep;
+    Coord southEastXDeltaGreaterEastStep;
+    Coord southEastXDeltaGreaterNorthEastStep;
+    Coord southEastXDeltaGreaterSouthStep;
+    Coord southEastXDeltaGreaterSouthWestStep;
+    Coord southEastEqualDeltasSouthStep;
+    Coord southEastEqualDeltasEastStep;
+    Coord southEastEqualDeltasSouthWestStep;
+    Coord southEastEqualDeltasNorthEastStep;
+    Coord northWestXDeltaLessNorthStep;
+    Coord northWestXDeltaLessNorthEastStep;
+    Coord northWestXDeltaLessWestStep;
+    Coord northWestXDeltaLessSouthWestStep;
+    Coord northWestXDeltaGreaterWestStep;
+    Coord northWestXDeltaGreaterSouthWestStep;
+    Coord northWestXDeltaGreaterNorthStep;
+    Coord northWestXDeltaGreaterNorthEastStep;
+    Coord northWestEqualDeltasNorthStep;
+    Coord northWestEqualDeltasWestStep;
+    Coord northWestEqualDeltasNorthEastStep;
+    Coord northWestEqualDeltasSouthWestStep;
+    Coord southWestXDeltaLessSouthStep;
+    Coord southWestXDeltaLessSouthEastStep;
+    Coord southWestXDeltaLessWestStep;
+    Coord southWestXDeltaLessNorthWestStep;
+    Coord southWestXDeltaGreaterWestStep;
+    Coord southWestXDeltaGreaterNorthWestStep;
+    Coord southWestXDeltaGreaterSouthStep;
+    Coord southWestXDeltaGreaterSouthEastStep;
+    Coord southWestEqualDeltasSouthStep;
+    Coord southWestEqualDeltasWestStep;
+    Coord southWestEqualDeltasSouthEastStep;
+    Coord southWestEqualDeltasNorthWestStep;
+    Coord northEastGoalNorthWestNorthSide;
+    Coord northEastGoalNorthWestWestSide;
+    Coord northEastGoalNorthEastNorthSide;
+    Coord northEastGoalNorthEastEastSide;
+    Coord northWestGoalNorthEastNorthSide;
+    Coord northWestGoalNorthEastEastSide;
+    Coord northWestGoalNorthWestNorthSide;
+    Coord northWestGoalNorthWestWestSide;
+    Coord northAlignedGoalNorthWestNorthSide;
+    Coord northAlignedGoalNorthWestWestSide;
+    Coord northAlignedGoalNorthEastNorthSide;
+    Coord northAlignedGoalNorthEastEastSide;
+    Coord southEastGoalSouthWestSouthSide;
+    Coord southEastGoalSouthWestWestSide;
+    Coord southEastGoalSouthEastSouthSide;
+    Coord southEastGoalSouthEastEastSide;
+    Coord southWestGoalSouthEastSouthSide;
+    Coord southWestGoalSouthEastEastSide;
+    Coord southWestGoalSouthWestSouthSide;
+    Coord southWestGoalSouthWestWestSide;
+    Coord southAlignedGoalSouthWestSouthSide;
+    Coord southAlignedGoalSouthWestWestSide;
+    Coord southAlignedGoalSouthEastSouthSide;
+    Coord southAlignedGoalSouthEastEastSide;
+    Coord eastSouthGoalNorthEastNorthSide;
+    Coord eastSouthGoalNorthEastEastSide;
+    Coord eastSouthGoalSouthEastSouthSide;
+    Coord eastSouthGoalSouthEastEastSide;
+    Coord eastNorthGoalSouthEastSouthSide;
+    Coord eastNorthGoalSouthEastEastSide;
+    Coord eastNorthGoalNorthEastNorthSide;
+    Coord eastNorthGoalNorthEastEastSide;
+    Coord eastAlignedGoalNorthEastNorthSide;
+    Coord eastAlignedGoalNorthEastEastSide;
+    Coord eastAlignedGoalSouthEastSouthSide;
+    Coord eastAlignedGoalSouthEastEastSide;
+    Coord westSouthGoalNorthWestNorthSide;
+    Coord westSouthGoalNorthWestWestSide;
+    Coord westSouthGoalSouthWestSouthSide;
+    Coord westSouthGoalSouthWestWestSide;
+    Coord westNorthGoalSouthWestSouthSide;
+    Coord westNorthGoalSouthWestWestSide;
+    Coord westNorthGoalNorthWestNorthSide;
+    Coord westNorthGoalNorthWestWestSide;
+    Coord westAlignedGoalNorthWestNorthSide;
+    Coord westAlignedGoalNorthWestWestSide;
+    Coord westAlignedGoalSouthWestSouthSide;
+    Coord westAlignedGoalSouthWestWestSide;
+    Coord northEastXDeltaLessNorthWestNorthSide;
+    Coord northEastXDeltaLessNorthWestWestSide;
+    Coord northEastXDeltaLessSouthEastSouthSide;
+    Coord northEastXDeltaLessSouthEastEastSide;
+    Coord northEastXDeltaGreaterSouthEastSouthSide;
+    Coord northEastXDeltaGreaterSouthEastEastSide;
+    Coord northEastXDeltaGreaterNorthWestNorthSide;
+    Coord northEastXDeltaGreaterNorthWestWestSide;
+    Coord northEastEqualDeltasNorthWestNorthSide;
+    Coord northEastEqualDeltasNorthWestWestSide;
+    Coord northEastEqualDeltasSouthEastSouthSide;
+    Coord northEastEqualDeltasSouthEastEastSide;
+    Coord southEastXDeltaLessSouthWestSouthSide;
+    Coord southEastXDeltaLessSouthWestWestSide;
+    Coord southEastXDeltaLessNorthEastNorthSide;
+    Coord southEastXDeltaLessNorthEastEastSide;
+    Coord southEastXDeltaGreaterNorthEastNorthSide;
+    Coord southEastXDeltaGreaterNorthEastEastSide;
+    Coord southEastXDeltaGreaterSouthWestSouthSide;
+    Coord southEastXDeltaGreaterSouthWestWestSide;
+    Coord southEastEqualDeltasSouthWestSouthSide;
+    Coord southEastEqualDeltasSouthWestWestSide;
+    Coord southEastEqualDeltasNorthEastNorthSide;
+    Coord southEastEqualDeltasNorthEastEastSide;
+    Coord northWestXDeltaLessNorthEastNorthSide;
+    Coord northWestXDeltaLessNorthEastEastSide;
+    Coord northWestXDeltaLessSouthWestSouthSide;
+    Coord northWestXDeltaLessSouthWestWestSide;
+    Coord northWestXDeltaGreaterSouthWestSouthSide;
+    Coord northWestXDeltaGreaterSouthWestWestSide;
+    Coord northWestXDeltaGreaterNorthEastNorthSide;
+    Coord northWestXDeltaGreaterNorthEastEastSide;
+    Coord northWestEqualDeltasNorthEastNorthSide;
+    Coord northWestEqualDeltasNorthEastEastSide;
+    Coord northWestEqualDeltasSouthWestSouthSide;
+    Coord northWestEqualDeltasSouthWestWestSide;
+    Coord southWestXDeltaLessSouthEastSouthSide;
+    Coord southWestXDeltaLessSouthEastEastSide;
+    Coord southWestXDeltaLessNorthWestNorthSide;
+    Coord southWestXDeltaLessNorthWestWestSide;
+    Coord southWestXDeltaGreaterNorthWestNorthSide;
+    Coord southWestXDeltaGreaterNorthWestWestSide;
+    Coord southWestXDeltaGreaterSouthEastSouthSide;
+    Coord southWestXDeltaGreaterSouthEastEastSide;
+    Coord southWestEqualDeltasSouthEastSouthSide;
+    Coord southWestEqualDeltasSouthEastEastSide;
+    Coord southWestEqualDeltasNorthWestNorthSide;
+    Coord southWestEqualDeltasNorthWestWestSide;
+
+    i32 sideY;
+    Coord entrance = grunt->EntrancePx();
+    if (entrance.m_x == goalX && entrance.m_y == goalY) {
+        return None;
+    }
+    i32 blockedMask = grunt->GetArrivalFlags() | BRICKZ_CELL_OCCUPIED;
+    i32 lastX = grunt->m_lastTilePx.m_x;
+    i32 lastY = grunt->m_lastTilePx.m_y;
+    i32 passableMask = grunt->m_passableMask;
+    switch (dir) {
+        case DIR_NORTH:
+            if (grunt->EntrancePx().m_x < goalX) {
+                {
+                    *pCell =
+                        *northEastGoalNorthWestStep.Set(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX);
+                }
+                {
+                    i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(
+                        pCell->m_x >> TILE_SHIFT_PX,
+                        pCell->m_y >> TILE_SHIFT_PX
+                    );
+                    *pFlags = cell;
+                    if (IsCellPassable(cell, blockedMask, passableMask)) {
+                        northEastGoalNorthWestNorthSide.Set(lastX, (lastY - TILE_SIZE_PX));
+                        northEastGoalNorthWestWestSide.Set((lastX - TILE_SIZE_PX), lastY);
+                        sideY = g_gameReg->GetMapMgr()->CellFlagsAt(
+                            northEastGoalNorthWestNorthSide.m_x >> TILE_SHIFT_PX,
+                            northEastGoalNorthWestNorthSide.m_y >> TILE_SHIFT_PX
+                        );
+                        i32 sideX = g_gameReg->m_tileGrid->CellFlagsAt(
+                            northEastGoalNorthWestWestSide.m_x >> TILE_SHIFT_PX,
+                            northEastGoalNorthWestWestSide.m_y >> TILE_SHIFT_PX
+                        );
+                        if ((sideY & BRICKZ_CELL_ROUTE_MASKB) != 0
+                            && (sideX & BRICKZ_CELL_ROUTE_MASKB) != 0) {
+                            return NW;
+                        }
+                    }
+                }
+                TRY_DETOUR_STEP(northEastGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                {
+                    *pCell =
+                        *northEastGoalNorthEastStep.Set(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX);
+                }
+                {
+                    i32 cell = g_gameReg->m_tileGrid->CellFlagsAt(
+                        pCell->m_x >> TILE_SHIFT_PX,
+                        pCell->m_y >> TILE_SHIFT_PX
+                    );
+                    *pFlags = cell;
+                    if (IsCellPassable(cell, blockedMask, passableMask)) {
+                        northEastGoalNorthEastNorthSide.Set(lastX, (lastY - TILE_SIZE_PX));
+                        northEastGoalNorthEastEastSide.Set((lastX + TILE_SIZE_PX), lastY);
+                        sideY = g_gameReg->GetMapMgr()->CellFlagsAt(
+                            northEastGoalNorthEastNorthSide.m_x >> TILE_SHIFT_PX,
+                            northEastGoalNorthEastNorthSide.m_y >> TILE_SHIFT_PX
+                        );
+                        i32 sideX = g_gameReg->GetMapMgr()->CellFlagsAt(
+                            northEastGoalNorthEastEastSide.m_x >> TILE_SHIFT_PX,
+                            northEastGoalNorthEastEastSide.m_y >> TILE_SHIFT_PX
+                        );
+                        if ((sideY & BRICKZ_CELL_ROUTE_MASKB) != 0
+                            && (sideX & BRICKZ_CELL_ROUTE_MASKB) != 0) {
+                            return NE;
+                        }
+                    }
+                }
+                TRY_DETOUR_STEP(northEastGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                return None;
+            } else if (grunt->EntrancePx().m_x > goalX) {
+                TRY_DETOUR_DIAGONAL(
+                    northWestGoalNorthEastStep,
+                    northWestGoalNorthEastNorthSide,
+                    northWestGoalNorthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NE
+                );
+                TRY_DETOUR_STEP(northWestGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                TRY_DETOUR_DIAGONAL(
+                    northWestGoalNorthWestStep,
+                    northWestGoalNorthWestNorthSide,
+                    northWestGoalNorthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NW
+                );
+                TRY_DETOUR_STEP(northWestGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                return None;
+            } else {
+                TRY_DETOUR_DIAGONAL(
+                    northAlignedGoalNorthWestStep,
+                    northAlignedGoalNorthWestNorthSide,
+                    northAlignedGoalNorthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NW
+                );
+                TRY_DETOUR_DIAGONAL(
+                    northAlignedGoalNorthEastStep,
+                    northAlignedGoalNorthEastNorthSide,
+                    northAlignedGoalNorthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NE
+                );
+                TRY_DETOUR_STEP(northAlignedGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                TRY_DETOUR_STEP(northAlignedGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                return None;
+            }
+            break;
+        case DIR_SOUTH:
+            if (grunt->EntrancePx().m_x < goalX) {
+                TRY_DETOUR_DIAGONAL(
+                    southEastGoalSouthWestStep,
+                    southEastGoalSouthWestSouthSide,
+                    southEastGoalSouthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SW
+                );
+                TRY_DETOUR_STEP(southEastGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                TRY_DETOUR_DIAGONAL(
+                    southEastGoalSouthEastStep,
+                    southEastGoalSouthEastSouthSide,
+                    southEastGoalSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+                TRY_DETOUR_STEP(southEastGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                return None;
+            } else if (grunt->EntrancePx().m_x > goalX) {
+                TRY_DETOUR_DIAGONAL(
+                    southWestGoalSouthEastStep,
+                    southWestGoalSouthEastSouthSide,
+                    southWestGoalSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+                TRY_DETOUR_STEP(southWestGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                TRY_DETOUR_DIAGONAL(
+                    southWestGoalSouthWestStep,
+                    southWestGoalSouthWestSouthSide,
+                    southWestGoalSouthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SW
+                );
+                TRY_DETOUR_STEP(southWestGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
+            } else {
+                TRY_DETOUR_DIAGONAL(
+                    southAlignedGoalSouthWestStep,
+                    southAlignedGoalSouthWestSouthSide,
+                    southAlignedGoalSouthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SW
+                );
+                TRY_DETOUR_DIAGONAL(
+                    southAlignedGoalSouthEastStep,
+                    southAlignedGoalSouthEastSouthSide,
+                    southAlignedGoalSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+                TRY_DETOUR_STEP(southAlignedGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                TRY_DETOUR_STEP(southAlignedGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
+            }
+            break;
+        case DIR_EAST:
+            if (grunt->EntrancePx().m_y < goalY) {
+                TRY_DETOUR_DIAGONAL(
+                    eastSouthGoalNorthEastStep,
+                    eastSouthGoalNorthEastNorthSide,
+                    eastSouthGoalNorthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NE
+                );
+                TRY_DETOUR_STEP(eastSouthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_DIAGONAL(
+                    eastSouthGoalSouthEastStep,
+                    eastSouthGoalSouthEastSouthSide,
+                    eastSouthGoalSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+                TRY_DETOUR_STEP(eastSouthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                return None;
+            } else if (grunt->EntrancePx().m_y > goalY) {
+                TRY_DETOUR_DIAGONAL(
+                    eastNorthGoalSouthEastStep,
+                    eastNorthGoalSouthEastSouthSide,
+                    eastNorthGoalSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+                TRY_DETOUR_STEP(eastNorthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                TRY_DETOUR_DIAGONAL(
+                    eastNorthGoalNorthEastStep,
+                    eastNorthGoalNorthEastNorthSide,
+                    eastNorthGoalNorthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NE
+                );
+                TRY_DETOUR_STEP(eastNorthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                return None;
+            } else {
+                TRY_DETOUR_DIAGONAL(
+                    eastAlignedGoalNorthEastStep,
+                    eastAlignedGoalNorthEastNorthSide,
+                    eastAlignedGoalNorthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NE
+                );
+                TRY_DETOUR_DIAGONAL(
+                    eastAlignedGoalSouthEastStep,
+                    eastAlignedGoalSouthEastSouthSide,
+                    eastAlignedGoalSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+                TRY_DETOUR_STEP(eastAlignedGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_STEP(eastAlignedGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                return None;
+            }
+            break;
+        case DIR_WEST:
+            if (grunt->EntrancePx().m_y < goalY) {
+                TRY_DETOUR_DIAGONAL(
+                    westSouthGoalNorthWestStep,
+                    westSouthGoalNorthWestNorthSide,
+                    westSouthGoalNorthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NW
+                );
+                TRY_DETOUR_STEP(westSouthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                {
+                    *pCell =
+                        *westSouthGoalSouthWestStep.Set(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX);
+                }
+                {
+                    i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(
+                        pCell->m_x >> TILE_SHIFT_PX,
+                        pCell->m_y >> TILE_SHIFT_PX
+                    );
+                    *pFlags = cell;
+                    if (IsCellPassable(cell, blockedMask, passableMask)) {
+                        westSouthGoalSouthWestSouthSide.Set(lastX, (lastY + TILE_SIZE_PX));
+                        westSouthGoalSouthWestWestSide.Set((lastX - TILE_SIZE_PX), lastY);
+                        sideY = g_gameReg->GetMapMgr()->CellFlagsAt(
+                            westSouthGoalSouthWestSouthSide.m_x >> TILE_SHIFT_PX,
+                            westSouthGoalSouthWestSouthSide.m_y >> TILE_SHIFT_PX
+                        );
+                        i32 sideX = g_gameReg->m_tileGrid->CellFlagsAt(
+                            westSouthGoalSouthWestWestSide.m_x >> TILE_SHIFT_PX,
+                            westSouthGoalSouthWestWestSide.m_y >> TILE_SHIFT_PX
+                        );
+                        if ((sideY & BRICKZ_CELL_ROUTE_MASKB) != 0
+                            && (sideX & BRICKZ_CELL_ROUTE_MASKB) != 0) {
+                            return SW;
+                        }
+                    }
+                }
+                TRY_DETOUR_STEP(westSouthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                return None;
+            } else if (grunt->EntrancePx().m_y > goalY) {
+                TRY_DETOUR_DIAGONAL(
+                    westNorthGoalSouthWestStep,
+                    westNorthGoalSouthWestSouthSide,
+                    westNorthGoalSouthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SW
+                );
+                TRY_DETOUR_STEP(westNorthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                TRY_DETOUR_DIAGONAL(
+                    westNorthGoalNorthWestStep,
+                    westNorthGoalNorthWestNorthSide,
+                    westNorthGoalNorthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NW
+                );
+                TRY_DETOUR_STEP(westNorthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+            } else {
+                TRY_DETOUR_DIAGONAL(
+                    westAlignedGoalNorthWestStep,
+                    westAlignedGoalNorthWestNorthSide,
+                    westAlignedGoalNorthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NW
+                );
+                TRY_DETOUR_DIAGONAL(
+                    westAlignedGoalSouthWestStep,
+                    westAlignedGoalSouthWestSouthSide,
+                    westAlignedGoalSouthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SW
+                );
+                TRY_DETOUR_STEP(westAlignedGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_STEP(westAlignedGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+            }
+            break;
+        case DIR_NORTHEAST: {
+            i32 deltaY = goalY - grunt->EntrancePx().m_y;
+            i32 deltaX = grunt->EntrancePx().m_x - goalX;
+            if (deltaX < deltaY) {
+                TRY_DETOUR_STEP(northEastXDeltaLessNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_DIAGONAL(
+                    northEastXDeltaLessNorthWestStep,
+                    northEastXDeltaLessNorthWestNorthSide,
+                    northEastXDeltaLessNorthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NW
+                );
+                TRY_DETOUR_STEP(northEastXDeltaLessEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                TRY_DETOUR_DIAGONAL(
+                    northEastXDeltaLessSouthEastStep,
+                    northEastXDeltaLessSouthEastSouthSide,
+                    northEastXDeltaLessSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+            } else if (deltaX > deltaY) {
+                TRY_DETOUR_STEP(northEastXDeltaGreaterEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                TRY_DETOUR_DIAGONAL(
+                    northEastXDeltaGreaterSouthEastStep,
+                    northEastXDeltaGreaterSouthEastSouthSide,
+                    northEastXDeltaGreaterSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+                TRY_DETOUR_STEP(northEastXDeltaGreaterNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_DIAGONAL(
+                    northEastXDeltaGreaterNorthWestStep,
+                    northEastXDeltaGreaterNorthWestNorthSide,
+                    northEastXDeltaGreaterNorthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NW
+                );
+                return None;
+            } else {
+                TRY_DETOUR_STEP(northEastEqualDeltasNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_STEP(northEastEqualDeltasEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                {
+                    *pCell = *northEastEqualDeltasNorthWestStep.Set(
+                        lastX - TILE_SIZE_PX,
+                        lastY - TILE_SIZE_PX
+                    );
+                }
+                {
+                    i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(
+                        pCell->m_x >> TILE_SHIFT_PX,
+                        pCell->m_y >> TILE_SHIFT_PX
+                    );
+                    *pFlags = cell;
+                    if (IsCellPassable(cell, blockedMask, passableMask)) {
+                        Coord* sideYStep = northEastEqualDeltasNorthWestNorthSide.Set(
+                            lastX,
+                            (lastY - TILE_SIZE_PX)
+                        );
+                        Coord* sideXStep = northEastEqualDeltasNorthWestWestSide.Set(
+                            (lastX - TILE_SIZE_PX),
+                            lastY
+                        );
+                        i32 sideY = g_gameReg->m_tileGrid->CellFlagsAt(
+                            sideYStep->m_x >> TILE_SHIFT_PX,
+                            sideYStep->m_y >> TILE_SHIFT_PX
+                        );
+                        i32 sideX = g_gameReg->GetMapMgr()->CellFlagsAt(
+                            sideXStep->m_x >> TILE_SHIFT_PX,
+                            sideXStep->m_y >> TILE_SHIFT_PX
+                        );
+
+                        if ((sideY & BRICKZ_CELL_ROUTE_MASKB) != 0
+                            && (sideX & BRICKZ_CELL_ROUTE_MASKB) != 0) {
+                            return NW;
+                        }
+                    }
+                }
+                TRY_DETOUR_DIAGONAL_COPY(
+                    northEastEqualDeltasSouthEastStep,
+                    northEastEqualDeltasSouthEastSouthSide,
+                    northEastEqualDeltasSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+            }
+            break;
+        }
+        case DIR_SOUTHEAST: {
+            i32 deltaY = grunt->EntrancePx().m_y - goalY;
+            i32 deltaX = grunt->EntrancePx().m_x - goalX;
+            if (deltaX < deltaY) {
+                TRY_DETOUR_STEP(southEastXDeltaLessSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southEastXDeltaLessSouthWestStep,
+                    southEastXDeltaLessSouthWestSouthSide,
+                    southEastXDeltaLessSouthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SW
+                );
+                TRY_DETOUR_STEP(southEastXDeltaLessEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southEastXDeltaLessNorthEastStep,
+                    southEastXDeltaLessNorthEastNorthSide,
+                    southEastXDeltaLessNorthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NE
+                );
+                return None;
+            } else if (deltaX > deltaY) {
+                TRY_DETOUR_STEP(southEastXDeltaGreaterEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southEastXDeltaGreaterNorthEastStep,
+                    southEastXDeltaGreaterNorthEastNorthSide,
+                    southEastXDeltaGreaterNorthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NE
+                );
+                TRY_DETOUR_STEP(southEastXDeltaGreaterSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southEastXDeltaGreaterSouthWestStep,
+                    southEastXDeltaGreaterSouthWestSouthSide,
+                    southEastXDeltaGreaterSouthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SW
+                );
+                return None;
+            } else {
+                TRY_DETOUR_STEP(southEastEqualDeltasSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                TRY_DETOUR_STEP(southEastEqualDeltasEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southEastEqualDeltasSouthWestStep,
+                    southEastEqualDeltasSouthWestSouthSide,
+                    southEastEqualDeltasSouthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SW
+                );
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southEastEqualDeltasNorthEastStep,
+                    southEastEqualDeltasNorthEastNorthSide,
+                    southEastEqualDeltasNorthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NE
+                );
+            }
+            break;
+        }
+        case DIR_NORTHWEST: {
+            i32 deltaY = goalY - grunt->EntrancePx().m_y;
+            i32 deltaX = goalX - grunt->EntrancePx().m_x;
+            if (deltaX < deltaY) {
+                TRY_DETOUR_STEP(northWestXDeltaLessNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    northWestXDeltaLessNorthEastStep,
+                    northWestXDeltaLessNorthEastNorthSide,
+                    northWestXDeltaLessNorthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NE
+                );
+                TRY_DETOUR_STEP(northWestXDeltaLessWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    northWestXDeltaLessSouthWestStep,
+                    northWestXDeltaLessSouthWestSouthSide,
+                    northWestXDeltaLessSouthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SW
+                );
+            } else if (deltaX > deltaY) {
+                TRY_DETOUR_STEP(northWestXDeltaGreaterWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    northWestXDeltaGreaterSouthWestStep,
+                    northWestXDeltaGreaterSouthWestSouthSide,
+                    northWestXDeltaGreaterSouthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SW
+                );
+                TRY_DETOUR_STEP(northWestXDeltaGreaterNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    northWestXDeltaGreaterNorthEastStep,
+                    northWestXDeltaGreaterNorthEastNorthSide,
+                    northWestXDeltaGreaterNorthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NE
+                );
+                return None;
+            } else {
+                TRY_DETOUR_STEP(northWestEqualDeltasNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_STEP(northWestEqualDeltasWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    northWestEqualDeltasNorthEastStep,
+                    northWestEqualDeltasNorthEastNorthSide,
+                    northWestEqualDeltasNorthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NE
+                );
+                TRY_DETOUR_DIAGONAL_COPY(
+                    northWestEqualDeltasSouthWestStep,
+                    northWestEqualDeltasSouthWestSouthSide,
+                    northWestEqualDeltasSouthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SW
+                );
+                return None;
+            }
+            break;
+        }
+        case DIR_SOUTHWEST: {
+            i32 deltaY = grunt->EntrancePx().m_y - goalY;
+            i32 deltaX = goalX - grunt->EntrancePx().m_x;
+            if (deltaX < deltaY) {
+                TRY_DETOUR_STEP(southWestXDeltaLessSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southWestXDeltaLessSouthEastStep,
+                    southWestXDeltaLessSouthEastSouthSide,
+                    southWestXDeltaLessSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+                TRY_DETOUR_STEP(southWestXDeltaLessWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southWestXDeltaLessNorthWestStep,
+                    southWestXDeltaLessNorthWestNorthSide,
+                    southWestXDeltaLessNorthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NW
+                );
+                return None;
+            } else if (deltaX > deltaY) {
+                TRY_DETOUR_STEP(southWestXDeltaGreaterWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southWestXDeltaGreaterNorthWestStep,
+                    southWestXDeltaGreaterNorthWestNorthSide,
+                    southWestXDeltaGreaterNorthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NW
+                );
+                TRY_DETOUR_STEP(southWestXDeltaGreaterSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southWestXDeltaGreaterSouthEastStep,
+                    southWestXDeltaGreaterSouthEastSouthSide,
+                    southWestXDeltaGreaterSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+                return None;
+            } else {
+                TRY_DETOUR_STEP(southWestEqualDeltasSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                TRY_DETOUR_STEP(southWestEqualDeltasWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southWestEqualDeltasSouthEastStep,
+                    southWestEqualDeltasSouthEastSouthSide,
+                    southWestEqualDeltasSouthEastEastSide,
+                    lastX + TILE_SIZE_PX,
+                    lastY + TILE_SIZE_PX,
+                    SE
+                );
+                TRY_DETOUR_DIAGONAL_COPY(
+                    southWestEqualDeltasNorthWestStep,
+                    southWestEqualDeltasNorthWestNorthSide,
+                    southWestEqualDeltasNorthWestWestSide,
+                    lastX - TILE_SIZE_PX,
+                    lastY - TILE_SIZE_PX,
+                    NW
+                );
+            }
+            break;
+        }
+        default:
+            break;
+    }
+    return None;
+}
+
+// @early-stop
+RVA(0x00075af0, 0x111)
+CGrunt* CGruntMgr::FindGruntAtPoint(
+    i32 worldX,
+    i32 worldY,
+    i32* outPlayerIndex,
+    i32* outUnitIndex,
+    b32 requireExactPosition
+) {
+    i32 tileX = worldX >> TILE_SHIFT_PX;
+    i32 tileY = worldY >> TILE_SHIFT_PX;
+    CGruntzMapMgr* tileGrid = g_gameReg->GetMapMgr();
+    i32 packedIdentity = tileGrid->OccupantAt(tileX, tileY);
+    if (packedIdentity == -1) {
+        return NULL;
+    }
+    i32 playerIndex = GruntIdentity::UnpackPlayerIndex(packedIdentity);
+    i32 unitIndex = GruntIdentity::UnpackUnitIndex(packedIdentity);
+    CGrunt* grunt = UnitAt(playerIndex, unitIndex);
+    if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
+        return NULL;
+    }
+
+    if (requireExactPosition == false) {
+        CDynamic* object = grunt->GetSpriteObject();
+        RECT queryBounds;
+        queryBounds.top = worldY - GRUNT_BODY_HALF_PX;
+        queryBounds.bottom = worldY + GRUNT_BODY_HALF_PX;
+        queryBounds.left = worldX - GRUNT_BODY_HALF_PX;
+        queryBounds.right = worldX + GRUNT_BODY_HALF_PX;
+        i32 gruntLeft = object->m_screenX - GRUNT_BODY_HALF_PX;
+        i32 gruntTop = object->m_screenY - GRUNT_BODY_HALF_PX;
+        if (queryBounds.left > gruntLeft + GRUNT_BODY_HALF_PX * 2 || queryBounds.right < gruntLeft
+            || queryBounds.top > gruntTop + GRUNT_BODY_HALF_PX * 2
+            || queryBounds.bottom < gruntTop) {
+            return NULL;
+        }
+        *outPlayerIndex = playerIndex;
+        *outUnitIndex = unitIndex;
+        return grunt;
+    }
+    CDynamic* object = grunt->GetSpriteObject();
+    if (object->m_screenX != worldX || object->m_screenY != worldY) {
+        return NULL;
+    }
+    *outPlayerIndex = playerIndex;
+    *outUnitIndex = unitIndex;
+    return grunt;
+}
+
+RVA(0x00075c60, 0x1ba)
+CGrunt* CGruntMgr::FindGruntInArea(
+    i32 worldX,
+    i32 worldY,
+    RECT* tileExtents,
+    i32* outPlayerIndex,
+    i32* outUnitIndex,
+    RECT* collisionBounds
+) {
+    i32 tcol = worldX >> TILE_SHIFT_PX;
+    i32 trow = worldY >> TILE_SHIFT_PX;
+    RECT rc;
+    if (collisionBounds) {
+        CopyRect(&rc, collisionBounds);
+    } else {
+        SetRect(
+            &rc,
+            worldX - tileExtents->left * TILE_SIZE_PX - GRUNT_BODY_HALF_PX,
+            worldY - tileExtents->top * TILE_SIZE_PX - GRUNT_BODY_HALF_PX,
+            tileExtents->right * TILE_SIZE_PX + worldX + GRUNT_BODY_HALF_PX,
+            tileExtents->bottom * TILE_SIZE_PX + worldY + GRUNT_BODY_HALF_PX
+        );
+    }
+    i32 x = tcol - tileExtents->left - 1;
+    i32 xEnd = tileExtents->right + tcol + 1;
+
+    if (static_cast<u32>(x) <= static_cast<u32>(xEnd)) {
+        do {
+            i32 y = trow - tileExtents->top - 1;
+            i32 yEnd = tileExtents->bottom + trow + 1;
+            for (; static_cast<u32>(y) <= static_cast<u32>(yEnd); y++) {
+                if (static_cast<u32>(x) >= static_cast<u32>(g_gameReg->GetMapMgr()->GetWidth())) {
+                    continue;
+                }
+                if (static_cast<u32>(y) >= static_cast<u32>(g_gameReg->GetMapMgr()->GetHeight())) {
+                    continue;
+                }
+                i32 val = g_gameReg->GetMapMgr()->OccupantAt(x, y);
+                if (val == -1) {
+                    continue;
+                }
+                i32 playerIndex = GruntIdentity::UnpackPlayerIndex(val);
+                i32 unitIndex = GruntIdentity::UnpackUnitIndex(val);
+                CGrunt* g = UnitAt(playerIndex, unitIndex);
+                if (!g) {
+                    continue;
+                }
+                if (!g->IsEntranceCommitted()) {
+                    continue;
+                }
+                i32 sx = g->GetSpriteObject()->m_screenX - GRUNT_BODY_HALF_PX;
+                i32 sy = g->GetSpriteObject()->m_screenY - GRUNT_BODY_HALF_PX;
+                i32 sx2 = sx + GRUNT_BODY_HALF_PX * 2;
+                i32 sy2 = sy + GRUNT_BODY_HALF_PX * 2;
+                if (rc.left <= sx2 && rc.right >= sx && rc.top <= sy2 && rc.bottom >= sy) {
+                    *outPlayerIndex = playerIndex;
+                    *outUnitIndex = unitIndex;
+                    return g;
+                }
+            }
+            x++;
+        } while (static_cast<u32>(x) <= static_cast<u32>(xEnd));
+    }
+    return NULL;
+}
+
+static inline void
+RevealSpyTile(CGruntMgr* triggers, CPlay* state, i32 x, i32 y, i32 playerIndex, i32 layer) {
+    if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
+        && playerIndex == g_curPlayer) {
+        CreateLightFx(
+            triggers->m_world->ChildGroup(),
+            TileCenterPixel(x),
+            TileCenterPixel(y),
+            layer,
+            "GAME_LIGHTING_HIDDENITEM",
+            "GAME_HIDDENITEM",
+            2,
+            true
+        );
+    }
+}
+
+static inline CDynamic* LookupSpyObject(i32 objectId) {
+    CDynamic* found = NULL;
+    CDynamic* object = NULL;
+    if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(objectId, found)) {
+        object = found;
+    }
+    return object;
+}
+
+static inline void
+ShowSpyToy(CGruntMgr* triggers, CDynamic* mapped, i32 x, i32 y, i32 playerIndex, i32 layer) {
+    CInGameIcon* icon = static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
+    if (icon->GetPickupType() == PICKUP_TOYBOX) {
+        icon->SetPlayerIndex(playerIndex);
+        icon->ApplyPickupPalette();
+        if (playerIndex == g_curPlayer) {
+            CreateLightFx(
+                triggers->m_world->ChildGroup(),
+                TileCenterPixel(x),
+                TileCenterPixel(y),
+                SORTKEY_OVERLAY,
+                "GAME_LIGHTING_HIDDENITEM",
+                "GAME_HIDDENITEM",
+                2,
+                true
+            );
+            CSprite* peek = triggers->m_world->ChildGroup()->CreateSprite(
+                0,
+                TileCenterPixel(x),
+                TileCenterPixel(y),
+                layer,
+                "ToyPeek",
+                WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
+            );
+            if (peek != NULL) {
+                peek->SetSmarts(IDX(icon->GetToyType()));
+            }
+        }
+    }
+}
+
+RVA(0x00075e90, 0x1400)
+i32 CGruntMgr::GruntUsingItem(
+    i32 playerIndex,
+    i32 unitIndex,
+    i32 tileX,
+    i32 tileY,
+    i32 toolType,
+    i32 cue
+) {
+    CGrunt* unit = UnitAt(playerIndex, unitIndex);
+    CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+    CGameLevel* grid = m_world->GetLevel();
+
+    TileCollisionKind cellType = LookupTileOriginCollisionDirect(grid, tileX, tileY);
+
+    i32 px = TileCenterPixel(tileX);
+    i32 py = TileCenterPixel(tileY);
+
+    switch (toolType) {
+        case PICKUP_SHOVEL:
+            if (cue == ANIM_EVENT_NO_ANIMATION) {
+                return 1;
+            }
+            if (cue == ANIM_EVENT_EFFECT_FRAME) {
+                POINT pt;
+                SET_POINT_COMPONENTS(pt, px, py);
+                if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
+                    CreateParticlez(m_world->ChildGroup(), px, py, "LEVEL_DIRT", "GAME_DIRT");
+                }
+                return 1;
+            }
+            if (cue != ANIM_EVENT_TOOL_APPLIES) {
+                return 1;
+            }
+
+            if (cellType == TILEKIND_COVERED_POWERUP) {
+                CCoveredPowerupLogic* found =
+                    static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->FindLogic(
+                        CellKey(tileX, tileY),
+                        TRIGID_COVERED_POWERUP_26
+                    ));
+                if (found != NULL) {
+                    found->UncoverPickup(TILEKIND_COVERED_POWERUP);
+                    state->GetTileTriggers()->RemoveTrigger(found);
+                    return 1;
+                }
+                CGruntzMgr* reg = g_gameReg;
+                i32 uncovered = m_world->m_level->m_mainPlane->m_tileHandles
+                                    [m_world->m_level->m_mainPlane->m_tileRowOffsets[tileY] + tileX]
+                                + 1;
+                reg->m_world->m_level->m_mainPlane->SetCell(tileX, tileY, uncovered);
+                reg->GetMapMgr()->ComputeCellFlags(tileX, tileY, uncovered);
+                return 1;
+            }
+            if (cellType == TILEKIND_REVEALED_POWERUP) {
+                i32 recovered = m_world->m_level->m_mainPlane->m_tileHandles
+                                    [m_world->m_level->m_mainPlane->m_tileRowOffsets[tileY] + tileX]
+                                - 1;
+                SetMainPlaneTile(g_gameReg, tileX, tileY, recovered);
+                return 1;
+            }
+            return 0;
+
+        case PICKUP_GAUNTLETZ:
+            if (cue == ANIM_EVENT_NO_ANIMATION) {
+                return 1;
+            }
+            if (cue == ANIM_EVENT_EFFECT_FRAME) {
+                POINT pt;
+                SET_POINT_COMPONENTS(pt, px, py);
+                if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
+                    switch (cellType) {
+                        case TILEKIND_GAUNTLET_ROCK_A:
+                        case TILEKIND_GAUNTLET_ROCK_B:
+                        case TILEKIND_GIANT_ROCK:
+                            m_world->SoundRegistry()->PlayCue("LEVEL_GAUNTLETROCK1");
+                            return 1;
+                        case TILEKIND_GAUNTLET_BRICK_A:
+                        case TILEKIND_GAUNTLET_BRICK_B:
+                        case TILEKIND_GAUNTLET_BRICK_C:
+                            m_world->SoundRegistry()->PlayCue("GAME_GAUNTLETBRICK1");
+                            return 1;
+                    }
+                    return 0;
+                }
+                return 1;
+            }
+            if (cue != ANIM_EVENT_TOOL_APPLIES) {
+                return 1;
+            }
+
+            if (cellType == TILEKIND_GAUNTLET_ROCK_A || cellType == TILEKIND_GAUNTLET_ROCK_B) {
+                CCoveredPowerupLogic* found =
+                    static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->FindLogic(
+                        CellKey(tileX, tileY),
+                        TRIGID_COVERED_POWERUP_26
+                    ));
+                if (found != NULL) {
+                    found->UncoverPickup(cellType);
+                    state->GetTileTriggers()->RemoveTrigger(found);
+                } else if (cellType == TILEKIND_GAUNTLET_ROCK_A) {
+                    SetMainPlaneTile(g_gameReg, tileX, tileY, 0x5a);
+                } else {
+                    SetMainPlaneTile(g_gameReg, tileX, tileY, 0x5b);
+                }
+            } else if (cellType == TILEKIND_GIANT_ROCK) {
+                CGiantRockLogic* rock = state->GetTileTriggers()->GetGiantRock(tileX, tileY);
+                if (rock == NULL) {
+                    CString diag;
+                    diag.Format("No giant rock logic found at: x=%d, y=%d", px, py);
+                    g_gameReg->DisplayMessage(static_cast<const char*>(diag));
+                    g_gameReg->ReportError(
+                        IDX(TRIGERR_LOOKUP_MISS),
+                        IDX(TRIGSITE_ARRIVAL_GIANT_ROCK)
+                    );
+                    return 0;
+                }
+                rock->BreakRock();
+                state->GetTileTriggers()->RemoveTrigger(rock);
+                return 1;
+            } else if (cellType == TILEKIND_GAUNTLET_BRICK_A
+                       || cellType == TILEKIND_GAUNTLET_BRICK_B
+                       || cellType == TILEKIND_GAUNTLET_BRICK_C) {
+                CBrickzLogic* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
+                if (event->BreakTopBrick(unit) != 0) {
+                    state->GetTileTriggers()->RemoveBrickz(event);
+                }
+                return 1;
+            } else {
+                return 0;
+            }
+
+            {
+                POINT pt;
+                SET_POINT_COMPONENTS(pt, px, py);
+                if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
+                    CSprite* particle = m_world->ChildGroup()->CreateSprite(
+                        0,
+                        px,
+                        py,
+                        SORTKEY_ACTOR_BEHIND,
+                        "Particlez",
+                        WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
+                    );
+                    if (particle != NULL) {
+                        particle->SetImageSetByName("LEVEL_ROCKBREAK");
+                        particle->SetAnimationByName("LEVEL_ROCKBREAK", 0);
+                        m_world->SoundRegistry()->PlayCue("LEVEL_ROCKBREAK");
+                    }
+                }
+            }
+            return 1;
+
+        case PICKUP_GOOBER: {
+            if (cue != ANIM_EVENT_TOOL_APPLIES && cue != ANIM_EVENT_NO_ANIMATION) {
+                return 1;
+            }
+            i32 gaugePoints = 25;
+            i32 removed = 0;
+            POSITION pos = GetPuddleHeadPosition();
+            while (removed == 0 && pos != NULL) {
+                POSITION current = pos;
+                CGruntPuddle* puddle = GetNextPuddle(pos);
+                if (puddle->GetTileX() == tileX && puddle->GetTileY() == tileY) {
+                    if (cue == ANIM_EVENT_NO_ANIMATION) {
+                        puddle->m_wwdObject->Show();
+                        puddle->SetBute("B");
+                        puddle->m_placed = true;
+                        puddle->m_pending = false;
+                        puddle->SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE2", 0);
+                        return 1;
+                    }
+                    gaugePoints = puddle->m_gaugePoints;
+                    puddle->m_wwdObject->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    RemovePuddleAt(current);
+                    removed = 1;
+                }
+            }
+            if (removed != 0) {
+                if (playerIndex != g_curPlayer) {
+                    return 1;
+                }
+                static_cast<CPlay*>(g_gameReg->GetCurrentState())
+                    ->m_statusBar->AddWellGoo(gaugePoints);
+                return 1;
+            }
+            return 1;
+        }
+
+        case PICKUP_SPY: {
+            if (cue != ANIM_EVENT_TOOL_APPLIES) {
+                return 1;
+            }
+            for (i32 ring = 0, span = 1; ring < 2; ring++, span += 2) {
+                i32 firstRow = tileY - ring;
+                for (i32 col = 0; col < span + 2; col++) {
+                    i32 x = tileX - ring - 1 + col;
+                    i32 y = firstRow - 1;
+                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
+
+                    i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
+                    if (objectId != 0) {
+                        CDynamic* mapped = LookupSpyObject(objectId);
+                        if (mapped == NULL) {
+                            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
+                        } else {
+                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_GRUNT_HUD);
+                        }
+                    }
+
+                    y = tileY + ring + 1;
+                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
+
+                    objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
+                    if (objectId != 0) {
+                        CDynamic* mapped = LookupSpyObject(objectId);
+                        if (mapped == NULL) {
+                            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
+                        } else {
+                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_GRUNT_HUD);
+                        }
+                    }
+                }
+
+                for (i32 row = 0; row < span; row++) {
+                    i32 y = firstRow + row;
+                    i32 x = tileX - ring - 1;
+                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_GRUNT_HUD);
+
+                    i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
+                    if (objectId != 0) {
+                        CDynamic* mapped = LookupSpyObject(objectId);
+                        if (mapped == NULL) {
+                            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
+                        } else {
+                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_OVERLAY);
+                        }
+                    }
+
+                    x = tileX + ring + 1;
+                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
+
+                    objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
+                    if (objectId != 0) {
+                        CDynamic* mapped = LookupSpyObject(objectId);
+                        if (mapped == NULL) {
+                            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
+                        } else {
+                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_OVERLAY);
+                        }
+                    }
+                }
+            }
+            return 1;
+        }
+
+        case PICKUP_BRICK:
+            if (cue != ANIM_EVENT_TOOL_APPLIES) {
+                return 1;
+            }
+            if (cellType == TILEKIND_HIDDEN_POWERUP) {
+                BrickTileId brickTile;
+                switch (unit->m_brickPickupType) {
+                    case PICKUP_REDBRICK:
+                        brickTile = BRICKTILE_RED_1;
+                        break;
+                    case PICKUP_GOLDBRICK:
+                        brickTile = BRICKTILE_GOLD_1;
+                        break;
+                    case PICKUP_BLUEBRICK:
+                        brickTile = BRICKTILE_BLUE_1;
+                        break;
+                    case PICKUP_BLACKBRICK:
+                        brickTile = BRICKTILE_BLACK_1;
+                        break;
+                    default:
+                        brickTile = BRICKTILE_BROWN_1;
+                        break;
+                }
+                if (state->GetTileTriggers()
+                        ->AddBrickz(brickTile, tileX, tileY, CellKey(tileX, tileY), playerIndex)
+                    == NULL) {
+                    return 0;
+                }
+                unit->m_pendingTriggerPx.m_x = px;
+                unit->m_brickPickupType = PICKUP_BROWNBRICK;
+                unit->m_pendingPickupType = PICKUP_INVALID;
+                unit->m_pendingTriggerPx.m_y = py;
+                unit->m_pendingTrigger = true;
+                return 1;
+            }
+            if (cellType == TILEKIND_GAUNTLET_BRICK_A || cellType == TILEKIND_GAUNTLET_BRICK_B) {
+                CBrickzLogic* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
+                if (event->AddBrick(unit->m_brickPickupType, static_cast<PlayerSlot>(playerIndex))
+                    == 0) {
+                    return 0;
+                }
+                unit->m_brickPickupType = PICKUP_BROWNBRICK;
+                unit->m_pendingPickupType = PICKUP_INVALID;
+                if (cellType == TILEKIND_GAUNTLET_BRICK_A) {
+                    unit->m_pendingTriggerPx.Set(px, py);
+                    unit->m_pendingTrigger = true;
+                }
+                return 1;
+            }
+            return 0;
+
+        case PICKUP_TOOB: {
+            if (cue != ANIM_EVENT_TOOL_APPLIES) {
+                return 1;
+            }
+            CDynamic* sprite = unit->GetSpriteObject();
+            i32 waterX = sprite->m_screenX;
+            i32 waterY = sprite->m_screenY;
+            if (::PtInRect(g_gameReg->GetViewBounds(), waterX, waterY)) {
+                CSprite* splash = m_world->ChildGroup()->CreateSprite(
+                    0,
+                    waterX,
+                    waterY,
+                    SORTKEY_ACTOR_BEHIND,
+                    "Particlez",
+                    WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
+                );
+                if (splash != NULL) {
+                    splash->SetImageSetByName("GAME_WATER");
+                    splash->SetAnimationByName("GAME_WATER", 0);
+                    PlayRegistryCueIfElapsed(m_world->SoundRegistry(), "GAME_WATERSPLASH");
+                }
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// @early-stop
+RVA(0x00077790, 0x4f0)
+void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
+
+    BrickzCell* cell = &m_rows[y][x];
+    TileCollisionKind typeCode = LookupTileOriginCollisionDirect(m_attrMgr->GetLevel(), x, y);
+    cell->SetTileAttributes(tileId, typeCode);
+
+    for (i32 c = x - 1; c <= x + 1; c++) {
+        for (i32 r = y - 1; r <= y + 1; r++) {
+            if (r < 0 || static_cast<u32>(r) >= m_height) {
+                continue;
+            }
+            if (c <= 0 || static_cast<u32>(c) >= m_width) {
+                continue;
+            }
+            BrickzCell* nc = &m_rows[r][c];
+            i32 nf = nc->m_flags & ~IDX(CELL_FLAG_WATER_CROSSING);
+            nc->m_flags = nf;
+            if ((nf & IDX(CELL_FLAG_WATER)) == 0) {
+                continue;
+            }
+            DECLARE_BRICKZ_NEIGHBORS(nc, c, r)
+            if (BRICKZ_OPPOSITE_NEIGHBORS_OPEN) {
+                nc->m_flags = nf | IDX(CELL_FLAG_WATER_CROSSING);
+            }
+        }
+    }
+}
+
+RVA(0x00077dc0, 0x1d)
+void CLevelPlane::SetCell(i32 x, i32 y, i32 id) {
+    SET_LEVEL_PLANE_CELL(this, x, y, id);
+}
+
+RVA(0x00077df0, 0x13d)
+CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
+    CGrunt* best = NULL;
+    i32 bestDist = INT_MAX;
+    Coord lastTilePx = w->LastTilePx();
+    i32 tileX = lastTilePx.m_x >> TILE_SHIFT_PX;
+    i32 tileY = lastTilePx.m_y >> TILE_SHIFT_PX;
+    i32 i = 0;
+    CGrunt** rowPtr = m_units;
+    for (; i < PLAYER_SLOT_COUNT; i++, rowPtr += TM_UNITS_PER_PLAYER) {
+        if (i != w->GetPlayerIndex()) {
+            CGrunt** colPtr = rowPtr;
+            i32 j = TM_UNITS_PER_PLAYER;
+            do {
+                CGrunt* cell = *colPtr;
+                if (cell && cell->IsEntranceCommitted() != false
+                    && cell->GetPowerupType() != GRUNT_GHOST) {
+                    i32 dx = (cell->GetSpriteObject()->m_screenX >> TILE_SHIFT_PX) - tileX;
+                    i32 dy = (cell->GetSpriteObject()->m_screenY >> TILE_SHIFT_PX) - tileY;
+                    i32 dist = SquaredDistance(dx, dy);
+                    if (dist < bestDist) {
+                        best = cell;
+                        bestDist = dist;
+                    }
+                }
+                colPtr++;
+            } while (--j != 0);
+        }
+    }
+    RECT rc = AttackTileNeighborhood(w);
+    if (best) {
+        Coord bestPos = ScreenPosition(best->GetSpriteObject());
+        POINT pt;
+        pt.x = bestPos.m_x >> TILE_SHIFT_PX;
+        pt.y = bestPos.m_y >> TILE_SHIFT_PX;
+        if (!PtInRect(&rc, pt)) {
+            best = NULL;
+        }
+    }
+    return best;
+}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.

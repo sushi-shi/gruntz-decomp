@@ -112,12 +112,6 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "brickzcellflags"
-source = "src/Gruntz/BrickzCellFlags.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
 unit = "soundfont"
 source = "src/Gruntz/SoundFont.cpp"
 flags = "cpp-rtti"
@@ -184,18 +178,6 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntmgrgrid"
-source = "src/Gruntz/GruntMgrGrid.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "gruntmgrhittest"
-source = "src/Gruntz/GruntMgrHitTest.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
 unit = "userlogic"
 source = "src/Gruntz/UserLogic.cpp"
 flags = "cpp-rtti"
@@ -223,12 +205,6 @@ pch = "auto"
 unit = "databuffer"
 source = "src/DDrawMgr/DataBuffer.cpp"
 flags = "cpp"
-
-[[unit]]
-unit = "terraintileloader"
-source = "src/Gruntz/TerrainTileLoader.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
 
 [[unit]]
 unit = "brickzload"
@@ -1131,12 +1107,6 @@ flags = "cpp"
 [[unit]]
 unit = "statsmgr"
 source = "src/Gruntz/StatsMgr.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "goowellmgr"
-source = "src/Gruntz/GooWellMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

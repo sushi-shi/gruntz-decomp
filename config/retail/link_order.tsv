@@ -63,12 +63,7 @@
 43	grunt	0x00047a10	0x00058e65	cmdline	Gruntz	61	thunk(61),xcu:577
 44	gruntcombat	0x00059230	0x0005b803	cmdline	Gruntz	6	thunk(6),xcu:588
 45	gruntbehavior	0x0005baf0	0x0006b35a	cmdline	Gruntz	51	thunk(51),xcu:599
-46	gruntmgrgrid	0x0006b640	0x0006eb25	cmdline	Gruntz	18	thunk(18)
-47	goowellmgr	0x0006eb80	0x0006f16f	cmdline	Gruntz	1	thunk(1)
-48	gruntmgrhittest	0x0006f2f0	0x00075e1a	cmdline	Gruntz	3	thunk(3),xcu:611
-49	terraintileloader	0x00075e90	0x00077290	cmdline	Gruntz	1	thunk(1)
-50	brickzcellflags	0x00077790	0x00077f2d	cmdline	Gruntz	3	thunk(3)
-51	gruntmgr	0x00077f80	0x0007d7ca	cmdline	Gruntz	48	thunk(48)
+46	gruntmgr	0x0006b640	0x0007d7ca	cmdline	Gruntz	74	thunk(74),xcu:611
 52	gruntpuddle	0x0007d810	0x0007d835	cmdline	Gruntz	1	thunk(1)
 53	gruntindicatorlogic	0x0007db20	0x0008054e	cmdline	Gruntz	38	thunk(38),xcu:622
 54	gruntzapp	0x00080850	0x00080d95	cmdline	Gruntz	12	thunk(12),xcu:638	pool-region

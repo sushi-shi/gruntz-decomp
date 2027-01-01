@@ -88,9 +88,6 @@
 #include <stddef.h>
 #include <string.h>
 
-DATA(0x00244c54)
-i32 g_curPlayer = 0;
-
 // @early-stop
 RVA(0x000fdc00, 0x5c2)
 b32 CGruntzStatusBar::Init(CWap* world) {
