@@ -2127,7 +2127,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         }
     }
 
-    SendTeammateToSwitch(g, false, 0, 0);
+    SendTeammateToSwitch(g, false, Coord(0, 0));
     if (PathCrossesSwitch(g) != false) {
         return true;
     }
@@ -2501,14 +2501,14 @@ b32 CCompConAI::PathToNearbyUnit(CGrunt*) {
 }
 
 RVA(0x0002edb0, 0x6b4)
-b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, i32 tileX, i32 tileY) {
+b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, Coord tile) {
     if (unit->CoordsEmpty()) {
         return false;
     }
     Coord target;
     POSITION n = unit->CoordHead();
     b32 found = false;
-    if (useGivenTile == false) {
+    if (!useGivenTile) {
 
         while (n != NULL) {
             Coord* c = unit->GetNextCoord(n);
@@ -2522,96 +2522,87 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, i32 tileX, 
             }
         }
 
-        if (found != false) {
+        if (found) {
             if (unit->GetAiState() == AISTATE_RETURN) {
                 return true;
             }
         }
-        if (found != false) {
-            if (IsCoordOccupied(unit, target.m_x, target.m_y) != false) {
+        if (found) {
+            if (IsCoordOccupied(unit, target.m_x, target.m_y)) {
 
                 unit->RecycleCoords();
                 unit->SetAiState(AISTATE_SEEK);
                 return true;
             }
         }
-        if (found != false && PathCrossesSwitch(unit) != false) {
+        if (found && PathCrossesSwitch(unit)) {
 
             if (!unit->CoordsEmpty()) {
                 POSITION p = unit->CoordHead();
-                Coord* c = unit->GetCoordAt(p);
-                CMapMgr* b = m_mapMgr;
-                i32 word = b->CellFlagsAt(c->m_x, c->m_y);
+                Coord c = *unit->GetCoordAt(p);
+                i32 word = m_mapMgr->CellFlagsAt(c.m_x, c.m_y);
                 if (!(word & BRICKZ_CELL_OCCUPIED)) {
                     return true;
                 }
             }
         }
     } else {
-        target.Set(tileX, tileY);
         found = true;
+        target = tile;
     }
-    if (found == false) {
+    if (!found) {
         return false;
     }
-    if (IsCoordOccupied(unit, target.m_x, target.m_y) != false) {
+    if (IsCoordOccupied(unit, target.m_x, target.m_y)) {
         return false;
     }
 
     i32 r = GetRandom(TM_UNITS_PER_PLAYER - 1);
     for (i32 scanned = 0; scanned < TM_UNITS_PER_PLAYER; scanned++) {
         CGrunt* cand = m_gruntMgr->UnitAt(m_playerIndex, r);
-        if (cand != NULL) {
-            if (IsGruntAtSavedScreenPos(cand) && cand->IsEntranceCommitted() != false
-                && cand->IsDeathAnimationStarted() == false && cand->IsBusy() == false
-                && cand->IsInCombat() == false) {
-                if (!cand->IsAnimationAct("I") && !cand->IsAnimationAct("G")
-                    && !cand->IsAnimationAct("L") && !cand->IsAnimationAct("P")
-                    && !cand->IsAnimationAct("J") && !cand->IsAnimationAct("C")
-                    && !cand->IsAnimationAct("R") && cand != unit
-                    && cand->GetAiState() != AISTATE_RETURN
-                    && cand->GetAiState() != AISTATE_RETREAT) {
-                    i32 dx = abs(cand->GetScreenTileX() - unit->GetScreenTileX());
-                    i32 dy = abs(cand->GetScreenTileY() - unit->GetScreenTileY());
-                    if (SquaredDistance(dx, dy) <= 400) {
+        if (CanIssueAiOrders(cand) && cand != unit && cand->GetAiState() != AISTATE_RETURN
+            && cand->GetAiState() != AISTATE_RETREAT) {
+            i32 dx = abs(ScreenTile(cand).m_x - ScreenTile(unit).m_x);
+            i32 dy = abs(ScreenTile(cand).m_y - ScreenTile(unit).m_y);
+            if (SquaredDistance(dx, dy) <= 400) {
 
-                        i32 flags = BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER;
-                        PickupType entranceReason = unit->GetActivePickupType();
-                        if (unit->ResolveEquippedToolType(entranceReason) == PICKUP_WINGZ) {
-                            flags = BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER_WINGZ;
-                        }
-                        if (unit->ResolveEquippedToolType(entranceReason) == PICKUP_TOOB) {
-                            flags |= BATTLEZ_ROUTE_TOOB_TRAVERSAL;
-                        }
-                        CPtrList list(10);
-                        Coord oc;
-                        cand->GetScreenTile(&oc);
-                        if (m_mapMgr->FindPathWithEndpointOverrides(
-                                oc.m_x,
-                                oc.m_y,
-                                target.m_x,
-                                target.m_y,
-                                &list,
-                                1,
-                                BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE),
-                                flags
-                            )
-                            != 0) {
-                            if (list.GetHeadPosition() != NULL) {
-                                RECYCLE_HEAD_COORD(list)
-                            }
-                            if (list.GetHeadPosition() != NULL) {
-                                unit->RecycleCoords();
-                                cand->RecycleCoords();
-                                cand->AppendCoords(list);
-                                unit->SetAiState(AISTATE_SEEK);
-                                cand->SetAiState(AISTATE_RETREAT);
-                            }
-                            return true;
-                        }
-                        return false;
-                    }
+                i32 flags = BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER;
+                PickupType entranceReason = unit->GetActivePickupType();
+                if (unit->ResolveEquippedToolType(entranceReason) == PICKUP_WINGZ) {
+                    flags = BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER_WINGZ;
                 }
+                if (unit->ResolveEquippedToolType(entranceReason) == PICKUP_TOOB) {
+                    flags |= BATTLEZ_ROUTE_TOOB_TRAVERSAL;
+                }
+                CPtrList list(10);
+                Coord oc = cand->GetScreenTile();
+                if (m_mapMgr->FindPathWithEndpointOverrides(
+                        oc.m_x,
+                        oc.m_y,
+                        target.m_x,
+                        target.m_y,
+                        &list,
+                        1,
+                        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE),
+                        flags
+                    )
+                    != 0) {
+                    if (!list.IsEmpty()) {
+                        RECYCLE_HEAD_COORD(list)
+                        if (!list.IsEmpty()) {
+                            unit->RecycleCoords();
+                            cand->RecycleCoords();
+                            POSITION step = list.GetHeadPosition();
+                            while (step != NULL) {
+                                cand->AddTailCoord(static_cast<Coord*>(list.GetNext(step)));
+                            }
+                            unit->SetAiState(AISTATE_SEEK);
+                            cand->SetAiState(AISTATE_RETREAT);
+                        }
+                    }
+                    return true;
+                }
+                return false;
             }
         }
         r = (r + 1) % TM_UNITS_PER_PLAYER;
@@ -3188,7 +3179,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, Coord tile) {
             }
         }
     } else {
-        SendTeammateToSwitch(unit, true, best.m_x, best.m_y);
+        SendTeammateToSwitch(unit, true, best);
     }
     return false;
 }

@@ -1,10 +1,59 @@
 #ifndef GRUNTZ_GRUNTZ_BATTLEZGRUNTINLINE_H
 #define GRUNTZ_GRUNTZ_BATTLEZGRUNTINLINE_H
 
+#include <rva.h>
+
+#include <Gruntz/CompConAI.h>
 #include <Gruntz/Grunt.h>
+#include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/TypeKeyColl.h>
 
 static inline bool BattlezActDiffersFromIGLPJCR(CGrunt* unit) {
+    if (unit->IsAnimationAct("I")) {
+        return false;
+    }
+    if (unit->IsAnimationAct("G")) {
+        return false;
+    }
+    if (unit->IsAnimationAct("L")) {
+        return false;
+    }
+    if (unit->IsAnimationAct("P")) {
+        return false;
+    }
+    if (unit->IsAnimationAct("J")) {
+        return false;
+    }
+    if (unit->IsAnimationAct("C")) {
+        return false;
+    }
+    if (unit->IsAnimationAct("R")) {
+        return false;
+    }
+    return true;
+}
+
+RVA(0x00034460, 0x3fc)
+inline b32 CCompConAI::CanIssueAiOrders(CGrunt* unit) {
+    if (unit == NULL) {
+        return false;
+    }
+    if (!IsGruntAtSavedScreenPos(unit)) {
+        return false;
+    }
+    if (unit->IsEntranceCommitted() == false) {
+        return false;
+    }
+    if (unit->IsDeathAnimationStarted() != false) {
+        return false;
+    }
+    if (unit->IsBusy() != false) {
+        return false;
+    }
+    if (unit->IsInCombat() != false) {
+        return false;
+    }
+
     if (unit->IsAnimationAct("I")) {
         return false;
     }

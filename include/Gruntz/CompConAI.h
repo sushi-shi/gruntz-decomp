@@ -67,7 +67,7 @@ public:
 
     void ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupied);
     static void SetClaimTarget(POINT cell);
-    b32 SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, i32 tileX, i32 tileY);
+    b32 SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, Coord tile);
     b32 RouteToLinkedSwitch(CGrunt* unit, Coord tile);
     CGrunt* PickRandomIdleUnit(i32 unused);
     b32 AcceptAlways(CGrunt* unit);
