@@ -4,34 +4,25 @@
 #include <Gruntz/Resolution.h>
 #include <Ints.h>
 
-extern b32 g_unusedMusicEnabledSnapshot;
-extern i32 s_nOrgScrollSpeed;
-extern i32 s_nOrgSoundVolume;
-extern b32 s_bOrgEasy;
-extern b32 s_bOrgSound;
-extern i32 s_nOrgVoiceVolume;
-extern Resolution s_nOrgRes;
-extern i32 s_nOrgMusicVolume;
-extern b32 s_bOrgMusic;
-extern b32 s_bOrgVoice;
+BOOL CALLBACK Config_AudioDlg(HWND, UINT, WPARAM, LPARAM);
 
-void LoadGameOptionsToDialog(HWND hDlg);
-void ReadMenuOptionsDialog(HWND hDlg);
-void OnToggleMusicOption(HWND hDlg);
-void OnToggleVoiceOption(HWND hDlg);
-void OnToggleSpeechOption(HWND hDlg);
-void OnToggleEasyModeOption(HWND hDlg);
-void OnToggleCk5Option(HWND hDlg);
-void LoadVideoResolutionConfig(HWND hDlg, i32 nIDCombo, Resolution nSel);
-void SaveVideoResolutionConfig(HWND hDlg, HWND hCombo, i32 code, i32 pos);
-void ScrollDialog(HWND hDlg, HWND hCtrl, i32 code, i32 pos);
+void Audio_FillDialog(HWND hDlg);
+void Audio_ReadDialog(HWND hDlg);
+void Audio_RestoreSettings();
+void Audio_UpdateSoundControls(HWND hDlg);
+void Audio_UpdateVoiceControls(HWND hDlg);
+void Audio_UpdateMusicControls(HWND hDlg);
+void Audio_UpdateResControls(HWND hDlg);
+void Audio_UpdateDifficultyControls(HWND hDlg);
 
-void ApplyGameOptions();
-void DialogInit(HWND hDlg);
-void SaveVideoCheckboxes(HWND hDlg);
+void SetScrollBarPos(HWND hDlg, u32 id, i32 pos);
+i32 GetScrollBarPos(HWND hDlg, u32 id);
+void InitSlider(HWND hDlg, u32 id, i32 pos);
+void UpdateSlider(HWND hDlg, HWND hSlider, i32 code, i32 pos);
+void InitScrollBar(HWND hDlg, u32 id, i32 pos, i32 max);
+void UpdateScrollBar(HWND hDlg, HWND hCtrl, i32 code, i32 pos);
 
-BOOL CALLBACK GameOptionsDlgProc(HWND, UINT, WPARAM, LPARAM);
-void ConfigureDialogScrollBar(HWND hDlg, i32 id, i32 pos, i32 max);
-i32 GetDialogScrollPosition(HWND hDlg, i32 id);
+void Display_FillDialog(HWND hDlg);
+void Display_ReadDialog(HWND hDlg);
 
 #endif // GRUNTZ_GRUNTZ_VIDEOCONFIG_H_H

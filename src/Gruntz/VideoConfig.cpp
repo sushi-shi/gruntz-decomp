@@ -19,8 +19,6 @@
 #include <Gruntz/SoundState.h>
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/State.h>
-#include <Gruntz/Wnd.h>
-#include <MsgParam.h>
 #include <NetMgr/NetMgr.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
@@ -28,50 +26,61 @@
 
 #include <string.h>
 
-typedef enum VideoConfigDlgId {
+typedef enum ConfigAudioDlgId {
+    IDC_EASY_MODE = 0x455,
+    IDC_SOUND = 0x46d,
+    IDC_SOUND_VOLUME = 0x470,
+    IDC_MUSIC = 0x471,
+    IDC_MUSIC_VOLUME = 0x472,
+    IDC_VOICE = 0x475,
+    IDC_VOICE_VOLUME = 0x476,
+    IDC_SCROLL_SPEED = 0x478,
+    IDC_RESOLUTION = 0x52c,
     IDC_RESCAPTION = 0x52d,
-} VideoConfigDlgId;
+} ConfigAudioDlgId;
+
+static const i32 s_scrollPage = 10;
 
 DATA(0x0020ccc4)
-Resolution g_videoResolutionMode = RES_640X480;
+Resolution g_resolution = RES_640X480;
 
 DATA(0x0022bd64)
-b32 g_unusedMusicEnabledSnapshot = false;
+b32 s_nOrgMidiPlaying;
 DATA(0x0022bd68)
-i32 s_nOrgScrollSpeed = 0;
+i32 s_nOrgScrollSpeed;
 DATA(0x0022bd6c)
-i32 s_nOrgSoundVolume = 0;
+i32 s_nOrgSoundVolume;
 DATA(0x0022bd70)
-b32 s_bOrgEasy = false;
+b32 s_bOrgEasy;
 DATA(0x0022bd84)
-b32 s_bOrgSound = false;
+b32 s_bOrgSound;
 DATA(0x0022bdc4)
-i32 s_nOrgVoiceVolume = 0;
+i32 s_nOrgVoiceVolume;
 DATA(0x0022bdc8)
-Resolution s_nOrgRes = RES_UNSET;
+Resolution s_nOrgRes;
 DATA(0x0022bdcc)
-i32 s_nOrgMusicVolume = 0;
+i32 s_nOrgMusicVolume;
 DATA(0x0022bdd0)
-b32 s_bOrgMusic = false;
+b32 s_bOrgMusic;
 DATA(0x0022bdd4)
-b32 s_bOrgVoice = false;
+b32 s_bOrgVoice;
 
 DATA(0x0022bdd8)
-HWND g_optHwndMusic = NULL;
+HWND g_hwndSound = NULL;
 DATA(0x0022bddc)
-HWND g_optHwndVoice = NULL;
+HWND g_hwndVoice = NULL;
 DATA(0x0022bde0)
-HWND g_optHwndSpeech = NULL;
+HWND g_hwndMusic = NULL;
 DATA(0x0022bde4)
-HWND g_optHwndEasy = NULL;
+HWND g_hwndEasyMode = NULL;
 DATA(0x0022bde8)
-HWND g_optHwndResSlider = NULL;
+HWND g_hwndResolution = NULL;
 DATA(0x0022bdec)
-HWND g_optHwndMidiVolume = NULL;
+HWND g_hwndMusicVolume = NULL;
 DATA(0x0022bdf0)
-HWND g_optHwndSoundVolume = NULL;
+HWND g_hwndSoundVolume = NULL;
 DATA(0x0022bdf4)
-HWND g_optHwndVoiceVolume = NULL;
+HWND g_hwndVoiceVolume = NULL;
 
 RVA(0x000363a0, 0x41)
 i32 GetResolution() {
@@ -87,21 +96,18 @@ i32 GetResolution() {
 }
 
 RVA(0x00036410, 0x366)
-BOOL CALLBACK GameOptionsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK Config_AudioDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     NetLobby::g_curDlg = hDlg;
 
     switch (msg) {
         case WM_HSCROLL: {
-            i32 code = static_cast<i32>(LOWORD(wParam));
-            i32 pos = static_cast<i32>(HIWORD(wParam));
-
-            MsgParam from;
-            from.m_lparam = lParam;
-            HWND bar = from.m_hwnd;
-            if (bar == g_optHwndResSlider) {
-                SaveVideoResolutionConfig(hDlg, bar, code, pos);
+            i32 code = LOWORD(wParam);
+            i32 pos = HIWORD(wParam);
+            HWND hCtrl = reinterpret_cast<HWND>(lParam);
+            if (hCtrl == g_hwndResolution) {
+                UpdateSlider(hDlg, hCtrl, code, pos);
             } else {
-                ScrollDialog(hDlg, bar, code, pos);
+                UpdateScrollBar(hDlg, hCtrl, code, pos);
             }
             return true;
         }
@@ -110,29 +116,29 @@ BOOL CALLBACK GameOptionsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
             switch (wParam) {
                 case IDCANCEL:
                     if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
-                        (static_cast<CMulti*>(g_gameReg->GetCurrentState()))
+                        static_cast<CMulti*>(g_gameReg->GetCurrentState())
                             ->AnnounceOptionsClosed();
                     }
-                    ApplyGameOptions();
+                    Audio_RestoreSettings();
                     EndDialog(hDlg, 0);
                     return true;
                 case IDOK: {
                     if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
-                        (static_cast<CMulti*>(g_gameReg->GetCurrentState()))
+                        static_cast<CMulti*>(g_gameReg->GetCurrentState())
                             ->AnnounceOptionsClosed();
                     }
-                    ReadMenuOptionsDialog(hDlg);
+                    Audio_ReadDialog(hDlg);
                     EndDialog(hDlg, 1);
                     i32 w, h;
-                    if (g_videoResolutionMode == RES_1024X768) {
+                    if (g_resolution == RES_1024X768) {
                         w = DISPLAY_WIDTH_1024;
                         h = DISPLAY_HEIGHT_768;
-                    } else if (g_videoResolutionMode == RES_800X600) {
+                    } else if (g_resolution == RES_800X600) {
                         w = DISPLAY_WIDTH_800;
                         h = DISPLAY_HEIGHT_600;
                     } else {
-                        w = SCREEN_W_PX;
-                        h = SCREEN_H_PX;
+                        w = DISPLAY_WIDTH_640;
+                        h = DISPLAY_HEIGHT_480;
                     }
                     CGruntzMgr* reg = g_gameReg;
                     SET_SIZE_COMPONENTS(reg->m_savedModeSize, w, h);
@@ -144,68 +150,66 @@ BOOL CALLBACK GameOptionsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
             }
 
             {
-                MsgParam from;
-                from.m_lparam = lParam;
-                HWND ctrl = from.m_hwnd;
-                if (g_optHwndMusic != NULL && ctrl == g_optHwndMusic) {
-                    OnToggleMusicOption(hDlg);
+                HWND hCtrl = reinterpret_cast<HWND>(lParam);
+                if (g_hwndSound != NULL && hCtrl == g_hwndSound) {
+                    Audio_UpdateSoundControls(hDlg);
                     return false;
                 }
-                if (g_optHwndVoice != NULL && ctrl == g_optHwndVoice) {
-                    OnToggleVoiceOption(hDlg);
+                if (g_hwndVoice != NULL && hCtrl == g_hwndVoice) {
+                    Audio_UpdateVoiceControls(hDlg);
                     return false;
                 }
-                if (g_optHwndSpeech != NULL && ctrl == g_optHwndSpeech) {
-                    OnToggleSpeechOption(hDlg);
+                if (g_hwndMusic != NULL && hCtrl == g_hwndMusic) {
+                    Audio_UpdateMusicControls(hDlg);
                     return false;
                 }
-                if (g_optHwndEasy != NULL && ctrl == g_optHwndEasy) {
-                    OnToggleEasyModeOption(hDlg);
+                if (g_hwndEasyMode != NULL && hCtrl == g_hwndEasyMode) {
+                    Audio_UpdateDifficultyControls(hDlg);
                     return false;
                 }
 
-                if (g_optHwndResSlider != NULL && ctrl == g_optHwndResSlider) {
-                    OnToggleCk5Option(hDlg);
+                if (g_hwndResolution != NULL && hCtrl == g_hwndResolution) {
+                    Audio_UpdateResControls(hDlg);
                 }
             }
 
             break;
 
         case WM_INITDIALOG: {
-            LoadGameOptionsToDialog(hDlg);
-            g_optHwndMusic = GetDlgItem(hDlg, 0x46d);
-            g_optHwndVoice = GetDlgItem(hDlg, 0x475);
-            g_optHwndSpeech = GetDlgItem(hDlg, 0x471);
-            g_optHwndEasy = GetDlgItem(hDlg, 0x455);
-            g_optHwndResSlider = GetDlgItem(hDlg, 0x52c);
-            g_optHwndMidiVolume = GetDlgItem(hDlg, 0x472);
-            g_optHwndSoundVolume = GetDlgItem(hDlg, 0x470);
-            g_optHwndVoiceVolume = GetDlgItem(hDlg, 0x476);
+            Audio_FillDialog(hDlg);
+            g_hwndSound = GetDlgItem(hDlg, IDC_SOUND);
+            g_hwndVoice = GetDlgItem(hDlg, IDC_VOICE);
+            g_hwndMusic = GetDlgItem(hDlg, IDC_MUSIC);
+            g_hwndEasyMode = GetDlgItem(hDlg, IDC_EASY_MODE);
+            g_hwndResolution = GetDlgItem(hDlg, IDC_RESOLUTION);
+            g_hwndMusicVolume = GetDlgItem(hDlg, IDC_MUSIC_VOLUME);
+            g_hwndSoundVolume = GetDlgItem(hDlg, IDC_SOUND_VOLUME);
+            g_hwndVoiceVolume = GetDlgItem(hDlg, IDC_VOICE_VOLUME);
 
             if (g_gameReg->GetCurrentState()->GetType() != GAMESTATE_PLAY) {
                 if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
-                    (static_cast<CMulti*>(g_gameReg->GetCurrentState()))->SendPause();
+                    static_cast<CMulti*>(g_gameReg->GetCurrentState())->SendPause();
                 } else {
-                    EnableWindow(g_optHwndEasy, g_cdPromptResult == false);
+                    EnableWindow(g_hwndEasyMode, g_cdPromptResult == false);
                 }
             }
             if (g_disableAudio) {
-                EnableWindow(g_optHwndMusic, false);
-                EnableWindow(g_optHwndSoundVolume, false);
-                EnableWindow(g_optHwndVoice, false);
-                EnableWindow(g_optHwndVoiceVolume, false);
-                EnableWindow(g_optHwndSpeech, false);
-                EnableWindow(g_optHwndMidiVolume, false);
+                EnableWindow(g_hwndSound, false);
+                EnableWindow(g_hwndSoundVolume, false);
+                EnableWindow(g_hwndVoice, false);
+                EnableWindow(g_hwndVoiceVolume, false);
+                EnableWindow(g_hwndMusic, false);
+                EnableWindow(g_hwndMusicVolume, false);
             }
             if (g_disableSound) {
-                EnableWindow(g_optHwndMusic, false);
-                EnableWindow(g_optHwndSoundVolume, false);
-                EnableWindow(g_optHwndVoice, false);
-                EnableWindow(g_optHwndVoiceVolume, false);
+                EnableWindow(g_hwndSound, false);
+                EnableWindow(g_hwndSoundVolume, false);
+                EnableWindow(g_hwndVoice, false);
+                EnableWindow(g_hwndVoiceVolume, false);
             }
             if (g_disableMusic != false || g_gameReg->GetMidiManager()->m_midiAvailable == false) {
-                EnableWindow(g_optHwndSpeech, false);
-                EnableWindow(g_optHwndMidiVolume, false);
+                EnableWindow(g_hwndMusic, false);
+                EnableWindow(g_hwndMusicVolume, false);
             }
             return true;
         }
@@ -214,7 +218,7 @@ BOOL CALLBACK GameOptionsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
 }
 
 RVA(0x00036860, 0x16f)
-void LoadGameOptionsToDialog(HWND hDlg) {
+void Audio_FillDialog(HWND hDlg) {
     if (g_gameReg == NULL) {
         return;
     }
@@ -226,75 +230,72 @@ void LoadGameOptionsToDialog(HWND hDlg) {
     s_nOrgMusicVolume = g_gameReg->GetMidiManager()->GetMasterVolume();
     s_bOrgMusic = g_gameReg->IsMusicEnabled();
     s_nOrgScrollSpeed = g_gameReg->GetScrollSpeed();
-    g_unusedMusicEnabledSnapshot = g_gameReg->IsMusicEnabled();
+    s_nOrgMidiPlaying = g_gameReg->IsMusicEnabled();
     s_nOrgRes = static_cast<Resolution>(GetResolution());
-    g_videoResolutionMode = static_cast<Resolution>(GetResolution());
+    g_resolution = static_cast<Resolution>(GetResolution());
 
-    CheckDlgButton(hDlg, 0x455, g_gameReg->GetEasyMode());
-    LoadVideoResolutionConfig(hDlg, 0x52c, g_videoResolutionMode);
-    CheckDlgButton(hDlg, 0x46d, g_gameReg->IsSoundEnabled());
-    ConfigureDialogScrollBar(hDlg, 0x470, g_gameReg->GetSoundVolume(), 0x50);
-    CheckDlgButton(hDlg, 0x475, g_gameReg->IsVoiceEnabled());
-    ConfigureDialogScrollBar(hDlg, 0x476, g_gameReg->GetVoiceVolume(), 0x50);
-    CheckDlgButton(hDlg, 0x471, g_gameReg->IsMusicEnabled());
-    ConfigureDialogScrollBar(hDlg, 0x472, g_gameReg->GetMidiManager()->GetMasterVolume(), 0x64);
-    ConfigureDialogScrollBar(hDlg, 0x478, g_gameReg->GetScrollSpeed(), 0x64);
+    CheckDlgButton(hDlg, IDC_EASY_MODE, g_gameReg->GetEasyMode());
+    InitSlider(hDlg, IDC_RESOLUTION, IDX(g_resolution));
+    CheckDlgButton(hDlg, IDC_SOUND, g_gameReg->IsSoundEnabled());
+    InitScrollBar(hDlg, IDC_SOUND_VOLUME, g_gameReg->GetSoundVolume(), 80);
+    CheckDlgButton(hDlg, IDC_VOICE, g_gameReg->IsVoiceEnabled());
+    InitScrollBar(hDlg, IDC_VOICE_VOLUME, g_gameReg->GetVoiceVolume(), 80);
+    CheckDlgButton(hDlg, IDC_MUSIC, g_gameReg->IsMusicEnabled());
+    InitScrollBar(hDlg, IDC_MUSIC_VOLUME, g_gameReg->GetMidiManager()->GetMasterVolume(), 100);
+    InitScrollBar(hDlg, IDC_SCROLL_SPEED, g_gameReg->GetScrollSpeed(), 100);
 }
 
 RVA(0x00036a30, 0x14e)
-void ReadMenuOptionsDialog(HWND hDlg) {
+void Audio_ReadDialog(HWND hDlg) {
     if (g_gameReg == NULL) {
         return;
     }
-    g_gameReg->SetEasyMode(IsDlgButtonChecked(hDlg, 0x455));
-    i32 resIndex = GetDialogScrollPosition(hDlg, 0x52c);
-    if (resIndex >= IDX(RES_UNSET) && resIndex <= 100) {
-        g_videoResolutionMode = static_cast<Resolution>(resIndex);
+    g_gameReg->SetEasyMode(IsDlgButtonChecked(hDlg, IDC_EASY_MODE));
+    i32 resolution = GetScrollBarPos(hDlg, IDC_RESOLUTION);
+    if (resolution >= IDX(RES_UNSET) && resolution <= 100) {
+        g_resolution = static_cast<Resolution>(resolution);
     }
     if (g_disableAudio == false) {
         if (g_disableSound == false) {
-            g_gameReg->SetSound(IsDlgButtonChecked(hDlg, 0x46d));
-            i32 mv = GetDialogScrollPosition(hDlg, 0x470);
-            if (mv >= 0 && mv <= 100) {
-                g_gameReg->SetSoundVolume(mv);
+            g_gameReg->SetSound(IsDlgButtonChecked(hDlg, IDC_SOUND));
+            i32 volume = GetScrollBarPos(hDlg, IDC_SOUND_VOLUME);
+            if (volume >= 0 && volume <= 100) {
+                g_gameReg->SetSoundVolume(volume);
             }
-            g_gameReg->SetVoiceEnabled(IsDlgButtonChecked(hDlg, 0x475));
-            i32 sv = GetDialogScrollPosition(hDlg, 0x476);
-            if (sv >= 0 && sv <= 100) {
-                g_gameReg->SetVoiceVolume(sv);
+            g_gameReg->SetVoiceEnabled(IsDlgButtonChecked(hDlg, IDC_VOICE));
+            volume = GetScrollBarPos(hDlg, IDC_VOICE_VOLUME);
+            if (volume >= 0 && volume <= 100) {
+                g_gameReg->SetVoiceVolume(volume);
             }
         }
         if (g_disableAudio == false && g_disableMusic == false
             && g_gameReg->GetMidiManager()->m_midiAvailable != false) {
-            g_gameReg->SetMusic(IsDlgButtonChecked(hDlg, 0x471));
-            i32 pv = GetDialogScrollPosition(hDlg, 0x472);
-            if (pv >= 0 && pv <= 100) {
-                g_gameReg->GetMidiManager()->SetMasterVolume(pv);
+            g_gameReg->SetMusic(IsDlgButtonChecked(hDlg, IDC_MUSIC));
+            i32 volume = GetScrollBarPos(hDlg, IDC_MUSIC_VOLUME);
+            if (volume >= 0 && volume <= 100) {
+                g_gameReg->GetMidiManager()->SetMasterVolume(volume);
             }
         }
     }
-    i32 qv = GetDialogScrollPosition(hDlg, 0x478);
-    if (qv >= 0 && qv <= 100) {
-        g_gameReg->SetScrollSpeed(qv);
+    i32 speed = GetScrollBarPos(hDlg, IDC_SCROLL_SPEED);
+    if (speed >= 0 && speed <= 100) {
+        g_gameReg->SetScrollSpeed(speed);
     }
 }
 
 RVA(0x00036be0, 0xd3)
-void ApplyGameOptions() {
+void Audio_RestoreSettings() {
     if (g_gameReg == NULL) {
         return;
     }
-    b32 easyMode = s_bOrgEasy;
-    g_gameReg->m_isEasyMode = easyMode;
-    g_videoResolutionMode = s_nOrgRes;
+    g_gameReg->SetEasyMode(s_bOrgEasy);
+    g_resolution = s_nOrgRes;
     if (g_disableAudio == false) {
         if (g_disableSound == false) {
             g_gameReg->SetSound(s_bOrgSound);
             g_gameReg->SetSoundVolume(s_nOrgSoundVolume);
-            b32 voiceEnabled = s_bOrgVoice;
-            g_gameReg->m_isVoiceEnabled = voiceEnabled;
-            i32 voiceVolume = s_nOrgVoiceVolume;
-            g_gameReg->SetVoiceVolume(voiceVolume);
+            g_gameReg->SetVoiceEnabled(s_bOrgVoice);
+            g_gameReg->SetVoiceVolume(s_nOrgVoiceVolume);
         }
         if (g_disableAudio == false && g_disableMusic == false
             && g_gameReg->GetMidiManager()->m_midiAvailable != false) {
@@ -306,46 +307,46 @@ void ApplyGameOptions() {
 }
 
 RVA(0x00036d00, 0x40)
-void OnToggleMusicOption(HWND hWnd) {
+void Audio_UpdateSoundControls(HWND hDlg) {
     if (g_gameReg) {
-        i32 state = IsDlgButtonChecked(hWnd, 0x46d);
-        g_gameReg->SetSound(state);
-        EnableWindow(GetDlgItem(hWnd, 0x470), state);
+        b32 enabled = IsDlgButtonChecked(hDlg, IDC_SOUND);
+        g_gameReg->SetSound(enabled);
+        EnableWindow(GetDlgItem(hDlg, IDC_SOUND_VOLUME), enabled);
     }
 }
 
 RVA(0x00036d50, 0x3c)
-void OnToggleVoiceOption(HWND hWnd) {
+void Audio_UpdateVoiceControls(HWND hDlg) {
     if (g_gameReg) {
-        i32 checked = IsDlgButtonChecked(hWnd, 0x475);
-        g_gameReg->SetVoiceEnabled(checked);
-        EnableWindow(GetDlgItem(hWnd, 0x476), checked);
+        b32 enabled = IsDlgButtonChecked(hDlg, IDC_VOICE);
+        g_gameReg->SetVoiceEnabled(enabled);
+        EnableWindow(GetDlgItem(hDlg, IDC_VOICE_VOLUME), enabled);
     }
 }
 
 RVA(0x00036da0, 0x40)
-void OnToggleSpeechOption(HWND hWnd) {
+void Audio_UpdateMusicControls(HWND hDlg) {
     if (g_gameReg) {
-        i32 state = IsDlgButtonChecked(hWnd, 0x471);
-        g_gameReg->SetMusic(state);
-        EnableWindow(GetDlgItem(hWnd, 0x472), state);
+        b32 enabled = IsDlgButtonChecked(hDlg, IDC_MUSIC);
+        g_gameReg->SetMusic(enabled);
+        EnableWindow(GetDlgItem(hDlg, IDC_MUSIC_VOLUME), enabled);
     }
 }
 
 RVA(0x00036df0, 0x1)
-void OnToggleCk5Option(HWND__*) {}
+void Audio_UpdateResControls(HWND hDlg) {}
 
 RVA(0x00036e10, 0x26)
-void OnToggleEasyModeOption(HWND hWnd) {
+void Audio_UpdateDifficultyControls(HWND hDlg) {
     if (g_gameReg) {
-        g_gameReg->SetEasyMode(IsDlgButtonChecked(hWnd, 0x455));
+        g_gameReg->SetEasyMode(IsDlgButtonChecked(hDlg, IDC_EASY_MODE));
     }
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00036e50, 0x43)
-void SetDialogScrollPosition(HWND hDlg, i32 id, i32 pos) {
+void SetScrollBarPos(HWND hDlg, u32 id, i32 pos) {
     HWND h = GetDlgItem(hDlg, id);
     if (h) {
         SCROLLINFO si;
@@ -357,7 +358,7 @@ void SetDialogScrollPosition(HWND hDlg, i32 id, i32 pos) {
 }
 
 RVA(0x00036ec0, 0x41)
-i32 GetDialogScrollPosition(HWND hDlg, i32 id) {
+i32 GetScrollBarPos(HWND hDlg, u32 id) {
     HWND h = GetDlgItem(hDlg, id);
     if (!h) {
         return 0;
@@ -369,64 +370,51 @@ i32 GetDialogScrollPosition(HWND hDlg, i32 id) {
     return si.nPos;
 }
 
-RVA(0x00036f30, 0x114)
-void LoadVideoResolutionConfig(HWND hDlg, i32 nIDCombo, Resolution nSel) {
-    if (hDlg) {
-        HWND hCombo = GetDlgItem(hDlg, nIDCombo);
-        if (hCombo) {
-            CSliderCtrl* pCtrl = static_cast<CSliderCtrl*>(CWnd::FromHandle(hCombo));
-            if (pCtrl) {
-                pCtrl->SetRange(IDX(RES_640X480), IDX(RES_1024X768), true);
-                pCtrl->SetPos(IDX(nSel));
+static inline void UpdateResCaption(HWND hDlg) {
+    HWND hCaption = GetDlgItem(hDlg, IDC_RESCAPTION);
+    if (hCaption) {
+        char szCaption[64] = "Video Resolution ";
+        switch (g_resolution) {
+            case RES_640X480:
+                strcat(szCaption, "(640x480)");
+                break;
+            case RES_800X600:
+                strcat(szCaption, "(800x600)");
+                break;
+            case RES_1024X768:
+                strcat(szCaption, "(1024x768)");
+                break;
+        }
+        SetWindowTextA(hCaption, szCaption);
+    }
+}
 
-                HWND hCaption = GetDlgItem(hDlg, IDC_RESCAPTION);
-                if (hCaption) {
-                    char szCaption[64] = "Video Resolution ";
-                    switch (g_videoResolutionMode) {
-                        case RES_640X480:
-                            strcat(szCaption, "(640x480)");
-                            break;
-                        case RES_800X600:
-                            strcat(szCaption, "(800x600)");
-                            break;
-                        case RES_1024X768:
-                            strcat(szCaption, "(1024x768)");
-                            break;
-                    }
-                    SetWindowTextA(hCaption, szCaption);
-                }
+RVA(0x00036f30, 0x114)
+void InitSlider(HWND hDlg, u32 id, i32 pos) {
+    if (hDlg) {
+        HWND hSlider = GetDlgItem(hDlg, id);
+        if (hSlider) {
+            CSliderCtrl* pSlider = static_cast<CSliderCtrl*>(CWnd::FromHandle(hSlider));
+            if (pSlider) {
+                pSlider->SetRange(IDX(RES_640X480), IDX(RES_1024X768), true);
+                pSlider->SetPos(pos);
+                UpdateResCaption(hDlg);
             }
         }
     }
 }
 
 RVA(0x000370a0, 0xf1)
-void SaveVideoResolutionConfig(HWND hDlg, HWND hCombo, i32, i32) {
-    CSliderCtrl* pCtrl = static_cast<CSliderCtrl*>(CWnd::FromHandle(hCombo));
-    if (pCtrl) {
-        g_videoResolutionMode = static_cast<Resolution>(pCtrl->GetPos());
-
-        HWND hCaption = GetDlgItem(hDlg, IDC_RESCAPTION);
-        if (hCaption) {
-            char szCaption[64] = "Video Resolution ";
-            switch (g_videoResolutionMode) {
-                case RES_640X480:
-                    strcat(szCaption, "(640x480)");
-                    break;
-                case RES_800X600:
-                    strcat(szCaption, "(800x600)");
-                    break;
-                case RES_1024X768:
-                    strcat(szCaption, "(1024x768)");
-                    break;
-            }
-            SetWindowTextA(hCaption, szCaption);
-        }
+void UpdateSlider(HWND hDlg, HWND hSlider, i32 code, i32 pos) {
+    CSliderCtrl* pSlider = static_cast<CSliderCtrl*>(CWnd::FromHandle(hSlider));
+    if (pSlider) {
+        g_resolution = static_cast<Resolution>(pSlider->GetPos());
+        UpdateResCaption(hDlg);
     }
 }
 
 RVA(0x000371e0, 0x5b)
-void ConfigureDialogScrollBar(HWND hDlg, i32 id, i32 pos, i32 max) {
+void InitScrollBar(HWND hDlg, u32 id, i32 pos, i32 max) {
     HWND h = GetDlgItem(hDlg, id);
     if (h) {
         SCROLLINFO si;
@@ -434,14 +422,14 @@ void ConfigureDialogScrollBar(HWND hDlg, i32 id, i32 pos, i32 max) {
         si.cbSize = sizeof(si);
         si.fMask = SIF_RANGE | SIF_PAGE | SIF_POS | SIF_TRACKPOS;
         si.nMin = 1;
-        si.nPage = 0xa;
+        si.nPage = s_scrollPage;
         si.nPos = pos;
         SetScrollInfo(h, SB_CTL, &si, false);
     }
 }
 
 RVA(0x00037260, 0x220)
-void ScrollDialog(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
+void UpdateScrollBar(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
     if (!hCtrl) {
         return;
     }
@@ -460,10 +448,10 @@ void ScrollDialog(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
             pos++;
             break;
         case SB_PAGEUP:
-            pos -= 10;
+            pos -= s_scrollPage;
             break;
         case SB_PAGEDOWN:
-            pos += 10;
+            pos += s_scrollPage;
             break;
         case SB_THUMBPOSITION:
             break;
@@ -475,15 +463,15 @@ void ScrollDialog(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
     si.fMask = SIF_POS;
     si.nPos = pos;
     SetScrollInfo(hCtrl, SB_CTL, &si, true);
-    if (hCtrl == GetDlgItem(hDlg, 0x472)) {
+    if (hCtrl == GetDlgItem(hDlg, IDC_MUSIC_VOLUME)) {
         g_gameReg->GetMidiManager()->SetMasterVolume(pos);
         return;
     }
-    if (hCtrl == GetDlgItem(hDlg, 0x478)) {
+    if (hCtrl == GetDlgItem(hDlg, IDC_SCROLL_SPEED)) {
         g_gameReg->SetScrollSpeed(pos);
         return;
     }
-    if (hCtrl == GetDlgItem(hDlg, 0x476)) {
+    if (hCtrl == GetDlgItem(hDlg, IDC_VOICE_VOLUME)) {
         g_gameReg->SetVoiceVolume(pos);
         if (code == SB_THUMBTRACK) {
             return;
@@ -497,7 +485,7 @@ void ScrollDialog(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
         }
         return;
     }
-    if (hCtrl == GetDlgItem(hDlg, 0x470)) {
+    if (hCtrl == GetDlgItem(hDlg, IDC_SOUND_VOLUME)) {
         g_gameReg->SetSoundVolume(pos);
         if (code == SB_THUMBTRACK) {
             return;

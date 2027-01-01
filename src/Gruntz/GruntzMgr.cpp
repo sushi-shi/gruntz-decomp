@@ -1856,7 +1856,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             } else {
                 menu = NULL;
             }
-            DoDialog("CONFIG_SETTINGS", GameOptionsDlgProc, false);
+            DoDialog("CONFIG_SETTINGS", Config_AudioDlg, false);
             if (menu) {
                 menu->StartMusic();
             }

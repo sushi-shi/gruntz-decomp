@@ -13,12 +13,12 @@ RVA(0x000377e0, 0x6a)
 BOOL CALLBACK Config_DisplayDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
-            DialogInit(hDlg);
+            Display_FillDialog(hDlg);
             return true;
         case WM_COMMAND:
             switch (wParam) {
                 case IDOK:
-                    SaveVideoCheckboxes(hDlg);
+                    Display_ReadDialog(hDlg);
                     EndDialog(hDlg, true);
                     return true;
                 case IDCANCEL:
@@ -31,7 +31,7 @@ BOOL CALLBACK Config_DisplayDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPara
 }
 
 RVA(0x00037870, 0x3c)
-void DialogInit(HWND hDlg) {
+void Display_FillDialog(HWND hDlg) {
     if (g_gameReg == NULL) {
         return;
     }
@@ -40,7 +40,7 @@ void DialogInit(HWND hDlg) {
 }
 
 RVA(0x000378c0, 0x40)
-void SaveVideoCheckboxes(HWND hDlg) {
+void Display_ReadDialog(HWND hDlg) {
     if (g_gameReg == NULL) {
         return;
     }
