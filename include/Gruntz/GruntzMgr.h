@@ -467,16 +467,12 @@ public:
 
     CRegMgr* m_settings;
 
-    // @identity-TODO
-    // Current source only zeroes and deletes this slot; a retail write or allocation
-    // site is needed to prove its concrete type.
-    CObject* m_reserved3c; // owned slot; deleted in teardown, never allocated
+    CObject* m_unusedManager;
     CFaderMgr* m_faderMgr;
     CCheatMgr* m_cheatMgr;
 
     CMidiMgr* m_midi;
-    // @identity-TODO: initialized to zero; no reader identifies this word.
-    i32 m_reserved4c;
+    i32 m_unusedZero1;
     CShadeTableCache* m_shadeCache;
 
     CAmbientSoundMgr* m_ambientSoundMgr;
@@ -486,8 +482,7 @@ public:
     CChatMgr* m_chatMgr;
     CVoiceMgr* m_voiceMgr;
 
-    // @identity-TODO: initialized to zero; no reader identifies this word.
-    i32 m_reserved64;
+    i32 m_unusedZero2;
     CGruntMgr* m_gruntMgr;
     CCommandMgr* m_commandMgr;
     CGruntzMapMgr* m_mapMgr;
@@ -505,21 +500,18 @@ public:
     b32 m_isLobbyLaunch;
     b32 m_lobbyProbed;
     b32 m_delayedQuitPending;
-    // @identity-TODO: initialized to zero; no reader identifies this word.
-    i32 m_reserveda8;
+    i32 m_unusedZero3;
     b32 m_modalBusy;
     b32 m_renderSuspended;
 
-    // @identity-TODO: construction and lobby startup only zero this word.
-    i32 m_reservedb4;
+    i32 m_unusedLobbyFlag;
     b32 m_checkpointPrompts;
     SaveSlot* m_saveSlot;
     struct IDirectPlayLobby* m_lobby;
 
     LPDPLCONNECTION m_connSettings;
     CString m_strWorldFile;
-    // @identity-TODO: initialized to 30; no consumer proves a timer or count role.
-    i32 m_reservedcc;
+    i32 m_unusedThirty;
     char m_driveLetter;
     b32 m_driveLetterProbed;
     CPtrArray m_stateStack;

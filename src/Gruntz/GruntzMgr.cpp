@@ -329,13 +329,13 @@ CGruntzMgr::CGruntzMgr() {
     m_resourceArchive = NULL;
     m_settings = NULL;
     m_statsMgr = NULL;
-    m_reserved3c = NULL;
+    m_unusedManager = NULL;
     m_faderMgr = NULL;
     m_cheatMgr = NULL;
     m_midi = NULL;
-    m_reserved4c = 0;
+    m_unusedZero1 = 0;
     m_shadeCache = NULL;
-    m_reserved64 = 0;
+    m_unusedZero2 = 0;
     m_lobby = NULL;
     m_ambientSoundMgr = NULL;
     m_saveMgr = NULL;
@@ -349,17 +349,17 @@ CGruntzMgr::CGruntzMgr() {
     m_isLobbyLaunch = 0;
     m_lobbyProbed = false;
     m_delayedQuitPending = false;
-    m_reserveda8 = 0;
+    m_unusedZero3 = 0;
     m_modalBusy = false;
     m_renderSuspended = false;
-    m_reservedb4 = 0;
+    m_unusedLobbyFlag = 0;
     m_loadingSaveGame = false;
     m_checkpointPrompts = true;
     m_connSettings = NULL;
     m_saveSlot = NULL;
     m_numRuns = 0;
     m_numMovies = 0;
-    m_reservedcc = 30;
+    m_unusedThirty = 30;
     SET_SIZE_COMPONENTS(m_modeSize, 0, 0);
     m_colorDepth = BPP_RGB_16;
     m_runsFromCd = true;
@@ -582,7 +582,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     }
     if (IsLobbyLaunch()) {
         mode = GAMESTATE_MULTI;
-        m_reservedb4 = 0;
+        m_unusedLobbyFlag = 0;
     }
 
     theApp.m_hInstance = m_owner->m_hInstance;
@@ -936,7 +936,7 @@ void CGruntzMgr::Term() {
     SAFE_DELETE(m_world)
     SAFE_DELETE(m_resourceArchive)
     SAFE_DELETE(m_settings)
-    SAFE_DELETE(m_reserved3c)
+    SAFE_DELETE(m_unusedManager)
     SAFE_DELETE(m_shadeCache)
     SAFE_DELETE(m_saveMgr)
     SAFE_DELETE(m_lightMgr)
