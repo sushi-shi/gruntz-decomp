@@ -45,9 +45,9 @@ counting over all of them.
 ## The export's own image (an owner decision, nothing waits for it)
 
 The check proves that the export's `GRUNTZ.EXE` is the candidate but for the
-order of things whose order cl takes from its own memory
-([clean-source.md](../../../docs/tooling/clean-source.md#the-image)). Equal bytes
-can be had in two ways.
+order of things whose order cl takes from its own memory, and of what the linker
+orders by them ([clean-source.md](../../../docs/tooling/clean-source.md#the-image)).
+Equal bytes can be had in two ways.
 
 **(a) A table, as for the exact link.** Rows made from the export's objects and
 ours, applied to copies before the export links. What it takes:
@@ -63,20 +63,23 @@ ours, applied to copies before the export links. What it takes:
   in a project that is to have no matching tools.
 - The rows fit one text. The first changed header on `monolith` makes them stale.
 
-**(c) Leave the label header in.** Measured on `a83943672`: an export that keeps
-`include/rva.h` under its name with its seven definitions, and the three
-`#ifdef __clang__` blocks, has all 264 objects byte for byte as ours and the
-candidate for its image, without one label or comment in any file. A label in
-front of a function costs the compiler nothing; only what the preprocessor reads
-in front of a class counts. Nothing less was found: 40 other forms of
+**(b) Leave the label header in.** An export that keeps `include/rva.h` under its
+name with its seven definitions, and the three `#ifdef __clang__` blocks, has the
+candidate for its image, byte for byte, without one label or comment in any file.
+Measured twice: 264 of 264 objects equal on `a83943672`, 263 on `ebf3c252f`. A
+label in front of a function costs the compiler nothing; what the preprocessor
+reads in front of a class counts. Nothing less was found: 40 other forms of
 `ProjectInts.h` (0 to 39 plain macros) left at least 5 of 11 such units in another
-order. It takes some ten lines in the exporter, no table and no tool, and holds
-after every change of the source. The price is a header of seven macros that
-nobody uses, and three conditions no build of the project takes.
+order. It takes some ten lines in the exporter, no table and no tool. The price
+is a header of seven macros that nobody uses, and three conditions no build of
+the project takes. And it is no promise: the one object is `worldmgr`, where the
+missing comment lines move an inline function of the precompiled header. Another
+object supplies that function, so the image did not show it. Where it does, only
+blank lines in place of the comments would help.
 
 Recommended: leave it as it is. The order says nothing about the original either
 way, for our own labels' definitions stand in front of the same classes. If equal
-bytes are wanted, (c); (a) has no advantage over it.
+bytes are wanted, (b), with the check as it is for the case it does not cover.
 
 ## Comments (an owner decision)
 
