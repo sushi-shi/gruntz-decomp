@@ -47,7 +47,6 @@ CFaderShape::~CFaderShape() {
     }
 }
 
-// @early-stop
 RVA(0x001817e0, 0x315)
 b32 CFaderShape::Init(CFaderConfig* pInit) {
     CShapeFaderConfig* init = static_cast<CShapeFaderConfig*>(pInit);
@@ -156,7 +155,8 @@ b32 CFaderShape::Init(CFaderConfig* pInit) {
         m_warpRowOffsets[i] = m_warpSurface->PixelOffset(0, i);
     }
 
-    m_lineBuf = new u8[m_targetSurface->m_bytesPerPixel * max(m_targetSize.cy, m_targetSize.cx)];
+    i32 lineBytes = m_targetSurface->m_bytesPerPixel * max(m_targetSize.cy, m_targetSize.cx);
+    m_lineBuf = new u8[lineBytes];
     return true;
 }
 
