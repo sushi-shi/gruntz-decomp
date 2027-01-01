@@ -428,7 +428,7 @@ public:
     i32 m_focusPlayerIndex;
     MidiSequence* m_savedMusicSequence;
 
-    i32 SaveUnderAndDrawCursor(CVirtPage* pair);
+    i32 SaveUnderAndDrawCursor(CVirtPage* page);
     i32 SetCursor(i32 cursorId, b32 targetValid);
     i32 LoadScrollSpeedOptions();
     i32 LoadGrunt(i32 gruntType, i32 loadAssets, i32 showLoadingText, CMulti* multiplayerSession);

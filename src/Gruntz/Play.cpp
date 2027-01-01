@@ -179,6 +179,12 @@ GZ_ENUM_BEGIN(ToolCursorId)
     CURSOR_TOOL_YOYOZ = 0xe8
 GZ_ENUM_END(ToolCursorId)
 
+GZ_ENUM_CONST_BEGIN(EdgeScrollLayout)
+    SCROLL_BORDER_X_PX = 12,
+    SCROLL_BORDER_Y_PX = 15,
+    MAX_SCROLL_STEP_PX = 100
+GZ_ENUM_CONST_END(EdgeScrollLayout)
+
 static inline void
 EnqueuePlaceGrunt(CCommandMgr* commandMgr, u8 playerIndex, u16 targetX, u16 targetY) {
     commandMgr
@@ -3432,7 +3438,7 @@ i32 CPlay::AdvanceCursorAnimation(i32 elapsedMs) {
 }
 
 RVA(0x000d0b30, 0x200)
-i32 CPlay::SaveUnderAndDrawCursor(CVirtPage* pair) {
+i32 CPlay::SaveUnderAndDrawCursor(CVirtPage* page) {
     i32 x = m_cursorX + m_cursorOffset.m_x;
     i32 y = m_cursorY + m_cursorOffset.m_y;
 
@@ -3453,48 +3459,49 @@ i32 CPlay::SaveUnderAndDrawCursor(CVirtPage* pair) {
     screenRect->right = m_cursorImage->GetWidth() + screenRect->left;
     screenRect->top = y - m_cursorImage->GetAnchorY();
     screenRect->bottom = m_cursorImage->GetHeight() + screenRect->top;
-    tagSIZE mode = m_mgr->GetModeSize();
+    SIZE
+    modeSize = m_mgr->GetModeSize();
     if (screenRect->left < 0) {
         screenRect->left = 0;
     }
-    if (screenRect->right > mode.cx) {
-        screenRect->right = mode.cx;
+    if (screenRect->right > modeSize.cx) {
+        screenRect->right = modeSize.cx;
     }
     if (screenRect->top < 0) {
         screenRect->top = 0;
     }
-    if (screenRect->bottom > mode.cy) {
-        screenRect->bottom = mode.cy;
+    if (screenRect->bottom > modeSize.cy) {
+        screenRect->bottom = modeSize.cy;
     }
     savedRect->right = screenRect->right - screenRect->left;
     savedRect->bottom = screenRect->bottom - screenRect->top;
 
-    CDDSurface* target = pair->GetSurface();
-    if (target == NULL) {
+    CDDSurface* surface = page->GetSurface();
+    if (surface == NULL) {
         return 0;
     }
 
-    i32 result = savedPixels->BltFast(0, 0, target, screenRect, DDBLTFAST_WAIT);
-    if (result != 0) {
+    i32 result = savedPixels->BltFast(0, 0, surface, screenRect, DDBLTFAST_WAIT);
+    if (result != DD_OK) {
         CDirectDrawMgr::ReportError(NULL, 0, result);
     }
 
     if (m_drewThisFrame != false) {
-        CRect clip(m_world->GetLevel()->GetViewportRect());
-        target->DecodeThunk(
+        CRect viewport(m_world->GetLevel()->GetViewportRect());
+        surface->DecodeThunk(
             m_pathPreviewSource.x,
             m_pathPreviewSource.y,
             m_pathPreviewDestination.x,
             m_pathPreviewDestination.y,
             3,
             m_pathPreviewColor,
-            clip
+            viewport
         );
     }
 
-    m_cursorImage->RenderFrame(pair, x, y, 0);
+    m_cursorImage->RenderFrame(page, x, y, 0);
 
-    if (SurfaceCaps(target, DDSCAPS_SYSTEMMEMORY) == 0) {
+    if (!SurfaceCaps(surface, DDSCAPS_SYSTEMMEMORY)) {
         m_cursorBufferIndex = m_cursorBufferIndex == 0;
     }
     return 1;
@@ -3597,12 +3604,12 @@ i32 CPlay::HandleDragMove(i32 keyFlags, i32 x, i32 y) {
 
 RVA(0x000d11e0, 0x9b)
 i32 CPlay::RestoreCursorSaveUnder() {
-    if (m_cursorSavedSurfaceValid[0] == 0) {
-        m_cursorSavedSurfaceValid[0] = 1;
+    if (m_cursorSavedSurfaceValid[0] == false) {
+        m_cursorSavedSurfaceValid[0] = true;
         return 1;
     }
-    if (m_cursorSavedSurfaceValid[1] == 0) {
-        m_cursorSavedSurfaceValid[1] = 1;
+    if (m_cursorSavedSurfaceValid[1] == false) {
+        m_cursorSavedSurfaceValid[1] = true;
         return 1;
     }
 
@@ -3627,7 +3634,7 @@ i32 CPlay::RestoreCursorSaveUnder() {
     i32 result =
         backSurface
             ->BltFast(screenRect->left, screenRect->top, savedPixels, savedRect, DDBLTFAST_WAIT);
-    if (result != 0) {
+    if (result != DD_OK) {
         CDirectDrawMgr::ReportError(NULL, 0, result);
     }
     return 1;
@@ -3645,91 +3652,86 @@ i32 CPlay::LoadScrollSpeedOptions() {
     DATA(0x0024c270)
     static i32 s_scrollSpeedRange = ReadScrollSpeedRange();
 
-    CPlay* self = this;
-    CGruntzMgr* w = m_mgr;
-    b32 changed = false;
-    CLevelPlane* g = w->World()->GetLevel()->m_mainPlane;
-
-    i32 sx = g->GetScrollPixelX();
-    i32 sy = g->GetScrollPixelY();
-    double frac = static_cast<double>(w->GetScrollSpeed()) * 0.01;
-    i32 speed = static_cast<i32>(frac * s_scrollSpeedRange + s_minScrollSpeed);
-
+    b32 scrolled = false;
+    CLevelPlane* mainPlane = m_mgr->World()->GetLevel()->m_mainPlane;
+    i32 scrollX = mainPlane->GetScrollPixelX();
+    i32 scrollY = mainPlane->GetScrollPixelY();
+    double speedFraction = m_mgr->GetScrollSpeed() * 0.01;
+    i32 speed = static_cast<i32>(speedFraction * s_scrollSpeedRange + s_minScrollSpeed);
     SIZE
-    extent = w->GetModeSize();
+    modeSize = m_mgr->GetModeSize();
 
-    if (self->m_cursorX < 0xc || (self->m_scrollEdgeLock & 1)) {
-        if (self->m_scrollEdgeActive & 1) {
-            i32 d = (timeGetTime() - self->m_lastScrollTimeX) * speed / MILLIS_PER_SECOND;
-            if (d) {
-                d = min(0x64, d);
-                sx -= d;
-                self->m_lastScrollTimeX = timeGetTime();
-                changed = true;
+    if (m_cursorX < SCROLL_BORDER_X_PX || (m_scrollEdgeLock & SCROLL_EDGE_LEFT)) {
+        if (m_scrollEdgeActive & SCROLL_EDGE_LEFT) {
+            i32 distance = (timeGetTime() - m_lastScrollTimeX) * speed / MILLIS_PER_SECOND;
+            if (distance) {
+                distance = min(MAX_SCROLL_STEP_PX, distance);
+                scrollX -= distance;
+                m_lastScrollTimeX = timeGetTime();
+                scrolled = true;
             }
         } else {
-            self->m_scrollEdgeActive |= 1;
-            self->m_lastScrollTimeX = timeGetTime();
+            m_scrollEdgeActive |= SCROLL_EDGE_LEFT;
+            m_lastScrollTimeX = timeGetTime();
         }
     } else {
-        self->m_scrollEdgeActive &= ~1;
+        m_scrollEdgeActive &= ~SCROLL_EDGE_LEFT;
     }
 
-    if (self->m_cursorX > extent.cx - 0xc || (self->m_scrollEdgeLock & 4)) {
-        if (self->m_scrollEdgeActive & 4) {
-            i32 d = (timeGetTime() - self->m_lastScrollTimeX) * speed / MILLIS_PER_SECOND;
-            if (d) {
-                d = min(0x64, d);
-                sx += d;
-                self->m_lastScrollTimeX = timeGetTime();
-                changed = true;
+    if (m_cursorX > modeSize.cx - SCROLL_BORDER_X_PX || (m_scrollEdgeLock & SCROLL_EDGE_RIGHT)) {
+        if (m_scrollEdgeActive & SCROLL_EDGE_RIGHT) {
+            i32 distance = (timeGetTime() - m_lastScrollTimeX) * speed / MILLIS_PER_SECOND;
+            if (distance) {
+                distance = min(MAX_SCROLL_STEP_PX, distance);
+                scrollX += distance;
+                m_lastScrollTimeX = timeGetTime();
+                scrolled = true;
             }
         } else {
-            self->m_scrollEdgeActive |= 4;
-            self->m_lastScrollTimeX = timeGetTime();
+            m_scrollEdgeActive |= SCROLL_EDGE_RIGHT;
+            m_lastScrollTimeX = timeGetTime();
         }
     } else {
-        self->m_scrollEdgeActive &= ~4;
+        m_scrollEdgeActive &= ~SCROLL_EDGE_RIGHT;
     }
 
-    if (self->m_cursorY < 0xf || (self->m_scrollEdgeLock & 2)) {
-        if (self->m_scrollEdgeActive & 2) {
-            i32 d = (timeGetTime() - self->m_lastScrollTimeY) * speed / MILLIS_PER_SECOND;
-            if (d) {
-                d = min(0x64, d);
-                sy -= d;
-                self->m_lastScrollTimeY = timeGetTime();
-                changed = true;
+    if (m_cursorY < SCROLL_BORDER_Y_PX || (m_scrollEdgeLock & SCROLL_EDGE_TOP)) {
+        if (m_scrollEdgeActive & SCROLL_EDGE_TOP) {
+            i32 distance = (timeGetTime() - m_lastScrollTimeY) * speed / MILLIS_PER_SECOND;
+            if (distance) {
+                distance = min(MAX_SCROLL_STEP_PX, distance);
+                scrollY -= distance;
+                m_lastScrollTimeY = timeGetTime();
+                scrolled = true;
             }
         } else {
-            self->m_scrollEdgeActive |= 2;
-            self->m_lastScrollTimeY = timeGetTime();
-
-            changed = true;
+            m_scrollEdgeActive |= SCROLL_EDGE_TOP;
+            m_lastScrollTimeY = timeGetTime();
+            scrolled = true;
         }
     } else {
-        self->m_scrollEdgeActive &= ~2;
+        m_scrollEdgeActive &= ~SCROLL_EDGE_TOP;
     }
 
-    if (self->m_cursorY > extent.cy - 0xf || (self->m_scrollEdgeLock & 8)) {
-        if (self->m_scrollEdgeActive & 8) {
-            i32 d = (timeGetTime() - self->m_lastScrollTimeY) * speed / MILLIS_PER_SECOND;
-            if (d) {
-                d = min(0x64, d);
-                sy += d;
-                self->m_lastScrollTimeY = timeGetTime();
-                changed = true;
+    if (m_cursorY > modeSize.cy - SCROLL_BORDER_Y_PX || (m_scrollEdgeLock & SCROLL_EDGE_BOTTOM)) {
+        if (m_scrollEdgeActive & SCROLL_EDGE_BOTTOM) {
+            i32 distance = (timeGetTime() - m_lastScrollTimeY) * speed / MILLIS_PER_SECOND;
+            if (distance) {
+                distance = min(MAX_SCROLL_STEP_PX, distance);
+                scrollY += distance;
+                m_lastScrollTimeY = timeGetTime();
+                scrolled = true;
             }
         } else {
-            self->m_scrollEdgeActive |= 8;
-            self->m_lastScrollTimeY = timeGetTime();
+            m_scrollEdgeActive |= SCROLL_EDGE_BOTTOM;
+            m_lastScrollTimeY = timeGetTime();
         }
     } else {
-        self->m_scrollEdgeActive &= ~8;
+        m_scrollEdgeActive &= ~SCROLL_EDGE_BOTTOM;
     }
 
-    if (changed) {
-        self->SetCameraPosition(sx, sy);
+    if (scrolled) {
+        SetCameraPosition(scrollX, scrollY);
     }
     return 1;
 }
