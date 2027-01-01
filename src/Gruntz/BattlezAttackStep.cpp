@@ -34,7 +34,9 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
             if (candidateTarget != NULL) {
                 CPoint targetTile = candidateTarget->GetLocation();
                 ScreenTile(&targetTile);
-                // The initial chase passes the mask in the arrival-action slot.
+                // Retail bug: the mask stands one place too early. The grunt gets it as what to do
+                // at the end of the way, and nothing blocks the way itself. The calls below have
+                // it in the right place.
                 if (unit->MoveToTile(
                         targetTile.x,
                         targetTile.y,

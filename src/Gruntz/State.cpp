@@ -176,6 +176,8 @@ b32 CState::LoadScreen(
 
     CPageMgr* buffers = m_world->GetPageMgr();
     if (!buffers->LoadPageImage(imageResource, page)) {
+        // Retail bug: without the overlay a picture that cannot be loaded is not reported, and the
+        // function answers true. LoadPreviewImage answers false.
         if (useOverlay) {
             if (!m_world->GetPageMgr()->LoadPageImage(imageResource, DDRAW_PAGE_BACK)) {
                 return false;

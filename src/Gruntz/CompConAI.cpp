@@ -424,6 +424,9 @@ b32 CCompConAI::Update() {
                 for (i32 c = 0; c < TM_UNITS_PER_PLAYER; c++) {
                     CGrunt* mate = m_gruntMgr->UnitAt(m_playerIndex, c);
                     if (mate != NULL && mate->GetAiState() == AISTATE_RETURN) {
+                        // Retail bug: the grunt that has just got its tool is moved up again and
+                        // again, where every mate that still waits should be. They move up only
+                        // with the next update, which counts the places anew.
                         i32 q = unit->GetDefenderQueuePosition() - 1;
                         if (q < 0) {
                             q = 0;
@@ -431,6 +434,8 @@ b32 CCompConAI::Update() {
                         unit->SetDefenderQueuePosition(q);
                     }
                 }
+                // Retail bug: this leaves without starting the time for the next resource. After a
+                // tool from the queue the computer gets the next resource in the very next frame.
                 return true;
             }
         }
@@ -997,6 +1002,8 @@ void CCompConAI::RerouteIdleUnit(
     i32 rangeY,
     i32 unused
 ) {
+    // Retail bug: the two numbers drawn here are thrown away. The grunt is sent to the tile itself
+    // and not to one around it within the two ranges.
     if (rangeX) {
         rand();
     }
@@ -1349,7 +1356,8 @@ CGrunt* CCompConAI::FindClosestGrunt(CPoint center, i32 halfW, i32 halfH) {
 RVA(0x0002ad40, 0x71)
 CGrunt* CCompConAI::PickRandomIdleUnit(i32) {
     i32 opponent = ChooseOpponent();
-    // The random cursor advances separately from the sequential unit scan.
+    // Retail bug: the random start is moved on below and never used. The scan always begins with
+    // the first grunt, so that one is picked as long as it lives.
     i32 cell = GetRandom(TM_UNITS_PER_PLAYER - 1);
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
         CGrunt* u = m_gruntMgr->UnitAt(opponent, i);
@@ -2217,7 +2225,9 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupie
         POINT next = {right, cell.y};
         ClaimTilesAround(unit, next, requireUnoccupied);
     }
-    // The two vertical neighbors also use the grid width.
+    // Retail bug: the rows, too, are held against the width of the map. On a map that is higher
+    // than wide the lower part is never searched, and on one that is wider than high the search
+    // can leave the map.
     if (static_cast<u32>(above) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(cell.x, above)) {
         POINT next = {cell.x, above};
         ClaimTilesAround(unit, next, requireUnoccupied);
@@ -2466,6 +2476,8 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, CPoint tile
             if (SquaredDistance(dx, dy) <= 400) {
 
                 i32 flags = BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER;
+                // Retail bug: the way is searched for cand, but the tool of the grunt that asks
+                // for help decides what it may cross. It should be the tool of cand.
                 PickupType entranceReason = unit->GetActivePickupType();
                 if (unit->ResolveEquippedToolType(entranceReason) == PICKUP_WINGZ) {
                     flags = BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER_WINGZ;
@@ -2626,6 +2638,8 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
                 if (u->IsInCombat() != false) {
                     continue;
                 }
+                // Retail bug: there is no break behind this, so every defender gets a brick at
+                // once, although no more than two gruntz are to carry one.
                 u->SetAcquireItem(IDX(PICKUP_BRICK), 1, 0, 0, 1);
                 u->SetBattlezTask(BZTASK_CARRY_BRICK);
                 u->DeletePathList();
@@ -2778,7 +2792,9 @@ b32 CCompConAI::RouteUnitToGoal(CGrunt* unit, CPoint goal, i32 blockedMask, i32 
                 if (next != NULL) {
                     POSITION head = unit->CoordHead();
                     if (head != NULL) {
-                        // Retail pushes the list itself and never advances the head.
+                        // Retail bug: the list itself is given to the pool, again and again, and
+                        // head never moves, so this does not end. It should give back the tiles in
+                        // front of next.
                         do {
                             CPtrList* listPayload = unit->GetCoordList();
                             if (listPayload != NULL) {

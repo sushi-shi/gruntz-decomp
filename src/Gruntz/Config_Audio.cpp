@@ -248,6 +248,9 @@ void Audio_ReadDialog(HWND hDlg) {
         return;
     }
     g_gameReg->SetEasyMode(IsDlgButtonChecked(hDlg, IDC_EASY_MODE));
+    // Retail bug: this control is a slider and not a scroll bar, so its place cannot be read this
+    // way. What comes back was never set, and if it happens to be a small number the resolution
+    // chosen with the slider is lost.
     i32 resolution = GetScrollBarPos(hDlg, IDC_RESOLUTION);
     if (resolution >= IDX(RES_UNSET) && resolution <= 100) {
         g_resolution = static_cast<Resolution>(resolution);
@@ -417,6 +420,9 @@ void InitScrollBar(HWND hDlg, u32 id, i32 pos, i32 max) {
         si.cbSize = sizeof(si);
         si.fMask = SIF_RANGE | SIF_PAGE | SIF_POS | SIF_TRACKPOS;
         si.nMin = 1;
+        // Retail bug: a bar with a page ends nine places before nMax. Music and scroll speed reach
+        // 91 and not 100, sound and voice 71 and not 80, and a higher setting comes down when the
+        // dialog is opened and closed with OK.
         si.nPage = s_scrollPage;
         si.nPos = pos;
         SetScrollInfo(h, SB_CTL, &si, false);
@@ -457,6 +463,8 @@ void UpdateScrollBar(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
     }
     si.fMask = SIF_POS;
     si.nPos = pos;
+    // Retail bug: the bar stays within its range, but pos goes on to the volumes as it is. With a
+    // click beside the slider it can be below zero until the dialog is closed.
     SetScrollInfo(hCtrl, SB_CTL, &si, true);
     if (hCtrl == GetDlgItem(hDlg, IDC_MUSIC_VOLUME)) {
         g_gameReg->GetMidiMgr()->SetMasterVolume(pos);

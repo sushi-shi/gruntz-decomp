@@ -250,6 +250,9 @@ i32 CActionOptions::GetAction(i32 mx, i32 my) {
     }
     i32 y0 = m_screenY;
     i32 x0 = m_screenX;
+    // Retail bug: these boxes are not where the two icons stand. OnMouseMove has them two pixels
+    // lower and the one of the toy four pixels further to the right, so a toy can be lit up and
+    // the click does nothing.
     i32 ylo = y0 - 0xc;
     i32 yhi = y0 + 0xc;
     i32 xlo = x0 - 0x18;

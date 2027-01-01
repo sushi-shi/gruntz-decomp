@@ -301,6 +301,9 @@ i32 CDroppedObject::Dropping() {
             g_gameReg->GetMapMgr()->CellFlagsAt(x >> TILE_SHIFT_PX, m_landY >> TILE_SHIFT_PX);
         if ((cellFlags & IDX(CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD)) == 0) {
             if ((cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
+                // Retail bug: this is never true, since the death flag is set here, too.
+                // CProjectile asks for the one flag with &. An object that lands in a hole makes a
+                // splash and does not vanish in it.
                 if (cellFlags == IDX(CELL_FLAG_REVEALED_POWERUP)) {
                     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 } else {
@@ -308,6 +311,9 @@ i32 CDroppedObject::Dropping() {
                         case AREA_HIGH_ON_SWEETZ:
                         case AREA_HIGH_ROLLERZ:
                         case AREA_GRUNTZ_IN_SPACE:
+                            // Retail bug: there is no break behind this. An object that falls into
+                            // the depth of these areas also makes the splash of the others; that
+                            // of CProjectile does not.
                             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                             // fall through
                         default:

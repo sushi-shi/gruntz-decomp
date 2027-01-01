@@ -97,6 +97,8 @@ void CStatsMgr::SetLevel(i32 levelNumber) {
 
 RVA(0x000fcb50, 0x2b)
 void CStatsMgr::RecordFlagCapture(i32 capturingPlayerIndex, i32 flagOwnerPlayerIndex) {
+    // Retail bug: both tests let the number 4 pass, and there are only four players.
+    // CGruntMgr::Update calls this with it, and the flag lands outside the table. It should be <.
     if (capturingPlayerIndex >= 0 && capturingPlayerIndex <= PLAYER_SLOT_COUNT
         && flagOwnerPlayerIndex >= 0 && flagOwnerPlayerIndex <= PLAYER_SLOT_COUNT) {
         m_flagCapturesByPlayer[capturingPlayerIndex][flagOwnerPlayerIndex] = 1;
@@ -117,6 +119,9 @@ i32 CStatsMgr::CountAllFlagCaptures(i32 playerIndex) {
     if (playerIndex < 0 || playerIndex > PLAYER_SLOT_COUNT) {
         return 0;
     }
+    // Retail bug: this adds up the flags of all players and not only those of playerIndex. On the
+    // page of statistics the flags stand beside their place as soon as two players have captured
+    // one.
     i32 sum = 0;
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         for (i32 j = 0; j < PLAYER_SLOT_COUNT; j++) {

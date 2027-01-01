@@ -290,6 +290,8 @@ b32 CTileTriggerLogic::Toggle() {
             return false;
         }
 
+        // Retail bug: the sprite made above stays in the level when the tile is none of these, for
+        // instance while a rock still covers it. The arrows remove it.
         default:
             return false;
 
@@ -505,6 +507,8 @@ b32 CTileMultiTriggerSwitchLogic::IsEverySwitchDown() {
             return false;
         }
     }
+    // Retail bug: a trigger with a full list of switches gets here when all of them are down. This
+    // should be true.
     return false;
 }
 
@@ -834,6 +838,8 @@ b32 CCheckpointTriggerSwitchLogic::IsEverySwitchDown() {
             return false;
         }
     }
+    // Retail bug: a trigger with a full list of switches gets here when all of them are down. This
+    // should be true.
     return false;
 }
 

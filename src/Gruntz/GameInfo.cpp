@@ -26,6 +26,8 @@ i32 CUser::Init(const char* name, const char* location, unsigned long unused) {
         return 0;
     }
     if (location != NULL) {
+        // Retail bug: this measures the name a second time. The length of the location is never
+        // tested.
         i32 locationLength = strlen(name);
         if (locationLength < 0) {
             goto fail;

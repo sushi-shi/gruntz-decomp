@@ -24,6 +24,8 @@ BOOL CALLBACK Edit_RectsDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
             if (in.fail()) {
                 EndDialog(hDlg, 1);
             } else {
+                // Retail bug: a file that fills the buffer gets its closing zero behind it. The
+                // dialog for the attributes reads one byte less.
                 in.read(g_dwRectsText, sizeof(g_dwRectsText));
                 g_dwRectsLength = in.gcount();
                 g_dwRectsText[g_dwRectsLength] = 0;

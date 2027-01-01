@@ -665,6 +665,9 @@ void CMulti::DrawGameFrame() {
             SetTinyViewportCurse(false);
         }
     }
+    // Retail bug: CPlay::OnUpdate ends the shaking screen and the random colours here, too, and
+    // this does not. In a multiplayer game the gruntz keep their random colours, and after either
+    // curse the music of the level never comes back.
     if (m_darknessCurseActive) {
         if (m_darknessCurseTimer.Expired()) {
             DoBlackScreen(false);
@@ -1975,6 +1978,7 @@ b32 CMulti::RegisterPlayer(
     }
 
     CPlayerSlot* slot = NULL;
+    // Retail bug: the last player is 3, so 4 reads behind the table. It should be <.
     if (preferredPlayerIndex >= 0 && preferredPlayerIndex <= 4) {
         slot = &m_mgr->GetPlayer(preferredPlayerIndex);
         if (slot != NULL && slot->IsActive()) {
@@ -2206,6 +2210,8 @@ b32 CMulti::SendChatMessage(char* text, b32 prefixPlayerName, b32 echoLocally, H
         len = 128;
     }
 
+    // Retail bug: char has a sign, so a letter with an accent is below a space, too. Up to two of
+    // them are cut off at the end of a message. Only control characters were meant.
     if (len > 0 && text[len - 1] < ' ') {
         text[len - 1] = '\0';
         len--;
@@ -2266,6 +2272,8 @@ void CMulti::AppendEditLine(HWND edit, const char* str) {
     if (len > 0) {
         strcat(buf, "\r\n");
     }
+    // Retail bug: the buffer holds 128 characters, and a line may be longer: a name with a text of
+    // 128 behind it, or whatever another computer sends.
     strcat(buf, str);
     MsgParam text;
     text.m_str = buf;
@@ -2422,6 +2430,8 @@ b32 CMulti::WaitForOtherPlayers() {
             return true;
         }
     }
+    // Retail bug: the music of the level is started only above. A game without other human players
+    // gets here and stays silent.
     m_allPlayersReady = true;
     return true;
 }
@@ -2870,6 +2880,8 @@ b32 CMulti::SendGameSettings(CPlayer* recipient) {
     packet.m_flags |= NET_PACKET_APPLICATION;
     packet.m_messageId = NETMSG_GAME_SETTINGS;
     packet.m_usesCustomLevel = m_usesCustomLevel;
+    // Retail bug: both names are used as the format. With a percent sign in it the name of a
+    // custom level reaches the others changed, and the level is not found there.
     wsprintfA(packet.m_builtInLevelName, GetLevelName());
     wsprintfA(packet.m_customLevelName, GetCustomLevelName());
     packet.m_cmdDelay = m_cmdDelay;

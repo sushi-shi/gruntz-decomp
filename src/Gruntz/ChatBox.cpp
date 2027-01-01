@@ -196,6 +196,9 @@ b32 CGruntzChatBox::HitTest(i32 x, i32 y) {
                 return true;
             }
         } else {
+            // Retail bug: the left part is not moved by m_originX as the right one is. With the
+            // status bar on the left a click on the face in the chat box goes through to the
+            // level.
             if ((x < 64 && y >= g_gameReg->GetModeSize().cy - 64)
                 || (x > m_originX + 64 && x < m_originX + 480
                     && y >= g_gameReg->GetModeSize().cy - 32)) {

@@ -387,6 +387,9 @@ i32 CExitTrigger::Idle() {
             )
             != NULL) {
             i32 owningPlayer = m_object->GetSmarts();
+            // Retail bug: only the first grunt in the area is looked at, and the gruntz are
+            // searched by player. A grunt of the owner at the entrance keeps out every player with
+            // a higher number, but none with a lower one.
             if (hitPlayerIndex == owningPlayer) {
                 return 0;
             }

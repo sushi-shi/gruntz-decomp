@@ -1540,6 +1540,9 @@ void CBootyState::UpdateText() {
         }
     }
 
+    // Retail bug: OnUpdate also asks for m_showAreaSummary and for a secret level. Here both are
+    // left out, so a player who switches back to the game reads "World Completed!" where "Level
+    // Completed!" stood.
     if (m_completionTitleVisible) {
         if (g_gameReg->GetStatsMgr()->IsCurrentAreaComplete()) {
             RECT rect = {0, 36, 490, 100};

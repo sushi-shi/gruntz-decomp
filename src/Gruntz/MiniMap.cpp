@@ -177,6 +177,8 @@ b32 CMiniMap::Draw(CVirtPage* target, RECT* bounds) {
     i32 scaleX = width / m_surface->GetWidth();
     i32 scaleY = height / m_surface->GetHeight();
     i32 scale = min(scaleX, scaleY);
+    // Retail bug: in a level of more than 121 tiles this is 0. The map is not drawn then, and a
+    // click on the middle of its place divides by it.
     m_cellScale = min(MINIMAP_MAX_CELL_SCALE, scale);
     i32 drawLeft = centerX - m_surface->GetWidth() * m_cellScale / 2;
     i32 drawTop = centerY - m_surface->GetHeight() * m_cellScale / 2;
@@ -1056,6 +1058,9 @@ b32 CMiniMap::ScreenPointToCell(i32 cursorX, i32 cursorY, CPoint* cell, i32 snap
             cursorY = m_drawRect.bottom;
         }
     }
+    // Retail bug: the right and the lower edge lie outside already, as the rectangle is built
+    // above. A click there, and every click that is moved to them, names a tile behind the last
+    // one.
     if (cursorX < m_drawRect.left || cursorX > m_drawRect.right || cursorY < m_drawRect.top
         || cursorY > m_drawRect.bottom) {
         return false;

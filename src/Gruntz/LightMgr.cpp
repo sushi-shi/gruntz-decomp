@@ -41,6 +41,7 @@ i32 CLightMgr::Init(CGruntzMgr* gameMgr, unsigned long owner) {
         return 0;
     }
     m_tables[2] = m_cache->TintTable(RGB(0, 255, 0));
+    // Retail bug: this tests the table before it once more. It should be m_tables[2].
     if (!m_tables[1]) {
         return 0;
     }

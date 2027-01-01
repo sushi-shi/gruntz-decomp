@@ -812,6 +812,9 @@ b32 CPlay::SetLevel(i32 level, i32) {
     b32 areaChanged = false;
     b32 levelChanged = false;
     char name[32];
+    // Retail bug: the last group has the number 37, so this is one too small. In Battlez and
+    // multiplayer levels the flag of Patton is read and written behind the array, and so is that
+    // of a golden or a black brick out of a Gruntz machine.
     b32 loadedAssetGroups[37];
 
     m_inputBlocked = true;
@@ -1293,6 +1296,8 @@ b32 CPlay::SetLevel(i32 level, i32) {
     m_messageBlinkVisible = true;
     m_messageText = "";
     m_lastMessageId = 0;
+    // Retail bug: the music that a running curse has put aside is not forgotten with the curses.
+    // Its sequence is deleted above, and the end of the next curse plays it all the same.
     m_tinyViewportCurseActive = false;
     m_darknessCurseActive = false;
     m_monitorCurseActive = false;
@@ -2340,6 +2345,9 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                         &box
                     );
                     if (grunt != NULL && grunt->GetPlayerIndex() == g_curPlayer) {
+                        // Retail bug: m_playerCommandPending is not set here as it is above. In a
+                        // multiplayer game the same chip can be given to more gruntz until the
+                        // command comes back.
                         m_mgr->GetCommandMgr()
                             ->GiveTool(playerIndex, unitIndex, m_selectedCursorId);
                         return true;
@@ -5379,6 +5387,10 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                         UpdateProgressBar(false);
                         loadedAssetGroups[object->GetPowerup()] = true;
                     }
+                    // Retail bug: this and the next arm ask GetSmarts, as the arms for an icon do, but
+                    // here the powerup stands in item. The pictures of a conversion or a deathtouch
+                    // under a rock are loaded only when the powerup is taken, in the middle of the
+                    // game.
                 } else if (object->GetSmarts() == IDX(GRUNT_HAREKRISHNA)) {
                     if (!LoadGrunt(IDX(GRUNT_HAREKRISHNA), true, false, multiplayerSession)) {
                         return false;
@@ -6119,6 +6131,9 @@ b32 CPlay::RandomizePlayerAssignments() {
             continue;
         }
         LogicRecordDispatchFn dispatch = object->GetLogicRecord()->m_dispatch;
+        // Retail bug: the gruntz that stand on the map and the warp stone pads name a player, too,
+        // and are left out. After the shuffle they belong to another player than the fortress
+        // beside them.
         if (dispatch == GruntCreationPoint || dispatch == ExitTrigger || dispatch == FortressFlag
             || dispatch == WayPoint || dispatch == GuardPoint) {
             object->SetSmarts(playerPermutation[object->m_smarts]);
@@ -6351,6 +6366,9 @@ b32 CPlay::DrawLevelInfoText() {
 
     if (!g_gameReg->GetExternalWorld().IsEmpty()) {
         char worldFileName[128];
+        // Retail bug: the file name is used as the format, so a percent sign in the name of a
+        // custom level spoils the title or ends the game. The name is also cut at its first dot
+        // and not at the last.
         wsprintfA(worldFileName, g_gameReg->GetExternalWorld());
         if (strchr(worldFileName, '.')) {
             *strchr(worldFileName, '.') = 0;
