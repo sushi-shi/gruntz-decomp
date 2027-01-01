@@ -93,9 +93,7 @@ public:
     i32 m_cellKey;
     b32 m_active;
     i32 m_damageParam;
-    // @identity-TODO: initialization zeroes this word and SaveState/LoadState stream
-    // it; link and checkpoint decisions do not read it.
-    i32 m_reserved1c;
+    i32 m_unusedZero;
     b32 m_initialized;
 
     CTriggerMgr* m_owner;

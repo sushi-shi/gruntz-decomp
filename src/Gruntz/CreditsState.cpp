@@ -104,7 +104,7 @@ b32 CCreditsState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousSta
     }
 
     SetupTitle();
-    m_reserved20c = 2;
+    m_unusedPhase = 2;
     b32 result = FinishState();
     m_musicStarted = false;
     return result;

@@ -31,8 +31,6 @@ public:
     inline void RecycleCells();
 
     CPtrArray m_exitCells;
-    // @identity-TODO: Init zeroes this word and Archive
-    // streams it; cell lookup and occupancy operations never consume it.
     i32 m_unusedSaved;
 };
 

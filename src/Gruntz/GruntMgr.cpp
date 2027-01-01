@@ -3611,7 +3611,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
         objId = warlord->GetSpriteObject()->GetObjectId();
     }
     ar->Write(&objId, sizeof(objId));
-    ar->Write(m_reserved274, sizeof(m_reserved274));
+    ar->Write(m_unusedSaved, sizeof(m_unusedSaved));
     n = static_cast<u32>(m_puddles.GetCount());
     ar->Write(&n, sizeof(n));
     b32 hasOv;
@@ -3735,7 +3735,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
         m_localWarlord = NULL;
     }
 
-    ar->Read(m_reserved274, sizeof(m_reserved274));
+    ar->Read(m_unusedSaved, sizeof(m_unusedSaved));
     m_puddles.RemoveAll();
     ar->Read(&count, sizeof(count));
     for (i = 0; i < count; i++) {

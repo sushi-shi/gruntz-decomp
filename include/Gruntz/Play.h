@@ -400,15 +400,12 @@ public:
     b32 Save(CArchiver* ar);
     b32 Load(CArchiver* ar);
 
-    // @identity-TODO: only CString construction/destruction identifies this member;
-    // the following unaccessed word preserves m_returnToMenuOnComplete's retail offset.
-    CString m_reserved1b4;
-    char m_pad1b8[0x1bc - 0x1b8];
+    CString m_unusedString;
+    i32 m_unusedWord;
     b32 m_returnToMenuOnComplete;
     b32 m_completedFinalLevel;
     b32 m_initialFramePending;
-    // @identity-TODO: initialized to zero with the play state; no semantic read.
-    i32 m_reserved1c8;
+    i32 m_unusedPlayFlag;
     i32 m_savedGameTimeMs;
 
     SaveSlot m_saveSlot;
@@ -423,8 +420,7 @@ public:
     CTriggerMgr* m_tileTriggers;
     b32 m_statusBarDragActive;
     b32 m_cursorOverStatusBar;
-    // @identity-TODO: initialized and save-streamed, but never used by play logic.
-    i32 m_reserved2f0;
+    i32 m_unusedSaved;
     i32 m_selectedCursorId;
     i32 m_cursorId;
     CPoint m_cursorOffset;
@@ -536,14 +532,14 @@ void ActiveWait(u32 ms);
 inline CPlay::CPlay() {
     m_returnToMenuOnComplete = false;
     m_completedFinalLevel = false;
-    m_reserved1c8 = 0;
+    m_unusedPlayFlag = 0;
     m_chatBox = NULL;
     m_levelTimer = NULL;
     m_statusBar = NULL;
     m_tileTriggers = NULL;
     m_cursorSprite = NULL;
     m_cursorSnapSprite = NULL;
-    m_reserved2f0 = 0;
+    m_unusedSaved = 0;
     m_packetsRcvd = 0;
     m_packetsSent = 0;
     m_selectedCursorId = 0;

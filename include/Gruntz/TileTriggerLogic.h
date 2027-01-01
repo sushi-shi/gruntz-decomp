@@ -194,10 +194,8 @@ public:
     i32 m_tileX;
     i32 m_tileY;
     i32 m_cellKey;
-    // @identity-TODO: these words are separate Serialize/Deserialize records;
-    // trigger initialization and updates do not reveal their original roles.
-    i32 m_reserved14;
-    i32 m_reserved18;
+    i32 m_unusedSaved1;
+    i32 m_unusedSaved2;
     b32 m_initialized;
 
     CTriggerMgr* m_owner;

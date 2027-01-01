@@ -84,7 +84,6 @@ public:
     CGruntzMapMgr* m_mapMgr;
     CWap* m_world;
     CDirectDrawSurface* m_surface;
-    // @identity-TODO: no function of the class touches these sixteen bytes.
     char m_unused[16];
     RECT m_boundsRect;
     RECT m_drawRect;

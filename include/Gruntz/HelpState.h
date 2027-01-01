@@ -28,9 +28,7 @@ public:
     virtual b32 OnKeyDown(i32 virtualKey, long keyData) OVERRIDE;
     virtual b32 OnLButtonDown(u16 keyFlags, i32 x, i32 y) OVERRIDE;
 
-    // @identity-TODO: no member accesses this word; the size of TransitionState's
-    // allocation shows it.
-    i32 m_reserved1b4;
+    i32 m_unused;
 };
 
 #endif // GRUNTZ_HELPSTATE_H

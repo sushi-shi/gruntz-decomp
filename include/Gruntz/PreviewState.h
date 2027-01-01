@@ -26,8 +26,7 @@ public:
     virtual i32 OnKeyDown(i32 virtualKey, long unused) OVERRIDE;
     virtual i32 OnLButtonDown(u16 unused, i32 x, i32 y) OVERRIDE;
 
-    // @identity-TODO: unaccessed word required by m_previewCountdownMs's retail offset.
-    char m_pad1b4[0x1b8 - 0x1b4];
+    i32 m_unused;
     u32 m_previewCountdownMs;
     CString m_currentPreviewName;
     i32 m_nextPreviewIndex;

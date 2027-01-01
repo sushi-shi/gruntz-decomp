@@ -167,9 +167,7 @@ public:
     CLogic* m_logicRecord;
     zBitSet m_actBits;
     i32 m_gatedCallbackCode;
-    // @identity-TODO: initialized to 2 and save-streamed; callback dispatch does
-    // not read it, so the neighboring callback state does not establish its role.
-    i32 m_reserved2c;
+    i32 m_unusedTwo;
 
     i32 m_previousAnimationActId;
 };
@@ -276,7 +274,7 @@ typedef i32 (CUserLogic::*CActHandler)();
     m_object->AddLogicAttack("LogicAttack");                                                       \
     m_object->AddLogicBump("LogicBump");                                                           \
     ClearCallbacks();                                                                              \
-    m_reserved2c = 2;
+    m_unusedTwo = 2;
 
 RVA(0x00058cd0, 0x195)
 inline CUserLogic::CUserLogic(CDynamic* obj) {

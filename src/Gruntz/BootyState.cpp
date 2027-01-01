@@ -1772,7 +1772,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
     }
     m_mgr->GetGameWindow()->DiscardMessages(WM_KEYDOWN, 64);
 
-    m_reserved1b4 = 0;
+    m_unused = 0;
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
         if (!g_pGruntzMgr->GetPlayer(i).HasJoinedRound()) {
             continue;

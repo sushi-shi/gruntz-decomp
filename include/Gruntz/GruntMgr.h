@@ -405,9 +405,7 @@ public:
     }
     CActionOptions* m_actionOptionsMenu;
     CByteArray m_collectedWarpStoneFragments;
-    // @identity-TODO: Save and Load transfer this complete span; no trigger
-    // operation accesses its components to prove a scalar array or aggregate type.
-    char m_reserved274[0x10];
+    char m_unusedSaved[0x10];
     b32 m_levelWarpStoneCollected;
 
     FinishLevelState m_finishState;

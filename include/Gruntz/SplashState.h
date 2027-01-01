@@ -10,7 +10,7 @@
 class CSplashState : public CState {
 public:
     CSplashState() {
-        m_reserved1b4 = 0;
+        m_unused = 0;
     }
 
     RVA(0x0008d000, 0x55)
@@ -37,8 +37,7 @@ public:
 
     static CString s_titleName;
 
-    // @identity-TODO: constructor zeroes this word; splash timing never reads it.
-    i32 m_reserved1b4;
+    i32 m_unused;
     u32 m_splashCountdownMs;
 };
 

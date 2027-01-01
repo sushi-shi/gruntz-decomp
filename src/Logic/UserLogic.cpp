@@ -48,7 +48,7 @@ i32 CUserLogic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             accum >> m_actBits;
             delete[] buf;
             ar->Read(&m_gatedCallbackCode, sizeof(m_gatedCallbackCode));
-            ar->Read(&m_reserved2c, sizeof(m_reserved2c));
+            ar->Read(&m_unusedTwo, sizeof(m_unusedTwo));
             ar->Read(&g_logicTypesRegistered, sizeof(g_logicTypesRegistered));
             ar->Read(&m_previousAnimationActId, sizeof(m_previousAnimationActId));
             // proven: the payload of Archive is a long; the engine passes the object in it.
@@ -69,7 +69,7 @@ i32 CUserLogic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Write(&len, sizeof(len));
             ar->Write(accum.str(), len);
             ar->Write(&m_gatedCallbackCode, sizeof(m_gatedCallbackCode));
-            ar->Write(&m_reserved2c, sizeof(m_reserved2c));
+            ar->Write(&m_unusedTwo, sizeof(m_unusedTwo));
             ar->Write(&g_logicTypesRegistered, sizeof(g_logicTypesRegistered));
             ar->Write(&m_previousAnimationActId, sizeof(m_previousAnimationActId));
 

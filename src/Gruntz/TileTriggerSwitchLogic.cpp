@@ -72,7 +72,7 @@ b32 CTileTriggerSwitchLogic::Init(
     m_owner = owner;
     m_damageParam = damageParam;
     m_requiredPickupType = requiredPickupType;
-    m_reserved1c = 0;
+    m_unusedZero = 0;
     m_active = active;
     m_initialized = true;
     return true;
@@ -1258,7 +1258,7 @@ b32 CTileTriggerSwitchLogic::Save(CArchiver* ar) {
     ar->Write(&m_cellKey, sizeof(m_cellKey));
     ar->Write(&m_active, sizeof(m_active));
     ar->Write(&m_damageParam, sizeof(m_damageParam));
-    ar->Write(&m_reserved1c, sizeof(m_reserved1c));
+    ar->Write(&m_unusedZero, sizeof(m_unusedZero));
     ar->Write(&m_initialized, sizeof(m_initialized));
     ar->Write(&m_requiredPickupType, sizeof(m_requiredPickupType));
     for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
@@ -1280,7 +1280,7 @@ b32 CTileTriggerSwitchLogic::Load(CArchiver* s) {
     s->Read(&m_cellKey, sizeof(m_cellKey));
     s->Read(&m_active, sizeof(m_active));
     s->Read(&m_damageParam, sizeof(m_damageParam));
-    s->Read(&m_reserved1c, sizeof(m_reserved1c));
+    s->Read(&m_unusedZero, sizeof(m_unusedZero));
     s->Read(&m_initialized, sizeof(m_initialized));
     s->Read(&m_requiredPickupType, sizeof(m_requiredPickupType));
     for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
@@ -1320,8 +1320,8 @@ b32 CTileTriggerLogic::Save(CArchiver* s) {
     s->Write(&m_tileX, sizeof(m_tileX));
     s->Write(&m_tileY, sizeof(m_tileY));
     s->Write(&m_cellKey, sizeof(m_cellKey));
-    s->Write(&m_reserved14, sizeof(m_reserved14));
-    s->Write(&m_reserved18, sizeof(m_reserved18));
+    s->Write(&m_unusedSaved1, sizeof(m_unusedSaved1));
+    s->Write(&m_unusedSaved2, sizeof(m_unusedSaved2));
     s->Write(&m_initialized, sizeof(m_initialized));
     s->Write(&m_dutyOnSpan, sizeof(m_dutyOnSpan));
     s->Write(&m_leadInSpan, sizeof(m_leadInSpan));
@@ -1346,8 +1346,8 @@ b32 CTileTriggerLogic::Load(CArchiver* s) {
     s->Read(&m_tileX, sizeof(m_tileX));
     s->Read(&m_tileY, sizeof(m_tileY));
     s->Read(&m_cellKey, sizeof(m_cellKey));
-    s->Read(&m_reserved14, sizeof(m_reserved14));
-    s->Read(&m_reserved18, sizeof(m_reserved18));
+    s->Read(&m_unusedSaved1, sizeof(m_unusedSaved1));
+    s->Read(&m_unusedSaved2, sizeof(m_unusedSaved2));
     s->Read(&m_initialized, sizeof(m_initialized));
     s->Read(&m_dutyOnSpan, sizeof(m_dutyOnSpan));
     s->Read(&m_leadInSpan, sizeof(m_leadInSpan));

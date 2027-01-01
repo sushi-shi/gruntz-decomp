@@ -165,8 +165,8 @@ public:
         m_sendCountdownMs = 0;
         m_lastFrameTimeMs = timeGetTime();
         m_frameDeltaMs = 0;
-        m_reserved5ec = 0;
-        m_reserved5e8 = 0;
+        m_unusedTime2 = 0;
+        m_unusedTime1 = 0;
         m_accumTime = 0;
         m_lastFrameSyncTime = timeGetTime();
     }
@@ -316,27 +316,22 @@ public:
     CPlayer* m_localPlayer;
     i32 m_localPlayerId;
     i32 m_waitDialogReply;
-    // @identity-TODO: nothing reads or writes this word.
-    i32 m_reserved5c8;
+    i32 m_unusedDialogValue;
     i32 m_processedGameFrame;
-    // @identity-TODO: session reset only zeroes this word.
-    i32 m_reserved5d0;
+    i32 m_unusedGameFrame;
     i32 m_sendCountdownMs;
     i32 m_frameDeltaMs;
     i32 m_lastFrameTimeMs;
     u32 m_accumTime;
     i32 m_lastFrameSyncTime;
-    // @identity-TODO: state entry and session reset zero both words; timing code
-    // does not read them, so their original roles remain unknown.
-    i32 m_reserved5e8;
-    i32 m_reserved5ec;
+    i32 m_unusedTime1;
+    i32 m_unusedTime2;
     i32 m_playerLatencyMs[PLAYER_SLOT_COUNT];
     b32 m_dynCmdDelay;
 
     CDWordArray m_readyPlayerIds;
 
-    // @identity-TODO: unaccessed tail retained for TransitionState's CMulti allocation.
-    char m_pad618[0x660 - 0x618];
+    char m_unusedTail[0x660 - 0x618];
 };
 
 BOOL CALLBACK Multi_ServiceDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);

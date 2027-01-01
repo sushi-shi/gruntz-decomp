@@ -17,7 +17,6 @@ public:
 
     CString m_name;
     b32 m_marked;
-    // @identity-TODO: constructor-written payload; no consumer establishes its meaning.
     i32 m_data;
 };
 

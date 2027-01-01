@@ -18,7 +18,7 @@ GZ_ENUM_FLAGS_OPS(GameTextFlags)
 class CChatMgr {
 public:
     CChatMgr() {
-        m_reserved34 = 0;
+        m_unusedMoved = false;
         m_inputActive = false;
         m_arialFont = NULL;
         m_trainingFont = NULL;
@@ -72,7 +72,7 @@ public:
     u32 m_crowdedMessageHoldMs;
     i32 m_inputElapsedMs;
     b32 m_inputActive;
-    i32 m_reserved34; // set 1 with chat origin; never read
+    b32 m_unusedMoved;
     HFONT m_arialFont;
     HFONT m_trainingFont;
     HFONT m_messageFont;

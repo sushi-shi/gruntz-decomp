@@ -167,7 +167,6 @@ public:
     u32 m_height;
     u32 m_cellCount;
     PATHNODE* m_openList;
-    // @identity-TODO: initialized and reset to zero; path searches never read it.
     i32 m_unused;
     CPoint m_start;
     CPoint m_goal;

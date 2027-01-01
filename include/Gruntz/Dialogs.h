@@ -93,9 +93,7 @@ protected:
 
 public:
     class CGruntzMgr* m_gameManager;
-    // @identity-TODO: unaccessed span required by m_usesCustomMap's retail offset;
-    // dialog initialization and data exchange do not identify its members.
-    char m_pad60[8];
+    char m_unused[8];
     b32 m_usesCustomMap;
     CString m_worldName;
 
@@ -250,14 +248,10 @@ public:
 
     class CGruntzMgr* m_gameManager;
     CConMgr* m_latencyList;
-    // @identity-TODO: unaccessed span required by m_usesCustomMap's retail offset;
-    // dialog initialization and data exchange do not identify its members.
-    char m_pad64[8];
+    char m_unused[8];
     b32 m_usesCustomMap;
     CString m_mapName;
-    // @identity-TODO: only list construction/destruction uses this member;
-    // latency options and map selection use different storage.
-    CStringList m_reserved74;
+    CStringList m_unusedStrings;
 
 protected:
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;

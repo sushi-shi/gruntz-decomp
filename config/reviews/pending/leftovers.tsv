@@ -38,3 +38,113 @@ names	field:CLogic::m_reserved15c	rename:m_scratchFloat8	between two proven floa
 names	field:CLogic::m_reserved160	rename:m_scratchFloat9	a float: Claw keeps the speed along x in it (0x4a04ea)
 names	field:CLogic::m_reserved164	rename:m_scratchFloat10	a float: Claw keeps the speed along y in it (0x4a0528)
 names	field:CLogic::m_reserved16c	rename:m_scratchPointer	a pointer: not saved, and Claw keeps a coordinate list in it (0x475fd8)
+names	field:CDynamic::m_reservede0	rename:m_attachedObject	a sprite of the object's own, set to NULL by Setup and not saved: Claw stores what it creates for the object there and deletes it with the object (0x4753bc, 0x4756c2)
+names	field:CDynamic::m_reserved100	rename:m_unusedMoveRes	saved and loaded only; behind m_moveResX and m_moveResY
+names	field:CDynamic::m_reserved110	rename:m_unusedSpawnValue	saved and loaded only; behind the spawn point
+names	field:CDynamic::m_reserved16c	rename:m_unusedSpeed1	saved and loaded only; behind m_speedX and m_speedY
+names	field:CDynamic::m_reserved170	rename:m_unusedSpeed2	saved and loaded only; behind m_speedX and m_speedY
+names	field:CDynamic::m_reserved17c	rename:m_unusedDelta	saved and loaded only; behind m_deltaX and m_deltaY
+names	field:CDynamic::m_reserved180	rename:m_gameFlags	a word of flags for the game: Claw sets and tests its bits 0x1 to 0x10000 (0x4a43e2, 0x4513f3); Gruntz clears, saves and loads it
+names	field:CSprite::m_reserved18c	rename:m_unusedFrameIndex	set to -1 with m_frameIndex, saved and loaded, never read, in Claw as here
+names	field:CContainerObject::m_reserved1f8	rename:m_unused	only ever set to zero
+names	field:WwdGridNode::m_reserved08	rename:m_unused	only ever set to zero
+names	field:CGruntzMgr::m_reserved3c	rename:m_unusedManager	Term deletes it among the managers; nothing ever creates it
+names	field:CGruntzMgr::m_reserved4c	rename:m_unusedZero1	only ever set to zero
+names	field:CGruntzMgr::m_reserved64	rename:m_unusedZero2	only ever set to zero
+names	field:CGruntzMgr::m_reserveda8	rename:m_unusedZero3	only ever set to zero
+names	field:CGruntzMgr::m_reservedb4	rename:m_unusedLobbyFlag	cleared by the constructor and when a lobby launch starts, never read
+names	field:CGruntzMgr::m_reservedcc	rename:m_unusedThirty	set to 30 by the constructor, never read
+names	field:CMultiBootyState::m_reserved1b4	rename:m_unused	only ever set to zero
+names	field:CBattlezDlg::m_pad60	rename:m_unused	nothing reads or writes the eight bytes
+names	field:CMultiStartDlg::m_pad64	rename:m_unused	nothing reads or writes the eight bytes
+names	field:CMultiStartDlg::m_reserved74	rename:m_unusedStrings	a CStringList by its constructor and destructor; nothing fills or reads it
+names	field:CDDPalette::m_reserved	rename:m_unused	only ever set to zero
+names	field:CMulti::m_reserved5c8	rename:m_unusedDialogValue	nothing reads or writes it; behind the reply of the wait dialog
+names	field:CMulti::m_reserved5d0	rename:m_unusedGameFrame	set to zero with the frame counters of a new session, never read
+names	field:CMulti::m_reserved5e8	rename:m_unusedTime1	ResetFrameTiming sets it to zero among the frame times, never read
+names	field:CMulti::m_reserved5ec	rename:m_unusedTime2	ResetFrameTiming sets it to zero among the frame times, never read
+names	field:CMulti::m_pad618	rename:m_unusedTail	the allocation in TransitionState is this much longer than the last member used
+names	field:CInputDeviceGroup::m_reserved00	rename:m_unused	only ever set to zero
+names	field:CHelpState::m_reserved1b4	rename:m_unused	the allocation in TransitionState holds it, no member touches it
+names	field:CSplashState::m_reserved1b4	rename:m_unused	only ever set to zero
+names	field:CPlay::m_reserved1b4	rename:m_unusedString	a CString by its constructor and destructor; nothing sets or reads it
+names	field:CPlay::m_pad1b8	rename:m_unusedWord	nothing reads or writes it
+names	field:CPlay::m_reserved1c8	rename:m_unusedPlayFlag	set to false by the constructor, never read
+names	field:CPlay::m_reserved2f0	rename:m_unusedSaved	set to zero, saved and loaded, never read
+names	field:CCreditsState::m_reserved20c	rename:m_unusedPhase	1 in the constructor, 2 when the credits start, never read
+names	field:CChatMgr::m_reserved34	rename:m_unusedMoved	set when the chat box takes a new place, never read
+names	field:CAniFrameRecord::m_reserved28	rename:m_unused	read from the ANI file, used nowhere
+names	field:CUserLogic::m_reserved2c	rename:m_unusedTwo	set to 2 by the constructor, saved and loaded, never read
+names	field:CGrunt::m_reserved18c	rename:m_unusedAttribute1	SetAttributes sets it to zero; saved and loaded, never read
+names	field:CGrunt::m_reserved418	rename:m_unusedAttribute2	SetAttributes sets it to zero; saved and loaded, never read
+names	field:CGrunt::m_reserved1a8	rename:m_unusedSaved1	saved and loaded only
+names	field:CGrunt::m_reserved1ac	rename:m_unusedSaved2	saved and loaded only
+names	field:CGrunt::m_reserved1b0	rename:m_unusedSaved3	saved and loaded only
+names	field:CGrunt::m_reserved1b4	rename:m_unusedSaved4	saved and loaded only
+names	field:CGrunt::m_reserved1dc	rename:m_unusedPx	a point set to zero with the grunt's pixel positions; saved and loaded, never read
+names	field:CGrunt::m_reserved210	rename:m_unusedStep	set to zero when a step starts and when the grunt stops; saved and loaded, never read
+names	field:CGrunt::m_reserved3dc	rename:m_unusedSavedPair	two numbers saved in one piece, used nowhere
+names	field:CGrunt::m_reserved42c	rename:m_unusedSound1	set to zero by the constructor behind the two looping sounds; saved and loaded, never read
+names	field:CGrunt::m_reserved430	rename:m_unusedSound2	set to zero by the constructor behind the two looping sounds; saved and loaded, never read
+names	field:CGrunt::m_reserved8d0	rename:m_unusedSaved5	saved and loaded only
+names	field:WwdTileImageRecord::m_reserved4	rename:m_reserved	a word of the file record that every reader skips
+names	field:CGruntMgr::m_reserved274	rename:m_unusedSaved	sixteen bytes saved and loaded in one piece, used nowhere
+names	field:CTileTriggerLogic::m_reserved14	rename:m_unusedSaved1	saved and loaded only
+names	field:CTileTriggerLogic::m_reserved18	rename:m_unusedSaved2	saved and loaded only
+names	field:CTileTriggerSwitchLogic::m_reserved1c	rename:m_unusedZero	set to zero, saved and loaded, never read
+names	field:CGruntzStatusBar::m_reserved2a0	rename:m_unusedClock1	a CTimer by its constructor and Archive; never read
+names	field:CGruntzStatusBar::m_reserved2b0	rename:m_unusedClock2	a CTimer by its constructor and Archive; reset with the bar, never read
+names	field:CGruntzStatusBar::m_reserved34c	rename:m_unusedSaved1	saved and loaded only
+names	field:CGruntzStatusBar::m_reserved350	rename:m_unusedSaved2	saved and loaded only
+names	field:CGruntzStatusBar::m_pad4e4	rename:m_unusedWord	nothing reads or writes it
+names	field:CGruntzStatusBar::m_reserved544	rename:m_unusedOne	set to 1, saved and loaded, never read
+names	field:CState::m_reserved38	rename:m_unusedFlag	set to zero, saved and loaded, never read
+names	field:CState::m_reserved44	rename:m_unusedIndex1	set to -1, saved and loaded, never read, in Get Medieval as here
+names	field:CState::m_reserved48	rename:m_unusedIndex2	set to -1, saved and loaded, never read, in Get Medieval as here
+names	field:CState::m_reserved14c	rename:m_unusedZero	set to zero, saved and loaded, never read, in Get Medieval as here
+names	field:CPreviewState::m_pad1b4	rename:m_unused	nothing reads or writes it
+names	field:CPlayer::m_reserved	rename:m_unused	only ever set to zero
+names	field:CAniSource::m_pad00	rename:m_reserved1	the ANI file's header; no reader looks at it
+names	field:CAniSource::m_pad14	rename:m_reserved2	the ANI file's header; no reader looks at it
+names	field:CDDrawPaletteRegistry::m_reservedMap2	rename:m_unusedMap1	made and destroyed with the class, used nowhere
+names	field:CDDrawPaletteRegistry::m_reservedMap3	rename:m_unusedMap2	made and destroyed with the class, used nowhere
+names	field:CCompConAI::m_reserved01c	rename:m_unusedOne	set to 1, saved and loaded, never read
+names	field:CCompConAI::m_reserved020	rename:m_unusedLimit1	set to 64, saved and loaded, never read
+names	field:CCompConAI::m_reserved024	rename:m_unusedLimit2	set to 64, saved and loaded, never read
+names	field:CCompConAI::m_reserved028	rename:m_unusedLimit3	set to 64, saved and loaded, never read
+names	field:CCompConAI::m_reserved02c	rename:m_unusedChance1	set to 50 as m_defenderChance behind it is; saved and loaded, never read
+names	field:CCompConAI::m_reserved034	rename:m_unusedSaved1	saved and loaded only
+names	field:CCompConAI::m_reserved038	rename:m_unusedSaved2	saved and loaded only
+names	field:CCompConAI::m_reserved03c	rename:m_unusedSaved3	saved and loaded only
+names	field:CCompConAI::m_reserved040	rename:m_unusedSaved4	saved and loaded only
+names	field:CCompConAI::m_reserved044	rename:m_unusedSaved5	saved and loaded only
+names	field:CCompConAI::m_reserved088	rename:m_unusedChance2	set to 50, saved and loaded, never read; the chances of the class are 50
+names	field:CCompConAI::m_reserved09c	rename:m_unusedDelay	set to 2000 as m_idleAttackWaypointDelay behind it is; saved and loaded, never read
+names	field:CCompConAI::m_reserved0a8	rename:m_unusedChance3	set to 50, saved and loaded, never read; the chances of the class are 50
+names	field:CCompConAI::m_reserved0d8	rename:m_unusedSaved6	saved and loaded only
+names	field:CCompConAI::m_reserved104	rename:m_unusedValues1	an array of numbers, saved and loaded, filled by nothing
+names	field:CCompConAI::m_reserved118	rename:m_unusedValues2	an array of numbers, saved and loaded, filled by nothing
+names	field:CCompConAI::m_reserved12c	rename:m_unusedSavedValues	four numbers saved in a loop, used nowhere
+names	field:CCompConAI::m_reserved13c	rename:m_unusedValueIndex	set to zero where the two arrays are emptied; saved and loaded, never read
+names	field:CCompConAI::m_reserved144	rename:m_claimDelay	a random 5 to 8 seconds: the delay of m_claimTimer behind it, as in m_spawnTimer and m_gruntCreationTime; saved and loaded, never read
+names	field:CCompConAI::m_reserved14c	rename:m_claimLastFire	zero with the claim timer, as m_spawnLastFire with the spawn timer; saved and loaded, never read
+names	field:CNetMgr::m_reserved	rename:m_unused	the allocation in CMulti is this word longer than the last member used
+names	field:CUserScore::m_reserved00	rename:m_unusedHeader	cleared and copied with the record, used nowhere, in Claw as here
+names	field:CUserScore::m_reserved	rename:m_unusedTail	cleared and copied with the record, used nowhere, in Claw as here
+names	field:CUserBody::m_headerWord	rename:m_flags	Claw refuses to upload a user whose bit 0x4 is set here (1998-01-06, 0x4a1fbc)
+names	field:CUserBody::m_pad08	rename:m_unused	cleared and copied with the record, used nowhere
+names	field:WwdHeader::m_reserved04	rename:m_reserved1	zero in each of the 60 levels that came with the three level editors
+names	field:WwdHeader::m_reserved0c	rename:m_reserved2	zero in each of the 60 levels that came with the three level editors
+names	field:WwdHeader::m_reserved2d8	rename:m_reserved3	zero in each of the 60 levels that came with the three level editors
+names	field:WwdHeader::m_reserved2f0	rename:m_reserved4	zero in each of the 60 levels that came with the three level editors
+names	field:WwdPlaneHeader::m_reserved04	rename:m_reserved1	zero in each of the 60 levels that came with the three level editors
+names	field:WwdPlaneHeader::m_reserved0c	rename:m_reserved2	zero in each of the 60 levels that came with the three level editors
+names	field:WwdPlaneHeader::m_reserved94	rename:m_reserved3	zero in each of the 60 levels that came with the three level editors
+names	field:WwdTileDescTable::m_reserved04	rename:m_reserved1	zero in each of the 60 levels that came with the three level editors
+names	field:WwdTileDescTable::m_reserved0c	rename:m_reserved2	zero in each of the 60 levels that came with the three level editors
+names	field:GameInfo::m_pad10c	rename:m_szWindowName	inferred: the second half of m_szWindowName[0x80]; the command line and the class name are 0x80 long too, and no code touches the span
+names	class:CFileImagePal	keep	gone: it was CDDPalette, whose m_entries is the one member SaveBmp8 reads (offset 0x0c); CDib::Save8 takes the library's palette class at the same place
+names	field:CInputDevice::m_padc	rename:m_unusedGuid	inferred: 16 bytes, a GUID's, between the device pointers and the DIDEVICEINSTANCE; nothing reads or writes it
+names	field:CMouseDevice::m_pad2b8	rename:m_unusedState	inferred: 16 bytes, a DIMOUSESTATE's, at the end of the mouse device; CreateDevice makes another one on the heap
+names	field:CNetPlayerUpdatePacket::m_reserved	rename:m_preferredPlayerIndex	the three player records have one layout, and the registration packet fills this byte with the preferred slot
+names	field:CNetPlayerRecord::m_reserved	rename:m_preferredPlayerIndex	the three player records have one layout, and the registration packet fills this byte with the preferred slot

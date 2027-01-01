@@ -400,7 +400,7 @@ b32 CMulti::SetLevel(i32 level, i32 unused) {
     g_gameClockMs = 0;
     g_frameTime = 0;
     m_savedGameTimeMs = 0;
-    m_reserved5d0 = 0;
+    m_unusedGameFrame = 0;
     ResetFrameTiming();
     m_processedGameFrame = m_multiMgr->GetGameFrame() - 1;
     m_outOfSync = false;
@@ -427,7 +427,7 @@ b32 CMulti::SetLevel(i32 level, i32 unused) {
     g_gameClockMs = 0;
     g_frameTime = 0;
     m_savedGameTimeMs = 0;
-    m_reserved5d0 = 0;
+    m_unusedGameFrame = 0;
     ResetFrameTiming();
     m_processedGameFrame = m_multiMgr->GetGameFrame() - 1;
     m_outOfSync = false;

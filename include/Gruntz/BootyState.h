@@ -144,7 +144,7 @@ public:
 class CMultiBootyState : public CState {
 public:
     CMultiBootyState() {
-        m_reserved1b4 = 0;
+        m_unused = 0;
         m_sequencePhase = BOOTYSEQ_START;
     }
 
@@ -179,8 +179,7 @@ public:
 
     b32 HandleContinueInput();
 
-    // @identity-TODO: construction and activation zero this word; no semantic read.
-    i32 m_reserved1b4;
+    i32 m_unused;
     BootySeqPhase m_sequencePhase;
     CSprite* m_puddleSprites[4];
     CSprite* m_gruntSprites[4];

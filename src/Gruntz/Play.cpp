@@ -5652,7 +5652,7 @@ b32 CPlay::Save(CArchiver* ar) {
     ar->Write(&m_savedGameTimeMs, sizeof(m_savedGameTimeMs));
     ar->Write(&m_rngSeed, sizeof(m_rngSeed));
     ar->Write(&m_cursorOverStatusBar, sizeof(m_cursorOverStatusBar));
-    ar->Write(&m_reserved2f0, sizeof(m_reserved2f0));
+    ar->Write(&m_unusedSaved, sizeof(m_unusedSaved));
     ar->Write(&m_selectedCursorId, sizeof(m_selectedCursorId));
     ar->Write(&m_cursorId, sizeof(m_cursorId));
     ar->Write(&m_cursorOffset, sizeof(m_cursorOffset));
@@ -5759,7 +5759,7 @@ b32 CPlay::Load(CArchiver* ar) {
     ar->Read(&m_savedGameTimeMs, sizeof(m_savedGameTimeMs));
     ar->Read(&m_rngSeed, sizeof(m_rngSeed));
     ar->Read(&m_cursorOverStatusBar, sizeof(m_cursorOverStatusBar));
-    ar->Read(&m_reserved2f0, sizeof(m_reserved2f0));
+    ar->Read(&m_unusedSaved, sizeof(m_unusedSaved));
     ar->Read(&m_selectedCursorId, sizeof(m_selectedCursorId));
     ar->Read(&m_cursorId, sizeof(m_cursorId));
     ar->Read(&m_cursorOffset, sizeof(m_cursorOffset));

@@ -51,9 +51,9 @@ b32 CState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
 
     m_faderMgr = gameManager->m_faderMgr;
     m_levelIndex = levelIndex;
-    m_reserved44 = -1;
-    m_reserved48 = -1;
-    m_reserved14c = 0;
+    m_unusedIndex1 = -1;
+    m_unusedIndex2 = -1;
+    m_unusedZero = 0;
     m_levelArea = LevelAreaForLevel(levelIndex);
     m_previousStateId = static_cast<GameStateId>(previousStateId);
     sprintf(m_versionString, "Alpha Version, Build %i, Monolith Productions Inc.", g_buildNumber);
@@ -612,13 +612,13 @@ b32 CState::Save(CArchiver* ar) {
     ar->Write(&m_levelIndex, sizeof(m_levelIndex));
     ar->Write(&m_levelArea, sizeof(m_levelArea));
     ar->Write(&m_previousStateId, sizeof(m_previousStateId));
-    ar->Write(&m_reserved38, sizeof(m_reserved38));
+    ar->Write(&m_unusedFlag, sizeof(m_unusedFlag));
     ar->Write(&m_ready, sizeof(m_ready));
     ar->Write(&m_returningToMenu, sizeof(m_returningToMenu));
-    ar->Write(&m_reserved44, sizeof(m_reserved44));
-    ar->Write(&m_reserved48, sizeof(m_reserved48));
+    ar->Write(&m_unusedIndex1, sizeof(m_unusedIndex1));
+    ar->Write(&m_unusedIndex2, sizeof(m_unusedIndex2));
     ar->Write(m_versionString, sizeof(m_versionString));
-    ar->Write(&m_reserved14c, sizeof(m_reserved14c));
+    ar->Write(&m_unusedZero, sizeof(m_unusedZero));
     ar->Write(&m_cursorX, sizeof(m_cursorX));
     ar->Write(&m_cursorY, sizeof(m_cursorY));
     ar->Write(&m_statusBarDragOffsetX, sizeof(m_statusBarDragOffsetX));
@@ -644,13 +644,13 @@ b32 CState::Load(CArchiver* ar) {
     ar->Read(&m_levelIndex, sizeof(m_levelIndex));
     ar->Read(&m_levelArea, sizeof(m_levelArea));
     ar->Read(&m_previousStateId, sizeof(m_previousStateId));
-    ar->Read(&m_reserved38, sizeof(m_reserved38));
+    ar->Read(&m_unusedFlag, sizeof(m_unusedFlag));
     ar->Read(&m_ready, sizeof(m_ready));
     ar->Read(&m_returningToMenu, sizeof(m_returningToMenu));
-    ar->Read(&m_reserved44, sizeof(m_reserved44));
-    ar->Read(&m_reserved48, sizeof(m_reserved48));
+    ar->Read(&m_unusedIndex1, sizeof(m_unusedIndex1));
+    ar->Read(&m_unusedIndex2, sizeof(m_unusedIndex2));
     ar->Read(m_versionString, sizeof(m_versionString));
-    ar->Read(&m_reserved14c, sizeof(m_reserved14c));
+    ar->Read(&m_unusedZero, sizeof(m_unusedZero));
     ar->Read(&m_cursorX, sizeof(m_cursorX));
     ar->Read(&m_cursorY, sizeof(m_cursorY));
     ar->Read(&m_statusBarDragOffsetX, sizeof(m_statusBarDragOffsetX));

@@ -21,7 +21,7 @@ public:
         m_scrollSpeed = 0;
         m_scrollRect.SetRect(0, 0, 0x280, 0x1e0);
         m_drawRect.SetRect(0, 0, 0x280, 0x1e0);
-        m_reserved20c = 1;
+        m_unusedPhase = 1;
         m_smackMgr = NULL;
         m_videoPlaying = false;
         m_musicStarted = false;
@@ -75,7 +75,7 @@ public:
     double m_scrollOffset;
     double m_scrollSpeed;
     b32 m_videoPlaying;
-    i32 m_reserved20c; // 1 in init, 2 in credits; never read
+    i32 m_unusedPhase;
     CSmackMgr* m_smackMgr;
 
     i32 InitAttractTitle();

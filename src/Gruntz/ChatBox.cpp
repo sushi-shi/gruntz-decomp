@@ -53,7 +53,7 @@ void CGruntzChatBox::SetPos(i32 layout) {
         m_originX = 160;
         m_originY = g_pGruntzMgr->GetModeSize().cy - 66;
     }
-    m_gameText->m_reserved34 = 1;
+    m_gameText->m_unusedMoved = true;
 }
 
 RVA(0x000205c0, 0x741)

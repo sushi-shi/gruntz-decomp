@@ -261,7 +261,6 @@ private:
 
 public:
     LevelCoordRect m_viewportRect;
-    // @identity-TODO: constructed and destroyed with the level; nothing fills or reads it.
     CObArray m_unusedArray;
     CObArray m_planes;
     CObArray m_imageSets;
