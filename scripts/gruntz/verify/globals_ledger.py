@@ -120,6 +120,9 @@ class Retail(NamedTuple):
     bss_names: dict | None = None    # identifier -> Counter of .bss verdicts
 
 
+_NAMELESS = re.compile(r"\?A0x[0-9A-F]{8}(?=@)")
+
+
 def _identifier_key(decorated: str) -> str:
     """A decorated name with the rva a header copy carries taken out."""
     from gruntz.core import msvc_names
@@ -215,7 +218,10 @@ def _decorated(decl: Decl) -> str:
     if not mangled:
         return ""
     internal = decl.fact("linkage") in ("internal", "no_linkage")
-    return msvc_names.data(mangled, internal=internal, decorated=True)
+    # clang names an anonymous namespace for the path of the file it compiles,
+    # so the number is another one in every worktree
+    return _NAMELESS.sub("?A0x", msvc_names.data(mangled, internal=internal,
+                                                 decorated=True))
 
 
 def _rva(decl: Decl, message_maps: dict) -> int | None:

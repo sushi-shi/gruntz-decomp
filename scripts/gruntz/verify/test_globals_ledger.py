@@ -206,5 +206,20 @@ class VerdictTests(unittest.TestCase):
             self.assertIn("was ok", merged.rows[0][ledger.NOTE])
 
 
+class Spelling(unittest.TestCase):
+    def test_a_name_in_an_anonymous_namespace_is_the_same_in_every_checkout(self):
+        """clang puts a hash of the source's path into the name."""
+        class Fact:
+            def __init__(self, number):
+                self.facts = {"mangled": f"?s_seed@?1??Roll@?A0x{number}@@YAHXZ@4JA",
+                              "linkage": "internal"}
+
+            def fact(self, name):
+                return self.facts.get(name, "")
+        names = {gl._decorated(Fact(number)) for number in ("695AA176", "B141E636")}
+        self.assertEqual(len(names), 1)
+        self.assertIn("?A0x@@", names.pop())
+
+
 if __name__ == "__main__":
     unittest.main()
