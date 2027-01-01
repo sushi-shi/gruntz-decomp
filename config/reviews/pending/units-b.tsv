@@ -1,0 +1,156 @@
+list	key	verdict	note
+names	file:FontConfig.h	keep	done: ChatMgr.h, after the class
+names	file:FontConfig.cpp	keep	done: ChatMgr.cpp, after the class and its place between ChatBox.cpp and CheatMgr.cpp
+names	file:Timer.h	keep	Timer.h holds CTimer (was ClockInterval.h); CLevelTimer stands in LevelTimer.h
+names	file:ClockInterval.h	keep	done: Timer.h, which holds CTimer
+names	file:SpawnList.h	keep	done: SetList.h, after CSetList
+names	file:SpawnListInline.h	keep	done: SetListInline.h
+names	file:FecCrypt.h	keep	done: FecMgr.h, beside SmackMgr.h
+names	file:FecCrypt.cpp	keep	done: FecMgr.cpp, in the folder of the library it arrives in
+names	file:WwdGameObject.h	keep	done: CallbackObject.h; holds CCallbackObject and the record of a saved object
+names	file:DDrawWorkerRegistry.h	keep	done: ImageSetMgr.h, with the class
+names	file:DDrawWorkerRegistry.cpp	keep	done: ImageSetMgr.cpp, with the class
+names	file:WorkerLookup.h	keep	done: WapFindInline.h; the two look-ups of CWap
+names	file:AniElement.h	keep	done: Ani.h, after CAni
+names	file:AniElementInline.h	keep	done: AniInline.h
+names	file:AniRecordView.h	keep	done: AniFrameRecord.h, one header with AniRecord.h
+names	file:AniRecord.cpp	keep	done: AniFrameRecord.cpp; CDDrawPaletteResource has its own file
+names	file:DDrawWorkerHost.h	keep	done: LevelPlane.h, after CLevelPlane
+names	file:DDrawWorkerHostDrawMacros.h	keep	done: LevelPlaneDrawMacros.h
+names	file:ResolveNode.h	keep	done: RenderState.h, after CRenderState
+names	file:ResolveNodeInline.h	keep	done: RenderStateInline.h
+names	file:DrawSubWorkerInline.h	keep	done: RenderSurfaceInline.h; one inline member of CRenderSurface
+names	file:DDrawWorkerList.h	keep	done: TransientDrawList.h, after the class
+names	file:DDrawPlacedWorker.h	keep	done: TransientItems.h; the draw item and its two kinds
+names	file:BattlezMapConfig.cpp	keep	done: CompConAI.cpp, after the proven class; between CommandMgr.cpp and Config_Audio.cpp in the link order
+names	file:VideoOptions.cpp	keep	done: Config_Display.cpp, after its dialog; in front of ConMgr.cpp in the link order
+names	file:VideoConfig.cpp	keep	done: Config_Audio.cpp, after its dialog
+names	file:VideoConfig.h	keep	done: Config_Audio.h
+names	file:GruntzPlayer.cpp	keep	done: PlayerSlot.cpp, after CPlayerSlot; between Play.cpp and PlayAssetLoad.cpp in the link order
+names	file:WwdGameObjectRender.cpp	keep	done: ContainerObject.cpp; CDotObject has its own file
+names	file:DDrawSurfaceMgr.h	keep	done: Wap.h, holds CWap
+names	file:DDrawSurfaceMgr.cpp	keep	done: Wap.cpp, holds CWap
+names	file:DDrawSubMgrPages.h	keep	done: PageMgr.h; the pages' manager and their base
+names	file:DDrawSubMgrPages.cpp	keep	done: PageMgr.cpp, with the class
+names	file:DDrawSubMgrPagesInline.h	keep	done: PageMgrInline.h
+names	file:DDrawSurfacePair.h	keep	done: VirtPage.h; CVirtPage and the front page
+names	file:DDPageMgr.cpp	keep	done: SmackMgr.cpp, holds CSmackMgr only
+names	file:DataBuffer.cpp	keep	done: ShadeTable.cpp, holds the methods of CShadeTable
+names	file:Dialogs.cpp	keep	done: BattlezDlg.cpp, after the RTTI class
+names	file:CustomLevelDlg.cpp	keep	done: BattlezDlgCustom.cpp, after the RTTI class
+names	file:BootyStateActivate.cpp	keep	done: BootyState.cpp
+names	file:ChatBoxOwner.cpp	keep	done: ChatBox.cpp, holds CGruntzChatBox
+names	file:ChatBoxOwner.h	keep	done: ChatBox.h
+names	file:LoadGameMenu.cpp	keep	done: LoadGameDialog.cpp, the twin of SaveGameDialogs.cpp
+names	file:LoadGameMenu.h	keep	done: LoadGameDialog.h
+names	file:LobbyDialogs.cpp	keep	done: MultiDialogs.cpp; every function is Multi_...Dlg
+names	file:LobbyDialogs.h	keep	done: MultiDialogs.h
+names	file:PlayerSlot.h	keep	holds CPlayerSlot and the enum of the slots
+names	file:LevelPreview.cpp	keep	done: PreviewState.cpp, after the class; in front of Projectile.cpp in the link order
+names	file:DroppedObject.cpp	keep	done: ObjectDropper.cpp; begins with that class and stands between MultiStartDlg.cpp and Play.cpp
+names	file:TileLogicPump.cpp	keep	done: TileTrigger.cpp, after the RTTI class
+names	file:NameRecord.cpp	keep	done: GameInfo.cpp, one file with GameInfoString.cpp
+names	file:WwdAniDrawValue.h	keep	done: AnimationEventCode.h
+names	file:WwdGridShell.h	keep	done: ObjectActivationGrid.h
+names	class:CImageSetRegistry	keep	done: CImageSetMgr, inferred: every other manager CWap makes is a C...Mgr
+names	class:CDisplayBuffers	keep	done: CPageMgr, inferred: it makes the three pages, beside CDynamicMgr, CLogicMgr, CAniMgr and CSoundMgr
+names	file:AniRecord.h	keep	gone: one header with AniRecordView.h, AniFrameRecord.h
+names	file:FileStream.h	keep	gone: its functions are CMulti's
+names	class:CFileLog	keep	gone: the functions are members of CMulti
+names	file:GruntzPlayer.h	keep	gone: PlayerSlot.h holds the class and the enum
+names	macro:ADD_SOUND_CUE_ENTRY	keep	gone: the loaders call AddCue, which cl expands
+names	file:DDrawSurfacePair.cpp	keep	gone: ten files, one for each class
+names	file:BzKindDispatch.cpp	keep	gone: the first function of ConMgr.cpp
+names	file:KeyedList.cpp	keep	gone: part of ConMgr.cpp
+names	file:FileStream.cpp	keep	gone: the tail of Multi.cpp
+names	file:WwdGameObject.cpp	keep	gone: Sprite.cpp, Dynamic.cpp and ImageSet.cpp
+names	method:CDDSurface::IsLost	keep	the test both RestoreIfLost need as an inline call; was a file-local helper in two files
+names	file:Config_Display.h	keep	the declarations of Config_Display.cpp
+names	method:CMulti::CloseLogFile	keep	was CFileLog's; no name tried fits the slot
+names	method:CMulti::IsLoggingEnabled	todo	returns false, no caller; marked @identity-TODO; was CFileLog's
+names	method:CMulti::OpenGruntzLog	keep	starts c:\gruntz.log anew; was CFileLog's
+names	method:CMulti::OpenLogFile	keep	was CFileLog's; no name tried fits the slot
+names	file:TileImageSet.h	keep	CTileImageSet, the base that CGameLevel's inline members use; the derived classes stand behind CGameLevel
+names	file:FontRenderer.cpp	keep	named for its class; in Claw in front of Font's object, in Gruntz behind it
+names	enum:ConfigAudioDlgId@Config_Audio.cpp	keep	the control ids of Config_AudioDlg
+names	typedef:ConfigAudioDlgId@Config_Audio.cpp	keep	the control ids of Config_AudioDlg
+names	file:NetProviderNode.cpp	keep	named for its class; the Claw of 1997 has the error report between it and CPlayer
+names	file:Player.cpp	keep	named for its class; see NetProviderNode.cpp
+names	file:Session.cpp	keep	named for its class; pulled by a request of its own, in retail's order
+names	file:Dynamic.cpp	keep	one class, one object of the framework: pulled in retail's order by a request of its own
+names	file:ImageSet.cpp	keep	CImageSet; in Claw behind CAniMgr, not behind CDynamic
+names	file:Sound.cpp	keep	CSound; in Claw in front of CSoundMgr's object
+names	file:Sprite.cpp	keep	one class, one object of the framework: pulled in retail's order by a request of its own
+names	file:GameMgr.cpp	keep	CGameMgr; Claw and Get Medieval have it away from CGameApp
+names	file:Ani.cpp	keep	one class, one object of the framework: pulled in retail's order by a request of its own
+names	file:DDrawFrontSurface.cpp	keep	named for its class; the Claw of 1997-07-13 has the palette registry between it and CVirtPage
+names	file:DDrawPaletteRegistry.cpp	keep	named for its class; in Claw between CVirtPage and CDDrawFrontSurface
+names	file:DDrawPaletteResource.cpp	keep	named for its class; the Claw of 1998-01-06 has it in front of CAniFrameRecord
+names	file:DotObject.cpp	keep	one class, one object of the framework: pulled in retail's order by a request of its own
+names	file:FileMem.cpp	keep	one class, one object of the framework: pulled in retail's order by a request of its own
+names	file:Logic.cpp	keep	one class, one object of the framework: pulled in retail's order by a request of its own
+names	file:LogicMgr.cpp	keep	one class, one object of the framework: pulled in retail's order by a request of its own
+names	file:RenderState.cpp	keep	one class, one object of the framework: pulled in retail's order by a request of its own
+names	file:TransientDrawList.cpp	keep	named for its class; in Claw behind CAni or beside CSound, never in front of CVirtPage
+names	file:TransientItems.cpp	keep	CTransientPixel and CTransientImage; one class, one object of the framework: pulled in retail's order by a request of its own
+names	file:VirtPage.cpp	keep	named for its class; see DDrawFrontSurface.cpp
+names	enumerator:BOOTY_CHEATS_PER_AREA	keep	the attributes file has C1 to C3 per area
+names	enumerator:BOOTY_CHEAT_COUNT	keep	eight areas of three and the one for a perfect game
+names	enumerator:BOOTY_CHEAT_GAME_PERFECT	keep	the Secret of Secretz
+names	enumerator:BOOTY_FRAME_MS	keep	the interval of the state's frame timer
+names	enumerator:CHEAT_CODE_SHIFT	keep	CCheatMgr adds the same 61 to what is typed
+names	enumerator:PERFECT_MARGIN_PX	keep	how far off the screen the PERFECT sprite starts and ends
+names	enumerator:WARPLETTER_START_Y	keep	where a grunt starts to walk to its letter
+names	enumerator:WARPLETTER_Y	keep	the row of the warp letters
+names	field:BootyCheatInfo::m_description	keep	the Desc value of the cheat in the attributes file
+names	field:BootyCheatInfo::m_encodedCode	keep	the Text value, each letter 61 too high until ShowSecretz decodes it
+names	struct:BootyCheatInfo	keep	one cheat of the BootyCheatz section
+names	function:Config_DisplayDlg	proven	jump table: named after the dialog resource, 12 of 12 (was VideoOptionsDlgProc)
+names	function:Display_FillDialog	keep	renamed from DialogInit. done: proven, the same verbs as Audio_FillDialog and Audio_ReadDialog fit both slots of VideoOptions.cpp
+names	function:Display_ReadDialog	keep	renamed from SaveVideoCheckboxes. done: proven with Display_FillDialog
+names	global:g_gruntzLogFile	keep	the CFile on c:\gruntz.log
+names	global:g_colorNames	keep	fits every reader and writer
+names	global:g_difficultyNames	keep	fits every reader and writer
+names	enumerator:PREVIEW_DISPLAY_MS	keep	how long a preview screen stays
+names	global:g_wwdObjIdCounter	keep	our name; no native witness, fits its uses
+names	file:ImageSetMgr.h	keep	named for its class
+names	global:g_aniParsedCueListBytes	keep	ours: bytes of the cue-name list the last Parse met, which CAni::Build adds to the record size
+names	class:CDDrawFrontSurface	rename:CFrontPage	inferred: the third page, beside CVirtPage under CPage; its own name is in no RTTI
+names	method:CDDrawFrontSurface::GetType	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
+names	method:CDDrawFrontSurface::Init	keep	was SetGeometry and Create: the front page creates the device and its surface with it, CVirtPage adds two overloads; Init is what every recovered class of the team calls it (inferred)
+names	method:CDDrawFrontSurface::IsValid	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
+names	method:CDDrawFrontSurface::Resize	keep	was SetGeom: makes the surfaces again for another size or depth
+names	method:CDDrawFrontSurface::RestoreIfLost	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
+names	method:CDDrawFrontSurface::Unload	keep	overrides of CWapObj's virtual
+names	function:CreateSimpleAnimationSprite@BootyState.cpp	keep	creates a sprite of the SimpleAnimation logic; 22 sites
+names	function:DecodeCheatCode@BootyState.cpp	keep	undoes what CCheatMgr does to a typed code
+names	function:GetWarpLetterName@BootyState.cpp	keep	the letter of GRUNTZ_PICKUPS_<letter>
+names	macro:STAT@BootyState.cpp	keep	the value of the current area or of the level
+names	file:CompConAI.cpp	keep	named for its class
+names	function:FileLogNoOp@Multi.cpp	todo	an empty external function behind the log functions; no caller proves a name
+names	function:FileLogNoOpNext@Multi.cpp	todo	an empty external function behind the log functions; no caller proves a name
+names	file:ImageSetMgr.cpp	keep	named for its class
+names	function:WaitKeyEdge@GameMgr.cpp	keep	dead helper (no caller in retail): waits for a key press and release with an optional deadline; name describes it; original unknown
+names	global:ANI_FRAME_RECORD_BYTES@Ani.cpp	keep	named constant of this lane
+names	global:MODEX_MAX_WIDTH@DDrawFrontSurface.cpp	keep	named constant of this lane
+names	global:DEFAULT_FLASH_INTERVAL_MS@RenderState.cpp	keep	named constant of this lane
+globals	0x002bf3c4	ok	written by CAniFrameRecord::Parse only, read by CAni::Build in the next object to step over the cue names: one extern, one header
+globals	0x0021ab14	ok	the next object id of CDynamic; retail has it between the data of dirpal and animgr
+globals	0x00253c6c	ok	CGameApp instance counter (constructor ++, destructor --, InitInstance refuses a second); definition order fits; candidate class static of CGameApp, Claw and Get Medieval hold the same code
+globals	0x00253c70	ok	u32 now, no reader casts it
+globals	0x00253c74	ok	u32 now, no reader casts it in GameApp.cpp; LevelPreview.cpp and SplashState.cpp can drop their casts
+globals	0x00253c78	ok	u32 now
+globals	0x00253c7c	ok	u32 now
+globals	0x00253c80	ok	u32 now, as the countdown it reloads
+globals	0x00246778	ok	the debug log of CMulti
+globals	0x00212f78	ok	defined in front of its strings, in the unit that reads it
+globals	0x00212fc0	ok	defined in front of its strings, in the unit that reads it
+constants	nodest:FontRenderer.cpp:DrawGlyphRun(CString, CDDSurface *, CRect, i32, i32, b32):trivial-function-literal	keep	a glyph byte of 0 is not drawn
+constants	call:c:BootyState.cpp@F@CreateSimpleAnimationSprite#I#:argument:1	keep	sort keys inside one screen: icons 0, letters 1, runners 2, the flying piece 3, its glitter 4, PERFECT 100
+constants	nodest:ImageSet.cpp:BuildFramesFromArchive(CRezDir *):trivial-function-literal	keep	string terminator test (*p != 0) while skipping to the first digit of a frame name
+constants	nodest:ImageSet.cpp:ReloadFramesFromArchive(CRezDir *):trivial-function-literal	keep	string terminator test (*p != 0) while skipping to the first digit of a frame name
+constants	nodest:VirtPage.cpp:DrawCross(i32, i32):arithmetic	keep	the three pixels of an arm and one more
+constants	nodest:VirtPage.cpp:DrawCross(i32, i32):trivial-function-literal	keep	black, across
+constants	nodest:VirtPage.cpp:DrawCross(i32, i32):unresolved	keep	white, up and down
+constants	value:c:VirtPage.cpp@S@CVirtPage@F@LoadImageA#*$@S@CRezItm#@loaded	keep	b32
+constants	call:c:@S@CDirectSoundMgr@F@LoadSample#*$@S@RiffWaveHeader#i#i#:argument:3	keep	no load option

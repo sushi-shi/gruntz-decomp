@@ -173,7 +173,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
   `g_sequenceListBuffer` (`multiplayer`), about 128 at the end of
   `gruntbehavior`, `multiplayer`, `multi` and `playerslot`, and about 104 at
   the end of `winapicdrom`, `attract`, `checkpointdlg`, `battlezswitchstep`,
-  `gruntcombat`, `brickzload`, `multihelpdlg`, `hazardlogic` and `play`.
+  `gruntcombat`, `gruntzmapmgr`, `multihelpdlg`, `hazardlogic` and `play`.
 
   cl 5.0 keeps the storage of a `static` that nothing uses and drops only its
   symbol, so unused statics of the original leave exactly this. The other
