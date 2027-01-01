@@ -487,7 +487,6 @@ bss	*	0x245cc8	s_rcVersion	-	-	bucket 0x000	the original name
 bss	*	0x229318	E	-	-	bucket 0x028	the original name
 bss	*	0x229328	N	-	-	bucket 0x030	the original name
 bss	*	0x2293b0	None	-	-	bucket 0x1a5	the original name
-bss	*	0x253aac	s_beepEnabled	-	-	bucket 0x2a3	the original name
 bss	actionarea	0x229310	$S#1	-	-	bucket 0x014	the number of declarations in front of it
 bss	serialobjectfactory	0x229930	g_saveBuf	-	-	bucket 0x014	the original name
 bss	serialobjectfactory	0x229ad0	g_serialCounter	-	-	bucket 0x31f	the original name
@@ -597,7 +596,7 @@ bss	tools	0x24eae8	g_mediumFont	-	-	bucket 0x36c	the original name
 bss	tools	0x24eb00	g_smallFont	-	-	bucket 0x3b6	the original name
 bss	tools	0x24eb00	g_smallFont	-	-	room 0x14	its real length
 bss	winmain	0x251600	g_pApp	-	-	room 0x8	the unused storage retail keeps behind it
-bss	winmain	0x251618	g_appResHandle	-	-	room 0xb	the unused storage retail keeps behind it
+bss	winmain	0x251618	g_appResHandle	-	-	room 0x7	the unused storage retail keeps behind it
 bss	dirsurf	0x253c88	g_imageCache	-	-	bucket 0x016	the original name
 bss	dirsurf	0x283ca0	g_lut16	-	-	bucket 0x1ca	the original name
 bss	fileimage	0x283ef0	?s_palette@?1??CreateFromBmpData@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXHH@Z@4PAUtagPALETTEENTRY@@A	-	-	bucket 0x092	the original name
@@ -660,6 +659,7 @@ order	gruntzmgr	0x08c380	.text:?SetRect@CRect@@QAEXHHHH@Z	.text:??1CRgn@@UAE@XZ	
 order	gruntzmgr	0x08c830	.text:??1CPlay@@UAE@XZ	-	.text:??0CState@@QAE@XZ	-	where the compiler first needs it
 order	gruntzmgr	0x08c930	.text:?UnusedPlayQuery@CPlay@@UAEHXZ	.text:?GetGameFrameNumber@CPlay@@UAEHXZ	.text:?GetType@CPlay@@UAEHXZ	-	where the compiler first needs it
 order	initlevel	0x099ba0	.text:??0CInitLevel@@QAE@XZ	-	.text:_$E#2	-	where the compiler first needs it
+order	multi	0x0b5360	.text:_$E#23	.text:_$E#26	.text:_$E#18	-	where the compiler first needs it
 order	multi	0x0b5fd0	.text:??_GCNetMgr@@UAEPAXI@Z	.text:??1CNetMgr@@UAE@XZ	.text:?Init@CMulti@@UAEHPAVCGruntzMgr@@HH@Z	-	where the compiler first needs it
 order	multi	0x0b7a90	.text:?GetSessionName@CMulti@@QAE?AVCString@@XZ	-	.text:?SelectNetworkService@CMulti@@AAEPAVCNetService@@XZ	-	where the compiler first needs it
 order	play	0x0c8640	.text:??1CTriggerMgr@@QAE@XZ	-	.text:?Init@CPlay@@UAEHPAVCGruntzMgr@@HH@Z	-	where the compiler first needs it
@@ -790,3 +790,7 @@ order	gruntzstatusbar	0x214338	.data:??_R0?AVCSBI_StatzTabGruntBar@@@8	-	.data:?
 order	gruntzstatusbar	0x214400	.data:??_R0?AVCSBI_StatzTabArrow@@@8	-	.data:??_R0?AVCSBI_ImageSetAni@@@8	-	the declarations in front of it: the records follow a table walk
 order	zbitsetctdt	0x21ad24	.data:??_C@_03HOOK@?5?0?9?$AA@	-	-	-	where the compiler first needs it
 order	netmgr	0x224d38	.data:??_C@_0BK@EDFL@C?3?2Proj?2NetMgr?2NetMgr?4cpp?$AA@	-	-	-	where the compiler first needs it
+mention	battlezdlg	0x11cd0a	__imp__EnableWindow@8	-	?g_curDlg@NetLobby@@3PAUHWND__@@A	-	the place of what mentions it: a function, or a class's record
+mention	battlezdlg	0x1eb848	?GetRuntimeClass@CObject@@UBEPAUCRuntimeClass@@XZ	-	??_ECBrush@@UAEPAXI@Z	-	the place of what mentions it: a function, or a class's record
+mention	worldmgr	0x166990	?ScanDownForValue@CRectTileImageSet@@UAEHHHHPAH@Z	-	?SetViewportRect@CPlane@@QAEXPAUtagRECT@@@Z	-	the place of what mentions it: a function, or a class's record
+mention	worldmgr	0x166d40	?Parse@CUniformTileImageSet@@UAEHPAUWwdTileImageRecord@@@Z	-	?ScanDownForValue@CRectTileImageSet@@UAEHHHHPAH@Z	-	the place of what mentions it: a function, or a class's record
