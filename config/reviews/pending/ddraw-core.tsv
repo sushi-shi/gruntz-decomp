@@ -1,0 +1,9 @@
+list	key	verdict	note
+globals	0x00283eb8	rename	to s_logEnabled; done; a file static, only this unit refers to it
+globals	0x00283ebc	rename	to s_msgBoxEnabled; done; a file static, only this unit refers to it
+globals	0x00283ec0	rename	to s_beepEnabled; done; a file static, only this unit refers to it
+globals	0x00283ec4	rename	to s_traceEnabled; done; a file static, only this unit refers to it
+names	global:g_ddBeepEnabled@DDrawMgrReportError.cpp	rename:s_beepEnabled	done: as s_logEnabled
+names	global:g_ddLogEnabled@DDrawMgrReportError.cpp	rename:s_logEnabled	done: a file static like the same four flags of the sound, input and network reporters; fits retail's .bss order
+names	global:g_ddMsgBoxEnabled@DDrawMgrReportError.cpp	rename:s_msgBoxEnabled	done: as s_logEnabled
+names	global:g_ddTraceEnabled@DDrawMgrReportError.cpp	rename:s_traceEnabled	done: as s_logEnabled

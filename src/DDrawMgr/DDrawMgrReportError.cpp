@@ -10,34 +10,34 @@
 #include <string.h>
 
 DATA(0x00283eb8)
-b32 g_ddLogEnabled = false;
+static b32 s_logEnabled = false;
 DATA(0x00283ebc)
-b32 g_ddMsgBoxEnabled = false;
+static b32 s_msgBoxEnabled = false;
 DATA(0x00283ec0)
-b32 g_ddBeepEnabled = false;
+static b32 s_beepEnabled = false;
 DATA(0x00283ec4)
-b32 g_ddTraceEnabled = false;
+static b32 s_traceEnabled = false;
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001413d0, 0x27)
 void SetDDrawReportModes(b32 log, b32 msgBox, b32 beep, b32 trace) {
-    g_ddLogEnabled = log;
-    g_ddMsgBoxEnabled = msgBox;
-    g_ddBeepEnabled = beep;
-    g_ddTraceEnabled = trace;
+    s_logEnabled = log;
+    s_msgBoxEnabled = msgBox;
+    s_beepEnabled = beep;
+    s_traceEnabled = trace;
 }
 
 RVA(0x00141400, 0x870)
-void CDirectDrawMgr::ReportError(char* file, i32 line, i32 hr) {
+void CDirectDrawMgr::ReportError(char* file, i32 line, HRESULT hr) {
     char szCode[64];
     char szMsg[256];
     char szLine[512];
 
-    if (g_ddBeepEnabled) {
+    if (s_beepEnabled) {
         MessageBeep(MB_ICONEXCLAMATION);
     }
-    if (!g_ddLogEnabled && !g_ddMsgBoxEnabled && !g_ddTraceEnabled) {
+    if (!s_logEnabled && !s_msgBoxEnabled && !s_traceEnabled) {
         return;
     }
 
@@ -248,23 +248,21 @@ void CDirectDrawMgr::ReportError(char* file, i32 line, i32 hr) {
             strcpy(szCode, "DD_OK");
             strcpy(szMsg, "No error");
             break;
-        default:
-            break;
     }
 
-    if (g_ddLogEnabled) {
-        if (file == NULL || line <= 0) {
-            sprintf(szLine, "%s (%i) - %s\n", szCode, code, szMsg);
-        } else {
+    if (s_logEnabled) {
+        if (file != NULL && line > 0) {
             sprintf(szLine, "%s, line %i: %s (%i) - %s\n", file, line, szCode, code, szMsg);
+        } else {
+            sprintf(szLine, "%s (%i) - %s\n", szCode, code, szMsg);
         }
         DDrawLogLine(szLine);
     }
-    if (g_ddMsgBoxEnabled) {
-        if (file == NULL || line <= 0) {
-            sprintf(szLine, "%s (%i)\n\n%s", szCode, code, szMsg);
-        } else {
+    if (s_msgBoxEnabled) {
+        if (file != NULL && line > 0) {
             sprintf(szLine, "%s, line %i\n\n%s (%i)\n\n%s", file, line, szCode, code, szMsg);
+        } else {
+            sprintf(szLine, "%s (%i)\n\n%s", szCode, code, szMsg);
         }
         MessageBoxA(NULL, szLine, "DirectDrawMgr", MB_ICONEXCLAMATION);
     }

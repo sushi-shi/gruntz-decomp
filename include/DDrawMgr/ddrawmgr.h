@@ -106,7 +106,7 @@ public:
 
     i32 GetFreeVidMem();
 
-    static void ReportError(char* file, i32 line, i32 hr);
+    static void ReportError(char* file, i32 line, HRESULT hr);
 
     void EnumerateDisplayModes();
 
