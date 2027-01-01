@@ -22,6 +22,10 @@ GZ_ENUM_FLAGS_BEGIN(GruntzCommandSubmitFlags, i32)
 GZ_ENUM_FLAGS_END(GruntzCommandSubmitFlags, i32)
 GZ_ENUM_FLAGS_OPS(GruntzCommandSubmitFlags)
 
+GZ_ENUM_CONST_BEGIN(MultiCommandLimits)
+    MULTI_COMMAND_UNIT_MAX = 16
+GZ_ENUM_CONST_END(MultiCommandLimits)
+
 class CPlay;
 
 class CArchiver;
@@ -67,7 +71,7 @@ public:
 class CGruntzSingleCommand : public CGruntzCommand {
 public:
     u8 m_unitIndex;
-    GZ_ENUM_STORAGE(PickupType, u8) m_pickupType;
+    GZ_ENUM_STORAGE(PickupType, i8) m_pickupType;
 
     b32 Init(
         u8 playerIndex,

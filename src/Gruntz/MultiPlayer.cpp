@@ -87,6 +87,7 @@ CMultiPlayer::QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 rem
         } else {
             continue;
         }
+        // one seam: the receive buffer is char
         i32 consumed = command->In(reinterpret_cast<u8*>(cursor), remaining);
         command->m_submitFlags = COMMAND_SUBMIT_SCHEDULED;
         remaining -= consumed;

@@ -54,10 +54,6 @@ RVA_DYNINIT(0x000239a0, 0x1f, s_freeList)
 DATA(0x0022b640)
 CPtrList CGruntzMultiCommand::s_freeList(10);
 
-GZ_ENUM_CONST_BEGIN(MultiCommandLimits)
-    MULTI_COMMAND_UNIT_MAX = 16
-GZ_ENUM_CONST_END(MultiCommandLimits)
-
 DATA(0x001e9608)
 const u16 g_unitIndexBitTable[MULTI_COMMAND_UNIT_MAX] = {
     0x0001,
@@ -327,7 +323,7 @@ unsigned long CGruntzSingleCommand::In(u8* data, unsigned long) {
     m_playerIndex = *data++;
     m_commandKind = *data++;
     m_scheduleSlot = *data++;
-    u16* words = reinterpret_cast<u16*>(data);
+    u16* words = reinterpret_cast<u16*>(data); // byte-evidenced: a second pointer
     m_targetXOrPlayerIndex = *words++;
     m_targetYOrUnitIndex = *words++;
     data = reinterpret_cast<u8*>(words);
@@ -345,11 +341,11 @@ unsigned long CGruntzMultiCommand::In(u8* data, unsigned long) {
     m_playerIndex = *data++;
     m_commandKind = *data++;
     m_scheduleSlot = *data++;
-    u16* words = reinterpret_cast<u16*>(data);
+    u16* words = reinterpret_cast<u16*>(data); // byte-evidenced: a second pointer
     m_targetXOrPlayerIndex = *words++;
     m_targetYOrUnitIndex = *words++;
     m_unitMask = *words++;
-    return reinterpret_cast<u8*>(words) - start;
+    return reinterpret_cast<u8*>(words) - start; // byte-evidenced
 }
 
 RVA(0x00024050, 0x57)
@@ -359,7 +355,7 @@ unsigned long CGruntzSingleCommand::Out(u8* data, unsigned long) {
     *data++ = m_playerIndex;
     *data++ = m_commandKind;
     *data++ = m_scheduleSlot;
-    u16* words = reinterpret_cast<u16*>(data);
+    u16* words = reinterpret_cast<u16*>(data); // byte-evidenced: a second pointer
     *words++ = m_targetXOrPlayerIndex;
     *words++ = m_targetYOrUnitIndex;
     data = reinterpret_cast<u8*>(words);
@@ -377,11 +373,11 @@ unsigned long CGruntzMultiCommand::Out(u8* data, unsigned long) {
     *data++ = m_playerIndex;
     *data++ = m_commandKind;
     *data++ = m_scheduleSlot;
-    u16* words = reinterpret_cast<u16*>(data);
+    u16* words = reinterpret_cast<u16*>(data); // byte-evidenced: a second pointer
     *words++ = m_targetXOrPlayerIndex;
     *words++ = m_targetYOrUnitIndex;
     *words++ = m_unitMask;
-    return reinterpret_cast<u8*>(words) - start;
+    return reinterpret_cast<u8*>(words) - start; // byte-evidenced
 }
 
 RVA(0x00024140, 0x35)

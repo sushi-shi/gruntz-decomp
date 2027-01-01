@@ -5,10 +5,25 @@
 
 #include <Dsndmgr/SoundDevice.h>
 #include <Dsndmgr/VolumeScale.h>
+#include <Enums.h>
 #include <Gruntz/SoundMgr.h>
 
-class CAmbientSound;
+GZ_ENUM_CONST_BEGIN(AmbientSoundConstants)
+    AMBIENT_FADE_MS = 1000,
+    AMBIENT_AUDIBLE_RANGE_PX = 640
+GZ_ENUM_CONST_END(AmbientSoundConstants)
 
+GZ_ENUM_CONST_BEGIN(AmbientSoundLogicState)
+    AMBIENT_SOUND_UNPLACED = 0,
+    AMBIENT_SOUND_PLACED = 5
+GZ_ENUM_CONST_END(AmbientSoundLogicState)
+
+GZ_ENUM_CONST_BEGIN(AmbientSoundKind)
+    AMBIENT_SOUND_KIND_GLOBAL = 1,
+    AMBIENT_SOUND_KIND_POSITIONED = 2
+GZ_ENUM_CONST_END(AmbientSoundKind)
+
+class CAmbientSound;
 class CAmbientPosSound;
 class CRandomAmbientSound;
 
