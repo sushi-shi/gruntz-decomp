@@ -2973,22 +2973,21 @@ void CGruntzMgr::ClearCheats() {
     g_debugDisplayFlags = DEBUG_DISPLAY_NONE;
 }
 
-// @early-stop
 RVA(0x0008f530, 0xbd)
 void CGruntzMgr::Exit() {
     if (m_delayedQuitPending) {
         return;
     }
     m_delayedQuitPending = true;
-    u32 deadline;
+    u32 delay;
     if (World()->GetSoundMgr()->GetSound("MENU_ACTIVATE")) {
-        deadline =
+        delay =
             World()->GetSoundMgr()->GetSound("MENU_ACTIVATE")->GetSound()->GetDurationMs() + 500;
     } else {
-        deadline = 0;
+        delay = 0;
     }
-    deadline += timeGetTime();
-    while (timeGetTime() < deadline) {
+    u32 start = timeGetTime();
+    while (timeGetTime() < start + delay) {
     }
     if (m_owner) {
         m_owner->SetRunning(false);
@@ -4729,16 +4728,16 @@ unsigned long CGruntzMgr::GetLevelCRC(
         } else {
             path = levelName;
         }
-        if (file.Open(path, CFile::modeRead, NULL)) {
-            if (file.GetLength() < sizeof(header)) {
-                file.Close();
-            } else {
-                file.Read(&header, sizeof(header));
-                file.Close();
-                return header.m_checksum;
-            }
+        if (!file.Open(path, CFile::modeRead, NULL)) {
+            return 0;
         }
-        return 0;
+        if (file.GetLength() < sizeof(header)) {
+            file.Close();
+            return 0;
+        }
+        file.Read(&header, sizeof(header));
+        file.Close();
+        return header.m_checksum;
     }
 
     if (!useDirectLevelReference) {
