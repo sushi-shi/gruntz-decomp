@@ -281,6 +281,15 @@ class Groups(unittest.TestCase):
         self.assertFalse(function.done())
         self.assertTrue(function.wanted())
 
+    def test_a_unit_that_needs_two_numbers_gets_more_of_them_tried(self):
+        _rows, functions = self.unit(f=[(5, 20)], g=[(10, 15)], h=[])
+        self.assertEqual(search.apart(functions), {})
+        functions["g"].uniform = [(300, 330)]
+        self.assertEqual(list(search.apart(functions)), ["f", "g"])
+        for function in functions.values():
+            function.reach = search.UNIFORM[1]
+        self.assertEqual(search.apart(functions), {})
+
     def test_the_units_share_a_number_where_one_fits(self):
         fitting = [frozenset(range(5, 21)), frozenset(range(18, 40)), frozenset(range(300, 330)),
                    frozenset({326})]

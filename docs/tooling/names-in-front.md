@@ -39,7 +39,8 @@ other, and each is compared with retail as `gruntz match` does:
 
 1. the next 2,048 numbers of names in front of everything. Such a number moves
    all names of a function, as missing names in the headers would. A function
-   that one of them makes exact is done;
+   that one of them makes exact is done. If the unit needs more than one of these
+   numbers, those up to 8,192 are tried as well;
 2. each count alone: the next 512, and one count out of each of the 127
    further windows of 512, which together are the 65,536 values that the sixteen
    bits of a hash have;

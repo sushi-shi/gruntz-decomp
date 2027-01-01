@@ -14,7 +14,8 @@ a row are a window, and there are 128.
        Such a number moves every name of a function, as missing names would. A
        function that one makes exact is done. The number is told once for all
        functions of the unit that it makes exact (`groups`), and the same one in
-       as many units as it fits (`levelled`)
+       as many units as it fits (`levelled`). If the unit needs more than one,
+       those up to UNIFORM[1] are tried as well
     2  each of the two counts alone: every one of our window, and one of every
        other
     3  nothing exact yet: the whole of each window that gave other code, and each
@@ -58,8 +59,8 @@ FAR = [PERIOD * number for number in range(1, WINDOWS)]
 #: So far is the key of one name moved, to see whether it matters: to other
 #: values of each of its bits.
 MOVES = [sign * (1 << bit) for bit in range(13) for sign in (1, -1)]
-#: So many numbers of names in front of everything are tried for every function,
-#: and for one that is exact with other counts.
+#: So many numbers of names in front of everything are tried for every function;
+#: and for one that is exact with other counts, or of a unit that needs several.
 UNIFORM = (2048, 8192)
 #: At most so many compiles for it.
 UNIFORM_COMPILES = 512
@@ -368,6 +369,14 @@ def groups(functions: dict[str, Function]) -> list[Group]:
     return found
 
 
+def apart(functions: dict[str, Function]) -> dict[str, Function]:
+    """The functions of a unit that needs several numbers of those tried so
+    far: a further one may do for more of them."""
+    if len(groups(functions)) < 2:
+        return {}
+    return {name: f for name, f in functions.items() if f.fitting and f.reach < UNIFORM[1]}
+
+
 def levelled(fitting: list[frozenset[int]], used: list[int]) -> list[int]:
     """One move for each group, of those that fit it, with as few different ones
     as will do: first those that are in use, then the one that fits the most."""
@@ -444,7 +453,8 @@ class Search:
         functions = loaded(trial.saved(unit), key)
         if functions is not None and all(any(f.ends) for f in functions.values()) \
                 and not self._next(functions, more) \
-                and (more is not None or all(f.done() for f in functions.values())):
+                and (more is not None or all(f.done() for f in functions.values())
+                     and not apart(functions)):
             return functions
         with trial.front(unit) as front:
             if functions is None:
@@ -472,17 +482,20 @@ class Search:
             if more is None:
                 self._uniform(front, {name: f for name, f in functions.items() if f.settled()},
                               UNIFORM[1])
+                self._uniform(front, apart(functions), UNIFORM[1], further=True)
             self._save(unit, key, functions)
         return functions
 
-    def _uniform(self, front, functions: dict[str, Function], end: int) -> None:
+    def _uniform(self, front, functions: dict[str, Function], end: int,
+                 further: bool = False) -> None:
         """Step 1: every number below `end`, for the functions that no smaller
-        one makes exact. A code that was not met before is compared when it has
+        one makes exact, or `further` for the others too. A code that was not met before is compared when it has
         retail's bytes: the names that they refer to can still be others. A
         function of which few copies fit into a compile gets fewer numbers."""
         from gruntz.names_in_front import trial
         functions = {name: function for name, function in functions.items()
-                     if function.count.names and not function.fitting and function.reach < end}
+                     if function.count.names and function.reach < end
+                     and (further or not function.fitting)}
         def moved(name: str, moves) -> list[Count]:
             return [functions[name].told((n, n, n)) for n in moves]
         size = {name: front.copies[name] for name in functions}
@@ -510,9 +523,9 @@ class Search:
                 for name, digest in new])):
             functions[name].scores[digest] = scores.get(name, 0.0)
         for name, function in functions.items():
-            function.uniform = table.runs(
+            function.uniform = table.runs({*function.fitting, *(
                 move for digest, moves in codes[name].items()
-                if function.scores.get(digest, 0.0) >= EXACT for move in moves)
+                if function.scores.get(digest, 0.0) >= EXACT for move in moves)})
             function.reach = end
 
     def _in_front(self, front, name: str, function: Function) -> tuple[tuple, bool]:
