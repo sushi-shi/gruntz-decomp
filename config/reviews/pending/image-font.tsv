@@ -13,6 +13,50 @@ names	macro:BF_PI_P_INIT	rename:bf_P	applied: our macro for the table the surviv
 names	macro:BF_PI_S_INIT	rename:bf_S	applied: our macro for the table the surviving file writes out twice
 names	file:CryptMgr.h	proven	lineage src-libs-cryptmgr-cryptmgr-h: the surviving header, word for word
 names	method:CCryptMgr::SetKey	proven	surviving cryptmgr.h; symbol ?SetKey@CCryptMgr@@QAEXPBD@Z in NOLF's CryptMgr.lib
+names	file:FecCrypt.h	todo	rename FecMgr: CFecMgr fits retail's jump table, and a .FEC file is the movie container (Gruntz.FEC, GruntzLo.FEC), not an encrypted level (proposals)
+names	enumerator:FEC_COPY_BUFFER_SIZE	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+names	enumerator:FEC_ENTRY_NAME_CAPACITY	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+names	enumerator:FEC_ENTRY_TABLE_OFFSET	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+names	enumerator:FEC_FILE_COUNT_OFFSET	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+names	enumerator:FEC_FIRST_PAYLOAD_ADJUSTMENT	todo	deleted: the positions are written as the sums they are
+names	enumerator:FEC_MAGIC_SIZE	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+names	enumerator:FEC_NEXT_PAYLOAD_ADJUSTMENT	todo	deleted: the positions are written as the sums they are
+names	enumerator:FEC_RANDOM_BYTE_MODULUS	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
+names	enumerator:FEC_SCRAMBLE_BASE	rename:FEC_PADDING_BIAS	applied: the stored word is the number of random bytes behind the entry plus this
+names	enumerator:FEC_SCRAMBLE_RANGE	rename:FEC_PADDING_RANGE	applied
+names	field:CFecMgr::m_copyBuf	keep	fits every reader and writer
+names	field:CFecMgr::m_entry	keep	fits every reader and writer
+names	field:CFecMgr::m_header	keep	fits every reader and writer
+names	field:CFecMgr::m_index	rename:m_offsets	applied: where the contents of each file start
+names	field:CFecMgr::m_nextIndex	keep	number of the last file added; AddFile writes it as the header's file count
+names	field:CFecMgr::m_openGate	rename:m_initialized	Init sets it, Close clears it and every method tests it; the constructor in GruntzMgr.cpp writes it (proposals)
+names	field:CFecMgr::m_readOpen	keep	fits every reader and writer
+names	field:CFecMgr::m_stream	rename:m_file	applied: a CFile
+names	field:CFecMgr::m_writeOpen	keep	fits every reader and writer
+names	field:FecArchiveHeader::m_fileCount	proven	string: "FEC File Version: %d.%d\\nNumber of Files: %d\\n" is printed from these three
+names	field:FecArchiveHeader::m_versionMajor	proven	string: "FEC File Version: %d.%d\\nNumber of Files: %d\\n" is printed from these three
+names	field:FecArchiveHeader::m_versionMinor	proven	string: "FEC File Version: %d.%d\\nNumber of Files: %d\\n" is printed from these three
+names	field:FecEntry::m_index	keep	fits every reader and writer
+names	field:FecEntry::m_name	keep	fits every reader and writer
+names	field:FecEntry::m_nameLen	keep	fits every reader and writer
+names	field:FecEntry::m_payloadLen	rename:m_fileSize	applied: AddFile stores the length of the file
+names	field:FecEntry::m_scramble	rename:m_padding	applied: the number of random bytes behind the entry, biased by FEC_PADDING_BIAS
+names	method:CFecMgr::AddFile	keep	says what it does; library object without a jump, no name in any build
+names	method:CFecMgr::Close	keep	says what it does; library object without a jump, no name in any build
+names	method:CFecMgr::CreateArchive	keep	says what it does; library object without a jump, no name in any build
+names	method:CFecMgr::EntryOffset	todo	deleted: our own accessor; plain m_offsets[i - 1] compiles to the same bytes
+names	method:CFecMgr::ExtractArchive	keep	says what it does; library object without a jump, no name in any build
+names	method:CFecMgr::FecDecode	rename:DecodeName	applied: only file names go through it
+names	method:CFecMgr::FecEncode	rename:EncodeName	applied: only file names go through it
+names	method:CFecMgr::Init	keep	says what it does; library object without a jump, no name in any build
+names	method:CFecMgr::Lookup	rename:SeekFile	moves the archive to file idx and returns its handle for SmackOpen; DDPageMgr.cpp calls it (proposals)
+names	method:CFecMgr::OnFail	rename:CloseArchive	applied: closes the archive file and clears both open flags; Close calls it too
+names	method:CFecMgr::Random	keep	says what it does; library object without a jump, no name in any build
+names	method:CFecMgr::ReadArchive	rename:OpenArchive	counterpart of CreateArchive; the text it formats is "Opened FEC File %s". DDPageMgr.cpp calls it (proposals)
+names	method:FecEntry::PayloadLength	todo	deleted: our own accessors; the plain members compile to the same bytes or better ones
+names	method:FecEntry::Scramble	todo	deleted: our own accessors; the plain members compile to the same bytes or better ones
+names	struct:FecArchiveHeader	keep	the two records of the file
+names	struct:FecEntry	keep	the two records of the file
 names	file:BitArrayWord.h	todo	delete with its enum once BitSet.h has the surviving header's UB and UPB (proposals)
 names	enumerator:BITARRAY_BIT_MASK	todo	delete: the surviving ztools.h writes n & 31 (proposals)
 names	enumerator:BITARRAY_WORD_BITS	rename:UPB	surviving ztools.h: const int UB = 8*sizeof(unsigned), UPB = 8*sizeof(unsigned *). Cross-file: BitSet.h and src/ZTools use it (proposals)
@@ -34,6 +78,7 @@ names	macro:S@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	macro:bf_N@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	union:aword@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	file:CryptMgr.cpp	proven	lineage src-libs-cryptmgr-cryptmgr-cpp; NOLF's debug library names C:\proj\NOLF\lt2\lithshared\cryptmgr\CryptMgr.cpp
+names	file:FecCrypt.cpp	todo	rename FecMgr: CFecMgr fits retail's jump table, and a .FEC file is the movie container (Gruntz.FEC, GruntzLo.FEC), not an encrypted level (proposals)
 names	file:BitArray.cpp	todo	move to src/ZTools: one object of the zTools library, zBitSet's extend, operator+= and realloc; the library's own file name is unknown (proposals)
 names	file:BitArrayStream.cpp	todo	move to src/ZTools: one object of the zTools library, zBitSet's two stream operators; the library's own file name is unknown (proposals)
 names	file:DebugTiming.cpp	todo	move to src/Wap32: the object arrives inside the span of the archive that holds GameWnd and GameApp (config/link_archives.tsv, anon07); the file name is ours (proposals)
@@ -67,6 +112,35 @@ constants	extent:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#
 constants	index:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@buf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
 constants	index:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#@buf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
 constants	value:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@n	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
+constants	call:c:@F@PeekMessageA:argument:3	keep	no message filter
+constants	call:c:@F@PeekMessageA:argument:4	keep	no message filter
+constants	call:c:@S@CDWordArray@F@ElementAt#I#:argument:1/via:-[1]	arithmetic	files are counted from 1, the array from 0
+constants	call:c:@S@CFecMgr@F@EntryOffset#I#:argument:1/via:-[1]	arithmetic	the entry before
+constants	call:c:@S@CFile@F@Seek#L#i#:argument:1	keep	offset 0 from the beginning or the end
+constants	index:c:FecCrypt.cpp@S@CFecMgr@F@CreateArchive#*1C#@magic	keep	the three letters FEC
+constants	index:c:FecCrypt.cpp@S@CFecMgr@F@ReadArchive#*1C#@magic	keep	the three letters FEC
+constants	nodest:FecCrypt.cpp:AddFile(const char *, i32 *, void *):trivial-function-literal	keep	zero tests
+constants	nodest:FecCrypt.cpp:ExtractArchive(const char *, i32 *, void *):trivial-function-literal	keep	zero tests
+constants	nodest:FecCrypt.cpp:FecDecode(const char *, char *, u16):arithmetic	named	FEC_EVEN_NAME_SHIFT and FEC_ODD_NAME_SHIFT; the 2 tells even from odd
+constants	nodest:FecCrypt.cpp:FecDecode(const char *, char *, u16):trivial-function-literal	arithmetic	remainder 0 is an even position
+constants	nodest:FecCrypt.cpp:FecEncode(const char *, char *):arithmetic	named	FEC_EVEN_NAME_SHIFT and FEC_ODD_NAME_SHIFT; the 2 tells even from odd
+constants	nodest:FecCrypt.cpp:FecEncode(const char *, char *):trivial-function-literal	arithmetic	remainder 0 is an even position
+constants	return:c:@S@CFecMgr@F@AddFile#*1C#*I#*v#	named	false and true, b32 now
+constants	return:c:@S@CFecMgr@F@CreateArchive#*1C#	named	false and true, b32 now
+constants	return:c:@S@CFecMgr@F@ExtractArchive#*1C#*I#*v#	named	false and true, b32 now
+constants	return:c:@S@CFecMgr@F@Init#	named	false and true, b32 now
+constants	return:c:@S@CFecMgr@F@Lookup#i#	keep	no handle
+constants	return:c:@S@CFecMgr@F@OnFail#	named	false and true, b32 now
+constants	return:c:@S@CFecMgr@F@ReadArchive#*1C#	named	false and true, b32 now
+constants	value:c:@F@_chdir	sdk:0	_chdir returns 0 when it succeeds
+constants	value:c:@S@CFecMgr@FI@m_nextIndex	count/size	no file yet
+constants	value:c:@S@CFile@F@Seek#L#i#	keep	position 0, the beginning
+constants	value:c:@S@FecArchiveHeader@FI@m_fileCount	keep	a new archive: version 1.1, no files
+constants	value:c:@S@FecArchiveHeader@FI@m_versionMajor	keep	a new archive: version 1.1, no files
+constants	value:c:@S@FecArchiveHeader@FI@m_versionMinor	keep	a new archive: version 1.1, no files
+constants	value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@enc/via:+[1]	arithmetic	terminator
+constants	value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@slash/via:UNARY_OPERATOR	keep	CString::ReverseFind: not found
+constants	value:c:FecCrypt.cpp@S@CFecMgr@F@Lookup#i#@idx	keep	files are counted from 1
 constants	call:c:@S@zBitSet@F@realloc#i#:argument:1/via:+[1]	arithmetic	room for bit idx is idx + 1 bits
 constants	nodest:BitArray.cpp:extend(u32):trivial-function-literal	arithmetic	one bit shifted to its place
 constants	return:c:@S@zBitSet@F@realloc#i#	keep	int 1 or 0 as the surviving declaration int realloc(unsigned) has it

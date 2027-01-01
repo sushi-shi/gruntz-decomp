@@ -10,60 +10,49 @@ GZ_ENUM_CONST_BEGIN(FecFormatSize)
     FEC_MAGIC_SIZE = 3,
     FEC_ENTRY_NAME_CAPACITY = 0x100,
     FEC_RANDOM_BYTE_MODULUS = 0xff,
-    FEC_SCRAMBLE_BASE = 0x2b8,
-    FEC_SCRAMBLE_RANGE = 0x400,
+    FEC_EVEN_NAME_SHIFT = 0x4f,
+    FEC_ODD_NAME_SHIFT = 0x53,
+    FEC_PADDING_BIAS = 0x2b8,
+    FEC_PADDING_RANGE = 0x400,
     FEC_COPY_BUFFER_SIZE = 0x8000
 GZ_ENUM_CONST_END(FecFormatSize)
 
 struct FecEntry {
-    const u16& Scramble() const {
-        return m_scramble;
-    }
-
-    i32 PayloadLength() const {
-        return m_payloadLen;
-    }
-
-    i32 m_index;
+    u32 m_index;
     u16 m_nameLen;
     char m_name[FEC_ENTRY_NAME_CAPACITY];
-    u16 m_scramble;
-    i32 m_payloadLen;
+    u16 m_padding;
+    u32 m_fileSize;
 };
 
 struct FecArchiveHeader {
-    i32 m_versionMajor;
-    i32 m_versionMinor;
-    i32 m_fileCount;
+    u32 m_versionMajor;
+    u32 m_versionMinor;
+    u32 m_fileCount;
 };
 
 GZ_ENUM_CONST_BEGIN(FecFormatOffset)
-    FEC_ENTRY_TABLE_OFFSET = FEC_MAGIC_SIZE + sizeof(FecArchiveHeader),
-    FEC_FILE_COUNT_OFFSET = FEC_MAGIC_SIZE + sizeof(i32) * 2,
-    FEC_FIRST_PAYLOAD_ADJUSTMENT = FEC_SCRAMBLE_BASE - (FEC_ENTRY_TABLE_OFFSET + sizeof(FecEntry)),
-    FEC_NEXT_PAYLOAD_ADJUSTMENT = FEC_SCRAMBLE_BASE - sizeof(FecEntry)
+    FEC_FILE_COUNT_OFFSET = FEC_MAGIC_SIZE + sizeof(u32) * 2,
+    FEC_ENTRY_TABLE_OFFSET = FEC_MAGIC_SIZE + sizeof(FecArchiveHeader)
 GZ_ENUM_CONST_END(FecFormatOffset)
 
 class CFecMgr {
 public:
     CFecMgr();
     ~CFecMgr();
-    i32 Init();
+    b32 Init();
     void Close();
-    i32 Lookup(u32 idx);
-    const DWORD& EntryOffset(i32 index) {
-        return m_index[index];
-    }
-    i32 CreateArchive(const char* name);
-    i32 ReadArchive(const char* name);
-    i32 OnFail();
-    i32 AddFile(const char* name, i32* pCancel, void* pProgress);
-    i32 ExtractArchive(const char* dir, i32* pCancel, void* pProgress);
+    HFILE Lookup(u32 idx);
+    b32 CreateArchive(const char* name);
+    b32 ReadArchive(const char* name);
+    b32 CloseArchive();
+    b32 AddFile(const char* name, b32* pCancel, void* pProgress);
+    b32 ExtractArchive(const char* dir, b32* pCancel, void* pProgress);
 
     i32 Random();
 
-    void FecEncode(const char* src, char* dst);
-    void FecDecode(const char* src, char* dst, u16 len);
+    void EncodeName(const char* src, char* dst);
+    void DecodeName(const char* src, char* dst, u16 len);
 
     b32 m_openGate;
     b32 m_readOpen;
@@ -71,9 +60,9 @@ public:
     FecArchiveHeader m_header;
     FecEntry m_entry;
 
-    CFile m_stream;
-    i32 m_nextIndex;
-    CDWordArray m_index;
+    CFile m_file;
+    u32 m_nextIndex;
+    CDWordArray m_offsets;
     char m_copyBuf[FEC_COPY_BUFFER_SIZE];
 };
 
