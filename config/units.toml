@@ -964,8 +964,26 @@ flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
-unit = "ddsurfacekinds"
-source = "src/DDrawMgr/DDSurfaceKinds.cpp"
+unit = "fileimagesurface"
+source = "src/DDrawMgr/FileImageSurface.cpp"
+flags = "cpp"
+pch = "auto"
+
+[[unit]]
+unit = "ddrawoverlaysurface"
+source = "src/DDrawMgr/DDrawOverlaySurface.cpp"
+flags = "cpp"
+pch = "auto"
+
+[[unit]]
+unit = "ddrawprimarysurface"
+source = "src/DDrawMgr/DDrawPrimarySurface.cpp"
+flags = "cpp"
+pch = "auto"
+
+[[unit]]
+unit = "ddrawzbuffersurface"
+source = "src/DDrawMgr/DDrawZBufferSurface.cpp"
 flags = "cpp"
 pch = "auto"
 

@@ -8,9 +8,6 @@ What this lane found and did not do, and why.
   --source`) wait for an inline decision, not for a unit: `GetRandomNumber()`
   (0xcd00), `CSoundMgr::GetSound` (0x5b7e0), `CAni::RecordAt` (0x6b270),
   `CPlane::GetValue` (0xd53a0). The budgets are in `helpers.md`.
-- **`DDSurfaceKinds.cpp` may be four files**, one for each surface class. Cut by
-  class the replay keeps retail's order, but nothing in Claw or Get Medieval
-  parts them, so it was left.
 - **Inferred, not proven: the end of `GruntzStatusBar.cpp`.** The proof in
   `status-bar.md` is wrong: the nine initializers at 0x10bcd0 to 0x10bf9f store the
   direction statics of `statusbaritem` (0x24e5c0 on), not of the status bar,

@@ -98,7 +98,7 @@ that the units' header classes were in one; that it was `/YX` and not a shared
 | RegMgr | `regmgr` | `cpp` | 1 P | - | - | - |
 | RezMgr | `rezmgr`, `rezhash`, `rezfile` | `cpp` | 1 P | P | - | P |
 | the application framework (`Wap32`) | `gamewnd`, `gameapp`, `gamemgr`, `debugtiming` | `cpp` | 1 P | - | - | P |
-| DDrawMgr | `dirsurf`, `ddrawmgrreporterror`, `ddrawmgr`, `fileimage`, `imagepolyclip`, `dirpal`; `ddsurfacekinds` | `cpp` | 1 P | P | `/YX` P | P |
+| DDrawMgr | `dirsurf`, `ddrawmgrreporterror`, `ddrawmgr`, `fileimage`, `imagepolyclip`, `dirpal`; `fileimagesurface`, `ddrawoverlaysurface`, `ddrawprimarysurface`, `ddrawzbuffersurface` | `cpp` | 1 P | P | `/YX` P | P |
 | the shade blitter (`ShadeBlit`) | `ddrawshadeblit` | `cpp` | - | - | - | P |
 | the shade tables (`ShadeTable`) | `shadetablecache`, `shadetable` | `cpp` | 1 P | - | - | P |
 | the world framework, two libraries (`Wap`, `Wwd`) | the units of the next table | `cpp-ob2` | **2** P | P | `/YX` P | P |
@@ -115,9 +115,10 @@ that the units' header classes were in one; that it was `/YX` and not a shared
 | the menus (`Menu`) | `menutree`, `menupage`, `menuitem` | `cpp` | 1 P | - | `/YX` or `/Yu` P | P |
 | zlib (in `Menu`) | the twelve C files | `c` | 1 P | - | - | |
 
-`ddsurfacekinds` is DDrawMgr's: it holds the methods of four surface classes
-that `DDRAWMGR.CPP` constructs, and replayed as a member of that archive it
-arrives where retail has it. The shade blitter and the shade tables do not.
+The last four units of DDrawMgr are its own: each holds the methods of one
+surface class that `DDRAWMGR.CPP` constructs, and replayed as members of that
+archive they arrive where retail has them. The shade blitter and the shade
+tables do not.
 
 `/GR` is the game's alone. Retail's vtables of `CRenderState` (first defined by
 `CImage.cpp`), `CDirectDrawSurface`, `CWorldMgr`, the three tile image sets,

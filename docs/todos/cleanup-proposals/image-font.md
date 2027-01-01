@@ -36,7 +36,7 @@
   inline constructor beside the inline destructor: a library class has its
   constructor in the game's object only because that object uses it.
 
-## Surface files (DDSurface.h, DIRSURF.cpp, DDSurfaceKinds.cpp)
+## Surface files (DDSurface.h, DIRSURF.cpp, the four surface classes)
 
 - The two functions that create a surface from a PID are called
   `InitPid` and `DecodePcxEx`; they belong to the family
@@ -69,7 +69,7 @@
   `RestoreSurface(CDirectDrawSurface*)`. `DDrawSurfacePair.cpp` has the same two steps
   twice (`IsLost()` and `Restore()` through a pointer of the surface).
 - A name for the `-1` that means "no colour key": `CImage.cpp`,
-  `DDSurfaceKinds.cpp`, `DIRSURF.cpp`, `DDrawShadeBlit.cpp` and
+  `FileImageSurface.cpp`, `DIRSURF.cpp`, `DDrawShadeBlit.cpp` and
   `DDrawSurfacePair.cpp` compare with it or pass it.
 - Still open from the status bar lane: `CImage::SetShadeMode` and
   `SetShadeTable` as members. The two bodies are in `Image/CImageShade.h`;
