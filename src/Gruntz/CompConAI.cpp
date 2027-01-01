@@ -77,11 +77,11 @@ i32 g_battlezWandUseChanceDenominator;
 RVA(0x00024dc0, 0x158)
 CCompConAI::CCompConAI() {
     m_playerIndex = 0;
-    m_reserved01c = 1;
-    m_reserved020 = 64;
-    m_reserved024 = 64;
-    m_reserved028 = 64;
-    m_reserved02c = 50;
+    m_unusedOne = 1;
+    m_unusedLimit1 = 64;
+    m_unusedLimit2 = 64;
+    m_unusedLimit3 = 64;
+    m_unusedChance1 = 50;
     m_defenderChance = 50;
     m_gruntCreationTime = 0;
     m_resourceCreationTime = 0;
@@ -89,15 +89,15 @@ CCompConAI::CCompConAI() {
     m_lastResourceTime = 0;
     m_resourceTimer = 0;
     m_spawnTimer = 0;
-    m_reserved088 = 50;
+    m_unusedChance2 = 50;
     m_defenderSearchRadiusX = 5;
     m_defenderSearchRadiusY = 5;
     m_idleRouteLimitX = 8;
     m_idleRouteLimitY = 8;
-    m_reserved09c = 2000;
+    m_unusedDelay = 2000;
     m_idleAttackWaypointDelay = 2000;
     m_defenderTargetMaxDistance = 6;
-    m_reserved0a8 = 50;
+    m_unusedChance3 = 50;
     m_idleWanderRangeX = 8;
     m_idleWanderRangeY = 8;
     m_targetRerouteDelay = 1000;
@@ -107,7 +107,7 @@ CCompConAI::CCompConAI() {
     m_gooPuddleSearchDelay = 3000;
     m_inactiveTargetRerouteDelay = 30000;
     m_nearbyRouteSearchDelay = 3000;
-    m_reserved13c = 0;
+    m_unusedValueIndex = 0;
     m_roundRobinTick = 0;
     m_gruntRatio = 25;
 }
@@ -204,8 +204,8 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
     }
 
     m_spawnLastFire = 0;
-    m_reserved14c = 0;
-    m_reserved144 = (rand() % 4 + 5) * 1000;
+    m_claimLastFire = 0;
+    m_claimDelay = (rand() % 4 + 5) * 1000;
     m_claimTimer = 0;
     m_defenderSearchRadiusX = 6;
     m_defenderSearchRadiusY = 6;
@@ -327,9 +327,9 @@ void CCompConAI::Term() {
     }
     m_attackWaypoints.RemoveAll();
 
-    m_reserved104.RemoveAll();
-    m_reserved118.RemoveAll();
-    m_reserved13c = 0;
+    m_unusedValues1.RemoveAll();
+    m_unusedValues2.RemoveAll();
+    m_unusedValueIndex = 0;
 }
 
 RVA(0x00025d90, 0x580)
@@ -1501,17 +1501,17 @@ b32 CCompConAI::Save(CArchiver* ar) {
     }
     ar->Write(&m_active, sizeof(m_active));
     ar->Write(&m_playerIndex, sizeof(m_playerIndex));
-    ar->Write(&m_reserved01c, sizeof(m_reserved01c));
-    ar->Write(&m_reserved020, sizeof(m_reserved020));
-    ar->Write(&m_reserved024, sizeof(m_reserved024));
-    ar->Write(&m_reserved028, sizeof(m_reserved028));
-    ar->Write(&m_reserved02c, sizeof(m_reserved02c));
+    ar->Write(&m_unusedOne, sizeof(m_unusedOne));
+    ar->Write(&m_unusedLimit1, sizeof(m_unusedLimit1));
+    ar->Write(&m_unusedLimit2, sizeof(m_unusedLimit2));
+    ar->Write(&m_unusedLimit3, sizeof(m_unusedLimit3));
+    ar->Write(&m_unusedChance1, sizeof(m_unusedChance1));
     ar->Write(&m_defenderChance, sizeof(m_defenderChance));
-    ar->Write(&m_reserved034, sizeof(m_reserved034));
-    ar->Write(&m_reserved038, sizeof(m_reserved038));
-    ar->Write(&m_reserved03c, sizeof(m_reserved03c));
-    ar->Write(&m_reserved040, sizeof(m_reserved040));
-    ar->Write(&m_reserved044, sizeof(m_reserved044));
+    ar->Write(&m_unusedSaved1, sizeof(m_unusedSaved1));
+    ar->Write(&m_unusedSaved2, sizeof(m_unusedSaved2));
+    ar->Write(&m_unusedSaved3, sizeof(m_unusedSaved3));
+    ar->Write(&m_unusedSaved4, sizeof(m_unusedSaved4));
+    ar->Write(&m_unusedSaved5, sizeof(m_unusedSaved5));
     ar->Write(&m_gruntCreationTime, sizeof(m_gruntCreationTime));
     ar->Write(&m_resourceCreationTime, sizeof(m_resourceCreationTime));
     ar->Write(&m_spawnLastFire, sizeof(m_spawnLastFire));
@@ -1524,15 +1524,15 @@ b32 CCompConAI::Save(CArchiver* ar) {
     ar->Write(&m_brickzChance, sizeof(m_brickzChance));
     ar->Write(&m_gooberzChance, sizeof(m_gooberzChance));
     ar->Write(&m_gruntRatio, sizeof(m_gruntRatio));
-    ar->Write(&m_reserved088, sizeof(m_reserved088));
+    ar->Write(&m_unusedChance2, sizeof(m_unusedChance2));
     ar->Write(&m_defenderSearchRadiusX, sizeof(m_defenderSearchRadiusX));
     ar->Write(&m_defenderSearchRadiusY, sizeof(m_defenderSearchRadiusY));
     ar->Write(&m_idleRouteLimitX, sizeof(m_idleRouteLimitX));
     ar->Write(&m_idleRouteLimitY, sizeof(m_idleRouteLimitY));
-    ar->Write(&m_reserved09c, sizeof(m_reserved09c));
+    ar->Write(&m_unusedDelay, sizeof(m_unusedDelay));
     ar->Write(&m_idleAttackWaypointDelay, sizeof(m_idleAttackWaypointDelay));
     ar->Write(&m_defenderTargetMaxDistance, sizeof(m_defenderTargetMaxDistance));
-    ar->Write(&m_reserved0a8, sizeof(m_reserved0a8));
+    ar->Write(&m_unusedChance3, sizeof(m_unusedChance3));
     ar->Write(&m_idleWanderRangeX, sizeof(m_idleWanderRangeX));
     ar->Write(&m_idleWanderRangeY, sizeof(m_idleWanderRangeY));
     ar->Write(&m_targetRerouteDelay, sizeof(m_targetRerouteDelay));
@@ -1543,30 +1543,30 @@ b32 CCompConAI::Save(CArchiver* ar) {
     ar->Write(&m_inactiveTargetRerouteDelay, sizeof(m_inactiveTargetRerouteDelay));
     ar->Write(&m_nearbyRouteSearchDelay, sizeof(m_nearbyRouteSearchDelay));
     ar->Write(&m_baseTile, sizeof(m_baseTile));
-    ar->Write(&m_reserved0d8, sizeof(m_reserved0d8));
-    ar->Write(&m_reserved13c, sizeof(m_reserved13c));
+    ar->Write(&m_unusedSaved6, sizeof(m_unusedSaved6));
+    ar->Write(&m_unusedValueIndex, sizeof(m_unusedValueIndex));
     ar->Write(&m_roundRobinTick, sizeof(m_roundRobinTick));
-    ar->Write(&m_reserved144, sizeof(m_reserved144));
+    ar->Write(&m_claimDelay, sizeof(m_claimDelay));
     ar->Write(&m_claimTimer, sizeof(m_claimTimer));
-    ar->Write(&m_reserved14c, sizeof(m_reserved14c));
+    ar->Write(&m_claimLastFire, sizeof(m_claimLastFire));
 
     u32 i;
-    u32 n = m_reserved104.GetSize();
+    u32 n = m_unusedValues1.GetSize();
     ar->Write(&n, sizeof(n));
     for (i = 0; i < n; i++) {
-        DWORD v = m_reserved104[i];
+        DWORD v = m_unusedValues1[i];
         ar->Write(&v, sizeof(v));
     }
 
-    n = m_reserved118.GetSize();
+    n = m_unusedValues2.GetSize();
     ar->Write(&n, sizeof(n));
     for (i = 0; i < n; i++) {
-        DWORD v = m_reserved118[i];
+        DWORD v = m_unusedValues2[i];
         ar->Write(&v, sizeof(v));
     }
 
     for (i32 k = 0; k < 4; k++) {
-        ar->Write(&m_reserved12c[k], sizeof(m_reserved12c[k]));
+        ar->Write(&m_unusedSavedValues[k], sizeof(m_unusedSavedValues[k]));
     }
 
     n = GetAttackWaypointCount();
@@ -1590,17 +1590,17 @@ b32 CCompConAI::Load(CArchiver* ar) {
     }
     ar->Read(&m_active, sizeof(m_active));
     ar->Read(&m_playerIndex, sizeof(m_playerIndex));
-    ar->Read(&m_reserved01c, sizeof(m_reserved01c));
-    ar->Read(&m_reserved020, sizeof(m_reserved020));
-    ar->Read(&m_reserved024, sizeof(m_reserved024));
-    ar->Read(&m_reserved028, sizeof(m_reserved028));
-    ar->Read(&m_reserved02c, sizeof(m_reserved02c));
+    ar->Read(&m_unusedOne, sizeof(m_unusedOne));
+    ar->Read(&m_unusedLimit1, sizeof(m_unusedLimit1));
+    ar->Read(&m_unusedLimit2, sizeof(m_unusedLimit2));
+    ar->Read(&m_unusedLimit3, sizeof(m_unusedLimit3));
+    ar->Read(&m_unusedChance1, sizeof(m_unusedChance1));
     ar->Read(&m_defenderChance, sizeof(m_defenderChance));
-    ar->Read(&m_reserved034, sizeof(m_reserved034));
-    ar->Read(&m_reserved038, sizeof(m_reserved038));
-    ar->Read(&m_reserved03c, sizeof(m_reserved03c));
-    ar->Read(&m_reserved040, sizeof(m_reserved040));
-    ar->Read(&m_reserved044, sizeof(m_reserved044));
+    ar->Read(&m_unusedSaved1, sizeof(m_unusedSaved1));
+    ar->Read(&m_unusedSaved2, sizeof(m_unusedSaved2));
+    ar->Read(&m_unusedSaved3, sizeof(m_unusedSaved3));
+    ar->Read(&m_unusedSaved4, sizeof(m_unusedSaved4));
+    ar->Read(&m_unusedSaved5, sizeof(m_unusedSaved5));
     ar->Read(&m_gruntCreationTime, sizeof(m_gruntCreationTime));
     ar->Read(&m_resourceCreationTime, sizeof(m_resourceCreationTime));
     ar->Read(&m_spawnLastFire, sizeof(m_spawnLastFire));
@@ -1613,15 +1613,15 @@ b32 CCompConAI::Load(CArchiver* ar) {
     ar->Read(&m_brickzChance, sizeof(m_brickzChance));
     ar->Read(&m_gooberzChance, sizeof(m_gooberzChance));
     ar->Read(&m_gruntRatio, sizeof(m_gruntRatio));
-    ar->Read(&m_reserved088, sizeof(m_reserved088));
+    ar->Read(&m_unusedChance2, sizeof(m_unusedChance2));
     ar->Read(&m_defenderSearchRadiusX, sizeof(m_defenderSearchRadiusX));
     ar->Read(&m_defenderSearchRadiusY, sizeof(m_defenderSearchRadiusY));
     ar->Read(&m_idleRouteLimitX, sizeof(m_idleRouteLimitX));
     ar->Read(&m_idleRouteLimitY, sizeof(m_idleRouteLimitY));
-    ar->Read(&m_reserved09c, sizeof(m_reserved09c));
+    ar->Read(&m_unusedDelay, sizeof(m_unusedDelay));
     ar->Read(&m_idleAttackWaypointDelay, sizeof(m_idleAttackWaypointDelay));
     ar->Read(&m_defenderTargetMaxDistance, sizeof(m_defenderTargetMaxDistance));
-    ar->Read(&m_reserved0a8, sizeof(m_reserved0a8));
+    ar->Read(&m_unusedChance3, sizeof(m_unusedChance3));
     ar->Read(&m_idleWanderRangeX, sizeof(m_idleWanderRangeX));
     ar->Read(&m_idleWanderRangeY, sizeof(m_idleWanderRangeY));
     ar->Read(&m_targetRerouteDelay, sizeof(m_targetRerouteDelay));
@@ -1632,12 +1632,12 @@ b32 CCompConAI::Load(CArchiver* ar) {
     ar->Read(&m_inactiveTargetRerouteDelay, sizeof(m_inactiveTargetRerouteDelay));
     ar->Read(&m_nearbyRouteSearchDelay, sizeof(m_nearbyRouteSearchDelay));
     ar->Read(&m_baseTile, sizeof(m_baseTile));
-    ar->Read(&m_reserved0d8, sizeof(m_reserved0d8));
-    ar->Read(&m_reserved13c, sizeof(m_reserved13c));
+    ar->Read(&m_unusedSaved6, sizeof(m_unusedSaved6));
+    ar->Read(&m_unusedValueIndex, sizeof(m_unusedValueIndex));
     ar->Read(&m_roundRobinTick, sizeof(m_roundRobinTick));
-    ar->Read(&m_reserved144, sizeof(m_reserved144));
+    ar->Read(&m_claimDelay, sizeof(m_claimDelay));
     ar->Read(&m_claimTimer, sizeof(m_claimTimer));
-    ar->Read(&m_reserved14c, sizeof(m_reserved14c));
+    ar->Read(&m_claimLastFire, sizeof(m_claimLastFire));
 
     u32 i;
     i32 j;
@@ -1645,23 +1645,23 @@ b32 CCompConAI::Load(CArchiver* ar) {
     DWORD tmp;
 
     ar->Read(&count, sizeof(count));
-    m_reserved104.RemoveAll();
-    m_reserved104.SetSize(count);
+    m_unusedValues1.RemoveAll();
+    m_unusedValues1.SetSize(count);
     for (i = 0; i < static_cast<u32>(count); i++) {
         ar->Read(&tmp, sizeof(tmp));
-        m_reserved104[i] = tmp;
+        m_unusedValues1[i] = tmp;
     }
 
     ar->Read(&count, sizeof(count));
-    m_reserved118.RemoveAll();
-    m_reserved118.SetSize(count);
+    m_unusedValues2.RemoveAll();
+    m_unusedValues2.SetSize(count);
     for (i = 0; i < static_cast<u32>(count); i++) {
         ar->Read(&tmp, sizeof(tmp));
-        m_reserved118[i] = tmp;
+        m_unusedValues2[i] = tmp;
     }
 
     for (i32 k = 0; k < 4; k++) {
-        ar->Read(&m_reserved12c[k], sizeof(m_reserved12c[k]));
+        ar->Read(&m_unusedSavedValues[k], sizeof(m_unusedSavedValues[k]));
     }
 
     for (j = 0; j < GetAttackWaypointCount(); j++) {

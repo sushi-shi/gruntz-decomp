@@ -174,19 +174,17 @@ public:
     CTriggerMgr* m_tileTriggers;
 
     i32 m_playerIndex;
-    // @identity-TODO: reserved members below are initialized, cleared, or streamed
-    // by Serialize/Deserialize; no AI decision reads them to establish their roles.
-    i32 m_reserved01c;
-    i32 m_reserved020;
-    i32 m_reserved024;
-    i32 m_reserved028;
-    i32 m_reserved02c;
+    i32 m_unusedOne;
+    i32 m_unusedLimit1;
+    i32 m_unusedLimit2;
+    i32 m_unusedLimit3;
+    i32 m_unusedChance1;
     i32 m_defenderChance;
-    i32 m_reserved034;
-    i32 m_reserved038;
-    i32 m_reserved03c;
-    i32 m_reserved040;
-    i32 m_reserved044;
+    i32 m_unusedSaved1;
+    i32 m_unusedSaved2;
+    i32 m_unusedSaved3;
+    i32 m_unusedSaved4;
+    i32 m_unusedSaved5;
     u32 m_gruntCreationTime;
     u32 m_spawnTimer;
     u32 m_spawnLastFire;
@@ -201,15 +199,15 @@ public:
     u32 m_gruntRatio;
 
     CTimer m_blockedVoiceTiming;
-    i32 m_reserved088;
+    i32 m_unusedChance2;
     i32 m_defenderSearchRadiusX;
     i32 m_defenderSearchRadiusY;
     i32 m_idleRouteLimitX;
     i32 m_idleRouteLimitY;
-    i32 m_reserved09c;
+    i32 m_unusedDelay;
     i32 m_idleAttackWaypointDelay;
     i32 m_defenderTargetMaxDistance;
-    i32 m_reserved0a8;
+    i32 m_unusedChance3;
     i32 m_idleWanderRangeX;
     i32 m_idleWanderRangeY;
     i32 m_targetRerouteDelay;
@@ -220,7 +218,7 @@ public:
     i32 m_inactiveTargetRerouteDelay;
     i32 m_nearbyRouteSearchDelay;
     CPoint m_baseTile;
-    i32 m_reserved0d8;
+    i32 m_unusedSaved6;
 
     CPtrArray m_spawnTiles;
     CPtrArray m_attackWaypoints;
@@ -236,15 +234,15 @@ public:
     CPoint* GetAttackWaypoint(i32 index) {
         return static_cast<CPoint*>(m_attackWaypoints.GetAt(index));
     }
-    CDWordArray m_reserved104;
-    CDWordArray m_reserved118;
+    CDWordArray m_unusedValues1;
+    CDWordArray m_unusedValues2;
 
-    i32 m_reserved12c[4];
-    i32 m_reserved13c;
+    i32 m_unusedSavedValues[4];
+    i32 m_unusedValueIndex;
     i32 m_roundRobinTick;
-    i32 m_reserved144;
+    i32 m_claimDelay;
     i32 m_claimTimer;
-    i32 m_reserved14c;
+    i32 m_claimLastFire;
     i32 m_toolzPct;
     i32 m_toyzPct;
     i32 m_brickzPct;
