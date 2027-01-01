@@ -13,6 +13,7 @@
 #include <Globals.h>
 #include <Gruntz/ActionOptions.h>
 #include <Gruntz/ActReg.h>
+#include <Gruntz/BattlezGruntInline.h>
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
@@ -1960,8 +1961,8 @@ i32 CGruntMgr::GruntUsingItem(
 
     TileCollisionKind cellType = grid->LookupTile(tileX, tileY);
 
-    i32 px = TileCenterPixel(tileX);
-    i32 py = TileCenterPixel(tileY);
+    i32 px = tileX * TILE_SIZE_PX + TILE_HALF_PX;
+    i32 py = tileY * TILE_SIZE_PX + TILE_HALF_PX;
 
     switch (toolType) {
         case PICKUP_SHOVEL:
@@ -1969,8 +1970,7 @@ i32 CGruntMgr::GruntUsingItem(
                 return 1;
             }
             if (cue == ANIM_EVENT_EFFECT_FRAME) {
-                POINT pt;
-                SET_POINT_COMPONENTS(pt, px, py);
+                CPoint pt(px, py);
                 if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
                     CreateParticlez(m_world->GetDynamicMgr(), px, py, "LEVEL_DIRT", "GAME_DIRT");
                 }
@@ -1991,12 +1991,12 @@ i32 CGruntMgr::GruntUsingItem(
                     state->GetTileTriggers()->RemoveTrigger(found);
                     return 1;
                 }
-                i32 uncovered = m_world->m_level->m_mainPlane->GetValue(tileX, tileY) + 1;
+                i32 uncovered = m_world->GetLevel()->GetMainPlane()->GetValue(tileX, tileY) + 1;
                 g_gameReg->ChangeTile(tileX, tileY, uncovered);
                 return 1;
             }
             if (cellType == TILEKIND_REVEALED_POWERUP) {
-                i32 recovered = m_world->m_level->m_mainPlane->GetValue(tileX, tileY) - 1;
+                i32 recovered = m_world->GetLevel()->GetMainPlane()->GetValue(tileX, tileY) - 1;
                 g_gameReg->ChangeTile(tileX, tileY, recovered);
                 return 1;
             }
@@ -2007,8 +2007,7 @@ i32 CGruntMgr::GruntUsingItem(
                 return 1;
             }
             if (cue == ANIM_EVENT_EFFECT_FRAME) {
-                POINT pt;
-                SET_POINT_COMPONENTS(pt, px, py);
+                CPoint pt(px, py);
                 if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
                     switch (cellType) {
                         case TILEKIND_GAUNTLET_ROCK_A:
@@ -2072,8 +2071,7 @@ i32 CGruntMgr::GruntUsingItem(
             }
 
             {
-                POINT pt;
-                SET_POINT_COMPONENTS(pt, px, py);
+                CPoint pt(px, py);
                 if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
                     CSprite* particle = m_world->GetDynamicMgr()->CreateSprite(
                         0,
@@ -2104,7 +2102,7 @@ i32 CGruntMgr::GruntUsingItem(
                 CGruntPuddle* puddle = GetNextPuddle(pos);
                 if (puddle->GetTileX() == tileX && puddle->GetTileY() == tileY) {
                     if (cue == ANIM_EVENT_NO_ANIMATION) {
-                        puddle->m_wwdObject->Show();
+                        puddle->Show();
                         puddle->SetBute("B");
                         puddle->m_placed = true;
                         puddle->m_pending = false;
@@ -2112,7 +2110,7 @@ i32 CGruntMgr::GruntUsingItem(
                         return 1;
                     }
                     gaugePoints = puddle->m_gaugePoints;
-                    puddle->m_wwdObject->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    puddle->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     RemovePuddleAt(current);
                     removed = 1;
                 }
@@ -2141,8 +2139,8 @@ i32 CGruntMgr::GruntUsingItem(
                         && playerIndex == g_curPlayer) {
                         CreateLightFx(
                             m_world->GetDynamicMgr(),
-                            TileCenterPixel(x),
-                            TileCenterPixel(y),
+                            x * TILE_SIZE_PX + TILE_HALF_PX,
+                            y * TILE_SIZE_PX + TILE_HALF_PX,
                             SORTKEY_OVERLAY,
                             "GAME_LIGHTING_HIDDENITEM",
                             "GAME_HIDDENITEM",
@@ -2168,8 +2166,8 @@ i32 CGruntMgr::GruntUsingItem(
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
                                         m_world->GetDynamicMgr(),
-                                        TileCenterPixel(x),
-                                        TileCenterPixel(y),
+                                        x * TILE_SIZE_PX + TILE_HALF_PX,
+                                        y * TILE_SIZE_PX + TILE_HALF_PX,
                                         SORTKEY_OVERLAY,
                                         "GAME_LIGHTING_HIDDENITEM",
                                         "GAME_HIDDENITEM",
@@ -2178,8 +2176,8 @@ i32 CGruntMgr::GruntUsingItem(
                                     );
                                     CSprite* peek = m_world->GetDynamicMgr()->CreateSprite(
                                         0,
-                                        TileCenterPixel(x),
-                                        TileCenterPixel(y),
+                                        x * TILE_SIZE_PX + TILE_HALF_PX,
+                                        y * TILE_SIZE_PX + TILE_HALF_PX,
                                         SORTKEY_GRUNT_HUD,
                                         "ToyPeek",
                                         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
@@ -2197,8 +2195,8 @@ i32 CGruntMgr::GruntUsingItem(
                         && playerIndex == g_curPlayer) {
                         CreateLightFx(
                             m_world->GetDynamicMgr(),
-                            TileCenterPixel(x),
-                            TileCenterPixel(y),
+                            x * TILE_SIZE_PX + TILE_HALF_PX,
+                            y * TILE_SIZE_PX + TILE_HALF_PX,
                             SORTKEY_OVERLAY,
                             "GAME_LIGHTING_HIDDENITEM",
                             "GAME_HIDDENITEM",
@@ -2224,8 +2222,8 @@ i32 CGruntMgr::GruntUsingItem(
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
                                         m_world->GetDynamicMgr(),
-                                        TileCenterPixel(x),
-                                        TileCenterPixel(y),
+                                        x * TILE_SIZE_PX + TILE_HALF_PX,
+                                        y * TILE_SIZE_PX + TILE_HALF_PX,
                                         SORTKEY_OVERLAY,
                                         "GAME_LIGHTING_HIDDENITEM",
                                         "GAME_HIDDENITEM",
@@ -2234,8 +2232,8 @@ i32 CGruntMgr::GruntUsingItem(
                                     );
                                     CSprite* peek = m_world->GetDynamicMgr()->CreateSprite(
                                         0,
-                                        TileCenterPixel(x),
-                                        TileCenterPixel(y),
+                                        x * TILE_SIZE_PX + TILE_HALF_PX,
+                                        y * TILE_SIZE_PX + TILE_HALF_PX,
                                         SORTKEY_GRUNT_HUD,
                                         "ToyPeek",
                                         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
@@ -2256,8 +2254,8 @@ i32 CGruntMgr::GruntUsingItem(
                         && playerIndex == g_curPlayer) {
                         CreateLightFx(
                             m_world->GetDynamicMgr(),
-                            TileCenterPixel(x),
-                            TileCenterPixel(y),
+                            x * TILE_SIZE_PX + TILE_HALF_PX,
+                            y * TILE_SIZE_PX + TILE_HALF_PX,
                             SORTKEY_GRUNT_HUD,
                             "GAME_LIGHTING_HIDDENITEM",
                             "GAME_HIDDENITEM",
@@ -2283,8 +2281,8 @@ i32 CGruntMgr::GruntUsingItem(
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
                                         m_world->GetDynamicMgr(),
-                                        TileCenterPixel(x),
-                                        TileCenterPixel(y),
+                                        x * TILE_SIZE_PX + TILE_HALF_PX,
+                                        y * TILE_SIZE_PX + TILE_HALF_PX,
                                         SORTKEY_OVERLAY,
                                         "GAME_LIGHTING_HIDDENITEM",
                                         "GAME_HIDDENITEM",
@@ -2293,8 +2291,8 @@ i32 CGruntMgr::GruntUsingItem(
                                     );
                                     CSprite* peek = m_world->GetDynamicMgr()->CreateSprite(
                                         0,
-                                        TileCenterPixel(x),
-                                        TileCenterPixel(y),
+                                        x * TILE_SIZE_PX + TILE_HALF_PX,
+                                        y * TILE_SIZE_PX + TILE_HALF_PX,
                                         SORTKEY_OVERLAY,
                                         "ToyPeek",
                                         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
@@ -2312,8 +2310,8 @@ i32 CGruntMgr::GruntUsingItem(
                         && playerIndex == g_curPlayer) {
                         CreateLightFx(
                             m_world->GetDynamicMgr(),
-                            TileCenterPixel(x),
-                            TileCenterPixel(y),
+                            x * TILE_SIZE_PX + TILE_HALF_PX,
+                            y * TILE_SIZE_PX + TILE_HALF_PX,
                             SORTKEY_OVERLAY,
                             "GAME_LIGHTING_HIDDENITEM",
                             "GAME_HIDDENITEM",
@@ -2339,8 +2337,8 @@ i32 CGruntMgr::GruntUsingItem(
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
                                         m_world->GetDynamicMgr(),
-                                        TileCenterPixel(x),
-                                        TileCenterPixel(y),
+                                        x * TILE_SIZE_PX + TILE_HALF_PX,
+                                        y * TILE_SIZE_PX + TILE_HALF_PX,
                                         SORTKEY_OVERLAY,
                                         "GAME_LIGHTING_HIDDENITEM",
                                         "GAME_HIDDENITEM",
@@ -2349,8 +2347,8 @@ i32 CGruntMgr::GruntUsingItem(
                                     );
                                     CSprite* peek = m_world->GetDynamicMgr()->CreateSprite(
                                         0,
-                                        TileCenterPixel(x),
-                                        TileCenterPixel(y),
+                                        x * TILE_SIZE_PX + TILE_HALF_PX,
+                                        y * TILE_SIZE_PX + TILE_HALF_PX,
                                         SORTKEY_OVERLAY,
                                         "ToyPeek",
                                         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
@@ -2373,7 +2371,7 @@ i32 CGruntMgr::GruntUsingItem(
             }
             if (cellType == TILEKIND_HIDDEN_POWERUP) {
                 BrickTileId brickTile;
-                switch (unit->m_brickPickupType) {
+                switch (unit->GetBrickPickupType()) {
                     case PICKUP_REDBRICK:
                         brickTile = BRICKTILE_RED_1;
                         break;
@@ -2395,21 +2393,22 @@ i32 CGruntMgr::GruntUsingItem(
                     == NULL) {
                     return 0;
                 }
+                unit->SetBrickPickupType(PICKUP_BROWNBRICK);
+                unit->SetPendingPickupType(PICKUP_INVALID);
                 unit->m_pendingTriggerPx.x = px;
-                unit->m_brickPickupType = PICKUP_BROWNBRICK;
-                unit->m_pendingPickupType = PICKUP_INVALID;
                 unit->m_pendingTriggerPx.y = py;
                 unit->m_pendingTrigger = true;
                 return 1;
             }
             if (cellType == TILEKIND_GAUNTLET_BRICK_A || cellType == TILEKIND_GAUNTLET_BRICK_B) {
                 CBrickzLogic* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
-                if (event->AddBrick(unit->m_brickPickupType, static_cast<PlayerSlot>(playerIndex))
+                if (event
+                        ->AddBrick(unit->GetBrickPickupType(), static_cast<PlayerSlot>(playerIndex))
                     == 0) {
                     return 0;
                 }
-                unit->m_brickPickupType = PICKUP_BROWNBRICK;
-                unit->m_pendingPickupType = PICKUP_INVALID;
+                unit->SetBrickPickupType(PICKUP_BROWNBRICK);
+                unit->SetPendingPickupType(PICKUP_INVALID);
                 if (cellType == TILEKIND_GAUNTLET_BRICK_A) {
                     unit->m_pendingTriggerPx.x = px;
                     unit->m_pendingTriggerPx.y = py;
@@ -2423,14 +2422,13 @@ i32 CGruntMgr::GruntUsingItem(
             if (cue != ANIM_EVENT_TOOL_APPLIES) {
                 return 1;
             }
-            CDynamic* sprite = unit->GetSpriteObject();
-            i32 waterX = sprite->m_screenX;
-            i32 waterY = sprite->m_screenY;
-            if (::PtInRect(g_gameReg->GetViewBounds(), waterX, waterY)) {
+            Coord water;
+            unit->GetScreenPos(&water);
+            if (::PtInRect(g_gameReg->GetViewBounds(), water.m_x, water.m_y)) {
                 CSprite* splash = m_world->GetDynamicMgr()->CreateSprite(
                     0,
-                    waterX,
-                    waterY,
+                    water.m_x,
+                    water.m_y,
                     SORTKEY_ACTOR_BEHIND,
                     "Particlez",
                     WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
