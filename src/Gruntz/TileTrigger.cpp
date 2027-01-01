@@ -14,11 +14,13 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CBrickz.h>
 #include <Gruntz/CheckpointTrigger.h>
+#include <Gruntz/CoveredPowerup.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
+#include <Gruntz/GiantRock.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCellInline.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -38,6 +40,7 @@
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpriteStateFlags.h>
+#include <Gruntz/TileSecretTrigger.h>
 #include <Gruntz/TileTriggerSwitch.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TileTriggerTransition.h>

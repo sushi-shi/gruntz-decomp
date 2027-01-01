@@ -47,9 +47,12 @@
 #include <Gruntz/FortressFlag.h>
 #include <Gruntz/WarpStonePad.h>
 #include <Gruntz/TileTriggerSwitch.h>
+#include <Gruntz/TileTrigger.h>
 #include <Gruntz/CBrickz.h>
 #include <Gruntz/CheckpointTrigger.h>
-#include <Gruntz/TileTrigger.h>
+#include <Gruntz/TileSecretTrigger.h>
+#include <Gruntz/GiantRock.h>
+#include <Gruntz/CoveredPowerup.h>
 #include <Gruntz/TileTriggerTransition.h>
 #include <Gruntz/CursorSnapSprite.h>
 #include <Gruntz/LevelTime.h>

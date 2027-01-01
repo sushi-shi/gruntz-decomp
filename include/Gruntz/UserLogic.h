@@ -359,25 +359,4 @@ public:
     }
 };
 
-class CTileTrigger : public CUserLogic, public CWapX {
-public:
-    static zDArray<CActHandler> m_stateMap;
-    RVA(0x000111d0, 0x6)
-    virtual unsigned long GetUserClassType() OVERRIDE {
-        return LOGIC_TILETRIGGER;
-    }
-    RVA(0x000111f0, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
-        SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
-    }
-
-public:
-    RVA(0x00011160, 0x4b)
-    CTileTrigger() {}
-    CTileTrigger(CDynamic* obj);
-    virtual void ProcessState(u32 id) OVERRIDE;
-    static void BuildStateMap();
-    i32 Idle();
-};
-
 #endif // GRUNTZ_USERLOGIC_H

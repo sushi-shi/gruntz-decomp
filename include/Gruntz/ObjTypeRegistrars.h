@@ -44,6 +44,7 @@
 #include <Gruntz/StaticHazard.h>
 #include <Gruntz/StatusBarSprite.h>
 #include <Gruntz/Teleporter.h>
+#include <Gruntz/TileTrigger.h>
 #include <Gruntz/TileTriggerSwitch.h>
 #include <Gruntz/TileTriggerTransition.h>
 #include <Gruntz/TimeBomb.h>
