@@ -197,7 +197,7 @@ i32 CSoundMgr::LoadFromTree(CRezDir* tree, const char* prefix, const char* separ
                     } else {
                         strcpy(cueKey, source->GetName());
                     }
-                    CSound* cue = FindCue(cueKey);
+                    CSound* cue = GetSound(cueKey);
                     if (cue == NULL) {
                         if (LoadCueFromSource(cueKey, source) != NULL) {
                             ++count;
@@ -246,7 +246,7 @@ i32 CSoundMgr::PlaySpatializedCue(
 ) {
     CGameLevel* level = GetWorld()->GetLevel();
     if (level != NULL && level->m_mainPlane != NULL && m_silentMode == false) {
-        CSound* cue = FindCue(key);
+        CSound* cue = GetSound(key);
         if (cue != NULL) {
             return cue->PlaySpatialized(sourceX, -1, maxPanOffsetPx, fullPanOffsetPx);
         }

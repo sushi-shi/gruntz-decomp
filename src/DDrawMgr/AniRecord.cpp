@@ -82,7 +82,7 @@ void CAniFrameRecord::ResolveSoundCues(CSoundMgr* soundRegistry, const char* cue
     if (m_cueCount > 0) {
         m_cues = new CSound*[m_cueCount];
         for (i32 i = 0; i < m_cueCount; i++) {
-            m_cues[i] = soundRegistry->FindCue(cueNamesByIndex.GetAt(i));
+            m_cues[i] = soundRegistry->GetSound(cueNamesByIndex.GetAt(i));
         }
     }
 }

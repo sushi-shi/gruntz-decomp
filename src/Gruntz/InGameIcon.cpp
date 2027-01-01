@@ -26,6 +26,7 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntMgrPickupInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InGameText.h>
 #include <Gruntz/LogicFnTable.h>
@@ -42,7 +43,6 @@
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpellId.h>
@@ -511,20 +511,11 @@ i32 CInGameIcon::Idle() {
     return 0;
 }
 
-static inline b32 GivePickup(
-    CGruntMgr* triggerMgr,
-    i32 playerIndex,
-    i32 unitIndex,
-    PickupType type,
-    b32 fresh,
-    i32 param,
-    b32 countStats
-) {
-    CGrunt* grunt = triggerMgr->UnitAt(playerIndex, unitIndex);
-    if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
-        return false;
+inline void CInGameIcon::PlayPickupSound() {
+    if (m_pickupSoundCue != NULL
+        && ::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
+        m_pickupSoundCue->Play(g_soundVolumePercent, 0, 0, false);
     }
-    return grunt->BeginPickupAnimation(type, fresh, 0, param, countStats);
 }
 
 RVA(0x000986b0, 0x30c)
@@ -551,29 +542,20 @@ b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
                 given = grunt->GiveItem(toyType, fresh, scrollSpell, false);
             }
             if (given != false) {
-                if (m_pickupSoundCue != NULL
-                    && ::PtInRect(
-                        &g_gameReg->m_viewBounds,
-                        m_object->m_screenX,
-                        m_object->m_screenY
-                    )) {
-                    m_pickupSoundCue->Play(g_soundVolumePercent, 0, 0, false);
-                }
-                ClearTileBit(g_gameReg, m_object);
-                m_wwdObject->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);
+                PlayPickupSound();
+                g_gameReg->GetMapMgr()->SetObjectIdAt(
+                    m_object->m_screenX >> TILE_SHIFT_PX,
+                    m_object->m_screenY >> TILE_SHIFT_PX,
+                    0
+                );
+                m_wwdObject->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return true;
             }
         } else {
             i32 scrollSpell = m_object->m_faceDirection;
-            b32 given = GivePickup(
-                g_gameReg->GetTriggerMgr(),
-                playerIndex,
-                unitIndex,
-                pickupType,
-                false,
-                scrollSpell,
-                true
-            );
+            b32 given =
+                g_gameReg->GetTriggerMgr()
+                    ->GivePickup(playerIndex, unitIndex, pickupType, false, scrollSpell, true);
             if (given != false) {
                 if (pickupType == PICKUP_WARPSTONE) {
                     CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
@@ -581,15 +563,12 @@ b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
                         grunt->m_warpstoneAnchorIndex = m_object->m_health;
                     }
                 }
-                if (m_pickupSoundCue != NULL
-                    && ::PtInRect(
-                        &g_gameReg->m_viewBounds,
-                        m_object->m_screenX,
-                        m_object->m_screenY
-                    )) {
-                    m_pickupSoundCue->Play(g_soundVolumePercent, 0, 0, false);
-                }
-                ClearTileBit(g_gameReg, m_object);
+                PlayPickupSound();
+                g_gameReg->GetMapMgr()->SetObjectIdAt(
+                    m_object->m_screenX >> TILE_SHIFT_PX,
+                    m_object->m_screenY >> TILE_SHIFT_PX,
+                    0
+                );
                 if (m_wwdObject->m_damage > 0) {
                     m_wwdObject->Hide();
                     SET_ANIMATION_ACT("B");
@@ -597,10 +576,10 @@ b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
                     return true;
                 }
                 if (m_glitterSprite != NULL) {
-                    m_glitterSprite->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);
+                    m_glitterSprite->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     m_glitterSprite = NULL;
                 }
-                m_wwdObject->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);
+                m_wwdObject->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return true;
             }
         }
@@ -664,7 +643,7 @@ b32 CInGameIcon::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             char name[SERIAL_NAME_LEN];
             ar->Read(name, SERIAL_NAME_LEN);
             if (strlen(name) != 0) {
-                m_pickupSoundCue = m_ownerLogicRecord->GetWorld()->SoundRegistry()->FindCue(name);
+                m_pickupSoundCue = m_ownerLogicRecord->GetWorld()->SoundRegistry()->GetSound(name);
             } else {
                 m_pickupSoundCue = NULL;
             }
@@ -729,12 +708,6 @@ void CInGameText::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CInGameText::Idle);
 }
 
-static inline void PlayCueInView(CGruntzMgr* mgr, i32 x, i32 y, const char* key) {
-    if (::PtInRect(mgr->GetViewBounds(), x, y)) {
-        PlayRegistryCueIfElapsed(mgr->World()->SoundRegistry(), key);
-    }
-}
-
 RVA(0x000997c0, 0x1e7)
 i32 CInGameText::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
@@ -764,7 +737,7 @@ i32 CInGameText::Idle() {
             return 0;
         }
 
-        PlayCueInView(g_gameReg, m_object->m_screenX, m_object->m_screenY, "GAME_HELPBOOK");
+        g_gameReg->PlaySoundInView("GAME_HELPBOOK", m_object->m_screenX, m_object->m_screenY);
 
         m_lastReaderPlayerIndex = playerIndex;
         m_lastReaderUnitIndex = unitIndex;
@@ -798,7 +771,7 @@ b32 CInGameText::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 RVA(0x00099b10, 0x36)
 void CInGameIcon::SetPickupSoundCue(const char* soundKey) {
     if (soundKey != NULL) {
-        m_pickupSoundCue = g_gameReg->World()->SoundRegistry()->FindCue(soundKey);
+        m_pickupSoundCue = g_gameReg->World()->SoundRegistry()->GetSound(soundKey);
     } else {
         m_pickupSoundCue = NULL;
     }

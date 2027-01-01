@@ -4,13 +4,16 @@
 #include <rva.h>
 
 #include <DDrawMgr/ColorDepth.h>
+#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Enums.h>
+#include <Globals.h>
 #include <Gruntz/DebugDisplayFlags.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Wwd/WwdObjectType.h>
 
@@ -33,6 +36,7 @@ class CDialog;
 #include <Gruntz/String.h>
 #include <Image/CImage.h>
 #include <Gruntz/SaveMgr.h>
+#include <Wap32/TileGeometry.h>
 #include <Wap32/Wap32.h>
 
 class CCommandMgr;
@@ -226,6 +230,23 @@ public:
         return m_soundVolume;
     }
     void SetSoundVolume(i32 volume);
+
+    b32 HandleCheat(GruntzCommandId command);
+    void PlaySoundInView(const char* key, i32 x, i32 y) {
+        if (::PtInRect(GetViewBounds(), x, y)) {
+            World()->SoundRegistry()->PlaySound(key);
+        }
+    }
+
+    void PlaySoundAtTile(const char* key, i32 tileX, i32 tileY) {
+        if (::PtInRect(
+                GetViewBounds(),
+                (tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
+                (tileY << TILE_SHIFT_PX) + TILE_HALF_PX
+            )) {
+            World()->SoundRegistry()->PlaySound(key);
+        }
+    }
 
     void StopAudio();
     void ResetPlayers();

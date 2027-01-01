@@ -80,7 +80,6 @@
 #include <Gruntz/SerialObjectFactory.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundFont.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpellId.h>
@@ -127,6 +126,7 @@
 #include <Gruntz/CreditsState.h>
 #include <Gruntz/CommandMgr.h>
 #include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntMgrPickupInline.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/AmbientSoundMgr.h>
@@ -851,7 +851,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         }
         m_world->SoundRegistry()->LoadFromTree(soundz, "GAME", "_");
     }
-    CSound* movieCue = World()->SoundRegistry()->FindCue("GAME_MOVIE");
+    CSound* movieCue = World()->SoundRegistry()->GetSound("GAME_MOVIE");
     World()->SoundRegistry()->ConfigurePrimaryFromCue(movieCue, false);
     CanPlayMovies();
     if (!InitializeLobbyConnectionSettings()) {
@@ -1052,6 +1052,373 @@ void CGruntzMgr::FinalizeLevelAndShowResults() {
     SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
 }
 
+inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
+    switch (command) {
+        case CHEAT_PROGRAMMING_GOD:
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            AppendChatMessage("Brian L. Goble is a programming God...");
+            return true;
+        case CHEAT_TRAITOR_MODE:
+            g_traitorMode ^= 1;
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            ShowToggleMessage("Traitor Mode", g_traitorMode);
+            return true;
+        case CHEAT_OBJECT_COUNT_DISPLAY:
+            g_debugDisplayFlags ^= DEBUG_DISPLAY_OBJECT_COUNT;
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            ShowToggleMessage(
+                "Object Count Display",
+                HAS(g_debugDisplayFlags, DEBUG_DISPLAY_OBJECT_COUNT)
+            );
+            return true;
+        case CHEAT_WORLD_POSITION_DISPLAY:
+            g_debugDisplayFlags ^= DEBUG_DISPLAY_WORLD_POSITION;
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            ShowToggleMessage(
+                "World Position Display",
+                HAS(g_debugDisplayFlags, DEBUG_DISPLAY_WORLD_POSITION)
+            );
+            return true;
+        case CHEAT_FRAME_RATE_DISPLAY:
+            g_debugDisplayFlags ^= DEBUG_DISPLAY_FRAME_RATE;
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            ShowToggleMessage(
+                "Frame Rate Display",
+                HAS(g_debugDisplayFlags, DEBUG_DISPLAY_FRAME_RATE)
+            );
+            return true;
+        case CHEAT_DEBUG_FLAG20:
+            g_debugDisplayFlags ^= DEBUG_DISPLAY_SUPPRESS;
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            break;
+        case CHEAT_BRICK_TEXT_DISPLAY:
+            g_debugDisplayFlags ^= DEBUG_DISPLAY_TIMING;
+            g_debugDisplayFlags &= ~DEBUG_DISPLAY_TIMING_ALTERNATE;
+            g_sDebug1.Empty();
+            g_sDebug2.Empty();
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            break;
+        case CHEAT_BRICK_TEXT_ALT_DISPLAY:
+            g_debugDisplayFlags ^= DEBUG_DISPLAY_TIMING_ALTERNATE;
+            g_debugDisplayFlags &= ~DEBUG_DISPLAY_TIMING;
+            g_sDebug1.Empty();
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            break;
+        case CHEAT_ELAPSED_TIME_DISPLAY:
+            g_debugDisplayFlags ^= DEBUG_DISPLAY_ELAPSED_TIME;
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            ShowToggleMessage(
+                "Elapsed Time Display",
+                HAS(g_debugDisplayFlags, DEBUG_DISPLAY_ELAPSED_TIME)
+            );
+            return true;
+        case CHEAT_MONOLITH: {
+            CPlay* play = FindPlayState();
+            if (play && ToggleMonolithOverlay()) {
+                World()->SoundRegistry()->PlaySound("GAME_MONOLITH");
+                AppendChatMessage("Monolith Rulez...");
+                if (IsMusicEnabled()) {
+                    if (g_monolithOverlayVisible) {
+                        m_midi->PlaySequence("MONOLITH", true);
+                    } else {
+                        char sequenceName[128];
+                        wsprintfA(sequenceName, "AMBIENT%d", play->GetMidi());
+                        m_midi->PlaySequence(sequenceName, true);
+                    }
+                }
+            }
+            return true;
+        }
+        case CHEAT_NO_OP:
+            break;
+        case CHEAT_BRICK_GO_AWAY:
+            GIVE_POWERUP(PICKUP_GHOST, "Hey, where did you go?");
+
+        case CHEAT_GIVE_BOMB:
+            GIVE_ITEM(PICKUP_BOMB, "Bombz are cool!");
+        case CHEAT_GIVE_BOOMERANG:
+            GIVE_ITEM(PICKUP_BOOMERANG, "Boomerangz are cool!");
+        case CHEAT_GIVE_BRICK_LAYER:
+            GIVE_ITEM(PICKUP_BRICK, "Brick Laying Toolz are cool!");
+        case CHEAT_GIVE_CLUB:
+            GIVE_ITEM(PICKUP_CLUB, "Clubz are cool!");
+        case CHEAT_GIVE_GAUNTLET:
+            GIVE_ITEM(PICKUP_GAUNTLETZ, "Gauntletz are cool!");
+        case CHEAT_GIVE_GLOVE:
+            GIVE_ITEM(PICKUP_GLOVEZ, "Glovez are cool!");
+        case CHEAT_GIVE_GOOBER:
+            GIVE_ITEM(PICKUP_GOOBER, "Gooberz are cool!");
+        case CHEAT_GIVE_GRAVITY_BOOT:
+            GIVE_ITEM(PICKUP_GRAVITYBOOTZ, "Gravity Bootz are cool!");
+        case CHEAT_GIVE_GUN_HAT:
+            GIVE_ITEM(PICKUP_GUNHAT, "Gun Hatz are cool!");
+        case CHEAT_GIVE_SPONGE_GUN:
+            GIVE_ITEM(PICKUP_NERFGUN, "Sponge Gunz are cool!");
+        case CHEAT_GIVE_ROCK:
+            GIVE_ITEM(PICKUP_ROCK, "Rockz are cool!");
+        case CHEAT_GIVE_SHIELD:
+            GIVE_ITEM(PICKUP_SHIELD, "Shieldz are cool!");
+        case CHEAT_GIVE_SHOVEL:
+            GIVE_ITEM(PICKUP_SHOVEL, "Shovelz are cool!");
+        case CHEAT_GIVE_SPRING:
+            GIVE_ITEM(PICKUP_SPRING, "Springz are cool!");
+        case CHEAT_GIVE_SPY_GEAR:
+            GIVE_ITEM(PICKUP_SPY, "Spy Gear is cool!");
+        case CHEAT_GIVE_SWORD:
+            GIVE_ITEM(PICKUP_SWORD, "Swordz are cool!");
+        case CHEAT_GIVE_TIME_BOMB:
+            GIVE_ITEM(PICKUP_TIMEBOMB, "Time Bombz are cool!");
+        case CHEAT_GIVE_TOOB:
+            GIVE_ITEM(PICKUP_TOOB, "Toobz are cool!");
+        case CHEAT_GIVE_MAGIC_WAND:
+            GIVE_ITEM(PICKUP_WAND, "Magic Wandz are cool!");
+        case CHEAT_GIVE_WARPSTONE:
+            GIVE_ITEM(PICKUP_WARPSTONE, "Hey, how did you get this cheat?");
+        case CHEAT_GIVE_WELDERS_KIT:
+            GIVE_ITEM(PICKUP_WELDER, "Welder's Kitz are cool!");
+        case CHEAT_GIVE_WING:
+            GIVE_ITEM(PICKUP_WINGZ, "Wingz are cool!");
+        case CHEAT_GIVE_BABY_WALKER:
+            GIVE_ITEM(PICKUP_BABYWALKER, "Baby-Walkerz are cool!");
+        case CHEAT_GIVE_BEACH_BALL:
+            GIVE_ITEM(PICKUP_BEACHBALL, "Beach Ballz are cool!");
+        case CHEAT_GIVE_MONSTER_WHEEL:
+            GIVE_ITEM(PICKUP_BIGWHEEL, "Monster Wheelz are cool!");
+        case CHEAT_GIVE_GO_KART:
+            GIVE_ITEM(PICKUP_GOKART, "Go-Kartz are cool!");
+        case CHEAT_GIVE_JACK_IN_THE_BOX:
+            GIVE_ITEM(PICKUP_JACKINTHEBOX, "Jack-In-The-Boxez are cool!");
+        case CHEAT_GIVE_JUMP_ROPE:
+            GIVE_ITEM(PICKUP_JUMPROPE, "Jump Ropez are cool!");
+        case CHEAT_GIVE_POGO_STICK:
+            GIVE_ITEM(PICKUP_POGOSTICK, "Pogo Stickz are cool!");
+        case CHEAT_GIVE_SCROLL:
+            GIVE_ITEM(PICKUP_SCROLL, "Scrollz are cool!");
+        case CHEAT_GIVE_SQUEAK_TOY:
+            GIVE_ITEM(PICKUP_SQUEAKTOY, "Squeak Toyz are cool!");
+        case CHEAT_GIVE_YO_YO:
+            GIVE_ITEM(PICKUP_YOYO, "Yo-Yoz are cool!");
+        case CHEAT_NUKE: {
+            if (!FindPlayState()) {
+                return false;
+            }
+            m_triggerMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
+            i32 warlordId = g_gameReg->GetPlayer(0).GetWarlordObjectId();
+            if (warlordId) {
+                CDynamic* object = NULL;
+                if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(warlordId, object)
+                    && object) {
+                    CWarlord* warlord =
+                        static_cast<CWarlord*>(object->GetLogicRecord()->UserLogic());
+                    if (warlord) {
+                        warlord->SetDeath();
+                    }
+                }
+            }
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            AppendChatMessage("Global thermal nuclear war!");
+            return true;
+        }
+        case CHEAT_KILL_TIMER: {
+            CPlay* play = FindPlayState();
+            if (!play) {
+                return false;
+            }
+            play->m_levelTimer->Stop();
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            AppendChatMessage("Ah, who needed that stupid timer anyway?");
+            return true;
+        }
+        case CHEAT_GIVE_BOMB_BRICK:
+            GIVE_ITEM(PICKUP_BLACKBRICK, "Bomb Brickz are cool!");
+        case CHEAT_GIVE_INDESTRUCTIBLE_BRICK:
+            GIVE_ITEM(PICKUP_GOLDBRICK, "Indestructible Brickz are cool!");
+        case CHEAT_GIVE_GAUNTLET_BREAKER_BRICK:
+            GIVE_ITEM(PICKUP_REDBRICK, "Gauntlet-Breaker Brickz are cool!");
+        case CHEAT_GIVE_TELEPORT_BRICK:
+            GIVE_ITEM(PICKUP_BLUEBRICK, "Teleport Brickz are cool!");
+
+        case CHEAT_BRICK_ASSIMILATE:
+            GIVE_POWERUP(PICKUP_CONVERSION, "Oh yes, they will be assimilated!");
+        case CHEAT_BRICK_DEATH:
+            GIVE_POWERUP(
+                PICKUP_DEATHTOUCH,
+                "Ladies and gentlemen, please welcome... death... "
+                "He'll be here all week."
+            );
+        case CHEAT_BRICK_SUPER_GRUNT:
+            GIVE_POWERUP(PICKUP_INVULNERABILITY, "Super Grunt to the rescue!");
+        case CHEAT_BRICK_HURT:
+            GIVE_POWERUP(
+                PICKUP_REACTIVEARMOR,
+                "This is gonna hurt them more than it will hurt you."
+            );
+        case CHEAT_BRICK_SWALLOW:
+            GIVE_POWERUP(PICKUP_ROIDZ, "How did you swallow that?");
+        case CHEAT_BRICK_NO_RUNNING:
+            GIVE_POWERUP(PICKUP_SUPERSPEED, "There is no running allowed by the pool!");
+        case CHEAT_COLOR_GRUNTZ:
+            if (!FindPlayState()) {
+                return false;
+            }
+            m_triggerMgr->DoRandomColors(-1, true);
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            AppendChatMessage("How about a little color in your Gruntz?");
+            return true;
+        case CHEAT_REGION_MONITOR: {
+            CPlay* play = FindPlayState();
+            if (!play) {
+                return false;
+            }
+            play->DoScreenShake(true);
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            AppendChatMessage("Whoah... you should get this monitor fixed.");
+            return true;
+        }
+        case CHEAT_REGION_DARK: {
+            CPlay* play = FindPlayState();
+            if (!play) {
+                return false;
+            }
+            play->DoBlackScreen(true);
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            AppendChatMessage("Is is dark in here?");
+            return true;
+        }
+        case CHEAT_REGION_WINDOW: {
+            CPlay* play = FindPlayState();
+            if (!play) {
+                return false;
+            }
+            play->SetTinyViewportCurse(true);
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            AppendChatMessage("Awww... isn't this little window cute?");
+            return true;
+        }
+        case CHEAT_ABILITY_FREEZE:
+            CAST_SPELL(SPELL_FREEZE, "Freeze spellz are coooooooooooooooooool!");
+        case CHEAT_ABILITY_HEAL:
+            CAST_SPELL(SPELL_HEALTH, "For only $9.95, you too can have the healing power!");
+        case CHEAT_ABILITY_ZOMBIE:
+            CAST_SPELL(SPELL_RESURRECTION, "Aaahh!  Zombiez!");
+        case CHEAT_ABILITY_PARTY:
+            CAST_SPELL(SPELL_RANDOM_TOYZ, "It's party time!");
+        case CHEAT_ABILITY_TELEPORT:
+            CAST_SPELL(SPELL_TELEPORT, "Oh where oh where did the teleported Gruntz go?");
+        case CHEAT_ABILITY_ROLL:
+            CAST_SPELL(SPELL_ROLLING_BALLZ, "Rollin, rollin, rollin.");
+        case CHEAT_DEBUG_FLAG400:
+            g_debugDisplayFlags ^= DEBUG_DISPLAY_BUILD_INFO;
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            break;
+        case CHEAT_WAWA:
+            World()->SoundRegistry()->PlaySound("GAME_WAWA", VOLUME_PCT_MAX);
+            AppendChatMessage("WA WA WA WA WA WA!");
+            return true;
+        case CHEAT_KEVIN_LAMBERT:
+        case CHEAT_KEVIN_LAMBERT_ALT:
+        case CHEAT_KEVIN_LAMBERT_ALT2: {
+            CPlay* play = FindPlayState();
+            if (!play) {
+                return false;
+            }
+            play->m_statusBar->StartDestructWarning(4999);
+            AppendChatMessage(
+                "My name is Kevin Lambert.  You typed in my cheat "
+                "code.  Prepare to die."
+            );
+            return true;
+        }
+
+        case CHEAT_GOO_PUDDLEZ:
+            g_gooPuddlez ^= 1;
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            ShowToggleMessage("Goo puddlez", g_gooPuddlez);
+            return true;
+        case CHEAT_FILL_GOO: {
+            CPlay* play = FindPlayState();
+            if (!play) {
+                return false;
+            }
+            if (!play->m_statusBar) {
+                return false;
+            }
+            play->m_statusBar->AddWellGoo(GRUNT_WELL_FULL);
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            AppendChatMessage("May your Wellz be full of Goo!");
+            return true;
+        }
+        case CHEAT_GRUNT_CREATION:
+            g_gruntCreation ^= 1;
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            ShowToggleMessage("Grunt creation", g_gruntCreation);
+            return true;
+        case CHEAT_GRUNT_DESTRUCTION:
+            g_gruntDestruction ^= 1;
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            ShowToggleMessage("Grunt destruction", g_gruntDestruction);
+            return true;
+        case CHEAT_CHEATELSON:
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            if (m_saveGame) {
+                m_saveGame->UpdateMaxLevel(QUESTLEVEL_CAMPAIGN_LAST);
+                m_saveGame->SetCampaignComplete();
+            }
+            AppendChatMessage(
+                "They should call you Cheat Cheatelson from "
+                "Cheatstown Virginia who lives at 1105 Cheat Circle "
+                "just behind the CheatMart superstore."
+            );
+            return true;
+        case CHEAT_PSYCHE:
+            DoDialog("PSYCHE", PsycheDlg, false);
+            return true;
+        case CHEAT_CLEAR_CHEATS:
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            m_cheatMgr->m_cheatsUsed = false;
+            AppendChatMessage("Cheatz cleared");
+            return true;
+        case CHEAT_WARP_TROPICZ:
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            AppendChatMessage("Warp to Trouble in the Tropicz activated!");
+            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA2_STAGE4);
+            return true;
+        case CHEAT_WARP_SWEETZ:
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            AppendChatMessage("Warp to High on Sweetz activated!");
+            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA3_STAGE4);
+            return true;
+        case CHEAT_WARP_ROLLERZ:
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            AppendChatMessage("Warp to High Rollerz activated!");
+            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA4_STAGE4);
+            return true;
+        case CHEAT_WARP_HONEY_SHRUNK:
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            AppendChatMessage("Warp to Honey, I Shrunk the Gruntz activated!");
+            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA5_STAGE4);
+            return true;
+        case CHEAT_WARP_MINIATURE_MASTERZ:
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            AppendChatMessage("Warp to The Miniature Masterz activated!");
+            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA6_STAGE4);
+            return true;
+        case CHEAT_WARP_GRUNTZ_IN_SPACE:
+            World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
+            AppendChatMessage("Warp to Gruntz in Space activated!");
+            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA7_STAGE4);
+            return true;
+        case CHEAT_EXPLOSIONZ:
+            g_explosionz ^= 1;
+            World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");
+            ShowToggleMessage("Explosionz", g_explosionz);
+            break;
+        default:
+            return false;
+    }
+    return true;
+}
+
 RVA(0x000862f0, 0x4369)
 b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
     switch (nID) {
@@ -1084,391 +1451,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             return true;
         case CMD_OPEN_BATTLEZ_SETUP:
             DoBattlezLevel();
-            // fall through
-        default:
-            if (m_curState->GetType() == GAMESTATE_PLAY) {
-                switch (static_cast<GruntzCommandId>(LOWORD(nID))) {
-                    case CHEAT_PROGRAMMING_GOD:
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        AppendChatMessage("Brian L. Goble is a programming God...");
-                        return true;
-                    case CHEAT_TRAITOR_MODE:
-                        g_traitorMode ^= 1;
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        ShowToggleMessage("Traitor Mode", g_traitorMode);
-                        return true;
-                    case CHEAT_OBJECT_COUNT_DISPLAY:
-                        g_debugDisplayFlags ^= DEBUG_DISPLAY_OBJECT_COUNT;
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        ShowToggleMessage(
-                            "Object Count Display",
-                            HAS(g_debugDisplayFlags, DEBUG_DISPLAY_OBJECT_COUNT)
-                        );
-                        return true;
-                    case CHEAT_WORLD_POSITION_DISPLAY:
-                        g_debugDisplayFlags ^= DEBUG_DISPLAY_WORLD_POSITION;
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        ShowToggleMessage(
-                            "World Position Display",
-                            HAS(g_debugDisplayFlags, DEBUG_DISPLAY_WORLD_POSITION)
-                        );
-                        return true;
-                    case CHEAT_FRAME_RATE_DISPLAY:
-                        g_debugDisplayFlags ^= DEBUG_DISPLAY_FRAME_RATE;
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        ShowToggleMessage(
-                            "Frame Rate Display",
-                            HAS(g_debugDisplayFlags, DEBUG_DISPLAY_FRAME_RATE)
-                        );
-                        return true;
-                    case CHEAT_DEBUG_FLAG20:
-                        g_debugDisplayFlags ^= DEBUG_DISPLAY_SUPPRESS;
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        break;
-                    case CHEAT_BRICK_TEXT_DISPLAY:
-                        g_debugDisplayFlags ^= DEBUG_DISPLAY_TIMING;
-                        g_debugDisplayFlags &= ~DEBUG_DISPLAY_TIMING_ALTERNATE;
-                        g_sDebug1.Empty();
-                        g_sDebug2.Empty();
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        break;
-                    case CHEAT_BRICK_TEXT_ALT_DISPLAY:
-                        g_debugDisplayFlags ^= DEBUG_DISPLAY_TIMING_ALTERNATE;
-                        g_debugDisplayFlags &= ~DEBUG_DISPLAY_TIMING;
-                        g_sDebug1.Empty();
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        break;
-                    case CHEAT_ELAPSED_TIME_DISPLAY:
-                        g_debugDisplayFlags ^= DEBUG_DISPLAY_ELAPSED_TIME;
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        ShowToggleMessage(
-                            "Elapsed Time Display",
-                            HAS(g_debugDisplayFlags, DEBUG_DISPLAY_ELAPSED_TIME)
-                        );
-                        return true;
-                    case CHEAT_MONOLITH: {
-                        CPlay* play = FindPlayState();
-                        if (play && ToggleMonolithOverlay()) {
-                            PLAY_CUE("GAME_MONOLITH");
-                            AppendChatMessage("Monolith Rulez...");
-                            if (IsMusicEnabled()) {
-                                if (g_monolithOverlayVisible) {
-                                    m_midi->PlaySequence("MONOLITH", true);
-                                } else {
-                                    char sequenceName[128];
-                                    wsprintfA(sequenceName, "AMBIENT%d", play->GetMidi());
-                                    m_midi->PlaySequence(sequenceName, true);
-                                }
-                            }
-                        }
-                        return true;
-                    }
-                    case CHEAT_NO_OP:
-                        break;
-                    case CHEAT_BRICK_GO_AWAY:
-                        GIVE_POWERUP(PICKUP_GHOST, "Hey, where did you go?");
-
-                    case CHEAT_GIVE_BOMB:
-                        GIVE_ITEM(PICKUP_BOMB, "Bombz are cool!");
-                    case CHEAT_GIVE_BOOMERANG:
-                        GIVE_ITEM(PICKUP_BOOMERANG, "Boomerangz are cool!");
-                    case CHEAT_GIVE_BRICK_LAYER:
-                        GIVE_ITEM(PICKUP_BRICK, "Brick Laying Toolz are cool!");
-                    case CHEAT_GIVE_CLUB:
-                        GIVE_ITEM(PICKUP_CLUB, "Clubz are cool!");
-                    case CHEAT_GIVE_GAUNTLET:
-                        GIVE_ITEM(PICKUP_GAUNTLETZ, "Gauntletz are cool!");
-                    case CHEAT_GIVE_GLOVE:
-                        GIVE_ITEM(PICKUP_GLOVEZ, "Glovez are cool!");
-                    case CHEAT_GIVE_GOOBER:
-                        GIVE_ITEM(PICKUP_GOOBER, "Gooberz are cool!");
-                    case CHEAT_GIVE_GRAVITY_BOOT:
-                        GIVE_ITEM(PICKUP_GRAVITYBOOTZ, "Gravity Bootz are cool!");
-                    case CHEAT_GIVE_GUN_HAT:
-                        GIVE_ITEM(PICKUP_GUNHAT, "Gun Hatz are cool!");
-                    case CHEAT_GIVE_SPONGE_GUN:
-                        GIVE_ITEM(PICKUP_NERFGUN, "Sponge Gunz are cool!");
-                    case CHEAT_GIVE_ROCK:
-                        GIVE_ITEM(PICKUP_ROCK, "Rockz are cool!");
-                    case CHEAT_GIVE_SHIELD:
-                        GIVE_ITEM(PICKUP_SHIELD, "Shieldz are cool!");
-                    case CHEAT_GIVE_SHOVEL:
-                        GIVE_ITEM(PICKUP_SHOVEL, "Shovelz are cool!");
-                    case CHEAT_GIVE_SPRING:
-                        GIVE_ITEM(PICKUP_SPRING, "Springz are cool!");
-                    case CHEAT_GIVE_SPY_GEAR:
-                        GIVE_ITEM(PICKUP_SPY, "Spy Gear is cool!");
-                    case CHEAT_GIVE_SWORD:
-                        GIVE_ITEM(PICKUP_SWORD, "Swordz are cool!");
-                    case CHEAT_GIVE_TIME_BOMB:
-                        GIVE_ITEM(PICKUP_TIMEBOMB, "Time Bombz are cool!");
-                    case CHEAT_GIVE_TOOB:
-                        GIVE_ITEM(PICKUP_TOOB, "Toobz are cool!");
-                    case CHEAT_GIVE_MAGIC_WAND:
-                        GIVE_ITEM(PICKUP_WAND, "Magic Wandz are cool!");
-                    case CHEAT_GIVE_WARPSTONE:
-                        GIVE_ITEM(PICKUP_WARPSTONE, "Hey, how did you get this cheat?");
-                    case CHEAT_GIVE_WELDERS_KIT:
-                        GIVE_ITEM(PICKUP_WELDER, "Welder's Kitz are cool!");
-                    case CHEAT_GIVE_WING:
-                        GIVE_ITEM(PICKUP_WINGZ, "Wingz are cool!");
-                    case CHEAT_GIVE_BABY_WALKER:
-                        GIVE_ITEM(PICKUP_BABYWALKER, "Baby-Walkerz are cool!");
-                    case CHEAT_GIVE_BEACH_BALL:
-                        GIVE_ITEM(PICKUP_BEACHBALL, "Beach Ballz are cool!");
-                    case CHEAT_GIVE_MONSTER_WHEEL:
-                        GIVE_ITEM(PICKUP_BIGWHEEL, "Monster Wheelz are cool!");
-                    case CHEAT_GIVE_GO_KART:
-                        GIVE_ITEM(PICKUP_GOKART, "Go-Kartz are cool!");
-                    case CHEAT_GIVE_JACK_IN_THE_BOX:
-                        GIVE_ITEM(PICKUP_JACKINTHEBOX, "Jack-In-The-Boxez are cool!");
-                    case CHEAT_GIVE_JUMP_ROPE:
-                        GIVE_ITEM(PICKUP_JUMPROPE, "Jump Ropez are cool!");
-                    case CHEAT_GIVE_POGO_STICK:
-                        GIVE_ITEM(PICKUP_POGOSTICK, "Pogo Stickz are cool!");
-                    case CHEAT_GIVE_SCROLL:
-                        GIVE_ITEM(PICKUP_SCROLL, "Scrollz are cool!");
-                    case CHEAT_GIVE_SQUEAK_TOY:
-                        GIVE_ITEM(PICKUP_SQUEAKTOY, "Squeak Toyz are cool!");
-                    case CHEAT_GIVE_YO_YO:
-                        GIVE_ITEM(PICKUP_YOYO, "Yo-Yoz are cool!");
-                    case CHEAT_NUKE: {
-                        if (!FindPlayState()) {
-                            return false;
-                        }
-                        m_triggerMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
-                        i32 warlordId = g_gameReg->GetPlayer(0).GetWarlordObjectId();
-                        if (warlordId) {
-                            CDynamic* object = NULL;
-                            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
-                                    warlordId,
-                                    object
-                                )
-                                && object) {
-                                CWarlord* warlord =
-                                    static_cast<CWarlord*>(object->GetLogicRecord()->UserLogic());
-                                if (warlord) {
-                                    warlord->SetDeath();
-                                }
-                            }
-                        }
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        AppendChatMessage("Global thermal nuclear war!");
-                        return true;
-                    }
-                    case CHEAT_KILL_TIMER: {
-                        CPlay* play = FindPlayState();
-                        if (!play) {
-                            return false;
-                        }
-                        play->m_levelTimer->Stop();
-                        PLAY_CUE("GAME_MAJORCHEAT");
-                        AppendChatMessage("Ah, who needed that stupid timer anyway?");
-                        return true;
-                    }
-                    case CHEAT_GIVE_BOMB_BRICK:
-                        GIVE_ITEM(PICKUP_BLACKBRICK, "Bomb Brickz are cool!");
-                    case CHEAT_GIVE_INDESTRUCTIBLE_BRICK:
-                        GIVE_ITEM(PICKUP_GOLDBRICK, "Indestructible Brickz are cool!");
-                    case CHEAT_GIVE_GAUNTLET_BREAKER_BRICK:
-                        GIVE_ITEM(PICKUP_REDBRICK, "Gauntlet-Breaker Brickz are cool!");
-                    case CHEAT_GIVE_TELEPORT_BRICK:
-                        GIVE_ITEM(PICKUP_BLUEBRICK, "Teleport Brickz are cool!");
-
-                    case CHEAT_BRICK_ASSIMILATE:
-                        GIVE_POWERUP(PICKUP_CONVERSION, "Oh yes, they will be assimilated!");
-                    case CHEAT_BRICK_DEATH:
-                        GIVE_POWERUP(
-                            PICKUP_DEATHTOUCH,
-                            "Ladies and gentlemen, please welcome... death... "
-                            "He'll be here all week."
-                        );
-                    case CHEAT_BRICK_SUPER_GRUNT:
-                        GIVE_POWERUP(PICKUP_INVULNERABILITY, "Super Grunt to the rescue!");
-                    case CHEAT_BRICK_HURT:
-                        GIVE_POWERUP(
-                            PICKUP_REACTIVEARMOR,
-                            "This is gonna hurt them more than it will hurt you."
-                        );
-                    case CHEAT_BRICK_SWALLOW:
-                        GIVE_POWERUP(PICKUP_ROIDZ, "How did you swallow that?");
-                    case CHEAT_BRICK_NO_RUNNING:
-                        GIVE_POWERUP(PICKUP_SUPERSPEED, "There is no running allowed by the pool!");
-                    case CHEAT_COLOR_GRUNTZ:
-                        if (!FindPlayState()) {
-                            return false;
-                        }
-                        m_triggerMgr->DoRandomColors(-1, true);
-                        PLAY_CUE("GAME_MAJORCHEAT");
-                        AppendChatMessage("How about a little color in your Gruntz?");
-                        return true;
-                    case CHEAT_REGION_MONITOR: {
-                        CPlay* play = FindPlayState();
-                        if (!play) {
-                            return false;
-                        }
-                        play->DoScreenShake(true);
-                        PLAY_CUE("GAME_MAJORCHEAT");
-                        AppendChatMessage("Whoah... you should get this monitor fixed.");
-                        return true;
-                    }
-                    case CHEAT_REGION_DARK: {
-                        CPlay* play = FindPlayState();
-                        if (!play) {
-                            return false;
-                        }
-                        play->DoBlackScreen(true);
-                        PLAY_CUE("GAME_MAJORCHEAT");
-                        AppendChatMessage("Is is dark in here?");
-                        return true;
-                    }
-                    case CHEAT_REGION_WINDOW: {
-                        CPlay* play = FindPlayState();
-                        if (!play) {
-                            return false;
-                        }
-                        play->SetTinyViewportCurse(true);
-                        PLAY_CUE("GAME_MAJORCHEAT");
-                        AppendChatMessage("Awww... isn't this little window cute?");
-                        return true;
-                    }
-                    case CHEAT_ABILITY_FREEZE:
-                        CAST_SPELL(SPELL_FREEZE, "Freeze spellz are coooooooooooooooooool!");
-                    case CHEAT_ABILITY_HEAL:
-                        CAST_SPELL(
-                            SPELL_HEALTH,
-                            "For only $9.95, you too can have the healing power!"
-                        );
-                    case CHEAT_ABILITY_ZOMBIE:
-                        CAST_SPELL(SPELL_RESURRECTION, "Aaahh!  Zombiez!");
-                    case CHEAT_ABILITY_PARTY:
-                        CAST_SPELL(SPELL_RANDOM_TOYZ, "It's party time!");
-                    case CHEAT_ABILITY_TELEPORT:
-                        CAST_SPELL(
-                            SPELL_TELEPORT,
-                            "Oh where oh where did the teleported Gruntz go?"
-                        );
-                    case CHEAT_ABILITY_ROLL:
-                        CAST_SPELL(SPELL_ROLLING_BALLZ, "Rollin, rollin, rollin.");
-                    case CHEAT_DEBUG_FLAG400:
-                        g_debugDisplayFlags ^= DEBUG_DISPLAY_BUILD_INFO;
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        break;
-                    case CHEAT_WAWA:
-                        if (!m_world->SoundRegistry()->IsSilent()) {
-                            CSound* cue = static_cast<CSound*>(
-                                m_world->SoundRegistry()->GetSound("GAME_WAWA")
-                            );
-                            if (cue) {
-                                cue->Play(VOLUME_PCT_MAX, 0, 0, false);
-                            }
-                        }
-                        AppendChatMessage("WA WA WA WA WA WA!");
-                        return true;
-                    case CHEAT_KEVIN_LAMBERT:
-                    case CHEAT_KEVIN_LAMBERT_ALT:
-                    case CHEAT_KEVIN_LAMBERT_ALT2: {
-                        CPlay* play = FindPlayState();
-                        if (!play) {
-                            return false;
-                        }
-                        play->m_statusBar->StartDestructWarning(4999);
-                        AppendChatMessage(
-                            "My name is Kevin Lambert.  You typed in my cheat "
-                            "code.  Prepare to die."
-                        );
-                        return true;
-                    }
-
-                    case CHEAT_GOO_PUDDLEZ:
-                        g_gooPuddlez ^= 1;
-                        PLAY_CUE("GAME_MAJORCHEAT");
-                        ShowToggleMessage("Goo puddlez", g_gooPuddlez);
-                        return true;
-                    case CHEAT_FILL_GOO: {
-                        CPlay* play = FindPlayState();
-                        if (!play) {
-                            return false;
-                        }
-                        if (!play->m_statusBar) {
-                            return false;
-                        }
-                        play->m_statusBar->AddWellGoo(GRUNT_WELL_FULL);
-                        PLAY_CUE("GAME_MAJORCHEAT");
-                        AppendChatMessage("May your Wellz be full of Goo!");
-                        return true;
-                    }
-                    case CHEAT_GRUNT_CREATION:
-                        g_gruntCreation ^= 1;
-                        PLAY_CUE("GAME_MAJORCHEAT");
-                        ShowToggleMessage("Grunt creation", g_gruntCreation);
-                        return true;
-                    case CHEAT_GRUNT_DESTRUCTION:
-                        g_gruntDestruction ^= 1;
-                        PLAY_CUE("GAME_MAJORCHEAT");
-                        ShowToggleMessage("Grunt destruction", g_gruntDestruction);
-                        return true;
-                    case CHEAT_CHEATELSON:
-                        PLAY_CUE("GAME_MAJORCHEAT");
-                        if (m_saveGame) {
-                            m_saveGame->UpdateMaxLevel(QUESTLEVEL_CAMPAIGN_LAST);
-                            m_saveGame->SetCampaignComplete();
-                        }
-                        AppendChatMessage(
-                            "They should call you Cheat Cheatelson from "
-                            "Cheatstown Virginia who lives at 1105 Cheat Circle "
-                            "just behind the CheatMart superstore."
-                        );
-                        return true;
-                    case CHEAT_PSYCHE:
-                        DoDialog("PSYCHE", PsycheDlg, false);
-                        return true;
-                    case CHEAT_CLEAR_CHEATS:
-                        PLAY_CUE("GAME_MAJORCHEAT");
-                        m_cheatMgr->m_cheatsUsed = false;
-                        AppendChatMessage("Cheatz cleared");
-                        return true;
-                    case CHEAT_WARP_TROPICZ:
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        AppendChatMessage("Warp to Trouble in the Tropicz activated!");
-                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA2_STAGE4);
-                        return true;
-                    case CHEAT_WARP_SWEETZ:
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        AppendChatMessage("Warp to High on Sweetz activated!");
-                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA3_STAGE4);
-                        return true;
-                    case CHEAT_WARP_ROLLERZ:
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        AppendChatMessage("Warp to High Rollerz activated!");
-                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA4_STAGE4);
-                        return true;
-                    case CHEAT_WARP_HONEY_SHRUNK:
-                        PLAY_CUE("GAME_MINORCHEAT");
-                        AppendChatMessage("Warp to Honey, I Shrunk the Gruntz activated!");
-                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA5_STAGE4);
-                        return true;
-                    case CHEAT_WARP_MINIATURE_MASTERZ:
-                        m_world->SoundRegistry()->PlayCue("GAME_MINORCHEAT");
-                        AppendChatMessage("Warp to The Miniature Masterz activated!");
-                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA6_STAGE4);
-                        return true;
-                    case CHEAT_WARP_GRUNTZ_IN_SPACE:
-                        m_world->SoundRegistry()->PlayCue("GAME_MINORCHEAT");
-                        AppendChatMessage("Warp to Gruntz in Space activated!");
-                        m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA7_STAGE4);
-                        return true;
-                    case CHEAT_EXPLOSIONZ:
-                        g_explosionz ^= 1;
-                        PlayRegistryCueIfElapsed(m_world->SoundRegistry(), "GAME_MAJORCHEAT");
-                        ShowToggleMessage("Explosionz", g_explosionz);
-                        break;
-                    default:
-                        return false;
-                }
-                return true;
-            }
-            return false;
+            break;
 
         case CMD_LOAD_SAVED_GAME: {
             SaveSlot* slot = m_saveInfoRec;
@@ -1878,15 +1861,14 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             return true;
         }
         case CMD_TOGGLE_SOUND: {
-            if (m_world) {
-                SoundStream* soundStream = m_world->SoundRegistry()->GetSoundStream();
-                if (soundStream) {
-                    soundStream->StopAllStreams();
-                }
+            if (m_world == NULL) {
+                return true;
             }
+            m_world->SoundRegistry()->StopAllStreams();
             m_soundEnabled ^= 1;
             g_soundEnabled = IsSoundEnabled();
-            if (IsSoundEnabled()) {
+            b32 enabled = IsSoundEnabled();
+            if (enabled) {
                 m_worldSounds->Resume();
             } else {
                 m_worldSounds->StopAll();
@@ -1928,6 +1910,9 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             }
             return true;
         }
+    }
+    if (m_curState->GetType() == GAMESTATE_PLAY) {
+        return HandleCheat(static_cast<GruntzCommandId>(LOWORD(nID)));
     }
     return false;
 }
@@ -2686,8 +2671,8 @@ b32 CGruntzMgr::FinishLevel(b32 pauseGame, b32 pauseMusic) {
         }
         if (m_world) {
             CSoundMgr* soundRegistry = World()->SoundRegistry();
-            if (soundRegistry && soundRegistry->GetSoundStream()) {
-                soundRegistry->GetSoundStream()->StopAllStreams();
+            if (soundRegistry) {
+                soundRegistry->StopAllStreams();
             }
         }
         if (m_midi->IsCurrentPlaying() && pauseMusic) {
@@ -3034,9 +3019,9 @@ void CGruntzMgr::DelayedQuit() {
     }
     m_delayedQuitPending = true;
     u32 deadline;
-    if (World()->SoundRegistry()->FindCue("MENU_ACTIVATE")) {
+    if (World()->SoundRegistry()->GetSound("MENU_ACTIVATE")) {
         deadline =
-            World()->SoundRegistry()->FindCue("MENU_ACTIVATE")->GetSound()->GetDurationMs() + 500;
+            World()->SoundRegistry()->GetSound("MENU_ACTIVATE")->GetSound()->GetDurationMs() + 500;
     } else {
         deadline = 0;
     }
@@ -3102,10 +3087,7 @@ void CGruntzMgr::StopAudio() {
     if (m_world) {
         CSoundMgr* soundRegistry = World()->SoundRegistry();
         if (soundRegistry) {
-            SoundStream* soundStream = soundRegistry->GetSoundStream();
-            if (soundStream) {
-                soundStream->StopAllStreams();
-            }
+            soundRegistry->StopAllStreams();
         }
     }
     if (m_midi && m_midi->IsCurrentPlaying()) {
@@ -3787,7 +3769,7 @@ void CGruntzMgr::DoSpookyGruntz() {
                             AppendChatMessage("You're scaring me...");
                             break;
                     }
-                    PlayRegistryCueIfElapsed(World()->SoundRegistry(), "GAME_MINORCHEAT");
+                    World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
                 }
             }
         }
@@ -3813,7 +3795,7 @@ void CGruntzMgr::DoShadowGruntz() {
                         set->SetAllShadeModes(SHADE_COPY);
                         AppendChatMessage("Where did the sun go?");
                     }
-                    PlayRegistryCueIfElapsed(World()->SoundRegistry(), "GAME_MINORCHEAT");
+                    World()->SoundRegistry()->PlaySound("GAME_MINORCHEAT");
                 }
             }
         }
@@ -4211,10 +4193,7 @@ void CGruntzMgr::SetSound(b32 enabled) {
     if (m_world == NULL) {
         return;
     }
-    SoundStream* soundStream = World()->SoundRegistry()->GetSoundStream();
-    if (soundStream) {
-        soundStream->StopAllStreams();
-    }
+    World()->SoundRegistry()->StopAllStreams();
     b32 soundEnabled = IsSoundEnabled();
     g_soundEnabled = soundEnabled;
     if (IsSoundEnabled()) {

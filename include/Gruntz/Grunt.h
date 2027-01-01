@@ -775,14 +775,6 @@ public:
         i32 otherUnitIndex
     );
 
-    inline void SelectCombatHitCue(
-        CGruntzMgr* reg,
-        CSound*& cue,
-        PickupType attackKind,
-        i32 struckPose,
-        PickupType attackerPowerupType
-    );
-
     b32 ApplyCombatHitEffects(
         PickupType attackKind,
         i32 struckPose,

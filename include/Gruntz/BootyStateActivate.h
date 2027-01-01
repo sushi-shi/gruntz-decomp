@@ -9,7 +9,6 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GlyphStringDraw.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/String.h>
 #include <Gruntz/WarpLetter.h>
@@ -67,15 +66,6 @@ inline void SetScreenX(CDynamic* object, i32 x) {
 
 inline void SetScreenY(CDynamic* object, i32 y) {
     object->m_screenY = y;
-}
-
-inline void PlayCueAtVolume(CSoundMgr* registry, const char* key, i32 volumePercent, b32 looping) {
-    if (!registry->IsSilent()) {
-        CSound* cue = registry->FindCue(key);
-        if (cue != NULL) {
-            PlaySoundCueIfElapsed(cue, volumePercent, 0, 0, looping);
-        }
-    }
 }
 
 inline void DecodeCheatCode(CString* code) {

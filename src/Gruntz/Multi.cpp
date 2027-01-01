@@ -50,7 +50,6 @@
 #include <Gruntz/PlayStringId.h>
 #include <Gruntz/RezSync.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sparam.h>
@@ -1107,7 +1106,7 @@ b32 CMulti::ShowMultiStartDlg() {
     if (m_isHost) {
         SaveDelaySettings();
     } else {
-        PlayRegistryCueIfElapsed(m_world->SoundRegistry(), "GAME_KEY");
+        m_world->SoundRegistry()->PlaySound("GAME_KEY");
         ActiveWait(250);
     }
     return true;
@@ -1453,7 +1452,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
     }
 
     CPlayer* senderPlayer = m_netMgr->GetPlayerNodeData(senderId);
-    if (m_gameStarted || m_waitingForPlayers) {
+    if (IsGameStarted() || m_waitingForPlayers) {
         if (senderPlayer != NULL) {
             CMultiPlayer* slot = m_session->FindSlotByPlayerId(senderPlayer->GetPlayerId());
             if (slot != NULL) {
@@ -1483,7 +1482,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             break;
 
         case NETMSG_OPTIONS_OPENED: {
-            if (m_gameStarted == false) {
+            if (IsGameStarted() == false) {
                 break;
             }
             CPlayerSlot* player = m_mgr->FindPlayerByNetworkId(senderId);
@@ -1499,7 +1498,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
         }
 
         case NETMSG_OPTIONS_CLOSED: {
-            if (m_gameStarted == false) {
+            if (IsGameStarted() == false) {
                 break;
             }
             CPlayerSlot* player = m_mgr->FindPlayerByNetworkId(senderId);
@@ -1520,7 +1519,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
                 AppendEditLine(g_netMessageEditHwnd, text);
                 break;
             }
-            if (m_gameStarted == false) {
+            if (IsGameStarted() == false) {
                 break;
             }
             CPlayerSlot* player = m_mgr->FindPlayerByNetworkId(senderId);
@@ -1529,15 +1528,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             }
             m_mgr->ChatLog()
                 ->AddMessage(text, GAME_TEXT_COLORED | GAME_TEXT_SHADOW, IDX(player->GetColor()));
-            CSoundMgr* registry = m_world->SoundRegistry();
-            if (registry->IsSilent()) {
-                break;
-            }
-            CSound* cue = registry->FindCue("GAME_CHAT");
-            if (cue == NULL) {
-                break;
-            }
-            cue->Play(g_soundVolumePercent, 0, 0, false);
+            m_world->SoundRegistry()->PlaySound("GAME_CHAT");
             break;
         }
 
@@ -1560,14 +1551,14 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             return g_playerRosterChanged = true;
 
         case NETMSG_REQUEST_PLAYER_TABLE:
-            if (m_isHost == false) {
+            if (IsHost() == false) {
                 break;
             }
             SendPlayerTable(senderPlayer);
             break;
 
         case NETMSG_PLAYER_TABLE:
-            if (m_isHost) {
+            if (IsHost()) {
                 break;
             }
             ApplyPlayerTable(wire.m_playerTable);
@@ -1575,10 +1566,10 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             break;
 
         case NETMSG_REGISTER_PLAYER: {
-            if (m_isHost == false) {
+            if (IsHost() == false) {
                 break;
             }
-            if (m_gameStarted) {
+            if (IsGameStarted()) {
                 break;
             }
             if (m_mgr->CountActivePlayers(true) >= PLAYER_SLOT_COUNT) {
@@ -1598,10 +1589,10 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
         }
 
         case NETMSG_UPDATE_PLAYER: {
-            if (m_isHost == false) {
+            if (IsHost() == false) {
                 break;
             }
-            if (m_gameStarted) {
+            if (IsGameStarted()) {
                 break;
             }
             CNetPlayerUpdatePacket* update = wire.m_playerUpdate;
@@ -1621,28 +1612,28 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
         }
 
         case NETMSG_REMOVED_BY_HOST:
-            if (m_isHost) {
+            if (IsHost()) {
                 break;
             }
             m_removedByHost = true;
             break;
 
         case NETMSG_COLOR_REJECTED:
-            if (m_isHost) {
+            if (IsHost()) {
                 break;
             }
             m_colorSelectionRejected = true;
             break;
 
         case NETMSG_GAME_CLOSED:
-            if (m_isHost) {
+            if (IsHost()) {
                 break;
             }
             m_gameClosed = true;
             break;
 
         case NETMSG_GAME_FULL:
-            if (m_isHost) {
+            if (IsHost()) {
                 break;
             }
             m_gameFull = true;
@@ -1660,16 +1651,12 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             if (player == NULL) {
                 return true;
             }
-            i32 total =
-                player->m_latency.m_averageRoundTripMs * player->m_latency.m_sampleCount + delta;
-            i32 count = player->m_latency.m_sampleCount + 1;
-            player->m_latency.m_sampleCount = count;
-            player->m_latency.m_averageRoundTripMs = total / count;
+            player->m_latency.AddSample(delta);
             break;
         }
 
         case NETMSG_ACK_LATENCY_REPORT: {
-            if (m_isHost == false) {
+            if (IsHost() == false) {
                 break;
             }
             CPlayerSlot* player = g_gameReg->FindPlayerByNetworkId(senderId);
@@ -1706,10 +1693,10 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             return true;
 
         case NETMSG_OUT_OF_SYNC_REPORT:
-            if (m_isHost == false) {
+            if (IsHost() == false) {
                 break;
             }
-            if (m_gameStarted == false) {
+            if (IsGameStarted() == false) {
                 break;
             }
             if (m_allPlayersReady == false) {
@@ -1720,21 +1707,21 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             break;
 
         case NETMSG_OUT_OF_SYNC:
-            if (m_gameStarted == false) {
+            if (IsGameStarted() == false) {
                 break;
             }
             DoOutOfSyncDialog();
             break;
 
         case NETMSG_PAUSE:
-            if (m_gameStarted == false) {
+            if (IsGameStarted() == false) {
                 break;
             }
             DoPauseDialog();
             break;
 
         case NETMSG_REQUEST_CONFIG:
-            if (m_isHost == false) {
+            if (IsHost() == false) {
                 break;
             }
             SendGameSettings(senderPlayer);
@@ -1903,7 +1890,7 @@ b32 CMulti::HandlePlayerCreated(LPDPMSG_CREATEPLAYERORGROUP message) {
                 SendVersionInfo(player);
             }
         }
-        PlayRegistryCueIfElapsed(m_world->SoundRegistry(), "GAME_MENUS_SELECT");
+        m_world->SoundRegistry()->PlaySound("GAME_MENUS_SELECT");
         return true;
     }
     SendToPlayer(message->dpId, NETMSG_GAME_CLOSED, DPSEND_GUARANTEED);

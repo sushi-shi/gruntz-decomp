@@ -348,6 +348,14 @@ public:
     Coord* FirstSelectedUnitId() {
         return static_cast<Coord*>(m_selectedUnitIds.GetHead());
     }
+    inline b32 GivePickup(
+        i32 playerIndex,
+        i32 unitIndex,
+        PickupType type,
+        b32 fresh,
+        i32 param,
+        b32 countStats
+    );
     CGrunt* SoleSelectedGrunt() {
         if (m_selectedUnitIds.GetCount() != 1) {
             return NULL;

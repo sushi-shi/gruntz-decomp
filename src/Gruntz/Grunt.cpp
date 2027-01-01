@@ -86,7 +86,6 @@
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SortKeyMacros.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpellId.h>
@@ -3351,7 +3350,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
     }
 
     CSoundMgr* sounds = (static_cast<CWap*>(m_ownerLogicRecord->GetWorld()))->SoundRegistry();
-    sounds->PlayCue("GAME_ATTACK");
+    sounds->PlaySound("GAME_ATTACK");
 
     switch (spell) {
         case SPELL_FREEZE: {
@@ -3611,7 +3610,7 @@ void CGrunt::EnsureVehicleLoopSound(const char* key) {
         return;
     }
     CWap* world = g_gameReg->World();
-    CSound* cue = world->SoundRegistry()->FindCue(key);
+    CSound* cue = world->SoundRegistry()->GetSound(key);
     if (cue == NULL) {
         return;
     }
@@ -3640,7 +3639,7 @@ void CGrunt::EnsurePowerupLoopSound(const char* key) {
     if (sound != NULL) {
         return;
     }
-    CSound* cue = g_gameReg->World()->SoundRegistry()->FindCue(key);
+    CSound* cue = g_gameReg->World()->SoundRegistry()->GetSound(key);
     if (cue == NULL) {
         return;
     }

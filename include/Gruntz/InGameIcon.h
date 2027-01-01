@@ -67,6 +67,7 @@ public:
 
     i32 Idle();
     b32 GiveToGrunt(i32 playerIndex, i32 unitIndex);
+    inline void PlayPickupSound();
     i32 WaitingToRespawn();
 
     CSound* m_pickupSoundCue;

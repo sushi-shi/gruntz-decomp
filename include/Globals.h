@@ -4,11 +4,7 @@
 #include <math.h>
 
 inline BOOL PtInRect(const RECT* pRect, int x, int y) {
-    if (x >= pRect->right || x < pRect->left || y >= pRect->bottom || y < pRect->top) {
-        return FALSE;
-    }
-
-    return TRUE;
+    return x < pRect->right && x >= pRect->left && y < pRect->bottom && y >= pRect->top;
 }
 template<class TYPE> class CRange {
 public:

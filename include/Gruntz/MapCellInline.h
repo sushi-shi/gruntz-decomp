@@ -12,11 +12,6 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
-static inline void ClearTileBit(CGruntzMgr* reg, CDynamic* owner) {
-    reg->GetMapMgr()
-        ->SetObjectIdAt(owner->m_screenX >> TILE_SHIFT_PX, owner->m_screenY >> TILE_SHIFT_PX, 0);
-}
-
 static inline void SetMainPlaneTile(CGruntzMgr* reg, i32 tileX, i32 tileY, i32 tile) {
     CLevelPlane* plane = reg->m_world->GetLevel()->m_mainPlane;
     SET_LEVEL_PLANE_CELL(plane, tileX, tileY, tile);

@@ -15,7 +15,6 @@
 #include <Gruntz/RandomAmbientSound.h>
 #include <Gruntz/RandomRange.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/UserLogic.h>
 #include <Lith/BDefs.h>
@@ -284,7 +283,7 @@ b32 CAmbientSound::Init(
     RECT* region,
     i32 volumeScale
 ) {
-    CSound* cue = soundMgr->FindCue(key);
+    CSound* cue = soundMgr->GetSound(key);
     if (cue == NULL) {
         return false;
     }
@@ -447,7 +446,7 @@ b32 CAmbientPosSound::Init(
     POINT* position,
     i32 volumeScale
 ) {
-    CSound* cue = soundMgr->FindCue(key);
+    CSound* cue = soundMgr->GetSound(key);
     if (cue == NULL) {
         return false;
     }

@@ -3,19 +3,18 @@
 
 #include <rva.h>
 
+#include <Dsndmgr/SoundStream.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundState.h>
 #include <Ints.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/WapObj.h>
 
-struct SoundStream;
 class CRezDir;
 class CRezItm;
 
 class CSoundMgr : public CWapObj {
 public:
-    inline void TickVolumeRamps();
     CSoundMgr(CWap* owner);
 
     virtual i32 IsValid() OVERRIDE;
@@ -30,18 +29,36 @@ public:
         return m_silentMode;
     }
 
-    i32 PlaySound(const char* key);
-
-    CSound* FindCue(const char* key) {
-        return MapFind<CSound>(m_cues, key);
+    RVA(0x00114120, 0x70)
+    i32 PlaySound(const char* key) {
+        if (!m_silentMode) {
+            CSound* cue = GetSound(key);
+            if (cue != NULL) {
+                return cue->Play(g_soundVolumePercent, 0, 0, false);
+            }
+        }
+        return 0;
     }
 
-    void PlayCue(const char* key) {
+    i32 PlaySound(const char* key, i32 volumePercent, b32 looping = false) {
         if (!m_silentMode) {
-            CSound* found = MapFind<CSound>(m_cues, key);
-            if (found != NULL) {
-                found->Play(g_soundVolumePercent, 0, 0, false);
+            CSound* cue = GetSound(key);
+            if (cue != NULL) {
+                return cue->Play(volumePercent, 0, 0, looping);
             }
+        }
+        return 0;
+    }
+
+    void StopAllStreams() {
+        if (m_soundStream != NULL) {
+            m_soundStream->StopAllStreams();
+        }
+    }
+
+    void TickVolumeRamps() {
+        if (m_soundStream != NULL) {
+            m_soundStream->TickVolumeRamps(-1);
         }
     }
 
@@ -52,7 +69,13 @@ public:
 
     i32 LoadFromTree(CRezDir* tree, const char* prefix, const char* separator);
 
-    CSound* GetSound(const char* key);
+    RVA(0x0005b7e0, 0x23)
+    CSound* GetSound(const char* key) {
+        void* value = NULL;
+        m_cues.Lookup(key, value);
+        CSound* sound = static_cast<CSound*>(value);
+        return sound;
+    }
     i32 RemoveWithPrefix(const char* prefix, const char* separator);
     i32 SumAudioBytes(const char* prefix);
     CSound* GetFirstCue();

@@ -793,7 +793,7 @@ b32 CTimeBomb::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 RVA(0x000e2190, 0x83)
 b32 CProjectile::StartSoundLoop(const char* key) {
     if (m_sound == NULL && g_gameReg->IsSoundEnabled() != false) {
-        CSound* cue = g_gameReg->World()->SoundRegistry()->FindCue(key);
+        CSound* cue = g_gameReg->World()->SoundRegistry()->GetSound(key);
         if (cue != NULL && cue->GetSound() != NULL) {
             m_sound = cue->GetSound()->AcquireInstance();
             if (m_sound != NULL) {

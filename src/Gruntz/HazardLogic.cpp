@@ -47,7 +47,6 @@
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpotLight.h>
@@ -641,7 +640,7 @@ i32 CSpotLight::Idle() {
                 i32 laser = WapRand(2);
                 CString name;
                 name.Format("LEVEL_UFOHAZARDLASER%d", laser);
-                PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), name);
+                g_gameReg->World()->SoundRegistry()->PlaySound(name);
                 return 0;
             } else {
                 grunt->SnapToLastTile(1);
@@ -1261,9 +1260,7 @@ b32 CRainCloud::HandleCollision(i32 playerIndex, i32 unitIndex) {
     m_flashTimer.Start(g_buteMgr.GetDword("Hazardz", "RainCloudFlashTime", 2000));
     g_gameReg->GetTriggerMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_ELECTROCUTE, -1);
 
-    if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
-        PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "LEVEL_CLOUDHAZARDKILL");
-    }
+    g_gameReg->PlaySoundInView("LEVEL_CLOUDHAZARDKILL", m_object->m_screenX, m_object->m_screenY);
     return true;
 }
 

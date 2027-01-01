@@ -22,7 +22,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
@@ -121,7 +120,7 @@ b32 CSBI_MenuItem::SetState(SbiMenuItemState state, b32 playHighlightSound) {
         m_owner->BuildActiveTabContent();
         m_owner->Redraw();
     } else if (state == MENUITEM_HIGHLIGHT && playHighlightSound) {
-        PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_TABHIGHLIGHT2");
+        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT2");
     }
     SetFrame(m_stateFrames->GetAt(IDX(state)));
     m_state = state;

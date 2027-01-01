@@ -138,6 +138,12 @@ public:
     CString GetCustomLevelName() {
         return m_customLevelName;
     }
+    b32 IsHost() const {
+        return m_isHost;
+    }
+    b32 IsGameStarted() const {
+        return m_gameStarted;
+    }
     RVA(0x000c4e00, 0x7)
     i32 GetCmdDelay() {
         return m_cmdDelay;

@@ -28,7 +28,6 @@
 #include <Gruntz/Particlez.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/TileActionEvent.h>
@@ -89,11 +88,7 @@ b32 CTileTriggerSwitchLogic::SetDown() {
     i32 tile = plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] + 1;
     SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, tile);
 
-    CGruntzMgr* reg = g_gameReg;
-    DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, m_tileX, m_tileY)
-    if (::PtInRect(reg->GetViewBounds(), px, py)) {
-        PlayRegistryCueIfElapsed(reg->World()->SoundRegistry(), "GAME_SWITCHDOWN");
-    }
+    g_gameReg->PlaySoundAtTile("GAME_SWITCHDOWN", m_tileX, m_tileY);
     m_active = true;
     return true;
 }
@@ -104,11 +99,7 @@ b32 CTileTriggerSwitchLogic::SetUp() {
     i32 tile = plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] - 1;
     SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, tile);
 
-    CGruntzMgr* reg = g_gameReg;
-    DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, m_tileX, m_tileY)
-    if (::PtInRect(reg->GetViewBounds(), px, py)) {
-        PlayRegistryCueIfElapsed(reg->World()->SoundRegistry(), "GAME_SWITCHUP");
-    }
+    g_gameReg->PlaySoundAtTile("GAME_SWITCHUP", m_tileX, m_tileY);
     m_active = false;
     return true;
 }
@@ -154,62 +145,32 @@ void CTileTriggerLogic::PlaySoundA(i32 type) {
         case TILEKIND_REDPYRAMID_UP:
         case TILEKIND_PURPLEPYRAMID_DOWN:
         case TILEKIND_PURPLEPYRAMID_UP: {
-            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
-            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                CSoundMgr* registry = g_gameReg->World()->SoundRegistry();
-                if (!registry->IsSilent()) {
-                    CSound* cue = static_cast<CSound*>(registry->GetSound("GAME_PYRAMIDMOVE"));
-                    if (cue != NULL) {
-                        cue->Play(g_soundVolumePercent, 0, 0, false);
-                    }
-                }
-            }
+            g_gameReg->PlaySoundAtTile("GAME_PYRAMIDMOVE", m_tileX, m_tileY);
             return;
         }
         case TILEKIND_WATERBRIDGE_DOWN:
         case TILEKIND_WATERBRIDGE_UP: {
-            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
-            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                CSoundMgr* registry = g_gameReg->World()->SoundRegistry();
-                if (!registry->IsSilent()) {
-                    CSound* cue = static_cast<CSound*>(registry->GetSound("LEVEL_WATERBRIDGEMOVE"));
-                    if (cue != NULL) {
-                        cue->Play(g_soundVolumePercent, 0, 0, false);
-                    }
-                }
-            }
+            g_gameReg->PlaySoundAtTile("LEVEL_WATERBRIDGEMOVE", m_tileX, m_tileY);
             return;
         }
         case TILEKIND_TOGGLEWATERBRIDGE_DOWN:
         case TILEKIND_TOGGLEWATERBRIDGE_UP: {
-            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
-            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                g_gameReg->World()->SoundRegistry()->PlaySound("LEVEL_WATERBRIDGEMOVE");
-            }
+            g_gameReg->PlaySoundAtTile("LEVEL_WATERBRIDGEMOVE", m_tileX, m_tileY);
             return;
         }
         case TILEKIND_DEATHBRIDGE_DOWN:
         case TILEKIND_DEATHBRIDGE_UP: {
-            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
-            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                g_gameReg->World()->SoundRegistry()->PlaySound("LEVEL_DEATHBRIDGEMOVE");
-            }
+            g_gameReg->PlaySoundAtTile("LEVEL_DEATHBRIDGEMOVE", m_tileX, m_tileY);
             return;
         }
         case TILEKIND_TOGGLEDEATHBRIDGE_DOWN:
         case TILEKIND_TOGGLEDEATHBRIDGE_UP: {
-            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
-            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                g_gameReg->World()->SoundRegistry()->PlaySound("LEVEL_DEATHBRIDGEMOVE");
-            }
+            g_gameReg->PlaySoundAtTile("LEVEL_DEATHBRIDGEMOVE", m_tileX, m_tileY);
             return;
         }
         case TILEKIND_CRUMBLEWATERBRIDGE:
         case TILEKIND_CRUMBLEDEATHBRIDGE: {
-            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
-            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                g_gameReg->World()->SoundRegistry()->PlaySound("LEVEL_CRUMBLE");
-            }
+            g_gameReg->PlaySoundAtTile("LEVEL_CRUMBLE", m_tileX, m_tileY);
             return;
         }
     }
@@ -686,10 +647,7 @@ b32 CGiantRockLogic::BreakRock() {
         text->SetSmarts(m_textId);
     }
 
-    DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(cueY, cueX, m_tileY, m_tileX)
-    if (::PtInRect(g_gameReg->GetViewBounds(), cueX, cueY)) {
-        PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "LEVEL_ROCKBREAK");
-    }
+    g_gameReg->PlaySoundAtTile("LEVEL_ROCKBREAK", m_tileX, m_tileY);
     return false;
 }
 
@@ -1096,25 +1054,8 @@ b32 CBrickzLogic::BreakTopBrick(CGrunt* grunt) {
                 -1
             );
         } else if (brokenBrick == BRICKTILE_GOLD_1) {
-            CGruntzMgr* reg = g_gameReg;
-            DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, m_tileX, m_tileY)
-            if (::PtInRect(reg->GetViewBounds(), px, py)
-                && reg->World()->SoundRegistry()->IsSilent() == false) {
-                CSound* cue = static_cast<CSound*>(
-                    reg->World()->SoundRegistry()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM3")
-                );
-                if (cue != NULL) {
-                    cue->Play(g_soundVolumePercent, 0, 0, false);
-                }
-            }
-            i32 slot = grunt->GetPlayerIndex();
-            if (slot == IDX(PLAYER_SLOT_ALL)) {
-                for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
-                    m_revealedToPlayer[player] = true;
-                }
-            } else {
-                m_revealedToPlayer[slot] = true;
-            }
+            g_gameReg->PlaySoundAtTile("GRUNTZ_NORMALGRUNT_IMPACTMM3", m_tileX, m_tileY);
+            RevealToPlayer(grunt->GetPlayerIndex());
             SetTile(m_brickTile);
             return false;
         } else if (brokenBrick == BRICKTILE_BLACK_1) {
@@ -1579,9 +1520,4 @@ b32 CBrickzLogic::Load(CArchiver* ar) {
     ar->Read(&m_revealedToPlayer[2], sizeof(m_revealedToPlayer[2]));
     ar->Read(&m_revealedToPlayer[3], sizeof(m_revealedToPlayer[3]));
     return true;
-}
-
-RVA(0x00114120, 0x70)
-i32 CSoundMgr::PlaySound(const char* key) {
-    return PlayRegistryCueIfElapsed(this, key);
 }

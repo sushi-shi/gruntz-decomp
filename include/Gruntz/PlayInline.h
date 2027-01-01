@@ -20,13 +20,12 @@
 
 #include <string.h>
 
-inline void CPlay::HandleSelectionGroupKey(i32 slot) {
-    if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) {
-        g_gameReg->GetTriggerMgr()->SaveSelectionGroup(slot);
-    } else {
-        g_gameReg->GetTriggerMgr()->SelectGroup(slot);
+#define SELECTION_GROUP_KEY(slot)                                                                  \
+    if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) {                                  \
+        g_gameReg->GetTriggerMgr()->SaveSelectionGroup(slot);                                      \
+    } else {                                                                                       \
+        g_gameReg->GetTriggerMgr()->SelectGroup(slot);                                             \
     }
-}
 
 inline void CPlay::FreeLevelTimer() {
     CLevelTimer* timer = m_levelTimer;

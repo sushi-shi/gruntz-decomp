@@ -32,7 +32,6 @@
 #include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/String.h>
 #include <Io/FileMem.h>
 #include <Io/SmackMgr.h>
@@ -124,10 +123,7 @@ b32 CCreditsState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousSta
 RVA(0x00038f00, 0x87)
 void CCreditsState::Term() {
     if (m_world) {
-        CSoundMgr* reg = m_world->SoundRegistry();
-        if (reg->GetSoundStream()) {
-            reg->GetSoundStream()->StopAllStreams();
-        }
+        m_world->SoundRegistry()->StopAllStreams();
         m_world->SoundRegistry()->RemoveWithPrefix("CREDITZ", "_");
         m_world->GetImageRegistry()->RemoveWithPrefix("CREDITZ", "_");
 

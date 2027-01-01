@@ -72,7 +72,6 @@
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpriteStateFlags.h>
@@ -593,7 +592,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                 return false;
             }
             g_gameReg->GetGameStats()->RecordSecretFound();
-            m_world->SoundRegistry()->PlayCue("GAME_SECRETSWITCH");
+            m_world->SoundRegistry()->PlaySound("GAME_SECRETSWITCH");
             if (g != NULL) {
                 i32 cueX = g->GetSpriteObject()->m_screenX;
                 i32 cueY = g->GetSpriteObject()->m_screenY;
@@ -1429,7 +1428,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
 
         if (m_rollingballWanted) {
             if (!m_rollingballLoop) {
-                CSound* out = g_gameReg->World()->SoundRegistry()->FindCue("LEVEL_ROLLINGBALL");
+                CSound* out = g_gameReg->World()->SoundRegistry()->GetSound("LEVEL_ROLLINGBALL");
                 if (out && out->GetSound()) {
                     m_rollingballLoop =
                         static_cast<CDirectSoundBuffer*>(out->GetSound()->AcquireInstance());
@@ -1445,7 +1444,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
 
         if (m_teleportWanted) {
             if (!m_teleportLoop) {
-                CSound* out = g_gameReg->World()->SoundRegistry()->FindCue("GAME_TELEPORTLOOP");
+                CSound* out = g_gameReg->World()->SoundRegistry()->GetSound("GAME_TELEPORTLOOP");
                 if (out && out->GetSound()) {
                     m_teleportLoop =
                         static_cast<CDirectSoundBuffer*>(out->GetSound()->AcquireInstance());
@@ -2748,12 +2747,12 @@ i32 CGruntMgr::GruntUsingItem(
                         case TILEKIND_GAUNTLET_ROCK_A:
                         case TILEKIND_GAUNTLET_ROCK_B:
                         case TILEKIND_GIANT_ROCK:
-                            m_world->SoundRegistry()->PlayCue("LEVEL_GAUNTLETROCK1");
+                            m_world->SoundRegistry()->PlaySound("LEVEL_GAUNTLETROCK1");
                             return 1;
                         case TILEKIND_GAUNTLET_BRICK_A:
                         case TILEKIND_GAUNTLET_BRICK_B:
                         case TILEKIND_GAUNTLET_BRICK_C:
-                            m_world->SoundRegistry()->PlayCue("GAME_GAUNTLETBRICK1");
+                            m_world->SoundRegistry()->PlaySound("GAME_GAUNTLETBRICK1");
                             return 1;
                     }
                     return 0;
@@ -2820,7 +2819,7 @@ i32 CGruntMgr::GruntUsingItem(
                     if (particle != NULL) {
                         particle->SetImageSetByName("LEVEL_ROCKBREAK");
                         particle->SetAnimationByName("LEVEL_ROCKBREAK", 0);
-                        m_world->SoundRegistry()->PlayCue("LEVEL_ROCKBREAK");
+                        m_world->SoundRegistry()->PlaySound("LEVEL_ROCKBREAK");
                     }
                 }
             }
@@ -2999,7 +2998,7 @@ i32 CGruntMgr::GruntUsingItem(
                 if (splash != NULL) {
                     splash->SetImageSetByName("GAME_WATER");
                     splash->SetAnimationByName("GAME_WATER", 0);
-                    PlayRegistryCueIfElapsed(m_world->SoundRegistry(), "GAME_WATERSPLASH");
+                    m_world->SoundRegistry()->PlaySound("GAME_WATERSPLASH");
                 }
             }
             return 1;
@@ -4592,7 +4591,7 @@ b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 kil
             spr->SetImageSetByName("LEVEL_ROCKBREAK");
             spr->SetAnimationByName("LEVEL_ROCKBREAK", 0);
 
-            PlayRegistryCueIfElapsed(m_world->SoundRegistry(), "LEVEL_ROCKBREAK");
+            m_world->SoundRegistry()->PlaySound("LEVEL_ROCKBREAK");
         }
     }
     return true;
@@ -4948,9 +4947,9 @@ void CGruntMgr::BeginLevelFinish(FinishLevelReason reason) {
     switch (reason) {
         case FINISH_REASON_WARPSTONE_EXIT:
             if (m_finishState != FINISH_STATE_DEFEAT) {
-                CSound* p = m_world->SoundRegistry()->FindCue("GAME_FINISHLEVEL");
+                CSound* p = m_world->SoundRegistry()->GetSound("GAME_FINISHLEVEL");
                 StartFinishDelay(p->GetSound()->GetDurationMs() + 500);
-                PlayRegistryCueIfElapsed(m_world->SoundRegistry(), "GAME_FINISHLEVEL");
+                m_world->SoundRegistry()->PlaySound("GAME_FINISHLEVEL");
                 m_finishState = FINISH_STATE_VICTORY;
                 m_playerControlEnabled = false;
                 m_finishReason = reason;

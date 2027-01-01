@@ -25,7 +25,6 @@
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/RezSync.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/String.h>
 #include <RezMgr/rezmgr.h>
@@ -73,10 +72,7 @@ b32 CAttract::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId)
 
 RVA(0x000140d0, 0x33)
 void CAttract::Term() {
-    CSoundMgr* reg = World()->SoundRegistry();
-    if (reg->GetSoundStream()) {
-        reg->GetSoundStream()->StopAllStreams();
-    }
+    World()->SoundRegistry()->StopAllStreams();
     World()->SoundRegistry()->RemoveWithPrefix("ATTRACT", "_");
 
     CState::Term();
@@ -99,7 +95,7 @@ b32 CAttract::OnEnter(i32 previousState) {
     char cueName[64];
     wsprintfA(cueName, "ATTRACT_TITLE%s", cueSuffix);
 
-    CSound* cue = World()->SoundRegistry()->FindCue(cueName);
+    CSound* cue = World()->SoundRegistry()->GetSound(cueName);
     m_titleCue = cue;
     if (cue != NULL && m_titleCueEnabled != false) {
         if (g_soundEnabled) {

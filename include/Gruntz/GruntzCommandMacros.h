@@ -12,14 +12,6 @@ GZ_ENUM_CONST_BEGIN(UnhandledCommandId)
     CMD_WARP_POSITION = 0x80ca
 GZ_ENUM_CONST_END(UnhandledCommandId)
 
-#define PLAY_CUE(key)                                                                              \
-    if (!m_world->SoundRegistry()->IsSilent()) {                                                   \
-        CSound* cue = static_cast<CSound*>(m_world->SoundRegistry()->GetSound(key));               \
-        if (cue) {                                                                                 \
-            cue->Play(g_soundVolumePercent, 0, 0, false);                                          \
-        }                                                                                          \
-    }
-
 // Cheat: the item becomes the mouse cursor, to be dropped on a grunt.
 #define GIVE_ITEM(item, message)                                                                   \
     {                                                                                              \
@@ -28,7 +20,7 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
             return false;                                                                          \
         }                                                                                          \
         play->SelectCursor(IDX(item));                                                             \
-        PLAY_CUE("GAME_MAJORCHEAT");                                                               \
+        World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");                                    \
         AppendChatMessage(message);                                                                \
         return true;                                                                               \
     }
@@ -46,15 +38,17 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
         if (selected->GetPlayerIndex() != g_curPlayer) {                                           \
             return false;                                                                          \
         }                                                                                          \
-        CGrunt* grunt =                                                                            \
-            m_triggerMgr->UnitAt(selected->GetPlayerIndex(), selected->GetUnitIndex());            \
-        b32 taken = (grunt && grunt->IsEntranceCommitted())                                        \
-                        ? grunt->BeginPickupAnimation(powerup, 0, 0, 0, 1)                         \
-                        : false;                                                                   \
-        if (!taken) {                                                                              \
+        if (!m_triggerMgr->GivePickup(                                                             \
+                selected->GetPlayerIndex(),                                                        \
+                selected->GetUnitIndex(),                                                          \
+                powerup,                                                                           \
+                false,                                                                             \
+                0,                                                                                 \
+                true                                                                               \
+            )) {                                                                                   \
             return false;                                                                          \
         }                                                                                          \
-        PLAY_CUE("GAME_MAJORCHEAT");                                                               \
+        World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");                                    \
         AppendChatMessage(message);                                                                \
         return true;                                                                               \
     }
@@ -75,7 +69,7 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
         if (!selected->CastSpell(IDX(spell))) {                                                    \
             return false;                                                                          \
         }                                                                                          \
-        PLAY_CUE("GAME_MAJORCHEAT");                                                               \
+        World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");                                    \
         AppendChatMessage(message);                                                                \
         return true;                                                                               \
     }

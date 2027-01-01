@@ -3,13 +3,15 @@
 
 #include <rva.h>
 
+#include <Dsndmgr/DirectSoundBuffer.h>
+#include <Gruntz/FrameClock.h>
+#include <Gruntz/SoundState.h>
 #include <Ints.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/WapObj.h>
 
 #include <stddef.h>
 
-class SoundSample;
 class CRezItm;
 struct RiffWaveHeader;
 
@@ -30,19 +32,31 @@ public:
     i32 LoadFromFile(char* path);
     i32 LoadFromSource(CRezItm* source);
 
-    i32 Play(i32 volumePercent, i32 panPercent, i32 frequencyOffsetPercent, b32 looping);
+    RVA(0x0001f940, 0x4c)
+    i32 Play(i32 volumePercent, i32 panPercent, i32 frequencyOffsetPercent, b32 looping) {
+        if (g_soundEnabled == false) {
+            return 0;
+        }
+        if (g_engineTimeMs - m_lastPlayTimeMs < m_replayDelayMs) {
+            return 0;
+        }
+        m_lastPlayTimeMs = g_engineTimeMs;
+        return m_sound->AcquireAndPlay(volumePercent, panPercent, frequencyOffsetPercent, looping);
+    }
 
     i32 PlaySpatialized(i32 sourceX, i32 listenerX, i32 maxPanOffsetPx, i32 fullPanOffsetPx);
 
-    i32 IsPlaying() const;
+    i32 IsPlaying() const {
+        return m_sound->IsPlaying();
+    }
 
     SoundSample* const& GetSound() const {
         return m_sound;
     }
 
     SoundSample* m_sound;
-    i32 m_lastPlayTimeMs;
-    i32 m_replayDelayMs;
+    u32 m_lastPlayTimeMs;
+    u32 m_replayDelayMs;
 };
 inline CSound::CSound(i32 cueId, CWap* owner) : CWapObj(owner, cueId, 0) {
     m_sound = NULL;

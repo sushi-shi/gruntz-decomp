@@ -21,7 +21,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/State.h>
 #include <Gruntz/View.h>
 #include <RezMgr/rezmgr.h>
@@ -62,10 +61,7 @@ b32 CSplashState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStat
 
 RVA(0x000f9840, 0x29)
 void CSplashState::Term() {
-    CSoundMgr* reg = m_world->SoundRegistry();
-    if (reg->GetSoundStream() != NULL) {
-        reg->GetSoundStream()->StopAllStreams();
-    }
+    m_world->SoundRegistry()->StopAllStreams();
     m_world->SoundRegistry()->ClearCues();
     CState::Term();
 }

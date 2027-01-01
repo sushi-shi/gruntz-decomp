@@ -81,7 +81,7 @@ b32 CSprite::SetAnimationByName(const char* name, b32 advanceImmediately) {
 
 RVA(0x00150610, 0x41)
 b32 CSprite::SetSoundCueByName(const char* name) {
-    CSound* cue = GetWorld()->SoundRegistry()->FindCue(name);
+    CSound* cue = GetWorld()->SoundRegistry()->GetSound(name);
     if (cue == NULL) {
         return false;
     }
@@ -267,7 +267,7 @@ b32 CSprite::ReadSpriteState(CArchiver* stream) {
     if (strlen(name) != 0) {
 
         CWap* mgr = GetWorld();
-        CSound* found = mgr->SoundRegistry()->FindCue(name);
+        CSound* found = mgr->SoundRegistry()->GetSound(name);
         m_soundCue = found;
     }
     return true;

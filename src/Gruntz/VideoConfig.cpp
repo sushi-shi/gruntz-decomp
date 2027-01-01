@@ -14,7 +14,6 @@
 #include <Gruntz/Resolution.h>
 #include <Gruntz/RezSync.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/StartUpPrompt.h>
@@ -472,13 +471,7 @@ void UpdateScrollBar(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
         if (code == SB_THUMBTRACK) {
             return;
         }
-        CSoundMgr* registry = g_gameReg->World()->SoundRegistry();
-        if (registry->IsSilent() == false) {
-            CSound* cue = registry->FindCue("GAME_VOICE");
-            if (cue != NULL) {
-                PlaySoundCueIfElapsed(cue, pos, 0, 0, false);
-            }
-        }
+        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_VOICE", pos);
         return;
     }
     if (hCtrl == GetDlgItem(hDlg, IDC_SOUND_VOLUME)) {
@@ -486,7 +479,7 @@ void UpdateScrollBar(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
         if (code == SB_THUMBTRACK) {
             return;
         }
-        PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_CHIPFALLOUT");
+        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_CHIPFALLOUT");
         return;
     }
 }

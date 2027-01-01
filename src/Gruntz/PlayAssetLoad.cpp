@@ -375,131 +375,131 @@ i32 CPlay::LoadWorld(i32 unused) {
 RVA(0x000dc060, 0x51b)
 i32 CPlay::SetSoundDelays() {
     CSound* cue;
-    cue = m_world->SoundRegistry()->FindCue("GAME_PYRAMIDMOVE");
+    cue = m_world->SoundRegistry()->GetSound("GAME_PYRAMIDMOVE");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("GAME_TELEPORTEROPEN");
+    cue = m_world->SoundRegistry()->GetSound("GAME_TELEPORTEROPEN");
     if (cue != NULL) {
         cue->m_replayDelayMs = 1000;
     }
-    cue = m_world->SoundRegistry()->FindCue("GAME_TELEPORTERCLOSE");
+    cue = m_world->SoundRegistry()->GetSound("GAME_TELEPORTERCLOSE");
     if (cue != NULL) {
         cue->m_replayDelayMs = 1000;
     }
-    cue = m_world->SoundRegistry()->FindCue("GAME_TELEPORTERALL");
+    cue = m_world->SoundRegistry()->GetSound("GAME_TELEPORTERALL");
     if (cue != NULL) {
         cue->m_replayDelayMs = 4000;
     }
-    cue = m_world->SoundRegistry()->FindCue("GAME_BRICKBREAK");
+    cue = m_world->SoundRegistry()->GetSound("GAME_BRICKBREAK");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_DEATHBRIDGEMOVE");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_DEATHBRIDGEMOVE");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_WATERBRIDGEMOVE");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_WATERBRIDGEMOVE");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_ROCKBREAK");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_ROCKBREAK");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_LAVAGEYSER");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_LAVAGEYSER");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_TRAPDOORCLOSE");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_TRAPDOORCLOSE");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_TRAPDOOROPEN");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_TRAPDOOROPEN");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_CANDLEIGNITE");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_CANDLEIGNITE");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_CANDLEUP");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_CANDLEUP");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_CANDLEDOWN");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_CANDLEDOWN");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_GOLFBALLAIR2");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_GOLFBALLAIR2");
     if (cue != NULL) {
         cue->m_replayDelayMs = 250;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_GOLFBALLHOLE");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_GOLFBALLHOLE");
     if (cue != NULL) {
         cue->m_replayDelayMs = 250;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_GOLFBALLSINK");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_GOLFBALLSINK");
     if (cue != NULL) {
         cue->m_replayDelayMs = 250;
     }
-    cue = m_world->SoundRegistry()->FindCue("GAME_EXPLOSION1");
+    cue = m_world->SoundRegistry()->GetSound("GAME_EXPLOSION1");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_OUTLETHAZARD");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_OUTLETHAZARD");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("GRUNTZ_DEATHZ_DEATHZFREEZE1A");
+    cue = m_world->SoundRegistry()->GetSound("GRUNTZ_DEATHZ_DEATHZFREEZE1A");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("GRUNTZ_DEATHZ_DEATHZFREEZE2A");
+    cue = m_world->SoundRegistry()->GetSound("GRUNTZ_DEATHZ_DEATHZFREEZE2A");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("GRUNTZ_DEATHZ_DEATHZUNFREEZE1A");
+    cue = m_world->SoundRegistry()->GetSound("GRUNTZ_DEATHZ_DEATHZUNFREEZE1A");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("GRUNTZ_DEATHZ_DEATHZUNFREEZE1A");
+    cue = m_world->SoundRegistry()->GetSound("GRUNTZ_DEATHZ_DEATHZUNFREEZE1A");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("GRUNTZ_DEATHZ_RESSURECT");
+    cue = m_world->SoundRegistry()->GetSound("GRUNTZ_DEATHZ_RESSURECT");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("GRUNTZ_DEATHZ_DEATHZSQUASH1A");
+    cue = m_world->SoundRegistry()->GetSound("GRUNTZ_DEATHZ_DEATHZSQUASH1A");
     if (cue != NULL) {
         cue->m_replayDelayMs = 100;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_CLOUDHAZARDMOVE");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_CLOUDHAZARDMOVE");
     if (cue != NULL) {
         cue->m_replayDelayMs = 10000;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_CLOUDHAZARDKILL");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_CLOUDHAZARDKILL");
     if (cue != NULL) {
         cue->m_replayDelayMs = 3000;
     }
-    cue = m_world->SoundRegistry()->FindCue("GRUNTZ_DEATHZ_DEATHZELECTROCUTE1A");
+    cue = m_world->SoundRegistry()->GetSound("GRUNTZ_DEATHZ_DEATHZELECTROCUTE1A");
     if (cue != NULL) {
         cue->m_replayDelayMs = 1000;
     }
-    cue = m_world->SoundRegistry()->FindCue("GRUNTZ_NERFGUNGRUNT_NERFGUNZGRUNTP1AS1");
+    cue = m_world->SoundRegistry()->GetSound("GRUNTZ_NERFGUNGRUNT_NERFGUNZGRUNTP1AS1");
     if (cue != NULL) {
         cue->m_replayDelayMs = 1000;
     }
-    cue = m_world->SoundRegistry()->FindCue("GRUNTZ_GUNHATGRUNT_GUNHATGRUNTP1AS1");
+    cue = m_world->SoundRegistry()->GetSound("GRUNTZ_GUNHATGRUNT_GUNHATGRUNTP1AS1");
     if (cue != NULL) {
         cue->m_replayDelayMs = 1000;
     }
-    cue = m_world->SoundRegistry()->FindCue("GRUNTZ_WELDERGRUNT_WELDERZGRUNTP1AS1");
+    cue = m_world->SoundRegistry()->GetSound("GRUNTZ_WELDERGRUNT_WELDERZGRUNTP1AS1");
     if (cue != NULL) {
         cue->m_replayDelayMs = 1000;
     }
-    cue = m_world->SoundRegistry()->FindCue("LEVEL_PLANEHAZARDFLY");
+    cue = m_world->SoundRegistry()->GetSound("LEVEL_PLANEHAZARDFLY");
     if (cue != NULL) {
         cue->m_replayDelayMs = 5000;
     }

@@ -22,6 +22,13 @@ struct PlayerLatency {
         m_sampleCount = 0;
     }
 
+    void AddSample(i32 roundTripMs) {
+        i32 total = m_averageRoundTripMs * m_sampleCount + roundTripMs;
+        i32 count = m_sampleCount + 1;
+        m_sampleCount = count;
+        m_averageRoundTripMs = total / count;
+    }
+
     i32 m_averageRoundTripMs;
     i32 m_sampleCount;
 };

@@ -33,9 +33,7 @@
 #include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/State.h>
@@ -135,8 +133,8 @@ b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateI
     m_menuTree->ConfigureCursorAnimations("MENU_CURSOR", 100, 32);
     m_menuTree->SetSoundKeys("MENU_SELECT", "MENU_ACTIVATE");
 
-    if (World()->SoundRegistry()->FindCue("MENU_ACTIVATE")) {
-        CSound* activationCue = World()->SoundRegistry()->FindCue("MENU_ACTIVATE");
+    if (World()->SoundRegistry()->GetSound("MENU_ACTIVATE")) {
+        CSound* activationCue = World()->SoundRegistry()->GetSound("MENU_ACTIVATE");
         m_activateCueDurationMs = activationCue->GetSound()->GetDurationMs();
     } else {
         m_activateCueDurationMs = 0;
@@ -146,7 +144,7 @@ b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateI
         return false;
     }
 
-    m_menuMusicCue = g_gameReg->World()->SoundRegistry()->FindCue("MENU_MENU");
+    m_menuMusicCue = g_gameReg->World()->SoundRegistry()->GetSound("MENU_MENU");
     return true;
 }
 
@@ -155,10 +153,7 @@ void CMenuState::Term() {
     m_world->GetImageRegistry()->RemoveWithPrefix("MENU", "_");
     m_world->SoundRegistry()->RemoveWithPrefix("MENU", "_");
     if (m_world) {
-        CSoundMgr* soundRegistry = m_world->SoundRegistry();
-        if (soundRegistry->GetSoundStream()) {
-            soundRegistry->GetSoundStream()->StopAllStreams();
-        }
+        m_world->SoundRegistry()->StopAllStreams();
         m_world->m_transientDrawList->Clear();
     }
 
@@ -220,7 +215,7 @@ void CMenuState::StartLoopingMusic() {
     if (!soundEnabled) {
         g_soundEnabled = true;
     }
-    PlaySoundCueIfElapsed(m_menuMusicCue, g_gameReg->GetSoundVolume(), 0, 0, true);
+    m_menuMusicCue->Play(g_gameReg->GetSoundVolume(), 0, 0, true);
     if (!soundEnabled) {
         g_soundEnabled = soundEnabled;
     }

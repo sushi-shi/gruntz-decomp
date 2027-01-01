@@ -56,6 +56,7 @@
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntMgrPickupInline.h>
 #include <Gruntz/GruntMgrCameraInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntzCommandId.h>
@@ -874,10 +875,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
         m_levelTimer->Stop();
     }
 
-    CSoundMgr* soundMgr = m_world->SoundRegistry();
-    if (soundMgr->GetSoundStream() != NULL) {
-        soundMgr->GetSoundStream()->StopAllStreams();
-    }
+    m_world->SoundRegistry()->StopAllStreams();
     m_mgr->GetMidiManager()->ClearSequences();
     m_mgr->m_worldSounds->RemoveAll();
     m_mgr->VoiceMgr()->StopAll();
@@ -1391,13 +1389,7 @@ void CPlay::ClearLevelState() {
         m_mgr->GetTriggerMgr()->RemoveAllGruntz(PLAYER_SLOT_ALL);
     }
     ForwardReady();
-    {
-
-        CSoundMgr* reg = m_world->SoundRegistry();
-        if (reg->GetSoundStream() != NULL) {
-            reg->GetSoundStream()->StopAllStreams();
-        }
-    }
+    m_world->SoundRegistry()->StopAllStreams();
     m_mgr->GetMidiManager()->ClearSequences();
     m_mgr->m_worldSounds->RemoveAll();
     m_mgr->VoiceMgr()->ClearVoiceSprites();
@@ -1443,13 +1435,7 @@ void CPlay::ClearLevelState() {
 RVA(0x000cb740, 0x8f)
 void CPlay::ModeCleanup() {
     if (m_world) {
-        {
-
-            CSoundMgr* reg = m_world->SoundRegistry();
-            if (reg->GetSoundStream()) {
-                reg->GetSoundStream()->StopAllStreams();
-            }
-        }
+        m_world->SoundRegistry()->StopAllStreams();
         m_world->SoundRegistry()->ClearCues();
     }
     if (m_mgr) {
@@ -1624,7 +1610,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (m_statusBar->m_quitConfirmationActive != false) {
             if (vk == 'Y' || vk == VK_RETURN) {
                 if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                    m_mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+                    m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                         g_gameReg->UpdateStats();
                     }
@@ -1635,20 +1621,20 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
                         0
                     );
                 } else {
-                    m_mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+                    m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     m_mgr->FinalizeLevelAndShowResults();
                 }
                 return true;
             }
             if (vk == 'N' || vk == VK_ESCAPE) {
-                m_mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+                m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                 CloseLevelOverlay(0);
                 return true;
             }
         } else {
             if (vk == 'Q') {
                 if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                    m_mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+                    m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                         g_gameReg->UpdateStats();
                     }
@@ -1662,13 +1648,13 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
                 return true;
             }
             if (vk == 'S' && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                m_mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+                m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                 m_mgr->FinalizeLevelAndShowResults();
             }
             if (vk == 'R') {
                 if (m_mgr->GetGameMode() == GAMEMODE_QUESTZ
                     && g_gameReg->GetTriggerMgr()->GetFinishState() != FINISH_STATE_VICTORY) {
-                    g_gameReg->World()->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
                         WM_COMMAND,
@@ -1681,7 +1667,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (vk == 'N') {
                 if (m_mgr->GetGameMode() == GAMEMODE_QUESTZ
                     && g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
-                    g_gameReg->World()->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     g_gameReg->FinalizeLevelAndShowResults();
                 }
                 return true;
@@ -1689,7 +1675,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (vk == 'O') {
                 if (m_mgr->GetGameMode() != GAMEMODE_QUESTZ
                     && m_statusBar->m_observerTabAvailable != false) {
-                    g_gameReg->World()->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     CloseLevelOverlay(0);
                 }
                 return true;
@@ -1719,7 +1705,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             return true;
         }
         if (!ResetCursor()) {
-            g_gameReg->World()->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
             if (g_gameReg->GetFrameGate() != false) {
                 g_gameReg->FinishLevel(g_gameReg->ToggleFrameGate(), true);
             }
@@ -1797,7 +1783,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (m_mgr->GetFrameGate() != false) {
             m_mgr->FinishLevel(m_mgr->ToggleFrameGate(), true);
         }
-        m_mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+        m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
         OpenLevelOverlay(true);
         return true;
     }
@@ -1903,7 +1889,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (m_statusBar->m_gameplayControlsDisabled != false) {
             return true;
         }
-        m_mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+        m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
         CGruntzStatusBar* statusBar = m_statusBar;
         if (statusBar->m_layoutLocked != false) {
             return true;
@@ -1928,7 +1914,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (m_statusBar->m_gameplayControlsDisabled != false) {
             return true;
         }
-        m_mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+        m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
         CGruntzStatusBar* statusBar = m_statusBar;
         if (statusBar->m_layoutLocked != false) {
             return true;
@@ -1949,7 +1935,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (m_statusBar->m_gameplayControlsDisabled != false) {
             return true;
         }
-        m_mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+        m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
         CGruntzStatusBar* statusBar = m_statusBar;
         if (statusBar->m_layoutLocked != false) {
             return true;
@@ -1973,7 +1959,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
             return true;
         }
-        m_mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+        m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
         m_statusBar->CycleMultiplayerPlayer(g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON0));
         return true;
     }
@@ -1982,7 +1968,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (m_statusBar->m_gameplayControlsDisabled != false) {
             return true;
         }
-        m_mgr->m_world->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+        m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
         CGruntzStatusBar* statusBar = m_statusBar;
         if (statusBar->m_layoutLocked != false) {
             return true;
@@ -2039,7 +2025,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
                 >= player->GetMaxGruntz()) {
                 return true;
             }
-            LevelCoordRect viewport = m_mgr->m_world->GetLevel()->GetViewportRect();
+            LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
             if (!::PtInRect(&viewport, m_cursorX, m_cursorY)) {
                 return true;
             }
@@ -2055,10 +2041,10 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
                 return true;
             }
-            LevelCoordRect viewport = m_mgr->m_world->GetLevel()->GetViewportRect();
+            LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
             if (::PtInRect(&viewport, m_cursorX, m_cursorY)) {
                 CPoint point =
-                    m_mgr->m_world->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
+                    m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
                 m_mgr->GetTriggerMgr()->AddGruntPuddle(point.x, point.y, 0, 0, true, 25);
             }
         }
@@ -2068,7 +2054,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
                 return true;
             }
             CPoint point =
-                m_mgr->m_world->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
+                m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
             g_gameReg->GetTriggerMgr()->SpawnExplosion(
                 (point.x & ~TILE_MASK_PX) + TILE_HALF_PX,
                 (point.y & ~TILE_MASK_PX) + TILE_HALF_PX,
@@ -2099,39 +2085,39 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         }
 
         if (vk == '1') {
-            HandleSelectionGroupKey(1);
+            SELECTION_GROUP_KEY(1)
             return true;
         }
         if (vk == '2') {
-            HandleSelectionGroupKey(2);
+            SELECTION_GROUP_KEY(2)
             return true;
         }
         if (vk == '3') {
-            HandleSelectionGroupKey(3);
+            SELECTION_GROUP_KEY(3)
             return true;
         }
         if (vk == '4') {
-            HandleSelectionGroupKey(4);
+            SELECTION_GROUP_KEY(4)
             return true;
         }
         if (vk == '5') {
-            HandleSelectionGroupKey(5);
+            SELECTION_GROUP_KEY(5)
             return true;
         }
         if (vk == '6') {
-            HandleSelectionGroupKey(6);
+            SELECTION_GROUP_KEY(6)
             return true;
         }
         if (vk == '7') {
-            HandleSelectionGroupKey(7);
+            SELECTION_GROUP_KEY(7)
             return true;
         }
         if (vk == '8') {
-            HandleSelectionGroupKey(8);
+            SELECTION_GROUP_KEY(8)
             return true;
         }
         if (vk == '9') {
-            HandleSelectionGroupKey(9);
+            SELECTION_GROUP_KEY(9)
             return true;
         }
         return true;
@@ -2574,7 +2560,7 @@ b32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
 
     if (m_statusBar->GetDockState() == STATUSBAR_HIDDEN
         && m_statusBar->HitTestCollapsedSprite(x, y)) {
-        m_mgr->World()->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
+        m_mgr->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
         m_statusBar->Restore();
         if (m_statusBar->GetDockState() == STATUSBAR_DOCK_LEFT) {
             m_chatBox->SetPos(CHATBOX_WITH_LEFT_STATUSBAR);
@@ -3018,10 +3004,7 @@ b32 CPlay::OnNextLevel() {
         m_completedFinalLevel = true;
         m_returningToMenu = true;
 
-        CSoundMgr* soundMgr = m_world->SoundRegistry();
-        if (soundMgr->GetSoundStream()) {
-            soundMgr->GetSoundStream()->StopAllStreams();
-        }
+        m_world->SoundRegistry()->StopAllStreams();
         m_mgr->GetMidiManager()->ClearSequences();
         m_mgr->m_worldSounds->RemoveAll();
         m_mgr->VoiceMgr()->ClearVoiceSprites();
@@ -3858,12 +3841,7 @@ b32 CPlay::ExecuteCommand(
                     NULL
                 )
                 == -1) {
-                if (m_world->SoundRegistry()->IsSilent() == false) {
-                    CSound* cue = m_world->SoundRegistry()->GetSound("GAME_BADSELECT");
-                    if (cue != NULL) {
-                        cue->Play(g_soundVolumePercent, 0, 0, false);
-                    }
-                }
+                m_world->SoundRegistry()->PlaySound("GAME_BADSELECT");
                 return false;
             }
             if (playerIndex == currentPlayer) {
@@ -4183,19 +4161,14 @@ b32 CPlay::ExecuteCommand(
             }
             b32 consumed = false;
             b32 countStats = g_gameReg->GetGameMode() != GAMEMODE_QUESTZ;
-            CGrunt* receiver = m_mgr->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
-            b32 taken;
-            if (receiver == NULL || receiver->IsEntranceCommitted() == false) {
-                taken = false;
-            } else {
-                taken = receiver->BeginPickupAnimation(
-                    static_cast<PickupType>(pickupType),
-                    0,
-                    0,
-                    0,
-                    countStats
-                );
-            }
+            b32 taken = m_mgr->GetTriggerMgr()->GivePickup(
+                playerIndex,
+                unitIndex,
+                static_cast<PickupType>(pickupType),
+                false,
+                0,
+                countStats
+            );
             if (taken) {
                 if (playerIndex == g_curPlayer) {
                     m_mgr->GetTriggerMgr()->SelectGrunt(playerIndex, unitIndex, false, false);

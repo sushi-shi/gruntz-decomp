@@ -92,6 +92,16 @@ public:
     b32 m_initialized;
 
     CTriggerMgr* m_owner;
+    void RevealToPlayer(i32 playerIndex) {
+        if (playerIndex == IDX(PLAYER_SLOT_ALL)) {
+            for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
+                m_revealedToPlayer[player] = true;
+            }
+        } else {
+            m_revealedToPlayer[playerIndex] = true;
+        }
+    }
+
     b32 m_revealedToPlayer[PLAYER_SLOT_COUNT];
 };
 

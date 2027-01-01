@@ -13,7 +13,6 @@
 #include <Gruntz/SBI_ImageSet.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 
@@ -25,34 +24,10 @@ static __inline void SetSpriteScreenY(CSprite* sprite, i32 y) {
     sprite->m_screenY = y;
 }
 
-static __inline void HiCueFind() {
-    CSoundMgr* registry = g_gameReg->World()->SoundRegistry();
-    if (registry->IsSilent() == false) {
-        CSound* cue = registry->GetSound("GAME_TABHIGHLIGHT1");
-        if (cue != NULL) {
-            cue->Play(g_soundVolumePercent, 0, 0, false);
-        }
+#define PLAY_TAB_SOUND(tab, key)                                                                   \
+    if (m_activeTab == tab && m_position != STATUSBAR_HIDDEN) {                                    \
+        g_gameReg->World()->SoundRegistry()->PlaySound(key);                                       \
     }
-}
-
-static __inline void HiCueLookup() {
-    g_gameReg->World()->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
-}
-
-static __inline void HiCueTimed() {
-    PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_TABHIGHLIGHT1");
-}
-
-static __inline void
-PlayVisibleTabCue(CGruntzStatusBar* statusBar, StatusBarTab tab, const char* cueKey) {
-    if (statusBar->GetActiveTab() == tab && statusBar->GetDockState() != STATUSBAR_HIDDEN) {
-        PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), cueKey);
-    }
-}
-
-static __inline void PostGameWindowCommand(GruntzCommandId commandId) {
-    PostMessageA(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(commandId), 0);
-}
 
 static __inline i32 GetResourceCategory(i32 pickup) {
     if (pickup >= PICKUP_BRICKZ_FIRST) {
@@ -68,7 +43,7 @@ inline b32 CGruntzStatusBar::BeginGruntPlacement(i32 slot) {
     if (!(static_cast<CPlay*>(g_gameReg->GetCurrentState()))->SelectCursor(0x66)) {
         return false;
     }
-    HiCueTimed();
+    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
     m_selectedGruntOvenSlot = slot;
     m_gruntOvenSlots[slot].m_frameIndex = GRUNT_OVEN_FRAME_EMPTY;
     if (m_gruntOvenImages[slot]) {

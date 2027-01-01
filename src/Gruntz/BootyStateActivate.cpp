@@ -53,9 +53,7 @@
 #include <Gruntz/RezSync.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteRefTable.h>
@@ -304,10 +302,7 @@ b32 CBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousState
 
 RVA(0x00018c90, 0x72)
 void CBootyState::Term() {
-    CSoundMgr* registry = m_world->SoundRegistry();
-    if (registry->GetSoundStream() != NULL) {
-        registry->GetSoundStream()->StopAllStreams();
-    }
+    m_world->SoundRegistry()->StopAllStreams();
     m_world->SoundRegistry()->RemoveWithPrefix("BOOTY", "_");
     m_world->SoundRegistry()->RemoveWithPrefix("GRUNTZ_WANDGRUNT", "_");
     m_world->GetImageRegistry()->RemoveWithPrefix("BOOTY", "_");
@@ -325,18 +320,13 @@ b32 CBootyState::OnEnter(i32 previousState) {
     m_world->GetDisplayBuffers()->CopyOverlayToBack();
     FadeSineToBuffer(80, 1000, 0, true);
 
-    PlayCueAtVolume(
-        g_gameReg->World()->SoundRegistry(),
-        "BOOTY_LOOP",
-        g_gameReg->GetSoundVolume(),
-        true
-    );
+    g_gameReg->World()->SoundRegistry()->PlaySound("BOOTY_LOOP", g_gameReg->GetSoundVolume(), true);
     return true;
 }
 
 RVA(0x00018e40, 0x81)
 b32 CBootyState::OnExit(i32 nextState) {
-    CSound* loop = m_world->SoundRegistry()->FindCue("BOOTY_LOOP");
+    CSound* loop = m_world->SoundRegistry()->GetSound("BOOTY_LOOP");
     if (loop != NULL && loop->IsPlaying()) {
         loop->GetSound()->RampVolumeTo(0, 500, true);
         while (loop->IsPlaying()) {
@@ -935,7 +925,7 @@ b32 CBootyState::UpdateScores() {
                     (s_scoreValueRects[i].top + s_scoreValueRects[i].bottom) / 2 - 16
                 );
                 if (!explosionHeard) {
-                    g_gameReg->World()->SoundRegistry()->PlayCue("GAME_EXPLOSION1");
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_EXPLOSION1");
                     explosionHeard = true;
                 }
             }
@@ -1017,7 +1007,7 @@ b32 CBootyState::UpdateScores() {
             m_bombSprites[i]->Hide();
             m_goKartSprites[i]->Hide();
             m_scoreIndex++;
-            PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_EXPLOSION1");
+            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_EXPLOSION1");
             if (m_scoreIndex >= IDX(BOOTYSTAT_COUNT)) {
                 return true;
             }
@@ -1192,12 +1182,12 @@ b32 CBootyState::UpdateWarp() {
     if (!m_missingLetterSoundStarted && GetScreenY(m_letterGruntSprites[m_warpLetterIndex]) <= 405
         && !g_gameReg->GetGameStats()->GotWarpLetter(m_warpLetterIndex)) {
         m_missingLetterSoundStarted = true;
-        g_gameReg->World()->SoundRegistry()->PlayCue("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
+        g_gameReg->World()->SoundRegistry()->PlaySound("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
     }
 
     if (m_missingLetterSoundStarted) {
         CSound* cue =
-            g_gameReg->World()->SoundRegistry()->FindCue("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
+            g_gameReg->World()->SoundRegistry()->GetSound("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
         if (cue == NULL) {
             return true;
         }
@@ -1217,7 +1207,7 @@ b32 CBootyState::UpdateWarp() {
             g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), false);
         if (shadeTable != NULL) {
             if (g_gameReg->GetGameStats()->GotWarpLetter(m_warpLetterIndex)) {
-                PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_FLAGRISE");
+                g_gameReg->World()->SoundRegistry()->PlaySound("GAME_FLAGRISE");
                 m_letterGruntSprites[m_warpLetterIndex]->SetImageSetByName("GRUNTZ_PICKUPS");
                 m_letterGruntSprites[m_warpLetterIndex]->SetAnimationByName(
                     "GRUNTZ_PICKUPS_" + letter,
@@ -1310,8 +1300,7 @@ b32 CBootyState::UpdatePerfect() {
     }
     i32 x = GetScreenX(m_bootyPerfectSprite);
     if (x == -PERFECT_MARGIN_PX) {
-        PlayCueAtVolume(
-            g_gameReg->World()->SoundRegistry(),
+        g_gameReg->World()->SoundRegistry()->PlaySound(
             "BOOTY_PERFECT",
             g_gameReg->GetSoundVolume(),
             false
@@ -1350,14 +1339,14 @@ b32 CBootyState::OnUpdate() {
     switch (m_sequencePhase) {
         case BOOTYSEQ_START:
             m_sequencePhase = BOOTYSEQ_WARPSTONEZ;
-            g_gameReg->World()->SoundRegistry()->PlayCue("BOOTY_WARP");
+            g_gameReg->World()->SoundRegistry()->PlaySound("BOOTY_WARP");
             // FALL THROUGH
         case BOOTYSEQ_WARPSTONEZ:
             if (!UpdateWarpstonez()) {
                 break;
             }
             m_sequencePhase = BOOTYSEQ_SCORES;
-            g_gameReg->World()->SoundRegistry()->PlayCue("BOOTY_BOOM");
+            g_gameReg->World()->SoundRegistry()->PlaySound("BOOTY_BOOM");
             if (m_showAreaSummary && g_gameReg->GetGameStats()->IsCurrentAreaComplete()
                 && !g_levelBias100) {
                 RECT rect = {0, 36, 490, 100};
@@ -1628,7 +1617,7 @@ b32 CBootyState::HandleContinueInput() {
     } else {
         if (!m_showAreaSummary && g_gameReg->GetGameStats()->IsCurrentAreaComplete()) {
             m_showAreaSummary = true;
-            g_gameReg->World()->SoundRegistry()->PlayCue("GRUNTZ_WANDGRUNT_WANDZGRUNTI3A");
+            g_gameReg->World()->SoundRegistry()->PlaySound("GRUNTZ_WANDGRUNT_WANDZGRUNTI3A");
             if (g_gameReg->GetGameStats()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)) {
                 for (i = 0; i < WARPLETTER_COUNT; i++) {
                     m_letterIcons[i]->Hide();
@@ -1694,10 +1683,7 @@ b32 CBootyState::HandleContinueInput() {
             return true;
         }
         if (g_gameReg->GetGameStats()->GetLevelNumber() == IDX(QUESTLEVEL_CAMPAIGN_LAST)) {
-            CSoundMgr* registry = m_world->SoundRegistry();
-            if (registry->GetSoundStream() != NULL) {
-                registry->GetSoundStream()->StopAllStreams();
-            }
+            m_world->SoundRegistry()->StopAllStreams();
             g_gameReg->PlayMovie(IDX(MOVIE_ENTRY_ENDING));
             PostMessage(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_SHOW_HELP), 0);
         } else {
@@ -1978,10 +1964,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
 
 RVA(0x0001e520, 0x3e)
 void CMultiBootyState::Term() {
-    CSoundMgr* registry = m_world->SoundRegistry();
-    if (registry->GetSoundStream() != NULL) {
-        registry->GetSoundStream()->StopAllStreams();
-    }
+    m_world->SoundRegistry()->StopAllStreams();
     m_world->SoundRegistry()->RemoveWithPrefix("BOOTY", "_");
 
     m_mgr->VoiceMgr()->StopAll();
@@ -1997,18 +1980,13 @@ b32 CMultiBootyState::OnEnter(i32 previousState) {
     m_world->GetDisplayBuffers()->CopyOverlayToBack();
     FadeSineToBuffer(80, 1000, 0, true);
 
-    PlayCueAtVolume(
-        g_gameReg->World()->SoundRegistry(),
-        "BOOTY_LOOP",
-        g_gameReg->GetSoundVolume(),
-        true
-    );
+    g_gameReg->World()->SoundRegistry()->PlaySound("BOOTY_LOOP", g_gameReg->GetSoundVolume(), true);
     return true;
 }
 
 RVA(0x0001e660, 0x81)
 b32 CMultiBootyState::OnExit(i32 nextState) {
-    CSound* loop = m_world->SoundRegistry()->FindCue("BOOTY_LOOP");
+    CSound* loop = m_world->SoundRegistry()->GetSound("BOOTY_LOOP");
     if (loop != NULL && loop->IsPlaying()) {
         loop->GetSound()->RampVolumeTo(0, 500, true);
         while (loop->IsPlaying()) {
@@ -2508,9 +2486,4 @@ b32 CMultiBootyState::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
 RVA(0x0001f920, 0x8)
 b32 CMultiBootyState::OnKeyDown(i32 virtualKey, long keyData) {
     return HandleContinueInput();
-}
-
-RVA(0x0001f940, 0x4c)
-i32 CSound::Play(i32 volumePercent, i32 panPercent, i32 frequencyOffsetPercent, b32 looping) {
-    return PlaySoundCueIfElapsed(this, volumePercent, panPercent, frequencyOffsetPercent, looping);
 }

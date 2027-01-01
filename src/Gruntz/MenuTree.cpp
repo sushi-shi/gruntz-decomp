@@ -16,7 +16,6 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/MenuPage.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SoundState.h>
 #include <Image/CImage.h>
 #include <Image/ImageSet.h>
@@ -302,7 +301,7 @@ b32 CMenuTree::PlayFocusSound() {
     if (m_focusSoundKey.IsEmpty()) {
         return false;
     }
-    return PlayRegistryCueIfElapsed(m_world->SoundRegistry(), m_focusSoundKey);
+    return m_world->SoundRegistry()->PlaySound(m_focusSoundKey);
 }
 
 RVA(0x001830b0, 0x7b)
@@ -310,7 +309,7 @@ b32 CMenuTree::PlayActivationSound() {
     if (m_activationSoundKey.IsEmpty()) {
         return false;
     }
-    return PlayRegistryCueIfElapsed(m_world->SoundRegistry(), m_activationSoundKey);
+    return m_world->SoundRegistry()->PlaySound(m_activationSoundKey);
 }
 
 RVA(0x00183130, 0x16)

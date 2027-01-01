@@ -54,7 +54,6 @@
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteRefTable.h>
@@ -358,7 +357,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (m_gameplayControlsDisabled != false) {
                 break;
             }
-            if (g_gameReg->m_triggerMgr->m_playerControlEnabled == false) {
+            if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
                 break;
             }
             switch (command) {
@@ -367,19 +366,19 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 case SBICMD_TAB_RESOURCE:
                 case SBICMD_TAB_MULTIPLAYER:
                 case SBICMD_TAB_GAME:
-                    HiCueFind();
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     SetMenuItemState(command, MENUITEM_SELECTED);
                     return true;
                 case SBICMD_DOCK_LEFT:
-                    HiCueFind();
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     GoLeft();
                     return true;
                 case SBICMD_DOCK_RIGHT:
-                    HiCueFind();
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     GoRight();
                     return true;
                 case SBICMD_HIDE:
-                    HiCueFind();
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     Minimize();
                     return true;
                 default:
@@ -392,34 +391,59 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             }
             switch (command) {
                 case SBICMD_PAUSE:
-                    HiCueFind();
-                    PostGameWindowCommand(CMD_PAUSE_TOGGLE);
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    PostMessageA(
+                        g_gameReg->GetGameWindow()->GetHwnd(),
+                        WM_COMMAND,
+                        IDX(CMD_PAUSE_TOGGLE),
+                        0
+                    );
                     return true;
                 case SBICMD_LOAD_GAME:
-                    HiCueFind();
-                    PostGameWindowCommand(CMD_LOAD_GAME_DIALOG);
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    PostMessageA(
+                        g_gameReg->GetGameWindow()->GetHwnd(),
+                        WM_COMMAND,
+                        IDX(CMD_LOAD_GAME_DIALOG),
+                        0
+                    );
                     return true;
                 case SBICMD_SAVE_GAME:
-                    HiCueFind();
-                    PostGameWindowCommand(CMD_QUICK_SAVE_PROMPT);
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    PostMessageA(
+                        g_gameReg->GetGameWindow()->GetHwnd(),
+                        WM_COMMAND,
+                        IDX(CMD_QUICK_SAVE_PROMPT),
+                        0
+                    );
                     return true;
                 case SBICMD_BOOTY_STATE:
-                    HiCueFind();
-                    PostGameWindowCommand(CMD_SHOW_BOOTY_STATE);
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    PostMessageA(
+                        g_gameReg->GetGameWindow()->GetHwnd(),
+                        WM_COMMAND,
+                        IDX(CMD_SHOW_BOOTY_STATE),
+                        0
+                    );
                     return true;
                 case SBICMD_SETTINGS:
-                    HiCueLookup();
-                    PostGameWindowCommand(CMD_CONFIG_SETTINGS);
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    PostMessageA(
+                        g_gameReg->GetGameWindow()->GetHwnd(),
+                        WM_COMMAND,
+                        IDX(CMD_CONFIG_SETTINGS),
+                        0
+                    );
                     return true;
                 case SBICMD_QUIT:
-                    HiCueLookup();
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     if (g_gameReg->GetFrameGate() != false) {
                         g_gameReg->FinishLevel(g_gameReg->ToggleFrameGate(), true);
                     }
                     (static_cast<CPlay*>(g_gameReg->m_curState))->OpenLevelOverlay(true);
                     return true;
                 case SBICMD_GAME_TAB:
-                    HiCueLookup();
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     SetGameTabContent(GAME_TAB_MENU, false);
                     return true;
                 case SBICMD_DESTRUCT:
@@ -432,7 +456,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     if (m_gameplayControlsDisabled != false) {
                         break;
                     }
-                    HiCueLookup();
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     {
                         CPlay* playState = static_cast<CPlay*>(g_gameReg->m_curState);
                         if (m_destructWarningState == DESTRUCT_WARNING_INACTIVE) {
@@ -461,7 +485,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (m_gameplayControlsDisabled != false) {
                 break;
             }
-            if (g_gameReg->m_triggerMgr->m_playerControlEnabled == false) {
+            if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
                 break;
             }
             switch (command) {
@@ -480,7 +504,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 case SBICMD_CURSOR_TARGET_FIRST + 0xc:
                 case SBICMD_CURSOR_TARGET_FIRST + 0xd:
                 case SBICMD_CURSOR_TARGET_FIRST + 0xe:
-                    HiCueLookup();
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     SelectUnitAndCenterCamera(
                         IDX(command) - IDX(SBICMD_CURSOR_TARGET_FIRST),
                         false
@@ -501,7 +525,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 case SBICMD_STAT_TOGGLE_FIRST + 0xc:
                 case SBICMD_STAT_TOGGLE_FIRST + 0xd:
                 case SBICMD_STAT_TOGGLE_FIRST + 0xe:
-                    HiCueLookup();
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     ToggleSideTab(IDX(command) - IDX(SBICMD_STAT_TOGGLE_FIRST));
                     return true;
                 default:
@@ -512,13 +536,13 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (m_gameplayControlsDisabled != false) {
                 break;
             }
-            if (g_gameReg->m_triggerMgr->m_playerControlEnabled == false) {
+            if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
                 break;
             }
             if (command < SBICMD_MULTIPLAYER_HEAD_FIRST || command > SBICMD_MULTIPLAYER_HEAD_LAST) {
                 return false;
             }
-            HiCueLookup();
+            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
             m_multiplayerPlayerIndex = IDX(command) - IDX(SBICMD_MULTIPLAYER_HEAD_FIRST);
             RemoveAllItems(false);
             TryActivate();
@@ -529,7 +553,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (m_gameplayControlsDisabled != false) {
                 break;
             }
-            if (g_gameReg->m_triggerMgr->m_playerControlEnabled == false) {
+            if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
                 break;
             }
             if (command < SBICMD_GRUNT_SLOT_FIRST || command > SBICMD_GRUNT_SLOT_LAST) {
@@ -542,7 +566,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (m_gameplayControlsDisabled != false) {
                 break;
             }
-            if (g_gameReg->m_triggerMgr->m_playerControlEnabled == false) {
+            if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
                 break;
             }
             switch (command) {
@@ -578,43 +602,58 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
         case TAB_DIALOG:
             switch (command) {
                 case SBICMD_DIALOG_PRIMARY:
-                    if (g_gameReg->m_triggerMgr->m_finishState == FINISH_STATE_VICTORY) {
-                        HiCueLookup();
+                    if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                         g_gameReg->FinalizeLevelAndShowResults();
                     } else if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                        HiCueLookup();
-                        PostGameWindowCommand(CMD_RELOAD_LEVEL);
+                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                        PostMessageA(
+                            g_gameReg->GetGameWindow()->GetHwnd(),
+                            WM_COMMAND,
+                            IDX(CMD_RELOAD_LEVEL),
+                            0
+                        );
                     } else {
-                        HiCueLookup();
+                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                         (static_cast<CPlay*>(g_gameReg->m_curState))->CloseLevelOverlay(0);
                     }
                     break;
                 case SBICMD_DIALOG_SECONDARY:
                     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                        if (g_gameReg->m_triggerMgr->m_finishState == FINISH_STATE_VICTORY) {
+                        if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                             g_gameReg->UpdateStats();
                         }
-                        HiCueLookup();
-                        PostGameWindowCommand(CMD_MAIN_MENU);
+                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                        PostMessageA(
+                            g_gameReg->GetGameWindow()->GetHwnd(),
+                            WM_COMMAND,
+                            IDX(CMD_MAIN_MENU),
+                            0
+                        );
                     } else {
-                        HiCueTimed();
+                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                         g_gameReg->FinalizeLevelAndShowResults();
                     }
                     break;
                 case SBICMD_DIALOG_YES:
                     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                        if (g_gameReg->m_triggerMgr->m_finishState == FINISH_STATE_VICTORY) {
+                        if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                             g_gameReg->UpdateStats();
                         }
-                        HiCueTimed();
-                        PostGameWindowCommand(CMD_MAIN_MENU);
+                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                        PostMessageA(
+                            g_gameReg->GetGameWindow()->GetHwnd(),
+                            WM_COMMAND,
+                            IDX(CMD_MAIN_MENU),
+                            0
+                        );
                     } else {
-                        HiCueTimed();
+                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                         g_gameReg->FinalizeLevelAndShowResults();
                     }
                     break;
                 case SBICMD_DIALOG_NO:
-                    HiCueTimed();
+                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                     (static_cast<CPlay*>(g_gameReg->m_curState))->CloseLevelOverlay(0);
                     break;
                 default:
@@ -641,7 +680,7 @@ b32 CGruntzStatusBar::OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY) 
             if (m_gameplayControlsDisabled == false
                 && g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() != false
                 && command >= SBICMD_CURSOR_TARGET_FIRST && command <= SBICMD_CURSOR_TARGET_LAST) {
-                HiCueTimed();
+                g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
                 SelectUnitAndCenterCamera(IDX(command) - IDX(SBICMD_CURSOR_TARGET_FIRST), true);
                 return true;
             }
@@ -700,7 +739,7 @@ b32 CGruntzStatusBar::Update(unsigned long deltaMs) {
             && m_destructButtonLocked == false) {
             if (m_destructWarningSound == NULL) {
                 CSoundMgr* soundMgr = g_gameReg->World()->SoundRegistry();
-                CSound* cue = soundMgr->FindCue("GAME_DESTRUCT");
+                CSound* cue = soundMgr->GetSound("GAME_DESTRUCT");
                 if (cue) {
                     SoundSample* sample = cue->GetSound();
                     if (sample) {
@@ -2243,7 +2282,7 @@ b32 CGruntzStatusBar::AddSideTab(i32 unitIndex, i32 sampleMode) {
         sideTab->SetEnabled(true);
         if (m_activeTab == TAB_STATZ) {
             m_statzTabArrows[unitIndex]->SetSampledDirection(m_position, true);
-            PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_STATZTABTOGGLE");
+            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_STATZTABTOGGLE");
         }
     }
     m_sideTabModes[unitIndex] = static_cast<StatusSampleMode>(sampleMode);
@@ -2258,7 +2297,7 @@ b32 CGruntzStatusBar::HideSideTab(i32 unitIndex) {
         sideTab->SetEnabled(false);
         if (m_activeTab == TAB_STATZ) {
             m_statzTabArrows[unitIndex]->SetUnsampledDirection(m_position, true);
-            PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_STATZTABTOGGLE");
+            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_STATZTABTOGGLE");
         }
     }
     m_sideTabModes[unitIndex] = STATUS_SAMPLE_NONE;
@@ -2330,10 +2369,7 @@ void CGruntzStatusBar::UpdateOvens() {
             if (frameIndex >= GRUNT_OVEN_FRAME_READY) {
                 m_gruntOvenSlots[i].m_state = GRUNT_OVEN_READY;
                 frameIndex = GRUNT_OVEN_FRAME_READY;
-                PlayRegistryCueIfElapsed(
-                    g_gameReg->World()->SoundRegistry(),
-                    "GAME_COOKINGCOMPLETE"
-                );
+                g_gameReg->World()->SoundRegistry()->PlaySound("GAME_COOKINGCOMPLETE");
             }
             if (frameIndex != m_gruntOvenSlots[i].m_frameIndex) {
                 m_gruntOvenSlots[i].m_frameIndex = frameIndex;
@@ -2407,7 +2443,7 @@ b32 CGruntzStatusBar::StartOven(i32 idx) {
     oven->m_state = GRUNT_OVEN_COOKING;
 
     m_gruntOvenSlots[idx].m_cookingClock.Start(INT_MAX);
-    PlayVisibleTabCue(this, TAB_GRUNTZ, "GAME_GOOCOOKING1");
+    PLAY_TAB_SOUND(TAB_GRUNTZ, "GAME_GOOCOOKING1");
     return true;
 }
 
@@ -2553,13 +2589,13 @@ void CGruntzStatusBar::UpdateConveyorBelts() {
                 break;
             case BELT_RETRACTED:
                 if (m_conveyorBelts[i].m_clock.Expired()) {
-                    PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZBELTRETURN");
+                    PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_REZBELTRETURN");
                     m_conveyorBelts[i].m_state = IDX(BELT_RETURNING);
                 }
                 break;
             case BELT_DROPPED:
                 if (m_conveyorBelts[i].m_clock.Expired()) {
-                    PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZBELTBACKUP");
+                    PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_REZBELTBACKUP");
                     m_conveyorBelts[i].m_state = IDX(BELT_BACKING_UP);
                 }
                 break;
@@ -2636,7 +2672,7 @@ void CGruntzStatusBar::UpdateGruntMachine() {
                     }
                     m_nextItemState = NEXT_ITEM_ENTERING;
                     m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemDelay", 100));
-                    PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZMACHINE");
+                    PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_REZMACHINE");
                 } else {
                     m_leftMachine.m_clock.Start(
                         g_buteMgr.GetDword("StatusBar", "LeftMachineWakingDelay", 100)
@@ -2675,11 +2711,11 @@ void CGruntzStatusBar::UpdateGruntMachine() {
                     if (found) {
                         m_conveyorBelts[category].m_state = IDX(BELT_RETRACTING);
                         m_conveyorBelts[category].m_frameIndex = BELT_RETRACT_FIRST;
-                        PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZBELTRETRACT");
+                        PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_REZBELTRETRACT");
                     } else {
                         m_conveyorBelts[category].m_state = IDX(BELT_DROPPING);
                         m_conveyorBelts[category].m_frameIndex = BELT_DROP_FIRST;
-                        PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZBELTDROP");
+                        PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_REZBELTDROP");
                     }
                     m_conveyorBelts[category].m_clock.Start(
                         g_buteMgr.GetDword("StatusBar", "ConveyorBeltDelay", 100)
@@ -2908,7 +2944,7 @@ void CGruntzStatusBar::UpdateNextItem() {
         case NEXT_ITEM_WAITING:
             if (m_nextItemClock.Expired()) {
                 m_nextItemState = NEXT_ITEM_FALLING;
-                PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_CHIPFALLOUT");
+                PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_CHIPFALLOUT");
                 m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50));
             }
             break;
@@ -2926,7 +2962,7 @@ void CGruntzStatusBar::UpdateNextItem() {
                 m_nextItemRect.bottom = 0x11c;
                 m_nextItemRect.top = 0x104;
                 moved = true;
-                PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_CHIPLAND");
+                PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_CHIPLAND");
                 m_nextItemState = NEXT_ITEM_TRAVELLING;
                 m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemDelay", 100));
                 if (m_nextItem >= PICKUP_BRICKZ_FIRST) {
@@ -2981,7 +3017,7 @@ void CGruntzStatusBar::UpdateNextItem() {
                 }
             }
             if (m_nextItemRect.top >= row * 0x20 + 0x13e) {
-                PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_CHIPLAND");
+                PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_CHIPLAND");
                 AddResourceChip(category, IDX(m_nextItem), row);
                 SetNextItem();
             }
@@ -3043,7 +3079,7 @@ void CGruntzStatusBar::UpdateFallingItem() {
             m_fallingItem = PICKUP_NONE;
         } else if (m_fallingItemRect.bottom >= 0x1bf) {
             if (m_fallingItemState != FALLING_ITEM_GRINDING) {
-                PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZGRINDING");
+                PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_REZGRINDING");
                 m_fallingItemState = FALLING_ITEM_GRINDING;
             }
             frameDelayMs = g_buteMgr.GetDword("StatusBar", "FallingItemShredderDelay", 100);
@@ -3665,7 +3701,7 @@ b32 CFlyingWarpStone::Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 frag
     m_xDirection = deltaX / dist;
     m_yDirection = deltaY / dist;
 
-    PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_WARPSTONEFLY");
+    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_WARPSTONEFLY");
 
     m_currentX = srcX;
     m_currentY = srcY;
@@ -4159,7 +4195,7 @@ b32 CGruntzStatusBar::SelectToolResource(ResourceSlotRow row) {
         && m_resourceChips[RESOURCE_TOOLZ][IDX(row)].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
                 ->SelectCursor(m_resourceChips[RESOURCE_TOOLZ][IDX(row)].m_frameIndex)) {
-            HiCueTimed();
+            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
             m_selectedResourceRow = row;
             m_resourceChips[RESOURCE_TOOLZ][IDX(row)].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();
@@ -4175,7 +4211,7 @@ b32 CGruntzStatusBar::SelectToyResource(ResourceSlotRow row) {
         && m_resourceChips[RESOURCE_TOYZ][IDX(row)].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
                 ->SelectCursor(m_resourceChips[RESOURCE_TOYZ][IDX(row)].m_frameIndex)) {
-            HiCueTimed();
+            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
             m_selectedResourceRow = row;
             m_resourceChips[RESOURCE_TOYZ][IDX(row)].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();
@@ -4191,7 +4227,7 @@ b32 CGruntzStatusBar::SelectBrickResource(ResourceSlotRow row) {
         && m_resourceChips[RESOURCE_BRICKZ][IDX(row)].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
                 ->SelectCursor(m_resourceChips[RESOURCE_BRICKZ][IDX(row)].m_frameIndex)) {
-            HiCueTimed();
+            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
             m_selectedResourceRow = row;
             m_resourceChips[RESOURCE_BRICKZ][IDX(row)].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();

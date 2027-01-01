@@ -18,7 +18,6 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
-#include <Gruntz/SoundMgrInline.h>
 #include <RezMgr/rezmgr.h>
 
 #include <ddraw.h>
