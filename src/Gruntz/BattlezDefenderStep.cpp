@@ -34,17 +34,6 @@ static inline void ClearAssignedEnemy(CGrunt* unit) {
     unit->SetAiState(AISTATE_SEEK);
 }
 
-inline CGrunt* CCompConAI::FindDefenderTarget(CGrunt* defender) {
-    Coord searchTile = defender->GetScreenPos();
-    ScreenTile(&searchTile);
-    return FindNearestEnemyInBox(
-        searchTile.m_x,
-        searchTile.m_y,
-        m_defenderSearchRadiusX,
-        m_defenderSearchRadiusY
-    );
-}
-
 // @early-stop
 RVA(0x00033520, 0xbc3)
 b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
@@ -53,7 +42,14 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
         return true;
     }
     if (state != AISTATE_ATTACK) {
-        CGrunt* target = FindDefenderTarget(defender);
+        Coord searchTile;
+        defender->GetScreenTile(&searchTile);
+        CGrunt* target = FindNearestEnemyInBox(
+            searchTile.m_x,
+            searchTile.m_y,
+            m_defenderSearchRadiusX,
+            m_defenderSearchRadiusY
+        );
         if (target != NULL) {
             defender->RecycleCoords();
 
@@ -74,7 +70,9 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                 blockedMask |= BRICKZ_CELL_OCCUPIED;
                 grid->Clip(&searchBounds);
             }
-            if (defender->MoveToGrunt(target, 0, blockedMask, 0, 0)) {
+            Coord targetTile;
+            target->GetScreenTile(&targetTile);
+            if (defender->MoveToTile(targetTile.m_x, targetTile.m_y, 0, blockedMask, 0, 0)) {
                 defender->SetAiState(AISTATE_ATTACK);
                 SetAssignedEnemy(defender, target);
                 defender->ResetDwell();
@@ -134,7 +132,10 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                         blockedMask |= BRICKZ_CELL_OCCUPIED;
                         grid->Clip(&searchBounds);
                     }
-                    if (!defender->MoveToGrunt(target, 0, blockedMask, 0, 0)) {
+                    Coord targetTile;
+                    target->GetScreenTile(&targetTile);
+                    if (!defender
+                             ->MoveToTile(targetTile.m_x, targetTile.m_y, 0, blockedMask, 0, 0)) {
                         ClearAssignedEnemy(defender);
                     }
                     if (manhattanDistance <= 10) {

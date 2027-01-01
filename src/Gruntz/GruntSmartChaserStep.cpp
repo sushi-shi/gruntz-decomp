@@ -138,7 +138,16 @@ b32 CGrunt::UpdateSmartChaser() {
                     i32 enemyRank = WeaponPriority(enemy->GetActivePickupType());
                     if (ownRank <= enemyRank
                         && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                        if (MoveToGrunt(enemy, 1, 0)) {
+                        Coord targetTile;
+                        enemy->GetScreenTile(&targetTile);
+                        if (MoveToTile(
+                                targetTile.m_x,
+                                targetTile.m_y,
+                                0,
+                                GetArrivalFlags(),
+                                1,
+                                0
+                            )) {
                             StopGrunt(1, 1);
                             Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                             m_arrivalCell = targetId;

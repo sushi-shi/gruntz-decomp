@@ -47,6 +47,11 @@ public:
     }
 };
 
+inline void ScreenTile(Coord* pos) {
+    pos->m_x >>= TILE_SHIFT_PX;
+    pos->m_y >>= TILE_SHIFT_PX;
+}
+
 class CUserLogic : public CUserBase {
 public:
     RVA(0x000138d0, 0x4b)
@@ -99,18 +104,23 @@ public:
     }
 
     RVA(0x00029a50, 0x15)
-    Coord GetScreenPos() {
+    void GetScreenPos(Coord* out) {
         POINT pos;
         pos.x = m_object->GetScreenX();
         pos.y = m_object->GetScreenY();
-        return Coord(pos.x, pos.y);
+        out->m_x = pos.x;
+        out->m_y = pos.y;
+    }
+
+    void GetScreenTile(Coord* out) {
+        GetScreenPos(out);
+        ScreenTile(out);
     }
 
     RVA(0x00031c70, 0x1d)
     Coord GetScreenTile() {
-        Coord tile = GetScreenPos();
-        tile.m_x >>= TILE_SHIFT_PX;
-        tile.m_y >>= TILE_SHIFT_PX;
+        Coord tile;
+        GetScreenTile(&tile);
         return tile;
     }
 
@@ -160,11 +170,6 @@ typedef i32 (CUserLogic::*CActHandler)();
 #define ADVANCE_CURRENT_ANIMATION_CURSOR(cursor, elapsed)                                          \
     m_wwdObject->GetAnimationCursor().Advance(elapsed);                                            \
     CAniAdvanceCursor* cursor = &m_wwdObject->GetAnimationCursor();
-
-#define GET_SCREEN_TILE_Y_FIRST(logic, out)                                                        \
-    out = (logic)->GetScreenPos();                                                                 \
-    out.m_y >>= TILE_SHIFT_PX;                                                                     \
-    out.m_x >>= TILE_SHIFT_PX;
 
 #define DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)                                    \
     CAni* animation = m_wwdObject->m_animationCursor.m_animation;                                  \

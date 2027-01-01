@@ -84,11 +84,13 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
             }
             if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
                 if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                    if (MoveToGrunt(enemy, 1, 0)) {
+                    Coord targetTile;
+                    enemy->GetScreenTile(&targetTile);
+                    if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
                         StopGrunt(1, 1);
                         Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
-                        m_aiState = AISTATE_CHASE;
+                        SetAiState(AISTATE_CHASE);
                         PlayVoiceInView(VOICE_ENEMYDETECT);
                     }
                 }

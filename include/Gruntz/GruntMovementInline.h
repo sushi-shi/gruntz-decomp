@@ -77,11 +77,6 @@ inline void CGrunt::RepathToward(CGrunt* target) {
         MoveToTile(gx, gy, 0, m_arrivalFlags, 1, 0);                                               \
     } while (0)
 
-inline void ScreenTile(Coord* pos) {
-    pos->m_x >>= TILE_SHIFT_PX;
-    pos->m_y >>= TILE_SHIFT_PX;
-}
-
 inline Coord ScreenTile(Coord pos) {
     ScreenTile(&pos);
     return pos;
@@ -106,46 +101,6 @@ inline i32 CGrunt::GetScreenTileX() const {
 
 inline i32 CGrunt::GetScreenTileY() const {
     return m_object->m_screenY >> TILE_SHIFT_PX;
-}
-
-inline b32 CGrunt::MoveToGrunt(CGrunt* enemy, b32 clearEndpointFlags, i32 extraPassableMask) {
-    Coord targetTile = enemy->GetScreenPos();
-    targetTile.m_x >>= TILE_SHIFT_PX;
-    targetTile.m_y >>= TILE_SHIFT_PX;
-    if (MoveToTile(
-            targetTile.m_x,
-            targetTile.m_y,
-            0,
-            GetArrivalFlags(),
-            clearEndpointFlags,
-            extraPassableMask
-        )) {
-        return true;
-    }
-    return false;
-}
-
-inline b32 CGrunt::MoveToGrunt(
-    CGrunt* target,
-    i32 arrivalAction,
-    i32 blockedMask,
-    b32 clearEndpointFlags,
-    i32 extraPassableMask
-) {
-    Coord tile = target->GetScreenPos();
-    tile.m_x >>= TILE_SHIFT_PX;
-    tile.m_y >>= TILE_SHIFT_PX;
-    if (MoveToTile(
-            tile.m_x,
-            tile.m_y,
-            arrivalAction,
-            blockedMask,
-            clearEndpointFlags,
-            extraPassableMask
-        )) {
-        return true;
-    }
-    return false;
 }
 
 inline i32 CGrunt::GetTileDistance(CGrunt* other) {

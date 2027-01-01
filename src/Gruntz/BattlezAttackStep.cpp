@@ -32,7 +32,8 @@ i32 g_battlezRoutePassableMask;
 inline CGrunt* CCompConAI::FindNearbyEnemy(CGrunt* unit) {
     i32 width = m_tileGrid->GetWidth();
     i32 height = m_tileGrid->GetHeight();
-    Coord searchTile = unit->GetScreenPos();
+    Coord searchTile;
+    unit->GetScreenPos(&searchTile);
     ScreenTile(&searchTile);
     return FindNearestEnemyInBox(
         searchTile.m_x,
@@ -42,21 +43,18 @@ inline CGrunt* CCompConAI::FindNearbyEnemy(CGrunt* unit) {
     );
 }
 
-inline void CCompConAI::WanderIdleUnit(CGrunt* unit) {
-    Coord tile = unit->GetScreenPos();
-    ScreenTile(&tile);
-    RerouteIdleUnit(unit, tile.m_x, tile.m_y, m_idleWanderRangeX, m_idleWanderRangeY, -1);
-}
-
 RVA(0x00031610, 0x501)
 b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
     if (unit->CoordsEmpty()) {
         if (unit->GetAiState() != AISTATE_ATTACK) {
             CGrunt* candidateTarget = FindNearbyEnemy(unit);
             if (candidateTarget != NULL) {
+                Coord targetTile;
+                candidateTarget->GetScreenTile(&targetTile);
                 // The initial chase passes the mask in the arrival-action slot.
-                if (unit->MoveToGrunt(
-                        candidateTarget,
+                if (unit->MoveToTile(
+                        targetTile.m_x,
+                        targetTile.m_y,
                         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
                         0,
                         1,
@@ -71,7 +69,16 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
             }
 
             if (static_cast<u32>(unit->GetDwell()) > static_cast<u32>(m_idleRerouteDelay)) {
-                WanderIdleUnit(unit);
+                Coord currentTile;
+                unit->GetScreenTile(&currentTile);
+                RerouteIdleUnit(
+                    unit,
+                    currentTile.m_x,
+                    currentTile.m_y,
+                    m_idleWanderRangeX,
+                    m_idleWanderRangeY,
+                    -1
+                );
                 if (unit->CoordCount() > m_idleRouteLimitX + m_idleRouteLimitY) {
                     unit->RecycleCoords();
                 }

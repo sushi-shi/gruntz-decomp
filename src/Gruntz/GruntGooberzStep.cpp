@@ -118,7 +118,9 @@ b32 CGrunt::UpdateGooberz() {
             ATTACK_GRUNT(enemy);
         }
         if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-            if (MoveToGrunt(enemy, 1, 0)) {
+            Coord targetTile;
+            enemy->GetScreenTile(&targetTile);
+            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
                 if (m_blockedVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_blockedVoicePending = false;

@@ -898,14 +898,6 @@ public:
         b32 clearEndpointFlags,
         i32 extraPassableMask
     );
-    inline b32 MoveToGrunt(CGrunt* enemy, b32 clearEndpointFlags, i32 extraPassableMask);
-    inline b32 MoveToGrunt(
-        CGrunt* target,
-        i32 arrivalAction,
-        i32 blockedMask,
-        b32 clearEndpointFlags,
-        i32 extraPassableMask
-    );
     inline i32 GetTileDistance(CGrunt* other);
 
     b32 SetCarriedToy(PickupType toyType);
