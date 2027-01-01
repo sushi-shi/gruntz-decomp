@@ -730,8 +730,7 @@ static inline i32 OppositeGridIndex(i32 index) {
 
 RVA(0x0005ecd0, 0x4f3)
 void CGrunt::FinalizeStep(char* name) {
-    CUserLogic::FinalizeStep(name);
-    Move();
+    CMovingLogic::FinalizeStep(name);
     if (m_vehicleLoopSound != NULL) {
         if (IsNotAnimationAct("L") && IsNotAnimationAct("G")) {
             StopVehicleLoopSound();

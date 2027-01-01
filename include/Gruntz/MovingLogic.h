@@ -25,16 +25,8 @@ public:
     }
 
     RVA(0x00013c70, 0x47)
-    virtual void FinalizeStep(char*) OVERRIDE {
-        if (m_deferredCallback != NULL) {
-            if (m_gatedCallback != NULL && m_logicRecord->EventCode() == m_gatedCallbackCode) {
-                (this->*m_gatedCallback)();
-                m_gatedCallback = NULL;
-            }
-            (this->*m_deferredCallback)();
-            m_deferredCallback = NULL;
-            m_gatedCallbackCode = IDX(ACT_NONE);
-        }
+    virtual void FinalizeStep(char* name) OVERRIDE {
+        CUserLogic::FinalizeStep(name);
         Move();
     }
 
