@@ -295,6 +295,7 @@ class Lines(unittest.TestCase):
         for name in ("?exact", "?still"):
             self.assertEqual(text.count(f"`{name}`"), 2)
         self.assertEqual(text.count("`?moves`"), 1)
+        self.assertIn("| u | `?exact` | 99.00 | names +383 |", text)
 
     def test_counts_of_the_command_line(self):
         self.assertEqual(verb.chosen("0,24-26,256"), [0, 24, 25, 26, 256])

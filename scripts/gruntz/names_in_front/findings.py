@@ -15,11 +15,14 @@ state only. What a count is: [the mechanism](../vc5/names-in-front.md); the
 command: [names in front](../tooling/names-in-front.md).
 
 Every function that is below 100 without a row of
-`{names_in_front.TABLE_REL}`, tried with {table.PERIOD} counts of names in front of it
-and {table.PERIOD} of names the back end made before it, and with both together:
+`{names_in_front.TABLE_REL}`, tried with the next {table.PERIOD} counts of names in
+front of it and of names the back end made before it, with every further window of
+so many up to 65,000, with other keys for the names of headers, and with these
+together:
 
 - **Exact with a count**: it has a row. Its source is right as far as its code
-  can say; leave it alone. Scores here are those without the row.
+  can say; leave it alone. Scores here are those without the row, and *More than
+  ours* says how far the told counts are from those of our unit.
 - **Changes, never exact**: a count moves its code but none makes it retail's,
   so something else is wrong as well. Work from the best score: what still
   differs there is not the count. To see it, give `--try 'NAMES:MADE=FUNCTION'`
@@ -39,6 +42,14 @@ def units() -> dict[str, dict[str, search.Function]]:
     return found
 
 
+def moved(function: search.Function) -> str:
+    """How far the told counts are from ours: `names +74, made 0`."""
+    point = function.final()
+    return ", ".join(f"{kind} {point[number]:+d}".replace("+0", "0")
+                     for number, kind in enumerate(("names", "made", "headers"))
+                     if function.tells(number, point))
+
+
 def _table(head: list[str], rows: list[list[str]]) -> list[str]:
     return ["", "| " + " | ".join(head) + " |", "| " + " | ".join("---" for _ in head) + " |",
             *("| " + " | ".join(row) + " |" for row in rows), ""]
@@ -52,7 +63,7 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
         for name, function in functions.items():
             now, row = f"{function.without():.2f}", told.get((unit, name))
             if row:
-                classes["exact"].append([unit, f"`{name}`", now, verb.told_as(row.count)])
+                classes["exact"].append([unit, f"`{name}`", now, moved(function)])
             elif function.changes():
                 best, point = function.best()
                 classes["change"].append([unit, f"`{name}`", now, f"{best:.2f}",
@@ -64,7 +75,7 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
     lines = [HEAD, f"{total} functions in {len(found)} units: {len(classes['exact'])} exact with a "
              f"count, {len(classes['change'])} change and are never exact, {len(classes['still'])} "
              "do not change.", "", "## Exact with a count",
-             *_table(["Unit", "Function", "Without", "Told"], classes["exact"]),
+             *_table(["Unit", "Function", "Without", "More than ours"], classes["exact"]),
              "## Changes, never exact",
              *_table(["Unit", "Function", "Now", "Best", "With"], classes["change"]),
              "## No count changes it",
