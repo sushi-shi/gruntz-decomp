@@ -182,7 +182,8 @@ brief or the tools slowed you down.
 Retail's incremental jump table is ordered by a hash of each function's full
 decorated name, so it tests a function's name, signature and access ([the jump
 table](../vc5/thunk-order.md); `gruntz verify thunk-order --class C`,
-`--candidates`, `--try 'F: declaration'`, `--window`). Original names already
+`--candidates`, `--try 'F: declaration'`, `--words FILE --class C`,
+`--window`). Original names already
 recovered are in `docs/todos/cleanup-proposals/jump-table-names.md`: read it
 before renaming a method. Do not apply renames of virtuals or of members
 repeated across classes outside your files: write `rename:<retail name>`

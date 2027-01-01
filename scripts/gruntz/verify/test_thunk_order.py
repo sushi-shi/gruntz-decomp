@@ -11,6 +11,7 @@ from gruntz.graph.archives import Module, search
 from gruntz.tool import ToolError
 from gruntz.verify import thunk_order as order
 from gruntz.verify import thunk_probe as probe
+from gruntz.verify import thunk_words
 from gruntz.verify.thunk_order import Parts, Survey, Thunk
 
 
@@ -393,6 +394,100 @@ class Tools(unittest.TestCase):
         self.assertTrue(order.gate_findings(Survey(empty, []), good))
 
 
+class Words(unittest.TestCase):
+    """A word list as the name of functions that do not fit."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.list = Path(folder.name) / "words"
+        self.list.write_text("# verbs\nAlpha\nTarget\nOnKey\n\nOnKey\nnot a word\n")
+        self.right = [method(name, "OnKey", "UAEHHJ@Z") for name in CLASSES[:6]]
+        self.pair = [method("CTwo", "GetTarget", "QAEHXZ"),
+                     method("CTwo", "SetTarget", "QAEXH@Z")]
+        self.fine = method("CTwo", "Fine")
+        ours = {n: n.replace("?OnKey@", "?Pressed@") for n in self.right}
+        ours[self.pair[0]] = method("CTwo", "First", "QAEHXZ")
+        ours[self.pair[1]] = method("CTwo", "Second", "QAEXH@Z")
+        self.table, _rvas = world(KNOWN + self.right + self.pair + [self.fine],
+                                  wrong=ours)
+
+    def run_words(self, **options) -> str:
+        return "\n".join(thunk_words.run(self.table, source=str(self.list),
+                                         **options))
+
+    def test_the_list_is_read_once_per_word(self):
+        self.assertEqual(thunk_words.read_words(str(self.list)),
+                         (["Alpha", "Target", "OnKey"], 1))
+
+    def test_a_class_is_searched_where_it_does_not_fit(self):
+        text = self.run_words(owner=CLASSES[0])
+        self.assertIn(self.right[0], text)
+        self.assertIn("now Pressed; 6 of the 6", text)
+        self.assertIn("3 word(s) on 1 function(s): 3 names tried", text)
+        self.assertIn("1 hit(s); unrelated names would give 0.0", text)
+        self.assertNotIn("Alpha", text)
+        self.assertIn("1 line(s) of the list are no identifier", text)
+
+    def test_patterns_make_names_of_words(self):
+        text = self.run_words(owner="CTwo", patterns=["Get{Word}", "Set{Word}"])
+        for name in self.pair:
+            self.assertIn(name, text)
+        self.assertNotIn("Fine", text)
+        self.assertEqual(thunk_words.expand("on_{word}", "Key"), "on_Key")
+        self.assertEqual(thunk_words.expand("Is{Word}", "open"), "IsOpen")
+        for bad in ("GetWord", "Get {Word}", "{Words}"):
+            with self.assertRaises(SystemExit):
+                thunk_words.check_pattern(bad)
+
+    def test_together_a_word_fits_every_slot(self):
+        text = self.run_words(functions=["*::Pressed"], together=True)
+        self.assertIn("OnKey: fits all 6", text)
+        self.assertIn("1 group(s) of 6 functions: 3 names tried", text)
+        text = self.run_words(functions=["CTwo::First=Get{Word}",
+                                         "CTwo::Second=Set{Word}"], together=True)
+        self.assertIn("Target: fits all 2", text)
+        # one wrong slot is enough to refuse a word
+        text = self.run_words(functions=["*::Pressed", "CTwo::First"], together=True)
+        self.assertIn("\n0 hit(s)", text)
+
+    def test_a_class_together_takes_the_overrides_along(self):
+        self.assertIn("OnKey: fits all 6",
+                      self.run_words(owner=CLASSES[2], together=True))
+        self.assertIn("no function out of place has an overload",
+                      self.run_words(owner="CTwo", together=True))
+
+    def test_signatures_vary_with_the_words(self):
+        right = [method(name, "OnKey", "UAEHHJ@Z") for name in CLASSES[:4]]
+        table, _rvas = world(KNOWN + right, wrong={
+            n: method(order.owner(n), "Pressed", "UAEHHH@Z") for n in right})
+        aims = thunk_words.select(table, "*::Pressed")
+        self.assertEqual(thunk_words.search(table, aims, ["OnKey"]).hits, [])
+        found = thunk_words.search(table, aims, ["Alpha", "OnKey"], changes=1)
+        self.assertEqual([hit.word for hit in found.hits], ["OnKey"])
+        self.assertLessEqual(set(right), {n for _t, n in found.hits[0].names})
+
+    def test_the_expected_number_is_the_measured_one(self):
+        aims = [thunk_words.Aim(t) for t in self.table.judged]
+        words = [f"Word{k}" for k in range(3000)]
+        results = [thunk_words.search(self.table, [aim], words) for aim in aims]
+        expected = sum(r.expected for r in results)
+        hits = sum(len(r.hits) for r in results)
+        self.assertLess(abs(hits - expected), 5 * expected ** 0.5)
+        text = thunk_words.verdict(hits, expected, len(words))
+        self.assertIn("chance", text)
+        self.assertIn("words give one chance hit here", text)
+
+    def test_nothing_to_search(self):
+        table, _rvas = world([*KNOWN, self.fine])
+        self.assertIn("nothing to search", thunk_words.run(
+            table, source=str(self.list), owner="CTwo")[0])
+        with self.assertRaises(SystemExit):
+            thunk_words.run(table, source=str(self.list), owner="CNobody")
+        with self.assertRaises(SystemExit):
+            thunk_words.select(table, "CNobody::Gone")
+
+
 class Probe(unittest.TestCase):
     HEADERS = ("class CFwd;\nclass CBase { int a; };\n"
                "class CGrunt : public CBase {\n int m_x; };\n"
@@ -480,7 +575,8 @@ class Externals(unittest.TestCase):
 class CommandLine(unittest.TestCase):
     def test_bad_arguments_are_refused_before_any_work(self):
         for argv in (["--rename", "OLD"], ["--try", "CGrunt::Pick"],
-                     ["--candidates", "nothing"]):
+                     ["--candidates", "nothing"], ["--words", "list"],
+                     ["--together", "--class", "CGrunt"], ["--signatures"]):
             with contextlib.redirect_stderr(io.StringIO()), \
                     self.assertRaises(SystemExit):
                 order.main(argv)

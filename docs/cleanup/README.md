@@ -227,6 +227,7 @@ gruntz verify thunk-order --class CPlay                    # what fits already
 gruntz verify thunk-order --candidates 0x8c570=OnKey,KeyDown
 gruntz verify thunk-order --try 'CState::OnKeyDown: virtual int CState::OnKeyDown(int, long)'
 gruntz verify thunk-order --signatures CState::OnKeyDown   # search the types
+gruntz verify thunk-order --words words.txt --class CPlay  # a word list on all that do not fit
 gruntz verify thunk-order --access                         # protected and private members
 gruntz verify thunk-order --rename CMultiMgr=CNetGame    # a class, everywhere
 ```

@@ -84,6 +84,37 @@ finds some: believe a search only where several classes share the member.
 `--try` accepts `public:`, `protected:` and `private:` in front and takes the
 present access otherwise; the class has to be defined in the unit's headers.
 
+### A word list
+
+`--words FILE` (one word a line, `-` for stdin) tries every word as the method
+name of many functions and prints only the names that fit, each with its slot's
+chance and how many functions of the same name and signature fit it too. Class
+and signature stay as they are.
+
+```sh
+# every function of a class (or --unit U) that does not fit
+gruntz verify thunk-order --words words.txt --class CCompConAI
+# names made of a word: {Word} with a capital, {word} as listed
+gruntz verify thunk-order --words words.txt --class CPlay --pattern 'Get{Word}' 'Set{Word}'
+# chosen functions: all overloads of Class::Method, all classes of *::Method
+gruntz verify thunk-order --words words.txt --functions '*::FinalizeStep' --together
+# one word for a pair: each function has its own pattern
+gruntz verify thunk-order --words words.txt --together --functions 'CPlay::GetA=Get{Word}' 'CPlay::SetA=Set{Word}'
+# other result and parameter types, constness and access as well
+gruntz verify thunk-order --words words.txt --functions CPlay::Foo --signatures [--changes N]
+```
+
+With `--together` a word has to fit all `--functions` at once. With `--class`
+or `--unit` the groups are each function that does not fit with its overloads
+and, when it is virtual, its overrides; functions that stand alone are left
+out. Functions of one signature vary it together.
+
+The last lines compare the number of hits with the number unrelated names
+would give. A class of forty functions yields a chance hit for every five
+words, so a long list means something only for slots asked together. Names
+that differ in their last letters fall close to each other: under
+`--signatures` hits come in clusters, and a cluster counts as one.
+
 ## The segment report
 
 `--segments` is a report, not a gate: it exits 0 and writes nothing unless

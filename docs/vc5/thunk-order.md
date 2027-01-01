@@ -84,7 +84,8 @@ included, for a possible table size.
 - **Word lists work on families.** With four or more overrides a search over
   hundreds of thousands of names gives the original and nothing else, so a
   method's lost name can be found if its words can be guessed
-  (`--signatures F --names FILE`). A name whose letters lead the hash to the
+  ([`--words`](../tooling/image-diff.md#a-word-list), or `--signatures F
+  --names FILE` for one family). A name whose letters lead the hash to the
   same state fits everywhere too (`Exit` for `Init`): the meaning decides.
 
 ## Not judged

@@ -33,6 +33,11 @@ the toolchain's own libraries define under the same decorated name.
                                                the unit's own headers
     gruntz verify thunk-order --signatures F   which other result, parameter
                                                types, constness or access fit
+    gruntz verify thunk-order --words FILE --class C
+                                               try each word of a list as the name
+                                               of each function of C that does not
+                                               fit; prints the hits and how many
+                                               chance would give (thunk_words.py)
     gruntz verify thunk-order --access         classes whose functions fit as
                                                protected or private members
     gruntz verify thunk-order --rename OLD=NEW how many functions whose names
@@ -1134,12 +1139,31 @@ def main(argv=None) -> int:
                     action="append", default=[],
                     help="compile a declaration and judge its decorated name")
     ap.add_argument("--signatures", metavar="F", action="append", default=[],
+                    nargs="?", const="",
                     help="try the signature with other result and parameter "
                          "types, constness and access, on every function that "
-                         "shares it")
+                         "shares it; with --words and no F, vary the signatures "
+                         "of the searched functions as well")
     ap.add_argument("--changes", type=int, metavar="N",
                     help="with --signatures: types changed at once (default 2, "
-                         "1 with --names)")
+                         "1 with --names or --words)")
+    ap.add_argument("--words", metavar="FILE",
+                    help="try every word of a list (one a line, - for stdin) as "
+                         "the name of every function of --class or --unit that "
+                         "does not fit, or of the --functions; prints only the "
+                         "hits and the number chance would give")
+    ap.add_argument("--functions", metavar="F", nargs="+", default=[],
+                    help="with --words: these functions, whether or not they fit. "
+                         "Class::Method takes every overload, *::Method every "
+                         "class; F=PATTERN gives one function a pattern of its own")
+    ap.add_argument("--pattern", metavar="P", nargs="+", default=[],
+                    help="with --words: names made of a word, as 'Get{Word}' "
+                         "'Set{Word}' (first letter capital) or 'on_{word}' (as "
+                         "listed)")
+    ap.add_argument("--together", action="store_true",
+                    help="with --words: a word has to fit all of the --functions "
+                         "at once; with --class or --unit, a function and its "
+                         "overloads and overrides")
     ap.add_argument("--names", metavar="FILE", type=Path,
                     help="with --signatures: also try every identifier of a "
                          "text file as the method's name. Only a name that "
@@ -1176,6 +1200,12 @@ def main(argv=None) -> int:
     tries = [re.split(r"(?<!:):(?!:)", spec, maxsplit=1) for spec in a.declarations]
     if any(len(one) != 2 or not all(map(str.strip, one)) for one in tries):
         ap.error("--try wants 'FUNCTION: declaration'")
+    if a.words is None and (a.functions or a.pattern or a.together):
+        ap.error("--functions, --pattern and --together belong to --words")
+    if a.words is not None and not (unit or a.owner or a.functions):
+        ap.error("--words wants --class C, --unit U or --functions F")
+    if a.words is None and "" in a.signatures:
+        ap.error("--signatures wants a function")
 
     found = survey()
     table, out = found.table, []
@@ -1186,6 +1216,13 @@ def main(argv=None) -> int:
         if a.tsv is not None:
             count = link_externals.write_tsv(a.tsv, rows)
             print(f"thunk-order: wrote {count} row(s) to {a.tsv}", file=sys.stderr)
+        return 0
+    if a.words is not None:
+        from gruntz.verify import thunk_words
+        print("\n".join(thunk_words.run(
+            table, source=a.words, owner=a.owner or "", unit=unit or "",
+            functions=a.functions, patterns=a.pattern, together=a.together,
+            changes=(1 if a.changes is None else a.changes) if a.signatures else 0)))
         return 0
     asked = bool(unit or a.owner or a.window or wanted or renames or tries
                  or a.signatures or a.access)
