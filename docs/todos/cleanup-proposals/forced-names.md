@@ -5,14 +5,14 @@ with its parameters, and reads as the other names of the game do. The names were
 guessed function by function in order of plausibility, not taken from a
 generator. All of them are `inferred` unless the clue says more than the slot.
 
-**How many are wrong.** Expect some 5 to 15 of the 98 function names to be wrong.
-The same lists were put on 40 foreign slots each: of the hits that come as early
-in their list as the ones taken here, one in five to one in ten is there by
-chance. The order inside a bucket (below) agreed: it went against seven names,
-which are taken back, and a wrong name stands on the right side as often as on
-the wrong one. None of the 98 is proven. In the review lists each is `inferred`,
-with its slot and its clue (`forced-names.tsv`). Take a second fact over the slot
-wherever one turns up.
+**How many are wrong.** Expect some 10 to 25 of the 98 function names to be
+wrong. Two measures say so. The same lists were put on 40 foreign slots each: of
+the hits that come as early in their list as the ones taken here, one in five to
+one in ten is there by chance. And the order inside the buckets (`gruntz verify
+thunk-order --pairs`) went against seven of the 105 names tried, which are taken
+back; it finds only about one wrong name in five (86 of 400 random names that
+fit). None of the 98 is proven. In the review lists each is `inferred`, with its
+slot and its clue. Take a second fact over the slot wherever one turns up.
 
 ## Adopted: functions
 

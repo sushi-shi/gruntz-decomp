@@ -12,6 +12,7 @@ from gruntz.graph.archives import Module, search
 from gruntz.tool import ToolError
 from gruntz.verify import thunk_bounds as narrow
 from gruntz.verify import thunk_order as order
+from gruntz.verify import thunk_pairs
 from gruntz.verify import thunk_probe as probe
 from gruntz.verify import thunk_words
 from gruntz.verify.thunk_order import Parts, Survey, Thunk
@@ -417,6 +418,58 @@ class FittingBounds(unittest.TestCase):
         self.assertEqual(found[ours[right[0]]], "still a name of ours: Invented")
         self.assertIn("no type of ours", found[ours[right[1]]])
         self.assertIn("shared with an overload", found[ours[right[3]]])
+
+
+class Pairs(unittest.TestCase):
+    """The order inside the buckets, which each name's own slot does not show."""
+
+    def setUp(self):
+        # the linker meets the destructors first, then the methods as listed
+        self.methods = [method(f"COwn{k}") for k in range(900)]
+        self.met = {name: k for k, name in enumerate([*KNOWN, *self.methods])}
+        names = sorted([*KNOWN, *self.methods], key=lambda name: (
+            order.bucket(order.symbol_hash(name), 2000), -self.met[name]))
+        self.rvas = {name: 0x10000 + 0x100 * k for k, name in enumerate(names)}
+        self.jumps = [(0x1005 + 5 * k, self.rvas[n]) for k, n in enumerate(names)]
+
+    def table(self, wrong=None):
+        functions = {rva: ((wrong or {}).get(name, name), "probe")
+                     for name, rva in self.rvas.items()}
+        table = order.build(self.jumps, functions, set(CLASSES), set())
+        # one size: a name near the end can fall in another bucket under others
+        table.sizes = [2000]
+        met = {(wrong or {}).get(name, name): at for name, at in self.met.items()}
+        return table, met
+
+    def test_the_right_names_contradict_nothing(self):
+        table, met = self.table()
+        self.assertEqual(thunk_pairs.pairs(table, met), [])
+
+    def test_the_growth_is_counted_over_names_that_are_wrong(self):
+        self.assertEqual(thunk_pairs.grown([5, 3, 4, 1, 9, 9]), [0, 0, 1, 1, 2, 2])
+
+    def test_a_wrong_name_that_fits_its_slot_is_found(self):
+        table, met = self.table()
+        caught = missed = 0
+        for thunk in table.judged[::30]:
+            for k in range(4000):
+                name = method(f"CWrong{k}")
+                if not table.judge(thunk.index, name).fits:
+                    continue
+                wrong = thunk_pairs.pairs(table, met, {thunk.index: name})
+                caught += bool(wrong)
+                missed += not wrong
+                # a contradiction always involves the name that is wrong
+                self.assertTrue(all(thunk in pair[:2] for pair in wrong))
+                break
+        self.assertGreater(caught, missed)
+
+    def test_the_name_in_most_pairs_leads(self):
+        table, met = self.table()
+        a, b, c = table.judged[:3]
+        wrong = [thunk_pairs.Pair(a, b, 1), thunk_pairs.Pair(b, c, 1)]
+        self.assertEqual([t for t, _against in thunk_pairs.by_name(wrong)], [b, a, c])
+        self.assertIn("2 pairs", thunk_pairs.count_line(wrong))
 
 
 class Tools(unittest.TestCase):

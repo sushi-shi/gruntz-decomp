@@ -76,6 +76,28 @@ gruntz verify thunk-order --bounds fitting --words words.txt --class CPlay
   with each other the suspect is. It also lists the names reviewed as proven
   that are out of place, with the type of the signature that is still ours.
 
+### Names that exclude each other
+
+Inside a bucket the name the linker met last comes first. So where a jump's
+function was met later than the one of the jump in front of it, the bucket has
+grown between the two, whatever they are called, and the jumps between two names
+say how far apart their buckets are at least. `--pairs` lists every two names
+that each fit and stand too close, or the wrong way round:
+
+```sh
+gruntz verify thunk-order --pairs                         # the name in most pairs first
+gruntz verify thunk-order --pairs --class CMultiStartDlg
+gruntz verify thunk-order --pairs --candidates 0xd9240=StartWarning
+```
+
+- One of the two names is wrong: the one that stands in several pairs, or
+  against a proven name. Run it on each candidate before adopting it. A name
+  without a pair is not confirmed: of 400 random names that fit the narrow slot
+  of a function, 86 showed one.
+- The order is the one in which our own link meets the names (`gruntz link`
+  first). Where the original's objects mentioned a symbol in another order, a
+  pair of right names can show; a few proven names do.
+
 ### Other names
 
 To test another name for one function, given as its rva, its decorated name or

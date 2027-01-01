@@ -108,7 +108,9 @@ static and never have a jump.
 
 - The order inside one bucket also needs the order in which the original
   objects mentioned names, so a name that shares a proven name's bucket is
-  taken as fitting and marked.
+  taken as fitting and marked. Our own link's order is nearly the original's,
+  and `--pairs` reads the table with it
+  ([contradictions](../tooling/image-diff.md#names-that-exclude-each-other)).
 - The table says nothing about names that leave the decorated name alone:
   parameter names, locals, fields, macros.
 - A function whose name cannot be found keeps its semantic name. The table is

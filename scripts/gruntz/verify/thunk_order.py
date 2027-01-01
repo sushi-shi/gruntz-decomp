@@ -46,6 +46,11 @@ the toolchain's own libraries define under the same decorated name.
     gruntz verify thunk-order --rename OLD=NEW how many functions whose names
                                                mention identifier OLD fit
                                                before and after the rename
+    gruntz verify thunk-order --pairs          two names that each fit and cannot
+                                               both be right, by the order inside
+                                               the buckets (thunk_pairs.py); with
+                                               --unit, --class or --candidates,
+                                               the pairs of those names
     gruntz verify thunk-order --externals      our external symbols by kind,
                                                against retail's number of them
     gruntz verify thunk-order --tsv PATH       one row per function
@@ -809,8 +814,10 @@ def own_link(objs_dir: Path | None = None, archives_dir: Path | None = None
         (p.stem for p in line.cmdline), objs_dir).values()))
 
 
-def prove(exe: Path | None = None, objs_dir: Path | None = None) -> Proof:
-    """Replay our own link and compare its jump table."""
+def prove(exe: Path | None = None, objs_dir: Path | None = None,
+          own: OwnLink | None = None) -> Proof:
+    """Replay our own link (or take the replayed `own`) and compare its jump
+    table."""
     from gruntz import graph
     from gruntz.core.paths import REPO
     from gruntz.core.pe import Pe
@@ -826,7 +833,7 @@ def prove(exe: Path | None = None, objs_dir: Path | None = None) -> Proof:
     if any(p.stat().st_mtime > exe.stat().st_mtime
            for p in link.collect_objs(objs_dir)):
         return refuse("the candidate is older than the objects: run `gruntz link`")
-    own = own_link(objs_dir, exe.with_suffix(".archives"))
+    own = own or own_link(objs_dir, exe.with_suffix(".archives"))
     return compare_own(own.state.externals, own.defined,
                        [target for _stub, target in jumps(Pe(exe))],
                        link_tier.parse_map(mapfile))
@@ -1296,6 +1303,11 @@ def main(argv=None) -> int:
                     help="list the classes whose functions fit as protected or "
                          "private members more often than chance allows; with "
                          "--class, that class only")
+    ap.add_argument("--pairs", action="store_true",
+                    help="list our names that fit their slots and contradict "
+                         "another name by the order inside the buckets, the one "
+                         "in most pairs first. With --candidates the first name "
+                         "given for each function stands in its slot")
     ap.add_argument("--rename", metavar="OLD=NEW", action="append", default=[],
                     help="judge every function that mentions an identifier, "
                          "before and after renaming it")
@@ -1351,8 +1363,20 @@ def main(argv=None) -> int:
             changes=(1 if a.changes is None else a.changes) if a.signatures else 0)))
         return 0
     asked = bool(unit or a.owner or a.window or wanted or renames or tries
-                 or a.signatures or a.access)
-    proof_ = prove() if a.gate or not (asked or a.no_proof) else None
+                 or a.signatures or a.access or a.pairs)
+    own = own_link() if a.gate or a.pairs or not (asked or a.no_proof) else None
+    proof_ = prove(own=own) if a.gate or not (asked or a.no_proof) else None
+    if a.pairs:
+        from gruntz.verify import thunk_pairs
+        instead = {thunk.index: respell(thunk.name, names[0])
+                   for spec, names in wanted.items()
+                   for thunk in [_one(table, spec)]}
+        print("\n".join(thunk_pairs.lines(
+            table, thunk_pairs.met_order(own),
+            lambda thunk: (not unit or thunk.unit == unit)
+            and (not a.owner or owner(thunk.name) == a.owner)
+            and (not instead or thunk.index in instead), instead)))
+        return 0
     if unit:
         out += listing(found, unit, lambda _name, owned: owned == unit)
     if a.access:
@@ -1387,6 +1411,10 @@ def main(argv=None) -> int:
         out += rename_lines(table, old, new)
     if not asked:
         out += summary(found, proof_, a.top or None)
+        if own is not None:
+            from gruntz.verify import thunk_pairs
+            wrong = thunk_pairs.pairs(table, thunk_pairs.met_order(own))
+            out += ["", thunk_pairs.count_line(wrong)]
     print("\n".join(out))
     if a.tsv is not None:
         count = write_tsv(a.tsv, found)
