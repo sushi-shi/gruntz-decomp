@@ -608,332 +608,300 @@ i32 CGrunt::MoveTo(
     i32 clearEndpointFlags,
     i32 extraPassableMask
 ) {
-    Coord* tail;
-    Coord lastTile, targetTile;
-    i32 passableMask, cnt, headFlags, lastFlags, hit;
-    i32 reinit;
-    i32 nudged;
-    RockNeighborMask free4;
-    i32 step, acc, err, walkX, walkY, blocked;
-    i32 saved[3][3];
-    i32 sx, sy;
-    bool eq;
-
     m_pendingTrigger = false;
-    eq = GetAnimationActName() != "D";
-    if (!eq && pxX == m_entrancePx.m_x && pxY == m_entrancePx.m_y) {
-        goto commitPhase;
-    }
+    if (GetAnimationActName() != "D" || pxX != m_entrancePx.m_x || pxY != m_entrancePx.m_y) {
+        RecycleCoords();
 
-    this->RecycleCoords();
-    lastTile = ScreenTile(LastTilePx());
-    targetTile.Set(pxX, pxY);
-    ScreenTile(&targetTile);
-    if (blockedMask == -1) {
-        blockedMask = m_arrivalFlags;
-    }
-    m_arrivalTargetPx.Set(pxX, pxY);
-    passableMask = extraPassableMask | m_passableMask;
-    if (g_gameReg->GetMapMgr()->FindPathWithEndpointOverrides(
-            lastTile.m_x,
-            lastTile.m_y,
-            targetTile.m_x,
-            targetTile.m_y,
-            GetCoordList(),
-            clearEndpointFlags,
-            blockedMask,
-            passableMask
-        )
-        != 0) {
-        if (!CoordsEmpty()) {
-            RecycleHeadCoord();
+        Coord start = ScreenTile(LastTilePx());
+        Coord goal;
+        goal.Set(pxX, pxY);
+        ScreenTile(&goal);
+        if (blockedMask == -1) {
+            blockedMask = m_arrivalFlags;
         }
-    pathGate:
-        reinit = 1;
-        cnt = CoordCount();
-        if (cnt == 0) {
-            goto commitEntrance;
-        }
-        tail = GetHeadCoord();
-        headFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tail->m_x, tail->m_y);
-        lastFlags = g_gameReg->GetMapMgr()->CellFlagsAt(lastTile.m_x, lastTile.m_y);
-        if ((lastFlags & IDX(CELL_FLAG_ARROW)) != 0) {
-            goto commitEntrance;
-        }
-        if ((headFlags & BRICKZ_CELL_OCCUPIED) == 0) {
-            hit = headFlags & blockedMask;
-            if ((hit & BRICKZ_CELL_OCCUPIED) == 0) {
-                if (hit == 0) {
-                    goto commitEntrance;
-                }
-                if ((headFlags & passableMask) != 0) {
-                    goto commitEntrance;
-                }
-            }
-        }
-        if (cnt == 1 && m_arrivalPending == false) {
-
-            SetEntrancePos(1, 1);
-            if (m_object->m_screenX == m_lastTilePx.m_x
-                && m_lastTilePx.m_y == m_object->m_screenY) {
-                FaceTowardTile(targetTile.m_x, targetTile.m_y);
-            }
-            return 0;
-        }
-        if (m_aiType == AI_BATTLEZ_PATH) {
-            reinit = 0;
-            goto commitEntrance;
-        }
-        {
-
-            CPtrList probe(10);
-            if (g_gameReg->GetMapMgr()->FindPathWithEndpointOverrides(
-                    lastTile.m_x,
-                    lastTile.m_y,
-                    targetTile.m_x,
-                    targetTile.m_y,
-                    &probe,
-                    clearEndpointFlags,
-                    blockedMask | BRICKZ_CELL_OCCUPIED,
-                    passableMask
-                ) != 0
-                && !probe.IsEmpty()) {
-                if (probe.GetCount() <= cnt + 3) {
-                    g_coordPool.Push(probe.RemoveHead());
-                    this->RecycleCoords();
-                    AppendCoords(probe);
-                } else {
-                    RecycleCoordList(probe);
-                }
-                probe.RemoveAll();
-            }
-        }
-    commitEntrance:
-        m_entrancePx.Set(pxX, pxY);
-        if (reinit != 0) {
-            SetMoving();
-        }
-    commitPhase:
-        m_arrivalAction = arrivalAction;
-        return 1;
-    }
-
-    nudged = 0;
-
-    CMapMgr* grid = g_gameReg->GetMapMgr();
-    if (grid->CellTypeAt(targetTile.m_x, targetTile.m_y) != TILEKIND_GIANT_ROCK) {
-        goto nudgeDone;
-    }
-    free4 = (grid->CellTypeAt(targetTile.m_x, targetTile.m_y + 1) == TILEKIND_GIANT_ROCK)
-                ? ROCKADJ_BELOW
-                : ROCKADJ_NONE;
-    free4 |= (grid->CellTypeAt(targetTile.m_x, targetTile.m_y - 1) == TILEKIND_GIANT_ROCK)
-                 ? ROCKADJ_ABOVE
-                 : ROCKADJ_NONE;
-    free4 |= (grid->CellTypeAt(targetTile.m_x + 1, targetTile.m_y) == TILEKIND_GIANT_ROCK)
-                 ? ROCKADJ_RIGHT
-                 : ROCKADJ_NONE;
-    free4 |= (grid->CellTypeAt(targetTile.m_x - 1, targetTile.m_y) == TILEKIND_GIANT_ROCK)
-                 ? ROCKADJ_LEFT
-                 : ROCKADJ_NONE;
-    switch (free4) {
-        case ROCKADJ_RIGHT | ROCKADJ_BELOW:
-            targetTile.m_x++;
-            targetTile.m_y++;
-            break;
-        case ROCKADJ_RIGHT | ROCKADJ_ABOVE:
-            targetTile.m_x++;
-            targetTile.m_y--;
-            break;
-        case ROCKADJ_RIGHT | ROCKADJ_ABOVE | ROCKADJ_BELOW:
-            targetTile.m_x++;
-            break;
-        case ROCKADJ_LEFT | ROCKADJ_BELOW:
-            targetTile.m_x--;
-            targetTile.m_y++;
-            break;
-        case ROCKADJ_LEFT | ROCKADJ_ABOVE:
-            targetTile.m_x--;
-            targetTile.m_y--;
-            break;
-        case ROCKADJ_LEFT | ROCKADJ_ABOVE | ROCKADJ_BELOW:
-            targetTile.m_x--;
-            break;
-        case ROCKADJ_LEFT | ROCKADJ_RIGHT | ROCKADJ_BELOW:
-            targetTile.m_y++;
-            break;
-        case ROCKADJ_LEFT | ROCKADJ_RIGHT | ROCKADJ_ABOVE:
-            targetTile.m_y--;
-            break;
-        default:
-            break;
-    }
-
-    for (sy = targetTile.m_y - 1; sy < targetTile.m_y + 2; sy++) {
-        for (sx = targetTile.m_x - 1; sx < targetTile.m_x + 2; sx++) {
-            saved[sx - targetTile.m_x + 1][sy - targetTile.m_y + 1] =
-                grid->CellFlagsAtUnchecked(sx, sy);
-            grid->CellFlagsAtUnchecked(sx, sy) = 0;
-        }
-    }
-    grid = g_gameReg->GetMapMgr();
-    if (grid->FindPathWithEndpointOverrides(
-            lastTile.m_x,
-            lastTile.m_y,
-            targetTile.m_x,
-            targetTile.m_y,
-            GetCoordList(),
-            clearEndpointFlags,
-            blockedMask,
-            passableMask
-        ) != 0
-        && !CoordsEmpty()) {
-        RecycleHeadCoord();
-        if (!CoordsEmpty()) {
-            g_coordPool.Push(RemoveTailCoord());
+        m_arrivalTargetPx.Set(pxX, pxY);
+        i32 passableMask = extraPassableMask | m_passableMask;
+        b32 startWalking;
+        i32 stepCount;
+        if (g_gameReg->GetMapMgr()->FindPathWithEndpointOverrides(
+                start.m_x,
+                start.m_y,
+                goal.m_x,
+                goal.m_y,
+                GetCoordList(),
+                clearEndpointFlags,
+                blockedMask,
+                passableMask
+            )
+            != 0) {
             if (!CoordsEmpty()) {
-                nudged = 1;
-                tail = GetTailCoord();
-                pxX = tail->m_x * TILE_SIZE_PX + TILE_HALF_PX;
-                pxY = tail->m_y * TILE_SIZE_PX + TILE_HALF_PX;
+                RecycleHeadCoord();
             }
-        }
-    }
-    for (sy = targetTile.m_y - 1; sy < targetTile.m_y + 2; sy++) {
-        for (sx = targetTile.m_x - 1; sx < targetTile.m_x + 2; sx++) {
-            grid->CellFlagsAtUnchecked(sx, sy) =
-                saved[sx - targetTile.m_x + 1][sy - targetTile.m_y + 1];
-        }
-    }
-    if (0 != nudged) {
-        if (CoordCount() == 1 && arrivalAction == IDX(PICKUP_BOOMERANG)
-            && m_activePickupType == PICKUP_GAUNTLETZ) {
-            m_triggerMgr->UseTool(m_playerIndex, m_unitIndex, pxX, pxY);
+        walk:
+            startWalking = true;
+            stepCount = CoordCount();
+            if (stepCount != 0) {
+                Coord* step = GetHeadCoord();
+                i32 stepFlags = g_gameReg->GetMapMgr()->CellFlagsAt(step->m_x, step->m_y);
+                i32 startFlags = g_gameReg->GetMapMgr()->CellFlagsAt(start.m_x, start.m_y);
+                if (!(startFlags & IDX(CELL_FLAG_ARROW))
+                    && ((stepFlags & BRICKZ_CELL_OCCUPIED)
+                        || !CanEnterCell(stepFlags, blockedMask, passableMask))) {
+                    if (stepCount == 1 && m_arrivalPending == false) {
+                        SetEntrancePos(1, 1);
+                        if (IsGruntAtSavedScreenPos(this)) {
+                            FaceTowardTile(goal.m_x, goal.m_y);
+                        }
+                        return 0;
+                    }
+                    if (m_aiType == AI_BATTLEZ_PATH) {
+                        startWalking = false;
+                    } else {
+                        CPtrList detour(10);
+                        if (g_gameReg->GetMapMgr()->FindPathWithEndpointOverrides(
+                                start.m_x,
+                                start.m_y,
+                                goal.m_x,
+                                goal.m_y,
+                                &detour,
+                                clearEndpointFlags,
+                                blockedMask | BRICKZ_CELL_OCCUPIED,
+                                passableMask
+                            ) != 0
+                            && !detour.IsEmpty()) {
+                            if (detour.GetCount() <= stepCount + 3) {
+                                g_coordPool.Push(detour.RemoveHead());
+                                RecycleCoords();
+                                AppendCoords(detour);
+                            } else {
+                                RecycleCoordList(detour);
+                            }
+                            detour.RemoveAll();
+                        }
+                    }
+                }
+            }
+            m_entrancePx.Set(pxX, pxY);
+            if (startWalking != false) {
+                SetMoving();
+            }
+        } else {
+            b32 rerouted = false;
+            CMapMgr* map = g_gameReg->GetMapMgr();
+            if (map->CellTypeAt(goal.m_x, goal.m_y) == TILEKIND_GIANT_ROCK) {
+                RockNeighborMask rocks =
+                    (map->CellTypeAt(goal.m_x, goal.m_y + 1) == TILEKIND_GIANT_ROCK) ? ROCKADJ_BELOW
+                                                                                     : ROCKADJ_NONE;
+                rocks |= (map->CellTypeAt(goal.m_x, goal.m_y - 1) == TILEKIND_GIANT_ROCK)
+                             ? ROCKADJ_ABOVE
+                             : ROCKADJ_NONE;
+                rocks |= (map->CellTypeAt(goal.m_x + 1, goal.m_y) == TILEKIND_GIANT_ROCK)
+                             ? ROCKADJ_RIGHT
+                             : ROCKADJ_NONE;
+                rocks |= (map->CellTypeAt(goal.m_x - 1, goal.m_y) == TILEKIND_GIANT_ROCK)
+                             ? ROCKADJ_LEFT
+                             : ROCKADJ_NONE;
+                switch (rocks) {
+                    case ROCKADJ_RIGHT | ROCKADJ_BELOW:
+                        goal.m_x++;
+                        goal.m_y++;
+                        break;
+                    case ROCKADJ_RIGHT | ROCKADJ_ABOVE:
+                        goal.m_x++;
+                        goal.m_y--;
+                        break;
+                    case ROCKADJ_RIGHT | ROCKADJ_ABOVE | ROCKADJ_BELOW:
+                        goal.m_x++;
+                        break;
+                    case ROCKADJ_LEFT | ROCKADJ_BELOW:
+                        goal.m_x--;
+                        goal.m_y++;
+                        break;
+                    case ROCKADJ_LEFT | ROCKADJ_ABOVE:
+                        goal.m_x--;
+                        goal.m_y--;
+                        break;
+                    case ROCKADJ_LEFT | ROCKADJ_ABOVE | ROCKADJ_BELOW:
+                        goal.m_x--;
+                        break;
+                    case ROCKADJ_LEFT | ROCKADJ_RIGHT | ROCKADJ_BELOW:
+                        goal.m_y++;
+                        break;
+                    case ROCKADJ_LEFT | ROCKADJ_RIGHT | ROCKADJ_ABOVE:
+                        goal.m_y--;
+                        break;
+                    default:
+                        break;
+                }
+
+                i32 savedFlags[3][3];
+                i32 x, y;
+                for (y = goal.m_y - 1; y < goal.m_y + 2; y++) {
+                    for (x = goal.m_x - 1; x < goal.m_x + 2; x++) {
+                        savedFlags[x - goal.m_x + 1][y - goal.m_y + 1] =
+                            map->CellFlagsAtUnchecked(x, y);
+                        map->CellFlagsAtUnchecked(x, y) = 0;
+                    }
+                }
+                if (g_gameReg->GetMapMgr()->FindPathWithEndpointOverrides(
+                        start.m_x,
+                        start.m_y,
+                        goal.m_x,
+                        goal.m_y,
+                        GetCoordList(),
+                        clearEndpointFlags,
+                        blockedMask,
+                        passableMask
+                    ) != 0
+                    && !CoordsEmpty()) {
+                    RecycleHeadCoord();
+                    if (!CoordsEmpty()) {
+                        g_coordPool.Push(RemoveTailCoord());
+                        if (!CoordsEmpty()) {
+                            rerouted = true;
+                            Coord* tail = GetTailCoord();
+                            pxX = tail->m_x * TILE_SIZE_PX + TILE_HALF_PX;
+                            pxY = tail->m_y * TILE_SIZE_PX + TILE_HALF_PX;
+                        }
+                    }
+                }
+                for (y = goal.m_y - 1; y < goal.m_y + 2; y++) {
+                    for (x = goal.m_x - 1; x < goal.m_x + 2; x++) {
+                        map->CellFlagsAtUnchecked(x, y) =
+                            savedFlags[x - goal.m_x + 1][y - goal.m_y + 1];
+                    }
+                }
+                if (rerouted != false && CoordCount() == 1
+                    && arrivalAction == ARRIVAL_ACTION_USE_TOOL
+                    && m_activePickupType == PICKUP_GAUNTLETZ) {
+                    m_triggerMgr->UseTool(m_playerIndex, m_unitIndex, pxX, pxY);
+                    SetEntrancePos(1, 1);
+                    return 1;
+                }
+                m_arrivalTargetPx.Set(pxX, pxY);
+            }
+
+            if (rerouted != false) {
+                goto walk;
+            }
+            if (m_aiType != AI_NONE) {
+                SetEntrancePos(1, 1);
+                return 0;
+            }
+            if (start != goal) {
+                b32 blocked = false;
+                i32 walkX = goal.m_x;
+                i32 walkY = goal.m_y;
+                i32 tileX, tileY, slope, position;
+                map = g_gameReg->GetMapMgr();
+                if (abs(goal.m_x - start.m_x) > abs(goal.m_y - start.m_y)) {
+                    slope = ((goal.m_y - start.m_y) << 16) / abs(goal.m_x - start.m_x);
+                    position = start.m_y << 16;
+                    tileX = start.m_x;
+                    if (goal.m_x - start.m_x > 0) {
+                        while (blocked == false) {
+                            tileY = position >> 16;
+                            i32 cellFlags = map->CellFlagsAt(tileX, tileY);
+                            if ((cellFlags & blockedMask) != 0
+                                && (cellFlags & m_passableMask) == 0) {
+                                blocked = true;
+                            } else {
+                                walkX = tileX;
+                                walkY = tileY;
+                            }
+                            position += slope;
+                            tileX++;
+                        }
+                    } else {
+                        while (blocked == false) {
+                            tileY = position >> 16;
+                            i32 cellFlags = map->CellFlagsAt(tileX, tileY);
+                            if ((cellFlags & blockedMask) != 0
+                                && (cellFlags & m_passableMask) == 0) {
+                                blocked = true;
+                            } else {
+                                walkX = tileX;
+                                walkY = tileY;
+                            }
+                            position += slope;
+                            tileX--;
+                        }
+                    }
+                } else {
+                    slope = ((goal.m_x - start.m_x) << 16) / abs(goal.m_y - start.m_y);
+                    position = start.m_x << 16;
+                    tileY = start.m_y;
+                    if (goal.m_y - start.m_y > 0) {
+                        while (blocked == false) {
+                            tileX = position >> 16;
+                            i32 cellFlags = map->CellFlagsAt(tileX, tileY);
+                            if ((cellFlags & blockedMask) != 0
+                                && (cellFlags & m_passableMask) == 0) {
+                                blocked = true;
+                            } else {
+                                walkX = tileX;
+                                walkY = tileY;
+                            }
+                            position += slope;
+                            tileY++;
+                        }
+                    } else {
+                        while (blocked == false) {
+                            tileX = position >> 16;
+                            i32 cellFlags = map->CellFlagsAt(tileX, tileY);
+                            if ((cellFlags & blockedMask) != 0
+                                && (cellFlags & m_passableMask) == 0) {
+                                blocked = true;
+                            } else {
+                                walkX = tileX;
+                                walkY = tileY;
+                            }
+                            position += slope;
+                            tileY--;
+                        }
+                    }
+                }
+                if (walkX != start.m_x || walkY != start.m_y) {
+                    pxX = walkX * TILE_SIZE_PX + TILE_HALF_PX;
+                    pxY = walkY * TILE_SIZE_PX + TILE_HALF_PX;
+                    clearEndpointFlags = 1;
+                    if (g_gameReg->GetMapMgr()->FindPathWithEndpointOverrides(
+                            start.m_x,
+                            start.m_y,
+                            walkX,
+                            walkY,
+                            GetCoordList(),
+                            clearEndpointFlags,
+                            blockedMask,
+                            passableMask
+                        )
+                        != 0) {
+                        if (!CoordsEmpty()) {
+                            RecycleHeadCoord();
+                        }
+                        goto walk;
+                    }
+                    SetEntrancePos(1, 1);
+                    if (IsGruntAtSavedScreenPos(this)) {
+                        FaceTowardTile(walkX, walkY);
+                    }
+                    if (m_arrivalPending == false) {
+                        return 0;
+                    }
+                    m_arrivalAction = arrivalAction;
+                    return arrivalAction != ARRIVAL_ACTION_NONE;
+                }
+            }
             SetEntrancePos(1, 1);
-            return 1;
+            if (m_arrivalPending == false) {
+                return 0;
+            }
+            m_arrivalAction = arrivalAction;
+            return arrivalAction != ARRIVAL_ACTION_NONE;
         }
-    }
-    m_arrivalTargetPx.Set(pxX, pxY);
-nudgeDone:
-    if (nudged != 0) {
-        goto pathGate;
-    }
-    if (AI_NONE != m_aiType) {
-        SetEntrancePos(1, 1);
-        return 0;
-    }
-    if (lastTile == targetTile) {
-        goto reCommit;
-    }
-
-    blocked = 0;
-    walkX = targetTile.m_x;
-    walkY = targetTile.m_y;
-    if (abs(targetTile.m_x - lastTile.m_x) > abs(targetTile.m_y - lastTile.m_y)) {
-        step = ((targetTile.m_y - lastTile.m_y) << 16) / abs(targetTile.m_x - lastTile.m_x);
-        CMapMgr* lineGrid = g_gameReg->GetMapMgr();
-        acc = lastTile.m_y << 16;
-        sx = lastTile.m_x;
-        if (targetTile.m_x - lastTile.m_x > 0) {
-            while (blocked == 0) {
-                sy = acc >> 16;
-                err = lineGrid->CellFlagsAt(sx, sy);
-                if ((blockedMask & err) != 0 && (m_passableMask & err) == 0) {
-                    blocked = 1;
-                } else {
-                    walkX = sx;
-                    walkY = sy;
-                }
-                acc += step;
-                sx++;
-            }
-        } else {
-            while (blocked == 0) {
-                sy = acc >> 16;
-                err = lineGrid->CellFlagsAt(sx, sy);
-                if ((blockedMask & err) != 0 && (m_passableMask & err) == 0) {
-                    blocked = 1;
-                } else {
-                    walkX = sx;
-                    walkY = sy;
-                }
-                acc += step;
-                sx--;
-            }
-        }
-    } else {
-        step = ((targetTile.m_x - lastTile.m_x) << 16) / abs(targetTile.m_y - lastTile.m_y);
-        CMapMgr* lineGrid = g_gameReg->GetMapMgr();
-        acc = lastTile.m_x << 16;
-        sy = lastTile.m_y;
-        if (targetTile.m_y - lastTile.m_y > 0) {
-            while (blocked == 0) {
-                sx = acc >> 16;
-                err = lineGrid->CellFlagsAt(sx, sy);
-                if ((blockedMask & err) != 0 && (m_passableMask & err) == 0) {
-                    blocked = 1;
-                } else {
-                    walkY = sy;
-                    walkX = sx;
-                }
-                acc += step;
-                sy++;
-            }
-        } else {
-            while (blocked == 0) {
-                sx = acc >> 16;
-                err = lineGrid->CellFlagsAt(sx, sy);
-                if ((blockedMask & err) != 0 && (m_passableMask & err) == 0) {
-                    blocked = 1;
-                } else {
-                    walkY = sy;
-                    walkX = sx;
-                }
-                acc += step;
-                sy--;
-            }
-        }
-    }
-    if (walkX != lastTile.m_x || lastTile.m_y != walkY) {
-        goto reProbe;
-    }
-reCommit:
-    SetEntrancePos(1, 1);
-    if (m_arrivalPending == false) {
-        return 0;
     }
     m_arrivalAction = arrivalAction;
-    return arrivalAction != ARRIVAL_ACTION_NONE;
-
-reProbe:
-    pxX = walkX * TILE_SIZE_PX + TILE_HALF_PX;
-    pxY = walkY * TILE_SIZE_PX + TILE_HALF_PX;
-    clearEndpointFlags = 1;
-    if (g_gameReg->GetMapMgr()->FindPathWithEndpointOverrides(
-            lastTile.m_x,
-            lastTile.m_y,
-            walkX,
-            walkY,
-            GetCoordList(),
-            clearEndpointFlags,
-            blockedMask,
-            passableMask
-        )
-        != 0) {
-        if (!CoordsEmpty()) {
-            RecycleHeadCoord();
-        }
-        goto pathGate;
-    }
-    SetEntrancePos(1, 1);
-    if (IsGruntAtSavedScreenPos(this) != 0) {
-        FaceTowardTile(walkX, walkY);
-    }
-    if (m_arrivalPending == false) {
-        return 0;
-    }
-    m_arrivalAction = arrivalAction;
-    return arrivalAction != ARRIVAL_ACTION_NONE;
+    return 1;
 }
 
 RVA(0x0004c170, 0xbe7)
