@@ -18,7 +18,6 @@
 #include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
-#include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMapMgr.h>
@@ -59,17 +58,13 @@ b32 CGrunt::UpdateObjectGuard() {
                 if (atTarget && enemy == NULL) {
                     return true;
                 }
-                if (m_inCombat != false && m_attackQueued == false) {
-                    RESET_GRUNT_COMBAT_STATE(this)
-                }
+                FinishCombat();
                 return true;
             }
             if (atTarget) {
                 return true;
             }
-            if (m_inCombat != false && m_attackQueued == false) {
-                RESET_GRUNT_COMBAT_STATE(this)
-            }
+            FinishCombat();
             return true;
         }
         m_attackQueued = false;
@@ -96,7 +91,7 @@ b32 CGrunt::UpdateObjectGuard() {
                         m_lastTilePx.m_x + 2 * TILE_SIZE_PX,
                         m_lastTilePx.m_y,
                         0,
-                        m_arrivalFlags,
+                        GetArrivalFlags(),
                         1,
                         0
                     );
@@ -105,7 +100,7 @@ b32 CGrunt::UpdateObjectGuard() {
                         m_lastTilePx.m_x,
                         m_lastTilePx.m_y - 2 * TILE_SIZE_PX,
                         0,
-                        m_arrivalFlags,
+                        GetArrivalFlags(),
                         1,
                         0
                     );
@@ -114,7 +109,7 @@ b32 CGrunt::UpdateObjectGuard() {
                         m_lastTilePx.m_x,
                         m_lastTilePx.m_y + 2 * TILE_SIZE_PX,
                         0,
-                        m_arrivalFlags,
+                        GetArrivalFlags(),
                         1,
                         0
                     );
@@ -123,7 +118,7 @@ b32 CGrunt::UpdateObjectGuard() {
                         m_lastTilePx.m_x - 2 * TILE_SIZE_PX,
                         m_lastTilePx.m_y,
                         0,
-                        m_arrivalFlags,
+                        GetArrivalFlags(),
                         1,
                         0
                     );
@@ -147,7 +142,7 @@ b32 CGrunt::UpdateObjectGuard() {
                         target->m_lastTilePx.m_x,
                         target->m_lastTilePx.m_y,
                         0,
-                        m_arrivalFlags,
+                        GetArrivalFlags(),
                         1,
                         0
                     );
@@ -174,7 +169,7 @@ b32 CGrunt::UpdateObjectGuard() {
         case AISTATE_RETURN: {
             i32 postX = m_defenderPx.m_x - TILE_SIZE_PX;
             i32 postY = m_defenderPx.m_y - TILE_SIZE_PX;
-            MoveTo(postX, postY, 0, m_arrivalFlags, 1, 0);
+            MoveTo(postX, postY, 0, GetArrivalFlags(), 1, 0);
             if (m_object->m_screenX == postX && m_object->m_screenY == postY) {
                 m_aiState = AISTATE_SEEK;
                 break;

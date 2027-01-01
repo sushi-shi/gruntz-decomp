@@ -43,33 +43,33 @@ b32 CGrunt::UpdateBombz() {
     CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
     m_defenderPx = m_lastTilePx;
     if (enemy != NULL && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-        if (static_cast<u32>(m_dwell) > 250) {
+        if (static_cast<u32>(GetDwell()) > 250) {
             Coord targetTile = ScreenTile(enemy);
-            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
+            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
                 CDynamic* object = enemy->GetSpriteObject();
                 if (m_triggerMgr
                         ->UseTool(m_playerIndex, m_unitIndex, object->m_screenX, object->m_screenY)
                     == -1) {
-                    m_dwell = 0;
+                    ResetDwell();
                     if (m_blockedVoicePending != false) {
                         PlayVoiceInView(VOICE_ENEMYDETECT);
                         m_blockedVoicePending = false;
-                        m_dwell = 0;
+                        ResetDwell();
                         return true;
                     }
                 }
             }
-            m_dwell = 0;
+            ResetDwell();
         }
         return true;
     }
 
-    if (static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS && m_idleVariantActive == false
-        && m_hasExtent != false && static_cast<u32>(m_dwell) > DWELL_STUCK_RESET_MS) {
+    if (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS && m_idleVariantActive == false
+        && m_hasExtent != false && static_cast<u32>(GetDwell()) > DWELL_STUCK_RESET_MS) {
         if (IsArrivalRerollPending()) {
             CDynamic* object = m_object;
             SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-            MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
+            MoveToTile(destination.m_x, destination.m_y, 0, GetArrivalFlags(), 1, 0);
             i32 routeLength = CoordCount();
             if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
                 SetEntrancePos(1, 1);
@@ -78,7 +78,7 @@ b32 CGrunt::UpdateBombz() {
             ResetArrivalReroll();
         }
         m_blockedVoicePending = true;
-        m_dwell = 0;
+        ResetDwell();
     }
     return true;
 }

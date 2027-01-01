@@ -77,10 +77,10 @@ b32 CGrunt::UpdateGooberz() {
                 if (m_stamina >= STAMINA_FULL) {
                     CGrunt* attacked = TryAttackRememberedTarget(1);
                     if (attacked == NULL && (!atTarget || enemy != NULL)) {
-                        FinishGruntCombat(this);
+                        FinishCombat();
                     }
                 } else if (!atTarget) {
-                    FinishGruntCombat(this);
+                    FinishCombat();
                 }
             }
         } else {
@@ -109,7 +109,7 @@ b32 CGrunt::UpdateGooberz() {
 
     if (enemy == NULL || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         m_blockedVoicePending = false;
-    } else if (IsInCombat() == false) {
+    } else if (m_inCombat == false) {
         if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
             && IsPtInToolAA(
                 enemy->GetSpriteObject()->m_screenX,
@@ -117,12 +117,12 @@ b32 CGrunt::UpdateGooberz() {
             )) {
             ATTACK_GRUNT(enemy);
         }
-        if (IsInCombat() == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
+        if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
             Coord targetTile;
             enemy->GetScreenTile(&targetTile);
             if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
                 if (m_blockedVoicePending != false) {
-                    PLAY_VOICE_IF_VISIBLE(VOICE_ENEMYDETECT);
+                    PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_blockedVoicePending = false;
                 }
                 ResetDwell();

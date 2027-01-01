@@ -64,30 +64,30 @@ b32 CGrunt::UpdateScrollz() {
                 }
                 break;
             }
-            if (enemy != NULL && static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
+            if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
                 if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                     Coord targetTile;
                     enemy->GetScreenTile(&targetTile);
-                    if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
+                    if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
                         SetEntrancePos(1, 1);
                         Coord targetId = {enemy->GetPlayerIndex(), enemy->GetUnitIndex()};
                         m_arrivalCell = targetId;
                         m_aiState = AISTATE_CHASE;
-                        PLAY_VOICE_IF_VISIBLE(VOICE_ENEMYDETECT);
+                        PlayVoiceInView(VOICE_ENEMYDETECT);
                     }
                 }
-                m_dwell = 0;
+                ResetDwell();
                 break;
             }
             if (m_idleVariantActive == false && m_hasExtent != false
-                && static_cast<u32>(m_dwell) > DWELL_STUCK_RESET_MS) {
+                && static_cast<u32>(GetDwell()) > DWELL_STUCK_RESET_MS) {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
                     if (static_cast<u32>(destination.m_x) < g_gameReg->GetMapMgr()->GetWidth()
                         && static_cast<u32>(destination.m_y)
                                < g_gameReg->GetMapMgr()->GetHeight()) {
-                        MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
+                        MoveToTile(destination.m_x, destination.m_y, 0, GetArrivalFlags(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
@@ -96,7 +96,7 @@ b32 CGrunt::UpdateScrollz() {
                 } else {
                     ResetArrivalReroll();
                 }
-                m_dwell = 0;
+                ResetDwell();
             }
             break;
         }

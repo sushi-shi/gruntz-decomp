@@ -69,13 +69,13 @@ b32 CGrunt::UpdateShovelz() {
                 if (atTarget && enemy == NULL) {
                     return true;
                 }
-                FinishGruntCombat(this);
+                FinishCombat();
                 return true;
             }
             if (atTarget) {
                 return true;
             }
-            FinishGruntCombat(this);
+            FinishCombat();
             return true;
         }
         m_attackQueued = false;
@@ -84,7 +84,7 @@ b32 CGrunt::UpdateShovelz() {
 
     if (enemy == NULL || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         m_blockedVoicePending = false;
-    } else if (IsInCombat() == false) {
+    } else if (m_inCombat == false) {
         if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
             && IsPtInToolAA(
                 enemy->GetSpriteObject()->m_screenX,
@@ -94,7 +94,7 @@ b32 CGrunt::UpdateShovelz() {
             ResetDwell();
             return true;
         }
-        if (IsInCombat() == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
+        if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
             Coord targetTile = ScreenTile(enemy);
             if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
                 if (m_blockedVoicePending != false) {
@@ -107,7 +107,7 @@ b32 CGrunt::UpdateShovelz() {
     }
 
     if (CoordsEmpty()) {
-        if ((IsInCombat() == false) & (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS)) {
+        if ((m_inCombat == false) & (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS)) {
             i32 r = GetDefenderRadius();
             CRect area(tileX - r, tileY - r, tileX + r, tileY + r);
             CRect map(0, 0, grid->GetWidth(), grid->GetHeight());

@@ -19,7 +19,6 @@
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
-#include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMapMgr.h>
@@ -89,25 +88,13 @@ b32 CGrunt::UpdateToolThief() {
                     if (atTarget && enemy == NULL) {
                         return true;
                     }
-                    if (m_inCombat == false) {
-                        return true;
-                    }
-                    if (m_attackQueued != false) {
-                        return true;
-                    }
-                    RESET_GRUNT_COMBAT_STATE(this)
+                    FinishCombat();
                     return true;
                 }
                 if (atTarget) {
                     return true;
                 }
-                if (m_inCombat == false) {
-                    return true;
-                }
-                if (m_attackQueued != false) {
-                    return true;
-                }
-                RESET_GRUNT_COMBAT_STATE(this)
+                FinishCombat();
                 return true;
             }
             m_attackQueued = false;
@@ -123,14 +110,14 @@ b32 CGrunt::UpdateToolThief() {
                 )) {
                 ATTACK_GRUNT(enemy);
             }
-            if (static_cast<u32>(m_dwell) > DWELL_REPATH_MS) {
+            if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
                 Coord targetTile = ScreenTile(enemy);
-                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
+                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
                     if (m_blockedVoicePending != false) {
-                        PLAY_VOICE_IF_VISIBLE(VOICE_ENEMYDETECT);
+                        PlayVoiceInView(VOICE_ENEMYDETECT);
                         m_blockedVoicePending = false;
                     }
-                    m_dwell = 0;
+                    ResetDwell();
                 }
             }
         } else {
@@ -173,16 +160,16 @@ b32 CGrunt::UpdateToolThief() {
             if (bestUnit != -1) {
                 m_arrivalCell.m_x = bestUnit;
                 Coord targetTile = ScreenTile(g_gameReg->GetGruntMgr()->UnitAt(0, bestUnit));
-                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
+                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                 }
             }
-            m_dwell = 0;
+            ResetDwell();
         }
-    } else if (m_aiState == AISTATE_SEEK && static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
+    } else if (m_aiState == AISTATE_SEEK && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
         Coord targetTile = ScreenTile(g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x));
-        MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0);
-        m_dwell = 0;
+        MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0);
+        ResetDwell();
     }
     return true;
 }

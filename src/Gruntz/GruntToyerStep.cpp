@@ -44,7 +44,7 @@ b32 CGrunt::StepToyerBehavior() {
     if (m_carriedToyType == PICKUP_NONE) {
         m_aiType = AI_POSTGUARD;
         m_aiState = AISTATE_SEEK;
-        m_dwell = 0;
+        ResetDwell();
         return true;
     }
 
@@ -60,11 +60,11 @@ b32 CGrunt::StepToyerBehavior() {
             enemy->GetSpriteObject()->m_screenX,
             enemy->GetSpriteObject()->m_screenY
         );
-    } else if (static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
+    } else if (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
         if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
             Coord targetTile = ScreenTile(enemy);
-            MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0);
-            m_dwell = 0;
+            MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0);
+            ResetDwell();
             if (m_blockedVoicePending != false) {
                 PlayVoiceInView(VOICE_ENEMYDETECT);
                 m_blockedVoicePending = false;

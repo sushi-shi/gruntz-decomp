@@ -57,14 +57,14 @@ b32 CGrunt::UpdateWandz() {
                 break;
             }
             if (m_idleVariantActive == false && m_hasExtent != false
-                && static_cast<u32>(m_dwell) > DWELL_STUCK_RESET_MS) {
+                && static_cast<u32>(GetDwell()) > DWELL_STUCK_RESET_MS) {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
                     if (static_cast<u32>(destination.m_x) < g_gameReg->GetMapMgr()->GetWidth()
                         && static_cast<u32>(destination.m_y)
                                < g_gameReg->GetMapMgr()->GetHeight()) {
-                        MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
+                        MoveToTile(destination.m_x, destination.m_y, 0, GetArrivalFlags(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
@@ -74,7 +74,7 @@ b32 CGrunt::UpdateWandz() {
                     ResetIdleAnimation(1, 1, 0);
                     m_arrivalRerollTiming.Start(GetRandom(29999) + 30000);
                 }
-                m_dwell = 0;
+                ResetDwell();
             }
             break;
         }
@@ -124,11 +124,11 @@ b32 CGrunt::UpdateWandz() {
                 } else {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_aiState = AISTATE_CHASE;
-                    m_dwell = DWELL_REPATH_MS;
+                    SetDwell(DWELL_REPATH_MS);
                 }
             } else if (target != NULL) {
                 m_aiState = AISTATE_CHASE;
-                m_dwell = DWELL_REPATH_MS;
+                SetDwell(DWELL_REPATH_MS);
                 PlayVoiceInView(VOICE_ENEMYDETECT);
             } else {
                 m_aiState = AISTATE_SEEK;

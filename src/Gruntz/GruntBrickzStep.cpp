@@ -62,10 +62,10 @@ b32 CGrunt::UpdateBrickz() {
                 if (m_stamina >= STAMINA_FULL) {
                     CGrunt* attacked = TryAttackRememberedTarget(1);
                     if (attacked == NULL && (!atTarget || enemy != NULL)) {
-                        FinishGruntCombat(this);
+                        FinishCombat();
                     }
                 } else if (!atTarget) {
-                    FinishGruntCombat(this);
+                    FinishCombat();
                 }
             }
         } else {
@@ -95,7 +95,7 @@ b32 CGrunt::UpdateBrickz() {
     if (enemy == NULL || static_cast<u32>(GetDwell()) <= DWELL_REPATH_MS
         || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         m_blockedVoicePending = false;
-    } else if (IsInCombat() == false) {
+    } else if (m_inCombat == false) {
         if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
             && IsPtInToolAA(
                 enemy->GetSpriteObject()->m_screenX,
@@ -105,7 +105,7 @@ b32 CGrunt::UpdateBrickz() {
             ResetDwell();
             return true;
         }
-        if (IsInCombat() == false) {
+        if (m_inCombat == false) {
             Coord targetTile = ScreenTile(enemy);
             if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
                 if (m_blockedVoicePending != false) {
@@ -149,8 +149,8 @@ b32 CGrunt::UpdateBrickz() {
             if (best != INT_MAX) {
                 if (abs(bestTile.m_x - tileX) <= 1 && abs(bestTile.m_y - tileY) <= 1) {
                     m_triggerMgr->UseTool(
-                        GetPlayerIndex(),
-                        GetUnitIndex(),
+                        m_playerIndex,
+                        m_unitIndex,
                         TileCenterPixel(bestTile.m_x),
                         TileCenterPixel(bestTile.m_y)
                     );
@@ -173,7 +173,7 @@ b32 CGrunt::UpdateBrickz() {
         || cell.m_typeCode == TILEKIND_GAUNTLET_BRICK_A
         || cell.m_typeCode == TILEKIND_GAUNTLET_BRICK_B) {
         m_triggerMgr
-            ->UseTool(GetPlayerIndex(), GetUnitIndex(), TileCenterPixel(col), TileCenterPixel(row));
+            ->UseTool(m_playerIndex, m_unitIndex, TileCenterPixel(col), TileCenterPixel(row));
         SetEntrancePos(1, 1);
         ResetDwell();
     }

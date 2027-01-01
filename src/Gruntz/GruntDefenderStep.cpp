@@ -19,7 +19,6 @@
 #include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
-#include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMapMgr.h>
@@ -74,14 +73,10 @@ b32 CGrunt::UpdateDefender() {
             if (m_attackWindupActive == false) {
                 if (m_stamina >= STAMINA_FULL) {
                     if (TryAttackRememberedTarget(1) == NULL && (!atTarget || enemy != NULL)) {
-                        if (m_inCombat != false && m_attackQueued == false) {
-                            RESET_GRUNT_COMBAT_STATE(this)
-                        }
+                        FinishCombat();
                     }
                 } else if (!atTarget) {
-                    if (m_inCombat != false && m_attackQueued == false) {
-                        RESET_GRUNT_COMBAT_STATE(this)
-                    }
+                    FinishCombat();
                 }
             }
         } else {
@@ -110,13 +105,13 @@ b32 CGrunt::UpdateDefender() {
         m_blockedVoicePending = false;
     }
 
-    if (enemy != NULL && static_cast<u32>(m_dwell) > DWELL_REPATH_MS) {
+    if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
         Coord enemyTile = ScreenTile(enemy);
         i32 dx = abs(enemyTile.m_x - postTile.m_x);
         i32 dy = abs(enemyTile.m_y - postTile.m_y);
         if (Max(dx, dy) < m_defenderRadius + m_reachRect.right) {
             if (m_blockedVoicePending != false) {
-                PLAY_VOICE_IF_VISIBLE(VOICE_ENEMYDETECT);
+                PlayVoiceInView(VOICE_ENEMYDETECT);
                 m_blockedVoicePending = false;
             }
 
@@ -166,7 +161,7 @@ b32 CGrunt::UpdateDefender() {
                     }
                 }
 
-                MoveToTile(enemyTile.m_x, enemyTile.m_y, 0, m_arrivalFlags, 1, 0);
+                MoveToTile(enemyTile.m_x, enemyTile.m_y, 0, GetArrivalFlags(), 1, 0);
 
                 i32 saved = 0;
                 for (i32 restoreY = searchBounds.top; restoreY < searchBounds.bottom + 1;
@@ -220,22 +215,22 @@ b32 CGrunt::UpdateDefender() {
                 } else {
                     Coord tile = ScreenTile(this);
                     if (tile != postTile) {
-                        MoveToTile(postTile.m_x, postTile.m_y, 0, m_arrivalFlags, 1, 0);
+                        MoveToTile(postTile.m_x, postTile.m_y, 0, GetArrivalFlags(), 1, 0);
                     }
-                    m_dwell = 0;
+                    ResetDwell();
                 }
             }
         } else {
             Coord tile = ScreenTile(this);
             if (tile != postTile) {
-                MoveToTile(postTile.m_x, postTile.m_y, 0, m_arrivalFlags, 1, 0);
+                MoveToTile(postTile.m_x, postTile.m_y, 0, GetArrivalFlags(), 1, 0);
             }
         }
-        m_dwell = 0;
-    } else if (enemy == NULL && static_cast<u32>(m_dwell) > DWELL_REPATH_MS) {
+        ResetDwell();
+    } else if (enemy == NULL && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
         Coord tile = ScreenTile(this);
         if (tile != postTile) {
-            MoveToTile(postTile.m_x, postTile.m_y, 0, m_arrivalFlags, 1, 0);
+            MoveToTile(postTile.m_x, postTile.m_y, 0, GetArrivalFlags(), 1, 0);
         }
     }
 
