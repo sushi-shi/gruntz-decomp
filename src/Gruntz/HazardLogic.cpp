@@ -651,10 +651,8 @@ i32 CSpotLight::Idle() {
     double c = cos(m_orbitAngle);
     double offsetX = m_orbitOffset.m_x;
     double offsetY = -m_orbitOffset.m_y;
-    double x = offsetY * s - offsetX * c;
-    double y = offsetX * s + offsetY * c;
-    m_position.m_x = x;
-    m_position.m_y = y;
+    m_position.m_x = (offsetY * s) - (offsetX * c);
+    m_position.m_y = (offsetX * s) + (offsetY * c);
     if (m_orbitCenterObject != NULL) {
         m_orbitCenter.m_x = m_orbitCenterObject->m_screenX;
         m_orbitCenter.m_y = m_orbitCenterObject->m_screenY;
@@ -674,21 +672,19 @@ i32 CSpotLight::Idle() {
 RVA(0x000b1ee0, 0x11d)
 i32 CSpotLight::Stop() {
     if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {
-        double c = cos(m_orbitAngle);
+        double angleStep = g_frameDelta * m_orbitAngularVelocity;
         double s = sin(m_orbitAngle);
+        double c = cos(m_orbitAngle);
         double offsetX = m_orbitOffset.m_x;
         double offsetY = -m_orbitOffset.m_y;
-        double angleStep = g_frameDelta * m_orbitAngularVelocity;
-        double y = offsetX * s + offsetY * c;
-        double x = offsetY * s - offsetX * c;
-        m_position.m_x = x;
-        m_position.m_y = y;
+        m_position.m_x = (offsetY * s) - (offsetX * c);
+        m_position.m_y = (offsetX * s) + (offsetY * c);
         if (m_orbitCenterObject != NULL) {
             m_orbitCenter.m_x = m_orbitCenterObject->m_screenX;
             m_orbitCenter.m_y = m_orbitCenterObject->m_screenY;
         }
-        m_position.m_x = m_orbitCenter.m_x + x;
-        m_position.m_y = m_orbitCenter.m_y + y;
+        m_position.m_x += m_orbitCenter.m_x;
+        m_position.m_y += m_orbitCenter.m_y;
         m_orbitAngle += angleStep;
     }
     if (g_gameReg->GetGruntMgr()->UnitAt(m_targetPlayerIndex, m_targetUnitIndex) == NULL) {
