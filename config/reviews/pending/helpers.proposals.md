@@ -48,6 +48,9 @@ adds one.
   `CGrunt::ApplyCombatHitEffects`: about 25 behind GAME_CONVERSIONHIT; then the
   kept copy of 0x5b7e0 comes from `GruntCombat.cpp` as in retail.
   `CBootyState::UpdateWarp`: one call too many behind GAME_FLAGRISE.
+- `CGrunt::SetWingz`: `PtInRect` (56) has 54 left and is called, so our link has
+  a jump to `PtInRect` that retail lacks; 100 more in front of the voice, or two
+  inline calls fewer, expand it.
 - `GameSerializationCallback`: the budget is 95 to 119 too high for the last four
   constructor calls.
 
