@@ -107,6 +107,12 @@ that does not change a downstream input stops the cascade there.
   changes → `model` rewrites `bindings.tsv` → `delink` re-runs → that unit's
   `<unit>.c.obj` updates.
 
+The header lists of the `cl` and `labels` edges are written at configure time.
+An edit that changes the include graph makes ninja configure again by itself.
+After a header is deleted or renamed ninja cannot (the file it would check is
+gone), so `gruntz build`, `match` and `link` look for missing inputs first,
+say so in one line, and configure before they hand over.
+
 Two edges declare a **stamp** rather than their real outputs, because neither
 set can be enumerated at configure time: `delink` writes one object per unit
 that has a claim (declaring all ~311 would re-run the whole delink on every

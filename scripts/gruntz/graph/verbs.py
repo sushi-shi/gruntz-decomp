@@ -30,6 +30,7 @@ after the build names precisely the units whose codegen moved.
 from __future__ import annotations
 
 import hashlib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -54,17 +55,46 @@ def toolchain_repinned() -> bool:
     return path.read_text() != toolchain_id()
 
 
+#: A tracked input in the emitted manifest: a repo-relative path outside build/.
+_TRACKED_INPUT = re.compile(
+    r"(?<![^\s|:])(?:src|include|vendor|config|scripts)/[^\s$|:]+")
+
+
+def missing_inputs() -> list[str]:
+    """Tracked files the emitted manifest names that are not there any more.
+
+    The header lists are baked at configure time, so after a header is deleted
+    or renamed ninja stops with "missing and no known rule to make it" before
+    its own generator edge can write the lists again."""
+    try:
+        text = (REPO / graph.NINJA).read_text(encoding="utf-8")
+    except OSError:
+        return []
+    return sorted(rel for rel in set(_TRACKED_INPUT.findall(text))
+                  if not (REPO / rel).exists())
+
+
 def configure_if_needed(force: bool = False) -> None:
-    """Emit build/build.ninja when it is absent, forced, or the toolchain moved."""
+    """Emit build/build.ninja when it is absent, forced, the toolchain moved, or
+    a file it names is gone."""
     repinned = toolchain_repinned()
-    if force or repinned or not (REPO / graph.NINJA).exists():
+    gone = [] if force or repinned else missing_inputs()
+    if force or repinned or gone or not (REPO / graph.NINJA).exists():
         if repinned and not force:
             print("[configure] the pinned toolchain or delinker moved since this "
                   "manifest was written - reconfiguring", file=sys.stderr)
+        elif gone:
+            print(f"[configure] {len(gone)} file(s) of the build are gone: "
+                  f"{', '.join(gone[:3])}{' ...' if len(gone) > 3 else ''} - "
+                  "reconfiguring", file=sys.stderr)
         from gruntz.graph.emit import emit
         n, pruned = emit()
         print(f"[configure] wrote {graph.NINJA} ({n} units"
               + (f", pruned {pruned} orphan artifact(s)" if pruned else "") + ")")
+        if gone and (still := missing_inputs()):
+            raise SystemExit(f"[configure] config/units.toml names {still[0]}, which does "
+                             "not exist: give the unit its source's new path, or drop "
+                             "the unit")
 
 
 def ninja(targets: list[str] = (), *, jobs: int | None = None,
