@@ -146,9 +146,8 @@ def front(unit: str, source: Path | None = None):
         data, output = compiled(made, {}, search=True)
         counts = logged(output)
         target = target_object(REPO / graph.TARGET_DIR, unit)
-        retail = objects.copies(target.read_bytes(), counts) if target else {}
-        yield made._replace(counts=counts, retail={
-            name: found[0].code for name, found in retail.items()}, copies={
+        retail = objects.retail(target.read_bytes()) if target else {}
+        yield made._replace(counts=counts, retail=retail, copies={
             name: min(COPIES, RELOCATIONS // (found[0].relocations or 1))
             for name, found in objects.copies(data, counts).items()})
     finally:

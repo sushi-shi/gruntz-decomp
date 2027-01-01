@@ -118,10 +118,38 @@ def copies(data: bytes, wanted) -> dict[str, list[Copy]]:
         for begin, end, relocations in zip(begins, [*begins[1:], size], named):
             code = bytes(obj.data[start + begin:start + end])
             digest = hashlib.sha256(code + repr(relocations).encode()).hexdigest()[:16]
-            bare = bytearray(code)
-            for site, *_what in relocations:
-                bare[site:site + 4] = bytes(len(bare[site:site + 4]))
-            found.setdefault(name, []).append(Copy(digest, bytes(bare), len(relocations)))
+            found.setdefault(name, []).append(
+                Copy(digest, _bare(code, (site for site, *_what in relocations)), len(relocations)))
+    return found
+
+
+def _bare(code: bytes, sites) -> bytes:
+    """Code with nothing where a relocation stands, without what fills up the
+    place behind it."""
+    bare = bytearray(code)
+    for site in sites:
+        bare[site:site + 4] = bytes(len(bare[site:site + 4]))
+    return bytes(bare).rstrip(b"\x90\xcc")
+
+
+def retail(data: bytes) -> dict[str, bytes]:
+    """{function: its bare code} of a delinked object, which has the functions of
+    the unit one behind the other in one section."""
+    obj = ObjectCopy(data)
+    found = {}
+    for section in obj.sections:
+        if not section.flags & CODE:
+            continue
+        at = obj._header(section.number)
+        size, start, table = struct.unpack_from("<III", obj.data, at + 16)
+        count, = struct.unpack_from("<H", obj.data, at + 32)
+        sites = sorted(struct.unpack_from("<I", obj.data, table + RELOCATION * k)[0]
+                       for k in range(count))
+        named = [s for s in section.symbols if s.name != section.name and s.storage != LABEL]
+        for symbol, end in zip(named, [*(s.value for s in named[1:]), size]):
+            inside = sites[bisect.bisect_left(sites, symbol.value):bisect.bisect_left(sites, end)]
+            found[symbol.name] = _bare(bytes(obj.data[start + symbol.value:start + end]),
+                                       (site - symbol.value for site in inside))
     return found
 
 

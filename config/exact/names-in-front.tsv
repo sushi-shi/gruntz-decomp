@@ -3,10 +3,6 @@
 # names  so many names are counted in front of the function
 # made   so many when the back end begins it, its own names included
 # *_fit  the run of counts around it that do the same; - leaves the count as it is
-# headers_fit  so far may a header's name that the function uses move; - none matters
+# headers  the keys of names declared in front that the function looks at
 # without  the function's score without the row. docs/tooling/names-in-front.md
-rva	unit	names	names_fit	made	made_fit	headers_fit	without	function
-0x009330	actionoptions	59519	59392 to 59647	-	-	-	93.2432	?Refresh@CActionOptions@@QAEHXZ
-0x009650	actionoptions	59517	59390 to 59645	-	-	-	94.0741	?OnMouseMove@CActionOptions@@QAEHHH@Z
-0x0e5c10	aniplayer	58335	58334 to 58337	-	-	-	77.1515	?RenderCel@CAniPlayer@@QAEHXZ
-0x1704c0	butemgr	33147	33020 to 33275	-	-	-	99.6644	?ScanTok@CButeMgr@@AAE_NXZ
+rva	unit	names	names_fit	made	made_fit	headers	without	function
