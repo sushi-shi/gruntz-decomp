@@ -136,7 +136,7 @@ RVA(0x00077790, 0x4f0)
 inline void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
 
     MapCell* cell = &m_rows[y][x];
-    TileCollisionKind typeCode = m_world->GetLevel()->LookupTile(x, y);
+    TileCollisionKind typeCode = m_world->m_level->LookupTile(x, y);
 
     i32 oldFlags = cell->m_flags;
     i32 edgeBit = oldFlags & BRICKZ_CELL_OCCUPIED;

@@ -36,7 +36,6 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-// @early-stop
 RVA(0x000810f0, 0xa80)
 i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     m_world = g_gameReg->m_world;
@@ -47,15 +46,16 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     CMapMgr::Init(width, height, NULL);
     m_unusedSaved = 0;
 
-    i32 weight = g_ButeMgr.GetInt("Brickz", "Brown");
-    i32 brownThreshold = weight;
-    weight += g_ButeMgr.GetInt("Brickz", "Red");
-    i32 redThreshold = weight;
-    weight += g_ButeMgr.GetInt("Brickz", "Blue");
-    i32 blueThreshold = weight;
-    weight += g_ButeMgr.GetInt("Brickz", "Gold");
-    i32 goldThreshold = weight;
-    i32 totalWeight = weight + g_ButeMgr.GetInt("Brickz", "Black");
+    i32 percent = g_ButeMgr.GetInt("Brickz", "Brown");
+    i32 brownThreshold = percent;
+    percent = g_ButeMgr.GetInt("Brickz", "Red");
+    i32 redThreshold = brownThreshold + percent;
+    percent = g_ButeMgr.GetInt("Brickz", "Blue");
+    i32 blueThreshold = redThreshold + percent;
+    percent = g_ButeMgr.GetInt("Brickz", "Gold");
+    i32 goldThreshold = blueThreshold + percent;
+    percent = g_ButeMgr.GetInt("Brickz", "Black");
+    i32 totalWeight = goldThreshold + percent;
 
     MapCell* cell = m_cellPool;
     for (u32 tileY = 0; tileY < m_height; tileY++) {
