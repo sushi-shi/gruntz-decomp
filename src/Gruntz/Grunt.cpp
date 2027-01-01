@@ -1181,7 +1181,7 @@ commitMovement:
         occupancyGrid->AcquireCellOccupancy(targetTileX, targetTileY, m_playerIndex, m_unitIndex);
 
         m_lastTilePx = targetPixel;
-        ComputeFacing(1.0);
+        CalcSpeed(1.0);
     }
     m_arrivalPending = true;
     if (usingToob) {
@@ -2789,7 +2789,7 @@ i32 CGrunt::StepCompassMove() {
     g_gameReg->GetMapMgr()->AcquireCellOccupancy(newX, newY, m_playerIndex, m_unitIndex);
 
     m_lastTilePx = next;
-    ComputeFacing(1.0);
+    CalcSpeed(1.0);
     m_arrivalPending = true;
     m_toyTileIndex += 1;
     return 1;
@@ -2840,7 +2840,7 @@ i32 CGrunt::ClaimSwitchTile() {
     g_gameReg->GetMapMgr()->AcquireCellOccupancy(cell.m_x, cell.m_y, m_playerIndex, m_unitIndex);
 
     m_lastTilePx = next;
-    ComputeFacing(1.0);
+    CalcSpeed(1.0);
     m_arrivalPending = true;
     return 1;
 }
@@ -3511,7 +3511,7 @@ Coord* CGrunt::EntranceTileOffset(Coord* out) {
 }
 
 RVA(0x00057060, 0x72)
-void CGrunt::ComputeFacing(double dt) {
+void CGrunt::CalcSpeed(double dt) {
     CSprite* h = m_object;
     double dx = static_cast<double>(m_lastTilePx.m_x) - static_cast<double>(h->m_screenX);
     double dy = static_cast<double>(m_lastTilePx.m_y) - static_cast<double>(h->m_screenY);
@@ -3853,7 +3853,7 @@ void CGrunt::StopPowerupLoopSound() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00057d10, 0x4e)
-void CGrunt::ReapplyLoopSoundParams() {
+void CGrunt::RestartLoopingSounds() {
     if (g_gameReg->IsSoundEnabled() == false) {
         return;
     }

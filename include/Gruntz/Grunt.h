@@ -768,7 +768,7 @@ public:
     i32 Select();
     void StopVehicleLoopSound();
     void StopPowerupLoopSound();
-    void ReapplyLoopSoundParams();
+    void RestartLoopingSounds();
     void DestroyAnims();
 
     Coord GetTilePos();
@@ -777,7 +777,7 @@ public:
 
     i32 CanShowStamina();
     Coord* EntranceTileOffset(Coord* out);
-    void ComputeFacing(double dt);
+    void CalcSpeed(double dt);
     i32 SetAttackIdle();
     i32 Attack2();
 
