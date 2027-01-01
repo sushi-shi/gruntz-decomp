@@ -120,6 +120,8 @@ b32 CMidi::Play(HWND ownerWindow, b32 looping) {
     m_ownerWindow = ownerWindow;
     m_looping = looping;
     AIL_start_sequence(m_sequenceHandle);
+    // Retail bug: nothing sets the loop count back, so a sequence that was once looped goes on
+    // forever when it is played to be heard once. SetLooping gives both counts.
     if (looping) {
         AIL_set_sequence_loop_count(m_sequenceHandle, MIDI_LOOP_FOREVER);
     }
@@ -142,6 +144,8 @@ b32 CMidi::Pause() {
     if (!IsValid()) {
         return false;
     }
+    // Retail bug: a paused sequence does not play, so the second Pause leaves here and is not
+    // counted. The first Resume then starts the music although somebody else still wants it silent.
     if (!IsPlaying()) {
         return false;
     }
