@@ -142,9 +142,10 @@ b32 CGrunt::UpdateToolThief() {
                             seekable = false;
                         }
                         if (seekable) {
-                            i32 dx = ScreenTile(candidate).m_x - ScreenTile(this).m_x;
-                            i32 dy = ScreenTile(candidate).m_y - ScreenTile(this).m_y;
-                            i32 distance = abs(SQR(dx)) + abs(SQR(dy));
+                            Coord tile = candidate->GetScreenTile();
+                            tile.m_x -= GetTileX();
+                            tile.m_y -= GetTileY();
+                            i32 distance = abs(SQR(tile.m_x)) + abs(SQR(tile.m_y));
                             if (distance < best && distance <= SQR(m_defenderRadius)) {
                                 best = distance;
                                 bestUnit = unit;
@@ -163,7 +164,7 @@ b32 CGrunt::UpdateToolThief() {
             ResetDwell();
         }
     } else if (m_aiState == AISTATE_SEEK && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
-        Coord targetTile = ScreenTile(g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x));
+        Coord targetTile = g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x)->GetScreenTile();
         MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0);
         ResetDwell();
     }
