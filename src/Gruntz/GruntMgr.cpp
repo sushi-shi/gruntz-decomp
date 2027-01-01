@@ -42,6 +42,7 @@
 #include <Gruntz/GruntNeighborhoodInline.h>
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntPuddle.h>
+#include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMapMgr.h>
@@ -106,6 +107,11 @@ DATA(0x00244c54)
 i32 g_curPlayer;
 DATA(0x00244ca4)
 i32 g_defaultGruntColorIndex = 0;
+
+static inline Coord TileCenterAt(i32 x, i32 y) {
+    Coord center((x & ~TILE_MASK_PX) + TILE_HALF_PX, (y & ~TILE_MASK_PX) + TILE_HALF_PX);
+    return center;
+}
 
 RVA(0x0006b640, 0x2f)
 b32 CGruntMgr::Init(CWap* world) {
@@ -1087,14 +1093,10 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     i32 cellTileY = grunt->LastTilePx().m_y >> TILE_SHIFT_PX;
     i32 argTileX = worldX >> TILE_SHIFT_PX;
     i32 argTileY = worldY >> TILE_SHIFT_PX;
-    CDynamic* o = grunt->GetSpriteObject();
-    if (o->m_screenX != grunt->m_lastTilePx.m_x) {
+    if (!IsGruntAtSavedScreenPos(grunt)) {
         return UNIT_ACTION_OUT_OF_RANGE;
     }
     {
-        if (o->m_screenY != grunt->m_lastTilePx.m_y) {
-            return UNIT_ACTION_OUT_OF_RANGE;
-        }
         PickupType k = grunt->GetEquippedToolType();
         if (k == PICKUP_WAND && grunt->CanUseItem() != false) {
             if (cellTileX != argTileX || cellTileY != argTileY) {
@@ -1130,8 +1132,8 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
             grunt->SetUsingItem(argTileX, argTileY);
             return UNIT_ACTION_DONE;
         }
-        i32 by = (worldY & ~TILE_MASK_PX) + TILE_HALF_PX;
         i32 bx = (worldX & ~TILE_MASK_PX) + TILE_HALF_PX;
+        i32 by = (worldY & ~TILE_MASK_PX) + TILE_HALF_PX;
         if (grunt->IsPtInToolAA(bx, by) == false) {
             return UNIT_ACTION_OUT_OF_RANGE;
         }
@@ -1221,11 +1223,6 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         }
         return UNIT_ACTION_REFUSED;
     }
-}
-
-static inline Coord TileCenterAt(i32 x, i32 y) {
-    Coord center((x & ~TILE_MASK_PX) + TILE_HALF_PX, (y & ~TILE_MASK_PX) + TILE_HALF_PX);
-    return center;
 }
 
 #define CANCEL_UNIT_TOOL_EFFECTS(unit, player, index)                                              \
@@ -1338,13 +1335,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         grunt->SetCarriedToy(PICKUP_NONE);
 
         if (hit->GetPlayerIndex() != playerIndex) {
-            CDynamic* obj = grunt->m_object;
-            i32 sy = obj->m_screenY;
-            i32 sx = obj->m_screenX;
-            RECT* vr = g_gameReg->World()->m_level->m_mainPlane->GetPlaneViewRect();
-            if (::PtInRect(vr, sx, sy)) {
-                g_gameReg->GetVoiceMgr()->PlayVoice(grunt, 0x38e, -1, 0, -1, -1);
-            }
+            grunt->PlayVoiceInView(0x38e);
         }
         return UNIT_ACTION_DONE;
     }
