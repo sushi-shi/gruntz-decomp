@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Gruntz/ActReg.h>
-#include <Gruntz/HaznColl.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MovingLogic.h>
 #include <Gruntz/PickupType.h>
@@ -41,7 +40,7 @@ public:
 
     i32 Idle();
     void ScanTargets(b32 returned);
-    b32 LaunchSound(const char* key);
+    b32 StartSoundLoop(const char* key);
     void StopSound();
     void SetFlightAnimation(i32 index);
     virtual void Move() OVERRIDE;

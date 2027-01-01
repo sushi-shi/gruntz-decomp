@@ -32,7 +32,6 @@
 #include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/HaznColl.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LightFx.h>
 #include <Gruntz/LightFxColor.h>
@@ -178,7 +177,7 @@ b32 CProjectile::Init(
         case PICKUP_WINGZ: {
             key = "GRUNTZ_WINGZGRUNT_PROJECTILE";
             m_timePerTile = g_buteMgr.GetDword("Projectile", "WingzProjectileTimePerTile", 3000);
-            LaunchSound("GRUNTZ_WINGZGRUNT_WINGZGRUNTLOOP");
+            StartSoundLoop("GRUNTZ_WINGZGRUNT_WINGZGRUNTLOOP");
             m_isArcing = false;
             i32 tileDx =
                 abs((m_targetPxX >> TILE_SHIFT_PX) - (m_object->m_screenX >> TILE_SHIFT_PX));
@@ -256,13 +255,15 @@ CActReg CProjectile::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000df9a0, 0x102)
 void CProjectile::ProcessState(u32 id) {
-    DispatchRegisteredAct(this, id);
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000dfb00, 0x18d)
 void CProjectile::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CProjectile::m_stateMap[id] = static_cast<CActHandler>(&CProjectile::Idle);
+    m_stateMap[id] = static_cast<CActHandler>(&CProjectile::Idle);
 }
 
 RVA(0x000dfd00, 0x70c)
@@ -273,7 +274,7 @@ void CProjectile::Move() {
 
     if (m_weaponType == PICKUP_WINGZ) {
         if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
-            LaunchSound("GRUNTZ_WINGZGRUNT_PROJECTILELOOP");
+            StartSoundLoop("GRUNTZ_WINGZGRUNT_PROJECTILELOOP");
         } else {
             StopSound();
         }
@@ -450,19 +451,19 @@ b32 CBoomerang::Init(
         return false;
     }
     double timePerTile = m_timePerTile;
-    double angularRate = 3.1415927 / ((timePerTile / 32.0) * m_flightDist);
+    double angularRate = 3.1415927 / ((timePerTile / TILE_SIZE_PX) * m_flightDist);
     m_launchX = m_object->m_screenX;
     m_launchY = m_object->m_screenY;
-    double orbitCenterY = (static_cast<double>(m_targetPxY) + m_object->m_screenY) / 2;
-    m_orbitCenterX = (static_cast<double>(m_targetPxX) + m_object->m_screenX) / 2;
-    m_orbitCenterY = orbitCenterY;
-    m_orbitRadiusX = m_orbitCenterX - m_launchX;
-    m_orbitRadiusY = orbitCenterY - m_launchY;
+    m_orbitCenter.Init(
+        (static_cast<double>(m_targetPxX) + m_object->m_screenX) / 2,
+        (static_cast<double>(m_targetPxY) + m_object->m_screenY) / 2
+    );
+    m_orbitRadius.Init(m_orbitCenter.m_x - m_launchX, m_orbitCenter.m_y - m_launchY);
     m_orbitAngle = 0.0;
     m_speed = angularRate;
     CGrunt* sourceGrunt = g_gameReg->GetTriggerMgr()->UnitAt(sourcePlayerIndex, sourceUnitIndex);
     if (sourceGrunt != NULL) {
-        double holdMs = timePerTile * m_flightDist * 0.0625;
+        double holdMs = timePerTile * m_flightDist / TILE_HALF_PX;
         sourceGrunt->StartHold(static_cast<i32>(holdMs + 500));
         sourceGrunt->RecycleCoords();
     }
@@ -493,8 +494,8 @@ void CBoomerang::Move() {
 
     sinAngle = sin(m_orbitAngle);
     cosAngle = cos(m_orbitAngle);
-    double radiusX = m_orbitRadiusX;
-    double radiusY = -m_orbitRadiusY;
+    double radiusX = m_orbitRadius.m_x;
+    double radiusY = -m_orbitRadius.m_y;
     double angleDelta = g_frameDelta * m_speed;
     double xSin = radiusY * sinAngle;
     double xCos = radiusX * cosAngle;
@@ -502,8 +503,8 @@ void CBoomerang::Move() {
     double yCos = radiusY * cosAngle;
     m_posX = xSin - xCos;
     m_posY = ySin + yCos;
-    m_posX += m_orbitCenterX;
-    m_posY += m_orbitCenterY;
+    m_posX += m_orbitCenter.m_x;
+    m_posY += m_orbitCenter.m_y;
     m_orbitAngle += angleDelta;
     SET_SCREEN_POS(m_object, static_cast<i32>(m_posX), static_cast<i32>(m_posY));
     if (m_shadow != NULL) {
@@ -671,20 +672,20 @@ b32 CBoomerang::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         case SERIAL_LOAD:
             ar->Read(&m_launchX, sizeof(m_launchX));
             ar->Read(&m_launchY, sizeof(m_launchY));
-            ar->Read(&m_orbitRadiusX, sizeof(m_orbitRadiusX));
-            ar->Read(&m_orbitRadiusY, sizeof(m_orbitRadiusY));
-            ar->Read(&m_orbitCenterX, sizeof(m_orbitCenterX));
-            ar->Read(&m_orbitCenterY, sizeof(m_orbitCenterY));
+            ar->Read(&m_orbitRadius.m_x, sizeof(m_orbitRadius.m_x));
+            ar->Read(&m_orbitRadius.m_y, sizeof(m_orbitRadius.m_y));
+            ar->Read(&m_orbitCenter.m_x, sizeof(m_orbitCenter.m_x));
+            ar->Read(&m_orbitCenter.m_y, sizeof(m_orbitCenter.m_y));
             ar->Read(&m_orbitAngle, sizeof(m_orbitAngle));
             ar->Read(&m_returning, sizeof(m_returning));
             break;
         case SERIAL_SAVE:
             ar->Write(&m_launchX, sizeof(m_launchX));
             ar->Write(&m_launchY, sizeof(m_launchY));
-            ar->Write(&m_orbitRadiusX, sizeof(m_orbitRadiusX));
-            ar->Write(&m_orbitRadiusY, sizeof(m_orbitRadiusY));
-            ar->Write(&m_orbitCenterX, sizeof(m_orbitCenterX));
-            ar->Write(&m_orbitCenterY, sizeof(m_orbitCenterY));
+            ar->Write(&m_orbitRadius.m_x, sizeof(m_orbitRadius.m_x));
+            ar->Write(&m_orbitRadius.m_y, sizeof(m_orbitRadius.m_y));
+            ar->Write(&m_orbitCenter.m_x, sizeof(m_orbitCenter.m_x));
+            ar->Write(&m_orbitCenter.m_y, sizeof(m_orbitCenter.m_y));
             ar->Write(&m_orbitAngle, sizeof(m_orbitAngle));
             ar->Write(&m_returning, sizeof(m_returning));
             break;
@@ -701,13 +702,15 @@ CActReg CTimeBomb::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000e1830, 0x102)
 void CTimeBomb::ProcessState(u32 id) {
-    DispatchRegisteredAct(this, id);
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000e1990, 0x18d)
 void CTimeBomb::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CTimeBomb::m_stateMap[id] = static_cast<CActHandler>(&CTimeBomb::Idle);
+    m_stateMap[id] = static_cast<CActHandler>(&CTimeBomb::Idle);
 }
 
 // @early-stop
@@ -788,7 +791,7 @@ b32 CTimeBomb::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 }
 
 RVA(0x000e2190, 0x83)
-b32 CProjectile::LaunchSound(const char* key) {
+b32 CProjectile::StartSoundLoop(const char* key) {
     if (m_sound == NULL && g_gameReg->IsSoundEnabled() != false) {
         CSound* cue = g_gameReg->World()->SoundRegistry()->FindCue(key);
         if (cue != NULL && cue->GetSound() != NULL) {

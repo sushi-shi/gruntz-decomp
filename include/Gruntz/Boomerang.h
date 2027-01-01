@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Gruntz/DoubleVector.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/Projectile.h>
 #include <Gruntz/SerialArchive.h>
@@ -29,8 +30,8 @@ public:
     ) OVERRIDE;
 
     i32 m_launchX, m_launchY;
-    double m_orbitRadiusX, m_orbitRadiusY;
-    double m_orbitCenterX, m_orbitCenterY;
+    DoubleVector2 m_orbitRadius;
+    DoubleVector2 m_orbitCenter;
     double m_orbitAngle;
     b32 m_returning;
 };
