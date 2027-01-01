@@ -784,37 +784,7 @@ CNetProviderNode* CNetMgr::FindProvider(i32 providerKind) {
     return NULL;
 }
 
-RVA(0x00179300, 0x20)
-CString CNetProviderNode::ProviderName() {
-    return m_providerName;
-}
-
 RVA_COMPGEN(0x00179320, 0x1e, ??_GCNetProviderNode@@UAEPAXI@Z)
-RVA(0x00179340, 0x48)
-CNetProviderNode::~CNetProviderNode() {
-    m_providerGuid = NULL;
-    m_listPosition = NULL;
-}
-
 RVA_COMPGEN(0x00179390, 0x1e, ??_GCSession@@UAEPAXI@Z)
 
-RVA(0x001793b0, 0x46)
-CSession::~CSession() {
-    FreeSessionStrings();
-}
-
 RVA_COMPGEN(0x00179400, 0x1e, ??_GCPlayer@@UAEPAXI@Z)
-
-RVA(0x00179420, 0x8a)
-CPlayer::~CPlayer() {
-    m_playerId = 0;
-    m_listPosition = NULL;
-    if (m_ownedBufferA) {
-        delete[] m_ownedBufferA;
-    }
-    m_ownedBufferA = NULL;
-    if (m_ownedBufferB) {
-        delete[] m_ownedBufferB;
-    }
-    m_ownedBufferB = NULL;
-}

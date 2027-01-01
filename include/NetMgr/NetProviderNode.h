@@ -15,8 +15,15 @@ struct CNetProviderNode : public CObject {
         m_providerGuid = NULL;
         m_listPosition = NULL;
     }
-    virtual ~CNetProviderNode() OVERRIDE;
-    CString ProviderName();
+    RVA(0x00179340, 0x48)
+    virtual ~CNetProviderNode() OVERRIDE {
+        m_providerGuid = NULL;
+        m_listPosition = NULL;
+    }
+    RVA(0x00179300, 0x20)
+    CString ProviderName() {
+        return m_providerName;
+    }
 
     i32 IsIpxProvider();
     i32 IsTcpIpProvider();

@@ -316,12 +316,18 @@ public:
         memset(&m_sessionDesc, 0, sizeof(m_sessionDesc));
         m_listPosition = NULL;
     }
-    virtual ~CSession() OVERRIDE;
+    RVA(0x001793b0, 0x46)
+    virtual ~CSession() OVERRIDE {
+        FreeSessionStrings();
+    }
     i32 Initialize(LPCDPSESSIONDESC2 sessionDesc);
 
     void FreeSessionStrings();
 
-    char* GetName();
+    RVA(0x000b76a0, 0x4)
+    char* GetName() {
+        return m_sessionDesc.lpszSessionNameA;
+    }
 };
 
 class CPlayer : public CObject {
@@ -345,7 +351,19 @@ public:
         m_ownedBufferA = NULL;
         m_ownedBufferB = NULL;
     }
-    virtual ~CPlayer() OVERRIDE;
+    RVA(0x00179420, 0x8a)
+    virtual ~CPlayer() OVERRIDE {
+        m_playerId = 0;
+        m_listPosition = NULL;
+        if (m_ownedBufferA) {
+            delete[] m_ownedBufferA;
+        }
+        m_ownedBufferA = NULL;
+        if (m_ownedBufferB) {
+            delete[] m_ownedBufferB;
+        }
+        m_ownedBufferB = NULL;
+    }
 
     i32 Initialize(DPID playerId, const char* shortName, const char* longName, DWORD flags);
 
@@ -353,7 +371,10 @@ public:
         return m_playerId;
     }
 
-    CString GetFriendlyName();
+    RVA(0x000ba170, 0x20)
+    CString GetFriendlyName() {
+        return m_friendlyName;
+    }
 };
 
 extern BOOL __stdcall NetEnumSessionCallback(
@@ -557,7 +578,5 @@ static BOOL __stdcall NetEnumProviderCallback(
     DWORD minorVersion,
     LPVOID context
 );
-
-extern b32 g_validateProviders;
 
 #endif // NET_NETMGR_H

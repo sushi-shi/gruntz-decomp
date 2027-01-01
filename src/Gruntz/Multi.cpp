@@ -736,11 +736,6 @@ b32 CMulti::SetupLobbyConnection() {
     return true;
 }
 
-RVA(0x000b76a0, 0x4)
-char* CSession::GetName() {
-    return m_sessionDesc.lpszSessionNameA;
-}
-
 RVA(0x000b76c0, 0x4f)
 void CMulti::SetSessionName(CString s) {
     m_sessionName = s;
@@ -1758,11 +1753,6 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             return false;
     }
     return true;
-}
-
-RVA(0x000ba170, 0x20)
-CString CPlayer::GetFriendlyName() {
-    return m_friendlyName;
 }
 
 RVA(0x000ba1a0, 0x1a0)

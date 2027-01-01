@@ -170,6 +170,18 @@ public:
         return m_pressedButtons;
     }
 
+    void UpdateButtonEdge(u32 bit) {
+        if (m_heldButtons & bit) {
+            if (m_buttonLatch & bit) {
+                m_pressedButtons &= ~bit;
+            } else {
+                m_buttonLatch |= bit;
+            }
+        } else {
+            m_buttonLatch &= ~bit;
+        }
+    }
+
     IDirectInputDeviceA* m_device;
     IDirectInputDevice2A* m_device2;
     // @identity-TODO: m_deviceInfo's retail offset requires this unaccessed span;
@@ -292,18 +304,5 @@ inline CMouseDevice::CMouseDevice() {
 inline CJoystickDevice::CJoystickDevice() {
     m_createFlags = 0;
 }
-
-#define UPDATE_BUTTON_EDGE(bit)                                                                    \
-    do {                                                                                           \
-        if (m_heldButtons & IDX(bit)) {                                                            \
-            if (m_buttonLatch & IDX(bit)) {                                                        \
-                m_pressedButtons &= ~IDX(bit);                                                     \
-            } else {                                                                               \
-                m_buttonLatch |= IDX(bit);                                                         \
-            }                                                                                      \
-        } else {                                                                                   \
-            m_buttonLatch &= ~IDX(bit);                                                            \
-        }                                                                                          \
-    } while (0)
 
 #endif // DINMGR2_DIRECTINPUTMGR_H

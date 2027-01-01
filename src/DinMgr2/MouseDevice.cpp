@@ -88,13 +88,13 @@ b32 CMouseDevice::Poll() {
         m_pressedButtons |= IDX(INPUT_BUTTON3);
     }
     m_heldButtons = m_pressedButtons;
-    UPDATE_BUTTON_EDGE(INPUT_BUTTON0);
-    UPDATE_BUTTON_EDGE(INPUT_BUTTON1);
-    UPDATE_BUTTON_EDGE(INPUT_BUTTON2);
-    UPDATE_BUTTON_EDGE(INPUT_BUTTON3);
-    UPDATE_BUTTON_EDGE(INPUT_LEFT);
-    UPDATE_BUTTON_EDGE(INPUT_RIGHT);
-    UPDATE_BUTTON_EDGE(INPUT_UP);
-    UPDATE_BUTTON_EDGE(INPUT_DOWN);
+    UpdateButtonEdge(IDX(INPUT_BUTTON0));
+    UpdateButtonEdge(IDX(INPUT_BUTTON1));
+    UpdateButtonEdge(IDX(INPUT_BUTTON2));
+    UpdateButtonEdge(IDX(INPUT_BUTTON3));
+    UpdateButtonEdge(IDX(INPUT_LEFT));
+    UpdateButtonEdge(IDX(INPUT_RIGHT));
+    UpdateButtonEdge(IDX(INPUT_UP));
+    UpdateButtonEdge(IDX(INPUT_DOWN));
     return true;
 }
