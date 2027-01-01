@@ -1,3 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x05f310	gruntbehavior	?Move@CGrunt@@UAEXXZ	99.9570	97.6767	the count: exact at 232 to 488 (every 8th tried), 97.68 with none; the source is right
-0x04b370	grunt	?MoveTo@CGrunt@@QAEHUCoord@@HHHH@Z	99.3428	92.7527	the count: 99.98 at 96, 104, 160, 168, 224, 232, 288 and 296, 92.75 with none; one address stays at every count

@@ -109,7 +109,7 @@ rva	unit	function	lost_max	cur	cause
 0x02e3a0	compconai	?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z	88.1000	83.0500	inline budget: GetScreenPos is inline now and all ten of its calls and the first Clip agree with retail; about 850 units too many are left in front of the last two Clip, in the block of the blocked voice; it compiled at 84.32 before the lane
 0x02c690	compconai	?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z	88.7600	87.8900	its tiles stand in the arguments now; it compiled at 86.04 before the lane, the best score was compiler state
 0x02edb0	compconai	?SendTeammateToSwitch@CCompConAI@@QAEHPAVCGrunt@@HHH@Z	95.1600	93.8200	inline budget: GetScreenPos is inline now and is expanded for the candidate, where retail calls it; about 1000 units too many in front of it
-0x05f310	gruntbehavior	?Move@CGrunt@@UAEXXZ	99.9570	97.6337	the count: header order in GruntzMgr.h
+0x05f310	gruntbehavior	?Move@CGrunt@@UAEXXZ	99.9570	97.6767	the count: exact at 232 to 488 (every 8th tried), 97.68 with none; the source is right
 0x159f00	dynamicmgr	?CollideBroadcast@CDynamicMgr@@UAEXXZ	99.9286	99.8571	edited: the second object of a pair is a local of its loop; exact at 8 of the first 64 counts, where the old text was 99.93 at every count
 0x14e540	shadetablecache	?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z	88.8303	87.5300	edited: three integer channels and each product in parentheses, so that no constant is negated, as in retail's pool; 99.54 at counts 14, 15, 46, 47, 62, 63
 0x0b1ee0	hazardlogic	?Stop@CSpotLight@@QAEHXZ	91.8427	64.0449	the rotation is right now: 100 with 8237 names more in front, where Idle is exact too; the table of counts ends at 511
@@ -121,7 +121,7 @@ rva	unit	function	lost_max	cur	cause
 0x01d440	bootystate	?Init@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z	99.0990	99.0177	the count: header order in GruntzMgr.h
 0x021f20	chatmgr	?DrawCursor@CChatMgr@@QAEHPAUHDC__@@PAUtagRECT@@@Z	100.0000	96.1518	the count: ChatMgr.cpp reads GruntzMgr.h
 0x022810	chatmgr	?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z	96.5885	93.6406	the count: ChatMgr.cpp reads GruntzMgr.h
-0x04b370	grunt	?MoveTo@CGrunt@@QAEHUCoord@@HHHH@Z	99.3428	92.7527	the count: header order in GruntzMgr.h
+0x04b370	grunt	?MoveTo@CGrunt@@QAEHUCoord@@HHHH@Z	99.3428	92.7527	the count: 99.98 at 96, 104, 160, 168, 224, 232, 288 and 296, 92.75 with none; one address stays at every count
 0x062b70	gruntbehavior	?SegmentCrossesRect@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	92.1980	the count: header order in GruntzMgr.h
 0x07f180	gruntindicatorlogic	?Idle@CGruntHealthSprite@@QAEHXZ	100.0000	95.0725	the count: header order in GruntzMgr.h
 0x0a3460	minimap	?Update@CMiniMap@@QAEHHH@Z	99.9496	97.8571	the count: header order in GruntzMgr.h
