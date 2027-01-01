@@ -1,2 +1,3 @@
 rva	unit	function	lost_max	cur	cause
-0x13f020	dirsurf	?ShadeBlt@CDDSurface@@QAEHPAUtagRECT@@PAV1@0H@Z	86.6081	86.3354	compiler state: the IDirectDrawSurface3 query of BlitIntoDesc, in front of it, goes through the inline PtrOut; with that ShadeRect is exact. Its own statements are the same, 8 is written 256 / BLEND_LEVEL_COUNT
+0x13f020	dirsurf	?ShadeBlt@CDDSurface@@QAEHPAUtagRECT@@PAV1@0H@Z	86.6081	86.3354	edited: RECT* for struct tagRECT*, and 8 written as 256 / BLEND_LEVEL_COUNT; same bytes as before the edit, which was at 86.3354 on main
+0x164180	ddrawsurfacepair	?DrawCross@CVirtPage@@QAEXHH@Z	100.0000	99.8356	edited: PixelOffset for the product written out; the two factors load in the other order, which both spellings do by turns with the headers in front (100 before the rebase); the text before the edit was at 99.8356

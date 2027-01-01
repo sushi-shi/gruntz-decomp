@@ -43,8 +43,8 @@ public:
     }
 
     virtual b32 Resize(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
-    virtual b32 Create(i32 w, i32 h, ColorDepth bpp, i32 flags);
-    virtual b32 Create(CDDSurface* src);
+    virtual b32 Init(i32 w, i32 h, ColorDepth bpp, i32 flags);
+    virtual b32 Init(CDDSurface* src);
     virtual b32 LoadImage(CRezItm* src);
     virtual b32 LoadImageFile(char* path);
 

@@ -54,16 +54,16 @@ b32 CDisplayBuffers::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_backBuffer = new CVirtPage(m_world, IDX(DDRAW_PAGE_BACK), 0);
     m_overlayBuffer = new CVirtPage(m_world, IDX(DDRAW_PAGE_OVERLAY), 0);
 
-    if (!m_frontSurface->Create(w, h, bpp)) {
+    if (!m_frontSurface->Init(w, h, bpp)) {
         GetWorld()->SetInitError(WORLDERR_FRONT_SURFACE);
         return false;
     }
-    if (!m_backBuffer->Create(w, h, bpp, 0)) {
+    if (!m_backBuffer->Init(w, h, bpp, 0)) {
         GetWorld()->SetInitError(WORLDERR_BACK_SURFACE);
         return false;
     }
     if (!HAS(flags, SURFACEMGR_SKIP_OVERLAY)) {
-        if (!m_overlayBuffer->Create(w, h, bpp, 0)) {
+        if (!m_overlayBuffer->Init(w, h, bpp, 0)) {
             GetWorld()->SetInitError(WORLDERR_OVERLAY_SURFACE);
             return false;
         }
@@ -184,7 +184,7 @@ b32 CDisplayBuffers::CreateOverlay(b32 copyFromBack, i32 flags) {
     if (m_overlayBuffer->IsValid()) {
         return false;
     }
-    if (!m_overlayBuffer->Create(
+    if (!m_overlayBuffer->Init(
             m_backBuffer->GetWidth(),
             m_backBuffer->GetHeight(),
             m_backBuffer->m_bpp,

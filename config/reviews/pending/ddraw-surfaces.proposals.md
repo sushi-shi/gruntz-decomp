@@ -47,9 +47,19 @@ lane's tree and taken out again.
   accessor. The states lane found the first in six more files. `Restore(RECT*,
   i32)` of today is `FillRect`.
 - **`GetPitch()`**: `DrawCross` still writes `m_surface->m_apiDesc.lPitch`.
-  `PixelOffset(x, y)` is proven by two more functions, `DrawBox` and
-  `DrawCross`: both are exact with it, and 91.75 and 99.84 with the product
-  written out.
+  `PixelOffset(x, y)` is proven by one more function: `DrawBox` is exact with
+  it and was 91.75 with the product written out. In `DrawCross` the two
+  spellings take turns at 100 and 99.84 with the headers in front.
+- **The names follow dibmgr.** The surviving `CDib` is the twin of this class:
+  `Init` takes a size, bytes or a file name, the file form tests `.BMP`, `.PCX`
+  and `.PID` in the order of `LoadByExt` and falls back to a resource, and the
+  parts are `InitBmp`, `InitPcx`, `InitPid`, `InitRes` and `Term`. The verdicts
+  for the functions that create a surface say so, and the same holds for
+  `ResolveEx`, `LoadByExt` and `LoadKeyed` in `Image.h` and for `CreateOverlay`,
+  `CreatePrimary` and `CreateZBuffer` in `ddrawmgr.h`: `Init`. In retail's
+  vtables the form defined first, the one with a size, stands last in both
+  classes, where cl puts the overload declared first. Inferred: no name of the
+  class is in any binary.
 - **A name for the colour key -1** (no key), which `DIRSURF.cpp`,
   `DDSurfaceKinds.cpp`, `DDrawSurfacePair.cpp` and `CDDrawShadeBlit` use, and an
   enumerator for bit 1 of `m_dontOwn` (`m_flags`): do not release.

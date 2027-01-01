@@ -82,9 +82,9 @@ void CTransientDrawList::Clear() {
 }
 
 RVA(0x00163c90, 0x116)
-b32 CVirtPage::Create(i32 w, i32 h, ColorDepth bpp, i32 flags) {
+b32 CVirtPage::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_flags = flags;
-    if (!CRenderSurface::Create(w, h, bpp)) {
+    if (!CRenderSurface::Init(w, h, bpp)) {
         if (m_id == IDX(DDRAW_PAGE_BACK)) {
             GetWorld()->SetInitError(WORLDERR_FRONT_DIMENSIONS);
         } else {
@@ -120,14 +120,14 @@ b32 CVirtPage::Create(i32 w, i32 h, ColorDepth bpp, i32 flags) {
 }
 
 RVA(0x00163db0, 0x64)
-b32 CVirtPage::Create(CDDSurface* src) {
+b32 CVirtPage::Init(CDDSurface* src) {
     if (src == NULL) {
         return false;
     }
     i32 w = src->GetWidth();
     ColorDepth bpp = src->GetBitDepth();
     i32 h = src->GetHeight();
-    if (!CRenderSurface::Create(w, h, bpp)) {
+    if (!CRenderSurface::Init(w, h, bpp)) {
         return false;
     }
     m_id = IDX(DDRAW_PAGE_FOREIGN_SURFACE);
@@ -342,7 +342,7 @@ void CVirtPage::DrawLabel(RECT* rc, char* text) {
 const i32 MODEX_MAX_WIDTH = 320;
 
 RVA(0x001644a0, 0x1b0)
-b32 CDDrawFrontSurface::Create(i32 w, i32 h, ColorDepth bpp) {
+b32 CDDrawFrontSurface::Init(i32 w, i32 h, ColorDepth bpp) {
     CWap* world = GetWorld();
     m_width = w;
     m_height = h;

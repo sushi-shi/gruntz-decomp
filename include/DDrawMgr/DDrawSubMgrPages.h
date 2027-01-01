@@ -84,7 +84,7 @@ public:
         return CLASSID_RENDER_SURFACE;
     }
 
-    virtual b32 Create(i32 w, i32 h, ColorDepth bpp);
+    virtual b32 Init(i32 w, i32 h, ColorDepth bpp);
     virtual b32 Resize(i32 w, i32 h, ColorDepth bpp);
 
     i32 GetWidth() const {
@@ -114,7 +114,7 @@ inline CRenderSurface::~CRenderSurface() {
 }
 
 RVA(0x00158fd0, 0x41)
-inline b32 CRenderSurface::Create(i32 w, i32 h, ColorDepth bpp) {
+inline b32 CRenderSurface::Init(i32 w, i32 h, ColorDepth bpp) {
     if (w <= 0 || h <= 0) {
         return false;
     }
@@ -169,7 +169,7 @@ public:
         return CLASSID_FRONT_SURFACE;
     }
 
-    virtual b32 Create(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
+    virtual b32 Init(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
     virtual b32 Resize(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
 
     b32 RestoreIfLost();

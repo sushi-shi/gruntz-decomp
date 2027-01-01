@@ -10,30 +10,30 @@ names	enumerator:DDSurfacePoolKind::POOLKIND_FILEIMAGE	keep	the subclass that re
 names	enumerator:DDSurfacePoolKind::POOLKIND_OVERLAY	keep	the subclass that returns it
 names	enumerator:DDSurfacePoolKind::POOLKIND_ZBUFFER	keep	the subclass that returns it
 names	enumerator:DDSurfacePoolKind::POOLKIND_MODE	rename:POOLKIND_PRIMARY	CDDrawPrimarySurface returns it
-names	enum:FileImageFormat	keep	the file types the loaders tell apart by extension and by resource tag
-names	enumerator:FileImageFormat::FMT_BMP	keep	the file types the loaders tell apart by extension and by resource tag
-names	enumerator:FileImageFormat::FMT_PCX	keep	the file types the loaders tell apart by extension and by resource tag
-names	enumerator:FileImageFormat::FMT_PID	keep	the file types the loaders tell apart by extension and by resource tag
-names	enumerator:FileImageFormat::FMT_RID	keep	the file types the loaders tell apart by extension and by resource tag
+names	enum:FileImageFormat	keep	the file types the loaders tell apart; the surviving Dib.h lists the same four in the same order as DIB_DT_BMP to DIB_DT_PID, one number higher
+names	enumerator:FileImageFormat::FMT_BMP	keep	the file types the loaders tell apart; the surviving Dib.h lists the same four in the same order as DIB_DT_BMP to DIB_DT_PID, one number higher
+names	enumerator:FileImageFormat::FMT_PCX	keep	the file types the loaders tell apart; the surviving Dib.h lists the same four in the same order as DIB_DT_BMP to DIB_DT_PID, one number higher
+names	enumerator:FileImageFormat::FMT_PID	keep	the file types the loaders tell apart; the surviving Dib.h lists the same four in the same order as DIB_DT_BMP to DIB_DT_PID, one number higher
+names	enumerator:FileImageFormat::FMT_RID	keep	the file types the loaders tell apart; the surviving Dib.h lists the same four in the same order as DIB_DT_BMP to DIB_DT_PID, one number higher
 names	typedef:PidFlags	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
 names	enumerator:PID_EMBEDDED_PALETTE	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
-names	enumerator:PID_FILL_IS_WORD	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
-names	enumerator:PID_GRAMMAR_SKIPRUN	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
 names	enumerator:PID_SRC_8BPP	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
 names	enumerator:PID_SRC_8BPP_SHADE	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
 names	enumerator:PID_SYSTEM_MEMORY	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
 names	enumerator:PID_TRANSPARENCY	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
 names	enumerator:PID_VIDEO_MEMORY	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
-names	struct:PidHeader	keep	the eight words in front of the pixels; fits its readers
-names	field:PidHeader::m_fill	keep	the eight words in front of the pixels; fits its readers
-names	field:PidHeader::m_flags	keep	the eight words in front of the pixels; fits its readers
-names	field:PidHeader::m_formatTag	keep	the eight words in front of the pixels; fits its readers
-names	field:PidHeader::m_height	keep	the eight words in front of the pixels; fits its readers
-names	field:PidHeader::m_offsetX	keep	the eight words in front of the pixels; fits its readers
-names	field:PidHeader::m_offsetY	keep	the eight words in front of the pixels; fits its readers
-names	field:PidHeader::m_pixels	keep	the eight words in front of the pixels; fits its readers
-names	field:PidHeader::m_width	keep	the eight words in front of the pixels; fits its readers
-names	field:PidHeader::m_reserved1c	todo	the writer stores 0 and no reader looks at it; by its offset the name is m_reserved
+names	enumerator:PID_GRAMMAR_SKIPRUN	rename:IDF_RLECOMPRESSED	the surviving Dib.h: #define IDF_RLECOMPRESSED 0x00000020, tested by CDib::InitPid
+names	enumerator:PID_FILL_IS_WORD	rename:IDF_KEYINDEX	the surviving Dib.h: #define IDF_KEYINDEX 0x00000100; the key index is the low word of user1
+names	struct:PidHeader	keep	the words in front of the pixels; fits CDib::InitPid too
+names	field:PidHeader::m_flags	keep	the words in front of the pixels; fits CDib::InitPid too
+names	field:PidHeader::m_height	keep	the words in front of the pixels; fits CDib::InitPid too
+names	field:PidHeader::m_offsetX	keep	the words in front of the pixels; fits CDib::InitPid too
+names	field:PidHeader::m_offsetY	keep	the words in front of the pixels; fits CDib::InitPid too
+names	field:PidHeader::m_pixels	keep	the words in front of the pixels; fits CDib::InitPid too
+names	field:PidHeader::m_width	keep	the words in front of the pixels; fits CDib::InitPid too
+names	field:PidHeader::m_formatTag	rename:m_id	the surviving CDib::InitPid reads the words id, flags, width, height, x, y, user1, user2
+names	field:PidHeader::m_fill	rename:m_user1	user1 of CDib::InitPid, the key index with IDF_KEYINDEX
+names	field:PidHeader::m_reserved1c	rename:m_user2	user2 of CDib::InitPid, as PidWriteHeader has it
 names	field:CDDSurface::m_bitDepth	keep	read with its writers in DIRSURF.cpp; the name fits
 names	field:CDDSurface::m_bytesPerPixel	keep	read with its writers in DIRSURF.cpp; the name fits
 names	field:CDDSurface::m_bytesPerRow	keep	read with its writers in DIRSURF.cpp; the name fits
@@ -60,9 +60,9 @@ names	method:CDDSurface::Blit816	keep	Blit<destination depth><source depth>; Bli
 names	method:CDDSurface::Blit824	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
 names	method:CDDSurface::BlitDirect	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
 names	method:CDDSurface::BlitIntoDesc	rename:CreateSurface	calls IDirectDraw2::CreateSurface with the stored description and reads the format back; draws nothing
-names	method:CDDSurface::BlitSurf	rename:Create	creates a surface from size, depth and caps; draws nothing. With CreateFromDesc and Refresh it stands where cl puts overloads
-names	method:CDDSurface::CreateFromDesc	rename:Create	the form that takes a DDSURFACEDESC; an overload by the order of the vtable (inferred)
-names	method:CDDSurface::Refresh	rename:Create	wraps an existing IDirectDrawSurface and marks it not to be released; an overload by the order of the vtable (inferred)
+names	method:CDDSurface::BlitSurf	rename:Init	creates a surface from size, depth and caps; draws nothing. Inferred from dibmgr, the surviving sister library: CDib has Init overloads for a size, for bytes and for a file
+names	method:CDDSurface::CreateFromDesc	rename:Init	the overload that takes a DDSURFACEDESC; inferred, as BlitSurf
+names	method:CDDSurface::Refresh	rename:Init	the overload that wraps an existing IDirectDrawSurface and marks it not to be released; inferred, as BlitSurf
 names	method:CDDSurface::Blt	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
 names	method:CDDSurface::BltEx	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
 names	method:CDDSurface::BltFast	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
@@ -75,7 +75,6 @@ names	method:CDDSurface::GetColorKey	keep	wraps the IDirectDrawSurface call of t
 names	method:CDDSurface::Clear	keep	read in DIRSURF.cpp with its callers; the name fits
 names	method:CDDSurface::Fill	keep	read in DIRSURF.cpp with its callers; the name fits
 names	method:CDDSurface::FlipVertical	keep	read in DIRSURF.cpp with its callers; the name fits
-names	method:CDDSurface::FreeSurfaces	keep	read in DIRSURF.cpp with its callers; the name fits
 names	method:CDDSurface::GetBitDepth	keep	read in DIRSURF.cpp with its callers; the name fits
 names	method:CDDSurface::GetDirectDrawSurface	keep	read in DIRSURF.cpp with its callers; the name fits
 names	method:CDDSurface::GetHeight	keep	read in DIRSURF.cpp with its callers; the name fits
@@ -110,19 +109,20 @@ names	method:CDDSurface::DecodeThunk	rename:DrawWall	draws a thick line as the q
 names	method:CDDSurface::RotateBlit	rename:ScaleBlit	passes angle 0 and the scale: the two names are swapped
 names	method:CDDSurface::ScaleBlit	rename:RotateBlit	passes the angle and scale 1: the two names are swapped
 names	method:CDDSurface::RotateScaleBlit	keep	passes both
-names	method:CDDSurface::CreateFromBmpData	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
-names	method:CDDSurface::CreateFromBmpFile	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
-names	method:CDDSurface::CreateFromPcxData	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
-names	method:CDDSurface::CreateFromPcxFile	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
-names	method:CDDSurface::DecodeBmp	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
-names	method:CDDSurface::DecodePcx	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
-names	method:CDDSurface::DecodePid	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
-names	method:CDDSurface::LoadBmp	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
-names	method:CDDSurface::LoadPcx	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
-names	method:CDDSurface::LoadPid	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
-names	method:CDDSurface::DecodePcxData	rename:CreateFromPidData	takes a PidHeader and creates the surface; ResolveEx calls it for FMT_PID beside CreateFromPcxData and CreateFromBmpData
-names	method:CDDSurface::DecodePcxEx	rename:CreateFromPidFile	LoadByExt calls it for .PID beside CreateFromPcxFile and CreateFromBmpFile
-names	method:CDDSurface::Load	rename:CreateFromResource	FindResource RT_BITMAP; LoadByExt calls it when the name has no known extension
+names	method:CDDSurface::DecodeBmp	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+names	method:CDDSurface::DecodePcx	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+names	method:CDDSurface::DecodePid	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+names	method:CDDSurface::LoadBmp	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+names	method:CDDSurface::LoadPcx	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+names	method:CDDSurface::LoadPid	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+names	method:CDDSurface::FreeSurfaces	rename:Term	releases everything; the destructor calls it, as ~CDib calls Term
+names	method:CDDSurface::CreateFromBmpData	rename:InitBmp	creates the surface from it; inferred from dibmgr, whose CDib::InitBmp, InitPcx, InitPid and InitRes take the bytes or the file name and are chosen by the same tests in the same order
+names	method:CDDSurface::CreateFromBmpFile	rename:InitBmp	creates the surface from it; inferred from dibmgr, whose CDib::InitBmp, InitPcx, InitPid and InitRes take the bytes or the file name and are chosen by the same tests in the same order
+names	method:CDDSurface::CreateFromPcxData	rename:InitPcx	creates the surface from it; inferred from dibmgr, whose CDib::InitBmp, InitPcx, InitPid and InitRes take the bytes or the file name and are chosen by the same tests in the same order
+names	method:CDDSurface::CreateFromPcxFile	rename:InitPcx	creates the surface from it; inferred from dibmgr, whose CDib::InitBmp, InitPcx, InitPid and InitRes take the bytes or the file name and are chosen by the same tests in the same order
+names	method:CDDSurface::DecodePcxData	rename:InitPid	takes a PidHeader and creates the surface, no PCX; ResolveEx calls it for FMT_PID. Inferred from dibmgr, CDib::InitPid
+names	method:CDDSurface::DecodePcxEx	rename:InitPid	LoadByExt calls it for .PID; the overload with the file name. Inferred from dibmgr, CDib::InitPid
+names	method:CDDSurface::Load	rename:InitRes	FindResource RT_BITMAP, called when the name has no known extension, as CDib::Init calls InitRes
 names	method:CDDSurface::DecodeByteRun1Plane	keep	the PCX decoders into memory
 names	method:CDDSurface::DecodeByteRun3Planes	keep	the PCX decoders into memory
 names	method:CDDSurface::SaveDispatch	rename:SaveBmp	every branch writes a BMP: it chooses by the depth of the surface
@@ -132,7 +132,7 @@ names	method:CDDSurface::SaveTga	rename:SaveBmp24	writes BM and a BITMAPINFOHEAD
 names	file:DDrawSubMgrPages.h	rename:PageMgr.h	holds the pages and their manager; follows the class
 names	file:DDrawSubMgrPages.cpp	rename:PageMgr.cpp	holds CDisplayBuffers only; follows the class
 names	file:DDrawSubMgrPagesInline.h	rename:PageMgrInline.h	follows DDrawSubMgrPages.h
-names	class:CRenderSurface	rename:CPage	proven: Claw's RTTI gives CVirtPage the bases CPage, CWapObj, CObject, and slot 9 of its vtable (1998-01-06, 0x51c114) is this class's Create, byte for byte
+names	class:CRenderSurface	rename:CPage	proven: Claw's RTTI gives CVirtPage the bases CPage, CWapObj, CObject, and slot 9 of its vtable (1998-01-06, 0x51c114) is this class's first Init, byte for byte
 names	class:CDDrawFrontSurface	rename:CFrontPage	inferred: the third page, beside CVirtPage under CPage; its own name is in no RTTI
 names	class:CDisplayBuffers	rename:CPageMgr	inferred: holds the three pages, made by CWap beside CDynamicMgr, CLogicMgr, CAniMgr and CSoundMgr; library object, no jump
 names	enum:DDrawPageKind	keep	the id a page is made with and tests
@@ -154,13 +154,14 @@ names	field:CRenderSurface::m_width	keep	read with every reader and writer in th
 names	method:CRenderSurface::GetHeight	keep	read with every reader and writer in the lane; the name fits
 names	method:CRenderSurface::GetSurface	keep	read with every reader and writer in the lane; the name fits
 names	method:CRenderSurface::GetWidth	keep	read with every reader and writer in the lane; the name fits
-names	method:CRenderSurface::Create	keep	was SetGeometry: the first page creates the device and its surface with it, CVirtPage adds two overloads
-names	method:CDDrawFrontSurface::Create	keep	was SetGeometry: the first page creates the device and its surface with it, CVirtPage adds two overloads
+names	method:CRenderSurface::Init	keep	was SetGeometry and Create: the front page creates the device and its surface with it, CVirtPage adds two overloads; Init is what every recovered class of the team calls it (inferred)
+names	method:CDDrawFrontSurface::Init	keep	was SetGeometry and Create: the front page creates the device and its surface with it, CVirtPage adds two overloads; Init is what every recovered class of the team calls it (inferred)
+names	method:CVirtPage::Init	keep	was SetGeometry and Create: the front page creates the device and its surface with it, CVirtPage adds two overloads; Init is what every recovered class of the team calls it (inferred)
 names	method:CRenderSurface::Resize	keep	was SetGeom: makes the surfaces again for another size or depth
 names	method:CDDrawFrontSurface::Resize	keep	was SetGeom: makes the surfaces again for another size or depth
 names	method:CVirtPage::Resize	keep	was SetGeom: makes the surfaces again for another size or depth
-names	method:CRenderSurface::SetGeometry	rename:Create	done
-names	method:CDDrawFrontSurface::SetGeometry	rename:Create	done
+names	method:CRenderSurface::SetGeometry	rename:Init	done
+names	method:CDDrawFrontSurface::SetGeometry	rename:Init	done
 names	method:CRenderSurface::SetGeom	rename:Resize	done
 names	method:CDDrawFrontSurface::SetGeom	rename:Resize	done
 names	method:CVirtPage::SetGeom	rename:Resize	done
@@ -262,11 +263,10 @@ names	typedef:SurfaceRestoreFn	keep	fits
 names	typedef:WorldSerializationCallback	keep	fits
 names	file:DDrawSurfacePair.h	rename:VirtPage.h	holds CVirtPage
 names	file:DDrawSurfacePair.cpp	todo	holds the members of ten classes, see the proposals; no pair of surfaces in it
-names	enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	keep	the flags of CVirtPage::Create
-names	enumerator:RENDER_BUFFER_SYSTEM_MEMORY	keep	the flags of CVirtPage::Create
-names	typedef:RenderBufferFlags	keep	the flags of CVirtPage::Create
+names	enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	keep	the flags of CVirtPage::Init
+names	enumerator:RENDER_BUFFER_SYSTEM_MEMORY	keep	the flags of CVirtPage::Init
+names	typedef:RenderBufferFlags	keep	the flags of CVirtPage::Init
 names	field:CVirtPage::m_ownsSurface	keep	Unload releases the surface only with it
-names	method:CVirtPage::Create	keep	read with every caller; the name fits
 names	method:CVirtPage::DrawBox	keep	read with every caller; the name fits
 names	method:CVirtPage::DrawCount	keep	read with every caller; the name fits
 names	method:CVirtPage::DrawCross	keep	read with every caller; the name fits
@@ -274,7 +274,8 @@ names	method:CVirtPage::DrawLabel	keep	read with every caller; the name fits
 names	method:CVirtPage::LoadImageFile	keep	read with every caller; the name fits
 names	method:CVirtPage::Copy	keep	read with every caller; the name fits
 names	method:CVirtPage::CopyFrom	rename:Copy	done: fits retail's jump table (0.5 percent)
-names	method:CVirtPage::InitFromSurface	rename:Create	done: an overload; retail's vtable holds the two in cl's order for overloads, the reverse of the definitions
+names	method:CVirtPage::InitFromSurface	rename:Init	done: an overload; retail's vtable holds the two in cl's order for overloads, the reverse of the definitions
+names	method:CVirtPage::Create	rename:Init	done
 names	method:CVirtPage::ResolveImageName	rename:LoadImageFile	done: loads an image file
 names	macro:COPY_RENDER_BUFFER	rename:CopyPage	done: an inline function; really the inline member CVirtPage::Copy, see the proposals
 names	function:CopyPage	keep	the body of CVirtPage::Copy until that is the inline member it was
@@ -454,7 +455,7 @@ constants	value:c:@S@CTransientImage@F@PlaceImage#I#I#*$@S@CImageSet#I#	keep	b32
 constants	value:c:@S@CTransientImage@F@PlaceImage#I#I#*1C#I#	keep	b32 result or flag, tested plainly now
 constants	value:c:@S@CTransientPixel@F@PlacePixel#I#I#I#	keep	b32 result or flag, tested plainly now
 constants	value:c:@S@CTransientPixel@FI@m_pixelValue	keep	cleared
-constants	value:c:@S@CWapObj@FI@m_id/via:UNARY_OPERATOR	keep	WAPOBJ_ID_NONE is used where the lane wrote it; the destructor in WapObj.h sets it by name
+constants	value:c:@S@CWapObj@FI@m_id/via:UNARY_OPERATOR	keep	gone with the statement
 constants	return:c:@S@CVirtPage@F@IsValid#	keep	b32: false and true
 constants	unparsed:DDrawSurfacePair.h	keep	gone with the #pragma pack or the macro
 constants	unparsed:ResolveNodeMacros.h	keep	gone
@@ -543,7 +544,7 @@ constants	operand(<):c:DDSurfaceKinds.cpp@S@CDDrawPrimarySurface@F@InstallColorF
 constants	call:c:@S@CDDrawFrontSurface@F@CDDrawFrontSurface#*$@S@CWap#I#I#:argument:2	named	DDRAW_PAGE_FRONT
 constants	call:c:@S@CDDrawFrontSurface@F@CDDrawFrontSurface#*$@S@CWap#I#I#:argument:3	keep	no flag
 constants	call:c:@S@CVirtPage@F@CVirtPage#*$@S@CWap#I#I#:argument:3	keep	no flag
-constants	call:c:@S@CVirtPage@F@Create#I#I#$@E@ColorDepth#I#:argument:4	keep	no RenderBufferFlags: a surface in video memory
+constants	call:c:@S@CVirtPage@F@Create#I#I#$@E@ColorDepth#I#:argument:4	keep	b32 result or flag, tested plainly now
 constants	return:c:@S@CDisplayBuffers@F@CopyBackToOverlay#	keep	b32: false and true
 constants	return:c:@S@CDisplayBuffers@F@CopyFrontToOverlay#	keep	b32: false and true
 constants	return:c:@S@CDisplayBuffers@F@CopyOverlayToBack#	keep	b32: false and true
@@ -675,12 +676,13 @@ constants	extent:c:@S@CSnapshotHeader@FI@m_name	count/size	the name field of the
 constants	extent:c:@S@CSnapshotHeader@FI@m_reserved	count/size	the unread tail of the file header
 constants	value:c:@S@CTransientDrawItem@FI@m_renderPassesRemaining	count/size	one pass for each buffer of the flip
 constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@Open#*1C#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#@handle	keep	no such entry
+constants	call:c:@S@CVirtPage@F@Init#I#I#$@E@ColorDepth#I#:argument:4	keep	no RenderBufferFlags: a surface in video memory
 constants	extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromSource#*$@S@CRezItm#*1C#I#@name	count/size	text buffer
 constants	extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromTrailingData#*$@S@CRezItm#*1C#I#@name	count/size	text buffer
 constants	extent:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCount#*$@S@tagRECT#I#@text	count/size	text buffer
 constants	index:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@bits/via:+[1]	arithmetic	the second byte of a 16-bit pixel
 constants	operand(<):c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@i/via:*[1]	arithmetic	two bytes a pixel
-constants	value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@Create#I#I#$@E@ColorDepth#@backBufferCount	count/size	back buffers
+constants	value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@Init#I#I#$@E@ColorDepth#@backBufferCount	count/size	back buffers
 constants	value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@Resize#I#I#$@E@ColorDepth#@backBufferCount	count/size	back buffers
 constants	value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@n/via:+[1]	arithmetic	both ends count
 constants	value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@LoadImageA#*$@S@CRezItm#@loaded	keep	b32
