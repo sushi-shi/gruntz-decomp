@@ -420,27 +420,31 @@ pch = "auto"
 unit = "gamelevelmove"
 source = "src/Wwd/GameLevelMove.cpp"
 flags = "cpp-ob2"
+pch = "auto"
 
 [[unit]]
 unit = "levelplane"
 source = "src/DDrawMgr/LevelPlane.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
 unit = "uniformtileimageset"
 source = "src/Gruntz/UniformTileImageSet.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
+pch = "auto"
 
 [[unit]]
 unit = "recttileimageset"
 source = "src/Gruntz/RectTileImageSet.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
+pch = "auto"
 
 [[unit]]
 unit = "pixeltileimageset"
 source = "src/Gruntz/PixelTileImageSet.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
+pch = "auto"
 
 [[unit]]
 unit = "filestream"
@@ -468,7 +472,7 @@ flags = "cpp"
 [[unit]]
 unit = "cimage"
 source = "src/Image/CImage.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
@@ -840,7 +844,7 @@ pch = "auto"
 [[unit]]
 unit = "ddrawworkerregistry"
 source = "src/DDrawMgr/DDrawWorkerRegistry.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
@@ -870,38 +874,44 @@ pch = "gruntz"
 [[unit]]
 unit = "animgr"
 source = "src/DDrawMgr/AniMgr.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
+pch = "auto"
 
 [[unit]]
 unit = "anirecord"
 source = "src/DDrawMgr/AniRecord.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
+pch = "auto"
 
 [[unit]]
 unit = "wwdspatialmgr"
 source = "src/Wwd/WwdSpatialMgr.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
 unit = "wwdgrid"
 source = "src/Wwd/WwdGrid.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
+pch = "auto"
 
 [[unit]]
 unit = "wwdgameobject"
 source = "src/Wwd/WwdGameObject.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
+pch = "auto"
 
 [[unit]]
 unit = "aniadvancecursor"
 source = "src/Wwd/AniAdvanceCursor.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
+pch = "auto"
 
 [[unit]]
 unit = "wwdgameobjectrender"
 source = "src/Wwd/WwdGameObjectRender.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
+pch = "auto"
 
 [[unit]]
 unit = "soundmgr"
@@ -918,7 +928,7 @@ pch = "auto"
 [[unit]]
 unit = "dynamicmgr"
 source = "src/Wwd/DynamicMgr.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
@@ -954,6 +964,7 @@ pch = "auto"
 unit = "ddrawsurfacepair"
 source = "src/DDrawMgr/DDrawSurfacePair.cpp"
 flags = "cpp-ob2"
+pch = "auto"
 
 [[unit]]
 unit = "dinmgr2"
