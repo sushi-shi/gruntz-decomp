@@ -302,10 +302,8 @@ void CGrunt::StepBehavior(char*) {
         i32 tileY = m_tilePx.m_y >> TILE_SHIFT_PX;
         i32 objectId = grid->ObjectIdAt(tileX, tileY);
         if (objectId != 0) {
-            CDynamic* object = LookupObjectById(
-                reg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
-                objectId
-            );
+            CDynamic* object =
+                LookupObjectById(reg->World()->GetDynamicMgr()->m_objectsById, objectId);
             if (object == NULL) {
                 g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
             } else {
@@ -2359,10 +2357,8 @@ i32 CGrunt::FinishToobMoveAnimation() {
     }
     i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY);
     if (objectId != 0) {
-        CDynamic* object = LookupObjectById(
-            g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
-            objectId
-        );
+        CDynamic* object =
+            LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, objectId);
         if (object == NULL) {
             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
         } else {

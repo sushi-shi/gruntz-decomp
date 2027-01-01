@@ -20,7 +20,7 @@ statement order reached.
   ours and retail differ only in which of two values has which register, write
   the expression at each use instead of the local
   (`CPlane::UpdatePlaneViewRect`, `CPlane::ValidateTiles`), or make the local
-  later (`CFecMgr::ReadArchive`). One test less of a local in the source moves its stack
+  later (`CFecMgr::OpenArchive`). One test less of a local in the source moves its stack
   slot the same way (`LoadWwd`: one cleanup for two failures).
 - **`<new>` makes `operator delete` a function that cannot throw.** cl then drops
   the exception-state store in front of a `delete`. Retail has these stores in
@@ -44,10 +44,10 @@ middle of the run.
 | `worldmgr` | 93 of 101 | 99 (272) | `CanLandOnPlatform`, `ClimbUp`, `IsOnFloor`, `IsOnGround`, `IsOnPlatform`, `IsSolidAbove` |
 | `cimage` | 20 of 28 | 25 (488) | `BlitMirror`, `BlitMirrorInvert`, `BlitShade`, `BlitShadeMirror`, `RenderImage`; the other three with other counts |
 | `dib` | 22 of 25 | 25 (416) | `Fill`, `Init`, `InitBmp` |
-| `shadetablecache` | 18 of 26 | 21 (440) | `AlphaTable`, `BlendTable`, `GreyTable` |
+| `shadetablecache` | 18 of 26 | 21 (440) | `Palette16Table`, `BlendTable`, `Rgb444Table` |
 | `dirsurf` | 53 of 57 | 55 (24) | `Blit1624`, `ShadeRect` |
 | `dynamicmgr` | 93 of 98 | 94 (105) | `ComputeChecksum` |
-| `fileimage` | 15 of 19 | 16 (4) | `CreateFromBmpData`; `CreateFromPcxData` with another count |
+| `fileimage` | 15 of 19 | 16 (4) | `InitBmp`; `InitPcx` with another count |
 | `fontrenderer` | 10 of 12 | 11 (248) | `DrawWrapped` |
 | `fadershape` | 7 of 8 | 8 (36) | `RenderFrame` |
 | `dotobject` | 3 of 4 | 4 (102) | `Render` |
@@ -93,10 +93,10 @@ middle of the run.
 - **`CWwdGrid::Setup`** (99.97): the first temporary lies in the rectangle's slot in
   retail. Slots are given by weight over size, where the rectangle ties with the
   two cell sizes (4 of 16 bytes, 1 of 4): one reference more to it decides it.
-- **The shade tables**: `AddTable` keeps `v * scale` inside the pixel loop and cl
+- **The shade tables**: `BrightenTable` keeps `v * scale` inside the pixel loop and cl
   moves ours out of three loops (one step less with `f` assigned four times);
-  `SubTable` extends the blue value in place (`movzx dx,dl`), ours in another
-  register; `HueRampTable` and `FlashTable` differ in one place of the floating
+  `TintTable` extends the blue value in place (`movzx dx,dl`), ours in another
+  register; `ColorRampTable` and `FlashTable` differ in one place of the floating
   point order, whatever the operand order of the macro.
 - **`CDDrawShadeBlit`**: `EncodeRle16` clears `pos` in front of the `new` and keeps
   the other zeroes in it; `BuildRle` loads the width in front of the test of the
@@ -106,18 +106,18 @@ middle of the run.
   the previous one, in either order of the comparison; the texture mask of
   `DrawTexturedPolygon` is `(width + 0x3ffff) << 14` in retail, which is `width -
   1` cut to the bits that remain; `PolyIsConvexCW` negates `dy1`.
-- **`CDDSurface`**: `DecodeBmp` ties `this` with the source depth for a stack slot;
-  `SaveRle16` gives the row cursor EDI; `FlipVertical` recomputes `height - y`.
+- **`CDirectDrawSurface`**: `DecodeBmp` ties `this` with the source depth for a stack slot;
+  `SaveBmp16` gives the row cursor EDI; `FlipVertical` recomputes `height - y`.
 - **`CFaderFlat::RenderFrame`** (99.27): one load in front of an addition in the
   third of five copies.
-- **`CSoundMgr::ConfigurePrimaryFromFirstCue`** was not worked on: its best score is
+- **`CSoundMgr::ConfigurePrimaryFromFirstSound`** was not worked on: its best score is
   100 and nothing new speaks about the callee's cost.
 
 ## For others
 
 - The level's region and cell sizes are `SIZE` with an accessor each; `LevelDims`
   is gone. `CGruntzMgr::RecomputeViewScale` still writes the three region sizes
-  itself and calls `MainPlaneNotify` behind each: one setter of `CWorldMgr`
+  itself and calls `UpdateActiveRegionSizes` behind each: one setter of `CWorldMgr`
   (`level-map.md`), not tried here.
 - `SetStateFlags`, `SetObjectType`, `SetHitTypeFlags`, `CWapObj::SetFlags` and
   `WwdRegion::SetObject` are new setters, all proved by registers or by a store

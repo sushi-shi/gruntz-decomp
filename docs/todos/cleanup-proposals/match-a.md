@@ -29,19 +29,19 @@ The patch, to be formatted after it is applied:
          if (key != 0) {
 -            CDynamic* obj = NULL;
 -            CDynamic* hit = NULL;
--            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(key, obj)) {
+-            if (g_gameReg->World()->GetDynamicMgr()->LookupRegisteredObject(key, obj)) {
 -                hit = obj;
 -            }
-+            CDynamic* hit = LookupObjectById(g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById, key);
++            CDynamic* hit = LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, key);
              if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {
 @@ -134,7 +131,3 @@
          if (key != 0) {
 -            CDynamic* obj = NULL;
 -            CDynamic* hit = NULL;
--            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(key, obj)) {
+-            if (g_gameReg->World()->GetDynamicMgr()->LookupRegisteredObject(key, obj)) {
 -                hit = obj;
 -            }
-+            CDynamic* hit = LookupObjectById(g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById, key);
++            CDynamic* hit = LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, key);
              if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {
 --- a/src/Gruntz/Play.cpp
 +++ b/src/Gruntz/Play.cpp
@@ -49,13 +49,13 @@ The patch, to be formatted after it is applied:
                  if (warlordId != 0) {
 -                    CDynamic* found = NULL;
 -                    CDynamic* warlord = NULL;
--                    if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
+-                    if (g_gameReg->World()->GetDynamicMgr()->LookupRegisteredObject(
 -                            warlordId,
 -                            found
 -                        )) {
 -                        warlord = found;
 -                    }
-+                    CDynamic* warlord = LookupObjectById(g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById, warlordId);
++                    CDynamic* warlord = LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, warlordId);
                      if (warlord != NULL && warlord->m_logicRecord->m_userLogic != NULL) {
 --- a/src/Gruntz/GruntzMgr.cpp
 +++ b/src/Gruntz/GruntzMgr.cpp
@@ -66,9 +66,9 @@ The patch, to be formatted after it is applied:
 @@ -1194,5 +1195,4 @@
              if (warlordId) {
 -                CDynamic* object = NULL;
--                if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(warlordId, object)
+-                if (g_gameReg->World()->GetDynamicMgr()->LookupRegisteredObject(warlordId, object)
 -                    && object) {
-+                CDynamic* object = LookupObjectById(g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById, warlordId);
++                CDynamic* object = LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, warlordId);
 +                if (object) {
                      CWarlord* warlord =
 --- a/src/Gruntz/InGameIcon.cpp
@@ -80,9 +80,9 @@ The patch, to be formatted after it is applied:
 @@ -597,5 +598,4 @@
          if (occupantId != 0) {
 -            CDynamic* occupant = NULL;
--            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(occupantId, occupant)
+-            if (g_gameReg->World()->GetDynamicMgr()->LookupRegisteredObject(occupantId, occupant)
 -                && occupant != NULL) {
-+            CDynamic* occupant = LookupObjectById(g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById, occupantId);
++            CDynamic* occupant = LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, occupantId);
 +            if (occupant != NULL) {
                  occupant->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
 ```
@@ -114,9 +114,9 @@ Costs and budgets are those of `gruntz walls inline-trace`.
 - `FindDetourStep` 0x06f2f0 (99.28): the size limit, not the budget. The
   expansions reach 35013 where the compiler stops at 35000, so one
   `CellFlagsAt` near the end is called that retail expands. Any one of these
-  fits: `EntrancePx` 2 to 7 cheaper, the two-argument `Coord` constructor 7 to 19
+  fits: `DestinationPx` 2 to 7 cheaper, the two-argument `Coord` constructor 7 to 19
   cheaper, one default constructed `Coord` fewer, `IsCellPassable` exactly 1
-  cheaper. Comparing `m_entrancePx` itself gives the count and 99.55, but loses
+  cheaper. Comparing `m_destinationPx` itself gives the count and 99.55, but loses
   the copy that retail makes in front of the comparison. Five bodies of
   `IsCellPassable` cost 50 to 59, none of them 58.
 - `UseTool` 0x06dae0 (90.39): retail keeps `worldX` in EBP and `cellTileX` in
@@ -167,7 +167,7 @@ Costs and budgets are those of `gruntz walls inline-trace`.
   `GetClosestFriendlyGrunt` 0x077f80.
 - Not worked on: `OnMouseMove` 0x078a50 beyond its object lookup (three later
   builds have a second version, six instructions differ) and
-  `WireTileSwitchLogic` 0x06c130.
+  `StepOnTile` 0x06c130.
 
 ## Useful elsewhere
 

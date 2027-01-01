@@ -45,7 +45,7 @@ the first `Clip` gets its 60.
 ## What a constructed point explains
 
 `next = Coord(x, y - TILE_SIZE_PX)` adds -32, `Set` and the steps in place subtract 32.
-It settled `ClaimSwitchTile`, `StepCompassMove` and the knock-back of
+It settled `StepBombRun`, `StepToyMovement` and the knock-back of
 `ApplyCombatHitEffects`, where its 18 calls also supply the inline sites that were
 missing behind `GAME_CONVERSIONHIT`: no further accessor is wanted in the 41 sound
 lines. `ProcessGruntzCommand` (28 short) and `OnKeyDown` (16 short) have the same
@@ -57,7 +57,7 @@ which stands where.
 
 ## Open, and why
 
-- `HandleCombatContact`, `UpdateArrival`: the unit index of `UnitAt(m_arrivalCell...)`
+- `HandleCombatContact`, `StartToyUseAnimation`: the unit index of `UnitAt(m_arrivalCell...)`
   is a variable with a register of its own in one and a scratch value in the other,
   each time the reverse of ours from the same line. Compiler state.
 - `Freeze`, `Enter`, `SetMoving`, `FinishActiveAction`: the width in `CellFlagsAt` is
@@ -74,11 +74,11 @@ which stands where.
   has that store, so it stays at 96.30.
 - `StepGruntMovement`: not solved. Retail spills the column of the direction and keeps
   the row in a register, ours the other way round.
-- `Move`, `RectSegProbe`: the differences were read and the forms tried are worse.
+- `Move`, `SegmentCrossesRect`: the differences were read and the forms tried are worse.
 - `UpdateSmartChaser`, `UpdateToolThief`, `StepHitAndRunnerBehavior`, `UpdateBrickz`:
   only the list of differences was read (registers, stack slots, load order; one
   extra block in the first). Nothing was tried.
-- `MoveTo`: only the constructed point was tried. `PathScan` and `CMotionMgr::Step`
+- `MoveTo`: only the constructed point was tried. `FindDetour` and `CMotionMgr::Step`
   were not worked on.
 
 ## Tool

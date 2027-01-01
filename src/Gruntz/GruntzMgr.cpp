@@ -1191,10 +1191,8 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             m_gruntMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
             i32 warlordId = g_gameReg->GetPlayer(0).GetWarlordObjectId();
             if (warlordId) {
-                CDynamic* object = LookupObjectById(
-                    g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
-                    warlordId
-                );
+                CDynamic* object =
+                    LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, warlordId);
                 if (object != NULL) {
                     CWarlord* warlord =
                         static_cast<CWarlord*>(object->GetLogicRecord()->UserLogic());

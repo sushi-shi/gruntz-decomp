@@ -587,7 +587,7 @@ b32 CGrunt::ApplyCombatHitEffects(
     CMapMgr* grid = g_gameReg->GetMapMgr();
     i32 newTileY = newPos.m_y >> TILE_SHIFT_PX;
     i32 newTileX = newPos.m_x >> TILE_SHIFT_PX;
-    Coord tile = ScreenTile(LastTilePx());
+    Coord tile = ScreenTile(TilePx());
     if (!grid->CanStepBetween(
             tile.m_x,
             tile.m_y,
@@ -602,7 +602,7 @@ b32 CGrunt::ApplyCombatHitEffects(
     if (m_betweenTiles == false) {
         m_gruntMgr->StepOffTile(this, m_tilePx.m_x, m_tilePx.m_y);
     }
-    Coord oldTile = ScreenTile(LastTilePx());
+    Coord oldTile = ScreenTile(TilePx());
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldTile.m_x, oldTile.m_y);
     g_gameReg->GetMapMgr()
         ->AcquireCellOccupancy(newTileX, newTileY, GetPlayerIndex(), GetUnitIndex());
