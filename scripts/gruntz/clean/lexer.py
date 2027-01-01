@@ -51,9 +51,9 @@ def clean_source(text):
                    if kind == 'comment' and not re.search(
                        r'copyright|SPDX-License|permission is hereby', word, re.I)
                    else word for kind, word in tokens(text))
-    # rva.h also supplies the project's integer types.
+    # rva.h also supplies the project's integer types: ProjectInts.h does that.
     text = re.sub(r'(?m)^(\s*#\s*include\s*)[<"]rva\.h[>"]',
-                  r'\1<Ints.h>', text)
+                  r'\1<ProjectInts.h>', text)
     stream = list(tokens(text))
 
     def rewrite(parts):

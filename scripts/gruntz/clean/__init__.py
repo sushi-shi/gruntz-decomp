@@ -1,6 +1,16 @@
-"""Export one standalone C++ source project from a committed reconstruction."""
+"""Export one standalone C++ source project from a committed reconstruction.
+
+    gruntz clean --out DIR [--ref REVISION | --working-tree] [--verify]
+
+The project compiles and links on its own, on the link line `gruntz link` uses
+(docs/vc5/linker-flags.md). What that line is made from here (retail's link
+order, the archive plan, the precompiled headers) reaches the project as plain
+lists in `build.json`. `--verify` builds the project and compares it with what
+`gruntz link` makes here (gruntz.clean.candidate).
+"""
 
 import argparse
+import ast
 import hashlib
 import io
 import json
@@ -16,6 +26,43 @@ from gruntz.clean.lexer import clean_source
 TEMPLATE = 'scripts/gruntz/clean/project/'
 MARKER = '.gruntz-source-export'
 BRIDGES = ('__init__.py', 'wine.py', 'cl.py', 'import_library.py', 'link.py', 'rc.py')
+#: Modules of the project made from single definitions of ours, so the project
+#: has no second version of them: {output: (module, names, docstring)}.
+PARTS = {
+    'scripts/gruntzbuild/linker.py': (
+        'scripts/gruntz/graph/link.py',
+        ('QSORT_DLL', 'LINKER_DIR', '_pe', '_file_offset', 'import_slot', 'bind_import',
+         'era_qsort_linker', 'frozen_clock'),
+        """The linker as it ran in 1998: a copy of link.exe and a clock that stands still.
+
+link.exe sorts with the `qsort` of its host's MSVCRT.DLL and leaves ties, so
+the order of the import tables depends on that function. The copy takes it
+from a small DLL built out of the toolchain's own LIBCMT.LIB. It also stamps
+the image with the present time, unless its clock is frozen."""),
+    'scripts/gruntzbuild/pch.py': (
+        'scripts/gruntz/graph/pch.py', ('AUTO', 'create_flags', 'use_flags'),
+        """The compiler flags that make and use a precompiled header."""),
+}
+#: Shipped only when a unit has a row in the table: the front end that counts
+#: so many names more (docs/tooling/names-in-front.md).
+NAMES_IN_FRONT = 'config/exact/names-in-front.tsv'
+TOLD_COMPILER = ('scripts/gruntz/names_in_front/compiler.py',
+                 'scripts/gruntzbuild/names_in_front.py')
+#: The second in the PE header of retail's GRUNTZ.EXE: 1998-12-05 00:26:55 UTC.
+LINK_SECOND = 912817615
+#: What rva.h is without the annotations. It stays a header of its own: cl 5.0
+#: counts every header file it opens among the names in front of a function, so
+#: with the integer types included directly some functions compile differently.
+INTS = '''#ifndef GRUNTZ_NO_PROJECT_INTS
+#include <Ints.h>
+#endif
+'''
+INTS_HEADER = f'''#ifndef GRUNTZ_PROJECTINTS_H
+#define GRUNTZ_PROJECTINTS_H
+
+{INTS}
+#endif
+'''
 
 
 def snapshot(repo, revision, working=False):
@@ -33,8 +80,88 @@ def snapshot(repo, revision, working=False):
                         for entry in archive if entry.isfile()}
 
 
+def renamed(text):
+    """One of our modules as a module of the project."""
+    return text.replace('gruntz.', 'gruntzbuild.').replace('`gruntz init`',
+                                                           '`python3 build.py`')
+
+
+def extract(text, names, docstring):
+    """A module that holds the top-level definitions `names` of the module
+    `text`, in its order, and the imports they use."""
+    tree, wanted, body, imports = ast.parse(text), set(names), [], []
+    for node in tree.body:
+        name = (node.name if isinstance(node, (ast.FunctionDef, ast.ClassDef)) else
+                node.targets[0].id if isinstance(node, ast.Assign)
+                and isinstance(node.targets[0], ast.Name) else None)
+        if name in wanted:
+            wanted.discard(name)
+            body.append(node)
+    if wanted:
+        raise ValueError(f'no definition of {", ".join(sorted(wanted))}')
+    used = {node.id for part in body for node in ast.walk(part) if isinstance(node, ast.Name)}
+    for node in tree.body:
+        if isinstance(node, (ast.Import, ast.ImportFrom)) and node.names[0].name != 'annotations':
+            kept = [alias for alias in node.names
+                    if (alias.asname or alias.name).split('.')[0] in used]
+            if kept:
+                node.names = kept
+                imports.append(ast.unparse(node))
+    parts = [f'"""{docstring}\n"""' if '\n' in docstring else f'"""{docstring}"""',
+             'from __future__ import annotations', '\n'.join(imports)]
+    previous = None
+    source = '\n\n'.join(part for part in parts if part)
+    for node in body:
+        plain = isinstance(node, ast.Assign)
+        source += ('\n' if plain and isinstance(previous, ast.Assign) else
+                   '\n\n' if plain else '\n\n\n') + ast.get_source_segment(text, node)
+        previous = node
+    return source + '\n'
+
+
+def link_plan(files, manifest, names):
+    """The link line of `gruntz link`, without retail's addresses: the objects
+    of the command line in order, and the libraries in order with the members
+    of those made here."""
+    from gruntz.graph import archives
+    from gruntz.graph.link import place_preludes
+    with tempfile.TemporaryDirectory() as temp:
+        order, plan = Path(temp) / 'link_order.tsv', Path(temp) / 'link_archives.tsv'
+        order.write_bytes(files['config/retail/link_order.tsv'])
+        plan.write_bytes(files['config/link_archives.tsv'])
+        line = archives.link_line(sorted(Path(f'{name}.obj') for name in names),
+                                  plan=archives.read_plan(plan), rows=archives.read_order(order))
+    stems = {path.stem for path in line.cmdline}
+    place_preludes(line, [(Path(f'{prelude_object(project, row)}.obj'), row['object_after'])
+                          for project, row in manifest.get('pch', {}).items()
+                          if row.get('object_after') in stems])
+    return {'time': LINK_SECOND,
+            'objects': [path.stem for path in line.cmdline],
+            'libraries': [{'name': library.name,
+                           **({'members': [path.stem for path in members]} if members else {})}
+                          for library, members in line.libraries]}
+
+
+def prelude_object(project, row):
+    """The name of the object a project's precompiled header leaves."""
+    return f'{project}.{PurePosixPath(row["source"]).stem}'
+
+
+def told(files):
+    """{unit: the names more its compiler counts}; empty without a table."""
+    if NAMES_IN_FRONT not in files:
+        return {}
+    from gruntz.names_in_front import table
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp) / 'names-in-front.tsv'
+        path.write_bytes(files[NAMES_IN_FRONT])
+        return table.names(path)
+
+
 def generate(files):
     manifest = tomllib.loads(files['config/units.toml'].decode())
+    projects = manifest.get('pch', {})
+    counts = told(files)
     units = []
     names = set()
     for unit in manifest['unit']:
@@ -44,14 +171,20 @@ def generate(files):
         names.add(name)
         if not source.startswith(('src/', 'vendor/')):
             raise ValueError(f'unsupported unit source: {source}')
-        units.append({'name': name, 'source': source, 'flags': manifest['flags'][unit['flags']]})
+        if unit.get('pch', 'auto') != 'auto' and unit['pch'] not in projects:
+            raise ValueError(f'{name}: unknown precompiled header {unit["pch"]}')
+        units.append({'name': name, 'source': source, 'flags': manifest['flags'][unit['flags']],
+                      **({'pch': unit['pch']} if 'pch' in unit else {}),
+                      **({'names_in_front': counts[name]} if name in counts else {})})
     if not units:
         raise ValueError('empty source manifest')
-    sources = {unit['source'] for unit in units}
+    sources = {unit['source'] for unit in units} | {row['source'] for row in projects.values()}
     sources.update(name for name in files if name.startswith(('src/', 'include/'))
                    and Path(name).suffix.lower() in ('.h', '.hpp', '.inl', '.inc', '.rc'))
     sources.discard('include/rva.h')
-    output = {}
+    if INTS not in files['include/rva.h'].decode() or 'include/ProjectInts.h' in files:
+        raise ValueError('include/rva.h is not what include/ProjectInts.h stands in for')
+    output = {'include/ProjectInts.h': INTS_HEADER.encode()}
     for name in sorted(sources):
         try:
             data = files[name]
@@ -68,14 +201,23 @@ def generate(files):
                                             or Path(name).name in ('README', 'LICENSE', 'COPYING')):
             output[name] = data
     for name in BRIDGES:
-        output[f'scripts/gruntzbuild/tool/{name}'] = files[f'scripts/gruntz/tool/{name}'].replace(
-            b'gruntz.', b'gruntzbuild.').replace(b'`gruntz init`', b'`python3 build.py`')
+        output[f'scripts/gruntzbuild/tool/{name}'] = renamed(
+            files[f'scripts/gruntz/tool/{name}'].decode()).encode()
+    for name, (module, wanted, docstring) in PARTS.items():
+        output[name] = renamed(extract(files[module].decode(), wanted, docstring)).encode()
+    if counts:
+        output[TOLD_COMPILER[1]] = renamed(files[TOLD_COMPILER[0]].decode()).encode()
     output['scripts/gruntzbuild/play.py'] = files['scripts/gruntz/graph/play.py']
     for name in ('scripts/gruntzbuild/__init__.py', 'scripts/gruntzbuild/core/__init__.py'):
         output[name] = b''
     for name in ('LICENSE', 'nix/toolchain.nix', 'nix/runtime.nix'):
         output[name] = files[name]
-    output['build.json'] = (json.dumps({'units': units}, indent=2) + '\n').encode()
+    output['build.json'] = (json.dumps({
+        'units': units,
+        'pch': {project: {'header': row['header'], 'source': row['source'],
+                          'object': prelude_object(project, row)}
+                for project, row in projects.items()},
+        'link': link_plan(files, manifest, names)}, indent=2) + '\n').encode()
     lock = json.loads(files['flake.lock'])
     nixpkgs = lock['nodes'][lock['nodes']['root']['inputs']['nixpkgs']]
     output['flake.lock'] = (json.dumps({'nodes': {'nixpkgs': nixpkgs,
@@ -133,26 +275,48 @@ def write_output(repo, requested, files, commit, working=False):
     return output
 
 
+def verify(repo, output):
+    """Build the project at `output` in its own Nix shell and compare it with
+    what `gruntz link` makes of the sources in `repo`."""
+    from gruntz.clean import candidate
+
+    def run(argv, directory, environment=None):
+        return subprocess.run(argv, cwd=directory, env=environment).returncode
+
+    if run(('nix', 'develop', 'path:.', '-c', 'python3', 'build.py'), output):
+        raise ValueError(f'{output} does not build')
+    problem, report = candidate.check(output, repo, run)
+    if problem:
+        raise ValueError(problem)
+    print(f'Verified: {report}')
+
+
 def main(argv=None):
     from gruntz.core.paths import REPO
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog='gruntz clean', description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--out', type=Path, default=REPO / 'build/clean-source')
     parser.add_argument('--ref', default='HEAD')
     parser.add_argument('--working-tree', action='store_true', help='preview tracked working files, including staged additions')
-    parser.add_argument('--verify', action='store_true', help='build the exported project in its own Nix shell')
+    parser.add_argument('--verify', action='store_true',
+                        help='build the exported project in its own Nix shell and compare it '
+                             'with what `gruntz link` makes here')
     args = parser.parse_args(argv)
     try:
         if args.working_tree and args.ref != 'HEAD':
             raise ValueError('--working-tree cannot be combined with --ref')
         commit, inputs = snapshot(REPO, args.ref, args.working_tree)
+        if args.verify and inputs != snapshot(REPO, 'HEAD', True)[1]:
+            raise ValueError(f'--verify compares with `gruntz link` of this checkout, whose files '
+                             f'are not those of {args.ref}: check that revision out with nothing '
+                             f'modified, or export with --working-tree')
         files = generate(inputs)
         output = write_output(REPO, args.out, files, commit, args.working_tree)
         digest = hashlib.sha256(b''.join(name.encode() + b'\0' + data
                                          for name, data in sorted(files.items()))).hexdigest()
         print(f'Exported {len(files)} files to {output}\nSource: {commit}\nSHA-256: {digest}', flush=True)
         if args.verify:
-            subprocess.run(['nix', 'develop', 'path:.', '-c', 'python3', 'build.py'],
-                           cwd=output, check=True)
+            verify(REPO, output)
         return 0
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
         parser.error(str(error))

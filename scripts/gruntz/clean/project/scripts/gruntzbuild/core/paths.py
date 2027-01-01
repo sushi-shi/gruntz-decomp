@@ -5,6 +5,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 INCLUDE = REPO / 'include'
 VENDOR = REPO / 'vendor'
+BUILD = REPO / 'build'
 
 
 def msvc_dir():
