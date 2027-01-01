@@ -33,6 +33,9 @@ public:
         void* defaultValue = NULL,
         DWORD defaultSize = 0);
     BOOL Delete(const char* key);
+    BOOL DeleteApp();
+    BOOL DeleteSubKey();
+    BOOL DeleteUnderSubKey(const char* subKey);
     BOOL IsValid() {
         return this != NULL;
     }

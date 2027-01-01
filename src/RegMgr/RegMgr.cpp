@@ -315,3 +315,27 @@ BOOL CRegMgr::CreateKey(HKEY key, const char* subKey, HKEY& newKey) {
         return FALSE;
     }
 }
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x00139690, 0x14)
+BOOL CRegMgr::DeleteApp() {
+    RegDeleteKeyA(m_hCompanyKey, m_sApp);
+    return TRUE;
+}
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x001396b0, 0x17)
+BOOL CRegMgr::DeleteSubKey() {
+    RegDeleteKeyA(m_hCompanyKey, m_sSubKey);
+    return TRUE;
+}
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x001396d0, 0x17)
+BOOL CRegMgr::DeleteUnderSubKey(const char* subKey) {
+    RegDeleteKeyA(m_hSubKey, subKey);
+    return TRUE;
+}
