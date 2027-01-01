@@ -41,13 +41,10 @@ thunk	dialogs	0x017420	?BattlezNoOpArg@@YGXH@Z	-	-	$at$MWvQ66fo	the original nam
 thunk	dialogs	0x017440	?UnusedMsgHandler@CBattlezDlg@@QAEHXZ	-	-	$at$CUPGHqcE	the original name
 thunk	battlezdlgcolors	0x017d40	?OnOkCommand@CBattlezDlgColors@@QAEXXZ	-	-	$at$AMIyCf69	the original name
 thunk	customleveldlg	0x0183f0	?OnDblclkCustomMapList@CBattlezDlgCustom@@QAEXXZ	-	-	$at$f0i5bn0m	the original name
-thunk	bootystateactivate	0x018f00	?ShowSecretBonusMessage@CBootyState@@QAEHXZ	-	-	$at$dlHJEX3S	the original name
-thunk	bootystateactivate	0x019b90	?UpdateRunningGruntz@CBootyState@@QAEXXZ	-	-	$at$odsoVo1H	the original name
-thunk	bootystateactivate	0x019cd0	?PickGruntSprintStartPosition@CBootyState@@QAEXW4GruntDirection@@PAH1@Z	-	-	$at$hml0HUcW	the original name
+thunk	bootystateactivate	0x018f00	?ShowSecretz@CBootyState@@QAEHXZ	-	-	$at$7c8Qnh0h	the original name of this one or of the one that fits beside it
 thunk	bootystateactivate	0x01af70	?FormatStatValue@CBootyState@@QAEXPAVCString@@W4BootyStatRow@@@Z	-	-	$at$RZ9HHXio	the original name
 thunk	bootystateactivate	0x01ce60	?HandleContinueInput@CBootyState@@QAEHXZ	-	-	$at$33dvWK2p	the original name
-thunk	bootystateactivate	0x01e720	?BuildPickupIconKey@CMultiBootyState@@QAEXPAVCString@@H@Z	-	-	$at$14HYI8aA	the original name
-thunk	bootystateactivate	0x01ec20	?GetWarlordName@CMultiBootyState@@QAE?AVCString@@H@Z	-	-	$at$YK8FeJ6o	the original name
+thunk	bootystateactivate	0x01e720	?BuildPickupIconKey@CMultiBootyState@@QAEXPAVCString@@W4PickupType@@@Z	-	-	$at$Rs78Sk2d	the original name
 thunk	bootystateactivate	0x01ecf0	?GetWinningPlayerIndex@CMultiBootyState@@QAEHXZ	-	-	$at$NjUoFf4k	the original name
 thunk	bootystateactivate	0x01ed30	?DrawBattleStats@CMultiBootyState@@QAEXXZ	-	-	$at$GlN2c193	the original name
 thunk	bootystateactivate	0x01f8a0	?HandleContinueInput@CMultiBootyState@@QAEHXZ	-	-	$at$6uDqjz45	the original name
@@ -290,7 +287,6 @@ thunk	gruntzmgr	0x085500	?GetRezPath@CGruntzMgr@@QAE?AVCString@@XZ	-	-	$at$JFcZn
 thunk	gruntzmgr	0x0861e0	?FinalizeLevelAndShowResults@CGruntzMgr@@QAEXXZ	-	-	$at$LAEWCm8u	the original name
 thunk	gruntzmgr	0x08b8c0	?RestoreGameGraphics@@YAHXZ	-	-	$at$CLcpDT2h	the original name
 thunk	gruntzmgr	0x08c6b0	?UnusedStateAction@CState@@UAEHXZ	-	-	$at$M8MRdy8v	the original name
-thunk	gruntzmgr	0x08c6d0	?Pause@CState@@UAEHXZ	-	-	$at$IDUURCer	the original name of this one or of the one that fits beside it
 thunk	gruntzmgr	0x08c930	?UnusedPlayQuery@CPlay@@UAEHXZ	-	-	$at$zGhFY33T	the original name
 thunk	gruntzmgr	0x08d200	?UnusedPlayQuery@CMulti@@UAEHXZ	-	-	$at$AoLJdU4l	the original name
 thunk	gruntzmgr	0x08dc60	?ReportError@CGruntzMgr@@QAEXIJ@Z	-	-	$at$JFcZnV3y	the original name
@@ -298,7 +294,6 @@ thunk	gruntzmgr	0x08dc90	?DumpMemoryStats@CGruntzMgr@@QAEXXZ	-	-	$at$cUKMMy5O	th
 thunk	gruntzmgr	0x08dd80	?GetCapsChecked@CDirectDrawMgr@@QAEHXZ	-	-	$at$SVyM1b3x	the original name
 thunk	gruntzmgr	0x08ddd0	?EnsureStandardVideoMode@CGruntzMgr@@QAEHH@Z	-	-	$at$GlN2c19U	the original name
 thunk	gruntzmgr	0x08e3a0	?GetViewRect@CGruntzMgr@@QAEPAUtagRECT@@PAU2@@Z	-	-	$at$4HnSk23i	the original name
-thunk	gruntzmgr	0x08e880	?DoSetSkillDialog@CGruntzMgr@@QAEHXZ	-	-	$at$FPJwtZ77	the original name of this one or of the one that fits beside it
 thunk	gruntzmgr	0x08e980	?FinishLevel@CGruntzMgr@@QAEHHH@Z	-	-	$at$odsoVo1c	the original name
 thunk	gruntzmgr	0x08eca0	?InitializeLobbyConnectionSettings@CGruntzMgr@@QAEHXZ	-	-	$at$66q0Tv5Y	the original name
 thunk	gruntzmgr	0x08ee70	?ShowMessageBox@CGruntzMgr@@QAEHPBDI@Z	-	-	$at$oWAy2E80	the original name
@@ -400,7 +395,7 @@ thunk	multi	0x0b72c0	?SetupLobbyConnection@CMulti@@QAEHXZ	-	-	$at$IZ4yGuaY	the o
 thunk	multi	0x0b77a0	?SetupNetworkConnection@CMulti@@QAEHXZ	-	-	$at$IdaVH853	the original name
 thunk	multi	0x0b7890	?Close@CMulti@@QAEXXZ	-	-	$at$NYWSsw2Y	the original name
 thunk	multi	0x0b78b0	?SelectNetworkProvider@CMulti@@QAEPAUCNetProviderNode@@XZ	-	-	$at$bFI2Tz1y	the original name
-thunk	multi	0x0b85a0	?SaveDelaySettings@CMulti@@QAEXXZ	-	-	$at$G82E6B3U	the original name
+thunk	multi	0x0b85a0	?SaveDelaySettings@CMulti@@QAEXXZ	-	-	$at$G82E6B3V	the original name
 thunk	multi	0x0b86c0	?ShowMultiStartDlg@CMulti@@QAEHXZ	-	-	$at$NjUoFf4r	the original name
 thunk	multi	0x0b89e0	?FillSessionList@@YAXPAUHWND__@@PAVCNetMgr@@@Z	-	-	$at$ogitLMi7	the original name
 thunk	multi	0x0b8cf0	?OnJoinConfirm@CMulti@@QAEHPAUHWND__@@@Z	-	-	$at$fogGLy0h	the original name
@@ -590,13 +585,11 @@ thunk	sbi_menuitem	0x0e81e0	?ResolveFrame@CSBI_MenuItem@@QAEHPBDH@Z	-	-	$at$1l1u
 thunk	sbi_menuitem	0x0e8310	?SetState@CSBI_MenuItem@@QAEHW4SbiMenuItemState@@H@Z	-	-	$at$uUtQqViZ	the original name
 thunk	sbi_menuitem	0x0e8480	?ClearMatchingState@CSBI_MenuItem@@QAEHW4SbiMenuItemState@@@Z	-	-	$at$rz8Hyt2W	the original name
 thunk	sbi_menuitem	0x0e84f0	?ClearHighlight@CSBI_MenuItem@@QAEHXZ	-	-	$at$2zhpVB6C	the original name
-thunk	sbi_rectonly	0x0e86e0	?Init@CSBI_RectOnly@@UAEHPAVCGruntzStatusBar@@PAVCWap@@HHVCRect@@PBDH@Z	-	-	$at$H6eHsH0r	the original name of this one or of the one that fits beside it
 thunk	sbi_gruntmachine	0x0e8dc0	?SetFrames@CSBI_GruntMachine@@QAEXHH@Z	-	-	$at$KJaPB07M	the original name
 thunk	sbi_sidetab	0x0e9850	?UpdateSampleIcon@CSBI_SideTab@@QAEHXZ	-	-	$at$j2JYJjf7	the original name
 thunk	sbi_statztabarrow	0x0ea0f0	?SetUnsampledDirection@CSBI_StatzTabArrow@@QAEXW4StatusBarDock@@H@Z	-	-	$at$0iCVnD8H	the original name
 thunk	sbi_statztabarrow	0x0ea170	?SetSampledDirection@CSBI_StatzTabArrow@@QAEXW4StatusBarDock@@H@Z	-	-	$at$CvLmed06	the original name
 thunk	sbi_statztabgruntbar	0x0ea6c0	?UpdateIcons@CSBI_StatzTabGruntBar@@QAEHXZ	-	-	$at$qFNuQY06	the original name
-thunk	sbi_warlordhead	0x0eb6b0	?Init@CSBI_WarlordHead@@UAEHPAVCGruntzStatusBar@@PAVCWap@@HHVCRect@@PBDHK@Z	-	-	$at$ze83zE0T	the original name of this one or of the one that fits beside it
 thunk	sbi_warlordhead	0x0eb740	?SetHeadShading@CSBI_WarlordHead@@QAEHW4ShadeMode@@PAUCShadeTable@@@Z	-	-	$at$66HdK11Y	the original name
 thunk	cmdscrollapply	0x0ebd30	?Cmd_ResetScroll@@YAXXZ	-	-	$at$6L7O2taQ	the original name
 thunk	cmdscrollapply	0x0ebd70	?UpdateMgrScroll@@YAXPAVCGruntzMgr@@PAVCGruntzStatusBar@@H@Z	-	-	$at$f87q2ic4	the original name
@@ -729,9 +722,7 @@ bss	serialobjectfactory	0x229ad0	g_serialCounter	-	-	bucket 0x31f	the original n
 bss	attract	0x229ba8	SW	-	-	room 0x71	the unused storage retail keeps behind it
 bss	dialogs	0x229c50	g_lastColours	-	-	bucket 0x014	the original name
 bss	dialogs	0x229d14	g_battlezResetOptions	-	-	room 0x19	the unused storage retail keeps behind it
-bss	bootystateactivate	0x229f18	?$S@?1??InitWarp@CBootyState@@QAEHXZ@4EA	-	-	bucket 0x110	the number of declarations in front of it
-bss	bootystateactivate	0x229f30	g_bootyCheatMessages	-	-	bucket 0x18a	the original name
-bss	bootystateactivate	0x22af0c	?s_buf@?1??InitWarp@CBootyState@@QAEHXZ@4VCString@@A	-	-	bucket 0x2d4	the original name
+bss	bootystateactivate	0x229f18	?$S@?1??InitWarp@CBootyState@@QAEHXZ@4EA	-	-	bucket 0x148	the number of declarations in front of it
 bss	winapicdrom	0x22b25c	g_cdDriveLetter	-	-	room 0x69	the unused storage retail keeps behind it
 bss	chatboxowner	0x22b360	SW	-	-	room 0x21	the unused storage retail keeps behind it
 bss	checkpointdlg	0x22b4e0	SW	-	-	room 0x71	the unused storage retail keeps behind it
