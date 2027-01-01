@@ -44,19 +44,21 @@ i32 CAniPlayer::Start(
     return 1;
 }
 
-// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e5b90, 0x51)
 i32 CAniPlayer::TickToggle(i32 unused) {
     if (m_toggleTimer.Expired()) {
-        m_frameIndex = (m_frameIndex == m_frameStart) ? m_frameEnd : m_frameStart;
+        if (m_frameIndex == m_frameStart) {
+            m_frameIndex = m_frameEnd;
+        } else {
+            m_frameIndex = m_frameStart;
+        }
         m_toggleTimer.Start(m_frameDelayMs);
     }
     return 1;
 }
 
-// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e5c10, 0x54)
