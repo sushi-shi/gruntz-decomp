@@ -230,19 +230,12 @@ void CGrunt::Create() {
     m_guarding = false;
 }
 
-static inline i32 PercentOfInterval(const CTimer& timer, u32 ticks) {
-    return static_cast<i32>(
-        static_cast<double>(ticks) / static_cast<u32>(timer.GetInterval()) * 100.0 - (-0.5)
-    );
-}
-
-static inline i32 RemainingPercent(const CTimer& timer) {
-    return PercentOfInterval(timer, timer.Remaining());
-}
-
-static inline i32 ElapsedPercent(const CTimer& timer) {
-    return PercentOfInterval(timer, timer.Elapsed());
-}
+#define PERCENT_OF_INTERVAL(ticks, timer)                                                          \
+    static_cast<i32>(                                                                              \
+        static_cast<double>(ticks) / static_cast<double>(static_cast<u32>((timer).m_interval))     \
+            * 100.0                                                                                \
+        - (-0.5)                                                                                   \
+    )
 
 static inline void ClipGruntSearch(const RECT* bounds) {
     g_gameReg->GetMapMgr()->Clip(bounds);
@@ -254,6 +247,9 @@ static inline void ClipGruntSearch(const RECT* bounds) {
         sprite = NULL;                                                                             \
     }
 
+// @early-stop
+// One scratch register in front of the first look-up of the animation, the register of
+// the tool's reach, and the operand order of the health after a conversion tick.
 RVA(0x0005d210, 0x1554)
 void CGrunt::StepBehavior(char*) {
     if (m_selectionClickResetTimer.Expired()) {
@@ -456,11 +452,12 @@ void CGrunt::StepBehavior(char*) {
             if (m_health <= 5 && m_health > 0
                 && (m_aiType == AI_SMARTCHASER || m_aiType == AI_HITANDRUNNER)) {
                 if (static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
-                    i32 baseRow = m_object->m_screenY >> TILE_SHIFT_PX;
-                    i32 baseCol = m_object->m_screenX >> TILE_SHIFT_PX;
-                    i32 wanderRow = GetRandom(5) + baseRow - 3;
-                    i32 wanderCol = GetRandom(5) + baseCol - 3;
-                    MoveToTile(wanderCol, wanderRow, 0, m_blockedMask, false, 0);
+                    i32 row = GetScreenTile().m_y;
+                    i32 col = GetScreenTile().m_x;
+                    Coord wander;
+                    wander.m_y = GetRandom(5) + row - 3;
+                    wander.m_x = GetRandom(5) + col - 3;
+                    MoveToTile(wander, 0, m_blockedMask, false, 0);
                     m_dwell = 0;
                 }
             } else {
@@ -542,7 +539,7 @@ void CGrunt::StepBehavior(char*) {
     }
 
     if (m_toyTime > 0) {
-        m_toyTime = RemainingPercent(m_toyTiming);
+        m_toyTime = PERCENT_OF_INTERVAL(m_toyTiming.Remaining(), m_toyTiming);
         if (m_toyTiming.Remaining() == 0) {
             m_toyTime = 0;
             HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
@@ -553,7 +550,7 @@ void CGrunt::StepBehavior(char*) {
         if (m_attackTiming.Remaining() == 0) {
             m_stamina = STAMINA_FULL;
         } else {
-            m_stamina = ElapsedPercent(m_attackTiming);
+            m_stamina = PERCENT_OF_INTERVAL(m_attackTiming.Elapsed(), m_attackTiming);
         }
         if (m_stamina == STAMINA_FULL) {
             HIDE_AND_CLEAR_GRUNT_SPRITE(m_staminaSprite)
@@ -607,7 +604,13 @@ void CGrunt::StepBehavior(char*) {
             if (tint == IDX(m_colorIndex)) {
                 tint = IDX(TINT_WHITE);
             }
-            ApplyGruntPalette(this, tint, m_activePickupType >= PICKUP_TOYZ_FIRST);
+            CShadeTable* table = g_gameReg->GruntPalettes()->GetShadeTable(
+                tint,
+                m_activePickupType >= PICKUP_TOYZ_FIRST
+            );
+            CSprite* sprite = m_object;
+            ShadeMode mode = sprite->GetShadeMode();
+            SET_DRAW_FILL_SPLIT(m_object, sprite, mode, table);
         }
         i32 leftMs = static_cast<i32>(m_powerupTiming.Remaining());
         if (leftMs <= 3000) {
@@ -656,7 +659,7 @@ void CGrunt::StepBehavior(char*) {
                         break;
                     }
                 }
-                m_object->StopFlashing();
+                m_object->m_stateFlags &= ~SPRITE_STATE_FLASH;
                 SetAttributes();
                 PickupType activePickup = m_activePickupType;
                 b32 toyMode = activePickup >= PICKUP_TOYZ_FIRST;
