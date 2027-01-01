@@ -1,6 +1,6 @@
 # Targeting cursor: equal widths did not prove legal aliasing
 
-This page accounts for **two removed expressions** in [CGruntMgr::UpdateTargetingCursor](../../../src/Gruntz/TriggerMgr.cpp#L419). The former code passed its `i32 x, i32 y` argument slots to `WorldToViewport` using:
+This page accounts for **two removed expressions** in [CGruntMgr::UpdateTargetingCursor](../../../src/Gruntz/GruntMgr.cpp#L419). The former code passed its `i32 x, i32 y` argument slots to `WorldToViewport` using:
 
 ```cpp
 reinterpret_cast<LONG*>(&x)
@@ -11,13 +11,13 @@ The former comments described this alias as proven. That wording establishes nei
 
 ## Callee and ownership contract
 
-[CLevelPlane::WorldToViewport](../../../src/Gruntz/ActionOptionsMenuBar.cpp#L381), declared in [DDrawWorkerHost.h](../../../include/DDrawMgr/DDrawWorkerHost.h#L120), takes `LONG* px, LONG* py`. It repeatedly reads and writes both pointees while wrapping coordinates and translating from world to viewport space. It is not merely copying bytes, retaining an opaque address, or returning a pointer without dereferencing it.
+[CLevelPlane::WorldToViewport](../../../src/Gruntz/ActionOptions.cpp#L381), declared in [DDrawWorkerHost.h](../../../include/DDrawMgr/DDrawWorkerHost.h#L120), takes `LONG* px, LONG* py`. It repeatedly reads and writes both pointees while wrapping coordinates and translating from world to viewport space. It is not merely copying bytes, retaining an opaque address, or returning a pointer without dereferencing it.
 
 The caller owns both by-value arguments for its entire invocation. In the affected tool-targeting arm it transforms a source `POINT` normally, then transforms the destination argument slots before checking reach and storing the preview destination. There is no allocation or escaped temporary. On x86 VC5 both scalar types are four-byte aligned and four bytes wide, but `int` and `long` remain distinct C++ types. Access through `long*` does not become legitimate solely because their representations match. The issue is incompatible typed access, not constness, lifetime or a short buffer.
 
 ## Corrected parameter ownership
 
-The declaration in [TriggerMgr.h](../../../include/Gruntz/TriggerMgr.h) and its definition now agree on `i32 UpdateTargetingCursor(LONG x, LONG y)`. The callee accepts `LONG*`, so the caller can pass its parameter slots directly:
+The declaration in [GruntMgr.h](../../../include/Gruntz/GruntMgr.h) and its definition now agree on `i32 UpdateTargetingCursor(LONG x, LONG y)`. The callee accepts `LONG*`, so the caller can pass its parameter slots directly:
 
 ```cpp
 m_world->GetLevel()->m_mainPlane->WorldToViewport(&x, &y);

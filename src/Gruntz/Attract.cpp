@@ -26,7 +26,7 @@
 #include <Gruntz/PlayStringId.h>
 #include <Gruntz/PreviewState.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/String.h>
 #include <Io/FileMem.h>
 #include <RezMgr/rezmgr.h>

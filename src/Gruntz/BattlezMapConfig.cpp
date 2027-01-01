@@ -5,9 +5,9 @@
 #include <Gruntz/BattlezMapConfig.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawChildGroup.h>
-#include <DDrawMgr/DDrawChildGroupScanInline.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/DynamicMgrScanInline.h>
 #include <Globals.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/BattlezDifficulty.h>
@@ -31,6 +31,7 @@
 #include <Gruntz/GruntCoordRecycleMacros.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntIdentity.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
@@ -53,13 +54,12 @@
 #include <Gruntz/TileActionEvent.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileCoordMacros.h>
-#include <Gruntz/TileTriggerContainer.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/VoiceManager.h>
+#include <Gruntz/VoiceMgr.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
 #include <RectMacros.h>

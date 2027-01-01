@@ -3,9 +3,9 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DinMgr2/DirectInputMgr2.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DinMgr2/DirectInputMgr.h>
 #include <Gruntz/Demo.h>
 #include <Gruntz/DemoMoverState.h>
 #include <Gruntz/GameLevel.h>

@@ -7,6 +7,7 @@
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/ColorTintRef.h>
+#include <Gruntz/CommandMgr.h>
 #include <Gruntz/CustomMapSelection.h>
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/GameRand.h>
@@ -14,7 +15,6 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
-#include <Gruntz/GruntzCmdMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/LatencyList.h>

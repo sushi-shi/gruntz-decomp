@@ -248,7 +248,7 @@ compare the resulting object.
 
 ### Compiler and linker order
 
-After `gruntz build`, use `gruntz walls emission --unit statusbarmgr` to
+After `gruntz build`, use `gruntz walls emission --unit gruntzstatusbar` to
 compare actual COFF section numbers and symbol offsets with retail RVAs.
 Omit `--unit` for the whole project. Add `--map build/exe/control.map` from
 the same build to see which object LINK actually kept and to check the

@@ -7,7 +7,7 @@
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
-#include <Dsndmgr/SoundBuffer.h>
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
 #include <Gruntz/ErrorStringId.h>
@@ -17,10 +17,10 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/PreviewState.h>
 #include <Gruntz/RezSync.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueInline.h>
-#include <Gruntz/SoundCueRegistry.h>
-#include <Gruntz/SoundCueRegistryInline.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundInline.h>
+#include <Gruntz/SoundMgr.h>
+#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/State.h>
 #include <RezMgr/rezmgr.h>

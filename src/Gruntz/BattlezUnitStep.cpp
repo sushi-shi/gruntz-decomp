@@ -11,13 +11,13 @@
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntCoordInline.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/MapClipInline.h>
 #include <Gruntz/MapMgr.h>
-#include <Gruntz/TriggerMgr.h>
 #include <Wap32/TileGeometry.h>
 
 #include <math.h>

@@ -3,7 +3,7 @@
 #include <rva.h>
 
 #include <ComOutRef.h>
-#include <DinMgr2/DirectInputMgr2.h>
+#include <DinMgr2/DirectInputMgr.h>
 
 #include <stddef.h>
 

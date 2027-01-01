@@ -6,7 +6,6 @@
 
 #include <DDrawMgr/AniAdvance.h>
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DDrawPlacedWorker.h>
@@ -18,22 +17,23 @@
 #include <DDrawMgr/DDrawWorkerList.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DirectDrawMgr.h>
-#include <DDrawMgr/LogicRecordRegistry.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/LogicMgr.h>
 #include <DDrawMgr/ResolveNodeMacros.h>
 #include <DDrawMgr/WorkerLookup.h>
-#include <Dsndmgr/SoundBuffer.h>
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundDevice.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Dsndmgr/VolumeScale.h>
 #include <Enums.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniElement.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StateId.h>

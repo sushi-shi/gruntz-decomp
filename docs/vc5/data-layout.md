@@ -93,7 +93,7 @@ reconstructed name that hashes into the wrong bucket predicts the wrong order.
 
 ```sh
 gruntz verify bss-order                     # summary, then every failing unit
-gruntz verify bss-order --unit savegame     # one unit, including what is not judged
+gruntz verify bss-order --unit savemgr     # one unit, including what is not judged
 gruntz verify bss-order --tsv build/bss-order.tsv
 gruntz verify bss-order --gate              # exit 1 when a unit fails
 ```
@@ -137,7 +137,7 @@ globals differs, or the original left it uninitialized.
 ### Testing a name
 
 ```sh
-gruntz verify bss-order --unit savegame --candidates g_previewImage=g_preview,g_previewDib
+gruntz verify bss-order --unit savemgr --candidates g_previewImage=g_preview,g_previewDib
 gruntz verify bss-order --candidates s_dirA=g_a s_dirB=g_b s_dirC=g_c
 ```
 

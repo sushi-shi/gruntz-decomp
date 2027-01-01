@@ -142,8 +142,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "statusbarmgr"
-source = "src/Gruntz/StatusBarMgr.cpp"
+unit = "gruntzstatusbar"
+source = "src/Gruntz/GruntzStatusBar.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -184,20 +184,20 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "triggermgr"
-source = "src/Gruntz/TriggerMgr.cpp"
+unit = "gruntmgr"
+source = "src/Gruntz/GruntMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "triggermgrgrid"
-source = "src/Gruntz/TriggerMgrGrid.cpp"
+unit = "gruntmgrgrid"
+source = "src/Gruntz/GruntMgrGrid.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "triggermgrhittest"
-source = "src/Gruntz/TriggerMgrHitTest.cpp"
+unit = "gruntmgrhittest"
+source = "src/Gruntz/GruntMgrHitTest.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -377,7 +377,7 @@ pch = "gruntz"
 
 [[unit]]
 unit = "gruntspawnconfig"
-source = "src/Gruntz/VoiceManager.cpp"
+source = "src/Gruntz/VoiceMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -405,8 +405,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "worldsoundset"
-source = "src/Gruntz/WorldSoundSet.cpp"
+unit = "ambientsoundmgr"
+source = "src/Gruntz/AmbientSoundMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -481,8 +481,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "savegame"
-source = "src/Gruntz/SaveGame.cpp"
+unit = "savemgr"
+source = "src/Gruntz/SaveMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -539,7 +539,7 @@ pch = "gruntz"
 
 [[unit]]
 unit = "statemgrbz"
-source = "src/Gruntz/InputState.cpp"
+source = "src/Gruntz/ControlMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -631,8 +631,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntzcmdmgr"
-source = "src/Gruntz/GruntzCmdMgr.cpp"
+unit = "commandmgr"
+source = "src/Gruntz/CommandMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -881,8 +881,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "actionoptionsmenubar"
-source = "src/Gruntz/ActionOptionsMenuBar.cpp"
+unit = "actionoptions"
+source = "src/Gruntz/ActionOptions.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -920,20 +920,20 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "tiletriggercontainer"
-source = "src/Gruntz/TileTriggerContainer.cpp"
+unit = "triggermgr"
+source = "src/Gruntz/TriggerMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "areamgr"
-source = "src/Gruntz/AreaMgr.cpp"
+unit = "initlevel"
+source = "src/Gruntz/InitLevel.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "animationregistry"
-source = "src/DDrawMgr/AnimationRegistry.cpp"
+unit = "animgr"
+source = "src/DDrawMgr/AniMgr.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1123,7 +1123,7 @@ pch = "gruntz"
 
 [[unit]]
 unit = "lightfxrender"
-source = "src/Gruntz/Minimap.cpp"
+source = "src/Gruntz/MiniMap.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1426,14 +1426,14 @@ source = "src/Image/PixelTileImageSet.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "netcmdslot"
-source = "src/Gruntz/NetCmdSlot.cpp"
+unit = "multiplayer"
+source = "src/Gruntz/MultiPlayer.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "netsessionmgr"
-source = "src/Gruntz/NetSessionMgr.cpp"
+unit = "multimgr"
+source = "src/Gruntz/MultiMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

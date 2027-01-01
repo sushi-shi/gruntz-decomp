@@ -3,8 +3,8 @@
 
 #include <rva.h>
 
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/RiffWave.h>
-#include <Dsndmgr/SoundBuffer.h>
 #include <Dsndmgr/SoundTask.h>
 #include <Enums.h>
 

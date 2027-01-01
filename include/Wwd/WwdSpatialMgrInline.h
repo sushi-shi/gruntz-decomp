@@ -1,8 +1,8 @@
 #ifndef GRUNTZ_WWD_WWDSPATIALMGRINLINE_H
 #define GRUNTZ_WWD_WWDSPATIALMGRINLINE_H
 
-#include <DDrawMgr/DDrawChildGroup.h>
-#include <DDrawMgr/LogicRecord.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/Logic.h>
 #include <Gruntz/WwdGameObject.h>
 #include <Gruntz/WwdGrid.h>
 #include <Wwd/LogicRecordEvent.h>

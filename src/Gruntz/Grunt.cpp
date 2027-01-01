@@ -6,9 +6,9 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/AniAdvance.h>
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <Dsndmgr/SoundBuffer.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ActNameRegistry.h>
@@ -17,7 +17,7 @@
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniElement.h>
 #include <Gruntz/AniElementInline.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/ArrivalFlagsPreset.h>
 #include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BattlezTask.h>
@@ -49,6 +49,7 @@
 #include <Gruntz/GruntEntranceMove.h>
 #include <Gruntz/GruntHealthSprite.h>
 #include <Gruntz/GruntIdentity.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
@@ -61,6 +62,7 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/InGameIcon.h>
@@ -72,7 +74,7 @@
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapCellInline.h>
 #include <Gruntz/MapTraversalInline.h>
-#include <Gruntz/MotionState.h>
+#include <Gruntz/MotionMgr.h>
 #include <Gruntz/MovingLogicSerial.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
@@ -87,9 +89,9 @@
 #include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SortKeyMacros.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueInline.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundInline.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpellId.h>
 #include <Gruntz/SpriteRefTable.h>
@@ -97,17 +99,15 @@
 #include <Gruntz/StaminaPct.h>
 #include <Gruntz/State.h>
 #include <Gruntz/StatusBarDock.h>
-#include <Gruntz/StatusBarMgr.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileCoordMacros.h>
 #include <Gruntz/TileGrid.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/TraitorMode.h>
-#include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/VoiceManager.h>
+#include <Gruntz/VoiceMgr.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>

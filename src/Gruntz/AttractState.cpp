@@ -6,8 +6,8 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DinMgr2/DirectInputMgr2.h>
-#include <Dsndmgr/SoundBuffer.h>
+#include <DinMgr2/DirectInputMgr.h>
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
 #include <Gruntz/Attract.h>
@@ -23,8 +23,8 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/RezSync.h>
-#include <Gruntz/SoundCueRegistry.h>
-#include <Gruntz/SoundCueRegistryInline.h>
+#include <Gruntz/SoundMgr.h>
+#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/String.h>
 #include <RezMgr/rezmgr.h>

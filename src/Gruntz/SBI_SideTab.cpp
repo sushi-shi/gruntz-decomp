@@ -12,8 +12,10 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/HealthGlyph.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
@@ -23,8 +25,6 @@
 #include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarItem.h>
-#include <Gruntz/StatusBarMgr.h>
-#include <Gruntz/TriggerMgr.h>
 #include <Image/CImage.h>
 #include <Image/ImageSet.h>
 #include <Ints.h>

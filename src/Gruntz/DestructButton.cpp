@@ -5,8 +5,8 @@
 #include <ButeMgr/ButeMgr.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/StatusBarMgr.h>
 #include <Ints.h>
 
 RVA(0x0010bc30, 0x78)

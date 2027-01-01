@@ -5,9 +5,9 @@
 #include <Gruntz/Projectile.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <Dsndmgr/SoundBuffer.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Globals.h>
 #include <Gruntz/ActName.h>
 #include <Gruntz/ActNameRegistry.h>
@@ -16,7 +16,7 @@
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/AniElement.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/Boomerang.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CoordPool.h>
@@ -28,6 +28,8 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCoordRecycleMacros.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HaznColl.h>
@@ -46,15 +48,13 @@
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/State.h>
 #include <Gruntz/StaticHazard.h>
 #include <Gruntz/TimeBomb.h>
-#include <Gruntz/TriggerMgr.h>
-#include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WapSerializationInline.h>

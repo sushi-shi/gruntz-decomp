@@ -120,7 +120,7 @@ class RealObjects(unittest.TestCase):
     """Orders cl 5.0 SP3 gave this repository's own objects."""
 
     def test_header_statics_interleave_with_file_globals(self):
-        # SaveGame.cpp: nine statics from one header, declared in this order,
+        # SaveMgr.cpp: nine statics from one header, declared in this order,
         # then three uninitialised globals of the .cpp.
         declared = ["s_gruntDirNorth", "s_gruntDirNorthEast", "s_gruntDirEast",
                     "s_gruntDirSouthEast", "s_gruntDirSouth",
@@ -134,7 +134,7 @@ class RealObjects(unittest.TestCase):
             "g_previewMgr", "g_slotState", "s_gruntDirSouth"])
 
     def test_a_later_declaration_precedes_in_a_shared_bucket(self):
-        # NetCmdSlot.cpp: the header static is declared first, the .cpp's
+        # MultiPlayer.cpp: the header static is declared first, the .cpp's
         # global after it; both hash to bucket 0x14b.
         self.assertEqual(bss.bucket("s_gruntDirNorth"), 0x14B)
         self.assertEqual(bss.bucket("g_sequenceScratch"), 0x14B)

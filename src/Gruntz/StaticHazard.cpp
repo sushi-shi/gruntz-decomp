@@ -14,13 +14,14 @@
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/AniElement.h>
 #include <Gruntz/AniElementInline.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LogicEventDispatch.h>
@@ -30,7 +31,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/TileSnapMacros.h>
-#include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>

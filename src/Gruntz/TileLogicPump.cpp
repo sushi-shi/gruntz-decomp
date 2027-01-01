@@ -26,6 +26,7 @@
 #include <Gruntz/GruntCellInline.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntIdentity.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
@@ -34,12 +35,11 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TileTrigger.h>
-#include <Gruntz/TileTriggerContainer.h>
 #include <Gruntz/TileTriggerSwitch.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TileTriggerTransition.h>
@@ -47,7 +47,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/VoiceGroupId.h>
-#include <Gruntz/VoiceManager.h>
+#include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WarpStonePad.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>

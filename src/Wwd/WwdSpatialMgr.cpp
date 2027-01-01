@@ -4,7 +4,7 @@
 
 #include <Wwd/WwdSpatialMgr.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
+#include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/WwdGameObject.h>
 #include <Gruntz/WwdGrid.h>
 #include <Gruntz/WwdGridIter.h>

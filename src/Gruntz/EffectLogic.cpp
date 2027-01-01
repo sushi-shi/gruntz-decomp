@@ -15,6 +15,7 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicRecordHandler.h>
@@ -24,7 +25,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteRefTable.h>
-#include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameReg.h>

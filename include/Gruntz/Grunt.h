@@ -3,7 +3,7 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
+#include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ClockInterval.h>

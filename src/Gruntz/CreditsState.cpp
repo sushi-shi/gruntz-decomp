@@ -8,10 +8,10 @@
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DinMgr2/DirectInputMgr2.h>
+#include <DinMgr2/DirectInputMgr.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/ErrorStringId.h>
@@ -29,11 +29,11 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundCueRegistry.h>
-#include <Gruntz/SoundCueRegistryInline.h>
+#include <Gruntz/SoundMgr.h>
+#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/String.h>
 #include <Io/FileMem.h>
-#include <Io/MoviePlayer.h>
+#include <Io/SmackMgr.h>
 #include <MidiMgr/MidiMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>

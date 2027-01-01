@@ -4,7 +4,7 @@
 #include <rva.h>
 
 #include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SerialRefLookup.h>

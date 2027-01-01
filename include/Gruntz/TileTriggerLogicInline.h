@@ -2,8 +2,8 @@
 #define GRUNTZ_GRUNTZ_TILETRIGGERLOGICINLINE_H
 
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/TileTriggerContainer.h>
 #include <Gruntz/TileTriggerLogic.h>
+#include <Gruntz/TriggerMgr.h>
 
 #include <string.h>
 

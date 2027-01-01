@@ -4,12 +4,12 @@
 
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/FaderMgr.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/State.h>
 #include <Gruntz/WinMain.h>

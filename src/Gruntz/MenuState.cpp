@@ -11,8 +11,8 @@
 #include <DDrawMgr/DDrawWorkerList.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DinMgr2/DirectInputMgr2.h>
-#include <Dsndmgr/SoundBuffer.h>
+#include <DinMgr2/DirectInputMgr.h>
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
 #include <Gruntz/Attract.h>
@@ -32,10 +32,10 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueInline.h>
-#include <Gruntz/SoundCueRegistry.h>
-#include <Gruntz/SoundCueRegistryInline.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundInline.h>
+#include <Gruntz/SoundMgr.h>
+#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/State.h>

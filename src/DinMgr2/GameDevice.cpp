@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <DinMgr2/DirectInputMgr2.h>
+#include <DinMgr2/DirectInputMgr.h>
 
 RVA(0x00134260, 0x43)
 i32 CGameDevice::Create(IDirectInputA* di, const GUID* guid, HWND hwnd) {

@@ -4,15 +4,15 @@
 
 #include <Wwd/WwdObjMgr.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DDSurfaceCaps.h>
-#include <DDrawMgr/LogicRecord.h>
-#include <DDrawMgr/LogicRecordRegistry.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/Logic.h>
+#include <DDrawMgr/LogicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/AniAdvanceCursor.h>

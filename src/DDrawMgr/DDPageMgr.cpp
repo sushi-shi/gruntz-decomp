@@ -11,8 +11,8 @@
 #include <DDrawMgr/PixelShift.h>
 #include <Gruntz/FileStream.h>
 #include <Ints.h>
-#include <Io/MoviePlayer.h>
-#include <Io/MoviePlayerInline.h>
+#include <Io/SmackMgr.h>
+#include <Io/SmackMgrInline.h>
 #include <RectMacros.h>
 #include <SafeDelete.h>
 #include <Wap32/ScreenGeometry.h>

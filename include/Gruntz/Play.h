@@ -16,7 +16,7 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerCommandKind.h>
 #include <Gruntz/QuestLevel.h>
-#include <Gruntz/SaveGame.h>
+#include <Gruntz/SaveMgr.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/State.h>
 #include <Gruntz/StatusBarDock.h>

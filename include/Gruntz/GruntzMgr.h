@@ -32,7 +32,7 @@ class CDialog;
 #include <Gruntz/State.h>
 #include <Gruntz/String.h>
 #include <Image/CImage.h>
-#include <Gruntz/SaveGame.h>
+#include <Gruntz/SaveMgr.h>
 #include <Wap32/Wap32.h>
 
 class CCommandMgr;

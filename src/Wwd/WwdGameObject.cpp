@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawShadeBlit.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
@@ -12,20 +11,21 @@
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DrawSubWorkerInline.h>
-#include <DDrawMgr/LogicRecord.h>
-#include <DDrawMgr/LogicRecordRegistry.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/Logic.h>
+#include <DDrawMgr/LogicMgr.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniElement.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameObject.h>

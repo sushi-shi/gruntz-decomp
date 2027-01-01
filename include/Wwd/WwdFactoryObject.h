@@ -3,7 +3,7 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/LogicRecord.h>
+#include <DDrawMgr/Logic.h>
 #include <Gruntz/ResolveNode.h>
 #include <Ints.h>
 

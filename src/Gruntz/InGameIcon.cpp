@@ -5,7 +5,7 @@
 #include <Gruntz/InGameIcon.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawChildGroup.h>
+#include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ActNameRegistry.h>
@@ -13,7 +13,7 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniElement.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/FrameClock.h>
@@ -25,6 +25,7 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InGameText.h>
 #include <Gruntz/LogicFnTable.h>
@@ -39,16 +40,15 @@
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueInline.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundInline.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpellId.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/ToyPeek.h>
-#include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <Gruntz/WarpStoneFragment.h>

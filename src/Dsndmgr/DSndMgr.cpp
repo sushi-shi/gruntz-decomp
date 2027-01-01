@@ -3,8 +3,8 @@
 #include <rva.h>
 
 #include <ComOutRef.h>
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/DSndErr.h>
-#include <Dsndmgr/SoundBuffer.h>
 #include <Dsndmgr/SoundDevice.h>
 #include <Dsndmgr/SoundVolumeRamp.h>
 #include <Dsndmgr/VolumeScale.h>

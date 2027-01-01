@@ -4,13 +4,13 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDeathType.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SpriteRefTable.h>
-#include <Gruntz/TriggerMgr.h>
-#include <Gruntz/VoiceManager.h>
+#include <Gruntz/VoiceMgr.h>
 #include <Wap32/TileGeometry.h>
 
 #include <string.h>

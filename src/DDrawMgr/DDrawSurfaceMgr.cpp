@@ -4,23 +4,23 @@
 
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorkerList.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
-#include <DDrawMgr/LogicRecordRegistry.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/LogicMgr.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/SoundMgr.h>
 #include <Io/FileMem.h>
 #include <SafeDelete.h>
 #include <Wap32/Object.h>

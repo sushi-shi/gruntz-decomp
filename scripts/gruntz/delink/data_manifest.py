@@ -275,7 +275,7 @@ def _common_owner(base_dir=BASE_DIR):
     into every instantiating TU and the linker keeps the first).
 
     Proven on retail: `?holdrand@...GetRandomNumber@@YAHXZ...` is emitted by
-    12 objs and retail's copy belongs to worldsoundset - link position 6, the
+    12 objs and retail's copy belongs to ambientsoundmgr - link position 6, the
     earliest of the 12."""
     from gruntz.core.coff import Coff
     pos = _link_position()

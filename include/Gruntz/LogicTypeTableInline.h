@@ -4,7 +4,7 @@
 #include <rva.h>
 
 #include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/LogicRecordRegistryFindInline.h>
+#include <DDrawMgr/LogicMgrFindInline.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/UserLogic.h>
 

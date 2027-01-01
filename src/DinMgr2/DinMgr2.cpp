@@ -6,7 +6,7 @@
 
 #include <rva.h>
 
-#include <DinMgr2/DirectInputMgr2.h>
+#include <DinMgr2/DirectInputMgr.h>
 #include <DinMgr2/InputDeviceGroup.h>
 #include <SafeDelete.h>
 

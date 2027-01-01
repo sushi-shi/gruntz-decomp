@@ -8,8 +8,8 @@
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MotionMacros.h>
-#include <Gruntz/MotionState.h>
-#include <Gruntz/MotionStateInline.h>
+#include <Gruntz/MotionMgr.h>
+#include <Gruntz/MotionMgrInline.h>
 #include <Gruntz/MovingLogicSerial.h>
 #include <Gruntz/SerialArchive.h>
 #include <Io/FileMem.h>

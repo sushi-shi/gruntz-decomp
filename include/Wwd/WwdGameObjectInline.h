@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_WWD_WWDGAMEOBJECTINLINE_H
 #define GRUNTZ_WWD_WWDGAMEOBJECTINLINE_H
 
-#include <DDrawMgr/LogicRecord.h>
+#include <DDrawMgr/Logic.h>
 #include <Ints.h>
 #include <Utils/MapTyped.h>
 #include <Wwd/WwdGameObjectFamily.h>

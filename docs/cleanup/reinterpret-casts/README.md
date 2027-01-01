@@ -101,8 +101,8 @@ contract and provenance. Source line numbers can move.
 | [src/Gruntz/Utils.cpp:282](../../../src/Gruntz/Utils.cpp#L282) | `reinterpret_cast<CREATESNAPSHOT>(GetProcAddress(hKernel, "CreateToolhelp32Snapshot"))` | [win32-procedures](win32-procedures.md) |
 | [src/Gruntz/Utils.cpp:288](../../../src/Gruntz/Utils.cpp#L288) | `reinterpret_cast<MODULEWALK>(GetProcAddress(hKernel, "Module32First"))` | [win32-procedures](win32-procedures.md) |
 | [src/Gruntz/Utils.cpp:294](../../../src/Gruntz/Utils.cpp#L294) | `reinterpret_cast<MODULEWALK>(GetProcAddress(hKernel, "Module32Next"))` | [win32-procedures](win32-procedures.md) |
-| [src/Gruntz/SaveGame.cpp:144](../../../src/Gruntz/SaveGame.cpp#L144) | `reinterpret_cast<u8*>(GetSlot(i))` | [save-bytes](save-bytes.md) |
-| [src/Gruntz/SaveGame.cpp:158](../../../src/Gruntz/SaveGame.cpp#L158) | `reinterpret_cast<u8*>(GetSlot(i))` | [save-bytes](save-bytes.md) |
+| [src/Gruntz/SaveMgr.cpp:144](../../../src/Gruntz/SaveMgr.cpp#L144) | `reinterpret_cast<u8*>(GetSlot(i))` | [save-bytes](save-bytes.md) |
+| [src/Gruntz/SaveMgr.cpp:158](../../../src/Gruntz/SaveMgr.cpp#L158) | `reinterpret_cast<u8*>(GetSlot(i))` | [save-bytes](save-bytes.md) |
 | [src/NetMgr/NetMgr.cpp:256](../../../src/NetMgr/NetMgr.cpp#L256) | `reinterpret_cast<LPARAM>(provider)` | [net-records](net-records.md) |
 | [src/NetMgr/NetMgr.cpp:289](../../../src/NetMgr/NetMgr.cpp#L289) | `reinterpret_cast<CNetProviderNode*>(itemData)` | [net-records](net-records.md) |
 | [src/NetMgr/NetMgr.cpp:434](../../../src/NetMgr/NetMgr.cpp#L434) | `reinterpret_cast<CNetSessionListNode*>(itemData)` | [net-records](net-records.md) |

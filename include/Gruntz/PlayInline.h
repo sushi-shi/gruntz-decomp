@@ -1,21 +1,21 @@
 #ifndef GRUNTZ_GRUNTZ_PLAYINLINE_H
 #define GRUNTZ_GRUNTZ_PLAYINLINE_H
 
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorkerList.h>
-#include <DinMgr2/DirectInputMgr2.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DinMgr2/DirectInputMgr.h>
+#include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegMfcPtr.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzPlayer.h>
-#include <Gruntz/InputState.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/Timer.h>
-#include <Gruntz/TriggerMgr.h>
 #include <MidiMgr/MidiMgr.h>
 
 #include <string.h>

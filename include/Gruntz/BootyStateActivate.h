@@ -3,8 +3,8 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GlyphStringDraw.h>

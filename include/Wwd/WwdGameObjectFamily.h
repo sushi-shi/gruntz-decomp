@@ -3,9 +3,9 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawWorker.h>
-#include <DDrawMgr/LogicRecord.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/Logic.h>
 #include <Enums.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/LogicTypeId.h>

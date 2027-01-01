@@ -5,14 +5,14 @@
 #include <Gruntz/BootyStateActivate.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSubMgrPagesInline.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
-#include <Dsndmgr/SoundBuffer.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
@@ -56,10 +56,10 @@
 #include <Gruntz/ResolveNodeInline.h>
 #include <Gruntz/RezSync.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueInline.h>
-#include <Gruntz/SoundCueRegistry.h>
-#include <Gruntz/SoundCueRegistryInline.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundInline.h>
+#include <Gruntz/SoundMgr.h>
+#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteRefTable.h>
@@ -68,7 +68,7 @@
 #include <Gruntz/String.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/VoiceManager.h>
+#include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WarlordOwner.h>
 #include <Gruntz/WarpLetter.h>
 #include <Gruntz/WwdGameReg.h>

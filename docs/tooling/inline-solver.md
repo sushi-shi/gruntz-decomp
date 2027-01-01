@@ -6,14 +6,14 @@ difference that would reproduce retail's call set. Use them on a wall whose
 `gruntz walls diagnose` class is inline/call-set, after referents are settled.
 
 ```sh
-gruntz walls inline-trace statusbarmgr                 # every root with sites
-gruntz walls inline-trace statusbarmgr --root Render   # roots matching TEXT
+gruntz walls inline-trace gruntzstatusbar                 # every root with sites
+gruntz walls inline-trace gruntzstatusbar --root Render   # roots matching TEXT
 gruntz walls inline-solve 0x101580                     # rva, mangled or Class::Member
 gruntz walls inline-solve 0x101580 --max-edits 3 --seconds 120
 gruntz walls inline-solve 0x101580 --what-if --cb 700 --add 12:2 --remove 7 \
     --cost '?GetAt@CPtrArray:60'
 gruntz walls inline-reach 0x11bee0                     # force retail's decisions, score
-gruntz walls inline-solve --check statusbarmgr         # replay == trace, per root
+gruntz walls inline-solve --check gruntzstatusbar         # replay == trace, per root
 gruntz walls inline-solve --check-all
 ```
 

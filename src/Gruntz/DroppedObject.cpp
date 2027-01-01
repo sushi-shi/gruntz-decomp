@@ -4,7 +4,7 @@
 
 #include <Gruntz/DroppedObject.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
+#include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ActName.h>
@@ -25,6 +25,8 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAreaEffectKind.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LightFxColor.h>
@@ -39,8 +41,6 @@
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/State.h>
 #include <Gruntz/TileSnapMacros.h>
-#include <Gruntz/TriggerMgr.h>
-#include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Image/CImage.h>

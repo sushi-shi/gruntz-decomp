@@ -6,18 +6,18 @@ Both casts convert a pointer to a live `SaveSlot` into `u8*`. [Ints.h](../../../
 
 | Site | Current snippet | Object and lifetime |
 | --- | --- | --- |
-| [CSaveMgr::ComputeAll](../../../src/Gruntz/SaveGame.cpp#L144) | `sum += Encode(reinterpret_cast<u8*>(GetSlot(i)));` | A member of the owner's `m_slots` array, transformed in place before writing the save file. |
-| [CSaveMgr::Verify](../../../src/Gruntz/SaveGame.cpp#L158) | `sum += Decode(reinterpret_cast<u8*>(GetSlot(i)));` | The same live slot, decoded in place and included in the stored checksum comparison. |
+| [CSaveMgr::ComputeAll](../../../src/Gruntz/SaveMgr.cpp#L144) | `sum += Encode(reinterpret_cast<u8*>(GetSlot(i)));` | A member of the owner's `m_slots` array, transformed in place before writing the save file. |
+| [CSaveMgr::Verify](../../../src/Gruntz/SaveMgr.cpp#L158) | `sum += Decode(reinterpret_cast<u8*>(GetSlot(i)));` | The same live slot, decoded in place and included in the stored checksum comparison. |
 
-[GetSlot](../../../src/Gruntz/SaveGame.cpp#L297) bounds-checks its index and returns `&m_slots[i]`. Both callers iterate exactly `SAVE_SLOT_COUNT`; the [array declaration and record](../../../include/Gruntz/SaveGame.h#L33) share that count. Neither cast allocates storage or changes ownership.
+[GetSlot](../../../src/Gruntz/SaveMgr.cpp#L297) bounds-checks its index and returns `&m_slots[i]`. Both callers iterate exactly `SAVE_SLOT_COUNT`; the [array declaration and record](../../../include/Gruntz/SaveMgr.h#L33) share that count. Neither cast allocates storage or changes ownership.
 
 ## Representation, bounds, and mutation
 
-[Encode and Decode](../../../src/Gruntz/SaveGame.cpp#L269) traverse `sizeof(SaveSlot)` bytes, XOR each byte with its index, and accumulate a weighted sum of the plaintext byte. They intentionally modify the object representation. Calling this only a checksum view would omit that important effect: `Verify` is not a const operation or an idempotent inspection of an already-decoded slot.
+[Encode and Decode](../../../src/Gruntz/SaveMgr.cpp#L269) traverse `sizeof(SaveSlot)` bytes, XOR each byte with its index, and accumulate a weighted sum of the plaintext byte. They intentionally modify the object representation. Calling this only a checksum view would omit that important effect: `Verify` is not a const operation or an idempotent inspection of an already-decoded slot.
 
 Access to object representation through `unsigned char` is the relevant aliasing permission. This is fundamentally different from interpreting an arbitrary byte array as a newly created `SaveSlot`. No stricter alignment is required for these byte accesses, and the live array element supplies the entire extent. Equal sizes alone are not the justification.
 
-The record currently contains integer/b32 fields, character arrays, and unions, with no pointer, `CString`, virtual table, or destructor-managed payload. [Save](../../../src/Gruntz/SaveGame.cpp#L100) encodes, writes the slots, then decodes through `Verify`; [Load](../../../src/Gruntz/SaveGame.cpp#L83) reads the representation and decodes before normal use. Structured field reads during the encoded interval would be inappropriate. Exception/failure paths between encoding and decoding need their own review; the cast does not provide transaction safety. The fixed MSVC/x86 layout and byte order are part of the save-file contract, not portable serialization guarantees.
+The record currently contains integer/b32 fields, character arrays, and unions, with no pointer, `CString`, virtual table, or destructor-managed payload. [Save](../../../src/Gruntz/SaveMgr.cpp#L100) encodes, writes the slots, then decodes through `Verify`; [Load](../../../src/Gruntz/SaveMgr.cpp#L83) reads the representation and decodes before normal use. Structured field reads during the encoded interval would be inappropriate. Exception/failure paths between encoding and decoding need their own review; the cast does not provide transaction safety. The fixed MSVC/x86 layout and byte order are part of the save-file contract, not portable serialization guarantees.
 
 The whole representation includes any padding that the target layout has. The casts do not initialize padding, validate a loaded file, or establish which union member future code may read. Initial setup zeroes complete slots, but `Load` ignores short-read counts; truncated input is a separate existing source risk. This audit did not independently establish that risk's retail provenance and does not change it. The byte access itself is not a confirmed reconstruction defect.
 

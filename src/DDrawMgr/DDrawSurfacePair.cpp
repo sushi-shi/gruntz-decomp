@@ -6,7 +6,6 @@
 
 #include <DDrawMgr/AniRecord.h>
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DDrawPaletteResource.h>
@@ -19,8 +18,9 @@
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DirectDrawMgr.h>
-#include <DDrawMgr/LogicRecord.h>
-#include <DDrawMgr/LogicRecordRegistry.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/Logic.h>
+#include <DDrawMgr/LogicMgr.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Gruntz/AniElement.h>

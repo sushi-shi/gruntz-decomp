@@ -6,7 +6,7 @@
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/MotionState.h>
+#include <Gruntz/MotionMgr.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 #include <Wwd/MoveFlags.h>

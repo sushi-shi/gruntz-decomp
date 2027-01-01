@@ -14,12 +14,12 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/Sprite.h>
-#include <Gruntz/StatusBarMgr.h>
 #include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>

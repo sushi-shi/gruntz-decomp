@@ -4,7 +4,7 @@
 
 #include <Gruntz/VideoConfig.h>
 
-#include <Dsndmgr/SoundBuffer.h>
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
@@ -13,9 +13,9 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/Resolution.h>
 #include <Gruntz/RezSync.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueInline.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundInline.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/State.h>

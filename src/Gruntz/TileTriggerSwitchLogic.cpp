@@ -4,8 +4,8 @@
 
 #include <Gruntz/TileTriggerSwitchLogic.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
-#include <Dsndmgr/SoundBuffer.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/BrickTileId.h>
@@ -20,19 +20,19 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAreaEffectKind.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/MapCellInline.h>
 #include <Gruntz/Particlez.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueInline.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundInline.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/TileActionEvent.h>
 #include <Gruntz/TileCoordMacros.h>
-#include <Gruntz/TileTriggerContainer.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerTransition.h>
 #include <Gruntz/ToggleTileId.h>

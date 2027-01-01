@@ -3,11 +3,11 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
+#include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStats.h>
-#include <Gruntz/SoundCue.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
 

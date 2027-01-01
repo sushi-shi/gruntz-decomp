@@ -3,7 +3,7 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/LogicRecord.h>
+#include <DDrawMgr/Logic.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/UserLogic.h>

@@ -1,0 +1,116 @@
+#ifndef GRUNTZ_CAMBIENTSOUNDMGR_H
+#define GRUNTZ_CAMBIENTSOUNDMGR_H
+
+#include <rva.h>
+
+#include <Dsndmgr/SoundDevice.h>
+#include <Dsndmgr/VolumeScale.h>
+#include <Gruntz/SoundMgr.h>
+
+class CAmbientSound;
+
+class CAmbientPosSound;
+class CRandomAmbientSound;
+struct AmbientPoint;
+
+class CAmbientSoundMgr {
+public:
+    i32 Init(CSoundMgr* cueRegistry, i32 masterVolume);
+    void Teardown();
+    void SetMasterVolume(i32 masterVolume);
+    void Stop();
+    void Resume();
+    void SetEnabled(b32 enabled);
+    void SetListenerPosition(i32 x, i32 y);
+    void Deactivate();
+    CAmbientSoundMgr();
+    ~CAmbientSoundMgr();
+
+    CAmbientSound* CreateAmbientFromKey(
+        const char* key,
+        i32 volumeLevel,
+        RECT* region,
+        i32 volumeScale,
+        i32 unused
+    );
+    CAmbientSound* CreateAmbientFromSound(
+        CDirectSoundBuffer* sound,
+        i32 volumeLevel,
+        RECT* region,
+        i32 volumeScale,
+        i32 unused
+    );
+    CAmbientPosSound* CreatePositionedFromKey(
+        const char* key,
+        i32 volumeLevel,
+        AmbientPoint* position,
+        i32 volumeScale,
+        i32 unused
+    );
+    CAmbientPosSound* CreatePositionedFromSound(
+        CDirectSoundBuffer* sound,
+        i32 volumeLevel,
+        AmbientPoint* position,
+        i32 volumeScale,
+        i32 unused
+    );
+
+    CRandomAmbientSound* CreateRandomFromSound(
+        CDirectSoundBuffer* sound,
+        i32 volumeLevel,
+        RECT* region,
+        i32 volumeScale,
+        i32 playDurationMin,
+        i32 playDurationMax,
+        i32 silenceDurationMin,
+        i32 silenceDurationMax,
+        i32 unused
+    );
+
+    CRandomAmbientSound* CreateRandomFromKey(
+        const char* key,
+        i32 volumeLevel,
+        RECT* region,
+        i32 volumeScale,
+        i32 playDurationMin,
+        i32 playDurationMax,
+        i32 silenceDurationMin,
+        i32 silenceDurationMax,
+        i32 unused
+    );
+
+    CSoundMgr* m_cueRegistry;
+    i32 m_masterVolume;
+    CPtrList m_list;
+    b32 m_enabled;
+
+    i32 m_listenerX;
+    i32 m_listenerY;
+};
+
+inline CAmbientSoundMgr::CAmbientSoundMgr() : m_list(0xa) {
+    m_cueRegistry = NULL;
+    m_masterVolume = VOLUME_PCT_MAX;
+}
+
+inline CAmbientSoundMgr::~CAmbientSoundMgr() {
+    Deactivate();
+}
+
+inline void CAmbientSoundMgr::SetEnabled(b32 enabled) {
+    if (enabled != false) {
+        if (m_enabled == false) {
+            m_enabled = true;
+            Resume();
+        }
+    } else if (m_enabled != false) {
+        m_enabled = false;
+        Stop();
+    }
+}
+
+extern i32 g_posSoundReq;
+
+class CDynamic;
+
+#endif // GRUNTZ_CAMBIENTSOUNDMGR_H

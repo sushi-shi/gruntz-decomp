@@ -4,8 +4,8 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/AniAdvance.h>
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ActNameRegistry.h>
@@ -15,7 +15,7 @@
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/AniElement.h>
 #include <Gruntz/AniElementInline.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordPool.h>
@@ -36,6 +36,7 @@
 #include <Gruntz/GruntCreationPoint.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntStartingPoint.h>
 #include <Gruntz/GruntzMgr.h>
@@ -63,11 +64,10 @@
 #include <Gruntz/State.h>
 #include <Gruntz/Teleporter.h>
 #include <Gruntz/Timer.h>
-#include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceGroupId.h>
-#include <Gruntz/VoiceManager.h>
+#include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
 #include <Gruntz/WarlordOwner.h>
 #include <Gruntz/Wormhole.h>

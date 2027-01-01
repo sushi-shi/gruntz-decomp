@@ -14,6 +14,8 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPuddle.h>
@@ -23,10 +25,8 @@
 #include <Gruntz/ScanGridMacros.h>
 #include <Gruntz/StaminaPct.h>
 #include <Gruntz/TileCollisionKind.h>
-#include <Gruntz/TriggerMgr.h>
-#include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/VoiceManager.h>
+#include <Gruntz/VoiceMgr.h>
 #include <Ints.h>
 #include <Wap32/TileGeometry.h>
 #include <ZTools/ZDArray.h>

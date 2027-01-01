@@ -15,6 +15,7 @@
 #include <Gruntz/GruntCellInline.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntHealthSprite.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntPowerupSprite.h>
 #include <Gruntz/GruntSelectedSprite.h>
 #include <Gruntz/GruntStaminaSprite.h>
@@ -33,7 +34,6 @@
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteStateFlags.h>
-#include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Image/CImage.h>

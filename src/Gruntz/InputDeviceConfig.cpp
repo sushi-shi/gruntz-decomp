@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <DinMgr2/DirectInputMgr2.h>
+#include <DinMgr2/DirectInputMgr.h>
 #include <DinMgr2/InputMgrPtr.h>
 #include <Enums.h>
 #include <Gruntz/InputConfig.h>

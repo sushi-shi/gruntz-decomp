@@ -19,10 +19,10 @@
 # seq	unit	start	end	class	module	n	evidence	notes
 0	actionarea	0x00007c60	0x000086cd	cmdline	Gruntz	7	thunk(7),xcu:200
 1	userlogic	0x00008b50	0x00008bd0	cmdline	Gruntz	3	thunk(3)
-2	actionoptionsmenubar	0x00009090	0x0000a0ac	cmdline	Gruntz	12	thunk(12),xcu:212
+2	actionoptions	0x00009090	0x0000a0ac	cmdline	Gruntz	12	thunk(12),xcu:212
 3	gameobjectlogictypes	0x0000a3b0	0x0000aa92	cmdline	Gruntz	1	thunk(1),xcu:223
 4	advancedoptions	0x0000afb0	0x0000b2e5	cmdline	Gruntz	5	thunk(5),xcu:234
-5	worldsoundset	0x0000b5e0	0x0000ce55	cmdline	Gruntz	30	thunk(30),xcu:246
+5	ambientsoundmgr	0x0000b5e0	0x0000ce55	cmdline	Gruntz	30	thunk(30),xcu:246
 6	serialobjectfactory	0x0000d170	0x00013cb7	cmdline	Gruntz	246	thunk(246),xcu:257
 7	attractstate	0x00013fb0	0x0001481a	cmdline	Gruntz	10	thunk(10),xcu:268
 8	dialogs	0x00014b10	0x00017648	cmdline	Gruntz	47	thunk(46),xcu:279
@@ -35,7 +35,7 @@
 15	fontconfig	0x000218e0	0x00022a3a	cmdline	Gruntz	12	thunk(12),xcu:335
 16	cheatmgr	0x00022ad0	0x0002318c	cmdline	Gruntz	6	thunk(6)
 17	checkpointdlg	0x000234a0	0x000235c1	cmdline	Gruntz	4	thunk(4),xcu:346
-18	gruntzcmdmgr	0x000239d0	0x00024ae0	cmdline	Gruntz	39	thunk(39),xcu:357
+18	commandmgr	0x000239d0	0x00024ae0	cmdline	Gruntz	39	thunk(39),xcu:357
 19	battlezmapconfig	0x00024dc0	0x00031314	cmdline	Gruntz	40	thunk(40),xcu:370
 20	battlezunitstep	0x00031610	0x0003281d	cmdline	Gruntz	4	thunk(4),xcu:382
 21	grunttilescan	0x00032ce0	0x00033128	cmdline	Gruntz	1	thunk(1),xcu:393
@@ -63,12 +63,12 @@
 43	grunt	0x00047a10	0x00058e65	cmdline	Gruntz	61	thunk(61),xcu:577
 44	gruntcombat	0x00059230	0x0005b803	cmdline	Gruntz	6	thunk(6),xcu:588
 45	gruntbehavior	0x0005baf0	0x0006b35a	cmdline	Gruntz	51	thunk(51),xcu:599
-46	triggermgrgrid	0x0006b640	0x0006eb25	cmdline	Gruntz	18	thunk(18)
+46	gruntmgrgrid	0x0006b640	0x0006eb25	cmdline	Gruntz	18	thunk(18)
 47	goowellmgr	0x0006eb80	0x0006f16f	cmdline	Gruntz	1	thunk(1)
-48	triggermgrhittest	0x0006f2f0	0x00075e1a	cmdline	Gruntz	3	thunk(3),xcu:611
+48	gruntmgrhittest	0x0006f2f0	0x00075e1a	cmdline	Gruntz	3	thunk(3),xcu:611
 49	terraintileloader	0x00075e90	0x00077290	cmdline	Gruntz	1	thunk(1)
 50	brickzcellflags	0x00077790	0x00077f2d	cmdline	Gruntz	3	thunk(3)
-51	triggermgr	0x00077f80	0x0007d7ca	cmdline	Gruntz	48	thunk(48)
+51	gruntmgr	0x00077f80	0x0007d7ca	cmdline	Gruntz	48	thunk(48)
 52	gruntpuddle	0x0007d810	0x0007d835	cmdline	Gruntz	1	thunk(1)
 53	gruntindicatorlogic	0x0007db20	0x0008054e	cmdline	Gruntz	38	thunk(38),xcu:622
 54	gruntzapp	0x00080850	0x00080d95	cmdline	Gruntz	12	thunk(12),xcu:638	pool-region
@@ -82,7 +82,7 @@
 62	gruntzwnd	0x00094640	0x00094d65	cmdline	Gruntz	27	thunk(27),xcu:685
 63	helpstate	0x00095090	0x00095464	cmdline	Gruntz	9	thunk(9),xcu:696
 64	ingameicon	0x00095750	0x00099b46	cmdline	Gruntz	22	thunk(22),xcu:707
-65	areamgr	0x00099ba0	0x0009b479	cmdline	Gruntz	55	thunk(55),xcu:722
+65	initlevel	0x00099ba0	0x0009b479	cmdline	Gruntz	55	thunk(55),xcu:722
 66	statedispatch	0x0009b770	0x0009ba3f	cmdline	Gruntz	2	thunk(2),xcu:723
 67	spriteloaders	0x0009bab0	0x0009c596	cmdline	Gruntz	9	thunk(9)
 68	streamrecordloaders	0x0009c650	0x0009c9c2	cmdline	Gruntz	1	thunk(1)
@@ -99,8 +99,8 @@
 79	filestream	0x000bd3e0	0x000bd4a3	cmdline	Gruntz	4	thunk(4)
 80	netlobbydialogs	0x000bd850	0x000be869	cmdline	Gruntz	20	thunk(20),xcu:853
 81	multihelpdlg	0x000beb60	0x000bec06	cmdline	Gruntz	3	thunk(3),xcu:865
-82	netsessionmgr	0x000bef80	0x000c07ac	cmdline	Gruntz	31	thunk(30),xcu:876
-83	netcmdslot	0x000c0b10	0x000c13a5	cmdline	Gruntz	18	thunk(18),xcu:888
+82	multimgr	0x000bef80	0x000c07ac	cmdline	Gruntz	31	thunk(30),xcu:876
+83	multiplayer	0x000c0b10	0x000c13a5	cmdline	Gruntz	18	thunk(18),xcu:888
 84	multistartdlg	0x000c1750	0x000c5333	cmdline	Gruntz	60	thunk(59),xcu:899
 85	droppedobject	0x000c5630	0x000c7be5	cmdline	Gruntz	20	thunk(20),xcu:911
 86	play	0x000c7ec0	0x000da4a0	cmdline	Gruntz	86	thunk(86),xcu:926
@@ -111,7 +111,7 @@
 91	spritereftable	0x000e2250	0x000e2db1	cmdline	Gruntz	10	thunk(10)
 92	spriteref	0x000e2df0	0x000e3305	cmdline	Gruntz	2	thunk(2)
 93	savegamedialogs	0x000e35f0	0x000e4879	cmdline	Gruntz	10	thunk(10),xcu:983
-94	savegame	0x000e4b60	0x000e579e	cmdline	Gruntz	23	thunk(23),xcu:994
+94	savemgr	0x000e4b60	0x000e579e	cmdline	Gruntz	23	thunk(23),xcu:994
 95	aniplayer	0x000e5ad0	0x000e5d17	cmdline	Gruntz	4	thunk(4),xcu:1005
 96	sbi_wellgoo	0x000e6020	0x000e68a7	cmdline	Gruntz	4	thunk(4),xcu:1016
 97	sbi_image	0x000e6c80	0x000e6fbc	cmdline	Gruntz	5	thunk(5),xcu:1027
@@ -151,7 +151,7 @@
 131	attract	0x000fa1f0	0x000fb328	cmdline	Gruntz	17	thunk(17)
 132	statichazard	0x000fb660	0x000fc6a5	cmdline	Gruntz	6	thunk(6),xcu:1315
 133	gamestats	0x000fc9c0	0x000fd815	cmdline	Gruntz	31	thunk(31),xcu:1327
-134	statusbarmgr	0x000fdc00	0x0010bc14	cmdline	Gruntz	99	thunk(99),xcu:1338
+134	gruntzstatusbar	0x000fdc00	0x0010bc14	cmdline	Gruntz	99	thunk(99),xcu:1338
 135	destructbutton	0x0010bc30	0x0010bca8	cmdline	Gruntz	1	thunk(1)
 136	statusbaritem	0x0010bfa0	0x0010c0a8	cmdline	Gruntz	2	thunk(2),xcu:1349
 137	statusbarspriteacts	0x0010c0f0	0x0010c827	cmdline	Gruntz	5	thunk(5),xcu:1360
@@ -164,7 +164,7 @@
 144	glyphstr	0x00115220	0x00115565	cmdline	Gruntz	5	thunk(5)
 145	fonts	0x00115810	0x0011591e	cmdline	Gruntz	2	thunk(2),xcu:1402
 146	engstrrendertext	0x00115930	0x00115abf	cmdline	Gruntz	1	thunk(1)
-147	tiletriggercontainer	0x00115b60	0x00118001	cmdline	Gruntz	27	thunk(27),xcu:1419
+147	triggermgr	0x00115b60	0x00118001	cmdline	Gruntz	27	thunk(27),xcu:1419
 148	namerecord	0x00118040	0x001182c3	cmdline	Gruntz	4	thunk(4)
 149	gameinfostring	0x001182f0	0x001185c1	cmdline	Gruntz	4	thunk(4)
 150	utils	0x00118930	0x00119309	cmdline	Gruntz	12	thunk(12),xcu:1430
@@ -204,7 +204,7 @@
 184	shadetablecache	0x0014de30	0x00150176	lib	DDrawMgr	24	position
 185	databuffer	0x00150180	0x001504cc	lib	DDrawMgr	8	position
 186	wwdgameobject	0x001504d0	0x00152636	lib	Wwd	44	position
-187	animationregistry	0x00152640	0x00152e83	lib	DDrawMgr	11	position
+187	animgr	0x00152640	0x00152e83	lib	DDrawMgr	11	position
 188	cimage	0x00152e90	0x001549c5	lib	Image	20	position
 189	cremusnode	0x001549d0	0x00154a93	lib	Image	2	position
 190	ddrawworkerregistry	0x00154aa0	0x00155833	lib	DDrawMgr	24	position

@@ -14,7 +14,7 @@
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <Enums.h>
 #include <Gruntz/AniRecordView.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/SoundMgr.h>
 #include <Ints.h>
 #include <Pix16.h>
 #include <Wap32/Object.h>

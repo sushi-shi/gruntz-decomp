@@ -101,7 +101,7 @@ the same amount, for every count from 0 to 511:
 | `CButeMgr::ScanTok` | `butemgr` | 105 to 360 | 256 | 512 |
 | `zBitSet::realloc` | `bitarray` | 80 to 335 | 256 | 512 |
 | `CGrunt::StartEntranceAnimation` | `gruntbehavior` | 24 to 279 | 256 | 512 |
-| `CInitLevel::IsSameWorld` | `areamgr` | 139 to 394 | 256 | 512 |
+| `CInitLevel::IsSameWorld` | `initlevel` | 139 to 394 | 256 | 512 |
 | `CDib::Fill` | `imagepool` | 22 to 85, then every 128 | 256 | 128 |
 | `CDib::FillRect` | `imagepool` | 5 to 20, then every 32 | 256 | 32 |
 | `CLevelPlane::ActivateVisibleObjects` | `levelplane` | 3 to 10, then every 16 | 256 | 16 |

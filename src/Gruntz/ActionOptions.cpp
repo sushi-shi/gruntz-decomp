@@ -1,0 +1,410 @@
+#include <Gruntz/StdAfx.h>
+
+#include <Gruntz/ActionOptions.h>
+
+#include <DDrawMgr/DDrawSubMgrPages.h>
+#include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <DDrawMgr/DDrawWorkerHost.h>
+#include <DDrawMgr/DDrawWorkerRegistry.h>
+#include <DDrawMgr/WorkerLookup.h>
+#include <Enums.h>
+#include <Gruntz/GameLevel.h>
+#include <Gruntz/GameRegistry.h>
+#include <Gruntz/GameRegMfcPtr.h>
+#include <Gruntz/Grunt.h>
+#include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntPickupInline.h>
+#include <Gruntz/GruntzMgr.h>
+#include <Gruntz/SerialArchive.h>
+#include <Gruntz/SerialWorkerRefMacros.h>
+#include <Gruntz/Sprite.h>
+#include <Image/CImage.h>
+#include <Io/FileMem.h>
+#include <Wwd/WwdFile.h>
+
+#include <string.h>
+
+RVA(0x00009090, 0x32)
+CActionOptions::CActionOptions() {
+    m_frame = NULL;
+    m_normChipSprite = NULL;
+    m_highChipSprite = NULL;
+    m_greyChipSprite = NULL;
+    memset(m_buttonFrame, 0, sizeof(m_buttonFrame));
+    memset(m_buttonIcon, 0, sizeof(m_buttonIcon));
+    memset(m_buttonState, 0, sizeof(m_buttonState));
+    m_loaded = false;
+}
+
+RVA(0x000090e0, 0x100)
+i32 CActionOptions::LoadAssets() {
+    m_active = false;
+    m_frame = g_gameReg->World()->FindFrame("GAME_ACTIONOPTIONZMENUBAR", 1);
+    if (!m_frame) {
+        return 0;
+    }
+
+    CImageSet* spr = g_gameReg->World()->FindImageSet("GAME_INGAMEICONZ_NORMCHIPZ");
+    m_normChipSprite = spr;
+    if (!spr) {
+        return 0;
+    }
+
+    spr = g_gameReg->World()->FindImageSet("GAME_INGAMEICONZ_HIGHCHIPZ");
+    m_highChipSprite = spr;
+    if (!spr) {
+        return 0;
+    }
+
+    spr = g_gameReg->World()->FindImageSet("GAME_INGAMEICONZ_GREYCHIPZ");
+    m_greyChipSprite = spr;
+    if (!spr) {
+        return 0;
+    }
+
+    m_loaded = true;
+    return 1;
+}
+
+RVA(0x00009220, 0x8f)
+i32 CActionOptions::Init(
+    ActionOptionButtonState primaryState,
+    ActionOptionButtonState secondaryState,
+    i32 x,
+    i32 y,
+    i32 playerIndex,
+    i32 unitIndex
+) {
+    if (m_active) {
+        return 0;
+    }
+    if (x - 0x25 < 0) {
+        x = 0x25;
+    } else {
+        i32 limit = (g_gameReg->World()->GetLevel()->m_mainPlane)->GetPlanePixelWidth();
+        if (x + 0x25 >= limit) {
+            x = limit - 0x26;
+        }
+    }
+    i32 ym = y - 0x34;
+    i32 yy;
+    if (ym - 0x19 >= 0) {
+        yy = ym;
+    } else {
+        yy = y + 0x34;
+    }
+    m_playerIndex = playerIndex;
+    m_unitIndex = unitIndex;
+    m_screenX = x;
+    m_screenY = yy;
+    m_buttonState[0] = primaryState;
+    m_buttonState[1] = secondaryState;
+    if (Refresh() == 0) {
+        return 0;
+    }
+    m_active = true;
+    return 1;
+}
+
+RVA(0x000092e0, 0x8)
+void CActionOptions::Clear() {
+    m_loaded = false;
+}
+
+RVA(0x00009300, 0x14)
+i32 CActionOptions::RefreshIfActive(i32 unusedDeltaMs) {
+    if (m_active) {
+        Refresh();
+    }
+    return 1;
+}
+
+RVA(0x00009330, 0x140)
+i32 CActionOptions::Refresh() {
+    CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(m_playerIndex, m_unitIndex);
+    if (grunt == NULL) {
+        m_buttonIcon[1] = PICKUP_NONE;
+        m_buttonIcon[0] = PICKUP_NONE;
+    } else {
+        m_buttonIcon[1] = grunt->GetCarriedToyType();
+        if (grunt->GetActivePickupType() >= PICKUP_TOYZ_FIRST) {
+            m_buttonState[1] = ACTIONOPTION_DISABLED;
+        } else if (m_buttonState[1] == ACTIONOPTION_DISABLED) {
+            m_buttonState[1] = ACTIONOPTION_NORMAL;
+        }
+        PickupType prim = grunt->GetEquippedToolType();
+        m_buttonIcon[0] = prim;
+        if (prim == PICKUP_NONE) {
+            m_buttonIcon[0] = PICKUP_BARE_HANDS_ICON;
+        } else if (prim == PICKUP_BRICK) {
+            m_buttonIcon[0] = grunt->GetBrickPickupType();
+        }
+        if (!grunt->CanShowStamina()) {
+            m_buttonState[0] = ACTIONOPTION_DISABLED;
+        } else if (m_buttonState[0] == ACTIONOPTION_DISABLED) {
+            m_buttonState[0] = ACTIONOPTION_NORMAL;
+        }
+    }
+
+    for (i32 i = 0; i < 2; i++) {
+        if (m_buttonIcon[i] == PICKUP_NONE) {
+            m_buttonState[i] = ACTIONOPTION_HIDDEN;
+        } else if (m_buttonState[i] == ACTIONOPTION_HIDDEN) {
+            m_buttonState[i] = ACTIONOPTION_NORMAL;
+        }
+        switch (m_buttonState[i]) {
+            case ACTIONOPTION_NORMAL:
+                m_buttonFrame[i] = m_normChipSprite->GetAt(IDX(m_buttonIcon[i]));
+                break;
+            case ACTIONOPTION_SELECTED:
+                m_buttonFrame[i] = m_highChipSprite->GetAt(IDX(m_buttonIcon[i]));
+                break;
+            case ACTIONOPTION_DISABLED:
+                m_buttonFrame[i] = m_greyChipSprite->GetAt(IDX(m_buttonIcon[i]));
+                break;
+            default:
+                m_buttonFrame[i] = NULL;
+                break;
+        }
+    }
+    return 1;
+}
+
+RVA(0x000094c0, 0x131)
+i32 CActionOptions::Render() {
+    if (!m_active) {
+        return 1;
+    }
+    CGameLevel* level = g_gameReg->World()->GetLevel();
+    LONG sx = m_screenX;
+    LONG sy = m_screenY;
+    level->m_mainPlane->WorldToViewport(&sx, &sy);
+
+    CVirtPage* ctx = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+    LevelCoordRect r = g_gameReg->World()->GetLevel()->GetViewportRect();
+    m_frame->RenderFrameClipped(ctx, sx, sy, &r, 0);
+
+    if (m_buttonFrame[0]) {
+        r = g_gameReg->World()->GetLevel()->GetViewportRect();
+        m_buttonFrame[0]->RenderFrameClipped(ctx, sx - 0xc, sy + 2, &r, 0);
+    }
+    if (m_buttonFrame[1]) {
+        r = g_gameReg->World()->GetLevel()->GetViewportRect();
+        m_buttonFrame[1]->RenderFrameClipped(ctx, sx + 0x10, sy + 2, &r, 0);
+    }
+    return 1;
+}
+
+RVA(0x00009650, 0xcf)
+i32 CActionOptions::UpdateHoverState(i32 mx, i32 my) {
+    if (!m_active) {
+        return 1;
+    }
+    CGrunt* unit = g_gameReg->GetTriggerMgr()->UnitAt(m_playerIndex, m_unitIndex);
+    if (unit == NULL) {
+        return 1;
+    }
+
+    ActionOptionButtonState* btn = m_buttonState;
+    ActionOptionButtonState* p = btn;
+    i32 k = 2;
+    do {
+        if (*p == ACTIONOPTION_SELECTED) {
+            *p = ACTIONOPTION_NORMAL;
+        }
+        ++p;
+    } while (--k != 0);
+
+    i32 y0 = m_screenY;
+    i32 ylo = y0 - 0xa;
+    i32 yhi = y0 + 0xe;
+    i32 x0 = m_screenX;
+    i32 xlo = x0 - 0x18;
+
+    if (mx < x0 && mx >= xlo && my < yhi && my >= ylo) {
+        if (*btn == ACTIONOPTION_NORMAL) {
+            *btn = ACTIONOPTION_SELECTED;
+        }
+        return 1;
+    }
+
+    i32 xlo2 = x0 + 0x4;
+    i32 xhi2 = x0 + 0x1c;
+    if (mx < xhi2 && mx >= xlo2 && my < yhi && my >= ylo) {
+        if (m_buttonState[1] != ACTIONOPTION_NORMAL) {
+            return 1;
+        }
+        m_buttonState[1] = ACTIONOPTION_SELECTED;
+        return 1;
+    }
+    return 1;
+}
+
+RVA(0x00009760, 0x6c)
+ActionOptionHit CActionOptions::HitTestButtons(i32 mx, i32 my) {
+    if (!m_active) {
+        return ACTIONOPTION_HIT_NONE;
+    }
+    i32 y0 = m_screenY;
+    i32 x0 = m_screenX;
+    i32 ylo = y0 - 0xc;
+    i32 yhi = y0 + 0xc;
+    i32 xlo = x0 - 0x18;
+    if (mx < x0 && mx >= xlo && my < yhi && my >= ylo
+        && m_buttonState[0] != ACTIONOPTION_DISABLED) {
+        return ACTIONOPTION_HIT_PRIMARY;
+    }
+
+    if (mx < x0 + 0x18 && mx >= x0 && my < yhi && my >= ylo
+        && m_buttonState[1] != ACTIONOPTION_DISABLED) {
+        return ACTIONOPTION_HIT_SECONDARY;
+    }
+    return ACTIONOPTION_HIT_NONE;
+}
+
+RVA(0x000097f0, 0x8)
+void CActionOptions::Deactivate() {
+    m_active = false;
+}
+
+// @early-stop
+RVA(0x00009810, 0x2df)
+i32 CActionOptions::Serialize(CArchiver* ar) {
+    if (ar == NULL) {
+        return 0;
+    }
+    CGruntzMgr* reg = g_gameReg;
+    if (reg == NULL) {
+        return 0;
+    }
+    CWap* mgr = reg->World();
+    if (mgr == NULL) {
+        return 0;
+    }
+
+    ar->Write(this, 8);
+    ar->Write(&m_screenX, sizeof(m_screenX));
+    ar->Write(&m_screenY, sizeof(m_screenY));
+    ar->Write(&m_loaded, sizeof(m_loaded));
+    ar->Write(&m_active, sizeof(m_active));
+    ar->Write(m_buttonState, sizeof(m_buttonState));
+    ar->Write(m_buttonIcon, sizeof(m_buttonIcon));
+
+    char tmp[SERIAL_NAME_LEN];
+
+    SERIAL_WRITE_IMAGE_SET(ar, tmp, m_normChipSprite);
+
+    SERIAL_WRITE_IMAGE_SET(ar, tmp, m_highChipSprite);
+
+    SERIAL_WRITE_IMAGE_SET(ar, tmp, m_greyChipSprite);
+
+    g_serialCounter++;
+    memset(tmp, 0, sizeof(tmp));
+    {
+        CImage* frame = m_frame;
+        i32 zero = 0;
+        if (frame) {
+            mgr->GetImageRegistry()->FindFrameIdentity(frame, tmp, &zero);
+        }
+        ar->Write(tmp, SERIAL_NAME_LEN);
+        ar->Write(&zero, sizeof(zero));
+    }
+
+    g_serialCounter++;
+    memset(tmp, 0, sizeof(tmp));
+    {
+        CImage* frame = m_buttonFrame[0];
+        i32 zero = 0;
+        if (frame) {
+            mgr->GetImageRegistry()->FindFrameIdentity(frame, tmp, &zero);
+        }
+        ar->Write(tmp, SERIAL_NAME_LEN);
+        ar->Write(&zero, sizeof(zero));
+    }
+
+    g_serialCounter++;
+    memset(tmp, 0, sizeof(tmp));
+    {
+        CImage* frame = m_buttonFrame[1];
+        i32 zero = 0;
+        if (frame) {
+            mgr->GetImageRegistry()->FindFrameIdentity(frame, tmp, &zero);
+        }
+        ar->Write(tmp, SERIAL_NAME_LEN);
+        ar->Write(&zero, sizeof(zero));
+    }
+    return 1;
+}
+
+RVA(0x00009bb0, 0x367)
+i32 CActionOptions::Deserialize(CArchiver* s) {
+    if (s == NULL) {
+        return 0;
+    }
+    CGruntzMgr* gr = g_gameReg;
+    if (gr == NULL) {
+        return 0;
+    }
+    CWap* mgr = gr->World();
+    if (mgr == NULL) {
+        return 0;
+    }
+
+    char buf[SERIAL_NAME_LEN];
+    i32 idx;
+
+    s->Read(this, 8);
+    s->Read(&m_screenX, sizeof(m_screenX));
+    s->Read(&m_screenY, sizeof(m_screenY));
+    s->Read(&m_loaded, sizeof(m_loaded));
+    s->Read(&m_active, sizeof(m_active));
+    s->Read(&m_buttonState[0], sizeof(m_buttonState));
+    s->Read(&m_buttonIcon[0], sizeof(m_buttonIcon));
+
+    SERIAL_READ_IMAGE_SET(s, mgr, buf, m_normChipSprite);
+
+    SERIAL_READ_IMAGE_SET(s, mgr, buf, m_highChipSprite);
+
+    SERIAL_READ_IMAGE_SET(s, mgr, buf, m_greyChipSprite);
+
+    SERIAL_READ_FRAME(s, mgr, buf, idx, m_frame);
+
+    SERIAL_READ_FRAME(s, mgr, buf, idx, m_buttonFrame[0]);
+
+    SERIAL_READ_FRAME(s, mgr, buf, idx, m_buttonFrame[1]);
+
+    return 1;
+}
+
+RVA(0x0000a000, 0xac)
+void CLevelPlane::WorldToViewport(LONG* px, LONG* py) {
+    if (m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
+        if (*px < 0) {
+            *px += m_planePixelWidth;
+        } else if (*px >= m_planePixelWidth) {
+            *px -= m_planePixelWidth;
+        }
+        if (m_planeViewRect.right >= m_planePixelWidth && *px < m_planeViewRect.left
+            && *px <= m_planeViewRect.right - m_planePixelWidth) {
+            *px = m_planePixelWidth + *px;
+        }
+    }
+
+    if (m_flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
+        if (*py < 0) {
+            *py += m_planePixelHeight;
+        } else if (*py >= m_planePixelHeight) {
+            *py -= m_planePixelHeight;
+        }
+        if (m_planeViewRect.bottom >= m_planePixelHeight && *py < m_planeViewRect.top
+            && *py <= m_planeViewRect.bottom - m_planePixelHeight) {
+            *py = m_planePixelHeight + *py;
+        }
+    }
+
+    *px = *px - m_planeViewRect.left;
+    *py = *py - m_planeViewRect.top;
+    *px = *px + m_viewportRect.left;
+    *py = *py + m_viewportRect.top;
+}

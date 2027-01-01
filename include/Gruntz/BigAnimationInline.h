@@ -2,8 +2,8 @@
 #define GRUNTZ_BIGANIMATIONINLINE_H
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/LogicRecord.h>
-#include <DDrawMgr/LogicRecordFlags.h>
+#include <DDrawMgr/Logic.h>
+#include <DDrawMgr/LogicFlags.h>
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/UserLogic.h>
 #include <Wwd/WwdGameObjectFamily.h>

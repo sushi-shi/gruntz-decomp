@@ -2,8 +2,8 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
-#include <DDrawMgr/LogicRecord.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/Logic.h>
 #include <Globals.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
@@ -11,10 +11,12 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LightFx.h>
@@ -23,11 +25,9 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SoundCueInline.h>
-#include <Gruntz/SoundCueRegistry.h>
+#include <Gruntz/SoundInline.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SpriteStateFlags.h>
-#include <Gruntz/StatusBarMgr.h>
-#include <Gruntz/TileTriggerContainer.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/UserLogic.h>

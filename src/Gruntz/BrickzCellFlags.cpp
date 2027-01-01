@@ -8,12 +8,12 @@
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntNeighborhoodInline.h>
 #include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/PickupType.h>
-#include <Gruntz/TriggerMgr.h>
 #include <Lith/BDefs.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>

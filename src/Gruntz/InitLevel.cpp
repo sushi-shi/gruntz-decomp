@@ -1,0 +1,678 @@
+#include <Gruntz/StdAfx.h>
+
+#include <rva.h>
+
+#include <Gruntz/InitLevel.h>
+
+#include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <DDrawMgr/DDrawWorkerRegistry.h>
+#include <Enums.h>
+#include <Gruntz/AniMgr.h>
+#include <Gruntz/LevelArea.h>
+#include <Gruntz/QuestLevel.h>
+#include <Gruntz/SoundMgr.h>
+#include <Gruntz/SpawnList.h>
+#include <Gruntz/SpawnListInline.h>
+#include <Image/CImage.h>
+#include <RezMgr/rezmgr.h>
+#include <Utils/MapTyped.h>
+
+#include <stdio.h>
+#include <string.h>
+
+DATA(0x0021139c)
+CInitLevel* g_pAreaMgr = &g_areaMgr;
+
+RVA_DYNINIT(0x00099b60, 0xa, g_areaMgr)
+RVA_DYNINIT(0x00099b80, 0xa, g_areaMgr)
+RVA_DYNINIT(0x00099be0, 0xe, g_areaMgr)
+RVA_DYNINIT(0x00099c00, 0xa, g_areaMgr)
+DATA(0x002459b0)
+CInitLevel g_areaMgr;
+
+RVA(0x00099ba0, 0x29)
+CInitLevel::CInitLevel() {
+    m_currentLevelIndex = 0;
+}
+
+RVA(0x00099c20, 0x5f)
+CInitLevel::~CInitLevel() {
+    Reset();
+}
+
+RVA_COMPGEN(0x00099ca0, 0x49, ??1CResourceNameList@@QAE@XZ)
+
+RVA(0x00099d10, 0x20)
+i32 InitializeLevelArea(i32 levelIndex) {
+    g_areaMgr.Reset();
+    return g_areaMgr.InitializeLevel(levelIndex) != 0;
+}
+
+RVA(0x00099d40, 0x2c0)
+i32 CInitLevel::InitializeLevel(i32 index) {
+    QuestLevel level = static_cast<QuestLevel>(index);
+    if (level <= QUESTLEVEL_NONE || level > QUESTLEVEL_TRAINING_LAST) {
+        return 0;
+    }
+    Reset();
+    m_currentLevelIndex = index;
+    i32 result = 0;
+    switch (level) {
+        case QUESTLEVEL_AREA1_STAGE1:
+            result = InitializeArea1Stage1();
+            break;
+        case QUESTLEVEL_AREA1_STAGE2:
+            result = InitializeArea1Stage2();
+            break;
+        case QUESTLEVEL_AREA1_STAGE3:
+            result = InitializeArea1Stage3();
+            break;
+        case QUESTLEVEL_AREA1_STAGE4:
+            result = InitializeArea1Stage4();
+            break;
+        case QUESTLEVEL_AREA2_STAGE1:
+            result = InitializeArea2Stage1();
+            break;
+        case QUESTLEVEL_AREA2_STAGE2:
+            result = InitializeArea2Stage2();
+            break;
+        case QUESTLEVEL_AREA2_STAGE3:
+            result = InitializeArea2Stage3();
+            break;
+        case QUESTLEVEL_AREA2_STAGE4:
+            result = InitializeArea2Stage4();
+            break;
+        case QUESTLEVEL_AREA3_STAGE1:
+            result = InitializeArea3Stage1();
+            break;
+        case QUESTLEVEL_AREA3_STAGE2:
+            result = InitializeArea3Stage2();
+            break;
+        case QUESTLEVEL_AREA3_STAGE3:
+            result = InitializeArea3Stage3();
+            break;
+        case QUESTLEVEL_AREA3_STAGE4:
+            result = InitializeArea3Stage4();
+            break;
+        case QUESTLEVEL_AREA4_STAGE1:
+            result = InitializeArea4Stage1();
+            break;
+        case QUESTLEVEL_AREA4_STAGE2:
+            result = InitializeArea4Stage2();
+            break;
+        case QUESTLEVEL_AREA4_STAGE3:
+            result = InitializeArea4Stage3();
+            break;
+        case QUESTLEVEL_AREA4_STAGE4:
+            result = InitializeArea4Stage4();
+            break;
+        case QUESTLEVEL_AREA5_STAGE1:
+            result = InitializeArea5Stage1();
+            break;
+        case QUESTLEVEL_AREA5_STAGE2:
+            result = InitializeArea5Stage2();
+            break;
+        case QUESTLEVEL_AREA5_STAGE3:
+            result = InitializeArea5Stage3();
+            break;
+        case QUESTLEVEL_AREA5_STAGE4:
+            result = InitializeArea5Stage4();
+            break;
+        case QUESTLEVEL_AREA6_STAGE1:
+            result = InitializeArea6Stage1();
+            break;
+        case QUESTLEVEL_AREA6_STAGE2:
+            result = InitializeArea6Stage2();
+            break;
+        case QUESTLEVEL_AREA6_STAGE3:
+            result = InitializeArea6Stage3();
+            break;
+        case QUESTLEVEL_AREA6_STAGE4:
+            result = InitializeArea6Stage4();
+            break;
+        case QUESTLEVEL_AREA7_STAGE1:
+            result = InitializeArea7Stage1();
+            break;
+        case QUESTLEVEL_AREA7_STAGE2:
+            result = InitializeArea7Stage2();
+            break;
+        case QUESTLEVEL_AREA7_STAGE3:
+            result = InitializeArea7Stage3();
+            break;
+        case QUESTLEVEL_AREA7_STAGE4:
+            result = InitializeArea7Stage4();
+            break;
+        case QUESTLEVEL_AREA8_STAGE1:
+            result = InitializeArea8Stage1();
+            break;
+        case QUESTLEVEL_AREA8_STAGE2:
+            result = InitializeArea8Stage2();
+            break;
+        case QUESTLEVEL_AREA8_STAGE3:
+            result = InitializeArea8Stage3();
+            break;
+        case QUESTLEVEL_AREA8_STAGE4:
+            result = InitializeArea8Stage4();
+            break;
+        case QUESTLEVEL_RESERVED_33:
+            result = InitializeReservedLevel33();
+            break;
+        case QUESTLEVEL_RESERVED_34:
+            result = InitializeReservedLevel34();
+            break;
+        case QUESTLEVEL_RESERVED_35:
+            result = InitializeReservedLevel35();
+            break;
+        case QUESTLEVEL_RESERVED_36:
+            result = InitializeReservedLevel36();
+            break;
+        case QUESTLEVEL_TRAINING_STAGE1:
+            result = InitializeTrainingStage1();
+            break;
+        case QUESTLEVEL_TRAINING_STAGE2:
+            result = InitializeTrainingStage2();
+            break;
+        case QUESTLEVEL_TRAINING_STAGE3:
+            result = InitializeTrainingStage3();
+            break;
+        case QUESTLEVEL_TRAINING_STAGE4:
+            result = InitializeTrainingStage4();
+            break;
+    }
+    return result;
+}
+
+RVA(0x0009a0b0, 0x7)
+void CInitLevel::Reset() {
+    m_currentLevelIndex = 0;
+}
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x0009a0d0, 0x133)
+CResourceNameEntry* CResourceNameList::FindEntry(CString name, b32 allowPrefixMatch) {
+    for (POSITION n = m_entries.GetHeadPosition(); n != NULL;) {
+        CResourceNameEntry* e = NextEntry(n);
+        if (e == NULL) {
+            continue;
+        }
+        if (allowPrefixMatch != false) {
+            CString nm = e->GetName();
+            if (strncmp(nm, name, nm.GetLength()) == 0) {
+                return e;
+            }
+        } else {
+            if (name == e->GetName()) {
+                return e;
+            }
+        }
+    }
+    return NULL;
+}
+
+RVA(0x0009a290, 0x138)
+CResourceNameEntry* CResourceNameList::FindByName(const CString& name) {
+    CString key = name + "_";
+    for (POSITION n = m_entries.GetHeadPosition(); n != NULL;) {
+        CResourceNameEntry* e = NextEntry(n);
+        if (e == NULL) {
+            continue;
+        }
+        CString nm = e->GetName();
+        if (name.Compare(nm) == 0) {
+            return e;
+        }
+        nm += "_";
+        if (strncmp(nm, key, nm.GetLength()) == 0) {
+            return e;
+        }
+    }
+    return NULL;
+}
+
+RVA(0x0009a420, 0x1c)
+void CResourceNameList::ClearPresenceMarks() {
+    POSITION p = m_entries.GetHeadPosition();
+    if (p == NULL) {
+        return;
+    }
+    do {
+        CResourceNameEntry* e = NextEntry(p);
+        if (e != NULL) {
+            e->m_resourcePresent = false;
+        }
+    } while (p != NULL);
+}
+
+RVA(0x0009a450, 0x36)
+void CResourceNameList::DeleteAllEntries() {
+    POSITION node = m_entries.GetHeadPosition();
+    while (node != NULL) {
+        CResourceNameEntry* e = NextEntry(node);
+        if (e != NULL) {
+            delete e;
+        }
+    }
+    m_entries.RemoveAll();
+}
+
+RVA_COMPGEN(0x0009a4a0, 0x5, ??1CResourceNameEntry@@QAE@XZ)
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x0009a4c0, 0x3e)
+i32 CInitLevel::LoadObjectResources(CWap* surfaceMgr, CRezDir* src) {
+    if (surfaceMgr == NULL) {
+        return 0;
+    }
+    LoadObjectImageResources(surfaceMgr, src);
+    LoadObjectSoundResources(surfaceMgr, src);
+    LoadObjectAnimResources(surfaceMgr, src);
+    return 1;
+}
+
+RVA(0x0009a510, 0x275)
+i32 CInitLevel::LoadObjectImageResources(CWap* surfaceMgr, CRezDir* src) {
+    if (surfaceMgr == NULL) {
+        return 0;
+    }
+    m_objectResources.ClearPresenceMarks();
+
+    CMapStringToOb* registryMap = &surfaceMgr->GetImageRegistry()->m_imageSetsByName;
+    if (registryMap == NULL) {
+        return 0;
+    }
+
+    CPtrList toRemove;
+    POSITION pos = registryMap->GetStartPosition();
+    while (pos != NULL) {
+        CString key;
+        CObject* workerObject = NULL;
+        registryMap->GetNextAssoc(pos, key, workerObject);
+        if (strncmp(static_cast<LPCTSTR>(key), "OBJECTZ_", 8) == 0) {
+            CResourceNameEntry* resourceEntry = m_objectResources.FindByName(key);
+            if (resourceEntry != NULL) {
+                resourceEntry->m_resourcePresent = true;
+            } else {
+                toRemove.AddTail(workerObject);
+            }
+        }
+    }
+
+    pos = toRemove.GetHeadPosition();
+    while (pos != NULL) {
+        CImageSet* worker = static_cast<CImageSet*>(toRemove.GetNext(pos));
+        surfaceMgr->GetImageRegistry()->RemoveImageSet(worker);
+    }
+    toRemove.RemoveAll();
+
+    CResourceNameList* resources = &m_objectResources;
+    CResourceNameEntry* resourceEntry = resources->FirstEntry();
+    while (resourceEntry != NULL) {
+        if (resourceEntry->m_resourcePresent == false) {
+            char resourcePath[0x80];
+            g_resourceInstallActive = true;
+            sprintf(
+                resourcePath,
+                "IMAGEZ_%s",
+                static_cast<LPCTSTR>(resourceEntry->GetObjectResourceSuffix())
+            );
+            CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
+            if (resourceTree == NULL) {
+                return 0;
+            }
+            surfaceMgr->GetImageRegistry()->LoadImageSetsFromTree(
+                resourceTree,
+                static_cast<LPCTSTR>(resourceEntry->GetName()),
+                "_"
+            );
+            TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetName()));
+            g_resourceInstallActive = false;
+            resourceEntry->m_resourcePresent = true;
+        }
+        resourceEntry = resources->NextEntry();
+    }
+    return 1;
+}
+
+RVA(0x0009a830, 0xa4)
+CString CResourceNameEntry::GetObjectResourceSuffix() {
+    CString tmp;
+    i32 len = m_name.GetLength();
+    if (len == 0) {
+        return tmp;
+    }
+    if (len <= 8) {
+        return tmp;
+    }
+    tmp = static_cast<const char*>(m_name) + 8;
+    return tmp;
+}
+
+RVA(0x0009a910, 0x261)
+i32 CInitLevel::LoadObjectSoundResources(CWap* surfaceMgr, CRezDir* src) {
+    if (surfaceMgr == NULL) {
+        return 0;
+    }
+    m_objectResources.ClearPresenceMarks();
+
+    CMapStringToPtr* registryMap = &surfaceMgr->SoundRegistry()->m_cues;
+    if (registryMap == NULL) {
+        return 0;
+    }
+
+    CPtrList toRemove;
+    POSITION pos = registryMap->GetStartPosition();
+    while (pos != NULL) {
+        CString key;
+        CSound* cue = NULL;
+        MapGetNext(*registryMap, pos, key, cue);
+        if (strncmp(static_cast<LPCTSTR>(key), "OBJECTZ_", 8) == 0) {
+            CResourceNameEntry* resourceEntry = m_objectResources.FindByName(key);
+            if (resourceEntry != NULL) {
+                resourceEntry->m_resourcePresent = true;
+            } else {
+                toRemove.AddTail(cue);
+            }
+        }
+    }
+
+    pos = toRemove.GetHeadPosition();
+    while (pos != NULL) {
+        CSound* cue = static_cast<CSound*>(toRemove.GetNext(pos));
+        surfaceMgr->SoundRegistry()->RemoveCue(cue);
+    }
+    toRemove.RemoveAll();
+
+    CResourceNameList* resources = &m_objectResources;
+    CResourceNameEntry* resourceEntry = resources->FirstEntry();
+    while (resourceEntry != NULL) {
+        if (resourceEntry->m_resourcePresent == false) {
+            char resourcePath[0x80];
+            sprintf(
+                resourcePath,
+                "SOUNDZ_%s",
+                static_cast<LPCTSTR>(resourceEntry->GetObjectResourceSuffix())
+            );
+            CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
+            if (resourceTree == NULL) {
+                return 0;
+            }
+            surfaceMgr->SoundRegistry()
+                ->LoadFromTree(resourceTree, static_cast<LPCTSTR>(resourceEntry->GetName()), "_");
+            TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetName()));
+            resourceEntry->m_resourcePresent = true;
+        }
+        resourceEntry = resources->NextEntry();
+    }
+    return 1;
+}
+
+RVA(0x0009ac20, 0x261)
+i32 CInitLevel::LoadObjectAnimResources(CWap* surfaceMgr, CRezDir* src) {
+    if (surfaceMgr == NULL) {
+        return 0;
+    }
+    m_objectResources.ClearPresenceMarks();
+
+    CMapStringToPtr* registryMap = &surfaceMgr->GetAnimationRegistry()->m_animations;
+    if (registryMap == NULL) {
+        return 0;
+    }
+
+    CPtrList toRemove;
+    POSITION pos = registryMap->GetStartPosition();
+    while (pos != NULL) {
+        CString key;
+        CAni* animation = NULL;
+        MapGetNext(*registryMap, pos, key, animation);
+        if (strncmp(static_cast<LPCTSTR>(key), "OBJECTZ_", 8) == 0) {
+            CResourceNameEntry* resourceEntry = m_objectResources.FindByName(key);
+            if (resourceEntry != NULL) {
+                resourceEntry->m_resourcePresent = true;
+            } else {
+                toRemove.AddTail(animation);
+            }
+        }
+    }
+
+    pos = toRemove.GetHeadPosition();
+    while (pos != NULL) {
+        CAni* animation = static_cast<CAni*>(toRemove.GetNext(pos));
+        surfaceMgr->GetAnimationRegistry()->RemoveAnimation(animation);
+    }
+    toRemove.RemoveAll();
+
+    CResourceNameList* resources = &m_objectResources;
+    CResourceNameEntry* resourceEntry = resources->FirstEntry();
+    while (resourceEntry != NULL) {
+        if (resourceEntry->m_resourcePresent == false) {
+            char resourcePath[0x80];
+            sprintf(
+                resourcePath,
+                "ANIZ_%s",
+                static_cast<LPCTSTR>(resourceEntry->GetObjectResourceSuffix())
+            );
+            CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
+            if (resourceTree == NULL) {
+                return 0;
+            }
+            surfaceMgr->GetAnimationRegistry()
+                ->LoadFromTree(resourceTree, static_cast<LPCTSTR>(resourceEntry->GetName()), "_");
+            TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetName()));
+            resourceEntry->m_resourcePresent = true;
+        }
+        resourceEntry = resources->NextEntry();
+    }
+    return 1;
+}
+
+RVA(0x0009af30, 0x6)
+i32 CInitLevel::InitializeArea1Stage1() {
+    return 1;
+}
+
+RVA(0x0009af50, 0x6)
+i32 CInitLevel::InitializeArea1Stage2() {
+    return 1;
+}
+
+RVA(0x0009af70, 0x6)
+i32 CInitLevel::InitializeArea1Stage3() {
+    return 1;
+}
+
+RVA(0x0009af90, 0x6)
+i32 CInitLevel::InitializeArea1Stage4() {
+    return 1;
+}
+
+RVA(0x0009afb0, 0x6)
+i32 CInitLevel::InitializeArea2Stage1() {
+    return 1;
+}
+
+RVA(0x0009afd0, 0x6)
+i32 CInitLevel::InitializeArea2Stage2() {
+    return 1;
+}
+
+RVA(0x0009aff0, 0x6)
+i32 CInitLevel::InitializeArea2Stage3() {
+    return 1;
+}
+
+RVA(0x0009b010, 0x6)
+i32 CInitLevel::InitializeArea2Stage4() {
+    return 1;
+}
+
+RVA(0x0009b030, 0x6)
+i32 CInitLevel::InitializeArea3Stage1() {
+    return 1;
+}
+
+RVA(0x0009b050, 0x6)
+i32 CInitLevel::InitializeArea3Stage2() {
+    return 1;
+}
+
+RVA(0x0009b070, 0x6)
+i32 CInitLevel::InitializeArea3Stage3() {
+    return 1;
+}
+
+RVA(0x0009b090, 0x6)
+i32 CInitLevel::InitializeArea3Stage4() {
+    return 1;
+}
+
+RVA(0x0009b0b0, 0x6)
+i32 CInitLevel::InitializeArea4Stage1() {
+    return 1;
+}
+
+RVA(0x0009b0d0, 0x6)
+i32 CInitLevel::InitializeArea4Stage2() {
+    return 1;
+}
+
+RVA(0x0009b0f0, 0x6)
+i32 CInitLevel::InitializeArea4Stage3() {
+    return 1;
+}
+
+RVA(0x0009b110, 0x6)
+i32 CInitLevel::InitializeArea4Stage4() {
+    return 1;
+}
+
+RVA(0x0009b130, 0x6)
+i32 CInitLevel::InitializeArea5Stage1() {
+    return 1;
+}
+
+RVA(0x0009b150, 0x6)
+i32 CInitLevel::InitializeArea5Stage2() {
+    return 1;
+}
+
+RVA(0x0009b170, 0x6)
+i32 CInitLevel::InitializeArea5Stage3() {
+    return 1;
+}
+
+RVA(0x0009b190, 0x6)
+i32 CInitLevel::InitializeArea5Stage4() {
+    return 1;
+}
+
+RVA(0x0009b1b0, 0x6)
+i32 CInitLevel::InitializeArea6Stage1() {
+    return 1;
+}
+
+RVA(0x0009b1d0, 0x6)
+i32 CInitLevel::InitializeArea6Stage2() {
+    return 1;
+}
+
+RVA(0x0009b1f0, 0x6)
+i32 CInitLevel::InitializeArea6Stage3() {
+    return 1;
+}
+
+RVA(0x0009b210, 0x6)
+i32 CInitLevel::InitializeArea6Stage4() {
+    return 1;
+}
+
+RVA(0x0009b230, 0x6)
+i32 CInitLevel::InitializeArea7Stage1() {
+    return 1;
+}
+
+RVA(0x0009b250, 0x6)
+i32 CInitLevel::InitializeArea7Stage2() {
+    return 1;
+}
+
+RVA(0x0009b270, 0x6)
+i32 CInitLevel::InitializeArea7Stage3() {
+    return 1;
+}
+
+RVA(0x0009b290, 0x6)
+i32 CInitLevel::InitializeArea7Stage4() {
+    return 1;
+}
+
+RVA(0x0009b2b0, 0x6)
+i32 CInitLevel::InitializeArea8Stage1() {
+    return 1;
+}
+
+RVA(0x0009b2d0, 0x6)
+i32 CInitLevel::InitializeArea8Stage2() {
+    return 1;
+}
+
+RVA(0x0009b2f0, 0x6)
+i32 CInitLevel::InitializeArea8Stage3() {
+    return 1;
+}
+
+RVA(0x0009b310, 0x6)
+i32 CInitLevel::InitializeArea8Stage4() {
+    return 1;
+}
+
+RVA(0x0009b330, 0x6)
+i32 CInitLevel::InitializeReservedLevel33() {
+    return 1;
+}
+
+RVA(0x0009b350, 0x6)
+i32 CInitLevel::InitializeReservedLevel34() {
+    return 1;
+}
+
+RVA(0x0009b370, 0x6)
+i32 CInitLevel::InitializeReservedLevel35() {
+    return 1;
+}
+
+RVA(0x0009b390, 0x6)
+i32 CInitLevel::InitializeReservedLevel36() {
+    return 1;
+}
+
+RVA(0x0009b3b0, 0x6)
+i32 CInitLevel::InitializeTrainingStage1() {
+    return 1;
+}
+
+RVA(0x0009b3d0, 0x6)
+i32 CInitLevel::InitializeTrainingStage2() {
+    return 1;
+}
+
+RVA(0x0009b3f0, 0x6)
+i32 CInitLevel::InitializeTrainingStage3() {
+    return 1;
+}
+
+RVA(0x0009b410, 0x6)
+i32 CInitLevel::InitializeTrainingStage4() {
+    return 1;
+}
+
+RVA(0x0009b430, 0x49)
+b32 CInitLevel::IsSameWorld(i32 levelIndex) {
+    if (levelIndex <= 0) {
+        return false;
+    }
+    LevelArea requestedWorld = LevelAreaForLevel(levelIndex);
+    LevelArea currentWorld = LevelAreaForLevel(m_currentLevelIndex);
+    return currentWorld == requestedWorld;
+}

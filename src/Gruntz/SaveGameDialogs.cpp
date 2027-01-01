@@ -15,7 +15,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/QuestLevel.h>
-#include <Gruntz/SaveGame.h>
+#include <Gruntz/SaveMgr.h>
 #include <Gruntz/SaveSlotCtrlId.h>
 #include <Image/Image.h>
 #include <Io/GameSave.h>

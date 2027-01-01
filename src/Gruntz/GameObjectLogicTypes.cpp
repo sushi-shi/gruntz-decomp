@@ -5,7 +5,7 @@
 #include <Gruntz/GameObjectLogicTypes.h>
 
 #include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/LogicRecordRegistry.h>
+#include <DDrawMgr/LogicMgr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/ObjTypeRegistrars.h>
 #include <Gruntz/StaticHazard.h>

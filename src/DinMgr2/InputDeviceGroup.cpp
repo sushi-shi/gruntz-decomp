@@ -4,7 +4,7 @@
 
 #include <DinMgr2/InputDeviceGroup.h>
 
-#include <DinMgr2/DirectInputMgr2.h>
+#include <DinMgr2/DirectInputMgr.h>
 
 RVA(0x00134be0, 0x7e)
 i32 CInputDeviceGroup::FillFrom(CGameDevice** src, i32 n, i32 unused) {

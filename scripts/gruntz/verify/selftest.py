@@ -1767,7 +1767,7 @@ class SourceClaimGateControls(unittest.TestCase):
     """
 
     RVA = 0x078A50
-    SITE = ("src/Gruntz/TriggerMgr.cpp", 427)
+    SITE = ("src/Gruntz/GruntMgr.cpp", 427)
     NAME = "?PlaceObjectFull@CGruntMgr@@QAEHPAVCGrunt@@HH@Z"
 
     def _run(self, note, counts):

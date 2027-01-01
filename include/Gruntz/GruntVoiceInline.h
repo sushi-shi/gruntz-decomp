@@ -1,8 +1,8 @@
 #ifndef GRUNTZ_GRUNTZ_GRUNTVOICEINLINE_H
 #define GRUNTZ_GRUNTZ_GRUNTVOICEINLINE_H
 
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntVoice.h>
 #include <Gruntz/GruntzMgr.h>

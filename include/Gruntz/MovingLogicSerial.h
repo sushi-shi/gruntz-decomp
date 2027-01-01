@@ -3,7 +3,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/MotionState.h>
+#include <Gruntz/MotionMgr.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 

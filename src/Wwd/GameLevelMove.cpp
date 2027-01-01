@@ -2,8 +2,8 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGrid.h>

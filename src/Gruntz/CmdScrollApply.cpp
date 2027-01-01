@@ -11,11 +11,11 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/MgrAutoScroll.h>
 #include <Gruntz/RandomRange.h>
 #include <Gruntz/ScrollState.h>
 #include <Gruntz/StatusBarDock.h>
-#include <Gruntz/StatusBarMgr.h>
 #include <Ints.h>
 #include <RectMacros.h>
 #include <Wap32/TileGeometry.h>

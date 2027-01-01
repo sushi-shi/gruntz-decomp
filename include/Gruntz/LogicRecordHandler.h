@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_GRUNTZ_LOGICRECORDHANDLER_H
 #define GRUNTZ_GRUNTZ_LOGICRECORDHANDLER_H
 
-#include <DDrawMgr/LogicRecord.h>
+#include <DDrawMgr/Logic.h>
 #include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>

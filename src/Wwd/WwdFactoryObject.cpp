@@ -5,22 +5,22 @@
 #include <Wwd/WwdFactoryObject.h>
 
 #include <DDrawMgr/AniAdvance.h>
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSubMgr.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/LogicRecord.h>
-#include <DDrawMgr/LogicRecordCtorInline.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/Logic.h>
+#include <DDrawMgr/LogicCtorInline.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/AniElement.h>
 #include <Gruntz/AniElementInline.h>
-#include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/ResolveNode.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundCue.h>
+#include <Gruntz/Sound.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteStateFlags.h>

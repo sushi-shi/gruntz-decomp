@@ -3,8 +3,8 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
-#include <DDrawMgr/LogicRecord.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/Logic.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>

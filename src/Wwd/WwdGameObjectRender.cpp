@@ -2,13 +2,13 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DrawSubWorkerInline.h>
-#include <DDrawMgr/LogicRecord.h>
-#include <DDrawMgr/LogicRecordRegistry.h>
+#include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/Logic.h>
+#include <DDrawMgr/LogicMgr.h>
 #include <Enums.h>
 #include <Gruntz/WwdGameObject.h>
 #include <Ints.h>

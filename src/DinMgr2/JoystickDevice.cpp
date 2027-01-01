@@ -3,7 +3,7 @@
 #include <rva.h>
 
 #include <DinMgr2/DinInputConstants.h>
-#include <DinMgr2/DirectInputMgr2.h>
+#include <DinMgr2/DirectInputMgr.h>
 #include <SafeDelete.h>
 
 #include <string.h>

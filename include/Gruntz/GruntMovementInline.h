@@ -5,7 +5,7 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntCoordInline.h>
-#include <Gruntz/TriggerMgr.h>
+#include <Gruntz/GruntMgr.h>
 #include <Wwd/WwdAniDrawValue.h>
 
 inline i32 IsGruntAtSavedScreenPos(CGrunt* grunt) {

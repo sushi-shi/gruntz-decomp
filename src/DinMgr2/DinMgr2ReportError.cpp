@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <DinMgr2/DirectInputMgr2.h>
+#include <DinMgr2/DirectInputMgr.h>
 
 #include <stdio.h>
 #include <string.h>

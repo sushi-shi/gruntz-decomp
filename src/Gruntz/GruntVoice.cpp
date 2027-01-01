@@ -4,7 +4,7 @@
 
 #include <Gruntz/GruntVoice.h>
 
-#include <DDrawMgr/DDrawChildGroup.h>
+#include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/StreamVoice.h>
 #include <Globals.h>
 #include <Gruntz/ActName.h>
@@ -18,6 +18,7 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntVoiceActReg.h>
 #include <Gruntz/GruntVoiceInline.h>
 #include <Gruntz/GruntzMgr.h>
@@ -29,10 +30,9 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TileTriggerTransition.h>
-#include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/Ufo.h>
-#include <Gruntz/VoiceManager.h>
+#include <Gruntz/VoiceMgr.h>
 #include <Gruntz/VoiceTrigger.h>
 #include <Image/CImage.h>
 #include <Utils/MapTyped.h>

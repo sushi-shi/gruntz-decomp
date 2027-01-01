@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Dsndmgr/SoundBuffer.h>
+#include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundDevice.h>
 #include <Dsndmgr/StreamFeeder.h>
 

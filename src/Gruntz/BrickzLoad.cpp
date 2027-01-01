@@ -3,10 +3,10 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawChildGroup.h>
-#include <Gruntz/BrickStackInline.h>
+#include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/BrickzLogicInline.h>
 #include <Gruntz/BrickzNeighborMacros.h>
 #include <Gruntz/BridgeTileId.h>
 #include <Gruntz/CoordPool.h>
