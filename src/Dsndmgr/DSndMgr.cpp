@@ -24,9 +24,9 @@
 // Retail value of __FILE__ here; the line arguments are its __LINE__ values.
 #define DSNDMGR_FILE "C:\\Proj\\Dsndmgr\\DSNDMGR.CPP"
 
-// Throughout the library `hResult = call != DS_OK` stores the comparison, not
-// the result: the reports are given 1 and the DSERR_BUFFERLOST branches are
-// never taken. Retail and the debug build agree.
+// Retail bug: throughout the library `hResult = call != DS_OK` stores the comparison and not
+// the result, for want of a pair of parentheses. The reports are given 1 and the
+// DSERR_BUFFERLOST branches are never taken. Retail and the debug build agree.
 
 // The load options' one bit: convert 16-bit samples to 8 bits.
 const u32 SOUND_LOAD_8BIT = 0x1;
@@ -60,6 +60,8 @@ i32 ConvertVolumeToPercent(i32 attenuation) {
         return VOLUME_PCT_MAX;
     }
     double decibels;
+    // Retail bug: the division is one of integers, so the decibels lose their fraction and a volume
+    // of 95 percent is read back as 100.
     if (attenuation < 0) {
         decibels = -attenuation / 100;
     } else {
@@ -107,6 +109,8 @@ CDirectSoundBuffer::CDirectSoundBuffer(IDirectSoundBuffer* buffer, CDirectSoundM
                 ReportSoundError(DSNDMGR_FILE, 88, hResult);
             }
         }
+        // Retail bug: a buffer without frequency control leaves m_baseFrequency unset and this
+        // copies whatever stands there. The pan and the volume get a default.
         m_frequency = m_baseFrequency;
 
         if ((m_caps & DSBCAPS_CTRLPAN) == DSBCAPS_CTRLPAN) {
@@ -338,6 +342,8 @@ BOOL CDirectSoundBuffer::RampVolumeTo(i32 targetVolumePct, i32 durationMs, BOOL 
     m_owner->m_volumeRamps.RemoveMatching(this, SOUND_TASK_TAG_VOLUME_RAMP);
 
     if (durationMs == 0) {
+        // Retail bug: a change that takes no time ignores stopAndRewind, so the sound plays on at
+        // the new volume. A ramp stops it when it ends.
         SetVolumePercent(targetVolumePct);
         return TRUE;
     }
@@ -602,6 +608,7 @@ CDirectSoundBuffer* SoundSample::CreateInstance(BOOL reusable) {
     if (hResult =
             m_owner->m_device->DuplicateSoundBuffer(m_pDSBuffer, &instance->m_pDSBuffer) != DS_OK) {
         ReportSoundError(DSNDMGR_FILE, 535, hResult);
+        // Retail bug: the instance made above is not deleted.
         return NULL;
     }
     ASSERT(instance->m_pDSBuffer != NULL);
@@ -619,6 +626,8 @@ void SoundSample::DestroyInstance(CDirectSoundBuffer* instance) {
         return;
     }
     if (instance != this) {
+        // Retail bug: the volume ramps of an instance stay in the owner's list and would go on with
+        // the deleted object. DestroyBuffer and DestroyVoice remove theirs first.
         instance->m_pDSBuffer->Release();
         instance->m_pDSBuffer = NULL;
     }
@@ -686,6 +695,8 @@ BOOL CDirectSoundBuffer::LoadFromFile(FILE* file, u32 bytes, i32 offset) {
     DWORD audioBytes1;
     u8* audioPtr2;
     DWORD audioBytes2;
+    // Retail bug: with DSBLOCK_FROMWRITECURSOR the offset 0 is ignored and the sound is laid down
+    // from wherever the write cursor stands. LoadFromMemory locks the entire buffer.
     HRESULT hResult = m_pDSBuffer->Lock(
         0,
         bytes,
@@ -705,6 +716,7 @@ BOOL CDirectSoundBuffer::LoadFromFile(FILE* file, u32 bytes, i32 offset) {
         ASSERT(audioPtr1 != NULL);
         if (fread(audioPtr1, audioBytes1, 1, file) != 1) {
             ASSERT(FALSE);
+            // Retail bug: the buffer stays locked.
             return FALSE;
         }
     }
@@ -712,6 +724,7 @@ BOOL CDirectSoundBuffer::LoadFromFile(FILE* file, u32 bytes, i32 offset) {
         ASSERT(audioPtr2 != NULL);
         if (fread(audioPtr2, audioBytes2, 1, file) != 1) {
             ASSERT(FALSE);
+            // Retail bug: the buffer stays locked.
             return FALSE;
         }
     }
@@ -776,6 +789,8 @@ BOOL CDirectSoundBuffer::LoadFromMemory(u8* sourceAudio, u32 lockBytes, BOOL con
         if (audioBytes2 > 0) {
             u8* dst = audioPtr2;
             // byte-forced: as for the first chunk.
+            // Retail bug: each byte written has taken two from the source, so the second chunk
+            // begins at audioBytes1 * 2.
             i16* srcSample = reinterpret_cast<i16*>(sourceAudio + audioBytes1);
             u8* end = audioPtr2 + audioBytes2;
             while (dst < end) {
@@ -895,6 +910,8 @@ BOOL CDirectSoundBuffer::Play() {
     }
     HRESULT hResult;
     if (hResult = m_pDSBuffer->Play(0, 0, m_dwPlayFlags) != DS_OK) {
+        // Retail bug: hResult is 1 here and never DSERR_BUFFERLOST, so a buffer that was lost is
+        // not restored and the sound stays silent.
         if (hResult == DSERR_BUFFERLOST) {
             if (m_restoreSource->ReacquireBuffer()) {
                 if (hResult = m_pDSBuffer->Play(0, 0, m_dwPlayFlags) != DS_OK) {
@@ -967,6 +984,8 @@ BOOL CDirectSoundBuffer::Lock(
                       dwFlags
                   )
                   != DS_OK) {
+        // Retail bug: hResult is 1 here and never DSERR_BUFFERLOST, so a buffer that was lost is
+        // not restored.
         if (hResult == DSERR_BUFFERLOST) {
             if (m_restoreSource->ReacquireBuffer()) {
                 if (hResult = m_pDSBuffer->Lock(
@@ -1089,6 +1108,8 @@ void CDirectSoundMgr::Term() {
             node = m_samples.GetFirst();
         }
         if (m_primaryBuffer) {
+            // Retail bug: the pointer is not cleared, so after another Init CreatePrimaryBuffer
+            // takes the released buffer for a live one.
             m_primaryBuffer->Release();
         }
         m_device->Release();
@@ -1203,6 +1224,8 @@ SoundSample* CDirectSoundMgr::LoadSample(RiffWaveHeader* riff, u32 flags, u32 lo
     }
     if (convert16To8) {
         dataBytes >>= 1;
+        // Retail bug: this rewrites the header in the caller's file while the samples there stay 16
+        // bits wide, so the same file loaded again is taken for 8-bit sound and plays as noise.
         format->wBitsPerSample = 8;
         format->nAvgBytesPerSec >>= 1;
         format->nBlockAlign >>= 1;
@@ -1342,6 +1365,8 @@ BOOL CDirectSoundMgr::ReloadRiff(
     }
     if (convert16To8) {
         dataBytes >>= 1;
+        // Retail bug: as in LoadSample, this changes the caller's file, and a second load takes it
+        // for 8-bit sound.
         format->wBitsPerSample = 8;
         format->nAvgBytesPerSec >>= 1;
         format->nBlockAlign >>= 1;
@@ -1493,6 +1518,8 @@ void SoundTaskList::RemoveMatching(CDirectSoundBuffer* buffer, u32 tag) {
                 delete task;
                 task = NULL;
             }
+            // Retail bug: this stands inside the test of the tag, so a task with another tag would
+            // be looked at forever. Every task has the one tag there is.
             task = next;
         }
     }

@@ -50,6 +50,9 @@ BOOL StreamVoiceFeeder::Feed(
             if (m_windowStart + bytes1 > m_windowEnd) {
                 requestedBytes = m_windowEnd - m_windowStart;
             }
+            // Retail bug: the start of the sound goes to the head of the chunk, over the end that
+            // was just read there, and its count replaces the other; it belongs behind it. A sound
+            // shorter than the chunk never fills it and the loop does not end.
             *filled1 = m_source->Read(dst1, requestedBytes, m_sourceOffset);
             m_sourceOffset += *filled1;
         }
@@ -67,6 +70,8 @@ BOOL StreamVoiceFeeder::Feed(
             if (m_windowStart + bytes2 > m_windowEnd) {
                 requestedBytes = m_windowEnd - m_windowStart;
             }
+            // Retail bug: as in the first chunk, the start of the sound overwrites its end, and a
+            // sound shorter than the chunk hangs the game.
             *filled2 = m_source->Read(dst2, requestedBytes, m_sourceOffset);
             m_sourceOffset += *filled2;
         }
@@ -96,6 +101,8 @@ BOOL StreamVoice::SetSource(CRezItm* source) {
     if (!static_cast<SoundStream*>(m_owner)->ParseWave(source, &format, &dataOffset, &dataBytes)) {
         return FALSE;
     }
+    // Retail bug: the format just read is not compared with the one the buffer was made for, so a
+    // file with another rate or sample size plays at the wrong speed or as noise.
     m_feeder.SeedWindow(source, dataOffset, dataBytes);
     return TRUE;
 }
@@ -116,6 +123,8 @@ BOOL StreamVoice::Configure(i32 volumePct, i32 panPct, i32 frequencyOffsetPct, B
     if (!SetFrequencyOffsetPercent(frequencyOffsetPct)) {
         ok = FALSE;
     }
+    // Retail bug: the buffer was filled before this under the last sound's setting. A looped sound
+    // shorter than the buffer has been padded with silence by then and is heard only once.
     m_feeder.m_looping = looping;
     if (!m_feeder.Resume()) {
         ok = FALSE;
@@ -250,6 +259,8 @@ StreamVoice* SoundStream::OpenStream(
     feeder->ConfigureWindow(source, dataOffset, dataBytes);
 
     if (!feeder->Init(this, &format, bufferBytes, refillThresholdBytes, voice, -1)) {
+        // Retail bug: where Init could not fill the buffer, it has already destroyed the voice, and
+        // this destroys it a second time.
         DestroyVoice(voice);
         return NULL;
     }
@@ -368,6 +379,9 @@ BOOL SoundStream::ParseWave(
             *outDataBytes = chunkSize;
             foundData = TRUE;
         }
+        // Retail bug: a chunk of any other kind is not skipped and its contents are read as chunks,
+        // so a file with a fact or LIST chunk before the data is refused. ParseWaveChunks steps
+        // over them.
         if (foundFormat && foundData) {
             return TRUE;
         }
