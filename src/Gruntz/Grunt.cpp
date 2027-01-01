@@ -923,10 +923,10 @@ b32 CGrunt::StepGruntMovement() {
         (step.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
         (step.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
     );
-    CGruntzMapMgr* map = g_gameReg->GetMapMgr();
-    i32 tileX = target.m_x >> TILE_SHIFT_PX;
-    i32 tileY = target.m_y >> TILE_SHIFT_PX;
-    i32 flags = map->CellFlagsAt(tileX, tileY);
+    i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
+        target.m_x >> TILE_SHIFT_PX,
+        target.m_y >> TILE_SHIFT_PX
+    );
 
     b32 testCell = true;
     if (m_aiType == AI_OBJECTGUARD) {
@@ -939,7 +939,8 @@ b32 CGrunt::StepGruntMovement() {
         || !CanEnterCell(flags, m_blockedMask, m_passableMask)) {
         if (m_busy == false
             && !(
-                map->CellFlagsAt(m_tilePx.m_x >> TILE_SHIFT_PX, m_tilePx.m_y >> TILE_SHIFT_PX)
+                g_gameReg->GetMapMgr()
+                    ->CellFlagsAt(m_tilePx.m_x >> TILE_SHIFT_PX, m_tilePx.m_y >> TILE_SHIFT_PX)
                 & IDX(CELL_FLAG_ARROW)
             )) {
             if (m_aiType == AI_BATTLEZ_PATH || CoordsEmpty()
@@ -950,7 +951,7 @@ b32 CGrunt::StepGruntMovement() {
             }
             if (flags & BRICKZ_CELL_OCCUPIED) {
                 Coord* blocked = g_coordPool.Pop();
-                blocked->Set(tileX, tileY);
+                blocked->Set(target.m_x >> TILE_SHIFT_PX, target.m_y >> TILE_SHIFT_PX);
                 AddHeadCoord(blocked);
                 if (FindDetour() == false) {
                     SetDirection(1000, direction);
@@ -980,7 +981,10 @@ b32 CGrunt::StepGruntMovement() {
                 g_coordPool.Push(RemoveHeadCoord());
             }
         } else if ((flags & BRICKZ_CELL_OCCUPIED) && !(flags & IDX(CELL_FLAG_ARROW))) {
-            i32 occupant = map->OccupantAt(tileX, tileY);
+            i32 occupant = g_gameReg->GetMapMgr()->OccupantAt(
+                target.m_x >> TILE_SHIFT_PX,
+                target.m_y >> TILE_SHIFT_PX
+            );
             m_gruntMgr->RemoveGrunt(
                 GruntIdentity::UnpackPlayerIndex(occupant),
                 GruntIdentity::UnpackUnitIndex(occupant),
@@ -1020,9 +1024,8 @@ b32 CGrunt::StepGruntMovement() {
             }
         } else {
             Coord beyond(target.m_x * 2 - m_tilePx.m_x, target.m_y * 2 - m_tilePx.m_y);
-            i32 beyondX = beyond.m_x >> TILE_SHIFT_PX;
-            i32 beyondY = beyond.m_y >> TILE_SHIFT_PX;
-            if (g_gameReg->GetMapMgr()->CellFlagsAt(beyondX, beyondY)
+            if (g_gameReg->GetMapMgr()
+                    ->CellFlagsAt((beyond.m_x >> TILE_SHIFT_PX), (beyond.m_y >> TILE_SHIFT_PX))
                 & (BRICKZ_CELL_OCCUPIED | BRICKZ_BLOCKED_MASK)) {
                 SetDirection(1000, direction);
                 StopGrunt(true, true);
@@ -1030,7 +1033,8 @@ b32 CGrunt::StepGruntMovement() {
             }
             if (!CoordsEmpty() && m_aiType != AI_BATTLEZ_PATH) {
                 Coord* head = RemoveHeadCoord();
-                if (head->m_x == beyondX && head->m_y == beyondY) {
+                if (head->m_x == (beyond.m_x >> TILE_SHIFT_PX)
+                    && head->m_y == (beyond.m_y >> TILE_SHIFT_PX)) {
                     g_coordPool.Push(head);
                 } else {
                     AddHeadCoord(head);
@@ -1063,19 +1067,22 @@ b32 CGrunt::StepGruntMovement() {
         m_tilePx.m_x >> TILE_SHIFT_PX,
         m_tilePx.m_y >> TILE_SHIFT_PX
     );
-    tileX = target.m_x >> TILE_SHIFT_PX;
-    tileY = target.m_y >> TILE_SHIFT_PX;
-    g_gameReg->GetMapMgr()->AcquireCellOccupancy(tileX, tileY, m_playerIndex, m_unitIndex);
+    g_gameReg->GetMapMgr()->AcquireCellOccupancy(
+        target.m_x >> TILE_SHIFT_PX,
+        target.m_y >> TILE_SHIFT_PX,
+        m_playerIndex,
+        m_unitIndex
+    );
     m_tilePx = target;
     CalcSpeed(1.0);
     m_betweenTiles = true;
     if (usingToob) {
         if (flags & IDX(CELL_FLAG_WATER)) {
             if (m_toobWaterMode == false) {
-                SetUsingItem(tileX, tileY);
+                SetUsingItem(target.m_x >> TILE_SHIFT_PX, target.m_y >> TILE_SHIFT_PX);
             }
         } else if (m_toobWaterMode != false) {
-            SetUsingItem(tileX, tileY);
+            SetUsingItem(target.m_x >> TILE_SHIFT_PX, target.m_y >> TILE_SHIFT_PX);
         }
         return true;
     }
