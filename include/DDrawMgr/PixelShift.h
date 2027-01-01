@@ -57,11 +57,11 @@ inline u16 PackPixel16(u8 red, u8 green, u8 blue) {
 }
 
 inline u16 PackRgb16(i32 r, i32 g, i32 b) {
-    u16 color = static_cast<u16>(
-        ((r >> g_dwRightShiftR) << g_dwLeftShiftR) | ((g >> g_dwRightShiftG) << g_dwLeftShiftG)
-        | (b >> g_dwRightShiftB)
+    return static_cast<u16>(
+        (static_cast<u16>(r >> g_dwRightShiftR) << g_dwLeftShiftR)
+        | (static_cast<u16>(g >> g_dwRightShiftG) << g_dwLeftShiftG)
+        | static_cast<u16>(b >> g_dwRightShiftB)
     );
-    return color;
 }
 
 static inline u16 PackPalEntry16(u8 r, u8 g, u8 b) {

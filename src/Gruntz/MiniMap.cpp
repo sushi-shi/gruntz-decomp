@@ -428,11 +428,10 @@ b32 CMiniMap::SetTileSet1Colors() {
 
 RVA(0x000a4840, 0x32)
 inline void CMiniMap::SetTileColors(unsigned long x1, unsigned long x2, u16 color) {
-    if (x1 > x2) {
-        return;
-    }
-    for (; x1 <= x2; x1++) {
-        m_tileColors[x1] = color;
+    if (x1 <= x2) {
+        for (; x1 <= x2; x1++) {
+            m_tileColors[x1] = color;
+        }
     }
 }
 
@@ -674,6 +673,7 @@ b32 CMiniMap::SetTileSet5Colors() {
     u16 water = PackRgb16(0x23, 0x7d, 0xb5);
     u16 waterEdge = PackRgb16(0x1b, 0x3c, 0x64);
     u16 death = PackRgb16(0x00, 0x00, 0x00);
+    u16 deathEdge = PackRgb16(0x00, 0x00, 0x00);
     u16 bridge = PackRgb16(0x6e, 0x19, 0x46);
     u16 rock = PackRgb16(0xfc, 0xfc, 0xfc);
     u16 arrow = PackRgb16(0xff, 0xd9, 0x13);
@@ -699,9 +699,9 @@ b32 CMiniMap::SetTileSet5Colors() {
     SetTileColors(197, 198, otherGround);
     SetTileColors(39, 74, wall);
     SetTileColors(270, 281, wall);
-    SetTileColors(102, 113, death);
-    SetTileColors(116, 121, death);
-    SetTileColors(124, 138, death);
+    SetTileColors(102, 113, deathEdge);
+    SetTileColors(116, 121, deathEdge);
+    SetTileColors(124, 138, deathEdge);
     SetTileColors(144, 155, waterEdge);
     SetTileColors(159, 163, waterEdge);
     SetTileColors(168, 179, waterEdge);
