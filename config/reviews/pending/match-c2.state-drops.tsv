@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x033520	battlezdefenderstep	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	99.2800	98.7900	count: two helpers left BattlezGruntInline.h and the test of a grunt is CanIssueAiOrders; 99.28 with 64, 6150, 6155 or 6160 names in front, 99.99 with 256 or 288

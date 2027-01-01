@@ -1541,6 +1541,7 @@ b32 CPlay::OnChar(i32 charCode, long keyData) {
     return false;
 }
 
+// @early-stop
 RVA(0x000cbcc0, 0x17c0)
 b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     if (m_inputBlocked) {

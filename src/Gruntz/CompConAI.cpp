@@ -444,6 +444,7 @@ b32 CCompConAI::Update() {
     return true;
 }
 
+// @early-stop
 RVA(0x00026470, 0x29d)
 b32 CCompConAI::TrySpawnGrunt(b32 allowReserved) {
     i32 occupied = 0;
@@ -582,6 +583,7 @@ inline bool CCompConAI::IsEnemyInRect(const CRect& rect) {
     return false;
 }
 
+// @early-stop
 RVA(0x000267c0, 0x2850)
 b32 CCompConAI::UpdateAllGruntz() {
     m_roundRobinTick++;
@@ -2279,6 +2281,7 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupie
     }
 }
 
+// @early-stop
 RVA(0x0002dfa0, 0x325)
 b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied) {
     g_battlezClaimSearchActive = true;
@@ -2336,6 +2339,7 @@ static inline void FinishRoute(CMapMgr* map, CGrunt* unit) {
     unit->ResetDwell();
 }
 
+// @early-stop
 RVA(0x0002e3a0, 0x7e1)
 b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
     CRect box(

@@ -40,6 +40,7 @@ static inline b32 NearAttackWaypoint(CGrunt* unit, CCompConAI* opponent) {
     return nearby;
 }
 
+// @early-stop
 RVA(0x000358a0, 0x2d6)
 b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
     i32 targetPlayer = unit->ArrivalCell().m_x;
