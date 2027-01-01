@@ -41,6 +41,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+// @early-stop
+// The cell backed off from stands in another register in both expansions.
 RVA(0x000f60f0, 0xb30)
 b32 CGrunt::UpdateTimeBombz() {
     m_neighborScanEnabled = false;

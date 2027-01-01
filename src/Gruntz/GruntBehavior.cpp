@@ -718,6 +718,8 @@ static inline i32 OppositeGridIndex(i32 index) {
     return index;
 }
 
+// @early-stop
+// The first arm takes one scratch register more in front of the opposite direction.
 RVA(0x0005ecd0, 0x4f3)
 void CGrunt::FinalizeStep(char* name) {
     CMovingLogic::FinalizeStep(name);
@@ -770,6 +772,8 @@ void CGrunt::FinalizeStep(char* name) {
     }
 }
 
+// @early-stop
+// The flags of the next cell and their blocked part have each other's register.
 RVA(0x0005f310, 0xb5e)
 void CGrunt::Move() {
     if (m_aiType != AI_BATTLEZ_PATH) {
@@ -1312,7 +1316,6 @@ i32 CGrunt::AttackIdle() {
     return 0;
 }
 
-// @early-stop
 RVA(0x00061940, 0x200)
 i32 CGrunt::SetAttack(i32 targetPlayerIndex, i32 targetUnitIndex) {
     if (m_activePickupType >= PICKUP_TOYZ_FIRST) {
@@ -1735,6 +1738,7 @@ b32 CGrunt::SegmentCrossesRect(RECT* rect, POINT* start, POINT* end) {
 }
 
 // @early-stop
+// The pose number and the constant 0 have each other's register.
 RVA(0x00062e10, 0x4a0)
 i32 CGrunt::SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
     m_idleVariantActive = false;
@@ -1868,6 +1872,7 @@ i32 CGrunt::Idle() {
 }
 
 // @early-stop
+// The width of the map is loaded once for both look-ups, retail loads it twice.
 RVA(0x000637a0, 0x2f8)
 i32 CGrunt::SetMoving() {
     if (IsAnimationAct("D") || IsAnimationAct("L")) {
@@ -2028,7 +2033,6 @@ i32 CGrunt::SetExit() {
     return 0;
 }
 
-// @early-stop
 RVA(0x00064540, 0x11c)
 i32 CGrunt::Exit() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
@@ -2212,6 +2216,7 @@ i32 CGrunt::MovingStruck() {
 }
 
 // @early-stop
+// The arm of the second wand voice stands at the end of the function in retail.
 RVA(0x00065630, 0x34b)
 i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
     if (IsAnimationAct("I")) {
@@ -2767,7 +2772,6 @@ b32 CGrunt::BeginPickupAnimation(
     return true;
 }
 
-// @early-stop
 RVA(0x00067850, 0x214)
 b32 CGrunt::UpdatePickupAnimation() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
@@ -2799,6 +2803,8 @@ b32 CGrunt::UpdatePickupAnimation() {
     return ApplyPickupAndClearPending(mode);
 }
 
+// @early-stop
+// The two rows and the two columns are shifted in other registers.
 RVA(0x00067b00, 0x92)
 b32 CGrunt::GruntInRadius(i32 playerIndex, i32 unitIndex) {
     CGrunt* other = m_gruntMgr->UnitAt(playerIndex, unitIndex);
@@ -3019,6 +3025,7 @@ i32 CGrunt::StartBombGruntRun() {
 }
 
 // @early-stop
+// The result of the first animation look-up is cleared in front of one push in retail.
 RVA(0x00068880, 0x67c)
 b32 CGrunt::SetWingz(b32 enable) {
     if (enable != false) {
@@ -3145,8 +3152,6 @@ i32 CGrunt::UsingScroll() {
     return 0;
 }
 
-// @early-stop
-// The object and the key of the second SetSortKey stand in each other's register.
 RVA(0x000692f0, 0x850)
 i32 CGrunt::SetFreeze() {
     if (m_entranceCommitted == false) {

@@ -213,8 +213,8 @@ b32 CGrunt::HandleCombatContact(
 }
 
 // @early-stop
-// Every call and every referent stands in retail's order; registers and the
-// stack slots of the last third differ.
+// The blocked mask is worked out in front of the first test in retail; the stack
+// slots of the sound look-ups stand in another order.
 RVA(0x000597a0, 0x13c0)
 b32 CGrunt::ApplyCombatHitEffects(
     PickupType attackKind,
@@ -626,7 +626,6 @@ b32 CGrunt::ApplyCombatHitEffects(
     return true;
 }
 
-// @early-stop
 RVA(0x0005b050, 0x40b)
 b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY) {
     if (targetPlayerIndex == m_playerIndex && g_traitorMode == false) {
@@ -700,9 +699,6 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
     return true;
 }
 
-// @early-stop
-// The same instructions as retail; the receiver of the last call is loaded one
-// store later here.
 RVA(0x0005b570, 0x12b)
 b32 CGrunt::BeginAttack(i32 targetPxX, i32 targetPxY) {
     if (m_entranceCommitted != false && !IsAnimationAct("F") && m_stamina >= STAMINA_FULL) {

@@ -582,6 +582,9 @@ b32 CGrunt::MoveToTile(
     );
 }
 
+// @early-stop
+// One address takes its row as the index where retail takes it as the base, and
+// two reloads behind the first loop stand in the other order.
 RVA(0x0004b370, 0xb30)
 b32 CGrunt::MoveTo(
     Coord targetPx,
@@ -889,6 +892,9 @@ b32 CGrunt::MoveTo(
     return true;
 }
 
+// @early-stop
+// The exit for an empty route stands at the end of the function in retail, and the
+// direction and the next tile are kept in other registers.
 RVA(0x0004c170, 0xbe7)
 b32 CGrunt::StepGruntMovement() {
     Coord destination = DestinationPx();
@@ -2121,7 +2127,6 @@ b32 CGrunt::ApplyPickupAndClearPending(PickupType pickupType) {
     return applied;
 }
 
-// @early-stop
 RVA(0x00050ce0, 0x3c4)
 b32 CGrunt::SetCarriedToy(PickupType toyType) {
     m_carriedToyType = toyType;
@@ -2385,6 +2390,8 @@ b32 CGrunt::IsPtInToyAA(i32 x, i32 y) {
     return false;
 }
 
+// @early-stop
+// The default arms reload the start position from the stack in retail, row first.
 RVA(0x00051c00, 0xd20)
 b32 CGrunt::StepToyMovement() {
     Coord tile = TilePx();

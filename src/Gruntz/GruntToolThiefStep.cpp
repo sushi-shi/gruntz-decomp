@@ -40,7 +40,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @early-stop
 RVA(0x000f71c0, 0x721)
 b32 CGrunt::UpdateToolThief() {
     m_defenderPx = m_tilePx;

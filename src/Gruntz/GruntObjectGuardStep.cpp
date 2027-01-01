@@ -39,6 +39,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+// @early-stop
+// The rows of the guarded tile and of the own tile have each other's register.
 RVA(0x000f1c70, 0x620)
 b32 CGrunt::UpdateObjectGuard() {
     m_blockedMask |= IDX(CELL_FLAG_OBJECT);

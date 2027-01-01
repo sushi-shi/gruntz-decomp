@@ -57,6 +57,8 @@ b32 IsPuddleAt(i32 tileX, i32 tileY) {
     return false;
 }
 
+// @early-stop
+// The step of the route and two scratch registers of the puddle loop differ.
 RVA(0x000f0e20, 0x928)
 b32 CGrunt::UpdateGooberz() {
     if (IsAnimationAct("I")) {
