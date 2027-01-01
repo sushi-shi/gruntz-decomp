@@ -9,8 +9,8 @@ names in front of a unit. Scores are those with no count unless a line says so.
   `StepOnTile` take one `Coord`. The signs: no local shares the stack slots of the two
   halves, because a half stored alone does not end the life of the point; and a
   caller loads both halves straight through the register rotation before it pushes.
-  Other pairs of the grunt manager are candidates: `UseTool`, `UseToy`, `MoveUnitTo`,
-  `PlaceItem`. `AttackGrunt` and `BeginAttack` compile the same either way.
+  Other pairs of the grunt manager are candidates: `UseTool`, `UseToy`,
+  `MoveUnitTo`. `AttackGrunt` and `BeginAttack` compile the same either way.
 - **The block weights of `register-trace --blocks` name the missing local.** A
   priority is the sum of block size times twice the references, less the blocks that are only
   crossed. Where two values have each other's register, work out which size or
@@ -78,7 +78,7 @@ Not moved by 0, 256 nor 6144 to 6160, so something in the source is still missin
 - **`FinalizeStep`** (98.55): one scratch request more in front of the opposite direction. With
   the column turned before the row it reads 99.83, but retail turns the row first. Not taken.
 - **`SetMoving`** (98.37): with a named map the width is loaded once, without one the
-  registers of the first look-up are wrong (97.30). 16 forms.
+  registers of the first look-up are wrong (97.30). 18 forms.
 - **`SetUsingItem`** (96.30): the arm of the second wand voice stands behind the function.
 - **`UpdateTimeBombz`** (98.52): the cell backed off from, in both expansions. 21 forms.
 - **`SetWingz`**, **`Enter`**, **`FinishActiveAction`**, **`FindDetour`**, **`Init`**, **`StepBehavior`**,
