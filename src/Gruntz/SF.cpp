@@ -11,7 +11,7 @@
 #include <string.h>
 
 DATA(0x00213df8)
-static unsigned char g_routerSysEx[12] = {
+unsigned char g_routerSysEx[12] = {
     0xf0,
     0x00,
     0x20,
@@ -27,51 +27,51 @@ static unsigned char g_routerSysEx[12] = {
 };
 
 DATA(0x0024da80)
-static u16 g_sfDeviceIndex;
+u16 g_sfDeviceIndex;
 DATA(0x0024da84)
-static DWORD g_sfCandidateSampleBytes;
+DWORD g_sfCandidateSampleBytes;
 DATA(0x0024da88)
-static i32 g_sfManagerResult;
+i32 g_sfManagerResult;
 DATA(0x0024da90)
-static char g_sfTraceBuffer[0x3c];
+char g_sfTraceBuffer[0x3c];
 DATA(0x0024dacc)
-static CSFMIDILocation g_sfMidiLocation;
+CSFMIDILocation g_sfMidiLocation;
 DATA(0x0024dad0)
-static CSFBufferObject g_sfBufferObject;
+CSFBufferObject g_sfBufferObject;
 DATA(0x0024dae0)
-static char g_sfMusicPath4[GRUNTZ_PATH_BUFFER_SIZE];
+char g_sfMusicPath4[GRUNTZ_PATH_BUFFER_SIZE];
 DATA(0x0024dbe0)
-static DWORD g_sfTotalSampleBytes;
+DWORD g_sfTotalSampleBytes;
 DATA(0x0024dc28)
-static char g_sfLocalPath4[GRUNTZ_PATH_BUFFER_SIZE];
+char g_sfLocalPath4[GRUNTZ_PATH_BUFFER_SIZE];
 DATA(0x0024dd28)
-static u16 g_sfDeviceId;
+u16 g_sfDeviceId;
 DATA(0x0024dd30)
-static char g_sfMusicPath[GRUNTZ_PATH_BUFFER_SIZE];
+char g_sfMusicPath[GRUNTZ_PATH_BUFFER_SIZE];
 DATA(0x0024de30)
-static char g_sfLocalPath[GRUNTZ_PATH_BUFFER_SIZE];
+char g_sfLocalPath[GRUNTZ_PATH_BUFFER_SIZE];
 DATA(0x0024df30)
-static CSFCapsObject g_sfCaps;
+CSFCapsObject g_sfCaps;
 DATA(0x0024df98)
-static u16 g_sfOpenAttemptsRemaining;
+u16 g_sfOpenAttemptsRemaining;
 DATA(0x0024df9c)
-static DWORD g_sfRouterId;
+DWORD g_sfRouterId;
 DATA(0x0024dfa0)
-static char g_sfDir[GRUNTZ_PATH_BUFFER_SIZE];
+char g_sfDir[GRUNTZ_PATH_BUFFER_SIZE];
 DATA(0x0024e0a0)
-static DWORD g_sfFreeSampleBytes = 0;
+DWORD g_sfFreeSampleBytes = 0;
 DATA(0x0024e0a4)
-static u16 g_sfDeviceCount = 0;
+u16 g_sfDeviceCount = 0;
 DATA(0x0024e0a8)
-static HMODULE g_sfDll = NULL;
+HMODULE g_sfDll = NULL;
 DATA(0x0024e0ac)
-static SFMANAGER* g_sfManagerFactory = NULL;
+SFMANAGER* g_sfManagerFactory = NULL;
 DATA(0x0024e0b0)
-static SFMANL100API* g_sfDevice = NULL;
+SFMANL100API* g_sfDevice = NULL;
 DATA(0x0024e0b8)
-static b32 g_sfReady = false;
+b32 g_sfReady = false;
 DATA(0x0024e0c0)
-static u8 g_sfDeviceRatings[SF_MAX_DEVICES] = {0};
+u8 g_sfDeviceRatings[SF_MAX_DEVICES] = {0};
 
 RVA(0x000f8970, 0x3b4)
 i32 SF_Init() {
