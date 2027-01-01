@@ -145,17 +145,17 @@ class RealObjects(unittest.TestCase):
     def test_local_statics_and_guards_walk_under_decorated_names(self):
         # Play.cpp's object, in .bss order.
         symbols = [
-            "_?s_musicVariant@?4??GetMidi@CPlay@@QAEHXZ@4HA$S668",
             "_?s_scrollSpeedRange@?1??LoadScrollSpeedOptions@CPlay@@QAEHXZ"
-            "@4HA$S542",
-            "_?$S195@?1??LoadScrollSpeedOptions@CPlay@@QAEHXZ@4EA$S543",
+            "@4HA$S66712",
             "_?s_minScrollSpeed@?1??LoadScrollSpeedOptions@CPlay@@QAEHXZ"
-            "@4HA$S540",
-            "_?$S196@?4??GetMidi@CPlay@@QAEHXZ@4EA$S669",
+            "@4HA$S66707",
+            "_?$S208@?4??GetMidi@CPlay@@QAEHXZ@4EA$S68012",
+            "_?$S207@?1??LoadScrollSpeedOptions@CPlay@@QAEHXZ@4EA$S66709",
+            "_?s_musicVariant@?4??GetMidi@CPlay@@QAEHXZ@4HA$S68010",
         ]
         hashed = [bss.hashed_name(s).name for s in symbols]
         self.assertEqual([bss.bucket(h) for h in hashed],
-                         [0x13F, 0x1F8, 0x23E, 0x29D, 0x39C])
+                         [0x1F8, 0x29D, 0x2AB, 0x2F6, 0x35B])
         self.assertEqual(bss.walk_order(reversed(hashed)), hashed)
 
     def test_template_statics_walk_under_decorated_names(self):
