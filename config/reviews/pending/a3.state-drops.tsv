@@ -1,2 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x06c130	gruntmgr	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z	98.7330	97.9412	the count: exact with 64, 96, 192, 320, 448, 480, 500, 508 or 6600 names more in front, as it was on the tree before c3 landed
