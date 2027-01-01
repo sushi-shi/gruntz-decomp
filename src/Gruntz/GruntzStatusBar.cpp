@@ -97,8 +97,7 @@ b32 CGruntzStatusBar::Init(CWap* world) {
     m_world = world;
     m_restorePosition = STATUSBAR_DOCK_RIGHT;
     m_position = STATUSBAR_DOCK_RIGHT;
-    SIZE
-    screenSize = g_gameReg->m_modeSize;
+    tagSIZE screenSize = g_gameReg->m_modeSize;
     SetRect(&m_barRect, screenSize.cx - STATUSBAR_WIDTH_PX, 0, screenSize.cx, SCREEN_H_PX);
     m_redrawFrames = 0;
     m_collapsedSpriteX = screenSize.cx - 0x45;
@@ -220,8 +219,7 @@ b32 CGruntzStatusBar::GoRight() {
     }
     RemoveAllItems(true);
 
-    SIZE
-    screenSize = g_gameReg->m_modeSize;
+    tagSIZE screenSize = g_gameReg->m_modeSize;
     SetRect(&m_barRect, screenSize.cx - STATUSBAR_WIDTH_PX, 0, screenSize.cx, SCREEN_H_PX);
     SetPos(STATUSBAR_DOCK_RIGHT);
     (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->ResetViewport();
@@ -329,7 +327,8 @@ b32 CGruntzStatusBar::SetSpritePos(i32 x, i32 y) {
     if (m_collapsedSprite == NULL) {
         return false;
     }
-    SET_SCREEN_POS(m_collapsedSprite, x, y);
+    SetSpriteScreenX(m_collapsedSprite, x);
+    SetSpriteScreenY(m_collapsedSprite, y);
     m_collapsedSpriteX = x;
     m_collapsedSpriteY = y;
     return true;
@@ -1056,8 +1055,7 @@ void CGruntzStatusBar::ClearActiveTabContent() {
 RVA(0x00100cb0, 0x8b)
 b32 CGruntzStatusBar::Redraw() {
     if (m_position == STATUSBAR_HIDDEN) {
-        SIZE
-        screenSize = g_gameReg->m_modeSize;
+        tagSIZE screenSize = g_gameReg->m_modeSize;
         m_collapsedSpriteX = screenSize.cx - 0x45;
         m_collapsedSpriteY = screenSize.cy - 0x30;
         SetSpritePos(m_collapsedSpriteX, m_collapsedSpriteY);
@@ -2218,8 +2216,7 @@ b32 CGruntzStatusBar::AddStatusBarSprite() {
     if (m_collapsedSprite != NULL) {
         return false;
     }
-    SIZE
-    screenSize = g_gameReg->m_modeSize;
+    tagSIZE screenSize = g_gameReg->m_modeSize;
     CLAMP_UPPER_INPLACE(m_collapsedSpriteX, screenSize.cx - 0x22);
     if (m_collapsedSpriteY > screenSize.cy - 9) {
         m_collapsedSpriteY = screenSize.cy - 0x22;
@@ -3190,9 +3187,9 @@ b32 CGruntzStatusBar::SetNextItem() {
             }
         }
     } else {
-        i32 categoryRoll = WapRand(m_categoryThresholds[2]);
+        i32 categoryRoll = RandRange(1, m_categoryThresholds[2]);
         if (categoryRoll <= m_categoryThresholds[0]) {
-            i32 toolRoll = WapRand(m_toolThresholds[20]);
+            i32 toolRoll = RandRange(1, m_toolThresholds[20]);
             if (toolRoll <= m_toolThresholds[0]) {
                 pickupType = PICKUP_BOMB;
             } else if (toolRoll <= m_toolThresholds[1]) {
@@ -3235,7 +3232,7 @@ b32 CGruntzStatusBar::SetNextItem() {
                 pickupType = toolRoll > m_toolThresholds[19] ? PICKUP_WINGZ : PICKUP_WELDER;
             }
         } else if (categoryRoll <= m_categoryThresholds[1]) {
-            i32 toyRoll = WapRand(m_toyThresholds[9]);
+            i32 toyRoll = RandRange(1, m_toyThresholds[9]);
             if (toyRoll <= m_toyThresholds[0]) {
                 pickupType = PICKUP_BABYWALKER;
             } else if (toyRoll <= m_toyThresholds[1]) {
@@ -3256,7 +3253,7 @@ b32 CGruntzStatusBar::SetNextItem() {
                 pickupType = toyRoll > m_toyThresholds[8] ? PICKUP_YOYO : PICKUP_SQUEAKTOY;
             }
         } else {
-            i32 brickRoll = WapRand(m_brickThresholds[3]);
+            i32 brickRoll = RandRange(1, m_brickThresholds[3]);
             if (brickRoll <= m_brickThresholds[0]) {
                 pickupType = PICKUP_REDBRICK;
             } else if (brickRoll <= m_brickThresholds[1]) {
