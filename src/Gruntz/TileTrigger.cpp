@@ -242,7 +242,6 @@ i32 CTileTrigger::Idle() {
     return 0;
 }
 
-// @early-stop
 RVA(0x0010ee20, 0x27d)
 CCheckpointTrigger::CCheckpointTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
@@ -250,7 +249,8 @@ CCheckpointTrigger::CCheckpointTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(o
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
 
     m_object->SetSortKey(
-        m_object->m_screenY + m_object->GetFrameImage()->GetAnchorY() + SORTKEY_ROLLING_BALL_BASE
+        ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY()
+        + SORTKEY_ROLLING_BALL_BASE
     );
     memset(m_switchKeys, 0, sizeof(m_switchKeys));
     if (!m_object->HasMovementBounds()) {
