@@ -407,6 +407,10 @@ public:
         m_dwell = dwell;
     }
 
+    void AddDwell(i32 elapsedMs) {
+        m_dwell += elapsedMs;
+    }
+
     void ResetDwell() {
         m_dwell = 0;
     }

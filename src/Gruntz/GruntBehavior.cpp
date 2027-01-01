@@ -238,14 +238,13 @@ static inline void ClipGruntSearch(const RECT* bounds) {
     }
 
 // @early-stop
-// One scratch register in front of the first look-up of the animation, the register of
-// the tool's reach, and the operand order of the health after a conversion tick.
+// The reach of the tool is added from another register.
 RVA(0x0005d210, 0x1554)
 void CGrunt::PreprocessState(char*) {
     if (m_selectionClickResetTimer.Expired()) {
         m_selectionClickCount = 0;
     }
-    m_dwell += g_frameDelta;
+    AddDwell(g_frameDelta);
 
     if (m_spawnProtectionActive != false) {
         if ((IsNotAnimationAct("A") && IsNotAnimationAct("K")) || m_entranceTiming.Expired()) {
@@ -579,9 +578,8 @@ void CGrunt::PreprocessState(char*) {
                 return;
             }
             i32 health = m_health - 5;
-            health = max(0, health);
-            m_health = health;
-            if (health <= 0) {
+            m_health = Max(0, health);
+            if (m_health <= 0) {
                 SnapGrunt(true);
                 m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
                 return;
@@ -594,7 +592,7 @@ void CGrunt::PreprocessState(char*) {
             if (tint == IDX(m_colorIndex)) {
                 tint = IDX(TINT_WHITE);
             }
-            CShadeTable* table = g_pGruntzMgr->GruntPalettes()->GetShadeTable(
+            CShadeTable* table = g_pGruntzMgr->m_gruntPalettes->GetShadeTable(
                 tint,
                 m_activePickupType >= PICKUP_TOYZ_FIRST
             );
@@ -1722,6 +1720,8 @@ i32 CGrunt::SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
             if (playVoiceCue != false) {
                 i32 roll = g_pGruntzMgr->GetRandomNumber(0, 100);
                 b32 focused = (m_playerIndex == g_curPlayer);
+                // Retail bug: compares the pose, which is 1 or 2, with 90. The roll is
+                // never read, so the first idle voice never plays; it should be tested.
                 if (focused && idle > 90) {
                     PlayGruntVoiceInView(GRUNT_VOICE_IDLE1);
                 } else if (focused || m_activePickupType != PICKUP_NONE) {
