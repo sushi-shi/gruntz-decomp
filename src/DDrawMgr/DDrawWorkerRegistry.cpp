@@ -19,11 +19,21 @@
 #include <stdio.h>
 #include <string.h>
 
+// API-forced: the map hands out a stored image set through the caller's own pointer.
+static inline BOOL MapLookup(CMapStringToOb& map, LPCTSTR key, CImageSet*& out) {
+    return map.Lookup(key, reinterpret_cast<CObject*&>(out));
+}
+
+// API-forced: as the lookup.
+static inline void MapGetNext(CMapStringToOb& map, POSITION& pos, CString& key, CImageSet*& out) {
+    map.GetNextAssoc(pos, key, reinterpret_cast<CObject*&>(out));
+}
+
 RVA(0x00154aa0, 0x20)
-i32 CImageSetRegistry::IsReady() {
+b32 CImageSetRegistry::IsReady() {
     memset(&g_bltFx, 0, sizeof(g_bltFx));
     g_bltFx.dwSize = sizeof(DDBLTFX);
-    return 1;
+    return true;
 }
 
 RVA(0x00154ac0, 0x12)
@@ -35,37 +45,32 @@ void CImageSetRegistry::Unload() {
 
 RVA(0x00154ae0, 0xfc)
 CImage* CImageSetRegistry::InsertFrameByKey(CRezItm* rec, const char* key, i32 index, i32 mode) {
-    CObject* worker = NULL;
-    m_imageSetsByName.Lookup(key, worker);
-    if (worker == NULL) {
-
-        worker = new CImageSet(m_world, m_imageSetsByName.GetCount());
-        if (static_cast<CImageSet*>(worker)->SetKey(key) == 0) {
-            if (worker != NULL) {
-                delete worker;
-            }
+    CImageSet* imageSet = NULL;
+    MapLookup(m_imageSetsByName, key, imageSet);
+    if (imageSet == NULL) {
+        imageSet = new CImageSet(m_world, m_imageSetsByName.GetCount());
+        if (!imageSet->SetKey(key)) {
+            delete imageSet;
             return NULL;
         }
-        m_imageSetsByName.SetAt(key, worker);
+        m_imageSetsByName.SetAt(key, imageSet);
     }
-    return static_cast<CImageSet*>(worker)->InsertFrame(rec, index, mode);
+    return imageSet->InsertFrame(rec, index, mode);
 }
 
 RVA(0x00154be0, 0xfc)
-CImage* CImageSetRegistry::LoadFrameByKey(char* path, const char* key, i32 index, i32 keyed) {
-    CObject* worker = NULL;
-    m_imageSetsByName.Lookup(key, worker);
-    if (worker == NULL) {
-        worker = new CImageSet(m_world, m_imageSetsByName.GetCount());
-        if (static_cast<CImageSet*>(worker)->SetKey(key) == 0) {
-            if (worker != NULL) {
-                delete worker;
-            }
+CImage* CImageSetRegistry::LoadFrameByKey(char* path, const char* key, i32 index, b32 keyed) {
+    CImageSet* imageSet = NULL;
+    MapLookup(m_imageSetsByName, key, imageSet);
+    if (imageSet == NULL) {
+        imageSet = new CImageSet(m_world, m_imageSetsByName.GetCount());
+        if (!imageSet->SetKey(key)) {
+            delete imageSet;
             return NULL;
         }
-        m_imageSetsByName.SetAt(key, worker);
+        m_imageSetsByName.SetAt(key, imageSet);
     }
-    return static_cast<CImageSet*>(worker)->LoadFrame(path, index, keyed);
+    return imageSet->LoadFrame(path, index, keyed);
 }
 
 RVA(0x00154ce0, 0x101)
@@ -76,19 +81,17 @@ CImage* CImageSetRegistry::CreateDescriptorFrameByKey(
     i32 index,
     u32 size
 ) {
-    CObject* worker = NULL;
-    m_imageSetsByName.Lookup(key, worker);
-    if (worker == NULL) {
-        worker = new CImageSet(m_world, m_imageSetsByName.GetCount());
-        if (static_cast<CImageSet*>(worker)->SetKey(key) == 0) {
-            if (worker != NULL) {
-                delete worker;
-            }
+    CImageSet* imageSet = NULL;
+    MapLookup(m_imageSetsByName, key, imageSet);
+    if (imageSet == NULL) {
+        imageSet = new CImageSet(m_world, m_imageSetsByName.GetCount());
+        if (!imageSet->SetKey(key)) {
+            delete imageSet;
             return NULL;
         }
-        m_imageSetsByName.SetAt(key, worker);
+        m_imageSetsByName.SetAt(key, imageSet);
     }
-    return static_cast<CImageSet*>(worker)->CreateDescriptorFrame(desc, mode, index, size);
+    return imageSet->CreateDescriptorFrame(desc, mode, index, size);
 }
 
 RVA(0x00154df0, 0x101)
@@ -97,91 +100,91 @@ CImage* CImageSetRegistry::CreateBlankFrameByKey(
     i32 height,
     const char* key,
     i32 index,
-    i32 keyed
+    b32 keyed
 ) {
-    CObject* worker = NULL;
-    m_imageSetsByName.Lookup(key, worker);
-    if (worker == NULL) {
-        worker = new CImageSet(m_world, m_imageSetsByName.GetCount());
-        if (static_cast<CImageSet*>(worker)->SetKey(key) == 0) {
-            if (worker != NULL) {
-                delete worker;
-            }
+    CImageSet* imageSet = NULL;
+    MapLookup(m_imageSetsByName, key, imageSet);
+    if (imageSet == NULL) {
+        imageSet = new CImageSet(m_world, m_imageSetsByName.GetCount());
+        if (!imageSet->SetKey(key)) {
+            delete imageSet;
             return NULL;
         }
-        m_imageSetsByName.SetAt(key, worker);
+        m_imageSetsByName.SetAt(key, imageSet);
     }
-    return static_cast<CImageSet*>(worker)->CreateBlankFrame(width, height, index, keyed);
+    return imageSet->CreateBlankFrame(width, height, index, keyed);
 }
 
 RVA(0x00154f00, 0x1b)
 CImage*
-CImageSetRegistry::LoadFrameForImageSet(char* path, CImageSet* worker, i32 index, i32 keyed) {
-    return worker->LoadFrame(path, index, keyed);
+CImageSetRegistry::LoadFrameForImageSet(char* path, CImageSet* imageSet, i32 index, b32 keyed) {
+    return imageSet->LoadFrame(path, index, keyed);
 }
 
 RVA(0x00154f20, 0x1b)
 CImage*
-CImageSetRegistry::InsertFrameForImageSet(CRezItm* rec, CImageSet* worker, i32 index, i32 mode) {
-    return worker->InsertFrame(rec, index, mode);
+CImageSetRegistry::InsertFrameForImageSet(CRezItm* rec, CImageSet* imageSet, i32 index, i32 mode) {
+    return imageSet->InsertFrame(rec, index, mode);
 }
 
 RVA(0x00154f40, 0x20)
 CImage* CImageSetRegistry::CreateDescriptorFrameForImageSet(
     PidHeader* desc,
     FileImageFormat mode,
-    CImageSet* worker,
+    CImageSet* imageSet,
     i32 index,
     u32 size
 ) {
-    return worker->CreateDescriptorFrame(desc, mode, index, size);
+    return imageSet->CreateDescriptorFrame(desc, mode, index, size);
 }
 
 RVA(0x00154f60, 0x20)
 CImage* CImageSetRegistry::CreateBlankFrameForImageSet(
     i32 width,
     i32 height,
-    CImageSet* worker,
+    CImageSet* imageSet,
     i32 index,
-    i32 keyed
+    b32 keyed
 ) {
-    return worker->CreateBlankFrame(width, height, index, keyed);
+    return imageSet->CreateBlankFrame(width, height, index, keyed);
 }
 
 RVA(0x00154f80, 0x1d5)
-i32 CImageSetRegistry::LoadImageSetsFromTree(CRezDir* dir, const char* sub, const char* prefix) {
-    char* buf = new char[0x100];
+i32 CImageSetRegistry::LoadImageSetsFromTree(
+    CRezDir* dir,
+    const char* name,
+    const char* separator
+) {
+    char* buf = new char[256];
     i32 count = 0;
     if (buf == NULL) {
         return count;
     }
     buf[0] = 0;
-    CRezDir* e = dir->GetFirstSubDir();
-    while (e != NULL) {
-        if (sub != NULL && *sub != 0) {
-            sprintf(buf, "%s%s%s", sub, prefix, e->GetDirName());
+    CRezDir* subDir = dir->GetFirstSubDir();
+    while (subDir != NULL) {
+        if (name != NULL && *name != 0) {
+            sprintf(buf, "%s%s%s", name, separator, subDir->GetDirName());
         } else {
-            strcpy(buf, e->GetDirName());
+            strcpy(buf, subDir->GetDirName());
         }
-        count += LoadImageSetsFromTree(e, buf, prefix);
-        e = dir->GetNextSubDir(e);
+        count += LoadImageSetsFromTree(subDir, buf, separator);
+        subDir = dir->GetNextSubDir(subDir);
     }
-    if (sub != NULL && *sub != 0) {
-        CObject* w = NULL;
-        m_imageSetsByName.Lookup(sub, w);
-        if (w == NULL) {
-            w = new CImageSet(m_world, m_imageSetsByName.GetCount());
-            if (static_cast<CImageSet*>(w)->SetKey(sub) == 0) {
-                if (w != NULL) {
-                    delete w;
-                }
+    if (name != NULL && *name != 0) {
+        CImageSet* imageSet = NULL;
+        MapLookup(m_imageSetsByName, name, imageSet);
+        if (imageSet == NULL) {
+            imageSet = new CImageSet(m_world, m_imageSetsByName.GetCount());
+            if (!imageSet->SetKey(name)) {
+                delete imageSet;
                 return 0;
             }
-            m_imageSetsByName.SetAt(sub, w);
+            m_imageSetsByName.SetAt(name, imageSet);
         }
-        static_cast<CImageSet*>(w)->BuildFramesFromArchive(dir);
-        if (static_cast<CImageSet*>(w)->m_frames.GetSize() == 0) {
-            RemoveByKey(sub);
+        imageSet->BuildFramesFromArchive(dir);
+        if (imageSet->m_frames.GetSize() == 0) {
+            RemoveByKey(name);
         } else {
             ++count;
         }
@@ -191,34 +194,37 @@ i32 CImageSetRegistry::LoadImageSetsFromTree(CRezDir* dir, const char* sub, cons
 }
 
 RVA(0x00155160, 0x11e)
-i32 CImageSetRegistry::ReloadImageSetsFromTree(CRezDir* dir, const char* sub, const char* prefix) {
-    char* buf = new char[0x100];
+i32 CImageSetRegistry::ReloadImageSetsFromTree(
+    CRezDir* dir,
+    const char* name,
+    const char* separator
+) {
+    char* buf = new char[256];
     i32 count = 0;
-    CRezDir* e = dir->GetFirstSubDir();
-    while (e != NULL) {
-        if (sub != NULL && *sub != 0) {
-            sprintf(buf, "%s%s%s", sub, prefix, e->GetDirName());
+    CRezDir* subDir = dir->GetFirstSubDir();
+    while (subDir != NULL) {
+        if (name != NULL && *name != 0) {
+            sprintf(buf, "%s%s%s", name, separator, subDir->GetDirName());
         } else {
-            strcpy(buf, e->GetDirName());
+            strcpy(buf, subDir->GetDirName());
         }
-        i32 r = ReloadImageSetsFromTree(e, buf, prefix);
-        if (r < 0) {
+        i32 reloaded = ReloadImageSetsFromTree(subDir, buf, separator);
+        if (reloaded < 0) {
             delete[] buf;
             return -1;
         }
-        count += r;
-        e = dir->GetNextSubDir(e);
+        count += reloaded;
+        subDir = dir->GetNextSubDir(subDir);
     }
-    if (sub != NULL && *sub != 0) {
-        CObject* out = NULL;
-        m_imageSetsByName.Lookup(sub, out);
-        if (out != NULL) {
-
-            if (static_cast<CImageSet*>(out)->ReloadFramesFromArchive(dir) == -1) {
+    if (name != NULL && *name != 0) {
+        CImageSet* imageSet = NULL;
+        MapLookup(m_imageSetsByName, name, imageSet);
+        if (imageSet != NULL) {
+            if (imageSet->ReloadFramesFromArchive(dir) == -1) {
                 delete[] buf;
                 return -1;
             }
-            if (static_cast<CImageSet*>(out)->m_frames.GetSize() > 0) {
+            if (imageSet->m_frames.GetSize() > 0) {
                 ++count;
             }
         }
@@ -228,25 +234,21 @@ i32 CImageSetRegistry::ReloadImageSetsFromTree(CRezDir* dir, const char* sub, co
 }
 
 RVA(0x00155280, 0x22)
-void CImageSetRegistry::RemoveImageSet(CImageSet* worker) {
-    if (worker != NULL) {
-        m_imageSetsByName.RemoveKey(worker->GetName());
-        delete worker;
+void CImageSetRegistry::RemoveImageSet(CImageSet* imageSet) {
+    if (imageSet != NULL) {
+        m_imageSetsByName.RemoveKey(imageSet->GetName());
+        delete imageSet;
     }
 }
 
 RVA(0x001552b0, 0xa2)
 void CImageSetRegistry::ClearImageSets() {
-    CObject* val = NULL;
+    CImageSet* imageSet = NULL;
     POSITION pos = m_imageSetsByName.GetStartPosition();
     CString key;
-    if (pos != NULL) {
-        do {
-            m_imageSetsByName.GetNextAssoc(pos, key, val);
-            if (val != NULL) {
-                delete (static_cast<CImageSet*>(val));
-            }
-        } while (pos != NULL);
+    while (pos != NULL) {
+        MapGetNext(m_imageSetsByName, pos, key, imageSet);
+        delete imageSet;
     }
     m_imageSetsByName.RemoveAll();
 }
@@ -257,16 +259,14 @@ i32 CImageSetRegistry::RemoveWithPrefix(const char* prefix, const char* separato
     match += separator;
     i32 len = match.GetLength();
     CString key;
-    CObject* val = NULL;
+    CImageSet* imageSet = NULL;
     POSITION pos = m_imageSetsByName.GetStartPosition();
     i32 n = 0;
     while (pos != NULL) {
-        m_imageSetsByName.GetNextAssoc(pos, key, val);
+        MapGetNext(m_imageSetsByName, pos, key, imageSet);
         if (strncmp(key, match, len) == 0) {
             m_imageSetsByName.RemoveKey(key);
-            if (val != NULL) {
-                delete (static_cast<CImageSet*>(val));
-            }
+            delete imageSet;
             ++n;
         }
     }
@@ -274,19 +274,19 @@ i32 CImageSetRegistry::RemoveWithPrefix(const char* prefix, const char* separato
 }
 
 RVA(0x00155460, 0xe2)
-i32 CImageSetRegistry::GetMemoryUsageByPrefix(const char* str, i32 raw) {
+i32 CImageSetRegistry::GetMemoryUsageByPrefix(const char* prefix, b32 raw) {
     POSITION pos = m_imageSetsByName.GetStartPosition();
     i32 total = 0;
-    CObject* val = NULL;
+    CImageSet* imageSet = NULL;
     CString key;
     while (pos != NULL) {
-        val = NULL;
-        m_imageSetsByName.GetNextAssoc(pos, key, val);
-        if (val != NULL) {
-            if (str == NULL || *str == 0) {
-                total += (static_cast<CImageSet*>(val))->GetMemoryUsage(raw);
-            } else if (strncmp(key, str, strlen(str)) == 0) {
-                total += (static_cast<CImageSet*>(val))->GetMemoryUsage(raw);
+        imageSet = NULL;
+        MapGetNext(m_imageSetsByName, pos, key, imageSet);
+        if (imageSet != NULL) {
+            if (prefix == NULL || *prefix == 0) {
+                total += imageSet->GetMemoryUsage(raw);
+            } else if (strncmp(key, prefix, strlen(prefix)) == 0) {
+                total += imageSet->GetMemoryUsage(raw);
             }
         }
     }
@@ -294,35 +294,35 @@ i32 CImageSetRegistry::GetMemoryUsageByPrefix(const char* str, i32 raw) {
 }
 
 RVA(0x00155550, 0xdc)
-i32 CImageSetRegistry::HasWithPrefix(const char* prefix) {
+b32 CImageSetRegistry::HasWithPrefix(const char* prefix) {
     i32 len = strlen(prefix);
     CString key;
-    CObject* val = NULL;
+    CImageSet* imageSet = NULL;
     POSITION pos = m_imageSetsByName.GetStartPosition();
     while (pos != NULL) {
-        m_imageSetsByName.GetNextAssoc(pos, key, val);
+        MapGetNext(m_imageSetsByName, pos, key, imageSet);
         if (strncmp(key, prefix, len) == 0) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00155630, 0xc5)
-i32 CImageSetRegistry::FindFrameIdentity(CImage* frame, char* outName, i32* outIndex) {
+b32 CImageSetRegistry::FindFrameIdentity(CImage* frame, char* outName, i32* outIndex) {
     if (frame == NULL) {
-        return 0;
+        return false;
     }
     CString key;
-    CObject* val = NULL;
+    CImageSet* imageSet = NULL;
     POSITION pos = m_imageSetsByName.GetStartPosition();
     while (pos != NULL) {
-        m_imageSetsByName.GetNextAssoc(pos, key, val);
-        if (val != NULL && (static_cast<CImageSet*>(val))->FindFrame(frame, outName, outIndex)) {
-            return 1;
+        MapGetNext(m_imageSetsByName, pos, key, imageSet);
+        if (imageSet != NULL && imageSet->FindFrame(frame, outName, outIndex)) {
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA_COMPGEN(0x00155720, 0x1e, ??_GCWapObj@@UAEPAXI@Z)

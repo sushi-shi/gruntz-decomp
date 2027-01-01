@@ -8,12 +8,12 @@
 #include <Ints.h>
 #include <Wap32/WapObj.h>
 
-class CImageSet;
-class CImageSet;
-
 class CImage;
+class CImageSet;
 struct PidHeader;
 class CRezDir;
+class CRezItm;
+class CRezMgr;
 
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CImageSetRegistry : public CWapObj {
@@ -21,20 +21,20 @@ public:
     CImageSetRegistry(CWap* owner);
 
     virtual ~CImageSetRegistry() OVERRIDE;
-    virtual i32 IsValid() OVERRIDE;
-    virtual i32 IsReady() OVERRIDE;
+    virtual b32 IsValid() OVERRIDE;
+    virtual b32 IsReady() OVERRIDE;
     virtual void Unload() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
     virtual CImage*
-    CreateBlankFrameByKey(i32 width, i32 height, const char* key, i32 index, i32 keyed);
+    CreateBlankFrameByKey(i32 width, i32 height, const char* key, i32 index, b32 keyed);
     virtual CImage*
-    CreateBlankFrameForImageSet(i32 width, i32 height, CImageSet* worker, i32 index, i32 keyed);
+    CreateBlankFrameForImageSet(i32 width, i32 height, CImageSet* imageSet, i32 index, b32 keyed);
 
     virtual CImage* CreateDescriptorFrameForImageSet(
         PidHeader* desc,
         FileImageFormat mode,
-        CImageSet* worker,
+        CImageSet* imageSet,
         i32 index,
         u32 size
     );
@@ -47,21 +47,20 @@ public:
         u32 size
     );
 
-    virtual CImage*
-    InsertFrameForImageSet(class CRezItm* rec, CImageSet* worker, i32 index, i32 mode);
+    virtual CImage* InsertFrameForImageSet(CRezItm* rec, CImageSet* imageSet, i32 index, i32 mode);
 
-    virtual CImage* InsertFrameByKey(class CRezItm* rec, const char* key, i32 index, i32 mode);
+    virtual CImage* InsertFrameByKey(CRezItm* rec, const char* key, i32 index, i32 mode);
 
-    virtual CImage* LoadFrameForImageSet(char* path, CImageSet* worker, i32 index, i32 keyed);
-    virtual CImage* LoadFrameByKey(char* path, const char* key, i32 index, i32 keyed);
+    virtual CImage* LoadFrameForImageSet(char* path, CImageSet* imageSet, i32 index, b32 keyed);
+    virtual CImage* LoadFrameByKey(char* path, const char* key, i32 index, b32 keyed);
 
-    virtual i32 LoadImageSetsFromDirectory(class CRezMgr* parser, const char* key);
+    virtual i32 LoadImageSetsFromDirectory(CRezMgr* parser, const char* key);
 
-    virtual i32 LoadImageSetsFromTree(CRezDir* tree, const char* szName, const char* szKey);
+    virtual i32 LoadImageSetsFromTree(CRezDir* tree, const char* name, const char* separator);
 
-    virtual i32 ReloadImageSetsFromTree(CRezDir* tree, const char* szName, const char* szKey);
+    virtual i32 ReloadImageSetsFromTree(CRezDir* tree, const char* name, const char* separator);
 
-    virtual void RemoveImageSet(CImageSet* worker);
+    virtual void RemoveImageSet(CImageSet* imageSet);
     virtual void RemoveByKey(const char* key);
     virtual void ClearImageSets();
 
@@ -69,10 +68,10 @@ public:
 
     i32 RemoveWithPrefix(const char* prefix, const char* separator);
 
-    i32 GetMemoryUsageByPrefix(const char* str, i32 raw);
-    i32 HasWithPrefix(const char* prefix);
+    i32 GetMemoryUsageByPrefix(const char* prefix, b32 raw);
+    b32 HasWithPrefix(const char* prefix);
 
-    i32 FindFrameIdentity(CImage* frame, char* outName, i32* outIndex);
+    b32 FindFrameIdentity(CImage* frame, char* outName, i32* outIndex);
 };
 
 #endif // GRUNTZ_DDRAWMGR_DDRAWWORKERREGISTRY_H
