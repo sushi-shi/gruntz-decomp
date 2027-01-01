@@ -2445,86 +2445,85 @@ i32 CGrunt::IsInToyUseRange(i32 x, i32 y) {
 RVA(0x00051c00, 0xd20)
 i32 CGrunt::StepCompassMove() {
     Coord tile = LastTilePx();
-    CGruntzMapMgr* board = g_gameReg->GetMapMgr();
+    CGruntzMapMgr* map = g_gameReg->GetMapMgr();
     i32 lastTileX = tile.m_x >> TILE_SHIFT_PX;
     i32 lastTileY = tile.m_y >> TILE_SHIFT_PX;
-    i32 result = 0;
+    b32 found = false;
     Coord next;
     GruntDirectionCell facing;
 
-    if (board->CellFlagsAt(lastTileX, lastTileY) & IDX(CELL_FLAG_ARROW)) {
+    if (map->CellFlagsAt(lastTileX, lastTileY) & IDX(CELL_FLAG_ARROW)) {
 
-        TileCollisionKind cmd = board->CellTypeAt(lastTileX, lastTileY);
-        switch (cmd) {
+        switch (map->CellTypeAt(lastTileX, lastTileY)) {
             case TILEKIND_ARROW_UP_A:
             case TILEKIND_ARROW_UP_B:
                 tile.m_y -= TILE_SIZE_PX;
                 next = tile;
-                facing = GruntDirectionCell(N);
+                facing = N;
                 break;
             case TILEKIND_ARROW_RIGHT_A:
             case TILEKIND_ARROW_RIGHT_B:
                 tile.m_x += TILE_SIZE_PX;
                 next = tile;
-                facing = GruntDirectionCell(E);
+                facing = E;
                 break;
             case TILEKIND_ARROW_DOWN_A:
             case TILEKIND_ARROW_DOWN_B:
                 tile.m_y += TILE_SIZE_PX;
                 next = tile;
-                facing = GruntDirectionCell(S);
+                facing = S;
                 break;
             case TILEKIND_ARROW_LEFT_A:
             case TILEKIND_ARROW_LEFT_B:
                 tile.m_x -= TILE_SIZE_PX;
                 next = tile;
-                facing = GruntDirectionCell(W);
+                facing = W;
                 break;
             case TILEKIND_ARROW_CURRENT:
                 switch (m_facing.m_direction) {
                     case DIR_NORTH:
                         tile.m_y -= TILE_SIZE_PX;
                         next = tile;
-                        facing = GruntDirectionCell(N);
+                        facing = N;
                         break;
                     case DIR_EAST:
                         tile.m_x += TILE_SIZE_PX;
                         next = tile;
-                        facing = GruntDirectionCell(E);
+                        facing = E;
                         break;
                     case DIR_SOUTH:
                         tile.m_y += TILE_SIZE_PX;
                         next = tile;
-                        facing = GruntDirectionCell(S);
+                        facing = S;
                         break;
                     case DIR_WEST:
                         tile.m_x -= TILE_SIZE_PX;
                         next = tile;
-                        facing = GruntDirectionCell(W);
+                        facing = W;
                         break;
                     case DIR_NORTHEAST:
                         tile.m_x += TILE_SIZE_PX;
                         tile.m_y -= TILE_SIZE_PX;
                         next = tile;
-                        facing = GruntDirectionCell(NE);
+                        facing = NE;
                         break;
                     case DIR_SOUTHEAST:
                         tile.m_x += TILE_SIZE_PX;
                         tile.m_y += TILE_SIZE_PX;
                         next = tile;
-                        facing = GruntDirectionCell(SE);
+                        facing = SE;
                         break;
                     case DIR_SOUTHWEST:
                         tile.m_x -= TILE_SIZE_PX;
                         tile.m_y += TILE_SIZE_PX;
                         next = tile;
-                        facing = GruntDirectionCell(SW);
+                        facing = SW;
                         break;
                     case DIR_NORTHWEST:
                         tile.m_x -= TILE_SIZE_PX;
                         tile.m_y -= TILE_SIZE_PX;
                         next = tile;
-                        facing = GruntDirectionCell(NW);
+                        facing = NW;
                         break;
                     default:
                         next = tile;
@@ -2535,40 +2534,40 @@ i32 CGrunt::StepCompassMove() {
                 next = tile;
                 break;
         }
-        i32 mtx = next.m_x >> TILE_SHIFT_PX;
-        i32 mty = next.m_y >> TILE_SHIFT_PX;
-        i32 tflags = board->CellFlagsAt(mtx, mty);
-        if ((tflags & BRICKZ_CELL_OCCUPIED) && !(tflags & IDX(CELL_FLAG_ARROW))) {
+        i32 nextTileX = next.m_x >> TILE_SHIFT_PX;
+        i32 nextTileY = next.m_y >> TILE_SHIFT_PX;
+        i32 flags = map->CellFlagsAt(nextTileX, nextTileY);
+        if ((flags & BRICKZ_CELL_OCCUPIED) && !(flags & IDX(CELL_FLAG_ARROW))) {
 
-            i32 owner = board->OccupantAt(mtx, mty);
+            i32 occupant = map->OccupantAt(nextTileX, nextTileY);
             m_triggerMgr->RemoveGrunt(
-                GruntIdentity::UnpackPlayerIndex(owner),
-                GruntIdentity::UnpackUnitIndex(owner),
+                GruntIdentity::UnpackPlayerIndex(occupant),
+                GruntIdentity::UnpackUnitIndex(occupant),
                 DEATH_SQUASH,
                 m_playerIndex
             );
         }
     } else {
         if (m_toyTileIndex > 0) {
-            CString str;
+            CString toyName;
             switch (m_activePickupType) {
                 case PICKUP_BABYWALKER:
-                    str = "BABYWALKERGRUNT";
+                    toyName = "BABYWALKERGRUNT";
                     break;
                 case PICKUP_BIGWHEEL:
-                    str = "BIGWHEELGRUNT";
+                    toyName = "BIGWHEELGRUNT";
                     break;
                 case PICKUP_GOKART:
-                    str = "GOKARTGRUNT";
+                    toyName = "GOKARTGRUNT";
                     break;
                 case PICKUP_POGOSTICK:
-                    str = "POGOSTICKGRUNT";
+                    toyName = "POGOSTICKGRUNT";
                     break;
                 default:
                     break;
             }
-            u32 toyCount = g_buteMgr.GetDword(static_cast<LPCTSTR>(str), "ToyTiles", 1);
-            if (m_toyTileIndex < toyCount) {
+            u32 toyTiles = g_buteMgr.GetDword(static_cast<LPCTSTR>(toyName), "ToyTiles", 1);
+            if (m_toyTileIndex < toyTiles) {
                 switch (m_facing.m_direction) {
                     case DIR_NORTH:
                         next.Set(tile.m_x, tile.m_y - TILE_SIZE_PX);
@@ -2607,9 +2606,9 @@ i32 CGrunt::StepCompassMove() {
                         break;
                 }
                 Coord targetCell = ScreenTile(next);
-                CMapMgr* grid = g_gameReg->GetMapMgr();
+                CMapMgr* mapMgr = g_gameReg->GetMapMgr();
                 i32 blockedMask = m_arrivalFlags | BRICKZ_CELL_OCCUPIED;
-                if (grid->CanStepBetween(
+                if (mapMgr->CanStepBetween(
                         lastTileX,
                         lastTileY,
                         targetCell.m_x,
@@ -2617,8 +2616,8 @@ i32 CGrunt::StepCompassMove() {
                         blockedMask,
                         m_passableMask | PASSABLE_FLAGS_INVOLUNTARY
                     )
-                    != 0) {
-                    result = 1;
+                    != false) {
+                    found = true;
                 } else {
                     m_toyTileIndex = 0;
                 }
@@ -2629,20 +2628,20 @@ i32 CGrunt::StepCompassMove() {
         } else {
             next = tile;
         }
-        if (result == 0) {
-            CByteArray bag;
-            bag.Add(1);
-            bag.Add(2);
-            bag.Add(3);
-            bag.Add(4);
-            bag.Add(5);
-            bag.Add(6);
-            bag.Add(7);
-            bag.Add(8);
-            while (result == 0 && bag.GetSize() > 0) {
-                i32 idx = GetRandom(0, bag.GetUpperBound());
-                i32 dir = bag.GetAt(idx);
-                switch (static_cast<GruntDirection>(dir)) {
+        if (found == false) {
+            CByteArray directions;
+            directions.Add(IDX(DIR_NORTH));
+            directions.Add(IDX(DIR_NORTHEAST));
+            directions.Add(IDX(DIR_EAST));
+            directions.Add(IDX(DIR_SOUTHEAST));
+            directions.Add(IDX(DIR_SOUTH));
+            directions.Add(IDX(DIR_SOUTHWEST));
+            directions.Add(IDX(DIR_WEST));
+            directions.Add(IDX(DIR_NORTHWEST));
+            while (found == false && directions.GetSize() > 0) {
+                i32 index = GetRandom(0, directions.GetUpperBound());
+                i32 direction = directions.GetAt(index);
+                switch (static_cast<GruntDirection>(direction)) {
                     case DIR_NORTH:
                         next.Set(tile.m_x, tile.m_y - TILE_SIZE_PX);
                         facing = N;
@@ -2677,9 +2676,9 @@ i32 CGrunt::StepCompassMove() {
                         break;
                 }
                 Coord targetCell = ScreenTile(next);
-                CMapMgr* grid = g_gameReg->GetMapMgr();
+                CMapMgr* mapMgr = g_gameReg->GetMapMgr();
                 i32 blockedMask = m_arrivalFlags | BRICKZ_CELL_OCCUPIED;
-                if (grid->CanStepBetween(
+                if (mapMgr->CanStepBetween(
                         lastTileX,
                         lastTileY,
                         targetCell.m_x,
@@ -2687,13 +2686,13 @@ i32 CGrunt::StepCompassMove() {
                         blockedMask,
                         m_passableMask | PASSABLE_FLAGS_INVOLUNTARY
                     )
-                    != 0) {
-                    result = 1;
+                    != false) {
+                    found = true;
                 } else {
-                    bag.RemoveAt(idx, 1);
+                    directions.RemoveAt(index, 1);
                 }
             }
-            if (result == 0) {
+            if (found == false) {
                 return 0;
             }
         }
@@ -2712,7 +2711,7 @@ i32 CGrunt::StepCompassMove() {
     m_lastTilePx = next;
     CalcSpeed(1.0);
     m_arrivalPending = true;
-    m_toyTileIndex += 1;
+    m_toyTileIndex++;
     return 1;
 }
 
