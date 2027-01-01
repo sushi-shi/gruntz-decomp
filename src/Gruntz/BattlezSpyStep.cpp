@@ -17,8 +17,7 @@
 
 static inline void ClearBattlezRoute(CGrunt* unit) {
     unit->RecycleCoords();
-    Coord none(-1, -1);
-    unit->SetArrivalCell(none);
+    UNSET_COORD(unit->m_arrivalCell);
 }
 
 static inline b32 NearAttackWaypoint(CGrunt* unit, CCompConAI* opponent) {
@@ -103,8 +102,7 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
         return true;
     }
     if (player == NULL || opponent == NULL) {
-        Coord none(-1, -1);
-        unit->SetArrivalCell(none);
+        UNSET_COORD(unit->m_arrivalCell);
         return true;
     }
     if (!player->IsHumanControlled() && !opponent->m_active) {
@@ -117,8 +115,7 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
     if (!NearAttackWaypoint(unit, opponent)) {
         return true;
     }
-    Coord reached(unit->m_arrivalCell.m_x, 1);
-    unit->SetArrivalCell(reached);
+    unit->m_arrivalCell = Coord(unit->m_arrivalCell.m_x, 1);
     unit->RecycleCoords();
     return true;
 }
