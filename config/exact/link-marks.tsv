@@ -699,11 +699,8 @@ thunk	gruntspawnconfig	0x11c730	?StopVoice@CVoiceMgr@@QAEXH@Z	-	-	$at$bUc1hY3m	t
 thunk	gruntspawnconfig	0x11c830	?IsVoiceEnabled@CVoiceMgr@@QAEHXZ	-	-	$at$ubk0NG2E	the original name
 bss	*	0x229318	E	-	-	bucket 0x028	the original name
 bss	*	0x229328	N	-	-	bucket 0x030	the original name
-bss	*	0x253aa4	s_logEnabled	-	-	bucket 0x194	the original name
-bss	*	0x253aa8	s_msgBoxEnabled	-	-	bucket 0x195	the original name
 bss	*	0x2293b0	None	-	-	bucket 0x1a5	the original name
-bss	*	0x253aac	s_beepEnabled	-	-	bucket 0x1a6	the original name
-bss	*	0x253ab0	s_traceEnabled	-	-	bucket 0x1a7	the original name
+bss	*	0x253aac	s_beepEnabled	-	-	bucket 0x2a3	the original name
 bss	actionarea	0x229310	$S#1	-	-	bucket 0x014	the number of declarations in front of it
 bss	serialobjectfactory	0x229930	g_saveBuf	-	-	bucket 0x014	the original name
 bss	serialobjectfactory	0x229ad0	g_serialCounter	-	-	bucket 0x31f	the original name
