@@ -27,20 +27,27 @@ GZ_ENUM_FORWARD(MovieId);
 
 class CDialog;
 
-#include <MidiMgr/MidiMgr.h>
 #include <Gruntz/WorldMgr.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SpriteRefTable.h>
+// The managers' headers stand in the order of retail's inline destructors: cl emits
+// the inline members of a unit as their classes are defined (include-order-pinned.tsv).
+#include <Gruntz/SaveMgr.h>
+#include <Gruntz/CommandMgr.h>
+#include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntzMapMgr.h>
+#include <Gruntz/VoiceMgr.h>
+#include <Gruntz/CheatMgr.h>
+#include <Gruntz/AmbientSoundMgr.h>
+#include <Gruntz/ChatMgr.h>
+#include <DinMgr2/DirectInputMgr.h>
+#include <MidiMgr/MidiMgr.h>
 #include <Gruntz/State.h>
 #include <Gruntz/String.h>
 #include <Image/CImage.h>
-#include <Gruntz/SaveMgr.h>
 #include <Wap32/TileGeometry.h>
 #include <Wap32/Wap32.h>
-
-class CCommandMgr;
 
 class CArchiver;
 
@@ -54,20 +61,14 @@ class CWap;
 
 struct IDirectPlayLobby;
 
-class CAmbientSoundMgr;
-
 struct EngObj;
 class CFaderMgr;
-class CCheatMgr;
 class CShadeTableCache;
-class CVoiceMgr;
 class CWorldMgr;
 class CLightMgr;
 
 class CRezMgr;
 class CRegMgr;
-class CChatMgr;
-class CGruntMgr;
 class CPlay;
 class CStatsMgr;
 

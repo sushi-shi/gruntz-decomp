@@ -112,8 +112,8 @@
 #include <Wap32/Wap32.h>
 #include <Wwd/WwdFile.h>
 #include <Wap/Dynamic.h>
-// The state and manager headers stand in retail's class-definition order: cl emits
-// the inline members of a unit in that order (include-order-pinned.tsv).
+// The state headers stand in retail's class-definition order: cl emits the inline
+// members of a unit in that order (include-order-pinned.tsv).
 #include <Gruntz/Play.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/MenuState.h>
@@ -123,14 +123,7 @@
 #include <Gruntz/Multi.h>
 #include <Gruntz/BootyState.h>
 #include <Gruntz/CreditsState.h>
-#include <Gruntz/CommandMgr.h>
-#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMgrPickupInline.h>
-#include <Gruntz/VoiceMgr.h>
-#include <Gruntz/CheatMgr.h>
-#include <Gruntz/AmbientSoundMgr.h>
-#include <Gruntz/ChatMgr.h>
-#include <DinMgr2/DirectInputMgr.h>
 
 #include <ddraw.h>
 #include <dplobby.h>
