@@ -87,3 +87,4 @@ rva	unit	function	lost_max	cur	cause
 0x0e08b0	projectile	?Move@CBoomerang@@UAEXXZ	100.0000	99.9535	compiler state, no statement of its own at fault: the position setters are members now; it goes between 99.95 and 100 with the headers in front
 0x09cf00	lightfx	??0CLightFx@@QAE@PAVCDynamic@@@Z	94.8673	0.0000	nothing new: the comparison gives 0 for it before this lane as well (cur 0.0000 in the bank); the base constructor in front lost its tag
 0x05ecd0	gruntbehavior	?FinalizeStep@CGrunt@@UAEXPAD@Z	98.5455	93.2948	compiler state, no statement of its own at fault: it stood at 93.29 before; the position setters are members now
+0x0c0590	multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	96.4730	96.4122	compiler state, no statement of its own at fault: it compiled to 96.41 before this lane too; only its name and result type changed, which starts its best score anew
