@@ -36,6 +36,7 @@
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntPuddle.h>
+#include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
@@ -56,6 +57,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
@@ -2304,11 +2306,16 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
         }
         for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
             CGrunt* u = m_gruntMgr->UnitAt(player, i);
-            if (u == NULL || !u->IsEntranceCommitted() || u->IsDeathAnimationStarted()
-                || u->IsBusy() || u->IsInCombat() || !u->IsNotAnimationAct("C")
+            if (u == NULL) {
+                continue;
+            }
+            if (u->IsEntranceCommitted() == false || u->IsDeathAnimationStarted() != false
+                || u->IsBusy() != false || u->IsInCombat() != false || !u->IsNotAnimationAct("C")
                 || !u->IsNotAnimationAct("R") || !u->IsNotAnimationAct("J")
-                || !u->IsNotAnimationAct("G") || !u->IsNotAnimationAct("L")
-                || u->GetPowerupType() == GRUNT_GHOST) {
+                || !u->IsNotAnimationAct("G") || !u->IsNotAnimationAct("L")) {
+                continue;
+            }
+            if (u->GetPowerupType() == GRUNT_GHOST) {
                 continue;
             }
             Coord c = u->GetScreenTile();
@@ -2331,14 +2338,13 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             m_mapMgr->Clip(&box);
 
             i32 flags = 0;
-            PickupType tool = unit->GetActivePickupType();
-            if (unit->ResolveEquippedToolType(tool) == PICKUP_TOOB) {
+            if (EQUIPPED_TOOL_TERNARY_LE(unit) == PICKUP_TOOB) {
                 flags = BATTLEZ_ROUTE_TOOB_TRAVERSAL;
             }
-            if (unit->ResolveEquippedToolType(tool) == PICKUP_WINGZ) {
+            if (EQUIPPED_TOOL_TERNARY_LE(unit) == PICKUP_WINGZ) {
                 flags = BATTLEZ_ROUTE_WINGZ_TRAVERSAL;
             }
-            if (unit->ResolveEquippedToolType(tool) == PICKUP_SPRING) {
+            if (EQUIPPED_TOOL_TERNARY_LE(unit) == PICKUP_SPRING) {
                 flags = BATTLEZ_ROUTE_SPRING_TRAVERSAL;
             }
             if (RouteUnitTo(
@@ -2358,14 +2364,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
                 }
                 if (unit->IsEnemyDetectVoicePending() && m_blockedVoiceTiming.Expired()) {
                     unit->SetEnemyDetectVoicePending(false);
-                    CGruntzMgr* mgr = g_gameReg;
-                    if (::PtInRect(
-                            mgr->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(),
-                            unit->GetSpriteObject()->m_screenX,
-                            unit->GetSpriteObject()->m_screenY
-                        )) {
-                        mgr->GetVoiceMgr()->PlayVoice(unit, 0x366, -1, 0, -1, -1);
-                    }
+                    unit->PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_blockedVoiceTiming.Clear();
                     m_blockedVoiceTiming.Start(ENEMY_DETECT_VOICE_INTERVAL_MS);
                 }
