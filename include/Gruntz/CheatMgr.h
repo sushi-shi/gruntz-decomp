@@ -40,7 +40,10 @@ public:
     void RegisterCheats();
     void LoadCheatConfig();
     BOOL CheckCode(CString code);
-    ~CCheatMgr();
+    RVA(0x00085e60, 0x4a)
+    ~CCheatMgr() {
+        Empty();
+    }
 
     HWND m_commandWindow;
     CMapStringToPtr m_entries;

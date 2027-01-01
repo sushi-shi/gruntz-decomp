@@ -501,10 +501,3 @@ RVA(0x0003a1d0, 0x1d)
 void CVirtPage::CopyFrom(CVirtPage* src) {
     COPY_RENDER_BUFFER(this, src);
 }
-
-RVA_COMPGEN(0x0008c400, 0x46, ??1CRgn@@UAE@XZ)
-RVA_COMPGEN(0x0008d5b0, 0x1e, ??_GCCreditsState@@UAEPAXI@Z)
-RVA(0x0008d5e0, 0x8b)
-CCreditsState::~CCreditsState() {
-    Term();
-}

@@ -38,7 +38,10 @@ public:
         return m_inputText;
     }
     void EndInput();
-    ~CChatMgr();
+    RVA(0x00085f40, 0x56)
+    ~CChatMgr() {
+        Term();
+    }
 
     i32 DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format);
 

@@ -555,8 +555,3 @@ i32 CChatMgr::DrawCenteredText(
     }
     return 1;
 }
-
-RVA(0x00085f40, 0x56)
-CChatMgr::~CChatMgr() {
-    Term();
-}

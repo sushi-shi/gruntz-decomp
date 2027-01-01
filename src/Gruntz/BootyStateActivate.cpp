@@ -2433,15 +2433,3 @@ RVA(0x0001f940, 0x4c)
 i32 CSound::Play(i32 volumePercent, i32 panPercent, i32 frequencyOffsetPercent, b32 looping) {
     return PlaySoundCueIfElapsed(this, volumePercent, panPercent, frequencyOffsetPercent, looping);
 }
-
-RVA_COMPGEN(0x0008d410, 0x1e, ??_GCBootyState@@UAEPAXI@Z)
-RVA(0x0008d440, 0x55)
-CBootyState::~CBootyState() {
-    Term();
-}
-
-RVA_COMPGEN(0x0008d4e0, 0x1e, ??_GCMultiBootyState@@UAEPAXI@Z)
-RVA(0x0008d510, 0x55)
-CMultiBootyState::~CMultiBootyState() {
-    Term();
-}

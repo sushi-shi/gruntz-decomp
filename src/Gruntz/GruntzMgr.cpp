@@ -2089,12 +2089,9 @@ i32 CGruntzMgr::SetGameState(i32 stateId, i32 areaArg, b32 keepCurrent, i32) {
 
 RVA_COMPGEN(0x0008c3d0, 0x1e, ??_GCRgn@@UAEPAXI@Z)
 
-RVA_COMPGEN(0x0008c470, 0xb, ??1CState@@UAE@XZ)
+RVA_COMPGEN(0x0008c400, 0x46, ??1CRgn@@UAE@XZ)
 
-RVA(0x0008c530, 0x8)
-i32 CState::OnExit(i32 nextState) {
-    return 1;
-}
+RVA_COMPGEN(0x0008c470, 0xb, ??1CState@@UAE@XZ)
 
 RVA_COMPGEN(0x0008c710, 0x24, ??_GCState@@UAEPAXI@Z)
 
@@ -2132,6 +2129,12 @@ i32 CMulti::GetGameFrameNumber() {
 }
 
 RVA_COMPGEN(0x0008d240, 0x1e, ??_GCMulti@@UAEPAXI@Z)
+
+RVA_COMPGEN(0x0008d410, 0x1e, ??_GCBootyState@@UAEPAXI@Z)
+
+RVA_COMPGEN(0x0008d4e0, 0x1e, ??_GCMultiBootyState@@UAEPAXI@Z)
+
+RVA_COMPGEN(0x0008d5b0, 0x1e, ??_GCCreditsState@@UAEPAXI@Z)
 
 RVA(0x0008d6a0, 0xaf)
 i32 CGruntzMgr::SwitchToNextState() {

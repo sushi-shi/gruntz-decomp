@@ -54,11 +54,6 @@
 #include <stdio.h>
 #include <string.h>
 
-RVA(0x0008ce60, 0x55)
-CMenuState::~CMenuState() {
-    Term();
-}
-
 RVA(0x0009fe50, 0x343)
 b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     if (previousStateId == IDX(GAMESTATE_NONE)) {

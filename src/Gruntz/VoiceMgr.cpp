@@ -23,11 +23,6 @@
 
 #include <dsound.h>
 
-RVA(0x00085df0, 0x4a)
-CVoiceMgr::~CVoiceMgr() {
-    Term();
-}
-
 RVA(0x0011adc0, 0x44)
 BOOL CVoiceMgr::Init(CGruntzMgr* game) {
     if (game == NULL) {

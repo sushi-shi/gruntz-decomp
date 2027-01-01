@@ -55,7 +55,10 @@ public:
     virtual i32 OnEnter(i32 previousState) {
         return 1;
     }
-    virtual i32 OnExit(i32 nextState);
+    RVA(0x0008c530, 0x8)
+    virtual i32 OnExit(i32 nextState) {
+        return 1;
+    }
 
     RVA(0x0008c550, 0x5)
     virtual i32 OnChar(i32 charCode, long keyData) {

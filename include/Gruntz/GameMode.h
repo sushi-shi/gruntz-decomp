@@ -47,7 +47,10 @@ public:
     virtual i32 OnLButtonDblClick(u16, i32, i32) OVERRIDE;
     virtual i32 OnMouseMove(u16, i32, i32) OVERRIDE;
 
-    virtual ~CMenuState() OVERRIDE;
+    RVA(0x0008ce60, 0x55)
+    virtual ~CMenuState() OVERRIDE {
+        Term();
+    }
     RVA(0x0008ce10, 0x6)
     virtual i32 GetType() OVERRIDE {
         return GAMESTATE_MENU;
@@ -88,7 +91,10 @@ public:
 
     virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
-    virtual ~CCreditsState() OVERRIDE;
+    RVA(0x0008d5e0, 0x8b)
+    virtual ~CCreditsState() OVERRIDE {
+        Term();
+    }
     virtual void Term() OVERRIDE;
     RVA(0x0008d590, 0x6)
     virtual i32 GetType() OVERRIDE {
@@ -158,7 +164,10 @@ public:
 
     virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
-    virtual ~CBootyState() OVERRIDE;
+    RVA(0x0008d440, 0x55)
+    virtual ~CBootyState() OVERRIDE {
+        Term();
+    }
     virtual void Term() OVERRIDE;
     RVA(0x0008d3f0, 0x6)
     virtual i32 GetType() OVERRIDE {
@@ -243,7 +252,10 @@ public:
 
     virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
-    virtual ~CMultiBootyState() OVERRIDE;
+    RVA(0x0008d510, 0x55)
+    virtual ~CMultiBootyState() OVERRIDE {
+        Term();
+    }
     virtual void Term() OVERRIDE;
     RVA(0x0008d4c0, 0x6)
     virtual i32 GetType() OVERRIDE {

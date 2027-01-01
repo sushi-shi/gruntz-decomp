@@ -200,8 +200,3 @@ BOOL CCheatMgr::CheckCode(CString code) {
     }
     return true;
 }
-
-RVA(0x00085e60, 0x4a)
-CCheatMgr::~CCheatMgr() {
-    Empty();
-}

@@ -68,7 +68,10 @@ public:
     void StopAll();
     void Reset();
     BOOL IsVoiceEnabled();
-    ~CVoiceMgr();
+    RVA(0x00085df0, 0x4a)
+    ~CVoiceMgr() {
+        Term();
+    }
 
     CGruntzMgr* m_game;
 
