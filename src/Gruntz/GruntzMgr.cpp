@@ -11,6 +11,7 @@
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawShadeBlit.h>
+#include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 #include <Wap/Wap.h>
@@ -1192,9 +1193,11 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             m_triggerMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
             i32 warlordId = g_gameReg->GetPlayer(0).GetWarlordObjectId();
             if (warlordId) {
-                CDynamic* object = NULL;
-                if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(warlordId, object)
-                    && object) {
+                CDynamic* object = LookupObjectById(
+                    g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                    warlordId
+                );
+                if (object != NULL) {
                     CWarlord* warlord =
                         static_cast<CWarlord*>(object->GetLogicRecord()->UserLogic());
                     if (warlord) {
