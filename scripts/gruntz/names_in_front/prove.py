@@ -7,8 +7,8 @@
 
 The second compares with real names, which a count stands for. They come into
 a copy of the source below build/, never into the source: another number of them
-in front of each function, so each round gives every function of the unit another
-pair of counts. In a unit without a precompiled header one more round has them in
+in front of each function, so each round gives every function of the unit other
+counts, and other keys to the names in front that it looks at. In a unit without a precompiled header one more round has them in
 front of everything, which moves the keys of the headers' names. Then each function is told its counts alone, and no other may
 change.
 """
@@ -73,10 +73,14 @@ def _round(task: tuple) -> tuple[dict[str, Count], dict[str, str], set[str]]:
     try:
         with trial.front(front.unit, copy) as named:
             real = objects.copies(trial.compiled(named, {})[0], named.counts)
+            _data, output = trial.compiled(named, {}, search=True, ask=True)
     finally:
         copy.unlink(missing_ok=True)
-    moved = AT_TOP if number == TOP else 0
-    counts = {name: count._replace(shift=moved) for name, count in named.counts.items()
+    # A name in front of a function can stand behind some of the real ones: in
+    # the same source, or in a header in the round that has them at the top.
+    keys = trial.looked_at(output)
+    counts = {name: count._replace(headers=tuple(sorted(keys.get(name, {}).items())))
+              for name, count in named.counts.items()
               if name in front.counts and name in real
               and count != front.counts[name]}
     told = objects.copies(trial.compiled(

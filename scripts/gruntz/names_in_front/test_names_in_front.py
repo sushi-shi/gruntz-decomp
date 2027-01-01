@@ -58,7 +58,7 @@ class Runs(unittest.TestCase):
 class Searching(unittest.TestCase):
     def test_a_function_that_no_count_changes_ends_with_the_first_step(self):
         function = tried(lambda names, made: "a")
-        self.assertEqual(len(function.points), 3 * (table.PERIOD + len(FAR)) - 2)
+        self.assertEqual(len(function.points), 5 * (table.PERIOD + len(FAR)) - 4)
         self.assertIsNone(function.settled())
         self.assertIsNone(search.row(1, "unit", "f", function))
         self.assertEqual(function.best(), (99.0, (0, 0, 0)))
@@ -96,6 +96,20 @@ class Searching(unittest.TestCase):
         function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b")
         function.sayable = False
         self.assertIsNone(search.row(0x1000, "unit", "f", function))
+
+    def test_a_choice_that_only_another_window_has(self):
+        # an odd count, but only where the own names are past a boundary
+        function = tried(lambda names, made: "a" if names < 6000 else "b" if names % 2 else "c",
+                         exact="b")
+        names, made, _headers = function.settled()
+        self.assertTrue(names > 6000 and names % 2)
+
+    def test_both_counts_moved_together(self):
+        # both past the boundary, and then the low bits of their sum
+        function = tried(lambda names, made: "a" if min(names, made) < 6000
+                         else "b" if (names + made) % 8 == 2 else "c", exact="b")
+        names, made, _headers = function.settled()
+        self.assertEqual((min(names, made) >= 6000, (names + made) % 8), (True, 2))
 
     def test_made_names(self):
         function = tried(lambda names, made: "b" if made >= 400 else "a", exact="b")

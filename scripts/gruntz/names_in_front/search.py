@@ -11,15 +11,16 @@ against the keys of other names (docs/vc5/names-in-front.md). So 512 counts in
 a row are a window, and there are 128.
 
     1  each of the two counts alone: every one of our window, and one of every
-       other. A function that none of them changes may still look at names in
-       front.
-    2  nothing exact yet: the counts that gave other code inside the window in
-       each window that gave other code, then every code that one count gives
-       with every code that the other gives
-    3  nothing exact yet: the same with the names in front, then all three
-    4  an exact point: the whole windows around it, which shows the runs and
+       other
+    2  nothing exact yet: the whole of each window that gave other code, then
+       every code that one count gives with every code that the other gives
+    3  nothing exact yet: the two counts moved together, as names in front of
+       the function move them, again with the whole windows that give other code
+    4  nothing exact yet: the same with the names in front, alone and together
+       with the two counts, then every code of each of the three
+    5  an exact point: the whole windows around it, which shows the runs and
        lets the told counts stand in their middle
-    5  where the function looks at names in front: which ones, one by one. Each
+    6  where the function looks at names in front: which ones, one by one. Each
        that matters is told its key
 
 Names of headers have no count of their own: they stand anywhere in front of
@@ -47,7 +48,7 @@ FAR = [PERIOD * number for number in range(1, WINDOWS)]
 #: So far is the key of one name moved, to see whether it matters: to other
 #: values of each of its bits.
 MOVES = [sign * (1 << bit) for bit in range(13) for sign in (1, -1)]
-#: The most points of one part of step 2 for one function.
+#: The most points of one step for one function.
 PRODUCTS = 4000
 #: So many codes of one function are compared with retail: those that differ
 #: from it in the fewest bytes. Most functions have fewer; a few have hundreds.
@@ -59,6 +60,11 @@ PAUSE = 20
 def line(kind: int, at: Point, counts) -> list[Point]:
     """The points that differ from `at` in one kind of count."""
     return [(*at[:kind], n, *at[kind + 1:]) for n in counts]
+
+
+def together(kinds: tuple[int, ...], counts) -> list[Point]:
+    """The points at which these kinds of count are all so much more than ours."""
+    return [tuple(n if kind in kinds else 0 for kind in (NAMES, MADE, HEADERS)) for n in counts]
 
 
 def window(kind: int, number: int) -> range:
@@ -160,14 +166,17 @@ class Function:
         return self._missing([point for kind in self.kinds
                               for point in line(kind, OURS, alone(kind))])
 
-    def _windows(self, kinds) -> list[Point]:
-        """Every code of our window, looked for in the windows that gave others."""
-        found = []
-        for kind in kinds:
-            inside = [counts[0] for counts in self.codes(kind, OURS, window(kind, 0)).values()]
-            others = [counts[0] for counts in self.codes(kind, OURS, {0, *FAR}).values()]
-            found += line(kind, OURS, [far + near for far in others for near in inside][:PRODUCTS])
-        return self._missing(found)
+    def _moved(self, *kinds: int) -> list[Point]:
+        """What is missing of a move of these kinds together: our window and one
+        count of every other, then the whole of each window that gave other code."""
+        near = window(kinds[0], 0)
+        if points := self._missing(together(kinds, [*near, *FAR])):
+            return points
+        far: dict[str, int] = {}
+        for number in (0, *FAR):
+            far.setdefault(self.points[together(kinds, [number])[0]], number)
+        return self._missing(together(kinds, [n for number in far.values()
+                                              for n in window(kinds[0], number)]))
 
     def _products(self, kinds) -> list[Point]:
         """Every code of each kind with every code of the others."""
@@ -200,10 +209,16 @@ class Function:
             return []
         if self.start() is not None:
             return self._around()
-        return (self._windows(self.kinds) or self._products(self.kinds)
-                or self._missing(line(HEADERS, OURS, alone(HEADERS)))
-                or self._windows([HEADERS])
-                or self._products((*self.kinds, HEADERS)))
+        steps = [lambda: [point for kind in self.kinds for point in self._moved(kind)],
+                 lambda: self._products(self.kinds),
+                 *([lambda: self._moved(NAMES, MADE)] if NAMES in self.kinds else []),
+                 lambda: self._moved(HEADERS),
+                 lambda: self._moved(*self.kinds, HEADERS),
+                 lambda: self._products((*self.kinds, HEADERS))]
+        for step in steps:
+            if points := step():
+                return points
+        return []
 
     def without(self) -> float:
         return self.scores[self.points[OURS]]
