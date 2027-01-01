@@ -298,6 +298,7 @@ extent:c:@S@CGruntzMgr@FI@m_players	extent	extent CGruntzMgr::m_players	CPlayerS
 extent:c:@g_msgScratch	extent	extent g_msgScratch	char[256]	256	2	include/Gruntz/GruntzMgr.h	2		0	311216d35a50	count/size	a text buffer
 nodest:GruntzMgr.h:GetRandomNumber(i32, i32):trivial-function-literal	nodest	GetRandomNumber(i32, i32): trivial-function-literal		0,1	2	include/Gruntz/GruntzMgr.h	1		0	8bffa16791da	pending	
 operand(&):c:@S@CGruntzMgr@F@GetRandomNumber#	operand(&)	operand(&) CGruntzMgr::GetRandomNumber()	i32	1	1	include/Gruntz/GruntzMgr.h	1		0	e6c71e3ee697	pending	
+operand(>=):c:GruntzMgr.h@S@CGruntzMgr@F@GetPlayerColor#I#@playerIndex	operand(>=)	operand(>=) GetPlayerColor::playerIndex	i32	0	1	include/Gruntz/GruntzMgr.h	1		0	d246d74d6d57	auto:sign-test	
 return:c:@S@CGruntzMgr@F@GetRandomNumber#/via:&[0]/>>[1]	return	return CGruntzMgr::GetRandomNumber() via &[0]/>>[1]	i32	16	1	include/Gruntz/GruntzMgr.h	1		0	0947170d547e	pending	
 return:c:@S@CGruntzMgr@F@GetRandomNumber#/via:&[1]	return	return CGruntzMgr::GetRandomNumber() via &[1]	i32	32767	1	include/Gruntz/GruntzMgr.h	1		0	a8738ce1c503	pending	
 return:c:@S@CGruntzMgr@F@GetRandomNumber#I#I#/via:+[1]/%[1]/+[1]	return	return CGruntzMgr::GetRandomNumber(i32, i32) via +[1]/%[1]/+[1]	i32	1	1	include/Gruntz/GruntzMgr.h	1		0	69a1b4337141	pending	
@@ -2596,8 +2597,11 @@ nodest:GruntMgr.cpp:Update(unsigned long):trivial-function-literal	nodest	Update
 nodest:GruntMgr.cpp:UseTool(i32, i32, i32, i32):trivial-function-literal	nodest	UseTool(i32, i32, i32, i32): trivial-function-literal		0	2	src/Gruntz/GruntMgr.cpp	1		0	4a76d5446425	pending	
 nodest:GruntMgr.cpp:UseToy(i32, i32, i32, i32):trivial-function-literal	nodest	UseToy(i32, i32, i32, i32): trivial-function-literal		0	2	src/Gruntz/GruntMgr.cpp	1		0	9b1707b134a4	pending	
 operand(<):c:GruntMgr.cpp@S@CGruntMgr@F@GetClosestFriendlyGrunt#*$@S@CGrunt#@d/via:*[1]	operand(<)	operand(<) GetClosestFriendlyGrunt::d via *[1]	i32	2	1	src/Gruntz/GruntMgr.cpp	1		0	5e1b23819685	arithmetic	twice the defender radius
-operand(<):c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@col/via:+[1]	operand(<)	operand(<) GruntUsingItem::col via +[1]	i32	2	1	src/Gruntz/GruntMgr.cpp	1		0	664034a6d8d7	pending	
+operand(<):c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@col/via:+[0]/*[1]	operand(<)	operand(<) GruntUsingItem::col via +[0]/*[1]	i32	2	1	src/Gruntz/GruntMgr.cpp	1		0	1dbbb6a1604b	pending	
+operand(<):c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@col/via:+[1]	operand(<)	operand(<) GruntUsingItem::col via +[1]	i32	3	1	src/Gruntz/GruntMgr.cpp	1		0	6370498f6e0e	pending	
 operand(<):c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@ring	operand(<)	operand(<) GruntUsingItem::ring	i32	2	1	src/Gruntz/GruntMgr.cpp	1		0	2d460d81cac7	pending	
+operand(<):c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@row/via:+[0]/*[1]	operand(<)	operand(<) GruntUsingItem::row via +[0]/*[1]	i32	2	1	src/Gruntz/GruntMgr.cpp	1		0	d1011d463fa3	pending	
+operand(<):c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@row/via:+[1]	operand(<)	operand(<) GruntUsingItem::row via +[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	074aacf5f8c7	pending	
 operand(<):c:GruntMgr.cpp@S@CGruntMgr@F@PlaceWarpStone#I#I#I#@idx	operand(<)	operand(<) PlaceWarpStone::idx	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	8e6bad24ad36	auto:sign-test	
 operand(<):c:GruntMgr.cpp@S@CGruntMgr@F@Update#l#@i	operand(<)	operand(<) Update::i	i32	4	2	src/Gruntz/GruntMgr.cpp	1		0	056c205d8831	pending	
 operand(<):c:GruntMgr.cpp@S@CGruntMgr@F@Update#l#@k	operand(<)	operand(<) Update::k	i32	4	1	src/Gruntz/GruntMgr.cpp	1		0	4736a1a8a2b0	pending	
@@ -2667,8 +2671,8 @@ value:c:GruntMgr.cpp@S@CGruntMgr@F@GetClosestFriendlyGrunt#*$@S@CGrunt#@unitInde
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GetGroup#I#I#@groupIndex	value	value GetGroup::groupIndex	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	e81cad75fda9	auto:loop-counter	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GetGroup#I#I#@marker	value	value GetGroup::marker	i32	0	2	src/Gruntz/GruntMgr.cpp	1		0	f28cf55d705f	keep	0: the unit is in no group
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@col	value	value GruntUsingItem::col	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	09c7e1927600	auto:loop-counter	
+value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@dx/via:-[1]	value	value GruntUsingItem::dx via -[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	de30423653db	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@gaugePoints	value	value GruntUsingItem::gaugePoints	i32	25	1	src/Gruntz/GruntMgr.cpp	1		0	28ca4d982d19	pending	
-value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@left/via:-[1]	value	value GruntUsingItem::left via -[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	97b2ae3ba3af	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@objectId	value	value GruntUsingItem::objectId	i32	0	4	src/Gruntz/GruntMgr.cpp	1		0	d25c3e91d028	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@particle	value	value GruntUsingItem::particle	CSprite *	0	1	src/Gruntz/GruntMgr.cpp	1	NULL=0	3	b81e8dcd6edd	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@peek	value	value GruntUsingItem::peek	CSprite *	0	4	src/Gruntz/GruntMgr.cpp	1	NULL=0	4	174fb49180d1	pending	
@@ -2676,11 +2680,10 @@ value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@recovered/via:-[1
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@removed	value	value GruntUsingItem::removed	i32	0,1	4	src/Gruntz/GruntMgr.cpp	1		0	2b45cf18e2ee	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@ring	value	value GruntUsingItem::ring	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	55708758e28c	auto:loop-counter	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@row	value	value GruntUsingItem::row	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	c95db54b7f11	auto:loop-counter	
-value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@span/via:+[0]/*[1]	value	value GruntUsingItem::span via +[0]/*[1]	i32	2	1	src/Gruntz/GruntMgr.cpp	1		0	16bfa9306bcf	pending	
-value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@span/via:+[1]	value	value GruntUsingItem::span via +[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	074ec90b7579	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@splash	value	value GruntUsingItem::splash	CSprite *	0	1	src/Gruntz/GruntMgr.cpp	1	NULL=0	3	afba07d4b3ee	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@uncovered/via:+[1]	value	value GruntUsingItem::uncovered via +[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	a2af8a2116eb	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@x/via:+[1]	value	value GruntUsingItem::x via +[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	9ae23fcfc2de	pending	
+value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@x/via:-[1]	value	value GruntUsingItem::x via -[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	8701bf1c33c2	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@y/via:+[1]	value	value GruntUsingItem::y via +[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	b909b9fa85ba	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@GruntUsingItem#I#I#I#I#I#I#@y/via:-[1]	value	value GruntUsingItem::y via -[1]	i32	1	1	src/Gruntz/GruntMgr.cpp	1		0	7560835853db	pending	
 value:c:GruntMgr.cpp@S@CGruntMgr@F@HasWarpStone#I#@fragmentIndex	value	value HasWarpStone::fragmentIndex	i32	0	1	src/Gruntz/GruntMgr.cpp	1		0	36ef2a21e8b0	auto:loop-counter	
