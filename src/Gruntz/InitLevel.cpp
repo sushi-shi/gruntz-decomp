@@ -237,7 +237,7 @@ void CSetList::UnMarkSets() {
     do {
         CSetInfo* e = NextEntry(p);
         if (e != NULL) {
-            e->m_resourcePresent = false;
+            e->m_marked = false;
         }
     } while (p != NULL);
 }
@@ -290,7 +290,7 @@ b32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
         if (IsObjectKey(key)) {
             CSetInfo* resourceEntry = m_objectResources.FindSetInfo(key);
             if (resourceEntry != NULL) {
-                resourceEntry->m_resourcePresent = true;
+                resourceEntry->m_marked = true;
             } else {
                 toRemove.AddTail(workerObject);
             }
@@ -306,7 +306,7 @@ b32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
 
     CSetInfo* resourceEntry = m_objectResources.FirstEntry();
     while (resourceEntry != NULL) {
-        if (!resourceEntry->m_resourcePresent) {
+        if (!resourceEntry->m_marked) {
             char resourcePath[128];
             g_imagesInSystemMemory = true;
             sprintf(resourcePath, "IMAGEZ_%s", static_cast<LPCTSTR>(resourceEntry->GetRezString()));
@@ -321,7 +321,7 @@ b32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
             );
             TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetSetString()));
             g_imagesInSystemMemory = false;
-            resourceEntry->m_resourcePresent = true;
+            resourceEntry->m_marked = true;
         }
         resourceEntry = m_objectResources.NextEntry();
     }
@@ -363,7 +363,7 @@ b32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
         if (IsObjectKey(key)) {
             CSetInfo* resourceEntry = m_objectResources.FindSetInfo(key);
             if (resourceEntry != NULL) {
-                resourceEntry->m_resourcePresent = true;
+                resourceEntry->m_marked = true;
             } else {
                 toRemove.AddTail(cue);
             }
@@ -379,7 +379,7 @@ b32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
 
     CSetInfo* resourceEntry = m_objectResources.FirstEntry();
     while (resourceEntry != NULL) {
-        if (!resourceEntry->m_resourcePresent) {
+        if (!resourceEntry->m_marked) {
             char resourcePath[128];
             sprintf(resourcePath, "SOUNDZ_%s", static_cast<LPCTSTR>(resourceEntry->GetRezString()));
             CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
@@ -392,7 +392,7 @@ b32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
                 "_"
             );
             TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetSetString()));
-            resourceEntry->m_resourcePresent = true;
+            resourceEntry->m_marked = true;
         }
         resourceEntry = m_objectResources.NextEntry();
     }
@@ -420,7 +420,7 @@ b32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
         if (IsObjectKey(key)) {
             CSetInfo* resourceEntry = m_objectResources.FindSetInfo(key);
             if (resourceEntry != NULL) {
-                resourceEntry->m_resourcePresent = true;
+                resourceEntry->m_marked = true;
             } else {
                 toRemove.AddTail(animation);
             }
@@ -436,7 +436,7 @@ b32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
 
     CSetInfo* resourceEntry = m_objectResources.FirstEntry();
     while (resourceEntry != NULL) {
-        if (!resourceEntry->m_resourcePresent) {
+        if (!resourceEntry->m_marked) {
             char resourcePath[128];
             sprintf(resourcePath, "ANIZ_%s", static_cast<LPCTSTR>(resourceEntry->GetRezString()));
             CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
@@ -449,7 +449,7 @@ b32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
                 "_"
             );
             TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetSetString()));
-            resourceEntry->m_resourcePresent = true;
+            resourceEntry->m_marked = true;
         }
         resourceEntry = m_objectResources.NextEntry();
     }

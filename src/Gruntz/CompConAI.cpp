@@ -87,7 +87,7 @@ CCompConAI::CCompConAI() {
     m_gruntCreationTime = 0;
     m_resourceCreationTime = 0;
     m_spawnLastFire = 0;
-    m_resourceLastFire = 0;
+    m_lastResourceTime = 0;
     m_resourceTimer = 0;
     m_spawnTimer = 0;
     m_reserved088 = 50;
@@ -125,7 +125,7 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
     m_spawnTimer = 0;
     m_spawnLastFire = 0;
     m_resourceCreationTime = 0;
-    m_resourceLastFire = 0;
+    m_lastResourceTime = 0;
     m_resourceTimer = 0;
     m_game = mgr;
     m_playerIndex = playerIndex;
@@ -366,7 +366,7 @@ b32 CCompConAI::Update() {
 
     b32 forced = false;
     CGrunt* forcedUnit = NULL;
-    if (m_resourceTimer - m_resourceLastFire > m_resourceCreationTime) {
+    if (m_resourceTimer - m_lastResourceTime > m_resourceCreationTime) {
         i32 r = GetRandom(TM_UNITS_PER_PLAYER - 1);
         CGrunt* u = m_gruntMgr->UnitAt(m_playerIndex, r);
         forcedUnit = u;
@@ -474,7 +474,7 @@ b32 CCompConAI::Update() {
                 return true;
             }
         }
-        m_resourceLastFire = m_resourceTimer;
+        m_lastResourceTime = m_resourceTimer;
     }
     UpdateAllGruntz();
     m_spawnTimer += g_frameDelta;
@@ -1516,7 +1516,7 @@ b32 CCompConAI::Save(CArchiver* ar) {
     ar->Write(&m_gruntCreationTime, sizeof(m_gruntCreationTime));
     ar->Write(&m_resourceCreationTime, sizeof(m_resourceCreationTime));
     ar->Write(&m_spawnLastFire, sizeof(m_spawnLastFire));
-    ar->Write(&m_resourceLastFire, sizeof(m_resourceLastFire));
+    ar->Write(&m_lastResourceTime, sizeof(m_lastResourceTime));
     ar->Write(&m_spawnTimer, sizeof(m_spawnTimer));
     ar->Write(&m_resourceTimer, sizeof(m_resourceTimer));
     ar->Write(&m_gauntletzChance, sizeof(m_gauntletzChance));
@@ -1605,7 +1605,7 @@ b32 CCompConAI::Load(CArchiver* ar) {
     ar->Read(&m_gruntCreationTime, sizeof(m_gruntCreationTime));
     ar->Read(&m_resourceCreationTime, sizeof(m_resourceCreationTime));
     ar->Read(&m_spawnLastFire, sizeof(m_spawnLastFire));
-    ar->Read(&m_resourceLastFire, sizeof(m_resourceLastFire));
+    ar->Read(&m_lastResourceTime, sizeof(m_lastResourceTime));
     ar->Read(&m_spawnTimer, sizeof(m_spawnTimer));
     ar->Read(&m_resourceTimer, sizeof(m_resourceTimer));
     ar->Read(&m_gauntletzChance, sizeof(m_gauntletzChance));
@@ -3058,7 +3058,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, CPoint tile) {
     CTileTriggerLogic* cell;
 
     if (m_mapMgr->CellTypeAt(tile.x, tile.y) == TILEKIND_PYRAMID_LATCH_A) {
-        cell = m_tileTriggers->m_latchedLeaf;
+        cell = m_tileTriggers->m_pyramidLatchTrigger;
     } else {
         cell = m_tileTriggers->GetTriggerFromID(CellKey(tile.x, tile.y), TRIGID_ANY);
     }

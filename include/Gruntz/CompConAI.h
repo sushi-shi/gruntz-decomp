@@ -191,7 +191,7 @@ public:
     u32 m_spawnTimer;
     u32 m_spawnLastFire;
     u32 m_resourceCreationTime;
-    u32 m_resourceLastFire;
+    u32 m_lastResourceTime;
     u32 m_resourceTimer;
     i32 m_gauntletzChance;
     i32 m_shovelzChance;

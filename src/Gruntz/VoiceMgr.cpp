@@ -580,7 +580,7 @@ void CSetList::AddSetInfo(CString resourceName, i32 data) {
 RVA(0x0011c630, 0x6e)
 CSetInfo::CSetInfo(CString name, unsigned long data) {
     m_name = name;
-    m_resourcePresent = false;
+    m_marked = false;
     m_data = data;
 }
 
