@@ -1559,8 +1559,8 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         return true;
     }
 
-    if (m_statusBar->m_dialogActive != false || m_statusBar->m_quitDialogActive != false) {
-        if (m_statusBar->m_quitDialogActive != false) {
+    if (GetStatusBar()->m_dialogActive != false || GetStatusBar()->m_quitDialogActive != false) {
+        if (GetStatusBar()->m_quitDialogActive != false) {
             if (vk == 'Y' || vk == VK_RETURN) {
                 if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
                     m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
@@ -1627,7 +1627,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             }
             if (vk == 'O') {
                 if (m_mgr->GetGameMode() != GAMEMODE_QUESTZ
-                    && m_statusBar->m_observeAvailable != false) {
+                    && GetStatusBar()->m_observeAvailable != false) {
                     g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     CloseLevelOverlay(0);
                 }
@@ -1839,7 +1839,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
 
     if (vk == 'A') {
-        if (m_statusBar->m_gameplayControlsDisabled != false) {
+        if (GetStatusBar()->m_gameplayControlsDisabled != false) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
@@ -1864,7 +1864,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             g_gameReg->SetSound(g_gameReg->IsSoundEnabled() == false);
             return true;
         }
-        if (m_statusBar->m_gameplayControlsDisabled != false) {
+        if (GetStatusBar()->m_gameplayControlsDisabled != false) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
@@ -1885,7 +1885,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
 
     if (vk == 'D') {
-        if (m_statusBar->m_gameplayControlsDisabled != false) {
+        if (GetStatusBar()->m_gameplayControlsDisabled != false) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
@@ -1906,19 +1906,21 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
 
     if (vk == 'F') {
-        if (m_statusBar->m_gameplayControlsDisabled != false) {
+        if (GetStatusBar()->m_gameplayControlsDisabled != false) {
             return true;
         }
         if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-        m_statusBar->CycleMultiplayerPlayer(g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON0));
+        GetStatusBar()->CycleMultiplayerPlayer(
+            g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON0)
+        );
         return true;
     }
 
     if (vk == 'G') {
-        if (m_statusBar->m_gameplayControlsDisabled != false) {
+        if (GetStatusBar()->m_gameplayControlsDisabled != false) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
@@ -2080,14 +2082,14 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
     if (m_gruntPlacementActive != false) {
         m_gruntPlacementActive = false;
-        m_statusBar->FinishGruntPlacement(false);
+        GetStatusBar()->FinishGruntPlacement(false);
         SelectCursor(IDX(CURSOR_POINTER));
         if (vk == VK_INSERT) {
             return true;
         }
     } else if (m_pickupPlacementActive != false) {
         i32 pickup = m_selectedCursorId;
-        ResourceSlotRow row = m_statusBar->m_selectedResourceRow;
+        ResourceSlotRow row = GetStatusBar()->m_selectedResourceRow;
         i32 column;
         if (pickup >= IDX(PICKUP_BRICKZ_FIRST)) {
             column = 2;
@@ -2096,11 +2098,11 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         }
         m_pickupPlacementActive = false;
         if (vk == VK_DELETE || vk == VK_DECIMAL) {
-            m_statusBar->ShredItem(pickup);
+            GetStatusBar()->ShredItem(pickup);
             SelectCursor(IDX(CURSOR_POINTER));
             return true;
         }
-        m_statusBar->FinishResourcePlacement(false, pickup);
+        GetStatusBar()->FinishResourcePlacement(false, pickup);
         SelectCursor(IDX(CURSOR_POINTER));
         if (column == 0) {
             if (row == RESOURCE_ROW_TOP) {
@@ -2161,57 +2163,57 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
 
     g_gameReg->GetGruntMgr()->m_targetingCursorId = 0;
     SetCursor(IDX(CURSOR_POINTER), false);
-    if (m_statusBar->m_gameplayControlsDisabled != false) {
+    if (GetStatusBar()->m_gameplayControlsDisabled != false) {
         return true;
     }
     switch (vk) {
         case VK_END:
         case VK_NUMPAD1:
-            m_statusBar->GrabToolChip(IDX(RESOURCE_ROW_BOTTOM));
+            GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_BOTTOM));
             return true;
         case VK_DOWN:
         case VK_NUMPAD2:
-            m_statusBar->GrabToyChip(IDX(RESOURCE_ROW_BOTTOM));
+            GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_BOTTOM));
             return true;
         case VK_NEXT:
         case VK_NUMPAD3:
-            m_statusBar->GrabBrickChip(IDX(RESOURCE_ROW_BOTTOM));
+            GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_BOTTOM));
             return true;
         case VK_LEFT:
         case VK_NUMPAD4:
-            m_statusBar->GrabToolChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
+            GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
             return true;
         case VK_CLEAR:
         case VK_NUMPAD5:
-            m_statusBar->GrabToyChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
+            GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
             return true;
         case VK_RIGHT:
         case VK_NUMPAD6:
-            m_statusBar->GrabBrickChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
+            GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
             return true;
         case VK_HOME:
         case VK_NUMPAD7:
-            m_statusBar->GrabToolChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
+            GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
             return true;
         case VK_UP:
         case VK_NUMPAD8:
-            m_statusBar->GrabToyChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
+            GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
             return true;
         case VK_PRIOR:
         case VK_NUMPAD9:
-            m_statusBar->GrabBrickChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
+            GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
             return true;
         case VK_NUMLOCK:
-            m_statusBar->GrabToolChip(IDX(RESOURCE_ROW_TOP));
+            GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_TOP));
             return true;
         case VK_DIVIDE:
-            m_statusBar->GrabToyChip(IDX(RESOURCE_ROW_TOP));
+            GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_TOP));
             return true;
         case VK_MULTIPLY:
-            m_statusBar->GrabBrickChip(IDX(RESOURCE_ROW_TOP));
+            GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_TOP));
             return true;
         case VK_INSERT:
-            m_statusBar->GrabGrunt(-1);
+            GetStatusBar()->GrabGrunt(-1);
             break;
     }
     return true;

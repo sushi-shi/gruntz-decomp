@@ -78,6 +78,9 @@ public:
     inline void SetReturningToMenu(b32 returning);
     inline void SetInitialFramePending(b32 pending);
 
+    CGruntzStatusBar* GetStatusBar() const {
+        return m_statusBar;
+    }
     CTriggerMgr* GetTileTriggers() const {
         return m_tileTriggers;
     }
