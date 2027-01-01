@@ -23,6 +23,12 @@ gate + the README score block.
                                            assert it FAILS (a gate nobody has
                                            seen fail is a green light, not a
                                            check), then clean input passes
+    python3 -m gruntz.verify merge-lists   row merge of a conflicted review
+                                           list or todo table (merge-baseline
+                                           does the score ledger)
+    python3 -m gruntz.verify apply-verdicts FILE
+                                           a lane's pending verdicts into the
+                                           review lists (--check: only read)
     python3 -m gruntz.verify <gate>        run one ported gate/audit module
                                            (see the list below); `check
                                            --tier fast|normal|full|link`
@@ -51,7 +57,8 @@ maps), which is derived and regenerated.
 
 from __future__ import annotations
 
-_SUBS = ("status", "check", "bank", "readme", "merge-baseline", "fingerprints", "selftest")
+_SUBS = ("status", "check", "bank", "readme", "merge-baseline", "merge-lists",
+         "apply-verdicts", "fingerprints", "selftest")
 
 #: the ported gate/audit modules, runnable as `gruntz verify <name>`. MOST are
 #: also a tier member of `check --tier` (gruntz.verify.tiers); the ones in
@@ -156,6 +163,12 @@ def main(argv=None) -> int:
     if sub == "merge-baseline":
         from gruntz.verify.merge_baseline import main as mb_main
         return mb_main(rest)
+    if sub == "merge-lists":
+        from gruntz.verify.merge_lists import main as ml_main
+        return ml_main(rest)
+    if sub == "apply-verdicts":
+        from gruntz.verify.pending import main as av_main
+        return av_main(rest)
     if sub == "selftest":
         from gruntz.verify.selftest import main as st_main
         return st_main(rest)
