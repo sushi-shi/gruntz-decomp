@@ -1,4 +1,4 @@
-#include <StdAfx.h>
+#include <RezMgr/StdAfx.h>
 
 #include <rva.h>
 
