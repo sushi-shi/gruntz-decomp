@@ -14,6 +14,7 @@
 #include <Gruntz/MovingLogic.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/UserLogic.h>
+#include <Gruntz/WapSerializationInline.h>
 #include <RegMgr/RegMgr.h>
 #include <Wap32/Wap32.h>
 
