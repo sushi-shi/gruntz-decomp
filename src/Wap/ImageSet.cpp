@@ -20,7 +20,7 @@
 #include <string.h>
 
 RVA(0x00151eb0, 0x43)
-void CImageSet::Unload() {
+void CImageSet::Term() {
     for (i32 i = 0; i < m_frames.GetSize(); i++) {
         CImage* el = static_cast<CImage*>(m_frames.GetAt(i));
         if (el != NULL) {

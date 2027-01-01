@@ -68,9 +68,9 @@ b32 CDemo::OnNextLevel() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0003c070, 0x47)
 b32 CDemo::SetupDemoActors() {
-    m_world->ChildGroup()
+    m_world->GetDynamicMgr()
         ->CreateSprite(1, 0, 0, 0, "DemoMover", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
-    m_world->ChildGroup()
+    m_world->GetDynamicMgr()
         ->CreateSprite(1, 0, 0, 9999, "DemoSign", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
     return true;
 }
@@ -87,7 +87,7 @@ b32 CDemo::LoadWorld(b32 reload) {
     if (m_world->GetLevel()->LoadFromSource(node) == 0) {
         return false;
     }
-    m_world->GetLevel()->NotifyAllPlanes();
+    m_world->GetLevel()->ResolveColorKeys();
     m_world->GetLevel()->AddFlags(4);
     return true;
 }

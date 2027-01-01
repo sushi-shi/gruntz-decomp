@@ -187,7 +187,7 @@ b32 CPlane::InitGeometry(
 }
 
 RVA(0x00161bf0, 0x5e)
-void CPlane::Unload() {
+void CPlane::Term() {
     Prune();
     CWwdSpatialMgr* g = m_spatialMgr;
     delete g;
@@ -453,7 +453,7 @@ b32 CPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
     SET_RECT_COMPONENTS(planeBounds, 0, 0, m_planePixelWidth - 1, m_planePixelHeight - 1);
 
     CWap* world = GetWorld();
-    CDynamicMgr* activeGroup = world->ChildGroup();
+    CDynamicMgr* activeGroup = world->GetDynamicMgr();
     if (activeGroup == NULL) {
         return false;
     }
@@ -562,7 +562,7 @@ i32 CPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
         return bytesRead;
     }
 
-    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->GetLogic(logicTypeName);
+    CLogic* logicTemplate = GetWorld()->GetLogicMgr()->GetLogic(logicTypeName);
     if (logicTemplate == NULL) {
         i32 bytesRead = strCursor - record->m_strings + offsetof(PlaneObjectRecord, m_strings);
         delete obj;
@@ -805,7 +805,7 @@ b32 CPlane::ValidateTiles(char* errOut) {
 
 RVA(0x00163670, 0x95)
 void CPlane::ResolveColorKey() {
-    ColorDepth format = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->m_bpp;
+    ColorDepth format = GetWorld()->GetPageMgr()->GetFrontPage()->m_bpp;
     if (format == BPP_PALETTED_8) {
         return;
     }

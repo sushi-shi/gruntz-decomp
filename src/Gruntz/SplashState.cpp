@@ -54,15 +54,15 @@ b32 CSplashState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStat
 
     CRezDir* soundResources = StateResources()->GetDir("SOUNDZ");
     if (soundResources) {
-        m_world->SoundRegistry()->LoadFromTree(soundResources, "", "_");
+        m_world->GetSoundMgr()->LoadFromTree(soundResources, "", "_");
     }
     return true;
 }
 
 RVA(0x000f9840, 0x29)
 void CSplashState::Term() {
-    m_world->SoundRegistry()->StopAllStreams();
-    m_world->SoundRegistry()->ClearCues();
+    m_world->GetSoundMgr()->StopAllStreams();
+    m_world->GetSoundMgr()->ClearSounds();
     CState::Term();
 }
 
@@ -77,7 +77,7 @@ b32 CSplashState::OnEnter(i32 previousState) {
 
 RVA(0x000f98f0, 0x16)
 b32 CSplashState::OnExit(i32 nextState) {
-    m_world->GetDisplayBuffers()->ClearAllPages(0);
+    m_world->GetPageMgr()->ClearAllPages(0);
     return true;
 }
 
@@ -95,7 +95,7 @@ inline b32 CSplashState::IsAdvanceRequested() {
 RVA(0x000f9920, 0x108)
 b32 CSplashState::OnUpdate() {
     IDirectDrawSurface* frontSurface =
-        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->GetDirectDrawSurface();
+        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->GetDirectDrawSurface();
     if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
         if (!OnRestore()) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 1095);
@@ -103,7 +103,7 @@ b32 CSplashState::OnUpdate() {
         }
     }
 
-    m_world->SoundRegistry()->TickVolumeRamps();
+    m_world->GetSoundMgr()->TickVolumeRamps();
 
     if (static_cast<u32>(g_gameAppFrameDeltaMs) >= m_splashCountdownMs) {
         m_splashCountdownMs = 0;
@@ -126,7 +126,7 @@ b32 CSplashState::OnUpdate() {
 
 RVA(0x000f9a80, 0x44)
 b32 CSplashState::OnRestore() {
-    if (!m_world->GetDisplayBuffers()->RestoreLostSurfaces()) {
+    if (!m_world->GetPageMgr()->RestoreLostSurfaces()) {
         return false;
     }
     while (ShowCursor(false) >= 0) {

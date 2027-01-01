@@ -64,7 +64,7 @@ RVA(0x0011af00, 0x62)
 b32 CVoiceMgr::AddVoiceSprites() {
     ClearVoiceSprites();
     for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
-        CDynamic* spr = m_world->ChildGroup()->CreateSprite(
+        CDynamic* spr = m_world->GetDynamicMgr()->CreateSprite(
             0,
             0,
             0,

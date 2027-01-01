@@ -32,7 +32,7 @@ rva	unit	function	lost_max	cur
 0x0c68b0	droppedobject	??0CDroppedObject@@QAE@PAVCDynamic@@@Z	95.1716	94.7239
 0x17f660	faderflat	?RenderFrame@CFaderFlat@@UAEXH@Z	93.6582	90.9745
 0x180640	faderlight	?RenderFrame@CFaderLight@@UAEXH@Z	95.6062	93.3553
-0x17b5f0	feccrypt	?ReadArchive@CFecMgr@@QAEHPBD@Z	86.2571	86.0114
+0x17b5f0	feccrypt	?OpenArchive@CFecMgr@@QAEHPBD@Z	86.2571	86.0114
 0x144640	fileimage	?SaveBmp16@CDDSurface@@QAEHPADPAVCFileImagePal@@H@Z	98.4739	98.4360
 0x179e70	font	?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDDSurface@@VCRect@@HHH@Z	99.9583	94.3796
 0x17a460	font	?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDDSurface@@VCRect@@HHH@Z	100.0000	99.4530

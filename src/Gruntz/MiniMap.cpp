@@ -67,7 +67,7 @@ void CMiniMap::Term() {
 RVA(0x000a33a0, 0x23)
 void CMiniMap::RemoveSurface() {
     if (m_world != NULL && m_surface != NULL) {
-        m_world->GetDeviceManager()->RemoveSurface(m_surface);
+        m_world->GetDirectDrawMgr()->RemoveSurface(m_surface);
         m_surface = NULL;
     }
 }
@@ -87,7 +87,7 @@ b32 CMiniMap::CreateSurface() {
     SIZE
     size = mapMgr->GetGridSize();
     m_surface =
-        world->GetDeviceManager()->CreateOffscreenSurface(size.cx, size.cy, BPP_UNSET, 0, -1);
+        world->GetDirectDrawMgr()->CreateOffscreenSurface(size.cx, size.cy, BPP_UNSET, 0, -1);
     if (m_surface == NULL) {
         return false;
     }

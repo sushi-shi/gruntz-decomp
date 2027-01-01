@@ -160,16 +160,16 @@ RVA(0x00137710, 0xb)
 SoundStream::~SoundStream() {}
 
 RVA(0x00137720, 0x14)
-BOOL SoundStream::InitializeDevice(HWND hwnd, i32 cooperativeLevel) {
+BOOL SoundStream::Init(HWND hwnd, i32 cooperativeLevel) {
     return CDirectSoundMgr::Init(hwnd, cooperativeLevel, 0);
 }
 
 RVA(0x00137740, 0x3e)
-void SoundStream::ShutdownStreams() {
+void SoundStream::Term() {
     for (StreamVoice* voice = m_voices.GetFirst(); voice != NULL; voice = m_voices.GetFirst()) {
         DestroyVoice(voice);
     }
-    Term();
+    CDirectSoundMgr::Term();
 }
 
 RVA(0x00137780, 0x171)
@@ -216,9 +216,9 @@ StreamVoice* SoundStream::CreateStreamVoice(
 
     StreamVoice* voice = new StreamVoice(directSoundBuffer, this, reprimeWhenIdle, destroyWhenIdle);
     m_voices.InsertFirst(voice);
-    voice->SetBaseSampleRate(format->nAvgBytesPerSec);
-    voice->SetSampleRate(format->nAvgBytesPerSec);
-    voice->SetSampleCount(bufferBytes);
+    voice->SetBaseBytesPerSecond(format->nAvgBytesPerSec);
+    voice->SetBytesPerSecond(format->nAvgBytesPerSec);
+    voice->SetBufferBytes(bufferBytes);
     voice->UpdateDuration();
     return voice;
 }

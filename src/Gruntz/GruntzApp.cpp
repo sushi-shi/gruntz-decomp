@@ -32,9 +32,9 @@ CGruntzApp::~CGruntzApp() {
 
 RVA(0x00080930, 0x31)
 b32 CGruntzApp::Init(
-    HINSTANCE hInstance,
-    char* szWindowName,
-    char* szGameIdentifier,
+    HANDLE hInstance,
+    const char* szWindowName,
+    const char* szGameIdentifier,
     char* szCmdLine,
     i32 windowClassFlags,
     i32 windowWidth,

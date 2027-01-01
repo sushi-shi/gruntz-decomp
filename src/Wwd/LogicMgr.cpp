@@ -8,7 +8,7 @@
 #include <Utils/MapTyped.h>
 
 RVA(0x00165210, 0xa2)
-void CLogicMgr::Unload() {
+void CLogicMgr::Term() {
     CObject* value = NULL;
     POSITION pos = m_templatesByName.GetStartPosition();
     CString key;

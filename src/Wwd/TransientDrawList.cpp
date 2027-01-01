@@ -9,7 +9,7 @@
 #include <Wwd/VirtPage.h>
 
 RVA(0x00163bc0, 0x2c)
-void CTransientDrawList::Unload() {
+void CTransientDrawList::Term() {
     Clear();
 }
 

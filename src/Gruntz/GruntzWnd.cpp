@@ -35,7 +35,7 @@ b32 CGruntzWnd::Init(CREATESTRUCT* params, CGameApp* owner) {
 
 RVA(0x00094750, 0x5)
 void CGruntzWnd::Term() {
-    CGameWnd::Destroy();
+    CGameWnd::Term();
 }
 
 RVA(0x00094770, 0x5)

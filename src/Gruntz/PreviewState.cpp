@@ -49,7 +49,7 @@ b32 CPreviewState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousSta
     if (!g_disableAudio && !g_disableSound) {
         CRezDir* soundResources = StateResources()->GetDir("SOUNDZ");
         if (soundResources != NULL) {
-            m_world->SoundRegistry()->LoadFromTree(soundResources, "PREVIEW", "_");
+            m_world->GetSoundMgr()->LoadFromTree(soundResources, "PREVIEW", "_");
         }
     }
     m_currentPreviewName = "PREVIEW0";
@@ -62,8 +62,8 @@ b32 CPreviewState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousSta
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de140, 0x33)
 void CPreviewState::Term() {
-    m_world->SoundRegistry()->StopAllStreams();
-    m_world->SoundRegistry()->RemoveWithPrefix("PREVIEW", "_");
+    m_world->GetSoundMgr()->StopAllStreams();
+    m_world->GetSoundMgr()->RemoveWithPrefix("PREVIEW", "_");
     CState::Term();
 }
 
@@ -90,14 +90,14 @@ b32 CPreviewState::OnExit(i32 unused) {
 RVA(0x000de200, 0x85)
 b32 CPreviewState::OnUpdate() {
     IDirectDrawSurface* frontSurface =
-        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->GetDirectDrawSurface();
+        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->GetDirectDrawSurface();
     if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
         if (!OnRestore()) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 4000);
             return false;
         }
     }
-    m_world->SoundRegistry()->TickVolumeRamps();
+    m_world->GetSoundMgr()->TickVolumeRamps();
     if (static_cast<u32>(g_gameAppFrameDeltaMs) >= m_previewCountdownMs) {
         m_previewCountdownMs = 0;
     } else {
@@ -110,7 +110,7 @@ b32 CPreviewState::OnUpdate() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de2c0, 0x5c)
 b32 CPreviewState::OnRestore() {
-    if (!m_world->GetDisplayBuffers()->RestoreLostSurfaces()) {
+    if (!m_world->GetPageMgr()->RestoreLostSurfaces()) {
         return false;
     }
     while (ShowCursor(false) >= 0) {
@@ -166,7 +166,7 @@ void CPreviewState::ShowNextPreviewScreen() {
     if (!LoadScreen(m_currentPreviewName, 0, 0, 0, 0, true)) {
         failed = true;
     } else {
-        m_world->SoundRegistry()->PlaySound("GAME_TELEPORTEROPEN");
+        m_world->GetSoundMgr()->PlaySound("GAME_TELEPORTEROPEN");
         DissolveFadeIn(80, 1000, 0, true);
     }
     m_previewCountdownMs = PREVIEW_DISPLAY_MS;

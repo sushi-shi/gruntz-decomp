@@ -39,7 +39,7 @@ public:
 
     virtual b32 IsValid() OVERRIDE;
 
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
 
     virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate);
 
@@ -120,13 +120,13 @@ public:
         return m_objectId;
     }
 
-    b32 HasMovementBounds() const {
+    b32 HasMoveRect() const {
         return m_extent.left != COORD_UNSET;
     }
-    b32 HasHitBounds() const {
+    b32 HasHitRect() const {
         return m_area.left != COORD_UNSET;
     }
-    b32 HasAttackBounds() const {
+    b32 HasAttackRect() const {
         return m_switchRect.left != COORD_UNSET;
     }
 
@@ -142,7 +142,7 @@ public:
     i32 BumpBits(CDynamic* target) const {
         return static_cast<i32>(target->m_objectType) & IDX(m_collMask);
     }
-    RECT& ExtentAt(const i32& x, const i32& y, RECT& bounds) const {
+    RECT& MoveRectAt(const i32& x, const i32& y, RECT& bounds) const {
         i32 left = m_extent.left + x;
         i32 top = y;
         top += m_extent.top;
@@ -156,7 +156,7 @@ public:
     }
 
     b32 MoveRectsOverlapAt(const i32& x, const i32& y, CDynamic* b, RECT& bounds) const {
-        const RECT& aBounds = ExtentAt(x, y, bounds);
+        const RECT& aBounds = MoveRectAt(x, y, bounds);
         i32 bLeft = b->m_screenX + b->m_extent.left;
         i32 bTop = b->m_extent.top + b->m_screenY;
         i32 bBottom = b->m_screenY + b->m_extent.bottom;
@@ -279,7 +279,7 @@ class CSprite : public CDynamic {
 public:
     CSprite(CWap* owner, i32 id, i32 objectFlags);
     virtual ~CSprite() OVERRIDE;
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
     virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
@@ -410,7 +410,7 @@ public:
     CContainerObject(CWap* owner, i32 id, i32 objectFlags);
     virtual ~CContainerObject() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
     virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) OVERRIDE;
@@ -430,7 +430,7 @@ public:
 
     CObList m_children;
 
-    i32 m_reserved1f8; // zeroed in ctor/Unload only
+    i32 m_reserved1f8; // zeroed in ctor/Term only
 };
 
 class CDeferredObject : public CDynamic {
@@ -438,7 +438,7 @@ public:
     CDeferredObject(CWap* owner, i32 id, i32 objectFlags);
     virtual ~CDeferredObject() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
@@ -453,7 +453,7 @@ public:
     CDotObject(CWap* owner, i32 id, i32 objectFlags);
     virtual ~CDotObject() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
@@ -467,7 +467,7 @@ public:
     u8 m_dotColor;
 };
 
-inline CDynamic* CDynamicMgr::NextChild(POSITION& pos) {
+inline CDynamic* CDynamicMgr::GetNextObject(POSITION& pos) {
     return static_cast<CDynamic*>(m_list.GetNext(pos));
 }
 inline CDynamic* CDynamicMgr::HeadChild() const {

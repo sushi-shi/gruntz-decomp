@@ -257,7 +257,7 @@ b32 CGruntzStatusBar::Draw() {
             m_redrawFrames--;
             if (m_displayHeight > SCREEN_H_PX) {
                 CDDSurface* backSurface =
-                    g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
+                    g_gameReg->World()->GetPageMgr()->GetBackPage()->GetSurface();
                 RECT below;
                 below.left = m_barRect.left;
                 below.top = m_barRect.bottom;
@@ -270,9 +270,9 @@ b32 CGruntzStatusBar::Draw() {
                 CImage* mainBarImage =
                     IMAGE_SET_FRAME_AT_UNCHECKED(mainBar, mainBar->GetMinIndex());
                 if (mainBarImage) {
-                    CPageMgr* displayBuffers = g_gameReg->World()->GetDisplayBuffers();
+                    CPageMgr* displayBuffers = g_gameReg->World()->GetPageMgr();
                     mainBarImage->RenderFrame(
-                        displayBuffers->GetBackBuffer(),
+                        displayBuffers->GetBackPage(),
                         mainBarImage->GetAnchorX() + m_barRect.left,
                         mainBarImage->GetAnchorY() + m_barRect.top,
                         0
@@ -363,19 +363,19 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 case SBICMD_TAB_RESOURCE:
                 case SBICMD_TAB_MULTIPLAYER:
                 case SBICMD_TAB_GAME:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     SetMenuItemState(command, MENUITEM_SELECTED);
                     return true;
                 case SBICMD_DOCK_LEFT:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     GoLeft();
                     return true;
                 case SBICMD_DOCK_RIGHT:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     GoRight();
                     return true;
                 case SBICMD_HIDE:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     Minimize();
                     return true;
                 default:
@@ -388,7 +388,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             }
             switch (command) {
                 case SBICMD_PAUSE:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
                         WM_COMMAND,
@@ -397,7 +397,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     );
                     return true;
                 case SBICMD_LOAD_GAME:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
                         WM_COMMAND,
@@ -406,7 +406,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     );
                     return true;
                 case SBICMD_SAVE_GAME:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
                         WM_COMMAND,
@@ -415,7 +415,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     );
                     return true;
                 case SBICMD_BOOTY_STATE:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
                         WM_COMMAND,
@@ -424,7 +424,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     );
                     return true;
                 case SBICMD_SETTINGS:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
                         WM_COMMAND,
@@ -433,14 +433,14 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     );
                     return true;
                 case SBICMD_QUIT:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
-                    if (g_gameReg->GetFrameGate() != false) {
-                        g_gameReg->Pause(g_gameReg->ToggleFrameGate(), true);
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+                    if (g_gameReg->IsPaused() != false) {
+                        g_gameReg->Pause(g_gameReg->TogglePause(), true);
                     }
                     (static_cast<CPlay*>(g_gameReg->m_curState))->OpenLevelOverlay(true);
                     return true;
                 case SBICMD_GAME_TAB:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     SetGameTabContent(GAME_TAB_MENU, false);
                     return true;
                 case SBICMD_DESTRUCT:
@@ -453,7 +453,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     if (m_gameplayControlsDisabled != false) {
                         break;
                     }
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     {
                         CPlay* playState = static_cast<CPlay*>(g_gameReg->m_curState);
                         if (m_destructWarningState == DESTRUCT_WARNING_INACTIVE) {
@@ -501,7 +501,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 case SBICMD_CURSOR_TARGET_FIRST + 0xc:
                 case SBICMD_CURSOR_TARGET_FIRST + 0xd:
                 case SBICMD_CURSOR_TARGET_FIRST + 0xe:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     SelectUnitAndCenterCamera(
                         IDX(command) - IDX(SBICMD_CURSOR_TARGET_FIRST),
                         false
@@ -522,7 +522,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 case SBICMD_STAT_TOGGLE_FIRST + 0xc:
                 case SBICMD_STAT_TOGGLE_FIRST + 0xd:
                 case SBICMD_STAT_TOGGLE_FIRST + 0xe:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     ToggleSideTab(IDX(command) - IDX(SBICMD_STAT_TOGGLE_FIRST));
                     return true;
                 default:
@@ -539,7 +539,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (command < SBICMD_MULTIPLAYER_HEAD_FIRST || command > SBICMD_MULTIPLAYER_HEAD_LAST) {
                 return false;
             }
-            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+            g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
             m_multiplayerPlayerIndex = IDX(command) - IDX(SBICMD_MULTIPLAYER_HEAD_FIRST);
             RemoveAllItems(false);
             RestoreAllItems();
@@ -592,10 +592,10 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             switch (command) {
                 case SBICMD_DIALOG_PRIMARY:
                     if (g_gameReg->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
-                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                        g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                         g_gameReg->FinalizeLevelAndShowResults();
                     } else if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                        g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                         PostMessageA(
                             g_gameReg->GetGameWindow()->GetHwnd(),
                             WM_COMMAND,
@@ -603,7 +603,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                             0
                         );
                     } else {
-                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                        g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                         (static_cast<CPlay*>(g_gameReg->m_curState))->CloseLevelOverlay(0);
                     }
                     break;
@@ -612,7 +612,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                         if (g_gameReg->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                             g_gameReg->UpdateStats();
                         }
-                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                        g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                         PostMessageA(
                             g_gameReg->GetGameWindow()->GetHwnd(),
                             WM_COMMAND,
@@ -620,7 +620,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                             0
                         );
                     } else {
-                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                        g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                         g_gameReg->FinalizeLevelAndShowResults();
                     }
                     break;
@@ -629,7 +629,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                         if (g_gameReg->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
                             g_gameReg->UpdateStats();
                         }
-                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                        g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                         PostMessageA(
                             g_gameReg->GetGameWindow()->GetHwnd(),
                             WM_COMMAND,
@@ -637,12 +637,12 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                             0
                         );
                     } else {
-                        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                        g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                         g_gameReg->FinalizeLevelAndShowResults();
                     }
                     break;
                 case SBICMD_DIALOG_NO:
-                    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     (static_cast<CPlay*>(g_gameReg->m_curState))->CloseLevelOverlay(0);
                     break;
                 default:
@@ -669,7 +669,7 @@ b32 CGruntzStatusBar::OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY) 
             if (m_gameplayControlsDisabled == false
                 && g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() != false
                 && command >= SBICMD_CURSOR_TARGET_FIRST && command <= SBICMD_CURSOR_TARGET_LAST) {
-                g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+                g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                 SelectUnitAndCenterCamera(IDX(command) - IDX(SBICMD_CURSOR_TARGET_FIRST), true);
                 return true;
             }
@@ -727,7 +727,7 @@ b32 CGruntzStatusBar::Update(unsigned long deltaMs) {
         if (m_destructWarningState != DESTRUCT_WARNING_INACTIVE
             && m_destructButtonLocked == false) {
             if (m_destructWarningSound == NULL) {
-                CSoundMgr* soundMgr = g_gameReg->World()->SoundRegistry();
+                CSoundMgr* soundMgr = g_gameReg->World()->GetSoundMgr();
                 CSound* cue = soundMgr->GetSound("GAME_DESTRUCT");
                 if (cue) {
                     SoundSample* sample = cue->GetSound();
@@ -1356,7 +1356,7 @@ b32 CGruntzStatusBar::AddGameTabItems() {
             break;
         }
         default: {
-            if (m_gameplayControlsDisabled != false && g_gameReg->GetFrameGate() != false) {
+            if (m_gameplayControlsDisabled != false && g_gameReg->IsPaused() != false) {
                 CSBI_MenuItem* resumeButton;
                 NEW_STATUS_BAR_ITEM(
                     resumeButton,
@@ -2244,7 +2244,7 @@ b32 CGruntzStatusBar::AddStatusBarSprite() {
     if (m_collapsedSpriteY > screenSize.cy - 9) {
         m_collapsedSpriteY = screenSize.cy - 0x22;
     }
-    m_collapsedSprite = m_world->ChildGroup()->CreateSprite(
+    m_collapsedSprite = m_world->GetDynamicMgr()->CreateSprite(
         0,
         m_collapsedSpriteX,
         m_collapsedSpriteY,
@@ -2271,7 +2271,7 @@ b32 CGruntzStatusBar::AddSideTab(i32 unitIndex, i32 sampleMode) {
         sideTab->SetEnabled(true);
         if (m_activeTab == TAB_STATZ) {
             m_statzTabArrows[unitIndex]->SetSampledDirection(m_position, true);
-            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_STATZTABTOGGLE");
+            g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_STATZTABTOGGLE");
         }
     }
     m_sideTabModes[unitIndex] = static_cast<StatusSampleMode>(sampleMode);
@@ -2286,7 +2286,7 @@ b32 CGruntzStatusBar::HideSideTab(i32 unitIndex) {
         sideTab->SetEnabled(false);
         if (m_activeTab == TAB_STATZ) {
             m_statzTabArrows[unitIndex]->SetUnsampledDirection(m_position, true);
-            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_STATZTABTOGGLE");
+            g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_STATZTABTOGGLE");
         }
     }
     m_sideTabModes[unitIndex] = STATUS_SAMPLE_NONE;
@@ -2358,7 +2358,7 @@ void CGruntzStatusBar::UpdateOvens() {
             if (frameIndex >= GRUNT_OVEN_FRAME_READY) {
                 m_gruntOvenSlots[i].m_state = GRUNT_OVEN_READY;
                 frameIndex = GRUNT_OVEN_FRAME_READY;
-                g_gameReg->World()->SoundRegistry()->PlaySound("GAME_COOKINGCOMPLETE");
+                g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_COOKINGCOMPLETE");
             }
             if (frameIndex != m_gruntOvenSlots[i].m_frameIndex) {
                 m_gruntOvenSlots[i].m_frameIndex = frameIndex;
@@ -3690,7 +3690,7 @@ b32 CFlyingWarpStone::Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 frag
     m_xDirection = deltaX / dist;
     m_yDirection = deltaY / dist;
 
-    g_gameReg->World()->SoundRegistry()->PlaySound("GAME_WARPSTONEFLY");
+    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_WARPSTONEFLY");
 
     m_currentX = srcX;
     m_currentY = srcY;
@@ -3792,7 +3792,7 @@ b32 CFlyingWarpStone::Update(unsigned long dt) {
 RVA(0x0010a2f0, 0x35)
 b32 CFlyingWarpStone::Draw() {
     m_frameImage->RenderFrame(
-        g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer(),
+        g_gameReg->World()->GetPageMgr()->GetBackPage(),
         static_cast<i32>(m_currentX),
         static_cast<i32>(m_currentY),
         0
@@ -4184,7 +4184,7 @@ b32 CGruntzStatusBar::GrabToolChip(i32 row) {
         && m_resourceChips[RESOURCE_TOOLZ][row].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
                 ->SelectCursor(m_resourceChips[RESOURCE_TOOLZ][row].m_frameIndex)) {
-            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+            g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
             m_selectedResourceRow = static_cast<ResourceSlotRow>(row);
             m_resourceChips[RESOURCE_TOOLZ][row].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();
@@ -4200,7 +4200,7 @@ b32 CGruntzStatusBar::GrabToyChip(i32 row) {
         && m_resourceChips[RESOURCE_TOYZ][row].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
                 ->SelectCursor(m_resourceChips[RESOURCE_TOYZ][row].m_frameIndex)) {
-            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+            g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
             m_selectedResourceRow = static_cast<ResourceSlotRow>(row);
             m_resourceChips[RESOURCE_TOYZ][row].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();
@@ -4216,7 +4216,7 @@ b32 CGruntzStatusBar::GrabBrickChip(i32 row) {
         && m_resourceChips[RESOURCE_BRICKZ][row].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
                 ->SelectCursor(m_resourceChips[RESOURCE_BRICKZ][row].m_frameIndex)) {
-            g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1");
+            g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
             m_selectedResourceRow = static_cast<ResourceSlotRow>(row);
             m_resourceChips[RESOURCE_BRICKZ][row].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();

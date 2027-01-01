@@ -246,7 +246,7 @@ b32 CGrunt::ApplyCombatHitEffects(
             i32 health = enemy->GetHealth() + 25;
             enemy->SetHealth(min(health, HEALTH_FULL));
 
-            m_ownerLogicRecord->GetWorld()->SoundRegistry()->PlaySound("GAME_CONVERSIONHIT");
+            m_ownerLogicRecord->GetWorld()->GetSoundMgr()->PlaySound("GAME_CONVERSIONHIT");
             return false;
         }
     }
@@ -291,210 +291,203 @@ b32 CGrunt::ApplyCombatHitEffects(
     if (::PtInRect(g_gameReg->GetViewBounds(), screenX, screenY)) {
         CSound* cue;
         if (attackerPowerupType == GRUNT_DEATHTOUCH) {
-            cue = g_gameReg->World()->SoundRegistry()->GetSound("GAME_DEATHTOUCHHIT");
+            cue = g_gameReg->World()->GetSoundMgr()->GetSound("GAME_DEATHTOUCHHIT");
         } else if (attackKind == PICKUP_NERFGUN || attackKind == PICKUP_GLOVEZ
                    || attackKind == PICKUP_WINGZ) {
             if (m_activePickupType == PICKUP_GRAVITYBOOTZ) {
-                cue =
-                    g_gameReg->World()->SoundRegistry()->GetSound("GRUNTZ_NORMALGRUNT_BLOCKBODY2");
+                cue = g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_BLOCKBODY2");
             } else {
-                cue = g_gameReg->World()->SoundRegistry()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM2");
+                cue = g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM2");
             }
         } else if (m_activePickupType == PICKUP_GUNHAT) {
             if (attackKind == PICKUP_GAUNTLETZ || attackKind == PICKUP_SHOVEL
                 || attackKind == PICKUP_SPRING || attackKind == PICKUP_CLUB) {
-                cue = g_gameReg->World()->SoundRegistry()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM4");
+                cue = g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM4");
             } else {
-                cue = g_gameReg->World()->SoundRegistry()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM3");
+                cue = g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM3");
             }
         } else if (m_activePickupType == PICKUP_SHIELD) {
-            cue = g_gameReg->World()->SoundRegistry()->GetSound("GRUNTZ_NORMALGRUNT_BLOCKMETAL1");
+            cue = g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_BLOCKMETAL1");
         } else if (m_activePickupType == PICKUP_SPRING) {
             if (struckPose == IDX(GRUNT_STRUCK2)) {
-                cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                     "GRUNTZ_SPRINGGRUNT_SPRINGGRUNTS2S1"
                 );
             } else {
-                cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                     "GRUNTZ_SPRINGGRUNT_SPRINGGRUNTS1S1"
                 );
             }
         } else if (m_activePickupType == PICKUP_TOOB && m_toobWaterMode != false) {
-            cue = g_gameReg->World()->SoundRegistry()->GetSound("GRUNTZ_TOOBGRUNT_TOOBZGRUNTUI1B");
+            cue = g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_TOOBGRUNT_TOOBZGRUNTUI1B");
         } else {
             switch (attackKind) {
                 case PICKUP_NONE:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTMM1"
                         );
                     }
                     break;
                 case PICKUP_BOOMERANG:
-                    cue = g_gameReg->World()->SoundRegistry()->GetSound(
-                        "GRUNTZ_NORMALGRUNT_IMPACTMM1"
-                    );
+                    cue =
+                        g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM1");
                     break;
                 case PICKUP_BRICK:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTMM4"
                         );
                     }
                     break;
                 case PICKUP_CLUB:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTMM4"
                         );
                     }
                     break;
                 case PICKUP_GAUNTLETZ:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTMM3"
                         );
                     }
                     break;
                 case PICKUP_GOOBER:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTWM1"
                         );
                     }
                     break;
                 case PICKUP_GRAVITYBOOTZ:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY1"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTMM1"
                         );
                     }
                     break;
                 case PICKUP_GUNHAT:
-                    cue = g_gameReg->World()->SoundRegistry()->GetSound(
-                        "GRUNTZ_NORMALGRUNT_IMPACTWM2"
-                    );
+                    cue =
+                        g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTWM2");
                     break;
                 case PICKUP_ROCK:
-                    cue = g_gameReg->World()->SoundRegistry()->GetSound(
-                        "GRUNTZ_NORMALGRUNT_IMPACTMM2"
-                    );
+                    cue =
+                        g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM2");
                     break;
                 case PICKUP_SHIELD:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY1"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTMM4"
                         );
                     }
                     break;
                 case PICKUP_SHOVEL:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKMETAL1"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTMM4"
                         );
                     }
                     break;
                 case PICKUP_SPRING:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTWM3"
                         );
                     }
                     break;
                 case PICKUP_SPY:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTMM1"
                         );
                     }
                     break;
                 case PICKUP_SWORD:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTMM3"
                         );
                     }
                     break;
                 case PICKUP_TOOB:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTMM1"
                         );
                     }
                     break;
                 case PICKUP_WAND:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
                         );
                     } else {
-                        cue = g_gameReg->World()->SoundRegistry()->GetSound(
+                        cue = g_gameReg->World()->GetSoundMgr()->GetSound(
                             "GRUNTZ_NORMALGRUNT_IMPACTMM1"
                         );
                     }
                     break;
                 case PICKUP_WARPSTONE:
-                    cue = g_gameReg->World()->SoundRegistry()->GetSound(
-                        "GRUNTZ_NORMALGRUNT_IMPACTWM2"
-                    );
+                    cue =
+                        g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTWM2");
                     break;
                 case PICKUP_WELDER:
-                    cue = g_gameReg->World()->SoundRegistry()->GetSound(
-                        "GRUNTZ_NORMALGRUNT_IMPACTWM2"
-                    );
+                    cue =
+                        g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTWM2");
                     break;
                 default:
-                    cue = g_gameReg->World()->SoundRegistry()->GetSound(
-                        "GRUNTZ_NORMALGRUNT_IMPACTMM3"
-                    );
+                    cue =
+                        g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM3");
                     break;
             }
         }

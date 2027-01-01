@@ -19,7 +19,8 @@
         g_serialCounter++;                                                                         \
         i32 id;                                                                                    \
         (ar)->Read(&id, sizeof(id));                                                               \
-        (field) = LookupSpriteObjectById((world)->ChildGroup()->m_registeredGameObjectsById, id);  \
+        (field) =                                                                                  \
+            LookupSpriteObjectById((world)->GetDynamicMgr()->m_registeredGameObjectsById, id);     \
         if ((field) == NULL && id != 0) {                                                          \
             return false;                                                                          \
         }                                                                                          \

@@ -15,9 +15,9 @@ public:
     virtual CGameWnd* OnCreateGameWindow() OVERRIDE;
 
     virtual b32 Init(
-        HINSTANCE hInstance,
-        char* szWindowName,
-        char* szGameIdentifier,
+        HANDLE hInstance,
+        const char* szWindowName,
+        const char* szGameIdentifier,
         char* szCmdLine,
         i32 windowClassFlags,
         i32 windowWidth,

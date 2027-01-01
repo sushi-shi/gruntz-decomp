@@ -38,7 +38,7 @@ void CSprite::SetImageSetByName(const char* name) {
 
 RVA(0x001505b0, 0x5e)
 b32 CSprite::SetAnimationByName(const char* name, b32 advanceImmediately) {
-    CAni* animation = MapFind<CAni>(GetWorld()->GetAnimationRegistry()->m_animations, name);
+    CAni* animation = MapFind<CAni>(GetWorld()->GetAniMgr()->m_animations, name);
     if (!animation) {
         return false;
     }
@@ -51,7 +51,7 @@ b32 CSprite::SetAnimationByName(const char* name, b32 advanceImmediately) {
 
 RVA(0x00150610, 0x41)
 b32 CSprite::SetSoundCueByName(const char* name) {
-    CSound* cue = GetWorld()->SoundRegistry()->GetSound(name);
+    CSound* cue = GetWorld()->GetSoundMgr()->GetSound(name);
     if (cue == NULL) {
         return false;
     }
@@ -135,7 +135,7 @@ b32 CSprite::IntersectsViewport() {
         }
         return top <= r->bottom;
     } else {
-        CDDrawFrontSurface* g = GetWorld()->GetDisplayBuffers()->GetFrontSurface();
+        CDDrawFrontSurface* g = GetWorld()->GetPageMgr()->GetFrontPage();
 
         i32 gw = g->GetWidth();
         i32 gh = g->GetHeight();
@@ -196,7 +196,7 @@ b32 CSprite::WriteSpriteState(CArchiver* ar) {
     ar->Write(tmp, SERIAL_NAME_LEN);
 
     memset(tmp, 0, SERIAL_NAME_LEN);
-    strcpy(tmp, GetWorld()->SoundRegistry()->FindCueKey(m_soundCue));
+    strcpy(tmp, GetWorld()->GetSoundMgr()->FindSoundKey(m_soundCue));
     ar->Write(tmp, SERIAL_NAME_LEN);
     return true;
 }
@@ -224,7 +224,7 @@ b32 CSprite::ReadSpriteState(CArchiver* ar) {
     m_soundCue = NULL;
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-        m_soundCue = GetWorld()->SoundRegistry()->GetSound(name);
+        m_soundCue = GetWorld()->GetSoundMgr()->GetSound(name);
     }
     return true;
 }

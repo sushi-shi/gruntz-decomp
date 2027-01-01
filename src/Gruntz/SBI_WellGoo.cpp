@@ -52,7 +52,7 @@ b32 CSBI_WellGoo::Init(
         return false;
     }
     m_fillSurface =
-        g_gameReg->World()->GetDeviceManager()->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, -1);
+        g_gameReg->World()->GetDirectDrawMgr()->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, -1);
     if (m_fillSurface == NULL) {
         return false;
     }
@@ -109,7 +109,7 @@ b32 CSBI_WellGoo::Draw() {
         return true;
     }
 
-    CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* target = g_gameReg->World()->GetPageMgr()->GetBackPage();
     m_bottomImage->RenderFrame(target, m_centerX, m_rect.bottom + 3, 0);
 
     double fillHeight =
@@ -164,7 +164,7 @@ b32 CSBI_WellGoo::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             return true;
         case SERIAL_POSTLOAD: {
             m_fillSurface = g_gameReg->World()
-                                ->GetDeviceManager()
+                                ->GetDirectDrawMgr()
                                 ->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, -1);
             if (m_fillSurface == NULL) {
                 return false;

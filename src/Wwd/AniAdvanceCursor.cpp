@@ -46,7 +46,7 @@ void CAniAdvanceCursor::BindSprite(CSprite* sprite) {
 }
 
 RVA(0x0015c2c0, 0xc)
-void CAniAdvanceCursor::Unload() {
+void CAniAdvanceCursor::Term() {
     m_sprite = NULL;
     m_animation = NULL;
     m_currentRecord = NULL;
@@ -334,7 +334,7 @@ b32 CAniAdvanceCursor::Serialize(CArchiver* ar) {
     char animationKey[SERIAL_NAME_LEN];
     memset(animationKey, 0, sizeof(animationKey));
     if (m_animation != NULL) {
-        strcpy(animationKey, GetWorld()->GetAnimationRegistry()->FindAnimationKey(m_animation));
+        strcpy(animationKey, GetWorld()->GetAniMgr()->FindAnimationKey(m_animation));
     }
     ar->Write(animationKey, SERIAL_NAME_LEN);
     return true;
@@ -359,7 +359,7 @@ b32 CAniAdvanceCursor::Deserialize(CArchiver* ar) {
     if (strlen(animationKey) == 0) {
         m_animation = NULL;
     } else {
-        m_animation = MapFind<CAni>(GetWorld()->GetAnimationRegistry()->m_animations, animationKey);
+        m_animation = MapFind<CAni>(GetWorld()->GetAniMgr()->m_animations, animationKey);
     }
     if (m_animation != NULL) {
         m_currentRecord = m_animation->RecordAt(m_recordIndex);

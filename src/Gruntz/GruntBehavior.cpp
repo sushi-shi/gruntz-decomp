@@ -302,8 +302,10 @@ void CGrunt::StepBehavior(char*) {
         i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
         i32 objectId = grid->ObjectIdAt(tileX, tileY);
         if (objectId != 0) {
-            CDynamic* object =
-                LookupObjectById(reg->World()->ChildGroup()->m_registeredGameObjectsById, objectId);
+            CDynamic* object = LookupObjectById(
+                reg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
+                objectId
+            );
             if (object == NULL) {
                 g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
             } else {
@@ -1401,7 +1403,7 @@ i32 CGrunt::Attack() {
             case GRUNT_ROCK:
             case GRUNT_WELDER:
             case GRUNT_WINGZ: {
-                CSprite* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+                CSprite* sprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                     0,
                     m_object->m_screenX,
                     m_object->m_screenY,
@@ -1427,7 +1429,7 @@ i32 CGrunt::Attack() {
                 break;
             }
             case GRUNT_BOOMERANG: {
-                CSprite* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+                CSprite* sprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                     0,
                     m_object->m_screenX,
                     m_object->m_screenY,
@@ -1455,7 +1457,7 @@ i32 CGrunt::Attack() {
             case GRUNT_TIMEBOMB: {
                 Coord pos;
                 EntranceTileOffset(&pos);
-                CDynamic* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+                CDynamic* sprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                     0,
                     pos.m_x,
                     pos.m_y,
@@ -2361,7 +2363,7 @@ i32 CGrunt::FinishToobMoveAnimation() {
     i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY);
     if (objectId != 0) {
         CDynamic* object = LookupObjectById(
-            g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+            g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
             objectId
         );
         if (object == NULL) {

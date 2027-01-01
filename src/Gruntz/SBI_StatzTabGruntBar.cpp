@@ -120,7 +120,7 @@ b32 CSBI_StatzTabGruntBar::Update(unsigned long) {
 
 RVA(0x000ea4e0, 0x172)
 b32 CSBI_StatzTabGruntBar::Draw() {
-    CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* target = g_gameReg->World()->GetPageMgr()->GetBackPage();
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
         m_healthBackgroundImage->RenderFrame(

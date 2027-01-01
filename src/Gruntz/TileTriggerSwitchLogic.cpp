@@ -189,7 +189,7 @@ b32 CTileTriggerLogic::Toggle() {
         );
         if (PtInRect(g_gameReg->GetViewBounds(), pt) && kind != TILEKIND_REDPYRAMID_UP
             && kind != TILEKIND_REDPYRAMID_DOWN) {
-            CDynamic* object = world->ChildGroup()->CreateSprite(
+            CDynamic* object = world->GetDynamicMgr()->CreateSprite(
                 0,
                 pt.x,
                 pt.y,
@@ -262,7 +262,7 @@ b32 CTileTriggerLogic::Toggle() {
                             (gy << TILE_SHIFT_PX) + TILE_HALF_PX
                         );
                         if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
-                            CDynamic* object = world->ChildGroup()->CreateSprite(
+                            CDynamic* object = world->GetDynamicMgr()->CreateSprite(
                                 0,
                                 pt.x,
                                 pt.y,
@@ -579,7 +579,7 @@ b32 CGiantRockLogic::Destroy() {
             i32 x = ((col + m_tileX) << TILE_SHIFT_PX) - TILE_HALF_PX;
             i32 y = ((row + m_tileY) << TILE_SHIFT_PX) - TILE_HALF_PX;
             if (visible) {
-                CreateParticlez(world->ChildGroup(), x, y, "LEVEL_ROCKBREAK", "LEVEL_ROCKBREAK");
+                CreateParticlez(world->GetDynamicMgr(), x, y, "LEVEL_ROCKBREAK", "LEVEL_ROCKBREAK");
             }
         }
     }
@@ -589,7 +589,7 @@ b32 CGiantRockLogic::Destroy() {
         ->AddInGameIcon(m_pickupType, x, y, static_cast<i32>(m_dutyOffSpan), 1, 0);
 
     if (m_textId != 0) {
-        CDynamic* text = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CDynamic* text = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
             0,
             x,
             y,
@@ -635,7 +635,7 @@ b32 CCoveredPowerupLogic::Destroy(i32 tileKind) {
     g_gameReg->GetGruntMgr()
         ->AddInGameIcon(GetPickupType(), px, py, GetPickupFaceDirection(), 1, 0);
     if (GetTextId() != 0) {
-        CDynamic* rec = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CDynamic* rec = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
             0,
             px,
             py,
@@ -762,7 +762,7 @@ b32 CCheckpointTriggerSwitchLogic::Init(
     }
     DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, tileX, tileY)
     if (requiredPickupType != IDX(PICKUP_NONE)) {
-        CSprite* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* spr = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
             0,
             px,
             py,
@@ -1026,7 +1026,7 @@ b32 CBrickzLogic::Destroy(CGrunt* grunt) {
 
     DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, m_tileX, m_tileY)
     if (::PtInRect(g_gameReg->GetViewBounds(), px, py)) {
-        CSprite* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* spr = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
             0,
             px,
             py,

@@ -97,7 +97,7 @@ b32 CSaveMgr::Save(char* savePath, i32 messageId) {
     Decode();
     if (savePath != NULL) {
         CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-        g_gameReg->World()->GetDisplayBuffers()->CopyFrontToOverlay();
+        g_gameReg->World()->GetPageMgr()->CopyFrontToOverlay();
         state->DrawSaveMessage(messageId);
         if (!Archive_Save(g_gameReg, savePath)) {
             return false;

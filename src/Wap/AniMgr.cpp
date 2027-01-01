@@ -14,12 +14,12 @@
 #include <string.h>
 
 RVA(0x00152640, 0x6)
-b32 CAniMgr::IsReady() {
+b32 CAniMgr::Init() {
     return true;
 }
 
 RVA(0x00152650, 0x5)
-void CAniMgr::Unload() {
+void CAniMgr::Term() {
     ClearAnimations();
 }
 
@@ -83,7 +83,7 @@ CAni* CAniMgr::LoadAnimationFromSource(const char* key, CRezItm* source) {
     if (animation == NULL) {
         return NULL;
     }
-    if (!animation->LoadResource(GetWorld()->SoundRegistry(), source, 0)) {
+    if (!animation->LoadResource(GetWorld()->GetSoundMgr(), source, 0)) {
         delete animation;
         return NULL;
     }
@@ -99,7 +99,7 @@ CAni* CAniMgr::LoadAnimationFromFile(const char* key, const char* path) {
     if (animation == NULL) {
         return NULL;
     }
-    if (!animation->LoadFile(GetWorld()->SoundRegistry(), path, 0)) {
+    if (!animation->LoadFile(GetWorld()->GetSoundMgr(), path, 0)) {
         delete animation;
         return NULL;
     }

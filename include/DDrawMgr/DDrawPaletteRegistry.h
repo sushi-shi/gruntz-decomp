@@ -15,8 +15,8 @@ class CDDrawPaletteRegistry : public CWapObj {
 public:
     CDDrawPaletteRegistry(CWap* owner);
     virtual i32 IsValid() OVERRIDE;
-    virtual i32 IsReady() OVERRIDE;
-    virtual void Unload() OVERRIDE;
+    virtual i32 Init() OVERRIDE;
+    virtual void Term() OVERRIDE;
 
     virtual unsigned long GetType() OVERRIDE;
     virtual CDDrawPaletteResource* LoadPalette(CRezItm* src, const char* key, i32 flags);

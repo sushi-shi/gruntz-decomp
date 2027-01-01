@@ -44,7 +44,7 @@ public:
         }
         return false;
     }
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     RVA(0x001611b0, 0x6)
     virtual unsigned long GetType() OVERRIDE {
         return CLASSID_GAMELEVEL;
@@ -109,12 +109,12 @@ public:
                                                           : NULL;
     }
 
-    void VisitVisible(CVirtPage* target, CDynamicMgr* objects);
-    void NotifyAllPlanes();
+    void Draw(CVirtPage* target, CDynamicMgr* objects);
+    void ResolveColorKeys();
     b32 ValidateAllPlanes(char* errorText);
 
     void SetSpatialDefaults();
-    void MainPlaneNotify();
+    void UpdateActiveRegionSizes();
     i32 ActivateObjects();
     i32 DeactivateObjects();
 
@@ -158,7 +158,7 @@ public:
         return image->GetCollisionAt(0, 0);
     }
 
-    TileCollisionKind AxisProbe(i32 x, i32 y);
+    TileCollisionKind GetTileAttribute(i32 x, i32 y);
 
     CTileImageSet* TileImageAt(i32 handle) const {
         return static_cast<CTileImageSet*>(
@@ -280,11 +280,11 @@ public:
 
 RVA(0x001611e0, 0x82)
 inline CWorldMgr::~CWorldMgr() {
-    Unload();
+    Term();
 }
 
 RVA(0x00161270, 0xb2)
-inline TileCollisionKind CWorldMgr::AxisProbe(i32 x, i32 y) {
+inline TileCollisionKind CWorldMgr::GetTileAttribute(i32 x, i32 y) {
     CLAMP_PIXEL_TO_PLANE(x, y, m_mainPlane);
     CPlane* plane = m_mainPlane;
     i32 tileX = x >> plane->m_shiftX;

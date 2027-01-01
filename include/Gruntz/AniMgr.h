@@ -15,8 +15,8 @@ public:
     CAniMgr(CWap* owner);
 
     virtual b32 IsValid() OVERRIDE;
-    virtual b32 IsReady() OVERRIDE;
-    virtual void Unload() OVERRIDE;
+    virtual b32 Init() OVERRIDE;
+    virtual void Term() OVERRIDE;
 
     RVA(0x0006b2a0, 0x23)
     CAni* GetAni(const char* key) {

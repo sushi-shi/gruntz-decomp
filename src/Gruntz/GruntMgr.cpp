@@ -202,7 +202,7 @@ i32 CGruntMgr::AddGrunt(
         }
 
         CSprite* sprite =
-            m_world->ChildGroup()
+            m_world->GetDynamicMgr()
                 ->CreateSprite(0, x, y, z, "Grunt", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
         if (sprite == NULL) {
             goto fail;
@@ -308,7 +308,7 @@ i32 CGruntMgr::AddGrunt(
 
             if (mode == GRUNT_ENTRANCE_WORMHOLE) {
                 CSprite* hole =
-                    m_world->ChildGroup()
+                    m_world->GetDynamicMgr()
                         ->CreateSprite(0, x, y, 0, "Wormhole", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
                 if (hole == NULL) {
                     logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
@@ -506,7 +506,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
     }
 
     CWorldMgr* level = m_world->GetLevel();
-    TileCollisionKind tag = level->AxisProbe(x, y);
+    TileCollisionKind tag = level->GetTileAttribute(x, y);
 
     CTileTriggerSwitchLogic* sw;
     POSITION pos;
@@ -594,7 +594,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                 return false;
             }
             g_gameReg->GetStatsMgr()->RecordSecretFound();
-            m_world->SoundRegistry()->PlaySound("GAME_SECRETSWITCH");
+            m_world->GetSoundMgr()->PlaySound("GAME_SECRETSWITCH");
             if (g != NULL) {
                 i32 cueX = g->GetSpriteObject()->m_screenX;
                 i32 cueY = g->GetSpriteObject()->m_screenY;
@@ -906,7 +906,7 @@ RVA(0x0006d300, 0x5db)
 b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     CWorldMgr* view = m_world->GetLevel();
-    TileCollisionKind kind = view->AxisProbe(sx, sy);
+    TileCollisionKind kind = view->GetTileAttribute(sx, sy);
     switch (kind) {
         case TILEKIND_TIME_SWITCH_UP: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
@@ -1396,7 +1396,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
 
         if (m_rollingballWanted) {
             if (!m_rollingballLoop) {
-                CSound* out = g_gameReg->World()->SoundRegistry()->GetSound("LEVEL_ROLLINGBALL");
+                CSound* out = g_gameReg->World()->GetSoundMgr()->GetSound("LEVEL_ROLLINGBALL");
                 if (out && out->GetSound()) {
                     m_rollingballLoop =
                         static_cast<CDirectSoundBuffer*>(out->GetSound()->AcquireInstance());
@@ -1412,7 +1412,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
 
         if (m_teleportWanted) {
             if (!m_teleportLoop) {
-                CSound* out = g_gameReg->World()->SoundRegistry()->GetSound("GAME_TELEPORTLOOP");
+                CSound* out = g_gameReg->World()->GetSoundMgr()->GetSound("GAME_TELEPORTLOOP");
                 if (out && out->GetSound()) {
                     m_teleportLoop =
                         static_cast<CDirectSoundBuffer*>(out->GetSound()->AcquireInstance());
@@ -1496,7 +1496,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                             && !slot->IsEliminated()) {
                             slot->SetEliminated(true);
                             CDynamic* out = LookupObjectById(
-                                g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                                g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
                                 slot->GetWarlordObjectId()
                             );
                             if (out) {
@@ -1516,7 +1516,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                         if (lastSlot && lastSlot->HasJoinedRound() && !lastSlot->HasDropped()
                             && !lastSlot->IsEliminated()) {
                             CDynamic* out = LookupObjectById(
-                                g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                                g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
                                 lastSlot->GetWarlordObjectId()
                             );
                             if (out) {
@@ -1972,7 +1972,7 @@ i32 CGruntMgr::GruntUsingItem(
                 POINT pt;
                 SET_POINT_COMPONENTS(pt, px, py);
                 if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
-                    CreateParticlez(m_world->ChildGroup(), px, py, "LEVEL_DIRT", "GAME_DIRT");
+                    CreateParticlez(m_world->GetDynamicMgr(), px, py, "LEVEL_DIRT", "GAME_DIRT");
                 }
                 return 1;
             }
@@ -2014,12 +2014,12 @@ i32 CGruntMgr::GruntUsingItem(
                         case TILEKIND_GAUNTLET_ROCK_A:
                         case TILEKIND_GAUNTLET_ROCK_B:
                         case TILEKIND_GIANT_ROCK:
-                            m_world->SoundRegistry()->PlaySound("LEVEL_GAUNTLETROCK1");
+                            m_world->GetSoundMgr()->PlaySound("LEVEL_GAUNTLETROCK1");
                             return 1;
                         case TILEKIND_GAUNTLET_BRICK_A:
                         case TILEKIND_GAUNTLET_BRICK_B:
                         case TILEKIND_GAUNTLET_BRICK_C:
-                            m_world->SoundRegistry()->PlaySound("GAME_GAUNTLETBRICK1");
+                            m_world->GetSoundMgr()->PlaySound("GAME_GAUNTLETBRICK1");
                             return 1;
                     }
                     return 0;
@@ -2075,7 +2075,7 @@ i32 CGruntMgr::GruntUsingItem(
                 POINT pt;
                 SET_POINT_COMPONENTS(pt, px, py);
                 if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
-                    CSprite* particle = m_world->ChildGroup()->CreateSprite(
+                    CSprite* particle = m_world->GetDynamicMgr()->CreateSprite(
                         0,
                         px,
                         py,
@@ -2086,7 +2086,7 @@ i32 CGruntMgr::GruntUsingItem(
                     if (particle != NULL) {
                         particle->SetImageSetByName("LEVEL_ROCKBREAK");
                         particle->SetAnimationByName("LEVEL_ROCKBREAK", 0);
-                        m_world->SoundRegistry()->PlaySound("LEVEL_ROCKBREAK");
+                        m_world->GetSoundMgr()->PlaySound("LEVEL_ROCKBREAK");
                     }
                 }
             }
@@ -2140,7 +2140,7 @@ i32 CGruntMgr::GruntUsingItem(
                     if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
                         && playerIndex == g_curPlayer) {
                         CreateLightFx(
-                            m_world->ChildGroup(),
+                            m_world->GetDynamicMgr(),
                             TileCenterPixel(x),
                             TileCenterPixel(y),
                             SORTKEY_OVERLAY,
@@ -2154,7 +2154,7 @@ i32 CGruntMgr::GruntUsingItem(
                     i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupObjectById(
-                            g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                            g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
                             objectId
                         );
                         if (mapped == NULL) {
@@ -2167,7 +2167,7 @@ i32 CGruntMgr::GruntUsingItem(
                                 icon->SetColor();
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
-                                        m_world->ChildGroup(),
+                                        m_world->GetDynamicMgr(),
                                         TileCenterPixel(x),
                                         TileCenterPixel(y),
                                         SORTKEY_OVERLAY,
@@ -2176,7 +2176,7 @@ i32 CGruntMgr::GruntUsingItem(
                                         2,
                                         true
                                     );
-                                    CSprite* peek = m_world->ChildGroup()->CreateSprite(
+                                    CSprite* peek = m_world->GetDynamicMgr()->CreateSprite(
                                         0,
                                         TileCenterPixel(x),
                                         TileCenterPixel(y),
@@ -2196,7 +2196,7 @@ i32 CGruntMgr::GruntUsingItem(
                     if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
                         && playerIndex == g_curPlayer) {
                         CreateLightFx(
-                            m_world->ChildGroup(),
+                            m_world->GetDynamicMgr(),
                             TileCenterPixel(x),
                             TileCenterPixel(y),
                             SORTKEY_OVERLAY,
@@ -2210,7 +2210,7 @@ i32 CGruntMgr::GruntUsingItem(
                     objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupObjectById(
-                            g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                            g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
                             objectId
                         );
                         if (mapped == NULL) {
@@ -2223,7 +2223,7 @@ i32 CGruntMgr::GruntUsingItem(
                                 icon->SetColor();
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
-                                        m_world->ChildGroup(),
+                                        m_world->GetDynamicMgr(),
                                         TileCenterPixel(x),
                                         TileCenterPixel(y),
                                         SORTKEY_OVERLAY,
@@ -2232,7 +2232,7 @@ i32 CGruntMgr::GruntUsingItem(
                                         2,
                                         true
                                     );
-                                    CSprite* peek = m_world->ChildGroup()->CreateSprite(
+                                    CSprite* peek = m_world->GetDynamicMgr()->CreateSprite(
                                         0,
                                         TileCenterPixel(x),
                                         TileCenterPixel(y),
@@ -2255,7 +2255,7 @@ i32 CGruntMgr::GruntUsingItem(
                     if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
                         && playerIndex == g_curPlayer) {
                         CreateLightFx(
-                            m_world->ChildGroup(),
+                            m_world->GetDynamicMgr(),
                             TileCenterPixel(x),
                             TileCenterPixel(y),
                             SORTKEY_GRUNT_HUD,
@@ -2269,7 +2269,7 @@ i32 CGruntMgr::GruntUsingItem(
                     i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupObjectById(
-                            g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                            g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
                             objectId
                         );
                         if (mapped == NULL) {
@@ -2282,7 +2282,7 @@ i32 CGruntMgr::GruntUsingItem(
                                 icon->SetColor();
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
-                                        m_world->ChildGroup(),
+                                        m_world->GetDynamicMgr(),
                                         TileCenterPixel(x),
                                         TileCenterPixel(y),
                                         SORTKEY_OVERLAY,
@@ -2291,7 +2291,7 @@ i32 CGruntMgr::GruntUsingItem(
                                         2,
                                         true
                                     );
-                                    CSprite* peek = m_world->ChildGroup()->CreateSprite(
+                                    CSprite* peek = m_world->GetDynamicMgr()->CreateSprite(
                                         0,
                                         TileCenterPixel(x),
                                         TileCenterPixel(y),
@@ -2311,7 +2311,7 @@ i32 CGruntMgr::GruntUsingItem(
                     if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
                         && playerIndex == g_curPlayer) {
                         CreateLightFx(
-                            m_world->ChildGroup(),
+                            m_world->GetDynamicMgr(),
                             TileCenterPixel(x),
                             TileCenterPixel(y),
                             SORTKEY_OVERLAY,
@@ -2325,7 +2325,7 @@ i32 CGruntMgr::GruntUsingItem(
                     objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupObjectById(
-                            g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                            g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
                             objectId
                         );
                         if (mapped == NULL) {
@@ -2338,7 +2338,7 @@ i32 CGruntMgr::GruntUsingItem(
                                 icon->SetColor();
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
-                                        m_world->ChildGroup(),
+                                        m_world->GetDynamicMgr(),
                                         TileCenterPixel(x),
                                         TileCenterPixel(y),
                                         SORTKEY_OVERLAY,
@@ -2347,7 +2347,7 @@ i32 CGruntMgr::GruntUsingItem(
                                         2,
                                         true
                                     );
-                                    CSprite* peek = m_world->ChildGroup()->CreateSprite(
+                                    CSprite* peek = m_world->GetDynamicMgr()->CreateSprite(
                                         0,
                                         TileCenterPixel(x),
                                         TileCenterPixel(y),
@@ -2426,7 +2426,7 @@ i32 CGruntMgr::GruntUsingItem(
             i32 waterX = sprite->m_screenX;
             i32 waterY = sprite->m_screenY;
             if (::PtInRect(g_gameReg->GetViewBounds(), waterX, waterY)) {
-                CSprite* splash = m_world->ChildGroup()->CreateSprite(
+                CSprite* splash = m_world->GetDynamicMgr()->CreateSprite(
                     0,
                     waterX,
                     waterY,
@@ -2437,7 +2437,7 @@ i32 CGruntMgr::GruntUsingItem(
                 if (splash != NULL) {
                     splash->SetImageSetByName("GAME_WATER");
                     splash->SetAnimationByName("GAME_WATER", 0);
-                    m_world->SoundRegistry()->PlaySound("GAME_WATERSPLASH");
+                    m_world->GetSoundMgr()->PlaySound("GAME_WATERSPLASH");
                 }
             }
             return 1;
@@ -2742,7 +2742,7 @@ b32 CGruntMgr::AddCameraSprite() {
             break;
     }
 
-    CDynamicMgr* children = m_world->ChildGroup();
+    CDynamicMgr* children = m_world->GetDynamicMgr();
     CSprite* spr =
         children
             ->CreateSprite(0, x, y, SORTKEY_OVERLAY, "DoNothing", IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
@@ -2924,7 +2924,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 i32 occupantId = grid->ObjectIdAt(tx, ty);
                 if (occupantId != 0) {
                     CDynamic* occupant = LookupObjectById(
-                        g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                        g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
                         occupantId
                     );
                     if (occupant != NULL) {
@@ -3066,7 +3066,7 @@ b32 CGruntMgr::OnAction(
                 return true;
             }
             CreateLightFx(
-                m_world->ChildGroup(),
+                m_world->GetDynamicMgr(),
                 targetX,
                 targetY,
                 SORTKEY_OVERLAY,
@@ -3099,7 +3099,7 @@ b32 CGruntMgr::OnAction(
                 return true;
             }
             CreateLightFx(
-                m_world->ChildGroup(),
+                m_world->GetDynamicMgr(),
                 targetX,
                 targetY,
                 SORTKEY_OVERLAY,
@@ -3135,7 +3135,7 @@ b32 CGruntMgr::OnAction(
                 return true;
             }
             CreateLightFx(
-                m_world->ChildGroup(),
+                m_world->GetDynamicMgr(),
                 targetX,
                 targetY,
                 SORTKEY_OVERLAY,
@@ -3374,7 +3374,7 @@ b32 CGruntMgr::AddGruntPuddle(
     b32 animatePlacement,
     i32 gaugePoints
 ) {
-    CDynamicMgr* childGroup = m_world->ChildGroup();
+    CDynamicMgr* childGroup = m_world->GetDynamicMgr();
     CSprite* sprite = childGroup->CreateSprite(
         0,
         x,
@@ -3449,13 +3449,13 @@ b32 CGruntMgr::AddGruntPuddle(CDynamic* sprite, b32 animatePlacement) {
 
 RVA(0x0007a3f0, 0xd7)
 b32 CGruntMgr::SpawnToyBox(i32 x, i32 y, i32 playerIndex, PickupType toyType, i32 scrollSpell) {
-    CDynamicMgr* children = m_world->ChildGroup();
+    CDynamicMgr* children = m_world->GetDynamicMgr();
     i32 tx = x >> TILE_SHIFT_PX;
     i32 ty = y >> TILE_SHIFT_PX;
 
     POSITION pos = children->GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = children->NextChild(pos);
+        CDynamic* obj = children->GetNextObject(pos);
         LogicRecordDispatchFn dispatch = obj->GetLogicRecord()->GetDispatch();
         if (dispatch == InGameIcon || dispatch == InGameText) {
             i32 ox = obj->m_screenX >> TILE_SHIFT_PX;
@@ -3553,7 +3553,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
             i32 id = 0;
             if (grunt != NULL) {
                 id = grunt->GetSpriteObject()->GetObjectId();
-                LookupObjectById(world->ChildGroup()->m_registeredGameObjectsById, id);
+                LookupObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, id);
             }
             ar->Write(&id, sizeof(id));
         }
@@ -3605,7 +3605,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
             return false;
         }
         objId = obj->GetSpriteObject()->GetObjectId();
-        LookupObjectById(world->ChildGroup()->m_registeredGameObjectsById, objId);
+        LookupObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, objId);
         ar->Write(&objId, sizeof(objId));
     }
     hasOv = m_actionOptionsMenu != NULL;
@@ -3650,7 +3650,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
             CGrunt* grunt = NULL;
             if (objectId != 0) {
                 CDynamic* found =
-                    LookupObjectById(world->ChildGroup()->m_registeredGameObjectsById, objectId);
+                    LookupObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, objectId);
                 if (found == NULL) {
                     return false;
                 }
@@ -3698,7 +3698,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
     ar->Read(&objectId, sizeof(objectId));
     if (objectId != 0) {
         CSprite* obj =
-            LookupSpriteObjectById(world->ChildGroup()->m_registeredGameObjectsById, objectId);
+            LookupSpriteObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, objectId);
         m_cameraSprite = obj;
         if (obj == NULL) {
             return false;
@@ -3708,7 +3708,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
     ar->Read(&objectId, sizeof(objectId));
     if (objectId != 0) {
         CDynamic* found =
-            LookupObjectById(world->ChildGroup()->m_registeredGameObjectsById, objectId);
+            LookupObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, objectId);
         if (found == NULL) {
             return false;
         }
@@ -3730,7 +3730,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
             return false;
         }
         CDynamic* found =
-            LookupObjectById(world->ChildGroup()->m_registeredGameObjectsById, objectId);
+            LookupObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, objectId);
         if (found == NULL) {
             return false;
         }
@@ -3818,7 +3818,7 @@ b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
 RVA(0x0007b330, 0xc6)
 
 b32 CGruntMgr::MakeExplosion(i32 x, i32 y, i32 killerPlayerIndex, i32 animationVariant) {
-    CDynamicMgr* children = m_world->ChildGroup();
+    CDynamicMgr* children = m_world->GetDynamicMgr();
     CSprite* spr =
         children->CreateSprite(0, x, y, 0, "Explosion", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
     if (spr) {
@@ -3907,7 +3907,7 @@ b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killer
             if (!PtInRect(g_gameReg->GetViewBounds(), pt)) {
                 continue;
             }
-            CSprite* spr = m_world->ChildGroup()->CreateSprite(
+            CSprite* spr = m_world->GetDynamicMgr()->CreateSprite(
                 0,
                 pxX,
                 pxY,
@@ -3921,7 +3921,7 @@ b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killer
             spr->SetImageSetByName("LEVEL_ROCKBREAK");
             spr->SetAnimationByName("LEVEL_ROCKBREAK", 0);
 
-            m_world->SoundRegistry()->PlaySound("LEVEL_ROCKBREAK");
+            m_world->GetSoundMgr()->PlaySound("LEVEL_ROCKBREAK");
         }
     }
     return true;
@@ -3993,7 +3993,7 @@ b32 CGruntMgr::ApplyGruntAreaEffect(
                             if (grunt->Teleport(tileX, tileY, false, true)) {
                                 placed = true;
                                 CDynamic* flashObject =
-                                    g_gameReg->World()->ChildGroup()->CreateSprite(
+                                    g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                                         0,
                                         gruntX,
                                         gruntY,
@@ -4016,7 +4016,7 @@ b32 CGruntMgr::ApplyGruntAreaEffect(
                         grunt->ShowHealthSprite();
                         grunt->ArmCombatTimeout();
                         CreateLightFx(
-                            g_gameReg->World()->ChildGroup(),
+                            g_gameReg->World()->GetDynamicMgr(),
                             gruntX,
                             gruntY,
                             SORTKEY_OVERLAY,
@@ -4038,7 +4038,7 @@ b32 CGruntMgr::ApplyGruntAreaEffect(
                         }
                         grunt->GiveItem(toy, 1, 0, 0);
                         CreateLightFx(
-                            g_gameReg->World()->ChildGroup(),
+                            g_gameReg->World()->GetDynamicMgr(),
                             gruntX,
                             gruntY,
                             SORTKEY_OVERLAY,
@@ -4056,7 +4056,7 @@ b32 CGruntMgr::ApplyGruntAreaEffect(
                         grunt->SetFreeze();
                         CDynamic* object = grunt->GetSpriteObject();
                         CreateLightFx(
-                            g_gameReg->World()->ChildGroup(),
+                            g_gameReg->World()->GetDynamicMgr(),
                             object->m_screenX,
                             object->m_screenY,
                             SORTKEY_OVERLAY,
@@ -4170,7 +4170,7 @@ b32 CGruntMgr::RessurectGruntzInRadius(i32 centerX, i32 centerY, i32 radiusTiles
 
             RemovePuddleAt(cur);
             CreateLightFx(
-                g_gameReg->World()->ChildGroup(),
+                g_gameReg->World()->GetDynamicMgr(),
                 (tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
                 (tileY << TILE_SHIFT_PX) + TILE_HALF_PX,
                 SORTKEY_OVERLAY,
@@ -4208,7 +4208,7 @@ b32 CGruntMgr::ConvertGrunt(
     PickupType toolType = EQUIPPED_TOOL_TERNARY_GT(sourceGrunt);
     PickupType carriedToyType = sourceGrunt->GetCarriedToyType();
     this->RemoveGrunt(srcPlayerIndex, srcUnitIndex, DEATH_DROP, dstPlayerIndex);
-    CDynamicMgr* spriteGroup = m_world->ChildGroup();
+    CDynamicMgr* spriteGroup = m_world->GetDynamicMgr();
     CSprite* sprite =
         spriteGroup
             ->CreateSprite(0, spawnX, spawnY, 0x186a0, "Grunt", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
@@ -4274,9 +4274,9 @@ void CGruntMgr::BeginLevelFinish(FinishLevelReason reason) {
     switch (reason) {
         case FINISH_REASON_WARPSTONE_EXIT:
             if (m_finishState != FINISH_STATE_DEFEAT) {
-                CSound* p = m_world->SoundRegistry()->GetSound("GAME_FINISHLEVEL");
+                CSound* p = m_world->GetSoundMgr()->GetSound("GAME_FINISHLEVEL");
                 StartFinishDelay(p->GetSound()->GetDurationMs() + 500);
-                m_world->SoundRegistry()->PlaySound("GAME_FINISHLEVEL");
+                m_world->GetSoundMgr()->PlaySound("GAME_FINISHLEVEL");
                 m_finishState = FINISH_STATE_VICTORY;
                 m_playerControlEnabled = false;
                 m_finishReason = reason;
@@ -4489,7 +4489,7 @@ b32 CGruntMgr::AddInGameIcon(
             imageSetName = "GAME_INGAMEICONZ_POWERUPZ_COIN";
             break;
         case PICKUP_COVEREDTIMEBOMB: {
-            CDynamic* timeBomb = g_gameReg->World()->ChildGroup()->CreateSprite(
+            CDynamic* timeBomb = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                 0,
                 x,
                 y,
@@ -4506,7 +4506,7 @@ b32 CGruntMgr::AddInGameIcon(
             return false;
     }
 
-    CSprite* pickup = g_gameReg->World()->ChildGroup()->CreateSprite(
+    CSprite* pickup = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
         x,
         y,
@@ -4729,10 +4729,10 @@ void CGruntMgr::DestroyAllAnims() {
         }
     }
 
-    CDynamicMgr* children = m_world->ChildGroup();
+    CDynamicMgr* children = m_world->GetDynamicMgr();
     POSITION pos = children->GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = children->NextChild(pos);
+        CDynamic* obj = children->GetNextObject(pos);
         if (obj != NULL) {
             CLogic* record = obj->GetLogicRecord();
 

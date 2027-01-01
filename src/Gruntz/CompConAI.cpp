@@ -154,8 +154,8 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
     m_gruntRatio = g_buteMgr.GetDword("Battlez", "GruntRatio", 25);
     m_defenderChance = g_buteMgr.GetDword("Battlez", "DefenderChance", 50);
 
-    for (CDynamic* cur = mgr->World()->ChildGroup()->FirstChild(); cur != NULL;
-         cur = mgr->World()->ChildGroup()->NextChild()) {
+    for (CDynamic* cur = mgr->World()->GetDynamicMgr()->GetFirstObject(); cur != NULL;
+         cur = mgr->World()->GetDynamicMgr()->GetNextObject()) {
         if (cur->GetLogicRecord()->GetDispatch() == &GruntCreationPoint
             && cur->GetSmarts() == playerIndex) {
             Coord* slot = g_coordPool.Pop();
@@ -165,8 +165,8 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
         }
     }
 
-    for (CDynamic* cur2 = mgr->World()->ChildGroup()->FirstChild(); cur2 != NULL;
-         cur2 = mgr->World()->ChildGroup()->NextChild()) {
+    for (CDynamic* cur2 = mgr->World()->GetDynamicMgr()->GetFirstObject(); cur2 != NULL;
+         cur2 = mgr->World()->GetDynamicMgr()->GetNextObject()) {
         if (cur2->GetLogicRecord()->GetDispatch() == &ExitTrigger
             && cur2->GetSmarts() == playerIndex) {
             m_baseTile.m_x = cur2->m_screenX / TILE_SIZE_PX;
@@ -175,8 +175,8 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
         }
     }
 
-    for (CDynamic* cur3 = mgr->World()->ChildGroup()->FirstChild(); cur3 != NULL;
-         cur3 = mgr->World()->ChildGroup()->NextChild()) {
+    for (CDynamic* cur3 = mgr->World()->GetDynamicMgr()->GetFirstObject(); cur3 != NULL;
+         cur3 = mgr->World()->GetDynamicMgr()->GetNextObject()) {
         if (cur3->GetLogicRecord()->GetDispatch() == &WayPoint
             && cur3->GetSmarts() == playerIndex) {
             Coord* slot = g_coordPool.Pop();
@@ -1758,8 +1758,8 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
     );
     m_tileGrid->Clip(&box);
 
-    CDynamicMgr* coll = m_game->World()->ChildGroup();
-    CDynamic* g = coll->FirstSpriteChild();
+    CDynamicMgr* coll = m_game->World()->GetDynamicMgr();
+    CSprite* g = coll->GetFirstSprite();
     while (g != NULL) {
         if (g->GetLogicRecord()->GetDispatch() == &InGameIcon && !g->IsHidden()) {
             b32 special = false;
@@ -1846,7 +1846,7 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
             }
         }
 
-        g = m_game->World()->ChildGroup()->NextSpriteChild();
+        g = m_game->World()->GetDynamicMgr()->GetNextSprite();
     }
     m_tileGrid->Clip(NULL);
     return false;

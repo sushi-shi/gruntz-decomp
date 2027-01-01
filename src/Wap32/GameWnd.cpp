@@ -53,7 +53,7 @@ b32 CGameWnd::Init(CREATESTRUCTA* pParams, CGameApp* pOwner) {
 }
 
 RVA(0x0013cfb0, 0x39)
-void CGameWnd::Destroy() {
+void CGameWnd::Term() {
     if (m_hwnd) {
         if (IsWindow(m_hwnd)) {
             DestroyWindow(m_hwnd);

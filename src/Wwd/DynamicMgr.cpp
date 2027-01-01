@@ -44,7 +44,7 @@ DATA(0x002bf3c0)
 u32 g_engineTimeMs = 0;
 
 RVA(0x001591e0, 0x5)
-void CDynamicMgr::Unload() {
+void CDynamicMgr::Term() {
     DestroyChildren();
 }
 
@@ -59,7 +59,7 @@ void CDynamicMgr::DestroyChildren() {
     }
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         if (obj != NULL) {
             delete obj;
         }
@@ -108,7 +108,7 @@ CDotObject* CDynamicMgr::CreateNamedDotObject(
         x,
         y,
         sortKey,
-        GetWorld()->GetLogicRegistry()->GetLogic(name),
+        GetWorld()->GetLogicMgr()->GetLogic(name),
         dotColor,
         objectFlags
     );
@@ -137,7 +137,7 @@ CDynamicMgr::CreateNamedDeferredObject(int id, int sortKey, const char* name, in
     return CreateDeferredObject(
         id,
         sortKey,
-        GetWorld()->GetLogicRegistry()->GetLogic(name),
+        GetWorld()->GetLogicMgr()->GetLogic(name),
         objectFlags
     );
 }
@@ -166,7 +166,7 @@ CSprite* CDynamicMgr::CreateSpriteObject(
 RVA(0x001597b0, 0x57)
 CSprite*
 CDynamicMgr::CreateSprite(i32 id, i32 x, i32 y, i32 sortKey, const char* name, i32 objectFlags) {
-    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->GetLogic(name);
+    CLogic* logicTemplate = GetWorld()->GetLogicMgr()->GetLogic(name);
     if (!logicTemplate) {
         return NULL;
     }
@@ -197,7 +197,7 @@ b32 CDynamicMgr::AddNamedSprite(
     if (obj == NULL) {
         return false;
     }
-    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->GetLogic(name);
+    CLogic* logicTemplate = GetWorld()->GetLogicMgr()->GetLogic(name);
     if (logicTemplate == NULL) {
         return false;
     }
@@ -246,7 +246,7 @@ CContainerObject* CDynamicMgr::CreateNamedContainerObject(
     const char* name,
     int objectFlags
 ) {
-    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->GetLogic(name);
+    CLogic* logicTemplate = GetWorld()->GetLogicMgr()->GetLogic(name);
     if (logicTemplate == NULL) {
         return NULL;
     }
@@ -273,7 +273,7 @@ void CDynamicMgr::UpdateObjects(b32 advanceClock) {
 
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         CLogic* record = obj->GetLogicRecord();
         record->Update(obj, g_engineFrameDelta);
         if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_PENDING_DELETE)) {
@@ -304,7 +304,7 @@ RVA(0x00159c90, 0x23)
 void CDynamicMgr::RenderChildren(CVirtPage* target) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         obj->Render(target);
     }
 }
@@ -313,7 +313,7 @@ RVA(0x00159cc0, 0x2a)
 void CDynamicMgr::BltDirtyChildren(CVirtPage* dst, CVirtPage* src) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         obj->BltDirty(dst, src);
     }
 }
@@ -322,7 +322,7 @@ RVA(0x00159cf0, 0x42)
 void CDynamicMgr::BltDirtyChildrenEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         obj->BltDirtyEx(dst, src, restoreSrc);
     }
     BltDirtyChildren(src, restoreSrc);
@@ -332,7 +332,7 @@ RVA(0x00159d40, 0x42)
 void CDynamicMgr::BltDirtyChildRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         obj->BltDirtyRegions(dst, src, restoreSrc);
     }
     BltDirtyChildren(src, restoreSrc);
@@ -342,7 +342,7 @@ RVA(0x00159d90, 0x1c)
 void CDynamicMgr::InvalidateLastDirtyRects() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         obj->m_lastDirty.Invalidate();
     }
 }
@@ -384,7 +384,7 @@ void CDynamicMgr::InsertSorted(CDynamic* obj, b32 addToMaps) {
     i32 key = obj->GetSortKey();
     while (pos != NULL) {
         POSITION cur = pos;
-        CDynamic* data = NextChild(pos);
+        CDynamic* data = GetNextObject(pos);
         if (data->GetSortKey() > key && !data->HasFlags(WWD_GAME_OBJECT_FLAG_SORT_PENDING)) {
             obj->m_listPos = m_list.InsertBefore(cur, obj);
             return;
@@ -440,23 +440,23 @@ RVA(0x00159f00, 0x22e)
 void CDynamicMgr::CollideBroadcast() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* first = NextChild(pos);
+        CDynamic* first = GetNextObject(pos);
         if (first->HasFlags(WWD_GAME_OBJECT_FLAG_NO_HIT)) {
             continue;
         }
         POSITION next = pos;
         while (next != NULL) {
-            CollideObjects(first, NextChild(next));
+            CollideObjects(first, GetNextObject(next));
         }
     }
 }
 
 RVA(0x0015a130, 0xdc)
 inline b32 CDynamicMgr::BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj) {
-    if (!switchObj->HasAttackBounds()) {
+    if (!switchObj->HasAttackRect()) {
         return false;
     }
-    if (!areaObj->HasHitBounds()) {
+    if (!areaObj->HasHitRect()) {
         return false;
     }
 
@@ -474,10 +474,10 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_HIT_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
         CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
-        CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
         while (pos != NULL) {
-            CDynamic* obj = NextChild(pos);
-            if (obj->HasHitBounds()) {
+            CDynamic* obj = GetNextObject(pos);
+            if (obj->HasHitRect()) {
                 DrawObjectDebugRect(obj, obj->m_area, view, drawHost);
             }
         }
@@ -485,10 +485,10 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ATTACK_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
         CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
-        CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
         while (pos != NULL) {
-            CDynamic* obj = NextChild(pos);
-            if (obj->HasAttackBounds()) {
+            CDynamic* obj = GetNextObject(pos);
+            if (obj->HasAttackRect()) {
                 DrawObjectDebugRect(obj, obj->m_switchRect, view, drawHost);
             }
         }
@@ -496,10 +496,10 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_MOVE_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
         CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
-        CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
         while (pos != NULL) {
-            CDynamic* obj = NextChild(pos);
-            if (obj->HasMovementBounds()) {
+            CDynamic* obj = GetNextObject(pos);
+            if (obj->HasMoveRect()) {
                 DrawObjectDebugRect(obj, obj->m_extent, view, drawHost);
             }
         }
@@ -507,9 +507,9 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ORIGIN)) {
         POSITION pos = m_list.GetHeadPosition();
         CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
-        CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
         while (pos != NULL) {
-            CDynamic* obj = NextChild(pos);
+            CDynamic* obj = GetNextObject(pos);
             i32 x = obj->m_screenX;
             if (x != COORD_UNSET) {
 
@@ -548,10 +548,10 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
     }
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_SURFACE_MEMORY)) {
         POSITION pos = m_list.GetHeadPosition();
-        CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
         CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         while (pos != NULL) {
-            CDynamic* obj = NextChild(pos);
+            CDynamic* obj = GetNextObject(pos);
             if (obj->m_screenX == COORD_UNSET) {
                 continue;
             }
@@ -595,9 +595,9 @@ void CDynamicMgr::DrawObjectSortKeys() {
     }
     POSITION pos = m_list.GetHeadPosition();
     CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
-    CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         i32 oy = obj->m_screenY;
         i32 ox = obj->m_screenX;
         RECT box;
@@ -645,16 +645,16 @@ void CDynamicMgr::DrawObjectSortKeys() {
 RVA(0x0015a780, 0x70)
 b32 CDynamicMgr::CheckSortOrder() {
     POSITION pos = m_list.GetHeadPosition();
-    CDynamic* anchor = NextChild(pos);
+    CDynamic* anchor = GetNextObject(pos);
     if (anchor != NULL) {
         while (pos != NULL && anchor != NULL
                && anchor->HasFlags(WWD_GAME_OBJECT_FLAG_SORT_PENDING)) {
-            anchor = NextChild(pos);
+            anchor = GetNextObject(pos);
         }
         if (anchor != NULL) {
             i32 key = anchor->GetSortKey();
             while (pos != NULL) {
-                CDynamic* obj = NextChild(pos);
+                CDynamic* obj = GetNextObject(pos);
                 if (!obj->HasFlags(WWD_GAME_OBJECT_FLAG_SORT_PENDING)) {
                     i32 curKey = obj->GetSortKey();
                     if (key > curKey) {
@@ -677,7 +677,7 @@ RVA(0x0015a7f0, 0x20)
 CDynamic* CDynamicMgr::FindById(i32 id) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         if (obj->m_id == id) {
             return obj;
         }
@@ -691,7 +691,7 @@ RVA(0x0015a810, 0x42)
 CDynamic* CDynamicMgr::FindSpriteById(i32 id) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id) {
             return obj;
         }
@@ -705,7 +705,7 @@ RVA(0x0015a860, 0x57)
 CDynamic* CDynamicMgr::FindByLogicRecord(i32 id, CLogic* logicRecord) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id) {
             CLogic* record = obj->GetLogicRecord();
             if (record->GetDispatch() == logicRecord->GetDispatch()) {
@@ -720,10 +720,10 @@ CDynamic* CDynamicMgr::FindByLogicRecord(i32 id, CLogic* logicRecord) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a8c0, 0x7d)
 CDynamic* CDynamicMgr::Find(i32 id, const char* key) {
-    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->GetLogic(key);
+    CLogic* logicTemplate = GetWorld()->GetLogicMgr()->GetLogic(key);
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id
             && obj->GetLogicRecord()->GetDispatch() == logicTemplate->GetDispatch()) {
             return obj;
@@ -738,7 +738,7 @@ RVA(0x0015a940, 0x52)
 CDynamic* CDynamicMgr::FindByIdAndObjectType(i32 id, GZ_ENUM_PARAM(WwdObjectType, u32) objectType) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
 
         if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id
             && obj->m_objectType == objectType) {
@@ -754,7 +754,7 @@ RVA(0x0015a9a0, 0x23)
 CDynamic* CDynamicMgr::FindByObjectId(i32 objectId) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         if (obj->GetObjectId() == objectId) {
             return obj;
         }
@@ -768,7 +768,7 @@ RVA(0x0015a9d0, 0x45)
 CDynamic* CDynamicMgr::FindSpriteByObjectId(i32 objectId) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->GetObjectId() == objectId) {
             return obj;
         }
@@ -783,7 +783,7 @@ b32 CDynamicMgr::IsIdUnique(i32 id) {
     CDynamic* found = NULL;
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         if (obj->m_id == id) {
             if (found != NULL) {
                 return false;
@@ -801,7 +801,7 @@ i32 CDynamicMgr::CountById(i32 id) {
     i32 count = 0;
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         if (obj->m_id == id) {
             ++count;
         }
@@ -814,7 +814,7 @@ void CDynamicMgr::PruneList() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         if (obj != NULL && !(obj->m_flags & IDX(WWD_GAME_OBJECT_FLAG_PRESERVE_ON_PRUNE))) {
             UnregisterObjectAt(cur, obj);
             delete obj;
@@ -831,7 +831,7 @@ i32 CDynamicMgr::ComputeChecksum() {
     i32 sum = 0;
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = NextChild(pos);
+        CDynamic* obj = GetNextObject(pos);
         sum += i * (obj->m_screenX + obj->GetSortKey() + obj->m_screenY + obj->m_id);
         ++i;
     }

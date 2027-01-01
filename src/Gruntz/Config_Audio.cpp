@@ -471,7 +471,7 @@ void UpdateScrollBar(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
         if (code == SB_THUMBTRACK) {
             return;
         }
-        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_VOICE", pos);
+        g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_VOICE", pos);
         return;
     }
     if (hCtrl == GetDlgItem(hDlg, IDC_SOUND_VOLUME)) {
@@ -479,7 +479,7 @@ void UpdateScrollBar(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
         if (code == SB_THUMBTRACK) {
             return;
         }
-        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_CHIPFALLOUT");
+        g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_CHIPFALLOUT");
         return;
     }
 }

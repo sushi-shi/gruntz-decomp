@@ -72,7 +72,7 @@ b32 CPageMgr::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
 }
 
 RVA(0x00158ac0, 0x44)
-void CPageMgr::Unload() {
+void CPageMgr::Term() {
     SAFE_DELETE(m_frontSurface);
     SAFE_DELETE(m_backBuffer);
     SAFE_DELETE(m_overlayBuffer);
@@ -118,7 +118,7 @@ b32 CPageMgr::LoadPageImage(CRezItm* src, DDrawPageKind page) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00158b70, 0x1c)
 void CPageMgr::BltDirtyChildrenEx() {
-    GetWorld()->ChildGroup()->BltDirtyChildrenEx(m_frontSurface, m_backBuffer, m_overlayBuffer);
+    GetWorld()->GetDynamicMgr()->BltDirtyChildrenEx(m_frontSurface, m_backBuffer, m_overlayBuffer);
 }
 
 // @dead-code
@@ -127,9 +127,9 @@ RVA(0x00158b90, 0x28)
 void CPageMgr::FlipAndBltDirtyChildren() {
     m_frontSurface->GetSurface()->Flip(NULL);
     CWap* world = GetWorld();
-    CDynamicMgr* children = world->ChildGroup();
-    CPageMgr* pages = world->GetDisplayBuffers();
-    children->BltDirtyChildren(pages->GetBackBuffer(), pages->GetOverlayBuffer());
+    CDynamicMgr* children = world->GetDynamicMgr();
+    CPageMgr* pages = world->GetPageMgr();
+    children->BltDirtyChildren(pages->GetBackPage(), pages->GetOverlayPage());
 }
 
 RVA(0x00158bc0, 0x2e)
@@ -214,7 +214,7 @@ b32 CPageMgr::HasOverlay() {
 RVA(0x00158d40, 0xd)
 void CPageMgr::UnloadOverlay() {
     if (m_overlayBuffer != NULL) {
-        m_overlayBuffer->Unload();
+        m_overlayBuffer->Term();
     }
 }
 

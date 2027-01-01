@@ -52,8 +52,8 @@ public:
         }
         return false;
     }
-    virtual b32 IsReady();
-    virtual void Unload();
+    virtual b32 Init();
+    virtual void Term();
     RVA(0x00154a00, 0x3)
     virtual unsigned long GetType() {
         return CLASSID_NONE;
@@ -108,10 +108,10 @@ public:
 };
 
 RVA(0x00155740, 0x1)
-inline void CWapObj::Unload() {}
+inline void CWapObj::Term() {}
 
 RVA(0x000d5da0, 0x6)
-inline b32 CWapObj::IsReady() {
+inline b32 CWapObj::Init() {
     return true;
 }
 

@@ -98,16 +98,16 @@ b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateI
         g_resourceInstallActive = false;
     }
 
-    if (!World()->SoundRegistry()->HasWithPrefix("MENU")) {
+    if (!World()->GetSoundMgr()->HasWithPrefix("MENU")) {
         CRezDir* soundResources = StateResources()->GetDirFromPath("SOUNDZ");
         if (soundResources == NULL) {
             return false;
         }
-        World()->SoundRegistry()->LoadFromTree(soundResources, "MENU", "_");
+        World()->GetSoundMgr()->LoadFromTree(soundResources, "MENU", "_");
     }
 
-    if (!World()->GetDisplayBuffers()->HasOverlay()) {
-        if (!World()->GetDisplayBuffers()->CreateOverlay(
+    if (!World()->GetPageMgr()->HasOverlay()) {
+        if (!World()->GetPageMgr()->CreateOverlay(
                 false,
                 IDX(RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW)
             )) {
@@ -132,8 +132,8 @@ b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateI
     m_menuTree->ConfigureCursorAnimations("MENU_CURSOR", 100, 32);
     m_menuTree->SetSoundKeys("MENU_SELECT", "MENU_ACTIVATE");
 
-    if (World()->SoundRegistry()->GetSound("MENU_ACTIVATE")) {
-        CSound* activationCue = World()->SoundRegistry()->GetSound("MENU_ACTIVATE");
+    if (World()->GetSoundMgr()->GetSound("MENU_ACTIVATE")) {
+        CSound* activationCue = World()->GetSoundMgr()->GetSound("MENU_ACTIVATE");
         m_activateCueDurationMs = activationCue->GetSound()->GetDurationMs();
     } else {
         m_activateCueDurationMs = 0;
@@ -143,16 +143,16 @@ b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateI
         return false;
     }
 
-    m_menuMusicCue = g_gameReg->World()->SoundRegistry()->GetSound("MENU_MENU");
+    m_menuMusicCue = g_gameReg->World()->GetSoundMgr()->GetSound("MENU_MENU");
     return true;
 }
 
 RVA(0x000a02c0, 0x7d)
 void CMenuState::Term() {
     m_world->GetImageRegistry()->RemoveWithPrefix("MENU", "_");
-    m_world->SoundRegistry()->RemoveWithPrefix("MENU", "_");
+    m_world->GetSoundMgr()->RemoveWithPrefix("MENU", "_");
     if (m_world) {
-        m_world->SoundRegistry()->StopAllStreams();
+        m_world->GetSoundMgr()->StopAllStreams();
         m_world->m_transientDrawList->Clear();
     }
 
@@ -184,14 +184,14 @@ b32 CMenuState::OnEnter(i32 previousState) {
         }
         m_stateResources = menuResources;
 
-        CDDSurface* backSurface = World()->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
+        CDDSurface* backSurface = World()->GetPageMgr()->GetBackPage()->GetSurface();
         backSurface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
-        World()->GetDisplayBuffers()->CopyBackToOverlay();
+        World()->GetPageMgr()->CopyBackToOverlay();
     } else {
-        World()->GetDisplayBuffers()->CopyFrontToOverlay();
-        CDDSurface* overlaySurface = World()->GetDisplayBuffers()->GetOverlayBuffer()->GetSurface();
+        World()->GetPageMgr()->CopyFrontToOverlay();
+        CDDSurface* overlaySurface = World()->GetPageMgr()->GetOverlayPage()->GetSurface();
         overlaySurface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
-        World()->GetDisplayBuffers()->CopyOverlayToBack();
+        World()->GetPageMgr()->CopyOverlayToBack();
     }
 
     DissolveFadeIn(80, 1000, 0, true);
@@ -225,15 +225,15 @@ void CMenuState::StopLoopingMusic() {
     if (m_menuMusicCue && m_menuMusicCue->IsPlaying()) {
         m_menuMusicCue->GetSound()->RampVolumeTo(0, 500, true);
         while (m_menuMusicCue->IsPlaying()) {
-            m_world->SoundRegistry()->TickVolumeRamps();
+            m_world->GetSoundMgr()->TickVolumeRamps();
         }
     }
 }
 
 RVA(0x000a06d0, 0x5f)
 b32 CMenuState::OnExit(i32 nextState) {
-    m_world->GetDisplayBuffers()->CopyOverlayToBack();
-    m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
+    m_world->GetPageMgr()->CopyOverlayToBack();
+    m_world->GetPageMgr()->GetFrontPage()->GetSurface()->Flip(NULL);
     u32 start = timeGetTime();
     StopLoopingMusic();
     while (timeGetTime() < start + m_activateCueDurationMs) {
@@ -313,7 +313,7 @@ b32 CMenuState::OnRebuild() {
         return false;
     }
 
-    World()->GetDisplayBuffers()->GetBackBuffer()->GetSurface()->Fill(0);
+    World()->GetPageMgr()->GetBackPage()->GetSurface()->Fill(0);
 
     i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
     sprintf(stateName, "STATEZ_ATTRACT");
@@ -330,9 +330,9 @@ b32 CMenuState::OnRebuild() {
     }
     m_stateResources = menuResources;
 
-    CDDSurface* backSurface = World()->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
+    CDDSurface* backSurface = World()->GetPageMgr()->GetBackPage()->GetSurface();
     backSurface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
-    World()->GetDisplayBuffers()->CopyBackToOverlay();
+    World()->GetPageMgr()->CopyBackToOverlay();
 
     DissolveFadeIn(80, 1000, 0, true);
 

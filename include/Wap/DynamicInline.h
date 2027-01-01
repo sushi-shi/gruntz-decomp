@@ -92,11 +92,11 @@ inline CDynamic::CDynamic(CWap* owner, i32 id, i32 objectFlags)
 
 RVA(0x0015b4f0, 0xde)
 inline CDynamic::~CDynamic() {
-    Unload();
+    Term();
 }
 
 RVA(0x0015b5d0, 0x7c)
-inline void CDynamic::Unload() {
+inline void CDynamic::Term() {
     if (m_logicRecord) {
         delete m_logicRecord;
         m_logicRecord = NULL;
@@ -114,7 +114,7 @@ inline void CDynamic::Unload() {
         m_bumpLogic = NULL;
     }
     m_lastDirty.Reset();
-    CRenderState::Unload();
+    CRenderState::Term();
 }
 
 RVA(0x0015b650, 0x4d)
@@ -148,7 +148,7 @@ inline b32 CAniAdvanceCursor::IsValid() {
 
 RVA(0x0015b6d0, 0x5b)
 inline CAniAdvanceCursor::~CAniAdvanceCursor() {
-    Unload();
+    Term();
 }
 
 RVA(0x0015b730, 0x2b)
@@ -175,7 +175,7 @@ inline CSprite::CSprite(CWap* owner, i32 id, i32 objectFlags)
 
 RVA(0x0015b790, 0x1a6)
 inline CSprite::~CSprite() {
-    Unload();
+    Term();
 }
 
 RVA(0x0015b940, 0x38)
@@ -186,12 +186,12 @@ inline b32 CSprite::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
 }
 
 RVA(0x0015b980, 0x96)
-inline void CSprite::Unload() {
+inline void CSprite::Term() {
     m_reserved18c = -1;
     m_frameIndex = -1;
     m_frameImage = NULL;
     m_imageSet = NULL;
-    CDynamic::Unload();
+    CDynamic::Term();
 }
 
 RVA(0x0015ba20, 0x1c)
@@ -228,7 +228,7 @@ inline CDeferredObject::CDeferredObject(CWap* owner, i32 id, i32 objectFlags)
 
 RVA(0x0015bad0, 0x153)
 inline CDeferredObject::~CDeferredObject() {
-    Unload();
+    Term();
 }
 
 RVA(0x0015bc30, 0x16)
@@ -237,8 +237,8 @@ inline b32 CDeferredObject::SetupDeferred(i32 sortKey, CLogic* logicTemplate) {
 }
 
 RVA(0x0015bc50, 0x7c)
-inline void CDeferredObject::Unload() {
-    CDynamic::Unload();
+inline void CDeferredObject::Term() {
+    CDynamic::Term();
 }
 
 RVA(0x0015bcd0, 0xb)
@@ -258,14 +258,14 @@ inline CContainerObject::CContainerObject(CWap* owner, i32 id, i32 objectFlags)
 
 RVA(0x0015bd10, 0x1ef)
 inline CContainerObject::~CContainerObject() {
-    Unload();
+    Term();
 }
 
 RVA(0x0015bf00, 0xa1)
-inline void CContainerObject::Unload() {
+inline void CContainerObject::Term() {
     Clear();
     m_reserved1f8 = 0;
-    CSprite::Unload();
+    CSprite::Term();
 }
 
 RVA(0x0015bfb0, 0x4a)
@@ -309,7 +309,7 @@ inline CDotObject::CDotObject(CWap* owner, i32 id, i32 objectFlags)
 
 RVA(0x0015c070, 0x159)
 inline CDotObject::~CDotObject() {
-    Unload();
+    Term();
 }
 
 RVA(0x0015c1d0, 0x26)
@@ -319,9 +319,9 @@ inline b32 CDotObject::SetupDot(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate
 }
 
 RVA(0x0015c200, 0x82)
-inline void CDotObject::Unload() {
+inline void CDotObject::Term() {
     m_dotColor = 0;
-    CDynamic::Unload();
+    CDynamic::Term();
 }
 
 #endif // GRUNTZ_WAP_DYNAMICINLINE_H

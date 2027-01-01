@@ -48,8 +48,8 @@ b32 CMenuTree::Configure(
         m_bounds,
         0,
         0,
-        world->GetDisplayBuffers()->GetFrontSurface()->GetWidth() - 1,
-        world->GetDisplayBuffers()->GetFrontSurface()->GetHeight() - 1
+        world->GetPageMgr()->GetFrontPage()->GetWidth() - 1,
+        world->GetPageMgr()->GetFrontPage()->GetHeight() - 1
     );
     return true;
 }
@@ -116,7 +116,7 @@ b32 CMenuTree::DrawActivePage() {
     if (!m_activePage) {
         return false;
     }
-    CVirtPage* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* backBuffer = m_world->GetPageMgr()->GetBackPage();
     if (!backBuffer) {
         return false;
     }
@@ -128,7 +128,7 @@ b32 CMenuTree::DrawActivePage() {
 
 RVA(0x00182ce0, 0x36)
 b32 CMenuTree::PresentFrame() {
-    FlipFrontAndRestoreOverlay(m_world->GetDisplayBuffers());
+    FlipFrontAndRestoreOverlay(m_world->GetPageMgr());
     return true;
 }
 
@@ -299,7 +299,7 @@ b32 CMenuTree::PlayFocusSound() {
     if (m_focusSoundKey.IsEmpty()) {
         return false;
     }
-    return m_world->SoundRegistry()->PlaySound(m_focusSoundKey);
+    return m_world->GetSoundMgr()->PlaySound(m_focusSoundKey);
 }
 
 RVA(0x001830b0, 0x7b)
@@ -307,7 +307,7 @@ b32 CMenuTree::PlayActivationSound() {
     if (m_activationSoundKey.IsEmpty()) {
         return false;
     }
-    return m_world->SoundRegistry()->PlaySound(m_activationSoundKey);
+    return m_world->GetSoundMgr()->PlaySound(m_activationSoundKey);
 }
 
 RVA(0x00183130, 0x16)

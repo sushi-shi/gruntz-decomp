@@ -67,9 +67,9 @@ public:
     virtual b32 IsValid();
 
     virtual b32 Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags);
-    virtual void Cleanup();
+    virtual void Term();
 
-    CPageMgr* const& GetDisplayBuffers() const {
+    CPageMgr* const& GetPageMgr() const {
         return m_displayBuffers;
     }
 
@@ -77,11 +77,11 @@ public:
         return m_level;
     }
 
-    CDynamicMgr* ChildGroup() {
+    CDynamicMgr* GetDynamicMgr() {
         return m_childGroup;
     }
 
-    CDirectDrawMgr* GetDeviceManager() {
+    CDirectDrawMgr* GetDirectDrawMgr() {
         return m_deviceManager;
     }
 
@@ -89,7 +89,7 @@ public:
         return m_soundStream;
     }
 
-    CSoundMgr* SoundRegistry() {
+    CSoundMgr* GetSoundMgr() {
         return m_soundRegistry;
     }
 
@@ -97,11 +97,11 @@ public:
         return m_imageRegistry;
     }
 
-    CLogicMgr* GetLogicRegistry() {
+    CLogicMgr* GetLogicMgr() {
         return m_logicRegistry;
     }
 
-    CAniMgr* GetAnimationRegistry() {
+    CAniMgr* GetAniMgr() {
         return m_animRegistry;
     }
 

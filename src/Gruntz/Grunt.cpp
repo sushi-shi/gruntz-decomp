@@ -1116,7 +1116,7 @@ b32 CGrunt::ShowHealthSprite() {
         return false;
     }
 
-    m_healthSprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+    m_healthSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY - 25,
@@ -1143,7 +1143,7 @@ b32 CGrunt::ShowToySprite() {
         return false;
     }
 
-    m_toySprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+    m_toySprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY - 25,
@@ -1170,7 +1170,7 @@ b32 CGrunt::ShowStaminaSprite() {
         return false;
     }
 
-    m_staminaSprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+    m_staminaSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY - 32,
@@ -1200,7 +1200,7 @@ b32 CGrunt::ShowToyTimeSprite() {
     HideStaminaSprite();
     HideWingzTimeSprite();
 
-    m_toyTimeSprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+    m_toyTimeSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY - 32,
@@ -1229,7 +1229,7 @@ b32 CGrunt::ShowWingzTimeSprite() {
 
     HideToyTimeSprite();
 
-    m_wingzTimeSprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+    m_wingzTimeSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY - 38,
@@ -1256,7 +1256,7 @@ b32 CGrunt::CreatePowerupSprite(i32 powerupId) {
         return false;
     }
 
-    m_powerupSprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+    m_powerupSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY,
@@ -1283,7 +1283,7 @@ b32 CGrunt::ShowSelectedSprite() {
         return false;
     }
 
-    m_selectedSprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+    m_selectedSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY,
@@ -2777,7 +2777,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
             m_routePassableMask = 0;
         }
         if (spawnWormhole != false) {
-            CSprite* spawned = g_gameReg->World()->ChildGroup()->CreateSprite(
+            CSprite* spawned = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                 0,
                 spawnPx,
                 spawnPy,
@@ -3313,13 +3313,13 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
         }
     }
 
-    CSoundMgr* sounds = (static_cast<CWap*>(m_ownerLogicRecord->GetWorld()))->SoundRegistry();
+    CSoundMgr* sounds = (static_cast<CWap*>(m_ownerLogicRecord->GetWorld()))->GetSoundMgr();
     sounds->PlaySound("GAME_ATTACK");
 
     switch (spell) {
         case SPELL_FREEZE: {
             CreateLightFx(
-                g_gameReg->World()->ChildGroup(),
+                g_gameReg->World()->GetDynamicMgr(),
                 m_lastTilePx.m_x,
                 m_lastTilePx.m_y,
                 SORTKEY_OVERLAY,
@@ -3338,7 +3338,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
         }
         case SPELL_HEALTH: {
             CreateLightFx(
-                g_gameReg->World()->ChildGroup(),
+                g_gameReg->World()->GetDynamicMgr(),
                 m_lastTilePx.m_x,
                 m_lastTilePx.m_y,
                 SORTKEY_OVERLAY,
@@ -3357,7 +3357,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
         }
         case SPELL_RESURRECTION: {
             CreateLightFx(
-                g_gameReg->World()->ChildGroup(),
+                g_gameReg->World()->GetDynamicMgr(),
                 m_lastTilePx.m_x,
                 m_lastTilePx.m_y,
                 SORTKEY_OVERLAY,
@@ -3374,7 +3374,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
         }
         case SPELL_RANDOM_TOYZ: {
             CreateLightFx(
-                g_gameReg->World()->ChildGroup(),
+                g_gameReg->World()->GetDynamicMgr(),
                 m_lastTilePx.m_x,
                 m_lastTilePx.m_y,
                 SORTKEY_OVERLAY,
@@ -3393,7 +3393,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
         }
         case SPELL_TELEPORT: {
             CreateLightFx(
-                g_gameReg->World()->ChildGroup(),
+                g_gameReg->World()->GetDynamicMgr(),
                 m_lastTilePx.m_x,
                 m_lastTilePx.m_y,
                 SORTKEY_OVERLAY,
@@ -3412,7 +3412,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
         }
         case SPELL_ROLLING_BALLZ: {
             CreateLightFx(
-                g_gameReg->World()->ChildGroup(),
+                g_gameReg->World()->GetDynamicMgr(),
                 m_lastTilePx.m_x,
                 m_lastTilePx.m_y,
                 SORTKEY_OVERLAY,
@@ -3422,7 +3422,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
                 true
             );
 
-            CSprite* northBall = g_gameReg->World()->ChildGroup()->CreateSprite(
+            CSprite* northBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                 0,
                 m_lastTilePx.m_x,
                 m_lastTilePx.m_y - TILE_SIZE_PX,
@@ -3440,7 +3440,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
                 static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
 
-            CSprite* eastBall = g_gameReg->World()->ChildGroup()->CreateSprite(
+            CSprite* eastBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                 0,
                 m_lastTilePx.m_x + TILE_SIZE_PX,
                 m_lastTilePx.m_y,
@@ -3458,7 +3458,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
                 static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
 
-            CSprite* southBall = g_gameReg->World()->ChildGroup()->CreateSprite(
+            CSprite* southBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                 0,
                 m_lastTilePx.m_x,
                 m_lastTilePx.m_y + TILE_SIZE_PX,
@@ -3476,7 +3476,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
                 static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
 
-            CSprite* westBall = g_gameReg->World()->ChildGroup()->CreateSprite(
+            CSprite* westBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                 0,
                 m_lastTilePx.m_x - TILE_SIZE_PX,
                 m_lastTilePx.m_y,
@@ -3525,7 +3525,7 @@ b32 CGrunt::LoseItem() {
         return false;
     }
 
-    CSprite* lossAnimation = g_gameReg->World()->ChildGroup()->CreateSprite(
+    CSprite* lossAnimation = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY,
@@ -3574,7 +3574,7 @@ void CGrunt::EnsureVehicleLoopSound(const char* key) {
         return;
     }
     CWap* world = g_gameReg->World();
-    CSound* cue = world->SoundRegistry()->GetSound(key);
+    CSound* cue = world->GetSoundMgr()->GetSound(key);
     if (cue == NULL) {
         return;
     }
@@ -3603,7 +3603,7 @@ void CGrunt::EnsurePowerupLoopSound(const char* key) {
     if (sound != NULL) {
         return;
     }
-    CSound* cue = g_gameReg->World()->SoundRegistry()->GetSound(key);
+    CSound* cue = g_gameReg->World()->GetSoundMgr()->GetSound(key);
     if (cue == NULL) {
         return;
     }

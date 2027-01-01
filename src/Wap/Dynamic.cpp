@@ -86,7 +86,7 @@ b32 CDynamic::EnsureHitLogic(CLogic* logicTemplate) {
         return false;
     }
     if (m_hitLogic != NULL) {
-        m_hitLogic->Unload();
+        m_hitLogic->Term();
     } else {
         m_hitLogic = new CLogic(m_world, m_id);
     }
@@ -99,7 +99,7 @@ b32 CDynamic::EnsureHitLogic(CLogic* logicTemplate) {
 
 RVA(0x00150f50, 0x35)
 void CDynamic::AddLogicHit(char* key) {
-    EnsureHitLogic(GetWorld()->GetLogicRegistry()->GetLogic(key));
+    EnsureHitLogic(GetWorld()->GetLogicMgr()->GetLogic(key));
 }
 
 RVA(0x00150f90, 0x98)
@@ -108,7 +108,7 @@ b32 CDynamic::EnsureAttackLogic(CLogic* logicTemplate) {
         return false;
     }
     if (m_attackLogic != NULL) {
-        m_attackLogic->Unload();
+        m_attackLogic->Term();
     } else {
         m_attackLogic = new CLogic(m_world, m_id);
     }
@@ -121,7 +121,7 @@ b32 CDynamic::EnsureAttackLogic(CLogic* logicTemplate) {
 
 RVA(0x00151030, 0x35)
 void CDynamic::AddLogicAttack(char* key) {
-    EnsureAttackLogic(GetWorld()->GetLogicRegistry()->GetLogic(key));
+    EnsureAttackLogic(GetWorld()->GetLogicMgr()->GetLogic(key));
 }
 
 RVA(0x00151070, 0x98)
@@ -130,7 +130,7 @@ b32 CDynamic::EnsureBumpLogic(CLogic* logicTemplate) {
         return false;
     }
     if (m_bumpLogic != NULL) {
-        m_bumpLogic->Unload();
+        m_bumpLogic->Term();
     } else {
         m_bumpLogic = new CLogic(m_world, m_id);
     }
@@ -143,7 +143,7 @@ b32 CDynamic::EnsureBumpLogic(CLogic* logicTemplate) {
 
 RVA(0x00151110, 0x35)
 void CDynamic::AddLogicBump(char* key) {
-    EnsureBumpLogic(GetWorld()->GetLogicRegistry()->GetLogic(key));
+    EnsureBumpLogic(GetWorld()->GetLogicMgr()->GetLogic(key));
 }
 
 RVA(0x00151150, 0x190)
@@ -264,19 +264,19 @@ b32 CDynamic::Serialize(CArchiver* ar) {
 
     memset(tmp, 0, sizeof(tmp));
     if (m_hitLogic != NULL) {
-        strcpy(tmp, GetWorld()->GetLogicRegistry()->FindLogicTypeKey(m_hitLogic));
+        strcpy(tmp, GetWorld()->GetLogicMgr()->FindLogicTypeKey(m_hitLogic));
     }
     ar->Write(tmp, SERIAL_NAME_LEN);
 
     memset(tmp, 0, sizeof(tmp));
     if (m_attackLogic != NULL) {
-        strcpy(tmp, GetWorld()->GetLogicRegistry()->FindLogicTypeKey(m_attackLogic));
+        strcpy(tmp, GetWorld()->GetLogicMgr()->FindLogicTypeKey(m_attackLogic));
     }
     ar->Write(tmp, SERIAL_NAME_LEN);
 
     memset(tmp, 0, sizeof(tmp));
     if (m_bumpLogic != NULL) {
-        strcpy(tmp, GetWorld()->GetLogicRegistry()->FindLogicTypeKey(m_bumpLogic));
+        strcpy(tmp, GetWorld()->GetLogicMgr()->FindLogicTypeKey(m_bumpLogic));
     }
     ar->Write(tmp, SERIAL_NAME_LEN);
     return true;
@@ -341,21 +341,21 @@ b32 CDynamic::Deserialize(CArchiver* ar) {
 
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-        if (!EnsureHitLogic(GetWorld()->GetLogicRegistry()->GetLogic(name))) {
+        if (!EnsureHitLogic(GetWorld()->GetLogicMgr()->GetLogic(name))) {
             return false;
         }
     }
 
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-        if (!EnsureAttackLogic(GetWorld()->GetLogicRegistry()->GetLogic(name))) {
+        if (!EnsureAttackLogic(GetWorld()->GetLogicMgr()->GetLogic(name))) {
             return false;
         }
     }
 
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-        if (!EnsureBumpLogic(GetWorld()->GetLogicRegistry()->GetLogic(name))) {
+        if (!EnsureBumpLogic(GetWorld()->GetLogicMgr()->GetLogic(name))) {
             return false;
         }
     }
@@ -371,7 +371,7 @@ b32 CDynamic::ResolveCarrier(CArchiver* ar) {
     }
     if (m_carrierId != 0) {
         m_carrier =
-            LookupObjectById(GetWorld()->ChildGroup()->m_registeredGameObjectsById, m_carrierId);
+            LookupObjectById(GetWorld()->GetDynamicMgr()->m_registeredGameObjectsById, m_carrierId);
     } else {
         m_carrier = NULL;
     }
@@ -412,10 +412,7 @@ b32 CDynamic::WriteSnapshot(CArchiver* ar, u32 flags) {
     snapshot.m_serialTypeId = serialTypeId;
     snapshot.m_logicTypeId = logicTypeId;
 
-    strcpy(
-        snapshot.m_logicTypeName,
-        GetWorld()->GetLogicRegistry()->FindLogicTypeKey(m_logicRecord)
-    );
+    strcpy(snapshot.m_logicTypeName, GetWorld()->GetLogicMgr()->FindLogicTypeKey(m_logicRecord));
     ar->Write(&snapshot, sizeof(snapshot));
     return true;
 }
@@ -483,7 +480,7 @@ b32 CLogic::Init(LogicRecordDispatchFn dispatch, i32 flags) {
 }
 
 RVA(0x00151e70, 0x3b)
-void CLogic::Unload() {
+void CLogic::Term() {
     m_dispatch = NULL;
     if (m_payload) {
         delete[] m_payload;

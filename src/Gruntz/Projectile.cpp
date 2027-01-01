@@ -218,7 +218,7 @@ b32 CProjectile::Init(
     m_curY = m_object->m_screenY;
     m_arrived = false;
 
-    m_shadow = g_gameReg->World()->ChildGroup()->CreateSprite(
+    m_shadow = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY,
@@ -364,7 +364,7 @@ void CProjectile::Move() {
                         default:
                             if (::PtInRect(g_gameReg->GetViewBounds(), m_targetPxX, m_targetPxY)) {
                                 CreateParticlez(
-                                    g_gameReg->World()->ChildGroup(),
+                                    g_gameReg->World()->GetDynamicMgr(),
                                     m_targetPxX,
                                     m_targetPxY,
                                     "LEVEL_DEATHSPLASH",
@@ -379,7 +379,7 @@ void CProjectile::Move() {
         } else {
             if (::PtInRect(g_gameReg->GetViewBounds(), m_targetPxX, m_targetPxY)) {
                 CreateParticlez(
-                    g_gameReg->World()->ChildGroup(),
+                    g_gameReg->World()->GetDynamicMgr(),
                     m_targetPxX,
                     m_targetPxY,
                     "GAME_WATER",
@@ -782,7 +782,7 @@ b32 CTimeBomb::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 RVA(0x000e2190, 0x83)
 b32 CProjectile::StartSoundLoop(const char* key) {
     if (m_sound == NULL && g_gameReg->IsSoundEnabled() != false) {
-        CSound* cue = g_gameReg->World()->SoundRegistry()->GetSound(key);
+        CSound* cue = g_gameReg->World()->GetSoundMgr()->GetSound(key);
         if (cue != NULL && cue->GetSound() != NULL) {
             m_sound = cue->GetSound()->AcquireInstance();
             if (m_sound != NULL) {

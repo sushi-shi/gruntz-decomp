@@ -46,8 +46,8 @@ RVA(0x00095140, 0x6e)
 b32 CHelpState::OnEnter(i32 previousState) {
     m_mgr->DefVideoResolution(false);
 
-    if (!m_world->GetDisplayBuffers()->HasOverlay()
-        && !m_world->GetDisplayBuffers()->CreateOverlay(
+    if (!m_world->GetPageMgr()->HasOverlay()
+        && !m_world->GetPageMgr()->CreateOverlay(
             false,
             IDX(RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW)
         )) {
@@ -68,7 +68,7 @@ b32 CHelpState::OnExit(i32 nextState) {
 RVA(0x000951f0, 0xeb)
 b32 CHelpState::OnUpdate() {
     IDirectDrawSurface* frontSurface =
-        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->GetDirectDrawSurface();
+        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->GetDirectDrawSurface();
     if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
         if (!OnRestore()) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 1093);
@@ -76,7 +76,7 @@ b32 CHelpState::OnUpdate() {
         }
     }
 
-    m_world->SoundRegistry()->TickVolumeRamps();
+    m_world->GetSoundMgr()->TickVolumeRamps();
 
     CInputDeviceGroup* devices = g_joystickDevices;
     i32 i;
@@ -97,7 +97,7 @@ b32 CHelpState::OnUpdate() {
 
 RVA(0x00095320, 0x56)
 b32 CHelpState::OnRestore() {
-    if (!m_world->GetDisplayBuffers()->RestoreLostSurfaces()) {
+    if (!m_world->GetPageMgr()->RestoreLostSurfaces()) {
         return false;
     }
     while (ShowCursor(false) >= 0) {

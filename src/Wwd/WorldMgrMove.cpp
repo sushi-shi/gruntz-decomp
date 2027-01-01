@@ -76,7 +76,7 @@ i32 CWorldMgr::MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
     i32 state = 0;
     i32 yLo = t->m_extent.top + y;
     while (yLo <= yHi) {
-        TileCollisionKind result = AxisProbe(xEnd, yLo);
+        TileCollisionKind result = GetTileAttribute(xEnd, yLo);
         if (result == TILEKIND_GROUND && t->HasFlags(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE)) {
             result = TILEKIND_CLEAR;
         }
@@ -110,7 +110,7 @@ i32 CWorldMgr::MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
     i32 state = 0;
     i32 yLo = t->m_extent.top + y;
     while (yLo <= yHi) {
-        TileCollisionKind result = AxisProbe(xEnd, yLo);
+        TileCollisionKind result = GetTileAttribute(xEnd, yLo);
         if (result == TILEKIND_GROUND && t->HasFlags(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE)) {
             result = TILEKIND_CLEAR;
         }
@@ -144,7 +144,7 @@ i32 CWorldMgr::MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
     i32 state = 0;
     i32 col = t->m_extent.left + x;
     while (col <= colHi) {
-        TileCollisionKind result = AxisProbe(col, fixedY);
+        TileCollisionKind result = GetTileAttribute(col, fixedY);
         if (result == TILEKIND_GROUND && t->HasFlags(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE)) {
             result = TILEKIND_CLEAR;
         }
@@ -178,7 +178,7 @@ i32 CWorldMgr::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
     i32 state = 0;
     i32 col = t->m_extent.left + x;
     while (col <= colHi) {
-        TileCollisionKind result = AxisProbe(col, fixedY);
+        TileCollisionKind result = GetTileAttribute(col, fixedY);
         if (result == TILEKIND_GROUND && t->HasFlags(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE)) {
             result = TILEKIND_CLEAR;
         }
@@ -211,7 +211,7 @@ RVA(0x00167a20, 0x11b)
 i32 CWorldMgr::ResolveRightX(CDynamic* t, i32 x, i32 y) {
     i32 limit = t->GetScreenX() + t->m_extent.right;
     for (x--; x > limit; x--) {
-        TileCollisionKind result = AxisProbe(x, y);
+        TileCollisionKind result = GetTileAttribute(x, y);
         if (result == TILEKIND_CLEAR) {
             return x - t->m_extent.right;
         }
@@ -225,7 +225,7 @@ RVA(0x00167b40, 0x11b)
 i32 CWorldMgr::ResolveLeftX(CDynamic* t, i32 x, i32 y) {
     i32 limit = t->GetScreenX() + t->m_extent.left;
     for (x++; x < limit; x++) {
-        TileCollisionKind result = AxisProbe(x, y);
+        TileCollisionKind result = GetTileAttribute(x, y);
         if (result == TILEKIND_CLEAR) {
             return x - t->m_extent.left;
         }
@@ -239,7 +239,7 @@ RVA(0x00167c60, 0x11b)
 i32 CWorldMgr::ResolveBottomY(CDynamic* t, i32 x, i32 y) {
     i32 limit = t->GetScreenY() + t->m_extent.bottom;
     for (y--; y > limit; y--) {
-        TileCollisionKind result = AxisProbe(x, y);
+        TileCollisionKind result = GetTileAttribute(x, y);
         if (result == TILEKIND_CLEAR) {
             return y - t->m_extent.bottom;
         }
@@ -253,7 +253,7 @@ RVA(0x00167d80, 0x11b)
 i32 CWorldMgr::ResolveTopY(CDynamic* t, i32 x, i32 y) {
     i32 limit = t->GetScreenY() + t->m_extent.top;
     for (y++; y < limit; y++) {
-        TileCollisionKind result = AxisProbe(x, y);
+        TileCollisionKind result = GetTileAttribute(x, y);
         if (result == TILEKIND_CLEAR) {
             return y - t->m_extent.top;
         }
@@ -267,12 +267,12 @@ b32 CWorldMgr::BroadPhase(CDynamic* t, i32 candX, i32 candY) {
     if (!t->HasFlags(WWD_GAME_OBJECT_FLAG_COLLIDE_WITH_OBJECTS)) {
         return false;
     }
-    CDynamicMgr* children = GetWorld()->ChildGroup();
+    CDynamicMgr* children = GetWorld()->GetDynamicMgr();
     POSITION pos = children->GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = children->NextChild(pos);
+        CDynamic* obj = children->GetNextObject(pos);
         if (obj != t && obj->HasFlags(WWD_GAME_OBJECT_FLAG_COLLIDE_WITH_OBJECTS) && t->BumpBits(obj)
-            && t->HasMovementBounds() && obj->HasMovementBounds()) {
+            && t->HasMoveRect() && obj->HasMoveRect()) {
             RECT bounds;
             if (!t->MoveRectsOverlapAt(t->GetScreenX(), t->GetScreenY(), obj, bounds)) {
                 if (t->MoveRectsOverlapAt(candX, candY, obj, bounds)) {

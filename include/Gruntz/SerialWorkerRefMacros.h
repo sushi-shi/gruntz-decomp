@@ -36,10 +36,7 @@
         g_serialCounter++;                                                                         \
         memset(name, 0, sizeof(name));                                                             \
         if ((field) != NULL) {                                                                     \
-            strcpy(                                                                                \
-                name,                                                                              \
-                static_cast<const char*>((mgr)->GetAnimationRegistry()->FindAnimationKey(field))   \
-            );                                                                                     \
+            strcpy(name, static_cast<const char*>((mgr)->GetAniMgr()->FindAnimationKey(field)));   \
         }                                                                                          \
         (ar)->Write(name, SERIAL_NAME_LEN);                                                        \
     } while (0)
@@ -67,7 +64,7 @@
         g_serialCounter++;                                                                         \
         (ar)->Read(name, SERIAL_NAME_LEN);                                                         \
         if (strlen(name) != 0) {                                                                   \
-            (field) = (mgr)->GetAnimationRegistry()->GetAni(name);                                 \
+            (field) = (mgr)->GetAniMgr()->GetAni(name);                                            \
         } else {                                                                                   \
             (field) = NULL;                                                                        \
         }                                                                                          \

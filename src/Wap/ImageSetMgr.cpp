@@ -29,14 +29,14 @@ static inline void MapGetNext(CMapStringToOb& map, POSITION& pos, CString& key, 
 }
 
 RVA(0x00154aa0, 0x20)
-b32 CImageSetMgr::IsReady() {
+b32 CImageSetMgr::Init() {
     memset(&g_bltFx, 0, sizeof(g_bltFx));
     g_bltFx.dwSize = sizeof(DDBLTFX);
     return true;
 }
 
 RVA(0x00154ac0, 0x12)
-void CImageSetMgr::Unload() {
+void CImageSetMgr::Term() {
     ClearImageSets();
     g_resourceInstallActive = false;
     g_surfaceColorKey = 0;

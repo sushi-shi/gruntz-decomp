@@ -95,7 +95,7 @@ b32 CSBI_MenuItem::Draw() {
         CImage* image = m_frame;
         if (image != NULL) {
             image->RenderFrame(
-                g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer(),
+                g_gameReg->World()->GetPageMgr()->GetBackPage(),
                 m_rect.left + image->GetAnchorX(),
                 m_rect.top + image->GetAnchorY(),
                 0
@@ -120,7 +120,7 @@ b32 CSBI_MenuItem::SetState(SbiMenuItemState state, b32 playHighlightSound) {
         m_owner->AddSelectedTabItems();
         m_owner->Redraw();
     } else if (state == MENUITEM_HIGHLIGHT && playHighlightSound) {
-        g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT2");
+        g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT2");
     }
     SetFrame(m_stateFrames->GetAt(IDX(state)));
     m_state = state;

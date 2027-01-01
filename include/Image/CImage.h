@@ -40,7 +40,7 @@ public:
 
     virtual b32 IsValid() OVERRIDE;
 
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
     virtual b32 CreateBlankSurface(i32 width, i32 height, b32 keyed);
@@ -100,7 +100,7 @@ public:
 };
 
 inline CImage::~CImage() {
-    Unload();
+    Term();
 }
 
 RVA(0x000d5dc0, 0xb)

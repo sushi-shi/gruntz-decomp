@@ -92,7 +92,7 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_activeWindow = 0;
     m_idleWindow = m_object->GetDamage();
     m_pulseEpoch = g_frameTime;
-    CAni* entry = g_gameReg->World()->GetAnimationRegistry()->GetAni("LEVEL_STATICHAZARDGO");
+    CAni* entry = g_gameReg->World()->GetAniMgr()->GetAni("LEVEL_STATICHAZARDGO");
     if (entry != NULL) {
         i32 durationMs = entry->GetDurationMs();
         m_activeWindow = g_buteMgr.GetInt("Hazardz", "AniPad", 100) + durationMs;

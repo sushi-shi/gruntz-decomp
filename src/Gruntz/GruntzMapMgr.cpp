@@ -206,8 +206,8 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     }
 
     CDynamicMgr* childGroup = g_gameReg->m_world->m_childGroup;
-    for (CDynamic* obj = childGroup->FirstChild(); obj != NULL;
-         obj = g_gameReg->m_world->m_childGroup->NextChild()) {
+    for (CDynamic* obj = childGroup->GetFirstObject(); obj != NULL;
+         obj = g_gameReg->m_world->m_childGroup->GetNextObject()) {
 
         if (obj->m_logicRecord->m_dispatch == &ExitTrigger) {
             i32 tileX = obj->m_screenX / TILE_SIZE_PX;

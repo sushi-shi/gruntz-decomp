@@ -5,20 +5,20 @@
 #include <Wap/Dynamic.h>
 
 RVA(0x00031250, 0x33)
-inline CDynamic* CDynamicMgr::NextSpriteChild() {
+inline CSprite* CDynamicMgr::GetNextSprite() {
     if (m_spriteScanCursor == NULL) {
         return NULL;
     }
-    CDynamic* object = NextChild(m_spriteScanCursor);
+    CDynamic* object = GetNextObject(m_spriteScanCursor);
     if (object->GetType() == CLASSID_WWD_SPRITE_OBJECT) {
-        return object;
+        return static_cast<CSprite*>(object);
     }
-    return NextSpriteChild();
+    return GetNextSprite();
 }
 
-inline CDynamic* CDynamicMgr::FirstSpriteChild() {
+inline CSprite* CDynamicMgr::GetFirstSprite() {
     m_spriteScanCursor = m_list.GetHeadPosition();
-    return NextSpriteChild();
+    return GetNextSprite();
 }
 
 #endif // GRUNTZ_DYNAMICMGRSCANINLINE_H

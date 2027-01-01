@@ -277,7 +277,7 @@ CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     Coord focus = ScreenPos(m_object);
     slot->m_focusX = focus.m_x;
     slot->m_focusY = focus.m_y;
-    CDynamic* e = g_gameReg->World()->ChildGroup()->CreateSprite(
+    CDynamic* e = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY,
@@ -314,7 +314,7 @@ b32 CExitTrigger::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             arc->Read(&key, sizeof(key));
             if (key != 0) {
                 CDynamic* obj =
-                    LookupObjectById(holder->ChildGroup()->m_registeredGameObjectsById, key);
+                    LookupObjectById(holder->GetDynamicMgr()->m_registeredGameObjectsById, key);
                 m_warlordLogic = static_cast<CWarlord*>(obj->GetLogicRecord()->UserLogic());
                 if (m_warlordLogic == NULL) {
                     return false;
@@ -407,7 +407,7 @@ i32 CExitTrigger::Idle() {
             CPlayerSlot* claimed = &g_gameReg->GetPlayer(hitPlayerIndex);
             if (claimed != NULL) {
                 CDynamic* warlordObj = LookupObjectById(
-                    g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                    g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
                     claimed->GetWarlordObjectId()
                 );
                 CWarlord* wl = static_cast<CWarlord*>(warlordObj->GetLogicRecord()->UserLogic());
@@ -415,10 +415,10 @@ i32 CExitTrigger::Idle() {
                     wl->SetJoy();
                 }
             }
-            CDynamicMgr* grp = g_gameReg->World()->ChildGroup();
+            CDynamicMgr* grp = g_gameReg->World()->GetDynamicMgr();
             POSITION pos = grp->GetHeadPosition();
             while (pos != NULL) {
-                CDynamic* cur = grp->NextChild(pos);
+                CDynamic* cur = grp->GetNextObject(pos);
                 if (cur->GetLogicRecord()->GetDispatch() == GruntCreationPoint
                     && cur->GetSmarts() == owningPlayer) {
                     cur->SetSmarts(hitPlayerIndex);
@@ -473,17 +473,17 @@ i32 CExitTrigger::Idle() {
                 m_warlordLogic->SetDeath();
                 m_warlordLogic = NULL;
             }
-            CDynamicMgr* grp = g_gameReg->World()->ChildGroup();
+            CDynamicMgr* grp = g_gameReg->World()->GetDynamicMgr();
             POSITION pos = grp->GetHeadPosition();
             while (pos != NULL) {
-                CDynamic* cur = grp->NextChild(pos);
+                CDynamic* cur = grp->GetNextObject(pos);
                 LogicRecordDispatchFn dispatch = cur->GetLogicRecord()->GetDispatch();
                 if (dispatch == GruntCreationPoint || dispatch == FortressFlag) {
                     if (cur->GetSmarts() == m_object->GetSmarts()) {
                         i32 x = cur->m_screenX;
                         i32 y = cur->m_screenY;
                         if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                            CSprite* fx = g_gameReg->World()->ChildGroup()->CreateSprite(
+                            CSprite* fx = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                                 0,
                                 x,
                                 y,
@@ -577,13 +577,13 @@ i32 CWormhole::Idle() {
         return 0;
     }
 
-    CObList* list = g_gameReg->World()->ChildGroup()->GetList();
+    CObList* list = g_gameReg->World()->GetDynamicMgr()->GetList();
     if (list == NULL) {
         return 0;
     }
     POSITION pos = list->GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = g_gameReg->World()->ChildGroup()->NextChild(pos);
+        CDynamic* obj = g_gameReg->World()->GetDynamicMgr()->GetNextObject(pos);
         if (obj != NULL) {
             CLogic* record = obj->GetLogicRecord();
             if (record->GetDispatch() == &Teleporter && obj->m_screenX == teleporterX
@@ -869,7 +869,7 @@ i32 CTeleporter::Idle() {
         g_gameReg->GetStatsMgr()->m_secretsFound++;
         SwitchAnimationByName("GAME_TELEPORTERCLOSE", 0);
         CSprite* s = m_object;
-        CSprite* spawned = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* spawned = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
             0,
             s->GetPowerup() * TILE_SIZE_PX + TILE_HALF_PX,
             s->GetDamage() * TILE_SIZE_PX + TILE_HALF_PX,
@@ -886,7 +886,7 @@ i32 CTeleporter::Idle() {
         }
     } else {
         CSprite* s = m_object;
-        CSprite* spawned = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* spawned = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
             0,
             s->m_speedX * TILE_SIZE_PX + TILE_HALF_PX,
             s->m_speedY * TILE_SIZE_PX + TILE_HALF_PX,
@@ -1012,7 +1012,7 @@ i32 CSecretTeleporterTrigger::Idle() {
             ->FindGruntAtPoint(o->m_screenX, o->m_screenY, &playerIndex, &unitIndex, true);
     if (hit != NULL) {
         o = m_object;
-        CSprite* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* spr = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
             0,
             (o->GetScore() << TILE_SHIFT_PX) + TILE_HALF_PX,
             (o->GetPoints() << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -1349,7 +1349,7 @@ i32 CWarlord::Death() {
         i32 x = o->m_screenX;
         if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
             CreateParticlez(
-                g_gameReg->World()->ChildGroup(),
+                g_gameReg->World()->GetDynamicMgr(),
                 x - 30,
                 y + 10,
                 "LEVEL_FORTSPLASH",

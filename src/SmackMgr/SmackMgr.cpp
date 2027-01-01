@@ -55,12 +55,12 @@ b32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
         return false;
     }
     if (m_directDraw2->SetCooperativeLevel(window, coopFlags) != DD_OK) {
-        HandleError();
+        ReleaseDisplay();
         return false;
     }
     if (m_directDraw2->SetDisplayMode(info.m_width, info.m_height, IDX(info.m_bpp), 0, 0)
         != DD_OK) {
-        HandleError();
+        ReleaseDisplay();
         return false;
     }
 
@@ -69,7 +69,7 @@ b32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
     m_primaryDesc.dwFlags = DDSD_CAPS;
     m_primaryDesc.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
     if (m_directDraw2->CreateSurface(&m_primaryDesc, &m_primaryRaw, NULL) != DD_OK) {
-        HandleError();
+        ReleaseDisplay();
         return false;
     }
 
@@ -78,11 +78,11 @@ b32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
         return false;
     }
 
-    Snapshot(window);
+    InitPalette(window);
 
     if (mode->m_bpp == BPP_PALETTED_8) {
         if (m_directDraw2->CreatePalette(DDPCAPS_8BIT, m_palEntries, &m_palette, NULL) != DD_OK) {
-            HandleError();
+            ReleaseDisplay();
             return false;
         }
         m_primary->SetPalette(m_palette);
@@ -90,12 +90,12 @@ b32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
     }
 
     if (mode->m_bpp == BPP_RGB_24) {
-        HandleError();
+        ReleaseDisplay();
         return false;
     }
     if (mode->m_bpp == BPP_RGB_16) {
         if (!SelectSmackBufferFormat16()) {
-            HandleError();
+            ReleaseDisplay();
             return false;
         }
     }
@@ -109,7 +109,7 @@ b32 CSmackMgr::Init(HWND window, DDModeInfo* mode, u32 coopFlags) {
     m_streamOpen = false;
     ShowCursor(false);
     m_initialized = true;
-    FreeAll();
+    ClearPlaylist();
     return true;
 }
 
@@ -143,7 +143,7 @@ int CSmackMgr::CreateVideoWindow(DDModeInfo* mode, u32 coopFlags) {
 }
 
 RVA(0x0017c3f0, 0x120)
-b32 CSmackMgr::InitMode(
+b32 CSmackMgr::Init(
     HWND wnd,
     IDirectDraw2* dd2,
     IDirectDrawSurface* primary,
@@ -156,23 +156,23 @@ b32 CSmackMgr::InitMode(
     m_directDraw2 = dd2;
     m_borrowedDisplayResources = true;
     m_primary = primary;
-    Snapshot(wnd);
+    InitPalette(wnd);
     ColorDepth bpp = static_cast<ColorDepth>(desc.ddpfPixelFormat.dwRGBBitCount);
     if (bpp == BPP_PALETTED_8) {
         if (m_directDraw2->CreatePalette(DDPCAPS_8BIT, m_palEntries, &m_palette, NULL) != DD_OK) {
-            HandleError();
+            ReleaseDisplay();
             return false;
         }
         m_primary->SetPalette(m_palette);
         m_smackBufMode = 0;
     }
     if (bpp == BPP_RGB_24) {
-        HandleError();
+        ReleaseDisplay();
         return false;
     }
     if (bpp == BPP_RGB_16) {
         if (!SelectSmackBufferFormat16()) {
-            HandleError();
+            ReleaseDisplay();
             return false;
         }
     }
@@ -186,20 +186,20 @@ b32 CSmackMgr::InitMode(
     m_directSound = dsound;
     ShowCursor(false);
     m_initialized = true;
-    FreeAll();
+    ClearPlaylist();
     return true;
 }
 
 RVA(0x0017c510, 0x5e)
-void CSmackMgr::Teardown() {
+void CSmackMgr::Term() {
     if (!m_initialized) {
         return;
     }
     CloseSmacker();
-    FreeAll();
+    ClearPlaylist();
     m_window = NULL;
     m_initialized = false;
-    HandleError();
+    ReleaseDisplay();
     if (m_videoWnd) {
         m_videoWnd->DestroyWindow();
         delete m_videoWnd;
@@ -209,7 +209,7 @@ void CSmackMgr::Teardown() {
 }
 
 RVA(0x0017c570, 0xc0)
-b32 CSmackMgr::OpenLo(
+b32 CSmackMgr::Open(
     const char* src,
     MovieLayout mode,
     MovieOpenFlags openFlags,
@@ -246,7 +246,7 @@ b32 CSmackMgr::OpenLo(
 }
 
 RVA(0x0017c630, 0xc0)
-b32 CSmackMgr::OpenHi(
+b32 CSmackMgr::Open(
     i32 srcHandle,
     MovieLayout mode,
     MovieOpenFlags openFlags,
@@ -300,16 +300,16 @@ b32 CSmackMgr::Open(
     if (!m_decodeStore.Init()) {
         return false;
     }
-    if (!m_decodeStore.ReadArchive(path)) {
+    if (!m_decodeStore.OpenArchive(path)) {
         m_decodeStore.Close();
         return false;
     }
-    i32 handle = m_decodeStore.Lookup(entryId);
+    i32 handle = m_decodeStore.SeekFile(entryId);
     if (handle == 0) {
         m_decodeStore.Close();
         return false;
     }
-    if (!OpenHi(handle, mode, openFlags, origin, rect)) {
+    if (!Open(handle, mode, openFlags, origin, rect)) {
         m_decodeStore.Close();
         return false;
     }
@@ -317,7 +317,7 @@ b32 CSmackMgr::Open(
 }
 
 RVA(0x0017c790, 0x14a)
-MoviePlaybackResult CSmackMgr::Pump(MoviePumpFlags pumpFlags, i32 count) {
+MoviePlaybackResult CSmackMgr::Play(MoviePumpFlags pumpFlags, i32 count) {
     if (!m_initialized || count < -1 || count == 0) {
         return MOVIE_RESULT_ERROR;
     }
@@ -350,7 +350,7 @@ MoviePlaybackResult CSmackMgr::Pump(MoviePumpFlags pumpFlags, i32 count) {
             if (SmackWait(m_smackHandle)) {
                 continue;
             }
-            if (Frame()) {
+            if (NextFrame()) {
                 continue;
             }
             if (count != -1 && ++m_loopCount > count) {
@@ -364,7 +364,7 @@ MoviePlaybackResult CSmackMgr::Pump(MoviePumpFlags pumpFlags, i32 count) {
 }
 
 RVA(0x0017c8e0, 0xca)
-b32 CSmackMgr::Advance(IDirectDrawSurface* target, i32 loops) {
+b32 CSmackMgr::PlayFrame(IDirectDrawSurface* target, i32 loops) {
     if (!target || !m_initialized || loops < -1 || loops == 0) {
         return false;
     }
@@ -375,7 +375,7 @@ b32 CSmackMgr::Advance(IDirectDrawSurface* target, i32 loops) {
     if (SmackWait(m_smackHandle) == 0) {
         IDirectDrawSurface* primary = m_primary;
         m_primary = target;
-        result = Frame();
+        result = NextFrame();
         if (!result) {
             if (loops == -1 || ++m_loopCount <= loops) {
                 SmackSoundOnOff(m_smackHandle, 0);
@@ -430,14 +430,14 @@ void CSmackMgr::ResetPalette() {
 }
 
 RVA(0x0017caa0, 0x13b)
-b32 CSmackMgr::Frame() {
+b32 CSmackMgr::NextFrame() {
     if (m_smackHandle->NewPalette && m_bpp == BPP_PALETTED_8) {
         UploadPalette();
     }
     DecodeFrame();
     if (m_blitMode != MOVIE_DEST_RECT) {
         while (SmackToBufferRect(m_smackHandle, 0) != 0) {
-            BlitRegion(
+            BlitRect(
                 m_smackHandle->LastRectx,
                 m_smackHandle->LastRecty,
                 m_smackHandle->LastRectw,
@@ -445,7 +445,7 @@ b32 CSmackMgr::Frame() {
             );
         }
     } else {
-        BlitRegion(0, 0, m_smackHandle->Width, m_smackHandle->Height);
+        BlitRect(0, 0, m_smackHandle->Width, m_smackHandle->Height);
     }
     Smack* s = m_smackHandle;
     if (s->FrameNum == s->Frames - 1) {
@@ -456,7 +456,7 @@ b32 CSmackMgr::Frame() {
 }
 
 RVA(0x0017cbe0, 0x97)
-b32 CSmackMgr::CheckGrid() {
+b32 CSmackMgr::CreateSourceSurface() {
     memset(&m_srcDesc, 0, sizeof(m_srcDesc));
     m_srcDesc.dwSize = sizeof(m_srcDesc);
     m_srcDesc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
@@ -476,7 +476,7 @@ b32 CSmackMgr::CheckGrid() {
 }
 
 RVA(0x0017cc80, 0x109)
-void CSmackMgr::HandleError() {
+void CSmackMgr::ReleaseDisplay() {
     SAFE_RELEASE(m_srcSurf);
     SAFE_RELEASE(m_srcSurfRaw);
     if (m_bpp == BPP_PALETTED_8) {
@@ -499,7 +499,7 @@ void CSmackMgr::HandleError() {
 }
 
 RVA(0x0017cd90, 0x58)
-void CSmackMgr::Snapshot(HWND hWnd) {
+void CSmackMgr::InitPalette(HWND hWnd) {
     HDC hdc = GetDC(hWnd);
     GetSystemPaletteEntries(hdc, 0, PALETTE_ENTRY_COUNT, m_palEntries);
     for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
@@ -512,7 +512,7 @@ void CSmackMgr::Snapshot(HWND hWnd) {
 }
 
 RVA(0x0017cdf0, 0x1c6)
-i32 CSmackMgr::BlitRegion(i32 x, i32 y, i32 w, i32 h) {
+i32 CSmackMgr::BlitRect(i32 x, i32 y, i32 w, i32 h) {
     RECT dst, src;
     if (m_destRect != NULL) {
         SET_RECT_COMPONENTS(
@@ -609,7 +609,7 @@ b32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
     if (m_smackHandle->Height > m_screenHeight) {
         return false;
     }
-    if (!CheckGrid()) {
+    if (!CreateSourceSurface()) {
         return false;
     }
 
@@ -786,7 +786,7 @@ b32 CSmackMgr::AddToPlaylist(
 }
 
 RVA(0x0017d600, 0xad)
-b32 CSmackMgr::RemoveAt(i32 idx) {
+b32 CSmackMgr::RemoveFromPlaylist(i32 idx) {
     if (!m_initialized) {
         return false;
     }
@@ -805,13 +805,13 @@ b32 CSmackMgr::RemoveAt(i32 idx) {
 }
 
 RVA(0x0017d6b0, 0x70)
-b32 CSmackMgr::FreeAll() {
+b32 CSmackMgr::ClearPlaylist() {
     if (!m_initialized) {
         return false;
     }
     i32 count = m_playlist.GetSize();
     for (i32 i = 0; i < count; i++) {
-        if (!RemoveAt(1)) {
+        if (!RemoveFromPlaylist(1)) {
             return false;
         }
     }
@@ -835,7 +835,7 @@ MoviePlaybackResult CSmackMgr::PlayList(i32 loops) {
                 return MOVIE_RESULT_ERROR;
             }
             if (clip->m_openArg == 0) {
-                if (!OpenLo(
+                if (!Open(
                         clip->m_src,
                         clip->m_blitMode,
                         clip->m_openFlags,
@@ -856,7 +856,7 @@ MoviePlaybackResult CSmackMgr::PlayList(i32 loops) {
                     return MOVIE_RESULT_ERROR;
                 }
             }
-            MoviePlaybackResult result = Pump(m_playlist[i]->m_pumpFlags, m_playlist[i]->m_count);
+            MoviePlaybackResult result = Play(m_playlist[i]->m_pumpFlags, m_playlist[i]->m_count);
             if (result != MOVIE_RESULT_FINISHED) {
                 CloseSmacker();
                 return result;

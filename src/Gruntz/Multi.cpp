@@ -370,7 +370,7 @@ b32 CMulti::OnExit(i32 nextState) {
     }
     if (nextState != GAMESTATE_HELP) {
         RECT r;
-        m_world->GetDisplayBuffers()->GetOverlayBuffer()->GetSurface()->Fill(0);
+        m_world->GetPageMgr()->GetOverlayPage()->GetSurface()->Fill(0);
         CString s;
         s.LoadString(IDS_PLEASE_WAIT);
         tagSIZE mode = m_mgr->GetModeSize();
@@ -539,7 +539,7 @@ b32 CMulti::OnUpdate() {
 RVA(0x000b6b40, 0x29e)
 b32 CMulti::UpdateGameFrame() {
     b32 ready = FrameSyncWait();
-    if (m_roundComplete == false && m_mgr->GetFrameGate() && ready == false) {
+    if (m_roundComplete == false && m_mgr->IsPaused() && ready == false) {
         DrawGameFrame();
         return true;
     }
@@ -573,8 +573,8 @@ b32 CMulti::UpdateGameFrame() {
         g_period500CountdownMs = FRAME_CLOCK_PERIOD_500_MS;
     }
     CountDown(g_period500CountdownMs, g_frameDelta);
-    m_world->ChildGroup()->UpdateObjects(false);
-    m_world->ChildGroup()->CollideBroadcast();
+    m_world->GetDynamicMgr()->UpdateObjects(false);
+    m_world->GetDynamicMgr()->CollideBroadcast();
     m_mgr->m_triggerMgr->Update(g_frameDelta);
     m_statusBar->Update(g_frameDelta);
     SoundStream* soundStream = m_world->m_soundStream;
@@ -594,23 +594,23 @@ b32 CMulti::UpdateGameFrame() {
 
 RVA(0x000b6e90, 0x34d)
 void CMulti::DrawGameFrame() {
-    if (m_roundComplete == false && m_mgr->GetFrameGate()) {
+    if (m_roundComplete == false && m_mgr->IsPaused()) {
         RestoreCursorBackground();
         DrawVisibleWorld();
         m_statusBar->Draw();
-        CVirtPage* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* backBuffer = m_world->GetPageMgr()->GetBackPage();
         if (backBuffer == NULL) {
             return;
         }
         UpdateCursor(g_frameDelta);
         DrawCursor(backBuffer);
-        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
+        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->Flip(NULL);
         return;
     }
     RestoreCursorBackground();
     ChangeView();
     if (m_tinyViewportCurseActive) {
-        m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface()->Fill(0);
+        m_world->GetPageMgr()->GetBackPage()->GetSurface()->Fill(0);
         m_statusBar->Redraw();
     }
     if (m_selectionDragActive == false) {
@@ -642,10 +642,10 @@ void CMulti::DrawGameFrame() {
             );
         }
         m_minimap->Update(g_frameDelta, false);
-        m_minimap->Draw(m_world->GetDisplayBuffers()->GetBackBuffer(), &rc);
+        m_minimap->Draw(m_world->GetPageMgr()->GetBackPage(), &rc);
     }
     m_mgr->GetChatMgr()->Update(g_frameDelta);
-    CVirtPage* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* backBuffer = m_world->GetPageMgr()->GetBackPage();
     if (backBuffer == NULL) {
         return;
     }
@@ -657,7 +657,7 @@ void CMulti::DrawGameFrame() {
     if (m_selectionDragActive) {
         backBuffer->DrawBox(&m_selectionRect, 0xff);
     }
-    m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
+    m_world->GetPageMgr()->GetFrontPage()->GetSurface()->Flip(NULL);
     ScreenPos_Update(g_gameReg, m_statusBar, m_tinyViewportCurseActive);
     if (m_world->m_level->m_mainPlane != NULL) {
         m_world->m_level->m_mainPlane->DeactivateDistantObjects();
@@ -695,9 +695,9 @@ b32 CMulti::SetupLobbyConnection() {
         return false;
     }
 
-    m_world->GetDisplayBuffers()->CopyFrontToBackBuffers();
+    m_world->GetPageMgr()->CopyFrontToBackBuffers();
 
-    m_world->GetDeviceManager()->FlipToGDISurface();
+    m_world->GetDirectDrawMgr()->FlipToGDISurface();
     m_stateResources = savedResources;
     while (ShowCursor(true) < 0) {
     }
@@ -752,7 +752,7 @@ b32 CMulti::SetupNetworkConnection() {
         return false;
     }
     LoadAndDisplayScreen("BACKGND", 0, 0, 1, 0);
-    m_world->GetDisplayBuffers()->CopyFrontToBackBuffers();
+    m_world->GetPageMgr()->CopyFrontToBackBuffers();
     CNetService* provider = SelectNetworkService();
     if (!provider) {
         return false;
@@ -1096,7 +1096,7 @@ b32 CMulti::StartSession() {
     if (m_isHost) {
         SaveDelaySettings();
     } else {
-        m_world->SoundRegistry()->PlaySound("GAME_KEY");
+        m_world->GetSoundMgr()->PlaySound("GAME_KEY");
         ActiveWait(250);
     }
     return true;
@@ -1518,7 +1518,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             }
             m_mgr->GetChatMgr()
                 ->AddString(text, GAME_TEXT_COLORED | GAME_TEXT_SHADOW, IDX(player->GetColor()));
-            m_world->SoundRegistry()->PlaySound("GAME_CHAT");
+            m_world->GetSoundMgr()->PlaySound("GAME_CHAT");
             break;
         }
 
@@ -1872,7 +1872,7 @@ b32 CMulti::HandlePlayerCreated(LPDPMSG_CREATEPLAYERORGROUP message) {
                 SendVersionInfo(player);
             }
         }
-        m_world->SoundRegistry()->PlaySound("GAME_MENUS_SELECT");
+        m_world->GetSoundMgr()->PlaySound("GAME_MENUS_SELECT");
         return true;
     }
     SendToPlayer(message->dpId, NETMSG_GAME_CLOSED, DPSEND_GUARANTEED);

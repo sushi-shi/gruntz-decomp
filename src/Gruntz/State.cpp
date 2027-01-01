@@ -73,26 +73,26 @@ b32 CState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
         m_world->GetImageRegistry()->LoadImageSetsFromTree(imageResources, "GAME", "_");
         g_resourceInstallActive = false;
     }
-    if (!m_world->SoundRegistry()->HasWithPrefix("GAME")) {
+    if (!m_world->GetSoundMgr()->HasWithPrefix("GAME")) {
         CRezDir* soundResources = m_resourceArchive->GetDirFromPath("GAME_SOUNDZ");
         if (soundResources == NULL) {
             return false;
         }
-        m_world->SoundRegistry()->LoadFromTree(soundResources, "GAME", "_");
+        m_world->GetSoundMgr()->LoadFromTree(soundResources, "GAME", "_");
     }
-    if (!m_world->GetAnimationRegistry()->HasWithPrefix("GAME")) {
+    if (!m_world->GetAniMgr()->HasWithPrefix("GAME")) {
         CRezDir* animationResources = m_resourceArchive->GetDirFromPath("GAME_ANIZ");
         if (animationResources == NULL) {
             return false;
         }
-        m_world->GetAnimationRegistry()->LoadFromTree(animationResources, "GAME", "_");
+        m_world->GetAniMgr()->LoadFromTree(animationResources, "GAME", "_");
     }
 
     if (!m_mgr->GruntPalettes()->BuildToolToyColorTable(m_mgr->m_resourceArchive)) {
         return false;
     }
     if (m_cursorSavedSurfaces[0] == NULL && m_cursorSavedSurfaces[1] == NULL) {
-        CDirectDrawMgr* deviceManager = m_world->GetDeviceManager();
+        CDirectDrawMgr* deviceManager = m_world->GetDirectDrawMgr();
         if (deviceManager == NULL) {
             return false;
         }
@@ -120,19 +120,19 @@ void CState::Term() {
         return;
     }
     if (m_cursorSavedSurfaces[0] != NULL) {
-        m_world->GetDeviceManager()->RemoveSurface(m_cursorSavedSurfaces[0]);
+        m_world->GetDirectDrawMgr()->RemoveSurface(m_cursorSavedSurfaces[0]);
         m_cursorSavedSurfaces[0] = NULL;
     }
     if (m_cursorSavedSurfaces[1] != NULL) {
-        m_world->GetDeviceManager()->RemoveSurface(m_cursorSavedSurfaces[1]);
+        m_world->GetDirectDrawMgr()->RemoveSurface(m_cursorSavedSurfaces[1]);
         m_cursorSavedSurfaces[1] = NULL;
     }
     if (m_ownedSurface0 != NULL) {
-        m_world->GetDeviceManager()->RemoveSurface(m_ownedSurface0);
+        m_world->GetDirectDrawMgr()->RemoveSurface(m_ownedSurface0);
         m_ownedSurface0 = NULL;
     }
     if (m_ownedSurface1 != NULL) {
-        m_world->GetDeviceManager()->RemoveSurface(m_ownedSurface1);
+        m_world->GetDirectDrawMgr()->RemoveSurface(m_ownedSurface1);
         m_ownedSurface1 = NULL;
     }
     m_ready = false;
@@ -174,10 +174,10 @@ b32 CState::LoadScreen(
         page = DDRAW_PAGE_OVERLAY;
     }
 
-    CPageMgr* buffers = m_world->GetDisplayBuffers();
+    CPageMgr* buffers = m_world->GetPageMgr();
     if (!buffers->LoadPageImage(imageResource, page)) {
         if (useOverlay) {
-            if (!m_world->GetDisplayBuffers()->LoadPageImage(imageResource, DDRAW_PAGE_BACK)) {
+            if (!m_world->GetPageMgr()->LoadPageImage(imageResource, DDRAW_PAGE_BACK)) {
                 return false;
             }
         }
@@ -202,7 +202,7 @@ b32 CState::DisplayScreen(
     if (!m_stateResources) {
         return false;
     }
-    m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
+    m_world->GetPageMgr()->GetFrontPage()->GetSurface()->Flip(NULL);
     return true;
 }
 
@@ -242,10 +242,10 @@ b32 CState::CircleFadeOut(
     if (faderMgr == NULL) {
         return false;
     }
-    if (m_world->GetDeviceManager() == NULL) {
+    if (m_world->GetDirectDrawMgr() == NULL) {
         return false;
     }
-    CDDSurface* surface = m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface();
+    CDDSurface* surface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (surface == NULL) {
         return false;
     }
@@ -264,7 +264,7 @@ b32 CState::CircleFadeOut(
     m_mgr->PauseMusicIfEnabled();
     if (g_disableFades) {
         ActiveWait(durationMs);
-        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Fill(0);
+        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->Fill(0);
     } else {
         fader->RunFade(durationMs, leadMs, false);
     }
@@ -291,14 +291,14 @@ b32 CState::CircleFadeIn(i32 centerX, i32 centerY, unsigned long durationMs, uns
     if (faderMgr == NULL) {
         return false;
     }
-    if (m_world->GetDeviceManager() == NULL) {
+    if (m_world->GetDirectDrawMgr() == NULL) {
         return false;
     }
-    CDDSurface* targetSurface = m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface();
+    CDDSurface* targetSurface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (targetSurface == NULL) {
         return false;
     }
-    CDDSurface* sourceSurface = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
+    CDDSurface* sourceSurface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
     if (sourceSurface == NULL) {
         return false;
     }
@@ -317,7 +317,7 @@ b32 CState::CircleFadeIn(i32 centerX, i32 centerY, unsigned long durationMs, uns
     m_mgr->PauseMusicIfEnabled();
     if (g_disableFades) {
         ActiveWait(durationMs);
-        BltToSurface(m_world->GetDisplayBuffers()->GetFrontSurface(), sourceSurface, NULL);
+        BltToSurface(m_world->GetPageMgr()->GetFrontPage(), sourceSurface, NULL);
     } else {
         fader->RunFade(durationMs, leadMs, false);
     }
@@ -331,7 +331,7 @@ b32 CState::DrawStateText(i32 x, i32 y, char* str, i32 color, i32 bkMode) {
     if (str == NULL) {
         return false;
     }
-    CDDSurface* surface = m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface();
+    CDDSurface* surface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (surface == NULL) {
         return false;
     }
@@ -355,14 +355,14 @@ b32 CState::DissolveFade(i32 intensityPercent, unsigned long durationMs, unsigne
     if (faderMgr == NULL) {
         return false;
     }
-    if (m_world->GetDeviceManager() == NULL) {
+    if (m_world->GetDirectDrawMgr() == NULL) {
         return false;
     }
-    CDDSurface* targetSurface = m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface();
+    CDDSurface* targetSurface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (targetSurface == NULL) {
         return false;
     }
-    CDDSurface* sourceSurface = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
+    CDDSurface* sourceSurface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
     if (sourceSurface == NULL) {
         return false;
     }
@@ -380,7 +380,7 @@ b32 CState::DissolveFade(i32 intensityPercent, unsigned long durationMs, unsigne
     m_mgr->PauseMusicIfEnabled();
     if (g_disableFades) {
         ActiveWait(durationMs);
-        BltToSurface(m_world->GetDisplayBuffers()->GetFrontSurface(), sourceSurface, NULL);
+        BltToSurface(m_world->GetPageMgr()->GetFrontPage(), sourceSurface, NULL);
     } else {
         fader->RunFade(durationMs, leadMs, false);
     }
@@ -400,18 +400,18 @@ b32 CState::DissolveFadeIn(
     if (faderMgr == NULL) {
         return false;
     }
-    if (m_world->GetDeviceManager() == NULL) {
+    if (m_world->GetDirectDrawMgr() == NULL) {
         return false;
     }
-    CDDSurface* targetSurface = m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface();
+    CDDSurface* targetSurface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (targetSurface == NULL) {
         return false;
     }
     CDDSurface* sourceSurface;
-    if (useOverlay && m_world->GetDisplayBuffers()->HasOverlay()) {
-        sourceSurface = m_world->GetDisplayBuffers()->GetOverlayBuffer()->GetSurface();
+    if (useOverlay && m_world->GetPageMgr()->HasOverlay()) {
+        sourceSurface = m_world->GetPageMgr()->GetOverlayPage()->GetSurface();
     } else {
-        sourceSurface = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
+        sourceSurface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
     }
     if (sourceSurface == NULL) {
         return false;
@@ -429,7 +429,7 @@ b32 CState::DissolveFadeIn(
 
     if (g_disableFades) {
         ActiveWait(durationMs);
-        BltToSurface(m_world->GetDisplayBuffers()->GetFrontSurface(), sourceSurface, NULL);
+        BltToSurface(m_world->GetPageMgr()->GetFrontPage(), sourceSurface, NULL);
     } else {
         fader->RunFade(durationMs, leadMs, false);
     }
@@ -445,10 +445,10 @@ b32 CState::DissolveFadeOut(i32 intensityPercent, unsigned long durationMs, unsi
     if (faderMgr == NULL) {
         return false;
     }
-    if (m_world->GetDeviceManager() == NULL) {
+    if (m_world->GetDirectDrawMgr() == NULL) {
         return false;
     }
-    CDDSurface* surface = m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface();
+    CDDSurface* surface = m_world->GetPageMgr()->GetFrontPage()->GetSurface();
     if (surface == NULL) {
         return false;
     }
@@ -466,7 +466,7 @@ b32 CState::DissolveFadeOut(i32 intensityPercent, unsigned long durationMs, unsi
     m_mgr->PauseMusicIfEnabled();
     if (g_disableFades) {
         ActiveWait(durationMs);
-        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Fill(0);
+        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->Fill(0);
     } else {
         fader->RunFade(durationMs, leadMs, false);
     }
@@ -494,12 +494,12 @@ b32 CState::LoadPreviewImage(char* imageName, b32 present, i32 unused3, i32 unus
     if (imageResource == NULL) {
         return false;
     }
-    CPageMgr* buffers = m_world->GetDisplayBuffers();
+    CPageMgr* buffers = m_world->GetPageMgr();
     if (!buffers->LoadPageImage(imageResource, DDRAW_PAGE_BACK)) {
         return false;
     }
     if (present) {
-        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
+        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->Flip(NULL);
     }
     return true;
 }
@@ -526,7 +526,7 @@ b32 CState::OnRestore() {
 
     while (ShowCursor(false) >= 0) {
     }
-    if (!m_world->GetDisplayBuffers()->RestoreLostSurfaces()) {
+    if (!m_world->GetPageMgr()->RestoreLostSurfaces()) {
         return false;
     }
     if (!g_skipNextRestoreMessage) {
@@ -563,10 +563,10 @@ void CState::ShadeAndPresentScreen(i32 brightnessPercent) {
         g_skipNextScreenShade = false;
         return;
     }
-    m_world->GetDisplayBuffers()->CopyFrontToSurface(m_world->GetDisplayBuffers()->GetBackBuffer());
-    m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface()->ShadeRect(brightnessPercent, NULL);
-    m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
-    m_world->GetDisplayBuffers()->CopyFrontToSurface(m_world->GetDisplayBuffers()->GetBackBuffer());
+    m_world->GetPageMgr()->CopyFrontToSurface(m_world->GetPageMgr()->GetBackPage());
+    m_world->GetPageMgr()->GetBackPage()->GetSurface()->ShadeRect(brightnessPercent, NULL);
+    m_world->GetPageMgr()->GetFrontPage()->GetSurface()->Flip(NULL);
+    m_world->GetPageMgr()->CopyFrontToSurface(m_world->GetPageMgr()->GetBackPage());
 }
 
 // @dead-code
@@ -577,7 +577,7 @@ void CState::ShadeBackBuffer(i32 brightnessPercent) {
         g_skipNextScreenShade = false;
         return;
     }
-    m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface()->ShadeRect(brightnessPercent, NULL);
+    m_world->GetPageMgr()->GetBackPage()->GetSurface()->ShadeRect(brightnessPercent, NULL);
 }
 
 RVA(0x000fafa0, 0x3b)

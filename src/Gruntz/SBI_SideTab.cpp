@@ -126,7 +126,7 @@ b32 CSBI_SideTab::UpdateSampleIcon() {
 RVA(0x000e99c0, 0x4c)
 b32 CSBI_SideTab::Draw() {
     if (m_hasSample) {
-        CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* target = g_gameReg->World()->GetPageMgr()->GetBackPage();
         m_backgroundImage->RenderFrame(target, m_drawPosition.m_x, m_drawPosition.m_y, 0);
         m_iconImage->RenderFrame(target, m_drawPosition.m_x + m_iconOffsetX, m_drawPosition.m_y, 0);
     }

@@ -83,7 +83,7 @@ RVA(0x000eb880, 0xbd)
 b32 CSBI_WarlordHead::Draw() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
-        CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* target = g_gameReg->World()->GetPageMgr()->GetBackPage();
 
         CImage* background;
         if (m_displayState == IDX(WARLORD_HEAD_VIEWED)) {

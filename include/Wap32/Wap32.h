@@ -21,7 +21,7 @@ public:
     CGameWnd();
 
     virtual ~CGameWnd() {
-        Destroy();
+        Term();
         g_activeGameWnd = NULL;
     }
 
@@ -84,7 +84,7 @@ public:
     }
 
     b32 Init(CREATESTRUCT* pParams, CGameApp* pOwner);
-    void Destroy();
+    void Term();
 
     void DiscardMessages(u32 filterMsg, i32 count);
 
@@ -125,11 +125,11 @@ public:
         return m_musicEnabled;
     }
 
-    b32 GetFrameGate() const {
+    b32 IsPaused() const {
         return m_frameGate;
     }
 
-    b32 ToggleFrameGate() {
+    b32 TogglePause() {
         m_frameGate ^= 1;
         return m_frameGate;
     }
@@ -186,19 +186,8 @@ public:
         --g_gameAppInstanceCount;
     }
 
-    virtual b32
-    InitInstance(GameInfo* pGameInfo, WNDCLASSA* pWndClass, CREATESTRUCTA* pCreateStruct);
-    virtual b32 Init(
-        HINSTANCE hInstance,
-        char* szWindowName,
-        char* szGameIdentifier,
-        char* szCmdLine,
-        i32 windowClassFlags,
-        i32 windowWidth,
-        i32 windowHeight
-    );
     RVA(0x00080d20, 0x24)
-    virtual b32 InitDefault(HINSTANCE hInstance, char* szName) {
+    virtual b32 Init(HANDLE hInstance, const char* szName) {
         return Init(
             hInstance,
             szName,
@@ -209,6 +198,16 @@ public:
             CW_USEDEFAULT
         );
     }
+    virtual b32 Init(
+        HANDLE hInstance,
+        const char* szWindowName,
+        const char* szGameIdentifier,
+        char* szCmdLine,
+        i32 windowClassFlags,
+        i32 windowWidth,
+        i32 windowHeight
+    );
+    virtual b32 Init(GameInfo* pGameInfo, WNDCLASSA* pWndClass, CREATESTRUCTA* pCreateStruct);
     virtual void Term();
 
     RVA(0x00080d60, 0x18)

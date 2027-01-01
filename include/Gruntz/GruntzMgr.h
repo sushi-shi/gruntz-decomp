@@ -256,7 +256,7 @@ public:
     b32 HandleCheat(GruntzCommandId command);
     void PlaySoundInView(const char* key, i32 x, i32 y) {
         if (::PtInRect(GetViewBounds(), x, y)) {
-            World()->SoundRegistry()->PlaySound(key);
+            World()->GetSoundMgr()->PlaySound(key);
         }
     }
 
@@ -266,7 +266,7 @@ public:
                 (tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
                 (tileY << TILE_SHIFT_PX) + TILE_HALF_PX
             )) {
-            World()->SoundRegistry()->PlaySound(key);
+            World()->GetSoundMgr()->PlaySound(key);
         }
     }
 

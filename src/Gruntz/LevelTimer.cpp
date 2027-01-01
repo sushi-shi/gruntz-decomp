@@ -119,7 +119,7 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
         i32 key = g_gameReg->GetPlayer(0).GetWarlordObjectId();
         if (key != 0) {
             CDynamic* hit = LookupObjectById(
-                g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
                 key
             );
             if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {
@@ -133,7 +133,7 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
         i32 key = g_gameReg->GetPlayer(0).GetWarlordObjectId();
         if (key != 0) {
             CDynamic* hit = LookupObjectById(
-                g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
                 key
             );
             if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {

@@ -66,7 +66,7 @@ public:
         return false;
     }
 
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     RVA(0x00163ab0, 0x6)
     virtual unsigned long GetType() OVERRIDE {
         return CLASSID_LEVEL_PLANE;

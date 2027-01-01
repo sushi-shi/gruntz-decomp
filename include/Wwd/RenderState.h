@@ -89,7 +89,7 @@ public:
         return m_shadeMode;
     }
     inline void ResetDrawFill();
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
 
     virtual i32 SetPosition(i32 x, i32 y);
 
@@ -157,11 +157,11 @@ public:
 
 RVA(0x00154a50, 0x23)
 inline CRenderState::~CRenderState() {
-    Unload();
+    Term();
 }
 
 RVA(0x00154a80, 0x13)
-inline void CRenderState::Unload() {
+inline void CRenderState::Term() {
     m_screenX = COORD_UNSET;
     m_dirty.Reset();
 }

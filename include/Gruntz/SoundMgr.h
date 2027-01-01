@@ -19,7 +19,7 @@ public:
 
     virtual b32 IsValid() OVERRIDE;
 
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
 
     SoundStream* GetSoundStream() const {
         return m_soundStream;
@@ -62,10 +62,10 @@ public:
         }
     }
 
-    CSound* LoadCueFromSource(const char* key, CRezItm* source);
-    CSound* LoadCueFromFile(const char* key, char* path);
-    CSound* LoadNamedCue(CRezItm* source);
-    void AddCue(CSound* cue, const char* key);
+    CSound* LoadSoundFromSource(const char* key, CRezItm* source);
+    CSound* LoadSoundFromFile(const char* key, char* path);
+    CSound* LoadNamedSound(CRezItm* source);
+    void AddSound(CSound* cue, const char* key);
 
     i32 LoadFromTree(CRezDir* tree, const char* prefix, const char* separator);
 
@@ -78,24 +78,24 @@ public:
     }
     i32 RemoveWithPrefix(const char* prefix, const char* separator);
     i32 SumAudioBytes(const char* prefix);
-    CSound* GetFirstCue();
-    CSound* GetNextCueAfter(CSound* target);
-    b32 ConfigurePrimaryFromFirstCue(b32 startPrimary);
+    CSound* GetFirstSound();
+    CSound* GetNextSound(CSound* target);
+    b32 ConfigurePrimaryFromFirstSound(b32 startPrimary);
     b32 HasWithPrefix(const char* prefix);
-    CString FindCueKey(CSound* target);
-    b32 ConfigurePrimaryFromCue(CSound* cue, b32 startPrimary);
+    CString FindSoundKey(CSound* target);
+    b32 ConfigurePrimaryFromSound(CSound* cue, b32 startPrimary);
 
-    i32 CueCount() const {
+    i32 GetCount() const {
         return m_cues.GetCount();
     }
 
-    void ClearCues();
+    void ClearSounds();
 
-    void RemoveCue(class CSound* cue);
+    void RemoveSound(class CSound* cue);
 
     virtual ~CSoundMgr() OVERRIDE;
 
-    b32 PlaySpatializedCue(const char* key, i32 sourceX, i32 maxPanOffsetPx, i32 fullPanOffsetPx);
+    b32 PlaySpatializedSound(const char* key, i32 sourceX, i32 maxPanOffsetPx, i32 fullPanOffsetPx);
 
     b32 BindSoundStream(b32 allowUnavailable);
 

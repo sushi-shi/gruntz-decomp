@@ -36,7 +36,7 @@ public:
         m_ownsSurface = true;
     }
 
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     RVA(0x001590c0, 0x6)
     virtual unsigned long GetType() OVERRIDE {
         return CLASSID_RENDER_BUFFER;
@@ -63,7 +63,7 @@ public:
 
 RVA(0x001590f0, 0x56)
 inline CVirtPage::~CVirtPage() {
-    Unload();
+    Term();
 }
 
 class CDDrawFrontSurface : public CPage {
@@ -78,7 +78,7 @@ public:
     virtual b32 IsValid() OVERRIDE {
         return m_surface != NULL && CPage::IsValid();
     }
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     RVA(0x00159180, 0x6)
     virtual unsigned long GetType() OVERRIDE {
         return CLASSID_FRONT_SURFACE;
@@ -92,11 +92,11 @@ public:
 
 RVA(0x001591b0, 0x19)
 inline CDDrawFrontSurface::~CDDrawFrontSurface() {
-    Unload();
+    Term();
 }
 
 RVA(0x001591d0, 0x8)
-inline void CDDrawFrontSurface::Unload() {
+inline void CDDrawFrontSurface::Term() {
     m_width = 0;
 }
 

@@ -15,11 +15,11 @@ public:
     }
 
     ~CMidiMgr() {
-        Shutdown();
+        Term();
     }
 
-    b32 Initialize(HINSTANCE instanceHandle, HWND ownerWindow, b32 disableMidi);
-    void Shutdown();
+    b32 Init(HINSTANCE instanceHandle, HWND ownerWindow, b32 disableMidi);
+    void Term();
     void ClearSequences();
 
     b32 SetMasterVolume(i32 volumePct);

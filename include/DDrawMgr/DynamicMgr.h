@@ -28,8 +28,8 @@ public:
 
     virtual ~CDynamicMgr() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
-    virtual b32 IsReady() OVERRIDE;
-    virtual void Unload() OVERRIDE;
+    virtual b32 Init() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
     virtual void UpdateObjects(b32 advanceClock);
@@ -137,9 +137,9 @@ public:
         return m_list.GetHeadPosition();
     }
 
-    inline CDynamic* FirstChild();
-    inline CDynamic* NextChild();
-    CDynamic* NextChild(POSITION& pos);
+    inline CDynamic* GetFirstObject();
+    inline CDynamic* GetNextObject();
+    CDynamic* GetNextObject(POSITION& pos);
     CDynamic* HeadChild() const;
     CMapPtrToPtr m_activeGameObjectsById;
     CMapPtrToPtr m_registeredGameObjectsById;
@@ -157,23 +157,23 @@ public:
     b32 BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj);
     void CollideObjects(CDynamic* first, CDynamic* second);
 
-    inline CDynamic* NextSpriteChild();
-    inline CDynamic* FirstSpriteChild();
+    inline CSprite* GetNextSprite();
+    inline CSprite* GetFirstSprite();
 };
 
-inline CDynamic* CDynamicMgr::FirstChild() {
+inline CDynamic* CDynamicMgr::GetFirstObject() {
     m_walkCursor = m_list.GetHeadPosition();
     if (m_walkCursor == NULL) {
         return NULL;
     }
-    return NextChild(m_walkCursor);
+    return GetNextObject(m_walkCursor);
 }
 
-inline CDynamic* CDynamicMgr::NextChild() {
+inline CDynamic* CDynamicMgr::GetNextObject() {
     if (m_walkCursor == NULL) {
         return NULL;
     }
-    return NextChild(m_walkCursor);
+    return GetNextObject(m_walkCursor);
 }
 
 #endif // GRUNTZ_DDRAWMGR_CDYNAMICMGR_H

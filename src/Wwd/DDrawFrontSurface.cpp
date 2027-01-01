@@ -21,7 +21,7 @@ b32 CDDrawFrontSurface::Init(i32 w, i32 h, ColorDepth bpp) {
     m_width = w;
     m_height = h;
     m_bpp = bpp;
-    CDirectDrawMgr* deviceManager = world->GetDeviceManager();
+    CDirectDrawMgr* deviceManager = world->GetDirectDrawMgr();
     i32 mode = DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE;
     if (w <= MODEX_MAX_WIDTH) {
         mode |= DDSCL_ALLOWMODEX;
@@ -96,7 +96,7 @@ b32 CDDrawFrontSurface::Resize(i32 w, i32 h, ColorDepth bpp) {
     if (m_width == w && m_height == h && m_bpp == bpp) {
         return true;
     }
-    CDirectDrawMgr* manager = GetWorld()->GetDeviceManager();
+    CDirectDrawMgr* manager = GetWorld()->GetDirectDrawMgr();
     if (manager == NULL) {
         return false;
     }

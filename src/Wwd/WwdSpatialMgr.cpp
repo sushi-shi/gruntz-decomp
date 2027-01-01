@@ -19,7 +19,7 @@
 RVA(0x00168060, 0x18)
 void CObjectActivationGrid::OnFound(WwdRegion* r) {
     CDynamic* obj = r->m_object;
-    obj->GetWorld()->ChildGroup()->InsertSorted(obj, true);
+    obj->GetWorld()->GetDynamicMgr()->InsertSorted(obj, true);
 }
 
 RVA(0x00168080, 0x1f6)
@@ -168,7 +168,7 @@ i32 CWwdSpatialMgr::DeactivateOutside(i32 centerX, i32 centerY) {
     POSITION pos = m_activeGroup->GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
-        CDynamic* obj = m_activeGroup->NextChild(pos);
+        CDynamic* obj = m_activeGroup->GetNextObject(pos);
         if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_DELETE_IF_VIEW_OUTSIDE_LEVEL)) {
             if (centerX < m_levelBounds.left - OUTSIDE_LEVEL_MARGIN_X
                 || centerX > m_levelBounds.right + OUTSIDE_LEVEL_MARGIN_X

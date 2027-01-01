@@ -86,7 +86,7 @@ b32 CSBI_GruntMachine::Draw() {
         m_leftFrame = m_machineFrames->GetAt(m_leftFrameIndex);
         m_rightFrame = m_machineFrames->GetAt(m_rightFrameIndex);
 
-        CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+        CVirtPage* target = g_gameReg->World()->GetPageMgr()->GetBackPage();
 
         CImage* image = m_backgroundImage;
         if (image != NULL) {

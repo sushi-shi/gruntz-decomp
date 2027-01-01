@@ -53,7 +53,7 @@ CWap::CWap() {
 RVA_COMPGEN(0x00155890, 0x1e, ??_GCWap@@UAEPAXI@Z)
 RVA(0x001558b0, 0x46)
 CWap::~CWap() {
-    Cleanup();
+    Term();
 }
 
 RVA(0x00155900, 0x519)
@@ -73,27 +73,27 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_deviceManager = new CDirectDrawMgr();
     m_soundStream = new SoundStream();
 
-    if (!m_childGroup->IsReady()) {
+    if (!m_childGroup->Init()) {
         SetInitError(WORLDERR_CHILD_GROUP);
         return false;
     }
-    if (!m_transientDrawList->IsReady()) {
+    if (!m_transientDrawList->Init()) {
         SetInitError(WORLDERR_TRANSIENT_DRAW_LIST);
         return false;
     }
-    if (!m_imageRegistry->IsReady()) {
+    if (!m_imageRegistry->Init()) {
         SetInitError(WORLDERR_IMAGE_REGISTRY);
         return false;
     }
-    if (!m_logicRegistry->IsReady()) {
+    if (!m_logicRegistry->Init()) {
         SetInitError(WORLDERR_LOGIC_REGISTRY);
         return false;
     }
-    if (!m_paletteRegistry->IsReady()) {
+    if (!m_paletteRegistry->Init()) {
         SetInitError(WORLDERR_PALETTE_REGISTRY);
         return false;
     }
-    if (!m_animRegistry->IsReady()) {
+    if (!m_animRegistry->Init()) {
         SetInitError(WORLDERR_ANIM_REGISTRY);
         return false;
     }
@@ -113,7 +113,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
     if (HAS(flags, SURFACEMGR_SOUND_PRIORITY)) {
         cooperativeLevel = DSSCL_PRIORITY;
     }
-    if (!m_soundStream->InitializeDevice(hWnd, cooperativeLevel)) {
+    if (!m_soundStream->Init(hWnd, cooperativeLevel)) {
         delete m_soundStream;
         m_soundStream = NULL;
         if (HAS(flags, SURFACEMGR_REQUIRE_SOUND)) {
@@ -135,7 +135,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
 }
 
 RVA(0x00155e20, 0xd1)
-void CWap::Cleanup() {
+void CWap::Term() {
     SAFE_DELETE(m_level);
     SAFE_DELETE(m_soundRegistry);
     SAFE_DELETE(m_soundStream);
@@ -164,7 +164,7 @@ void CWap::SetRestoreHandler(SurfaceRestoreFn handler) {
 
 RVA(0x00155f60, 0x56)
 b32 CWap::SetDimensions(i32 w, i32 h, ColorDepth bpp) {
-    CDDrawFrontSurface* front = m_displayBuffers->GetFrontSurface();
+    CDDrawFrontSurface* front = m_displayBuffers->GetFrontPage();
     if (front->GetWidth() != w || front->GetHeight() != h) {
         if (!m_displayBuffers->ResizePages(w, h, bpp)) {
             return false;
@@ -187,10 +187,10 @@ void CWap::ShutdownSound() {
         if (stream != NULL) {
             stream->StopAllStreams();
         }
-        m_soundRegistry->ClearCues();
+        m_soundRegistry->ClearSounds();
     }
     if (m_soundStream != NULL) {
-        m_soundStream->ShutdownStreams();
+        m_soundStream->Term();
     }
 }
 
@@ -199,7 +199,7 @@ void CWap::ShutdownSound() {
 RVA(0x00155ff0, 0x22)
 b32 CWap::EnsureSoundInitialized() {
     if (m_soundStream != NULL && !m_soundStream->m_initialized) {
-        return m_soundStream->InitializeDevice(m_hWnd, DSSCL_NORMAL);
+        return m_soundStream->Init(m_hWnd, DSSCL_NORMAL);
     }
     return true;
 }
@@ -234,20 +234,20 @@ b32 CWap::SaveSnapshot(
     header.m_day = now.GetDay();
     header.m_year = now.GetYear();
     strcpy(header.m_name, snapshotName);
-    header.m_childCount = ChildGroup()->CountSerializableObjects();
+    header.m_childCount = GetDynamicMgr()->CountSerializableObjects();
     header.m_objIdCounter = g_wwdObjIdCounter;
     archive.Write(&header, sizeof(header));
 
     if (!DispatchSerializationCallback(&archive, SERIAL_SNAPSHOT_BEGIN, LOGIC_UNSET, NULL)) {
         return false;
     }
-    if (!ChildGroup()->WriteObjectSnapshots(&archive, typeId)) {
+    if (!GetDynamicMgr()->WriteObjectSnapshots(&archive, typeId)) {
         return false;
     }
     if (!DispatchSerializationCallback(&archive, SERIAL_PRESAVE, LOGIC_UNSET, NULL)) {
         return false;
     }
-    if (!ChildGroup()->DispatchSerializationToObjects(&archive, SERIAL_PRESAVE, typeId)) {
+    if (!GetDynamicMgr()->DispatchSerializationToObjects(&archive, SERIAL_PRESAVE, typeId)) {
         return false;
     }
     if (!GetLevel()->Archive(&archive, SERIAL_PRESAVE, LOGIC_UNSET, 0)) {
@@ -256,7 +256,7 @@ b32 CWap::SaveSnapshot(
     if (!DispatchSerializationCallback(&archive, SERIAL_SAVE, LOGIC_UNSET, NULL)) {
         return false;
     }
-    if (!ChildGroup()->SerializeObjects(&archive, typeId)) {
+    if (!GetDynamicMgr()->SerializeObjects(&archive, typeId)) {
         return false;
     }
     if (!GetLevel()->Archive(&archive, SERIAL_SAVE, LOGIC_UNSET, 0)) {
@@ -265,7 +265,7 @@ b32 CWap::SaveSnapshot(
     if (!DispatchSerializationCallback(&archive, SERIAL_POSTSAVE, LOGIC_UNSET, NULL)) {
         return false;
     }
-    if (!ChildGroup()->DispatchSerializationToObjects(&archive, SERIAL_POSTSAVE, typeId)) {
+    if (!GetDynamicMgr()->DispatchSerializationToObjects(&archive, SERIAL_POSTSAVE, typeId)) {
         return false;
     }
     if (!GetLevel()->Archive(&archive, SERIAL_POSTSAVE, LOGIC_UNSET, 0)) {
@@ -299,14 +299,14 @@ b32 CWap::LoadSnapshot(WorldSerializationCallback callback, const char* path, Lo
         return false;
     }
     g_wwdObjIdCounter = header.m_objIdCounter;
-    ChildGroup()->ClearChildren();
-    if (!ChildGroup()->LoadObjects(&archive, header.m_childCount, typeId)) {
+    GetDynamicMgr()->ClearChildren();
+    if (!GetDynamicMgr()->LoadObjects(&archive, header.m_childCount, typeId)) {
         return false;
     }
     if (!DispatchSerializationCallback(&archive, SERIAL_PRELOAD, typeId, &header)) {
         return false;
     }
-    if (!ChildGroup()->DispatchSerializationToObjects(&archive, SERIAL_PRELOAD, typeId)) {
+    if (!GetDynamicMgr()->DispatchSerializationToObjects(&archive, SERIAL_PRELOAD, typeId)) {
         return false;
     }
     if (!GetLevel()->Archive(&archive, SERIAL_PRELOAD, LOGIC_UNSET, 0)) {
@@ -315,7 +315,7 @@ b32 CWap::LoadSnapshot(WorldSerializationCallback callback, const char* path, Lo
     if (!DispatchSerializationCallback(&archive, SERIAL_LOAD, typeId, &header)) {
         return false;
     }
-    if (!ChildGroup()->DeserializeObjects(&archive, header.m_childCount, typeId)) {
+    if (!GetDynamicMgr()->DeserializeObjects(&archive, header.m_childCount, typeId)) {
         return false;
     }
     if (!GetLevel()->Archive(&archive, SERIAL_LOAD, LOGIC_UNSET, 0)) {
@@ -324,7 +324,7 @@ b32 CWap::LoadSnapshot(WorldSerializationCallback callback, const char* path, Lo
     if (!DispatchSerializationCallback(&archive, SERIAL_POSTLOAD, typeId, &header)) {
         return false;
     }
-    if (!ChildGroup()->DispatchSerializationToObjects(&archive, SERIAL_POSTLOAD, typeId)) {
+    if (!GetDynamicMgr()->DispatchSerializationToObjects(&archive, SERIAL_POSTLOAD, typeId)) {
         return false;
     }
     if (!GetLevel()->Archive(&archive, SERIAL_POSTLOAD, LOGIC_UNSET, 0)) {

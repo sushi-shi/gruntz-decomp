@@ -43,7 +43,7 @@ inline CTransientPixel::CTransientPixel(CWap* owner) : CTransientDrawItem(owner)
 
 RVA(0x001570d0, 0x39)
 inline CTransientPixel::~CTransientPixel() {
-    Unload();
+    Term();
 }
 
 RVA(0x00157110, 0x20)
@@ -53,9 +53,9 @@ inline b32 CTransientPixel::PlacePixel(i32 x, i32 y, i32 pixelValue) {
 }
 
 RVA(0x00157130, 0x17)
-inline void CTransientPixel::Unload() {
+inline void CTransientPixel::Term() {
     m_pixelValue = 0;
-    CRenderState::Unload();
+    CRenderState::Term();
 }
 
 RVA(0x00157200, 0xb)
@@ -74,7 +74,7 @@ inline CTransientImage::CTransientImage(CWap* owner) : CTransientDrawItem(owner)
 
 RVA(0x00157240, 0x3c)
 inline CTransientImage::~CTransientImage() {
-    Unload();
+    Term();
 }
 
 RVA(0x00157280, 0x30)
@@ -96,9 +96,9 @@ inline b32 CTransientImage::PlaceImage(i32 x, i32 y, CImage* image) {
 }
 
 RVA(0x00157310, 0x1a)
-inline void CTransientImage::Unload() {
+inline void CTransientImage::Term() {
     m_image = NULL;
-    CRenderState::Unload();
+    CRenderState::Term();
 }
 
 RVA(0x00156cd0, 0x16)
@@ -117,11 +117,11 @@ inline CDDrawPaletteRegistry::CDDrawPaletteRegistry(CWap* owner) : CWapObj(owner
 
 RVA(0x00156d20, 0x82)
 inline CDDrawPaletteRegistry::~CDDrawPaletteRegistry() {
-    Unload();
+    Term();
 }
 
 RVA(0x00156db0, 0x6)
-inline b32 CDDrawPaletteRegistry::IsReady() {
+inline b32 CDDrawPaletteRegistry::Init() {
     return true;
 }
 
@@ -139,7 +139,7 @@ inline CImageSetMgr::CImageSetMgr(CWap* owner) : CWapObj(owner, 0, 0) {}
 
 RVA(0x00156e10, 0x68)
 inline CImageSetMgr::~CImageSetMgr() {
-    Unload();
+    Term();
 }
 
 RVA(0x00156e80, 0x38)
@@ -175,11 +175,11 @@ inline CTransientDrawList::CTransientDrawList(CWap* owner) : CWapObj(owner, 0, 0
 
 RVA(0x00156f50, 0x68)
 inline CTransientDrawList::~CTransientDrawList() {
-    Unload();
+    Term();
 }
 
 RVA(0x00156fc0, 0x6)
-inline b32 CTransientDrawList::IsReady() {
+inline b32 CTransientDrawList::Init() {
     return true;
 }
 
@@ -267,7 +267,7 @@ inline CPageMgr::CPageMgr(CWap* owner) : CWapObj(owner, 0, 0) {
 
 RVA(0x001574d0, 0x5b)
 inline CPageMgr::~CPageMgr() {
-    Unload();
+    Term();
 }
 
 RVA(0x00157530, 0x17)
@@ -283,7 +283,7 @@ inline CSoundMgr::CSoundMgr(CWap* owner) : CWapObj(owner, 0, 0) {
 RVA(0x00157570, 0x68)
 inline CSoundMgr::~CSoundMgr() {
 
-    Unload();
+    Term();
 }
 
 RVA(0x001575e0, 0x16)
@@ -303,11 +303,11 @@ inline CDynamicMgr::CDynamicMgr(CWap* owner) : CWapObj(owner, 0, 0) {
 
 RVA(0x00157630, 0x82)
 inline CDynamicMgr::~CDynamicMgr() {
-    Unload();
+    Term();
 }
 
 RVA(0x001576c0, 0x6)
-inline b32 CDynamicMgr::IsReady() {
+inline b32 CDynamicMgr::Init() {
     return true;
 }
 
@@ -325,11 +325,11 @@ inline CLogicMgr::CLogicMgr(CWap* owner) : CWapObj(owner, 0, 0) {}
 
 RVA(0x00157720, 0x68)
 inline CLogicMgr::~CLogicMgr() {
-    Unload();
+    Term();
 }
 
 RVA(0x00157790, 0x6)
-inline b32 CLogicMgr::IsReady() {
+inline b32 CLogicMgr::Init() {
     return true;
 }
 
@@ -342,7 +342,7 @@ inline CAniMgr::CAniMgr(CWap* owner) : CWapObj(owner, 0, 0) {}
 
 RVA(0x001577e0, 0x68)
 inline CAniMgr::~CAniMgr() {
-    Unload();
+    Term();
 }
 
 #endif // GRUNTZ_WAP_WAPINLINE_H

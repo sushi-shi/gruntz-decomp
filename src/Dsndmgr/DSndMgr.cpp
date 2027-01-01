@@ -486,7 +486,7 @@ BOOL CDirectSoundBuffer::SetFrequencyOffsetPercent(i32 percentOffset) {
         frequency = DSBFREQUENCY_MIN + 1;
     }
     BOOL result = SetFrequency(frequency);
-    SetSampleRate(m_baseSampleRate * percentOffset / 100 + m_baseSampleRate);
+    SetBytesPerSecond(m_baseSampleRate * percentOffset / 100 + m_baseSampleRate);
     UpdateDuration();
     return result;
 }
@@ -861,11 +861,11 @@ SoundBufferInstance::SoundBufferInstance(
     m_instanceNode.m_buffer = this;
     m_restoreSource = original;
     m_reusable = TRUE;
-    SetSampleCount(original->GetSampleCount());
+    SetBufferBytes(original->GetBufferBytes());
     SetReacquireCallback(original->GetReacquireCallback());
     SetReacquireArg(original->GetReacquireArg());
-    SetSampleRate(original->GetSampleRate());
-    SetBaseSampleRate(original->GetBaseSampleRate());
+    SetBytesPerSecond(original->GetBytesPerSecond());
+    SetBaseBytesPerSecond(original->GetBaseBytesPerSecond());
     UpdateDuration();
 }
 
@@ -1140,9 +1140,9 @@ CDirectSoundMgr::CreateBuffer(WAVEFORMATEX* pWaveFormat, DWORD dwBufferSize, DWO
     ASSERT(sample != NULL);
     sample->m_baseFrequency = bufferFormat.nSamplesPerSec;
     m_samples.InsertFirst(sample);
-    sample->SetBaseSampleRate(pWaveFormat->nAvgBytesPerSec);
-    sample->SetSampleRate(pWaveFormat->nAvgBytesPerSec);
-    sample->SetSampleCount(dwBufferSize);
+    sample->SetBaseBytesPerSecond(pWaveFormat->nAvgBytesPerSec);
+    sample->SetBytesPerSecond(pWaveFormat->nAvgBytesPerSec);
+    sample->SetBufferBytes(dwBufferSize);
     sample->UpdateDuration();
     return sample;
 }

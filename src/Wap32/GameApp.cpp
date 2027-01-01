@@ -27,11 +27,7 @@ CGameApp::CGameApp() {
 }
 
 RVA(0x0013d5d0, 0x1d3)
-b32 CGameApp::InitInstance(
-    GameInfo* pGameInfo,
-    WNDCLASSA* pWndClass,
-    CREATESTRUCTA* pCreateStruct
-) {
+b32 CGameApp::Init(GameInfo* pGameInfo, WNDCLASSA* pWndClass, CREATESTRUCTA* pCreateStruct) {
     HINSTANCE hInst;
 
     if (g_gameAppInstanceCount > 1) {
@@ -112,9 +108,9 @@ b32 CGameApp::InitInstance(
 
 RVA(0x0013d7b0, 0x105)
 b32 CGameApp::Init(
-    HINSTANCE hInstance,
-    char* szWindowName,
-    char* szGameIdentifier,
+    HANDLE hInstance,
+    const char* szWindowName,
+    const char* szGameIdentifier,
     char* szCmdLine,
     i32 windowClassFlags,
     i32 windowWidth,
@@ -127,7 +123,7 @@ b32 CGameApp::Init(
     }
 
     memset(&gi, 0, sizeof(gi));
-    gi.m_hInstance = hInstance;
+    gi.m_hInstance = static_cast<HINSTANCE>(hInstance);
     gi.m_size = sizeof(GameInfo);
     gi.m_windowClassFlags = static_cast<GameWindowFlags>(windowClassFlags);
     gi.m_windowWidth = windowWidth;
@@ -142,7 +138,7 @@ b32 CGameApp::Init(
         strcpy(gi.m_szCmdLine, szCmdLine);
     }
 
-    return InitInstance(&gi, NULL, NULL);
+    return Init(&gi, NULL, NULL);
 }
 
 RVA(0x0013d8c0, 0x42)

@@ -177,7 +177,7 @@ public:
 RVA(0x00104c80, 0x1f)
 inline void CSBI_WellGoo::Term() {
     if (m_fillSurface != NULL) {
-        m_world->GetDeviceManager()->RemoveSurface(m_fillSurface);
+        m_world->GetDirectDrawMgr()->RemoveSurface(m_fillSurface);
         m_fillSurface = NULL;
     }
 }

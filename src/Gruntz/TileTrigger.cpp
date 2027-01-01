@@ -260,13 +260,13 @@ CCheckpointTrigger::CCheckpointTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(o
         + SORTKEY_ROLLING_BALL_BASE
     );
     memset(m_switchKeys, 0, sizeof(m_switchKeys));
-    if (!m_object->HasMovementBounds()) {
+    if (!m_object->HasMoveRect()) {
         m_object->m_extent.left = 0;
     }
-    if (!m_object->HasHitBounds()) {
+    if (!m_object->HasHitRect()) {
         m_object->m_area.left = 0;
     }
-    if (!m_object->HasAttackBounds()) {
+    if (!m_object->HasAttackRect()) {
         m_object->m_switchRect.left = 0;
     }
     if (m_object->m_clip.left == COORD_UNSET) {

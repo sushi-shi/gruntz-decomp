@@ -20,9 +20,9 @@ public:
 
     virtual i32 IsValid() OVERRIDE;
 
-    virtual i32 IsReady() OVERRIDE;
+    virtual i32 Init() OVERRIDE;
 
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
     virtual CTransientPixel* AddPixel(i32 x, i32 y, i32 pixelValue);

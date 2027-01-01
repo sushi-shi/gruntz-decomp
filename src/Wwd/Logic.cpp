@@ -224,7 +224,8 @@ b32 CLogic::ResolveTarget(void* context) {
         return false;
     }
     if (m_targetId != 0) {
-        m_target = LookupObjectById(m_world->ChildGroup()->m_registeredGameObjectsById, m_targetId);
+        m_target =
+            LookupObjectById(m_world->GetDynamicMgr()->m_registeredGameObjectsById, m_targetId);
     }
     return true;
 }

@@ -46,13 +46,13 @@ b32 CSoundMgr::BindSoundStream(b32 allowUnavailable) {
 }
 
 RVA(0x00157ae0, 0x11)
-void CSoundMgr::Unload() {
-    ClearCues();
+void CSoundMgr::Term() {
+    ClearSounds();
     m_soundStream = NULL;
 }
 
 RVA(0x00157b00, 0xb2)
-void CSoundMgr::RemoveCue(CSound* cue) {
+void CSoundMgr::RemoveSound(CSound* cue) {
     if (cue == NULL) {
         return;
     }
@@ -70,7 +70,7 @@ void CSoundMgr::RemoveCue(CSound* cue) {
 }
 
 RVA(0x00157bc0, 0xa2)
-void CSoundMgr::ClearCues() {
+void CSoundMgr::ClearSounds() {
     POSITION pos = m_cues.GetStartPosition();
     CString key;
     CSound* cue = NULL;
@@ -106,11 +106,11 @@ i32 CSoundMgr::RemoveWithPrefix(const char* prefix, const char* separator) {
 }
 
 RVA(0x00157d70, 0x90)
-CSound* CSoundMgr::LoadCueFromSource(const char* key, CRezItm* source) {
+CSound* CSoundMgr::LoadSoundFromSource(const char* key, CRezItm* source) {
     if (m_silentMode) {
         return NULL;
     }
-    CSound* cue = new CSound(CueCount(), m_world);
+    CSound* cue = new CSound(GetCount(), m_world);
     if (cue == NULL) {
         return NULL;
     }
@@ -118,18 +118,18 @@ CSound* CSoundMgr::LoadCueFromSource(const char* key, CRezItm* source) {
         delete cue;
         return NULL;
     }
-    AddCue(cue, key);
+    AddSound(cue, key);
     return cue;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00157e00, 0x90)
-CSound* CSoundMgr::LoadCueFromFile(const char* key, char* path) {
+CSound* CSoundMgr::LoadSoundFromFile(const char* key, char* path) {
     if (m_silentMode) {
         return NULL;
     }
-    CSound* cue = new CSound(CueCount(), m_world);
+    CSound* cue = new CSound(GetCount(), m_world);
     if (cue == NULL) {
         return NULL;
     }
@@ -137,27 +137,27 @@ CSound* CSoundMgr::LoadCueFromFile(const char* key, char* path) {
         delete cue;
         return NULL;
     }
-    AddCue(cue, key);
+    AddSound(cue, key);
     return cue;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00157e90, 0x23)
-CSound* CSoundMgr::LoadNamedCue(CRezItm* source) {
+CSound* CSoundMgr::LoadNamedSound(CRezItm* source) {
     if (m_silentMode) {
         return NULL;
     }
     if (source == NULL) {
         return NULL;
     }
-    return LoadCueFromSource(source->GetName(), source);
+    return LoadSoundFromSource(source->GetName(), source);
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00157ec0, 0x20)
-void CSoundMgr::AddCue(CSound* cue, const char* key) {
+void CSoundMgr::AddSound(CSound* cue, const char* key) {
     m_cues[key] = cue;
     cue->m_replayDelayMs = m_defaultReplayDelayMs;
 }
@@ -196,7 +196,7 @@ i32 CSoundMgr::LoadFromTree(CRezDir* tree, const char* prefix, const char* separ
                 }
                 CSound* cue = GetSound(cueKey);
                 if (cue == NULL) {
-                    if (LoadCueFromSource(cueKey, source) != NULL) {
+                    if (LoadSoundFromSource(cueKey, source) != NULL) {
                         ++count;
                     }
                 }
@@ -235,7 +235,7 @@ i32 CSoundMgr::SumAudioBytes(const char* prefix) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001581b0, 0x5b)
-b32 CSoundMgr::PlaySpatializedCue(
+b32 CSoundMgr::PlaySpatializedSound(
     const char* key,
     i32 sourceX,
     i32 maxPanOffsetPx,
@@ -252,7 +252,7 @@ b32 CSoundMgr::PlaySpatializedCue(
 }
 
 RVA(0x00158210, 0xaa)
-CSound* CSoundMgr::GetFirstCue() {
+CSound* CSoundMgr::GetFirstSound() {
     if (m_silentMode) {
         return NULL;
     }
@@ -269,7 +269,7 @@ CSound* CSoundMgr::GetFirstCue() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001582c0, 0xf6)
-CSound* CSoundMgr::GetNextCueAfter(CSound* target) {
+CSound* CSoundMgr::GetNextSound(CSound* target) {
     if (target == NULL) {
         return NULL;
     }
@@ -314,11 +314,11 @@ b32 CSoundMgr::HasWithPrefix(const char* prefix) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001584a0, 0x43)
-b32 CSoundMgr::ConfigurePrimaryFromFirstCue(b32 startPrimary) {
+b32 CSoundMgr::ConfigurePrimaryFromFirstSound(b32 startPrimary) {
     if (m_soundStream == NULL) {
         return false;
     }
-    CSound* cue = GetFirstCue();
+    CSound* cue = GetFirstSound();
     if (cue == NULL) {
         return false;
     }
@@ -326,11 +326,11 @@ b32 CSoundMgr::ConfigurePrimaryFromFirstCue(b32 startPrimary) {
     if (cue->GetSound() == NULL) {
         return false;
     }
-    return ConfigurePrimaryFromCue(cue, startPrimary) != 0;
+    return ConfigurePrimaryFromSound(cue, startPrimary) != 0;
 }
 
 RVA(0x001584f0, 0x80)
-b32 CSoundMgr::ConfigurePrimaryFromCue(CSound* cue, b32 startPrimary) {
+b32 CSoundMgr::ConfigurePrimaryFromSound(CSound* cue, b32 startPrimary) {
     if (cue == NULL) {
         return false;
     }
@@ -354,7 +354,7 @@ b32 CSoundMgr::ConfigurePrimaryFromCue(CSound* cue, b32 startPrimary) {
 }
 
 RVA(0x00158570, 0xd4)
-CString CSoundMgr::FindCueKey(CSound* target) {
+CString CSoundMgr::FindSoundKey(CSound* target) {
     CString key;
     if (target == NULL) {
         return key;

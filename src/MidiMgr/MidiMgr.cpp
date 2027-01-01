@@ -13,7 +13,7 @@ DATA(0x00253c5c)
 HMDIDRIVER g_ailMidiDriver = NULL;
 
 RVA(0x00138490, 0x5e)
-b32 CMidiMgr::Initialize(HINSTANCE instanceHandle, HWND ownerWindow, b32 disableMidi) {
+b32 CMidiMgr::Init(HINSTANCE instanceHandle, HWND ownerWindow, b32 disableMidi) {
     m_instanceHandle = instanceHandle;
     m_ownerWindow = ownerWindow;
     m_currentSequence = NULL;
@@ -32,7 +32,7 @@ b32 CMidiMgr::Initialize(HINSTANCE instanceHandle, HWND ownerWindow, b32 disable
 }
 
 RVA(0x001384f0, 0x3b)
-void CMidiMgr::Shutdown() {
+void CMidiMgr::Term() {
     ClearSequences();
     if (m_currentSequence != NULL) {
         m_currentSequence->End();

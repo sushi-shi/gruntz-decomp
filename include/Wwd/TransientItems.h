@@ -22,7 +22,7 @@ class CTransientDrawItem : public CRenderState {
 public:
     CTransientDrawItem(CWap* owner) : CRenderState(owner, 0, 0) {}
     virtual ~CTransientDrawItem() OVERRIDE {
-        Unload();
+        Term();
     }
 
     virtual i32 IsValid() OVERRIDE;
@@ -39,7 +39,7 @@ struct CTransientPixel : public CTransientDrawItem {
     CTransientPixel(CWap* owner);
     virtual ~CTransientPixel() OVERRIDE;
 
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
     virtual void Render(CVirtPage* backBuffer, CVirtPage* overlay) OVERRIDE;
@@ -54,7 +54,7 @@ struct CTransientImage : public CTransientDrawItem {
     virtual ~CTransientImage() OVERRIDE;
 
     virtual i32 IsValid() OVERRIDE;
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
     virtual void Render(CVirtPage* backBuffer, CVirtPage* overlay) OVERRIDE;

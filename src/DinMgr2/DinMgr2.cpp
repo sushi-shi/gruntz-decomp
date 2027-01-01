@@ -164,7 +164,7 @@ b32 CDirectInputMgr::PollJoysticks() {
 }
 
 RVA(0x00133110, 0x4a)
-b32 CDirectInputMgr::ReadAll() {
+b32 CDirectInputMgr::PollKeyboardAndMouse() {
     b32 failed = false;
     if (m_keyboard != NULL && m_keyboard->Poll() == 0) {
         failed = true;

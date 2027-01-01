@@ -52,7 +52,7 @@ b32 SaveFrontBufferShotImpl(
     char* name,
     b32 append
 ) {
-    CDDrawFrontSurface* front = mgr->World()->GetDisplayBuffers()->GetFrontSurface();
+    CDDrawFrontSurface* front = mgr->World()->GetPageMgr()->GetFrontPage();
     if (front == NULL) {
         return false;
     }
@@ -74,7 +74,7 @@ b32 SaveBackBufferShot(
     char* name,
     b32 append
 ) {
-    CVirtPage* buffer = owner->World()->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* buffer = owner->World()->GetPageMgr()->GetBackPage();
     if (buffer == NULL) {
         return false;
     }
@@ -94,7 +94,7 @@ b32 SaveOverlayBufferShot(
     char* name,
     b32 append
 ) {
-    CVirtPage* buffer = owner->World()->GetDisplayBuffers()->GetOverlayBuffer();
+    CVirtPage* buffer = owner->World()->GetPageMgr()->GetOverlayPage();
     if (buffer == NULL) {
         return false;
     }
@@ -138,7 +138,7 @@ b32 SaveScreenshot(
         name = nameBuf;
     }
 
-    CDirectDrawMgr* deviceManager = mgr->World()->GetDeviceManager();
+    CDirectDrawMgr* deviceManager = mgr->World()->GetDirectDrawMgr();
     if (deviceManager == NULL) {
         return false;
     }
@@ -201,12 +201,12 @@ i32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b3
 
     CPage* node;
     if (useFront) {
-        node = surfaceMgr->GetDisplayBuffers()->GetFrontSurface();
+        node = surfaceMgr->GetPageMgr()->GetFrontPage();
         if (!node) {
             return 0;
         }
     } else {
-        node = surfaceMgr->GetDisplayBuffers()->GetBackBuffer();
+        node = surfaceMgr->GetPageMgr()->GetBackPage();
         if (!node) {
             return 0;
         }
@@ -244,7 +244,7 @@ i32 DrawTextToFrontSurface(
     i32 blue,
     i32 centerText
 ) {
-    CDDrawFrontSurface* frontSurface = surfaceMgr->GetDisplayBuffers()->GetFrontSurface();
+    CDDrawFrontSurface* frontSurface = surfaceMgr->GetPageMgr()->GetFrontPage();
 
     if (frontSurface == NULL) {
         return 0;
@@ -275,7 +275,7 @@ i32 DrawTextToOverlaySurface(
     i32 blue,
     i32 centerText
 ) {
-    CVirtPage* overlaySurface = surfaceMgr->GetDisplayBuffers()->GetOverlayBuffer();
+    CVirtPage* overlaySurface = surfaceMgr->GetPageMgr()->GetOverlayPage();
 
     if (overlaySurface == NULL) {
         return 0;
@@ -305,7 +305,7 @@ i32 DrawTextToBackSurface(
     i32 blue,
     i32 centerText
 ) {
-    CVirtPage* backSurface = surfaceMgr->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* backSurface = surfaceMgr->GetPageMgr()->GetBackPage();
     if (backSurface == NULL) {
         return 0;
     }
@@ -462,12 +462,12 @@ i32 DrawCenteredPageText(
     }
     CPage* renderSurface;
     if (useFrontPage != false) {
-        renderSurface = world->GetDisplayBuffers()->GetFrontSurface();
+        renderSurface = world->GetPageMgr()->GetFrontPage();
         if (renderSurface == NULL) {
             return 0;
         }
     } else {
-        renderSurface = world->GetDisplayBuffers()->GetBackBuffer();
+        renderSurface = world->GetPageMgr()->GetBackPage();
         if (renderSurface == NULL) {
             return 0;
         }

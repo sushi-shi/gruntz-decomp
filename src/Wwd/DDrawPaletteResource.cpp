@@ -16,7 +16,7 @@
 RVA(0x00168ea0, 0x40)
 b32 CDDrawPaletteResource::LoadPaletteFromFile(char* path, i32 flag) {
     m_palette =
-        GetWorld()->GetDeviceManager()->LoadPaletteFromFile(path, DDPCAPS_8BIT | DDPCAPS_ALLOW256);
+        GetWorld()->GetDirectDrawMgr()->LoadPaletteFromFile(path, DDPCAPS_8BIT | DDPCAPS_ALLOW256);
     if (m_palette == NULL) {
         return false;
     }
@@ -30,7 +30,7 @@ b32 CDDrawPaletteResource::LoadPaletteFromFile(char* path, i32 flag) {
 RVA(0x00168ee0, 0x40)
 b32 CDDrawPaletteResource::CreatePaletteFromRgb(u8* data, i32 flag) {
     m_palette =
-        GetWorld()->GetDeviceManager()->CreateRgbPalette(data, DDPCAPS_8BIT | DDPCAPS_ALLOW256);
+        GetWorld()->GetDirectDrawMgr()->CreateRgbPalette(data, DDPCAPS_8BIT | DDPCAPS_ALLOW256);
     if (m_palette == NULL) {
         return false;
     }
@@ -43,7 +43,7 @@ b32 CDDrawPaletteResource::CreatePaletteFromRgb(u8* data, i32 flag) {
 
 RVA(0x00168f20, 0x40)
 b32 CDDrawPaletteResource::CreatePaletteFromEntries(PALETTEENTRY* entries, i32 flag) {
-    m_palette = GetWorld()->GetDeviceManager()->CreatePaletteFromEntries(
+    m_palette = GetWorld()->GetDirectDrawMgr()->CreatePaletteFromEntries(
         entries,
         DDPCAPS_8BIT | DDPCAPS_ALLOW256
     );
@@ -59,7 +59,7 @@ b32 CDDrawPaletteResource::CreatePaletteFromEntries(PALETTEENTRY* entries, i32 f
 
 RVA(0x00168f60, 0x45)
 b32 CDDrawPaletteResource::CreatePaletteFromTrailingData(void* data, i32 size, i32 flag) {
-    m_palette = GetWorld()->GetDeviceManager()->CreatePaletteFromTrailingData(
+    m_palette = GetWorld()->GetDirectDrawMgr()->CreatePaletteFromTrailingData(
         data,
         size,
         DDPCAPS_8BIT | DDPCAPS_ALLOW256
@@ -75,16 +75,16 @@ b32 CDDrawPaletteResource::CreatePaletteFromTrailingData(void* data, i32 size, i
 }
 
 RVA(0x00168fb0, 0x1f)
-void CDDrawPaletteResource::Unload() {
+void CDDrawPaletteResource::Term() {
     if (m_palette != NULL) {
-        GetWorld()->GetDeviceManager()->RemovePalette(m_palette);
+        GetWorld()->GetDirectDrawMgr()->RemovePalette(m_palette);
         m_palette = NULL;
     }
 }
 
 RVA(0x00168fd0, 0x24)
 b32 CDDrawPaletteResource::ApplyToFrontSurface() {
-    CDDrawFrontSurface* front = GetWorld()->GetDisplayBuffers()->GetFrontSurface();
+    CDDrawFrontSurface* front = GetWorld()->GetPageMgr()->GetFrontPage();
     if (front->m_bpp != BPP_PALETTED_8) {
         return true;
     }

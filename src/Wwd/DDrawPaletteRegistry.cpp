@@ -13,7 +13,7 @@
 #include <string.h>
 
 RVA(0x00165810, 0xa9)
-void CDDrawPaletteRegistry::Unload() {
+void CDDrawPaletteRegistry::Term() {
     CObject* value = NULL;
     POSITION pos = m_palettesByName.GetStartPosition();
     CString key;

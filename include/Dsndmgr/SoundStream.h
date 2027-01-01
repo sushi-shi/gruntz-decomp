@@ -36,11 +36,11 @@ public:
 
     void DestroyVoice(StreamVoice* voice);
 
-    void ShutdownStreams();
+    void Term();
 
     void StopAllStreams();
 
-    i32 InitializeDevice(HWND hwnd, i32 cooperativeLevel);
+    i32 Init(HWND hwnd, i32 cooperativeLevel);
 
     i32 TickStreams(i32 timestampMs);
     i32 ParseWave(CRezItm* source, WAVEFORMATEX* outFormat, u32* outDataOffset, u32* outDataBytes);

@@ -355,7 +355,7 @@ b32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
     }
     m_objectResources.UnMarkSets();
 
-    CMapStringToPtr* registryMap = &surfaceMgr->SoundRegistry()->m_cues;
+    CMapStringToPtr* registryMap = &surfaceMgr->GetSoundMgr()->m_cues;
     if (registryMap == NULL) {
         return false;
     }
@@ -379,7 +379,7 @@ b32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
     pos = toRemove.GetHeadPosition();
     while (pos != NULL) {
         CSound* cue = static_cast<CSound*>(toRemove.GetNext(pos));
-        surfaceMgr->SoundRegistry()->RemoveCue(cue);
+        surfaceMgr->GetSoundMgr()->RemoveSound(cue);
     }
     toRemove.RemoveAll();
 
@@ -392,7 +392,7 @@ b32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
             if (resourceTree == NULL) {
                 return false;
             }
-            surfaceMgr->SoundRegistry()->LoadFromTree(
+            surfaceMgr->GetSoundMgr()->LoadFromTree(
                 resourceTree,
                 static_cast<LPCTSTR>(resourceEntry->GetSetString()),
                 "_"
@@ -412,7 +412,7 @@ b32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
     }
     m_objectResources.UnMarkSets();
 
-    CMapStringToPtr* registryMap = &surfaceMgr->GetAnimationRegistry()->m_animations;
+    CMapStringToPtr* registryMap = &surfaceMgr->GetAniMgr()->m_animations;
     if (registryMap == NULL) {
         return false;
     }
@@ -436,7 +436,7 @@ b32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
     pos = toRemove.GetHeadPosition();
     while (pos != NULL) {
         CAni* animation = static_cast<CAni*>(toRemove.GetNext(pos));
-        surfaceMgr->GetAnimationRegistry()->RemoveAnimation(animation);
+        surfaceMgr->GetAniMgr()->RemoveAnimation(animation);
     }
     toRemove.RemoveAll();
 
@@ -449,7 +449,7 @@ b32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
             if (resourceTree == NULL) {
                 return false;
             }
-            surfaceMgr->GetAnimationRegistry()->LoadFromTree(
+            surfaceMgr->GetAniMgr()->LoadFromTree(
                 resourceTree,
                 static_cast<LPCTSTR>(resourceEntry->GetSetString()),
                 "_"

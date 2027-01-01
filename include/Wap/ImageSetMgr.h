@@ -22,8 +22,8 @@ public:
 
     virtual ~CImageSetMgr() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
-    virtual b32 IsReady() OVERRIDE;
-    virtual void Unload() OVERRIDE;
+    virtual b32 Init() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
     virtual CImage*

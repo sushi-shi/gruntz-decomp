@@ -20,7 +20,7 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
             return false;                                                                          \
         }                                                                                          \
         play->SelectCursor(IDX(item));                                                             \
-        World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");                                    \
+        World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");                                      \
         AddChatText(message);                                                                      \
         return true;                                                                               \
     }
@@ -48,7 +48,7 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
             )) {                                                                                   \
             return false;                                                                          \
         }                                                                                          \
-        World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");                                    \
+        World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");                                      \
         AddChatText(message);                                                                      \
         return true;                                                                               \
     }
@@ -69,7 +69,7 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
         if (!selected->CastSpell(IDX(spell))) {                                                    \
             return false;                                                                          \
         }                                                                                          \
-        World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");                                    \
+        World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");                                      \
         AddChatText(message);                                                                      \
         return true;                                                                               \
     }

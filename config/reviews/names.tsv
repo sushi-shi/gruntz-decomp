@@ -318,14 +318,12 @@ field:CDDrawPaletteRegistry::m_reservedMap3	field	CDDrawPaletteRegistry::m_reser
 method:CDDrawPaletteRegistry::ClearPalettes	method	CDDrawPaletteRegistry::ClearPalettes	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
 method:CDDrawPaletteRegistry::CreatePaletteFromRgb	method	CDDrawPaletteRegistry::CreatePaletteFromRgb	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
 method:CDDrawPaletteRegistry::GetType	method	CDDrawPaletteRegistry::GetType	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
-method:CDDrawPaletteRegistry::IsReady	method	CDDrawPaletteRegistry::IsReady	include/DDrawMgr/DDrawPaletteRegistry.h	1	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
 method:CDDrawPaletteRegistry::IsValid	method	CDDrawPaletteRegistry::IsValid	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CDDrawPaletteRegistry::LoadPalette	method	CDDrawPaletteRegistry::LoadPalette	include/DDrawMgr/DDrawPaletteRegistry.h	1	ours			not judged: library object	df6d5438117b	keep	renamed from CDDrawPaletteRegistry::LoadPaletteFromSource. takes a CRezItm
 method:CDDrawPaletteRegistry::LoadPaletteFromFile	method	CDDrawPaletteRegistry::LoadPaletteFromFile	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
 method:CDDrawPaletteRegistry::LoadPaletteFromTrailingData	method	CDDrawPaletteRegistry::LoadPaletteFromTrailingData	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
 method:CDDrawPaletteRegistry::RemovePalette	method	CDDrawPaletteRegistry::RemovePalette	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
 method:CDDrawPaletteRegistry::RemovePaletteByName	method	CDDrawPaletteRegistry::RemovePaletteByName	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
-method:CDDrawPaletteRegistry::Unload	method	CDDrawPaletteRegistry::Unload	include/DDrawMgr/DDrawPaletteRegistry.h	1	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
 file:DDrawPaletteResource.h	file	DDrawPaletteResource.h	include/DDrawMgr/DDrawPaletteResource.h	6	ours				3542f576eaee	pending	
 field:CDDrawPaletteResource::m_palette	field	CDDrawPaletteResource::m_palette	include/DDrawMgr/DDrawPaletteResource.h	20	ours				81bfdd99e5c6	pending	
 method:CDDrawPaletteResource::ApplyToFrontSurface	method	CDDrawPaletteResource::ApplyToFrontSurface	include/DDrawMgr/DDrawPaletteResource.h	0	ours			not judged: library object	9eea6be7d25e	pending	
@@ -335,7 +333,6 @@ method:CDDrawPaletteResource::CreatePaletteFromTrailingData	method	CDDrawPalette
 method:CDDrawPaletteResource::GetType	method	CDDrawPaletteResource::GetType	include/DDrawMgr/DDrawPaletteResource.h	0	ours			not judged: library object	9eea6be7d25e	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
 method:CDDrawPaletteResource::IsValid	method	CDDrawPaletteResource::IsValid	include/DDrawMgr/DDrawPaletteResource.h	0	ours			not judged: library object	9eea6be7d25e	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CDDrawPaletteResource::LoadPaletteFromFile	method	CDDrawPaletteResource::LoadPaletteFromFile	include/DDrawMgr/DDrawPaletteResource.h	1	ours			not judged: library object	9eea6be7d25e	pending	
-method:CDDrawPaletteResource::Unload	method	CDDrawPaletteResource::Unload	include/DDrawMgr/DDrawPaletteResource.h	1	ours			not judged: library object	9eea6be7d25e	pending	
 struct:CDDrawPaletteResource	struct	CDDrawPaletteResource	include/DDrawMgr/DDrawPaletteResource.h	33	ours			not judged: no destructor or default constructor has a jump	294fc64ff0c5	pending	
 file:DDrawShadeBlit.h	file	DDrawShadeBlit.h	include/DDrawMgr/DDrawShadeBlit.h	6	ours				e8e56f77faf1	keep	names what the unit holds; no string quotes a file name
 class:CDDrawShadeBlit	class	CDDrawShadeBlit	include/DDrawMgr/DDrawShadeBlit.h	32	ours			not judged: no destructor or default constructor has a jump	6ca7b524e97f	keep	read with every reader and writer in the lane; the name fits
@@ -494,8 +491,6 @@ method:CDynamicMgr::FindByLogicRecord	method	CDynamicMgr::FindByLogicRecord	incl
 method:CDynamicMgr::FindByObjectId	method	CDynamicMgr::FindByObjectId	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	keep	ours; no caller
 method:CDynamicMgr::FindSpriteById	method	CDynamicMgr::FindSpriteById	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	keep	ours; no caller
 method:CDynamicMgr::FindSpriteByObjectId	method	CDynamicMgr::FindSpriteByObjectId	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	keep	ours; no caller
-method:CDynamicMgr::FirstChild	method	CDynamicMgr::FirstChild	include/DDrawMgr/DynamicMgr.h	4	ours			not judged: no retail address	8f21f7bdceb1	rename:GetFirstObject	goes with GetNextSprite; cross-file
-method:CDynamicMgr::FirstSpriteChild	method	CDynamicMgr::FirstSpriteChild	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: no retail address	8f21f7bdceb1	rename:GetFirstSprite	counterpart of GetNextSprite; cross-file (BattlezMapConfig.cpp)
 method:CDynamicMgr::GetCount	method	CDynamicMgr::GetCount	include/DDrawMgr/DynamicMgr.h	2	ours			not judged: no retail address	8f21f7bdceb1	keep	ours: active objects
 method:CDynamicMgr::GetHeadPosition	method	CDynamicMgr::GetHeadPosition	include/DDrawMgr/DynamicMgr.h	9	ours			not judged: no retail address	8f21f7bdceb1	keep	MFC's word for it
 method:CDynamicMgr::GetList	method	CDynamicMgr::GetList	include/DDrawMgr/DynamicMgr.h	11	ours			not judged: no retail address	8f21f7bdceb1	keep	accessor of m_list
@@ -504,12 +499,9 @@ method:CDynamicMgr::HeadChild	method	CDynamicMgr::HeadChild	include/DDrawMgr/Dyn
 method:CDynamicMgr::InsertSorted	method	CDynamicMgr::InsertSorted	include/DDrawMgr/DynamicMgr.h	10	ours			not judged: library object	8f21f7bdceb1	keep	ours: by the sort key
 method:CDynamicMgr::InvalidateLastDirtyRects	method	CDynamicMgr::InvalidateLastDirtyRects	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	keep	renamed from CDynamicMgr::InvalidateChildShadows. done: follows m_lastDirty
 method:CDynamicMgr::IsIdUnique	method	CDynamicMgr::IsIdUnique	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	keep	renamed from CDynamicMgr::IsKindUnique. done: compares m_id; no caller
-method:CDynamicMgr::IsReady	method	CDynamicMgr::IsReady	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	rename:Init	the override of CWapObj::IsReady, whose retail name is Init
 method:CDynamicMgr::IsValid	method	CDynamicMgr::IsValid	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CDynamicMgr::LoadObjects	method	CDynamicMgr::LoadObjects	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	ours: makes the objects of a save game
 method:CDynamicMgr::LookupRegisteredObject	method	CDynamicMgr::LookupRegisteredObject	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: no retail address	8f21f7bdceb1	keep	ours: an object by its object id
-method:CDynamicMgr::NextChild	method	CDynamicMgr::NextChild	include/DDrawMgr/DynamicMgr.h	57	ours			not judged: no retail address	8f21f7bdceb1	rename:GetNextObject	goes with GetNextSprite; cross-file
-method:CDynamicMgr::NextSpriteChild	method	CDynamicMgr::NextSpriteChild	include/DDrawMgr/DynamicMgr.h	3	ours			out	8f21f7bdceb1	rename:GetNextSprite	jump table: ?GetNextSprite@CDynamicMgr@@QAEPAVCSprite@@XZ fits 0x31250 at 0.05%, the plain one of several hits of a sweep of names; it returns a CSprite*, and with CSprite proven the name says what the function does; likely. cross-file (BattlezMapConfig.cpp)
 method:CDynamicMgr::PruneList	method	CDynamicMgr::PruneList	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	ours: deletes the active objects that do not ask to stay
 method:CDynamicMgr::PruneOrphans	method	CDynamicMgr::PruneOrphans	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	ours: deletes the registered objects that are not active
 method:CDynamicMgr::RectsOverlap	method	CDynamicMgr::RectsOverlap	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	ours: an inline member, its copy is kept at 0x15bfb0
@@ -518,7 +510,6 @@ method:CDynamicMgr::ReinsertSorted	method	CDynamicMgr::ReinsertSorted	include/DD
 method:CDynamicMgr::RemoveAndDelete	method	CDynamicMgr::RemoveAndDelete	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	ours: UpdateObjects calls it and retail expands it there
 method:CDynamicMgr::RenderChildren	method	CDynamicMgr::RenderChildren	include/DDrawMgr/DynamicMgr.h	4	ours			not judged: library object	8f21f7bdceb1	keep	ours: Render of every object
 method:CDynamicMgr::SerializeObjects	method	CDynamicMgr::SerializeObjects	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	ours: writes the state of each object
-method:CDynamicMgr::Unload	method	CDynamicMgr::Unload	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	rename:Term	the override of CWapObj::Unload (inferred: Term)
 method:CDynamicMgr::UnregisterObjectAt	method	CDynamicMgr::UnregisterObjectAt	include/DDrawMgr/DynamicMgr.h	3	ours			not judged: library object	8f21f7bdceb1	keep	ours: out of the list and both maps; PruneList calls it and retail expands it there
 method:CDynamicMgr::UpdateObjects	method	CDynamicMgr::UpdateObjects	include/DDrawMgr/DynamicMgr.h	11	ours			not judged: library object	8f21f7bdceb1	keep	ours: the clock, every object's logic, then the objects to delete and to sort again
 method:CDynamicMgr::WriteObjectSnapshots	method	CDynamicMgr::WriteObjectSnapshots	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	ours: what LoadObjects needs to make each object
@@ -626,7 +617,6 @@ method:CLogic::Save	method	CLogic::Save	include/DDrawMgr/Logic.h	1	ours			not ju
 method:CLogic::SetEventCode	method	CLogic::SetEventCode	include/DDrawMgr/Logic.h	10	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::SetLogicEvent	method	CLogic::SetLogicEvent	include/DDrawMgr/Logic.h	73	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::SetSpeed	method	CLogic::SetSpeed	include/DDrawMgr/Logic.h	8	ours			not judged: no retail address	4830e6aea145	pending	
-method:CLogic::Unload	method	CLogic::Unload	include/DDrawMgr/Logic.h	3	ours			not judged: library object	4830e6aea145	pending	
 method:CLogic::Update	method	CLogic::Update	include/DDrawMgr/Logic.h	1	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::UserLogic	method	CLogic::UserLogic	include/DDrawMgr/Logic.h	117	ours			not judged: no retail address	4830e6aea145	pending	
 typedef:LogicRecordDispatchFn	typedef	LogicRecordDispatchFn	include/DDrawMgr/Logic.h	15	ours				21a65847c0bf	pending	
@@ -641,10 +631,8 @@ field:CLogicMgr::m_templatesByName	field	CLogicMgr::m_templatesByName	include/DD
 method:CLogicMgr::FindLogicTypeKey	method	CLogicMgr::FindLogicTypeKey	include/DDrawMgr/LogicMgr.h	4	ours			not judged: library object	f96966b67958	pending	
 method:CLogicMgr::GetLogic	method	CLogicMgr::GetLogic	include/DDrawMgr/LogicMgr.h	17	ours			fits	f96966b67958	proven	jump table, narrow slot 0.05%: one pattern for two classes, `C<X>Mgr::Get<X>` of the proven `CSoundMgr::GetSound` (was FindTemplate)
 method:CLogicMgr::GetType	method	CLogicMgr::GetType	include/DDrawMgr/LogicMgr.h	0	ours			not judged: library object	f96966b67958	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
-method:CLogicMgr::IsReady	method	CLogicMgr::IsReady	include/DDrawMgr/LogicMgr.h	1	ours			not judged: library object	f96966b67958	pending	
 method:CLogicMgr::IsValid	method	CLogicMgr::IsValid	include/DDrawMgr/LogicMgr.h	0	ours			not judged: library object	f96966b67958	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CLogicMgr::RegisterLogicType	method	CLogicMgr::RegisterLogicType	include/DDrawMgr/LogicMgr.h	76	ours			not judged: library object	f96966b67958	pending	
-method:CLogicMgr::Unload	method	CLogicMgr::Unload	include/DDrawMgr/LogicMgr.h	1	ours			not judged: library object	f96966b67958	pending	
 file:LogicMgrFindInline.h	file	LogicMgrFindInline.h	include/DDrawMgr/LogicMgrFindInline.h	133	ours				b3630cc728de	keep	inferred: named after its class, which the jump table names (was LogicRecordRegistryFindInline.h)
 file:PaletteColorInline.h	file	PaletteColorInline.h	include/DDrawMgr/PaletteColorInline.h	2	ours				2e084d79bb25	keep	names what the unit holds; no string quotes a file name
 function:FindNearestColor	function	FindNearestColor	include/DDrawMgr/PaletteColorInline.h	4	ours			not judged: no retail address	92f254220cec	keep	read with every reader and writer in the lane; the name fits
@@ -1136,7 +1124,6 @@ method:CDirectInputMgr::InitializeKeyboard	method	CDirectInputMgr::InitializeKey
 method:CDirectInputMgr::InitializeMouse	method	CDirectInputMgr::InitializeMouse	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
 method:CDirectInputMgr::PollAll	method	CDirectInputMgr::PollAll	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
 method:CDirectInputMgr::PollJoysticks	method	CDirectInputMgr::PollJoysticks	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
-method:CDirectInputMgr::ReadAll	method	CDirectInputMgr::ReadAll	include/DinMgr2/DirectInputMgr.h	4	ours			not judged: library object	faf071dc7c83	rename:PollKeyboardAndMouse	not applied, GruntzMgr.cpp and Play.cpp call it; it polls the two and clears the joysticks
 method:CDirectInputMgr::ReportError	method	CDirectInputMgr::ReportError	include/DinMgr2/DirectInputMgr.h	14	ours			not judged: library object	faf071dc7c83	keep	renamed from CDirectInputMgr::GetErrorString. done; it returns nothing and reports, as CDirectDrawMgr::ReportError and CNetMgr::ReportError do
 method:CDirectInputMgr::ResetJoystickStates	method	CDirectInputMgr::ResetJoystickStates	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
 method:CDirectInputMgr::Shutdown	method	CDirectInputMgr::Shutdown	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
@@ -1223,7 +1210,6 @@ function:ConvertVolumeToPercent	function	ConvertVolumeToPercent	include/Dsndmgr/
 function:ParseWaveChunks	function	ParseWaveChunks	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	f9826f433f78	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::ApplyAndPlay	method	CDirectSoundBuffer::ApplyAndPlay	include/Dsndmgr/DirectSoundBuffer.h	11	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::GetBaseFrequency	method	CDirectSoundBuffer::GetBaseFrequency	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
-method:CDirectSoundBuffer::GetBaseSampleRate	method	CDirectSoundBuffer::GetBaseSampleRate	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	rename:GetBaseBytesPerSecond	not applied; with its member
 method:CDirectSoundBuffer::GetCurrentPosition	method	CDirectSoundBuffer::GetCurrentPosition	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
 method:CDirectSoundBuffer::GetDurationMs	method	CDirectSoundBuffer::GetDurationMs	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::GetFormat	method	CDirectSoundBuffer::GetFormat	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
@@ -1232,8 +1218,6 @@ method:CDirectSoundBuffer::GetPan	method	CDirectSoundBuffer::GetPan	include/Dsnd
 method:CDirectSoundBuffer::GetPanPercent	method	CDirectSoundBuffer::GetPanPercent	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::GetReacquireArg	method	CDirectSoundBuffer::GetReacquireArg	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::GetReacquireCallback	method	CDirectSoundBuffer::GetReacquireCallback	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
-method:CDirectSoundBuffer::GetSampleCount	method	CDirectSoundBuffer::GetSampleCount	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	rename:GetBufferBytes	not applied; with its member
-method:CDirectSoundBuffer::GetSampleRate	method	CDirectSoundBuffer::GetSampleRate	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	rename:GetBytesPerSecond	not applied; with its member
 method:CDirectSoundBuffer::GetVolume	method	CDirectSoundBuffer::GetVolume	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::GetVolumePercent	method	CDirectSoundBuffer::GetVolumePercent	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::IsAvailable	method	CDirectSoundBuffer::IsAvailable	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
@@ -1248,7 +1232,6 @@ method:CDirectSoundBuffer::Play	method	CDirectSoundBuffer::Play	include/Dsndmgr/
 method:CDirectSoundBuffer::RampVolumeTo	method	CDirectSoundBuffer::RampVolumeTo	include/Dsndmgr/DirectSoundBuffer.h	5	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::ReacquireBuffer	method	CDirectSoundBuffer::ReacquireBuffer	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::Restore	method	CDirectSoundBuffer::Restore	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
-method:CDirectSoundBuffer::SetBaseSampleRate	method	CDirectSoundBuffer::SetBaseSampleRate	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: no retail address	23234b88ad0c	rename:SetBaseBytesPerSecond	not applied; with its member
 method:CDirectSoundBuffer::SetCurrentPosition	method	CDirectSoundBuffer::SetCurrentPosition	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
 method:CDirectSoundBuffer::SetFrequency	method	CDirectSoundBuffer::SetFrequency	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::SetFrequencyOffsetPercent	method	CDirectSoundBuffer::SetFrequencyOffsetPercent	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
@@ -1258,8 +1241,6 @@ method:CDirectSoundBuffer::SetPanPercent	method	CDirectSoundBuffer::SetPanPercen
 method:CDirectSoundBuffer::SetReacquireArg	method	CDirectSoundBuffer::SetReacquireArg	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::SetReacquireCallback	method	CDirectSoundBuffer::SetReacquireCallback	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::SetReusable	method	CDirectSoundBuffer::SetReusable	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
-method:CDirectSoundBuffer::SetSampleCount	method	CDirectSoundBuffer::SetSampleCount	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: no retail address	23234b88ad0c	rename:SetBufferBytes	not applied; with its member
-method:CDirectSoundBuffer::SetSampleRate	method	CDirectSoundBuffer::SetSampleRate	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: no retail address	23234b88ad0c	rename:SetBytesPerSecond	not applied; with its member
 method:CDirectSoundBuffer::SetVolume	method	CDirectSoundBuffer::SetVolume	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::SetVolumePercent	method	CDirectSoundBuffer::SetVolumePercent	include/Dsndmgr/DirectSoundBuffer.h	19	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundBuffer::Stop	method	CDirectSoundBuffer::Stop	include/Dsndmgr/DirectSoundBuffer.h	17	ours			not judged: library object	23234b88ad0c	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
@@ -1286,7 +1267,7 @@ struct:RiffChunkHeader	struct	RiffChunkHeader	include/Dsndmgr/RiffWave.h	0	ours	
 struct:RiffWaveHeader	struct	RiffWaveHeader	include/Dsndmgr/RiffWave.h	13	ours			not judged: no destructor or default constructor has a jump	97d7a45f7d67	keep	named for what it is; no build or source names it
 file:SfManager.h	file	SfManager.h	include/Dsndmgr/SfManager.h	1	ours				bab8cbf0855c	pending	
 file:SoundDevice.h	file	SoundDevice.h	include/Dsndmgr/SoundDevice.h	150	ours				f4bfefe53ee2	keep	named for what it is; no build or source names it
-class:CDirectSoundMgr	class	CDirectSoundMgr	include/Dsndmgr/SoundDevice.h	43	asset-key	"DirectSoundMgr"		not judged: no destructor or default constructor has a jump	068b4cdc867b	keep	named for what it is; no build or source names it
+class:CDirectSoundMgr	class	CDirectSoundMgr	include/Dsndmgr/SoundDevice.h	44	asset-key	"DirectSoundMgr"		not judged: no destructor or default constructor has a jump	068b4cdc867b	keep	named for what it is; no build or source names it
 field:CDirectSoundMgr::m_bufferFlags	field	CDirectSoundMgr::m_bufferFlags	include/Dsndmgr/SoundDevice.h	3	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
 field:CDirectSoundMgr::m_cooperativeLevel	field	CDirectSoundMgr::m_cooperativeLevel	include/Dsndmgr/SoundDevice.h	4	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
 field:CDirectSoundMgr::m_device	field	CDirectSoundMgr::m_device	include/Dsndmgr/SoundDevice.h	11	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
@@ -1329,11 +1310,9 @@ class:SoundStream	class	SoundStream	include/Dsndmgr/SoundStream.h	27	ours			not 
 field:SoundStream::m_voices	field	SoundStream::m_voices	include/Dsndmgr/SoundStream.h	6	ours				b794f918efb3	keep	read with every reader and writer in the library; the name fits
 method:SoundStream::CreateStreamVoice	method	SoundStream::CreateStreamVoice	include/Dsndmgr/SoundStream.h	1	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
 method:SoundStream::DestroyVoice	method	SoundStream::DestroyVoice	include/Dsndmgr/SoundStream.h	5	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
-method:SoundStream::InitializeDevice	method	SoundStream::InitializeDevice	include/Dsndmgr/SoundStream.h	2	ours			not judged: library object	0df6bc0a2712	rename:Init	not applied, DDrawSurfaceMgr.cpp calls it; inferred, with CDirectSoundMgr::Init, which it wraps
 method:SoundStream::OpenStream	method	SoundStream::OpenStream	include/Dsndmgr/SoundStream.h	4	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
 method:SoundStream::ParseWave	method	SoundStream::ParseWave	include/Dsndmgr/SoundStream.h	2	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
 method:SoundStream::PlayStream	method	SoundStream::PlayStream	include/Dsndmgr/SoundStream.h	0	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
-method:SoundStream::ShutdownStreams	method	SoundStream::ShutdownStreams	include/Dsndmgr/SoundStream.h	1	ours			not judged: library object	0df6bc0a2712	rename:Term	not applied, DDrawSurfaceMgr.cpp calls it; inferred, with CDirectSoundMgr::Term, which it ends with
 method:SoundStream::StopAllStreams	method	SoundStream::StopAllStreams	include/Dsndmgr/SoundStream.h	2	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
 method:SoundStream::TickStreams	method	SoundStream::TickStreams	include/Dsndmgr/SoundStream.h	6	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
 file:SoundTask.h	file	SoundTask.h	include/Dsndmgr/SoundTask.h	150	ours				9dcb70685f51	keep	named for what it is; no build or source names it
@@ -1634,7 +1613,6 @@ method:CAniAdvanceCursor::Serialize	method	CAniAdvanceCursor::Serialize	include/
 method:CAniAdvanceCursor::SetAnimation	method	CAniAdvanceCursor::SetAnimation	include/Gruntz/AniAdvanceCursor.h	2	ours			not judged: library object	ce15a7085f0c	keep	ours; CSprite::SetAni is the proven name of the function around it
 method:CAniAdvanceCursor::SetConsumeAnimationEvents	method	CAniAdvanceCursor::SetConsumeAnimationEvents	include/Gruntz/AniAdvanceCursor.h	1	ours			not judged: no retail address	ce15a7085f0c	keep	accessor of m_consumeEvents
 method:CAniAdvanceCursor::StartTiming	method	CAniAdvanceCursor::StartTiming	include/Gruntz/AniAdvanceCursor.h	1	ours			not judged: no retail address	ce15a7085f0c	keep	inferred: duration, unit and scale of the record that begins
-method:CAniAdvanceCursor::Unload	method	CAniAdvanceCursor::Unload	include/Gruntz/AniAdvanceCursor.h	1	ours			not judged: library object	ce15a7085f0c	rename:Term	the override of CWapObj::Unload (inferred: Term)
 file:AniAdvanceCursorInline.h	file	AniAdvanceCursorInline.h	include/Gruntz/AniAdvanceCursorInline.h	12	ours				16b91eb66fbd	keep	ours: its inline members that need CAni
 file:AniCycle.h	file	AniCycle.h	include/Gruntz/AniCycle.h	4	ours				d825e8a83a4a	keep	named for what it declares
 class:CAniCycle	class	CAniCycle	include/Gruntz/AniCycle.h	9	rtti	RTTI class CAniCycle		fits	2320534451e3	auto:rtti	
@@ -1652,7 +1630,6 @@ method:CAniMgr::ClearAnimations	method	CAniMgr::ClearAnimations	include/Gruntz/A
 method:CAniMgr::FindAnimationKey	method	CAniMgr::FindAnimationKey	include/Gruntz/AniMgr.h	33	ours			not judged: library object	ceb191154d0f	keep	ours: the key an animation is registered under, for the save file
 method:CAniMgr::GetAni	method	CAniMgr::GetAni	include/Gruntz/AniMgr.h	33	ours			fits	ceb191154d0f	proven	jump table, narrow slot 0.15%: one pattern for two classes, `C<X>Mgr::Get<X>` of the proven `CSoundMgr::GetSound` (was FindAnimation)
 method:CAniMgr::HasWithPrefix	method	CAniMgr::HasWithPrefix	include/Gruntz/AniMgr.h	12	ours			not judged: library object	ceb191154d0f	keep	ours: whether a key starts with the prefix
-method:CAniMgr::IsReady	method	CAniMgr::IsReady	include/Gruntz/AniMgr.h	1	ours			not judged: library object	ceb191154d0f	rename:Init	the override of CWapObj::IsReady, whose retail name is Init
 method:CAniMgr::IsValid	method	CAniMgr::IsValid	include/Gruntz/AniMgr.h	0	ours			not judged: library object	ceb191154d0f	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CAniMgr::LoadAnimationFromFile	method	CAniMgr::LoadAnimationFromFile	include/Gruntz/AniMgr.h	0	ours			not judged: library object	ceb191154d0f	keep	ours: new CAni, CAni::LoadFile, AddAnimation
 method:CAniMgr::LoadAnimationFromSource	method	CAniMgr::LoadAnimationFromSource	include/Gruntz/AniMgr.h	2	ours			not judged: library object	ceb191154d0f	keep	ours: new CAni, CAni::LoadResource, AddAnimation
@@ -1660,7 +1637,6 @@ method:CAniMgr::LoadFromTree	method	CAniMgr::LoadFromTree	include/Gruntz/AniMgr.
 method:CAniMgr::LoadNamedAnimation	method	CAniMgr::LoadNamedAnimation	include/Gruntz/AniMgr.h	0	ours			not judged: library object	ceb191154d0f	keep	ours: the resource item's own name as the key
 method:CAniMgr::RemoveAnimation	method	CAniMgr::RemoveAnimation	include/Gruntz/AniMgr.h	1	ours			not judged: library object	ceb191154d0f	keep	ours: takes one animation out and deletes it
 method:CAniMgr::RemoveWithPrefix	method	CAniMgr::RemoveWithPrefix	include/Gruntz/AniMgr.h	3	ours			not judged: library object	ceb191154d0f	keep	ours: takes out every animation whose key starts with prefix and separator
-method:CAniMgr::Unload	method	CAniMgr::Unload	include/Gruntz/AniMgr.h	1	ours			not judged: library object	ceb191154d0f	rename:Term	the override of CWapObj::Unload (inferred: Term)
 file:AniPlayer.h	file	AniPlayer.h	include/Gruntz/AniPlayer.h	1	ours				31c063b8c3f0	pending	
 class:CAniPlayer	class	CAniPlayer	include/Gruntz/AniPlayer.h	4	ours		no-rtti	not judged: no destructor or default constructor has a jump	269dea3b0467	pending	
 field:CAniPlayer::m_toggleTimer	field	CAniPlayer::m_toggleTimer	include/Gruntz/AniPlayer.h	4	ours				487ef2f13dc4	pending	
@@ -2862,7 +2838,6 @@ field:CFaderMgr::m_traceEnabled	field	CFaderMgr::m_traceEnabled	include/Gruntz/F
 method:CFaderMgr::Add	method	CFaderMgr::Add	include/Gruntz/FaderMgr.h	5	string	CFaderMgr::Add (...) - nFaderType is invalid		not judged: library object	af0ee4f8f5bc	auto:string	
 method:CFaderMgr::DeleteAll	method	CFaderMgr::DeleteAll	include/Gruntz/FaderMgr.h	1	ours			not judged: library object	85b98823f28b	keep	deletes every fader and empties the array
 method:CFaderMgr::Remove	method	CFaderMgr::Remove	include/Gruntz/FaderMgr.h	5	ours			not judged: library object	85b98823f28b	keep	finds the fader, takes it out of the array and deletes it
-method:CFaderMgr::SetDefaults	method	CFaderMgr::SetDefaults	include/Gruntz/FaderMgr.h	1	ours			not judged: library object	85b98823f28b	rename:Init	proposal, file not in this lane: inferred: sets the initialized flag and returns true, GruntzMgr.cpp:604 tests it right after new and ends in an error; Term is its pair
 method:CFaderMgr::SetTraceEnabled	method	CFaderMgr::SetTraceEnabled	include/Gruntz/FaderMgr.h	0	ours			not judged: library object	85b98823f28b	keep	no caller in retail; stands directly in front of Trace
 method:CFaderMgr::Term	method	CFaderMgr::Term	include/Gruntz/FaderMgr.h	1	ours			not judged: library object	85b98823f28b	pending	
 method:CFaderMgr::Trace	method	CFaderMgr::Trace	include/Gruntz/FaderMgr.h	19	ours			not judged: library object	85b98823f28b	keep	Add passes its three messages to it; empty in release
@@ -4014,7 +3989,7 @@ method:CGruntPuddle::GetPlayerIndex	method	CGruntPuddle::GetPlayerIndex	include/
 method:CGruntPuddle::GetTileX	method	CGruntPuddle::GetTileX	include/Gruntz/GruntPuddle.h	12	ours			not judged: no retail address	2871e43b4c06	rename:GetTile	Coord GetTile() const, see CGruntPuddle::m_tileX
 method:CGruntPuddle::GetTileY	method	CGruntPuddle::GetTileY	include/Gruntz/GruntPuddle.h	12	ours			not judged: no retail address	2871e43b4c06	rename:GetTile	Coord GetTile() const, see CGruntPuddle::m_tileX
 method:CGruntPuddle::GetUserClassType	method	CGruntPuddle::GetUserClassType	include/Gruntz/GruntPuddle.h	0	ours			fits	2871e43b4c06	proven	jump table: 70 of 70 (was GetTypeTag)
-method:CGruntPuddle::Idle	method	CGruntPuddle::Idle	include/Gruntz/GruntPuddle.h	1	ours			fits	2871e43b4c06	rename:Wait	done; the Wait family fits 8 of 8 slots
+method:CGruntPuddle::Idle	method	CGruntPuddle::Idle	include/Gruntz/GruntPuddle.h	1	ours			fits	2871e43b4c06	proven	jump table: Idle fits all seven classes; the function that was called so before is Wait
 method:CGruntPuddle::Init	method	CGruntPuddle::Init	include/Gruntz/GruntPuddle.h	1	ours			fits	2871e43b4c06	proven	jump table: common to the managers (was Place)
 method:CGruntPuddle::IsPending	method	CGruntPuddle::IsPending	include/Gruntz/GruntPuddle.h	10	ours			not judged: no retail address	2871e43b4c06	keep	reads the member it names
 method:CGruntPuddle::ProcessState	method	CGruntPuddle::ProcessState	include/Gruntz/GruntPuddle.h	0	ours			fits	2871e43b4c06	proven	jump table: 52 of 52 logics (was FireActivation)
@@ -4100,11 +4075,11 @@ file:GruntzApp.h	file	GruntzApp.h	include/Gruntz/GruntzApp.h	3	ours				da8191240
 class:CGruntzApp	class	CGruntzApp	include/Gruntz/GruntzApp.h	12	rtti	RTTI class CGruntzApp		fits	18641d36f4bf	auto:rtti	
 method:CGruntzApp::DisplayMessage	method	CGruntzApp::DisplayMessage	include/Gruntz/GruntzApp.h	1	ours			fits	eb030e15e2f0	proven	jump table: 1 slot; CGruntzMgr has the same member (was ShowMessage)
 method:CGruntzApp::ErrorDialogProc	method	CGruntzApp::ErrorDialogProc	include/Gruntz/GruntzApp.h	2	ours			out	eb030e15e2f0	todo	not the original (retail's jump table (gruntz verify thunk-order)), no name found; it serves the MESSAGE dialog too
-method:CGruntzApp::Init	method	CGruntzApp::Init	include/Gruntz/GruntzApp.h	1	ours			out	eb030e15e2f0	todo	the name agrees with the other Init/Term pairs, the signature does not fit; one of the seven types is wrong
+method:CGruntzApp::Init	method	CGruntzApp::Init	include/Gruntz/GruntzApp.h	1	ours			fits	eb030e15e2f0	proven	jump table, narrow slot 0.17%: with CGameApp::Init; the first parameter is a HANDLE, the next two const
 method:CGruntzApp::OnCommand	method	CGruntzApp::OnCommand	include/Gruntz/GruntzApp.h	0	ours			fits	eb030e15e2f0	proven	jump table: 4 of 4 (was HandleCommand)
 method:CGruntzApp::OnCreateGameManager	method	CGruntzApp::OnCreateGameManager	include/Gruntz/GruntzApp.h	0	ours			fits	eb030e15e2f0	proven	jump table: 2 of 2, one each (was InitializeGameManager)
 method:CGruntzApp::OnCreateGameWindow	method	CGruntzApp::OnCreateGameWindow	include/Gruntz/GruntzApp.h	0	ours			fits	eb030e15e2f0	proven	jump table: 2 of 2, one each (was InitializeGameWindow)
-method:CGruntzApp::ShowError	method	CGruntzApp::ShowError	include/Gruntz/GruntzApp.h	0	ours			out	eb030e15e2f0	rename:DisplayError	retail's jump table (gruntz verify thunk-order): fits (0.9 percent), with DisplayMessage; virtual of CGameApp
+method:CGruntzApp::ShowError	method	CGruntzApp::ShowError	include/Gruntz/GruntzApp.h	0	ours			out	eb030e15e2f0	todo	DisplayError fits the wide slot only and misses the slot of CGameApp; int ShowError() fits CGameApp and not this class: no name of 3,200 fits both
 method:CGruntzApp::Term	method	CGruntzApp::Term	include/Gruntz/GruntzApp.h	1	ours			fits	eb030e15e2f0	proven	jump table: 2 of 2 with CGruntzWnd::Term (was CloseResources)
 file:GruntzCommand.h	file	GruntzCommand.h	include/Gruntz/GruntzCommand.h	10	ours				f8ec217570bb	keep	the three command classes
 class:CGruntzCommand	class	CGruntzCommand	include/Gruntz/GruntzCommand.h	30	rtti	RTTI class CGruntzCommand		fits	5b6c595f0fc9	auto:rtti	
@@ -4484,7 +4459,7 @@ field:CGruntzMgr::m_worldSounds	field	CGruntzMgr::m_worldSounds	include/Gruntz/G
 function:Debug_JumpLevelDlg	function	Debug_JumpLevelDlg	include/Gruntz/GruntzMgr.h	1	ours			fits	d0f42a5492a5	proven	jump table: named after the dialog resource, 12 of 12 (was JumpLevelDialogProc)
 function:Debug_PositionDlg	function	Debug_PositionDlg	include/Gruntz/GruntzMgr.h	1	ours			fits	d0f42a5492a5	proven	jump table: named after the dialog resource, 12 of 12 (was WarpDialogProc)
 function:Debug_SkillDlg	function	Debug_SkillDlg	include/Gruntz/GruntzMgr.h	1	ours			fits	d0f42a5492a5	proven	jump table: named after the dialog resource, 12 of 12 (was SetSkillLevelDialogProc)
-function:GetGruntzDriveLetter	function	GetGruntzDriveLetter	include/Gruntz/GruntzMgr.h	2	ours			out	d0f42a5492a5	rename:GetCdRomDriveLetter	proposal, with the member of the same name; WinAPICdRom.cpp, lead
+function:GetGruntzDriveLetter	function	GetGruntzDriveLetter	include/Gruntz/GruntzMgr.h	2	ours			out	d0f42a5492a5	keep	it looks for GAME\GRUNTZ.EXE, so the drive is the one with the disc of the game; GetCdRomDriveLetter does not fit the slot, a CD_ name is expected
 function:GetPortalPath	function	GetPortalPath	include/Gruntz/GruntzMgr.h	1	ours			out	d0f42a5492a5	keep	renamed from LaunchPortalExe. done, our name: it finds portal.exe and starts nothing
 function:PsycheDlg	function	PsycheDlg	include/Gruntz/GruntzMgr.h	1	ours			fits	d0f42a5492a5	proven	jump table: named after the dialog resource, 12 of 12 (was PsycheDialogProc)
 function:ResetPlayerColorAvailability	function	ResetPlayerColorAvailability	include/Gruntz/GruntzMgr.h	3	ours			out	d0f42a5492a5	keep	it does that; the declaration in Play.h is the one to keep
@@ -5499,13 +5474,13 @@ method:CMenuPage::FocusItemAt	method	CMenuPage::FocusItemAt	include/Gruntz/MenuP
 method:CMenuPage::GetPageKey	method	CMenuPage::GetPageKey	include/Gruntz/MenuPage.h	1	ours			not judged: library object	5ba1a3ceb6e1	keep	describes what the body does; no original name survives
 method:CMenuPage::HitTest	method	CMenuPage::HitTest	include/Gruntz/MenuPage.h	2	string	word in: Input=%i, Activate=%i, Deact=%i, Update=%i, HitTest=%i, Draw=%i, Fixed=%i, Statu		not judged: library object	e4c6aa7101d0	keep	the word also stands in an MFC string, which proves nothing here; tests a screen point
 method:CMenuPage::InitializeMembers	method	CMenuPage::InitializeMembers	include/Gruntz/MenuPage.h	2	ours			not judged: no retail address	5ba1a3ceb6e1	keep	ours: says what it does; library object, no jump to test it with
-method:CMenuPage::MoveFocusDown	method	CMenuPage::MoveFocusDown	include/Gruntz/MenuPage.h	2	ours			not judged: library object	5ba1a3ceb6e1	rename:CMenuPage::MoveFocusDownFollowingLinks	done; goes to the item named by m_downItemName first
+method:CMenuPage::MoveFocusDown	method	CMenuPage::MoveFocusDown	include/Gruntz/MenuPage.h	2	ours			not judged: library object	5ba1a3ceb6e1	keep	the next item in order; MoveFocusDownFollowingLinks asks m_downItemName first
 method:CMenuPage::MoveFocusDownFollowingLinks	method	CMenuPage::MoveFocusDownFollowingLinks	include/Gruntz/MenuPage.h	1	ours			not judged: library object	5ba1a3ceb6e1	keep	ours: says what it does; library object, no jump to test it with
-method:CMenuPage::MoveFocusLeft	method	CMenuPage::MoveFocusLeft	include/Gruntz/MenuPage.h	2	ours			not judged: library object	5ba1a3ceb6e1	rename:CMenuPage::MoveFocusLeftFollowingLinks	done; goes to the item named by m_leftItemName first
+method:CMenuPage::MoveFocusLeft	method	CMenuPage::MoveFocusLeft	include/Gruntz/MenuPage.h	2	ours			not judged: library object	5ba1a3ceb6e1	keep	the next item in order; MoveFocusLeftFollowingLinks asks m_leftItemName first
 method:CMenuPage::MoveFocusLeftFollowingLinks	method	CMenuPage::MoveFocusLeftFollowingLinks	include/Gruntz/MenuPage.h	1	ours			not judged: library object	5ba1a3ceb6e1	keep	ours: says what it does; library object, no jump to test it with
-method:CMenuPage::MoveFocusRight	method	CMenuPage::MoveFocusRight	include/Gruntz/MenuPage.h	2	ours			not judged: library object	5ba1a3ceb6e1	rename:CMenuPage::MoveFocusRightFollowingLinks	done; goes to the item named by m_rightItemName first
+method:CMenuPage::MoveFocusRight	method	CMenuPage::MoveFocusRight	include/Gruntz/MenuPage.h	2	ours			not judged: library object	5ba1a3ceb6e1	keep	the next item in order; MoveFocusRightFollowingLinks asks m_rightItemName first
 method:CMenuPage::MoveFocusRightFollowingLinks	method	CMenuPage::MoveFocusRightFollowingLinks	include/Gruntz/MenuPage.h	1	ours			not judged: library object	5ba1a3ceb6e1	keep	ours: says what it does; library object, no jump to test it with
-method:CMenuPage::MoveFocusUp	method	CMenuPage::MoveFocusUp	include/Gruntz/MenuPage.h	2	ours			not judged: library object	5ba1a3ceb6e1	rename:CMenuPage::MoveFocusUpFollowingLinks	done; goes to the item named by m_upItemName first; the name CMenuTree uses
+method:CMenuPage::MoveFocusUp	method	CMenuPage::MoveFocusUp	include/Gruntz/MenuPage.h	2	ours			not judged: library object	5ba1a3ceb6e1	keep	the next item in order; MoveFocusUpFollowingLinks asks m_upItemName first
 method:CMenuPage::MoveFocusUpFollowingLinks	method	CMenuPage::MoveFocusUpFollowingLinks	include/Gruntz/MenuPage.h	1	ours			not judged: library object	5ba1a3ceb6e1	keep	ours: says what it does; library object, no jump to test it with
 method:CMenuPage::NextItem	method	CMenuPage::NextItem	include/Gruntz/MenuPage.h	14	ours			not judged: no retail address	5ba1a3ceb6e1	keep	describes what the body does; no original name survives
 method:CMenuPage::PrepareForActivation	method	CMenuPage::PrepareForActivation	include/Gruntz/MenuPage.h	1	ours			not judged: library object	5ba1a3ceb6e1	keep	describes what the body does; no original name survives
@@ -5867,7 +5842,7 @@ method:CMulti::Close	method	CMulti::Close	include/Gruntz/Multi.h	0	ours			out	58
 method:CMulti::CloseLogFile	method	CMulti::CloseLogFile	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	was CFileLog's; no name tried fits the slot
 method:CMulti::CreateHostPlayer	method	CMulti::CreateHostPlayer	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
 method:CMulti::CreateMultiMgr	method	CMulti::CreateMultiMgr	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	keep	fits its slot as a private member; makes the CMultiMgr
-method:CMulti::CreateSession	method	CMulti::CreateSession	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	rename:CreateMultiMgr	done; fits its slot in the jump table as a private member; creates the CMultiMgr
+method:CMulti::CreateSession	method	CMulti::CreateSession	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	keep	inferred: fits its slot in the jump table; it makes the CSession; the function that was called so before is CreateMultiMgr
 method:CMulti::DeactivatePlayer	method	CMulti::DeactivatePlayer	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
 method:CMulti::DisplayDirectPlayError	method	CMulti::DisplayDirectPlayError	include/Gruntz/Multi.h	8	ours			fits	58c2787434ec	keep	renamed from CMulti::ReportNetError. done; fits its slot in the jump table; inferred: shows the DirectPlay error through DisplayError
 method:CMulti::DisplayError	method	CMulti::DisplayError	include/Gruntz/Multi.h	19	ours			fits	58c2787434ec	keep	both overloads fit their slots
@@ -7566,7 +7541,6 @@ method:CSound::LoadFromSource	method	CSound::LoadFromSource	include/Gruntz/Sound
 method:CSound::LoadFromWave	method	CSound::LoadFromWave	include/Gruntz/Sound.h	1	ours			not judged: library object	0922eca598a5	pending	
 method:CSound::Play	method	CSound::Play	include/Gruntz/Sound.h	7	ours			fits	0922eca598a5	proven	jump table: 1 slot, with the class CSound (was PlayIfElapsed)
 method:CSound::PlaySpatialized	method	CSound::PlaySpatialized	include/Gruntz/Sound.h	2	ours			not judged: library object	0922eca598a5	pending	
-method:CSound::Unload	method	CSound::Unload	include/Gruntz/Sound.h	1	ours			not judged: library object	0922eca598a5	pending	
 file:SoundFont.h	file	SoundFont.h	include/Gruntz/SoundFont.h	2	ours				7f8dad05945b	pending	
 function:SF_Exist	function	SF_Exist	include/Gruntz/SoundFont.h	0	ours			fits	df6d17c04a08	proven	jump table, narrow slot 0.35%: all six functions of the file share `SF_` (was SoundFontDeviceReady)
 function:SF_Init	function	SF_Init	include/Gruntz/SoundFont.h	1	ours			fits	df6d17c04a08	proven	jump table, narrow slot 0.17%: all six functions of the file share `SF_` (was SFManager_SelectBestDevice)
@@ -7583,31 +7557,17 @@ field:CSoundMgr::m_cues	field	CSoundMgr::m_cues	include/Gruntz/SoundMgr.h	24	our
 field:CSoundMgr::m_defaultReplayDelayMs	field	CSoundMgr::m_defaultReplayDelayMs	include/Gruntz/SoundMgr.h	2	ours				a6345e6578d8	keep	ours: the delay a sound gets when it is added
 field:CSoundMgr::m_silentMode	field	CSoundMgr::m_silentMode	include/Gruntz/SoundMgr.h	14	ours				a6345e6578d8	keep	ours: set when the world has no sound stream; loads and plays then do nothing
 field:CSoundMgr::m_soundStream	field	CSoundMgr::m_soundStream	include/Gruntz/SoundMgr.h	13	ours				a6345e6578d8	keep	the SoundStream of the world
-method:CSoundMgr::AddCue	method	CSoundMgr::AddCue	include/Gruntz/SoundMgr.h	2	ours			not judged: library object	17554f93567a	rename:AddSound	with GetSound, proven; only SoundMgr.cpp
 method:CSoundMgr::BindSoundStream	method	CSoundMgr::BindSoundStream	include/Gruntz/SoundMgr.h	1	ours			not judged: library object	17554f93567a	keep	ours: takes the world's stream; called by CWap::Init
-method:CSoundMgr::ClearCues	method	CSoundMgr::ClearCues	include/Gruntz/SoundMgr.h	4	ours			not judged: library object	17554f93567a	rename:ClearSounds	with GetSound, proven; cross-file
-method:CSoundMgr::ConfigurePrimaryFromCue	method	CSoundMgr::ConfigurePrimaryFromCue	include/Gruntz/SoundMgr.h	2	ours			not judged: library object	17554f93567a	rename:ConfigurePrimaryFromSound	with GetSound, proven; cross-file
-method:CSoundMgr::ConfigurePrimaryFromFirstCue	method	CSoundMgr::ConfigurePrimaryFromFirstCue	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	rename:ConfigurePrimaryFromFirstSound	with GetSound, proven; only SoundMgr.cpp
-method:CSoundMgr::CueCount	method	CSoundMgr::CueCount	include/Gruntz/SoundMgr.h	2	ours			not judged: no retail address	17554f93567a	rename:GetCount	with GetSound, proven; only SoundMgr.cpp
-method:CSoundMgr::FindCueKey	method	CSoundMgr::FindCueKey	include/Gruntz/SoundMgr.h	2	ours			not judged: library object	17554f93567a	rename:FindSoundKey	with GetSound, proven; cross-file
-method:CSoundMgr::GetFirstCue	method	CSoundMgr::GetFirstCue	include/Gruntz/SoundMgr.h	1	ours			not judged: library object	17554f93567a	rename:GetFirstSound	with GetSound, proven; CDibMgr::GetFirstDib of the surviving source is the same function; only SoundMgr.cpp
-method:CSoundMgr::GetNextCueAfter	method	CSoundMgr::GetNextCueAfter	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	rename:GetNextSound	with GetSound, proven; CDibMgr::GetNextDib is the same function; only SoundMgr.cpp
 method:CSoundMgr::GetSound	method	CSoundMgr::GetSound	include/Gruntz/SoundMgr.h	102	ours			fits	17554f93567a	proven	jump table: 2 of 2 with PlaySound; the four engine registries are C<X>Mgr with Get<X> (was Lookup)
 method:CSoundMgr::GetSoundStream	method	CSoundMgr::GetSoundStream	include/Gruntz/SoundMgr.h	7	ours			not judged: no retail address	17554f93567a	keep	accessor of m_soundStream
 method:CSoundMgr::HasWithPrefix	method	CSoundMgr::HasWithPrefix	include/Gruntz/SoundMgr.h	15	ours			not judged: library object	17554f93567a	keep	ours: whether a key starts with the prefix
 method:CSoundMgr::IsSilent	method	CSoundMgr::IsSilent	include/Gruntz/SoundMgr.h	0	ours			not judged: no retail address	17554f93567a	keep	accessor of m_silentMode
 method:CSoundMgr::IsValid	method	CSoundMgr::IsValid	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
-method:CSoundMgr::LoadCueFromFile	method	CSoundMgr::LoadCueFromFile	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	rename:LoadSoundFromFile	with GetSound, proven; only SoundMgr.cpp
-method:CSoundMgr::LoadCueFromSource	method	CSoundMgr::LoadCueFromSource	include/Gruntz/SoundMgr.h	2	ours			not judged: library object	17554f93567a	rename:LoadSoundFromSource	with GetSound, proven; only SoundMgr.cpp
 method:CSoundMgr::LoadFromTree	method	CSoundMgr::LoadFromTree	include/Gruntz/SoundMgr.h	23	ours			not judged: library object	17554f93567a	keep	ours: every sound of a resource directory and its subdirectories
-method:CSoundMgr::LoadNamedCue	method	CSoundMgr::LoadNamedCue	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	rename:LoadNamedSound	with GetSound, proven; only SoundMgr.cpp
-method:CSoundMgr::PlaySpatializedCue	method	CSoundMgr::PlaySpatializedCue	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	rename:PlaySpatializedSound	with GetSound, proven; only SoundMgr.cpp
-method:CSoundMgr::RemoveCue	method	CSoundMgr::RemoveCue	include/Gruntz/SoundMgr.h	1	ours			not judged: library object	17554f93567a	rename:RemoveSound	with GetSound, proven; cross-file
 method:CSoundMgr::RemoveWithPrefix	method	CSoundMgr::RemoveWithPrefix	include/Gruntz/SoundMgr.h	9	ours			not judged: library object	17554f93567a	keep	ours: takes out every sound whose key starts with prefix and separator
 method:CSoundMgr::StopAllStreams	method	CSoundMgr::StopAllStreams	include/Gruntz/SoundMgr.h	16	ours			not judged: no retail address	17554f93567a	keep	inferred: the stream's StopAllStreams behind its test, fourteen sites
 method:CSoundMgr::SumAudioBytes	method	CSoundMgr::SumAudioBytes	include/Gruntz/SoundMgr.h	5	ours			not judged: library object	17554f93567a	keep	ours: size of the samples whose key starts with the prefix
 method:CSoundMgr::TickVolumeRamps	method	CSoundMgr::TickVolumeRamps	include/Gruntz/SoundMgr.h	13	ours			not judged: no retail address	17554f93567a	keep	passes on to the stream's function of that name
-method:CSoundMgr::Unload	method	CSoundMgr::Unload	include/Gruntz/SoundMgr.h	1	ours			not judged: library object	17554f93567a	rename:Term	the override of CWapObj::Unload (inferred: Term)
 file:SoundState.h	file	SoundState.h	include/Gruntz/SoundState.h	149	ours				cfe46248461c	pending	
 global:g_soundEnabled	global	g_soundEnabled	include/Gruntz/SoundState.h	9	ours				e4de337f0ef0	pending	
 global:g_soundVolumePercent	global	g_soundVolumePercent	include/Gruntz/SoundState.h	10	ours				e4de337f0ef0	pending	
@@ -8956,7 +8916,6 @@ macro:RELEASE_LEVEL_CHILDREN	macro	RELEASE_LEVEL_CHILDREN	include/Gruntz/WorldMg
 method:CWorldMgr::ActivateObjects	method	CWorldMgr::ActivateObjects	include/Gruntz/WorldMgr.h	1	ours			fits	4e3f70284a23	proven	jump table, narrow slot 0.10%: a pair (was ActivateVisibleObjectsOnMainPlane)
 method:CWorldMgr::ApplyMove	method	CWorldMgr::ApplyMove	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::ApplyMove. moves an object and lets the platform carry it
 method:CWorldMgr::Archive	method	CWorldMgr::Archive	include/Gruntz/WorldMgr.h	6	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::Archive. inferred: jump table: the family Archive, whose overrides share one signature; this class has no jump of its own (was SerializeDispatch)
-method:CWorldMgr::AxisProbe	method	CWorldMgr::AxisProbe	include/Gruntz/WorldMgr.h	47	ours			not judged: library object	4e3f70284a23	rename:GetTileAttribute	renamed from CGameLevel::AxisProbe. returns the collision kind of the tile under a world position and has nothing to do with an axis; uses in GameLevelMove.cpp
 method:CWorldMgr::BroadPhase	method	CWorldMgr::BroadPhase	include/Gruntz/WorldMgr.h	4	ours			not judged: library object	4e3f70284a23	todo	renamed from CGameLevel::BroadPhase. retype: Gruntz/GameLevel.h: returns b32 (true when a collision stops the move)
 method:CWorldMgr::CanLandOnPlatform	method	CWorldMgr::CanLandOnPlatform	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::CanLandOnPlatform. tests whether an object falls onto the top edge of a platform
 method:CWorldMgr::CanLoad	method	CWorldMgr::CanLoad	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::CanLoad. renamed from CGameLevel::CanLoadName. renamed: the last private step of the level's archive, it only tests the archiver
@@ -9008,7 +8967,6 @@ method:CWorldMgr::LoadSourceWithViewport	method	CWorldMgr::LoadSourceWithViewpor
 method:CWorldMgr::LoadWwd	method	CWorldMgr::LoadWwd	include/Gruntz/WorldMgr.h	3	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::LoadWwd. builds the level from a WWD image in memory
 method:CWorldMgr::LoadWwdWithViewport	method	CWorldMgr::LoadWwdWithViewport	include/Gruntz/WorldMgr.h	0	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::LoadWwdWithViewport. loads a level and sets its viewport rectangle
 method:CWorldMgr::LookupTile	method	CWorldMgr::LookupTile	include/Gruntz/WorldMgr.h	20	ours			out	4e3f70284a23	keep	renamed from CGameLevel::LookupTile. collision kind of a map cell; the jump table refuses the name with either class name and gives none back (130,000 tried)
-method:CWorldMgr::MainPlaneNotify	method	CWorldMgr::MainPlaneNotify	include/Gruntz/WorldMgr.h	3	ours			not judged: library object	4e3f70284a23	rename:UpdateActiveRegionSizes	renamed from CGameLevel::MainPlaneNotify. hands the three region sizes of the level to the spatial manager of the main plane; cross-file
 method:CWorldMgr::MoveAxisAligned	method	CWorldMgr::MoveAxisAligned	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::MoveAxisAligned. the move of an object without gravity, one axis after the other
 method:CWorldMgr::MoveClimbing	method	CWorldMgr::MoveClimbing	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::MoveClimbing. the move of an object on a climb
 method:CWorldMgr::MoveFalling	method	CWorldMgr::MoveFalling	include/Gruntz/WorldMgr.h	2	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::MoveFalling. the move of a falling object
@@ -9020,7 +8978,6 @@ method:CWorldMgr::MoveStepXLo	method	CWorldMgr::MoveStepXLo	include/Gruntz/World
 method:CWorldMgr::MoveStepYHi	method	CWorldMgr::MoveStepYHi	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::MoveStepYHi. the step down of MoveAxisAligned; GameLevelMove.cpp
 method:CWorldMgr::MoveStepYLo	method	CWorldMgr::MoveStepYLo	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::MoveStepYLo. the step up of MoveAxisAligned; GameLevelMove.cpp
 method:CWorldMgr::MoveToward	method	CWorldMgr::MoveToward	include/Gruntz/WorldMgr.h	2	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::MoveToward. moves an object to a place in steps no longer than m_maxStepX and m_maxStepY
-method:CWorldMgr::NotifyAllPlanes	method	CWorldMgr::NotifyAllPlanes	include/Gruntz/WorldMgr.h	2	ours			not judged: library object	4e3f70284a23	rename:ResolveColorKeys	renamed from CGameLevel::NotifyAllPlanes. lets every plane look up its fill colour again after a palette change; cross-file
 method:CWorldMgr::ReadImageSet	method	CWorldMgr::ReadImageSet	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::ReadImageSet. builds one tile image set from its record
 method:CWorldMgr::ReadImageSets	method	CWorldMgr::ReadImageSets	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::ReadImageSets. builds the tile image sets of the level
 method:CWorldMgr::ReadObjectPlane	method	CWorldMgr::ReadObjectPlane	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::ReadObjectPlane. adds an empty plane built from sizes instead of a header
@@ -9046,11 +9003,9 @@ method:CWorldMgr::SetViewportSizeAndUpdatePlanes	method	CWorldMgr::SetViewportSi
 method:CWorldMgr::StopAtCeiling	method	CWorldMgr::StopAtCeiling	include/Gruntz/WorldMgr.h	0	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::StopAtCeiling. looks for a ceiling above the object and stops it there
 method:CWorldMgr::TileImageAt	method	CWorldMgr::TileImageAt	include/Gruntz/WorldMgr.h	3	ours			not judged: no retail address	4e3f70284a23	keep	renamed from CGameLevel::TileImageAt. the image set of a tile handle
 method:CWorldMgr::TryLandOnPlatform	method	CWorldMgr::TryLandOnPlatform	include/Gruntz/WorldMgr.h	1	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::TryLandOnPlatform. looks through the platforms for one the object lands on
-method:CWorldMgr::Unload	method	CWorldMgr::Unload	include/Gruntz/WorldMgr.h	4	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::Unload. proven for the WapObj family by its base class
 method:CWorldMgr::UpdatePlaneViewports	method	CWorldMgr::UpdatePlaneViewports	include/Gruntz/WorldMgr.h	5	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::UpdatePlaneViewports. hands a viewport to every plane
 method:CWorldMgr::ValidateAllPlanes	method	CWorldMgr::ValidateAllPlanes	include/Gruntz/WorldMgr.h	0	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::ValidateAllPlanes. lets every plane test its objects
 method:CWorldMgr::ViewportToWorld	method	CWorldMgr::ViewportToWorld	include/Gruntz/WorldMgr.h	13	ours			not judged: no retail address	4e3f70284a23	keep	renamed from CGameLevel::ViewportToWorld. screen position to world position
-method:CWorldMgr::VisitVisible	method	CWorldMgr::VisitVisible	include/Gruntz/WorldMgr.h	2	ours			not judged: library object	4e3f70284a23	rename:Draw	renamed from CGameLevel::VisitVisible. draws the planes up to the main one, the objects, and the planes behind it; cross-file
 file:WorldMgrInline.h	file	WorldMgrInline.h	include/Gruntz/WorldMgrInline.h	1	ours				4c9b945c9082	keep	renamed from GameLevelInline.h. the inline helpers of the level code that need the object classes
 function:SetLevelViewport	function	SetLevelViewport	include/Gruntz/WorldMgrInline.h	1	ours			not judged: no retail address	7b4aeeb37e01	keep	fills a viewport rectangle from a width and a height
 file:Wormhole.h	file	Wormhole.h	include/Gruntz/Wormhole.h	5	ours				dee77af3c2e9	keep	named for what it declares
@@ -9161,7 +9116,6 @@ method:CImage::RenderImage	method	CImage::RenderImage	include/Image/CImage.h	5	o
 method:CImage::Resolve	method	CImage::Resolve	include/Image/CImage.h	3	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
 method:CImage::SetBltFastFlags	method	CImage::SetBltFastFlags	include/Image/CImage.h	3	ours			not judged: no retail address	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
 method:CImage::SetOrigin	method	CImage::SetOrigin	include/Image/CImage.h	0	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
-method:CImage::Unload	method	CImage::Unload	include/Image/CImage.h	2	ours			not judged: library object	9edafbd06ba7	keep	says what it does; library object without a jump, no name in any build
 file:CImageShade.h	file	CImageShade.h	include/Image/CImageShade.h	2	ours				9f8be73d517f	keep	new key; the two shade helpers of one image until they are CImage members
 function:SetImageShadeMode	function	SetImageShadeMode	include/Image/CImageShade.h	8	ours			not judged: no retail address	784fc1e3ff6a	keep	new key; proposal: CImage::SetShadeMode
 function:SetImageShadeTable	function	SetImageShadeTable	include/Image/CImageShade.h	8	ours			not judged: no retail address	784fc1e3ff6a	keep	new key; proposal: CImage::SetShadeTable
@@ -9287,9 +9241,7 @@ method:CFecMgr::DecodeName	method	CFecMgr::DecodeName	include/Io/FecMgr.h	1	ours
 method:CFecMgr::EncodeName	method	CFecMgr::EncodeName	include/Io/FecMgr.h	1	ours			not judged: library object	4160259cd18a	keep	renamed from CFecMgr::FecEncode. applied: only file names go through it
 method:CFecMgr::ExtractArchive	method	CFecMgr::ExtractArchive	include/Io/FecMgr.h	0	ours			not judged: library object	4160259cd18a	keep	says what it does; library object without a jump, no name in any build
 method:CFecMgr::Init	method	CFecMgr::Init	include/Io/FecMgr.h	1	ours			not judged: library object	4160259cd18a	keep	says what it does; library object without a jump, no name in any build
-method:CFecMgr::Lookup	method	CFecMgr::Lookup	include/Io/FecMgr.h	1	ours			not judged: library object	4160259cd18a	rename:SeekFile	moves the archive to file idx and returns its handle for SmackOpen; DDPageMgr.cpp calls it (proposals)
 method:CFecMgr::Random	method	CFecMgr::Random	include/Io/FecMgr.h	3	ours			not judged: library object	4160259cd18a	keep	says what it does; library object without a jump, no name in any build
-method:CFecMgr::ReadArchive	method	CFecMgr::ReadArchive	include/Io/FecMgr.h	1	ours			not judged: library object	4160259cd18a	rename:OpenArchive	counterpart of CreateArchive; the text it formats is "Opened FEC File %s". DDPageMgr.cpp calls it (proposals)
 struct:FecArchiveHeader	struct	FecArchiveHeader	include/Io/FecMgr.h	2	ours			not judged: no destructor or default constructor has a jump	ac6b8433fe2f	keep	the two records of the file
 struct:FecEntry	struct	FecEntry	include/Io/FecMgr.h	1	ours			not judged: no destructor or default constructor has a jump	ac6b8433fe2f	keep	the two records of the file
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	141	ours				96f42def7bbf	pending	
@@ -9385,29 +9337,16 @@ field:PLAYLISTINFOSTRUCT::m_src	field	PLAYLISTINFOSTRUCT::m_src	include/Io/Smack
 field:SmackSource::m_handle	field	SmackSource::m_handle	include/Io/SmackMgr.h	1	ours				fc1c73c19299	keep	SmackOpen takes a file handle in its name argument with SMACKFILEHANDLE
 field:SmackSource::m_path	field	SmackSource::m_path	include/Io/SmackMgr.h	1	ours				fc1c73c19299	keep	SmackOpen takes a file handle in its name argument with SMACKFILEHANDLE
 method:CSmackMgr::AddToPlaylist	method	CSmackMgr::AddToPlaylist	include/Io/SmackMgr.h	0	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
-method:CSmackMgr::Advance	method	CSmackMgr::Advance	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:PlayFrame	plays the next frame into a surface the caller gives
-method:CSmackMgr::BlitRegion	method	CSmackMgr::BlitRegion	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	rename:BlitRect	blits one rectangle of the film, x, y, w, h
-method:CSmackMgr::CheckGrid	method	CSmackMgr::CheckGrid	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:CreateSourceSurface	creates the off-screen surface the film is decoded into
 method:CSmackMgr::ClearPrimary	method	CSmackMgr::ClearPrimary	include/Io/SmackMgr.h	2	ours			not judged: no retail address	5008d57e36f2	keep	the inline that HandleError and PlayList expand
 method:CSmackMgr::CloseSmacker	method	CSmackMgr::CloseSmacker	include/Io/SmackMgr.h	6	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
 method:CSmackMgr::Configure	method	CSmackMgr::Configure	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
 method:CSmackMgr::CreateVideoWindow	method	CSmackMgr::CreateVideoWindow	include/Io/SmackMgr.h	0	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
 method:CSmackMgr::DecodeFrame	method	CSmackMgr::DecodeFrame	include/Io/SmackMgr.h	1	ours			not judged: no retail address	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
-method:CSmackMgr::Frame	method	CSmackMgr::Frame	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	rename:NextFrame	decodes, blits and steps; false on the last frame
-method:CSmackMgr::FreeAll	method	CSmackMgr::FreeAll	include/Io/SmackMgr.h	3	ours			not judged: library object	5008d57e36f2	rename:ClearPlaylist	removes every record
-method:CSmackMgr::HandleError	method	CSmackMgr::HandleError	include/Io/SmackMgr.h	10	ours			not judged: library object	5008d57e36f2	rename:ReleaseDisplay	releases the surfaces, blackens the screen and, if they are its own, the DirectDraw objects; Teardown calls it with no error
-method:CSmackMgr::Init	method	CSmackMgr::Init	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
-method:CSmackMgr::InitMode	method	CSmackMgr::InitMode	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:Init	the same set-up with the caller's DirectDraw objects; an overload (inferred)
-method:CSmackMgr::Open	method	CSmackMgr::Open	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
-method:CSmackMgr::OpenHi	method	CSmackMgr::OpenHi	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:Open	plays from an open file handle
-method:CSmackMgr::OpenLo	method	CSmackMgr::OpenLo	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:Open	plays a file; with OpenHi and Open three ways to open a film, probably overloads (inferred)
+method:CSmackMgr::Init	method	CSmackMgr::Init	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+method:CSmackMgr::Open	method	CSmackMgr::Open	include/Io/SmackMgr.h	4	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
 method:CSmackMgr::PlayList	method	CSmackMgr::PlayList	include/Io/SmackMgr.h	0	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
-method:CSmackMgr::Pump	method	CSmackMgr::Pump	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	rename:Play	plays the film and its loops, with its own message loop
-method:CSmackMgr::RemoveAt	method	CSmackMgr::RemoveAt	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:RemoveFromPlaylist	removes the n-th record, counted from 1
 method:CSmackMgr::ResetPalette	method	CSmackMgr::ResetPalette	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
 method:CSmackMgr::SelectSmackBufferFormat16	method	CSmackMgr::SelectSmackBufferFormat16	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
-method:CSmackMgr::Snapshot	method	CSmackMgr::Snapshot	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	rename:InitPalette	fills the palette entries: black, PC_NOCOLLAPSE
-method:CSmackMgr::Teardown	method	CSmackMgr::Teardown	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	rename:Term	closes the film, empties the list and gives the display back; the managers have Init and Term
 method:CSmackMgr::UploadPalette	method	CSmackMgr::UploadPalette	include/Io/SmackMgr.h	3	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
 struct:PLAYLISTINFOSTRUCT	struct	PLAYLISTINFOSTRUCT	include/Io/SmackMgr.h	6	ours			not judged: no destructor or default constructor has a jump	8864a988b691	proven	RTTI: CArray<PLAYLISTINFOSTRUCT*, PLAYLISTINFOSTRUCT*> in Claw, Get Medieval and Gruntz
 typedef:CMoviePlaylist	typedef	CMoviePlaylist	include/Io/SmackMgr.h	1	ours				a57ff0352be2	keep	our short name of that CArray
@@ -9568,7 +9507,6 @@ method:CMidiMgr::EndCurrent	method	CMidiMgr::EndCurrent	include/MidiMgr/MidiMgr.
 method:CMidiMgr::FindSequence	method	CMidiMgr::FindSequence	include/MidiMgr/MidiMgr.h	7	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
 method:CMidiMgr::GetMasterVolume	method	CMidiMgr::GetMasterVolume	include/MidiMgr/MidiMgr.h	3	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
 method:CMidiMgr::HandleMciNotify	method	CMidiMgr::HandleMciNotify	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
-method:CMidiMgr::Initialize	method	CMidiMgr::Initialize	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	rename:Init	cross-file: GruntzMgr.cpp calls it; inferred, with IsValid
 method:CMidiMgr::IsCurrentPlaying	method	CMidiMgr::IsCurrentPlaying	include/MidiMgr/MidiMgr.h	5	ours			not judged: no retail address	c0270edbe649	keep	read with every reader and writer in the library; the name fits
 method:CMidiMgr::IsValid	method	CMidiMgr::IsValid	include/MidiMgr/MidiMgr.h	1	ours			not judged: no retail address	c0270edbe649	keep	renamed from CMidiMgr::IsInitialized. done; inferred: the debug Init asserts !IsValid(), the instance and the window, the three lines of CDibMgr::Init
 method:CMidiMgr::LoadAndPlayBuffer	method	CMidiMgr::LoadAndPlayBuffer	include/MidiMgr/MidiMgr.h	0	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
@@ -9586,7 +9524,6 @@ method:CMidiMgr::SetCurrentLooping	method	CMidiMgr::SetCurrentLooping	include/Mi
 method:CMidiMgr::SetCurrentVolumePercent	method	CMidiMgr::SetCurrentVolumePercent	include/MidiMgr/MidiMgr.h	2	ours			not judged: no retail address	c0270edbe649	keep	read with every reader and writer in the library; the name fits
 method:CMidiMgr::SetEnabled	method	CMidiMgr::SetEnabled	include/MidiMgr/MidiMgr.h	1	ours		accessor:m_midiAvailable	not judged: no retail address	7654b2420968	keep	GruntzMgr.cpp turns music off with it; the member says whether MIDI can be used
 method:CMidiMgr::SetMasterVolume	method	CMidiMgr::SetMasterVolume	include/MidiMgr/MidiMgr.h	4	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
-method:CMidiMgr::Shutdown	method	CMidiMgr::Shutdown	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	rename:Term	not applied, to go with Init; only the destructor in MidiMgr.h calls it; inferred
 file:MsgParam.h	file	MsgParam.h	include/MsgParam.h	5	ours				0116f3df596d	pending	
 field:MsgParam::m_hwnd	field	MsgParam::m_hwnd	include/MsgParam.h	0	ours				4155abc7da07	pending	
 field:MsgParam::m_icon	field	MsgParam::m_icon	include/MsgParam.h	0	ours				4155abc7da07	pending	
@@ -10173,8 +10110,8 @@ file:Dynamic.h	file	Dynamic.h	include/Wap/Dynamic.h	143	ours				0537bc8e5366	kee
 class:CContainerObject	class	CContainerObject	include/Wap/Dynamic.h	22	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdGameObject. done: the class with the child list, CLASSID_WWD_CONTAINER_OBJECT, made by CreateContainerObject. The list's objects are typed CDynamic now, which the jump table proves for every game function that takes one. Ours: no RTTI, no string
 class:CDeferredObject	class	CDeferredObject	include/Wap/Dynamic.h	16	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDeferredObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
 class:CDotObject	class	CDotObject	include/Wap/Dynamic.h	18	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDotObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
-class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	675	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
-class:CSprite	class	CSprite	include/Wap/Dynamic.h	190	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: SetAni(CAni*, int), the result of GetNextSprite
+class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	683	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
+class:CSprite	class	CSprite	include/Wap/Dynamic.h	196	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: SetAni(CAni*, int), the result of GetNextSprite
 field:CContainerObject::m_children	field	CContainerObject::m_children	include/Wap/Dynamic.h	16	ours				e8943393f9e5	keep	renamed from CWwdGameObject::m_children. our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CContainerObject::m_reserved1f8	field	CContainerObject::m_reserved1f8	include/Wap/Dynamic.h	2	ours		address-name		a48dbf1dbd67	todo	renamed from CWwdGameObject::m_reserved1f8. @identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
 field:CDotObject::m_dotColor	field	CDotObject::m_dotColor	include/Wap/Dynamic.h	6	ours				e8943393f9e5	keep	renamed from CWwdDotObject::m_dotColor. our name; fits its readers and writers in this lane; uses in other lanes not re-read
@@ -10245,7 +10182,6 @@ method:CContainerObject::IsValid	method	CContainerObject::IsValid	include/Wap/Dy
 method:CContainerObject::RemoveChild	method	CContainerObject::RemoveChild	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdGameObject::RemoveChild. our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CContainerObject::Render	method	CContainerObject::Render	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdGameObject::Render. our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CContainerObject::Setup	method	CContainerObject::Setup	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdGameObject::Setup. our name; fits its body; callers in other lanes not re-read
-method:CContainerObject::Unload	method	CContainerObject::Unload	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdGameObject::Unload. our name; fits its body; callers in other lanes not re-read
 method:CDeferredObject::BltDirty	method	CDeferredObject::BltDirty	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDeferredObject::BltDirty. our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CDeferredObject::BltDirtyEx	method	CDeferredObject::BltDirtyEx	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDeferredObject::BltDirtyEx. our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CDeferredObject::BltDirtyRegions	method	CDeferredObject::BltDirtyRegions	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDeferredObject::BltDirtyRegions. our name; no caller in the tree (virtual slot or dead code), name read against its body
@@ -10253,7 +10189,6 @@ method:CDeferredObject::GetType	method	CDeferredObject::GetType	include/Wap/Dyna
 method:CDeferredObject::IsValid	method	CDeferredObject::IsValid	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	proven	renamed from CWwdDeferredObject::IsValid. jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CDeferredObject::Render	method	CDeferredObject::Render	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDeferredObject::Render. our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CDeferredObject::SetupDeferred	method	CDeferredObject::SetupDeferred	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDeferredObject::SetupDeferred. our name; fits its body; callers in other lanes not re-read
-method:CDeferredObject::Unload	method	CDeferredObject::Unload	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDeferredObject::Unload. our name; fits its body; callers in other lanes not re-read
 method:CDotObject::BltDirty	method	CDotObject::BltDirty	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDotObject::BltDirty. our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CDotObject::BltDirtyEx	method	CDotObject::BltDirtyEx	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDotObject::BltDirtyEx. our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CDotObject::BltDirtyRegions	method	CDotObject::BltDirtyRegions	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDotObject::BltDirtyRegions. our name; no caller in the tree (virtual slot or dead code), name read against its body
@@ -10263,7 +10198,6 @@ method:CDotObject::IsValid	method	CDotObject::IsValid	include/Wap/Dynamic.h	0	ou
 method:CDotObject::Render	method	CDotObject::Render	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDotObject::Render. our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CDotObject::SetDotColor	method	CDotObject::SetDotColor	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDotObject::SetDotColor. our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CDotObject::SetupDot	method	CDotObject::SetupDot	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDotObject::SetupDot. our name; fits its body; callers in other lanes not re-read
-method:CDotObject::Unload	method	CDotObject::Unload	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	renamed from CWwdDotObject::Unload. our name; fits its body; callers in other lanes not re-read
 method:CDynamic::AddLogicAttack	method	CDynamic::AddLogicAttack	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::AddLogicBump	method	CDynamic::AddLogicBump	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::AddLogicHit	method	CDynamic::AddLogicHit	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
@@ -10277,7 +10211,6 @@ method:CDynamic::Deserialize	method	CDynamic::Deserialize	include/Wap/Dynamic.h	
 method:CDynamic::EnsureAttackLogic	method	CDynamic::EnsureAttackLogic	include/Wap/Dynamic.h	2	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::EnsureBumpLogic	method	CDynamic::EnsureBumpLogic	include/Wap/Dynamic.h	2	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::EnsureHitLogic	method	CDynamic::EnsureHitLogic	include/Wap/Dynamic.h	2	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
-method:CDynamic::ExtentAt	method	CDynamic::ExtentAt	include/Wap/Dynamic.h	8	ours			not judged: no retail address	5b17696cab64	rename:MoveRectAt	move rect placed at a position; cross-file
 method:CDynamic::GetDamage	method	CDynamic::GetDamage	include/Wap/Dynamic.h	18	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetFaceDirection	method	CDynamic::GetFaceDirection	include/Wap/Dynamic.h	5	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetHealth	method	CDynamic::GetHealth	include/Wap/Dynamic.h	13	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
@@ -10291,10 +10224,7 @@ method:CDynamic::GetSmarts	method	CDynamic::GetSmarts	include/Wap/Dynamic.h	70	o
 method:CDynamic::GetSortKey	method	CDynamic::GetSortKey	include/Wap/Dynamic.h	10	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetSpeedX	method	CDynamic::GetSpeedX	include/Wap/Dynamic.h	19	ours			not judged: no retail address	5b17696cab64	keep	accessor beside SetSpeedX; the calls make retail's first GetTileHandle of AddObjects a call
 method:CDynamic::GetSpeedY	method	CDynamic::GetSpeedY	include/Wap/Dynamic.h	21	ours			not judged: no retail address	5b17696cab64	keep	accessor beside SetSpeedY
-method:CDynamic::HasAttackBounds	method	CDynamic::HasAttackBounds	include/Wap/Dynamic.h	4	ours			not judged: no retail address	5b17696cab64	rename:HasAttackRect	follows m_attackRect; cross-file
 method:CDynamic::HasFlags	method	CDynamic::HasFlags	include/Wap/Dynamic.h	37	ours			not judged: no retail address	5b17696cab64	keep	ours: tests m_flags
-method:CDynamic::HasHitBounds	method	CDynamic::HasHitBounds	include/Wap/Dynamic.h	4	ours			not judged: no retail address	5b17696cab64	rename:HasHitRect	follows m_hitRect; cross-file
-method:CDynamic::HasMovementBounds	method	CDynamic::HasMovementBounds	include/Wap/Dynamic.h	6	ours			not judged: no retail address	5b17696cab64	rename:HasMoveRect	follows m_moveRect; cross-file
 method:CDynamic::HitBits	method	CDynamic::HitBits	include/Wap/Dynamic.h	2	ours			not judged: no retail address	5b17696cab64	keep	ours: the attacker's type against the editor's Hit Type Flags
 method:CDynamic::IsValid	method	CDynamic::IsValid	include/Wap/Dynamic.h	2	ours			not judged: library object	5b17696cab64	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CDynamic::MoveRectsOverlapAt	method	CDynamic::MoveRectsOverlapAt	include/Wap/Dynamic.h	2	ours			not judged: no retail address	5b17696cab64	keep	renamed from CDynamic::ExtentsOverlapAt. done: the editors' Move Rect of two objects
@@ -10319,7 +10249,6 @@ method:CDynamic::SetSortKey	method	CDynamic::SetSortKey	include/Wap/Dynamic.h	75
 method:CDynamic::SetSpeedX	method	CDynamic::SetSpeedX	include/Wap/Dynamic.h	8	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::SetSpeedY	method	CDynamic::SetSpeedY	include/Wap/Dynamic.h	8	ours			not judged: no retail address	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::Setup	method	CDynamic::Setup	include/Wap/Dynamic.h	4	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
-method:CDynamic::Unload	method	CDynamic::Unload	include/Wap/Dynamic.h	4	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::WriteSnapshot	method	CDynamic::WriteSnapshot	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CSprite::AdvanceFrame	method	CSprite::AdvanceFrame	include/Wap/Dynamic.h	1	ours			not judged: no retail address	5b17696cab64	keep	inferred from WWDSTEP_FORWARD_BY
 method:CSprite::Archive	method	CSprite::Archive	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	inferred: jump table: the family Archive, whose overrides share one signature; this class has no jump of its own (was SerializeDispatch)
@@ -10349,7 +10278,6 @@ method:CSprite::SetImageOffset	method	CSprite::SetImageOffset	include/Wap/Dynami
 method:CSprite::SetImageSetByName	method	CSprite::SetImageSetByName	include/Wap/Dynamic.h	63	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CSprite::SetSoundCueByName	method	CSprite::SetSoundCueByName	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CSprite::Setup	method	CSprite::Setup	include/Wap/Dynamic.h	4	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
-method:CSprite::Unload	method	CSprite::Unload	include/Wap/Dynamic.h	2	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 method:CSprite::WriteSpriteState	method	CSprite::WriteSpriteState	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 file:DynamicInline.h	file	DynamicInline.h	include/Wap/DynamicInline.h	5	ours				04d3e16106ac	keep	renamed from WwdGameObjectFamilyInline.h. inline members of the CDynamic family
 file:ImageSet.h	file	ImageSet.h	include/Wap/ImageSet.h	153	ours				53f3018fec17	pending	
@@ -10383,7 +10311,6 @@ method:CImageSet::SetAllLightLevels	method	CImageSet::SetAllLightLevels	include/
 method:CImageSet::SetAllShadeModes	method	CImageSet::SetAllShadeModes	include/Wap/ImageSet.h	12	ours			not judged: library object	47b4112c96c2	pending	
 method:CImageSet::SetAllShadeTables	method	CImageSet::SetAllShadeTables	include/Wap/ImageSet.h	5	ours			not judged: library object	47b4112c96c2	pending	
 method:CImageSet::SetKey	method	CImageSet::SetKey	include/Wap/ImageSet.h	5	ours			not judged: library object	47b4112c96c2	pending	
-method:CImageSet::Unload	method	CImageSet::Unload	include/Wap/ImageSet.h	1	ours			not judged: library object	47b4112c96c2	pending	
 file:ImageSetMgr.h	file	ImageSetMgr.h	include/Wap/ImageSetMgr.h	40	ours				8c58f73a5d81	keep	named for its class
 class:CImageSetMgr	class	CImageSetMgr	include/Wap/ImageSetMgr.h	40	ours			not judged: no destructor or default constructor has a jump	2ec30d5a47a0	keep	renamed from CImageSetRegistry. done: CImageSetMgr, inferred: every other manager CWap makes is a C...Mgr
 field:CImageSetMgr::m_imageSetsByName	field	CImageSetMgr::m_imageSetsByName	include/Wap/ImageSetMgr.h	33	ours				6f4321c9e4b0	keep	renamed from CImageSetRegistry::m_imageSetsByName. the map from name to CImageSet
@@ -10398,7 +10325,6 @@ method:CImageSetMgr::GetType	method	CImageSetMgr::GetType	include/Wap/ImageSetMg
 method:CImageSetMgr::HasWithPrefix	method	CImageSetMgr::HasWithPrefix	include/Wap/ImageSetMgr.h	14	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::HasWithPrefix. as in CAniMgr and CSoundMgr
 method:CImageSetMgr::InsertFrameByKey	method	CImageSetMgr::InsertFrameByKey	include/Wap/ImageSetMgr.h	0	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::InsertFrameByKey. InsertFrame of the named set, which it makes when missing
 method:CImageSetMgr::InsertFrameForImageSet	method	CImageSetMgr::InsertFrameForImageSet	include/Wap/ImageSetMgr.h	0	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::InsertFrameForImageSet. InsertFrame of the given set
-method:CImageSetMgr::IsReady	method	CImageSetMgr::IsReady	include/Wap/ImageSetMgr.h	1	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::IsReady. override of CWapObj; clears the blit effects
 method:CImageSetMgr::IsValid	method	CImageSetMgr::IsValid	include/Wap/ImageSetMgr.h	0	ours			not judged: library object	8c8a3aa65151	proven	renamed from CImageSetRegistry::IsValid. jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CImageSetMgr::LoadFrameByKey	method	CImageSetMgr::LoadFrameByKey	include/Wap/ImageSetMgr.h	0	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::LoadFrameByKey. LoadFrame of the named set, which it makes when missing
 method:CImageSetMgr::LoadFrameForImageSet	method	CImageSetMgr::LoadFrameForImageSet	include/Wap/ImageSetMgr.h	0	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::LoadFrameForImageSet. LoadFrame of the given set
@@ -10408,7 +10334,6 @@ method:CImageSetMgr::ReloadImageSetsFromTree	method	CImageSetMgr::ReloadImageSet
 method:CImageSetMgr::RemoveByKey	method	CImageSetMgr::RemoveByKey	include/Wap/ImageSetMgr.h	1	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::RemoveByKey. deletes the named set
 method:CImageSetMgr::RemoveImageSet	method	CImageSetMgr::RemoveImageSet	include/Wap/ImageSetMgr.h	1	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::RemoveImageSet. deletes the given set
 method:CImageSetMgr::RemoveWithPrefix	method	CImageSetMgr::RemoveWithPrefix	include/Wap/ImageSetMgr.h	8	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::RemoveWithPrefix. as in CAniMgr and CSoundMgr
-method:CImageSetMgr::Unload	method	CImageSetMgr::Unload	include/Wap/ImageSetMgr.h	1	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::Unload. override of CWapObj
 file:Wap.h	file	Wap.h	include/Wap/Wap.h	158	ours				4f274b7154cb	keep	renamed from DDrawSurfaceMgr.h. done: Wap.h, holds CWap
 class:CWap	class	CWap	include/Wap/Wap.h	193	ours			not judged: no destructor or default constructor has a jump	0817da1b0671	proven	jump table: 17 slots, Init of the status bar items, of CGruntzStatusBar and of CGruntMgr, the four LoadObject... of CInitLevel
 enumerator:SURFACEMGR_CONSUME_ANIMATION_EVENTS	enumerator	SURFACEMGR_CONSUME_ANIMATION_EVENTS	include/Wap/Wap.h	3	ours				ea951bf614bc	rename:WAP_CONSUME_ANIMATION_EVENTS	the flags of CWap::Init; follows the class
@@ -10445,17 +10370,12 @@ field:CWap::m_soundStream	field	CWap::m_soundStream	include/Wap/Wap.h	16	ours			
 field:CWap::m_transientDrawList	field	CWap::m_transientDrawList	include/Wap/Wap.h	11	ours				c79cdddac5bb	keep	fits its type and its readers
 function:SetSurfaceRestoreHandler	function	SetSurfaceRestoreHandler	include/Wap/Wap.h	1	ours			not judged: library object	64e468baee92	keep	fits
 method:CWap::ChildGroup	method	CWap::ChildGroup	include/Wap/Wap.h	201	ours			not judged: no retail address	5aafbafa856b	rename:GetDynamicMgr	returns the CDynamicMgr
-method:CWap::Cleanup	method	CWap::Cleanup	include/Wap/Wap.h	2	ours			not judged: library object	5aafbafa856b	rename:Term	inferred: the virtual behind Init that undoes it; the managers have Init and Term. One call outside the lane, GruntzMgr.cpp
 method:CWap::DispatchSerializationCallback	method	CWap::DispatchSerializationCallback	include/Wap/Wap.h	10	ours			not judged: library object	5aafbafa856b	keep	read with every caller; the name fits
 method:CWap::EnsureSoundInitialized	method	CWap::EnsureSoundInitialized	include/Wap/Wap.h	0	ours			not judged: library object	5aafbafa856b	keep	read with every caller; the name fits
 method:CWap::FindFrame	method	CWap::FindFrame	include/Wap/Wap.h	38	ours			not judged: no retail address	5aafbafa856b	keep	read with every caller; the name fits
 method:CWap::FindImageSet	method	CWap::FindImageSet	include/Wap/Wap.h	46	ours			not judged: no retail address	5aafbafa856b	keep	read with every caller; the name fits
-method:CWap::GetAnimationRegistry	method	CWap::GetAnimationRegistry	include/Wap/Wap.h	92	ours			not judged: no retail address	5aafbafa856b	rename:GetAniMgr	returns the CAniMgr
-method:CWap::GetDeviceManager	method	CWap::GetDeviceManager	include/Wap/Wap.h	48	ours			not judged: no retail address	5aafbafa856b	rename:GetDirectDrawMgr	returns the CDirectDrawMgr
-method:CWap::GetDisplayBuffers	method	CWap::GetDisplayBuffers	include/Wap/Wap.h	181	ours			not judged: no retail address	5aafbafa856b	rename:GetPageMgr	follows the class
 method:CWap::GetImageRegistry	method	CWap::GetImageRegistry	include/Wap/Wap.h	85	ours			not judged: no retail address	5aafbafa856b	keep	read with every caller; the name fits
 method:CWap::GetLevel	method	CWap::GetLevel	include/Wap/Wap.h	198	ours			not judged: no retail address	5aafbafa856b	keep	read with every caller; the name fits
-method:CWap::GetLogicRegistry	method	CWap::GetLogicRegistry	include/Wap/Wap.h	97	ours			not judged: no retail address	5aafbafa856b	rename:GetLogicMgr	returns the CLogicMgr
 method:CWap::GetSoundStream	method	CWap::GetSoundStream	include/Wap/Wap.h	19	ours			not judged: no retail address	5aafbafa856b	keep	read with every caller; the name fits
 method:CWap::Init	method	CWap::Init	include/Wap/Wap.h	2	ours			not judged: library object	5aafbafa856b	keep	read with every caller; the name fits
 method:CWap::IsValid	method	CWap::IsValid	include/Wap/Wap.h	0	ours			not judged: library object	5aafbafa856b	keep	read with every caller; the name fits
@@ -10467,7 +10387,6 @@ method:CWap::SetInitError	method	CWap::SetInitError	include/Wap/Wap.h	25	ours			
 method:CWap::SetRestoreHandler	method	CWap::SetRestoreHandler	include/Wap/Wap.h	3	ours			not judged: library object	5aafbafa856b	keep	read with every caller; the name fits
 method:CWap::SetSerializationCallback	method	CWap::SetSerializationCallback	include/Wap/Wap.h	4	ours			not judged: no retail address	5aafbafa856b	keep	read with every caller; the name fits
 method:CWap::ShutdownSound	method	CWap::ShutdownSound	include/Wap/Wap.h	0	ours			not judged: library object	5aafbafa856b	keep	read with every caller; the name fits
-method:CWap::SoundRegistry	method	CWap::SoundRegistry	include/Wap/Wap.h	358	ours			not judged: no retail address	5aafbafa856b	rename:GetSoundMgr	returns the CSoundMgr
 struct:CSnapshotHeader	struct	CSnapshotHeader	include/Wap/Wap.h	5	ours			not judged: no destructor or default constructor has a jump	25a329df5b33	keep	written by SaveSnapshot and read by LoadSnapshot as named
 typedef:DDrawSurfaceMgrFlags	typedef	DDrawSurfaceMgrFlags	include/Wap/Wap.h	1	ours				94ae0c503032	rename:WapFlags	the flags of CWap::Init; follows the class
 typedef:SurfaceRestoreFn	typedef	SurfaceRestoreFn	include/Wap/Wap.h	5	ours				94ae0c503032	keep	fits
@@ -10555,9 +10474,7 @@ global:g_gameAppInstanceCount	global	g_gameAppInstanceCount	include/Wap32/Wap32.
 method:CGameApp::FreeGameManager	method	CGameApp::FreeGameManager	include/Wap32/Wap32.h	1	ours			not judged: library object	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
 method:CGameApp::GameWindowProc	method	CGameApp::GameWindowProc	include/Wap32/Wap32.h	1	ours			not judged: library object	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
 method:CGameApp::GetGameManager	method	CGameApp::GetGameManager	include/Wap32/Wap32.h	2	ours			not judged: no retail address	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
-method:CGameApp::Init	method	CGameApp::Init	include/Wap32/Wap32.h	2	ours			not judged: library object	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
-method:CGameApp::InitDefault	method	CGameApp::InitDefault	include/Wap32/Wap32.h	0	ours			out	97404b224593	rename:Init	jump table: ?Init@CGameApp@@UAEHPAXPBD@Z fits 0x80d20 (0.22%); with the same types, HANDLE and LPCSTR, ?Init@CGruntzApp@@UAEHPAXPBD1PADKHH@Z fits 0x80930 (0.27%); three overloads side by side in the vtable; proven
-method:CGameApp::InitInstance	method	CGameApp::InitInstance	include/Wap32/Wap32.h	1	ours			not judged: library object	97404b224593	rename:Init	the third overload of Init: slot 1 stands beside the two proven ones, where cl 5.0 groups overloads; inferred
+method:CGameApp::Init	method	CGameApp::Init	include/Wap32/Wap32.h	3	ours			fits	97404b224593	proven	jump table, narrow slots 0.10% and 0.17%: Init(HANDLE, LPCSTR) here and the seven-parameter form in CGruntzApp, one name for two; the three overloads stand side by side in the vtable (were InitDefault and InitInstance)
 method:CGameApp::InitializeAccelerators	method	CGameApp::InitializeAccelerators	include/Wap32/Wap32.h	1	ours			not judged: library object	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
 method:CGameApp::InitializeDefaultCreateStruct	method	CGameApp::InitializeDefaultCreateStruct	include/Wap32/Wap32.h	1	ours			not judged: library object	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
 method:CGameApp::InitializeDefaultWindowClass	method	CGameApp::InitializeDefaultWindowClass	include/Wap32/Wap32.h	1	ours			not judged: library object	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
@@ -10571,7 +10488,6 @@ method:CGameApp::RunMessageLoop	method	CGameApp::RunMessageLoop	include/Wap32/Wa
 method:CGameApp::SetRunning	method	CGameApp::SetRunning	include/Wap32/Wap32.h	7	ours			not judged: no retail address	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
 method:CGameApp::ShowError	method	CGameApp::ShowError	include/Wap32/Wap32.h	1	ours			fits	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
 method:CGameApp::Term	method	CGameApp::Term	include/Wap32/Wap32.h	2	ours			not judged: library object	97404b224593	keep	inferred: the base declaration of CGruntzApp::Term, which the jump table names (was CloseResources)
-method:CGameMgr::GetFrameGate	method	CGameMgr::GetFrameGate	include/Wap32/Wap32.h	18	ours			not judged: no retail address	97404b224593	rename:IsPaused	accessor of the pause flag, 19 readers all test "paused"; cross-file
 method:CGameMgr::GetGameWindow	method	CGameMgr::GetGameWindow	include/Wap32/Wap32.h	69	ours			not judged: no retail address	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
 method:CGameMgr::IsMusicEnabled	method	CGameMgr::IsMusicEnabled	include/Wap32/Wap32.h	24	ours			not judged: no retail address	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
 method:CGameMgr::IsSoundEnabled	method	CGameMgr::IsSoundEnabled	include/Wap32/Wap32.h	22	ours			not judged: no retail address	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
@@ -10584,9 +10500,7 @@ method:CGameMgr::SetFrameRate	method	CGameMgr::SetFrameRate	include/Wap32/Wap32.
 method:CGameMgr::Setup	method	CGameMgr::Setup	include/Wap32/Wap32.h	2	ours			not judged: library object	97404b224593	keep	renamed from CGameMgr::Run. our name; fits its body; callers in other lanes not re-read
 method:CGameMgr::SpinWaitForMs	method	CGameMgr::SpinWaitForMs	include/Wap32/Wap32.h	1	ours			not judged: library object	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
 method:CGameMgr::Term	method	CGameMgr::Term	include/Wap32/Wap32.h	2	ours			not judged: library object	97404b224593	keep	inferred: the base declaration of CGruntzMgr::Term, which the jump table names (was Close)
-method:CGameMgr::ToggleFrameGate	method	CGameMgr::ToggleFrameGate	include/Wap32/Wap32.h	6	ours			not judged: no retail address	97404b224593	rename:TogglePause	toggles the pause flag and returns it; result is passed as pauseGame; cross-file
 method:CGameMgr::TrySetFrameRate	method	CGameMgr::TrySetFrameRate	include/Wap32/Wap32.h	0	ours			not judged: library object	97404b224593	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
-method:CGameWnd::Destroy	method	CGameWnd::Destroy	include/Wap32/Wap32.h	2	ours			not judged: library object	97404b224593	rename:Term	CGruntzWnd::Term (proven, 0x94750) is the override-like twin that calls it, and Init, its counterpart, is proven; inferred
 method:CGameWnd::DiscardMessages	method	CGameWnd::DiscardMessages	include/Wap32/Wap32.h	13	ours			not judged: library object	97404b224593	keep	our name; fits its body; callers in other lanes not re-read
 method:CGameWnd::DiscardMessagesInRange	method	CGameWnd::DiscardMessagesInRange	include/Wap32/Wap32.h	0	ours			not judged: library object	97404b224593	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CGameWnd::DispatchCommand	method	CGameWnd::DispatchCommand	include/Wap32/Wap32.h	1	ours			not judged: library object	97404b224593	keep	ours: cracks WM_COMMAND and offers it to the application, the window and the manager; retail keeps it in the last vtable slot, so it is no overload of OnCommand
@@ -10650,10 +10564,8 @@ method:CWapObj::AddFlags	method	CWapObj::AddFlags	include/Wap32/WapObj.h	71	ours
 method:CWapObj::ClearFlags	method	CWapObj::ClearFlags	include/Wap32/WapObj.h	7	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
 method:CWapObj::GetType	method	CWapObj::GetType	include/Wap32/WapObj.h	12	ours			not judged: library object	b4bd5383eb34	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
 method:CWapObj::GetWorld	method	CWapObj::GetWorld	include/Wap32/WapObj.h	165	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
-method:CWapObj::IsReady	method	CWapObj::IsReady	include/Wap32/WapObj.h	0	ours			out	b4bd5383eb34	rename:Init	jump table: virtual int CWapObj::Init() fits 0xd5da0 (0.45%), with IsValid proven beside it; Init and Term are the pair every manager has; likely
 method:CWapObj::IsValid	method	CWapObj::IsValid	include/Wap32/WapObj.h	8	ours			not judged: library object	b4bd5383eb34	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CWapObj::SetFlags	method	CWapObj::SetFlags	include/Wap32/WapObj.h	1	ours			not judged: no retail address	b4bd5383eb34	pending	
-method:CWapObj::Unload	method	CWapObj::Unload	include/Wap32/WapObj.h	0	ours			not judged: library object	b4bd5383eb34	rename:Term	the counterpart of Init in the same vtable, void and without arguments as every proven Term; no jump to test it; inferred
 file:WapObjInline.h	file	WapObjInline.h	include/Wap32/WapObjInline.h	8	ours				f3c9d879b9f6	keep	inline members of CWapObj
 file:Ani.h	file	Ani.h	include/Wwd/Ani.h	19	ours				227b8abb9fd1	keep	renamed from AniElement.h. done: Ani.h, after CAni
 class:CAni	class	CAni	include/Wwd/Ani.h	146	ours			not judged: no destructor or default constructor has a jump	ec477e860f02	proven	jump table: SetAni of CWapX and CSprite, CAniMgr::GetAni
@@ -10792,7 +10704,6 @@ method:CPage::GetWidth	method	CPage::GetWidth	include/Wwd/PageMgr.h	17	ours			no
 method:CPage::Init	method	CPage::Init	include/Wwd/PageMgr.h	2	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CRenderSurface::Init. was SetGeometry and Create: the front page creates the device and its surface with it, CVirtPage adds two overloads; Init is what every recovered class of the team calls it (inferred)
 method:CPage::IsValid	method	CPage::IsValid	include/Wwd/PageMgr.h	2	ours			not judged: library object	d9da2b2c3b68	proven	renamed from CRenderSurface::IsValid. jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CPage::Resize	method	CPage::Resize	include/Wwd/PageMgr.h	2	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CRenderSurface::Resize. was SetGeom: makes the surfaces again for another size or depth
-method:CPage::Unload	method	CPage::Unload	include/Wwd/PageMgr.h	2	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CRenderSurface::Unload. overrides of CWapObj's virtual
 method:CPageMgr::BltDirtyChildrenEx	method	CPageMgr::BltDirtyChildrenEx	include/Wwd/PageMgr.h	0	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::BltDirtyChildrenEx. does what it says; read with every caller
 method:CPageMgr::ClearAllPages	method	CPageMgr::ClearAllPages	include/Wwd/PageMgr.h	2	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::ClearAllPages. does what it says; read with every caller
 method:CPageMgr::CopyBackToOverlay	method	CPageMgr::CopyBackToOverlay	include/Wwd/PageMgr.h	7	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::CopyBackToOverlay. does what it says; read with every caller
@@ -10802,9 +10713,6 @@ method:CPageMgr::CopyFrontToSurface	method	CPageMgr::CopyFrontToSurface	include/
 method:CPageMgr::CopyOverlayToBack	method	CPageMgr::CopyOverlayToBack	include/Wwd/PageMgr.h	9	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::CopyOverlayToBack. does what it says; read with every caller
 method:CPageMgr::CreateOverlay	method	CPageMgr::CreateOverlay	include/Wwd/PageMgr.h	5	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::CreateOverlay. does what it says; read with every caller
 method:CPageMgr::FlipAndBltDirtyChildren	method	CPageMgr::FlipAndBltDirtyChildren	include/Wwd/PageMgr.h	0	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::FlipAndBltDirtyChildren. does what it says; read with every caller
-method:CPageMgr::GetBackBuffer	method	CPageMgr::GetBackBuffer	include/Wwd/PageMgr.h	74	ours			not judged: no retail address	d9da2b2c3b68	rename:GetBackPage	renamed from CDisplayBuffers::GetBackBuffer. returns the page
-method:CPageMgr::GetFrontSurface	method	CPageMgr::GetFrontSurface	include/Wwd/PageMgr.h	51	ours			not judged: no retail address	d9da2b2c3b68	rename:GetFrontPage	renamed from CDisplayBuffers::GetFrontSurface. returns the page; the surface is its GetSurface()
-method:CPageMgr::GetOverlayBuffer	method	CPageMgr::GetOverlayBuffer	include/Wwd/PageMgr.h	13	ours			not judged: no retail address	d9da2b2c3b68	rename:GetOverlayPage	renamed from CDisplayBuffers::GetOverlayBuffer. returns the page
 method:CPageMgr::GetType	method	CPageMgr::GetType	include/Wwd/PageMgr.h	0	ours			not judged: library object	d9da2b2c3b68	proven	renamed from CDisplayBuffers::GetType. jump table: CImage::GetType with IsValid; the overrides of one virtual
 method:CPageMgr::HasOverlay	method	CPageMgr::HasOverlay	include/Wwd/PageMgr.h	8	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::HasOverlay. does what it says; read with every caller
 method:CPageMgr::Init	method	CPageMgr::Init	include/Wwd/PageMgr.h	1	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::Init. does what it says; read with every caller
@@ -10813,7 +10721,6 @@ method:CPageMgr::LoadPageImage	method	CPageMgr::LoadPageImage	include/Wwd/PageMg
 method:CPageMgr::LoadPageImageFile	method	CPageMgr::LoadPageImageFile	include/Wwd/PageMgr.h	0	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::LoadPageImageFile. does what it says; read with every caller
 method:CPageMgr::ResizePages	method	CPageMgr::ResizePages	include/Wwd/PageMgr.h	1	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::ResizePages. does what it says; read with every caller
 method:CPageMgr::RestoreLostSurfaces	method	CPageMgr::RestoreLostSurfaces	include/Wwd/PageMgr.h	6	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::RestoreLostSurfaces. does what it says; read with every caller
-method:CPageMgr::Unload	method	CPageMgr::Unload	include/Wwd/PageMgr.h	1	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::Unload. overrides of CWapObj's virtual
 method:CPageMgr::UnloadOverlay	method	CPageMgr::UnloadOverlay	include/Wwd/PageMgr.h	0	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::UnloadOverlay. does what it says; read with every caller
 file:PageMgrInline.h	file	PageMgrInline.h	include/Wwd/PageMgrInline.h	2	ours				68d0345fcf89	pending	
 function:FlipFrontAndRestoreOverlay	function	FlipFrontAndRestoreOverlay	include/Wwd/PageMgrInline.h	3	ours			not judged: no retail address	6922b48d7fa6	pending	reopened (was rename:FlipPages; changed: owner) proposal: an inline member of CDisplayBuffers; the overlay is copied to the back buffer, not restored
@@ -10888,7 +10795,6 @@ method:CPlane::SetTileSizeFromImage	method	CPlane::SetTileSizeFromImage	include/
 method:CPlane::SetTileSizeFromImageSet	method	CPlane::SetTileSizeFromImageSet	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
 method:CPlane::SetValue	method	CPlane::SetValue	include/Wwd/Plane.h	5	ours			fits	2352bf02d9f9	proven	jump table, narrow slot 0.10%: with `GetValue` and `Align` (was SetCell)
 method:CPlane::SetViewportRect	method	CPlane::SetViewportRect	include/Wwd/Plane.h	3	ours			not judged: library object	2352bf02d9f9	pending	
-method:CPlane::Unload	method	CPlane::Unload	include/Wwd/Plane.h	0	ours			not judged: library object	2352bf02d9f9	pending	
 method:CPlane::UnusedPlaneHook	method	CPlane::UnusedPlaneHook	include/Wwd/Plane.h	0	ours			not judged: library object	2352bf02d9f9	pending	
 method:CPlane::UpdateActiveRegionSizes	method	CPlane::UpdateActiveRegionSizes	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
 method:CPlane::UpdatePlaneViewRect	method	CPlane::UpdatePlaneViewRect	include/Wwd/Plane.h	2	ours			not judged: library object	2352bf02d9f9	pending	
@@ -10937,7 +10843,6 @@ method:CRenderState::SetScreenY	method	CRenderState::SetScreenY	include/Wwd/Rend
 method:CRenderState::SetStateFlags	method	CRenderState::SetStateFlags	include/Wwd/RenderState.h	1	ours			not judged: no retail address	fe1259dc2959	pending	
 method:CRenderState::Show	method	CRenderState::Show	include/Wwd/RenderState.h	38	ours			not judged: no retail address	fe1259dc2959	pending	
 method:CRenderState::StopFlashing	method	CRenderState::StopFlashing	include/Wwd/RenderState.h	4	ours			not judged: no retail address	fe1259dc2959	pending	
-method:CRenderState::Unload	method	CRenderState::Unload	include/Wwd/RenderState.h	5	ours			not judged: library object	fe1259dc2959	pending	
 method:WwdDirtyRect::Invalidate	method	WwdDirtyRect::Invalidate	include/Wwd/RenderState.h	15	ours			not judged: no retail address	fe1259dc2959	pending	
 method:WwdDirtyRect::IsValid	method	WwdDirtyRect::IsValid	include/Wwd/RenderState.h	18	ours			not judged: no retail address	fe1259dc2959	pending	
 method:WwdDirtyRect::Reset	method	WwdDirtyRect::Reset	include/Wwd/RenderState.h	2	ours			not judged: no retail address	fe1259dc2959	pending	
@@ -10952,10 +10857,8 @@ method:CTransientDrawList::AddImage	method	CTransientDrawList::AddImage	include/
 method:CTransientDrawList::AddPixel	method	CTransientDrawList::AddPixel	include/Wwd/TransientDrawList.h	0	ours			not judged: library object	1052c5080b22	pending	
 method:CTransientDrawList::Clear	method	CTransientDrawList::Clear	include/Wwd/TransientDrawList.h	4	ours			not judged: library object	1052c5080b22	pending	
 method:CTransientDrawList::GetType	method	CTransientDrawList::GetType	include/Wwd/TransientDrawList.h	0	ours			not judged: library object	1052c5080b22	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
-method:CTransientDrawList::IsReady	method	CTransientDrawList::IsReady	include/Wwd/TransientDrawList.h	1	ours			not judged: library object	1052c5080b22	pending	
 method:CTransientDrawList::IsValid	method	CTransientDrawList::IsValid	include/Wwd/TransientDrawList.h	0	ours			not judged: library object	1052c5080b22	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CTransientDrawList::RenderAndPrune	method	CTransientDrawList::RenderAndPrune	include/Wwd/TransientDrawList.h	2	ours			not judged: library object	1052c5080b22	pending	
-method:CTransientDrawList::Unload	method	CTransientDrawList::Unload	include/Wwd/TransientDrawList.h	1	ours			not judged: library object	1052c5080b22	pending	
 file:TransientItems.h	file	TransientItems.h	include/Wwd/TransientItems.h	10	ours				86701ed18e48	keep	renamed from DDrawPlacedWorker.h. done: TransientItems.h; the draw item and its two kinds
 class:CTransientDrawItem	class	CTransientDrawItem	include/Wwd/TransientItems.h	14	ours			not judged: no destructor or default constructor has a jump	3a80d2177ac6	pending	
 field:CTransientDrawItem::m_renderPassesRemaining	field	CTransientDrawItem::m_renderPassesRemaining	include/Wwd/TransientItems.h	3	ours				93b8da2f0562	pending	
@@ -10969,11 +10872,9 @@ method:CTransientImage::IsValid	method	CTransientImage::IsValid	include/Wwd/Tran
 method:CTransientImage::PlaceImage	method	CTransientImage::PlaceImage	include/Wwd/TransientItems.h	3	ours			not judged: library object	d113ac8f95d3	pending	
 method:CTransientImage::Render	method	CTransientImage::Render	include/Wwd/TransientItems.h	0	ours			not judged: library object	d113ac8f95d3	pending	
 method:CTransientImage::SetImageByName	method	CTransientImage::SetImageByName	include/Wwd/TransientItems.h	1	ours			not judged: library object	d113ac8f95d3	pending	
-method:CTransientImage::Unload	method	CTransientImage::Unload	include/Wwd/TransientItems.h	1	ours			not judged: library object	d113ac8f95d3	pending	
 method:CTransientPixel::GetType	method	CTransientPixel::GetType	include/Wwd/TransientItems.h	0	ours			not judged: library object	d113ac8f95d3	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
 method:CTransientPixel::PlacePixel	method	CTransientPixel::PlacePixel	include/Wwd/TransientItems.h	1	ours			not judged: library object	d113ac8f95d3	pending	
 method:CTransientPixel::Render	method	CTransientPixel::Render	include/Wwd/TransientItems.h	0	ours			not judged: library object	d113ac8f95d3	pending	
-method:CTransientPixel::Unload	method	CTransientPixel::Unload	include/Wwd/TransientItems.h	1	ours			not judged: library object	d113ac8f95d3	pending	
 struct:CTransientImage	struct	CTransientImage	include/Wwd/TransientItems.h	22	ours			not judged: no destructor or default constructor has a jump	3e387298c6bd	pending	
 struct:CTransientPixel	struct	CTransientPixel	include/Wwd/TransientItems.h	10	ours			not judged: no destructor or default constructor has a jump	3e387298c6bd	pending	
 file:VirtPage.h	file	VirtPage.h	include/Wwd/VirtPage.h	43	ours				e25ae660a089	keep	renamed from DDrawSurfacePair.h. done: VirtPage.h; CVirtPage and the front page
@@ -10988,7 +10889,6 @@ method:CDDrawFrontSurface::Init	method	CDDrawFrontSurface::Init	include/Wwd/Virt
 method:CDDrawFrontSurface::IsValid	method	CDDrawFrontSurface::IsValid	include/Wwd/VirtPage.h	0	ours			not judged: library object	9792c4814071	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CDDrawFrontSurface::Resize	method	CDDrawFrontSurface::Resize	include/Wwd/VirtPage.h	1	ours			not judged: library object	9792c4814071	keep	was SetGeom: makes the surfaces again for another size or depth
 method:CDDrawFrontSurface::RestoreIfLost	method	CDDrawFrontSurface::RestoreIfLost	include/Wwd/VirtPage.h	1	ours			not judged: library object	9792c4814071	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
-method:CDDrawFrontSurface::Unload	method	CDDrawFrontSurface::Unload	include/Wwd/VirtPage.h	1	ours			not judged: library object	9792c4814071	keep	overrides of CWapObj's virtual
 method:CVirtPage::BlitDirtyRect	method	CVirtPage::BlitDirtyRect	include/Wwd/VirtPage.h	10	ours			not judged: library object	9792c4814071	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
 method:CVirtPage::Copy	method	CVirtPage::Copy	include/Wwd/VirtPage.h	1	ours			fits	9792c4814071	keep	read with every caller; the name fits
 method:CVirtPage::DrawBox	method	CVirtPage::DrawBox	include/Wwd/VirtPage.h	3	ours			not judged: library object	9792c4814071	keep	read with every caller; the name fits
@@ -11001,7 +10901,6 @@ method:CVirtPage::IsValid	method	CVirtPage::IsValid	include/Wwd/VirtPage.h	4	our
 method:CVirtPage::LoadImageFile	method	CVirtPage::LoadImageFile	include/Wwd/VirtPage.h	1	ours			not judged: library object	9792c4814071	keep	read with every caller; the name fits
 method:CVirtPage::Resize	method	CVirtPage::Resize	include/Wwd/VirtPage.h	2	ours			not judged: library object	9792c4814071	keep	was SetGeom: makes the surfaces again for another size or depth
 method:CVirtPage::RestoreIfLost	method	CVirtPage::RestoreIfLost	include/Wwd/VirtPage.h	1	ours			not judged: library object	9792c4814071	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
-method:CVirtPage::Unload	method	CVirtPage::Unload	include/Wwd/VirtPage.h	2	ours			not judged: library object	9792c4814071	keep	overrides of CWapObj's virtual
 typedef:RenderBufferFlags	typedef	RenderBufferFlags	include/Wwd/VirtPage.h	0	ours				71de78d39c67	keep	the flags of CVirtPage::Init
 file:WwdAnimStepMode.h	file	WwdAnimStepMode.h	include/Wwd/WwdAnimStepMode.h	20	ours				7dabf011f182	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enum:WwdAnimLoopMode	enum	WwdAnimLoopMode	include/Wwd/WwdAnimStepMode.h	3	ours				9f3244c1d6f5	keep	our name; no native witness, fits its uses
@@ -12128,3 +12027,100 @@ file:ptdiff.cpp	file	ptdiff.cpp	src/ZTools/ptree/ptdiff.cpp	1	ours				371adb9971
 file:ptins.cpp	file	ptins.cpp	src/ZTools/ptree/ptins.cpp	1	ours				91087e870021	pending	
 file:ptlook.cpp	file	ptlook.cpp	src/ZTools/ptree/ptlook.cpp	1	ours				3ee626681e8a	pending	
 file:pttrav.cpp	file	pttrav.cpp	src/ZTools/ptree/pttrav.cpp	1	ours				f9505d3e80a5	pending	
+method:CDDrawPaletteRegistry::Init	method	CDDrawPaletteRegistry::Init	include/DDrawMgr/DDrawPaletteRegistry.h	1	ours			not judged: library object	df6d5438117b	keep	renamed from CDDrawPaletteRegistry::IsReady. read in DDrawSurfacePair.cpp; the name fits
+method:CDDrawPaletteRegistry::Term	method	CDDrawPaletteRegistry::Term	include/DDrawMgr/DDrawPaletteRegistry.h	1	ours			not judged: library object	df6d5438117b	keep	renamed from CDDrawPaletteRegistry::Unload. read in DDrawSurfacePair.cpp; the name fits
+method:CDDrawPaletteResource::Term	method	CDDrawPaletteResource::Term	include/DDrawMgr/DDrawPaletteResource.h	1	ours			not judged: library object	9eea6be7d25e	pending	
+method:CDynamicMgr::GetFirstObject	method	CDynamicMgr::GetFirstObject	include/DDrawMgr/DynamicMgr.h	4	ours			not judged: no retail address	8f21f7bdceb1	keep	renamed from CDynamicMgr::FirstChild. goes with GetNextSprite; cross-file
+method:CDynamicMgr::GetFirstSprite	method	CDynamicMgr::GetFirstSprite	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: no retail address	8f21f7bdceb1	keep	renamed from CDynamicMgr::FirstSpriteChild. counterpart of GetNextSprite; cross-file (BattlezMapConfig.cpp)
+method:CDynamicMgr::GetNextObject	method	CDynamicMgr::GetNextObject	include/DDrawMgr/DynamicMgr.h	57	ours			not judged: no retail address	8f21f7bdceb1	keep	renamed from CDynamicMgr::NextChild. goes with GetNextSprite; cross-file
+method:CDynamicMgr::GetNextSprite	method	CDynamicMgr::GetNextSprite	include/DDrawMgr/DynamicMgr.h	3	ours			fits	8f21f7bdceb1	keep	renamed from CDynamicMgr::NextSpriteChild. jump table: ?GetNextSprite@CDynamicMgr@@QAEPAVCSprite@@XZ fits 0x31250 at 0.05%, the plain one of several hits of a sweep of names; it returns a CSprite*, and with CSprite proven the name says what the function does; likely. cross-file (BattlezMapConfig.cpp)
+method:CDynamicMgr::Init	method	CDynamicMgr::Init	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	renamed from CDynamicMgr::IsReady. the override of CWapObj::IsReady, whose retail name is Init
+method:CDynamicMgr::Term	method	CDynamicMgr::Term	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	renamed from CDynamicMgr::Unload. the override of CWapObj::Unload (inferred: Term)
+method:CLogic::Term	method	CLogic::Term	include/DDrawMgr/Logic.h	3	ours			not judged: library object	4830e6aea145	pending	
+method:CLogicMgr::Init	method	CLogicMgr::Init	include/DDrawMgr/LogicMgr.h	1	ours			not judged: library object	f96966b67958	pending	
+method:CLogicMgr::Term	method	CLogicMgr::Term	include/DDrawMgr/LogicMgr.h	1	ours			not judged: library object	f96966b67958	pending	
+method:CDirectInputMgr::PollKeyboardAndMouse	method	CDirectInputMgr::PollKeyboardAndMouse	include/DinMgr2/DirectInputMgr.h	4	ours			not judged: library object	faf071dc7c83	keep	renamed from CDirectInputMgr::ReadAll. not applied, GruntzMgr.cpp and Play.cpp call it; it polls the two and clears the joysticks
+method:CDirectSoundBuffer::GetBaseBytesPerSecond	method	CDirectSoundBuffer::GetBaseBytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	renamed from CDirectSoundBuffer::GetBaseSampleRate. not applied; with its member
+method:CDirectSoundBuffer::GetBufferBytes	method	CDirectSoundBuffer::GetBufferBytes	include/Dsndmgr/DirectSoundBuffer.h	1	ours		accessor:m_sampleCount	not judged: no retail address	d06575f413db	keep	with its member (was GetSampleCount)
+method:CDirectSoundBuffer::GetBytesPerSecond	method	CDirectSoundBuffer::GetBytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	1	ours		accessor:m_sampleRate	not judged: no retail address	0141c6f3f131	keep	with its member (was GetSampleRate)
+method:CDirectSoundBuffer::SetBaseBytesPerSecond	method	CDirectSoundBuffer::SetBaseBytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: no retail address	23234b88ad0c	keep	renamed from CDirectSoundBuffer::SetBaseSampleRate. not applied; with its member
+method:CDirectSoundBuffer::SetBufferBytes	method	CDirectSoundBuffer::SetBufferBytes	include/Dsndmgr/DirectSoundBuffer.h	3	ours		accessor:m_sampleCount	not judged: no retail address	d06575f413db	keep	with its member (was SetSampleCount)
+method:CDirectSoundBuffer::SetBytesPerSecond	method	CDirectSoundBuffer::SetBytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	4	ours		accessor:m_sampleRate	not judged: no retail address	0141c6f3f131	keep	with its member (was SetSampleRate)
+method:SoundStream::Init	method	SoundStream::Init	include/Dsndmgr/SoundStream.h	2	ours			not judged: library object	0df6bc0a2712	keep	renamed from SoundStream::InitializeDevice. not applied, DDrawSurfaceMgr.cpp calls it; inferred, with CDirectSoundMgr::Init, which it wraps
+method:SoundStream::Term	method	SoundStream::Term	include/Dsndmgr/SoundStream.h	1	ours			not judged: library object	0df6bc0a2712	keep	renamed from SoundStream::ShutdownStreams. not applied, DDrawSurfaceMgr.cpp calls it; inferred, with CDirectSoundMgr::Term, which it ends with
+method:CAniAdvanceCursor::Term	method	CAniAdvanceCursor::Term	include/Gruntz/AniAdvanceCursor.h	1	ours			not judged: library object	ce15a7085f0c	keep	renamed from CAniAdvanceCursor::Unload. the override of CWapObj::Unload (inferred: Term)
+method:CAniMgr::Init	method	CAniMgr::Init	include/Gruntz/AniMgr.h	1	ours			not judged: library object	ceb191154d0f	keep	renamed from CAniMgr::IsReady. the override of CWapObj::IsReady, whose retail name is Init
+method:CAniMgr::Term	method	CAniMgr::Term	include/Gruntz/AniMgr.h	1	ours			not judged: library object	ceb191154d0f	keep	renamed from CAniMgr::Unload. the override of CWapObj::Unload (inferred: Term)
+method:CFaderMgr::Init	method	CFaderMgr::Init	include/Gruntz/FaderMgr.h	1	ours			not judged: library object	85b98823f28b	keep	renamed from CFaderMgr::SetDefaults. proposal, file not in this lane: inferred: sets the initialized flag and returns true, GruntzMgr.cpp:604 tests it right after new and ends in an error; Term is its pair
+method:CSound::Term	method	CSound::Term	include/Gruntz/Sound.h	1	ours			not judged: library object	0922eca598a5	pending	
+method:CSoundMgr::AddSound	method	CSoundMgr::AddSound	include/Gruntz/SoundMgr.h	2	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::AddCue. with GetSound, proven; only SoundMgr.cpp
+method:CSoundMgr::ClearSounds	method	CSoundMgr::ClearSounds	include/Gruntz/SoundMgr.h	4	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::ClearCues. with GetSound, proven; cross-file
+method:CSoundMgr::ConfigurePrimaryFromFirstSound	method	CSoundMgr::ConfigurePrimaryFromFirstSound	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::ConfigurePrimaryFromFirstCue. with GetSound, proven; only SoundMgr.cpp
+method:CSoundMgr::ConfigurePrimaryFromSound	method	CSoundMgr::ConfigurePrimaryFromSound	include/Gruntz/SoundMgr.h	2	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::ConfigurePrimaryFromCue. with GetSound, proven; cross-file
+method:CSoundMgr::FindSoundKey	method	CSoundMgr::FindSoundKey	include/Gruntz/SoundMgr.h	2	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::FindCueKey. with GetSound, proven; cross-file
+method:CSoundMgr::GetCount	method	CSoundMgr::GetCount	include/Gruntz/SoundMgr.h	2	ours			not judged: no retail address	17554f93567a	keep	renamed from CSoundMgr::CueCount. with GetSound, proven; only SoundMgr.cpp
+method:CSoundMgr::GetFirstSound	method	CSoundMgr::GetFirstSound	include/Gruntz/SoundMgr.h	1	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::GetFirstCue. with GetSound, proven; CDibMgr::GetFirstDib of the surviving source is the same function; only SoundMgr.cpp
+method:CSoundMgr::GetNextSound	method	CSoundMgr::GetNextSound	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::GetNextCueAfter. with GetSound, proven; CDibMgr::GetNextDib is the same function; only SoundMgr.cpp
+method:CSoundMgr::LoadNamedSound	method	CSoundMgr::LoadNamedSound	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::LoadNamedCue. with GetSound, proven; only SoundMgr.cpp
+method:CSoundMgr::LoadSoundFromFile	method	CSoundMgr::LoadSoundFromFile	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::LoadCueFromFile. with GetSound, proven; only SoundMgr.cpp
+method:CSoundMgr::LoadSoundFromSource	method	CSoundMgr::LoadSoundFromSource	include/Gruntz/SoundMgr.h	2	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::LoadCueFromSource. with GetSound, proven; only SoundMgr.cpp
+method:CSoundMgr::PlaySpatializedSound	method	CSoundMgr::PlaySpatializedSound	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::PlaySpatializedCue. with GetSound, proven; only SoundMgr.cpp
+method:CSoundMgr::RemoveSound	method	CSoundMgr::RemoveSound	include/Gruntz/SoundMgr.h	1	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::RemoveCue. with GetSound, proven; cross-file
+method:CSoundMgr::Term	method	CSoundMgr::Term	include/Gruntz/SoundMgr.h	1	ours			not judged: library object	17554f93567a	keep	renamed from CSoundMgr::Unload. the override of CWapObj::Unload (inferred: Term)
+method:CWorldMgr::Draw	method	CWorldMgr::Draw	include/Gruntz/WorldMgr.h	2	ours			not judged: library object	4e3f70284a23	keep	renamed from CWorldMgr::VisitVisible. renamed from CGameLevel::VisitVisible. draws the planes up to the main one, the objects, and the planes behind it; cross-file
+method:CWorldMgr::GetTileAttribute	method	CWorldMgr::GetTileAttribute	include/Gruntz/WorldMgr.h	47	ours			not judged: library object	4e3f70284a23	keep	renamed from CWorldMgr::AxisProbe. renamed from CGameLevel::AxisProbe. returns the collision kind of the tile under a world position and has nothing to do with an axis; uses in GameLevelMove.cpp
+method:CWorldMgr::ResolveColorKeys	method	CWorldMgr::ResolveColorKeys	include/Gruntz/WorldMgr.h	2	ours			not judged: library object	4e3f70284a23	keep	renamed from CWorldMgr::NotifyAllPlanes. renamed from CGameLevel::NotifyAllPlanes. lets every plane look up its fill colour again after a palette change; cross-file
+method:CWorldMgr::Term	method	CWorldMgr::Term	include/Gruntz/WorldMgr.h	4	ours			not judged: library object	4e3f70284a23	keep	renamed from CWorldMgr::Unload. renamed from CGameLevel::Unload. proven for the WapObj family by its base class
+method:CWorldMgr::UpdateActiveRegionSizes	method	CWorldMgr::UpdateActiveRegionSizes	include/Gruntz/WorldMgr.h	3	ours			not judged: library object	4e3f70284a23	keep	renamed from CWorldMgr::MainPlaneNotify. renamed from CGameLevel::MainPlaneNotify. hands the three region sizes of the level to the spatial manager of the main plane; cross-file
+method:CImage::Term	method	CImage::Term	include/Image/CImage.h	2	ours			not judged: library object	9edafbd06ba7	keep	renamed from CImage::Unload. says what it does; library object without a jump, no name in any build
+method:CFecMgr::OpenArchive	method	CFecMgr::OpenArchive	include/Io/FecMgr.h	1	ours			not judged: library object	4160259cd18a	keep	renamed from CFecMgr::ReadArchive. counterpart of CreateArchive; the text it formats is "Opened FEC File %s". DDPageMgr.cpp calls it (proposals)
+method:CFecMgr::SeekFile	method	CFecMgr::SeekFile	include/Io/FecMgr.h	1	ours			not judged: library object	4160259cd18a	keep	renamed from CFecMgr::Lookup. moves the archive to file idx and returns its handle for SmackOpen; DDPageMgr.cpp calls it (proposals)
+method:CSmackMgr::BlitRect	method	CSmackMgr::BlitRect	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	renamed from CSmackMgr::BlitRegion. blits one rectangle of the film, x, y, w, h
+method:CSmackMgr::ClearPlaylist	method	CSmackMgr::ClearPlaylist	include/Io/SmackMgr.h	3	ours			not judged: library object	5008d57e36f2	keep	renamed from CSmackMgr::FreeAll. removes every record
+method:CSmackMgr::CreateSourceSurface	method	CSmackMgr::CreateSourceSurface	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	keep	renamed from CSmackMgr::CheckGrid. creates the off-screen surface the film is decoded into
+method:CSmackMgr::InitPalette	method	CSmackMgr::InitPalette	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	renamed from CSmackMgr::Snapshot. fills the palette entries: black, PC_NOCOLLAPSE
+method:CSmackMgr::NextFrame	method	CSmackMgr::NextFrame	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	renamed from CSmackMgr::Frame. decodes, blits and steps; false on the last frame
+method:CSmackMgr::Play	method	CSmackMgr::Play	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	renamed from CSmackMgr::Pump. plays the film and its loops, with its own message loop
+method:CSmackMgr::PlayFrame	method	CSmackMgr::PlayFrame	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	keep	renamed from CSmackMgr::Advance. plays the next frame into a surface the caller gives
+method:CSmackMgr::ReleaseDisplay	method	CSmackMgr::ReleaseDisplay	include/Io/SmackMgr.h	10	ours			not judged: library object	5008d57e36f2	keep	renamed from CSmackMgr::HandleError. releases the surfaces, blackens the screen and, if they are its own, the DirectDraw objects; Teardown calls it with no error
+method:CSmackMgr::RemoveFromPlaylist	method	CSmackMgr::RemoveFromPlaylist	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	keep	renamed from CSmackMgr::RemoveAt. removes the n-th record, counted from 1
+method:CSmackMgr::Term	method	CSmackMgr::Term	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	renamed from CSmackMgr::Teardown. closes the film, empties the list and gives the display back; the managers have Init and Term
+method:CMidiMgr::Init	method	CMidiMgr::Init	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	keep	renamed from CMidiMgr::Initialize. cross-file: GruntzMgr.cpp calls it; inferred, with IsValid
+method:CMidiMgr::Term	method	CMidiMgr::Term	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	keep	renamed from CMidiMgr::Shutdown. not applied, to go with Init; only the destructor in MidiMgr.h calls it; inferred
+method:CContainerObject::Term	method	CContainerObject::Term	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	renamed from CContainerObject::Unload. renamed from CWwdGameObject::Unload. our name; fits its body; callers in other lanes not re-read
+method:CDeferredObject::Term	method	CDeferredObject::Term	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	renamed from CDeferredObject::Unload. renamed from CWwdDeferredObject::Unload. our name; fits its body; callers in other lanes not re-read
+method:CDotObject::Term	method	CDotObject::Term	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	renamed from CDotObject::Unload. renamed from CWwdDotObject::Unload. our name; fits its body; callers in other lanes not re-read
+method:CDynamic::HasAttackRect	method	CDynamic::HasAttackRect	include/Wap/Dynamic.h	4	ours			not judged: no retail address	5b17696cab64	keep	renamed from CDynamic::HasAttackBounds. follows m_attackRect; cross-file
+method:CDynamic::HasHitRect	method	CDynamic::HasHitRect	include/Wap/Dynamic.h	4	ours			not judged: no retail address	5b17696cab64	keep	renamed from CDynamic::HasHitBounds. follows m_hitRect; cross-file
+method:CDynamic::HasMoveRect	method	CDynamic::HasMoveRect	include/Wap/Dynamic.h	6	ours			not judged: no retail address	5b17696cab64	keep	renamed from CDynamic::HasMovementBounds. follows m_moveRect; cross-file
+method:CDynamic::MoveRectAt	method	CDynamic::MoveRectAt	include/Wap/Dynamic.h	8	ours			not judged: no retail address	5b17696cab64	keep	renamed from CDynamic::ExtentAt. move rect placed at a position; cross-file
+method:CDynamic::Term	method	CDynamic::Term	include/Wap/Dynamic.h	4	ours			not judged: library object	5b17696cab64	keep	renamed from CDynamic::Unload. our name; fits its body; callers in other lanes not re-read
+method:CSprite::Term	method	CSprite::Term	include/Wap/Dynamic.h	2	ours			not judged: library object	5b17696cab64	keep	renamed from CSprite::Unload. our name; fits its body; callers in other lanes not re-read
+method:CImageSet::Term	method	CImageSet::Term	include/Wap/ImageSet.h	1	ours			not judged: library object	47b4112c96c2	pending	
+method:CImageSetMgr::Init	method	CImageSetMgr::Init	include/Wap/ImageSetMgr.h	1	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetMgr::IsReady. renamed from CImageSetRegistry::IsReady. override of CWapObj; clears the blit effects
+method:CImageSetMgr::Term	method	CImageSetMgr::Term	include/Wap/ImageSetMgr.h	1	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetMgr::Unload. renamed from CImageSetRegistry::Unload. override of CWapObj
+method:CWap::GetAniMgr	method	CWap::GetAniMgr	include/Wap/Wap.h	92	ours		accessor:m_animRegistry	not judged: no retail address	ab1c4a8f558e	keep	returns the CAniMgr (was GetAnimationRegistry)
+method:CWap::GetDirectDrawMgr	method	CWap::GetDirectDrawMgr	include/Wap/Wap.h	48	ours		accessor:m_deviceManager	not judged: no retail address	c9b8a7e577f6	keep	returns the CDirectDrawMgr (was GetDeviceManager)
+method:CWap::GetDynamicMgr	method	CWap::GetDynamicMgr	include/Wap/Wap.h	198	ours		accessor:m_childGroup	not judged: no retail address	c229c18f3bb4	keep	returns the CDynamicMgr (was ChildGroup)
+method:CWap::GetLogicMgr	method	CWap::GetLogicMgr	include/Wap/Wap.h	97	ours			not judged: no retail address	5aafbafa856b	keep	renamed from CWap::GetLogicRegistry. returns the CLogicMgr
+method:CWap::GetPageMgr	method	CWap::GetPageMgr	include/Wap/Wap.h	181	ours		accessor:m_displayBuffers	not judged: no retail address	45d50e6a1c44	keep	follows the class (was GetDisplayBuffers)
+method:CWap::GetSoundMgr	method	CWap::GetSoundMgr	include/Wap/Wap.h	358	ours			not judged: no retail address	5aafbafa856b	keep	renamed from CWap::SoundRegistry. returns the CSoundMgr
+method:CWap::Term	method	CWap::Term	include/Wap/Wap.h	2	ours			not judged: library object	5aafbafa856b	keep	renamed from CWap::Cleanup. inferred: the virtual behind Init that undoes it; the managers have Init and Term. One call outside the lane, GruntzMgr.cpp
+method:CGameMgr::IsPaused	method	CGameMgr::IsPaused	include/Wap32/Wap32.h	18	ours		accessor:m_frameGate	not judged: no retail address	e22286aceb1d	keep	accessor of the pause flag, 19 readers all test "paused"; cross-file (was GetFrameGate)
+method:CGameMgr::TogglePause	method	CGameMgr::TogglePause	include/Wap32/Wap32.h	6	ours			not judged: no retail address	97404b224593	keep	renamed from CGameMgr::ToggleFrameGate. toggles the pause flag and returns it; result is passed as pauseGame; cross-file
+method:CGameWnd::Term	method	CGameWnd::Term	include/Wap32/Wap32.h	2	ours			not judged: library object	97404b224593	keep	renamed from CGameWnd::Destroy. CGruntzWnd::Term (proven, 0x94750) is the override-like twin that calls it, and Init, its counterpart, is proven; inferred
+method:CWapObj::Init	method	CWapObj::Init	include/Wap32/WapObj.h	0	ours			fits	b4bd5383eb34	keep	renamed from CWapObj::IsReady. jump table: virtual int CWapObj::Init() fits 0xd5da0 (0.45%), with IsValid proven beside it; Init and Term are the pair every manager has; likely
+method:CWapObj::Term	method	CWapObj::Term	include/Wap32/WapObj.h	0	ours			not judged: library object	b4bd5383eb34	keep	renamed from CWapObj::Unload. the counterpart of Init in the same vtable, void and without arguments as every proven Term; no jump to test it; inferred
+method:CPage::Term	method	CPage::Term	include/Wwd/PageMgr.h	2	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CPage::Unload. renamed from CRenderSurface::Unload. overrides of CWapObj's virtual
+method:CPageMgr::GetBackPage	method	CPageMgr::GetBackPage	include/Wwd/PageMgr.h	74	ours			not judged: no retail address	d9da2b2c3b68	keep	renamed from CPageMgr::GetBackBuffer. renamed from CDisplayBuffers::GetBackBuffer. returns the page
+method:CPageMgr::GetFrontPage	method	CPageMgr::GetFrontPage	include/Wwd/PageMgr.h	51	ours			not judged: no retail address	d9da2b2c3b68	keep	renamed from CPageMgr::GetFrontSurface. renamed from CDisplayBuffers::GetFrontSurface. returns the page; the surface is its GetSurface()
+method:CPageMgr::GetOverlayPage	method	CPageMgr::GetOverlayPage	include/Wwd/PageMgr.h	13	ours			not judged: no retail address	d9da2b2c3b68	keep	renamed from CPageMgr::GetOverlayBuffer. renamed from CDisplayBuffers::GetOverlayBuffer. returns the page
+method:CPageMgr::Term	method	CPageMgr::Term	include/Wwd/PageMgr.h	1	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CPageMgr::Unload. renamed from CDisplayBuffers::Unload. overrides of CWapObj's virtual
+method:CPlane::Term	method	CPlane::Term	include/Wwd/Plane.h	0	ours			not judged: library object	2352bf02d9f9	pending	
+method:CRenderState::Term	method	CRenderState::Term	include/Wwd/RenderState.h	5	ours			not judged: library object	fe1259dc2959	pending	
+method:CTransientDrawList::Init	method	CTransientDrawList::Init	include/Wwd/TransientDrawList.h	1	ours			not judged: library object	1052c5080b22	pending	
+method:CTransientDrawList::Term	method	CTransientDrawList::Term	include/Wwd/TransientDrawList.h	1	ours			not judged: library object	1052c5080b22	pending	
+method:CTransientImage::Term	method	CTransientImage::Term	include/Wwd/TransientItems.h	1	ours			not judged: library object	d113ac8f95d3	pending	
+method:CTransientPixel::Term	method	CTransientPixel::Term	include/Wwd/TransientItems.h	1	ours			not judged: library object	d113ac8f95d3	pending	
+method:CDDrawFrontSurface::Term	method	CDDrawFrontSurface::Term	include/Wwd/VirtPage.h	1	ours			not judged: library object	9792c4814071	keep	renamed from CDDrawFrontSurface::Unload. overrides of CWapObj's virtual
+method:CVirtPage::Term	method	CVirtPage::Term	include/Wwd/VirtPage.h	2	ours			not judged: library object	9792c4814071	keep	renamed from CVirtPage::Unload. overrides of CWapObj's virtual

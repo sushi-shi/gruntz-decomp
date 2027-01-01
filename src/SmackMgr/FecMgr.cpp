@@ -48,7 +48,7 @@ b32 CFecMgr::CloseArchive() {
 }
 
 RVA(0x0017b5f0, 0x249)
-b32 CFecMgr::ReadArchive(const char* name) {
+b32 CFecMgr::OpenArchive(const char* name) {
     if (name == NULL) {
         return false;
     }
@@ -124,7 +124,7 @@ b32 CFecMgr::ReadArchive(const char* name) {
 }
 
 RVA(0x0017b840, 0x53)
-HFILE CFecMgr::Lookup(u32 idx) {
+HFILE CFecMgr::SeekFile(u32 idx) {
     if (m_readOpen && m_openGate && idx <= m_header.m_fileCount && idx != 0) {
         if (m_file.Seek(m_offsets[idx - 1], CFile::begin) == m_offsets[idx - 1]) {
             return m_file;

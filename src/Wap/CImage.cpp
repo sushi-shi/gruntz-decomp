@@ -53,7 +53,7 @@ b32 CImage::Create(char* path, b32 keyed) {
     }
 
     CDDSurface* surface =
-        GetWorld()->GetDeviceManager()->LoadFileSurface(path, surfaceCaps, colorKey);
+        GetWorld()->GetDirectDrawMgr()->LoadFileSurface(path, surfaceCaps, colorKey);
     m_surface = surface;
     if (surface == NULL) {
         return false;
@@ -113,7 +113,7 @@ b32 CImage::LoadDispatch(void* data, FileImageFormat format, u32 size, b32 keyed
     }
 
     CDDSurface* surface = GetWorld()
-                              ->GetDeviceManager()
+                              ->GetDirectDrawMgr()
                               ->LoadSurfaceFromPid(desc, format, size, surfaceCaps, colorKey);
     m_surface = surface;
     if (surface == NULL) {
@@ -137,7 +137,7 @@ b32 CImage::CreateBlankSurface(i32 width, i32 height, b32 keyed) {
     }
 
     CDDSurface* surface = GetWorld()
-                              ->GetDeviceManager()
+                              ->GetDirectDrawMgr()
                               ->CreateKeyedSurface(width, height, BPP_UNSET, surfaceCaps, colorKey);
     m_surface = surface;
     if (surface == NULL) {
@@ -161,7 +161,7 @@ b32 CImage::BuildShadeBlitter(PidHeader* desc, u32 size) {
         return false;
     }
 
-    ColorDepth depth = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->m_bpp;
+    ColorDepth depth = GetWorld()->GetPageMgr()->GetFrontPage()->m_bpp;
     if (!m_shadeBlitter->Build(desc, size, depth)) {
         return false;
     }
@@ -179,11 +179,11 @@ b32 CImage::BuildShadeBlitter(PidHeader* desc, u32 size) {
 }
 
 RVA(0x00153260, 0x41)
-void CImage::Unload() {
+void CImage::Term() {
     m_width = 0;
     m_height = 0;
     if (m_surface != NULL) {
-        GetWorld()->GetDeviceManager()->RemoveSurface(m_surface);
+        GetWorld()->GetDirectDrawMgr()->RemoveSurface(m_surface);
         m_surface = NULL;
     }
     CDDrawShadeBlit* shadeBlitter = m_shadeBlitter;
@@ -253,7 +253,7 @@ b32 CImage::Reload(CRezItm* src, b32 keyed) {
         return true;
     }
     if (m_surface->Restore() != DD_OK) {
-        Unload();
+        Term();
         return Resolve(src, keyed);
     }
 
@@ -263,7 +263,7 @@ b32 CImage::Reload(CRezItm* src, b32 keyed) {
     }
 
     return m_surface->LoadFromMemory(
-        GetWorld()->GetDeviceManager(),
+        GetWorld()->GetDirectDrawMgr(),
         data,
         format,
         src->GetSize(),

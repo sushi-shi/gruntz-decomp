@@ -25,7 +25,7 @@ public:
     virtual ~CAniAdvanceCursor() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
 
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
 
     void BindSprite(CSprite* sprite);
     CAni* GetAnimation() const {

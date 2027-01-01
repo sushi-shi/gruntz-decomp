@@ -15,8 +15,7 @@ class CFaderMgr {
 public:
     CFaderMgr();
     ~CFaderMgr();
-    b32
-    SetDefaults(class CDDSurface* target, class CDDSurface* source, class CDirectDrawMgr* manager);
+    b32 Init(class CDDSurface* target, class CDDSurface* source, class CDirectDrawMgr* manager);
     void Term();
     CFader* Add(FaderKind nFaderType, class CFaderConfig* pInit);
 

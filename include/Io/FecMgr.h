@@ -42,9 +42,9 @@ public:
     ~CFecMgr();
     b32 Init();
     void Close();
-    HFILE Lookup(u32 idx);
+    HFILE SeekFile(u32 idx);
     b32 CreateArchive(const char* name);
-    b32 ReadArchive(const char* name);
+    b32 OpenArchive(const char* name);
     b32 CloseArchive();
     b32 AddFile(const char* name, b32* pCancel, void* pProgress);
     b32 ExtractArchive(const char* dir, b32* pCancel, void* pProgress);

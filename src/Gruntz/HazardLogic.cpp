@@ -259,7 +259,7 @@ i32 CRollingBall::Idle() {
                             i32 screenX = m_object->m_screenX;
                             if (::PtInRect(g_gameReg->GetViewBounds(), screenX, screenY)) {
                                 CreateParticlez(
-                                    g_gameReg->World()->ChildGroup(),
+                                    g_gameReg->World()->GetDynamicMgr(),
                                     screenX,
                                     screenY,
                                     "LEVEL_DEATHSPLASH",
@@ -360,7 +360,7 @@ i32 CRollingBall::Idle() {
                     i32 screenX = m_object->m_screenX;
                     if (::PtInRect(g_gameReg->GetViewBounds(), screenX, screenY)) {
                         CreateParticlez(
-                            g_gameReg->World()->ChildGroup(),
+                            g_gameReg->World()->GetDynamicMgr(),
                             screenX,
                             screenY,
                             "GAME_WATER",
@@ -631,7 +631,7 @@ i32 CSpotLight::Idle() {
                 i32 laser = g_gameReg->GetRandomNumber(1, 2);
                 CString name;
                 name.Format("LEVEL_UFOHAZARDLASER%d", laser);
-                g_gameReg->World()->SoundRegistry()->PlaySound(name);
+                g_gameReg->World()->GetSoundMgr()->PlaySound(name);
                 return 0;
             } else {
                 grunt->SnapForward(1);
@@ -733,7 +733,7 @@ b32 CSpotLight::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
                 i32 id;
                 ar->Read(&id, sizeof(id));
                 m_orbitCenterObject =
-                    LookupSpriteObjectById(world->ChildGroup()->m_registeredGameObjectsById, id);
+                    LookupSpriteObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, id);
                 if (m_orbitCenterObject == NULL && id != 0) {
                     return false;
                 }
@@ -1298,7 +1298,7 @@ CUFO::CUFO(CDynamic* obj) : CPathHazard(obj) {
     i32 screenY = m_object->m_screenY;
     SwitchAnimationByName("LEVEL_UFO", 0);
     for (i32 i = 0; i < UFO_SPOTLIGHT_COUNT; ++i) {
-        CSprite* light = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CSprite* light = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
             0,
             screenX,
             screenY,

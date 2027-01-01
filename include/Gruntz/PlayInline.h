@@ -73,13 +73,10 @@ inline void CPlay::UpdateAmbientMusic() {
 }
 
 inline void CPlay::DrawVisibleWorld() {
-    m_world->m_level->VisitVisible(
-        m_world->GetDisplayBuffers()->GetBackBuffer(),
-        m_world->ChildGroup()
-    );
+    m_world->m_level->Draw(m_world->GetPageMgr()->GetBackPage(), m_world->GetDynamicMgr());
     m_world->m_transientDrawList->RenderAndPrune(
-        m_world->GetDisplayBuffers()->GetBackBuffer(),
-        m_world->GetDisplayBuffers()->GetOverlayBuffer()
+        m_world->GetPageMgr()->GetBackPage(),
+        m_world->GetPageMgr()->GetOverlayPage()
     );
 }
 

@@ -36,7 +36,7 @@ public:
         return false;
     }
 
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     RVA(0x00155770, 0x6)
     virtual unsigned long GetType() OVERRIDE {
         return CLASSID_IMAGE_SET;
@@ -99,7 +99,7 @@ public:
 
 RVA(0x001557a0, 0x68)
 inline CImageSet::~CImageSet() {
-    Unload();
+    Term();
 }
 
 RVA(0x00155810, 0x23)

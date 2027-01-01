@@ -54,7 +54,7 @@ b32 CSound::LoadFromSource(CRezItm* source) {
 }
 
 RVA(0x001587c0, 0x23)
-void CSound::Unload() {
+void CSound::Term() {
     if (m_sound != NULL) {
         CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
         if (dev != NULL) {
@@ -73,10 +73,10 @@ b32 CSound::PlaySpatialized(i32 sourceX, i32 listenerX, i32 maxPanOffsetPx, i32 
         listenerX = GetWorld()->GetLevel()->m_mainPlane->GetScrollPixelX();
     }
     if (maxPanOffsetPx <= 0) {
-        maxPanOffsetPx = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->GetWidth() * 4;
+        maxPanOffsetPx = GetWorld()->GetPageMgr()->GetFrontPage()->GetWidth() * 4;
     }
     if (fullPanOffsetPx <= 0) {
-        fullPanOffsetPx = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->GetWidth() / 3;
+        fullPanOffsetPx = GetWorld()->GetPageMgr()->GetFrontPage()->GetWidth() / 3;
     }
 
     i32 panOffsetPx = sourceX - listenerX;

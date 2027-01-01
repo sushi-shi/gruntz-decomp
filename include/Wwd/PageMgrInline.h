@@ -8,8 +8,8 @@
 #include <stddef.h>
 
 inline void FlipFrontAndRestoreOverlay(CPageMgr* pages) {
-    pages->GetFrontSurface()->GetSurface()->Flip(NULL);
-    CopyPage(pages->GetBackBuffer(), pages->GetOverlayBuffer());
+    pages->GetFrontPage()->GetSurface()->Flip(NULL);
+    CopyPage(pages->GetBackPage(), pages->GetOverlayPage());
 }
 
 #endif // GRUNTZ_WWD_PAGEMGRINLINE_H

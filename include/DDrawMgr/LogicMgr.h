@@ -16,9 +16,9 @@ public:
     virtual ~CLogicMgr() OVERRIDE;
 
     virtual i32 IsValid() OVERRIDE;
-    virtual i32 IsReady() OVERRIDE;
+    virtual i32 Init() OVERRIDE;
 
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
     virtual CLogic* RegisterLogicType(LogicRecordDispatchFn dispatch, const char* key, i32 flags);

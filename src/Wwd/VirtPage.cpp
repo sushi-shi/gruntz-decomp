@@ -31,8 +31,8 @@ b32 CVirtPage::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
     }
     if (m_id == IDX(DDRAW_PAGE_BACK)) {
         CWap* world = GetWorld();
-        m_surface = world->GetDeviceManager()->WrapAttachedSurface(
-            world->GetDisplayBuffers()->GetFrontSurface()->GetSurface(),
+        m_surface = world->GetDirectDrawMgr()->WrapAttachedSurface(
+            world->GetPageMgr()->GetFrontPage()->GetSurface(),
             DDSCAPS_BACKBUFFER
         );
         if (m_surface == NULL) {
@@ -43,9 +43,9 @@ b32 CVirtPage::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
     if (m_id != IDX(DDRAW_PAGE_BACK)) {
         if (HAS(m_flags, RENDER_BUFFER_SYSTEM_MEMORY)) {
             m_surface =
-                GetWorld()->GetDeviceManager()->CreateOffscreenSurface(w, h, BPP_UNSET, 0, -1);
+                GetWorld()->GetDirectDrawMgr()->CreateOffscreenSurface(w, h, BPP_UNSET, 0, -1);
         } else {
-            m_surface = GetWorld()->GetDeviceManager()->CreateKeyedSurface(w, h, BPP_UNSET, 0, -1);
+            m_surface = GetWorld()->GetDirectDrawMgr()->CreateKeyedSurface(w, h, BPP_UNSET, 0, -1);
         }
         if (m_surface == NULL) {
             GetWorld()->SetInitError(WORLDERR_BACK_SURFACE_CREATE);
@@ -74,9 +74,9 @@ b32 CVirtPage::Init(CDDSurface* src) {
 }
 
 RVA(0x00163e20, 0x2d)
-void CVirtPage::Unload() {
+void CVirtPage::Term() {
     if (m_surface != NULL && m_ownsSurface) {
-        GetWorld()->GetDeviceManager()->RemoveSurface(m_surface);
+        GetWorld()->GetDirectDrawMgr()->RemoveSurface(m_surface);
         m_surface = NULL;
     }
     m_width = 0;
@@ -86,14 +86,14 @@ RVA(0x00163e50, 0x8b)
 b32 CVirtPage::LoadImage(CRezItm* src) {
     BEGIN_FILE_IMAGE_PARSE(src, format, data)
     b32 loaded =
-        m_surface->LoadFromMemory(GetWorld()->GetDeviceManager(), data, format, src->GetSize(), 0);
+        m_surface->LoadFromMemory(GetWorld()->GetDirectDrawMgr(), data, format, src->GetSize(), 0);
     src->UnLoad();
     return loaded;
 }
 
 RVA(0x00163ee0, 0x19)
 b32 CVirtPage::LoadImageFile(char* path) {
-    return m_surface->LoadFromFile(GetWorld()->GetDeviceManager(), path, 0);
+    return m_surface->LoadFromFile(GetWorld()->GetDirectDrawMgr(), path, 0);
 }
 
 RVA(0x00163f00, 0x40)
@@ -213,12 +213,12 @@ b32 CVirtPage::Resize(i32 w, i32 h, ColorDepth bpp) {
         if (m_id == IDX(DDRAW_PAGE_OVERLAY)) {
             systemMemory = SurfaceCaps(m_surface, DDSCAPS_SYSTEMMEMORY);
         }
-        GetWorld()->GetDeviceManager()->RemoveSurface(m_surface);
+        GetWorld()->GetDirectDrawMgr()->RemoveSurface(m_surface);
         m_surface = NULL;
         if (m_id == IDX(DDRAW_PAGE_BACK)) {
             CWap* world = GetWorld();
-            m_surface = world->GetDeviceManager()->WrapAttachedSurface(
-                world->GetDisplayBuffers()->GetFrontSurface()->GetSurface(),
+            m_surface = world->GetDirectDrawMgr()->WrapAttachedSurface(
+                world->GetPageMgr()->GetFrontPage()->GetSurface(),
                 DDSCAPS_BACKBUFFER
             );
             if (m_surface == NULL) {
@@ -228,9 +228,9 @@ b32 CVirtPage::Resize(i32 w, i32 h, ColorDepth bpp) {
         if (m_id != IDX(DDRAW_PAGE_BACK)) {
             if (systemMemory != 0) {
                 m_surface =
-                    GetWorld()->GetDeviceManager()->CreateOffscreenSurface(w, h, bpp, 0, -1);
+                    GetWorld()->GetDirectDrawMgr()->CreateOffscreenSurface(w, h, bpp, 0, -1);
             } else {
-                m_surface = GetWorld()->GetDeviceManager()->CreateKeyedSurface(w, h, bpp, 0, -1);
+                m_surface = GetWorld()->GetDirectDrawMgr()->CreateKeyedSurface(w, h, bpp, 0, -1);
             }
             if (m_surface == NULL) {
                 return false;

@@ -73,22 +73,22 @@ public:
     i32 GetReacquireArg() const {
         return m_reacquireArg;
     }
-    void SetSampleCount(u32 sampleCount) {
+    void SetBufferBytes(u32 sampleCount) {
         m_sampleCount = sampleCount;
     }
-    u32 GetSampleCount() const {
+    u32 GetBufferBytes() const {
         return m_sampleCount;
     }
-    void SetBaseSampleRate(i32 sampleRate) {
+    void SetBaseBytesPerSecond(i32 sampleRate) {
         m_baseSampleRate = sampleRate;
     }
-    i32 GetBaseSampleRate() const {
+    i32 GetBaseBytesPerSecond() const {
         return m_baseSampleRate;
     }
-    void SetSampleRate(u32 sampleRate) {
+    void SetBytesPerSecond(u32 sampleRate) {
         m_sampleRate = sampleRate;
     }
-    u32 GetSampleRate() const {
+    u32 GetBytesPerSecond() const {
         return m_sampleRate;
     }
     void UpdateDuration();

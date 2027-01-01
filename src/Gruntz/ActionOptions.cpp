@@ -181,7 +181,7 @@ i32 CActionOptions::Draw() {
     LONG sy = m_screenY;
     level->m_mainPlane->WorldToViewport(&sx, &sy);
 
-    CVirtPage* ctx = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+    CVirtPage* ctx = g_gameReg->World()->GetPageMgr()->GetBackPage();
     LevelCoordRect r = g_gameReg->World()->GetLevel()->GetViewportRect();
     m_frame->RenderFrameClipped(ctx, sx, sy, &r, 0);
 

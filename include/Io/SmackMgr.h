@@ -106,18 +106,18 @@ public:
         MoviePumpFlags pumpFlags,
         i32 count
     );
-    i32 RemoveAt(i32 idx);
-    i32 FreeAll();
+    i32 RemoveFromPlaylist(i32 idx);
+    i32 ClearPlaylist();
 
-    void HandleError();
+    void ReleaseDisplay();
     void ResetPalette();
-    void Snapshot(HWND hWnd);
-    i32 BlitRegion(i32 col, i32 row, i32 nCols, i32 nRows);
+    void InitPalette(HWND hWnd);
+    i32 BlitRect(i32 col, i32 row, i32 nCols, i32 nRows);
     i32 Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* origin, RECT* rect);
-    i32 CheckGrid();
+    i32 CreateSourceSurface();
     void UploadPalette();
 
-    i32 InitMode(
+    i32 Init(
         HWND wnd,
         IDirectDraw2* dd2,
         IDirectDrawSurface* primary,
@@ -136,17 +136,16 @@ public:
     ~CSmackMgr();
 
     int CreateVideoWindow(DDModeInfo* mode, u32 coopFlags);
-    void Teardown();
+    void Term();
     i32
-    OpenLo(const char* src, MovieLayout mode, MovieOpenFlags openFlags, POINT* origin, RECT* rect);
-    i32
-    OpenHi(i32 srcHandle, MovieLayout mode, MovieOpenFlags openFlags, POINT* origin, RECT* rect);
-    MoviePlaybackResult Pump(MoviePumpFlags pumpFlags, i32 count);
+    Open(const char* src, MovieLayout mode, MovieOpenFlags openFlags, POINT* origin, RECT* rect);
+    i32 Open(i32 srcHandle, MovieLayout mode, MovieOpenFlags openFlags, POINT* origin, RECT* rect);
+    MoviePlaybackResult Play(MoviePumpFlags pumpFlags, i32 count);
 
-    i32 Advance(IDirectDrawSurface* target, i32 loops);
+    i32 PlayFrame(IDirectDrawSurface* target, i32 loops);
     i32 CloseSmacker();
     MoviePlaybackResult PlayList(i32 loops);
-    i32 Frame();
+    i32 NextFrame();
 
     HWND m_window;
     b32 m_initialized;
@@ -196,7 +195,7 @@ public:
 };
 
 inline CSmackMgr::~CSmackMgr() {
-    Teardown();
+    Term();
 }
 
 #endif // GRUNTZ_CSMACKMGR_H

@@ -329,7 +329,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     }
 
     if (glitter != ICON_GLITTER_NONE) {
-        m_glitterSprite = g_gameReg->World()->ChildGroup()->CreateSprite(
+        m_glitterSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
             0,
             ScreenPos(m_object).m_x,
             ScreenPos(m_object).m_y,
@@ -596,7 +596,7 @@ i32 CInGameIcon::WaitingToRespawn() {
         i32 occupantId = g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY);
         if (occupantId != 0) {
             CDynamic* occupant = NULL;
-            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(occupantId, occupant)
+            if (g_gameReg->World()->GetDynamicMgr()->LookupRegisteredObject(occupantId, occupant)
                 && occupant != NULL) {
                 occupant->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             }
@@ -628,7 +628,7 @@ b32 CInGameIcon::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             if (m_pickupSoundCue != NULL) {
                 strcpy(
                     name,
-                    m_ownerLogicRecord->GetWorld()->SoundRegistry()->FindCueKey(m_pickupSoundCue)
+                    m_ownerLogicRecord->GetWorld()->GetSoundMgr()->FindSoundKey(m_pickupSoundCue)
                 );
             }
             ar->Write(name, SERIAL_NAME_LEN);
@@ -639,7 +639,7 @@ b32 CInGameIcon::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             char name[SERIAL_NAME_LEN];
             ar->Read(name, SERIAL_NAME_LEN);
             if (strlen(name) != 0) {
-                m_pickupSoundCue = m_ownerLogicRecord->GetWorld()->SoundRegistry()->GetSound(name);
+                m_pickupSoundCue = m_ownerLogicRecord->GetWorld()->GetSoundMgr()->GetSound(name);
             } else {
                 m_pickupSoundCue = NULL;
             }
@@ -767,7 +767,7 @@ b32 CInGameText::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 RVA(0x00099b10, 0x36)
 void CInGameIcon::SetPickupSoundCue(const char* soundKey) {
     if (soundKey != NULL) {
-        m_pickupSoundCue = g_gameReg->World()->SoundRegistry()->GetSound(soundKey);
+        m_pickupSoundCue = g_gameReg->World()->GetSoundMgr()->GetSound(soundKey);
     } else {
         m_pickupSoundCue = NULL;
     }

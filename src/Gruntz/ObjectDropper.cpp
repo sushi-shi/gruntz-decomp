@@ -162,7 +162,7 @@ i32 CObjectDropper::Idle() {
             i32 cellFlags =
                 g_gameReg->GetMapMgr()->CellFlagsAt(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX);
             if ((cellFlags & IDX(CELL_FLAG_SPECIAL)) == 0) {
-                g_gameReg->World()->ChildGroup()->CreateSprite(
+                g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                     0,
                     x,
                     y,
@@ -316,7 +316,7 @@ i32 CDroppedObject::Dropping() {
                         default:
                             if (::PtInRect(g_gameReg->GetViewBounds(), x, m_landY)) {
                                 CreateParticlez(
-                                    g_gameReg->World()->ChildGroup(),
+                                    g_gameReg->World()->GetDynamicMgr(),
                                     x,
                                     m_landY,
                                     "LEVEL_DEATHSPLASH",
@@ -332,7 +332,7 @@ i32 CDroppedObject::Dropping() {
         } else {
             if (::PtInRect(g_gameReg->GetViewBounds(), x, m_landY)) {
                 CreateParticlez(
-                    g_gameReg->World()->ChildGroup(),
+                    g_gameReg->World()->GetDynamicMgr(),
                     x,
                     m_landY,
                     "GAME_WATER",
@@ -409,7 +409,7 @@ RVA(0x000c7ab0, 0x67)
 i32 CDroppedObjectShadow::Idle() {
     i32 event = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (event == ANIM_EVENT_EFFECT_FRAME) {
-        g_gameReg->World()->ChildGroup()->CreateSprite(
+        g_gameReg->World()->GetDynamicMgr()->CreateSprite(
             0,
             m_object->m_screenX,
             m_object->m_screenY,

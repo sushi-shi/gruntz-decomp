@@ -74,7 +74,7 @@ b32 CSBI_ImageSet::Draw() {
         SetFrame(image);
         if (image != NULL) {
             image->RenderFrame(
-                g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer(),
+                g_gameReg->World()->GetPageMgr()->GetBackPage(),
                 m_rect.left + image->GetAnchorX(),
                 m_rect.top + image->GetAnchorY(),
                 0

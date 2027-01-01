@@ -87,7 +87,7 @@ public:
 
     i32 PollAll();
     i32 PollJoysticks();
-    i32 ReadAll();
+    i32 PollKeyboardAndMouse();
     i32 ResetJoystickStates();
 
     void FreeDeviceGroups();

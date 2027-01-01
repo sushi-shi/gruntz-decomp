@@ -30,11 +30,11 @@ public:
 
     virtual b32 IsValid() OVERRIDE;
 
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
     virtual b32 Init(i32 w, i32 h, ColorDepth bpp, i32 flags);
 
-    CDDrawFrontSurface* GetFrontSurface() {
+    CDDrawFrontSurface* GetFrontPage() {
         return m_frontSurface;
     }
 
@@ -54,10 +54,10 @@ public:
     b32 CopyBackToOverlay();
     b32 CopyOverlayToBack();
 
-    CVirtPage* GetBackBuffer() const {
+    CVirtPage* GetBackPage() const {
         return m_backBuffer;
     }
-    CVirtPage* GetOverlayBuffer() const {
+    CVirtPage* GetOverlayPage() const {
         return m_overlayBuffer;
     }
 
@@ -70,14 +70,14 @@ class CPage : public CWapObj {
 public:
     RVA(0x00158f30, 0x27)
     CPage(CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags) {
-        Unload();
+        Term();
     }
 
     RVA(0x00158f60, 0x1d)
     virtual b32 IsValid() OVERRIDE {
         return m_width > 0 && CWapObj::IsValid();
     }
-    virtual void Unload() OVERRIDE;
+    virtual void Term() OVERRIDE;
     RVA(0x00158f80, 0x6)
     virtual unsigned long GetType() OVERRIDE {
         return CLASSID_RENDER_SURFACE;
@@ -109,7 +109,7 @@ public:
 
 RVA(0x00158fb0, 0x19)
 inline CPage::~CPage() {
-    Unload();
+    Term();
 }
 
 RVA(0x00158fd0, 0x41)
@@ -146,7 +146,7 @@ inline b32 CPage::Resize(i32 w, i32 h, ColorDepth bpp) {
 }
 
 RVA(0x00159080, 0x8)
-inline void CPage::Unload() {
+inline void CPage::Term() {
     m_width = 0;
 }
 
