@@ -13,13 +13,15 @@ class CWap;
 class CRezMgr;
 class CDDSurface;
 class CRezDir;
-
-class CRezDir;
 class CArchiver;
 class CGruntzMgr;
 class CFaderMgr;
 class CString;
 class CMulti;
+
+GZ_ENUM_CONST_BEGIN(CursorSaveSize)
+    CURSOR_SAVE_SIZE = 64
+GZ_ENUM_CONST_END(CursorSaveSize)
 
 class CState {
 public:
@@ -29,11 +31,11 @@ public:
         CState::Term();
     }
 
-    virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId);
+    virtual b32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId);
 
     virtual void Term();
     RVA(0x0008c490, 0x4)
-    virtual i32 IsValid() {
+    virtual b32 IsValid() {
         return m_ready;
     }
     RVA(0x0008c4b0, 0x6)
@@ -41,94 +43,94 @@ public:
         return GAMESTATE_BASE;
     }
     RVA(0x0008c4d0, 0x6)
-    virtual i32 OnUpdate() {
-        return 1;
+    virtual b32 OnUpdate() {
+        return true;
     }
     RVA(0x0008c4f0, 0x3)
-    virtual i32 OnRebuild() {
-        return 0;
+    virtual b32 OnRebuild() {
+        return false;
     }
-    virtual i32 OnPaint();
+    virtual b32 OnPaint();
 
-    virtual i32 OnRestore();
+    virtual b32 OnRestore();
     RVA(0x0008c510, 0x8)
-    virtual i32 OnEnter(i32 previousState) {
-        return 1;
+    virtual b32 OnEnter(i32 previousState) {
+        return true;
     }
     RVA(0x0008c530, 0x8)
-    virtual i32 OnExit(i32 nextState) {
-        return 1;
+    virtual b32 OnExit(i32 nextState) {
+        return true;
     }
 
     RVA(0x0008c550, 0x5)
-    virtual i32 OnChar(i32 charCode, long keyData) {
-        return 0;
+    virtual b32 OnChar(i32 charCode, long keyData) {
+        return false;
     }
     RVA(0x0008c570, 0x5)
-    virtual i32 OnKeyDown(i32 virtualKey, long keyData) {
-        return 0;
+    virtual b32 OnKeyDown(i32 virtualKey, long keyData) {
+        return false;
     }
     RVA(0x0008c590, 0x5)
-    virtual i32 OnKeyUp(i32 virtualKey, long keyData) {
-        return 0;
+    virtual b32 OnKeyUp(i32 virtualKey, long keyData) {
+        return false;
     }
     RVA(0x0008c5b0, 0x5)
-    virtual i32 OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual b32 OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
+        return false;
     }
     RVA(0x0008c5d0, 0x5)
-    virtual i32 OnLButtonUp(u16 keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual b32 OnLButtonUp(u16 keyFlags, i32 x, i32 y) {
+        return false;
     }
     RVA(0x0008c5f0, 0x5)
-    virtual i32 OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual b32 OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
+        return false;
     }
     RVA(0x0008c610, 0x5)
-    virtual i32 OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual b32 OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
+        return false;
     }
     RVA(0x0008c630, 0x5)
-    virtual i32 OnRButtonUp(u16 keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual b32 OnRButtonUp(u16 keyFlags, i32 x, i32 y) {
+        return false;
     }
     RVA(0x0008c650, 0x5)
-    virtual i32 OnRButtonDblClick(u16 keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual b32 OnRButtonDblClick(u16 keyFlags, i32 x, i32 y) {
+        return false;
     }
 
     RVA(0x0008c670, 0x5)
-    virtual i32 OnMouseMove(u16 keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual b32 OnMouseMove(u16 keyFlags, i32 x, i32 y) {
+        return false;
     }
 
     RVA(0x0008c690, 0x3)
-    virtual i32 OnNextLevel() {
-        return 0;
+    virtual b32 OnNextLevel() {
+        return false;
     }
 
     RVA(0x0008c6b0, 0x3)
-    virtual i32 UnusedStateAction() {
-        return 0;
+    virtual b32 UnusedStateAction() {
+        return false;
     }
 
-    virtual i32 DrawStateText(i32 x, i32 y, char* str, i32 color, i32 bkMode);
+    virtual b32 DrawStateText(i32 x, i32 y, char* str, i32 color, i32 bkMode);
 
     RVA(0x0008c6d0, 0x6)
-    virtual i32 Pause() {
-        return 1;
+    virtual b32 Pause() {
+        return true;
     }
     RVA(0x0008c6f0, 0x6)
-    virtual i32 UnPause() {
-        return 1;
+    virtual b32 UnPause() {
+        return true;
     }
 
-    i32 Save(CArchiver* ar);
-    i32 Load(CArchiver* ar);
+    b32 Save(CArchiver* ar);
+    b32 Load(CArchiver* ar);
 
     void ShadeBackBuffer(i32 brightnessPercent);
 
-    i32 LoadScreen(
+    b32 LoadScreen(
         const char* titleName,
         i32 unused1,
         i32 unused2,
@@ -137,10 +139,10 @@ public:
         b32 useOverlay
     );
 
-    i32 DrawScreenTextImage(const char* name);
-    i32
+    b32 DrawScreenTextImage(const char* name);
+    b32
     DisplayScreen(const char* unusedTitleName, i32 unused1, i32 unused2, i32 unused3, i32 unused4);
-    i32 LoadAndPresentTitlePage(
+    b32 LoadAndPresentTitlePage(
         const char* titleName,
         i32 unused1,
         i32 unused2,
@@ -148,12 +150,19 @@ public:
         i32 unused4
     );
 
-    i32 FadeSineToBuffer(i32 intensityPercent, i32 durationMs, i32 leadMs, b32 useOverlay);
+    b32 FadeSineToBuffer(
+        i32 intensityPercent,
+        unsigned long durationMs,
+        unsigned long leadMs,
+        b32 useOverlay
+    );
 
-    i32 CircleFadeOut(i32 centerX, i32 centerY, unsigned long durationMs, unsigned long leadMs);
-    i32 CircleFadeIn(i32 centerX, i32 centerY, unsigned long durationMs, unsigned long leadMs);
-    i32 FadeSineToBackBuffer(i32 intensityPercent, i32 durationMs, i32 leadMs);
-    i32 FadeSineToBlack(i32 intensityPercent, i32 durationMs, i32 leadMs);
+    b32 CircleFadeOut(i32 centerX, i32 centerY, unsigned long durationMs, unsigned long leadMs);
+    b32 CircleFadeIn(i32 centerX, i32 centerY, unsigned long durationMs, unsigned long leadMs);
+    b32 DissolveFade(i32 intensityPercent, unsigned long durationMs, unsigned long leadMs);
+    b32 DissolveFadeOut(i32 intensityPercent, unsigned long durationMs, unsigned long leadMs);
+
+    b32 LoadPreviewImage(char* imageName, b32 present, i32 unused3, i32 unused4);
 
     void ShadeAndPresentScreen(i32 brightnessPercent);
 
@@ -161,7 +170,10 @@ public:
         return m_world;
     }
     CRezMgr* ResourceArchive() {
-        return static_cast<CRezMgr*>(m_resourceArchive);
+        return m_resourceArchive;
+    }
+    CRezDir* StateResources() {
+        return m_stateResources;
     }
     CGruntzMgr* GetGameManager() {
         return m_mgr;
@@ -169,10 +181,10 @@ public:
     LevelArea GetLevelArea() const {
         return m_levelArea;
     }
-    i32 SetAssetGroupLoaded(
+    b32 SetAssetGroupLoaded(
         const CString& resourceGroup,
-        i32 loadAssets,
-        i32 showLoadingText,
+        b32 loadAssets,
+        b32 showLoadingText,
         class CMulti* multiplayerSession
     );
 
@@ -195,9 +207,6 @@ public:
 
     CRezDir* m_stateResources;
 
-    CRezDir* StateResources() {
-        return m_stateResources;
-    }
     CRezDir* m_gruntResources;
     CRezDir* m_gameResources;
     // @identity-TODO: initialized to zero and round-tripped by HeaderRead/Write;
@@ -225,7 +234,7 @@ public:
     RECT m_cursorSavedRects[2];
     RECT m_cursorScreenRects[2];
 
-    i32 m_cursorSavedSurfaceValid[2];
+    b32 m_cursorSavedSurfaceValid[2];
     i32 m_cursorBufferIndex;
 };
 
@@ -243,8 +252,8 @@ inline CState::CState() {
     m_previousStateId = GAMESTATE_NONE;
     m_cursorSavedSurfaces[0] = NULL;
     m_cursorSavedSurfaces[1] = NULL;
-    SET_RECT_XY_EXTENTS(m_cursorSavedRects[0], 0, 0x40, 0, 0x40);
-    SET_RECT_XY_EXTENTS(m_cursorSavedRects[1], 0, 0x40, 0, 0x40);
+    SET_RECT_XY_EXTENTS(m_cursorSavedRects[0], 0, CURSOR_SAVE_SIZE, 0, CURSOR_SAVE_SIZE);
+    SET_RECT_XY_EXTENTS(m_cursorSavedRects[1], 0, CURSOR_SAVE_SIZE, 0, CURSOR_SAVE_SIZE);
     SET_RECT_XY_EXTENTS(m_cursorScreenRects[0], 0, 0, 0, 0);
     SET_RECT_XY_EXTENTS(m_cursorScreenRects[1], 0, 0, 0, 0);
     m_cursorX = 0;

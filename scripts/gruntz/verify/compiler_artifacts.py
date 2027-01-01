@@ -51,13 +51,10 @@ ZTOOLS_PLACEMENT_DEFINITION_RE = re.compile(
 DTOR_CALL_ALLOW = Counter({
     ("include/ZTools/ZDArray.h", "T"): 1,
     ("include/ZTools/PTree.h", "T"): 1,
-    # Rule exception (docs/todos/rule-exceptions.tsv): CChatMgr::AdvanceMessageTimer.
-    ("src/Gruntz/FontConfig.cpp", "GameTextMessage"): 1,
 })
 
 # Rule exceptions only; each entry has a row in docs/todos/rule-exceptions.tsv.
 ALLOCATION_CALL_ALLOW = Counter({
-    ("src/Gruntz/FontConfig.cpp", "::operator delete("): 1,
 })
 
 LOW_LEVEL_ALLOW = Counter({

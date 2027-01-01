@@ -19,6 +19,11 @@ constants	call:c:@S@CString@F@GetBufferSetLength#I#:argument:1/via:-[1]	arithmet
 constants	call:c:@S@CString@F@SetAt#I#C#:argument:2/via:CXX_STATIC_CAST_EXPR/+[1]	named	done: s_codeOffset
 constants	extent:c:@S@CCheatMgr@FI@m_pendingCode/via:-[0]	count/size	done: char[256]
 constants	extent:c:@S@CCheatMgr@FI@m_pendingCode/via:-[1]	count/size	done: char[256]
+constants	extent:c:@S@CState@FI@m_cursorSavedRects	count/size	one for each page the cursor is drawn on
+constants	extent:c:@S@CState@FI@m_cursorSavedSurfaceValid	count/size	one for each page the cursor is drawn on
+constants	extent:c:@S@CState@FI@m_cursorSavedSurfaces	count/size	one for each page the cursor is drawn on
+constants	extent:c:@S@CState@FI@m_cursorScreenRects	count/size	one for each page the cursor is drawn on
+constants	extent:c:@S@CState@FI@m_versionString	count/size	room for the text
 constants	extent:c:@S@SaveSlot@FI@m_name	count/size	32 characters and the terminator
 constants	extent:c:@S@SaveSlot@FI@m_savePath	count/size	room for the path of Slot<n>.sav
 constants	extent:c:@g_cheatBuild	count/size	done: the array is a string literal now
@@ -50,12 +55,15 @@ constants	extent:c:CustomWorldDialog.cpp@F@LoadCustomWorldSelection#*$@S@HWND__#
 constants	extent:c:CustomWorldDialog.cpp@S@WwdFile@F@ValidateMainBlock#$@S@CString#S@levelName	count/size	a path buffer of 256 characters
 constants	extent:c:SaveGameDialogs.cpp@F@FillGameInfoDialog#*$@S@HWND__#*$@S@CSaveMgr#*$@S@SaveSlot#@title	count/size	room for the title
 constants	extent:c:SaveGameDialogs.cpp@F@SaveGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@name	count/size	32 characters and the terminator, rounded up
+constants	extent:c:State.cpp@S@CState@F@Init#*$@S@CGruntzMgr#I#I#@areaKey	count/size	room for AREA%i
 constants	extent:c:VideoConfig.cpp@F@LoadVideoResolutionConfig#*$@S@HWND__#I#$@E@Resolution#@szCaption	count/size	room for the caption; one array now, in UpdateResCaption
 constants	extent:c:VideoConfig.cpp@F@SaveVideoResolutionConfig#*$@S@HWND__#S0_#I#I#@szCaption	count/size	room for the caption; one array now, in UpdateResCaption
+constants	index:c:@S@CState@FI@m_cursorSavedSurfaces	keep	the page
 constants	index:c:CustomWorldDialog.cpp@F@FillCustomLevelList#*$@S@HWND__#@levelName/via:-[1]	count/size	the length of the extension .WWD
 constants	nodest:CheatMgr.cpp:CheckCode(CString):trivial-function-literal	keep	empties the pending code
 constants	nodest:SaveGameDialogs.cpp:FillGameInfoDialog(HWND, CSaveMgr *, SaveSlot *):trivial-function-literal	keep	ends the title at the extension
 constants	nodest:SaveMgr.cpp:Encode():trivial-function-literal	keep	the three header words nothing reads
+constants	nodest:State.h:CState():trivial-function-literal	keep	ends the empty text
 constants	operand(&):c:@S@CheatEntry@FI@m_nonCheat	enum:CheatEntryFlags	done
 constants	operand(<):c:@S@CString@F@GetLength#1	named	done: s_maxInputLength
 constants	operand(<):c:CustomWorldDialog.cpp@S@WwdFile@F@GetMapBaseName#$@S@CString#S@length	count/size	4 is the length of the extension .WWD, 5 the shortest name with one, 1 a name without it
@@ -110,6 +118,15 @@ constants	value:c:@S@CChatMgr@FI@m_inputElapsedMs	keep	the time starts again
 constants	value:c:@S@CChatMgr@FI@m_messageElapsedMs	keep	the time starts again
 constants	value:c:@S@CChatMgr@FI@m_reserved34	keep	nothing reads it
 constants	value:c:@S@CCheatMgr@FI@m_pendingCodeLength	keep	no characters
+constants	value:c:@S@CGruntPaletteTable@F@BuildToolToyColorTable#*$@S@CRezMgr#	keep	done: tested with !
+constants	value:c:@S@CState@FI@m_cursorX	keep	the corner of the screen
+constants	value:c:@S@CState@FI@m_cursorY	keep	the corner of the screen
+constants	value:c:@S@CState@FI@m_reserved14c	keep	nothing reads it
+constants	value:c:@S@CState@FI@m_reserved38	keep	nothing reads it
+constants	value:c:@S@CState@FI@m_reserved44/via:UNARY_OPERATOR	keep	nothing reads it
+constants	value:c:@S@CState@FI@m_reserved48/via:UNARY_OPERATOR	keep	nothing reads it
+constants	value:c:@S@tagRECT@FI@bottom	keep	coordinates; the 64 of the cursor is CURSOR_SAVE_SIZE now
+constants	value:c:@S@tagRECT@FI@right	keep	coordinates; the 64 of the cursor is CURSOR_SAVE_SIZE now
 constants	value:c:@S@tagSCROLLINFO@FI@nMin	keep	the lowest position
 constants	value:c:@S@tagSCROLLINFO@FI@nPage	named	done: s_scrollPage, which the page up and page down arms of UpdateScrollBar use too
 constants	value:c:@g_caretBlinkOn/via:^=	keep	toggles the caret
@@ -309,6 +326,35 @@ names	field:CCheatMgr::m_pendingCode	keep	says what the member holds
 names	field:CCheatMgr::m_pendingCodeLength	keep	says what the member holds
 names	field:CMultiStartDlg::m_latencyList	keep	the connection settings the host chooses from, a CConMgr
 names	field:CMultiStartDlg::m_mapName	keep	the map the host chose
+names	field:CState::m_cursorBufferIndex	keep	says what the member holds
+names	field:CState::m_cursorSavedRects	keep	says what the member holds
+names	field:CState::m_cursorSavedSurfaceValid	keep	says what the member holds
+names	field:CState::m_cursorSavedSurfaces	keep	says what the member holds
+names	field:CState::m_cursorScreenRects	keep	says what the member holds
+names	field:CState::m_cursorX	keep	says what the member holds
+names	field:CState::m_cursorY	keep	says what the member holds
+names	field:CState::m_faderMgr	keep	says what the member holds
+names	field:CState::m_gameResources	keep	says what the member holds
+names	field:CState::m_gruntResources	keep	says what the member holds
+names	field:CState::m_levelArea	keep	says what the member holds
+names	field:CState::m_levelIndex	keep	says what the member holds
+names	field:CState::m_levelResources	keep	says what the member holds
+names	field:CState::m_mgr	keep	says what the member holds
+names	field:CState::m_ownedSurface0	keep	released by Term, never created in this build
+names	field:CState::m_ownedSurface1	keep	released by Term, never created in this build
+names	field:CState::m_previousStateId	keep	says what the member holds
+names	field:CState::m_ready	keep	says what the member holds
+names	field:CState::m_reserved14c	todo	saved and loaded with the state, no other reader; @identity-TODO
+names	field:CState::m_reserved38	todo	saved and loaded with the state, no other reader; @identity-TODO
+names	field:CState::m_reserved44	todo	saved and loaded with the state, no other reader; @identity-TODO
+names	field:CState::m_reserved48	todo	saved and loaded with the state, no other reader; @identity-TODO
+names	field:CState::m_resourceArchive	keep	says what the member holds
+names	field:CState::m_returningToMenu	keep	says what the member holds
+names	field:CState::m_stateResources	keep	says what the member holds
+names	field:CState::m_statusBarDragOffsetX	keep	says what the member holds
+names	field:CState::m_statusBarDragOffsetY	keep	says what the member holds
+names	field:CState::m_versionString	keep	says what the member holds
+names	field:CState::m_world	keep	says what the member holds
 names	field:CheatEntry::m_commandId	keep	a code's command and its flag; the key NonCheat of the attributes file names the flag
 names	field:CheatEntry::m_nonCheat	rename:CheatEntry::m_flags	done: CheckCode tests its bit 0, CHEAT_ENTRY_NON_CHEAT
 names	field:GameTextMessage::m_colorTint	keep	says what the member holds
@@ -324,6 +370,7 @@ names	file:CheatMgr.h	keep	our name, after its class
 names	file:FontConfig.cpp	todo	rename to ChatMgr: the files hold the class CChatMgr, whose name the jump table proves, and no font configuration; the link order puts the unit between ChatBoxOwner.cpp and CheatMgr.cpp, where ChatMgr stands
 names	file:FontConfig.h	todo	rename to ChatMgr: the files hold the class CChatMgr, whose name the jump table proves, and no font configuration; the link order puts the unit between ChatBoxOwner.cpp and CheatMgr.cpp, where ChatMgr stands
 names	file:SaveSlotCtrlId.h	keep	our name; the control ids of the save and load dialogs, which two units share. Retail had them in resource.h, whose symbols are lost
+names	file:State.h	keep	after its class; the link order puts the unit where State stands
 names	file:VideoConfig.cpp	keep	our name; the original file name is not known
 names	file:VideoConfig.h	keep	our name; the file of Config_AudioDlg, whose original file name begins like the others of its band and is not known
 names	file:Wnd.h	todo	delete: done. It declared nothing and had one include
@@ -482,6 +529,8 @@ names	method:CMultiStartDlg::UpdateButtonColours	proven	jump table: the name fit
 names	method:CMultiStartDlg::UpdateMapControls	keep	fits the jump table as it stands, like 59 of the class's 62 members
 names	method:CMultiStartDlg::UpdateNetControls	keep	fits the jump table as it stands, like 59 of the class's 62 members
 names	method:CMultiStartDlg::UpdatePlayers	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CPlay::SerializeHeader	rename:CState::Archive	cross-file (Play.h, Play.cpp): proven, the function every class has, int Archive(CArchiver*, int, unsigned int, long); fits its slot, and it stands in the object of State.cpp. Compiled with these types and a call CState::Archive(...) in CPlay::Archive it is 100 (99.52 now)
+names	method:CPreviewState::LoadPreviewImage	rename:CState::LoadPreviewImage	done: it stands in State.cpp's object and uses only CState members; the name is ours
 names	method:CSaveMgr::CheckMagic	rename:CSaveMgr::IsCampaignComplete	done: true once the last campaign level is won; unlocks the final movie
 names	method:CSaveMgr::ComputeLevelChecksum	keep	the checksum of the slot's level; no name fits while SaveSlot's is unknown
 names	method:CSaveMgr::CopySlotAt	keep	CopySlot by index; dead code
@@ -489,6 +538,22 @@ names	method:CSaveMgr::CurrentLevel	rename:CSaveMgr::GetCompletedLevel	done: rea
 names	method:CSaveMgr::DeleteSlot	keep	removes the save file and empties the slot; no name fits while SaveSlot's is unknown
 names	method:CSaveMgr::SetMagic	rename:CSaveMgr::SetCampaignComplete	done: the pair of IsCampaignComplete. The lead SetGamePerfect needs private access, and CGruntzMgr calls the function
 names	method:CSaveMgr::TempFileExistsAt	rename:CSaveMgr::SlotFileExistsAt	done with SlotFileExists
+names	method:CState::DrawScreenTextImage	keep	ours: says what it does; no name of several thousand fits with a reason
+names	method:CState::DrawStateText	keep	ours: says what it does; no name of several thousand fits with a reason
+names	method:CState::FadeSineToBackBuffer	rename:CState::DissolveFade	done: proven with DissolveFadeOut
+names	method:CState::FadeSineToBlack	rename:CState::DissolveFadeOut	done: proven. DissolveFadeOut, DissolveFadeIn and DissolveFade fit their three slots (1.26, 0.32, 0.25%) with the signature CircleFadeOut and CircleFadeIn have: int, unsigned long, unsigned long
+names	method:CState::FadeSineToBuffer	rename:CState::DissolveFadeIn	cross-file (19 calls in HelpState, MenuState, CreditsState, LevelPreview, BootyStateActivate, Multi and Play.cpp): proven with DissolveFadeOut; the durations are unsigned long already
+names	method:CState::GetGameManager	keep	ours: an inline accessor, no address in retail
+names	method:CState::GetLevelArea	keep	ours: an inline accessor, no address in retail
+names	method:CState::LoadAndPresentTitlePage	rename:CState::LoadAndDisplayScreen	cross-file (11 calls in Attract, HelpState, CreditsState, Multi and SplashState.cpp): proven. It calls LoadScreen and DisplayScreen, whose names fit, and int LoadAndDisplayScreen(const char*, int, int, int, int) fits its slot (0.55%)
+names	method:CState::OnPaint	proven	jump table: fits in CState and its overrides
+names	method:CState::ResourceArchive	keep	ours: an inline accessor, no address in retail
+names	method:CState::SetAssetGroupLoaded	todo	it loads or unloads the assets of a group; defined in PlayAssetLoad.cpp; no name found
+names	method:CState::ShadeAndPresentScreen	keep	ours: says what it does; no name of several thousand fits with a reason
+names	method:CState::ShadeBackBuffer	keep	ours: says what it does; no name of several thousand fits with a reason
+names	method:CState::StateResources	keep	ours: an inline accessor, no address in retail
+names	method:CState::UnusedStateAction	keep	ours: a virtual that returns 0, no override, no caller. int UpdateMenu() fits its slot, a lead: Claw and Get Medieval carry a menu resource
+names	method:CState::World	keep	ours: an inline accessor, no address in retail
 names	struct:CheatEntry	keep	a code's command and its flag; the key NonCheat of the attributes file names the flag
 names	struct:GameTextMessage	keep	ours: one line of the message list; the destructor refutes the name as the original
 names	typedef:AdvancedOptionsDlgId@AdvancedOptions.cpp	rename:AdvancedDlgId	done: after the procedure Mgr_AdvancedDlg

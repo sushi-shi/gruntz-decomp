@@ -14,7 +14,6 @@ public:
 
     void Cancel();
     void ShowNextPreviewScreen();
-    i32 LoadPreviewImage(char* imageName, i32 present, i32 unused3, i32 unused4);
     virtual void Term() OVERRIDE;
     virtual i32 OnEnter(i32 unused) OVERRIDE;
     virtual i32 OnExit(i32 unused) OVERRIDE;

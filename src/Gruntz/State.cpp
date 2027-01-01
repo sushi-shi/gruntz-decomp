@@ -46,7 +46,7 @@
 #include <string.h>
 
 RVA(0x000f9ea0, 0x21d)
-i32 CState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
+b32 CState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     m_mgr = gameManager;
     m_resourceArchive = gameManager->m_resourceArchive;
     m_world = gameManager->World();
@@ -61,57 +61,57 @@ i32 CState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     sprintf(m_versionString, "Alpha Version, Build %i, Monolith Productions Inc.", g_buildNumber);
     char areaKey[32];
     sprintf(areaKey, "AREA%i", IDX(m_levelArea));
-    CRezDir* levelResources = m_resourceArchive->GetDirFromPath(areaKey);
-    m_levelResources = levelResources;
-    if (levelResources == NULL) {
-        return 0;
+    m_levelResources = m_resourceArchive->GetDirFromPath(areaKey);
+    if (m_levelResources == NULL) {
+        return false;
     }
-    if (m_world->GetImageRegistry()->HasWithPrefix("GAME") == 0) {
+    if (!m_world->GetImageRegistry()->HasWithPrefix("GAME")) {
         CRezDir* imageResources = m_resourceArchive->GetDirFromPath("GAME_IMAGEZ");
         if (imageResources == NULL) {
-            return 0;
+            return false;
         }
         g_resourceInstallActive = true;
         m_world->GetImageRegistry()->LoadImageSetsFromTree(imageResources, "GAME", "_");
         g_resourceInstallActive = false;
     }
-    if (m_world->SoundRegistry()->HasWithPrefix("GAME") == 0) {
+    if (!m_world->SoundRegistry()->HasWithPrefix("GAME")) {
         CRezDir* soundResources = m_resourceArchive->GetDirFromPath("GAME_SOUNDZ");
         if (soundResources == NULL) {
-            return 0;
+            return false;
         }
-        m_world->SoundRegistry()->LoadFromTree(static_cast<CRezDir*>(soundResources), "GAME", "_");
+        m_world->SoundRegistry()->LoadFromTree(soundResources, "GAME", "_");
     }
-    if (m_world->GetAnimationRegistry()->HasWithPrefix("GAME") == 0) {
+    if (!m_world->GetAnimationRegistry()->HasWithPrefix("GAME")) {
         CRezDir* animationResources = m_resourceArchive->GetDirFromPath("GAME_ANIZ");
         if (animationResources == NULL) {
-            return 0;
+            return false;
         }
-        m_world->GetAnimationRegistry()
-            ->LoadFromTree(static_cast<CRezDir*>(animationResources), "GAME", "_");
+        m_world->GetAnimationRegistry()->LoadFromTree(animationResources, "GAME", "_");
     }
 
-    if (m_mgr->GruntPalettes()->BuildToolToyColorTable(m_mgr->m_resourceArchive) == 0) {
-        return 0;
+    if (!m_mgr->GruntPalettes()->BuildToolToyColorTable(m_mgr->m_resourceArchive)) {
+        return false;
     }
     if (m_cursorSavedSurfaces[0] == NULL && m_cursorSavedSurfaces[1] == NULL) {
         CDirectDrawMgr* deviceManager = m_world->GetDeviceManager();
         if (deviceManager == NULL) {
-            return 0;
+            return false;
         }
         m_cursorSavedSurfaces[0] =
-            deviceManager->CreateOffscreenSurface(0x40, 0x40, BPP_RGB_16, 0, -1);
+            deviceManager
+                ->CreateOffscreenSurface(CURSOR_SAVE_SIZE, CURSOR_SAVE_SIZE, BPP_RGB_16, 0, -1);
         if (m_cursorSavedSurfaces[0] == NULL) {
-            return 0;
+            return false;
         }
         m_cursorSavedSurfaces[1] =
-            deviceManager->CreateOffscreenSurface(0x40, 0x40, BPP_RGB_16, 0, -1);
+            deviceManager
+                ->CreateOffscreenSurface(CURSOR_SAVE_SIZE, CURSOR_SAVE_SIZE, BPP_RGB_16, 0, -1);
         if (m_cursorSavedSurfaces[1] == NULL) {
-            return 0;
+            return false;
         }
     }
     m_ready = true;
-    return 1;
+    return true;
 }
 
 RVA(0x000fa150, 0x74)
@@ -351,7 +351,7 @@ b32 CState::DrawStateText(i32 x, i32 y, char* str, i32 color, i32 bkMode) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000fa790, 0x104)
-b32 CState::FadeSineToBackBuffer(i32 intensityPercent, i32 durationMs, i32 leadMs) {
+b32 CState::DissolveFade(i32 intensityPercent, unsigned long durationMs, unsigned long leadMs) {
     CFaderMgr* faderMgr = m_faderMgr;
     if (faderMgr == NULL) {
         return false;
@@ -391,7 +391,12 @@ b32 CState::FadeSineToBackBuffer(i32 intensityPercent, i32 durationMs, i32 leadM
 }
 
 RVA(0x000fa8f0, 0x118)
-b32 CState::FadeSineToBuffer(i32 intensityPercent, i32 durationMs, i32 leadMs, b32 useOverlay) {
+b32 CState::FadeSineToBuffer(
+    i32 intensityPercent,
+    unsigned long durationMs,
+    unsigned long leadMs,
+    b32 useOverlay
+) {
     CFaderMgr* faderMgr = m_faderMgr;
     if (faderMgr == NULL) {
         return false;
@@ -436,7 +441,7 @@ b32 CState::FadeSineToBuffer(i32 intensityPercent, i32 durationMs, i32 leadMs, b
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000faa60, 0xed)
-b32 CState::FadeSineToBlack(i32 intensityPercent, i32 durationMs, i32 leadMs) {
+b32 CState::DissolveFadeOut(i32 intensityPercent, unsigned long durationMs, unsigned long leadMs) {
     CFaderMgr* faderMgr = m_faderMgr;
     if (faderMgr == NULL) {
         return false;
@@ -474,7 +479,7 @@ b32 CState::FadeSineToBlack(i32 intensityPercent, i32 durationMs, i32 leadMs) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000fab90, 0xaa)
-b32 CPreviewState::LoadPreviewImage(char* imageName, b32 present, i32 unused3, i32 unused4) {
+b32 CState::LoadPreviewImage(char* imageName, b32 present, i32 unused3, i32 unused4) {
     if (m_world == NULL) {
         return false;
     }
