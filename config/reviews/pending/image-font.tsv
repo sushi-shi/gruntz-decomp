@@ -260,6 +260,20 @@ names	file:BitArray.cpp	todo	move to src/ZTools: one object of the zTools librar
 names	file:BitArrayStream.cpp	todo	move to src/ZTools: one object of the zTools library, zBitSet's two stream operators; the library's own file name is unknown (proposals)
 names	file:DebugTiming.cpp	todo	move to src/Wap32: the object arrives inside the span of the archive that holds GameWnd and GameApp (config/link_archives.tsv, anon07); the file name is ours (proposals)
 names	function:DebugTrace@DebugTiming.cpp	keep	formats and passes the text to OutputDebugString; no caller in retail, no name in any build, library object without a jump
+names	file:CryptMgr/StdAfx.h	keep	the prelude of the CryptMgr library, which had none of its own: as Lith/StdAfx.h
+names	enumerator:FEC_EVEN_NAME_SHIFT	keep	added to the bytes of a file name at even positions
+names	enumerator:FEC_ODD_NAME_SHIFT	keep	added to the bytes of a file name at odd positions
+names	field:PcxHeader::filler	proven	DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+names	field:PcxHeader::xDPI	proven	DIB_PCXHDR and REZ_PCXHDR
+names	field:PcxHeader::yDPI	proven	DIB_PCXHDR and REZ_PCXHDR
+names	field:PcxHeader::xScreenSize	proven	DIB_PCXHDR and REZ_PCXHDR
+names	field:PcxHeader::yScreenSize	proven	DIB_PCXHDR and REZ_PCXHDR
+names	enumerator:CLIP_VERTEX_CAPACITY	keep	vertices that one clip buffer holds
+names	enumerator:RASTER_CLIP_NONE	keep	given for the sides: clip to the destination surface
+names	enumerator:RASTER_ROW_COUNT	keep	rows that one edge table holds
+names	function:RestoreSurface@CImage.cpp	keep	an inline call that Reload's bytes need; belongs to CDDSurface (proposals)
+names	global:s_half@ImagePolyClip.cpp	todo	a pooled literal; see the proposals
+names	global:s_negativePi@ImagePolyClip.cpp	todo	a pooled literal; see the proposals
 constants	unparsed:BlowfishPi.h	keep	the digits of pi of Blowfish's initial tables; they stand in blowfish.cpp now
 constants	return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[0]//[0]/*[1]/-[0]	arithmetic	8-bit weights: cover and 255 - cover over 256
 constants	return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[0]//[1]	arithmetic	8-bit weights: cover and 255 - cover over 256
@@ -551,3 +565,48 @@ constants	call:c:@S@istream@F@ipfx#I#:argument:1	keep	ipfx(0), the formatted-inp
 constants	value:c:BitArrayStream.cpp@F@operator<<#&$@S@ostream#&1$@S@zBitSet#@first	keep	boolean, b32 true/false now
 constants	value:c:BitArrayStream.cpp@F@operator>>#&$@S@istream#&$@S@zBitSet#@bit/via:UNARY_OPERATOR	keep	-1 stays when no number could be read
 constants	extent:c:DebugTiming.cpp@F@DebugTrace#*1C.#@buf	count/size	text buffer
+constants	preprocessor:blowfishinternals.h	keep	surviving blowfish.cpp, word for word
+constants	unparsed:blowfishinternals.h	keep	surviving blowfish.cpp, word for word
+constants	value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte0	keep	surviving blowfish.cpp, word for word
+constants	value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte1	keep	surviving blowfish.cpp, word for word
+constants	value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte2	keep	surviving blowfish.cpp, word for word
+constants	value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte3	keep	surviving blowfish.cpp, word for word
+constants	extent:c:@S@PcxHeader@FI@filler	count/size	fills the PCX header up to 128 bytes, as in DIB_PCXHDR
+constants	initializer:c:Blowfish.cpp@bf_P	keep	the digits of pi of Blowfish's initial tables
+constants	initializer:c:Blowfish.cpp@bf_P_Orig	keep	the digits of pi of Blowfish's initial tables
+constants	initializer:c:Blowfish.cpp@bf_S	keep	the digits of pi of Blowfish's initial tables
+constants	initializer:c:Blowfish.cpp@bf_S_Orig	keep	the digits of pi of Blowfish's initial tables
+constants	nodest:Blowfish.cpp:InitializeBlowfish(unsigned char *, short):trivial-function-literal	keep	surviving blowfish.cpp, word for word
+constants	call:c:@S@CDWordArray@F@operator[]#I#:argument:2/via:-[1]	arithmetic	the entry before, and files counted from 1
+constants	extent:c:FecCrypt.cpp@S@CFecMgr@F@ReadArchive#*1C#@buf	count/size	text buffer
+constants	nodest:Font.cpp:DrawGlyphRun(CString, CDDSurface *, CRect, i32, i32, b32):trivial-function-literal	keep	a glyph byte of 0 is not drawn
+constants	value:c:Font.cpp@S@FontRenderer@F@MeasureText#$@S@CString#@extent	count/size	an empty size
+constants	nodest:FileImage.cpp:DecodePcxData(CDirectDrawMgr *, void *, i32, i32, u32):arithmetic	arithmetic	a PID is a multiple of four pixels wide
+constants	nodest:FileImage.cpp:DecodePcxData(CDirectDrawMgr *, void *, i32, i32, u32):trivial-function-literal	arithmetic	no remainder
+constants	nodest:FileImage.cpp:DecodePid(CDirectDrawMgr *, void *, u32, u32):arithmetic	arithmetic	a PID is a multiple of four pixels wide
+constants	nodest:FileImage.cpp:DecodePid(CDirectDrawMgr *, void *, u32, u32):trivial-function-literal	arithmetic	no remainder
+constants	value:c:@S@tagBITMAPFILEHEADER@FI@bfSize/via:+[1]/*[1]	count/size	three bytes a pixel
+constants	value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@line/via:*[1]	count/size	three bytes a pixel
+constants	index:c:ImagePolyClip.cpp@s_clipEven	count/size	the four corners of a quad
+constants	index:c:ImagePolyClip.cpp@s_clipEven/via:-[1]	arithmetic	the last vertex stands before the first
+constants	index:c:ImagePolyClip.cpp@s_clipOdd/via:-[1]	arithmetic	the last vertex stands before the first
+constants	nodest:ImagePolyClip.cpp:DrawTexturedPolygon(ClipVtx *, i32, CDDSurface *, CDDSurface *, b32, i32):trivial-function-literal	arithmetic	the row before the first, an empty range
+constants	nodest:ImagePolyClip.cpp:ImageRotateBlit(i32, i32, i32 *, CDDSurface *, CDDSurface *, float, float, b32, i32):trivial-function-literal	count/size	last pixel against size
+constants	operand(<):c:ImagePolyClip.cpp@F@DrawTexturedPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@shift	count/size	bits of an int
+constants	operand(<):c:ImagePolyClip.cpp@F@IsPowerOf2#I#@i	count/size	bits of an int
+constants	value:c:ImagePolyClip.cpp@F@DrawTexturedPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@minY/via:+[1]	arithmetic	past the last row: an empty range
+constants	value:c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@minY/via:+[1]	arithmetic	past the last row: an empty range
+constants	value:c:ImagePolyClip.cpp@F@IsPowerOf2#I#@bits	count/size	exactly one bit is set
+constants	value:c:ImagePolyClip.cpp@s_clipCount	count/size	zero before use
+constants	value:c:ImagePolyClip.cpp@s_texColorKey	keep	a colour key of 0 has its own loop
+constants	value:c:ImagePolyClip.cpp@s_texU	keep	zero before use
+constants	value:c:ImagePolyClip.cpp@s_texUStep	keep	zero before use
+constants	value:c:ImagePolyClip.cpp@s_texV	keep	zero before use
+constants	value:c:ImagePolyClip.cpp@s_texVMask	keep	zero before use
+constants	value:c:ImagePolyClip.cpp@s_texVMask/via:<<[0]/<<[0]/-[1]	arithmetic	width - 1, the mask of a power of two
+constants	value:c:ImagePolyClip.cpp@s_texVStep	keep	zero before use
+constants	value:c:BitArray.cpp@S@zBitSet@F@operator+=#&1$@S@zBitSet#@nwords/via:>>[0]/+[1]	arithmetic	(max + 1) >> 5 is the retail expression
+constants	call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:7/via:UNARY_OPERATOR	named	RASTER_CLIP_NONE in ImagePolyClip.cpp; DIRSURF.cpp still passes -1 (proposals)
+constants	call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:8/via:UNARY_OPERATOR	named	RASTER_CLIP_NONE in ImagePolyClip.cpp; DIRSURF.cpp still passes -1 (proposals)
+constants	call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:9/via:UNARY_OPERATOR	named	RASTER_CLIP_NONE in ImagePolyClip.cpp; DIRSURF.cpp still passes -1 (proposals)
+constants	call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:10/via:UNARY_OPERATOR	named	RASTER_CLIP_NONE in ImagePolyClip.cpp; DIRSURF.cpp still passes -1 (proposals)

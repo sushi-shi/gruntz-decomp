@@ -4,3 +4,5 @@ rva	unit	function	lost_max	cur	cause
 0x154750	cimage	?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	99.9809	99.8851	the same renames; same statements as before
 0x145e30	imagepolyclip	?PolyIsConvexCW@@YAHPAUClipVtx@@H@Z	98.1982	93.3153	renames and file statics in front of it: the unchanged text scores 93.05 there. Its locals, declared in reverse order to steer the x87 schedule, are plain initialised locals now (93.32 before and after the renames)
 0x17a460	font	?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDDSurface@@VCRect@@HHH@Z	100.0000	99.4530	same score as before the edit (an unedited dip on main); only its booleans were respelled
+0x1538c0	cimage	?BlitMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	99.9146	the renames in front of it; its own text changed only in the macro's rectangle type (RECT either way). It was an unedited dip at 99.85 on main
+0x153b20	cimage	?BlitMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	99.9517	the renames in front of it; its own text changed only in the macro's rectangle type (RECT either way). It was an unedited dip at 99.89 on main
