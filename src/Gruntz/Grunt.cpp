@@ -2387,83 +2387,66 @@ RVA(0x00051c00, 0xd20)
 b32 CGrunt::StepCompassMove() {
     Coord tile = LastTilePx();
     CGruntzMapMgr* map = g_gameReg->GetMapMgr();
-    i32 lastTileX = tile.m_x >> TILE_SHIFT_PX;
-    i32 lastTileY = tile.m_y >> TILE_SHIFT_PX;
+    Coord lastTile = ScreenTile(tile);
     b32 found = false;
     Coord next;
     CDirection facing;
 
-    if (map->CellFlagsAt(lastTileX, lastTileY) & IDX(CELL_FLAG_ARROW)) {
+    if (map->CellFlagsAt(lastTile.m_x, lastTile.m_y) & IDX(CELL_FLAG_ARROW)) {
 
-        switch (map->CellTypeAt(lastTileX, lastTileY)) {
+        switch (map->CellTypeAt(lastTile.m_x, lastTile.m_y)) {
             case TILEKIND_ARROW_UP_A:
             case TILEKIND_ARROW_UP_B:
-                tile.m_y -= TILE_SIZE_PX;
-                next = tile;
+                next = Coord(tile.m_x, tile.m_y - TILE_SIZE_PX);
                 facing = N;
                 break;
             case TILEKIND_ARROW_RIGHT_A:
             case TILEKIND_ARROW_RIGHT_B:
-                tile.m_x += TILE_SIZE_PX;
-                next = tile;
+                next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y);
                 facing = E;
                 break;
             case TILEKIND_ARROW_DOWN_A:
             case TILEKIND_ARROW_DOWN_B:
-                tile.m_y += TILE_SIZE_PX;
-                next = tile;
+                next = Coord(tile.m_x, tile.m_y + TILE_SIZE_PX);
                 facing = S;
                 break;
             case TILEKIND_ARROW_LEFT_A:
             case TILEKIND_ARROW_LEFT_B:
-                tile.m_x -= TILE_SIZE_PX;
-                next = tile;
+                next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y);
                 facing = W;
                 break;
             case TILEKIND_ARROW_CURRENT:
                 switch (m_facing.m_direction) {
                     case DIR_NORTH:
-                        tile.m_y -= TILE_SIZE_PX;
-                        next = tile;
+                        next = Coord(tile.m_x, tile.m_y - TILE_SIZE_PX);
                         facing = N;
                         break;
                     case DIR_EAST:
-                        tile.m_x += TILE_SIZE_PX;
-                        next = tile;
+                        next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y);
                         facing = E;
                         break;
                     case DIR_SOUTH:
-                        tile.m_y += TILE_SIZE_PX;
-                        next = tile;
+                        next = Coord(tile.m_x, tile.m_y + TILE_SIZE_PX);
                         facing = S;
                         break;
                     case DIR_WEST:
-                        tile.m_x -= TILE_SIZE_PX;
-                        next = tile;
+                        next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y);
                         facing = W;
                         break;
                     case DIR_NORTHEAST:
-                        tile.m_x += TILE_SIZE_PX;
-                        tile.m_y -= TILE_SIZE_PX;
-                        next = tile;
+                        next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
                         facing = NE;
                         break;
                     case DIR_SOUTHEAST:
-                        tile.m_x += TILE_SIZE_PX;
-                        tile.m_y += TILE_SIZE_PX;
-                        next = tile;
+                        next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
                         facing = SE;
                         break;
                     case DIR_SOUTHWEST:
-                        tile.m_x -= TILE_SIZE_PX;
-                        tile.m_y += TILE_SIZE_PX;
-                        next = tile;
+                        next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
                         facing = SW;
                         break;
                     case DIR_NORTHWEST:
-                        tile.m_x -= TILE_SIZE_PX;
-                        tile.m_y -= TILE_SIZE_PX;
-                        next = tile;
+                        next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
                         facing = NW;
                         break;
                     default:
@@ -2475,12 +2458,11 @@ b32 CGrunt::StepCompassMove() {
                 next = tile;
                 break;
         }
-        i32 nextTileX = next.m_x >> TILE_SHIFT_PX;
-        i32 nextTileY = next.m_y >> TILE_SHIFT_PX;
-        i32 flags = map->CellFlagsAt(nextTileX, nextTileY);
+        Coord nextTile = ScreenTile(next);
+        i32 flags = map->CellFlagsAt(nextTile.m_x, nextTile.m_y);
         if ((flags & BRICKZ_CELL_OCCUPIED) && !(flags & IDX(CELL_FLAG_ARROW))) {
 
-            i32 occupant = map->OccupantAt(nextTileX, nextTileY);
+            i32 occupant = map->OccupantAt(nextTile.m_x, nextTile.m_y);
             m_triggerMgr->RemoveGrunt(
                 GruntIdentity::UnpackPlayerIndex(occupant),
                 GruntIdentity::UnpackUnitIndex(occupant),
@@ -2511,35 +2493,35 @@ b32 CGrunt::StepCompassMove() {
             if (m_toyTileIndex < toyTiles) {
                 switch (m_facing.m_direction) {
                     case DIR_NORTH:
-                        next.Set(tile.m_x, tile.m_y - TILE_SIZE_PX);
+                        next = Coord(tile.m_x, tile.m_y - TILE_SIZE_PX);
                         facing = N;
                         break;
                     case DIR_NORTHEAST:
-                        next.Set(tile.m_x + TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
+                        next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
                         facing = NE;
                         break;
                     case DIR_EAST:
-                        next.Set(tile.m_x + TILE_SIZE_PX, tile.m_y);
+                        next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y);
                         facing = E;
                         break;
                     case DIR_SOUTHEAST:
-                        next.Set(tile.m_x + TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
+                        next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
                         facing = SE;
                         break;
                     case DIR_SOUTH:
-                        next.Set(tile.m_x, tile.m_y + TILE_SIZE_PX);
+                        next = Coord(tile.m_x, tile.m_y + TILE_SIZE_PX);
                         facing = S;
                         break;
                     case DIR_SOUTHWEST:
-                        next.Set(tile.m_x - TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
+                        next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
                         facing = SW;
                         break;
                     case DIR_WEST:
-                        next.Set(tile.m_x - TILE_SIZE_PX, tile.m_y);
+                        next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y);
                         facing = W;
                         break;
                     case DIR_NORTHWEST:
-                        next.Set(tile.m_x - TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
+                        next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
                         facing = NW;
                         break;
                     default:
@@ -2550,8 +2532,8 @@ b32 CGrunt::StepCompassMove() {
                 CMapMgr* mapMgr = g_gameReg->GetMapMgr();
                 i32 blockedMask = m_arrivalFlags | BRICKZ_CELL_OCCUPIED;
                 if (mapMgr->CanStepBetween(
-                        lastTileX,
-                        lastTileY,
+                        lastTile.m_x,
+                        lastTile.m_y,
                         targetCell.m_x,
                         targetCell.m_y,
                         blockedMask,
@@ -2584,35 +2566,35 @@ b32 CGrunt::StepCompassMove() {
                 i32 direction = directions.GetAt(index);
                 switch (static_cast<GruntDirection>(direction)) {
                     case DIR_NORTH:
-                        next.Set(tile.m_x, tile.m_y - TILE_SIZE_PX);
+                        next = Coord(tile.m_x, tile.m_y - TILE_SIZE_PX);
                         facing = N;
                         break;
                     case DIR_NORTHEAST:
-                        next.Set(tile.m_x + TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
+                        next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
                         facing = NE;
                         break;
                     case DIR_EAST:
-                        next.Set(tile.m_x + TILE_SIZE_PX, tile.m_y);
+                        next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y);
                         facing = E;
                         break;
                     case DIR_SOUTHEAST:
-                        next.Set(tile.m_x + TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
+                        next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
                         facing = SE;
                         break;
                     case DIR_SOUTH:
-                        next.Set(tile.m_x, tile.m_y + TILE_SIZE_PX);
+                        next = Coord(tile.m_x, tile.m_y + TILE_SIZE_PX);
                         facing = S;
                         break;
                     case DIR_SOUTHWEST:
-                        next.Set(tile.m_x - TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
+                        next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
                         facing = SW;
                         break;
                     case DIR_WEST:
-                        next.Set(tile.m_x - TILE_SIZE_PX, tile.m_y);
+                        next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y);
                         facing = W;
                         break;
                     case DIR_NORTHWEST:
-                        next.Set(tile.m_x - TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
+                        next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
                         facing = NW;
                         break;
                 }
@@ -2620,8 +2602,8 @@ b32 CGrunt::StepCompassMove() {
                 CMapMgr* mapMgr = g_gameReg->GetMapMgr();
                 i32 blockedMask = m_arrivalFlags | BRICKZ_CELL_OCCUPIED;
                 if (mapMgr->CanStepBetween(
-                        lastTileX,
-                        lastTileY,
+                        lastTile.m_x,
+                        lastTile.m_y,
                         targetCell.m_x,
                         targetCell.m_y,
                         blockedMask,
@@ -2662,28 +2644,28 @@ b32 CGrunt::ClaimSwitchTile() {
     Coord next;
     switch (m_facing.m_direction) {
         case DIR_NORTH:
-            next.Set(tile.m_x, tile.m_y - TILE_SIZE_PX);
+            next = Coord(tile.m_x, tile.m_y - TILE_SIZE_PX);
             break;
         case DIR_NORTHEAST:
-            next.Set(tile.m_x + TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
+            next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
             break;
         case DIR_EAST:
-            next.Set(tile.m_x + TILE_SIZE_PX, tile.m_y);
+            next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y);
             break;
         case DIR_SOUTHEAST:
-            next.Set(tile.m_x + TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
+            next = Coord(tile.m_x + TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
             break;
         case DIR_SOUTH:
-            next.Set(tile.m_x, tile.m_y + TILE_SIZE_PX);
+            next = Coord(tile.m_x, tile.m_y + TILE_SIZE_PX);
             break;
         case DIR_SOUTHWEST:
-            next.Set(tile.m_x - TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
+            next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y + TILE_SIZE_PX);
             break;
         case DIR_WEST:
-            next.Set(tile.m_x - TILE_SIZE_PX, tile.m_y);
+            next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y);
             break;
         case DIR_NORTHWEST:
-            next.Set(tile.m_x - TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
+            next = Coord(tile.m_x - TILE_SIZE_PX, tile.m_y - TILE_SIZE_PX);
             break;
     }
 
