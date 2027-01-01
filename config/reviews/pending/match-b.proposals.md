@@ -41,3 +41,52 @@ Lane C has `Coord GetScreenPos()` and `GetScreenTile()` in work. Measured with t
 form here: `UpdateGooberz` 95.66 to 96.81, `UpdateTimeBombz` stays at 93.17. A tile
 costs 52 then and 58 now; the bomb step wants 46, so that the first `CRect` inside
 the first `Clip` gets its 60.
+
+## What a constructed point explains
+
+`next = Coord(x, y - TILE_SIZE_PX)` adds -32, `Set` and the steps in place subtract 32.
+It settled `ClaimSwitchTile`, `StepCompassMove` and the knock-back of
+`ApplyCombatHitEffects`, where its 18 calls also supply the inline sites that were
+missing behind `GAME_CONVERSIONHIT`: no further accessor is wanted in the 41 sound
+lines. `ProcessGruntzCommand` (28 short) and `OnKeyDown` (16 short) have the same
+shape and are worth the same test.
+
+An act compared by name (`GetAnimationActName() == "O"`) leaves twice the share to
+its `operator[]` that `IsAnimationAct("O")` does; both exist, and the budget tells
+which stands where.
+
+## Open, and why
+
+- `HandleCombatContact`, `UpdateArrival`: the unit index of `UnitAt(m_arrivalCell...)`
+  is a variable with a register of its own in one and a scratch value in the other,
+  each time the reverse of ours from the same line. Compiler state.
+- `Freeze`, `Enter`, `SetMoving`, `FinishActiveAction`: the width in `CellFlagsAt` is
+  compared from memory in retail and loaded first here; ten spellings of the tile are
+  the same or worse.
+- `SetFreeze` (one register pair), `GruntInRadius` (four shifts), `AttackGrunt` and
+  `BeginAttack` (one store, one load out of order), `SetAttack` (two equal arms merged
+  in retail), `SetCarriedToy` and `GiveItem` (the switch calls behind the position
+  test), `UpdateObjectGuard` (one reload): bounded.
+- `Init`: retail's frame has 8 bytes more that nothing uses, one unnamed point, and
+  the constant 1 in a register for the last call and the returns. Seventeen forms
+  tried.
+- `SetUsingItem`: 96.81 without `pose = GRUNT_ITEM1` in the second arm, but retail
+  has that store, so it stays at 96.30.
+- `StepGruntMovement`, `MoveTo`: not solved. In the first retail spills the column of
+  the direction and keeps the row in a register, ours the other way round.
+- `PathScan`, `Move`, `RectSegProbe`, `UpdateSmartChaser`, `UpdateToolThief`,
+  `StepHitAndRunnerBehavior`, `UpdateBrickz`, `CMotionMgr::Step`: looked at, calls
+  agree, nothing applied.
+
+## Tool
+
+`fp_pool_rows` (`scripts/gruntz/delink/data_manifest.py`) names pooled floats by
+pairing a function's absolute relocations with retail's, and clips ours at retail's
+length. A candidate that is longer loses the end of its switch tables and the build
+stops with UNPROVISIONED. `ApplyCombatHitEffects` carries five `DATA_COMPGEN` pins for
+that reason; they can go when it is no longer than retail or the clip is the
+candidate's own end.
+
+## Rule exceptions to add
+
+- `0x0597a0`: the five pins above.
