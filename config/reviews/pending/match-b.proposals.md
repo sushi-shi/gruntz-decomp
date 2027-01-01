@@ -61,22 +61,25 @@ which stands where.
   is a variable with a register of its own in one and a scratch value in the other,
   each time the reverse of ours from the same line. Compiler state.
 - `Freeze`, `Enter`, `SetMoving`, `FinishActiveAction`: the width in `CellFlagsAt` is
-  compared from memory in retail and loaded first here; ten spellings of the tile are
+  compared from memory in retail and loaded first here; eleven spellings of the tile are
   the same or worse.
 - `SetFreeze` (one register pair), `GruntInRadius` (four shifts), `AttackGrunt` and
   `BeginAttack` (one store, one load out of order), `SetAttack` (two equal arms merged
   in retail), `SetCarriedToy` and `GiveItem` (the switch calls behind the position
   test), `UpdateObjectGuard` (one reload): bounded.
 - `Init`: retail's frame has 8 bytes more that nothing uses, one unnamed point, and
-  the constant 1 in a register for the last call and the returns. Seventeen forms
+  the constant 1 in a register for the last call and the returns. Sixteen forms
   tried.
 - `SetUsingItem`: 96.81 without `pose = GRUNT_ITEM1` in the second arm, but retail
   has that store, so it stays at 96.30.
-- `StepGruntMovement`, `MoveTo`: not solved. In the first retail spills the column of
-  the direction and keeps the row in a register, ours the other way round.
-- `PathScan`, `Move`, `RectSegProbe`, `UpdateSmartChaser`, `UpdateToolThief`,
-  `StepHitAndRunnerBehavior`, `UpdateBrickz`, `CMotionMgr::Step`: looked at, calls
-  agree, nothing applied.
+- `StepGruntMovement`: not solved. Retail spills the column of the direction and keeps
+  the row in a register, ours the other way round.
+- `Move`, `RectSegProbe`: the differences were read and the forms tried are worse.
+- `UpdateSmartChaser`, `UpdateToolThief`, `StepHitAndRunnerBehavior`, `UpdateBrickz`:
+  only the list of differences was read (registers, stack slots, load order; one
+  extra block in the first). Nothing was tried.
+- `MoveTo`: only the constructed point was tried. `PathScan` and `CMotionMgr::Step`
+  were not worked on.
 
 ## Tool
 
