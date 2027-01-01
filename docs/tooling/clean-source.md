@@ -69,16 +69,15 @@ pins; game data is supplied locally and stays outside the export.
 Every clone of one export builds the same `build/GRUNTZ.EXE`, wherever it is
 and whenever it runs: the compiler sees the project as drive `G:` of its own
 prefix, with its clock standing still. Both reach the objects otherwise. cl 5.0
-orders some COMDATs (vtables, RTTI records, inline functions) by the addresses
+orders some COMDATs (RTTI records, the thunks of vtables) by the addresses
 of its own allocations, which the length of the source's path moves, and the
 name of an unnamed namespace holds the path and the time of the compile.
 
-Macros, labels and comments move those addresses too. So the objects of the
-cleaned source hold what the reconstruction's objects hold, and in some units
-the COMDATs stand in another order; the image then differs from
-`GRUNTZ.candidate.EXE` in jump-table slots, addresses and RTTI order. For the
-same reason `gruntz link` itself gives another image in a checkout with a path
-of another length.
+So do the macros that the clean source does without
+([what moves them](../vc5/comdat-order.md)). The objects of the cleaned source
+therefore hold what the reconstruction's objects hold, and in some units the
+COMDATs stand in another order; the image then differs from
+`GRUNTZ.candidate.EXE` in jump-table slots, addresses and RTTI order.
 
 `--verify` therefore checks the two halves, in the project's own Nix shell:
 

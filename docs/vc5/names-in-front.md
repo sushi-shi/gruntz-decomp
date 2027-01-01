@@ -154,7 +154,7 @@ the count and stay below 100, and 23 do not change with it.
 - **Private names.** `$L` labels and `$S` statics carry the key, so a told
   count renumbers them. They are static symbols and reach no linked image; the
   comparison rewrites them on both sides.
-- **The order of some COMDATs.** The vector deleting destructor thunks at the
+- **The order of some COMDATs** ([the rule](comdat-order.md)). The vector deleting destructor thunks at the
   end of `butemgr`'s object stand in another order with 105 names more than
   with 0. Real declarations move such an order more often, since they also
   take memory: seven typedefs in front of `visualandmarkerlogic` exchange the
@@ -176,4 +176,5 @@ the same by name, bytes and relocations, and thunks or RTTI records stand in
 another order, which the typedefs moved.
 
 The path of the source is part of the comparison: the same source compiled
-from a path of another length can order those thunks differently too.
+from a path of another length can order those thunks differently too
+([why](comdat-order.md)).

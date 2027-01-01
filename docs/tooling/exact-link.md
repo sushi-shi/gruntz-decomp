@@ -44,7 +44,7 @@ in a copy only the object's own tables change:
 | `thunk` | the slot of a function in the jump table | the symbol gets letters behind its name that hash into retail's slot, in every object that defines or mentions it | the original name (or retail's number of external symbols) |
 | `bss` `bucket` | where an uninitialised variable stands in its object | the offset of its symbol in `.bss` | the original name; for a guard byte, the number of declarations in front |
 | `bss` `room` | how much storage lies between it and the next one | the offsets behind it and the length of the section | the unused statics of the original |
-| `order` | where a block of sections stands: inline members, deleting destructors, type records | the order of the section headers | the place where the compiler first needs them: headers, class order, precompiled header |
+| `order` | where a block of sections stands: inline members, deleting destructors, type records | the order of the section headers | for a function, the place of its body and of what first needs it: headers, class order, precompiled header; for a type record, the original declarations in front of its class ([the rule](../vc5/comdat-order.md)) |
 
 No contents of a section and no relocation record changes. `gruntz.exact.apply`
 compares both before and after and refuses a copy in which they differ. The

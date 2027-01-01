@@ -221,6 +221,28 @@ driver noise and can return a non-cl exit code. Objects are written **with the
 COFF timestamp stabilised and only if the content changed**, which is what makes
 `gruntz match`'s "which units moved?" question answerable by hash.
 
+**An object is a function of the source.** Three things of the compile's
+surroundings reach the bytes, and the bridge holds each of them still:
+
+- the paths: cl orders type records and thunks by addresses that the length of
+  every file name moves ([the rule](../vc5/comdat-order.md)), and writes the
+  source's path into the object. The checkout is drive `G:` of its own prefix
+  ([worktrees](worktrees.md#what-a-new-worktree-holds));
+- the clock: the name of an unnamed namespace holds the second of the compile.
+  Every cl runs with the clock at retail's link second
+  (`gruntz.tool.cl.CLOCK`), by the `libfaketime` of `$GRUNTZ_FAKETIME_LIB`.
+  `gruntz.tool.wine.boot` lets a program with a running clock start the
+  prefix's session first, because Wine's services never start under a clock
+  that stands;
+- the directory of the temporary files: cl notes the path of one of them, and
+  by default it holds the user's name. Every cl is started with `TMP` at
+  `C:\windows\temp`. Wine takes that variable from the registry and not from
+  its own environment, so cl's line goes through `cmd /c`.
+
+The exported project compiles through the same bridge. Only `gruntz match
+--try` compiles a file under another path. It is scored function by function,
+which no order changes.
+
 The edge driver, `gruntz.graph.cc`, first digests everything the object is made
 from (`gruntz.graph.inputs`) and takes the object from
 [the store](worktrees.md#the-store) when any worktree has compiled the same

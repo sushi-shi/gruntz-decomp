@@ -37,10 +37,10 @@ checkout that receives it.
   with the same bytes for everybody.
 - **Drive `G:` is the checkout.** cl writes its source's path into the object
   and orders some symbols and sections by addresses that move with the length
-  of that path. With `G:\src\Gruntz\Play.cpp` in every worktree, every worktree
-  gets the same object, byte for byte. Three units are the exception
-  (`fadersine`, `soundfontpath`, `wwdfactoryobject`): cl puts the time into the
-  name of a function-local static there.
+  of that path ([the rule](../vc5/comdat-order.md)). With
+  `G:\src\Gruntz\Play.cpp` in every worktree, every worktree gets the same
+  object, byte for byte, whenever it compiles: cl's clock stands still, too
+  ([the compiler bridge](build-system.md#the-cl-rule-the-wine-compiler-bridge)).
 - **Objects and claim fragments come from the store** (next section), so a tree
   that differs from `main` in ten files compiles what those ten files reach.
 

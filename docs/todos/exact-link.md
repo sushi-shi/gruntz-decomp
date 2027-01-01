@@ -152,9 +152,11 @@ an MFC application with `/Yu"stdafx.h"`, both with
   - Retail has the deleting destructor, with the inline virtuals of the
     class, directly in front of a destructor the unit defines: two different
     things, both under the precompiled headers above.
-  - RTTI records follow a table walk that changes with the declarations in
-    front of it: `serialobjectfactory` (254 records), `statusbarmgr`,
-    `dialogs`.
+  - RTTI records stand in the order of the compiler's own addresses modulo
+    16 KB, which every name declared in front of a class moves
+    ([the rule](../vc5/comdat-order.md)): `serialobjectfactory` (254
+    records), `gruntzmgr`, `statusbarmgr`, `dialogs`. No path and no setting
+    of the compile gives retail's order; only the original headers would.
   - Constants retail has inside the FP literal pool are named `const`
     objects, which cl emits in front of every literal: the four slope
     constants of `grunt`, `g_wallHalf` and `g_negativePi` (`imagepolyclip`),

@@ -8,8 +8,8 @@ order the original was linked in. The linker takes the objects on the command
 line first and pulls the rest out of the libraries as they are needed, so that
 order decides where everything stands in build/GRUNTZ.EXE. The image depends on
 the source tree alone: cl.exe orders some of what it emits by the path of the
-source and puts the time into the names of unnamed namespaces, so it sees the
-project as drive G: and its clock stands still, wherever and whenever it runs.
+source, so it sees the project as drive G:, wherever that is, and its clock
+stands still (scripts/gruntzbuild/tool/cl.py).
 
 --objects DIR links the units' objects in DIR instead of compiling them, into
 build/linked/GRUNTZ.EXE.
