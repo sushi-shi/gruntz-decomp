@@ -1963,10 +1963,12 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         i32 captureCount = g_gameReg->GetStatsMgr()->CountAllFlagCaptures(i);
         i32 placed = 0;
         for (i32 owner = 0; owner < PLAYER_SLOT_COUNT; owner++) {
-            if (g_gameReg->GetStatsMgr()->GetFlagCapture(i, owner) != 0) {
-                i32 spread[3][3] = {{0}, {-1, 1}, {-2, 0, 2}};
-                i32 x = spread[captureCount - 1][placed] * 16 + s_flagPos[i].x;
+            i32 captured = g_gameReg->GetStatsMgr()->GetFlagCapture(i, owner);
+            if (captured != 0) {
+                i32 x = s_flagPos[i].x;
                 i32 y = s_flagPos[i].y;
+                i32 spread[3][3] = {{0, 0, 0}, {-1, 1, 0}, {-2, 0, 2}};
+                x += spread[captureCount - 1][placed] * 16;
                 m_flagSprites[owner]->SetScreenX(x);
                 m_flagSprites[owner]->SetScreenY(y);
                 m_flagSprites[owner]->Show();
