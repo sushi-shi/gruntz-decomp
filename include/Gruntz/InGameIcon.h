@@ -66,7 +66,7 @@ public:
     virtual void ProcessState(u32 id) OVERRIDE;
 
     i32 Idle();
-    b32 TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex);
+    b32 GiveToGrunt(i32 playerIndex, i32 unitIndex);
     i32 WaitingToRespawn();
 
     CSound* m_pickupSoundCue;

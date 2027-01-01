@@ -322,7 +322,7 @@ void CGrunt::StepBehavior(char*) {
             } else {
                 CInGameIcon* icon =
                     static_cast<CInGameIcon*>(object->GetLogicRecord()->UserLogic());
-                icon->TryGivePickupToGrunt(m_playerIndex, m_unitIndex);
+                icon->GiveToGrunt(m_playerIndex, m_unitIndex);
             }
         }
 
@@ -2420,7 +2420,7 @@ i32 CGrunt::FinishToobMoveAnimation() {
             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
         } else {
             CInGameIcon* icon = static_cast<CInGameIcon*>(object->GetLogicRecord()->UserLogic());
-            icon->TryGivePickupToGrunt(m_playerIndex, m_unitIndex);
+            icon->GiveToGrunt(m_playerIndex, m_unitIndex);
         }
     }
     return 0;

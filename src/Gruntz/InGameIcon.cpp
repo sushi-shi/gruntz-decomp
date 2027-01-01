@@ -528,7 +528,7 @@ static inline b32 GivePickup(
 }
 
 RVA(0x000986b0, 0x30c)
-b32 CInGameIcon::TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex) {
+b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ || playerIndex == g_curPlayer
         || GetPickupType() == PICKUP_TOYBOX) {
         PickupType pickupType = GetPickupType();

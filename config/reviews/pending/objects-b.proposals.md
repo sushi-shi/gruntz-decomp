@@ -17,12 +17,12 @@ fits the slot. Remove an item when it is done.
   calls in `GameSerializationCallback` all but four agree with retail, the two
   calls at the end of the list included. 245 of the unit's 246 functions are
   exact, the callback is 99.67.
-- **How it was measured.** In 20 headers the `: CUserLogic(INLINE_BASE)` and
+- **How it was measured.** In 21 headers the `: CUserLogic(INLINE_BASE)` and
   `: CMovingLogic(INLINE_BASE)` of the default constructors go, with the
   overloads `C(EInlineBase)`; the nine bodies go from the `.cpp` to the classes;
   `CMotionMgr::InitializeDefaults` is the body of `CMotionMgr::CMotionMgr()`
   (as a second function the callback calls it instead of the constructor).
-  Tree-wide 23 functions go up and about 25 down through compiler state; no
+  Tree-wide 23 functions go up and 26 down through compiler state; no
   constructor of a logic loses anything.
 - **What is left is a number.** The four calls are decided by the inline budget.
   They all agree when the budget left at `CEyeCandyAni` is 95 to 119 lower than
@@ -74,8 +74,6 @@ fits the slot. Remove an item when it is done.
 
 ## Names
 
-- **`CInGameIcon::TryGivePickupToGrunt` is `GiveToGrunt`** (0.22%). Its two
-  calls are in `GruntBehavior.cpp`, which the lane `commands-sound` holds.
 - **`g_saveBuf` is refuted** by the `.bss` order; `g_saveGameInfo` fits (6.8%).
   It is the game's block in front of the objects of a save, as `CSnapshotHeader`
   is the engine's, and its first number is probably a version.
@@ -114,4 +112,7 @@ fits the slot. Remove an item when it is done.
 - `docs/todos/syntactic-recovery.tsv`: drop `0x0986b0`, `0x0984b0` and
   `0x0dec60`, all exact. `0x0ab310` still stands.
 - `docs/todos/cleanup-proposals/cleanup-objects.md`: the two vectors of
-  `CBoomerang`, the warp stone anchors and the name `SetColor` are done.
+  `CBoomerang`, the warp stone anchors and the names `SetColor` and
+  `GiveToGrunt` are done.
+- `docs/todos/rule-exceptions.tsv`: four rows of `0x0986b0` name
+  `TryGivePickupToGrunt` or `PlaceAt`; it is `GiveToGrunt` now.

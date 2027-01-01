@@ -17,7 +17,8 @@ names	method:CInGameIcon::ApplyPickupPalette	rename:SetColor	jump table: fits th
 names	method:CInGameIcon::SetColor	keep	jump table: fits its slot (0.12%), one slot, so inferred: it sets the shade table of a toy box, scroll or wand
 names	method:CInGameIcon::UpdateRespawn	rename:WaitingToRespawn	jump table: fits the slot (0.10%) and is the state of act "B"; applied
 names	method:CInGameIcon::WaitingToRespawn	keep	jump table: fits its slot (0.10%), the one hit of some 300 state names, so inferred: act "B", the icon is hidden until its respawn time is over
-names	method:CInGameIcon::TryGivePickupToGrunt	rename:GiveToGrunt	jump table: fits the slot (0.22%), one slot, sensible; two calls in GruntBehavior.cpp, which another lane holds
+names	method:CInGameIcon::TryGivePickupToGrunt	rename:GiveToGrunt	jump table: fits the slot (0.22%); applied
+names	method:CInGameIcon::GiveToGrunt	keep	jump table: fits its slot (0.22%), one slot, so inferred: gives the icon's tool, toy or powerup to the grunt that stands on it
 names	method:CProjectile::LaunchSound	rename:StartSoundLoop	jump table: fits the slot (0.12%) and says what the method does with its two ...LOOP keys; applied
 names	method:CProjectile::StartSoundLoop	keep	jump table: fits its slot (0.12%), one slot and some 2,800 tries, so inferred: starts the looped sound that StopSound ends
 names	function:DispatchSingleFrameMessageLogic@VisualAndMarkerLogic.cpp	rename:SingleFrameMessage	jump table: fits the slot (0.12%); the dispatchers are named for their class without the C, 25 of 25; applied
