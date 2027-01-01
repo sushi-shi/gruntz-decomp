@@ -325,7 +325,7 @@ thunk	gruntzmgr	0x08f530	?DelayedQuit@CGruntzMgr@@QAEXXZ	-	-	$at$dcoru32s	the or
 thunk	gruntzmgr	0x08f620	?RefreshGameClock@CGruntzMgr@@QAEXXZ	-	-	$at$txcrC0cL	the original name
 thunk	gruntzmgr	0x08f7f0	?RecomputeViewScale@CGruntzMgr@@QAEXXZ	-	-	$at$GEwDUYax	the original name
 thunk	gruntzmgr	0x08f980	?IsStandardVideoMode@CGruntzMgr@@QAEHXZ	-	-	$at$k4jCpD1R	the original name
-thunk	gruntzmgr	0x08f9c0	?AppendChatMessage@CGruntzMgr@@QAEHPBD@Z	-	-	$at$fStbEIbQ	the original name
+thunk	gruntzmgr	0x08f9c0	?AppendChatMessage@CGruntzMgr@@QAEHPBD@Z	-	-	$at$fStbEIbS	the original name
 thunk	gruntzmgr	0x08f9f0	?ShowToggleMessage@CGruntzMgr@@QAEHPADH@Z	-	-	$at$SLT1mvie	the original name
 thunk	gruntzmgr	0x08fa40	?IsInPlayState@CGruntzMgr@@QAEHXZ	-	-	$at$mTN2Cx1z	the original name
 thunk	gruntzmgr	0x08fa70	?GetGruntzDriveLetter@CGruntzMgr@@QAEDXZ	-	-	$at$pqcCqD6h	the original name
@@ -423,69 +423,43 @@ thunk	multi	0x0b6310	?UnloadLevel@CMulti@@UAEXXZ	-	-	$at$KGhajG13	the original n
 thunk	multi	0x0b67f0	?LoadAndSynchronizeLevel@CMulti@@QAEHH@Z	-	-	$at$SrDAAtee	the original name
 thunk	multi	0x0b6b40	?AdvanceGameFrame@CMulti@@QAEHXZ	-	-	$at$UOoxKraP	the original name
 thunk	multi	0x0b72c0	?SetupLobbyConnection@CMulti@@QAEHXZ	-	-	$at$IZ4yGuaY	the original name
-thunk	multi	0x0b76a0	?SessionName@CNetSessionListNode@@QAEPADXZ	-	-	$at$AoLJdU43	the original name
 thunk	multi	0x0b77a0	?SetupNetworkConnection@CMulti@@QAEHXZ	-	-	$at$IdaVH853	the original name
 thunk	multi	0x0b7890	?Close@CMulti@@QAEXXZ	-	-	$at$NYWSsw2Y	the original name
 thunk	multi	0x0b78b0	?SelectNetworkProvider@CMulti@@QAEPAUCNetProviderNode@@XZ	-	-	$at$bFI2Tz1y	the original name
-thunk	multi	0x0b7e30	?ShowNetworkMessage@CMulti@@QAEXPBDH@Z	-	-	$at$5kqoz76S	the original name
-thunk	multi	0x0b7ec0	?ShowNetworkMessageById@CMulti@@QAEXIH@Z	-	-	$at$2mrVjV0e	the original name
-thunk	multi	0x0b7f60	?ReportNetError@CMulti@@QAEXH@Z	-	-	$at$qt6taA02	the original name
-thunk	multi	0x0b82e0	?DetectConnectionConfig@CMulti@@QAEHXZ	-	-	$at$v0AamK0s	the original name
-thunk	multi	0x0b85a0	?ApplyCmdDelayDefaults@CMulti@@QAEXXZ	-	-	$at$aJD9pdbS	the original name
+thunk	multi	0x0b85a0	?SaveDelaySettings@CMulti@@QAEXXZ	-	-	$at$G82E6B3U	the original name
 thunk	multi	0x0b86c0	?ShowMultiStartDlg@CMulti@@QAEHXZ	-	-	$at$NjUoFf4r	the original name
 thunk	multi	0x0b89e0	?FillSessionList@@YAXPAUHWND__@@PAVCNetMgr@@@Z	-	-	$at$ogitLMi7	the original name
-thunk	multi	0x0b8b10	?CreateHostSessionAndPlayer@CMulti@@QAEPAVCNetSessionListNode@@XZ	-	-	$at$l0Tt3I2m	the original name
 thunk	multi	0x0b8cf0	?OnJoinConfirm@CMulti@@QAEHPAUHWND__@@@Z	-	-	$at$fogGLy0h	the original name
-thunk	multi	0x0b8fc0	?VerifyCustomLevel@CMulti@@QAEHPAVCNetSessionListNode@@PAVCNetPlayerNode@@@Z	-	-	$at$33dvWK2r	the original name
-thunk	multi	0x0b9180	?PollSessionGated@CMulti@@QAEHHH@Z	-	-	$at$odsoVo1E	the original name
-thunk	multi	0x0b91f0	?BroadcastValuePacket@CMulti@@QAEHPAUCNetValuePacket@@H@Z	-	-	$at$qJ34ra1U	the original name
-thunk	multi	0x0b9240	?BroadcastPlayerIdMessage@CMulti@@QAEXW4NetMsgId@@H@Z	-	-	$at$0lSa6M1Z	the original name
-thunk	multi	0x0b9290	?BroadcastValueMessage@CMulti@@QAEXW4NetMsgId@@IH@Z	-	-	$at$L1tV1EdT	the original name
-thunk	multi	0x0b92e0	?BroadcastPacket@CMulti@@QAEHPAXHH@Z	-	-	$at$14EmRY5G	the original name
-thunk	multi	0x0b9330	?SendValuePacketTo@CMulti@@QAEHPAVCNetPlayerNode@@PAUCNetValuePacket@@H@Z	-	-	$at$Cn891I4y	the original name
-thunk	multi	0x0b93a0	?SendPlayerIdMessageTo@CMulti@@QAEHPAVCNetPlayerNode@@W4NetMsgId@@H@Z	-	-	$at$JrSNhC7F	the original name
-thunk	multi	0x0b9490	?SendValueMessageTo@CMulti@@QAEHPAVCNetPlayerNode@@HIH@Z	-	-	$at$qJ34ra1x	the original name
-thunk	multi	0x0b9500	?SendPacketTo@CMulti@@QAEHPAVCNetPlayerNode@@PAXHH@Z	-	-	$at$wvOwSV94	the original name
-thunk	multi	0x0b9570	?SendValueMessageToId@CMulti@@QAEHHW4NetMsgId@@HH@Z	-	-	$at$ZO43ZZ5s	the original name
-thunk	multi	0x0b95f0	?PollSession@CMulti@@QAEHXZ	-	-	$at$DBkg9F2I	the original name
-thunk	multi	0x0ba170	?ShortName@CNetPlayerNode@@QAE?AVCString@@XZ	-	-	$at$QKcrNncL	the original name
+thunk	multi	0x0b8fc0	?VerifyCustomLevel@CMulti@@QAEHPAVCSession@@PAVCPlayer@@@Z	-	-	$at$dptClkfr	the original name
+thunk	multi	0x0b9180	?ArePlayersReady@CMulti@@QAEHPAVCSession@@PAVCPlayer@@@Z	-	-	$at$45JLRD97	the original name
+thunk	multi	0x0b91f0	?SendDataToOthers@CMulti@@QAEHPAUCNetValuePacket@@K@Z	-	-	$at$Cbf8NJ3h	the original name
+thunk	multi	0x0b9330	?SendDataToPlayer@CMulti@@QAEHPAVCPlayer@@PAUCNetValuePacket@@K@Z	-	-	$at$5bggFB0v	the original name
 thunk	multi	0x0ba1a0	?HandleSystemMessage@CMulti@@QAEHPAUDPMSG_GENERIC@@H@Z	-	-	$at$ubHZOFeC	the original name
-thunk	multi	0x0ba3b0	?OnPlayerLeft@CMulti@@QAEHH@Z	-	-	$at$lI23Fq2L	the original name
-thunk	multi	0x0ba590	?ApplyPlayerDrop@CMulti@@QAEXH@Z	-	-	$at$EZ6Eh61e	the original name
 thunk	multi	0x0ba620	?HandlePlayerCreated@CMulti@@QAEHPAUDPMSG_CREATEPLAYERORGROUP@@@Z	-	-	$at$sqSY0WaQ	the original name
-thunk	multi	0x0ba7d0	?ResolveLocalPlayer@CMulti@@QAEHXZ	-	-	$at$mTN2Cx1j	the original name
-thunk	multi	0x0ba810	?BroadcastPlayerTable@CMulti@@QAEHPAVCNetPlayerNode@@@Z	-	-	$at$p3WdUhbU	the original name
+thunk	multi	0x0ba810	?SendPlayerTable@CMulti@@QAEHPAVCPlayer@@@Z	-	-	$at$mgHkHBaS	the original name
 thunk	multi	0x0ba980	?ApplyPlayerTable@CMulti@@QAEHPAUCNetPlayerTablePacket@@@Z	-	-	$at$ogitLMiQ	the original name
 thunk	multi	0x0baa90	?RegisterLocalPlayer@CMulti@@QAEHPBDW4ColorTint@@HH@Z	-	-	$at$jhetEx6n	the original name
 thunk	multi	0x0baac0	?RegisterPlayer@CMulti@@QAEHPBDW4ColorTint@@HW4BattlezDifficulty@@HH@Z	-	-	$at$qywhQ5fm	the original name
 thunk	multi	0x0bac40	?RegisterPlayerFromPacket@CMulti@@QAEHPAUCNetPlayerRegistrationPacket@@@Z	-	-	$at$66q0Tv52	the original name
 thunk	multi	0x0bac90	?DeactivatePlayer@CMulti@@QAEHH@Z	-	-	$at$oB7pKQ2p	the original name
 thunk	multi	0x0bad00	?RequestMultiplayerPause@CMulti@@QAEHXZ	-	-	$at$GH0HAEc5	the original name
-thunk	multi	0x0badd0	?ShowMultiplayerOptionsDialog@CMulti@@QAEXXZ	-	-	$at$IMB5e53o	the original name
-thunk	multi	0x0baf00	?BroadcastPlayerUpdate@CMulti@@QAEHPAVCPlayerSlot@@@Z	-	-	$at$cUKMMy5u	the original name
+thunk	multi	0x0baf00	?SendPlayerUpdate@CMulti@@QAEHPAVCPlayerSlot@@@Z	-	-	$at$7cuYET7x	the original name
 thunk	multi	0x0baff0	?ApplyPlayerUpdate@CMulti@@QAEHPAUCNetPlayerUpdatePacket@@@Z	-	-	$at$Mz7xVrgt	the original name
 thunk	multi	0x0bb120	?AnnounceOptionsClosed@CMulti@@QAEHXZ	-	-	$at$kEuSC7gi	the original name
 thunk	multi	0x0bb3e0	?AppendEditLine@CMulti@@QAEXPAUHWND__@@PBD@Z	-	-	$at$lI23Fq27	the original name
 thunk	multi	0x0bb510	?DropLobbyPlayer@CMulti@@QAEHH@Z	-	-	$at$HohoYs0n	the original name
-thunk	multi	0x0bb5e0	?RecordPlayerReady@CMulti@@QAEXPAVCNetPlayerNode@@H@Z	-	-	$at$KwuSjG6E	the original name
+thunk	multi	0x0bb5e0	?RecordPlayerReady@CMulti@@QAEXPAVCPlayer@@K@Z	-	-	$at$amwwkd1G	the original name
 thunk	multi	0x0bb700	?WaitForOtherPlayers@CMulti@@QAEHXZ	-	-	$at$cd6jIj3d	the original name
 thunk	multi	0x0bba10	?ExchangeLevelChecksums@CMulti@@QAEHH@Z	-	-	$at$F79X3I7n	the original name
-thunk	multi	0x0bbc90	?CreateSession@CMulti@@QAEHXZ	-	-	$at$7AlbMc4r	the original name
-thunk	multi	0x0bbf80	?InitializeFields@CMultiMgr@@QAEXXZ	-	-	$at$pNyMWV0G	the original name
-thunk	multi	0x0bc070	?FrameSyncWait@CMulti@@QAEIXZ	-	-	$at$nqN3Ej7P	the original name
-thunk	multi	0x0bc250	?RunErrorDialog@CMulti@@QAEHPADP6GHPAUHWND__@@IIJ@ZH@Z	-	-	$at$gdFwik56	the original name
-thunk	multi	0x0bc460	?SetupTcpIpConfig@CMulti@@QAEHXZ	-	-	$at$eK2ykCci	the original name
-thunk	multi	0x0bc750	?CreateLocalPlayer@CMulti@@QAEHXZ	-	-	$at$gga9Zh7K	the original name
+thunk	multi	0x0bc070	?FrameSyncWait@CMulti@@QAEHXZ	-	-	$at$nQ8A9Q0d	the original name
 thunk	multi	0x0bc910	?CreateHostPlayer@CMulti@@QAEHPAXPBDW4ColorTint@@HHHHH@Z	-	-	$at$qMZFid3R	the original name
-thunk	multi	0x0bca50	?WaitForGameConfig@CMulti@@QAEHXZ	-	-	$at$Hi1Qa4jW	the original name
+thunk	multi	0x0bca50	?WaitForGameSettings@CMulti@@QAEHXZ	-	-	$at$8bOuGmiI	the original name
 thunk	multi	0x0bcc10	?AutoTuneCmdDelay@CMulti@@QAEHXZ	-	-	$at$ztBVXV5x	the original name
-thunk	multi	0x0bccd0	?SendGameConfig@CMulti@@QAEHPAVCNetPlayerNode@@@Z	-	-	$at$nWNa9885	the original name
-thunk	multi	0x0bce80	?ApplyGameConfig@CMulti@@QAEHPAUCNetGameConfigPacket@@@Z	-	-	$at$S62j883D	the original name
+thunk	multi	0x0bce80	?ApplyGameSettings@CMulti@@QAEHPAUCNetGameSettingsPacket@@@Z	-	-	$at$GMVltw7n	the original name
 thunk	multi	0x0bcf20	?ResetPlayerCommands@CMulti@@QAEHH@Z	-	-	$at$vv5x3I96	the original name
 thunk	multi	0x0bd000	?ReportMaxAckLatency@CMulti@@QAEXXZ	-	-	$at$JtgpExbR	the original name
 thunk	multi	0x0bd030	?GetMaxAckLatency@CMulti@@QAEIXZ	-	-	$at$yS3pwe5a	the original name
 thunk	multi	0x0bd0b0	?HandleVersionCheck@CMulti@@QAEXPAUCNetVersionPacket@@@Z	-	-	$at$hXpjYsex	the original name
-thunk	multi	0x0bd180	?SendVersionCheck@CMulti@@QAEXPAVCNetPlayerNode@@@Z	-	-	$at$5kqoz76I	the original name
 thunk	multi	0x0bd3c0	?UpdateGameplayInput@CMulti@@UAEXXZ	-	-	$at$IMB5e53p	the original name
 thunk	filestream	0x0bd3e0	?OpenLogFile@CFileLog@@QAEXPAD@Z	-	-	$at$Mhmk749G	the original name
 thunk	filestream	0x0bd430	?CloseLogFile@CFileLog@@QAEXXZ	-	-	$at$WKRtvp3x	the original name
@@ -499,11 +473,8 @@ thunk	multimgr	0x0bf530	?AllocateGruntRecord@@YAPAUGruntRec@@H@Z	-	-	$at$G82E6B3
 thunk	multimgr	0x0bf580	?RecycleGruntRecord@@YAXPAUGruntRec@@@Z	-	-	$at$e1FS9a3f	the original name
 thunk	multimgr	0x0bf700	?Dispatch@CMultiMgr@@QAEHHPAUCNetPacketPrefix@@H@Z	-	-	$at$ynlN041V	the original name
 thunk	multimgr	0x0bf7c0	?DispatchSystemMessage@CMultiMgr@@QAEHPAUDPMSG_GENERIC@@H@Z	-	-	$at$tJDWfN0u	the original name
-thunk	multimgr	0x0bfb40	?RelayDrainingRecords@CMultiMgr@@QAEHXZ	-	-	$at$7Il0IciM	the original name
-thunk	multimgr	0x0bfc70	?SendGruntRecord@CMultiMgr@@QAEHHPAUGruntRec@@EHH@Z	-	-	$at$I0IRqO4m	the original name
-thunk	multimgr	0x0bfd40	?SendPendingRecords@CMultiMgr@@QAEHXZ	-	-	$at$odsoVo11	the original name
-thunk	multimgr	0x0bfeb0	?SendRecord@CMultiMgr@@QAEHPAVCMultiPlayer@@H@Z	-	-	$at$SNmoqS7l	the original name
-thunk	multimgr	0x0c0070	?ResetLatencies@CMultiMgr@@QAEXXZ	-	-	$at$A0zAvA9m	the original name
+thunk	multimgr	0x0bfc70	?SendDropMessage@CMultiMgr@@QAEHHPAUGruntRec@@EHH@Z	-	-	$at$FPJwtZ7P	the original name
+thunk	multimgr	0x0c0070	?KeepEveryoneAlive@CMultiMgr@@QAEXXZ	-	-	$at$4i9yV6i7	the original name of this one or of the one that fits beside it
 thunk	multimgr	0x0c00a0	?FindSlotByPlayerId@CMultiMgr@@QAEPAVCMultiPlayer@@H@Z	-	-	$at$pNyMWV0o	the original name
 thunk	multimgr	0x0c0290	?ReadyForSequence@CMultiMgr@@QAEHH@Z	-	-	$at$nbI0bc27	the original name
 thunk	multimgr	0x0c0320	?AllPeerWindowsReached@CMultiMgr@@QAEHH@Z	-	-	$at$LwjtCmfO	the original name
@@ -511,18 +482,12 @@ thunk	multimgr	0x0c0370	?RecordSequenceForAllSlots@CMultiMgr@@QAEXH@Z	-	-	$at$fa
 thunk	multimgr	0x0c03b0	?RecordPeerWindowForAllSlots@CMultiMgr@@QAEXH@Z	-	-	$at$lH8cue0l	the original name
 thunk	multimgr	0x0c03f0	?ScheduleCommand@CMultiMgr@@QAEXPAVCGruntzCommand@@E@Z	-	-	$at$0L4xuHaR	the original name
 thunk	multimgr	0x0c0430	?GetCommandAtTick@CMultiMgr@@QAEPAVCGruntzCommand@@H@Z	-	-	$at$EhvGxW2K	the original name
-thunk	multimgr	0x0c0460	?FindLaggingSlot@CMultiMgr@@QAEPAVCMultiPlayer@@I@Z	-	-	$at$gga9Zh7C	the original name
-thunk	multimgr	0x0c04a0	?AllActiveLatenciesWithin@CMultiMgr@@QAEHH@Z	-	-	$at$bq4N4q0M	the original name
 thunk	multimgr	0x0c04f0	?VerifyChecksums@CMultiMgr@@QAEHXZ	-	-	$at$ZogZeCgq	the original name
 thunk	multimgr	0x0c0590	?ComputeChecksum@CMultiMgr@@QAEHXZ	-	-	$at$14EmRY5T	the original name
 thunk	multiplayer	0x0c0c70	?ProcessPacket@CMultiPlayer@@QAEHHPADH@Z	-	-	$at$Oeb4UG3u	the original name
 thunk	multiplayer	0x0c0f10	?RecordReceivedSequence@CMultiPlayer@@QAEXH@Z	-	-	$at$14EmRY5E	the original name
 thunk	multiplayer	0x0c0fa0	?RecordPeerWindowBase@CMultiPlayer@@QAEXH@Z	-	-	$at$9JdRWz4x	the original name
-thunk	multiplayer	0x0c0fd0	?ContainsSequence@CMultiPlayer@@QAEHPAHH@Z	-	-	$at$8MOUcBiz	the original name
-thunk	multiplayer	0x0c1010	?AddSequence@CMultiPlayer@@QAEXPAHH@Z	-	-	$at$364VG80D	the original name
-thunk	multiplayer	0x0c1060	?RemoveSequence@CMultiPlayer@@QAEXPAHH@Z	-	-	$at$var53T0X	the original name
-thunk	multiplayer	0x0c10a0	?ClearSequenceSet@CMultiPlayer@@QAEXPAH@Z	-	-	$at$d1KxwGbZ	the original name
-thunk	multiplayer	0x0c10d0	?SequenceSetToString@@YGPADPAH@Z	-	-	$at$BlugrDba	the original name
+thunk	multiplayer	0x0c10d0	?AdvanceToString@CMultiPlayer@@QAEPADPAH@Z	-	-	$at$amwwkd1I	the original name
 thunk	multiplayer	0x0c1170	?AddRecord@CMultiPlayer@@QAEXPAUGruntRec@@@Z	-	-	$at$bVYxnvdv	the original name
 thunk	multiplayer	0x0c11b0	?RemoveRecord@CMultiPlayer@@QAEXH@Z	-	-	$at$OnBHOr1X	the original name
 thunk	multiplayer	0x0c1230	?GetRecordRange@CMultiPlayer@@QAEXPAH0@Z	-	-	$at$JtgpExbc	the original name
@@ -542,7 +507,7 @@ thunk	play	0x0c9e40	?ProfileInputFrame@CPlay@@QAEHXZ	-	-	$at$7D2ZX2a2	the origin
 thunk	play	0x0ca0a0	?ProfileDeltaFrame@CPlay@@QAEHXZ	-	-	$at$M8MRdy8f	the original name
 thunk	play	0x0cb400	?UnloadLevel@CPlay@@UAEXXZ	-	-	$at$0iCVnD8Z	the original name
 thunk	play	0x0cb480	?ClearLevelState@CPlay@@UAEXXZ	-	-	$at$5bggFB0e	the original name
-thunk	play	0x0cb740	?ModeCleanup@CPlay@@UAEXXZ	-	-	$at$t77C2T7s	the original name
+thunk	play	0x0cb740	?ModeCleanup@CPlay@@UAEXXZ	-	-	$at$t77C2T7m	the original name
 thunk	play	0x0cedf0	?ActivateVisibleObjectsOnMainPlane@CGameLevel@@QAEHXZ	-	-	$at$qJ34ra1c	the original name
 thunk	play	0x0cee10	?DeactivateDistantObjectsOnMainPlane@CGameLevel@@QAEHXZ	-	-	$at$8tg68j1F	the original name
 thunk	play	0x0cee50	?ResetRightClickState@CPlay@@QAEXXZ	-	-	$at$5a0RLn2w	the original name
@@ -601,7 +566,7 @@ thunk	gruntzplayer	0x0da9e0	?Reset@CPlayerSlot@@QAEHXZ	-	-	$at$f0i5bn0w	the orig
 thunk	gruntzplayer	0x0daa60	?ClearRoundState@CPlayerSlot@@QAEHXZ	-	-	$at$mTN2Cx1e	the original name
 thunk	gruntzplayer	0x0daaa0	?FillColorCombo@@YAHPAUHWND__@@HH@Z	-	-	$at$v0AamK0E	the original name
 thunk	gruntzplayer	0x0dabc0	?FillDifficultyCombo@@YAHPAUHWND__@@HH@Z	-	-	$at$LZSLPr6y	the original name
-thunk	gruntzplayer	0x0db050	?GetColorName@@YA?AVCString@@HH@Z	-	-	$at$kWp8205p	the original name
+thunk	gruntzplayer	0x0db050	?GetColorName@@YA?AVCString@@HH@Z	-	-	$at$kWp8205q	the original name
 thunk	gruntzplayer	0x0db110	?GetDifficultyName@@YA?AVCString@@HH@Z	-	-	$at$FuKfApd6	the original name
 thunk	gruntzplayer	0x0db1d0	?ResetPlayerColorAvailability@@YAXXZ	-	-	$at$YTpiDMhq	the original name
 thunk	gruntzplayer	0x0db280	?FindAvailablePlayerColor@@YA?AW4ColorTint@@XZ	-	-	$at$NjUoFf4g	the original name
@@ -618,7 +583,7 @@ thunk	spritereftable	0x0e2250	?Init@CGruntPaletteTable@@QAEHPAVCShadeTableCache@
 thunk	spritereftable	0x0e2290	?Reset@CGruntPaletteTable@@QAEXXZ	-	-	$at$bUc1hY36	the original name
 thunk	spritereftable	0x0e22d0	?Clear@CGruntPaletteTable@@QAEXXZ	-	-	$at$80zVajgU	the original name
 thunk	spritereftable	0x0e2360	?GetTool@CGruntPaletteTable@@QAEPAVCGruntPalette@@H@Z	-	-	$at$5Mf81tht	the original name
-thunk	spritereftable	0x0e2390	?GetToy@CGruntPaletteTable@@QAEPAVCGruntPalette@@H@Z	-	-	$at$0GKlcy3v	the original name
+thunk	spritereftable	0x0e2390	?GetToy@CGruntPaletteTable@@QAEPAVCGruntPalette@@H@Z	-	-	$at$0GKlcy3w	the original name
 thunk	spritereftable	0x0e23c0	?GetShadeTable@CGruntPaletteTable@@QAEPAUCShadeTable@@HH@Z	-	-	$at$rjchRnhk	the original name
 thunk	spritereftable	0x0e2400	?BuildToolToyColorTable@CGruntPaletteTable@@QAEHPAVCRezMgr@@@Z	-	-	$at$2jP4BE5V	the original name
 thunk	spritereftable	0x0e2890	?Add@CGruntPaletteTable@@QAEPAVCGruntPalette@@PADW4ColorTint@@@Z	-	-	$at$5a0RLn2n	the original name
@@ -663,7 +628,7 @@ thunk	sbi_statztabarrow	0x0ea0f0	?SetUnsampledDirection@CSBI_StatzTabArrow@@QAEX
 thunk	sbi_statztabarrow	0x0ea170	?SetSampledDirection@CSBI_StatzTabArrow@@QAEXW4StatusBarDock@@H@Z	-	-	$at$CvLmed06	the original name
 thunk	sbi_statztabgruntbar	0x0ea6c0	?UpdateIcons@CSBI_StatzTabGruntBar@@QAEHXZ	-	-	$at$qFNuQY06	the original name
 thunk	sbi_warlordhead	0x0eb6b0	?Init@CSBI_WarlordHead@@UAEHPAVCGruntzStatusBar@@PAVCWap@@HHVCRect@@PBDHK@Z	-	-	$at$ze83zE0T	the original name of this one or of the one that fits beside it
-thunk	sbi_warlordhead	0x0eb740	?SetHeadShading@CSBI_WarlordHead@@QAEHW4ShadeMode@@PAUCShadeTable@@@Z	-	-	$at$66HdK11X	the original name
+thunk	sbi_warlordhead	0x0eb740	?SetHeadShading@CSBI_WarlordHead@@QAEHW4ShadeMode@@PAUCShadeTable@@@Z	-	-	$at$66HdK11Y	the original name
 thunk	cmdscrollapply	0x0ebd30	?Cmd_ResetScroll@@YAXXZ	-	-	$at$6L7O2taQ	the original name
 thunk	cmdscrollapply	0x0ebd70	?UpdateMgrScroll@@YAXPAVCGruntzMgr@@PAVCGruntzStatusBar@@H@Z	-	-	$at$f87q2ic4	the original name
 thunk	cmdscrollapply	0x0ec1c0	?StartScreenShake@@YAXHHHHH@Z	-	-	$at$8BykWs21	the original name
@@ -740,7 +705,7 @@ thunk	tileswitchlogic	0x1122a0	?BreakRock@CGiantRockLogic@@QAEHXZ	-	-	$at$nQ8A9Q
 thunk	tileswitchlogic	0x112590	?UncoverPickup@CCoveredPowerupLogic@@QAEHW4TileCollisionKind@@@Z	-	-	$at$Cbf8NJ3c	the original name
 thunk	tileswitchlogic	0x112a50	?BuildSmall@CCheckpointTriggerSwitchLogic@@UAEHPAVCTriggerMgr@@W4TrigLogicId@@HHHPBUtagRECT@@HHH@Z	-	-	$at$7n1haj6H	the original name
 thunk	tileswitchlogic	0x112c70	?AreCheckpointSwitchLinksActive@CTileTriggerSwitchLogic@@QAEHXZ	-	-	$at$lH8cue0a	the original name
-thunk	tileswitchlogic	0x112ee0	?BreakTopBrick@CBrickzLogic@@QAEHPAVCGrunt@@@Z	-	-	$at$R6AXlz27	the original name
+thunk	tileswitchlogic	0x112ee0	?BreakTopBrick@CBrickzLogic@@QAEHPAVCGrunt@@@Z	-	-	$at$R6AXlz28	the original name
 thunk	savefrontbuffershot	0x114ec0	?SaveFrontBufferShot@@YAXPAVCRegMgr@@PAVCGruntzMgr@@HHPADH@Z	-	-	$at$FSPg40ai	the original name
 thunk	savefrontbuffershot	0x114f00	?SaveFrontBufferShotImpl@@YAHPAVCRegMgr@@PAVCGruntzMgr@@HHPADH@Z	-	-	$at$kWp8205O	the original name
 thunk	chainforward	0x114f50	?SaveBackBufferShot@@YAHPAVCRegMgr@@PAVCGruntzMgr@@HHPADH@Z	-	-	$at$cd6jIj31	the original name
@@ -865,32 +830,18 @@ bss	visualandmarkerlogic	0x245f30	$S#5	-	-	bucket 0x02b	the number of declaratio
 bss	hazardlogic	0x246138	$S#2	-	-	bucket 0x011	the number of declarations in front of it
 bss	hazardlogic	0x24614c	$S#4	-	-	bucket 0x028	the number of declarations in front of it
 bss	hazardlogic	0x246250	?m_stateMap@CPathHazard@@2V?$zDArray@P8CUserLogic@@AEHXZ@@A	-	-	room 0x8d	the unused storage retail keeps behind it
-bss	multi	0x246378	g_optionsClosedPacket	-	-	bucket 0x0c2	the original name
-bss	multi	0x2467d8	g_recvBuffer	-	-	bucket 0x1ca	the original name
-bss	multi	0x2473d8	g_sessionName	-	-	bucket 0x1fb	the original name
-bss	multi	0x2487e0	?g_sessionFlag@NetLobby@@3DA	-	-	bucket 0x24b	the original name
-bss	multi	0x248ce0	g_netMessageEditHwnd	-	-	bucket 0x28d	the original name
-bss	multi	0x248cec	g_playersInOptionsCount	-	-	bucket 0x323	the original name
-bss	multi	0x248cf0	g_hostServicesMode	-	-	bucket 0x32f	the original name
-bss	multi	0x248cf4	g_netMgr	-	-	bucket 0x33b	the original name
-bss	multi	0x248cf8	g_connectRptMgr	-	-	bucket 0x347	the original name
-bss	multi	0x248d08	g_optionsDialogOpen	-	-	bucket 0x39a	the original name
-bss	multi	0x248d10	g_dropDialogOpen	-	-	bucket 0x3c6	the original name
-bss	multi	0x248d14	g_ackThrottleDeadline	-	-	bucket 0x3e3	the original name
-bss	multi	0x2473e0	g_netChatPacket	-	-	room 0x1400	the unused storage retail keeps behind it
+bss	multi	0x2487e0	?g_sessionFlag@NetLobby@@3DA	-	-	bucket 0x3cd	the original name
+bss	multi	0x2473e0	g_chatMessage	-	-	room 0x1400	the unused storage retail keeps behind it
 bss	multi	0x2487e0	?g_sessionFlag@NetLobby@@3DA	-	-	room 0x500	the unused storage retail keeps behind it
-bss	multi	0x248cf8	g_connectRptMgr	-	-	room 0x8	the unused storage retail keeps behind it
+bss	multi	0x248cf8	g_connectMulti	-	-	room 0x8	the unused storage retail keeps behind it
 bss	multi	0x248d14	g_ackThrottleDeadline	-	-	room 0x84	the unused storage retail keeps behind it
 bss	netlobbydialogs	0x249618	g_dropInPlayerName	-	-	bucket 0x014	the original name
 bss	netlobbydialogs	0x2496ac	g_currentMulti	-	-	room 0x14	the unused storage retail keeps behind it
 bss	multihelpdlg	0x249768	SW	-	-	room 0x71	the unused storage retail keeps behind it
-bss	multimgr	0x249858	g_lobbyRecvBuf	-	-	bucket 0x0a7	the original name
 bss	multimgr	0x24a498	SW	-	-	room 0x410	the unused storage retail keeps behind it
 bss	multimgr	0x24aca8	?s_freeList@?$CPtrListPool@UGruntRec@@@@2VCPtrList@@A	-	-	room 0x4a5	the unused storage retail keeps behind it
-bss	multiplayer	0x24b6b0	g_sequenceListBuffer	-	-	bucket 0x166	the original name
-bss	multiplayer	0x24b6b0	g_sequenceListBuffer	-	-	room 0x480	the unused storage retail keeps behind it
+bss	multiplayer	0x24b6b0	g_advanceListBuffer	-	-	room 0x480	the unused storage retail keeps behind it
 bss	multiplayer	0x24bb70	SW	-	-	room 0x8b	the unused storage retail keeps behind it
-bss	multistartdlg	0x24bd5c	g_multiState	-	-	bucket 0x0ec	the original name
 bss	multistartdlg	0x24bdcc	g_latencyDisplayTick	-	-	room 0x17	the unused storage retail keeps behind it
 bss	droppedobject	0x24be10	$S#1	-	-	bucket 0x014	the number of declarations in front of it
 bss	droppedobject	0x24bf00	?m_stateMap@CDroppedObjectShadow@@2V?$zDArray@P8CUserLogic@@AEHXZ@@A	-	-	room 0x51	the unused storage retail keeps behind it
@@ -1046,8 +997,8 @@ order	ddrawsurfacepair	0x1655c0	.text:?LoadResource@CAni@@QAEHPAVCSoundMgr@@PAVC
 order	ddrawsurfacepair	0x165990	.text:?CreatePaletteFromRgb@CDDrawPaletteRegistry@@UAEPAUCDDrawPaletteResource@@PAEPBDH@Z	.text:?RemovePaletteByName@CDDrawPaletteRegistry@@QAEHPBD@Z	.text:?LoadPaletteFromSource@CDDrawPaletteRegistry@@UAEPAUCDDrawPaletteResource@@PAVCRezItm@@PBDH@Z	-	where the compiler first needs it
 order	anirecord	0x168e50	.text:?GetDurationMs@CAniFrameRecord@@QAEHXZ	-	.text:?ResolveSoundCues@CAniFrameRecord@@QAEXPAVCSoundMgr@@PBD@Z	-	where the compiler first needs it
 order	netmgr	0x179320	.text:??_GCNetProviderNode@@UAEPAXI@Z	-	.text:?ProviderName@CNetProviderNode@@QAE?AVCString@@XZ	-	where the compiler first needs it
-order	netmgr	0x179390	.text:??_GCNetSessionListNode@@UAEPAXI@Z	-	.text:??1CNetProviderNode@@UAE@XZ	-	where the compiler first needs it
-order	netmgr	0x179400	.text:??_GCNetPlayerNode@@UAEPAXI@Z	-	.text:??1CNetSessionListNode@@UAE@XZ	-	where the compiler first needs it
+order	netmgr	0x179390	.text:??_GCSession@@UAEPAXI@Z	-	.text:??1CNetProviderNode@@UAE@XZ	-	where the compiler first needs it
+order	netmgr	0x179400	.text:??_GCPlayer@@UAEPAXI@Z	-	.text:??1CSession@@UAE@XZ	-	where the compiler first needs it
 order	wwdgrid	0x191770	.text:?Setup@CWwdGrid@@QAEHUtagRECT@@@Z	.text:?GetNext@CWwdGridIter@@QAEPAUWwdRegion@@XZ	.text:??_E?$CLTList@UWwdRegion@@@@QAEPAXI@Z	-	where the compiler first needs it
 order	ddrawsurfacemgr	0x1efe30	.rdata:??_7CFileMem@@6B@	-	.rdata:??_7CDisplayBuffers@@6B@	-	where the compiler first needs it
 order	ddrawsubmgr	0x1efea0	.rdata:??_7CTransientPixel@@6B@	.rdata:??_7CSound@@6B@	-	-	where the compiler first needs it
@@ -1106,10 +1057,11 @@ order	serialobjectfactory	0x1f3bf0	.rdata$r:??_R1A@?0A@A@CTileTriggerTransition@
 order	serialobjectfactory	0x1f3c58	.rdata$r:??_R1A@?0A@A@CFortressFlag@@8	.rdata$r:??_R4CFortressFlag@@6B@	.rdata$r:??_R4CTileTriggerTransition@@6B@	-	the declarations in front of it: the records follow a table walk
 order	serialobjectfactory	0x1f3ce0	.rdata$r:??_R2CMovingLogic@@8	.rdata$r:??_R4CMovingLogic@@6B@	.rdata$r:??_R1A@?0A@A@CMovingLogic@@8	-	the declarations in front of it: the records follow a table walk
 order	dialogs	0x1f3ee0	.rdata$r:??_R2CObject@@8	.rdata$r:??_R4CObject@@6B@	.rdata$r:??_R4CBattlezDlg@@6B@	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x1f4528	.rdata$r:??_R2CPlay@@8	.rdata$r:??_R4CDemo@@6B@	.rdata$r:??_R4CGruntzMapMgr@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f45c8	.rdata$r:??_R1A@?0A@A@CPlay@@8	.rdata$r:??_R4CMulti@@6B@	.rdata$r:??_R4CDemo@@6B@	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x1f4648	.rdata$r:??_R1A@?0A@A@CBootyState@@8	.rdata$r:??_R4CBootyState@@6B@	.rdata$r:??_R4CMulti@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f47a0	.rdata$r:??_R1A@?0A@A@CMenuState@@8	.rdata$r:??_R4CMenuState@@6B@	.rdata$r:??_R4CState@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f4800	.rdata$r:??_R1A@?0A@A@CCreditsState@@8	.rdata$r:??_R4CCreditsState@@6B@	.rdata$r:??_R4CMenuState@@6B@	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x1f4860	.rdata$r:??_R1A@?0A@A@CAttract@@8	.rdata$r:??_R4CAttract@@6B@	.rdata$r:??_R4CCreditsState@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f48e0	.rdata$r:??_R1A@?0A@A@CMultiBootyState@@8	.rdata$r:??_R4CMultiBootyState@@6B@	.rdata$r:??_R1A@?0A@A@CState@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x1f4e38	.rdata$r:??_R2CSBI_ImageSetAni@@8	.rdata$r:??_R4CSBI_ImageSetAni@@6B@	.rdata$r:??_R4CSBI_ImageSet@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x1f4ee8	.rdata$r:??_R1A@?0A@A@CSBI_WarlordHead@@8	.rdata$r:??_R4CSBI_WarlordHead@@6B@	.rdata$r:??_R4CSBI_StatzTabGruntBar@@6B@	-	the declarations in front of it: the records follow a table walk
@@ -1166,9 +1118,10 @@ order	serialobjectfactory	0x20b4c0	.data:??_R0?AVCFortressFlag@@@8	-	.data:??_R0
 order	grunt	0x20d99c	.data:??_C@_07ECOJ@Health3?$AA@	.data:??_C@_07OIHO@Health2?$AA@	.data:??_C@_0BB@FFIO@HAREKRISHNAGRUNT?$AA@	-	where the compiler first needs it
 order	gruntzmgr	0x210980	.data:??_R0?AVCDemo@@@8	-	.data:??_C@_0BA@GKLM@GAME_MINORCHEAT?$AA@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x210998	.data:??_R0?AVCPlay@@@8	.data:??_R0?AVCMulti@@@8	.data:??_R0?AVCDemo@@@8	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x2109f0	.data:??_R0?AVCSplashState@@@8	.data:??_R0?AVCHelpState@@@8	.data:??_R0?AVCBootyState@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x210a30	.data:??_R0?AVCMenuState@@@8	-	.data:??_R0?AVCHelpState@@@8	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x210a78	.data:??_R0?AVCAttract@@@8	.data:??_R0?AVCState@@@8	.data:??_R0?AVCCreditsState@@@8	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x210a50	.data:??_R0?AVCCreditsState@@@8	-	.data:??_R0?AVCMenuState@@@8	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x210a78	.data:??_R0?AVCAttract@@@8	-	.data:??_R0?AVCCreditsState@@@8	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x210ab8	.data:??_R0?AVCMultiBootyState@@@8	-	.data:??_R0?AVCState@@@8	-	the declarations in front of it: the records follow a table walk
 order	play	0x212620	.data:??_C@_0GD@JPOJ@Input?$DN?$CFi?0?5Activate?$DN?$CFi?0?5Deact?$DN?$CFi?0@	.data:??_C@_08JJGA@Stage?5?$CFd?$AA@	.data:?g_warpX@@3HA	-	where the compiler first needs it
 order	gruntzstatusbar	0x214368	.data:??_R0?AVCSBI_WarlordHead@@@8	-	.data:??_R0?AVCSBI_StatzTabGruntBar@@@8	-	the declarations in front of it: the records follow a table walk
 order	zbitsetctdt	0x21ad24	.data:??_C@_03HOOK@?5?0?9?$AA@	-	-	-	where the compiler first needs it
