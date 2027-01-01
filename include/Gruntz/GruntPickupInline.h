@@ -34,7 +34,7 @@ inline PickupType CGrunt::ResolveEquippedToolType(PickupType activePickupType) c
 #define ADD_BATTLEZ_TRAVERSAL_FLAGS(grunt, flags)                                                  \
     {                                                                                              \
         PickupType prim = (grunt)->GetActivePickupType();                                          \
-        if ((grunt)->ResolveEquippedToolType(prim) == PICKUP_TOOB) {                               \
+        if (EQUIPPED_TOOL_OF_TERNARY_LE((grunt), prim) == PICKUP_TOOB) {                           \
             (flags) |= BATTLEZ_ROUTE_TOOB_TRAVERSAL;                                               \
         } else if ((grunt)->ResolveEquippedToolType(prim) == PICKUP_SPRING) {                      \
             (flags) |= BATTLEZ_ROUTE_SPRING_TRAVERSAL;                                             \

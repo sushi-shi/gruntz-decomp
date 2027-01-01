@@ -210,8 +210,8 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
         if (slot->IsEliminated() != false || slot->IsActive() == false) {
             unit->RecycleCoords();
             unit->SetArrivalCell(Coord(-1, -1));
-            unit->SetDefenderPosition(Coord(-1, -1));
             unit->SetBattlezTargetPlayerIndex(-1);
+            unit->SetDefenderPosition(Coord(-1, -1));
             unit->SetAiState(AISTATE_SEEK);
             unit->SetRouteBlockedMask(g_battlezRouteBlockedMask);
             unit->SetRoutePassableMask(g_battlezRoutePassableMask);
@@ -224,7 +224,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
     if (unit->CoordsEmpty()) {
         switch (unit->GetAiState()) {
             case AISTATE_SEEK: {
-                unit->SetRouteBlockedMask(g_battlezRouteBlockedMask);
+                unit->m_routeBlockedMask = g_battlezRouteBlockedMask;
                 unit->SetRoutePassableMask(g_battlezRoutePassableMask);
                 Coord goal = baseTile;
                 Coord currentScreenPos = unit->DefenderPosition();
@@ -232,7 +232,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                     if (opponent->GetAttackWaypointCount() != 0) {
                         goal = GetRandomWaypoint(unit, targetPlayerIndex);
                     }
-                    unit->SetDefenderPosition(goal);
+                    unit->m_defenderPx.Set(goal.m_x, goal.m_y);
                     unit->SetAiState(AISTATE_BATTLEZ_ROUTE_TARGET);
                     return true;
                 }
@@ -274,7 +274,14 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                 i32 blockedMask = unit->GetRouteBlockedMask();
                 i32 passableMask = unit->GetRoutePassableMask();
                 ADD_BATTLEZ_TRAVERSAL_FLAGS(unit, passableMask);
-                if (unit->MoveToTile(unit->DefenderPosition(), 0, blockedMask, 0, passableMask)
+                if (unit->MoveToTile(
+                        unit->m_defenderPx.m_x,
+                        unit->m_defenderPx.m_y,
+                        0,
+                        blockedMask,
+                        0,
+                        passableMask
+                    )
                     == 0) {
                     i32 previousMask = unit->GetRoutePassableMask();
                     if (previousMask == g_battlezRoutePassableMask) {
