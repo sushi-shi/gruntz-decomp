@@ -317,6 +317,15 @@ public:
     void ResetBlockedMask();
     void ResetToyMovement();
 
+    void SetGuarding(b32 guarding) {
+        m_guarding = guarding;
+    }
+    void SetArrivalFlags(i32 flags) {
+        m_blockedMask = flags;
+    }
+    void SetDefenderRadius(i32 radius) {
+        m_defenderRadius = radius;
+    }
     i32 GetBlockedMask() const {
         return m_blockedMask;
     }

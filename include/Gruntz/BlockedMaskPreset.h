@@ -51,8 +51,8 @@ inline void CGrunt::ResetToyMovement() {
 #define BEGIN_GUARD(grunt)                                                                         \
     {                                                                                              \
         (grunt)->m_arrivalRerollTiming.Clear();                                                    \
-        (grunt)->m_guarding = true;                                                                \
-        (grunt)->m_defenderPx = (grunt)->m_tilePx;                                                 \
+        (grunt)->SetGuarding(true);                                                                \
+        (grunt)->SetDefenderPosition((grunt)->LastTilePx());                                       \
         PickupType kind = (grunt)->GetActivePickupType();                                          \
                                                                                                    \
         switch (kind) {                                                                            \
@@ -69,11 +69,11 @@ inline void CGrunt::ResetToyMovement() {
                     g_buteMgr.GetInt("Grunt", "PlayerDefenderRadius", 3) + 1;                      \
                 break;                                                                             \
         }                                                                                          \
-        (grunt)->m_aiType = AI_DEFENDER;                                                           \
-        (grunt)->m_aiState = AISTATE_SEEK;                                                         \
-        UNSET_COORD((grunt)->m_arrivalCell);                                                       \
+        (grunt)->SetAiType(AI_DEFENDER);                                                           \
+        (grunt)->SetAiState(AISTATE_SEEK);                                                         \
+        (grunt)->SetArrivalCell(Coord(-1, -1));                                                    \
         (grunt)->ClearGruntActionTarget();                                                         \
-        (grunt)->m_blockedMask |= BLOCKED_MASK_GUARD;                                              \
+        (grunt)->SetArrivalFlags((grunt)->GetArrivalFlags() | BLOCKED_MASK_GUARD);                 \
         SET_RECT_XY_EXTENTS((grunt)->GetSpriteObject()->m_moveRect, 0, 0, 0, 0);                   \
         (grunt)->StopGrunt(1, 1);                                                                  \
     }
@@ -81,9 +81,9 @@ inline void CGrunt::ResetToyMovement() {
 #define END_GUARD(grunt)                                                                           \
     {                                                                                              \
         (grunt)->m_arrivalRerollTiming.Clear();                                                    \
-        (grunt)->m_guarding = false;                                                               \
-        (grunt)->m_aiType = AI_NONE;                                                               \
-        (grunt)->m_blockedMask &= ~BLOCKED_MASK_GUARD;                                             \
+        (grunt)->SetGuarding(false);                                                               \
+        (grunt)->SetAiType(AI_NONE);                                                               \
+        (grunt)->SetArrivalFlags((grunt)->GetArrivalFlags() & ~BLOCKED_MASK_GUARD);                \
         (grunt)->StopGrunt(1, 1);                                                                  \
     }
 
