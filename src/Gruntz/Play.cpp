@@ -4409,7 +4409,8 @@ b32 CPlay::AddObjects() {
                     }
                     validCount++;
                     object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-                    // No break in retail: a checkpoint is added as a toggle switch, too.
+                    // Retail bug: the case has no break, so every checkpoint is added as a toggle
+                    // switch, too. It should end here.
                 case TILEKIND_SWITCH_A:
                 case TILEKIND_SWITCH_A_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
@@ -4541,6 +4542,8 @@ b32 CPlay::AddObjects() {
                     );
                     return false;
                 }
+                // Retail bug: rows and columns are exchanged, so a trigger under a giant rock takes
+                // the tile of the mirrored cell. It should be computed as for a switch above.
                 i32 cell = (object->GetSpeedX() - tileX) * 3 - tileY + object->GetSpeedY();
                 i32 tile = (static_cast<CGiantRockLogic*>(rock))->m_replacementTiles[cell + 4];
                 if (tile == 0) {
@@ -4735,6 +4738,8 @@ b32 CPlay::AddObjects() {
                         continue;
                     }
                     i32 flag;
+                    // Retail bug: a guard point of a player above 3 keeps the flag of the one in
+                    // front of it and is counted behind the array. It should be skipped.
                     switch (static_cast<PlayerSlot>(object->GetSmarts())) {
                         case PLAYER_SLOT_0:
                             flag = 0x100000;
