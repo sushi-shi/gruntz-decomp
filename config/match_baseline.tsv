@@ -57,7 +57,7 @@ battlezswitchstep	1	0
 bitarray	3	2
 bitarraystream	2	2
 blowfish	3	1
-bootystateactivate	46	36
+bootystateactivate	46	44
 brickz	3	1
 brickzload	1	0
 buteglobals	8	8
@@ -523,52 +523,52 @@ bitarraystream	??6@YAAAVostream@@AAV0@ABVzBitSet@@@Z	100.0000	100.0000	6	n1:c243
 blowfish	?Blowfish_decipher@@YAXPAI0@Z	100.0000	61.4969	4	n1:5e725dd16444	0x16fc70	100.0000	
 blowfish	?Blowfish_encipher@@YAXPAI0@Z	100.0000	99.9357	4	n1:27a12565c487	0x16f7f0	100.0000	
 blowfish	?InitializeBlowfish@@YAFPBDF@Z	100.0000	100.0000	5	n1:50120ba6fc15	0x170100	100.0000	
-bootystateactivate	$anon_data_53c3150317c75cc1c0ec80669ffed785f76189351b40a34238c38ff1603c4596_0	100.0000	100.0000	1	cpp:n1:606e916e83cb	0x1b670	100.0000	
-bootystateactivate	?BuildPickupIconKey@CMultiBootyState@@QAEXPAVCString@@H@Z	100.0000	100.0000	3	n1:39a464c54ca4	0x1e720	100.0000	
-bootystateactivate	?DrawBattleStats@CMultiBootyState@@QAEXXZ	100.0000	100.0000	19	n1:b9d9e48b6456	0x1ed30	100.0000	
-bootystateactivate	?FormatStatValue@CBootyState@@QAEXPAVCString@@W4BootyStatRow@@@Z	100.0000	100.0000	7	n1:cb4e63481e8f	0x1af70	100.0000	
+bootystateactivate	$anon_data_1d8abca59728ca751d720fbc30c9688b898676f84065414b840fcad61a820fe2_0	100.0000	100.0000	1	cpp:n1:606e916e83cb	0x1b670	100.0000	
+bootystateactivate	?BuildPickupIconKey@CMultiBootyState@@QAEXPAVCString@@W4PickupType@@@Z	100.0000	100.0000	4	n1:730c8ba51458	0x1e720	100.0000	
+bootystateactivate	?DrawBattleStats@CMultiBootyState@@QAEXXZ	100.0000	100.0000	20	n1:a0f726852032	0x1ed30	100.0000	
+bootystateactivate	?FormatStatValue@CBootyState@@QAEXPAVCString@@W4BootyStatRow@@@Z	100.0000	100.0000	8	n1:12ca3176e36c	0x1af70	100.0000	
 bootystateactivate	?GetName@CPlayerSlot@@QAE?AVCString@@XZ	100.0000	100.0000	1	n1:4b590303e46a	0x1f450	100.0000	
 bootystateactivate	?GetRandomNumber@CGruntzMgr@@QAEHHH@Z	100.0000	100.0000	3	n1:841640340048	0x19f50	100.0000	
-bootystateactivate	?GetWarlordName@CMultiBootyState@@QAE?AVCString@@H@Z	100.0000	100.0000	1	n1:73d9c5d882b0	0x1ec20	100.0000	
-bootystateactivate	?GetWinningPlayerIndex@CMultiBootyState@@QAEHXZ	100.0000	100.0000	8	n1:78911c565175	0x1ecf0	100.0000	
-bootystateactivate	?HandleContinueInput@CBootyState@@QAEHXZ	98.4743	98.4743	36	n1:4233d20770c3	0x1ce60	98.4743	
-bootystateactivate	?HandleContinueInput@CMultiBootyState@@QAEHXZ	100.0000	100.0000	4	n1:deb1509375ed	0x1f8a0	100.0000	
-bootystateactivate	?Init@CBootyState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	27	n1:9a59006de375	0x18830	100.0000	
-bootystateactivate	?Init@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z	92.9792	92.9792	50	n1:7ec5c3dd2da6	0x1d440	92.9792	
-bootystateactivate	?InitPerfect@CBootyState@@QAEHXZ	100.0000	100.0000	7	n1:7a0c3ef4cc95	0x1c070	100.0000	
-bootystateactivate	?InitRunningGruntz@CBootyState@@QAEHXZ	98.4014	98.4014	12	n1:a2fc345227d9	0x19920	98.4014	
-bootystateactivate	?InitScores@CBootyState@@QAEHXZ	99.9547	99.9547	26	n1:772fd33ca790	0x1a040	99.9547	
-bootystateactivate	?InitWarp@CBootyState@@QAEHXZ	99.7697	99.7697	21	n1:007dbf241eb0	0x1b450	99.7697	
-bootystateactivate	?InitWarpstonez@CBootyState@@QAEHXZ	100.0000	100.0000	15	n1:509eff9614f0	0x19540	100.0000	
-bootystateactivate	?OnEnter@CBootyState@@UAEHH@Z	100.0000	100.0000	18	n1:457d6c1b999e	0x18d30	100.0000	
-bootystateactivate	?OnEnter@CMultiBootyState@@UAEHH@Z	100.0000	100.0000	18	n1:03a49a8eca24	0x1e570	100.0000	
-bootystateactivate	?OnExit@CBootyState@@UAEHH@Z	100.0000	100.0000	16	n1:87a08c8ac1f9	0x18e40	100.0000	
-bootystateactivate	?OnExit@CMultiBootyState@@UAEHH@Z	100.0000	100.0000	16	n1:87a08c8ac1f9	0x1e660	100.0000	
-bootystateactivate	?OnKeyDown@CBootyState@@UAEHHJ@Z	100.0000	100.0000	3	n1:50d980e946ea	0x1d420	100.0000	
-bootystateactivate	?OnKeyDown@CMultiBootyState@@UAEHHJ@Z	100.0000	100.0000	3	n1:50d980e946ea	0x1f920	100.0000	
-bootystateactivate	?OnLButtonDown@CBootyState@@UAEHGHH@Z	100.0000	100.0000	3	n1:6e12c879121e	0x1d3e0	100.0000	
-bootystateactivate	?OnLButtonDown@CMultiBootyState@@UAEHGHH@Z	100.0000	100.0000	3	n1:6e12c879121e	0x1f8e0	100.0000	
-bootystateactivate	?OnPaint@CBootyState@@UAEHXZ	100.0000	100.0000	1	n1:0bf68e874155	0x1ce30	100.0000	
-bootystateactivate	?OnPaint@CMultiBootyState@@UAEHXZ	100.0000	100.0000	1	n1:0bf68e874155	0x1f870	100.0000	
-bootystateactivate	?OnRButtonDown@CBootyState@@UAEHGHH@Z	100.0000	100.0000	3	n1:6e12c879121e	0x1d400	100.0000	
-bootystateactivate	?OnRButtonDown@CMultiBootyState@@UAEHGHH@Z	100.0000	100.0000	3	n1:6e12c879121e	0x1f900	100.0000	
-bootystateactivate	?OnRebuild@CBootyState@@UAEHXZ	100.0000	100.0000	1	n1:b057a8bbd824	0x1ce10	100.0000	
-bootystateactivate	?OnRebuild@CMultiBootyState@@UAEHXZ	100.0000	100.0000	1	n1:b057a8bbd824	0x1f850	100.0000	
-bootystateactivate	?OnRestore@CBootyState@@UAEHXZ	100.0000	100.0000	15	n1:ac3fac5ac59e	0x1c8a0	100.0000	
-bootystateactivate	?OnRestore@CMultiBootyState@@UAEHXZ	100.0000	100.0000	14	n1:92342cc40b27	0x1f6f0	100.0000	
-bootystateactivate	?OnUpdate@CBootyState@@UAEHXZ	100.0000	100.0000	33	n1:4b28b92cf628	0x1c210	100.0000	
-bootystateactivate	?OnUpdate@CMultiBootyState@@UAEHXZ	100.0000	100.0000	19	n1:a95c0c0e47e1	0x1f480	100.0000	
-bootystateactivate	?PickGruntSprintStartPosition@CBootyState@@QAEXW4GruntDirection@@PAH1@Z	100.0000	100.0000	5	n1:47bc86a5c786	0x19cd0	100.0000	
+bootystateactivate	?GetRandomStartPoint@CBootyState@@AAEXHPAH0@Z	100.0000	100.0000	6	n1:dd4b711a6a48	0x19cd0	100.0000	
+bootystateactivate	?GetWarlord@CMultiBootyState@@QAE?AVCString@@H@Z	100.0000	100.0000	1	n1:73d9c5d882b0	0x1ec20	100.0000	
+bootystateactivate	?GetWinningPlayerIndex@CMultiBootyState@@QAEHXZ	100.0000	100.0000	9	n1:02794ee076b5	0x1ecf0	100.0000	
+bootystateactivate	?HandleContinueInput@CBootyState@@QAEHXZ	100.0000	100.0000	37	n1:fd61b35eef91	0x1ce60	100.0000	
+bootystateactivate	?HandleContinueInput@CMultiBootyState@@QAEHXZ	100.0000	100.0000	5	n1:2954e349194c	0x1f8a0	100.0000	
+bootystateactivate	?Init@CBootyState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	28	n1:02d5c466771f	0x18830	100.0000	
+bootystateactivate	?Init@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z	99.0990	99.0990	51	n1:0d0d6eb50414	0x1d440	99.0990	
+bootystateactivate	?InitPerfect@CBootyState@@QAEHXZ	100.0000	100.0000	8	n1:c6fc50182aed	0x1c070	100.0000	
+bootystateactivate	?InitRunningGruntz@CBootyState@@QAEHXZ	100.0000	100.0000	13	n1:d10cec3688b0	0x19920	100.0000	
+bootystateactivate	?InitScores@CBootyState@@QAEHXZ	100.0000	100.0000	27	n1:c437d4cdf74b	0x1a040	100.0000	
+bootystateactivate	?InitWarp@CBootyState@@QAEHXZ	100.0000	100.0000	22	n1:1b98b209cf6e	0x1b450	100.0000	
+bootystateactivate	?InitWarpstonez@CBootyState@@QAEHXZ	100.0000	100.0000	16	n1:226be5509b2d	0x19540	100.0000	
+bootystateactivate	?OnEnter@CBootyState@@UAEHH@Z	100.0000	100.0000	19	n1:73c0aea02cfc	0x18d30	100.0000	
+bootystateactivate	?OnEnter@CMultiBootyState@@UAEHH@Z	100.0000	100.0000	19	n1:628531728ac8	0x1e570	100.0000	
+bootystateactivate	?OnExit@CBootyState@@UAEHH@Z	100.0000	100.0000	17	n1:dc7893dc1dc2	0x18e40	100.0000	
+bootystateactivate	?OnExit@CMultiBootyState@@UAEHH@Z	100.0000	100.0000	17	n1:dc7893dc1dc2	0x1e660	100.0000	
+bootystateactivate	?OnKeyDown@CBootyState@@UAEHHJ@Z	100.0000	100.0000	4	n1:b1193ea295a6	0x1d420	100.0000	
+bootystateactivate	?OnKeyDown@CMultiBootyState@@UAEHHJ@Z	100.0000	100.0000	4	n1:b1193ea295a6	0x1f920	100.0000	
+bootystateactivate	?OnLButtonDown@CBootyState@@UAEHGHH@Z	100.0000	100.0000	4	n1:a80deef6b3a8	0x1d3e0	100.0000	
+bootystateactivate	?OnLButtonDown@CMultiBootyState@@UAEHGHH@Z	100.0000	100.0000	4	n1:a80deef6b3a8	0x1f8e0	100.0000	
+bootystateactivate	?OnPaint@CBootyState@@UAEHXZ	100.0000	100.0000	2	n1:d850c870225b	0x1ce30	100.0000	
+bootystateactivate	?OnPaint@CMultiBootyState@@UAEHXZ	100.0000	100.0000	2	n1:d850c870225b	0x1f870	100.0000	
+bootystateactivate	?OnRButtonDown@CBootyState@@UAEHGHH@Z	100.0000	100.0000	4	n1:a80deef6b3a8	0x1d400	100.0000	
+bootystateactivate	?OnRButtonDown@CMultiBootyState@@UAEHGHH@Z	100.0000	100.0000	4	n1:a80deef6b3a8	0x1f900	100.0000	
+bootystateactivate	?OnRebuild@CBootyState@@UAEHXZ	100.0000	100.0000	2	n1:c3d5b824576d	0x1ce10	100.0000	
+bootystateactivate	?OnRebuild@CMultiBootyState@@UAEHXZ	100.0000	100.0000	2	n1:c3d5b824576d	0x1f850	100.0000	
+bootystateactivate	?OnRestore@CBootyState@@UAEHXZ	100.0000	100.0000	16	n1:58fab3527f0b	0x1c8a0	100.0000	
+bootystateactivate	?OnRestore@CMultiBootyState@@UAEHXZ	100.0000	100.0000	15	n1:158b4864ddbc	0x1f6f0	100.0000	
+bootystateactivate	?OnUpdate@CBootyState@@UAEHXZ	100.0000	100.0000	34	n1:1a68eb1b5b8a	0x1c210	100.0000	
+bootystateactivate	?OnUpdate@CMultiBootyState@@UAEHXZ	100.0000	100.0000	20	n1:b0edda99ff59	0x1f480	100.0000	
 bootystateactivate	?Play@CSound@@QAEHHHHH@Z	100.0000	100.0000	10	n1:f3ff943826c3	0x1f940	100.0000	
-bootystateactivate	?ShowSecretBonusMessage@CBootyState@@QAEHXZ	100.0000	100.0000	13	n1:2c5a98d02641	0x18f00	100.0000	
-bootystateactivate	?Term@CBootyState@@UAEXXZ	98.4375	98.4375	6	n1:412933595118	0x18c90	98.4375	
-bootystateactivate	?Term@CMultiBootyState@@UAEXXZ	100.0000	100.0000	6	n1:ea2e378cbc22	0x1e520	100.0000	
-bootystateactivate	?UpdatePerfect@CBootyState@@QAEHXZ	100.0000	100.0000	17	n1:5b56a00b6c9c	0x1c0f0	100.0000	
-bootystateactivate	?UpdateRunningGruntz@CBootyState@@QAEXXZ	94.0341	94.0341	6	n1:f9d74a9ce73f	0x19b90	94.0341	
-bootystateactivate	?UpdateScores@CBootyState@@QAEHXZ	92.3644	92.3644	24	n1:41dbb5842b8e	0x1a700	92.3685	
-bootystateactivate	?UpdateText@CBootyState@@QAEXXZ	100.0000	100.0000	10	n1:794029829c5b	0x1c9d0	100.0000	
-bootystateactivate	?UpdateWarp@CBootyState@@QAEHXZ	98.7295	98.7295	44	n1:d1653d5d1ffa	0x1b690	98.7295	
-bootystateactivate	?UpdateWarpstonez@CBootyState@@QAEHXZ	98.8060	98.8060	12	n1:f5bfe1575b18	0x196c0	98.8060	
+bootystateactivate	?ShowSecretz@CBootyState@@QAEHXZ	100.0000	100.0000	14	n1:6c5619efad78	0x18f00	100.0000	
+bootystateactivate	?Term@CBootyState@@UAEXXZ	100.0000	100.0000	7	n1:f835bdee5dff	0x18c90	100.0000	
+bootystateactivate	?Term@CMultiBootyState@@UAEXXZ	100.0000	100.0000	7	n1:06f9e7edd080	0x1e520	100.0000	
+bootystateactivate	?UpdatePerfect@CBootyState@@QAEHXZ	100.0000	100.0000	18	n1:c907b26250b7	0x1c0f0	100.0000	
+bootystateactivate	?UpdateRunningGruntz@CBootyState@@QAEHXZ	100.0000	100.0000	7	n1:4460fce6bdd3	0x19b90	100.0000	
+bootystateactivate	?UpdateScores@CBootyState@@QAEHXZ	100.0000	100.0000	25	n1:8cb37f0e8f7a	0x1a700	100.0000	
+bootystateactivate	?UpdateText@CBootyState@@QAEXXZ	100.0000	100.0000	11	n1:29041b5eb34f	0x1c9d0	100.0000	
+bootystateactivate	?UpdateWarp@CBootyState@@QAEHXZ	99.4216	99.4216	45	n1:bc13ee540d0f	0x1b690	99.4216	
+bootystateactivate	?UpdateWarpstonez@CBootyState@@QAEHXZ	100.0000	100.0000	13	n1:53344b7388aa	0x196c0	100.0000	
 brickz	?FindPathWithEndpointOverrides@CMapMgr@@QAEHHHHHPAVCPtrList@@HHH@Z	90.2761	90.2761	9	n1:defdad868138	0x81e10	90.2761	
 brickz	?LineIsClear@CMapMgr@@QAEHHHHH@Z	100.0000	100.0000	2	n1:cab243329afb	0x82250	100.0000	
 brickz	?UpdateDiagonals@CMapMgr@@QAEHPAVCGruntzMgr@@@Z	90.1655	90.1655	7	n1:405e2a085b22	0x82030	90.1655	

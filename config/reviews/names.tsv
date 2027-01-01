@@ -457,7 +457,7 @@ struct:PidWriteHeader	struct	PidWriteHeader	include/DDrawMgr/DDrawShadeBlit.h	4	
 typedef:ShadeRect	typedef	ShadeRect	include/DDrawMgr/DDrawShadeBlit.h	30	ours				d942319f42a4	keep	fits every use
 file:DDrawSubMgrPages.h	file	DDrawSubMgrPages.h	include/DDrawMgr/DDrawSubMgrPages.h	47	ours				64b6f1268ece	pending	
 class:CDDrawFrontSurface	class	CDDrawFrontSurface	include/DDrawMgr/DDrawSubMgrPages.h	14	ours			not judged: no destructor or default constructor has a jump	976ad345e945	pending	
-class:CDisplayBuffers	class	CDisplayBuffers	include/DDrawMgr/DDrawSubMgrPages.h	35	ours			not judged: no destructor or default constructor has a jump	976ad345e945	pending	
+class:CDisplayBuffers	class	CDisplayBuffers	include/DDrawMgr/DDrawSubMgrPages.h	33	ours			not judged: no destructor or default constructor has a jump	976ad345e945	pending	
 class:CRenderSurface	class	CRenderSurface	include/DDrawMgr/DDrawSubMgrPages.h	28	ours			not judged: no destructor or default constructor has a jump	976ad345e945	pending	
 enum:DDrawPageKind	enum	DDrawPageKind	include/DDrawMgr/DDrawSubMgrPages.h	7	ours				9123f14ad501	pending	
 enumerator:DDrawPageKind::DDRAW_PAGE_BACK	enumerator	DDrawPageKind::DDRAW_PAGE_BACK	include/DDrawMgr/DDrawSubMgrPages.h	9	ours				a664223f16b7	pending	
@@ -510,7 +510,7 @@ method:CRenderSurface::Unload	method	CRenderSurface::Unload	include/DDrawMgr/DDr
 file:DDrawSubMgrPagesInline.h	file	DDrawSubMgrPagesInline.h	include/DDrawMgr/DDrawSubMgrPagesInline.h	2	ours				d4017813e9b9	pending	
 function:FlipFrontAndRestoreOverlay	function	FlipFrontAndRestoreOverlay	include/DDrawMgr/DDrawSubMgrPagesInline.h	3	ours			not judged: no retail address	bfacd245cfc0	pending	
 file:DDrawSurfaceMgr.h	file	DDrawSurfaceMgr.h	include/DDrawMgr/DDrawSurfaceMgr.h	156	ours				10499d79304a	pending	
-class:CWap	class	CWap	include/DDrawMgr/DDrawSurfaceMgr.h	199	ours			not judged: no destructor or default constructor has a jump	df2efcca98cc	proven	jump table: 17 slots, Init of the status bar items, of CGruntzStatusBar and of CGruntMgr, the four LoadObject... of CInitLevel
+class:CWap	class	CWap	include/DDrawMgr/DDrawSurfaceMgr.h	196	ours			not judged: no destructor or default constructor has a jump	df2efcca98cc	proven	jump table: 17 slots, Init of the status bar items, of CGruntzStatusBar and of CGruntMgr, the four LoadObject... of CInitLevel
 enumerator:SURFACEMGR_CONSUME_ANIMATION_EVENTS	enumerator	SURFACEMGR_CONSUME_ANIMATION_EVENTS	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				88a50507f0c0	pending	
 enumerator:SURFACEMGR_DIRECT_OBJECT_MOVEMENT	enumerator	SURFACEMGR_DIRECT_OBJECT_MOVEMENT	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				88a50507f0c0	pending	
 enumerator:SURFACEMGR_DISABLE_SOUND	enumerator	SURFACEMGR_DISABLE_SOUND	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				88a50507f0c0	pending	
@@ -544,7 +544,7 @@ field:CWap::m_soundRegistry	field	CWap::m_soundRegistry	include/DDrawMgr/DDrawSu
 field:CWap::m_soundStream	field	CWap::m_soundStream	include/DDrawMgr/DDrawSurfaceMgr.h	16	ours				345965b40bea	pending	
 field:CWap::m_transientDrawList	field	CWap::m_transientDrawList	include/DDrawMgr/DDrawSurfaceMgr.h	11	ours				345965b40bea	pending	
 function:SetSurfaceRestoreHandler	function	SetSurfaceRestoreHandler	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			not judged: library object	7d631572c250	pending	
-method:CWap::ChildGroup	method	CWap::ChildGroup	include/DDrawMgr/DDrawSurfaceMgr.h	183	ours			not judged: no retail address	cf0a8494f607	pending	
+method:CWap::ChildGroup	method	CWap::ChildGroup	include/DDrawMgr/DDrawSurfaceMgr.h	182	ours			not judged: no retail address	cf0a8494f607	pending	
 method:CWap::Cleanup	method	CWap::Cleanup	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			not judged: library object	cf0a8494f607	pending	
 method:CWap::DispatchSerializationCallback	method	CWap::DispatchSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			not judged: library object	cf0a8494f607	pending	
 method:CWap::EnsureSoundInitialized	method	CWap::EnsureSoundInitialized	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours			not judged: library object	cf0a8494f607	pending	
@@ -726,7 +726,7 @@ method:CTransientDrawList::IsValid	method	CTransientDrawList::IsValid	include/DD
 method:CTransientDrawList::RenderAndPrune	method	CTransientDrawList::RenderAndPrune	include/DDrawMgr/DDrawWorkerList.h	2	ours			not judged: library object	e10fbed0bfdb	pending	
 method:CTransientDrawList::Unload	method	CTransientDrawList::Unload	include/DDrawMgr/DDrawWorkerList.h	1	ours			not judged: library object	e10fbed0bfdb	pending	
 file:DDrawWorkerRegistry.h	file	DDrawWorkerRegistry.h	include/DDrawMgr/DDrawWorkerRegistry.h	40	ours				90d112258615	pending	
-class:CImageSetRegistry	class	CImageSetRegistry	include/DDrawMgr/DDrawWorkerRegistry.h	41	ours			not judged: no destructor or default constructor has a jump	abab73274ec7	pending	
+class:CImageSetRegistry	class	CImageSetRegistry	include/DDrawMgr/DDrawWorkerRegistry.h	40	ours			not judged: no destructor or default constructor has a jump	abab73274ec7	pending	
 field:CImageSetRegistry::m_imageSetsByName	field	CImageSetRegistry::m_imageSetsByName	include/DDrawMgr/DDrawWorkerRegistry.h	33	ours				d4721b39c5aa	pending	
 method:CImageSetRegistry::ClearImageSets	method	CImageSetRegistry::ClearImageSets	include/DDrawMgr/DDrawWorkerRegistry.h	2	ours			not judged: library object	c584e067ef35	pending	
 method:CImageSetRegistry::CreateBlankFrameByKey	method	CImageSetRegistry::CreateBlankFrameByKey	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	pending	
@@ -822,7 +822,7 @@ union:DdDriverEnumFn	union	DdDriverEnumFn	include/DDrawMgr/DirectDrawMgr.h	1	our
 union:DdModeEnumFn	union	DdModeEnumFn	include/DDrawMgr/DirectDrawMgr.h	1	ours				38184911393e	pending	
 file:DrawSubWorkerInline.h	file	DrawSubWorkerInline.h	include/DDrawMgr/DrawSubWorkerInline.h	2	ours				66ec0fa39ae8	pending	
 file:DynamicMgr.h	file	DynamicMgr.h	include/DDrawMgr/DynamicMgr.h	149	ours				5d1414dfe4c8	keep	inferred: named after its class, which the jump table names (was DDrawChildGroup.h)
-class:CDynamicMgr	class	CDynamicMgr	include/DDrawMgr/DynamicMgr.h	91	ours			not judged: no destructor or default constructor has a jump	b0b3f682799a	keep	inferred: jump table, CSprite* GetNextSprite(); the four engine registries are C<X>Mgr with Get<X>
+class:CDynamicMgr	class	CDynamicMgr	include/DDrawMgr/DynamicMgr.h	90	ours			not judged: no destructor or default constructor has a jump	b0b3f682799a	keep	inferred: jump table, CSprite* GetNextSprite(); the four engine registries are C<X>Mgr with Get<X>
 field:CDynamicMgr::m_activeGameObjectsById	field	CDynamicMgr::m_activeGameObjectsById	include/DDrawMgr/DynamicMgr.h	8	ours				cc304e2d7f4e	pending	
 field:CDynamicMgr::m_list	field	CDynamicMgr::m_list	include/DDrawMgr/DynamicMgr.h	44	ours				cc304e2d7f4e	pending	
 field:CDynamicMgr::m_registeredGameObjectsById	field	CDynamicMgr::m_registeredGameObjectsById	include/DDrawMgr/DynamicMgr.h	42	ours				cc304e2d7f4e	pending	
@@ -846,7 +846,7 @@ method:CDynamicMgr::CreateDotObject	method	CDynamicMgr::CreateDotObject	include/
 method:CDynamicMgr::CreateNamedContainerObject	method	CDynamicMgr::CreateNamedContainerObject	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	pending	
 method:CDynamicMgr::CreateNamedDeferredObject	method	CDynamicMgr::CreateNamedDeferredObject	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	pending	
 method:CDynamicMgr::CreateNamedDotObject	method	CDynamicMgr::CreateNamedDotObject	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	pending	
-method:CDynamicMgr::CreateSprite	method	CDynamicMgr::CreateSprite	include/DDrawMgr/DynamicMgr.h	59	ours			not judged: library object	8f21f7bdceb1	pending	
+method:CDynamicMgr::CreateSprite	method	CDynamicMgr::CreateSprite	include/DDrawMgr/DynamicMgr.h	58	ours			not judged: library object	8f21f7bdceb1	pending	
 method:CDynamicMgr::CreateSpriteObject	method	CDynamicMgr::CreateSpriteObject	include/DDrawMgr/DynamicMgr.h	2	ours			not judged: library object	8f21f7bdceb1	pending	
 method:CDynamicMgr::DeactivateObjectAt	method	CDynamicMgr::DeactivateObjectAt	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	pending	
 method:CDynamicMgr::DeserializeObjects	method	CDynamicMgr::DeserializeObjects	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	pending	
@@ -1701,7 +1701,7 @@ method:CDirectSoundMgr::TickVolumeRamps	method	CDirectSoundMgr::TickVolumeRamps	
 method:CDirectSoundMgr::ValidateRestore	method	CDirectSoundMgr::ValidateRestore	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	pending	
 method:CDirectSoundMgr::VolumeToAttenuation	method	CDirectSoundMgr::VolumeToAttenuation	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	pending	
 file:SoundStream.h	file	SoundStream.h	include/Dsndmgr/SoundStream.h	18	ours				5ce106b86efa	pending	
-class:SoundStream	class	SoundStream	include/Dsndmgr/SoundStream.h	32	ours			not judged: no destructor or default constructor has a jump	66690d2ea66d	pending	
+class:SoundStream	class	SoundStream	include/Dsndmgr/SoundStream.h	30	ours			not judged: no destructor or default constructor has a jump	66690d2ea66d	pending	
 field:SoundStream::m_voices	field	SoundStream::m_voices	include/Dsndmgr/SoundStream.h	6	ours				b794f918efb3	pending	
 method:SoundStream::CreateStreamVoice	method	SoundStream::CreateStreamVoice	include/Dsndmgr/SoundStream.h	1	ours			not judged: library object	0df6bc0a2712	pending	
 method:SoundStream::DestroyVoice	method	SoundStream::DestroyVoice	include/Dsndmgr/SoundStream.h	5	ours			not judged: library object	0df6bc0a2712	pending	
@@ -1787,25 +1787,25 @@ function:PercentToMidiVolume	function	PercentToMidiVolume	include/Dsndmgr/Volume
 file:Enums.h	file	Enums.h	include/Enums.h	229	ours				d60079d85bab	pending	
 macro:AT	macro	AT	include/Enums.h	84	ours				b6a495f506f5	pending	
 macro:BIT	macro	BIT	include/Enums.h	0	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	116	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	114	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_BEGIN_SPLIT	macro	GZ_ENUM_BEGIN_SPLIT	include/Enums.h	8	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_BITFIELD	macro	GZ_ENUM_BITFIELD	include/Enums.h	0	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	140	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	140	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	116	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	141	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	141	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	114	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_END_SPLIT	macro	GZ_ENUM_END_SPLIT	include/Enums.h	8	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_BEGIN	macro	GZ_ENUM_FLAGS_BEGIN	include/Enums.h	28	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_END	macro	GZ_ENUM_FLAGS_END	include/Enums.h	28	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_OPS	macro	GZ_ENUM_FLAGS_OPS	include/Enums.h	26	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_FORWARD	macro	GZ_ENUM_FORWARD	include/Enums.h	17	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_FORWARD_SPLIT	macro	GZ_ENUM_FORWARD_SPLIT	include/Enums.h	0	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_FORWARD	macro	GZ_ENUM_FORWARD	include/Enums.h	16	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_FORWARD_SPLIT	macro	GZ_ENUM_FORWARD_SPLIT	include/Enums.h	1	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_PARAM	macro	GZ_ENUM_PARAM	include/Enums.h	24	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_RETURN	macro	GZ_ENUM_RETURN	include/Enums.h	2	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	34	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	136	ours				b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1803	ours				b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1907	ours				b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	3	ours				f082d3d92718	pending	
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	pending	
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	pending	
@@ -1844,13 +1844,13 @@ file:FontBlendInline.h	file	FontBlendInline.h	include/Font/FontBlendInline.h	1	o
 function:BlendChannel	function	BlendChannel	include/Font/FontBlendInline.h	3	ours			not judged: no retail address	3d09bf0bfaac	pending	
 function:BlendPixel16	function	BlendPixel16	include/Font/FontBlendInline.h	1	ours			not judged: no retail address	3d09bf0bfaac	pending	
 function:RunRightEdge	function	RunRightEdge	include/Font/FontBlendInline.h	1	ours			not judged: no retail address	3d09bf0bfaac	pending	
-file:FontSel.h	file	FontSel.h	include/Font/FontSel.h	1	ours				7e79d01605cd	pending	
+file:FontSel.h	file	FontSel.h	include/Font/FontSel.h	2	ours				7e79d01605cd	pending	
 enum:FontSel	enum	FontSel	include/Font/FontSel.h	2	ours				f43f351ba104	pending	
-enumerator:FontSel::FONTSEL_LARGE	enumerator	FontSel::FONTSEL_LARGE	include/Font/FontSel.h	1	ours				72f5e1cb6903	pending	
-enumerator:FontSel::FONTSEL_MEDIUM	enumerator	FontSel::FONTSEL_MEDIUM	include/Font/FontSel.h	1	ours				72f5e1cb6903	pending	
-enumerator:FontSel::FONTSEL_SMALL	enumerator	FontSel::FONTSEL_SMALL	include/Font/FontSel.h	1	ours				72f5e1cb6903	pending	
-enumerator:FontSel::FONTSEL_TINY	enumerator	FontSel::FONTSEL_TINY	include/Font/FontSel.h	1	ours				72f5e1cb6903	pending	
-file:Globals.h	file	Globals.h	include/Globals.h	58	ours				500569f94119	pending	
+enumerator:FontSel::FONTSEL_LARGE	enumerator	FontSel::FONTSEL_LARGE	include/Font/FontSel.h	8	ours				72f5e1cb6903	pending	
+enumerator:FontSel::FONTSEL_MEDIUM	enumerator	FontSel::FONTSEL_MEDIUM	include/Font/FontSel.h	16	ours				72f5e1cb6903	pending	
+enumerator:FontSel::FONTSEL_SMALL	enumerator	FontSel::FONTSEL_SMALL	include/Font/FontSel.h	6	ours				72f5e1cb6903	pending	
+enumerator:FontSel::FONTSEL_TINY	enumerator	FontSel::FONTSEL_TINY	include/Font/FontSel.h	2	ours				72f5e1cb6903	pending	
+file:Globals.h	file	Globals.h	include/Globals.h	59	ours				500569f94119	pending	
 class:CRange	class	CRange	include/Globals.h	2	lineage	nolf-global-point-range-abs-helpers		not judged: no destructor or default constructor has a jump	4e26681dd9e4	auto:lineage	
 field:CRange::m_fMax	field	CRange::m_fMax	include/Globals.h	2	ours				47403ba2c933	pending	
 field:CRange::m_fMin	field	CRange::m_fMin	include/Globals.h	2	ours				47403ba2c933	pending	
@@ -1978,7 +1978,7 @@ method:CAmbientSoundMgr::SetPosition	method	CAmbientSoundMgr::SetPosition	includ
 method:CAmbientSoundMgr::StopAll	method	CAmbientSoundMgr::StopAll	include/Gruntz/AmbientSoundMgr.h	4	ours			fits	b0cb3e97cf3d	proven	jump table: common to the managers (was Stop)
 method:CAmbientSoundMgr::Term	method	CAmbientSoundMgr::Term	include/Gruntz/AmbientSoundMgr.h	1	ours			fits	b0cb3e97cf3d	proven	jump table: common to the managers (was Deactivate)
 file:AniAdvanceCursor.h	file	AniAdvanceCursor.h	include/Gruntz/AniAdvanceCursor.h	149	ours				a463e4131d5e	pending	
-class:CAniAdvanceCursor	class	CAniAdvanceCursor	include/Gruntz/AniAdvanceCursor.h	26	ours			not judged: no destructor or default constructor has a jump	e1b3b0255c85	pending	
+class:CAniAdvanceCursor	class	CAniAdvanceCursor	include/Gruntz/AniAdvanceCursor.h	25	ours			not judged: no destructor or default constructor has a jump	e1b3b0255c85	pending	
 enumerator:ANI_DURATION_SCALE_ONE_BITS	enumerator	ANI_DURATION_SCALE_ONE_BITS	include/Gruntz/AniAdvanceCursor.h	1	ours				c5f9b6f63765	pending	
 field:CAniAdvanceCursor::m_animation	field	CAniAdvanceCursor::m_animation	include/Gruntz/AniAdvanceCursor.h	37	ours				04d24a9efc4d	pending	
 field:CAniAdvanceCursor::m_boundObject	field	CAniAdvanceCursor::m_boundObject	include/Gruntz/AniAdvanceCursor.h	22	ours				04d24a9efc4d	pending	
@@ -2138,16 +2138,16 @@ method:CAttract::OnRestore	method	CAttract::OnRestore	include/Gruntz/Attract.h	1
 method:CAttract::OnUpdate	method	CAttract::OnUpdate	include/Gruntz/Attract.h	0	ours			fits	8edfab89e95c	proven	jump table: 11 of 11 states (was Render)
 method:CAttract::Term	method	CAttract::Term	include/Gruntz/Attract.h	1	ours			fits	8edfab89e95c	proven	jump table: 11 of 11 states (was ReleaseResources)
 file:BankMgr.h	file	BankMgr.h	include/Gruntz/BankMgr.h	8	ours				0615dcde13ee	pending	
-file:BattleStatRow.h	file	BattleStatRow.h	include/Gruntz/BattleStatRow.h	1	ours				4d478dff9c26	pending	
-enum:BattleStatRow	enum	BattleStatRow	include/Gruntz/BattleStatRow.h	2	ours				d4a216b03ff9	pending	
-enumerator:BattleStatRow::BATTLEROW_COUNT	enumerator	BattleStatRow::BATTLEROW_COUNT	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	pending	
-enumerator:BattleStatRow::BATTLEROW_CURSEZ	enumerator	BattleStatRow::BATTLEROW_CURSEZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	pending	
-enumerator:BattleStatRow::BATTLEROW_FORTZ	enumerator	BattleStatRow::BATTLEROW_FORTZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	pending	
-enumerator:BattleStatRow::BATTLEROW_GRUNTZ	enumerator	BattleStatRow::BATTLEROW_GRUNTZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	pending	
-enumerator:BattleStatRow::BATTLEROW_KILLZ	enumerator	BattleStatRow::BATTLEROW_KILLZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	pending	
-enumerator:BattleStatRow::BATTLEROW_POWERUPZ	enumerator	BattleStatRow::BATTLEROW_POWERUPZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	pending	
-enumerator:BattleStatRow::BATTLEROW_TOOLZ	enumerator	BattleStatRow::BATTLEROW_TOOLZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	pending	
-enumerator:BattleStatRow::BATTLEROW_TOYZ	enumerator	BattleStatRow::BATTLEROW_TOYZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	pending	
+file:BattleStatRow.h	file	BattleStatRow.h	include/Gruntz/BattleStatRow.h	1	ours				4d478dff9c26	keep	named for its enumeration
+enum:BattleStatRow	enum	BattleStatRow	include/Gruntz/BattleStatRow.h	1	ours				d4a216b03ff9	keep	the seven rows of the battle statistics
+enumerator:BattleStatRow::BATTLEROW_COUNT	enumerator	BattleStatRow::BATTLEROW_COUNT	include/Gruntz/BattleStatRow.h	2	ours				0e58297a780f	keep	the label retail draws in that row
+enumerator:BattleStatRow::BATTLEROW_CURSEZ	enumerator	BattleStatRow::BATTLEROW_CURSEZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	keep	the label retail draws in that row
+enumerator:BattleStatRow::BATTLEROW_FORTZ	enumerator	BattleStatRow::BATTLEROW_FORTZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	keep	the label retail draws in that row
+enumerator:BattleStatRow::BATTLEROW_GRUNTZ	enumerator	BattleStatRow::BATTLEROW_GRUNTZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	keep	the label retail draws in that row
+enumerator:BattleStatRow::BATTLEROW_KILLZ	enumerator	BattleStatRow::BATTLEROW_KILLZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	keep	the label retail draws in that row
+enumerator:BattleStatRow::BATTLEROW_POWERUPZ	enumerator	BattleStatRow::BATTLEROW_POWERUPZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	keep	the label retail draws in that row
+enumerator:BattleStatRow::BATTLEROW_TOOLZ	enumerator	BattleStatRow::BATTLEROW_TOOLZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	keep	the label retail draws in that row
+enumerator:BattleStatRow::BATTLEROW_TOYZ	enumerator	BattleStatRow::BATTLEROW_TOYZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	keep	the label retail draws in that row
 file:BattlezDifficulty.h	file	BattlezDifficulty.h	include/Gruntz/BattlezDifficulty.h	111	ours				07ceb84bd5b4	keep	holds the BattlezDifficulty enum
 enum:BattlezDifficulty	enum	BattlezDifficulty	include/Gruntz/BattlezDifficulty.h	13	ours				2e2fd40d2f33	keep	ours; the three values index the EasyDifficulty, NormalDifficulty and HardDifficulty attributes
 enumerator:BattlezDifficulty::BZDIFF_EASY	enumerator	BattlezDifficulty::BZDIFF_EASY	include/Gruntz/BattlezDifficulty.h	11	ours				e531bc1a2f4c	keep	reads the EasyDifficulty attribute
@@ -2373,84 +2373,73 @@ method:CBoomerang::Archive	method	CBoomerang::Archive	include/Gruntz/Boomerang.h
 method:CBoomerang::GetUserClassType	method	CBoomerang::GetUserClassType	include/Gruntz/Boomerang.h	0	ours			fits	b2b398f69ab5	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CBoomerang::Init	method	CBoomerang::Init	include/Gruntz/Boomerang.h	0	ours			fits	b2b398f69ab5	proven	jump table: 2 of 2 (was LaunchProjectile)
 method:CBoomerang::Move	method	CBoomerang::Move	include/Gruntz/Boomerang.h	0	ours			fits	b2b398f69ab5	proven	jump table: 3 of 3 (was AdvanceMotion)
-file:BootyCheatState.h	file	BootyCheatState.h	include/Gruntz/BootyCheatState.h	1	ours				47701fd2c17c	pending	
-global:g_bootyCheatMessagesLoaded	global	g_bootyCheatMessagesLoaded	include/Gruntz/BootyCheatState.h	2	ours				312c6d61db9e	pending	
-file:BootyMessages.h	file	BootyMessages.h	include/Gruntz/BootyMessages.h	1	ours				7f9e701cd01c	pending	
-field:BootyCheatMessage::m_description	field	BootyCheatMessage::m_description	include/Gruntz/BootyMessages.h	4	ours				e72b126f2124	pending	
-field:BootyCheatMessage::m_encodedCode	field	BootyCheatMessage::m_encodedCode	include/Gruntz/BootyMessages.h	2	ours				e72b126f2124	pending	
-global:g_bootyLetterCoords	global	g_bootyLetterCoords	include/Gruntz/BootyMessages.h	7	ours				b7d1da752aa7	pending	
-global:g_bootyStatLabelRects	global	g_bootyStatLabelRects	include/Gruntz/BootyMessages.h	5	ours				b7d1da752aa7	pending	
-global:g_bootyStatLabels	global	g_bootyStatLabels	include/Gruntz/BootyMessages.h	3	ours				b7d1da752aa7	pending	
-global:g_secretRatioScale	global	g_secretRatioScale	include/Gruntz/BootyMessages.h	1	ours				b7d1da752aa7	pending	
-struct:BootyCheatMessage	struct	BootyCheatMessage	include/Gruntz/BootyMessages.h	2	ours			not judged: no destructor or default constructor has a jump	8f7a5d59cb58	pending	
-file:BootySeqPhase.h	file	BootySeqPhase.h	include/Gruntz/BootySeqPhase.h	2	ours				d86ee3645f76	pending	
-enum:BootySeqPhase	enum	BootySeqPhase	include/Gruntz/BootySeqPhase.h	3	ours				8b5cbc5bb737	pending	
-enumerator:BootySeqPhase::BOOTYSEQ_DONE	enumerator	BootySeqPhase::BOOTYSEQ_DONE	include/Gruntz/BootySeqPhase.h	3	ours				f77f133b09dd	pending	
-enumerator:BootySeqPhase::BOOTYSEQ_GLITTER	enumerator	BootySeqPhase::BOOTYSEQ_GLITTER	include/Gruntz/BootySeqPhase.h	2	ours				f77f133b09dd	pending	
-enumerator:BootySeqPhase::BOOTYSEQ_PERFECT_BONUS	enumerator	BootySeqPhase::BOOTYSEQ_PERFECT_BONUS	include/Gruntz/BootySeqPhase.h	6	ours				f77f133b09dd	pending	
-enumerator:BootySeqPhase::BOOTYSEQ_SECRET_PENDING	enumerator	BootySeqPhase::BOOTYSEQ_SECRET_PENDING	include/Gruntz/BootySeqPhase.h	2	ours				f77f133b09dd	pending	
-enumerator:BootySeqPhase::BOOTYSEQ_STAT_REVEAL	enumerator	BootySeqPhase::BOOTYSEQ_STAT_REVEAL	include/Gruntz/BootySeqPhase.h	2	ours				f77f133b09dd	pending	
-enumerator:BootySeqPhase::BOOTYSEQ_WARP_CUE	enumerator	BootySeqPhase::BOOTYSEQ_WARP_CUE	include/Gruntz/BootySeqPhase.h	4	ours				f77f133b09dd	pending	
-enumerator:BootySeqPhase::BOOTYSEQ_WARP_LETTER_REVEAL	enumerator	BootySeqPhase::BOOTYSEQ_WARP_LETTER_REVEAL	include/Gruntz/BootySeqPhase.h	2	ours				f77f133b09dd	pending	
-file:BootyStatRow.h	file	BootyStatRow.h	include/Gruntz/BootyStatRow.h	2	ours				f62321d6a138	pending	
-enum:BootyStatRow	enum	BootyStatRow	include/Gruntz/BootyStatRow.h	5	ours				5e5d509435ad	pending	
-enumerator:BootyStatRow::BOOTYSTAT_COINZ	enumerator	BootyStatRow::BOOTYSTAT_COINZ	include/Gruntz/BootyStatRow.h	1	ours				b9a83b650628	pending	
-enumerator:BootyStatRow::BOOTYSTAT_COUNT	enumerator	BootyStatRow::BOOTYSTAT_COUNT	include/Gruntz/BootyStatRow.h	0	ours				b9a83b650628	pending	
-enumerator:BootyStatRow::BOOTYSTAT_GRUNTZ_EXITED	enumerator	BootyStatRow::BOOTYSTAT_GRUNTZ_EXITED	include/Gruntz/BootyStatRow.h	1	ours				b9a83b650628	pending	
-enumerator:BootyStatRow::BOOTYSTAT_GRUNTZ_LOST	enumerator	BootyStatRow::BOOTYSTAT_GRUNTZ_LOST	include/Gruntz/BootyStatRow.h	1	ours				b9a83b650628	pending	
-enumerator:BootyStatRow::BOOTYSTAT_POWERUPZ	enumerator	BootyStatRow::BOOTYSTAT_POWERUPZ	include/Gruntz/BootyStatRow.h	1	ours				b9a83b650628	pending	
-enumerator:BootyStatRow::BOOTYSTAT_SECRETZ	enumerator	BootyStatRow::BOOTYSTAT_SECRETZ	include/Gruntz/BootyStatRow.h	1	ours				b9a83b650628	pending	
-enumerator:BootyStatRow::BOOTYSTAT_TIME	enumerator	BootyStatRow::BOOTYSTAT_TIME	include/Gruntz/BootyStatRow.h	1	ours				b9a83b650628	pending	
-enumerator:BootyStatRow::BOOTYSTAT_TOOLZ	enumerator	BootyStatRow::BOOTYSTAT_TOOLZ	include/Gruntz/BootyStatRow.h	1	ours				b9a83b650628	pending	
-enumerator:BootyStatRow::BOOTYSTAT_TOYZ	enumerator	BootyStatRow::BOOTYSTAT_TOYZ	include/Gruntz/BootyStatRow.h	1	ours				b9a83b650628	pending	
-file:BootyState.h	file	BootyState.h	include/Gruntz/BootyState.h	2	ours				6614bbe5bfc9	pending	
+file:BootySeqPhase.h	file	BootySeqPhase.h	include/Gruntz/BootySeqPhase.h	2	ours				d86ee3645f76	keep	named for its enumeration
+enum:BootySeqPhase	enum	BootySeqPhase	include/Gruntz/BootySeqPhase.h	2	ours				8b5cbc5bb737	keep	the phases of both booty screens
+enumerator:BootySeqPhase::BOOTYSEQ_FINISHED	enumerator	BootySeqPhase::BOOTYSEQ_FINISHED	include/Gruntz/BootySeqPhase.h	6	ours				f77f133b09dd	keep	renamed from BootySeqPhase::BOOTYSEQ_PERFECT_BONUS. done; everything is shown; input leaves the screen
+enumerator:BootySeqPhase::BOOTYSEQ_SCORES	enumerator	BootySeqPhase::BOOTYSEQ_SCORES	include/Gruntz/BootySeqPhase.h	2	ours				f77f133b09dd	keep	renamed from BootySeqPhase::BOOTYSEQ_STAT_REVEAL. done; UpdateRunningGruntz and UpdateScores run
+enumerator:BootySeqPhase::BOOTYSEQ_SECRET_BONUS	enumerator	BootySeqPhase::BOOTYSEQ_SECRET_BONUS	include/Gruntz/BootySeqPhase.h	5	ours				f77f133b09dd	keep	renamed from BootySeqPhase::BOOTYSEQ_DONE. done; ShowSecretz owns the screen
+enumerator:BootySeqPhase::BOOTYSEQ_START	enumerator	BootySeqPhase::BOOTYSEQ_START	include/Gruntz/BootySeqPhase.h	4	ours				f77f133b09dd	keep	renamed from BootySeqPhase::BOOTYSEQ_WARP_CUE. done; the first frame
+enumerator:BootySeqPhase::BOOTYSEQ_WARP	enumerator	BootySeqPhase::BOOTYSEQ_WARP	include/Gruntz/BootySeqPhase.h	2	ours				f77f133b09dd	keep	renamed from BootySeqPhase::BOOTYSEQ_WARP_LETTER_REVEAL. done; UpdateWarp runs
+enumerator:BootySeqPhase::BOOTYSEQ_WARPSTONEZ	enumerator	BootySeqPhase::BOOTYSEQ_WARPSTONEZ	include/Gruntz/BootySeqPhase.h	2	ours				f77f133b09dd	keep	renamed from BootySeqPhase::BOOTYSEQ_GLITTER. done; UpdateWarpstonez runs
+file:BootyStatRow.h	file	BootyStatRow.h	include/Gruntz/BootyStatRow.h	2	ours				f62321d6a138	keep	named for its enumeration
+enum:BootyStatRow	enum	BootyStatRow	include/Gruntz/BootyStatRow.h	5	ours				5e5d509435ad	keep	the eight rows of the scores
+enumerator:BootyStatRow::BOOTYSTAT_COINZ	enumerator	BootyStatRow::BOOTYSTAT_COINZ	include/Gruntz/BootyStatRow.h	7	ours				b9a83b650628	keep	the row of s_scoreLabels it indexes
+enumerator:BootyStatRow::BOOTYSTAT_COUNT	enumerator	BootyStatRow::BOOTYSTAT_COUNT	include/Gruntz/BootyStatRow.h	20	ours				b9a83b650628	keep	the row of s_scoreLabels it indexes
+enumerator:BootyStatRow::BOOTYSTAT_GRUNTZ_EXITED	enumerator	BootyStatRow::BOOTYSTAT_GRUNTZ_EXITED	include/Gruntz/BootyStatRow.h	7	ours				b9a83b650628	keep	the row of s_scoreLabels it indexes
+enumerator:BootyStatRow::BOOTYSTAT_GRUNTZ_LOST	enumerator	BootyStatRow::BOOTYSTAT_GRUNTZ_LOST	include/Gruntz/BootyStatRow.h	7	ours				b9a83b650628	keep	the row of s_scoreLabels it indexes
+enumerator:BootyStatRow::BOOTYSTAT_POWERUPZ	enumerator	BootyStatRow::BOOTYSTAT_POWERUPZ	include/Gruntz/BootyStatRow.h	7	ours				b9a83b650628	keep	the row of s_scoreLabels it indexes
+enumerator:BootyStatRow::BOOTYSTAT_SECRETZ	enumerator	BootyStatRow::BOOTYSTAT_SECRETZ	include/Gruntz/BootyStatRow.h	7	ours				b9a83b650628	keep	the row of s_scoreLabels it indexes
+enumerator:BootyStatRow::BOOTYSTAT_TIME	enumerator	BootyStatRow::BOOTYSTAT_TIME	include/Gruntz/BootyStatRow.h	6	ours				b9a83b650628	keep	the row of s_scoreLabels it indexes
+enumerator:BootyStatRow::BOOTYSTAT_TOOLZ	enumerator	BootyStatRow::BOOTYSTAT_TOOLZ	include/Gruntz/BootyStatRow.h	7	ours				b9a83b650628	keep	the row of s_scoreLabels it indexes
+enumerator:BootyStatRow::BOOTYSTAT_TOYZ	enumerator	BootyStatRow::BOOTYSTAT_TOYZ	include/Gruntz/BootyStatRow.h	7	ours				b9a83b650628	keep	the row of s_scoreLabels it indexes
+file:BootyState.h	file	BootyState.h	include/Gruntz/BootyState.h	2	ours				6614bbe5bfc9	keep	declares CBootyState and CMultiBootyState
 class:CBootyState	class	CBootyState	include/Gruntz/BootyState.h	27	rtti	RTTI class CBootyState		fits	2694cd2c91b2	auto:rtti	
 class:CMultiBootyState	class	CMultiBootyState	include/Gruntz/BootyState.h	17	rtti	RTTI class CMultiBootyState		fits	2694cd2c91b2	auto:rtti	
-field:CBootyState::m_bombSprites	field	CBootyState::m_bombSprites	include/Gruntz/BootyState.h	12	ours				18352f019d14	pending	
-field:CBootyState::m_bootyPerfectSprite	field	CBootyState::m_bootyPerfectSprite	include/Gruntz/BootyState.h	5	ours				18352f019d14	pending	
-field:CBootyState::m_completionHintHandled	field	CBootyState::m_completionHintHandled	include/Gruntz/BootyState.h	5	ours				18352f019d14	pending	
-field:CBootyState::m_completionHintVisible	field	CBootyState::m_completionHintVisible	include/Gruntz/BootyState.h	3	ours				18352f019d14	pending	
-field:CBootyState::m_completionTitleVisible	field	CBootyState::m_completionTitleVisible	include/Gruntz/BootyState.h	4	ours				18352f019d14	pending	
-field:CBootyState::m_explosionSprites	field	CBootyState::m_explosionSprites	include/Gruntz/BootyState.h	13	ours				18352f019d14	pending	
-field:CBootyState::m_frameTiming	field	CBootyState::m_frameTiming	include/Gruntz/BootyState.h	4	ours				18352f019d14	pending	
-field:CBootyState::m_goKartSprites	field	CBootyState::m_goKartSprites	include/Gruntz/BootyState.h	13	ours				18352f019d14	pending	
-field:CBootyState::m_letterPlaceholderSprites	field	CBootyState::m_letterPlaceholderSprites	include/Gruntz/BootyState.h	15	ours				18352f019d14	pending	
-field:CBootyState::m_letterRevealSprites	field	CBootyState::m_letterRevealSprites	include/Gruntz/BootyState.h	37	ours				18352f019d14	pending	
-field:CBootyState::m_letterRevealStarted	field	CBootyState::m_letterRevealStarted	include/Gruntz/BootyState.h	6	ours				18352f019d14	pending	
-field:CBootyState::m_missingLetterSoundStarted	field	CBootyState::m_missingLetterSoundStarted	include/Gruntz/BootyState.h	6	ours				18352f019d14	pending	
-field:CBootyState::m_pieceOrbitAngle	field	CBootyState::m_pieceOrbitAngle	include/Gruntz/BootyState.h	4	ours				18352f019d14	pending	
-field:CBootyState::m_pieceOrbitRadius	field	CBootyState::m_pieceOrbitRadius	include/Gruntz/BootyState.h	4	ours				18352f019d14	pending	
-field:CBootyState::m_pieceOrbitX	field	CBootyState::m_pieceOrbitX	include/Gruntz/BootyState.h	4	ours				18352f019d14	pending	
-field:CBootyState::m_pieceOrbitY	field	CBootyState::m_pieceOrbitY	include/Gruntz/BootyState.h	4	ours				18352f019d14	pending	
-field:CBootyState::m_readyFlags	field	CBootyState::m_readyFlags	include/Gruntz/BootyState.h	6	ours				18352f019d14	pending	
-field:CBootyState::m_sequencePhase	field	CBootyState::m_sequencePhase	include/Gruntz/BootyState.h	10	ours				18352f019d14	pending	
-field:CBootyState::m_showAreaSummary	field	CBootyState::m_showAreaSummary	include/Gruntz/BootyState.h	23	ours				18352f019d14	pending	
-field:CBootyState::m_showCampaignSecret	field	CBootyState::m_showCampaignSecret	include/Gruntz/BootyState.h	4	ours				18352f019d14	pending	
-field:CBootyState::m_skipAnimations	field	CBootyState::m_skipAnimations	include/Gruntz/BootyState.h	6	ours				18352f019d14	pending	
-field:CBootyState::m_sprintSprites	field	CBootyState::m_sprintSprites	include/Gruntz/BootyState.h	8	ours				18352f019d14	pending	
-field:CBootyState::m_statIcons	field	CBootyState::m_statIcons	include/Gruntz/BootyState.h	36	ours				18352f019d14	pending	
-field:CBootyState::m_statLabelVisible	field	CBootyState::m_statLabelVisible	include/Gruntz/BootyState.h	6	ours				18352f019d14	pending	
-field:CBootyState::m_statRowIndex	field	CBootyState::m_statRowIndex	include/Gruntz/BootyState.h	23	ours				18352f019d14	pending	
-field:CBootyState::m_warpLetterIndex	field	CBootyState::m_warpLetterIndex	include/Gruntz/BootyState.h	34	ours				18352f019d14	pending	
-field:CBootyState::m_warpStoneGlitterSprite	field	CBootyState::m_warpStoneGlitterSprite	include/Gruntz/BootyState.h	4	ours				18352f019d14	pending	
-field:CBootyState::m_warpStonePieceIndex	field	CBootyState::m_warpStonePieceIndex	include/Gruntz/BootyState.h	7	ours				18352f019d14	pending	
-field:CBootyState::m_warpStonePieceSprites	field	CBootyState::m_warpStonePieceSprites	include/Gruntz/BootyState.h	10	ours				18352f019d14	pending	
-field:CMultiBootyState::m_curseIcons	field	CMultiBootyState::m_curseIcons	include/Gruntz/BootyState.h	8	ours				18352f019d14	pending	
-field:CMultiBootyState::m_flagSprites	field	CMultiBootyState::m_flagSprites	include/Gruntz/BootyState.h	8	ours				18352f019d14	pending	
-field:CMultiBootyState::m_gruntSprites	field	CMultiBootyState::m_gruntSprites	include/Gruntz/BootyState.h	14	ours				18352f019d14	pending	
-field:CMultiBootyState::m_puddleSprites	field	CMultiBootyState::m_puddleSprites	include/Gruntz/BootyState.h	8	ours				18352f019d14	pending	
-field:CMultiBootyState::m_reserved1b4	field	CMultiBootyState::m_reserved1b4	include/Gruntz/BootyState.h	2	ours		address-name		b9deaab78802	pending	
-field:CMultiBootyState::m_sequenceState	field	CMultiBootyState::m_sequenceState	include/Gruntz/BootyState.h	4	ours				18352f019d14	pending	
-field:CMultiBootyState::m_tabSprites	field	CMultiBootyState::m_tabSprites	include/Gruntz/BootyState.h	9	ours				18352f019d14	pending	
-field:CMultiBootyState::m_timedPowerupIcons	field	CMultiBootyState::m_timedPowerupIcons	include/Gruntz/BootyState.h	8	ours				18352f019d14	pending	
-field:CMultiBootyState::m_toolIcons	field	CMultiBootyState::m_toolIcons	include/Gruntz/BootyState.h	8	ours				18352f019d14	pending	
-field:CMultiBootyState::m_toyIcons	field	CMultiBootyState::m_toyIcons	include/Gruntz/BootyState.h	8	ours				18352f019d14	pending	
-field:CMultiBootyState::m_winnerFortSprite	field	CMultiBootyState::m_winnerFortSprite	include/Gruntz/BootyState.h	8	ours				18352f019d14	pending	
-field:CMultiBootyState::m_winnerWarlordSprite	field	CMultiBootyState::m_winnerWarlordSprite	include/Gruntz/BootyState.h	9	ours				18352f019d14	pending	
-global:g_bootyStatValueRects	global	g_bootyStatValueRects	include/Gruntz/BootyState.h	13	ours				bf0510d0a6bc	pending	
-method:CBootyState::FormatStatValue	method	CBootyState::FormatStatValue	include/Gruntz/BootyState.h	3	ours			out	fb2b1946e2ed	pending	
+field:CBootyState::m_bombSprites	field	CBootyState::m_bombSprites	include/Gruntz/BootyState.h	16	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_bootyPerfectSprite	field	CBootyState::m_bootyPerfectSprite	include/Gruntz/BootyState.h	7	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_completionHintHandled	field	CBootyState::m_completionHintHandled	include/Gruntz/BootyState.h	5	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_completionHintVisible	field	CBootyState::m_completionHintVisible	include/Gruntz/BootyState.h	3	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_completionTitleVisible	field	CBootyState::m_completionTitleVisible	include/Gruntz/BootyState.h	4	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_explosionSprites	field	CBootyState::m_explosionSprites	include/Gruntz/BootyState.h	17	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_frameTimer	field	CBootyState::m_frameTimer	include/Gruntz/BootyState.h	3	ours				18352f019d14	keep	renamed from CBootyState::m_frameTiming. done; a CTimer like the others
+field:CBootyState::m_goKartSprites	field	CBootyState::m_goKartSprites	include/Gruntz/BootyState.h	16	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_letterGruntSprites	field	CBootyState::m_letterGruntSprites	include/Gruntz/BootyState.h	42	ours				18352f019d14	keep	renamed from CBootyState::m_letterRevealSprites. done; the gruntz that walk to the letters
+field:CBootyState::m_letterIcons	field	CBootyState::m_letterIcons	include/Gruntz/BootyState.h	18	ours				18352f019d14	keep	renamed from CBootyState::m_letterPlaceholderSprites. done; the letters themselves, dimmed where the level is still ahead
+field:CBootyState::m_letterPickupStarted	field	CBootyState::m_letterPickupStarted	include/Gruntz/BootyState.h	6	ours				18352f019d14	keep	renamed from CBootyState::m_letterRevealStarted. done; the grunt plays its pickup animation
+field:CBootyState::m_missingLetterSoundStarted	field	CBootyState::m_missingLetterSoundStarted	include/Gruntz/BootyState.h	6	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_pieceOrbitAngle	field	CBootyState::m_pieceOrbitAngle	include/Gruntz/BootyState.h	4	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_pieceOrbitRadius	field	CBootyState::m_pieceOrbitRadius	include/Gruntz/BootyState.h	5	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_pieceOrbitX	field	CBootyState::m_pieceOrbitX	include/Gruntz/BootyState.h	4	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_pieceOrbitY	field	CBootyState::m_pieceOrbitY	include/Gruntz/BootyState.h	4	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_runningGruntSprites	field	CBootyState::m_runningGruntSprites	include/Gruntz/BootyState.h	13	ours				18352f019d14	keep	renamed from CBootyState::m_sprintSprites. done; InitRunningGruntz makes them
+field:CBootyState::m_scoreIcons	field	CBootyState::m_scoreIcons	include/Gruntz/BootyState.h	53	ours				18352f019d14	keep	renamed from CBootyState::m_statIcons. done; InitScores makes them
+field:CBootyState::m_scoreIndex	field	CBootyState::m_scoreIndex	include/Gruntz/BootyState.h	32	ours				18352f019d14	keep	renamed from CBootyState::m_statRowIndex. done; the row UpdateScores is at
+field:CBootyState::m_scoreLabelVisible	field	CBootyState::m_scoreLabelVisible	include/Gruntz/BootyState.h	6	ours				18352f019d14	keep	renamed from CBootyState::m_statLabelVisible. done; the pair of m_scoreValueVisible
+field:CBootyState::m_scoreValueVisible	field	CBootyState::m_scoreValueVisible	include/Gruntz/BootyState.h	6	ours				18352f019d14	keep	renamed from CBootyState::m_readyFlags. done; UpdateText draws the value of a row where it is set
+field:CBootyState::m_sequencePhase	field	CBootyState::m_sequencePhase	include/Gruntz/BootyState.h	12	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_showAreaSummary	field	CBootyState::m_showAreaSummary	include/Gruntz/BootyState.h	23	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_showCampaignSecret	field	CBootyState::m_showCampaignSecret	include/Gruntz/BootyState.h	4	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_skipAnimations	field	CBootyState::m_skipAnimations	include/Gruntz/BootyState.h	6	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_warpLetterIndex	field	CBootyState::m_warpLetterIndex	include/Gruntz/BootyState.h	38	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_warpStoneGlitterSprite	field	CBootyState::m_warpStoneGlitterSprite	include/Gruntz/BootyState.h	8	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_warpStonePieceIndex	field	CBootyState::m_warpStonePieceIndex	include/Gruntz/BootyState.h	9	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CBootyState::m_warpStonePieceSprites	field	CBootyState::m_warpStonePieceSprites	include/Gruntz/BootyState.h	17	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CMultiBootyState::m_curseIcons	field	CMultiBootyState::m_curseIcons	include/Gruntz/BootyState.h	9	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CMultiBootyState::m_flagSprites	field	CMultiBootyState::m_flagSprites	include/Gruntz/BootyState.h	9	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CMultiBootyState::m_gruntSprites	field	CMultiBootyState::m_gruntSprites	include/Gruntz/BootyState.h	15	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CMultiBootyState::m_puddleSprites	field	CMultiBootyState::m_puddleSprites	include/Gruntz/BootyState.h	9	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CMultiBootyState::m_reserved1b4	field	CMultiBootyState::m_reserved1b4	include/Gruntz/BootyState.h	2	ours		address-name		b9deaab78802	todo	only ever zeroed, by the constructor and Init; marked @identity-TODO
+field:CMultiBootyState::m_sequencePhase	field	CMultiBootyState::m_sequencePhase	include/Gruntz/BootyState.h	4	ours				18352f019d14	keep	renamed from CMultiBootyState::m_sequenceState. done; a BootySeqPhase like the other class
+field:CMultiBootyState::m_tabSprites	field	CMultiBootyState::m_tabSprites	include/Gruntz/BootyState.h	10	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CMultiBootyState::m_timedPowerupIcons	field	CMultiBootyState::m_timedPowerupIcons	include/Gruntz/BootyState.h	9	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CMultiBootyState::m_toolIcons	field	CMultiBootyState::m_toolIcons	include/Gruntz/BootyState.h	9	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CMultiBootyState::m_toyIcons	field	CMultiBootyState::m_toyIcons	include/Gruntz/BootyState.h	9	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CMultiBootyState::m_winnerFortSprite	field	CMultiBootyState::m_winnerFortSprite	include/Gruntz/BootyState.h	9	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+field:CMultiBootyState::m_winnerWarlordSprite	field	CMultiBootyState::m_winnerWarlordSprite	include/Gruntz/BootyState.h	10	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+method:CBootyState::FormatStatValue	method	CBootyState::FormatStatValue	include/Gruntz/BootyState.h	3	ours			out	fb2b1946e2ed	keep	ours, says what it does; retail's jump table refutes it as the original
+method:CBootyState::GetRandomStartPoint	method	CBootyState::GetRandomStartPoint	include/Gruntz/BootyState.h	1	ours			fits	fb2b1946e2ed	keep	renamed from CBootyState::PickGruntSprintStartPosition. done; inferred: fits as private void (int, int*, int*), 0.87%, and says what it does. The decoration QAEXHPAH1@Z of the lead is not one the compiler writes
 method:CBootyState::GetType	method	CBootyState::GetType	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 11 of 11 states (was GetStateId)
-method:CBootyState::HandleContinueInput	method	CBootyState::HandleContinueInput	include/Gruntz/BootyState.h	3	ours			out	fb2b1946e2ed	pending	
+method:CBootyState::HandleContinueInput	method	CBootyState::HandleContinueInput	include/Gruntz/BootyState.h	3	ours			out	fb2b1946e2ed	keep	ours, says what it does; retail's jump table refutes it as the original
 method:CBootyState::Init	method	CBootyState::Init	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 11 of 11 states (was LoadGameAssetNamespaces)
 method:CBootyState::InitPerfect	method	CBootyState::InitPerfect	include/Gruntz/BootyState.h	1	ours			fits	fb2b1946e2ed	proven	jump table: 6 of 6, one pattern (was BuildBootyPerfectAnimation)
 method:CBootyState::InitRunningGruntz	method	CBootyState::InitRunningGruntz	include/Gruntz/BootyState.h	1	ours			fits	fb2b1946e2ed	proven	jump table: the pair; `Init` and `Update` as in the other three (was BuildGruntSprintAnimation)
@@ -2461,59 +2450,58 @@ method:CBootyState::OnEnter	method	CBootyState::OnEnter	include/Gruntz/BootyStat
 method:CBootyState::OnExit	method	CBootyState::OnExit	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 10 of 10 states (was LeaveState)
 method:CBootyState::OnKeyDown	method	CBootyState::OnKeyDown	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 9 of 9 states
 method:CBootyState::OnLButtonDown	method	CBootyState::OnLButtonDown	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 10 of 10 states
-method:CBootyState::OnPaint	method	CBootyState::OnPaint	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	pending	
+method:CBootyState::OnPaint	method	CBootyState::OnPaint	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	keep	override of CState::OnPaint; fits in both classes
 method:CBootyState::OnRButtonDown	method	CBootyState::OnRButtonDown	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 4 of 4 states
 method:CBootyState::OnRebuild	method	CBootyState::OnRebuild	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 9 of 9 states (was RestoreDisplay)
 method:CBootyState::OnRestore	method	CBootyState::OnRestore	include/Gruntz/BootyState.h	1	ours			fits	fb2b1946e2ed	proven	jump table: 9 of 9 states (was RestoreGraphics)
 method:CBootyState::OnUpdate	method	CBootyState::OnUpdate	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 11 of 11 states (was Render)
-method:CBootyState::PickGruntSprintStartPosition	method	CBootyState::PickGruntSprintStartPosition	include/Gruntz/BootyState.h	1	ours			out	fb2b1946e2ed	pending	
-method:CBootyState::ShowSecretBonusMessage	method	CBootyState::ShowSecretBonusMessage	include/Gruntz/BootyState.h	3	ours			out	fb2b1946e2ed	pending	
+method:CBootyState::ShowSecretz	method	CBootyState::ShowSecretz	include/Gruntz/BootyState.h	3	ours			fits	fb2b1946e2ed	keep	renamed from CBootyState::ShowSecretBonusMessage. done; inferred: fits, 0.37%, and the screen calls itself the Secret of Secretz
 method:CBootyState::Term	method	CBootyState::Term	include/Gruntz/BootyState.h	1	ours			fits	fb2b1946e2ed	proven	jump table: 11 of 11 states (was ReleaseResources)
 method:CBootyState::UpdatePerfect	method	CBootyState::UpdatePerfect	include/Gruntz/BootyState.h	1	ours			fits	fb2b1946e2ed	proven	jump table: 6 of 6, one pattern (was CheckPerfectBonus)
-method:CBootyState::UpdateRunningGruntz	method	CBootyState::UpdateRunningGruntz	include/Gruntz/BootyState.h	2	ours			out	fb2b1946e2ed	keep	inferred: jump table names int UpdateRunningGruntz(); ours returns void, so the slot stays out until the result is modelled (was UpdateGruntSprintAnimation)
+method:CBootyState::UpdateRunningGruntz	method	CBootyState::UpdateRunningGruntz	include/Gruntz/BootyState.h	2	ours			fits	fb2b1946e2ed	keep	inferred: jump table names int UpdateRunningGruntz(); ours returns void, so the slot stays out until the result is modelled (was UpdateGruntSprintAnimation)
 method:CBootyState::UpdateScores	method	CBootyState::UpdateScores	include/Gruntz/BootyState.h	3	ours			fits	fb2b1946e2ed	proven	jump table: 6 of 6, one pattern (was UpdateStatRevealAnimation)
 method:CBootyState::UpdateText	method	CBootyState::UpdateText	include/Gruntz/BootyState.h	3	ours			fits	fb2b1946e2ed	keep	inferred: jump table: likely (was DrawCompletionOverlay)
 method:CBootyState::UpdateWarp	method	CBootyState::UpdateWarp	include/Gruntz/BootyState.h	2	ours			fits	fb2b1946e2ed	proven	jump table: 6 of 6, one pattern (was UpdateWarpLetterRevealAnimation)
 method:CBootyState::UpdateWarpstonez	method	CBootyState::UpdateWarpstonez	include/Gruntz/BootyState.h	1	ours			fits	fb2b1946e2ed	proven	jump table: the pair, the only one; `Init` and `Update` as in the other three (was UpdateWarpStoneGlitterAnimation)
-method:CMultiBootyState::BuildPickupIconKey	method	CMultiBootyState::BuildPickupIconKey	include/Gruntz/BootyState.h	4	ours			out	fb2b1946e2ed	pending	
-method:CMultiBootyState::DrawBattleStats	method	CMultiBootyState::DrawBattleStats	include/Gruntz/BootyState.h	2	ours			out	fb2b1946e2ed	pending	
+method:CMultiBootyState::BuildPickupIconKey	method	CMultiBootyState::BuildPickupIconKey	include/Gruntz/BootyState.h	4	ours			out	fb2b1946e2ed	keep	ours, says what it does; retail's jump table refutes it as the original
+method:CMultiBootyState::DrawBattleStats	method	CMultiBootyState::DrawBattleStats	include/Gruntz/BootyState.h	2	ours			out	fb2b1946e2ed	keep	ours, says what it does; retail's jump table refutes it as the original
 method:CMultiBootyState::GetType	method	CMultiBootyState::GetType	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 11 of 11 states (was GetStateId)
-method:CMultiBootyState::GetWarlordName	method	CMultiBootyState::GetWarlordName	include/Gruntz/BootyState.h	3	ours			out	fb2b1946e2ed	pending	
-method:CMultiBootyState::GetWinningPlayerIndex	method	CMultiBootyState::GetWinningPlayerIndex	include/Gruntz/BootyState.h	4	ours			out	fb2b1946e2ed	pending	
-method:CMultiBootyState::HandleContinueInput	method	CMultiBootyState::HandleContinueInput	include/Gruntz/BootyState.h	3	ours			out	fb2b1946e2ed	pending	
+method:CMultiBootyState::GetWarlord	method	CMultiBootyState::GetWarlord	include/Gruntz/BootyState.h	3	ours			fits	fb2b1946e2ed	keep	renamed from CMultiBootyState::GetWarlordName. done; inferred: fits, 0.79%, with the signature it has
+method:CMultiBootyState::GetWinningPlayerIndex	method	CMultiBootyState::GetWinningPlayerIndex	include/Gruntz/BootyState.h	4	ours			out	fb2b1946e2ed	keep	ours, says what it does; retail's jump table refutes it as the original
+method:CMultiBootyState::HandleContinueInput	method	CMultiBootyState::HandleContinueInput	include/Gruntz/BootyState.h	3	ours			out	fb2b1946e2ed	keep	ours, says what it does; retail's jump table refutes it as the original
 method:CMultiBootyState::Init	method	CMultiBootyState::Init	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 11 of 11 states (was LoadGameAssetNamespaces)
 method:CMultiBootyState::OnEnter	method	CMultiBootyState::OnEnter	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 10 of 10 states (was EnterState)
 method:CMultiBootyState::OnExit	method	CMultiBootyState::OnExit	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 10 of 10 states (was LeaveState)
 method:CMultiBootyState::OnKeyDown	method	CMultiBootyState::OnKeyDown	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 9 of 9 states
 method:CMultiBootyState::OnLButtonDown	method	CMultiBootyState::OnLButtonDown	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 10 of 10 states
-method:CMultiBootyState::OnPaint	method	CMultiBootyState::OnPaint	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	pending	
+method:CMultiBootyState::OnPaint	method	CMultiBootyState::OnPaint	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	keep	override of CState::OnPaint; fits in both classes
 method:CMultiBootyState::OnRButtonDown	method	CMultiBootyState::OnRButtonDown	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 4 of 4 states
 method:CMultiBootyState::OnRebuild	method	CMultiBootyState::OnRebuild	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 9 of 9 states (was RestoreDisplay)
 method:CMultiBootyState::OnRestore	method	CMultiBootyState::OnRestore	include/Gruntz/BootyState.h	1	ours			fits	fb2b1946e2ed	proven	jump table: 9 of 9 states (was RestoreGraphics)
 method:CMultiBootyState::OnUpdate	method	CMultiBootyState::OnUpdate	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 11 of 11 states (was Render)
 method:CMultiBootyState::Term	method	CMultiBootyState::Term	include/Gruntz/BootyState.h	1	ours			fits	fb2b1946e2ed	proven	jump table: 11 of 11 states (was ReleaseResources)
-file:BootyStateActivate.h	file	BootyStateActivate.h	include/Gruntz/BootyStateActivate.h	1	ours				11383562e88f	pending	
-enum:SecretBonusTier	enum	SecretBonusTier	include/Gruntz/BootyStateActivate.h	1	ours				c3f962aac84c	pending	
-enumerator:BOOTY_EXPLOSION_COUNT	enumerator	BOOTY_EXPLOSION_COUNT	include/Gruntz/BootyStateActivate.h	1	ours				72925022c9d3	pending	
-enumerator:SecretBonusTier::SECRET_BONUS_TIER_ONE	enumerator	SecretBonusTier::SECRET_BONUS_TIER_ONE	include/Gruntz/BootyStateActivate.h	3	ours				72925022c9d3	pending	
-enumerator:SecretBonusTier::SECRET_BONUS_TIER_THREE	enumerator	SecretBonusTier::SECRET_BONUS_TIER_THREE	include/Gruntz/BootyStateActivate.h	1	ours				72925022c9d3	pending	
-enumerator:SecretBonusTier::SECRET_BONUS_TIER_TWO	enumerator	SecretBonusTier::SECRET_BONUS_TIER_TWO	include/Gruntz/BootyStateActivate.h	2	ours				72925022c9d3	pending	
-function:CreateSimpleAnimationSprite	function	CreateSimpleAnimationSprite	include/Gruntz/BootyStateActivate.h	23	ours			not judged: no retail address	adaa17bfc9d2	pending	
-file:BootyStateMacros.h	file	BootyStateMacros.h	include/Gruntz/BootyStateMacros.h	1	ours				5c5a954ab6e5	pending	
-macro:STAT	macro	STAT	include/Gruntz/BootyStateMacros.h	18	ours				e14416b99e3d	pending	
-file:BootyStatsInline.h	file	BootyStatsInline.h	include/Gruntz/BootyStatsInline.h	1	ours				38f5b8f80d56	pending	
-function:sumRun	function	sumRun	include/Gruntz/BootyStatsInline.h	4	ours			not judged: no retail address	e468115cffc7	pending	
-file:BootyWalkAnim.h	file	BootyWalkAnim.h	include/Gruntz/BootyWalkAnim.h	1	ours				0ef0d71a98ec	pending	
-global:g_bootyCursePos	global	g_bootyCursePos	include/Gruntz/BootyWalkAnim.h	1	ours				e5647e4eac30	pending	
-global:g_bootyFlagPos	global	g_bootyFlagPos	include/Gruntz/BootyWalkAnim.h	2	ours				e5647e4eac30	pending	
-global:g_bootyGruntPos	global	g_bootyGruntPos	include/Gruntz/BootyWalkAnim.h	1	ours				e5647e4eac30	pending	
-global:g_bootyPuddlePos	global	g_bootyPuddlePos	include/Gruntz/BootyWalkAnim.h	1	ours				e5647e4eac30	pending	
-global:g_bootyTabPos	global	g_bootyTabPos	include/Gruntz/BootyWalkAnim.h	1	ours				e5647e4eac30	pending	
-global:g_bootyTimedPowerupPos	global	g_bootyTimedPowerupPos	include/Gruntz/BootyWalkAnim.h	1	ours				e5647e4eac30	pending	
-global:g_bootyToolPos	global	g_bootyToolPos	include/Gruntz/BootyWalkAnim.h	1	ours				e5647e4eac30	pending	
-global:g_bootyToyPos	global	g_bootyToyPos	include/Gruntz/BootyWalkAnim.h	1	ours				e5647e4eac30	pending	
-global:g_bootyWarpLetterCharacters	global	g_bootyWarpLetterCharacters	include/Gruntz/BootyWalkAnim.h	1	ours				e5647e4eac30	pending	
-global:g_bootyWarpLetterX	global	g_bootyWarpLetterX	include/Gruntz/BootyWalkAnim.h	8	ours				e5647e4eac30	pending	
+file:BootyStateActivate.h	file	BootyStateActivate.h	include/Gruntz/BootyStateActivate.h	1	ours				11383562e88f	keep	follows BootyStateActivate.cpp; see the proposal to rename both to BootyState
+enumerator:BOOTY_CHEATS_PER_AREA	enumerator	BOOTY_CHEATS_PER_AREA	include/Gruntz/BootyStateActivate.h	5	ours				72925022c9d3	keep	the attributes file has C1 to C3 per area
+enumerator:BOOTY_CHEAT_COUNT	enumerator	BOOTY_CHEAT_COUNT	include/Gruntz/BootyStateActivate.h	2	ours				72925022c9d3	keep	eight areas of three and the one for a perfect game
+enumerator:BOOTY_CHEAT_GAME_PERFECT	enumerator	BOOTY_CHEAT_GAME_PERFECT	include/Gruntz/BootyStateActivate.h	2	ours				72925022c9d3	keep	the Secret of Secretz
+enumerator:BOOTY_FRAME_MS	enumerator	BOOTY_FRAME_MS	include/Gruntz/BootyStateActivate.h	2	ours				72925022c9d3	keep	the interval of the state's frame timer
+enumerator:CHEAT_CODE_SHIFT	enumerator	CHEAT_CODE_SHIFT	include/Gruntz/BootyStateActivate.h	1	ours				72925022c9d3	keep	CCheatMgr adds the same 61 to what is typed
+enumerator:PERFECT_MARGIN_PX	enumerator	PERFECT_MARGIN_PX	include/Gruntz/BootyStateActivate.h	3	ours				72925022c9d3	keep	how far off the screen the PERFECT sprite starts and ends
+enumerator:WARPLETTER_START_Y	enumerator	WARPLETTER_START_Y	include/Gruntz/BootyStateActivate.h	3	ours				72925022c9d3	keep	where a grunt starts to walk to its letter
+enumerator:WARPLETTER_Y	enumerator	WARPLETTER_Y	include/Gruntz/BootyStateActivate.h	5	ours				72925022c9d3	keep	the row of the warp letters
+field:BootyCheatInfo::m_description	field	BootyCheatInfo::m_description	include/Gruntz/BootyStateActivate.h	3	ours				85c083d72091	keep	the Desc value of the cheat in the attributes file
+field:BootyCheatInfo::m_encodedCode	field	BootyCheatInfo::m_encodedCode	include/Gruntz/BootyStateActivate.h	3	ours				85c083d72091	keep	the Text value, each letter 61 too high until ShowSecretz decodes it
+function:CreateSimpleAnimationSprite	function	CreateSimpleAnimationSprite	include/Gruntz/BootyStateActivate.h	24	ours			not judged: no retail address	adaa17bfc9d2	keep	creates a sprite of the SimpleAnimation logic; 22 sites
+function:DecodeCheatCode	function	DecodeCheatCode	include/Gruntz/BootyStateActivate.h	2	ours			not judged: no retail address	adaa17bfc9d2	keep	undoes what CCheatMgr does to a typed code
+function:GetScreenX	function	GetScreenX	include/Gruntz/BootyStateActivate.h	6	ours			not judged: no retail address	adaa17bfc9d2	keep	see the proposal for CRenderState::GetScreenX
+function:GetScreenY	function	GetScreenY	include/Gruntz/BootyStateActivate.h	3	ours			not judged: no retail address	adaa17bfc9d2	keep	see the proposal for CRenderState::GetScreenY
+function:GetWarpLetterName	function	GetWarpLetterName	include/Gruntz/BootyStateActivate.h	3	ours			not judged: no retail address	adaa17bfc9d2	keep	the letter of GRUNTZ_PICKUPS_<letter>
+function:PlayCueAtVolume	function	PlayCueAtVolume	include/Gruntz/BootyStateActivate.h	3	ours			not judged: no retail address	adaa17bfc9d2	keep	see the proposal for CSoundMgr::PlayCue
+function:SetScreenX	function	SetScreenX	include/Gruntz/BootyStateActivate.h	34	ours			not judged: no retail address	adaa17bfc9d2	keep	see the proposal for CRenderState::SetScreenX
+function:SetScreenY	function	SetScreenY	include/Gruntz/BootyStateActivate.h	32	ours			not judged: no retail address	adaa17bfc9d2	keep	see the proposal for CRenderState::SetScreenY
+function:SumCounts	function	SumCounts	include/Gruntz/BootyStateActivate.h	4	ours			not judged: no retail address	adaa17bfc9d2	keep	see the proposal for CStatsMgr
+macro:STAT	macro	STAT	include/Gruntz/BootyStateActivate.h	18	ours				3a974c26f2f0	keep	the value of the current area or of the level
+struct:BootyCheatInfo	struct	BootyCheatInfo	include/Gruntz/BootyStateActivate.h	1	ours			not judged: no destructor or default constructor has a jump	872d7e88a526	keep	one cheat of the BootyCheatz section
 file:BrickTileId.h	file	BrickTileId.h	include/Gruntz/BrickTileId.h	13	ours				fed89c29e874	pending	
 enum:BrickTileId	enum	BrickTileId	include/Gruntz/BrickTileId.h	17	ours				e857abb6b0f8	pending	
 enumerator:BrickTileId::BRICKTILE_BLACK_1	enumerator	BrickTileId::BRICKTILE_BLACK_1	include/Gruntz/BrickTileId.h	17	ours				cf149783debf	pending	
@@ -2598,7 +2586,6 @@ enumerator:BridgeTileId::BRIDGETILE_TOGGLE_WATER_UP	enumerator	BridgeTileId::BRI
 enumerator:BridgeTileId::BRIDGETILE_WATER_DOWN	enumerator	BridgeTileId::BRIDGETILE_WATER_DOWN	include/Gruntz/BridgeTileId.h	2	ours				a7b651932e18	pending	
 enumerator:BridgeTileId::BRIDGETILE_WATER_UP	enumerator	BridgeTileId::BRIDGETILE_WATER_UP	include/Gruntz/BridgeTileId.h	4	ours				a7b651932e18	pending	
 enumerator:BridgeTileId::BRIDGETILE_WATER_UP_ALT	enumerator	BridgeTileId::BRIDGETILE_WATER_UP_ALT	include/Gruntz/BridgeTileId.h	1	ours				a7b651932e18	pending	
-file:BzState.h	file	BzState.h	include/Gruntz/BzState.h	1	ours				d7d686c9dd6f	todo	declares nothing, only includes; its one includer is BootyStateActivate.cpp (other lane). Proposal: delete it and include the six headers there
 file:CBrickz.h	file	CBrickz.h	include/Gruntz/CBrickz.h	7	ours				a08e9c44cfee	keep	holds CBrickz; Brickz.h is the path cells' header
 class:CBrickz	class	CBrickz	include/Gruntz/CBrickz.h	9	rtti	RTTI class CBrickz		fits	ce782c1fd497	auto:rtti	
 global:CBrickz::m_stateMap	global	CBrickz::m_stateMap	include/Gruntz/CBrickz.h	1	ours				3e6baed19f48	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CBrickz>::s_table)
@@ -2682,9 +2669,9 @@ method:CTimer::Archive	method	CTimer::Archive	include/Gruntz/ClockInterval.h	37	
 method:CTimer::Clear	method	CTimer::Clear	include/Gruntz/ClockInterval.h	39	ours			not judged: no retail address	5506591fc8f8	pending	
 method:CTimer::Deadline	method	CTimer::Deadline	include/Gruntz/ClockInterval.h	1	ours			not judged: no retail address	5506591fc8f8	pending	
 method:CTimer::Elapsed	method	CTimer::Elapsed	include/Gruntz/ClockInterval.h	10	ours			not judged: no retail address	5506591fc8f8	pending	
-method:CTimer::Expired	method	CTimer::Expired	include/Gruntz/ClockInterval.h	70	ours			not judged: no retail address	5506591fc8f8	pending	
-method:CTimer::GetInterval	method	CTimer::GetInterval	include/Gruntz/ClockInterval.h	4	ours			not judged: no retail address	5506591fc8f8	pending	
-method:CTimer::GetStartTime	method	CTimer::GetStartTime	include/Gruntz/ClockInterval.h	3	ours			not judged: no retail address	5506591fc8f8	pending	
+method:CTimer::Expired	method	CTimer::Expired	include/Gruntz/ClockInterval.h	71	ours			not judged: no retail address	5506591fc8f8	pending	
+method:CTimer::GetInterval	method	CTimer::GetInterval	include/Gruntz/ClockInterval.h	3	ours			not judged: no retail address	5506591fc8f8	pending	
+method:CTimer::GetStartTime	method	CTimer::GetStartTime	include/Gruntz/ClockInterval.h	2	ours			not judged: no retail address	5506591fc8f8	pending	
 method:CTimer::Remaining	method	CTimer::Remaining	include/Gruntz/ClockInterval.h	9	ours			not judged: no retail address	5506591fc8f8	pending	
 method:CTimer::Start	method	CTimer::Start	include/Gruntz/ClockInterval.h	97	ours			not judged: no retail address	5506591fc8f8	pending	
 file:ColorTint.h	file	ColorTint.h	include/Gruntz/ColorTint.h	116	ours				113ded1d03ab	pending	
@@ -2699,12 +2686,12 @@ enumerator:ColorTint::TINT_DKYELLOW	enumerator	ColorTint::TINT_DKYELLOW	include/
 enumerator:ColorTint::TINT_GREEN	enumerator	ColorTint::TINT_GREEN	include/Gruntz/ColorTint.h	21	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_GREY	enumerator	ColorTint::TINT_GREY	include/Gruntz/ColorTint.h	5	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_HOTPINK	enumerator	ColorTint::TINT_HOTPINK	include/Gruntz/ColorTint.h	6	ours				c77466084abe	pending	
-enumerator:ColorTint::TINT_ORANGE	enumerator	ColorTint::TINT_ORANGE	include/Gruntz/ColorTint.h	16	ours				c77466084abe	pending	
+enumerator:ColorTint::TINT_ORANGE	enumerator	ColorTint::TINT_ORANGE	include/Gruntz/ColorTint.h	21	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_PINK	enumerator	ColorTint::TINT_PINK	include/Gruntz/ColorTint.h	7	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_PURPLE	enumerator	ColorTint::TINT_PURPLE	include/Gruntz/ColorTint.h	6	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_RED	enumerator	ColorTint::TINT_RED	include/Gruntz/ColorTint.h	7	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_TURQ	enumerator	ColorTint::TINT_TURQ	include/Gruntz/ColorTint.h	6	ours				c77466084abe	pending	
-enumerator:ColorTint::TINT_WHITE	enumerator	ColorTint::TINT_WHITE	include/Gruntz/ColorTint.h	9	ours				c77466084abe	pending	
+enumerator:ColorTint::TINT_WHITE	enumerator	ColorTint::TINT_WHITE	include/Gruntz/ColorTint.h	10	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_YELLOW	enumerator	ColorTint::TINT_YELLOW	include/Gruntz/ColorTint.h	6	ours				c77466084abe	pending	
 enumerator:TINT_COUNT	enumerator	TINT_COUNT	include/Gruntz/ColorTint.h	15	ours				c77466084abe	pending	
 file:ColorTintRef.h	file	ColorTintRef.h	include/Gruntz/ColorTintRef.h	4	ours				5f83a899bb52	pending	
@@ -2781,7 +2768,7 @@ field:Coord::m_x	field	Coord::m_x	include/Gruntz/CoordNode.h	914	ours				61112ba
 field:Coord::m_y	field	Coord::m_y	include/Gruntz/CoordNode.h	906	ours				61112bae0dd4	pending	
 macro:UNSET_COORD	macro	UNSET_COORD	include/Gruntz/CoordNode.h	10	ours				0e02dd1c1bb7	pending	
 method:Coord::Set	method	Coord::Set	include/Gruntz/CoordNode.h	223	ours			out	e60d84fa2e47	pending	
-struct:Coord	struct	Coord	include/Gruntz/CoordNode.h	746	ours			not judged: no destructor or default constructor has a jump	a43d56ba8832	pending	
+struct:Coord	struct	Coord	include/Gruntz/CoordNode.h	735	ours			not judged: no destructor or default constructor has a jump	a43d56ba8832	pending	
 file:CoordPool.h	file	CoordPool.h	include/Gruntz/CoordPool.h	108	ours				10192b22cc40	pending	
 function:RecycleCoordList	function	RecycleCoordList	include/Gruntz/CoordPool.h	5	ours			not judged: no retail address	99da60d081fc	pending	
 global:g_coordPool	global	g_coordPool	include/Gruntz/CoordPool.h	77	ours				bb1b54786936	pending	
@@ -3056,16 +3043,6 @@ method:CMultiStartDlg::UpdateButtonColours	method	CMultiStartDlg::UpdateButtonCo
 method:CMultiStartDlg::UpdateMapControls	method	CMultiStartDlg::UpdateMapControls	include/Gruntz/Dialogs.h	4	ours			fits	ad309d486eeb	pending	
 method:CMultiStartDlg::UpdateNetControls	method	CMultiStartDlg::UpdateNetControls	include/Gruntz/Dialogs.h	4	ours			fits	ad309d486eeb	pending	
 method:CMultiStartDlg::UpdatePlayers	method	CMultiStartDlg::UpdatePlayers	include/Gruntz/Dialogs.h	4	ours			fits	ad309d486eeb	pending	
-file:DirectionRingIndex.h	file	DirectionRingIndex.h	include/Gruntz/DirectionRingIndex.h	1	ours				843dec4ccf54	pending	
-enum:DirectionRingIndex	enum	DirectionRingIndex	include/Gruntz/DirectionRingIndex.h	1	ours				ca3f7662e2c6	pending	
-enumerator:DirectionRingIndex::DIRECTION_RING_EAST	enumerator	DirectionRingIndex::DIRECTION_RING_EAST	include/Gruntz/DirectionRingIndex.h	1	ours				30af5730b58f	pending	
-enumerator:DirectionRingIndex::DIRECTION_RING_NORTH	enumerator	DirectionRingIndex::DIRECTION_RING_NORTH	include/Gruntz/DirectionRingIndex.h	1	ours				30af5730b58f	pending	
-enumerator:DirectionRingIndex::DIRECTION_RING_NORTHEAST	enumerator	DirectionRingIndex::DIRECTION_RING_NORTHEAST	include/Gruntz/DirectionRingIndex.h	1	ours				30af5730b58f	pending	
-enumerator:DirectionRingIndex::DIRECTION_RING_NORTHWEST	enumerator	DirectionRingIndex::DIRECTION_RING_NORTHWEST	include/Gruntz/DirectionRingIndex.h	1	ours				30af5730b58f	pending	
-enumerator:DirectionRingIndex::DIRECTION_RING_SOUTH	enumerator	DirectionRingIndex::DIRECTION_RING_SOUTH	include/Gruntz/DirectionRingIndex.h	1	ours				30af5730b58f	pending	
-enumerator:DirectionRingIndex::DIRECTION_RING_SOUTHEAST	enumerator	DirectionRingIndex::DIRECTION_RING_SOUTHEAST	include/Gruntz/DirectionRingIndex.h	1	ours				30af5730b58f	pending	
-enumerator:DirectionRingIndex::DIRECTION_RING_SOUTHWEST	enumerator	DirectionRingIndex::DIRECTION_RING_SOUTHWEST	include/Gruntz/DirectionRingIndex.h	1	ours				30af5730b58f	pending	
-enumerator:DirectionRingIndex::DIRECTION_RING_WEST	enumerator	DirectionRingIndex::DIRECTION_RING_WEST	include/Gruntz/DirectionRingIndex.h	1	ours				30af5730b58f	pending	
 file:DoNothing.h	file	DoNothing.h	include/Gruntz/DoNothing.h	2	ours				f1575047408f	keep	named for what it declares
 class:CDoNothing	class	CDoNothing	include/Gruntz/DoNothing.h	3	rtti	RTTI class CDoNothing		fits	e1a01a757171	auto:rtti	
 method:CDoNothing::Archive	method	CDoNothing::Archive	include/Gruntz/DoNothing.h	0	ours			fits	3d83732caa7e	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
@@ -3503,7 +3480,7 @@ global:g_engineFrameDelta	global	g_engineFrameDelta	include/Gruntz/FrameClock.h	
 global:g_engineTimeMs	global	g_engineTimeMs	include/Gruntz/FrameClock.h	11	ours				a1fc758431e5	pending	
 global:g_frameDelta	global	g_frameDelta	include/Gruntz/FrameClock.h	90	ours				a1fc758431e5	pending	
 global:g_frameTicks	global	g_frameTicks	include/Gruntz/FrameClock.h	9	ours				a1fc758431e5	pending	
-global:g_frameTime	global	g_frameTime	include/Gruntz/FrameClock.h	54	ours				a1fc758431e5	pending	
+global:g_frameTime	global	g_frameTime	include/Gruntz/FrameClock.h	53	ours				a1fc758431e5	pending	
 global:g_lastNow	global	g_lastNow	include/Gruntz/FrameClock.h	18	ours				a1fc758431e5	pending	
 global:g_period100CountdownMs	global	g_period100CountdownMs	include/Gruntz/FrameClock.h	11	ours				a1fc758431e5	pending	
 global:g_period200CountdownMs	global	g_period200CountdownMs	include/Gruntz/FrameClock.h	11	ours				a1fc758431e5	pending	
@@ -3778,7 +3755,7 @@ function:GetRandomNumber	function	GetRandomNumber	include/Gruntz/GameRand.h	26	o
 function:RandRange	function	RandRange	include/Gruntz/GameRand.h	13	ours			not judged: no retail address	a6171769ffef	pending	
 function:WapRand	function	WapRand	include/Gruntz/GameRand.h	1	ours			not judged: no retail address	a6171769ffef	pending	
 file:GameRegMfcPtr.h	file	GameRegMfcPtr.h	include/Gruntz/GameRegMfcPtr.h	106	ours				f94e6b9d1fc4	pending	
-global:g_gameReg	global	g_gameReg	include/Gruntz/GameRegMfcPtr.h	1676	ours				45fb5aaaf0f6	pending	
+global:g_gameReg	global	g_gameReg	include/Gruntz/GameRegMfcPtr.h	1691	ours				45fb5aaaf0f6	pending	
 file:GameRegistry.h	file	GameRegistry.h	include/Gruntz/GameRegistry.h	114	ours				8fdb4a6bbbd3	pending	
 file:GameStateId.h	file	GameStateId.h	include/Gruntz/GameStateId.h	106	ours				2b7ef18a047b	pending	
 enum:GameStateId	enum	GameStateId	include/Gruntz/GameStateId.h	25	ours				95a036421ef5	pending	
@@ -3817,7 +3794,7 @@ global:theApp	global	theApp	include/Gruntz/GameText.h	1	ours				33a5e70cdf81	pro
 file:GlyphStringDraw.h	file	GlyphStringDraw.h	include/Gruntz/GlyphStringDraw.h	39	ours				95a2205309c8	pending	
 function:DrawTextToBackSurface	function	DrawTextToBackSurface	include/Gruntz/GlyphStringDraw.h	3	ours			out	39bec0887813	pending	
 function:DrawTextToOverlaySurface	function	DrawTextToOverlaySurface	include/Gruntz/GlyphStringDraw.h	30	ours			out	39bec0887813	pending	
-typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	217	lineage	nolf-global-point-in-rect			2d2e1469e6f9	auto:lineage	
+typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	215	lineage	nolf-global-point-in-rect			2d2e1469e6f9	auto:lineage	
 file:Grunt.h	file	Grunt.h	include/Gruntz/Grunt.h	59	ours				5dab704e7788	keep	holds CGrunt (RTTI)
 class:CGrunt	class	CGrunt	include/Gruntz/Grunt.h	540	rtti	RTTI class CGrunt		fits	49959b8ddadb	auto:rtti	
 enum:CGruntDirectionData::NameSlot	enum	CGruntDirectionData::NameSlot	include/Gruntz/Grunt.h	0	ours				ecafb2571d1a	keep	names its domain
@@ -4334,18 +4311,18 @@ global:SW	global	SW	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	pro
 global:W	global	W	include/Gruntz/GruntDirStatics.h	27	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirWest)
 file:GruntDirection.h	file	GruntDirection.h	include/Gruntz/GruntDirection.h	107	ours				54009db10ece	pending	
 class:CDirection	class	CDirection	include/Gruntz/GruntDirection.h	6	ours			not judged: no destructor or default constructor has a jump	d538dbba8d9a	keep	inferred: jump table, one Archive slot (likely)
-enum:GruntDirection	enum	GruntDirection	include/Gruntz/GruntDirection.h	10	ours				487816b7826d	pending	
+enum:GruntDirection	enum	GruntDirection	include/Gruntz/GruntDirection.h	9	ours				487816b7826d	pending	
 enumerator:GruntDirection::DIR_CENTER	enumerator	GruntDirection::DIR_CENTER	include/Gruntz/GruntDirection.h	3	ours				30fbaec5686e	pending	
 enumerator:GruntDirection::DIR_COUNT	enumerator	GruntDirection::DIR_COUNT	include/Gruntz/GruntDirection.h	2	ours				30fbaec5686e	pending	
-enumerator:GruntDirection::DIR_EAST	enumerator	GruntDirection::DIR_EAST	include/Gruntz/GruntDirection.h	14	ours				30fbaec5686e	pending	
-enumerator:GruntDirection::DIR_NORTH	enumerator	GruntDirection::DIR_NORTH	include/Gruntz/GruntDirection.h	14	ours				30fbaec5686e	pending	
-enumerator:GruntDirection::DIR_NORTHEAST	enumerator	GruntDirection::DIR_NORTHEAST	include/Gruntz/GruntDirection.h	14	ours				30fbaec5686e	pending	
-enumerator:GruntDirection::DIR_NORTHWEST	enumerator	GruntDirection::DIR_NORTHWEST	include/Gruntz/GruntDirection.h	14	ours				30fbaec5686e	pending	
-enumerator:GruntDirection::DIR_RING_COUNT	enumerator	GruntDirection::DIR_RING_COUNT	include/Gruntz/GruntDirection.h	1	ours				30fbaec5686e	pending	
-enumerator:GruntDirection::DIR_SOUTH	enumerator	GruntDirection::DIR_SOUTH	include/Gruntz/GruntDirection.h	14	ours				30fbaec5686e	pending	
-enumerator:GruntDirection::DIR_SOUTHEAST	enumerator	GruntDirection::DIR_SOUTHEAST	include/Gruntz/GruntDirection.h	14	ours				30fbaec5686e	pending	
-enumerator:GruntDirection::DIR_SOUTHWEST	enumerator	GruntDirection::DIR_SOUTHWEST	include/Gruntz/GruntDirection.h	14	ours				30fbaec5686e	pending	
-enumerator:GruntDirection::DIR_WEST	enumerator	GruntDirection::DIR_WEST	include/Gruntz/GruntDirection.h	14	ours				30fbaec5686e	pending	
+enumerator:GruntDirection::DIR_EAST	enumerator	GruntDirection::DIR_EAST	include/Gruntz/GruntDirection.h	15	ours				30fbaec5686e	pending	
+enumerator:GruntDirection::DIR_NORTH	enumerator	GruntDirection::DIR_NORTH	include/Gruntz/GruntDirection.h	15	ours				30fbaec5686e	pending	
+enumerator:GruntDirection::DIR_NORTHEAST	enumerator	GruntDirection::DIR_NORTHEAST	include/Gruntz/GruntDirection.h	15	ours				30fbaec5686e	pending	
+enumerator:GruntDirection::DIR_NORTHWEST	enumerator	GruntDirection::DIR_NORTHWEST	include/Gruntz/GruntDirection.h	15	ours				30fbaec5686e	pending	
+enumerator:GruntDirection::DIR_RING_COUNT	enumerator	GruntDirection::DIR_RING_COUNT	include/Gruntz/GruntDirection.h	4	ours				30fbaec5686e	pending	
+enumerator:GruntDirection::DIR_SOUTH	enumerator	GruntDirection::DIR_SOUTH	include/Gruntz/GruntDirection.h	15	ours				30fbaec5686e	pending	
+enumerator:GruntDirection::DIR_SOUTHEAST	enumerator	GruntDirection::DIR_SOUTHEAST	include/Gruntz/GruntDirection.h	15	ours				30fbaec5686e	pending	
+enumerator:GruntDirection::DIR_SOUTHWEST	enumerator	GruntDirection::DIR_SOUTHWEST	include/Gruntz/GruntDirection.h	15	ours				30fbaec5686e	pending	
+enumerator:GruntDirection::DIR_WEST	enumerator	GruntDirection::DIR_WEST	include/Gruntz/GruntDirection.h	15	ours				30fbaec5686e	pending	
 field:CDirection::m_column	field	CDirection::m_column	include/Gruntz/GruntDirection.h	15	ours				59dbc1cb565f	pending	
 field:CDirection::m_direction	field	CDirection::m_direction	include/Gruntz/GruntDirection.h	21	ours				59dbc1cb565f	pending	
 field:CDirection::m_row	field	CDirection::m_row	include/Gruntz/GruntDirection.h	15	ours				59dbc1cb565f	pending	
@@ -5000,7 +4977,7 @@ method:CGruntzMapMgr::ReleaseCellOccupancy	method	CGruntzMapMgr::ReleaseCellOccu
 method:CGruntzMapMgr::Term	method	CGruntzMapMgr::Term	include/Gruntz/GruntzMapMgr.h	2	ours			fits	6bcbcf7bc36a	proven	jump table: 11 of 11, the family Term (was Reset)
 method:CGruntzMapMgr::TileIdAt	method	CGruntzMapMgr::TileIdAt	include/Gruntz/GruntzMapMgr.h	4	ours			not judged: no retail address	6bcbcf7bc36a	pending	
 file:GruntzMgr.h	file	GruntzMgr.h	include/Gruntz/GruntzMgr.h	104	ours				213553d1227b	keep	the class CGruntzMgr
-class:CGruntzMgr	class	CGruntzMgr	include/Gruntz/GruntzMgr.h	335	rtti	RTTI class CGruntzMgr		fits	c07a61f84caf	auto:rtti	
+class:CGruntzMgr	class	CGruntzMgr	include/Gruntz/GruntzMgr.h	334	rtti	RTTI class CGruntzMgr		fits	c07a61f84caf	auto:rtti	
 field:CGruntzMgr::m_chatLog	field	CGruntzMgr::m_chatLog	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	rename:m_chatMgr	proposal, in the inline body of ChatLog(): a CChatMgr
 field:CGruntzMgr::m_cheatMgr	field	CGruntzMgr::m_cheatMgr	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_colorDepth	field	CGruntzMgr::m_colorDepth	include/Gruntz/GruntzMgr.h	14	ours				53f2bbf27f55	keep	fits every reader and writer
@@ -5129,7 +5106,7 @@ method:CGruntzMgr::GetCurrentState	method	CGruntzMgr::GetCurrentState	include/Gr
 method:CGruntzMgr::GetDvdMoviePath	method	CGruntzMgr::GetDvdMoviePath	include/Gruntz/GruntzMgr.h	0	ours			fits	ea12605d6fc3	keep	renamed from CGruntzMgr::BuildMoviePath. done with an int parameter, inferred; fits its slot in retail's jump table (0.22%); it finds the .vob files of a DVD
 method:CGruntzMgr::GetEasyMode	method	CGruntzMgr::GetEasyMode	include/Gruntz/GruntzMgr.h	22	ours			not judged: no retail address	ea12605d6fc3	keep	names the member it reads or writes
 method:CGruntzMgr::GetGameMode	method	CGruntzMgr::GetGameMode	include/Gruntz/GruntzMgr.h	113	ours			not judged: no retail address	ea12605d6fc3	keep	names the member it reads or writes
-method:CGruntzMgr::GetGameStats	method	CGruntzMgr::GetGameStats	include/Gruntz/GruntzMgr.h	88	ours			not judged: no retail address	ea12605d6fc3	rename:GetStatsMgr	proposal: the class is CStatsMgr, as GetMapMgr and GetCheatMgr
+method:CGruntzMgr::GetGameStats	method	CGruntzMgr::GetGameStats	include/Gruntz/GruntzMgr.h	103	ours			not judged: no retail address	ea12605d6fc3	rename:GetStatsMgr	proposal: the class is CStatsMgr, as GetMapMgr and GetCheatMgr
 method:CGruntzMgr::GetGruntzDriveLetter	method	CGruntzMgr::GetGruntzDriveLetter	include/Gruntz/GruntzMgr.h	4	ours			out	ea12605d6fc3	rename:GetCdRomDriveLetter	proposal, used outside as a free function of the same name; fits its slot in retail's jump table (0.45%), lead
 method:CGruntzMgr::GetLevelCRC	method	CGruntzMgr::GetLevelCRC	include/Gruntz/GruntzMgr.h	4	ours			fits	ea12605d6fc3	keep	inferred: jump table: likely (was ResolveLevelChecksum)
 method:CGruntzMgr::GetLightFxMgr	method	CGruntzMgr::GetLightFxMgr	include/Gruntz/GruntzMgr.h	20	ours			not judged: no retail address	ea12605d6fc3	rename:GetLightMgr	proposal: the class is CLightMgr, as GetMapMgr and GetCheatMgr
@@ -5250,7 +5227,7 @@ method:CGruntzMgr::UpdateGameplayInput	method	CGruntzMgr::UpdateGameplayInput	in
 method:CGruntzMgr::UpdateStats	method	CGruntzMgr::UpdateStats	include/Gruntz/GruntzMgr.h	5	ours			fits	ea12605d6fc3	keep	inferred: jump table: it writes `CStatsMgr` back (was CommitSinglePlayerProgress)
 method:CGruntzMgr::VoiceMgr	method	CGruntzMgr::VoiceMgr	include/Gruntz/GruntzMgr.h	141	ours			not judged: no retail address	ea12605d6fc3	rename:GetVoiceMgr	proposal: as GetMapMgr and GetCheatMgr
 method:CGruntzMgr::WarpToPosition	method	CGruntzMgr::WarpToPosition	include/Gruntz/GruntzMgr.h	0	ours			fits	ea12605d6fc3	keep	renamed from CGruntzMgr::WarpCheat. done; fits its slot in retail's jump table (0.22%); Claw's menu label is Warp to Position
-method:CGruntzMgr::World	method	CGruntzMgr::World	include/Gruntz/GruntzMgr.h	377	ours			not judged: no retail address	ea12605d6fc3	keep	the CWap; GetWap by the pattern of GetMapMgr, no evidence of its own
+method:CGruntzMgr::World	method	CGruntzMgr::World	include/Gruntz/GruntzMgr.h	376	ours			not judged: no retail address	ea12605d6fc3	keep	the CWap; GetWap by the pattern of GetMapMgr, no evidence of its own
 typedef:CGruntzMgr::ScanCb	typedef	CGruntzMgr::ScanCb	include/Gruntz/GruntzMgr.h	4	ours				008859749bf2	keep	fits its members
 file:GruntzMgrMacros.h	file	GruntzMgrMacros.h	include/Gruntz/GruntzMgrMacros.h	2	ours				e2182fb8b3b2	keep	the macros of the manager
 macro:IS_DEF_VIDEO_RESOLUTION	macro	IS_DEF_VIDEO_RESOLUTION	include/Gruntz/GruntzMgrMacros.h	2	ours				f31062b43ae2	keep	renamed from IS_STANDARD_VIDEO_MODE. done, with IsDefVideoResolution
@@ -5825,13 +5802,13 @@ method:CLightFx::Idle	method	CLightFx::Idle	include/Gruntz/LightFx.h	1	ours			fi
 method:CLightFx::Init	method	CLightFx::Init	include/Gruntz/LightFx.h	3	ours			fits	39cda98d9dd3	proven	jump table: common to the managers (was Activate)
 method:CLightFx::ProcessState	method	CLightFx::ProcessState	include/Gruntz/LightFx.h	0	ours			fits	39cda98d9dd3	proven	jump table: 52 of 52 logics (was FireActivation)
 method:CLightFx::SetIdle	method	CLightFx::SetIdle	include/Gruntz/LightFx.h	1	ours			fits	39cda98d9dd3	keep	inferred: jump table: `Set` and the state (was RebindNode)
-file:LightFxColor.h	file	LightFxColor.h	include/Gruntz/LightFxColor.h	2	ours				5c9e916384a3	keep	new key; names of the first seven shade tables of CLightFxMgr
+file:LightFxColor.h	file	LightFxColor.h	include/Gruntz/LightFxColor.h	3	ours				5c9e916384a3	keep	new key; names of the first seven shade tables of CLightFxMgr
 enumerator:LMCT_BLACK	enumerator	LMCT_BLACK	include/Gruntz/LightFxColor.h	5	ours				f1e69dd72e0e	proven	new key; comment of the [Wormhole] section of the demo's attributes file, value 5, and CLightFxMgr::Init builds that colour at this index
 enumerator:LMCT_BLUE	enumerator	LMCT_BLUE	include/Gruntz/LightFxColor.h	0	ours				f1e69dd72e0e	proven	new key; comment of the [Wormhole] section of the demo's attributes file, value 3, and CLightFxMgr::Init builds that colour at this index
 enumerator:LMCT_GREEN	enumerator	LMCT_GREEN	include/Gruntz/LightFxColor.h	0	ours				f1e69dd72e0e	proven	new key; comment of the [Wormhole] section of the demo's attributes file, value 2, and CLightFxMgr::Init builds that colour at this index
 enumerator:LMCT_LIGHT	enumerator	LMCT_LIGHT	include/Gruntz/LightFxColor.h	0	ours				f1e69dd72e0e	proven	new key; comment of the [Wormhole] section of the demo's attributes file, value 0, and CLightFxMgr::Init builds that colour at this index
 enumerator:LMCT_LTBLUE	enumerator	LMCT_LTBLUE	include/Gruntz/LightFxColor.h	0	ours				f1e69dd72e0e	proven	new key; comment of the [Wormhole] section of the demo's attributes file, value 6, and CLightFxMgr::Init builds that colour at this index
-enumerator:LMCT_RED	enumerator	LMCT_RED	include/Gruntz/LightFxColor.h	0	ours				f1e69dd72e0e	proven	new key; comment of the [Wormhole] section of the demo's attributes file, value 1, and CLightFxMgr::Init builds that colour at this index
+enumerator:LMCT_RED	enumerator	LMCT_RED	include/Gruntz/LightFxColor.h	1	ours				f1e69dd72e0e	proven	new key; comment of the [Wormhole] section of the demo's attributes file, value 1, and CLightFxMgr::Init builds that colour at this index
 enumerator:LMCT_YELLOW	enumerator	LMCT_YELLOW	include/Gruntz/LightFxColor.h	0	ours				f1e69dd72e0e	proven	new key; comment of the [Wormhole] section of the demo's attributes file, value 4, and CLightFxMgr::Init builds that colour at this index
 file:LightMgr.h	file	LightMgr.h	include/Gruntz/LightMgr.h	8	ours				928904902a28	keep	inferred: named after its class, which the jump table names (was LightFxMgr.h)
 class:CLightMgr	class	CLightMgr	include/Gruntz/LightMgr.h	11	ours			not judged: no destructor or default constructor has a jump	65c8aa76c67f	proven	jump table: Init(CGruntzMgr*, unsigned long), Term (was CLightFxMgr)
@@ -6749,7 +6726,7 @@ method:CPathHazard::ProcessState	method	CPathHazard::ProcessState	include/Gruntz
 method:CPathHazard::StartWaypointMovement	method	CPathHazard::StartWaypointMovement	include/Gruntz/PathHazard.h	3	ours			out	f3542029c191	keep	sets target, direction and speed from the current waypoint
 method:CPathHazard::UpdateFlash	method	CPathHazard::UpdateFlash	include/Gruntz/PathHazard.h	2	ours			not judged: no retail address	f3542029c191	pending	
 file:PickupType.h	file	PickupType.h	include/Gruntz/PickupType.h	115	ours				91cf8eeb7889	pending	
-enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	174	ours				6e310f54722a	pending	
+enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	175	ours				6e310f54722a	pending	
 enumerator:PickupType::GRUNT_BABYWALKER	enumerator	PickupType::GRUNT_BABYWALKER	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
 enumerator:PickupType::GRUNT_BEACHBALL	enumerator	PickupType::GRUNT_BEACHBALL	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
 enumerator:PickupType::GRUNT_BIGWHEEL	enumerator	PickupType::GRUNT_BIGWHEEL	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
@@ -7217,7 +7194,7 @@ enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	enumerator	PlayerComman
 enumerator:PlayerCommandKind::PLAYERCMD_WITH_ITEM_FIRST	enumerator	PlayerCommandKind::PLAYERCMD_WITH_ITEM_FIRST	include/Gruntz/PlayerCommandKind.h	2	ours				cde66fb42ced	pending	
 file:PlayerSlot.h	file	PlayerSlot.h	include/Gruntz/PlayerSlot.h	72	ours				785851270abd	pending	
 enum:PlayerSlot	enum	PlayerSlot	include/Gruntz/PlayerSlot.h	13	editor	level-editor-labels.md			12180a910044	auto:editor	
-enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	163	ours				c73ddb583a60	pending	
+enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	185	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_0	enumerator	PlayerSlot::PLAYER_SLOT_0	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_1	enumerator	PlayerSlot::PLAYER_SLOT_1	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_2	enumerator	PlayerSlot::PLAYER_SLOT_2	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
@@ -7285,7 +7262,7 @@ method:CProjectile::SetFlightAnimation	method	CProjectile::SetFlightAnimation	in
 method:CProjectile::StopSound	method	CProjectile::StopSound	include/Gruntz/Projectile.h	3	ours			not judged: no retail address	59e0f1dfef62	keep	new key; the two statements stood three times, inline in Projectile.cpp
 file:QuestLevel.h	file	QuestLevel.h	include/Gruntz/QuestLevel.h	106	ours				0cf7d1de93fb	pending	
 enum:QuestLevel	enum	QuestLevel	include/Gruntz/QuestLevel.h	9	ours				81a7ceddc721	pending	
-enumerator:QUESTLEVEL_PER_AREA	enumerator	QUESTLEVEL_PER_AREA	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
+enumerator:QUESTLEVEL_PER_AREA	enumerator	QUESTLEVEL_PER_AREA	include/Gruntz/QuestLevel.h	10	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE1	enumerator	QuestLevel::QUESTLEVEL_AREA1_STAGE1	include/Gruntz/QuestLevel.h	5	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE1_END	enumerator	QuestLevel::QUESTLEVEL_AREA1_STAGE1_END	include/Gruntz/QuestLevel.h	1	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE2	enumerator	QuestLevel::QUESTLEVEL_AREA1_STAGE2	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
@@ -7353,7 +7330,7 @@ enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE4_END	enumerator	QuestLevel::QUESTL
 enumerator:QuestLevel::QUESTLEVEL_CAMPAIGN_END	enumerator	QuestLevel::QUESTLEVEL_CAMPAIGN_END	include/Gruntz/QuestLevel.h	2	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_CAMPAIGN_LAST	enumerator	QuestLevel::QUESTLEVEL_CAMPAIGN_LAST	include/Gruntz/QuestLevel.h	7	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_FIRST	enumerator	QuestLevel::QUESTLEVEL_FIRST	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
-enumerator:QuestLevel::QUESTLEVEL_LAST	enumerator	QuestLevel::QUESTLEVEL_LAST	include/Gruntz/QuestLevel.h	50	ours				5b2f53b8385f	pending	
+enumerator:QuestLevel::QUESTLEVEL_LAST	enumerator	QuestLevel::QUESTLEVEL_LAST	include/Gruntz/QuestLevel.h	53	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_NONE	enumerator	QuestLevel::QUESTLEVEL_NONE	include/Gruntz/QuestLevel.h	1	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_POST_LAST	enumerator	QuestLevel::QUESTLEVEL_POST_LAST	include/Gruntz/QuestLevel.h	1	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_RESERVED_33	enumerator	QuestLevel::QUESTLEVEL_RESERVED_33	include/Gruntz/QuestLevel.h	1	ours		address-name		4c0ddbc5eec8	pending	
@@ -7363,7 +7340,7 @@ enumerator:QuestLevel::QUESTLEVEL_RESERVED_36	enumerator	QuestLevel::QUESTLEVEL_
 enumerator:QuestLevel::QUESTLEVEL_RESTART	enumerator	QuestLevel::QUESTLEVEL_RESTART	include/Gruntz/QuestLevel.h	3	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_TRAINING_END	enumerator	QuestLevel::QUESTLEVEL_TRAINING_END	include/Gruntz/QuestLevel.h	2	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_TRAINING_FIRST	enumerator	QuestLevel::QUESTLEVEL_TRAINING_FIRST	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
-enumerator:QuestLevel::QUESTLEVEL_TRAINING_LAST	enumerator	QuestLevel::QUESTLEVEL_TRAINING_LAST	include/Gruntz/QuestLevel.h	5	ours				5b2f53b8385f	pending	
+enumerator:QuestLevel::QUESTLEVEL_TRAINING_LAST	enumerator	QuestLevel::QUESTLEVEL_TRAINING_LAST	include/Gruntz/QuestLevel.h	6	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_TRAINING_STAGE1	enumerator	QuestLevel::QUESTLEVEL_TRAINING_STAGE1	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_TRAINING_STAGE2	enumerator	QuestLevel::QUESTLEVEL_TRAINING_STAGE2	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_TRAINING_STAGE3	enumerator	QuestLevel::QUESTLEVEL_TRAINING_STAGE3	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
@@ -7424,8 +7401,8 @@ field:CRenderState::m_hasShadeOverride	field	CRenderState::m_hasShadeOverride	in
 field:CRenderState::m_imageOffsetX	field	CRenderState::m_imageOffsetX	include/Gruntz/ResolveNode.h	15	ours				1dd087af7042	pending	
 field:CRenderState::m_imageOffsetY	field	CRenderState::m_imageOffsetY	include/Gruntz/ResolveNode.h	15	ours				1dd087af7042	pending	
 field:CRenderState::m_level	field	CRenderState::m_level	include/Gruntz/ResolveNode.h	11	ours				1dd087af7042	pending	
-field:CRenderState::m_screenX	field	CRenderState::m_screenX	include/Gruntz/ResolveNode.h	564	ours				1dd087af7042	pending	
-field:CRenderState::m_screenY	field	CRenderState::m_screenY	include/Gruntz/ResolveNode.h	572	ours				1dd087af7042	pending	
+field:CRenderState::m_screenX	field	CRenderState::m_screenX	include/Gruntz/ResolveNode.h	528	ours				1dd087af7042	pending	
+field:CRenderState::m_screenY	field	CRenderState::m_screenY	include/Gruntz/ResolveNode.h	539	ours				1dd087af7042	pending	
 field:CRenderState::m_shadeMode	field	CRenderState::m_shadeMode	include/Gruntz/ResolveNode.h	20	ours				1dd087af7042	pending	
 field:CRenderState::m_shadeTable	field	CRenderState::m_shadeTable	include/Gruntz/ResolveNode.h	8	ours				1dd087af7042	pending	
 field:CRenderState::m_stateFlags	field	CRenderState::m_stateFlags	include/Gruntz/ResolveNode.h	21	ours				1dd087af7042	pending	
@@ -7436,15 +7413,15 @@ field:WwdDirtyRect::m_size	field	WwdDirtyRect::m_size	include/Gruntz/ResolveNode
 macro:SET_DRAW_FILL_FRACTION	macro	SET_DRAW_FILL_FRACTION	include/Gruntz/ResolveNode.h	8	ours				8179d638fc4f	pending	
 macro:SET_DRAW_FILL_MODE	macro	SET_DRAW_FILL_MODE	include/Gruntz/ResolveNode.h	3	ours				8179d638fc4f	pending	
 macro:SET_DRAW_FILL_SPLIT	macro	SET_DRAW_FILL_SPLIT	include/Gruntz/ResolveNode.h	1	ours				8179d638fc4f	pending	
-macro:SET_SCREEN_POS	macro	SET_SCREEN_POS	include/Gruntz/ResolveNode.h	58	ours				8179d638fc4f	pending	
+macro:SET_SCREEN_POS	macro	SET_SCREEN_POS	include/Gruntz/ResolveNode.h	31	ours				8179d638fc4f	pending	
 method:CRenderState::GetShadeMode	method	CRenderState::GetShadeMode	include/Gruntz/ResolveNode.h	7	ours			not judged: no retail address	5e0881e5ff0f	pending	
 method:CRenderState::Hide	method	CRenderState::Hide	include/Gruntz/ResolveNode.h	59	ours			not judged: no retail address	5e0881e5ff0f	pending	
 method:CRenderState::Init	method	CRenderState::Init	include/Gruntz/ResolveNode.h	2	ours			not judged: library object	5e0881e5ff0f	pending	
 method:CRenderState::IsHidden	method	CRenderState::IsHidden	include/Gruntz/ResolveNode.h	4	ours			not judged: no retail address	5e0881e5ff0f	pending	
 method:CRenderState::IsValid	method	CRenderState::IsValid	include/Gruntz/ResolveNode.h	0	ours			not judged: library object	5e0881e5ff0f	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CRenderState::ResetDrawFill	method	CRenderState::ResetDrawFill	include/Gruntz/ResolveNode.h	2	ours			not judged: no retail address	5e0881e5ff0f	pending	
-method:CRenderState::SetDrawFill	method	CRenderState::SetDrawFill	include/Gruntz/ResolveNode.h	51	ours			not judged: no retail address	5e0881e5ff0f	pending	
-method:CRenderState::SetDrawFillReversed	method	CRenderState::SetDrawFillReversed	include/Gruntz/ResolveNode.h	3	ours			not judged: no retail address	5e0881e5ff0f	pending	
+method:CRenderState::SetDrawFill	method	CRenderState::SetDrawFill	include/Gruntz/ResolveNode.h	52	ours			not judged: no retail address	5e0881e5ff0f	pending	
+method:CRenderState::SetDrawFillReversed	method	CRenderState::SetDrawFillReversed	include/Gruntz/ResolveNode.h	2	ours			not judged: no retail address	5e0881e5ff0f	pending	
 method:CRenderState::SetPosition	method	CRenderState::SetPosition	include/Gruntz/ResolveNode.h	7	ours			not judged: library object	5e0881e5ff0f	pending	
 method:CRenderState::Show	method	CRenderState::Show	include/Gruntz/ResolveNode.h	38	ours			not judged: no retail address	5e0881e5ff0f	pending	
 method:CRenderState::StopFlashing	method	CRenderState::StopFlashing	include/Gruntz/ResolveNode.h	4	ours			not judged: no retail address	5e0881e5ff0f	pending	
@@ -7949,7 +7926,7 @@ enumerator:SORTKEY_WARLORD	enumerator	SORTKEY_WARLORD	include/Gruntz/SortKeyLaye
 file:SortKeyMacros.h	file	SortKeyMacros.h	include/Gruntz/SortKeyMacros.h	2	ours				e249e81fa0fd	pending	
 macro:SET_SORT_KEY_IF_CHANGED	macro	SET_SORT_KEY_IF_CHANGED	include/Gruntz/SortKeyMacros.h	0	ours				9838a4754656	pending	
 file:Sound.h	file	Sound.h	include/Gruntz/Sound.h	121	ours				d1c74aa008ce	keep	inferred: named after its class, which the jump table names (was SoundCue.h)
-class:CSound	class	CSound	include/Gruntz/Sound.h	183	asset-key	"Sound"		not judged: no destructor or default constructor has a jump	9d64c7bcda35	proven	jump table: Play(int, int, int, int), the result of GetSound
+class:CSound	class	CSound	include/Gruntz/Sound.h	181	asset-key	"Sound"		not judged: no destructor or default constructor has a jump	9d64c7bcda35	proven	jump table: Play(int, int, int, int), the result of GetSound
 field:CSound::m_lastPlayTimeMs	field	CSound::m_lastPlayTimeMs	include/Gruntz/Sound.h	3	ours				2ae4413262a2	pending	
 field:CSound::m_replayDelayMs	field	CSound::m_replayDelayMs	include/Gruntz/Sound.h	37	ours				2ae4413262a2	pending	
 field:CSound::m_sound	field	CSound::m_sound	include/Gruntz/Sound.h	14	ours				2ae4413262a2	pending	
@@ -7974,9 +7951,9 @@ function:SfDeviceInitKeys	function	SfDeviceInitKeys	include/Gruntz/SoundFontPath
 function:SfFileExists	function	SfFileExists	include/Gruntz/SoundFontPath.h	1	ours			out	e23d3575f5e6	pending	
 file:SoundInline.h	file	SoundInline.h	include/Gruntz/SoundInline.h	21	ours				c3bacb14b3b3	keep	inferred: named after its class, which the jump table names (was SoundCueInline.h)
 function:PlayRegistryCueIfElapsed	function	PlayRegistryCueIfElapsed	include/Gruntz/SoundInline.h	28	ours			not judged: no retail address	91fd2e849b50	pending	
-function:PlaySoundCueIfElapsed	function	PlaySoundCueIfElapsed	include/Gruntz/SoundInline.h	8	ours			not judged: no retail address	91fd2e849b50	pending	
+function:PlaySoundCueIfElapsed	function	PlaySoundCueIfElapsed	include/Gruntz/SoundInline.h	6	ours			not judged: no retail address	91fd2e849b50	pending	
 file:SoundMgr.h	file	SoundMgr.h	include/Gruntz/SoundMgr.h	34	ours				b6580a85992e	keep	inferred: named after its class, which the jump table names (was SoundCueRegistry.h)
-class:CSoundMgr	class	CSoundMgr	include/Gruntz/SoundMgr.h	94	ours			not judged: no destructor or default constructor has a jump	d063f35c164d	proven	jump table: CAmbientSoundMgr::Init, Init of the two ambient sounds, GetSound, PlaySound
+class:CSoundMgr	class	CSoundMgr	include/Gruntz/SoundMgr.h	88	ours			not judged: no destructor or default constructor has a jump	d063f35c164d	proven	jump table: CAmbientSoundMgr::Init, Init of the two ambient sounds, GetSound, PlaySound
 field:CSoundMgr::m_cues	field	CSoundMgr::m_cues	include/Gruntz/SoundMgr.h	28	ours				a6345e6578d8	pending	
 field:CSoundMgr::m_defaultReplayDelayMs	field	CSoundMgr::m_defaultReplayDelayMs	include/Gruntz/SoundMgr.h	4	ours				a6345e6578d8	pending	
 field:CSoundMgr::m_silentMode	field	CSoundMgr::m_silentMode	include/Gruntz/SoundMgr.h	13	ours				a6345e6578d8	pending	
@@ -7988,14 +7965,14 @@ method:CSoundMgr::ClearCues	method	CSoundMgr::ClearCues	include/Gruntz/SoundMgr.
 method:CSoundMgr::ConfigurePrimaryFromCue	method	CSoundMgr::ConfigurePrimaryFromCue	include/Gruntz/SoundMgr.h	2	ours			not judged: library object	17554f93567a	pending	
 method:CSoundMgr::ConfigurePrimaryFromFirstCue	method	CSoundMgr::ConfigurePrimaryFromFirstCue	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	pending	
 method:CSoundMgr::CueCount	method	CSoundMgr::CueCount	include/Gruntz/SoundMgr.h	2	ours			not judged: no retail address	17554f93567a	pending	
-method:CSoundMgr::FindCue	method	CSoundMgr::FindCue	include/Gruntz/SoundMgr.h	105	ours			not judged: no retail address	17554f93567a	pending	
+method:CSoundMgr::FindCue	method	CSoundMgr::FindCue	include/Gruntz/SoundMgr.h	103	ours			not judged: no retail address	17554f93567a	pending	
 method:CSoundMgr::FindCueKey	method	CSoundMgr::FindCueKey	include/Gruntz/SoundMgr.h	2	ours			not judged: library object	17554f93567a	pending	
 method:CSoundMgr::GetFirstCue	method	CSoundMgr::GetFirstCue	include/Gruntz/SoundMgr.h	1	ours			not judged: library object	17554f93567a	pending	
 method:CSoundMgr::GetNextCueAfter	method	CSoundMgr::GetNextCueAfter	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	pending	
 method:CSoundMgr::GetSound	method	CSoundMgr::GetSound	include/Gruntz/SoundMgr.h	84	ours			fits	17554f93567a	proven	jump table: 2 of 2 with PlaySound; the four engine registries are C<X>Mgr with Get<X> (was Lookup)
-method:CSoundMgr::GetSoundStream	method	CSoundMgr::GetSoundStream	include/Gruntz/SoundMgr.h	34	ours			not judged: no retail address	17554f93567a	pending	
+method:CSoundMgr::GetSoundStream	method	CSoundMgr::GetSoundStream	include/Gruntz/SoundMgr.h	36	ours			not judged: no retail address	17554f93567a	pending	
 method:CSoundMgr::HasWithPrefix	method	CSoundMgr::HasWithPrefix	include/Gruntz/SoundMgr.h	15	ours			not judged: library object	17554f93567a	pending	
-method:CSoundMgr::IsSilent	method	CSoundMgr::IsSilent	include/Gruntz/SoundMgr.h	89	ours			not judged: no retail address	17554f93567a	pending	
+method:CSoundMgr::IsSilent	method	CSoundMgr::IsSilent	include/Gruntz/SoundMgr.h	87	ours			not judged: no retail address	17554f93567a	pending	
 method:CSoundMgr::IsValid	method	CSoundMgr::IsValid	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CSoundMgr::LoadCueFromFile	method	CSoundMgr::LoadCueFromFile	include/Gruntz/SoundMgr.h	0	ours			not judged: library object	17554f93567a	pending	
 method:CSoundMgr::LoadCueFromSource	method	CSoundMgr::LoadCueFromSource	include/Gruntz/SoundMgr.h	2	ours			not judged: library object	17554f93567a	pending	
@@ -8231,7 +8208,7 @@ method:CStaticHazard::Idle	method	CStaticHazard::Idle	include/Gruntz/StaticHazar
 method:CStaticHazard::ProcessState	method	CStaticHazard::ProcessState	include/Gruntz/StaticHazard.h	0	ours			fits	6dfdd25d3a11	proven	jump table: 52 of 52 logics (was FireActivation)
 method:CStaticHazard::UpdateActiveState	method	CStaticHazard::UpdateActiveState	include/Gruntz/StaticHazard.h	1	ours			out	6dfdd25d3a11	keep	handler of act B, the active state
 file:StatsMgr.h	file	StatsMgr.h	include/Gruntz/StatsMgr.h	12	ours				07b6312e821d	keep	inferred: named after its class, which the jump table names (was GameStats.h)
-class:CStatsMgr	class	CStatsMgr	include/Gruntz/StatsMgr.h	41	ours			not judged: no destructor or default constructor has a jump	84133cf87b5c	proven	jump table: Term, Reset, Archive, SetLevel(int) and 17 more members (was CGameStats)
+class:CStatsMgr	class	CStatsMgr	include/Gruntz/StatsMgr.h	36	ours			not judged: no destructor or default constructor has a jump	84133cf87b5c	proven	jump table: Term, Reset, Archive, SetLevel(int) and 17 more members (was CGameStats)
 field:CStatsMgr::m_coinsAvailable	field	CStatsMgr::m_coinsAvailable	include/Gruntz/StatsMgr.h	11	ours				5c4cf41db46b	pending	
 field:CStatsMgr::m_coinsCollected	field	CStatsMgr::m_coinsCollected	include/Gruntz/StatsMgr.h	9	ours				5c4cf41db46b	pending	
 field:CStatsMgr::m_currentAreaComplete	field	CStatsMgr::m_currentAreaComplete	include/Gruntz/StatsMgr.h	8	ours				5c4cf41db46b	pending	
@@ -8268,7 +8245,7 @@ method:CStatsMgr::GetCursePickupCounts	method	CStatsMgr::GetCursePickupCounts	in
 method:CStatsMgr::GetDeathzArea	method	CStatsMgr::GetDeathzArea	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: the same pattern (was SumGruntzLostForCurrentArea)
 method:CStatsMgr::GetFlagCapture	method	CStatsMgr::GetFlagCapture	include/Gruntz/StatsMgr.h	1	ours			out	9f589f61c47c	pending	
 method:CStatsMgr::GetKillz	method	CStatsMgr::GetKillz	include/Gruntz/StatsMgr.h	1	ours			fits	9f589f61c47c	proven	jump table: two functions, one wording (was CountKillsForPlayer)
-method:CStatsMgr::GetLevelNumber	method	CStatsMgr::GetLevelNumber	include/Gruntz/StatsMgr.h	15	ours			not judged: no retail address	9f589f61c47c	pending	
+method:CStatsMgr::GetLevelNumber	method	CStatsMgr::GetLevelNumber	include/Gruntz/StatsMgr.h	16	ours			not judged: no retail address	9f589f61c47c	pending	
 method:CStatsMgr::GetMostCollectedCurse	method	CStatsMgr::GetMostCollectedCurse	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
 method:CStatsMgr::GetMostCollectedTimedPowerup	method	CStatsMgr::GetMostCollectedTimedPowerup	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
 method:CStatsMgr::GetMostCollectedTool	method	CStatsMgr::GetMostCollectedTool	include/Gruntz/StatsMgr.h	1	ours			not judged: no retail address	9f589f61c47c	pending	
@@ -9020,7 +8997,7 @@ enum:ViewportResizeMode	enum	ViewportResizeMode	include/Gruntz/ViewportResizeMod
 enumerator:ViewportResizeMode::VIEW_RESIZE_EXPAND	enumerator	ViewportResizeMode::VIEW_RESIZE_EXPAND	include/Gruntz/ViewportResizeMode.h	1	ours				f34b3b186f82	keep	fits every use
 enumerator:ViewportResizeMode::VIEW_RESIZE_IDLE	enumerator	ViewportResizeMode::VIEW_RESIZE_IDLE	include/Gruntz/ViewportResizeMode.h	4	ours				f34b3b186f82	keep	fits every use
 enumerator:ViewportResizeMode::VIEW_RESIZE_SHRINK	enumerator	ViewportResizeMode::VIEW_RESIZE_SHRINK	include/Gruntz/ViewportResizeMode.h	2	ours				f34b3b186f82	keep	fits every use
-file:VoiceGroupId.h	file	VoiceGroupId.h	include/Gruntz/VoiceGroupId.h	20	ours				6611d8a7b099	keep	the two number spaces of CVoiceMgr
+file:VoiceGroupId.h	file	VoiceGroupId.h	include/Gruntz/VoiceGroupId.h	21	ours				6611d8a7b099	keep	the two number spaces of CVoiceMgr
 enumerator:GRUNT_VOICE_ATTACK	enumerator	GRUNT_VOICE_ATTACK	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
 enumerator:GRUNT_VOICE_ATTACKIDLE	enumerator	GRUNT_VOICE_ATTACKIDLE	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
 enumerator:GRUNT_VOICE_DEATH	enumerator	GRUNT_VOICE_DEATH	include/Gruntz/VoiceGroupId.h	3	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
@@ -9044,7 +9021,7 @@ enumerator:VOICE_ACKNOWLEDGE_SELECTGRUNT3	enumerator	VOICE_ACKNOWLEDGE_SELECTGRU
 enumerator:VOICE_AREATRIGGER_CONFUSING	enumerator	VOICE_AREATRIGGER_CONFUSING	include/Gruntz/VoiceGroupId.h	0	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_AREATRIGGER_DEADLY	enumerator	VOICE_AREATRIGGER_DEADLY	include/Gruntz/VoiceGroupId.h	0	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_AREATRIGGER_TIMING	enumerator	VOICE_AREATRIGGER_TIMING	include/Gruntz/VoiceGroupId.h	0	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
-enumerator:VOICE_BOOTY_SOUNDZ	enumerator	VOICE_BOOTY_SOUNDZ	include/Gruntz/VoiceGroupId.h	0	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+enumerator:VOICE_BOOTY_SOUNDZ	enumerator	VOICE_BOOTY_SOUNDZ	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_CHECKPOINT_BAD	enumerator	VOICE_CHECKPOINT_BAD	include/Gruntz/VoiceGroupId.h	0	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_CHECKPOINT_GOOD	enumerator	VOICE_CHECKPOINT_GOOD	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_CURSOR_BAD	enumerator	VOICE_CURSOR_BAD	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
@@ -9127,7 +9104,7 @@ enumerator:VOICE_PICKUPZ_CONVERSION	enumerator	VOICE_PICKUPZ_CONVERSION	include/
 enumerator:VOICE_PICKUPZ_DEATHTOUCH	enumerator	VOICE_PICKUPZ_DEATHTOUCH	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_PICKUPZ_GAUNTLETBREAKERBRICK	enumerator	VOICE_PICKUPZ_GAUNTLETBREAKERBRICK	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_PICKUPZ_GAUNTLETZ	enumerator	VOICE_PICKUPZ_GAUNTLETZ	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
-enumerator:VOICE_PICKUPZ_GENERIC	enumerator	VOICE_PICKUPZ_GENERIC	include/Gruntz/VoiceGroupId.h	6	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+enumerator:VOICE_PICKUPZ_GENERIC	enumerator	VOICE_PICKUPZ_GENERIC	include/Gruntz/VoiceGroupId.h	7	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_PICKUPZ_GHOST	enumerator	VOICE_PICKUPZ_GHOST	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_PICKUPZ_GLOVEZ	enumerator	VOICE_PICKUPZ_GLOVEZ	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_PICKUPZ_GOKART	enumerator	VOICE_PICKUPZ_GOKART	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
@@ -9289,13 +9266,13 @@ enumerator:WarlordOwner::WARLORDZ_KING	enumerator	WarlordOwner::WARLORDZ_KING	in
 enumerator:WarlordOwner::WARLORDZ_NAPOLEAN	enumerator	WarlordOwner::WARLORDZ_NAPOLEAN	include/Gruntz/WarlordOwner.h	3	string	word in: WARLORDZ_NAPOLEAN			1a06180a3501	proven	the string WARLORDZ_NAPOLEAN
 enumerator:WarlordOwner::WARLORDZ_PATTON	enumerator	WarlordOwner::WARLORDZ_PATTON	include/Gruntz/WarlordOwner.h	3	string	word in: WARLORDZ_PATTON			1a06180a3501	proven	the string WARLORDZ_PATTON
 enumerator:WarlordOwner::WARLORDZ_VIKING	enumerator	WarlordOwner::WARLORDZ_VIKING	include/Gruntz/WarlordOwner.h	3	string	word in: WARLORDZ_VIKING			1a06180a3501	proven	the string WARLORDZ_VIKING
-file:WarpLetter.h	file	WarpLetter.h	include/Gruntz/WarpLetter.h	2	ours				3cfa32a071be	pending	
-enum:WarpLetter	enum	WarpLetter	include/Gruntz/WarpLetter.h	3	ours				c320a25fbcd5	pending	
-enumerator:WARPLETTER_COUNT	enumerator	WARPLETTER_COUNT	include/Gruntz/WarpLetter.h	4	ours				a1fb1d47ace1	pending	
-enumerator:WarpLetter::WARPLETTER_A	enumerator	WarpLetter::WARPLETTER_A	include/Gruntz/WarpLetter.h	3	ours				a1fb1d47ace1	pending	
-enumerator:WarpLetter::WARPLETTER_P	enumerator	WarpLetter::WARPLETTER_P	include/Gruntz/WarpLetter.h	3	ours				a1fb1d47ace1	pending	
-enumerator:WarpLetter::WARPLETTER_R	enumerator	WarpLetter::WARPLETTER_R	include/Gruntz/WarpLetter.h	3	ours				a1fb1d47ace1	pending	
-enumerator:WarpLetter::WARPLETTER_W	enumerator	WarpLetter::WARPLETTER_W	include/Gruntz/WarpLetter.h	3	ours				a1fb1d47ace1	pending	
+file:WarpLetter.h	file	WarpLetter.h	include/Gruntz/WarpLetter.h	2	ours				3cfa32a071be	keep	named for its enumeration
+enum:WarpLetter	enum	WarpLetter	include/Gruntz/WarpLetter.h	1	ours				c320a25fbcd5	keep	the four letters of WARP
+enumerator:WARPLETTER_COUNT	enumerator	WARPLETTER_COUNT	include/Gruntz/WarpLetter.h	13	ours				a1fb1d47ace1	keep	four letters
+enumerator:WarpLetter::WARPLETTER_A	enumerator	WarpLetter::WARPLETTER_A	include/Gruntz/WarpLetter.h	1	ours				a1fb1d47ace1	keep	the letter itself
+enumerator:WarpLetter::WARPLETTER_P	enumerator	WarpLetter::WARPLETTER_P	include/Gruntz/WarpLetter.h	1	ours				a1fb1d47ace1	keep	the letter itself
+enumerator:WarpLetter::WARPLETTER_R	enumerator	WarpLetter::WARPLETTER_R	include/Gruntz/WarpLetter.h	1	ours				a1fb1d47ace1	keep	the letter itself
+enumerator:WarpLetter::WARPLETTER_W	enumerator	WarpLetter::WARPLETTER_W	include/Gruntz/WarpLetter.h	1	ours				a1fb1d47ace1	keep	the letter itself
 file:WarpStoneFragment.h	file	WarpStoneFragment.h	include/Gruntz/WarpStoneFragment.h	55	ours				e4447fdc713a	pending	
 enum:WarpStoneFragment	enum	WarpStoneFragment	include/Gruntz/WarpStoneFragment.h	7	ours				e5e701fd18e6	pending	
 enumerator:WarpStoneFragment::WARPSTONE_FRAGMENT_FIRST	enumerator	WarpStoneFragment::WARPSTONE_FRAGMENT_FIRST	include/Gruntz/WarpStoneFragment.h	2	ours				927c62ecd0d0	pending	
@@ -9550,13 +9527,13 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours				
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours				d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours				d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	238	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	2787	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	2857	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	59	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	12076	ours				384d2ce2574b	pending	
-typedef:i64	typedef	i64	include/Ints.h	16	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	11977	ours				384d2ce2574b	pending	
+typedef:i64	typedef	i64	include/Ints.h	14	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	566	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1382	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1381	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
 typedef:u8	typedef	u8	include/Ints.h	839	ours				384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	90	ours				96f42def7bbf	pending	
@@ -10270,7 +10247,7 @@ macro:OFFSET_RECT_COMPONENTS	macro	OFFSET_RECT_COMPONENTS	include/RectMacros.h	4
 macro:OFFSET_RECT_X_EDGES	macro	OFFSET_RECT_X_EDGES	include/RectMacros.h	4	ours				9baa92d67f36	pending	
 macro:OFFSET_RECT_Y_EDGES	macro	OFFSET_RECT_Y_EDGES	include/RectMacros.h	5	ours				9baa92d67f36	pending	
 macro:SET_POINT_COMPONENTS	macro	SET_POINT_COMPONENTS	include/RectMacros.h	12	ours				9baa92d67f36	pending	
-macro:SET_RECT_COMPONENTS	macro	SET_RECT_COMPONENTS	include/RectMacros.h	49	ours				9baa92d67f36	pending	
+macro:SET_RECT_COMPONENTS	macro	SET_RECT_COMPONENTS	include/RectMacros.h	47	ours				9baa92d67f36	pending	
 macro:SET_RECT_XY_EXTENTS	macro	SET_RECT_XY_EXTENTS	include/RectMacros.h	9	ours				9baa92d67f36	pending	
 macro:SET_SIZE_COMPONENTS	macro	SET_SIZE_COMPONENTS	include/RectMacros.h	9	ours				9baa92d67f36	pending	
 file:RegMgr.h	file	RegMgr.h	include/RegMgr/RegMgr.h	140	ours				e4259ecafbb5	pending	
@@ -10438,7 +10415,7 @@ method:CRezTypeHashTable::GetLast	method	CRezTypeHashTable::GetLast	include/RezM
 method:CRezTypeHashTable::HashFunc	method	CRezTypeHashTable::HashFunc	include/RezMgr/rezhash.h	2	lineage	avp2-rezmgr-rezhash-h		not judged: library object	1511172ceed2	auto:lineage	
 method:CRezTypeHashTable::Insert	method	CRezTypeHashTable::Insert	include/RezMgr/rezhash.h	1	lineage	avp2-rezmgr-rezhash-h		not judged: no retail address	1511172ceed2	auto:lineage	
 file:rezmgr.h	file	rezmgr.h	include/RezMgr/rezmgr.h	164	lineage	avp2-rezmgr-rezmgr-h			2aa59e5dfefb	auto:lineage	
-class:CRezDir	class	CRezDir	include/RezMgr/rezmgr.h	215	string	word in: CRezDir::Load Failed! (File is not sorted!)		not judged: no destructor or default constructor has a jump	9571030b1d05	pending	
+class:CRezDir	class	CRezDir	include/RezMgr/rezmgr.h	211	string	word in: CRezDir::Load Failed! (File is not sorted!)		not judged: no destructor or default constructor has a jump	9571030b1d05	pending	
 class:CRezItm	class	CRezItm	include/RezMgr/rezmgr.h	154	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
 class:CRezMgr	class	CRezMgr	include/RezMgr/rezmgr.h	57	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
 class:CRezMgr::CRezItmChunk	class	CRezMgr::CRezItmChunk	include/RezMgr/rezmgr.h	7	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
@@ -10713,10 +10690,10 @@ global:g_gameAppTimerPeriodMs	global	g_gameAppTimerPeriodMs	include/Wap32/GameAp
 global:g_gameAppTimerRemainingMs	global	g_gameAppTimerRemainingMs	include/Wap32/GameApp.h	5	ours				a440c7fbdc54	keep	our name; no native witness, fits its uses
 file:Object.h	file	Object.h	include/Wap32/Object.h	180	ours				9a1abb025e0f	todo	empty header (include guard only) included by 180 files; delete with its includes (cross-file)
 file:ScreenGeometry.h	file	ScreenGeometry.h	include/Wap32/ScreenGeometry.h	12	ours				67f97e57ce4d	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
-enumerator:SCREEN_HALF_H_PX	enumerator	SCREEN_HALF_H_PX	include/Wap32/ScreenGeometry.h	10	ours				71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:SCREEN_HALF_W_PX	enumerator	SCREEN_HALF_W_PX	include/Wap32/ScreenGeometry.h	13	ours				71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:SCREEN_H_PX	enumerator	SCREEN_H_PX	include/Wap32/ScreenGeometry.h	33	ours				71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:SCREEN_W_PX	enumerator	SCREEN_W_PX	include/Wap32/ScreenGeometry.h	43	ours				71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:SCREEN_HALF_H_PX	enumerator	SCREEN_HALF_H_PX	include/Wap32/ScreenGeometry.h	12	ours				71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:SCREEN_HALF_W_PX	enumerator	SCREEN_HALF_W_PX	include/Wap32/ScreenGeometry.h	15	ours				71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:SCREEN_H_PX	enumerator	SCREEN_H_PX	include/Wap32/ScreenGeometry.h	35	ours				71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:SCREEN_W_PX	enumerator	SCREEN_W_PX	include/Wap32/ScreenGeometry.h	47	ours				71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 file:TileGeometry.h	file	TileGeometry.h	include/Wap32/TileGeometry.h	148	ours				94298d828130	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:TILE_HALF_PX	enumerator	TILE_HALF_PX	include/Wap32/TileGeometry.h	207	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:TILE_MASK_PX	enumerator	TILE_MASK_PX	include/Wap32/TileGeometry.h	66	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
@@ -11061,8 +11038,8 @@ enumerator:WWD_FLAG_COMPRESS	enumerator	WWD_FLAG_COMPRESS	include/Wwd/WwdFlags.h
 enumerator:WWD_FLAG_USE_Z_COORDS	enumerator	WWD_FLAG_USE_Z_COORDS	include/Wwd/WwdFlags.h	1	editor	level-editor-labels.md			f0a3c40193c6	auto:editor	
 typedef:WwdFlags	typedef	WwdFlags	include/Wwd/WwdFlags.h	0	ours				e824745f3c37	keep	our name; no native witness, fits its uses
 file:WwdGameObjectFamily.h	file	WwdGameObjectFamily.h	include/Wwd/WwdGameObjectFamily.h	148	ours				253acdbf7dcc	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
-class:CDynamic	class	CDynamic	include/Wwd/WwdGameObjectFamily.h	659	ours			not judged: no destructor or default constructor has a jump	3e0ab60b95ce	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
-class:CSprite	class	CSprite	include/Wwd/WwdGameObjectFamily.h	221	ours			not judged: no destructor or default constructor has a jump	3e0ab60b95ce	proven	jump table: SetAni(CAni*, int), the result of GetNextSprite
+class:CDynamic	class	CDynamic	include/Wwd/WwdGameObjectFamily.h	661	ours			not judged: no destructor or default constructor has a jump	3e0ab60b95ce	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
+class:CSprite	class	CSprite	include/Wwd/WwdGameObjectFamily.h	193	ours			not judged: no destructor or default constructor has a jump	3e0ab60b95ce	proven	jump table: SetAni(CAni*, int), the result of GetNextSprite
 class:CWwdDeferredObject	class	CWwdDeferredObject	include/Wwd/WwdGameObjectFamily.h	16	ours			not judged: no destructor or default constructor has a jump	3e0ab60b95ce	keep	our name; no native witness, fits its uses
 class:CWwdDotObject	class	CWwdDotObject	include/Wwd/WwdGameObjectFamily.h	18	ours			not judged: no destructor or default constructor has a jump	3e0ab60b95ce	keep	our name; no native witness, fits its uses
 class:CWwdGameObject	class	CWwdGameObject	include/Wwd/WwdGameObjectFamily.h	115	ours			not judged: no destructor or default constructor has a jump	3e0ab60b95ce	todo	this class is the container object (CLASSID_WWD_CONTAINER_OBJECT, CDynamicMgr::CreateContainerObject, list m_children), yet most of its 113 uses are casts of list children to it as if it were the common object type; the name fits the misuse, not the class
@@ -11235,7 +11212,7 @@ file:WwdGameObjectFlags.h	file	WwdGameObjectFlags.h	include/Wwd/WwdGameObjectFla
 enumerator:WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE	enumerator	WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE	include/Wwd/WwdGameObjectFlags.h	15	ours				0768979503bd	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WWD_GAME_OBJECT_FLAGS_CULL_SOUND_COLLIDE	enumerator	WWD_GAME_OBJECT_FLAGS_CULL_SOUND_COLLIDE	include/Wwd/WwdGameObjectFlags.h	1	ours				0768979503bd	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WWD_GAME_OBJECT_FLAGS_CULL_SOUND_WORLD_SPRITE	enumerator	WWD_GAME_OBJECT_FLAGS_CULL_SOUND_WORLD_SPRITE	include/Wwd/WwdGameObjectFlags.h	1	ours				0768979503bd	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE	enumerator	WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE	include/Wwd/WwdGameObjectFlags.h	7	ours				0768979503bd	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE	enumerator	WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE	include/Wwd/WwdGameObjectFlags.h	6	ours				0768979503bd	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WWD_GAME_OBJECT_FLAGS_SKIP_SERIALIZATION_ALWAYS_ACTIVE	enumerator	WWD_GAME_OBJECT_FLAGS_SKIP_SERIALIZATION_ALWAYS_ACTIVE	include/Wwd/WwdGameObjectFlags.h	1	ours				0768979503bd	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WWD_GAME_OBJECT_FLAGS_SKIP_SERIALIZATION_WORLD_SPRITE	enumerator	WWD_GAME_OBJECT_FLAGS_SKIP_SERIALIZATION_WORLD_SPRITE	include/Wwd/WwdGameObjectFlags.h	1	ours				0768979503bd	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WWD_GAME_OBJECT_FLAGS_WORLD_SPACE_NO_HIT	enumerator	WWD_GAME_OBJECT_FLAGS_WORLD_SPACE_NO_HIT	include/Wwd/WwdGameObjectFlags.h	2	ours				0768979503bd	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
@@ -11501,7 +11478,7 @@ method:_zvec::get	method	_zvec::get	include/ZTools/ZVec.h	0	lineage	reassess-zve
 method:_zvec::high	method	_zvec::high	include/ZTools/ZVec.h	0	lineage	reassess-zvec-high-low		not judged: no retail address	c061979c5863	auto:lineage	
 method:_zvec::low	method	_zvec::low	include/ZTools/ZVec.h	0	ours			not judged: no retail address	fc3193d3f7f8	pending	
 file:rva.h	file	rva.h	include/rva.h	241	ours				200f902e2fda	pending	
-macro:DATA	macro	DATA	include/rva.h	498	ours				a653078ff8e7	pending	
+macro:DATA	macro	DATA	include/rva.h	497	ours				a653078ff8e7	pending	
 macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	0	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	720	ours				a653078ff8e7	pending	
@@ -11671,17 +11648,32 @@ file:BattlezSpyStep.cpp	file	BattlezSpyStep.cpp	src/Gruntz/BattlezSpyStep.cpp	1	
 function:ClearBattlezRoute@BattlezSpyStep.cpp	function	ClearBattlezRoute	src/Gruntz/BattlezSpyStep.cpp	1	ours			not judged: no retail address	dcd3ff7f7362	keep	renamed from function:ClearBattlezRoute@BattlezRetarget.cpp. file-local helper
 function:NearAttackWaypoint@BattlezSpyStep.cpp	function	NearAttackWaypoint	src/Gruntz/BattlezSpyStep.cpp	1	ours			not judged: no retail address	dcd3ff7f7362	keep	renamed from function:NearAttackWaypoint@BattlezRetarget.cpp. file-local helper
 file:BattlezSwitchStep.cpp	file	BattlezSwitchStep.cpp	src/Gruntz/BattlezSwitchStep.cpp	1	ours				e59995e74828	keep	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
-file:BootyStateActivate.cpp	file	BootyStateActivate.cpp	src/Gruntz/BootyStateActivate.cpp	1	ours				5ef2587efead	pending	
-global:g_bootyCheatMessages@BootyStateActivate.cpp	global	g_bootyCheatMessages	src/Gruntz/BootyStateActivate.cpp	6	ours				647d6b94e6fc	pending	
-global:g_bootyStatIconPositions@BootyStateActivate.cpp	global	g_bootyStatIconPositions	src/Gruntz/BootyStateActivate.cpp	3	ours				647d6b94e6fc	pending	
-global:s_battleStatLabelRects@BootyStateActivate.cpp	global	s_battleStatLabelRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	pending	
-global:s_curseCountRects@BootyStateActivate.cpp	global	s_curseCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	pending	
-global:s_gruntCountRects@BootyStateActivate.cpp	global	s_gruntCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	pending	
-global:s_killCountRects@BootyStateActivate.cpp	global	s_killCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	pending	
-global:s_playerNameRects@BootyStateActivate.cpp	global	s_playerNameRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	pending	
-global:s_powerupCountRects@BootyStateActivate.cpp	global	s_powerupCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	pending	
-global:s_toolCountRects@BootyStateActivate.cpp	global	s_toolCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	pending	
-global:s_toyCountRects@BootyStateActivate.cpp	global	s_toyCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	pending	
+file:BootyStateActivate.cpp	file	BootyStateActivate.cpp	src/Gruntz/BootyStateActivate.cpp	1	ours				5ef2587efead	rename:BootyState.cpp	the object holds CBootyState and CMultiBootyState and nothing else but inline members of other classes; proposal
+global:s_battleStatLabelRects@BootyStateActivate.cpp	global	s_battleStatLabelRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	keep	the rectangles of that text in DrawBattleStats
+global:s_cheatInfo@BootyStateActivate.cpp	global	s_cheatInfo	src/Gruntz/BootyStateActivate.cpp	6	ours				647d6b94e6fc	keep	renamed from g_bootyCheatMessages. done; fits the .bss order
+global:s_cheatInfoLoaded@BootyStateActivate.cpp	global	s_cheatInfoLoaded	src/Gruntz/BootyStateActivate.cpp	2	ours				647d6b94e6fc	keep	renamed from g_bootyCheatMessagesLoaded. done; file local now
+global:s_curseCountRects@BootyStateActivate.cpp	global	s_curseCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	keep	the rectangles of that text in DrawBattleStats
+global:s_cursePos@BootyStateActivate.cpp	global	s_cursePos	src/Gruntz/BootyStateActivate.cpp	2	ours				647d6b94e6fc	keep	renamed from g_bootyCursePos. done; file local now
+global:s_flagPos@BootyStateActivate.cpp	global	s_flagPos	src/Gruntz/BootyStateActivate.cpp	2	ours				647d6b94e6fc	keep	renamed from g_bootyFlagPos. done; file local now
+global:s_gruntCountRects@BootyStateActivate.cpp	global	s_gruntCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	keep	the rectangles of that text in DrawBattleStats
+global:s_gruntPos@BootyStateActivate.cpp	global	s_gruntPos	src/Gruntz/BootyStateActivate.cpp	2	ours				647d6b94e6fc	keep	renamed from g_bootyGruntPos. done; file local now
+global:s_killCountRects@BootyStateActivate.cpp	global	s_killCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	keep	the rectangles of that text in DrawBattleStats
+global:s_playerNameRects@BootyStateActivate.cpp	global	s_playerNameRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	keep	the rectangles of that text in DrawBattleStats
+global:s_powerupCountRects@BootyStateActivate.cpp	global	s_powerupCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	keep	the rectangles of that text in DrawBattleStats
+global:s_powerupPos@BootyStateActivate.cpp	global	s_powerupPos	src/Gruntz/BootyStateActivate.cpp	2	ours				647d6b94e6fc	keep	renamed from g_bootyTimedPowerupPos. done; file local now
+global:s_puddlePos@BootyStateActivate.cpp	global	s_puddlePos	src/Gruntz/BootyStateActivate.cpp	2	ours				647d6b94e6fc	keep	renamed from g_bootyPuddlePos. done; file local now
+global:s_scoreIconPos@BootyStateActivate.cpp	global	s_scoreIconPos	src/Gruntz/BootyStateActivate.cpp	5	ours				647d6b94e6fc	keep	renamed from g_bootyStatIconPositions. done
+global:s_scoreLabelRects@BootyStateActivate.cpp	global	s_scoreLabelRects	src/Gruntz/BootyStateActivate.cpp	5	ours				647d6b94e6fc	keep	renamed from g_bootyStatLabelRects. done; file local now
+global:s_scoreLabels@BootyStateActivate.cpp	global	s_scoreLabels	src/Gruntz/BootyStateActivate.cpp	3	ours				647d6b94e6fc	keep	renamed from g_bootyStatLabels. done; file local now
+global:s_scoreValueRects@BootyStateActivate.cpp	global	s_scoreValueRects	src/Gruntz/BootyStateActivate.cpp	15	ours				647d6b94e6fc	keep	renamed from g_bootyStatValueRects. done; file local now
+global:s_tabPos@BootyStateActivate.cpp	global	s_tabPos	src/Gruntz/BootyStateActivate.cpp	2	ours				647d6b94e6fc	keep	renamed from g_bootyTabPos. done; file local now
+global:s_toolCountRects@BootyStateActivate.cpp	global	s_toolCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	keep	the rectangles of that text in DrawBattleStats
+global:s_toolPos@BootyStateActivate.cpp	global	s_toolPos	src/Gruntz/BootyStateActivate.cpp	2	ours				647d6b94e6fc	keep	renamed from g_bootyToolPos. done; file local now
+global:s_toyCountRects@BootyStateActivate.cpp	global	s_toyCountRects	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	keep	the rectangles of that text in DrawBattleStats
+global:s_toyPos@BootyStateActivate.cpp	global	s_toyPos	src/Gruntz/BootyStateActivate.cpp	2	ours				647d6b94e6fc	keep	renamed from g_bootyToyPos. done; file local now
+global:s_warpLetterX@BootyStateActivate.cpp	global	s_warpLetterX	src/Gruntz/BootyStateActivate.cpp	8	ours				647d6b94e6fc	keep	renamed from g_bootyWarpLetterX. done; file local now
+global:s_warpLetters@BootyStateActivate.cpp	global	s_warpLetters	src/Gruntz/BootyStateActivate.cpp	1	ours				647d6b94e6fc	keep	renamed from g_bootyWarpLetterCharacters. done; file local now
+global:s_warpStonePos@BootyStateActivate.cpp	global	s_warpStonePos	src/Gruntz/BootyStateActivate.cpp	10	ours				647d6b94e6fc	keep	renamed from g_bootyLetterCoords. done; file local now
 file:Brickz.cpp	file	Brickz.cpp	src/Gruntz/Brickz.cpp	1	ours				1c9c168a2e2f	pending	
 file:BrickzLoad.cpp	file	BrickzLoad.cpp	src/Gruntz/BrickzLoad.cpp	1	ours				4f74604dbfe6	pending	
 function:MarkExitArea@BrickzLoad.cpp	function	MarkExitArea	src/Gruntz/BrickzLoad.cpp	1	ours			not judged: no retail address	f33435c4fa5a	pending	
