@@ -376,11 +376,8 @@ public:
 
     CPtrArray m_startMarkers;
 
-    struct Anchor {
-        i32 m_x;
-        i32 m_y;
-    };
-    Anchor m_anchors[4];
+    typedef Coord Anchor;
+    Coord m_anchors[4];
 
     CPtrArray m_placedObjectCells[4];
     CLevelTimer* m_levelTimer;

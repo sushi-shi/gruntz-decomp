@@ -86,7 +86,7 @@
 #include <Gruntz/SerialRecordMacros.h>
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SerialRefLookup.h>
-#include <Gruntz/SerialWorkerRefMacros.h>
+#include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
@@ -5730,135 +5730,109 @@ i32 CPlay::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
 }
 
 RVA(0x000d79d0, 0x537)
-i32 CPlay::Save(CArchiver* s) {
-    if (s == NULL) {
+i32 CPlay::Save(CArchiver* ar) {
+    if (ar == NULL) {
         return 0;
     }
-    CWap* mc = m_world;
-    if (mc == NULL) {
+    CWap* world = m_world;
+    if (world == NULL) {
         return 0;
     }
 
-    i32 count;
+    ar->Write(&m_returnToMenuOnComplete, sizeof(m_returnToMenuOnComplete));
+    ar->Write(&m_completedFinalLevel, sizeof(m_completedFinalLevel));
+    ar->Write(&m_savedGameTimeMs, sizeof(m_savedGameTimeMs));
+    ar->Write(&m_rngSeed, sizeof(m_rngSeed));
+    ar->Write(&m_dragInProgress, sizeof(m_dragInProgress));
+    ar->Write(&m_reserved2f0, sizeof(m_reserved2f0));
+    ar->Write(&m_selectedCursorId, sizeof(m_selectedCursorId));
+    ar->Write(&m_cursorId, sizeof(m_cursorId));
+    ar->Write(&m_cursorOffset, sizeof(m_cursorOffset));
+    ar->Write(&m_tileClick, sizeof(m_tileClick));
+    ar->Write(&m_gruntPlacementActive, sizeof(m_gruntPlacementActive));
+    ar->Write(&m_pickupPlacementActive, sizeof(m_pickupPlacementActive));
 
-    s->Write(&m_returnToMenuOnComplete, sizeof(m_returnToMenuOnComplete));
-    s->Write(&m_completedFinalLevel, sizeof(m_completedFinalLevel));
-    s->Write(&m_savedGameTimeMs, sizeof(m_savedGameTimeMs));
-    s->Write(&m_rngSeed, sizeof(m_rngSeed));
-    s->Write(&m_dragInProgress, sizeof(m_dragInProgress));
-    s->Write(&m_reserved2f0, sizeof(m_reserved2f0));
-    s->Write(&m_selectedCursorId, sizeof(m_selectedCursorId));
-    s->Write(&m_cursorId, sizeof(m_cursorId));
-    s->Write(&m_cursorOffset, sizeof(m_cursorOffset));
-    s->Write(&m_tileClick, sizeof(m_tileClick));
-    s->Write(&m_gruntPlacementActive, sizeof(m_gruntPlacementActive));
-    s->Write(&m_pickupPlacementActive, sizeof(m_pickupPlacementActive));
-
-    count = StartMarkerCount();
-    s->Write(&count, sizeof(count));
-    for (u32 i0 = 0; i0 < static_cast<u32>(count); i0++) {
-        s->Write(StartMarkerAt(i0), sizeof(*StartMarkerAt(i0)));
+    i32 count = StartMarkerCount();
+    ar->Write(&count, sizeof(count));
+    for (u32 marker = 0; marker < static_cast<u32>(count); marker++) {
+        ar->Write(StartMarkerAt(marker), sizeof(Coord));
     }
 
-    Anchor* p = m_anchors;
-    for (i32 k0 = 4; k0 != 0; k0--) {
-        s->Write(p, sizeof(*p));
-        p++;
+    for (i32 anchor = 0; anchor < 4; anchor++) {
+        ar->Write(&m_anchors[anchor], sizeof(m_anchors[anchor]));
     }
 
-    for (i32 k1 = 0; k1 < 4; k1++) {
-        count = PlacedObjectCellCount(k1);
-        s->Write(&count, sizeof(count));
-        for (u32 i1 = 0; i1 < static_cast<u32>(count); i1++) {
-            s->Write(PlacedObjectCellAt(k1, i1), sizeof(*PlacedObjectCellAt(k1, i1)));
+    for (i32 group = 0; group < PLAYER_SLOT_COUNT; group++) {
+        count = PlacedObjectCellCount(group);
+        ar->Write(&count, sizeof(count));
+        for (u32 cell = 0; cell < static_cast<u32>(count); cell++) {
+            ar->Write(PlacedObjectCellAt(group, cell), sizeof(Coord));
         }
     }
 
-    s->Write(&m_messageBlinkVisible, sizeof(m_messageBlinkVisible));
+    ar->Write(&m_messageBlinkVisible, sizeof(m_messageBlinkVisible));
 
     g_serialCounter++;
     {
-        char buf[0x200];
-        memset(buf, 0, sizeof(buf));
-        strcpy(buf, static_cast<const char*>(m_messageText));
-        s->Write(buf, sizeof(buf));
+        char text[512];
+        memset(text, 0, sizeof(text));
+        strcpy(text, m_messageText);
+        ar->Write(text, sizeof(text));
     }
 
-    s->Write(&m_lastMessageId, sizeof(m_lastMessageId));
-    s->Write(&g_lastLevelNum, sizeof(g_lastLevelNum));
+    ar->Write(&m_lastMessageId, sizeof(m_lastMessageId));
+    ar->Write(&g_lastLevelNum, sizeof(g_lastLevelNum));
+
+    SERIAL_WRITE_FRAME_REF(ar, world, m_cursorImage);
+    SERIAL_WRITE_IMAGE_SET_REF(ar, m_cursorSprite);
+
+    ar->Write(&m_cursorFrameDelayMs, sizeof(m_cursorFrameDelayMs));
+    ar->Write(&m_cursorFrameCountdownMs, sizeof(m_cursorFrameCountdownMs));
+    ar->Write(&m_cursorFrameIndex, sizeof(m_cursorFrameIndex));
 
     g_serialCounter++;
     {
-        char buf[SERIAL_NAME_LEN];
-        memset(buf, 0, sizeof(buf));
-
-        CImage* frame = m_cursorImage;
-        i32 v = 0;
-        if (frame != NULL) {
-            mc->GetImageRegistry()->FindFrameIdentity(frame, buf, &v);
-        }
-        s->Write(buf, SERIAL_NAME_LEN);
-        s->Write(&v, sizeof(v));
-    }
-
-    g_serialCounter++;
-    {
-        char buf[SERIAL_NAME_LEN];
-        memset(buf, 0, sizeof(buf));
-        if (m_cursorSprite != NULL) {
-            strcpy(buf, m_cursorSprite->GetName());
-        }
-        s->Write(buf, SERIAL_NAME_LEN);
-    }
-
-    s->Write(&m_cursorFrameDelayMs, sizeof(m_cursorFrameDelayMs));
-    s->Write(&m_cursorFrameCountdownMs, sizeof(m_cursorFrameCountdownMs));
-    s->Write(&m_cursorFrameIndex, sizeof(m_cursorFrameIndex));
-
-    g_serialCounter++;
-    {
-        i32 v = 0;
+        i32 objectId = 0;
         if (m_cursorSnapSprite != NULL) {
-            v = m_cursorSnapSprite->GetObjectId();
+            objectId = m_cursorSnapSprite->GetObjectId();
         }
-        s->Write(&v, sizeof(v));
+        ar->Write(&objectId, sizeof(objectId));
     }
 
-    s->Write(&m_cursorAnimationActive, sizeof(m_cursorAnimationActive));
-    s->Write(&m_loadingScreenVisible, sizeof(m_loadingScreenVisible));
-    s->Write(&m_levelTimeExpired, sizeof(m_levelTimeExpired));
-    s->Write(&m_initialFramePending, sizeof(m_initialFramePending));
-    s->Write(&m_inputBlocked, sizeof(m_inputBlocked));
-    s->Write(&m_waitingForStart, sizeof(m_waitingForStart));
-    s->Write(&m_levelOverlayOpen, sizeof(m_levelOverlayOpen));
-    s->Write(&m_helpMessageActive, sizeof(m_helpMessageActive));
-    s->Write(&m_playerCommandPending, sizeof(m_playerCommandPending));
-    s->Write(&m_cursorTargetValid, sizeof(m_cursorTargetValid));
-    s->Write(&m_drewThisFrame, sizeof(m_drewThisFrame));
-    s->Write(&m_pathPreviewSource.x, sizeof(m_pathPreviewSource.x));
-    s->Write(&m_pathPreviewSource.y, sizeof(m_pathPreviewSource.y));
-    s->Write(&m_pathPreviewDestination.x, sizeof(m_pathPreviewDestination.x));
-    s->Write(&m_pathPreviewDestination.y, sizeof(m_pathPreviewDestination.y));
-    s->Write(&m_pathPreviewColor, sizeof(m_pathPreviewColor));
-    s->Write(&m_tinyViewportCurseActive, sizeof(m_tinyViewportCurseActive));
-    s->Write(&m_darknessCurseActive, sizeof(m_darknessCurseActive));
-    s->Write(&m_monitorCurseActive, sizeof(m_monitorCurseActive));
-    s->Write(&m_randomColorsCurseActive, sizeof(m_randomColorsCurseActive));
-    s->Write(&m_viewportResizeMode, sizeof(m_viewportResizeMode));
-    s->Write(&m_defeatCountdownActive, sizeof(m_defeatCountdownActive));
-    s->Write(&m_cursorUsesPlayerTint, sizeof(m_cursorUsesPlayerTint));
-    s->Write(&m_cameraBookmarkIndex, sizeof(m_cameraBookmarkIndex));
-    s->Write(&m_focusPlayerIndex, sizeof(m_focusPlayerIndex));
+    ar->Write(&m_cursorAnimationActive, sizeof(m_cursorAnimationActive));
+    ar->Write(&m_loadingScreenVisible, sizeof(m_loadingScreenVisible));
+    ar->Write(&m_levelTimeExpired, sizeof(m_levelTimeExpired));
+    ar->Write(&m_initialFramePending, sizeof(m_initialFramePending));
+    ar->Write(&m_inputBlocked, sizeof(m_inputBlocked));
+    ar->Write(&m_waitingForStart, sizeof(m_waitingForStart));
+    ar->Write(&m_levelOverlayOpen, sizeof(m_levelOverlayOpen));
+    ar->Write(&m_helpMessageActive, sizeof(m_helpMessageActive));
+    ar->Write(&m_playerCommandPending, sizeof(m_playerCommandPending));
+    ar->Write(&m_cursorTargetValid, sizeof(m_cursorTargetValid));
+    ar->Write(&m_drewThisFrame, sizeof(m_drewThisFrame));
+    ar->Write(&m_pathPreviewSource.x, sizeof(m_pathPreviewSource.x));
+    ar->Write(&m_pathPreviewSource.y, sizeof(m_pathPreviewSource.y));
+    ar->Write(&m_pathPreviewDestination.x, sizeof(m_pathPreviewDestination.x));
+    ar->Write(&m_pathPreviewDestination.y, sizeof(m_pathPreviewDestination.y));
+    ar->Write(&m_pathPreviewColor, sizeof(m_pathPreviewColor));
+    ar->Write(&m_tinyViewportCurseActive, sizeof(m_tinyViewportCurseActive));
+    ar->Write(&m_darknessCurseActive, sizeof(m_darknessCurseActive));
+    ar->Write(&m_monitorCurseActive, sizeof(m_monitorCurseActive));
+    ar->Write(&m_randomColorsCurseActive, sizeof(m_randomColorsCurseActive));
+    ar->Write(&m_viewportResizeMode, sizeof(m_viewportResizeMode));
+    ar->Write(&m_defeatCountdownActive, sizeof(m_defeatCountdownActive));
+    ar->Write(&m_cursorUsesPlayerTint, sizeof(m_cursorUsesPlayerTint));
+    ar->Write(&m_cameraBookmarkIndex, sizeof(m_cameraBookmarkIndex));
+    ar->Write(&m_focusPlayerIndex, sizeof(m_focusPlayerIndex));
 
     count = CameraBookmarkCount();
-    s->Write(&count, sizeof(count));
-    for (i32 fi = 0; fi < CameraBookmarkCount(); fi++) {
-        Coord* el = CameraBookmarkAt(fi);
-        if (el != NULL) {
-            s->Write(el, sizeof(Coord));
+    ar->Write(&count, sizeof(count));
+    for (i32 i = 0; i < CameraBookmarkCount(); i++) {
+        Coord* bookmark = CameraBookmarkAt(i);
+        if (bookmark != NULL) {
+            ar->Write(bookmark, sizeof(*bookmark));
         }
     }
-
     return 1;
 }
 
@@ -5867,8 +5841,8 @@ i32 CPlay::Load(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
-    CWap* res = g_gameReg->World();
-    if (res == NULL) {
+    CWap* world = g_gameReg->World();
+    if (world == NULL) {
         return 0;
     }
 
@@ -5886,66 +5860,51 @@ i32 CPlay::Load(CArchiver* ar) {
     ar->Read(&m_pickupPlacementActive, sizeof(m_pickupPlacementActive));
 
     i32 count;
-    {
+    FreeStartMarkers();
+    ar->Read(&count, sizeof(count));
+    for (u32 marker = 0; marker < static_cast<u32>(count); marker++) {
+        Coord* node = g_coordPool.Pop();
+        ar->Read(node, sizeof(*node));
+        m_startMarkers.Add(node);
+    }
 
-        FreeStartMarkers();
+    for (i32 anchor = 0; anchor < 4; anchor++) {
+        ar->Read(&m_anchors[anchor], sizeof(m_anchors[anchor]));
+    }
+
+    for (i32 group = 0; group < PLAYER_SLOT_COUNT; group++) {
+        FreePlacedObjectCells(group);
         ar->Read(&count, sizeof(count));
-        for (u32 j = 0; j < static_cast<u32>(count); j++) {
+        for (u32 cell = 0; cell < static_cast<u32>(count); cell++) {
             Coord* node = g_coordPool.Pop();
             ar->Read(node, sizeof(*node));
-            m_startMarkers.Add(node);
-        }
-    }
-
-    {
-
-        Anchor* q = m_anchors;
-        for (i32 k = 4; k != 0; k--) {
-            ar->Read(q, sizeof(*q));
-            q++;
-        }
-    }
-
-    {
-
-        for (i32 k = 0; k < 4; k++) {
-            FreePlacedObjectCells(k);
-            ar->Read(&count, sizeof(count));
-            for (u32 j = 0; j < static_cast<u32>(count); j++) {
-                Coord* node = g_coordPool.Pop();
-                ar->Read(node, sizeof(*node));
-                m_placedObjectCells[k].Add(node);
-            }
+            m_placedObjectCells[group].Add(node);
         }
     }
 
     ar->Read(&m_messageBlinkVisible, sizeof(m_messageBlinkVisible));
     g_serialCounter++;
     {
-        char messageTextBuffer[0x200];
-        ar->Read(messageTextBuffer, sizeof(messageTextBuffer));
-        m_messageText = messageTextBuffer;
+        char text[512];
+        ar->Read(text, sizeof(text));
+        m_messageText = text;
     }
     ar->Read(&m_lastMessageId, sizeof(m_lastMessageId));
     ar->Read(&g_lastLevelNum, sizeof(g_lastLevelNum));
 
-    char nameBuf[SERIAL_NAME_LEN];
-    {
-        i32 idx;
-        SERIAL_READ_FRAME(ar, res, nameBuf, idx, m_cursorImage);
-    }
+    SERIAL_READ_FRAME_REF(ar, world, m_cursorImage);
+    SERIAL_READ_IMAGE_SET_REF(ar, world, m_cursorSprite);
+    ar->Read(&m_cursorFrameDelayMs, sizeof(m_cursorFrameDelayMs));
+    ar->Read(&m_cursorFrameCountdownMs, sizeof(m_cursorFrameCountdownMs));
+    ar->Read(&m_cursorFrameIndex, sizeof(m_cursorFrameIndex));
 
-    SERIAL_READ_IMAGE_SET(ar, res, nameBuf, m_cursorSprite);
+    g_serialCounter++;
     {
-        ar->Read(&m_cursorFrameDelayMs, sizeof(m_cursorFrameDelayMs));
-        ar->Read(&m_cursorFrameCountdownMs, sizeof(m_cursorFrameCountdownMs));
-        ar->Read(&m_cursorFrameIndex, sizeof(m_cursorFrameIndex));
-        g_serialCounter++;
-        i32 id;
-        ar->Read(&id, sizeof(id));
-        CSprite* sink = LookupSpriteObjectById(res->ChildGroup()->m_registeredGameObjectsById, id);
-        m_cursorSnapSprite = sink;
-        if (sink == NULL && id != 0) {
+        i32 objectId;
+        ar->Read(&objectId, sizeof(objectId));
+        m_cursorSnapSprite =
+            LookupSpriteObjectById(world->ChildGroup()->m_registeredGameObjectsById, objectId);
+        if (m_cursorSnapSprite == NULL && objectId != 0) {
             return 0;
         }
     }
@@ -5977,21 +5936,19 @@ i32 CPlay::Load(CArchiver* ar) {
     m_stepCountdown = 2;
     ar->Read(&m_focusPlayerIndex, sizeof(m_focusPlayerIndex));
 
-    {
-        ar->Read(&count, sizeof(count));
-        for (i32 i = 0; i < CameraBookmarkCount(); i++) {
-            Coord* node = CameraBookmarkAt(i);
-            if (node) {
-                g_coordPool.Push(node);
-            }
+    ar->Read(&count, sizeof(count));
+    for (i32 i = 0; i < CameraBookmarkCount(); i++) {
+        Coord* bookmark = CameraBookmarkAt(i);
+        if (bookmark) {
+            g_coordPool.Push(bookmark);
         }
-        m_cameraBookmarks.RemoveAll();
-        m_cameraBookmarks.SetSize(count, -1);
-        for (u32 j = 0; j < static_cast<u32>(count); j++) {
-            Coord* node = g_coordPool.Pop();
-            ar->Read(node, sizeof(Coord));
-            SetCameraBookmarkAt(j, node);
-        }
+    }
+    m_cameraBookmarks.RemoveAll();
+    m_cameraBookmarks.SetSize(count);
+    for (u32 j = 0; j < static_cast<u32>(count); j++) {
+        Coord* bookmark = g_coordPool.Pop();
+        ar->Read(bookmark, sizeof(*bookmark));
+        SetCameraBookmarkAt(j, bookmark);
     }
     return 1;
 }
