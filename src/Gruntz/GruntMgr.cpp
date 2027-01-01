@@ -1972,12 +1972,10 @@ i32 CGruntMgr::GruntUsingItem(
 ) {
     CGrunt* unit = UnitAt(playerIndex, unitIndex);
     CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-    CWorldMgr* grid = m_world->GetLevel();
+    TileCollisionKind cellType = m_world->GetLevel()->LookupTile(tileX, tileY);
 
-    TileCollisionKind cellType = grid->LookupTile(tileX, tileY);
-
-    i32 py = tileY * TILE_SIZE_PX + TILE_HALF_PX;
     i32 px = tileX * TILE_SIZE_PX + TILE_HALF_PX;
+    i32 py = tileY * TILE_SIZE_PX + TILE_HALF_PX;
 
     switch (toolType) {
         case PICKUP_SHOVEL:
