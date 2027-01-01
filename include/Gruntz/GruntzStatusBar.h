@@ -291,10 +291,8 @@ public:
     i32 m_gruntWellLevel;
     i32 m_gruntWellTargetLevel;
 
-    // @identity-TODO: the constructor and Archive prove two clocks; only m_reserved2b0
-    // is reset as well, and nothing reads either.
-    CTimer m_reserved2a0;
-    CTimer m_reserved2b0;
+    CTimer m_unusedClock1;
+    CTimer m_unusedClock2;
 
     StatusBarResourceSlot m_conveyorBelts[RESOURCE_CATEGORY_COUNT];
     CSBI_ImageSet* m_conveyorBeltImages[RESOURCE_CATEGORY_COUNT];
@@ -302,9 +300,8 @@ public:
     GruntMachineAnimation m_rightMachine;
     GruntMachineAnimation m_leftMachine;
     CSBI_GruntMachine* m_gruntMachine;
-    // @identity-TODO: saved and loaded, read nowhere.
-    i32 m_reserved34c;
-    i32 m_reserved350;
+    i32 m_unusedSaved1;
+    i32 m_unusedSaved2;
     b32 m_gameplayControlsDisabled;
     b32 m_tabsBuilt;
     i32 m_selectedGruntOvenSlot;
@@ -319,8 +316,7 @@ public:
     PickupType m_nextItem;
     CTimer m_nextItemClock;
     CSBI_ImageSet* m_nextItemImage;
-    // @identity-TODO: unaccessed word required by m_fallingItemState's retail offset.
-    char m_pad4e4[0x4e8 - 0x4e4];
+    i32 m_unusedWord;
     FallingItemState m_fallingItemState;
     PickupType m_fallingItem;
     CTimer m_fallingItemClock;
@@ -332,8 +328,7 @@ public:
     i32 m_pendingItemCount;
 
     CPtrArray m_rewardQueue;
-    // @identity-TODO: set to 1, saved and loaded, read nowhere.
-    i32 m_reserved544;
+    i32 m_unusedOne;
 
     CPoint* GetReward(i32 index) const {
         return static_cast<CPoint*>(m_rewardQueue.GetAt(index));
@@ -415,7 +410,7 @@ inline CGruntzStatusBar::CGruntzStatusBar() {
     m_gruntWellGoo = NULL;
     m_gruntWellTargetLevel = GRUNT_WELL_EMPTY;
     m_gruntWellLevel = GRUNT_WELL_EMPTY;
-    m_reserved544 = 1;
+    m_unusedOne = 1;
     m_layoutLocked = false;
     m_warpStoneFly = NULL;
     m_destructButtonLocked = false;

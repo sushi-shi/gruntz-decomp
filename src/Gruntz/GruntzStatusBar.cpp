@@ -3223,7 +3223,7 @@ void CGruntzStatusBar::ResetForLevel(i32) {
     }
 
     ClearRewardQueue();
-    m_reserved2b0.Clear();
+    m_unusedClock2.Clear();
     m_layoutLocked = false;
     SAFE_DELETE(m_warpStoneFly);
     RemoveDialog();
@@ -3433,8 +3433,8 @@ b32 CGruntzStatusBar::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload)
         }
     }
 
-    m_reserved2a0.Archive(ar, mode, LOGIC_UNSET, 0);
-    m_reserved2b0.Archive(ar, mode, LOGIC_UNSET, 0);
+    m_unusedClock1.Archive(ar, mode, LOGIC_UNSET, 0);
+    m_unusedClock2.Archive(ar, mode, LOGIC_UNSET, 0);
     if (mode == SERIAL_LOAD && m_position != STATUSBAR_HIDDEN) {
         AddAllItems();
     }
@@ -3522,8 +3522,8 @@ b32 CGruntzStatusBar::Save(CArchiver* ar) {
         ar->Write(&m_sideTabModes[i], sizeof(m_sideTabModes[i]));
     }
 
-    ar->Write(&m_reserved34c, sizeof(m_reserved34c));
-    ar->Write(&m_reserved350, sizeof(m_reserved350));
+    ar->Write(&m_unusedSaved1, sizeof(m_unusedSaved1));
+    ar->Write(&m_unusedSaved2, sizeof(m_unusedSaved2));
     ar->Write(&m_gameplayControlsDisabled, sizeof(m_gameplayControlsDisabled));
     ar->Write(&m_selectedGruntOvenSlot, sizeof(m_selectedGruntOvenSlot));
     ar->Write(&m_selectedResourceRow, sizeof(m_selectedResourceRow));
@@ -3533,7 +3533,7 @@ b32 CGruntzStatusBar::Save(CArchiver* ar) {
     ar->Write(&m_nextItemTargetX, sizeof(m_nextItemTargetX));
     ar->Write(&m_pendingItemCount, sizeof(m_pendingItemCount));
     ar->Write(&m_gruntMachineRunning, sizeof(m_gruntMachineRunning));
-    ar->Write(&m_reserved544, sizeof(m_reserved544));
+    ar->Write(&m_unusedOne, sizeof(m_unusedOne));
     ar->Write(&m_fallingItemRect, sizeof(m_fallingItemRect));
     ar->Write(&m_nextItemRect, sizeof(m_nextItemRect));
     ar->Write(&m_layoutLocked, sizeof(m_layoutLocked));
@@ -3606,8 +3606,8 @@ b32 CGruntzStatusBar::Load(CArchiver* ar) {
         ar->Read(&m_sideTabModes[i], sizeof(m_sideTabModes[i]));
     }
 
-    ar->Read(&m_reserved34c, sizeof(m_reserved34c));
-    ar->Read(&m_reserved350, sizeof(m_reserved350));
+    ar->Read(&m_unusedSaved1, sizeof(m_unusedSaved1));
+    ar->Read(&m_unusedSaved2, sizeof(m_unusedSaved2));
     ar->Read(&m_gameplayControlsDisabled, sizeof(m_gameplayControlsDisabled));
     ar->Read(&m_selectedGruntOvenSlot, sizeof(m_selectedGruntOvenSlot));
     ar->Read(&m_selectedResourceRow, sizeof(m_selectedResourceRow));
@@ -3617,7 +3617,7 @@ b32 CGruntzStatusBar::Load(CArchiver* ar) {
     ar->Read(&m_nextItemTargetX, sizeof(m_nextItemTargetX));
     ar->Read(&m_pendingItemCount, sizeof(m_pendingItemCount));
     ar->Read(&m_gruntMachineRunning, sizeof(m_gruntMachineRunning));
-    ar->Read(&m_reserved544, sizeof(m_reserved544));
+    ar->Read(&m_unusedOne, sizeof(m_unusedOne));
     ar->Read(&m_fallingItemRect, sizeof(m_fallingItemRect));
     ar->Read(&m_nextItemRect, sizeof(m_nextItemRect));
     ar->Read(&m_layoutLocked, sizeof(m_layoutLocked));
