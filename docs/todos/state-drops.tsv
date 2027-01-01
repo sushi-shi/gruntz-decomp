@@ -35,3 +35,4 @@ rva	unit	function	lost_max	cur	cause
 0x075e90	terraintileloader	?HandleToolAnimationCue@CTriggerMgr@@QAEHHHHHW4PickupType@@W4AnimationEventCode@@@Z	88.4970	87.8625	edited: the puddle key is written as the literal it is; the code is the same and it compiled at 87.8625 before the lane
 0x110c10	tileswitchlogic	?Tick@CTileTriggerLogic@@UAEHXZ	100.0000	99.6300	the tile and limit enumerators in front of it; every edit of its own statements kept it exact, one reload of the world pointer moved
 0x10f6a0	tilelogicpump	?Unset@CCheckpointTrigger@@QAEHXZ	100.0000	98.3602	was 98.3602 before the lane too; renamed from TryActivateCheckpoint and its locals renamed, order of two loads and one register choice
+0x180400	fadersine	?GetFrameCount@CFaderSine@@UAEIXZ	100.0000	99.5000	its statement only took the new name m_bandRows and the unsigned result; the order of its two operands follows the count of names in front of the unit (exact with 13 to 28 more, and 16 of every 32)

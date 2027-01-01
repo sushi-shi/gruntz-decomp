@@ -236,30 +236,11 @@ extent:c:@S@CMultiStartDlg@FI@m_pad64	extent	extent CMultiStartDlg::m_pad64	char
 extent:c:@S@MotionEntity@FI@m_pad00	extent	extent MotionEntity::m_pad00	char[120]	120	1	include/Gruntz/DirectionClassify.h	1		0	0e630c3ba74e	pending	
 extent:c:@S@MotionEntity@FI@m_pad88/via:-[0]	extent	extent MotionEntity::m_pad88 via -[0]	char[184]	320	1	include/Gruntz/DirectionClassify.h	1		0	9c7f6b8c8a1f	pending	
 extent:c:@S@MotionEntity@FI@m_pad88/via:-[1]	extent	extent MotionEntity::m_pad88 via -[1]	char[184]	136	1	include/Gruntz/DirectionClassify.h	1		0	9ef5ba0eedc2	pending	
-unparsed:Fader.h	unparsed	include/Gruntz/Fader.h		0	2	include/Gruntz/Fader.h	1		0	4678776fd095	pending	
-nodest:FaderBufferInline.h:ClearBytes(u8 *, i32):trivial-function-literal	nodest	ClearBytes(u8 *, i32): trivial-function-literal		0	2	include/Gruntz/FaderBufferInline.h	1		0	e915a8b2c6c8	pending	
-nodest:FaderBufferInline.h:CopyBytes(u8 *, const u8 *, i32):trivial-function-literal	nodest	CopyBytes(u8 *, const u8 *, i32): trivial-function-literal		0	1	include/Gruntz/FaderBufferInline.h	1		0	d533be2301be	pending	
-operand(>):c:FaderBufferInline.h@F@ClearSample#*c#I#I#@bpp	operand(>)	operand(>) ClearSample::bpp	i32	0	1	include/Gruntz/FaderBufferInline.h	1		0	6316de3d2570	auto:sign-test	
-unparsed:FaderCopyMacros.h	unparsed	include/Gruntz/FaderCopyMacros.h		0,1,2,3,8,16,24	47	include/Gruntz/FaderCopyMacros.h	1		0	3c1718f411fd	pending	
-nodest:FaderLightInline.h:Render(i32, i32, i32, u8 *, u8 *, u8 *):trivial-function-literal	nodest	Render(i32, i32, i32, u8 *, u8 *, u8 *): trivial-function-literal		0	1	include/Gruntz/FaderLightInline.h	1		0	09aeb02570f0	pending	
-operand(<):c:@S@CFaderLight@FI@m_width/via:-[0]/*[0]	operand(<)	operand(<) CFaderLight::m_width via -[0]/*[0]	i32	2	4	include/Gruntz/FaderLightInline.h	1		0	333196c4dfa3	pending	
-operand(<):c:@S@CFaderLight@FI@m_width/via:CONDITIONAL_OPERATOR/>[0]	operand(<)	operand(<) CFaderLight::m_width via CONDITIONAL_OPERATOR/>[0]	i32	0	1	include/Gruntz/FaderLightInline.h	1		0	ab81f320703c	auto:sign-test	
-operand(<=):c:@S@CFaderLight@FI@m_spanCount	operand(<=)	operand(<=) CFaderLight::m_spanCount	i32	0	1	include/Gruntz/FaderLightInline.h	1		0	c3dddd50d48a	auto:sign-test	
-operand(>):c:FaderLightInline.h@S@CFaderLight@F@ComputeSpan#I#I#I#&I#S0_#@x	operand(>)	operand(>) ComputeSpan::x	i32	0	1	include/Gruntz/FaderLightInline.h	1		0	00cf674ace4b	auto:sign-test	
-operand(>=):c:FaderLightInline.h@S@CFaderLight@F@Render#I#I#I#*c#S0_#S0_#@row	operand(>=)	operand(>=) Render::row	i32	0	4	include/Gruntz/FaderLightInline.h	1		0	f903ac468b7c	auto:sign-test	
-unparsed:FaderLightInline.h	unparsed	include/Gruntz/FaderLightInline.h		0	1	include/Gruntz/FaderLightInline.h	1		0	bfb6eadd5f79	pending	
-value:c:FaderLightInline.h@S@CFaderLight@F@Render#I#I#I#*c#S0_#S0_#@mid/via:/[1]	value	value Render::mid via /[1]	i32	2	1	include/Gruntz/FaderLightInline.h	1		0	ebb119d571a3	pending	
-value:c:FaderLightInline.h@S@CFaderLight@F@Render#I#I#I#*c#S0_#S0_#@mirCol/via:*[0]	value	value Render::mirCol via *[0]	i32	2	2	include/Gruntz/FaderLightInline.h	1		0	5910bda95e14	pending	
-value:c:FaderLightInline.h@S@CFaderLight@F@Render#I#I#I#*c#S0_#S0_#@row/via:+[1]	value	value Render::row via +[1]	i32	1	1	include/Gruntz/FaderLightInline.h	1		0	9274b63d13da	pending	
-value:c:FaderLightInline.h@S@CFaderLight@F@Render#I#I#I#*c#S0_#S0_#@rowRdst/via:+=/*[0]	value	value Render::rowRdst via +=/*[0]	u8 *	2	1	include/Gruntz/FaderLightInline.h	1		0	199cc744e2db	pending	
-value:c:FaderLightInline.h@S@CFaderLight@F@Render#I#I#I#*c#S0_#S0_#@rowRsrc/via:+=/*[0]	value	value Render::rowRsrc via +=/*[0]	u8 *	2	1	include/Gruntz/FaderLightInline.h	1		0	9d87cbb472c1	pending	
-extent:c:@S@CFaderShape@FI@m_pad78/via:-[0]	extent	extent CFaderShape::m_pad78 via -[0]	char[1024]	1144	1	include/Gruntz/FaderSubtypes.h	1		0	2d0baf5f25f7	pending	
-extent:c:@S@CFaderShape@FI@m_pad78/via:-[1]	extent	extent CFaderShape::m_pad78 via -[1]	char[1024]	120	1	include/Gruntz/FaderSubtypes.h	1		0	d2ffebac0698	pending	
-extent:c:@S@CFaderSine@FI@m_appliedCounts	extent	extent CFaderSine::m_appliedCounts	i32[2000]	2000	1	include/Gruntz/FaderSubtypes.h	1		0	174dda10dcd7	pending	
-extent:c:@S@CFaderSine@FI@m_fractionalCounts	extent	extent CFaderSine::m_fractionalCounts	float[2000]	2000	1	include/Gruntz/FaderSubtypes.h	1		0	3d9250e6d0e8	pending	
-extent:c:@S@CFaderSine@FI@m_sampleCursors	extent	extent CFaderSine::m_sampleCursors	i32[2000]	2000	1	include/Gruntz/FaderSubtypes.h	1		0	caa1b12936f4	pending	
-extent:c:@S@CFaderSine@FI@m_sampleOrder	extent	extent CFaderSine::m_sampleOrder	i32[2000]	2000	1	include/Gruntz/FaderSubtypes.h	1		0	c42e2bc077c5	pending	
-preprocessor:FaderSubtypes.h	preprocessor	include/Gruntz/FaderSubtypes.h		1024	1	include/Gruntz/FaderSubtypes.h	1		0	d3b6301e6fbd	pending	
+unparsed:Fader.h	unparsed	include/Gruntz/Fader.h		0	2	include/Gruntz/Fader.h	1		0	4678776fd095	keep	the = 0 of the two pure virtuals
+nodest:FaderBufferInline.h:ClearBytes(u8 *, i32):trivial-function-literal	nodest	ClearBytes(u8 *, i32): trivial-function-literal		0	2	include/Gruntz/FaderBufferInline.h	1		0	e915a8b2c6c8	keep	the loop test count-- > 0 and the zero byte stored
+nodest:FaderBufferInline.h:CopyBytes(u8 *, const u8 *, i32):trivial-function-literal	nodest	CopyBytes(u8 *, const u8 *, i32): trivial-function-literal		0	1	include/Gruntz/FaderBufferInline.h	1		0	d533be2301be	keep	the loop test count-- > 0 and the zero byte stored
+extent:c:@S@CFaderShape@FI@m_unusedBuffer	extent	extent CFaderShape::m_unusedBuffer	u8[1024]	1024	1	include/Gruntz/FaderSubtypes.h	1		0	5294196fa07f	pending	
+preprocessor:FaderSubtypes.h	preprocessor	include/Gruntz/FaderSubtypes.h		1024,2000	2	include/Gruntz/FaderSubtypes.h	1		0	4c1884ce1ea1	named	the definition of FADER_LIGHT_SPAN_CAPACITY
 value:c:@S@CGameText@FI@m_reserved34	value	value CGameText::m_reserved34	i32	0,1	2	include/Gruntz/FontConfig.h	2		0	5044933df35f	pending	
 return:c:@F@CountdownRemaining#i#i#/via:CONDITIONAL_OPERATOR	return	return CountdownRemaining(u32, u32) via CONDITIONAL_OPERATOR	u32	0	1	include/Gruntz/FrameCountdown.h	1		0	5e4a7fe670d5	pending	
 value:c:FrameCountdown.h@FT@>1#TCountDown#&t0.0#&1i#v#@remaining	value	value CountDown::remaining	T &	0	1	include/Gruntz/FrameCountdown.h	1		0	37a39afda6be	pending	
@@ -1236,8 +1217,8 @@ value:c:@g_engineTimeMs	value	value g_engineTimeMs	u32	0	2	src/DDrawMgr/DDrawSur
 call:c:@S@CDDSurface@F@MakeImageKey#*$@S@CDirectDrawMgr#*C#i#:argument:3	call	call CDDSurface::MakeImageKey(class CDirectDrawMgr *, char *, u32):argument:3	u32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	4e63d2c0364b	pending	
 call:c:@S@CDirectDrawMgr@F@CreateKeyedSurface#I#I#$@E@ColorDepth#I#I#:argument:4	call	call CDirectDrawMgr::CreateKeyedSurface(i32, i32, ColorDepth, i32, i32):argument:4	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	9774baea33d1	pending	
 call:c:@S@CDirectDrawMgr@F@CreateKeyedSurface#I#I#$@E@ColorDepth#I#I#:argument:5/via:UNARY_OPERATOR	call	call CDirectDrawMgr::CreateKeyedSurface(i32, i32, ColorDepth, i32, i32):argument:5 via UNARY_OPERATOR	i32	-1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	9e534f41881e	pending	
-call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:4	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:4	i32	0	7	src/DDrawMgr/DDrawSurfacePair.cpp	4		0	2f513e175714	pending	
-call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:5/via:UNARY_OPERATOR	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:5 via UNARY_OPERATOR	i32	-1	7	src/DDrawMgr/DDrawSurfacePair.cpp	4		0	627ad0e30541	pending	
+call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:4	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:4	i32	0	8	src/DDrawMgr/DDrawSurfacePair.cpp	5		0	6ab6678e5b7a	pending	
+call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:5/via:UNARY_OPERATOR	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:5 via UNARY_OPERATOR	i32	-1	8	src/DDrawMgr/DDrawSurfacePair.cpp	5		0	87049d6bb7cd	pending	
 extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromSource#*$@S@CRezItm#*1C#I#@buf	extent	extent LoadPaletteFromSource::buf	char[80]	80	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	d58daa400123	pending	
 extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromTrailingData#*$@S@CRezItm#*1C#I#@buf	extent	extent LoadPaletteFromTrailingData::buf	char[80]	80	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	3cbb58ecaad0	pending	
 extent:c:DDrawSurfacePair.cpp@S@CRenderBuffer@F@DrawCount#*$@S@tagRECT#I#@buf	extent	extent DrawCount::buf	char[32]	32	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	5e064f445058	pending	
@@ -1475,154 +1456,152 @@ value:c:DIRSURF.cpp@S@CDDSurface@F@Tile#*$@S@CDDSurface#I#@x	value	value Tile::x
 value:c:DIRSURF.cpp@S@CDDSurface@F@Tile#*$@S@CDDSurface#I#@y	value	value Tile::y	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	d83d7d1bf05d	auto:loop-counter	
 value:c:@S@CShadeTable@FI@m_size	value	value CShadeTable::m_size	i32	0	2	src/DDrawMgr/DataBuffer.cpp	1		0	955ea81e5c0c	arithmetic	counter start or pixel step
 value:c:DataBuffer.cpp@S@CShadeTable@F@LoadFromMem#*c#i#I#@file	value	value LoadFromMem::file	CMemFile	1024	1	src/DDrawMgr/DataBuffer.cpp	1		0	8fdb9f119886	arithmetic	counter start or pixel step
-call:c:@S@CFader@F@RenderFrame#I#:argument:1	call	call CFader::RenderFrame(i32):argument:1	i32	0	2	src/DDrawMgr/Fader.cpp	1		0	9e4ddb939426	pending	
-operand(<):c:Fader.cpp@S@CFader@F@RunFade#i#I#I#@count	operand(<)	operand(<) RunFade::count	i32	1	1	src/DDrawMgr/Fader.cpp	1		0	eefd28d6d4db	pending	
-operand(<):c:Fader.cpp@S@CFader@F@RunFadeStepped#I#I#I#@count	operand(<)	operand(<) RunFadeStepped::count	i32	1	1	src/DDrawMgr/Fader.cpp	1		0	c291acde4f01	pending	
+call:c:@S@CFader@F@RenderFrame#i#:argument:1	call	call CFader::RenderFrame(u32):argument:1	u32	0	2	src/DDrawMgr/Fader.cpp	1		0	c047b3448960	pending	
+operand(<):c:Fader.cpp@S@CFader@F@RunFade#i#I#I#@count	operand(<)	operand(<) RunFade::count	i32	1	1	src/DDrawMgr/Fader.cpp	1		0	eefd28d6d4db	keep	nothing to run without a frame
+operand(<):c:Fader.cpp@S@CFader@F@RunFadeStepped#I#I#I#@count	operand(<)	operand(<) RunFadeStepped::count	i32	1	1	src/DDrawMgr/Fader.cpp	1		0	c291acde4f01	keep	nothing to run without a frame
 operand(>):c:Fader.cpp@S@CFader@F@RunFade#i#I#I#@frame	operand(>)	operand(>) RunFade::frame	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	4caa3eb353bd	auto:sign-test	
-operand(>=):c:Fader.cpp@S@CFader@F@RunFade#i#I#I#@count	operand(>=)	operand(>=) RunFade::count	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	38045b814bf1	auto:sign-test	
-value:c:@S@CFlatFaderConfig@FI@m_durationPercent	value	value CFlatFaderConfig::m_durationPercent	i32	25	1	src/DDrawMgr/Fader.cpp	1		0	214728c14dc2	pending	
-value:c:@S@CFlatFaderConfig@FI@m_splitPercent	value	value CFlatFaderConfig::m_splitPercent	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	0dff7cfa04bd	pending	
-value:c:@S@CFlatFaderConfig@FI@m_unusedOption	value	value CFlatFaderConfig::m_unusedOption	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	8b11c918b9bb	pending	
-value:c:@S@CLightFaderConfig@FI@m_spanCount	value	value CLightFaderConfig::m_spanCount	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	c13470549d63	pending	
-value:c:@S@CMeshFaderConfig@FI@m_cols	value	value CMeshFaderConfig::m_cols	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	da836d30a393	pending	
-value:c:@S@CMeshFaderConfig@FI@m_rows	value	value CMeshFaderConfig::m_rows	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	1699c500134e	pending	
-value:c:@S@CMeshFaderConfig@FI@m_unusedOption	value	value CMeshFaderConfig::m_unusedOption	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	0f3bc9ea56e2	pending	
-value:c:@S@CRadialFaderConfig@FI@m_unusedOption	value	value CRadialFaderConfig::m_unusedOption	i32	1	1	src/DDrawMgr/Fader.cpp	1		0	5a733868d89e	pending	
-value:c:@S@CShapeFaderConfig@FI@m_halfWidth	value	value CShapeFaderConfig::m_halfWidth	i32	50	1	src/DDrawMgr/Fader.cpp	1		0	d67986538ad3	pending	
-value:c:@S@CSineFaderConfig@FI@m_intensityPercent	value	value CSineFaderConfig::m_intensityPercent	i32	15	1	src/DDrawMgr/Fader.cpp	1		0	10375768ac5f	pending	
+value:c:@S@CFlatFaderConfig@FI@m_durationPercent	value	value CFlatFaderConfig::m_durationPercent	i32	25	1	src/DDrawMgr/Fader.cpp	1		0	214728c14dc2	keep	default of the percentage, written 25
+value:c:@S@CFlatFaderConfig@FI@m_splitPercent	value	value CFlatFaderConfig::m_splitPercent	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	0dff7cfa04bd	keep	default of the percentage
+value:c:@S@CFlatFaderConfig@FI@m_unusedOption	value	value CFlatFaderConfig::m_unusedOption	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	8b11c918b9bb	keep	default of an option nothing reads
+value:c:@S@CLightFaderConfig@FI@m_spanCount	value	value CLightFaderConfig::m_spanCount	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	c13470549d63	keep	no shaded edge by default
+value:c:@S@CMeshFaderConfig@FI@m_cols	value	value CMeshFaderConfig::m_cols	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	da836d30a393	keep	the caller has to set the grid
+value:c:@S@CMeshFaderConfig@FI@m_rows	value	value CMeshFaderConfig::m_rows	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	1699c500134e	keep	the caller has to set the grid
+value:c:@S@CMeshFaderConfig@FI@m_unusedOption	value	value CMeshFaderConfig::m_unusedOption	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	0f3bc9ea56e2	keep	default of an option nothing reads
+value:c:@S@CRadialFaderConfig@FI@m_unusedOption	value	value CRadialFaderConfig::m_unusedOption	i32	1	1	src/DDrawMgr/Fader.cpp	1		0	5a733868d89e	keep	default of an option nothing reads
+value:c:@S@CShapeFaderConfig@FI@m_halfWidth	value	value CShapeFaderConfig::m_halfWidth	i32	50	1	src/DDrawMgr/Fader.cpp	1		0	d67986538ad3	keep	default in pixels, written 50
+value:c:@S@CSineFaderConfig@FI@m_intensityPercent	value	value CSineFaderConfig::m_intensityPercent	i32	15	1	src/DDrawMgr/Fader.cpp	1		0	10375768ac5f	keep	default of the percentage, written 15
 value:c:Fader.cpp@S@CFader@F@RunFade#i#I#I#@frame	value	value RunFade::frame	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	e41796f855d9	auto:local-zero-init	
 value:c:Fader.cpp@S@CFader@F@RunFade#i#I#I#@loops	value	value RunFade::loops	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	8193fdda7786	auto:local-zero-init	
 value:c:Fader.cpp@S@CFader@F@RunFade#i#I#I#@prev	value	value RunFade::prev	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	c4d4be723a43	auto:local-zero-init	
-value:c:Fader.cpp@S@CFader@F@RunFadeStepped#I#I#I#@frame	value	value RunFadeStepped::frame	i32	1	1	src/DDrawMgr/Fader.cpp	1		0	db7b5eb26213	pending	
+value:c:Fader.cpp@S@CFader@F@RunFadeStepped#I#I#I#@frame	value	value RunFadeStepped::frame	i32	1	1	src/DDrawMgr/Fader.cpp	1		0	db7b5eb26213	keep	the frame after the first
 value:c:Fader.cpp@S@CFader@F@RunFadeStepped#I#I#I#@loops	value	value RunFadeStepped::loops	i32	0	1	src/DDrawMgr/Fader.cpp	1		0	110794534e50	auto:local-zero-init	
-call:c:@F@memcpy:argument:1/via:+[1]//[1]	call	call memcpy(void *, const void *, size_t):argument:1 via +[1]//[1]	void *	2	3	src/DDrawMgr/FaderFlat.cpp	1		0	f3b154454675	pending	
-call:c:@F@memcpy:argument:1/via:-[0]/+[0]/+[1]//[1]	call	call memcpy(void *, const void *, size_t):argument:1 via -[0]/+[0]/+[1]//[1]	void *	2	2	src/DDrawMgr/FaderFlat.cpp	1		0	c9b548c8e916	pending	
-call:c:@F@memcpy:argument:2/via:+[0]/+[1]//[1]	call	call memcpy(void *, const void *, size_t):argument:2 via +[0]/+[1]//[1]	void *	2	2	src/DDrawMgr/FaderFlat.cpp	1		0	2284cc351f3e	pending	
-call:c:@F@memcpy:argument:2/via:+[1]//[1]	call	call memcpy(void *, const void *, size_t):argument:2 via +[1]//[1]	void *	2	1	src/DDrawMgr/FaderFlat.cpp	1		0	0e16770a435c	pending	
-call:c:@F@memcpy:argument:2/via:-[0]/+[0]/+[1]//[1]	call	call memcpy(void *, const void *, size_t):argument:2 via -[0]/+[0]/+[1]//[1]	void *	2	2	src/DDrawMgr/FaderFlat.cpp	1		0	c566674ab666	pending	
 call:c:@F@memcpy:argument:3/via:*[1]	call	call memcpy(void *, const void *, size_t):argument:3 via *[1]	size_t	2	5	src/DDrawMgr/FaderFlat.cpp	1		0	e93d76ac2dff	arithmetic	pixel, row or channel arithmetic
-nodest:FaderFlat.cpp:ApplyInit(CFaderConfig *):trivial-function-literal	nodest	ApplyInit(CFaderConfig *): trivial-function-literal		0	1	src/DDrawMgr/FaderFlat.cpp	1		0	aa09d00a982c	pending	
-operand(>):c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@base	operand(>)	operand(>) RenderFrame::base	i32	0	1	src/DDrawMgr/FaderFlat.cpp	1		0	b998042fd8ef	auto:sign-test	
-return:c:@S@CFaderFlat@F@ApplyInit#*$@S@CFaderConfig#	return	return CFaderFlat::ApplyInit(CFaderConfig *)	i32	1	1	src/DDrawMgr/FaderFlat.cpp	1		0	0b1c024f07b1	pending	
-return:c:@S@CFaderFlat@F@GetFrameCount#/via:+[1]//[1]	return	return CFaderFlat::GetFrameCount() via +[1]//[1]	i32	100	1	src/DDrawMgr/FaderFlat.cpp	1		0	d97be8e55165	pending	
-value:c:FaderFlat.cpp@S@CFaderFlat@F@ApplyInit#*$@S@CFaderConfig#@i	value	value ApplyInit::i	i32	0	1	src/DDrawMgr/FaderFlat.cpp	1		0	21cadcf8c7db	auto:loop-counter	
-value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@base/via:-[1]	value	value RenderFrame::base via -[1]	i32	1	1	src/DDrawMgr/FaderFlat.cpp	1		0	f8392f895d9a	pending	
-value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@half/via:+[0]//[0]//[1]	value	value RenderFrame::half via +[0]//[0]//[1]	i32	100	1	src/DDrawMgr/FaderFlat.cpp	1		0	06b48af0d51d	pending	
-value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@half/via:+[0]//[1]	value	value RenderFrame::half via +[0]//[1]	i32	2	1	src/DDrawMgr/FaderFlat.cpp	1		0	2e07517168f9	pending	
-value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@half/via:+[1]//[1]	value	value RenderFrame::half via +[1]//[1]	i32	2	1	src/DDrawMgr/FaderFlat.cpp	1		0	15fc6274b3f5	pending	
-value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@lastRow/via:-[1]	value	value RenderFrame::lastRow via -[1]	i32	1	1	src/DDrawMgr/FaderFlat.cpp	1		0	49f9b39e215e	pending	
-value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#I#@span/via:/[1]	value	value RenderFrame::span via /[1]	i32	100	1	src/DDrawMgr/FaderFlat.cpp	1		0	afd7732f974b	pending	
-call:c:@S@CFaderLight@F@ComputeSpan#I#I#I#&I#S0_#:argument:3	call	call CFaderLight::ComputeSpan(i32, i32, i32, i32 &, i32 &):argument:3	i32	1	1	src/DDrawMgr/FaderLight.cpp	1		0	3ef6c497fbcb	pending	
-call:c:@S@CFaderLight@F@ComputeSpan#I#I#I#&I#S0_#:argument:3/via:UNARY_OPERATOR	call	call CFaderLight::ComputeSpan(i32, i32, i32, i32 &, i32 &):argument:3 via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/FaderLight.cpp	1		0	e27955226a2f	pending	
-call:c:@S@CShadeTableCache@F@HueRampTable#*$@S@tagPALETTEENTRY#I#I#:argument:3	call	call CShadeTableCache::HueRampTable(PALETTEENTRY *, i32, i32):argument:3	i32	0	2	src/DDrawMgr/FaderLight.cpp	2		0	a38612c7fc8f	pending	
-nodest:FaderLight.cpp:ApplyInit(CFaderConfig *):trivial-function-literal	nodest	ApplyInit(CFaderConfig *): trivial-function-literal		0	1	src/DDrawMgr/FaderLight.cpp	1		0	b5e2c28e0f76	pending	
-operand(<=):c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#I#@row/via:-[1]	operand(<=)	operand(<=) RenderFrame::row via -[1]	i32	1	1	src/DDrawMgr/FaderLight.cpp	1		0	74d2c96a9629	pending	
-operand(>):c:@S@CFaderLight@FI@m_spanCount	operand(>)	operand(>) CFaderLight::m_spanCount	i32	0	3	src/DDrawMgr/FaderLight.cpp	1		0	761438ac2587	auto:sign-test	
-operand(>):c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#I#@v	operand(>)	operand(>) RenderFrame::v	i32	0	2	src/DDrawMgr/FaderLight.cpp	1		0	7976d18e7210	auto:sign-test	
-operand(>=):c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#I#@row/via:+[1]	operand(>=)	operand(>=) RenderFrame::row via +[1]	i32	1	1	src/DDrawMgr/FaderLight.cpp	1		0	f935c61e167a	pending	
-return:c:@S@CFaderLight@F@ApplyInit#*$@S@CFaderConfig#	return	return CFaderLight::ApplyInit(CFaderConfig *)	i32	0,1	5	src/DDrawMgr/FaderLight.cpp	1		0	51956489c2d9	pending	
-value:c:FaderLight.cpp@S@CFaderLight@F@ApplyInit#*$@S@CFaderConfig#@i	value	value ApplyInit::i	i32	0	2	src/DDrawMgr/FaderLight.cpp	1		0	1293858dacb7	auto:loop-counter	
-value:c:FaderLight.cpp@S@CFaderLight@F@ApplyInit#*$@S@CFaderConfig#@rect	value	value ApplyInit::rect	CRect	0	2	src/DDrawMgr/FaderLight.cpp	1		0	35418fb4b1c7	pending	
-value:c:FaderLight.cpp@S@CFaderLight@F@BeginFade#@h	value	value BeginFade::h	CDDSurface *	0	1	src/DDrawMgr/FaderLight.cpp	1	BPP_UNSET=0	1	bfdb4d641328	pending	
-value:c:FaderLight.cpp@S@CFaderLight@F@BeginFade#@h/via:UNARY_OPERATOR	value	value BeginFade::h via UNARY_OPERATOR	CDDSurface *	-1	1	src/DDrawMgr/FaderLight.cpp	1		0	b8903fdd2ff3	pending	
-value:c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#I#@rad/via:-[1]	value	value RenderFrame::rad via -[1]	i32	1	1	src/DDrawMgr/FaderLight.cpp	1		0	8299710d8ba6	pending	
-call:c:@S@CDDSurface@F@Clear#I#:argument:1	call	call CDDSurface::Clear(i32):argument:1	i32	0	3	src/DDrawMgr/FaderMesh.cpp	3		0	bb505c7a8d66	pending	
-return:c:@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#	return	return CFaderMesh::ApplyInit(CFaderConfig *)	i32	0,1	2	src/DDrawMgr/FaderMesh.cpp	1		0	957a7e4a2af3	pending	
-return:c:@S@CFaderMesh@F@GetFrameCount#	return	return CFaderMesh::GetFrameCount()	i32	500	1	src/DDrawMgr/FaderMesh.cpp	1		0	6c48f3d9fed1	pending	
-value:c:@S@FaderMeshTile@FI@m_reserved20	value	value FaderMeshTile::m_reserved20	i32	0	1	src/DDrawMgr/FaderMesh.cpp	1		0	c55b859e10a4	pending	
-value:c:FaderMesh.cpp@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#@assembledRect	value	value ApplyInit::assembledRect	CRect	0	2	src/DDrawMgr/FaderMesh.cpp	1		0	83a2be162794	pending	
-value:c:FaderMesh.cpp@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#@c	value	value ApplyInit::c	i32	0	1	src/DDrawMgr/FaderMesh.cpp	1		0	a9ea6a5bf7f8	auto:loop-counter	
-value:c:FaderMesh.cpp@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#@dispersedRect	value	value ApplyInit::dispersedRect	CRect	0	2	src/DDrawMgr/FaderMesh.cpp	1		0	cacbbb6d5375	pending	
-value:c:FaderMesh.cpp@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#@halfH/via:/[1]	value	value ApplyInit::halfH via /[1]	i32	2	1	src/DDrawMgr/FaderMesh.cpp	1		0	211a1879fd56	pending	
-value:c:FaderMesh.cpp@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#@halfW/via:/[1]	value	value ApplyInit::halfW via /[1]	i32	2	1	src/DDrawMgr/FaderMesh.cpp	1		0	8d3869103247	pending	
-value:c:FaderMesh.cpp@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#@r	value	value ApplyInit::r	i32	0	1	src/DDrawMgr/FaderMesh.cpp	1		0	2cd6d800f703	auto:loop-counter	
-value:c:FaderMesh.cpp@S@CFaderMesh@F@RenderFrame#I#@i	value	value RenderFrame::i	i32	0	1	src/DDrawMgr/FaderMesh.cpp	1		0	cf0c4ed7488f	auto:loop-counter	
-operand(<=):c:FaderMgr.cpp@S@CFaderMgr@F@Remove#*$@S@CFader#@i/via:-[1]	operand(<=)	operand(<=) Remove::i via -[1]	i32	1	1	src/DDrawMgr/FaderMgr.cpp	1		0	d51c743881e5	pending	
-operand(>=):c:FaderMgr.cpp@S@CFaderMgr@F@DeleteAll#@last	operand(>=)	operand(>=) DeleteAll::last	i32	0	1	src/DDrawMgr/FaderMgr.cpp	1		0	99c50b6e497c	auto:sign-test	
-return:c:@S@CFaderMgr@F@SetDefaults#*$@S@CDDSurface#S0_#*$@S@CDirectDrawMgr#	return	return CFaderMgr::SetDefaults(CDDSurface *, CDDSurface *, CDirectDrawMgr *)	i32	1	1	src/DDrawMgr/FaderMgr.cpp	1		0	f83dbfb7f26d	pending	
-value:c:@S@CFaderFlat@F@ApplyInit#*$@S@CFaderConfig#	value	value CFaderFlat::ApplyInit(CFaderConfig *)	i32	0	2	src/DDrawMgr/FaderMgr.cpp	1		0	c4062e7e33c4	pending	
-value:c:@S@CFaderLight@F@ApplyInit#*$@S@CFaderConfig#	value	value CFaderLight::ApplyInit(CFaderConfig *)	i32	0	2	src/DDrawMgr/FaderMgr.cpp	1		0	b273f2af4cc1	pending	
-value:c:@S@CFaderMesh@F@ApplyInit#*$@S@CFaderConfig#	value	value CFaderMesh::ApplyInit(CFaderConfig *)	i32	0	2	src/DDrawMgr/FaderMgr.cpp	1		0	146295eed02a	pending	
-value:c:@S@CFaderRadial@F@ApplyInit#*$@S@CFaderConfig#	value	value CFaderRadial::ApplyInit(CFaderConfig *)	i32	0	2	src/DDrawMgr/FaderMgr.cpp	1		0	b210766bd39b	pending	
-value:c:@S@CFaderShape@F@ApplyInit#*$@S@CFaderConfig#	value	value CFaderShape::ApplyInit(CFaderConfig *)	i32	0	2	src/DDrawMgr/FaderMgr.cpp	1		0	c612f34b053a	pending	
-value:c:@S@CFaderSine@F@ApplyInit#*$@S@CFaderConfig#	value	value CFaderSine::ApplyInit(CFaderConfig *)	i32	0	2	src/DDrawMgr/FaderMgr.cpp	1		0	3f35487bcf64	pending	
-value:c:FaderMgr.cpp@S@CFaderMgr@F@DeleteAll#@i	value	value DeleteAll::i	i32	0	1	src/DDrawMgr/FaderMgr.cpp	1		0	9629be0619a8	auto:local-zero-init	
-value:c:FaderMgr.cpp@S@CFaderMgr@F@Remove#*$@S@CFader#@i	value	value Remove::i	i32	0	1	src/DDrawMgr/FaderMgr.cpp	1		0	9880019b7a0d	auto:local-zero-init	
-call:c:@S@CShadeTableCache@F@HueRampTable#*$@S@tagPALETTEENTRY#I#I#:argument:2	call	call CShadeTableCache::HueRampTable(PALETTEENTRY *, i32, i32):argument:2	i32	16	1	src/DDrawMgr/FaderRadial.cpp	1		0	28ab6c1f0c83	pending	
-operand(>):c:FaderRadial.cpp@S@CFaderRadial@F@RenderFrame#I#@px	operand(>)	operand(>) RenderFrame::px	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	e6657d7e8efe	auto:sign-test	
-operand(>):c:FaderRadial.cpp@S@CFaderRadial@F@RenderFrame#I#@py	operand(>)	operand(>) RenderFrame::py	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	440fc4cad9b9	auto:sign-test	
-return:c:@S@CFaderRadial@F@ApplyInit#*$@S@CFaderConfig#	return	return CFaderRadial::ApplyInit(CFaderConfig *)	i32	0,1	2	src/DDrawMgr/FaderRadial.cpp	1		0	c509ab473d0d	pending	
-value:c:@S@CFaderRadial@FI@m_centerX/via:/[1]	value	value CFaderRadial::m_centerX via /[1]	i32	2	1	src/DDrawMgr/FaderRadial.cpp	1		0	3b20443b92c9	pending	
-value:c:@S@CFaderRadial@FI@m_centerY/via:/[1]	value	value CFaderRadial::m_centerY via /[1]	i32	2	1	src/DDrawMgr/FaderRadial.cpp	1		0	6ece8e4d4a92	pending	
-value:c:@S@CFaderRadial@FI@m_maxRadius	value	value CFaderRadial::m_maxRadius	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	8d310e9beda4	pending	
-value:c:@S@CFaderRadial@FI@m_unusedOne	value	value CFaderRadial::m_unusedOne	i32	1	1	src/DDrawMgr/FaderRadial.cpp	1		0	6ba2e4c2c306	pending	
-value:c:@S@CFaderRadial@FI@m_unusedZero	value	value CFaderRadial::m_unusedZero	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	655f1ba2ab3b	pending	
-value:c:FaderRadial.cpp@S@CFaderRadial@F@ApplyInit#*$@S@CFaderConfig#@x	value	value ApplyInit::x	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	7af098161d7c	auto:loop-counter	
-value:c:FaderRadial.cpp@S@CFaderRadial@F@ApplyInit#*$@S@CFaderConfig#@y	value	value ApplyInit::y	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	86dfd91f6434	auto:loop-counter	
-value:c:FaderRadial.cpp@S@CFaderRadial@F@RenderFrame#I#@i	value	value RenderFrame::i	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	8a9db3fb5627	auto:loop-counter	
-call:c:@F@access:argument:2	call	call access(const char *, int):argument:2	int	0	1	src/DDrawMgr/FaderShape.cpp	1		0	d5a450c06b8f	pending	
-call:c:@S@CFaderShape@F@RenderTile#I#I#:argument:1/via:+[0]//[1]	call	call CFaderShape::RenderTile(i32, i32):argument:1 via +[0]//[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	413b28670181	pending	
-call:c:@S@CFaderShape@F@RenderTile#I#I#:argument:1/via:-[0]/-[0]//[1]	call	call CFaderShape::RenderTile(i32, i32):argument:1 via -[0]/-[0]//[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	6f69642d6297	pending	
-call:c:@S@CFaderShape@F@RenderWarpTile#I#I#:argument:1/via:+[0]//[1]	call	call CFaderShape::RenderWarpTile(i32, i32):argument:1 via +[0]//[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	ae0501268ea9	pending	
-call:c:@S@CFaderShape@F@RenderWarpTile#I#I#:argument:1/via:-[0]/-[0]/-[1]//[1]	call	call CFaderShape::RenderWarpTile(i32, i32):argument:1 via -[0]/-[0]/-[1]//[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	63dadc51ef7a	pending	
-index:c:@S@CFaderShape@FI@m_lineBuf/via:*[1]	index	index CFaderShape::m_lineBuf via *[1]		2,3	2	src/DDrawMgr/FaderShape.cpp	1		0	e9cacef85d23	pending	
-index:c:@S@CFaderShape@FI@m_lineBuf/via:+[0]/*[1]	index	index CFaderShape::m_lineBuf via +[0]/*[1]		2,3	3	src/DDrawMgr/FaderShape.cpp	1		0	aff6cb7bb8fa	pending	
-index:c:@S@CFaderShape@FI@m_lineBuf/via:+[1]	index	index CFaderShape::m_lineBuf via +[1]		1,2	3	src/DDrawMgr/FaderShape.cpp	1		0	b14031267c2d	pending	
-index:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@lut/via:+[0]/<<[1]	index	index RenderTile::lut via +[0]/<<[1]		6	1	src/DDrawMgr/FaderShape.cpp	1		0	552c01c91e91	pending	
-index:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@warpRow/via:*[1]	index	index RenderTile::warpRow via *[1]		2,3	2	src/DDrawMgr/FaderShape.cpp	1		0	8ea3fff905cd	pending	
-index:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@warpRow/via:+[0]/*[1]	index	index RenderTile::warpRow via +[0]/*[1]		2,3	3	src/DDrawMgr/FaderShape.cpp	1		0	4829689823b7	pending	
-index:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@warpRow/via:+[1]	index	index RenderTile::warpRow via +[1]		1,2	3	src/DDrawMgr/FaderShape.cpp	1		0	3d8b1031a40c	pending	
-index:c:FaderShape.cpp@S@CFaderShape@F@RenderWarpTile#I#I#@lut/via:+[1]/*[1]	index	index RenderWarpTile::lut via +[1]/*[1]		64	2	src/DDrawMgr/FaderShape.cpp	1		0	1b879272d58b	pending	
-nodest:FaderShape.cpp:ApplyInit(CFaderConfig *):arithmetic	nodest	ApplyInit(CFaderConfig *): arithmetic		16	1	src/DDrawMgr/FaderShape.cpp	1		0	11fb03a2b091	pending	
-operand(<):c:FaderShape.cpp@S@CFaderShape@F@ApplyInit#*$@S@CFaderConfig#@i/via:*[0]	operand(<)	operand(<) ApplyInit::i via *[0]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	fc80d4e5c4e8	pending	
-operand(<=):c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@stripWidth	operand(<=)	operand(<=) RenderTile::stripWidth	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	8934ce98cda5	auto:sign-test	
-operand(<=):c:FaderShape.cpp@S@CFaderShape@F@RenderWarpTile#I#I#@stripWidth	operand(<=)	operand(<=) RenderWarpTile::stripWidth	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	ef160b345d8e	auto:sign-test	
-operand(>):c:@S@CFaderShape@FI@m_targetHeight	operand(>)	operand(>) CFaderShape::m_targetHeight	i32	0	2	src/DDrawMgr/FaderShape.cpp	1		0	3f96bee5e319	auto:sign-test	
-operand(>):c:FaderShape.cpp@S@CFaderShape@F@RenderWarpTile#I#I#@colBase	operand(>)	operand(>) RenderWarpTile::colBase	i32	0	2	src/DDrawMgr/FaderShape.cpp	1		0	ffb348bcdb88	auto:sign-test	
-return:c:@S@CFaderShape@F@ApplyInit#*$@S@CFaderConfig#	return	return CFaderShape::ApplyInit(CFaderConfig *)	i32	0,1	13	src/DDrawMgr/FaderShape.cpp	1		0	84054f2f7418	pending	
-return:c:@S@CFaderShape@F@GetFrameCount#	return	return CFaderShape::GetFrameCount()	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	fc08452395f2	pending	
-return:c:@S@CFaderShape@F@GetFrameCount#/via:-[1]/*[1]	return	return CFaderShape::GetFrameCount() via -[1]/*[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	d6251acfa2cf	pending	
-return:c:@S@CFaderShape@F@GetFrameCount#/via:/[0]/-[1]/*[1]	return	return CFaderShape::GetFrameCount() via /[0]/-[1]/*[1]	i32	4	1	src/DDrawMgr/FaderShape.cpp	1		0	919fbec98979	pending	
-return:c:@S@CFaderShape@F@GetFrameCount#/via:/[1]	return	return CFaderShape::GetFrameCount() via /[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	015f067b7c67	pending	
-value:c:@F@access	value	value access(const char *, int)	int	0	1	src/DDrawMgr/FaderShape.cpp	1		0	c2b6dfc490ec	pending	
-value:c:@S@CFader@FI@m_previousFrame	value	value CFader::m_previousFrame	i32	0	5	src/DDrawMgr/FaderShape.cpp	4		0	35119c4bcd31	pending	
-value:c:@S@CFaderShape@FI@m_warpTable/via:*[1]	value	value CFaderShape::m_warpTable via *[1]	i32 *	2	1	src/DDrawMgr/FaderShape.cpp	1		0	e8717cfc3ac0	pending	
-value:c:FaderShape.cpp@S@CFaderShape@F@ApplyInit#*$@S@CFaderConfig#@i	value	value ApplyInit::i	i32	0	3	src/DDrawMgr/FaderShape.cpp	1		0	81ee89d9b260	auto:loop-counter	
-value:c:FaderShape.cpp@S@CFaderShape@F@ApplyInit#*$@S@CFaderConfig#@m/via:<<[1]	value	value ApplyInit::m via <<[1]	i32	1	1	src/DDrawMgr/FaderShape.cpp	1		0	0ec0c3aa9b8e	pending	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#I#@frame	value	value RenderFrame::frame	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	f1c751566416	pending	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#I#@row	value	value RenderFrame::row	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	c9f0a453d873	auto:local-zero-init	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#I#@seam	value	value RenderFrame::seam	u32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	885ccb0e9d69	auto:local-zero-init	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#I#@seam/via:/[1]	value	value RenderFrame::seam via /[1]	u32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	45b80f2e5cf6	pending	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#I#@stride/via:*[1]	value	value RenderFrame::stride via *[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	dbaf954a26b3	pending	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@j	value	value RenderTile::j	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	4fddc0ef1191	auto:loop-counter	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@k	value	value RenderTile::k	i32	0	4	src/DDrawMgr/FaderShape.cpp	1		0	6114e09bc530	auto:loop-counter	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@stride/via:*[1]	value	value RenderTile::stride via *[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	19508bb44d35	pending	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderTile#I#I#@x0	value	value RenderTile::x0	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	f023653210ce	auto:local-zero-init	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderWarpTile#I#I#@i	value	value RenderWarpTile::i	i32	0	2	src/DDrawMgr/FaderShape.cpp	1		0	9ae63b4d230a	auto:local-zero-init	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderWarpTile#I#I#@row	value	value RenderWarpTile::row	i32	0	2	src/DDrawMgr/FaderShape.cpp	1		0	1fd60f0c920c	auto:local-zero-init	
-value:c:FaderShape.cpp@S@CFaderShape@F@RenderWarpTile#I#I#@stride/via:*[1]	value	value RenderWarpTile::stride via *[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	d6149407a7ae	pending	
-call:c:@F@ScatterSamples#*I#I#I#I#:argument:2	call	call ScatterSamples(i32 *, i32, i32, i32):argument:2	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	8750cdc810cc	pending	
-call:c:@F@ScatterSamples#*I#I#I#I#:argument:4	call	call ScatterSamples(i32 *, i32, i32, i32):argument:4	i32	1	1	src/DDrawMgr/FaderSine.cpp	1		0	8b3d041d8a37	pending	
-call:c:GameRand.h@aN@F@GetRandomNumber#I#I#:argument:1	call	call GetRandomNumber(i32, i32):argument:1	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	27797f31aca9	pending	
-call:c:GameRand.h@aN@F@GetRandomNumber#I#I#:argument:2/via:-[1]	call	call GetRandomNumber(i32, i32):argument:2 via -[1]	i32	1	1	src/DDrawMgr/FaderSine.cpp	1		0	463b34f4154c	pending	
-nodest:FaderSine.cpp:AdvanceSampleCursor(i32):trivial-function-literal	nodest	AdvanceSampleCursor(i32): trivial-function-literal		0	1	src/DDrawMgr/FaderSine.cpp	1		0	bb5371934dd8	pending	
-nodest:FaderSine.cpp:ApplyInit(CFaderConfig *):trivial-function-literal	nodest	ApplyInit(CFaderConfig *): trivial-function-literal		0	3	src/DDrawMgr/FaderSine.cpp	1		0	ec99c8e7098f	pending	
-operand(<):c:FaderSine.cpp@S@CFaderSine@F@ApplyInit#*$@S@CFaderConfig#@i	operand(<)	operand(<) ApplyInit::i	i32	2000	1	src/DDrawMgr/FaderSine.cpp	1		0	ace5cfbccbc6	pending	
-operand(<):c:FaderSine.cpp@S@CFaderSine@F@ApplyInit#*$@S@CFaderConfig#@p	operand(<)	operand(<) ApplyInit::p	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	4dc0ce51e2f6	auto:sign-test	
-operand(>):c:FaderSine.cpp@S@CFaderSine@F@ApplyInit#*$@S@CFaderConfig#@p	operand(>)	operand(>) ApplyInit::p	i32	100	1	src/DDrawMgr/FaderSine.cpp	1		0	5802d9364b05	pending	
-operand(>):c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@n	operand(>)	operand(>) RenderFrame::n	i32	0	4	src/DDrawMgr/FaderSine.cpp	1		0	9cc1e061979f	auto:sign-test	
-operand(>=):c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@done	operand(>=)	operand(>=) RenderFrame::done	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	b3c251da824e	auto:sign-test	
-operand(>=):c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@row	operand(>=)	operand(>=) RenderFrame::row	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	aa6662b3ef76	auto:sign-test	
-return:c:@S@CFaderSine@F@ApplyInit#*$@S@CFaderConfig#	return	return CFaderSine::ApplyInit(CFaderConfig *)	i32	0,1	3	src/DDrawMgr/FaderSine.cpp	1		0	02e57268ad17	pending	
-value:c:@S@CFaderSine@FI@m_height	value	value CFaderSine::m_height	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	3c9c8633c5c2	pending	
-value:c:@S@CFaderSine@FI@m_width	value	value CFaderSine::m_width	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	9cf9868fbaff	pending	
-value:c:FaderSine.cpp@S@CFaderSine@F@AccumulateSampleCount#I#I#f#@count	value	value AccumulateSampleCount::count	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	dd40e1f0d5b9	auto:local-zero-init	
-value:c:FaderSine.cpp@S@CFaderSine@F@ApplyInit#*$@S@CFaderConfig#@i	value	value ApplyInit::i	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	d7cc4dc0de4f	auto:loop-counter	
-value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@done/via:-[1]	value	value RenderFrame::done via -[1]	i32	1	1	src/DDrawMgr/FaderSine.cpp	1		0	5fcda325888c	pending	
-value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@frame	value	value RenderFrame::frame	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	016581039ff4	pending	
-value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@j	value	value RenderFrame::j	i32	0	2	src/DDrawMgr/FaderSine.cpp	1		0	a7387887ec1d	auto:loop-counter	
-value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@pick	value	value RenderFrame::pick	i32	0	2	src/DDrawMgr/FaderSine.cpp	1		0	35ef2311641f	pending	
-value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#I#@pick/via:-[1]	value	value RenderFrame::pick via -[1]	i32	1	2	src/DDrawMgr/FaderSine.cpp	1		0	806ceca7d9e6	pending	
+index:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@sourceBits/via:+[0]//[1]	index	index RenderFrame::sourceBits via +[0]//[1]		2	2	src/DDrawMgr/FaderFlat.cpp	1		0	dbe580e8e8e5	pending	
+index:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@sourceBits/via:-[0]/+[0]//[1]	index	index RenderFrame::sourceBits via -[0]/+[0]//[1]		2	2	src/DDrawMgr/FaderFlat.cpp	1		0	ab9de7219e8d	pending	
+index:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@sourceBits/via:/[1]	index	index RenderFrame::sourceBits via /[1]		2	1	src/DDrawMgr/FaderFlat.cpp	1		0	76f33f992c83	pending	
+index:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@targetBits/via:-[0]/+[0]//[1]	index	index RenderFrame::targetBits via -[0]/+[0]//[1]		2	2	src/DDrawMgr/FaderFlat.cpp	1		0	b7434ae502ed	pending	
+index:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@targetBits/via:/[1]	index	index RenderFrame::targetBits via /[1]		2	3	src/DDrawMgr/FaderFlat.cpp	1		0	9ab8e421a1d1	pending	
+nodest:FaderFlat.cpp:Init(CFaderConfig *):trivial-function-literal	nodest	Init(CFaderConfig *): trivial-function-literal		0	1	src/DDrawMgr/FaderFlat.cpp	1		0	c1b85adfd1d4	pending	
+operand(<):c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@row/via:CONDITIONAL_OPERATOR/<[0]/-[1]	operand(<)	operand(<) RenderFrame::row via CONDITIONAL_OPERATOR/<[0]/-[1]	i32	1	1	src/DDrawMgr/FaderFlat.cpp	1		0	bca69d31b7b0	pending	
+operand(>):c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@bandTop	operand(>)	operand(>) RenderFrame::bandTop	i32	0	1	src/DDrawMgr/FaderFlat.cpp	1		0	de8c48a2b512	auto:sign-test	
+return:c:@S@CFaderFlat@F@GetFrameCount#/via:+[1]//[1]	return	return CFaderFlat::GetFrameCount() via +[1]//[1]	u32	100	1	src/DDrawMgr/FaderFlat.cpp	1		0	d97be8e55165	arithmetic	percent
+value:c:FaderFlat.cpp@S@CFaderFlat@F@Init#*$@S@CFaderConfig#@i	value	value Init::i	i32	0	1	src/DDrawMgr/FaderFlat.cpp	1		0	66a4529d19c6	auto:loop-counter	
+value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@bandEnd/via:CONDITIONAL_OPERATOR/<[0]/-[1]	value	value RenderFrame::bandEnd via CONDITIONAL_OPERATOR/<[0]/-[1]	i32	1	1	src/DDrawMgr/FaderFlat.cpp	1		0	c37d9fe3fc5e	pending	
+value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@bandRows/via:/[1]	value	value RenderFrame::bandRows via /[1]	i32	100	1	src/DDrawMgr/FaderFlat.cpp	1		0	2e1fac5dd200	pending	
+value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@bandTop/via:-[1]	value	value RenderFrame::bandTop via -[1]	i32	1	1	src/DDrawMgr/FaderFlat.cpp	1		0	5589aa13102d	pending	
+value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@leftWidth/via:+[0]//[0]//[1]	value	value RenderFrame::leftWidth via +[0]//[0]//[1]	i32	100	1	src/DDrawMgr/FaderFlat.cpp	1		0	3da7fa7cecc1	pending	
+value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@leftWidth/via:+[0]//[1]	value	value RenderFrame::leftWidth via +[0]//[1]	i32	2	1	src/DDrawMgr/FaderFlat.cpp	1		0	7f59653547b8	pending	
+value:c:FaderFlat.cpp@S@CFaderFlat@F@RenderFrame#i#@leftWidth/via:+[1]//[1]	value	value RenderFrame::leftWidth via +[1]//[1]	i32	2	1	src/DDrawMgr/FaderFlat.cpp	1		0	7849e312563f	pending	
+call:c:@S@CDDSurface@F@PixelOffset#I#I#1:argument:1	call	call CDDSurface::PixelOffset(i32, i32):argument:1	i32	0	30	src/DDrawMgr/FaderLight.cpp	5		0	dc587e16575a	pending	
+call:c:@S@CShadeTableCache@F@HueRampTable#*$@S@tagPALETTEENTRY#I#I#:argument:3	call	call CShadeTableCache::HueRampTable(PALETTEENTRY *, i32, i32):argument:3	i32	0	2	src/DDrawMgr/FaderLight.cpp	2		0	a38612c7fc8f	keep	the ramp goes to colour 0, black
+nodest:FaderLight.cpp:Init(CFaderConfig *):trivial-function-literal	nodest	Init(CFaderConfig *): trivial-function-literal		0	1	src/DDrawMgr/FaderLight.cpp	1		0	83c641f39e4b	pending	
+nodest:FaderLight.cpp:RenderEdgeRow(i32, i32, i32, u8 *, u8 *, u8 *):trivial-function-literal	nodest	RenderEdgeRow(i32, i32, i32, u8 *, u8 *, u8 *): trivial-function-literal		0	1	src/DDrawMgr/FaderLight.cpp	1		0	0860d460d6cc	pending	
+operand(<):c:@S@CFaderLight@FI@m_width/via:-[0]/*[0]	operand(<)	operand(<) CFaderLight::m_width via -[0]/*[0]	i32	2	4	src/DDrawMgr/FaderLight.cpp	1		0	333196c4dfa3	arithmetic	mirror of x about the centre: 2 * cx - x
+operand(<):c:@S@CFaderLight@FI@m_width/via:CONDITIONAL_OPERATOR/>[0]	operand(<)	operand(<) CFaderLight::m_width via CONDITIONAL_OPERATOR/>[0]	i32	0	2	src/DDrawMgr/FaderLight.cpp	1		0	b7012941be37	auto:sign-test	
+operand(<=):c:@S@CFaderLight@FI@m_edgeWidth	operand(<=)	operand(<=) CFaderLight::m_edgeWidth	i32	0	1	src/DDrawMgr/FaderLight.cpp	1		0	c32b1ff2ba4f	auto:sign-test	
+operand(<=):c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#i#@row/via:-[1]	operand(<=)	operand(<=) RenderFrame::row via -[1]	i32	1	1	src/DDrawMgr/FaderLight.cpp	1		0	fab4435b33a3	pending	
+operand(>):c:@S@CFaderLight@FI@m_edgeWidth	operand(>)	operand(>) CFaderLight::m_edgeWidth	i32	0	3	src/DDrawMgr/FaderLight.cpp	1		0	f055f7b5e1b2	auto:sign-test	
+operand(>):c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#i#@x	operand(>)	operand(>) RenderFrame::x	i32	0	2	src/DDrawMgr/FaderLight.cpp	1		0	de40ed2f4364	auto:sign-test	
+operand(>=):c:FaderLight.cpp@S@CFaderLight@F@RenderEdgeRow#I#I#I#*c#S0_#S0_#@x	operand(>=)	operand(>=) RenderEdgeRow::x	i32	0	4	src/DDrawMgr/FaderLight.cpp	1		0	25d78b6a653b	auto:sign-test	
+operand(>=):c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#i#@row/via:+[1]	operand(>=)	operand(>=) RenderFrame::row via +[1]	i32	1	1	src/DDrawMgr/FaderLight.cpp	1		0	d9141181f10e	pending	
+unparsed:FaderLight.cpp	unparsed	src/DDrawMgr/FaderLight.cpp		0	1	src/DDrawMgr/FaderLight.cpp	1		0	b63d143ee9fa	pending	
+value:c:FaderLight.cpp@S@CFaderLight@F@Init#*$@S@CFaderConfig#@i	value	value Init::i	i32	0	2	src/DDrawMgr/FaderLight.cpp	1		0	948a543fba21	auto:loop-counter	
+value:c:FaderLight.cpp@S@CFaderLight@F@Init#*$@S@CFaderConfig#@rect	value	value Init::rect	CRect	0	2	src/DDrawMgr/FaderLight.cpp	1		0	c422ce740f95	pending	
+value:c:FaderLight.cpp@S@CFaderLight@F@RenderEdgeRow#I#I#I#*c#S0_#S0_#@mid/via:/[1]	value	value RenderEdgeRow::mid via /[1]	i32	2	1	src/DDrawMgr/FaderLight.cpp	1		0	5ff0bac2412f	pending	
+value:c:FaderLight.cpp@S@CFaderLight@F@RenderEdgeRow#I#I#I#*c#S0_#S0_#@mirrorRows/via:*[0]	value	value RenderEdgeRow::mirrorRows via *[0]	i32	2	2	src/DDrawMgr/FaderLight.cpp	1		0	e3faf789a591	pending	
+value:c:FaderLight.cpp@S@CFaderLight@F@RenderEdgeRow#I#I#I#*c#S0_#S0_#@sourceMirror	value	value RenderEdgeRow::sourceMirror	i32	0	2	src/DDrawMgr/FaderLight.cpp	1		0	5ad40b6c7bff	pending	
+value:c:FaderLight.cpp@S@CFaderLight@F@RenderEdgeRow#I#I#I#*c#S0_#S0_#@sourceRight/via:-[0]/+[1]/*[0]	value	value RenderEdgeRow::sourceRight via -[0]/+[1]/*[0]	u8 *	2	1	src/DDrawMgr/FaderLight.cpp	1		0	277a4854b2f0	pending	
+value:c:FaderLight.cpp@S@CFaderLight@F@RenderEdgeRow#I#I#I#*c#S0_#S0_#@targetMirror	value	value RenderEdgeRow::targetMirror	i32	0	2	src/DDrawMgr/FaderLight.cpp	1		0	dcb54e5cbf18	pending	
+value:c:FaderLight.cpp@S@CFaderLight@F@RenderEdgeRow#I#I#I#*c#S0_#S0_#@targetRight/via:-[0]/+[1]/*[0]	value	value RenderEdgeRow::targetRight via -[0]/+[1]/*[0]	u8 *	2	1	src/DDrawMgr/FaderLight.cpp	1		0	48f89a70161b	pending	
+value:c:FaderLight.cpp@S@CFaderLight@F@RenderEdgeRow#I#I#I#*c#S0_#S0_#@x/via:+[1]	value	value RenderEdgeRow::x via +[1]	i32	1	1	src/DDrawMgr/FaderLight.cpp	1		0	545d73becb4b	pending	
+value:c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#i#@edgeRadius/via:-[1]	value	value RenderFrame::edgeRadius via -[1]	i32	1	1	src/DDrawMgr/FaderLight.cpp	1		0	2d6db3660437	pending	
+value:c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#i#@row/via:CONDITIONAL_OPERATOR/>[0]	value	value RenderFrame::row via CONDITIONAL_OPERATOR/>[0]	i32	0	2	src/DDrawMgr/FaderLight.cpp	1		0	0e8e486eebef	auto:loop-counter	
+value:c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#i#@x/via:+[1]	value	value RenderFrame::x via +[1]	i32	1	1	src/DDrawMgr/FaderLight.cpp	1		0	1f4f2bafcfe0	pending	
+value:c:FaderLight.cpp@S@CFaderLight@F@RenderFrame#i#@x/via:-[1]	value	value RenderFrame::x via -[1]	i32	1	1	src/DDrawMgr/FaderLight.cpp	1		0	8cbabfa7353a	pending	
+call:c:@S@CDDSurface@F@Clear#I#:argument:1	call	call CDDSurface::Clear(i32):argument:1	i32	0	3	src/DDrawMgr/FaderMesh.cpp	3		0	bb505c7a8d66	keep	false for the parameter white, which is still i32 in DDSurface.h
+return:c:@S@CFaderMesh@F@GetFrameCount#	return	return CFaderMesh::GetFrameCount()	u32	500	1	src/DDrawMgr/FaderMesh.cpp	1		0	6c48f3d9fed1	count/size	500 frames
+value:c:FaderMesh.cpp@S@CFaderMesh@F@Init#*$@S@CFaderConfig#@cellRect	value	value Init::cellRect	CRect	0	2	src/DDrawMgr/FaderMesh.cpp	1		0	1a1355cc4121	pending	
+value:c:FaderMesh.cpp@S@CFaderMesh@F@Init#*$@S@CFaderConfig#@center/via:/[1]	value	value Init::center via /[1]	CPoint	2	2	src/DDrawMgr/FaderMesh.cpp	1		0	d6f29d4abd40	pending	
+value:c:FaderMesh.cpp@S@CFaderMesh@F@Init#*$@S@CFaderConfig#@col	value	value Init::col	i32	0	1	src/DDrawMgr/FaderMesh.cpp	1		0	581dee899742	auto:loop-counter	
+value:c:FaderMesh.cpp@S@CFaderMesh@F@Init#*$@S@CFaderConfig#@row	value	value Init::row	i32	0	1	src/DDrawMgr/FaderMesh.cpp	1		0	7949965b05eb	auto:loop-counter	
+value:c:FaderMesh.cpp@S@CFaderMesh@F@RenderFrame#i#@i	value	value RenderFrame::i	i32	0	1	src/DDrawMgr/FaderMesh.cpp	1		0	31d76874d76a	auto:loop-counter	
+value:c:FaderMgr.cpp@S@CFaderMgr@F@DeleteAll#@i	value	value DeleteAll::i	i32	0	1	src/DDrawMgr/FaderMgr.cpp	1		0	9629be0619a8	auto:loop-counter	
+value:c:FaderMgr.cpp@S@CFaderMgr@F@Remove#*$@S@CFader#@i	value	value Remove::i	i32	0	1	src/DDrawMgr/FaderMgr.cpp	1		0	9880019b7a0d	auto:loop-counter	
+call:c:@S@CShadeTableCache@F@HueRampTable#*$@S@tagPALETTEENTRY#I#I#:argument:2	call	call CShadeTableCache::HueRampTable(PALETTEENTRY *, i32, i32):argument:2	i32	16	1	src/DDrawMgr/FaderRadial.cpp	1		0	28ab6c1f0c83	count/size	16 shades
+operand(>):c:FaderRadial.cpp@S@CFaderRadial@F@RenderFrame#i#@x	operand(>)	operand(>) RenderFrame::x	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	f2d0ff0796f5	auto:sign-test	
+operand(>):c:FaderRadial.cpp@S@CFaderRadial@F@RenderFrame#i#@y	operand(>)	operand(>) RenderFrame::y	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	79ff8f0c2b2c	auto:sign-test	
+value:c:@S@CFaderRadial@FI@m_centerX/via:/[1]	value	value CFaderRadial::m_centerX via /[1]	i32	2	1	src/DDrawMgr/FaderRadial.cpp	1		0	3b20443b92c9	arithmetic	centre of the source
+value:c:@S@CFaderRadial@FI@m_centerY/via:/[1]	value	value CFaderRadial::m_centerY via /[1]	i32	2	1	src/DDrawMgr/FaderRadial.cpp	1		0	6ece8e4d4a92	arithmetic	centre of the source
+value:c:@S@CFaderRadial@FI@m_maxRadius	value	value CFaderRadial::m_maxRadius	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	8d310e9beda4	keep	start value of the constructor
+value:c:@S@CFaderRadial@FI@m_unusedOne	value	value CFaderRadial::m_unusedOne	i32	1	1	src/DDrawMgr/FaderRadial.cpp	1		0	6ba2e4c2c306	keep	value of a member nothing reads
+value:c:@S@CFaderRadial@FI@m_unusedZero	value	value CFaderRadial::m_unusedZero	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	655f1ba2ab3b	keep	value of a member nothing reads
+value:c:FaderRadial.cpp@S@CFaderRadial@F@Init#*$@S@CFaderConfig#@x	value	value Init::x	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	c35579815c3f	auto:loop-counter	
+value:c:FaderRadial.cpp@S@CFaderRadial@F@Init#*$@S@CFaderConfig#@y	value	value Init::y	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	89b99f6708ca	auto:loop-counter	
+value:c:FaderRadial.cpp@S@CFaderRadial@F@RenderFrame#i#@i	value	value RenderFrame::i	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	27126ec17f81	auto:loop-counter	
+call:c:@F@access:argument:2	call	call access(const char *, int):argument:2	int	0	1	src/DDrawMgr/FaderShape.cpp	1		0	d5a450c06b8f	keep	mode 0 asks for existence; VC5's io.h has no name for it
+call:c:@S@CFaderShape@F@RenderPartialRoll#I#I#:argument:1/via:+[0]//[1]	call	call CFaderShape::RenderPartialRoll(i32, i32):argument:1 via +[0]//[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	e55a40f69cd1	pending	
+call:c:@S@CFaderShape@F@RenderPartialRoll#I#I#:argument:1/via:-[0]/-[0]/-[1]//[1]	call	call CFaderShape::RenderPartialRoll(i32, i32):argument:1 via -[0]/-[0]/-[1]//[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	9e432c3bbd22	pending	
+call:c:@S@CFaderShape@F@RenderRoll#I#I#:argument:1/via:+[0]//[1]	call	call CFaderShape::RenderRoll(i32, i32):argument:1 via +[0]//[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	7d27b0e1cf45	pending	
+call:c:@S@CFaderShape@F@RenderRoll#I#I#:argument:1/via:-[0]/-[0]//[1]	call	call CFaderShape::RenderRoll(i32, i32):argument:1 via -[0]/-[0]//[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	5abf931a0f92	pending	
+index:c:@S@CFaderShape@FI@m_lineBuf/via:*[1]	index	index CFaderShape::m_lineBuf via *[1]		2,3	10	src/DDrawMgr/FaderShape.cpp	1		0	adeeb496c202	arithmetic	bytes of a 16-bit or 24-bit pixel
+index:c:@S@CFaderShape@FI@m_lineBuf/via:+[0]/*[1]	index	index CFaderShape::m_lineBuf via +[0]/*[1]		2,3	15	src/DDrawMgr/FaderShape.cpp	1		0	5e3546ffd580	arithmetic	bytes of a 16-bit or 24-bit pixel
+index:c:@S@CFaderShape@FI@m_lineBuf/via:+[1]	index	index CFaderShape::m_lineBuf via +[1]		1,2	15	src/DDrawMgr/FaderShape.cpp	1		0	39f6422661bb	arithmetic	bytes of a 16-bit or 24-bit pixel
+index:c:FaderShape.cpp@S@CFaderShape@F@RenderPartialRoll#I#I#@lut/via:+[0]/<<[1]	index	index RenderPartialRoll::lut via +[0]/<<[1]		6	2	src/DDrawMgr/FaderShape.cpp	1		0	ee4a7b0f474f	pending	
+index:c:FaderShape.cpp@S@CFaderShape@F@RenderPartialRoll#I#I#@sourceRow/via:*[1]	index	index RenderPartialRoll::sourceRow via *[1]		2,3	4	src/DDrawMgr/FaderShape.cpp	1		0	168d37ec7b83	pending	
+index:c:FaderShape.cpp@S@CFaderShape@F@RenderPartialRoll#I#I#@sourceRow/via:+[0]/*[1]	index	index RenderPartialRoll::sourceRow via +[0]/*[1]		2,3	6	src/DDrawMgr/FaderShape.cpp	1		0	a7a154e6aac8	pending	
+index:c:FaderShape.cpp@S@CFaderShape@F@RenderPartialRoll#I#I#@sourceRow/via:+[1]	index	index RenderPartialRoll::sourceRow via +[1]		1,2	6	src/DDrawMgr/FaderShape.cpp	1		0	7b1281b7a8c1	pending	
+index:c:FaderShape.cpp@S@CFaderShape@F@RenderPartialRoll#I#I#@warpRow/via:*[1]	index	index RenderPartialRoll::warpRow via *[1]		2,3	4	src/DDrawMgr/FaderShape.cpp	1		0	b570c5f5650f	pending	
+index:c:FaderShape.cpp@S@CFaderShape@F@RenderPartialRoll#I#I#@warpRow/via:+[0]/*[1]	index	index RenderPartialRoll::warpRow via +[0]/*[1]		2,3	6	src/DDrawMgr/FaderShape.cpp	1		0	fb596566926e	pending	
+index:c:FaderShape.cpp@S@CFaderShape@F@RenderPartialRoll#I#I#@warpRow/via:+[1]	index	index RenderPartialRoll::warpRow via +[1]		1,2	6	src/DDrawMgr/FaderShape.cpp	1		0	d9471a79b338	pending	
+index:c:FaderShape.cpp@S@CFaderShape@F@RenderRoll#I#I#@lut/via:+[0]/<<[1]	index	index RenderRoll::lut via +[0]/<<[1]		6	1	src/DDrawMgr/FaderShape.cpp	1		0	ccf45342cb74	pending	
+index:c:FaderShape.cpp@S@CFaderShape@F@RenderRoll#I#I#@warpRow/via:*[1]	index	index RenderRoll::warpRow via *[1]		2,3	2	src/DDrawMgr/FaderShape.cpp	1		0	0a87170d3090	pending	
+index:c:FaderShape.cpp@S@CFaderShape@F@RenderRoll#I#I#@warpRow/via:+[0]/*[1]	index	index RenderRoll::warpRow via +[0]/*[1]		2,3	3	src/DDrawMgr/FaderShape.cpp	1		0	0bd0fd8e2213	pending	
+index:c:FaderShape.cpp@S@CFaderShape@F@RenderRoll#I#I#@warpRow/via:+[1]	index	index RenderRoll::warpRow via +[1]		1,2	3	src/DDrawMgr/FaderShape.cpp	1		0	760368a4dd1e	pending	
+nodest:FaderShape.cpp:Init(CFaderConfig *):arithmetic	nodest	Init(CFaderConfig *): arithmetic		16	1	src/DDrawMgr/FaderShape.cpp	1		0	e6f71b0daf8f	pending	
+operand(<):c:FaderShape.cpp@S@CFaderShape@F@Init#*$@S@CFaderConfig#@i/via:*[0]	operand(<)	operand(<) Init::i via *[0]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	c65ab09c493a	pending	
+operand(<=):c:FaderShape.cpp@S@CFaderShape@F@RenderPartialRoll#I#I#@stripWidth	operand(<=)	operand(<=) RenderPartialRoll::stripWidth	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	4798e0a9be62	auto:sign-test	
+operand(<=):c:FaderShape.cpp@S@CFaderShape@F@RenderRoll#I#I#@stripWidth	operand(<=)	operand(<=) RenderRoll::stripWidth	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	66cdfca2b4a1	auto:sign-test	
+return:c:@S@CFaderShape@F@GetFrameCount#	return	return CFaderShape::GetFrameCount()	u32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	fc08452395f2	keep	no frames in an unknown mode
+return:c:@S@CFaderShape@F@GetFrameCount#/via:-[1]/*[1]	return	return CFaderShape::GetFrameCount() via -[1]/*[1]	u32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	d6251acfa2cf	arithmetic	width less one or two rolls, halved for two directions
+return:c:@S@CFaderShape@F@GetFrameCount#/via:/[0]/-[1]/*[1]	return	return CFaderShape::GetFrameCount() via /[0]/-[1]/*[1]	u32	4	1	src/DDrawMgr/FaderShape.cpp	1		0	919fbec98979	arithmetic	width less one or two rolls, halved for two directions
+return:c:@S@CFaderShape@F@GetFrameCount#/via:/[1]	return	return CFaderShape::GetFrameCount() via /[1]	u32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	015f067b7c67	arithmetic	width less one or two rolls, halved for two directions
+value:c:@F@access	value	value access(const char *, int)	int	0	1	src/DDrawMgr/FaderShape.cpp	1		0	c2b6dfc490ec	keep	0 is the C runtime's success
+value:c:@S@CFader@FI@m_previousFrame	value	value CFader::m_previousFrame	i32	0	5	src/DDrawMgr/FaderShape.cpp	4		0	35119c4bcd31	keep	no frame drawn yet
+value:c:@S@CFaderShape@FI@m_warpTable/via:*[1]	value	value CFaderShape::m_warpTable via *[1]	i32 *	2	1	src/DDrawMgr/FaderShape.cpp	1		0	e8717cfc3ac0	arithmetic	the roll is two half widths wide
+value:c:FaderShape.cpp@S@CFaderShape@F@Init#*$@S@CFaderConfig#@i	value	value Init::i	i32	0	3	src/DDrawMgr/FaderShape.cpp	1		0	4323790d7e64	auto:loop-counter	
+value:c:FaderShape.cpp@S@CFaderShape@F@Init#*$@S@CFaderConfig#@rollWidth/via:*[1]	value	value Init::rollWidth via *[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	56e0d8e7b1d3	pending	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#i#@frame	value	value RenderFrame::frame	u32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	dffae7d92ce8	pending	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#i#@rollWidth/via:*[1]	value	value RenderFrame::rollWidth via *[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	50de46f68ec5	pending	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#i#@row	value	value RenderFrame::row	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	a35b7c2f5589	auto:loop-counter	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#i#@seam	value	value RenderFrame::seam	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	c488f2cfad57	auto:local-zero-init	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderFrame#i#@seam/via:/[1]	value	value RenderFrame::seam via /[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	2855154bd2d2	pending	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderPartialRoll#I#I#@i	value	value RenderPartialRoll::i	i32	0	8	src/DDrawMgr/FaderShape.cpp	1		0	ccfc21e51460	auto:loop-counter	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderPartialRoll#I#I#@rollWidth/via:*[1]	value	value RenderPartialRoll::rollWidth via *[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	7c7663538617	pending	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderPartialRoll#I#I#@row	value	value RenderPartialRoll::row	i32	0	2	src/DDrawMgr/FaderShape.cpp	1		0	8c5943d0b0e6	auto:loop-counter	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderRoll#I#I#@i	value	value RenderRoll::i	i32	0	4	src/DDrawMgr/FaderShape.cpp	1		0	39a1b843f3d0	auto:loop-counter	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderRoll#I#I#@rollStart	value	value RenderRoll::rollStart	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	c749d9765884	auto:local-zero-init	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderRoll#I#I#@rollWidth/via:*[1]	value	value RenderRoll::rollWidth via *[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	c9ead315358b	pending	
+value:c:FaderShape.cpp@S@CFaderShape@F@RenderRoll#I#I#@row	value	value RenderRoll::row	i32	0	1	src/DDrawMgr/FaderShape.cpp	1		0	1ef24bdbe075	auto:loop-counter	
+call:c:@F@ScatterSamples#*I#I#I#I#:argument:2	call	call ScatterSamples(i32 *, i32, i32, i32):argument:2	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	8750cdc810cc	keep	the order starts at column 0
+call:c:@F@ScatterSamples#*I#I#I#I#:argument:4	call	call ScatterSamples(i32 *, i32, i32, i32):argument:4	i32	1	1	src/DDrawMgr/FaderSine.cpp	1		0	8b3d041d8a37	keep	start value of the sequence
+call:c:GameRand.h@aN@F@GetRandomNumber#I#I#:argument:1	call	call GetRandomNumber(i32, i32):argument:1	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	27797f31aca9	keep	first column
+call:c:GameRand.h@aN@F@GetRandomNumber#I#I#:argument:2/via:-[1]	call	call GetRandomNumber(i32, i32):argument:2 via -[1]	i32	1	1	src/DDrawMgr/FaderSine.cpp	1		0	463b34f4154c	arithmetic	last column
+nodest:FaderSine.cpp:Init(CFaderConfig *):trivial-function-literal	nodest	Init(CFaderConfig *): trivial-function-literal		0	2	src/DDrawMgr/FaderSine.cpp	1		0	d4df39ca30f6	pending	
+nodest:FaderSine.cpp:RenderFrame(u32):trivial-function-literal	nodest	RenderFrame(u32): trivial-function-literal		0	4	src/DDrawMgr/FaderSine.cpp	1		0	81b45ed26da7	pending	
+operand(<):c:@S@CSineFaderConfig@FI@m_intensityPercent	operand(<)	operand(<) CSineFaderConfig::m_intensityPercent	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	2e66c660a2d6	auto:sign-test	
+operand(>):c:@S@CSineFaderConfig@FI@m_intensityPercent	operand(>)	operand(>) CSineFaderConfig::m_intensityPercent	i32	100	1	src/DDrawMgr/FaderSine.cpp	1		0	84f6a282545b	pending	
+operand(>=):c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#i#@finishedRow	operand(>=)	operand(>=) RenderFrame::finishedRow	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	1a3c1040d7a3	auto:sign-test	
+operand(>=):c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#i#@row	operand(>=)	operand(>=) RenderFrame::row	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	2b11c92e9b42	auto:sign-test	
+value:c:@S@CFaderSine@FI@m_height	value	value CFaderSine::m_height	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	3c9c8633c5c2	keep	start value of the constructor
+value:c:@S@CFaderSine@FI@m_width	value	value CFaderSine::m_width	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	9cf9868fbaff	keep	start value of the constructor
+value:c:FaderSine.cpp@S@CFaderSine@F@Init#*$@S@CFaderConfig#@i	value	value Init::i	i32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	21ba88a2c49d	auto:loop-counter	
+value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#i#@extra	value	value RenderFrame::extra	i32	0	2	src/DDrawMgr/FaderSine.cpp	1		0	55e6e373fe25	auto:local-zero-init	
+value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#i#@finishedRow/via:-[1]	value	value RenderFrame::finishedRow via -[1]	i32	1	1	src/DDrawMgr/FaderSine.cpp	1		0	07fda667eebb	pending	
+value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#i#@frame	value	value RenderFrame::frame	u32	0	1	src/DDrawMgr/FaderSine.cpp	1		0	5f258b03cf69	pending	
+value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#i#@i	value	value RenderFrame::i	i32	0	4	src/DDrawMgr/FaderSine.cpp	1		0	233d15feb1d1	auto:loop-counter	
+value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#i#@j	value	value RenderFrame::j	i32	0	4	src/DDrawMgr/FaderSine.cpp	1		0	7b0d14b7dc3c	auto:loop-counter	
+value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#i#@pick	value	value RenderFrame::pick	i32	0	2	src/DDrawMgr/FaderSine.cpp	1		0	63fa5c3b7b0c	pending	
+value:c:FaderSine.cpp@S@CFaderSine@F@RenderFrame#i#@pick/via:-[1]	value	value RenderFrame::pick via -[1]	i32	1	2	src/DDrawMgr/FaderSine.cpp	1		0	9a4b7e3dac74	pending	
 call:c:@S@CLevelPlane@F@ImageSetAt#i#:argument:1	call	call CLevelPlane::ImageSetAt(u32):argument:1	u32	0	1	src/DDrawMgr/LevelPlane.cpp	1		0	3304a6050901	pending	
 call:c:@S@CLevelPlane@F@SetScrollPosition#I#I#:argument:1	call	call CLevelPlane::SetScrollPosition(i32, i32):argument:1	i32	0	1	src/DDrawMgr/LevelPlane.cpp	1		0	9a2ef5d5062f	pending	
 call:c:@S@CLevelPlane@F@SetScrollPosition#I#I#:argument:2	call	call CLevelPlane::SetScrollPosition(i32, i32):argument:2	i32	0	1	src/DDrawMgr/LevelPlane.cpp	1		0	474120c2caaa	pending	
@@ -6025,18 +6004,17 @@ extent:c:SaveScreenshot.cpp@F@SaveScreenshot#*$@S@CDDSurface#*$@S@CRegMgr#*$@S@C
 value:c:SaveScreenshot.cpp@F@SaveScreenshot#*$@S@CDDSurface#*$@S@CRegMgr#*$@S@CGruntzMgr#I#I#*C#I#@image	value	value SaveScreenshot::image	CDDSurface *	0	1	src/Gruntz/SaveScreenshot.cpp	1	NULL=0	2	7ae1a04fdc8d	keep	no extra surface caps
 value:c:SaveScreenshot.cpp@F@SaveScreenshot#*$@S@CDDSurface#*$@S@CRegMgr#*$@S@CGruntzMgr#I#I#*C#I#@image/via:UNARY_OPERATOR	value	value SaveScreenshot::image via UNARY_OPERATOR	CDDSurface *	-1	1	src/Gruntz/SaveScreenshot.cpp	1		0	9678fdf132e0	keep	-1: no color key, a parameter of the DirectDraw manager with nine callers
 value:c:SaveScreenshot.cpp@F@SaveScreenshot#*$@S@CDDSurface#*$@S@CRegMgr#*$@S@CGruntzMgr#I#I#*C#I#@screenshotCount/via:+[1]	value	value SaveScreenshot::screenshotCount via +[1]	i32	1	1	src/Gruntz/SaveScreenshot.cpp	1		0	ae55f06b1da8	arithmetic	the next screenshot's number
-index:c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@used/via:-[1]	index	index ScatterSamples::used via -[1]		1	2	src/Gruntz/ScatterSamples.cpp	1		0	5651b3e4fc1c	pending	
-nodest:ScatterSamples.cpp:IsPrime(i32):trivial-function-literal	nodest	IsPrime(i32): trivial-function-literal		0	1	src/Gruntz/ScatterSamples.cpp	1		0	3b2c52c8c3c3	pending	
-nodest:ScatterSamples.cpp:ScatterSamples(i32 *, i32, i32, i32):trivial-function-literal	nodest	ScatterSamples(i32 *, i32, i32, i32): trivial-function-literal		0,1	4	src/Gruntz/ScatterSamples.cpp	1		0	24c9c6dba771	pending	
-operand(<):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@k/via:-[1]	operand(<)	operand(<) ScatterSamples::k via -[1]	i32	1	1	src/Gruntz/ScatterSamples.cpp	1		0	66d40a21e10e	pending	
-operand(<):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@probe	operand(<)	operand(<) ScatterSamples::probe	i32	100000	1	src/Gruntz/ScatterSamples.cpp	1		0	3d5735a91e48	pending	
-operand(<):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@s/via:-[1]	operand(<)	operand(<) ScatterSamples::s via -[1]	i32	1	1	src/Gruntz/ScatterSamples.cpp	1		0	afb88482b283	pending	
-operand(<=):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@span/via:-[1]	operand(<=)	operand(<=) ScatterSamples::span via -[1]	i32	1	1	src/Gruntz/ScatterSamples.cpp	1		0	e6e93bccf11f	pending	
-return:c:@F@IsPrime#I#	return	return IsPrime(i32)	i32	0,1	3	src/Gruntz/ScatterSamples.cpp	1		0	db100f23cc0f	pending	
-value:c:ScatterSamples.cpp@F@IsPrime#I#@d	value	value IsPrime::d	i32	2	1	src/Gruntz/ScatterSamples.cpp	1		0	b3a580011a47	pending	
-value:c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@k	value	value ScatterSamples::k	i32	0	3	src/Gruntz/ScatterSamples.cpp	1		0	41f3f8828d4d	auto:loop-counter	
-value:c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@s	value	value ScatterSamples::s	i32	1	1	src/Gruntz/ScatterSamples.cpp	1		0	eae06fbe023d	auto:loop-counter	
-value:c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@v/via:-[1]	value	value ScatterSamples::v via -[1]	i32	1	1	src/Gruntz/ScatterSamples.cpp	1		0	06ca324ede41	pending	
+index:c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@used/via:-[1]	index	index ScatterSamples::used via -[1]		1	2	src/Gruntz/ScatterSamples.cpp	1		0	5651b3e4fc1c	arithmetic	the sequence runs from 1
+nodest:ScatterSamples.cpp:IsPrime(i32):trivial-function-literal	nodest	IsPrime(i32): trivial-function-literal		0	1	src/Gruntz/ScatterSamples.cpp	1		0	3b2c52c8c3c3	keep	remainder of a divisor
+nodest:ScatterSamples.cpp:ScatterSamples(i32 *, i32, i32, i32):trivial-function-literal	nodest	ScatterSamples(i32 *, i32, i32, i32): trivial-function-literal		0	1	src/Gruntz/ScatterSamples.cpp	1		0	3dcc07e18a9b	named	the flags are b32 with true and false
+operand(<):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@candidate	operand(<)	operand(<) ScatterSamples::candidate	i32	100000	1	src/Gruntz/ScatterSamples.cpp	1		0	a97c93182eb2	pending	
+operand(<):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@end/via:-[1]	operand(<)	operand(<) ScatterSamples::end via -[1]	i32	1	1	src/Gruntz/ScatterSamples.cpp	1		0	a69a93a864da	pending	
+operand(<):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@i/via:-[1]	operand(<)	operand(<) ScatterSamples::i via -[1]	i32	1	1	src/Gruntz/ScatterSamples.cpp	1		0	08994b4b8d0b	pending	
+operand(<):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@root/via:-[1]	operand(<)	operand(<) ScatterSamples::root via -[1]	i32	1	1	src/Gruntz/ScatterSamples.cpp	1		0	6aaac2dbaf7c	pending	
+operand(<=):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@span/via:-[1]	operand(<=)	operand(<=) ScatterSamples::span via -[1]	i32	1	1	src/Gruntz/ScatterSamples.cpp	1		0	e6e93bccf11f	arithmetic	the sequence runs from 1
+value:c:ScatterSamples.cpp@F@IsPrime#I#@divisor	value	value IsPrime::divisor	i32	2	1	src/Gruntz/ScatterSamples.cpp	1		0	b79aae3ceae6	pending	
+value:c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@i	value	value ScatterSamples::i	i32	0	3	src/Gruntz/ScatterSamples.cpp	1		0	64d2fc0c2752	auto:loop-counter	
+value:c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@root	value	value ScatterSamples::root	i32	1	1	src/Gruntz/ScatterSamples.cpp	1		0	8bc34b3f07a3	auto:loop-counter	
 extent:c:@g_syncErrMsgBuf	extent	extent g_syncErrMsgBuf	char[128]	128	1	src/Gruntz/SerialObjectFactory.cpp	1		0	a54731a4238f	pending	
 index:c:@g_saveBuf	index	index g_saveBuf		0	1	src/Gruntz/SerialObjectFactory.cpp	1		0	5ae1c2f565b9	auto:index-zero	
 nodest:SerialObjectFactory.cpp:SaveGame(CGruntzMgr *, char *):trivial-function-literal	nodest	SaveGame(CGruntzMgr *, char *): trivial-function-literal		1	1	src/Gruntz/SerialObjectFactory.cpp	1		0	84a5aed9621c	pending	
@@ -6140,7 +6118,7 @@ value:c:@S@tagRECT@FI@right/via:+[1]/*[0]	value	value tagRECT::right via +[1]/*[
 call:c:@F@SetRect:argument:2/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:2 via UNARY_OPERATOR	int	-1	1	src/Gruntz/StatusBarMgr.cpp	1		0	1e5280078949	pending	
 call:c:@F@SetRect:argument:4/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:4 via UNARY_OPERATOR	int	-1	1	src/Gruntz/StatusBarMgr.cpp	1		0	6b7e3c9040e0	pending	
 call:c:@F@SetRect:argument:5/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:5 via UNARY_OPERATOR	int	-1	1	src/Gruntz/StatusBarMgr.cpp	1		0	6346228418ec	pending	
-call:c:@F@memset:argument:2	call	call memset(void *, int, size_t):argument:2	int	0,1	160	src/Gruntz/StatusBarMgr.cpp	54	CLEAR_VOICE_INDICATORS=0	1	4d553d435040	pending	
+call:c:@F@memset:argument:2	call	call memset(void *, int, size_t):argument:2	int	0,1	159	src/Gruntz/StatusBarMgr.cpp	53	CLEAR_VOICE_INDICATORS=0	1	4d553d435040	pending	
 call:c:@S@CButeMgr@F@GetDword#*1C#S0_#l#:argument:3	call	call CButeMgr::GetDword(const char *, const char *, DWORD):argument:3	DWORD	1,8,25,50,100,125,200,500,600,1000,1500,2000,+6	99	src/Gruntz/StatusBarMgr.cpp	13		0	7459bf951a13	pending	
 call:c:@S@CButeMgr@F@GetInt#*1C#S0_#I#:argument:3	call	call CButeMgr::GetInt(const char *, const char *, int):argument:3	int	0,1,2,3,4,8,14,16,24,25,28,42,+7	61	src/Gruntz/StatusBarMgr.cpp	15		0	e555c69127c6	pending	
 call:c:@S@CPlay@F@SetDefeatCountdown#I#I#:argument:2	call	call CPlay::SetDefeatCountdown(b32, i32):argument:2	i32	2999	3	src/Gruntz/StatusBarMgr.cpp	2		0	e6baf689f669	pending	

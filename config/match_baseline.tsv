@@ -114,12 +114,12 @@ ehsrch	1	1
 engstrrendertext	2	2
 fader	17	17
 faderflat	8	7
-faderlight	10	8
-fadermesh	12	10
+faderlight	10	9
+fadermesh	12	12
 fadermgr	13	13
 faderradial	7	7
-fadershape	8	5
-fadersine	6	4
+fadershape	8	6
+fadersine	6	6
 feccrypt	11	10
 fileimage	19	15
 filestream	7	7
@@ -166,7 +166,7 @@ gruntwanderstep	1	0
 gruntzapp	16	16
 gruntzcmdmgr	44	44
 gruntzmapmgr	2	2
-gruntzmgr	185	179
+gruntzmgr	185	180
 gruntzmgrcmd	1	0
 gruntzmgrtick	1	1
 gruntzplayer	17	17
@@ -1644,87 +1644,87 @@ ehset	?set_ef@zErrHandler@@IAEP6AXPBDH@ZPAXP6AX0H@Z@Z	100.0000	100.0000	8	6ec91f
 ehsrch	?srch@zErrHandler@@AAEHPAX@Z	100.0000	100.0000	3	fa36e653c82b	0x16e1d0	100.0000	
 engstrrendertext	??0CRect@@QAE@ABUtagRECT@@@Z	100.0000	100.0000	1	cpp:ed232bbc27f4	0x115b30	100.0000	
 engstrrendertext	?EngStr_RenderText@@YAHPAXPAVCString@@PAUtagRECT@@PAVCDDSurface@@HHHHHH@Z	100.0000	100.0000	16	e4f8a89ea9d4	0x115930	100.0000	
-fader	??0CFader@@QAE@XZ	100.0000	100.0000	3	33740430f8b9	0x17e450	100.0000	
+fader	??0CFader@@QAE@XZ	100.0000	100.0000	4	a53d84c7926e	0x17e450	100.0000	
 fader	??0CFaderConfig@@QAE@XZ	100.0000	100.0000	2	49e621db3360	0x17e7b0	100.0000	
-fader	??0CFlatFaderConfig@@QAE@XZ	100.0000	100.0000	3	ba95d3c32f81	0x17e8e0	100.0000	
+fader	??0CFlatFaderConfig@@QAE@XZ	100.0000	100.0000	4	cb02c90d4c61	0x17e8e0	100.0000	
 fader	??0CLightFaderConfig@@QAE@XZ	100.0000	100.0000	6	e167226612f3	0x17e840	100.0000	
 fader	??0CMeshFaderConfig@@QAE@XZ	100.0000	100.0000	4	c5a2490b3124	0x17e910	100.0000	
 fader	??0CRadialFaderConfig@@QAE@XZ	100.0000	100.0000	3	8e08291fe71f	0x17e8b0	100.0000	
-fader	??0CShapeFaderConfig@@QAE@XZ	100.0000	100.0000	3	2344f161d9c0	0x17e7c0	100.0000	
-fader	??0CSineFaderConfig@@QAE@XZ	100.0000	100.0000	3	0e6c3701aaad	0x17e880	100.0000	
-fader	??1CFader@@UAE@XZ	100.0000	100.0000	2	7ad5d437d8b7	0x17e4a0	100.0000	
+fader	??0CShapeFaderConfig@@QAE@XZ	100.0000	100.0000	4	8e287b598fbc	0x17e7c0	100.0000	
+fader	??0CSineFaderConfig@@QAE@XZ	100.0000	100.0000	4	52bbbbae008e	0x17e880	100.0000	
+fader	??1CFader@@UAE@XZ	100.0000	100.0000	3	674748c09358	0x17e4a0	100.0000	
 fader	??_GCFader@@UAEPAXI@Z	100.0000	100.0000	1	cpp:1c066a76ec37	0x17e480	100.0000	
 fader	?BeginFade@CFader@@UAEXXZ	100.0000	100.0000	1	08a171d5cd43	0x17e790	100.0000	
 fader	?EndFade@CFader@@UAEXXZ	100.0000	100.0000	1	45c905d996ca	0x17e7a0	100.0000	
-fader	?RunFade@CFader@@QAEXIHH@Z	100.0000	100.0000	6	9c5fa3aefccb	0x17e620	100.0000	
-fader	?RunFadeStepped@CFader@@QAEXHHH@Z	100.0000	100.0000	6	cc80f1885a44	0x17e540	100.0000	
-fader	?SetDefaultSurfaces@CFader@@QAEXPAVCDDSurface@@0@Z	100.0000	100.0000	2	0716035ea24e	0x17e760	100.0000	
+fader	?RunFade@CFader@@QAEXIHH@Z	100.0000	100.0000	7	8f3a6ef4eb7d	0x17e620	100.0000	
+fader	?RunFadeStepped@CFader@@QAEXHHH@Z	100.0000	100.0000	7	204c59d406cf	0x17e540	100.0000	
+fader	?SetDefaultSurfaces@CFader@@QAEXPAVCDDSurface@@0@Z	100.0000	100.0000	3	2eb532538aaa	0x17e760	100.0000	
 fader	?SetDeviceManager@CFader@@QAEXPAVCDirectDrawMgr@@@Z	100.0000	100.0000	4	f7f34d20e0a5	0x17e780	100.0000	
-fader	?Wait@CFader@@QAEXH@Z	100.0000	100.0000	2	6ac51d13d68b	0x17e510	100.0000	
+fader	?Wait@CFader@@QAEXH@Z	100.0000	100.0000	3	8aced2e8a4a7	0x17e510	100.0000	
 faderflat	??0CFaderFlat@@QAE@XZ	100.0000	100.0000	2	4d2f4ec41d8b	0x17f530	100.0000	
 faderflat	??1CFaderFlat@@UAE@XZ	100.0000	100.0000	2	0eb08c85dbce	0x17f570	100.0000	
 faderflat	??_GCFaderFlat@@UAEPAXI@Z	100.0000	100.0000	1	cpp:0d8102634e10	0x17f550	100.0000	
-faderflat	?ApplyInit@CFaderFlat@@QAEHPAVCFaderConfig@@@Z	100.0000	100.0000	6	22d78b88c5b6	0x17f5e0	100.0000	
 faderflat	?FinishFrame@CFaderFlat@@QAEXXZ	100.0000	100.0000	1	803a40ccb768	0x17f990	100.0000	
-faderflat	?GetFrameCount@CFaderFlat@@UAEHXZ	100.0000	100.0000	4	6c0c7c4c9de0	0x17f950	100.0000	
+faderflat	?GetFrameCount@CFaderFlat@@UAEIXZ	100.0000	100.0000	5	71288dd7dce6	0x17f950	100.0000	
+faderflat	?Init@CFaderFlat@@QAEHPAVCFaderConfig@@@Z	100.0000	100.0000	7	9baa65a242ae	0x17f5e0	100.0000	
 faderflat	?PrepareFrame@CFaderFlat@@QAEXXZ	100.0000	100.0000	1	6e2d2e824b3a	0x17f980	100.0000	
-faderflat	?RenderFrame@CFaderFlat@@UAEXH@Z	90.9745	90.9745	11	64a9e344ff81	0x17f660	93.6582	
-faderlight	??0CFaderLight@@QAE@XZ	100.0000	100.0000	1	702fa9f30c86	0x180410	100.0000	
-faderlight	??1CFaderLight@@UAE@XZ	100.0000	100.0000	2	97b84dc5ebac	0x180450	100.0000	
+faderflat	?RenderFrame@CFaderFlat@@UAEXI@Z	99.2727	99.2727	12	d24c1d405e97	0x17f660	99.2727	
+faderlight	??0CFaderLight@@QAE@XZ	100.0000	100.0000	2	5d5fe364d9b1	0x180410	100.0000	
+faderlight	??1CFaderLight@@UAE@XZ	100.0000	100.0000	3	9d213a064aa9	0x180450	100.0000	
 faderlight	??_GCFaderLight@@UAEPAXI@Z	100.0000	100.0000	1	cpp:0d8102634e10	0x180430	100.0000	
-faderlight	?ApplyInit@CFaderLight@@QAEHPAVCFaderConfig@@@Z	100.0000	100.0000	10	46f40bd5d25f	0x1804a0	100.0000	
-faderlight	?BeginFade@CFaderLight@@UAEXXZ	100.0000	100.0000	5	2f5d093b94dc	0x181660	100.0000	
-faderlight	?EndFade@CFaderLight@@UAEXXZ	100.0000	100.0000	2	7dd6455e66a9	0x1816a0	100.0000	
-faderlight	?GetFrameCount@CFaderLight@@UAEHXZ	100.0000	100.0000	6	725560f3ef91	0x1814f0	100.0000	
-faderlight	?ReleaseBuffers@CFaderLight@@QAEXXZ	100.0000	100.0000	3	a3436fa98633	0x180630	100.0000	
-faderlight	?Render@CFaderLight@@QAEXHHHPAE00@Z	98.8538	98.8538	4	16d693c5ff8a	0x180fb0	98.8538	
-faderlight	?RenderFrame@CFaderLight@@UAEXH@Z	93.9789	93.9603	14	8220f089e86a	0x180640	95.6062	
+faderlight	?BeginFade@CFaderLight@@UAEXXZ	100.0000	100.0000	6	e7c0982f1c64	0x181660	100.0000	
+faderlight	?EndFade@CFaderLight@@UAEXXZ	100.0000	100.0000	3	1499cb5e29e5	0x1816a0	100.0000	
+faderlight	?GetFrameCount@CFaderLight@@UAEIXZ	100.0000	100.0000	7	b023b0841640	0x1814f0	100.0000	
+faderlight	?Init@CFaderLight@@QAEHPAVCFaderConfig@@@Z	100.0000	100.0000	11	bf192403dfb4	0x1804a0	100.0000	
+faderlight	?RenderEdgeRow@CFaderLight@@QAEXHHHPAE00@Z	100.0000	100.0000	5	af8145e72fea	0x180fb0	100.0000	
+faderlight	?RenderFrame@CFaderLight@@UAEXI@Z	99.1776	99.1776	15	8451d5f44ea0	0x180640	99.1776	
+faderlight	?Term@CFaderLight@@QAEXXZ	100.0000	100.0000	4	10950d7194aa	0x180630	100.0000	
 fadermesh	??0CFaderMesh@@QAE@XZ	100.0000	100.0000	1	40ce1cc3f8e5	0x17e940	100.0000	
 fadermesh	??0FaderMeshTile@@QAE@XZ	100.0000	100.0000	1	47eca8580a36	0x17f300	100.0000	
 fadermesh	??1?$CArray@UFaderMeshTile@@ABU1@@@UAE@XZ	100.0000	100.0000	1	cpp:1c066a76ec37	0x17f330	100.0000	
 fadermesh	??1CFaderMesh@@UAE@XZ	100.0000	100.0000	1	cab10c5a209d	0x17e990	100.0000	
 fadermesh	??_G?$CArray@UFaderMeshTile@@ABU1@@@UAEPAXI@Z	100.0000	100.0000	1	cpp:1c066a76ec37	0x17f310	100.0000	
 fadermesh	??_GCFaderMesh@@UAEPAXI@Z	100.0000	100.0000	1	cpp:1c066a76ec37	0x17e970	100.0000	
-fadermesh	?ApplyInit@CFaderMesh@@QAEHPAVCFaderConfig@@@Z	91.7620	91.7620	13	a35b34edcab2	0x17ea00	91.7620	
 fadermesh	?ConstructElements@@YGXPAUFaderMeshTile@@H@Z	100.0000	100.0000	1	82bc3969e03d	0x17f500	100.0000	
-fadermesh	?GetFrameCount@CFaderMesh@@UAEHXZ	100.0000	100.0000	1	8f2b2fd363a3	0x17f120	100.0000	
-fadermesh	?RenderFrame@CFaderMesh@@UAEXH@Z	90.8793	90.8793	10	d290db065ff1	0x17ef00	90.8793	
+fadermesh	?GetFrameCount@CFaderMesh@@UAEIXZ	100.0000	100.0000	2	064fd44a1e82	0x17f120	100.0000	
+fadermesh	?Init@CFaderMesh@@QAEHPAVCFaderConfig@@@Z	100.0000	100.0000	14	054dfdc621a6	0x17ea00	100.0000	
+fadermesh	?RenderFrame@CFaderMesh@@UAEXI@Z	100.0000	100.0000	11	e5748deb6dac	0x17ef00	100.0000	
 fadermesh	?Serialize@?$CArray@UFaderMeshTile@@ABU1@@@UAEXAAVCArchive@@@Z	100.0000	100.0000	4	f22423b925e4	0x17f130	100.0000	
 fadermesh	?SetSize@?$CArray@UFaderMeshTile@@ABU1@@@QAEXHH@Z	100.0000	100.0000	5	71de07601f60	0x17f390	100.0000	
-fadermgr	??0CFaderMgr@@QAE@XZ	100.0000	100.0000	3	248c552f0c07	0x17d8f0	100.0000	
+fadermgr	??0CFaderMgr@@QAE@XZ	100.0000	100.0000	4	9f5327d6963e	0x17d8f0	100.0000	
 fadermgr	??1?$CArray@PAVCFader@@PAV1@@@UAE@XZ	100.0000	100.0000	1	cpp:9ac6b7adcf3b	0x17e240	100.0000	
-fadermgr	??1CFaderMgr@@QAE@XZ	100.0000	100.0000	1	b7d521a26e4e	0x17d910	100.0000	
+fadermgr	??1CFaderMgr@@QAE@XZ	100.0000	100.0000	2	5c176f2232a8	0x17d910	100.0000	
 fadermgr	??1CShapeFaderConfig@@QAE@XZ	100.0000	100.0000	1	cpp:9ac6b7adcf3b	0x17e160	100.0000	
 fadermgr	??_G?$CArray@PAVCFader@@PAV1@@@UAEPAXI@Z	100.0000	100.0000	1	cpp:9ac6b7adcf3b	0x17e430	100.0000	
-fadermgr	?Add@CFaderMgr@@QAEPAVCFader@@W4FaderKind@@PAVCFaderConfig@@@Z	100.0000	100.0000	5	cc5e2d6138ac	0x17d9c0	100.0000	
-fadermgr	?DeleteAll@CFaderMgr@@QAEXXZ	100.0000	100.0000	4	41badd3863d7	0x17e1d0	100.0000	
-fadermgr	?FreeAll@CFaderMgr@@QAEXXZ	100.0000	100.0000	1	ab5b3f4c2f1c	0x17d9a0	100.0000	
-fadermgr	?Remove@CFaderMgr@@QAEXPAVCFader@@@Z	100.0000	100.0000	2	8127272cd942	0x17e170	100.0000	
+fadermgr	?Add@CFaderMgr@@QAEPAVCFader@@W4FaderKind@@PAVCFaderConfig@@@Z	100.0000	100.0000	6	bafbcbc63af0	0x17d9c0	100.0000	
+fadermgr	?DeleteAll@CFaderMgr@@QAEXXZ	100.0000	100.0000	5	7094279938f2	0x17e1d0	100.0000	
+fadermgr	?Remove@CFaderMgr@@QAEXPAVCFader@@@Z	100.0000	100.0000	3	0e633576c021	0x17e170	100.0000	
 fadermgr	?Serialize@?$CArray@PAVCFader@@PAV1@@@UAEXAAVCArchive@@@Z	100.0000	100.0000	1	8d4d91bce231	0x17e2a0	100.0000	
-fadermgr	?SetDefaults@CFaderMgr@@QAEHPAVCDDSurface@@0PAVCDirectDrawMgr@@@Z	100.0000	100.0000	5	d94d4235ff43	0x17d980	100.0000	
+fadermgr	?SetDefaults@CFaderMgr@@QAEHPAVCDDSurface@@0PAVCDirectDrawMgr@@@Z	100.0000	100.0000	6	72993d998b69	0x17d980	100.0000	
 fadermgr	?SetTraceEnabled@CFaderMgr@@QAEXH@Z	100.0000	100.0000	2	8ec295a825f0	0x17e220	100.0000	
-fadermgr	?Trace@CFaderMgr@@QAEXVCString@@@Z	100.0000	100.0000	1	151c913fa558	0x17e230	100.0000	
+fadermgr	?Term@CFaderMgr@@QAEXXZ	100.0000	100.0000	1	ab5b3f4c2f1c	0x17d9a0	100.0000	
+fadermgr	?Trace@CFaderMgr@@QAEXVCString@@@Z	100.0000	100.0000	2	05f36561594f	0x17e230	100.0000	
 faderradial	??0CFaderRadial@@QAE@XZ	100.0000	100.0000	2	ca1d592719f1	0x17f9a0	100.0000	
-faderradial	??1CFaderRadial@@UAE@XZ	100.0000	100.0000	1	e7faa8f9a56d	0x17f9f0	100.0000	
+faderradial	??1CFaderRadial@@UAE@XZ	100.0000	100.0000	2	135ca2d33eba	0x17f9f0	100.0000	
 faderradial	??_GCFaderRadial@@UAEPAXI@Z	100.0000	100.0000	1	cpp:0d8102634e10	0x17f9d0	100.0000	
-faderradial	?ApplyInit@CFaderRadial@@QAEHPAVCFaderConfig@@@Z	100.0000	100.0000	11	6a7d36ed1b4f	0x17fa40	100.0000	
-faderradial	?FreeBuffer@CFaderRadial@@QAEXXZ	100.0000	100.0000	1	c38e6181c51b	0x17fc40	100.0000	
-faderradial	?GetFrameCount@CFaderRadial@@UAEHXZ	100.0000	100.0000	1	681a3ab7e243	0x17fda0	100.0000	
-faderradial	?RenderFrame@CFaderRadial@@UAEXH@Z	100.0000	100.0000	9	6524f2ecc284	0x17fc60	100.0000	
+faderradial	?GetFrameCount@CFaderRadial@@UAEIXZ	100.0000	100.0000	2	5e4fe0f3fb36	0x17fda0	100.0000	
+faderradial	?Init@CFaderRadial@@QAEHPAVCFaderConfig@@@Z	100.0000	100.0000	12	30bbb8929682	0x17fa40	100.0000	
+faderradial	?RenderFrame@CFaderRadial@@UAEXI@Z	100.0000	100.0000	10	af67fa555987	0x17fc60	100.0000	
+faderradial	?Term@CFaderRadial@@QAEXXZ	100.0000	100.0000	2	6dc1f0617024	0x17fc40	100.0000	
 fadershape	??0CFaderShape@@QAE@XZ	100.0000	100.0000	2	233c101dab2e	0x1816c0	100.0000	
 fadershape	??1CFaderShape@@UAE@XZ	100.0000	100.0000	2	f93c33c3bf75	0x181720	100.0000	
 fadershape	??_GCFaderShape@@UAEPAXI@Z	100.0000	100.0000	1	cpp:0d8102634e10	0x181700	100.0000	
-fadershape	?ApplyInit@CFaderShape@@QAEHPAVCFaderConfig@@@Z	92.6221	92.6221	9	2417c321fb04	0x1817e0	92.6221	
-fadershape	?GetFrameCount@CFaderShape@@UAEHXZ	100.0000	100.0000	2	709d45785e33	0x182900	100.0000	
-fadershape	?RenderFrame@CFaderShape@@UAEXH@Z	100.0000	99.7546	12	f61f3cb34642	0x181b00	100.0000	
-fadershape	?RenderTile@CFaderShape@@QAEXHH@Z	100.0000	100.0000	6	298830fd97cd	0x182610	100.0000	
-fadershape	?RenderWarpTile@CFaderShape@@QAEXHH@Z	96.2366	95.8412	10	727bc5a72ed7	0x181e50	96.2366	
+fadershape	?GetFrameCount@CFaderShape@@UAEIXZ	100.0000	100.0000	3	3f01244f8c83	0x182900	100.0000	
+fadershape	?Init@CFaderShape@@QAEHPAVCFaderConfig@@@Z	99.6457	99.6457	10	74c3fdf389eb	0x1817e0	99.6457	
+fadershape	?RenderFrame@CFaderShape@@UAEXI@Z	100.0000	100.0000	13	c56433e9a704	0x181b00	100.0000	
+fadershape	?RenderPartialRoll@CFaderShape@@QAEXHH@Z	99.7326	99.7326	11	e48c6c298fe9	0x181e50	99.7326	
+fadershape	?RenderRoll@CFaderShape@@QAEXHH@Z	100.0000	100.0000	7	c428776587b3	0x182610	100.0000	
 fadersine	??0CFaderSine@@QAE@XZ	100.0000	100.0000	2	3c17aecbccf8	0x17fdb0	100.0000	
 fadersine	??1CFaderSine@@UAE@XZ	100.0000	100.0000	1	bf7762dd95ae	0x17fdf0	100.0000	
 fadersine	??_GCFaderSine@@UAEPAXI@Z	100.0000	100.0000	1	cpp:0d8102634e10	0x17fdd0	100.0000	
-fadersine	?ApplyInit@CFaderSine@@QAEHPAVCFaderConfig@@@Z	100.0000	100.0000	11	83d7d1ab1dc7	0x17fe00	100.0000	
-fadersine	?GetFrameCount@CFaderSine@@UAEHXZ	100.0000	99.5000	2	2c7080e3990f	0x180400	100.0000	
-fadersine	?RenderFrame@CFaderSine@@UAEXH@Z	97.2543	97.2543	12	b6ac4d160203	0x17ff30	97.2543	
+fadersine	?GetFrameCount@CFaderSine@@UAEIXZ	100.0000	100.0000	3	47f06193052a	0x180400	100.0000	
+fadersine	?Init@CFaderSine@@QAEHPAVCFaderConfig@@@Z	100.0000	100.0000	12	25c96c9bc2ba	0x17fe00	100.0000	
+fadersine	?RenderFrame@CFaderSine@@UAEXI@Z	100.0000	100.0000	13	817460038eeb	0x17ff30	100.0000	
 feccrypt	?AddFile@CFecFile@@QAEHPBDPAHPAX@Z	100.0000	100.0000	12	2b7b076b06f7	0x17b950	100.0000	
 feccrypt	?Close@CFecFile@@QAEXXZ	100.0000	100.0000	3	0de88ea92f68	0x17b570	100.0000	
 feccrypt	?CreateArchive@CFecFile@@QAEHPBD@Z	100.0000	100.0000	4	ad8bc440e3f6	0x17b8a0	100.0000	
@@ -2507,7 +2507,7 @@ gruntzmgr	?RunModalDialog@CGruntzMgr@@QAEHPBDP6GHPAUHWND__@@IIJ@ZH@Z	100.0000	10
 gruntzmgr	?RunSaveGameDialog@CGruntzMgr@@QAEHXZ	100.0000	100.0000	5	fe80a98a0acc	0x92420	100.0000	
 gruntzmgr	?SaveState@CGruntzMgr@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	7	e151ec76ae23	0x93620	100.0000	
 gruntzmgr	?ScanObjectsInRadius@CGruntzMgr@@QAEHHHHHP6AHPAUCGameObject@@H@ZH@Z	100.0000	100.0000	7	1c15e1647b2d	0x92180	100.0000	
-gruntzmgr	?ScanObjectsInRect@CGruntzMgr@@QAEHHHPAUtagRECT@@HP6AHPAUCGameObject@@H@ZH@Z	100.0000	91.9480	6	72c8f2adb7b2	0x92250	100.0000	
+gruntzmgr	?ScanObjectsInRect@CGruntzMgr@@QAEHHHPAUtagRECT@@HP6AHPAUCGameObject@@H@ZH@Z	100.0000	100.0000	6	72c8f2adb7b2	0x92250	100.0000	
 gruntzmgr	?SerializeGameState@CGruntzMgr@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	8	39669f8c96af	0x93460	100.0000	
 gruntzmgr	?SetAssetRoot@CGruntzMgr@@QAEHPAD@Z	100.0000	100.0000	3	147a40730723	0x92060	100.0000	
 gruntzmgr	?SetGameClock@CGruntzMgr@@QAEXHHH@Z	100.0000	100.0000	3	9c38eeec671a	0x8f7b0	100.0000	
@@ -3709,8 +3709,8 @@ sbi_wellgoo	?Refresh@CSBI_WellGoo@@UAEHH@Z	100.0000	100.0000	2	aa920c8ad0a0	0xe6
 sbi_wellgoo	?Render@CSBI_WellGoo@@UAEHXZ	100.0000	100.0000	10	ba25ddb280ec	0xe6380	100.0000	
 sbi_wellgoo	?SerializeFields@CSBI_WellGoo@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	23	1411d22fb2a8	0xe64c0	100.0000	
 sbi_wellgoo	?Setup@CSBI_WellGoo@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDH@Z	100.0000	100.0000	26	e769a5ab20df	0xe6020	100.0000	
-scattersamples	?IsPrime@@YAHH@Z	100.0000	100.0000	1	633e870936e7	0x182a80	100.0000	
-scattersamples	?ScatterSamples@@YAXPAHHHH@Z	100.0000	100.0000	28	c9dc895571a6	0x182940	100.0000	
+scattersamples	?IsPrime@@YAHH@Z	100.0000	100.0000	2	0d96f5cce507	0x182a80	100.0000	
+scattersamples	?ScatterSamples@@YAXPAHHHH@Z	100.0000	100.0000	29	c11a6e644cbb	0x182940	100.0000	
 serialobjectfactory	??0CGruntDirectionData@@QAE@XZ	100.0000	100.0000	1	245e9b5fd7eb	0xf400	100.0000	
 serialobjectfactory	??0CGruntHealthSprite@@QAE@XZ	100.0000	100.0000	1	c101188e904e	0x11ef0	100.0000	
 serialobjectfactory	??0CMotionState@@QAE@XZ	100.0000	100.0000	2	b230c9b718bb	0x136d0	100.0000	

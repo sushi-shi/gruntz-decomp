@@ -214,7 +214,7 @@ file:ColorHsvMacros.h	file	ColorHsvMacros.h	include/DDrawMgr/ColorHsvMacros.h	1	
 macro:INTERPOLATE	macro	INTERPOLATE	include/DDrawMgr/ColorHsvMacros.h	9	ours				0e0ffc1dcbc5	keep	does what its name says at every use
 file:DDScreen.h	file	DDScreen.h	include/DDrawMgr/DDScreen.h	1	ours				30d93409229d	pending	
 file:DDSurface.h	file	DDSurface.h	include/DDrawMgr/DDSurface.h	193	ours				67bf5bb4bc4e	pending	
-class:CDDSurface	class	CDDSurface	include/DDrawMgr/DDSurface.h	310	ours			not judged: no destructor or default constructor has a jump	1347b34c01e1	pending	
+class:CDDSurface	class	CDDSurface	include/DDrawMgr/DDSurface.h	308	ours			not judged: no destructor or default constructor has a jump	1347b34c01e1	pending	
 enum:DDSurfacePoolKind	enum	DDSurfacePoolKind	include/DDrawMgr/DDSurface.h	10	ours				517d196385ae	pending	
 enum:FileImageFormat	enum	FileImageFormat	include/DDrawMgr/DDSurface.h	21	ours				517d196385ae	pending	
 enumerator:DDSurfacePoolKind::POOLKIND_FILEIMAGE	enumerator	DDSurfacePoolKind::POOLKIND_FILEIMAGE	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
@@ -234,11 +234,11 @@ enumerator:PID_SRC_8BPP_SHADE	enumerator	PID_SRC_8BPP_SHADE	include/DDrawMgr/DDS
 enumerator:PID_SYSTEM_MEMORY	enumerator	PID_SYSTEM_MEMORY	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
 enumerator:PID_TRANSPARENCY	enumerator	PID_TRANSPARENCY	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	pending	
 enumerator:PID_VIDEO_MEMORY	enumerator	PID_VIDEO_MEMORY	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
-field:CDDSurface::m_apiDesc	field	CDDSurface::m_apiDesc	include/DDrawMgr/DDSurface.h	191	ours				5f8bb4b2280f	pending	
+field:CDDSurface::m_apiDesc	field	CDDSurface::m_apiDesc	include/DDrawMgr/DDSurface.h	159	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_bitDepth	field	CDDSurface::m_bitDepth	include/DDrawMgr/DDSurface.h	10	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_bytesPerPixel	field	CDDSurface::m_bytesPerPixel	include/DDrawMgr/DDSurface.h	35	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_bytesPerRow	field	CDDSurface::m_bytesPerRow	include/DDrawMgr/DDSurface.h	16	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_ddSurface	field	CDDSurface::m_ddSurface	include/DDrawMgr/DDSurface.h	35	ours				5f8bb4b2280f	pending	
+field:CDDSurface::m_ddSurface	field	CDDSurface::m_ddSurface	include/DDrawMgr/DDSurface.h	34	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_ddSurfaceBack	field	CDDSurface::m_ddSurfaceBack	include/DDrawMgr/DDSurface.h	6	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_dontOwn	field	CDDSurface::m_dontOwn	include/DDrawMgr/DDSurface.h	5	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_elements	field	CDDSurface::m_elements	include/DDrawMgr/DDSurface.h	8	ours				5f8bb4b2280f	pending	
@@ -271,7 +271,7 @@ method:CDDSurface::BlitDirect	method	CDDSurface::BlitDirect	include/DDrawMgr/DDS
 method:CDDSurface::BlitIntoDesc	method	CDDSurface::BlitIntoDesc	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::BlitSurf	method	CDDSurface::BlitSurf	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::Blt	method	CDDSurface::Blt	include/DDrawMgr/DDSurface.h	5	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::BltEx	method	CDDSurface::BltEx	include/DDrawMgr/DDSurface.h	20	ours			not judged: library object	d9f0ac47f317	pending	
+method:CDDSurface::BltEx	method	CDDSurface::BltEx	include/DDrawMgr/DDSurface.h	21	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::BltFast	method	CDDSurface::BltFast	include/DDrawMgr/DDSurface.h	20	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::Clear	method	CDDSurface::Clear	include/DDrawMgr/DDSurface.h	3	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::CreateFromBmpData	method	CDDSurface::CreateFromBmpData	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
@@ -311,7 +311,7 @@ method:CDDSurface::LoadPcx	method	CDDSurface::LoadPcx	include/DDrawMgr/DDSurface
 method:CDDSurface::LoadPid	method	CDDSurface::LoadPid	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::Lock	method	CDDSurface::Lock	include/DDrawMgr/DDSurface.h	43	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::MakeImageKey	method	CDDSurface::MakeImageKey	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::PixelOffset	method	CDDSurface::PixelOffset	include/DDrawMgr/DDSurface.h	5	ours			not judged: no retail address	d9f0ac47f317	pending	
+method:CDDSurface::PixelOffset	method	CDDSurface::PixelOffset	include/DDrawMgr/DDSurface.h	39	ours			not judged: no retail address	d9f0ac47f317	pending	
 method:CDDSurface::PutPixel	method	CDDSurface::PutPixel	include/DDrawMgr/DDSurface.h	4	ours			not judged: no retail address	d9f0ac47f317	pending	
 method:CDDSurface::Refresh	method	CDDSurface::Refresh	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::ReloadImageCache	method	CDDSurface::ReloadImageCache	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
@@ -336,7 +336,7 @@ method:CDDSurface::ShadeBlt	method	CDDSurface::ShadeBlt	include/DDrawMgr/DDSurfa
 method:CDDSurface::ShadeRect	method	CDDSurface::ShadeRect	include/DDrawMgr/DDSurface.h	8	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::StretchBlit	method	CDDSurface::StretchBlit	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::Tile	method	CDDSurface::Tile	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Unlock	method	CDDSurface::Unlock	include/DDrawMgr/DDSurface.h	52	ours			not judged: library object	d9f0ac47f317	pending	
+method:CDDSurface::Unlock	method	CDDSurface::Unlock	include/DDrawMgr/DDSurface.h	53	ours			not judged: library object	d9f0ac47f317	pending	
 method:CDDSurface::WaitFlip	method	CDDSurface::WaitFlip	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
 struct:PidHeader	struct	PidHeader	include/DDrawMgr/DDSurface.h	29	ours			not judged: no destructor or default constructor has a jump	52d21280fa83	pending	
 typedef:PidFlags	typedef	PidFlags	include/DDrawMgr/DDSurface.h	6	ours				d52ceda446fd	pending	
@@ -896,7 +896,7 @@ method:CDDPalette::SetRange	method	CDDPalette::SetRange	include/DDrawMgr/DirectD
 method:CDDPalette::StartFadeToColor	method	CDDPalette::StartFadeToColor	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
 method:CDDPalette::StartFadeToPalette	method	CDDPalette::StartFadeToPalette	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
 method:CDDPalette::Tick	method	CDDPalette::Tick	include/DDrawMgr/DirectDrawMgr.h	2	ours			not judged: library object	c3ea45f21a6c	pending	
-struct:CDDPalette	struct	CDDPalette	include/DDrawMgr/DirectDrawMgr.h	64	ours			not judged: no destructor or default constructor has a jump	6443227697bd	pending	
+struct:CDDPalette	struct	CDDPalette	include/DDrawMgr/DirectDrawMgr.h	62	ours			not judged: no destructor or default constructor has a jump	6443227697bd	pending	
 struct:DDModeInfo	struct	DDModeInfo	include/DDrawMgr/DirectDrawMgr.h	5	ours			not judged: no destructor or default constructor has a jump	6443227697bd	pending	
 struct:DisplayResolution	struct	DisplayResolution	include/DDrawMgr/DirectDrawMgr.h	12	ours			not judged: no destructor or default constructor has a jump	6443227697bd	pending	
 union:DdDriverEnumFn	union	DdDriverEnumFn	include/DDrawMgr/DirectDrawMgr.h	1	ours				38184911393e	pending	
@@ -1804,7 +1804,7 @@ macro:GZ_ENUM_FORWARD_SPLIT	macro	GZ_ENUM_FORWARD_SPLIT	include/Enums.h	0	ours		
 macro:GZ_ENUM_PARAM	macro	GZ_ENUM_PARAM	include/Enums.h	25	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_RETURN	macro	GZ_ENUM_RETURN	include/Enums.h	2	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	36	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	35	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	141	ours				b6a495f506f5	pending	
 macro:IDX	macro	IDX	include/Enums.h	1678	ours				b6a495f506f5	pending	
@@ -3040,242 +3040,223 @@ method:CEyeCandyAni::FireActivation	method	CEyeCandyAni::FireActivation	include/
 method:CEyeCandyAni::GetTypeTag	method	CEyeCandyAni::GetTypeTag	include/Gruntz/EyeCandyAni.h	0	ours			out	2995d0c811a5	todo	not found by docs/todos/cleanup-proposals/jump-table-names.md; ours does not fit retail
 method:CEyeCandyAni::RegisterActs	method	CEyeCandyAni::RegisterActs	include/Gruntz/EyeCandyAni.h	1	ours			out	2995d0c811a5	rename:BuildStateMap	static void BuildStateMap(), docs/todos/cleanup-proposals/jump-table-names.md: 32 of 32 slots; cross-file pass
 method:CEyeCandyAni::SerializeDispatch	method	CEyeCandyAni::SerializeDispatch	include/Gruntz/EyeCandyAni.h	0	ours			out	2995d0c811a5	todo	not found by docs/todos/cleanup-proposals/jump-table-names.md; ours does not fit retail
-file:Fader.h	file	Fader.h	include/Gruntz/Fader.h	14	ours				c4cc6003d1b4	pending	
-class:CFader	class	CFader	include/Gruntz/Fader.h	28	ours			not judged: no destructor or default constructor has a jump	5b1c828887c7	pending	
-field:CFader::m_cache	field	CFader::m_cache	include/Gruntz/Fader.h	6	ours				eb5b35307e86	pending	
-field:CFader::m_deviceManager	field	CFader::m_deviceManager	include/Gruntz/Fader.h	7	ours				eb5b35307e86	pending	
-field:CFader::m_measuredFps	field	CFader::m_measuredFps	include/Gruntz/Fader.h	2	ours				eb5b35307e86	pending	
-field:CFader::m_ownsTable	field	CFader::m_ownsTable	include/Gruntz/Fader.h	6	ours				eb5b35307e86	pending	
-field:CFader::m_previousFrame	field	CFader::m_previousFrame	include/Gruntz/Fader.h	28	ours				eb5b35307e86	pending	
-field:CFader::m_primarySurface	field	CFader::m_primarySurface	include/Gruntz/Fader.h	2	ours				eb5b35307e86	pending	
-field:CFader::m_secondarySurface	field	CFader::m_secondarySurface	include/Gruntz/Fader.h	2	ours				eb5b35307e86	pending	
-field:CFader::m_table	field	CFader::m_table	include/Gruntz/Fader.h	19	ours				eb5b35307e86	pending	
-function:IsPrime	function	IsPrime	include/Gruntz/Fader.h	1	ours			not judged: library object	b413dec28db8	pending	
-function:ScatterSamples	function	ScatterSamples	include/Gruntz/Fader.h	1	ours			not judged: library object	b413dec28db8	pending	
-method:CFader::BeginFade	method	CFader::BeginFade	include/Gruntz/Fader.h	2	ours			not judged: library object	49e9bb798b26	pending	
-method:CFader::EndFade	method	CFader::EndFade	include/Gruntz/Fader.h	2	ours			not judged: library object	49e9bb798b26	pending	
-method:CFader::GetFrameCount	method	CFader::GetFrameCount	include/Gruntz/Fader.h	2	ours			not judged: no retail address	49e9bb798b26	pending	
-method:CFader::RenderFrame	method	CFader::RenderFrame	include/Gruntz/Fader.h	6	ours			not judged: no retail address	49e9bb798b26	pending	
-method:CFader::RunFade	method	CFader::RunFade	include/Gruntz/Fader.h	5	ours			not judged: library object	49e9bb798b26	pending	
-method:CFader::RunFadeStepped	method	CFader::RunFadeStepped	include/Gruntz/Fader.h	0	ours			not judged: library object	49e9bb798b26	pending	
-method:CFader::SelectSource	method	CFader::SelectSource	include/Gruntz/Fader.h	6	ours			not judged: no retail address	49e9bb798b26	pending	
-method:CFader::SelectTarget	method	CFader::SelectTarget	include/Gruntz/Fader.h	6	ours			not judged: no retail address	49e9bb798b26	pending	
-method:CFader::SetDefaultSurfaces	method	CFader::SetDefaultSurfaces	include/Gruntz/Fader.h	6	ours			not judged: library object	49e9bb798b26	pending	
-method:CFader::SetDeviceManager	method	CFader::SetDeviceManager	include/Gruntz/Fader.h	6	ours			not judged: library object	49e9bb798b26	pending	
-method:CFader::Wait	method	CFader::Wait	include/Gruntz/Fader.h	2	ours			not judged: library object	49e9bb798b26	pending	
-file:FaderBufferInline.h	file	FaderBufferInline.h	include/Gruntz/FaderBufferInline.h	3	ours				12536aff7b05	pending	
-function:ClearBytes	function	ClearBytes	include/Gruntz/FaderBufferInline.h	7	ours			not judged: no retail address	aa307c921f1e	pending	
-function:ClearSample	function	ClearSample	include/Gruntz/FaderBufferInline.h	2	ours			not judged: no retail address	aa307c921f1e	pending	
-function:CopyBytes	function	CopyBytes	include/Gruntz/FaderBufferInline.h	10	ours			not judged: no retail address	aa307c921f1e	pending	
-file:FaderConfig.h	file	FaderConfig.h	include/Gruntz/FaderConfig.h	9	ours				ff603c4689e9	pending	
-class:CFaderConfig	class	CFaderConfig	include/Gruntz/FaderConfig.h	21	ours			not judged: no destructor or default constructor has a jump	22f625149cab	pending	
-class:CFlatFaderConfig	class	CFlatFaderConfig	include/Gruntz/FaderConfig.h	4	ours			not judged: no destructor or default constructor has a jump	22f625149cab	pending	
-class:CLightFaderConfig	class	CLightFaderConfig	include/Gruntz/FaderConfig.h	6	ours			not judged: no destructor or default constructor has a jump	22f625149cab	pending	
-class:CMeshFaderConfig	class	CMeshFaderConfig	include/Gruntz/FaderConfig.h	4	ours			not judged: no destructor or default constructor has a jump	22f625149cab	pending	
-class:CRadialFaderConfig	class	CRadialFaderConfig	include/Gruntz/FaderConfig.h	4	ours			not judged: no destructor or default constructor has a jump	22f625149cab	pending	
-class:CSineFaderConfig	class	CSineFaderConfig	include/Gruntz/FaderConfig.h	7	ours			not judged: no destructor or default constructor has a jump	22f625149cab	pending	
-field:CFaderConfig::m_kind	field	CFaderConfig::m_kind	include/Gruntz/FaderConfig.h	13	ours				4b39d1686ece	pending	
-field:CFaderConfig::m_sourceSurface	field	CFaderConfig::m_sourceSurface	include/Gruntz/FaderConfig.h	17	ours				4b39d1686ece	pending	
-field:CFaderConfig::m_targetSurface	field	CFaderConfig::m_targetSurface	include/Gruntz/FaderConfig.h	17	ours				4b39d1686ece	pending	
-field:CFlatFaderConfig::m_durationPercent	field	CFlatFaderConfig::m_durationPercent	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	pending	
-field:CFlatFaderConfig::m_splitPercent	field	CFlatFaderConfig::m_splitPercent	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	pending	
-field:CFlatFaderConfig::m_unusedOption	field	CFlatFaderConfig::m_unusedOption	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	pending	
-field:CLightFaderConfig::m_center	field	CLightFaderConfig::m_center	include/Gruntz/FaderConfig.h	6	ours				4b39d1686ece	pending	
-field:CLightFaderConfig::m_clearMode	field	CLightFaderConfig::m_clearMode	include/Gruntz/FaderConfig.h	4	ours				4b39d1686ece	pending	
-field:CLightFaderConfig::m_palette	field	CLightFaderConfig::m_palette	include/Gruntz/FaderConfig.h	1	ours				4b39d1686ece	pending	
-field:CLightFaderConfig::m_shadeTable	field	CLightFaderConfig::m_shadeTable	include/Gruntz/FaderConfig.h	4	ours				4b39d1686ece	pending	
-field:CLightFaderConfig::m_spanCount	field	CLightFaderConfig::m_spanCount	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	pending	
-field:CMeshFaderConfig::m_cols	field	CMeshFaderConfig::m_cols	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	pending	
-field:CMeshFaderConfig::m_flipTarget	field	CMeshFaderConfig::m_flipTarget	include/Gruntz/FaderConfig.h	3	ours				4b39d1686ece	pending	
-field:CMeshFaderConfig::m_primeSource	field	CMeshFaderConfig::m_primeSource	include/Gruntz/FaderConfig.h	1	ours				4b39d1686ece	pending	
-field:CMeshFaderConfig::m_reverseOrder	field	CMeshFaderConfig::m_reverseOrder	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	pending	
-field:CMeshFaderConfig::m_rows	field	CMeshFaderConfig::m_rows	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	pending	
-field:CMeshFaderConfig::m_unusedOption	field	CMeshFaderConfig::m_unusedOption	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	pending	
-field:CRadialFaderConfig::m_palette	field	CRadialFaderConfig::m_palette	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	pending	
-field:CRadialFaderConfig::m_shadeTable	field	CRadialFaderConfig::m_shadeTable	include/Gruntz/FaderConfig.h	3	ours				4b39d1686ece	pending	
-field:CRadialFaderConfig::m_unusedOption	field	CRadialFaderConfig::m_unusedOption	include/Gruntz/FaderConfig.h	1	ours				4b39d1686ece	pending	
-field:CSineFaderConfig::m_clearToBlack	field	CSineFaderConfig::m_clearToBlack	include/Gruntz/FaderConfig.h	5	ours				4b39d1686ece	pending	
-field:CSineFaderConfig::m_intensityPercent	field	CSineFaderConfig::m_intensityPercent	include/Gruntz/FaderConfig.h	5	ours				4b39d1686ece	pending	
-file:FaderConfigKind.h	file	FaderConfigKind.h	include/Gruntz/FaderConfigKind.h	9	ours				500ae9b199b2	pending	
-enum:FaderConfigKind	enum	FaderConfigKind	include/Gruntz/FaderConfigKind.h	1	ours				276fef4a092b	pending	
-enumerator:FaderConfigKind::FADER_CONFIG_FLAT	enumerator	FaderConfigKind::FADER_CONFIG_FLAT	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	pending	
-enumerator:FaderConfigKind::FADER_CONFIG_LIGHT	enumerator	FaderConfigKind::FADER_CONFIG_LIGHT	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	pending	
-enumerator:FaderConfigKind::FADER_CONFIG_MESH	enumerator	FaderConfigKind::FADER_CONFIG_MESH	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	pending	
-enumerator:FaderConfigKind::FADER_CONFIG_RADIAL	enumerator	FaderConfigKind::FADER_CONFIG_RADIAL	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	pending	
-enumerator:FaderConfigKind::FADER_CONFIG_SHAPE	enumerator	FaderConfigKind::FADER_CONFIG_SHAPE	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	pending	
-enumerator:FaderConfigKind::FADER_CONFIG_SINE	enumerator	FaderConfigKind::FADER_CONFIG_SINE	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	pending	
-enumerator:FaderConfigKind::FADER_CONFIG_UNTAGGED	enumerator	FaderConfigKind::FADER_CONFIG_UNTAGGED	include/Gruntz/FaderConfigKind.h	1	ours				9599815f0a7f	pending	
-file:FaderCopyMacros.h	file	FaderCopyMacros.h	include/Gruntz/FaderCopyMacros.h	1	ours				ee0200362e56	pending	
-macro:COPY_PIXEL_OP	macro	COPY_PIXEL_OP	include/Gruntz/FaderCopyMacros.h	0	ours				5a76d8e4e4bf	pending	
-macro:COPY_PIXEL_OP_INNER	macro	COPY_PIXEL_OP_INNER	include/Gruntz/FaderCopyMacros.h	0	ours				5a76d8e4e4bf	pending	
-macro:COPY_STRAIGHT16	macro	COPY_STRAIGHT16	include/Gruntz/FaderCopyMacros.h	0	ours				5a76d8e4e4bf	pending	
-macro:COPY_STRAIGHT24	macro	COPY_STRAIGHT24	include/Gruntz/FaderCopyMacros.h	0	ours				5a76d8e4e4bf	pending	
-macro:COPY_STRAIGHT8	macro	COPY_STRAIGHT8	include/Gruntz/FaderCopyMacros.h	0	ours				5a76d8e4e4bf	pending	
-macro:COPY_WARP16	macro	COPY_WARP16	include/Gruntz/FaderCopyMacros.h	0	ours				5a76d8e4e4bf	pending	
-macro:COPY_WARP24	macro	COPY_WARP24	include/Gruntz/FaderCopyMacros.h	0	ours				5a76d8e4e4bf	pending	
-macro:COPY_WARP8	macro	COPY_WARP8	include/Gruntz/FaderCopyMacros.h	0	ours				5a76d8e4e4bf	pending	
-macro:COPY_WARP_SEGMENTS	macro	COPY_WARP_SEGMENTS	include/Gruntz/FaderCopyMacros.h	2	ours				5a76d8e4e4bf	pending	
-file:FaderKind.h	file	FaderKind.h	include/Gruntz/FaderKind.h	2	ours				dc9d94717ab6	pending	
-enum:FaderKind	enum	FaderKind	include/Gruntz/FaderKind.h	2	ours				5a500ed628d8	pending	
-enumerator:FaderKind::FADERKIND_COUNT	enumerator	FaderKind::FADERKIND_COUNT	include/Gruntz/FaderKind.h	0	ours				c3218736b1c0	pending	
-enumerator:FaderKind::FADERKIND_FLAT	enumerator	FaderKind::FADERKIND_FLAT	include/Gruntz/FaderKind.h	1	ours				c3218736b1c0	pending	
-enumerator:FaderKind::FADERKIND_LIGHT	enumerator	FaderKind::FADERKIND_LIGHT	include/Gruntz/FaderKind.h	3	ours				c3218736b1c0	pending	
-enumerator:FaderKind::FADERKIND_MESH	enumerator	FaderKind::FADERKIND_MESH	include/Gruntz/FaderKind.h	1	ours				c3218736b1c0	pending	
-enumerator:FaderKind::FADERKIND_RADIAL	enumerator	FaderKind::FADERKIND_RADIAL	include/Gruntz/FaderKind.h	1	ours				c3218736b1c0	pending	
-enumerator:FaderKind::FADERKIND_SHAPE	enumerator	FaderKind::FADERKIND_SHAPE	include/Gruntz/FaderKind.h	1	ours				c3218736b1c0	pending	
-enumerator:FaderKind::FADERKIND_SINE	enumerator	FaderKind::FADERKIND_SINE	include/Gruntz/FaderKind.h	4	ours				c3218736b1c0	pending	
-file:FaderLightInline.h	file	FaderLightInline.h	include/Gruntz/FaderLightInline.h	1	ours				09995848bf2d	pending	
-macro:FADER_DISTANCE	macro	FADER_DISTANCE	include/Gruntz/FaderLightInline.h	5	lineage	reassess-sqr-fader-effects			59adaa36ea6a	auto:lineage	
-macro:FADER_SHADE_PIXEL	macro	FADER_SHADE_PIXEL	include/Gruntz/FaderLightInline.h	12	ours				2db845588010	pending	
-file:FaderMgr.h	file	FaderMgr.h	include/Gruntz/FaderMgr.h	4	ours				5b6fc70ffba9	pending	
-class:CFaderMgr	class	CFaderMgr	include/Gruntz/FaderMgr.h	17	string	word in: CFaderMgr::Add (...) - nFaderType is invalid		not judged: no destructor or default constructor has a jump	a9111f99939e	pending	
-field:CFaderMgr::m_active	field	CFaderMgr::m_active	include/Gruntz/FaderMgr.h	3	ours				419c14a97ab9	pending	
-field:CFaderMgr::m_arr	field	CFaderMgr::m_arr	include/Gruntz/FaderMgr.h	8	ours				419c14a97ab9	pending	
-field:CFaderMgr::m_deviceManager	field	CFaderMgr::m_deviceManager	include/Gruntz/FaderMgr.h	7	ours				419c14a97ab9	pending	
-field:CFaderMgr::m_primarySurface	field	CFaderMgr::m_primarySurface	include/Gruntz/FaderMgr.h	7	ours				419c14a97ab9	pending	
-field:CFaderMgr::m_secondarySurface	field	CFaderMgr::m_secondarySurface	include/Gruntz/FaderMgr.h	7	ours				419c14a97ab9	pending	
-field:CFaderMgr::m_traceEnabled	field	CFaderMgr::m_traceEnabled	include/Gruntz/FaderMgr.h	2	ours				419c14a97ab9	pending	
+file:Fader.h	file	Fader.h	include/Gruntz/Fader.h	14	ours				c4cc6003d1b4	keep	holds CFader; proposal: move to include/DDrawMgr with the library
+class:CFader	class	CFader	include/Gruntz/Fader.h	27	ours			not judged: no destructor or default constructor has a jump	5b1c828887c7	keep	inferred: CFaderMgr (quoted by retail) is its manager and CArray<CFader*> its container; no RTTI, the library is compiled without /GR
+field:CFader::m_cache	field	CFader::m_cache	include/Gruntz/Fader.h	6	ours				eb5b35307e86	keep	the shade-table cache every fader builds its ramp in
+field:CFader::m_defaultSource	field	CFader::m_defaultSource	include/Gruntz/Fader.h	2	ours				eb5b35307e86	pending	
+field:CFader::m_defaultTarget	field	CFader::m_defaultTarget	include/Gruntz/Fader.h	2	ours				eb5b35307e86	pending	
+field:CFader::m_deviceManager	field	CFader::m_deviceManager	include/Gruntz/Fader.h	7	ours				eb5b35307e86	keep	holds the CDirectDrawMgr that SetDeviceManager stores
+field:CFader::m_measuredFps	field	CFader::m_measuredFps	include/Gruntz/Fader.h	2	ours				eb5b35307e86	keep	RunFade stores loops over elapsed seconds; nothing reads it
+field:CFader::m_ownsTable	field	CFader::m_ownsTable	include/Gruntz/Fader.h	6	ours				eb5b35307e86	keep	true when the cache built the table, false when the init structure brought it; the destructor tests it
+field:CFader::m_previousFrame	field	CFader::m_previousFrame	include/Gruntz/Fader.h	28	ours				eb5b35307e86	keep	every RenderFrame stores its frame here and reads the last one
+field:CFader::m_shadeTable	field	CFader::m_shadeTable	include/Gruntz/Fader.h	19	ours				eb5b35307e86	pending	
+function:IsPrime	function	IsPrime	include/Gruntz/Fader.h	1	ours			not judged: library object	b413dec28db8	keep	trial division, returns whether n is prime; result b32
+function:ScatterSamples	function	ScatterSamples	include/Gruntz/Fader.h	1	ours			not judged: library object	b413dec28db8	keep	writes start..end-1 in a scattered order by powers of a generator modulo a prime
+method:CFader::BeginFade	method	CFader::BeginFade	include/Gruntz/Fader.h	2	ours			not judged: library object	49e9bb798b26	keep	RunFade calls it before the first frame; CFaderLight copies the target in it
+method:CFader::EndFade	method	CFader::EndFade	include/Gruntz/Fader.h	2	ours			not judged: library object	49e9bb798b26	keep	RunFade calls it after the last frame; CFaderLight releases the copy in it
+method:CFader::GetFrameCount	method	CFader::GetFrameCount	include/Gruntz/Fader.h	2	ours			not judged: no retail address	49e9bb798b26	keep	RunFade reads the number of frames from it; result u32, CFaderMesh converts it as unsigned
+method:CFader::RenderFrame	method	CFader::RenderFrame	include/Gruntz/Fader.h	6	ours			not judged: no retail address	49e9bb798b26	keep	draws one frame; parameter u32: mesh, radial, sine and shape convert or compare it as unsigned
+method:CFader::RunFade	method	CFader::RunFade	include/Gruntz/Fader.h	5	ours			not judged: library object	49e9bb798b26	keep	runs the frames over a duration in ms; last parameter b32 waitVBlank
+method:CFader::RunFadeStepped	method	CFader::RunFadeStepped	include/Gruntz/Fader.h	0	ours			not judged: library object	49e9bb798b26	keep	runs the frames by a fixed step; no caller in retail
+method:CFader::SelectSource	method	CFader::SelectSource	include/Gruntz/Fader.h	6	ours			not judged: no retail address	49e9bb798b26	keep	source of the init structure or the default one; expanded in all six init methods
+method:CFader::SelectTarget	method	CFader::SelectTarget	include/Gruntz/Fader.h	6	ours			not judged: no retail address	49e9bb798b26	keep	target of the init structure or the default one; expanded in all six init methods
+method:CFader::SetDefaultSurfaces	method	CFader::SetDefaultSurfaces	include/Gruntz/Fader.h	6	ours			not judged: library object	49e9bb798b26	keep	stores the two default surfaces
+method:CFader::SetDeviceManager	method	CFader::SetDeviceManager	include/Gruntz/Fader.h	6	ours			not judged: library object	49e9bb798b26	keep	stores the CDirectDrawMgr
+method:CFader::Wait	method	CFader::Wait	include/Gruntz/Fader.h	2	ours			not judged: library object	49e9bb798b26	keep	busy-waits delayMs milliseconds
+file:FaderBufferInline.h	file	FaderBufferInline.h	include/Gruntz/FaderBufferInline.h	3	ours				12536aff7b05	keep	the two byte loops the sine, light and shape faders expand
+function:ClearBytes	function	ClearBytes	include/Gruntz/FaderBufferInline.h	7	ours			not judged: no retail address	aa307c921f1e	keep	count-down loop that stores zero bytes; its compare of count against 0 is in retail at each site
+function:CopyBytes	function	CopyBytes	include/Gruntz/FaderBufferInline.h	10	ours			not judged: no retail address	aa307c921f1e	keep	count-down byte copy loop expanded at 13 sites
+file:FaderConfig.h	file	FaderConfig.h	include/Gruntz/FaderConfig.h	9	ours				ff603c4689e9	rename:FaderInit.h	proposal, file not in this lane: with the classes
+class:CFaderConfig	class	CFaderConfig	include/Gruntz/FaderConfig.h	21	ours			not judged: no destructor or default constructor has a jump	22f625149cab	rename:CFaderInit	proposal, file not in this lane: retail calls the argument pInit and the object an init class with derived classes
+class:CFlatFaderConfig	class	CFlatFaderConfig	include/Gruntz/FaderConfig.h	4	ours			not judged: no destructor or default constructor has a jump	22f625149cab	rename:CFaderFlatInit	proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
+class:CLightFaderConfig	class	CLightFaderConfig	include/Gruntz/FaderConfig.h	6	ours			not judged: no destructor or default constructor has a jump	22f625149cab	rename:CFaderLightInit	proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
+class:CMeshFaderConfig	class	CMeshFaderConfig	include/Gruntz/FaderConfig.h	4	ours			not judged: no destructor or default constructor has a jump	22f625149cab	rename:CFaderMeshInit	proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
+class:CRadialFaderConfig	class	CRadialFaderConfig	include/Gruntz/FaderConfig.h	4	ours			not judged: no destructor or default constructor has a jump	22f625149cab	rename:CFaderRadialInit	proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
+class:CSineFaderConfig	class	CSineFaderConfig	include/Gruntz/FaderConfig.h	7	ours			not judged: no destructor or default constructor has a jump	22f625149cab	rename:CFaderSineInit	proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
+field:CFaderConfig::m_kind	field	CFaderConfig::m_kind	include/Gruntz/FaderConfig.h	13	ours				4b39d1686ece	keep	tag of the derived class, compared by CFaderMgr::Add
+field:CFaderConfig::m_sourceSurface	field	CFaderConfig::m_sourceSurface	include/Gruntz/FaderConfig.h	17	ours				4b39d1686ece	keep	read by SelectSource
+field:CFaderConfig::m_targetSurface	field	CFaderConfig::m_targetSurface	include/Gruntz/FaderConfig.h	17	ours				4b39d1686ece	keep	read by SelectTarget
+field:CFlatFaderConfig::m_durationPercent	field	CFlatFaderConfig::m_durationPercent	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	rename:m_bandPercent	proposal, file not in this lane: as CFaderFlat: a share of the height, not a time
+field:CFlatFaderConfig::m_splitPercent	field	CFlatFaderConfig::m_splitPercent	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	keep	as in CFaderFlat
+field:CFlatFaderConfig::m_unusedOption	field	CFlatFaderConfig::m_unusedOption	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	keep	copied, read by nothing
+field:CLightFaderConfig::m_center	field	CLightFaderConfig::m_center	include/Gruntz/FaderConfig.h	6	ours				4b39d1686ece	keep	centre of the circle
+field:CLightFaderConfig::m_clearMode	field	CLightFaderConfig::m_clearMode	include/Gruntz/FaderConfig.h	4	ours				4b39d1686ece	rename:m_clearToBlack	proposal, file not in this lane: as CFaderLight and the sine structure; Attract.cpp writes it
+field:CLightFaderConfig::m_palette	field	CLightFaderConfig::m_palette	include/Gruntz/FaderConfig.h	1	ours				4b39d1686ece	keep	palette the ramp is built from
+field:CLightFaderConfig::m_shadeTable	field	CLightFaderConfig::m_shadeTable	include/Gruntz/FaderConfig.h	4	ours				4b39d1686ece	keep	ready shade table
+field:CLightFaderConfig::m_spanCount	field	CLightFaderConfig::m_spanCount	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	rename:m_edgeWidth	proposal, file not in this lane: as CFaderLight
+field:CMeshFaderConfig::m_cols	field	CMeshFaderConfig::m_cols	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	keep	columns of the grid
+field:CMeshFaderConfig::m_flipTarget	field	CMeshFaderConfig::m_flipTarget	include/Gruntz/FaderConfig.h	3	ours				4b39d1686ece	keep	surface flipped after each frame
+field:CMeshFaderConfig::m_primeSource	field	CMeshFaderConfig::m_primeSource	include/Gruntz/FaderConfig.h	1	ours				4b39d1686ece	rename:m_backgroundSurface	proposal, file not in this lane: as CFaderMesh
+field:CMeshFaderConfig::m_reverseOrder	field	CMeshFaderConfig::m_reverseOrder	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	rename:m_disperse	proposal, file not in this lane: as CFaderMesh
+field:CMeshFaderConfig::m_rows	field	CMeshFaderConfig::m_rows	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	keep	rows of the grid
+field:CMeshFaderConfig::m_unusedOption	field	CMeshFaderConfig::m_unusedOption	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	keep	copied, read by nothing
+field:CRadialFaderConfig::m_palette	field	CRadialFaderConfig::m_palette	include/Gruntz/FaderConfig.h	2	ours				4b39d1686ece	keep	palette the ramp is built from
+field:CRadialFaderConfig::m_shadeTable	field	CRadialFaderConfig::m_shadeTable	include/Gruntz/FaderConfig.h	3	ours				4b39d1686ece	keep	ready shade table
+field:CRadialFaderConfig::m_unusedOption	field	CRadialFaderConfig::m_unusedOption	include/Gruntz/FaderConfig.h	1	ours				4b39d1686ece	keep	1, read by nothing
+field:CSineFaderConfig::m_clearToBlack	field	CSineFaderConfig::m_clearToBlack	include/Gruntz/FaderConfig.h	5	ours				4b39d1686ece	keep	as in CFaderSine
+field:CSineFaderConfig::m_intensityPercent	field	CSineFaderConfig::m_intensityPercent	include/Gruntz/FaderConfig.h	7	ours				4b39d1686ece	rename:m_bandPercent	proposal, file not in this lane: as CFaderSine; Attract.cpp writes it and its callers pass it on
+file:FaderConfigKind.h	file	FaderConfigKind.h	include/Gruntz/FaderConfigKind.h	9	ours				500ae9b199b2	rename:FaderInitType.h	proposal, file not in this lane: with the enum
+enum:FaderConfigKind	enum	FaderConfigKind	include/Gruntz/FaderConfigKind.h	1	ours				276fef4a092b	rename:FaderInitType	proposal, file not in this lane: tag of the init classes; values are FaderKind plus one, 0 is the untagged base
+enumerator:FaderConfigKind::FADER_CONFIG_FLAT	enumerator	FaderConfigKind::FADER_CONFIG_FLAT	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	rename:FADER_INIT_FLAT	proposal, file not in this lane: with the enum
+enumerator:FaderConfigKind::FADER_CONFIG_LIGHT	enumerator	FaderConfigKind::FADER_CONFIG_LIGHT	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	rename:FADER_INIT_LIGHT	proposal, file not in this lane: with the enum
+enumerator:FaderConfigKind::FADER_CONFIG_MESH	enumerator	FaderConfigKind::FADER_CONFIG_MESH	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	rename:FADER_INIT_MESH	proposal, file not in this lane: with the enum
+enumerator:FaderConfigKind::FADER_CONFIG_RADIAL	enumerator	FaderConfigKind::FADER_CONFIG_RADIAL	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	rename:FADER_INIT_RADIAL	proposal, file not in this lane: with the enum
+enumerator:FaderConfigKind::FADER_CONFIG_SHAPE	enumerator	FaderConfigKind::FADER_CONFIG_SHAPE	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	rename:FADER_INIT_SHAPE	proposal, file not in this lane: with the enum
+enumerator:FaderConfigKind::FADER_CONFIG_SINE	enumerator	FaderConfigKind::FADER_CONFIG_SINE	include/Gruntz/FaderConfigKind.h	2	ours				9599815f0a7f	rename:FADER_INIT_SINE	proposal, file not in this lane: with the enum
+enumerator:FaderConfigKind::FADER_CONFIG_UNTAGGED	enumerator	FaderConfigKind::FADER_CONFIG_UNTAGGED	include/Gruntz/FaderConfigKind.h	1	ours				9599815f0a7f	rename:FADER_INIT_UNTAGGED	proposal, file not in this lane: with the enum
+file:FaderKind.h	file	FaderKind.h	include/Gruntz/FaderKind.h	2	ours				dc9d94717ab6	rename:FaderType.h	proposal, file not in this lane: with the enum
+enum:FaderKind	enum	FaderKind	include/Gruntz/FaderKind.h	2	ours				5a500ed628d8	rename:FaderType	proposal, file not in this lane: retail calls CFaderMgr::Add's argument nFaderType
+enumerator:FaderKind::FADERKIND_COUNT	enumerator	FaderKind::FADERKIND_COUNT	include/Gruntz/FaderKind.h	0	ours				c3218736b1c0	rename:FADER_TYPE_COUNT	proposal, file not in this lane: with the enum
+enumerator:FaderKind::FADERKIND_FLAT	enumerator	FaderKind::FADERKIND_FLAT	include/Gruntz/FaderKind.h	1	ours				c3218736b1c0	rename:FADER_TYPE_FLAT	proposal, file not in this lane: with the enum
+enumerator:FaderKind::FADERKIND_LIGHT	enumerator	FaderKind::FADERKIND_LIGHT	include/Gruntz/FaderKind.h	3	ours				c3218736b1c0	rename:FADER_TYPE_LIGHT	proposal, file not in this lane: with the enum
+enumerator:FaderKind::FADERKIND_MESH	enumerator	FaderKind::FADERKIND_MESH	include/Gruntz/FaderKind.h	1	ours				c3218736b1c0	rename:FADER_TYPE_MESH	proposal, file not in this lane: with the enum
+enumerator:FaderKind::FADERKIND_RADIAL	enumerator	FaderKind::FADERKIND_RADIAL	include/Gruntz/FaderKind.h	1	ours				c3218736b1c0	rename:FADER_TYPE_RADIAL	proposal, file not in this lane: with the enum
+enumerator:FaderKind::FADERKIND_SHAPE	enumerator	FaderKind::FADERKIND_SHAPE	include/Gruntz/FaderKind.h	1	ours				c3218736b1c0	rename:FADER_TYPE_SHAPE	proposal, file not in this lane: with the enum
+enumerator:FaderKind::FADERKIND_SINE	enumerator	FaderKind::FADERKIND_SINE	include/Gruntz/FaderKind.h	4	ours				c3218736b1c0	rename:FADER_TYPE_SINE	proposal, file not in this lane: with the enum
+file:FaderMgr.h	file	FaderMgr.h	include/Gruntz/FaderMgr.h	4	ours				5b6fc70ffba9	keep	holds CFaderMgr; proposal: move to include/DDrawMgr with the library
+class:CFaderMgr	class	CFaderMgr	include/Gruntz/FaderMgr.h	17	string	word in: CFaderMgr::Add (...) - nFaderType is invalid		not judged: no destructor or default constructor has a jump	a9111f99939e	proven	retail quotes CFaderMgr::Add in three messages
+field:CFaderMgr::m_defaultSource	field	CFaderMgr::m_defaultSource	include/Gruntz/FaderMgr.h	7	ours				419c14a97ab9	pending	
+field:CFaderMgr::m_defaultTarget	field	CFaderMgr::m_defaultTarget	include/Gruntz/FaderMgr.h	7	ours				419c14a97ab9	pending	
+field:CFaderMgr::m_deviceManager	field	CFaderMgr::m_deviceManager	include/Gruntz/FaderMgr.h	7	ours				419c14a97ab9	keep	passed to every fader it creates
+field:CFaderMgr::m_faders	field	CFaderMgr::m_faders	include/Gruntz/FaderMgr.h	7	ours				419c14a97ab9	pending	
+field:CFaderMgr::m_initialized	field	CFaderMgr::m_initialized	include/Gruntz/FaderMgr.h	3	ours				419c14a97ab9	pending	
+field:CFaderMgr::m_traceEnabled	field	CFaderMgr::m_traceEnabled	include/Gruntz/FaderMgr.h	2	ours				419c14a97ab9	keep	only its setter and the constructor write it; stands in front of Trace, whose release body is empty
 method:CFaderMgr::Add	method	CFaderMgr::Add	include/Gruntz/FaderMgr.h	5	string	CFaderMgr::Add (...) - nFaderType is invalid		not judged: library object	af0ee4f8f5bc	auto:string	
-method:CFaderMgr::DeleteAll	method	CFaderMgr::DeleteAll	include/Gruntz/FaderMgr.h	1	ours			not judged: library object	85b98823f28b	pending	
-method:CFaderMgr::FreeAll	method	CFaderMgr::FreeAll	include/Gruntz/FaderMgr.h	1	ours			not judged: library object	85b98823f28b	pending	
-method:CFaderMgr::Remove	method	CFaderMgr::Remove	include/Gruntz/FaderMgr.h	5	ours			not judged: library object	85b98823f28b	pending	
-method:CFaderMgr::SetDefaults	method	CFaderMgr::SetDefaults	include/Gruntz/FaderMgr.h	1	ours			not judged: library object	85b98823f28b	pending	
-method:CFaderMgr::SetTraceEnabled	method	CFaderMgr::SetTraceEnabled	include/Gruntz/FaderMgr.h	0	ours			not judged: library object	85b98823f28b	pending	
-method:CFaderMgr::Trace	method	CFaderMgr::Trace	include/Gruntz/FaderMgr.h	19	ours			not judged: library object	85b98823f28b	pending	
-typedef:CFaderArray	typedef	CFaderArray	include/Gruntz/FaderMgr.h	1	ours				e7184e3e9fde	pending	
-file:FaderMode.h	file	FaderMode.h	include/Gruntz/FaderMode.h	2	ours				911fbfc19ee6	pending	
-enum:FaderMode	enum	FaderMode	include/Gruntz/FaderMode.h	0	ours				ae85ddf0a78a	pending	
-enumerator:FaderMode::FADER_COUNT	enumerator	FaderMode::FADER_COUNT	include/Gruntz/FaderMode.h	1	ours				9756b530ab30	pending	
-enumerator:FaderMode::FADER_INVALID	enumerator	FaderMode::FADER_INVALID	include/Gruntz/FaderMode.h	1	ours				9756b530ab30	pending	
-enumerator:FaderMode::FADER_SPLIT_FROM_CENTER	enumerator	FaderMode::FADER_SPLIT_FROM_CENTER	include/Gruntz/FaderMode.h	10	ours				9756b530ab30	pending	
-enumerator:FaderMode::FADER_SWEEP_FORWARD	enumerator	FaderMode::FADER_SWEEP_FORWARD	include/Gruntz/FaderMode.h	17	ours				9756b530ab30	pending	
-enumerator:FaderMode::FADER_SWEEP_REVERSE	enumerator	FaderMode::FADER_SWEEP_REVERSE	include/Gruntz/FaderMode.h	15	ours				9756b530ab30	pending	
+method:CFaderMgr::DeleteAll	method	CFaderMgr::DeleteAll	include/Gruntz/FaderMgr.h	1	ours			not judged: library object	85b98823f28b	keep	deletes every fader and empties the array
+method:CFaderMgr::Remove	method	CFaderMgr::Remove	include/Gruntz/FaderMgr.h	5	ours			not judged: library object	85b98823f28b	keep	finds the fader, takes it out of the array and deletes it
+method:CFaderMgr::SetDefaults	method	CFaderMgr::SetDefaults	include/Gruntz/FaderMgr.h	1	ours			not judged: library object	85b98823f28b	rename:Init	proposal, file not in this lane: inferred: sets the initialized flag and returns true, GruntzMgr.cpp:604 tests it right after new and ends in an error; Term is its pair
+method:CFaderMgr::SetTraceEnabled	method	CFaderMgr::SetTraceEnabled	include/Gruntz/FaderMgr.h	0	ours			not judged: library object	85b98823f28b	keep	no caller in retail; stands directly in front of Trace
+method:CFaderMgr::Term	method	CFaderMgr::Term	include/Gruntz/FaderMgr.h	1	ours			not judged: library object	85b98823f28b	pending	
+method:CFaderMgr::Trace	method	CFaderMgr::Trace	include/Gruntz/FaderMgr.h	19	ours			not judged: library object	85b98823f28b	keep	Add passes its three messages to it; empty in release
+typedef:CFaderArray	typedef	CFaderArray	include/Gruntz/FaderMgr.h	1	ours				e7184e3e9fde	keep	CArray<CFader*, CFader*>
+file:FaderMode.h	file	FaderMode.h	include/Gruntz/FaderMode.h	2	ours				911fbfc19ee6	keep	the shape fader's modes
+enum:FaderMode	enum	FaderMode	include/Gruntz/FaderMode.h	0	ours				ae85ddf0a78a	keep	ShapeFaderConfig::m_mode: which way the roll moves
+enumerator:FaderMode::FADER_COUNT	enumerator	FaderMode::FADER_COUNT	include/Gruntz/FaderMode.h	1	ours				9756b530ab30	keep	one past the last mode; Init refuses modes from it on
+enumerator:FaderMode::FADER_INVALID	enumerator	FaderMode::FADER_INVALID	include/Gruntz/FaderMode.h	1	ours				9756b530ab30	keep	Init refuses modes up to it
+enumerator:FaderMode::FADER_SPLIT_FROM_CENTER	enumerator	FaderMode::FADER_SPLIT_FROM_CENTER	include/Gruntz/FaderMode.h	10	ours				9756b530ab30	keep	draws both directions from the middle column
+enumerator:FaderMode::FADER_SWEEP_FORWARD	enumerator	FaderMode::FADER_SWEEP_FORWARD	include/Gruntz/FaderMode.h	17	ours				9756b530ab30	keep	the roll's column grows with the frame
+enumerator:FaderMode::FADER_SWEEP_REVERSE	enumerator	FaderMode::FADER_SWEEP_REVERSE	include/Gruntz/FaderMode.h	15	ours				9756b530ab30	keep	the roll's column shrinks with the frame
 file:FaderSettings.h	file	FaderSettings.h	include/Gruntz/FaderSettings.h	2	ours				13b9760fe75c	pending	
 global:g_disableFades	global	g_disableFades	include/Gruntz/FaderSettings.h	7	ours				0e57c9e5ed8d	pending	
-file:FaderSubtypes.h	file	FaderSubtypes.h	include/Gruntz/FaderSubtypes.h	7	ours				d76839c377a5	pending	
-class:CFaderFlat	class	CFaderFlat	include/Gruntz/FaderSubtypes.h	9	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	pending	
-class:CFaderLight	class	CFaderLight	include/Gruntz/FaderSubtypes.h	12	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	pending	
-class:CFaderMesh	class	CFaderMesh	include/Gruntz/FaderSubtypes.h	7	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	pending	
-class:CFaderRadial	class	CFaderRadial	include/Gruntz/FaderSubtypes.h	8	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	pending	
-class:CFaderShape	class	CFaderShape	include/Gruntz/FaderSubtypes.h	9	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	pending	
-class:CFaderSine	class	CFaderSine	include/Gruntz/FaderSubtypes.h	9	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	pending	
-field:CFaderFlat::m_dstSurface	field	CFaderFlat::m_dstSurface	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	pending	
-field:CFaderFlat::m_durationPercent	field	CFaderFlat::m_durationPercent	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderFlat::m_rowStates	field	CFaderFlat::m_rowStates	include/Gruntz/FaderSubtypes.h	6	ours				4a7945d4513b	pending	
-field:CFaderFlat::m_splitPercent	field	CFaderFlat::m_splitPercent	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	pending	
-field:CFaderFlat::m_srcSurface	field	CFaderFlat::m_srcSurface	include/Gruntz/FaderSubtypes.h	13	ours				4a7945d4513b	pending	
-field:CFaderFlat::m_unusedOption	field	CFaderFlat::m_unusedOption	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	pending	
-field:CFaderLight::m_center	field	CFaderLight::m_center	include/Gruntz/FaderSubtypes.h	38	ours				4a7945d4513b	pending	
-field:CFaderLight::m_clearMode	field	CFaderLight::m_clearMode	include/Gruntz/FaderSubtypes.h	5	ours				4a7945d4513b	pending	
-field:CFaderLight::m_frameCount	field	CFaderLight::m_frameCount	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	pending	
-field:CFaderLight::m_height	field	CFaderLight::m_height	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	pending	
-field:CFaderLight::m_overlay	field	CFaderLight::m_overlay	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	pending	
-field:CFaderLight::m_palette	field	CFaderLight::m_palette	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderLight::m_restoreBits	field	CFaderLight::m_restoreBits	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
-field:CFaderLight::m_restoreSurface	field	CFaderLight::m_restoreSurface	include/Gruntz/FaderSubtypes.h	11	ours				4a7945d4513b	pending	
-field:CFaderLight::m_spanCount	field	CFaderLight::m_spanCount	include/Gruntz/FaderSubtypes.h	31	ours				4a7945d4513b	pending	
-field:CFaderLight::m_spanEnds	field	CFaderLight::m_spanEnds	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	pending	
-field:CFaderLight::m_spanStarts	field	CFaderLight::m_spanStarts	include/Gruntz/FaderSubtypes.h	7	ours				4a7945d4513b	pending	
-field:CFaderLight::m_targetBits	field	CFaderLight::m_targetBits	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	pending	
-field:CFaderLight::m_targetSurface	field	CFaderLight::m_targetSurface	include/Gruntz/FaderSubtypes.h	20	ours				4a7945d4513b	pending	
-field:CFaderLight::m_width	field	CFaderLight::m_width	include/Gruntz/FaderSubtypes.h	11	ours				4a7945d4513b	pending	
-field:CFaderMesh::m_cols	field	CFaderMesh::m_cols	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderMesh::m_dstSurface	field	CFaderMesh::m_dstSurface	include/Gruntz/FaderSubtypes.h	14	ours				4a7945d4513b	pending	
-field:CFaderMesh::m_flipTarget	field	CFaderMesh::m_flipTarget	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	pending	
-field:CFaderMesh::m_primeSurface	field	CFaderMesh::m_primeSurface	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderMesh::m_reverseOrder	field	CFaderMesh::m_reverseOrder	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderMesh::m_rows	field	CFaderMesh::m_rows	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderMesh::m_sourceSurface	field	CFaderMesh::m_sourceSurface	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
-field:CFaderMesh::m_tiles	field	CFaderMesh::m_tiles	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
-field:CFaderMesh::m_unusedOption	field	CFaderMesh::m_unusedOption	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	pending	
-field:CFaderRadial::m_cells	field	CFaderRadial::m_cells	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	pending	
-field:CFaderRadial::m_centerX	field	CFaderRadial::m_centerX	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
-field:CFaderRadial::m_centerY	field	CFaderRadial::m_centerY	include/Gruntz/FaderSubtypes.h	5	ours				4a7945d4513b	pending	
-field:CFaderRadial::m_dstSurface	field	CFaderRadial::m_dstSurface	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	pending	
-field:CFaderRadial::m_fadeDivisor	field	CFaderRadial::m_fadeDivisor	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderRadial::m_maxRadius	field	CFaderRadial::m_maxRadius	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
-field:CFaderRadial::m_srcSurface	field	CFaderRadial::m_srcSurface	include/Gruntz/FaderSubtypes.h	10	ours				4a7945d4513b	pending	
-field:CFaderRadial::m_unusedOne	field	CFaderRadial::m_unusedOne	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	pending	
-field:CFaderRadial::m_unusedZero	field	CFaderRadial::m_unusedZero	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	pending	
-field:CFaderRadialCell::m_pixel	field	CFaderRadialCell::m_pixel	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	pending	
-field:CFaderRadialCell::m_radius	field	CFaderRadialCell::m_radius	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderRadialCell::m_vx	field	CFaderRadialCell::m_vx	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	pending	
-field:CFaderRadialCell::m_vy	field	CFaderRadialCell::m_vy	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	pending	
-field:CFaderShape::m_dstBase	field	CFaderShape::m_dstBase	include/Gruntz/FaderSubtypes.h	5	ours				4a7945d4513b	pending	
-field:CFaderShape::m_gatherBase	field	CFaderShape::m_gatherBase	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
-field:CFaderShape::m_halfWidth	field	CFaderShape::m_halfWidth	include/Gruntz/FaderSubtypes.h	19	ours				4a7945d4513b	pending	
-field:CFaderShape::m_lineBuf	field	CFaderShape::m_lineBuf	include/Gruntz/FaderSubtypes.h	22	ours				4a7945d4513b	pending	
-field:CFaderShape::m_mode	field	CFaderShape::m_mode	include/Gruntz/FaderSubtypes.h	32	ours				4a7945d4513b	pending	
-field:CFaderShape::m_pad78	field	CFaderShape::m_pad78	include/Gruntz/FaderSubtypes.h	0	ours		address-name		d24dd23d7378	pending	
-field:CFaderShape::m_shadeRamp	field	CFaderShape::m_shadeRamp	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	pending	
-field:CFaderShape::m_sourceHeight	field	CFaderShape::m_sourceHeight	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
-field:CFaderShape::m_sourceRowOffsets	field	CFaderShape::m_sourceRowOffsets	include/Gruntz/FaderSubtypes.h	11	ours				4a7945d4513b	pending	
-field:CFaderShape::m_sourceSurface	field	CFaderShape::m_sourceSurface	include/Gruntz/FaderSubtypes.h	11	ours				4a7945d4513b	pending	
-field:CFaderShape::m_sourceWidth	field	CFaderShape::m_sourceWidth	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderShape::m_straightBase	field	CFaderShape::m_straightBase	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	pending	
-field:CFaderShape::m_stripCopy	field	CFaderShape::m_stripCopy	include/Gruntz/FaderSubtypes.h	16	ours				4a7945d4513b	pending	
-field:CFaderShape::m_targetHeight	field	CFaderShape::m_targetHeight	include/Gruntz/FaderSubtypes.h	13	ours				4a7945d4513b	pending	
-field:CFaderShape::m_targetRowOffsets	field	CFaderShape::m_targetRowOffsets	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	pending	
-field:CFaderShape::m_targetSurface	field	CFaderShape::m_targetSurface	include/Gruntz/FaderSubtypes.h	12	ours				4a7945d4513b	pending	
-field:CFaderShape::m_targetWidth	field	CFaderShape::m_targetWidth	include/Gruntz/FaderSubtypes.h	22	ours				4a7945d4513b	pending	
-field:CFaderShape::m_unusedTail	field	CFaderShape::m_unusedTail	include/Gruntz/FaderSubtypes.h	0	ours				4a7945d4513b	pending	
-field:CFaderShape::m_useLut	field	CFaderShape::m_useLut	include/Gruntz/FaderSubtypes.h	7	ours				4a7945d4513b	pending	
-field:CFaderShape::m_warpHeight	field	CFaderShape::m_warpHeight	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
-field:CFaderShape::m_warpRowOffsets	field	CFaderShape::m_warpRowOffsets	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	pending	
-field:CFaderShape::m_warpSourceSurface	field	CFaderShape::m_warpSourceSurface	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	pending	
-field:CFaderShape::m_warpTable	field	CFaderShape::m_warpTable	include/Gruntz/FaderSubtypes.h	16	ours				4a7945d4513b	pending	
-field:CFaderShape::m_warpWidth	field	CFaderShape::m_warpWidth	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderSine::m_appliedCounts	field	CFaderSine::m_appliedCounts	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
-field:CFaderSine::m_clearToBlack	field	CFaderSine::m_clearToBlack	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
-field:CFaderSine::m_fadeRowCount	field	CFaderSine::m_fadeRowCount	include/Gruntz/FaderSubtypes.h	6	ours				4a7945d4513b	pending	
-field:CFaderSine::m_fractionalCounts	field	CFaderSine::m_fractionalCounts	include/Gruntz/FaderSubtypes.h	5	ours				4a7945d4513b	pending	
-field:CFaderSine::m_height	field	CFaderSine::m_height	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	pending	
-field:CFaderSine::m_intensityPercent	field	CFaderSine::m_intensityPercent	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	pending	
-field:CFaderSine::m_restoreBits	field	CFaderSine::m_restoreBits	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderSine::m_restoreSurface	field	CFaderSine::m_restoreSurface	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	pending	
-field:CFaderSine::m_sampleCursors	field	CFaderSine::m_sampleCursors	include/Gruntz/FaderSubtypes.h	5	ours				4a7945d4513b	pending	
-field:CFaderSine::m_sampleOrder	field	CFaderSine::m_sampleOrder	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
-field:CFaderSine::m_targetBits	field	CFaderSine::m_targetBits	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
-field:CFaderSine::m_targetSurface	field	CFaderSine::m_targetSurface	include/Gruntz/FaderSubtypes.h	12	ours				4a7945d4513b	pending	
-field:CFaderSine::m_width	field	CFaderSine::m_width	include/Gruntz/FaderSubtypes.h	11	ours				4a7945d4513b	pending	
-field:FaderMeshTile::m_endRect	field	FaderMeshTile::m_endRect	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	pending	
-field:FaderMeshTile::m_reserved20	field	FaderMeshTile::m_reserved20	include/Gruntz/FaderSubtypes.h	1	ours		address-name		d24dd23d7378	pending	
-field:FaderMeshTile::m_scale	field	FaderMeshTile::m_scale	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	pending	
-field:FaderMeshTile::m_startRect	field	FaderMeshTile::m_startRect	include/Gruntz/FaderSubtypes.h	11	ours				4a7945d4513b	pending	
-macro:FADER_LIGHT_SPAN_CAPACITY	macro	FADER_LIGHT_SPAN_CAPACITY	include/Gruntz/FaderSubtypes.h	2	ours				bdc205c126a2	pending	
-method:CFaderFlat::ApplyInit	method	CFaderFlat::ApplyInit	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderFlat::FinishFrame	method	CFaderFlat::FinishFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderFlat::GetFrameCount	method	CFaderFlat::GetFrameCount	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderFlat::PrepareFrame	method	CFaderFlat::PrepareFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderFlat::RenderFrame	method	CFaderFlat::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderLight::ApplyInit	method	CFaderLight::ApplyInit	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderLight::BeginFade	method	CFaderLight::BeginFade	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderLight::ComputeSpan	method	CFaderLight::ComputeSpan	include/Gruntz/FaderSubtypes.h	2	ours			not judged: no retail address	0e554ad8121b	pending	
-method:CFaderLight::EndFade	method	CFaderLight::EndFade	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderLight::GetFrameCount	method	CFaderLight::GetFrameCount	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderLight::ReleaseBuffers	method	CFaderLight::ReleaseBuffers	include/Gruntz/FaderSubtypes.h	1	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderLight::Render	method	CFaderLight::Render	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderLight::RenderFrame	method	CFaderLight::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderMesh::ApplyInit	method	CFaderMesh::ApplyInit	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderMesh::GetFrameCount	method	CFaderMesh::GetFrameCount	include/Gruntz/FaderSubtypes.h	1	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderMesh::RenderFrame	method	CFaderMesh::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderRadial::ApplyInit	method	CFaderRadial::ApplyInit	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderRadial::FreeBuffer	method	CFaderRadial::FreeBuffer	include/Gruntz/FaderSubtypes.h	1	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderRadial::GetFrameCount	method	CFaderRadial::GetFrameCount	include/Gruntz/FaderSubtypes.h	0	ours		accessor:m_maxRadius	not judged: library object	a9983235aebd	pending	
-method:CFaderRadial::RenderFrame	method	CFaderRadial::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderShape::ApplyInit	method	CFaderShape::ApplyInit	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderShape::GetFrameCount	method	CFaderShape::GetFrameCount	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderShape::RenderFrame	method	CFaderShape::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderShape::RenderTile	method	CFaderShape::RenderTile	include/Gruntz/FaderSubtypes.h	8	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderShape::RenderWarpTile	method	CFaderShape::RenderWarpTile	include/Gruntz/FaderSubtypes.h	8	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderSine::AccumulateSampleCount	method	CFaderSine::AccumulateSampleCount	include/Gruntz/FaderSubtypes.h	2	ours			not judged: no retail address	0e554ad8121b	pending	
-method:CFaderSine::AdvanceSampleCursor	method	CFaderSine::AdvanceSampleCursor	include/Gruntz/FaderSubtypes.h	2	ours			not judged: no retail address	0e554ad8121b	pending	
-method:CFaderSine::ApplyInit	method	CFaderSine::ApplyInit	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderSine::GetFrameCount	method	CFaderSine::GetFrameCount	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-method:CFaderSine::RenderFrame	method	CFaderSine::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	pending	
-struct:CFaderRadialCell	struct	CFaderRadialCell	include/Gruntz/FaderSubtypes.h	3	ours			not judged: no destructor or default constructor has a jump	65d77ba5bdde	pending	
-struct:FaderMeshTile	struct	FaderMeshTile	include/Gruntz/FaderSubtypes.h	4	ours			not judged: no destructor or default constructor has a jump	65d77ba5bdde	pending	
-typedef:FaderMeshTileArray	typedef	FaderMeshTileArray	include/Gruntz/FaderSubtypes.h	1	ours				30f109ac548a	pending	
+file:FaderSubtypes.h	file	FaderSubtypes.h	include/Gruntz/FaderSubtypes.h	7	ours				d76839c377a5	keep	the six fader classes; proposal: move to include/DDrawMgr with the library
+class:CFaderFlat	class	CFaderFlat	include/Gruntz/FaderSubtypes.h	9	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	keep	inferred: two halves of each row slide in, all even rows one way and odd rows the other; its init structure has the matching tag
+class:CFaderLight	class	CFaderLight	include/Gruntz/FaderSubtypes.h	11	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	keep	inferred: a circle of light opens or closes; its init structure has the matching tag
+class:CFaderMesh	class	CFaderMesh	include/Gruntz/FaderSubtypes.h	7	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	keep	inferred: a grid of tiles flies apart or together; its init structure has the matching tag
+class:CFaderRadial	class	CFaderRadial	include/Gruntz/FaderSubtypes.h	8	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	keep	inferred: pixels stream out from the centre; its init structure has the matching tag
+class:CFaderShape	class	CFaderShape	include/Gruntz/FaderSubtypes.h	9	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	keep	inferred: a roll moves over the screen; its init structure has the matching tag
+class:CFaderSine	class	CFaderSine	include/Gruntz/FaderSubtypes.h	7	ours			not judged: no destructor or default constructor has a jump	ddfef2889c80	keep	inferred: a band of scattered pixels follows a sine; its init structure has the matching tag
+field:CFaderFlat::m_bandPercent	field	CFaderFlat::m_bandPercent	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
+field:CFaderFlat::m_rowStates	field	CFaderFlat::m_rowStates	include/Gruntz/FaderSubtypes.h	6	ours				4a7945d4513b	keep	one int a row, zeroed by Init and read by nothing
+field:CFaderFlat::m_sourceSurface	field	CFaderFlat::m_sourceSurface	include/Gruntz/FaderSubtypes.h	13	ours				4a7945d4513b	pending	
+field:CFaderFlat::m_splitPercent	field	CFaderFlat::m_splitPercent	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	keep	moves the column where the rows part away from the middle
+field:CFaderFlat::m_targetSurface	field	CFaderFlat::m_targetSurface	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	pending	
+field:CFaderFlat::m_unusedOption	field	CFaderFlat::m_unusedOption	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	keep	copied from the init structure, read by nothing
+field:CFaderLight::m_center	field	CFaderLight::m_center	include/Gruntz/FaderSubtypes.h	41	ours				4a7945d4513b	keep	centre of the circle
+field:CFaderLight::m_clearToBlack	field	CFaderLight::m_clearToBlack	include/Gruntz/FaderSubtypes.h	5	ours				4a7945d4513b	pending	
+field:CFaderLight::m_edgeWidth	field	CFaderLight::m_edgeWidth	include/Gruntz/FaderSubtypes.h	31	ours				4a7945d4513b	pending	
+field:CFaderLight::m_frameCount	field	CFaderLight::m_frameCount	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	keep	GetFrameCount stores the distance to the farthest corner
+field:CFaderLight::m_height	field	CFaderLight::m_height	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	keep	target height
+field:CFaderLight::m_palette	field	CFaderLight::m_palette	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	keep	palette the shade ramp is built from
+field:CFaderLight::m_sourceBits	field	CFaderLight::m_sourceBits	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
+field:CFaderLight::m_sourceSurface	field	CFaderLight::m_sourceSurface	include/Gruntz/FaderSubtypes.h	12	ours				4a7945d4513b	pending	
+field:CFaderLight::m_spanEnds	field	CFaderLight::m_spanEnds	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	keep	right end of each row's span that is not yet changed
+field:CFaderLight::m_spanStarts	field	CFaderLight::m_spanStarts	include/Gruntz/FaderSubtypes.h	7	ours				4a7945d4513b	keep	left end of each row's span that is not yet changed
+field:CFaderLight::m_targetBits	field	CFaderLight::m_targetBits	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	keep	locked bits of the target surface
+field:CFaderLight::m_targetCopy	field	CFaderLight::m_targetCopy	include/Gruntz/FaderSubtypes.h	10	ours				4a7945d4513b	pending	
+field:CFaderLight::m_targetSurface	field	CFaderLight::m_targetSurface	include/Gruntz/FaderSubtypes.h	21	ours				4a7945d4513b	keep	one name for the surface drawn on, in all six classes
+field:CFaderLight::m_width	field	CFaderLight::m_width	include/Gruntz/FaderSubtypes.h	13	ours				4a7945d4513b	keep	target width
+field:CFaderMesh::m_backgroundSurface	field	CFaderMesh::m_backgroundSurface	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
+field:CFaderMesh::m_cols	field	CFaderMesh::m_cols	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	keep	columns of the tile grid
+field:CFaderMesh::m_disperse	field	CFaderMesh::m_disperse	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
+field:CFaderMesh::m_flipTarget	field	CFaderMesh::m_flipTarget	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	keep	flipped after each frame
+field:CFaderMesh::m_rows	field	CFaderMesh::m_rows	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	keep	rows of the tile grid
+field:CFaderMesh::m_sourceSurface	field	CFaderMesh::m_sourceSurface	include/Gruntz/FaderSubtypes.h	5	ours				4a7945d4513b	keep	one name for the surface faded to, in all six classes
+field:CFaderMesh::m_targetSurface	field	CFaderMesh::m_targetSurface	include/Gruntz/FaderSubtypes.h	15	ours				4a7945d4513b	pending	
+field:CFaderMesh::m_tiles	field	CFaderMesh::m_tiles	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	keep	one record a tile
+field:CFaderMesh::m_unusedOption	field	CFaderMesh::m_unusedOption	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	keep	copied from the init structure, read by nothing
+field:CFaderRadial::m_cells	field	CFaderRadial::m_cells	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	keep	one cell a source pixel
+field:CFaderRadial::m_centerX	field	CFaderRadial::m_centerX	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	keep	middle column; two ints, a CPoint assigned whole compiles differently
+field:CFaderRadial::m_centerY	field	CFaderRadial::m_centerY	include/Gruntz/FaderSubtypes.h	5	ours				4a7945d4513b	keep	middle row
+field:CFaderRadial::m_fadeDivisor	field	CFaderRadial::m_fadeDivisor	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	keep	half the width; Init and RenderFrame divide the radius by it
+field:CFaderRadial::m_maxRadius	field	CFaderRadial::m_maxRadius	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	keep	largest distance from the centre times 10000, also the frame count
+field:CFaderRadial::m_sourceSurface	field	CFaderRadial::m_sourceSurface	include/Gruntz/FaderSubtypes.h	14	ours				4a7945d4513b	pending	
+field:CFaderRadial::m_targetSurface	field	CFaderRadial::m_targetSurface	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	pending	
+field:CFaderRadial::m_unusedOne	field	CFaderRadial::m_unusedOne	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	keep	the constructor stores 1, nothing reads it
+field:CFaderRadial::m_unusedZero	field	CFaderRadial::m_unusedZero	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	keep	the constructor stores 0, nothing reads it
+field:CFaderRadialCell::m_pixel	field	CFaderRadialCell::m_pixel	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	keep	colour index of the pixel
+field:CFaderRadialCell::m_radius	field	CFaderRadialCell::m_radius	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	keep	distance still to go
+field:CFaderRadialCell::m_vx	field	CFaderRadialCell::m_vx	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	keep	horizontal offset scaled by the fade
+field:CFaderRadialCell::m_vy	field	CFaderRadialCell::m_vy	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	keep	vertical offset scaled by the fade
+field:CFaderShape::m_halfWidth	field	CFaderShape::m_halfWidth	include/Gruntz/FaderSubtypes.h	19	ours				4a7945d4513b	keep	half the width of the roll
+field:CFaderShape::m_lineBuf	field	CFaderShape::m_lineBuf	include/Gruntz/FaderSubtypes.h	44	ours				4a7945d4513b	keep	one line, built here and copied to the target
+field:CFaderShape::m_mode	field	CFaderShape::m_mode	include/Gruntz/FaderSubtypes.h	34	ours				4a7945d4513b	keep	FaderMode
+field:CFaderShape::m_shadeRamp	field	CFaderShape::m_shadeRamp	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	keep	shade of each column of the roll
+field:CFaderShape::m_sourceBits	field	CFaderShape::m_sourceBits	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	pending	
+field:CFaderShape::m_sourceRowOffsets	field	CFaderShape::m_sourceRowOffsets	include/Gruntz/FaderSubtypes.h	11	ours				4a7945d4513b	keep	byte offset of each row of that surface
+field:CFaderShape::m_sourceSize	field	CFaderShape::m_sourceSize	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
+field:CFaderShape::m_sourceSurface	field	CFaderShape::m_sourceSurface	include/Gruntz/FaderSubtypes.h	11	ours				4a7945d4513b	keep	one name for the surface faded to, in all six classes
+field:CFaderShape::m_stripCopy	field	CFaderShape::m_stripCopy	include/Gruntz/FaderSubtypes.h	16	ours				4a7945d4513b	keep	copies the source into the strip behind the roll, or clears the strip
+field:CFaderShape::m_targetBits	field	CFaderShape::m_targetBits	include/Gruntz/FaderSubtypes.h	5	ours				4a7945d4513b	pending	
+field:CFaderShape::m_targetRowOffsets	field	CFaderShape::m_targetRowOffsets	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	keep	byte offset of each row of that surface
+field:CFaderShape::m_targetSize	field	CFaderShape::m_targetSize	include/Gruntz/FaderSubtypes.h	27	ours				4a7945d4513b	pending	
+field:CFaderShape::m_targetSurface	field	CFaderShape::m_targetSurface	include/Gruntz/FaderSubtypes.h	12	ours				4a7945d4513b	keep	one name for the surface drawn on, in all six classes
+field:CFaderShape::m_unusedBuffer	field	CFaderShape::m_unusedBuffer	include/Gruntz/FaderSubtypes.h	0	ours				4a7945d4513b	pending	
+field:CFaderShape::m_unusedTail	field	CFaderShape::m_unusedTail	include/Gruntz/FaderSubtypes.h	0	ours				4a7945d4513b	keep	last word of the 0x494 bytes CFaderMgr::Add allocates, never used
+field:CFaderShape::m_useShadeTable	field	CFaderShape::m_useShadeTable	include/Gruntz/FaderSubtypes.h	7	ours				4a7945d4513b	pending	
+field:CFaderShape::m_warpBits	field	CFaderShape::m_warpBits	include/Gruntz/FaderSubtypes.h	5	ours				4a7945d4513b	pending	
+field:CFaderShape::m_warpRowOffsets	field	CFaderShape::m_warpRowOffsets	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	keep	byte offset of each row of that surface
+field:CFaderShape::m_warpSize	field	CFaderShape::m_warpSize	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	pending	
+field:CFaderShape::m_warpSurface	field	CFaderShape::m_warpSurface	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	pending	
+field:CFaderShape::m_warpTable	field	CFaderShape::m_warpTable	include/Gruntz/FaderSubtypes.h	26	ours				4a7945d4513b	keep	source column of each column of the roll, by acos
+field:CFaderSine::m_appliedCounts	field	CFaderSine::m_appliedCounts	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	keep	samples already drawn in each row
+field:CFaderSine::m_bandPercent	field	CFaderSine::m_bandPercent	include/Gruntz/FaderSubtypes.h	2	ours				4a7945d4513b	pending	
+field:CFaderSine::m_bandRows	field	CFaderSine::m_bandRows	include/Gruntz/FaderSubtypes.h	6	ours				4a7945d4513b	pending	
+field:CFaderSine::m_clearToBlack	field	CFaderSine::m_clearToBlack	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	keep	clears the samples instead of copying the source
+field:CFaderSine::m_fractionalCounts	field	CFaderSine::m_fractionalCounts	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	keep	fractions of samples carried to the next frame
+field:CFaderSine::m_height	field	CFaderSine::m_height	include/Gruntz/FaderSubtypes.h	10	ours				4a7945d4513b	keep	target height
+field:CFaderSine::m_sampleCursors	field	CFaderSine::m_sampleCursors	include/Gruntz/FaderSubtypes.h	9	ours				4a7945d4513b	keep	position of each row in m_sampleOrder
+field:CFaderSine::m_sampleOrder	field	CFaderSine::m_sampleOrder	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	keep	columns in the order ScatterSamples gives
+field:CFaderSine::m_sourceBits	field	CFaderSine::m_sourceBits	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	pending	
+field:CFaderSine::m_sourceSurface	field	CFaderSine::m_sourceSurface	include/Gruntz/FaderSubtypes.h	8	ours				4a7945d4513b	pending	
+field:CFaderSine::m_targetBits	field	CFaderSine::m_targetBits	include/Gruntz/FaderSubtypes.h	4	ours				4a7945d4513b	keep	locked bits of the target surface
+field:CFaderSine::m_targetSurface	field	CFaderSine::m_targetSurface	include/Gruntz/FaderSubtypes.h	12	ours				4a7945d4513b	keep	one name for the surface drawn on, in all six classes
+field:CFaderSine::m_width	field	CFaderSine::m_width	include/Gruntz/FaderSubtypes.h	12	ours				4a7945d4513b	keep	target width
+field:FaderMeshTile::m_endRect	field	FaderMeshTile::m_endRect	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	keep	place at the last frame
+field:FaderMeshTile::m_endTime	field	FaderMeshTile::m_endTime	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	pending	
+field:FaderMeshTile::m_startRect	field	FaderMeshTile::m_startRect	include/Gruntz/FaderSubtypes.h	3	ours				4a7945d4513b	keep	place at frame 0
+field:FaderMeshTile::m_startTime	field	FaderMeshTile::m_startTime	include/Gruntz/FaderSubtypes.h	1	ours				4a7945d4513b	pending	
+macro:FADER_LIGHT_SPAN_CAPACITY	macro	FADER_LIGHT_SPAN_CAPACITY	include/Gruntz/FaderSubtypes.h	2	ours				bdc205c126a2	keep	extent of the two span arrays
+macro:FADER_SINE_CAPACITY	macro	FADER_SINE_CAPACITY	include/Gruntz/FaderSubtypes.h	5	ours				bdc205c126a2	pending	
+method:CFaderFlat::FinishFrame	method	CFaderFlat::FinishFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	empty and uncalled in retail; the marker stays
+method:CFaderFlat::GetFrameCount	method	CFaderFlat::GetFrameCount	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::GetFrameCount
+method:CFaderFlat::Init	method	CFaderFlat::Init	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
+method:CFaderFlat::PrepareFrame	method	CFaderFlat::PrepareFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	empty and uncalled in retail; the marker stays
+method:CFaderFlat::RenderFrame	method	CFaderFlat::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::RenderFrame
+method:CFaderLight::BeginFade	method	CFaderLight::BeginFade	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::BeginFade
+method:CFaderLight::EndFade	method	CFaderLight::EndFade	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::EndFade
+method:CFaderLight::GetFrameCount	method	CFaderLight::GetFrameCount	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::GetFrameCount
+method:CFaderLight::Init	method	CFaderLight::Init	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
+method:CFaderLight::RenderEdgeRow	method	CFaderLight::RenderEdgeRow	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
+method:CFaderLight::RenderFrame	method	CFaderLight::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::RenderFrame
+method:CFaderLight::Term	method	CFaderLight::Term	include/Gruntz/FaderSubtypes.h	1	ours			not judged: library object	0e554ad8121b	pending	
+method:CFaderMesh::GetFrameCount	method	CFaderMesh::GetFrameCount	include/Gruntz/FaderSubtypes.h	1	ours			not judged: library object	0e554ad8121b	keep	override of CFader::GetFrameCount
+method:CFaderMesh::Init	method	CFaderMesh::Init	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
+method:CFaderMesh::RenderFrame	method	CFaderMesh::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::RenderFrame
+method:CFaderRadial::GetFrameCount	method	CFaderRadial::GetFrameCount	include/Gruntz/FaderSubtypes.h	0	ours		accessor:m_maxRadius	not judged: library object	a9983235aebd	keep	override of CFader::GetFrameCount; the fade has one frame for each unit of the largest radius
+method:CFaderRadial::Init	method	CFaderRadial::Init	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
+method:CFaderRadial::RenderFrame	method	CFaderRadial::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::RenderFrame
+method:CFaderRadial::Term	method	CFaderRadial::Term	include/Gruntz/FaderSubtypes.h	1	ours			not judged: library object	0e554ad8121b	pending	
+method:CFaderShape::GetFrameCount	method	CFaderShape::GetFrameCount	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::GetFrameCount
+method:CFaderShape::Init	method	CFaderShape::Init	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
+method:CFaderShape::RenderFrame	method	CFaderShape::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::RenderFrame
+method:CFaderShape::RenderPartialRoll	method	CFaderShape::RenderPartialRoll	include/Gruntz/FaderSubtypes.h	8	ours			not judged: library object	0e554ad8121b	pending	
+method:CFaderShape::RenderRoll	method	CFaderShape::RenderRoll	include/Gruntz/FaderSubtypes.h	8	ours			not judged: library object	0e554ad8121b	pending	
+method:CFaderSine::GetFrameCount	method	CFaderSine::GetFrameCount	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::GetFrameCount
+method:CFaderSine::Init	method	CFaderSine::Init	include/Gruntz/FaderSubtypes.h	2	ours			not judged: library object	0e554ad8121b	pending	
+method:CFaderSine::RenderFrame	method	CFaderSine::RenderFrame	include/Gruntz/FaderSubtypes.h	0	ours			not judged: library object	0e554ad8121b	keep	override of CFader::RenderFrame
+struct:CFaderRadialCell	struct	CFaderRadialCell	include/Gruntz/FaderSubtypes.h	3	ours			not judged: no destructor or default constructor has a jump	65d77ba5bdde	keep	one pixel of the radial fader
+struct:FaderMeshTile	struct	FaderMeshTile	include/Gruntz/FaderSubtypes.h	4	ours			not judged: no destructor or default constructor has a jump	65d77ba5bdde	keep	one tile of the mesh fader; the marker stays
+typedef:FaderMeshTileArray	typedef	FaderMeshTileArray	include/Gruntz/FaderSubtypes.h	1	ours				30f109ac548a	keep	CArray<FaderMeshTile, const FaderMeshTile&>
 file:FileStream.h	file	FileStream.h	include/Gruntz/FileStream.h	111	ours				d43f5c972e0f	todo	goes with FileStream.cpp into CMulti; 143 units include it for one CFile and three dead functions; see proposals
 class:CFileLog	class	CFileLog	include/Gruntz/FileStream.h	4	ours			not judged: no destructor or default constructor has a jump	37dcfc20ab82	todo	no such class is proven: the functions are CMulti's; see proposals
 global:g_gruntzLogFile	global	g_gruntzLogFile	include/Gruntz/FileStream.h	4	ours				962dd2bca3a4	keep	the CFile on c:\gruntz.log
@@ -7597,16 +7578,16 @@ macro:SERIAL_READ_IMAGE_SET	macro	SERIAL_READ_IMAGE_SET	include/Gruntz/SerialWor
 macro:SERIAL_WRITE_ANIMATION	macro	SERIAL_WRITE_ANIMATION	include/Gruntz/SerialWorkerRefMacros.h	30	ours				f4222c301a8c	pending	
 macro:SERIAL_WRITE_FRAME	macro	SERIAL_WRITE_FRAME	include/Gruntz/SerialWorkerRefMacros.h	5	ours				f4222c301a8c	pending	
 macro:SERIAL_WRITE_IMAGE_SET	macro	SERIAL_WRITE_IMAGE_SET	include/Gruntz/SerialWorkerRefMacros.h	4	ours				f4222c301a8c	pending	
-file:ShapeFaderConfig.h	file	ShapeFaderConfig.h	include/Gruntz/ShapeFaderConfig.h	3	ours				e391de287cdb	pending	
-class:CShapeFaderConfig	class	CShapeFaderConfig	include/Gruntz/ShapeFaderConfig.h	4	ours			not judged: no destructor or default constructor has a jump	23d807960b94	pending	
-field:CShapeFaderConfig::m_halfWidth	field	CShapeFaderConfig::m_halfWidth	include/Gruntz/ShapeFaderConfig.h	2	ours				a8cc826623ec	pending	
-field:CShapeFaderConfig::m_mode	field	CShapeFaderConfig::m_mode	include/Gruntz/ShapeFaderConfig.h	4	ours				a8cc826623ec	pending	
-field:CShapeFaderConfig::m_palette	field	CShapeFaderConfig::m_palette	include/Gruntz/ShapeFaderConfig.h	2	ours				a8cc826623ec	pending	
-field:CShapeFaderConfig::m_shadeTable	field	CShapeFaderConfig::m_shadeTable	include/Gruntz/ShapeFaderConfig.h	3	ours				a8cc826623ec	pending	
-field:CShapeFaderConfig::m_shadeTablePath	field	CShapeFaderConfig::m_shadeTablePath	include/Gruntz/ShapeFaderConfig.h	3	ours				a8cc826623ec	pending	
-field:CShapeFaderConfig::m_stripCopy	field	CShapeFaderConfig::m_stripCopy	include/Gruntz/ShapeFaderConfig.h	2	ours				a8cc826623ec	pending	
-field:CShapeFaderConfig::m_useLut	field	CShapeFaderConfig::m_useLut	include/Gruntz/ShapeFaderConfig.h	2	ours				a8cc826623ec	pending	
-field:CShapeFaderConfig::m_warpSourceSurface	field	CShapeFaderConfig::m_warpSourceSurface	include/Gruntz/ShapeFaderConfig.h	3	ours				a8cc826623ec	pending	
+file:ShapeFaderConfig.h	file	ShapeFaderConfig.h	include/Gruntz/ShapeFaderConfig.h	3	ours				e391de287cdb	rename:FaderShapeInit.h	proposal: with the class
+class:CShapeFaderConfig	class	CShapeFaderConfig	include/Gruntz/ShapeFaderConfig.h	4	ours			not judged: no destructor or default constructor has a jump	23d807960b94	rename:CFaderShapeInit	proposal, with its base and five siblings in FaderConfig.h: retail says init class and pInit
+field:CShapeFaderConfig::m_halfWidth	field	CShapeFaderConfig::m_halfWidth	include/Gruntz/ShapeFaderConfig.h	2	ours				a8cc826623ec	keep	half the width of the roll, 50
+field:CShapeFaderConfig::m_mode	field	CShapeFaderConfig::m_mode	include/Gruntz/ShapeFaderConfig.h	4	ours				a8cc826623ec	keep	FaderMode
+field:CShapeFaderConfig::m_palette	field	CShapeFaderConfig::m_palette	include/Gruntz/ShapeFaderConfig.h	2	ours				a8cc826623ec	keep	palette the shade table is built from
+field:CShapeFaderConfig::m_shadeTable	field	CShapeFaderConfig::m_shadeTable	include/Gruntz/ShapeFaderConfig.h	3	ours				a8cc826623ec	keep	ready shade table
+field:CShapeFaderConfig::m_shadeTablePath	field	CShapeFaderConfig::m_shadeTablePath	include/Gruntz/ShapeFaderConfig.h	3	ours				a8cc826623ec	keep	shade table file, tried with access
+field:CShapeFaderConfig::m_stripCopy	field	CShapeFaderConfig::m_stripCopy	include/Gruntz/ShapeFaderConfig.h	2	ours				a8cc826623ec	keep	as in CFaderShape
+field:CShapeFaderConfig::m_useShadeTable	field	CShapeFaderConfig::m_useShadeTable	include/Gruntz/ShapeFaderConfig.h	2	ours				a8cc826623ec	pending	
+field:CShapeFaderConfig::m_warpSurface	field	CShapeFaderConfig::m_warpSurface	include/Gruntz/ShapeFaderConfig.h	3	ours				a8cc826623ec	pending	
 file:SimpleAnimation.h	file	SimpleAnimation.h	include/Gruntz/SimpleAnimation.h	2	ours				6039e1bed627	keep	named for what it declares
 class:CSimpleAnimation	class	CSimpleAnimation	include/Gruntz/SimpleAnimation.h	7	rtti	RTTI class CSimpleAnimation		fits	8e0d8862316d	auto:rtti	
 global:CSimpleAnimation::m_stateMap	global	CSimpleAnimation::m_stateMap	include/Gruntz/SimpleAnimation.h	3	ours				18005b823174	pending	
@@ -9560,15 +9541,15 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours				
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours				d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours				d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	260	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	1871	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	1893	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	94	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	13368	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	13264	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	24	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	448	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1173	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1188	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
-typedef:u8	typedef	u8	include/Ints.h	827	ours				384d2ce2574b	pending	
+typedef:u8	typedef	u8	include/Ints.h	813	ours				384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	99	ours				96f42def7bbf	pending	
 class:CFileMem	class	CFileMem	include/Io/FileMem.h	9	ours			not judged: no destructor or default constructor has a jump	00744439eeba	pending	
 class:CFileMemBase	class	CFileMemBase	include/Io/FileMem.h	336	ours			not judged: no destructor or default constructor has a jump	00744439eeba	pending	
@@ -9694,7 +9675,7 @@ file:MoviePlayerInline.h	file	MoviePlayerInline.h	include/Io/MoviePlayerInline.h
 file:BDefs.h	file	BDefs.h	include/Lith/BDefs.h	172	ours				f70edb6d4dfd	pending	
 macro:LTCLAMP	macro	LTCLAMP	include/Lith/BDefs.h	1	ours				d98233e542cf	pending	
 macro:ROUND	macro	ROUND	include/Lith/BDefs.h	1	lineage	blowfish-authentic-source-layer			8e605e6dbc03	auto:lineage	
-macro:SQR	macro	SQR	include/Lith/BDefs.h	44	ours				d98233e542cf	pending	
+macro:SQR	macro	SQR	include/Lith/BDefs.h	45	ours				d98233e542cf	pending	
 file:Lith/StdAfx.h	file	StdAfx.h	include/Lith/StdAfx.h	4	ours				3f466a8ccecd	pending	
 file:TypedList.h	file	TypedList.h	include/Lith/TypedList.h	174	ours				c66d46775e27	pending	
 class:CLTList	class	CLTList	include/Lith/TypedList.h	5	ours			not judged: no destructor or default constructor has a jump	3b641cb86825	pending	
@@ -11526,8 +11507,8 @@ macro:DATA	macro	DATA	include/rva.h	505	ours				a653078ff8e7	pending
 macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	0	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	711	ours				a653078ff8e7	pending	
-macro:RVA	macro	RVA	include/rva.h	3951	ours				a653078ff8e7	pending	
-macro:RVA_COMPGEN	macro	RVA_COMPGEN	include/rva.h	413	ours				a653078ff8e7	pending	
+macro:RVA	macro	RVA	include/rva.h	3950	ours				a653078ff8e7	pending	
+macro:RVA_COMPGEN	macro	RVA_COMPGEN	include/rva.h	414	ours				a653078ff8e7	pending	
 macro:RVA_DYNINIT	macro	RVA_DYNINIT	include/rva.h	556	ours				a653078ff8e7	pending	
 file:ButeMgr.cpp	file	ButeMgr.cpp	src/ButeMgr/ButeMgr.cpp	1	ours				dc2b80567032	pending	
 global:CastDwordTok@ButeMgr.cpp	global	CastDwordTok	src/ButeMgr/ButeMgr.cpp	1	ours				7dd3ceb1b8ae	pending	
@@ -11607,14 +11588,16 @@ macro:DIRPAL_FILE@DIRPAL.cpp	macro	DIRPAL_FILE	src/DDrawMgr/DIRPAL.cpp	10	ours		
 file:DIRSURF.cpp	file	DIRSURF.cpp	src/DDrawMgr/DIRSURF.cpp	1	string	DIRSURF.CPP			a79698309577	auto:string	
 macro:DIRSURF_FILE@DIRSURF.cpp	macro	DIRSURF_FILE	src/DDrawMgr/DIRSURF.cpp	16	ours				2ce22b826cb8	keep	the __FILE__ text of the retail error reports
 file:DataBuffer.cpp	file	DataBuffer.cpp	src/DDrawMgr/DataBuffer.cpp	1	ours				161f277c375f	keep	names what the unit holds; no string quotes a file name
-file:Fader.cpp	file	Fader.cpp	src/DDrawMgr/Fader.cpp	1	ours				3526c6fbb746	pending	
-file:FaderFlat.cpp	file	FaderFlat.cpp	src/DDrawMgr/FaderFlat.cpp	1	ours				15e2c743f272	pending	
-file:FaderLight.cpp	file	FaderLight.cpp	src/DDrawMgr/FaderLight.cpp	1	ours				21bb5c2c6c14	pending	
-file:FaderMesh.cpp	file	FaderMesh.cpp	src/DDrawMgr/FaderMesh.cpp	1	ours				a0f89348b103	pending	
-file:FaderMgr.cpp	file	FaderMgr.cpp	src/DDrawMgr/FaderMgr.cpp	1	ours				637ea59a9eb7	pending	
-file:FaderRadial.cpp	file	FaderRadial.cpp	src/DDrawMgr/FaderRadial.cpp	1	ours				4139a8104f95	pending	
-file:FaderShape.cpp	file	FaderShape.cpp	src/DDrawMgr/FaderShape.cpp	1	ours				4cea4ba9b880	pending	
-file:FaderSine.cpp	file	FaderSine.cpp	src/DDrawMgr/FaderSine.cpp	1	ours				69a41186fdb6	pending	
+file:Fader.cpp	file	Fader.cpp	src/DDrawMgr/Fader.cpp	1	ours				3526c6fbb746	keep	one retail object, named for its class
+file:FaderFlat.cpp	file	FaderFlat.cpp	src/DDrawMgr/FaderFlat.cpp	1	ours				15e2c743f272	keep	one retail object, named for its class
+file:FaderLight.cpp	file	FaderLight.cpp	src/DDrawMgr/FaderLight.cpp	1	ours				21bb5c2c6c14	keep	one retail object, named for its class
+macro:FADER_DISTANCE@FaderLight.cpp	macro	FADER_DISTANCE	src/DDrawMgr/FaderLight.cpp	5	lineage	reassess-sqr-fader-effects			d25e1fb77715	auto:lineage	
+macro:FADER_SHADE_PIXEL@FaderLight.cpp	macro	FADER_SHADE_PIXEL	src/DDrawMgr/FaderLight.cpp	12	ours				f05ea4fa5efc	pending	
+file:FaderMesh.cpp	file	FaderMesh.cpp	src/DDrawMgr/FaderMesh.cpp	1	ours				a0f89348b103	keep	one retail object, named for its class
+file:FaderMgr.cpp	file	FaderMgr.cpp	src/DDrawMgr/FaderMgr.cpp	1	ours				637ea59a9eb7	keep	one retail object, named for its class
+file:FaderRadial.cpp	file	FaderRadial.cpp	src/DDrawMgr/FaderRadial.cpp	1	ours				4139a8104f95	keep	one retail object, named for its class
+file:FaderShape.cpp	file	FaderShape.cpp	src/DDrawMgr/FaderShape.cpp	1	ours				4cea4ba9b880	keep	one retail object, named for its class
+file:FaderSine.cpp	file	FaderSine.cpp	src/DDrawMgr/FaderSine.cpp	1	ours				69a41186fdb6	keep	one retail object, named for its class
 file:LevelPlane.cpp	file	LevelPlane.cpp	src/DDrawMgr/LevelPlane.cpp	1	ours				5e5ddc8e3139	pending	
 function:ReadPlaneString@LevelPlane.cpp	function	ReadPlaneString	src/DDrawMgr/LevelPlane.cpp	4	ours			not judged: no retail address	2eebef2ce4bb	pending	
 file:ShadeTableCache.cpp	file	ShadeTableCache.cpp	src/DDrawMgr/ShadeTableCache.cpp	1	ours				eb375b6028e1	keep	names what the unit holds; no string quotes a file name
@@ -12033,7 +12016,7 @@ global:g_previewMgr@SaveGameDialogs.cpp	global	g_previewMgr	src/Gruntz/SaveGameD
 global:g_saveDlgSaveGame@SaveGameDialogs.cpp	global	g_saveDlgSaveGame	src/Gruntz/SaveGameDialogs.cpp	3	ours				961b79523eef	pending	
 global:s_previewBmpBytes@SaveGameDialogs.cpp	global	s_previewBmpBytes	src/Gruntz/SaveGameDialogs.cpp	2	ours				961b79523eef	pending	
 file:SaveScreenshot.cpp	file	SaveScreenshot.cpp	src/Gruntz/SaveScreenshot.cpp	1	ours				bf611d726474	todo	one object with SaveFrontBufferShot.cpp, ChainForward.cpp, GlyphStr and Fonts; see proposals
-file:ScatterSamples.cpp	file	ScatterSamples.cpp	src/Gruntz/ScatterSamples.cpp	1	ours				78f24cedd154	pending	
+file:ScatterSamples.cpp	file	ScatterSamples.cpp	src/Gruntz/ScatterSamples.cpp	1	ours				78f24cedd154	keep	one retail object, byte for byte in every Claw and Get Medieval build, directly behind the faders; proposal: move to src/DDrawMgr
 file:SerialObjectFactory.cpp	file	SerialObjectFactory.cpp	src/Gruntz/SerialObjectFactory.cpp	1	ours				86760296b3ca	pending	
 enumerator:SERIAL_SYNC_MARKER_BASE@SerialObjectFactory.cpp	enumerator	SERIAL_SYNC_MARKER_BASE	src/Gruntz/SerialObjectFactory.cpp	2	ours				b8e506635fd2	pending	
 function:SerializeSyncMarker@SerialObjectFactory.cpp	function	SerializeSyncMarker	src/Gruntz/SerialObjectFactory.cpp	0	ours			out	e9ad9cec7cd6	pending	
