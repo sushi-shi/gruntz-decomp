@@ -120,7 +120,7 @@ rva	unit	function	lost_max	cur	cause
 0x067f80	gruntbehavior	?Enter@CGrunt@@QAEHXZ	97.8114	94.3202	edited: StepOnTile takes a point; it stood at 94.32 before this lane and has 97.81 with none of the 38 counts up to 480 nor with 6144 to 6160: not explained
 0x01d440	bootystate	?Init@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z	99.0990	99.0177	the count: header order in GruntzMgr.h
 0x021f20	chatmgr	?DrawCursor@CChatMgr@@QAEHPAUHDC__@@PAUtagRECT@@@Z	100.0000	96.1518	the count: ChatMgr.cpp reads GruntzMgr.h
-0x022810	chatmgr	?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z	96.5885	93.6406	the count: ChatMgr.cpp reads GruntzMgr.h
+0x022810	chatmgr	?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z	97.8180	94.6150	the statements are right (right, left, bottom, top): exact in the tree of c45d4ff12 and, in this one, with 184, 256, 280, 352 or 376 names more, where the whole unit is exact
 0x04b370	grunt	?MoveTo@CGrunt@@QAEHUCoord@@HHHH@Z	99.3428	92.7527	the count: 99.98 at 96, 104, 160, 168, 224, 232, 288 and 296, 92.75 with none; one address stays at every count
 0x062b70	gruntbehavior	?SegmentCrossesRect@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	92.1980	the count: header order in GruntzMgr.h
 0x07f180	gruntindicatorlogic	?Idle@CGruntHealthSprite@@QAEHXZ	100.0000	95.0725	the count: header order in GruntzMgr.h
@@ -138,3 +138,4 @@ rva	unit	function	lost_max	cur	cause
 0x180640	faderlight	?RenderFrame@CFaderLight@@UAEXI@Z	99.4447	99.0807	edited: the row has a value at its declaration; exact at 356 of the first 512 counts (4 to 15, 20 to 31 and more), at none before
 0x06c130	gruntmgr	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z	98.7330	97.9412	the count: exact with 64, 96, 192, 320, 448, 480, 500, 508 or 6600 names more in front, as it was on the tree before c3 landed
 0x025020	compconai	?Init@CCompConAI@@QAEHPAVCGruntzMgr@@HH@Z	98.6517	98.5817	CTimer::Clear() in place of two writes: the four stores stand in the order of retail (78, 80, 7c, 84), and the comparison aligns fewer of them while zero has EBX
+0x0d12b0	play	?LoadScrollSpeedOptions@CPlay@@QAEHXZ	98.7500	98.6250	the range is one expression, GetInt(max) - GetInt(min): the build of January 1999 evaluates the two calls in the other order, and only the names in the calls decide that order; 98.75 with 4, 12, 20, 28, 60 or 92 names more

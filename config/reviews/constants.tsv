@@ -3894,9 +3894,9 @@ call:c:@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#:argument:6/via:UNARY_OPER
 extent:c:Play.cpp@S@CPlay@F@Archive#*$@S@CArchiver#I#i#L#@sequenceName	extent	extent Archive::sequenceName	char[64]	64	1	src/Gruntz/Play.cpp	1		0	e235f9a08550	count/size	text buffer
 extent:c:Play.cpp@S@CPlay@F@DisplayDebugInfo#@fpsText	extent	extent DisplayDebugInfo::fpsText	char[64]	64	1	src/Gruntz/Play.cpp	1		0	41f5fb8c5b66	count/size	text buffer
 extent:c:Play.cpp@S@CPlay@F@DisplayDebugInfo#@line	extent	extent DisplayDebugInfo::line	char[512]	512	1	src/Gruntz/Play.cpp	1		0	803429968104	count/size	text buffer
-extent:c:Play.cpp@S@CPlay@F@DisplayDebugInfo#@text	extent	extent DisplayDebugInfo::text	char[64]	64	1	src/Gruntz/Play.cpp	1		0	340391ba8d35	count/size	text buffer
+extent:c:Play.cpp@S@CPlay@F@DisplayDebugInfo#@text	extent	extent DisplayDebugInfo::text	char[32]	32,64	4	src/Gruntz/Play.cpp	1		0	0df111ea843f	pending	reopened (was count/size; changed: sites) text buffer
 extent:c:Play.cpp@S@CPlay@F@DrawDebugStats#@line	extent	extent DrawDebugStats::line	char[512]	512	1	src/Gruntz/Play.cpp	1		0	fa5fbe49953c	count/size	text buffer
-extent:c:Play.cpp@S@CPlay@F@DrawDebugStats#@text	extent	extent DrawDebugStats::text	char[64]	64	1	src/Gruntz/Play.cpp	1		0	a7685fffec87	count/size	text buffer
+extent:c:Play.cpp@S@CPlay@F@DrawDebugStats#@text	extent	extent DrawDebugStats::text	char[32]	32,64	4	src/Gruntz/Play.cpp	1		0	e3b00b89815b	pending	reopened (was count/size; changed: sites) text buffer
 extent:c:Play.cpp@S@CPlay@F@DrawLevelInfoText#@worldFileName	extent	extent DrawLevelInfoText::worldFileName	char[128]	128	1	src/Gruntz/Play.cpp	1		0	b2c77b862009	count/size	text buffer
 extent:c:Play.cpp@S@CPlay@F@Load#*$@S@CArchiver#@text	extent	extent Load::text	char[512]	512	1	src/Gruntz/Play.cpp	1		0	1a35520c60fa	count/size	text buffer
 extent:c:Play.cpp@S@CPlay@F@LoadTriggers#@replacementTiles	extent	extent LoadTriggers::replacementTiles	i32[9]	9	1	src/Gruntz/Play.cpp	1		0	ff0868f15f8b	count/size	renamed from extent BuildRockAndCoveredPowerupLogics::replacementTiles. text buffer
@@ -3914,6 +3914,7 @@ index:c:Play.cpp@S@CPlay@F@LoadTriggers#@replacementTiles	index	index LoadTrigge
 index:c:Play.cpp@S@CPlay@F@RandomizePlayerAssignments#@permutedPlayerFlags	index	index RandomizePlayerAssignments::permutedPlayerFlags		0,1,2,3	4	src/Gruntz/Play.cpp	1		0	72607d56bad7	keep	one element per player
 index:c:Play.cpp@S@CPlay@F@RandomizePlayerAssignments#@playerPermutation	index	index RandomizePlayerAssignments::playerPermutation		0,1,2,3	8	src/Gruntz/Play.cpp	1		0	fd715faeb825	keep	one element per player
 initializer:c:Play.cpp@S@CPlay@F@OnLButtonDown#s#I#I#@tileExtents	initializer	initializer OnLButtonDown::tileExtents	RECT	0	4	src/Gruntz/Play.cpp	1		0	b177fefb2ad1	keep	an empty rectangle
+nodest:Play.cpp:AddObjects():existing-symbol	nodest	AddObjects(): existing-symbol		0	1	src/Gruntz/Play.cpp	1		0	14c46c20ad56	auto:proven-replacement	
 nodest:Play.cpp:AddObjects():trivial-function-literal	nodest	AddObjects(): trivial-function-literal		0	1	src/Gruntz/Play.cpp	1		0	79870744694d	keep	initial or empty value
 nodest:Play.cpp:DisplayDebugInfo():trivial-function-literal	nodest	DisplayDebugInfo(): trivial-function-literal		0	1	src/Gruntz/Play.cpp	1		0	e5fdecc8cb3d	keep	initial or empty value
 nodest:Play.cpp:DrawDebugStats():trivial-function-literal	nodest	DrawDebugStats(): trivial-function-literal		0	2	src/Gruntz/Play.cpp	1		0	1273c38af9c6	keep	initial or empty value
@@ -4215,7 +4216,6 @@ operand(<):c:SaveMgr.cpp@S@CSaveMgr@F@GetSlot#I#@index	operand(<)	operand(<) Get
 return:c:@S@CSaveMgr@F@ComputeLevelChecksum#*$@S@SaveSlot#	return	return CSaveMgr::ComputeLevelChecksum(SaveSlot *)	i32	0	1	src/Gruntz/SaveMgr.cpp	1		0	f0200598e7c7	keep	no slot adds nothing to the sum
 return:c:@S@CSaveMgr@F@Decode#*v#	return	return CSaveMgr::Decode(void *)	i32	0	1	src/Gruntz/SaveMgr.cpp	1		0	63bde6e5c45c	keep	no slot adds nothing to the sum
 return:c:@S@CSaveMgr@F@Encode#*v#	return	return CSaveMgr::Encode(void *)	i32	0	1	src/Gruntz/SaveMgr.cpp	1		0	313ee4bd82e5	keep	no slot adds nothing to the sum
-return:c:@S@CSaveMgr@F@SlotCheatsUsed#*$@S@SaveSlot#/via:!=[1]	return	return CSaveMgr::SlotCheatsUsed(SaveSlot *) via !=[1]	b32	0	1	src/Gruntz/SaveMgr.cpp	1		0	00ac1fe1ae67	pending	
 value:c:@S@SaveSlot@FI@m_count	value	value SaveSlot::m_count	i32	0	2	src/Gruntz/SaveMgr.cpp	1		0	72109fb91a27	keep	a count
 value:c:SaveMgr.cpp@S@CSaveMgr@F@Clear#@i	value	value Clear::i	i32	0	1	src/Gruntz/SaveMgr.cpp	1		0	dd7f47237fcf	auto:loop-counter	
 value:c:SaveMgr.cpp@S@CSaveMgr@F@Decode#*v#@i	value	value Decode::i	i32	0	1	src/Gruntz/SaveMgr.cpp	1		0	4ea09dc5b8de	auto:loop-counter	
