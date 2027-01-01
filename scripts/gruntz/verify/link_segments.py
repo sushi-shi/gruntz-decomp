@@ -679,50 +679,67 @@ def adopt(rt: int, ct: int, retail: Side, cand: Side, how: str,
     return ritem
 
 
+def filled_slots(side: Side, table_rva: int, table_end: int
+                 ) -> dict[int, int]:
+    """{slot index: function rva} of a startup table, thunks resolved."""
+    raw = side.pe.read(table_rva, table_end - table_rva) or b""
+    out = {}
+    for slot in range(len(raw) // 4):
+        value = struct.unpack_from("<I", raw, 4 * slot)[0]
+        if value:
+            rva = value - side.pe.image_base
+            out[slot] = side.thunks.get(rva, rva)
+    return out
+
+
 def startup_slots(retail: Side, cand: Side, layout: Layout,
-                  first_slot: dict[str, int], table_rva: int,
-                  table_end: int) -> list[Item]:
+                  first_slot: dict[str, int], r_table: tuple[int, int],
+                  c_table: tuple[int, int]) -> list[Item]:
     """Pair the `$E` helpers behind corresponding startup-table slots.
 
-    `first_slot` is each unit's first slot index in retail's table (the
-    `xcu:` evidence of link_order.tsv); the unit's retail run ends where the
-    next unit's starts. The candidate's slots are its `.CRT$XCU` relocations
-    in order. Both runs are walked in step; a slot pair is kept when the
-    helpers' bytes, and everything they reference in turn, agree."""
+    Where both tables fill the same slots, every object has the same number
+    of initialisers at the same place and its slots of retail's are its own
+    numbers. Otherwise `first_slot` is each unit's first slot index in
+    retail's table (the `xcu:` evidence of link_order.tsv) and the unit's
+    retail run ends where the next unit's starts. Inside the run a slot is
+    first held against the one in its place and then, in order, against the
+    ones left over: two initialisers can stand in another order. A slot pair
+    is kept when the helpers' bytes, and everything they reference in turn,
+    agree."""
+    ours, theirs = filled_slots(retail, *r_table), filled_slots(cand, *c_table)
+    same = ours.keys() == theirs.keys()
     bounds = sorted(set(first_slot.values()))
     out = []
     for member in layout.chosen.values():
-        first = first_slot.get(member.unit)
-        if first is None or ":" in member.label:
-            continue
-        k = bisect.bisect_right(bounds, first)
-        end = bounds[k] if k < len(bounds) else (table_end - table_rva) // 4
-        run = []
-        for slot in range(first, end):
-            raw = retail.pe.read(table_rva + 4 * slot, 4)
-            if raw and raw != bytes(4):
-                rt = struct.unpack("<I", raw)[0] - retail.pe.image_base
-                run.append(retail.thunks.get(rt, rt))
-        cursor = 0
+        own = []
         for sec in member.obj.section_table:
             base = member.placed.get(sec["index"])
-            if sec["name"] != ".CRT$XCU" or base is None:
+            if sec["name"] == ".CRT$XCU" and base is not None:
+                own += [(base + site - c_table[0]) // 4
+                        for site, _idx, typ in member.relocs(sec["index"])
+                        if typ == REL_DIR32]
+        own = [slot for slot in own if slot in theirs]
+        if same:
+            run = own
+        elif ":" not in member.label and member.unit in first_slot:
+            first = first_slot[member.unit]
+            k = bisect.bisect_right(bounds, first)
+            run = [slot for slot in sorted(ours)
+                   if first <= slot < (bounds[k] if k < len(bounds)
+                                       else 1 + max(ours))]
+        else:
+            continue
+        left = list(zip(own, run)) + [(c, r) for c in own for r in run]
+        done: set[tuple[str, int]] = set()
+        for c, r in left:
+            if ("c", c) in done or ("r", r) in done \
+                    or not agrees(ours[r], theirs[c], retail, cand):
                 continue
-            for site, _idx, typ in member.relocs(sec["index"]):
-                raw = cand.pe.read(base + site, 4)
-                if typ != REL_DIR32 or not raw:
-                    continue
-                ct = struct.unpack("<I", raw)[0] - cand.pe.image_base
-                ct = cand.thunks.get(ct, ct)
-                for j in range(cursor, len(run)):
-                    if not agrees(run[j], ct, retail, cand):
-                        continue
-                    new = adopt(run[j], ct, retail, cand, "startup slot",
-                                proven=False)
-                    if new is not None:
-                        out.append(new)
-                        cursor = j + 1
-                        break
+            new = adopt(ours[r], theirs[c], retail, cand, "startup slot",
+                        proven=False)
+            if new is not None:
+                out.append(new)
+                done |= {("c", c), ("r", r)}
     return out
 
 
@@ -823,6 +840,37 @@ def by_section(retail: Side, cand: Side) -> list[Item]:
     return out
 
 
+def by_neighbour(retail: Side, cand: Side) -> list[Item]:
+    """What the census of retail does not know and no reference leads to - a
+    library routine nobody calls, a table behind a string - stands beside
+    the same neighbour as in our image. An unpaired candidate item is laid at
+    its distance from the paired one before or behind it and kept when the
+    bytes, and everything they name, agree. Bytes that could be padding prove
+    nothing."""
+    out = []
+    for seg, rows in cand.segments.items():
+        for k, item in enumerate(rows):
+            if item.pair is not None or item.kind in SPECIAL or not item.size:
+                continue
+            if seg != ".bss" and not (cand.pe.read(item.rva, item.size)
+                                      or b"").strip(b"\0\xcc\x90"):
+                continue
+            for near in (rows[k - 1] if k else None,
+                         rows[k + 1] if k + 1 < len(rows) else None):
+                if near is None or near.pair is None \
+                        or near.verdict != "equal" or near.kind in SPECIAL:
+                    continue
+                rt = near.pair.rva + item.rva - near.rva
+                if not agrees(rt, item.rva, retail, cand):
+                    continue
+                new = adopt(rt, item.rva, retail, cand, "neighbour",
+                            proven=False)
+                if new is not None:
+                    out.append(new)
+                    break
+    return out
+
+
 def propagate(seeds: list[Item], retail: Side, cand: Side) -> None:
     """From every byte-equal pair, pair what its masked fields point at, and
     the siblings of each new pair's section, to a fixed point."""
@@ -901,6 +949,45 @@ def fold_unreferenced(retail: Side) -> tuple[int, int]:
                 continue
             gone.add(id(item))
             size += item.foot
+    if gone:
+        retail.drop(gone)
+    return len(gone), size
+
+
+def fold_room(retail: Side, cand: Side) -> tuple[int, int]:
+    """Retail rows behind a paired item that fill exactly the room our image
+    has behind its partner, with the same bytes: the end of an array that code
+    compares a pointer with, an address in front of an array that starts at
+    index one, a static object whose symbol the compiler dropped because
+    nothing reads it. Our object cannot name them, and nothing differs. A
+    named row is taken in zero-filled storage only. Returns (rows, bytes)."""
+    gone, size = set(), 0
+    for seg in LAID:
+        rows = retail.segments.get(seg, [])
+        for k, item in enumerate(rows):
+            if item.pair is None or item.kind in SPECIAL:
+                continue
+            room, inner = item.pair.foot - item.foot, []
+            for row in rows[k + 1:]:
+                if room <= 0 or row.pair is not None or row.kind in SPECIAL \
+                        or (row.keys and seg != ".bss"):
+                    break
+                inner.append(row)
+                room -= row.foot
+            if room or not inner:
+                continue
+            if seg != ".bss":
+                got = _fields(item.rva + item.foot, dataclasses.replace(
+                    item.pair, rva=item.pair.rva + item.foot,
+                    offset=item.pair.offset + item.foot),
+                    item.pair.foot - item.foot, retail, cand)
+                if got is None:
+                    continue
+                rb, cb, rs, cs, rel = got
+                if rs != cs or compare_bytes(rb, cb, set(rs) | set(rel)) >= 0:
+                    continue
+            gone.update(id(row) for row in inner)
+            size += sum(row.foot for row in inner)
     if gone:
         retail.drop(gone)
     return len(gone), size
@@ -1498,6 +1585,7 @@ class Comparison:
     classes: dict[str, str] = field(default_factory=dict)
     absorbed: int = 0
     folded: tuple[int, int] = (0, 0)
+    room: tuple[int, int] = (0, 0)
     stale: list[str] = field(default_factory=list)
     thunks: ThunkStats | None = None
     units: UnitOrder | None = None
@@ -1657,9 +1745,10 @@ def compare(retail: Side, cand: Side, layout: Layout, first_slot=None,
              if i.kind not in SPECIAL]
     for item in seeds:
         judge(item, retail, cand)
-    if first_slot and r_data and r_data[0].kind == "tables":
-        seeds += startup_slots(retail, cand, layout, first_slot,
-                               r_data[0].rva, r_data[0].rva + r_data[0].foot)
+    if c_tables is not None and r_data and r_data[0].kind == "tables":
+        seeds += startup_slots(
+            retail, cand, layout, first_slot or {},
+            *((i.rva, i.rva + i.foot) for i in (r_data[0], c_tables)))
     propagate(seeds, retail, cand)
     retail.relay()
     for item in pair_items(retail.items, cand.items):
@@ -1675,6 +1764,8 @@ def compare(retail: Side, cand: Side, layout: Layout, first_slot=None,
         # known only once that routine has its pair
         propagate(import_stubs(retail, cand), retail, cand)
         retail.relay()
+        propagate(by_neighbour(retail, cand), retail, cand)
+        retail.relay()
         taken = absorb(retail, cand)
         comp.absorbed += taken
         retail.relay()
@@ -1683,6 +1774,8 @@ def compare(retail: Side, cand: Side, layout: Layout, first_slot=None,
                 and i.kind not in SPECIAL):
             break
     comp.folded = fold_unreferenced(retail)
+    retail.relay()
+    comp.room = fold_room(retail, cand)
     retail.relay()
     set_fill(retail, cand)
     for item in retail.items:
@@ -2110,6 +2203,9 @@ def report(comp: Comparison, top: int = 10) -> list[str]:
         out.append(f"{comp.folded[0]:,} unnamed retail data rows "
                    f"({comp.folded[1]:,} B) that no relocation points into "
                    f"count as padding after the item before them")
+    if comp.room[0]:
+        out.append(f"{comp.room[0]:,} retail data rows ({comp.room[1]:,} B) "
+                   f"are the room our image has behind the same item")
     conflicts = [i for i in comp.retail.items
                  if i.note.startswith("claim conflict")]
     if conflicts:
@@ -2269,7 +2365,13 @@ def main(argv=None) -> int:
     ap.add_argument("--exact", action="store_true",
                     help="the image of `gruntz link --exact`, whose objects "
                          "were told config/exact/link-marks.tsv")
+    ap.add_argument("--things", nargs="?", const="order,size,other",
+                    metavar="CAUSES",
+                    help="list what the distance table counts thing by thing; "
+                         "CAUSES of unmatched,order,size,other (default: all "
+                         "but unmatched)")
     a = ap.parse_args(argv)
+    causes = tuple(c for c in (a.things or "").split(",") if c)
     exe = a.exe or BUILD / f"exe/GRUNTZ.{'exact' if a.exact else 'candidate'}.EXE"
     if not exe.is_file() or not exe.with_suffix(".map").is_file():
         print(f"link-segments: no candidate image and map at {exe} - run "
@@ -2286,8 +2388,11 @@ def main(argv=None) -> int:
     print("\n".join(report(comp, a.top)))
     print()
     print("\n".join(link_distance.report(comp, told)))
+    if causes:
+        print()
+        print("\n".join(link_distance.listing(comp, causes)))
     if a.tsv:
-        made = write_tsv(comp, a.tsv)
+        made = write_tsv(comp, a.tsv) + [link_distance.write_tsv(comp, a.tsv)]
         print(f"\nwrote {len(made)} tables to {a.tsv}/: "
               + ", ".join(p.name for p in made))
     return 0

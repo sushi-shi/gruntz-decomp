@@ -25,6 +25,7 @@ gruntz link                                     # first: the table is made from 
 gruntz exact marks --write                      # the table made again
 gruntz link --exact                             # the told link
 gruntz verify link-tier --segments --exact      # how far its image is from retail
+gruntz verify link-tier --segments --exact --things   # and what is left, thing by thing
 gruntz exact marks                              # every row right, needed, none missing? rc 1 if not
 gruntz exact marks --source                     # what no row can say: work for the source
 gruntz link --exact --kinds thunk               # only these kinds of rows (thunk, bss, order)
@@ -142,7 +143,8 @@ Both segment reports end with the same table
   partner wherever the two stand, its addresses by what they name. This is
   what is left to do: bytes of functions that do not match (`unmatched`),
   things out of retail's order (`order`, with their padding), padding of
-  another length (`size`) and things only one image has (`other`).
+  another length (`size`) and things only one image has (`other`). `--things`
+  lists them.
 
 `.bss` has no bytes in the file; its row counts storage. `.reloc`, `.idata`,
 `.rsrc` and the headers follow from the rest once their entries are the same.

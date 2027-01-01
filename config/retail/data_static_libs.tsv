@@ -218,23 +218,16 @@ rva	size	name	unit	note
 0x215de0	0x18	?classCObArray@CObArray@@2UCRuntimeClass@@A	library_data	NAFXCW array_o.obj CRuntimeClass record; exact archive relocation witnesses
 0x215e10	0x18	?classCObList@CObList@@2UCRuntimeClass@@A	library_data	NAFXCW list_o.obj CRuntimeClass record; exact archive relocation witnesses
 0x215e40	0x18	?classCStringList@CStringList@@2UCRuntimeClass@@A	library_data	NAFXCW list_s.obj CRuntimeClass record; exact archive relocation witnesses
-0x216100	0x4	??_7CrtDataPtr_216100@@6B@		CRT/zlib .data fn-ptr slot (first=__fpmath)
-0x216104	0x4	??_7CrtDataPtr_216104@@6B@		CRT thread .data table (stamped by GetCurrentThreadId/TlsSetValue; slot=ret-stub 0x51f510)
-0x216108	0x4	??_7CrtDataPtr_216108@@6B@		CRT thread .data table (stamped by __endthreadex; slot=ret-stub 0x51f510)
-0x216120	0x4	??_7CrtDataPtr_216120@@6B@		CRT/zlib .data fn-ptr slot (first=__exit)
-0x216450	0x4	??_7CrtDataPtr_216450@@6B@		CRT/zlib .data fn-ptr slot (first=__CxxUnhandledExceptionFilter)
-0x216464	0x4	??_7CrtDataPtr_216464@@6B@		CRT SEH funclet table (slot 0x524df0 uses __except_handler3)
-0x216528	0x4	??_7CrtDataPtr_216528@@6B@		CRT/zlib .data fn-ptr slot (first=__fptrap)
-0x21652c	0x4	??_7CrtDataPtr_21652c@@6B@		CRT/zlib .data fn-ptr slot (first=__fptrap)
-0x216530	0x4	??_7CrtDataPtr_216530@@6B@		CRT/zlib .data fn-ptr slot (first=__fptrap)
-0x216534	0x4	??_7CrtDataPtr_216534@@6B@		CRT/zlib .data fn-ptr slot (first=__fptrap)
-0x216538	0x4	??_7CrtDataPtr_216538@@6B@		CRT/zlib .data fn-ptr slot (first=__fptrap)
-0x21653c	0x4	??_7CrtDataPtr_21653c@@6B@		CRT/zlib .data fn-ptr slot (first=__fptrap)
-0x216558	0x4	??_7CrtDataPtr_216558@@6B@		CRT locale table (stamped by __setlocale_set_cat; slot in __expandlocale 0x5273f0)
+0x216100	0x4	__FPinit		LIBCMT fpinit.obj: pointer to __fpmath
+0x216104	0x4	__FPmtinit		LIBCMT fpinit.obj: pointer to a routine that only returns
+0x216108	0x4	__FPmtterm		LIBCMT fpinit.obj: pointer to a routine that only returns
+0x216120	0x4	__aexit_rtn		LIBCMT wincrt0.obj: pointer to __exit
+0x216464	0x4	?__pInconsistency@@3P6AXXZA		LIBCMT hooks.obj
+0x216528	0x18	__cfltcvt_tab		LIBCMT cmiscdat.obj: six pointers to __fptrap
 0x21ac88	0x4	?x_maxbit@ios@@0JA	library_data	iostream ios::bitalloc bit pool head (LIBCIMT _ios.obj .data +0; retail init 0x8000)
 0x21ac8c	0x4	?x_curindex@ios@@0HA	library_data	iostream ios::xalloc index (LIBCIMT _ios.obj .data +4; retail init -1)
 0x2256a0	0x18	?classCStringArray@CStringArray@@2UCRuntimeClass@@A	library_data	NAFXCW array_s.obj CRuntimeClass record; exact archive relocation witnesses
-0x2257fe	0x100	??_7CrtDataPtr_2257fe@@6B@		CRT/zlib .data fn-ptr slot (first=sub_18e514)
+0x2257fe	0x102	dispatch_table		LIBCMT adj_fdiv.obj: jump table of the FDIV workaround
 0x2bf3c8	0x18	?x_lockc@ios@@0U_CRT_CRITICAL_SECTION@@A	library_data	iostream class lock (LIBCIMT _ios.obj .bss +0; pushed to mtlock/mtunlock by ios::xalloc/bitalloc/ctor/dtor)
 0x2bf3e0	0x20	?x_statebuf@ios@@0PAJA	library_data	iostream ios::x_statebuf[8] (LIBCIMT _ios.obj .bss +0x18)
 0x2bf400	0x4	?fLockcInit@ios@@0HA	library_data	iostream x_lockc init refcount (LIBCIMT _ios.obj .bss +0x38; inc/test in every ios ctor at 0x169c42) - supersedes the phantom g_helperRefCount claim

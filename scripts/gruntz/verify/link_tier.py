@@ -311,15 +311,21 @@ def main(argv=None) -> int:
                     help="with --segments: also write the detailed rows to DIR")
     ap.add_argument("--top", type=int, metavar="N",
                     help="with --segments: rows per list (default 10)")
+    ap.add_argument("--things", nargs="?", const="order,size,other",
+                    metavar="CAUSES",
+                    help="with --segments: list what its last table counts "
+                         "thing by thing; CAUSES of unmatched,order,size,other "
+                         "(default: all but unmatched)")
     a = ap.parse_args(argv)
     if a.segments:
         from gruntz.verify import link_segments
         return link_segments.main(
             (["--tsv", a.tsv] if a.tsv else [])
             + (["--top", str(a.top)] if a.top else [])
+            + (["--things", a.things] if a.things else [])
             + (["--exact"] if a.exact else []))
-    if a.tsv or a.top or a.exact:
-        ap.error("--tsv, --top and --exact belong to --segments")
+    if a.tsv or a.top or a.exact or a.things:
+        ap.error("--tsv, --top, --exact and --things belong to --segments")
     if a.census:
         print(f"{'section':<10} {'retail':>10} {'candidate':>10} {'delta':>9}")
         for n, r, c in census():

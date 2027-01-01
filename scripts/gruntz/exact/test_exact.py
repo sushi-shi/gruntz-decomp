@@ -489,6 +489,19 @@ class Distance(unittest.TestCase):
         last = link_distance.report(comp, "with 3 rows told")
         self.assertIn("with 3 rows told: byte for byte", last[-2])
 
+    def test_the_listing_holds_every_row_of_the_table(self):
+        from gruntz.verify import link_distance
+        comp = compared()
+        for row in link_distance.measure(comp):
+            if row.segment != "headers":
+                self.assertEqual(
+                    sum(t.size for t in link_distance.things(
+                        comp, row.segment)), sum(row.thing.values()))
+        lines = link_distance.listing(comp, ("order", "size", "other"))
+        self.assertEqual(len(lines) - 2, sum(
+            t.cause != "unmatched" for seg in link_segments.SEGMENTS
+            for t in link_distance.things(comp, seg)))
+
 
 if __name__ == "__main__":
     unittest.main()

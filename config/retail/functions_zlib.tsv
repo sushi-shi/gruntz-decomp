@@ -36,6 +36,7 @@ rva	name	unit	size
 0x188250	_inflate_blocks_free	infblock	0x37
 0x188290	_inflate_set_dictionary	infblock	0x31
 0x1882d0	_adler32	adler32	0x128
+0x188400	_zlibVersion	zutil	0x6
 0x188410	_zcalloc	zutil	0x13
 0x188430	_zcfree	zutil	0xe
 0x188440	__tr_init	trees	0x74

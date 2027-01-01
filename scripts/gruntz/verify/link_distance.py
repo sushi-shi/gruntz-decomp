@@ -36,6 +36,7 @@ row counts storage.
 from __future__ import annotations
 
 from collections import Counter
+from pathlib import Path
 from typing import NamedTuple
 
 from gruntz.verify import link_segments as ls
@@ -63,6 +64,26 @@ def _differ(a: bytes, b: bytes) -> int:
     return sum(x != y for x, y in zip(a, b)) + max(len(a) - len(b), 0)
 
 
+def tail_of(item: ls.Item, retail: ls.Side) -> ls.Item | None:
+    """The exception part an unpaired row of retail's census belongs to. The
+    size of such a part is known for ours only, so where the function does not
+    match, its last tables are rows of their own."""
+    if item.keys or item.pair is not None or item.kind in ls.SPECIAL:
+        return None
+    hit = retail.at(item.rva - 1)
+    before = hit[0] if hit else None
+    return before if before is not None and before.kind == "ehdata" \
+        and before.pair is not None and before.verdict != "equal" else None
+
+
+def _with_gap(item: ls.Item, side: ls.Side) -> int:
+    """A linker table and the unowned stretch behind it, which the candidate's
+    map tells apart and retail's bytes do not."""
+    behind = side.at(item.rva + item.foot)
+    return item.foot + (behind[0].foot if behind and behind[0].kind == "gap"
+                        else 0)
+
+
 def at_place(comp: ls.Comparison, seg: str) -> Counter:
     retail, cand = comp.retail, comp.cand
     lo, hi = retail.spans.get(seg, (0, 0))
@@ -77,7 +98,8 @@ def at_place(comp: ls.Comparison, seg: str) -> Counter:
         at = item.rva - lo
         count = _differ(ours[at:at + item.foot], theirs[at:at + item.foot])
         if item.kind in ls.SPECIAL or item.pair is None:
-            cause = "address" if item.kind in ("thunks", "tables") else "other"
+            cause = "address" if item.kind in ("thunks", "tables") \
+                else "unmatched" if tail_of(item, retail) else "other"
         elif item.verdict != "equal":
             cause = _cause(item, seg)
         elif item.pair.segment == seg and item.pair.rva - clo == at:
@@ -102,47 +124,135 @@ def _inside(item: ls.Item, retail: ls.Side, cand: ls.Side) -> int:
     return sum(x != y and not hole for x, y, hole in zip(ours, theirs, holes))
 
 
-def by_thing(comp: ls.Comparison, seg: str) -> Counter:
-    out: Counter = Counter()
+class Thing(NamedTuple):
+    """One thing of a segment and one reason for which it is not retail's."""
+    segment: str
+    cause: str
+    size: int                   # bytes
+    unit: str                   # the object (retail's unit where ours has none)
+    retail: int                 # rva, 0 where only the candidate has the thing
+    cand: int                   # rva, 0 where only retail has it
+    name: str
+    what: str
+
+
+def _entries(comp: ls.Comparison, seg: str) -> list[Thing]:
+    """The entries of a linker table that are missing or out of place."""
+    table = comp.tables.get(seg)
+    if table is None or seg == ".reloc":
+        return []
+    if seg == ".rsrc":
+        return [Thing(seg, "other", 4, "gruntz.res", 0, 0, path,
+                      f"{state}: {r_len} B at {r_at or '-'} in retail, "
+                      f"{c_len} B at {c_at or '-'} in ours")
+                for path, r_at, c_at, r_len, c_len, state in table.rows
+                if state != "equal"]
+    there = sorted((row for row in table.rows if row[2] and row[3]),
+                   key=lambda row: int(row[2], 16))
+    kept = {id(there[k]) for k in ls.lis_indices(
+        [int(row[3], 16) for row in there])}
+    return [Thing(seg, "order", 4, dll, 0, 0, name,
+                  f"slot {r_at or '-'} in retail, {c_at or '-'} in ours")
+            for row in table.rows if id(row) not in kept
+            for dll, name, r_at, c_at, _state in [row]]
+
+
+def things(comp: ls.Comparison, seg: str) -> list[Thing]:
+    """What the second reading counts, thing by thing. An item can have two
+    rows: differing bytes and a place out of order are two reasons."""
     if seg not in ls.LAID:
-        table = comp.tables.get(seg)
-        if table is not None and seg != ".reloc":
-            out["order"] = 4 * (table.total - table.in_order)
-            out["other"] = 4 * (table.total - table.equal) \
-                if seg == ".rsrc" else 0
-        return out
+        return _entries(comp, seg)
     retail, cand = comp.retail, comp.cand
+    out: list[Thing] = []
     for item in retail.segments.get(seg, ()):
+        ours = item.pair
+
+        def tell(cause: str, size: int, what: str) -> None:
+            if size:
+                out.append(Thing(seg, cause, size,
+                                 ours.owner if ours else item.owner, item.rva,
+                                 ours.rva if ours else 0,
+                                 (ours or item).name, what))
+
         if item.kind == "thunks":
             jumps = comp.thunks
-            out["order"] += 5 * (jumps.paired - jumps.in_order)
-            out["other"] += 5 * (len(jumps.retail_only) + len(jumps.extra))
+            tell("order", 5 * (jumps.paired - jumps.in_order),
+                 "jumps out of retail's order")
+            tell("other", 5 * (len(jumps.retail_only) + len(jumps.extra)),
+                 "jumps only one image has")
             continue
         if item.kind == "gap":
             continue
-        if item.pair is None:
-            out["other"] += item.foot
+        if ours is None:
+            host = tail_of(item, retail)
+            tell("unmatched" if host else "other", item.foot,
+                 f"the rest of {host.name}" if host else "only retail has it")
             continue
-        own, theirs = item.foot - item.fill, item.pair.foot - item.pair.fill
+        own, theirs = item.foot - item.fill, ours.foot - ours.fill
         if item.kind == "tables":
-            out["size"] += abs(item.foot - item.pair.foot)
+            r_room, c_room = _with_gap(item, retail), _with_gap(ours, cand)
+            tell("size", abs(r_room - c_room),
+                 f"{r_room} B in retail, {c_room} in ours")
             continue
         if item.verdict not in ("equal", "size"):
-            out[_cause(item, seg)] += _inside(item, retail, cand) \
-                + abs(own - theirs)
-        else:
-            out["size"] += abs(own - theirs)
+            inside = _inside(item, retail, cand)
+            tell(_cause(item, seg), inside + abs(own - theirs),
+                 f"{inside} of its bytes differ, the first at "
+                 f"+0x{max(item.first_diff, 0):x}; {own} B in retail, "
+                 f"{theirs} in ours")
+        elif item.foot != ours.foot:
+            tell("size", abs(own - theirs),
+                 f"{own} B in retail, {theirs} in ours")
         if item.refs == "differ":
-            out["other"] += 4
-        if item.in_order:
-            # what differs in length moves the padding behind it, too
-            out["size"] += abs(item.fill - item.pair.fill) \
-                if own == theirs else 0
-        else:
-            out["order"] += item.foot
-    out["other"] += sum(i.foot for i in cand.segments.get(seg, ())
-                        if i.pair is None and i.kind not in ls.SPECIAL)
+            tell("other", 4, item.note)
+        if not item.in_order:
+            tell("order", item.foot, "out of retail's order")
+        elif own == theirs or item.foot == ours.foot:
+            # what differs in length moves the padding behind it, too; and
+            # where the next thing is as far away, no padding differs
+            tell("size", abs(item.foot - ours.foot),
+                 f"{item.fill} B behind it in retail, {ours.fill} in ours")
+    out += [Thing(seg, "other", i.foot, i.owner, 0, i.rva, i.name,
+                  "only ours has it")
+            for i in cand.segments.get(seg, ())
+            if i.pair is None and i.kind not in ls.SPECIAL]
     return out
+
+
+def by_thing(comp: ls.Comparison, seg: str) -> Counter:
+    out: Counter = Counter()
+    for thing in things(comp, seg):
+        out[thing.cause] += thing.size
+    return out
+
+
+def _rva(value: int) -> str:
+    return f"0x{value:06x}" if value else "-"
+
+
+def listing(comp: ls.Comparison, causes: tuple[str, ...]) -> list[str]:
+    """Every row behind the second reading, by segment and cause."""
+    out = [f"THINGS  the rows of `thing by thing`: {', '.join(causes)}",
+           f"  {'segment':<8}{'cause':<11}{'bytes':>6}  {'retail':<10}"
+           f"{'ours':<10}unit  name  (what)"]
+    for seg in ls.SEGMENTS:
+        for row in sorted((t for t in things(comp, seg) if t.cause in causes),
+                          key=lambda t: (causes.index(t.cause), t.retail,
+                                         t.cand, t.name)):
+            out.append(f"  {row.segment:<8}{row.cause:<11}{row.size:>6,}  "
+                       f"{_rva(row.retail):<10}{_rva(row.cand):<10}"
+                       f"{row.unit or '-'}  {row.name}  ({row.what})")
+    return out
+
+
+def write_tsv(comp: ls.Comparison, directory: Path) -> Path:
+    path = directory / "things.tsv"
+    path.write_text("\n".join(
+        ["\t".join(Thing._fields).replace("size", "bytes", 1)]
+        + ["\t".join((row.segment, row.cause, str(row.size), row.unit,
+                      _rva(row.retail), _rva(row.cand), row.name, row.what))
+           for seg in ls.SEGMENTS for row in things(comp, seg)]) + "\n")
+    return path
 
 
 def measure(comp: ls.Comparison) -> list[Row]:

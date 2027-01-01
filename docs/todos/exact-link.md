@@ -210,15 +210,3 @@ Byte-equal functions whose masked fields name something else than retail's:
   (two `TrailDown3` labels inside `memcpy` and `memmove`, a label inside
   `__nan2`, four per-member `$E` initializers of nafxcw). No game function
   references them; `gruntz verify library-labels` fails if one ever does.
-- `config/retail/data_static_libs.tsv` names CRT data with placeholder
-  `??_7CrtDataPtr_<rva>@@6B@` labels and a `vtable` census kind
-  (`0x216450` is the pointer the candidate links as
-  `__pMyUnhandledExceptionFilter`).
-
-## The report
-
-- The two `$E` helpers of each of `zbitsetctdt`, `zvecctdt`, `ptctdt`,
-  `ehling` and `ehctdt` are counted on both sides instead of paired: the
-  units' `link_order.tsv` rows carry no `xcu:` slot for the report to pair
-  them by. Retail's slots 1486 to 1490 are theirs, in that order; the row of
-  `movinglogicserial` carries `xcu:1486`, although that object has no initializer.

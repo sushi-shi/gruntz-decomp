@@ -623,6 +623,7 @@ rva	name	lib	confidence	source
 0x131550	__read	LIBCMT	HIGH	member-pair: libcmt:read.obj
 0x1315d0	__read_lk	LIBCMT	HIGH	anchored
 0x131800	___getlocaleinfo	LIBCMT	HIGH	anchored
+0x1319b0	_localeconv	LIBCMT	HIGH	member-bytes: libcmt:lconv.obj
 0x1319c0	__itoa	LIBCMT	HIGH	anchored
 0x131a00	_xtoa	LIBCMT	HIGH	anchored
 0x131a70	__ltoa	LIBCMT	HIGH	offstart-ghidra-missed
@@ -1887,6 +1888,7 @@ rva	name	lib	confidence	source
 0x1cf0d1	?DeflateRect@CRect@@QAEXHHHH@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x1cf0ef	?MulDiv@CRect@@QBE?AV1@HH@Z	NAFXCW	HIGH	anchored
 0x1cf153	_$E350	NAFXCW	HIGH	member-pair: nafxcw:winfrm.obj
+0x1cf171	_$E354	NAFXCW	HIGH	member-pair: nafxcw:winfrm.obj
 0x1cf176	_$E353	NAFXCW	HIGH	anchored
 0x1cf1d1	??0CFrameWnd@@QAE@XZ	NAFXCW	HIGH	anchored
 0x1cf297	??_GCFrameWnd@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winfrm.obj

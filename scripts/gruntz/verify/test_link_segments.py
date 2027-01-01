@@ -436,7 +436,8 @@ class Comparison(unittest.TestCase):
         self.assertEqual(carved.rva, 0x1050)
         only = [i.name for i in comp.cand.items
                 if i.pair is None and i.kind not in ls.SPECIAL]
-        self.assertEqual(only, ["?Inline@@YAXXZ", "_E", "_common"])
+        self.assertEqual(how["_E"], "neighbour")      # behind _D in both
+        self.assertEqual(only, ["?Inline@@YAXXZ", "_common"])
 
     def test_an_initializer_behind_the_thunk_table_needs_no_census_row(self):
         comp = compared(census_init=False)
@@ -502,11 +503,55 @@ class Comparison(unittest.TestCase):
         text = {r[0]: r for r in ls.account(comp, ".text")}
         self.assertEqual(text[ls.ILT][2:5:2], (0x10, 0x40))
         self.assertEqual(text["candidate-only"][3], 1)
-        # the unnamed, unreferenced retail row became padding
-        self.assertEqual(comp.folded, (1, 4))
         row = next(r for r in ls.summary(comp) if r["segment"] == ".text")
         self.assertGreater(row["paired"], row["ordered"])
         self.assertTrue(any("SUMMARY" in line for line in ls.report(comp)))
+
+    def test_an_unnamed_unreferenced_row_is_padding(self):
+        side = ls.Side(FakePe([(".data", 0x3000, bytes(16), 16)]),
+                       [ls.Item(0x3000, 0, ("_t",), "_t"),
+                        ls.Item(0x3004, 0, (), "(data)")], sites=[], thunks={})
+        self.assertEqual(ls.fold_unreferenced(side), (1, 12))
+
+    def test_startup_slots_in_another_order_still_pair(self):
+        def side(base, first, second):
+            text = b"\xB8\1\0\0\0\xC3" + b"\xB8\2\0\0\0\xC3"
+            table = struct.pack("<III", BASE + first, BASE + second, 0)
+            return ls.Side(FakePe([(".text", base, text, 12),
+                                   (".data", 0x3000, table, 12)]), [
+                ls.Item(0x3000, 12, (ls.STARTUP,), ls.STARTUP, kind="tables"),
+                ls.Item(base, 6, (), "one", "a", "init"),
+                ls.Item(base + 6, 6, (), "two", "a", "init")],
+                sites=[], thunks={})
+        retail, cand = side(0x1000, 0x1000, 0x1006), side(0x1100, 0x1106, 0x1100)
+        member = ll.Member("a.obj", Obj(coff(
+            [(".CRT$XCU", bytes(8), DATA, [(0, "_$E2", 6), (4, "_$E1", 6)])],
+            [("_$E1", 0, 0, 2, None, 0), ("_$E2", 0, 0, 2, None, 0)])))
+        member.placed[1] = 0x3000
+
+        class Chosen:
+            chosen = {"a.obj": member}
+        made = ls.startup_slots(retail, cand, Chosen, {}, (0x3000, 0x300c),
+                                (0x3000, 0x300c))
+        self.assertEqual(sorted((i.rva, i.pair.rva) for i in made),
+                         [(0x1000, 0x1100), (0x1006, 0x1106)])
+
+    def test_rows_that_fill_our_room_are_no_difference(self):
+        def side(items):
+            return ls.Side(FakePe([(".data", 0x3000, bytes(4), 32)]), items,
+                           sites=[], thunks={})
+        retail = side([ls.Item(0x3004, 4, ("_g",), "_g"),
+                       ls.Item(0x3008, 8, ("_unread",), "_unread"),
+                       ls.Item(0x3010, 4, ("_h",), "_h")])
+        cand = side([ls.Item(0x3004, 4, ("_g",), "_g"),
+                     ls.Item(0x3010, 4, ("_h",), "_h")])
+        ls.pair_items(retail.items, cand.items)
+        self.assertEqual(ls.fold_room(retail, cand), (1, 8))
+        retail = side([ls.Item(0x3004, 4, ("_g",), "_g"),
+                       ls.Item(0x3008, 4, ("_unread",), "_unread"),
+                       ls.Item(0x300c, 4, ("_h",), "_h")])
+        ls.pair_items(retail.items, cand.items)
+        self.assertEqual(ls.fold_room(retail, cand), (0, 0))
 
     def test_thunks_pair_through_their_destinations(self):
         t = compared().thunks

@@ -9,7 +9,7 @@ Inside `nix develop`:
 gruntz link
 gruntz verify link-tier
 gruntz verify link-tier --census
-gruntz verify link-tier --segments [--exact] [--tsv DIR] [--top N]
+gruntz verify link-tier --segments [--exact] [--things] [--tsv DIR] [--top N]
 ```
 
 ## The gate
@@ -217,6 +217,11 @@ equal. The distance table behind it gives the bytes that differ, once at the
 same place of each segment and once thing by thing, with their cause
 ([how to read it](exact-link.md#reading-the-distance)).
 
+`--things` lists the rows behind that second reading, one line for each thing
+and reason: everything except the functions that do not match, or the causes
+named (`--things unmatched,order,size,other`). With `--tsv` all rows are in
+`things.tsv`.
+
 `--exact` reads the image of `gruntz link --exact`, whose objects were told an
 order ([the exact link](exact-link.md)). Its stand-in names are shown as the
 names they stand for.
@@ -229,8 +234,10 @@ string, RTTI, vtable and FP-pool identities of
 report counts each kind:
 
 1. a public name carried by exactly one item on each side;
-2. the `$E` helper behind a unit's k-th `.CRT$XCU` slot (the `xcu:` evidence
-   of `link_order.tsv`), kept when its bytes and what it references agree;
+2. the `$E` helpers behind the `.CRT$XCU` slots: when both startup tables fill
+   the same slots, slot by slot, otherwise by the `xcu:` evidence of
+   `link_order.tsv`. Inside one object two initialisers can stand in another
+   order. A pair is kept when its bytes and what it references agree;
 3. the target of a masked field of a byte-equal pair, and the siblings of a
    byte-equal symbol at the same distances inside one non-COMDAT section or
    one library member;
@@ -238,12 +245,16 @@ report counts each kind:
    DLL, each image's slots read from its own import table. Retail's thunks
    have no census row and are carved here;
 5. TU-local names by (unit, ordinal-free name), and names claimed more than
-   once, in address order.
+   once, in address order;
+6. what stands beside the same paired neighbour in both images, when its bytes
+   and everything they name agree: a library routine nobody calls, a table
+   behind a string.
 
 A retail address with no census row is carved out when a reference lands
 there. Unpaired census rows inside the byte-equal extent of a candidate symbol
 are treated as interior addresses of that symbol. An unnamed retail data row
-that no relocation points into counts as padding.
+that no relocation points into counts as padding, and rows that fill exactly
+the room our image has behind the same item are that room.
 
 ### Reading it
 
