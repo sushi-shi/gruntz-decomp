@@ -488,8 +488,8 @@ b32 Save_OnCommand(HWND hDlg, u32 command, CSaveMgr* saveGame) {
     }
 
     if (slot != -1) {
-        char name[0x24];
-        GetDlgItemTextA(hDlg, nameControlId, name, 0x20);
+        char name[36];
+        GetDlgItemTextA(hDlg, nameControlId, name, 32);
         if (stricmp(name, "(Empty)") == 0) {
             sprintf(name, "Saved Game #%i", slot + 1);
         }
@@ -521,7 +521,7 @@ static inline b32 IsTrainingLevel(i32 level) {
 
 RVA(0x000e44e0, 0x2b2)
 void Info_InitDialog(HWND hDlg, CSaveMgr* saveGame, SaveSlot* slot) {
-    char title[0x80];
+    char title[128];
     u8 bmp[s_previewBmpBytes];
 
     if (hDlg == NULL || saveGame == NULL || slot == NULL) {

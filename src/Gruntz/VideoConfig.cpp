@@ -116,16 +116,14 @@ BOOL CALLBACK Config_AudioDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
             switch (wParam) {
                 case IDCANCEL:
                     if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
-                        static_cast<CMulti*>(g_gameReg->GetCurrentState())
-                            ->AnnounceOptionsClosed();
+                        static_cast<CMulti*>(g_gameReg->GetCurrentState())->AnnounceOptionsClosed();
                     }
                     Audio_RestoreSettings();
                     EndDialog(hDlg, 0);
                     return true;
                 case IDOK: {
                     if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
-                        static_cast<CMulti*>(g_gameReg->GetCurrentState())
-                            ->AnnounceOptionsClosed();
+                        static_cast<CMulti*>(g_gameReg->GetCurrentState())->AnnounceOptionsClosed();
                     }
                     Audio_ReadDialog(hDlg);
                     EndDialog(hDlg, 1);
@@ -190,7 +188,7 @@ BOOL CALLBACK Config_AudioDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
                 if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
                     static_cast<CMulti*>(g_gameReg->GetCurrentState())->SendPause();
                 } else {
-                    EnableWindow(g_hwndEasyMode, g_cdPromptResult == false);
+                    EnableWindow(g_hwndEasyMode, !g_cdPromptResult);
                 }
             }
             if (g_disableAudio) {
@@ -207,7 +205,7 @@ BOOL CALLBACK Config_AudioDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
                 EnableWindow(g_hwndVoice, false);
                 EnableWindow(g_hwndVoiceVolume, false);
             }
-            if (g_disableMusic != false || g_gameReg->GetMidiManager()->m_midiAvailable == false) {
+            if (g_disableMusic || !g_gameReg->GetMidiManager()->m_midiAvailable) {
                 EnableWindow(g_hwndMusic, false);
                 EnableWindow(g_hwndMusicVolume, false);
             }
@@ -255,8 +253,8 @@ void Audio_ReadDialog(HWND hDlg) {
     if (resolution >= IDX(RES_UNSET) && resolution <= 100) {
         g_resolution = static_cast<Resolution>(resolution);
     }
-    if (g_disableAudio == false) {
-        if (g_disableSound == false) {
+    if (!g_disableAudio) {
+        if (!g_disableSound) {
             g_gameReg->SetSound(IsDlgButtonChecked(hDlg, IDC_SOUND));
             i32 volume = GetScrollBarPos(hDlg, IDC_SOUND_VOLUME);
             if (volume >= 0 && volume <= 100) {
@@ -268,8 +266,7 @@ void Audio_ReadDialog(HWND hDlg) {
                 g_gameReg->SetVoiceVolume(volume);
             }
         }
-        if (g_disableAudio == false && g_disableMusic == false
-            && g_gameReg->GetMidiManager()->m_midiAvailable != false) {
+        if (!g_disableAudio && !g_disableMusic && g_gameReg->GetMidiManager()->m_midiAvailable) {
             g_gameReg->SetMusic(IsDlgButtonChecked(hDlg, IDC_MUSIC));
             i32 volume = GetScrollBarPos(hDlg, IDC_MUSIC_VOLUME);
             if (volume >= 0 && volume <= 100) {
@@ -290,15 +287,14 @@ void Audio_RestoreSettings() {
     }
     g_gameReg->SetEasyMode(s_bOrgEasy);
     g_resolution = s_nOrgRes;
-    if (g_disableAudio == false) {
-        if (g_disableSound == false) {
+    if (!g_disableAudio) {
+        if (!g_disableSound) {
             g_gameReg->SetSound(s_bOrgSound);
             g_gameReg->SetSoundVolume(s_nOrgSoundVolume);
             g_gameReg->SetVoiceEnabled(s_bOrgVoice);
             g_gameReg->SetVoiceVolume(s_nOrgVoiceVolume);
         }
-        if (g_disableAudio == false && g_disableMusic == false
-            && g_gameReg->GetMidiManager()->m_midiAvailable != false) {
+        if (!g_disableAudio && !g_disableMusic && g_gameReg->GetMidiManager()->m_midiAvailable) {
             g_gameReg->SetMusic(s_bOrgMusic);
             g_gameReg->GetMidiManager()->SetMasterVolume(s_nOrgMusicVolume);
         }

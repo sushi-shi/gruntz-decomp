@@ -536,7 +536,7 @@ void CBattlezDlg::UpdateButtonColours() {
         if (colorControl->IsWindowEnabled()) {
             GetRandomNumber();
             GetRandomNumber();
-            i32 shade = GetRandomNumber() % 0xff;
+            i32 shade = GetRandomNumber() % 255;
             brush.CreateSolidBrush(RGB(shade, shade, shade));
         } else {
             brush.CreateSolidBrush(RGB(128, 128, 128));

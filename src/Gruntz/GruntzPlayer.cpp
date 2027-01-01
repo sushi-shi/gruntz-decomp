@@ -250,7 +250,7 @@ b32 CPlayerSlot::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             ar->Write(&m_eliminated, sizeof(m_eliminated));
             g_serialCounter++;
             memset(name, 0, sizeof(name));
-            strcpy(name, static_cast<const char*>(m_name));
+            strcpy(name, m_name);
             ar->Write(name, SERIAL_NAME_LEN);
             ar->Write(&m_focusX, sizeof(m_focusX));
             ar->Write(&m_focusY, sizeof(m_focusY));
@@ -328,7 +328,7 @@ b32 CPlayerSlot::ChangeColor(i32 color) {
 RVA(0x000db280, 0x1b)
 ColorTint FindAvailablePlayerColor() {
     for (i32 i = 0; i < TINT_COUNT; i++) {
-        if (g_playerColorAvailable[i] != false) {
+        if (g_playerColorAvailable[i]) {
             return static_cast<ColorTint>(i);
         }
     }
@@ -349,10 +349,10 @@ b32 IsPlayerColorAvailable(ColorTint color) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000db2f0, 0x2b)
 b32 CPlayerSlot::Deactivate() {
-    if (m_active == false) {
+    if (!m_active) {
         return false;
     }
-    if (m_humanControlled == false) {
+    if (!m_humanControlled) {
         GetBattlezAiController()->Deactivate();
     }
     m_active = false;

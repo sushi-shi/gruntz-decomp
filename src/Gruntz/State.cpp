@@ -171,13 +171,13 @@ b32 CState::LoadScreen(
     }
 
     DDrawPageKind page = DDRAW_PAGE_BACK;
-    if (useOverlay != false) {
+    if (useOverlay) {
         page = DDRAW_PAGE_OVERLAY;
     }
 
     CDisplayBuffers* buffers = m_world->GetDisplayBuffers();
     if (!buffers->LoadPageImage(imageResource, page)) {
-        if (useOverlay != false) {
+        if (useOverlay) {
             if (!m_world->GetDisplayBuffers()->LoadPageImage(imageResource, DDRAW_PAGE_BACK)) {
                 return false;
             }
@@ -263,7 +263,7 @@ b32 CState::CircleFadeOut(
     }
 
     m_mgr->PauseMusicIfEnabled();
-    if (g_disableFades != false) {
+    if (g_disableFades) {
         ActiveWait(durationMs);
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Fill(0);
     } else {
@@ -316,7 +316,7 @@ b32 CState::CircleFadeIn(i32 centerX, i32 centerY, unsigned long durationMs, uns
     }
 
     m_mgr->PauseMusicIfEnabled();
-    if (g_disableFades != false) {
+    if (g_disableFades) {
         ActiveWait(durationMs);
         BltToSurface(m_world->GetDisplayBuffers()->GetFrontSurface(), sourceSurface, NULL);
     } else {
@@ -379,7 +379,7 @@ b32 CState::DissolveFade(i32 intensityPercent, unsigned long durationMs, unsigne
     }
 
     m_mgr->PauseMusicIfEnabled();
-    if (g_disableFades != false) {
+    if (g_disableFades) {
         ActiveWait(durationMs);
         BltToSurface(m_world->GetDisplayBuffers()->GetFrontSurface(), sourceSurface, NULL);
     } else {
@@ -409,7 +409,7 @@ b32 CState::FadeSineToBuffer(
         return false;
     }
     CDDSurface* sourceSurface;
-    if (useOverlay != false && m_world->GetDisplayBuffers()->HasOverlay()) {
+    if (useOverlay && m_world->GetDisplayBuffers()->HasOverlay()) {
         sourceSurface = m_world->GetDisplayBuffers()->GetOverlayBuffer()->GetSurface();
     } else {
         sourceSurface = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
@@ -428,7 +428,7 @@ b32 CState::FadeSineToBuffer(
         return false;
     }
 
-    if (g_disableFades != false) {
+    if (g_disableFades) {
         ActiveWait(durationMs);
         BltToSurface(m_world->GetDisplayBuffers()->GetFrontSurface(), sourceSurface, NULL);
     } else {
@@ -465,7 +465,7 @@ b32 CState::DissolveFadeOut(i32 intensityPercent, unsigned long durationMs, unsi
     }
 
     m_mgr->PauseMusicIfEnabled();
-    if (g_disableFades != false) {
+    if (g_disableFades) {
         ActiveWait(durationMs);
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Fill(0);
     } else {
@@ -499,7 +499,7 @@ b32 CState::LoadPreviewImage(char* imageName, b32 present, i32 unused3, i32 unus
     if (!buffers->LoadPageImage(imageResource, DDRAW_PAGE_BACK)) {
         return false;
     }
-    if (present != false) {
+    if (present) {
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
     }
     return true;
@@ -530,7 +530,7 @@ b32 CState::OnRestore() {
     if (!m_world->GetDisplayBuffers()->RestoreLostSurfaces()) {
         return false;
     }
-    if (g_skipNextRestoreMessage == false) {
+    if (!g_skipNextRestoreMessage) {
         CString text;
         RECT rect;
         text.LoadString(IDX(IDS_PLEASE_WAIT));
@@ -560,7 +560,7 @@ b32 CState::OnRestore() {
 
 RVA(0x000faec0, 0x67)
 void CState::ShadeAndPresentScreen(i32 brightnessPercent) {
-    if (g_skipNextScreenShade != false) {
+    if (g_skipNextScreenShade) {
         g_skipNextScreenShade = false;
         return;
     }
@@ -574,7 +574,7 @@ void CState::ShadeAndPresentScreen(i32 brightnessPercent) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000faf50, 0x31)
 void CState::ShadeBackBuffer(i32 brightnessPercent) {
-    if (g_skipNextScreenShade != false) {
+    if (g_skipNextScreenShade) {
         g_skipNextScreenShade = false;
         return;
     }

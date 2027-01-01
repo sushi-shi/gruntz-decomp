@@ -24,7 +24,7 @@
 #include <windowsx.h>
 
 DATA(0x0022c010)
-char g_mapNameBuf[0x200];
+char g_mapNameBuf[512];
 RVA_DYNINIT(0x0003ac10, 0xa, g_customLevelPath)
 RVA_DYNINIT(0x0003ac30, 0xa, g_customLevelPath)
 RVA_DYNINIT(0x0003ac50, 0xe, g_customLevelPath)

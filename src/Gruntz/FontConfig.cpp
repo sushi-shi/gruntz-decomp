@@ -254,7 +254,7 @@ RVA(0x00021e20, 0x95)
 b32 CChatMgr::OnChar(i32 charCode, long keyData) {
     m_inputElapsedMs = 0;
     if (charCode == '\r') {
-        if (m_inputActive == false) {
+        if (!m_inputActive) {
             m_inputActive = true;
             m_messageElapsedMs = 0;
             m_inputElapsedMs = 0;
@@ -267,7 +267,7 @@ b32 CChatMgr::OnChar(i32 charCode, long keyData) {
             return true;
         }
     }
-    if (m_inputActive == false) {
+    if (!m_inputActive) {
         return false;
     }
     if (charCode == '\b') {
@@ -289,7 +289,7 @@ b32 CChatMgr::OnChar(i32 charCode, long keyData) {
 
 RVA(0x00021ef0, 0x17)
 void CChatMgr::EndInput() {
-    if (m_inputActive != false) {
+    if (m_inputActive) {
         m_inputActive = false;
         m_inputText.Empty();
     }
@@ -340,7 +340,7 @@ b32 CChatMgr::RenderInputText(HDC hdc, i32 maxWidth, RECT* rect) {
         g_caretBlinkRemainingMs = s_caretBlinkMs;
         g_caretBlinkOn ^= 1;
     }
-    if (g_caretBlinkOn != false && text.IsEmpty()) {
+    if (g_caretBlinkOn && text.IsEmpty()) {
         DrawCursor(hdc, rect);
         return true;
     }
