@@ -806,25 +806,21 @@ order	play	0x0d5dc0	.text:?IsValid@CImage@@UAEHXZ	.text:?FlipBoth@CImage@@UAEXPA
 order	dinmgr2	0x1332b0	.text:?IsValid@CInputDevice@@UAEHXZ	-	.text:?CreateDeviceGroup@CDirectInputMgr@@QAEPAVCInputDeviceGroup@@PAVCGameDevice@@00000H@Z	-	where the compiler first needs it
 order	dinmgr2	0x1332e0	.text:??_GCKeyboardDevice@@UAEPAXI@Z	-	.text:?ResetState@CGameDevice@@UAEHXZ	-	where the compiler first needs it
 order	dinmgr2	0x133440	.text:??_GCJoystickDevice@@UAEPAXI@Z	-	.text:??_GCGameDevice@@UAEPAXI@Z	-	where the compiler first needs it
-order	dinmgr2	0x1334d0	.text:??_GCMouseDevice@@UAEPAXI@Z	-	.text:??1CJoystickDevice@@UAE@XZ	-	where the compiler first needs it
+order	dinmgr2	0x133460	.text:??1CJoystickDevice@@UAE@XZ	-	.text:??_GCJoystickDevice@@UAEPAXI@Z	-	where the compiler first needs it
+order	dinmgr2	0x1334f0	.text:??1CMouseDevice@@UAE@XZ	-	.text:??_GCMouseDevice@@UAEPAXI@Z	-	where the compiler first needs it
 order	dirsurf	0x141330	.text:??_GCDDSurface@@UAEPAXI@Z	.text:??1CDDSurface@@UAE@XZ	.text:?GetHeight@CDDSurface@@QAEHXZ	-	where the compiler first needs it
-order	wwdgameobject	0x150f50	.text:?AddLogicHit@CDynamic@@QAEXPAD@Z	.text:?GetType@CLogic@@UAEKXZ	.text:?EnsureHitLogic@CDynamic@@QAEHPAVCLogic@@@Z	-	where the compiler first needs it
-order	animgr	0x1529b0	.text:?LoadAnimationFromFile@CAniMgr@@QAEPAVCAni@@PBD0@Z	.text:?FindAnimationKey@CAniMgr@@QAE?AVCString@@PAVCAni@@@Z	.text:?LoadAnimationFromSource@CAniMgr@@QAEPAVCAni@@PBDPAVCRezItm@@@Z	-	where the compiler first needs it
+order	wwdgameobject	0x151d80	.text:??_GCLogic@@UAEPAXI@Z	-	.text:?GetType@CLogic@@UAEKXZ	-	where the compiler first needs it
+order	animgr	0x152e10	.text:??_GCAni@@UAEPAXI@Z	-	.text:?FindAnimationKey@CAniMgr@@QAE?AVCString@@PAVCAni@@@Z	-	where the compiler first needs it
 order	soundmgr	0x158650	.text:?IsValid@CSound@@UAEHXZ	.text:??1CSound@@UAE@XZ	.text:?FindCueKey@CSoundMgr@@QAE?AVCString@@PAVCSound@@@Z	-	where the compiler first needs it
 order	ddrawsubmgrpages	0x159090	.text:?IsValid@CVirtPage@@UAEHXZ	.text:??1CVirtPage@@UAE@XZ	.text:?Unload@CRenderSurface@@UAEXXZ	-	where the compiler first needs it
 order	dynamicmgr	0x15b270	.text:??0WwdDirtyRect@@QAE@XZ	.text:?IsValid@CAniAdvanceCursor@@UAEHXZ	.text:?PruneOrphans@CDynamicMgr@@QAEHXZ	-	where the compiler first needs it
-order	aniadvancecursor	0x15c900	.text:?Archive@CAniAdvanceCursor@@QAEHPAVCArchiver@@HIJ@Z	.text:?CanDeserialize@CAniAdvanceCursor@@QAEHPAVCArchiver@@@Z	.text:?Advance@CAniAdvanceCursor@@QAEHI@Z	-	where the compiler first needs it
 order	gamelevel	0x1611c0	.text:??_GCGameLevel@@UAEPAXI@Z	.text:??1CGameLevel@@UAE@XZ	.text:?GetType@CGameLevel@@UAEKXZ	-	where the compiler first needs it
 order	gamelevel	0x161330	.text:?FreePixels@CUniformTileImageSet@@UAEXXZ	.text:?GetStride@CPixelTileImageSet@@UAEHXZ	.text:?AxisProbe@CGameLevel@@QAE?AW4TileCollisionKind@@HH@Z	-	where the compiler first needs it
 order	levelplane	0x163a10	.text:??1CWwdGridIter@@UAE@XZ	-	.text:?CanLoad@CLevelPlane@@QAEHPAVCArchiver@@@Z	-	where the compiler first needs it
 order	levelplane	0x163a90	.text:?IsValid@CLevelPlane@@UAEHXZ	.text:?UnusedPlaneHook@CLevelPlane@@UAEXH@Z	.text:??1CWwdSpatialMgr@@QAE@XZ	-	where the compiler first needs it
-order	ddrawsurfacepair	0x1655c0	.text:?LoadResource@CAni@@QAEHPAVCSoundMgr@@PAVCRezItm@@H@Z	.text:?DeleteAll@CAni@@QAEXXZ	.text:?Build@CAni@@QAEHPAVCSoundMgr@@PAEH@Z	-	where the compiler first needs it
-order	ddrawsurfacepair	0x165990	.text:?CreatePaletteFromRgb@CDDrawPaletteRegistry@@UAEPAUCDDrawPaletteResource@@PAEPBDH@Z	.text:?RemovePaletteByName@CDDrawPaletteRegistry@@QAEHPBD@Z	.text:?LoadPaletteFromSource@CDDrawPaletteRegistry@@UAEPAUCDDrawPaletteResource@@PAVCRezItm@@PBDH@Z	-	where the compiler first needs it
-order	anirecord	0x168e50	.text:?GetDurationMs@CAniFrameRecord@@QAEHXZ	-	.text:?ResolveSoundCues@CAniFrameRecord@@QAEXPAVCSoundMgr@@PBD@Z	-	where the compiler first needs it
-order	netmgr	0x178590	.text:?ReadProviderSelection@CNetMgr@@QAEHPAUHWND__@@@Z	.text:?AddSessionListing@CNetMgr@@QAEPAVCSession@@PBUDPSESSIONDESC2@@@Z	.text:?PopulateProviderList@CNetMgr@@QAEXPAUHWND__@@H@Z	-	where the compiler first needs it
-order	netmgr	0x178750	.text:?ClearSessionListings@CNetMgr@@QAEXXZ	.text:?AddPlayer@CNetMgr@@QAEPAVCPlayer@@KPBD0K@Z	.text:?AddSessionListing@CNetMgr@@QAEPAVCSession@@PBUDPSESSIONDESC2@@@Z	-	where the compiler first needs it
-order	netmgr	0x178c70	.text:?ClearPlayers@CNetMgr@@QAEXXZ	.text:?FindProvider@CNetMgr@@QAEPAUCNetProviderNode@@H@Z	.text:?AddPlayer@CNetMgr@@QAEPAVCPlayer@@KPBD0K@Z	-	where the compiler first needs it
-order	netmgr	0x179320	.text:??_GCNetProviderNode@@UAEPAXI@Z	.text:??1CNetProviderNode@@UAE@XZ	.text:?ProviderName@CNetProviderNode@@QAE?AVCString@@XZ	-	where the compiler first needs it
+order	ddrawsurfacepair	0x165780	.text:??_GCAniFrameRecord@@UAEPAXI@Z	.text:??1CAniFrameRecord@@UAE@XZ	.text:?DeleteAll@CAni@@QAEXXZ	-	where the compiler first needs it
+order	ddrawsurfacepair	0x165d90	.text:?IsValid@CDDrawPaletteResource@@UAEHXZ	.text:??1CDDrawPaletteResource@@UAE@XZ	.text:?RemovePaletteByName@CDDrawPaletteRegistry@@QAEHPBD@Z	-	where the compiler first needs it
+order	anirecord	0x168e70	.text:?GetAt@CStringArray@@QBE?AVCString@@H@Z	-	.text:?GetDurationMs@CAniFrameRecord@@QAEHXZ	-	where the compiler first needs it
 order	wwdgrid	0x191770	.text:?Setup@CWwdGrid@@QAEHUtagRECT@@@Z	.text:?GetNext@CWwdGridIter@@QAEPAUWwdRegion@@XZ	.text:??_E?$CLTList@UWwdRegion@@@@QAEPAXI@Z	-	where the compiler first needs it
 order	actionarea	0x1f1fa8	.rdata$r:??_R1A@?0A@A@CUserLogic@@8	.rdata$r:??_R4CUserLogic@@6B@	.rdata$r:??_R4CActionArea@@6B@	-	the declarations in front of it: the records follow a table walk
 order	actionarea	0x1f2008	.rdata$r:??_R1A@?0A@A@CUserBase@@8	-	.rdata$r:??_R4CUserLogic@@6B@	-	the declarations in front of it: the records follow a table walk
