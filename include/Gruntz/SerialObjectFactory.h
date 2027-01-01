@@ -11,10 +11,10 @@ class CGruntzMgr;
 class CWap;
 class CArchiver;
 
-i32 RestoreGameFromFile(CGruntzMgr* mgr, char* path);
+b32 RestoreGameFromFile(CGruntzMgr* mgr, char* path);
 
-i32 __cdecl GameSerializationCallback(
-    CWap* ctx,
+b32 __cdecl GameSerializationCallback(
+    CWap* world,
     CArchiver* archive,
     SerialMode mode,
     LogicTypeId typeId,

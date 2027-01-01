@@ -89,63 +89,60 @@ DATA(0x00229930)
 i32 g_saveBuf[0x24];
 
 RVA(0x0000d170, 0x74)
-i32 SaveGame(CGruntzMgr* gameMgr, char* name) {
-    if (gameMgr == NULL) {
-        return 0;
+b32 SaveGame(CGruntzMgr* mgr, char* path) {
+    if (mgr == NULL) {
+        return false;
     }
-    if (name == NULL) {
-        return 0;
+    if (path == NULL) {
+        return false;
     }
-    if (strlen(name) == 0) {
-        return 0;
+    if (strlen(path) == 0) {
+        return false;
     }
     g_serialCounter = 0;
     memset(g_saveBuf, 0, sizeof(g_saveBuf));
     g_saveBuf[0] = 1;
-    CWap* world = gameMgr->World();
-    if (world == NULL) {
-        return 0;
+    if (mgr->World() == NULL) {
+        return false;
     }
-    return world->SaveSnapshot(&GameSerializationCallback, name, "Gruntz Save Game", LOGIC_UNSET)
-           != LOGIC_UNSET;
+    return mgr->World()
+               ->SaveSnapshot(&GameSerializationCallback, path, "Gruntz Save Game", LOGIC_UNSET)
+           != false;
 }
 
 RVA(0x0000d210, 0x65)
-i32 RestoreGameFromFile(CGruntzMgr* mgr, char* path) {
+b32 RestoreGameFromFile(CGruntzMgr* mgr, char* path) {
     if (mgr == NULL) {
-        return 0;
+        return false;
     }
     if (path == NULL) {
-        return 0;
+        return false;
     }
     if (strlen(path) == 0) {
-        return 0;
+        return false;
     }
     g_serialCounter = 0;
     memset(g_saveBuf, 0, sizeof(g_saveBuf));
     if (mgr->World() == NULL) {
-        return 0;
+        return false;
     }
-    return mgr->World()->LoadSnapshot(&GameSerializationCallback, path, LOGIC_UNSET) != LOGIC_UNSET;
+    return mgr->World()->LoadSnapshot(&GameSerializationCallback, path, LOGIC_UNSET) != false;
 }
 
-// @early-stop
 RVA(0x0000d2a0, 0x1984)
-i32 __cdecl GameSerializationCallback(
-    CWap* ctx,
+b32 __cdecl GameSerializationCallback(
+    CWap* world,
     CArchiver* archive,
     SerialMode mode,
     LogicTypeId typeId,
     void* payload
 ) {
-    if (ctx == NULL) {
-        return 0;
+    if (world == NULL) {
+        return false;
     }
     if (archive == NULL) {
-        return 0;
+        return false;
     }
-
-    CUserLogic** result = static_cast<CUserLogic**>(payload);
 
     switch (mode) {
         case SERIAL_SNAPSHOT_BEGIN:
@@ -154,7 +151,8 @@ i32 __cdecl GameSerializationCallback(
         case SERIAL_RESTORE_BEGIN:
             archive->Read(g_saveBuf, sizeof(g_saveBuf));
             break;
-        case SERIAL_CREATE:
+        case SERIAL_CREATE: {
+            CUserLogic** result = static_cast<CUserLogic**>(payload);
             switch (typeId) {
                 case LOGIC_GRUNT:
                     *result = new CGrunt();
@@ -358,15 +356,16 @@ i32 __cdecl GameSerializationCallback(
                     *result = new CSecretLevelTrigger();
                     break;
                 default:
-                    return 0;
+                    return false;
             }
-            return 1;
+            return true;
+        }
         case SERIAL_CREATE_BY_SERIAL_ID:
-            return 0;
+            return false;
     }
 
-    // byte-evidenced: the reconstructed serializer family uses an i32 payload slot.
-    return g_gameReg->Archive(archive, mode, typeId, reinterpret_cast<i32>(payload)) != 0;
+    // byte-evidenced: the last parameter of the Archive family is a long that carries the payload.
+    return g_gameReg->Archive(archive, mode, typeId, reinterpret_cast<long>(payload)) != false;
 }
 
 RVA_COMPGEN(0x0000f2c0, 0x1e, ??_GCGrunt@@UAEPAXI@Z)
@@ -538,23 +537,20 @@ GZ_ENUM_CONST_END(SerialSyncMarker)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00013610, 0x8c)
-i32 SerializeSyncMarker(CArchiver* arc, i32 mode, const char* name, i32 line) {
-    SerialMode serialMode = static_cast<SerialMode>(mode);
-    if (serialMode == SERIAL_SAVE) {
+b32 SerializeSyncMarker(CArchiver* ar, i32 mode, const char* file, i32 line) {
+    if (mode == SERIAL_SAVE) {
         i32 marker = g_serialCounter + SERIAL_SYNC_MARKER_BASE;
-        arc->Write(&marker, sizeof(marker));
-        return 1;
-    }
-    if (serialMode == SERIAL_LOAD) {
-        i32 readVal;
-        arc->Read(&readVal, sizeof(readVal));
-        if (readVal != g_serialCounter + SERIAL_SYNC_MARKER_BASE) {
-            wsprintfA(g_syncErrMsgBuf, "save/load out of sync at %s, %d", name, line);
+        ar->Write(&marker, sizeof(marker));
+    } else if (mode == SERIAL_LOAD) {
+        i32 marker;
+        ar->Read(&marker, sizeof(marker));
+        if (marker != g_serialCounter + SERIAL_SYNC_MARKER_BASE) {
+            wsprintfA(g_syncErrMsgBuf, "save/load out of sync at %s, %d", file, line);
             g_gameReg->DisplayMessage(g_syncErrMsgBuf);
-            return 0;
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000136d0, 0x184)
