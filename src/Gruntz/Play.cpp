@@ -131,7 +131,6 @@
 #include <Wwd/WwdFile.h>
 
 #include <ddraw.h>
-#include <new>
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>

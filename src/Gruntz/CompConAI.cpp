@@ -69,7 +69,6 @@
 
 #include <limits.h>
 #include <math.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 
