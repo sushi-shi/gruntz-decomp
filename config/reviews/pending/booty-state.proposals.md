@@ -20,7 +20,7 @@ that an unrelated name fits the slot. "Compiled" means tried in
   has it: it stands behind `DrawBattleStats`, the first of ten functions in four
   objects that call it. Nothing to do.
 - `CSound::Play` (0x1f940) is inline in `Sound.h`. It stands behind everything
-  else, and 20 functions of 14 objects call it. This object is only the first on
+  else, and 19 functions of 13 objects call it. This object is only the first on
   the link line that needs it.
 
 ## For the lane that takes the random numbers
@@ -47,8 +47,8 @@ that an unrelated name fits the slot. "Compiled" means tried in
   `CBootyState::GetRandomStartPoint` is then exact with a plain
   `g_gameReg->GetRandomNumber(0, limit)` at every site. Its `% (SCREEN_W_PX + 1)`
   forms and the local `flip` are expansions of it: the first sites are expanded
-  with `GetRandomNumber()` called inside, the last five are calls because the
-  inline budget is spent. The copy the object keeps is 99.44, all of it the name
+  with `GetRandomNumber()` called inside, the last five are calls (two share
+  one) because the inline budget is spent. The copy the object keeps is 99.44, all of it the name
   of the static, and it lands in retail's place.
 - The forms that fail: a wrapper around the free function (48), `else` around
   `return hi` (94), a test `hi - lo == -1` or `lo > hi` (the kept copy differs).
@@ -93,7 +93,7 @@ that an unrelated name fits the slot. "Compiled" means tried in
   `CGruntzStatusBar::SetSpritePos` 96.69 to 100 and
   `CAniAdvanceCursor::Advance` 94.29 to 94.36, `CGrunt::Teleport` 93.89 to
   91.10. The two new names in front of every unit move 25 other functions
-  through compiler state, 12 up and 13 down: `CSBI_Image::Draw` and
+  through compiler state, 10 up and 15 down, the exact count unchanged: `CSBI_Image::Draw` and
   `CSBI_MenuItem::Draw` 74.07 to 100, `CSBI_ImageSet::Draw` 88.16 to 100,
   `CAniPlayer::RenderCel` 99.64 to 77.15, `CSaveMgr::Decode` 100 to 83.76.
 

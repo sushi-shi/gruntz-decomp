@@ -336,7 +336,7 @@ constants	operand(<=):c:@F@GetScreenY#*1$@S@CDynamic#	keep	screen coordinate at 
 constants	value:c:@S@CBootyState@FI@m_pieceOrbitAngle/via:+=	keep	angle in degrees and radius in pixels at the start, five degrees a frame
 constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@HandleContinueInput#@i	arithmetic	a counter's start
 constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretz#@cheatCount	count/size	one, two or three cheats, by the share of coins found
-constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretz#@cheatCount/via:CONDITIONAL_OPERATOR	count/size	one, two or three cheats, by the share of coins found
+constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretz#@cheatCount/via:-[1]	count/size	one, two or three cheats, by the share of coins found
 constants	value:c:BootyStateActivate.cpp@S@CBootyState@F@ShowSecretz#@cheatCount/via:CONDITIONAL_OPERATOR/CONDITIONAL_OPERATOR	count/size	one, two or three cheats, by the share of coins found
 constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@DrawBattleStats#@row	arithmetic	a counter's start
 constants	value:c:BootyStateActivate.cpp@S@CMultiBootyState@F@GetWinningPlayerIndex#@i	keep	player 0 when nobody is left
