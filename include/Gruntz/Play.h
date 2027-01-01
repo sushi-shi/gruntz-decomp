@@ -57,6 +57,15 @@ GZ_ENUM_CONST_BEGIN(ScrollEdge)
     SCROLL_EDGE_BOTTOM = 8
 GZ_ENUM_CONST_END(ScrollEdge)
 
+// Indices of the asset groups that are not the grunt of a tool or toy; those use the pickup's id.
+GZ_ENUM_CONST_BEGIN(AssetGroupIndex)
+    ASSETGROUP_HAREKRISHNA = 33,
+    ASSETGROUP_REAPER = 34,
+    ASSETGROUP_NAPOLEAN = 35,
+    ASSETGROUP_VIKING = 36,
+    ASSETGROUP_PATTON = 37
+GZ_ENUM_CONST_END(AssetGroupIndex)
+
 GZ_ENUM_CONST_BEGIN(CameraBookmarkLimit)
     MAX_CAMERA_BOOKMARKS = 4
 GZ_ENUM_CONST_END(CameraBookmarkLimit)
@@ -314,7 +323,7 @@ protected:
 public:
     i32 UnloadGruntz(CMulti* multiplayerSession);
 
-    i32 LoadRequiredCharacterAssets(CMulti* multiplayerSession, i32* loadedAssetGroups);
+    i32 LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAssetGroups);
 
     i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 

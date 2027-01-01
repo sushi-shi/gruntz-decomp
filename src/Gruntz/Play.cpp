@@ -5242,296 +5242,276 @@ i32 CPlay::CloseLevelOverlay(i32) {
 
 // @early-stop
 RVA(0x000d65d0, 0x7cc)
-i32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, i32* loadedAssetGroups) {
+i32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAssetGroups) {
     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-        for (i32 id = IDX(GRUNT_BOOMERANG); id <= IDX(GRUNT_YOYO); id++) {
-            if (loadedAssetGroups[id] == 0) {
+        for (i32 gruntType = IDX(GRUNT_BOOMERANG); gruntType <= IDX(GRUNT_YOYO); gruntType++) {
+            if (loadedAssetGroups[gruntType] == false) {
                 UpdateProgressBar(false);
-                loadedAssetGroups[id] = 1;
+                loadedAssetGroups[gruntType] = true;
             }
-            if (!LoadGrunt(static_cast<PickupType>(id), 1, 0, multiplayerSession)) {
+            if (!LoadGrunt(gruntType, true, false, multiplayerSession)) {
                 return 0;
             }
         }
-        if (!LoadGrunt(GRUNT_HAREKRISHNA, 1, 0, multiplayerSession)) {
+        if (!LoadGrunt(IDX(GRUNT_HAREKRISHNA), true, false, multiplayerSession)) {
             return 0;
         }
-        if (loadedAssetGroups[0x21] == 0) {
+        if (loadedAssetGroups[ASSETGROUP_HAREKRISHNA] == false) {
             UpdateProgressBar(false);
-            loadedAssetGroups[0x21] = 1;
+            loadedAssetGroups[ASSETGROUP_HAREKRISHNA] = true;
         }
-        if (!LoadGrunt(GRUNT_REAPER, 1, 0, multiplayerSession)) {
+        if (!LoadGrunt(IDX(GRUNT_REAPER), true, false, multiplayerSession)) {
             return 0;
         }
-        if (loadedAssetGroups[0x22] == 0) {
+        if (loadedAssetGroups[ASSETGROUP_REAPER] == false) {
             UpdateProgressBar(false);
-            loadedAssetGroups[0x22] = 1;
+            loadedAssetGroups[ASSETGROUP_REAPER] = true;
         }
-        CString s("WARLORDZ_NAPOLEAN");
-        if (!SetAssetGroupLoaded(s, 1, 0, multiplayerSession)) {
+        CString assetGroup("WARLORDZ_NAPOLEAN");
+        if (!SetAssetGroupLoaded(assetGroup, true, false, multiplayerSession)) {
             return 0;
         }
-        if (loadedAssetGroups[0x23] == 0) {
+        if (loadedAssetGroups[ASSETGROUP_NAPOLEAN] == false) {
             UpdateProgressBar(false);
-            loadedAssetGroups[0x23] = 1;
+            loadedAssetGroups[ASSETGROUP_NAPOLEAN] = true;
         }
-        s = "WARLORDZ_VIKING";
-        if (!SetAssetGroupLoaded(s, 1, 0, multiplayerSession)) {
+        assetGroup = "WARLORDZ_VIKING";
+        if (!SetAssetGroupLoaded(assetGroup, true, false, multiplayerSession)) {
             return 0;
         }
-        if (loadedAssetGroups[0x24] == 0) {
+        if (loadedAssetGroups[ASSETGROUP_VIKING] == false) {
             UpdateProgressBar(false);
-            loadedAssetGroups[0x24] = 1;
+            loadedAssetGroups[ASSETGROUP_VIKING] = true;
         }
-        s = "WARLORDZ_PATTON";
-        if (!SetAssetGroupLoaded(s, 1, 0, multiplayerSession)) {
+        assetGroup = "WARLORDZ_PATTON";
+        if (!SetAssetGroupLoaded(assetGroup, true, false, multiplayerSession)) {
             return 0;
         }
-        if (loadedAssetGroups[0x25] == 0) {
+        if (loadedAssetGroups[ASSETGROUP_PATTON] == false) {
             UpdateProgressBar(false);
-            loadedAssetGroups[0x25] = 1;
+            loadedAssetGroups[ASSETGROUP_PATTON] = true;
         }
         return 1;
     }
 
-    CObList* head = m_world->ChildGroup()->GetList();
-    if (head == NULL) {
+    CObList* objects = m_world->ChildGroup()->GetList();
+    if (objects == NULL) {
         return 0;
     }
-    POSITION pos = head->GetHeadPosition();
+    POSITION pos = objects->GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = m_world->ChildGroup()->NextChild(pos);
-        if (obj) {
-            LogicRecordDispatchFn dispatch = obj->GetLogicRecord()->GetDispatch();
+        CDynamic* object = m_world->ChildGroup()->NextChild(pos);
+        if (object) {
+            LogicRecordDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
             if (dispatch == GruntStartingPoint) {
-                i32 v = obj->GetPowerup();
-                if (v) {
-                    if (!LoadGrunt(static_cast<PickupType>(v), 1, 0, multiplayerSession)) {
+                i32 gruntType = object->GetPowerup();
+                if (gruntType != IDX(GRUNT_NORMAL)) {
+                    if (!LoadGrunt(gruntType, true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[v] == 0) {
+                    if (loadedAssetGroups[gruntType] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[v] = 1;
+                        loadedAssetGroups[gruntType] = true;
                     }
                 }
-                v = obj->GetDamage();
-                if (v) {
-                    if (!LoadGrunt(static_cast<PickupType>(v), 1, 0, multiplayerSession)) {
+                gruntType = object->GetDamage();
+                if (gruntType != IDX(GRUNT_NORMAL)) {
+                    if (!LoadGrunt(gruntType, true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[v] == 0) {
+                    if (loadedAssetGroups[gruntType] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[v] = 1;
+                        loadedAssetGroups[gruntType] = true;
                     }
                 }
-                EnemyAiType aiType = static_cast<EnemyAiType>(obj->GetPoints());
-                switch (aiType) {
+                switch (static_cast<EnemyAiType>(object->GetPoints())) {
                     case AI_BOMBER:
-                        if (!LoadGrunt(PICKUP_BOMB, 1, 0, multiplayerSession)) {
+                        if (!LoadGrunt(IDX(PICKUP_BOMB), true, false, multiplayerSession)) {
                             return 0;
                         }
-                        if (loadedAssetGroups[1] == 0) {
+                        if (loadedAssetGroups[IDX(PICKUP_BOMB)] == false) {
                             UpdateProgressBar(false);
-                            loadedAssetGroups[1] = 1;
+                            loadedAssetGroups[IDX(PICKUP_BOMB)] = true;
                         }
                         break;
                     case AI_BRICKLAYER:
-                        if (!LoadGrunt(PICKUP_BRICK, 1, 0, multiplayerSession)) {
+                        if (!LoadGrunt(IDX(PICKUP_BRICK), true, false, multiplayerSession)) {
                             return 0;
                         }
-                        if (loadedAssetGroups[3] == 0) {
+                        if (loadedAssetGroups[IDX(PICKUP_BRICK)] == false) {
                             UpdateProgressBar(false);
-                            loadedAssetGroups[3] = 1;
+                            loadedAssetGroups[IDX(PICKUP_BRICK)] = true;
                         }
                         break;
                     case AI_GAUNTLETZGRUNT:
-                        if (!LoadGrunt(PICKUP_GAUNTLETZ, 1, 0, multiplayerSession)) {
+                        if (!LoadGrunt(IDX(PICKUP_GAUNTLETZ), true, false, multiplayerSession)) {
                             return 0;
                         }
-                        if (loadedAssetGroups[5] == 0) {
+                        if (loadedAssetGroups[IDX(PICKUP_GAUNTLETZ)] == false) {
                             UpdateProgressBar(false);
-                            loadedAssetGroups[5] = 1;
+                            loadedAssetGroups[IDX(PICKUP_GAUNTLETZ)] = true;
                         }
                         break;
                     case AI_GOOSUCKER:
-                        if (!LoadGrunt(PICKUP_GOOBER, 1, 0, multiplayerSession)) {
+                        if (!LoadGrunt(IDX(PICKUP_GOOBER), true, false, multiplayerSession)) {
                             return 0;
                         }
-                        if (loadedAssetGroups[7] == 0) {
+                        if (loadedAssetGroups[IDX(PICKUP_GOOBER)] == false) {
                             UpdateProgressBar(false);
-                            loadedAssetGroups[7] = 1;
+                            loadedAssetGroups[IDX(PICKUP_GOOBER)] = true;
                         }
                         break;
                     case AI_DIGGER:
-                        if (!LoadGrunt(PICKUP_SHOVEL, 1, 0, multiplayerSession)) {
+                        if (!LoadGrunt(IDX(PICKUP_SHOVEL), true, false, multiplayerSession)) {
                             return 0;
                         }
-                        if (loadedAssetGroups[0xd] == 0) {
+                        if (loadedAssetGroups[IDX(PICKUP_SHOVEL)] == false) {
                             UpdateProgressBar(false);
-                            loadedAssetGroups[0xd] = 1;
+                            loadedAssetGroups[IDX(PICKUP_SHOVEL)] = true;
                         }
                         break;
                     case AI_TIMEBOMBER:
-                        if (!LoadGrunt(PICKUP_TIMEBOMB, 1, 0, multiplayerSession)) {
+                        if (!LoadGrunt(IDX(PICKUP_TIMEBOMB), true, false, multiplayerSession)) {
                             return 0;
                         }
-                        if (loadedAssetGroups[0x11] == 0) {
+                        if (loadedAssetGroups[IDX(PICKUP_TIMEBOMB)] == false) {
                             UpdateProgressBar(false);
-                            loadedAssetGroups[0x11] = 1;
+                            loadedAssetGroups[IDX(PICKUP_TIMEBOMB)] = true;
                         }
                         break;
                     case AI_MAGICWANDGRUNT:
-                        if (!LoadGrunt(PICKUP_WAND, 1, 0, multiplayerSession)) {
+                        if (!LoadGrunt(IDX(PICKUP_WAND), true, false, multiplayerSession)) {
                             return 0;
                         }
-                        if (loadedAssetGroups[0x13] == 0) {
+                        if (loadedAssetGroups[IDX(PICKUP_WAND)] == false) {
                             UpdateProgressBar(false);
-                            loadedAssetGroups[0x13] = 1;
+                            loadedAssetGroups[IDX(PICKUP_WAND)] = true;
                         }
                         break;
                     case AI_SCROLLGRUNT:
-                        if (!LoadGrunt(PICKUP_SCROLL, 1, 0, multiplayerSession)) {
+                        if (!LoadGrunt(IDX(PICKUP_SCROLL), true, false, multiplayerSession)) {
                             return 0;
                         }
-                        if (loadedAssetGroups[0x1e] == 0) {
+                        if (loadedAssetGroups[IDX(PICKUP_SCROLL)] == false) {
                             UpdateProgressBar(false);
-                            loadedAssetGroups[0x1e] = 1;
+                            loadedAssetGroups[IDX(PICKUP_SCROLL)] = true;
                         }
                         break;
                 }
             } else if (dispatch == InGameIcon) {
-                PickupType smarts = static_cast<PickupType>(obj->GetSmarts());
-                PickupType cv =
-                    smarts == PICKUP_MEGAPHONE ? static_cast<PickupType>(obj->GetPoints()) : smarts;
-                if (cv >= PICKUP_EQUIPPABLE_FIRST && cv <= PICKUP_EQUIPPABLE_LAST
-                    && cv != PICKUP_WARPSTONE) {
+                PickupType pickup = static_cast<PickupType>(object->GetSmarts());
+                PickupType carried = pickup == PICKUP_MEGAPHONE
+                                         ? static_cast<PickupType>(object->GetPoints())
+                                         : pickup;
+                if (carried >= PICKUP_EQUIPPABLE_FIRST && carried <= PICKUP_EQUIPPABLE_LAST
+                    && carried != PICKUP_WARPSTONE) {
                     m_mgr->GetGameStats()->m_toolzAvailable++;
-                } else if (cv >= PICKUP_TOYZ_FIRST && cv <= PICKUP_TOYZ_LAST) {
+                } else if (carried >= PICKUP_TOYZ_FIRST && carried <= PICKUP_TOYZ_LAST) {
                     m_mgr->GetGameStats()->m_toyzAvailable++;
-                } else if (cv >= PICKUP_TIMEDPOWERUP_FIRST && cv <= PICKUP_TIMEDPOWERUP_LAST) {
+                } else if (carried >= PICKUP_TIMEDPOWERUP_FIRST
+                           && carried <= PICKUP_TIMEDPOWERUP_LAST) {
                     m_mgr->GetGameStats()->m_powerupzAvailable++;
-                } else if (cv == PICKUP_COIN) {
+                } else if (carried == PICKUP_COIN) {
                     m_mgr->GetGameStats()->m_coinsAvailable++;
                 }
-                i32 d = obj->GetSmarts();
-                PickupType item = static_cast<PickupType>(d);
+                PickupType item = static_cast<PickupType>(object->GetSmarts());
                 if (item <= PICKUP_TOYZ_LAST) {
-                    if (!LoadGrunt(item, 1, 0, multiplayerSession)) {
+                    if (!LoadGrunt(IDX(item), true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[obj->GetSmarts()] == 0) {
+                    if (loadedAssetGroups[object->GetSmarts()] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[obj->GetSmarts()] = 1;
+                        loadedAssetGroups[object->GetSmarts()] = true;
                     }
-                } else if (d == IDX(GRUNT_HAREKRISHNA)) {
-                    if (!LoadGrunt(GRUNT_HAREKRISHNA, 1, 0, multiplayerSession)) {
+                } else if (item == GRUNT_HAREKRISHNA) {
+                    if (!LoadGrunt(IDX(GRUNT_HAREKRISHNA), true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[0x21] == 0) {
+                    if (loadedAssetGroups[ASSETGROUP_HAREKRISHNA] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[0x21] = 1;
+                        loadedAssetGroups[ASSETGROUP_HAREKRISHNA] = true;
                     }
-                } else if (d == IDX(GRUNT_REAPER)) {
-                    if (!LoadGrunt(GRUNT_REAPER, 1, 0, multiplayerSession)) {
+                } else if (item == GRUNT_REAPER) {
+                    if (!LoadGrunt(IDX(GRUNT_REAPER), true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[0x22] == 0) {
+                    if (loadedAssetGroups[ASSETGROUP_REAPER] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[0x22] = 1;
+                        loadedAssetGroups[ASSETGROUP_REAPER] = true;
                     }
                 } else if (item == PICKUP_TOYBOX) {
-                    if (!LoadGrunt(
-                            static_cast<PickupType>(obj->GetPoints()),
-                            1,
-                            0,
-                            multiplayerSession
-                        )) {
+                    if (!LoadGrunt(object->GetPoints(), true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[obj->GetPoints()] == 0) {
+                    if (loadedAssetGroups[object->GetPoints()] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[obj->GetPoints()] = 1;
+                        loadedAssetGroups[object->GetPoints()] = true;
                     }
                 } else if (item == PICKUP_MEGAPHONE) {
-                    if (!LoadGrunt(
-                            static_cast<PickupType>(obj->GetPoints()),
-                            1,
-                            0,
-                            multiplayerSession
-                        )) {
+                    if (!LoadGrunt(object->GetPoints(), true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[obj->GetPoints()] == 0) {
+                    if (loadedAssetGroups[object->GetPoints()] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[obj->GetPoints()] = 1;
+                        loadedAssetGroups[object->GetPoints()] = true;
                     }
                 }
             } else if (dispatch == CoveredPowerup || dispatch == GiantRock) {
-                PickupType powerup = static_cast<PickupType>(obj->GetPowerup());
-                PickupType cv = powerup == PICKUP_MEGAPHONE
-                                    ? static_cast<PickupType>(obj->GetPoints())
-                                    : powerup;
-                if (cv >= PICKUP_EQUIPPABLE_FIRST && cv <= PICKUP_EQUIPPABLE_LAST
-                    && cv != PICKUP_WARPSTONE) {
+                PickupType powerup = static_cast<PickupType>(object->GetPowerup());
+                PickupType carried = powerup == PICKUP_MEGAPHONE
+                                         ? static_cast<PickupType>(object->GetPoints())
+                                         : powerup;
+                if (carried >= PICKUP_EQUIPPABLE_FIRST && carried <= PICKUP_EQUIPPABLE_LAST
+                    && carried != PICKUP_WARPSTONE) {
                     m_mgr->GetGameStats()->m_toolzAvailable++;
-                } else if (cv >= PICKUP_TOYZ_FIRST && cv <= PICKUP_TOYZ_LAST) {
+                } else if (carried >= PICKUP_TOYZ_FIRST && carried <= PICKUP_TOYZ_LAST) {
                     m_mgr->GetGameStats()->m_toyzAvailable++;
-                } else if (cv >= PICKUP_TIMEDPOWERUP_FIRST && cv <= PICKUP_TIMEDPOWERUP_LAST) {
+                } else if (carried >= PICKUP_TIMEDPOWERUP_FIRST
+                           && carried <= PICKUP_TIMEDPOWERUP_LAST) {
                     m_mgr->GetGameStats()->m_powerupzAvailable++;
-                } else if (cv == PICKUP_COIN) {
+                } else if (carried == PICKUP_COIN) {
                     m_mgr->GetGameStats()->m_coinsAvailable++;
                 }
-                i32 e = obj->GetPowerup();
-                PickupType item = static_cast<PickupType>(e);
+                PickupType item = static_cast<PickupType>(object->GetPowerup());
                 if (item <= PICKUP_TOYZ_LAST) {
-                    if (!LoadGrunt(item, 1, 0, multiplayerSession)) {
+                    if (!LoadGrunt(IDX(item), true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[obj->GetPowerup()] == 0) {
+                    if (loadedAssetGroups[object->GetPowerup()] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[obj->GetPowerup()] = 1;
+                        loadedAssetGroups[object->GetPowerup()] = true;
                     }
-                } else if (obj->GetSmarts() == IDX(GRUNT_HAREKRISHNA)) {
-                    if (!LoadGrunt(GRUNT_HAREKRISHNA, 1, 0, multiplayerSession)) {
+                } else if (object->GetSmarts() == IDX(GRUNT_HAREKRISHNA)) {
+                    if (!LoadGrunt(IDX(GRUNT_HAREKRISHNA), true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[0x21] == 0) {
+                    if (loadedAssetGroups[ASSETGROUP_HAREKRISHNA] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[0x21] = 1;
+                        loadedAssetGroups[ASSETGROUP_HAREKRISHNA] = true;
                     }
-                } else if (obj->GetSmarts() == IDX(GRUNT_REAPER)) {
-                    if (!LoadGrunt(GRUNT_REAPER, 1, 0, multiplayerSession)) {
+                } else if (object->GetSmarts() == IDX(GRUNT_REAPER)) {
+                    if (!LoadGrunt(IDX(GRUNT_REAPER), true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[0x22] == 0) {
+                    if (loadedAssetGroups[ASSETGROUP_REAPER] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[0x22] = 1;
+                        loadedAssetGroups[ASSETGROUP_REAPER] = true;
                     }
                 } else if (item == PICKUP_TOYBOX) {
-                    if (!LoadGrunt(
-                            static_cast<PickupType>(obj->GetPoints()),
-                            1,
-                            0,
-                            multiplayerSession
-                        )) {
+                    if (!LoadGrunt(object->GetPoints(), true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[obj->GetPoints()] == 0) {
+                    if (loadedAssetGroups[object->GetPoints()] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[obj->GetPoints()] = 1;
+                        loadedAssetGroups[object->GetPoints()] = true;
                     }
                 } else if (item == PICKUP_MEGAPHONE) {
-                    if (!LoadGrunt(
-                            static_cast<PickupType>(obj->GetPoints()),
-                            1,
-                            0,
-                            multiplayerSession
-                        )) {
+                    if (!LoadGrunt(object->GetPoints(), true, false, multiplayerSession)) {
                         return 0;
                     }
-                    if (loadedAssetGroups[obj->GetPoints()] == 0) {
+                    if (loadedAssetGroups[object->GetPoints()] == false) {
                         UpdateProgressBar(false);
-                        loadedAssetGroups[obj->GetPoints()] = 1;
+                        loadedAssetGroups[object->GetPoints()] = true;
                     }
                 }
             }
