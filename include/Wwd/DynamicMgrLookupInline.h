@@ -29,7 +29,10 @@ DrawObjectDebugRect(CDynamic* obj, const RECT& objectRect, CPlane* view, CVirtPa
 static inline CDynamic* LookupObjectById(CMapPtrToPtr& byId, i32 id) {
     CDynamic* found = NULL;
     if (MapLookupById(byId, id, found) == false) {
-        found = NULL;
+        return NULL;
+    }
+    if (found == NULL) {
+        return NULL;
     }
     return found;
 }
@@ -37,7 +40,10 @@ static inline CDynamic* LookupObjectById(CMapPtrToPtr& byId, i32 id) {
 inline CDynamic* LookupActiveObject(CMapPtrToPtr& map, void* key) {
     CDynamic* found = NULL;
     if (MapLookup(map, key, found) == false) {
-        found = NULL;
+        return NULL;
+    }
+    if (found == NULL) {
+        return NULL;
     }
     return found;
 }

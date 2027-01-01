@@ -301,7 +301,6 @@ CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_active = true;
 }
 
-// @early-stop
 RVA(0x0003f040, 0x147)
 b32 CExitTrigger::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     CArchiver* arc = ar;
@@ -310,16 +309,12 @@ b32 CExitTrigger::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     CWap* holder = g_gameReg->World();
     switch (mode) {
         case SERIAL_LOAD: {
-            CDynamic* found;
             i32 key;
             arc->Read(&m_active, sizeof(m_active));
             arc->Read(&key, sizeof(key));
             if (key != 0) {
-                found = NULL;
-                CDynamic* obj = NULL;
-                if (holder->ChildGroup()->LookupRegisteredObject(key, found)) {
-                    obj = found;
-                }
+                CDynamic* obj =
+                    LookupObjectById(holder->ChildGroup()->m_registeredGameObjectsById, key);
                 m_warlordLogic = static_cast<CWarlord*>(obj->GetLogicRecord()->UserLogic());
                 if (m_warlordLogic == NULL) {
                     return false;
