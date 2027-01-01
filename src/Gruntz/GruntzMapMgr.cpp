@@ -271,10 +271,8 @@ i32 CMapMgr::FindPathWithEndpointOverrides(
         CellFlagsAtUnchecked(goalX, goalY) = 0;
     }
     blockedMask = CMapMgr::FindPath(
-        startX,
-        startY,
-        goalX,
-        goalY,
+        CPoint(startX, startY),
+        CPoint(goalX, goalY),
         outPath,
         blockedMask,
         BRICKZ_CELL_ROUTE_MASKB,

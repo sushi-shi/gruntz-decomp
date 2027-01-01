@@ -180,28 +180,25 @@ void CMapMgr::Term() {
     m_unused = 0;
 }
 
-// @early-stop
 RVA(0x0009eca0, 0x2bd)
 b32 CMapMgr::FindPath(
-    i32 startX,
-    i32 startY,
-    i32 goalX,
-    i32 goalY,
+    CPoint start,
+    CPoint goal,
     CPtrList* outPath,
     i32 blockedMask,
     i32 diagonalMask,
     i32 passableMask
 ) {
-    if (!InSearchBounds(startX, startY)) {
+    if (!InSearchBounds(start.x, start.y)) {
         return false;
     }
-    if (!InSearchBounds(goalX, goalY)) {
+    if (!InSearchBounds(goal.x, goal.y)) {
         return false;
     }
     m_blockedMask = blockedMask;
     m_diagonalMask = diagonalMask;
     m_passableMask = passableMask;
-    i32 goalFlags = m_rows[goalY][goalX].m_flags;
+    i32 goalFlags = m_rows[goal.y][goal.x].m_flags;
     if ((blockedMask & goalFlags) != 0 && (passableMask & goalFlags) == 0) {
         return false;
     }
@@ -209,29 +206,27 @@ b32 CMapMgr::FindPath(
     for (u32 i = 0; i < m_cellCount; i++) {
         m_cellPool[i].m_openCount = 0;
     }
-    if (startX == goalX && startY == goalY) {
+    if (start == goal) {
         return true;
     }
-    m_goal.x = goalX;
-    m_start.x = startX;
-    m_goal.y = goalY;
-    m_start.y = startY;
+    m_goal = goal;
+    m_start = start;
 
     PATHNODE* seed = m_pathList.Pop();
     if (seed == NULL) {
         return false;
     }
-    seed->m_col = startX;
-    seed->m_row = startY;
+    seed->m_col = start.x;
+    seed->m_row = start.y;
     seed->m_gCost = 0;
-    i32 h = (abs(m_goal.x - startX) + abs(m_goal.y - startY)) * PATH_COST_STRAIGHT;
+    i32 h = (abs(m_goal.x - start.x) + abs(m_goal.y - start.y)) * PATH_COST_STRAIGHT;
     seed->m_hCost = h;
     seed->m_fCost = h;
     seed->m_openNext = NULL;
     seed->m_openPrev = NULL;
     seed->m_parent = NULL;
     PushOpen(seed);
-    m_rows[startY][startX].m_openCount++;
+    m_rows[start.y][start.x].m_openCount++;
     while (m_openList != NULL) {
         PATHNODE* node = PopOpen();
         MapCell* cell = &m_rows[node->m_row][node->m_col];

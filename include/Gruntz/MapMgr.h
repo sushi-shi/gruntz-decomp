@@ -67,10 +67,8 @@ public:
     virtual b32 Load(CArchiver* ar);
 
     virtual b32 FindPath(
-        i32 startX,
-        i32 startY,
-        i32 goalX,
-        i32 goalY,
+        CPoint start,
+        CPoint goal,
         CPtrList* outPath,
         i32 blockedMask,
         i32 diagonalMask,
