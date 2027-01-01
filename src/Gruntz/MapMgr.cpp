@@ -29,7 +29,6 @@ CPathList::~CPathList() {
     Term();
 }
 
-// @early-stop
 RVA(0x0009e740, 0x76)
 b32 CPathList::Init(unsigned long count) {
     m_storage = new PATHNODE[count];
@@ -42,20 +41,15 @@ b32 CPathList::Init(unsigned long count) {
     m_count = count;
     node->m_openPrev = NULL;
 
-    u32 i = 0;
-    if (i < m_count) {
+    for (u32 i = 0; i < m_count; i++) {
         PATHNODE* next = node + 1;
-        do {
-            if (node == m_freeList) {
-                node->m_openPrev = NULL;
-            } else {
-                node->m_openPrev = node - 1;
-            }
-            node->m_openNext = next;
-            ++node;
-            ++next;
-            ++i;
-        } while (i < m_count);
+        if (node == m_freeList) {
+            next[-1].m_openPrev = NULL;
+        } else {
+            next[-1].m_openPrev = node - 1;
+        }
+        next[-1].m_openNext = next;
+        node++;
     }
     m_freeList[m_count - 1].m_openNext = NULL;
     return true;
@@ -83,7 +77,6 @@ CClosedList::~CClosedList() {
     Term();
 }
 
-// @early-stop
 RVA(0x0009e860, 0x7a)
 b32 CClosedList::Init(unsigned long count) {
     m_storage = new BrickzCellNode[count];
@@ -96,21 +89,16 @@ b32 CClosedList::Init(unsigned long count) {
     m_count = count;
     node->m_cellPrev = NULL;
 
-    u32 i = 0;
-    if (i < m_count) {
+    for (u32 i = 0; i < m_count; i++) {
         BrickzCellNode* next = node + 1;
-        do {
-            if (node == m_freeList) {
-                node->m_cellPrev = NULL;
-            } else {
-                node->m_cellPrev = node - 1;
-            }
-            node->m_searchNode = NULL;
-            node->m_cellNext = next;
-            ++node;
-            ++next;
-            ++i;
-        } while (i < m_count);
+        if (node == m_freeList) {
+            next[-1].m_cellPrev = NULL;
+        } else {
+            next[-1].m_cellPrev = node - 1;
+        }
+        node->m_searchNode = NULL;
+        next[-1].m_cellNext = next;
+        node++;
     }
     m_freeList[m_count - 1].m_cellNext = NULL;
     return true;
@@ -145,14 +133,12 @@ CMapMgr::~CMapMgr() {
     Term();
 }
 
-// @early-stop
 RVA(0x0009ea60, 0x168)
 b32 CMapMgr::Init(unsigned long width, unsigned long height, void (*callback)()) {
-    i32 count = height * width;
     m_width = width;
     m_height = height;
-    m_cellCount = count;
-    m_cellPool = new BrickzCell[count];
+    m_cellCount = width * height;
+    m_cellPool = new BrickzCell[width * height];
     if (m_cellPool == NULL) {
         return false;
     }
@@ -160,14 +146,14 @@ b32 CMapMgr::Init(unsigned long width, unsigned long height, void (*callback)())
     if (m_rows == NULL) {
         return false;
     }
-    memset(m_cellPool, 0, count * sizeof(BrickzCell));
+    memset(m_cellPool, 0, width * height * sizeof(BrickzCell));
     for (u32 i = 0; i < height; i++) {
         m_rows[i] = &m_cellPool[i * width];
     }
-    if (!m_pathList.Init(count * PATH_NODES_PER_CELL)) {
+    if (!m_pathList.Init(width * height * PATH_NODES_PER_CELL)) {
         return false;
     }
-    if (!m_closedList.Init(count * PATH_NODES_PER_CELL)) {
+    if (!m_closedList.Init(width * height * PATH_NODES_PER_CELL)) {
         return false;
     }
     m_doneCallback = callback;
