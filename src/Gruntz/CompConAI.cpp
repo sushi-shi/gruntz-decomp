@@ -920,7 +920,8 @@ b32 CCompConAI::UpdateAllGruntz() {
             }
 
             i32 cell = m_mapMgr->CellFlagsAtUnchecked(next.m_x, next.m_y);
-            if (CanEnterCell(cell, unit->GetBlockedMask(), unit->GetPassableMask())
+            i32 passableMask = unit->GetPassableMask();
+            if (CAN_ENTER_CELL(cell, unit->GetBlockedMask(), passableMask)
                 && !(cell & BRICKZ_CELL_OCCUPIED) && !(cell & IDX(CELL_FLAG_REVEALED_POWERUP))) {
                 b32 allowed = true;
                 if (cell & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)) {

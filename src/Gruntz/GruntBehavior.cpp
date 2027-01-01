@@ -766,8 +766,6 @@ void CGrunt::FinalizeStep(char* name) {
     }
 }
 
-// @early-stop
-// The flags of the next cell and their blocked part have each other's register.
 RVA(0x0005f310, 0xb5e)
 void CGrunt::Move() {
     if (m_aiType != AI_BATTLEZ_PATH) {
@@ -776,25 +774,21 @@ void CGrunt::Move() {
             i32 nextCellFlags =
                 g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(nextPathTile.m_x, nextPathTile.m_y);
             if (!(nextCellFlags & BRICKZ_CELL_OCCUPIED)
-                && CanEnterCell(nextCellFlags, m_blockedMask, m_passableMask)) {
+                && CAN_ENTER_CELL(nextCellFlags, m_blockedMask, m_passableMask)) {
                 Coord destinationTile = *GetTailCoord();
-                SET_TILE_CENTER_PIXEL_PAIR(
-                    m_destinationPx.m_x,
-                    m_destinationPx.m_y,
-                    destinationTile.m_x,
-                    destinationTile.m_y
-                )
+                SetDestinationPx(
+                    (destinationTile.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
+                    (destinationTile.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
+                );
                 m_coordRetryCount = 0;
                 SetMoving();
             } else if (static_cast<u32>(m_coordRetryCount) <= 5) {
-                if (FindDetour() != 0) {
+                if (FindDetour()) {
                     Coord reroutedDestinationTile = *GetTailCoord();
-                    SET_TILE_CENTER_PIXEL_PAIR(
-                        m_destinationPx.m_x,
-                        m_destinationPx.m_y,
-                        reroutedDestinationTile.m_x,
-                        reroutedDestinationTile.m_y
-                    )
+                    SetDestinationPx(
+                        (reroutedDestinationTile.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
+                        (reroutedDestinationTile.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
+                    );
                     if (!CoordsEmpty()) {
                         Coord* reroutedNextTile = GetHeadCoord();
                         i32 reroutedCellFlags = g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(
@@ -843,8 +837,7 @@ void CGrunt::Move() {
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
                                 m_defenderPx.m_x = x;
                                 m_defenderPx.m_y = y;
-                                if (MoveTo(m_defenderPx, ARRIVAL_ACTION_USE_TOOL, -1, true, 0)
-                                    == 0) {
+                                if (!MoveTo(m_defenderPx, ARRIVAL_ACTION_USE_TOOL, -1, true, 0)) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
                             }
@@ -853,10 +846,10 @@ void CGrunt::Move() {
                             i32 lastPxY = other->TilePx().m_y;
                             i32 targetPxX;
                             i32 targetPxY;
-                            if (IsPtInToolAA(x, y) != 0) {
+                            if (IsPtInToolAA(x, y)) {
                                 targetPxX = otherPxX;
                                 targetPxY = otherPxY;
-                            } else if (IsPtInToolAA(lastPxX, lastPxY) != 0) {
+                            } else if (IsPtInToolAA(lastPxX, lastPxY)) {
                                 other->SnapForward(false);
                                 targetPxX = lastPxX;
                                 targetPxY = lastPxY;
@@ -889,8 +882,7 @@ void CGrunt::Move() {
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
                                 m_defenderPx.m_x = x;
                                 m_defenderPx.m_y = y;
-                                if (MoveTo(m_defenderPx, ARRIVAL_ACTION_USE_TOY, -1, true, 0)
-                                    == 0) {
+                                if (!MoveTo(m_defenderPx, ARRIVAL_ACTION_USE_TOY, -1, true, 0)) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
                             }
@@ -899,10 +891,10 @@ void CGrunt::Move() {
                             i32 lastPxY = other->TilePx().m_y;
                             i32 targetPxX;
                             i32 targetPxY;
-                            if (IsPtInToyAA(x, y) != 0) {
+                            if (IsPtInToyAA(x, y)) {
                                 targetPxX = otherPxX;
                                 targetPxY = otherPxY;
-                            } else if (IsPtInToyAA(lastPxX, lastPxY) != 0) {
+                            } else if (IsPtInToyAA(lastPxX, lastPxY)) {
                                 other->SnapForward(false);
                                 targetPxX = lastPxX;
                                 targetPxY = lastPxY;
@@ -939,13 +931,13 @@ void CGrunt::Move() {
             return;
         }
         if (IsAnimationAct("L")) {
-            if (StepToyMovement() == 0) {
+            if (!StepToyMovement()) {
                 m_toyTiming.m_interval = 0;
             }
             return;
         }
         if (IsAnimationAct("M")) {
-            if (StepBombRun() == 0) {
+            if (!StepBombRun()) {
                 m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
             }
             return;
@@ -956,7 +948,7 @@ void CGrunt::Move() {
             SetIdle(true, false, false);
             return;
         }
-        if (StepGruntMovement() == 0) {
+        if (!StepGruntMovement()) {
             return;
         }
     }

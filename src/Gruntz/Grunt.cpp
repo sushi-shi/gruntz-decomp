@@ -632,7 +632,7 @@ b32 CGrunt::MoveTo(
                 i32 startFlags = g_gameReg->GetMapMgr()->CellFlagsAt(start.m_x, start.m_y);
                 if (!(startFlags & IDX(CELL_FLAG_ARROW))
                     && ((stepFlags & BRICKZ_CELL_OCCUPIED)
-                        || !CanEnterCell(stepFlags, blockedMask, passableMask))) {
+                        || !CAN_ENTER_CELL(stepFlags, blockedMask, passableMask))) {
                     if (stepCount == 1 && m_betweenTiles == false) {
                         StopGrunt(true, true);
                         if (IsGruntAtSavedScreenPos(this)) {
@@ -942,7 +942,7 @@ b32 CGrunt::StepGruntMovement() {
         }
     }
     if (testCell == false || (flags & BRICKZ_CELL_OCCUPIED)
-        || !CanEnterCell(flags, m_blockedMask, m_passableMask)) {
+        || !CAN_ENTER_CELL(flags, m_blockedMask, m_passableMask)) {
         if (m_busy == false
             && !(
                 g_gameReg->GetMapMgr()
@@ -950,7 +950,7 @@ b32 CGrunt::StepGruntMovement() {
                 & IDX(CELL_FLAG_ARROW)
             )) {
             if (m_aiType == AI_BATTLEZ_PATH || CoordsEmpty()
-                || !CanEnterCell(flags, m_blockedMask, m_passableMask)) {
+                || !CAN_ENTER_CELL(flags, m_blockedMask, m_passableMask)) {
                 SetDirection(1000, direction);
                 StopGrunt(true, true);
                 return false;
@@ -3753,7 +3753,7 @@ b32 CGrunt::FindDetour() {
                 i32 tileX = target.m_x + dx;
 
                 i32 flags = map->CellFlagsAt(tileX, tileY);
-                if (!CanEnterCell(
+                if (!CAN_ENTER_CELL(
                         flags,
                         m_blockedMask
                             | (BRICKZ_CELL_OCCUPIED | IDX(CELL_FLAG_OBJECT | CELL_FLAG_DEATH)),
