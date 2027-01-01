@@ -20,13 +20,10 @@ matched.
   which archive holds `wwdgrid` is not decided. None of this changes the
   image; it is open only as a statement about retail's libraries.
 - The headers differ from retail's only where they restate a segment's size or
-  place, and in the `Rich` block's count of unsigned objects: 1,046 of 1,057.
-  With every function matched that is the one byte left. At most one of the
-  eleven is an alias of `OLDNAMES.LIB` (`getcwd`); the others can be source
-  files that we have as one, where the second leaves no boundary
-  ([what was tried](cleanup-proposals/link-residue.md#eleven-objects-that-leave-no-boundary-the-last-byte)).
-- `StdAfx.cpp` on the line is inferred: no byte shows it, and the count cannot
-  while it is open.
+  place. With every function matched the image is retail's, every byte.
+- Seven boundaries between library objects, and `StdAfx.cpp` on the line, are
+  inferred: no byte shows them, and the `Rich` block only counts them
+  ([which, and what could stand in for one](cleanup-proposals/link-residue.md#objects-that-leave-no-boundary)).
 
 ## Names: the jump table
 

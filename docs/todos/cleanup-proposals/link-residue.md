@@ -2,10 +2,11 @@
 
 Measured with `gruntz link --matched`
 ([as if every function matched](../../../docs/tooling/exact-link.md#as-if-every-function-matched)).
-One byte of 2,511,872 differs from retail: the count of unsigned objects in the
-`Rich` block ([below](#eleven-objects-that-leave-no-boundary-the-last-byte)). The
-other sections read the rows of `config/exact/link-marks.tsv`, each of which
-stands for something the source does not say yet.
+The image is retail's, every byte: with retail's code in the functions that are
+below 100 nothing is left that the link line or an object decides. The sections
+below read the rows of `config/exact/link-marks.tsv`, each of which stands for
+something the source does not say yet, and
+[what is inferred](#objects-that-leave-no-boundary) in the list of objects.
 
 Three names in applied source are ours, and only the thing they name is proven:
 `CConInfo::Init` (the third exception state of `CConMgr::AddCon`), and `result`
@@ -51,7 +52,7 @@ next. Nothing here was edited.
 | `worldmgr` | `CWorldMgr`'s inline members | in front of the tile image sets': `WorldMgr.h` in front of `ImageSets.h` |
 | `plane` | `CWwdGridIter`, `CPlane` | `~CWwdGridIter` in the class body; `CPlane`'s three members behind `CWwdSpatialMgr` |
 | `wwdgrid` | `CLTList<WwdRegion>` | constructor and destructor behind everything else: instantiated at the end of the file, from a header of templates whose bodies stand outside the class |
-| `zbitsetctdt`, `netmgr` | one literal each | the literal is used in front of the first thing defined: `" ,-"` by the constructor in front of `defcap`, the file's name by a macro in front of the first function |
+| `netmgr` | one literal | the file's name is used in front of the first thing defined, by a macro in front of the first function |
 
 ## How long were the original files?
 
@@ -80,36 +81,59 @@ The rows of the other units compare with functions of our own headers in the
 prelude, whose offsets depend on what the prelude holds. They say order, not
 bytes.
 
-## Eleven objects that leave no boundary (the last byte)
+## Objects that leave no boundary
 
-Retail's link had 1,057 objects without a compiler's signature, ours 1,046.
+An object whose functions are all packaged, without an initialiser or data of
+its own, leaves its bytes in the image and no boundary. Only the `Rich` block
+counts it ([what is counted](../../../docs/vc5/linker-flags.md#the-count-of-objects)):
+retail's link had 1,057 objects without a signature, and ours has as many.
 
-- **At most one is an alias of `OLDNAMES.LIB`: `getcwd`.** An old CRT name loads
-  one alias object. Five underscored names of ours have one. `_chdir` and
-  `_stricmp` have theirs loaded by another unit. Spelled `stat` in `rezmgr`,
-  `filelength` in `dsndmgr` or `getcwd` in `battlezdlgcustom`, no place of
-  `oldnames.lib` on the link line gives retail's order of the CRT members, so
-  these three files have the underscore. `getcwd` in `customworlddialog`, in
-  `fecmgr` or in both changes nothing but the count. `CustomWorldDialog.cpp`
-  has the old spelling `chdir`, which speaks for it there; not proven.
-- **The others can be files that we have as one.** An object whose functions are
-  all packaged, without an initialiser or data of its own, leaves its bytes and
-  no boundary. Cut in two with the functions in place, these units still give
-  retail's image, and the count rises by one for each cut: `ddsurfacekinds`
-  (three cuts, between its four surface classes), `transientitems`,
-  `movinglogic`, `logiceventdispatch`, `menuitem`, `rezhash`, `fader` and
-  `gameinfo`. With these ten cuts, `getcwd` and every function matched the
-  image is retail's, all bytes. That shows that nothing else is hidden behind
-  the count. It does not show which files were cut: the cuts were chosen to
-  reach the number, and the one in `fader` can be at any of four classes.
-- **Cuts that retail refutes**, because a member would arrive elsewhere or never:
-  `dynamic` at `CLogic`, `filemem` at `CFileMem`, `wwdspatialmgr` at
-  `CWwdSpatialMgr`, `basehash` at `CBaseHash`, `dsndmgsr` at `SoundStream`,
-  `dprintf` at `dprintfinittype`, `gamemgr` at `WaitKeyEdge`, `dirpal` at
-  `ClearSystemPalette`, and `fader` at `CFaderRadialInit` or a class behind it,
-  at its first two places together, or at all seven.
-- Not among them: import stubs (all 456 are equal), and a library's precompiled
-  header, whose object defines no symbol and is therefore never loaded.
+**What the count can and cannot show.** It is one sum. A wrong boundary and a
+missing one cancel out, and the image is retail's with any other set of cuts of
+the same number that the library search allows. So it confirms a rule that is
+applied everywhere, and no single cut.
+
+**Parted by a sibling build**, each in another order than retail's:
+
+| object | in retail behind | in the sibling |
+| :-- | :-- | :-- |
+| `userlogic` | `logiceventdispatch` | `CMovingLogic::Move` (0xaccb0) between the two in the Get Medieval of 1998-04-29 |
+| `zbitsetdt` | `ptlook`, in front of `zbitsetassign` | `extend` (0xdbd20) behind it in the Claw of 1997-07-13 |
+| `zbitsetct` | `zbitsetparse` | ten objects of zTools between them in Get Medieval; the literal `" ,-"` in front of `defcap` says the same in retail |
+| `bitarray` | `zbitsetadd` | 0x970 and 0xa30 apart in Claw and Get Medieval |
+
+**Inferred**, seven boundaries: the library's other files have one class each, or
+one function each in zTools, and cut there every object is pulled in retail's
+order by a request of its own. No sibling parts them:
+
+- `zbitsetassign` from `zbitsetparse`, `zbitsetwrite` from `zbitsetread`;
+- `fileimagesurface`, `ddrawoverlaysurface`, `ddrawprimarysurface` and
+  `ddrawzbuffersurface` from one another;
+- `transientpixel` from `transientimage`;
+- `menuitem` from `animatedmenuitem`.
+
+`StdAfx.cpp`'s object is inferred as well
+([why](../../../docs/vc5/linker-flags.md#the-link-line)).
+
+**What could stand in for one of the seven.** Each changes nothing but the count:
+
+- `getcwd` in `CustomWorldDialog.cpp`, whose alias `OLDNAMES.LIB` would add. The
+  file has the old spelling `chdir`. In `FecMgr.cpp` alone it is refuted: the demo
+  of 1998-12-05 has no `FecMgr`, and its count is short by that object,
+  `SmackMgr` and the twelve members of `smackw32.lib`, and by no other.
+- A file for the constructors of the faders' seven `CFader...Init` classes. They
+  stand behind `CFader`, and the search allows a cut in front of each of the
+  first four. The last four are together in any case, so this is no file for
+  each class.
+
+**Refuted**: cuts that send a member elsewhere (`dynamic` at `CLogic`, `filemem`
+at `CFileMem`, `wwdspatialmgr` at `CWwdSpatialMgr`, `basehash` at `CBaseHash`,
+`dsndmgsr` at `SoundStream`, `dprintf` at `dprintfinittype`, `gamemgr` at
+`WaitKeyEdge`, `dirpal` at `ClearSystemPalette`); `wwdgrid` at `CWwdGridIter`,
+because the list template that `CWwdGrid` needs stands behind the iterator;
+`soundmgr` at `ConfigurePrimaryFromSound`, because `CSound`'s inline members,
+which the loaders need, stand behind `FindSoundKey`; and `rezhash` at a class,
+because the surviving `rezhash.cpp` holds all of them.
 
 ## Storage nobody reads
 

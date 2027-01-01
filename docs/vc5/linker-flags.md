@@ -27,8 +27,9 @@ gruntz.res
 - **The precompiled header's source.** `StdAfx.cpp` makes the image the
   project's units start from (`/Yc`), and like every file of the project its
   object stands on the line. It holds nothing but default-library directives,
-  so it leaves no byte in the image but one in the `Rich` block's count of
-  unsigned objects, which is open, so its place on the line is inferred.
+  so it leaves no byte in the image but one in
+  [the count of unsigned objects](#the-count-of-objects), and its place on the
+  line is inferred.
   `object_after` in the `[pch.*]` row of `config/units.toml`
   names the unit it stands behind; the place is the one its name has among the
   roughly alphabetical objects and decides nothing.
@@ -166,6 +167,41 @@ that one process, never into the wineserver. The candidate is then a function
 of its inputs, and two links of the same objects are the same file.
 `--host-clock` stamps the present time. Without the library the link still
 runs and says that the stamp is not retail's.
+
+## The count of objects
+
+The `Rich` block in front of the PE header lists the tools whose objects the
+linker was given, each with the number of its objects. link.exe makes it
+(0x43e340) by walking the modules of every input, object files and loaded library
+members alike, and counting equal values of the field that the symbol `@comp.id`
+fills (0x45f4f1); without that symbol it is 0. In these links nothing else enters
+the counts: ours are the command line's objects, the loads of the replay and the
+resources, one for one.
+
+| entry | retail | what has it |
+| :-- | --: | :-- |
+| 19/8034 | 12 | the members of `ddraw`, `dsound` and `dplayx` of the DirectX 6 SDK |
+| 6/1668 | 1 | the resources, by `cvtres` |
+| 0/0 | 1,057 | everything else |
+
+cl 11.00 writes no `@comp.id`, and no member of LIBCMT, LIBCIMT, NAFXCW,
+OLDNAMES, `dinput` or an import library of Windows has one. So the last entry
+holds all of the game's objects and nearly all of the toolchain's. A library
+member always leaves the bytes or the storage of the symbol that loaded it, but
+for the aliases of `OLDNAMES.LIB` and `atlssup` of LIBCMT. So an object that is
+counted and not seen in the image is one of those or a source file's.
+
+The other builds linked with link 5.10 have the block, too; link 5.00 and 5.02
+write none:
+
+| build | 0/0 | against retail |
+| :-- | --: | :-- |
+| demo, 1998-12-05 | 1,043 | without `fecmgr`, `smackmgr` and the twelve members of `smackw32.lib` |
+| demo, 1999-01-26 | 1,044 | the same, and `_mbslen` of LIBCMT |
+| 1.01, 1999-01-26 | 1,058 | with `_mbslen` of LIBCMT |
+
+Both differences are whole: every other object is in all four. It also shows that
+the import library of Smacker had one object for each import, as ours has.
 
 ## What the sizes of the sections follow from
 

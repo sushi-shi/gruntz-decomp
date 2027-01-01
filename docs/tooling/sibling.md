@@ -94,6 +94,14 @@ front tells the start of an object as well: `CWwdSpatialMgr::Init` has the small
 moves in retail, the palette registry in the Claw of 1997-07-13 and the page in
 the one of 1998-01-06. So `WwdSpatialMgr.cpp` begins with `OnFound`.
 
+`find` compares bytes. A library function whose class has a member elsewhere in
+the other game differs in one offset and is `absent`, though it stands there.
+Compare the mnemonics and registers with every number left out, and the order
+can still be read: the four callbacks of `LogicEventDispatch.cpp` read their
+logic at another offset in Get Medieval, and behind them stands
+`CMovingLogic::Move` in front of the initialisers of `UserLogic.cpp`, which retail
+has the other way round.
+
 The second test is the replay of the library search (`python3 -m
 gruntz.graph.archives`): cut at the right places, each object is pulled by a
 request of its own, in retail's order. It tells wrong cuts: `cimage`,
