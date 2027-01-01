@@ -241,8 +241,7 @@ b32 CGrunt::ApplyCombatHitEffects(
     }
 
     i32 damage = AT(AT(s_toolDamage, m_activePickupType), attackKind);
-    if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ
-        && m_playerIndex == g_curPlayer) {
+    if (g_gameReg->IsEasyMode() && m_playerIndex == g_curPlayer) {
         i32 halfDamage = damage / 2;
         damage = halfDamage + halfDamage % 5;
     }

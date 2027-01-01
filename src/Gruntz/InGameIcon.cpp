@@ -81,10 +81,6 @@ i32 ToyPeek(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CToyPeek)
 }
 
-static inline b32 IsEasyMode(const CGruntzMgr* mgr) {
-    return mgr->GetEasyMode() != false && mgr->GetGameMode() == GAMEMODE_QUESTZ;
-}
-
 // @early-stop
 RVA(0x00095b10, 0x15f0)
 CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
@@ -266,28 +262,28 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
             SetPickupSoundCue("GAME_POWERUP");
             glitter = ICON_GLITTER_POWERUP_RED;
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETW") == 0) {
-            if (IsEasyMode(g_gameReg)) {
+            if (g_gameReg->IsEasyMode()) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
             m_object->SetSmarts(IDX(PICKUP_W));
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETA") == 0) {
-            if (IsEasyMode(g_gameReg)) {
+            if (g_gameReg->IsEasyMode()) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
             m_object->SetSmarts(IDX(PICKUP_A));
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETR") == 0) {
-            if (IsEasyMode(g_gameReg)) {
+            if (g_gameReg->IsEasyMode()) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
             m_object->SetSmarts(IDX(PICKUP_R));
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETP") == 0) {
-            if (IsEasyMode(g_gameReg)) {
+            if (g_gameReg->IsEasyMode()) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
@@ -672,12 +668,12 @@ CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     InGameTextVisibility visibilityMode = static_cast<InGameTextVisibility>(m_object->GetHealth());
     if (visibilityMode == INGAME_TEXT_EASY_ONLY) {
-        if (!IsEasyMode(g_gameReg)) {
+        if (!g_gameReg->IsEasyMode()) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             return;
         }
     } else if (visibilityMode == INGAME_TEXT_NORMAL_ONLY) {
-        if (IsEasyMode(g_gameReg)) {
+        if (g_gameReg->IsEasyMode()) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             return;
         }

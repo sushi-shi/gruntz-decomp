@@ -137,8 +137,7 @@ CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (timePerTile == 0) {
         timePerTile = g_buteMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
     }
-    if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ
-        && m_object->GetSmarts() != 1) {
+    if (g_gameReg->IsEasyMode() && m_object->GetSmarts() != 1) {
         timePerTile += 1000;
     }
     m_lifeTimer.Start(m_object->GetPoints());
@@ -618,7 +617,7 @@ void CSpotLight::BuildStateMap() {
 
 RVA(0x000b1af0, 0x318)
 i32 CSpotLight::Idle() {
-    if (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+    if (!g_gameReg->IsEasyMode()) {
         CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
             m_object->m_screenX,
             m_object->m_screenY,
@@ -834,7 +833,7 @@ RVA(0x000b2ca0, 0x29c)
 i32 CKitchenSlime::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
-    if (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+    if (!g_gameReg->IsEasyMode()) {
         i32 playerIndex;
         i32 unitIndex;
         CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
@@ -1136,7 +1135,7 @@ inline b32 CPathHazard::CheckGruntContact() {
         object->GetFrameImage()->GetAnchorY() + object->m_screenY - HAZARD_CONTACT_INSET_PX;
 
     CGruntzMgr* reg = g_gameReg;
-    if (reg->GetEasyMode() == false || reg->GetGameMode() != GAMEMODE_QUESTZ) {
+    if (!reg->IsEasyMode()) {
         i32 playerIndex;
         i32 unitIndex;
         CGrunt* grunt = reg->GetTriggerMgr()->FindGruntInArea(

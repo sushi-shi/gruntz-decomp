@@ -130,7 +130,7 @@ void CStaticHazard::BuildStateMap() {
 
 RVA(0x000fc0b0, 0xb2)
 i32 CStaticHazard::Idle() {
-    if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+    if (g_gameReg->IsEasyMode()) {
         return 0;
     }
     u32 phase = g_frameTime - m_pulseEpoch;

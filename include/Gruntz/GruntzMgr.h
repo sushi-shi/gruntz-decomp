@@ -29,6 +29,7 @@ class CDialog;
 
 #include <MidiMgr/MidiMgr.h>
 #include <Gruntz/GameLevel.h>
+#include <Gruntz/GameModeId.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/SpriteRefTable.h>
@@ -387,6 +388,9 @@ public:
 
     b32 GetEasyMode() const {
         return m_isEasyMode;
+    }
+    b32 IsEasyMode() const {
+        return GetEasyMode() != false && GetGameMode() == GAMEMODE_QUESTZ;
     }
     void SetEasyMode(b32 easyMode) {
         m_isEasyMode = easyMode;

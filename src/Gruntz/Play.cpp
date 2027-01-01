@@ -4743,8 +4743,7 @@ b32 CPlay::AddObjects() {
             if (m_levelTimer != NULL && m_mgr->GetGameMode() != GAMEMODE_MULTIPLAYER) {
                 i32 minutes = object->GetScore();
                 i32 seconds = object->GetPoints();
-                if (g_gameReg->GetEasyMode() != false
-                    && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+                if (g_gameReg->IsEasyMode()) {
                     minutes += minutes;
                     seconds += seconds;
                     if (seconds > 59) {

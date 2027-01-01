@@ -83,7 +83,7 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
             cell->m_objectId = 0;
             cell->m_tileId = -1;
 
-            if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+            if (g_gameReg->IsEasyMode()) {
                 BridgeTileId bridgeTile = static_cast<BridgeTileId>(tileId);
                 if (bridgeTile == BRIDGETILE_WATER_UP_ALT) {
                     SET_LEVEL_PLANE_CELL(grid, tileX, tileY, IDX(BRIDGETILE_WATER_UP));

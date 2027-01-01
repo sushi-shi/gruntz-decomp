@@ -136,8 +136,7 @@ void CObjectDropper::BuildStateMap() {
 
 RVA(0x000c62e0, 0x2dd)
 i32 CObjectDropper::Idle() {
-    if (m_dropTiming.Expired()
-        && (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ)) {
+    if (m_dropTiming.Expired() && !g_gameReg->IsEasyMode()) {
         CSprite* object = m_object;
         RECT box;
         SET_RECT_XY_EXTENTS(

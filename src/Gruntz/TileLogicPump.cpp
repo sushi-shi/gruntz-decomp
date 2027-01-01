@@ -337,7 +337,7 @@ i32 CCheckpointTrigger::Unset() {
     if (play->m_levelTimer != NULL) {
         i32 minutes = m_object->GetScore();
         i32 seconds = m_object->GetPoints();
-        if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+        if (g_gameReg->IsEasyMode()) {
             seconds += seconds;
             minutes += minutes;
             if (seconds > 59) {

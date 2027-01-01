@@ -2018,8 +2018,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             if (play->m_levelTimer != NULL) {
                 i32 mins = g_buteMgr.GetInt("Powerupz", "StopwatchMinutes", 1);
                 i32 secs = g_buteMgr.GetInt("Powerupz", "StopwatchSeconds", 0);
-                if (g_gameReg->GetEasyMode() != false
-                    && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+                if (g_gameReg->IsEasyMode()) {
                     secs += secs;
                     mins += mins;
                     if (secs > 59) {

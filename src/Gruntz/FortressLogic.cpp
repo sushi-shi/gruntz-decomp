@@ -918,7 +918,7 @@ i32 CTeleporter::Idle() {
 RVA(0x00041e90, 0x1ac)
 CSecretTeleporterTrigger::CSecretTeleporterTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
-    if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+    if (g_gameReg->IsEasyMode()) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     } else {
         CENTER_OBJECT_ON_TILE(m_object);

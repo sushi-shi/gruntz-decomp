@@ -439,8 +439,7 @@ void CGrunt::StepBehavior(char*) {
                     && (m_activePickupType != PICKUP_BOMB || IsNotAnimationAct("M"))
                     && m_entranceTiming.Expired()) {
                     i32 health;
-                    if (g_gameReg->GetEasyMode() != false
-                        && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+                    if (g_gameReg->IsEasyMode()) {
                         i32 damaged = m_health - 5;
                         health = max(0, damaged);
                     } else {
