@@ -58,9 +58,10 @@ void CConMgr::Term() {
 RVA(0x00037a70, 0x9a)
 CConInfo* CConMgr::AddCon(const char* name, unsigned long cmdDelay, unsigned long resendDelay) {
     CConInfo* node = new CConInfo;
-    node->m_name = name;
-    node->m_cmdDelay = cmdDelay;
-    node->m_resendDelay = resendDelay;
+    if (!node->Init(name, cmdDelay, resendDelay)) {
+        delete node;
+        return NULL;
+    }
     m_list.AddTail(node);
     return node;
 }

@@ -30,6 +30,13 @@ public:
         m_resendDelay = 0;
     }
 
+    b32 Init(const char* name, unsigned long cmdDelay, unsigned long resendDelay) {
+        m_name = name;
+        m_cmdDelay = cmdDelay;
+        m_resendDelay = resendDelay;
+        return true;
+    }
+
     RVA(0x00038120, 0x1d)
     CString GetName() {
         return m_name;
