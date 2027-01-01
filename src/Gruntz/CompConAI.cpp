@@ -2331,6 +2331,11 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied
     return true;
 }
 
+static inline void FinishRoute(CMapMgr* map, CGrunt* unit) {
+    map->Clip(NULL);
+    unit->ResetDwell();
+}
+
 RVA(0x0002e3a0, 0x7e1)
 b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
     CRect box(
@@ -2340,45 +2345,19 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
         unit->GetScreenTile().m_y + 7
     );
 
-    CGrunt* best = NULL;
     i32 bestDist = INT_MAX;
+    CGrunt* best = NULL;
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
         if (player == m_playerIndex) {
             continue;
         }
         for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
             CGrunt* u = m_gruntMgr->UnitAt(player, i);
-            if (u == NULL) {
-                continue;
-            }
-            if (!u->m_entranceCommitted) {
-                continue;
-            }
-            if (u->m_deathAnimStarted) {
-                continue;
-            }
-            if (u->IsBusy()) {
-                continue;
-            }
-            if (u->m_inCombat) {
-                continue;
-            }
-            if (!u->IsNotAnimationAct("C")) {
-                continue;
-            }
-            if (!u->IsNotAnimationAct("R")) {
-                continue;
-            }
-            if (!u->IsNotAnimationAct("J")) {
-                continue;
-            }
-            if (!u->IsNotAnimationAct("G")) {
-                continue;
-            }
-            if (!u->IsNotAnimationAct("L")) {
-                continue;
-            }
-            if (u->m_powerupType == GRUNT_GHOST) {
+            if (u == NULL || !u->IsEntranceCommitted() || u->IsDeathAnimationStarted()
+                || u->IsBusy() || u->IsInCombat() || !u->IsNotAnimationAct("C")
+                || !u->IsNotAnimationAct("R") || !u->IsNotAnimationAct("J")
+                || !u->IsNotAnimationAct("G") || !u->IsNotAnimationAct("L")
+                || u->GetPowerupType() == GRUNT_GHOST) {
                 continue;
             }
             Coord c = u->GetScreenTile();
@@ -2401,17 +2380,14 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             m_mapMgr->Clip(&box);
 
             i32 flags = 0;
-            PickupType prim = unit->GetActivePickupType();
-            PickupType t = unit->ResolveEquippedToolType(prim);
-            if (t == PICKUP_TOOB) {
+            PickupType tool = unit->GetActivePickupType();
+            if (unit->ResolveEquippedToolType(tool) == PICKUP_TOOB) {
                 flags = BATTLEZ_ROUTE_TOOB_TRAVERSAL;
             }
-            t = unit->ResolveEquippedToolType(prim);
-            if (t == PICKUP_WINGZ) {
+            if (unit->ResolveEquippedToolType(tool) == PICKUP_WINGZ) {
                 flags = BATTLEZ_ROUTE_WINGZ_TRAVERSAL;
             }
-            prim = unit->ResolveEquippedToolType(prim);
-            if (prim == PICKUP_SPRING) {
+            if (unit->ResolveEquippedToolType(tool) == PICKUP_SPRING) {
                 flags = BATTLEZ_ROUTE_SPRING_TRAVERSAL;
             }
             Coord bc = best->GetScreenTile();
@@ -2431,25 +2407,23 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
                     unit->SetAiState(AISTATE_SEEK);
                     unit->SetRoutePassableMask(0);
                 }
-                if (unit->IsEnemyDetectVoicePending()) {
-                    if (m_blockedVoiceTiming.Expired()) {
-                        unit->SetEnemyDetectVoicePending(false);
-                        CDynamic* lvl = unit->GetSpriteObject();
-
-                        RECT* hit = g_gameReg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect();
-                        if (::PtInRect(hit, lvl->m_screenX, lvl->m_screenY)) {
-                            g_gameReg->GetVoiceMgr()->PlayVoice(unit, 0x366, -1, 0, -1, -1);
-                        }
-                        m_blockedVoiceTiming.Clear();
-                        m_blockedVoiceTiming.Start(ENEMY_DETECT_VOICE_INTERVAL_MS);
+                if (unit->IsEnemyDetectVoicePending() && m_blockedVoiceTiming.Expired()) {
+                    unit->SetEnemyDetectVoicePending(false);
+                    CGruntzMgr* mgr = g_gameReg;
+                    if (::PtInRect(
+                            mgr->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(),
+                            unit->GetSpriteObject()->m_screenX,
+                            unit->GetSpriteObject()->m_screenY
+                        )) {
+                        mgr->GetVoiceMgr()->PlayVoice(unit, 0x366, -1, 0, -1, -1);
                     }
+                    m_blockedVoiceTiming.Clear();
+                    m_blockedVoiceTiming.Start(ENEMY_DETECT_VOICE_INTERVAL_MS);
                 }
 
-                m_mapMgr->Clip(NULL);
-                unit->ResetDwell();
+                FinishRoute(m_mapMgr, unit);
             } else {
-                m_mapMgr->Clip(NULL);
-                unit->ResetDwell();
+                FinishRoute(m_mapMgr, unit);
                 return false;
             }
         }
