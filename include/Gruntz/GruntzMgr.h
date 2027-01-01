@@ -20,6 +20,8 @@ GZ_ENUM_FORWARD(GameModeId);
 
 GZ_ENUM_FORWARD(WorldInitReportTag);
 
+GZ_ENUM_FORWARD(MovieId);
+
 class CDialog;
 
 #include <MidiMgr/MidiMgr.h>
@@ -463,9 +465,9 @@ public:
     CString m_strRezPath;
 
     CString m_strMoviePath;
-    b32 m_inGameDir;
-    b32 m_haveRez;
-    b32 m_haveMoviez;
+    b32 m_runsFromCd;
+    b32 m_rezOnCd;
+    b32 m_moviezOnCd;
     b32 m_isVoiceEnabled;
     b32 m_isAmbientEnabled;
     b32 m_isInterlaced;

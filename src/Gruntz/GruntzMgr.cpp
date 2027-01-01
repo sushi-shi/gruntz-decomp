@@ -380,12 +380,12 @@ CGruntzMgr::CGruntzMgr() {
     m_saveInfoRec = NULL;
     m_numRuns = 0;
     m_numMovies = 0;
-    m_reservedcc = 0x1e;
+    m_reservedcc = 30;
     SET_SIZE_COMPONENTS(m_modeSize, 0, 0);
     m_colorDepth = BPP_RGB_16;
-    m_inGameDir = true;
-    m_haveRez = false;
-    m_haveMoviez = false;
+    m_runsFromCd = true;
+    m_rezOnCd = false;
+    m_moviezOnCd = false;
     m_musicEnabled = true;
     m_soundEnabled = true;
     m_isVoiceEnabled = true;
@@ -398,7 +398,7 @@ CGruntzMgr::CGruntzMgr() {
     m_gameMode = GAMEMODE_NONE;
     m_isHighDetail = true;
     m_isEffectsEnabled = true;
-    m_computerPlayerCount = 3;
+    m_computerPlayerCount = PLAYER_SLOT_COUNT - 1;
 }
 
 RVA(0x00083300, 0x17)
@@ -3911,17 +3911,17 @@ b32 CGruntzMgr::MakeRezPath() {
     }
 
     char drive = GetGruntzDriveLetter();
-    m_inGameDir = (drive == cwd[0]);
+    m_runsFromCd = (drive == cwd[0]);
     b32 rezFound = true;
 
     CString rez("Gruntz.REZ");
-    m_haveRez = false;
+    m_rezOnCd = false;
     m_strRezPath.Format("%s\\%s", cwd, static_cast<LPCTSTR>(rez));
     if (!FileExists(m_strRezPath)) {
         if (drive) {
             m_strRezPath.Format("%c:\\DATA\\%s", drive, static_cast<LPCTSTR>(rez));
             if (FileExists(m_strRezPath)) {
-                m_haveRez = true;
+                m_rezOnCd = true;
             } else {
                 rezFound = false;
             }
@@ -3935,9 +3935,9 @@ b32 CGruntzMgr::MakeRezPath() {
     CString fecLo("GruntzLo.FEC");
     CString fec(g_enableHqMovie ? fecHi : fecLo);
 
-    m_haveMoviez = false;
+    m_moviezOnCd = false;
     m_strMoviePath.Format("%s\\%s", cwd, static_cast<LPCTSTR>(fecHi));
-    if (!m_inGameDir && !FileExists(m_strMoviePath)) {
+    if (!m_runsFromCd && !FileExists(m_strMoviePath)) {
         movieFound = false;
         if (!g_enableHqMovie) {
             m_strMoviePath.Format("%s\\%s", cwd, static_cast<LPCTSTR>(fecLo));
@@ -3949,7 +3949,7 @@ b32 CGruntzMgr::MakeRezPath() {
     if (!movieFound && drive) {
         m_strMoviePath.Format("%c:\\MOVIEZ\\%s", drive, static_cast<LPCTSTR>(fec));
         if (FileExists(m_strMoviePath)) {
-            m_haveMoviez = true;
+            m_moviezOnCd = true;
         }
     }
 
