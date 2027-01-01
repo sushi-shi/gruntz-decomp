@@ -1,0 +1,124 @@
+# Brief for one matching lane
+
+You own the functions below 100 in the units the coordinator names. Other
+workers own other units and may be editing them right now.
+
+## Setup
+
+- Work only in your worktree. Run everything inside `nix develop --command
+  bash -c '...'`, commits too. `gruntz` works on the checkout you stand in.
+- Do all the work yourself. Commit on your branch per function. No push, no
+  `gruntz verify bank`.
+- Read first: [AGENTS.md](../../AGENTS.md) (takes precedence; its "Workflow"
+  and "Matching rules" are the procedure), then the skills `match`,
+  `wall-identifier`, `holista`, `helper-placement` and `sibling-evidence` in
+  `.agents/skills/`.
+- Never run the game, never use a decompiler on any Gruntz build.
+
+## Order of work
+
+1. `gruntz match <unit>` lists each function below 100 with its current score,
+   its best (MAX) and its all-time peak (HIST).
+2. **Lost matches first**: a function whose HIST is above its MAX matched
+   better under an earlier source. `docs/todos/syntactic-recovery.tsv` and
+   `docs/todos/state-drops.tsv` say why most of them fell. Find the revision
+   (`git log -S`, `git log -L :Function:file`), see what changed since, and
+   take the better form back unless the newer one is right by evidence and
+   only compiler state differs.
+3. Then by score, highest first: a function at 99 is usually one decision
+   away, and what it teaches often repairs a neighbour.
+4. For each function: `gruntz walls priors <rva>`, `gruntz walls diagnose
+   <rva> --asm`, `gruntz walls semdiff <rva>`, `gruntz walls diff <rva>` for
+   the whole function. Classify the difference before editing: referents,
+   calls and inlining, control flow, registers and scheduling.
+5. Grep `docs/todos/cleanup-proposals/*.md` for the function's name: the
+   cleanup lanes wrote down what they tried and what still differs.
+
+## What is known about this compiler
+
+- **Inlining is budgeted per calling function.** cl 5.0 expands inline calls
+  until the caller's cost budget is used up, then calls the out-of-line copy.
+  Where retail calls and ours expands, our function lacks cost in front of
+  that site: an inline member still written as plain field access, a missing
+  constructor, a macro that was a call. Where retail expands and ours calls,
+  ours has too much. `gruntz walls inline-trace` and `inline-solve` model it,
+  and take `--try`.
+- Measured costs: a pair of braces around one statement in an inline body 2;
+  `x == false` 2 more than `!x`; `(a & b) != 0` 2 more than `(a & b)`; a local
+  that is assigned 5 to 6; an accessor in place of a member 2. So the spelling
+  of an inline body is evidence, and the formatter inserts no braces.
+- The engine libraries (`Wap`, `Wwd`) are compiled with `/Ob2`: small members
+  that are not marked inline are expanded and their bodies still kept. A body
+  nobody calls in retail is such a member. Settings per project:
+  [project-settings.md](../vc5/project-settings.md).
+- A shared inline's out-of-line copy is kept from the first object on the link
+  line that emits it: [comdat-order.md](../vc5/comdat-order.md). `gruntz exact
+  marks --source` lists what retail keeps elsewhere.
+- Name hashes decide the order of locals on the frame and of uninitialised
+  globals: [patterns](../vc5/patterns/) and
+  [data-layout.md](../vc5/data-layout.md).
+- A function that reads 0.00 shows its aligned-instruction count in `gruntz
+  match`; compare candidates by that.
+
+## Tools
+
+- `gruntz match <unit> --try FILE` scores another source for the unit without
+  touching the tree; `--try include/X.h=FILE --units A,B` a header variant.
+- `gruntz build --moved` after a header edit lists what moved, split into
+  units whose own source changed and units that only saw the header.
+- `gruntz sibling find <rva>` and `gruntz sibling diff <rva> <build>`: the
+  other Gruntz builds, Claw and Get Medieval. A second compiled version of the
+  same source decides between spellings retail cannot tell apart.
+- `gruntz sema xref`, `gruntz sema disasm`, `gruntz sema class`: the retail
+  image, assembly only.
+
+## Rules
+
+- No permutation searches, no declarations or locals added to steer codegen,
+  no fake code. A lever is an A/B experiment that is removed again.
+- A change must be explained by evidence: retail's bytes, a sibling build,
+  surviving source, or a cost the compiler is known to charge.
+- An unedited function in another unit that moves after your header edit is a
+  state drop: record it, do not chase it. A current score below a held MAX
+  with unchanged statements is for the names-in-front table, not for you.
+- Keep a 100% match even when its source breaks a project rule; write the
+  function, the rule and the deviation into your proposals file for
+  `docs/todos/rule-exceptions.tsv`.
+- When the evidence runs out, write down exactly what still differs (which
+  instructions, which decision) in a short comment marker as
+  [comment-markers.md](comment-markers.md) defines, mark a complete body whose
+  residue is bounded `@early-stop`, and move on.
+- Cross-unit changes (a member moved into a header, a renamed helper) are
+  yours when your function needs them and the other users keep their code;
+  measure with `gruntz build --moved` and say so in the report.
+
+## A rename pass may be running
+
+A tree-wide rename pass lands in checkpoints. When the coordinator says so, or
+at your own clean commits, `git rebase main`: a conflict is main's new name in
+a line you edited, so keep your statement with main's names, then `gruntz
+build` and `gruntz match` your units again.
+
+## What you commit
+
+Your source edits, and in `config/reviews/pending/`:
+
+- `<lane>.state-drops.tsv`, columns `rva unit function lost_max cur cause`,
+  for functions whose best score fell.
+- `<lane>.proposals.md` for what you found and could not do.
+
+`README.md`, `config/reviews/*.tsv`, `docs/todos/*.tsv`,
+`config/match_baseline.tsv` and `config/exact/link-marks.tsv` are written by
+the landing.
+
+## Finish
+
+`gruntz build verify` once (a recorded drop is expected to show), `gruntz
+link` with no unresolved external, a clean tree.
+
+## Report
+
+Per function: score before and after, what differed, the evidence for the
+change, or what still differs and why the evidence ran out. Members or helpers
+recovered and every other function each repaired. State drops. What in the
+tools slowed you down.
