@@ -21,8 +21,6 @@ struct CNetMsg {
     GZ_ENUM_STORAGE(NetPacketFlags, u8) m_flags;
     NetMsgId m_messageId;
     i32 m_value;
-    // @identity-TODO: sent with every message of this size; nothing writes or
-    // reads it.
     i32 m_reserved;
 };
 
@@ -30,8 +28,6 @@ struct CNetOptionsStatePacket {
     GZ_ENUM_STORAGE(NetPacketFlags, u8) m_flags;
     NetMsgId m_messageId;
     i32 m_value;
-    // @identity-TODO: each options packet global owns a whole wire buffer; the
-    // senders transmit the header only and nothing reads this part.
     char m_payload[NET_COMMAND_WIRE_BUFFER_BYTES - 3 * sizeof(i32)];
 };
 
@@ -47,8 +43,6 @@ struct CNetVersionPacket {
     NetMsgId m_messageId;
     i32 m_buteChecksum;
     i32 m_cfgWord;
-    // @identity-TODO: sent zero by SendVersionInfo and ignored by HandleVersionCheck;
-    // the transmitted packet size and following version fields require this storage.
     char m_reserved[8];
     i32 m_gameVersion;
     i32 m_rezSync;
@@ -88,9 +82,7 @@ struct CNetPlayerUpdatePacket {
     GZ_ENUM_STORAGE(ColorTint, u8) m_color;
     u8 m_humanControlled;
     GZ_ENUM_STORAGE(BattlezDifficulty, u8) m_difficulty;
-    // @identity-TODO: broadcast zero and skipped by ApplyPlayerUpdate. The
-    // registration packet uses the corresponding byte for its preferred slot.
-    u8 m_reserved;
+    u8 m_preferredPlayerIndex;
     u8 m_maxGruntz;
     u8 m_ready;
     i32 m_networkPlayerId;
@@ -102,9 +94,7 @@ struct CNetPlayerRecord {
     GZ_ENUM_STORAGE(ColorTint, u8) m_color;
     u8 m_humanControlled;
     GZ_ENUM_STORAGE(BattlezDifficulty, u8) m_difficulty;
-    // @identity-TODO: retained in the player-table wire record, between difficulty
-    // and maximum grunt count; the table sender and receiver assign it no meaning.
-    u8 m_reserved;
+    u8 m_preferredPlayerIndex;
     u8 m_maxGruntz;
     u8 m_ready;
     i32 m_networkPlayerId;

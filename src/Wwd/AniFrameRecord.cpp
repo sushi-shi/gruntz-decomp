@@ -26,7 +26,7 @@ b32 CAniFrameRecord::Parse(CSoundMgr* soundRegistry, const i16* recordWords) {
     m_eventCode = *p++;
     m_positionParameterX = *p++;
     m_positionParameterY = *p++;
-    m_reserved28 = static_cast<u16>(*p++);
+    m_unused = static_cast<u16>(*p++);
     m_cues = NULL;
     m_cueCount = 0;
     g_aniParsedCueListBytes = 0;

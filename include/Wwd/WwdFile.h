@@ -20,12 +20,10 @@ GZ_ENUM_CONST_BEGIN(WwdFormatConstants)
 GZ_ENUM_CONST_END(WwdFormatConstants)
 
 struct WwdHeader {
-    // @identity-TODO: the reserved words occupy fixed WWD header positions;
-    // header validation and main-block loading never interpret them.
     u32 m_headerSize;
-    u32 m_reserved04;
+    u32 m_reserved1;
     u32 m_flags;
-    u32 m_reserved0c;
+    u32 m_reserved2;
     char m_name[0x40];
     char m_author[0x40];
     char m_birth[0x40];
@@ -34,27 +32,25 @@ struct WwdHeader {
     char m_palRez[0x80];
     i32 m_startX;
     i32 m_startY;
-    u32 m_reserved2d8;
+    u32 m_reserved3;
     u32 m_numPlanes;
     u32 m_planesOffset;
     u32 m_tileDescriptionsOffset;
     u32 m_mainBlockLength;
     u32 m_checksum;
-    u32 m_reserved2f0;
+    u32 m_reserved4;
     char m_launchApp[0x80];
     char m_imageSet[4][0x80];
     char m_prefix[4][0x20];
 };
 
 struct WwdPlaneHeader {
-    // @identity-TODO: plane readers skip the reserved words; m_name and the
-    // complete plane-header stride require their storage.
     u32 m_headerSize;
-    u32 m_reserved04;
+    u32 m_reserved1;
     GZ_ENUM_STORAGE(WwdPlaneFlags, u32) m_flags;
 
-    u32 m_reserved0c;
-    char m_name[0x50 - 0x10];
+    u32 m_reserved2;
+    char m_name[0x40];
     i32 m_pixelWidth;
     i32 m_pixelHeight;
     i32 m_tilePixelWidth;
@@ -72,7 +68,7 @@ struct WwdPlaneHeader {
     u32 m_imageSetsOffset;
     u32 m_objectsOffset;
     i32 m_zCoord;
-    u32 m_reserved94[3];
+    u32 m_reserved3[3];
 };
 
 class CDirectDrawSurface;
@@ -134,12 +130,10 @@ struct PlaneObjectRecord {
 };
 
 struct WwdTileDescTable {
-    // @identity-TODO: descriptor loading uses m_count and m_descriptors only;
-    // the intervening reserved words remain part of the file-header layout.
     u32 m_headerSize;
-    u32 m_reserved04;
+    u32 m_reserved1;
     u32 m_count;
-    u32 m_reserved0c[5];
+    u32 m_reserved2[5];
     char m_descriptors[1];
 };
 

@@ -89,7 +89,7 @@ public:
     // m_positionMode selects plot offsets, relative motion, or absolute position.
     i32 m_positionParameterX;
     i32 m_positionParameterY;
-    u16 m_reserved28; // parsed from ANI frame record; never read
+    u16 m_unused;
     i32 m_cueCount;
     CSound** m_cues;
 };

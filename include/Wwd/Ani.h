@@ -11,14 +11,12 @@
 class CRezItm;
 
 struct CAniSource {
-    // @identity-TODO: the frame records follow the header; neither retained span
-    // is interpreted by the ANI readers.
-    char m_pad00[0x8];
+    i32 m_reserved1[2];
     i32 m_flags;
     i32 m_recordCount;
 
     u32 m_nameLengthBytes;
-    char m_pad14[0xc];
+    i32 m_reserved2[3];
 };
 
 // @identity-TODO: the original class spelling is not established.

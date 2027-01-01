@@ -19,8 +19,6 @@ struct CSnapshotHeader {
     char m_name[256];
     u32 m_childCount;
     u32 m_objIdCounter;
-    // @identity-TODO: SaveSnapshot zeroes and writes the complete header;
-    // LoadSnapshot reads this tail but assigns no meaning to its bytes.
     char m_reserved[8];
 };
 
