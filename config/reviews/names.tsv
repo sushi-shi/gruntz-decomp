@@ -808,7 +808,7 @@ field:CDirectDrawMgr::m_directDraw1	field	CDirectDrawMgr::m_directDraw1	include/
 field:CDirectDrawMgr::m_displayColorDepth	field	CDirectDrawMgr::m_displayColorDepth	include/DDrawMgr/ddrawmgr.h	13	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_displayModes	field	CDirectDrawMgr::m_displayModes	include/DDrawMgr/ddrawmgr.h	12	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_driverCaps	field	CDirectDrawMgr::m_driverCaps	include/DDrawMgr/ddrawmgr.h	6	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
-field:CDirectDrawMgr::m_hasPalette	field	CDirectDrawMgr::m_hasPalette	include/DDrawMgr/ddrawmgr.h	12	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
+field:CDirectDrawMgr::m_hasPalette	field	CDirectDrawMgr::m_hasPalette	include/DDrawMgr/ddrawmgr.h	11	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_helCaps	field	CDirectDrawMgr::m_helCaps	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_lastError	field	CDirectDrawMgr::m_lastError	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_palette	field	CDirectDrawMgr::m_palette	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
@@ -864,7 +864,7 @@ method:CDirectDrawMgr::GetFreeVidMem	method	CDirectDrawMgr::GetFreeVidMem	includ
 method:CDirectDrawMgr::GetGDISurface	method	CDirectDrawMgr::GetGDISurface	include/DDrawMgr/ddrawmgr.h	0	string	CDirectDrawMgr::GetGDISurface() - Cannot get the GDI surface!		not judged: library object	d7c55098d861	auto:string	
 method:CDirectDrawMgr::GetModeDesc	method	CDirectDrawMgr::GetModeDesc	include/DDrawMgr/ddrawmgr.h	8	ours			not judged: no retail address	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::GetPaletteEntries	method	CDirectDrawMgr::GetPaletteEntries	include/DDrawMgr/ddrawmgr.h	0	ours			not judged: no retail address	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
-method:CDirectDrawMgr::HasPalette	method	CDirectDrawMgr::HasPalette	include/DDrawMgr/ddrawmgr.h	1	ours			not judged: no retail address	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
+method:CDirectDrawMgr::HasPalette	method	CDirectDrawMgr::HasPalette	include/DDrawMgr/ddrawmgr.h	2	ours			not judged: no retail address	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::Init	method	CDirectDrawMgr::Init	include/DDrawMgr/ddrawmgr.h	0	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::LoadDisplayPaletteFromFile	method	CDirectDrawMgr::LoadDisplayPaletteFromFile	include/DDrawMgr/ddrawmgr.h	0	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::LoadFileSurface	method	CDirectDrawMgr::LoadFileSurface	include/DDrawMgr/ddrawmgr.h	3	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
@@ -1427,7 +1427,7 @@ macro:GZ_ENUM_RETURN	macro	GZ_ENUM_RETURN	include/Enums.h	2	ours				b6a495f506f5
 macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	32	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
-macro:HAS	macro	HAS	include/Enums.h	110	ours				b6a495f506f5	pending	
+macro:HAS	macro	HAS	include/Enums.h	104	ours				b6a495f506f5	pending	
 macro:IDX	macro	IDX	include/Enums.h	2023	ours				b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	3	ours				f082d3d92718	keep	the font file and its renderer: the whole of one archive between NetMgr.lib and the FEC archive (config/link_archives.tsv, anon26)
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	keep	our name: a library class without RTTI or a jump. LithTech's later LithFont shares nothing with it
@@ -1609,13 +1609,13 @@ class:CAniAdvanceCursor	class	CAniAdvanceCursor	include/Gruntz/AniAdvanceCursor.
 field:CAniAdvanceCursor::m_animation	field	CAniAdvanceCursor::m_animation	include/Gruntz/AniAdvanceCursor.h	32	ours				04d24a9efc4d	keep	ours: the CAni it plays
 field:CAniAdvanceCursor::m_consumeEvents	field	CAniAdvanceCursor::m_consumeEvents	include/Gruntz/AniAdvanceCursor.h	7	ours				04d24a9efc4d	keep	ours: an event is returned once
 field:CAniAdvanceCursor::m_currentEventCode	field	CAniAdvanceCursor::m_currentEventCode	include/Gruntz/AniAdvanceCursor.h	16	ours				04d24a9efc4d	keep	ours: returned while the record runs
-field:CAniAdvanceCursor::m_currentRecord	field	CAniAdvanceCursor::m_currentRecord	include/Gruntz/AniAdvanceCursor.h	35	ours				04d24a9efc4d	keep	ours
+field:CAniAdvanceCursor::m_currentRecord	field	CAniAdvanceCursor::m_currentRecord	include/Gruntz/AniAdvanceCursor.h	37	ours				04d24a9efc4d	keep	ours
 field:CAniAdvanceCursor::m_durationScale	field	CAniAdvanceCursor::m_durationScale	include/Gruntz/AniAdvanceCursor.h	9	ours				04d24a9efc4d	keep	ours: CAni's factor for every duration
 field:CAniAdvanceCursor::m_finished	field	CAniAdvanceCursor::m_finished	include/Gruntz/AniAdvanceCursor.h	12	ours				04d24a9efc4d	keep	ours: the last record has begun
-field:CAniAdvanceCursor::m_pendingEventCode	field	CAniAdvanceCursor::m_pendingEventCode	include/Gruntz/AniAdvanceCursor.h	17	ours				04d24a9efc4d	keep	ours: event of the record that begins, returned when the time of the one before is up
+field:CAniAdvanceCursor::m_pendingEventCode	field	CAniAdvanceCursor::m_pendingEventCode	include/Gruntz/AniAdvanceCursor.h	16	ours				04d24a9efc4d	keep	ours: event of the record that begins, returned when the time of the one before is up
 field:CAniAdvanceCursor::m_recordDurationRemaining	field	CAniAdvanceCursor::m_recordDurationRemaining	include/Gruntz/AniAdvanceCursor.h	18	ours				04d24a9efc4d	keep	ours: milliseconds or updates, by m_useElapsedTime
 field:CAniAdvanceCursor::m_recordIndex	field	CAniAdvanceCursor::m_recordIndex	include/Gruntz/AniAdvanceCursor.h	13	ours				04d24a9efc4d	keep	ours
-field:CAniAdvanceCursor::m_sprite	field	CAniAdvanceCursor::m_sprite	include/Gruntz/AniAdvanceCursor.h	22	ours				04d24a9efc4d	keep	renamed from CAniAdvanceCursor::m_boundObject. done: a CSprite*, set by BindSprite; only AniAdvanceCursor.cpp and its header use it
+field:CAniAdvanceCursor::m_sprite	field	CAniAdvanceCursor::m_sprite	include/Gruntz/AniAdvanceCursor.h	24	ours				04d24a9efc4d	keep	renamed from CAniAdvanceCursor::m_boundObject. done: a CSprite*, set by BindSprite; only AniAdvanceCursor.cpp and its header use it
 field:CAniAdvanceCursor::m_useElapsedTime	field	CAniAdvanceCursor::m_useElapsedTime	include/Gruntz/AniAdvanceCursor.h	7	ours				04d24a9efc4d	keep	ours: the record counts milliseconds
 method:CAniAdvanceCursor::Advance	method	CAniAdvanceCursor::Advance	include/Gruntz/AniAdvanceCursor.h	65	ours			not judged: library object	ce15a7085f0c	keep	ours: the family's Update(unsigned long) is as likely, no jump tests it
 method:CAniAdvanceCursor::AdvanceToNextRecord	method	CAniAdvanceCursor::AdvanceToNextRecord	include/Gruntz/AniAdvanceCursor.h	6	ours			not judged: no retail address	ce15a7085f0c	keep	ours: the next record, or the first behind the last
@@ -1632,6 +1632,7 @@ method:CAniAdvanceCursor::RestartAtSecond	method	CAniAdvanceCursor::RestartAtSec
 method:CAniAdvanceCursor::Serialize	method	CAniAdvanceCursor::Serialize	include/Gruntz/AniAdvanceCursor.h	1	sdk	a method of an SDK base class		not judged: library object	ec0c9a5f404a	auto:sdk	
 method:CAniAdvanceCursor::SetAnimation	method	CAniAdvanceCursor::SetAnimation	include/Gruntz/AniAdvanceCursor.h	2	ours			not judged: library object	ce15a7085f0c	keep	ours; CSprite::SetAni is the proven name of the function around it
 method:CAniAdvanceCursor::SetConsumeAnimationEvents	method	CAniAdvanceCursor::SetConsumeAnimationEvents	include/Gruntz/AniAdvanceCursor.h	1	ours			not judged: no retail address	ce15a7085f0c	keep	accessor of m_consumeEvents
+method:CAniAdvanceCursor::SetPendingEventCode	method	CAniAdvanceCursor::SetPendingEventCode	include/Gruntz/AniAdvanceCursor.h	2	ours			not judged: no retail address	ce15a7085f0c	pending	
 method:CAniAdvanceCursor::StartTiming	method	CAniAdvanceCursor::StartTiming	include/Gruntz/AniAdvanceCursor.h	1	ours			not judged: no retail address	ce15a7085f0c	keep	inferred: duration, unit and scale of the record that begins
 method:CAniAdvanceCursor::Term	method	CAniAdvanceCursor::Term	include/Gruntz/AniAdvanceCursor.h	1	ours			not judged: library object	ce15a7085f0c	keep	renamed from CAniAdvanceCursor::Unload. the override of CWapObj::Unload (inferred: Term)
 file:AniAdvanceCursorInline.h	file	AniAdvanceCursorInline.h	include/Gruntz/AniAdvanceCursorInline.h	12	ours				16b91eb66fbd	keep	ours: its inline members that need CAni
@@ -3277,7 +3278,7 @@ global:theApp	global	theApp	include/Gruntz/GameText.h	1	ours				33a5e70cdf81	pro
 file:GlyphStringDraw.h	file	GlyphStringDraw.h	include/Gruntz/GlyphStringDraw.h	37	ours				95a2205309c8	pending	
 function:DrawTextToBackSurface	function	DrawTextToBackSurface	include/Gruntz/GlyphStringDraw.h	3	ours			out	39bec0887813	pending	
 function:DrawTextToOverlaySurface	function	DrawTextToOverlaySurface	include/Gruntz/GlyphStringDraw.h	30	ours			out	39bec0887813	pending	
-typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	205	lineage	nolf-global-point-in-rect			2d2e1469e6f9	auto:lineage	
+typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	206	lineage	nolf-global-point-in-rect			2d2e1469e6f9	auto:lineage	
 file:Grunt.h	file	Grunt.h	include/Gruntz/Grunt.h	59	ours				5dab704e7788	keep	holds CGrunt (RTTI)
 class:CGrunt	class	CGrunt	include/Gruntz/Grunt.h	545	rtti	RTTI class CGrunt		fits	49959b8ddadb	auto:rtti	
 enum:CGruntDirectionData::NameSlot	enum	CGruntDirectionData::NameSlot	include/Gruntz/Grunt.h	0	ours				ecafb2571d1a	keep	names its domain
@@ -6544,7 +6545,7 @@ field:CPlay::m_darknessCurseActive	field	CPlay::m_darknessCurseActive	include/Gr
 field:CPlay::m_darknessCurseTimer	field	CPlay::m_darknessCurseTimer	include/Gruntz/Play.h	4	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_defeatCountdownActive	field	CPlay::m_defeatCountdownActive	include/Gruntz/Play.h	12	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_defeatCountdownTimer	field	CPlay::m_defeatCountdownTimer	include/Gruntz/Play.h	4	ours				a3de2154bde8	keep	renamed from CPlay::m_defeatCountdownTiming. done; a CTimer like the others
-field:CPlay::m_drewThisFrame	field	CPlay::m_drewThisFrame	include/Gruntz/Play.h	9	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
+field:CPlay::m_drewThisFrame	field	CPlay::m_drewThisFrame	include/Gruntz/Play.h	8	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_focusPlayerIndex	field	CPlay::m_focusPlayerIndex	include/Gruntz/Play.h	7	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_gruntPlacementActive	field	CPlay::m_gruntPlacementActive	include/Gruntz/Play.h	16	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_helpMessageActive	field	CPlay::m_helpMessageActive	include/Gruntz/Play.h	18	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
@@ -6572,9 +6573,9 @@ field:CPlay::m_monitorCurseTimer	field	CPlay::m_monitorCurseTimer	include/Gruntz
 field:CPlay::m_packetsRcvd	field	CPlay::m_packetsRcvd	include/Gruntz/Play.h	4	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_packetsSent	field	CPlay::m_packetsSent	include/Gruntz/Play.h	5	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_pad1b8	field	CPlay::m_pad1b8	include/Gruntz/Play.h	0	ours		address-name		6b85242a9a18	todo	a word no function touches; it keeps the offsets
-field:CPlay::m_pathPreviewColor	field	CPlay::m_pathPreviewColor	include/Gruntz/Play.h	7	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
-field:CPlay::m_pathPreviewDestination	field	CPlay::m_pathPreviewDestination	include/Gruntz/Play.h	13	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
-field:CPlay::m_pathPreviewSource	field	CPlay::m_pathPreviewSource	include/Gruntz/Play.h	12	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
+field:CPlay::m_pathPreviewColor	field	CPlay::m_pathPreviewColor	include/Gruntz/Play.h	6	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
+field:CPlay::m_pathPreviewDestination	field	CPlay::m_pathPreviewDestination	include/Gruntz/Play.h	11	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
+field:CPlay::m_pathPreviewSource	field	CPlay::m_pathPreviewSource	include/Gruntz/Play.h	11	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_pickupPlacementActive	field	CPlay::m_pickupPlacementActive	include/Gruntz/Play.h	17	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_placedObjectCells	field	CPlay::m_placedObjectCells	include/Gruntz/Play.h	6	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_playerCommandPending	field	CPlay::m_playerCommandPending	include/Gruntz/Play.h	16	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
@@ -6734,6 +6735,7 @@ method:CPlay::SetSoundDelays	method	CPlay::SetSoundDelays	include/Gruntz/Play.h	
 method:CPlay::SetTinyViewportCurse	method	CPlay::SetTinyViewportCurse	include/Gruntz/Play.h	4	ours			out	10251683e091	keep	describes the function; our name, out of retail's jump-table order
 method:CPlay::SetWarpStonePosition	method	CPlay::SetWarpStonePosition	include/Gruntz/Play.h	4	ours			not judged: no retail address	10251683e091	pending	
 method:CPlay::ShowHelpMessage	method	CPlay::ShowHelpMessage	include/Gruntz/Play.h	1	ours			out	10251683e091	keep	describes the function; our name, out of retail's jump-table order
+method:CPlay::ShowPathPreview	method	CPlay::ShowPathPreview	include/Gruntz/Play.h	2	ours			not judged: no retail address	10251683e091	pending	
 method:CPlay::ShrinkView	method	CPlay::ShrinkView	include/Gruntz/Play.h	1	ours			fits	10251683e091	proven	jump table: with `EnlargeView` (was ShrinkViewport)
 method:CPlay::StartCurseMidi	method	CPlay::StartCurseMidi	include/Gruntz/Play.h	4	ours			fits	10251683e091	proven	jump table: with `StopCurseMidi` (was PlayCurseMusic)
 method:CPlay::StartLevelPlay	method	CPlay::StartLevelPlay	include/Gruntz/Play.h	4	ours			out	10251683e091	keep	ours: StartGame is refuted by the narrower slots of the third list
@@ -8932,7 +8934,7 @@ field:CWorldMgr::m_largeActiveGridCellSize	field	CWorldMgr::m_largeActiveGridCel
 field:CWorldMgr::m_largeActiveRegionSize	field	CWorldMgr::m_largeActiveRegionSize	include/Gruntz/WorldMgr.h	5	ours				6585a813fa13	keep	renamed from CGameLevel::m_largeActiveRegionSize. as m_defaultActiveRegionSize, for large objects
 field:CWorldMgr::m_levelName	field	CWorldMgr::m_levelName	include/Gruntz/WorldMgr.h	3	ours				6585a813fa13	keep	renamed from CGameLevel::m_levelName. the level name of the WWD header
 field:CWorldMgr::m_mainIndex	field	CWorldMgr::m_mainIndex	include/Gruntz/WorldMgr.h	12	ours				6585a813fa13	keep	renamed from CGameLevel::m_mainIndex. index of the main plane in m_planes
-field:CWorldMgr::m_mainPlane	field	CWorldMgr::m_mainPlane	include/Gruntz/WorldMgr.h	152	ours				6585a813fa13	keep	renamed from CGameLevel::m_mainPlane. the plane whose flag word marks it as the main one
+field:CWorldMgr::m_mainPlane	field	CWorldMgr::m_mainPlane	include/Gruntz/WorldMgr.h	139	ours				6585a813fa13	keep	renamed from CGameLevel::m_mainPlane. the plane whose flag word marks it as the main one
 field:CWorldMgr::m_maxStepX	field	CWorldMgr::m_maxStepX	include/Gruntz/WorldMgr.h	5	ours				6585a813fa13	keep	renamed from CGameLevel::m_maxStepX. longest horizontal step MoveToward passes on at once
 field:CWorldMgr::m_maxStepY	field	CWorldMgr::m_maxStepY	include/Gruntz/WorldMgr.h	5	ours				6585a813fa13	keep	renamed from CGameLevel::m_maxStepY. longest vertical step MoveToward passes on at once
 field:CWorldMgr::m_planes	field	CWorldMgr::m_planes	include/Gruntz/WorldMgr.h	35	ours				6585a813fa13	keep	renamed from CGameLevel::m_planes. the planes of the level
@@ -9040,6 +9042,7 @@ method:CWorldMgr::UpdateActiveRegionSizes	method	CWorldMgr::UpdateActiveRegionSi
 method:CWorldMgr::UpdatePlaneViewports	method	CWorldMgr::UpdatePlaneViewports	include/Gruntz/WorldMgr.h	5	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::UpdatePlaneViewports. hands a viewport to every plane
 method:CWorldMgr::ValidateAllPlanes	method	CWorldMgr::ValidateAllPlanes	include/Gruntz/WorldMgr.h	0	ours			not judged: library object	4e3f70284a23	keep	renamed from CGameLevel::ValidateAllPlanes. lets every plane test its objects
 method:CWorldMgr::ViewportToWorld	method	CWorldMgr::ViewportToWorld	include/Gruntz/WorldMgr.h	13	ours			not judged: no retail address	4e3f70284a23	keep	renamed from CGameLevel::ViewportToWorld. screen position to world position
+method:CWorldMgr::WorldToViewport	method	CWorldMgr::WorldToViewport	include/Gruntz/WorldMgr.h	14	ours			not judged: no retail address	4e3f70284a23	pending	
 file:WorldMgrInline.h	file	WorldMgrInline.h	include/Gruntz/WorldMgrInline.h	1	ours				4c9b945c9082	keep	renamed from GameLevelInline.h. the inline helpers of the level code that need the object classes
 function:SetLevelViewport	function	SetLevelViewport	include/Gruntz/WorldMgrInline.h	1	ours			not judged: no retail address	7b4aeeb37e01	keep	fills a viewport rectangle from a width and a height
 file:Wormhole.h	file	Wormhole.h	include/Gruntz/Wormhole.h	5	ours				dee77af3c2e9	keep	named for what it declares
@@ -9158,9 +9161,9 @@ file:FileImageParse.h	file	FileImageParse.h	include/Image/FileImageParse.h	2	our
 macro:BEGIN_FILE_IMAGE_PARSE	macro	BEGIN_FILE_IMAGE_PARSE	include/Image/FileImageParse.h	3	ours				3280fbde35aa	keep	file type to image format, then the bytes; the same text in three functions, and the local it declares shows in all of them
 file:FileImageRecords.h	file	FileImageRecords.h	include/Image/FileImageRecords.h	2	ours				d9f0d8fd669e	keep	the BMP and PCX records of the surface loaders
 field:Bmp256Info::colors	field	Bmp256Info::colors	include/Image/FileImageRecords.h	9	ours				a12bd04e566e	keep	renamed from Bmp256Info::m_bmiColors. the surviving twin DIB_BMI256 of dib.h has hdr and colors; DIRPAL.cpp uses it (proposals)
-field:Bmp256Info::hdr	field	Bmp256Info::hdr	include/Image/FileImageRecords.h	16	ours				a12bd04e566e	keep	renamed from Bmp256Info::m_bmiHeader. the surviving twin DIB_BMI256 of dib.h has hdr and colors; goes with colors (proposals)
+field:Bmp256Info::hdr	field	Bmp256Info::hdr	include/Image/FileImageRecords.h	14	ours				a12bd04e566e	keep	renamed from Bmp256Info::m_bmiHeader. the surviving twin DIB_BMI256 of dib.h has hdr and colors; goes with colors (proposals)
 field:BmpFileImage::m_fh	field	BmpFileImage::m_fh	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	keep	a .BMP file of 256 colours from its first byte
-field:BmpFileImage::m_info	field	BmpFileImage::m_info	include/Image/FileImageRecords.h	8	ours				a12bd04e566e	keep	a .BMP file of 256 colours from its first byte
+field:BmpFileImage::m_info	field	BmpFileImage::m_info	include/Image/FileImageRecords.h	6	ours				a12bd04e566e	keep	a .BMP file of 256 colours from its first byte
 field:PcxHeader::bitsPerPixel	field	PcxHeader::bitsPerPixel	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_bitsPerPixel. applied: the PCX header of Monolith's dib.h and load_pcx.h (DIB_PCXHDR, REZ_PCXHDR) has the same fields under these names
 field:PcxHeader::bytesPerLine	field	PcxHeader::bytesPerLine	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_bytesPerLine. applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
 field:PcxHeader::encoding	field	PcxHeader::encoding	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_encoding. applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
@@ -9222,7 +9225,7 @@ field:ClipVtx::m_fv	field	ClipVtx::m_fv	include/Image/RasterVtx.h	7	ours				837d
 field:ClipVtx::m_fx	field	ClipVtx::m_fx	include/Image/RasterVtx.h	10	ours				837d63ecaaae	pending	
 field:ClipVtx::m_u	field	ClipVtx::m_u	include/Image/RasterVtx.h	26	ours				837d63ecaaae	pending	
 field:ClipVtx::m_v	field	ClipVtx::m_v	include/Image/RasterVtx.h	26	ours				837d63ecaaae	pending	
-field:ClipVtx::m_x	field	ClipVtx::m_x	include/Image/RasterVtx.h	90	ours				837d63ecaaae	pending	
+field:ClipVtx::m_x	field	ClipVtx::m_x	include/Image/RasterVtx.h	92	ours				837d63ecaaae	pending	
 field:ClipVtx::m_y	field	ClipVtx::m_y	include/Image/RasterVtx.h	100	ours				837d63ecaaae	pending	
 function:ClipPolygonToRect	function	ClipPolygonToRect	include/Image/RasterVtx.h	1	ours			not judged: library object	b7184d8200f0	pending	
 function:DrawTexturedPolygon	function	DrawTexturedPolygon	include/Image/RasterVtx.h	1	ours			not judged: library object	b7184d8200f0	pending	
@@ -9232,10 +9235,10 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	246	ours				147c9098506d	pending	
 typedef:b32	typedef	b32	include/Ints.h	3749	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	10174	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	10161	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	pending	
-typedef:u16	typedef	u16	include/Ints.h	581	ours				384d2ce2574b	pending	
+typedef:u16	typedef	u16	include/Ints.h	582	ours				384d2ce2574b	pending	
 typedef:u32	typedef	u32	include/Ints.h	1352	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
 typedef:u8	typedef	u8	include/Ints.h	882	ours				384d2ce2574b	pending	
@@ -10161,7 +10164,7 @@ file:Dynamic.h	file	Dynamic.h	include/Wap/Dynamic.h	142	ours				0537bc8e5366	kee
 class:CContainerObject	class	CContainerObject	include/Wap/Dynamic.h	22	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdGameObject. done: the class with the child list, CLASSID_WWD_CONTAINER_OBJECT, made by CreateContainerObject. The list's objects are typed CDynamic now, which the jump table proves for every game function that takes one. Ours: no RTTI, no string
 class:CDeferredObject	class	CDeferredObject	include/Wap/Dynamic.h	16	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDeferredObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
 class:CDotObject	class	CDotObject	include/Wap/Dynamic.h	18	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDotObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
-class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	668	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
+class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	669	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
 class:CSprite	class	CSprite	include/Wap/Dynamic.h	197	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: SetAni(CAni*, int), the result of GetNextSprite
 field:CContainerObject::m_children	field	CContainerObject::m_children	include/Wap/Dynamic.h	16	ours				e8943393f9e5	keep	renamed from CWwdGameObject::m_children. our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CContainerObject::m_reserved1f8	field	CContainerObject::m_reserved1f8	include/Wap/Dynamic.h	2	ours		address-name		a48dbf1dbd67	todo	renamed from CWwdGameObject::m_reserved1f8. @identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
@@ -10323,6 +10326,7 @@ method:CSprite::GetImageSet	method	CSprite::GetImageSet	include/Wap/Dynamic.h	14
 method:CSprite::GetType	method	CSprite::GetType	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
 method:CSprite::IntersectsViewport	method	CSprite::IntersectsViewport	include/Wap/Dynamic.h	0	ours			not judged: library object	5b17696cab64	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CSprite::MoveBy	method	CSprite::MoveBy	include/Wap/Dynamic.h	1	ours			not judged: no retail address	5b17696cab64	keep	inferred from WWDPOS_MOVE_RELATIVE: the mirrored sprite moves the other way
+method:CSprite::MoveByMirrored	method	CSprite::MoveByMirrored	include/Wap/Dynamic.h	1	ours			not judged: no retail address	5b17696cab64	pending	
 method:CSprite::NextFrame	method	CSprite::NextFrame	include/Wap/Dynamic.h	1	ours			not judged: no retail address	5b17696cab64	keep	inferred from WWDSTEP_NEXT
 method:CSprite::PrevFrame	method	CSprite::PrevFrame	include/Wap/Dynamic.h	1	ours			not judged: no retail address	5b17696cab64	keep	inferred from WWDSTEP_PREV
 method:CSprite::ReadSpriteState	method	CSprite::ReadSpriteState	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
@@ -10341,7 +10345,7 @@ method:CSprite::Term	method	CSprite::Term	include/Wap/Dynamic.h	2	ours			not jud
 method:CSprite::WriteSpriteState	method	CSprite::WriteSpriteState	include/Wap/Dynamic.h	1	ours			not judged: library object	5b17696cab64	keep	our name; fits its body; callers in other lanes not re-read
 file:DynamicInline.h	file	DynamicInline.h	include/Wap/DynamicInline.h	5	ours				04d3e16106ac	keep	renamed from WwdGameObjectFamilyInline.h. inline members of the CDynamic family
 file:ImageSet.h	file	ImageSet.h	include/Wap/ImageSet.h	152	ours				53f3018fec17	pending	
-class:CImageSet	class	CImageSet	include/Wap/ImageSet.h	133	ours			not judged: no destructor or default constructor has a jump	2d9f5afaeb89	pending	
+class:CImageSet	class	CImageSet	include/Wap/ImageSet.h	129	ours			not judged: no destructor or default constructor has a jump	2d9f5afaeb89	pending	
 field:CImageSet::m_frames	field	CImageSet::m_frames	include/Wap/ImageSet.h	36	ours				c374fa997ea7	pending	
 field:CImageSet::m_maxIndex	field	CImageSet::m_maxIndex	include/Wap/ImageSet.h	10	ours				c374fa997ea7	pending	
 field:CImageSet::m_minIndex	field	CImageSet::m_minIndex	include/Wap/ImageSet.h	12	ours				c374fa997ea7	pending	
@@ -10630,7 +10634,7 @@ enumerator:LoadableClassId::CLASSID_WWD_DEFERRED_OBJECT	enumerator	LoadableClass
 enumerator:LoadableClassId::CLASSID_WWD_DOT_OBJECT	enumerator	LoadableClassId::CLASSID_WWD_DOT_OBJECT	include/Wap32/WapObj.h	1	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LoadableClassId::CLASSID_WWD_SPRITE_OBJECT	enumerator	LoadableClassId::CLASSID_WWD_SPRITE_OBJECT	include/Wap32/WapObj.h	10	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WAPOBJ_ID_NONE	enumerator	WAPOBJ_ID_NONE	include/Wap32/WapObj.h	5	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-field:CWapObj::m_flags	field	CWapObj::m_flags	include/Wap32/WapObj.h	103	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+field:CWapObj::m_flags	field	CWapObj::m_flags	include/Wap32/WapObj.h	100	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CWapObj::m_id	field	CWapObj::m_id	include/Wap32/WapObj.h	53	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CWapObj::m_world	field	CWapObj::m_world	include/Wap32/WapObj.h	29	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 method:CWapObj::AddFlags	method	CWapObj::AddFlags	include/Wap32/WapObj.h	70	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
@@ -10676,8 +10680,8 @@ field:CAniFrameRecord::m_flags	field	CAniFrameRecord::m_flags	include/Wwd/AniFra
 field:CAniFrameRecord::m_frameParameter	field	CAniFrameRecord::m_frameParameter	include/Wwd/AniFrameRecord.h	24	ours				21ba25096b13	keep	ours: a frame number for SET, a count for FORWARD_BY and BACK_BY, and the frame a loop waits for
 field:CAniFrameRecord::m_loopMode	field	CAniFrameRecord::m_loopMode	include/Wwd/AniFrameRecord.h	10	ours				21ba25096b13	keep	ours: fits its nine cases in Advance
 field:CAniFrameRecord::m_positionMode	field	CAniFrameRecord::m_positionMode	include/Wwd/AniFrameRecord.h	2	ours				21ba25096b13	keep	ours: what the two position parameters mean
-field:CAniFrameRecord::m_positionParameterX	field	CAniFrameRecord::m_positionParameterX	include/Wwd/AniFrameRecord.h	4	ours				21ba25096b13	keep	ours: offset, step or position by m_positionMode
-field:CAniFrameRecord::m_positionParameterY	field	CAniFrameRecord::m_positionParameterY	include/Wwd/AniFrameRecord.h	4	ours				21ba25096b13	keep	ours: offset, step or position by m_positionMode
+field:CAniFrameRecord::m_positionParameterX	field	CAniFrameRecord::m_positionParameterX	include/Wwd/AniFrameRecord.h	5	ours				21ba25096b13	keep	ours: offset, step or position by m_positionMode
+field:CAniFrameRecord::m_positionParameterY	field	CAniFrameRecord::m_positionParameterY	include/Wwd/AniFrameRecord.h	5	ours				21ba25096b13	keep	ours: offset, step or position by m_positionMode
 field:CAniFrameRecord::m_reserved28	field	CAniFrameRecord::m_reserved28	include/Wwd/AniFrameRecord.h	1	ours		address-name		8cba223ede59	todo	last word of the record, stored by Parse and read by nobody in Gruntz
 field:CAniFrameRecord::m_stepMode	field	CAniFrameRecord::m_stepMode	include/Wwd/AniFrameRecord.h	2	ours				21ba25096b13	keep	ours: how the frame changes when the record begins
 global:g_aniParsedCueListBytes	global	g_aniParsedCueListBytes	include/Wwd/AniFrameRecord.h	3	ours				04539e623b22	keep	ours: bytes of the cue-name list the last Parse met, which CAni::Build adds to the record size
@@ -10699,9 +10703,9 @@ enumerator:AnimationEventCode::ANIM_EVENT_NONE	enumerator	AnimationEventCode::AN
 enumerator:AnimationEventCode::ANIM_EVENT_NO_ANIMATION	enumerator	AnimationEventCode::ANIM_EVENT_NO_ANIMATION	include/Wwd/AnimationEventCode.h	9	ours				5e2d336cccaa	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:AnimationEventCode::ANIM_EVENT_TOOL_APPLIES	enumerator	AnimationEventCode::ANIM_EVENT_TOOL_APPLIES	include/Wwd/AnimationEventCode.h	7	ours				5e2d336cccaa	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 file:DynamicMgrLookupInline.h	file	DynamicMgrLookupInline.h	include/Wwd/DynamicMgrLookupInline.h	10	ours				96122731ba5e	keep	renamed from WwdObjMgrInline.h. header named for the one enum, class or helper group it declares; our name, no quoted original
-function:DrawObjectDebugRect	function	DrawObjectDebugRect	include/Wwd/DynamicMgrLookupInline.h	3	ours			not judged: no retail address	adef11188645	keep	our name; no native witness, fits its uses
 function:LookupActiveObject	function	LookupActiveObject	include/Wwd/DynamicMgrLookupInline.h	1	ours			not judged: no retail address	adef11188645	keep	our name; no native witness, fits its uses
 function:LookupObjectById	function	LookupObjectById	include/Wwd/DynamicMgrLookupInline.h	26	ours			not judged: no retail address	adef11188645	keep	our name; no native witness, fits its uses
+function:PlaceObjectRect	function	PlaceObjectRect	include/Wwd/DynamicMgrLookupInline.h	3	ours			not judged: no retail address	adef11188645	keep	renamed from DrawObjectDebugRect. our name; no native witness, fits its uses
 function:WwdKey	function	WwdKey	include/Wwd/DynamicMgrLookupInline.h	10	ours			not judged: no retail address	adef11188645	keep	object id as the CMapPtrToPtr key
 file:DynamicMgrMacros.h	file	DynamicMgrMacros.h	include/Wwd/DynamicMgrMacros.h	1	ours				360297287d45	keep	renamed from WwdObjMgrMacros.h. header named for the one enum, class or helper group it declares; our name, no quoted original
 macro:PLACE_OBJECT_RECT	macro	PLACE_OBJECT_RECT	include/Wwd/DynamicMgrMacros.h	2	ours				72c94c5637aa	keep	our name; no native witness, fits its uses
@@ -10805,7 +10809,7 @@ method:CPageMgr::UnloadOverlay	method	CPageMgr::UnloadOverlay	include/Wwd/PageMg
 file:PageMgrInline.h	file	PageMgrInline.h	include/Wwd/PageMgrInline.h	2	ours				68d0345fcf89	pending	
 function:FlipFrontAndRestoreOverlay	function	FlipFrontAndRestoreOverlay	include/Wwd/PageMgrInline.h	3	ours			not judged: no retail address	6922b48d7fa6	pending	reopened (was rename:FlipPages; changed: owner) proposal: an inline member of CDisplayBuffers; the overlay is copied to the back buffer, not restored
 file:Plane.h	file	Plane.h	include/Wwd/Plane.h	119	ours				9457efe25933	keep	named for its class, as Monolith names its files
-class:CPlane	class	CPlane	include/Wwd/Plane.h	103	ours			not judged: no destructor or default constructor has a jump	d06b69883855	proven	jump table: SetValue (0.10%), GetValue (0.10%) and Align (0.02%) fit their narrow slots with this class, plain names all three; the level editors say Plane
+class:CPlane	class	CPlane	include/Wwd/Plane.h	101	ours			not judged: no destructor or default constructor has a jump	d06b69883855	proven	jump table: SetValue (0.10%), GetValue (0.10%) and Align (0.02%) fit their narrow slots with this class, plain names all three; the level editors say Plane
 field:CPlane::m_fillFx	field	CPlane::m_fillFx	include/Wwd/Plane.h	15	ours				81bd1575a655	pending	
 field:CPlane::m_imageSets	field	CPlane::m_imageSets	include/Wwd/Plane.h	4	ours				81bd1575a655	pending	
 field:CPlane::m_movementXPercent	field	CPlane::m_movementXPercent	include/Wwd/Plane.h	8	ours				81bd1575a655	pending	
@@ -10813,7 +10817,7 @@ field:CPlane::m_movementYPercent	field	CPlane::m_movementYPercent	include/Wwd/Pl
 field:CPlane::m_planeName	field	CPlane::m_planeName	include/Wwd/Plane.h	7	ours				81bd1575a655	pending	
 field:CPlane::m_planePixelHeight	field	CPlane::m_planePixelHeight	include/Wwd/Plane.h	20	ours				81bd1575a655	pending	
 field:CPlane::m_planePixelWidth	field	CPlane::m_planePixelWidth	include/Wwd/Plane.h	20	ours				81bd1575a655	pending	
-field:CPlane::m_planeViewRect	field	CPlane::m_planeViewRect	include/Wwd/Plane.h	57	ours				81bd1575a655	pending	
+field:CPlane::m_planeViewRect	field	CPlane::m_planeViewRect	include/Wwd/Plane.h	49	ours				81bd1575a655	pending	
 field:CPlane::m_scrollCenterX	field	CPlane::m_scrollCenterX	include/Wwd/Plane.h	18	ours				81bd1575a655	pending	
 field:CPlane::m_scrollCenterY	field	CPlane::m_scrollCenterY	include/Wwd/Plane.h	18	ours				81bd1575a655	pending	
 field:CPlane::m_scrollPixelX	field	CPlane::m_scrollPixelX	include/Wwd/Plane.h	7	ours				81bd1575a655	pending	
@@ -10833,7 +10837,7 @@ field:CPlane::m_tileWidthPx	field	CPlane::m_tileWidthPx	include/Wwd/Plane.h	17	o
 field:CPlane::m_viewHalfHeight	field	CPlane::m_viewHalfHeight	include/Wwd/Plane.h	3	ours				81bd1575a655	pending	
 field:CPlane::m_viewHalfWidth	field	CPlane::m_viewHalfWidth	include/Wwd/Plane.h	3	ours				81bd1575a655	pending	
 field:CPlane::m_viewportHeight	field	CPlane::m_viewportHeight	include/Wwd/Plane.h	5	ours				81bd1575a655	pending	
-field:CPlane::m_viewportRect	field	CPlane::m_viewportRect	include/Wwd/Plane.h	24	ours				81bd1575a655	pending	
+field:CPlane::m_viewportRect	field	CPlane::m_viewportRect	include/Wwd/Plane.h	18	ours				81bd1575a655	pending	
 field:CPlane::m_viewportWidth	field	CPlane::m_viewportWidth	include/Wwd/Plane.h	5	ours				81bd1575a655	pending	
 field:CPlane::m_zCoord	field	CPlane::m_zCoord	include/Wwd/Plane.h	8	ours				81bd1575a655	pending	
 macro:CLAMP_PIXEL_TO_PLANE	macro	CLAMP_PIXEL_TO_PLANE	include/Wwd/Plane.h	2	ours				25147d3fbdbb	pending	
@@ -10849,9 +10853,9 @@ method:CPlane::CanLoad	method	CPlane::CanLoad	include/Wwd/Plane.h	0	ours			not j
 method:CPlane::CanSave	method	CPlane::CanSave	include/Wwd/Plane.h	0	ours			not judged: library object	2352bf02d9f9	pending	
 method:CPlane::DeactivateDistantObjects	method	CPlane::DeactivateDistantObjects	include/Wwd/Plane.h	9	ours			not judged: library object	2352bf02d9f9	pending	
 method:CPlane::Draw	method	CPlane::Draw	include/Wwd/Plane.h	4	ours			not judged: library object	2352bf02d9f9	pending	
-method:CPlane::GetPlanePixelHeight	method	CPlane::GetPlanePixelHeight	include/Wwd/Plane.h	14	ours			not judged: no retail address	2352bf02d9f9	pending	
-method:CPlane::GetPlanePixelWidth	method	CPlane::GetPlanePixelWidth	include/Wwd/Plane.h	14	ours			not judged: no retail address	2352bf02d9f9	pending	
-method:CPlane::GetPlaneViewRect	method	CPlane::GetPlaneViewRect	include/Wwd/Plane.h	23	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::GetPlanePixelHeight	method	CPlane::GetPlanePixelHeight	include/Wwd/Plane.h	11	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::GetPlanePixelWidth	method	CPlane::GetPlanePixelWidth	include/Wwd/Plane.h	11	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::GetPlaneViewRect	method	CPlane::GetPlaneViewRect	include/Wwd/Plane.h	11	ours			not judged: no retail address	2352bf02d9f9	pending	
 method:CPlane::GetScrollPixelX	method	CPlane::GetScrollPixelX	include/Wwd/Plane.h	16	ours			not judged: no retail address	2352bf02d9f9	pending	
 method:CPlane::GetScrollPixelY	method	CPlane::GetScrollPixelY	include/Wwd/Plane.h	15	ours			not judged: no retail address	2352bf02d9f9	pending	
 method:CPlane::GetTileColumns	method	CPlane::GetTileColumns	include/Wwd/Plane.h	6	ours			not judged: no retail address	2352bf02d9f9	pending	
@@ -10880,7 +10884,7 @@ method:CPlane::UnusedPlaneHook	method	CPlane::UnusedPlaneHook	include/Wwd/Plane.
 method:CPlane::UpdateActiveRegionSizes	method	CPlane::UpdateActiveRegionSizes	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
 method:CPlane::UpdatePlaneViewRect	method	CPlane::UpdatePlaneViewRect	include/Wwd/Plane.h	2	ours			not judged: library object	2352bf02d9f9	pending	
 method:CPlane::ValidateTiles	method	CPlane::ValidateTiles	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
-method:CPlane::WorldToViewport	method	CPlane::WorldToViewport	include/Wwd/Plane.h	18	ours			out	2352bf02d9f9	pending	
+method:CPlane::WorldToViewport	method	CPlane::WorldToViewport	include/Wwd/Plane.h	9	ours			out	2352bf02d9f9	pending	
 typedef:LevelCoordRect	typedef	LevelCoordRect	include/Wwd/Plane.h	36	ours				87f57ea147a5	pending	
 file:PlaneDrawMacros.h	file	PlaneDrawMacros.h	include/Wwd/PlaneDrawMacros.h	1	ours				8ad68208b995	keep	the drawing macros of CPlane
 macro:DRAW_CELL	macro	DRAW_CELL	include/Wwd/PlaneDrawMacros.h	9	ours				6db1405da16c	keep	ours: draws one tile, fills it or leaves it out; nine times in Draw
@@ -10896,8 +10900,8 @@ field:CRenderState::m_hasShadeOverride	field	CRenderState::m_hasShadeOverride	in
 field:CRenderState::m_imageOffsetX	field	CRenderState::m_imageOffsetX	include/Wwd/RenderState.h	14	ours				4cc8cf505202	pending	
 field:CRenderState::m_imageOffsetY	field	CRenderState::m_imageOffsetY	include/Wwd/RenderState.h	14	ours				4cc8cf505202	pending	
 field:CRenderState::m_level	field	CRenderState::m_level	include/Wwd/RenderState.h	11	ours				4cc8cf505202	pending	
-field:CRenderState::m_screenX	field	CRenderState::m_screenX	include/Wwd/RenderState.h	326	ours				4cc8cf505202	pending	
-field:CRenderState::m_screenY	field	CRenderState::m_screenY	include/Wwd/RenderState.h	339	ours				4cc8cf505202	pending	
+field:CRenderState::m_screenX	field	CRenderState::m_screenX	include/Wwd/RenderState.h	328	ours				4cc8cf505202	pending	
+field:CRenderState::m_screenY	field	CRenderState::m_screenY	include/Wwd/RenderState.h	341	ours				4cc8cf505202	pending	
 field:CRenderState::m_shadeMode	field	CRenderState::m_shadeMode	include/Wwd/RenderState.h	20	ours				4cc8cf505202	pending	
 field:CRenderState::m_shadeTable	field	CRenderState::m_shadeTable	include/Wwd/RenderState.h	8	ours				4cc8cf505202	pending	
 field:CRenderState::m_stateFlags	field	CRenderState::m_stateFlags	include/Wwd/RenderState.h	21	ours				4cc8cf505202	pending	
@@ -10965,7 +10969,7 @@ struct:CTransientImage	struct	CTransientImage	include/Wwd/TransientItems.h	22	ou
 struct:CTransientPixel	struct	CTransientPixel	include/Wwd/TransientItems.h	10	ours			not judged: no destructor or default constructor has a jump	3e387298c6bd	pending	
 file:VirtPage.h	file	VirtPage.h	include/Wwd/VirtPage.h	44	ours				e25ae660a089	keep	renamed from DDrawSurfacePair.h. done: VirtPage.h; CVirtPage and the front page
 class:CFrontPage	class	CFrontPage	include/Wwd/VirtPage.h	13	ours			not judged: no destructor or default constructor has a jump	bda991a0d574	keep	renamed from CDDrawFrontSurface. inferred: the third page, beside CVirtPage under CPage; its own name is in no RTTI
-class:CVirtPage	class	CVirtPage	include/Wwd/VirtPage.h	211	ours			not judged: no destructor or default constructor has a jump	bda991a0d574	keep	inferred: jump table, Draw of CLevelTimer, CMiniMap and CGruntzChatBox, protected CPlay::DrawCursor(CVirtPage*); Claw's RTTI names a CVirtPage
+class:CVirtPage	class	CVirtPage	include/Wwd/VirtPage.h	210	ours			not judged: no destructor or default constructor has a jump	bda991a0d574	keep	inferred: jump table, Draw of CLevelTimer, CMiniMap and CGruntzChatBox, protected CPlay::DrawCursor(CVirtPage*); Claw's RTTI names a CVirtPage
 enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	enumerator	RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	include/Wwd/VirtPage.h	6	ours				85306d87775d	keep	the flags of CVirtPage::Init
 enumerator:RENDER_BUFFER_SYSTEM_MEMORY	enumerator	RENDER_BUFFER_SYSTEM_MEMORY	include/Wwd/VirtPage.h	5	ours				85306d87775d	keep	the flags of CVirtPage::Init
 field:CVirtPage::m_ownsSurface	field	CVirtPage::m_ownsSurface	include/Wwd/VirtPage.h	4	ours				42a2fec7f8da	keep	Unload releases the surface only with it
@@ -10978,7 +10982,7 @@ method:CFrontPage::RestoreIfLost	method	CFrontPage::RestoreIfLost	include/Wwd/Vi
 method:CFrontPage::Term	method	CFrontPage::Term	include/Wwd/VirtPage.h	1	ours			not judged: library object	9792c4814071	keep	renamed from CDDrawFrontSurface::Term. renamed from CDDrawFrontSurface::Unload. overrides of CWapObj's virtual
 method:CVirtPage::BlitDirtyRect	method	CVirtPage::BlitDirtyRect	include/Wwd/VirtPage.h	10	ours			not judged: library object	9792c4814071	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
 method:CVirtPage::Copy	method	CVirtPage::Copy	include/Wwd/VirtPage.h	1	ours			fits	9792c4814071	keep	read with every caller; the name fits
-method:CVirtPage::DrawBox	method	CVirtPage::DrawBox	include/Wwd/VirtPage.h	3	ours			not judged: library object	9792c4814071	keep	read with every caller; the name fits
+method:CVirtPage::DrawBox	method	CVirtPage::DrawBox	include/Wwd/VirtPage.h	5	ours			not judged: library object	9792c4814071	keep	read with every caller; the name fits
 method:CVirtPage::DrawCount	method	CVirtPage::DrawCount	include/Wwd/VirtPage.h	1	ours			not judged: library object	9792c4814071	keep	read with every caller; the name fits
 method:CVirtPage::DrawCross	method	CVirtPage::DrawCross	include/Wwd/VirtPage.h	1	ours			not judged: library object	9792c4814071	keep	read with every caller; the name fits
 method:CVirtPage::DrawLabel	method	CVirtPage::DrawLabel	include/Wwd/VirtPage.h	5	ours			not judged: library object	9792c4814071	keep	read with every caller; the name fits
@@ -11177,9 +11181,9 @@ file:WwdPlaneFlags.h	file	WwdPlaneFlags.h	include/Wwd/WwdPlaneFlags.h	119	ours		
 enumerator:WWD_PLANE_FLAG_AUTO_TILE_SIZE	enumerator	WWD_PLANE_FLAG_AUTO_TILE_SIZE	include/Wwd/WwdPlaneFlags.h	1	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
 enumerator:WWD_PLANE_FLAG_MAIN_PLANE	enumerator	WWD_PLANE_FLAG_MAIN_PLANE	include/Wwd/WwdPlaneFlags.h	8	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
 enumerator:WWD_PLANE_FLAG_NO_DRAW	enumerator	WWD_PLANE_FLAG_NO_DRAW	include/Wwd/WwdPlaneFlags.h	7	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
-enumerator:WWD_PLANE_FLAG_X_WRAPPING	enumerator	WWD_PLANE_FLAG_X_WRAPPING	include/Wwd/WwdPlaneFlags.h	10	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
-enumerator:WWD_PLANE_FLAG_Y_WRAPPING	enumerator	WWD_PLANE_FLAG_Y_WRAPPING	include/Wwd/WwdPlaneFlags.h	10	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
-typedef:WwdPlaneFlags	typedef	WwdPlaneFlags	include/Wwd/WwdPlaneFlags.h	10	ours				10cf67ad780d	keep	our name; no native witness, fits its uses
+enumerator:WWD_PLANE_FLAG_X_WRAPPING	enumerator	WWD_PLANE_FLAG_X_WRAPPING	include/Wwd/WwdPlaneFlags.h	7	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
+enumerator:WWD_PLANE_FLAG_Y_WRAPPING	enumerator	WWD_PLANE_FLAG_Y_WRAPPING	include/Wwd/WwdPlaneFlags.h	7	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
+typedef:WwdPlaneFlags	typedef	WwdPlaneFlags	include/Wwd/WwdPlaneFlags.h	4	ours				10cf67ad780d	keep	our name; no native witness, fits its uses
 file:WwdSpatialMgr.h	file	WwdSpatialMgr.h	include/Wwd/WwdSpatialMgr.h	3	ours				099f4e8342e0	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:ACTIVE_CENTER_UNSET	enumerator	ACTIVE_CENTER_UNSET	include/Wwd/WwdSpatialMgr.h	4	ours				536e8129161c	pending	
 enumerator:OUTSIDE_LEVEL_MARGIN_X	enumerator	OUTSIDE_LEVEL_MARGIN_X	include/Wwd/WwdSpatialMgr.h	2	ours				536e8129161c	pending	
@@ -11386,7 +11390,7 @@ method:_zvec::high	method	_zvec::high	include/ZTools/ZVec.h	0	lineage	reassess-z
 method:_zvec::low	method	_zvec::low	include/ZTools/ZVec.h	0	ours			not judged: no retail address	fc3193d3f7f8	pending	
 file:rva.h	file	rva.h	include/rva.h	251	ours				200f902e2fda	pending	
 macro:DATA	macro	DATA	include/rva.h	471	ours				a653078ff8e7	pending	
-macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	7	ours				a653078ff8e7	pending	
+macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	5	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	721	ours				a653078ff8e7	pending	
 macro:RVA	macro	RVA	include/rva.h	3956	ours				a653078ff8e7	pending	
@@ -11453,7 +11457,7 @@ file:ImagePolyClip.cpp	file	ImagePolyClip.cpp	src/DDrawMgr/ImagePolyClip.cpp	1	o
 function:IsPowerOf2@ImagePolyClip.cpp	function	IsPowerOf2	src/DDrawMgr/ImagePolyClip.cpp	1	ours			not judged: library object	7eaea73a81d7	keep	renamed from WarpIsPow2. applied
 function:PolyIsConvexCW@ImagePolyClip.cpp	function	PolyIsConvexCW	src/DDrawMgr/ImagePolyClip.cpp	0	ours			not judged: library object	7eaea73a81d7	keep	says what it does; no caller in retail
 global:s_clipCount@ImagePolyClip.cpp	global	s_clipCount	src/DDrawMgr/ImagePolyClip.cpp	2	ours				02df47a187f5	pending	
-global:s_clipEven@ImagePolyClip.cpp	global	s_clipEven	src/DDrawMgr/ImagePolyClip.cpp	31	ours				02df47a187f5	pending	
+global:s_clipEven@ImagePolyClip.cpp	global	s_clipEven	src/DDrawMgr/ImagePolyClip.cpp	33	ours				02df47a187f5	pending	
 global:s_clipOdd@ImagePolyClip.cpp	global	s_clipOdd	src/DDrawMgr/ImagePolyClip.cpp	16	ours				02df47a187f5	pending	
 global:s_destPixels@ImagePolyClip.cpp	global	s_destPixels	src/DDrawMgr/ImagePolyClip.cpp	8	ours				02df47a187f5	pending	
 global:s_destRow@ImagePolyClip.cpp	global	s_destRow	src/DDrawMgr/ImagePolyClip.cpp	12	ours				02df47a187f5	pending	

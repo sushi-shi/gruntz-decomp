@@ -1,4 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x159f00	dynamicmgr	?CollideBroadcast@CDynamicMgr@@UAEXXZ	99.9286	99.8571	edited: the second object of a pair is a local of its loop; exact at 8 of the first 64 counts, where the old text was 99.93 at every count
-0x14e540	shadetablecache	?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z	88.8303	87.5300	edited: three integer channels and each product in parentheses, so that no constant is negated, as in retail's pool; 99.54 at counts 14, 15, 46, 47, 62, 63
-0x078a50	gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	87.0900	86.8300	edited: the fourth WorldToViewport and the two path previews are calls of the inlines; retail's calls and its 670 instructions now
