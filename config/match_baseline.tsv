@@ -137,7 +137,7 @@ gameinfo	9	9
 gamemgr	10	10
 gameobjectlogictypes	1	1
 gamewnd	17	17
-grunt	63	58
+grunt	63	60
 gruntbehavior	51	45
 gruntbombzstep	1	1
 gruntbrickzstep	1	1
@@ -1837,7 +1837,7 @@ grunt	?FindDetour@CGrunt@@QAEHXZ	92.6816	92.6816	27	n1:09eae1b047f1	0x57db0	92.6
 grunt	?GetDirectionTo@CGrunt@@QAEPAVCDirection@@PAV1@_N@Z	100.0000	100.0000	6	n1:28653ac1e9dd	0x4a780	100.0000	
 grunt	?GetTileAhead@CGrunt@@QAEPAUCoord@@PAU2@@Z	100.0000	100.0000	5	n1:bd33b9aaced7	0x56f80	100.0000	
 grunt	?GiveItem@CGrunt@@QAEHHHHH@Z	100.0000	100.0000	56	n1:e1c653dc358c	0x4dd50	100.0000	
-grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	99.7193	36	n1:b184ec8eda93	0x4d800	100.0000	
+grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	100.0000	36	n1:b184ec8eda93	0x4d800	100.0000	
 grunt	?Init@CMotionMgr@@QAEHNNNNNNNNNNN@Z	100.0000	100.0000	5	n1:1613a817044b	0x58bc0	100.0000	
 grunt	?IntersectsTileObjectAxes@CGrunt@@QAEHXZ	100.0000	100.0000	5	n1:22d7231f7578	0x4a9f0	100.0000	
 grunt	?IsPtInToolAA@CGrunt@@QAEHHH@Z	100.0000	100.0000	6	n1:6d6a87a19521	0x51850	100.0000	
@@ -1872,8 +1872,8 @@ grunt	?SnapBack@CGrunt@@QAEHH@Z	100.0000	100.0000	24	n1:b0c2fbeda11e	0x51510	100
 grunt	?SnapForward@CGrunt@@QAEXH@Z	100.0000	100.0000	11	n1:2240c3eb35ef	0x517b0	100.0000	
 grunt	?SnapGrunt@CGrunt@@QAEXH@Z	100.0000	100.0000	6	n1:633a4d8392c0	0x52f40	100.0000	
 grunt	?StepBombRun@CGrunt@@QAEHXZ	100.0000	100.0000	24	n1:f3394bc8ed5e	0x52c70	100.0000	
-grunt	?StepGruntMovement@CGrunt@@QAEHXZ	82.2076	82.2076	54	n1:e551e3a0369d	0x4c170	82.2076	
-grunt	?StepToyMovement@CGrunt@@QAEHXZ	98.8368	98.8368	40	n1:dc9225972371	0x51c00	98.8368	
+grunt	?StepGruntMovement@CGrunt@@QAEHXZ	97.7430	97.7430	55	n1:d258969c6b75	0x4c170	97.7430	
+grunt	?StepToyMovement@CGrunt@@QAEHXZ	100.0000	100.0000	41	n1:17bfa2e3c16d	0x51c00	100.0000	
 grunt	?StopGrunt@CGrunt@@QAEXHH@Z	100.0000	100.0000	13	n1:8316039071d7	0x4d060	100.0000	
 grunt	?StopLoopSounds@CGrunt@@QAEXXZ	100.0000	100.0000	3	n1:f2c322d2112a	0x57d80	100.0000	
 grunt	?StopPowerupLoopSound@CGrunt@@QAEXXZ	100.0000	100.0000	4	n1:ae79f24330a1	0x57ce0	100.0000	
@@ -1900,7 +1900,7 @@ gruntbehavior	?GetAni@CAniMgr@@QAEPAVCAni@@PBD@Z	100.0000	100.0000	7	n1:4a7ed990
 gruntbehavior	?Grunt@@YAHPAVCDynamic@@@Z	100.0000	100.0000	8	n1:d8ddd51db5ef	0x5baf0	100.0000	
 gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	100.0000	100.0000	12	n1:c7fa3e11222a	0x67b00	100.0000	
 gruntbehavior	?Idle@CGrunt@@QAEHXZ	100.0000	100.0000	29	n1:620ba0e99f40	0x633e0	100.0000	
-gruntbehavior	?Move@CGrunt@@UAEXXZ	97.6767	97.1278	44	n1:155aa1b6a9fa	0x5f310	99.9570	
+gruntbehavior	?Move@CGrunt@@UAEXXZ	97.6767	97.6767	45	n1:001b694abfd7	0x5f310	99.9570	
 gruntbehavior	?Moving@CGrunt@@QAEHXZ	100.0000	100.0000	14	n1:8accd23279c9	0x63b60	100.0000	
 gruntbehavior	?MovingDeath@CGrunt@@QAEHXZ	100.0000	100.0000	12	n1:59dd89630434	0x69fd0	100.0000	
 gruntbehavior	?MovingStruck@CGrunt@@QAEHXZ	100.0000	100.0000	15	n1:f1926c5aefe9	0x654b0	100.0000	
@@ -2063,7 +2063,7 @@ gruntmgr	?Update@CGruntMgr@@QAEHK@Z	100.0000	100.0000	67	n1:a3e9a2df5f4f	0x6eb80
 gruntmgr	?UpdateCameraTracking@CGruntMgr@@QAEHXZ	100.0000	99.1379	12	n1:4e5239a5632e	0x788d0	100.0000	
 gruntmgr	?UseTool@CGruntMgr@@QAEHHHHH@Z	99.5341	99.5341	38	n1:a473e3962859	0x6dae0	99.5341	
 gruntmgr	?UseToy@CGruntMgr@@QAEHHHHH@Z	99.6911	99.6911	47	n1:1959e333b1a6	0x6e120	99.6911	
-gruntobjectguardstep	?UpdateObjectGuard@CGrunt@@QAEHXZ	99.5567	99.5567	50	n1:98d427a949e7	0xf1c70	99.5567	
+gruntobjectguardstep	?UpdateObjectGuard@CGrunt@@QAEHXZ	99.8206	99.8206	51	n1:92a919960c5f	0xf1c70	99.8206	
 gruntpostguardstep	?UpdatePostGuard@CGrunt@@QAEHXZ	100.0000	100.0000	21	n1:67089bc0d93b	0xf26f0	100.0000	
 gruntpuddle	?SetBute@CGruntPuddle@@QAEXPAD@Z	100.0000	100.0000	6	n1:246b662288d1	0x7d810	100.0000	
 gruntscrollzstep	?UpdateScrollz@CGrunt@@QAEHXZ	100.0000	99.9185	64	n1:0469db6972b1	0xf2b20	100.0000	
