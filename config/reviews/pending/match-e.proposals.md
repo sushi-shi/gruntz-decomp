@@ -49,11 +49,6 @@ This replaces the paragraph "The constructor of `CStatusBarItem` costs ..." of
 
 ## Helpers recovered here that reach other files
 
-- `LookupObjectById` (landed) has the two early returns `LookupSpriteObjectById`
-  has. Open-coded look-ups of the same kind are left in `LevelTimer.cpp` (two),
-  `GruntBehavior.cpp` (its file-local `FindRegisteredObject`), `GruntMgr.cpp`
-  and `GruntzMgr.cpp`. `CLevelTimer::Update` goes from 98.81 to 99.98 with it and
-  `FinishToobMoveAnimation` from 98.22 to 100.
 - `CUserLogic::GetOwnObject()`: the logic's own object, NULL when there is none.
   Eleven constructors need the block its test ends. In most of them several sites
   give the same bytes, so the place is not proven, only that there is one. It is
