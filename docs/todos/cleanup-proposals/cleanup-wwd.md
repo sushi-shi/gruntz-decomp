@@ -6,48 +6,11 @@ to change, where, and on what evidence. Addresses are retail RVAs.
 
 ## Ownership and structure
 
-- **`WapCompress` is zlib 1.0.4 `compress()`.** Compile
-  `vendor/zlib-1.0.4/compress.c` as unit `compress`, add
-  `0x1853b0 _compress compress 0xa6` to `config/retail/functions_zlib.tsv`,
-  delete `src/Wap32/WapCompress.cpp` and `include/Wap32/WapCompress.h`, and
-  call `compress` through `<zlib.h>` in `WwdFile_CompressMainBlock`
-  (`src/Gruntz/GameLevel.cpp`). Evidence: the body is the vendored function
-  statement for statement (the 16-bit length checks fold away); it pushes the
-  `"1.0.4"` version string for `deflateInit_`; it sits directly after
-  `_uncompress` (0x185320); Get Medieval holds the same bytes.
-- **`include/Wwd/WwdFile.h` hand-rolls zlib declarations.** Replace the
-  typedefs `Bytef`, `uLong`, `uLongf` and the `extern "C" uncompress`
-  declaration with `<zlib.h>`. zlib's `uLong` is `unsigned long`, ours is
-  `u32`: `CGameLevel::InflateMainBlock` (`include/Gruntz/GameLevel.h`) uses
-  `Bytef` in its signature, so check its mangled name when switching.
-- **`gamelevelmove` and `wwdspatialmgr` are one translation unit.** Merge
-  `src/Wwd/WwdSpatialMgr.cpp` into `src/Wwd/GameLevelMove.cpp` and the two
-  units in `config/units.toml`. Evidence: retail lays out
-  `CGameLevel::ApplyMove`..`BroadPhase`, `CObjectActivationGrid::OnFound`,
-  `CWwdSpatialMgr::Init`, `??_GCObjectActivationGrid`,
-  `??1CObjectActivationGrid`, then every other `CWwdSpatialMgr` function
-  (0x1682f0..0x168be5), then `??_GCWwdGrid` and `??1CWwdGrid` (0x168bf0,
-  0x168c10), which `GameLevelMove.cpp` pins: one object's functions followed
-  by its inline-destructor copies.
-- **`wwdobjmgr` and `wwdfactoryobject` are probably one translation unit.**
-  0x1591e0..0x15ccc8 is contiguous. 0x15b340..0x15c27d of
-  `src/Wwd/WwdFactoryObject.cpp` holds only in-class inline code:
-  constructors, destructors and inline virtuals of `CGameObject`,
-  `CWwdSpriteObject`, `CWwdDeferredObject`, `CWwdGameObject`,
-  `CWwdDotObject`, `CAniAdvanceCursor`, plus `CLogicRecord::Consume`,
-  `CGameObject::Notify` and `CDDrawChildGroup::RectsOverlap`, all of which
-  `WwdObjMgr.cpp` instantiates or calls. Move those bodies into the class
-  headers and let `WwdObjMgr.cpp` emit them; keep
-  `CAniAdvanceCursor::BindSprite`..`CWwdSpriteObject::ClampToLastFrame`
-  (0x15c290 onward) as the animation cursor's own file.
-- **Constructor tag enums go with that merge.** `CWapObj::ENoSeed`,
-  `CGameObject::EInlineBase`, `CGameObject::EInlineBaseAndRegion`,
-  `CRenderState::EInlineSeed`, `WwdRegion::EInlineSeed`/`EBaseCall`,
-  `WwdGridNode::ENoSeed`, `WwdDirtyRect::INLINE_SEED` and the helpers
-  `CGameObject::AttachToOwner`, `CWwdSpriteObject::ResetSpriteFields`,
-  `include/Wwd/WwdFactoryObject.h` select an inlining variant of one
-  constructor per class. Each class has one constructor; the variants exist
-  because the split units need different expansions.
+- **Three constructor tag enums are left.** `CWapObj::ENoSeed`,
+  `CUserLogic::EInlineBase` and the one of `CMotionMgr` select an inlining
+  variant of one constructor. The world classes had seven more; with one
+  constructor per class the calls retail keeps out of line come out of cl's
+  inline budget by themselves (`gruntz walls inline-trace`).
 - **`CGameMgr::IsActive` and `CGameMgr::HandleCommand` belong in
   `include/Wap32/Wap32.h`.** They are defined in `src/Gruntz/GruntzMgr.cpp`
   at 0x85560 and 0x85580, between `??1CGameMgr` and `??_GCGameMgr`: the
@@ -60,20 +23,6 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   inline in `include/Wwd/WwdGameObjectFamily.h`, call it from
   `SetAnimationByName`, delete the macro header. Check each `SetAnimation`
   call in `Grunt.cpp` afterwards: some may be calls in retail.
-- **`g_logicTypesRegistered` belongs to `CUserLogic`.** It is defined in
-  `src/Wwd/WwdGameObject.cpp`, which never uses it. All 116 references are
-  `CUserLogic::RegisterLogicTypesOnce` (inlined into every logic constructor)
-  and the `CUserLogic` save and load code, which streams it with the members.
-  Its address 0x2bf674 lies between ButeMgr's `g_typeColl` and
-  `CButeMgr::ScanTok()::Pos`, outside the Wwd range. Define it with
-  `CUserLogic`, probably as a class static.
-- **`g_soundEnabled` and `g_soundVolumePercent` need an owner.** They are
-  defined in `src/Wwd/WwdObjMgr.cpp`, which neither reads nor writes them.
-  Writers: `CGruntzMgr`, `DDrawSubMgr.cpp`. Readers: the sound-cue code in
-  `DDrawSubMgr.cpp`, `include/Gruntz/SoundCueInline.h`,
-  `CAniAdvanceCursor::Advance`. A string used by the animation registry lies
-  between `g_wwdObjIdCounter` (0x21ab14) and them (0x21ab20), so the address
-  does not prove this unit. The initial value 100 is `VOLUME_PCT_MAX`.
 - **One tile probe and one set of resolvers in `CGameLevel`.** `PROBE_TILE`
   (`include/Gruntz/GameLevel.h`), `CGameLevel::AxisProbe` (`GameLevel.cpp`)
   and the inline `BacktrackRightX`/`LeftX`/`BottomY`/`TopY`

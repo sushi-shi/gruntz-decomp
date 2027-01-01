@@ -62,7 +62,7 @@ surplus is data, or functions of the archived objects.
 - 105 globals have external linkage although no header declares them and only
   their own file uses them (`linkage` `extern`, `declared` `0` in
   `config/reviews/globals.tsv`; `cheatmgr`, `videoconfig`,
-  `customworlddialog`, `dircellmethods` and the error-text buffers of the
+  `customworlddialog` and the error-text buffers of the
   libraries have the most). `static` on them alone would close the gap. The
   image does not say which of them were static; the `.bss` order does not
   change with it.
@@ -74,9 +74,6 @@ undefined symbols. `python3 -m gruntz.graph.archives` names the archived
 units that leave retail's arrival order, and `--rename UNIT:OLD:NEW` replays
 a change before it is made. 446 of the 456 IAT slots hold retail's import.
 
-- `imageset1`, `imageset2` and `imageset3` arrive in another order than
-  retail's (`imageset2`, `imageset1`, `imageset3`): `gamelevel` mentions
-  `CUniformTileImageSet::Parse` before the members of `CRectTileImageSet`.
 - `dialogs` references `EnableWindow` (through `CWnd::BeginModalState`) ten
   slots later than retail: the two inline virtuals stand two functions later
   in the object since the game is compiled from its precompiled header (see
@@ -102,8 +99,8 @@ an MFC application with `/Yu"stdafx.h"`, both with
 | --- | --- | --- | --- |
 | Gruntz (the command-line objects) | `/Yu` from `Gruntz/StdAfx.h` | retail has `CUserBase`, `CUserLogic` and `BuildLogicTypeTable` (`actionarea`), `CGameApp` (`gruntzapp`), `CGameWnd` (`gruntzwnd`), `CButeMgr` with its iostream and zTools bases (`chatboxowner`), `CRegMgr` (`winapicdrom`) and `CWaitCursor` (`customleveldlg`) behind the unit's own functions; no function of the game calls `_mbscmp`, which an inline `CString::Compare` would under `_MBCS` | what else the header held: `dialogs` has `CWnd::BeginModalState` and `EndModalState` two functions later than retail (and with them the import slot of `EnableWindow`), `fontconfig` has `CPen::~CPen` at the end and `triggermgrhittest` one inline accessor later, where retail has them in place |
 | lith (`basehash`, `baselist`, `dprintf`, `virtlist`) | `Lith/StdAfx.h`: `windows.h` and `lithtypes.h`, no MFC, no precompiled header | the sources include `"windows.h"`; with these names in front and none of ours all thirteen `basehash` bodies are exact, inside the one run of eight counts in 512 that has all of them | the lith headers read `lithtypes.h` themselves in the source; here only lith's own units get its seven names |
-| Dsndmgr, the MIDI manager, DDrawMgr (`dirsurf`, `ddrawmgr`, `ddrawmgrerror`, `fileimage`, `imagepolyclip`, `dirpal`), `cimage` and `cremusnode`, `font`, the menu units | `/YX` | the unit's own header classes stand behind its functions in retail (`MidiSequence`, `CDDSurface`, `CRenderState`, `CMenuItem`, `CAnimatedMenuItem`, `CMenuPage`, `SoundTask`), and with every header precompiled the object has that order; no function scores lower | whether it was `/YX` or `/Yu` with a `stdafx.h` that named the library header: both give this object |
-| the world framework (`gamelevel`, `wwdobjmgr`, `wwdfactoryobject`, `imageset3g`, `levelplane`, `ddrawsubmgr`, ...) | no precompiled header | mixed: with every header precompiled `gamelevel` gains 15 functions in retail's order and `levelplane` 2, `wwdfactoryobject` loses 4 and `ddrawsubmgr` 4 | see the deleting destructor below |
+| Dsndmgr, the MIDI manager, DDrawMgr (`dirsurf`, `ddrawmgr`, `ddrawmgrerror`, `fileimage`, `imagepolyclip`, `dirpal`), `cimage`, `font`, the menu units | `/YX` | the unit's own header classes stand behind its functions in retail (`MidiSequence`, `CDDSurface`, `CRenderState`, `CMenuItem`, `CAnimatedMenuItem`, `CMenuPage`, `SoundTask`), and with every header precompiled the object has that order; no function scores lower | whether it was `/YX` or `/Yu` with a `stdafx.h` that named the library header: both give this object |
+| the world framework (`gamelevel`, `dynamicmgr`, `wwdspatialmgr`, `levelplane`) and the other DDrawMgr units (`ddrawsurfacemgr`, `ddrawsubmgrpages`, `ddrawworkerregistry`, `soundmgr`) | `/YX` | the inline bodies of the unit's header classes stand in class order behind its functions in retail, and ours have that order since the classes define them inline | `CGameLevel::AxisProbe` and `~CGameLevel` are `.cpp` definitions in ours: as inline members nine functions of `gamelevel` fall |
 | DinMgr2, ButeMgr | no precompiled header | with every header precompiled `dinmgr2` and `butemgr` lose order | |
 | dibmgr | the MFC prelude | the surviving `stdafx.h` is `afxwin.h` and `afxext.h`; behind it without `_MBCS` no `CDib` function gains, with `_MBCS` three gain and two others are lost; all of `dib` is exact only some twenty names below that | the prelude and the headers of 1998 |
 | NetMgr, RezMgr, RegMgr, CryptMgr, zTools, zlib, the fader library | unchanged | no object of theirs shows either order, and no function of theirs is a witness | |
@@ -112,21 +109,8 @@ an MFC application with `/Yu"stdafx.h"`, both with
   unchanged functions of the game turned exact with it and eight others
   left 100, all of them functions that also change with the count of names
   in front. `gruntz names-in-front` takes them.
-- The deleting destructor in front of a destructor. Where retail has it at
-  the end of an object, behind the inline virtuals of the class
-  (`CGameLevel` in `gamelevel`, `CAttract` in `gruntzmgr`), the destructor
-  is an inline one that only the deleting destructor needs: cl writes that
-  pair, and ours defines the destructor in a `.cpp`. In the world
-  framework's objects the group is different: the virtuals stand in vtable
-  slot order with the deleting destructor in the destructor's slot and the
-  destructor behind it (`IsLoaded`, `GetClassId`, deleting destructor,
-  destructor, `IsReady` for each class of `ddrawsubmgr`;
-  `CUniformTileImageSet` and `CRectTileImageSet` in `gamelevel`). The pinned
-  cl writes the deleting destructor behind the last declared member under
-  every flag set, precompiled header mode and source form tried, so either
-  the functions are `.cpp` definitions in slot order and the deleting
-  destructor is placed by something not found, or those libraries were
-  compiled by another front end.
+- The deleting destructor in front of a destructor is written by the class:
+  [where cl puts it](../vc5/comdat-order.md#the-scalar-deleting-destructor).
 
 ## Source: what the objects contain
 
@@ -152,13 +136,10 @@ an MFC application with `/Yu"stdafx.h"`, both with
     function is inline in ours and out of line in retail or the reverse,
     where another function needs them first, or where the class came from
     a precompiled header that the build does not have: `gamelevel`,
-    `ddrawsurfacemgr`, `wwdobjmgr`, `gruntzmgr`. In
-    `serialobjectfactory` six constructors that retail emits among the inline
-    members of their classes are `.cpp` definitions, and `CTileTrigger` is
-    defined in `UserLogic.h`, in front of every other logic class.
-  - Retail has the deleting destructor, with the inline virtuals of the
-    class, directly in front of a destructor the unit defines: two different
-    things, both under the precompiled headers above.
+    `gruntzmgr`. In `serialobjectfactory` six constructors that retail emits
+    among the inline members of their classes are `.cpp` definitions, and
+    `CTileTrigger` is defined in `UserLogic.h`, in front of every other logic
+    class.
   - RTTI records stand in the order of the compiler's own addresses modulo
     16 KB, which every name declared in front of a class moves
     ([the rule](../vc5/comdat-order.md)): `serialobjectfactory` (254
@@ -166,61 +147,23 @@ an MFC application with `/Yu"stdafx.h"`, both with
     of the compile gives retail's order; only the original headers would.
   - Constants retail has inside the FP literal pool are named `const`
     objects, which cl emits in front of every literal: the four slope
-    constants of `grunt`, `g_wallHalf` and `g_negativePi` (`imagepolyclip`),
-    `g_volumePercentUnitScale` (`ddrawsubmgr`). `g_titleBuf` (`helpstate`)
-    and `g_usingCmdDelay` (`multistartdlg`) stand where a string literal of
+    constants of `grunt`, `g_wallHalf` and `g_negativePi` (`imagepolyclip`).
+    `g_titleBuf` (`helpstate`) and `g_usingCmdDelay` (`multistartdlg`) stand where a string literal of
     the function that uses them would.
-  - Definitions inside another unit's band: the nine direction statics and
-    `g_versionRect` at the end of `mapmgr` head `menustate`; `g_colorNames`
-    and `g_difficultyNames` (`play`) head `gruntzplayer`;
-    `g_battlezRouteBlockedMask` (`battlezmapconfig`) is used only by
-    `battlezunitstep`, the next object; `g_typeCounter` (`hazardlogic`) lies
-    between `deferr` and `blowfish`.
+  - Definitions inside another unit's band: `g_colorNames` and
+    `g_difficultyNames` (`play`) head `gruntzplayer`, the only unit that reads
+    them.
   - `zbitsetctdt`: retail has the constructor's `" ,-"` literal in front of
     `zBitSet::defcap` in `.data`; ours has `defcap` first although it is
     defined behind the constructor.
 - Functions kept from another object than the unit whose retail band holds
   them:
-  * `gruntzmgr` from `multi` (`CMulti`'s destructor, `0x08d270`) and `play`
-    from `gruntzmgr` (`CPlay::OnSharedAssetDirectoriesResolved`, `0x0d0030`):
-    the first is inline in its class, the second defined in `Play.cpp`.
-  * `ddrawsubmgr` from `ddrawsurfacemgr`, `wwdfactoryobject` from
-    `wwdobjmgr`, `imageset3g` from `gamelevel`: the earlier object stores the
-    vtables through inline constructors, so cl 5.0 gives it the vtable and
-    the scalar deleting destructor, and the linker keeps the first copy.
-    Retail has every one of these `??_G` directly before its destructor, in
-    the later band, and none behind the function that stores the vtable
-    (`CWap::Init` is followed by `Cleanup`). `CFileMem` and
-    `CArchiver` stand complete and in class order at
-    `0x157850..0x157a7f`, the members our headers define inline between the
-    ones `DDrawSubMgr.cpp` defines, so one object defines all of them.
-    Compiling both files as one object does not give retail's order either:
-    `??_G` still follows the first function that needs the vtable. The same
-    difference shows inside single objects (112 of 289 paired `??_G` are out
-    of retail's order), so the open question is where cl emits `??_G`, not
-    which file holds the functions.
-- Files that are one object in retail, by what stands inside one another and by
-  `.bss` blocks that follow without the free fifth link.exe leaves behind each
-  object:
-  * `savefrontbuffershot`, `chainforward`, `savescreenshot` and `glyphstr` stand
-    behind the initializers of `fonts` and in front of its functions;
-  * `triggermgrgrid` and `goowellmgr` stand between the initializers and the
-    functions of `triggermgrhittest`, and the one variable of `triggermgr`
-    follows its statics directly. `g_curPlayer` (`statusbarmgr`) stands among
-    those statics;
-  * the variables of `attract` follow those of `gameassetnamespaces` directly.
-- A file that is three objects in retail: `dircellmethods`. Its header statics
-  are one block of 140 bytes, `g_attribsLength` and `g_attribsText` a second
-  one of 65,544, `g_dwRectsText` and `g_dwRectsLength` a third, each with its
-  free fifth behind it.
-- Variables defined in another object than retail's: `g_backView`
-  (`cmdscrollapply`) stands in `play`, `g_playerColorAvailable` (`play`) in
-  `gruntzplayer`, `g_engineFrameDelta` and `g_engineTimeMs` (`play`) in
-  `wwdobjmgr`, `g_logicTypesRegistered` (`wwdgameobject`) in `butemgr` or
-  `buteglobals`.
-- Variables longer than retail's: `g_sfDeviceRatings` has 15 to 20 bytes, not
-  344 (the rest is the free fifth of its object); `s_registryHelper` of
-  `advancedoptions` has 537 to 543, not 544.
+  * `gruntzmgr` from `multi` (`CMulti`'s destructor, `0x08d270`, with its two
+    exception parts) and `play` from `gruntzmgr`
+    (`CPlay::OnSharedAssetDirectoriesResolved`, `0x0d0030`): the first is
+    inline in its class, the second defined in `Play.cpp`.
+  * `actionarea` from `ingameicon` (`CWapX::Archive`, `0x008c00`) and from
+    `battlezmapconfig` (cl's vector constructor iterator, `0x007c20`).
 - `.bss`: storage retail keeps that no retail instruction reads or writes, so
   no global can be given to it. `gruntz exact marks --source` lists it with
   the number of bytes, which the free fifth of each object gives to within
@@ -230,7 +173,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
   `CPtrListPool<GruntRec>` (`netsessionmgr`), 1,088 behind
   `g_sequenceListBuffer` (`netcmdslot`), about 128 at the end of
   `gruntbehavior`, `netcmdslot`, `multi` and `gruntzplayer`, and about 104 at
-  the end of `winapicdrom`, `attractstate`, `checkpointdlg`, `tilescan`,
+  the end of `winapicdrom`, `attract`, `checkpointdlg`, `battlezswitchstep`,
   `gruntcombat`, `brickzload`, `multihelpdlg`, `hazardlogic` and `play`.
 
   cl 5.0 keeps the storage of a `static` that nothing uses and drops only its

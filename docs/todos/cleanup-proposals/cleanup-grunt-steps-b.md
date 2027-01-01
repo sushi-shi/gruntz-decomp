@@ -81,42 +81,13 @@ at 71b593f73 plus this lane, with the change applied and taken out again.
 - Tried and refuted: `CUserLogic::GetScreenPos` as a header inline.
   `ScanRegion` falls from 100 to 76.32, because all four calls are expanded.
 
-## Object boundaries
-
-- `BattlezSpecialAnim.cpp` is not a retail object; its bodies belong at the
-  end of `GruntStateStep.cpp`. Every object of this stretch ends with its nine
-  direction-static initializers. `StepDefenderUnit` (0x33520) has none behind
-  it; one set stands at 0x349a0 to 0x34c60, after `RecycleCoords` (0x343f0),
-  `CanIssueAiOrders` (0x34460) and `zErrHandling::handle_inl` (0x34960).
-  `link_order.tsv` already shows no initializer for `battlezspecialanim`.
-  Compiled as an ordinary function behind `StepDefenderUnit`,
-  `CanIssueAiOrders` stays 100 and the order of the four bodies is retail's.
-  Rows 22 and 23 of `config/retail/link_order.tsv` become one.
-- `SaveFrontBufferShot.cpp`, `ChainForward.cpp` and `SaveScreenshot.cpp` are
-  probably one file: they are adjacent (0x114ec0 to 0x1151a3), have no
-  initializers between them, and hold one operation, `SaveScreenshot` and its
-  callers for the front, back and overlay buffer. Nothing in the image proves
-  or excludes it.
-
 ## Names
 
-- File names of the AI steps: the mapping of the first half is confirmed from
-  the code for all five files here (Hit and Runner, Defender, Smart Chaser,
-  Tool Thief, Toyer).
-- The Battlez handlers follow the same rule. Objects 20 to 28 link in the
-  order attack (`BattlezUnitStep`), brick (`GruntTileScan`), defender
-  (`GruntStateStep`), queued spawn, goo (`BattlezRepath`), reserve, spy
-  (`BattlezRetarget`), switch (`TileScan`): alphabetical by what each handles,
-  and they stand between the checkpoint dialog and the configuration dialogs,
-  so their prefix was probably a word like Computer. `Battlez<what>Step.cpp`
-  keeps our scheme.
 - `CBattlezAiController::ScanRegion` is `RouteToNearbyBrick`.
 - `CGruntHealthSprite::HealthUpdate` is `Update`; `CGruntToySprite::m_lastLayer`
   is `m_toyType`.
 - `PRIO` (`ScanGridMacros.h`) ranks a tool: `PICKUP_RANK`. The header scans no
   grid.
-- `ChainForward.{h,cpp}` is `SaveBufferShot.{h,cpp}` if the three files are not
-  merged; `DirCellMethods.cpp` is `GruntDirection.cpp`.
 
 ## Types
 

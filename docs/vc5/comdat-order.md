@@ -39,6 +39,33 @@ No path, macro or count moves this order. A function out of retail's order has
 its body, or what first needs it, in another place: another header, another
 order of classes, another member order.
 
+### The scalar deleting destructor
+
+`??_G` has no definition of its own. Its body joins the stream with the first
+inline body that stores the vtable, a constructor or the destructor:
+
+| the first inline constructor or destructor is defined | `??_G` stands |
+| --- | --- |
+| in the class body | behind the members defined in the class body, in front of the ones defined behind the class |
+| `inline` behind the class | in that definition's place among the others |
+
+The destructor itself stays in its own place, so the two are neighbours only
+when nothing is defined between them. Measured with small classes of five
+virtuals (`/O2 /MT /GX`), one function calling `new` on each:
+
+| in the class body | `inline` behind the class, in this order | object |
+| --- | --- | --- |
+| everything | | `IsValid`, `Kind`, `Setup`, `Un`, `??_G`, `~E` |
+| constructor, `IsValid`, `Kind` | `~D`, `Setup`, `Un` | `IsValid`, `Kind`, `??_G`, `~D`, `Setup`, `Un` |
+| constructor, `IsValid`, `Kind` | `Setup`, `Un`, `~D` | `IsValid`, `Kind`, `??_G`, `Setup`, `Un`, `~D` |
+| | `IsValid`, `Kind`, constructor, `~C`, `Setup`, `Un` | `IsValid`, `Kind`, `??_G`, `~C`, `Setup`, `Un` |
+| | constructor, `Un`, `~C`, `Setup`, `IsValid`, `Kind` | `??_G`, `Un`, `~C`, `Setup`, `IsValid`, `Kind` |
+| constructor, destructor | `IsValid`, `Kind`, `Setup`, `Un` | `??_G`, `~F`, `IsValid`, `Kind`, `Setup`, `Un` |
+
+Monolith's engine classes have `IsValid`, `GetType`, `??_G`, `~X`, `Setup`,
+`Unload` in retail: their headers define the small virtuals in the class and
+the destructor and the others, in this order, as `inline` functions behind it.
+
 ## Type records and thunks: the address of the class, modulo 16 KB
 
 ```text

@@ -126,16 +126,6 @@ decides nothing about the code, but the source is wrong:
 | `imagepolyclip` | no initialiser on the scalars in front of `g_rasterEdgeL`, unless the four vertex arrays have one |
 | `ehctdt` | `= 0` on `zErrHandler::ndh`: it stands behind `dl` against the order of the two names |
 
-## Globals inside another object's block
-
-Each stands between two globals of the object named here, so that object
-defines it:
-
-| global | defined in | belongs to |
-| :-- | :-- | :-- |
-| `g_backView` | `CmdScrollApply.cpp` | `Play.cpp` |
-| `g_playerColorAvailable` | `Play.cpp` | `GruntzPlayer.cpp`, its only user |
-
 ## Not found
 
 | what | tried |

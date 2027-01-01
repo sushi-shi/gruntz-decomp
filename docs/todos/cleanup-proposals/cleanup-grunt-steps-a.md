@@ -94,16 +94,6 @@ The same changes, tried on the files as they stand:
 
 ## Names
 
-- File names. Retail links these 16 objects in the alphabetical order of the
-  AI types: Bomber, Brick Layer, (Hit and Runner), Defender, Dumb Chaser,
-  Gauntletz, Goo Sucker, Object Guard, Post Guard, Scroll, (Digger), Smart
-  Chaser, Time Bomber, Tool Thief, Toyer, (Magic Wand), between
-  `SBI_WarlordHead` and `SplashState`. So each original file was named for its
-  AI type behind one prefix that sorts there. The three in brackets fit under
-  another word: Digger as Shovel, Magic Wand as Wand (both words are in the
-  attributes file), Hit and Runner as something from C to D. The prefix is
-  not known; `Grunt<type>Step.cpp` keeps our scheme. One `rename:` row for
-  each file is in the verdict list, the other half included.
 - `m_blockedVoicePending` is `m_enemyDetectVoicePending`, with its two
   accessors: the only voice it gates is 870, ENEMYDETECT in the attributes
   file.

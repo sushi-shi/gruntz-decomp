@@ -97,7 +97,8 @@ with inline virtuals `F`, `G` and an inline or implicit `~K` gives `K::F`,
 `K::G`, `K` scalar deleting destructor, `K::~K`. So a deleting destructor
 directly in front of a destructor, in the trailing part of an object, is the
 signature of a destructor that is inline in the header and not defined by the
-`.cpp`.
+`.cpp`. Where the pair stands among the members of its class is
+[a matter of the source](../comdat-order.md#the-scalar-deleting-destructor).
 
 ## Which compiles write this order
 

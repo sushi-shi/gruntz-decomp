@@ -5,17 +5,6 @@ lanes, rename files or join units. Remove an item when it is done.
 
 ## Files and ownership
 
-- `State.cpp`: join `GameAssetNamespaces.cpp`, `StateReleaseResources.cpp` and
-  `Attract.cpp`, in that order. All three hold only `CState` code, they are
-  neighbours in the link order (0xf9ea0 to 0xfb328), only the first has an
-  entry in the initializer table, and `.bss` is one block: the direction
-  statics of the first at 0x24e2d0 to 0x24e35c, then
-  `g_skipNextRestoreMessage` at 0x24e35c and `g_skipNextScreenShade` at
-  0x24e360. Compiled as one file, all 19 functions are byte exact.
-- `AttractState.cpp` then becomes `Attract.cpp`: it holds only `CAttract`, and
-  its header is `Attract.h`.
-- `StateDispatch.cpp` becomes `LevelTime.cpp`: it holds only `CLevelTime`'s
-  constructor and logic dispatch, and its header is `LevelTime.h`.
 - `CPlay::SerializeHeader` (0xfafa0) and `CPreviewState::LoadPreviewImage`
   (0xfab90) are `CState` methods: they stand inside `State.cpp`'s object, touch
   only `CState` members and call only `CState` methods. Move the declarations

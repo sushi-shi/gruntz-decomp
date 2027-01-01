@@ -63,12 +63,6 @@ to change, where, and on what evidence. Addresses are retail RVAs.
 
 ## Owners
 
-- **`g_typeCounter` (0x21aea8) belongs to `LogicEventDispatch.cpp`.** Define it
-  there, behind `g_typeColl`, and drop it from `HazardLogic.cpp`. Retail has it
-  between `g_out_of_memory` (0x21adf4, unit `zdvecrealloc`, link order 215) and
-  Blowfish's `s_bf_P` (0x21aeb0, link order 231). `LogicEventDispatch.cpp` is
-  unit `buteglobals`, link order 228, and defines `g_typeColl`, the table the
-  counter indexes. The hazard unit has no other initialised datum.
 - **`CKitchenSlime::RegisterType` is `RegisterActs`.** Rename it in
   `KitchenSlime.h`, `HazardLogic.cpp` and its call in
   `GameObjectLogicTypes.cpp`. `CProjectile::RegisterType` and

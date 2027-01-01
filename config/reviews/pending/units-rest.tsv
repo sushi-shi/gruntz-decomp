@@ -1,0 +1,103 @@
+list	key	verdict	note
+globals	0x0024da80	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024da84	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024dacc	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024dae0	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024dbe0	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024dc28	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024e0a0	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024e0a4	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024e0a8	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024e0ac	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024e0b0	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024e0b8	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218)
+globals	0x0024e0c0	ok	file static of SoundFont.cpp: no other object of retail refers to it, and the variables of the two former files interleave in retail .bss (0x24da80..0x24e218); 16 ratings (SF_MAX_DEVICES): retail leaves 15 to 20 bytes for it in front of the free fifth
+globals	0x0020ccc0	ok	defined in its only user, BattlezAttackStep.cpp, the object retail has it in
+globals	0x0020d008	ok	only Direction.cpp refers to it in retail
+globals	0x0020d078	ok	only Direction.cpp refers to it in retail
+globals	0x0021ab14	ok	in WwdGameObject.cpp: retail 0x21ab14 lies between the data of dirpal and animgr, where that object is
+globals	0x0021ab20	ok	moved to SoundMgr.cpp, which reads and writes it; retail .data order agrees
+globals	0x0021ab24	ok	moved to SoundMgr.cpp, which reads and writes it; retail .data order agrees
+globals	0x0021aea8	ok	moved to LogicEventDispatch.cpp, behind g_typeColl which it indexes; retail .data order agrees
+globals	0x002bf674	ok	moved to LogicEventDispatch.cpp; the .bss walk of that object predicts its place behind g_buteTree and g_typeColl
+globals	0x0022c450	ok	Edit_Attribs.cpp: with g_attribsText one .bss block of 65,544 bytes with its own free fifth
+globals	0x0022c458	ok	Edit_Attribs.cpp: with g_attribsLength one .bss block of 65,544 bytes with its own free fifth
+globals	0x0023f790	ok	Edit_Rects.cpp: with g_dwRectsLength one .bss block with its own free fifth
+globals	0x00243790	ok	Edit_Rects.cpp: with g_dwRectsText one .bss block with its own free fifth
+globals	0x00244ca4	ok	GruntMgr.cpp, one object with the former grid, goo-well and hit-test files; the name fits its .bss place
+globals	0x0024c27c	ok	moved to Play.cpp: retail has it among the .bss of play, and the name fits its place there
+globals	0x0024e35c	ok	State.cpp: written by CPlay::LoadLevel, read by CState::RestoreGraphics; follows the variables of the former GameAssetNamespaces.cpp without a free fifth
+globals	0x0024e360	ok	file static of State.cpp; its four retail references are all in this unit
+globals	0x002bf3bc	ok	moved to DynamicMgr.cpp: retail has it behind the two function statics of CDynamicMgr::UpdateObjects; the name fits
+globals	0x002bf3c0	ok	moved to DynamicMgr.cpp: retail has it behind the two function statics of CDynamicMgr::UpdateObjects; the name fits
+names	file:GruntArrivalScan.cpp	rename:GruntBombzStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntBombzStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntBrickLayerStep.cpp	rename:GruntBrickzStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntBrickzStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntWanderStep.cpp	rename:GruntHitAndRunnerStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntHitAndRunnerStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntReticleScan.cpp	rename:GruntDefenderStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntDefenderStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntChargeStep.cpp	rename:GruntDumbChaserStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntDumbChaserStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntArrivalUpdate.cpp	rename:GruntGauntletzStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntGauntletzStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntGooSuckerStep.cpp	rename:GruntGooberzStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntGooberzStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntDefenseAlt.cpp	rename:GruntObjectGuardStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntObjectGuardStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntArrivalNeighbor.cpp	rename:GruntPostGuardStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntPostGuardStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntDefenseStep.cpp	rename:GruntScrollzStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntScrollzStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntDiggerStep.cpp	rename:GruntShovelzStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntShovelzStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntScanTarget.cpp	rename:GruntSmartChaserStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntSmartChaserStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntPhaseStep.cpp	rename:GruntTimeBombzStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntTimeBombzStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntSeekTarget.cpp	rename:GruntToolThiefStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntToolThiefStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntPeerTracking.cpp	rename:GruntToyerStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntToyerStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntDefenseLean.cpp	rename:GruntWandzStep.cpp	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:GruntWandzStep.cpp	keep	retail links these objects in alphabetical order; inferred from the subject of the function it holds, which the jump table names for 14 of the 16
+names	file:BattlezUnitStep.cpp	rename:BattlezAttackStep.cpp	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:BattlezAttackStep.cpp	keep	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:GruntTileScan.cpp	rename:BattlezBrickStep.cpp	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:BattlezBrickStep.cpp	keep	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:GruntStateStep.cpp	rename:BattlezDefenderStep.cpp	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:BattlezDefenderStep.cpp	keep	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:BattlezRepath.cpp	rename:BattlezGooStep.cpp	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:BattlezGooStep.cpp	keep	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:BattlezRetarget.cpp	rename:BattlezSpyStep.cpp	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:BattlezSpyStep.cpp	keep	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:TileScan.cpp	rename:BattlezSwitchStep.cpp	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:BattlezSwitchStep.cpp	keep	retail links the CCompConAI steps in the order attack, brick, defender, spawn, goo, reserve, spy, switch; the name is inferred
+names	file:DirCellMethods.cpp	rename:Direction.cpp	three objects of retail (.bss blocks with their own free fifth); this part holds the direction tables and functions; inferred
+names	file:GruntMgrGrid.cpp	rename:GruntMgr.cpp	one object of retail with GruntMgr.cpp: statics, functions and .bss interleave
+names	file:GruntMgrHitTest.cpp	rename:GruntMgr.cpp	one object of retail with GruntMgr.cpp: statics, functions and .bss interleave
+names	file:StateDispatch.cpp	rename:LevelTimer.cpp	named for its class CLevelTimer; inferred
+names	file:StateReleaseResources.cpp	rename:State.cpp	one object of retail with GameAssetNamespaces.cpp: CState; inferred
+names	file:AttractState.cpp	rename:Attract.cpp	named for its class; inferred
+names	file:SaveFrontBufferShot.cpp	rename:Tools.cpp	one object of retail, one set of initializers at 0x114bf0 in front of all of it; inferred from the alphabetical slot between ToobSpikez and TriggerMgr
+names	file:ChainForward.cpp	rename:Tools.cpp	one object of retail, one set of initializers at 0x114bf0 in front of all of it; inferred
+names	file:SaveScreenshot.cpp	rename:Tools.cpp	one object of retail, one set of initializers at 0x114bf0 in front of all of it; inferred
+names	file:Direction.cpp	keep	holds the direction tables and functions; inferred
+names	file:Edit_Attribs.cpp	keep	holds the EDIT_ATTRIBS dialog; its own .bss block in retail; inferred
+names	file:Edit_Rects.cpp	keep	holds the EDIT_RECTS dialog; its own .bss block in retail; inferred
+names	file:LevelTimer.cpp	keep	named for its class CLevelTimer; inferred
+names	file:State.cpp	keep	named for its class CState; inferred
+names	file:Tools.cpp	keep	inferred from the alphabetical slot between ToobSpikez and TriggerMgr
+names	file:SoundFont.cpp	keep	the SoundFont device code; inferred
+names	file:SoundMgr.cpp	keep	named for its class CSoundMgr; inferred
+names	file:Tools.h	keep	header of Tools.cpp
+names	file:EditTextDlg.h	keep	declares the two text-edit dialog procedures and their control
+names	file:DDrawSurfaceMgrInline.h	keep	inline members of the classes CWap owns
+names	file:LevelPlaneInline.h	keep	inline members of CLevelPlane
+names	file:WapObjInline.h	keep	inline members of CWapObj
+names	file:WwdGameObjectFamilyInline.h	keep	inline members of the CDynamic family
+names	file:WapCompress.cpp	rename:compress.c	done: the vendored zlib 1.0.4 file is compiled as unit compress
+names	function:WapCompress	rename:compress	done: zlib 1.0.4 compress()
+names	enumerator:IDC_EDIT_TEXT	keep	the edit control of both dialogs; MFC prefix of a control id
+names	enumerator:SF_MAX_DEVICES	keep	number of ratings kept, one for each SoundFont device

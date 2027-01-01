@@ -20,13 +20,6 @@ lanes, rename files or join units. Remove an item when it is done.
   them, `FileStream.h` and its includes in `GameLevel.cpp`, `GruntzMgr.cpp`,
   `Image.h`, `FileMem.h` and five DDrawMgr files go away.
   `SaveGame.h` no longer includes it.
-- `SaveFrontBufferShot.cpp`, `ChainForward.cpp`, `SaveScreenshot.cpp`,
-  `GlyphStringDraw.cpp` and `Fonts.cpp` are one object. The nine direction
-  statics that `data_compgen.tsv` gives to `fonts` (0x24ea18 to 0x24eab0)
-  enclose `g_tinyFont` (0x24ea58), and their initializers (0x114bf0 to
-  0x114ead) stand directly in front of `SaveFrontBufferShot` (0x114ec0). No
-  unit in between has an initializer. The font initializers at 0x115570 stand
-  where the fonts are defined, in the middle of that file.
 - `Dialogs.cpp` becomes `BattlezDlg.cpp` and `CustomLevelDlg.cpp`
   `BattlezDlgCustom.cpp`: each holds one RTTI-proven class, and ClassWizard
   names the file after it, as `BattlezDlgColors.cpp` already is.
