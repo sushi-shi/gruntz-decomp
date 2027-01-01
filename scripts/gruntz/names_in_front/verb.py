@@ -171,35 +171,45 @@ def discard(told: dict[str, table.Counts]) -> None:
             shutil.rmtree(folder, ignore_errors=True)
 
 
+def _checked(task: tuple[str, list[table.Row], dict]) -> list[str]:
+    """What is wrong with the rows of one unit."""
+    from gruntz.names_in_front import objects, trial
+    unit, rows, here = task
+    told, lines_ = table.counts(rows)[unit], []
+    with trial.front(unit) as front:
+        (plain, _out), (data, _out) = trial.compiled(front, {}), trial.compiled(front, told)
+        _codes, scores = trial.scored((front, told, []))
+        _codes, without = trial.scored((front, {}, []))
+    for row in rows:
+        name = row.function
+        if name not in scores:
+            today = here.get(row.rva)
+            lines_.append(f"{unit}: {name} is "
+                          + (f"{today[1]} of {today[0]} now" if today else "gone"))
+        elif scores[name] < table.EXACT:
+            lines_.append(f"{unit}: {scores[name]:.2f} and not exact with {told_as(row.count)}: "
+                          f"{name}")
+        elif without[name] >= table.EXACT:
+            lines_.append(f"{unit}: not needed, exact without the row: {name}")
+    if others := [name for name in objects.differences(plain, data) if name not in told]:
+        lines_.append(f"{unit}: the rows change more than their functions: {' '.join(others)}")
+    return lines_
+
+
 def check(jobs: int) -> int:
     """Is every row right, and needed, and does no other function change?"""
-    from gruntz.names_in_front import objects, trial
-    units, where = manifest_units(), addresses()
-    here = {rva: key for key, rva in where.items()}
-    rows, lines_ = table.read(names_in_front.TABLE), []
-    for unit in sorted({row.unit for row in rows}):
-        own = [row for row in rows if row.unit == unit]
-        if unit not in units:
-            lines_.append(f"{unit}: there is no such unit any more")
-            continue
-        told = table.counts(own)[unit]
-        with trial.front(unit) as front:
-            (plain, _out), (data, _out) = trial.compiled(front, {}), trial.compiled(front, told)
-            _codes, scores = trial.scored((front, told, []))
-            _codes, without = trial.scored((front, {}, []))
-        for row in own:
-            name = row.function
-            if name not in scores:
-                today = here.get(row.rva)
-                lines_.append(f"{unit}: {name} is "
-                              + (f"{today[1]} of {today[0]} now" if today else "gone"))
-            elif scores[name] < table.EXACT:
-                lines_.append(f"{unit}: {scores[name]:.2f} and not exact with {told_as(row.count)}: "
-                              f"{name}")
-            elif without[name] >= table.EXACT:
-                lines_.append(f"{unit}: not needed, exact without the row: {name}")
-        if others := [name for name in objects.differences(plain, data) if name not in told]:
-            lines_.append(f"{unit}: the rows change more than their functions: {' '.join(others)}")
+    from concurrent.futures import ProcessPoolExecutor
+    units = manifest_units()
+    here = {rva: key for key, rva in addresses().items()}
+    rows = table.read(names_in_front.TABLE)
+    by_unit: dict[str, list[table.Row]] = {}
+    for row in rows:
+        by_unit.setdefault(row.unit, []).append(row)
+    lines_ = [f"{unit}: there is no such unit any more" for unit in by_unit if unit not in units]
+    with ProcessPoolExecutor(jobs) as pool:
+        for found in pool.map(_checked, [(unit, own, here) for unit, own in by_unit.items()
+                                         if unit in units]):
+            lines_ += found
     for text in lines_:
         print(f"{TAG} {text}")
     print(f"{TAG} {len(rows)} function(s) are told a count"
