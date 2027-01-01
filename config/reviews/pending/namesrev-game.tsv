@@ -18,9 +18,9 @@ names	field:CRectTileImageSet::m_bottom	keep	the edges of the editor's "Rect" of
 names	struct:CUniformTileImageSet	keep	ours; fits the editor's Single; CSingleTileImageSet would take the editor's word, with its file (proposals)
 names	struct:CRectTileImageSet	keep	ours; fits the editor's Double; CDoubleTileImageSet would take the editor's word, with its file (proposals)
 names	struct:CPixelTileImageSet	keep	ours; fits the editor's Mask; CMaskTileImageSet would take the editor's word, with its file (proposals)
-names	field:CPixelTileImageSet::m_byteSize	keep	ours; read with every reader and writer; the name fits
-names	field:CPixelTileImageSet::m_heightLog2	keep	ours; read with every reader and writer; the name fits
-names	field:CPixelTileImageSet::m_pixels	keep	ours; read with every reader and writer; the name fits
+names	field:CPixelTileImageSet::m_byteSize	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CPixelTileImageSet::m_heightLog2	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CPixelTileImageSet::m_pixels	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	method:CPixelTileImageSet::FreePixels	keep	ours; says what its body does; library object, no jump tests it
 names	method:CPixelTileImageSet::GetCollisionAt	keep	ours; says what its body does; library object, no jump tests it
 names	method:CPixelTileImageSet::GetKind	keep	ours; says what its body does; library object, no jump tests it
@@ -91,29 +91,29 @@ names	macro:SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE	keep	ours; the base class a
 names	macro:SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN	keep	ours; the base class and the animation state saved together, as the 57 Archive functions begin
 names	macro:SERIALIZE_USER_LOGIC_OR_RETURN	keep	ours; the base class and the animation state saved together, as the 57 Archive functions begin
 names	macro:SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM_OR_RETURN	keep	ours; the base class and the animation state saved together, as the 57 Archive functions begin
-names	macro:ADVANCE_CURRENT_ANIMATION_CURSOR	keep	ours; says what it expands to; its sites agree
-names	macro:APPLY_FIRST_ANIMATION_FRAME_SPRITE	keep	ours; says what it expands to; its sites agree
-names	macro:DECLARE_FIRST_ANIMATION_FRAME	keep	ours; says what it expands to; its sites agree
-names	macro:INITIALIZE_DEFAULT_CYCLE_ANIMATION	keep	ours; says what it expands to; its sites agree
-names	macro:SET_ANIMATION_ACT	keep	ours; says what it expands to; its sites agree
-names	macro:USERLOGIC_ATTACH_TO_OBJECT	keep	ours; says what it expands to; its sites agree
+names	macro:ADVANCE_CURRENT_ANIMATION_CURSOR	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:APPLY_FIRST_ANIMATION_FRAME_SPRITE	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:DECLARE_FIRST_ANIMATION_FRAME	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:INITIALIZE_DEFAULT_CYCLE_ANIMATION	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:SET_ANIMATION_ACT	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:USERLOGIC_ATTACH_TO_OBJECT	keep	ours; says what it expands to; sites sampled, not every one read
 names	typedef:CActHandler	keep	ours; a member function of a logic without parameters, as the state maps hold them
 names	typedef:CUserLogic::ActCallback	keep	ours; a member function of a logic without parameters, as the state maps hold them
-names	method:CUserLogic::ClearCallbacks	keep	ours; says what its body does; read with its callers
-names	method:CUserLogic::GetAnimationActName	keep	ours; says what its body does; read with its callers
-names	method:CUserLogic::GetOwnObject	keep	ours; says what its body does; read with its callers
-names	method:CUserLogic::GetSpriteObject	keep	ours; says what its body does; read with its callers
-names	method:CUserLogic::GetTileX	keep	ours; says what its body does; read with its callers
-names	method:CUserLogic::GetTileY	keep	ours; says what its body does; read with its callers
-names	method:CUserLogic::IsAnimationAct	keep	ours; says what its body does; read with its callers
-names	method:CUserLogic::IsNotAnimationAct	keep	ours; says what its body does; read with its callers
-names	method:CWapX::FindAnimation	keep	ours; says what its body does; read with its callers
-names	method:CWapX::Hide	keep	ours; says what its body does; read with its callers
-names	method:CWapX::SetImageFrameByName	keep	ours; says what its body does; read with its callers
-names	method:CWapX::SetImageSetByName	keep	ours; says what its body does; read with its callers
-names	method:CWapX::SetObjectFlags	keep	ours; says what its body does; read with its callers
-names	method:CWapX::Show	keep	ours; says what its body does; read with its callers
-names	method:CWapX::SwitchAnimationByName	keep	ours; says what its body does; read with its callers
+names	method:CUserLogic::ClearCallbacks	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CUserLogic::GetAnimationActName	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CUserLogic::GetOwnObject	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CUserLogic::GetSpriteObject	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CUserLogic::GetTileX	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CUserLogic::GetTileY	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CUserLogic::IsAnimationAct	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CUserLogic::IsNotAnimationAct	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CWapX::FindAnimation	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CWapX::Hide	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CWapX::SetImageFrameByName	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CWapX::SetImageSetByName	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CWapX::SetObjectFlags	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CWapX::Show	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CWapX::SwitchAnimationByName	keep	ours; says what its body does; callers sampled, not every one read
 names	method:CCreditsState::GetType	proven	jump table: 11 of 11 states (was GetStateId)
 names	method:CCreditsState::Init	proven	jump table: 11 of 11 states (was LoadGameAssetNamespaces)
 names	method:CCreditsState::OnEnter	proven	jump table: 10 of 10 states (was EnterState)
@@ -135,13 +135,13 @@ names	field:CCreditsState::m_scrollAccum	rename:m_scrollOffset	ours; pixels the 
 names	field:CCreditsState::m_scrollStep	rename:m_scrollSpeed	ours; pixels per second
 names	field:CCreditsState::m_videoHandle	rename:m_smackMgr	ours; a CSmackMgr, and the managers are named for their class
 names	field:CCreditsState::m_reserved20c	todo	1 in the constructor, 2 in Init, read by nothing; the lane leftovers has the reserved members
-names	field:CCreditsState::m_clipRegion	keep	ours; read with every reader and writer; the name fits
-names	field:CCreditsState::m_drawRect	keep	ours; read with every reader and writer; the name fits
-names	field:CCreditsState::m_flashColor	keep	ours; read with every reader and writer; the name fits
-names	field:CCreditsState::m_flashTimer	keep	ours; read with every reader and writer; the name fits
-names	field:CCreditsState::m_musicStarted	keep	ours; read with every reader and writer; the name fits
-names	field:CCreditsState::m_scrollRect	keep	ours; read with every reader and writer; the name fits
-names	field:CCreditsState::m_videoPlaying	keep	ours; read with every reader and writer; the name fits
+names	field:CCreditsState::m_clipRegion	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CCreditsState::m_drawRect	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CCreditsState::m_flashColor	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CCreditsState::m_flashTimer	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CCreditsState::m_musicStarted	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CCreditsState::m_scrollRect	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CCreditsState::m_videoPlaying	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	field:CUserBody::m_name	proven	the key of the text it is printed into: "Name=%s&Type=%i&Location=%s&Version=%lu" (FormatGameInfoString)
 names	field:CUserBody::m_type	proven	the key of the text it is printed into: "Name=%s&Type=%i&Location=%s&Version=%lu" (FormatGameInfoString)
 names	field:CUserBody::m_location	proven	the key of the text it is printed into: "Name=%s&Type=%i&Location=%s&Version=%lu" (FormatGameInfoString)
@@ -171,43 +171,43 @@ names	field:CActionOptions::m_normChipSprite	rename:m_normChipz	inferred: the im
 names	field:CActionOptions::m_highChipSprite	rename:m_highChipz	inferred: the image set GAME_INGAMEICONZ_HIGHCHIPZ that Init loads into it
 names	field:CActionOptions::m_greyChipSprite	rename:m_greyChipz	inferred: the image set GAME_INGAMEICONZ_GREYCHIPZ that Init loads into it
 names	method:CActionOptions::Refresh	keep	ours; out of the jump table: the lane of the function names has it
-names	field:CActionOptions::m_active	keep	ours; read with every reader and writer; the name fits
-names	field:CActionOptions::m_buttonFrame	keep	ours; read with every reader and writer; the name fits
-names	field:CActionOptions::m_buttonIcon	keep	ours; read with every reader and writer; the name fits
-names	field:CActionOptions::m_buttonState	keep	ours; read with every reader and writer; the name fits
-names	field:CActionOptions::m_loaded	keep	ours; read with every reader and writer; the name fits
-names	field:CActionOptions::m_playerIndex	keep	ours; read with every reader and writer; the name fits
-names	field:CActionOptions::m_screenX	keep	ours; read with every reader and writer; the name fits
-names	field:CActionOptions::m_screenY	keep	ours; read with every reader and writer; the name fits
-names	field:CActionOptions::m_unitIndex	keep	ours; read with every reader and writer; the name fits
-names	method:CActionOptions::GetPlayerIndex	keep	ours; read with every reader and writer; the name fits
-names	method:CActionOptions::GetUnitIndex	keep	ours; read with every reader and writer; the name fits
-names	method:CActionOptions::IsActive	keep	ours; read with every reader and writer; the name fits
+names	field:CActionOptions::m_active	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CActionOptions::m_buttonFrame	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CActionOptions::m_buttonIcon	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CActionOptions::m_buttonState	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CActionOptions::m_loaded	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CActionOptions::m_playerIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CActionOptions::m_screenX	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CActionOptions::m_screenY	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CActionOptions::m_unitIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CActionOptions::GetPlayerIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CActionOptions::GetUnitIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CActionOptions::IsActive	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	method:CControlMgr::SelectDevices	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CControlMgr::GetDirectionBits	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CControlMgr::SetDirectionBits	keep	ours; out of the jump table: the lane of the function names has it
 names	global:g_gameplayInput	keep	ours; the CControlMgr of the game; an initialised global, whose place tests no name
 names	field:CControlMgr::m_heldButtonsSnapshot	keep	ours; the copy of the held buttons at the end of Update; written, read by nothing
-names	field:CControlMgr::m_deviceGroup	keep	ours; read with every reader and writer; the name fits
-names	field:CControlMgr::m_deviceSelection	keep	ours; read with every reader and writer; the name fits
-names	field:CControlMgr::m_heldButtons	keep	ours; read with every reader and writer; the name fits
-names	field:CControlMgr::m_joystick	keep	ours; read with every reader and writer; the name fits
-names	field:CControlMgr::m_keyboard	keep	ours; read with every reader and writer; the name fits
-names	field:CControlMgr::m_mouse	keep	ours; read with every reader and writer; the name fits
-names	field:CControlMgr::m_pressedButtons	keep	ours; read with every reader and writer; the name fits
-names	field:CControlMgr::m_primaryDevice	keep	ours; read with every reader and writer; the name fits
-names	field:CControlMgr::m_suppressed	keep	ours; read with every reader and writer; the name fits
-names	method:CControlMgr::ClearButtonState	keep	ours; read with every reader and writer; the name fits
-names	method:CControlMgr::GetHeldButtons	keep	ours; read with every reader and writer; the name fits
-names	typedef:InputDirectionBits	keep	ours; read with every reader and writer; the name fits
+names	field:CControlMgr::m_deviceGroup	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CControlMgr::m_deviceSelection	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CControlMgr::m_heldButtons	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CControlMgr::m_joystick	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CControlMgr::m_keyboard	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CControlMgr::m_mouse	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CControlMgr::m_pressedButtons	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CControlMgr::m_primaryDevice	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CControlMgr::m_suppressed	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CControlMgr::ClearButtonState	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CControlMgr::GetHeldButtons	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	typedef:InputDirectionBits	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	method:CFaderMgr::Term	keep	inferred: the pair Init and Term of the managers; library object
-names	field:CFaderMgr::m_defaultSource	keep	ours; read with every reader and writer; the name fits
-names	field:CFaderMgr::m_defaultTarget	keep	ours; read with every reader and writer; the name fits
-names	field:CFaderMgr::m_faders	keep	ours; read with every reader and writer; the name fits
-names	field:CFaderMgr::m_initialized	keep	ours; read with every reader and writer; the name fits
-names	field:CFader::m_defaultSource	keep	ours; read with every reader and writer; the name fits
-names	field:CFader::m_defaultTarget	keep	ours; read with every reader and writer; the name fits
-names	field:CFader::m_shadeTable	keep	ours; read with every reader and writer; the name fits
+names	field:CFaderMgr::m_defaultSource	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderMgr::m_defaultTarget	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderMgr::m_faders	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderMgr::m_initialized	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFader::m_defaultSource	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFader::m_defaultTarget	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFader::m_shadeTable	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	field:CFaderShapeInit::m_useShadeTable	keep	ours; the member of CFaderShape that Init copies it to has the same name
 names	field:CFaderShapeInit::m_warpSurface	keep	ours; the member of CFaderShape that Init copies it to has the same name
 names	global:g_disableFades	proven	the registry value it is read from: "Disable Fades"
@@ -225,32 +225,32 @@ names	method:CFaderFlat::Init	keep	inferred: the pair Init and Term of the manag
 names	method:CFaderLight::RenderEdgeRow	keep	ours; says what the body does; library object
 names	method:CFaderShape::RenderPartialRoll	keep	ours; says what the body does; library object
 names	method:CFaderShape::RenderRoll	keep	ours; says what the body does; library object
-names	field:CFaderFlat::m_bandPercent	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderFlat::m_sourceSurface	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderFlat::m_targetSurface	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderLight::m_clearToBlack	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderLight::m_edgeWidth	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderLight::m_sourceBits	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderLight::m_sourceSurface	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderLight::m_targetCopy	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderMesh::m_backgroundSurface	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderMesh::m_disperse	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderMesh::m_targetSurface	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderRadial::m_sourceSurface	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderRadial::m_targetSurface	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderShape::m_sourceBits	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderShape::m_sourceSize	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderShape::m_targetBits	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderShape::m_targetSize	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderShape::m_useShadeTable	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderShape::m_warpBits	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderShape::m_warpSize	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderShape::m_warpSurface	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderSine::m_bandPercent	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderSine::m_bandRows	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderSine::m_sourceBits	keep	ours; read with every reader and writer in the library; the name fits
-names	field:CFaderSine::m_sourceSurface	keep	ours; read with every reader and writer in the library; the name fits
-names	macro:FADER_SINE_CAPACITY	keep	ours; read with every reader and writer in the library; the name fits
+names	field:CFaderFlat::m_bandPercent	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderFlat::m_sourceSurface	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderFlat::m_targetSurface	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderLight::m_clearToBlack	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderLight::m_edgeWidth	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderLight::m_sourceBits	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderLight::m_sourceSurface	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderLight::m_targetCopy	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderMesh::m_backgroundSurface	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderMesh::m_disperse	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderMesh::m_targetSurface	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderRadial::m_sourceSurface	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderRadial::m_targetSurface	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderShape::m_sourceBits	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderShape::m_sourceSize	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderShape::m_targetBits	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderShape::m_targetSize	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderShape::m_useShadeTable	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderShape::m_warpBits	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderShape::m_warpSize	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderShape::m_warpSurface	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderSine::m_bandPercent	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderSine::m_bandRows	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderSine::m_sourceBits	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CFaderSine::m_sourceSurface	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	macro:FADER_SINE_CAPACITY	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	struct:BrickzCell	rename:MapCell	ours; one cell of the grid of CMapMgr, as the typedef MapCellFlags says; brickz stand on few of them
 names	field:BrickzCell::m_count	rename:m_openCount	ours; number of open nodes on the cell: up in FindPath's push, down in its pop
 names	field:BrickzCell::m_head	rename:m_closedHead	ours; first ClosedNode of the cell
@@ -264,20 +264,20 @@ names	field:PATHNODE::m_fCost	keep	ours; the costs of the A* search under its us
 names	field:PATHNODE::m_gCost	keep	ours; the costs of the A* search under its usual letters
 names	field:PATHNODE::m_hCost	keep	ours; the costs of the A* search under its usual letters
 names	function:IsCellPassable	keep	ours; out of the jump table: the lane of the function names has it
-names	macro:CAN_ENTER_CELL	keep	ours; the test of IsCellPassable written as an expression; its four sites agree
-names	field:BrickzCell::m_flags	keep	ours; read with every reader and writer; the name fits
-names	field:BrickzCell::m_objectId	keep	ours; read with every reader and writer; the name fits
-names	field:BrickzCell::m_occupantId	keep	ours; read with every reader and writer; the name fits
-names	field:BrickzCell::m_tileId	keep	ours; read with every reader and writer; the name fits
-names	field:PATHNODE::m_col	keep	ours; read with every reader and writer; the name fits
-names	field:PATHNODE::m_row	keep	ours; read with every reader and writer; the name fits
-names	field:PATHNODE::m_openNext	keep	ours; read with every reader and writer; the name fits
-names	field:PATHNODE::m_openPrev	keep	ours; read with every reader and writer; the name fits
-names	field:PATHNODE::m_parent	keep	ours; read with every reader and writer; the name fits
+names	macro:CAN_ENTER_CELL	keep	ours; the test of IsCellPassable written as an expression; its four sites read
+names	field:BrickzCell::m_flags	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:BrickzCell::m_objectId	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:BrickzCell::m_occupantId	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:BrickzCell::m_tileId	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:PATHNODE::m_col	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:PATHNODE::m_row	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:PATHNODE::m_openNext	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:PATHNODE::m_openPrev	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:PATHNODE::m_parent	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	macro:BRICKZ_NEIGHBORS_OPEN	rename:CELL_NEIGHBORS_OPEN	ours; two cells beside a cell exist and are not blocked; no brickz in it
 names	macro:DECLARE_BRICKZ_NEIGHBORS	rename:DECLARE_CELL_NEIGHBORS	ours; the eight cells around a cell
-names	macro:ACT_NAME_ID	keep	ours; says what it expands to; its sites agree
-names	macro:REGISTER_ACT	keep	ours; says what it expands to; its sites agree
+names	macro:ACT_NAME_ID	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:REGISTER_ACT	keep	ours; says what it expands to; sites sampled, not every one read
 names	typedef:CActReg	keep	ours; the handlers of a class's acts by id; the static member m_stateMap is one
 names	function:DispatchRegisteredAct	keep	ours; calls the handler of an act; the body of the ProcessState functions
 names	function:ActFindId	keep	ours; says what its body does
@@ -306,22 +306,22 @@ names	function:TintColorRef	keep	ours; the COLORREF of a ColorTint
 names	function:ExcludeBattlezSpecialAct@CompConAI.cpp	keep	helper of UpdateBattlezSpecialEligibility
 names	function:UpdateBattlezSpecialEligibility@CompConAI.cpp	keep	one site in UpdateUnits
 names	function:FinishRoute@CompConAI.cpp	keep	ours; the helper of its one caller, and it says what it does; the row reopened only because the file moved
-names	global:g_battlezClaimSearchActive@CompConAI.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_battlezClaimTarget@CompConAI.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_battlezWandUseChanceDenominator@CompConAI.cpp	keep	ours; read with every reader and writer; the name fits
+names	global:g_battlezClaimSearchActive@CompConAI.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_battlezClaimTarget@CompConAI.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_battlezWandUseChanceDenominator@CompConAI.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	field:CCompConAI::m_resourceLastFire	rename:m_lastResourceTime	ours; the value of m_resourceTimer when the last resource was given; the tuning value beside it is m_resourceCreationTime
 names	method:CCompConAI::GiveRandomResource	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CCompConAI::PathCrossesSwitch	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CCompConAI::RouteToLinkedSwitch	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CCompConAI::SendTeammateToSwitch	keep	ours; out of the jump table: the lane of the function names has it
-names	field:CCompConAI::m_advanceRouteDelay	keep	ours; read with every reader and writer; the name fits
-names	field:CCompConAI::m_blockedVoiceTiming	keep	ours; read with every reader and writer; the name fits
-names	field:CCompConAI::m_idleWanderRangeX	keep	ours; read with every reader and writer; the name fits
-names	field:CCompConAI::m_idleWanderRangeY	keep	ours; read with every reader and writer; the name fits
-names	field:CCompConAI::m_resourceTimer	keep	ours; read with every reader and writer; the name fits
-names	field:CCompConAI::m_targetRerouteDelay	keep	ours; read with every reader and writer; the name fits
-names	method:CCompConAI::ChooseOpponent	keep	ours; read with every reader and writer; the name fits
-names	method:CCompConAI::UseToolAt	keep	ours; read with every reader and writer; the name fits
+names	field:CCompConAI::m_advanceRouteDelay	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CCompConAI::m_blockedVoiceTiming	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CCompConAI::m_idleWanderRangeX	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CCompConAI::m_idleWanderRangeY	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CCompConAI::m_resourceTimer	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CCompConAI::m_targetRerouteDelay	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CCompConAI::ChooseOpponent	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CCompConAI::UseToolAt	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	function:UpdateResCaption@Config_Audio.cpp	keep	ours; the named number or the helper of its one dialog
 names	global:s_scrollPage@Config_Audio.cpp	keep	ours; the named number or the helper of its one dialog
 names	method:CConInfo::Init	keep	inferred: as the Init of the other records; expanded at its one caller
@@ -343,14 +343,14 @@ names	method:CGruntPaletteTable::GetToy	keep	ours; out of the jump table: the la
 names	method:CGruntPaletteTable::LoadGruntzPalette	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CGruntPaletteTable::LoadToolToyPalettes	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CGruntPaletteTable::Reset	keep	ours; out of the jump table: the lane of the function names has it
-names	field:CGruntPalette::m_cache	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntPalette::m_shadeTable	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntPaletteTable::m_built	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntPaletteTable::m_shadeCache	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntPaletteTable::m_toolPalettes	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntPaletteTable::m_toyPalettes	keep	ours; read with every reader and writer; the name fits
-names	method:CGruntPalette::GetTeamColor	keep	ours; read with every reader and writer; the name fits
-names	method:CGruntPaletteTable::GetToolColor	keep	ours; read with every reader and writer; the name fits
+names	field:CGruntPalette::m_cache	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntPalette::m_shadeTable	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntPaletteTable::m_built	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntPaletteTable::m_shadeCache	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntPaletteTable::m_toolPalettes	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntPaletteTable::m_toyPalettes	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CGruntPalette::GetTeamColor	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CGruntPaletteTable::GetToolColor	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	method:CCoveredPowerup::GetUserClassType	proven	jump table: 70 of 70 (was GetTypeTag)
 names	method:CGiantRock::GetUserClassType	proven	jump table: 70 of 70 (was GetTypeTag)
 names	function:BlockQuestzExitArea	keep	renamed from MarkQuestzArrival. cross-file: adds CELL_FLAG_EXIT_AREA to the blocked mask in GAMEMODE_QUESTZ
@@ -379,11 +379,11 @@ names	field:DoubleVector3::m_y	keep	ours; the coordinates; the game's own points
 names	field:DoubleVector3::m_z	keep	ours; the coordinates; the game's own points have no surviving name
 names	struct:DoubleVector2	keep	ours; two or three doubles; no RTTI and no decorated name holds it
 names	struct:DoubleVector3	keep	ours; two or three doubles; no RTTI and no decorated name holds it
-names	macro:VEC2_SET	keep	ours; sets the components; its sites agree
-names	macro:VEC3_SET	keep	ours; sets the components; its sites agree
-names	method:DoubleVector2::Init	keep	ours; sets the components; its sites agree
-names	method:DoubleVector3::Init	keep	ours; sets the components; its sites agree
-names	field:CExitTrigger::m_active	keep	ours; read with every reader and writer; the name fits
+names	macro:VEC2_SET	keep	ours; sets the components; sites sampled, not every one read
+names	macro:VEC3_SET	keep	ours; sets the components; sites sampled, not every one read
+names	method:DoubleVector2::Init	keep	ours; sets the components; sites sampled, not every one read
+names	method:DoubleVector3::Init	keep	ours; sets the components; sites sampled, not every one read
+names	field:CExitTrigger::m_active	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	global:g_fontsInitialized	keep	ours; set by Tools_Init, which runs once
 names	function:SetPlayerOf@FortressLogic.cpp	keep	ours; the helper of its one caller; sets the owner of an object
 names	global:g_lastNow	rename:g_gameClockMs	ours; the clock the game runs by: the system's ms in a one-player game, MULTI_FRAME_MS a frame from 0 in a multi game; neither last nor now
@@ -400,22 +400,22 @@ names	global:g_frameTime	keep	ours; g_frameTime is the sum of the capped deltas,
 names	function:CountDown	keep	ours; takes the elapsed ms off a countdown and stops at 0
 names	function:CountdownRemaining	todo	an inline nothing calls: a leftover (proposals)
 names	function:DispatchLogicAttack	rename:LogicAttack	proven by the string "LogicAttack" it is registered under, as LogicHit and LogicBump beside it: every registered dispatcher carries its name
-names	global:g_gameReg	rename:g_gruntzMgr	ours; it is the CGruntzMgr and no registry (the globals list asked for it); an initialised global, whose place tests no name
+names	global:g_gameReg	keep	the lane globals renames it to g_pGruntzMgr
 names	global:g_msgCaption	todo	declared, defined and used nowhere: a leftover (proposals)
 names	function:DrawTextToBackSurface	keep	ours; out of the jump table: the lane of the function names has it
 names	function:DrawTextToOverlaySurface	keep	ours; out of the jump table: the lane of the function names has it
-names	macro:HIDE_AND_CLEAR_GRUNT_SPRITE@GruntBehavior.cpp	keep	ours; says what it expands to; its sites agree
-names	macro:PERCENT_OF_INTERVAL@GruntBehavior.cpp	keep	ours; says what it expands to; its sites agree
+names	macro:HIDE_AND_CLEAR_GRUNT_SPRITE@GruntBehavior.cpp	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:PERCENT_OF_INTERVAL@GruntBehavior.cpp	keep	ours; says what it expands to; sites sampled, not every one read
 names	function:FindGruntByIdentity	keep	ours; the grunt of a player index and a unit index; four sites
-names	field:DirectionCell::m_column	keep	ours; the cell of the 3 by 3 grid a direction stands for; read with every reader and writer
-names	field:DirectionCell::m_direction	keep	ours; the cell of the 3 by 3 grid a direction stands for; read with every reader and writer
-names	field:DirectionCell::m_row	keep	ours; the cell of the 3 by 3 grid a direction stands for; read with every reader and writer
+names	field:DirectionCell::m_column	keep	ours; the cell of the 3 by 3 grid a direction stands for; uses sampled, not every one read
+names	field:DirectionCell::m_direction	keep	ours; the cell of the 3 by 3 grid a direction stands for; uses sampled, not every one read
+names	field:DirectionCell::m_row	keep	ours; the cell of the 3 by 3 grid a direction stands for; uses sampled, not every one read
 names	method:CDirection::RotateClockwise	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CDirection::RotateCounterclockwise	keep	ours; out of the jump table: the lane of the function names has it
 names	function:GruntScratchTeardown	todo	declared in GruntEntranceArrival.h and GruntEntranceMove.h, defined and called nowhere: a leftover, and with it the two headers, which hold nothing else (proposals)
-names	field:CGruntHealthSprite::m_displayedValue	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntHealthSprite::m_gruntIdentity	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntHealthSprite::m_yOffset	keep	ours; read with every reader and writer; the name fits
+names	field:CGruntHealthSprite::m_displayedValue	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntHealthSprite::m_gruntIdentity	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntHealthSprite::m_yOffset	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	struct:GruntOrder	keep	ours; the record of an order in CGrunt::m_orders; one kind is made (9), streamed whole
 names	field:GruntOrder::m_type	keep	ours; the record of an order in CGrunt::m_orders; one kind is made (9), streamed whole
 names	field:GruntOrder::m_arguments	keep	ours; the record of an order in CGrunt::m_orders; one kind is made (9), streamed whole
@@ -425,43 +425,43 @@ names	method:CGrunt::HideStaminaSprite	keep	ours; ends the sprite as the proven 
 names	method:CGrunt::HideToySprite	keep	ours; ends the sprite as the proven Show<X>Sprite begins it
 names	method:CGrunt::HideToyTimeSprite	keep	ours; ends the sprite as the proven Show<X>Sprite begins it
 names	method:CGrunt::HideWingzTimeSprite	keep	ours; ends the sprite as the proven Show<X>Sprite begins it
-names	method:CGrunt::ApplyPendingBrick	keep	ours; says what its body does; read with its callers
-names	method:CGrunt::FinishCombat	keep	ours; says what its body does; read with its callers
-names	method:CGrunt::SetAttackTargetPx	keep	ours; says what its body does; read with its callers
-names	method:CGrunt::SetBlockedMask	keep	ours; says what its body does; read with its callers
-names	method:CGrunt::SetDwell	keep	ours; says what its body does; read with its callers
-names	method:CGrunt::SetGuarding	keep	ours; says what its body does; read with its callers
-names	method:CGrunt::SetToyBreakPose	keep	ours; says what its body does; read with its callers
+names	method:CGrunt::ApplyPendingBrick	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CGrunt::FinishCombat	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CGrunt::SetAttackTargetPx	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CGrunt::SetBlockedMask	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CGrunt::SetDwell	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CGrunt::SetGuarding	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CGrunt::SetToyBreakPose	keep	ours; says what its body does; callers sampled, not every one read
 names	field:GruntIdentity::m_playerIndex	keep	ours; a player index and a unit index, packed as player * 256 + unit in the cells
 names	field:GruntIdentity::m_unitIndex	keep	ours; a player index and a unit index, packed as player * 256 + unit in the cells
 names	method:GruntIdentity::UnpackPlayerIndex	keep	ours; a player index and a unit index, packed as player * 256 + unit in the cells
 names	method:GruntIdentity::UnpackUnitIndex	keep	ours; a player index and a unit index, packed as player * 256 + unit in the cells
 names	struct:GruntIdentity	keep	ours; a player index and a unit index, packed as player * 256 + unit in the cells
-names	function:TileCenterAt@GruntMgr.cpp	keep	ours; says what it expands to or returns; its sites agree
-names	macro:TRY_DETOUR_DIAGONAL@GruntMgr.cpp	keep	ours; says what it expands to or returns; its sites agree
-names	macro:TRY_DETOUR_STEP@GruntMgr.cpp	keep	ours; says what it expands to or returns; its sites agree
+names	function:TileCenterAt@GruntMgr.cpp	keep	ours; says what it expands to or returns; sites sampled, not every one read
+names	macro:TRY_DETOUR_DIAGONAL@GruntMgr.cpp	keep	ours; says what it expands to or returns; sites sampled, not every one read
+names	macro:TRY_DETOUR_STEP@GruntMgr.cpp	keep	ours; says what it expands to or returns; sites sampled, not every one read
 names	method:CGruntMgr::GetDynamicMgr	keep	ours; returns the CDynamicMgr, as CWap::GetDynamicMgr
 names	function:FindDetourStep	keep	ours; out of the jump table: the lane of the function names has it
-names	field:CGruntPowerupSprite::m_gruntIdentity	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntPowerupSprite::m_powerupId	keep	ours; read with every reader and writer; the name fits
+names	field:CGruntPowerupSprite::m_gruntIdentity	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntPowerupSprite::m_powerupId	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	method:CGruntPuddle::Wait	keep	inferred: jump table, fits its slot; the handler of the act A
-names	field:CGruntPuddle::m_tile	keep	ours; read with every reader and writer; the name fits
-names	method:CGruntPuddle::GetGaugePoints	keep	ours; read with every reader and writer; the name fits
-names	method:CGruntPuddle::GetTile	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntSelectedSprite::m_gruntIdentity	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntToySprite::m_gruntIdentity	keep	ours; read with every reader and writer; the name fits
-names	macro:DEATH_FRAME	keep	ours; says what it expands to; its sites agree
-names	macro:LOAD_POSE	keep	ours; says what it expands to; its sites agree
-names	macro:PICKUP	keep	ours; says what it expands to; its sites agree
+names	field:CGruntPuddle::m_tile	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CGruntPuddle::GetGaugePoints	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CGruntPuddle::GetTile	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntSelectedSprite::m_gruntIdentity	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntToySprite::m_gruntIdentity	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	macro:DEATH_FRAME	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:LOAD_POSE	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:PICKUP	keep	ours; says what it expands to; sites sampled, not every one read
 names	function:TileCenterPixel	keep	ours; pixel of the middle of a tile
 names	method:CGruntVoice::BeginPlayback	keep	ours; out of the jump table: the lane of the function names has it
-names	field:CGruntVoice::m_playbackTiming	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntVoice::m_positionMode	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntVoice::m_priority	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntVoice::m_sourceObjectId	keep	ours; read with every reader and writer; the name fits
-names	field:CGruntVoice::m_stream	keep	ours; read with every reader and writer; the name fits
-names	method:CGruntVoice::PositionIndicatorAtLogicObject	keep	ours; read with every reader and writer; the name fits
-names	method:CGruntVoice::PositionIndicatorAtSourceObject	keep	ours; read with every reader and writer; the name fits
+names	field:CGruntVoice::m_playbackTiming	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntVoice::m_positionMode	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntVoice::m_priority	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntVoice::m_sourceObjectId	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CGruntVoice::m_stream	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CGruntVoice::PositionIndicatorAtLogicObject	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CGruntVoice::PositionIndicatorAtSourceObject	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	method:CGruntzMgr::GetPlayerColor	keep	ours; says what its body does; one caller each
 names	method:CGruntzMgr::PlayVoiceAt	keep	ours; says what its body does; one caller each
 names	method:CGruntzStatusBar::AddResourceChip	keep	inferred: jump table, fits its slot
@@ -484,31 +484,31 @@ names	field:CLevelTimer::m_stamp	rename:m_elapsedTimer	ours; its Elapsed is the 
 names	field:CLevelTimer::m_sprite	rename:m_timerImages	inferred: the image set GAME_TIMER that Init loads into it; no sprite
 names	macro:RESET_TIMER_SPRITES	rename:RESET_TIMER_IMAGES	ours; clears the images, none of which is a sprite
 names	class:CLevelTimer	proven	jump table: ten of its methods fit their slots under it, the pair SetTime and AddTime in narrow ones (0.10%)
-names	field:CLevelTimer::m_active	keep	ours; read with every reader and writer; the name fits
-names	field:CLevelTimer::m_baseX	keep	ours; read with every reader and writer; the name fits
-names	field:CLevelTimer::m_baseY	keep	ours; read with every reader and writer; the name fits
-names	field:CLevelTimer::m_countdown	keep	ours; read with every reader and writer; the name fits
-names	field:CLevelTimer::m_frameColon	keep	ours; read with every reader and writer; the name fits
-names	field:CLevelTimer::m_frameMinOnes	keep	ours; read with every reader and writer; the name fits
-names	field:CLevelTimer::m_frameMinTens	keep	ours; read with every reader and writer; the name fits
-names	field:CLevelTimer::m_frameSecOnes	keep	ours; read with every reader and writer; the name fits
-names	field:CLevelTimer::m_frameSecTens	keep	ours; read with every reader and writer; the name fits
-names	field:CLevelTimer::m_remainingMs	keep	ours; read with every reader and writer; the name fits
-names	field:CLevelTimer::m_running	keep	ours; read with every reader and writer; the name fits
-names	method:CLevelTimer::GetRemainingMs	keep	ours; read with every reader and writer; the name fits
-names	method:CLevelTimer::Start	keep	ours; read with every reader and writer; the name fits
-names	method:CLevelTimer::Stop	keep	ours; read with every reader and writer; the name fits
-names	field:CLightFx::m_deleteWhenComplete	keep	ours; read with every reader and writer; the name fits
-names	field:CLightFx::m_shadeTableIndex	keep	ours; read with every reader and writer; the name fits
-names	function:CreateLightFx	keep	ours; read with every reader and writer; the name fits
+names	field:CLevelTimer::m_active	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLevelTimer::m_baseX	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLevelTimer::m_baseY	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLevelTimer::m_countdown	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLevelTimer::m_frameColon	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLevelTimer::m_frameMinOnes	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLevelTimer::m_frameMinTens	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLevelTimer::m_frameSecOnes	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLevelTimer::m_frameSecTens	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLevelTimer::m_remainingMs	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLevelTimer::m_running	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CLevelTimer::GetRemainingMs	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CLevelTimer::Start	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CLevelTimer::Stop	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLightFx::m_deleteWhenComplete	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLightFx::m_shadeTableIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	function:CreateLightFx	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	field:CLightMgr::m_owner	todo	the number the caller of Init hands in, always 0; written and read by nothing, so no owner is proven
 names	method:CLightMgr::ApplyShadeTable	keep	ours; out of the jump table: the lane of the function names has it
-names	field:CLightMgr::m_cache	keep	ours; read with every reader and writer; the name fits
-names	field:CLightMgr::m_gameMgr	keep	ours; read with every reader and writer; the name fits
-names	field:CLightMgr::m_greyTable	keep	ours; read with every reader and writer; the name fits
-names	field:CLightMgr::m_tables	keep	ours; read with every reader and writer; the name fits
-names	field:CLightMgr::m_world	keep	ours; read with every reader and writer; the name fits
-names	method:CLightMgr::GetShadeTable	keep	ours; read with every reader and writer; the name fits
+names	field:CLightMgr::m_cache	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLightMgr::m_gameMgr	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLightMgr::m_greyTable	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLightMgr::m_tables	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CLightMgr::m_world	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CLightMgr::GetShadeTable	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	function:DispatchLogicEvent	keep	ours; runs PreprocessState, ProcessState and PostprocessState for the event code of the record; library object
 names	macro:LOGIC_RECORD_DISPATCH	keep	ours; the body of the 68 functions registered for a logic
 names	function:DisableUnlessCompleted@MainMenuBuilder.cpp	keep	ours; the helper of 38 items; greys a level the player has not reached
@@ -516,27 +516,27 @@ names	typedef:MapCellFlags	keep	ours; the flags of MapCell::m_flags
 names	method:CMapMgr::ClearCellFlags	keep	ours; says what its body does; the partner of CellFlagsAt and SetObjectIdAt
 names	method:CMapMgr::IsValidTile	keep	ours; says what its body does; the partner of CellFlagsAt and SetObjectIdAt
 names	method:CMapMgr::SetCellFlags	keep	ours; says what its body does; the partner of CellFlagsAt and SetObjectIdAt
-names	field:CMenuItem::m_hitRect	keep	ours; read with every reader and writer; the name fits
-names	method:CMenuItem::GetFixedCenter	keep	ours; read with every reader and writer; the name fits
-names	method:CMenuItem::HasFixedCenter	keep	ours; read with every reader and writer; the name fits
-names	field:CMenuTree::m_flags	keep	ours; read with every reader and writer; the name fits; library object
-names	method:CMenuTree::ConfigureCursorAnimations	keep	ours; read with every reader and writer; the name fits; library object
-names	method:CMenuTree::ReturnToParentPage	keep	ours; read with every reader and writer; the name fits; library object
-names	method:CMenuTree::SetSoundKeys	keep	ours; read with every reader and writer; the name fits; library object
-names	typedef:MenuTreeFlags	keep	ours; read with every reader and writer; the name fits; library object
+names	field:CMenuItem::m_hitRect	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CMenuItem::GetFixedCenter	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CMenuItem::HasFixedCenter	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CMenuTree::m_flags	keep	ours; the name fits the declaration and the uses sampled; not every use read; library object
+names	method:CMenuTree::ConfigureCursorAnimations	keep	ours; the name fits the declaration and the uses sampled; not every use read; library object
+names	method:CMenuTree::ReturnToParentPage	keep	ours; the name fits the declaration and the uses sampled; not every use read; library object
+names	method:CMenuTree::SetSoundKeys	keep	ours; the name fits the declaration and the uses sampled; not every use read; library object
+names	typedef:MenuTreeFlags	keep	ours; the name fits the declaration and the uses sampled; not every use read; library object
 names	global:g_backView	keep	inferred: the plane FindPlaneByName("BACK") returns
 names	macro:STEP_AXIS	keep	ours; one axis of a step, of which Move has three
 names	method:CMotionMgr::ArrivalVelZ	keep	ours; the third of ArrivalVelX, ArrivalVelY, ArrivalVelZ
-names	field:CMovingLogic::m_collisionFlags	keep	ours; read with every reader and writer; the name fits
-names	field:CMovingLogic::m_motion	keep	ours; read with every reader and writer; the name fits
-names	field:CMovingLogic::m_moveFlags	keep	ours; read with every reader and writer; the name fits
-names	global:g_defaultMaxStep	keep	ours; read with every reader and writer; the name fits
-names	method:CMovingLogic::Motion	keep	ours; read with every reader and writer; the name fits
+names	field:CMovingLogic::m_collisionFlags	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CMovingLogic::m_motion	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CMovingLogic::m_moveFlags	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_defaultMaxStep	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CMovingLogic::Motion	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	function:ReadCurve	rename:operator>>	inferred: its signature and result are those of a stream operator, istream& (istream&, CMotionMgr&), as CUserLogic::Archive reads its zBitSet with one in the same place; library object, no jump tests it
 names	function:WriteCurve	rename:operator<<	inferred: its signature and result are those of a stream operator, ostream& (ostream&, const CMotionMgr&), as CUserLogic::Archive writes its zBitSet with one in the same place; library object, no jump tests it
 names	global:g_movingLogicEpsilon	keep	ours; 0.1 behind the two limits; nothing in the tree reads it
-names	global:g_currentMulti@MultiDialogs.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_dropInPlayerName@MultiDialogs.cpp	keep	ours; read with every reader and writer; the name fits
+names	global:g_currentMulti@MultiDialogs.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_dropInPlayerName@MultiDialogs.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	function:Multi_Dlg_OnSend	keep	inferred: jump table, fits its slot; the family Multi_<X>Dlg with _Init and _UpdateButtons, one per dialog resource (MULTI_PAUSE, MULTI_OPTIONZ, MULTI_OUTOFSYNC, MULTI_DROPPLAYER)
 names	function:Multi_Dlg_OnTimer	keep	inferred: jump table, fits its slot; the family Multi_<X>Dlg with _Init and _UpdateButtons, one per dialog resource (MULTI_PAUSE, MULTI_OPTIONZ, MULTI_OUTOFSYNC, MULTI_DROPPLAYER)
 names	function:Multi_DropInDlg	keep	inferred: jump table, fits its slot; the family Multi_<X>Dlg with _Init and _UpdateButtons, one per dialog resource (MULTI_PAUSE, MULTI_OPTIONZ, MULTI_OUTOFSYNC, MULTI_DROPPLAYER)
@@ -559,19 +559,19 @@ names	function:Multi_SyncDlg_Init	keep	inferred: jump table, fits its slot; the 
 names	function:Multi_SyncDlg_UpdateButtons	keep	inferred: jump table, fits its slot; the family Multi_<X>Dlg with _Init and _UpdateButtons, one per dialog resource (MULTI_PAUSE, MULTI_OPTIONZ, MULTI_OUTOFSYNC, MULTI_DROPPLAYER)
 names	global:NetLobby::g_curDlg	keep	ours; the window of the dialog that is open
 names	global:NetLobby::g_sessionFlag	todo	set to 0 in the timer of the dialogs, read by nothing; the byte stands at the head of a larger datum (globals list)
-names	function:FrameSize	keep	ours; says what its body does; its sites agree
-names	function:ScreenPos	keep	ours; says what its body does; its sites agree
-names	macro:CENTER_OBJECT_ON_TILE	keep	ours; says what its body does; its sites agree
-names	field:CPathHazard::m_target	keep	ours; read with every reader and writer; the name fits
-names	method:CPathHazard::CheckGruntContact	keep	ours; read with every reader and writer; the name fits
-names	method:CPathHazard::UpdateFlash	keep	ours; read with every reader and writer; the name fits
+names	function:FrameSize	keep	ours; says what its body does; sites sampled, not every one read
+names	function:ScreenPos	keep	ours; says what its body does; sites sampled, not every one read
+names	macro:CENTER_OBJECT_ON_TILE	keep	ours; says what its body does; sites sampled, not every one read
+names	field:CPathHazard::m_target	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CPathHazard::CheckGruntContact	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CPathHazard::UpdateFlash	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	global:s_defaultMaxGruntz@PlayerSlot.cpp	keep	ours; the named number of its three sites
 names	global:s_noNetworkPlayer@PlayerSlot.cpp	keep	ours; the named number of its three sites
 names	method:CPlayerSlot::Clear	keep	ours; says what its body does
 names	method:CPlayerSlot::SetFocus	keep	ours; says what its body does
-names	method:CPlay::GetStatusBar	keep	ours; says what its body does; read with its callers
-names	method:CPlay::SetWarpStonePosition	keep	ours; says what its body does; read with its callers
-names	method:CPlay::ShowPathPreview	keep	ours; says what its body does; read with its callers
+names	method:CPlay::GetStatusBar	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CPlay::SetWarpStonePosition	keep	ours; says what its body does; callers sampled, not every one read
+names	method:CPlay::ShowPathPreview	keep	ours; says what its body does; callers sampled, not every one read
 names	class:CPreviewState	keep	inferred: the assets PREVIEW%i and the family C<X>State; never constructed, so the executable holds no RTTI of it
 names	field:CPreviewState::m_pad1b4	todo	the four bytes between the CState part and the countdown; nothing reads or writes them
 names	method:CPreviewState::Cancel	keep	ours; out of the jump table: the lane of the function names has it
@@ -579,7 +579,7 @@ names	method:CPreviewState::ShowNextPreviewScreen	keep	ours; out of the jump tab
 names	field:CPreviewState::m_currentPreviewName	keep	inferred: the assets PREVIEW%i that it counts through
 names	field:CPreviewState::m_nextPreviewIndex	keep	inferred: the assets PREVIEW%i that it counts through
 names	field:CPreviewState::m_previewCountdownMs	keep	inferred: the assets PREVIEW%i that it counts through
-names	macro:SET_FLIGHT_ANIMATION@Projectile.cpp	keep	ours; says what it expands to; its sites agree
+names	macro:SET_FLIGHT_ANIMATION@Projectile.cpp	keep	ours; says what it expands to; sites sampled, not every one read
 names	field:STATS::m_coinsAvailable	keep	ours; the counter of CStatsMgr that the end of a level stores in it, or what the perfect-level test compares it with
 names	field:STATS::m_coinsCollected	keep	ours; the counter of CStatsMgr that the end of a level stores in it, or what the perfect-level test compares it with
 names	field:STATS::m_completed	keep	ours; the counter of CStatsMgr that the end of a level stores in it, or what the perfect-level test compares it with
@@ -608,100 +608,100 @@ names	global:g_enableHiColor	proven	the registry value it is read from and writt
 names	global:g_enableTrueColor	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
 names	global:g_enableEmulation	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
 names	global:g_enableHqMovie	keep	ours; the negation of the registry value "Disable High Quality Movie"
-names	field:CRollingBall::m_isEnding	keep	ours; read with every reader and writer; the name fits
-names	field:CRollingBall::m_lifeTimer	keep	ours; read with every reader and writer; the name fits
-names	field:CRollingBall::m_overshoot	keep	ours; read with every reader and writer; the name fits
-names	field:CRollingBall::m_posX	keep	ours; read with every reader and writer; the name fits
-names	field:CRollingBall::m_posY	keep	ours; read with every reader and writer; the name fits
-names	field:CRollingBall::m_speed	keep	ours; read with every reader and writer; the name fits
+names	field:CRollingBall::m_isEnding	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CRollingBall::m_lifeTimer	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CRollingBall::m_overshoot	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CRollingBall::m_posX	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CRollingBall::m_posY	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CRollingBall::m_speed	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	function:IsTrainingLevel@SaveGameDialogs.cpp	keep	ours; the helper of the one dialog
 names	method:CSaveMgr::SlotCheatsUsed	keep	ours; out of the jump table: the lane of the function names has it
 names	global:g_scrollPace@ScreenPos.cpp	rename:g_scrollStepTimer	ours; the CTimer between two steps of the scroll; fits the .bss order, as a quarter of all names do; the old name did not
 names	global:g_serializedScrollReservedFirst@ScreenPos.cpp	todo	two ints that are saved and loaded with the scroll state; nothing else touches them
 names	global:g_serializedScrollReservedSecond@ScreenPos.cpp	todo	two ints that are saved and loaded with the scroll state; nothing else touches them
-names	global:g_lastScrollX@ScreenPos.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_lastScrollY@ScreenPos.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_screenShakeDelayRemainingMs@ScreenPos.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_screenShakeEndTime@ScreenPos.cpp	keep	ours; read with every reader and writer; the name fits
+names	global:g_lastScrollX@ScreenPos.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_lastScrollY@ScreenPos.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_screenShakeDelayRemainingMs@ScreenPos.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_screenShakeEndTime@ScreenPos.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	method:CSecretLevelTrigger::Idle	keep	inferred: jump table, fits its slot; the handler of the act A
 names	method:CSecretTeleporterTrigger::Idle	keep	inferred: jump table, fits its slot; the handler of the act A
 names	macro:READCSTR	rename:SERIAL_READ_STRING	ours; reads a name into a CString; the family SERIAL_READ_ANIMATION, SERIAL_READ_FRAME
 names	macro:SERIALREF	rename:SERIAL_READ_OBJECT	ours; reads an object id and looks the object up; the family SERIAL_READ_ANIMATION, SERIAL_READ_FRAME
 names	function:LookupSpriteObjectById	keep	ours; the object of an id in the map of the CDynamicMgr
-names	macro:SERIAL_READ_ANIMATION	keep	ours; says what it expands to; its sites agree
-names	macro:SERIAL_READ_FRAME	keep	ours; says what it expands to; its sites agree
-names	macro:SERIAL_READ_IMAGE_SET	keep	ours; says what it expands to; its sites agree
-names	macro:SERIAL_WRITE_ANIMATION	keep	ours; says what it expands to; its sites agree
-names	macro:SERIAL_WRITE_FRAME	keep	ours; says what it expands to; its sites agree
-names	macro:SERIAL_WRITE_IMAGE_SET	keep	ours; says what it expands to; its sites agree
+names	macro:SERIAL_READ_ANIMATION	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:SERIAL_READ_FRAME	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:SERIAL_READ_IMAGE_SET	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:SERIAL_WRITE_ANIMATION	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:SERIAL_WRITE_FRAME	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:SERIAL_WRITE_IMAGE_SET	keep	ours; says what it expands to; sites sampled, not every one read
 names	field:CSetInfo::m_resourcePresent	rename:m_marked	inferred: UnMarkSets clears it in every set, and LoadObject.. sets it for a set the level has
 names	field:CSetInfo::m_data	todo	the second argument of the constructor; nothing reads it
 names	field:CSetList::m_entries	keep	ours; the names of both classes say Set, these say Entry; the accessors are expanded everywhere and test nothing
 names	method:CSetList::FirstEntry	keep	ours; the names of both classes say Set, these say Entry; the accessors are expanded everywhere and test nothing
 names	method:CSetList::NextEntry	keep	ours; the names of both classes say Set, these say Entry; the accessors are expanded everywhere and test nothing
 names	method:CSetList::GetEntry	keep	ours; the names of both classes say Set, these say Entry; the accessors are expanded everywhere and test nothing
-names	field:CSetInfo::m_name	keep	ours; read with every reader and writer; the name fits
-names	field:CSetList::m_cursor	keep	ours; read with every reader and writer; the name fits
-names	field:CSetList::m_lastPicked	keep	ours; read with every reader and writer; the name fits
-names	method:CSetList::GetCount	keep	ours; read with every reader and writer; the name fits
-names	method:CSetList::GetLastPicked	keep	ours; read with every reader and writer; the name fits
-names	method:CSetList::SetLastPicked	keep	ours; read with every reader and writer; the name fits
+names	field:CSetInfo::m_name	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSetList::m_cursor	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSetList::m_lastPicked	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CSetList::GetCount	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CSetList::GetLastPicked	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CSetList::SetLastPicked	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	method:CSound::Term	keep	inferred: the pair Init and Term of the managers; library object
-names	field:CSound::m_lastPlayTimeMs	keep	ours; read with every reader and writer, library and game; the name fits
-names	field:CSound::m_replayDelayMs	keep	ours; read with every reader and writer, library and game; the name fits
-names	field:CSound::m_sound	keep	ours; read with every reader and writer, library and game; the name fits
-names	method:CSound::GetSound	keep	ours; read with every reader and writer, library and game; the name fits
-names	method:CSound::IsPlaying	keep	ours; read with every reader and writer, library and game; the name fits
-names	method:CSound::LoadFromFile	keep	ours; read with every reader and writer, library and game; the name fits
-names	method:CSound::LoadFromSource	keep	ours; read with every reader and writer, library and game; the name fits
-names	method:CSound::LoadFromWave	keep	ours; read with every reader and writer, library and game; the name fits
-names	method:CSound::PlaySpatialized	keep	ours; read with every reader and writer, library and game; the name fits
-names	global:g_soundEnabled	keep	ours; read with every reader and writer; the name fits
-names	global:g_soundVolumePercent	keep	ours; read with every reader and writer; the name fits
-names	field:CSpotLight::m_isQuestz	keep	ours; read with every reader and writer; the name fits
+names	field:CSound::m_lastPlayTimeMs	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSound::m_replayDelayMs	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSound::m_sound	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CSound::GetSound	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CSound::IsPlaying	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CSound::LoadFromFile	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CSound::LoadFromSource	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CSound::LoadFromWave	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CSound::PlaySpatialized	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_soundEnabled	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_soundVolumePercent	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSpotLight::m_isQuestz	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	typedef:SpriteStateFlags	keep	the editor's Draw Flags are its enumerators (level-editor-labels.md); our type name
 names	typedef:StartUpStringId@StartUpPrompt.cpp	keep	ours; the strings of the prompt by their resource id
-names	macro:SWITCH_HAZARD_ANIMATION@StaticHazard.cpp	keep	ours; says what it expands to; its sites agree
-names	macro:UPDATE_HAZARD_TILE_FLAGS@StaticHazard.cpp	keep	ours; says what it expands to; its sites agree
+names	macro:SWITCH_HAZARD_ANIMATION@StaticHazard.cpp	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:UPDATE_HAZARD_TILE_FLAGS@StaticHazard.cpp	keep	ours; says what it expands to; sites sampled, not every one read
 names	method:CStatsMgr::IncreaseSpawnedGruntz	keep	ours; counts a grunt of the player; one caller
 names	method:CSBI_GruntMachine::SetFrames	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CSBI_StatzTabGruntBar::UpdateIcons	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CSBI_WarlordHead::SetHeadShading	keep	ours; out of the jump table: the lane of the function names has it
-names	field:CSBI_GruntMachine::m_backgroundImage	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_GruntMachine::m_leftFrame	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_GruntMachine::m_leftFrameIndex	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_GruntMachine::m_machineFrames	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_GruntMachine::m_rightFrame	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_GruntMachine::m_rightFrameIndex	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_groupBackgroundImage	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_groupIconImage	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_groupMarker	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_healthBackgroundImage	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_healthIconImage	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_healthIconIndex	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_iconFrames	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_playerIndex	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_selectionAnimationClock	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_selectionFrameIndex	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_selectionFrames	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_selectionImage	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_toolBackgroundImage	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_toolIconImage	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_toolIconIndex	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_toyBackgroundImage	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_toyIconImage	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_toyIconIndex	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_StatzTabGruntBar::m_unitIndex	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_WarlordHead::m_displayState	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_WellGoo::m_bottomImage	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_WellGoo::m_centerX	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_WellGoo::m_fillBlitter	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_WellGoo::m_fillDestRect	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_WellGoo::m_fillPercent	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_WellGoo::m_fillSourceRect	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_WellGoo::m_fillSurface	keep	ours; read with every reader and writer; the name fits
-names	field:CSBI_WellGoo::m_topImage	keep	ours; read with every reader and writer; the name fits
-names	method:CSBI_StatzTabGruntBar::UpdateIconImage	keep	ours; read with every reader and writer; the name fits
+names	field:CSBI_GruntMachine::m_backgroundImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_GruntMachine::m_leftFrame	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_GruntMachine::m_leftFrameIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_GruntMachine::m_machineFrames	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_GruntMachine::m_rightFrame	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_GruntMachine::m_rightFrameIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_groupBackgroundImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_groupIconImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_groupMarker	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_healthBackgroundImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_healthIconImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_healthIconIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_iconFrames	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_playerIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_selectionAnimationClock	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_selectionFrameIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_selectionFrames	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_selectionImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_toolBackgroundImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_toolIconImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_toolIconIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_toyBackgroundImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_toyIconImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_toyIconIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_StatzTabGruntBar::m_unitIndex	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_WarlordHead::m_displayState	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_WellGoo::m_bottomImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_WellGoo::m_centerX	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_WellGoo::m_fillBlitter	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_WellGoo::m_fillDestRect	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_WellGoo::m_fillPercent	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_WellGoo::m_fillSourceRect	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_WellGoo::m_fillSurface	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CSBI_WellGoo::m_topImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CSBI_StatzTabGruntBar::UpdateIconImage	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	macro:MFC_MESSAGE_MAP_CLASS	keep	ours; the class the handlers of a message map are cast to; a carrier of our compile, no name of the original
 names	typedef:CBattlezDlg::MfcMessageMapClass	keep	ours; the class the handlers of a message map are cast to; a carrier of our compile, no name of the original
 names	typedef:CBattlezDlgColors::MfcMessageMapClass	keep	ours; the class the handlers of a message map are cast to; a carrier of our compile, no name of the original
@@ -710,11 +710,11 @@ names	method:CTeleporter::Idle	keep	inferred: jump table, fits its slot
 names	method:CTeleporter::Open	keep	inferred: jump table, fits its slot
 names	method:CTeleporter::SetColor	keep	inferred: jump table, fits its slot
 names	method:CTeleporter::SetOpen	keep	inferred: jump table, fits its slot
-names	field:CTeleporter::m_closing	keep	ours; read with every reader and writer; the name fits
-names	field:CTeleporter::m_openTimer	keep	ours; read with every reader and writer; the name fits
-names	macro:SNAP_OBJECT_TO_TILE_CENTER	keep	ours; says what it expands to; its sites agree
-names	macro:SNAP_OBJECT_TO_TILE_CENTER_COPY	keep	ours; says what it expands to; its sites agree
-names	macro:SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS	keep	ours; says what it expands to; its sites agree
+names	field:CTeleporter::m_closing	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CTeleporter::m_openTimer	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	macro:SNAP_OBJECT_TO_TILE_CENTER	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:SNAP_OBJECT_TO_TILE_CENTER_COPY	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS	keep	ours; says what it expands to; sites sampled, not every one read
 names	function:PlacedObject@TileTrigger.cpp	keep	ours; hands the object on behind a NULL test that retail's blocks show
 names	method:CTileTriggerSwitchLogic::GetTile	keep	ours; returns the tile of the switch
 names	method:CTileTriggerTransition::Init	keep	inferred: jump table, fits its slot
@@ -722,37 +722,37 @@ names	field:CTimer::m_intervalHi	keep	ours; the two words of the 64-bit time; CL
 names	field:CTimer::m_intervalLo	keep	ours; the two words of the 64-bit time; CLevelTimer::Stop clears them apart
 names	field:CTimer::m_startHi	keep	ours; the two words of the 64-bit time; CLevelTimer::Stop clears them apart
 names	field:CTimer::m_startLo	keep	ours; the two words of the 64-bit time; CLevelTimer::Stop clears them apart
-names	field:CTimer::m_start	keep	ours; read with every reader and writer; the name fits; CTimer itself is proven elsewhere in the list
-names	method:CTimer::Clear	keep	ours; read with every reader and writer; the name fits; CTimer itself is proven elsewhere in the list
-names	method:CTimer::Deadline	keep	ours; read with every reader and writer; the name fits; CTimer itself is proven elsewhere in the list
-names	method:CTimer::Elapsed	keep	ours; read with every reader and writer; the name fits; CTimer itself is proven elsewhere in the list
-names	method:CTimer::Expired	keep	ours; read with every reader and writer; the name fits; CTimer itself is proven elsewhere in the list
-names	method:CTimer::GetInterval	keep	ours; read with every reader and writer; the name fits; CTimer itself is proven elsewhere in the list
-names	method:CTimer::GetStartTime	keep	ours; read with every reader and writer; the name fits; CTimer itself is proven elsewhere in the list
-names	method:CTimer::Remaining	keep	ours; read with every reader and writer; the name fits; CTimer itself is proven elsewhere in the list
-names	method:CTimer::Start	keep	ours; read with every reader and writer; the name fits; CTimer itself is proven elsewhere in the list
+names	field:CTimer::m_start	keep	ours; the name fits the declaration and the uses sampled; not every use read; CTimer itself is proven elsewhere in the list
+names	method:CTimer::Clear	keep	ours; the name fits the declaration and the uses sampled; not every use read; CTimer itself is proven elsewhere in the list
+names	method:CTimer::Deadline	keep	ours; the name fits the declaration and the uses sampled; not every use read; CTimer itself is proven elsewhere in the list
+names	method:CTimer::Elapsed	keep	ours; the name fits the declaration and the uses sampled; not every use read; CTimer itself is proven elsewhere in the list
+names	method:CTimer::Expired	keep	ours; the name fits the declaration and the uses sampled; not every use read; CTimer itself is proven elsewhere in the list
+names	method:CTimer::GetInterval	keep	ours; the name fits the declaration and the uses sampled; not every use read; CTimer itself is proven elsewhere in the list
+names	method:CTimer::GetStartTime	keep	ours; the name fits the declaration and the uses sampled; not every use read; CTimer itself is proven elsewhere in the list
+names	method:CTimer::Remaining	keep	ours; the name fits the declaration and the uses sampled; not every use read; CTimer itself is proven elsewhere in the list
+names	method:CTimer::Start	keep	ours; the name fits the declaration and the uses sampled; not every use read; CTimer itself is proven elsewhere in the list
 names	function:DrawCenteredPageText@Tools.cpp	keep	ours; out of the jump table: the lane of the function names has it
 names	function:DrawGlyphString@Tools.cpp	keep	ours; out of the jump table: the lane of the function names has it
 names	function:SaveFrontBufferShot	keep	ours; out of the jump table: the lane of the function names has it. The wrapper of SaveFrontBufferShotImpl, which alone has the form of SaveBackBufferShot and SaveOverlayBufferShot (proposals)
 names	function:SaveFrontBufferShotImpl	keep	ours; out of the jump table: the lane of the function names has it. The wrapper of SaveFrontBufferShotImpl, which alone has the form of SaveBackBufferShot and SaveOverlayBufferShot (proposals)
-names	macro:DESERIALIZE_TRIGGER_LOGIC@TriggerMgr.cpp	keep	ours; says what it expands to; its sites agree
+names	macro:DESERIALIZE_TRIGGER_LOGIC@TriggerMgr.cpp	keep	ours; says what it expands to; sites sampled, not every one read
 names	field:CTriggerMgr::m_latchedLeaf	rename:m_pyramidLatchTrigger	ours; the trigger that stands on a TILEKIND_PYRAMID_LATCH tile, which the computer player asks for; no leaf of anything
 names	method:CTriggerMgr::AddGiantRockLogic	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CTriggerMgr::DeserializeLogic	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CTriggerMgr::RevealTileContents	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CTriggerMgr::SerializeSwitchLogic	keep	ours; out of the jump table: the lane of the function names has it
 names	method:CTriggerMgr::SerializeTriggerLogic	keep	ours; out of the jump table: the lane of the function names has it
-names	field:CTriggerMgr::m_brickStacks	keep	ours; read with every reader and writer; the name fits
-names	field:CTriggerMgr::m_idleLogics	keep	ours; read with every reader and writer; the name fits
-names	field:CTriggerMgr::m_initialized	keep	ours; read with every reader and writer; the name fits
-names	field:CTriggerMgr::m_switchLogics	keep	ours; read with every reader and writer; the name fits
-names	field:CTriggerMgr::m_timedLogics	keep	ours; read with every reader and writer; the name fits
-names	function:CellKey	keep	ours; read with every reader and writer; the name fits
-names	method:CTriggerMgr::FindBrickStackAt	keep	ours; read with every reader and writer; the name fits
-names	method:CTriggerMgr::GetIdleHeadPosition	keep	ours; read with every reader and writer; the name fits
-names	method:CTriggerMgr::GetNextIdleLogic	keep	ours; read with every reader and writer; the name fits
-names	method:CTriggerMgr::GetNextTimedLogic	keep	ours; read with every reader and writer; the name fits
-names	method:CTriggerMgr::GetTimedHeadPosition	keep	ours; read with every reader and writer; the name fits
+names	field:CTriggerMgr::m_brickStacks	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CTriggerMgr::m_idleLogics	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CTriggerMgr::m_initialized	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CTriggerMgr::m_switchLogics	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	field:CTriggerMgr::m_timedLogics	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	function:CellKey	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CTriggerMgr::FindBrickStackAt	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CTriggerMgr::GetIdleHeadPosition	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CTriggerMgr::GetNextIdleLogic	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CTriggerMgr::GetNextTimedLogic	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	method:CTriggerMgr::GetTimedHeadPosition	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	typedef:CREATESNAPSHOT@Utils.cpp	keep	inferred: as Microsoft's Toolhelp example writes them (not in the archive, so from memory); a typedef leaves nothing in the bytes
 names	typedef:MODULEWALK@Utils.cpp	keep	inferred: as Microsoft's Toolhelp example writes them (not in the archive, so from memory); a typedef leaves nothing in the bytes
 names	typedef:PROCESSWALK@Utils.cpp	keep	inferred: as Microsoft's Toolhelp example writes them (not in the archive, so from memory); a typedef leaves nothing in the bytes
@@ -774,13 +774,13 @@ names	global:g_buildNumber	keep	ours; the parts of the version text "Gruntz v%d.
 names	global:g_versionMajor	keep	ours; the parts of the version text "Gruntz v%d.%d%d" and of "Build %i"
 names	global:g_versionMid	keep	ours; the parts of the version text "Gruntz v%d.%d%d" and of "Build %i"
 names	global:g_versionMinor	keep	ours; the parts of the version text "Gruntz v%d.%d%d" and of "Build %i"
-names	method:CWorldMgr::GetDefaultActiveGridCellSize	keep	ours; the size the region or its grid has by default, small or large; the callers agree
-names	method:CWorldMgr::GetDefaultActiveRegionSize	keep	ours; the size the region or its grid has by default, small or large; the callers agree
-names	method:CWorldMgr::GetLargeActiveGridCellSize	keep	ours; the size the region or its grid has by default, small or large; the callers agree
-names	method:CWorldMgr::GetLargeActiveRegionSize	keep	ours; the size the region or its grid has by default, small or large; the callers agree
-names	method:CWorldMgr::GetSmallActiveGridCellSize	keep	ours; the size the region or its grid has by default, small or large; the callers agree
-names	method:CWorldMgr::GetSmallActiveRegionSize	keep	ours; the size the region or its grid has by default, small or large; the callers agree
-names	method:CWorldMgr::WorldToViewport	keep	ours; the size the region or its grid has by default, small or large; the callers agree
+names	method:CWorldMgr::GetDefaultActiveGridCellSize	keep	ours; the size the region or its grid has by default, small or large; callers sampled, not every one read
+names	method:CWorldMgr::GetDefaultActiveRegionSize	keep	ours; the size the region or its grid has by default, small or large; callers sampled, not every one read
+names	method:CWorldMgr::GetLargeActiveGridCellSize	keep	ours; the size the region or its grid has by default, small or large; callers sampled, not every one read
+names	method:CWorldMgr::GetLargeActiveRegionSize	keep	ours; the size the region or its grid has by default, small or large; callers sampled, not every one read
+names	method:CWorldMgr::GetSmallActiveGridCellSize	keep	ours; the size the region or its grid has by default, small or large; callers sampled, not every one read
+names	method:CWorldMgr::GetSmallActiveRegionSize	keep	ours; the size the region or its grid has by default, small or large; callers sampled, not every one read
+names	method:CWorldMgr::WorldToViewport	keep	ours; the size the region or its grid has by default, small or large; callers sampled, not every one read
 names	method:CWormhole::Idle	keep	inferred: jump table, fits its slot; the handler of the act A
 names	method:WwdRegion::SetObject	keep	ours; says what its body does
 names	global:g_sfLocal@SF.cpp	rename:g_sfLocalPath	ours; the path "%s\\Gruntz.SF2" in the game's folder
@@ -789,24 +789,24 @@ names	global:g_sfMusic@SF.cpp	rename:g_sfMusicPath	ours; the path "%c:\\MUSIC\\G
 names	global:g_sfMusic4@SF.cpp	rename:g_sfMusicPath4	ours; the path "%c:\\MUSIC\\Gruntz4.SF2" on the disc, the 4 MB bank; fits the .bss order, as one name in seven does
 names	global:g_sfVer@SF.cpp	rename:g_sfFreeSampleBytes	ours; the second result of SF_QueryStaticSampleMemorySize, compared with 0x37115c (3.4 MB) to choose the 4 MB bank: free memory, no version
 names	global:g_staticSampleBytes@SF.cpp	rename:g_sfTotalSampleBytes	ours; the first result of SF_QueryStaticSampleMemorySize, the card's sample memory; nothing reads it
-names	global:g_routerSysEx@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfBufferObject@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfCandidateSampleBytes@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfCaps@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfDevice@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfDeviceCount@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfDeviceId@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfDeviceIndex@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfDeviceRatings@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfDir@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfDll@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfManagerFactory@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfManagerResult@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfMidiLocation@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfOpenAttemptsRemaining@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfReady@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfRouterId@SF.cpp	keep	ours; read with every reader and writer; the name fits
-names	global:g_sfTraceBuffer@SF.cpp	keep	ours; read with every reader and writer; the name fits
+names	global:g_routerSysEx@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfBufferObject@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfCandidateSampleBytes@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfCaps@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfDevice@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfDeviceCount@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfDeviceId@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfDeviceIndex@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfDeviceRatings@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfDir@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfDll@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfManagerFactory@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfManagerResult@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfMidiLocation@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfOpenAttemptsRemaining@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfReady@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfRouterId@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
+names	global:g_sfTraceBuffer@SF.cpp	keep	ours; the name fits the declaration and the uses sampled; not every use read
 names	macro:FIND_NEAREST_ENEMY_AT_TARGET	rename:FIND_CLOSEST_ENEMY	ours; GetClosestEnemyGrunt and whether the enemy stands in the tool's area; "at target" said neither
 names	macro:MARK_NEAREST_ENEMY_AT_TARGET	rename:MARK_ENEMY_IN_TOOL_AREA	ours; sets the flag when the enemy stands still and IsPtInToolAA takes its place
 names	macro:DECLARE_SNAPPED_SCREEN_PIXEL_PAIR	rename:DECLARE_TILE_CENTER	ours; the two locals are the middle of the tile the object is on
@@ -822,18 +822,18 @@ names	macro:MV_SE	keep	ours; one step of a grunt that dies moving (SetMovingDeat
 names	macro:MV_SW	keep	ours; one step of a grunt that dies moving (SetMovingDeath): the facing and half a tile
 names	macro:MV_W	keep	ours; one step of a grunt that dies moving (SetMovingDeath): the facing and half a tile
 names	macro:MV_VEC	keep	ours; one step of a grunt that dies moving (SetMovingDeath): the facing and half a tile
-names	macro:ATTACK_GRUNT	keep	ours; says what it expands to; its sites agree
-names	macro:COMMIT_HIT_AND_RUN_ATTACK	keep	ours; says what it expands to; its sites agree
-names	macro:INIT_TOY_USE_RECTS	keep	ours; says what it expands to; its sites agree
-names	function:FindAssignedEnemy	keep	ours; says what it expands to or returns; its sites agree
-names	macro:RESUME_GRUNT_BATTLEZ_ADVANCE	keep	ours; says what it expands to or returns; its sites agree
+names	macro:ATTACK_GRUNT	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:COMMIT_HIT_AND_RUN_ATTACK	keep	ours; says what it expands to; sites sampled, not every one read
+names	macro:INIT_TOY_USE_RECTS	keep	ours; says what it expands to; sites sampled, not every one read
+names	function:FindAssignedEnemy	keep	ours; says what it expands to or returns; sites sampled, not every one read
+names	macro:RESUME_GRUNT_BATTLEZ_ADVANCE	keep	ours; says what it expands to or returns; sites sampled, not every one read
 names	macro:EQUIPPED_TOOL_TERNARY_LE	rename:ACTIVE_OR_SAVED_TOOL	ours; the active pickup when it is a tool, otherwise the saved tool; the old name told the shape of the test
 names	macro:EQUIPPED_TOOL_TERNARY_GT	rename:SAVED_OR_ACTIVE_TOOL	ours; the same value with the arms exchanged, which its sites' bytes need; the old name told the shape of the test
 names	macro:EQUIPPED_TOOL_OF_TERNARY_LE	rename:ACTIVE_OR_SAVED_TOOL_OF	ours; ACTIVE_OR_SAVED_TOOL for a pickup type already at hand
-names	macro:ADD_BATTLEZ_TRAVERSAL_FLAGS	keep	ours; says what it expands to; its sites agree
+names	macro:ADD_BATTLEZ_TRAVERSAL_FLAGS	keep	ours; says what it expands to; sites sampled, not every one read
 names	macro:RECYCLE_GRUNT_COORDS	rename:DELETE_GRUNT_PATH_LIST	ours; the body of CGrunt::DeletePathList written out
 names	macro:RECYCLE_HEAD_COORD	keep	ours; takes the first point off a path and gives it back to the pool
-names	function:ApplyGruntPalette	keep	ours; says what it expands to or does; its sites agree
-names	macro:GRUNT_IS_USING_TOY	keep	ours; says what it expands to or does; its sites agree
-names	macro:RESTORE_PREVIOUS_APPEARANCE	keep	ours; says what it expands to or does; its sites agree
-names	macro:RESTORE_TOOL_AFTER_TOY_USE	keep	ours; says what it expands to or does; its sites agree
+names	function:ApplyGruntPalette	keep	ours; says what it expands to or does; sites sampled, not every one read
+names	macro:GRUNT_IS_USING_TOY	keep	ours; says what it expands to or does; sites sampled, not every one read
+names	macro:RESTORE_PREVIOUS_APPEARANCE	keep	ours; says what it expands to or does; sites sampled, not every one read
+names	macro:RESTORE_TOOL_AFTER_TOY_USE	keep	ours; says what it expands to or does; sites sampled, not every one read

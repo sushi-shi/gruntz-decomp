@@ -4,6 +4,11 @@
 file names. 838 are decided; the 15 left are macros that nothing uses, which the
 lane `leftovers` has.
 
+How far the reading went: the declaration of every row, and the first two to five
+places that use it, found by the compiler's own references. Bodies were read only
+where a name looked wrong. A `keep` whose note says "sampled" rests on that and
+not on every use.
+
 ## Proven, and from where
 
 - **Registry values name the switches.** "Disable Audio", "Disable Sound",
@@ -64,7 +69,27 @@ Inferred: `g_nAttractScreens` (it fits a window that 2.4% of names fit),
 
 - **Globals have Hungarian prefixes** where `.bss` order gives a name back:
   `g_n` (`g_nGCol`, `g_nScreenShakeXMax`), `g_s` (`g_sDebug4`), `g_ButeMgr` with a
-  capital. Ours have none. Nothing was renamed for this alone.
+  capital. Most of ours have none. Nothing was renamed for this alone.
+- **Global pointers to a game class** are `g_p` and the class without its `C` in
+  Monolith's surviving game code of 1997 and 1998 (the coordinator's finding;
+  `g_gameReg` goes to the lane `globals` as `g_pGruntzMgr`). `g_pApp`, `g_pDibMgr`
+  and `g_pInitLevel` have the form already. The others, none of them renamed here:
+
+  | ours | class | the habit gives | `.bss` order |
+  | :-- | :-- | :-- | :-- |
+  | `g_inputMgr` | `CDirectInputMgr` | `g_pDirectInputMgr` | initialised: tests no name |
+  | `g_joystickDevices` | `CInputDeviceGroup` | `g_pInputDeviceGroup` | initialised: tests no name |
+  | `g_gameplayInput` | `CControlMgr` | `g_pControlMgr` | initialised: tests no name |
+  | `g_netMgr` | `CNetMgr` | `g_pNetMgr` | initialised: tests no name |
+  | `g_connectMulti` | `CMulti` | `g_pMulti`, if no other unit has it | initialised: tests no name |
+  | `g_multi` (MultiStartDlg) | `CMulti` | `g_pMulti`, if no other unit has it | fits, as does `g_multi`; 29% of names do |
+  | `g_currentMulti` (MultiDialogs) | `CMulti` | not `g_pMulti` | refuses `g_pMulti` and `g_pCurMulti`; `g_currentMulti` fits, as 59% of names do |
+  | `g_saveDlgSaveGame`, `s_loadDlgSaveGame` | `CSaveMgr` | `g_pSaveMgr` in one of the two files | initialised: tests no name |
+  | `g_previewImage` | `CDib` | `g_pDib` | initialised: tests no name |
+  | `g_customWorldGameWorld` | `CWap` | `g_pWap` | initialised: tests no name |
+  | `g_backView` | `CPlane` | `g_pPlane`, or by its plane "BACK" | initialised: tests no name |
+  | `g_directDrawMgr` | `CDirectDrawMgr` | `g_pDirectDrawMgr` | alone in its unit: tests no name |
+  | `g_activeGameWnd` | `CGameWnd` | `g_pGameWnd` | alone in its unit: tests no name |
 - **Managers and their members.** A member that points to a manager is named for
   the class (`m_smackMgr`, `m_world` for a `CWap`), which is our own rule.
 - **No member name of a game class is proven with a prefix.** The proven ones are
@@ -81,7 +106,7 @@ Inferred: `g_nAttractScreens` (it fits a window that 2.4% of names fit),
 - **File names behind their class**: `SpriteRefTable.{h,cpp}` and `SpriteRef.cpp`
   hold the grunt palettes, `Brickz.h` holds `MapCell` and the inline members of
   `CMapMgr`, `BrickzNeighborMacros.h` the neighbours of a cell, `GameRegMfcPtr.h`
-  the declaration of `g_gruntzMgr`, `GruntCoordRecycleMacros.h` the path list.
+  the declaration of `g_gameReg`, `GruntCoordRecycleMacros.h` the path list.
 
 ## Leftovers seen on the way
 
