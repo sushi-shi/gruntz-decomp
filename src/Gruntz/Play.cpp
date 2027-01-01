@@ -179,6 +179,26 @@ GZ_ENUM_BEGIN(ToolCursorId)
     CURSOR_TOOL_YOYOZ = 0xe8
 GZ_ENUM_END(ToolCursorId)
 
+static inline void
+EnqueuePlaceGrunt(CCommandMgr* commandMgr, u8 playerIndex, u16 targetX, u16 targetY) {
+    commandMgr
+        ->EnqueueSingle(true, playerIndex, 0, IDX(PLAYERCMD_PLACE_GRUNT), targetX, targetY, 0, 0);
+}
+
+static inline void
+EnqueueGiveTool(CCommandMgr* commandMgr, u8 playerIndex, u8 unitIndex, u8 pickupType) {
+    commandMgr->EnqueueSingle(
+        true,
+        playerIndex,
+        unitIndex,
+        IDX(PLAYERCMD_GIVE_TOOL),
+        0,
+        0,
+        pickupType,
+        0
+    );
+}
+
 DATA(0x00212610)
 i32 g_warpX = -1;
 DATA(0x00212614)
@@ -2324,16 +2344,7 @@ i32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                     i32 startX;
                     i32 startY;
                     if (FindStartPointAt(worldX, worldY, &startX, &startY)) {
-                        m_mgr->GetCommandMgr()->EnqueueSingle(
-                            true,
-                            g_curPlayer,
-                            0,
-                            IDX(PLAYERCMD_PLACE_GRUNT),
-                            startX,
-                            startY,
-                            0,
-                            0
-                        );
+                        EnqueuePlaceGrunt(m_mgr->GetCommandMgr(), g_curPlayer, startX, startY);
                         placed = true;
                     }
                 }
@@ -2368,15 +2379,11 @@ i32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                             g_curPlayer
                         )
                         != NULL) {
-                        m_mgr->GetCommandMgr()->EnqueueSingle(
-                            true,
+                        EnqueueGiveTool(
+                            m_mgr->GetCommandMgr(),
                             playerIndex,
                             unitIndex,
-                            IDX(PLAYERCMD_GIVE_TOOL),
-                            0,
-                            0,
-                            m_selectedCursorId,
-                            0
+                            m_selectedCursorId
                         );
                         m_playerCommandPending = true;
                         return 1;
@@ -2396,16 +2403,12 @@ i32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                         &unitIndex,
                         &box
                     );
-                    if (grunt != NULL && g_curPlayer == grunt->GetPlayerIndex()) {
-                        m_mgr->GetCommandMgr()->EnqueueSingle(
-                            true,
+                    if (grunt != NULL && grunt->GetPlayerIndex() == g_curPlayer) {
+                        EnqueueGiveTool(
+                            m_mgr->GetCommandMgr(),
                             playerIndex,
                             unitIndex,
-                            IDX(PLAYERCMD_GIVE_TOOL),
-                            0,
-                            0,
-                            m_selectedCursorId,
-                            0
+                            m_selectedCursorId
                         );
                         return 1;
                     }
@@ -2628,15 +2631,11 @@ i32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
                 if (!m_statusBar->ConsumeReadyGrunt()) {
                     return 1;
                 }
-                m_mgr->GetCommandMgr()->EnqueueSingle(
-                    true,
+                EnqueuePlaceGrunt(
+                    m_mgr->GetCommandMgr(),
                     g_curPlayer,
-                    0,
-                    IDX(PLAYERCMD_PLACE_GRUNT),
                     (point.x & ~TILE_MASK_PX) + TILE_HALF_PX,
-                    (point.y & ~TILE_MASK_PX) + TILE_HALF_PX,
-                    0,
-                    0
+                    (point.y & ~TILE_MASK_PX) + TILE_HALF_PX
                 );
                 return 1;
             }
