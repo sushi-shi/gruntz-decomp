@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x179e70	fontrenderer	?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDDSurface@@VCRect@@HHH@Z	95.3125	91.6505	edited: the two bounds tests are x - left + right and y - top + bottom, the order retail subtracts and adds in; the rest is compiler state: with 100 names more in front it is 99.96 in the new form and 98.76 in the old one, and only one register is left
