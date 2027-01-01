@@ -356,6 +356,13 @@ public:
         i32 param,
         b32 countStats
     );
+    CDynamicMgr* GetDynamicMgr() {
+        if (m_world->GetDynamicMgr() == NULL) {
+            return NULL;
+        }
+        return m_world->GetDynamicMgr();
+    }
+
     CGrunt* SoleSelectedGrunt() {
         if (m_selectedUnitIds.GetCount() != 1) {
             return NULL;

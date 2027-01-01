@@ -138,7 +138,6 @@ void CGruntMgr::Term() {
     RemoveAllGroups();
 }
 
-// @early-stop
 RVA(0x0006b6d0, 0x434)
 i32 CGruntMgr::AddGrunt(
     i32 playerIndex,
@@ -202,8 +201,7 @@ i32 CGruntMgr::AddGrunt(
         }
 
         CSprite* sprite =
-            m_world->GetDynamicMgr()
-                ->CreateSprite(0, x, y, z, "Grunt", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
+            GetDynamicMgr()->CreateSprite(0, x, y, z, "Grunt", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
         if (sprite == NULL) {
             goto fail;
         }
@@ -308,7 +306,7 @@ i32 CGruntMgr::AddGrunt(
 
             if (mode == GRUNT_ENTRANCE_WORMHOLE) {
                 CSprite* hole =
-                    m_world->GetDynamicMgr()
+                    GetDynamicMgr()
                         ->CreateSprite(0, x, y, 0, "Wormhole", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
                 if (hole == NULL) {
                     logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
