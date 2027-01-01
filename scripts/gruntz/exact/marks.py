@@ -279,7 +279,9 @@ def source_lines(seen: World, plan: storage.Plan) -> list[str]:
         if not code and len(strays) == sum(
                 count for (name, _s), count in here.items() if name == unit):
             out.append("      everything the object has: no object of its own in "
-                       "retail")
+                       "retail, or a library member that")
+            out.append("      arrives at another place "
+                       "(`python3 -m gruntz.graph.archives`)")
         elif 0 < len(between) <= 3:
             out.append(f"      on both sides of {', '.join(between)}: one object "
                        "in retail, or a thing defined in the wrong one")

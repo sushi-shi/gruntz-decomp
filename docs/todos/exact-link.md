@@ -152,18 +152,17 @@ an MFC application with `/Yu"stdafx.h"`, both with
     constants of `grunt`, `g_wallHalf` and `g_negativePi` (`imagepolyclip`).
     `g_titleBuf` (`helpstate`) and `g_usingCmdDelay` (`multistartdlg`) stand where a string literal of
     the function that uses them would.
-  - Definitions inside another unit's band: `g_colorNames` and
-    `g_difficultyNames` (`play`) head `playerslot`, the only unit that reads
-    them.
   - `zbitsetctdt`: retail has the constructor's `" ,-"` literal in front of
     `zBitSet::defcap` in `.data`; ours has `defcap` first although it is
     defined behind the constructor.
 - Functions kept from another object than the unit whose retail band holds
   them:
-  * `play` from `gruntzmgr` (`CPlay::OnSharedAssetDirectoriesResolved`,
-    `0x0d0030`).
-  * `actionarea` from `grunt` (`CWapX::Archive`, `0x008c00`) and from
-    `compconai` (cl's vector constructor iterator, `0x007c20`).
+  * `ambientsoundmgr` from `bootystate` (`CGruntzMgr::GetRandomNumber()`,
+    `0x00cd00`), `gruntcombat` from `gruntzmgr` (`CSoundMgr::GetSound`,
+    `0x05b7e0`), `gruntbehavior` from `aniadvancecursor` (`CAni::RecordAt`,
+    `0x06b270`), `play` from `gruntmgr` (`CLevelPlane::GetTileHandle`,
+    `0x0d53a0`). In each a function of the first unit calls the inline member in
+    retail and holds it expanded in ours.
 - `.bss`: storage retail keeps that no retail instruction reads or writes, so
   no global can be given to it. `gruntz exact marks --source` lists it with
   the number of bytes, which the free fifth of each object gives to within
