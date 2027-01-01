@@ -40,7 +40,7 @@ A concrete [Microsoft WordPad callback example](https://github.com/microsoft/VCS
 
 ## Booty cursor conversions: two retained, two removed
 
-[BootyStateActivate.cpp](../../../src/Gruntz/BootyStateActivate.cpp) contains the cheat-row expressions below; the flag-position expressions have been removed:
+[BootyStateActivate.cpp](../../../src/Gruntz/BootyState.cpp) contains the cheat-row expressions below; the flag-position expressions have been removed:
 
 | Starting site | Original expression | Source → destination |
 | --- | --- | --- |

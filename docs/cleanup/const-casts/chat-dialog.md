@@ -28,7 +28,7 @@ The actual VC5 SDK's `CString::operator LPCTSTR() const` returns its internal po
 
 Retail `OnSend` at `0xc3f70` loads `message` data for the append operation at `+0x9d`, reloads the same local's data at `+0xb5`, then calls the broadcaster at `+0xc6`. CString destructors follow. Neither writable-buffer acquisition nor release nor a cached-length update occurs. This unsafe access pattern is inherited from the executable; it was not introduced by changing the readonly append function's signature.
 
-Unlike the other cast, this site does not use `GetInputText`. [That getter](../../../include/Gruntz/FontConfig.h#L36) returns a shared member copy by value and has a distinct lifetime/ownership analysis in [chat-input](chat-input.md).
+Unlike the other cast, this site does not use `GetInputText`. [That getter](../../../include/Gruntz/ChatMgr.h#L36) returns a shared member copy by value and has a distinct lifetime/ownership analysis in [chat-input](chat-input.md).
 
 ## Provenance and reason
 

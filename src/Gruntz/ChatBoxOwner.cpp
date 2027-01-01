@@ -10,8 +10,8 @@
 #include <DDrawMgr/DDrawWorker.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/WorkerLookup.h>
+#include <Gruntz/ChatMgr.h>
 #include <Gruntz/CheatMgr.h>
-#include <Gruntz/FontConfig.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>

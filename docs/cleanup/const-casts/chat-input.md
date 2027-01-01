@@ -13,7 +13,7 @@ The cast bypasses CString's mutation contract. The caller's storage is mutable, 
 
 ## Owner and SDK contract
 
-[GetInputText](../../../include/Gruntz/FontConfig.h#L36) returns `CString` **by value**, copying the mutable `m_inputText` member. It does not return a writable buffer or a reference to that member.
+[GetInputText](../../../include/Gruntz/ChatMgr.h#L36) returns `CString` **by value**, copying the mutable `m_inputText` member. It does not return a writable buffer or a reference to that member.
 
 The project's [pinned VC5 toolchain](../../vc5/toolchain-vc50-sp3.md) includes the actual MFC implementation; [the packager](../../../scripts/create-toolchain-release.py#L211) preserves its source under `msvc/mfc-src`. These are the relevant SDK definitions, inspected in that package:
 
@@ -38,7 +38,7 @@ These are observed retail operations, not inferred from our parameter spelling. 
 
 Retail `HandleTextInputKey` at RVA `0x205c0` calls the getter at `+0x69`, obtains its data pointer at `+0x6e`, destroys the temporary at `+0x74`, and calls the broadcaster at `+0x82`. There is no `GetBuffer`/`ReleaseBuffer` pair. The getter at `0x20ef0` invokes CString copying on the member at owner offset `+0x1c`. Combined with the actual SDK, this establishes the surviving member ownership and the bypassed bookkeeping.
 
-[HandleInputChar](../../../src/Gruntz/FontConfig.cpp#L262) limits ordinary input to 80 bytes, so the 128-byte truncation does not occur through this UI. It accepts values through `0xff`; with the observed signed-char comparison, trailing high-bit bytes can still trigger removal. Enter sets input inactive before returning. [EndInput](../../../src/Gruntz/FontConfig.cpp#L302) empties the member only when active, so it does not guarantee an immediate metadata repair after sending.
+[HandleInputChar](../../../src/Gruntz/ChatMgr.cpp#L262) limits ordinary input to 80 bytes, so the 128-byte truncation does not occur through this UI. It accepts values through `0xff`; with the observed signed-char comparison, trailing high-bit bytes can still trigger removal. Enter sets input inactive before returning. [EndInput](../../../src/Gruntz/ChatMgr.cpp#L302) empties the member only when active, so it does not guarantee an immediate metadata repair after sending.
 
 ## Provenance and mistaken assumptions
 

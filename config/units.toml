@@ -580,8 +580,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "bootystateactivate"
-source = "src/Gruntz/BootyStateActivate.cpp"
+unit = "bootystate"
+source = "src/Gruntz/BootyState.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -688,8 +688,8 @@ flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "fontconfig"
-source = "src/Gruntz/FontConfig.cpp"
+unit = "chatmgr"
+source = "src/Gruntz/ChatMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -730,14 +730,14 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "videoconfig"
-source = "src/Gruntz/VideoConfig.cpp"
+unit = "config_audio"
+source = "src/Gruntz/Config_Audio.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "videooptions"
-source = "src/Gruntz/VideoOptions.cpp"
+unit = "config_display"
+source = "src/Gruntz/Config_Display.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

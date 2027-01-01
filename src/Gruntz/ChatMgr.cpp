@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/FontConfig.h>
+#include <Gruntz/ChatMgr.h>
 
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>

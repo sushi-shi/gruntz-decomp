@@ -5,7 +5,7 @@
 #include <Gruntz/TriggerMgr.h>
 
 #include <DDrawMgr/DDSurface.h>
-#include <Gruntz/FontConfig.h>
+#include <Gruntz/ChatMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegMfcPtr.h>

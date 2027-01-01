@@ -16,12 +16,12 @@
 #include <Gruntz/AniElementInline.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/ChatMgr.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/ExitTrigger.h>
-#include <Gruntz/FontConfig.h>
 #include <Gruntz/FortressFlag.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>

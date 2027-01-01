@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/BootyStateActivate.h>
+#include <Gruntz/BootyState.h>
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDSurface.h>
@@ -17,7 +17,6 @@
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/BattleStatRow.h>
 #include <Gruntz/BootySeqPhase.h>
-#include <Gruntz/BootyState.h>
 #include <Gruntz/BootyStatRow.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordNode.h>
@@ -74,12 +73,52 @@
 #include <Wwd/PageMgrInline.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WwdGameObjectFlags.h>
 
 #include <ddraw.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#define STAT(getter, field)                                                                        \
+    ((m_showAreaSummary && g_gameReg->GetStatsMgr()->IsCurrentAreaComplete())                      \
+         ? g_gameReg->GetStatsMgr()->getter()                                                      \
+         : g_gameReg->GetStatsMgr()->field)
+
+static inline CSprite* CreateSimpleAnimationSprite(i32 sortKey) {
+    return g_gameReg->World()->ChildGroup()->CreateSprite(
+        0,
+        0,
+        0,
+        sortKey,
+        "SimpleAnimation",
+        WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE
+    );
+}
+
+static inline void DecodeCheatCode(CString* code) {
+    for (i32 i = 0; i < code->GetLength(); i++) {
+        code->SetAt(i, static_cast<char>((*code)[i] - CHEAT_CODE_SHIFT));
+    }
+}
+
+static inline void GetWarpLetterName(CString* letter, i32 index) {
+    switch (static_cast<WarpLetter>(index)) {
+        case WARPLETTER_W:
+            *letter = "W";
+            break;
+        case WARPLETTER_A:
+            *letter = "A";
+            break;
+        case WARPLETTER_R:
+            *letter = "R";
+            break;
+        case WARPLETTER_P:
+            *letter = "P";
+            break;
+    }
+}
 
 // @identity-TODO: no code reads the last twelve entries.
 DATA(0x001e8fe8)

@@ -27,11 +27,11 @@
 7	dialogs	0x00014b10	0x00017648	cmdline	Gruntz	47	thunk(46),xcu:279
 8	battlezdlgcolors	0x00017930	0x00017d57	cmdline	Gruntz	6	thunk(6),xcu:290
 9	customleveldlg	0x00018030	0x0001841e	cmdline	Gruntz	4	thunk(4),xcu:301
-10	bootystateactivate	0x00018830	0x0001f98c	cmdline	Gruntz	44	thunk(44),xcu:312
+10	bootystate	0x00018830	0x0001f98c	cmdline	Gruntz	44	thunk(44),xcu:312
 11	startupprompt	0x0001f9b0	0x0001fc82	cmdline	Gruntz	1	thunk(1)
 12	winapicdrom	0x0001fd50	0x00020172	cmdline	Gruntz	4	thunk(4)
 13	chatboxowner	0x000204e0	0x000212c1	cmdline	Gruntz	8	thunk(8),xcu:324
-14	fontconfig	0x000218e0	0x00022a3a	cmdline	Gruntz	12	thunk(12),xcu:335
+14	chatmgr	0x000218e0	0x00022a3a	cmdline	Gruntz	12	thunk(12),xcu:335
 15	cheatmgr	0x00022ad0	0x0002318c	cmdline	Gruntz	6	thunk(6)
 16	checkpointdlg	0x000234a0	0x000235c1	cmdline	Gruntz	4	thunk(4),xcu:346
 17	commandmgr	0x000239d0	0x00024ae0	cmdline	Gruntz	39	thunk(39),xcu:357
@@ -44,8 +44,8 @@
 24	battlezreserveplace	0x00035550	0x000355a2	cmdline	Gruntz	1	thunk(1),xcu:437
 25	battlezspystep	0x000358a0	0x00035b76	cmdline	Gruntz	1	thunk(1),xcu:448
 26	battlezswitchstep	0x00035f10	0x00036065	cmdline	Gruntz	1	thunk(1),xcu:459
-27	videoconfig	0x000363a0	0x00037480	cmdline	Gruntz	16	thunk(16),xcu:470
-28	videooptions	0x000377e0	0x00037900	cmdline	Gruntz	3	thunk(3),xcu:481
+27	config_audio	0x000363a0	0x00037480	cmdline	Gruntz	16	thunk(16),xcu:470
+28	config_display	0x000377e0	0x00037900	cmdline	Gruntz	3	thunk(3),xcu:481
 29	conmgr	0x00037910	0x00038293	cmdline	Gruntz	13	thunk(13)
 30	statemgrbz	0x000382c0	0x000387b0	cmdline	Gruntz	7	thunk(7)
 31	inputdeviceconfig	0x000387c0	0x000389f2	cmdline	Gruntz	2	thunk(2)

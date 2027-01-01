@@ -23,7 +23,7 @@ struct Node {
 
 `Init` allocates `new Node[count]` and links the nodes. `Pop`/`PopCopy` return `&m_freeHead->m_value`; `Push` calls `NodeOf` and writes the node's free-list link. The pool's destructor deletes the original node array. Recycling neither separately allocates/deletes the payload nor starts a fresh `T` lifetime.
 
-The current concrete pool is [g_coordPool](../../../include/Gruntz/CoordPool.h), `FreeNodePool<Coord>`, defined in [BootyStateActivate.cpp](../../../src/Gruntz/BootyStateActivate.cpp). [GruntzMgr.cpp](../../../src/Gruntz/GruntzMgr.cpp) initializes it with count `0x4e20` and offset `4`. In the target's node layout, the initial pointer occupies four bytes and `Coord` follows it. Thus the recorded offset has an actual owner/layout explanation. The template does not derive or validate the offset for arbitrary `T`.
+The current concrete pool is [g_coordPool](../../../include/Gruntz/CoordPool.h), `FreeNodePool<Coord>`, defined in [BootyStateActivate.cpp](../../../src/Gruntz/BootyState.cpp). [GruntzMgr.cpp](../../../src/Gruntz/GruntzMgr.cpp) initializes it with count `0x4e20` and offset `4`. In the target's node layout, the initial pointer occupies four bytes and `Coord` follows it. Thus the recorded offset has an actual owner/layout explanation. The template does not derive or validate the offset for arbitrary `T`.
 
 Correct use requires the exact payload address of a still-live node from this pool, the correct offset, no duplicate recycling, and an initialized live backing array. Subtracting the wrong offset or accepting a foreign/stale pointer can produce a misaligned or unrelated address; the subsequent `node->m_next` store then corrupts memory. No such bad call was established in this audit.
 

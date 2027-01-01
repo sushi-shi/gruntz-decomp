@@ -16,11 +16,11 @@
 #include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ChatBoxOwner.h>
+#include <Gruntz/ChatMgr.h>
 #include <Gruntz/CommandMgr.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/ErrorStringId.h>
-#include <Gruntz/FontConfig.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameLevel.h>

@@ -2,10 +2,11 @@
 
 #include <rva.h>
 
+#include <Gruntz/Config_Display.h>
+
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/VideoConfig.h>
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.

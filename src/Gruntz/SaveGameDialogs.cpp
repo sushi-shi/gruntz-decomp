@@ -5,8 +5,8 @@
 #include <DDrawMgr/ColorDepth.h>
 #include <DibMgr/DibMgr.h>
 #include <Enums.h>
+#include <Gruntz/ChatMgr.h>
 #include <Gruntz/CheatMgr.h>
-#include <Gruntz/FontConfig.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameText.h>
 #include <Gruntz/GruntDirStatics.h>

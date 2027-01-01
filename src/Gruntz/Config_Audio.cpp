@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/VideoConfig.h>
+#include <Gruntz/Config_Audio.h>
 
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Gruntz/GameRegMfcPtr.h>

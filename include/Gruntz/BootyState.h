@@ -12,6 +12,25 @@
 #include <Gruntz/WarpLetter.h>
 #include <Ints.h>
 
+GZ_ENUM_CONST_BEGIN(BootyCheatConstants)
+    BOOTY_CHEATS_PER_AREA = 3,
+    BOOTY_CHEAT_GAME_PERFECT = 24,
+    BOOTY_CHEAT_COUNT = 25,
+    CHEAT_CODE_SHIFT = 61
+GZ_ENUM_CONST_END(BootyCheatConstants)
+
+GZ_ENUM_CONST_BEGIN(BootyScreenConstants)
+    BOOTY_FRAME_MS = 33,
+    PERFECT_MARGIN_PX = 130,
+    WARPLETTER_Y = 220,
+    WARPLETTER_START_Y = 500
+GZ_ENUM_CONST_END(BootyScreenConstants)
+
+struct BootyCheatInfo {
+    char m_encodedCode[32];
+    char m_description[128];
+};
+
 GZ_ENUM_FORWARD_SPLIT(PickupType, i8);
 
 class CSprite;

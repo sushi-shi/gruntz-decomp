@@ -27,6 +27,7 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CBrickz.h>
 #include <Gruntz/ChatBoxOwner.h>
+#include <Gruntz/ChatMgr.h>
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CommandMgr.h>
@@ -36,7 +37,6 @@
 #include <Gruntz/DrawDebugStats.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/ErrorStringId.h>
-#include <Gruntz/FontConfig.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>

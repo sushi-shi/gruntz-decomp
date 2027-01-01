@@ -88,7 +88,7 @@
 #include <Gruntz/TraitorMode.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/Utils.h>
-#include <Gruntz/VideoConfig.h>
+#include <Gruntz/Config_Audio.h>
 #include <Gruntz/Warlord.h>
 #include <Image/CImage.h>
 #include <Image/ImageSet.h>
@@ -128,7 +128,7 @@
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/AmbientSoundMgr.h>
-#include <Gruntz/FontConfig.h>
+#include <Gruntz/ChatMgr.h>
 #include <DinMgr2/DirectInputMgr.h>
 
 #include <ddraw.h>

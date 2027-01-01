@@ -80,8 +80,8 @@ contract and provenance. Source line numbers can move.
 | [src/Wwd/DDrawFrontSurface.cpp:33](../../../src/Wwd/DDrawFrontSurface.cpp#L33) | `reinterpret_cast<GUID*>(DDCREATE_EMULATIONONLY)` | [directdraw-sentinel](directdraw-sentinel.md) |
 | [src/Wwd/LevelPlane.cpp:124](../../../src/Wwd/LevelPlane.cpp#L124) | `reinterpret_cast<const i32*>(blockBase + pd->m_tilesOffset)` | [world-records](world-records.md) |
 | [src/Wwd/LevelPlane.cpp:545](../../../src/Wwd/LevelPlane.cpp#L545) | `reinterpret_cast<const PlaneObjectRecord*>(recordCursor)` | [world-records](world-records.md) |
-| [src/Gruntz/BootyStateActivate.cpp:233](../../../src/Gruntz/BootyStateActivate.cpp#L233) | `reinterpret_cast<i32>( g_bootyCheatMessages[24].m_description + sizeof(BootyCheatMessage) )` | [integer-payloads](integer-payloads.md) |
-| [src/Gruntz/BootyStateActivate.cpp:247](../../../src/Gruntz/BootyStateActivate.cpp#L247) | `reinterpret_cast<i32>(p)` | [integer-payloads](integer-payloads.md) |
+| [src/Gruntz/BootyState.cpp:233](../../../src/Gruntz/BootyState.cpp#L233) | `reinterpret_cast<i32>( g_bootyCheatMessages[24].m_description + sizeof(BootyCheatMessage) )` | [integer-payloads](integer-payloads.md) |
+| [src/Gruntz/BootyState.cpp:247](../../../src/Gruntz/BootyState.cpp#L247) | `reinterpret_cast<i32>(p)` | [integer-payloads](integer-payloads.md) |
 | [src/Wwd/GameLevel.cpp:135](../../../src/Wwd/GameLevel.cpp#L135) | `reinterpret_cast<char*>(source)` | [world-records](world-records.md) |
 | [src/Wwd/GameLevel.cpp:148](../../../src/Wwd/GameLevel.cpp#L148) | `reinterpret_cast<WwdHeader*>(InflateMainBlock(source, buf, capacity))` | [world-records](world-records.md) |
 | [src/Wwd/GameLevel.cpp:154](../../../src/Wwd/GameLevel.cpp#L154) | `reinterpret_cast<char*>(hdr)` | [world-records](world-records.md) |

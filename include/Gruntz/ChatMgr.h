@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_GRUNTZ_FONTCONFIG_H
-#define GRUNTZ_GRUNTZ_FONTCONFIG_H
+#ifndef GRUNTZ_CHATMGR_H
+#define GRUNTZ_CHATMGR_H
 
 #include <rva.h>
 
@@ -80,4 +80,4 @@ struct GameTextMessage {
     CString m_text;
 };
 
-#endif // GRUNTZ_GRUNTZ_FONTCONFIG_H
+#endif // GRUNTZ_CHATMGR_H

@@ -9,7 +9,7 @@
 #include <Enums.h>
 #include <Font/Font.h>
 #include <Font/FontSel.h>
-#include <Gruntz/FontConfig.h>
+#include <Gruntz/ChatMgr.h>
 #include <Gruntz/Fonts.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
