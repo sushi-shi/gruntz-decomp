@@ -120,7 +120,10 @@ public:
     CDynamic* FindRegisteredObject(i32 objectId) {
         CDynamic* object = NULL;
         if (!MapLookupById(m_registeredGameObjectsById, objectId, object)) {
-            object = NULL;
+            return NULL;
+        }
+        if (object == NULL) {
+            return NULL;
         }
         return object;
     }

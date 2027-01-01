@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x078a50	gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	86.8616	86.77	the occupant is looked up through CDynamicMgr::FindRegisteredObject, as retail shape of the lookup shows at every site
