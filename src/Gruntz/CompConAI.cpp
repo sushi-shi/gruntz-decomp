@@ -75,7 +75,6 @@
 DATA(0x0022b738)
 i32 g_battlezWandUseChanceDenominator;
 
-// @early-stop
 RVA(0x00024dc0, 0x158)
 CCompConAI::CCompConAI() {
     m_playerIndex = 0;
@@ -83,34 +82,34 @@ CCompConAI::CCompConAI() {
     m_reserved020 = 64;
     m_reserved024 = 64;
     m_reserved028 = 64;
-    m_defenderSearchRadiusX = 5;
-    m_defenderSearchRadiusY = 5;
     m_reserved02c = 50;
-    m_idleRouteLimitX = 8;
-    m_idleRouteLimitY = 8;
-    m_idleWanderRangeX = 8;
-    m_idleWanderRangeY = 8;
     m_defenderChance = 50;
-    m_targetRerouteDelay = 1000;
-    m_advanceRouteDelay = 1000;
-    m_reserved088 = 50;
-    m_reserved0a8 = 50;
     m_gruntCreationTime = 0;
     m_resourceCreationTime = 0;
     m_spawnLastFire = 0;
     m_resourceLastFire = 0;
     m_resourceTimer = 0;
     m_spawnTimer = 0;
-    m_gooPuddleSearchDelay = 3000;
-    m_nearbyRouteSearchDelay = 3000;
-    m_reserved13c = 0;
-    m_roundRobinTick = 0;
+    m_reserved088 = 50;
+    m_defenderSearchRadiusX = 5;
+    m_defenderSearchRadiusY = 5;
+    m_idleRouteLimitX = 8;
+    m_idleRouteLimitY = 8;
     m_reserved09c = 2000;
     m_idleAttackWaypointDelay = 2000;
     m_defenderTargetMaxDistance = 6;
+    m_reserved0a8 = 50;
+    m_idleWanderRangeX = 8;
+    m_idleWanderRangeY = 8;
+    m_targetRerouteDelay = 1000;
     m_idleRerouteDelay = 2000;
+    m_advanceRouteDelay = 1000;
     m_assignedTargetMaxDistance = 10;
+    m_gooPuddleSearchDelay = 3000;
     m_inactiveTargetRerouteDelay = 30000;
+    m_nearbyRouteSearchDelay = 3000;
+    m_reserved13c = 0;
+    m_roundRobinTick = 0;
     m_gruntRatio = 25;
 }
 
