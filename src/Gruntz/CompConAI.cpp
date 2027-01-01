@@ -10,9 +10,7 @@
 #include <Globals.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/BattlezDifficulty.h>
-#include <Gruntz/BattlezGruntInline.h>
 #include <Gruntz/BattlezIntervalMs.h>
-#include <Gruntz/BattlezRouteInline.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/BrickTileId.h>
@@ -562,6 +560,25 @@ candidateFound:
     return true;
 }
 
+static inline void ExcludeBattlezSpecialAct(CGrunt* unit, const char* name, b32& eligible) {
+    if (unit->IsAnimationAct(name)) {
+        eligible = false;
+    }
+}
+
+static inline bool UpdateBattlezSpecialEligibility(CGrunt* unit, b32& eligible) {
+    ExcludeBattlezSpecialAct(unit, "I", eligible);
+    ExcludeBattlezSpecialAct(unit, "G", eligible);
+    ExcludeBattlezSpecialAct(unit, "L", eligible);
+    if (unit->IsAnimationAct("P")) {
+        return false;
+    }
+    ExcludeBattlezSpecialAct(unit, "J", eligible);
+    ExcludeBattlezSpecialAct(unit, "C", eligible);
+    ExcludeBattlezSpecialAct(unit, "R", eligible);
+    return true;
+}
+
 static inline void DelayOrdersAfterEscape(CGrunt* unit) {
     unit->m_arrivalRerollTiming.Clear();
     unit->m_arrivalRerollTiming.Start(8000);
@@ -1028,7 +1045,8 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
     BrickzCell pathHeadCell = m_mapMgr->CellAt(pathHead.m_x, pathHead.m_y);
     PickupType prim = EQUIPPED_TOOL_TERNARY_LE(unit);
 
-    BrickzCell currentCell = m_mapMgr->CellAt(unit->GetCurLocation().m_x, unit->GetCurLocation().m_y);
+    BrickzCell currentCell =
+        m_mapMgr->CellAt(unit->GetCurLocation().m_x, unit->GetCurLocation().m_y);
 
     if ((currentCell.m_flags & IDX(CELL_FLAG_SWITCH))
         && unit->GetBattlezTask() != BZTASK_SEEK_SWITCH) {

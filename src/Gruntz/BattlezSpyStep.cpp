@@ -2,12 +2,10 @@
 
 #include <rva.h>
 
-#include <Gruntz/BattlezRouteInline.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/Grunt.h>
-#include <Gruntz/GruntCoordInline.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/PlayerSlot.h>

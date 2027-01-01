@@ -8,19 +8,8 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/LogicTypeId.h>
+#include <Gruntz/PlayerSlotId.h>
 #include <Gruntz/SerialArchive.h>
-
-GZ_ENUM_BEGIN(PlayerSlot)
-    PLAYER_SLOT_0 = 0,
-    PLAYER_SLOT_1 = 1,
-    PLAYER_SLOT_2 = 2,
-    PLAYER_SLOT_3 = 3,
-    PLAYER_SLOT_ALL = 5
-GZ_ENUM_END(PlayerSlot)
-
-GZ_ENUM_CONST_BEGIN(PlayerSlotConstants)
-    PLAYER_SLOT_COUNT = 4
-GZ_ENUM_CONST_END(PlayerSlotConstants)
 
 struct PlayerLatency {
     PlayerLatency() {

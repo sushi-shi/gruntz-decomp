@@ -2,7 +2,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/BattlezGruntInline.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CompConAI.h>

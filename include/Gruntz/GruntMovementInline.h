@@ -4,7 +4,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
-#include <Gruntz/GruntCoordInline.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Wap32/TileGeometry.h>
@@ -18,52 +17,8 @@ inline i32 IsGruntAtSavedScreenPos(CGrunt* grunt) {
            && grunt->GetSpriteObject()->m_screenY == grunt->m_tilePx.m_y;
 }
 
-RVA(0x00029a80, 0x29)
-inline b32 CGrunt::IsAtSavedScreenPos() {
-    return m_object->m_screenX == m_tilePx.m_x && m_object->m_screenY == m_tilePx.m_y;
-}
-
-inline void CGrunt::CancelToolAnimationEffects() {
-    m_gruntMgr->GruntUsingItem(
-        GetPlayerIndex(),
-        GetUnitIndex(),
-        m_toolTargetTile.x,
-        m_toolTargetTile.y,
-        m_activePickupType,
-        ANIM_EVENT_NO_ANIMATION
-    );
-}
-
-inline void CGrunt::UnregisterFromBoard(i32 exitedLevel) {
-    if (IsUnregisteredFromBoard() == false) {
-        m_gruntMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), exitedLevel);
-    }
-}
-
-inline void CGrunt::SetAttackTargetIdentity(i32 playerIndex, i32 unitIndex) {
-    m_attackTarget = Coord(playerIndex, unitIndex);
-}
-
 inline CGrunt* FindAssignedEnemy(CGruntMgr* mgr, CGrunt* unit) {
     return mgr->UnitAt(unit->ArrivalCell().m_x, unit->ArrivalCell().m_y);
-}
-
-inline void CGrunt::SetAiAttackTarget(CGrunt* target) {
-    SetArrivalCell(Coord(target->GetPlayerIndex(), target->GetUnitIndex()));
-    SetAiState(AISTATE_ATTACK);
-    ResetDwell();
-}
-
-inline void CGrunt::ResetToSeek() {
-    SetAiState(AISTATE_SEEK);
-    UNSET_COORD(m_arrivalCell);
-}
-
-inline void CGrunt::RepathToward(CGrunt* target) {
-    if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-        SetFinalDestination(target->m_tilePx, 0, m_blockedMask, 1, 0);
-        ResetDwell();
-    }
 }
 
 #define RESUME_GRUNT_BATTLEZ_ADVANCE(grunt)                                                        \
@@ -98,27 +53,6 @@ inline Coord ScreenTile(CGrunt* unit) {
     Coord out(object->m_screenX, object->m_screenY);
     ScreenTile(&out);
     return out;
-}
-
-inline i32 CGrunt::GetScreenTileX() const {
-    return m_object->GetScreenX() >> TILE_SHIFT_PX;
-}
-
-inline i32 CGrunt::GetScreenTileY() const {
-    return m_object->GetScreenY() >> TILE_SHIFT_PX;
-}
-
-inline i32 CGrunt::GetSquaredTileDistance(CGrunt* other) {
-    Coord from = GetCurLocation();
-    Coord to = other->GetCurLocation();
-    i32 dx = abs(to.m_x - from.m_x);
-    i32 dy = abs(to.m_y - from.m_y);
-    return dx * dx + dy * dy;
-}
-
-inline void CGrunt::SetBusyAndDeselect() {
-    m_busy = true;
-    m_gruntMgr->DeselectGrunt(GetPlayerIndex(), GetUnitIndex(), 1);
 }
 
 #endif // GRUNTZ_GRUNTMOVEMENTINLINE_H

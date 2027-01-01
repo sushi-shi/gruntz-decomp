@@ -3,21 +3,27 @@
 
 #include <rva.h>
 
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/CoordNode.h>
+#include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/DoubleVector.h>
+#include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
+#include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirection.h>
 #include <Gruntz/GruntEntranceMode.h>
 #include <Gruntz/GruntIdentity.h>
 #include <Gruntz/LogicTypeId.h>
+#include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MovingLogic.h>
+#include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
@@ -27,14 +33,13 @@
 #include <Gruntz/Timer.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameReg.h>
+#include <Wap32/TileGeometry.h>
 #include <Ints.h>
 
 #include <stdlib.h>
 #include <string.h>
 
 GZ_ENUM_FORWARD(BattlezTask);
-GZ_ENUM_FORWARD(EnemyAiType);
-GZ_ENUM_FORWARD(GruntAiState);
 
 GZ_ENUM_CONST_BEGIN(GruntDetourLimit)
     GRUNT_DETOUR_MAX_FAILURES = 5
@@ -60,6 +65,21 @@ GZ_ENUM_CONST_BEGIN(GruntArrivalAction)
     ARRIVAL_ACTION_USE_TOOL = 2,
     ARRIVAL_ACTION_USE_TOY = 3
 GZ_ENUM_CONST_END(GruntArrivalAction)
+
+GZ_ENUM_CONST_BEGIN(ArrivalFlagsPreset)
+    BLOCKED_MASK_PLAYER =
+        IDX(CELL_FLAG_SOLID | CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD | CELL_FLAG_PYRAMID_DOWN),
+    BLOCKED_MASK_PLAYER_QUESTZ = BLOCKED_MASK_PLAYER | IDX(CELL_FLAG_EXIT_AREA),
+    BLOCKED_MASK_BATTLEZ = BLOCKED_MASK_PLAYER | IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW),
+    BLOCKED_MASK_ENEMY = BLOCKED_MASK_BATTLEZ | IDX(CELL_FLAG_SPIKES) | 0x18000000,
+    BLOCKED_MASK_GUARD = IDX(CELL_FLAG_DEATH | CELL_FLAG_SPIKES | CELL_FLAG_OBJECT) | 0x18000000
+GZ_ENUM_CONST_END(ArrivalFlagsPreset)
+
+// Cells a grunt can be pushed or carried into although it would not walk there.
+GZ_ENUM_CONST_BEGIN(PassableFlagsPreset)
+    PASSABLE_FLAGS_INVOLUNTARY =
+        IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW | CELL_FLAG_SPIKES) | 0x18000000
+GZ_ENUM_CONST_END(PassableFlagsPreset)
 
 struct CGruntDirectionData {
     GZ_ENUM_BEGIN(NameSlot)
@@ -144,18 +164,70 @@ class CGrunt : public CMovingLogic, public CWapX {
 public:
     static CActReg m_stateMap;
     static void BuildStateMap();
-    inline void HideHealthSprite();
-    inline void HideStaminaSprite();
-    inline void HideToySprite();
-    inline void HideToyTimeSprite();
-    inline void HideWingzTimeSprite();
-    inline void HidePowerupSprite();
-    inline void HideSelectedSprite();
-    inline void SetToyBreakPose();
+    void HideHealthSprite() {
+        if (m_healthSprite != NULL) {
+            m_healthSprite->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+            m_healthSprite = NULL;
+        }
+    }
+    void HideStaminaSprite() {
+        if (m_staminaSprite != NULL) {
+            m_staminaSprite->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+            m_staminaSprite = NULL;
+        }
+    }
+    void HideToySprite() {
+        if (m_toySprite != NULL) {
+            m_toySprite->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+            m_toySprite = NULL;
+        }
+    }
+    void HideToyTimeSprite() {
+        if (m_toyTimeSprite != NULL) {
+            m_toyTimeSprite->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+            m_toyTimeSprite = NULL;
+        }
+    }
+    void HideWingzTimeSprite() {
+        if (m_wingzTimeSprite != NULL) {
+            m_wingzTimeSprite->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+            m_wingzTimeSprite = NULL;
+        }
+    }
+    void HidePowerupSprite() {
+        if (m_powerupSprite != NULL) {
+            m_powerupSprite->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+            m_powerupSprite = NULL;
+        }
+    }
+    void HideSelectedSprite() {
+        if (m_selectedSprite != NULL) {
+            m_selectedSprite->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+            m_selectedSprite = NULL;
+        }
+    }
+    void SetToyBreakPose() {
+        SetAni(AT(m_poseToy, GRUNT_TOY_BREAK), false);
+        DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)
+        char* name = m_frameSetName.GetBuffer(0);
+        m_wwdObject->SetImageFrameByName(name, frame);
+    }
     inline void PlayVoiceInView(i32 tag);
     inline void PlayGruntVoiceInView(i32 cue);
-    inline PickupType ResolveEquippedToolType(PickupType activePickupType) const;
-    inline PickupType GetEquippedToolType() const;
+    PickupType ResolveEquippedToolType(PickupType activePickupType) const {
+        PickupType pickup = activePickupType;
+        if (activePickupType > PICKUP_EQUIPPABLE_LAST) {
+            pickup = m_savedToolType;
+        }
+        return pickup;
+    }
+    PickupType GetEquippedToolType() const {
+        PickupType pickup = m_activePickupType;
+        if (pickup > PICKUP_EQUIPPABLE_LAST) {
+            pickup = m_savedToolType;
+        }
+        return pickup;
+    }
     inline void CancelToolAnimationEffects();
     inline void UnregisterFromBoard(b32 exitedLevel);
     inline void SetBusyAndDeselect();
@@ -175,8 +247,12 @@ public:
     PickupType GetBrickPickupType() const {
         return m_brickPickupType;
     }
-    inline void SetBrickPickupType(PickupType brickPickupType);
-    inline void SetPendingPickupType(PickupType pendingPickupType);
+    void SetBrickPickupType(PickupType brickPickupType) {
+        m_brickPickupType = brickPickupType;
+    }
+    void SetPendingPickupType(PickupType pendingPickupType) {
+        m_pendingPickupType = pendingPickupType;
+    }
     i32 GetPlayerIndex() const {
         return m_playerIndex;
     }
@@ -224,8 +300,12 @@ public:
         return m_entranceCommitted;
     }
 
-    inline i32 GetScreenTileY() const;
-    inline i32 GetScreenTileX() const;
+    i32 GetScreenTileY() const {
+        return m_object->GetScreenY() >> TILE_SHIFT_PX;
+    }
+    i32 GetScreenTileX() const {
+        return m_object->GetScreenX() >> TILE_SHIFT_PX;
+    }
     RVA(0x0000f2f0, 0xc8)
     virtual ~CGrunt() OVERRIDE {
         Term();
@@ -247,7 +327,10 @@ public:
     virtual void Term() OVERRIDE;
     virtual void Move() OVERRIDE;
 
-    b32 IsAtSavedScreenPos();
+    RVA(0x00029a80, 0x29)
+    b32 IsAtSavedScreenPos() {
+        return m_object->m_screenX == m_tilePx.m_x && m_object->m_screenY == m_tilePx.m_y;
+    }
 
     RVA(0x000759e0, 0x18)
     Coord GetFinalDestination() {
@@ -312,9 +395,24 @@ public:
         m_battlezTargetPlayerIndex = playerIndex;
     }
 
-    void ResetToSeek();
-    void SetAiAttackTarget(CGrunt* target);
-    void ResetBlockedMask();
+    void ResetToSeek() {
+        SetAiState(AISTATE_SEEK);
+        UNSET_COORD(m_arrivalCell);
+    }
+    void SetAiAttackTarget(CGrunt* target) {
+        SetArrivalCell(Coord(target->GetPlayerIndex(), target->GetUnitIndex()));
+        SetAiState(AISTATE_ATTACK);
+        ResetDwell();
+    }
+    void ResetBlockedMask() {
+        if (m_aiType == AI_NONE) {
+            m_blockedMask = BLOCKED_MASK_PLAYER;
+        } else if (m_aiType == AI_BATTLEZ_PATH) {
+            m_blockedMask = BLOCKED_MASK_BATTLEZ;
+        } else {
+            m_blockedMask = BLOCKED_MASK_ENEMY;
+        }
+    }
     void ResetToyMovement();
 
     void SetGuarding(b32 guarding) {
@@ -330,7 +428,12 @@ public:
     i32 GetPassableMask() const {
         return m_passableMask;
     }
-    void RepathToward(CGrunt* target);
+    void RepathToward(CGrunt* target) {
+        if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
+            SetFinalDestination(target->m_tilePx, 0, m_blockedMask, 1, 0);
+            ResetDwell();
+        }
+    }
 
     GruntAiState GetAiState() const {
         return m_aiState;
@@ -394,10 +497,28 @@ public:
 
     b32 IsPtInToolAA(i32 x, i32 y);
 
-    void DeletePathList();
-    void RecycleHeadCoord();
+    RVA(0x000343f0, 0x47)
+    void DeletePathList() {
+        if (CoordsEmpty()) {
+            return;
+        }
+        POSITION n = CoordHead();
+        while (n != NULL) {
+            Coord* coord = static_cast<Coord*>(m_coordList.GetNext(n));
+            if (coord != NULL) {
+                g_coordPool.Push(coord);
+            }
+        }
+        m_coordList.RemoveAll();
+    }
+    void RecycleHeadCoord() {
+        Coord* coord = RemoveHeadCoord();
+        g_coordPool.Push(coord);
+    }
     b32 IsPtInToyAA(i32 x, i32 y);
-    void SetAttackTargetIdentity(i32 playerIndex, i32 unitIndex);
+    void SetAttackTargetIdentity(i32 playerIndex, i32 unitIndex) {
+        m_attackTarget = Coord(playerIndex, unitIndex);
+    }
     void SetAttackTargetPx(i32 x, i32 y) {
         m_attackTargetPx.m_x = x;
         m_attackTargetPx.m_y = y;
@@ -422,7 +543,11 @@ public:
 
     b32 SetToobWaterMode(b32 isWater);
 
-    void ClearWingz();
+    void ClearWingz() {
+        m_wingzEnabled = false;
+        m_wingzTiming.Stop();
+        HideWingzTimeSprite();
+    }
     b32 SetWingz(b32 enable);
 
     b32 CastRandomSpell(i32 spellOverride);
@@ -749,9 +874,13 @@ public:
         return m_combatTiming.Expired();
     }
 
-    void ArmCombatTimeout();
+    void ArmCombatTimeout() {
+        m_combatTiming.Start(g_ButeMgr.GetDword("Grunt", "CombatTimeout", 0x1388));
+    }
 
-    void StartHudRetireTimer();
+    void StartHudRetireTimer() {
+        m_hudRetireTiming.Start(g_ButeMgr.GetDword("Grunt", "CombatTimeout", 0x1388));
+    }
 
     void StartHold(u32 durationMs) {
         m_holdTiming.Start(durationMs);
@@ -832,13 +961,57 @@ public:
         i32 extraPassableMask
     );
     b32 SetCurrentDestination();
-    inline void AdvanceAlongFacing();
+    void AdvanceAlongFacing() {
+        double dirX = FacingData()->m_motion.m_direction.m_x;
+        double dirY = FacingData()->m_motion.m_direction.m_y;
+        m_movePosX = static_cast<double>(g_frameDelta) * dirX * m_moveSpeed + m_movePosX;
+        m_movePosY = static_cast<double>(g_frameDelta) * dirY * m_moveSpeed + m_movePosY;
+        i32 x = static_cast<i32>(FacingData()->m_motion.m_step.m_x + m_movePosX);
+        i32 y = static_cast<i32>(FacingData()->m_motion.m_step.m_y + m_movePosY);
+        if (dirX > 0.0) {
+            CLAMP_UPPER_INPLACE(x, m_tilePx.m_x);
+        } else if (dirX < 0.0 && x < m_tilePx.m_x) {
+            x = m_tilePx.m_x;
+        }
+        if (dirY > 0.0) {
+            CLAMP_UPPER_INPLACE(y, m_tilePx.m_y);
+        } else if (dirY < 0.0 && y < m_tilePx.m_y) {
+            y = m_tilePx.m_y;
+        }
+        m_object->m_screenX = x;
+        m_object->m_screenY = y;
+    }
     b32 Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole);
 
     b32 FinishActiveAction();
 
-    void ApplyPendingPickup();
-    inline b32 ApplyPendingBrick();
+    void ApplyPendingPickup() {
+        PickupType mode = m_pendingPickupType;
+        if (mode >= PICKUP_POWERUPZ_FIRST) {
+            GiveItem(mode, 1, 0, 1);
+            m_pendingPickupType = PICKUP_INVALID;
+            m_helpMessageId = 0;
+            return;
+        }
+        if (mode >= PICKUP_BRICKZ_FIRST) {
+            ApplyPendingBrick();
+            return;
+        }
+        if (mode >= PICKUP_TOYZ_FIRST) {
+            AcquireToy(IDX(mode));
+            return;
+        }
+        GiveItem(mode, 1, 0, 1);
+        m_pendingPickupType = PICKUP_INVALID;
+    }
+    b32 ApplyPendingBrick() {
+        if (m_pendingPickupType < PICKUP_BRICKZ_FIRST) {
+            return false;
+        }
+        m_brickPickupType = m_pendingPickupType;
+        m_pendingPickupType = PICKUP_INVALID;
+        return true;
+    }
 
     i32 SetMoving();
 
@@ -848,9 +1021,25 @@ public:
 
     b32 SnapBack(b32 clearArrivalState = false);
 
-    void SettleTubeMove();
+    void SettleTubeMove() {
+        Coord center = ScreenPos(m_object);
+        Coord saved = TilePx();
+        center.m_x = (center.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
+        center.m_y = (center.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
+        i32 redo = 1;
+        if (center.m_x != saved.m_x || center.m_y != saved.m_y) {
+            if (SnapBack(1)) {
+                m_toobWaterMode = (m_toobWaterMode == false);
+                redo = 0;
+            }
+        }
+        SnapForward(1);
+        if (redo) {
+            SET_ANIMATION_ACT("D");
+            SetToobWaterMode(m_toobWaterMode);
+        }
+    }
     void SettleKnockback();
-    bool SettleActiveKnockback();
 
     b32 ThrowProjectile(i32 targetPxX, i32 targetPxY);
 
@@ -928,7 +1117,13 @@ public:
             extraPassableMask
         );
     }
-    inline i32 GetSquaredTileDistance(CGrunt* other);
+    i32 GetSquaredTileDistance(CGrunt* other) {
+        Coord from = GetCurLocation();
+        Coord to = other->GetCurLocation();
+        i32 dx = abs(to.m_x - from.m_x);
+        i32 dy = abs(to.m_y - from.m_y);
+        return dx * dx + dy * dy;
+    }
 
     b32 AcquireToy(i32 toyType);
 

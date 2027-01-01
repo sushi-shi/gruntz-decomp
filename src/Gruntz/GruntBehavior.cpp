@@ -29,7 +29,6 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntActionInline.h>
 #include <Gruntz/GruntAiState.h>
-#include <Gruntz/GruntCombatClockInline.h>
 #include <Gruntz/GruntCoordRecycleMacros.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirection.h>
@@ -682,27 +681,6 @@ void CGrunt::PreprocessState(char*) {
         m_gruntMgr->UseTool(m_playerIndex, m_unitIndex, m_pendingTriggerPx.x, m_pendingTriggerPx.y);
         m_pendingTrigger = false;
     }
-}
-
-inline void CGrunt::AdvanceAlongFacing() {
-    double dirX = FacingData()->m_motion.m_direction.m_x;
-    double dirY = FacingData()->m_motion.m_direction.m_y;
-    m_movePosX = static_cast<double>(g_frameDelta) * dirX * m_moveSpeed + m_movePosX;
-    m_movePosY = static_cast<double>(g_frameDelta) * dirY * m_moveSpeed + m_movePosY;
-    i32 x = static_cast<i32>(FacingData()->m_motion.m_step.m_x + m_movePosX);
-    i32 y = static_cast<i32>(FacingData()->m_motion.m_step.m_y + m_movePosY);
-    if (dirX > 0.0) {
-        CLAMP_UPPER_INPLACE(x, m_tilePx.m_x);
-    } else if (dirX < 0.0 && x < m_tilePx.m_x) {
-        x = m_tilePx.m_x;
-    }
-    if (dirY > 0.0) {
-        CLAMP_UPPER_INPLACE(y, m_tilePx.m_y);
-    } else if (dirY < 0.0 && y < m_tilePx.m_y) {
-        y = m_tilePx.m_y;
-    }
-    m_object->m_screenX = x;
-    m_object->m_screenY = y;
 }
 
 static inline i32 OppositeGridIndex(i32 index) {
@@ -1634,13 +1612,6 @@ i32 CGrunt::SetUsingToy(b32 walking, b32 commit) {
         PlayGruntVoiceInView(GRUNT_VOICE_TOY2);
     }
     return 0;
-}
-
-inline void CGrunt::SetToyBreakPose() {
-    SetAni(AT(m_poseToy, GRUNT_TOY_BREAK), false);
-    DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)
-    char* name = m_frameSetName.GetBuffer(0);
-    m_wwdObject->SetImageFrameByName(name, frame);
 }
 
 RVA(0x00062840, 0x25d)

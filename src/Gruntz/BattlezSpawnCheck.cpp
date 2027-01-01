@@ -9,7 +9,6 @@
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
-#include <Gruntz/GruntCoordInline.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapMgr.h>

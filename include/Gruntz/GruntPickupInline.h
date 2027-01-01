@@ -4,22 +4,6 @@
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/Grunt.h>
 
-inline PickupType CGrunt::GetEquippedToolType() const {
-    PickupType pickup = m_activePickupType;
-    if (pickup > PICKUP_EQUIPPABLE_LAST) {
-        pickup = m_savedToolType;
-    }
-    return pickup;
-}
-
-inline PickupType CGrunt::ResolveEquippedToolType(PickupType activePickupType) const {
-    PickupType pickup = activePickupType;
-    if (activePickupType > PICKUP_EQUIPPABLE_LAST) {
-        pickup = m_savedToolType;
-    }
-    return pickup;
-}
-
 #define EQUIPPED_TOOL_TERNARY_LE(grunt)                                                            \
     ((grunt->GetActivePickupType() <= PICKUP_EQUIPPABLE_LAST) ? grunt->GetActivePickupType()       \
                                                               : grunt->GetSavedToolType())

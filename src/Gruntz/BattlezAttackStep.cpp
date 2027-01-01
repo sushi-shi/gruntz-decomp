@@ -2,14 +2,12 @@
 
 #include <rva.h>
 
-#include <Gruntz/BattlezRouteInline.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
-#include <Gruntz/GruntCoordInline.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementInline.h>
@@ -27,19 +25,6 @@ i32 g_battlezRouteBlockedMask =
     BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE);
 DATA(0x0022b7ec)
 i32 g_battlezRoutePassableMask;
-
-inline CGrunt* CCompConAI::FindNearbyEnemy(CGrunt* unit) {
-    i32 width = m_mapMgr->GetWidth();
-    i32 height = m_mapMgr->GetHeight();
-    Coord searchTile;
-    unit->GetPos(&searchTile);
-    ScreenTile(&searchTile);
-    return FindNearestEnemyInBox(
-        searchTile,
-        static_cast<i32>(static_cast<u32>(width) / 3),
-        static_cast<i32>(static_cast<u32>(height) / 3)
-    );
-}
 
 RVA(0x00031610, 0x501)
 b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {

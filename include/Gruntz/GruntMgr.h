@@ -4,11 +4,14 @@
 #include <rva.h>
 
 #include <Enums.h>
+// CGrunt's inline members stand in front of CMapMgr's, and those in front of
+// CGruntMgr's (include-order-pinned.tsv).
+#include <Gruntz/Grunt.h>
+#include <Gruntz/Brickz.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/FinishLevelReason.h>
-#include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAreaEffectKind.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntEntranceMode.h>
@@ -413,6 +416,33 @@ public:
     b32 m_teleportWanted;
     b32 m_playerControlEnabled;
 };
+
+inline void CGrunt::CancelToolAnimationEffects() {
+    m_gruntMgr->GruntUsingItem(
+        GetPlayerIndex(),
+        GetUnitIndex(),
+        m_toolTargetTile.x,
+        m_toolTargetTile.y,
+        m_activePickupType,
+        ANIM_EVENT_NO_ANIMATION
+    );
+}
+
+inline void CGrunt::UnregisterFromBoard(i32 exitedLevel) {
+    if (IsUnregisteredFromBoard() == false) {
+        m_gruntMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), exitedLevel);
+    }
+}
+
+inline void CGrunt::SetBusyAndDeselect() {
+    m_busy = true;
+    m_gruntMgr->DeselectGrunt(GetPlayerIndex(), GetUnitIndex(), 1);
+}
+
+inline void CGrunt::SettleKnockback() {
+    SnapForward(1);
+    m_gruntMgr->StepOnTile(this, m_tilePx);
+}
 
 extern i32 g_defaultGruntColorIndex;
 

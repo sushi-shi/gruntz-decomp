@@ -33,12 +33,6 @@ inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
     SET_DRAW_FILL_SPLIT(grunt->GetSpriteObject(), sprite, mode, table);
 }
 
-inline void CGrunt::ClearWingz() {
-    m_wingzEnabled = false;
-    m_wingzTiming.Stop();
-    HideWingzTimeSprite();
-}
-
 #define RESTORE_PREVIOUS_APPEARANCE()                                                              \
     do {                                                                                           \
         m_busy = false;                                                                            \
@@ -52,67 +46,6 @@ inline void CGrunt::ClearWingz() {
             SetIdle(true, false, false);                                                           \
         }                                                                                          \
     } while (0)
-
-inline b32 CGrunt::ApplyPendingBrick() {
-    if (m_pendingPickupType < PICKUP_BRICKZ_FIRST) {
-        return false;
-    }
-    m_brickPickupType = m_pendingPickupType;
-    m_pendingPickupType = PICKUP_INVALID;
-    return true;
-}
-
-inline void CGrunt::ApplyPendingPickup() {
-    PickupType mode = m_pendingPickupType;
-    if (mode >= PICKUP_POWERUPZ_FIRST) {
-        GiveItem(mode, 1, 0, 1);
-        m_pendingPickupType = PICKUP_INVALID;
-        m_helpMessageId = 0;
-        return;
-    }
-    if (mode >= PICKUP_BRICKZ_FIRST) {
-        ApplyPendingBrick();
-        return;
-    }
-    if (mode >= PICKUP_TOYZ_FIRST) {
-        AcquireToy(IDX(mode));
-        return;
-    }
-    GiveItem(mode, 1, 0, 1);
-    m_pendingPickupType = PICKUP_INVALID;
-}
-
-inline void CGrunt::SettleTubeMove() {
-    Coord center = ScreenPos(m_object);
-    Coord saved = TilePx();
-    center.m_x = (center.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
-    center.m_y = (center.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
-    i32 redo = 1;
-    if (center.m_x != saved.m_x || center.m_y != saved.m_y) {
-        if (SnapBack(1)) {
-            m_toobWaterMode = (m_toobWaterMode == false);
-            redo = 0;
-        }
-    }
-    SnapForward(1);
-    if (redo) {
-        SET_ANIMATION_ACT("D");
-        SetToobWaterMode(m_toobWaterMode);
-    }
-}
-
-inline void CGrunt::SettleKnockback() {
-    SnapForward(1);
-    m_gruntMgr->StepOnTile(this, m_tilePx);
-}
-
-inline bool CGrunt::SettleActiveKnockback() {
-    if (!IsAnimationAct("O")) {
-        return false;
-    }
-    SettleKnockback();
-    return true;
-}
 
 #define RESTORE_TOOL_AFTER_TOY_USE(defer)                                                          \
     if (m_activePickupType == PICKUP_SCROLL) {                                                     \

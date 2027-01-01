@@ -13,7 +13,6 @@
 #include <Globals.h>
 #include <Gruntz/ActionOptions.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/BattlezGruntInline.h>
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
@@ -32,7 +31,6 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAreaEffectKind.h>
-#include <Gruntz/GruntCombatClockInline.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirection.h>
 #include <Gruntz/GruntDirStatics.h>

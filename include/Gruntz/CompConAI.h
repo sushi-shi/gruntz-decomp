@@ -5,17 +5,20 @@
 
 #include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/CoordNode.h>
+#include <Gruntz/Grunt.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/PickupType.h>
+#include <Gruntz/PlayerSlotId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Timer.h>
+
+#include <stdlib.h>
 
 class CGruntMgr;
 class CTileTriggerSwitchLogic;
 struct Coord;
 class CTriggerMgr;
-class CGrunt;
 class CGruntzMgr;
 class CPlay;
 
@@ -67,7 +70,50 @@ public:
 
     b32 RouteUnitToGoal(CGrunt* unit, Coord goal, i32 blockedMask, i32 passableMask);
     b32 TrySpawnGrunt(b32 allowReserved);
-    b32 IsGruntIdle(CGrunt* unit);
+    RVA(0x00034460, 0x3fc)
+    b32 IsGruntIdle(CGrunt* unit) {
+        if (unit == NULL) {
+            return false;
+        }
+        if (!unit->IsAtSavedScreenPos()) {
+            return false;
+        }
+        if (unit->IsEntranceCommitted() == false) {
+            return false;
+        }
+        if (unit->IsDeathAnimationStarted() != false) {
+            return false;
+        }
+        if (unit->IsBusy() != false) {
+            return false;
+        }
+        if (unit->IsInCombat() != false) {
+            return false;
+        }
+
+        if (unit->IsAnimationAct("I")) {
+            return false;
+        }
+        if (unit->IsAnimationAct("G")) {
+            return false;
+        }
+        if (unit->IsAnimationAct("L")) {
+            return false;
+        }
+        if (unit->IsAnimationAct("P")) {
+            return false;
+        }
+        if (unit->IsAnimationAct("J")) {
+            return false;
+        }
+        if (unit->IsAnimationAct("C")) {
+            return false;
+        }
+        if (unit->IsAnimationAct("R")) {
+            return false;
+        }
+        return true;
+    }
     b32 Update();
     b32 GiveRandomResource(CGrunt* unit);
 
@@ -86,8 +132,25 @@ public:
     b32 UpdateAllGruntz();
     b32 RepathAroundBlockedTiles(CGrunt* unit);
     CGrunt* FindNearestEnemyInBox(Coord center, i32 halfW, i32 halfH);
-    CGrunt* FindNearbyEnemy(CGrunt* unit);
-    i32 ChooseOpponent() const;
+    CGrunt* FindNearbyEnemy(CGrunt* unit) {
+        i32 width = m_mapMgr->GetWidth();
+        i32 height = m_mapMgr->GetHeight();
+        Coord searchTile;
+        unit->GetPos(&searchTile);
+        ScreenTile(&searchTile);
+        return FindNearestEnemyInBox(
+            searchTile,
+            static_cast<i32>(static_cast<u32>(width) / 3),
+            static_cast<i32>(static_cast<u32>(height) / 3)
+        );
+    }
+    i32 ChooseOpponent() const {
+        i32 player = rand() % PLAYER_SLOT_COUNT;
+        if (player == m_playerIndex) {
+            ++player;
+        }
+        return player % PLAYER_SLOT_COUNT;
+    }
     b32 HandleUnitContact(CGrunt* actor, CGrunt* other);
     b32 RouteToNearbyPickup(CGrunt* unit);
 
