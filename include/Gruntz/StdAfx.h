@@ -28,6 +28,7 @@
 #endif
 
 #include <ButeMgr/ButeMgr.h>
+#include <Wwd/AniInline.h>
 #include <Wap/Wap.h>
 #include <Wwd/VirtPage.h>
 #include <Gruntz/WorldMgr.h>
@@ -39,6 +40,7 @@
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/SerialRecords.h>
+#include <Globals.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <RegMgr/RegMgr.h>
 #include <Wap32/Wap32.h>
