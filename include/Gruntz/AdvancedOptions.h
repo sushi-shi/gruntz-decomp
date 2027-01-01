@@ -6,9 +6,9 @@
 
 BOOL CALLBACK Mgr_AdvancedDlg(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 
-void SaveOption(HWND hWnd, CRegMgr* reg, char* szValueName, DWORD controlId);
-void SetDefaults(HWND hWnd);
-void LoadOptions(HWND hWnd, CRegMgr* reg);
-void SaveOptions(HWND hWnd, CRegMgr* reg);
+void InitDialog(HWND hWnd, CRegMgr* reg);
+void ReadDialog(HWND hWnd, CRegMgr* reg);
+void ResetDialog(HWND hWnd);
+void SetRegBool(HWND hWnd, CRegMgr* reg, const char* szValueName, u32 controlId);
 
 #endif // GRUNTZ_GRUNTZ_ADVANCEDOPTIONS_H

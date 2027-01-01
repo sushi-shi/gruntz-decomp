@@ -6,17 +6,16 @@
 
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/WinMain.h>
-#include <MsgParam.h>
 #include <RegMgr/RegMgr.h>
 
-typedef enum AdvancedOptionsDlgId {
+typedef enum AdvancedDlgId {
     IDC_DISABLE_VIDEO = 0x46c,
     IDC_DISABLE_AUDIO = 0x46d,
     IDC_DISABLE_SOUND = 0x46e,
     IDC_DISABLE_MUSIC = 0x46f,
     IDC_DISABLE_MOVIE = 0x470,
     IDC_DEFAULTS = 0x426,
-} AdvancedOptionsDlgId;
+} AdvancedDlgId;
 
 RVA_DYNINIT(0x0000af30, 0xa, s_registryHelper)
 RVA_DYNINIT(0x0000af50, 0xb, s_registryHelper)
@@ -32,14 +31,12 @@ BOOL CALLBACK Mgr_AdvancedDlg(HWND hWnd, UINT message, WPARAM wParam, LPARAM lPa
             s_registryHelper.Term();
             s_registryHelper
                 .Init("Monolith Productions", "Gruntz", "1.0", NULL, HKEY_LOCAL_MACHINE, NULL);
-            LoadOptions(hWnd, &s_registryHelper);
+            InitDialog(hWnd, &s_registryHelper);
 
             {
                 HICON hIcon = LoadIconA(g_appResHandle, "GRUNTZ");
                 if (hIcon) {
-                    MsgParam icon;
-                    icon.m_icon = hIcon;
-                    SendMessageA(hWnd, WM_SETICON, ICON_BIG, icon.m_lparam);
+                    SendMessageA(hWnd, WM_SETICON, ICON_BIG, reinterpret_cast<LPARAM>(hIcon));
                 }
             }
             if (IsIconic(hWnd)) {
@@ -55,12 +52,12 @@ BOOL CALLBACK Mgr_AdvancedDlg(HWND hWnd, UINT message, WPARAM wParam, LPARAM lPa
                 return true;
             }
             if (wParam == IDOK) {
-                SaveOptions(hWnd, &s_registryHelper);
+                ReadDialog(hWnd, &s_registryHelper);
                 EndDialog(hWnd, 1);
                 return true;
             }
             if (wParam == IDC_DEFAULTS) {
-                SetDefaults(hWnd);
+                ResetDialog(hWnd);
                 return true;
             }
             break;
@@ -70,14 +67,14 @@ BOOL CALLBACK Mgr_AdvancedDlg(HWND hWnd, UINT message, WPARAM wParam, LPARAM lPa
 }
 
 RVA(0x0000b110, 0x32)
-void SaveOption(HWND hWnd, CRegMgr* reg, char* szValueName, DWORD controlId) {
+void SetRegBool(HWND hWnd, CRegMgr* reg, const char* szValueName, u32 controlId) {
     if (hWnd && szValueName && reg) {
         reg->Set(szValueName, IsDlgButtonChecked(hWnd, controlId));
     }
 }
 
 RVA(0x0000b160, 0x37)
-void SetDefaults(HWND hWnd) {
+void ResetDialog(HWND hWnd) {
     CheckDlgButton(hWnd, IDC_DISABLE_VIDEO, BST_UNCHECKED);
     CheckDlgButton(hWnd, IDC_DISABLE_AUDIO, BST_UNCHECKED);
     CheckDlgButton(hWnd, IDC_DISABLE_SOUND, BST_UNCHECKED);
@@ -85,7 +82,7 @@ void SetDefaults(HWND hWnd) {
 }
 
 RVA(0x0000b1b0, 0x90)
-void LoadOptions(HWND hWnd, CRegMgr* reg) {
+void InitDialog(HWND hWnd, CRegMgr* reg) {
     if (reg) {
         CheckDlgButton(hWnd, IDC_DISABLE_VIDEO, reg->Get("Disable Direct Video Access", 0));
         CheckDlgButton(hWnd, IDC_DISABLE_AUDIO, reg->Get("Disable Audio", 0));
@@ -96,12 +93,12 @@ void LoadOptions(HWND hWnd, CRegMgr* reg) {
 }
 
 RVA(0x0000b270, 0x75)
-void SaveOptions(HWND hWnd, CRegMgr* reg) {
+void ReadDialog(HWND hWnd, CRegMgr* reg) {
     if (reg) {
-        SaveOption(hWnd, reg, "Disable Direct Video Access", IDC_DISABLE_VIDEO);
-        SaveOption(hWnd, reg, "Disable Audio", IDC_DISABLE_AUDIO);
-        SaveOption(hWnd, reg, "Disable Sound", IDC_DISABLE_SOUND);
-        SaveOption(hWnd, reg, "Disable Music", IDC_DISABLE_MUSIC);
-        SaveOption(hWnd, reg, "Disable High Quality Movie", IDC_DISABLE_MOVIE);
+        SetRegBool(hWnd, reg, "Disable Direct Video Access", IDC_DISABLE_VIDEO);
+        SetRegBool(hWnd, reg, "Disable Audio", IDC_DISABLE_AUDIO);
+        SetRegBool(hWnd, reg, "Disable Sound", IDC_DISABLE_SOUND);
+        SetRegBool(hWnd, reg, "Disable Music", IDC_DISABLE_MUSIC);
+        SetRegBool(hWnd, reg, "Disable High Quality Movie", IDC_DISABLE_MOVIE);
     }
 }

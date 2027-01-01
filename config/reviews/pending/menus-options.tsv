@@ -27,6 +27,7 @@ constants	value:c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@sv	enum:C
 constants	value:c:VideoConfig.cpp@F@ScrollDialog#*$@S@HWND__#S0_#I#I#@pos/via:+=	named	done: s_scrollPage
 constants	value:c:VideoConfig.cpp@F@ScrollDialog#*$@S@HWND__#S0_#I#I#@pos/via:-=	named	done: s_scrollPage
 globals	0x0020ccc4	rename	to g_resolution; done; only this unit uses it, defined in address order
+globals	0x002295d8	ok	only this file uses it; its four dynamic initializer helpers stand in front of the first function; fits the .bss order
 globals	0x0022bd64	rename	to s_nOrgMidiPlaying; done without the zero initializer, in hash order with the nine Org globals. External linkage is proven for them: as statics Audio_RestoreSettings compiles in another order (86%)
 globals	0x0022bdd8	rename	done: named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order
 globals	0x0022bddc	rename	done: named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order
@@ -36,8 +37,17 @@ globals	0x0022bde8	rename	done: named for the control of Gruntz.rc it holds (g_h
 globals	0x0022bdec	rename	done: named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order
 globals	0x0022bdf0	rename	done: named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order
 globals	0x0022bdf4	rename	done: named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order
+names	enum:AdvancedOptionsDlgId@AdvancedOptions.cpp	rename:AdvancedDlgId	done: after the procedure Mgr_AdvancedDlg
 names	enum:VideoConfigDlgId@VideoConfig.cpp	rename:ConfigAudioDlgId	done: the control ids of the dialog
+names	enumerator:AdvancedOptionsDlgId::IDC_DEFAULTS@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
+names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_AUDIO@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
+names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_MOVIE@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
+names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_MUSIC@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
+names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_SOUND@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
+names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_VIDEO@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
 names	enumerator:VideoConfigDlgId::IDC_RESCAPTION@VideoConfig.cpp	rename:ConfigAudioDlgId::IDC_RESCAPTION	done: the enum has nine more ids now, each named for its label in Gruntz.rc
+names	file:AdvancedOptions.cpp	keep	our name; the original file name is not known
+names	file:AdvancedOptions.h	keep	our name; the original file name is not known
 names	file:VideoConfig.cpp	keep	our name; the original file name is not known
 names	file:VideoConfig.h	keep	our name; the file of Config_AudioDlg, whose original file name begins like the others of its band and is not known
 names	file:Wnd.h	todo	delete: done. It declared nothing and had one include
@@ -47,6 +57,7 @@ names	function:DialogInit	rename:Display_FillDialog	done: proven, the same verbs
 names	function:GameOptionsDlgProc	rename:Config_AudioDlg	done: proven. Get Medieval has the dialog resource CONFIG_AUDIO with the same sound and music controls, and a procedure is named after its resource (Config_DisplayDlg beside it); fits the jump table in a window of 7 buckets
 names	function:GetDialogScrollPosition	rename:GetScrollBarPos	done: proven with SetScrollBarPos
 names	function:LoadGameOptionsToDialog	rename:Audio_FillDialog	done: proven. Fourteen names of this unit and two of VideoOptions.cpp fit together behind the dialog's short name: <Dialog>_FillDialog, _ReadDialog, _RestoreSettings, _Update<X>Controls
+names	function:LoadOptions	rename:InitDialog	done: proven. InitDialog, ReadDialog and ResetDialog(HWND...) fit three slots here (0.12, 0.17, 0.07%), two slots of CustomWorldDialog.cpp and, behind a dialog's name, four more of the save, load, audio and display dialogs
 names	function:LoadVideoResolutionConfig	rename:InitSlider	done: proven with SetScrollBarPos; the last parameter is the int position, no enum
 names	function:OnToggleCk5Option	rename:Audio_UpdateResControls	done: proven, one of five Audio_Update<X>Controls; the control is the resolution slider
 names	function:OnToggleEasyModeOption	rename:Audio_UpdateDifficultyControls	done: proven, one of five Audio_Update<X>Controls; the control stands in the group box Difficulty
@@ -54,9 +65,12 @@ names	function:OnToggleMusicOption	rename:Audio_UpdateSoundControls	done: proven
 names	function:OnToggleSpeechOption	rename:Audio_UpdateMusicControls	done: proven, one of five Audio_Update<X>Controls; the control is the music switch
 names	function:OnToggleVoiceOption	rename:Audio_UpdateVoiceControls	done: proven, one of five Audio_Update<X>Controls
 names	function:ReadMenuOptionsDialog	rename:Audio_ReadDialog	done: proven with the family of Audio_FillDialog; the old name was a chance hit
+names	function:SaveOption	rename:SetRegBool	done: inferred. One slot (0.07%), two dozen verbs with forty nouns; the control id is a UINT and the signature const char*; it stores a check box as a registry value
+names	function:SaveOptions	rename:ReadDialog	done: proven with InitDialog
 names	function:SaveVideoCheckboxes	rename:Display_ReadDialog	done: proven with Display_FillDialog
 names	function:SaveVideoResolutionConfig	rename:UpdateSlider	done: proven with SetScrollBarPos
 names	function:ScrollDialog	rename:UpdateScrollBar	done: proven with SetScrollBarPos
+names	function:SetDefaults	rename:ResetDialog	done: proven with InitDialog; the button Defaults calls it
 names	function:SetDialogScrollPosition@VideoConfig.cpp	rename:SetScrollBarPos	done: proven, six names of one pattern fit their six slots (Set/GetScrollBarPos, Init/UpdateScrollBar, Init/UpdateSlider); the control id is a UINT
 names	global:g_optHwndEasy@VideoConfig.cpp	rename:g_hwndEasyMode	done: control 1109, Easy Mode
 names	global:g_optHwndMidiVolume@VideoConfig.cpp	rename:g_hwndMusicVolume	done: control 1138
@@ -68,4 +82,6 @@ names	global:g_optHwndVoice@VideoConfig.cpp	rename:g_hwndVoice	done: control 114
 names	global:g_optHwndVoiceVolume@VideoConfig.cpp	rename:g_hwndVoiceVolume	done: control 1142
 names	global:g_unusedMusicEnabledSnapshot	rename:s_nOrgMidiPlaying	done: inferred. The stem Org of its nine neighbours and the .bss order (bucket 0x5d in 0x57 to 0x69); nothing reads it
 names	global:g_videoResolutionMode@VideoConfig.cpp	rename:g_resolution	done: the Resolution the dialog chose; GetResolution and the slider speak of the resolution
+names	global:s_registryHelper@AdvancedOptions.cpp	keep	the settings of the machine, opened for this dialog only; fits the .bss order
+names	typedef:AdvancedOptionsDlgId@AdvancedOptions.cpp	rename:AdvancedDlgId	done: after the procedure Mgr_AdvancedDlg
 names	typedef:VideoConfigDlgId@VideoConfig.cpp	rename:ConfigAudioDlgId	done: the control ids of the dialog
