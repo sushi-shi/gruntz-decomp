@@ -41,6 +41,7 @@
 #include <Gruntz/GruntHealthSprite.h>
 #include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
@@ -935,8 +936,8 @@ b32 CGrunt::StepGruntMovement() {
 
     b32 testCell = true;
     if (m_aiType == AI_OBJECTGUARD) {
-        if (((m_defenderPx.m_x ^ target.m_x) & ~TILE_MASK_PX) == 0
-            && ((m_defenderPx.m_y ^ target.m_y) & ~TILE_MASK_PX) == 0) {
+        if ((m_defenderPx.m_x >> TILE_SHIFT_PX) == (target.m_x >> TILE_SHIFT_PX)
+            && (m_defenderPx.m_y >> TILE_SHIFT_PX) == (target.m_y >> TILE_SHIFT_PX)) {
             testCell = false;
         }
     }
@@ -3661,14 +3662,6 @@ void CGrunt::StopLoopSounds() {
     STOP_GRUNT_LOOP_SOUNDS;
 }
 
-static inline b32 CanEnterCell(i32 cellFlags, i32 blockedMask, i32 passableMask) {
-    i32 blocked = cellFlags & blockedMask;
-    if (blocked & BRICKZ_CELL_OCCUPIED) {
-        return false;
-    }
-    return blocked == 0 || (cellFlags & passableMask) != 0;
-}
-
 RVA(0x00057db0, 0x8f8)
 b32 CGrunt::FindDetour() {
     CMapMgr* map = g_gameReg->GetMapMgr();
@@ -3760,7 +3753,7 @@ b32 CGrunt::FindDetour() {
                 i32 tileX = target.m_x + dx;
 
                 i32 flags = map->CellFlagsAt(tileX, tileY);
-                if (!CanEnterCell(
+                if (!IsCellPassable(
                         flags,
                         m_blockedMask
                             | (BRICKZ_CELL_OCCUPIED | IDX(CELL_FLAG_OBJECT | CELL_FLAG_DEATH)),
