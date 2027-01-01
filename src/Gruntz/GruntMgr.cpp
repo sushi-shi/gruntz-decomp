@@ -1186,8 +1186,8 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
                 POSITION pos = GetPuddleHeadPosition();
                 while (pos != NULL) {
                     CGruntPuddle* cand = GetNextPuddle(pos);
-                    if (cand->IsPending() == false && cand->GetTileX() == argTileX
-                        && cand->GetTileY() == argTileY) {
+                    if (cand->IsPending() == false && cand->GetTileX() == (worldX >> TILE_SHIFT_PX)
+                        && cand->GetTileY() == (worldY >> TILE_SHIFT_PX)) {
                         grunt->SetUsingItem(argTileX, argTileY);
                         cand->SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE3", 0);
                         cand->m_pending = true;
