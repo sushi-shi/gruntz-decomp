@@ -2539,14 +2539,14 @@ CGrunt* CGruntMgr::GetClosestFriendlyGrunt(CGrunt* g) {
     return best;
 }
 
-// @early-stop
 RVA(0x00078060, 0x18d)
 void CGruntMgr::SelectGruntzInRect(CRect selectionRect, b32 preserveSelection) {
-    CWorldMgr* level = m_world->GetLevel();
-    CPoint topLeft = level->ViewportToWorld(CPoint(selectionRect.left, selectionRect.top));
+    CPoint topLeft =
+        m_world->GetLevel()->ViewportToWorld(CPoint(selectionRect.left, selectionRect.top));
     selectionRect.left = topLeft.x;
     selectionRect.top = topLeft.y;
-    CPoint bottomRight = level->ViewportToWorld(CPoint(selectionRect.right, selectionRect.bottom));
+    CPoint bottomRight =
+        m_world->GetLevel()->ViewportToWorld(CPoint(selectionRect.right, selectionRect.bottom));
     selectionRect.right = bottomRight.x;
     selectionRect.bottom = bottomRight.y;
     for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
