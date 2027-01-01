@@ -85,13 +85,8 @@ b32 CDemo::LoadWorld(b32 reload) {
 RVA(0x0003c220, 0xa4)
 b32 CDemo::OnUpdate() {
     CPlay::OnUpdate();
-    CInputDeviceGroup* devices = g_joystickDevices;
-    i32 n = devices->m_count;
-    for (i32 i = 0; i < n; i++) {
-        if (devices->m_items[i]->GetPressedButtons() & IDX(INPUT_BUTTON8)) {
-            PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
-            break;
-        }
+    if (g_joystickDevices->IsPressed(IDX(INPUT_BUTTON8))) {
+        PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
     }
     CountDown(m_demoCountdownMs, g_frameDelta);
     if (m_demoCountdownMs == 0) {

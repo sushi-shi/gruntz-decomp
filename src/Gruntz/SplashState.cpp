@@ -81,22 +81,9 @@ b32 CSplashState::OnExit(i32 nextState) {
     return true;
 }
 
-inline b32 CSplashState::IsAdvanceRequested() {
-    CInputDeviceGroup* devices = g_joystickDevices;
-    i32 count = devices->m_count;
-    for (i32 i = 0; i < count; i++) {
-        if (devices->m_items[i]->GetPressedButtons() & IDX(INPUT_BUTTON0)) {
-            return true;
-        }
-    }
-    return false;
-}
-
 RVA(0x000f9920, 0x108)
 b32 CSplashState::OnUpdate() {
-    IDirectDrawSurface* frontSurface =
-        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->GetDirectDrawSurface();
-    if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
+    if (IsFrontPageLost()) {
         if (!OnRestore()) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 1095);
             return false;
@@ -111,12 +98,9 @@ b32 CSplashState::OnUpdate() {
         m_splashCountdownMs = m_splashCountdownMs - g_gameAppFrameDeltaMs;
     }
 
-    CInputDeviceGroup* devices = g_joystickDevices;
-    for (i32 i = 0; i < devices->m_count; i++) {
-        devices->m_items[i]->Poll();
-    }
+    g_joystickDevices->Poll();
 
-    if (!IsAdvanceRequested() && m_splashCountdownMs != 0) {
+    if (!g_joystickDevices->IsPressed(IDX(INPUT_BUTTON0)) && m_splashCountdownMs != 0) {
         return true;
     }
     PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);

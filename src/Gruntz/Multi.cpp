@@ -622,23 +622,7 @@ void CMulti::DrawGameFrame() {
     );
     DrawWorldView();
     m_statusBar->Draw();
-    if (m_minimap != NULL && m_statusBar->m_position != STATUSBAR_HIDDEN
-        && m_statusBar->m_activeTab != TAB_GAME) {
-        RECT rc;
-        if (m_statusBar->m_position == STATUSBAR_DOCK_LEFT) {
-            SetRect(&rc, 20, 5, 140, 125);
-        } else {
-            SetRect(
-                &rc,
-                g_pGruntzMgr->GetModeSize().cx - 140,
-                5,
-                g_pGruntzMgr->GetModeSize().cx - 20,
-                125
-            );
-        }
-        m_minimap->Update(g_frameDelta, false);
-        m_minimap->Draw(m_world->GetPageMgr()->GetBackPage(), &rc);
-    }
+    DrawMiniMap();
     m_mgr->GetChatMgr()->Update(g_frameDelta);
     CVirtPage* backBuffer = m_world->GetPageMgr()->GetBackPage();
     if (backBuffer == NULL) {
@@ -684,7 +668,7 @@ b32 CMulti::SetupLobbyConnection() {
     if (!m_stateResources) {
         return false;
     }
-    i32 titleNumber = g_pGruntzMgr->GetNumRuns() % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->GetTitleNumber();
     CString title;
     title.Format("TITLE%d", titleNumber);
 

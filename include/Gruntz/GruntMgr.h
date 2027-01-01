@@ -85,6 +85,17 @@ public:
         return m_cameraSprite;
     }
 
+    void StartLevel() {
+        m_finishCheckActive = true;
+        m_finishState = FINISH_STATE_ACTIVE;
+        m_targetingCursorId = 0;
+        m_gooTimer.Clear();
+        m_resourceTimer.Clear();
+        m_finishReason = FINISH_REASON_NONE;
+        m_rollingballWanted = false;
+        m_teleportWanted = false;
+        m_playerControlEnabled = true;
+    }
     FinishLevelState GetFinishState() const {
         return m_finishState;
     }

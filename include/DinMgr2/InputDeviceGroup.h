@@ -17,6 +17,9 @@ public:
     b32 FillFrom(CGameDevice** src, i32 n, i32 unused);
     b32 Add(CGameDevice* item);
 
+    void Poll();
+    b32 IsPressed(u32 buttons) const;
+    void ResetState();
     i32 GetCount() const {
         return m_count;
     }

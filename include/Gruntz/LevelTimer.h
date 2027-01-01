@@ -56,6 +56,15 @@ public:
         return m_remainingMs;
     }
 
+    void SetPosition(i32 x, i32 y) {
+        m_baseX = x;
+        m_baseY = y;
+    }
+
+    u32 GetElapsedMs() const {
+        return m_stamp.Elapsed();
+    }
+
     void Start() {
         if (GetRemainingMs() != 0) {
             m_elapsedTimer.Start(0xffffffff);

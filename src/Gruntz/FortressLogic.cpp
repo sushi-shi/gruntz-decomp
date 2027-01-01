@@ -862,7 +862,7 @@ i32 CTeleporter::Idle() {
 
     if (static_cast<TeleporterKind>(m_object->GetSmarts()) == TELEPORTER_SECRET) {
         grunt->Teleport(m_object->m_speedX, m_object->m_speedY, true, true);
-        g_pGruntzMgr->GetStatsMgr()->m_secretsFound++;
+        g_pGruntzMgr->GetStatsMgr()->RecordSecretFound();
         SwitchAnimationByName("GAME_TELEPORTERCLOSE", 0);
         CSprite* s = m_object;
         CSprite* spawned = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(

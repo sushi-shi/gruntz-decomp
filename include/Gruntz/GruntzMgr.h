@@ -71,6 +71,8 @@ class CRegMgr;
 class CPlay;
 class CStatsMgr;
 
+extern i32 g_attractStateCount;
+
 class CGruntzMgr : public CGameMgr {
 public:
     CGruntzMgr();
@@ -416,8 +418,8 @@ public:
     CAmbientSoundMgr* GetAmbientSoundMgr() const {
         return m_ambientSoundMgr;
     }
-    i32 GetNumRuns() const {
-        return m_numRuns;
+    i32 GetTitleNumber() const {
+        return m_numRuns % g_attractStateCount + 1;
     }
     CRegMgr* GetSettings() const {
         return m_settings;

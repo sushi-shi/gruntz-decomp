@@ -283,6 +283,7 @@ public:
     b32 ChangeView();
     i32 GetMidi();
     inline void UpdateAmbientMusic();
+    inline void DrawMiniMap();
     void DrawVisibleWorld() {
         m_world->m_level->Draw(m_world->GetPageMgr()->GetBackPage(), m_world->GetDynamicMgr());
         m_world->m_transientDrawList->RenderAndPrune(

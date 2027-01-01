@@ -51,6 +51,30 @@ public:
     void AddAvailableSecret() {
         ++m_secretsAvailable;
     }
+    void AddAvailableTool() {
+        ++m_toolzAvailable;
+    }
+    void AddAvailableToy() {
+        ++m_toyzAvailable;
+    }
+    void AddAvailablePowerup() {
+        ++m_powerupzAvailable;
+    }
+    void AddAvailableCoin() {
+        ++m_coinsAvailable;
+    }
+    void RecordToolFound() {
+        ++m_toolzCollected;
+    }
+    void RecordToyFound() {
+        ++m_toyzCollected;
+    }
+    void RecordPowerupFound() {
+        ++m_powerupzCollected;
+    }
+    void AddElapsedTime(i32 elapsedMs) {
+        m_elapsedTimeMs += elapsedMs;
+    }
     void RecordSecretFound() {
         ++m_secretsFound;
     }

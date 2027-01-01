@@ -493,23 +493,7 @@ b32 CPlay::OnUpdate() {
         m_statusBar->Draw();
         m_mgr->GetMapMgr()->UpdateDiagonals(m_mgr);
 
-        if (m_minimap != NULL && m_statusBar->GetPos() != STATUSBAR_HIDDEN
-            && m_statusBar->GetActiveTab() != TAB_GAME) {
-            RECT minimapRect;
-            if (m_statusBar->GetPos() == STATUSBAR_DOCK_LEFT) {
-                SetRect(&minimapRect, 20, 5, 140, 125);
-            } else {
-                SetRect(
-                    &minimapRect,
-                    g_pGruntzMgr->GetModeSize().cx - 140,
-                    5,
-                    g_pGruntzMgr->GetModeSize().cx - 20,
-                    125
-                );
-            }
-            m_minimap->Update(g_frameDelta, false);
-            m_minimap->Draw(m_world->GetPageMgr()->GetBackPage(), &minimapRect);
-        }
+        DrawMiniMap();
 
         m_mgr->GetChatMgr()->Update(g_frameDelta);
         CVirtPage* backBuffer = m_world->GetPageMgr()->GetBackPage();
@@ -1851,19 +1835,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-        CGruntzStatusBar* statusBar = m_statusBar;
-        if (statusBar->IsLayoutLocked() != false) {
-            return true;
-        }
-        if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
-            statusBar->Restore();
-        }
-        if (statusBar->GetActiveTab() != TAB_GRUNTZ) {
-            statusBar->SetMenuItemState(SBICMD_TAB_GRUNTZ, MENUITEM_SELECTED);
-            statusBar->Redraw();
-        } else {
-            statusBar->Redraw();
-        }
+        m_statusBar->ShowTab(TAB_GRUNTZ, SBICMD_TAB_GRUNTZ);
         return true;
     }
 
@@ -1876,19 +1848,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-        CGruntzStatusBar* statusBar = m_statusBar;
-        if (statusBar->IsLayoutLocked() != false) {
-            return true;
-        }
-        if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
-            statusBar->Restore();
-        }
-        if (statusBar->GetActiveTab() != TAB_RESOURCE) {
-            statusBar->SetMenuItemState(SBICMD_TAB_RESOURCE, MENUITEM_SELECTED);
-            statusBar->Redraw();
-        } else {
-            statusBar->Redraw();
-        }
+        m_statusBar->ShowTab(TAB_RESOURCE, SBICMD_TAB_RESOURCE);
         return true;
     }
 
@@ -1897,19 +1857,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-        CGruntzStatusBar* statusBar = m_statusBar;
-        if (statusBar->IsLayoutLocked() != false) {
-            return true;
-        }
-        if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
-            statusBar->Restore();
-        }
-        if (statusBar->GetActiveTab() != TAB_STATZ) {
-            statusBar->SetMenuItemState(SBICMD_TAB_STATZ, MENUITEM_SELECTED);
-            statusBar->Redraw();
-        } else {
-            statusBar->Redraw();
-        }
+        m_statusBar->ShowTab(TAB_STATZ, SBICMD_TAB_STATZ);
         return true;
     }
 
@@ -5090,16 +5038,7 @@ b32 CPlay::StartGame() {
     if (m_levelTimer != NULL) {
         m_levelTimer->Start();
     }
-    CGruntMgr* gruntMgr = m_mgr->GetGruntMgr();
-    gruntMgr->m_finishCheckActive = true;
-    gruntMgr->m_finishState = FINISH_STATE_ACTIVE;
-    gruntMgr->SetTargetingCursorId(0);
-    gruntMgr->m_gooTimer.Clear();
-    gruntMgr->m_resourceTimer.Clear();
-    gruntMgr->m_finishReason = FINISH_REASON_NONE;
-    gruntMgr->SetRollingballWanted(false);
-    gruntMgr->SetTeleportWanted(false);
-    gruntMgr->m_playerControlEnabled = true;
+    m_mgr->GetGruntMgr()->StartLevel();
     return true;
 }
 
@@ -5312,14 +5251,14 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                 }
                 if (carried >= PICKUP_EQUIPPABLE_FIRST && carried <= PICKUP_EQUIPPABLE_LAST
                     && carried != PICKUP_WARPSTONE) {
-                    m_mgr->GetStatsMgr()->m_toolzAvailable++;
+                    m_mgr->GetStatsMgr()->AddAvailableTool();
                 } else if (carried >= PICKUP_TOYZ_FIRST && carried <= PICKUP_TOYZ_LAST) {
-                    m_mgr->GetStatsMgr()->m_toyzAvailable++;
+                    m_mgr->GetStatsMgr()->AddAvailableToy();
                 } else if (carried >= PICKUP_TIMEDPOWERUP_FIRST
                            && carried <= PICKUP_TIMEDPOWERUP_LAST) {
-                    m_mgr->GetStatsMgr()->m_powerupzAvailable++;
+                    m_mgr->GetStatsMgr()->AddAvailablePowerup();
                 } else if (carried == PICKUP_COIN) {
-                    m_mgr->GetStatsMgr()->m_coinsAvailable++;
+                    m_mgr->GetStatsMgr()->AddAvailableCoin();
                 }
                 PickupType item = static_cast<PickupType>(object->GetSmarts());
                 if (item <= PICKUP_TOYZ_LAST) {
@@ -5371,14 +5310,14 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                 }
                 if (carried >= PICKUP_EQUIPPABLE_FIRST && carried <= PICKUP_EQUIPPABLE_LAST
                     && carried != PICKUP_WARPSTONE) {
-                    m_mgr->GetStatsMgr()->m_toolzAvailable++;
+                    m_mgr->GetStatsMgr()->AddAvailableTool();
                 } else if (carried >= PICKUP_TOYZ_FIRST && carried <= PICKUP_TOYZ_LAST) {
-                    m_mgr->GetStatsMgr()->m_toyzAvailable++;
+                    m_mgr->GetStatsMgr()->AddAvailableToy();
                 } else if (carried >= PICKUP_TIMEDPOWERUP_FIRST
                            && carried <= PICKUP_TIMEDPOWERUP_LAST) {
-                    m_mgr->GetStatsMgr()->m_powerupzAvailable++;
+                    m_mgr->GetStatsMgr()->AddAvailablePowerup();
                 } else if (carried == PICKUP_COIN) {
-                    m_mgr->GetStatsMgr()->m_coinsAvailable++;
+                    m_mgr->GetStatsMgr()->AddAvailableCoin();
                 }
                 PickupType item = static_cast<PickupType>(object->GetPowerup());
                 if (item <= PICKUP_TOYZ_LAST) {

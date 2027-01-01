@@ -1412,7 +1412,7 @@ void CGruntMgr::CheckExitLevel(i32 x, i32 y, const RECT* tileExtents) {
     }
     if (grunt->IsNotAnimationAct("B") && grunt->GetEquippedToolType() == PICKUP_WARPSTONE) {
         CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
-        g_pGruntzMgr->m_statsMgr->m_elapsedTimeMs += play->GetLevelTimer()->GetElapsedMs();
+        g_pGruntzMgr->GetStatsMgr()->AddElapsedTime(play->GetLevelTimer()->GetElapsedMs());
         play->GetLevelTimer()->Stop();
         play->CancelDefeatCountdown();
         ExitGruntz(g_curPlayer);

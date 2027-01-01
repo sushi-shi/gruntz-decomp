@@ -1337,9 +1337,7 @@ b32 CBootyState::UpdatePerfect() {
 
 RVA(0x0001c210, 0x540)
 b32 CBootyState::OnUpdate() {
-    IDirectDrawSurface* frontSurface =
-        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->GetDirectDrawSurface();
-    if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
+    if (IsFrontPageLost()) {
         if (!OnRestore()) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 1113);
             return false;
@@ -2407,9 +2405,7 @@ void CMultiBootyState::DrawBattleStats() {
 
 RVA(0x0001f480, 0x1e9)
 b32 CMultiBootyState::OnUpdate() {
-    IDirectDrawSurface* frontSurface =
-        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->GetDirectDrawSurface();
-    if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
+    if (IsFrontPageLost()) {
         if (!OnRestore()) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 1113);
             return false;

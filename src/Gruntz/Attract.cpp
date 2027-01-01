@@ -79,7 +79,7 @@ RVA(0x00014120, 0x1a9)
 b32 CAttract::OnEnter(i32 previousState) {
     while (ShowCursor(false) >= 0) {
     }
-    i32 titleNumber = g_pGruntzMgr->GetNumRuns() % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->GetTitleNumber();
     CString titleName;
     titleName.Format("TITLE%d", titleNumber);
     LoadAndDisplayScreen(titleName, 0, 0, 1, 0);
@@ -103,10 +103,7 @@ b32 CAttract::OnEnter(i32 previousState) {
         m_titleCountdownMs = 8000;
     }
 
-    CInputDeviceGroup* devices = g_joystickDevices;
-    for (i32 i = 0; i < devices->m_count; i++) {
-        devices->m_items[i]->ResetState();
-    }
+    g_joystickDevices->ResetState();
     return true;
 }
 
@@ -136,14 +133,10 @@ b32 CAttract::OnUpdate() {
 
     CountDown(m_titleCountdownMs, g_frameDelta);
 
-    CInputDeviceGroup* devices = g_joystickDevices;
-    i32 i;
-    for (i = 0; i < devices->m_count; i++) {
-        devices->m_items[i]->Poll();
-    }
+    g_joystickDevices->Poll();
 
     i32 n = g_joystickDevices->GetCount();
-    for (i = 0; i < n; i++) {
+    for (i32 i = 0; i < n; i++) {
         if (g_joystickDevices->GetAt(i)->GetPressedButtons() & IDX(INPUT_BUTTON8)) {
             PostMessageA(
                 GetGameManager()->GetGameWindow()->GetHwnd(),
@@ -165,7 +158,7 @@ b32 CAttract::OnRestore() {
 
     while (ShowCursor(false) >= 0) {
     }
-    i32 titleNumber = g_pGruntzMgr->GetNumRuns() % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->GetTitleNumber();
     CString titleName;
     titleName.Format("TITLE%d", titleNumber);
     return LoadAndDisplayScreen(titleName, 0, 0, 1, 0);
@@ -179,7 +172,7 @@ b32 CAttract::OnRebuild() {
 
     while (ShowCursor(false) >= 0) {
     }
-    i32 titleNumber = g_pGruntzMgr->GetNumRuns() % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->GetTitleNumber();
     CString titleName;
     titleName.Format("TITLE%d", titleNumber);
     return LoadAndDisplayScreen(titleName, 0, 0, 1, 0);

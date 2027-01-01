@@ -88,9 +88,7 @@ b32 CPreviewState::OnExit(i32 unused) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de200, 0x85)
 b32 CPreviewState::OnUpdate() {
-    IDirectDrawSurface* frontSurface =
-        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->GetDirectDrawSurface();
-    if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
+    if (IsFrontPageLost()) {
         if (!OnRestore()) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 4000);
             return false;

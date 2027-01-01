@@ -1005,14 +1005,15 @@ void CGruntzMgr::FinalizeLevelAndShowResults() {
     g_pGruntzMgr->m_statsMgr->SetLevel(currentState->GetLevelIndex());
     if (m_gameMode == GAMEMODE_BATTLEZ) {
 
-        g_pGruntzMgr->m_statsMgr->m_elapsedTimeMs +=
-            static_cast<CPlay*>(currentState)->GetLevelTimer()->GetElapsedMs();
+        g_pGruntzMgr->GetStatsMgr()->AddElapsedTime(
+            static_cast<CPlay*>(currentState)->GetLevelTimer()->GetElapsedMs()
+        );
         SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
         return;
     }
     CStatsMgr* gameStats = g_pGruntzMgr->m_statsMgr;
     u32 now = timeGetTime();
-    gameStats->m_elapsedTimeMs += (now - g_roundStartTimeMs);
+    gameStats->AddElapsedTime(now - g_roundStartTimeMs);
     SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
 }
 

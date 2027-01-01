@@ -316,4 +316,26 @@ inline CJoystickDevice::CJoystickDevice() {
     m_createFlags = 0;
 }
 
+inline void CInputDeviceGroup::Poll() {
+    for (i32 i = 0; i < m_count; i++) {
+        m_items[i]->Poll();
+    }
+}
+
+inline b32 CInputDeviceGroup::IsPressed(u32 buttons) const {
+    i32 count = m_count;
+    for (i32 i = 0; i < count; i++) {
+        if (m_items[i]->GetPressedButtons() & buttons) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void CInputDeviceGroup::ResetState() {
+    for (i32 i = 0; i < m_count; i++) {
+        m_items[i]->ResetState();
+    }
+}
+
 #endif // DINMGR2_DIRECTINPUTMGR_H

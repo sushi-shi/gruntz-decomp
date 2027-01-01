@@ -2383,20 +2383,20 @@ b32 CGrunt::SetAcquireItem(
     if (countStats != false) {
         if (type >= IDX(PICKUP_EQUIPPABLE_FIRST) && type <= IDX(PICKUP_EQUIPPABLE_LAST)
             && type != IDX(PICKUP_WARPSTONE)) {
-            g_pGruntzMgr->GetStatsMgr()->m_toolzCollected++;
+            g_pGruntzMgr->GetStatsMgr()->RecordToolFound();
             g_pGruntzMgr->GetStatsMgr()->RecordToolPickup(
                 m_playerIndex,
                 static_cast<PickupType>(type)
             );
         } else if (type >= IDX(PICKUP_TOYZ_FIRST) && type <= IDX(PICKUP_TOYZ_LAST)) {
-            g_pGruntzMgr->GetStatsMgr()->m_toyzCollected++;
+            g_pGruntzMgr->GetStatsMgr()->RecordToyFound();
             g_pGruntzMgr->GetStatsMgr()->RecordToyPickup(
                 m_playerIndex,
                 static_cast<PickupType>(type)
             );
         } else if (type >= IDX(PICKUP_TIMEDPOWERUP_FIRST)
                    && type <= IDX(PICKUP_TIMEDPOWERUP_LAST)) {
-            g_pGruntzMgr->GetStatsMgr()->m_powerupzCollected++;
+            g_pGruntzMgr->GetStatsMgr()->RecordPowerupFound();
             g_pGruntzMgr->GetStatsMgr()->RecordTimedPowerupPickup(
                 m_playerIndex,
                 static_cast<PickupType>(type)
@@ -2559,10 +2559,10 @@ b32 CGrunt::SetAcquireItem(
             if (countStats != false) {
                 if (n >= PICKUP_EQUIPPABLE_FIRST && n <= PICKUP_EQUIPPABLE_LAST
                     && n != PICKUP_WARPSTONE) {
-                    g_pGruntzMgr->GetStatsMgr()->m_toolzCollected++;
+                    g_pGruntzMgr->GetStatsMgr()->RecordToolFound();
                     g_pGruntzMgr->GetStatsMgr()->RecordToolPickup(m_playerIndex, n);
                 } else if (n >= PICKUP_TOYZ_FIRST && n <= PICKUP_TOYZ_LAST) {
-                    g_pGruntzMgr->GetStatsMgr()->m_toyzCollected++;
+                    g_pGruntzMgr->GetStatsMgr()->RecordToyFound();
                     g_pGruntzMgr->GetStatsMgr()->RecordToyPickup(m_playerIndex, n);
                 }
             }

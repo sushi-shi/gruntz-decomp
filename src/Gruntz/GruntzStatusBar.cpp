@@ -4223,52 +4223,34 @@ void CGruntzStatusBar::CycleMultiplayerPlayer(b32 reverse) {
     Redraw();
 }
 
-RVA(0x0010b5d0, 0xdd)
-b32 CGruntzStatusBar::GrabToolChip(i32 row) {
+inline b32 CGruntzStatusBar::GrabChip(i32 category, i32 row) {
     if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->IsPlayerCommandPending() == false
-        && m_resourceChips[RESOURCE_TOOLZ][row].m_state == RESOURCE_CHIP_STORED) {
+        && m_resourceChips[category][row].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
-                ->SelectCursor(m_resourceChips[RESOURCE_TOOLZ][row].m_frameIndex)) {
+                ->SelectCursor(m_resourceChips[category][row].m_frameIndex)) {
             g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
             m_selectedResourceRow = static_cast<ResourceSlotRow>(row);
-            m_resourceChips[RESOURCE_TOOLZ][row].m_frameIndex = IDX(PICKUP_NONE);
+            m_resourceChips[category][row].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();
             return true;
         }
     }
     return false;
+}
+
+RVA(0x0010b5d0, 0xdd)
+b32 CGruntzStatusBar::GrabToolChip(i32 row) {
+    return GrabChip(RESOURCE_TOOLZ, row);
 }
 
 RVA(0x0010b6f0, 0xdd)
 b32 CGruntzStatusBar::GrabToyChip(i32 row) {
-    if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->IsPlayerCommandPending() == false
-        && m_resourceChips[RESOURCE_TOYZ][row].m_state == RESOURCE_CHIP_STORED) {
-        if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
-                ->SelectCursor(m_resourceChips[RESOURCE_TOYZ][row].m_frameIndex)) {
-            g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-            m_selectedResourceRow = static_cast<ResourceSlotRow>(row);
-            m_resourceChips[RESOURCE_TOYZ][row].m_frameIndex = IDX(PICKUP_NONE);
-            RefreshResourceImages();
-            return true;
-        }
-    }
-    return false;
+    return GrabChip(RESOURCE_TOYZ, row);
 }
 
 RVA(0x0010b810, 0xdd)
 b32 CGruntzStatusBar::GrabBrickChip(i32 row) {
-    if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->IsPlayerCommandPending() == false
-        && m_resourceChips[RESOURCE_BRICKZ][row].m_state == RESOURCE_CHIP_STORED) {
-        if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
-                ->SelectCursor(m_resourceChips[RESOURCE_BRICKZ][row].m_frameIndex)) {
-            g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-            m_selectedResourceRow = static_cast<ResourceSlotRow>(row);
-            m_resourceChips[RESOURCE_BRICKZ][row].m_frameIndex = IDX(PICKUP_NONE);
-            RefreshResourceImages();
-            return true;
-        }
-    }
-    return false;
+    return GrabChip(RESOURCE_BRICKZ, row);
 }
 
 RVA(0x0010b930, 0x1a7)

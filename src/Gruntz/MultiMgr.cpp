@@ -390,7 +390,7 @@ i32 CMultiMgr::SendNormalMessages() {
     i32 count = 0;
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false) {
+        if (slot && slot->IsActiveRemote()) {
             i32 netFrame = m_netFrame + 2;
             // Retail bug: SendMessages has set m_netFrameBuilt just before it calls this, so this
             // is never true. The frame that is ready goes out one frame later than it could.
@@ -519,10 +519,7 @@ void CMultiMgr::CheckDroppedPlayers() {
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
             CMultiPlayer* slot = &m_players[i];
             if (slot && slot->GetState() == NETSLOT_REMOTE) {
-                slot->Reset();
-                CPlayerSlot* player = slot->GetPlayer();
-                slot->SetState(NETSLOT_INACTIVE);
-                player->SetDropped(true);
+                slot->Disconnect();
             }
         }
     } else if (drainingCount != 0) {
@@ -530,10 +527,7 @@ void CMultiMgr::CheckDroppedPlayers() {
             CMultiPlayer* slot = &m_players[i];
             if (slot && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping()
                 && m_netFrame > slot->GetDropNetFrame() + 2) {
-                slot->Reset();
-                CPlayerSlot* player = slot->GetPlayer();
-                slot->SetState(NETSLOT_INACTIVE);
-                player->SetDropped(true);
+                slot->Disconnect();
             }
         }
     }
@@ -553,7 +547,7 @@ b32 CMultiMgr::AdvanceFrame() {
     }
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false) {
+        if (slot && slot->IsActiveRemote()) {
             slot->RemoveNetFrame(m_netFrame - 4);
         }
     }
@@ -591,8 +585,7 @@ RVA(0x000c0320, 0x37)
 b32 CMultiMgr::IsEveryoneNetFrameAck(i32 netFrame) {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot != NULL && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false
-            && slot->GetAckNetFrame() < netFrame) {
+        if (slot != NULL && slot->IsActiveRemote() && slot->GetAckNetFrame() < netFrame) {
             return false;
         }
     }
@@ -638,7 +631,7 @@ CMultiPlayer* CMultiMgr::GetDeadPlayer(unsigned long timeoutMs) {
 
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false
+        if (slot && slot->IsActiveRemote()
             && static_cast<u32>(slot->GetMsSinceMessage()) > timeoutMs) {
             return slot;
         }
@@ -650,7 +643,7 @@ RVA(0x000c04a0, 0x37)
 b32 CMultiMgr::IsEveryoneAlive(unsigned long timeoutMs) {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot != NULL && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false
+        if (slot != NULL && slot->IsActiveRemote()
             && static_cast<u32>(slot->GetMsSinceMessage()) > timeoutMs) {
             return false;
         }
@@ -665,7 +658,7 @@ b32 CMultiMgr::CheckSyncCRC() {
     if (expected != NULL) {
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
             CMultiPlayer* slot = &m_players[i];
-            if (slot != NULL && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false) {
+            if (slot != NULL && slot->IsActiveRemote()) {
                 NetFrame* received = slot->FindNetFrame(netFrame);
                 if (received != NULL && received->m_syncCRC != expected->m_syncCRC) {
                     return false;

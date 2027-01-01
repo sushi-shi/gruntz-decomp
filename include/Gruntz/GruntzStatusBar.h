@@ -188,6 +188,7 @@ public:
     void Term();
     b32 RestoreAllItems();
     b32 Redraw();
+    inline b32 GrabChip(i32 category, i32 row);
     b32 GrabToolChip(i32 row);
     b32 GrabToyChip(i32 row);
     b32 GrabBrickChip(i32 row);
@@ -220,6 +221,20 @@ public:
     }
     StatusBarDock GetPos() const {
         return m_position;
+    }
+    void ShowTab(StatusBarTab tab, i32 command) {
+        if (IsLayoutLocked() != false) {
+            return;
+        }
+        if (GetPos() == STATUSBAR_HIDDEN) {
+            Restore();
+        }
+        if (GetActiveTab() != tab) {
+            SetMenuItemState(command, MENUITEM_SELECTED);
+            Redraw();
+        } else {
+            Redraw();
+        }
     }
     b32 IsLayoutLocked() const {
         return m_layoutLocked;

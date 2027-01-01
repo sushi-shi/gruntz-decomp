@@ -8,6 +8,9 @@
 #include <Gruntz/LevelArea.h>
 #include <Ints.h>
 #include <RectMacros.h>
+#include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 
 class CWap;
 class CRezMgr;
@@ -184,6 +187,11 @@ public:
         m_returningToMenu = returningToMenu;
     }
 
+    b32 IsFrontPageLost() {
+        IDirectDrawSurface* surface =
+            m_world->GetPageMgr()->GetFrontPage()->GetSurface()->GetDirectDrawSurface();
+        return surface == NULL || surface->IsLost() != DD_OK;
+    }
     LevelArea GetLevelArea() const {
         return m_levelArea;
     }

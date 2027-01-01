@@ -64,6 +64,15 @@ public:
     CPlayerSlot* GetPlayer() const {
         return m_player;
     }
+    void Disconnect() {
+        Reset();
+        CPlayerSlot* player = GetPlayer();
+        m_state = NETSLOT_INACTIVE;
+        player->SetDropped(true);
+    }
+    b32 IsActiveRemote() const {
+        return m_state == NETSLOT_REMOTE && m_dropping == false;
+    }
     b32 IsDropping() const {
         return m_dropping;
     }

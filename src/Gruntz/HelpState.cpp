@@ -67,9 +67,7 @@ b32 CHelpState::OnExit(i32 nextState) {
 
 RVA(0x000951f0, 0xeb)
 b32 CHelpState::OnUpdate() {
-    IDirectDrawSurface* frontSurface =
-        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->GetDirectDrawSurface();
-    if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
+    if (IsFrontPageLost()) {
         if (!OnRestore()) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 1093);
             return false;
@@ -78,14 +76,10 @@ b32 CHelpState::OnUpdate() {
 
     m_world->GetSoundMgr()->TickVolumeRamps();
 
-    CInputDeviceGroup* devices = g_joystickDevices;
-    i32 i;
-    for (i = 0; i < devices->m_count; i++) {
-        devices->m_items[i]->Poll();
-    }
+    g_joystickDevices->Poll();
 
     i32 n = g_joystickDevices->GetCount();
-    for (i = 0; i < n; i++) {
+    for (i32 i = 0; i < n; i++) {
         if (g_joystickDevices->GetAt(i)->GetPressedButtons() & IDX(INPUT_BUTTON_MASK)) {
             PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_PREVIOUS_STATE), 0);
             m_mgr->m_owner->SetRunning(false);

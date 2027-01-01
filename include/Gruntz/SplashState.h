@@ -33,8 +33,6 @@ public:
     virtual b32 OnKeyDown(i32 virtualKey, long keyData) OVERRIDE;
     virtual b32 OnLButtonDown(u16 keyFlags, i32 x, i32 y) OVERRIDE;
 
-    inline b32 IsAdvanceRequested();
-
     static CString s_titleName;
 
     i32 m_unused;

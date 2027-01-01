@@ -167,7 +167,7 @@ b32 CMenuState::OnEnter(i32 previousState) {
     char titleName[32];
 
     if (previousState != GAMESTATE_ATTRACT) {
-        i32 titleNumber = g_pGruntzMgr->GetNumRuns() % g_nAttractScreens + 1;
+        i32 titleNumber = g_pGruntzMgr->GetTitleNumber();
         sprintf(stateName, "STATEZ_ATTRACT");
         sprintf(titleName, "TITLE%d", titleNumber);
 
@@ -239,32 +239,20 @@ b32 CMenuState::OnExit(i32 nextState) {
     return true;
 }
 
-static inline b32 IsPressed(CInputDeviceGroup* devices, u32 buttons) {
-    for (i32 i = 0; i < devices->GetCount(); i++) {
-        if (devices->GetAt(i)->GetPressedButtons() & buttons) {
-            return true;
-        }
-    }
-    return false;
-}
-
 RVA(0x000a0750, 0x1d0)
 b32 CMenuState::OnUpdate() {
-    CInputDeviceGroup* devices = g_joystickDevices;
-    for (i32 i = 0; i < devices->GetCount(); i++) {
-        devices->GetAt(i)->Poll();
-    }
-    if (IsPressed(g_joystickDevices, IDX(INPUT_DOWN))) {
+    g_joystickDevices->Poll();
+    if (g_joystickDevices->IsPressed(IDX(INPUT_DOWN))) {
         m_menuTree->MoveFocusDown();
-    } else if (IsPressed(g_joystickDevices, IDX(INPUT_UP))) {
+    } else if (g_joystickDevices->IsPressed(IDX(INPUT_UP))) {
         m_menuTree->MoveFocusUp();
-    } else if (IsPressed(g_joystickDevices, IDX(INPUT_RIGHT))) {
+    } else if (g_joystickDevices->IsPressed(IDX(INPUT_RIGHT))) {
         m_menuTree->MoveFocusRight();
-    } else if (IsPressed(g_joystickDevices, IDX(INPUT_LEFT))) {
+    } else if (g_joystickDevices->IsPressed(IDX(INPUT_LEFT))) {
         m_menuTree->MoveFocusLeft();
-    } else if (IsPressed(g_joystickDevices, IDX(INPUT_BUTTON0 | INPUT_BUTTON1))) {
+    } else if (g_joystickDevices->IsPressed(IDX(INPUT_BUTTON0 | INPUT_BUTTON1))) {
         m_menuTree->ActivateFocusedItem();
-    } else if (IsPressed(g_joystickDevices, IDX(INPUT_BUTTON8))) {
+    } else if (g_joystickDevices->IsPressed(IDX(INPUT_BUTTON8))) {
         if (!m_menuTree->ReturnToParentPage()) {
             PostMessageA(
                 GetGameManager()->GetGameWindow()->GetHwnd(),
@@ -313,7 +301,7 @@ b32 CMenuState::OnRebuild() {
 
     World()->GetPageMgr()->GetBackPage()->GetSurface()->Fill(0);
 
-    i32 titleNumber = g_pGruntzMgr->GetNumRuns() % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->GetTitleNumber();
     sprintf(stateName, "STATEZ_ATTRACT");
     sprintf(titleName, "TITLE%d", titleNumber);
 

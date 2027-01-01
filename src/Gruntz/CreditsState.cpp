@@ -148,9 +148,7 @@ b32 CCreditsState::OnExit(i32 nextState) {
 
 RVA(0x000391d0, 0x17c)
 b32 CCreditsState::OnUpdate() {
-    IDirectDrawSurface* frontSurface =
-        m_world->GetPageMgr()->GetFrontPage()->GetSurface()->GetDirectDrawSurface();
-    if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
+    if (IsFrontPageLost()) {
         if (!OnRestore()) {
             GetGameManager()->ReportError(IDX(IDS_RESTORE_GAME), 4000);
             return false;
@@ -159,14 +157,10 @@ b32 CCreditsState::OnUpdate() {
 
     m_world->GetSoundMgr()->TickVolumeRamps();
 
-    CInputDeviceGroup* devices = g_joystickDevices;
-    i32 i;
-    for (i = 0; i < devices->m_count; i++) {
-        devices->m_items[i]->Poll();
-    }
+    g_joystickDevices->Poll();
 
     i32 n = g_joystickDevices->GetCount();
-    for (i = 0; i < n; i++) {
+    for (i32 i = 0; i < n; i++) {
         if (g_joystickDevices->GetAt(i)->GetPressedButtons() & IDX(INPUT_BUTTON_MASK)) {
             if (m_previousStateId == GAMESTATE_MENU) {
                 PostMessageA(
@@ -284,7 +278,7 @@ b32 CCreditsState::InitAttractTitle() {
     }
     char attractPath[32];
     char titleName[32];
-    i32 titleNumber = g_pGruntzMgr->GetNumRuns() % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->GetTitleNumber();
     sprintf(attractPath, "STATEZ_ATTRACT");
     sprintf(titleName, "TITLE%d", titleNumber);
     CRezDir* creditsResources = m_stateResources;
