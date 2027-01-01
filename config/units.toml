@@ -120,8 +120,8 @@ source = "src/Wap32/GameMgr.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "soundfont"
-source = "src/Gruntz/SoundFont.cpp"
+unit = "sf"
+source = "src/Gruntz/SF.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -506,12 +506,6 @@ pch = "gruntz"
 [[unit]]
 unit = "mapmgr"
 source = "src/Gruntz/MapMgr.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "maplogic"
-source = "src/Gruntz/MapLogic.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1556,8 +1550,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "cmdscrollapply"
-source = "src/Gruntz/CmdScrollApply.cpp"
+unit = "screenpos"
+source = "src/Gruntz/ScreenPos.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

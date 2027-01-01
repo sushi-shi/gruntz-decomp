@@ -2,11 +2,10 @@
 
 #include <rva.h>
 
-#include <Gruntz/SoundFont.h>
+#include <Gruntz/SF.h>
 
 #include <Dsndmgr/SfManager.h>
 #include <Gruntz/PathBuffer.h>
-#include <Gruntz/SoundFontPath.h>
 
 #include <stdio.h>
 #include <string.h>

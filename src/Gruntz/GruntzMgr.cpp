@@ -62,7 +62,7 @@
 #include <Gruntz/LightMgr.h>
 #include <Gruntz/LoadGameDialog.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/MapLogic.h>
+#include <Gruntz/ScreenPos.h>
 #include <Gruntz/MgrAutoScroll.h>
 #include <Gruntz/MovieEntryId.h>
 #include <Gruntz/MovieId.h>
@@ -79,7 +79,7 @@
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SerialObjectFactory.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundFont.h>
+#include <Gruntz/SF.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpellId.h>

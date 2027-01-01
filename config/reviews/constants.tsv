@@ -1628,19 +1628,8 @@ value:c:CheatMgr.cpp@S@CCheatMgr@F@LoadCheatConfig#@expYear	value	value LoadChea
 value:c:CheatMgr.cpp@S@CCheatMgr@F@LoadCheatConfig#@i	value	value LoadCheatConfig::i	i32	1	1	src/Gruntz/CheatMgr.cpp	1		0	dc0b9d971ec4	auto:loop-counter	
 value:c:CheatMgr.cpp@S@CCheatMgr@F@TryCheat#$@S@CString#@i	value	value TryCheat::i	i32	0	1	src/Gruntz/CheatMgr.cpp	1		0	8a176f27fd84	auto:loop-counter	
 value:c:CheatMgr.cpp@s_codeOffset	value	value s_codeOffset	i32	61	1	src/Gruntz/CheatMgr.cpp	1		0	c927e61670c9	auto:named-definition	
-operand(<):c:CmdScrollApply.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@scrollX/via:-[1]	operand(<)	operand(<) ScreenPos_Update::scrollX via -[1]	i32	1	1	src/Gruntz/CmdScrollApply.cpp	1		0	4a9f5e196ca7	pending	
-operand(<):c:CmdScrollApply.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@scrollY/via:-[1]	operand(<)	operand(<) ScreenPos_Update::scrollY via -[1]	i32	1	1	src/Gruntz/CmdScrollApply.cpp	1		0	c25cdd289ad2	pending	
-value:c:@g_screenShakeDelayRemainingMs	value	value g_screenShakeDelayRemainingMs	u32	0	2	src/Gruntz/CmdScrollApply.cpp	1		0	5884ac6d417e	pending	
-value:c:@g_screenShakeEndTime	value	value g_screenShakeEndTime	u32	0	1	src/Gruntz/CmdScrollApply.cpp	1		0	7965818213d5	pending	
-value:c:CmdScrollApply.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@cx	value	value ScreenPos_Update::cx	i32	96	1	src/Gruntz/CmdScrollApply.cpp	1		0	4f1c8da38a70	pending	
-value:c:CmdScrollApply.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@cx/via:-=	value	value ScreenPos_Update::cx via -=	i32	160	1	src/Gruntz/CmdScrollApply.cpp	1		0	151ec8abc57e	pending	
-value:c:CmdScrollApply.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@cx/via:/[1]	value	value ScreenPos_Update::cx via /[1]	i32	2	1	src/Gruntz/CmdScrollApply.cpp	1		0	45db635d1dfd	pending	
-value:c:CmdScrollApply.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@cy	value	value ScreenPos_Update::cy	i32	96	1	src/Gruntz/CmdScrollApply.cpp	1		0	5f9dee72f19e	pending	
-value:c:CmdScrollApply.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@cy/via:/[1]	value	value ScreenPos_Update::cy via /[1]	i32	2	1	src/Gruntz/CmdScrollApply.cpp	1		0	65f66bed0715	pending	
-value:c:CmdScrollApply.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@deltaX	value	value ScreenPos_Update::deltaX	i32	0	1	src/Gruntz/CmdScrollApply.cpp	1		0	b265a0491849	pending	
-value:c:CmdScrollApply.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@deltaY	value	value ScreenPos_Update::deltaY	i32	0	1	src/Gruntz/CmdScrollApply.cpp	1		0	6398e9ca4140	pending	
-value:c:CmdScrollApply.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@scrollX/via:-[1]	value	value ScreenPos_Update::scrollX via -[1]	i32	1	1	src/Gruntz/CmdScrollApply.cpp	1		0	e1f5d2d9c7bd	pending	
-value:c:CmdScrollApply.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@scrollY/via:-[1]	value	value ScreenPos_Update::scrollY via -[1]	i32	1	1	src/Gruntz/CmdScrollApply.cpp	1		0	be5665f0e4e2	pending	
+value:c:@g_screenShakeDelayRemainingMs	value	value g_screenShakeDelayRemainingMs	u32	0	2	src/Gruntz/ScreenPos.cpp	1		0	5884ac6d417e	pending	
+value:c:@g_screenShakeEndTime	value	value g_screenShakeEndTime	u32	0	1	src/Gruntz/ScreenPos.cpp	1		0	7965818213d5	pending	
 index:c:CommandMgr.cpp@S@CCommandMgr@F@ProcessAllCommands#I#@commandsByPlayer	index	index ProcessAllCommands::commandsByPlayer		0,1,2,3	4	src/Gruntz/CommandMgr.cpp	1		0	515a3ba49e24	arithmetic	the four elements set one by one
 initializer:c:CommandMgr.cpp@g_unitIndexBitTable	initializer	initializer g_unitIndexBitTable	u16[16]	1,2,4,8,16,32,64,128,256,512,1024,2048,+4	16	src/Gruntz/CommandMgr.cpp	1		0	d585cb4900e0	arithmetic	the bits 1 to 0x8000
 value:c:@S@CGruntzMultiCommand@FI@m_unitMask	value	value CGruntzMultiCommand::m_unitMask	u16	0	1	src/Gruntz/CommandMgr.cpp	1		0	87de8dc2c45c	keep	no unit
@@ -3062,7 +3051,7 @@ value:c:LoadGameDialog.cpp@F@Load_OnCommand#*$@S@HWND__#i#*$@S@CSaveMgr#@slot/vi
 call:c:@S@CMenuPage@F@AddItem#*1C#S0_#I#I#I#S0_#I#:argument:4	call	call CMenuPage::AddItem(const char *, const char *, i32, i32, i32, const char *, i32):argument:4	i32	0	8	src/Gruntz/MainMenuBuilder.cpp	1		44	c34d24ba80e2	keep	no area, no second command
 call:c:@S@CMenuPage@F@AddItem#*1C#S0_#I#I#I#S0_#I#:argument:5	call	call CMenuPage::AddItem(const char *, const char *, i32, i32, i32, const char *, i32):argument:5	i32	0	52	src/Gruntz/MainMenuBuilder.cpp	1		0	43f9ec34bf1f	keep	no area, no second command
 call:c:@S@CMenuPage@F@AddItem#*1C#S0_#I#S0_#I#:argument:3	call	call CMenuPage::AddItem(const char *, const char *, i32, const char *, i32):argument:3	i32	0	10	src/Gruntz/MainMenuBuilder.cpp	1		13	0a342caae88b	enum:GruntzCommandId	done: every command has its enumerator; 0 sends none
-return:c:@F@ScreenPos_Archive#*$@S@CArchiver#I#i#L#	return	return ScreenPos_Archive(CArchiver *, i32, u32, long)	i32	0,1	2	src/Gruntz/MapLogic.cpp	1		0	7f065b151bac	pending	
+return:c:@F@ScreenPos_Archive#*$@S@CArchiver#I#i#L#	return	return ScreenPos_Archive(CArchiver *, i32, u32, long)	i32	0,1	2	src/Gruntz/ScreenPos.cpp	1		0	7f065b151bac	pending	
 call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@PATHNODE#I#I#I#I#:argument:2	call	call CMapMgr::ExpandNeighbor(PATHNODE *, i32, i32, i32, b32):argument:2	i32	0,1	5	src/Gruntz/MapMgr.cpp	1		0	4d93303be8ab	keep	renamed from call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, b32):argument:2. one step of the eight directions
 call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@PATHNODE#I#I#I#I#:argument:2/via:UNARY_OPERATOR	call	call CMapMgr::ExpandNeighbor(PATHNODE *, i32, i32, i32, b32):argument:2 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/MapMgr.cpp	1		0	fdbfedac84e6	keep	renamed from call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, b32):argument:2 via UNARY_OPERATOR. one step of the eight directions
 call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@PATHNODE#I#I#I#I#:argument:3	call	call CMapMgr::ExpandNeighbor(PATHNODE *, i32, i32, i32, b32):argument:3	i32	0,1	5	src/Gruntz/MapMgr.cpp	1		0	7e27e41562e9	keep	renamed from call CMapMgr::ExpandNeighbor(BrickzNode *, i32, i32, i32, b32):argument:3. one step of the eight directions
@@ -3971,45 +3960,17 @@ value:c:SaveMgr.cpp@S@CSaveMgr@F@VerifySlot#*$@S@SaveSlot#@checksum	value	value 
 value:c:SaveMgr.cpp@s_campaignCompleteMagic	value	value s_campaignCompleteMagic	u32	1066	1	src/Gruntz/SaveMgr.cpp	1		0	4e1980bb11ea	auto:named-definition	
 extent:c:@g_syncErrMsgBuf	extent	extent g_syncErrMsgBuf	char[128]	128	1	src/Gruntz/SerialObjectFactory.cpp	1		0	a54731a4238f	count/size	room for the out of sync message
 nodest:SerialObjectFactory.cpp:Archive_Save(CGruntzMgr *, const char *):trivial-function-literal	nodest	Archive_Save(CGruntzMgr *, const char *): trivial-function-literal		1	1	src/Gruntz/SerialObjectFactory.cpp	1		0	2ef4ee690d5e	keep	first number of the block in front of a save, 1 as the version in CSnapshotHeader; the load reads it back and nothing looks at it
-call:c:@F@sprintf:argument:3/via:&[1]	call	call sprintf(char *, const char *, ...):argument:3 via &[1]		255	1	src/Gruntz/SoundFont.cpp	1		0	45505794ea03	pending	
-call:c:@F@sprintf:argument:4/via:&[1]	call	call sprintf(char *, const char *, ...):argument:4 via &[1]		255	1	src/Gruntz/SoundFont.cpp	1		0	d08bd9e863c1	pending	
-extent:c:SoundFont.cpp@g_routerSysEx	extent	extent g_routerSysEx	unsigned char[12]	12	1	src/Gruntz/SoundFont.cpp	1		0	202e303d1d1c	pending	
-extent:c:SoundFont.cpp@g_sfTraceBuffer	extent	extent g_sfTraceBuffer	char[60]	60	1	src/Gruntz/SoundFont.cpp	1		0	75b540ceb0b1	pending	
-index:c:SoundFont.cpp@g_routerSysEx	index	index g_routerSysEx		7,8,9,10	4	src/Gruntz/SoundFont.cpp	1		0	b24771a5354a	pending	
-index:c:SoundFont.cpp@g_sfDeviceRatings	index	index g_sfDeviceRatings		0	1	src/Gruntz/SoundFont.cpp	1		0	9875532d5a7f	auto:index-zero	
-index:c:SoundFont.cpp@g_sfDir/via:-[1]	index	index g_sfDir via -[1]		1	2	src/Gruntz/SoundFont.cpp	1		0	182d7abdbf46	pending	
-initializer:c:SoundFont.cpp@g_routerSysEx	initializer	initializer g_routerSysEx	unsigned char[12]	0,32,33,95,240,247	12	src/Gruntz/SoundFont.cpp	1		0	8ca10344e351	pending	
-initializer:c:SoundFont.cpp@g_sfDeviceRatings	initializer	initializer g_sfDeviceRatings	u8[16]	0	1	src/Gruntz/SoundFont.cpp	1		0	ca59aa752afd	pending	
-nodest:SoundFont.cpp:SF_Init():bitwise-or-packing	nodest	SF_Init(): bitwise-or-packing		8,16,24,127	6	src/Gruntz/SoundFont.cpp	1		0	d9c376fc748d	pending	
-nodest:SoundFont.cpp:SF_Init():trivial-function-literal	nodest	SF_Init(): trivial-function-literal		0	3	src/Gruntz/SoundFont.cpp	1		0	261742c3dc94	pending	
-nodest:SoundFont.cpp:SF_Init():unresolved	nodest	SF_Init(): unresolved		32,128	2	src/Gruntz/SoundFont.cpp	1		0	aade79db9903	pending	
-operand(&):c:@SA@CSFCapsObject@FI@m_DevCaps	operand(&)	operand(&) CSFCapsObject::m_DevCaps	DWORD	1073741824,2147483648	3	src/Gruntz/SoundFont.cpp	1		0	f2b151b93add	pending	
-operand(&):c:SoundFont.cpp@F@SF_Init#@v	operand(&)	operand(&) SF_Init::v	DWORD	127	1	src/Gruntz/SoundFont.cpp	1		0	4c6712bece30	pending	
-operand(<=):c:SoundFont.cpp@F@SF_Clear#@i	operand(<=)	operand(<=) SF_Clear::i	i32	127	1	src/Gruntz/SoundFont.cpp	1		0	5d4a5109d231	pending	
-operand(>):c:SoundFont.cpp@F@SF_Load#C#@len	operand(>)	operand(>) SF_Load::len	int	0	1	src/Gruntz/SoundFont.cpp	1		0	1e4626db2b26	auto:sign-test	
-operand(>):c:SoundFont.cpp@g_sfDeviceCount	operand(>)	operand(>) g_sfDeviceCount	u16	0	1	src/Gruntz/SoundFont.cpp	1		0	2be5c80adcb3	auto:sign-test	
-operand(>):c:SoundFont.cpp@g_sfOpenAttemptsRemaining	operand(>)	operand(>) g_sfOpenAttemptsRemaining	u16	0	1	src/Gruntz/SoundFont.cpp	1		0	3ba82ab0c221	auto:sign-test	
-operand(>=):c:SoundFont.cpp@g_sfVer	operand(>=)	operand(>=) g_sfVer	DWORD	3608924	1	src/Gruntz/SoundFont.cpp	1		0	ab84ac726568	pending	
-return:c:@F@SF_Clear#	return	return SF_Clear()	i32	0,1	2	src/Gruntz/SoundFont.cpp	1		0	bc8bc16e118f	pending	
-return:c:@F@SF_Init#	return	return SF_Init()	i32	0,1	6	src/Gruntz/SoundFont.cpp	1		0	a9e5618808bd	pending	
-return:c:@F@SF_Load#C#	return	return SF_Load(char)	i32	0	1	src/Gruntz/SoundFont.cpp	1		0	959cbaa86bb1	pending	
-value:c:@S@SFMANL100TAG@FI@SF_Open	value	value SFMANL100TAG::SF_Open	LRESULT (*)(SFDEVINDEX)	0	1	src/Gruntz/SoundFont.cpp	1		0	36b6baf6a228	pending	
-value:c:@SA@CSFBufferObject@FI@m_Flag	value	value CSFBufferObject::m_Flag	WORD	0	1	src/Gruntz/SoundFont.cpp	1		0	3e2f104898e8	pending	
-value:c:@SA@CSFBufferObject@FI@m_Size	value	value CSFBufferObject::m_Size	DWORD	128	1	src/Gruntz/SoundFont.cpp	1		0	e0080c4ad83d	pending	
-value:c:@SA@CSFMIDILocation@FI@m_BankIndex	value	value CSFMIDILocation::m_BankIndex	WORD	1	2	src/Gruntz/SoundFont.cpp	1		0	58a2b3ca2744	pending	
-value:c:@SA@CSFMIDILocation@FI@m_PresetIndex	value	value CSFMIDILocation::m_PresetIndex	WORD	0	2	src/Gruntz/SoundFont.cpp	1		0	49504c8b5857	pending	
-value:c:SoundFont.cpp@F@SF_Clear#@i	value	value SF_Clear::i	i32	1	1	src/Gruntz/SoundFont.cpp	1		0	f3d405c4ba03	auto:loop-counter	
-value:c:SoundFont.cpp@F@SF_Init#@r/via:CXX_STATIC_CAST_EXPR/+[0]/>>[1]	value	value SF_Init::r via CXX_STATIC_CAST_EXPR/+[0]/>>[1]	u8	19	1	src/Gruntz/SoundFont.cpp	1		0	d3958cb26dba	pending	
-value:c:SoundFont.cpp@F@SF_Init#@r/via:CXX_STATIC_CAST_EXPR/+[1]	value	value SF_Init::r via CXX_STATIC_CAST_EXPR/+[1]	u8	64	1	src/Gruntz/SoundFont.cpp	1		0	e928e124361c	pending	
-value:c:SoundFont.cpp@F@SF_Load#C#@hiVer	value	value SF_Load::hiVer	int	0,1	2	src/Gruntz/SoundFont.cpp	1		0	c532aed29f0b	pending	
-value:c:SoundFont.cpp@F@SF_Load#C#@res	value	value SF_Load::res	i32	0,107	3	src/Gruntz/SoundFont.cpp	1		0	12519ede76d6	pending	
-value:c:SoundFont.cpp@g_sfDeviceCount	value	value g_sfDeviceCount	u16	0	3	src/Gruntz/SoundFont.cpp	1		0	70290bc3627c	pending	
-value:c:SoundFont.cpp@g_sfDeviceId	value	value g_sfDeviceId	u16	0	1	src/Gruntz/SoundFont.cpp	1		0	4e4b7a7a5731	pending	
-value:c:SoundFont.cpp@g_sfDeviceIndex	value	value g_sfDeviceIndex	u16	0,1	2	src/Gruntz/SoundFont.cpp	1		0	daa4545926a4	auto:loop-counter	
-value:c:SoundFont.cpp@g_sfManagerResult	value	value g_sfManagerResult	i32	0	1	src/Gruntz/SoundFont.cpp	1		0	23a7a782b1f1	pending	
-value:c:SoundFont.cpp@g_sfOpenAttemptsRemaining	value	value g_sfOpenAttemptsRemaining	u16	0	1	src/Gruntz/SoundFont.cpp	1		0	d1ce08164fcb	pending	
-value:c:SoundFont.cpp@g_sfVer	value	value g_sfVer	DWORD	0	1	src/Gruntz/SoundFont.cpp	1		0	116cde944372	pending	
-value:c:SoundFont.cpp@g_sfVer/via:CXX_STATIC_CAST_EXPR/UNARY_OPERATOR	value	value g_sfVer via CXX_STATIC_CAST_EXPR/UNARY_OPERATOR	DWORD	-1	1	src/Gruntz/SoundFont.cpp	1		0	6f1466ecdc5b	pending	
+call:c:@F@sprintf:argument:3/via:&[1]	call	call sprintf(char *, const char *, ...):argument:3 via &[1]		255	1	src/Gruntz/SF.cpp	1		0	45505794ea03	pending	
+call:c:@F@sprintf:argument:4/via:&[1]	call	call sprintf(char *, const char *, ...):argument:4 via &[1]		255	1	src/Gruntz/SF.cpp	1		0	d08bd9e863c1	pending	
+operand(&):c:@SA@CSFCapsObject@FI@m_DevCaps	operand(&)	operand(&) CSFCapsObject::m_DevCaps	DWORD	1073741824,2147483648	3	src/Gruntz/SF.cpp	1		0	f2b151b93add	pending	
+return:c:@F@SF_Clear#	return	return SF_Clear()	i32	0,1	2	src/Gruntz/SF.cpp	1		0	bc8bc16e118f	pending	
+return:c:@F@SF_Init#	return	return SF_Init()	i32	0,1	6	src/Gruntz/SF.cpp	1		0	a9e5618808bd	pending	
+return:c:@F@SF_Load#C#	return	return SF_Load(char)	i32	0	1	src/Gruntz/SF.cpp	1		0	959cbaa86bb1	pending	
+value:c:@S@SFMANL100TAG@FI@SF_Open	value	value SFMANL100TAG::SF_Open	LRESULT (*)(SFDEVINDEX)	0	1	src/Gruntz/SF.cpp	1		0	36b6baf6a228	pending	
+value:c:@SA@CSFBufferObject@FI@m_Flag	value	value CSFBufferObject::m_Flag	WORD	0	1	src/Gruntz/SF.cpp	1		0	3e2f104898e8	pending	
+value:c:@SA@CSFBufferObject@FI@m_Size	value	value CSFBufferObject::m_Size	DWORD	128	1	src/Gruntz/SF.cpp	1		0	e0080c4ad83d	pending	
+value:c:@SA@CSFMIDILocation@FI@m_BankIndex	value	value CSFMIDILocation::m_BankIndex	WORD	1	2	src/Gruntz/SF.cpp	1		0	58a2b3ca2744	pending	
+value:c:@SA@CSFMIDILocation@FI@m_PresetIndex	value	value CSFMIDILocation::m_PresetIndex	WORD	0	2	src/Gruntz/SF.cpp	1		0	49504c8b5857	pending	
 extent:c:Sparam.cpp@F@Sparam_Add#*C#*1C#I#@sTmp	extent	extent Sparam_Add::sTmp	char[256]	256	1	src/Gruntz/Sparam.cpp	1		0	49396fbc5210	pending	
 extent:c:Sparam.cpp@F@Sparam_Get#*C#*1C#S1_#@sRealId	extent	extent Sparam_Get::sRealId	char[256]	256	1	src/Gruntz/Sparam.cpp	1		0	c58e5a58b2a8	pending	
 value:c:Sparam.cpp@F@Sparam_Get#*C#*1C#S1_#@i	value	value Sparam_Get::i	int	0	1	src/Gruntz/Sparam.cpp	1		0	43829a487093	auto:local-zero-init	
@@ -5623,3 +5584,42 @@ value:c:@S@CSmackMgr@FI@m_scaleY	value	value CSmackMgr::m_scaleY	i32	0,1	6	src/S
 value:c:@S@PLAYLISTINFOSTRUCT@FI@m_entryId	value	value PLAYLISTINFOSTRUCT::m_entryId	i32	0	1	src/SmackMgr/SmackMgr.cpp	1		0	13cdf0d06623	keep	renamed from value PLAYLISTINFOSTRUCT::m_openArg. 0: a plain file, no archive entry
 value:c:@S@CDynamic@FI@m_moveResX	value	value CDynamic::m_moveResX	i32	10	1	src/Wap/Dynamic.cpp	1		0	3a27102d95ad	keep	renamed from value CDynamic::m_strideX. default move resolution of 10 pixels (editor label xMoveRes); proposal rename m_strideX to m_moveResX
 value:c:@S@CDynamic@FI@m_moveResY	value	value CDynamic::m_moveResY	i32	10	1	src/Wap/Dynamic.cpp	1		0	a14dd6f67b0c	keep	renamed from value CDynamic::m_strideY. default move resolution of 10 pixels (editor label yMoveRes); proposal rename m_strideY to m_moveResY
+extent:c:SF.cpp@g_routerSysEx	extent	extent g_routerSysEx	unsigned char[12]	12	1	src/Gruntz/SF.cpp	1		0	d17509355df3	pending	
+extent:c:SF.cpp@g_sfTraceBuffer	extent	extent g_sfTraceBuffer	char[60]	60	1	src/Gruntz/SF.cpp	1		0	188dc90cb5bd	pending	
+index:c:SF.cpp@g_routerSysEx	index	index g_routerSysEx		7,8,9,10	4	src/Gruntz/SF.cpp	1		0	1f08cffa34a6	pending	
+index:c:SF.cpp@g_sfDeviceRatings	index	index g_sfDeviceRatings		0	1	src/Gruntz/SF.cpp	1		0	18f28a14eb90	auto:index-zero	
+index:c:SF.cpp@g_sfDir/via:-[1]	index	index g_sfDir via -[1]		1	2	src/Gruntz/SF.cpp	1		0	a62ff859cf30	pending	
+initializer:c:SF.cpp@g_routerSysEx	initializer	initializer g_routerSysEx	unsigned char[12]	0,32,33,95,240,247	12	src/Gruntz/SF.cpp	1		0	13991ea2d683	pending	
+initializer:c:SF.cpp@g_sfDeviceRatings	initializer	initializer g_sfDeviceRatings	u8[16]	0	1	src/Gruntz/SF.cpp	1		0	b75da94d7f51	pending	
+nodest:SF.cpp:SF_Init():bitwise-or-packing	nodest	SF_Init(): bitwise-or-packing		8,16,24,127	6	src/Gruntz/SF.cpp	1		0	66a7576ed342	pending	
+nodest:SF.cpp:SF_Init():trivial-function-literal	nodest	SF_Init(): trivial-function-literal		0	3	src/Gruntz/SF.cpp	1		0	4481e3a7f7ba	pending	
+nodest:SF.cpp:SF_Init():unresolved	nodest	SF_Init(): unresolved		32,128	2	src/Gruntz/SF.cpp	1		0	70bcf5624cd1	pending	
+operand(&):c:SF.cpp@F@SF_Init#@v	operand(&)	operand(&) SF_Init::v	DWORD	127	1	src/Gruntz/SF.cpp	1		0	35400401f72e	pending	
+operand(<=):c:SF.cpp@F@SF_Clear#@i	operand(<=)	operand(<=) SF_Clear::i	i32	127	1	src/Gruntz/SF.cpp	1		0	ace9c0f7d4d9	pending	
+operand(>):c:SF.cpp@F@SF_Load#C#@len	operand(>)	operand(>) SF_Load::len	int	0	1	src/Gruntz/SF.cpp	1		0	a3761f032892	auto:sign-test	
+operand(>):c:SF.cpp@g_sfDeviceCount	operand(>)	operand(>) g_sfDeviceCount	u16	0	1	src/Gruntz/SF.cpp	1		0	797d1d49284e	auto:sign-test	
+operand(>):c:SF.cpp@g_sfOpenAttemptsRemaining	operand(>)	operand(>) g_sfOpenAttemptsRemaining	u16	0	1	src/Gruntz/SF.cpp	1		0	94a5d2b08151	auto:sign-test	
+operand(>=):c:SF.cpp@g_sfVer	operand(>=)	operand(>=) g_sfVer	DWORD	3608924	1	src/Gruntz/SF.cpp	1		0	07453f629219	pending	
+value:c:SF.cpp@F@SF_Clear#@i	value	value SF_Clear::i	i32	1	1	src/Gruntz/SF.cpp	1		0	ae3b28eebd23	auto:loop-counter	
+value:c:SF.cpp@F@SF_Init#@r/via:CXX_STATIC_CAST_EXPR/+[0]/>>[1]	value	value SF_Init::r via CXX_STATIC_CAST_EXPR/+[0]/>>[1]	u8	19	1	src/Gruntz/SF.cpp	1		0	a232d500a838	pending	
+value:c:SF.cpp@F@SF_Init#@r/via:CXX_STATIC_CAST_EXPR/+[1]	value	value SF_Init::r via CXX_STATIC_CAST_EXPR/+[1]	u8	64	1	src/Gruntz/SF.cpp	1		0	932d9cd418d6	pending	
+value:c:SF.cpp@F@SF_Load#C#@hiVer	value	value SF_Load::hiVer	int	0,1	2	src/Gruntz/SF.cpp	1		0	f57e499c93ea	pending	
+value:c:SF.cpp@F@SF_Load#C#@res	value	value SF_Load::res	i32	0,107	3	src/Gruntz/SF.cpp	1		0	09b9ed769a46	pending	
+value:c:SF.cpp@g_sfDeviceCount	value	value g_sfDeviceCount	u16	0	3	src/Gruntz/SF.cpp	1		0	015e91fc32a8	pending	
+value:c:SF.cpp@g_sfDeviceId	value	value g_sfDeviceId	u16	0	1	src/Gruntz/SF.cpp	1		0	b80aa57e2453	pending	
+value:c:SF.cpp@g_sfDeviceIndex	value	value g_sfDeviceIndex	u16	0,1	2	src/Gruntz/SF.cpp	1		0	b880338f07f8	auto:loop-counter	
+value:c:SF.cpp@g_sfManagerResult	value	value g_sfManagerResult	i32	0	1	src/Gruntz/SF.cpp	1		0	38c076314e37	pending	
+value:c:SF.cpp@g_sfOpenAttemptsRemaining	value	value g_sfOpenAttemptsRemaining	u16	0	1	src/Gruntz/SF.cpp	1		0	2f848d5883cc	pending	
+value:c:SF.cpp@g_sfVer	value	value g_sfVer	DWORD	0	1	src/Gruntz/SF.cpp	1		0	848ec67bc945	pending	
+value:c:SF.cpp@g_sfVer/via:CXX_STATIC_CAST_EXPR/UNARY_OPERATOR	value	value g_sfVer via CXX_STATIC_CAST_EXPR/UNARY_OPERATOR	DWORD	-1	1	src/Gruntz/SF.cpp	1		0	9da33358866c	pending	
+operand(<):c:ScreenPos.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@scrollX/via:-[1]	operand(<)	operand(<) ScreenPos_Update::scrollX via -[1]	i32	1	1	src/Gruntz/ScreenPos.cpp	1		0	4c4e58ba533d	pending	
+operand(<):c:ScreenPos.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@scrollY/via:-[1]	operand(<)	operand(<) ScreenPos_Update::scrollY via -[1]	i32	1	1	src/Gruntz/ScreenPos.cpp	1		0	02ef02586b17	pending	
+value:c:ScreenPos.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@cx	value	value ScreenPos_Update::cx	i32	96	1	src/Gruntz/ScreenPos.cpp	1		0	1c849ef51ac2	pending	
+value:c:ScreenPos.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@cx/via:-=	value	value ScreenPos_Update::cx via -=	i32	160	1	src/Gruntz/ScreenPos.cpp	1		0	3b9c0acc64d9	pending	
+value:c:ScreenPos.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@cx/via:/[1]	value	value ScreenPos_Update::cx via /[1]	i32	2	1	src/Gruntz/ScreenPos.cpp	1		0	578d87b3838b	pending	
+value:c:ScreenPos.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@cy	value	value ScreenPos_Update::cy	i32	96	1	src/Gruntz/ScreenPos.cpp	1		0	13995464fa32	pending	
+value:c:ScreenPos.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@cy/via:/[1]	value	value ScreenPos_Update::cy via /[1]	i32	2	1	src/Gruntz/ScreenPos.cpp	1		0	0b7825053312	pending	
+value:c:ScreenPos.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@deltaX	value	value ScreenPos_Update::deltaX	i32	0	1	src/Gruntz/ScreenPos.cpp	1		0	1ac4e264759f	pending	
+value:c:ScreenPos.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@deltaY	value	value ScreenPos_Update::deltaY	i32	0	1	src/Gruntz/ScreenPos.cpp	1		0	3a17210ab93b	pending	
+value:c:ScreenPos.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@scrollX/via:-[1]	value	value ScreenPos_Update::scrollX via -[1]	i32	1	1	src/Gruntz/ScreenPos.cpp	1		0	7ac37af5b09e	pending	
+value:c:ScreenPos.cpp@F@ScreenPos_Update#*$@S@CGruntzMgr#*$@S@CGruntzStatusBar#I#@scrollY/via:-[1]	value	value ScreenPos_Update::scrollY via -[1]	i32	1	1	src/Gruntz/ScreenPos.cpp	1		0	a9145330d57e	pending	

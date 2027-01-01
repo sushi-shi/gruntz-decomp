@@ -74,6 +74,7 @@
 #include <Gruntz/SaveMgr.h>
 #include <Gruntz/SBI_Image.h>
 #include <Gruntz/SbiMenuItemState.h>
+#include <Gruntz/ScreenPos.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecordMacros.h>
 #include <Gruntz/SerialRecords.h>

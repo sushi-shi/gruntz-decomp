@@ -45,6 +45,7 @@
 #include <Gruntz/PlayInline.h>
 #include <Gruntz/PlayStringId.h>
 #include <Gruntz/RezSync.h>
+#include <Gruntz/ScreenPos.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>

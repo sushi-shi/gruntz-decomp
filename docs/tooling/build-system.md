@@ -61,7 +61,7 @@ case (`gruntz match VoiceMgr`); so is the unit of every other verb that takes
 one. It prints for each one:
 
 ```
-soundfont: 4/5 at MAX 100, 1 below 100 now, 1 moved in this run
+sf: 4/5 at MAX 100, 1 below 100 now, 1 moved in this run
   below 100 now:
         now     max    peak  rva       function
       50.00  100.00  100.00  0x0f8ea0  ?SF_Exist@@YAHXZ

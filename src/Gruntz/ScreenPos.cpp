@@ -2,6 +2,8 @@
 
 #include <rva.h>
 
+#include <Gruntz/ScreenPos.h>
+
 #include <ButeMgr/ButeMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
@@ -10,10 +12,12 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/MgrAutoScroll.h>
-#include <Gruntz/ScrollState.h>
+#include <Gruntz/SerialArchive.h>
 #include <Gruntz/StatusBarDock.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/WorldMgr.h>
 #include <Ints.h>
+#include <Io/FileMem.h>
 #include <RectMacros.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap32/TileGeometry.h>
@@ -25,6 +29,24 @@
 RVA_DYNINIT(0x000ebd00, 0x17, g_scrollPace)
 DATA(0x0024cfb0)
 CTimer g_scrollPace;
+
+DATA(0x0024cfc0)
+u32 g_screenShakeEndTime;
+
+DATA(0x0024cfc4)
+u32 g_screenShakeDelayRemainingMs;
+
+DATA(0x0024cfc8)
+i32 g_serializedScrollReservedFirst;
+
+DATA(0x0024cfcc)
+i32 g_serializedScrollReservedSecond;
+
+DATA(0x0024cfd0)
+i32 g_lastScrollX;
+
+DATA(0x0024cfd4)
+i32 g_lastScrollY;
 
 RVA(0x000ebd30, 0x21)
 void ScreenPos_Reset() {
@@ -122,20 +144,38 @@ void ScreenPos_Shake(
     g_screenShakeMaxDelayMs = maxDelayMs;
 }
 
-DATA(0x0024cfc0)
-u32 g_screenShakeEndTime;
-
-DATA(0x0024cfc4)
-u32 g_screenShakeDelayRemainingMs;
-
-DATA(0x0024cfc8)
-i32 g_serializedScrollReservedFirst;
-
-DATA(0x0024cfcc)
-i32 g_serializedScrollReservedSecond;
-
-DATA(0x0024cfd0)
-i32 g_lastScrollX;
-
-DATA(0x0024cfd4)
-i32 g_lastScrollY;
+RVA(0x000ec230, 0x11c)
+i32 ScreenPos_Archive(CArchiver* ar, i32 mode, u32, long) {
+    if (ar == NULL) {
+        return 0;
+    }
+    switch (mode) {
+        case SERIAL_SAVE:
+            ar->Write(&g_scrollPace.m_start, sizeof(g_scrollPace.m_start));
+            ar->Write(&g_scrollPace.m_interval, sizeof(g_scrollPace.m_interval));
+            break;
+        case SERIAL_LOAD:
+            ar->Read(&g_scrollPace.m_start, sizeof(g_scrollPace.m_start));
+            ar->Read(&g_scrollPace.m_interval, sizeof(g_scrollPace.m_interval));
+            break;
+    }
+    switch (mode) {
+        case SERIAL_SAVE:
+            ar->Write(&g_screenShakeEndTime, sizeof(g_screenShakeEndTime));
+            ar->Write(&g_screenShakeDelayRemainingMs, sizeof(g_screenShakeDelayRemainingMs));
+            ar->Write(&g_serializedScrollReservedFirst, sizeof(g_serializedScrollReservedFirst));
+            ar->Write(&g_serializedScrollReservedSecond, sizeof(g_serializedScrollReservedSecond));
+            ar->Write(&g_lastScrollX, sizeof(g_lastScrollX));
+            ar->Write(&g_lastScrollY, sizeof(g_lastScrollY));
+            break;
+        case SERIAL_LOAD:
+            ar->Read(&g_screenShakeEndTime, sizeof(g_screenShakeEndTime));
+            ar->Read(&g_screenShakeDelayRemainingMs, sizeof(g_screenShakeDelayRemainingMs));
+            ar->Read(&g_serializedScrollReservedFirst, sizeof(g_serializedScrollReservedFirst));
+            ar->Read(&g_serializedScrollReservedSecond, sizeof(g_serializedScrollReservedSecond));
+            ar->Read(&g_lastScrollX, sizeof(g_lastScrollX));
+            ar->Read(&g_lastScrollY, sizeof(g_lastScrollY));
+            break;
+    }
+    return 1;
+}

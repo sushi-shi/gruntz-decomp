@@ -465,19 +465,10 @@ GZ_ENUM_CONST_END(SecretLevel)
 
 extern b32 g_isSecretLevel;
 
-void ScreenPos_Shake(
-    unsigned long durationMs,
-    i32 amplitudeX,
-    i32 amplitudeY,
-    i32 minDelayMs,
-    i32 maxDelayMs
-);
 CString GetColorName(i32 colorIdx, b32 upper);
 CString GetDifficultyName(i32 diffIdx, b32 upper);
 
 i32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b32 useColorKey);
-void ScreenPos_Update(CGruntzMgr* pm, CGruntzStatusBar* bar, b32 snapFlag);
-void ScreenPos_Reset();
 i32 InitLevel(i32 levelIndex);
 void ActiveWait(u32 ms);
 
