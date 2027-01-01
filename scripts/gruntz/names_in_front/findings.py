@@ -76,6 +76,34 @@ def _table(head: list[str], rows: list[list[str]]) -> list[str]:
             *("| " + " | ".join(row) + " |" for row in rows), ""]
 
 
+#: So many runs of numbers are written out; the rest is counted.
+SHOWN = 8
+
+
+def shared(found: dict[str, dict[str, search.Function]], rows: list[table.Row]) -> list[str]:
+    """The numbers that several functions have in common."""
+    lines = []
+    for leader in rows:
+        members = [row.function for row in rows
+                   if (row.unit, row.leader) == (leader.unit, leader.rva)]
+        functions = [found.get(leader.unit, {}).get(name) for name in members]
+        if leader.leader != leader.rva or len(members) < 2 or not all(functions):
+            continue
+        fit = set.intersection(*({move for first, last in function.uniform or []
+                                  for move in range(first, last + 1)} for function in functions))
+        runs = table.runs(fit - {0})
+        lines.append([leader.unit, str(len(members)),
+                      ", ".join(table.spelled_run(run) for run in runs[:SHOWN])
+                      + (f" and {len(runs) - SHOWN} runs more" if len(runs) > SHOWN else ""),
+                      " ".join(f"`{name}`" for name in members)])
+    return ["## One number for several functions", "",
+            "So many names more in front of everything make these functions of a unit exact "
+            f"together, of the numbers below {search.UNIFORM}. If names are missing in the headers of "
+            "the unit, their number is likely one of these. Runs often come again every "
+            f"{table.PERIOD}, so the first is no likelier than the others.",
+            *_table(["Unit", "Functions", "Names missing", "Which"], lines)] if lines else []
+
+
 def by_best(found: dict[str, dict[str, search.Function]], bank: dict[tuple[str, str], float],
             rows: list[table.Row]) -> list[str]:
     """The functions below 100 by their best banked score (MAX)."""
@@ -135,7 +163,7 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
              f"**The table has {len(rows)} rows and tells {table.numbers(rows)} numbers**: "
              f"{len(classes['exact'])} of the {total} functions that are below 100 without it are "
              "exact with it.", "",
-             *by_best(found, bank or {}, rows), "## Exact with a count",
+             *by_best(found, bank or {}, rows), *shared(found, rows), "## Exact with a count",
              *_table(["Unit", "Function", "Without", "More than ours", "Number"],
                      classes["exact"]),
              "## Changes, never exact",

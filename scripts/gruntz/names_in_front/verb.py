@@ -191,7 +191,7 @@ def _checked(task: tuple[str, list[table.Row], dict]) -> list[str]:
             lines_.append(f"{unit}: {name} is "
                           + (f"{today[1]} of {today[0]} now" if today else "gone"))
         elif scores[name] < table.EXACT:
-            lines_.append(f"{unit}: {scores[name]:.2f} and not exact with {told_as(row.count)}: "
+            lines_.append(f"{unit}: {scores[name]:.2f} and not exact with {told_as(told[name])}: "
                           f"{name}")
         elif without[name] >= table.EXACT:
             lines_.append(f"{unit}: not needed, exact without the row: {name}")

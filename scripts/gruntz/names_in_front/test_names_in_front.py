@@ -259,6 +259,12 @@ class Groups(unittest.TestCase):
         self.assertEqual({name: count.group for name, count in
                           table.counts([f, g, h, i])["u"].items()}, {"f": 1, "g": 1, "h": 0, "i": 1})
 
+    def test_the_findings_say_the_common_numbers(self):
+        rows, functions = self.unit(f=[(5, 20), (517, 532)], g=[(10, 15), (500, 520)], h=[(40, 50)])
+        text = "\n".join(findings.shared({"u": functions}, search.grouped(rows, functions)))
+        self.assertIn("| u | 2 | 10 to 15, 517 to 520 | `f` `g` |", text)
+        self.assertEqual(findings.shared({"u": functions}, rows), [])
+
     def test_functions_without_a_common_number_keep_their_rows(self):
         rows, functions = self.unit(f=[(5, 20)], g=[(30, 90)], h=None)
         self.assertEqual(search.grouped(rows, functions), rows)

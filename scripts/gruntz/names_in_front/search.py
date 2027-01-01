@@ -58,6 +58,8 @@ FAR = [PERIOD * number for number in range(1, WINDOWS)]
 MOVES = [sign * (1 << bit) for bit in range(13) for sign in (1, -1)]
 #: So many numbers of names in front of everything are tried for a group.
 UNIFORM = 8192
+#: At most so many compiles for it.
+UNIFORM_COMPILES = 512
 #: No function has so many names; the next one is then in another file.
 MOST_NAMES = 2000
 #: The most points of one step for one function.
@@ -107,7 +109,7 @@ class Function:
     ends: tuple[int, int] = (0, 0)
     #: How many pairs of its operands a name orders, and temporaries alone.
     orders: tuple[int, int] | None = None
-    #: The moves of every name together that make it exact, below UNIFORM.
+    #: The moves of every name together that make it exact, as far as they were tried.
     uniform: list[table.Run] | None = None
     #: The move of the names in front that the functions of the unit agree on.
     agreed: int = 0
@@ -424,21 +426,27 @@ class Search:
 
     def _uniform(self, front, functions: dict[str, Function]) -> None:
         """Step 7. A code that was not met before is compared when it has
-        retail's bytes: the names that they refer to can still be others."""
+        retail's bytes: the names that they refer to can still be others. A
+        function of which few copies fit into a compile gets fewer numbers."""
         from gruntz.names_in_front import trial
         def moved(name: str, moves) -> list[Count]:
             return [functions[name].told((n, n, n)) for n in moves]
-        size = min((front.copies[name] for name in functions), default=1)
-        tasks = [(front, {name: moved(name, range(at, min(at + size, UNIFORM)))
-                          for name in functions}) for at in range(0, UNIFORM, size)]
+        size = {name: front.copies[name] for name in functions}
+        reach = {name: min(UNIFORM, UNIFORM_COMPILES * size[name]) for name in functions}
+        rounds = [{name: range(at * size[name], min((at + 1) * size[name], reach[name]))
+                   for name in functions if at * size[name] < reach[name]}
+                  for at in range(max((-(-reach[name] // size[name]) for name in functions),
+                                      default=0))]
+        tasks = [(front, {name: moved(name, moves) for name, moves in round_.items()})
+                 for round_ in rounds]
         if functions:
-            self._say(front, tasks, UNIFORM * len(functions), "numbers in front of everything tried",
+            self._say(front, tasks, sum(reach.values()), "numbers in front of everything tried",
                       len(functions))
         codes: dict[str, dict[str, list[int]]] = {name: {} for name in functions}
-        for at, made in zip(range(0, UNIFORM, size), self._map(front, trial.digests, tasks)):
+        for round_, made in zip(rounds, self._map(front, trial.digests, tasks)):
             for name, found in made.items():
-                for number, (digest, apart) in enumerate(found):
-                    codes[name].setdefault(digest, []).append(at + number)
+                for move, (digest, apart) in zip(round_[name], found):
+                    codes[name].setdefault(digest, []).append(move)
                     functions[name].apart.setdefault(digest, apart)
         new = [(name, digest) for name, found in codes.items() for digest in found
                if digest not in functions[name].scores and not functions[name].apart[digest]]
