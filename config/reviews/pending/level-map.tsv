@@ -247,6 +247,30 @@ names	method:CMapMgr::TileIdAt	keep	tile id kept in a cell
 names	method:CMapMgr::UpdateDiagonals	keep	marks the cells where water may be crossed; body in Brickz.cpp
 names	method:CMapMgr::Load	proven	jump table: fits
 names	method:CMapMgr::Save	proven	jump table: fits
+names	enumerator:MINIMAP_BORDER_COLOR_16	keep	white in either 16-bit format, for the frame of the visible part
+names	enumerator:MINIMAP_COMBAT_BLINK_PHASE_MS	keep	half of the 100 ms blink of a fighting grunt
+names	enumerator:MINIMAP_MAX_CELL_SCALE	keep	a map cell is drawn three pixels wide at most
+names	enumerator:MINIMAP_SNAP_MARGIN_PX	keep	a click this far beside the map still counts
+names	enumerator:MINIMAP_TILE_COLOR_COUNT	keep	length of the colour table, 500 tiles
+names	field:CMiniMap::m_boundsRect	keep	the rectangle the map is fitted into
+names	field:CMiniMap::m_cellScale	keep	pixels per map cell
+names	field:CMiniMap::m_drawRect	keep	the rectangle the map covers
+names	field:CMiniMap::m_gameMgr	keep	the CGruntzMgr
+names	field:CMiniMap::m_mapMgr	keep	the CGruntzMapMgr
+names	field:CMiniMap::m_pad14	rename:m_unused	renamed: no function touches it
+names	field:CMiniMap::m_panActive	keep	the left button went down on the map
+names	field:CMiniMap::m_refreshInterval	keep	time between two repaints
+names	field:CMiniMap::m_refreshRemaining	keep	time to the next repaint
+names	field:CMiniMap::m_surface	keep	offscreen surface with one pixel per cell
+names	field:CMiniMap::m_tileColors	keep	16-bit colour per tile id
+names	field:CMiniMap::m_triggerMgr	rename:m_gruntMgr	renamed: it is a CGruntMgr and gives the grunt of a cell
+names	field:CMiniMap::m_world	keep	the CWap, as in CMapMgr
+names	method:CMiniMap::SetTileColor	keep	colour of one tile
+names	method:CMiniMap::DrawBorder	keep	our name; the jump table refuses it and gives none back that both frame functions could share
+names	method:CMiniMap::DrawBorderRaw	keep	our name; one lead only, private void DrawRect(RECT*,unsigned char*,unsigned short) fits 0xa3a20 and no form of it 0xa3b50
+names	method:CMiniMap::GetTileColor	keep	colour of a tile or black for an id outside the table
+names	method:CMiniMap::Init	proven	jump table: int CMiniMap::Init(CGruntzMgr*,unsigned long) fits 0xa32c0, where a signed second parameter does not; retyped
+names	method:CMiniMap::ScreenPointToCell	keep	our name; the jump table refuses it with int*, POINT*, CPoint* and Coord* and gives no single name back
 names	file:LevelPreview.h	keep	an empty header; remove it with its include (see the proposals)
 names	file:LevelPreview.cpp	keep	the preview state, one of the files whose states RTTI names; the class is CPreviewState
 names	global:g_previewCancelQuits@LevelPreview.cpp	keep	fits the .bss order of its unit; read by Cancel only and never written

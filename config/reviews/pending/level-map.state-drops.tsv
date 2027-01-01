@@ -1,3 +1,10 @@
 rva	unit	function	lost_max	cur	cause
 0x160080	gamelevel	?IsOnGround@CGameLevel@@QAEHPAVCDynamic@@H@Z	100.0000	99.9863	edited: calls of the tile probe in place of its macro; same bytes as before the edit, which was at 99.9863: two loads in the other order
 0x160450	gamelevel	?IsSolidAbove@CGameLevel@@QAEHPAVCDynamic@@H@Z	100.0000	99.9770	edited: one call of the tile probe in place of its macro; same bytes as before the edit, which was at 99.9770: two loads in the other order
+0xa5310	lightfxrender	?SetTileSet3Colors@CMiniMap@@AAEHXZ	99.3762	99.3135	edited: locals named for the tiles they colour, decimal tile ids, SetTileColor a member; same bytes as before the edit: operands of an or in the other order
+0xa3dc0	lightfxrender	?SetTileSet1Colors@CMiniMap@@AAEHXZ	99.3820	99.3199	edited: locals named for the tiles they colour, decimal tile ids, SetTileColor a member; same bytes as before the edit: operands of an or in the other order
+0xa67d0	lightfxrender	?SetTileSet5Colors@CMiniMap@@AAEHXZ	99.9209	99.8248	edited: locals named for the tiles they colour, decimal tile ids, SetTileColor a member; same bytes as before the edit: operands of an or in the other order
+0xa8900	lightfxrender	?SetTileSet8Colors@CMiniMap@@AAEHXZ	100.0000	99.8854	edited: locals named for the tiles they colour, decimal tile ids, SetTileColor a member; same bytes as before the edit: operands of an or in the other order
+0xa7260	lightfxrender	?SetTileSet6Colors@CMiniMap@@AAEHXZ	100.0000	99.9036	edited: locals named for the tiles they colour, decimal tile ids, SetTileColor a member; same bytes as before the edit: operands of an or in the other order
+0xa7d50	lightfxrender	?SetTileSet7Colors@CMiniMap@@AAEHXZ	100.0000	99.9125	edited: locals named for the tiles they colour, decimal tile ids, SetTileColor a member; same bytes as before the edit: operands of an or in the other order
+0xa5d90	lightfxrender	?SetTileSet4Colors@CMiniMap@@AAEHXZ	100.0000	99.9675	edited: locals named for the tiles they colour, decimal tile ids, SetTileColor a member; same bytes as before the edit: operands of an or in the other order
