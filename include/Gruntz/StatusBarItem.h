@@ -72,7 +72,7 @@ public:
     }
 
     RVA(0x001005b0, 0x8)
-    virtual void RequestRedraw() {
+    virtual void RedrawItem() {
         m_redrawFrames = SBI_REDRAW_FRAMES;
     }
 

@@ -187,7 +187,7 @@ b32 CPlayerSlot::Reset() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000daa60, 0x24)
-b32 CPlayerSlot::ClearRoundState() {
+b32 CPlayerSlot::ActivatePlayer() {
     m_active = true;
     m_ready = false;
     m_dropped = false;

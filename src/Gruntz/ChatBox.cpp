@@ -67,11 +67,11 @@ void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
         CMulti* multi = static_cast<CMulti*>(g_gameReg->GetCurrentState());
         // The temporary shares m_inputText storage. Broadcasting can modify that buffer
         // without CString copy-on-write or updating its cached length.
-        char* input = const_cast<char*>(static_cast<const char*>(m_gameText->GetInputText()));
+        char* input = const_cast<char*>(static_cast<const char*>(m_gameText->GetCurInput()));
         multi->SendChatMessage(input, true, true, NULL);
     } else {
-        if (m_gameText->GetInputText().Left(17).CompareNoCase("Enable Cheatzfile") == 0) {
-            CString args = m_gameText->GetInputText();
+        if (m_gameText->GetCurInput().Left(17).CompareNoCase("Enable Cheatzfile") == 0) {
+            CString args = m_gameText->GetCurInput();
             args = args.Right(args.GetLength() - 18);
             i32 length = args.GetLength();
             i32 split = args.Find(' ');
@@ -130,7 +130,7 @@ void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
                 }
             }
         } else {
-            g_gameReg->GetCheatMgr()->TryCheat(m_gameText->GetInputText());
+            g_gameReg->GetCheatMgr()->TryCheat(m_gameText->GetCurInput());
         }
     }
     m_gameText->EndInput();

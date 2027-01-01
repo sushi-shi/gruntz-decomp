@@ -160,7 +160,7 @@ void CGrunt::BuildStateMap() {
     REGISTER_ACT(registry, "G", &CGrunt::UsingToy);
     REGISTER_ACT(registry, "H", &CGrunt::Struck);
     REGISTER_ACT(registry, "I", &CGrunt::UsingItem);
-    REGISTER_ACT(registry, "J", &CGrunt::UpdatePickupAnimation);
+    REGISTER_ACT(registry, "J", &CGrunt::AcquireItem);
     REGISTER_ACT(registry, "K", &CGrunt::Enter);
     REGISTER_ACT(registry, "L", &CGrunt::MovingToy);
     REGISTER_ACT(registry, "M", &CGrunt::UsingBomb);
@@ -839,7 +839,13 @@ void CGrunt::Move() {
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
                                 m_defenderPx.m_x = x;
                                 m_defenderPx.m_y = y;
-                                if (!SetFinalDestination(m_defenderPx, ARRIVAL_ACTION_USE_TOOL, -1, true, 0)) {
+                                if (!SetFinalDestination(
+                                        m_defenderPx,
+                                        ARRIVAL_ACTION_USE_TOOL,
+                                        -1,
+                                        true,
+                                        0
+                                    )) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
                             }
@@ -884,7 +890,13 @@ void CGrunt::Move() {
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
                                 m_defenderPx.m_x = x;
                                 m_defenderPx.m_y = y;
-                                if (!SetFinalDestination(m_defenderPx, ARRIVAL_ACTION_USE_TOY, -1, true, 0)) {
+                                if (!SetFinalDestination(
+                                        m_defenderPx,
+                                        ARRIVAL_ACTION_USE_TOY,
+                                        -1,
+                                        true,
+                                        0
+                                    )) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
                             }
@@ -2058,7 +2070,7 @@ i32 CGrunt::SetStruck(
     if (IsNotAnimationAct("A") && IsNotAnimationAct("D")) {
         if (IsAnimationAct("I")) {
             if (m_activePickupType == PICKUP_WAND) {
-                g_gameReg->GetVoiceMgr()->StopVoice(m_object->GetObjectId());
+                g_gameReg->GetVoiceMgr()->StopGruntTalking(m_object->GetObjectId());
             }
             CancelToolAnimationEffects();
         } else if (GRUNT_IS_USING_TOY()) {
@@ -2355,11 +2367,11 @@ i32 CGrunt::FinishToobMoveAnimation() {
 }
 
 RVA(0x00065e80, 0x14a0)
-b32 CGrunt::BeginPickupAnimation(
-    PickupType type,
+b32 CGrunt::SetAcquireItem(
+    GZ_ENUM_PARAM(PickupType, i32) type,
     b32 forced,
     i32 helpMessageId,
-    i32 pickupParam,
+    unsigned long pickupParam,
     b32 countStats
 ) {
     if (m_powerupType == GRUNT_CONVERSION || m_powerupType == GRUNT_DEATHTOUCH) {
@@ -2402,15 +2414,24 @@ b32 CGrunt::BeginPickupAnimation(
         if (type >= PICKUP_EQUIPPABLE_FIRST && type <= PICKUP_EQUIPPABLE_LAST
             && type != PICKUP_WARPSTONE) {
             g_gameReg->GetStatsMgr()->m_toolzCollected++;
-            g_gameReg->GetStatsMgr()->RecordToolPickup(m_playerIndex, type);
+            g_gameReg->GetStatsMgr()->RecordToolPickup(
+                m_playerIndex,
+                static_cast<PickupType>(type)
+            );
         } else if (type >= PICKUP_TOYZ_FIRST && type <= PICKUP_TOYZ_LAST) {
             g_gameReg->GetStatsMgr()->m_toyzCollected++;
-            g_gameReg->GetStatsMgr()->RecordToyPickup(m_playerIndex, type);
+            g_gameReg->GetStatsMgr()->RecordToyPickup(m_playerIndex, static_cast<PickupType>(type));
         } else if (type >= PICKUP_TIMEDPOWERUP_FIRST && type <= PICKUP_TIMEDPOWERUP_LAST) {
             g_gameReg->GetStatsMgr()->m_powerupzCollected++;
-            g_gameReg->GetStatsMgr()->RecordTimedPowerupPickup(m_playerIndex, type);
+            g_gameReg->GetStatsMgr()->RecordTimedPowerupPickup(
+                m_playerIndex,
+                static_cast<PickupType>(type)
+            );
         } else if (type >= PICKUP_CURSEZ_FIRST && type <= PICKUP_CURSEZ_LAST) {
-            g_gameReg->GetStatsMgr()->RecordCursePickup(m_playerIndex, type);
+            g_gameReg->GetStatsMgr()->RecordCursePickup(
+                m_playerIndex,
+                static_cast<PickupType>(type)
+            );
         }
     }
 
@@ -2749,7 +2770,7 @@ b32 CGrunt::BeginPickupAnimation(
         }
     }
     m_busy = true;
-    m_pendingPickupType = type;
+    m_pendingPickupType = static_cast<PickupType>(type);
     m_helpMessageId = helpMessageId;
     HideHealthSprite();
     HideStaminaSprite();
@@ -2762,7 +2783,7 @@ b32 CGrunt::BeginPickupAnimation(
 }
 
 RVA(0x00067850, 0x214)
-b32 CGrunt::UpdatePickupAnimation() {
+b32 CGrunt::AcquireItem() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (!m_wwdObject->GetAnimationCursor().IsComplete() && m_pendingPickupType != PICKUP_NONE) {
         return false;
@@ -2781,15 +2802,15 @@ b32 CGrunt::UpdatePickupAnimation() {
         return false;
     }
     if (mode >= PICKUP_POWERUPZ_FIRST) {
-        return ApplyPickupAndClearPending(mode);
+        return AcquireTool(mode);
     }
     if (mode >= PICKUP_BRICKZ_FIRST) {
         return ApplyPendingBrick();
     }
     if (mode >= PICKUP_TOYZ_FIRST) {
-        return SetCarriedToy(mode);
+        return AcquireToy(mode);
     }
-    return ApplyPickupAndClearPending(mode);
+    return AcquireTool(mode);
 }
 
 RVA(0x00067b00, 0x92)
@@ -3143,7 +3164,7 @@ i32 CGrunt::SetFreeze() {
     if (IsNotAnimationAct("A") && IsNotAnimationAct("D")) {
         if (IsAnimationAct("I")) {
             if (m_activePickupType == PICKUP_WAND) {
-                g_gameReg->GetVoiceMgr()->StopVoice(m_object->GetObjectId());
+                g_gameReg->GetVoiceMgr()->StopGruntTalking(m_object->GetObjectId());
             }
             CancelToolAnimationEffects();
             if (m_activePickupType == PICKUP_BOMB) {
@@ -3381,7 +3402,7 @@ b32 CGrunt::FinishActiveAction() {
     if (IsNotAnimationAct("A") && IsNotAnimationAct("D")) {
         if (IsAnimationAct("I")) {
             if (m_activePickupType == PICKUP_WAND) {
-                g_gameReg->GetVoiceMgr()->StopVoice(m_object->GetObjectId());
+                g_gameReg->GetVoiceMgr()->StopGruntTalking(m_object->GetObjectId());
             }
             CancelToolAnimationEffects();
             return true;

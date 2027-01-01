@@ -128,7 +128,7 @@ private:
 public:
     b32 IsAnyVoicePlaying();
     b32 IsVoicePlaying(i32 slotIndex);
-    void StopVoice(i32 sourceObjectId);
+    void StopGruntTalking(i32 sourceObjectId);
     void StopAll();
     void Reset();
     b32 IsVoiceEnabled();

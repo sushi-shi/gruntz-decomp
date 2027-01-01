@@ -158,8 +158,10 @@ public:
 
     virtual void DisplayChatMessages(HDC dc);
 
-    virtual void UpdateGameplayInput();
+protected:
+    virtual void UpdateUserInput();
 
+public:
     virtual void UpdateWorldFrame();
     virtual i32 UpdateLogic();
 
@@ -321,8 +323,8 @@ protected:
 
     i32 LoadGruntzAnis(CMulti* multiplayerSession);
 
-public:
-    b32 EnterMode(GameStateId previousState);
+private:
+    b32 ReEnterPlay(GZ_ENUM_PARAM(GameStateId, i32) previousState);
 
 protected:
     b32 StartGame();

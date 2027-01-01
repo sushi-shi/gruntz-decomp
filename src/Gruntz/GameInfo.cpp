@@ -14,7 +14,7 @@
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00118040, 0xb6)
-i32 CGameInfo::SetNames(char* name, char* location, i32 unused) {
+i32 CUser::Init(const char* name, const char* location, unsigned long unused) {
     if (name == NULL) {
         return 0;
     }
@@ -48,12 +48,12 @@ fail:
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00118130, 0x44)
-i32 CGameInfo::CopyBody(char* body) {
+i32 CUser::CopyBody(char* body) {
     if (body != NULL) {
-        i32 nameLength = strlen(body + offsetof(CGameInfoBody, m_name));
+        i32 nameLength = strlen(body + offsetof(CUserBody, m_name));
         if (nameLength > 0 && nameLength < 16) {
             memcpy(&m_body, body, sizeof(m_body));
-            HasSupportedVersion();
+            Validate();
             return 1;
         }
     }
@@ -63,21 +63,21 @@ i32 CGameInfo::CopyBody(char* body) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001181a0, 0x14)
-void CGameInfo::ClearTime() {
+void CUser::Reset() {
     memset(&m_body.m_time, 0, sizeof(m_body.m_time));
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001181d0, 0x70)
-i32 CGameInfo::UpdateBestScore(i32 score, i32 timeMs, i32 gameType) {
+i32 CUser::AddScore(i32 score, i32 timeMs, i32 gameType) {
     if (score == 0) {
         return 0;
     }
     if (timeMs == 0) {
         return 0;
     }
-    CGameInfoTime* best = &m_body.m_time;
+    CUserScore* best = &m_body.m_time;
     if (best == NULL) {
         return 0;
     }
@@ -97,11 +97,11 @@ i32 CGameInfo::UpdateBestScore(i32 score, i32 timeMs, i32 gameType) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00118260, 0x63)
-i32 CGameInfo::CopyIfLarger(CGameInfoTime* src, i32 type) {
+i32 CUser::CopyIfLarger(CUserScore* src, i32 type) {
     if (src == NULL) {
         return 0;
     }
-    CGameInfoTime* best = &m_body.m_time;
+    CUserScore* best = &m_body.m_time;
     if (best == NULL) {
         return 0;
     }
@@ -122,17 +122,17 @@ DATA(0x0024ecf8)
 char g_infoMaster[0x2000] = {0};
 
 RVA(0x001182f0, 0xc)
-i32 CGameInfo::HasSupportedVersion() {
+i32 CUser::Validate() {
     return m_body.m_version == 1;
 }
 
 RVA(0x00118310, 0xc)
-i32 ValidateGameTime(CGameInfoTime* t) {
+i32 ValidateGameTime(CUserScore* t) {
     return t != NULL;
 }
 
 RVA(0x00118330, 0x57)
-i32 BuildGameDate(CGameInfoTime* out) {
+i32 BuildGameDate(CUserScore* out) {
     if (out == NULL) {
         return 0;
     }
@@ -149,7 +149,7 @@ i32 BuildGameDate(CGameInfoTime* out) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001183b0, 0x211)
-i32 CGameInfo::FormatGameInfoString() {
+i32 CUser::FormatGameInfoString() {
     char* name = m_body.m_name;
     if (name == NULL) {
         return 0;
@@ -157,7 +157,7 @@ i32 CGameInfo::FormatGameInfoString() {
     if (strlen(name) == 0) {
         return 0;
     }
-    if (!HasSupportedVersion()) {
+    if (!Validate()) {
         return 0;
     }
 
@@ -172,7 +172,7 @@ i32 CGameInfo::FormatGameInfoString() {
     );
     strcat(g_infoMaster, g_infoScratch);
 
-    CGameInfoTime* t = &m_body.m_time;
+    CUserScore* t = &m_body.m_time;
     if (t == NULL) {
         return 0;
     }

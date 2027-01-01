@@ -166,7 +166,7 @@ public:
     i32 GetPossibleCoinzArea();
     i32 GetDeathzArea();
     i32 SumGruntzExitedForCurrentArea();
-    i32 SumElapsedTimeForCurrentArea();
+    i32 GetCompletionTimeArea();
     b32 GotWarpLetter(i32 letterIndex);
     void UpdateLevelStats(i32 levelNumber, b32 writeAvailableCounts);
     b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);

@@ -92,10 +92,9 @@ public:
 
 private:
     virtual void TermLevel() OVERRIDE;
+    virtual void UpdateUserInput() OVERRIDE;
 
 public:
-    virtual void UpdateGameplayInput() OVERRIDE;
-
     CGruntzMgr* Mgr() {
         return m_mgr;
     }

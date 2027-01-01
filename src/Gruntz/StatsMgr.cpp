@@ -367,7 +367,7 @@ i32 CStatsMgr::SumGruntzExitedForCurrentArea() {
 }
 
 RVA(0x000fd2e0, 0x37)
-i32 CStatsMgr::SumElapsedTimeForCurrentArea() {
+i32 CStatsMgr::GetCompletionTimeArea() {
     i32 sum = 0;
     i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);
     for (i32 i = areaFirstIndex; i < areaFirstIndex + QUESTLEVEL_PER_AREA; i++) {

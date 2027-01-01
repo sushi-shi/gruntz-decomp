@@ -604,7 +604,7 @@ b32 CVoiceMgr::IsVoicePlaying(i32 slotIndex) {
 }
 
 RVA(0x0011c730, 0x5c)
-void CVoiceMgr::StopVoice(i32 sourceObjectId) {
+void CVoiceMgr::StopGruntTalking(i32 sourceObjectId) {
     i32 firstSourceObjectId = m_voiceSprites[0]->GetSourceObjectId();
     i32 secondSourceObjectId = m_voiceSprites[1]->GetSourceObjectId();
     if (firstSourceObjectId == sourceObjectId) {

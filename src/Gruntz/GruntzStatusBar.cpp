@@ -307,7 +307,7 @@ b32 CGruntzStatusBar::Draw() {
         CStatusBarItem* item =
             static_cast<CStatusBarItem*>(m_tabLists[IDX(TAB_DIALOG)].GetNext(pos));
         if (item) {
-            item->RequestRedraw();
+            item->RedrawItem();
             item->Draw();
         }
     }
@@ -951,7 +951,7 @@ b32 CGruntzStatusBar::AddAllItems() {
             multiplayerTabButton->SetFrame(stateFrames->GetAt(IDX(MENUITEM_DISABLED)));
         }
         multiplayerTabButton->SetEnabled(false);
-        multiplayerTabButton->RequestRedraw();
+        multiplayerTabButton->RedrawItem();
     }
 
     CSBI_MenuItem* gameTabButton;
@@ -1090,7 +1090,7 @@ b32 CGruntzStatusBar::Redraw() {
         CStatusBarItem* item =
             static_cast<CStatusBarItem*>(m_tabLists[IDX(TAB_CONTROLS)].GetNext(pos));
         if (item) {
-            item->RequestRedraw();
+            item->RedrawItem();
         }
     }
 
@@ -1099,7 +1099,7 @@ b32 CGruntzStatusBar::Redraw() {
     while (pos) {
         CStatusBarItem* item = static_cast<CStatusBarItem*>(tab.GetNext(pos));
         if (item) {
-            item->RequestRedraw();
+            item->RedrawItem();
         }
     }
 
@@ -1539,7 +1539,7 @@ void CGruntzStatusBar::Pause(b32 show) {
             IDX(MENUITEM_NORMAL)
         );
         Redraw();
-        m_gameResumePauseButton->RequestRedraw();
+        m_gameResumePauseButton->RedrawItem();
     }
     m_gameplayControlsDisabled = true;
 }
@@ -1552,7 +1552,7 @@ void CGruntzStatusBar::UnPause() {
             IDX(MENUITEM_NORMAL)
         );
         Redraw();
-        m_gameResumePauseButton->RequestRedraw();
+        m_gameResumePauseButton->RedrawItem();
     }
     m_gameplayControlsDisabled = false;
 }
@@ -2390,11 +2390,11 @@ void CGruntzStatusBar::UpdateWell() {
     }
     if (changed) {
         if (m_gruntWellGoo && m_gruntWellBackground) {
-            m_gruntWellBackground->RequestRedraw();
+            m_gruntWellBackground->RedrawItem();
             i32 fill = m_gruntWellLevel;
             CSBI_WellGoo* wellGoo = m_gruntWellGoo;
             wellGoo->m_fillPercent = fill;
-            wellGoo->RequestRedraw();
+            wellGoo->RedrawItem();
         }
     }
 }
@@ -2838,13 +2838,13 @@ void CGruntzStatusBar::ResetResourceChip(i32 category, i32 row) {
 RVA(0x00106a00, 0xbf)
 void CGruntzStatusBar::RefreshResourceImages() {
     if (m_resourceMainBackground) {
-        m_resourceMainBackground->RequestRedraw();
+        m_resourceMainBackground->RedrawItem();
     }
     if (m_resourceUpperBackground) {
-        m_resourceUpperBackground->RequestRedraw();
+        m_resourceUpperBackground->RedrawItem();
     }
     if (m_resourceWindowBackground) {
-        m_resourceWindowBackground->RequestRedraw();
+        m_resourceWindowBackground->RedrawItem();
     }
     if (m_nextItemImage && m_nextItem != PICKUP_NONE) {
         m_nextItemImage->SetFrameIndex(IDX(m_nextItem));
@@ -2869,7 +2869,7 @@ void CGruntzStatusBar::RefreshResourceImages() {
     }
 
     if (m_resourceMachineFramework) {
-        m_resourceMachineFramework->RequestRedraw();
+        m_resourceMachineFramework->RedrawItem();
     }
     if (m_fallingItemImage) {
         m_fallingItemImage->SetFrameIndex(IDX(m_fallingItem));

@@ -182,7 +182,7 @@ public:
     b32 AddChatText(const char* msg);
     b32 AddChatStateText(char* itemName, b32 on);
 
-    b32 IsMoviePathValid();
+    b32 ExistFecMoviez();
     void ReportWorldStatus(WorldInitReportTag tag);
     b32 ToggleMonolithOverlay();
     b32 DoDevHeadsCheat();
@@ -338,7 +338,7 @@ public:
 
     void SetTimes(unsigned long now, unsigned long delta, unsigned long abs);
     void ClearCheats();
-    b32 UpdateGameplayInput();
+    b32 UpdatePlayerControls();
     void SetSound(b32 enabled);
     b32 RestoreVideoResolution();
     b32 OnPaint();

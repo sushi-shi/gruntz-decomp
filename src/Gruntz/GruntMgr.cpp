@@ -512,7 +512,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
 
     switch (tag) {
         case TILEKIND_TIME_SWITCH:
-            sw = play->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_TIME_SWITCH
             );
@@ -556,7 +556,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             return true;
 
         case TILEKIND_SECRET_SWITCH:
-            sw = play->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_SECRET_SWITCH
             );
@@ -608,7 +608,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
         case TILEKIND_SWITCH_A:
         case TILEKIND_SWITCH_B:
         case TILEKIND_SWITCH_C:
-            sw = play->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
@@ -648,7 +648,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             return true;
 
         case TILEKIND_MULTI_SWITCH:
-            sw = play->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_MULTI_SWITCH
             );
@@ -690,7 +690,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             return true;
 
         case TILEKIND_EXCLUSIVE_SWITCH:
-            sw = play->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_EXCLUSIVE_SWITCH
             );
@@ -736,7 +736,13 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 return true;
             }
             g->SetBusy(true);
-            g->SetFinalDestination(Coord(px.m_x, px.m_y - TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->SetFinalDestination(
+                Coord(px.m_x, px.m_y - TILE_SIZE_PX),
+                ARRIVAL_ACTION_NONE,
+                -1,
+                1,
+                0
+            );
             return true;
 
         case TILEKIND_ARROW_RIGHT_A:
@@ -745,7 +751,13 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 return true;
             }
             g->SetBusy(true);
-            g->SetFinalDestination(Coord(px.m_x + TILE_SIZE_PX, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->SetFinalDestination(
+                Coord(px.m_x + TILE_SIZE_PX, px.m_y),
+                ARRIVAL_ACTION_NONE,
+                -1,
+                1,
+                0
+            );
             return true;
 
         case TILEKIND_ARROW_DOWN_A:
@@ -754,7 +766,13 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 return true;
             }
             g->SetBusy(true);
-            g->SetFinalDestination(Coord(px.m_x, px.m_y + TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->SetFinalDestination(
+                Coord(px.m_x, px.m_y + TILE_SIZE_PX),
+                ARRIVAL_ACTION_NONE,
+                -1,
+                1,
+                0
+            );
             return true;
 
         case TILEKIND_ARROW_LEFT_A:
@@ -763,7 +781,13 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 return true;
             }
             g->SetBusy(true);
-            g->SetFinalDestination(Coord(px.m_x - TILE_SIZE_PX, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->SetFinalDestination(
+                Coord(px.m_x - TILE_SIZE_PX, px.m_y),
+                ARRIVAL_ACTION_NONE,
+                -1,
+                1,
+                0
+            );
             return true;
 
         case TILEKIND_ARROW_CURRENT:
@@ -807,7 +831,13 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                         );
                         return true;
                     default:
-                        g->SetFinalDestination(Coord(px.m_x, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->SetFinalDestination(
+                            Coord(px.m_x, px.m_y),
+                            ARRIVAL_ACTION_NONE,
+                            -1,
+                            1,
+                            0
+                        );
                         return true;
                 }
             }
@@ -859,7 +889,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 || g->GetPlayerIndex() != g_curPlayer) {
                 return false;
             }
-            sw = play->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_CHECKPOINT_SWITCH
             );
@@ -920,7 +950,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
     TileCollisionKind kind = view->GetTileAttribute(px.m_x, px.m_y);
     switch (kind) {
         case TILEKIND_TIME_SWITCH_UP: {
-            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_TIME_SWITCH
             );
@@ -938,7 +968,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
             return true;
         }
         case TILEKIND_SWITCH_A_UP: {
-            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
@@ -956,7 +986,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
             return true;
         }
         case TILEKIND_SWITCH_B_UP: {
-            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
@@ -1000,11 +1030,12 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
             return true;
         }
         case TILEKIND_MULTI_SWITCH_UP: {
-            CTileMultiTriggerSwitchLogic* obj =
-                static_cast<CTileMultiTriggerSwitchLogic*>(play->GetTileTriggers()->FindSwitchLogic(
+            CTileMultiTriggerSwitchLogic* obj = static_cast<CTileMultiTriggerSwitchLogic*>(
+                play->GetTileTriggers()->GetTriggerSwitchFromID(
                     CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                     TRIGID_MULTI_SWITCH
-                ));
+                )
+            );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
@@ -1057,7 +1088,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
                 return false;
             }
             CCheckpointTriggerSwitchLogic* obj = static_cast<CCheckpointTriggerSwitchLogic*>(
-                play->GetTileTriggers()->FindSwitchLogic(
+                play->GetTileTriggers()->GetTriggerSwitchFromID(
                     CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                     TRIGID_CHECKPOINT_SWITCH
                 )
@@ -1206,16 +1237,16 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
                 }
                 return UNIT_ACTION_REFUSED;
             case PICKUP_BOOMERANG:
-                return grunt->BeginAttack(bx, by) != false;
+                return grunt->ThrowProjectile(bx, by) != false;
             case PICKUP_GUNHAT:
             case PICKUP_NERFGUN:
             case PICKUP_ROCK:
-                return grunt->BeginAttack(bx, by) != false;
+                return grunt->ThrowProjectile(bx, by) != false;
             case PICKUP_TIMEBOMB:
-                return grunt->BeginAttack(bx, by) != false;
+                return grunt->ThrowProjectile(bx, by) != false;
             case PICKUP_WELDER:
             case PICKUP_WINGZ:
-                return grunt->BeginAttack(bx, by) != false;
+                return grunt->ThrowProjectile(bx, by) != false;
             case PICKUP_WARPSTONE: {
                 if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
                     return UNIT_ACTION_REFUSED;
@@ -1310,7 +1341,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
             grunt->m_inCombat = false;
             grunt->SetIdle(true, false, false);
         }
-        grunt->SetCarriedToy(PICKUP_NONE);
+        grunt->AcquireToy(PICKUP_NONE);
         return UNIT_ACTION_DONE;
     }
 
@@ -1342,7 +1373,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
 
     CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
     if (hit->GiveItem(grunt->GetCarriedToyType(), 1, scrollSpell, 0) != false) {
-        grunt->SetCarriedToy(PICKUP_NONE);
+        grunt->AcquireToy(PICKUP_NONE);
 
         if (hit->GetPlayerIndex() != playerIndex) {
             grunt->PlayVoiceInView(0x38e);
@@ -1382,7 +1413,7 @@ b32 CGruntMgr::MoveUnitTo(
 }
 
 RVA(0x0006ea00, 0x125)
-void CGruntMgr::CheckExit(i32 x, i32 y, RECT* tileExtents) {
+void CGruntMgr::CheckExitLevel(i32 x, i32 y, const RECT* tileExtents) {
     i32 playerIndex;
     i32 unitIndex;
     CGrunt* grunt = FindGruntInArea(x, y, tileExtents, &playerIndex, &unitIndex, NULL);
@@ -1890,10 +1921,10 @@ RVA(0x00075c60, 0x1ba)
 CGrunt* CGruntMgr::FindGruntInArea(
     i32 worldX,
     i32 worldY,
-    RECT* tileExtents,
+    const RECT* tileExtents,
     i32* outPlayerIndex,
     i32* outUnitIndex,
-    RECT* collisionBounds
+    const RECT* collisionBounds
 ) {
     i32 tcol = worldX >> TILE_SHIFT_PX;
     i32 trow = worldY >> TILE_SHIFT_PX;
@@ -1987,7 +2018,7 @@ i32 CGruntMgr::GruntUsingItem(
 
             if (cellType == TILEKIND_COVERED_POWERUP) {
                 CCoveredPowerupLogic* found =
-                    static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->FindLogic(
+                    static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->GetTriggerFromID(
                         CellKey(tileX, tileY),
                         TRIGID_COVERED_POWERUP
                     ));
@@ -2036,7 +2067,7 @@ i32 CGruntMgr::GruntUsingItem(
 
             if (cellType == TILEKIND_GAUNTLET_ROCK_A || cellType == TILEKIND_GAUNTLET_ROCK_B) {
                 CCoveredPowerupLogic* found =
-                    static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->FindLogic(
+                    static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->GetTriggerFromID(
                         CellKey(tileX, tileY),
                         TRIGID_COVERED_POWERUP
                     ));
@@ -3848,7 +3879,7 @@ b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killer
             }
 
             CCoveredPowerupLogic* lo = static_cast<CCoveredPowerupLogic*>(
-                play->GetTileTriggers()->FindLogic(CellKey(tx, ty), TRIGID_COVERED_POWERUP)
+                play->GetTileTriggers()->GetTriggerFromID(CellKey(tx, ty), TRIGID_COVERED_POWERUP)
             );
             if (lo != NULL) {
                 lo->Destroy(type);

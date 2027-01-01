@@ -75,7 +75,7 @@ inline void CGrunt::ApplyPendingPickup() {
         return;
     }
     if (mode >= PICKUP_TOYZ_FIRST) {
-        SetCarriedToy(mode);
+        AcquireToy(mode);
         return;
     }
     GiveItem(mode, 1, 0, 1);
@@ -116,7 +116,7 @@ inline bool CGrunt::SettleActiveKnockback() {
 
 #define RESTORE_TOOL_AFTER_TOY_USE(defer)                                                          \
     if (m_activePickupType == PICKUP_SCROLL) {                                                     \
-        g_gameReg->GetVoiceMgr()->StopVoice(m_object->GetObjectId());                              \
+        g_gameReg->GetVoiceMgr()->StopGruntTalking(m_object->GetObjectId());                       \
     }                                                                                              \
     GiveItem(m_savedToolType, 1, 0, defer);                                                        \
     {                                                                                              \

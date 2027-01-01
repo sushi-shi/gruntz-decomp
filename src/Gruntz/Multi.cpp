@@ -507,7 +507,7 @@ b32 CMulti::OnUpdate() {
     if (m_multiMgr->AdvanceFrame() && m_pollAbort == false) {
         tickAdvanced = true;
     }
-    UpdateGameplayInput();
+    UpdateUserInput();
     CWorldMgr* level = m_world->GetLevel();
     if (level->m_mainPlane != NULL) {
         level->m_mainPlane->ActivateVisibleObjects();
@@ -3012,7 +3012,7 @@ b32 CMulti::OnChar(i32 charCode, long keyData) {
     if (m_chatBox && m_chatBox->IsInputActive()) {
         if (m_gameStarted) {
             if (m_mgr->GetChatMgr()->OnChar(charCode, keyData)) {
-                CString line = m_mgr->GetChatMgr()->GetInputText();
+                CString line = m_mgr->GetChatMgr()->GetCurInput();
                 i32 n = line.GetLength();
                 if (n > 9) {
                     CString text = line.Right(n - 9);
@@ -3029,8 +3029,8 @@ b32 CMulti::OnChar(i32 charCode, long keyData) {
 }
 
 RVA(0x000bd3c0, 0x9)
-void CMulti::UpdateGameplayInput() {
-    m_mgr->UpdateGameplayInput();
+void CMulti::UpdateUserInput() {
+    m_mgr->UpdatePlayerControls();
 }
 
 RVA(0x000bd3e0, 0x34)

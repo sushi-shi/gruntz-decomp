@@ -3271,7 +3271,7 @@ CString CGruntzMgr::GetDvdMoviePath(i32 movieId) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000901d0, 0x16)
-b32 CGruntzMgr::IsMoviePathValid() {
+b32 CGruntzMgr::ExistFecMoviez() {
     return ExistFile(m_strMoviePath) != false;
 }
 
@@ -4043,7 +4043,7 @@ b32 CGruntzMgr::SetAssetRoot(char* path) {
 }
 
 RVA(0x000920b0, 0x1c)
-b32 CGruntzMgr::UpdateGameplayInput() {
+b32 CGruntzMgr::UpdatePlayerControls() {
     g_inputMgr->PollAll();
     g_gameplayInput->Update();
     return true;

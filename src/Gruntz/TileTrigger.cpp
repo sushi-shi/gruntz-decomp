@@ -329,7 +329,7 @@ i32 CCheckpointTrigger::Unset() {
             return 0;
         }
         CTileTriggerSwitchLogic* checkpointSwitch =
-            play->GetTileTriggers()->FindSwitchLogic(key, TRIGID_CHECKPOINT_SWITCH);
+            play->GetTileTriggers()->GetTriggerSwitchFromID(key, TRIGID_CHECKPOINT_SWITCH);
         if (checkpointSwitch == NULL) {
             g_gameReg->ReportError(
                 IDX(TRIGERR_LOOKUP_MISS),
@@ -362,7 +362,7 @@ i32 CCheckpointTrigger::Unset() {
     PlaySound("GAME_FLAGRISE");
     g_gameReg->DoCheckpointDialog();
 
-    CTileTriggerSwitchLogic* pickedSwitch = play->GetTileTriggers()->FindSwitchLogic(
+    CTileTriggerSwitchLogic* pickedSwitch = play->GetTileTriggers()->GetTriggerSwitchFromID(
         m_switchKeys[g_gameReg->GetRandomNumber(0, m_switchCount - 1)],
         TRIGID_CHECKPOINT_SWITCH
     );

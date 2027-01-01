@@ -394,7 +394,8 @@ i32 CTriggerMgr::RemoveTrigger(CTileTriggerLogic* logic) {
 }
 
 RVA(0x00116ee0, 0x2f)
-CTileTriggerSwitchLogic* CTriggerMgr::FindSwitchLogic(i32 cellKey, TrigLogicId logicType) {
+CTileTriggerSwitchLogic*
+CTriggerMgr::GetTriggerSwitchFromID(i32 cellKey, GZ_ENUM_PARAM(TrigLogicId, i32) logicType) {
     POSITION pos = m_switchLogics.GetHeadPosition();
     while (pos != NULL) {
         CTileTriggerSwitchLogic* logic =
@@ -409,7 +410,8 @@ CTileTriggerSwitchLogic* CTriggerMgr::FindSwitchLogic(i32 cellKey, TrigLogicId l
 }
 
 RVA(0x00116f20, 0x51)
-CTileTriggerLogic* CTriggerMgr::FindLogic(i32 cellKey, TrigLogicId logicType) {
+CTileTriggerLogic*
+CTriggerMgr::GetTriggerFromID(i32 cellKey, GZ_ENUM_PARAM(TrigLogicId, i32) logicType) {
     POSITION pos = m_idleLogics.GetHeadPosition();
     while (pos != NULL) {
         CTileTriggerLogic* elem = static_cast<CTileTriggerLogic*>(m_idleLogics.GetNext(pos));
@@ -502,7 +504,7 @@ i32 CTriggerMgr::StartTimedTrigger(CTileTriggerLogic* logic) {
 }
 
 RVA(0x001171d0, 0x20)
-CBrickzLogic* CTriggerMgr::FindBrickStackByCellKey(i32 cellKey) {
+CBrickzLogic* CTriggerMgr::GetBrickzFromID(i32 cellKey) {
     POSITION pos = m_brickStacks.GetHeadPosition();
     while (pos != NULL) {
         CBrickzLogic* data = static_cast<CBrickzLogic*>(m_brickStacks.GetNext(pos));
@@ -880,8 +882,9 @@ CGiantRockLogic* CTriggerMgr::GetGiantRock(i32 tileX, i32 tileY) {
     for (i32 scanX = tileX - 1; scanX < tileX + 2; scanX++) {
         for (i32 scanY = tileY - 1; scanY < tileY + 2; scanY++) {
 
-            CGiantRockLogic* logic =
-                static_cast<CGiantRockLogic*>(FindLogic(CellKey(scanX, scanY), TRIGID_GIANT_ROCK));
+            CGiantRockLogic* logic = static_cast<CGiantRockLogic*>(
+                GetTriggerFromID(CellKey(scanX, scanY), TRIGID_GIANT_ROCK)
+            );
             if (logic != NULL) {
                 return logic;
             }
@@ -906,7 +909,7 @@ i32 CTriggerMgr::RevealTileContents(i32 tileX, i32 tileY, i32 playerSlot) {
         return 1;
     }
 
-    if (FindLogic(CellKey(tileX, tileY), TRIGID_COVERED_POWERUP) != NULL) {
+    if (GetTriggerFromID(CellKey(tileX, tileY), TRIGID_COVERED_POWERUP) != NULL) {
         return 1;
     }
     CGiantRockLogic* found = GetGiantRock(tileX, tileY);

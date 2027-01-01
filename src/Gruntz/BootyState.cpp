@@ -1037,7 +1037,7 @@ RVA(0x0001af70, 0x3e0)
 void CBootyState::FormatStatValue(CString* text, BootyStatRow row) {
     switch (row) {
         case BOOTYSTAT_TIME: {
-            u32 seconds = STAT(SumElapsedTimeForCurrentArea, m_elapsedTimeMs) / MILLIS_PER_SECOND;
+            u32 seconds = STAT(GetCompletionTimeArea, m_elapsedTimeMs) / MILLIS_PER_SECOND;
             text->Format("%d:%2.2d", seconds / 60, seconds % 60);
             return;
         }

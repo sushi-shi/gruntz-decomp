@@ -38,7 +38,7 @@ public:
     b32 OnChar(i32 charCode, long keyData);
 
     RVA(0x00020ef0, 0x20)
-    CString GetInputText() {
+    CString GetCurInput() {
         return m_inputText;
     }
     void EndInput();

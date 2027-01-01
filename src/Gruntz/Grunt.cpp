@@ -1393,7 +1393,7 @@ b32 CGrunt::Init(
     m_savedColorIndex = -1;
     m_lowStaminaCued = false;
     m_battlezTargetPlayerIndex = -1;
-    SetCarriedToy(static_cast<PickupType>(carriedToyType));
+    AcquireToy(static_cast<PickupType>(carriedToyType));
     GiveItem(typeKind, true, IDX(SPELL_RANDOM), false);
     if (span != NULL) {
         SET_RECT_XY_EXTENTS(
@@ -2134,7 +2134,7 @@ b32 CGrunt::SetToobWaterMode(b32 isWater) {
 }
 
 RVA(0x00050ca0, 0x2b)
-b32 CGrunt::ApplyPickupAndClearPending(PickupType pickupType) {
+b32 CGrunt::AcquireTool(GZ_ENUM_PARAM(PickupType, i32) pickupType) {
 
     i32 applied = GiveItem(pickupType, false, IDX(SPELL_RANDOM), false);
     m_pendingPickupType = PICKUP_INVALID;
@@ -2143,8 +2143,8 @@ b32 CGrunt::ApplyPickupAndClearPending(PickupType pickupType) {
 }
 
 RVA(0x00050ce0, 0x3c4)
-b32 CGrunt::SetCarriedToy(PickupType toyType) {
-    m_carriedToyType = toyType;
+b32 CGrunt::AcquireToy(GZ_ENUM_PARAM(PickupType, i32) toyType) {
+    m_carriedToyType = static_cast<PickupType>(toyType);
     m_pendingPickupType = PICKUP_INVALID;
 
     CString name;
@@ -2743,7 +2743,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
     if (GetAnimationActName() != "A" && GetAnimationActName() != "D") {
         if (GetAnimationActName() == "I") {
             if (m_activePickupType == PICKUP_WAND) {
-                g_gameReg->GetVoiceMgr()->StopVoice(m_object->GetObjectId());
+                g_gameReg->GetVoiceMgr()->StopGruntTalking(m_object->GetObjectId());
             }
             CancelToolAnimationEffects();
             if (m_activePickupType == PICKUP_BOMB) {
@@ -3821,7 +3821,7 @@ b32 CGrunt::FindDetour() {
 }
 
 RVA(0x000588f0, 0x1ea)
-void CGrunt::PlaySelectionVoice(b32 isOwnedByLocalPlayer) {
+void CGrunt::OnClicked(b32 isOwnedByLocalPlayer) {
     m_selectionClickResetTimer.Start(4000);
     i32 clickCount = ++m_selectionClickCount;
 

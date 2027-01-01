@@ -192,7 +192,7 @@ public:
 
     b32 MoveUnitTo(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY, i32 arrivalAction);
 
-    void CheckExit(i32 x, i32 y, RECT* tileExtents);
+    void CheckExitLevel(i32 x, i32 y, const RECT* tileExtents);
 
     CGrunt* FindGruntAtPoint(
         i32 worldX,
@@ -205,10 +205,10 @@ public:
     CGrunt* FindGruntInArea(
         i32 worldX,
         i32 worldY,
-        RECT* tileExtents,
+        const RECT* tileExtents,
         i32* outPlayerIndex,
         i32* outUnitIndex,
-        RECT* collisionBounds
+        const RECT* collisionBounds
     );
 
     void MoveSelectedGruntzToLocation(b32 isLocalCommand, i32 targetX, i32 targetY);

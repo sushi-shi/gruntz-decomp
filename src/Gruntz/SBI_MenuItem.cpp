@@ -124,7 +124,7 @@ b32 CSBI_MenuItem::SetState(SbiMenuItemState state, b32 playHighlightSound) {
     }
     SetFrame(m_stateFrames->GetAt(IDX(state)));
     m_state = state;
-    RequestRedraw();
+    RedrawItem();
     return true;
 }
 

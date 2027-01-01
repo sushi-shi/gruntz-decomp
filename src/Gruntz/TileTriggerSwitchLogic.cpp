@@ -497,7 +497,7 @@ b32 CTileMultiTriggerSwitchLogic::IsEverySwitchDown() {
         if (key == 0) {
             return true;
         }
-        CTileTriggerSwitchLogic* other = m_owner->FindSwitchLogic(key, TRIGID_MULTI_SWITCH);
+        CTileTriggerSwitchLogic* other = m_owner->GetTriggerSwitchFromID(key, TRIGID_MULTI_SWITCH);
         if (other == NULL) {
             g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_MULTI_KEY_MISS));
             return false;
@@ -520,7 +520,7 @@ b32 CTileExclusiveTriggerSwitchLogic::SetDown() {
     i32 i = 0;
     while (done == false && i < TILE_TRIGGER_SWITCH_MAX) {
         CTileTriggerSwitchLogic* other =
-            m_owner->FindSwitchLogic(m_linkedSwitchKeys[i], TRIGID_EXCLUSIVE_SWITCH);
+            m_owner->GetTriggerSwitchFromID(m_linkedSwitchKeys[i], TRIGID_EXCLUSIVE_SWITCH);
         if (other == NULL) {
             g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_EXCLUSIVE_KEY_MISS));
             return false;
@@ -825,7 +825,8 @@ b32 CCheckpointTriggerSwitchLogic::IsEverySwitchDown() {
         if (key == 0) {
             return true;
         }
-        CTileTriggerSwitchLogic* other = m_owner->FindSwitchLogic(key, TRIGID_CHECKPOINT_SWITCH);
+        CTileTriggerSwitchLogic* other =
+            m_owner->GetTriggerSwitchFromID(key, TRIGID_CHECKPOINT_SWITCH);
         if (other == NULL) {
             g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_CHECKPOINT_KEY_MISS));
             return false;

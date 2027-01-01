@@ -1194,7 +1194,7 @@ void CMultiStartDlg::OnSelchangeNetlist() {
 }
 
 RVA(0x000c50f0, 0x9b)
-void CMultiStartDlg::CommitReadySelection(i32 slot) {
+void CMultiStartDlg::HandleChangeReady(i32 slot) {
     CButton* readyCheck = GetReadyCheck(slot);
     if (!readyCheck) {
         return;
@@ -1222,22 +1222,22 @@ void CMultiStartDlg::CommitReadySelection(i32 slot) {
 
 RVA(0x000c51c0, 0x8)
 void CMultiStartDlg::OnReady1() {
-    CommitReadySelection(0);
+    HandleChangeReady(0);
 }
 
 RVA(0x000c51e0, 0x8)
 void CMultiStartDlg::OnReady2() {
-    CommitReadySelection(1);
+    HandleChangeReady(1);
 }
 
 RVA(0x000c5200, 0x8)
 void CMultiStartDlg::OnReady3() {
-    CommitReadySelection(2);
+    HandleChangeReady(2);
 }
 
 RVA(0x000c5220, 0x8)
 void CMultiStartDlg::OnReady4() {
-    CommitReadySelection(3);
+    HandleChangeReady(3);
 }
 
 RVA(0x000c5240, 0x2c)

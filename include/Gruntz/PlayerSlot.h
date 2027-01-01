@@ -60,7 +60,11 @@ public:
     b32 Reset();
 
     b32 ChangeColor(i32 color);
-    b32 ClearRoundState();
+
+protected:
+    b32 ActivatePlayer();
+
+public:
     RVA(0x0001f450, 0x20)
     CString GetName() {
         return m_name;

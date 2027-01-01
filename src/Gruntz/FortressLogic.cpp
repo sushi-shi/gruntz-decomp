@@ -370,7 +370,8 @@ i32 CExitTrigger::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         CSprite* trig = m_object;
-        g_gameReg->GetGruntMgr()->CheckExit(trig->m_screenX, trig->m_screenY, &trig->m_hitRect);
+        g_gameReg->GetGruntMgr()
+            ->CheckExitLevel(trig->m_screenX, trig->m_screenY, &trig->m_hitRect);
     } else if (m_active != false) {
         i32 hitPlayerIndex;
         i32 hitUnitIndex;

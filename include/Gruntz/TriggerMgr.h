@@ -54,7 +54,7 @@ public:
 
     i32 RemoveTrigger(CTileTriggerLogic* logic);
 
-    CTileTriggerLogic* FindLogic(i32 cellKey, TrigLogicId logicType);
+    CTileTriggerLogic* GetTriggerFromID(i32 cellKey, GZ_ENUM_PARAM(TrigLogicId, i32) logicType);
     i32 Update(unsigned long unusedFrameDelta);
     i32 StartTimedTrigger(CTileTriggerLogic* logic);
 
@@ -116,9 +116,10 @@ public:
     i32 Init();
     i32 RemoveTriggerSwitch(i32 cellKey, i32 logicType);
 
-    CTileTriggerSwitchLogic* FindSwitchLogic(i32 cellKey, TrigLogicId logicType);
+    CTileTriggerSwitchLogic*
+    GetTriggerSwitchFromID(i32 cellKey, GZ_ENUM_PARAM(TrigLogicId, i32) logicType);
 
-    CBrickzLogic* FindBrickStackByCellKey(i32 cellKey);
+    CBrickzLogic* GetBrickzFromID(i32 cellKey);
     CBrickzLogic* FindBrickStackAt(i32 tileX, i32 tileY);
 
     CGiantRockLogic* GetGiantRock(i32 tileX, i32 tileY);
@@ -166,7 +167,7 @@ static inline i32 CellKey(i32 tileX, i32 tileY) {
 }
 
 inline CBrickzLogic* CTriggerMgr::FindBrickStackAt(i32 tileX, i32 tileY) {
-    return FindBrickStackByCellKey(CellKey(tileX, tileY));
+    return GetBrickzFromID(CellKey(tileX, tileY));
 }
 
 #endif // SRC_GRUNTZ_TRIGGERMGR_H

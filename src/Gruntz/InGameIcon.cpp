@@ -532,7 +532,7 @@ b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
             if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
                 given = false;
             } else if (animate != false) {
-                given = grunt->BeginPickupAnimation(toyType, fresh, 0, scrollSpell, false);
+                given = grunt->SetAcquireItem(toyType, fresh, 0, scrollSpell, false);
             } else {
                 given = grunt->GiveItem(toyType, fresh, scrollSpell, false);
             }
@@ -723,7 +723,7 @@ i32 CInGameText::Idle() {
         if (reader->GetAnimationActName() == "K") {
             return 0;
         }
-        if (!reader->BeginPickupAnimation(PICKUP_HELPBOX, false, m_object->GetSmarts(), 0, true)) {
+        if (!reader->SetAcquireItem(PICKUP_HELPBOX, false, m_object->GetSmarts(), 0, true)) {
             return 0;
         }
 

@@ -115,7 +115,7 @@ void CSBI_StatzTabGruntBar::Term() {
 RVA(0x000ea4b0, 0x1c)
 b32 CSBI_StatzTabGruntBar::Update(unsigned long) {
     if (UpdateIcons()) {
-        RequestRedraw();
+        RedrawItem();
     }
     return true;
 }

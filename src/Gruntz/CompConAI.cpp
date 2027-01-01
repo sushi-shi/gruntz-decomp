@@ -406,7 +406,7 @@ b32 CCompConAI::Update() {
                 } else {
                     unit->SetAiState(AISTATE_SEEK);
                 }
-                unit->BeginPickupAnimation(unit->GetDefenderPickupType(), 1, 0, 0, 1);
+                unit->SetAcquireItem(unit->GetDefenderPickupType(), 1, 0, 0, 1);
 
                 switch (mode) {
                     case PICKUP_WINGZ: {
@@ -608,7 +608,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             if (IsGruntIdle(unit)) {
                 if (unit->GetEquippedToolType() == PICKUP_BRICK && unit->GetAiType() == AI_DEFENDER
                     && unit->GetAiState() == AISTATE_BATTLEZ_ROUTE_TARGET) {
-                    unit->BeginPickupAnimation(PICKUP_NONE, 1, 0, 0, 1);
+                    unit->SetAcquireItem(PICKUP_NONE, 1, 0, 0, 1);
                 }
             }
             if (unit->GetBattlezTask() == BZTASK_SEEK_SWITCH) {
@@ -1032,7 +1032,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
 
     if ((currentCell.m_flags & IDX(CELL_FLAG_SWITCH))
         && unit->GetBattlezTask() != BZTASK_SEEK_SWITCH) {
-        CTileTriggerSwitchLogic* rec = m_tileTriggers->FindSwitchLogic(
+        CTileTriggerSwitchLogic* rec = m_tileTriggers->GetTriggerSwitchFromID(
             (unit->GetCurLocation().m_x << 8) + unit->GetCurLocation().m_y,
             TRIGID_ANY
         );
@@ -1902,7 +1902,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         i32 keyHi = g->GetScreenTileX();
         g->GetCurLocation(&tp);
         i32 key = CellKey(keyHi, tp.m_y);
-        CTileTriggerSwitchLogic* r = m_tileTriggers->FindSwitchLogic(key, TRIGID_ANY);
+        CTileTriggerSwitchLogic* r = m_tileTriggers->GetTriggerSwitchFromID(key, TRIGID_ANY);
         if (r->GetType() == TRIGID_HOLD_SWITCH) {
             g->SetAiState(AISTATE_SEEK);
             g->DeletePathList();
@@ -2613,7 +2613,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
                 if (u->IsInCombat() != false) {
                     continue;
                 }
-                u->BeginPickupAnimation(PICKUP_BRICK, 1, 0, 0, 1);
+                u->SetAcquireItem(PICKUP_BRICK, 1, 0, 0, 1);
                 u->SetBattlezTask(BZTASK_CARRY_BRICK);
                 u->DeletePathList();
             }
@@ -2621,7 +2621,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
         }
 
         if (unit->GetEquippedToolType() == PICKUP_NONE) {
-            unit->BeginPickupAnimation(mode, 1, 0, 0, 1);
+            unit->SetAcquireItem(mode, 1, 0, 0, 1);
             return true;
         }
         if (mode != PICKUP_TOOB) {
@@ -2656,7 +2656,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
         } else {
             mode = roll > m_squeakToyzPct ? PICKUP_YOYO : PICKUP_SQUEAKTOY;
         }
-        unit->BeginPickupAnimation(mode, 1, 0, 0, 1);
+        unit->SetAcquireItem(mode, 1, 0, 0, 1);
         return true;
     } else {
 
@@ -2986,7 +2986,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, Coord tile) {
     if (m_mapMgr->CellTypeAt(tile.m_x, tile.m_y) == TILEKIND_PYRAMID_LATCH_A) {
         cell = m_tileTriggers->m_latchedLeaf;
     } else {
-        cell = m_tileTriggers->FindLogic(CellKey(tile.m_x, tile.m_y), TRIGID_ANY);
+        cell = m_tileTriggers->GetTriggerFromID(CellKey(tile.m_x, tile.m_y), TRIGID_ANY);
     }
     if (cell != NULL) {
 
@@ -2996,7 +2996,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, Coord tile) {
             if (node == 0) {
                 break;
             }
-            CTileTriggerSwitchLogic* rec = m_tileTriggers->FindSwitchLogic(node, TRIGID_ANY);
+            CTileTriggerSwitchLogic* rec = m_tileTriggers->GetTriggerSwitchFromID(node, TRIGID_ANY);
             if (rec != NULL) {
                 Coord switchTile = rec->GetTile();
                 if (IsCoordOccupied(unit, switchTile.m_x, switchTile.m_y) != false) {
@@ -3010,7 +3010,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, Coord tile) {
             if (node == 0) {
                 break;
             }
-            CTileTriggerSwitchLogic* rec = m_tileTriggers->FindSwitchLogic(node, TRIGID_ANY);
+            CTileTriggerSwitchLogic* rec = m_tileTriggers->GetTriggerSwitchFromID(node, TRIGID_ANY);
             if (rec != NULL) {
                 Coord switchTile = rec->GetTile();
                 i32 dx = abs(switchTile.m_x - goal.m_x);

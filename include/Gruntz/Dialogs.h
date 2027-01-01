@@ -237,7 +237,7 @@ public:
     i32 GetLocalSlot();
     b32 ChangeColor(i32 slot, i32 color);
     void HandleNameChange(i32 slot);
-    void CommitReadySelection(i32 slot);
+    void HandleChangeReady(i32 slot);
 
     class CGruntzMgr* m_gameManager;
     CConMgr* m_latencyList;

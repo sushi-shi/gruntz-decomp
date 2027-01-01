@@ -332,12 +332,12 @@ b32 CPlay::OnEnter(i32 previousState) {
     }
     if (previousState == GAMESTATE_HELP) {
         g_frameTime = m_savedGameTimeMs;
-        if (!EnterMode(GAMESTATE_HELP)) {
+        if (!ReEnterPlay(GAMESTATE_HELP)) {
             return false;
         }
         m_redrawFrames = 2;
     } else if (m_loadingScreenVisible == false || m_mgr->GetGameMode() == GAMEMODE_MULTIPLAYER) {
-        if (!EnterMode(static_cast<GameStateId>(previousState))) {
+        if (!ReEnterPlay(static_cast<GameStateId>(previousState))) {
             return false;
         }
     }
@@ -646,7 +646,7 @@ b32 CPlay::OnUpdate() {
 
 RVA(0x000c9c20, 0x79)
 void CPlay::UpdateWorldFrame() {
-    UpdateGameplayInput();
+    UpdateUserInput();
     CWorldMgr* level = m_world->GetLevel();
     if (level->m_mainPlane != NULL) {
         level->m_mainPlane->ActivateVisibleObjects();
@@ -686,7 +686,7 @@ i32 CPlay::UpdateLogic() {
                 level->m_mainPlane->DeactivateDistantObjects();
             }
         }
-        UpdateGameplayInput();
+        UpdateUserInput();
         CWorldMgr* level = m_world->GetLevel();
         if (level->m_mainPlane != NULL) {
             level->m_mainPlane->ActivateVisibleObjects();
@@ -711,7 +711,7 @@ b32 CPlay::ProfileInputFrame() {
         m_world->m_level->m_mainPlane->GetScrollPixelY()
     );
     u32 inputMs = timeGetTime();
-    UpdateGameplayInput();
+    UpdateUserInput();
     inputMs = timeGetTime() - inputMs;
 
     u32 activateMs = timeGetTime();
@@ -1493,7 +1493,7 @@ b32 CPlay::OnChar(i32 charCode, long keyData) {
     if (m_loadingScreenVisible != false) {
         m_loadingScreenVisible = false;
         m_inputBlocked = true;
-        EnterMode(GAMESTATE_PLAY);
+        ReEnterPlay(GAMESTATE_PLAY);
         m_waitingForStart = true;
         return true;
     }
@@ -2244,7 +2244,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     if (m_loadingScreenVisible != false) {
         m_inputBlocked = true;
         m_loadingScreenVisible = false;
-        EnterMode(GAMESTATE_PLAY);
+        ReEnterPlay(GAMESTATE_PLAY);
         m_waitingForStart = true;
         return true;
     }
@@ -2440,10 +2440,10 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
             );
             if (playerIndex == g_curPlayer) {
                 if (!(g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5))) {
-                    grunt->PlaySelectionVoice(true);
+                    grunt->OnClicked(true);
                 }
             } else {
-                grunt->PlaySelectionVoice(false);
+                grunt->OnClicked(false);
             }
             return true;
         }
@@ -2580,7 +2580,7 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
     if (m_loadingScreenVisible != false) {
         m_inputBlocked = true;
         m_loadingScreenVisible = false;
-        EnterMode(GAMESTATE_PLAY);
+        ReEnterPlay(GAMESTATE_PLAY);
         m_waitingForStart = true;
         return true;
     }
@@ -2929,8 +2929,8 @@ void CPlay::DrawDebugStats() {
 }
 
 RVA(0x000cfbb0, 0x8)
-void CPlay::UpdateGameplayInput() {
-    m_mgr->UpdateGameplayInput();
+void CPlay::UpdateUserInput() {
+    m_mgr->UpdatePlayerControls();
 }
 
 RVA(0x000cfbd0, 0x8f)
@@ -4206,7 +4206,10 @@ b32 CPlay::AddObjects() {
                 while (found == false && tileX < object->GetSpeedX() + 2) {
                     tileY = object->GetSpeedY() - 1;
                     while (found == false && tileY < object->GetSpeedY() + 2) {
-                        rock = m_tileTriggers->FindLogic((tileX << 8) + tileY, TRIGID_GIANT_ROCK);
+                        rock = m_tileTriggers->GetTriggerFromID(
+                            (tileX << 8) + tileY,
+                            TRIGID_GIANT_ROCK
+                        );
                         if (rock != NULL) {
                             found = true;
                         }
@@ -4243,7 +4246,7 @@ b32 CPlay::AddObjects() {
             } else if (type == TILEKIND_GAUNTLET_ROCK_A || type == TILEKIND_GAUNTLET_ROCK_B
                        || type == TILEKIND_COVERED_POWERUP || type == TILEKIND_REVEALED_POWERUP) {
                 CTileTriggerLogic* cover =
-                    m_tileTriggers->FindLogic(object->m_id, TRIGID_COVERED_POWERUP);
+                    m_tileTriggers->GetTriggerFromID(object->m_id, TRIGID_COVERED_POWERUP);
                 if (cover == NULL) {
                     MODAL_REPORT_AT(
                         "Bad switch at: x=%d, y=%d",
@@ -4512,7 +4515,10 @@ b32 CPlay::AddObjects() {
                 while (found == false && tileX < object->GetSpeedX() + 2) {
                     tileY = object->GetSpeedY() - 1;
                     while (found == false && tileY < object->GetSpeedY() + 2) {
-                        rock = m_tileTriggers->FindLogic((tileX << 8) + tileY, TRIGID_GIANT_ROCK);
+                        rock = m_tileTriggers->GetTriggerFromID(
+                            (tileX << 8) + tileY,
+                            TRIGID_GIANT_ROCK
+                        );
                         if (rock != NULL) {
                             found = true;
                         }
@@ -4549,7 +4555,7 @@ b32 CPlay::AddObjects() {
             } else if (type == TILEKIND_GAUNTLET_ROCK_A || type == TILEKIND_GAUNTLET_ROCK_B
                        || type == TILEKIND_COVERED_POWERUP) {
                 CTileTriggerLogic* cover =
-                    m_tileTriggers->FindLogic(object->m_id, TRIGID_COVERED_POWERUP);
+                    m_tileTriggers->GetTriggerFromID(object->m_id, TRIGID_COVERED_POWERUP);
                 if (cover == NULL) {
                     MODAL_REPORT_AT(
                         "Bad trigger at: x=%d, y=%d",
@@ -5403,7 +5409,7 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
 }
 
 RVA(0x000d6fa0, 0x1fa)
-b32 CPlay::EnterMode(GameStateId previousState) {
+b32 CPlay::ReEnterPlay(GZ_ENUM_PARAM(GameStateId, i32) previousState) {
     g_gameReg->RestoreVideoResolution();
     m_statusBar->Redraw();
     m_statusBar->Update(0);
