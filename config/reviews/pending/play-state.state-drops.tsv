@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x0d0b30	play	?SaveUnderAndDrawCursor@CPlay@@QAEHPAVCVirtPage@@@Z	100.0000	99.9755	compiler state: the cursor position and the cursor offset are loaded in the other order; exact on the previous base, 99.98 after the rebase with the same statements

@@ -439,7 +439,7 @@ b32 CPlay::OnUpdate() {
         g_engineTimeMs = g_lastNow;
         g_engineFrameDelta = g_frameDelta;
 
-        m_world->ChildGroup()->UpdateObjects(0);
+        m_world->ChildGroup()->UpdateObjects(false);
         DrawVisibleWorld();
         m_mgr->m_worldSounds->SetPosition(
             m_world->m_level->m_mainPlane->GetScrollPixelX(),
@@ -694,7 +694,7 @@ void CPlay::UpdateWorldFrame() {
     }
     g_engineTimeMs = g_lastNow;
     g_engineFrameDelta = g_frameDelta;
-    m_world->ChildGroup()->UpdateObjects(0);
+    m_world->ChildGroup()->UpdateObjects(false);
     m_mgr->GetTriggerMgr()->Update(g_frameDelta);
     if (g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
         g_gameReg->UpdateBattlez();
@@ -732,7 +732,7 @@ i32 CPlay::UpdateLogic() {
         if (level->m_mainPlane != NULL) {
             level->m_mainPlane->ActivateVisibleObjects();
         }
-        m_world->ChildGroup()->UpdateObjects(0);
+        m_world->ChildGroup()->UpdateObjects(false);
         m_mgr->GetTriggerMgr()->Update(g_frameDelta);
         if (g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
             g_gameReg->UpdateBattlez();
@@ -763,7 +763,7 @@ b32 CPlay::ProfileInputFrame() {
     activateMs = timeGetTime() - activateMs;
 
     u32 updateMs = timeGetTime();
-    m_world->ChildGroup()->UpdateObjects(1);
+    m_world->ChildGroup()->UpdateObjects(true);
     m_mgr->GetTriggerMgr()->Update(g_frameDelta);
     m_statusBar->Update(g_frameDelta);
     updateMs = timeGetTime() - updateMs;
@@ -1257,7 +1257,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     if (m_cursorSnapSprite == NULL) {
         return false;
     }
-    m_world->ChildGroup()->UpdateObjects(0);
+    m_world->ChildGroup()->UpdateObjects(false);
 
     if (!isMultiplayer) {
         i32 timerX = SCREEN_W_PX - STATUSBAR_WIDTH_PX - TIMER_MARGIN_RIGHT_PX;
@@ -1282,7 +1282,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     if (!AddEnemyGruntz()) {
         return false;
     }
-    m_world->ChildGroup()->UpdateObjects(0);
+    m_world->ChildGroup()->UpdateObjects(false);
     m_statusBar->SetNextItem();
     g_inputMgr->ReadAll();
     while (ShowCursor(false) >= 0) {
@@ -1348,7 +1348,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     m_monitorCurseActive = false;
     m_randomColorsCurseActive = false;
     m_defeatCountdownActive = false;
-    m_focusPlayerIndex = 3;
+    m_focusPlayerIndex = PLAYER_SLOT_COUNT - 1;
     m_loadingScreenVisible = true;
     g_skipNextRestoreMessage = false;
     ResetViewport();
@@ -2802,7 +2802,7 @@ b32 CPlay::DrawWorldPresent() {
     if (level->m_mainPlane != NULL) {
         level->m_mainPlane->ActivateVisibleObjects();
     }
-    m_world->ChildGroup()->UpdateObjects(1);
+    m_world->ChildGroup()->UpdateObjects(true);
     level = m_world->GetLevel();
     if (level->m_mainPlane != NULL) {
         level->m_mainPlane->DeactivateDistantObjects();
@@ -2811,7 +2811,7 @@ b32 CPlay::DrawWorldPresent() {
     if (level->m_mainPlane != NULL) {
         level->m_mainPlane->ActivateVisibleObjects();
     }
-    m_world->ChildGroup()->UpdateObjects(1);
+    m_world->ChildGroup()->UpdateObjects(true);
     DrawVisibleWorld();
     m_mgr->RefreshGameClock();
     return true;
@@ -3882,7 +3882,7 @@ b32 CPlay::ExecuteCommand(
                     unitIndex,
                     targetXOrPlayerIndex,
                     targetYOrUnitIndex,
-                    0
+                    ARRIVAL_ACTION_NONE
                 )) {
                 if (playerIndex != g_curPlayer || grunt == NULL
                     || grunt->IsEntranceCommitted() == false) {
@@ -3951,7 +3951,7 @@ b32 CPlay::ExecuteCommand(
             }
             i32 result = m_mgr->GetTriggerMgr()
                              ->UseTool(player, unit, targetXOrPlayerIndex, targetYOrUnitIndex);
-            if (result == 0) {
+            if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
                 }
@@ -3959,9 +3959,14 @@ b32 CPlay::ExecuteCommand(
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
-            if (result == -1) {
-                if (!m_mgr->GetTriggerMgr()
-                         ->MoveUnitTo(player, unit, targetXOrPlayerIndex, targetYOrUnitIndex, 2)) {
+            if (result == UNIT_ACTION_OUT_OF_RANGE) {
+                if (!m_mgr->GetTriggerMgr()->MoveUnitTo(
+                        player,
+                        unit,
+                        targetXOrPlayerIndex,
+                        targetYOrUnitIndex,
+                        ARRIVAL_ACTION_USE_TOOL
+                    )) {
                     if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                         return false;
                     }
@@ -4005,7 +4010,7 @@ b32 CPlay::ExecuteCommand(
             i32 targetY = target->GetSpriteObject()->m_screenY;
             grunt->SetGruntActionTarget(targetPlayerIndex, targetUnitIndex, targetX, targetY);
             i32 result = m_mgr->GetTriggerMgr()->UseTool(player, unit, targetX, targetY);
-            if (result == 0) {
+            if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
                 }
@@ -4013,8 +4018,9 @@ b32 CPlay::ExecuteCommand(
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
-            if (result == -1) {
-                if (!m_mgr->GetTriggerMgr()->MoveUnitTo(player, unit, targetX, targetY, 2)) {
+            if (result == UNIT_ACTION_OUT_OF_RANGE) {
+                if (!m_mgr->GetTriggerMgr()
+                         ->MoveUnitTo(player, unit, targetX, targetY, ARRIVAL_ACTION_USE_TOOL)) {
                     if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                         return false;
                     }
@@ -4071,7 +4077,7 @@ b32 CPlay::ExecuteCommand(
             }
             i32 result = m_mgr->GetTriggerMgr()
                              ->UseToy(player, unit, targetXOrPlayerIndex, targetYOrUnitIndex);
-            if (result == 0) {
+            if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
                 }
@@ -4079,9 +4085,14 @@ b32 CPlay::ExecuteCommand(
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
-            if (result == -1) {
-                if (!m_mgr->GetTriggerMgr()
-                         ->MoveUnitTo(player, unit, targetXOrPlayerIndex, targetYOrUnitIndex, 3)) {
+            if (result == UNIT_ACTION_OUT_OF_RANGE) {
+                if (!m_mgr->GetTriggerMgr()->MoveUnitTo(
+                        player,
+                        unit,
+                        targetXOrPlayerIndex,
+                        targetYOrUnitIndex,
+                        ARRIVAL_ACTION_USE_TOY
+                    )) {
                     if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                         return false;
                     }
@@ -4126,7 +4137,7 @@ b32 CPlay::ExecuteCommand(
             i32 targetY = target->GetSpriteObject()->m_screenY;
             grunt->SetGruntActionTarget(targetPlayerIndex, targetUnitIndex, targetX, targetY);
             i32 result = m_mgr->GetTriggerMgr()->UseToy(player, unit, targetX, targetY);
-            if (result == 0) {
+            if (result == UNIT_ACTION_REFUSED) {
                 if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                     return false;
                 }
@@ -4134,8 +4145,9 @@ b32 CPlay::ExecuteCommand(
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
-            if (result == -1) {
-                if (!m_mgr->GetTriggerMgr()->MoveUnitTo(player, unit, targetX, targetY, 3)) {
+            if (result == UNIT_ACTION_OUT_OF_RANGE) {
+                if (!m_mgr->GetTriggerMgr()
+                         ->MoveUnitTo(player, unit, targetX, targetY, ARRIVAL_ACTION_USE_TOY)) {
                     if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
                         return false;
                     }
