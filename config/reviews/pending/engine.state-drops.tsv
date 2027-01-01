@@ -1,6 +1,6 @@
 rva	unit	function	lost_max	cur	cause
-0x15a210	dynamicmgr	?DrawObjectDebugGeometry@CDynamicMgr@@QAEXXZ	97.8145	95.5362	compiler state: with the same statements it was at 97.81 in this lane and went down when other functions of the file changed; registers and the order of loads differ, no call
-0x15aaf0	dynamicmgr	?ComputeChecksum@CDynamicMgr@@QAEHXZ	100.0000	99.9259	compiler state: renamed (was SumWeighted) and its list object is a CDynamic; it goes between 99.85 and 100 with every edit in front of it, 27 of 27 instructions are the same
-0x163300	levelplane	?ActivateVisibleObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	compiler state: one order of two loads, goes between 99.93 and 100 with every edit in front of it; names-in-front.md measures it exact for 8 of 16 counts
-0x163370	levelplane	?DeactivateDistantObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	compiler state: the same order of two loads as in ActivateVisibleObjects, its twin
-0x163780	levelplane	?Save@CLevelPlane@@QAEHPAVCArchiver@@@Z	100.0000	99.9833	compiler state: the operands of one product, goes between 99.98 and 100 with every edit in front of it; only its results became b32
+0x15a210	dynamicmgr	?DrawObjectDebugGeometry@CDynamicMgr@@QAEXXZ	97.8145	95.5362	compiler state: with its old statements (CSprite* and the casts) in the present file it has the same 95.54
+0x15aaf0	dynamicmgr	?ComputeChecksum@CDynamicMgr@@QAEHXZ	100.0000	99.9259	compiler state: renamed (was SumWeighted), its list object is a CDynamic; with the old statements in the present file it has the same 99.93
+0x163300	levelplane	?ActivateVisibleObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	compiler state: three locals went; with the old statements in the present file it has the same 99.93; names-in-front.md lists it as exact for half of the counts
+0x163370	levelplane	?DeactivateDistantObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	compiler state: with its old statements alone it has the same 99.93; one local more in ActivateVisibleObjects, in front of it, makes it exact
+0x163780	levelplane	?Save@CLevelPlane@@QAEHPAVCArchiver@@@Z	100.0000	99.9833	compiler state: with its old statements in the present file it has the same 99.98; old statements in the two functions in front make it exact and lower Load

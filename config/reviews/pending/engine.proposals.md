@@ -9,20 +9,25 @@ inline-trace` prints it.
 | ours | retail | slot | chance | grade |
 | :-- | :-- | :-- | --: | :-- |
 | `CGameApp::InitDefault(HINSTANCE, char*)` | `int Init(HANDLE, LPCSTR)` | 0x80d20 | 0.22% | proven |
-| `CGruntzApp::Init(HINSTANCE, char*, char*, char*, int, int, int)` | `int Init(HANDLE, LPCSTR, LPCSTR, char*, DWORD, int, int)` | 0x80930 | 0.27% | proven |
+| `CGruntzApp::Init(HINSTANCE, char*, char*, char*, int, int, int)` | `int Init(HANDLE, LPCSTR, LPCSTR, char*, ...)`, three numbers | 0x80930 | 0.27% | likely |
 | `CGameApp::InitInstance` | `Init`, the third overload | no jump | | inferred |
 | `CAniMgr::FindAnimation` | `CAni* GetAni(const char*)` | 0x6b2a0 | 0.20% | proven |
 | `CLogicMgr::FindTemplate` | `CLogic* GetLogic(const char*)` | 0x9cab0 | 0.17% | proven |
 | `CDynamicMgr::NextSpriteChild` | `CSprite* GetNextSprite()` | 0x31250 | 0.05% | likely |
 | `CWapObj::IsReady` | `virtual int Init()` | 0xd5da0 | 0.45% | likely |
 
-- **The application's three `Init`.** Both testable ones fit with the same two
-  types and with no other: `hInstance` is a `HANDLE` (`void*`, not
-  `HINSTANCE__*`) and the names are `const char*`. Of 432 signatures of seven
-  parameters 15 fit, all `(void*, const char*, const char*, char*, ...)`. The
-  first of the three numbers can be `int` or `unsigned long`. To change
-  together: `Wap32.h`, `GameApp.cpp`, `GruntzApp.h`, `GruntzApp.cpp` and the
-  caller in `WinMain.cpp`. This was the open row of `cleanup-shell.md`.
+- **The application's three `Init`.** At 0x80d20 one of eight signatures fits:
+  `hInstance` is a `HANDLE` (`void*`, not `HINSTANCE__*`), the name is a
+  `const char*`, the result an `int`. At 0x80930, 15 of 864 signatures fit, where
+  chance gives two or three. All 15 return `int` and begin with `void*,
+  const char*, const char*, char*`, the types of the first slot. They leave the
+  three numbers open between `int`, `unsigned int` and `unsigned long`, so the
+  slot alone does not prove this one. To change together: `Wap32.h`,
+  `GameApp.cpp`, `GruntzApp.h`, `GruntzApp.cpp` and the caller in `WinMain.cpp`.
+  This was the open row of `cleanup-shell.md`.
+- **How the others were found.** `GetAni` is one of two names tried, `GetLogic` the
+  only one. `GetNextSprite` came out of a sweep that has other hits; it is the
+  plain one among them and follows the scheme, hence likely.
 - **`CWapObj::Unload` is then `Term`**, in all its overrides. Inferred: no class
   of the game's objects has the function, so nothing tests it.
 - `CGameApp::ShowError` fits its slot (0.59%) and `CGruntzApp::ShowError` does
@@ -32,15 +37,15 @@ inline-trace` prints it.
   and a class fit no more often than chance. With the scheme of the registries
   (`Get<X>` returns a `C<X>*`) the plainest ones left are `CAniPage` and
   `CNode`; `GetStep(int)` fits with `CAniElement*`. Not enough to rename.
-- `CLevelPlane::WorldToViewport` (0xa000) as a member of `CPlane`: 360 of 96,000
+- `CLevelPlane::WorldToViewport` (0xa000) as a member of `CPlane`: 353 of 95,920
   names fit. `WorldToLocal(long*, long*)` is the plainest; a lead only.
 
 ## Outside evidence on the engine's classes
 
 Claw (8 builds) and Get Medieval (5) were compiled with `/GR` in the game's own
-project only, as Gruntz was. Their RTTI holds these classes of the engine and no
-others: `CGameApp`, `CGameMgr`, `CGameWnd`, `CState`, `CWapObj`, `CPage`,
-`CVirtPage`, `CWapX`. None of their builds is an incremental link, so none has a
+project only, as Gruntz was. Both hold `CGameApp`, `CGameMgr`, `CGameWnd`,
+`CState` and `CWapX` in RTTI; Claw also `CWapObj`, `CPage` and `CVirtPage`. Neither
+has a class of this lane beyond the first three. None of their builds is an incremental link, so none has a
 jump table. The three level editors have no engine class in RTTI or in their
 runtime class names.
 
@@ -49,9 +54,11 @@ runtime class names.
 - **`CLevelPlane::WorldToViewport` is an inline member.** Retail keeps its copy
   among the game's objects (0xa000, ours defines it in `ActionOptions.cpp`), and
   `CDynamicMgr::DrawObjectDebugGeometry` and `DrawObjectSortKeys` hold it expanded
-  once and called once. Measured with the body in `DDrawWorkerHost.h`: ours
-  expands it at the eight places where retail calls it too, so the two functions
-  lack inline calls or body cost.
+  once each, beside eight calls and one call. Measured with the body in
+  `DDrawWorkerHost.h`: ours expands it three times and twice, so at three places
+  too many. The six calls in `DrawObjectDebugRect` are right. The two functions fall
+  to 62.76 and 34.63 with it, so it waits until they have the inline calls or the
+  body cost they lack.
 - **`CAni::GetDurationScale()`**, an accessor beside `GetDurationMs`:
   `CAniAdvanceCursor::SetAnimation` loads the float through the coprocessor,
   which cl 5.0 does for a value that passed through a local or an inline result,

@@ -254,7 +254,7 @@ names	method:CDynamicMgr::IsReady	rename:Init	the override of CWapObj::IsReady, 
 names	method:CDynamicMgr::LoadObjects	keep	ours: makes the objects of a save game
 names	method:CDynamicMgr::LookupRegisteredObject	keep	ours: an object by its object id
 names	method:CDynamicMgr::NextChild	rename:GetNextObject	goes with GetNextSprite; cross-file
-names	method:CDynamicMgr::NextSpriteChild	rename:GetNextSprite	jump table: ?GetNextSprite@CDynamicMgr@@QAEPAVCSprite@@XZ fits 0x31250 at 0.05%, the first name tried; it returns a CSprite*, and with CSprite proven the name says what the function does; likely. cross-file (BattlezMapConfig.cpp)
+names	method:CDynamicMgr::NextSpriteChild	rename:GetNextSprite	jump table: ?GetNextSprite@CDynamicMgr@@QAEPAVCSprite@@XZ fits 0x31250 at 0.05%, the plain one of several hits of a sweep of names; it returns a CSprite*, and with CSprite proven the name says what the function does; likely. cross-file (BattlezMapConfig.cpp)
 names	method:CDynamicMgr::PruneList	keep	ours: deletes the active objects that do not ask to stay
 names	method:CDynamicMgr::PruneOrphans	keep	ours: deletes the registered objects that are not active
 names	method:CDynamicMgr::RectsOverlap	keep	ours: an inline member, its copy is kept at 0x15bfb0
