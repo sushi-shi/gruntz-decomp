@@ -105,8 +105,8 @@ i32 g_curPlayer;
 DATA(0x00244ca4)
 i32 g_defaultGruntColorIndex = 0;
 
-static inline Coord TileCenterAt(i32 x, i32 y) {
-    Coord center((x & ~TILE_MASK_PX) + TILE_HALF_PX, (y & ~TILE_MASK_PX) + TILE_HALF_PX);
+static inline CPoint TileCenterAt(i32 x, i32 y) {
+    CPoint center((x & ~TILE_MASK_PX) + TILE_HALF_PX, (y & ~TILE_MASK_PX) + TILE_HALF_PX);
     return center;
 }
 
@@ -318,7 +318,7 @@ i32 CGruntMgr::AddGrunt(
                 if (inWater != false) {
                     logic->SetToobWaterMode(true);
                 }
-                StepOnTile(logic, Coord(x, y));
+                StepOnTile(logic, CPoint(x, y));
             }
 
             m_units[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = logic;
@@ -483,14 +483,14 @@ b32 CGruntMgr::SelectGrunt(i32 playerIndex, i32 unitIndex, b32 extendSelection, 
             return true;
         }
     }
-    Coord* slot = g_coordPool.PopCopy(Coord(playerIndex, unitIndex));
+    CPoint* slot = g_coordPool.PopCopy(CPoint(playerIndex, unitIndex));
     m_selectedUnitIds.AddTail(slot);
 
     return grunt->Select();
 }
 
 RVA(0x0006c130, 0xe38)
-b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
+b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
 
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
 
@@ -499,7 +499,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
     }
 
     CWorldMgr* level = m_world->GetLevel();
-    TileCollisionKind tag = level->GetTileAttribute(px.m_x, px.m_y);
+    TileCollisionKind tag = level->GetTileAttribute(px.x, px.y);
 
     CTileTriggerSwitchLogic* sw;
     POSITION pos;
@@ -509,14 +509,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
     switch (tag) {
         case TILEKIND_TIME_SWITCH:
             sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
-                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
+                CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_TIME_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_TIME_SWITCH
                 );
@@ -542,8 +542,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_TIME_TRIGGER
                 );
@@ -553,14 +553,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
 
         case TILEKIND_SECRET_SWITCH:
             sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
-                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
+                CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_SECRET_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_SECRET_SWITCH
                 );
@@ -579,8 +579,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_SECRET_TRIGGER
                 );
@@ -596,7 +596,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                     )) {
                     g_gameReg->GetVoiceMgr()->PlayVoice(g, 0x3f2, -1, 0, -1, -1);
                 }
-            } else if (::PtInRect(g_gameReg->GetViewBounds(), px.m_x, px.m_y)) {
+            } else if (::PtInRect(g_gameReg->GetViewBounds(), px.x, px.y)) {
                 g_gameReg->GetVoiceMgr()->PlayVoice(NULL, 0x3f2, -1, 1, -1, -1);
             }
             return true;
@@ -605,14 +605,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
         case TILEKIND_SWITCH_B:
         case TILEKIND_SWITCH_C:
             sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
-                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
+                CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_SWITCH
                 );
@@ -634,8 +634,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_TRIGGER
                 );
@@ -645,14 +645,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
 
         case TILEKIND_MULTI_SWITCH:
             sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
-                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
+                CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_MULTI_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_MULTI_SWITCH
                 );
@@ -675,8 +675,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 if (found == false) {
                     REPORT_TILE_TRIGGER_ERROR(
                         "No trigger logic found for switch at: x=%d, y=%d",
-                        px.m_x,
-                        px.m_y,
+                        px.x,
+                        px.y,
                         TRIGERR_LINK_BROKEN,
                         TRIGSITE_WIRE_MULTI_TRIGGER
                     );
@@ -687,14 +687,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
 
         case TILEKIND_EXCLUSIVE_SWITCH:
             sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
-                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
+                CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_EXCLUSIVE_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_EXCLUSIVE_SWITCH
                 );
@@ -716,8 +716,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 if (found == false) {
                     REPORT_TILE_TRIGGER_ERROR(
                         "No trigger logic found for switch at: x=%d, y=%d",
-                        px.m_x,
-                        px.m_y,
+                        px.x,
+                        px.y,
                         TRIGERR_LINK_BROKEN,
                         TRIGSITE_WIRE_EXCLUSIVE_TRIGGER
                     );
@@ -733,7 +733,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             }
             g->SetBusy(true);
             g->SetFinalDestination(
-                Coord(px.m_x, px.m_y - TILE_SIZE_PX),
+                CPoint(px.x, px.y - TILE_SIZE_PX),
                 ARRIVAL_ACTION_NONE,
                 -1,
                 1,
@@ -748,7 +748,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             }
             g->SetBusy(true);
             g->SetFinalDestination(
-                Coord(px.m_x + TILE_SIZE_PX, px.m_y),
+                CPoint(px.x + TILE_SIZE_PX, px.y),
                 ARRIVAL_ACTION_NONE,
                 -1,
                 1,
@@ -763,7 +763,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             }
             g->SetBusy(true);
             g->SetFinalDestination(
-                Coord(px.m_x, px.m_y + TILE_SIZE_PX),
+                CPoint(px.x, px.y + TILE_SIZE_PX),
                 ARRIVAL_ACTION_NONE,
                 -1,
                 1,
@@ -778,7 +778,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             }
             g->SetBusy(true);
             g->SetFinalDestination(
-                Coord(px.m_x - TILE_SIZE_PX, px.m_y),
+                CPoint(px.x - TILE_SIZE_PX, px.y),
                 ARRIVAL_ACTION_NONE,
                 -1,
                 1,
@@ -792,7 +792,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 switch (g->m_facing.m_direction) {
                     case DIR_NORTH:
                         g->SetFinalDestination(
-                            Coord(px.m_x, px.m_y - TILE_SIZE_PX),
+                            CPoint(px.x, px.y - TILE_SIZE_PX),
                             ARRIVAL_ACTION_NONE,
                             -1,
                             1,
@@ -801,7 +801,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                         return true;
                     case DIR_EAST:
                         g->SetFinalDestination(
-                            Coord(px.m_x + TILE_SIZE_PX, px.m_y),
+                            CPoint(px.x + TILE_SIZE_PX, px.y),
                             ARRIVAL_ACTION_NONE,
                             -1,
                             1,
@@ -810,7 +810,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                         return true;
                     case DIR_SOUTH:
                         g->SetFinalDestination(
-                            Coord(px.m_x, px.m_y + TILE_SIZE_PX),
+                            CPoint(px.x, px.y + TILE_SIZE_PX),
                             ARRIVAL_ACTION_NONE,
                             -1,
                             1,
@@ -819,7 +819,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                         return true;
                     case DIR_WEST:
                         g->SetFinalDestination(
-                            Coord(px.m_x - TILE_SIZE_PX, px.m_y),
+                            CPoint(px.x - TILE_SIZE_PX, px.y),
                             ARRIVAL_ACTION_NONE,
                             -1,
                             1,
@@ -827,13 +827,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                         );
                         return true;
                     default:
-                        g->SetFinalDestination(
-                            Coord(px.m_x, px.m_y),
-                            ARRIVAL_ACTION_NONE,
-                            -1,
-                            1,
-                            0
-                        );
+                        g->SetFinalDestination(CPoint(px.x, px.y), ARRIVAL_ACTION_NONE, -1, 1, 0);
                         return true;
                 }
             }
@@ -842,8 +836,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             CTileTriggerLogic* logic = play->GetTileTriggers()->AddTrigger(
                 tag,
                 TRIGID_CRUMBLE_TRIGGER,
-                px.m_x >> TILE_SHIFT_PX,
-                px.m_y >> TILE_SHIFT_PX,
+                px.x >> TILE_SHIFT_PX,
+                px.y >> TILE_SHIFT_PX,
                 0,
                 0x9d,
                 0,
@@ -857,8 +851,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
         }
 
         case TILEKIND_CRUMBLEDEATHBRIDGE: {
-            i32 tileX = px.m_x >> TILE_SHIFT_PX;
-            i32 tileY = px.m_y >> TILE_SHIFT_PX;
+            i32 tileX = px.x >> TILE_SHIFT_PX;
+            i32 tileY = px.y >> TILE_SHIFT_PX;
             i32 tileToken = 0x75;
             if (play->GetLevelArea() > AREA_TILESET_A_LAST) {
                 tileToken = 0x72;
@@ -886,14 +880,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 return false;
             }
             sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
-                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
+                CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_CHECKPOINT_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for plate at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_CHECKPOINT
                 );
@@ -927,8 +921,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for plate at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_CHECKPOINT_TRIGGER
                 );
@@ -940,21 +934,21 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
 
 // @early-stop
 RVA(0x0006d300, 0x5db)
-b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
+b32 CGruntMgr::StepOffTile(CGrunt* g, CPoint px) {
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     CWorldMgr* view = m_world->GetLevel();
-    TileCollisionKind kind = view->GetTileAttribute(px.m_x, px.m_y);
+    TileCollisionKind kind = view->GetTileAttribute(px.x, px.y);
     switch (kind) {
         case TILEKIND_TIME_SWITCH_UP: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->GetTriggerSwitchFromID(
-                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
+                CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_TIME_SWITCH
             );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_TIME_SWITCH
                 );
@@ -965,14 +959,14 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
         }
         case TILEKIND_SWITCH_A_UP: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->GetTriggerSwitchFromID(
-                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
+                CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_TOGGLE_SWITCH
                 );
@@ -983,14 +977,14 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
         }
         case TILEKIND_SWITCH_B_UP: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->GetTriggerSwitchFromID(
-                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
+                CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_HOLD_SWITCH
                 );
@@ -1016,8 +1010,8 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_APPLY_HOLD_TRIGGER
                 );
@@ -1028,15 +1022,15 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
         case TILEKIND_MULTI_SWITCH_UP: {
             CTileMultiTriggerSwitchLogic* obj = static_cast<CTileMultiTriggerSwitchLogic*>(
                 play->GetTileTriggers()->GetTriggerSwitchFromID(
-                    CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
+                    CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                     TRIGID_MULTI_SWITCH
                 )
             );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_MULTI_SWITCH
                 );
@@ -1061,8 +1055,8 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
                 if (found == false) {
                     REPORT_TILE_TRIGGER_ERROR(
                         "No trigger logic found for switch at: x=%d, y=%d",
-                        px.m_x,
-                        px.m_y,
+                        px.x,
+                        px.y,
                         TRIGERR_LINK_BROKEN,
                         TRIGSITE_APPLY_MULTI_TRIGGER
                     );
@@ -1085,15 +1079,15 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
             }
             CCheckpointTriggerSwitchLogic* obj = static_cast<CCheckpointTriggerSwitchLogic*>(
                 play->GetTileTriggers()->GetTriggerSwitchFromID(
-                    CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
+                    CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                     TRIGID_CHECKPOINT_SWITCH
                 )
             );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
+                    px.x,
+                    px.y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_CHECKPOINT
                 );
@@ -1129,8 +1123,8 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     }
     i32 argTileX = worldX >> TILE_SHIFT_PX;
     i32 argTileY = worldY >> TILE_SHIFT_PX;
-    i32 cellTileX = grunt->TilePx().m_x >> TILE_SHIFT_PX;
-    i32 cellTileY = grunt->TilePx().m_y >> TILE_SHIFT_PX;
+    i32 cellTileX = grunt->TilePx().x >> TILE_SHIFT_PX;
+    i32 cellTileY = grunt->TilePx().y >> TILE_SHIFT_PX;
     if (!IsGruntAtSavedScreenPos(grunt)) {
         return UNIT_ACTION_OUT_OF_RANGE;
     }
@@ -1279,7 +1273,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
 
 RVA(0x0006e120, 0x552)
 i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
-    Coord destination;
+    CPoint destination;
     CGrunt* hit;
     i32 scrollSpell;
     CGrunt* grunt = UnitAt(playerIndex, unitIndex);
@@ -1288,8 +1282,8 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     }
     i32 argTileX = worldX >> TILE_SHIFT_PX;
     i32 argTileY = worldY >> TILE_SHIFT_PX;
-    i32 cellTileX = grunt->TilePx().m_x >> TILE_SHIFT_PX;
-    i32 cellTileY = grunt->TilePx().m_y >> TILE_SHIFT_PX;
+    i32 cellTileX = grunt->TilePx().x >> TILE_SHIFT_PX;
+    i32 cellTileY = grunt->TilePx().y >> TILE_SHIFT_PX;
     if (!IsGruntAtSavedScreenPos(grunt)) {
         return UNIT_ACTION_OUT_OF_RANGE;
     }
@@ -1298,11 +1292,9 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         && grunt->GetCarriedToyType() != PICKUP_SCROLL && g_traitorMode == false) {
         return UNIT_ACTION_REFUSED;
     }
-    destination.Set(
-        (worldX & ~TILE_MASK_PX) + TILE_HALF_PX,
-        (worldY & ~TILE_MASK_PX) + TILE_HALF_PX
-    );
-    if (grunt->IsPtInToyAA(destination.m_x, destination.m_y) == false) {
+    destination =
+        CPoint((worldX & ~TILE_MASK_PX) + TILE_HALF_PX, (worldY & ~TILE_MASK_PX) + TILE_HALF_PX);
+    if (grunt->IsPtInToyAA(destination.x, destination.y) == false) {
         return UNIT_ACTION_OUT_OF_RANGE;
     }
 
@@ -1323,13 +1315,12 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         if (kind == PICKUP_SCROLL) {
             scrollSpell = grunt->m_scrollSpell;
         }
-        if (SpawnToyBox(destination.m_x, destination.m_y, playerIndex, kind, scrollSpell)
-            == false) {
+        if (SpawnToyBox(destination.x, destination.y, playerIndex, kind, scrollSpell) == false) {
             return UNIT_ACTION_REFUSED;
         }
 
         CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
-        grunt->TurnToFace(destination.m_x, destination.m_y);
+        grunt->TurnToFace(destination.x, destination.y);
         if (grunt->IsInCombat() != false && grunt->IsAttackQueued() == false) {
             grunt->m_busy = false;
             grunt->m_attackWindupActive = false;
@@ -1341,9 +1332,9 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         return UNIT_ACTION_DONE;
     }
 
-    Coord hitTile = hit->TilePx();
+    CPoint hitTile = hit->TilePx();
     if (hitTile != destination) {
-        Coord hitCommit = hit->m_previousTilePx;
+        CPoint hitCommit = hit->m_previousTilePx;
         if (hitCommit != destination) {
             return UNIT_ACTION_REFUSED;
         }
@@ -1357,7 +1348,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     if (grunt->GetCarriedToyType() == PICKUP_SCROLL) {
         scrollSpell = grunt->m_scrollSpell;
     }
-    grunt->TurnToFace(destination.m_x, destination.m_y);
+    grunt->TurnToFace(destination.x, destination.y);
     grunt->m_attackQueued = false;
     if (grunt->IsInCombat() != false) {
         grunt->m_busy = false;
@@ -1404,7 +1395,7 @@ b32 CGruntMgr::MoveUnitTo(
     }
     CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
     grunt->m_coordRetryCount = 0;
-    Coord target = TileCenterAt(worldX, worldY);
+    CPoint target = TileCenterAt(worldX, worldY);
     return grunt->SetFinalDestination(target, arrivalAction, -1, 1, 0) != false;
 }
 
@@ -1615,43 +1606,43 @@ done:
     return 0;
 }
 
-#define TRY_DETOUR_STEP(x, y, direction)                                                           \
-    do {                                                                                           \
-        *pCell = Coord(x, y);                                                                      \
+#define TRY_DETOUR_STEP(stepX, stepY, direction)                                                   \
+    {                                                                                              \
+        *pCell = CPoint(stepX, stepY);                                                             \
         i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(                                            \
-            pCell->m_x >> TILE_SHIFT_PX,                                                           \
-            pCell->m_y >> TILE_SHIFT_PX                                                            \
+            pCell->x >> TILE_SHIFT_PX,                                                             \
+            pCell->y >> TILE_SHIFT_PX                                                              \
         );                                                                                         \
         *pFlags = cell;                                                                            \
         if (IsCellPassable(cell, blockedMask, passableMask)) {                                     \
             return direction;                                                                      \
         }                                                                                          \
-    } while (0)
+    }
 
-#define TRY_DETOUR_DIAGONAL(x, y, direction)                                                       \
-    do {                                                                                           \
-        *pCell = Coord(x, y);                                                                      \
+#define TRY_DETOUR_DIAGONAL(stepX, stepY, direction)                                               \
+    {                                                                                              \
+        *pCell = CPoint(stepX, stepY);                                                             \
         i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(                                            \
-            pCell->m_x >> TILE_SHIFT_PX,                                                           \
-            pCell->m_y >> TILE_SHIFT_PX                                                            \
+            pCell->x >> TILE_SHIFT_PX,                                                             \
+            pCell->y >> TILE_SHIFT_PX                                                              \
         );                                                                                         \
         *pFlags = cell;                                                                            \
         if (IsCellPassable(cell, blockedMask, passableMask)) {                                     \
-            ySide = Coord(lastX, y);                                                               \
-            xSide = Coord(x, lastY);                                                               \
+            ySide = CPoint(lastX, stepY);                                                          \
+            xSide = CPoint(stepX, lastY);                                                          \
             sideY = g_gameReg->GetMapMgr()->CellFlagsAt(                                           \
-                ySide.m_x >> TILE_SHIFT_PX,                                                        \
-                ySide.m_y >> TILE_SHIFT_PX                                                         \
+                ySide.x >> TILE_SHIFT_PX,                                                          \
+                ySide.y >> TILE_SHIFT_PX                                                           \
             );                                                                                     \
             i32 sideX = g_gameReg->GetMapMgr()->CellFlagsAt(                                       \
-                xSide.m_x >> TILE_SHIFT_PX,                                                        \
-                xSide.m_y >> TILE_SHIFT_PX                                                         \
+                xSide.x >> TILE_SHIFT_PX,                                                          \
+                xSide.y >> TILE_SHIFT_PX                                                           \
             );                                                                                     \
             if ((sideY & BRICKZ_CELL_ROUTE_MASKB) && (sideX & BRICKZ_CELL_ROUTE_MASKB)) {          \
                 return direction;                                                                  \
             }                                                                                      \
         }                                                                                          \
-    } while (0)
+    }
 
 // @early-stop
 RVA(0x0006f2f0, 0x5248)
@@ -1662,28 +1653,28 @@ CDirection __stdcall FindDetourStep(
     i32 unusedX,
     i32 unusedY,
     GruntDirection dir,
-    Coord* pCell,
+    CPoint* pCell,
     i32* pFlags
 ) {
-    Coord ySide;
-    Coord xSide;
+    CPoint ySide;
+    CPoint xSide;
     i32 sideY;
-    if (grunt->GetFinalDestination() == Coord(goalX, goalY)) {
+    if (grunt->GetFinalDestination() == CPoint(goalX, goalY)) {
         return None;
     }
     i32 blockedMask = grunt->m_blockedMask | BRICKZ_CELL_OCCUPIED;
-    i32 lastX = grunt->m_tilePx.m_x;
-    i32 lastY = grunt->m_tilePx.m_y;
+    i32 lastX = grunt->m_tilePx.x;
+    i32 lastY = grunt->m_tilePx.y;
     i32 passableMask = grunt->m_passableMask;
     switch (dir) {
         case DIR_NORTH:
-            if (grunt->GetFinalDestination().m_x < goalX) {
+            if (grunt->GetFinalDestination().x < goalX) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
                 TRY_DETOUR_STEP(lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 return None;
-            } else if (grunt->GetFinalDestination().m_x > goalX) {
+            } else if (grunt->GetFinalDestination().x > goalX) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1698,13 +1689,13 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_SOUTH:
-            if (grunt->GetFinalDestination().m_x < goalX) {
+            if (grunt->GetFinalDestination().x < goalX) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 return None;
-            } else if (grunt->GetFinalDestination().m_x > goalX) {
+            } else if (grunt->GetFinalDestination().x > goalX) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
@@ -1719,13 +1710,13 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_EAST:
-            if (grunt->GetFinalDestination().m_y < goalY) {
+            if (grunt->GetFinalDestination().y < goalY) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 return None;
-            } else if (grunt->GetFinalDestination().m_y > goalY) {
+            } else if (grunt->GetFinalDestination().y > goalY) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
@@ -1740,13 +1731,13 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_WEST:
-            if (grunt->GetFinalDestination().m_y < goalY) {
+            if (grunt->GetFinalDestination().y < goalY) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 return None;
-            } else if (grunt->GetFinalDestination().m_y > goalY) {
+            } else if (grunt->GetFinalDestination().y > goalY) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1761,8 +1752,8 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_NORTHEAST: {
-            i32 deltaY = goalY - grunt->GetFinalDestination().m_y;
-            i32 deltaX = grunt->GetFinalDestination().m_x - goalX;
+            i32 deltaY = goalY - grunt->GetFinalDestination().y;
+            i32 deltaX = grunt->GetFinalDestination().x - goalX;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1785,8 +1776,8 @@ CDirection __stdcall FindDetourStep(
             break;
         }
         case DIR_SOUTHEAST: {
-            i32 deltaY = grunt->GetFinalDestination().m_y - goalY;
-            i32 deltaX = grunt->GetFinalDestination().m_x - goalX;
+            i32 deltaY = grunt->GetFinalDestination().y - goalY;
+            i32 deltaX = grunt->GetFinalDestination().x - goalX;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
@@ -1809,8 +1800,8 @@ CDirection __stdcall FindDetourStep(
             break;
         }
         case DIR_NORTHWEST: {
-            i32 deltaY = goalY - grunt->GetFinalDestination().m_y;
-            i32 deltaX = goalX - grunt->GetFinalDestination().m_x;
+            i32 deltaY = goalY - grunt->GetFinalDestination().y;
+            i32 deltaX = goalX - grunt->GetFinalDestination().x;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
@@ -1833,8 +1824,8 @@ CDirection __stdcall FindDetourStep(
             break;
         }
         case DIR_SOUTHWEST: {
-            i32 deltaY = grunt->GetFinalDestination().m_y - goalY;
-            i32 deltaX = goalX - grunt->GetFinalDestination().m_x;
+            i32 deltaY = grunt->GetFinalDestination().y - goalY;
+            i32 deltaX = goalX - grunt->GetFinalDestination().x;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
@@ -1861,6 +1852,8 @@ CDirection __stdcall FindDetourStep(
     }
     return None;
 }
+
+RVA_COMPGEN(0x00075a10, 0x12, ??0CPoint@@QAE@HH@Z)
 
 RVA(0x00075af0, 0x111)
 CGrunt* CGruntMgr::FindGruntAtPoint(
@@ -2483,9 +2476,9 @@ RVA(0x00077df0, 0x13d)
 CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
     CGrunt* best = NULL;
     i32 bestDist = INT_MAX;
-    Coord lastTilePx = w->TilePx();
-    i32 tileX = lastTilePx.m_x >> TILE_SHIFT_PX;
-    i32 tileY = lastTilePx.m_y >> TILE_SHIFT_PX;
+    CPoint lastTilePx = w->TilePx();
+    i32 tileX = lastTilePx.x >> TILE_SHIFT_PX;
+    i32 tileY = lastTilePx.y >> TILE_SHIFT_PX;
     i32 i = 0;
     CGrunt** rowPtr = m_units;
     for (; i < PLAYER_SLOT_COUNT; i++, rowPtr += TM_UNITS_PER_PLAYER) {
@@ -2510,14 +2503,14 @@ CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
     }
     i32 reach = w->GetDefenderRadius() + w->m_toolAA.right + 1;
     CRect box(
-        w->GetCurLocation().m_x - reach,
-        w->GetCurLocation().m_y - reach,
-        w->GetCurLocation().m_x + reach + 1,
-        w->GetCurLocation().m_y + reach + 1
+        w->GetCurLocation().x - reach,
+        w->GetCurLocation().y - reach,
+        w->GetCurLocation().x + reach + 1,
+        w->GetCurLocation().y + reach + 1
     );
     if (best != NULL) {
-        Coord tile = best->GetCurLocation();
-        if (!box.PtInRect(CPoint(tile.m_x, tile.m_y))) {
+        CPoint tile = best->GetCurLocation();
+        if (!box.PtInRect(CPoint(tile.x, tile.y))) {
             best = NULL;
         }
     }
@@ -2530,15 +2523,15 @@ RVA(0x00077f80, 0xab)
 CGrunt* CGruntMgr::GetClosestFriendlyGrunt(CGrunt* g) {
     CGrunt* best = NULL;
     i32 bestDist = INT_MAX;
-    Coord lastTilePx = g->TilePx();
+    CPoint lastTilePx = g->TilePx();
     i32 playerIndex = g->GetPlayerIndex();
-    i32 tileX = lastTilePx.m_x >> TILE_SHIFT_PX;
-    i32 tileY = lastTilePx.m_y >> TILE_SHIFT_PX;
+    i32 tileX = lastTilePx.x >> TILE_SHIFT_PX;
+    i32 tileY = lastTilePx.y >> TILE_SHIFT_PX;
     for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
         CGrunt* candidate = UnitAt(playerIndex, unitIndex);
         if (candidate != NULL) {
-            i32 dx = candidate->GetTileX() - tileX;
-            i32 dy = candidate->GetTileY() - tileY;
+            i32 dx = candidate->GetCurLocation().x - tileX;
+            i32 dy = candidate->GetCurLocation().y - tileY;
             i32 d = SquaredDistance(dx, dy);
             if (d < bestDist && d < g->GetDefenderRadius() * 2) {
                 best = candidate;
@@ -2601,8 +2594,8 @@ b32 CGruntMgr::DeselectGrunt(i32 playerIndex, i32 unitIndex, b32 removeFromGroup
             POSITION pos = m_selectionGroups[groupIndex].GetHeadPosition();
             while (pos != NULL) {
                 POSITION cur = pos;
-                Coord* p = static_cast<Coord*>(m_selectionGroups[groupIndex].GetNext(pos));
-                if (p->m_x == playerIndex && p->m_y == unitIndex) {
+                CPoint* p = static_cast<CPoint*>(m_selectionGroups[groupIndex].GetNext(pos));
+                if (p->x == playerIndex && p->y == unitIndex) {
                     g_coordPool.Push(p);
                     m_selectionGroups[groupIndex].RemoveAt(cur);
                 }
@@ -2612,8 +2605,8 @@ b32 CGruntMgr::DeselectGrunt(i32 playerIndex, i32 unitIndex, b32 removeFromGroup
     POSITION pos = m_selectedUnitIds.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
-        Coord* p = static_cast<Coord*>(m_selectedUnitIds.GetNext(pos));
-        if (p->m_x == playerIndex && p->m_y == unitIndex) {
+        CPoint* p = static_cast<CPoint*>(m_selectedUnitIds.GetNext(pos));
+        if (p->x == playerIndex && p->y == unitIndex) {
             if (m_selectedUnitIds.GetCount() == 1) {
                 ResetActionCursor();
             }
@@ -2621,14 +2614,14 @@ b32 CGruntMgr::DeselectGrunt(i32 playerIndex, i32 unitIndex, b32 removeFromGroup
             if (grunt != NULL) {
                 grunt->Deselect();
             }
-            Coord removedIdentity = *p;
+            CPoint removedIdentity = *p;
             if (m_cameraTargetIdentity == removedIdentity) {
                 StopCameraTracking();
             }
             CActionOptions* menu = m_actionOptionsMenu;
             if (menu != NULL) {
-                Coord selectedIdentity = *p;
-                Coord menuIdentity(menu->GetPlayerIndex(), menu->GetUnitIndex());
+                CPoint selectedIdentity = *p;
+                CPoint menuIdentity(menu->GetPlayerIndex(), menu->GetUnitIndex());
                 if (menuIdentity == selectedIdentity) {
                     ActionOptionsOff();
                 }
@@ -2645,8 +2638,8 @@ RVA(0x00078430, 0x7f)
 void CGruntMgr::DeselectAllGruntz() {
     POSITION pos = m_selectedUnitIds.GetHeadPosition();
     while (pos != NULL) {
-        Coord* payload = static_cast<Coord*>(m_selectedUnitIds.GetNext(pos));
-        CGrunt* grunt = UnitAt(payload->m_x, payload->m_y);
+        CPoint* payload = static_cast<CPoint*>(m_selectedUnitIds.GetNext(pos));
+        CGrunt* grunt = UnitAt(payload->x, payload->y);
         if (grunt != NULL) {
             grunt->Deselect();
             g_coordPool.Push(payload);
@@ -2661,8 +2654,8 @@ RVA(0x000784d0, 0x3a)
 b32 CGruntMgr::IsGruntSelected(i32 playerIndex, i32 unitIndex) {
     POSITION pos = m_selectedUnitIds.GetHeadPosition();
     while (pos != NULL) {
-        Coord* p = static_cast<Coord*>(m_selectedUnitIds.GetNext(pos));
-        if (p->m_x == playerIndex && p->m_y == unitIndex) {
+        CPoint* p = static_cast<CPoint*>(m_selectedUnitIds.GetNext(pos));
+        if (p->x == playerIndex && p->y == unitIndex) {
             return true;
         }
     }
@@ -2679,11 +2672,11 @@ void CGruntMgr::MoveSelectedGruntzToLocation(b32 isLocalCommand, i32 targetX, i3
     u8 unitIndices[0x80];
     POSITION pos = m_selectedUnitIds.GetHeadPosition();
     while (pos != NULL) {
-        Coord* selection = static_cast<Coord*>(m_selectedUnitIds.GetNext(pos));
-        CGrunt* grunt = UnitAt(selection->m_x, selection->m_y);
-        playerIndex = static_cast<u8>(selection->m_x);
+        CPoint* selection = static_cast<CPoint*>(m_selectedUnitIds.GetNext(pos));
+        CGrunt* grunt = UnitAt(selection->x, selection->y);
+        playerIndex = static_cast<u8>(selection->x);
         if (grunt->GetPlayerIndex() == g_curPlayer && grunt->IsBusy() == false) {
-            unitIndices[count] = static_cast<u8>(selection->m_y);
+            unitIndices[count] = static_cast<u8>(selection->y);
             count++;
         }
     }
@@ -2711,11 +2704,11 @@ void CGruntMgr::EnqueueSelectedToolUse(
     u8 unitIndices[0x80];
     POSITION pos = m_selectedUnitIds.GetHeadPosition();
     while (pos != NULL) {
-        Coord* selection = static_cast<Coord*>(m_selectedUnitIds.GetNext(pos));
-        CGrunt* grunt = UnitAt(selection->m_x, selection->m_y);
-        playerIndex = static_cast<u8>(selection->m_x);
+        CPoint* selection = static_cast<CPoint*>(m_selectedUnitIds.GetNext(pos));
+        CGrunt* grunt = UnitAt(selection->x, selection->y);
+        playerIndex = static_cast<u8>(selection->x);
         if (grunt->GetPlayerIndex() == g_curPlayer && grunt->IsBusy() == false) {
-            unitIndices[count] = static_cast<u8>(selection->m_y);
+            unitIndices[count] = static_cast<u8>(selection->y);
             count++;
         }
     }
@@ -2747,7 +2740,7 @@ void CGruntMgr::ClearSelectedUnitIds() {
 RVA(0x000788d0, 0x64)
 b32 CGruntMgr::UpdateCameraTracking() {
     CDynamic* targetObject =
-        UnitAt(m_cameraTargetIdentity.m_x, m_cameraTargetIdentity.m_y)->GetSpriteObject();
+        UnitAt(m_cameraTargetIdentity.x, m_cameraTargetIdentity.y)->GetSpriteObject();
     i32 y = targetObject->m_screenY;
     i32 x = targetObject->m_screenX;
     CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
@@ -3330,8 +3323,8 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
         this->StepOffTile(grunt, grunt->m_tilePx);
     }
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(
-        grunt->TilePx().m_x >> TILE_SHIFT_PX,
-        grunt->TilePx().m_y >> TILE_SHIFT_PX
+        grunt->TilePx().x >> TILE_SHIFT_PX,
+        grunt->TilePx().y >> TILE_SHIFT_PX
     );
     m_units[idx] = NULL;
     m_unitCountByPlayer[playerIndex] -= 1;
@@ -3564,14 +3557,14 @@ b32 CGruntMgr::Save(CArchiver* ar) {
     ar->Write(&n, sizeof(n));
     POSITION pos = m_selectedUnitIds.GetHeadPosition();
     while (pos != NULL) {
-        ar->Write(m_selectedUnitIds.GetNext(pos), sizeof(Coord));
+        ar->Write(m_selectedUnitIds.GetNext(pos), sizeof(CPoint));
     }
     for (i32 groupIndex = 0; groupIndex < SELECTION_GROUP_COUNT; groupIndex++) {
         n = static_cast<u32>(m_selectionGroups[groupIndex].GetCount());
         ar->Write(&n, sizeof(n));
         pos = m_selectionGroups[groupIndex].GetHeadPosition();
         while (pos != NULL) {
-            ar->Write(m_selectionGroups[groupIndex].GetNext(pos), sizeof(Coord));
+            ar->Write(m_selectionGroups[groupIndex].GetNext(pos), sizeof(CPoint));
         }
     }
     CSprite* cameraSprite = m_cameraSprite;
@@ -3672,16 +3665,16 @@ b32 CGruntMgr::Load(CArchiver* ar) {
 
     ar->Read(&count, sizeof(count));
     for (i = 0; i < count; i++) {
-        Coord* node = g_coordPool.Pop();
-        ar->Read(node, sizeof(Coord));
+        CPoint* node = g_coordPool.Pop();
+        ar->Read(node, sizeof(CPoint));
         m_selectedUnitIds.AddTail(node);
     }
 
     for (i32 groupIndex = 0; groupIndex < SELECTION_GROUP_COUNT; groupIndex++) {
         ar->Read(&count, sizeof(count));
         for (i = 0; i < count; i++) {
-            Coord* node = g_coordPool.Pop();
-            ar->Read(node, sizeof(Coord));
+            CPoint* node = g_coordPool.Pop();
+            ar->Read(node, sizeof(CPoint));
             m_selectionGroups[groupIndex].AddTail(node);
         }
     }
@@ -3772,8 +3765,8 @@ b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
         PickupType alt = grunt->GetEquippedToolType();
         if (alt == PICKUP_WAND) {
             g_gameReg->GetGruntMgr()->OnAction(
-                grunt->TilePx().m_x,
-                grunt->TilePx().m_y,
+                grunt->TilePx().x,
+                grunt->TilePx().y,
                 0,
                 0,
                 false,
@@ -4518,7 +4511,7 @@ RVA(0x0007cc60, 0xa7)
 b32 CGruntMgr::GroupSelectedGruntz(i32 idx) {
     POSITION pos = m_selectionGroups[idx].GetHeadPosition();
     while (pos != NULL) {
-        Coord* payload = static_cast<Coord*>(m_selectionGroups[idx].GetNext(pos));
+        CPoint* payload = static_cast<CPoint*>(m_selectionGroups[idx].GetNext(pos));
         if (payload != NULL) {
             g_coordPool.Push(payload);
         }
@@ -4526,8 +4519,8 @@ b32 CGruntMgr::GroupSelectedGruntz(i32 idx) {
     m_selectionGroups[idx].RemoveAll();
     pos = m_selectedUnitIds.GetHeadPosition();
     while (pos != NULL) {
-        Coord* src = static_cast<Coord*>(m_selectedUnitIds.GetNext(pos));
-        Coord* dst = g_coordPool.Pop();
+        CPoint* src = static_cast<CPoint*>(m_selectedUnitIds.GetNext(pos));
+        CPoint* dst = g_coordPool.Pop();
         *dst = *src;
         m_selectionGroups[idx].AddTail(dst);
     }
@@ -4556,10 +4549,10 @@ b32 CGruntMgr::SelectGroup(i32 slot) {
     bbox.top = plane->GetPlanePixelHeight() - 1;
     do {
         POSITION cur = pos;
-        Coord* payload = static_cast<Coord*>(m_selectionGroups[slot].GetNext(pos));
-        CGrunt* grunt = UnitAt(payload->m_x, payload->m_y);
+        CPoint* payload = static_cast<CPoint*>(m_selectionGroups[slot].GetNext(pos));
+        CGrunt* grunt = UnitAt(payload->x, payload->y);
         if (grunt != NULL) {
-            SelectGrunt(payload->m_x, payload->m_y, true, false);
+            SelectGrunt(payload->x, payload->y, true, false);
             if (m_lastRecalledGroup == slot) {
                 CDynamic* disp = grunt->GetSpriteObject();
                 i32 x = disp->m_screenX;
@@ -4601,8 +4594,8 @@ b32 CGruntMgr::CenterOnGruntz(b32 trackUnit) {
     bbox.right = 0;
     bbox.bottom = 0;
     do {
-        Coord* identity = static_cast<Coord*>(m_selectedUnitIds.GetNext(pos));
-        CGrunt* grunt = UnitAt(identity->m_x, identity->m_y);
+        CPoint* identity = static_cast<CPoint*>(m_selectedUnitIds.GetNext(pos));
+        CGrunt* grunt = UnitAt(identity->x, identity->y);
         if (grunt != NULL) {
             count++;
             CDynamic* object = grunt->GetSpriteObject();
@@ -4635,7 +4628,7 @@ void CGruntMgr::RemoveAllGroups() {
     for (i32 groupIndex = 0; groupIndex < SELECTION_GROUP_COUNT; groupIndex++) {
         POSITION pos = m_selectionGroups[groupIndex].GetHeadPosition();
         while (pos != NULL) {
-            Coord* payload = static_cast<Coord*>(m_selectionGroups[groupIndex].GetNext(pos));
+            CPoint* payload = static_cast<CPoint*>(m_selectionGroups[groupIndex].GetNext(pos));
             if (payload != NULL) {
                 g_coordPool.Push(payload);
             }
@@ -4691,8 +4684,8 @@ i32 CGruntMgr::GetGroup(i32 playerIndex, i32 unitIndex) {
     for (i32 groupIndex = 0; groupIndex < SELECTION_GROUP_COUNT; groupIndex++) {
         POSITION pos = m_selectionGroups[groupIndex].GetHeadPosition();
         while (pos != NULL) {
-            Coord* payload = static_cast<Coord*>(m_selectionGroups[groupIndex].GetNext(pos));
-            if (payload->m_x == playerIndex && payload->m_y == unitIndex) {
+            CPoint* payload = static_cast<CPoint*>(m_selectionGroups[groupIndex].GetNext(pos));
+            if (payload->x == playerIndex && payload->y == unitIndex) {
                 if (marker != 0) {
                     return SELECTION_GROUP_MARKER_MULTIPLE;
                 }
@@ -4767,8 +4760,8 @@ b32 CGruntMgr::ToggleToolTargeting() {
             PickupType v = grunt->GetEquippedToolType();
             if (v == PICKUP_WAND) {
                 g_gameReg->GetGruntMgr()->OnAction(
-                    grunt->TilePx().m_x,
-                    grunt->TilePx().m_y,
+                    grunt->TilePx().x,
+                    grunt->TilePx().y,
                     0,
                     0,
                     false,
@@ -4828,12 +4821,12 @@ b32 CGruntMgr::StopSelectedGruntz() {
     if (pos != NULL) {
         i32 localPlayerIndex = g_curPlayer;
         do {
-            Coord* identity = static_cast<Coord*>(m_selectedUnitIds.GetNext(pos));
+            CPoint* identity = static_cast<CPoint*>(m_selectedUnitIds.GetNext(pos));
 
-            CGrunt* grunt = UnitAt(identity->m_x, identity->m_y);
-            playerIndex = static_cast<char>(identity->m_x);
+            CGrunt* grunt = UnitAt(identity->x, identity->y);
+            playerIndex = static_cast<char>(identity->x);
             if (grunt->GetPlayerIndex() == localPlayerIndex && grunt->IsBusy() == false) {
-                unitIndices[count] = static_cast<u8>(identity->m_y);
+                unitIndices[count] = static_cast<u8>(identity->y);
                 count++;
             }
         } while (pos != NULL);

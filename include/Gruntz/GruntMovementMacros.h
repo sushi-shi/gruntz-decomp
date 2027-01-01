@@ -2,15 +2,15 @@
 #define GRUNTZ_GRUNTMOVEMENTMACROS_H
 
 #define GRUNT_AT_SAVED_SCREEN_POS(grunt)                                                           \
-    grunt->m_object->m_screenX == grunt->m_tilePx.m_x                                              \
-        && grunt->m_object->m_screenY == grunt->m_tilePx.m_y
+    grunt->m_object->m_screenX == grunt->m_tilePx.x                                                \
+        && grunt->m_object->m_screenY == grunt->m_tilePx.y
 
 #define GRUNT_NOT_AT_SAVED_SCREEN_POS(grunt)                                                       \
-    grunt->GetSpriteObject()->m_screenX != grunt->m_tilePx.m_x                                     \
-        || grunt->GetSpriteObject()->m_screenY != grunt->m_tilePx.m_y
+    grunt->GetSpriteObject()->m_screenX != grunt->m_tilePx.x                                       \
+        || grunt->GetSpriteObject()->m_screenY != grunt->m_tilePx.y
 
 #define GRUNT_OBJECT_AT_SAVED_SCREEN_POS(object, grunt)                                            \
-    object->m_screenX == grunt->m_tilePx.m_x && object->m_screenY == grunt->m_tilePx.m_y
+    object->m_screenX == grunt->m_tilePx.x && object->m_screenY == grunt->m_tilePx.y
 
 #define GRUNT_SCREEN_Y_AT_SAVED_POS(object, grunt) object->m_screenY == grunt->m_tilePx.m_y
 #define GRUNT_SCREEN_X_NOT_AT_SAVED_POS(object, grunt) object->m_screenX != grunt->m_tilePx.m_x
@@ -31,8 +31,8 @@
     AttackGrunt(                                                                                   \
         target->GetPlayerIndex(),                                                                  \
         target->GetUnitIndex(),                                                                    \
-        target->TilePx().m_x,                                                                      \
-        target->TilePx().m_y                                                                       \
+        target->TilePx().x,                                                                        \
+        target->TilePx().y                                                                         \
     )
 
 #define COMMIT_HIT_AND_RUN_ATTACK(target)                                                          \
@@ -74,7 +74,7 @@
 
 #define SETDIR(cell, nx, ny)                                                                       \
     do {                                                                                           \
-        newPos = Coord((nx), (ny));                                                                \
+        newPos = CPoint((nx), (ny));                                                               \
         m_facing = (cell);                                                                         \
     } while (0)
 
@@ -82,39 +82,39 @@
 
 #define MV_N                                                                                       \
     MV_VEC(N);                                                                                     \
-    m_tilePx.m_y -= 0x10
+    m_tilePx.y -= 0x10
 
 #define MV_S                                                                                       \
     MV_VEC(S);                                                                                     \
-    m_tilePx.m_y += 0x10
+    m_tilePx.y += 0x10
 
 #define MV_E                                                                                       \
     MV_VEC(E);                                                                                     \
-    m_tilePx.m_x += 0x10
+    m_tilePx.x += 0x10
 
 #define MV_W                                                                                       \
     MV_VEC(W);                                                                                     \
-    m_tilePx.m_x -= 0x10
+    m_tilePx.x -= 0x10
 
 #define MV_NE                                                                                      \
     MV_VEC(NE);                                                                                    \
-    m_tilePx.m_x += 0x10;                                                                          \
-    m_tilePx.m_y -= 0x10
+    m_tilePx.x += 0x10;                                                                            \
+    m_tilePx.y -= 0x10
 
 #define MV_NW                                                                                      \
     MV_VEC(NW);                                                                                    \
-    m_tilePx.m_x -= 0x10;                                                                          \
-    m_tilePx.m_y -= 0x10
+    m_tilePx.x -= 0x10;                                                                            \
+    m_tilePx.y -= 0x10
 
 #define MV_SE                                                                                      \
     MV_VEC(SE);                                                                                    \
-    m_tilePx.m_x += 0x10;                                                                          \
-    m_tilePx.m_y += 0x10
+    m_tilePx.x += 0x10;                                                                            \
+    m_tilePx.y += 0x10
 
 #define MV_SW                                                                                      \
     MV_VEC(SW);                                                                                    \
-    m_tilePx.m_x -= 0x10;                                                                          \
-    m_tilePx.m_y += 0x10
+    m_tilePx.x -= 0x10;                                                                            \
+    m_tilePx.y += 0x10
 
 #define INIT_TOY_USE_RECTS()                                                                       \
     do {                                                                                           \

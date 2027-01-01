@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/WwdGridIter.h>
 #include <Ints.h>
 #include <RectMacros.h>
@@ -22,6 +21,11 @@ GZ_ENUM_CONST_BEGIN(OutsideLevelMargin)
     OUTSIDE_LEVEL_MARGIN_Y = 220
 GZ_ENUM_CONST_END(OutsideLevelMargin)
 
+inline void SetPoint(POINT* point, i32 x, i32 y) {
+    point->x = x;
+    point->y = y;
+}
+
 struct CWwdSpatialMgr {
     CDynamicMgr* m_activeGroup;
     CWwdGrid* m_defaultRegionGrid;
@@ -35,7 +39,7 @@ struct CWwdSpatialMgr {
     i32 m_largeRegionHalfWidth, m_largeRegionHalfHeight;
     i32 m_smallRegionHalfWidth, m_smallRegionHalfHeight;
     RECT m_levelBounds;
-    Coord m_activeCenter;
+    POINT m_activeCenter;
     CWwdGridIter m_iter;
     CWwdGrid* m_iterationGrid;
 
@@ -54,11 +58,11 @@ struct CWwdSpatialMgr {
     );
     void FreeGrids();
     void SetActiveCenter(i32 x, i32 y) {
-        m_activeCenter.Set(x, y);
+        SetPoint(&m_activeCenter, x, y);
     }
     void ForgetActiveCenter() {
-        m_activeCenter.m_x = ACTIVE_CENTER_UNSET;
-        m_activeCenter.m_y = ACTIVE_CENTER_UNSET;
+        m_activeCenter.x = ACTIVE_CENTER_UNSET;
+        m_activeCenter.y = ACTIVE_CENTER_UNSET;
     }
     void SetDefaultRegionSize(const SIZE& size) {
         SET_RECT_COMPONENTS(m_defaultRegionRect, 0, 0, size.cx - 1, size.cy - 1);

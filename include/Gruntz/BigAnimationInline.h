@@ -13,9 +13,9 @@ template<class Logic> inline void CheckLargeAnimation(Logic* logic) {
     if (logic->GetSpriteObject()->GetFrameImage() == NULL) {
         return;
     }
-    if (FrameSize(logic->GetSpriteObject()->GetFrameImage()).m_x
+    if (FrameSize(logic->GetSpriteObject()->GetFrameImage()).x
             < g_ButeMgr.GetInt("World", "BigActHeight")
-        && FrameSize(logic->GetSpriteObject()->GetFrameImage()).m_y
+        && FrameSize(logic->GetSpriteObject()->GetFrameImage()).y
                < g_ButeMgr.GetInt("World", "BigActHeight")) {
         return;
     }

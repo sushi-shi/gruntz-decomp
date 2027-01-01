@@ -95,13 +95,13 @@ CVoiceTrigger::CVoiceTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     CENTER_OBJECT_ON_TILE(m_object);
     m_object->m_hitRect.left =
-        ScreenPos(m_object).m_x - (m_object->m_moveRect.left << TILE_SHIFT_PX) - 7;
+        ScreenPos(m_object).x - (m_object->m_moveRect.left << TILE_SHIFT_PX) - 7;
     m_object->m_hitRect.right =
-        ScreenPos(m_object).m_x + (m_object->m_moveRect.right << TILE_SHIFT_PX) + 7;
+        ScreenPos(m_object).x + (m_object->m_moveRect.right << TILE_SHIFT_PX) + 7;
     m_object->m_hitRect.top =
-        ScreenPos(m_object).m_y - (m_object->m_moveRect.top << TILE_SHIFT_PX) - 7;
+        ScreenPos(m_object).y - (m_object->m_moveRect.top << TILE_SHIFT_PX) - 7;
     m_object->m_hitRect.bottom =
-        ScreenPos(m_object).m_y + (m_object->m_moveRect.bottom << TILE_SHIFT_PX) + 7;
+        ScreenPos(m_object).y + (m_object->m_moveRect.bottom << TILE_SHIFT_PX) + 7;
 }
 
 RVA_DYNINIT(0x00119da0, 0xa, CGruntVoice::m_stateMap)

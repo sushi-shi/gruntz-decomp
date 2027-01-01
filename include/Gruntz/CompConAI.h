@@ -17,14 +17,13 @@
 
 class CGruntMgr;
 class CTileTriggerSwitchLogic;
-struct Coord;
 class CTriggerMgr;
 class CGruntzMgr;
 class CPlay;
 
 class CCompConAI {
 public:
-    const Coord& GetBaseTile() const {
+    const CPoint& GetBaseTile() const {
         return m_baseTile;
     }
 
@@ -47,7 +46,7 @@ public:
     b32 UpdateGooberGrunt(CGrunt* unit);
     b32 HasAvailableGooPuddleAt(i32 tileX, i32 tileY);
     b32 UpdateShovelzGrunt(CGrunt* unit);
-    Coord GetRandomWaypoint(CGrunt* unit, i32 targetPlayerIndex);
+    CPoint GetRandomWaypoint(CGrunt* unit, i32 targetPlayerIndex);
 
     b32 RouteUnitTo(
         CGrunt* unit,
@@ -60,15 +59,15 @@ public:
 
     b32 RouteUnitTo(
         CGrunt* unit,
-        Coord goal,
+        CPoint goal,
         i32 blockedMask,
         i32 passableMask,
         i32 clearEndpointFlags
     ) {
-        return RouteUnitTo(unit, goal.m_x, goal.m_y, blockedMask, passableMask, clearEndpointFlags);
+        return RouteUnitTo(unit, goal.x, goal.y, blockedMask, passableMask, clearEndpointFlags);
     }
 
-    b32 RouteUnitToGoal(CGrunt* unit, Coord goal, i32 blockedMask, i32 passableMask);
+    b32 RouteUnitToGoal(CGrunt* unit, CPoint goal, i32 blockedMask, i32 passableMask);
     b32 TrySpawnGrunt(b32 allowReserved);
     RVA(0x00034460, 0x3fc)
     b32 IsGruntIdle(CGrunt* unit) {
@@ -123,22 +122,21 @@ public:
 
     void ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupied);
     static void SetClaimTarget(POINT cell);
-    b32 SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, Coord tile);
-    b32 RouteToLinkedSwitch(CGrunt* unit, Coord tile);
+    b32 SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, CPoint tile);
+    b32 RouteToLinkedSwitch(CGrunt* unit, CPoint tile);
     CGrunt* PickRandomIdleUnit(i32 unused);
     b32 AcceptAlways(CGrunt* unit);
     b32 UpdateGauntletzGrunt(CGrunt* unit);
     b32 UpdateSpyzGrunt(CGrunt* unit);
     b32 UpdateAllGruntz();
     b32 RepathAroundBlockedTiles(CGrunt* unit);
-    CGrunt* FindNearestEnemyInBox(Coord center, i32 halfW, i32 halfH);
+    CGrunt* FindClosestGrunt(CPoint center, i32 halfW, i32 halfH);
     CGrunt* FindNearbyEnemy(CGrunt* unit) {
         i32 width = m_mapMgr->GetWidth();
         i32 height = m_mapMgr->GetHeight();
-        Coord searchTile;
-        unit->GetPos(&searchTile);
+        CPoint searchTile = unit->GetPos();
         ScreenTile(&searchTile);
-        return FindNearestEnemyInBox(
+        return FindClosestGrunt(
             searchTile,
             static_cast<i32>(static_cast<u32>(width) / 3),
             static_cast<i32>(static_cast<u32>(height) / 3)
@@ -154,13 +152,13 @@ public:
     b32 HandleUnitContact(CGrunt* actor, CGrunt* other);
     b32 RouteToNearbyPickup(CGrunt* unit);
 
-    b32 ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied);
+    b32 ResolveTileClaim(CGrunt* unit, CPoint cell, b32 requireUnoccupied);
     b32 RouteToNearbyEnemy(CGrunt* unit);
     b32 TrackAssignedEnemy(CGrunt* unit);
     b32 AdvanceToEnemyBase(CGrunt* unit);
 
     b32 ResolveArrival(CGrunt* g);
-    inline void UseToolAt(CGrunt* unit, const Coord& tile);
+    inline void UseToolAt(CGrunt* unit, const CPoint& tile);
     b32 PursueNearbyEnemy(CGrunt* unit);
     b32 StepDefenderUnit(CGrunt* grunt);
 
@@ -221,7 +219,7 @@ public:
     i32 m_gooPuddleSearchDelay;
     i32 m_inactiveTargetRerouteDelay;
     i32 m_nearbyRouteSearchDelay;
-    Coord m_baseTile;
+    CPoint m_baseTile;
     i32 m_reserved0d8;
 
     CPtrArray m_spawnTiles;
@@ -235,8 +233,8 @@ public:
         return m_attackWaypoints.GetSize();
     }
 
-    Coord* GetAttackWaypoint(i32 index) {
-        return static_cast<Coord*>(m_attackWaypoints.GetAt(index));
+    CPoint* GetAttackWaypoint(i32 index) {
+        return static_cast<CPoint*>(m_attackWaypoints.GetAt(index));
     }
     CDWordArray m_reserved104;
     CDWordArray m_reserved118;

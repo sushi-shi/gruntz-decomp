@@ -62,7 +62,7 @@ public:
     b32 OnRButtonDown(u16 unusedFlags, i32 unusedX, i32 unusedY);
     b32 OnRButtonUp(u16 unusedFlags, i32 cursorX, i32 cursorY);
     b32 OnMouseMove(u16 unusedFlags, i32 cursorX, i32 cursorY);
-    b32 ScreenPointToCell(i32 cursorX, i32 cursorY, Coord* cell, i32 snapMargin);
+    b32 ScreenPointToCell(i32 cursorX, i32 cursorY, CPoint* cell, i32 snapMargin);
 
 private:
     b32 CreateSurface();

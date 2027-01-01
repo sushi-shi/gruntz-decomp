@@ -65,7 +65,7 @@ CGruntzMapMgr::AcquireCellOccupancy(i32 tileX, i32 tileY, i32 playerIndex, i32 u
 
 inline void CGruntzMapMgr::RecycleCells() {
     for (i32 i = 0; i < m_exitCells.GetSize(); i++) {
-        Coord* elem = static_cast<Coord*>(m_exitCells.GetAt(i));
+        CPoint* elem = static_cast<CPoint*>(m_exitCells.GetAt(i));
         if (elem != NULL) {
             g_coordPool.Push(elem);
         }

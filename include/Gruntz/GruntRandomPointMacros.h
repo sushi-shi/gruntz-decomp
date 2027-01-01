@@ -16,12 +16,12 @@
 #define SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, point)                        \
     i32 spanX = abs(object->m_moveRect.right - object->m_moveRect.left);                           \
     i32 spanY = abs(object->m_moveRect.bottom - object->m_moveRect.top);                           \
-    Coord point(object->m_moveRect.left, object->m_moveRect.top);                                  \
+    CPoint point(object->m_moveRect.left, object->m_moveRect.top);                                 \
     if (spanX != 0) {                                                                              \
-        point.m_x += rand() % spanX;                                                               \
+        point.x += rand() % spanX;                                                                 \
     }                                                                                              \
     if (spanY != 0) {                                                                              \
-        point.m_y += rand() % spanY;                                                               \
+        point.y += rand() % spanY;                                                                 \
     }
 
 #define SELECT_RANDOM_EXTENT_POINT_SEPARATE_BASE(object, baseX, spanX, baseY, spanY, outX, outY)   \

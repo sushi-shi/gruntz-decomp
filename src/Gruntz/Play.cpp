@@ -310,7 +310,7 @@ void CPlay::Term() {
         FreePlacedObjectCells(group);
     }
     for (i = 0; i < CameraBookmarkCount(); i++) {
-        Coord* bookmark = CameraBookmarkAt(i);
+        CPoint* bookmark = CameraBookmarkAt(i);
         if (bookmark != NULL) {
             g_coordPool.Push(bookmark);
         }
@@ -1371,7 +1371,7 @@ void CPlay::ClearLevelState() {
         FreePlacedObjectCells(k);
     }
     for (i = 0; i < CameraBookmarkCount(); i++) {
-        Coord* node = CameraBookmarkAt(i);
+        CPoint* node = CameraBookmarkAt(i);
         if (node != NULL) {
             g_coordPool.Push(node);
         }
@@ -1769,7 +1769,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
             i32 scrollX = mainPlane->GetScrollPixelX();
             i32 scrollY = mainPlane->GetScrollPixelY();
-            Coord* bookmark;
+            CPoint* bookmark;
             if (CameraBookmarkCount() < MAX_CAMERA_BOOKMARKS) {
                 bookmark = g_coordPool.Pop();
             } else {
@@ -1779,7 +1779,8 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
                     m_cameraBookmarkIndex = CameraBookmarkCount() - 1;
                 }
             }
-            bookmark->Set(scrollX, scrollY);
+            bookmark->x = scrollX;
+            bookmark->y = scrollY;
             if (m_cameraBookmarkIndex == CameraBookmarkCount() - 1) {
                 m_cameraBookmarks.Add(bookmark);
                 m_cameraBookmarkIndex++;
@@ -1801,8 +1802,8 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
                 m_cameraBookmarkIndex = 0;
             }
         }
-        Coord* bookmark = CameraBookmarkAt(m_cameraBookmarkIndex);
-        SetViewCenter(bookmark->m_x, bookmark->m_y);
+        CPoint* bookmark = CameraBookmarkAt(m_cameraBookmarkIndex);
+        SetViewCenter(bookmark->x, bookmark->y);
         return true;
     }
 
@@ -1814,7 +1815,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         if (index < 0) {
             return true;
         }
-        Coord* bookmark = CameraBookmarkAt(index);
+        CPoint* bookmark = CameraBookmarkAt(index);
         m_cameraBookmarks.RemoveAt(index);
         g_coordPool.Push(bookmark);
         if (--m_cameraBookmarkIndex != -1) {
@@ -2534,17 +2535,17 @@ b32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
 
         CPoint point = m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(x, y));
         for (i32 i = 0; i < StartMarkerCount(); i++) {
-            Coord* marker = StartMarkerAt(i);
+            CPoint* marker = StartMarkerAt(i);
             if (marker == NULL) {
                 continue;
             }
             RECT markerRect;
             SetRect(
                 &markerRect,
-                marker->m_x - TILE_HALF_PX,
-                marker->m_y - TILE_HALF_PX,
-                marker->m_x + TILE_HALF_PX,
-                marker->m_y + TILE_HALF_PX
+                marker->x - TILE_HALF_PX,
+                marker->y - TILE_HALF_PX,
+                marker->x + TILE_HALF_PX,
+                marker->y + TILE_HALF_PX
             );
             if (::PtInRect(&markerRect, point.x, point.y)) {
                 if (!m_statusBar->TakeGrunt()) {
@@ -2620,8 +2621,8 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
         LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
         if (::PtInRect(&viewport, x, y)) {
             CPoint point = m_world->GetLevel()->ViewportToWorld(CPoint(x, y));
-            m_tileClick.m_x = (point.x & ~TILE_MASK_PX) + TILE_HALF_PX;
-            m_tileClick.m_y = (point.y & ~TILE_MASK_PX) + TILE_HALF_PX;
+            m_tileClick.x = (point.x & ~TILE_MASK_PX) + TILE_HALF_PX;
+            m_tileClick.y = (point.y & ~TILE_MASK_PX) + TILE_HALF_PX;
             CGruntMgr* gruntMgr = m_mgr->GetGruntMgr();
             if (gruntMgr->m_actionOptionsMenu != NULL
                 && gruntMgr->m_actionOptionsMenu->IsActive() != false) {
@@ -2629,8 +2630,8 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
                 return true;
             }
             gruntMgr->OnAction(
-                m_tileClick.m_x,
-                m_tileClick.m_y,
+                m_tileClick.x,
+                m_tileClick.y,
                 point.x,
                 point.y,
                 true,
@@ -3075,8 +3076,8 @@ b32 CPlay::SetCursor(i32 cursorId, b32 targetValid) {
         if (m_cursorSnapSprite != NULL) {
             m_cursorSnapSprite->Hide();
         }
-        m_cursorOffset.m_x = 0;
-        m_cursorOffset.m_y = 0;
+        m_cursorOffset.x = 0;
+        m_cursorOffset.y = 0;
         m_pickupPlacementActive = true;
         m_cursorTargetValid = false;
     } else if (cursorId == IDX(CURSOR_POINTER)) {
@@ -3086,8 +3087,8 @@ b32 CPlay::SetCursor(i32 cursorId, b32 targetValid) {
         if (m_cursorSnapSprite != NULL) {
             m_cursorSnapSprite->Show();
         }
-        m_cursorOffset.m_x = 16;
-        m_cursorOffset.m_y = 16;
+        m_cursorOffset.x = 16;
+        m_cursorOffset.y = 16;
         m_cursorTargetValid = false;
     } else if (cursorId == IDX(CURSOR_FLAILINGGRUNT)) {
         if (!SetCursorImages("GAME_CURSORZ_FLAILINGGRUNT", 1, true, 100, true)) {
@@ -3096,8 +3097,8 @@ b32 CPlay::SetCursor(i32 cursorId, b32 targetValid) {
         if (m_cursorSnapSprite != NULL) {
             m_cursorSnapSprite->Hide();
         }
-        m_cursorOffset.m_x = 0;
-        m_cursorOffset.m_y = 0;
+        m_cursorOffset.x = 0;
+        m_cursorOffset.y = 0;
         m_gruntPlacementActive = true;
         m_cursorTargetValid = false;
         g_gameReg->GetVoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_SCARED, -1, true, -1, -1);
@@ -3278,8 +3279,8 @@ b32 CPlay::SetCursor(i32 cursorId, b32 targetValid) {
         if (m_cursorSnapSprite != NULL) {
             m_cursorSnapSprite->Hide();
         }
-        m_cursorOffset.m_x = 0;
-        m_cursorOffset.m_y = 0;
+        m_cursorOffset.x = 0;
+        m_cursorOffset.y = 0;
         m_cursorTargetValid = targetValid;
     }
     m_cursorId = cursorId;
@@ -3344,8 +3345,8 @@ b32 CPlay::UpdateCursor(unsigned long elapsedMs) {
 
 RVA(0x000d0b30, 0x200)
 b32 CPlay::DrawCursor(CVirtPage* page) {
-    i32 x = m_cursorX + m_cursorOffset.m_x;
-    i32 y = m_cursorY + m_cursorOffset.m_y;
+    i32 x = m_cursorX + m_cursorOffset.x;
+    i32 y = m_cursorY + m_cursorOffset.y;
 
     CDirectDrawSurface* savedPixels;
     RECT* screenRect;
@@ -4682,9 +4683,9 @@ b32 CPlay::AddObjects() {
             }
         } else if (dispatch == GruntCreationPoint) {
             if (object->GetSmarts() == g_curPlayer) {
-                Coord* marker = g_coordPool.Pop();
-                marker->m_x = (object->GetScreenX() & ~TILE_MASK_PX) + TILE_HALF_PX;
-                marker->m_y = (object->GetScreenY() & ~TILE_MASK_PX) + TILE_HALF_PX;
+                CPoint* marker = g_coordPool.Pop();
+                marker->x = (object->GetScreenX() & ~TILE_MASK_PX) + TILE_HALF_PX;
+                marker->y = (object->GetScreenY() & ~TILE_MASK_PX) + TILE_HALF_PX;
                 m_startMarkers.Add(marker);
             }
         } else if (dispatch == Brickz) {
@@ -4758,9 +4759,9 @@ b32 CPlay::AddObjects() {
             );
         } else if (dispatch == WarpStonePad) {
             if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-                Coord* cell = g_coordPool.Pop();
-                cell->m_x = object->GetScreenX() >> TILE_SHIFT_PX;
-                cell->m_y = object->GetScreenY() >> TILE_SHIFT_PX;
+                CPoint* cell = g_coordPool.Pop();
+                cell->x = object->GetScreenX() >> TILE_SHIFT_PX;
+                cell->y = object->GetScreenY() >> TILE_SHIFT_PX;
                 m_placedObjectCells[object->GetScore()].Add(cell);
             }
         }
@@ -5003,19 +5004,19 @@ b32 CPlay::CanCreateGrunt(i32 x, i32 y, i32* outX, i32* outY) {
     if (player != NULL
         && g_gameReg->GetGruntMgr()->m_unitCountByPlayer[playerIndex] < player->GetMaxGruntz()) {
         for (i32 i = 0; i < StartMarkerCount(); i++) {
-            Coord* marker = StartMarkerAt(i);
+            CPoint* marker = StartMarkerAt(i);
             if (marker != NULL) {
                 RECT markerRect;
                 SetRect(
                     &markerRect,
-                    marker->m_x - TILE_SIZE_PX,
-                    marker->m_y - TILE_SIZE_PX,
-                    marker->m_x + TILE_SIZE_PX,
-                    marker->m_y + TILE_SIZE_PX
+                    marker->x - TILE_SIZE_PX,
+                    marker->y - TILE_SIZE_PX,
+                    marker->x + TILE_SIZE_PX,
+                    marker->y + TILE_SIZE_PX
                 );
                 if (::PtInRect(&markerRect, x, y)) {
-                    *outX = marker->m_x;
-                    *outY = marker->m_y;
+                    *outX = marker->x;
+                    *outY = marker->y;
                     return true;
                 }
             }
@@ -5647,7 +5648,7 @@ b32 CPlay::Save(CArchiver* ar) {
     i32 count = StartMarkerCount();
     ar->Write(&count, sizeof(count));
     for (u32 marker = 0; marker < static_cast<u32>(count); marker++) {
-        ar->Write(StartMarkerAt(marker), sizeof(Coord));
+        ar->Write(StartMarkerAt(marker), sizeof(CPoint));
     }
 
     for (i32 anchor = 0; anchor < 4; anchor++) {
@@ -5658,7 +5659,7 @@ b32 CPlay::Save(CArchiver* ar) {
         count = PlacedObjectCellCount(group);
         ar->Write(&count, sizeof(count));
         for (u32 cell = 0; cell < static_cast<u32>(count); cell++) {
-            ar->Write(PlacedObjectCellAt(group, cell), sizeof(Coord));
+            ar->Write(PlacedObjectCellAt(group, cell), sizeof(CPoint));
         }
     }
 
@@ -5720,7 +5721,7 @@ b32 CPlay::Save(CArchiver* ar) {
     count = CameraBookmarkCount();
     ar->Write(&count, sizeof(count));
     for (i32 i = 0; i < CameraBookmarkCount(); i++) {
-        Coord* bookmark = CameraBookmarkAt(i);
+        CPoint* bookmark = CameraBookmarkAt(i);
         if (bookmark != NULL) {
             ar->Write(bookmark, sizeof(*bookmark));
         }
@@ -5755,7 +5756,7 @@ b32 CPlay::Load(CArchiver* ar) {
     FreeStartMarkers();
     ar->Read(&count, sizeof(count));
     for (u32 marker = 0; marker < static_cast<u32>(count); marker++) {
-        Coord* node = g_coordPool.Pop();
+        CPoint* node = g_coordPool.Pop();
         ar->Read(node, sizeof(*node));
         m_startMarkers.Add(node);
     }
@@ -5768,7 +5769,7 @@ b32 CPlay::Load(CArchiver* ar) {
         FreePlacedObjectCells(group);
         ar->Read(&count, sizeof(count));
         for (u32 cell = 0; cell < static_cast<u32>(count); cell++) {
-            Coord* node = g_coordPool.Pop();
+            CPoint* node = g_coordPool.Pop();
             ar->Read(node, sizeof(*node));
             m_placedObjectCells[group].Add(node);
         }
@@ -5830,7 +5831,7 @@ b32 CPlay::Load(CArchiver* ar) {
 
     ar->Read(&count, sizeof(count));
     for (i32 i = 0; i < CameraBookmarkCount(); i++) {
-        Coord* bookmark = CameraBookmarkAt(i);
+        CPoint* bookmark = CameraBookmarkAt(i);
         if (bookmark) {
             g_coordPool.Push(bookmark);
         }
@@ -5838,7 +5839,7 @@ b32 CPlay::Load(CArchiver* ar) {
     m_cameraBookmarks.RemoveAll();
     m_cameraBookmarks.SetSize(count);
     for (u32 j = 0; j < static_cast<u32>(count); j++) {
-        Coord* bookmark = g_coordPool.Pop();
+        CPoint* bookmark = g_coordPool.Pop();
         ar->Read(bookmark, sizeof(*bookmark));
         SetCameraBookmarkAt(j, bookmark);
     }
@@ -6385,15 +6386,15 @@ i32 CPlay::ClearPlacedObjects() {
         b32 done = false;
         while (!done) {
             if (i < PlacedObjectCellCount(group)) {
-                Coord* cell = PlacedObjectCellAt(group, i);
-                i32 occupantId = g_gameReg->GetMapMgr()->ObjectIdAt(cell->m_x, cell->m_y);
+                CPoint* cell = PlacedObjectCellAt(group, i);
+                i32 occupantId = g_gameReg->GetMapMgr()->ObjectIdAt(cell->x, cell->y);
                 if (occupantId != 0) {
                     CDynamic* occupant = LookupObjectById(
                         g_gameReg->World()->GetDynamicMgr()->m_objectsById,
                         occupantId
                     );
                     if (occupant == NULL) {
-                        g_gameReg->GetMapMgr()->SetObjectIdAt(cell->m_x, cell->m_y, 0);
+                        g_gameReg->GetMapMgr()->SetObjectIdAt(cell->x, cell->y, 0);
                         m_placedObjectCells[group].RemoveAt(i);
                         g_coordPool.Push(cell);
                         return -1;

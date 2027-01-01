@@ -23,8 +23,8 @@ const u32 g_defaultMaxStep = 24;
 RVA(0x0016ea90, 0x234)
 void CMovingLogic::Move() {
 
-    m_previousScreenPosition.m_x = static_cast<i32>(Motion()->m_position.m_x);
-    m_previousScreenPosition.m_y = static_cast<i32>(Motion()->m_position.m_y);
+    m_previousScreenX = static_cast<i32>(Motion()->m_position.m_x);
+    m_previousScreenY = static_cast<i32>(Motion()->m_position.m_y);
     Motion()->Step(static_cast<double>(g_frameTime) * 0.001 - Motion()->m_time);
 
     if ((m_object->m_flags & IDX(WWD_GAME_OBJECT_FLAG_ON_CARRIER)) && m_object->m_carrier != NULL) {
@@ -72,12 +72,12 @@ void CMovingLogic::Move() {
             return;
         }
         if (f & IDX(MOVE_RESULT_TILE_RIGHT)) {
-            Motion()->m_maxBounds.m_x = static_cast<double>(m_previousScreenPosition.m_x);
+            Motion()->m_maxBounds.m_x = static_cast<double>(m_previousScreenX);
             Motion()->m_velocity.m_x = Motion()->m_velocity.m_x * -0.5;
             return;
         }
         if (f & IDX(MOVE_RESULT_TILE_LEFT)) {
-            Motion()->m_minBounds.m_x = static_cast<double>(m_previousScreenPosition.m_x);
+            Motion()->m_minBounds.m_x = static_cast<double>(m_previousScreenX);
             Motion()->m_velocity.m_x = Motion()->m_velocity.m_x * -0.5;
         }
     }
@@ -192,8 +192,8 @@ i32 CMovingLogic::Archive(CArchiver* arc, i32 mode, u32 typeId, long object) {
             istrstream accum(buf, len);
             ReadCurve(accum, *Motion());
             delete[] buf;
-            arc->Read(&m_previousScreenPosition.m_x, sizeof(m_previousScreenPosition.m_x));
-            arc->Read(&m_previousScreenPosition.m_y, sizeof(m_previousScreenPosition.m_y));
+            arc->Read(&m_previousScreenX, sizeof(m_previousScreenX));
+            arc->Read(&m_previousScreenY, sizeof(m_previousScreenY));
             arc->Read(&m_collisionFlags, sizeof(m_collisionFlags));
             arc->Read(&m_moveFlags, sizeof(m_moveFlags));
 
@@ -207,8 +207,8 @@ i32 CMovingLogic::Archive(CArchiver* arc, i32 mode, u32 typeId, long object) {
             i32 len = accum.pcount();
             arc->Write(&len, sizeof(len));
             arc->Write(accum.str(), len);
-            arc->Write(&m_previousScreenPosition.m_x, sizeof(m_previousScreenPosition.m_x));
-            arc->Write(&m_previousScreenPosition.m_y, sizeof(m_previousScreenPosition.m_y));
+            arc->Write(&m_previousScreenX, sizeof(m_previousScreenX));
+            arc->Write(&m_previousScreenY, sizeof(m_previousScreenY));
             arc->Write(&m_collisionFlags, sizeof(m_collisionFlags));
             arc->Write(&m_moveFlags, sizeof(m_moveFlags));
 

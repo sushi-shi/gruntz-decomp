@@ -4,26 +4,26 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 
-inline CDirection MovementDirection(const Coord& from, const Coord& to) {
-    if (to.m_x > from.m_x) {
-        if (to.m_y > from.m_y) {
+inline CDirection MovementDirection(const CPoint& from, const CPoint& to) {
+    if (to.x > from.x) {
+        if (to.y > from.y) {
             return SE;
         }
-        if (to.m_y == from.m_y) {
+        if (to.y == from.y) {
             return E;
         }
         return NE;
     }
-    if (to.m_x < from.m_x) {
-        if (to.m_y > from.m_y) {
+    if (to.x < from.x) {
+        if (to.y > from.y) {
             return SW;
         }
-        if (to.m_y == from.m_y) {
+        if (to.y == from.y) {
             return W;
         }
         return NW;
     }
-    if (to.m_y < from.m_y) {
+    if (to.y < from.y) {
         return N;
     }
     return S;

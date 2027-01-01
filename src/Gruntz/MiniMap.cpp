@@ -968,7 +968,7 @@ b32 CMiniMap::SetTileSet8Colors() {
 
 RVA(0x000a9480, 0x5c)
 b32 CMiniMap::OnLButtonDown(u16, i32 cursorX, i32 cursorY) {
-    Coord cell;
+    CPoint cell;
     if (!ScreenPointToCell(cursorX, cursorY, &cell, MINIMAP_SNAP_MARGIN_PX)) {
         return false;
     }
@@ -976,8 +976,8 @@ b32 CMiniMap::OnLButtonDown(u16, i32 cursorX, i32 cursorY) {
     CPlay* play = static_cast<CPlay*>(m_gameMgr->GetCurrentState());
     if (play != NULL) {
         play->SetViewCenter(
-            cell.m_x * TILE_SIZE_PX + TILE_HALF_PX,
-            cell.m_y * TILE_SIZE_PX + TILE_HALF_PX
+            cell.x * TILE_SIZE_PX + TILE_HALF_PX,
+            cell.y * TILE_SIZE_PX + TILE_HALF_PX
         );
     }
     m_panActive = true;
@@ -1001,13 +1001,13 @@ b32 CMiniMap::OnRButtonDown(u16, i32, i32) {
 
 RVA(0x000a9550, 0x5b)
 b32 CMiniMap::OnRButtonUp(u16, i32 cursorX, i32 cursorY) {
-    Coord cell;
+    CPoint cell;
     if (!ScreenPointToCell(cursorX, cursorY, &cell, MINIMAP_SNAP_MARGIN_PX)) {
         return false;
     }
     g_gameReg->GetGruntMgr()->OnAction(
-        cell.m_x * TILE_SIZE_PX + TILE_HALF_PX,
-        cell.m_y * TILE_SIZE_PX + TILE_HALF_PX,
+        cell.x * TILE_SIZE_PX + TILE_HALF_PX,
+        cell.y * TILE_SIZE_PX + TILE_HALF_PX,
         0,
         0,
         0,
@@ -1022,22 +1022,22 @@ b32 CMiniMap::OnMouseMove(u16, i32 cursorX, i32 cursorY) {
     if (!m_panActive) {
         return false;
     }
-    Coord cell;
+    CPoint cell;
     if (!ScreenPointToCell(cursorX, cursorY, &cell, MINIMAP_SNAP_MARGIN_PX)) {
         return false;
     }
     CPlay* play = static_cast<CPlay*>(m_gameMgr->GetCurrentState());
     if (play != NULL) {
         play->SetViewCenter(
-            cell.m_x * TILE_SIZE_PX + TILE_HALF_PX,
-            cell.m_y * TILE_SIZE_PX + TILE_HALF_PX
+            cell.x * TILE_SIZE_PX + TILE_HALF_PX,
+            cell.y * TILE_SIZE_PX + TILE_HALF_PX
         );
     }
     return true;
 }
 
 RVA(0x000a9660, 0xca)
-b32 CMiniMap::ScreenPointToCell(i32 cursorX, i32 cursorY, Coord* cell, i32 snapMargin) {
+b32 CMiniMap::ScreenPointToCell(i32 cursorX, i32 cursorY, CPoint* cell, i32 snapMargin) {
     if (cursorX < m_boundsRect.left || cursorX > m_boundsRect.right || cursorY < m_boundsRect.top
         || cursorY > m_boundsRect.bottom) {
         return false;
@@ -1061,9 +1061,9 @@ b32 CMiniMap::ScreenPointToCell(i32 cursorX, i32 cursorY, Coord* cell, i32 snapM
         return false;
     }
 
-    cell->m_x = cursorX - m_drawRect.left;
-    cell->m_y = cursorY - m_drawRect.top;
-    cell->m_x /= m_cellScale;
-    cell->m_y /= m_cellScale;
+    cell->x = cursorX - m_drawRect.left;
+    cell->y = cursorY - m_drawRect.top;
+    cell->x /= m_cellScale;
+    cell->y /= m_cellScale;
     return true;
 }

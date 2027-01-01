@@ -14,7 +14,7 @@ modelling question in a named direction:
 
 CGrunt::SetBombDestination 0x52c70 is the worked positive and is the fixture the
 `--control` self-test runs: retail stores the two halves straight out of EBX
-and EDI with a `mov ecx,esi` BETWEEN them, and the `Coord next` model we had
+and EDI with a `mov ecx,esi` BETWEEN them, and the `CPoint next` model we had
 reloaded the struct's frame home into an adjacent store pair instead.
 
 FOUR THINGS MAKE THE IDENTICAL COPY SHAPE AND ARE NOT AN AGGREGATE. Each was
@@ -66,7 +66,7 @@ straight out of memory (`cmp [obj+K],r`) and only touches the second on the
 fall-through. Three kinds: PAIR (both halves in registers, no conditional
 branch between), SPLIT (a branch separates the touches), MEMOP (a half is
 consumed as a memory operand and never loaded). CGruntMgr::UseToyAt
-0x6e120 is the worked positive: one `Coord` copy per compared pair took it
+0x6e120 is the worked positive: one `CPoint` copy per compared pair took it
 87.70 -> 88.73 and made the whole region instruction-for-instruction retail's.
 Calibration on the 100% rows: 1515 comparable keys, 1515 agree, zero rows.
 
@@ -406,7 +406,7 @@ def _parse(text):
     return out
 
 
-#: SetBombDestination 0x52c70: the `Coord next` model we had, and retail
+#: SetBombDestination 0x52c70: the `CPoint next` model we had, and retail
 FIXTURE_AGGREGATE = """
 mov DWORD PTR [esp+0x18],ebx
 mov DWORD PTR [esp+0x1c],edi

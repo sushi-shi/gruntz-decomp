@@ -42,21 +42,21 @@
 
 RVA(0x000ee800, 0x971)
 b32 CGrunt::UpdateDefender() {
-    Coord postTile = m_defenderPx;
+    CPoint postTile = DefenderPosition();
     ScreenTile(&postTile);
 
     i32 reach = m_defenderRadius + m_toolAA.right - 1;
     i32 routeRadius = m_defenderRadius - 1;
     CRect reachArea(
-        postTile.m_x - reach,
-        postTile.m_y - reach,
-        postTile.m_x + reach + 1,
-        postTile.m_y + reach + 1
+        postTile.x - reach,
+        postTile.y - reach,
+        postTile.x + reach + 1,
+        postTile.y + reach + 1
     );
 
     {
-        i32 dx = abs(GetCurLocation().m_x - (m_defenderPx.m_x >> TILE_SHIFT_PX));
-        i32 dy = abs(GetCurLocation().m_y - (m_defenderPx.m_y >> TILE_SHIFT_PX));
+        i32 dx = abs(GetCurLocation().x - (m_defenderPx.x >> TILE_SHIFT_PX));
+        i32 dy = abs(GetCurLocation().y - (m_defenderPx.y >> TILE_SHIFT_PX));
         if (Max(dx, dy) > m_defenderRadius) {
             m_defenderPx = m_tilePx;
             return true;
@@ -103,16 +103,16 @@ b32 CGrunt::UpdateDefender() {
     }
 
     if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-        Coord enemyTile = ScreenTile(enemy);
-        i32 dx = abs(enemyTile.m_x - postTile.m_x);
-        i32 dy = abs(enemyTile.m_y - postTile.m_y);
+        CPoint enemyTile = ScreenTile(enemy);
+        i32 dx = abs(enemyTile.x - postTile.x);
+        i32 dy = abs(enemyTile.y - postTile.y);
         if (Max(dx, dy) < m_defenderRadius + m_toolAA.right) {
             if (m_enemyDetectVoicePending != false) {
                 PlayVoiceInView(VOICE_ENEMYDETECT);
                 m_enemyDetectVoicePending = false;
             }
 
-            if (reachArea.PtInRect(CPoint(enemyTile.m_x, enemyTile.m_y)) && m_defenderRadius > 1) {
+            if (reachArea.PtInRect(CPoint(enemyTile.x, enemyTile.y)) && m_defenderRadius > 1) {
                 RECT searchBounds = g_gameReg->GetMapMgr()->GetSearchBounds();
                 CDWordArray savedFlags;
                 for (i32 saveY = searchBounds.top; saveY < searchBounds.bottom + 1; saveY++) {
@@ -123,17 +123,17 @@ b32 CGrunt::UpdateDefender() {
                     }
                 }
 
-                i32 postX = m_defenderPx.m_x >> TILE_SHIFT_PX;
-                i32 postY = m_defenderPx.m_y >> TILE_SHIFT_PX;
+                i32 postX = m_defenderPx.x >> TILE_SHIFT_PX;
+                i32 postY = m_defenderPx.y >> TILE_SHIFT_PX;
                 for (i32 x = postX - m_defenderRadius; x < postX + m_defenderRadius + 1; x++) {
                     i32 top = postY - m_defenderRadius;
                     i32 bottom = postY + m_defenderRadius;
                     if (g_gameReg->GetMapMgr()->IsValidTile(x, top)
-                        && (x != enemyTile.m_x || top != enemyTile.m_y)) {
+                        && (x != enemyTile.x || top != enemyTile.y)) {
                         g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(x, top) = IDX(CELL_FLAG_SOLID);
                     }
                     if (g_gameReg->GetMapMgr()->IsValidTile(x, bottom)
-                        && (x != enemyTile.m_x || bottom != enemyTile.m_y)) {
+                        && (x != enemyTile.x || bottom != enemyTile.y)) {
                         g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(x, bottom) =
                             IDX(CELL_FLAG_SOLID);
                     }
@@ -142,18 +142,18 @@ b32 CGrunt::UpdateDefender() {
                     i32 left = postX - m_defenderRadius;
                     i32 right = postX + m_defenderRadius;
                     if (g_gameReg->GetMapMgr()->IsValidTile(left, y)
-                        && (left != enemyTile.m_x || y != enemyTile.m_y)) {
+                        && (left != enemyTile.x || y != enemyTile.y)) {
                         g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(left, y) =
                             IDX(CELL_FLAG_SOLID);
                     }
                     if (g_gameReg->GetMapMgr()->IsValidTile(right, y)
-                        && (right != enemyTile.m_x || y != enemyTile.m_y)) {
+                        && (right != enemyTile.x || y != enemyTile.y)) {
                         g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(right, y) =
                             IDX(CELL_FLAG_SOLID);
                     }
                 }
 
-                MoveToTile(enemyTile.m_x, enemyTile.m_y, 0, GetBlockedMask(), 1, 0);
+                MoveToTile(enemyTile.x, enemyTile.y, 0, GetBlockedMask(), 1, 0);
 
                 i32 saved = 0;
                 for (i32 restoreY = searchBounds.top; restoreY < searchBounds.bottom + 1;
@@ -169,23 +169,23 @@ b32 CGrunt::UpdateDefender() {
                 savedFlags.RemoveAll();
 
                 if (!CoordsEmpty()) {
-                    Coord* previous = NULL;
+                    CPoint* previous = NULL;
                     POSITION position = CoordHead();
                     while (position != NULL) {
                         POSITION current = position;
-                        Coord* step = GetNextCoord(position);
-                        i32 stepDx = abs(step->m_x - postTile.m_x);
-                        i32 stepDy = abs(step->m_y - postTile.m_y);
+                        CPoint* step = GetNextCoord(position);
+                        i32 stepDx = abs(step->x - postTile.x);
+                        i32 stepDy = abs(step->y - postTile.y);
                         if (Max(stepDx, stepDy) > routeRadius) {
                             if (previous != NULL) {
-                                i32 enemyDx = abs(previous->m_x - enemyTile.m_x);
-                                i32 enemyDy = abs(previous->m_y - enemyTile.m_y);
+                                i32 enemyDx = abs(previous->x - enemyTile.x);
+                                i32 enemyDy = abs(previous->y - enemyTile.y);
                                 if (Max(enemyDx, enemyDy) <= m_toolAA.right) {
                                     g_coordPool.Push(step);
                                     RemoveCoordAt(current);
                                     while (position != NULL) {
                                         POSITION next = position;
-                                        Coord* coord = GetNextCoord(position);
+                                        CPoint* coord = GetNextCoord(position);
                                         if (coord != NULL) {
                                             g_coordPool.Push(coord);
                                         }
@@ -204,24 +204,24 @@ b32 CGrunt::UpdateDefender() {
                         previous = step;
                     }
                 } else {
-                    Coord tile = ScreenTile(this);
+                    CPoint tile = ScreenTile(this);
                     if (tile != postTile) {
-                        MoveToTile(postTile.m_x, postTile.m_y, 0, GetBlockedMask(), 1, 0);
+                        MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), 1, 0);
                     }
                     ResetDwell();
                 }
             }
         } else {
-            Coord tile = ScreenTile(this);
+            CPoint tile = ScreenTile(this);
             if (tile != postTile) {
-                MoveToTile(postTile.m_x, postTile.m_y, 0, GetBlockedMask(), 1, 0);
+                MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), 1, 0);
             }
         }
         ResetDwell();
     } else if (enemy == NULL && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-        Coord tile = ScreenTile(this);
+        CPoint tile = ScreenTile(this);
         if (tile != postTile) {
-            MoveToTile(postTile.m_x, postTile.m_y, 0, GetBlockedMask(), 1, 0);
+            MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), 1, 0);
         }
     }
 

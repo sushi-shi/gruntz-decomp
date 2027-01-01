@@ -258,8 +258,8 @@ CDroppedObject::CDroppedObject(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("LEVEL_OBJECTDROPPER_OBJECT");
     SwitchAnimationByName("LEVEL_DROPPEDOBJECT", false);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
-    i32 landX = (ScreenPos(m_object).m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
-    i32 landY = (ScreenPos(m_object).m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
+    i32 landX = (ScreenPos(m_object).x & ~TILE_MASK_PX) + TILE_HALF_PX;
+    i32 landY = (ScreenPos(m_object).y & ~TILE_MASK_PX) + TILE_HALF_PX;
     m_landY = landY;
     m_object->SetScreenX(landX);
     m_object->SetScreenY(landY - g_ButeMgr.GetInt("Hazardz", "DroppedObjectYOffset", 320));

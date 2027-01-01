@@ -49,8 +49,8 @@ b32 CGrunt::UpdateShovelz() {
     CMapMgr* grid = g_gameReg->GetMapMgr();
     grid->SetClipRect(NULL);
 
-    i32 tileX = GetCurLocation().m_x;
-    i32 tileY = GetCurLocation().m_y;
+    i32 tileX = GetCurLocation().x;
+    i32 tileY = GetCurLocation().y;
 
     FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 
@@ -95,8 +95,8 @@ b32 CGrunt::UpdateShovelz() {
             return true;
         }
         if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-            Coord targetTile = ScreenTile(enemy);
-            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
+            CPoint targetTile = ScreenTile(enemy);
+            if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
                 if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_enemyDetectVoicePending = false;
@@ -117,7 +117,7 @@ b32 CGrunt::UpdateShovelz() {
             }
 
             i32 best = INT_MAX;
-            Coord bestTile(-1, -1);
+            CPoint bestTile(-1, -1);
             grid->SetClipRect(&search);
             for (i32 row = search.top; row < search.bottom; row++) {
                 BrickzCell* cell = &grid->CellAtUnchecked(search.left, row);
@@ -126,24 +126,24 @@ b32 CGrunt::UpdateShovelz() {
                         i32 distance = abs(row - tileY) + abs(col - tileX);
                         if (distance < best) {
                             best = distance;
-                            bestTile.m_x = col;
-                            bestTile.m_y = row;
+                            bestTile.x = col;
+                            bestTile.y = row;
                         }
                     }
                     cell++;
                 }
             }
             if (best != INT_MAX) {
-                if (abs(bestTile.m_x - tileX) <= 1 && abs(bestTile.m_y - tileY) <= 1) {
+                if (abs(bestTile.x - tileX) <= 1 && abs(bestTile.y - tileY) <= 1) {
                     m_gruntMgr->UseTool(
                         GetPlayerIndex(),
                         GetUnitIndex(),
-                        TileCenterPixel(bestTile.m_x),
-                        TileCenterPixel(bestTile.m_y)
+                        TileCenterPixel(bestTile.x),
+                        TileCenterPixel(bestTile.y)
                     );
                     StopGrunt(1, 1);
                 } else {
-                    MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetBlockedMask(), 1, 0);
+                    MoveToTile(bestTile.x, bestTile.y, 0, GetBlockedMask(), 1, 0);
                 }
             }
             grid->SetClipRect(NULL);
@@ -152,10 +152,10 @@ b32 CGrunt::UpdateShovelz() {
         return true;
     }
 
-    Coord* step = GetHeadCoord();
-    i32 col = step->m_x;
-    i32 row = step->m_y;
-    BrickzCell& cell = grid->CellAtUnchecked(step->m_x, step->m_y);
+    CPoint* step = GetHeadCoord();
+    i32 col = step->x;
+    i32 row = step->y;
+    BrickzCell& cell = grid->CellAtUnchecked(step->x, step->y);
     if ((cell.m_flags & IDX(CELL_FLAG_REVEALED_POWERUP)) != 0
         || (cell.m_flags & IDX(CELL_FLAG_COVERED_POWERUP)) != 0) {
         m_gruntMgr

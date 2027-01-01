@@ -107,7 +107,7 @@ RVA(0x000def60, 0xbc)
 CProjectile::~CProjectile() {
     StopSound();
     for (POSITION pos = m_hitList.GetHeadPosition(); pos != NULL;) {
-        Coord* hitGrunt = static_cast<Coord*>(m_hitList.GetNext(pos));
+        CPoint* hitGrunt = static_cast<CPoint*>(m_hitList.GetNext(pos));
         if (hitGrunt != NULL) {
             g_coordPool.Push(hitGrunt);
         }
@@ -533,12 +533,12 @@ void CProjectile::ScanTargets(b32 returned) {
             i32 hitPlayerIndex = grunt->GetPlayerIndex();
             i32 hitUnitIndex = grunt->GetUnitIndex();
             for (POSITION pos = m_hitList.GetHeadPosition(); pos != NULL;) {
-                Coord* hitGrunt = static_cast<Coord*>(m_hitList.GetNext(pos));
-                if (hitGrunt->m_x == hitPlayerIndex && hitGrunt->m_y == hitUnitIndex) {
+                CPoint* hitGrunt = static_cast<CPoint*>(m_hitList.GetNext(pos));
+                if (hitGrunt->x == hitPlayerIndex && hitGrunt->y == hitUnitIndex) {
                     return;
                 }
             }
-            m_hitList.AddTail(g_coordPool.PopCopy(Coord(hitPlayerIndex, hitUnitIndex)));
+            m_hitList.AddTail(g_coordPool.PopCopy(CPoint(hitPlayerIndex, hitUnitIndex)));
             grunt->SetStruck(
                 m_weaponType,
                 GRUNT_STRUCK2,
@@ -594,8 +594,8 @@ b32 CProjectile::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             i32 hitCount;
             ar->Read(&hitCount, sizeof(hitCount));
             for (i32 hit = 0; hit < hitCount; hit++) {
-                Coord* hitGrunt = g_coordPool.Pop();
-                ar->Read(hitGrunt, sizeof(Coord));
+                CPoint* hitGrunt = g_coordPool.Pop();
+                ar->Read(hitGrunt, sizeof(CPoint));
                 m_hitList.AddTail(hitGrunt);
             }
             break;
@@ -633,7 +633,7 @@ b32 CProjectile::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             i32 hitCount = m_hitList.GetCount();
             ar->Write(&hitCount, sizeof(hitCount));
             for (POSITION pos = m_hitList.GetHeadPosition(); pos != NULL;) {
-                ar->Write(m_hitList.GetNext(pos), sizeof(Coord));
+                ar->Write(m_hitList.GetNext(pos), sizeof(CPoint));
             }
             break;
         }
@@ -713,9 +713,9 @@ CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         m_phaseTimer.Start(g_ButeMgr.GetDword("Projectile", "TimeBombSlowTime", 4000));
         m_fastPhase = false;
     }
-    Coord tileCoord(m_object->m_screenX, m_object->m_screenY);
+    CPoint tileCoord(m_object->m_screenX, m_object->m_screenY);
     ScreenTile(&tileCoord);
-    g_gameReg->GetMapMgr()->SetCellFlags(tileCoord.m_x, tileCoord.m_y, IDX(CELL_FLAG_TIME_BOMB));
+    g_gameReg->GetMapMgr()->SetCellFlags(tileCoord.x, tileCoord.y, IDX(CELL_FLAG_TIME_BOMB));
     m_object->m_smarts = -1;
 }
 

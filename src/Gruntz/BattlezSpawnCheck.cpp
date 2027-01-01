@@ -26,14 +26,14 @@ b32 CCompConAI::UpdateGauntletzGrunt(CGrunt* unit) {
     if (!unit->CoordsEmpty()) {
         return true;
     }
-    if (m_mapMgr->CellFlagsAtUnchecked(unit->ArrivalCell().m_x, unit->ArrivalCell().m_y)
+    if (m_mapMgr->CellFlagsAtUnchecked(unit->ArrivalCell().x, unit->ArrivalCell().y)
         & IDX(CELL_FLAG_BREAKABLE)) {
         if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_targetRerouteDelay)) {
             return true;
         }
         if (unit->MoveToTile(
-                unit->m_arrivalCell.m_x,
-                unit->m_arrivalCell.m_y,
+                unit->m_arrivalCell.x,
+                unit->m_arrivalCell.y,
                 0,
                 BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
                 0,

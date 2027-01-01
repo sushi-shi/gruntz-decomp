@@ -43,17 +43,17 @@
 RVA(0x000f71c0, 0x721)
 b32 CGrunt::UpdateToolThief() {
     m_defenderPx = m_tilePx;
-    if (!CoordsEmpty() && g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x) == NULL) {
+    if (!CoordsEmpty() && g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.x) == NULL) {
         DeletePathList();
-        m_arrivalCell.m_x = 0;
+        m_arrivalCell.x = 0;
     }
 
-    if (GetEquippedToolType() == PICKUP_NONE && m_arrivalCell.m_x >= 0
-        && m_arrivalCell.m_x < TM_UNITS_PER_PLAYER) {
-        CGrunt* target = g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x);
+    if (GetEquippedToolType() == PICKUP_NONE && m_arrivalCell.x >= 0
+        && m_arrivalCell.x < TM_UNITS_PER_PLAYER) {
+        CGrunt* target = g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.x);
         if (target != NULL && target->IsEntranceCommitted() != false) {
-            i32 dx = abs(target->GetCurLocation().m_x - GetCurLocation().m_x);
-            i32 dy = abs(target->GetCurLocation().m_y - GetCurLocation().m_y);
+            i32 dx = abs(target->GetCurLocation().x - GetCurLocation().x);
+            i32 dy = abs(target->GetCurLocation().y - GetCurLocation().y);
             if (dx <= 1 && dy <= 1) {
                 PickupType tool = target->GetEquippedToolType();
                 if (tool != PICKUP_WARPSTONE && tool != PICKUP_BOMB) {
@@ -66,7 +66,7 @@ b32 CGrunt::UpdateToolThief() {
             }
         } else {
             DeletePathList();
-            m_arrivalCell.m_x = -1;
+            m_arrivalCell.x = -1;
             return true;
         }
     }
@@ -110,8 +110,8 @@ b32 CGrunt::UpdateToolThief() {
                 ATTACK_GRUNT(enemy);
             }
             if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-                Coord targetTile = ScreenTile(enemy);
-                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
+                CPoint targetTile = ScreenTile(enemy);
+                if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
                     if (m_enemyDetectVoicePending != false) {
                         PlayVoiceInView(VOICE_ENEMYDETECT);
                         m_enemyDetectVoicePending = false;
@@ -141,10 +141,10 @@ b32 CGrunt::UpdateToolThief() {
                             seekable = false;
                         }
                         if (seekable) {
-                            Coord tile = candidate->GetCurLocation();
-                            tile.m_x -= GetTileX();
-                            tile.m_y -= GetTileY();
-                            i32 distance = abs(SQR(tile.m_x)) + abs(SQR(tile.m_y));
+                            CPoint tile = candidate->GetCurLocation();
+                            tile.x -= GetCurLocation().x;
+                            tile.y -= GetCurLocation().y;
+                            i32 distance = abs(SQR(tile.x)) + abs(SQR(tile.y));
                             if (distance < best && distance <= SQR(m_defenderRadius)) {
                                 best = distance;
                                 bestUnit = unit;
@@ -154,17 +154,17 @@ b32 CGrunt::UpdateToolThief() {
                 }
             }
             if (bestUnit != -1) {
-                m_arrivalCell.m_x = bestUnit;
-                Coord targetTile = ScreenTile(g_gameReg->GetGruntMgr()->UnitAt(0, bestUnit));
-                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
+                m_arrivalCell.x = bestUnit;
+                CPoint targetTile = ScreenTile(g_gameReg->GetGruntMgr()->UnitAt(0, bestUnit));
+                if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                 }
             }
             ResetDwell();
         }
     } else if (m_aiState == AISTATE_SEEK && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
-        Coord targetTile = g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x)->GetCurLocation();
-        MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0);
+        CPoint targetTile = g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.x)->GetCurLocation();
+        MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0);
         ResetDwell();
     }
     return true;

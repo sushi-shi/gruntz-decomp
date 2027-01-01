@@ -67,22 +67,22 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     CENTER_OBJECT_ON_TILE(m_object);
     GetOwnObject()->SetSortKey(0);
-    m_tileCol = ScreenPos(m_object).m_x >> TILE_SHIFT_PX;
-    m_tileRow = ScreenPos(m_object).m_y >> TILE_SHIFT_PX;
+    m_tileCol = ScreenPos(m_object).x >> TILE_SHIFT_PX;
+    m_tileRow = ScreenPos(m_object).y >> TILE_SHIFT_PX;
     m_object->SetHealth(0);
     switch (g_gameReg->GetCurrentState()->GetLevelArea()) {
         case AREA_TROUBLE_IN_THE_TROPICZ:
         case AREA_HIGH_ON_SWEETZ:
         case AREA_MINIATURE_MASTERZ:
         case AREA_GRUNTZ_IN_SPACE:
-            m_object->SetHealth(ScreenPos(m_object).m_y + SORTKEY_SCREEN_Y_BASE + TILE_HALF_PX);
+            m_object->SetHealth(ScreenPos(m_object).y + SORTKEY_SCREEN_Y_BASE + TILE_HALF_PX);
             break;
         default:
             break;
     }
-    m_object->m_hitRect.left = ScreenPos(m_object).m_x - HAZARD_AREA_HALF_PX;
+    m_object->m_hitRect.left = ScreenPos(m_object).x - HAZARD_AREA_HALF_PX;
     m_object->m_hitRect.right = m_object->m_hitRect.left + 2 * HAZARD_AREA_HALF_PX;
-    m_object->m_hitRect.top = ScreenPos(m_object).m_y - HAZARD_AREA_HALF_PX;
+    m_object->m_hitRect.top = ScreenPos(m_object).y - HAZARD_AREA_HALF_PX;
     m_object->m_hitRect.bottom = m_object->m_hitRect.top + 2 * HAZARD_AREA_HALF_PX;
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);

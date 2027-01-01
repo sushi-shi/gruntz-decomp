@@ -59,15 +59,15 @@ b32 CSBI_SideTab::Init(
     if (onLeft) {
         m_backgroundImage =
             g_gameReg->World()->FindFrame("GAME_STATUSBAR_TABZ_STATZTAB_TABONLEFT", 1);
-        m_drawPosition.m_x = owner->GetBarRect()->left - (rc.right - rc.left) / 2;
+        m_drawPosition.x = owner->GetBarRect()->left - (rc.right - rc.left) / 2;
         m_iconOffsetX = 1;
     } else {
         m_backgroundImage =
             g_gameReg->World()->FindFrame("GAME_STATUSBAR_TABZ_STATZTAB_TABONRIGHT", 1);
-        m_drawPosition.m_x = (rc.right - rc.left) / 2 + owner->GetBarRect()->right;
+        m_drawPosition.x = (rc.right - rc.left) / 2 + owner->GetBarRect()->right;
         m_iconOffsetX = -1;
     }
-    m_drawPosition.m_y = unitIndex * 18 + 209;
+    m_drawPosition.y = unitIndex * 18 + 209;
     if (m_backgroundImage == NULL) {
         return false;
     }
@@ -127,8 +127,8 @@ RVA(0x000e99c0, 0x4c)
 b32 CSBI_SideTab::Draw() {
     if (m_hasSample) {
         CVirtPage* target = g_gameReg->World()->GetPageMgr()->GetBackPage();
-        m_backgroundImage->RenderFrame(target, m_drawPosition.m_x, m_drawPosition.m_y, 0);
-        m_iconImage->RenderFrame(target, m_drawPosition.m_x + m_iconOffsetX, m_drawPosition.m_y, 0);
+        m_backgroundImage->RenderFrame(target, m_drawPosition.x, m_drawPosition.y, 0);
+        m_iconImage->RenderFrame(target, m_drawPosition.x + m_iconOffsetX, m_drawPosition.y, 0);
     }
     return true;
 }

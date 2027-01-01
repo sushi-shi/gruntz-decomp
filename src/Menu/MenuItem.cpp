@@ -110,8 +110,8 @@ b32 CMenuItem::DrawAt(CVirtPage* target, i32 centerX, i32 centerY) {
     }
 
     if (HasFixedCenter()) {
-        centerX = m_fixedCenter.m_x;
-        centerY = m_fixedCenter.m_y;
+        centerX = m_fixedCenter.x;
+        centerY = m_fixedCenter.y;
     }
     CImage* frame = m_stateFrames->GetAt(IDX(m_state));
     if (!frame) {

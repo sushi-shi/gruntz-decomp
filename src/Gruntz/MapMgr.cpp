@@ -212,10 +212,10 @@ b32 CMapMgr::FindPath(
     if (startX == goalX && startY == goalY) {
         return true;
     }
-    m_goal.m_x = goalX;
-    m_start.m_x = startX;
-    m_goal.m_y = goalY;
-    m_start.m_y = startY;
+    m_goal.x = goalX;
+    m_start.x = startX;
+    m_goal.y = goalY;
+    m_start.y = startY;
 
     PATHNODE* seed = m_pathList.Pop();
     if (seed == NULL) {
@@ -224,7 +224,7 @@ b32 CMapMgr::FindPath(
     seed->m_col = startX;
     seed->m_row = startY;
     seed->m_gCost = 0;
-    i32 h = (abs(m_goal.m_x - startX) + abs(m_goal.m_y - startY)) * PATH_COST_STRAIGHT;
+    i32 h = (abs(m_goal.x - startX) + abs(m_goal.y - startY)) * PATH_COST_STRAIGHT;
     seed->m_hCost = h;
     seed->m_fCost = h;
     seed->m_openNext = NULL;
@@ -236,10 +236,10 @@ b32 CMapMgr::FindPath(
         PATHNODE* node = PopOpen();
         BrickzCell* cell = &m_rows[node->m_row][node->m_col];
         cell->m_count--;
-        if (node->m_col == m_goal.m_x && node->m_row == m_goal.m_y) {
+        if (node->m_col == m_goal.x && node->m_row == m_goal.y) {
             PATHNODE* p = node;
             while (p != NULL) {
-                Coord* slot = g_coordPool.PopCopy(Coord(p->m_col, p->m_row));
+                CPoint* slot = g_coordPool.PopCopy(CPoint(p->m_col, p->m_row));
 
                 outPath->AddHead(slot);
                 p = p->m_parent;
@@ -363,7 +363,7 @@ b32 CMapMgr::ExpandNeighbor(PATHNODE* node, i32 dx, i32 dy, i32 cost, b32 diagon
         added->m_col = col;
         added->m_row = row;
         added->m_gCost = gCost;
-        added->m_hCost = (abs(m_goal.m_x - col) + abs(m_goal.m_y - row)) * PATH_COST_STRAIGHT;
+        added->m_hCost = (abs(m_goal.x - col) + abs(m_goal.y - row)) * PATH_COST_STRAIGHT;
         added->m_fCost = added->m_gCost + added->m_hCost;
         added->m_parent = node;
         added->m_openNext = NULL;

@@ -74,7 +74,7 @@ void CWwdSpatialMgr::FreeGrids() {
 
 RVA(0x00168340, 0xe1)
 i32 CWwdSpatialMgr::ActivateAt(i32 centerX, i32 centerY) {
-    if (m_activeCenter.m_x == centerX && m_activeCenter.m_y == centerY) {
+    if (m_activeCenter.x == centerX && m_activeCenter.y == centerY) {
         return 0;
     }
     SetActiveCenter(centerX, centerY);

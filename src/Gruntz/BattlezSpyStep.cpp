@@ -26,9 +26,9 @@ static inline b32 NearAttackWaypoint(CGrunt* unit, CCompConAI* opponent) {
     i32 count = opponent->GetAttackWaypointCount();
     if (count > 0) {
         for (i32 i = 0; i < count; ++i) {
-            Coord waypoint = *opponent->GetAttackWaypoint(i);
-            i32 dx = abs(waypoint.m_x - tileX);
-            i32 dy = abs(waypoint.m_y - tileY);
+            CPoint waypoint = *opponent->GetAttackWaypoint(i);
+            i32 dx = abs(waypoint.x - tileX);
+            i32 dy = abs(waypoint.y - tileY);
             i32 distance = dx + dy;
             if (distance <= 6) {
                 nearby = true;
@@ -41,7 +41,7 @@ static inline b32 NearAttackWaypoint(CGrunt* unit, CCompConAI* opponent) {
 // @early-stop
 RVA(0x000358a0, 0x2d6)
 b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
-    i32 targetPlayer = unit->ArrivalCell().m_x;
+    i32 targetPlayer = unit->ArrivalCell().x;
     CPlayerSlot* player = NULL;
     CCompConAI* opponent = NULL;
     if (targetPlayer >= 0 && targetPlayer < PLAYER_SLOT_COUNT) {
@@ -57,14 +57,14 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
             CCompConAI* target = m_game->GetPlayer(index).GetCompConAI();
             if (target != NULL) {
                 i32 count = target->GetAttackWaypointCount();
-                Coord goal = target->GetBaseTile();
+                CPoint goal = target->GetBaseTile();
                 if (count != 0) {
-                    Coord* waypoint = target->GetAttackWaypoint(rand() % count);
+                    CPoint* waypoint = target->GetAttackWaypoint(rand() % count);
                     goal = *waypoint;
                 }
                 if (unit->MoveToTile(
-                        goal.m_x,
-                        goal.m_y,
+                        goal.x,
+                        goal.y,
                         0,
                         BATTLEZ_BLOCKED_TERRAIN
                             | IDX(
@@ -74,7 +74,7 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
                         0,
                         BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER
                     )) {
-                    Coord assignment(index, 0);
+                    CPoint assignment(index, 0);
                     unit->SetArrivalCell(assignment);
                     AcceptAlways(unit);
                 }
@@ -89,10 +89,10 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
         if (static_cast<u32>(unit->GetDwell()) <= 2000u) {
             return true;
         }
-        const Coord& base = target->GetBaseTile();
+        const CPoint& base = target->GetBaseTile();
         unit->MoveToTile(
-            base.m_x,
-            base.m_y,
+            base.x,
+            base.y,
             0,
             BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH),
             0,
@@ -109,13 +109,13 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
         ClearBattlezRoute(unit);
         return true;
     }
-    if (unit->ArrivalCell().m_y == 1) {
+    if (unit->ArrivalCell().y == 1) {
         return true;
     }
     if (!NearAttackWaypoint(unit, opponent)) {
         return true;
     }
-    unit->m_arrivalCell = Coord(unit->m_arrivalCell.m_x, 1);
+    unit->m_arrivalCell = CPoint(unit->m_arrivalCell.x, 1);
     unit->DeletePathList();
     return true;
 }

@@ -30,8 +30,8 @@ CToobSpikez::CToobSpikez(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SwitchAnimationByName("GAME_CYCLE100", 0);
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
-    m_object->SetSpeedX(ScreenPos(m_object).m_x >> TILE_SHIFT_PX);
-    m_object->SetSpeedY(ScreenPos(m_object).m_y >> TILE_SHIFT_PX);
+    m_object->SetSpeedX(ScreenPos(m_object).x >> TILE_SHIFT_PX);
+    m_object->SetSpeedY(ScreenPos(m_object).y >> TILE_SHIFT_PX);
     m_object->SetSortKey(SORTKEY_TOOB_SPIKE);
 }
 

@@ -84,11 +84,11 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
             }
             if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
                 if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                    Coord targetTile;
-                    enemy->GetCurLocation(&targetTile);
-                    if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
+                    CPoint targetTile = enemy->GetLocation();
+                    ScreenTile(&targetTile);
+                    if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
                         StopGrunt(1, 1);
-                        Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
+                        CPoint targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
                         SetAiState(AISTATE_CHASE);
                         PlayVoiceInView(VOICE_ENEMYDETECT);
@@ -102,8 +102,8 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.m_x, destination.m_y)) {
-                        MoveToTile(destination.m_x, destination.m_y, 0, GetBlockedMask(), 1, 0);
+                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
+                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
@@ -118,7 +118,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
         }
 
         case AISTATE_CHASE: {
-            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
             CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
@@ -146,7 +146,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                 SetAiState(AISTATE_SEEK);
                 break;
             }
-            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
             if (target != NULL && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
                 && target->IsEntranceCommitted() != false) {
                 if (m_attackQueued != false || m_attackWindupActive != false
@@ -180,16 +180,16 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                 i32 tileX = GetScreenTileX();
                 i32 retreatY = GetRandom(3) + tileY - 2;
                 i32 retreatX = GetRandom(3) + tileX - 2;
-                if (static_cast<u32>(m_arrivalCell.m_x) < PLAYER_SLOT_COUNT
-                    && static_cast<u32>(m_arrivalCell.m_y) < TM_UNITS_PER_PLAYER) {
+                if (static_cast<u32>(m_arrivalCell.x) < PLAYER_SLOT_COUNT
+                    && static_cast<u32>(m_arrivalCell.y) < TM_UNITS_PER_PLAYER) {
                     CGrunt* target =
-                        g_gameReg->GetGruntMgr()->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+                        g_gameReg->GetGruntMgr()->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
                     if (target != NULL) {
                         CRect targetArea(
-                            target->GetCurLocation().m_x - 2,
-                            target->GetCurLocation().m_y - 2,
-                            target->GetCurLocation().m_x + 3,
-                            target->GetCurLocation().m_y + 3
+                            target->GetCurLocation().x - 2,
+                            target->GetCurLocation().y - 2,
+                            target->GetCurLocation().x + 3,
+                            target->GetCurLocation().y + 3
                         );
                         if (targetArea.PtInRect(CPoint(retreatX, retreatY))) {
                             clearOfTarget = false;

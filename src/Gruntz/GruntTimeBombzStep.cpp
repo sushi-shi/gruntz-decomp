@@ -77,19 +77,12 @@ b32 CGrunt::UpdateTimeBombz() {
                     m_aiState = AISTATE_ATTACK;
                 } else if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
                     if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                        Coord targetTile = ScreenTile(enemy);
-                        if (!MoveToTile(
-                                targetTile.m_x,
-                                targetTile.m_y,
-                                0,
-                                GetBlockedMask(),
-                                1,
-                                0
-                            )) {
+                        CPoint targetTile = ScreenTile(enemy);
+                        if (!MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
                             m_passableMask |=
                                 IDX(CELL_FLAG_GAUNTLET_BRICK) | IDX(CELL_FLAG_BREAKABLE);
-                            Coord retryTile = ScreenTile(enemy);
-                            MoveToTile(retryTile.m_x, retryTile.m_y, 0, GetBlockedMask(), 1, 0);
+                            CPoint retryTile = ScreenTile(enemy);
+                            MoveToTile(retryTile.x, retryTile.y, 0, GetBlockedMask(), 1, 0);
                             m_passableMask &=
                                 ~(IDX(CELL_FLAG_GAUNTLET_BRICK) | IDX(CELL_FLAG_BREAKABLE));
                         }
@@ -109,30 +102,30 @@ b32 CGrunt::UpdateTimeBombz() {
         case AISTATE_ATTACK: {
             if (!IsAnimationAct("F")) {
                 CRect box(
-                    m_arrivalCell.m_x - 4,
-                    m_arrivalCell.m_y - 4,
-                    m_arrivalCell.m_x + 5,
-                    m_arrivalCell.m_y + 5
+                    m_arrivalCell.x - 4,
+                    m_arrivalCell.y - 4,
+                    m_arrivalCell.x + 5,
+                    m_arrivalCell.y + 5
                 );
                 g_gameReg->GetMapMgr()->SetClipRect(&box);
 
                 CDWordArray ring;
-                ring.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y - 2));
-                ring.Add(((m_arrivalCell.m_x - 1) << 16) | (m_arrivalCell.m_y - 2));
-                ring.Add((m_arrivalCell.m_x << 16) | (m_arrivalCell.m_y - 2));
-                ring.Add(((m_arrivalCell.m_x + 1) << 16) | (m_arrivalCell.m_y - 2));
-                ring.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y - 2));
-                ring.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y + 2));
-                ring.Add(((m_arrivalCell.m_x - 1) << 16) | (m_arrivalCell.m_y + 2));
-                ring.Add((m_arrivalCell.m_x << 16) | (m_arrivalCell.m_y + 2));
-                ring.Add(((m_arrivalCell.m_x + 1) << 16) | (m_arrivalCell.m_y + 2));
-                ring.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y + 2));
-                ring.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y - 1));
-                ring.Add(((m_arrivalCell.m_x - 2) << 16) | m_arrivalCell.m_y);
-                ring.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y + 1));
-                ring.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y - 1));
-                ring.Add(((m_arrivalCell.m_x + 2) << 16) | m_arrivalCell.m_y);
-                ring.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y + 1));
+                ring.Add(((m_arrivalCell.x - 2) << 16) | (m_arrivalCell.y - 2));
+                ring.Add(((m_arrivalCell.x - 1) << 16) | (m_arrivalCell.y - 2));
+                ring.Add((m_arrivalCell.x << 16) | (m_arrivalCell.y - 2));
+                ring.Add(((m_arrivalCell.x + 1) << 16) | (m_arrivalCell.y - 2));
+                ring.Add(((m_arrivalCell.x + 2) << 16) | (m_arrivalCell.y - 2));
+                ring.Add(((m_arrivalCell.x - 2) << 16) | (m_arrivalCell.y + 2));
+                ring.Add(((m_arrivalCell.x - 1) << 16) | (m_arrivalCell.y + 2));
+                ring.Add((m_arrivalCell.x << 16) | (m_arrivalCell.y + 2));
+                ring.Add(((m_arrivalCell.x + 1) << 16) | (m_arrivalCell.y + 2));
+                ring.Add(((m_arrivalCell.x + 2) << 16) | (m_arrivalCell.y + 2));
+                ring.Add(((m_arrivalCell.x - 2) << 16) | (m_arrivalCell.y - 1));
+                ring.Add(((m_arrivalCell.x - 2) << 16) | m_arrivalCell.y);
+                ring.Add(((m_arrivalCell.x - 2) << 16) | (m_arrivalCell.y + 1));
+                ring.Add(((m_arrivalCell.x + 2) << 16) | (m_arrivalCell.y - 1));
+                ring.Add(((m_arrivalCell.x + 2) << 16) | m_arrivalCell.y);
+                ring.Add(((m_arrivalCell.x + 2) << 16) | (m_arrivalCell.y + 1));
                 while (ring.GetSize() != 0) {
                     i32 choice = rand() % ring.GetSize();
                     DWORD tile = ring.GetAt(choice);
@@ -168,16 +161,15 @@ b32 CGrunt::UpdateTimeBombz() {
     if (m_aiState != AISTATE_COOLDOWN && m_aiState != AISTATE_BACK_OFF_THEN_COOLDOWN
         && CoordCount() >= 2) {
         POSITION pos = CoordHead();
-        Coord step = *GetNextCoord(pos);
-        Coord next = *GetCoordAt(pos);
-        if ((g_gameReg->GetMapMgr()->CellFlagsAt(next.m_x, next.m_y) & IDX(CELL_FLAG_BREAKABLE))
-            != 0) {
+        CPoint step = *GetNextCoord(pos);
+        CPoint next = *GetCoordAt(pos);
+        if ((g_gameReg->GetMapMgr()->CellFlagsAt(next.x, next.y) & IDX(CELL_FLAG_BREAKABLE)) != 0) {
             DeletePathList();
             g_gameReg->GetGruntMgr()->UseTool(
                 m_playerIndex,
                 m_unitIndex,
-                TileCenterPixel(step.m_x),
-                TileCenterPixel(step.m_y)
+                TileCenterPixel(step.x),
+                TileCenterPixel(step.y)
             );
             SetArrivalCell(step);
             m_aiState = AISTATE_BACK_OFF_THEN_COOLDOWN;
@@ -185,9 +177,8 @@ b32 CGrunt::UpdateTimeBombz() {
         }
     }
     if (!CoordsEmpty()) {
-        Coord step = *GetHeadCoord();
-        if ((g_gameReg->GetMapMgr()->CellFlagsAt(step.m_x, step.m_y) & IDX(CELL_FLAG_BREAKABLE))
-            != 0) {
+        CPoint step = *GetHeadCoord();
+        if ((g_gameReg->GetMapMgr()->CellFlagsAt(step.x, step.y) & IDX(CELL_FLAG_BREAKABLE)) != 0) {
             SetArrivalCell(step);
             DeletePathList();
             m_aiState = AISTATE_BACK_OFF_THEN_SEEK;

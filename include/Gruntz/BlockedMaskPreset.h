@@ -34,7 +34,7 @@
         }                                                                                          \
         (grunt)->SetAiType(AI_DEFENDER);                                                           \
         (grunt)->SetAiState(AISTATE_SEEK);                                                         \
-        (grunt)->SetArrivalCell(Coord(-1, -1));                                                    \
+        (grunt)->SetArrivalCell(CPoint(-1, -1));                                                   \
         (grunt)->ClearGruntActionTarget();                                                         \
         (grunt)->SetBlockedMask((grunt)->GetBlockedMask() | BLOCKED_MASK_GUARD);                   \
         SET_RECT_XY_EXTENTS((grunt)->GetSpriteObject()->m_moveRect, 0, 0, 0, 0);                   \

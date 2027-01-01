@@ -66,7 +66,7 @@ public:
     DoubleVector2 m_roundBias;
     POINT m_waypoints[PATHHAZARD_WAYPOINT_COUNT];
     i32 m_waypointIndex;
-    Coord m_target;
+    CPoint m_target;
     i32 m_waypointCount;
 
     CTimer m_waypointPauseTimer;

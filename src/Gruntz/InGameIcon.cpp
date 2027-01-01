@@ -82,9 +82,9 @@ i32 ToyPeek(CDynamic* owner) {
 
 RVA(0x00095b10, 0x15f0)
 CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
-    Coord pos = ScreenPos(m_object);
-    m_object->m_screenX = (pos.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
-    GetOwnObject()->m_screenY = (pos.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
+    CPoint pos = ScreenPos(m_object);
+    m_object->m_screenX = (pos.x & ~TILE_MASK_PX) + TILE_HALF_PX;
+    GetOwnObject()->m_screenY = (pos.y & ~TILE_MASK_PX) + TILE_HALF_PX;
     m_object->SetSortKey(SORTKEY_INGAME_INFO);
 
     SET_ANIMATION_ACT("A");
@@ -329,8 +329,8 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (glitter != ICON_GLITTER_NONE) {
         m_glitterSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
             0,
-            ScreenPos(m_object).m_x,
-            ScreenPos(m_object).m_y,
+            ScreenPos(m_object).x,
+            ScreenPos(m_object).y,
             SORTKEY_INGAME_INFO_FX,
             "SimpleAnimation",
             WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
@@ -452,7 +452,7 @@ void CToyPeek::BuildStateMap() {
 
 RVA(0x00098140, 0x18e)
 CToyPeek::CToyPeek(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
-    GetOwnObject()->m_screenY = ScreenPos(m_object).m_y - TOY_PEEK_RISE_PX;
+    GetOwnObject()->m_screenY = ScreenPos(m_object).y - TOY_PEEK_RISE_PX;
     m_object->SetSortKey(SORTKEY_GRUNT_HUD);
     SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", m_object->GetSmarts());
     m_countdownTiming.Start(TOY_PEEK_DURATION_MS);
@@ -484,11 +484,11 @@ i32 CInGameIcon::Idle() {
     PickupType pickupType = GetPickupType();
     if (pickupType == PICKUP_TOYBOX) {
         CMapMgr* tileGrid = g_gameReg->GetMapMgr();
-        Coord tile;
-        GetCurLocation(&tile);
-        i32 cellFlags = tileGrid->CellFlagsAt(tile.m_x, tile.m_y);
+        CPoint tile;
+        GetScreenTile(&tile);
+        i32 cellFlags = tileGrid->CellFlagsAt(tile.x, tile.y);
         if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
-            g_gameReg->GetMapMgr()->SetObjectIdAt(tile.m_x, tile.m_y, 0);
+            g_gameReg->GetMapMgr()->SetObjectIdAt(tile.x, tile.y, 0);
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }
     } else if ((pickupType == PICKUP_WAND || pickupType == PICKUP_SCROLL)

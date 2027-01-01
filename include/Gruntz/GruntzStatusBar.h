@@ -335,12 +335,12 @@ public:
     // @identity-TODO: set to 1, saved and loaded, read nowhere.
     i32 m_reserved544;
 
-    Coord* GetReward(i32 index) const {
-        return static_cast<Coord*>(m_rewardQueue.GetAt(index));
+    CPoint* GetReward(i32 index) const {
+        return static_cast<CPoint*>(m_rewardQueue.GetAt(index));
     }
     void ClearRewardQueue() {
         for (i32 i = 0; i < m_rewardQueue.GetSize(); i++) {
-            Coord* reward = GetReward(i);
+            CPoint* reward = GetReward(i);
             if (reward) {
                 g_coordPool.Push(reward);
             }

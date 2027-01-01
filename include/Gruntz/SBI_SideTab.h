@@ -57,7 +57,7 @@ public:
     i32 m_playerIndex;
     i32 m_unitIndex;
     StatusSampleMode m_sampleMode;
-    Coord m_drawPosition;
+    CPoint m_drawPosition;
     i32 m_iconOffsetX;
     b32 m_onLeft;
     b32 m_hasSample;

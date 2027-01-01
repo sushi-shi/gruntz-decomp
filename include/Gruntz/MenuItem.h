@@ -63,9 +63,9 @@ public:
     }
 
     b32 HasFixedCenter() {
-        return m_fixedCenter.m_x != UNINIT_FILL;
+        return m_fixedCenter.x != UNINIT_FILL;
     }
-    Coord GetFixedCenter() {
+    CPoint GetFixedCenter() {
         return m_fixedCenter;
     }
     b32 IsSelectable() {
@@ -113,7 +113,7 @@ public:
 
     i32 m_commandParam;
     RECT m_hitRect;
-    Coord m_fixedCenter;
+    CPoint m_fixedCenter;
     CString m_leftItemName;
     CString m_rightItemName;
     CString m_upItemName;
@@ -131,7 +131,7 @@ inline void CMenuItem::Reset() {
     m_world = NULL;
     m_listPosition = NULL;
     m_hitRect.left = UNINIT_FILL;
-    m_fixedCenter.m_x = UNINIT_FILL;
+    m_fixedCenter.x = UNINIT_FILL;
     m_leftItemName.Empty();
     m_rightItemName.Empty();
     m_upItemName.Empty();

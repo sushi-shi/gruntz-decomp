@@ -11,7 +11,7 @@ two adjacent member offsets through one base register:
 
   target-only   retail takes the pair by value where we read the members -
                 give the class the accessor and consume it as an rvalue
-                (`Coord TilePx() { return m_tilePx; }`, used as
+                (`CPoint TilePx() { return m_tilePx; }`, used as
                 `TilePx().m_x`, NOT bound to a named local).
   base-only     the mirror: we copy a pair retail reads in place.
 
@@ -80,16 +80,16 @@ REG_MOVE = re.compile(r"^(e[a-z][a-z]),(e[a-z][a-z])$")
 # the operand - so a per-dword read scan calls its interior fields dead. That is
 # the sieve's one false-positive class (CCompConAI::UpdateBrickzGrunt built two
 # adjacent RECTs, `lea`'d both and pushed one; the sieve read the second RECT's
-# right/bottom stores as a Coord temp). An address-take therefore covers a whole
+# right/bottom stores as a CPoint temp). An address-take therefore covers a whole
 # object: up to the next address-taken base, capped at the widest aggregate this
 # codebase passes that way.
-WIDEST_AGGREGATE = 0x10          # RECT; Coord is 8
+WIDEST_AGGREGATE = 0x10          # RECT; CPoint is 8
 SAVE_REGS = ("ebx", "ebp", "esi", "edi")
 FS_INSTALL = "DWORD PTR fs:0x0,esp"      # the /GX registration node going live
 # (unit, symbol, member offset, which sides must carry it - "" = NEITHER). The
 # first two took the accessor and agree. UseEquippedToolAt is the NEGATIVE: it read
 # target-only while esp tracking ignored callee-popped arguments, and under a
-# correct frame level retail's two stores are a live local Coord whose address
+# correct frame level retail's two stores are a live local CPoint whose address
 # it passes (`lea edx,[esp+0x20]` at slot -0x8), not a dead by-value temp.
 CONTROL = (("grunt", "?IsWithinReach@CGrunt@@QAEHHH@Z", 0x17C, "bt"),
            ("grunt", "?IsInToyUseRange@CGrunt@@QAEHHH@Z", 0x17C, "bt"),

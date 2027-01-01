@@ -217,16 +217,16 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
             for (i32 xo = -1; xo < 2; xo++) {
                 i32 cx = tileX + xo;
                 for (i32 yo = -1; yo < 2; yo++) {
-                    m_exitCells.Add(g_coordPool.PopCopy(Coord(cx, tileY + yo)));
+                    m_exitCells.Add(g_coordPool.PopCopy(CPoint(cx, tileY + yo)));
                 }
             }
 
             for (i32 k = 0; k < m_exitCells.GetSize(); k++) {
-                Coord* elem = static_cast<Coord*>(m_exitCells[k]);
-                if (elem != NULL && static_cast<u32>(elem->m_x) < m_width
-                    && static_cast<u32>(elem->m_y) < m_height) {
-                    m_cellPool[elem->m_y * m_width + elem->m_x].m_flags = IDX(CELL_FLAG_EXIT_AREA);
-                    m_cellPool[elem->m_y * m_width + elem->m_x].m_tileId = 0;
+                CPoint* elem = static_cast<CPoint*>(m_exitCells[k]);
+                if (elem != NULL && static_cast<u32>(elem->x) < m_width
+                    && static_cast<u32>(elem->y) < m_height) {
+                    m_cellPool[elem->y * m_width + elem->x].m_flags = IDX(CELL_FLAG_EXIT_AREA);
+                    m_cellPool[elem->y * m_width + elem->x].m_tileId = 0;
 
                     g_coordPool.Push(elem);
                 }
@@ -415,8 +415,8 @@ b32 CGruntzMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             RecycleCells();
             m_exitCells.SetSize(count, -1);
             for (u32 i = 0; i < count; i++) {
-                Coord* elem = g_coordPool.Pop();
-                ar->Read(elem, sizeof(Coord));
+                CPoint* elem = g_coordPool.Pop();
+                ar->Read(elem, sizeof(CPoint));
                 m_exitCells.SetAt(i, elem);
             }
             break;
@@ -426,11 +426,11 @@ b32 CGruntzMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             u32 count = m_exitCells.GetSize();
             ar->Write(&count, sizeof(count));
             for (u32 i = 0; i < count; i++) {
-                Coord* elem = static_cast<Coord*>(m_exitCells.GetAt(i));
+                CPoint* elem = static_cast<CPoint*>(m_exitCells.GetAt(i));
                 if (elem == NULL) {
                     return false;
                 }
-                ar->Write(elem, sizeof(Coord));
+                ar->Write(elem, sizeof(CPoint));
             }
             break;
         }

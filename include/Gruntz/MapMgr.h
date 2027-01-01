@@ -84,8 +84,8 @@ public:
     b32 IsValidTile(i32 x, i32 y) const {
         return static_cast<u32>(x) < GetWidth() && static_cast<u32>(y) < GetHeight();
     }
-    b32 IsValidTile(Coord tile) const {
-        return static_cast<u32>(tile.m_x) < m_width && static_cast<u32>(tile.m_y) < m_height;
+    b32 IsValidTile(CPoint tile) const {
+        return static_cast<u32>(tile.x) < m_width && static_cast<u32>(tile.y) < m_height;
     }
     u32 GetHeight() const {
         return m_height;
@@ -109,6 +109,25 @@ public:
         i32 blockedMask,
         i32 passableMask
     );
+    b32 FindPathWithEndpointOverrides(
+        const CPoint& start,
+        const CPoint& goal,
+        CPtrList* outPath,
+        b32 clearEndpointFlags,
+        i32 blockedMask,
+        i32 passableMask
+    ) {
+        return FindPathWithEndpointOverrides(
+            start.x,
+            start.y,
+            goal.x,
+            goal.y,
+            outPath,
+            clearEndpointFlags,
+            blockedMask,
+            passableMask
+        );
+    }
     b32 UpdateDiagonals(CGruntzMgr* unused);
 
     i32 CellFlagsAt(i32 x, i32 y);
@@ -152,8 +171,8 @@ public:
     PATHNODE* m_openList;
     // @identity-TODO: initialized and reset to zero; path searches never read it.
     i32 m_unused;
-    Coord m_start;
-    Coord m_goal;
+    CPoint m_start;
+    CPoint m_goal;
 
     CPathList m_pathList;
     CClosedList m_closedList;

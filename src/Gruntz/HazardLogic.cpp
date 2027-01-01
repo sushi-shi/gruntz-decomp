@@ -67,8 +67,8 @@
 #include <stddef.h>
 #include <string.h>
 
-inline b32 IsObjectAt(const CDynamic* object, const Coord& position) {
-    return object->m_screenX == position.m_x && object->m_screenY == position.m_y;
+inline b32 IsObjectAt(const CDynamic* object, const CPoint& position) {
+    return object->m_screenX == position.x && object->m_screenY == position.y;
 }
 
 RVA(0x000af0a0, 0xf4)
@@ -141,7 +141,7 @@ CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         timePerTile += 1000;
     }
     m_lifeTimer.Start(m_object->GetPoints());
-    m_target = Coord(snapX, snapY);
+    m_target = CPoint(snapX, snapY);
     m_isEnding = false;
     m_fallLatch = false;
     m_speed = 32.0 / static_cast<double>(static_cast<u32>(timePerTile));
@@ -212,8 +212,8 @@ i32 CRollingBall::Idle() {
         g_gameReg->GetGruntMgr()->StepOnTile(NULL, m_target);
         g_gameReg->GetGruntMgr()->StepOffTile(NULL, m_target);
 
-        i32 tileX = m_target.m_x >> TILE_SHIFT_PX;
-        i32 tileY = m_target.m_y >> TILE_SHIFT_PX;
+        i32 tileX = m_target.x >> TILE_SHIFT_PX;
+        i32 tileY = m_target.y >> TILE_SHIFT_PX;
         g_gameReg->GetMapMgr()->ClearCellFlags(tileX, tileY, 0x10000000);
         i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
 
@@ -222,8 +222,8 @@ i32 CRollingBall::Idle() {
             CString animation;
 
             CWorldMgr* level = g_gameReg->World()->GetLevel();
-            i32 targetTileY = m_target.m_y >> TILE_SHIFT_PX;
-            i32 targetTileX = m_target.m_x >> TILE_SHIFT_PX;
+            i32 targetTileY = m_target.y >> TILE_SHIFT_PX;
+            i32 targetTileX = m_target.x >> TILE_SHIFT_PX;
             CLAMP_TILE_TO_PLANE(targetTileX, targetTileY, level->m_mainPlane);
             CPlane* plane = level->m_mainPlane;
             i32 tileHandle = plane->GetValue(targetTileX, targetTileY);
@@ -286,39 +286,39 @@ i32 CRollingBall::Idle() {
                     switch (static_cast<MovingDeathTileSetAId>(tileId)) {
                         case MOVING_DEATH_A_S_1:
                         case MOVING_DEATH_A_S_2:
-                            m_target.m_y += TILE_HALF_PX;
+                            m_target.y += TILE_HALF_PX;
                             break;
                         case MOVING_DEATH_A_SW_1:
                         case MOVING_DEATH_A_SW_3:
-                            m_target.m_x -= TILE_HALF_PX;
-                            m_target.m_y += TILE_HALF_PX;
+                            m_target.x -= TILE_HALF_PX;
+                            m_target.y += TILE_HALF_PX;
                             break;
                         case MOVING_DEATH_A_W_1:
                         case MOVING_DEATH_A_W_2:
-                            m_target.m_x -= TILE_HALF_PX;
+                            m_target.x -= TILE_HALF_PX;
                             break;
                         case MOVING_DEATH_A_NW_2:
                         case MOVING_DEATH_A_NW_3:
-                            m_target.m_x -= TILE_HALF_PX;
-                            m_target.m_y -= TILE_HALF_PX;
+                            m_target.x -= TILE_HALF_PX;
+                            m_target.y -= TILE_HALF_PX;
                             break;
                         case MOVING_DEATH_A_N_1:
                         case MOVING_DEATH_A_N_2:
-                            m_target.m_y -= TILE_HALF_PX;
+                            m_target.y -= TILE_HALF_PX;
                             break;
                         case MOVING_DEATH_A_NE_1:
                         case MOVING_DEATH_A_NE_3:
-                            m_target.m_x += TILE_HALF_PX;
-                            m_target.m_y -= TILE_HALF_PX;
+                            m_target.x += TILE_HALF_PX;
+                            m_target.y -= TILE_HALF_PX;
                             break;
                         case MOVING_DEATH_A_E_1:
                         case MOVING_DEATH_A_E_2:
-                            m_target.m_x += TILE_HALF_PX;
+                            m_target.x += TILE_HALF_PX;
                             break;
                         case MOVING_DEATH_A_SE_1:
                         case MOVING_DEATH_A_SE_2:
-                            m_target.m_x += TILE_HALF_PX;
-                            m_target.m_y += TILE_HALF_PX;
+                            m_target.x += TILE_HALF_PX;
+                            m_target.y += TILE_HALF_PX;
                             break;
                         default:
                             m_isEnding = true;
@@ -404,7 +404,7 @@ i32 CRollingBall::Idle() {
                 m_posY = -m_overshoot;
                 m_stepDirX = 0;
                 m_stepDirY = -1;
-                Coord step(m_target.m_x, m_target.m_y - TILE_SIZE_PX);
+                CPoint step(m_target.x, m_target.y - TILE_SIZE_PX);
                 m_target = step;
                 if (oldDirection != object->m_direction) {
                     SetImageSetByName("LEVEL_ROLLINGBALL_NORTH");
@@ -415,7 +415,7 @@ i32 CRollingBall::Idle() {
                 m_posX = m_overshoot;
                 m_stepDirX = 1;
                 m_stepDirY = 0;
-                Coord step(m_target.m_x + TILE_SIZE_PX, m_target.m_y);
+                CPoint step(m_target.x + TILE_SIZE_PX, m_target.y);
                 m_target = step;
                 if (oldDirection != object->m_direction) {
                     SetImageSetByName("LEVEL_ROLLINGBALL_EAST");
@@ -426,7 +426,7 @@ i32 CRollingBall::Idle() {
                 m_posX = -m_overshoot;
                 m_stepDirX = -1;
                 m_stepDirY = 0;
-                Coord step(m_target.m_x - TILE_SIZE_PX, m_target.m_y);
+                CPoint step(m_target.x - TILE_SIZE_PX, m_target.y);
                 m_target = step;
                 if (oldDirection != object->m_direction) {
                     SetImageSetByName("LEVEL_ROLLINGBALL_WEST");
@@ -437,7 +437,7 @@ i32 CRollingBall::Idle() {
                 m_posY = m_overshoot;
                 m_stepDirX = 0;
                 m_stepDirY = 1;
-                Coord step(m_target.m_x, m_target.m_y + TILE_SIZE_PX);
+                CPoint step(m_target.x, m_target.y + TILE_SIZE_PX);
                 m_target = step;
                 if (oldDirection != object->m_direction) {
                     SetImageSetByName("LEVEL_ROLLINGBALL_SOUTH");
@@ -449,26 +449,23 @@ i32 CRollingBall::Idle() {
         m_posX += m_object->m_screenX;
         m_posY += m_object->m_screenY;
         m_overshoot = 0.0;
-        g_gameReg->GetMapMgr()->SetCellFlags(
-            m_target.m_x >> TILE_SHIFT_PX,
-            m_target.m_y >> TILE_SHIFT_PX,
-            0x10000000
-        );
+        g_gameReg->GetMapMgr()
+            ->SetCellFlags(m_target.x >> TILE_SHIFT_PX, m_target.y >> TILE_SHIFT_PX, 0x10000000);
     }
 
     double step = static_cast<double>(g_frameDelta) * m_speed;
     i32 newX;
     if (m_stepDirX > 0) {
         newX = static_cast<i32>(floor(m_posX += step));
-        m_overshoot = fabs(static_cast<double>(newX) - static_cast<double>(m_target.m_x));
-        if (newX > m_target.m_x) {
-            newX = m_target.m_x;
+        m_overshoot = fabs(static_cast<double>(newX) - static_cast<double>(m_target.x));
+        if (newX > m_target.x) {
+            newX = m_target.x;
         }
     } else if (m_stepDirX < 0) {
         newX = static_cast<i32>(ceil(m_posX -= step));
-        m_overshoot = fabs(static_cast<double>(newX) - static_cast<double>(m_target.m_x));
-        if (newX < m_target.m_x) {
-            newX = m_target.m_x;
+        m_overshoot = fabs(static_cast<double>(newX) - static_cast<double>(m_target.x));
+        if (newX < m_target.x) {
+            newX = m_target.x;
         }
     } else {
         newX = static_cast<i32>(floor(m_posX));
@@ -477,15 +474,15 @@ i32 CRollingBall::Idle() {
     i32 newY;
     if (m_stepDirY > 0) {
         newY = static_cast<i32>(floor(m_posY += step));
-        m_overshoot = fabs(static_cast<double>(newY) - static_cast<double>(m_target.m_y));
-        if (newY > m_target.m_y) {
-            newY = m_target.m_y;
+        m_overshoot = fabs(static_cast<double>(newY) - static_cast<double>(m_target.y));
+        if (newY > m_target.y) {
+            newY = m_target.y;
         }
     } else if (m_stepDirY < 0) {
         newY = static_cast<i32>(ceil(m_posY -= step));
-        m_overshoot = fabs(static_cast<double>(newY) - static_cast<double>(m_target.m_y));
-        if (newY < m_target.m_y) {
-            newY = m_target.m_y;
+        m_overshoot = fabs(static_cast<double>(newY) - static_cast<double>(m_target.y));
+        if (newY < m_target.y) {
+            newY = m_target.y;
         }
     } else {
         newY = static_cast<i32>(floor(m_posY));
@@ -535,8 +532,8 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
 
-    i32 pixelX = (ScreenPos(m_object).m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
-    i32 pixelY = (ScreenPos(m_object).m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
+    i32 pixelX = (ScreenPos(m_object).x & ~TILE_MASK_PX) + TILE_HALF_PX;
+    i32 pixelY = (ScreenPos(m_object).y & ~TILE_MASK_PX) + TILE_HALF_PX;
     m_orbitCenter.m_x = pixelX;
     double y = pixelY;
     m_orbitCenter.m_y = y;
@@ -749,8 +746,8 @@ CKitchenSlime::CKitchenSlime(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_posX, m_posY)
     m_object->SetSortKey(SORTKEY_KITCHEN_SLIME);
-    m_target.m_y = snapY;
-    m_target.m_x = snapX;
+    m_target.y = snapY;
+    m_target.x = snapX;
 
     m_object->SetSpeedX((m_object->m_speedX << TILE_SHIFT_PX) + TILE_HALF_PX);
     m_object->SetSpeedY((m_object->m_speedY << TILE_SHIFT_PX) + TILE_HALF_PX);
@@ -843,13 +840,13 @@ i32 CKitchenSlime::Idle() {
     i32 newX;
     if (m_dirX > 0.0) {
         newX = static_cast<i32>(floor(m_posX += step));
-        m_overshoot = fabs(m_posX - m_target.m_x);
-        CLAMP_UPPER_INPLACE(newX, m_target.m_x);
+        m_overshoot = fabs(m_posX - m_target.x);
+        CLAMP_UPPER_INPLACE(newX, m_target.x);
     } else if (m_dirX < 0.0) {
         newX = static_cast<i32>(ceil(m_posX -= step));
-        m_overshoot = fabs(m_posX - m_target.m_x);
-        if (newX < m_target.m_x) {
-            newX = m_target.m_x;
+        m_overshoot = fabs(m_posX - m_target.x);
+        if (newX < m_target.x) {
+            newX = m_target.x;
         }
     } else {
         newX = static_cast<i32>(floor(m_posX));
@@ -858,13 +855,13 @@ i32 CKitchenSlime::Idle() {
     i32 newY;
     if (m_dirY > 0.0) {
         newY = static_cast<i32>(floor(m_posY += step));
-        m_overshoot = fabs(m_posY - m_target.m_y);
-        CLAMP_UPPER_INPLACE(newY, m_target.m_y);
+        m_overshoot = fabs(m_posY - m_target.y);
+        CLAMP_UPPER_INPLACE(newY, m_target.y);
     } else if (m_dirY < 0.0) {
         newY = static_cast<i32>(ceil(m_posY -= step));
-        m_overshoot = fabs(m_posY - m_target.m_y);
-        if (newY < m_target.m_y) {
-            newY = m_target.m_y;
+        m_overshoot = fabs(m_posY - m_target.y);
+        if (newY < m_target.y) {
+            newY = m_target.y;
         }
     } else {
         newY = static_cast<i32>(floor(m_posY));
@@ -904,39 +901,39 @@ RVA(0x000b3160, 0x35c)
 b32 CKitchenSlime::SetNextDestination() {
     i32 oldDirection = m_object->GetSmarts();
 
-    Coord tile;
+    CPoint tile;
     b32 found = false;
     i32 turns = 0;
     while (found == false) {
         switch (static_cast<CardinalDir>(m_object->GetSmarts())) {
             case CARDINAL_NORTH: {
-                Coord step(m_target.m_x, m_target.m_y - TILE_SIZE_PX);
+                CPoint step(m_target.x, m_target.y - TILE_SIZE_PX);
                 tile = step;
                 break;
             }
             case CARDINAL_EAST: {
-                Coord step(m_target.m_x + TILE_SIZE_PX, m_target.m_y);
+                CPoint step(m_target.x + TILE_SIZE_PX, m_target.y);
                 tile = step;
                 break;
             }
             case CARDINAL_SOUTH: {
-                Coord step(m_target.m_x, m_target.m_y + TILE_SIZE_PX);
+                CPoint step(m_target.x, m_target.y + TILE_SIZE_PX);
                 tile = step;
                 break;
             }
             case CARDINAL_WEST: {
-                Coord step(m_target.m_x - TILE_SIZE_PX, m_target.m_y);
+                CPoint step(m_target.x - TILE_SIZE_PX, m_target.y);
                 tile = step;
                 break;
             }
         }
 
-        i32 tileX = tile.m_x >> TILE_SHIFT_PX;
-        i32 tileY = tile.m_y >> TILE_SHIFT_PX;
+        i32 tileX = tile.x >> TILE_SHIFT_PX;
+        i32 tileY = tile.y >> TILE_SHIFT_PX;
         i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
 
-        if (tile.m_y >= m_object->m_moveRect.top && tile.m_x <= m_object->m_moveRect.right
-            && tile.m_y <= m_object->m_moveRect.bottom && tile.m_x >= m_object->m_moveRect.left
+        if (tile.y >= m_object->m_moveRect.top && tile.x <= m_object->m_moveRect.right
+            && tile.y <= m_object->m_moveRect.bottom && tile.x >= m_object->m_moveRect.left
             && !(cellFlags & BRICKZ_BLOCKED_MASK) && !(cellFlags & IDX(CELL_FLAG_DEATH))) {
             found = true;
         } else {
@@ -1022,8 +1019,8 @@ CPathHazard::CPathHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_pos.m_x, m_pos.m_y)
     m_object->SetSortKey(SORTKEY_ACTOR);
 
-    m_waypoints[0].x = ScreenPos(m_object).m_x;
-    m_waypoints[0].y = ScreenPos(m_object).m_y;
+    m_waypoints[0].x = ScreenPos(m_object).x;
+    m_waypoints[0].y = ScreenPos(m_object).y;
     m_waypoints[1].x = (m_object->m_moveRect.left << TILE_SHIFT_PX) + TILE_HALF_PX;
     m_waypoints[1].y = (m_object->m_moveRect.top << TILE_SHIFT_PX) + TILE_HALF_PX;
     m_waypoints[2].x = (m_object->m_moveRect.right << TILE_SHIFT_PX) + TILE_HALF_PX;
@@ -1159,9 +1156,9 @@ i32 CPathHazard::Moving() {
         return 0;
     }
 
-    if (m_object->m_screenX == m_target.m_x && m_object->m_screenY == m_target.m_y) {
-        m_pos.m_x = m_target.m_x;
-        m_pos.m_y = m_target.m_y;
+    if (m_object->m_screenX == m_target.x && m_object->m_screenY == m_target.y) {
+        m_pos.m_x = m_target.x;
+        m_pos.m_y = m_target.y;
         AdvanceWaypoint();
         i32 pauseMs = m_object->GetDamage();
         if (pauseMs > 0) {
@@ -1179,18 +1176,18 @@ i32 CPathHazard::Moving() {
     i32 newY = static_cast<i32>(m_pos.m_y + m_roundBias.m_y);
 
     if (m_unit.m_x > 0.0) {
-        CLAMP_UPPER_INPLACE(newX, m_target.m_x);
+        CLAMP_UPPER_INPLACE(newX, m_target.x);
     } else if (m_unit.m_x < 0.0) {
-        if (newX < m_target.m_x) {
-            newX = m_target.m_x;
+        if (newX < m_target.x) {
+            newX = m_target.x;
         }
     }
 
     if (m_unit.m_y > 0.0) {
-        CLAMP_UPPER_INPLACE(newY, m_target.m_y);
+        CLAMP_UPPER_INPLACE(newY, m_target.y);
     } else if (m_unit.m_y < 0.0) {
-        if (newY < m_target.m_y) {
-            newY = m_target.m_y;
+        if (newY < m_target.y) {
+            newY = m_target.y;
         }
     }
 
@@ -1253,11 +1250,11 @@ b32 CPathHazard::AdvanceWaypoint() {
 
 RVA(0x000b47e0, 0x170)
 b32 CPathHazard::SetNextDestination() {
-    m_target.m_x = m_waypoints[m_waypointIndex].x;
-    m_target.m_y = m_waypoints[m_waypointIndex].y;
+    m_target.x = m_waypoints[m_waypointIndex].x;
+    m_target.y = m_waypoints[m_waypointIndex].y;
 
-    double dx = static_cast<double>(m_target.m_x) - static_cast<double>(m_object->m_screenX);
-    double dy = static_cast<double>(m_target.m_y) - static_cast<double>(m_object->m_screenY);
+    double dx = static_cast<double>(m_target.x) - static_cast<double>(m_object->m_screenX);
+    double dy = static_cast<double>(m_target.y) - static_cast<double>(m_object->m_screenY);
     double length = sqrt(dx * dx + dy * dy);
     double ux = dx / length;
     double uy = dy / length;
@@ -1357,8 +1354,8 @@ b32 CPathHazard::Archive(CArchiver* stream, i32 mode, u32 typeId, long object) {
                 stream->Write(&m_waypoints[i], sizeof(m_waypoints[i]));
             }
             stream->Write(&m_waypointIndex, sizeof(m_waypointIndex));
-            stream->Write(&m_target.m_x, sizeof(m_target.m_x));
-            stream->Write(&m_target.m_y, sizeof(m_target.m_y));
+            stream->Write(&m_target.x, sizeof(m_target.x));
+            stream->Write(&m_target.y, sizeof(m_target.y));
             stream->Write(&m_waypointCount, sizeof(m_waypointCount));
             stream->Write(&m_flashActive, sizeof(m_flashActive));
             break;
@@ -1375,8 +1372,8 @@ b32 CPathHazard::Archive(CArchiver* stream, i32 mode, u32 typeId, long object) {
                 stream->Read(&m_waypoints[i], sizeof(m_waypoints[i]));
             }
             stream->Read(&m_waypointIndex, sizeof(m_waypointIndex));
-            stream->Read(&m_target.m_x, sizeof(m_target.m_x));
-            stream->Read(&m_target.m_y, sizeof(m_target.m_y));
+            stream->Read(&m_target.x, sizeof(m_target.x));
+            stream->Read(&m_target.y, sizeof(m_target.y));
             stream->Read(&m_waypointCount, sizeof(m_waypointCount));
             stream->Read(&m_flashActive, sizeof(m_flashActive));
             break;

@@ -676,12 +676,11 @@ unsigned long CMultiMgr::CalcSyncCRC() {
         for (i32 g = 0; g < TM_UNITS_PER_PLAYER; g++) {
             CGrunt* grunt = m_owner->Mgr()->m_gruntMgr->UnitAt(player, g);
             if (grunt != NULL) {
-                sum += IDX(grunt->m_facing.m_direction) + grunt->GetStamina()
-                       + grunt->GetToyTimePercent() + grunt->GetHealth()
-                       + grunt->GetSpriteObject()->m_screenY
-                       + grunt->GetSpriteObject()->GetSortKey()
-                       + grunt->GetSpriteObject()->m_screenX + grunt->TilePx().m_x
-                       + grunt->TilePx().m_y;
+                sum +=
+                    IDX(grunt->m_facing.m_direction) + grunt->GetStamina()
+                    + grunt->GetToyTimePercent() + grunt->GetHealth()
+                    + grunt->GetSpriteObject()->m_screenY + grunt->GetSpriteObject()->GetSortKey()
+                    + grunt->GetSpriteObject()->m_screenX + grunt->TilePx().x + grunt->TilePx().y;
 
                 PickupType carried = grunt->GetActivePickupType();
                 PickupType effective = grunt->ResolveEquippedToolType(carried);

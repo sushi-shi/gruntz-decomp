@@ -46,9 +46,9 @@ b32 CGrunt::UpdateSmartChaser() {
     CGrunt* enemy = NULL;
     i32 best = INT_MAX;
     i32 playerIndex = m_playerIndex;
-    Coord lastTile = TilePx();
-    i32 tileX = lastTile.m_x >> TILE_SHIFT_PX;
-    i32 tileY = lastTile.m_y >> TILE_SHIFT_PX;
+    CPoint lastTile = TilePx();
+    i32 tileX = lastTile.x >> TILE_SHIFT_PX;
+    i32 tileY = lastTile.y >> TILE_SHIFT_PX;
     for (i32 candidatePlayer = 0; candidatePlayer < PLAYER_SLOT_COUNT; candidatePlayer++) {
         if (candidatePlayer == playerIndex) {
             continue;
@@ -74,14 +74,14 @@ b32 CGrunt::UpdateSmartChaser() {
 
     i32 reach = m_defenderRadius + m_toolAA.right + 1;
     CRect box(
-        GetCurLocation().m_x - reach,
-        GetCurLocation().m_y - reach,
-        GetCurLocation().m_x + reach + 1,
-        GetCurLocation().m_y + reach + 1
+        GetCurLocation().x - reach,
+        GetCurLocation().y - reach,
+        GetCurLocation().x + reach + 1,
+        GetCurLocation().y + reach + 1
     );
     if (enemy != NULL) {
-        Coord enemyTile = enemy->GetCurLocation();
-        b32 inBox = box.PtInRect(CPoint(enemyTile.m_x, enemyTile.m_y));
+        CPoint enemyTile = enemy->GetCurLocation();
+        b32 inBox = box.PtInRect(CPoint(enemyTile.x, enemyTile.y));
         if (inBox == false) {
             enemy = NULL;
         }
@@ -140,11 +140,11 @@ b32 CGrunt::UpdateSmartChaser() {
                     i32 enemyRank = WeaponPriority(enemy->GetActivePickupType());
                     if (ownRank <= enemyRank
                         && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                        Coord targetTile;
-                        enemy->GetCurLocation(&targetTile);
-                        if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
+                        CPoint targetTile = enemy->GetLocation();
+                        ScreenTile(&targetTile);
+                        if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
                             StopGrunt(1, 1);
-                            Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
+                            CPoint targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                             m_arrivalCell = targetId;
                             m_aiState = AISTATE_CHASE;
                             PlayVoiceInView(VOICE_ENEMYDETECT);
@@ -159,8 +159,8 @@ b32 CGrunt::UpdateSmartChaser() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.m_x, destination.m_y)) {
-                        MoveToTile(destination.m_x, destination.m_y, 0, GetBlockedMask(), 1, 0);
+                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
+                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
@@ -175,7 +175,7 @@ b32 CGrunt::UpdateSmartChaser() {
         }
 
         case AISTATE_CHASE: {
-            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
             if (enemy == NULL || enemy == target) {
                 if (target != NULL) {
                     i32 ownRank = WeaponPriority(m_activePickupType);
@@ -208,7 +208,7 @@ b32 CGrunt::UpdateSmartChaser() {
                 SetDwell(DWELL_REPATH_MS);
                 break;
             }
-            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
             if (target != NULL) {
                 i32 ownRank = WeaponPriority(m_activePickupType);
                 i32 targetRank = WeaponPriority(target->GetActivePickupType());

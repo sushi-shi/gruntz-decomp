@@ -81,8 +81,8 @@ b32 CAnimatedMenuItem::Update(u32 deltaMs) {
 RVA(0x001858d0, 0x72)
 b32 CAnimatedMenuItem::DrawAt(CVirtPage* target, i32 centerX, i32 centerY) {
     if (HasFixedCenter()) {
-        centerX = m_fixedCenter.m_x;
-        centerY = m_fixedCenter.m_y;
+        centerX = m_fixedCenter.x;
+        centerY = m_fixedCenter.y;
     }
     CImage* frame = GetCurrentFrame();
     if (!frame) {

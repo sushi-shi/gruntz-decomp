@@ -140,30 +140,37 @@ b32 CGrunt::HandleCombatContact(
             case AI_NONE:
                 break;
             case AI_DUMBCHASER:
-                m_arrivalCell.Set(otherPlayerIndex, otherUnitIndex);
+                m_arrivalCell.x = otherPlayerIndex;
+                m_arrivalCell.y = otherUnitIndex;
                 m_aiState = AISTATE_ATTACK;
                 break;
             case AI_SMARTCHASER:
-                m_arrivalCell.Set(otherPlayerIndex, otherUnitIndex);
+                m_arrivalCell.x = otherPlayerIndex;
+                m_arrivalCell.y = otherUnitIndex;
                 break;
             case AI_HITANDRUNNER:
-                m_arrivalCell.Set(otherPlayerIndex, otherUnitIndex);
+                m_arrivalCell.x = otherPlayerIndex;
+                m_arrivalCell.y = otherUnitIndex;
                 m_aiState = AISTATE_ATTACK;
                 break;
             case AI_DEFENDER:
-                m_arrivalCell.Set(otherPlayerIndex, otherUnitIndex);
+                m_arrivalCell.x = otherPlayerIndex;
+                m_arrivalCell.y = otherUnitIndex;
                 m_aiState = AISTATE_ATTACK;
                 break;
             case AI_POSTGUARD:
-                m_arrivalCell.Set(otherPlayerIndex, otherUnitIndex);
+                m_arrivalCell.x = otherPlayerIndex;
+                m_arrivalCell.y = otherUnitIndex;
                 m_aiState = AISTATE_ATTACK;
                 break;
             case AI_OBJECTGUARD:
-                m_arrivalCell.Set(otherPlayerIndex, otherUnitIndex);
+                m_arrivalCell.x = otherPlayerIndex;
+                m_arrivalCell.y = otherUnitIndex;
                 m_aiState = AISTATE_ATTACK;
                 break;
             case AI_BATTLEZ_PATH:
-                m_arrivalCell.Set(otherPlayerIndex, otherUnitIndex);
+                m_arrivalCell.x = otherPlayerIndex;
+                m_arrivalCell.y = otherUnitIndex;
                 break;
             default:
                 break;
@@ -172,7 +179,7 @@ b32 CGrunt::HandleCombatContact(
         i32 arrivalAction = m_arrivalAction;
         if ((arrivalAction == ARRIVAL_ACTION_USE_TOY || arrivalAction == ARRIVAL_ACTION_USE_TOOL)
             && m_actionTargetsGrunt != false) {
-            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
             if (target != NULL) {
                 CDynamic* sprite = target->GetSpriteObject();
                 i32 screenX = sprite->m_screenX;
@@ -507,76 +514,76 @@ b32 CGrunt::OnStruck(
 
     i32 dy = srcPxY - m_object->m_screenY;
     i32 dx = srcPxX - m_object->m_screenX;
-    Coord newPos;
+    CPoint newPos;
     if (attackKind == IDX(PICKUP_WINGZ)) {
         switch (static_cast<GruntDirection>(rand() % IDX(DIR_RING_COUNT) + IDX(DIR_NORTH))) {
             case DIR_NORTHEAST:
-                SETDIR(SW, m_tilePx.m_x + TILE_SIZE_PX, m_tilePx.m_y - TILE_SIZE_PX);
+                SETDIR(SW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
                 break;
             case DIR_EAST:
-                SETDIR(W, m_tilePx.m_x + TILE_SIZE_PX, m_tilePx.m_y);
+                SETDIR(W, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y);
                 break;
             case DIR_SOUTHEAST:
-                SETDIR(NW, m_tilePx.m_x + TILE_SIZE_PX, m_tilePx.m_y + TILE_SIZE_PX);
+                SETDIR(NW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
                 break;
             case DIR_SOUTH:
-                SETDIR(N, m_tilePx.m_x, m_tilePx.m_y + TILE_SIZE_PX);
+                SETDIR(N, m_tilePx.x, m_tilePx.y + TILE_SIZE_PX);
                 break;
             case DIR_SOUTHWEST:
-                SETDIR(NE, m_tilePx.m_x - TILE_SIZE_PX, m_tilePx.m_y + TILE_SIZE_PX);
+                SETDIR(NE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
                 break;
             case DIR_WEST:
-                SETDIR(E, m_tilePx.m_x - TILE_SIZE_PX, m_tilePx.m_y);
+                SETDIR(E, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y);
                 break;
             case DIR_NORTHWEST:
-                SETDIR(SE, m_tilePx.m_x - TILE_SIZE_PX, m_tilePx.m_y - TILE_SIZE_PX);
+                SETDIR(SE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
                 break;
             default:
-                SETDIR(S, m_tilePx.m_x, m_tilePx.m_y - TILE_SIZE_PX);
+                SETDIR(S, m_tilePx.x, m_tilePx.y - TILE_SIZE_PX);
                 break;
         }
     } else if (dx == 0) {
         if (srcPxY > m_object->m_screenY) {
-            SETDIR(S, m_tilePx.m_x, m_tilePx.m_y - TILE_SIZE_PX);
+            SETDIR(S, m_tilePx.x, m_tilePx.y - TILE_SIZE_PX);
         } else if (srcPxY < m_object->m_screenY) {
-            SETDIR(N, m_tilePx.m_x, m_tilePx.m_y + TILE_SIZE_PX);
+            SETDIR(N, m_tilePx.x, m_tilePx.y + TILE_SIZE_PX);
         }
     } else {
         float slope = static_cast<float>(dy) / dx;
         if (slope > DATA_COMPGEN(0x001e99a0, 2.0f) || slope < DATA_COMPGEN(0x001e99a4, -2.0f)) {
             if (srcPxY > m_object->m_screenY) {
-                SETDIR(S, m_tilePx.m_x, m_tilePx.m_y - TILE_SIZE_PX);
+                SETDIR(S, m_tilePx.x, m_tilePx.y - TILE_SIZE_PX);
             } else {
-                SETDIR(N, m_tilePx.m_x, m_tilePx.m_y + TILE_SIZE_PX);
+                SETDIR(N, m_tilePx.x, m_tilePx.y + TILE_SIZE_PX);
             }
         } else if (slope > DATA_COMPGEN(0x001e99a8, 0.5) || slope < DATA_COMPGEN(0x001e99b0, -0.5)) {
             if (slope > 0.5) {
                 if (srcPxX > m_object->m_screenX) {
-                    SETDIR(SE, m_tilePx.m_x - TILE_SIZE_PX, m_tilePx.m_y - TILE_SIZE_PX);
+                    SETDIR(SE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
                 } else {
-                    SETDIR(NW, m_tilePx.m_x + TILE_SIZE_PX, m_tilePx.m_y + TILE_SIZE_PX);
+                    SETDIR(NW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
                 }
             } else if (slope < -0.5) {
                 if (srcPxX > m_object->m_screenX) {
-                    SETDIR(NE, m_tilePx.m_x - TILE_SIZE_PX, m_tilePx.m_y + TILE_SIZE_PX);
+                    SETDIR(NE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
                 } else {
-                    SETDIR(SW, m_tilePx.m_x + TILE_SIZE_PX, m_tilePx.m_y - TILE_SIZE_PX);
+                    SETDIR(SW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
                 }
             }
         } else {
             if (srcPxX > m_object->m_screenX) {
-                SETDIR(E, m_tilePx.m_x - TILE_SIZE_PX, m_tilePx.m_y);
+                SETDIR(E, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y);
             } else {
-                SETDIR(W, m_tilePx.m_x + TILE_SIZE_PX, m_tilePx.m_y);
+                SETDIR(W, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y);
             }
         }
     }
 
     if (!g_gameReg->GetMapMgr()->CanStepBetween(
-            m_tilePx.m_x >> TILE_SHIFT_PX,
-            m_tilePx.m_y >> TILE_SHIFT_PX,
-            newPos.m_x >> TILE_SHIFT_PX,
-            newPos.m_y >> TILE_SHIFT_PX,
+            m_tilePx.x >> TILE_SHIFT_PX,
+            m_tilePx.y >> TILE_SHIFT_PX,
+            newPos.x >> TILE_SHIFT_PX,
+            newPos.y >> TILE_SHIFT_PX,
             m_blockedMask | BRICKZ_CELL_OCCUPIED,
             m_passableMask | PASSABLE_FLAGS_INVOLUNTARY
         )) {
@@ -586,25 +593,25 @@ b32 CGrunt::OnStruck(
     if (m_betweenTiles == false) {
         m_gruntMgr->StepOffTile(this, m_tilePx);
     }
-    Coord oldTile = ScreenTile(TilePx());
-    g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldTile.m_x, oldTile.m_y);
+    CPoint oldTile = ScreenTile(TilePx());
+    g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldTile.x, oldTile.y);
     g_gameReg->GetMapMgr()->AcquireCellOccupancy(
-        newPos.m_x >> TILE_SHIFT_PX,
-        newPos.m_y >> TILE_SHIFT_PX,
+        newPos.x >> TILE_SHIFT_PX,
+        newPos.y >> TILE_SHIFT_PX,
         m_playerIndex,
         m_unitIndex
     );
 
     if (!CoordsEmpty()) {
         AddHeadCoord(
-            g_coordPool.PopCopy(Coord(m_tilePx.m_x >> TILE_SHIFT_PX, m_tilePx.m_y >> TILE_SHIFT_PX))
+            g_coordPool.PopCopy(CPoint(m_tilePx.x >> TILE_SHIFT_PX, m_tilePx.y >> TILE_SHIFT_PX))
         );
     }
 
     m_tilePx = newPos;
     SET_ANIMATION_ACT("O");
-    double distanceX = static_cast<double>(m_tilePx.m_x) - m_object->m_screenX;
-    double distanceY = static_cast<double>(m_tilePx.m_y) - m_object->m_screenY;
+    double distanceX = static_cast<double>(m_tilePx.x) - m_object->m_screenX;
+    double distanceY = static_cast<double>(m_tilePx.y) - m_object->m_screenY;
     double distance = sqrt(distanceX * distanceX + distanceY * distanceY);
     m_moveSpeed =
         distance / static_cast<double>(g_ButeMgr.GetDword("Grunt", "KnockBackTimePerTile", 200));
@@ -629,8 +636,8 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
         return false;
     }
     i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
-        m_tilePx.m_x >> TILE_SHIFT_PX,
-        m_tilePx.m_y >> TILE_SHIFT_PX
+        m_tilePx.x >> TILE_SHIFT_PX,
+        m_tilePx.y >> TILE_SHIFT_PX
     );
     if (flags & IDX(CELL_FLAG_ARROW)) {
         return false;
@@ -665,7 +672,7 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
     }
 
     if (m_betweenTiles != false) {
-        Coord pos = ScreenPos(m_object);
+        CPoint pos = ScreenPos(m_object);
         m_gruntMgr->StepOnTile(this, pos);
         m_betweenTiles = false;
     }
@@ -711,11 +718,11 @@ b32 CGrunt::ThrowProjectile(i32 targetPxX, i32 targetPxY) {
 
 RVA(0x0005b6f0, 0xb5)
 CGrunt* CGrunt::TryAttackRememberedTarget(b32 requireTargetAtTile) {
-    if (m_attackTarget.m_x == -1 || m_attackTarget.m_y == -1) {
+    if (m_attackTarget.x == -1 || m_attackTarget.y == -1) {
         return NULL;
     }
 
-    CGrunt* target = m_gruntMgr->UnitAt(m_attackTarget.m_x, m_attackTarget.m_y);
+    CGrunt* target = m_gruntMgr->UnitAt(m_attackTarget.x, m_attackTarget.y);
     if (target != NULL && target->IsEntranceCommitted() != false) {
         if (requireTargetAtTile != false && !IsGruntAtSavedScreenPos(target)) {
             return NULL;
@@ -725,8 +732,8 @@ CGrunt* CGrunt::TryAttackRememberedTarget(b32 requireTargetAtTile) {
                 target->GetSpriteObject()->m_screenY
             )) {
             AttackGrunt(
-                m_attackTarget.m_x,
-                m_attackTarget.m_y,
+                m_attackTarget.x,
+                m_attackTarget.y,
                 target->GetSpriteObject()->m_screenX,
                 target->GetSpriteObject()->m_screenY
             );

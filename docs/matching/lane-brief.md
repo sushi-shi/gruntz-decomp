@@ -73,7 +73,7 @@ workers own other units and may be editing them right now.
   locals never existed.
 - **Points.** A point built by its constructor adds call sites and gives `add
   -32` where a subtraction gave `sub 32`. A helper that returns a named point
-  compiles differently from `return Coord(x, y)`.
+  compiles differently from `return CPoint(x, y)`.
 - **Parentheses in float expressions are kept as nodes.** They fix operand
   order and stop `a + b*C` from becoming `a - b*(-C)`. An extra `fxch`, or a
   negated constant that is not in retail's pool, is the sign.
@@ -93,7 +93,7 @@ workers own other units and may be editing them right now.
   header edit is said to have mended one, ask `gruntz names-in-front` (Tools). A
   function no count moves may lack a local or an accessor.
 - **A tile passed by value** shows as half a point stored on the stack in
-  front of a call. The routing code takes a tile as one `Coord` (inline
+  front of a call. The routing code takes a tile as one `CPoint` (inline
   by-value overloads of `MoveToTile`, `IsValidTile`, `RouteUnitTo`); where the
   two halves lie in the places of used-up parameters they were two scalars.
 - **A value compared and then kept** was written twice, as the expression,

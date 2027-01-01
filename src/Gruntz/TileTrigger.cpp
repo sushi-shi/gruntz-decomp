@@ -186,8 +186,8 @@ CTileTrigger::CTileTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     Hide();
 
-    i32 tileX = ScreenPos(PlacedObject(m_object)).m_x >> TILE_SHIFT_PX;
-    i32 tileY = ScreenPos(PlacedObject(m_object)).m_y >> TILE_SHIFT_PX;
+    i32 tileX = ScreenPos(PlacedObject(m_object)).x >> TILE_SHIFT_PX;
+    i32 tileY = ScreenPos(PlacedObject(m_object)).y >> TILE_SHIFT_PX;
     PlacedObject(m_object)->SetSpeedX(tileX);
     PlacedObject(m_object)->SetSpeedY(tileY);
     PlacedObject(m_object)->m_id = CellKey(tileX, tileY);
@@ -217,8 +217,8 @@ CBrickz::CBrickz(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     Hide();
 
-    i32 tileX = ScreenPos(PlacedObject(m_object)).m_x >> TILE_SHIFT_PX;
-    i32 tileY = ScreenPos(PlacedObject(m_object)).m_y >> TILE_SHIFT_PX;
+    i32 tileX = ScreenPos(PlacedObject(m_object)).x >> TILE_SHIFT_PX;
+    i32 tileY = ScreenPos(PlacedObject(m_object)).y >> TILE_SHIFT_PX;
     PlacedObject(m_object)->SetSpeedX(tileX);
     PlacedObject(m_object)->SetSpeedY(tileY);
     PlacedObject(m_object)->m_id = CellKey(tileX, tileY);
@@ -258,7 +258,7 @@ CCheckpointTrigger::CCheckpointTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(o
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
 
     m_object->SetSortKey(
-        ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY() + SORTKEY_SCREEN_Y_BASE
+        ScreenPos(m_object).y + m_object->GetFrameImage()->GetAnchorY() + SORTKEY_SCREEN_Y_BASE
     );
     memset(m_switchKeys, 0, sizeof(m_switchKeys));
     if (!m_object->HasMoveRect()) {

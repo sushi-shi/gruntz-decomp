@@ -3196,8 +3196,8 @@ b32 CGruntzStatusBar::SetNextItem() {
     PickupType pickupType;
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         if (m_rewardQueue.GetSize() > 0) {
-            Coord* queuedReward = GetReward(0);
-            pickupType = static_cast<PickupType>(queuedReward->m_x);
+            CPoint* queuedReward = GetReward(0);
+            pickupType = static_cast<PickupType>(queuedReward->x);
             g_coordPool.Push(queuedReward);
             m_rewardQueue.RemoveAt(0, 1);
         } else {
@@ -3309,12 +3309,12 @@ b32 CGruntzStatusBar::SetNextItem() {
 
 RVA(0x00108410, 0x8e)
 b32 CGruntzStatusBar::QueuePickupReward(i32 pickup, i32 score) {
-    Coord reward(pickup, score);
-    Coord* queuedReward = g_coordPool.PopCopy(reward);
+    CPoint reward(pickup, score);
+    CPoint* queuedReward = g_coordPool.PopCopy(reward);
     i32 rewardCount = m_rewardQueue.GetSize();
     for (i32 rewardIndex = 0; rewardIndex < rewardCount; rewardIndex++) {
-        Coord* existingReward = GetReward(rewardIndex);
-        if (existingReward != NULL && score < existingReward->m_y) {
+        CPoint* existingReward = GetReward(rewardIndex);
+        if (existingReward != NULL && score < existingReward->y) {
             m_rewardQueue.InsertAt(rewardIndex, queuedReward, 1);
             return true;
         }
@@ -3532,7 +3532,7 @@ b32 CGruntzStatusBar::Save(CArchiver* ar) {
     u32 rewardCount = m_rewardQueue.GetSize();
     ar->Write(&rewardCount, sizeof(rewardCount));
     for (u32 n = 0; n < rewardCount; n++) {
-        ar->Write(GetReward(n), sizeof(Coord));
+        ar->Write(GetReward(n), sizeof(CPoint));
     }
     return true;
 }
@@ -3619,8 +3619,8 @@ b32 CGruntzStatusBar::Load(CArchiver* ar) {
     ar->Read(&rewardCount, sizeof(rewardCount));
     m_rewardQueue.SetSize(rewardCount);
     for (u32 n = 0; n < rewardCount; n++) {
-        Coord* reward = g_coordPool.Pop();
-        ar->Read(reward, sizeof(Coord));
+        CPoint* reward = g_coordPool.Pop();
+        ar->Read(reward, sizeof(CPoint));
         m_rewardQueue.SetAt(n, reward);
     }
     return true;
@@ -3666,24 +3666,24 @@ b32 CFlyingWarpStone::Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 frag
     }
 
     m_fragment = static_cast<WarpStoneFragment>(fragment);
-    Coord targetOffset;
+    CPoint targetOffset;
     switch (fragment) {
         case WARPSTONE_FRAGMENT_SECOND:
-            targetOffset.Set(0x69, 0x26);
+            targetOffset = CPoint(0x69, 0x26);
             break;
         case WARPSTONE_FRAGMENT_THIRD:
-            targetOffset.Set(0x65, 0x50);
+            targetOffset = CPoint(0x65, 0x50);
             break;
         case WARPSTONE_FRAGMENT_FOURTH:
-            targetOffset.Set(0x69, 0x54);
+            targetOffset = CPoint(0x69, 0x54);
             break;
         default:
-            targetOffset.Set(0x34, 0x29);
+            targetOffset = CPoint(0x34, 0x29);
             break;
     }
 
-    m_targetX = m_owner->GetBarRect()->left + targetOffset.m_x;
-    m_targetY = m_owner->GetBarRect()->top + targetOffset.m_y;
+    m_targetX = m_owner->GetBarRect()->left + targetOffset.x;
+    m_targetY = m_owner->GetBarRect()->top + targetOffset.y;
 
     i32 deltaX = m_targetX - srcX;
     i32 deltaY = m_targetY - srcY;
@@ -4270,7 +4270,7 @@ i32 CGruntzStatusBar::GetNextItem() {
         return IDX(m_nextItem);
     }
     if (m_rewardQueue.GetSize() > 0 && m_rewardQueue.GetSize() > m_pendingItemCount) {
-        return GetReward(m_pendingItemCount)->m_x;
+        return GetReward(m_pendingItemCount)->x;
     }
     return IDX(PICKUP_NONE);
 }

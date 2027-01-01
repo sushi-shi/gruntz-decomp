@@ -32,14 +32,14 @@ public:
         return m_colorIndex;
     }
 
-    Coord GetTile() const {
+    CPoint GetTile() const {
         return m_tile;
     }
     i32 GetTileX() const {
-        return m_tile.m_x;
+        return m_tile.x;
     }
     i32 GetTileY() const {
-        return m_tile.m_y;
+        return m_tile.y;
     }
     b32 IsPending() const {
         return m_pending;
@@ -56,7 +56,7 @@ public:
     virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
 
-    Coord m_tile;
+    CPoint m_tile;
     b32 m_pending;
 
     b32 m_placed;

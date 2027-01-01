@@ -250,8 +250,7 @@ RVA(0x000ac620, 0x1cf)
 CEyeCandy::CEyeCandy(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (m_object->GetSortKey() == 0 && m_object->GetFrameImage() != NULL) {
         m_object->SetSortKey(
-            ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY()
-            + SORTKEY_SCREEN_Y_BASE
+            ScreenPos(m_object).y + m_object->GetFrameImage()->GetAnchorY() + SORTKEY_SCREEN_Y_BASE
         );
     }
     CheckLargeAnimation(this);
@@ -262,8 +261,7 @@ CEyeCandyAni::CEyeCandyAni(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     INITIALIZE_DEFAULT_CYCLE_ANIMATION
     if (m_object->GetSortKey() == 0 && m_object->GetFrameImage() != NULL) {
         m_object->SetSortKey(
-            ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY()
-            + SORTKEY_SCREEN_Y_BASE
+            ScreenPos(m_object).y + m_object->GetFrameImage()->GetAnchorY() + SORTKEY_SCREEN_Y_BASE
         );
     }
     CheckLargeAnimation(this);

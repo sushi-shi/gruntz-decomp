@@ -39,7 +39,8 @@ public:
     }
 
     CMotionMgr m_motion;
-    Coord m_previousScreenPosition;
+    i32 m_previousScreenX;
+    i32 m_previousScreenY;
     GZ_ENUM_STORAGE(MoveResultFlags, i32) m_collisionFlags;
     GZ_ENUM_STORAGE(MoveRequestFlags, i32) m_moveFlags;
 };

@@ -20,7 +20,7 @@
     {                                                                                              \
         POSITION position = (grunt)->m_coordList.GetHeadPosition();                                \
         while (position != NULL) {                                                                 \
-            Coord* coord = (grunt)->GetNextCoord(position);                                        \
+            CPoint* coord = (grunt)->GetNextCoord(position);                                       \
             if (coord != NULL) {                                                                   \
                 g_coordPool.Push(coord);                                                           \
             }                                                                                      \
@@ -30,7 +30,7 @@
 
 #define RECYCLE_HEAD_COORD(list)                                                                   \
     {                                                                                              \
-        Coord* head = static_cast<Coord*>((list).RemoveHead());                                    \
+        CPoint* head = static_cast<CPoint*>((list).RemoveHead());                                  \
         if (head != NULL) {                                                                        \
             g_coordPool.Push(head);                                                                \
         }                                                                                          \

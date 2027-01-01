@@ -279,9 +279,9 @@ b32 CMenuTree::DrawFocusCursors(CVirtPage* target, CMenuItem* item, i32 centerX,
         return false;
     }
     if (item->HasFixedCenter()) {
-        Coord fixedCenter = item->GetFixedCenter();
-        centerX = fixedCenter.m_x;
-        centerY = fixedCenter.m_y;
+        CPoint fixedCenter = item->GetFixedCenter();
+        centerX = fixedCenter.x;
+        centerY = fixedCenter.y;
     }
     if (m_leftCursorFrame) {
         i32 cursorX = -(item->GetFrameWidth() / 2) - m_leftCursorOffsetX + centerX;

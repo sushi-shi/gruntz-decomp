@@ -189,27 +189,27 @@ protected:
     virtual i32 LoadWorld(i32);
 
 public:
-    Coord* StartMarkerAt(i32 index) {
-        return static_cast<Coord*>(m_startMarkers.GetAt(index));
+    CPoint* StartMarkerAt(i32 index) {
+        return static_cast<CPoint*>(m_startMarkers.GetAt(index));
     }
     i32 StartMarkerCount() {
         return m_startMarkers.GetSize();
     }
-    Coord* PlacedObjectCellAt(i32 group, i32 index) {
-        return static_cast<Coord*>(m_placedObjectCells[group].GetAt(index));
+    CPoint* PlacedObjectCellAt(i32 group, i32 index) {
+        return static_cast<CPoint*>(m_placedObjectCells[group].GetAt(index));
     }
     i32 PlacedObjectCellCount(i32 group) {
         return m_placedObjectCells[group].GetSize();
     }
-    Coord* CameraBookmarkAt(i32 index) {
-        return static_cast<Coord*>(m_cameraBookmarks.GetAt(index));
+    CPoint* CameraBookmarkAt(i32 index) {
+        return static_cast<CPoint*>(m_cameraBookmarks.GetAt(index));
     }
     void SetWarpStonePosition(i32 index, i32 x, i32 y) {
         m_warpStonePositions[index].x = x;
         m_warpStonePositions[index].y = y;
     }
 
-    void SetCameraBookmarkAt(i32 index, Coord* bookmark) {
+    void SetCameraBookmarkAt(i32 index, CPoint* bookmark) {
         m_cameraBookmarks.SetAt(index, bookmark);
     }
     i32 CameraBookmarkCount() {
@@ -225,7 +225,7 @@ public:
     }
     void FreeStartMarkers() {
         for (i32 i = 0; i < StartMarkerCount(); i++) {
-            Coord* node = StartMarkerAt(i);
+            CPoint* node = StartMarkerAt(i);
             if (node != NULL) {
                 g_coordPool.Push(node);
             }
@@ -234,7 +234,7 @@ public:
     }
     void FreePlacedObjectCells(i32 group) {
         for (i32 i = 0; i < PlacedObjectCellCount(group); i++) {
-            Coord* node = PlacedObjectCellAt(group, i);
+            CPoint* node = PlacedObjectCellAt(group, i);
             if (node != NULL) {
                 g_coordPool.Push(node);
             }
@@ -427,7 +427,7 @@ public:
     i32 m_reserved2f0;
     i32 m_selectedCursorId;
     i32 m_cursorId;
-    Coord m_cursorOffset;
+    CPoint m_cursorOffset;
     i32 m_selectionAnchorX;
     i32 m_selectionAnchorY;
     b32 m_selectionDragActive;
@@ -439,7 +439,7 @@ public:
     CTimer m_introMusicTimer;
     b32 m_introMusicComplete;
     CTimer m_syncTiming;
-    Coord m_tileClick;
+    CPoint m_tileClick;
     b32 m_gruntPlacementActive;
     b32 m_pickupPlacementActive;
 

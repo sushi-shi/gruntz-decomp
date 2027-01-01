@@ -86,23 +86,23 @@ b32 CGrunt::UpdateObjectGuard() {
                 break;
             }
             if (m_inCombat == false && TilePx() == GetFinalDestination()) {
-                Coord guarded(m_defenderPx.m_x >> TILE_SHIFT_PX, m_defenderPx.m_y >> TILE_SHIFT_PX);
-                Coord tile = ScreenTile(m_tilePx);
-                if (tile.m_x < guarded.m_x && tile.m_y < guarded.m_y) {
-                    Coord next = m_tilePx;
-                    next.m_x += 2 * TILE_SIZE_PX;
+                CPoint guarded(m_defenderPx.x >> TILE_SHIFT_PX, m_defenderPx.y >> TILE_SHIFT_PX);
+                CPoint tile = ScreenTile(m_tilePx);
+                if (tile.x < guarded.x && tile.y < guarded.y) {
+                    CPoint next = m_tilePx;
+                    next.x += 2 * TILE_SIZE_PX;
                     SetFinalDestination(next, 0, GetBlockedMask(), 1, 0);
-                } else if (tile.m_x < guarded.m_x && tile.m_y > guarded.m_y) {
-                    Coord next = m_tilePx;
-                    next.m_y -= 2 * TILE_SIZE_PX;
+                } else if (tile.x < guarded.x && tile.y > guarded.y) {
+                    CPoint next = m_tilePx;
+                    next.y -= 2 * TILE_SIZE_PX;
                     SetFinalDestination(next, 0, GetBlockedMask(), 1, 0);
-                } else if (tile.m_x > guarded.m_x && tile.m_y < guarded.m_y) {
-                    Coord next = m_tilePx;
-                    next.m_y += 2 * TILE_SIZE_PX;
+                } else if (tile.x > guarded.x && tile.y < guarded.y) {
+                    CPoint next = m_tilePx;
+                    next.y += 2 * TILE_SIZE_PX;
                     SetFinalDestination(next, 0, GetBlockedMask(), 1, 0);
-                } else if (tile.m_x > guarded.m_x && tile.m_y > guarded.m_y) {
-                    Coord next = m_tilePx;
-                    next.m_x -= 2 * TILE_SIZE_PX;
+                } else if (tile.x > guarded.x && tile.y > guarded.y) {
+                    CPoint next = m_tilePx;
+                    next.x -= 2 * TILE_SIZE_PX;
                     SetFinalDestination(next, 0, GetBlockedMask(), 1, 0);
                 } else {
                     m_aiState = AISTATE_RETURN;
@@ -112,12 +112,12 @@ b32 CGrunt::UpdateObjectGuard() {
         }
 
         case AISTATE_CHASE: {
-            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
             CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
-                    || !GruntInRadius(m_arrivalCell.m_x, m_arrivalCell.m_y)) {
+                    || !GruntInRadius(m_arrivalCell.x, m_arrivalCell.y)) {
                     m_aiState = AISTATE_RETURN;
                 } else {
                     SetFinalDestination(target->m_tilePx, 0, GetBlockedMask(), 1, 0);
@@ -142,9 +142,9 @@ b32 CGrunt::UpdateObjectGuard() {
             break;
 
         case AISTATE_RETURN: {
-            i32 postX = m_defenderPx.m_x - TILE_SIZE_PX;
-            i32 postY = m_defenderPx.m_y - TILE_SIZE_PX;
-            SetFinalDestination(Coord(postX, postY), 0, GetBlockedMask(), 1, 0);
+            i32 postX = m_defenderPx.x - TILE_SIZE_PX;
+            i32 postY = m_defenderPx.y - TILE_SIZE_PX;
+            SetFinalDestination(CPoint(postX, postY), 0, GetBlockedMask(), 1, 0);
             if (m_object->m_screenX == postX && m_object->m_screenY == postY) {
                 m_aiState = AISTATE_SEEK;
                 break;
@@ -161,7 +161,7 @@ b32 CGrunt::UpdateObjectGuard() {
                     m_aiState = AISTATE_ATTACK;
                 }
                 if (GruntInRadius(nearest->GetPlayerIndex(), nearest->GetUnitIndex())) {
-                    Coord targetId(nearest->GetPlayerIndex(), nearest->GetUnitIndex());
+                    CPoint targetId(nearest->GetPlayerIndex(), nearest->GetUnitIndex());
                     m_arrivalCell = targetId;
                     m_aiState = AISTATE_CHASE;
                     PlayVoiceInView(VOICE_ENEMYDETECT);

@@ -43,12 +43,12 @@
 RVA(0x000f0db0, 0x48)
 b32 IsPuddleAt(i32 tileX, i32 tileY) {
     CGruntMgr* manager = g_gameReg->GetGruntMgr();
-    Coord tile(tileX, tileY);
+    CPoint tile(tileX, tileY);
     POSITION pos = manager->GetPuddleHeadPosition();
     while (pos != NULL) {
         CGruntPuddle* puddle = manager->GetNextPuddle(pos);
         if (puddle->IsPending() == false) {
-            Coord puddleTile(puddle->GetTileX(), puddle->GetTileY());
+            CPoint puddleTile = puddle->GetTile();
             if (puddleTile == tile) {
                 return true;
             }
@@ -68,8 +68,8 @@ b32 CGrunt::UpdateGooberz() {
     CMapMgr* grid = g_gameReg->GetMapMgr();
     grid->SetClipRect(NULL);
 
-    i32 tileX = GetCurLocation().m_x;
-    i32 tileY = GetCurLocation().m_y;
+    i32 tileX = GetCurLocation().x;
+    i32 tileY = GetCurLocation().y;
 
     FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 
@@ -120,9 +120,9 @@ b32 CGrunt::UpdateGooberz() {
             ATTACK_GRUNT(enemy);
         }
         if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-            Coord targetTile;
-            enemy->GetCurLocation(&targetTile);
-            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
+            CPoint targetTile = enemy->GetLocation();
+            ScreenTile(&targetTile);
+            if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
                 if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_enemyDetectVoicePending = false;
@@ -147,7 +147,7 @@ b32 CGrunt::UpdateGooberz() {
         grid->SetClipRect(&search);
 
         i32 best = INT_MAX;
-        Coord bestTile(0, 0);
+        CPoint bestTile(0, 0);
 
         POSITION pos = m_gruntMgr->GetPuddleHeadPosition();
         while (pos != NULL) {
@@ -165,40 +165,39 @@ b32 CGrunt::UpdateGooberz() {
                     grid->SetClipRect(NULL);
                     return true;
                 }
-                Coord tile(m_object->m_screenX, m_object->m_screenY);
-                ScreenTile(&tile);
-                i32 distance = abs(puddleX - tile.m_x) + abs(puddleY - tile.m_y);
+                CPoint tile = GetCurLocation();
+                i32 distance = abs(puddleX - tile.x) + abs(puddleY - tile.y);
                 if (distance < best && search.PtInRect(CPoint(puddleX, puddleY))) {
                     best = distance;
-                    bestTile.m_x = puddleX;
-                    bestTile.m_y = puddleY;
+                    bestTile.x = puddleX;
+                    bestTile.y = puddleY;
                 }
             }
         }
         if (best != INT_MAX) {
-            if (abs(bestTile.m_x - tileX) <= 1 && abs(bestTile.m_y - tileY) <= 1) {
+            if (abs(bestTile.x - tileX) <= 1 && abs(bestTile.y - tileY) <= 1) {
                 m_gruntMgr->UseTool(
                     GetPlayerIndex(),
                     GetUnitIndex(),
-                    TileCenterPixel(bestTile.m_x),
-                    TileCenterPixel(bestTile.m_y)
+                    TileCenterPixel(bestTile.x),
+                    TileCenterPixel(bestTile.y)
                 );
                 StopGrunt(1, 1);
             } else {
-                MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetBlockedMask(), 1, 0);
+                MoveToTile(bestTile.x, bestTile.y, 0, GetBlockedMask(), 1, 0);
             }
         }
         grid->SetClipRect(NULL);
     } else {
-        Coord* step = GetHeadCoord();
-        if (!IsPuddleAt(step->m_x, step->m_y)) {
+        CPoint* step = GetHeadCoord();
+        if (!IsPuddleAt(step->x, step->y)) {
             return true;
         }
         m_gruntMgr->UseTool(
             GetPlayerIndex(),
             GetUnitIndex(),
-            TileCenterPixel(step->m_x),
-            TileCenterPixel(step->m_y)
+            TileCenterPixel(step->x),
+            TileCenterPixel(step->y)
         );
         StopGrunt(1, 1);
     }

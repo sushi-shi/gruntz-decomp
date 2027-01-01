@@ -329,25 +329,44 @@ public:
 
     RVA(0x00029a80, 0x29)
     b32 IsAtSavedScreenPos() {
-        return m_object->m_screenX == m_tilePx.m_x && m_object->m_screenY == m_tilePx.m_y;
+        return m_object->m_screenX == m_tilePx.x && m_object->m_screenY == m_tilePx.y;
+    }
+
+    RVA(0x00029a50, 0x15)
+    CPoint GetPos() {
+        i32 x = GetSpriteObject()->GetScreenX();
+        i32 y = GetSpriteObject()->GetScreenY();
+        return CPoint(x, y);
+    }
+
+    RVA(0x00031c70, 0x1d)
+    CPoint GetCurLocation() {
+        CPoint location = GetPos();
+        ScreenTile(&location);
+        return location;
+    }
+
+    CPoint GetLocation() {
+        return GetPos();
     }
 
     RVA(0x000759e0, 0x18)
-    Coord GetFinalDestination() {
+    CPoint GetFinalDestination() {
         return m_destinationPx;
     }
-    void SetDestinationPx(const Coord& pixels) {
+    void SetDestinationPx(const CPoint& pixels) {
         m_destinationPx = pixels;
     }
     void SetDestinationPx(i32 pixelX, i32 pixelY) {
-        m_destinationPx.Set(pixelX, pixelY);
+        m_destinationPx.x = pixelX;
+        m_destinationPx.y = pixelY;
     }
 
     PickupType GetColorIndex() const {
         return m_colorIndex;
     }
 
-    Coord TilePx() {
+    CPoint TilePx() {
         return m_tilePx;
     }
 
@@ -400,7 +419,7 @@ public:
         UNSET_COORD(m_arrivalCell);
     }
     void SetAiAttackTarget(CGrunt* target) {
-        SetArrivalCell(Coord(target->GetPlayerIndex(), target->GetUnitIndex()));
+        SetArrivalCell(CPoint(target->GetPlayerIndex(), target->GetUnitIndex()));
         SetAiState(AISTATE_ATTACK);
         ResetDwell();
     }
@@ -463,19 +482,19 @@ public:
         return m_defenderRadius;
     }
 
-    Coord DefenderPosition() const {
+    CPoint DefenderPosition() const {
         return m_defenderPx;
     }
 
-    void SetDefenderPosition(Coord position) {
+    void SetDefenderPosition(CPoint position) {
         m_defenderPx = position;
     }
 
-    Coord ArrivalCell() {
+    CPoint ArrivalCell() {
         return m_arrivalCell;
     }
 
-    void SetArrivalCell(Coord cell) {
+    void SetArrivalCell(CPoint cell) {
         m_arrivalCell = cell;
     }
 
@@ -504,7 +523,7 @@ public:
         }
         POSITION n = CoordHead();
         while (n != NULL) {
-            Coord* coord = static_cast<Coord*>(m_coordList.GetNext(n));
+            CPoint* coord = static_cast<CPoint*>(m_coordList.GetNext(n));
             if (coord != NULL) {
                 g_coordPool.Push(coord);
             }
@@ -512,16 +531,16 @@ public:
         m_coordList.RemoveAll();
     }
     void RecycleHeadCoord() {
-        Coord* coord = RemoveHeadCoord();
+        CPoint* coord = RemoveHeadCoord();
         g_coordPool.Push(coord);
     }
     b32 IsPtInToyAA(i32 x, i32 y);
     void SetAttackTargetIdentity(i32 playerIndex, i32 unitIndex) {
-        m_attackTarget = Coord(playerIndex, unitIndex);
+        m_attackTarget = CPoint(playerIndex, unitIndex);
     }
     void SetAttackTargetPx(i32 x, i32 y) {
-        m_attackTargetPx.m_x = x;
-        m_attackTargetPx.m_y = y;
+        m_attackTargetPx.x = x;
+        m_attackTargetPx.y = y;
     }
     b32 AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY);
     CGrunt* TryAttackRememberedTarget(b32 requireTargetAtTile);
@@ -590,9 +609,9 @@ public:
     b32 SegmentCrossesRect(RECT* r, POINT* e1, POINT* e2);
 
     PickupType m_activePickupType;
-    Coord m_destinationPx;
-    Coord m_tilePx;
-    Coord m_previousTilePx;
+    CPoint m_destinationPx;
+    CPoint m_tilePx;
+    CPoint m_previousTilePx;
     // @identity-TODO: reserved members in this layout are save-streamed, with
     // some also reset during initialization; no gameplay read identifies their roles.
     i32 m_reserved18c;
@@ -623,8 +642,8 @@ public:
     PickupType m_colorIndex;
     i32 m_savedColorIndex;
     b32 m_entranceCommitted;
-    Coord m_attackTarget;
-    Coord m_attackTargetPx;
+    CPoint m_attackTarget;
+    CPoint m_attackTargetPx;
     i32 m_reserved210;
     i32 m_attackPose;
     b32 m_attackWindupActive;
@@ -678,9 +697,9 @@ public:
     PickupType m_defenderPickupType;
     i32 m_battlezTargetPlayerIndex;
     i32 m_dwell;
-    Coord m_arrivalCell;
-    Coord m_unusedBattleCell; // invalidated with arrival/defender cells; never read
-    Coord m_defenderPx;
+    CPoint m_arrivalCell;
+    CPoint m_unusedBattleCell; // invalidated with arrival/defender cells; never read
+    CPoint m_defenderPx;
 
     CTimer m_arrivalRerollTiming;
     b32 m_hasExtent;
@@ -700,41 +719,41 @@ public:
     b32 CoordsEmpty() const {
         return m_coordList.IsEmpty();
     }
-    Coord* GetCoordAt(POSITION position) {
-        return static_cast<Coord*>(m_coordList.GetAt(position));
+    CPoint* GetCoordAt(POSITION position) {
+        return static_cast<CPoint*>(m_coordList.GetAt(position));
     }
-    Coord* GetNextCoord(POSITION& position) {
-        return static_cast<Coord*>(m_coordList.GetNext(position));
+    CPoint* GetNextCoord(POSITION& position) {
+        return static_cast<CPoint*>(m_coordList.GetNext(position));
     }
-    Coord* GetHeadCoord() {
-        return static_cast<Coord*>(m_coordList.GetAt(CoordHead()));
+    CPoint* GetHeadCoord() {
+        return static_cast<CPoint*>(m_coordList.GetAt(CoordHead()));
     }
-    Coord* GetTailCoord() {
-        return static_cast<Coord*>(m_coordList.GetAt(CoordTail()));
+    CPoint* GetTailCoord() {
+        return static_cast<CPoint*>(m_coordList.GetAt(CoordTail()));
     }
     CPtrList* GetCoordList() {
         return &m_coordList;
     }
-    POSITION AddHeadCoord(Coord* coord) {
+    POSITION AddHeadCoord(CPoint* coord) {
         return m_coordList.AddHead(coord);
     }
-    POSITION AddTailCoord(Coord* coord) {
+    POSITION AddTailCoord(CPoint* coord) {
         return m_coordList.AddTail(coord);
     }
     void AppendCoords(CPtrList& coords) {
         POSITION position = coords.GetHeadPosition();
         while (position != NULL) {
-            AddTailCoord(static_cast<Coord*>(coords.GetNext(position)));
+            AddTailCoord(static_cast<CPoint*>(coords.GetNext(position)));
         }
     }
     void RemoveCoordAt(POSITION position) {
         m_coordList.RemoveAt(position);
     }
-    Coord* RemoveHeadCoord() {
-        return static_cast<Coord*>(m_coordList.RemoveHead());
+    CPoint* RemoveHeadCoord() {
+        return static_cast<CPoint*>(m_coordList.RemoveHead());
     }
-    Coord* RemoveTailCoord() {
-        return static_cast<Coord*>(m_coordList.RemoveTail());
+    CPoint* RemoveTailCoord() {
+        return static_cast<CPoint*>(m_coordList.RemoveTail());
     }
     b32 IsDeathAnimationStarted() const {
         return m_deathAnimStarted;
@@ -922,7 +941,7 @@ public:
     void StopAllLoopingSounds();
 
     b32 CanUseItem();
-    Coord* GetNextTile(Coord* out);
+    POINT GetNextTile();
     void CalcSpeed(double dt);
     i32 SetAttackIdle();
 
@@ -954,7 +973,7 @@ public:
     i32 SetUsingToy(b32 walking, b32 commit);
 
     b32 SetFinalDestination(
-        Coord targetPx,
+        POINT targetPx,
         i32 arrivalAction,
         i32 blockedMask,
         b32 clearEndpointFlags,
@@ -969,14 +988,14 @@ public:
         i32 x = static_cast<i32>(FacingData()->m_motion.m_step.m_x + m_movePosX);
         i32 y = static_cast<i32>(FacingData()->m_motion.m_step.m_y + m_movePosY);
         if (dirX > 0.0) {
-            CLAMP_UPPER_INPLACE(x, m_tilePx.m_x);
-        } else if (dirX < 0.0 && x < m_tilePx.m_x) {
-            x = m_tilePx.m_x;
+            CLAMP_UPPER_INPLACE(x, m_tilePx.x);
+        } else if (dirX < 0.0 && x < m_tilePx.x) {
+            x = m_tilePx.x;
         }
         if (dirY > 0.0) {
-            CLAMP_UPPER_INPLACE(y, m_tilePx.m_y);
-        } else if (dirY < 0.0 && y < m_tilePx.m_y) {
-            y = m_tilePx.m_y;
+            CLAMP_UPPER_INPLACE(y, m_tilePx.y);
+        } else if (dirY < 0.0 && y < m_tilePx.y) {
+            y = m_tilePx.y;
         }
         m_object->m_screenX = x;
         m_object->m_screenY = y;
@@ -1022,12 +1041,12 @@ public:
     b32 SnapBack(b32 clearArrivalState = false);
 
     void SettleTubeMove() {
-        Coord center = ScreenPos(m_object);
-        Coord saved = TilePx();
-        center.m_x = (center.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
-        center.m_y = (center.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
+        CPoint center = ScreenPos(m_object);
+        CPoint saved = TilePx();
+        center.x = (center.x & ~TILE_MASK_PX) + TILE_HALF_PX;
+        center.y = (center.y & ~TILE_MASK_PX) + TILE_HALF_PX;
         i32 redo = 1;
-        if (center.m_x != saved.m_x || center.m_y != saved.m_y) {
+        if (center.x != saved.x || center.y != saved.y) {
             if (SnapBack(1)) {
                 m_toobWaterMode = (m_toobWaterMode == false);
                 redo = 0;
@@ -1102,15 +1121,15 @@ public:
         i32 extraPassableMask
     );
     b32 MoveToTile(
-        Coord tile,
+        CPoint tile,
         i32 arrivalAction,
         i32 blockedMask,
         b32 clearEndpointFlags,
         i32 extraPassableMask
     ) {
         return MoveToTile(
-            tile.m_x,
-            tile.m_y,
+            tile.x,
+            tile.y,
             arrivalAction,
             blockedMask,
             clearEndpointFlags,
@@ -1118,10 +1137,10 @@ public:
         );
     }
     i32 GetSquaredTileDistance(CGrunt* other) {
-        Coord from = GetCurLocation();
-        Coord to = other->GetCurLocation();
-        i32 dx = abs(to.m_x - from.m_x);
-        i32 dy = abs(to.m_y - from.m_y);
+        CPoint from = GetCurLocation();
+        CPoint to = other->GetCurLocation();
+        i32 dx = abs(to.x - from.x);
+        i32 dy = abs(to.y - from.y);
         return dx * dx + dy * dy;
     }
 

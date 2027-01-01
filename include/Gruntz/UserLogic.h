@@ -47,9 +47,9 @@ public:
     }
 };
 
-inline void ScreenTile(Coord* pos) {
-    pos->m_x >>= TILE_SHIFT_PX;
-    pos->m_y >>= TILE_SHIFT_PX;
+inline void ScreenTile(CPoint* pos) {
+    pos->x >>= TILE_SHIFT_PX;
+    pos->y >>= TILE_SHIFT_PX;
 }
 
 class CUserLogic : public CUserBase {
@@ -110,37 +110,29 @@ public:
         return m_object;
     }
 
-    RVA(0x00029a50, 0x15)
-    void GetPos(Coord* out) {
+    void GetScreenPos(CPoint* out) {
         POINT pos;
         pos.x = m_object->GetScreenX();
         pos.y = m_object->GetScreenY();
-        out->m_x = pos.x;
-        out->m_y = pos.y;
+        out->x = pos.x;
+        out->y = pos.y;
     }
 
-    void GetCurLocation(Coord* out) {
-        GetPos(out);
+    void GetScreenTile(CPoint* out) {
+        GetScreenPos(out);
         ScreenTile(out);
     }
 
     i32 GetTileX() {
-        Coord pos;
-        GetPos(&pos);
-        return pos.m_x >> TILE_SHIFT_PX;
+        CPoint pos;
+        GetScreenPos(&pos);
+        return pos.x >> TILE_SHIFT_PX;
     }
 
     i32 GetTileY() {
-        Coord pos;
-        GetPos(&pos);
-        return pos.m_y >> TILE_SHIFT_PX;
-    }
-
-    RVA(0x00031c70, 0x1d)
-    Coord GetCurLocation() {
-        Coord tile;
-        GetCurLocation(&tile);
-        return tile;
+        CPoint pos;
+        GetScreenPos(&pos);
+        return pos.y >> TILE_SHIFT_PX;
     }
 
     void BuildLogicTypeTable(CDynamic* obj);

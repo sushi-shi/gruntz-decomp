@@ -52,7 +52,7 @@ b32 CGrunt::UpdateWandz() {
             CGrunt* enemy = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (rand() % 100 == 0 && m_health > 26 && enemy != NULL && m_stamina >= STAMINA_FULL
                 && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                m_gruntMgr->UseTool(m_playerIndex, m_unitIndex, m_tilePx.m_x, m_tilePx.m_y);
+                m_gruntMgr->UseTool(m_playerIndex, m_unitIndex, m_tilePx.x, m_tilePx.y);
                 break;
             }
             if (m_idleVariantActive == false && m_hasExtent != false
@@ -60,8 +60,8 @@ b32 CGrunt::UpdateWandz() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.m_x, destination.m_y)) {
-                        MoveToTile(destination.m_x, destination.m_y, 0, GetBlockedMask(), 1, 0);
+                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
+                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
@@ -77,7 +77,7 @@ b32 CGrunt::UpdateWandz() {
         }
 
         case AISTATE_CHASE: {
-            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
             CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
@@ -106,7 +106,7 @@ b32 CGrunt::UpdateWandz() {
                 m_aiState = AISTATE_CHASE;
                 break;
             }
-            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
             if (target != NULL && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
                 && target->IsEntranceCommitted() != false) {
                 if (m_attackWindupActive != false || m_stamina < STAMINA_FULL) {

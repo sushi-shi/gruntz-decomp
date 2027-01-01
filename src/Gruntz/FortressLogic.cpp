@@ -279,11 +279,11 @@ CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         m_active = false;
         return;
     }
-    slot->SetFocus(ScreenPos(m_object).m_x, ScreenPos(m_object).m_y);
+    slot->SetFocus(ScreenPos(m_object).x, ScreenPos(m_object).y);
     CDynamic* e = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
-        ScreenPos(m_object).m_x,
-        ScreenPos(m_object).m_y,
+        ScreenPos(m_object).x,
+        ScreenPos(m_object).y,
         0,
         "Warlord",
         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
@@ -431,9 +431,9 @@ i32 CExitTrigger::Idle() {
                     );
                     cur->SetDrawFill(SHADE_PAL_16, tbl);
                     if (hitPlayerIndex == g_curPlayer) {
-                        Coord* mark = g_coordPool.Pop();
-                        mark->m_x = (cur->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
-                        mark->m_y = (cur->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
+                        CPoint* mark = g_coordPool.Pop();
+                        mark->x = (cur->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
+                        mark->y = (cur->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
                         static_cast<CPlay*>(g_gameReg->GetCurrentState())->m_startMarkers.Add(mark);
                     }
                 }
@@ -639,8 +639,8 @@ i32 CGruntPuddle::Wait() {
 RVA(0x00040c30, 0xb3)
 b32 CGruntPuddle::Init(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i32 gaugePoints) {
     CSprite* o = m_object;
-    m_tile.m_x = o->m_screenX >> TILE_SHIFT_PX;
-    m_tile.m_y = o->m_screenY >> TILE_SHIFT_PX;
+    m_tile.x = o->m_screenX >> TILE_SHIFT_PX;
+    m_tile.y = o->m_screenY >> TILE_SHIFT_PX;
     m_gaugePoints = gaugePoints;
     m_playerIndex = playerIndex;
     m_colorIndex = colorIndex;
@@ -660,9 +660,9 @@ RVA(0x00040d20, 0xe3)
 i32 CGruntPuddle::Idle() {
     if (m_placed != false) {
         CGruntzMgr* reg = g_gameReg;
-        i32 ty = m_tile.m_y;
+        i32 ty = m_tile.y;
         CMapMgr* grid = reg->GetMapMgr();
-        i32 tx = m_tile.m_x;
+        i32 tx = m_tile.x;
         i32 flags = grid->CellFlagsAt(tx, ty);
         if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
@@ -696,8 +696,8 @@ b32 CGruntPuddle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {
         case SERIAL_SAVE:
-            ar->Write(&m_tile.m_x, sizeof(m_tile.m_x));
-            ar->Write(&m_tile.m_y, sizeof(m_tile.m_y));
+            ar->Write(&m_tile.x, sizeof(m_tile.x));
+            ar->Write(&m_tile.y, sizeof(m_tile.y));
             ar->Write(&m_pending, sizeof(m_pending));
             ar->Write(&m_placed, sizeof(m_placed));
             ar->Write(&m_gaugePoints, sizeof(m_gaugePoints));
@@ -705,8 +705,8 @@ b32 CGruntPuddle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Write(&m_colorIndex, sizeof(m_colorIndex));
             break;
         case SERIAL_LOAD:
-            ar->Read(&m_tile.m_x, sizeof(m_tile.m_x));
-            ar->Read(&m_tile.m_y, sizeof(m_tile.m_y));
+            ar->Read(&m_tile.x, sizeof(m_tile.x));
+            ar->Read(&m_tile.y, sizeof(m_tile.y));
             ar->Read(&m_pending, sizeof(m_pending));
             ar->Read(&m_placed, sizeof(m_placed));
             ar->Read(&m_gaugePoints, sizeof(m_gaugePoints));
@@ -1542,9 +1542,7 @@ b32 CWarlord::SetBattleCry() {
 
 RVA(0x00045d30, 0x220)
 CFortressFlag::CFortressFlag(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
-    m_object->SetSortKey(
-        ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY() + 100000
-    );
+    m_object->SetSortKey(ScreenPos(m_object).y + m_object->GetFrameImage()->GetAnchorY() + 100000);
     switch (static_cast<WarlordOwner>(m_object->m_smarts)) {
         case WARLORDZ_KING:
             SetImageSetByName("GAME_FORTRESSFLAGZ_KING");

@@ -180,7 +180,7 @@ public:
 
     b32 AddCameraSprite();
     void SetCameraTarget(i32 playerIndex, i32 unitIndex) {
-        Coord target(playerIndex, unitIndex);
+        CPoint target(playerIndex, unitIndex);
         m_cameraTargetIdentity = target;
         m_cameraTrackingActive = true;
         AddCameraSprite();
@@ -196,7 +196,7 @@ public:
         m_cameraTrackingActive = false;
     }
 
-    b32 StepOffTile(CGrunt* g, Coord px);
+    b32 StepOffTile(CGrunt* g, CPoint px);
 
     i32 UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY);
     i32 UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY);
@@ -294,7 +294,7 @@ public:
 
     CGrunt* GetClosestGrunt(i32 x, i32 y);
 
-    b32 StepOnTile(CGrunt* g, Coord px);
+    b32 StepOnTile(CGrunt* g, CPoint px);
 
     CGruntMgr() {
         g_curPlayer = 0;
@@ -345,7 +345,7 @@ public:
     CWap* m_world;
 
     b32 m_cameraTrackingActive;
-    Coord m_cameraTargetIdentity;
+    CPoint m_cameraTargetIdentity;
     CSprite* m_cameraSprite;
 
     CPtrList m_selectedUnitIds;
@@ -356,8 +356,8 @@ public:
     CGrunt* UnitAt(i32 playerIndex, i32 unitIndex) {
         return m_units[unitIndex + playerIndex * TM_UNITS_PER_PLAYER];
     }
-    Coord* FirstSelectedUnitId() {
-        return static_cast<Coord*>(m_selectedUnitIds.GetHead());
+    CPoint* FirstSelectedUnitId() {
+        return static_cast<CPoint*>(m_selectedUnitIds.GetHead());
     }
     b32 GivePickup(
         i32 playerIndex,
@@ -384,9 +384,9 @@ public:
         if (m_selectedUnitIds.GetCount() != 1) {
             return NULL;
         }
-        Coord* identity = FirstSelectedUnitId();
-        i32 player = identity->m_x;
-        i32 unit = identity->m_y;
+        CPoint* identity = FirstSelectedUnitId();
+        i32 player = identity->x;
+        i32 unit = identity->y;
         return UnitAt(player, unit);
     }
     CActionOptions* m_actionOptionsMenu;

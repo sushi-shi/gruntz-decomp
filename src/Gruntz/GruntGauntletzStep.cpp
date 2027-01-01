@@ -89,18 +89,18 @@ b32 CGrunt::UpdateGauntletz() {
             }
             if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
                 if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                    Coord targetTile;
-                    enemy->GetCurLocation(&targetTile);
+                    CPoint targetTile = enemy->GetLocation();
+                    ScreenTile(&targetTile);
                     if (MoveToTile(
-                            targetTile.m_x,
-                            targetTile.m_y,
+                            targetTile.x,
+                            targetTile.y,
                             0,
                             GetBlockedMask(),
                             0,
                             IDX(CELL_FLAG_BREAKABLE)
                         )) {
                         StopGrunt(1, 1);
-                        Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
+                        CPoint targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
                         m_aiState = AISTATE_CHASE;
                         PlayVoiceInView(VOICE_ENEMYDETECT);
@@ -114,8 +114,8 @@ b32 CGrunt::UpdateGauntletz() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.m_x, destination.m_y)) {
-                        MoveToTile(destination.m_x, destination.m_y, 0, GetBlockedMask(), 1, 0);
+                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
+                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
@@ -130,7 +130,7 @@ b32 CGrunt::UpdateGauntletz() {
         }
 
         case AISTATE_CHASE: {
-            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
             CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
@@ -165,7 +165,7 @@ b32 CGrunt::UpdateGauntletz() {
                 m_aiState = AISTATE_CHASE;
                 break;
             }
-            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
             if (target != NULL && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
                 && target->IsEntranceCommitted() != false) {
                 if (m_attackQueued != false || m_attackWindupActive != false
@@ -193,8 +193,8 @@ b32 CGrunt::UpdateGauntletz() {
     }
 
     if (!CoordsEmpty()) {
-        Coord* step = GetHeadCoord();
-        BrickzCell& cell = g_gameReg->GetMapMgr()->CellAtUnchecked(step->m_x, step->m_y);
+        CPoint* step = GetHeadCoord();
+        BrickzCell& cell = g_gameReg->GetMapMgr()->CellAtUnchecked(step->x, step->y);
         if ((cell.m_flags & IDX(CELL_FLAG_BREAKABLE)) != 0) {
             StopGrunt(1, 1);
             if (!CoordsEmpty()) {
@@ -203,8 +203,8 @@ b32 CGrunt::UpdateGauntletz() {
             g_gameReg->GetGruntMgr()->UseTool(
                 m_playerIndex,
                 m_unitIndex,
-                TileCenterPixel(step->m_x),
-                TileCenterPixel(step->m_y)
+                TileCenterPixel(step->x),
+                TileCenterPixel(step->y)
             );
         }
     }

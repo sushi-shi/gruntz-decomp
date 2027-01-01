@@ -243,7 +243,7 @@ RVA_DYNINIT(0x00082fa0, 0x17, g_coordPool)
 RVA_DYNINIT(0x00082fd0, 0xe, g_coordPool)
 RVA_DYNINIT(0x00082ff0, 0x2f, g_coordPool)
 DATA(0x00245540)
-FreeNodePool<Coord> g_coordPool;
+FreeNodePool<CPoint> g_coordPool;
 
 DATA(0x00245550)
 i32 g_cfgWord;

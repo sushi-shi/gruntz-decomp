@@ -25,9 +25,9 @@ RVA(0x00032ce0, 0x448)
 b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
     if (unit->GetStamina() >= STAMINA_FULL) {
         if (!unit->CoordsEmpty()) {
-            Coord* goal = unit->GetTailCoord();
-            i32 col = goal->m_x;
-            i32 row = goal->m_y;
+            CPoint* goal = unit->GetTailCoord();
+            i32 col = goal->x;
+            i32 row = goal->y;
             CMapMgr* grid = m_mapMgr;
             i32 flags = grid->CellFlagsAt(col, row);
             if ((flags & IDX(CELL_FLAG_GAUNTLET_BRICK))
@@ -39,9 +39,9 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
         if (unit->GetDwell() > static_cast<u32>(m_nearbyRouteSearchDelay) && unit->CoordsEmpty()) {
             i32 tileY = unit->GetScreenTileY();
             CRect box(
-                unit->GetCurLocation().m_x - 5,
-                unit->GetCurLocation().m_y - 5,
-                unit->GetCurLocation().m_x + 5,
+                unit->GetCurLocation().x - 5,
+                unit->GetCurLocation().y - 5,
+                unit->GetCurLocation().x + 5,
                 tileY + 5
             );
             CRect map(0, 0, m_mapMgr->GetWidth(), m_mapMgr->GetHeight());
@@ -93,8 +93,8 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
             }
             m_mapMgr->SetClipRect(NULL);
             if (GetAttackWaypointCount() != 0) {
-                Coord* waypoint = GetAttackWaypoint(rand() % GetAttackWaypointCount());
-                unit->MoveToTile(waypoint->m_x, waypoint->m_y, 0, BATTLEZ_BLOCKED_TERRAIN, 0, 0);
+                CPoint* waypoint = GetAttackWaypoint(rand() % GetAttackWaypointCount());
+                unit->MoveToTile(waypoint->x, waypoint->y, 0, BATTLEZ_BLOCKED_TERRAIN, 0, 0);
             }
             unit->ResetDwell();
         }

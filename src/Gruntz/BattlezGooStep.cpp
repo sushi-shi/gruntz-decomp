@@ -61,11 +61,11 @@ b32 CCompConAI::UpdateGooberGrunt(CGrunt* unit) {
         while (pos != NULL) {
             CGruntPuddle* cand = m_gruntMgr->GetNextPuddle(pos);
             if (cand->IsPending() == false) {
-                Coord tile = cand->GetTile();
-                Coord current = unit->GetCurLocation();
-                if (tile.m_x != current.m_x || tile.m_y != current.m_y) {
-                    i32 dx = abs(tile.m_x - unit->GetCurLocation().m_x);
-                    i32 dy = abs(tile.m_y - unit->GetCurLocation().m_y);
+                CPoint tile = cand->GetTile();
+                CPoint current = unit->GetCurLocation();
+                if (tile.x != current.x || tile.y != current.y) {
+                    i32 dx = abs(tile.x - unit->GetCurLocation().x);
+                    i32 dy = abs(tile.y - unit->GetCurLocation().y);
                     i32 dist = SquaredDistance(dx, dy);
                     if (dist < bestDist) {
                         bestDist = dist;
@@ -75,11 +75,11 @@ b32 CCompConAI::UpdateGooberGrunt(CGrunt* unit) {
             }
         }
         if (best != NULL) {
-            Coord goal = best->GetTile();
+            CPoint goal = best->GetTile();
             RouteUnitTo(
                 unit,
-                goal.m_x,
-                goal.m_y,
+                goal.x,
+                goal.y,
                 BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
                 0,
                 0

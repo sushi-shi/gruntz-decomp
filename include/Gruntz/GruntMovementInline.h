@@ -13,44 +13,44 @@
 #include <stdlib.h>
 
 inline i32 IsGruntAtSavedScreenPos(CGrunt* grunt) {
-    return grunt->GetSpriteObject()->m_screenX == grunt->m_tilePx.m_x
-           && grunt->GetSpriteObject()->m_screenY == grunt->m_tilePx.m_y;
+    return grunt->GetSpriteObject()->m_screenX == grunt->m_tilePx.x
+           && grunt->GetSpriteObject()->m_screenY == grunt->m_tilePx.y;
 }
 
 inline CGrunt* FindAssignedEnemy(CGruntMgr* mgr, CGrunt* unit) {
-    return mgr->UnitAt(unit->ArrivalCell().m_x, unit->ArrivalCell().m_y);
+    return mgr->UnitAt(unit->ArrivalCell().x, unit->ArrivalCell().y);
 }
 
 #define RESUME_GRUNT_BATTLEZ_ADVANCE(grunt)                                                        \
     do {                                                                                           \
-        (grunt)->SetArrivalCell(Coord(-1, -1));                                                    \
+        (grunt)->SetArrivalCell(CPoint(-1, -1));                                                   \
         (grunt)->SetAiState(AISTATE_SEEK);                                                         \
         (grunt)->SetBattlezTask(BZTASK_ADVANCE);                                                   \
-        (grunt)->SetDefenderPosition(Coord(-1, -1));                                               \
+        (grunt)->SetDefenderPosition(CPoint(-1, -1));                                              \
         (grunt)->DeletePathList();                                                                 \
     } while (0)
 
 #define BACK_OFF_FROM_ARRIVAL_CELL()                                                               \
     do {                                                                                           \
-        i32 gx = GetCurLocation().m_x - m_arrivalCell.m_x + GetCurLocation().m_x;                  \
-        i32 gy = GetCurLocation().m_y - m_arrivalCell.m_y + GetCurLocation().m_y;                  \
+        i32 gx = GetCurLocation().x - m_arrivalCell.x + GetCurLocation().x;                        \
+        i32 gy = GetCurLocation().y - m_arrivalCell.y + GetCurLocation().y;                        \
         MoveToTile(gx, gy, 0, m_blockedMask, 1, 0);                                                \
     } while (0)
 
-inline Coord ScreenTile(Coord pos) {
+inline CPoint ScreenTile(CPoint pos) {
     ScreenTile(&pos);
     return pos;
 }
 
-inline Coord ScreenTile(CDynamic* object) {
-    Coord out(object->m_screenX, object->m_screenY);
+inline CPoint ScreenTile(CDynamic* object) {
+    CPoint out(object->m_screenX, object->m_screenY);
     ScreenTile(&out);
     return out;
 }
 
-inline Coord ScreenTile(CGrunt* unit) {
+inline CPoint ScreenTile(CGrunt* unit) {
     CDynamic* object = unit->GetSpriteObject();
-    Coord out(object->m_screenX, object->m_screenY);
+    CPoint out(object->m_screenX, object->m_screenY);
     ScreenTile(&out);
     return out;
 }

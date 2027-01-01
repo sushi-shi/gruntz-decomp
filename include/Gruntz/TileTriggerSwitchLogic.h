@@ -59,16 +59,16 @@ public:
     b32 Save(CArchiver* s);
     b32 Load(CArchiver* s);
 
-    Coord GetTile() const {
+    CPoint GetTile() const {
         return m_tile;
     }
 
     i32 GetTileX() const {
-        return m_tile.m_x;
+        return m_tile.x;
     }
 
     i32 GetTileY() const {
-        return m_tile.m_y;
+        return m_tile.y;
     }
 
     void SetOwner(CTriggerMgr* owner) {
@@ -89,7 +89,7 @@ public:
 
     TrigLogicId m_typeId;
 
-    Coord m_tile;
+    CPoint m_tile;
     i32 m_cellKey;
     b32 m_active;
     i32 m_damageParam;

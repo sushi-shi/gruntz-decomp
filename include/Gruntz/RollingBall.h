@@ -35,7 +35,7 @@ public:
     double m_posY;
     i32 m_stepDirX;
     i32 m_stepDirY;
-    Coord m_target;
+    CPoint m_target;
     b32 m_isEnding;
     b32 m_fallLatch;
 

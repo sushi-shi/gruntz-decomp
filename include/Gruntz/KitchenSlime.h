@@ -37,7 +37,7 @@ public:
     double m_posY;
     double m_dirX;
     double m_dirY;
-    Coord m_target;
+    CPoint m_target;
     double m_overshoot;
 };
 
