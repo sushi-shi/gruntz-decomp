@@ -312,7 +312,7 @@ def match_units(units: list[str], *, jobs: int | None, verbose: bool,
     from gruntz.delink import run as delink
     from gruntz.manifest import units as manifest_units
     from gruntz.model import resolve, serialize
-    from gruntz.tool import objdiff
+    from gruntz.tool import ToolError, objdiff
     from gruntz.verify import scores
 
     started = time.monotonic()
@@ -327,11 +327,21 @@ def match_units(units: list[str], *, jobs: int | None, verbose: bool,
         return rc
 
     model = resolve()
-    bindings_changed, _ = serialize(model)
+    serialize(model)
     target_dir = REPO / graph.TARGET_DIR
     missing = [u for u in units if not (target_dir / f"{u}.c.obj").exists()]
-    if bindings_changed or missing:
-        delink.run(model, target_dir=target_dir, only=units)
+    # asked of the last delink that finished, not of whether the labels changed
+    # in this run: an earlier run may have changed them and failed
+    relabelled = not delink.up_to_date()
+    if relabelled or missing:
+        from contextlib import nullcontext, redirect_stdout
+        from io import StringIO
+        try:
+            with nullcontext() if verbose else redirect_stdout(StringIO()):
+                delink.run(model, target_dir=target_dir)
+        except (ToolError, OSError) as error:
+            print(f"[match] DELINK FAILED, no score is new: {error}", file=sys.stderr)
+            return 1
         project.project(manifest_units(), target_dir, REPO / graph.COMPARE_DIR)
     normalize.normalize(REPO / graph.BASE_DIR, target_dir,
                         REPO / graph.COMPARE_DIR, units, quiet=not verbose)
@@ -340,7 +350,7 @@ def match_units(units: list[str], *, jobs: int | None, verbose: bool,
     after = scores.functions(scores.load(report_path))
     print_unit_functions(units, after, previous, every=every, record=record)
     print(f"\n[match] {', '.join(units)} in {time.monotonic() - started:.1f}s"
-          + (" (labels changed: delinked)" if bindings_changed else ""))
+          + (" (labels changed: delinked)" if relabelled else ""))
     return 0
 
 

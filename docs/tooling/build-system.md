@@ -125,6 +125,14 @@ are keyed on content upstream, so a stamp only moves when something real did.
 A target object whose bytes did not change keeps its time stamp, so a new delink
 normalizes again only the units it changed.
 
+`gruntz match` delinks when the target objects do not carry the labels of
+`bindings.tsv`. It asks the last delink that **finished**
+(`build/objdiff/.target.labels`), so after a failed one the next run delinks
+again instead of scoring against the old labels. A failed delink ends the run
+with exit 1 and no scores. The usual cause is a renamed global that
+`config/retail/reloc_referents.tsv` still calls by its old name; the last line
+then names the row, the missing symbol and what its address is called now.
+
 `gruntz build` records its wall clock in `build/gen/build_times.tsv`
 (gitignored, per-worktree).
 

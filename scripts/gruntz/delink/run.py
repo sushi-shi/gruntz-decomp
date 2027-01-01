@@ -13,15 +13,57 @@ the raw delink dir and are not collected.
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
-from gruntz.core.paths import BUILD, RETAIL
+from gruntz.core import tsv
+from gruntz.core.paths import BUILD, REPO, RETAIL
 from gruntz.delink import data_manifest, pdb_synth
-from gruntz.model import Model, resolve
+from gruntz.model import BINDINGS, Model, resolve
+from gruntz.tool import ToolError
 
 DELINK_DIR = BUILD / "delink/named"
 TARGET_DIR = BUILD / "objdiff/target-new"
 RELOC_ALIASES = RETAIL / "reloc_referents.tsv"
+#: The digest of the labels TARGET_DIR was delinked with. Only a delink that
+#: finished writes it, so after a failed one nobody takes the objects for new.
+LABELS = BUILD / "objdiff/.target.labels"
+
+
+def labels_digest() -> str:
+    digest = hashlib.sha256()
+    for path in (BINDINGS, RELOC_ALIASES):
+        digest.update(path.read_bytes() if path.is_file() else b"")
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def up_to_date() -> bool:
+    """Whether the target objects carry the labels of bindings.tsv."""
+    return LABELS.is_file() and LABELS.read_text().strip() == labels_digest()
+
+
+_ABSENT = "relocation alias owner is absent: "
+
+
+def explain(error: str, model: Model, aliases: Path | None = None) -> str | None:
+    """The row behind "owner is absent", in one line: a global that was renamed
+    in the source and not in the table."""
+    aliases = aliases or RELOC_ALIASES
+    owner = error.partition(_ABSENT)[2].split("\n")[0].strip()
+    if not owner:
+        return None
+    for number, line in enumerate(aliases.read_text().splitlines(), 1):
+        cells = line.split("\t")
+        if len(cells) > 4 and cells[3] == owner:
+            start = (int(cells[1], 16) - int(cells[4], 16)) & 0xFFFFFFFF
+            now = sorted({b.name for b in model.data if b.rva == start and b.name})
+            return (f"{aliases.relative_to(REPO) if aliases.is_relative_to(REPO) else aliases}"
+                    f":{number}: no label defines {owner} (the reference from function "
+                    f"{cells[0]} to {cells[1]}); " + (
+                        f"{start:#x} is called {' or '.join(now)} now" if now else
+                        f"nothing is labelled at {start:#x}"))
+    return None
 
 
 def units(model: Model) -> list[str]:
@@ -38,26 +80,34 @@ def units(model: Model) -> list[str]:
 
 
 def run(model: Model | None = None, target_dir: Path = TARGET_DIR,
-        delink_dir: Path = DELINK_DIR, only: list[str] | None = None) -> dict:
-    """Delink the whole image and collect every unit's target object, or,
-    with `only`, replace just those units' objects and leave the rest. An
-    object whose bytes did not change keeps its time stamp, so normalize does
-    not redo its pair."""
+        delink_dir: Path = DELINK_DIR) -> dict:
+    """Delink the whole image and collect every unit's target object. An object
+    whose bytes did not change keeps its time stamp, so normalize does not redo
+    its pair."""
     model = model or resolve()
+    labels = labels_digest() if target_dir.resolve() == TARGET_DIR.resolve() else None
+    if labels:
+        LABELS.unlink(missing_ok=True)
 
     synth = pdb_synth.synth(model)
     data_manifest.generate(model)
 
     from gruntz.tool import delinker
-    out = delinker.delink(
-        synth["pdb"], pdb_synth.retail().pe.path, delink_dir,
-        data_manifest=data_manifest.OUTPUT,
-        data_section_manifest=data_manifest.SECTION_OUTPUT,
-        reloc_alias_manifest=RELOC_ALIASES)
+    try:
+        out = delinker.delink(
+            synth["pdb"], pdb_synth.retail().pe.path, delink_dir,
+            data_manifest=data_manifest.OUTPUT,
+            data_section_manifest=data_manifest.SECTION_OUTPUT,
+            reloc_alias_manifest=RELOC_ALIASES)
+    except ToolError as error:
+        row = explain(str(error), model)
+        if row is None:
+            raise
+        raise ToolError(row) from error
     if out.strip():
         print(out.strip().splitlines()[-1])
 
-    wanted = units(model) if only is None else list(only)
+    wanted = units(model)
     target_dir.mkdir(parents=True, exist_ok=True)
     collected, missing = [], []
     for unit in wanted:
@@ -72,15 +122,16 @@ def run(model: Model | None = None, target_dir: Path = TARGET_DIR,
         else:
             out.unlink(missing_ok=True)
             missing.append(unit)
-    if only is None:
-        kept = {f"{unit}.c.obj" for unit in collected}
-        for path in target_dir.iterdir():
-            if path.name not in kept:
-                path.unlink()
+    kept = {f"{unit}.c.obj" for unit in collected}
+    for path in target_dir.iterdir():
+        if path.name not in kept:
+            path.unlink()
     print(f"[delink] collected {len(collected)}/{len(wanted)} unit obj(s) "
           f"-> {target_dir}")
     if missing:
         print(f"[delink]   no named functions yet for: {', '.join(missing)}")
+    if labels:
+        LABELS.write_text(labels + "\n")
     return {"collected": collected, "missing": missing}
 
 
@@ -105,7 +156,6 @@ def main(argv=None) -> int:
     import argparse
     import sys
 
-    from gruntz.tool import ToolError
     ap = argparse.ArgumentParser(
         prog="gruntz delink", description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -119,7 +169,8 @@ def main(argv=None) -> int:
     try:
         run(target_dir=a.target_dir, delink_dir=a.delink_dir)
     except (ToolError, OSError) as e:
-        print(f"[delink] {e}", file=sys.stderr)
+        sys.stdout.flush()
+        print(f"[delink] FAILED: {e}", file=sys.stderr)
         for needle, hint in _DELINKER_HINTS:
             if needle in str(e):
                 print(f"[delink] {hint}", file=sys.stderr)
