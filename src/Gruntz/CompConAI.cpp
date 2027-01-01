@@ -2351,16 +2351,16 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             if (u == NULL) {
                 continue;
             }
-            if (u->m_entranceCommitted == false) {
+            if (!u->m_entranceCommitted) {
                 continue;
             }
-            if (u->m_deathAnimStarted != false) {
+            if (u->m_deathAnimStarted) {
                 continue;
             }
-            if (u->IsBusy() != false) {
+            if (u->IsBusy()) {
                 continue;
             }
-            if (u->m_inCombat != false) {
+            if (u->m_inCombat) {
                 continue;
             }
             if (!u->IsNotAnimationAct("C")) {
@@ -2381,8 +2381,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             if (u->m_powerupType == GRUNT_GHOST) {
                 continue;
             }
-            Coord c;
-            u->GetScreenTile(&c);
+            Coord c = u->GetScreenTile();
             CPoint wpt(c.m_x, c.m_y);
             if (!box.PtInRect(wpt)) {
                 continue;
@@ -2415,8 +2414,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             if (prim == PICKUP_SPRING) {
                 flags = BATTLEZ_ROUTE_SPRING_TRAVERSAL;
             }
-            Coord bc;
-            best->GetScreenTile(&bc);
+            Coord bc = best->GetScreenTile();
             if (RouteUnitTo(
                     unit,
                     bc.m_x,
@@ -2428,16 +2426,13 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
                         ),
                     flags,
                     1
-                )
-                != false) {
+                )) {
                 if (unit->GetAiState() != AISTATE_RETURN) {
                     unit->SetAiState(AISTATE_SEEK);
                     unit->SetRoutePassableMask(0);
                 }
-                if (unit->IsEnemyDetectVoicePending() != false) {
-                    __int64 elapsed =
-                        static_cast<__int64>(g_frameTime) - m_blockedVoiceTiming.GetStartTime();
-                    if (elapsed >= m_blockedVoiceTiming.GetInterval()) {
+                if (unit->IsEnemyDetectVoicePending()) {
+                    if (m_blockedVoiceTiming.Expired()) {
                         unit->SetEnemyDetectVoicePending(false);
                         CDynamic* lvl = unit->GetSpriteObject();
 
@@ -2446,9 +2441,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
                             g_gameReg->GetVoiceMgr()->PlayVoice(unit, 0x366, -1, 0, -1, -1);
                         }
                         m_blockedVoiceTiming.Clear();
-                        m_blockedVoiceTiming.m_intervalLo = ENEMY_DETECT_VOICE_INTERVAL_MS;
-                        m_blockedVoiceTiming.m_intervalHi = 0;
-                        m_blockedVoiceTiming.m_start = g_frameTime;
+                        m_blockedVoiceTiming.Start(ENEMY_DETECT_VOICE_INTERVAL_MS);
                     }
                 }
 
