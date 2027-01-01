@@ -24,6 +24,8 @@
     gruntz land BRANCH...            put finished lanes on main, one at a time:
                                      rebase, build, link, lists, gates, bank,
                                      fast-forward; never pushes
+    gruntz usage                     what the commands of every worktree took
+                                     and how they ended
     gruntz ripple <sub>              carry a change through the branches of
                                      config/branches.toml (status, export,
                                      merge)
@@ -117,7 +119,7 @@ def _run(cmd: str, rest: list[str]) -> int:
         sys.argv = [f"gruntz {cmd}", *rest]
         return mod.main()
     if cmd in ("sema", "walls", "ghidra", "verify", "rsrc", "lsp", "lineage", "clean",
-               "sibling", "ripple", "worktree", "lane", "land"):
+               "sibling", "ripple", "worktree", "lane", "land", "usage"):
         import importlib
         return importlib.import_module(f"gruntz.{cmd}").main(rest)
     if cmd == "permute":
