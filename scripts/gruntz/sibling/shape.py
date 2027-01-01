@@ -400,11 +400,12 @@ def swapped(a: bytes, b: bytes) -> bool:
 def matching(a: Sequence[Insn], b: Sequence[Insn]) -> list[tuple]:
     """difflib's opcodes over the two token sequences. Instructions equal with
     their numbers are paired first, so a run of stores to neighbouring members
-    is not paired one off; what is left between them is paired by token."""
-    if [x.token for x in a] == [x.token for x in b]:
+    is not paired one off, and what is left between them by token. Where
+    another layout leaves few equal numbers that pairs wrongly; the tokens
+    alone are taken when they pair more."""
+    ta, tb = [x.token for x in a], [x.token for x in b]
+    if ta == tb:
         return [("equal", 0, len(a), 0, len(b))] if a else []
-    full = SequenceMatcher(None, [(x.token, x.compared) for x in a],
-                           [(x.token, x.compared) for x in b], autojunk=False)
     out: list[tuple] = []
 
     def add(tag, i1, i2, j1, j2):
@@ -414,14 +415,57 @@ def matching(a: Sequence[Insn], b: Sequence[Insn]) -> list[tuple]:
         else:
             out.append((tag, i1, i2, j1, j2))
 
+    full = SequenceMatcher(None, [(x.token, x.compared) for x in a],
+                           [(x.token, x.compared) for x in b], autojunk=False)
     for tag, i1, i2, j1, j2 in full.get_opcodes():
         if tag != "replace":
             add(tag, i1, i2, j1, j2)
             continue
-        part = SequenceMatcher(None, [x.token for x in a[i1:i2]],
-                               [x.token for x in b[j1:j2]], autojunk=False)
+        part = SequenceMatcher(None, ta[i1:i2], tb[j1:j2], autojunk=False)
         for t, p1, p2, q1, q2 in part.get_opcodes():
             add(t, i1 + p1, i1 + p2, j1 + q1, j1 + q2)
+    bare = SequenceMatcher(None, ta, tb, autojunk=False).get_opcodes()
+    return bare if _paired(bare) > _paired(out) else out
+
+
+def _paired(blocks: list[tuple]) -> int:
+    return sum(i2 - i1 for tag, i1, i2, *_ in blocks if tag == "equal")
+
+
+class Region(NamedTuple):
+    """One stretch that differs: [lo, hi) on each side and how many
+    instructions without a partner each has in it."""
+    lo: int
+    hi: int
+    there_lo: int
+    there_hi: int
+    left: int
+    right: int
+
+
+def regions(a: Sequence[Insn], b: Sequence[Insn], blocks: list[tuple],
+            near: int = 4) -> list[Region]:
+    """The blocks that differ, two as one where fewer than `near` equal
+    instructions stand between them. An empty side is a place, lo == hi."""
+    def span(code, k1, k2):
+        if k1 < k2:
+            return code[k1].at, code[k2 - 1].end
+        at = code[k1].at if k1 < len(code) else code[-1].end if code else 0
+        return at, at
+
+    out: list[Region] = []
+    since = near
+    for tag, i1, i2, j1, j2 in blocks:
+        if tag == "equal":
+            since = i2 - i1
+            continue
+        new = Region(*span(a, i1, i2), *span(b, j1, j2), i2 - i1, j2 - j1)
+        if out and since < near:
+            last = out.pop()
+            new = Region(last.lo, new.hi, last.there_lo, new.there_hi,
+                         last.left + new.left, last.right + new.right)
+        out.append(new)
+        since = 0
     return out
 
 
@@ -546,7 +590,7 @@ SAME_SHAPE, SAME_MIX, CHANGED = "same-shape", "same-mix", "changed"
 
 def compare(a: Sequence[Insn], b: Sequence[Insn]) -> Verdict:
     blocks = matching(a, b)
-    same = sum(i2 - i1 for tag, i1, i2, *_ in blocks if tag == "equal")
+    same = _paired(blocks)
     numbers = number_differences(a, b, blocks)
     total = len(a) + len(b)
     if same == len(a) == len(b):

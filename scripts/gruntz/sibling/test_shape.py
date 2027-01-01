@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from gruntz.sibling import shape
+from gruntz.sibling import shape, tables, verbs
 from gruntz.sibling.shape import (ADDRESS, BRANCH, CALLEE, CHANGED, CONSTANT,
                                   FRAME, MEMBER, SAME_MIX, SAME_SHAPE)
 
@@ -140,6 +140,17 @@ class CompareTests(unittest.TestCase):
                          (CHANGED, "revision", 5, 6, 1))
         self.assertEqual(got.words, "only there: 1 inc")
 
+    def test_regions_join_what_stands_close_together(self):
+        a = code("50", "51", "52", "53", "54", "55", "56", "c3")
+        b = code("57", "51", "52", "53", "54", "55", "56", "40", "c3",
+                 at=0x402000)
+        blocks = shape.matching(a, b)
+        self.assertEqual(shape.regions(a, b, blocks), [
+            (0x401000, 0x401001, 0x402000, 0x402001, 1, 1),
+            (0x401007, 0x401007, 0x402007, 0x402008, 0, 1)])
+        self.assertEqual(shape.regions(a, b, blocks, 7), [
+            (0x401000, 0x401007, 0x402000, 0x402008, 1, 2)])
+
     def test_ratio_gives_up_below_the_floor(self):
         a, b = code(*self.BASE), code("50", "51", "52", "53", "c3")
         self.assertEqual(shape.ratio(a, b, 0.4), 0.0)
@@ -149,6 +160,25 @@ class CompareTests(unittest.TestCase):
         got = self.compare("8b4634", "8b4e38", "03c1", "89442408", "c20400")
         self.assertEqual(shape.summary(got.numbers * 2, 1),
                          "member 0x3c there 0x34 (x2), 1 more")
+
+
+class ReproducedTests(unittest.TestCase):
+    def test_numbers_must_be_what_the_layout_makes_them(self):
+        table = {1: {"s": SAME_SHAPE, "kind": "layout",
+                     "nums": [[MEMBER, 0x3C, 0x34, 2], [FRAME, 8, 0xC, 1]]},
+                 2: {"s": SAME_SHAPE, "kind": "swap",
+                     "nums": [[MEMBER, 0x10, 0x14, 1]]},
+                 3: {"s": "same"}}
+        layout = tables.layout_pairs(table)
+        self.assertEqual(layout, {(MEMBER, 0x3C, 0x34)})
+        ours = code("8b463c", "8b4e10", "c3")
+        for there, expected in (("8b4634 8b4e10", True), ("8b463c 8b4e10", True),
+                                ("8b4634 8b4e14", False), ("8b4e10 8b463c", False)):
+            verdict = shape.compare(ours, code(there, "c3", at=0x402000))
+            with self.subTest(there):
+                self.assertEqual(verbs.reproduced(verdict, layout), expected)
+        moved = shape.compare(ours, code("8b4634", "8b4e10", "c3"))
+        self.assertFalse(verbs.reproduced(moved, set()))    # a Gruntz build
 
 
 if __name__ == "__main__":

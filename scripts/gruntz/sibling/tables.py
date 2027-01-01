@@ -50,7 +50,7 @@ from gruntz.sibling.mask import (Pattern, find_all, image_mask, make_pattern,
 
 #: Bump when a change here, in image.py, codes.py, shape.py or search.py
 #: alters a table.
-VERSION = 4
+VERSION = 5
 CACHE = BUILD / "sibling"
 
 SAME, SHORT, ABSENT, UNPLACED = "same", "short", "absent", "unplaced"
@@ -249,6 +249,14 @@ def place(targets: list[int], gap: Gap, retail_starts: list[int],
 def second_version(row: dict) -> bool:
     """The row is another compiled version, not only another layout."""
     return row["s"] in SECOND and row["kind"] != "layout"
+
+
+def layout_pairs(table: dict[int, dict]) -> set[tuple[str, int, int]]:
+    """{(kind, retail's number, the build's)} of the functions that differ
+    from retail by their class layout alone: what the layout explains."""
+    return {(kind, left, right) for row in table.values()
+            if row["s"] == shape.SAME_SHAPE and row["kind"] == "layout"
+            for kind, left, right, _n in row["nums"] if kind != shape.FRAME}
 
 
 def worth(row: dict) -> tuple:

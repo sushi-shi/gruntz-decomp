@@ -149,7 +149,8 @@ workers own other units and may be editing them right now.
   --context 2`: the other Gruntz builds, Claw and Get Medieval, also where the
   class layout differs. A second compiled version of the same source decides
   between spellings retail cannot tell apart; look your functions up in
-  `docs/todos/cleanup-proposals/sibling-shapes.md` first.
+  `docs/todos/cleanup-proposals/sibling-shapes.md` first. `gruntz sibling ours
+  <rva>` says whether your code already is another build's version.
 - `gruntz walls eh <rva>` when a function has an exception frame: once at the
   start, where a difference in the states is a missing or surplus object, and
   again when it reaches 100, before you call it done. `--try` works.

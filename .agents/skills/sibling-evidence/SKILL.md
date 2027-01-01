@@ -82,6 +82,9 @@ written once, for no game in particular.
 - A version that differs only in operand order, or in which local has which
   slot, is a second compile of the same source. The source has to allow both,
   and what differs is not a statement to change.
+- Ask whose version your candidate is: `gruntz sibling ours <rva>`. Code that is
+  another build's, instruction for instruction, has that build's source; do not
+  rewrite it for retail's operand order.
 - Of several revisions take the one nearest to retail in date and in the
   number of differing instructions; what an older one lacks was added later
   and stands together in the source.

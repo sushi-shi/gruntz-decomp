@@ -8,7 +8,7 @@ describes them and what they prove. `gruntz sibling` answers, per function:
 - which builds hold retail's bytes unchanged;
 - which hold the same instructions around another class layout;
 - which hold a different version, where it is and how it differs;
-- which builds contain the bytes that our own compiled object produces.
+- which build's version our own compiled code is, or is nearest to.
 
 A second compiled version of one source is a constraint: one source has to
 give both. A candidate that reproduces a later build's version but not
@@ -51,6 +51,7 @@ always retail (`build/exe/GRUNTZ.EXE`) and is not listed.
 | `gruntz sibling find <rva\|mangled-name>` | one retail function across every build |
 | `gruntz sibling census [--unmatched] [--tsv PATH]` | every labelled function (or only MAX < 100) across every build, and the counts per build |
 | `gruntz sibling diff <rva\|mangled-name> <build> [--at ADDRESS] [--context N]` | retail's version beside that build's, as normalised disassembly; with `--context` only the rows that differ and N around them |
+| `gruntz sibling ours [<rva\|mangled-name> ...]` | which other version the code we compile is, or is nearer to than to retail's (default: every function below MAX 100) |
 | `gruntz sibling check <unit> [--function NAME]` | which builds contain the bytes our object for that unit compiles to |
 
 Exit codes: 0 answered; 1 answered with a difference (a build is missing, the
@@ -184,6 +185,10 @@ look at `gruntz sibling diff` before it is used as a constraint.
 
 ## Reading `diff`
 
+In front of the listing stand the class and the reading of the difference, the
+numbers that differ, and the places in retail where instructions differ, each
+with how many retail has there and how many the other build.
+
 Both listings are normalised: a branch inside the function shows its offset,
 an address inside the image shows as `<abs>`, and a call or jump that leaves
 the function shows `<fn 0xRVA>`, the retail address of its target, when the
@@ -203,6 +208,31 @@ another compile or another revision.
 
 `--at ADDRESS` compares with the code at an address of your choice in that
 build, for a function no search has found.
+
+## Whose version is our code?
+
+`gruntz sibling ours` decodes our object's function and compares it by shape
+with retail and with every version that is another compile or another revision.
+It lists the functions whose code is nearer to one of those than to retail's:
+
+```
+0xb1ee0  hazardlogic  ?Stop@CSpotLight@@QAEHXZ  MAX 67.60
+    retail: 21 instructions, 5 numbers differ
+    demo-1999-01, v101: 0 instructions, 0 numbers differ  <- reproduced
+```
+
+`reproduced`: every instruction is that build's, registers and order included.
+Against another game the numbers may differ, but only as its class layout makes
+them: each pair has to occur in a function that differs from retail by layout
+alone. The score says nothing here: a function at 67 can have the right source.
+
+What it proves is that our statements are those of a real build. Retail then
+differs by the count of names in front, or by a change Monolith made between the
+two; where only operand order, registers or places differ the count is likelier.
+Two versions that alternate over the dates of the builds are counts, since a
+revision does not go back. Named functions are listed with every version.
+
+It reads `build/objdiff/base`, so build or `gruntz match` the unit first.
 
 ## Checking our own object
 

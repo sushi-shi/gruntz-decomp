@@ -3,7 +3,8 @@
 Each function body is cut at the next function symbol of its section, its
 trailing fill dropped, and the four bytes at every COFF relocation site
 wildcarded: exactly the fields the linker fills, so the pattern finds the
-body in any image linked from the same code.
+body in any image linked from the same code. `object_codes` gives the same
+functions decoded, for a comparison by shape.
 """
 
 from __future__ import annotations
@@ -14,7 +15,10 @@ from typing import NamedTuple
 
 from gruntz.core.coff import IMAGE_SCN_CNT_CODE
 from gruntz.delink.coffx import Obj
+from gruntz.sibling import shape
+from gruntz.sibling.codes import without_fill
 from gruntz.sibling.mask import Pattern, make_pattern, reloc_mask, strip_padding
+from gruntz.walls import pairscan
 
 _FUNCTION_TYPE = 0x20
 _EXTERNAL, _STATIC = 2, 3
@@ -49,4 +53,40 @@ def object_functions(path: Path | str) -> list[ObjectFunction]:
             mask = reloc_mask(len(body), [s - value for s in sites
                                           if value - 3 <= s < value + len(body)])
             out.append(ObjectFunction(name, make_pattern(body, mask)))
+    return out
+
+
+#: where `object_codes` loads a function, and the one address every reference
+#: to something outside it gets
+LOADED, ELSEWHERE, END = 0x401000, 0x900000, 0x900004
+
+
+def object_codes(path: Path) -> dict[str, list[shape.Insn]]:
+    """{function: its instructions}, decoded as the linked ones are: a
+    relocated field is an address or a callee, and the code ends at the
+    function's own first table."""
+    obj = Obj(path)
+    places = {}
+    for index, value, section in obj.iter_symbols():
+        if section > 0:
+            places.setdefault(obj.sym_name(index), (section, value))
+    out = {}
+    for name, (section, lo, hi) in pairscan.functions(obj).items():
+        body = bytearray(obj.section_payload(section)[lo:hi])
+        for site, (target, kind) in obj.typed_relocations(section).items():
+            at = site - lo
+            if not 0 <= at <= len(body) - 4:
+                continue
+            # fs:[0] is an absolute symbol for cl and a plain 0 in an image
+            value = 0 if target == "__except_list" else ELSEWHERE
+            home, offset = places.get(target, (0, 0))
+            if kind == pairscan.DIR32:
+                offset += struct.unpack_from("<i", body, at)[0] - lo
+                if home == section and 0 <= offset < len(body):
+                    value = LOADED + offset
+            else:
+                value -= LOADED + at + 4
+            struct.pack_into("<I", body, at, value & 0xFFFFFFFF)
+        out[name] = without_fill(shape.decode(bytes(strip_padding(bytes(body))),
+                                              LOADED, (LOADED, END)))
     return out

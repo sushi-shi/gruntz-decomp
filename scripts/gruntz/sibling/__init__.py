@@ -24,6 +24,10 @@
         Retail's version beside that build's, as normalised disassembly,
         with the numbers that differ marked.
 
+    gruntz sibling ours [<rva|mangled-name> ...]
+        The functions below 100 whose code as WE compile it is another
+        build's version, or nearer to one than to retail's.
+
     gruntz sibling check <unit> [--function NAME]
         Which builds contain the bytes OUR object for that unit compiles to.
 
@@ -92,6 +96,12 @@ def main(argv=None) -> int:
                    help="only the rows that differ and N rows around each")
     d.add_argument("--width", type=int, default=46,
                    help="width of the left column (default 46)")
+
+    o = sub.add_parser("ours", parents=[common, tabled],
+                       help="which other version our compiled code is")
+    o.add_argument("functions", nargs="*",
+                   help="retail RVAs or mangled names (default: every "
+                        "function below MAX 100)")
 
     k = sub.add_parser("check", parents=[common],
                        help="which builds contain our compiled bytes")

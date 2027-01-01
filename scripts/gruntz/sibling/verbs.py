@@ -1,4 +1,4 @@
-"""gruntz.sibling.verbs - the five verbs' reports."""
+"""gruntz.sibling.verbs - the verbs' reports."""
 
 from __future__ import annotations
 
@@ -295,12 +295,23 @@ def diff(args) -> int:
           f"{len(verdict.numbers)} numbers differ: {verdict.words}")
     if verdict.numbers:
         print(f"numbers: {shape.summary(verdict.numbers, 24)}")
+    where = shape.regions(left, right, shape.matching(left, right))
+    if where:
+        print(f"differs at, in retail ({len(where)} place"
+              f"{'' if len(where) == 1 else 's'}; instructions here/there): "
+              + ", ".join(_place(r, ref.image_base) for r in where))
     print()
     rows = listing.side_by_side(_lines(ref, left, fn.size, ours),
                                 _lines(sib, right, size, theirs), args.width)
     for line in listing.around(rows, args.width, args.context):
         print(line)
     return 1
+
+
+def _place(region: shape.Region, base: int) -> str:
+    lo, hi = region.lo - base, region.hi - base
+    where = f"0x{lo:x}" if lo == hi else f"0x{lo:x}-0x{hi:x}"
+    return f"{where} ({region.left}/{region.right})"
 
 
 def _lines(prog: Program, code: list[shape.Insn], size: int,
@@ -311,6 +322,91 @@ def _lines(prog: Program, code: list[shape.Insn], size: int,
     return listing.lines(code, prog.body(lo - prog.image_base,
                                          code[-1].end - lo),
                          lo + size, prog.absolute_range, callee)
+
+
+# -- ours ----------------------------------------------------------------------
+
+def _distance(verdict: shape.Verdict) -> tuple:
+    """Sorts versions by how far the code of ours is from them."""
+    return (verdict.differ, verdict.kind != "layout", len(verdict.numbers))
+
+
+def _far(verdict: shape.Verdict) -> str:
+    numbers = len(verdict.numbers)
+    return f"{verdict.differ} instructions, {numbers} numbers"
+
+
+def reproduced(verdict: shape.Verdict, layout: set) -> bool:
+    """Our code is that version: every instruction is equal, and each number
+    that differs does so as the layout of the other game makes it."""
+    return verdict.cls == shape.SAME_SHAPE and all(
+        (n.kind, n.left, n.right) in layout for n in verdict.numbers)
+
+
+def ours(args) -> int:
+    from gruntz.sibling.objects import object_codes
+
+    ref, functions, have, rows = _tables(args)
+    if args.functions:
+        try:
+            wanted = [fns.resolve(token, functions, ref.image_base)
+                      for token in args.functions]
+        except LookupError as e:
+            raise Unavailable(str(e)) from e
+    else:
+        wanted = [f for f in functions if f.best is not None and f.best < 100.0]
+    _builds, found = _configured(args)
+    programs: dict[str, Program] = {}
+    layouts: dict[str, set] = {}
+    compiled: dict[str, dict] = {}
+    retail = Codes(ref, {f.rva: f.size for f in functions}, [])
+    told = near = 0
+    for fn in wanted:
+        if fn.unit not in compiled:
+            path = BASE_OBJS / f"{fn.unit}.obj"
+            compiled[fn.unit] = object_codes(path) if path.is_file() else {}
+        mine = compiled[fn.unit].get(fn.name)
+        if not mine:
+            _err(f"no compiled {fn.name} in {fn.unit}")
+            continue
+        to_retail = shape.compare(mine, retail.insns(fn.rva))
+        versions: dict[tuple, tuple] = {}
+        for b in have:
+            row = rows[b.key][fn.rva]
+            if not tables.second_version(row):
+                continue
+            if b.key not in programs:
+                programs[b.key] = Program(found[b.key])
+                layouts[b.key] = set() if b.family == "gruntz" \
+                    else tables.layout_pairs(rows[b.key])
+            code = Codes(programs[b.key], {row["a"]: row["size"]},
+                         []).insns(row["a"])
+            key = tuple((x.token, x.compared) for x in code)
+            versions.setdefault(key, ([], code))[0].append(b.key)
+        scored = []
+        for keys, code in versions.values():
+            verdict = shape.compare(mine, code)
+            scored.append((verdict, keys,
+                           reproduced(verdict, layouts[keys[0]])))
+        scored.sort(key=lambda v: (not v[2], _distance(v[0])))
+        better = [v for v in scored
+                  if v[2] or v[0].differ < to_retail.differ]
+        if reproduced(to_retail, set()):
+            better = []
+        if not better and not args.functions:
+            continue
+        told += any(same for _verdict, _keys, same in better)
+        near += bool(better)
+        best = "-" if fn.best is None else f"{fn.best:.2f}"
+        print(f"0x{fn.rva:x}  {fn.unit}  {fn.name}  MAX {best}")
+        print(f"    retail: {_far(to_retail)} differ")
+        for verdict, keys, same in (scored if args.functions else better):
+            mark = "  <- reproduced" if same else ""
+            print(f"    {', '.join(keys)}: {_far(verdict)} differ{mark}")
+    print(f"{len(wanted)} functions asked: our code is nearer to another "
+          f"build's version than to retail's in {near}, and is that version in "
+          f"{told}")
+    return 0
 
 
 # -- check --------------------------------------------------------------------
@@ -379,7 +475,7 @@ def check(args) -> int:
 
 def run(verb: str, args) -> int:
     handler = {"status": status, "find": find, "census": census,
-               "diff": diff, "check": check}[verb]
+               "diff": diff, "ours": ours, "check": check}[verb]
     try:
         return handler(args)
     except (Unavailable, ImageError, ToolError) as e:

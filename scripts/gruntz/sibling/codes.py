@@ -73,7 +73,7 @@ class Codes:
         lo = prog.image_base + rva
         size = self.sizes.get(rva)
         if size is not None:
-            return _without_fill(self.read(rva, size)), size
+            return without_fill(self.read(rva, size)), size
         end = prog.next_start(rva, self.known)
         for _ in range(4):
             size = len(strip_padding(prog.body(rva, end - rva)))
@@ -85,7 +85,7 @@ class Codes:
         if natural < lo + size:
             size = len(strip_padding(prog.body(rva, natural - lo)))
             insns = self.read(rva, size)
-        return _without_fill(insns), size
+        return without_fill(insns), size
 
 
 def _fills(insn: Insn) -> bool:
@@ -96,7 +96,7 @@ def _fills(insn: Insn) -> bool:
         and insn.numbers[0][1] == 0)
 
 
-def _without_fill(insns: list[Insn]) -> list[Insn]:
+def without_fill(insns: list[Insn]) -> list[Insn]:
     end = len(insns)
     while end and _fills(insns[end - 1]):
         end -= 1

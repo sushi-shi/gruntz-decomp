@@ -10,7 +10,8 @@ from unittest import mock
 from gruntz.core import local
 from gruntz.sibling import builds
 from gruntz.sibling.image import ImageError, Program
-from gruntz.sibling.objects import object_functions
+from gruntz.delink.coffx import Obj
+from gruntz.sibling.objects import object_codes, object_functions
 
 BASE = 0x400000
 
@@ -164,6 +165,22 @@ class ObjectTests(unittest.TestCase):
         two = got["_second"]
         self.assertEqual((two.size, two.fixed), (7, 3))
         self.assertEqual(two.segments, ((0, b"\xa1"), (5, b"\x40\xc3")))
+
+
+    def test_codes_are_decoded_as_an_image_s_are(self):
+        # mov eax,[esi+8]; call outside; mov ecx,[datum]; jmp [eax*4+table];
+        # ret; the table
+        text = (b"\x8b\x46\x08\xe8\0\0\0\0\x8b\x0d\0\0\0\0"
+                b"\xff\x24\x85\0\0\0\0\xc3" b"\0\0\0\0")
+        blob = coff(text, [("_first", 0, 0x20, 2), ("$L7", 22, 0, 6)], [])
+        relocations = {4: ("_other", 20), 10: ("_datum", 6), 17: ("$L7", 6),
+                       22: ("_first", 6)}
+        with mock.patch.object(Obj, "typed_relocations",
+                               return_value=relocations):
+            got = object_codes(blob)["_first"]
+        self.assertEqual([[n[0] for n in i.numbers] for i in got],
+                         [["member"], ["callee"], ["address"], ["address"], []])
+        self.assertEqual([i.size for i in got], [3, 5, 6, 7, 1])
 
 
 TOML = """
