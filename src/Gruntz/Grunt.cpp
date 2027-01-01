@@ -495,18 +495,18 @@ void CGrunt::SetFacing(i32 unused, GruntDirectionCell facing) {
     }
 
     bool eq;
-    eq = IsAnimationAct("F");
+    eq = GetAnimationActName() == "F";
     if (eq) {
         return;
     }
     bool ne;
-    ne = IsNotAnimationAct("D");
+    ne = GetAnimationActName() != "D";
     if (ne) {
-        eq = IsAnimationAct("A");
+        eq = GetAnimationActName() == "A";
         if (!eq) {
-            eq = IsAnimationAct("K");
+            eq = GetAnimationActName() == "K";
             if (!eq) {
-                eq = IsAnimationAct("E");
+                eq = GetAnimationActName() == "E";
                 if (eq) {
 
                     SwitchAnimation(m_poseAttackIdle);
@@ -517,9 +517,9 @@ void CGrunt::SetFacing(i32 unused, GruntDirectionCell facing) {
                     }
                     goto store;
                 }
-                eq = IsAnimationAct("I");
+                eq = GetAnimationActName() == "I";
                 if (!eq) {
-                    eq = IsAnimationAct("M");
+                    eq = GetAnimationActName() == "M";
                     if (!eq) {
                         goto walk;
                     }
@@ -649,7 +649,7 @@ i32 CGrunt::MoveTo(
     bool eq;
 
     m_pendingTrigger = false;
-    eq = IsNotAnimationAct("D");
+    eq = GetAnimationActName() != "D";
     if (!eq && pxX == m_entrancePx.m_x && pxY == m_entrancePx.m_y) {
         goto commitPhase;
     }
@@ -1112,7 +1112,7 @@ prepareTraversal:
     if (destinationFlags & IDX(CELL_FLAG_ARROW)) {
         m_busy = true;
     } else {
-        if (IsNotAnimationAct("L")) {
+        if (GetAnimationActName() != "L") {
             m_busy = false;
         }
     }
@@ -2261,7 +2261,7 @@ i32 CGrunt::SetToobWaterMode(b32 isWater) {
         RESET_GRUNT_COMBAT_STATE(this)
     }
 
-    if (IsAnimationAct("D")) {
+    if (GetAnimationActName() == "D") {
         GruntDirectionCell cell = m_facing;
         i32 col = cell.m_column + cell.m_row * 2;
         i32 base = cell.m_row + col;
@@ -2917,55 +2917,33 @@ i32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
         return 0;
     }
 
-    bool eq;
-    eq = IsNotAnimationAct("A");
-    if (!eq) {
-        goto applyTail;
-    }
-    eq = IsNotAnimationAct("D");
-    if (!eq) {
-        goto applyTail;
-    }
-    eq = IsAnimationAct("I");
-    if (eq) {
-        if (m_activePickupType == PICKUP_WAND) {
-            g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+    if (GetAnimationActName() != "A" && GetAnimationActName() != "D") {
+        if (GetAnimationActName() == "I") {
+            if (m_activePickupType == PICKUP_WAND) {
+                g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+            }
+            CancelToolAnimationEffects();
+            if (m_activePickupType == PICKUP_BOMB) {
+                m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                return 1;
+            }
+        } else if (GetAnimationActName() == "G" || GetAnimationActName() == "L"
+                   || GetAnimationActName() == "P") {
+            RESTORE_TOOL_AFTER_TOY_USE(1)
+        } else if (GetAnimationActName() == "O") {
+            SettleKnockback();
+        } else if (GetAnimationActName() == "Q") {
+            return 1;
+        } else if (GetAnimationActName() == "J") {
+            RestorePreviousAppearance();
+            ApplyPendingPickup();
+        } else if (GetAnimationActName() == "N") {
+            SettleTubeMove();
+        } else if (GetAnimationActName() == "M") {
+            m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+            return 1;
         }
-        CancelToolAnimationEffects();
-        if (m_activePickupType != PICKUP_BOMB) {
-            goto applyTail;
-        }
-        m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
-        return 1;
     }
-    if (GRUNT_IS_USING_TOY()) {
-        goto idleReseed;
-    }
-    if (SettleActiveKnockback()) {
-        goto applyTail;
-    }
-    eq = IsAnimationAct("Q");
-    if (eq) {
-        return 1;
-    }
-    if (COMPLETE_ACTIVE_PICKUP()) {
-        goto applyTail;
-    }
-    // Direct comparison keeps the animation-name array access inline at this site.
-    eq = GetAnimationActName() == "N";
-    if (eq) {
-        SettleTubeMove();
-        goto applyTail;
-    }
-    if (TERMINATE_ACTIVE_BOMB_RUN(eq)) {
-        return 1;
-    }
-    goto applyTail;
-
-idleReseed:
-    RESTORE_TOOL_AFTER_TOY_USE(1)
-
-applyTail:
 
     if (m_wingzEnabled != false) {
         SetWingz(false);
@@ -2977,7 +2955,7 @@ applyTail:
     {
         DECLARE_TILE_CENTER_PIXEL_PAIR(spawnPx, spawnPy, tileX, tileY)
         SET_SCREEN_POS(m_object, spawnPx, spawnPy);
-        g_gameReg->m_tileGrid->ReleaseCellOccupancy(
+        g_gameReg->GetMapMgr()->ReleaseCellOccupancy(
             m_lastTilePx.m_x >> TILE_SHIFT_PX,
             m_lastTilePx.m_y >> TILE_SHIFT_PX
         );
@@ -2999,9 +2977,9 @@ applyTail:
             );
             if (spawned != NULL) {
                 if (useSecretColor != false) {
-                    spawned->m_smarts = g_buteMgr.GetInt("Wormhole", "SecretColor", 1);
+                    spawned->SetSmarts(g_buteMgr.GetInt("Wormhole", "SecretColor", 1));
                 } else {
-                    spawned->m_smarts = g_buteMgr.GetInt("Wormhole", "EntranceColor", 3);
+                    spawned->SetSmarts(g_buteMgr.GetInt("Wormhole", "EntranceColor", 3));
                 }
             }
         }
