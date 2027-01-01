@@ -4,15 +4,21 @@
 
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <DDrawMgr/DDrawWorker.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Gruntz/FrameClock.h>
+#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
+#include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzPlayer.h>
+#include <Gruntz/LevelTime.h>
+#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialWorkerRefMacros.h>
@@ -26,6 +32,16 @@
 #include <Wap32/TileGeometry.h>
 
 #include <string.h>
+
+RVA(0x0009b770, 0xf1)
+i32 LevelTime(CDynamic* owner) {
+    LOGIC_RECORD_DISPATCH(CLevelTime)
+}
+
+RVA(0x0009b8b0, 0x18f)
+CLevelTime::CLevelTime(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
+}
 
 RVA(0x0009bab0, 0x35)
 CLevelTimer::CLevelTimer() {
@@ -282,5 +298,41 @@ i32 CLevelTimer::Save(CArchiver* ar) {
 
     ar->Write(&m_running, sizeof(m_running));
     ar->Write(&m_remainingMs, sizeof(m_remainingMs));
+    return 1;
+}
+
+RVA(0x0009c650, 0x372)
+i32 CLevelTimer::Load(CArchiver* s) {
+    if (s == NULL) {
+        return 0;
+    }
+    CWap* reg = g_gameReg->World();
+    if (reg == NULL) {
+        return 0;
+    }
+
+    char buf[SERIAL_NAME_LEN];
+    i32 idx;
+
+    s->Read(&m_baseX, sizeof(m_baseX));
+    s->Read(&m_baseY, sizeof(m_baseY));
+
+    SERIAL_READ_IMAGE_SET(s, reg, buf, m_sprite);
+
+    s->Read(&m_active, sizeof(m_active));
+
+    SERIAL_READ_FRAME(s, reg, buf, idx, m_frameMinTens);
+
+    SERIAL_READ_FRAME(s, reg, buf, idx, m_frameMinOnes);
+
+    SERIAL_READ_FRAME(s, reg, buf, idx, m_frameSecTens);
+
+    SERIAL_READ_FRAME(s, reg, buf, idx, m_frameSecOnes);
+
+    SERIAL_READ_FRAME(s, reg, buf, idx, m_frameColon);
+
+    s->Read(&m_running, sizeof(m_running));
+    s->Read(&m_remainingMs, sizeof(m_remainingMs));
+
     return 1;
 }

@@ -635,20 +635,14 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "statereleaseresources"
-source = "src/Gruntz/StateReleaseResources.cpp"
+unit = "state"
+source = "src/Gruntz/State.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
 unit = "attract"
 source = "src/Gruntz/Attract.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "attractstate"
-source = "src/Gruntz/AttractState.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -743,12 +737,6 @@ pch = "gruntz"
 [[unit]]
 unit = "videooptions"
 source = "src/Gruntz/VideoOptions.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "spriteloaders"
-source = "src/Gruntz/SpriteLoaders.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1392,14 +1380,8 @@ source = "src/DibMgr/DibPal.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "streamrecordloaders"
-source = "src/Gruntz/StreamRecordLoaders.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "statedispatch"
-source = "src/Gruntz/StateDispatch.cpp"
+unit = "leveltimer"
+source = "src/Gruntz/LevelTimer.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1477,12 +1459,6 @@ flags = "cpp"
 [[unit]]
 unit = "levelpreview"
 source = "src/Gruntz/LevelPreview.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "gameassetnamespaces"
-source = "src/Gruntz/GameAssetNamespaces.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

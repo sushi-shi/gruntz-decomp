@@ -108,7 +108,7 @@
 DATA(0x00244c54)
 i32 g_curPlayer;
 DATA(0x00244ca4)
-i32 g_defaultGruntColorIndex;
+i32 g_defaultGruntColorIndex = 0;
 
 RVA(0x0006b640, 0x2f)
 b32 CGruntMgr::Init(CWap* world) {
