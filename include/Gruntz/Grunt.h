@@ -6,7 +6,6 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/DoubleVector.h>
@@ -25,6 +24,7 @@
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/String.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>

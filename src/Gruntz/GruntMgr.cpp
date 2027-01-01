@@ -48,11 +48,11 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LevelArea.h>
+#include <Gruntz/LevelTimer.h>
 #include <Gruntz/LightFx.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
@@ -64,6 +64,7 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayDefeatCountdown.h>
 #include <Gruntz/PlayerCommandKind.h>
+#include <Gruntz/PlayerSlot.h>
 #include <Gruntz/Projectile.h>
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
@@ -83,7 +84,6 @@
 #include <Gruntz/TileTriggerErrorMacros.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
-#include <Gruntz/Timer.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>

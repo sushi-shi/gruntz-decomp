@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_GRUNTZ_SPAWNLIST_H
-#define GRUNTZ_GRUNTZ_SPAWNLIST_H
+#ifndef GRUNTZ_SETLIST_H
+#define GRUNTZ_SETLIST_H
 
 #include <rva.h>
 
@@ -62,4 +62,4 @@ inline CSetList::~CSetList() {
     RemoveAll();
 }
 
-#endif // GRUNTZ_GRUNTZ_SPAWNLIST_H
+#endif // GRUNTZ_SETLIST_H

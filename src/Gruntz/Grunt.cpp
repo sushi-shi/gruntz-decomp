@@ -60,6 +60,7 @@
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/InGameIcon.h>
+#include <Gruntz/LevelTimer.h>
 #include <Gruntz/LightFx.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
@@ -96,7 +97,6 @@
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileCoordMacros.h>
 #include <Gruntz/TileGrid.h>
-#include <Gruntz/Timer.h>
 #include <Gruntz/TraitorMode.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>

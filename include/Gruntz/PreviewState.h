@@ -6,6 +6,10 @@
 #include <Enums.h>
 #include <Gruntz/State.h>
 
+GZ_ENUM_CONST_BEGIN(PreviewTiming)
+    PREVIEW_DISPLAY_MS = 60000
+GZ_ENUM_CONST_END(PreviewTiming)
+
 class CPreviewState : public CState {
 public:
     virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;

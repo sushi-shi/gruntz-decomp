@@ -57,11 +57,11 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzMgrMacros.h>
-#include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/InitLevel.h>
 #include <Gruntz/LevelArea.h>
+#include <Gruntz/LevelTimer.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MgrAutoScroll.h>
 #include <Gruntz/MiniMap.h>
@@ -69,6 +69,7 @@
 #include <Gruntz/Multi.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerCommandKind.h>
+#include <Gruntz/PlayerSlot.h>
 #include <Gruntz/PlayHudLayoutPx.h>
 #include <Gruntz/PlayInline.h>
 #include <Gruntz/PlayIntervalMs.h>
@@ -95,7 +96,6 @@
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
-#include <Gruntz/Timer.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/Utils.h>

@@ -4,7 +4,7 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/SpawnList.h>
+#include <Gruntz/SetList.h>
 #include <Ints.h>
 
 class CWap;

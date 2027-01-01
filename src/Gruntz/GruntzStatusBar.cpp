@@ -24,12 +24,13 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/GruntzStatusBarBuilders.h>
 #include <Gruntz/GruntzStatusBarInline.h>
+#include <Gruntz/LevelTimer.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
+#include <Gruntz/PlayerSlot.h>
 #include <Gruntz/PlayHudLayoutPx.h>
 #include <Gruntz/SBI_ImageSet.h>
 #include <Gruntz/SBI_ImageSetAni.h>
@@ -59,7 +60,6 @@
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
-#include <Gruntz/Timer.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WarlordHeadState.h>

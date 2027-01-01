@@ -16,11 +16,11 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/Multi.h>
 #include <Gruntz/MultiStartDlgCtrlId.h>
 #include <Gruntz/NetLobbyCtrlId.h>
 #include <Gruntz/NetMsgId.h>
+#include <Gruntz/PlayerSlot.h>
 #include <Ints.h>
 #include <NetMgr/NetMgr.h>
 #include <RegMgr/RegMgr.h>

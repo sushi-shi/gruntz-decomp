@@ -647,8 +647,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntzplayer"
-source = "src/Gruntz/GruntzPlayer.cpp"
+unit = "playerslot"
+source = "src/Gruntz/PlayerSlot.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1491,8 +1491,8 @@ source = "src/Lith/dprintf.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "levelpreview"
-source = "src/Gruntz/LevelPreview.cpp"
+unit = "previewstate"
+source = "src/Gruntz/PreviewState.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

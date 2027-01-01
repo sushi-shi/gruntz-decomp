@@ -10,7 +10,6 @@
 #include <Gruntz/GruntCoordInline.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Wap32/TileGeometry.h>
 

@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/LevelPreview.h>
+#include <Gruntz/PreviewState.h>
 
 #include <DDrawMgr/DDSurface.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
@@ -14,7 +14,6 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/PreviewState.h>
 #include <Gruntz/RezSync.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>

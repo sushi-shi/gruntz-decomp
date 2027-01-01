@@ -6,9 +6,9 @@
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/UserLogic.h>
 
 class CArchiver;

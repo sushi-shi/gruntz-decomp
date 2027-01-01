@@ -5,7 +5,6 @@
 
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -15,6 +14,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SoundState.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/UserLogic.h>
 
 class CSound;

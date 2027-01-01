@@ -20,7 +20,6 @@
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/LevelPreview.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayStringId.h>
 #include <Gruntz/PreviewState.h>

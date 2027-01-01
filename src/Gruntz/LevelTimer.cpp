@@ -2,6 +2,8 @@
 
 #include <rva.h>
 
+#include <Gruntz/LevelTimer.h>
+
 #include <DDrawMgr/DDrawWorker.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Gruntz/FrameClock.h>
@@ -12,15 +14,14 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/LevelTime.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/Play.h>
+#include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/Sprite.h>
-#include <Gruntz/Timer.h>
 #include <Gruntz/Warlord.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>

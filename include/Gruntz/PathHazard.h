@@ -6,13 +6,13 @@
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
 

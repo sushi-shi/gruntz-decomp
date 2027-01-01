@@ -31,7 +31,7 @@ class CDialog;
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GruntzMapMgr.h>
-#include <Gruntz/GruntzPlayer.h>
+#include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/State.h>
 #include <Gruntz/String.h>

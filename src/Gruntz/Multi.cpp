@@ -32,7 +32,6 @@
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/LobbyDialogs.h>
 #include <Gruntz/MiniMap.h>
@@ -43,6 +42,7 @@
 #include <Gruntz/NetMsgId.h>
 #include <Gruntz/NetPackets.h>
 #include <Gruntz/Play.h>
+#include <Gruntz/PlayerSlot.h>
 #include <Gruntz/PlayInline.h>
 #include <Gruntz/PlayStringId.h>
 #include <Gruntz/RezSync.h>

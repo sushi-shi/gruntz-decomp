@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/FrameClock.h>
@@ -11,6 +10,7 @@
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GlyphStringDraw.h>
 #include <Gruntz/GruntDeathType.h>
+#include <Gruntz/LevelTimer.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerCommandKind.h>

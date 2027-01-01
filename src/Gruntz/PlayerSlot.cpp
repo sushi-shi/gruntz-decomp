@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/GruntzPlayer.h>
+#include <Gruntz/PlayerSlot.h>
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
@@ -48,6 +48,7 @@
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/InitLevel.h>
 #include <Gruntz/LevelArea.h>
+#include <Gruntz/LevelTimer.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MgrAutoScroll.h>
 #include <Gruntz/MiniMap.h>
@@ -72,7 +73,6 @@
 #include <Gruntz/String.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
-#include <Gruntz/Timer.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/View.h>

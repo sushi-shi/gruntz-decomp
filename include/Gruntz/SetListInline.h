@@ -1,7 +1,7 @@
-#ifndef GRUNTZ_GRUNTZ_SPAWNLISTINLINE_H
-#define GRUNTZ_GRUNTZ_SPAWNLISTINLINE_H
+#ifndef GRUNTZ_SETLISTINLINE_H
+#define GRUNTZ_SETLISTINLINE_H
 
-#include <Gruntz/SpawnList.h>
+#include <Gruntz/SetList.h>
 
 inline CSetInfo* CSetList::FirstEntry() {
     m_cursor = m_entries.GetHeadPosition();
@@ -29,4 +29,4 @@ inline CSetInfo* CSetList::GetEntry(i32 index) {
     return entry;
 }
 
-#endif // GRUNTZ_GRUNTZ_SPAWNLISTINLINE_H
+#endif // GRUNTZ_SETLISTINLINE_H

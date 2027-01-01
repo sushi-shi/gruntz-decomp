@@ -5,7 +5,6 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/DestructWarningState.h>
 #include <Gruntz/GameRegistry.h>
@@ -25,6 +24,7 @@
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/StatusSampleMode.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/TriggerGridDimensions.h>
 #include <Gruntz/WarpStoneFragment.h>
 #include <Ints.h>

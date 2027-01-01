@@ -42,11 +42,11 @@
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/InitLevel.h>
 #include <Gruntz/LevelArea.h>
+#include <Gruntz/LevelTimer.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MgrAutoScroll.h>
 #include <Gruntz/MiniMap.h>
@@ -54,6 +54,7 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerCommandKind.h>
+#include <Gruntz/PlayerSlot.h>
 #include <Gruntz/PlayStringId.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SaveMgr.h>
@@ -71,7 +72,6 @@
 #include <Gruntz/String.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
-#include <Gruntz/Timer.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/View.h>

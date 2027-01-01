@@ -6,7 +6,7 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/SpawnList.h>
+#include <Gruntz/SetList.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
 

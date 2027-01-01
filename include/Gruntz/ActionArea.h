@@ -5,11 +5,11 @@
 
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/HaznColl.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/UserLogic.h>
 
 GZ_ENUM_BEGIN(ActionAreaColor)

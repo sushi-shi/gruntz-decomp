@@ -52,7 +52,7 @@
 #include <Gruntz/GruntzDebugDialog.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgrMacros.h>
-#include <Gruntz/GruntzPlayer.h>
+#include <Gruntz/PlayerSlot.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/InputDeviceSel.h>

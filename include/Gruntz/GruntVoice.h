@@ -4,8 +4,8 @@
 #include <rva.h>
 
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/InGameIcon.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/UserLogic.h>
 
 struct StreamVoice;

@@ -2,7 +2,6 @@
 #define GRUNTZ_GRUNTZ_BATTLEZTASK_H
 
 #include <Enums.h>
-#include <Gruntz/PlayerSlot.h>
 #include <Gruntz/TriggerGridDimensions.h>
 
 GZ_ENUM_BEGIN(BattlezTask)

@@ -5,10 +5,10 @@
 
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/UserLogic.h>
 
 class CArchiver;

@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
@@ -17,6 +16,7 @@
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TargetSelectionKind.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/TriggerGridDimensions.h>
 #include <Gruntz/WarpStoneFragment.h>
 #include <Ints.h>

@@ -10,9 +10,9 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/GruntzPlayer.h>
+#include <Gruntz/LevelTimer.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/Timer.h>
+#include <Gruntz/PlayerSlot.h>
 #include <MidiMgr/MidiMgr.h>
 #include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>

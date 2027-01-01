@@ -3,10 +3,10 @@
 
 #include <rva.h>
 
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SBI_ImageSetAni.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/Timer.h>
 
 // @identity-TODO
 // Retail xrefs find no caller or address-taking for these methods, and no vtable or

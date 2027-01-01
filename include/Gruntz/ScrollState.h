@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_GRUNTZ_SCROLLSTATE_H
 #define GRUNTZ_GRUNTZ_SCROLLSTATE_H
 
-#include <Gruntz/ClockInterval.h>
+#include <Gruntz/Timer.h>
 
 extern CTimer g_scrollPace;
 extern u32 g_screenShakeEndTime;

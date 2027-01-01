@@ -4,10 +4,10 @@
 #include <rva.h>
 
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/UserLogic.h>
 
 class CRollingBall : public CUserLogic, public CWapX {

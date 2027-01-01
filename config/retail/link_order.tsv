@@ -89,9 +89,9 @@
 69	multistartdlg	0x000c1750	0x000c5333	cmdline	Gruntz	60	thunk(59),xcu:899
 70	droppedobject	0x000c5630	0x000c7be5	cmdline	Gruntz	20	thunk(20),xcu:911
 71	play	0x000c7ec0	0x000da4a0	cmdline	Gruntz	86	thunk(86),xcu:926
-72	gruntzplayer	0x000da790	0x000db31b	cmdline	Gruntz	17	thunk(17),xcu:937
+72	playerslot	0x000da790	0x000db31b	cmdline	Gruntz	17	thunk(17),xcu:937
 73	playassetload	0x000db600	0x000ddcc8	cmdline	Gruntz	17	thunk(17),xcu:948
-74	levelpreview	0x000de030	0x000de5be	cmdline	Gruntz	9	thunk(9),xcu:959
+74	previewstate	0x000de030	0x000de5be	cmdline	Gruntz	9	thunk(9),xcu:959
 75	projectile	0x000de8a0	0x000e2213	cmdline	Gruntz	22	thunk(22),xcu:970
 76	spritereftable	0x000e2250	0x000e2db1	cmdline	Gruntz	10	thunk(10)
 77	spriteref	0x000e2df0	0x000e3305	cmdline	Gruntz	2	thunk(2)

@@ -27,6 +27,7 @@
 #include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/LevelTimer.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellInline.h>
@@ -42,7 +43,6 @@
 #include <Gruntz/TileTriggerSwitch.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TileTriggerTransition.h>
-#include <Gruntz/Timer.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/VoiceGroupId.h>

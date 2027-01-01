@@ -38,8 +38,8 @@
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntStartingPoint.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/InGameIcon.h>
+#include <Gruntz/LevelTimer.h>
 #include <Gruntz/LightMgr.h>
 #include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicFnTable.h>
@@ -49,6 +49,7 @@
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/Particlez.h>
 #include <Gruntz/Play.h>
+#include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SecretLevelTrigger.h>
 #include <Gruntz/SecretTeleporterTrigger.h>
 #include <Gruntz/SerialArchive.h>
@@ -61,7 +62,6 @@
 #include <Gruntz/State.h>
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/Teleporter.h>
-#include <Gruntz/Timer.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceGroupId.h>

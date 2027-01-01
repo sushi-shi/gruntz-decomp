@@ -6,9 +6,9 @@
 #include <Enums.h>
 #include <Gruntz/BootySeqPhase.h>
 #include <Gruntz/BootyStatRow.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/State.h>
+#include <Gruntz/Timer.h>
 #include <Gruntz/WarpLetter.h>
 #include <Ints.h>
 

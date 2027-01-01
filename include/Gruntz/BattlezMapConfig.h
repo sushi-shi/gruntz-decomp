@@ -4,12 +4,12 @@
 #include <rva.h>
 
 #include <Gruntz/BattlezDifficulty.h>
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/Timer.h>
 
 class CGruntMgr;
 class CTileTriggerSwitchLogic;

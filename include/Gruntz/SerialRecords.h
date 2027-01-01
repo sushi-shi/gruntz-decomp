@@ -3,9 +3,9 @@
 
 #include <rva.h>
 
-#include <Gruntz/ClockInterval.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/Timer.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 
