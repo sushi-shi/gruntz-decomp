@@ -482,7 +482,7 @@ return:c:@S@CUserBase@F@Archive#*$@S@CArchiver#I#i#L#	return	return CUserBase::A
 return:c:@S@CUserLogic@F@Attack#	return	return CUserLogic::Attack()	i32	1	1	include/Gruntz/UserLogic.h	1		0	da4f626e9d49	pending	
 return:c:@S@CUserLogic@F@Bump#	return	return CUserLogic::Bump()	i32	1	1	include/Gruntz/UserLogic.h	1		0	eab9baeaba1a	pending	
 return:c:@S@CUserLogic@F@Hit#	return	return CUserLogic::Hit()	i32	1	1	include/Gruntz/UserLogic.h	1		0	d1cd8f3b4b7d	pending	
-unparsed:UserLogic.h	unparsed	include/Gruntz/UserLogic.h		0,2,65536	19	include/Gruntz/UserLogic.h	1		0	1dca7e310f79	pending	
+unparsed:UserLogic.h	unparsed	include/Gruntz/UserLogic.h		0,2,65536	17	include/Gruntz/UserLogic.h	1		0	1dca7e310f79	pending	
 value:c:Utils.h@F@ExistProcess#*1C#I#**v#@thresh	value	value ExistProcess::thresh	int	0	1	include/Gruntz/Utils.h	1		0	a20ead6d3be8	pending	
 unparsed:WapSerializationInline.h	unparsed	include/Gruntz/WapSerializationInline.h		0	4	include/Gruntz/WapSerializationInline.h	1		0	1222f92cc8ed	keep	new key; bodies of the two reference macros: id 0 is no object, while (0) closes the macro
 extent:c:@S@CWarlord@FI@m_battlecryAnims	extent	extent CWarlord::m_battlecryAnims	CAni *[3]	3	1	include/Gruntz/Warlord.h	1		0	09e3a86b5b00	count/size	number of animations of the kind
@@ -1525,7 +1525,6 @@ value:c:ActionOptions.cpp@S@CActionOptions@F@OnMouseMove#I#I#@xlo2/via:+[1]	valu
 value:c:ActionOptions.cpp@S@CActionOptions@F@OnMouseMove#I#I#@yhi/via:+[1]	value	value OnMouseMove::yhi via +[1]	i32	14	1	src/Gruntz/ActionOptions.cpp	1		0	63c0afca2644	pending	
 value:c:ActionOptions.cpp@S@CActionOptions@F@OnMouseMove#I#I#@ylo/via:-[1]	value	value OnMouseMove::ylo via -[1]	i32	10	1	src/Gruntz/ActionOptions.cpp	1		0	cead8a9e2645	pending	
 value:c:ActionOptions.cpp@S@CActionOptions@F@Refresh#@i	value	value Refresh::i	i32	0	1	src/Gruntz/ActionOptions.cpp	1		0	0ec0a3b606d9	auto:loop-counter	
-value:c:ActionOptions.cpp@S@CActionOptions@F@Save#*$@S@CArchiver#@zero	value	value Save::zero	i32	0	3	src/Gruntz/ActionOptions.cpp	1		0	9b2c1b92f5c2	auto:local-zero-init	
 call:c:@S@CRegMgr@F@Get#*1C#l#:argument:2	call	call CRegMgr::Get(const char *, DWORD):argument:2	DWORD	0,20,60,80	11	src/Gruntz/AdvancedOptions.cpp	3	STATUSBAR_DOCK_RIGHT=0	6	472b9e9b2b67	keep	defaults of the settings: flags are true and false, VOLUME_PCT_MAX, percentages
 call:c:@S@CAmbientSound@F@SetPlaying#I#I#l#:argument:2	call	call CAmbientSound::SetPlaying(b32, i32, unsigned long):argument:2	i32	0	2	src/Gruntz/AmbientSoundMgr.cpp	1		1	02051a5d84ad	pending	reopened (was keep; changed: sites) silence
 call:c:@S@CAmbientSound@F@SetPlaying#I#I#l#:argument:3	call	call CAmbientSound::SetPlaying(b32, i32, unsigned long):argument:3	unsigned long	0	5	src/Gruntz/AmbientSoundMgr.cpp	1		1	ffae24692746	pending	
@@ -2166,7 +2165,7 @@ return:c:@S@CParticlez@F@Idle#	return	return CParticlez::Idle()	i32	0	1	src/Grun
 call:c:@F@CreateParticlez#*$@S@CDynamicMgr#I#I#*1C#S2_#:argument:2/via:-[1]	call	call CreateParticlez(CDynamicMgr *, i32, i32, const char *, const char *):argument:2 via -[1]	i32	30	1	src/Gruntz/FortressLogic.cpp	1		0	d9ddaaf26c42	arithmetic	offset of the splash from the warlord
 call:c:@F@CreateParticlez#*$@S@CDynamicMgr#I#I#*1C#S2_#:argument:3/via:+[1]	call	call CreateParticlez(CDynamicMgr *, i32, i32, const char *, const char *):argument:3 via +[1]	i32	10	1	src/Gruntz/FortressLogic.cpp	1		0	f0b809340002	arithmetic	offset of the splash from the warlord
 call:c:@F@GetRandom#I#I#:argument:2	call	call GetRandom(i32, i32):argument:2	i32	1,99,30000	4	src/Gruntz/FortressLogic.cpp	3		1	839a8938e12f	pending	reopened (was keep; changed: sites) bounds of a random roll
-call:c:@S@CDynamic@F@SetHealth#I#:argument:1	call	call CDynamic::SetHealth(i32):argument:1	i32	0	3	src/Gruntz/FortressLogic.cpp	3		4	1998e78195a4	keep	no colour chosen yet; SetColor reads it from the attributes
+call:c:@S@CDynamic@F@SetHealth#I#:argument:1	call	call CDynamic::SetHealth(i32):argument:1	i32	0	3	src/Gruntz/FortressLogic.cpp	3		0	1998e78195a4	keep	no colour chosen yet; SetColor reads it from the attributes
 call:c:@S@CGruntPaletteTable@F@GetShadeTable#I#I#:argument:2	call	call CGruntPaletteTable::GetShadeTable(i32, i32):argument:2	i32	0	12	src/Gruntz/FortressLogic.cpp	5		0	9b7ee6583e5c	pending	reopened (was keep; changed: sites) usingToy false; the parameter should be b32, see proposals
 call:c:@S@CLogic@F@SetSpeed#I#:argument:1	call	call CLogic::SetSpeed(i32):argument:1	i32	0	2	src/Gruntz/FortressLogic.cpp	1		0	529474e5dd30	keep	0 keeps the teleporter open for ever
 call:c:@S@CPlayerSlot@F@SetWarlordObjectId#I#:argument:1	call	call CPlayerSlot::SetWarlordObjectId(i32):argument:1	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	f31477e11323	keep	no object
@@ -2217,6 +2216,7 @@ value:c:FortressLogic.cpp@S@CTeleporter@F@Idle#@spawned	value	value Idle::spawne
 value:c:FortressLogic.cpp@S@CWarlord@F@Archive#*$@S@CArchiver#I#i#L#@sel	value	value Archive::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	1	aa6424f95ede	keep	renamed from value SerializeDispatch::sel. usingToy false, or IDX(TINT_GREEN)
 value:c:FortressLogic.cpp@S@CWarlord@F@CWarlord#*$@S@CDynamic#@cfg	value	value CWarlord::cfg	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	dc1c2a94fac6	auto:local-zero-init	
 value:c:FortressLogic.cpp@S@CWarlord@F@CWarlord#*$@S@CDynamic#@sel	value	value CWarlord::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	1	ed955d3c6be8	keep	usingToy false, or IDX(TINT_GREEN)
+value:c:FortressLogic.cpp@S@CWarlord@F@CWarlord#*$@S@CDynamic#@warlord/via:+[1]	value	value CWarlord::warlord via +[1]	i32	1	5	src/Gruntz/FortressLogic.cpp	1		0	53d760c6abd8	pending	
 value:c:FortressLogic.cpp@S@CWarlord@F@SetBattleCry#@idx	value	value SetBattleCry::idx	i32	0,2	2	src/Gruntz/FortressLogic.cpp	1		0	512f6557f883	pending	
 value:c:FortressLogic.cpp@S@CWarlord@F@SetIdle#@cue/via:-[1]	value	value SetIdle::cue via -[1]	i32	1	1	src/Gruntz/FortressLogic.cpp	1		0	9c8dcbcb5a57	pending	
 value:c:FortressLogic.cpp@S@CWarlord@F@SetIdle#@idx	value	value SetIdle::idx	i32	1,3	2	src/Gruntz/FortressLogic.cpp	1		0	f57e1f43843e	pending	
@@ -2254,7 +2254,7 @@ call:c:@S@CLogicMgr@F@RegisterLogicType#*FI(#*$@S@CDynamic)#*1C#I#:argument:3	ca
 call:c:@S@CByteArray@F@RemoveAt#I#I#:argument:2	call	call CByteArray::RemoveAt(int, int):argument:2	int	1	2	src/Gruntz/Grunt.cpp	2		0	79e666568aba	keep	the first element
 call:c:@S@CDirectSoundBuffer@F@ApplyAndPlay#I#I#I#I#:argument:2	call	call CDirectSoundBuffer::ApplyAndPlay(i32, i32, i32, b32):argument:2	i32	0	9	src/Gruntz/Grunt.cpp	5		0	6ced76764344	keep	neutral pan argument of ApplyAndPlay
 call:c:@S@CDirectSoundBuffer@F@ApplyAndPlay#I#I#I#I#:argument:3	call	call CDirectSoundBuffer::ApplyAndPlay(i32, i32, i32, b32):argument:3	i32	0	11	src/Gruntz/Grunt.cpp	6		0	8a4d03a6c2ae	keep	starts at one percent: the volume is set behind it; no frequency offset
-call:c:@S@CDynamic@F@SetSmarts#I#:argument:1	call	call CDynamic::SetSmarts(i32):argument:1	i32	0,2	7	src/Gruntz/Grunt.cpp	4	CARDINAL_EAST=2;PICKUP_BOOMERANG=2;TELEPORTER_SECRET=2	62	b032554193b1	keep	Smarts of a rolling ball; its meaning belongs to RollingBall
+call:c:@S@CDynamic@F@SetSmarts#I#:argument:1	call	call CDynamic::SetSmarts(i32):argument:1	i32	0,2	7	src/Gruntz/Grunt.cpp	4	TELEPORTER_SECRET=2	4	b032554193b1	keep	Smarts of a rolling ball; its meaning belongs to RollingBall
 call:c:@S@CDynamicMgr@F@CreateSprite#I#I#I#I#*1C#I#:argument:1	call	call CDynamicMgr::CreateSprite(i32, i32, i32, i32, const char *, i32):argument:1	i32	0,1	29	src/Gruntz/Grunt.cpp	13		0	22c448783c9f	keep	object id 0: no id of its own
 call:c:@S@CDynamicMgr@F@CreateSprite#I#I#I#I#*1C#I#:argument:3/via:-[1]	call	call CDynamicMgr::CreateSprite(i32, i32, i32, i32, const char *, i32):argument:3 via -[1]	i32	25,32,38	5	src/Gruntz/Grunt.cpp	1		0	06194a9b3729	arithmetic	pixels above the grunt at which its bars stand
 call:c:@S@CGrunt@F@CreatePowerupSprite#I#:argument:1	call	call CGrunt::CreatePowerupSprite(i32):argument:1	i32	1,2,3	3	src/Gruntz/Grunt.cpp	1		0	ce6fa2aea7c1	keep	which powerup sprite: 1 Roidz, 2 Super Speed, 3 Reactive Armor; CGruntPowerupSprite owns the domain
@@ -3028,7 +3028,7 @@ value:c:GruntzMgr.cpp@S@CGruntzMgr@F@UpdateBattlez#@turn/via:&[1]/-[1]	value	val
 call:c:@F@SetRect:argument:2/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:2 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	1e5280078949	keep	an empty bar rectangle, all four edges -1
 call:c:@F@SetRect:argument:4/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:4 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	6b7e3c9040e0	keep	an empty bar rectangle, all four edges -1
 call:c:@F@SetRect:argument:5/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:5 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	6346228418ec	keep	an empty bar rectangle, all four edges -1
-call:c:@F@memset:argument:2	call	call memset(void *, int, size_t):argument:2	int	0,1	156	src/Gruntz/GruntzStatusBar.cpp	55		0	4d553d435040	keep	zero fill
+call:c:@F@memset:argument:2	call	call memset(void *, int, size_t):argument:2	int	0,1	153	src/Gruntz/GruntzStatusBar.cpp	55		0	4d553d435040	keep	zero fill
 call:c:@S@CButeMgr@F@GetDword#*1C#S0_#l#:argument:3	call	call CButeMgr::GetDword(const char *, const char *, DWORD):argument:3	DWORD	1,8,25,50,100,125,200,500,600,1000,1500,2000,+6	99	src/Gruntz/GruntzStatusBar.cpp	11		0	7459bf951a13	keep	defaults of the attributes file, decimal: milliseconds, pixels a step, percentages
 call:c:@S@CButeMgr@F@GetInt#*1C#S0_#I#:argument:3	call	call CButeMgr::GetInt(const char *, const char *, int):argument:3	int	0,1,2,3,4,8,14,16,24,25,28,42,+6	57	src/Gruntz/GruntzStatusBar.cpp	14	LMCT_RED=1	4	0b23ad2c5d10	pending	reopened (was keep; changed: values) defaults of the attributes file, decimal: milliseconds, pixels a step, percentages
 call:c:@S@CDirectDrawSurface@F@FillRect#*$@S@tagRECT#I#:argument:2	call	call CDirectDrawSurface::FillRect(RECT *, i32):argument:2	i32	0	2	src/Gruntz/GruntzStatusBar.cpp	2		0	daca47c965dd	keep	renamed from call CDDSurface::FillRect(RECT *, i32):argument:2. renamed from call CDDSurface::Restore(RECT *, i32):argument:2. flags word of the blit, 0 for none; the parameter is i32 in DDSurface.h
@@ -3210,7 +3210,7 @@ value:c:HazardLogic.cpp@S@CUFO@F@CUFO#*$@S@CDynamic#@i	value	value CUFO::i	i32	0
 value:c:HazardLogic.cpp@S@CUFO@F@CUFO#*$@S@CDynamic#@light	value	value CUFO::light	CSprite *	0	2	src/Gruntz/HazardLogic.cpp	1	NULL=0	2	8f35b060d5bd	pending	
 value:c:HelpState.cpp@S@CHelpState@F@OnRestore#@presented	value	value OnRestore::presented	b32	0,1	4	src/Gruntz/HelpState.cpp	1		0	153a093c3404	keep	b32 result of LoadAndPresentTitlePage, whose unused parameters take 0 and 1
 value:c:HelpState.cpp@S@CHelpState@F@OnUpdate#@i	value	value OnUpdate::i	i32	0	2	src/Gruntz/HelpState.cpp	1		0	b03dfe0a5c95	auto:loop-counter	
-index:c:@S@CPlay@FI@m_warpStonePositions	index	index CPlay::m_warpStonePositions		0,1,2,3	4	src/Gruntz/InGameIcon.cpp	1		0	04fa98b39cd7	keep	renamed from index CPlay::m_anchors. one anchor per warp stone fragment, the icon number less one
+call:c:@S@CPlay@F@SetWarpStonePosition#I#I#I#:argument:1	call	call CPlay::SetWarpStonePosition(i32, i32, i32):argument:1	i32	0,1,2,3	4	src/Gruntz/InGameIcon.cpp	1		0	6e4340e5a46a	pending	
 nodest:InGameIcon.cpp:Idle():trivial-function-literal	nodest	Idle(): trivial-function-literal		0	2	src/Gruntz/InGameIcon.cpp	1		0	bc84473a200b	keep	renamed from UpdateAvailablePickup(): trivial-function-literal. a mask tested against 0
 operand(<):c:InGameIcon.cpp@S@CInGameIcon@F@SetColor#@colorIndex	operand(<)	operand(<) SetColor::colorIndex	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	0bb92aa97e6a	auto:sign-test	
 operand(>):c:@S@CDynamic@FI@m_damage	operand(>)	operand(>) CDynamic::m_damage	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	490a8ae00718	auto:sign-test	
@@ -3460,6 +3460,7 @@ value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@bridge	value	value SetTileSe
 value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@checkpointPyramid	value	value SetTileSet5Colors::checkpointPyramid	u16	48,55	3	src/Gruntz/MiniMap.cpp	1		0	805175907934	keep	red, green and blue of a map colour, named by its local
 value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@checkpointSwitch	value	value SetTileSet5Colors::checkpointSwitch	u16	39,160	3	src/Gruntz/MiniMap.cpp	1		0	38dc7cc367a3	keep	red, green and blue of a map colour, named by its local
 value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@death	value	value SetTileSet5Colors::death	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	28b6af60449c	keep	red, green and blue of a map colour, named by its local
+value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@deathEdge	value	value SetTileSet5Colors::deathEdge	u16	0	3	src/Gruntz/MiniMap.cpp	1		0	77ba094a72fd	pending	
 value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@green	value	value SetTileSet5Colors::green	u16	69,255	3	src/Gruntz/MiniMap.cpp	1		0	f7ca1bfc3de4	keep	red, green and blue of a map colour, named by its local
 value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@ground	value	value SetTileSet5Colors::ground	u16	14,21,60	3	src/Gruntz/MiniMap.cpp	1		0	7260a56fe96f	keep	red, green and blue of a map colour, named by its local
 value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@orange	value	value SetTileSet5Colors::orange	u16	43,146,255	3	src/Gruntz/MiniMap.cpp	1		0	04a66853a3eb	keep	red, green and blue of a map colour, named by its local
@@ -4106,7 +4107,7 @@ call:c:@S@DoubleVector2@F@Init#d#d#:argument:2/via:/[1]	call	call DoubleVector2:
 index:c:@S@CProjectile@FI@m_animations	index	index CProjectile::m_animations		0,1,2,3,4	12	src/Gruntz/Projectile.cpp	1		2	7ee10f5ffb67	pending	reopened (was keep; changed: sites) flight animations 1 to 5 of the attributes key, by height; IMPACT and FALL have names
 nodest:Projectile.cpp:Idle():trivial-function-literal	nodest	Idle(): trivial-function-literal		0	2	src/Gruntz/Projectile.cpp	1		0	100c02942a99	keep	renamed from UpdateCountdown(): trivial-function-literal. new key; a mask tested against 0
 nodest:Projectile.cpp:Move():trivial-function-literal	nodest	Move(): trivial-function-literal		0	3	src/Gruntz/Projectile.cpp	1		0	dc1e3331cc3e	keep	a mask tested against 0
-operand(>):c:Projectile.cpp@S@CTimeBomb@F@CTimeBomb#*$@S@CDynamic#@fuseMs	operand(>)	operand(>) CTimeBomb::fuseMs	i32	0	1	src/Gruntz/Projectile.cpp	1		0	394eadd39c4d	auto:sign-test	
+operand(>):c:@S@CDynamic@F@GetDamage#1	operand(>)	operand(>) CDynamic::GetDamage()	i32	0	1	src/Gruntz/Projectile.cpp	1		0	6780a2f967e9	auto:sign-test	
 return:c:@S@CProjectile@F@Idle#	return	return CProjectile::Idle()	i32	0	1	src/Gruntz/Projectile.cpp	1		0	cfcdf5fcf95c	keep	renamed from return CProjectile::AdvanceAnimationAndDeleteWhenComplete(). act callback: the result is always 0 and DispatchRegisteredAct does not read it
 return:c:@S@CTimeBomb@F@Idle#	return	return CTimeBomb::Idle()	i32	0	2	src/Gruntz/Projectile.cpp	1		0	bb99c65adfa1	keep	renamed from return CTimeBomb::UpdateCountdown(). act callback: the result is always 0 and DispatchRegisteredAct does not read it
 value:c:@S@CDynamic@FI@m_smarts/via:UNARY_OPERATOR	value	value CDynamic::m_smarts via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Projectile.cpp	1		0	b2c3292627c2	keep	-1: nobody fired this bomb, UpdateCountdown passes it to SpawnExplosion as the killer
@@ -5094,7 +5095,7 @@ value:c:@F@strlen	value	value strlen(const char *)	size_t	0	13	src/Wap/Dynamic.c
 value:c:@S@CDynamic@FI@m_carrierId	value	value CDynamic::m_carrierId	i32	0	2	src/Wap/Dynamic.cpp	1		0	4acd5523f0f5	keep	0 = no carrier: object ids start at 1 (g_wwdObjIdCounter); the literal is the sentinel in PrepareSave, SerializeDispatch and ResolveLinkedObject
 value:c:@S@CDynamic@FI@m_damage	value	value CDynamic::m_damage	i32	0	1	src/Wap/Dynamic.cpp	1		0	a25fd64fcf77	keep	zero initial value of an object property in CDynamic::Setup
 value:c:@S@CDynamic@FI@m_faceDirection	value	value CDynamic::m_faceDirection	i32	0	1	src/Wap/Dynamic.cpp	1		0	0ebc794b43cb	keep	zero initial value of an object property in CDynamic::Setup
-value:c:@S@CDynamic@FI@m_health	value	value CDynamic::m_health	i32	0	1	src/Wap/Dynamic.cpp	1		0	6e795e2e2e11	keep	zero initial value of an object property in CDynamic::Setup
+value:c:@S@CDynamic@FI@m_health	value	value CDynamic::m_health	i32	0	1	src/Wap/Dynamic.cpp	1		4	6e795e2e2e11	keep	zero initial value of an object property in CDynamic::Setup
 value:c:@S@CDynamic@FI@m_moveResX	value	value CDynamic::m_moveResX	i32	10	1	src/Wap/Dynamic.cpp	1		0	3a27102d95ad	keep	renamed from value CDynamic::m_strideX. default move resolution of 10 pixels (editor label xMoveRes); proposal rename m_strideX to m_moveResX
 value:c:@S@CDynamic@FI@m_moveResY	value	value CDynamic::m_moveResY	i32	10	1	src/Wap/Dynamic.cpp	1		0	a14dd6f67b0c	keep	renamed from value CDynamic::m_strideY. default move resolution of 10 pixels (editor label yMoveRes); proposal rename m_strideY to m_moveResY
 value:c:@S@CDynamic@FI@m_points	value	value CDynamic::m_points	i32	0	1	src/Wap/Dynamic.cpp	1		0	9ebb963f12a9	keep	zero initial value of an object property in CDynamic::Setup
@@ -5102,7 +5103,7 @@ value:c:@S@CDynamic@FI@m_powerup	value	value CDynamic::m_powerup	i32	0	1	src/Wap
 value:c:@S@CDynamic@FI@m_reserved180	value	value CDynamic::m_reserved180	i32	0	1	src/Wap/Dynamic.cpp	1		0	6e803f58ff47	keep	zero initial value of an object property in CDynamic::Setup
 value:c:@S@CDynamic@FI@m_reservede0	value	value CDynamic::m_reservede0	i32	0	1	src/Wap/Dynamic.cpp	1		0	61311e6b7a3d	keep	zero initial value of an object property in CDynamic::Setup
 value:c:@S@CDynamic@FI@m_score	value	value CDynamic::m_score	i32	0	1	src/Wap/Dynamic.cpp	1		0	75f2e29fc804	named	SPOTLIGHT_OF_UFO in this lane
-value:c:@S@CDynamic@FI@m_smarts	value	value CDynamic::m_smarts	i32	0	1	src/Wap/Dynamic.cpp	1		0	af6698a4452f	keep	zero initial value of an object property in CDynamic::Setup
+value:c:@S@CDynamic@FI@m_smarts	value	value CDynamic::m_smarts	i32	0	1	src/Wap/Dynamic.cpp	1		58	af6698a4452f	keep	zero initial value of an object property in CDynamic::Setup
 value:c:@S@CDynamic@FI@m_speedX	value	value CDynamic::m_speedX	i32	0	1	src/Wap/Dynamic.cpp	1		0	b2a4f2d1cfd4	keep	zero initial value of an object property in CDynamic::Setup
 value:c:@S@CDynamic@FI@m_speedY	value	value CDynamic::m_speedY	i32	0	1	src/Wap/Dynamic.cpp	1		0	711fda845ee2	keep	zero initial value of an object property in CDynamic::Setup
 value:c:@S@CLogic@F@Archive#*$@S@CArchiver#I#i#L#	value	value CLogic::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Wap/Dynamic.cpp	1		0	8db26637199f	keep	renamed from value CLogic::SerializeDispatch(CArchiver *, SerialMode, LogicTypeId, CDynamic *). result of the call compared with 0 at its call sites in this file; boolean result, left as written
