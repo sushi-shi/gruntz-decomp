@@ -24,17 +24,18 @@ GZ_ENUM_CONST_BEGIN(NetProviderExcludeFlags)
     NETPROVIDER_EXCLUDE_IPX = 0x2
 GZ_ENUM_CONST_END(NetProviderExcludeFlags)
 
-struct CNetProviderNode : public CObject {
+class CNetService : public CObject {
+public:
     GUID* m_providerGuid;
     CString m_providerName;
     POSITION m_listPosition;
 
-    CNetProviderNode() {
+    CNetService() {
         m_providerGuid = NULL;
         m_listPosition = NULL;
     }
     RVA(0x00179340, 0x48)
-    virtual ~CNetProviderNode() OVERRIDE {
+    virtual ~CNetService() OVERRIDE {
         m_providerGuid = NULL;
         m_listPosition = NULL;
     }
@@ -131,16 +132,16 @@ public:
     }
     virtual ~CNetMgr() OVERRIDE;
 
-    b32 Init(CNetProviderNode* provider, GUID appGuid);
+    b32 Init(CNetService* provider, GUID appGuid);
     b32 Init(IDirectPlayLobby* lobby, GUID appGuid);
     void Term();
 
     HRESULT EnumServiceProviders(b32 listAll);
-    CNetProviderNode* AddProvider(GUID* providerGuid, const char* providerName);
+    CNetService* AddProvider(GUID* providerGuid, const char* providerName);
     void ClearProviders();
     void FillProviderList(HWND hList, i32 excludedProviderKinds);
-    CNetProviderNode* SelectCurrentProvider(HWND hList);
-    CNetProviderNode* FindProvider(i32 providerKind);
+    CNetService* SelectCurrentProvider(HWND hList);
+    CNetService* FindProvider(i32 providerKind);
 
     HRESULT EnumSessions(DWORD timeoutMs, DWORD flags);
     CSession* AddSession(LPCDPSESSIONDESC2 sessionDesc);
@@ -202,16 +203,15 @@ public:
         m_selectedSession = session;
     }
 
-    CNetProviderNode* GetFirstProvider() {
+    CNetService* GetFirstProvider() {
         m_providerCursor = m_providers.GetHeadPosition();
         return m_providerCursor != NULL
-                   ? static_cast<CNetProviderNode*>(m_providers.GetNext(m_providerCursor))
+                   ? static_cast<CNetService*>(m_providers.GetNext(m_providerCursor))
                    : NULL;
     }
-    CNetProviderNode* GetNextProvider() {
+    CNetService* GetNextProvider() {
         if (m_providerCursor != NULL) {
-            CNetProviderNode* next =
-                static_cast<CNetProviderNode*>(m_providers.GetAt(m_providerCursor));
+            CNetService* next = static_cast<CNetService*>(m_providers.GetAt(m_providerCursor));
             m_providers.GetNext(m_providerCursor);
             return next;
         }
@@ -270,7 +270,7 @@ public:
     CObList m_sessions;
     CObList m_players;
 
-    CNetProviderNode* m_selectedProvider;
+    CNetService* m_selectedProvider;
     CSession* m_selectedSession;
     CPlayer* m_selectedPlayer;
 

@@ -6,14 +6,14 @@ These four expressions cross Win32 or DirectPlay boundaries. They do not reinter
 
 | Site | Current expression | Actual conversion | Storage owner |
 | --- | --- | --- | --- |
-| [PopulateProviderList](../../../src/NetMgr/NetMgr.cpp#L256) | `reinterpret_cast<LPARAM>(provider)` | `CNetProviderNode*` → SDK `LPARAM` (`LONG` on this target) | A node allocated by `AddProvider`, owned by `m_providers`; the list box holds a non-owning cookie. |
-| [ReadProviderSelection](../../../src/NetMgr/NetMgr.cpp#L289) | `reinterpret_cast<CNetProviderNode*>(itemData)` | `i32` → `CNetProviderNode*` | Recovers that cookie after `ListBox_GetItemData`; no new object is constructed. |
+| [PopulateProviderList](../../../src/NetMgr/NetMgr.cpp#L256) | `reinterpret_cast<LPARAM>(provider)` | `CNetService*` → SDK `LPARAM` (`LONG` on this target) | A node allocated by `AddProvider`, owned by `m_providers`; the list box holds a non-owning cookie. |
+| [ReadProviderSelection](../../../src/NetMgr/NetMgr.cpp#L289) | `reinterpret_cast<CNetService*>(itemData)` | `i32` → `CNetService*` | Recovers that cookie after `ListBox_GetItemData`; no new object is constructed. |
 | [ReadSessionSelection](../../../src/NetMgr/NetMgr.cpp#L434) | `reinterpret_cast<CNetSessionListNode*>(itemData)` | `i32` → `CNetSessionListNode*` | Recovers a node owned by `m_sessionListings`. |
 | [CreateSession](../../../src/NetMgr/NetMgr.cpp#L497) | `reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes)` | `u8*` (`unsigned char*`) → SDK `DPSESSIONDESC2*` | Temporary `new u8[descriptionSize]` buffer, filled by DirectPlay; copied before `delete[]`. |
 
 ## List-box cookies
 
-The actual build SDK's `msvc/include/WINDEF.H` defines `LPARAM` and `LRESULT` as `LONG`. Its `WINDOWSX.H` lines 1057–1058 implement the `LB_GETITEMDATA`/`LB_SETITEMDATA` message macros. These APIs store an application value; they do not construct or own a `CNetProviderNode`.
+The actual build SDK's `msvc/include/WINDEF.H` defines `LPARAM` and `LRESULT` as `LONG`. Its `WINDOWSX.H` lines 1057–1058 implement the `LB_GETITEMDATA`/`LB_SETITEMDATA` message macros. These APIs store an application value; they do not construct or own a `CNetService`.
 
 [AddProvider and ClearProviders](../../../src/NetMgr/NetMgr.cpp#L202) allocate/delete provider nodes. [AddSessionListing and ClearSessionListings](../../../src/NetMgr/NetMgr.cpp#L344) do the same for session nodes. [PopulateSessionList](../../../src/NetMgr/NetMgr.cpp#L380) stores session node addresses through a `MsgParam` union; that is the corresponding producer even though it is not a spelled `reinterpret_cast`. It is marked as having no retail caller. These address cookies must not outlive their manager-owned nodes.
 

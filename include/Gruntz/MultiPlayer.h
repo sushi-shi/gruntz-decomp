@@ -41,7 +41,7 @@ public:
         ClearAdvance(AckAdvance());
     }
 
-    b32 ProcessPacket(i32 playerId, u8* packet, i32 packetSize);
+    b32 ProcessMsg(unsigned long playerId, u8* packet, unsigned long packetSize);
     inline void QueueNetFrame(NetFrame* frame, u8 commandCount, u8* cursor, i32 remaining);
     void SetNetFrameReady(i32 netFrame);
     void SetNetFrameAck(i32 netFrame);

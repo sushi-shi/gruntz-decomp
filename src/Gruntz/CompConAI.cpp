@@ -3219,7 +3219,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
 
 // @early-stop
 RVA(0x00030f20, 0x16d)
-Coord CCompConAI::PickAttackWaypoint(CGrunt* unit, i32 targetPlayerIndex) {
+Coord CCompConAI::GetRandomWaypoint(CGrunt* unit, i32 targetPlayerIndex) {
     Coord result;
     if (targetPlayerIndex < 0 || targetPlayerIndex >= PLAYER_SLOT_COUNT) {
         CDynamic* object = unit->GetSpriteObject();

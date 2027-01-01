@@ -383,7 +383,7 @@ public:
     b32 CreatePowerupSprite(i32 powerupId);
     b32 ShowSelectedSprite();
 
-    void ReadConfigFromButeMgr();
+    void SetAttributes();
     b32 SetMovingDeath();
     void SetAnis(b32 toyMode, b32 mobileToy);
 
@@ -712,7 +712,7 @@ public:
     CGrunt(CDynamic* owner);
 
     void SetImages(b32 toyMode, b32 mobileToy);
-    void ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue);
+    i32 SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue);
 
     void FinishCombat() {
         if (m_inCombat != false && m_attackQueued == false) {
@@ -720,7 +720,7 @@ public:
             m_attackWindupActive = false;
             m_attackQueued = false;
             m_inCombat = false;
-            ResetIdleAnimation(true, false, false);
+            SetIdle(true, false, false);
         }
     }
 
@@ -753,7 +753,7 @@ public:
     }
 
     void ResetArrivalReroll() {
-        ResetIdleAnimation(true, true, false);
+        SetIdle(true, true, false);
         m_arrivalRerollTiming.Clear();
         m_arrivalRerollTiming.Start(GetRandom(29999) + 30000);
     }
@@ -762,7 +762,7 @@ public:
     i32 SetEnter(i32 mode);
     i32 Enter();
 
-    void SetEntrancePos(b32 clearArrivalState, b32 recycleRoute);
+    void StopGrunt(b32 clearArrivalState, b32 recycleRoute);
 
     void EnsureVehicleLoopSound(const char* key);
     i32 UsingScroll();
@@ -779,14 +779,14 @@ public:
 
     void EnsurePowerupLoopSound(const char* key);
 
-    b32 CanShowStamina();
+    b32 CanUseItem();
     Coord* EntranceTileOffset(Coord* out);
     void CalcSpeed(double dt);
     i32 SetAttackIdle();
     i32 Attack2();
 
-    void FaceTowardPixel(i32 x, i32 y);
-    void SetFacing(i32 unused, CDirection facing);
+    void TurnToFace(i32 x, i32 y);
+    void SetDirection(i32 unused, CDirection facing);
     void PlaySelectionVoice(b32 isOwnedByLocalPlayer);
     b32 UpdatePostGuard();
     i32 UsingBomb();

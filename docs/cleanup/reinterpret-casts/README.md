@@ -104,7 +104,7 @@ contract and provenance. Source line numbers can move.
 | [src/Gruntz/SaveMgr.cpp:144](../../../src/Gruntz/SaveMgr.cpp#L144) | `reinterpret_cast<u8*>(GetSlot(i))` | [save-bytes](save-bytes.md) |
 | [src/Gruntz/SaveMgr.cpp:158](../../../src/Gruntz/SaveMgr.cpp#L158) | `reinterpret_cast<u8*>(GetSlot(i))` | [save-bytes](save-bytes.md) |
 | [src/NetMgr/NetMgr.cpp:256](../../../src/NetMgr/NetMgr.cpp#L256) | `reinterpret_cast<LPARAM>(provider)` | [net-records](net-records.md) |
-| [src/NetMgr/NetMgr.cpp:289](../../../src/NetMgr/NetMgr.cpp#L289) | `reinterpret_cast<CNetProviderNode*>(itemData)` | [net-records](net-records.md) |
+| [src/NetMgr/NetMgr.cpp:289](../../../src/NetMgr/NetMgr.cpp#L289) | `reinterpret_cast<CNetService*>(itemData)` | [net-records](net-records.md) |
 | [src/NetMgr/NetMgr.cpp:434](../../../src/NetMgr/NetMgr.cpp#L434) | `reinterpret_cast<CNetSessionListNode*>(itemData)` | [net-records](net-records.md) |
 | [src/NetMgr/NetMgr.cpp:497](../../../src/NetMgr/NetMgr.cpp#L497) | `reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes)` | [net-records](net-records.md) |
 | [src/Wap/Dynamic.cpp:461](../../../src/Wap/Dynamic.cpp#L461) | `reinterpret_cast<void*>(node)` | [typed-maps](typed-maps.md) |

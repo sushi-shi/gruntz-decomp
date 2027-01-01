@@ -68,10 +68,6 @@ and a pair. The rows are in the verdict list.
 | `ConsiderArrival(int)` | `void SnapGrunt(int)` | 0.47% | 14 | calls `SnapBack`, else `SnapForward` |
 | `IsWithinReach(int, int)` | `int IsPtInToolAA(int, int)` | 0.52% | 440 | the pair; `ToolAA` is the attributes key of its rectangle |
 | `IsInToyUseRange(int, int)` | `int IsPtInToyAA(int, int)` | 1.34% | 55 | the pair |
-| `SetEntrancePos(int, int)` | `void StopGrunt(int, int)` | 0.50% | 20 | likely |
-| `CanShowStamina()` | `int CanUseItem()` | 0.10% | 105 | its meaning, likely |
-| `ReadConfigFromButeMgr()` | `void SetAttributes()` | 0.67% | 61 | lead |
-| `FaceTowardPixel(int, int)` | `void TurnToFace(int, int)` | 0.15% | 21 | lead |
 
 Applied here, because only the grunt's own files use them: `CalcSpeed(double)`
 (0.5%, 17 tries) for `ComputeFacing`, and `RestartLoopingSounds()` for

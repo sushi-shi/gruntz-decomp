@@ -666,7 +666,7 @@ void CGrunt::StepBehavior(char*) {
                     }
                 }
                 m_object->StopFlashing();
-                ReadConfigFromButeMgr();
+                SetAttributes();
                 PickupType activePickup = m_activePickupType;
                 b32 toyMode = activePickup >= PICKUP_TOYZ_FIRST;
                 b32 mobileToy = false;
@@ -950,7 +950,7 @@ void CGrunt::Move() {
 
                 if (result == 0 || result == 1) {
                     if (result == 1) {
-                        SetEntrancePos(true, true);
+                        StopGrunt(true, true);
                         return;
                     }
                     m_arrivalAction = ARRIVAL_ACTION_NONE;
@@ -976,7 +976,7 @@ void CGrunt::Move() {
         Coord entrance = EntrancePx();
         if (m_lastTilePx.m_x == entrance.m_x && m_lastTilePx.m_y == entrance.m_y) {
             m_arrivalAction = ARRIVAL_ACTION_NONE;
-            ResetIdleAnimation(true, false, false);
+            SetIdle(true, false, false);
             return;
         }
         if (StepGruntMovement() == 0) {
@@ -1225,8 +1225,7 @@ i32 CGrunt::Death() {
     }
     if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_COMPLETE) {
         if (m_activePickupType == PICKUP_BOMB && m_deathType != DEATH_MELT) {
-            m_triggerMgr
-                ->ApplyExplosion(m_object->m_screenX, m_object->m_screenY, 1, m_playerIndex);
+            m_triggerMgr->ExplodeBomb(m_object->m_screenX, m_object->m_screenY, 1, m_playerIndex);
         } else {
             m_triggerMgr->AddGruntPuddle(
                 m_object->m_screenX,
@@ -1301,7 +1300,7 @@ i32 CGrunt::SetAttackIdle() {
 RVA(0x000617c0, 0x127)
 i32 CGrunt::AttackIdle() {
     if (m_inCombat == false) {
-        ResetIdleAnimation(true, false, false);
+        SetIdle(true, false, false);
         return 0;
     }
 
@@ -1538,7 +1537,7 @@ i32 CGrunt::Attack() {
         SetAttackIdle();
         return 0;
     }
-    ResetIdleAnimation(true, false, false);
+    SetIdle(true, false, false);
     return 0;
 }
 
@@ -1564,7 +1563,7 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
 
         FinishCombat();
         m_busy = true;
-        SetEntrancePos(true, true);
+        StopGrunt(true, true);
 
         RecycleCoords();
 
@@ -1685,7 +1684,7 @@ i32 CGrunt::UsingToy() {
             m_lastTilePx.m_y >> TILE_SHIFT_PX
         );
         if (flags & IDX(CELL_FLAG_ARROW)) {
-            SetEntrancePos(true, true);
+            StopGrunt(true, true);
             m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
             return 0;
         }
@@ -1762,7 +1761,7 @@ b32 CGrunt::RectSegProbe(RECT* rect, POINT* start, POINT* end) {
 
 // @early-stop
 RVA(0x00062e10, 0x4a0)
-void CGrunt::ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
+i32 CGrunt::SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
     m_idleVariantActive = false;
 
     b32 animationChanged = false;
@@ -1816,7 +1815,7 @@ void CGrunt::ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 pla
     SET_ANIMATION_ACT("A");
 
     if (animationChanged == false && refreshFrame == false) {
-        return;
+        return 0;
     }
 
     CDirection cell = m_facing;
@@ -1844,6 +1843,7 @@ void CGrunt::ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 pla
 
         APPLY_FIRST_ANIMATION_FRAME_SPRITE(imageSetName, animation, record)
     }
+    return 0;
 }
 
 RVA(0x000633e0, 0x2f1)
@@ -1882,12 +1882,12 @@ i32 CGrunt::Idle() {
     if (m_wwdObject->GetAnimationCursor().GetAnimation() != AT(m_poseIdle, GRUNT_IDLE1)) {
 
         if (m_wwdObject->GetAnimationCursor().IsComplete()) {
-            ResetIdleAnimation(false, false, false);
+            SetIdle(false, false, false);
         }
         return 0;
     }
     if (m_idleDelayTiming.Expired() && event == ANIM_EVENT_COMPLETE) {
-        ResetIdleAnimation(false, true, true);
+        SetIdle(false, true, true);
     }
     return 0;
 }
@@ -1972,7 +1972,7 @@ i32 CGrunt::MovingToy() {
             m_lastTilePx.m_y >> TILE_SHIFT_PX
         );
         if (flags & IDX(CELL_FLAG_ARROW)) {
-            SetEntrancePos(true, true);
+            StopGrunt(true, true);
             m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         }
         return 0;
@@ -1981,7 +1981,7 @@ i32 CGrunt::MovingToy() {
     if (m_toyTiming.Expired()) {
         if (m_toyBreakStarted == false && IsGruntAtSavedScreenPos(this)) {
             HideToyTimeSprite();
-            SetEntrancePos(true, true);
+            StopGrunt(true, true);
             m_toyBreakStarted = true;
             SetToyBreakPose();
 
@@ -2187,7 +2187,7 @@ i32 CGrunt::Struck() {
         m_lastTilePx.m_y >> TILE_SHIFT_PX
     );
     if (flags & IDX(CELL_FLAG_ARROW)) {
-        SetEntrancePos(true, true);
+        StopGrunt(true, true);
         m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         return 0;
     }
@@ -2196,7 +2196,7 @@ i32 CGrunt::Struck() {
         return 0;
     }
     if (m_activePickupType == PICKUP_WARPSTONE) {
-        ResetIdleAnimation(true, false, false);
+        SetIdle(true, false, false);
         return 0;
     }
     SetAttackIdle();
@@ -2211,7 +2211,7 @@ i32 CGrunt::MovingStruck() {
     }
     m_busy = false;
     SnapForward(true);
-    SetEntrancePos(true, true);
+    StopGrunt(true, true);
 
     m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
     if (m_health <= 0) {
@@ -2255,7 +2255,7 @@ i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
         m_timePerTile = g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100);
         m_busy = true;
         m_bombRunStarting = true;
-        SetEntrancePos(true, true);
+        StopGrunt(true, true);
     } else if (GetActivePickupType() == PICKUP_TOOB) {
         m_busy = true;
         SET_ANIMATION_ACT("N");
@@ -2284,10 +2284,10 @@ i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
 
         SET_ANIMATION_ACT("I");
         m_busy = true;
-        SetEntrancePos(true, true);
+        StopGrunt(true, true);
     } else {
         SET_ANIMATION_ACT("I");
-        SetEntrancePos(true, true);
+        StopGrunt(true, true);
     }
 
     SetAni(AT(m_poseItem, pose), false);
@@ -2334,7 +2334,7 @@ i32 CGrunt::UsingItem() {
     }
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         m_busy = false;
-        ResetIdleAnimation(true, false, false);
+        SetIdle(true, false, false);
     }
     return 0;
 }
@@ -2894,7 +2894,7 @@ i32 CGrunt::SetEnter(i32 mode) {
     }
 
     if (entranceAnimation == NULL) {
-        ResetIdleAnimation(true, false, false);
+        SetIdle(true, false, false);
     } else {
         SetAni(entranceAnimation, false);
         APPLY_FIRST_ANIMATION_FRAME_SPRITE(imageSetName, animation, record)
@@ -2934,7 +2934,7 @@ i32 CGrunt::SetEnter(i32 mode) {
             Select();                                                                              \
         }                                                                                          \
         m_busy = false;                                                                            \
-        ReadConfigFromButeMgr();                                                                   \
+        SetAttributes();                                                                           \
         SetImages(false, false);                                                                   \
         SetAnis(false, false);                                                                     \
     } while (0)
@@ -2969,7 +2969,7 @@ i32 CGrunt::Enter() {
     if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
     }
-    ResetIdleAnimation(true, false, false);
+    SetIdle(true, false, false);
     return 0;
 }
 
@@ -3020,9 +3020,9 @@ i32 CGrunt::StartBombGruntRun() {
     FinishCombat();
     SetBusyAndDeselect();
     SnapForward(true);
-    SetEntrancePos(true, true);
+    StopGrunt(true, true);
     if (GiveItem(PICKUP_BOMB, true, 0, true) == 0) {
-        m_triggerMgr->SpawnExplosion(m_object->m_screenX, m_object->m_screenY, -1, 0);
+        m_triggerMgr->MakeExplosion(m_object->m_screenX, m_object->m_screenY, -1, 0);
         return 0;
     }
     i32 tileX = rand() % 3 - 1;
@@ -3162,7 +3162,7 @@ i32 CGrunt::UsingScroll() {
         m_lastTilePx.m_y >> TILE_SHIFT_PX
     );
     if (flags & IDX(CELL_FLAG_ARROW)) {
-        SetEntrancePos(true, true);
+        StopGrunt(true, true);
         m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         return 0;
     }
@@ -3227,10 +3227,10 @@ i32 CGrunt::Freeze() {
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_freezeUnfrozen != false) {
             m_busy = false;
-            ReadConfigFromButeMgr();
+            SetAttributes();
             SetImages(false, false);
             SetAnis(false, false);
-            ResetIdleAnimation(true, false, false);
+            SetIdle(true, false, false);
             Coord tile = ScreenTile(LastTilePx());
             i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(tile.m_x, tile.m_y);
             if (flags & IDX(CELL_FLAG_ARROW)) {

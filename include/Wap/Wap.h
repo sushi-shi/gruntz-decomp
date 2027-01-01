@@ -130,11 +130,11 @@ public:
 
     b32 SaveSnapshot(
         WorldSerializationCallback callback,
-        char* path,
+        const char* path,
         char* snapshotName,
         LogicTypeId typeId
     );
-    b32 LoadSnapshot(WorldSerializationCallback callback, char* path, LogicTypeId typeId);
+    b32 LoadSnapshot(WorldSerializationCallback callback, const char* path, LogicTypeId typeId);
     b32 LoadSnapshotHeader(
         const char* path,
         CSnapshotHeader* header,

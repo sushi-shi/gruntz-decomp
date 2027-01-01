@@ -755,12 +755,8 @@ i32 CTimeBomb::Idle() {
         } else {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             TBombGridClear(m_object);
-            g_gameReg->GetGruntMgr()->SpawnExplosion(
-                m_object->m_screenX,
-                m_object->m_screenY,
-                m_object->GetSmarts(),
-                1
-            );
+            g_gameReg->GetGruntMgr()
+                ->MakeExplosion(m_object->m_screenX, m_object->m_screenY, m_object->GetSmarts(), 1);
         }
     }
     return 0;

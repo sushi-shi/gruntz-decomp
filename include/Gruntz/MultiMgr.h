@@ -70,7 +70,7 @@ public:
     void CheckDroppedPlayers();
     CMultiPlayer* GetDeadPlayer(unsigned long timeoutMs);
     b32 IsEveryoneAlive(unsigned long timeoutMs);
-    void KeepEveryoneAlive();
+    void SetEveryoneLagTime();
 
     b32 AdvanceFrame();
     b32 IsEveryoneNetFrameReady(i32 netFrame);

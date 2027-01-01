@@ -167,7 +167,7 @@ b32 CMultiStartDlg::InitNetControls() {
     m_latencyList = new CConMgr;
     CMulti* multi = g_multi;
     NetConnectionType connectionType = NETCONN_OTHER;
-    CNetProviderNode* provider = multi->m_netMgr->m_selectedProvider;
+    CNetService* provider = multi->m_netMgr->m_selectedProvider;
     if (multi->m_lobbyLaunch) {
         connectionType = NETCONN_TCPIP;
     } else if (provider) {
@@ -837,7 +837,7 @@ void CMultiStartDlg::BroadcastPlayerSlotChanges() {
 }
 
 RVA(0x000c4120, 0xc2)
-b32 CMultiStartDlg::EnableChatControls() {
+b32 CMultiStartDlg::UpdateGameSettings() {
     CWnd* control = GetDlgItem(IDCANCEL);
     control->EnableWindow(true);
     control = GetDlgItem(IDX(IDC_NETCHAT_SEND));
@@ -1044,13 +1044,13 @@ void CMultiStartDlg::OnUpdate() {
     } else {
         if (g_playerRosterChanged) {
             UpdatePlayers(true);
-            EnableChatControls();
+            UpdateGameSettings();
             UpdateMapControls();
             UpdateNetControls();
             g_playerRosterChanged = false;
         }
         if (g_multi->m_gameSettingsUpdated) {
-            EnableChatControls();
+            UpdateGameSettings();
             UpdateMapControls();
             UpdateNetControls();
             g_multi->m_gameSettingsUpdated = false;
@@ -1215,7 +1215,7 @@ void CMultiStartDlg::CommitReadySelection(i32 slot) {
     if (g_multi->m_isHost) {
         g_multi->SendPlayerTable(NULL);
         UpdatePlayers(true);
-        EnableChatControls();
+        UpdateGameSettings();
         UpdateMapControls();
         UpdateNetControls();
     } else {

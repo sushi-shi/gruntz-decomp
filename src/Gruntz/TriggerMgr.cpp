@@ -188,12 +188,8 @@ CTileTriggerLogic* CTriggerMgr::AddTrigger(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001164a0, 0x116)
-void CTriggerMgr::AddLogicFromRecord(
-    TileCollisionKind tileType,
-    TrigLogicId logicType,
-    CDynamic* object
-) {
-    AddTrigger(
+CTileTriggerLogic* CTriggerMgr::AddTrigger(i32 tileType, i32 logicType, CDynamic* object) {
+    return AddTrigger(
         tileType,
         logicType,
         object->m_speedX,

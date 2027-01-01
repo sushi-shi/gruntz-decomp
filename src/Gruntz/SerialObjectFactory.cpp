@@ -89,7 +89,7 @@ DATA(0x00229930)
 i32 g_saveBuf[0x24];
 
 RVA(0x0000d170, 0x74)
-b32 SaveGame(CGruntzMgr* mgr, char* path) {
+b32 Archive_Save(CGruntzMgr* mgr, const char* path) {
     if (mgr == NULL) {
         return false;
     }
@@ -111,7 +111,7 @@ b32 SaveGame(CGruntzMgr* mgr, char* path) {
 }
 
 RVA(0x0000d210, 0x65)
-b32 RestoreGameFromFile(CGruntzMgr* mgr, char* path) {
+b32 Archive_Load(CGruntzMgr* mgr, const char* path) {
     if (mgr == NULL) {
         return false;
     }

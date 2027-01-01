@@ -201,11 +201,11 @@ b32 CGrunt::UpdateDefender() {
                                         RemoveCoordAt(next);
                                     }
                                 } else {
-                                    SetEntrancePos(1, 1);
+                                    StopGrunt(1, 1);
                                     RecycleCoords();
                                 }
                             } else {
-                                SetEntrancePos(1, 1);
+                                StopGrunt(1, 1);
                                 RecycleCoords();
                             }
                             return true;

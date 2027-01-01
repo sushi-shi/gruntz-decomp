@@ -48,7 +48,7 @@
     m_defenderPx.m_y = m_lastTilePx.m_y;
 
 #define SET_GRUNT_ARRIVAL_TARGET(target)                                                           \
-    SetEntrancePos(1, 1);                                                                          \
+    StopGrunt(1, 1);                                                                               \
     m_arrivalCell.m_x = target->GetPlayerIndex();                                                  \
     m_arrivalCell.m_y = target->GetUnitIndex()
 

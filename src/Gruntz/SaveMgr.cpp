@@ -99,7 +99,7 @@ b32 CSaveMgr::Save(char* savePath, i32 messageId) {
         CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
         g_gameReg->World()->GetDisplayBuffers()->CopyFrontToOverlay();
         state->DrawSaveMessage(messageId);
-        if (!SaveGame(g_gameReg, savePath)) {
+        if (!Archive_Save(g_gameReg, savePath)) {
             return false;
         }
         if (!SaveOverlayBufferShot(
@@ -334,7 +334,7 @@ void CSaveMgr::SetCampaignComplete() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e56d0, 0x16)
-b32 CSaveMgr::SlotFileExistsAt(i32 index) {
+b32 CSaveMgr::ExistSlot(i32 index) {
     return SlotFileExists(GetSlot(index));
 }
 

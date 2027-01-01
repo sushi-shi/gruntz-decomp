@@ -108,7 +108,7 @@ that the units' header classes were in one; that it was `/YX` and not a shared
 | CryptMgr | `cryptmgr`, `blowfish` | `cpp` | - | - | - | - |
 | ButeMgr | `butemgr` | `cpp` | 1 P | P | not its own header P | P |
 | dibmgr | `dibmgr`, `dib`, `dibpal` | `cpp` | 1 P | - | - | P |
-| NetMgr | `netmgr`, `netmgrreporterror`, `netprovidernode`, `session`, `player` | `cpp` | 1 P | I | `/YX` P | P |
+| NetMgr | `netmgr`, `netmgrreporterror`, `netservice`, `session`, `player` | `cpp` | 1 P | I | `/YX` P | P |
 | Font | `font`, `fontrenderer` | `cpp` | 1 P | - | `/YX` or `/Yu` P | P |
 | the coder and the Smacker manager (`SmackMgr`) | `fecmgr`; `smackmgr` | `cpp` | 1 P | - | - | P |
 | the faders (`FaderMgr`) | `fadermgr`, the eight `fader*`, `scattersamples` | `cpp` | 1 P | P | - | P |
@@ -206,7 +206,7 @@ precompiled header:
   precompiled header the order is that of the classes. With the joystick's
   class in front of the mouse's and the destructors inline, all 26 functions
   stand as in retail.
-- **In NetMgr too.** `CNetProviderNode::ProviderName` stands in front of the
+- **In NetMgr too.** `CNetService::ProviderName` stands in front of the
   destructors of its class, as the class declares it. The function that makes a
   node stands in front of the one that asks for its name, so without a
   precompiled header the destructors would come first.

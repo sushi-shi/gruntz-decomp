@@ -144,7 +144,7 @@ public:
 
     virtual b32 SetLevel(i32 level, i32 unused);
 
-    virtual b32 HandleDragMove(i32 keyFlags, i32 x, i32 y);
+    virtual b32 UpdateDrag(i32 keyFlags, i32 x, i32 y);
     virtual void UnloadLevel();
     virtual void ClearLevelState();
     virtual void ModeCleanup();
@@ -191,9 +191,11 @@ public:
     inline void FreeStartMarkers();
     inline void FreePlacedObjectCells(i32 group);
 
-    b32 RestoreCursorSaveUnder();
+protected:
+    b32 RestoreCursorBackground();
 
-    void DrawMessageText(
+public:
+    void DisplayTextMessage(
         i32 messageId,
         i32 fontSelection,
         b32 toFrontPage,
@@ -206,12 +208,12 @@ public:
 
     b32 ShowHelpMessage(i32 messageId);
 
-    void DrawMessageFrame(i32 index, b32 useFront);
+    void DisplayImageMessage(i32 index, b32 useFront);
 
     void DrawSaveMessage(i32 messageId);
     i32 LoadGruntz(CMulti* multiplayerSession);
 
-    b32 StepViewportResize();
+    b32 ChangeView();
     i32 GetMidi();
     inline void UpdateAmbientMusic();
     inline void DrawVisibleWorld();
@@ -226,7 +228,7 @@ public:
     b32 EnlargeView(i32 step);
     b32 DrawDarknessView();
 
-    b32 ResetViewport();
+    b32 RestoreViewport();
 
     void StartCurseMidi();
     void StopCurseMidi();
@@ -243,7 +245,11 @@ public:
         i32 frameDelayMs,
         b32 tintForPlayer
     );
-    b32 AdvanceCursorAnimation(i32 elapsedMs);
+
+protected:
+    b32 UpdateCursor(unsigned long elapsedMs);
+
+public:
     b32 SetCameraPosition(i32 worldX, i32 worldY);
 
     b32 OnStatusBarMove(i32 dock, i32 unused);
@@ -252,7 +258,7 @@ public:
     b32 AddObjects();
 
     b32 UpdateProgressBar(b32 final);
-    b32 DiscardQueuedInput();
+    b32 RemoveInputMessages();
 
 protected:
     i32 LoadLevelAnis(i32 force);
@@ -265,7 +271,7 @@ public:
     b32 ForwardReady();
     void ResetRightClickState();
 
-    b32 PrepareReturnToMenu();
+    b32 DoGameOver();
 
     b32 SelectCursor(i32 cursorId);
 
@@ -311,7 +317,7 @@ public:
     b32 EnterMode(GameStateId previousState);
     b32 StartLevelPlay();
 
-    b32 FindStartPointAt(i32 x, i32 y, i32* outX, i32* outY);
+    b32 CanCreateGrunt(i32 x, i32 y, i32* outX, i32* outY);
 
     b32 AddEnemyGruntz();
 
@@ -430,7 +436,10 @@ public:
     i32 m_focusPlayerIndex;
     MidiSequence* m_savedMusicSequence;
 
-    b32 SaveUnderAndDrawCursor(CVirtPage* page);
+protected:
+    b32 DrawCursor(CVirtPage* page);
+
+public:
     b32 SetCursor(i32 cursorId, b32 targetValid);
     b32 LoadScrollSpeedOptions();
     i32 LoadGrunt(i32 gruntType, i32 loadAssets, i32 showLoadingText, CMulti* multiplayerSession);

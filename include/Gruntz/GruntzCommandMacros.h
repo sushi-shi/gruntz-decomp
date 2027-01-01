@@ -21,7 +21,7 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
         }                                                                                          \
         play->SelectCursor(IDX(item));                                                             \
         World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");                                    \
-        AppendChatMessage(message);                                                                \
+        AddChatText(message);                                                                      \
         return true;                                                                               \
     }
 
@@ -49,7 +49,7 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
             return false;                                                                          \
         }                                                                                          \
         World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");                                    \
-        AppendChatMessage(message);                                                                \
+        AddChatText(message);                                                                      \
         return true;                                                                               \
     }
 
@@ -70,7 +70,7 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
             return false;                                                                          \
         }                                                                                          \
         World()->SoundRegistry()->PlaySound("GAME_MAJORCHEAT");                                    \
-        AppendChatMessage(message);                                                                \
+        AddChatText(message);                                                                      \
         return true;                                                                               \
     }
 

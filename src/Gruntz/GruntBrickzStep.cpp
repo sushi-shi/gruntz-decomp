@@ -154,7 +154,7 @@ b32 CGrunt::UpdateBrickz() {
                         TileCenterPixel(bestTile.m_x),
                         TileCenterPixel(bestTile.m_y)
                     );
-                    SetEntrancePos(1, 1);
+                    StopGrunt(1, 1);
                 } else {
                     MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetArrivalFlags(), 1, 0);
                 }
@@ -174,7 +174,7 @@ b32 CGrunt::UpdateBrickz() {
         || cell.m_typeCode == TILEKIND_GAUNTLET_BRICK_B) {
         m_triggerMgr
             ->UseTool(m_playerIndex, m_unitIndex, TileCenterPixel(col), TileCenterPixel(row));
-        SetEntrancePos(1, 1);
+        StopGrunt(1, 1);
         ResetDwell();
     }
     return true;

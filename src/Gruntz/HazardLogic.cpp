@@ -606,7 +606,7 @@ void CSpotLight::BuildStateMap() {
     CSpotLight::m_stateMap[id] = static_cast<CActHandler>(&CSpotLight::Idle);
 
     ACT_NAME_ID(id2, "B")
-    CSpotLight::m_stateMap[id2] = static_cast<CActHandler>(&CSpotLight::UpdateHolding);
+    CSpotLight::m_stateMap[id2] = static_cast<CActHandler>(&CSpotLight::Stop);
 }
 
 RVA(0x000b1af0, 0x318)
@@ -667,7 +667,7 @@ i32 CSpotLight::Idle() {
 }
 
 RVA(0x000b1ee0, 0x11d)
-i32 CSpotLight::UpdateHolding() {
+i32 CSpotLight::Stop() {
     if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {
         double c = cos(m_orbitAngle);
         double s = sin(m_orbitAngle);

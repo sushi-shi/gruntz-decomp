@@ -180,7 +180,7 @@ b32 CGrunt::UpdateGooberz() {
                     TileCenterPixel(bestTile.m_x),
                     TileCenterPixel(bestTile.m_y)
                 );
-                SetEntrancePos(1, 1);
+                StopGrunt(1, 1);
             } else {
                 MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetArrivalFlags(), 1, 0);
             }
@@ -197,7 +197,7 @@ b32 CGrunt::UpdateGooberz() {
             TileCenterPixel(step->m_x),
             TileCenterPixel(step->m_y)
         );
-        SetEntrancePos(1, 1);
+        StopGrunt(1, 1);
     }
     ResetDwell();
     return true;

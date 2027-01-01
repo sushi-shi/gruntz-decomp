@@ -96,7 +96,7 @@ public:
         unsigned long dutyOffSpan
     );
 
-    void AddLogicFromRecord(TileCollisionKind tileType, TrigLogicId logicType, CDynamic* object);
+    CTileTriggerLogic* AddTrigger(i32 tileType, i32 logicType, CDynamic* object);
 
     CBrickzLogic*
     AddBrickz(i32 brickTile, i32 tileX, i32 tileY, i32 cellKey, RECT revealedToPlayer);

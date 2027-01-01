@@ -96,7 +96,7 @@ CMultiPlayer::QueueNetFrame(NetFrame* frame, u8 commandCount, u8* cursor, i32 re
 }
 
 RVA(0x000c0c70, 0x20f)
-b32 CMultiPlayer::ProcessPacket(i32 playerId, u8* packet, i32 packetSize) {
+b32 CMultiPlayer::ProcessMsg(unsigned long playerId, u8* packet, unsigned long packetSize) {
     if (packet == NULL) {
         return false;
     }

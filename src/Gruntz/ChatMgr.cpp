@@ -186,10 +186,10 @@ void CChatMgr::RemoveAll() {
 RVA_COMPGEN(0x00021c40, 0x8, ??1GameTextMessage@@QAE@XZ)
 
 RVA(0x00021c60, 0xde)
-b32 CChatMgr::AddMessage(
+b32 CChatMgr::AddString(
     const char* messageText,
-    GZ_ENUM_PARAM(GameTextFlags, i32) flags,
-    i32 colorTint
+    GZ_ENUM_PARAM(GameTextFlags, unsigned long) flags,
+    u32 colorTint
 ) {
     if (!messageText) {
         return false;
@@ -456,7 +456,7 @@ b32 CChatMgr::DrawString(const char* text, HDC hdc, RECT* rect, UINT format) {
 // @early-stop
 RVA(0x00022810, 0x22a)
 b32 CChatMgr::DrawCenteredString(
-    const CString* sourceText,
+    CString* sourceText,
     HDC hdc,
     RECT* bounds,
     b32 useMessageFont,

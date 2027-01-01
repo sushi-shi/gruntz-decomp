@@ -210,7 +210,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     g_netMgr = m_netMgr;
 
     m_mgr->m_modalBusy = true;
-    if (m_mgr->InitializeLobbyConnectionSettings()) {
+    if (m_mgr->IsLobbyLaunch()) {
         if (!SetupLobbyConnection()) {
             m_mgr->m_modalBusy = false;
             Term();
@@ -256,7 +256,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
         m_mgr->m_isBuiltInMultiplayerLevel = true;
         m_mgr->m_strWorldFile = GetLevelName();
     }
-    if (m_mgr->GetWorldFileName().IsEmpty()) {
+    if (m_mgr->GetExternalWorld().IsEmpty()) {
         return false;
     }
 
@@ -352,7 +352,7 @@ b32 CMulti::OnEnter(i32 previousState) {
     if (CPlay::OnEnter(previousState) == GAMESTATE_NONE) {
         return false;
     }
-    m_mgr->RefreshGameClock();
+    m_mgr->ResetGameTime();
     g_frameTime = m_savedGameTimeMs;
     ResetFrameTiming();
     if (m_gameStarted) {
@@ -366,7 +366,7 @@ b32 CMulti::OnExit(i32 nextState) {
     m_mgr->GetVoiceMgr()->StopAll();
     m_savedGameTimeMs = static_cast<i32>(g_frameTime);
     if (m_returningToMenu) {
-        PrepareReturnToMenu();
+        DoGameOver();
     }
     if (nextState != GAMESTATE_HELP) {
         RECT r;
@@ -379,7 +379,7 @@ b32 CMulti::OnExit(i32 nextState) {
         r.left = 0;
         r.top = 0;
         DrawTextToOverlaySurface(m_world, &s, &r, 120, 1, 255, 255, 0, 1);
-        FadeSineToBuffer(80, 1000, 0, true);
+        DissolveFadeIn(80, 1000, 0, true);
         if (m_mgr && m_mgr->GetGruntMgr()) {
             m_mgr->GetGruntMgr()->RemoveAllGruntz(PLAYER_SLOT_ALL);
         }
@@ -465,7 +465,7 @@ b32 CMulti::RestartLevel(i32 level) {
 RVA(0x000b6890, 0x21b)
 b32 CMulti::OnUpdate() {
     m_drewThisFrame = false;
-    HandleDragMove(0, m_cursorX, m_cursorY);
+    UpdateDrag(0, m_cursorX, m_cursorY);
     i32 previousFrameTimeMs = m_lastFrameTimeMs;
     m_lastFrameTimeMs = timeGetTime();
     m_frameDeltaMs = m_lastFrameTimeMs - previousFrameTimeMs;
@@ -520,7 +520,7 @@ b32 CMulti::OnUpdate() {
                 SendToOthers(NETMSG_OUT_OF_SYNC_REPORT, DPSEND_GUARANTEED);
             }
         }
-        AdvanceGameFrame();
+        UpdateGameFrame();
         m_sendCountdownMs = 0;
         return true;
     }
@@ -537,7 +537,7 @@ b32 CMulti::OnUpdate() {
 }
 
 RVA(0x000b6b40, 0x29e)
-b32 CMulti::AdvanceGameFrame() {
+b32 CMulti::UpdateGameFrame() {
     b32 ready = FrameSyncWait();
     if (m_roundComplete == false && m_mgr->GetFrameGate() && ready == false) {
         DrawGameFrame();
@@ -595,20 +595,20 @@ b32 CMulti::AdvanceGameFrame() {
 RVA(0x000b6e90, 0x34d)
 void CMulti::DrawGameFrame() {
     if (m_roundComplete == false && m_mgr->GetFrameGate()) {
-        RestoreCursorSaveUnder();
+        RestoreCursorBackground();
         DrawVisibleWorld();
         m_statusBar->Draw();
         CVirtPage* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
         if (backBuffer == NULL) {
             return;
         }
-        AdvanceCursorAnimation(g_frameDelta);
-        SaveUnderAndDrawCursor(backBuffer);
+        UpdateCursor(g_frameDelta);
+        DrawCursor(backBuffer);
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
         return;
     }
-    RestoreCursorSaveUnder();
-    StepViewportResize();
+    RestoreCursorBackground();
+    ChangeView();
     if (m_tinyViewportCurseActive) {
         m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface()->Fill(0);
         m_statusBar->Redraw();
@@ -652,8 +652,8 @@ void CMulti::DrawGameFrame() {
     m_chatBox->Draw(backBuffer);
     DrawDebugStats();
     m_mgr->m_triggerMgr->DrawActionOptions();
-    AdvanceCursorAnimation(g_frameDelta);
-    SaveUnderAndDrawCursor(backBuffer);
+    UpdateCursor(g_frameDelta);
+    DrawCursor(backBuffer);
     if (m_selectionDragActive) {
         backBuffer->DrawBox(&m_selectionRect, 0xff);
     }
@@ -690,7 +690,7 @@ b32 CMulti::SetupLobbyConnection() {
     CString title;
     title.Format("TITLE%d", titleNumber);
 
-    if (!LoadAndPresentTitlePage(title, 0, 0, 1, 0)) {
+    if (!LoadAndDisplayScreen(title, 0, 0, 1, 0)) {
         m_stateResources = savedResources;
         return false;
     }
@@ -751,9 +751,9 @@ b32 CMulti::SetupNetworkConnection() {
     if (!m_netMgr) {
         return false;
     }
-    LoadAndPresentTitlePage("BACKGND", 0, 0, 1, 0);
+    LoadAndDisplayScreen("BACKGND", 0, 0, 1, 0);
     m_world->GetDisplayBuffers()->CopyFrontToBackBuffers();
-    CNetProviderNode* provider = SelectNetworkProvider();
+    CNetService* provider = SelectNetworkService();
     if (!provider) {
         return false;
     }
@@ -781,7 +781,7 @@ RVA(0x000b7890, 0x1)
 void CMulti::Close() {}
 
 RVA(0x000b78b0, 0x17f)
-CNetProviderNode* CMulti::SelectNetworkProvider() {
+CNetService* CMulti::SelectNetworkService() {
     if (m_netMgr->EnumServiceProviders(false) != DP_OK) {
         DisplayDirectPlayError(0);
         return NULL;
@@ -961,7 +961,7 @@ BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
                 if (!g_connectMulti->OnJoinConfirm(hDlg)) {
                     MessageBeep(MB_OK);
                     i32 refreshMs = 2000;
-                    CNetProviderNode* provider = g_netMgr->m_selectedProvider;
+                    CNetService* provider = g_netMgr->m_selectedProvider;
                     if (provider && provider->IsTcpIpProvider()) {
                         refreshMs = 5000;
                     }
@@ -995,7 +995,7 @@ BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
             }
             Multi_UpdateSelection(hDlg, g_sessionListHwnd);
             i32 refreshMs = 2000;
-            CNetProviderNode* provider = g_netMgr->m_selectedProvider;
+            CNetService* provider = g_netMgr->m_selectedProvider;
             if (provider && provider->IsTcpIpProvider()) {
                 refreshMs = 5000;
             }
@@ -1009,7 +1009,7 @@ BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
 RVA(0x000b82e0, 0x230)
 b32 CMulti::HostSession() {
     m_gameClosed = false;
-    CNetProviderNode* provider = m_netMgr->m_selectedProvider;
+    CNetService* provider = m_netMgr->m_selectedProvider;
     if (provider == NULL) {
         return false;
     }
@@ -1517,7 +1517,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
                 return true;
             }
             m_mgr->GetChatMgr()
-                ->AddMessage(text, GAME_TEXT_COLORED | GAME_TEXT_SHADOW, IDX(player->GetColor()));
+                ->AddString(text, GAME_TEXT_COLORED | GAME_TEXT_SHADOW, IDX(player->GetColor()));
             m_world->SoundRegistry()->PlaySound("GAME_CHAT");
             break;
         }
@@ -1741,7 +1741,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             if (g_netMessageEditHwnd != NULL) {
                 AppendEditLine(g_netMessageEditHwnd, result);
             } else {
-                m_mgr->GetChatMgr()->AddMessage(result, GAME_TEXT_FLAGS_NONE, 17);
+                m_mgr->GetChatMgr()->AddString(result, GAME_TEXT_FLAGS_NONE, 17);
             }
             break;
         }
@@ -1812,7 +1812,7 @@ b32 CMulti::RemovePlayer(unsigned long playerId) {
     SetPlayerColorAvailable(slot->GetColor(), true);
 
     CString line = slot->GetName() + " has left the game.";
-    m_mgr->GetChatMgr()->AddMessage(line, GAME_TEXT_SHADOW, 17);
+    m_mgr->GetChatMgr()->AddString(line, GAME_TEXT_SHADOW, 17);
 
     if (player != NULL) {
         m_netMgr->RemovePlayer(player);
@@ -2245,7 +2245,7 @@ b32 CMulti::SendChatMessage(char* text, b32 prefixPlayerName, b32 echoLocally, H
             return false;
         }
         m_mgr->GetChatMgr()
-            ->AddMessage(line, GAME_TEXT_COLORED | GAME_TEXT_SHADOW, IDX(player->GetColor()));
+            ->AddString(line, GAME_TEXT_COLORED | GAME_TEXT_SHADOW, IDX(player->GetColor()));
     }
 
     g_chatMessage.m_messageId = NETMSG_CHAT_MESSAGE;
@@ -2631,10 +2631,10 @@ void CMulti::DoDropPlayerDialog() {
 
     switch (result) {
         case IDC_NET_CONTINUE:
-            m_multiMgr->KeepEveryoneAlive();
+            m_multiMgr->SetEveryoneLagTime();
             break;
         case IDC_NET_ABORT: {
-            m_multiMgr->KeepEveryoneAlive();
+            m_multiMgr->SetEveryoneLagTime();
             HWND hwnd = m_mgr->GetGameWindow()->GetHwnd();
             PostMessageA(hwnd, WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
             break;
@@ -2647,7 +2647,7 @@ void CMulti::DoDropPlayerDialog() {
             }
             SendDataToOthers(NETMSG_APPLY_PLAYER_DROP, g_dropPlayerId, DPSEND_GUARANTEED);
             OnDropPlayer(g_dropPlayerId);
-            m_multiMgr->KeepEveryoneAlive();
+            m_multiMgr->SetEveryoneLagTime();
             break;
     }
 }

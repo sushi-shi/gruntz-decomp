@@ -26,7 +26,7 @@ public:
 
     virtual void ProcessState(u32 actionId) OVERRIDE;
     i32 BeginPlayback(i32 sourceObjectId, StreamVoice* stream, i32 priority, i32 positionMode);
-    void ResetPlayback();
+    void Stop();
 
     i32 Idle();
     i32 Play();

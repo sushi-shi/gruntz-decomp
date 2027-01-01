@@ -249,7 +249,7 @@ b32 CMultiMgr::ProcessMessage(unsigned long senderId, void* message, unsigned lo
             return false;
         }
     }
-    return slot->ProcessPacket(senderId, static_cast<u8*>(message), messageSize);
+    return slot->ProcessMsg(senderId, static_cast<u8*>(message), messageSize);
 }
 
 RVA(0x000bf7c0, 0x1b0)
@@ -472,7 +472,7 @@ CMultiPlayer* CMultiMgr::AddPlayer(i32 index, i32 state) {
 }
 
 RVA(0x000c0070, 0x15)
-void CMultiMgr::KeepEveryoneAlive() {
+void CMultiMgr::SetEveryoneLagTime() {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         m_players[i].m_msSinceMessage = 0;
     }

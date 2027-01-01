@@ -91,7 +91,7 @@ public:
     b32 IsTargeting() const {
         return m_targetingCursorId != 0;
     }
-    void CancelTargeting();
+    void ResetActionCursor();
 
     void RemoveAllGroups();
 
@@ -219,19 +219,19 @@ public:
     void SetPlayerDefender(i32 playerIndex, i32 unitIndex);
     void ClearPlayerDefender(i32 playerIndex, i32 unitIndex);
 
-    b32 HandleTargetSelection(
+    b32 OnAction(
         i32 targetX,
         i32 targetY,
         i32 pointerX,
         i32 pointerY,
         b32 unusedFromPointer,
-        TargetSelectionKind selector,
+        i32 selector,
         b32 showCursor
     );
 
     b32 OpenActionOptionsMenu(i32 selectedWorldX, i32 selectedWorldY, i32 pointerX, i32 pointerY);
 
-    void CollectLevelWarpStone(i32 worldX, i32 worldY);
+    void FoundWarpStone(i32 worldX, i32 worldY);
 
     b32 Archive(CArchiver* ar, i32 mode, u32 unusedTypeId, long unusedPayload);
 
@@ -241,11 +241,11 @@ public:
 
     b32 ConvertGrunt(i32 srcPlayerIndex, i32 srcUnitIndex, i32 dstPlayerIndex, i32 colorIndex);
 
-    void LoseLevelWarpStone();
+    void LostWarpStone();
 
     b32 DoRandomColors(i32 skipPlayerIndex, b32 enable);
 
-    b32 SaveSelectionGroup(i32 idx);
+    b32 GroupSelectedGruntz(i32 idx);
 
     b32 SelectGroup(i32 slot);
 
@@ -263,11 +263,11 @@ public:
         m_finishDelayTiming.Start(durationMs);
     }
 
-    b32 ResurrectGruntsInArea(i32 centerX, i32 centerY, i32 radiusTiles);
+    b32 RessurectGruntzInRadius(i32 centerX, i32 centerY, i32 radiusTiles);
 
     CGrunt* GetClosestEnemyGrunt(CGrunt* g);
 
-    b32 CenterOnGroup(b32 trackUnit);
+    b32 CenterOnGruntz(b32 trackUnit);
 
     b32 GruntUsingItem(i32 playerIndex, i32 unitIndex, i32 tileX, i32 tileY, i32 toolType, i32 cue);
 
@@ -279,9 +279,9 @@ public:
         i32 killerPlayerIndex
     );
 
-    b32 ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 killerPlayerIndex);
+    b32 ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killerPlayerIndex);
 
-    CGrunt* FindAtPixel(i32 x, i32 y);
+    CGrunt* GetClosestGrunt(i32 x, i32 y);
 
     b32 WireTileSwitchLogic(CGrunt* g, i32 x, i32 y);
 
@@ -308,18 +308,18 @@ public:
         Term();
     }
 
-    b32 SpawnPickup(
-        PickupType pickupType,
+    b32 AddInGameIcon(
+        i32 pickupType,
         i32 x,
         i32 y,
-        i32 faceDirection,
+        unsigned long faceDirection,
         i32 warpstoneVariant,
         i32 damage
     );
 
     b32 PlaceWarpStone(i32 x, i32 y, i32 anchorIndex);
 
-    b32 SpawnExplosion(i32 x, i32 y, i32 killerPlayerIndex, i32 animationVariant);
+    b32 MakeExplosion(i32 x, i32 y, i32 killerPlayerIndex, i32 animationVariant);
 
     b32 SpawnToyBox(i32 x, i32 y, i32 playerIndex, PickupType toyType, i32 scrollSpell);
 

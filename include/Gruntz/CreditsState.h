@@ -46,10 +46,16 @@ public:
     virtual i32 OnKeyDown(i32, long) OVERRIDE;
     virtual i32 OnLButtonDown(u16, i32, i32) OVERRIDE;
 
-    i32 DrawScrollingCredits();
+private:
+    i32 UpdateCredits();
 
+public:
     i32 FinishState();
-    i32 StepVideo();
+
+private:
+    i32 UpdateMovie();
+
+public:
     i32 FlashColor();
 
     void LoadCreditzAssets();

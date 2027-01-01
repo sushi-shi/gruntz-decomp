@@ -240,7 +240,7 @@ void CGrunt::Term() {
 }
 
 RVA(0x00048400, 0x47)
-void CGrunt::ReadConfigFromButeMgr() {
+void CGrunt::SetAttributes() {
     m_reserved18c = 0;
     m_reserved418 = 0;
 
@@ -444,7 +444,7 @@ CDirection* CGrunt::GetDirectionTo(CGrunt* other, bool preferDiagonal) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0004a9f0, 0x1aa)
 b32 CGrunt::IntersectsTileObjectAxes() {
-    CGrunt* target = m_triggerMgr->FindAtPixel(m_object->m_screenX, m_object->m_screenY);
+    CGrunt* target = m_triggerMgr->GetClosestGrunt(m_object->m_screenX, m_object->m_screenY);
     if (target == NULL) {
         return false;
     }
@@ -479,7 +479,7 @@ b32 CGrunt::IntersectsTileObjectAxes() {
 }
 
 RVA(0x0004ac10, 0x402)
-void CGrunt::SetFacing(i32 unused, CDirection facing) {
+void CGrunt::SetDirection(i32 unused, CDirection facing) {
     if (m_facing == facing) {
         return;
     }
@@ -499,7 +499,7 @@ void CGrunt::SetFacing(i32 unused, CDirection facing) {
         } else if (IsAnimationAct("I") || IsAnimationAct("M")) {
             m_facing = facing;
             SetAni(AT(m_poseIdle, GRUNT_IDLE2), false);
-            ResetIdleAnimation(true, false, false);
+            SetIdle(true, false, false);
             return;
         } else {
             SetAni(m_poseWalk, false);
@@ -634,7 +634,7 @@ b32 CGrunt::MoveTo(
                     && ((stepFlags & BRICKZ_CELL_OCCUPIED)
                         || !CanEnterCell(stepFlags, blockedMask, passableMask))) {
                     if (stepCount == 1 && m_arrivalPending == false) {
-                        SetEntrancePos(true, true);
+                        StopGrunt(true, true);
                         if (IsGruntAtSavedScreenPos(this)) {
                             FaceTowardTile(goal.m_x, goal.m_y);
                         }
@@ -761,7 +761,7 @@ b32 CGrunt::MoveTo(
                     && arrivalAction == ARRIVAL_ACTION_USE_TOOL
                     && m_activePickupType == PICKUP_GAUNTLETZ) {
                     m_triggerMgr->UseTool(m_playerIndex, m_unitIndex, pxX, pxY);
-                    SetEntrancePos(true, true);
+                    StopGrunt(true, true);
                     return true;
                 }
                 m_arrivalTargetPx.Set(pxX, pxY);
@@ -771,7 +771,7 @@ b32 CGrunt::MoveTo(
                 goto walk;
             }
             if (m_aiType != AI_NONE) {
-                SetEntrancePos(true, true);
+                StopGrunt(true, true);
                 return false;
             }
             if (start != goal) {
@@ -867,7 +867,7 @@ b32 CGrunt::MoveTo(
                         }
                         goto walk;
                     }
-                    SetEntrancePos(true, true);
+                    StopGrunt(true, true);
                     if (IsGruntAtSavedScreenPos(this)) {
                         FaceTowardTile(walkX, walkY);
                     }
@@ -878,7 +878,7 @@ b32 CGrunt::MoveTo(
                     return arrivalAction != ARRIVAL_ACTION_NONE;
                 }
             }
-            SetEntrancePos(true, true);
+            StopGrunt(true, true);
             if (m_arrivalPending == false) {
                 return false;
             }
@@ -899,12 +899,12 @@ b32 CGrunt::StepGruntMovement() {
     if (m_aiType == AI_BATTLEZ_PATH) {
         CCompConAI* ai = g_gameReg->GetPlayer(m_playerIndex).GetCompConAI();
         if (ai != NULL && ai->ValidateUnitPath(this) == false) {
-            SetEntrancePos(true, true);
+            StopGrunt(true, true);
             return false;
         }
     }
     if (CoordsEmpty()) {
-        SetEntrancePos(true, true);
+        StopGrunt(true, true);
         return false;
     }
 
@@ -948,8 +948,8 @@ b32 CGrunt::StepGruntMovement() {
             )) {
             if (m_aiType == AI_BATTLEZ_PATH || CoordsEmpty()
                 || !CanEnterCell(flags, m_arrivalFlags, m_passableMask)) {
-                SetFacing(1000, direction);
-                SetEntrancePos(true, true);
+                SetDirection(1000, direction);
+                StopGrunt(true, true);
                 return false;
             }
             if (flags & BRICKZ_CELL_OCCUPIED) {
@@ -957,13 +957,13 @@ b32 CGrunt::StepGruntMovement() {
                 blocked->Set(tileX, tileY);
                 AddHeadCoord(blocked);
                 if (PathScan() == false) {
-                    SetFacing(1000, direction);
-                    SetEntrancePos(true, false);
+                    SetDirection(1000, direction);
+                    StopGrunt(true, false);
                     return false;
                 }
                 if (CoordsEmpty()) {
-                    SetFacing(1000, direction);
-                    SetEntrancePos(true, true);
+                    SetDirection(1000, direction);
+                    StopGrunt(true, true);
                     return false;
                 }
                 Coord* head = GetHeadCoord();
@@ -977,8 +977,8 @@ b32 CGrunt::StepGruntMovement() {
                 direction = MovementDirection(current, *head);
                 if (g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(headX, headY)
                     & BRICKZ_CELL_OCCUPIED) {
-                    SetFacing(1000, direction);
-                    SetEntrancePos(true, false);
+                    SetDirection(1000, direction);
+                    StopGrunt(true, false);
                     return false;
                 }
                 g_coordPool.Push(RemoveHeadCoord());
@@ -1018,8 +1018,8 @@ b32 CGrunt::StepGruntMovement() {
             || (flags & IDX(CELL_FLAG_SPECIAL)))) {
         if (target.m_x == m_entrancePx.m_x && target.m_y == m_entrancePx.m_y) {
             if (flags & BRICKZ_BLOCKED_MASK) {
-                SetFacing(1000, direction);
-                SetEntrancePos(true, true);
+                SetDirection(1000, direction);
+                StopGrunt(true, true);
                 return false;
             }
         } else {
@@ -1028,8 +1028,8 @@ b32 CGrunt::StepGruntMovement() {
             i32 beyondY = beyond.m_y >> TILE_SHIFT_PX;
             if (g_gameReg->GetMapMgr()->CellFlagsAt(beyondX, beyondY)
                 & (BRICKZ_CELL_OCCUPIED | BRICKZ_BLOCKED_MASK)) {
-                SetFacing(1000, direction);
-                SetEntrancePos(true, true);
+                SetDirection(1000, direction);
+                StopGrunt(true, true);
                 return false;
             }
             if (!CoordsEmpty() && m_aiType != AI_BATTLEZ_PATH) {
@@ -1052,8 +1052,8 @@ b32 CGrunt::StepGruntMovement() {
                 m_passableMask
             )
             == false) {
-            SetFacing(1000, direction);
-            SetEntrancePos(true, true);
+            SetDirection(1000, direction);
+            StopGrunt(true, true);
             return false;
         }
     }
@@ -1061,7 +1061,7 @@ b32 CGrunt::StepGruntMovement() {
     m_reserved210 = 0;
     m_triggerMgr->ApplySwitch(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
     m_coordRetryCount = 0;
-    SetFacing(1000, direction);
+    SetDirection(1000, direction);
     m_commitPx = m_lastTilePx;
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(
         m_lastTilePx.m_x >> TILE_SHIFT_PX,
@@ -1098,7 +1098,7 @@ b32 CGrunt::StepGruntMovement() {
 }
 
 RVA(0x0004d060, 0x98)
-void CGrunt::SetEntrancePos(b32 clearArrivalState, b32 recycleRoute) {
+void CGrunt::StopGrunt(b32 clearArrivalState, b32 recycleRoute) {
     m_reserved210 = 0;
     m_entrancePx = m_lastTilePx;
     if (clearArrivalState) {
@@ -1409,10 +1409,10 @@ b32 CGrunt::Init(
         m_unitIndex
     );
     m_busy = false;
-    ReadConfigFromButeMgr();
+    SetAttributes();
     SetImages(false, false);
     SetAnis(false, false);
-    ResetIdleAnimation(true, false, false);
+    SetIdle(true, false, false);
     switch (aiType) {
         case AI_POSTGUARD:
             m_defenderPx = m_lastTilePx;
@@ -1945,7 +1945,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
-            ReadConfigFromButeMgr();
+            SetAttributes();
             SetImages(false, false);
             SetAnis(false, false);
             StopPowerupLoopSound();
@@ -2038,7 +2038,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         }
     }
     m_activePickupType = static_cast<PickupType>(pickupType);
-    ReadConfigFromButeMgr();
+    SetAttributes();
     SetImages(toyMode, mobileToy);
     SetAnis(toyMode, mobileToy);
     if (toyMode == false) {
@@ -2051,7 +2051,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
                 SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
                 SetAni(m_poseWalk, false);
             } else {
-                ResetIdleAnimation(true, false, false);
+                SetIdle(true, false, false);
                 if (m_arrivalPending == false) {
                     m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
                 }
@@ -2073,11 +2073,11 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
     }
     if (m_selected != false) {
         if (m_playerIndex == g_curPlayer) {
-            m_triggerMgr->CancelTargeting();
+            m_triggerMgr->ResetActionCursor();
         }
     }
     if (pickupType == PICKUP_WARPSTONE) {
-        m_triggerMgr->CollectLevelWarpStone(m_object->m_screenX, m_object->m_screenY);
+        m_triggerMgr->FoundWarpStone(m_object->m_screenX, m_object->m_screenY);
     }
     return true;
 }
@@ -2094,7 +2094,7 @@ b32 CGrunt::SetToobWaterMode(b32 isWater) {
         m_animSetName = "TOOBGRUNT";
     }
     g_gameReg->GetCurrentState()->SetAssetGroupLoaded(m_animSetName, true, true, NULL);
-    ReadConfigFromButeMgr();
+    SetAttributes();
     SetImages(false, false);
     SetAnis(false, false);
 
@@ -2105,7 +2105,7 @@ b32 CGrunt::SetToobWaterMode(b32 isWater) {
         SetAni(m_poseWalk, false);
         return true;
     }
-    ResetIdleAnimation(true, false, false);
+    SetIdle(true, false, false);
     return true;
 }
 
@@ -2187,7 +2187,7 @@ b32 CGrunt::SetCarriedToy(PickupType toyType) {
     return true;
 }
 RVA(0x000511b0, 0x246)
-void CGrunt::FaceTowardPixel(i32 x, i32 y) {
+void CGrunt::TurnToFace(i32 x, i32 y) {
     CSprite* object = m_object;
     i32 dy = y - object->m_screenY;
     i32 dx = x - object->m_screenX;
@@ -2195,9 +2195,9 @@ void CGrunt::FaceTowardPixel(i32 x, i32 y) {
 
     if (dx == 0) {
         if (y > object->m_screenY) {
-            SetFacing(1000, S);
+            SetDirection(1000, S);
         } else if (y < object->m_screenY) {
-            SetFacing(1000, N);
+            SetDirection(1000, N);
         }
         return;
     }
@@ -2205,39 +2205,39 @@ void CGrunt::FaceTowardPixel(i32 x, i32 y) {
     float slope = static_cast<float>(dy) / dx;
     if (slope > 2.0f || slope < -2.0f) {
         if (y > object->m_screenY) {
-            SetFacing(1000, S);
+            SetDirection(1000, S);
         } else {
-            SetFacing(1000, N);
+            SetDirection(1000, N);
         }
         return;
     }
     if (slope <= 0.5 && slope >= -0.5) {
         if (x > screenX) {
-            SetFacing(1000, E);
+            SetDirection(1000, E);
         } else {
-            SetFacing(1000, W);
+            SetDirection(1000, W);
         }
         return;
     }
     if (slope > 0.5) {
         if (x > screenX) {
-            SetFacing(1000, SE);
+            SetDirection(1000, SE);
         } else {
-            SetFacing(1000, NW);
+            SetDirection(1000, NW);
         }
         return;
     }
     if (slope < -0.5) {
         if (x > screenX) {
-            SetFacing(1000, NE);
+            SetDirection(1000, NE);
         } else {
-            SetFacing(1000, SW);
+            SetDirection(1000, SW);
         }
     }
 }
 
 RVA(0x000514a0, 0x26)
-b32 CGrunt::CanShowStamina() {
+b32 CGrunt::CanUseItem() {
     if (m_attackWindupActive == false && m_stamina >= STAMINA_FULL && m_busy == false) {
         return true;
     }
@@ -2246,7 +2246,7 @@ b32 CGrunt::CanShowStamina() {
 
 RVA(0x000514e0, 0x1e)
 void CGrunt::FaceTowardTile(i32 tileX, i32 tileY) {
-    FaceTowardPixel(tileX * TILE_SIZE_PX + TILE_HALF_PX, tileY * TILE_SIZE_PX + TILE_HALF_PX);
+    TurnToFace(tileX * TILE_SIZE_PX + TILE_HALF_PX, tileY * TILE_SIZE_PX + TILE_HALF_PX);
 }
 
 RVA(0x00051510, 0x20f)
@@ -2291,7 +2291,7 @@ b32 CGrunt::SnapBack(b32 clearArrivalState) {
     m_commitPx = m_entrancePx;
     m_tileMoveCommitted = true;
 
-    SetEntrancePos(clearArrivalState, 1);
+    StopGrunt(clearArrivalState, 1);
     if (m_arrivalPending != false) {
         m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         m_arrivalPending = false;
@@ -2305,7 +2305,7 @@ void CGrunt::SnapForward(b32 clearArrivalState) {
     m_object->SetScreenY(m_lastTilePx.m_y);
     CSprite* object = m_object;
     object->SetSortKey(object->m_screenY + SORTKEY_ROLLING_BALL_BASE);
-    SetEntrancePos(clearArrivalState, 1);
+    StopGrunt(clearArrivalState, 1);
     if (m_arrivalPending != false) {
 
         m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
@@ -2640,7 +2640,7 @@ b32 CGrunt::StepCompassMove() {
     }
 
     m_triggerMgr->ApplySwitch(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
-    SetFacing(1000, facing);
+    SetDirection(1000, facing);
     m_commitPx = m_lastTilePx;
     i32 oldY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
     i32 oldX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
@@ -2788,7 +2788,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
             m_lastTilePx.m_y >> TILE_SHIFT_PX
         );
         m_lastTilePx.Set(-1, -1);
-        SetEntrancePos(true, true);
+        StopGrunt(true, true);
         RecycleCoords();
         if (m_aiType == AI_BATTLEZ_PATH) {
             m_aiState = AISTATE_SEEK;
@@ -3384,7 +3384,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
                 8,
                 true
             );
-            return m_triggerMgr->ResurrectGruntsInArea(
+            return m_triggerMgr->RessurectGruntzInRadius(
                 m_lastTilePx.m_x,
                 m_lastTilePx.m_y,
                 g_buteMgr.GetInt("Spellz", "RessurectionRadius", 8)
@@ -3578,7 +3578,7 @@ b32 CGrunt::DropTool() {
     if ((cellFlags & BRICKZ_BLOCKED_MASK) || (cellFlags & IDX(CELL_FLAG_SPECIAL))) {
         return false;
     }
-    m_triggerMgr->SpawnPickup(toolType, centerX, centerY, 0, 1, 0);
+    m_triggerMgr->AddInGameIcon(toolType, centerX, centerY, 0, 1, 0);
     return true;
 }
 

@@ -66,16 +66,13 @@ can fit by chance; the rows support each other by their words. Check each with
 | :-- | :-- | --: |
 | `TransitionState` | `int SetGameState(int, int, int, int)` | 0.7 |
 | `SwitchToNextState`, `TopState` | `SetPrevGameState()`, `GetPrevState()` | 1.1, 1.2 |
-| `FinishLevel` | `int Pause(int, int)` | 0.8 |
 | `CaptureWorldFile`, `OpenBattlezSetup` | `DoExternalLevel()`, `DoBattlezLevel()` | 0.3, 0.4 |
 | `DebugJumpLevel`, `RegisterSetSkillDebugCmd` | `DoJumpLevelDialog()`, `DoSetSkillDialog()` | 0.2, 0.4 |
 | `HandleDebugPosition`, `WarpCheat` | `SetDebugPosition()`, `WarpToPosition()` | 0.7, 0.2 |
-| `AppendChatMessage` | `AddChatText(const char*)` | 0.4 |
 | `ShowMessageBox` | `MessageBox(const char*, unsigned)`, which the SDK macro turns into `MessageBoxA` | 0.4 |
 | `PlayMovieEntry`, `LaunchWebBrowser` | `PlayMovie(int)`, `BrowseWeb(char*)` | 0.2, 1.1 |
 | `CheatRevealTreasures` | `DoDevHeadsCheat()` | 1.1 |
 | `MuteMusicIfActive`, `RestoreMusicVolumeIfActive` | `FadeOutMusic(int)`, `FadeInMusic(int)` | 1.0, 0.8 |
-| `StopAudioPlayback`, `RefreshGameClock`, `PaintCurrentState`, `DelayedQuit` | `StopAudio()`, `ResetGameTime()`, `OnPaint()`, `Exit()` | 0.7, 0.6, 0.6, 1.2 |
 
 `PostSlotCommandB1` (0x80b1) and `PostSlotCommandB6` (0x80b6) have an
 `@identity-TODO`: Get Medieval's menu has "Add Player 1" to "4" on 0x80ad to

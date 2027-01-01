@@ -586,7 +586,7 @@ b32 CGiantRockLogic::Destroy() {
 
     DECLARE_TILE_CENTER_PIXEL_PAIR(x, y, m_tileX, m_tileY)
     g_gameReg->GetGruntMgr()
-        ->SpawnPickup(m_pickupType, x, y, static_cast<i32>(m_dutyOffSpan), 1, 0);
+        ->AddInGameIcon(m_pickupType, x, y, static_cast<i32>(m_dutyOffSpan), 1, 0);
 
     if (m_textId != 0) {
         CDynamic* text = g_gameReg->World()->ChildGroup()->CreateSprite(
@@ -632,7 +632,8 @@ b32 CCoveredPowerupLogic::Destroy(i32 tileKind) {
         }
     }
     DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, m_tileX, m_tileY)
-    g_gameReg->GetGruntMgr()->SpawnPickup(GetPickupType(), px, py, GetPickupFaceDirection(), 1, 0);
+    g_gameReg->GetGruntMgr()
+        ->AddInGameIcon(GetPickupType(), px, py, GetPickupFaceDirection(), 1, 0);
     if (GetTextId() != 0) {
         CDynamic* rec = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
@@ -1014,7 +1015,7 @@ b32 CBrickzLogic::Destroy(CGrunt* grunt) {
             SetTile(m_brickTile);
             return false;
         } else if (brokenBrick == BRICKTILE_BLACK_1) {
-            g_gameReg->GetGruntMgr()->SpawnExplosion(
+            g_gameReg->GetGruntMgr()->MakeExplosion(
                 (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
                 (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX,
                 -1,

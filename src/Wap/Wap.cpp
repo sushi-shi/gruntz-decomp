@@ -207,7 +207,7 @@ b32 CWap::EnsureSoundInitialized() {
 RVA(0x00156020, 0x505)
 b32 CWap::SaveSnapshot(
     WorldSerializationCallback callback,
-    char* path,
+    const char* path,
     char* snapshotName,
     LogicTypeId typeId
 ) {
@@ -277,7 +277,7 @@ b32 CWap::SaveSnapshot(
 }
 
 RVA(0x00156530, 0x557)
-b32 CWap::LoadSnapshot(WorldSerializationCallback callback, char* path, LogicTypeId typeId) {
+b32 CWap::LoadSnapshot(WorldSerializationCallback callback, const char* path, LogicTypeId typeId) {
     if (path == NULL) {
         return false;
     }

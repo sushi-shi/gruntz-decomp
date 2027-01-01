@@ -10,7 +10,7 @@
 #include <Ints.h>
 
 class CGruntzMgr;
-i32 SaveGame(CGruntzMgr* gameMgr, char* name);
+i32 Archive_Save(CGruntzMgr* gameMgr, const char* name);
 
 extern i32 g_saveBuf[0x24];
 

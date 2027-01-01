@@ -63,15 +63,6 @@
 | `SelectToolResource(ResourceSlotRow)` | `int GrabToolChip(int)` | 0.35% | the same pattern fits all three slots; the only sensible one among 22 million pairs of words |
 | `SelectToyResource(ResourceSlotRow)` | `int GrabToyChip(int)` | 0.25% | with it |
 | `SelectBrickResource(ResourceSlotRow)` | `int GrabBrickChip(int)` | 0.74% | with it |
-| `SelectGruntOvenForPlacement(int)` | `int GrabGrunt(int)` | 0.77% | the same verb, 19 tries |
-| `ConsumeReadyGrunt()` | `int TakeGrunt()` | 1.02% | an earlier lead, now beside `GrabGrunt` |
-| `BuildGameTabResumeButton(int)` | `void Pause(int)` | 0.12% | a pair, 11 tries each |
-| `BuildGameTabPauseButton()` | `void UnPause()` | 0.25% | with it |
-| `BuildActiveTabContent()` | `int AddSelectedTabItems()` | 0.47% | a pair, and `AddAllItems`, `AddGameTabItems` |
-| `ClearActiveTabContent()` | `void RemoveSelectedTabItems()` | 1.09% | with it |
-| `CloseLevelOverlay()` | `void RemoveDialog()` | 0.20% | `AddDialogItems` fits the builder (applied) |
-| `TryActivate()` | `int RestoreAllItems()` | 0.30% | inferred: `AddAllItems`, `RemoveAllItems` |
-| `TryDiscardSelectedResourceAt(int, int, int)` | `int ShredChip(int, int, int)` | 0.94% | inferred: `ShredItem`, `Grab...Chip` |
 
 - The constructor of `StatusBarResourceSlot` (0xc86d0, buckets 3197 to 3205) is
   out of place under that name; some 500,000 names built from the words of this class

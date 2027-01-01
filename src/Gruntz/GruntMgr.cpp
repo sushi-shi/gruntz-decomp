@@ -1096,7 +1096,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
             return UNIT_ACTION_OUT_OF_RANGE;
         }
         PickupType k = grunt->GetEquippedToolType();
-        if (k == PICKUP_WAND && grunt->CanShowStamina() != false) {
+        if (k == PICKUP_WAND && grunt->CanUseItem() != false) {
             if (cellTileX != argTileX || cellTileY != argTileY) {
                 return UNIT_ACTION_REFUSED;
             }
@@ -1108,7 +1108,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
             if (kSame != PICKUP_SPY) {
                 return UNIT_ACTION_REFUSED;
             }
-            if (grunt->CanShowStamina() == false) {
+            if (grunt->CanUseItem() == false) {
                 return UNIT_ACTION_REFUSED;
             }
             grunt->SetUsingItem(cellTileX, cellTileY);
@@ -1124,7 +1124,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
                     return UNIT_ACTION_OUT_OF_RANGE;
                 }
             }
-            if (grunt->CanShowStamina() == false) {
+            if (grunt->CanUseItem() == false) {
                 return UNIT_ACTION_REFUSED;
             }
             grunt->SetUsingItem(argTileX, argTileY);
@@ -1144,7 +1144,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
             }
             return grunt->AttackGrunt(hitPlayerIndex, hitUnitIndex, bx, by) != false;
         }
-        if (grunt->CanShowStamina() == false) {
+        if (grunt->CanUseItem() == false) {
             return UNIT_ACTION_REFUSED;
         }
         CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
@@ -1212,8 +1212,8 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
                     || (flags & IDX(CELL_FLAG_SPECIAL)) != 0) {
                     return UNIT_ACTION_REFUSED;
                 }
-                SpawnPickup(PICKUP_WARPSTONE, bx, by, 0, grunt->m_warpstoneAnchorIndex, 0);
-                grunt->FaceTowardPixel(bx, by);
+                AddInGameIcon(PICKUP_WARPSTONE, bx, by, 0, grunt->m_warpstoneAnchorIndex, 0);
+                grunt->TurnToFace(bx, by);
                 grunt->FinishCombat();
                 grunt->GiveItem(PICKUP_NONE, 1, 0, 0);
                 return UNIT_ACTION_DONE;
@@ -1293,13 +1293,13 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         }
 
         CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
-        grunt->FaceTowardPixel(destination.m_x, destination.m_y);
+        grunt->TurnToFace(destination.m_x, destination.m_y);
         if (grunt->IsInCombat() != false && grunt->IsAttackQueued() == false) {
             grunt->m_busy = false;
             grunt->m_attackWindupActive = false;
             grunt->m_attackQueued = false;
             grunt->m_inCombat = false;
-            grunt->ResetIdleAnimation(true, false, false);
+            grunt->SetIdle(true, false, false);
         }
         grunt->SetCarriedToy(PICKUP_NONE);
         return UNIT_ACTION_DONE;
@@ -1321,14 +1321,14 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     if (grunt->GetCarriedToyType() == PICKUP_SCROLL) {
         scrollSpell = grunt->m_scrollSpell;
     }
-    grunt->FaceTowardPixel(destination.m_x, destination.m_y);
+    grunt->TurnToFace(destination.m_x, destination.m_y);
     grunt->m_attackQueued = false;
     if (grunt->IsInCombat() != false) {
         grunt->m_busy = false;
         grunt->m_attackWindupActive = false;
         grunt->m_attackQueued = false;
         grunt->m_inCombat = false;
-        grunt->ResetIdleAnimation(true, false, false);
+        grunt->SetIdle(true, false, false);
     }
 
     CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
@@ -1350,7 +1350,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
 }
 
 RVA(0x0006e7e0, 0x5)
-CGrunt* CGruntMgr::FindAtPixel(i32 x, i32 y) {
+CGrunt* CGruntMgr::GetClosestGrunt(i32 x, i32 y) {
     return NULL;
 }
 
@@ -1551,7 +1551,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
         }
 
         if (m_actionOptionsMenu) {
-            m_actionOptionsMenu->RefreshIfActive(deltaMs);
+            m_actionOptionsMenu->Update(deltaMs);
         }
         if (g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
             if (obj->m_levelTimeExpired != false && m_unitCountByPlayer[g_curPlayer] == 0) {
@@ -2591,7 +2591,7 @@ b32 CGruntMgr::DeselectGrunt(i32 playerIndex, i32 unitIndex, b32 removeFromGroup
         Coord* p = static_cast<Coord*>(m_selectedUnitIds.GetNext(pos));
         if (p->m_x == playerIndex && p->m_y == unitIndex) {
             if (m_selectedUnitIds.GetCount() == 1) {
-                CancelTargeting();
+                ResetActionCursor();
             }
             CGrunt* grunt = UnitAt(playerIndex, unitIndex);
             if (grunt != NULL) {
@@ -2629,7 +2629,7 @@ void CGruntMgr::DeselectAllGruntz() {
         }
     }
     m_selectedUnitIds.RemoveAll();
-    CancelTargeting();
+    ResetActionCursor();
     ClearCameraSprite();
 }
 
@@ -2787,7 +2787,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     if (m_targetingCursorId == 0) {
 
-        if (grunt->CanShowStamina() == false) {
+        if (grunt->CanUseItem() == false) {
             play->SetCursor(0, false);
             return true;
         }
@@ -3027,13 +3027,13 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
 }
 
 RVA(0x00079520, 0x2e3)
-b32 CGruntMgr::HandleTargetSelection(
+b32 CGruntMgr::OnAction(
     i32 targetX,
     i32 targetY,
     i32 pointerX,
     i32 pointerY,
     b32 unusedFromPointer,
-    TargetSelectionKind selector,
+    i32 selector,
     b32 showCursor
 ) {
     static_cast<void>(unusedFromPointer);
@@ -3049,7 +3049,7 @@ b32 CGruntMgr::HandleTargetSelection(
             return true;
         }
         if (selector != TARGET_SELECTION_AUTO) {
-            targetKind = selector;
+            targetKind = static_cast<TargetSelectionKind>(selector);
         } else if (hit != NULL) {
             if (hit == selectedGrunt) {
                 m_targetingCursorId = 0;
@@ -3232,7 +3232,7 @@ b32 CGruntMgr::HasWarpStone(i32 fragment) {
 }
 
 RVA(0x00079b80, 0x194)
-void CGruntMgr::CollectLevelWarpStone(i32 worldX, i32 worldY) {
+void CGruntMgr::FoundWarpStone(i32 worldX, i32 worldY) {
     if (m_levelWarpStoneCollected != false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
         return;
     }
@@ -3272,7 +3272,7 @@ void CGruntMgr::CollectLevelWarpStone(i32 worldX, i32 worldY) {
 }
 
 RVA(0x00079d90, 0xc5)
-void CGruntMgr::LoseLevelWarpStone() {
+void CGruntMgr::LostWarpStone() {
     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
         return;
     }
@@ -3289,7 +3289,7 @@ void CGruntMgr::LoseLevelWarpStone() {
         if (statusBar->GetDockState() != STATUSBAR_HIDDEN
             && statusBar->GetActiveTab() == TAB_GAME) {
             statusBar->RemoveAllItems(false);
-            play->m_statusBar->TryActivate();
+            play->m_statusBar->RestoreAllItems();
         }
     }
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
@@ -3312,7 +3312,7 @@ b32 CGruntMgr::PlaceWarpStone(i32 x, i32 y, i32 anchorIndex) {
     i32 tile = grid->CellFlagsAt(tx, ty);
     if ((tile & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) == 0
         && (tile & IDX(CELL_FLAG_SPECIAL)) == 0) {
-        this->SpawnPickup(
+        this->AddInGameIcon(
             PICKUP_WARPSTONE,
             (tx << TILE_SHIFT_PX) + TILE_HALF_PX,
             (ty << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -3325,7 +3325,7 @@ b32 CGruntMgr::PlaceWarpStone(i32 x, i32 y, i32 anchorIndex) {
         i32 idx = anchorIndex - 1;
         POINT* rec = (idx < 0 || idx >= 4) ? NULL : &play->m_anchors[idx];
         if (rec != NULL) {
-            this->SpawnPickup(PICKUP_WARPSTONE, rec->x, rec->y, 0, anchorIndex, 0);
+            this->AddInGameIcon(PICKUP_WARPSTONE, rec->x, rec->y, 0, anchorIndex, 0);
         }
     }
     return true;
@@ -3366,7 +3366,7 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
         }
     } else {
         if (grunt->GetEquippedToolType() == PICKUP_WARPSTONE) {
-            this->LoseLevelWarpStone();
+            this->LostWarpStone();
         }
         m_gruntzLostByPlayer[playerIndex] += 1;
     }
@@ -3801,7 +3801,7 @@ b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
     if (kind == ACTIONOPTION_HIT_PRIMARY) {
         PickupType alt = grunt->GetEquippedToolType();
         if (alt == PICKUP_WAND) {
-            g_gameReg->GetGruntMgr()->HandleTargetSelection(
+            g_gameReg->GetGruntMgr()->OnAction(
                 grunt->LastTilePx().m_x,
                 grunt->LastTilePx().m_y,
                 0,
@@ -3820,15 +3820,8 @@ b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
         PickupType alt = grunt->GetCarriedToyType();
         if (alt == PICKUP_SCROLL) {
             CDynamic* o = grunt->GetSpriteObject();
-            g_gameReg->GetGruntMgr()->HandleTargetSelection(
-                o->m_screenX,
-                o->m_screenY,
-                0,
-                0,
-                false,
-                TARGET_SELECTION_TOY,
-                true
-            );
+            g_gameReg->GetGruntMgr()
+                ->OnAction(o->m_screenX, o->m_screenY, 0, 0, false, TARGET_SELECTION_TOY, true);
         } else if (alt != PICKUP_NONE) {
             i32 v = IDX(alt) + kPickupCursorIdBase;
             m_targetingCursorId = v;
@@ -3842,7 +3835,7 @@ b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
 
 RVA(0x0007b330, 0xc6)
 
-b32 CGruntMgr::SpawnExplosion(i32 x, i32 y, i32 killerPlayerIndex, i32 animationVariant) {
+b32 CGruntMgr::MakeExplosion(i32 x, i32 y, i32 killerPlayerIndex, i32 animationVariant) {
     CDynamicMgr* children = m_world->ChildGroup();
     CSprite* spr =
         children->CreateSprite(0, x, y, 0, "Explosion", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
@@ -3861,7 +3854,7 @@ b32 CGruntMgr::SpawnExplosion(i32 x, i32 y, i32 killerPlayerIndex, i32 animation
 
 // @early-stop
 RVA(0x0007b440, 0x3f0)
-b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 killerPlayerIndex) {
+b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killerPlayerIndex) {
     ApplyGruntAreaEffect(
         centerX,
         centerY,
@@ -4102,7 +4095,7 @@ b32 CGruntMgr::ApplyGruntAreaEffect(
 }
 
 RVA(0x0007be10, 0x34)
-void CGruntMgr::CancelTargeting() {
+void CGruntMgr::ResetActionCursor() {
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     if (m_targetingCursorId == 0 && play->m_cursorTargetValid == false) {
         return;
@@ -4113,7 +4106,7 @@ void CGruntMgr::CancelTargeting() {
 
 // @early-stop
 RVA(0x0007be60, 0x21e)
-b32 CGruntMgr::ResurrectGruntsInArea(i32 centerX, i32 centerY, i32 radiusTiles) {
+b32 CGruntMgr::RessurectGruntzInRadius(i32 centerX, i32 centerY, i32 radiusTiles) {
     i32 centerTileX = centerX >> TILE_SHIFT_PX;
     i32 centerTileY = centerY >> TILE_SHIFT_PX;
     CRect rect(
@@ -4343,11 +4336,11 @@ void CGruntMgr::BeginLevelFinish(FinishLevelReason reason) {
 }
 
 RVA(0x0007c620, 0x500)
-b32 CGruntMgr::SpawnPickup(
-    PickupType pickupType,
+b32 CGruntMgr::AddInGameIcon(
+    i32 pickupType,
     i32 x,
     i32 y,
-    i32 faceDirection,
+    unsigned long faceDirection,
     i32 warpstoneVariant,
     i32 damage
 ) {
@@ -4557,7 +4550,7 @@ b32 CGruntMgr::SpawnPickup(
 }
 
 RVA(0x0007cc60, 0xa7)
-b32 CGruntMgr::SaveSelectionGroup(i32 idx) {
+b32 CGruntMgr::GroupSelectedGruntz(i32 idx) {
     POSITION pos = m_selectionGroups[idx].GetHeadPosition();
     while (pos != NULL) {
         Coord* payload = static_cast<Coord*>(m_selectionGroups[idx].GetNext(pos));
@@ -4630,7 +4623,7 @@ b32 CGruntMgr::SelectGroup(i32 slot) {
 }
 
 RVA(0x0007cf40, 0x12e)
-b32 CGruntMgr::CenterOnGroup(b32 trackUnit) {
+b32 CGruntMgr::CenterOnGruntz(b32 trackUnit) {
     POSITION pos = m_selectedUnitIds.GetHeadPosition();
     if (pos == NULL) {
         return false;
@@ -4803,12 +4796,12 @@ b32 CGruntMgr::ToggleToolTargeting() {
 
     CGrunt* grunt = SoleSelectedGrunt();
     if (grunt != NULL && grunt->GetPlayerIndex() == g_curPlayer) {
-        if (grunt->CanShowStamina() == false) {
+        if (grunt->CanUseItem() == false) {
             CloseActionOptionsMenu();
         } else {
             PickupType v = grunt->GetEquippedToolType();
             if (v == PICKUP_WAND) {
-                g_gameReg->GetGruntMgr()->HandleTargetSelection(
+                g_gameReg->GetGruntMgr()->OnAction(
                     grunt->LastTilePx().m_x,
                     grunt->LastTilePx().m_y,
                     0,
@@ -4844,15 +4837,8 @@ b32 CGruntMgr::ToggleToyTargeting() {
             PickupType kind = grunt->GetCarriedToyType();
             if (kind == PICKUP_SCROLL) {
                 CDynamic* o = grunt->GetSpriteObject();
-                g_gameReg->GetGruntMgr()->HandleTargetSelection(
-                    o->m_screenX,
-                    o->m_screenY,
-                    0,
-                    0,
-                    false,
-                    TARGET_SELECTION_TOY,
-                    true
-                );
+                g_gameReg->GetGruntMgr()
+                    ->OnAction(o->m_screenX, o->m_screenY, 0, 0, false, TARGET_SELECTION_TOY, true);
             } else if (kind != PICKUP_NONE) {
                 m_targetingCursorId = IDX(kind) + kPickupCursorIdBase;
                 (static_cast<CPlay*>(g_gameReg->GetCurrentState()))

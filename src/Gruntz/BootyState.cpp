@@ -356,7 +356,7 @@ b32 CBootyState::OnEnter(i32 previousState) {
         return false;
     }
     m_world->GetDisplayBuffers()->CopyOverlayToBack();
-    FadeSineToBuffer(80, 1000, 0, true);
+    DissolveFadeIn(80, 1000, 0, true);
 
     g_gameReg->World()->SoundRegistry()->PlaySound("BOOTY_LOOP", g_gameReg->GetSoundVolume(), true);
     return true;
@@ -1500,7 +1500,7 @@ b32 CBootyState::OnRestore() {
         ShowSecretz();
     }
     m_world->GetDisplayBuffers()->CopyOverlayToBack();
-    FadeSineToBuffer(80, 1000, 0, true);
+    DissolveFadeIn(80, 1000, 0, true);
     return true;
 }
 
@@ -1671,7 +1671,7 @@ b32 CBootyState::HandleContinueInput() {
             m_world->GetDisplayBuffers()->CopyOverlayToBack();
             m_world->ChildGroup()->RenderChildren(m_world->GetDisplayBuffers()->GetBackBuffer());
             m_world->GetDisplayBuffers()->CopyBackToOverlay();
-            FadeSineToBuffer(80, 1000, 0, true);
+            DissolveFadeIn(80, 1000, 0, true);
             if (!LoadScreen("bg", 0, 0, 0, 0, true)) {
                 return false;
             }
@@ -1686,7 +1686,7 @@ b32 CBootyState::HandleContinueInput() {
                 return false;
             }
             m_world->GetDisplayBuffers()->CopyOverlayToBack();
-            FadeSineToBuffer(80, 1000, 0, true);
+            DissolveFadeIn(80, 1000, 0, true);
             m_sequencePhase = BOOTYSEQ_SECRET_BONUS;
             return true;
         }
@@ -1697,7 +1697,7 @@ b32 CBootyState::HandleContinueInput() {
                 return false;
             }
             m_world->GetDisplayBuffers()->CopyOverlayToBack();
-            FadeSineToBuffer(80, 1000, 0, true);
+            DissolveFadeIn(80, 1000, 0, true);
             return true;
         }
         if (g_gameReg->GetStatsMgr()->GetLevelNumber() == IDX(QUESTLEVEL_CAMPAIGN_LAST)) {
@@ -1993,7 +1993,7 @@ b32 CMultiBootyState::OnEnter(i32 previousState) {
         return loaded;
     }
     m_world->GetDisplayBuffers()->CopyOverlayToBack();
-    FadeSineToBuffer(80, 1000, 0, true);
+    DissolveFadeIn(80, 1000, 0, true);
 
     g_gameReg->World()->SoundRegistry()->PlaySound("BOOTY_LOOP", g_gameReg->GetSoundVolume(), true);
     return true;
@@ -2460,7 +2460,7 @@ b32 CMultiBootyState::OnRestore() {
     }
     DrawBattleStats();
     m_world->GetDisplayBuffers()->CopyOverlayToBack();
-    FadeSineToBuffer(80, 1000, 0, true);
+    DissolveFadeIn(80, 1000, 0, true);
     return true;
 }
 

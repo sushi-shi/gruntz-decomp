@@ -10,7 +10,7 @@
 #include <string.h>
 
 RVA(0x001794b0, 0x21)
-b32 CNetProviderNode::IsIpxProvider() {
+b32 CNetService::IsIpxProvider() {
     if (m_providerGuid == NULL) {
         return false;
     }
@@ -18,7 +18,7 @@ b32 CNetProviderNode::IsIpxProvider() {
 }
 
 RVA(0x001794e0, 0x21)
-b32 CNetProviderNode::IsTcpIpProvider() {
+b32 CNetService::IsTcpIpProvider() {
     if (m_providerGuid == NULL) {
         return false;
     }
@@ -26,7 +26,7 @@ b32 CNetProviderNode::IsTcpIpProvider() {
 }
 
 RVA(0x00179510, 0x21)
-b32 CNetProviderNode::IsModemProvider() {
+b32 CNetService::IsModemProvider() {
     if (m_providerGuid == NULL) {
         return false;
     }
@@ -34,7 +34,7 @@ b32 CNetProviderNode::IsModemProvider() {
 }
 
 RVA(0x00179540, 0x21)
-b32 CNetProviderNode::IsSerialProvider() {
+b32 CNetService::IsSerialProvider() {
     if (m_providerGuid == NULL) {
         return false;
     }
@@ -42,7 +42,7 @@ b32 CNetProviderNode::IsSerialProvider() {
 }
 
 RVA(0x00179570, 0x21)
-b32 CNetProviderNode::IsEngageProvider() {
+b32 CNetService::IsEngageProvider() {
     if (m_providerGuid == NULL) {
         return false;
     }

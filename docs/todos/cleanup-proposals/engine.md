@@ -11,8 +11,6 @@ inline-trace` prints it.
 | `CGameApp::InitDefault(HINSTANCE, char*)` | `int Init(HANDLE, LPCSTR)` | 0x80d20 | 0.22% | proven |
 | `CGruntzApp::Init(HINSTANCE, char*, char*, char*, int, int, int)` | `int Init(HANDLE, LPCSTR, LPCSTR, char*, ...)`, three numbers | 0x80930 | 0.27% | likely |
 | `CGameApp::InitInstance` | `Init`, the third overload | no jump | | inferred |
-| `CAniMgr::FindAnimation` | `CAni* GetAni(const char*)` | 0x6b2a0 | 0.20% | proven |
-| `CLogicMgr::FindTemplate` | `CLogic* GetLogic(const char*)` | 0x9cab0 | 0.17% | proven |
 | `CDynamicMgr::NextSpriteChild` | `CSprite* GetNextSprite()` | 0x31250 | 0.05% | likely |
 | `CWapObj::IsReady` | `virtual int Init()` | 0xd5da0 | 0.45% | likely |
 

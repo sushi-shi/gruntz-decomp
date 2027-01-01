@@ -141,7 +141,7 @@ b32 CGrunt::UpdateShovelz() {
                         TileCenterPixel(bestTile.m_x),
                         TileCenterPixel(bestTile.m_y)
                     );
-                    SetEntrancePos(1, 1);
+                    StopGrunt(1, 1);
                 } else {
                     MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetArrivalFlags(), 1, 0);
                 }
@@ -160,7 +160,7 @@ b32 CGrunt::UpdateShovelz() {
         || (cell.m_flags & IDX(CELL_FLAG_COVERED_POWERUP)) != 0) {
         m_triggerMgr
             ->UseTool(GetPlayerIndex(), GetUnitIndex(), TileCenterPixel(col), TileCenterPixel(row));
-        SetEntrancePos(1, 1);
+        StopGrunt(1, 1);
         ResetDwell();
     }
     return true;

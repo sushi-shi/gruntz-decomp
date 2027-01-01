@@ -149,7 +149,7 @@ b32 CCreditsState::OnExit(i32 nextState) {
     GetGameManager()->GetMidiMgr()->EndCurrent();
     GetGameManager()->GetMidiMgr()->ClearSequences();
     m_stateResources = GetRezMgr()->GetDirFromPath("STATEZ_ATTRACT");
-    LoadAndPresentTitlePage("TITLE", 0, 0, 1, 0);
+    LoadAndDisplayScreen("TITLE", 0, 0, 1, 0);
     return true;
 }
 
@@ -195,8 +195,8 @@ b32 CCreditsState::OnUpdate() {
         }
     }
 
-    StepVideo();
-    DrawScrollingCredits();
+    UpdateMovie();
+    UpdateCredits();
 
     CPageMgr* buffers = m_world->GetDisplayBuffers();
     buffers->GetFrontSurface()->GetSurface()->Flip(NULL);
@@ -309,13 +309,13 @@ b32 CCreditsState::InitAttractTitle() {
     CDDSurface* surface = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
     surface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
     m_world->GetDisplayBuffers()->CopyBackToOverlay();
-    FadeSineToBuffer(80, 1000, 0, true);
+    DissolveFadeIn(80, 1000, 0, true);
     return true;
 }
 
 // @early-stop
 RVA(0x000396f0, 0x2b8)
-b32 CCreditsState::DrawScrollingCredits() {
+b32 CCreditsState::UpdateCredits() {
     if (m_world == NULL) {
         return false;
     }
@@ -416,7 +416,7 @@ b32 CCreditsState::FinishState() {
 }
 
 RVA(0x00039c60, 0x7a)
-b32 CCreditsState::StepVideo() {
+b32 CCreditsState::UpdateMovie() {
     if (!m_videoPlaying) {
         return true;
     }

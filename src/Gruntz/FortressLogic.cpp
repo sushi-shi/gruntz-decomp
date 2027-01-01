@@ -395,7 +395,7 @@ i32 CExitTrigger::Idle() {
             CPlayerSlot* loser = &g_gameReg->GetPlayer(owningPlayer);
             CPlayerSlot* winner = &g_gameReg->GetPlayer(hitPlayerIndex);
             if (loser != NULL) {
-                g_gameReg->GetChatMgr()->AddMessage(
+                g_gameReg->GetChatMgr()->AddString(
                     loser->GetName() + " was conquered by " + winner->GetName() + "!",
                     GAME_TEXT_FLAGS_NONE,
                     0x11
@@ -1420,7 +1420,7 @@ b32 CWarlord::SetPanic() {
                     RVA_DYNINIT(0x000455d0, 0xa, s_alert)
                     DATA(0x002446fc)
                     static CString s_alert("ALERT - Your Fort is under attack!");
-                    g_gameReg->GetChatMgr()->AddMessage(
+                    g_gameReg->GetChatMgr()->AddString(
                         static_cast<LPCTSTR>(
                             g_buteMgr.GetString("Warlordz", "NotifyString", s_alert)
                         ),

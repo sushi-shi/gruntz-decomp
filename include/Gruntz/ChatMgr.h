@@ -28,7 +28,11 @@ public:
     b32 Init(unsigned long messageHoldMs, unsigned long crowdedMessageHoldMs);
     void RemoveAll();
     void Term();
-    b32 AddMessage(const char* messageText, GZ_ENUM_PARAM(GameTextFlags, i32) flags, i32 colorTint);
+    b32 AddString(
+        const char* messageText,
+        GZ_ENUM_PARAM(GameTextFlags, unsigned long) flags,
+        u32 colorTint
+    );
     void Update(unsigned long deltaMs);
 
     b32 OnChar(i32 charCode, long keyData);
@@ -50,7 +54,7 @@ public:
     b32 RenderInputText(HDC hdc, i32 maxWidth, RECT* rect);
     b32 DrawString(const char* text, HDC hdc, RECT* rect, UINT format);
     b32 DrawCenteredString(
-        const CString* sourceText,
+        CString* sourceText,
         HDC hdc,
         RECT* bounds,
         b32 useMessageFont,

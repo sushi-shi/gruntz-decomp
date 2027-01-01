@@ -87,7 +87,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                     Coord targetTile;
                     enemy->GetScreenTile(&targetTile);
                     if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
-                        SetEntrancePos(1, 1);
+                        StopGrunt(1, 1);
                         Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
                         SetAiState(AISTATE_CHASE);
@@ -109,7 +109,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
-                        SetEntrancePos(1, 1);
+                        StopGrunt(1, 1);
                     }
                 } else {
                     ResetArrivalReroll();

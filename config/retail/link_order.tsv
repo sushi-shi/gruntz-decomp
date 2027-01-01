@@ -242,7 +242,7 @@
 222	dibpal	0x00176df0	0x00177652	lib	DibMgr	15	position
 223	netmgrreporterror	0x00177670	0x001780a1	lib	NetMgr	2	position
 224	netmgr	0x001780b0	0x001794aa	lib	NetMgr	43	position
-225	netprovidernode	0x001794b0	0x00179591	lib	NetMgr	5	position
+225	netservice	0x001794b0	0x00179591	lib	NetMgr	5	position
 226	session	0x001795a0	0x001796ba	lib	NetMgr	2	position
 227	player	0x001796c0	0x001796ff	lib	NetMgr	1	position
 228	font	0x00179700	0x00179bd4	lib	Font	10	position

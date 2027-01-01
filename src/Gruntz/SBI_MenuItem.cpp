@@ -115,9 +115,9 @@ b32 CSBI_MenuItem::SetState(SbiMenuItemState state, b32 playHighlightSound) {
     }
 
     if (state == MENUITEM_SELECTED) {
-        m_owner->ClearActiveTabContent();
+        m_owner->RemoveSelectedTabItems();
         m_owner->SetActiveTab(static_cast<StatusBarTab>(IDX(m_cmd)));
-        m_owner->BuildActiveTabContent();
+        m_owner->AddSelectedTabItems();
         m_owner->Redraw();
     } else if (state == MENUITEM_HIGHLIGHT && playHighlightSound) {
         g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT2");

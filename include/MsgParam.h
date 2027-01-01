@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_MSGPARAM_H
 #define GRUNTZ_MSGPARAM_H
 
-struct CNetProviderNode;
+class CNetService;
 struct SaveSlot;
 class CSession;
 class CPlayer;
@@ -11,7 +11,7 @@ union MsgParam {
     WPARAM m_wparam;
     LONG m_long;
     const char* m_str;
-    CNetProviderNode* m_provider;
+    CNetService* m_provider;
     CSession* m_sessionListing;
     CPlayer* m_player;
     HICON m_icon;

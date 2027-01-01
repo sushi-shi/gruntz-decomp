@@ -5,7 +5,7 @@
 
 class CVoiceMgr;
 
-void ButeParseErrorSink(const char* msg);
+void DisplayMessage(const char* msg);
 
 extern i32 g_attractStateCount;
 

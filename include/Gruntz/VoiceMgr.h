@@ -94,8 +94,11 @@ public:
 
     CRezItm* SelectVoiceVariant(i32 voiceGroup, i32 variantIndex);
     b32 UnusedVoiceQuery(i32 unused);
-    b32 BuildVoiceGroups();
 
+private:
+    b32 AddSetLists();
+
+public:
     CSetList* GetVoiceGroup(i32 index) const {
         return static_cast<CSetList*>(m_voiceGroups.GetAt(index));
     }
@@ -118,7 +121,11 @@ public:
         i32 priority,
         i32 percent
     );
-    CSetList* BuildVoiceGroup(i32 voiceGroup);
+
+private:
+    CSetList* AddSetList(i32 voiceGroup);
+
+public:
     b32 IsAnyVoicePlaying();
     b32 IsVoicePlaying(i32 slotIndex);
     void StopVoice(i32 sourceObjectId);

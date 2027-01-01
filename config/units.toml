@@ -610,8 +610,8 @@ flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "netprovidernode"
-source = "src/NetMgr/NetProviderNode.cpp"
+unit = "netservice"
+source = "src/NetMgr/NetService.cpp"
 flags = "cpp"
 pch = "auto"
 

@@ -189,18 +189,18 @@ rva	size	name	kind	note
 0x1eff08	0x24	??_7CSound@@6B@	primary	sound cue
 0x1eff30	0x3c	??_7CVirtPage@@6B@	primary	
 0x1eff70	0x2c	??_7CDDrawFrontSurface@@6B@	primary	front surface
-0x1effa0	0x2c	??_7CRenderSurface@@6B@	primary	
+0x1effa0	0x2c	??_7CPage@@6B@	primary	
 0x1effd0	0x4c	??_7CDotObject@@6B@	primary	dot object
 0x1f0020	0x40	??_7CDynamic@@6B@	primary	
 0x1f0060	0x44	??_7CDeferredObject@@6B@	primary	deferred object
 0x1f00a8	0x40	??_7CSprite@@6B@	primary	sprite object
 0x1f00e8	0x40	??_7CContainerObject@@6B@	primary	
 0x1f0128	0x24	??_7CAniAdvanceCursor@@6B@	primary	
-0x1f0150	0x48	??_7CGameLevel@@6B@	primary	
+0x1f0150	0x48	??_7CWorldMgr@@6B@	primary	
 0x1f0198	0x48	??_7CUniformTileImageSet@@6B@	primary	uniform tile image set
 0x1f01e0	0x48	??_7CRectTileImageSet@@6B@	primary	rect tile image set
 0x1f0228	0x48	??_7CPixelTileImageSet@@6B@	primary	pixel tile image set
-0x1f0270	0x30	??_7CLevelPlane@@6B@	primary	
+0x1f0270	0x30	??_7CPlane@@6B@	primary	
 0x1f02a8	0x14	??_7CWwdGridIter@@6B@	primary	
 0x1f02c0	0x14	??_7CAniFrameRecord@@6B@	primary	
 0x1f02d8	0x38	??_7CDDrawPaletteResource@@6B@	primary	palette resource
@@ -221,7 +221,7 @@ rva	size	name	kind	note
 0x1f0518	0x4	??_7?$zSymTab@VCSymTabItem@CButeMgr@@@@6BzPtrColl@@@	secondary	zPtrColl sub-object for typed Bute item table
 0x1f051c	0x4	??_7?$zSymTab@VCSymTabItem@CButeMgr@@@@6B@	primary	typed Bute item table specialization
 0x1f051c	0x4	??_7?$zSymTab@VCSymTabItem@CButeMgr@@@@6BzErrHandling@@@	secondary	primary-base alias for typed Bute item table
-0x1f0748	0x14	??_7CNetProviderNode@@6B@	primary	DirectPlay provider node
+0x1f0748	0x14	??_7CNetService@@6B@	primary	DirectPlay provider node
 0x1f0760	0x14	??_7CSession@@6B@	primary	DirectPlay session listing
 0x1f0778	0x14	??_7CPlayer@@6B@	primary	DirectPlay player node
 0x1f0790	0x14	??_7?$CArray@PAVCFader@@PAV1@@@6B@	primary	MFC CArray instantiation

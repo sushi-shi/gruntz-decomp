@@ -99,7 +99,7 @@ b32 CGrunt::UpdateGauntletz() {
                             0,
                             IDX(CELL_FLAG_BREAKABLE)
                         )) {
-                        SetEntrancePos(1, 1);
+                        StopGrunt(1, 1);
                         Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
                         m_aiState = AISTATE_CHASE;
@@ -121,7 +121,7 @@ b32 CGrunt::UpdateGauntletz() {
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
-                        SetEntrancePos(1, 1);
+                        StopGrunt(1, 1);
                     }
                 } else {
                     ResetArrivalReroll();
@@ -199,7 +199,7 @@ b32 CGrunt::UpdateGauntletz() {
         Coord* step = GetHeadCoord();
         BrickzCell& cell = g_gameReg->GetMapMgr()->CellAtUnchecked(step->m_x, step->m_y);
         if ((cell.m_flags & IDX(CELL_FLAG_BREAKABLE)) != 0) {
-            SetEntrancePos(1, 1);
+            StopGrunt(1, 1);
             if (!CoordsEmpty()) {
                 RecycleCoords();
             }

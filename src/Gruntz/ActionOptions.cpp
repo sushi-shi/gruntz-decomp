@@ -113,7 +113,7 @@ void CActionOptions::Term() {
 }
 
 RVA(0x00009300, 0x14)
-i32 CActionOptions::RefreshIfActive(i32 unusedDeltaMs) {
+i32 CActionOptions::Update(unsigned long unusedDeltaMs) {
     if (m_active) {
         Refresh();
     }
@@ -140,7 +140,7 @@ i32 CActionOptions::Refresh() {
         } else if (prim == PICKUP_BRICK) {
             m_buttonIcon[0] = grunt->GetBrickPickupType();
         }
-        if (!grunt->CanShowStamina()) {
+        if (!grunt->CanUseItem()) {
             m_buttonState[0] = ACTIONOPTION_DISABLED;
         } else if (m_buttonState[0] == ACTIONOPTION_DISABLED) {
             m_buttonState[0] = ACTIONOPTION_NORMAL;

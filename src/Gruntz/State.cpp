@@ -207,7 +207,7 @@ b32 CState::DisplayScreen(
 }
 
 RVA(0x000fa350, 0x84)
-b32 CState::LoadAndPresentTitlePage(
+b32 CState::LoadAndDisplayScreen(
     const char* titleName,
     i32 unused1,
     i32 unused2,
@@ -390,7 +390,7 @@ b32 CState::DissolveFade(i32 intensityPercent, unsigned long durationMs, unsigne
 }
 
 RVA(0x000fa8f0, 0x118)
-b32 CState::FadeSineToBuffer(
+b32 CState::DissolveFadeIn(
     i32 intensityPercent,
     unsigned long durationMs,
     unsigned long leadMs,

@@ -70,7 +70,7 @@ RVA(0x000f9880, 0x43)
 b32 CSplashState::OnEnter(i32 previousState) {
     while (ShowCursor(false) >= 0) {
     }
-    LoadAndPresentTitlePage(s_titleName, 1, 1, 1, 0);
+    LoadAndDisplayScreen(s_titleName, 1, 1, 1, 0);
     m_splashCountdownMs = 60000;
     return true;
 }
@@ -131,7 +131,7 @@ b32 CSplashState::OnRestore() {
     }
     while (ShowCursor(false) >= 0) {
     }
-    return LoadAndPresentTitlePage(s_titleName, 0, 0, 1, 0);
+    return LoadAndDisplayScreen(s_titleName, 0, 0, 1, 0);
 }
 
 RVA(0x000f9af0, 0x3e)
@@ -141,7 +141,7 @@ b32 CSplashState::OnRebuild() {
     }
     while (ShowCursor(false) >= 0) {
     }
-    return LoadAndPresentTitlePage(s_titleName, 0, 0, 1, 0);
+    return LoadAndDisplayScreen(s_titleName, 0, 0, 1, 0);
 }
 
 RVA(0x000f9b40, 0x37)

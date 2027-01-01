@@ -68,10 +68,10 @@ b32 CGrunt::UpdateWandz() {
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
-                        SetEntrancePos(1, 1);
+                        StopGrunt(1, 1);
                     }
                 } else {
-                    ResetIdleAnimation(1, 1, 0);
+                    SetIdle(1, 1, 0);
                     m_arrivalRerollTiming.Start(GetRandom(29999) + 30000);
                 }
                 ResetDwell();

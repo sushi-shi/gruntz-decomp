@@ -321,7 +321,7 @@ i32 CPlay::LoadWorld(i32 unused) {
     m_world->GetLevel()->ReleaseChildren();
     if (!m_mgr->m_strWorldFile.IsEmpty()) {
         if (m_mgr->m_isBuiltInBattlezLevel != false) {
-            CString key = "BATTLEZ_" + m_mgr->GetWorldFileName();
+            CString key = "BATTLEZ_" + m_mgr->GetExternalWorld();
             CRezItm* node = m_gameResources->GetRezFromPath(key, REZ_TAG_WWD);
             if (node == NULL) {
                 return 0;
@@ -330,7 +330,7 @@ i32 CPlay::LoadWorld(i32 unused) {
                 return 0;
             }
         } else if (m_mgr->m_isBuiltInMultiplayerLevel != false) {
-            CString key = "MULTI_" + m_mgr->GetWorldFileName();
+            CString key = "MULTI_" + m_mgr->GetExternalWorld();
             CRezItm* node = m_gameResources->GetRezFromPath(key, REZ_TAG_WWD);
             if (node == NULL) {
                 return 0;
@@ -339,7 +339,7 @@ i32 CPlay::LoadWorld(i32 unused) {
                 return 0;
             }
         } else {
-            if (m_world->GetLevel()->LoadFromFile(m_mgr->GetWorldFileName()) == 0) {
+            if (m_world->GetLevel()->LoadFromFile(m_mgr->GetExternalWorld()) == 0) {
                 return 0;
             }
         }

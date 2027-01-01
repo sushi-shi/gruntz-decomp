@@ -40,7 +40,7 @@ void CCheatMgr::Term() {
 }
 
 RVA(0x00022be0, 0x71)
-b32 CCheatMgr::AddCheat(const char* code, i32 commandId, i32 flags) {
+b32 CCheatMgr::SetCheat(const char* code, u32 commandId, unsigned long flags) {
     if (FindCheat(code) != NULL) {
         return false;
     }
@@ -57,7 +57,7 @@ b32 CCheatMgr::AddCheat(const char* code, i32 commandId, i32 flags) {
 // The codes are stored as CheckCode compares them: in capitals, with s_codeOffset added
 // to each letter.
 RVA(0x00022c80, 0x173)
-void CCheatMgr::RegisterCheats() {
+void CCheatMgr::SetDefaultCheats() {
     // MPFPS, MPPOS, MPOBJECTS, MPNOINFO, MPSTOPWATCH
     AddNonCheat("\x8a\x8d\x83\x8d\x90", IDX(CHEAT_FRAME_RATE_DISPLAY));
     AddNonCheat("\x8a\x8d\x8d\x8c\x90", IDX(CHEAT_WORLD_POSITION_DISPLAY));
@@ -103,7 +103,7 @@ void CCheatMgr::LoadCheatConfig() {
                         g_buteMgr.GetInt(section, "Value", IDX(CHEAT_KEVIN_LAMBERT_ALT))
                     );
                 } else {
-                    AddCheat(
+                    SetCheat(
                         g_buteMgr.GetString(section, "Text", noText),
                         g_buteMgr.GetInt(section, "Value", IDX(CHEAT_KEVIN_LAMBERT_ALT)),
                         CHEAT_ENTRY_NO_FLAGS
@@ -115,7 +115,7 @@ void CCheatMgr::LoadCheatConfig() {
 }
 
 RVA(0x00023090, 0xfc)
-b32 CCheatMgr::CheckCode(CString code) {
+b32 CCheatMgr::TryCheat(CString code) {
     code.MakeUpper();
     for (i32 i = 0; i < code.GetLength(); i++) {
         code.SetAt(i, static_cast<char>(code[i] + s_codeOffset));

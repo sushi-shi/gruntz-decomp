@@ -56,7 +56,7 @@ b32 CHelpState::OnEnter(i32 previousState) {
     if (!LoadScreen("HELP", 0, 0, 0, 0, true)) {
         return false;
     }
-    FadeSineToBuffer(80, 1000, 0, true);
+    DissolveFadeIn(80, 1000, 0, true);
     return true;
 }
 
@@ -102,7 +102,7 @@ b32 CHelpState::OnRestore() {
     }
     while (ShowCursor(false) >= 0) {
     }
-    b32 presented = LoadAndPresentTitlePage("HELP", 0, 0, 1, 0);
+    b32 presented = LoadAndDisplayScreen("HELP", 0, 0, 1, 0);
     while (ShowCursor(false) >= 0) {
     }
     return presented;
@@ -115,7 +115,7 @@ b32 CHelpState::OnRebuild() {
     }
     while (ShowCursor(false) >= 0) {
     }
-    return LoadAndPresentTitlePage("HELP", 0, 0, 1, 0);
+    return LoadAndDisplayScreen("HELP", 0, 0, 1, 0);
 }
 
 RVA(0x000953f0, 0x37)

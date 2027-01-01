@@ -84,7 +84,7 @@ b32 CAttract::OnEnter(i32 previousState) {
     i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
     CString titleName;
     titleName.Format("TITLE%d", titleNumber);
-    LoadAndPresentTitlePage(titleName, 0, 0, 1, 0);
+    LoadAndDisplayScreen(titleName, 0, 0, 1, 0);
     CPageMgr* buffers = World()->GetDisplayBuffers();
     buffers->CopyFrontToSurface(buffers->GetBackBuffer());
 
@@ -170,7 +170,7 @@ b32 CAttract::OnRestore() {
     i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
     CString titleName;
     titleName.Format("TITLE%d", titleNumber);
-    return LoadAndPresentTitlePage(titleName, 0, 0, 1, 0);
+    return LoadAndDisplayScreen(titleName, 0, 0, 1, 0);
 }
 
 RVA(0x00014630, 0xbd)
@@ -184,7 +184,7 @@ b32 CAttract::OnRebuild() {
     i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
     CString titleName;
     titleName.Format("TITLE%d", titleNumber);
-    return LoadAndPresentTitlePage(titleName, 0, 0, 1, 0);
+    return LoadAndDisplayScreen(titleName, 0, 0, 1, 0);
 }
 
 RVA(0x00014720, 0x37)

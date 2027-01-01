@@ -6,7 +6,7 @@
 class CWap;
 class CDynamic;
 
-void RegisterGameObjectLogicTypes(CWap* ctx);
+void AddLogics(CWap* ctx);
 
 i32 AniCycle(CDynamic* obj);
 i32 DoNothingNormal(CDynamic* obj);

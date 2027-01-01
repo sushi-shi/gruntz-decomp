@@ -60,7 +60,7 @@ GUID g_directPlayEngageProviderGuid =
     {0xd223b400, 0x0a7d, 0x11d1, {0x90, 0xc3, 0x00, 0x60, 0x97, 0x72, 0x58, 0x40}};
 
 RVA(0x001780b0, 0xbb)
-b32 CNetMgr::Init(CNetProviderNode* provider, GUID appGuid) {
+b32 CNetMgr::Init(CNetService* provider, GUID appGuid) {
     GUID* guid = provider->m_providerGuid;
     if (guid == NULL) {
         return false;
@@ -173,8 +173,8 @@ static BOOL __stdcall NetEnumProviderCallback(
 }
 
 RVA(0x00178360, 0xc8)
-CNetProviderNode* CNetMgr::AddProvider(GUID* providerGuid, const char* providerName) {
-    CNetProviderNode* node = new CNetProviderNode();
+CNetService* CNetMgr::AddProvider(GUID* providerGuid, const char* providerName) {
+    CNetService* node = new CNetService();
 
     if (providerGuid == NULL || providerName == NULL) {
         delete node;
@@ -191,7 +191,7 @@ RVA(0x00178430, 0x3a)
 void CNetMgr::ClearProviders() {
     POSITION pos = m_providers.GetHeadPosition();
     while (pos != NULL) {
-        delete static_cast<CNetProviderNode*>(m_providers.GetNext(pos));
+        delete static_cast<CNetService*>(m_providers.GetNext(pos));
     }
     m_providers.RemoveAll();
     m_providerCursor = NULL;
@@ -206,7 +206,7 @@ void CNetMgr::FillProviderList(HWND hList, i32 excludedProviderKinds) {
 
     ListBox_ResetContent(hList);
 
-    CNetProviderNode* provider = GetFirstProvider();
+    CNetService* provider = GetFirstProvider();
     while (provider != NULL) {
         if ((excludedProviderKinds & NETPROVIDER_EXCLUDE_TCPIP) && provider->IsTcpIpProvider()) {
             provider = GetNextProvider();
@@ -225,7 +225,7 @@ void CNetMgr::FillProviderList(HWND hList, i32 excludedProviderKinds) {
 }
 
 RVA(0x00178590, 0x78)
-CNetProviderNode* CNetMgr::SelectCurrentProvider(HWND hList) {
+CNetService* CNetMgr::SelectCurrentProvider(HWND hList) {
     if (hList == NULL) {
         return NULL;
     }
@@ -248,7 +248,7 @@ CNetProviderNode* CNetMgr::SelectCurrentProvider(HWND hList) {
     }
 
     // API-forced: the list box keeps the node pointer as its item data.
-    m_selectedProvider = reinterpret_cast<CNetProviderNode*>(itemData);
+    m_selectedProvider = reinterpret_cast<CNetService*>(itemData);
     return m_selectedProvider;
 }
 
@@ -760,8 +760,8 @@ i32 CNetMgr::GetConnectionLatency(DWORD flags) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00179270, 0x89)
-CNetProviderNode* CNetMgr::FindProvider(i32 providerKind) {
-    CNetProviderNode* provider = GetFirstProvider();
+CNetService* CNetMgr::FindProvider(i32 providerKind) {
+    CNetService* provider = GetFirstProvider();
     while (provider) {
         switch (providerKind) {
             case NETPROVIDER_FIND_TCPIP:
@@ -786,7 +786,7 @@ CNetProviderNode* CNetMgr::FindProvider(i32 providerKind) {
     return NULL;
 }
 
-RVA_COMPGEN(0x00179320, 0x1e, ??_GCNetProviderNode@@UAEPAXI@Z)
+RVA_COMPGEN(0x00179320, 0x1e, ??_GCNetService@@UAEPAXI@Z)
 RVA_COMPGEN(0x00179390, 0x1e, ??_GCSession@@UAEPAXI@Z)
 
 RVA_COMPGEN(0x00179400, 0x1e, ??_GCPlayer@@UAEPAXI@Z)

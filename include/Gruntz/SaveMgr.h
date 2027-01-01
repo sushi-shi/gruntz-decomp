@@ -80,7 +80,7 @@ public:
     i32 Encode(void* slot);
     i32 Decode(void* slot);
     SaveSlot* GetSlot(i32 index);
-    b32 SlotFileExistsAt(i32 index);
+    b32 ExistSlot(i32 index);
     b32 SetSlot(i32 index, const char* name, CGruntzMgr* mgr);
     b32 CopySlotAt(i32 index, const SaveSlot* src);
     b32 DeleteSlot(SaveSlot* slot);

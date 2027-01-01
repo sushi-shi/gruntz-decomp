@@ -88,12 +88,12 @@ rva	unit	function	lost_max	cur
 0x0a3460	lightfxrender	?Update@CMiniMap@@QAEHHH@Z	69.2227	68.2899
 0x183b60	menupage	?Draw@CMenuPage@@QAEHPAVCVirtPage@@@Z	100.0000	99.9806
 0x0c0590	multimgr	?ComputeChecksum@CMultiMgr@@QAEHXZ	96.4662	96.3987
-0x0d0db0	play	?HandleDragMove@CPlay@@UAEHHHH@Z	97.4138	93.5785
+0x0d0db0	play	?UpdateDrag@CPlay@@UAEHHHH@Z	97.4138	93.5785
 0x0cbcc0	play	?OnKeyDown@CPlay@@UAEHHJ@Z	92.6943	92.2827
 0x0ce660	play	?OnLButtonDblClick@CPlay@@UAEHGHH@Z	98.9791	96.4843
 0x0cdb10	play	?OnLButtonDown@CPlay@@UAEHGHH@Z	91.1149	89.7982
 0x0d9290	play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477
-0x0d0b30	play	?SaveUnderAndDrawCursor@CPlay@@QAEHPAVCVirtPage@@@Z	100.0000	99.9755
+0x0d0b30	play	?DrawCursor@CPlay@@IAEHPAVCVirtPage@@@Z	100.0000	99.9755
 0x0d1ac0	play	?StepScroll@CPlay@@QAEXXZ	100.0000	78.2069
 0x0d2dd0	play	?ValidateLevelTiles@CPlay@@QAEHXZ	91.7086	91.4117
 0x0dec60	projectile	??0CProjectile@@QAE@PAVCDynamic@@@Z	99.7721	48.4367
@@ -113,10 +113,10 @@ rva	unit	function	lost_max	cur
 0x075e90	terraintileloader	?GruntUsingItem@CGruntMgr@@QAEHHHHHHH@Z	86.1938	85.7626
 0x10ee20	tilelogicpump	??0CCheckpointTrigger@@QAE@PAVCDynamic@@@Z	99.9398	99.8675
 0x10f6a0	tilelogicpump	?TryActivateCheckpoint@CCheckpointTrigger@@QAEHXZ	100.0000	98.3602
-0x07cf40	gruntmgr	?CenterOnGroup@CGruntMgr@@QAEHH@Z	100.0000	94.7345
+0x07cf40	gruntmgr	?CenterOnGruntz@CGruntMgr@@QAEHH@Z	100.0000	94.7345
 0x078430	gruntmgr	?DeselectAllGruntz@CGruntMgr@@QAEXXZ	100.0000	99.3902
 0x07b1b0	gruntmgr	?CheckActionOptions@CGruntMgr@@QAEHHH@Z	100.0000	95.7549
-0x079520	gruntmgr	?HandleTargetSelection@CGruntMgr@@QAEHHHHHHW4TargetSelectionKind@@H@Z	99.8538	90.7510
+0x079520	gruntmgr	?OnAction@CGruntMgr@@QAEHHHHHHHH@Z	99.8538	90.7510
 0x0798d0	gruntmgr	?OpenActionOptionsMenu@CGruntMgr@@QAEHHHHH@Z	100.0000	96.6045
 0x07d450	gruntmgr	?ToggleToolTargeting@CGruntMgr@@QAEHXZ	100.0000	92.0121
 0x07d5c0	gruntmgr	?ToggleToyTargeting@CGruntMgr@@QAEHXZ	100.0000	99.1892

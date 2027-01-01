@@ -130,7 +130,7 @@ public:
         Term();
     }
 
-    b32 BuildActiveTabContent();
+    b32 AddSelectedTabItems();
     b32 AddGameTabItems();
 
     void StartDestructWarning(i32 countdownMs);
@@ -151,7 +151,7 @@ public:
     void ResetResourceChip(i32 category, i32 row);
     b32 AddResourceChip(i32 category, i32 pickup, i32 row);
     b32 AddResourceChip(i32 pickup, i32 row);
-    b32 ConsumeReadyGrunt();
+    b32 TakeGrunt();
     void LockDestructButton(b32 stopWarning);
 
     b32 AddAllItems();
@@ -162,8 +162,8 @@ public:
     b32 Draw();
     b32 OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY);
     b32 Update(unsigned long deltaMs);
-    void BuildGameTabResumeButton(b32 show);
-    void BuildGameTabPauseButton();
+    void Pause(b32 show);
+    void UnPause();
 
     b32 StartOven(i32 idx);
     void UpdateConveyorBelts();
@@ -189,7 +189,7 @@ public:
     b32 SetMenuItemState(i32 cmd, i32 state);
 
     void Term();
-    b32 TryActivate();
+    b32 RestoreAllItems();
     b32 Redraw();
     b32 GrabToolChip(i32 row);
     b32 GrabToyChip(i32 row);
@@ -204,18 +204,18 @@ public:
 
     b32 OnLButtonUp(u16 keyFlags, i32 screenX, i32 screenY);
     b32 OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY);
-    CStatusBarItem* HitTestItems(i32 screenX, i32 screenY);
+    CStatusBarItem* GetItemByPoint(i32 screenX, i32 screenY);
     void RemoveAllItems(b32 deleteCollapsedSprite);
-    void ClearActiveTabContent();
+    void RemoveSelectedTabItems();
     void AddTabItem(StatusBarTab tab, CStatusBarItem* item) {
         m_tabLists[IDX(tab)].AddTail(item);
     }
     b32 HideSideTab(i32 unitIndex);
     void FinishResourcePlacement(b32 consumed, i32 pickup);
     void ResetResourceChipz();
-    b32 TryDiscardSelectedResourceAt(i32 screenX, i32 screenY, i32 pickup);
-    void CloseLevelOverlay();
-    b32 SelectGruntOvenForPlacement(i32 idx);
+    b32 ShredChip(i32 screenX, i32 screenY, i32 pickup);
+    void RemoveDialog();
+    b32 GrabGrunt(i32 idx);
     b32 SelectUnitAndCenterCamera(i32 unitIndex, b32 trackUnit);
 
     RECT* GetBarRect() {

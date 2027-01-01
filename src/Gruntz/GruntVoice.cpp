@@ -188,7 +188,7 @@ i32 CGruntVoice::BeginPlayback(
 }
 
 RVA(0x0011a870, 0x38)
-void CGruntVoice::ResetPlayback() {
+void CGruntVoice::Stop() {
     m_stream = NULL;
     SET_ANIMATION_ACT("A");
     m_priority = 0;

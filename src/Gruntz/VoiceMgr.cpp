@@ -35,7 +35,7 @@ b32 CVoiceMgr::Init(CGruntzMgr* game) {
     m_game = game;
     m_world = game->World();
     m_voiceVolume = VOLUME_PCT_MAX;
-    return BuildVoiceGroups() != false;
+    return AddSetLists() != false;
 }
 
 RVA(0x0011ae30, 0x95)
@@ -512,17 +512,17 @@ CRezItm* CVoiceMgr::SelectVoiceVariant(i32 voiceGroup, i32 variantIndex) {
 }
 
 RVA(0x0011c1a0, 0x46)
-b32 CVoiceMgr::BuildVoiceGroups() {
+b32 CVoiceMgr::AddSetLists() {
     m_voiceGroups.RemoveAll();
     m_voiceGroups.SetAtGrow(0, NULL);
     for (i32 i = 1; i < VOICE_GROUP_COUNT; i++) {
-        m_voiceGroups.SetAtGrow(i, BuildVoiceGroup(i));
+        m_voiceGroups.SetAtGrow(i, AddSetList(i));
     }
     return true;
 }
 
 RVA(0x0011c210, 0x29d)
-CSetList* CVoiceMgr::BuildVoiceGroup(i32 voiceGroup) {
+CSetList* CVoiceMgr::AddSetList(i32 voiceGroup) {
     if (voiceGroup <= 0) {
         return NULL;
     }
@@ -612,14 +612,14 @@ void CVoiceMgr::StopVoice(i32 sourceObjectId) {
             m_streamVoices[0]->m_feeder.Pause();
         }
         if (m_voiceSprites[0] != NULL) {
-            m_voiceSprites[0]->ResetPlayback();
+            m_voiceSprites[0]->Stop();
         }
     } else if (secondSourceObjectId == sourceObjectId) {
         if (m_streamVoices[1] != NULL) {
             m_streamVoices[1]->m_feeder.Pause();
         }
         if (m_voiceSprites[1] != NULL) {
-            m_voiceSprites[1]->ResetPlayback();
+            m_voiceSprites[1]->Stop();
         }
     }
 }
@@ -632,7 +632,7 @@ void CVoiceMgr::StopAll() {
             m_streamVoices[k]->m_feeder.Pause();
         }
         if (m_voiceSprites[k] != NULL) {
-            m_voiceSprites[k]->ResetPlayback();
+            m_voiceSprites[k]->Stop();
         }
     }
 }

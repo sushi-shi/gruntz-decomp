@@ -28,9 +28,9 @@ public:
 
     b32 Init(HWND commandWindow);
     void Term();
-    b32 AddCheat(const char* code, i32 commandId, i32 flags);
+    b32 SetCheat(const char* code, u32 commandId, unsigned long flags);
     b32 AddNonCheat(const char* code, i32 commandId) {
-        return AddCheat(code, commandId, CHEAT_ENTRY_NON_CHEAT);
+        return SetCheat(code, commandId, CHEAT_ENTRY_NON_CHEAT);
     }
     CheatEntry* FindCheat(const char* code) {
         CheatEntry* entry = NULL;
@@ -43,9 +43,9 @@ public:
         return m_cheatsUsed;
     }
 
-    void RegisterCheats();
+    void SetDefaultCheats();
     void LoadCheatConfig();
-    b32 CheckCode(CString code);
+    b32 TryCheat(CString code);
     RVA(0x00085e60, 0x4a)
     ~CCheatMgr() {
         Term();

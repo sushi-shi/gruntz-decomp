@@ -48,7 +48,7 @@ inline void CGrunt::ClearWingz() {
             SetAni(m_poseWalk, false);                                                             \
             SetImageSetByName(FacingData()->WalkName().GetBuffer(0));                              \
         } else {                                                                                   \
-            ResetIdleAnimation(true, false, false);                                                \
+            SetIdle(true, false, false);                                                           \
         }                                                                                          \
     } while (0)
 

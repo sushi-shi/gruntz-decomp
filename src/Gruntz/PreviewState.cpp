@@ -116,7 +116,7 @@ b32 CPreviewState::OnRestore() {
     while (ShowCursor(false) >= 0) {
     }
     b32 presented = LoadScreen(m_currentPreviewName, 0, 0, 0, 0, true);
-    FadeSineToBuffer(80, 1000, 0, true);
+    DissolveFadeIn(80, 1000, 0, true);
     return presented;
 }
 
@@ -130,7 +130,7 @@ b32 CPreviewState::OnRebuild() {
     while (ShowCursor(false) >= 0) {
     }
     b32 presented = LoadScreen(m_currentPreviewName, 0, 0, 0, 0, true);
-    FadeSineToBuffer(80, 1000, 0, true);
+    DissolveFadeIn(80, 1000, 0, true);
     return presented;
 }
 
@@ -167,7 +167,7 @@ void CPreviewState::ShowNextPreviewScreen() {
         failed = true;
     } else {
         m_world->SoundRegistry()->PlaySound("GAME_TELEPORTEROPEN");
-        FadeSineToBuffer(80, 1000, 0, true);
+        DissolveFadeIn(80, 1000, 0, true);
     }
     m_previewCountdownMs = PREVIEW_DISPLAY_MS;
     if (failed) {
@@ -178,7 +178,7 @@ void CPreviewState::ShowNextPreviewScreen() {
 RVA(0x000de590, 0x2e)
 void CPreviewState::Cancel() {
     if (g_previewCancelQuits) {
-        m_mgr->DelayedQuit();
+        m_mgr->Exit();
         return;
     }
     PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_ATTRACT), 0);

@@ -231,7 +231,7 @@ public:
     void AddChatMessage(const char* message);
     b32 UpdateButtonColours();
     void BroadcastPlayerSlotChanges();
-    b32 EnableChatControls();
+    b32 UpdateGameSettings();
     b32 UpdatePlayers(b32 force);
     void OnUpdate();
     i32 GetLocalSlot();

@@ -191,13 +191,13 @@ b32 CGrunt::HandleCombatContact(
                 }
                 if (useResult == 0 || useResult == 1) {
                     if (useResult == 1) {
-                        SetEntrancePos(true, true);
+                        StopGrunt(true, true);
                     }
                 }
             }
         }
     } else {
-        FaceTowardPixel(otherPxX, otherPxY);
+        TurnToFace(otherPxX, otherPxY);
 
         if (IsNotAnimationAct("H") && IsNotAnimationAct("F") && IsNotAnimationAct("O")) {
             SetAttackIdle();
@@ -707,7 +707,7 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
 RVA(0x0005b570, 0x12b)
 b32 CGrunt::BeginAttack(i32 targetPxX, i32 targetPxY) {
     if (m_entranceCommitted != false && !IsAnimationAct("F") && m_stamina >= STAMINA_FULL) {
-        FaceTowardPixel(targetPxX, targetPxY);
+        TurnToFace(targetPxX, targetPxY);
         m_inCombat = true;
         m_attackWindupActive = true;
         ShowHealthSprite();

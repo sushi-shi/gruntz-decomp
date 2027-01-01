@@ -11,7 +11,7 @@ class CGruntzMgr;
 class CWap;
 class CArchiver;
 
-b32 RestoreGameFromFile(CGruntzMgr* mgr, char* path);
+b32 Archive_Load(CGruntzMgr* mgr, const char* path);
 
 b32 __cdecl GameSerializationCallback(
     CWap* world,

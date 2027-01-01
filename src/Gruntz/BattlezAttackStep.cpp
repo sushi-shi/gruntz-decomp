@@ -241,7 +241,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                 Coord currentScreenPos = unit->DefenderPosition();
                 if (currentScreenPos.m_x == -1) {
                     if (opponent->GetAttackWaypointCount() != 0) {
-                        goal = PickAttackWaypoint(unit, targetPlayerIndex);
+                        goal = GetRandomWaypoint(unit, targetPlayerIndex);
                     }
                     unit->SetDefenderPosition(goal);
                     unit->SetAiState(AISTATE_BATTLEZ_ROUTE_TARGET);

@@ -143,15 +143,10 @@ public:
     b32 DrawScreenTextImage(const char* name);
     b32
     DisplayScreen(const char* unusedTitleName, i32 unused1, i32 unused2, i32 unused3, i32 unused4);
-    b32 LoadAndPresentTitlePage(
-        const char* titleName,
-        i32 unused1,
-        i32 unused2,
-        i32 unused3,
-        i32 unused4
-    );
+    b32
+    LoadAndDisplayScreen(const char* titleName, i32 unused1, i32 unused2, i32 unused3, i32 unused4);
 
-    b32 FadeSineToBuffer(
+    b32 DissolveFadeIn(
         i32 intensityPercent,
         unsigned long durationMs,
         unsigned long leadMs,

@@ -12,13 +12,13 @@ DATA(0x0022b25c)
 char g_cdDriveLetter;
 
 RVA(0x0001fd50, 0xf)
-b32 IsGruntzCDInAnyDrive() {
+b32 CD_ExistGame() {
     char cdDrive = GetGruntzDriveLetter();
     return cdDrive != 0;
 }
 
 RVA(0x0001fd70, 0x45)
-b32 CdFileExists(const char* szPath) {
+b32 CD_ExistFile(const char* szPath) {
     OFSTRUCT of;
 
     if (!szPath) {
@@ -33,7 +33,7 @@ b32 CdFileExists(const char* szPath) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0001fde0, 0x189)
-char CheckCdRomRegistry() {
+char CD_GetDriveLetter() {
     DWORD bufsize;
     char sDrive[32];
     char drivePath[32];
@@ -94,7 +94,7 @@ char GetGruntzDriveLetter() {
             sprintf(drivePath, "%c:\\", cdDrive);
             if (GetDriveTypeA(drivePath) == DRIVE_CDROM) {
                 sprintf(exePath, "%c:\\GAME\\GRUNTZ.EXE", cdDrive);
-                if (CdFileExists(exePath)) {
+                if (CD_ExistFile(exePath)) {
                     g_cdDriveLetter = cdDrive;
                     return cdDrive;
                 }
@@ -106,7 +106,7 @@ char GetGruntzDriveLetter() {
         sprintf(sDir, "%c:\\", cdDrive);
         if (GetDriveTypeA(sDir) == DRIVE_CDROM) {
             sprintf(exePath, "%c:\\GAME\\GRUNTZ.EXE", cdDrive);
-            if (CdFileExists(exePath)) {
+            if (CD_ExistFile(exePath)) {
                 g_cdDriveLetter = cdDrive;
                 return cdDrive;
             }

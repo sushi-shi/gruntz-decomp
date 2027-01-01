@@ -69,9 +69,6 @@ Facts about the design that come with them:
 
 | ours | retail | chance | tries | support |
 | :-- | :-- | --: | --: | :-- |
-| `ShowMessageBox(const char*, unsigned int)` | `int ShowMessage(const char*, unsigned int)` | 0.37% | 3 | `MessageBox` (`MessageBoxA`) fits as well, lead |
-| `AppendChatMessage(const char*)` | `int AddChatText(const char*)` | 0.42% | 9 | lead |
-| `GetGruntzDriveLetter()` | `char GetCdRomDriveLetter()` | 0.45% | 17 | lead |
 | `OnMusicMuteEnd()` | `void OnMidiMute()` | 0.99% | 11 | lead |
 | `SetTileHandle(int, int, int)` | `void ChangeTile(int, int, int)` | 0.20% | 21 | lead |
 
@@ -79,22 +76,16 @@ Facts about the design that come with them:
 
 | ours | retail | chance | tries | support |
 | :-- | :-- | --: | --: | :-- |
-| `ReadConfigFromButeMgr()` | `void SetAttributes()` | 0.67% | 49 | lead |
-| `CanShowStamina()` | `int CanUseItem()` | 0.10% | 105 | lead |
 | `ReapplyLoopSoundParams()` | `void RestartLoopingSounds()` | 0.69% | 26 | lead |
-| `ResetIdleAnimation(int, int, int)` | `int SetIdle(int, int, int)` | 1.19% | 28 | `Set` and the state, but with an `int` result, lead |
 
 ## `CPlay`
 
 | ours | retail | chance | tries | support |
 | :-- | :-- | --: | --: | :-- |
 | `UpdateWorldFixedSteps()` | `virtual int UpdateLogic()` | 0.67% | 10 | lead |
-| `SaveUnderAndDrawCursor(CRenderBuffer*)` | `protected: int DrawCursor(CVirtPage*)` | 0.87% | 4 | lead |
-| `HandleDragMove(int, int, int)` | `virtual int UpdateDrag(int, int, int)` | 0.55% | 20 | lead |
 | `ExecuteCommand(unsigned char, char, char, short, short, char, unsigned char)` | `int ProcessPlayerCommand(unsigned char, char, char, short, short, char, unsigned char)` | 0.52% | 17 | `UpdateCommand` fits as well, lead |
 | `AddLevelGruntz()` | `int AddEnemyGruntz()` | 0.35% | 29 | lead |
 | `OnStatusBarDockChanged(StatusBarDock, StatusBarDock)` | `int OnStatusBarMove(int, int)` | 1.16% | 5 | lead |
-| `ResetViewport()` | `int RestoreViewport()` | 0.89% | 10 | lead |
 
 ## `CMulti`
 
@@ -106,25 +97,17 @@ Facts about the design that come with them:
 
 | ours | retail | chance | tries | support |
 | :-- | :-- | --: | --: | :-- |
-| `HitTestItems(int, int)` | `CStatusBarItem* GetItemByPoint(int, int)` | 1.26% | 10 | `GetItemUnderMouse` fits as well, lead |
 | `ResetWidgets(int)` | `void ClearItemList(int)` | 0.67% | 20 | lead |
 | `BuildGameTabContent()` | `int AddGameTabItems()` | 0.27% | 48 | lead |
 | `FinishResourcePlacement(int, int)` | `void OnPlacedItem(int, int)` | 0.59% | 4 | `OnItemDrop` fits as well, lead |
-| `ConsumeReadyGrunt()` | `int TakeGrunt()` | 1.02% | 29 | lead |
 
 ## `CTriggerMgr`, retail `CGruntMgr`
 
 | ours | retail | chance | tries | support |
 | :-- | :-- | --: | --: | :-- |
 | `FindAtPixel(int, int)` | `CGrunt* GetGruntInTile(int, int)` | 0.84% | 13 | lead |
-| `HandleTargetSelection(int, int, int, int, int, TargetSelectionKind, int)` | `int OnAction(int, int, int, int, int, int, int)` | 0.94% | 3 | lead |
 | `CollectLevelWarpStone(int, int)` | `void GetWarpStoneLetter(int, int)` | 0.15% | 78 | lead |
-| `SpawnExplosion(int, int, int, int)` | `int MakeExplosion(int, int, int, int)` | 0.17% | 10 | lead |
-| `ApplyExplosion(int, int, int, int)` | `int ExplodeBomb(int, int, int, int)` | 0.25% | 44 | lead |
-| `CancelTargeting()` | `void ResetActionCursor()` | 0.27% | 94 | lead |
 | `BeginLevelFinish(FinishLevelReason)` | `void DoVictory(int)` | 0.79% | 17 | lead |
-| `SpawnPickup(PickupType, int, int, int, int, int)` | `int AddInGameIcon(int, int, int, unsigned long, int, int)` | 0.87% | 4 | all six as `int` no longer fits, lead |
-| `SaveSelectionGroup(int)` | `int GroupSelectedGruntz(int)` | 0.17% | 132 | lead |
 
 ## `CAreaMgr`, retail `CInitLevel`
 
@@ -157,6 +140,5 @@ Facts about the design that come with them:
 
 | ours | retail | chance | tries | support |
 | :-- | :-- | --: | --: | :-- |
-| `RegisterGameObjectLogicTypes(CGameWorld*)` | `void AddLogics(CWap*)` | 0.35% | 31 | lead |
 | `ReadMenuOptionsDialog(HWND)` | `void ReadMenuOptionsDialog(HWND)` | 0.35% | 1 | our own name, lead |
 

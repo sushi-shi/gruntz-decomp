@@ -33,7 +33,7 @@ public:
         i32 unitIndex
     );
     void Term();
-    i32 RefreshIfActive(i32 unusedDeltaMs);
+    i32 Update(unsigned long unusedDeltaMs);
     i32 Refresh();
     i32 Draw();
     i32 OnMouseMove(i32 mx, i32 my);

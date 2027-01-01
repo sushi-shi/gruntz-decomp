@@ -19,7 +19,7 @@ typedef enum StartUpStringId {
 
 RVA(0x0001f9b0, 0x2d2)
 b32 StartUpPrompt(HWND hWnd) {
-    if (IsGruntzCDInAnyDrive()) {
+    if (CD_ExistGame()) {
         g_cdPromptResult = false;
         return true;
     }
@@ -47,11 +47,11 @@ b32 StartUpPrompt(HWND hWnd) {
                 break;
             }
             CWaitCursor wait;
-            if (IsGruntzCDInAnyDrive()) {
+            if (CD_ExistGame()) {
                 return true;
             }
             Sleep(1000);
-            if (IsGruntzCDInAnyDrive()) {
+            if (CD_ExistGame()) {
                 return true;
             }
         }

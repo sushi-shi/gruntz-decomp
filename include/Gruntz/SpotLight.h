@@ -37,7 +37,7 @@ public:
     virtual void ProcessState(u32 id) OVERRIDE;
 
     i32 Idle();
-    i32 UpdateHolding();
+    i32 Stop();
 
     double m_orbitAngularVelocity;
     DoubleVector2 m_position;

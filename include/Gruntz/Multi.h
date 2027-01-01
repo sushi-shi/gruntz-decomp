@@ -24,7 +24,7 @@ struct CNetMsg;
 struct CNetPlayerRegistrationPacket;
 struct CNetPlayerTablePacket;
 struct CNetPlayerUpdatePacket;
-struct CNetProviderNode;
+class CNetService;
 struct CNetVersionPacket;
 
 GZ_ENUM_CONST_BEGIN(NetSentinels)
@@ -102,7 +102,11 @@ public:
     b32 SetupNetworkConnection();
     b32 SetupLobbyConnection();
     void Close();
-    CNetProviderNode* SelectNetworkProvider();
+
+private:
+    CNetService* SelectNetworkService();
+
+public:
     b32 HostLobbySession();
     b32 JoinLobbySession();
     CSession* CreateSession();
@@ -160,7 +164,11 @@ public:
         m_accumTime = 0;
         m_lastFrameSyncTime = timeGetTime();
     }
-    b32 AdvanceGameFrame();
+
+private:
+    b32 UpdateGameFrame();
+
+public:
     void DrawGameFrame();
     b32 FrameSyncWait();
 

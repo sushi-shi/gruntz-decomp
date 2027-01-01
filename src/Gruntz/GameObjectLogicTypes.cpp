@@ -11,7 +11,7 @@
 #include <Wap/Wap.h>
 
 RVA(0x0000a3b0, 0x6e2)
-void RegisterGameObjectLogicTypes(CWap* ctx) {
+void AddLogics(CWap* ctx) {
     ctx->GetLogicRegistry()->RegisterLogicType(AniCycle, "AniCycle", 2);
     CAniCycle::BuildStateMap();
     ctx->GetLogicRegistry()->RegisterLogicType(DoNothingNormal, "DoNothingNormal", 0);

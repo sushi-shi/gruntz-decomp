@@ -111,7 +111,7 @@ void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
                                 enabled++;
                             }
                         } else {
-                            if (g_gameReg->GetCheatMgr()->AddCheat(
+                            if (g_gameReg->GetCheatMgr()->SetCheat(
                                     static_cast<const char*>(code),
                                     bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT_ALT)),
                                     0
@@ -125,12 +125,12 @@ void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
                             "Congratulations!  You have just enabled %d new cheats!\n",
                             enabled
                         );
-                        g_gameReg->AppendChatMessage(static_cast<const char*>(text));
+                        g_gameReg->AddChatText(static_cast<const char*>(text));
                     }
                 }
             }
         } else {
-            g_gameReg->GetCheatMgr()->CheckCode(m_gameText->GetInputText());
+            g_gameReg->GetCheatMgr()->TryCheat(m_gameText->GetInputText());
         }
     }
     m_gameText->EndInput();

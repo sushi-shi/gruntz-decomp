@@ -72,7 +72,7 @@ b32 CGrunt::UpdateBombz() {
             MoveToTile(destination.m_x, destination.m_y, 0, GetArrivalFlags(), 1, 0);
             i32 routeLength = CoordCount();
             if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
-                SetEntrancePos(1, 1);
+                StopGrunt(1, 1);
             }
         } else {
             ResetArrivalReroll();

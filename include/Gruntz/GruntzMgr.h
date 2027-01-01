@@ -89,13 +89,13 @@ public:
     virtual void Term() OVERRIDE;
     void FinalizeLevelAndShowResults();
     void DoCheckpointDialog();
-    void DelayedQuit();
+    void Exit();
 
     b32 LaunchPortal(b32 quitAfter);
 
     b32 LaunchApp(const char* sApp, const char* sPath);
 
-    void Post(i32 level);
+    void StartLevel(i32 level);
     b32 DoBattlezLevel();
     void ReportError(WPARAM wParam, LPARAM lParam);
 
@@ -119,20 +119,20 @@ public:
     }
 
     void DumpMemoryStats();
-    char GetGruntzDriveLetter();
+    char GetCdRomDriveLetter();
     b32 IsInPlayState();
 
     b32 DoExternalLevel();
 
-    i32 ShowMessageBox(const char* text, u32 type);
+    i32 ShowMessage(const char* text, u32 type);
 
     b32 DoRandomLevel();
-    b32 InitializeLobbyConnectionSettings();
+    b32 IsLobbyLaunch();
     CString GetDvdMoviePath(i32 movieId);
 
     virtual b32 OnUpdate() OVERRIDE;
 
-    void RefreshGameClock();
+    void ResetGameTime();
     void OnActivateApp(b32 active, unsigned long unused);
     b32 IsPlayState();
     b32 DefVideoResolution(b32 save);
@@ -173,7 +173,7 @@ public:
     b32 ToggleBottomPlane();
     b32 ToggleUploading();
     b32 RejectWorldFileCommand();
-    b32 AppendChatMessage(const char* msg);
+    b32 AddChatText(const char* msg);
     b32 ShowToggleMessage(char* itemName, b32 on);
 
     b32 IsMoviePathValid();
@@ -191,7 +191,7 @@ public:
 
     i32 ScanObjectsInRect(i32 offX, i32 offY, RECT* rect, WwdObjectType mask, ScanCb cb, i32 user);
     b32 ConfigureSurfaceColorKey(ColorDepth depth);
-    b32 ReinitializeWorldForColorDepth(ColorDepth depth);
+    b32 SetDepth(i32 depth);
     void OnWorldModeLoaded(ColorDepth mode);
     b32 ToggleColorDepth();
     void PauseMusicIfEnabled();
@@ -273,7 +273,7 @@ public:
     void StopAudio();
     void ResetPlayers();
     RVA(0x000928c0, 0x23)
-    CString GetWorldFileName() {
+    CString GetExternalWorld() {
         return m_strWorldFile;
     }
     b32 UpdateBattlez();
@@ -292,7 +292,7 @@ public:
     void DisplayMessage(const char* msg);
 
     i32 RunMfcDialog(CDialog* dlg, b32 notify);
-    b32 FinishLevel(b32 pauseGame, b32 pauseMusic);
+    b32 Pause(b32 pauseGame, b32 pauseMusic);
     b32 FillSaveInfo(SaveSlot* slot, const char* name);
     CSaveMgr* GetSaveMgr() const {
         return m_saveGame;
@@ -380,7 +380,7 @@ public:
 
     b32 PlayMovie(i32 entryId);
 
-    b32 BrowseWeb(char* url);
+    b32 BrowseWeb(const char* url);
 
     tagSIZE GetModeSize() {
         return m_modeSize;

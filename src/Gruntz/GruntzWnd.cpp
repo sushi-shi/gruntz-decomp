@@ -71,7 +71,7 @@ b32 CGruntzWnd::OnMessage(UINT msg, WPARAM wParam, LPARAM lParam) {
             }
             mgr->GetMidiMgr()->HandleMciNotify(wParam, lParam);
             if (wParam == MCI_NOTIFY_SUCCESSFUL) {
-                GameMgr()->RefreshGameClock();
+                GameMgr()->ResetGameTime();
             }
             return true;
         }

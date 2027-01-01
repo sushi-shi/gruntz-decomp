@@ -75,7 +75,7 @@ inline void CGrunt::ResetToyMovement() {
         (grunt)->ClearGruntActionTarget();                                                         \
         (grunt)->m_arrivalFlags |= ARRIVAL_FLAGS_GUARD;                                            \
         SET_RECT_XY_EXTENTS((grunt)->GetSpriteObject()->m_extent, 0, 0, 0, 0);                     \
-        (grunt)->SetEntrancePos(1, 1);                                                             \
+        (grunt)->StopGrunt(1, 1);                                                                  \
     }
 
 #define END_GUARD(grunt)                                                                           \
@@ -84,7 +84,7 @@ inline void CGrunt::ResetToyMovement() {
         (grunt)->m_guarding = false;                                                               \
         (grunt)->m_aiType = AI_NONE;                                                               \
         (grunt)->m_arrivalFlags &= ~ARRIVAL_FLAGS_GUARD;                                           \
-        (grunt)->SetEntrancePos(1, 1);                                                             \
+        (grunt)->StopGrunt(1, 1);                                                                  \
     }
 
 #endif // GRUNTZ_GRUNTZ_ARRIVALFLAGSPRESET_H

@@ -9,14 +9,6 @@ fits the slot.
 
 | ours | retail | slot | chance | other files |
 | :-- | :-- | :-- | --: | :-- |
-| `CMapMgr::AllocGrid` | `BOOL Init(unsigned long, unsigned long, void (*)())` | 0x9ea60 | 0.3 | `BrickzLoad.cpp` |
-| `CGruntzMapMgr::BuildCellAttributes` | `BOOL Init(unsigned long, unsigned long)` | 0x810f0 | 0.6 | `BrickzLoad.cpp`, `Play.cpp` |
-| `CPlane::SetCell` | `void CPlane::SetValue(int, int, unsigned long)` | 0x77dc0 | 0.2 | many |
-| `CPlane::GetTileHandle` | `unsigned long CPlane::GetValue(int, int)` | 0xd53a0 | 0.3 | many |
-| `CPlane::SnapToTileCenter` | `POINT CPlane::Align(int, int)` | 0x311e0 | 1.0 | many |
-| `CWorldMgr::ActivateVisibleObjectsOnMainPlane` | `BOOL CWorldMgr::ActivateObjects()` | 0xcedf0 | 0.3 | `Play.cpp` |
-| `CWorldMgr::DeactivateDistantObjectsOnMainPlane` | `BOOL CWorldMgr::DeactivateObjects()` | 0xcee10 | 0.6 | `Play.cpp`, `DDrawSurfaceMgr.cpp` |
-| `CWorldMgr::PointInBounds` | the free `BOOL PtInRect(RECT*, int, int)` | 0x6b330 | 0.2 | the Grunt files |
 
 
 - `CPlane` and `CWorldMgr` are likely, not proven. Neither class has a

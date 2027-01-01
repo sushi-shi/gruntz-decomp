@@ -449,7 +449,7 @@ RVA_COMPGEN(0x00115b30, 0x15, ??0CRect@@QAE@ABUtagRECT@@@Z)
 RVA(0x00115b60, 0x97)
 i32 DrawCenteredPageText(
     CWap* world,
-    const CString* text,
+    CString* text,
     RECT* bounds,
     i32 useMessageFont,
     b32 useFrontPage,

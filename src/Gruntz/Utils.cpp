@@ -388,7 +388,7 @@ BOOL BlockScreenSaver(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 }
 
 RVA(0x00119320, 0x15)
-void ButeParseErrorSink(const char* msg) {
+void DisplayMessage(const char* msg) {
     if (g_gameReg) {
         g_gameReg->DisplayMessage(msg);
     }

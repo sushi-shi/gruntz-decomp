@@ -194,7 +194,7 @@ b32 CMenuState::OnEnter(i32 previousState) {
         World()->GetDisplayBuffers()->CopyOverlayToBack();
     }
 
-    FadeSineToBuffer(80, 1000, 0, true);
+    DissolveFadeIn(80, 1000, 0, true);
 
     while (ShowCursor(true) < 0) {
     }
@@ -334,7 +334,7 @@ b32 CMenuState::OnRebuild() {
     backSurface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
     World()->GetDisplayBuffers()->CopyBackToOverlay();
 
-    FadeSineToBuffer(80, 1000, 0, true);
+    DissolveFadeIn(80, 1000, 0, true);
 
     while (ShowCursor(true) < 0) {
     }

@@ -44,7 +44,7 @@ public:
     b32 RouteToNearestGooPuddle(CGrunt* unit);
     b32 HasAvailableGooPuddleAt(i32 tileX, i32 tileY);
     b32 UpdateShovelzGrunt(CGrunt* unit);
-    Coord PickAttackWaypoint(CGrunt* unit, i32 targetPlayerIndex);
+    Coord GetRandomWaypoint(CGrunt* unit, i32 targetPlayerIndex);
 
     b32 RouteUnitTo(
         CGrunt* unit,
