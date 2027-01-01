@@ -2649,12 +2649,12 @@ i32 CGruntMgr::GruntUsingItem(
                     return 1;
                 }
                 i32 uncovered = m_world->m_level->m_mainPlane->GetTileHandle(tileX, tileY) + 1;
-                g_gameReg->SetTileHandle(tileX, tileY, uncovered);
+                g_gameReg->ChangeTile(tileX, tileY, uncovered);
                 return 1;
             }
             if (cellType == TILEKIND_REVEALED_POWERUP) {
                 i32 recovered = m_world->m_level->m_mainPlane->GetTileHandle(tileX, tileY) - 1;
-                g_gameReg->SetTileHandle(tileX, tileY, recovered);
+                g_gameReg->ChangeTile(tileX, tileY, recovered);
                 return 1;
             }
             return 0;
@@ -2697,9 +2697,9 @@ i32 CGruntMgr::GruntUsingItem(
                     found->UncoverPickup(cellType);
                     state->GetTileTriggers()->RemoveTrigger(found);
                 } else if (cellType == TILEKIND_GAUNTLET_ROCK_A) {
-                    g_gameReg->SetTileHandle(tileX, tileY, 0x5a);
+                    g_gameReg->ChangeTile(tileX, tileY, 0x5a);
                 } else {
-                    g_gameReg->SetTileHandle(tileX, tileY, 0x5b);
+                    g_gameReg->ChangeTile(tileX, tileY, 0x5b);
                 }
             } else if (cellType == TILEKIND_GIANT_ROCK) {
                 CGiantRockLogic* rock = state->GetTileTriggers()->GetGiantRock(tileX, tileY);
@@ -4556,9 +4556,9 @@ b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 kil
                 play->GetTileTriggers()->RemoveTrigger(lo);
             } else {
                 if (type == TILEKIND_GAUNTLET_ROCK_A) {
-                    g_gameReg->SetTileHandle(tx, ty, 0x5a);
+                    g_gameReg->ChangeTile(tx, ty, 0x5a);
                 } else {
-                    g_gameReg->SetTileHandle(tx, ty, 0x5b);
+                    g_gameReg->ChangeTile(tx, ty, 0x5b);
                 }
             }
 
