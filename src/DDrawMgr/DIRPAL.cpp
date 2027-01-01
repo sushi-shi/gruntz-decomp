@@ -66,6 +66,8 @@ void CDDPalette::Term() {
     m_pos = NULL;
     m_reserved = 0;
     if (m_palette != NULL) {
+        // Retail bug: the DirectDraw palette is forgotten without a Release, so every palette the
+        // game drops is leaked.
         m_palette = NULL;
     }
     SAFE_DELETE_ARRAY(m_entries);
@@ -90,6 +92,8 @@ b32 CDDPalette::LoadBmp(IDirectDraw2* dd, char* filename, u32 flags) {
         return false;
     }
 
+    // Retail bug: the colors have come in with info already. This second read puts the first 1024
+    // bytes of the picture over them.
     if (file.Read(info.colors, sizeof(info.colors)) != sizeof(info.colors)) {
         return false;
     }
@@ -410,6 +414,8 @@ void CDDPalette::Flush() {
     }
     m_active = false;
     if (m_targetPalette != NULL) {
+        // Retail bug: Tick takes the colors from m_targetPalette + m_firstColorIndex, but this ends
+        // the fade with the first ones of the palette.
         SetEntries(m_firstColorIndex, m_colorCount, m_targetPalette, 0);
         m_targetPalette = NULL;
     } else {
@@ -462,6 +468,8 @@ void CDDPalette::FadeToPalette(i32 start, i32 count, PALETTEENTRY* target, i32 d
         }
         prev = t;
     }
+    // Retail bug: the loop takes the colors from target + start, but this ends the fade with the
+    // first ones of the palette.
     SetEntries(start, count, target, 0);
     delete[] snapshot;
 }
@@ -475,6 +483,7 @@ b32 CDDPalette::MakeIdentity() {
         LogPal256 lp;
         lp.version = LOGICAL_PALETTE_VERSION;
         lp.numEntries = PALETTE_ENTRY_COUNT;
+        // Retail bug: where one of the two calls fails the device context is not deleted.
         if (GetSystemPaletteEntries(hDC, 0, nNumSysColors / 2, lp.pes)
             && GetSystemPaletteEntries(
                 hDC,

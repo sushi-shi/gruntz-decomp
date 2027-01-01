@@ -682,6 +682,8 @@ b32 FillPolygon(ClipVtx* verts, i32 count, CDirectDrawSurface* surf, i16 color) 
     }
     ClipVtx* right = &s_rightEdge[minY];
     i32 stride = surf->m_ddsd.lPitch;
+    // Retail bug: a lock that fails is not noticed, and with a lost surface the polygon is filled
+    // through NULL.
     s_destRow = static_cast<u8*>(surf->Lock(NULL));
     s_destRow += stride * minY;
     for (i32 y = minY; y < maxY; y++, right++, s_destRow += surf->m_ddsd.lPitch) {

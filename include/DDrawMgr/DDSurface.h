@@ -292,6 +292,8 @@ inline void CDirectDrawSurface::PutPixel(i32 x, i32 y, u8 color) {
     if (bits != NULL) {
         i32 offset = m_bytesPerPixel * x;
         offset += m_ddsd.lPitch * y;
+        // Retail bug: on a 16-bit surface this sets only the low byte of the pixel, and GetPixel
+        // reads only that.
         bits[offset] = color;
         Unlock();
     }

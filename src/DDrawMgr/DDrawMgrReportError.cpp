@@ -241,6 +241,7 @@ void CDirectDrawMgr::ReportError(char* file, i32 line, HRESULT hr) {
             strcpy(szMsg, "No message");
             break;
         case DDERR_NOTLOCKED:
+            // Retail bug: this is the name of another error; the code is DDERR_NOTLOCKED.
             strcpy(szCode, "DDERR_LOCKEDSURFACES");
             strcpy(szMsg, "No message");
             break;

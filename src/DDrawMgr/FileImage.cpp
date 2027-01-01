@@ -54,6 +54,9 @@ b32 CDirectDrawSurface::InitBmp(
     }
 
     u8* pixels = static_cast<u8*>(data) + image->m_fh.bfOffBits;
+    // Retail bug: the rows of a BMP are filled up to four bytes and neither copy steps over the
+    // filling, so a picture whose width is no multiple of 4 comes out slanted. InitPid refuses such
+    // widths.
     if (convert) {
         if (!Blit(pixels, sourceDepth, palette, RASTER_ROWS_BOTTOM_UP)) {
             return false;
@@ -127,6 +130,7 @@ b32 CDirectDrawSurface::DecodeBmp(CDirectDrawMgr* manager, void* data, u32 dataS
         palette = manager->GetActivePalette();
     }
 
+    // Retail bug: as in InitBmp, the filling at the end of the rows is taken for pixels.
     u8* pixels = static_cast<u8*>(data) + image->m_fh.bfOffBits;
     if (convert) {
         if (!Blit(pixels, sourceDepth, palette, RASTER_ROWS_BOTTOM_UP)) {
@@ -198,6 +202,8 @@ b32 CDirectDrawSurface::InitRes(CDirectDrawMgr* manager, char* resourceName, i32
         return false;
     }
 
+    // Retail bug: the 8-bit pixels are copied as they are whatever the depth of the surface. On a
+    // 16-bit screen that gives garbage and reads past the resource; InitBmp converts them.
     BlitDirect(
         static_cast<u8*>(data) + bmi->biSize + PALETTE_ENTRY_COUNT * sizeof(RGBQUAD),
         RASTER_ROWS_BOTTOM_UP
@@ -292,6 +298,8 @@ b32 CDirectDrawSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 appen
     file.Write(&bmi, sizeof(bmi));
 
     for (i32 y = GetHeight() - 1; y >= 0; y--) {
+        // Retail bug: the rows are not filled up to four bytes, so the file is damaged when the
+        // width is no multiple of 4.
         file.Write(&bytes[GetRowOffset(y)], GetWidth());
     }
 
@@ -375,6 +383,8 @@ b32 CDirectDrawSurface::SaveBmp16(char* path, CFileImagePal* pal, b32 append) {
             line[i++] = g;
             line[i++] = r;
         }
+        // Retail bug: the rows are not filled up to four bytes, so the file is damaged when the
+        // width is no multiple of 4.
         file.Write(line, GetWidth() * 3);
     }
 
@@ -500,6 +510,8 @@ b32 CDirectDrawSurface::InitPcx(
     u8* packed = static_cast<u8*>(data) + sizeof(PcxHeader);
     u8* pixels = NULL;
     b32 decoded;
+    // Retail bug: the rows of a PCX are bytesPerLine long, which is always even. An odd width is
+    // refused below, but decoded straight to the surface it comes out slanted.
     if (!convert) {
         if (sourceDepth == BPP_PALETTED_8) {
             if (!DecodeRun8(packed)) {
@@ -620,6 +632,8 @@ b32 CDirectDrawSurface::DecodePcx(CDirectDrawMgr* manager, void* data, u32 dataS
     u8* packed = static_cast<u8*>(data) + sizeof(PcxHeader);
     u8* pixels = NULL;
     b32 decoded;
+    // Retail bug: the rows of a PCX are bytesPerLine long, which is always even, so a picture of
+    // odd width comes out slanted.
     if (!convert) {
         if (sourceDepth == BPP_PALETTED_8) {
             if (!DecodeRun8(packed)) {

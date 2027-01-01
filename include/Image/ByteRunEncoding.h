@@ -9,6 +9,9 @@ GZ_ENUM_CONST_BEGIN(ByteRunEncoding)
     BYTE_RUN_LENGTH_MASK = 0x3f
 GZ_ENUM_CONST_END(ByteRunEncoding)
 
+// Retail bug: what is left of a run from the row above is written out whole, even where it is
+// longer than this row. It runs over the end, and the rows below go wrong; a picture has to be
+// narrower than a run for that.
 #define DECODE_BYTE_RUN_LINE(dst, src, count, hold, value, run, k, step)                           \
     if ((hold) > 0) {                                                                              \
         for ((k) = 0; (k) < (hold); (k)++) {                                                       \

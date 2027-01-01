@@ -295,6 +295,8 @@ b32 CDirectDrawSurface::LoadFromFile(CDirectDrawMgr* manager, char* sFile, u32 c
             return false;
         }
     }
+    // Retail bug: a file with any other extension is not loaded at all, and the answer is that it
+    // was.
     return true;
 }
 
@@ -318,6 +320,8 @@ void* CDirectDrawSurface::Lock(RECT* rect) {
         if (!RestoreSurface()) {
             return NULL;
         }
+        // Retail bug: the second attempt locks the whole surface and not rect, so the caller gets
+        // the address of another pixel.
         hr = m_ddSurface->Lock(NULL, &m_ddsd, DDLOCK_WAIT, NULL);
         if (hr == DD_OK) {
             return m_ddsd.lpSurface;
@@ -388,6 +392,8 @@ i32 CDirectDrawSurface::Flip(CDirectDrawSurface* target) {
 RVA(0x0013e8f0, 0xb0)
 void CDirectDrawSurface::EnumAttachedSurfaces() {
     for (u32 i = 0; i < static_cast<u32>(m_attachedSurfaces.GetSize()); i++) {
+        // Retail bug: the surfaces of the last call are in m_attachedSurfaces. The global array is
+        // empty here, and what is deleted is read from behind it.
         CDirectDrawSurface* item = static_cast<CDirectDrawSurface*>(g_enumSurfaceArray[i]);
         delete item;
     }
@@ -411,6 +417,8 @@ EnumAttachedSurfacesCallback(IDirectDrawSurface* surf, DDSURFACEDESC* desc, void
     if (hr == DD_OK) {
         CDirectDrawSurface* item = new CDirectDrawSurface;
 
+        // Retail bug: Term does not release a surface that was handed to Init, so the reference
+        // QueryInterface took is never given back.
         if (!item->Init(payload)) {
             delete item;
         } else {
@@ -491,6 +499,8 @@ void CDirectDrawSurface::FlipVertical() {
     if (bits == NULL) {
         return;
     }
+    // Retail bug: the rows are counted in pixels and moved in bytes, so on a 16-bit surface only
+    // the left half of the picture is turned over. m_bytesPerRow is the length.
     u8* line = new u8[GetWidth()];
     if (line == NULL) {
         Unlock();
@@ -615,6 +625,8 @@ i32 CDirectDrawSurface::BltEx(
     }
     if (hr == DDERR_SURFACELOST) {
         if (RestoreSurface()) {
+            // Retail bug: src is NULL for a fill. The first attempt above allows for that, and this
+            // one goes through the pointer.
             hr = m_ddSurface->Blt(dstRect, src->GetDirectDrawSurface(), srcRect, flags, fx);
         } else {
             return DDERR_SURFACELOST;
@@ -751,7 +763,11 @@ b32 CDirectDrawSurface::ShadeRect(i32 pct, RECT* clip) {
     } else {
         rc = CRect(0, 0, m_ddsd.dwWidth, m_ddsd.dwHeight);
     }
+    // Retail bug: 100 percent gives the level behind the last one, and the three tables are read
+    // past their ends.
     pct = pct * BLEND_LEVEL_COUNT / 100;
+    // Retail bug: a lock that fails is not noticed, and with a lost surface the picture is darkened
+    // through NULL. The conversions below ask.
     u16* pixel = static_cast<u16*>(Lock(NULL));
     pixel += rc.top * (m_ddsd.lPitch / 2) + rc.left;
     i32 rowStep = m_ddsd.lPitch / 2 - (rc.right - rc.left);
@@ -854,6 +870,8 @@ b32 CDirectDrawSurface::RestoreSurface() {
             return true;
         }
     }
+    // Retail bug: the answer is thrown away. Even when the handler has brought all surfaces back,
+    // the caller is told that it failed and does not repeat the call.
     RestoreLostSurfaces();
     return false;
 }
@@ -903,6 +921,8 @@ b32 CDirectDrawSurface::Blit(
     PALETTEENTRY* palette,
     RasterRowOrder rowOrder
 ) {
+    // Retail bug: the ! belongs to m_bitDepth alone, so this is never true. A picture of the
+    // surface's own depth is refused below and not copied as it is.
     if (!IDX(m_bitDepth) == IDX(bitcount)) {
         return BlitDirect(src, rowOrder);
     }
@@ -1045,6 +1065,8 @@ b32 CDirectDrawSurface::Blit2416(u8* srcv, RasterRowOrder rowOrder) {
     u16* src = source.m_words;
     if (rowOrder == RASTER_ROWS_BOTTOM_UP) {
         for (i32 row = GetHeight() - 1; row >= 0; row--) {
+            // Retail bug: each color byte is written as a word, so a row comes out twice as long as
+            // the surface's. Blit248 writes bytes, and blue first.
             u16* dst = Row16(locked, row, m_ddsd.lPitch);
             for (i32 col = 0; col < GetWidth(); col++) {
                 u16 px = *src++;
@@ -1059,6 +1081,7 @@ b32 CDirectDrawSurface::Blit2416(u8* srcv, RasterRowOrder rowOrder) {
         }
     } else {
         for (i32 row = 0; row < GetHeight(); row++) {
+            // Retail bug: as above, each color byte is written as a word.
             u16* dst = Row16(locked, row, m_ddsd.lPitch);
             for (i32 col = 0; col < GetWidth(); col++) {
                 u16 px = *src++;
@@ -1099,6 +1122,8 @@ b32 CDirectDrawSurface::Blit824(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowO
         for (i32 row = 0; row < GetHeight(); row++) {
             u8* dst = locked + row * m_ddsd.lPitch;
             for (i32 col = 0; col < GetWidth(); col++) {
+                // Retail bug: a picture that is read from the top has red first, as Blit1624 takes
+                // it. Here red and blue change places.
                 u8 blue = *srcv++;
                 u8 green = *srcv++;
                 u8 red = *srcv++;
@@ -1162,6 +1187,8 @@ void CDirectDrawSurface::DumpSurfaceInfo(b32 detailed) {
 
     if (!detailed) {
         ColorDepth depth = BPP_UNSET;
+        // Retail bug: dwRGBBitCount is a number of bits and none of the DDBD flags, so no case ever
+        // fits and the depth is always printed as 0.
         switch (desc->ddpfPixelFormat.dwRGBBitCount) {
             case DDBD_32:
                 depth = BPP_RGB_32;
@@ -1195,6 +1222,7 @@ void CDirectDrawSurface::DumpSurfaceInfo(b32 detailed) {
     u32 caps = desc->ddsCaps.dwCaps;
     i32 colorKey = GetColorKey();
     ColorDepth depth = BPP_UNSET;
+    // Retail bug: as above, no case ever fits, and the color masks below are never printed.
     switch (desc->ddpfPixelFormat.dwRGBBitCount) {
         case DDBD_32:
             depth = BPP_RGB_32;
@@ -1238,6 +1266,7 @@ void CDirectDrawSurface::DumpSurfaceInfo(b32 detailed) {
     if (zbuf != 0) {
 
         char buf[32];
+        // Retail bug: this too is a number of bits and no flag, so the depth is always "Unknown".
         switch (desc->dwZBufferBitDepth) {
             case DDBD_32:
                 strcpy(buf, "DDBD_32");

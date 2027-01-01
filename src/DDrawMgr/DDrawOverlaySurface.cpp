@@ -18,6 +18,8 @@ b32 CDDrawOverlaySurface::CreateOverlay(CDirectDrawMgr* manager, i32 width, i32 
     desc.ddckCKSrcBlt.dwColorSpaceLowValue = 1;
     desc.ddckCKSrcBlt.dwColorSpaceHighValue = 1;
     desc.dwSize = sizeof(desc);
+    // Retail bug: without DDSD_CKSRCBLT among the flags DirectDraw does not look at the color key
+    // set above.
     desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
     return CDirectDrawSurface::Init(manager, &desc) != 0;
 }
