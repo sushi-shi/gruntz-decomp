@@ -15,10 +15,13 @@ import-header members). An ambiguous or unfound name is SKIPPED and reported.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import struct
 from pathlib import Path
 
+from gruntz.core import store
 from gruntz.core.coff import Coff
 
 
@@ -131,14 +134,7 @@ def collect_imp_decorations(base_dir: Path | None,
             except (ValueError, OSError, struct.error):
                 continue
             exact.update(n for n in names if n.startswith("__imp_"))
-    for lib in lib_paths:
-        for _name, body in _ar_members(lib):
-            short = _short_import(body)
-            if short is not None:
-                exact.add("__imp_" + short[0])
-                continue
-            exact.update(n for n in _member_symbols(body)
-                         if n.startswith("__imp_"))
+    exact.update(library_imports(lib_paths))
     by_norm: dict[str, str | None] = {}
     for dec in exact:
         n = _normalize(dec)
@@ -149,6 +145,32 @@ def collect_imp_decorations(base_dir: Path | None,
     return exact, {k: v for k, v in by_norm.items() if v}
 
 
+def _stamp(lib_paths: list[Path]) -> list:
+    """What the tables read from these libraries depend on."""
+    return [hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            [(str(p), p.stat().st_size, p.stat().st_mtime_ns) for p in lib_paths]]
+
+
+def library_imports(lib_paths: list[Path]) -> list[str]:
+    """Every `__imp_` symbol of the libraries: 90,000 archive members of a
+    toolchain that never changes, so the answer is kept in the store."""
+    key = store.key("imports", _stamp(lib_paths))
+    held = store.get("library", key)
+    if held is not None:
+        return json.loads(held)
+    found = set()
+    for lib in lib_paths:
+        for _name, body in _ar_members(lib):
+            short = _short_import(body)
+            if short is not None:
+                found.add("__imp_" + short[0])
+                continue
+            found.update(n for n in _member_symbols(body)
+                         if n.startswith("__imp_"))
+    store.put("library", key, json.dumps(sorted(found)).encode())
+    return sorted(found)
+
+
 def collect_ordinal_decorations(lib_paths: list[Path]) -> dict:
     """{(dll-lowercase, ordinal): `__imp__...`} from the import libraries.
 
@@ -156,6 +178,10 @@ def collect_ordinal_decorations(lib_paths: list[Path]) -> dict:
     ordinal->symbol binding is the only exact source. Conflicting bindings are
     dropped rather than chosen between.
     """
+    key = store.key("ordinals", _stamp(lib_paths))
+    held = store.get("library", key)
+    if held is not None:
+        return {(dll, ordinal): imp for dll, ordinal, imp in json.loads(held)}
     table: dict[tuple[str, int], str | None] = {}
 
     def add(dll: str, ordinal: int, imp: str) -> None:
@@ -180,7 +206,10 @@ def collect_ordinal_decorations(lib_paths: list[Path]) -> dict:
             if ordinal is None or not imp:
                 continue
             add(dll, ordinal, imp)
-    return {k: v for k, v in table.items() if v}
+    out = {k: v for k, v in table.items() if v}
+    store.put("library", key,
+              json.dumps([[*k, v] for k, v in sorted(out.items())]).encode())
+    return out
 
 
 def oldnames_aliases(path: Path) -> dict[str, str]:

@@ -803,12 +803,19 @@ def scan_named(entries: list[dict], *, repo: Path = REPO, jobs: int = 1):
     """`scan_entries` plus the named constants and enum tables of every
     destination: (sites, named uses, enum tables, errors)."""
     before = source_stamp(repo)
-    payloads = [(entry, str(repo.resolve())) for entry in entries]
-    if jobs <= 1:
-        results = list(map(_scan_entry_full, payloads))
+    if repo == REPO:
+        from gruntz.verify import tu_store
+        results = tu_store.scan(
+            "constants", _scan_entry_full,
+            [tu_store.Job(tu_store.source_of(entry), _flags(entry),
+                          (entry, str(repo.resolve()))) for entry in entries],
+            processes=jobs, failed=lambda r: r[3],
+            modules=("verify/constants.py", "verify/constant_context.py",
+                     "verify/enum_reuse.py", "verify/srcscan.py"))
     else:
-        with ProcessPoolExecutor(max_workers=jobs) as pool:
-            results = list(pool.map(_scan_entry_full, payloads))
+        from gruntz.verify import census
+        results = census.run_pool(
+            _scan_entry_full, [(entry, str(repo.resolve())) for entry in entries], jobs)
     rows, errors = _merge_sites((sites, error) for sites, _n, _e, error in results)
     named: dict[str, dict[str, int]] = {}
     enums: dict[str, dict[int, list[str]]] = {}
@@ -1024,7 +1031,7 @@ def main(argv=None) -> int:
     parser.add_argument("--no-report", action="store_true",
                         help="do not write build/gen/bare_constants.tsv")
     parser.add_argument("--jobs", type=int,
-                        default=min(4, multiprocessing.cpu_count()),
+                        default=min(12, multiprocessing.cpu_count()),
                         help="parallel libclang workers (default: up to 4)")
     parser.add_argument("--ledger", action="store_true",
                         help="report the destination groups against "

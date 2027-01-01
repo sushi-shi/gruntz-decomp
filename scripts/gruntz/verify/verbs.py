@@ -323,7 +323,7 @@ def cmd_check(argv) -> int:
     from gruntz.verify import tiers
     tier_names = tiers.parse_tiers(a.tier)
     rc = _report(a, gate=True)
-    failed = tiers.run(tier_names)
+    failed = tiers.run(tier_names, jobs=tiers.JOBS)
     if failed:
         print(f"\nTIER GATES FAILED: {failed} gate(s) - fix the finding, "
               f"never weaken the gate (baselined debt is carried by each "

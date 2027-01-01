@@ -403,8 +403,6 @@ def harvest(rebuild: bool = False, jobs: int | None = None,
     changed (headers relay to everyone) or its own TU file did. A full harvest
     is ~20 s over 300 TUs; the one-.cpp case is ~1 s, which is what a matcher
     editing one file pays on the next full tier."""
-    import concurrent.futures as cf
-
     from gruntz import manifest
     from gruntz.core.paths import REPO
     from gruntz.tool.clang import compdb
@@ -442,16 +440,23 @@ def harvest(rebuild: bool = False, jobs: int | None = None,
     problems: list[str] = []
     if todo:
         fps = {unit: _tu_fingerprint(src) for unit, src, _flags in todo}
-        jobs_ = jobs or min(os.cpu_count() or 4, 16)
-        with cf.ProcessPoolExecutor(max_workers=jobs_) as pool:
-            for unit, vars_, err in pool.map(_worker, todo, chunksize=1):
-                if err:
-                    problems.append(err)
-                out_units[unit] = {
-                    "fp": fps[unit],
-                    "vars": {name: {"t": _intern(v["t"], types, index),
-                                    "sz": v["sz"], "clang": v["clang"]}
-                             for name, v in vars_.items()}}
+        from gruntz.graph.inputs import relative
+        from gruntz.verify import tu_store
+        scanned = tu_store.scan(
+            "layout", _worker,
+            [tu_store.Job(relative(src) or src, flags or ["no flags"],
+                          (unit, src, flags)) for unit, src, flags in todo],
+            processes=jobs or min(os.cpu_count() or 4, 16),
+            failed=lambda result: result[2],
+            modules=("verify/layout.py", "tool/clang.py", "core/msvc_names.py"))
+        for unit, vars_, err in scanned:
+            if err:
+                problems.append(err)
+            out_units[unit] = {
+                "fp": fps[unit],
+                "vars": {name: {"t": _intern(v["t"], types, index),
+                                "sz": v["sz"], "clang": v["clang"]}
+                         for name, v in vars_.items()}}
     doc = {"schema": SCHEMA, "header_hash": header, "types": types,
            "units": out_units}
     if units is None:

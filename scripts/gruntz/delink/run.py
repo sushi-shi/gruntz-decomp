@@ -40,8 +40,9 @@ def units(model: Model) -> list[str]:
 def run(model: Model | None = None, target_dir: Path = TARGET_DIR,
         delink_dir: Path = DELINK_DIR, only: list[str] | None = None) -> dict:
     """Delink the whole image and collect every unit's target object, or,
-    with `only`, replace just those units' objects and leave the rest."""
-    import shutil
+    with `only`, replace just those units' objects and leave the rest. An
+    object whose bytes did not change keeps its time stamp, so normalize does
+    not redo its pair."""
     model = model or resolve()
 
     synth = pdb_synth.synth(model)
@@ -57,17 +58,25 @@ def run(model: Model | None = None, target_dir: Path = TARGET_DIR,
         print(out.strip().splitlines()[-1])
 
     wanted = units(model) if only is None else list(only)
-    if only is None and target_dir.exists():
-        shutil.rmtree(target_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
     collected, missing = [], []
     for unit in wanted:
-        src = delink_dir / f"{unit}.c.obj"
+        src, out = delink_dir / f"{unit}.c.obj", target_dir / f"{unit}.c.obj"
         if src.exists():
-            shutil.copy2(src, target_dir / f"{unit}.c.obj")
+            data = src.read_bytes()
+            if not out.exists() or out.read_bytes() != data:
+                fresh = out.with_name(f".{out.name}.new")
+                fresh.write_bytes(data)
+                fresh.replace(out)
             collected.append(unit)
         else:
+            out.unlink(missing_ok=True)
             missing.append(unit)
+    if only is None:
+        kept = {f"{unit}.c.obj" for unit in collected}
+        for path in target_dir.iterdir():
+            if path.name not in kept:
+                path.unlink()
     print(f"[delink] collected {len(collected)}/{len(wanted)} unit obj(s) "
           f"-> {target_dir}")
     if missing:

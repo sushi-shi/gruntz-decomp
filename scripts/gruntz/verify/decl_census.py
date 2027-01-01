@@ -23,6 +23,7 @@ from typing import NamedTuple
 
 from gruntz.core.paths import REPO
 from gruntz.verify import census as shared
+from gruntz.verify import tu_store
 from gruntz.verify.constants import _flags, _require_cl_mode, _source_path
 from gruntz.verify.srcscan import blank_comments
 
@@ -450,12 +451,18 @@ def census(*, cdb: Path = shared.CDB, repo: Path = REPO, jobs: int = 1,
         if fatal:
             return Census([], {}, {}, [fatal], notes)
     before = shared.source_stamp(repo)
-    payloads = [(entry, str(repo.resolve())) for entry in entries]
+    work = [tu_store.Job(tu_store.source_of(entry), _flags(entry),
+                         (entry, str(repo.resolve()))) for entry in entries]
     decls: set = set()
     uses: dict = defaultdict(set)
     includers: dict = defaultdict(set)
     errors = []
-    for result, error in shared.run_pool(_scan_tu, payloads, jobs):
+    scanned = tu_store.scan(
+        "declarations", _scan_tu, work, processes=jobs, failed=lambda r: r[1],
+        modules=("verify/decl_census.py", "verify/constants.py",
+                 "verify/srcscan.py")) if repo == REPO else \
+        shared.run_pool(_scan_tu, [job.payload for job in work], jobs)
+    for result, error in scanned:
         if error:
             errors.append(error)
             continue

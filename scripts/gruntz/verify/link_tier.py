@@ -165,6 +165,39 @@ def _rel32_offsets(blob: bytes, vma: int) -> list[int]:
     return out
 
 
+class _RetailCalls:
+    """`_rel32_offsets` of retail's functions, kept in the repository's store.
+
+    Retail never changes, and one objdump for each of four thousand functions
+    takes ten seconds. The answers are found by the function's own bytes."""
+
+    def __init__(self, image_bytes: bytes):
+        import hashlib
+        import json
+
+        from gruntz.core import store
+        from gruntz.graph.inputs import tools
+        self.key = store.key("rel32", hashlib.sha256(image_bytes).hexdigest(),
+                             tools(("verify/link_tier.py", "tool/objdump.py")))
+        held = store.get("rel32", self.key)
+        self.known: dict[str, list[int]] = json.loads(held) if held else {}
+        self.grew = False
+
+    def offsets(self, blob: bytes, rva: int) -> list[int]:
+        name = f"{rva:x}:{len(blob):x}"
+        if name not in self.known:
+            self.known[name] = _rel32_offsets(blob, rva)
+            self.grew = True
+        return self.known[name]
+
+    def save(self) -> None:
+        import json
+
+        from gruntz.core import store
+        if self.grew:
+            store.put("rel32", self.key, json.dumps(self.known).encode())
+
+
 def _byte_exact_symbols(pct: dict[tuple[str, str], float]) -> set[str]:
     """Symbols whose object score is literally 100%, not merely displayed
     as exact by the 99.995% navigation threshold.
@@ -207,6 +240,7 @@ def image_diff_findings(limit: int = 25) -> list[str]:
     csites = _reloc_sites(cand)
     _p, pct = report_scores()
     exact = _byte_exact_symbols(pct)
+    calls = _RetailCalls(retail.data)
     out = []
     checked = 0
     for b in resolve().functions:
@@ -237,7 +271,7 @@ def image_diff_findings(limit: int = 25) -> list[str]:
         # opcode); the retail decode's offsets apply to both sides - if the
         # bodies structurally diverge the mask misapplies and the diff
         # fires, which is the correct verdict.
-        for off in _rel32_offsets(rb, b.rva):
+        for off in calls.offsets(rb, b.rva):
             if off + 5 <= len(rm):
                 rm[off + 1:off + 5] = b"\0\0\0\0"
                 cm[off + 1:off + 5] = b"\0\0\0\0"
@@ -250,6 +284,7 @@ def image_diff_findings(limit: int = 25) -> list[str]:
             if len(out) >= limit:
                 out.append("image-diff: ... (limit reached)")
                 break
+    calls.save()
     if not checked and exact:
         out.append("image-diff: 0 exact functions located in the candidate "
                    "map - map/report join broken (never vacuous)")

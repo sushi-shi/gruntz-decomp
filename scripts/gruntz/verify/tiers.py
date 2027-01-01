@@ -223,10 +223,89 @@ def _rerun_command(name: str) -> str:
     return f"gruntz verify check --tier {name}"
 
 
-def run(tier_names, *, max_findings: int = 12) -> int:
-    """Run every gate in the named tiers; print a verdict per gate. Returns
-    the number of FAILING gates."""
+#: Gates that read one analysis: the first one pays for it and the others
+#: find it in the process, so they run one after the other in one worker.
+TOGETHER = (("data-access", "data-coverage"),)
+#: How many gates `gruntz verify check` and a landing ask at once.
+JOBS = 6
+
+
+def _ask(name: str, fn) -> tuple[list[str], float]:
+    """One gate's findings and its seconds. Whatever goes wrong in a gate is
+    a finding of that gate."""
+    t0 = time.monotonic()
+    try:
+        findings = fn()
+    # SystemExit is a BaseException: a gate that reports a missing
+    # input by raising it (`no report.json - run gruntz compare`)
+    # would otherwise abort the whole tier run, and every gate after
+    # it would be silently skipped with no verdict at all.
+    except SystemExit as exc:  # noqa: BLE001
+        findings = [f"gate could not run: {exc} "
+                    f"(re-run `{_rerun_command(name)}`)"]
+    except Exception as exc:  # noqa: BLE001 - a broken gate is a failure
+        findings = [f"gate crashed: {type(exc).__name__}: {exc} - a "
+                    f"broken gate is a FAILURE, never a pass; re-run "
+                    f"`{_rerun_command(name)}` for the traceback. A "
+                    f"message naming a build/gen artifact means the "
+                    f"tree is mid-build or that file is truncated: "
+                    f"rebuild with `gruntz build`."]
+    return [str(finding) for finding in findings], time.monotonic() - t0
+
+
+def _ask_group(names: tuple[tuple[str, str], ...]) -> list:
+    return [_ask(name, dict(TIERS[tier])[name]) for tier, name in names]
+
+
+def _groups(rows: list[tuple[str, str]]) -> list[tuple[tuple[str, str], ...]]:
+    """The gates to ask, each with the ones it has to run beside."""
+    out, taken = [], set()
+    for tier, name in rows:
+        if (tier, name) in taken:
+            continue
+        partners = next((g for g in TOGETHER if name in g), (name,))
+        group = tuple(row for row in rows if row[1] in partners)
+        taken.update(group)
+        out.append(group)
+    return out
+
+
+def verdicts(rows: list[tuple[str, str]], jobs: int = 1) -> dict:
+    """{(tier, gate): (findings, seconds)}.
+
+    The gates only read, so with `jobs` they run beside each other, each in a fork of this
+    process: what the caller has loaded already (the Model, the report) is
+    there without being read again. A worker that dies is a failure of every
+    gate that had not answered.
+    """
+    groups = _groups(rows)
+    if jobs < 2 or len(groups) < 2:
+        return {row: answer for group in groups
+                for row, answer in zip(group, _ask_group(group))}
+    from concurrent.futures import ProcessPoolExecutor
+    from concurrent.futures.process import BrokenProcessPool
+    from multiprocessing import get_context
+    out = {}
+    with ProcessPoolExecutor(min(jobs, len(groups)),
+                             mp_context=get_context("fork")) as pool:
+        asked = [(group, pool.submit(_ask_group, group)) for group in groups]
+        for group, future in asked:
+            try:
+                answers = future.result()
+            except BrokenProcessPool as exc:
+                answers = [([f"gate crashed: its process died ({exc}); re-run "
+                             f"`{_rerun_command(name)}`"], 0.0) for _t, name in group]
+            out.update(zip(group, answers))
+    return out
+
+
+def run(tier_names, *, max_findings: int = 12, jobs: int = 1) -> int:
+    """Run every gate in the named tiers; print a verdict per gate, in the
+    tiers' order. Returns the number of FAILING gates."""
     failed = 0
+    rows = [(tier, name) for tier in tier_names
+            for name, fn in TIERS[tier] if fn is not None]
+    answers = verdicts(rows, jobs)
     for tier in tier_names:
         for name, fn in TIERS[tier]:
             if fn is None:
@@ -234,24 +313,7 @@ def run(tier_names, *, max_findings: int = 12) -> int:
                       f"honestly absent gate, never a fake green; see "
                       f"docs/gruntz-old-triage.md)")
                 continue
-            t0 = time.monotonic()
-            try:
-                findings = fn()
-            # SystemExit is a BaseException: a gate that reports a missing
-            # input by raising it (`no report.json - run gruntz compare`)
-            # would otherwise abort the whole tier run, and every gate after
-            # it would be silently skipped with no verdict at all.
-            except SystemExit as exc:  # noqa: BLE001
-                findings = [f"gate could not run: {exc} "
-                            f"(re-run `{_rerun_command(name)}`)"]
-            except Exception as exc:  # noqa: BLE001 - a broken gate is a failure
-                findings = [f"gate crashed: {type(exc).__name__}: {exc} - a "
-                            f"broken gate is a FAILURE, never a pass; re-run "
-                            f"`{_rerun_command(name)}` for the traceback. A "
-                            f"message naming a build/gen artifact means the "
-                            f"tree is mid-build or that file is truncated: "
-                            f"rebuild with `gruntz build`."]
-            dt = time.monotonic() - t0
+            findings, dt = answers[tier, name]
             if findings:
                 failed += 1
                 print(f"[verify {tier}] {name}: FAIL "

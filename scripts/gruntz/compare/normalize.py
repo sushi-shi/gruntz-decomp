@@ -34,7 +34,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import struct
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
+from multiprocessing import get_context
 from pathlib import Path
 
 from gruntz.compare import canonicalize as canon
@@ -186,6 +191,92 @@ def _assert_weak_externals_have_no_strong_definition(paths: list[Path]) -> int:
     return len(weak)
 
 
+@dataclass
+class _Work:
+    """What every unit of one run shares; the workers inherit it by fork."""
+    base_dir: Path
+    target_dir: Path
+    out_dir: Path
+    manifest_rows: list
+    manifest_digest: str
+    force: bool
+
+
+_work: _Work | None = None
+#: A run over this many units or fewer stays in one process (`gruntz match`).
+SMALL = 8
+MAX_JOBS = 8
+
+
+def _normalize_unit(unit: str) -> tuple[Counter, list[str]]:
+    """Normalize one unit: (counts, the copies it is responsible for)."""
+    work = _work
+    base_dir, target_dir, out_dir = work.base_dir, work.target_dir, work.out_dir
+    manifest_rows, manifest_digest = work.manifest_rows, work.manifest_digest
+    force = work.force
+    base_out, target_out = out_dir / "base", out_dir / "target"
+    counts: Counter = Counter()
+    processed: list[str] = []
+    base_src = base_dir / f"{unit}.obj"
+    base_obj = base_out / f"{unit}.obj"
+    base_sidecar = base_out / f"{unit}.symbols.tsv"
+    target_src = target_object(target_dir, unit)
+    target_sidecar = target_out / f"{unit}.symbols.tsv"
+    size_sidecar = out_dir / "function_sizes" / f"{unit}.tsv"
+    boundary_sidecar = out_dir / "data_boundaries" / f"{unit}.tsv"
+    manifest_stamp = out_dir / "data_boundaries" / f"{unit}.sha256"
+    manifest_changed = (not manifest_stamp.exists()
+                        or manifest_stamp.read_text().strip() != manifest_digest)
+    target_obj = target_out / target_src.name if target_src is not None else None
+    if base_src.exists() and target_src is not None:
+        state, proofs, boundaries = _normalize_pair(
+            base_src, target_src, base_obj, target_obj, base_sidecar,
+            target_sidecar, size_sidecar, boundary_sidecar, manifest_rows,
+            force=force or manifest_changed)
+        counts["wrote"] += 2 * (state == "wrote")
+        counts["skipped"] += 2 * (state == "skip")
+        counts["size"] += proofs
+        counts["boundary"] += boundaries
+        counts["base"] += 1
+        counts["target"] += 1
+        processed += [f"base/{unit}", f"target/{unit}"]
+        canon._atomic_write(manifest_stamp, (manifest_digest + "\n").encode("ascii"))
+    elif base_src.exists():
+        state = _normalize_one(
+            base_src, base_obj, base_sidecar,
+            force=force or size_sidecar.exists() or boundary_sidecar.exists()
+            or manifest_stamp.exists())
+        counts["wrote"] += state == "wrote"
+        counts["skipped"] += state == "skip"
+        counts["base"] += 1
+        processed.append(f"base/{unit}")
+    elif target_src is not None:
+        state = _normalize_one(target_src, target_obj, target_sidecar,
+                               force=force or size_sidecar.exists()
+                               or boundary_sidecar.exists() or manifest_stamp.exists())
+        counts["wrote"] += state == "wrote"
+        counts["skipped"] += state == "skip"
+        counts["target"] += 1
+        processed.append(f"target/{unit}")
+    if not base_src.exists() or target_src is None:
+        size_sidecar.unlink(missing_ok=True)
+        boundary_sidecar.unlink(missing_ok=True)
+        manifest_stamp.unlink(missing_ok=True)
+    if not base_src.exists():
+        base_obj.unlink(missing_ok=True)
+        base_sidecar.unlink(missing_ok=True)
+    # A unit that lost its delinked target (e.g. all names removed), or whose
+    # target changed suffix, must not leave a stale normalized copy behind for
+    # objdiff to pair against.
+    stale_paths = [target_out / f"{unit}{suffix}" for suffix in TARGET_SUFFIXES]
+    if target_src is None:
+        stale_paths.append(target_sidecar)
+    for stale in stale_paths:
+        if stale != target_obj and stale.exists():
+            stale.unlink()
+    return counts, processed
+
+
 def normalize(base_dir: Path, target_dir: Path, out_dir: Path,
               units: list[str], *, stamp: Path | None = None,
               force: bool = False, quiet: bool = False,
@@ -196,8 +287,6 @@ def normalize(base_dir: Path, target_dir: Path, out_dir: Path,
     manifest census); which of them have a delinked target is read off disk.
     """
     base_dir, target_dir, out_dir = Path(base_dir), Path(target_dir), Path(out_dir)
-    base_out = out_dir / "base"
-    target_out = out_dir / "target"
     stamp = stamp if stamp is not None else out_dir / "normalize.stamp"
 
     manifest_rows = []
@@ -213,7 +302,6 @@ def normalize(base_dir: Path, target_dir: Path, out_dir: Path,
     manifest_digest = hashlib.sha256(
         json.dumps(manifest_rows, sort_keys=True, separators=(",", ":"))
         .encode("utf-8")).hexdigest()
-    wrote = skipped = base_n = target_n = size_n = boundary_n = 0
     processed: list[str] = []
     ordered = sorted(units)
     inputs = [p for unit in ordered
@@ -221,64 +309,22 @@ def normalize(base_dir: Path, target_dir: Path, out_dir: Path,
               if p is not None and p.exists()]
     weak_n = _assert_weak_externals_have_no_strong_definition(inputs)
 
-    for unit in ordered:
-        base_src = base_dir / f"{unit}.obj"
-        base_obj = base_out / f"{unit}.obj"
-        base_sidecar = base_out / f"{unit}.symbols.tsv"
-        target_src = target_object(target_dir, unit)
-        target_sidecar = target_out / f"{unit}.symbols.tsv"
-        size_sidecar = out_dir / "function_sizes" / f"{unit}.tsv"
-        boundary_sidecar = out_dir / "data_boundaries" / f"{unit}.tsv"
-        manifest_stamp = out_dir / "data_boundaries" / f"{unit}.sha256"
-        manifest_changed = (not manifest_stamp.exists()
-                            or manifest_stamp.read_text().strip() != manifest_digest)
-        target_obj = target_out / target_src.name if target_src is not None else None
-        if base_src.exists() and target_src is not None:
-            state, proofs, boundaries = _normalize_pair(
-                base_src, target_src, base_obj, target_obj, base_sidecar,
-                target_sidecar, size_sidecar, boundary_sidecar, manifest_rows,
-                force=force or manifest_changed)
-            wrote += 2 * (state == "wrote")
-            skipped += 2 * (state == "skip")
-            size_n += proofs
-            boundary_n += boundaries
-            base_n += 1
-            target_n += 1
-            processed += [f"base/{unit}", f"target/{unit}"]
-            canon._atomic_write(manifest_stamp, (manifest_digest + "\n").encode("ascii"))
-        elif base_src.exists():
-            state = _normalize_one(
-                base_src, base_obj, base_sidecar,
-                force=force or size_sidecar.exists() or boundary_sidecar.exists()
-                or manifest_stamp.exists())
-            wrote += state == "wrote"
-            skipped += state == "skip"
-            base_n += 1
-            processed.append(f"base/{unit}")
-        elif target_src is not None:
-            state = _normalize_one(target_src, target_obj, target_sidecar,
-                                   force=force or size_sidecar.exists()
-                                   or boundary_sidecar.exists() or manifest_stamp.exists())
-            wrote += state == "wrote"
-            skipped += state == "skip"
-            target_n += 1
-            processed.append(f"target/{unit}")
-        if not base_src.exists() or target_src is None:
-            size_sidecar.unlink(missing_ok=True)
-            boundary_sidecar.unlink(missing_ok=True)
-            manifest_stamp.unlink(missing_ok=True)
-        if not base_src.exists():
-            base_obj.unlink(missing_ok=True)
-            base_sidecar.unlink(missing_ok=True)
-        # A unit that lost its delinked target (e.g. all names removed), or whose
-        # target changed suffix, must not leave a stale normalized copy behind for
-        # objdiff to pair against.
-        stale_paths = [target_out / f"{unit}{suffix}" for suffix in TARGET_SUFFIXES]
-        if target_src is None:
-            stale_paths.append(target_sidecar)
-        for stale in stale_paths:
-            if stale != target_obj and stale.exists():
-                stale.unlink()
+    global _work
+    _work = _Work(base_dir, target_dir, out_dir, manifest_rows, manifest_digest, force)
+    jobs = 1 if len(ordered) <= SMALL else min(os.cpu_count() or 1, MAX_JOBS)
+    if jobs == 1:
+        results = map(_normalize_unit, ordered)
+    else:
+        # fork: the parsed manifest is inherited, not pickled per unit
+        with ProcessPoolExecutor(jobs, mp_context=get_context("fork")) as pool:
+            results = list(pool.map(_normalize_unit, ordered, chunksize=4))
+    total: Counter = Counter()
+    for counts, names in results:
+        total.update(counts)
+        processed += names
+    base_n, target_n = total["base"], total["target"]
+    wrote, skipped = total["wrote"], total["skipped"]
+    size_n, boundary_n = total["size"], total["boundary"]
 
     digest = hashlib.sha256("\n".join(processed).encode("utf-8")).hexdigest()
     counts = {"base_objects": base_n, "target_objects": target_n,

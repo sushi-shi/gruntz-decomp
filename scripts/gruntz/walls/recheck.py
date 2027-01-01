@@ -64,6 +64,7 @@ failure.  Unmatched quantities are reported as such rather than guessed.
 from __future__ import annotations
 
 from collections import Counter
+from pathlib import Path
 import re
 
 from gruntz.delink.coffx import Obj
@@ -236,6 +237,43 @@ def measure(binding) -> tuple[dict[str, tuple[int, int]], str] | str:
     return {u: (side["base"][u], side["target"][u]) for u in side["base"]}, wall
 
 
+def measured(binding, digests: dict[Path, str]):
+    """`measure`, remembered in the repository's store. Its answer depends on
+    the pair, the function's name and this package alone, and disassembling
+    both sides of every certified function takes ten seconds. `digests` holds
+    the objects one sweep has read already."""
+    import hashlib
+    import json
+
+    from gruntz.core import store
+    from gruntz.graph.inputs import SCRIPTS, tools
+    from gruntz.walls.diagnose import NORM
+
+    def digest(path: Path) -> str:
+        if path not in digests:
+            try:
+                digests[path] = hashlib.sha256(path.read_bytes()).hexdigest()
+            except OSError:
+                digests[path] = "-"
+        return digests[path]
+
+    modules = tuple(sorted(str(p.relative_to(SCRIPTS)) for folder in
+                           ("walls", "core", "tool", "compare")
+                           for p in (SCRIPTS / folder).glob("*.py")))
+    key = store.key("measure", tools(modules), binding.name,
+                    [digest(NORM / side / f"{binding.unit}{suffix}")
+                     for side, suffix in (("base", ".obj"), ("target", ".c.obj"),
+                                          ("target", ".obj"))])
+    held = store.get("measure", key)
+    if held is not None:
+        counts, wall = json.loads(held)
+        return {unit: tuple(pair) for unit, pair in counts.items()}, wall
+    got = measure(binding)
+    if not isinstance(got, str):
+        store.put("measure", key, json.dumps(got).encode())
+    return got
+
+
 def sweep(wanted: set[int] | None = None) -> list[dict]:
     """One record per review row: the re-measured verdicts, in rva order.
 
@@ -248,6 +286,7 @@ def sweep(wanted: set[int] | None = None) -> list[dict]:
     rows = reviews.load()
     fresh = set(reviews.current())
     named = named_functions()
+    digests: dict[Path, str] = {}
     out: list[dict] = []
     for rva in sorted(rows):
         if wanted and rva not in wanted:
@@ -265,7 +304,7 @@ def sweep(wanted: set[int] | None = None) -> list[dict]:
             out.append(rec)
             continue
         rec["binding"] = b
-        got = measure(b)
+        got = measured(b, digests)
         if isinstance(got, str):
             rec["error"] = ("unmeasured", got)
             out.append(rec)
@@ -307,6 +346,7 @@ def source_sweep(wanted: set[int] | None = None) -> list[dict]:
     from gruntz.walls.diagnose import _locate, named_functions
 
     named = named_functions()
+    digests: dict[Path, str] = {}
     out: list[dict] = []
     for rva, sites in sorted(priors._pin_sites().items()):
         if wanted and rva not in wanted:
@@ -328,7 +368,7 @@ def source_sweep(wanted: set[int] | None = None) -> list[dict]:
                 out.append(rec)
                 continue
             rec["binding"] = b
-            got = measure(b)
+            got = measured(b, digests)
             if isinstance(got, str):
                 rec["error"] = ("unmeasured", got)
                 out.append(rec)
