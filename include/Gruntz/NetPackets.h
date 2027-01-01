@@ -144,7 +144,7 @@ union CNetWireMsg {
     CNetPlayerRegistrationPacket* m_playerRegistration;
     CNetPlayerUpdatePacket* m_playerUpdate;
     CNetPlayerTablePacket* m_playerTable;
-    CNetVersionPacket* m_versionCheck;
+    CNetVersionPacket* m_versionInfo;
     CNetGameSettingsPacket* m_gameSettings;
     CNetChatPacket* m_chat;
 };

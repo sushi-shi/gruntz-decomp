@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x0c0590	multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	96.4730	96.4122	compiler state, no statement of its own at fault: it compiled to 96.41 before this lane too; only its name and result type changed, which starts its best score anew

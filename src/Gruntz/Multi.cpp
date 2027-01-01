@@ -574,7 +574,7 @@ b32 CMulti::AdvanceGameFrame() {
         g_period500CountdownMs = FRAME_CLOCK_PERIOD_500_MS;
     }
     CountDown(g_period500CountdownMs, g_frameDelta);
-    m_world->ChildGroup()->UpdateObjects(0);
+    m_world->ChildGroup()->UpdateObjects(false);
     m_world->ChildGroup()->CollideBroadcast();
     m_mgr->m_triggerMgr->Update(g_frameDelta);
     m_statusBar->Update(g_frameDelta);
@@ -1726,7 +1726,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             break;
 
         case NETMSG_VERSION_INFO:
-            HandleVersionCheck(wire.m_versionCheck);
+            HandleVersionCheck(wire.m_versionInfo);
             break;
 
         case NETMSG_VERSION_MISMATCH: {

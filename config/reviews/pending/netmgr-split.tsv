@@ -1,0 +1,575 @@
+list	key	verdict	note
+names	file:NetConnectionType.h	keep	gone: the enum stands with the one class that uses it
+names	enumerator:NetConnectionType::NETCONN_COUNT	keep	removed: nothing used it
+names	field:CMultiPlayer::m_peerReceivedAhead	rename:m_ackAdvance	done; the net frames past the acknowledged one, in a list of the proven AddAdvance
+names	field:CMultiPlayer::m_receivedAhead	rename:m_readyAdvance	done; the net frames past the ready one, in a list of the proven AddAdvance
+names	field:CNetMgr::m_reserved88	rename:m_reserved	done; no offset in the name
+names	field:CNetPacketPrefix::m_routeFlags	keep	gone: the proven ProcessMessage takes a void*, and the first two bytes are those of NetDropMsg
+names	field:CNetPacketPrefix::m_routeSlot	keep	gone: the proven ProcessMessage takes a void*, and the first two bytes are those of NetDropMsg
+names	field:CNetPlayerRecord::m_pad04	rename:m_reserved	done; no offset in the name
+names	field:CNetPlayerUpdatePacket::m_pad10	rename:m_reserved	done; no offset in the name
+names	field:CNetValuePacket::m_flags	keep	gone: the same message as CNetMsg, which takes its place
+names	field:CNetValuePacket::m_messageId	keep	gone: the same message as CNetMsg, which takes its place
+names	field:CNetValuePacket::m_padc	rename:m_reserved	done; the last word of CNetMsg
+names	field:CNetValuePacket::m_value	keep	gone: the same message as CNetMsg, which takes its place
+names	field:CNetVersionPacket::m_pad10	rename:m_reserved	done; no offset in the name
+names	field:CNetWireMsg::m_dwords	keep	removed: nothing used it
+names	field:CNetWireMsg::m_playerCreated	keep	gone: the two ProcessSystemMessage cast their void* to the DirectPlay message
+names	field:CNetWireMsg::m_playerDestroyed	keep	gone: the two ProcessSystemMessage cast their void* to the DirectPlay message
+names	field:CNetWireMsg::m_prefix	keep	gone: the two ProcessSystemMessage cast their void* to the DirectPlay message
+names	field:CNetWireMsg::m_system	keep	gone: the two ProcessSystemMessage cast their void* to the DirectPlay message
+names	method:CNetMgr::EnumerateAllPlayers	rename:EnumPlayers	done; the overload without a session
+names	method:CNetMgr::InitializeFromProvider	rename:Init	done; the overload with a provider
+names	struct:CNetPacketPrefix	keep	gone: the proven ProcessMessage takes a void*, and the first two bytes are those of NetDropMsg
+names	struct:CNetValuePacket	keep	gone: the same message as CNetMsg, which takes its place
+names	enumerator:NetMsgId::STAT_ACK_LATENCY_REPORT	keep	removed: a second name of NETMSG_ACK_LATENCY_REPORT that nothing used
+names	enumerator:NetMsgId::STAT_ALL_PLAYERS_READY	keep	removed: a second name of NETMSG_ALL_PLAYERS_READY that nothing used
+names	enumerator:NetMsgId::STAT_APPLY_PLAYER_DROP	keep	removed: a second name of NETMSG_APPLY_PLAYER_DROP that nothing used
+names	enumerator:NetMsgId::STAT_CHAT	keep	removed: a second name of NETMSG_CHAT_MESSAGE that nothing used
+names	enumerator:NetMsgId::STAT_CONFIG	keep	removed: a second name of NETMSG_GAME_SETTINGS that nothing used
+names	enumerator:NetMsgId::STAT_LEVEL_CHECKSUM	keep	removed: a second name of NETMSG_LEVEL_CHECKSUM that nothing used
+names	enumerator:NetMsgId::STAT_PAUSE	keep	removed: a second name of NETMSG_PAUSE that nothing used
+names	enumerator:NetMsgId::STAT_PLAYER_TABLE	keep	removed: a second name of NETMSG_PLAYER_TABLE that nothing used
+names	enumerator:NetMsgId::STAT_PLAYER_UPDATE	keep	removed: a second name of NETMSG_UPDATE_PLAYER that nothing used
+names	enumerator:NetMsgId::STAT_REGISTER_PLAYER	keep	removed: a second name of NETMSG_REGISTER_PLAYER that nothing used
+names	enumerator:NetMsgId::STAT_REMOVED_BY_HOST	keep	removed: a second name of NETMSG_REMOVED_BY_HOST that nothing used
+names	enumerator:NetMsgId::STAT_REQUEST_CONFIG	keep	removed: a second name of NETMSG_REQUEST_GAME_SETTINGS that nothing used
+names	enumerator:NetMsgId::STAT_VERIFY_AGREE	keep	removed: a second name of NETMSG_VERIFY_OK that nothing used
+names	enumerator:NetMsgId::STAT_VERIFY_DISAGREE	keep	removed: a second name of NETMSG_VERIFY_FAILED that nothing used
+names	enumerator:NetMsgId::STAT_VERSION_CHECK	keep	removed: a second name of NETMSG_VERSION_INFO that nothing used
+names	enumerator:NetMsgId::STAT_VERSION_MISMATCH	keep	removed: a second name of NETMSG_VERSION_MISMATCH that nothing used
+names	enumerator:NetMsgId::STAT_YOU_WERE_DROPPED	keep	removed: a second name of NETMSG_YOU_WERE_DROPPED that nothing used
+names	file:NetPacketLayout.h	keep	gone: the enum stands with the one class that uses it
+names	enumerator:NET_COMMAND_RECORD_PAYLOAD_BYTES	keep	ours; the bytes of packed commands in a net frame
+names	file:NetProviderFindKind.h	keep	gone: retail quotes one header of the library, c:\proj\incs\netmgr.h, and NetMgr.h holds all of it
+names	file:NetProviderNode.h	keep	gone: retail quotes one header of the library, c:\proj\incs\netmgr.h, and NetMgr.h holds all of it
+names	file:NetSlotState.h	keep	gone: the enum stands with the one class that uses it
+names	enumerator:NetSlotState::NETSLOT_ACTIVE	rename:NETSLOT_REMOTE	done; a second name of the same value
+names	enumerator:NetSlotState::NETSLOT_DONE	rename:NETSLOT_INACTIVE	done; a second name of the same value
+names	file:PtrListPool.h	keep	gone: the one instance is the class static NetFrame::s_freeList
+names	class:CPtrListPool	keep	gone: the one instance is the class static NetFrame::s_freeList
+names	global:CPtrListPool::s_freeList	keep	gone: the one instance is the class static NetFrame::s_freeList
+names	global:CPtrListPool::s_freeList@MultiMgr.cpp	keep	gone: the one instance is the class static NetFrame::s_freeList
+names	enumerator:NetConnectionType::NETCONN_GENERIC	rename:NETCONN_OTHER	done; the registry prefix is "Other", and the proven CConMgr::AddOtherCons serves it
+names	field:CMulti::m_session	rename:m_multiMgr	done; the CMultiMgr that the proven CreateMultiMgr makes
+names	field:CMulti::m_processedCommandTick	rename:m_processedGameFrame	done; ours; the game frame whose commands were taken last
+names	method:CMulti::AutoTuneCmdDelay	rename:CalcGameSettings	done; inferred: jump table, slots narrowed by the 2,077 names that stand in one order: 4 buckets; it computes the delays of the game settings and ends in the proven SendGameSettings
+names	method:CMulti::Session	rename:MultiMgr	done; the CMultiMgr that the proven CreateMultiMgr makes
+names	method:CMulti::RequestMultiplayerPause	rename:OnPause	done; inferred: jump table, slots narrowed by the 2,077 names that stand in one order: 6 buckets; GruntzMgr.cpp, one line, goes with it
+names	method:CMulti::HandleSystemMessage	rename:ProcessSystemMessage	done; jump table, slots narrowed by the 2,077 names that stand in one order: (void*, unsigned long) fits both classes, 1 and 5 buckets; HandleMessage(DPMSG_GENERIC*, unsigned int) fitted only one
+names	method:CMulti::ShowMultiStartDlg	rename:StartSession	done; inferred: jump table, slots narrowed by the 2,077 names that stand in one order: private, 3 buckets, beside the private HostSession, JoinSession and CreateMultiMgr
+names	field:CMultiMgr::m_commandPeriod	rename:m_cmdDelay	done; ours; Init copies CMulti::m_cmdDelay: a net frame is that many game frames
+names	field:CMultiMgr::m_commandByTick	rename:m_frameCommands	done; ours, after the proven SetFrameCommand and GetFrameCommand
+names	field:CMultiMgr::m_commandTick	rename:m_gameFrame	done; ours; what the proven CMulti::GetGameFrameNumber returns
+names	field:CMultiMgr::m_sequence	rename:m_netFrame	done; ours: the number of the net frame the proven functions set and ask for
+names	field:CMultiMgr::m_batchBuilt	rename:m_netFrameBuilt	done; ours; the commands of the next net frame are packed and wait for AdvanceFrame
+names	field:CMultiMgr::m_commandRecords	rename:m_netFrames	done; ours: what the proven RemoveNetFrame and ClearNetFrames work on
+names	field:CMultiMgr::m_slots	rename:m_players	done; ours; the proven AddPlayer and GetDeadPlayer return its elements
+names	field:GruntRec::m_entryCount	rename:m_commandCount	done; ours; commands packed in the payload
+names	field:GruntRec::m_sequence	rename:m_netFrame	done; ours: the number of the net frame the proven functions set and ask for
+names	field:GruntRec::m_payload	keep	ours; the packed commands and their bytes
+names	field:GruntRec::m_payloadLength	keep	ours; the packed commands and their bytes
+names	field:GruntRec::m_checksum	rename:m_syncCRC	done; ours, after CalcSyncCRC, whose result it holds
+names	function:AllocateGruntRecord	rename:AllocateNetFrame	done; ours, with the proven noun; out of the slot: the name of the struct is not known
+names	function:RecycleGruntRecord	rename:RecycleNetFrame	done; ours, with the proven noun; out of the slot: the name of the struct is not known
+names	method:CMultiMgr::ComputeChecksum	rename:CalcSyncCRC	done; inferred: jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 5 and 2 buckets; SyncCRC was the one noun of 56,000 that reads as a name with both
+names	method:CMultiMgr::VerifyChecksums	rename:CheckSyncCRC	done; inferred: jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 5 and 2 buckets; SyncCRC was the one noun of 56,000 that reads as a name with both
+names	method:CMultiMgr::BuildGruntzCrcInfo	rename:DisplayDebugInfo	done; jump table, slots narrowed by the 2,077 names that stand in one order: 2 buckets, and CPlay::DisplayDebugInfo fits its own 2; it ends in DisplayError
+names	method:CMultiMgr::FindSlotByPlayerId	rename:FindPlayerById	done; ours; out of its slot; the word of CNetMgr::FindPlayerById, and the proven AddPlayer and GetDeadPlayer call the element a player
+names	method:CMultiMgr::GetCommandAtTick	rename:GetFrameCommand	done; jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 6 and 3 buckets, and the getter takes an unsigned char, which is the low-byte mask its body has
+names	method:CMultiMgr::GetCommandTick	rename:GetGameFrame	done; ours; what the proven CMulti::GetGameFrameNumber returns
+names	method:CMultiMgr::AllPeerWindowsReached	rename:IsEveryoneNetFrameAck	done; jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	method:CMultiMgr::ReadyForSequence	rename:IsEveryoneNetFrameReady	done; jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	method:CMultiMgr::Dispatch	rename:ProcessMessage	done; jump table, slots narrowed by the 2,077 names that stand in one order: protected, name and types of CMulti::ProcessMessage; fits with ProcessSystemMessage, protected as well. Its bucket is 25: CCompConAI::AddGruntz (24), which stands behind it, cannot be right at the same time
+names	method:CMultiMgr::DispatchSystemMessage	rename:ProcessSystemMessage	done; jump table, slots narrowed by the 2,077 names that stand in one order: (void*, unsigned long) fits both classes, 1 and 5 buckets; HandleMessage(DPMSG_GENERIC*, unsigned int) fitted only one
+names	method:CMultiMgr::RecordPeerWindowForAllSlots	rename:SetEveryoneNetFrameAck	done; jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	method:CMultiMgr::RecordSequenceForAllSlots	rename:SetEveryoneNetFrameReady	done; jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	method:CMultiMgr::ScheduleCommand	rename:SetFrameCommand	done; jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 6 and 3 buckets, and the getter takes an unsigned char, which is the low-byte mask its body has
+names	struct:GruntRec	rename:NetFrame	done; ours, the proven noun of its functions; as struct, class or union with 500 spellings it does not fit AddNetFrame
+names	field:CMultiPlayer::m_peerWindowBase	rename:m_ackNetFrame	done; ours; what the proven SetNetFrameReady and SetNetFrameAck advance
+names	field:CMultiPlayer::m_drainAckFlags	rename:m_dropAcks	done; ours; the last net frame of a dropped player, and which of the others have sent theirs
+names	field:CMultiPlayer::m_drainSequence	rename:m_dropNetFrame	done; ours; the last net frame of a dropped player, and which of the others have sent theirs
+names	field:CMultiPlayer::m_isDraining	rename:m_dropping	done; ours; the proven Drop sets it
+names	field:CMultiPlayer::m_latency	rename:m_msSinceMessage	done; ours; grows by the elapsed time and a message clears it: no latency, which is CPlayerSlot::m_latency
+names	field:CMultiPlayer::m_records	rename:m_netFrames	done; ours: what the proven RemoveNetFrame and ClearNetFrames work on
+names	field:CMultiPlayer::m_contiguousSequence	rename:m_readyNetFrame	done; ours; what the proven SetNetFrameReady and SetNetFrameAck advance
+names	method:CMultiPlayer::PeerReceivedAhead	rename:AckAdvance	done; ours: the net frames past the ready or acknowledged one, in the lists of the proven AddAdvance and IsAdvance
+names	method:CMultiPlayer::AddRecord	rename:AddNetFrame	done; ours, with the proven noun; out of the slot: the name of the struct is not known
+names	method:CMultiPlayer::ClearCommandWindow	rename:ClearNetFrameState	done; ours; net frames, drop acknowledgements and both advance lists
+names	method:CMultiPlayer::ClearRecords	rename:ClearNetFrames	done; jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 5 and 2 buckets; NetFrame is proven by six other slots
+names	method:CMultiPlayer::FindRecord	rename:FindNetFrame	done; ours, with the proven noun; out of the slot: the name of the struct is not known
+names	method:CMultiPlayer::GetRecordRange	rename:GetNetFrameExtents	done; inferred: jump table, slots narrowed by the 2,077 names that stand in one order: fits 6 buckets with the proven NetFrame; GetFirstAndLastNetFrame fits them too
+names	method:CMultiPlayer::GetContiguousSequence	rename:GetReadyNetFrame	done; ours, after the proven SetNetFrameReady, which writes the member
+names	method:CMultiPlayer::DrainAcknowledged	rename:IsDropAcknowledged	done; ours; out of its slot, 60,000 names with Drop, Ack and NetFrame give nothing that reads as one; every other player has sent the last message of the dropped one
+names	method:CMultiPlayer::IsDraining	rename:IsDropping	done; ours; the proven Drop sets it
+names	method:CMultiPlayer::HasReceivedThrough	rename:IsNetFrameReady	done; ours, after the proven SetNetFrameReady, which writes the member
+names	method:CMultiPlayer::QueueRecord	rename:QueueNetFrame	done; ours; keeps the net frame and hands its commands to the command manager
+names	method:CMultiPlayer::ReceivedAhead	rename:ReadyAdvance	done; ours: the net frames past the ready or acknowledged one, in the lists of the proven AddAdvance and IsAdvance
+names	method:CMultiPlayer::RemoveRecord	rename:RemoveNetFrame	done; jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 5 and 2 buckets; NetFrame is proven by six other slots
+names	method:CMultiPlayer::RecordPeerWindowBase	rename:SetNetFrameAck	done; jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	method:CMultiPlayer::RecordReceivedSequence	rename:SetNetFrameReady	done; jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	enumerator:NetMsgId::NETMSG_CHAT_LINE	rename:NETMSG_CHAT_MESSAGE	done; ours; done; the message of the proven SendChatMessage
+names	enumerator:NetMsgId::NETMSG_CONFIG	rename:NETMSG_GAME_SETTINGS	done; ours; done; the message of the proven SendGameSettings
+names	enumerator:NetMsgId::NETMSG_REQUEST_CONFIG	rename:NETMSG_REQUEST_GAME_SETTINGS	done; ours; done; WaitForGameSettings sends it, SendGameSettings answers
+names	enumerator:NetMsgId::NETMSG_VERSION_CHECK	rename:NETMSG_VERSION_INFO	done; ours; done; the message of the proven SendVersionInfo
+names	field:CNetVersionPacket::m_butePos	rename:m_buteChecksum	done; ours; CButeMgr::GetChecksum fills it
+names	field:CNetVersionPacket::m_remoteVersion	rename:m_gameVersion	done; ours; the program's own number; a difference prints "has a different version of the game"
+names	field:CNetVersionPacket::m_localVersion	rename:m_rezSync	done; ours; holds the value of the attribute General/RezSync
+names	field:CNetWireMsg::m_versionCheck	rename:m_versionInfo	done; ours; says what its sender puts in and its receiver takes out
+names	field:NetDropMsg::m_windowBase	rename:m_ackNetFrame	done; ours; says what its sender puts in and its receiver takes out
+names	field:NetDropMsg::m_entryCount	rename:m_commandCount	done; ours; says what its sender puts in and its receiver takes out
+names	field:NetDropMsg::m_sequence	rename:m_netFrame	done; ours; says what its sender puts in and its receiver takes out
+names	field:NetDropMsg::m_checksum	rename:m_syncCRC	done; ours; says what its sender puts in and its receiver takes out
+names	field:NetNormalMsg::m_windowBase	rename:m_ackNetFrame	done; ours; says what its sender puts in and its receiver takes out
+names	field:NetNormalMsg::m_entryCount	rename:m_commandCount	done; ours; says what its sender puts in and its receiver takes out
+names	field:NetNormalMsg::m_sequence	rename:m_netFrame	done; ours; says what its sender puts in and its receiver takes out
+names	field:NetNormalMsg::m_checksum	rename:m_syncCRC	done; ours; says what its sender puts in and its receiver takes out
+names	field:CNetMgr::m_sessionListings	rename:m_sessions	done; ours; read with every reader and writer, library and game; the name fits
+names	field:CPlayer::m_reserved1c	rename:m_reserved	done; ours; transmitted or cleared, and read by nothing in any build
+names	method:CNetMgr::AddSessionListing	rename:AddSession	done; ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::ClearSessionListings	rename:ClearSessions	done; ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::EnumerateSessionPlayers	rename:EnumPlayers	done; inferred: named after the DirectPlay call it wraps, as Send, SendEx, Receive and GetCaps are
+names	method:CNetMgr::EnumerateSessions	rename:EnumSessions	done; inferred: named after the DirectPlay call it wraps, as Send, SendEx, Receive and GetCaps are
+names	method:CNetMgr::PopulatePlayerList	rename:FillPlayerList	done; inferred: NetStart_FillServiceList(HWND hList) of the same author has this body; the proven CConMgr::FillComboBox has the word
+names	method:CNetMgr::PopulateProviderList	rename:FillProviderList	done; inferred: NetStart_FillServiceList(HWND hList) of the same author has this body; the proven CConMgr::FillComboBox has the word
+names	method:CNetMgr::PopulateSessionList	rename:FillSessionList	done; inferred: NetStart_FillServiceList(HWND hList) of the same author has this body; the proven CConMgr::FillComboBox has the word
+names	method:CNetMgr::GetPlayerNodeData	rename:GetPlayer	done; ours; the CPlayer that AddPlayer stored as the DirectPlay player's local data
+names	method:CNetMgr::Initialize	rename:Init	done; inferred: the sibling libraries by the same author (DibMgr, DSndMgr) say Init, as overloads; CNetMgr takes a provider or a lobby
+names	method:CNetMgr::RemoveSessionListing	rename:RemoveSession	done; ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::ReadProviderSelection	rename:SelectCurrentProvider	done; inferred: NetStart_SelectCurrentService(HWND hList) of the same author makes the same tests and the same choice
+names	method:CNetMgr::ReadSessionSelection	rename:SelectCurrentSession	done; inferred: NetStart_SelectCurrentService(HWND hList) of the same author makes the same tests and the same choice
+names	method:CNetMgr::Destroy	rename:Term	done; inferred: the sibling libraries by the same author (DibMgr, DSndMgr) say Term, and their destructors call nothing else, as this one does
+names	method:CNetProviderNode::ProviderName	rename:GetName	done; the accessor of m_providerName, and the proven CSession::GetName has the word; inferred
+names	method:CPlayer::Initialize	rename:Init	done; inferred: the sibling libraries by the same author (DibMgr, DSndMgr) say Init
+names	method:CSession::Initialize	rename:Init	done; inferred: the sibling libraries by the same author (DibMgr, DSndMgr) say Init
+names	method:CSession::FreeSessionStrings	rename:Term	done; inferred: the sibling libraries by the same author (DibMgr, DSndMgr) say Term, and their destructors call nothing else, as this one does
+names	global:g_code	rename:g_netErrorCode	done; ours; done; the code of the last error the network manager reported
+names	global:g_szCode	rename:g_szNetErrorName	done; ours; done; the constant's name of the last error the network manager reported
+names	function:NetEnumPlayerCallback	keep	ours; read with every reader and writer, library and game; the name fits
+names	function:NetEnumProviderCallback	keep	ours; read with every reader and writer, library and game; the name fits
+names	function:NetEnumSessionCallback	keep	ours; read with every reader and writer, library and game; the name fits
+names	enum:NetConnectionType	keep	ours; the kinds of the proven CConMgr::Init(int)
+names	enumerator:NetConnectionType::NETCONN_IPX	keep	ours; its case calls the proven Add...Cons of this kind
+names	enumerator:NetConnectionType::NETCONN_MODEM	keep	ours; its case calls the proven Add...Cons of this kind
+names	enumerator:NetConnectionType::NETCONN_NONE	keep	ours; no kind chosen yet
+names	enumerator:NetConnectionType::NETCONN_OTHER	keep	the registry prefix is "Other", and the proven CConMgr::AddOtherCons serves it
+names	enumerator:NetConnectionType::NETCONN_SERIAL	keep	ours; its case calls the proven Add...Cons of this kind
+names	enumerator:NetConnectionType::NETCONN_TCPIP	keep	ours; its case calls the proven Add...Cons of this kind
+names	field:CConInfo::m_cmdDelay	keep	ours; the words of the proven CMulti::GetCmdDelay, GetResendDelay and CConInfo::GetName
+names	field:CConInfo::m_name	keep	ours; the words of the proven CMulti::GetCmdDelay, GetResendDelay and CConInfo::GetName
+names	field:CConInfo::m_resendDelay	keep	ours; the words of the proven CMulti::GetCmdDelay, GetResendDelay and CConInfo::GetName
+names	field:CConMgr::m_connectionType	keep	ours; the kind Init was given
+names	field:CConMgr::m_list	keep	ours; the CConInfo of the kind chosen
+names	method:CConInfo::GetCmdDelay	keep	ours; the words of the proven CMulti::GetCmdDelay, GetResendDelay and CConInfo::GetName
+names	method:CConInfo::GetResendDelay	keep	ours; the words of the proven CMulti::GetCmdDelay, GetResendDelay and CConInfo::GetName
+names	enumerator:IDC_NET_GAME_NAME	keep	ours; a control of the two service dialogs and the join dialog; no ClassWizard name covers them
+names	enumerator:IDC_NET_LIST	keep	ours; a control of the two service dialogs and the join dialog; no ClassWizard name covers them
+names	enumerator:IDC_NET_PLAYER_NAME	keep	ours; a control of the two service dialogs and the join dialog; no ClassWizard name covers them
+names	enumerator:IDS_CANT_GET_GAME_SETTINGS	keep	ours; the string it loads when WaitForGameSettings runs out
+names	enumerator:MULTI_DEAD_PLAYER_MS	keep	ours; the time its one kind of wait takes, in ms
+names	enumerator:MULTI_FRAME_MS	keep	ours; the time its one kind of wait takes, in ms
+names	enumerator:MULTI_JOIN_TIMER	keep	ours; the timer of Multi_JoinDlg
+names	enumerator:MULTI_LATE_PLAYER_MS	keep	ours; the time its one kind of wait takes, in ms
+names	enumerator:MULTI_POLL_SLEEP_MS	keep	ours; the time its one kind of wait takes, in ms
+names	enumerator:MULTI_RESEND_MS	keep	ours; the time its one kind of wait takes, in ms
+names	enumerator:MULTI_SETTINGS_TIMEOUT_MS	keep	ours; the time its one kind of wait takes, in ms
+names	enumerator:MULTI_START_TIMEOUT_MS	keep	ours; the time its one kind of wait takes, in ms
+names	enumerator:MULTI_VERIFY_TIMEOUT_MS	keep	ours; the time its one kind of wait takes, in ms
+names	enumerator:NET_PLAYER_ID_NONE	keep	ours; the value means this at every site
+names	enumerator:NET_PREFERRED_PLAYER_INDEX_ANY	keep	ours; the value means this at every site
+names	enumerator:NET_SERVICE_NONE	keep	ours; the value means this at every site
+names	field:CMulti::m_multiMgr	keep	done; the CMultiMgr that the proven CreateMultiMgr makes
+names	field:CMulti::m_processedGameFrame	keep	ours; the game frame whose commands were taken last
+names	field:CMulti::m_reserved5c8	keep	ours; nothing uses the word
+names	global:g_dropPlayerId	keep	ours; the player DoDropPlayer found dead, for the drop dialog
+names	global:g_playerRosterChanged	keep	ours; set by every change of the players, cleared by the start dialog that redraws them
+names	global:g_playersInOptionsCount	keep	ours; raised by NETMSG_OPTIONS_OPENED and lowered by _CLOSED; the options dialog waits for zero
+names	method:CMulti::CalcGameSettings	keep	inferred: jump table, slots narrowed by the 2,077 names that stand in one order: 4 buckets; it computes the delays of the game settings and ends in the proven SendGameSettings
+names	method:CMulti::CreateMultiMgr	keep	fits its slot as a private member; makes the CMultiMgr
+names	method:CMulti::DisplayError	keep	both overloads fit their slots
+names	method:CMulti::MultiMgr	keep	done; the CMultiMgr that the proven CreateMultiMgr makes
+names	method:CMulti::OnPause	keep	inferred: jump table, slots narrowed by the 2,077 names that stand in one order: 6 buckets; GruntzMgr.cpp, one line, goes with it
+names	method:CMulti::ProcessSystemMessage	proven	jump table, slots narrowed by the 2,077 names that stand in one order: (void*, unsigned long) fits both classes, 1 and 5 buckets; HandleMessage(DPMSG_GENERIC*, unsigned int) fitted only one
+names	method:CMulti::ResetFrameTiming	keep	ours; inline, no slot; clears the frame clock of OnUpdate and FrameSyncWait
+names	method:CMulti::SendDataToOthers	keep	every overload without the message struct fits; the other is out only because the name of the struct is not known
+names	method:CMulti::SendDataToPlayer	keep	every overload without the message struct fits; the other is out only because the name of the struct is not known
+names	method:CMulti::StartSession	keep	inferred: jump table, slots narrowed by the 2,077 names that stand in one order: private, 3 buckets, beside the private HostSession, JoinSession and CreateMultiMgr
+names	file:MultiMgr.h	keep	the header of MultiMgr.cpp: CMultiMgr and the net frames it allocates
+names	class:CMultiMgr	proven	jump table: destructor, Init(CGruntzMgr*, CMulti*, CNetMgr*), Term, Reset, AddPlayer; moved with its class, fits the narrowed slot too
+names	enumerator:NET_FRAME_PAYLOAD_BYTES	keep	ours; the bytes of packed commands in a net frame
+names	enumerator:NET_FRAME_RING	keep	ours; the net frames and frame commands kept, and the modulus of both
+names	field:CMultiMgr::m_cmdDelay	keep	ours; Init copies CMulti::m_cmdDelay: a net frame is that many game frames
+names	field:CMultiMgr::m_frameCommands	keep	ours, after the proven SetFrameCommand and GetFrameCommand
+names	field:CMultiMgr::m_gameFrame	keep	ours; what the proven CMulti::GetGameFrameNumber returns
+names	field:CMultiMgr::m_localPlayer	keep	ours; the CPlayer of this machine, who sends every message
+names	field:CMultiMgr::m_mgr	keep	ours; the parameter of the proven Init it keeps
+names	field:CMultiMgr::m_netFrame	keep	ours: the number of the net frame the proven functions set and ask for
+names	field:CMultiMgr::m_netFrameBuilt	keep	ours; the commands of the next net frame are packed and wait for AdvanceFrame
+names	field:CMultiMgr::m_netFrames	keep	ours: what the proven RemoveNetFrame and ClearNetFrames work on
+names	field:CMultiMgr::m_netMgr	keep	ours; the parameter of the proven Init it keeps
+names	field:CMultiMgr::m_owner	keep	ours; the parameter of the proven Init it keeps
+names	field:CMultiMgr::m_players	keep	ours; the proven AddPlayer and GetDeadPlayer return its elements
+names	field:NetFrame::m_commandCount	keep	ours; commands packed in the payload
+names	field:NetFrame::m_netFrame	keep	ours: the number of the net frame the proven functions set and ask for
+names	field:NetFrame::m_payload	keep	ours; the packed commands and their bytes
+names	field:NetFrame::m_payloadLength	keep	ours; the packed commands and their bytes
+names	field:NetFrame::m_syncCRC	keep	ours, after CalcSyncCRC, whose result it holds
+names	function:AllocateNetFrame	keep	ours, with the proven noun; out of the slot: the name of the struct is not known
+names	function:RecycleNetFrame	keep	ours, with the proven noun; out of the slot: the name of the struct is not known
+names	global:NetFrame::s_freeList	keep	class static, as s_freeList of the two command classes; CPtrListPool had this one instance and is gone
+names	method:CMultiMgr::AddPlayer	proven	jump table: 1 slot, with the class CMultiPlayer (was CreateSlot); moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::AdvanceFrame	proven	jump table: a lead of the second list that fits the narrower slot (was AdvanceTick); moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::CalcSyncCRC	keep	inferred: jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 5 and 2 buckets; SyncCRC was the one noun of 56,000 that reads as a name with both
+names	method:CMultiMgr::CheckDroppedPlayers	keep	inferred: jump table: likely (was ReconcileDrainingSlots); moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::CheckSyncCRC	keep	inferred: jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 5 and 2 buckets; SyncCRC was the one noun of 56,000 that reads as a name with both
+names	method:CMultiMgr::Clear	keep	fits its slot in the jump table; the constructor calls it, as CMultiPlayer has a Clear; moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::DisplayDebugInfo	proven	jump table, slots narrowed by the 2,077 names that stand in one order: 2 buckets, and CPlay::DisplayDebugInfo fits its own 2; it ends in DisplayError
+names	method:CMultiMgr::FindPlayerById	keep	ours; out of its slot; the word of CNetMgr::FindPlayerById, and the proven AddPlayer and GetDeadPlayer call the element a player
+names	method:CMultiMgr::GetDeadPlayer	keep	fits its slot in the jump table with unsigned long; one set with IsEveryoneAlive; moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::GetFrameCommand	proven	jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 6 and 3 buckets, and the getter takes an unsigned char, which is the low-byte mask its body has
+names	method:CMultiMgr::GetGameFrame	keep	ours; what the proven CMulti::GetGameFrameNumber returns
+names	method:CMultiMgr::Init	proven	jump table: common to the managers (was Initialize); moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::IsEveryoneAlive	keep	fits its slot in the jump table with unsigned long; with GetDeadPlayer and KeepEveryoneAlive one set of names, all fit; moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::IsEveryoneNetFrameAck	proven	jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	method:CMultiMgr::IsEveryoneNetFrameReady	proven	jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	method:CMultiMgr::KeepEveryoneAlive	keep	ours from now on: refuted by the narrowed slot (3689, its neighbours leave 3692..3699: GetUserClassType of CGruntToyTimeSprite and CState::Archive stand in front); says what it does; 25,000 names tried, SetEveryoneLagTime reads best
+names	method:CMultiMgr::ProcessMessage	proven	jump table, slots narrowed by the 2,077 names that stand in one order: protected, name and types of CMulti::ProcessMessage; fits with ProcessSystemMessage, protected as well. Its bucket is 25: CCompConAI::AddGruntz (24), which stands behind it, cannot be right at the same time
+names	method:CMultiMgr::ProcessSystemMessage	proven	jump table, slots narrowed by the 2,077 names that stand in one order: (void*, unsigned long) fits both classes, 1 and 5 buckets; HandleMessage(DPMSG_GENERIC*, unsigned int) fitted only one
+names	method:CMultiMgr::ReceiveMessages	proven	jump table: `CMulti` has the same member (was Poll); moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::Reset	proven	jump table: common to the managers (was ResetRound); moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::SendDropMessage	keep	inferred: the one message of SendDropMessages; out only because the type of the net frame has another name
+names	method:CMultiMgr::SendDropMessages	keep	fits its slot in the jump table; pair of SendNormalMessages; moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::SendMessages	keep	inferred: jump table: with `ReceiveMessages(unsigned long)` (was SendTick); moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::SendNormalMessage	keep	fits its slot in the jump table; the one message of SendNormalMessages; moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::SendNormalMessages	keep	fits its slot in the jump table; SendMessages calls it and SendDropMessages, and it SendNormalMessage: all three fit; moved with its class, fits the narrowed slot too
+names	method:CMultiMgr::SetEveryoneNetFrameAck	proven	jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	method:CMultiMgr::SetEveryoneNetFrameReady	proven	jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	method:CMultiMgr::SetFrameCommand	proven	jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 6 and 3 buckets, and the getter takes an unsigned char, which is the low-byte mask its body has
+names	method:CMultiMgr::SetLocalPlayer	keep	ours; the CPlayer of this machine, who sends every message
+names	method:CMultiMgr::Term	proven	jump table: common to the managers (was Shutdown); moved with its class, fits the narrowed slot too
+names	struct:NetFrame	keep	ours, the proven noun of its functions; as struct, class or union with 500 spellings it does not fit AddNetFrame
+names	class:CMultiPlayer	proven	jump table: constructor, destructor, GetName, Term, Init(CMulti*, CPlayerSlot*, int), Reset, Clear; moved with its class, fits the narrowed slot too
+names	enum:NetSlotState	keep	ours; the four values of CMultiPlayer::m_state; the second names of two of them are gone
+names	enumerator:NET_ADVANCE_COUNT	keep	ours; extent and empty value of the lists of the proven AddAdvance family
+names	enumerator:NET_ADVANCE_NONE	keep	ours; extent and empty value of the lists of the proven AddAdvance family
+names	enumerator:NetSlotState::NETSLOT_EMPTY	keep	ours; the four values of CMultiPlayer::m_state; the second names of two of them are gone
+names	enumerator:NetSlotState::NETSLOT_INACTIVE	keep	ours; the four values of CMultiPlayer::m_state; the second names of two of them are gone
+names	enumerator:NetSlotState::NETSLOT_LOCAL	keep	ours; the four values of CMultiPlayer::m_state; the second names of two of them are gone
+names	enumerator:NetSlotState::NETSLOT_REMOTE	keep	ours; the four values of CMultiPlayer::m_state; the second names of two of them are gone
+names	field:CMultiPlayer::m_ackAdvance	keep	ours: the net frames past the ready or acknowledged one, in the lists of the proven AddAdvance and IsAdvance
+names	field:CMultiPlayer::m_ackNetFrame	keep	ours; what the proven SetNetFrameReady and SetNetFrameAck advance
+names	field:CMultiPlayer::m_dropAcks	keep	ours; the last net frame of a dropped player, and which of the others have sent theirs
+names	field:CMultiPlayer::m_dropNetFrame	keep	ours; the last net frame of a dropped player, and which of the others have sent theirs
+names	field:CMultiPlayer::m_dropping	keep	ours; the proven Drop sets it
+names	field:CMultiPlayer::m_msSinceMessage	keep	ours; grows by the elapsed time and a message clears it: no latency, which is CPlayerSlot::m_latency
+names	field:CMultiPlayer::m_netFrames	keep	ours: what the proven RemoveNetFrame and ClearNetFrames work on
+names	field:CMultiPlayer::m_owner	keep	ours; the parameter of the proven Init it keeps
+names	field:CMultiPlayer::m_player	keep	ours; the parameter of the proven Init it keeps
+names	field:CMultiPlayer::m_readyAdvance	keep	ours: the net frames past the ready or acknowledged one, in the lists of the proven AddAdvance and IsAdvance
+names	field:CMultiPlayer::m_readyNetFrame	keep	ours; what the proven SetNetFrameReady and SetNetFrameAck advance
+names	field:CMultiPlayer::m_state	keep	ours; nobody, out of play, the local player or a remote one
+names	method:CMultiPlayer::AckAdvance	keep	ours: the net frames past the ready or acknowledged one, in the lists of the proven AddAdvance and IsAdvance
+names	method:CMultiPlayer::AddAdvance	keep	fits its slot in the jump table; AddAdvance, RemoveAdvance, IsAdvance and ClearAdvance all fit as public members; moved with its class, fits the narrowed slot too
+names	method:CMultiPlayer::AddNetFrame	keep	ours, with the proven noun; out of the slot: the name of the struct is not known
+names	method:CMultiPlayer::AdvanceToString	keep	ours; out of its slot, 10,000 names with Advance tried; prints the list that the proven AddAdvance fills
+names	method:CMultiPlayer::Clear	proven	jump table: 1 slot (was ClearDrainAcks); moved with its class, fits the narrowed slot too
+names	method:CMultiPlayer::ClearAdvance	keep	fits its slot in the jump table; one of four; moved with its class, fits the narrowed slot too
+names	method:CMultiPlayer::ClearNetFrameState	keep	ours; net frames, drop acknowledgements and both advance lists
+names	method:CMultiPlayer::ClearNetFrames	proven	jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 5 and 2 buckets; NetFrame is proven by six other slots
+names	method:CMultiPlayer::Drop	keep	inferred: jump table: likely (was BeginDrain); moved with its class, fits the narrowed slot too
+names	method:CMultiPlayer::FindNetFrame	keep	ours, with the proven noun; out of the slot: the name of the struct is not known
+names	method:CMultiPlayer::GetName	proven	jump table: common to the managers (was GetPlayerName); moved with its class, fits the narrowed slot too
+names	method:CMultiPlayer::GetNetFrameExtents	keep	inferred: jump table, slots narrowed by the 2,077 names that stand in one order: fits 6 buckets with the proven NetFrame; GetFirstAndLastNetFrame fits them too
+names	method:CMultiPlayer::GetPlayer	keep	ours; returns m_player, by value now
+names	method:CMultiPlayer::GetReadyNetFrame	keep	ours, after the proven SetNetFrameReady, which writes the member
+names	method:CMultiPlayer::Init	proven	jump table: common to the managers (was Initialize); moved with its class, fits the narrowed slot too
+names	method:CMultiPlayer::IsAdvance	keep	fits its slot in the jump table; one of four; moved with its class, fits the narrowed slot too
+names	method:CMultiPlayer::IsDropAcknowledged	keep	ours; out of its slot, 60,000 names with Drop, Ack and NetFrame give nothing that reads as one; every other player has sent the last message of the dropped one
+names	method:CMultiPlayer::IsDropping	keep	ours; the proven Drop sets it
+names	method:CMultiPlayer::IsNetFrameReady	keep	ours, after the proven SetNetFrameReady, which writes the member
+names	method:CMultiPlayer::ProcessPacket	keep	ours; out of its slot; ProcessMessage does not fit here with any types, ProcessMsg(unsigned long, unsigned char*, unsigned long) does, lead
+names	method:CMultiPlayer::QueueNetFrame	keep	ours; keeps the net frame and hands its commands to the command manager
+names	method:CMultiPlayer::ReadyAdvance	keep	ours: the net frames past the ready or acknowledged one, in the lists of the proven AddAdvance and IsAdvance
+names	method:CMultiPlayer::RemoveAdvance	keep	fits its slot in the jump table; one of four; moved with its class, fits the narrowed slot too
+names	method:CMultiPlayer::RemoveNetFrame	proven	jump table, slots narrowed by the 2,077 names that stand in one order: the pair fits, 5 and 2 buckets; NetFrame is proven by six other slots
+names	method:CMultiPlayer::Reset	proven	jump table: 3 of 3 with CMultiMgr::Reset and CVoiceMgr::Reset (was ClearSyncState); moved with its class, fits the narrowed slot too
+names	method:CMultiPlayer::SetNetFrameAck	proven	jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	method:CMultiPlayer::SetNetFrameReady	proven	jump table, slots narrowed by the 2,077 names that stand in one order: six slots of six, 3 to 9 buckets wide, take one scheme: Set and IsEveryone and SetEveryone with NetFrameReady and NetFrameAck
+names	method:CMultiPlayer::Term	proven	jump table: common to the managers (was ResetSlot); moved with its class, fits the narrowed slot too
+names	file:NetMsgId.h	keep	the game's message ids: no file of the library names one; moved to include/Gruntz
+names	enum:NetMsgId	keep	ours; the second word of every message that carries NET_PACKET_APPLICATION
+names	enumerator:NET_COMMAND_ADVANCE_2	keep	ours; the sender has the net frame two or three past the one it acknowledges, for the proven AddAdvance
+names	enumerator:NET_COMMAND_ADVANCE_3	keep	ours; the sender has the net frame two or three past the one it acknowledges, for the proven AddAdvance
+names	enumerator:NET_COMMAND_DROP	keep	ours; flags of the message of SendDropMessages
+names	enumerator:NET_COMMAND_DROP_LAST	keep	ours; flags of the message of SendDropMessages
+names	enumerator:NET_PACKET_APPLICATION	keep	ours; tells a message with an id from a command message
+names	enumerator:NetMsgId::NETMSG_ACK_LATENCY_REPORT	keep	ours; ReportMaxAckLatency sends it
+names	enumerator:NetMsgId::NETMSG_ALL_PLAYERS_READY	keep	ours; RecordPlayerReady sends it, sets m_allPlayersReady
+names	enumerator:NetMsgId::NETMSG_APPLY_PLAYER_DROP	keep	ours; the drop dialog sends it, OnDropPlayer takes it
+names	enumerator:NetMsgId::NETMSG_CHAT_MESSAGE	keep	ours; done; the message of the proven SendChatMessage
+names	enumerator:NetMsgId::NETMSG_COLOR_REJECTED	keep	ours; answer to a color that is taken
+names	enumerator:NetMsgId::NETMSG_DROP_TIMEOUT	keep	ours; DoDropPlayer sends it; nothing receives it
+names	enumerator:NetMsgId::NETMSG_GAME_CLOSED	keep	ours; answer to a player who comes after the start
+names	enumerator:NetMsgId::NETMSG_GAME_FULL	keep	ours; answer to a fifth player
+names	enumerator:NetMsgId::NETMSG_GAME_SETTINGS	keep	ours; done; the message of the proven SendGameSettings
+names	enumerator:NetMsgId::NETMSG_KEEP_ALIVE	keep	ours; the message of the proven SendKeepAliveMessage
+names	enumerator:NetMsgId::NETMSG_LATENCY_PROBE	keep	ours; carries the time; LATENCY_REPLY returns it
+names	enumerator:NetMsgId::NETMSG_LATENCY_REPLY	keep	ours; returns the time of LATENCY_PROBE
+names	enumerator:NetMsgId::NETMSG_LEVEL_CHECKSUM	keep	ours; ExchangeLevelChecksums sends it
+names	enumerator:NetMsgId::NETMSG_OPTIONS_CLOSED	keep	ours; AnnounceOptionsClosed sends it
+names	enumerator:NetMsgId::NETMSG_OPTIONS_OPENED	keep	ours; the proven SendPause sends it; counts who is in the options
+names	enumerator:NetMsgId::NETMSG_OUT_OF_SYNC	keep	ours; opens DoOutOfSyncDialog
+names	enumerator:NetMsgId::NETMSG_OUT_OF_SYNC_REPORT	keep	ours; a client tells the host, who sends OUT_OF_SYNC
+names	enumerator:NetMsgId::NETMSG_PAUSE	keep	ours; OnPause sends it; opens DoPauseDialog
+names	enumerator:NetMsgId::NETMSG_PLAYER_LEFT	keep	ours; Term and the start dialog send it
+names	enumerator:NetMsgId::NETMSG_PLAYER_READY	keep	ours; WaitForOtherPlayers sends it
+names	enumerator:NetMsgId::NETMSG_PLAYER_TABLE	keep	ours; SendPlayerTable sends it
+names	enumerator:NetMsgId::NETMSG_REGISTER_PLAYER	keep	ours; a new player asks the host for a place
+names	enumerator:NetMsgId::NETMSG_REMOVED_BY_HOST	keep	ours; DropLobbyPlayer sends it
+names	enumerator:NetMsgId::NETMSG_REQUEST_GAME_SETTINGS	keep	ours; done; WaitForGameSettings sends it, SendGameSettings answers
+names	enumerator:NetMsgId::NETMSG_REQUEST_PLAYER_TABLE	keep	ours; JoinSession sends it
+names	enumerator:NetMsgId::NETMSG_UPDATE_PLAYER	keep	ours; SendPlayerUpdate sends it
+names	enumerator:NetMsgId::NETMSG_VERIFY_CUSTOM_LEVEL	keep	ours; starts VerifyCustomLevel
+names	enumerator:NetMsgId::NETMSG_VERIFY_FAILED	keep	ours; the host found a checksum that differs
+names	enumerator:NetMsgId::NETMSG_VERIFY_OK	keep	ours; the host found all checksums equal
+names	enumerator:NetMsgId::NETMSG_VERSION_INFO	keep	ours; done; the message of the proven SendVersionInfo
+names	enumerator:NetMsgId::NETMSG_VERSION_MISMATCH	keep	ours; HandleVersionCheck sends it
+names	enumerator:NetMsgId::NETMSG_WAIT_DIALOG_REPLY	keep	ours; ends the waiting dialogs with the button it carries
+names	enumerator:NetMsgId::NETMSG_YOU_WERE_DROPPED	keep	ours; the drop dialog sends it to the player it dropped
+names	typedef:NetPacketFlags	keep	ours; the first byte of everything sent
+names	enumerator:NET_COMMAND_WIRE_BUFFER_BYTES	keep	ours; the size of each global message
+names	enumerator:NET_LEVEL_NAME_BYTES	keep	ours; the two level names of the settings message
+names	enumerator:NET_PLAYER_NAME_BYTES	keep	ours; the name field of the three player messages
+names	enumerator:NET_RECEIVE_BUFFER_BYTES	keep	ours; both receive buffers
+names	field:CNetChatPacket::m_flags	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetChatPacket::m_messageId	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetChatPacket::m_text	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetChatPacket::m_value	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetMsg::m_reserved	keep	ours; transmitted or cleared, and read by nothing in any build
+names	field:CNetOptionsStatePacket::m_flags	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetOptionsStatePacket::m_messageId	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetOptionsStatePacket::m_payload	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetOptionsStatePacket::m_value	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRecord::m_active	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRecord::m_color	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRecord::m_difficulty	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRecord::m_humanControlled	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRecord::m_maxGruntz	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRecord::m_name	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRecord::m_networkPlayerId	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRecord::m_ready	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRecord::m_reserved	keep	ours; transmitted or cleared, and read by nothing in any build
+names	field:CNetPlayerRegistrationPacket::m_active	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRegistrationPacket::m_color	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRegistrationPacket::m_difficulty	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRegistrationPacket::m_flags	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRegistrationPacket::m_humanControlled	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRegistrationPacket::m_maxGruntz	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRegistrationPacket::m_messageId	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRegistrationPacket::m_name	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRegistrationPacket::m_networkPlayerId	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRegistrationPacket::m_preferredPlayerIndex	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerRegistrationPacket::m_ready	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerTablePacket::m_flags	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerTablePacket::m_messageId	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerTablePacket::m_rows	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_active	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_color	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_difficulty	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_flags	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_humanControlled	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_maxGruntz	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_messageId	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_name	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_networkPlayerId	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_playerIndex	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_ready	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetPlayerUpdatePacket::m_reserved	keep	ours; transmitted or cleared, and read by nothing in any build
+names	field:CNetVersionPacket::m_buteChecksum	keep	ours; CButeMgr::GetChecksum fills it
+names	field:CNetVersionPacket::m_cfgWord	todo	defined zero, sent and never read: nothing says what it was; of 44 names g_dwBuild fits the .bss order, about what chance gives
+names	field:CNetVersionPacket::m_flags	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetVersionPacket::m_gameVersion	keep	ours; the program's own number; a difference prints "has a different version of the game"
+names	field:CNetVersionPacket::m_messageId	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetVersionPacket::m_reserved	keep	ours; transmitted or cleared, and read by nothing in any build
+names	field:CNetVersionPacket::m_rezSync	keep	ours; holds the value of the attribute General/RezSync
+names	field:CNetWireMsg::m_bytes	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetWireMsg::m_chat	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetWireMsg::m_gameSettings	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetWireMsg::m_msg	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetWireMsg::m_playerRegistration	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetWireMsg::m_playerTable	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetWireMsg::m_playerUpdate	keep	ours; says what its sender puts in and its receiver takes out
+names	field:CNetWireMsg::m_versionInfo	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetDropMsg::m_ackNetFrame	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetDropMsg::m_commandCount	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetDropMsg::m_flags	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetDropMsg::m_netFrame	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetDropMsg::m_payload	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetDropMsg::m_slot	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetDropMsg::m_syncCRC	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetNormalMsg::m_ackNetFrame	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetNormalMsg::m_commandCount	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetNormalMsg::m_flags	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetNormalMsg::m_netFrame	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetNormalMsg::m_payload	keep	ours; says what its sender puts in and its receiver takes out
+names	field:NetNormalMsg::m_syncCRC	keep	ours; says what its sender puts in and its receiver takes out
+names	struct:CNetChatPacket	keep	ours; says what its sender puts in and its receiver takes out
+names	struct:CNetOptionsStatePacket	keep	ours; says what its sender puts in and its receiver takes out
+names	struct:CNetPlayerRecord	keep	ours; says what its sender puts in and its receiver takes out
+names	struct:CNetPlayerRegistrationPacket	keep	ours; says what its sender puts in and its receiver takes out
+names	struct:CNetPlayerTablePacket	keep	ours; says what its sender puts in and its receiver takes out
+names	struct:CNetPlayerUpdatePacket	keep	ours; says what its sender puts in and its receiver takes out
+names	struct:CNetVersionPacket	keep	ours; says what its sender puts in and its receiver takes out
+names	struct:NetDropMsg	keep	ours; says what its sender puts in and its receiver takes out
+names	struct:NetNormalMsg	keep	ours; says what its sender puts in and its receiver takes out
+names	union:CNetWireMsg	keep	ours; the views of a received message that CMulti::ProcessMessage uses; casts of its void* would do, see the proposals
+names	global:g_cfgWord	todo	defined zero, sent and never read: nothing says what it was; of 44 names g_dwBuild fits the .bss order, about what chance gives
+names	global:g_dplayAppGuid	keep	ours; the application GUID that both Init overloads of CNetMgr take
+names	global:g_localVersion	rename:g_rezSync	cross-file (GruntzMgr.cpp defines and reads it): the attribute General/RezSync is read into it; nothing of it is local
+names	global:g_remoteVersion	rename:g_gameVersion	cross-file (GruntzMgr.cpp defines it): a constant of this program that both sides send and compare; nothing of it is remote
+names	enumerator:NETPROVIDER_EXCLUDE_IPX	keep	FillProviderList leaves this kind out
+names	enumerator:NETPROVIDER_EXCLUDE_TCPIP	keep	FillProviderList leaves this kind out
+names	enumerator:NETPROVIDER_FIND_ENGAGE	keep	renamed from NETPROVIDER_FIND_GENERIC. done; Claw 1.3 passes 5 for the Engage provider
+names	enumerator:NETPROVIDER_FIND_IPX	keep	FindProvider tests this kind of provider for it
+names	enumerator:NETPROVIDER_FIND_TCPIP	keep	FindProvider tests this kind of provider for it
+names	field:CNetMgr::m_appGuid	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetMgr::m_directPlay	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetMgr::m_directPlayBase	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetMgr::m_playerCursor	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetMgr::m_players	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetMgr::m_providerCursor	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetMgr::m_providers	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetMgr::m_reserved	keep	ours; transmitted or cleared, and read by nothing in any build
+names	field:CNetMgr::m_selectedPlayer	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetMgr::m_selectedProvider	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetMgr::m_selectedSession	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetMgr::m_sessionCursor	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetMgr::m_sessions	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CNetProviderNode::m_listPosition	keep	read with every reader and writer in the library; the name fits
+names	field:CNetProviderNode::m_providerGuid	keep	read with every reader and writer in the library; the name fits
+names	field:CNetProviderNode::m_providerName	keep	read with every reader and writer in the library; the name fits
+names	field:CPlayer::m_flags	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CPlayer::m_listPosition	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CPlayer::m_ownedBufferA	keep	ours; cleared and deleted, filled by nothing in any build
+names	field:CPlayer::m_ownedBufferB	keep	ours; cleared and deleted, filled by nothing in any build
+names	field:CPlayer::m_playerId	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CPlayer::m_reserved	keep	ours; transmitted or cleared, and read by nothing in any build
+names	field:CSession::m_listPosition	keep	ours; read with every reader and writer, library and game; the name fits
+names	field:CSession::m_sessionDesc	keep	ours; read with every reader and writer, library and game; the name fits
+names	macro:NETMGR_H_FILE	proven	retail quotes the path
+names	method:CNetMgr::AddPlayer	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::AddProvider	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::AddSession	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::BroadcastFrom	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::ClearPlayers	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::ClearProviders	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::ClearSessions	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::CreatePlayer	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::CreateSession	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::EnumPlayers	keep	inferred: named after the DirectPlay call it wraps, as Send, SendEx, Receive and GetCaps are
+names	method:CNetMgr::EnumServiceProviders	keep	ours; runs DirectPlayEnumerate over the service providers
+names	method:CNetMgr::EnumSessions	keep	inferred: named after the DirectPlay call it wraps, as Send, SendEx, Receive and GetCaps are
+names	method:CNetMgr::FillPlayerList	keep	inferred: NetStart_FillServiceList(HWND hList) of the same author has this body; the proven CConMgr::FillComboBox has the word
+names	method:CNetMgr::FillProviderList	keep	inferred: NetStart_FillServiceList(HWND hList) of the same author has this body; the proven CConMgr::FillComboBox has the word
+names	method:CNetMgr::FillSessionList	keep	inferred: NetStart_FillServiceList(HWND hList) of the same author has this body; the proven CConMgr::FillComboBox has the word
+names	method:CNetMgr::FindPlayerById	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::FindProvider	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetCaps	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetConnectionLatency	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetFirstPlayer	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetFirstProvider	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetFirstSession	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetMaxPlayers	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetMessageCount	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetNextPlayer	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetNextProvider	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetNextSession	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetPlayer	keep	ours; the CPlayer that AddPlayer stored as the DirectPlay player's local data
+names	method:CNetMgr::GetPlayerCaps	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::GetSelectedSession	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::Init	keep	inferred: the sibling libraries by the same author (DibMgr, DSndMgr) say Init, as overloads; CNetMgr takes a provider or a lobby
+names	method:CNetMgr::JoinSessionAndCreatePlayer	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::Receive	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::ReceiveMessage	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::RemovePlayer	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::RemovePlayerById	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::RemoveSession	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::ReportError	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::SelectCurrentProvider	keep	inferred: NetStart_SelectCurrentService(HWND hList) of the same author makes the same tests and the same choice
+names	method:CNetMgr::SelectCurrentSession	keep	inferred: NetStart_SelectCurrentService(HWND hList) of the same author makes the same tests and the same choice
+names	method:CNetMgr::Send	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::SendById	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::SendEx	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::SetReportMode	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::SetSelectedSession	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CNetMgr::Term	keep	inferred: the sibling libraries by the same author (DibMgr, DSndMgr) say Term, and their destructors call nothing else, as this one does
+names	method:CNetProviderNode::GetName	keep	done; the accessor of m_providerName, and the proven CSession::GetName has the word; inferred
+names	method:CNetProviderNode::IsEngageProvider	keep	renamed from CNetProviderNode::MatchesUnclassifiedProvider. done; Claw 1.3 names the provider: "Unable to access the Engage service provider" after FindProvider(5)
+names	method:CNetProviderNode::IsIpxProvider	keep	read with every reader and writer in the library; the name fits
+names	method:CNetProviderNode::IsModemProvider	keep	read with every reader and writer in the library; the name fits
+names	method:CNetProviderNode::IsSerialProvider	keep	read with every reader and writer in the library; the name fits
+names	method:CNetProviderNode::IsTcpIpProvider	keep	read with every reader and writer in the library; the name fits
+names	method:CPlayer::GetPlayerId	keep	ours; read with every reader and writer, library and game; the name fits
+names	method:CPlayer::Init	keep	inferred: the sibling libraries by the same author (DibMgr, DSndMgr) say Init
+names	method:CSession::Init	keep	inferred: the sibling libraries by the same author (DibMgr, DSndMgr) say Init
+names	method:CSession::Term	keep	inferred: the sibling libraries by the same author (DibMgr, DSndMgr) say Term, and their destructors call nothing else, as this one does
+names	struct:CNetProviderNode	keep	read with every reader and writer in the library; the name fits
+names	global:g_netErrorCode	keep	ours; done; the code of the last error the network manager reported
+names	global:g_szNetErrorName	keep	ours; done; the constant's name of the last error the network manager reported
+names	global:g_ackThrottleDeadline@Multi.cpp	keep	ours; when the next keep-alive may go out
+names	global:g_netMgr@Multi.cpp	keep	ours; the CNetMgr for the dialog procedures
+names	global:g_serviceId@Multi.cpp	keep	ours; the place in the service list, kept in the registry value "Service"
+names	global:g_sessionListHwnd@Multi.cpp	keep	ours; the list box of Multi_JoinDlg
+names	function:NetEnumPlayerCallback@NetMgr.cpp	keep	ours; read with every reader and writer, library and game; the name fits
+names	function:NetEnumProviderCallback@NetMgr.cpp	keep	ours; read with every reader and writer, library and game; the name fits
+names	function:NetEnumSessionCallback@NetMgr.cpp	keep	ours; read with every reader and writer, library and game; the name fits
+constants	extent:c:@S@CNetVersionPacket@FI@m_reserved	count/size	two words that are sent and never read
+constants	preprocessor:NetPackets.h	keep	#pragma pack(1): the two command messages go over the wire unpadded; moved from MultiPlayer.h
+constants	return:c:@S@CNetMgr@F@GetMessageCount#*$@S@CPlayer#	count/size	a player that is NULL has no messages
+constants	return:c:@S@CNetMgr@F@GetMessageCount#*$@S@CPlayer#/via:CONDITIONAL_OPERATOR	count/size	no messages after an error
+constants	value:c:@S@CPlayer@FI@m_playerId	keep	0: cleared; no name of DirectPlay's stands for it in this use
+constants	call:c:@S@CDynamicMgr@F@UpdateObjects#I#:argument:1	named	true and false, in Multi.cpp too now
+constants	call:c:@S@CMultiMgr@F@SetFrameCommand#*$@S@CGruntzCommand#c#:argument:2/via:CXX_STATIC_CAST_EXPR/*[1]	arithmetic	a command takes effect two command delays ahead
+constants	call:c:@S@CMultiMgr@F@ScheduleCommand#*$@S@CGruntzCommand#c#:argument:2/via:CXX_STATIC_CAST_EXPR/*[1]	arithmetic	a command takes effect two command delays ahead
+constants	call:c:@S@CNetMgr@F@EnumSessions#l#l#:argument:1	keep	the timeout DirectPlay chooses itself
+constants	call:c:@S@CNetMgr@F@EnumSessions#l#l#:argument:2	keep	no DPENUMSESSIONS flag: 0 is its value for the sessions one can join
+constants	operand(&):c:@F@GetAsyncKeyState	keep	the masks of IsKeyDown, WasKeyDown and WisKeyDown in NetStart.cpp of the same author, who wrote macros for them; see the proposals
+constants	operand(<):c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@k/via:-[1]	arithmetic	PLAYER_SLOT_COUNT less the local player
+constants	operand(<):c:Multi.cpp@S@CMultiMgr@F@Clear#@i	named	PLAYER_SLOT_COUNT and NET_FRAME_RING
+constants	value:c:@S@CPlay@FI@m_scrollEdgeActive	keep	none of the SCROLL_EDGE_ flags; the member is CPlay's
+constants	value:c:@g_ackThrottleDeadline	keep	0: a time that has passed
+constants	value:c:@g_roundStartTimeMs	keep	0: no round has started
+constants	value:c:Multi.cpp@S@CMulti@F@CreateMultiMgr#@tick	arithmetic	the game frame before, in the ring of NET_FRAME_RING
+constants	value:c:Multi.cpp@S@CMulti@F@CreateMultiMgr#@tick/via:-[1]	arithmetic	the last place of the ring of NET_FRAME_RING
+constants	value:c:Multi.cpp@S@CMulti@F@CreateSession#@session	named	compared with NULL
+constants	value:c:@S@NetFrame@s_freeList	count/size	block size of a CPtrList, MFC's default
+constants	value:c:MultiMgr.cpp@S@CMultiMgr@F@SendDropMessage#I#*$@S@NetFrame#c#I#I#@result	sdk:DP_OK	the HRESULT of DirectPlay, typed so now
+constants	value:c:MultiMgr.cpp@S@CMultiMgr@F@SendDropMessage#I#*$@S@GruntRec#c#I#I#@result	sdk:DP_OK	the HRESULT of DirectPlay, typed so now
+constants	value:c:MultiMgr.cpp@S@CMultiMgr@F@SendNormalMessage#*$@S@CMultiPlayer#I#@flags	named	none of NET_COMMAND_ADVANCE_2 and _3
+constants	value:c:MultiMgr.cpp@S@CMultiMgr@F@SendNormalMessage#*$@S@CMultiPlayer#I#@status	sdk:DP_OK	the HRESULT of DirectPlay, typed so now
+constants	value:c:@S@CConInfo@FI@m_cmdDelay	keep	0: no delay chosen
+constants	value:c:@S@CConInfo@FI@m_resendDelay	keep	0: no delay chosen
+constants	extent:c:@S@CMultiMgr@FI@m_commandByTick	named	NET_FRAME_RING
+constants	extent:c:@S@CMultiMgr@FI@m_commandRecords	named	NET_FRAME_RING
+constants	extent:c:@S@CNetPlayerRecord@FI@m_name/via:-[0]	named	NET_PLAYER_NAME_BYTES, where two offsets stood
+constants	extent:c:@S@CNetPlayerRecord@FI@m_name/via:-[1]	named	NET_PLAYER_NAME_BYTES, where two offsets stood
+constants	extent:c:@S@CNetPlayerRegistrationPacket@FI@m_name/via:-[0]	named	NET_PLAYER_NAME_BYTES, where two offsets stood
+constants	extent:c:@S@CNetPlayerRegistrationPacket@FI@m_name/via:-[1]	named	NET_PLAYER_NAME_BYTES, where two offsets stood
+constants	extent:c:@S@CNetPlayerUpdatePacket@FI@m_name/via:-[0]	named	NET_PLAYER_NAME_BYTES, where two offsets stood
+constants	extent:c:@S@CNetPlayerUpdatePacket@FI@m_name/via:-[1]	named	NET_PLAYER_NAME_BYTES, where two offsets stood
+constants	extent:c:@S@CNetPlayerTablePacket@FI@m_rows	named	PLAYER_SLOT_COUNT
+constants	extent:c:@S@CNetPlayerUpdatePacket@FI@m_pad10	count/size	one byte; no array now
+constants	extent:c:@S@CNetValuePacket@FI@m_padc	count/size	one word; no array now
+constants	extent:c:@S@CNetVersionPacket@FI@m_pad10	count/size	two words that are sent and never read
+constants	nodest:NetMgr.h:ClearCommandWindow():trivial-function-literal	named	false: nobody has acknowledged the drop
+globals	0x0020fa70	ok	declared in RezSync.h now, beside the other values GruntzMgr.cpp defines; one definition in address order; name: see the names list
+globals	0x0020fa74	ok	declared in RezSync.h now, beside the other values GruntzMgr.cpp defines; one definition in address order; name: see the names list
+globals	0x0020fab8	ok	declared in RezSync.h now, beside the other values GruntzMgr.cpp defines; one definition in address order
+globals	0x00245550	ok	declared in RezSync.h now; one definition, in GruntzMgr.cpp; sent in the version message and never read
+globals	0x00211d88	ok	declared in Multi.h, the header of its definer; .data, in address order
+globals	0x00248ce4	ok	declared in Multi.h, the header of its definer; zero initializer, in definition order
+globals	0x00248cec	ok	declared in Multi.h, the header of its definer; zero initializer, in definition order
+globals	0x00249858	ok	bytes: u8 now; the running game receives into it; fits the .bss order
+globals	0x0024aca8	ok	class static NetFrame::s_freeList; the pool template had this one instance; last of the walked names
+globals	0x002bf6fc	ok	g_netErrorCode now; the code of the last error the network manager reported, read by Multi.cpp
+globals	0x002bf700	ok	g_szNetErrorName now; the name of that error, read by Multi.cpp
