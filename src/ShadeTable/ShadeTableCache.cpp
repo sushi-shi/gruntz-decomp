@@ -100,6 +100,8 @@ CShadeTable* CShadeTableCache::FlashTable(
             ramp[j] = static_cast<u8>(FindNearestColor(pal, rn, gn, bn));
         }
 
+        // Retail bug: this brightens the caller's own palette, which stays so, and the nearest
+        // colors of all later entries are looked up in a palette that is half changed.
         i32 br = static_cast<i32>(pal[i].peRed) + FLASH_SHADE_CHANNEL_BOOST;
         pal[i].peRed = static_cast<u8>(min(br, FLASH_SHADE_CHANNEL_MAX));
         i32 bg = static_cast<i32>(pal[i].peGreen) + FLASH_SHADE_CHANNEL_BOOST;
