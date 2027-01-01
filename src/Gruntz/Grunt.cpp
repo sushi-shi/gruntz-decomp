@@ -1353,12 +1353,13 @@ b32 CGrunt::Init(
     m_wandSpellOverride = IDX(SPELL_RANDOM);
     m_activeSpell = IDX(SPELL_RANDOM);
     m_helpMessageId = 0;
-    m_aiType = static_cast<EnemyAiType>(aiType);
     m_brickPickupType = PICKUP_BROWNBRICK;
     m_playerIndex = playerIndex;
-    m_defenderQueuePosition = defenderQueuePosition;
     m_unitIndex = unitIndex;
-    m_arrivalCell.Set(-1, -1);
+    m_aiType = static_cast<EnemyAiType>(aiType);
+    m_defenderQueuePosition = defenderQueuePosition;
+    m_arrivalCell.m_x = -1;
+    m_arrivalCell.m_y = -1;
     m_defenderPickupType = static_cast<PickupType>(defenderPickupType);
     m_defenderRadius = defenderRadiusMinusOne + 1;
     m_arrivalRerollTiming.Clear();
@@ -1409,42 +1410,45 @@ b32 CGrunt::Init(
     m_object->SetDrawFill(SHADE_PAL_16, shade);
     if (entranceMode != GRUNT_ENTRANCE_NONE) {
         SetEnter(entranceMode);
-        return true;
-    }
+    } else {
 
-    g_gameReg->GetMapMgr()->AcquireCellOccupancy(
-        m_tilePx.m_x >> TILE_SHIFT_PX,
-        m_tilePx.m_y >> TILE_SHIFT_PX,
-        m_playerIndex,
-        m_unitIndex
-    );
-    m_busy = false;
-    SetAttributes();
-    SetImages(false, false);
-    SetAnis(false, false);
-    SetIdle(true, false, false);
-    switch (aiType) {
-        case AI_POSTGUARD:
-            m_defenderPx = m_tilePx;
-            break;
-        case AI_OBJECTGUARD:
-            if (defenderQueuePosition == 0 && defenderPickupType == 0) {
+        g_gameReg->GetMapMgr()->AcquireCellOccupancy(
+            m_tilePx.m_x >> TILE_SHIFT_PX,
+            m_tilePx.m_y >> TILE_SHIFT_PX,
+            m_playerIndex,
+            m_unitIndex
+        );
+        m_busy = false;
+        SetAttributes();
+        SetImages(false, false);
+        SetAnis(false, false);
+        SetIdle(true, false, false);
+        switch (aiType) {
+            case AI_DEFENDER:
                 m_defenderPx = m_tilePx;
-                m_aiType = AI_POSTGUARD;
-            } else {
-                Coord defender(
-                    (defenderQueuePosition << TILE_SHIFT_PX) + TILE_HALF_PX,
-                    (defenderPickupType << TILE_SHIFT_PX) + TILE_HALF_PX
-                );
-                m_defenderPx = defender;
-                Coord approach(defender.m_x, defender.m_y - TILE_SIZE_PX);
-                MoveTo(approach, ARRIVAL_ACTION_NONE, -1, 1, 0);
-            }
-            break;
-        case AI_DEFENDER:
-        case AI_BOMBER:
-            m_defenderPx = m_tilePx;
-            break;
+                break;
+            case AI_POSTGUARD:
+                m_defenderPx = m_tilePx;
+                break;
+            case AI_OBJECTGUARD:
+                if (defenderQueuePosition == 0 && defenderPickupType == 0) {
+                    m_defenderPx = m_tilePx;
+                    m_aiType = AI_POSTGUARD;
+                } else {
+                    Coord defender(
+                        (defenderQueuePosition << TILE_SHIFT_PX) + TILE_HALF_PX,
+                        (defenderPickupType << TILE_SHIFT_PX) + TILE_HALF_PX
+                    );
+                    m_defenderPx = defender;
+                    Coord approach = defender;
+                    approach.m_y -= TILE_SIZE_PX;
+                    MoveTo(approach, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                }
+                break;
+            case AI_BOMBER:
+                m_defenderPx = m_tilePx;
+                break;
+        }
     }
     return true;
 }
