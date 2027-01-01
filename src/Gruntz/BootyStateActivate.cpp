@@ -400,7 +400,8 @@ b32 CBootyState::ShowSecretz() {
         i32 coinPercent =
             static_cast<i32>(g_gameReg->GetGameStats()->CurrentAreaCoinRatio() * 100.0f);
         i32 area = (g_gameReg->GetGameStats()->GetLevelNumber() - 1) / QUESTLEVEL_PER_AREA;
-        i32 cheatCount = (coinPercent >= 100) ? 3 : ((coinPercent >= 50) ? 2 : 1);
+        i32 cheatCount =
+            (coinPercent >= 100) ? BOOTY_CHEATS_PER_AREA : ((coinPercent >= 50) ? 2 : 1);
 
         if (!LoadScreen("multi", 0, 0, 0, 0, true)) {
             return false;
@@ -430,7 +431,7 @@ b32 CBootyState::ShowSecretz() {
             if (cheatCount == 1) {
                 SetRect(&codeRect, 0, -15, SCREEN_W_PX, 465);
                 SetRect(&descriptionRect, 0, 25, SCREEN_W_PX, 505);
-            } else if (cheatCount == 2) {
+            } else if (cheatCount == BOOTY_CHEATS_PER_AREA - 1) {
                 if (cheat == 0) {
                     SetRect(&codeRect, 0, -20, SCREEN_W_PX, 460);
                     SetRect(&descriptionRect, 0, 20, SCREEN_W_PX, 500);
