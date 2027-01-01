@@ -19,7 +19,7 @@ inline void CGrunt::CancelToolAnimationEffects() {
         GetUnitIndex(),
         m_toolTargetTile.m_x,
         m_toolTargetTile.m_y,
-        GetActivePickupType(),
+        m_activePickupType,
         ANIM_EVENT_NO_ANIMATION
     );
 }

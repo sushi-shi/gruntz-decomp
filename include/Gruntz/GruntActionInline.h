@@ -8,6 +8,7 @@
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Wap32/TileGeometry.h>
@@ -74,11 +75,12 @@ inline void CGrunt::ApplyPendingPickup() {
 }
 
 inline void CGrunt::SettleTubeMove() {
-    CSprite* object = m_object;
+    Coord center = ScreenPos(m_object);
     Coord saved = LastTilePx();
-    DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, pixelX, pixelY)
+    center.m_x = (center.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
+    center.m_y = (center.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
     i32 redo = 1;
-    if (PIXEL_PAIR_NOT_AT_POSITION(pixelX, pixelY, saved.m_x, saved.m_y)) {
+    if (center.m_x != saved.m_x || center.m_y != saved.m_y) {
         if (SnapBack(1)) {
             m_toobWaterMode = (m_toobWaterMode == false);
             redo = 0;

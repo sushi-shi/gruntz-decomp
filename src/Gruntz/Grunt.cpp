@@ -2783,10 +2783,9 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
         DECLARE_TILE_CENTER_PIXEL_PAIR(spawnPx, spawnPy, tileX, tileY)
         m_object->SetScreenX(spawnPx);
         m_object->SetScreenY(spawnPy);
-        g_gameReg->GetMapMgr()->ReleaseCellOccupancy(
-            m_lastTilePx.m_x >> TILE_SHIFT_PX,
-            m_lastTilePx.m_y >> TILE_SHIFT_PX
-        );
+        i32 oldX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
+        i32 oldY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
+        g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
         m_lastTilePx.Set(-1, -1);
         StopGrunt(true, true);
         RecycleCoords();
