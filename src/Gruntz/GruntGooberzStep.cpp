@@ -163,7 +163,8 @@ b32 CGrunt::UpdateGooberz() {
                     grid->Clip(NULL);
                     return true;
                 }
-                Coord tile = ScreenTile(m_object);
+                Coord tile(m_object->m_screenX, m_object->m_screenY);
+                ScreenTile(&tile);
                 i32 distance = abs(puddleX - tile.m_x) + abs(puddleY - tile.m_y);
                 if (distance < best && search.PtInRect(CPoint(puddleX, puddleY))) {
                     best = distance;
