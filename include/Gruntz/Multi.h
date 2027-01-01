@@ -253,6 +253,10 @@ public:
     u32 GetMaxAckLatency();
     b32 CalcGameSettings();
 
+    void OpenLogFile(char* path);
+    void CloseLogFile();
+    void OpenGruntzLog();
+    b32 IsLoggingEnabled();
     void WriteTag(const char*);
 
 private:
@@ -333,5 +337,6 @@ extern HWND g_netMessageEditHwnd;
 extern b32 g_hostServicesMode;
 extern b32 g_playerRosterChanged;
 extern i32 g_playersInOptionsCount;
+extern CFile g_gruntzLogFile;
 
 #endif // GRUNTZ_GRUNTZ_CMULTI_H

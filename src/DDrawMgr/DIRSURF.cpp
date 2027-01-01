@@ -14,7 +14,6 @@
 #include <DDrawMgr/PixelShift.h>
 #include <DDrawMgr/WallProject.h>
 #include <Enums.h>
-#include <Gruntz/FileStream.h>
 #include <Image/ByteRunEncoding.h>
 #include <Image/Image.h>
 #include <Image/ImageRotate.h>

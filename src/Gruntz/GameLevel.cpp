@@ -9,7 +9,6 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
-#include <Gruntz/FileStream.h>
 #include <Gruntz/GameLevelInline.h>
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/LogicTypeId.h>

@@ -10,7 +10,6 @@
 #include <DDrawMgr/PixelFormatMacros.h>
 #include <DDrawMgr/PixelShift.h>
 #include <Enums.h>
-#include <Gruntz/FileStream.h>
 #include <Ints.h>
 #include <Pix16.h>
 #include <RectMacros.h>

@@ -117,7 +117,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
 ## Source: what the objects contain
 
 - The three functions retail's thunks to `0x0bd4c0`, `0x0bd4e0` and
-  `0x0e57d0` name have no caller. The two empty ones (`FileStream.cpp`) and
+  `0x0e57d0` name have no caller. The two empty ones (`Multi.cpp`) and
   the save-slot query (`SaveGame.cpp`) carry placeholder names, and the
   query's flag read is not retail's: retail loads the flag dword and masks
   it to a byte.

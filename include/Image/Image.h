@@ -5,7 +5,6 @@
 
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
-#include <Gruntz/FileStream.h>
 
 class CDirectDrawMgr;
 

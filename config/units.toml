@@ -435,12 +435,6 @@ flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
-unit = "filestream"
-source = "src/Gruntz/FileStream.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
 unit = "savemgr"
 source = "src/Gruntz/SaveMgr.cpp"
 flags = "cpp-rtti"

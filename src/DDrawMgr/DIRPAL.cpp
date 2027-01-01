@@ -6,7 +6,6 @@
 #include <DDrawMgr/DirPal.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelShift.h>
-#include <Gruntz/FileStream.h>
 #include <Image/FileImageRecords.h>
 #include <SafeDelete.h>
 
