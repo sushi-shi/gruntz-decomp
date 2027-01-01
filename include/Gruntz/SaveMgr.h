@@ -22,16 +22,15 @@ GZ_ENUM_CONST_BEGIN(SaveGameStringId)
 GZ_ENUM_CONST_END(SaveGameStringId)
 
 enum {
-    SAVE_HEADER_CHECKSUM = 2,
-    SAVE_HEADER_COUNT = 4,
     SAVE_SLOT_COUNT = 10,
     SAVE_LEVEL_STATS_COUNT = 40
 };
 
 struct SaveGameProgress {
-    // @identity-TODO: only the checksum has a reader; the words around it are
-    // written as 0, 1 and 0.
-    i32 m_header[SAVE_HEADER_COUNT];
+    i32 m_flags;
+    u32 m_version;
+    i32 m_checksum;
+    i32 m_reserved;
     GZ_ENUM_STORAGE(QuestLevel, u32) m_maxLevel;
     GZ_ENUM_STORAGE(QuestLevel, u32) m_completedLevel;
     u32 m_campaignCompleteMagic;

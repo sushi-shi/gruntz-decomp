@@ -121,10 +121,10 @@ b32 CSaveMgr::Encode() {
     for (i32 i = 0; i < SAVE_SLOT_COUNT; i++) {
         sum += Encode(GetSlot(i));
     }
-    m_progress.m_header[0] = 0;
-    m_progress.m_header[1] = 1;
-    m_progress.m_header[SAVE_HEADER_CHECKSUM] = sum;
-    m_progress.m_header[3] = 0;
+    m_progress.m_flags = 0;
+    m_progress.m_version = 1;
+    m_progress.m_checksum = sum;
+    m_progress.m_reserved = 0;
     return true;
 }
 
@@ -134,7 +134,7 @@ b32 CSaveMgr::Decode() {
     for (i32 i = 0; i < SAVE_SLOT_COUNT; i++) {
         sum += Decode(GetSlot(i));
     }
-    return m_progress.m_header[SAVE_HEADER_CHECKSUM] == sum;
+    return m_progress.m_checksum == sum;
 }
 
 RVA(0x000e5130, 0x78)
@@ -349,8 +349,8 @@ b32 SlotFileExists(SaveSlot* slot) {
     return false;
 }
 
-// @identity-TODO SlotCheatsUsed: no caller proves the name; `ret 4` with cdecl free
-// functions around it says member.
+// @identity-TODO: our name, for the flag it tests. Nothing calls it in any build, and the jump
+// table excludes it. `ret 4` among cdecl free functions says that it is a member.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e57d0, 0x1a)
