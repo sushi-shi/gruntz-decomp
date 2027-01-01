@@ -112,8 +112,9 @@ F`; `gruntz verify bss-order --unit U` for name-order evidence). Settle:
 ## What you commit
 
 The pre-commit hook lets through your files and three files of your own, and
-names anything else. `git add -A` is therefore safe; what the hook refuses,
-take out with `git restore --staged FILE`.
+names anything else. Stage the files you changed by name; what the hook
+refuses, take out with `git restore --staged FILE`. `git rebase --continue`
+does not run the hook: run `gruntz lane check` after a rebase.
 
 - `config/reviews/pending/<lane>.tsv`, tab-separated, columns `list key verdict
   note`. `list` is `globals`, `names` or `constants`; `key` and the verdict are
@@ -194,4 +195,7 @@ not judged.
 
 Do not run `gruntz names-in-front` searches: each leaves gigabytes of compiler
 images under `build/pch` and `build/told`, and the table is generated
-centrally. Keep scratch files small and delete them when done.
+centrally. Keep scratch files under your own worktree's ignored
+`build/scratch/`, never in a directory shared with other workers (they
+overwrite each other's scripts there); keep them small and delete them when
+done.

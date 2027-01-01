@@ -102,7 +102,7 @@ Method, per collection family:
    insertion/removal policy, and serialization of every use
    (`scripts/audit-template-models.py` emits `mfc-pointer-members.json`).
 2. Check surviving Monolith source (`config/lithtech_lineage.tsv`,
-   `~/Projects/monolith-sources`) for the owner's own accessors.
+   `$GRUNTZ_SIBLINGS/github/`) for the owner's own accessors.
 3. Adopt a helper only when it explains every caller, applies at every site,
    and keeps every exact function exact. Leave a field raw rather than invent
    a per-site wrapper; a byte-flat cast reduction alone is not proof.
