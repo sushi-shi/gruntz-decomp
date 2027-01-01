@@ -2859,29 +2859,31 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
     PickupType toolType = SAVED_OR_ACTIVE_TOOL(grunt);
 
     if (targetsGrunt != false) {
-        if (targetingCursorId == 0) {
-            play->SetCursor(0, false);
-            return true;
-        }
-        if (toolType != GRUNT_ROCK && toolType != GRUNT_WELDER && toolType != GRUNT_BOOMERANG
-            && toolType != GRUNT_GUNHAT && toolType != GRUNT_NERFGUN && toolType != GRUNT_WINGZ) {
-            play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
-        } else {
-            LONG sourceX = grunt->GetSpriteObject()->m_screenX;
-            LONG sourceY = grunt->GetSpriteObject()->m_screenY;
-            LONG targetX = x;
-            LONG targetY = y;
-            m_world->GetLevel()->WorldToViewport(&sourceX, &sourceY);
-            m_world->GetLevel()->WorldToViewport(&targetX, &targetY);
-            u16 color;
-            if (grunt->IsPtInToolAA(x, y)) {
-                color = PackRgb16(0xff, 0, 0);
+        if (targetingCursorId != 0) {
+            if (toolType != GRUNT_ROCK && toolType != GRUNT_WELDER && toolType != GRUNT_BOOMERANG
+                && toolType != GRUNT_GUNHAT && toolType != GRUNT_NERFGUN
+                && toolType != GRUNT_WINGZ) {
                 play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
             } else {
-                color = PackRgb16(0x20, 0x20, 0x20);
-                play->SetCursor(m_targetingCursorId, false);
+                LONG sourceX = grunt->GetSpriteObject()->m_screenX;
+                LONG sourceY = grunt->GetSpriteObject()->m_screenY;
+                LONG targetX = x;
+                LONG targetY = y;
+                m_world->GetLevel()->WorldToViewport(&sourceX, &sourceY);
+                m_world->GetLevel()->WorldToViewport(&targetX, &targetY);
+                u16 color;
+                if (grunt->IsPtInToolAA(x, y)) {
+                    color = PackRgb16(0xff, 0, 0);
+                    play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                } else {
+                    color = PackRgb16(0x20, 0x20, 0x20);
+                    play->SetCursor(m_targetingCursorId, false);
+                }
+                play->ShowPathPreview(sourceX, sourceY, targetX, targetY, color);
+                return true;
             }
-            play->ShowPathPreview(sourceX, sourceY, targetX, targetY, color);
+        } else {
+            play->SetCursor(0, false);
         }
         return true;
     } else {
