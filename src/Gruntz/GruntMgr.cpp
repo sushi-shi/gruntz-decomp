@@ -41,7 +41,6 @@
 #include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
-#include <Gruntz/GruntNeighborhoodInline.h>
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntSpriteMacros.h>
@@ -2499,11 +2498,16 @@ CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
             } while (--j != 0);
         }
     }
-    RECT rc = AttackTileNeighborhood(w);
-    if (best) {
+    i32 reach = w->GetDefenderRadius() + w->m_toolAA.right + 1;
+    CRect box(
+        w->GetScreenTile().m_x - reach,
+        w->GetScreenTile().m_y - reach,
+        w->GetScreenTile().m_x + reach + 1,
+        w->GetScreenTile().m_y + reach + 1
+    );
+    if (best != NULL) {
         Coord tile = best->GetScreenTile();
-        CPoint pt(tile.m_x, tile.m_y);
-        if (!PtInRect(&rc, pt)) {
+        if (!box.PtInRect(CPoint(tile.m_x, tile.m_y))) {
             best = NULL;
         }
     }
@@ -2512,20 +2516,19 @@ CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
-// @early-stop
 RVA(0x00077f80, 0xab)
 CGrunt* CGruntMgr::GetClosestFriendlyGrunt(CGrunt* g) {
-    i32 tx = g->m_tilePx.m_x >> TILE_SHIFT_PX;
-    i32 playerIndex = g->GetPlayerIndex();
-    CGrunt** units = PlayerUnits(playerIndex);
-    i32 ty = g->m_tilePx.m_y >> TILE_SHIFT_PX;
     CGrunt* best = NULL;
     i32 bestDist = INT_MAX;
+    Coord lastTilePx = g->TilePx();
+    i32 playerIndex = g->GetPlayerIndex();
+    i32 tileX = lastTilePx.m_x >> TILE_SHIFT_PX;
+    i32 tileY = lastTilePx.m_y >> TILE_SHIFT_PX;
     for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
-        CGrunt* candidate = units[unitIndex];
+        CGrunt* candidate = UnitAt(playerIndex, unitIndex);
         if (candidate != NULL) {
-            i32 dx = candidate->GetTileX() - tx;
-            i32 dy = candidate->GetTileY() - ty;
+            i32 dx = candidate->GetTileX() - tileX;
+            i32 dy = candidate->GetTileY() - tileY;
             i32 d = SquaredDistance(dx, dy);
             if (d < bestDist && d < g->GetDefenderRadius() * 2) {
                 best = candidate;
