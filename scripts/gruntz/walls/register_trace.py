@@ -18,6 +18,7 @@ import sys
 import tempfile
 
 from gruntz.core.paths import BUILD
+from gruntz.manifest import unit_name
 from gruntz.walls import check_unit, inline_trace
 
 _REGS = {1: "eax", 2: "ecx", 3: "edx", 4: "ebx", 6: "ebp", 7: "esi", 8: "edi"}
@@ -166,7 +167,7 @@ def _operand(r: dict) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="gruntz walls register-trace",
                                  description=__doc__.splitlines()[0])
-    ap.add_argument("unit")
+    ap.add_argument("unit", type=unit_name)
     ap.add_argument("--root", help="only functions whose mangled name contains TEXT")
     ap.add_argument("--colors", action="store_true",
                     help="show global groups and the cost of each eligible register")

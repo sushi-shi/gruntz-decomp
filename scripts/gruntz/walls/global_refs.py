@@ -29,6 +29,7 @@ import argparse
 import collections
 
 from gruntz.delink.coffx import Obj
+from gruntz.manifest import unit_name
 from gruntz.walls import pairscan
 from gruntz.walls.pairscan import DIR32, REL32, canon
 
@@ -155,7 +156,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         prog="gruntz walls global-refs", description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--unit", help="restrict to one unit of config/units.toml")
+    ap.add_argument("--unit", type=unit_name, help="restrict to one unit of config/units.toml")
     ap.add_argument("--fn", help="substring filter on the symbol; OVERRIDES "
                                  "--calibrate and the --min/--max-pct window")
     ap.add_argument("--rel32", action="store_true",

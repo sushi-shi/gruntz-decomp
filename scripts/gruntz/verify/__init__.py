@@ -75,6 +75,7 @@ _GATES = {"board": "gruntz.verify.board", "bans": "gruntz.verify.bans",
           "label-style": "gruntz.verify.label_style",
           "include-order": "gruntz.verify.include_order",
           "unique-names": "gruntz.verify.unique_names",
+          "unit-names": "gruntz.verify.unit_names",
           "library-overlap": "gruntz.verify.library_overlap",
           "library-labels": "gruntz.verify.library_labels",
           "tu-order": "gruntz.verify.tu_order",
@@ -104,8 +105,9 @@ _GATES = {"board": "gruntz.verify.board", "bans": "gruntz.verify.bans",
 #: runnable as `gruntz verify <name>` but in NO tier: read-only oracles, not
 #: gates. `vtable-scan` enumerates the image's vtables (verify.vtables is the
 #: gate over it); `layout` is the field-offset oracle verify.data_access
-#: consumes. Neither returns findings, so neither can fail a build.
-_QUERY_ONLY = ("layout", "library-data-refs", "vtable-scan")
+#: consumes; `unit-names` lists the units called otherwise than their source.
+#: None returns findings, so none can fail a build.
+_QUERY_ONLY = ("layout", "library-data-refs", "unit-names", "vtable-scan")
 
 #: Audits that are deliberately explicit and not part of a normal build tier:
 #: `constants`, `enum-reuse`, `globals` and `names` parse the whole source

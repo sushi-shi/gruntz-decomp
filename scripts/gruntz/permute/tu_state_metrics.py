@@ -14,6 +14,8 @@ import struct
 import sys
 from pathlib import Path
 
+from gruntz.manifest import unit_name
+
 
 _I386_RELOCATION_WIDTHS = {
     0x0001: 2,  # DIR16
@@ -148,7 +150,7 @@ def source_hashes():
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("object", type=Path)
-    ap.add_argument("--unit", help="config unit name, e.g. gamelevel")
+    ap.add_argument("--unit", type=unit_name, help="config unit name, e.g. gamelevel")
     ap.add_argument("--function", action="append", help="exact mangled symbol filter")
     ap.add_argument("--compare", type=Path, help="second COFF object; report byte delta")
     args = ap.parse_args(argv)

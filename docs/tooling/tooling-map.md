@@ -57,6 +57,7 @@ all read).
 | :-- | :-- | :-- |
 | `gruntz verify status` | `gruntz.verify.verbs` | current summary + the rva-keyed regression report; always exit 0 |
 | `gruntz verify status --since-bank` | `gruntz.verify.moved` | the unedited functions whose score differs from the banked one, by unit, with the unit's changed source, headers and settings (the files the fewest units read first) |
+| `gruntz verify unit-names` | `gruntz.verify.unit_names` | the units whose name is not their source's base name in lower case. A report: no tier runs it |
 | `gruntz verify status --moved`, `--since REV` | `gruntz.verify.moved` | every function whose score differs from the banked one, or from the build of another commit, the units with an edited source apart from those that only saw a header change; `gruntz build --moved` builds first ([what a header edit moves](build-system.md#what-a-header-edit-moves)) |
 | `gruntz verify check` | `gruntz.verify.verbs` | the same computation as a GATE; `--tier fast\|normal\|full\|link` runs the gate tiers |
 | `gruntz verify bank` | `gruntz.verify.verbs` | MANUAL: update `config/match_baseline.tsv` + the README score block |

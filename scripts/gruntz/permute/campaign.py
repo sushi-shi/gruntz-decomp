@@ -21,6 +21,7 @@ from collections import Counter
 from pathlib import Path
 
 from gruntz.delink.coffx import Obj
+from gruntz.manifest import unit_name
 from gruntz.model import resolve
 from gruntz.permute.generate_ast_variants import main as variants_main
 from gruntz.permute.tu_state_noise import load_units, project_root
@@ -424,7 +425,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
     candidates = sub.add_parser("candidates", help="classify the live source-owned queue")
-    candidates.add_argument("--unit")
+    candidates.add_argument("--unit", type=unit_name)
     candidates.add_argument("--below", type=float, default=100.0)
     candidates.add_argument("--include-eh", action="store_true")
     candidates.add_argument("--limit", type=int, default=40)
@@ -433,7 +434,7 @@ def main(argv: list[str] | None = None) -> int:
 
     run = sub.add_parser("campaign", help="run N islands and retain an M-solution frontier")
     run.add_argument("--rva", action="append", type=lambda value: int(value, 0), default=[])
-    run.add_argument("--unit")
+    run.add_argument("--unit", type=unit_name)
     run.add_argument("--below", type=float, default=100.0)
     run.add_argument("--targets", type=int, default=1)
     run.add_argument("--islands", type=int, default=32)

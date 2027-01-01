@@ -31,6 +31,7 @@ from collections import Counter
 
 from gruntz.core.paths import BUILD
 from gruntz.delink.coffx import Obj
+from gruntz.manifest import unit_name
 from gruntz.walls import pairscan
 from gruntz.walls.pairscan import DIR32, canon
 
@@ -330,7 +331,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="gruntz verify data-relocs",
                                  description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--unit",
+    ap.add_argument("--unit", type=unit_name,
                     help="scan one unit only")
     ap.add_argument("--calibrate", action="store_true",
                     help="list the rows landing on 100%%-clean sections "

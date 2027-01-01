@@ -73,6 +73,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 
 from gruntz.core.paths import BUILD, REPO
+from gruntz.manifest import unit_name, unit_names
 from gruntz.walls.pairscan import COMPGEN, DIR32, REL32, canon
 
 CALL = 0xE8
@@ -999,7 +1000,7 @@ def _parser() -> argparse.ArgumentParser:
                        ("loops", "back-edge shapes of non-exact functions"),
                        ("ctors", "store-order permutations (constructor shape)")):
         p = sub.add_parser(name, help=text)
-        p.add_argument("--unit", help="restrict to one unit of config/units.toml")
+        p.add_argument("--unit", type=unit_name, help="restrict to one unit of config/units.toml")
         p.add_argument("--json", action="store_true")
         p.add_argument("--limit", type=int, default=40, help="rows per list (0: all)")
         if name == "inline":
@@ -1007,6 +1008,7 @@ def _parser() -> argparse.ArgumentParser:
                            help="include units that are not /Ob1")
         if name == "flags":
             p.add_argument("--try", dest="try_units", metavar="UNIT[,UNIT]",
+                           type=unit_names, default=[],
                            help="A/B compile these units with the changed profile")
             p.add_argument("--profile", help="with --try: every unit of this profile")
             p.add_argument("--drop", action="append", default=[],
@@ -1023,9 +1025,7 @@ def main(argv=None) -> int:
     check_unit(args.unit)
     if args.cmd == "flags" and (args.try_units or args.profile):
         from gruntz import manifest
-        units = [u for u in (args.try_units or "").split(",") if u]
-        for unit in units:
-            check_unit(unit)
+        units = list(args.try_units)
         if args.profile:
             if args.profile not in manifest.flag_profiles():
                 print(f"[patterns] unknown profile {args.profile!r}", file=sys.stderr)

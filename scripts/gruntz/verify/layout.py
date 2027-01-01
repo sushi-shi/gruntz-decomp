@@ -42,6 +42,7 @@ import os
 from typing import NamedTuple
 
 from gruntz.core.paths import BUILD
+from gruntz.manifest import unit_name
 
 CACHE = BUILD / "gen/data_layout.json"
 
@@ -470,7 +471,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="gruntz verify layout",
                                  description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--unit",
+    ap.add_argument("--unit", type=unit_name,
                     help="restrict to one unit (with --rebuild, re-parse only that unit)")
     ap.add_argument("--var", help="one variable's flattened field map")
     ap.add_argument("--rebuild", action="store_true",

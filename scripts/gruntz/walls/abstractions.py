@@ -42,6 +42,7 @@ from pathlib import Path
 import re
 
 from gruntz.core.paths import REPO
+from gruntz.manifest import unit_name
 from gruntz.verify.readme import unit_modules
 from gruntz.verify.scores import is_eh_band
 from gruntz.walls import inventory
@@ -385,7 +386,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         prog="gruntz walls abstractions", description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--unit")
+    ap.add_argument("--unit", type=unit_name)
     ap.add_argument("--module", action="append", default=[],
                     help="source module/path component; repeatable")
     ap.add_argument("--below", type=float, default=100.0)

@@ -55,6 +55,7 @@ from __future__ import annotations
 import json
 
 from gruntz.core.paths import BUILD, REPO
+from gruntz.manifest import unit_name
 from gruntz.verify.scores import is_eh_band
 
 BASELINE = REPO / "config/match_baseline.tsv"
@@ -164,7 +165,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         prog="gruntz walls inventory", description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--unit", help="restrict to one unit of config/units.toml")
+    ap.add_argument("--unit", type=unit_name, help="restrict to one unit of config/units.toml")
     ap.add_argument("--below", type=float, default=100.0,
                     help="score ceiling for a row to count as a wall")
     ap.add_argument("--limit", type=int, default=40, help="rows to print")

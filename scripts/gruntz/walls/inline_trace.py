@@ -41,6 +41,7 @@ import sys
 from pathlib import Path
 
 from gruntz.core.paths import BUILD, REPO
+from gruntz.manifest import unit_name
 
 SHIM_SOURCE = Path(__file__).resolve().parent / "c2shim"
 OVERLAY = BUILD / "c2-shim"
@@ -400,7 +401,7 @@ def try_sources(unit: str, files: list[Path], needle: str | None) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="gruntz walls inline-trace",
                                  description=__doc__.split("\n\n")[1])
-    ap.add_argument("unit")
+    ap.add_argument("unit", type=unit_name)
     ap.add_argument("--root", help="only roots whose mangled name contains TEXT")
     ap.add_argument("--refresh", action="store_true", help="re-trace even when current")
     ap.add_argument("--json", action="store_true")

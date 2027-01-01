@@ -27,6 +27,7 @@ import re
 import sys
 
 from gruntz.core.paths import REPO
+from gruntz.manifest import unit_name
 
 ROOTS = ("src", "include")
 PIN = re.compile(r"\bRVA(?:_COMPGEN|_DYNINIT)?\s*\(\s*(0x[0-9a-fA-F]+)")
@@ -211,7 +212,7 @@ def main(argv=None) -> int:
     ap.add_argument("target", nargs="*", help="hex rva, mangled name, or CClass::Member")
     ap.add_argument("--todo", type=int, metavar="N",
                     help="also screen the first N rows of the campaign queue")
-    ap.add_argument("--unit", help="restrict --todo to one unit")
+    ap.add_argument("--unit", type=unit_name, help="restrict --todo to one unit")
     ap.add_argument("--stdin", action="store_true", help="read tokens from a pipe")
     a = ap.parse_args(argv)
     from gruntz.walls import check_unit

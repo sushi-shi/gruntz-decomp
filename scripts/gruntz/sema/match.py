@@ -116,11 +116,16 @@ def main(argv: list[str] | None = None) -> int:
     if args.worst is not None or not args.target:
         print("\n".join(worst(20 if args.worst is None else args.worst)))
         return 0
-    if rep.unit(args.target) is not None or \
-            args.target in {u["unit"] for u in manifest.units()}:
-        lines, rc = unit_table(args.target)
-    else:
-        lines, rc = function_rows(args.target)
+    unit = args.target if rep.unit(args.target) is not None else None
+    lines, rc = ([], 1) if unit else function_rows(args.target)
+    if rc:
+        # no function: a unit that has no row yet, or the name of its source
+        try:
+            unit = unit or manifest.find_unit(args.target)
+        except ValueError:
+            pass
+        if unit:
+            lines, rc = unit_table(unit)
     print("\n".join(lines))
     return rc
 

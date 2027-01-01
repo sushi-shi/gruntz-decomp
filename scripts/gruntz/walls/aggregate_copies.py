@@ -21,6 +21,7 @@ import re
 import sys
 
 from gruntz.delink.coffx import Obj
+from gruntz.manifest import unit_name
 from gruntz.walls import pairscan
 
 # binutils Intel spelling: `rep movs DWORD PTR ...` / `rep movsd`
@@ -64,7 +65,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="gruntz walls aggregate-copies",
                                  description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--unit", help="restrict to one unit of config/units.toml")
+    ap.add_argument("--unit", type=unit_name, help="restrict to one unit of config/units.toml")
     ap.add_argument("--max", type=int, default=None,
                     help="ratchet: exit 1 when the mismatch count exceeds N")
     a = ap.parse_args(argv)

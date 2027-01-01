@@ -18,6 +18,7 @@ import argparse
 import struct
 
 from gruntz.core.pe import image
+from gruntz.manifest import unit_name
 from gruntz.model import resolve
 from gruntz.retail_labels.source import sweep_sites
 from gruntz.sema.image import retail
@@ -215,7 +216,7 @@ def main(argv=None) -> int:
     ap.add_argument("--class", dest="kind",
                     choices=("substantive", "thunk", "trivial", "dyninit-thunk",
                              "dyninit-body", "band", "switch-table"))
-    ap.add_argument("--unit")
+    ap.add_argument("--unit", type=unit_name)
     ap.add_argument("--limit", type=int, default=100)
     args = ap.parse_args(argv)
 
@@ -232,7 +233,7 @@ def main(argv=None) -> int:
 
     selected = [row for row in rows
                 if (not args.kind or row["kind"] == args.kind)
-                and (not args.unit or args.unit in row["unit"])]
+                and (not args.unit or args.unit in row["unit"].split("|"))]
     for row in selected[:args.limit]:
         print(f"0x{row['rva']:06x}+0x{row['size']:<3x} {row['kind']:<12} "
               f"[{row['unit']}] {row['file']}")

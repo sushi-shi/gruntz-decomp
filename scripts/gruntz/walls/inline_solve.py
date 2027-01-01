@@ -50,6 +50,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
+from gruntz.manifest import unit_name
 from gruntz.walls.inline_model import (
     BUDGET_CAP, BUDGET_FLOOR, CANDIDACY_CB, RUNNING_CAP, SMALL_FREE, _tdiv,
 )
@@ -856,7 +857,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="gruntz walls inline-solve",
                                  description=__doc__.split("\n\n")[1])
     ap.add_argument("function", nargs="?", help="hex rva, mangled name, or CClass::Member")
-    ap.add_argument("--check", nargs="+", metavar="UNIT",
+    ap.add_argument("--check", nargs="+", metavar="UNIT", type=unit_name,
                     help="replay every traced root of these units against their trace")
     ap.add_argument("--check-all", action="store_true", help="--check over every unit")
     ap.add_argument("--max-edits", type=int, default=2, choices=(1, 2, 3))

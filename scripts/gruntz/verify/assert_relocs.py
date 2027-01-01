@@ -28,6 +28,7 @@ from collections import Counter
 
 from gruntz.core.paths import BUILD
 from gruntz.delink.coffx import Obj
+from gruntz.manifest import unit_name
 from gruntz.walls import pairscan
 from gruntz.walls.pairscan import DIR32, REL32, canon
 
@@ -303,7 +304,7 @@ def main(argv=None) -> int:
                                  description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("rva", nargs="?", help="review ONE function at this rva")
-    ap.add_argument("--unit",
+    ap.add_argument("--unit", type=unit_name,
                     help="audit one unit only")
     a = ap.parse_args(argv)
     review = int(a.rva, 16) if a.rva else None

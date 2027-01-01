@@ -81,6 +81,7 @@ import sys
 from collections import defaultdict
 
 from gruntz.delink.coffx import Obj
+from gruntz.manifest import unit_name
 from gruntz.walls import pairscan
 
 MEM = re.compile(r"^(?:(?:BYTE|WORD|DWORD|QWORD|XMMWORD) PTR )?\[([^\]]+)\]$")
@@ -530,7 +531,7 @@ def main(argv=None) -> int:
     ap.add_argument("--reads", action="store_true",
                     help="the READ side: does each side load BOTH halves "
                          "before testing either")
-    ap.add_argument("--unit")
+    ap.add_argument("--unit", type=unit_name)
     ap.add_argument("--fn", help="substring of the mangled name")
     ap.add_argument("--calibrate", action="store_true",
                     help="rows on 100%% functions - the detector-bug rate")

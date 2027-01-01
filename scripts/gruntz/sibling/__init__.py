@@ -36,6 +36,8 @@ from __future__ import annotations
 
 import sys
 
+from gruntz.manifest import unit_name
+
 
 def main(argv=None) -> int:
     import argparse
@@ -88,7 +90,7 @@ def main(argv=None) -> int:
 
     k = sub.add_parser("check", parents=[common],
                        help="which builds contain our compiled bytes")
-    k.add_argument("unit", help="a unit of build/objdiff/base")
+    k.add_argument("unit", type=unit_name, help="a unit of build/objdiff/base")
     k.add_argument("--function", metavar="NAME",
                    help="only functions whose symbol contains NAME")
     k.add_argument("--min-bytes", type=int, default=None,

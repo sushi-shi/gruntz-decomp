@@ -21,6 +21,7 @@ from gruntz import model
 from gruntz.core.coff import Coff, IMAGE_SCN_CNT_CODE
 from gruntz.core.msvc_names import mask
 from gruntz.core.paths import BUILD
+from gruntz.manifest import unit_name
 from gruntz.walls import check_unit
 
 # LINK 5.10 prints public code as 'f' or 'f i'. Names can contain spaces
@@ -140,7 +141,7 @@ def report(result, limit):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--unit")
+    parser.add_argument("--unit", type=unit_name)
     parser.add_argument("--map", type=Path, help="VC5 map from the same build")
     parser.add_argument("--limit", type=int, default=10, help="examples per category")
     parser.add_argument("--json", action="store_true")

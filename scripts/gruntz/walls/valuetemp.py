@@ -66,6 +66,7 @@ import re
 import sys
 
 from gruntz.delink.coffx import Obj
+from gruntz.manifest import unit_name
 from gruntz.walls import check_unit, pairscan
 
 STORE = re.compile(r"^(?:DWORD PTR )?\[esp(?:\+0x([0-9a-f]+))?\],(e[a-z][a-z])$")
@@ -378,7 +379,7 @@ def _show(title, rows, only_global=False):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
-    ap.add_argument("--unit")
+    ap.add_argument("--unit", type=unit_name)
     ap.add_argument("--fn", help="substring of the mangled name")
     ap.add_argument("--calibrate", action="store_true",
                     help="rows on 100%% functions - the detector-bug rate")

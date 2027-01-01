@@ -73,6 +73,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import NamedTuple
 
+from gruntz.manifest import unit_name
+
 HASH_MODULUS = 0x1ECA9D3B
 #: buckets of a new table, and sixteenths of a symbol per bucket it tolerates
 FIRST_BUCKETS, FULL = 0x400, 48
@@ -1127,7 +1129,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         prog="gruntz verify thunk-order", description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--unit", metavar="U", help="list one unit's functions")
+    ap.add_argument("--unit", type=unit_name, metavar="U", help="list one unit's functions")
     ap.add_argument("--class", dest="owner", metavar="C",
                     help="list one class's functions")
     ap.add_argument("--window", metavar="F", action="append", default=[],

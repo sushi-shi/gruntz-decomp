@@ -23,6 +23,7 @@ from gruntz import manifest
 from gruntz.compare.canonicalize import CoffObject, DIR32, MEM_EXECUTE
 from gruntz.core import msvc_names
 from gruntz.core.paths import BUILD
+from gruntz.manifest import unit_name
 from gruntz.sema.gaps import XC_END, XC_START
 from gruntz.sema.image import retail
 from gruntz.sema.index import Index
@@ -194,7 +195,7 @@ def compare(expected, emitted):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--unit")
+    mode.add_argument("--unit", type=unit_name)
     mode.add_argument("--linked", type=Path, metavar="EXE",
                       help="compare linked startup slots, code and targets with retail")
     parser.add_argument("--map", type=Path, help="VC5 map for --linked (default beside EXE)")

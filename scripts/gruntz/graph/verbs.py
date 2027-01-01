@@ -276,28 +276,15 @@ def print_changed(report: dict, units: list[str], *, functions: bool = True,
 
 
 def resolve_units(specs: list[str]) -> list[str]:
-    """Unit stems from stems or source paths (`fader`, `src/DDrawMgr/Fader.cpp`)."""
-    from gruntz.manifest import units as manifest_units
-    rows = manifest_units()
-    by_stem = {u["unit"]: u for u in rows}
-    by_source = {str(Path(u["source"])): u["unit"] for u in rows}
-    out = []
-    for spec in specs:
-        if spec in by_stem:
-            out.append(spec)
-            continue
-        path = Path(spec)
-        if path.is_absolute():
-            try:
-                path = path.resolve().relative_to(REPO)
-            except ValueError:
-                pass
-        unit = by_source.get(str(path))
-        if unit is None:
-            raise SystemExit(f"gruntz match: {spec!r} is not a unit stem or a "
-                             "unit source in config/units.toml")
-        out.append(unit)
-    return list(dict.fromkeys(out))
+    """Unit stems from stems, source paths or base names (`fader`,
+    `src/DDrawMgr/Fader.cpp`, `Fader`); gruntz.manifest.find_unit."""
+    from argparse import ArgumentTypeError
+
+    from gruntz.manifest import unit_name
+    try:
+        return list(dict.fromkeys(unit_name(spec) for spec in specs))
+    except ArgumentTypeError as error:
+        raise SystemExit(f"gruntz: {error}") from None
 
 
 def previous_report() -> "match_report.Previous":
@@ -343,10 +330,11 @@ def match_units(units: list[str], *, jobs: int | None, verbose: bool,
     # in this run: an earlier run may have changed them and failed
     relabelled = not delink.up_to_date()
     if relabelled or missing:
-        from contextlib import nullcontext, redirect_stdout
+        from contextlib import redirect_stderr, redirect_stdout
         from io import StringIO
+        out, err = (sys.stdout, sys.stderr) if verbose else (StringIO(), StringIO())
         try:
-            with nullcontext() if verbose else redirect_stdout(StringIO()):
+            with redirect_stdout(out), redirect_stderr(err):
                 delink.run(model, target_dir=target_dir)
         except (ToolError, OSError) as error:
             print(f"[match] DELINK FAILED, no score is new: {error}", file=sys.stderr)
@@ -492,7 +480,7 @@ def match_main(argv: list[str] | None = None) -> int:
     import argparse
     ap = argparse.ArgumentParser(prog="gruntz match", description=match_main.__doc__)
     ap.add_argument("units", nargs="*",
-                    help="unit stems or source paths: compile, delink and "
+                    help="unit stems, source paths or base names: compile, delink and "
                          "compare only these")
     ap.add_argument("-j", "--jobs", type=int)
     ap.add_argument("-v", "--verbose", action="store_true")

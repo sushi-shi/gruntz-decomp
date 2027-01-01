@@ -45,6 +45,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import NamedTuple
 
+from gruntz.manifest import unit_name
+
 #: the global scope table has 1024 buckets
 GLOBAL_BUCKET_MASK = 0x3FF
 
@@ -825,7 +827,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         prog="gruntz verify bss-order", description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--unit", metavar="U",
+    ap.add_argument("--unit", type=unit_name, metavar="U",
                     help="print one unit's full table, including the globals "
                          "that are not judged and why; with --candidates, "
                          "test the names in this unit only")

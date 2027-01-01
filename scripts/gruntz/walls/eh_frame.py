@@ -37,6 +37,7 @@ import sys
 from collections import Counter
 
 from gruntz.delink.coffx import Obj
+from gruntz.manifest import unit_name
 from gruntz.walls import pairscan
 from gruntz.walls.pairscan import REL32
 
@@ -293,7 +294,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="gruntz walls eh-frame",
                                  description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--unit", action="append",
+    ap.add_argument("--unit", type=unit_name, action="append",
                     help="restrict to a unit of config/units.toml (repeatable)")
     ap.add_argument("--direction", choices=("target", "base", "both"),
                     default="both", help="which presence disagreement to list")

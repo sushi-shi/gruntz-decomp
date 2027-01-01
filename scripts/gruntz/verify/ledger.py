@@ -34,6 +34,7 @@ from typing import Callable
 
 from gruntz.core import tsv
 from gruntz.core.paths import BUILD, REPO
+from gruntz.manifest import unit_name
 
 PENDING = "pending"
 AUTO = "auto:"
@@ -345,7 +346,7 @@ def add_arguments(parser, noun: str) -> None:
                              "(missing rows, vanished rows, changed fingerprints)")
     parser.add_argument("--todo", action="store_true",
                         help="print the pending rows of the committed list (no scan)")
-    parser.add_argument("--unit", default="",
+    parser.add_argument("--unit", type=unit_name, default="",
                         help="with --todo: only rows owned by this unit")
     parser.add_argument("--file", nargs="+", action="extend", default=[],
                         help="with --todo: only rows of these files (paths or basenames)")

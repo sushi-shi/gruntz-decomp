@@ -17,6 +17,7 @@ import sys
 import tempfile
 
 from gruntz.core.paths import BUILD
+from gruntz.manifest import unit_name
 from gruntz.walls import check_unit, inline_trace
 
 
@@ -115,7 +116,7 @@ def _print(root: dict) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="gruntz walls stack-trace",
                                  description=__doc__.splitlines()[0])
-    ap.add_argument("unit")
+    ap.add_argument("unit", type=unit_name)
     ap.add_argument("--root", help="only functions whose mangled name contains TEXT")
     ap.add_argument("--json", action="store_true", help="include slot interference sets")
     args = ap.parse_args(argv)

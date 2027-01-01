@@ -44,6 +44,7 @@ from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
 from gruntz.core.paths import BUILD, REPO
+from gruntz.manifest import unit_name
 from gruntz.verify.srcscan import blank_comments
 from gruntz.verify.constant_context import semantic_destination
 
@@ -1042,7 +1043,7 @@ def main(argv=None) -> int:
                              "ones, reopen rows whose fingerprint changed")
     parser.add_argument("--todo", action="store_true",
                         help="print the pending rows of the review list (no scan)")
-    parser.add_argument("--unit", default="",
+    parser.add_argument("--unit", type=unit_name, default="",
                         help="with --todo: only groups owned by this unit's source")
     parser.add_argument("--file", nargs="+", action="extend", default=[],
                         help="with --todo: only groups owned by these files "

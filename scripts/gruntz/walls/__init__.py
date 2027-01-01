@@ -116,18 +116,15 @@ def check_unit(unit: str | None) -> str | None:
     clean result rather than a typo. Reject an unknown unit here instead."""
     if unit is None:
         return None
-    from gruntz.manifest import units as manifest_units
-    known = {u["unit"] for u in manifest_units()}
-    if unit in known:
-        return unit
-    import difflib
     import sys
-    near = difflib.get_close_matches(unit, sorted(known), n=3)
-    print(f"[walls] unknown unit {unit!r} - not in config/units.toml"
-          + (f" (did you mean: {', '.join(near)}?)" if near else "")
-          + "\n        `gruntz sema map units` lists the units that claim rows",
-          file=sys.stderr)
-    raise SystemExit(2)
+    from gruntz.manifest import find_unit
+    try:
+        return find_unit(unit)
+    except ValueError as error:
+        print(f"[walls] {error}"
+              "\n        `gruntz sema map units` lists the units that claim rows",
+              file=sys.stderr)
+        raise SystemExit(2) from None
 
 
 def main(argv=None) -> int:

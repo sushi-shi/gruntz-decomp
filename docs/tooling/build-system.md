@@ -55,8 +55,10 @@ target: `gruntz build base`.
 ## The matching loop: `gruntz match UNIT...`
 
 It compiles, labels, delinks (when a label changed) and compares only the named
-units, even after an edit of a header that other units include, and prints for
-each one:
+units, even after an edit of a header that other units include. A unit is
+named by its stem, by its source's path or by the source's base name in any
+case (`gruntz match VoiceMgr`); so is the unit of every other verb that takes
+one. It prints for each one:
 
 ```
 soundfont: 4/5 at MAX 100, 1 below 100 now, 1 moved in this run
