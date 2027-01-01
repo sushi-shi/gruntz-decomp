@@ -2795,17 +2795,15 @@ b32 CGrunt::UpdatePickupAnimation() {
     return ApplyPickupAndClearPending(mode);
 }
 
-// @early-stop
-// The two rows and the two columns are shifted in other registers.
 RVA(0x00067b00, 0x92)
 b32 CGrunt::GruntInRadius(i32 playerIndex, i32 unitIndex) {
     CGrunt* other = m_gruntMgr->UnitAt(playerIndex, unitIndex);
     if (other != NULL && other->IsEntranceCommitted() != false
         && other->GetPowerupType() != GRUNT_GHOST) {
-        Coord otherTile = ScreenTile(other->TilePx());
-        Coord defenderTile = ScreenTile(DefenderPosition());
-        i32 dy = otherTile.m_y - defenderTile.m_y;
-        i32 dx = otherTile.m_x - defenderTile.m_x;
+        Coord otherPx = other->TilePx();
+        Coord postPx = DefenderPosition();
+        i32 dy = (otherPx.m_y >> TILE_SHIFT_PX) - (postPx.m_y >> TILE_SHIFT_PX);
+        i32 dx = (otherPx.m_x >> TILE_SHIFT_PX) - (postPx.m_x >> TILE_SHIFT_PX);
         i32 reach = m_defenderRadius + m_toolAA.right;
         i32 distance = abs(SquaredDistance(dy, dx));
         return distance < SQR(reach);
