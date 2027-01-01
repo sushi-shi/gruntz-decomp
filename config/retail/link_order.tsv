@@ -236,39 +236,42 @@
 216	dibpal	0x00176df0	0x00177652	lib	DibMgr	15	position
 217	netmgrreporterror	0x00177670	0x001780a1	lib	NetMgr	2	position
 218	netmgr	0x001780b0	0x001794aa	lib	NetMgr	43	position
-219	netmgrnodes	0x001794b0	0x001796ff	lib	NetMgr	8	position
-220	font	0x00179700	0x0017b4e6	lib	Font	20	position
-221	fecmgr	0x0017b510	0x0017c03d	lib	SmackMgr	11	position
-222	smackmgr	0x0017c040	0x0017d8a8	lib	SmackMgr	23	position
-223	fadermgr	0x0017d8f0	0x0017e428	lib	FaderMgr	9	position
-224	fader	0x0017e450	0x0017e939	lib	FaderMgr	16	position
-225	fadermesh	0x0017e940	0x0017f126	lib	FaderMgr	5	position
-226	faderflat	0x0017f530	0x0017f991	lib	FaderMgr	7	position
-227	faderradial	0x0017f9a0	0x0017fda8	lib	FaderMgr	6	position
-228	fadersine	0x0017fdb0	0x0018040a	lib	FaderMgr	5	position
-229	faderlight	0x00180410	0x001816bc	lib	FaderMgr	7	position
-230	fadershape	0x001816c0	0x00182935	lib	FaderMgr	7	position
-231	scattersamples	0x00182940	0x00182aae	lib	FaderMgr	2	position
-232	menutree	0x00182ab0	0x00183246	lib	Menu	28	position
-233	menupage	0x001832d0	0x001848aa	lib	Menu	31	position
-234	basehash	0x001848b0	0x00184b5d	lib	Lith	12	position
-235	dprintf	0x00184ba0	0x001851d3	lib	Lith	14	position,xcu:1493
-236	virtlist	0x001851e0	0x00185315	lib	Lith	5	position
-237	uncompr	0x00185320	0x00185320	lib	vendor	1	position	extent-fallback
-238	compress	0x001853b0	0x00185456	lib	vendor	1	position
-239	menuitem	0x00185460	0x00185a0e	lib	Menu	20	position
-240	inflate	0x00185a10	0x001860a0	lib	vendor	7	position	extent-fallback
-241	deflate	0x00186180	0x00187170	lib	vendor	17	position	extent-fallback
-242	infblock	0x00187490	0x00188290	lib	vendor	5	position	extent-fallback
-243	adler32	0x001882d0	0x001882d0	lib	vendor	1	position	extent-fallback
-244	zutil	0x00188410	0x00188430	lib	vendor	2	position	extent-fallback
-245	trees	0x00188440	0x0018a290	lib	vendor	21	position	extent-fallback
-246	inftrees	0x0018a330	0x0018aab0	lib	vendor	6	position	extent-fallback
-247	infcodes	0x0018aaf0	0x0018b2e0	lib	vendor	3	position	extent-fallback
-248	infutil	0x0018b300	0x0018b300	lib	vendor	1	position	extent-fallback
-249	inffast	0x0018b440	0x0018b440	lib	vendor	1	position	extent-fallback
-250	wwdgrid	0x001915c0	0x00191d11	lib	Wap	11	position
-251	bitarraystream	0x00193080	0x0019333a	lib	ZTools	2	position
-252	pttrav	0x00193340	0x001933a1	lib	ZTools	1	position
-253	ptins	0x001933b0	0x0019363f	lib	ZTools	1	position
-254	bitarray	0x00193640	0x001937b3	lib	ZTools	3	position
+219	netprovidernode	0x001794b0	0x00179591	lib	NetMgr	5	position
+220	session	0x001795a0	0x001796ba	lib	NetMgr	2	position
+221	player	0x001796c0	0x001796ff	lib	NetMgr	1	position
+222	font	0x00179700	0x00179bd4	lib	Font	10	position
+223	fontrenderer	0x00179be0	0x0017b510	lib	Font	12	position
+224	fecmgr	0x0017b510	0x0017c03d	lib	SmackMgr	11	position
+225	smackmgr	0x0017c040	0x0017d8a8	lib	SmackMgr	23	position
+226	fadermgr	0x0017d8f0	0x0017e428	lib	FaderMgr	9	position
+227	fader	0x0017e450	0x0017e939	lib	FaderMgr	16	position
+228	fadermesh	0x0017e940	0x0017f126	lib	FaderMgr	5	position
+229	faderflat	0x0017f530	0x0017f991	lib	FaderMgr	7	position
+230	faderradial	0x0017f9a0	0x0017fda8	lib	FaderMgr	6	position
+231	fadersine	0x0017fdb0	0x0018040a	lib	FaderMgr	5	position
+232	faderlight	0x00180410	0x001816bc	lib	FaderMgr	7	position
+233	fadershape	0x001816c0	0x00182935	lib	FaderMgr	7	position
+234	scattersamples	0x00182940	0x00182aae	lib	FaderMgr	2	position
+235	menutree	0x00182ab0	0x00183246	lib	Menu	28	position
+236	menupage	0x001832d0	0x001848aa	lib	Menu	31	position
+237	basehash	0x001848b0	0x00184b5d	lib	Lith	12	position
+238	dprintf	0x00184ba0	0x001851d3	lib	Lith	14	position,xcu:1493
+239	virtlist	0x001851e0	0x00185315	lib	Lith	5	position
+240	uncompr	0x00185320	0x00185320	lib	vendor	1	position	extent-fallback
+241	compress	0x001853b0	0x00185456	lib	vendor	1	position
+242	menuitem	0x00185460	0x00185a0e	lib	Menu	20	position
+243	inflate	0x00185a10	0x001860a0	lib	vendor	7	position	extent-fallback
+244	deflate	0x00186180	0x00187170	lib	vendor	17	position	extent-fallback
+245	infblock	0x00187490	0x00188290	lib	vendor	5	position	extent-fallback
+246	adler32	0x001882d0	0x001882d0	lib	vendor	1	position	extent-fallback
+247	zutil	0x00188410	0x00188430	lib	vendor	2	position	extent-fallback
+248	trees	0x00188440	0x0018a290	lib	vendor	21	position	extent-fallback
+249	inftrees	0x0018a330	0x0018aab0	lib	vendor	6	position	extent-fallback
+250	infcodes	0x0018aaf0	0x0018b2e0	lib	vendor	3	position	extent-fallback
+251	infutil	0x0018b300	0x0018b300	lib	vendor	1	position	extent-fallback
+252	inffast	0x0018b440	0x0018b440	lib	vendor	1	position	extent-fallback
+253	wwdgrid	0x001915c0	0x00191d11	lib	Wap	11	position
+254	bitarraystream	0x00193080	0x0019333a	lib	ZTools	2	position
+255	pttrav	0x00193340	0x001933a1	lib	ZTools	1	position
+256	ptins	0x001933b0	0x0019363f	lib	ZTools	1	position
+257	bitarray	0x00193640	0x001937b3	lib	ZTools	3	position

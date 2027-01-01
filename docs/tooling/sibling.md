@@ -88,10 +88,14 @@ gruntz sibling find 0x151eb0     # CImageSet::Unload                  0xce2d0
 ```
 
 Read it from functions found once, of more than a few dozen bytes. An inline
-member proves nothing: another object may have kept the copy. The second test
-is the replay of the library search (`python3 -m gruntz.graph.archives`): cut
-at the right places, each object is pulled by a request of its own, in
-retail's order.
+member proves nothing: another object may have kept the copy.
+
+The second test is the replay of the library search (`python3 -m
+gruntz.graph.archives`): cut at the right places, each object is pulled by a
+request of its own, in retail's order. It tells wrong cuts: `cimage`,
+`gamelevel`, `dynamicmgr` and `levelplane`, cut in the middle, all leave the
+order, while the cuts between classes in the world framework, `Font` and
+NetMgr's nodes keep it.
 
 ## A different version in a Gruntz build
 

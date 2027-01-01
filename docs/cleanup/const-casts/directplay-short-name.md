@@ -18,7 +18,7 @@ The SDK field declaration, with the surrounding structure omitted, is:
 LPSTR lpszShortNameA;
 ```
 
-Our wrapper only forwards the text to DirectPlay and then [AddPlayer](../../../src/NetMgr/NetMgr.cpp#L592). [CNetPlayerNode::Initialize](../../../src/NetMgr/NetMgrNodes.cpp#L82) assigns it to the node's owned `CString`. Callers supply a [literal](../../../src/Gruntz/Multi.cpp#L1263) or [CString data](../../../src/Gruntz/Multi.cpp#L2933); none requests an output buffer. CString temporaries remain alive through the call expression. This proves the engine's read-only use and its own copy, not the external API's copying or retention behavior.
+Our wrapper only forwards the text to DirectPlay and then [AddPlayer](../../../src/NetMgr/NetMgr.cpp#L592). [CNetPlayerNode::Initialize](../../../src/NetMgr/Player.cpp#L10) assigns it to the node's owned `CString`. Callers supply a [literal](../../../src/Gruntz/Multi.cpp#L1263) or [CString data](../../../src/Gruntz/Multi.cpp#L2933); none requests an output buffer. CString temporaries remain alive through the call expression. This proves the engine's read-only use and its own copy, not the external API's copying or retention behavior.
 
 This is our inferred input contract, not an original Gruntz signature. [028fe0e6b](https://github.com/sushi-shi/gruntz-decomp/commit/028fe0e6b277cfcb31365c9964220b04b11e3851) typed the joining wrapper's names as const strings but cast its short name when forwarding to the then-untyped `CreatePlayer` parameter. [b9fce95b2](https://github.com/sushi-shi/gruntz-decomp/commit/b9fce95b27297a9ed6ec3aa5e52c6c482aa10c25) changed that parameter from `void*` to `char*`, citing already-cast callers. That was reconstruction evidence, not original mangling evidence.
 

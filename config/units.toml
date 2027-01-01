@@ -605,8 +605,20 @@ flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "netmgrnodes"
-source = "src/NetMgr/NetMgrNodes.cpp"
+unit = "netprovidernode"
+source = "src/NetMgr/NetProviderNode.cpp"
+flags = "cpp"
+pch = "auto"
+
+[[unit]]
+unit = "session"
+source = "src/NetMgr/Session.cpp"
+flags = "cpp"
+pch = "auto"
+
+[[unit]]
+unit = "player"
+source = "src/NetMgr/Player.cpp"
 flags = "cpp"
 pch = "auto"
 
@@ -684,6 +696,12 @@ pch = "gruntz"
 [[unit]]
 unit = "font"
 source = "src/Font/Font.cpp"
+flags = "cpp"
+pch = "auto"
+
+[[unit]]
+unit = "fontrenderer"
+source = "src/Font/FontRenderer.cpp"
 flags = "cpp"
 pch = "auto"
 
