@@ -30,6 +30,24 @@ ends in fatal error C1055, "compiler limit: out of keys".
 A copy of the DLL with 16 + N at that offset numbers every name of the unit N
 higher. That is the whole of what `cl /Bx<copy>` changes.
 
+The counter can be read at every line of a compile. A copy of `c1xx.dll` that logs
+each allocation ([how](comdat-order.md#what-decides-the-address)) writes the dword down
+with the file and the line; it is `notes/c1xx-trace` in the archive of evidence. At
+the first line of a unit's own code behind its includes:
+
+| unit | names |
+| --- | ---: |
+| `dib`, `shadetablecache` | 29,631 and 30,170 |
+| `butemgr`, `fontrenderer`, `dirsurf` | 34,972 to 38,310 |
+| `worldmgr`, `plane` | 47,690 and 48,462 |
+| a game unit that reads nothing of its own | 59,900 |
+| a game unit that reads `GruntzMgr.h` | 66,000 to 71,800 |
+
+So the game's units have crossed 65,536, where the order of equal values changes
+once, and the shade tables and dibmgr stand just below 32,768. Since most of what the
+count does comes again after 512, a right count is a number below 512 but for these
+crossings.
+
 ## What each declaration adds
 
 Measured through `/d1il` as the key of a variable declared behind the probe,

@@ -98,15 +98,15 @@ an MFC application with `/Yu"stdafx.h"`, both with
 
 | project | built | evidence | open |
 | --- | --- | --- | --- |
-| Gruntz (the command-line objects) | `/Yu` from `Gruntz/StdAfx.h` | retail has `CUserBase`, `CUserLogic` and `BuildLogicTypeTable` (`actionarea`), `CGameApp` (`gruntzapp`), `CGameWnd` (`gruntzwnd`), `CButeMgr` with its iostream and zTools bases (`chatbox`), `CRegMgr` (`winapicdrom`) and `CWaitCursor` (`battlezdlgcustom`) behind the unit's own functions; no function of the game calls `_mbscmp`, which an inline `CString::Compare` would under `_MBCS` | what else the header held: `battlezdlg` has `CWnd::BeginModalState` and `EndModalState` later than retail (and with them the import slot of `EnableWindow`), `triggermgrhittest` one inline accessor later, where retail has them in place |
+| Gruntz (the command-line objects) | `/Yu` from `Gruntz/StdAfx.h` | retail has `CUserBase`, `CUserLogic` and `BuildLogicTypeTable` (`actionarea`), `CGameApp` (`gruntzapp`), `CGameWnd` (`gruntzwnd`), `CButeMgr` with its iostream and zTools bases (`chatbox`), `CRegMgr` (`winapicdrom`), `CWaitCursor` (`battlezdlgcustom`), `CPlane` (`actionoptions`), `CWorldMgr` (`gruntzmapmgr`), `CDynamicMgr` (`compconai`) and `CTimer::Archive` (`grunt`) behind the unit's own functions; no function of the game calls `_mbscmp`, which an inline `CString::Compare` would under `_MBCS`. [Its MFC lines](../vc5/project-settings.md#what-the-preludes-read) | what else it held: `Globals.h` and `Wwd/AniInline.h` by `gruntbehavior`. 25 to 34 KB of inline bodies are missing in the headers that the units read behind it, which keeps `CWnd::EndModalState`, `CRgn`, `CImage` and `CPlane::GetValue` out of retail's places |
 | lith (`basehash`, `baselist`, `dprintf`, `virtlist`) | `Lith/StdAfx.h`: `windows.h` and `lithtypes.h`, no MFC, no precompiled header | the sources include `"windows.h"`; with these names in front and none of ours all thirteen `basehash` bodies are exact, inside the one run of eight counts in 512 that has all of them | the lith headers read `lithtypes.h` themselves in the source; here only lith's own units get its seven names |
 | Dsndmgr, the MIDI manager, DDrawMgr (`dirsurf`, `ddrawmgr`, `ddrawmgrreporterror`, `fileimage`, `imagepolyclip`, `dirpal`), `cimage`, `font`, the menu units | `/YX` | the unit's own header classes stand behind its functions in retail (`CMidi`, `CDirectDrawSurface`, `CRenderState`, `CMenuItem`, `CAnimatedMenuItem`, `CMenuPage`, `SoundTask`), and with every header precompiled the object has that order; no function scores lower | whether it was `/YX` or `/Yu` with a `stdafx.h` that named the library header: both give this object |
 | the world framework (the units of `Wap` and `Wwd`) | `/YX` | the inline bodies of the unit's header classes stand in class order behind its functions in retail, and ours have that order since the classes define them inline | |
 | NetMgr | `/YX` | `ProviderName` and the destructors of `CNetService`, `CSession` and `CPlayer` stand behind the last plain function, in class order | |
 | DinMgr2 | `/YX` | the inline members of the device classes stand behind the last plain function | |
-| ButeMgr | no precompiled header | with its own header precompiled `butemgr` loses order; the surviving source has a `stdafx.cpp`, so `/Yu"stdafx.h"` with MFC alone | the object is the same either way |
-| dibmgr | the MFC prelude | the surviving `stdafx.h` is `afxwin.h` and `afxext.h`; behind it without `_MBCS` no `CDib` function gains, with `_MBCS` three gain and two others are lost; all of `dib` is exact only some twenty names below that | the prelude and the headers of 1998 |
-| RezMgr, RegMgr, CryptMgr, zTools, zlib, the fader library | unchanged | no object of theirs shows either order, and no function of theirs is a witness | |
+| ButeMgr | its surviving `stdafx.h`, no precompiled header | with its own header precompiled `butemgr` loses order; the surviving source has a `stdafx.cpp`, so `/Yu"stdafx.h"` with MFC alone | the object is the same either way |
+| dibmgr | its surviving `stdafx.h` | the file; all 25 functions of `dib` are exact with 266 to 270 names more | the headers of 1998 |
+| RezMgr and RegMgr (their surviving `stdafx.h`), CryptMgr, zTools, zlib, the fader library | no precompiled header | no object of theirs shows either order, and no function of theirs is a witness | |
 
 - A project's precompiled header is compiler state beyond the order: six
   unchanged functions of the game turned exact with it and eight others
@@ -139,14 +139,12 @@ an MFC application with `/Yu"stdafx.h"`, both with
     where another function needs them first, or where the class came from
     a precompiled header that the build does not have: `worldmgr`,
     `gruntzmgr`. In `serialobjectfactory` six constructors that retail emits
-    among the inline members of their classes are `.cpp` definitions, and
-    `CTileTrigger` is defined in `UserLogic.h`, in front of every other logic
-    class.
+    among the inline members of their classes are `.cpp` definitions.
   - RTTI records stand in the order of the compiler's own addresses modulo
-    16 KB, which every name declared in front of a class moves
-    ([the rule](../vc5/comdat-order.md)): `serialobjectfactory` (254
-    records), `gruntzmgr`, `gruntzstatusbar`, `battlezdlg`. No path and no setting
-    of the compile gives retail's order; only the original headers would.
+    16 KB ([the rule](../vc5/comdat-order.md#what-retails-order-tells)):
+    `serialobjectfactory` (254 records), `gruntzmgr`, `gruntzstatusbar`,
+    `battlezdlg`, `actionarea`. The address is the sum of the declarations in
+    front, so only the original headers give retail's order.
   - Constants retail has inside the FP literal pool are named `const`
     objects, which cl emits in front of every literal: the four slope
     constants of `grunt`, `g_wallHalf` and `g_negativePi` (`imagepolyclip`).

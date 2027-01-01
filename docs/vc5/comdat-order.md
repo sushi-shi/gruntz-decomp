@@ -138,42 +138,42 @@ type records behind one function:               descending key
 ## What decides the address
 
 The records lie in an arena with everything else the front end keeps of a
-declaration (`0x104c6500`: next free byte, limit). It is one reservation at a
-64 KB boundary and grows in place (`0x1041d738`), so `key` is the number of
-bytes taken before the record, modulo 16 KB. Behind the image of a precompiled
-header the front end goes on in a second reservation, and counts from its
-start. The heap of the operating system, the environment and the output's path
-have no part in it.
+declaration (`0x104c6500`: next free byte, limit, base). Nothing is ever given back,
+and a record takes the next free bytes, so **the address is the sum of what was
+declared in front**. The arena is one reservation at a 64 KB boundary and grows in
+place (`0x1041d738`). Behind the image of a precompiled header the front end goes on
+in a second reservation and counts from its start: only what the unit itself reads
+in front of a class matters. The heap of the operating system, the environment and
+the output's path have no part in it.
 
-Bytes a declaration in front of the class takes, measured on the address of a
-class behind it:
+A copy of `c1xx.dll` whose limit is always 0 calls its growth routine for every
+allocation. A hook there writes down each one with its caller, the file and the
+line, and the object stays the plain compiler's. What a declaration takes:
 
-| in front | bytes |
+| declaration | bytes of the arena |
 | :-- | --: |
 | a comment, blank lines, the use of a macro, a second `#include` of a guarded header | 0 |
-| `#define M` | 16 |
-| `typedef int T;`, `extern int x;`, `void f(int);` | 52 |
-| `class C;` | 116 |
-| `enum E { A };` | 200 |
-| `struct S { };` | 340 |
-| each data member | 56 |
-| each name beyond three letters | its length, in steps of four |
-| a file that is opened | the same for its path as cl was told it, and a record |
+| a name that the unit or its precompiled header has not used before | its length and 1, in steps of four; once |
+| `#define M` | 8 |
+| `typedef int T;`, `extern int x;`, `void f(int);` | 48 |
+| `class C;` | 40 and 72; the 40 are the record |
+| each member of a class | 48, and 4 in the list of the members |
+| **each parameter that is given a name**, also in a declaration | 48; without a name 0 |
+| a class with two bases and two constructors, an inline type and an inline archive function: a small logic class | 1,468 |
+| `enum { A, B, C };` with new names | about 300 |
+| a file that is opened | its path as cl was told it, and 20; each folder in which it was looked for in vain the same |
 
-Two things follow.
+Ten pools of small nodes take their blocks out of the same arena
+(`0x1041ee29`; the largest users are `0x104c0ac8` with 20 bytes for each declared
+name and `0x104c0560` with 16 for each new text). **A block reaches from the next
+free byte to the end of the page of 4 KB behind**, 4,097 to 8,192 bytes, so the
+next record stands at the start of a page. Two things follow.
 
 - **The length of a name counts**, unlike in
   [the number of names in front](names-in-front.md).
-- **The effect is not a shift.** Two pools of small nodes (`0x104c0560`,
-  `0x104c06e8`) take their blocks out of the same arena, each up to the end of
-  a page of 4 KB (`0x1041ee58`). A few bytes more in front make a pool take its
-  block earlier or later, and a class behind it moves by thousands. Eight
-  letters more in one path moved the classes of `gruntzmgr` by amounts from
-  -9,952 to +15,760 bytes.
-
-So a header, a macro or a path that no class depends on can exchange the
-records of two classes, and a unit with many classes has practically another
-order after each edit in front of them.
+- **The effect is not a shift.** A few bytes more in front make a pool take its
+  block earlier or later, and a class behind it moves by thousands. And behind
+  the next block a difference in front is gone, but for whole pages.
 
 ## The symbols an object mentions
 
@@ -221,44 +221,42 @@ The order of retail's functions is evidence about its source, and the
 `order` rows of [the exact link](../tooling/exact-link.md) that name a function
 are work for it.
 
-The order of its type records is not. Four units have a group of them out of
-retail's order. In `battlezdlg` it is three records of MFC's, and half of 40
-lengths of the path to the compiler's headers put them right, though not the
-path its setup gives. In the other three no setting of the compile brings the
-group back. Type records in the longest run that is in retail's order:
+The order of its type records tells the size of the declarations between two
+classes. Four units have a group of them: `serialobjectfactory` with 65 classes,
+`gruntzmgr` with 11, `gruntzstatusbar` and `actionarea`.
 
-| unit | records | `G:` | `C:\Proj` | 48 lengths of the project's path: mean, best | any order at random: mean |
-| :-- | --: | --: | --: | :-- | --: |
-| `serialobjectfactory` | 65 | 18 | 14 | 14.8, 19 | 13.2 |
-| `gruntzstatusbar` | 2 and 6 | 5 | 6 | 5.2, 6 | 4.7 |
-| `gruntzmgr` | 7 | 3 | 4 | 3.3, 5 | 3.4 |
+- **The address can be counted, so the order can be read backwards.** Retail and
+  the six other builds of the game have the 65 classes in seven quite different
+  orders. One set of class sizes explains all of them: with the order of the
+  headers that the function order proves, the sizes of ours changed where the
+  orders ask for it, and 8 to 10 blocks of the pools in each build, 14 of 13,237
+  pairs stand the wrong way round. The blocks were placed freely, but where they
+  have to end at a page the arithmetic came out right. The same search on shuffled
+  orders needs some 40 blocks for each build.
+- **What it resolves.** A size is known to about 50 bytes, one or two members.
+  It says that something is missing or too much between two classes, not what.
+- **Classes that are neighbours in every build were declared side by side.**
+  `CSBI_StatzTabArrow`, `CSBI_WellGoo`, `CSBI_GruntMachine` and
+  `CSBI_WarlordHead` are, in the order of the pointers in `CGruntzStatusBar`, so
+  `GruntzStatusBar.h` names them so.
+- **A class declared earlier than it is defined shows, too.** `CGruntPuddle`
+  stands where its definition would put it, so no header of the unit names it
+  before; `CWarlord` does not, so one does.
 
-`C:\Proj\Gruntz\GruntzMgr.cpp` is the path retail's own strings give, with
-`c:\proj\incs` for the headers of the libraries. With these paths and the
-compiler's headers under `C:\Program Files\DevStudio\VC`, where its setup
-puts them, the units have 18, 5 and 3. No uniform shift of the addresses gives
-a whole group either, in steps of four through all 16 KB. This is what chance
-gives, or a little more where our headers stand in the original order for a
-stretch. The original path decides the order only together with the original
-text of every header in front of the classes, the length of each member's name
-included.
-
-So the `order` rows of the exact link that name a type record stay, their
-number changes by a few with any edit of a header, and a change that loses
-some of them is not worse for it. They go when the declarations are the
-original's.
-
-A hint is left where two classes are first declared side by side
-(`class A; class B;`). Their keys are neighbours unless a pool's block or the
-16 KB border falls between them. `CSBI_WellGoo` and `CSBI_GruntMachine`, which
-`StatusBarMgr.h` declares so, are neighbours in retail as well.
-`CSBI_StatzTabArrow` and `CSBI_WarlordHead` have two of the group's other four
-between them, so the original probably did not declare these two in one place.
+To have retail's whole order the bytes in front of every class have to be right to
+some hundred, and the pools' blocks have to fall behind the same classes.
+They depend on everything that the unit read in front, 1.2 MB in
+`serialobjectfactory`. Of 16,384 distances in front of our text the best has 21 of 63
+classes in one run of retail's order, and 27 once the sizes are corrected; 13 or 14
+is the usual number. So an `order` row that
+names a type record goes only with the original text, and the number of such rows
+changes by ten with any edit of a header. A change that loses some is not
+worse for it.
 
 ## Limits
 
-- The bytes of a declaration are measurements, not a model. To know a key, run
-  the compiler.
+- To know a key, run the compiler. The logger is `notes/c1xx-trace` in the archive
+  of evidence, with the searches that read the seven builds.
 - Order across two functions is not judged by keys: each group stands behind
   the function that needed it.
 - `.bss` has [its own rule](data-layout.md), by name.

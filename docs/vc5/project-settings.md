@@ -224,15 +224,7 @@ both, and not `/Ox`, which holds neither.
   Its order shows where retail keeps functions of several of its headers behind one
   unit: `CSprite`'s class, then `MotionMgr.h`, then `UserLogic.h` (`grunt`; the last two
   also `serialobjectfactory`).
-  Which MFC headers it held beyond `<afxwin.h>` is not shown. `<afxext.h>` stands in
-  the surviving `stdafx.h` of ButeMgr, dibmgr, RegMgr and of Shogo's and Blood
-  II's servers, and nothing in retail contradicts it here. No set of MFC headers
-  explains the function order of `battlezdlg`, `chatmgr` or `gruntzmgr`: what
-  MFC reads behind `<afxwin.h>` moves neither the bodies of `CPen`, `CRgn` and `CWnd` in
-  the header's stream nor those of the unit in its own. The guard bytes want more
-  static members in front than ours have
-  ([the counter](data-layout.md#which-name-is-hashed)), and no such set gives their
-  number either.
+  Its first lines are the next section's.
 - **`/YX`** for DinMgr2, Dsndmgr, DDrawMgr, NetMgr and the world framework: the inline
   members of each unit's own header classes stand behind its functions, in the
   order of the classes. In DinMgr2 it cannot have been a shared header:
@@ -248,6 +240,30 @@ both, and not `/Ox`, which holds neither.
 - **RezMgr, RegMgr, lith, the application framework, the shade units, zTools,
   CryptMgr, dibmgr, SmackMgr, the faders**: no class of theirs is a witness. The
   wizard's `/YX` is likely, and the build does not claim it.
+
+### What the preludes read
+
+| project | prelude | grade | evidence |
+| :-- | :-- | :-- | :-- |
+| Gruntz | `VC_EXTRALEAN`; `<afxwin.h>`, `<afxext.h>`, `<afxdisp.h>`, `<afxcmn.h>`, then `<afxtempl.h>` and the headers of the framework and of the game | I | the surviving `StdAfx.h` of Shogo's and Blood II's servers and of ModelEdit (`lithtech-845119c/Shogo/ShogoServ`, `Blood2/Blood2Serv`, `tools/ModelEdit`) read the four, in this order. The bodies of the second and third put `CSprite::SetAni` behind the last function of `Grunt.cpp`, where retail has it. `<afxtempl.h>` is in none of them; the game's headers need it |
+| dibmgr, RegMgr, RezMgr | `<afxwin.h>`, `<afxext.h>` | I | the library's own surviving file, word for word |
+| ButeMgr | `<afxwin.h>`, `<afxext.h>`, `<afxcmn.h>` | I | the same |
+| lith, CryptMgr | no MFC | I | their surviving sources read no `stdafx.h` |
+| Wap, Wwd, ShadeBlit, ShadeTable, FaderMgr, Menu, SmackMgr, Logic | `<afxwin.h>`, `<afxext.h>`, `<afxtempl.h>` | I | the pattern of the surviving ones, and their headers do not compile without the templates |
+| DDrawMgr, DinMgr2, Dsndmgr, Font, MidiMgr, Motion, NetMgr, the application framework, zTools | `<afxwin.h>`, `<afxext.h>` | I | the pattern of the surviving ones |
+
+- None of the surviving libraries defines `VC_EXTRALEAN`, and every program does.
+- A prelude decides the [names in front](names-in-front.md) of every function of its
+  project. Behind the pattern `CDirectDrawSurface::ShadeRect` and `DecodeBmp`,
+  two converters of `CDDrawShadeBlit` and `CWorldMgr::CanLandOnPlatform` are exact,
+  which they were behind no prelude before.
+- `<afxole.h>`, `<afxdb.h>`, `<afxdao.h>` and `<afxsock.h>` in the game's prelude are not
+  refuted, only unsupported: retail imports no `WSOCK32.dll`, and the first three
+  take inline bodies of `play` further out of retail's order.
+- The bodies in front of the unit's own functions are too short by 25 to 34 KB in
+  the units that read `GruntzMgr.h` (`CRgn` against `~CState` in `gruntzmgr`,
+  `CPlane::GetValue` in `play`, `SetAni` against `PlaySelectionVoice` in `grunt`):
+  inline members of the managers' headers that retail does not use.
 
 ## Open
 
