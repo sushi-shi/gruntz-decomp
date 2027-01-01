@@ -1081,6 +1081,7 @@ void CGruntMgr::ClearPlayerDefender(i32 playerIndex, i32 unitIndex) {
     g_gameReg->GetCommandMgr()->EndGuard(playerIndex, unitIndex);
 }
 
+// @early-stop
 RVA(0x0006dae0, 0x4f9)
 i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     i32 hitPlayerIndex;
@@ -1239,6 +1240,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         }                                                                                          \
     }
 
+// @early-stop
 RVA(0x0006e120, 0x552)
 i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     Coord destination;
@@ -1825,7 +1827,6 @@ CDirection __stdcall FindDetourStep(
     return None;
 }
 
-// @early-stop
 RVA(0x00075af0, 0x111)
 CGrunt* CGruntMgr::FindGruntAtPoint(
     i32 worldX,
@@ -1943,6 +1944,7 @@ CGrunt* CGruntMgr::FindGruntInArea(
     return NULL;
 }
 
+// @early-stop
 RVA(0x00075e90, 0x1400)
 i32 CGruntMgr::GruntUsingItem(
     i32 playerIndex,
@@ -2444,6 +2446,7 @@ i32 CGruntMgr::GruntUsingItem(
     return 0;
 }
 
+// @early-stop
 RVA(0x00077df0, 0x13d)
 CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
     CGrunt* best = NULL;
@@ -2488,6 +2491,7 @@ CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
+// @early-stop
 RVA(0x00077f80, 0xab)
 CGrunt* CGruntMgr::GetClosestFriendlyGrunt(CGrunt* g) {
     i32 tx = g->m_lastTilePx.m_x >> TILE_SHIFT_PX;
@@ -3013,6 +3017,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
     return true;
 }
 
+// @early-stop
 RVA(0x00079520, 0x2e3)
 b32 CGruntMgr::OnAction(
     i32 targetX,

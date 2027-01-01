@@ -130,3 +130,78 @@ ours. It is not `CUserLogic::GetSpriteObject`: with the same guard in that
 accessor `CGruntMgr::Save`, `CGrunt::Idle`, `CGrunt::MovingToy`,
 `CCompConAI::TrackAssignedEnemy`, `CExitTrigger::Archive` and
 `CGruntVoice::Play` are no longer exact.
+
+## What still differs, and what was tried
+
+Costs and budgets are those of `gruntz walls inline-trace`.
+
+- `GruntUsingItem` 0x075e90 (84.46): the share of the budget at the first
+  sites is 44 to 46. Retail expands `GetValue` (48) inside `LookupTile`, calls
+  `SetValue` (51) at the shovel and expands it from the Gauntletz rocks on, so
+  the share is 48 to 50 first and 51 later: about eleven sites fewer, or some
+  240 more body cost. The solver finds no single change that fits.
+- `FindDetourStep` 0x06f2f0 (99.28): the size limit, not the budget. The
+  expansions reach 35013 where the compiler stops at 35000, so one
+  `CellFlagsAt` near the end is called that retail expands. Any one of these
+  fits: `EntrancePx` 2 to 7 cheaper, the two-argument `Coord` constructor 7 to 19
+  cheaper, one default constructed `Coord` fewer, `IsCellPassable` exactly 1
+  cheaper. Comparing `m_entrancePx` itself gives the count and 99.55, but loses
+  the copy that retail makes in front of the comparison. Five bodies of
+  `IsCellPassable` cost 50 to 59, none of them 58.
+- `UseTool` 0x06dae0 (90.39): retail keeps `worldX` in EBP and `cellTileX` in
+  memory, so both world positions have more references than here. With the
+  target tile as `Coord(worldX >> 5, worldY >> 5)` the frame has retail's size
+  at 90.34.
+- `UseToy` 0x06e120 (99.69): one dead half of the target tile's point is
+  stored, four bytes of frame too many. Retail has the tile's row in the home
+  of `worldX`: two scalars, computed in the order the point gives.
+- `OnAction` 0x079520 (99.85): the registers of the four arguments of
+  `OpenActionOptionsMenu`. Nine spellings of the position compile the same or
+  worse.
+- `AddGrunt` 0x06b6d0 (96.16): `m_world` is loaded in front of the arguments of
+  both `CreateSprite` calls. A local for the child group and two forwarding
+  inlines are flat.
+- `BeginLevelFinish` 0x07c3d0 (94.35): one `xor edi,edi` too many in the first
+  arm, where EDI is zero already. The closing assignments in every arm, a
+  reversed guard and the sound without its local do not remove it.
+- `RessurectGruntzInRadius` 0x07be60 (91.97): retail loads `g_gameReg` twice in
+  a row, for the player and for the game mode. A guarded getter on either does
+  not separate them here.
+- `SelectGruntzInRect` 0x078060 (90.24): retail forms the address of the
+  plane's view rectangle and reads the plane again for the second corner. The
+  corner accessors of `CRect`, a conversion through pointers and a guarded
+  plane getter were tried.
+- `UnregisterUnit` 0x079fb0 (99.80): base and index of the row lookup in
+  `ReleaseCellOccupancy` the other way round, twice.
+- `CObjectDropper::CObjectDropper` 0x0c59f0 (99.91) and `CDroppedObject`
+  0x0c68b0 (99.99): the register cursor is one step off behind `SetSortKey`;
+  the temporary of the fall height's conversion has another home.
+- `CPathList::Init` 0x09e740 and `CClosedList::Init` 0x09e860 (91): retail writes
+  both links of a node through the `next` cursor. `PATHNODE* current = node++`
+  gives everything up to the loop and loses inside it (89.74).
+- `CMapMgr::FindPath` 0x09eca0 (98.13): retail takes the y distance of the first
+  estimate in front of the x distance. Operand order, two locals and a shared
+  inline are flat or give the old peak of 98.18. `ExpandNeighbor` 0x09f010
+  (91.95): retail keeps `closed` in a register and `gCost` in memory; the order
+  of the locals only makes it worse.
+- Read but not worked on: `CMapMgr::Init` 0x09ea60, `CGruntzMapMgr::Init`
+  0x0810f0 and `ComputeCellFlags` 0x077790 (the last two differ in the same
+  neighbour loop of `BrickzNeighborMacros.h`, to be looked at as one),
+  `ExplodeBomb` 0x07b440 and `GetClosestFriendlyGrunt` 0x077f80.
+- Not worked on: `OnMouseMove` 0x078a50 beyond its object lookup (three later
+  builds have a second version, six instructions differ), `WireTileSwitchLogic`
+  0x06c130, `UpdateDiagonals` 0x082030 and `FindPathWithEndpointOverrides`
+  0x081e10.
+
+## Useful elsewhere
+
+- `ScreenPos(object)` returns a named point; `return Coord(x, y)` does not
+  compile the same and costs several constructors their match. Constructors
+  that read `m_object->m_screenX` directly and are short by a few registers
+  are worth one try with it.
+- A multiplication `radiusTiles * TILE_SIZE_PX` written in place and a local
+  `radiusTiles << TILE_SHIFT_PX` order the operands of a `lea` differently.
+- Two boxes that are tested against each other are two rectangles, filled left,
+  top, right, bottom.
+- A helper whose header the file does not include is compiled as a call and
+  never shows in `inline-trace`.

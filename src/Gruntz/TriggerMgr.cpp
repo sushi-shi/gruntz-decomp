@@ -891,7 +891,6 @@ CGiantRockLogic* CTriggerMgr::GetGiantRock(i32 tileX, i32 tileY) {
     return NULL;
 }
 
-// @early-stop
 RVA(0x00117f60, 0xa1)
 i32 CTriggerMgr::RevealTileContents(i32 tileX, i32 tileY, i32 playerSlot) {
     CBrickzLogic* elem = FindBrickStackAt(tileX, tileY);

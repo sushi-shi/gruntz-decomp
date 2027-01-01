@@ -196,6 +196,7 @@ void CMapMgr::Term() {
     m_unused = 0;
 }
 
+// @early-stop
 RVA(0x0009eca0, 0x2bd)
 b32 CMapMgr::FindPath(
     i32 startX,
@@ -285,6 +286,7 @@ b32 CMapMgr::FindPath(
     return false;
 }
 
+// @early-stop
 RVA(0x0009f010, 0x2a1)
 b32 CMapMgr::ExpandNeighbor(PATHNODE* node, i32 dx, i32 dy, i32 cost, b32 diagonal) {
     i32 gCost = node->m_gCost + cost;

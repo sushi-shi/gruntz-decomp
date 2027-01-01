@@ -36,6 +36,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 
+// @early-stop
 RVA(0x000810f0, 0xa80)
 i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     m_attrMgr = g_gameReg->m_world;
