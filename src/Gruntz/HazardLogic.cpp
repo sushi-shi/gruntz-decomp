@@ -132,7 +132,8 @@ CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         }
     }
 
-    i32 timePerTile = m_object->GetLogicRecord()->GetSpeed();
+    CLogic* record = m_object->GetLogicRecord();
+    i32 timePerTile = record->GetSpeed();
     if (timePerTile == 0) {
         timePerTile = g_buteMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
     }
@@ -140,7 +141,7 @@ CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         timePerTile += 1000;
     }
     m_lifeTimer.Start(m_object->GetPoints());
-    m_target.Set(snapX, snapY);
+    m_target = Coord(snapX, snapY);
     m_isEnding = false;
     m_fallLatch = false;
     m_speed = 32.0 / static_cast<double>(static_cast<u32>(timePerTile));
@@ -543,7 +544,8 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
 
-    DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(m_object, pixelX, pixelY)
+    i32 pixelX = (ScreenPos(m_object).m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
+    i32 pixelY = (ScreenPos(m_object).m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
     m_orbitCenter.m_x = pixelX;
     double y = pixelY;
     m_orbitCenter.m_y = y;
@@ -553,7 +555,7 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         pixelX -= m_object->GetSmarts() << TILE_SHIFT_PX;
     }
     m_object->SetScreenX(pixelX);
-    m_object->SetScreenY(pixelY);
+    GetOwnObject()->SetScreenY(pixelY);
     double x = pixelX;
     m_position.m_x = x;
     m_position.m_y = y;
@@ -752,7 +754,6 @@ b32 CSpotLight::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     return true;
 }
 
-// @early-stop
 RVA(0x000b23a0, 0x3f8)
 CKitchenSlime::CKitchenSlime(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
@@ -785,13 +786,13 @@ CKitchenSlime::CKitchenSlime(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         CString name;
         name = frameSet->GetName();
         if (name.Compare("LEVEL_KITCHENSLIME_NORTH") == 0) {
-            m_object->SetSmarts(IDX(CARDINAL_NORTH));
+            m_object->m_smarts = IDX(CARDINAL_NORTH);
         } else if (name.Compare("LEVEL_KITCHENSLIME_EAST") == 0) {
-            m_object->SetSmarts(IDX(CARDINAL_EAST));
+            m_object->m_smarts = IDX(CARDINAL_EAST);
         } else if (name.Compare("LEVEL_KITCHENSLIME_SOUTH") == 0) {
-            m_object->SetSmarts(IDX(CARDINAL_SOUTH));
+            m_object->m_smarts = IDX(CARDINAL_SOUTH);
         } else if (name.Compare("LEVEL_KITCHENSLIME_WEST") == 0) {
-            m_object->SetSmarts(IDX(CARDINAL_WEST));
+            m_object->m_smarts = IDX(CARDINAL_WEST);
         }
     }
 
@@ -1024,7 +1025,6 @@ b32 CKitchenSlime::StartNextTile() {
     return true;
 }
 
-// @early-stop
 RVA(0x000b35a0, 0x401)
 CPathHazard::CPathHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
@@ -1033,8 +1033,8 @@ CPathHazard::CPathHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_pos.m_x, m_pos.m_y)
     m_object->SetSortKey(SORTKEY_ACTOR);
 
-    m_waypoints[0].x = m_object->m_screenX;
-    m_waypoints[0].y = m_object->m_screenY;
+    m_waypoints[0].x = ScreenPos(m_object).m_x;
+    m_waypoints[0].y = ScreenPos(m_object).m_y;
     m_waypoints[1].x = (m_object->m_moveRect.left << TILE_SHIFT_PX) + TILE_HALF_PX;
     m_waypoints[1].y = (m_object->m_moveRect.top << TILE_SHIFT_PX) + TILE_HALF_PX;
     m_waypoints[2].x = (m_object->m_moveRect.right << TILE_SHIFT_PX) + TILE_HALF_PX;
