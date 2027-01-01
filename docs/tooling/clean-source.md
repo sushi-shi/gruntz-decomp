@@ -67,7 +67,7 @@ What that line needs from this repository goes along as generated input:
 | `build.json`, `link.libraries` | `config/link_archives.tsv`, `link_order.tsv` | every library in search order; for an archive of our objects, its members in order |
 | `build.json`, `link.time` | the second in retail's PE header | where the linker's and the compiler's clocks stand |
 | `build.json`, `pch` and each unit's `pch` | `config/units.toml` | the precompiled header, and the units that start from it or precompile their own |
-| `build.json`, each unit's `names_in_front` | `config/exact/names-in-front.tsv` | the unit's count; only for a unit with a row, and `names_in_front.py` comes with it |
+| `build.json`, each unit's `names_in_front` | `config/exact/names-in-front.tsv` | for each function with a row the two counts it is told; `names_in_front.py` comes with the first row |
 | `scripts/gruntzbuild/linker.py` | `gruntz.graph.link` | the copy of link.exe bound to the period `qsort`, and the frozen clock |
 | `scripts/gruntzbuild/pch.py` | `gruntz.graph.pch` | the precompiled-header flags |
 

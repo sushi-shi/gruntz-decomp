@@ -194,9 +194,9 @@ not judged.
 
 ## Disk
 
-Do not run `gruntz names-in-front` searches: each leaves gigabytes of compiler
-images under `build/pch` and `build/told`, and the table is generated
-centrally. Keep scratch files under your own worktree's ignored
+Do not write the names-in-front table: it is made centrally. `gruntz
+names-in-front UNIT` only asks, takes some minutes and leaves nothing large.
+Keep scratch files under your own worktree's ignored
 `build/scratch/`, never in a directory shared with other workers (they
 overwrite each other's scripts there); keep them small and delete them when
 done.

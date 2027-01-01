@@ -8,9 +8,9 @@ headers so much higher) than the function has in our unit. The code of a
 function is a digest; only distinct ones are compared with retail. The back end
 compares the low 16 bits of a key: the nine lowest against each other, the rest
 against the keys of other names (docs/vc5/names-in-front.md). So 512 counts in
-a row are a window, and the windows are 128.
+a row are a window, and 22 further windows stand for the other 127.
 
-    1  each kind of count alone: 120 counts of our window, and one of every other.
+    1  each kind of count alone: 120 counts of our window, and one of the others.
        A function that none of them changes is done: the counts are not its
        problem.
     2  every count of our window, for a kind that changes it there
@@ -42,7 +42,7 @@ Point = tuple[int, int, int]
 NAMES, MADE, HEADERS = range(3)
 OURS: Point = (0, 0, 0)
 #: One count of every window but ours.
-FAR = [PERIOD * number for number in range(1, WINDOWS)]
+FAR = [PERIOD * number for number in WINDOWS]
 #: The most points of one part of step 3 for one function.
 PRODUCTS = 400
 #: Seconds between two lines about one round.
@@ -192,12 +192,19 @@ class Function:
     def without(self) -> float:
         return self.scores[self.points[OURS]]
 
+    def _tellable(self) -> dict[Point, str]:
+        return {point: digest for point, digest in self.points.items() if not point[HEADERS]}
+
+    def changes(self) -> bool:
+        """Whether any count gives other code than ours."""
+        return len(set(self._tellable().values())) > 1
+
     def best(self) -> tuple[float, Point]:
         """The best score, and the point nearest to ours that gives it."""
-        most = max(self.scores.values())
-        return most, min((point for point, digest in self.points.items()
-                          if self.scores[digest] >= most - table.EPS),
-                         key=lambda point: (sum(map(abs, point)), point))
+        scores = {point: self.scores[digest] for point, digest in self._tellable().items()}
+        most = max(scores.values())
+        return most, min((point for point, score in scores.items() if score >= most - table.EPS),
+                         key=lambda point: (sum(point), point))
 
 
 def row(rva: int, unit: str, name: str, function: Function) -> table.Row | None:

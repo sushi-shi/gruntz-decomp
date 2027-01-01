@@ -118,7 +118,7 @@ gruntz match play --try src/Gruntz/Play.cpp=/tmp/Play.cpp,include/Gruntz/Foo.h=/
 ```
 
 `--try` compiles the unit into a scratch object, with its flags, precompiled
-header and [told count](names-in-front.md), and prints the scores beside the
+header and [told counts](names-in-front.md), and prints the scores beside the
 tree's last ones. `PLACE=FILE` puts FILE in the place of a file of the tree
 below `include/` or `src/`; a comma joins several files into one trial. cl
 searches the replaced headers first, and a header of the precompiled header
@@ -264,9 +264,8 @@ pch    = "gruntz"                   # compiled with /Yu from the project's image
 
 A unit with `pch` starts from its project's precompiled header, as the
 original project did. One `pch` edge makes the image
-(`build/pch/<project>.<profile>[.<count>].pch`: cl refuses an image made with
-other options, and a unit that is [told a count](names-in-front.md) needs an
-image whose names carry it), and every unit of the project depends on it. The
+(`build/pch/<project>.<profile>.pch`: cl refuses an image made with other
+options), and every unit of the project depends on it. The
 image is compiler state: with it cl writes the inline bodies of the header's
 classes behind the unit's own functions
 ([the mechanism](../vc5/patterns/precompiled-header-inlines-are-emitted-last.md)),

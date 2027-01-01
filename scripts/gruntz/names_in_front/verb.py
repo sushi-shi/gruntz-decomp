@@ -76,7 +76,7 @@ def said(name: str, function: search.Function, row: table.Row | None) -> str:
     now = function.without()
     if row:
         return f"{now:.2f}, 100 with {told_as(row.count)}: {name}"
-    if len(function.scores) == 1:
+    if not function.changes():
         return f"{now:.2f} with every count: {name}"
     best, point = function.best()
     return (f"{now:.2f}, never exact, at most {best:.2f}"
@@ -87,7 +87,7 @@ def said(name: str, function: search.Function, row: table.Row | None) -> str:
 def line(functions: dict[str, search.Function], rows: list[table.Row]) -> str:
     """One line for one unit."""
     turned = [row.function for row in rows]
-    move = [name for name, f in functions.items() if name not in turned and len(f.scores) > 1]
+    move = [name for name, f in functions.items() if name not in turned and f.changes()]
     return (f"{len(functions)} function(s) below 100, {len(turned)} exact with a count, "
             f"{len(move)} change and are never exact"
             + (": " + " ".join(turned) if turned else ""))
@@ -286,14 +286,14 @@ def regained(function: search.Function | None, score: float) -> tuple[str, str]:
     if function is None or function.without() >= score - ROUNDED:
         return "back", "back without a count"
     nearest = [point for point, digest in function.points.items()
-               if function.scores[digest] >= score - ROUNDED]
+               if not point[search.HEADERS] and function.scores[digest] >= score - ROUNDED]
     if nearest:
         point = function.settled() if score >= table.EXACT - ROUNDED else None
         point = point or min(nearest, key=lambda p: (sum(p), p))
         return "told", f"{score:.2f} again with {told_as(function.told(point))}"
     best, point = function.best()
     return "no", (f"lost {score:.2f}, {function.without():.2f} now, "
-                  + ("the same with every count" if len(function.scores) == 1 else
+                  + ("the same with every count" if not function.changes() else
                      f"at most {best:.2f} with a count"))
 
 

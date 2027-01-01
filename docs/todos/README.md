@@ -63,3 +63,9 @@ retail; a row below 100 says which object the source lacks. Equal functions
 are not listed (`--all` shows them). The gate admits a function at MAX 100 only
 through `config/cleanliness/eh-data-exceptions.tsv`. `gruntz walls eh <rva>` shows a row in
 full.
+
+## The counts of names
+
+`names-in-front-findings.md` is generated (`gruntz names-in-front --findings`): every
+function below 100, by what the [counts of names](../tooling/names-in-front.md)
+do to it, and which rows of the two lists above come back to their score.

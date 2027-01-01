@@ -30,8 +30,8 @@
                                      config/branches.toml (status, export,
                                      merge)
     gruntz configure                 re-emit build/build.ninja
-    gruntz names-in-front [--write]  how many names more the compiler counts
-                                     in front of a unit (config/exact/)
+    gruntz names-in-front [--write]  the counts of names the compiler is told
+                                     for a function (config/exact/)
     gruntz exact marks [--write]     what the exact link (`gruntz link --exact`)
                                      is told in copies of the objects
     gruntz sema <sub>                read-only investigation views (disasm,

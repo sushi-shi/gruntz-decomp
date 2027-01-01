@@ -128,6 +128,7 @@ worktree when a live lane owns the file; the list is then unchanged (exit 1).
 
 `gruntz worktree list` counts for each tree the bytes that only it holds and
 prints what is free. `new` refuses to start below 1 GB. Two things grow beside
-the trees: the store (bounded), and the compiler images of `gruntz
-names-in-front` under `build/pch` and `build/told` of the tree that ran it,
-which the list names above 200 MB and `gruntz worktree clean` deletes.
+the trees: the store (bounded), and copies of the compiler and scratch of
+trials under `build/told`, `build/c2-shim/told`, `build/try` and
+`build/pch/auto`, which the list names above 200 MB and `gruntz worktree
+clean` deletes.

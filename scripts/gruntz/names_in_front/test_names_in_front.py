@@ -96,8 +96,8 @@ class Searching(unittest.TestCase):
                 if names >= 5000 else "d" if 100 <= names % 512 < 200 else "a"
         function = tried(code, exact="b")
         row = search.row(1, "unit", "f", function)
-        self.assertEqual(row.count, Count(40000 + 10 * 512 + (100 + 199) // 2, 0))
-        self.assertEqual(row.names_fit, (45220, 45319))
+        self.assertEqual(row.count, Count(40000 + 16 * 512 + (100 + 199) // 2, 0))
+        self.assertEqual(row.names_fit, (48292, 48391))
 
     def test_a_function_exact_with_one_count_pins_the_other_that_moves_it_too(self):
         def code(names, made):

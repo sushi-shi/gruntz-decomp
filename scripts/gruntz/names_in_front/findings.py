@@ -51,7 +51,7 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
             now, row = f"{function.without():.2f}", told.get((unit, name))
             if row:
                 classes["exact"].append([unit, f"`{name}`", now, verb.told_as(row.count)])
-            elif len(function.scores) > 1:
+            elif function.changes():
                 best, point = function.best()
                 classes["change"].append([unit, f"`{name}`", now, f"{best:.2f}",
                                           verb.told_as(function.told(point)) if any(point) else "as it is"])

@@ -167,6 +167,10 @@ workers own other units and may be editing them right now.
 - An unedited function in another unit that moves after your header edit is a
   state drop: record it, do not chase it. A current score below a held MAX
   with unchanged statements is for the names-in-front table, not for you.
+- A function with a row in that table is right as far as its code can say: leave
+  its source alone. For any other function below 100,
+  [the findings](../todos/names-in-front-findings.md) say whether a count
+  changes it, and `gruntz names-in-front UNIT` asks again after your edit.
 - Keep a 100% match even when its source breaks a project rule; write the
   function, the rule and the deviation into your proposals file for
   `docs/todos/rule-exceptions.tsv`.
