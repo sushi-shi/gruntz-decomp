@@ -3414,7 +3414,6 @@ b32 CPlay::DrawCursor(CVirtPage* page) {
     return true;
 }
 
-// @early-stop
 RVA(0x000d0db0, 0x347)
 b32 CPlay::UpdateDrag(i32 keyFlags, i32 x, i32 y) {
     if (m_waitingForStart != false) {
@@ -3433,77 +3432,75 @@ b32 CPlay::UpdateDrag(i32 keyFlags, i32 x, i32 y) {
             return true;
         }
         m_statusBar->SetSpritePos(m_statusBarDragOffsetX + x, m_statusBarDragOffsetY + y);
-        if (m_cursorSnapSprite == NULL) {
-            return true;
-        }
-        m_cursorSnapSprite->Hide();
-        return true;
-    }
-
-    if (m_levelOverlayOpen != false) {
-        return m_statusBar->OnMouseMove(keyFlags, x, y);
-    }
-
-    LevelCoordRect viewport = m_world->GetLevel()->GetViewportRect();
-    if (x >= viewport.left && x <= viewport.right && y >= viewport.top && y <= viewport.bottom) {
-        if (m_cursorOverStatusBar != false) {
-            m_statusBar->UnhighlightAllMenuItems(TAB_ALL);
-        }
-        m_cursorOverStatusBar = false;
-        if (m_selectionDragActive != false) {
-            i32 anchorX = m_selectionAnchorX;
-            i32 cursorX = m_cursorX;
-            m_selectionRect.left = min(cursorX, anchorX);
-            m_selectionRect.right = max(cursorX, anchorX);
-            i32 anchorY = m_selectionAnchorY;
-            i32 cursorY = m_cursorY;
-            m_selectionRect.top = min(cursorY, anchorY);
-            m_selectionRect.bottom = max(cursorY, anchorY);
-            if (m_cursorSnapSprite == NULL) {
-                return true;
-            }
+        if (m_cursorSnapSprite != NULL) {
             m_cursorSnapSprite->Hide();
-            return true;
+        }
+    } else {
+        if (m_levelOverlayOpen != false) {
+            return m_statusBar->OnMouseMove(keyFlags, x, y);
         }
 
-        if (!m_chatBox->HitTest(x, y) && m_mgr->IsPaused() == false && m_waitingForStart == false
-            && m_gruntPlacementActive == false && m_pickupPlacementActive == false) {
-            if (m_cursorId != IDX(CURSOR_POINTER)) {
+        LevelCoordRect viewport = m_world->GetLevel()->GetViewportRect();
+        if (x >= viewport.left && x <= viewport.right && y >= viewport.top
+            && y <= viewport.bottom) {
+            if (m_cursorOverStatusBar != false) {
+                m_statusBar->UnhighlightAllMenuItems(TAB_ALL);
+            }
+            m_cursorOverStatusBar = false;
+            if (m_selectionDragActive != false) {
+                i32 anchorX = m_selectionAnchorX;
+                i32 cursorX = m_cursorX;
+                m_selectionRect.left = min(cursorX, anchorX);
+                m_selectionRect.right = max(cursorX, anchorX);
+                i32 anchorY = m_selectionAnchorY;
+                i32 cursorY = m_cursorY;
+                m_selectionRect.top = min(cursorY, anchorY);
+                m_selectionRect.bottom = max(cursorY, anchorY);
                 if (m_cursorSnapSprite != NULL) {
                     m_cursorSnapSprite->Hide();
                 }
             } else {
-                if (m_cursorSnapSprite != NULL) {
-                    m_cursorSnapSprite->Show();
+                if (m_chatBox->HitTest(x, y) || m_mgr->IsPaused() != false
+                    || m_waitingForStart != false || m_gruntPlacementActive != false
+                    || m_pickupPlacementActive != false) {
+                    if (m_cursorSnapSprite != NULL) {
+                        m_cursorSnapSprite->Hide();
+                    }
+                    return true;
                 }
+                if (m_cursorId != IDX(CURSOR_POINTER)) {
+                    if (m_cursorSnapSprite != NULL) {
+                        m_cursorSnapSprite->Hide();
+                    }
+                } else {
+                    if (m_cursorSnapSprite != NULL) {
+                        m_cursorSnapSprite->Show();
+                    }
+                }
+                CPoint point = m_world->GetLevel()->ViewportToWorld(CPoint(x, y));
+                m_mgr->GetGruntMgr()->OnMouseMove(point.x, point.y);
             }
-            CPoint point = m_world->GetLevel()->ViewportToWorld(CPoint(x, y));
-            m_mgr->GetGruntMgr()->OnMouseMove(point.x, point.y);
+        } else {
+            if (m_cursorSnapSprite != NULL) {
+                m_cursorSnapSprite->Hide();
+            }
+            m_cursorOverStatusBar = true;
+            m_statusBar->OnMouseMove(keyFlags, x, y);
+            if (m_selectionDragActive != false) {
+                m_selectionRect.left = max(m_cursorX, viewport.left);
+                m_selectionRect.left = min(m_selectionRect.left, m_selectionAnchorX);
+                m_selectionRect.right = min(m_cursorX, viewport.right);
+                m_selectionRect.right = max(m_selectionRect.right, m_selectionAnchorX);
+                m_selectionRect.top = max(m_cursorY, viewport.top);
+                m_selectionRect.top = min(m_selectionRect.top, m_selectionAnchorY);
+                m_selectionRect.bottom = min(m_cursorY, viewport.bottom);
+                m_selectionRect.bottom = max(m_selectionRect.bottom, m_selectionAnchorY);
+            }
+            if (m_cursorTargetValid != false && m_mgr->GetGruntMgr()->IsTargeting() == false) {
+                ResetCursor();
+            }
             return true;
         }
-        if (m_cursorSnapSprite != NULL) {
-            m_cursorSnapSprite->Hide();
-        }
-        return true;
-    }
-
-    if (m_cursorSnapSprite != NULL) {
-        m_cursorSnapSprite->Hide();
-    }
-    m_cursorOverStatusBar = true;
-    m_statusBar->OnMouseMove(keyFlags, x, y);
-    if (m_selectionDragActive != false) {
-        m_selectionRect.left = max(m_cursorX, viewport.left);
-        m_selectionRect.left = min(m_selectionRect.left, m_selectionAnchorX);
-        m_selectionRect.right = min(m_cursorX, viewport.right);
-        m_selectionRect.right = max(m_selectionRect.right, m_selectionAnchorX);
-        m_selectionRect.top = max(m_cursorY, viewport.top);
-        m_selectionRect.top = min(m_selectionRect.top, m_selectionAnchorY);
-        m_selectionRect.bottom = min(m_cursorY, viewport.bottom);
-        m_selectionRect.bottom = max(m_selectionRect.bottom, m_selectionAnchorY);
-    }
-    if (m_cursorTargetValid != false && m_mgr->GetGruntMgr()->IsTargeting() == false) {
-        ResetCursor();
     }
     return true;
 }
