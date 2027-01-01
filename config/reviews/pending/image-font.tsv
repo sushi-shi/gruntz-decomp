@@ -3,6 +3,12 @@ globals	0x0021aeb0	ok	renamed to bf_P, the name of the surviving file and of NOL
 globals	0x0021aef8	ok	renamed to bf_S, the name of the surviving file and of NOLF's CryptMgr.lib
 globals	0x0021bef8	ok	renamed to bf_P_Orig, the name of the surviving file and of NOLF's CryptMgr.lib
 globals	0x0021bf40	ok	renamed to bf_S_Orig, the name of the surviving file and of NOLF's CryptMgr.lib
+globals	0x00283ef0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
+globals	0x002842f0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
+globals	0x002846f0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
+globals	0x00284af0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
+globals	0x00284ef0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
+globals	0x002852f0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
 names	file:Blowfish.h	proven	lineage src-libs-cryptmgr-blowfish-h: the surviving header, word for word
 names	function:Blowfish_decipher	proven	surviving blowfish.cpp and the symbols of NOLF's and AVP2's CryptMgr.lib (?Blowfish_encipher@@YAXPAK0@Z)
 names	function:Blowfish_encipher	proven	surviving blowfish.cpp and the symbols of NOLF's and AVP2's CryptMgr.lib (?Blowfish_encipher@@YAXPAK0@Z)
@@ -57,6 +63,44 @@ names	method:FecEntry::PayloadLength	todo	deleted: our own accessors; the plain 
 names	method:FecEntry::Scramble	todo	deleted: our own accessors; the plain members compile to the same bytes or better ones
 names	struct:FecArchiveHeader	keep	the two records of the file
 names	struct:FecEntry	keep	the two records of the file
+names	file:FileImage.h	todo	deleted: it declared two of the six palettes, which only FileImage.cpp used
+names	global:g_grayRamp	rename:s_palette	applied: a static of its one function
+names	global:g_paletteRampBuf	rename:s_palette	applied: a static of its one function
+names	file:FileImageParse.h	keep	the one macro that CImage.cpp and DDrawSurfacePair.cpp share
+names	macro:BEGIN_FILE_IMAGE_PARSE	keep	file type to image format, then the bytes; the same text in three functions, and the local it declares shows in all of them
+names	file:FileImageRecords.h	keep	the BMP and PCX records of the surface loaders
+names	field:Bmp256Info::m_bmiColors	rename:colors	the surviving twin DIB_BMI256 of dib.h has hdr and colors; DIRPAL.cpp uses it (proposals)
+names	field:Bmp256Info::m_bmiHeader	rename:hdr	the surviving twin DIB_BMI256 of dib.h has hdr and colors; goes with colors (proposals)
+names	field:BmpFileHeaderStamp::m_bytes	todo	deleted: the plain BITMAPFILEHEADER with strcpy on bfType, as the surviving CDib::Save8 writes it, gives the same bytes
+names	field:BmpFileHeaderStamp::m_hdr	todo	deleted: the plain BITMAPFILEHEADER with strcpy on bfType, as the surviving CDib::Save8 writes it, gives the same bytes
+names	field:BmpFileImage::m_fh	keep	a .BMP file of 256 colours from its first byte
+names	field:BmpFileImage::m_info	keep	a .BMP file of 256 colours from its first byte
+names	field:PcxHeader::m_bitsPerPixel	rename:bitsPerPixel	applied: the PCX header of Monolith's dib.h and load_pcx.h (DIB_PCXHDR, REZ_PCXHDR) has the same fields under these names
+names	field:PcxHeader::m_bytesPerLine	rename:bytesPerLine	applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+names	field:PcxHeader::m_encoding	rename:encoding	applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+names	field:PcxHeader::m_filler	rename:filler	applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+names	field:PcxHeader::m_magic	rename:manufacturer	applied: DIB_PCXHDR and REZ_PCXHDR
+names	field:PcxHeader::m_palette	rename:pal16	applied: DIB_PCXHDR and REZ_PCXHDR
+names	field:PcxHeader::m_paletteInfo	rename:paletteInfo	applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+names	field:PcxHeader::m_planes	rename:planes	applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+names	field:PcxHeader::m_reserved	rename:reserved	applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+names	field:PcxHeader::m_version	rename:version	applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+names	field:PcxHeader::m_xDpi	rename:xDPI	applied: DIB_PCXHDR and REZ_PCXHDR
+names	field:PcxHeader::m_xMax	rename:x1	applied: DIB_PCXHDR and REZ_PCXHDR
+names	field:PcxHeader::m_xMin	rename:x0	applied: DIB_PCXHDR and REZ_PCXHDR
+names	field:PcxHeader::m_xScreenSize	rename:xScreenSize	applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+names	field:PcxHeader::m_yDpi	rename:yDPI	applied: DIB_PCXHDR and REZ_PCXHDR
+names	field:PcxHeader::m_yMax	rename:y1	applied: DIB_PCXHDR and REZ_PCXHDR
+names	field:PcxHeader::m_yMin	rename:y0	applied: DIB_PCXHDR and REZ_PCXHDR
+names	field:PcxHeader::m_yScreenSize	rename:yScreenSize	applied: DIB_PCXHDR and REZ_PCXHDR, Monolith's two surviving copies of the record
+names	field:PcxRgb::m_blue	rename:blue	applied: DIB_PCXRGB and REZ_PCXRGB
+names	field:PcxRgb::m_green	rename:green	applied: DIB_PCXRGB and REZ_PCXRGB
+names	field:PcxRgb::m_red	rename:red	applied: DIB_PCXRGB and REZ_PCXRGB
+names	struct:Bmp256Info	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
+names	struct:BmpFileImage	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
+names	struct:PcxHeader	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
+names	struct:PcxRgb	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
+names	union:BmpFileHeaderStamp	todo	deleted: the plain BITMAPFILEHEADER with strcpy on bfType, as the surviving CDib::Save8 writes it, gives the same bytes
 names	file:BitArrayWord.h	todo	delete with its enum once BitSet.h has the surviving header's UB and UPB (proposals)
 names	enumerator:BITARRAY_BIT_MASK	todo	delete: the surviving ztools.h writes n & 31 (proposals)
 names	enumerator:BITARRAY_WORD_BITS	rename:UPB	surviving ztools.h: const int UB = 8*sizeof(unsigned), UPB = 8*sizeof(unsigned *). Cross-file: BitSet.h and src/ZTools use it (proposals)
@@ -79,11 +123,22 @@ names	macro:bf_N@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	union:aword@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	file:CryptMgr.cpp	proven	lineage src-libs-cryptmgr-cryptmgr-cpp; NOLF's debug library names C:\proj\NOLF\lt2\lithshared\cryptmgr\CryptMgr.cpp
 names	file:FecCrypt.cpp	todo	rename FecMgr: CFecMgr fits retail's jump table, and a .FEC file is the movie container (Gruntz.FEC, GruntzLo.FEC), not an encrypted level (proposals)
+names	file:FileImage.cpp	keep	the file formats of CDDSurface: one object of DDrawMgr.lib between DDRAWMGR.CPP and DIRPAL.CPP; no path or string names it
+names	global:s_palBmp@FileImage.cpp	rename:s_palette	applied: a static of its one function
+names	global:s_palPcx@FileImage.cpp	rename:s_palette	applied: a static of its one function
+names	global:s_palPcxData@FileImage.cpp	rename:s_palette	applied: a static of its one function
+names	global:s_palPidData@FileImage.cpp	rename:s_palette	applied: a static of its one function
 names	file:BitArray.cpp	todo	move to src/ZTools: one object of the zTools library, zBitSet's extend, operator+= and realloc; the library's own file name is unknown (proposals)
 names	file:BitArrayStream.cpp	todo	move to src/ZTools: one object of the zTools library, zBitSet's two stream operators; the library's own file name is unknown (proposals)
 names	file:DebugTiming.cpp	todo	move to src/Wap32: the object arrives inside the span of the archive that holds GameWnd and GameApp (config/link_archives.tsv, anon07); the file name is ours (proposals)
 names	function:DebugTrace@DebugTiming.cpp	keep	formats and passes the text to OutputDebugString; no caller in retail, no name in any build, library object without a jump
 constants	unparsed:BlowfishPi.h	keep	the digits of pi of Blowfish's initial tables; they stand in blowfish.cpp now
+constants	unparsed:FileImageParse.h	keep	return 0 of a function that returns b32, and a null test written NULL
+constants	extent:c:@S@Bmp256Info@FI@m_bmiColors	count/size	256 palette entries
+constants	extent:c:@S@PcxHeader@FI@m_filler	count/size	fills the PCX header up to 128 bytes, as in DIB_PCXHDR
+constants	extent:c:@S@PcxHeader@FI@m_palette	count/size	the 16 colours of the PCX header
+constants	extent:c:@U@BmpFileHeaderStamp@FI@m_bytes	count/size	deleted with the union
+constants	preprocessor:FileImageRecords.h	keep	pack(1): file records
 constants	extent:c:@U@aword@FI@m_byte	keep	surviving blowfish.cpp, word for word
 constants	extent:c:Blowfish.cpp@s_bf_P/via:+[1]	keep	surviving blowfish.cpp, word for word
 constants	extent:c:Blowfish.cpp@s_bf_P_Orig/via:+[1]	keep	surviving blowfish.cpp, word for word
@@ -141,6 +196,83 @@ constants	value:c:@S@FecArchiveHeader@FI@m_versionMinor	keep	a new archive: vers
 constants	value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@enc/via:+[1]	arithmetic	terminator
 constants	value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@slash/via:UNARY_OPERATOR	keep	CString::ReverseFind: not found
 constants	value:c:FecCrypt.cpp@S@CFecMgr@F@Lookup#i#@idx	keep	files are counted from 1
+constants	call:c:@S@CFile@F@Write#*1v#i#:argument:2/via:*[0]	count/size	three bytes a pixel
+constants	call:c:@S@CFile@F@Write#*1v#i#:argument:2/via:*[1]	count/size	three bytes a pixel
+constants	extent:c:@g_grayRamp	named	PALETTE_ENTRY_COUNT
+constants	extent:c:@g_paletteRampBuf	named	PALETTE_ENTRY_COUNT
+constants	extent:c:FileImage.cpp@s_palBmp	named	PALETTE_ENTRY_COUNT
+constants	extent:c:FileImage.cpp@s_palPcx	named	PALETTE_ENTRY_COUNT
+constants	extent:c:FileImage.cpp@s_palPcxData	named	PALETTE_ENTRY_COUNT
+constants	extent:c:FileImage.cpp@s_palPidData	named	PALETTE_ENTRY_COUNT
+constants	nodest:FileImage.cpp:CreateFromPcxData(CDirectDrawMgr *, PcxHeader *, i32, i32):arithmetic	arithmetic	only an even width is decoded through a buffer
+constants	nodest:FileImage.cpp:CreateFromPcxData(CDirectDrawMgr *, PcxHeader *, i32, i32):trivial-function-literal	arithmetic	only an even width is decoded through a buffer
+constants	nodest:FileImage.cpp:DecodePcxData(CDirectDrawMgr *, PidHeader *, i32, i32, u32):comparison-or-bound	named	PALETTE_RGB_BYTE_COUNT
+constants	nodest:FileImage.cpp:SaveBmp(const char *, CFileImagePal *, i32):trivial-function-literal	keep	empty path, and the last row
+constants	nodest:FileImage.cpp:SaveRle16(char *, CFileImagePal *, i32):trivial-function-literal	keep	empty path, and the last row
+constants	nodest:FileImage.cpp:SaveTga(const char *, CFileImagePal *, i32):trivial-function-literal	keep	empty path, and the last row
+constants	operand(&):c:FileImage.cpp@S@CDDSurface@F@DecodePcxData#*$@S@CDirectDrawMgr#*$@S@PidHeader#I#I#i#@width	arithmetic	a PID is a multiple of four pixels wide
+constants	operand(&):c:FileImage.cpp@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#@width	arithmetic	a PID is a multiple of four pixels wide
+constants	operand(<):c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@i	named	PALETTE_ENTRY_COUNT
+constants	operand(<):c:FileImage.cpp@S@CDDSurface@F@DecodeBmp#*$@S@CDirectDrawMgr#*$@S@BmpFileImage#i#@i	named	PALETTE_ENTRY_COUNT
+constants	operand(<):c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@i	named	PALETTE_ENTRY_COUNT
+constants	operand(<):c:FileImage.cpp@S@CDDSurface@F@DecodePcxData#*$@S@CDirectDrawMgr#*$@S@PidHeader#I#I#i#@i	named	PALETTE_ENTRY_COUNT
+constants	operand(<):c:FileImage.cpp@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#@i	named	PALETTE_ENTRY_COUNT
+constants	operand(<):c:FileImage.cpp@S@CDDSurface@F@SaveBmp#*1C#*$@S@CFileImagePal#I#@i	named	PALETTE_ENTRY_COUNT
+constants	operand(<=):c:FileImage.cpp@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#@dataSize	named	PALETTE_RGB_BYTE_COUNT
+constants	return:c:@S@CDDSurface@F@CreateFromBmpData#*$@S@CDirectDrawMgr#*$@S@BmpFileImage#I#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@CreateFromBmpFile#*$@S@CDirectDrawMgr#*1C#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@CreateFromPcxFile#*$@S@CDirectDrawMgr#*1C#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@DecodeBmp#*$@S@CDirectDrawMgr#*$@S@BmpFileImage#i#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@DecodeByteRun1Plane#*c#S0_#I#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@DecodePcxData#*$@S@CDirectDrawMgr#*$@S@PidHeader#I#I#i#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@DecodePcxEx#*$@S@CDirectDrawMgr#*C#I#i#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@Load#*$@S@CDirectDrawMgr#*C#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@LoadBmp#*$@S@CDirectDrawMgr#*C#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@LoadPcx#*$@S@CDirectDrawMgr#*C#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@LoadPid#*$@S@CDirectDrawMgr#*C#i#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@SaveBmp#*1C#*$@S@CFileImagePal#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@SaveDispatch#*C#*$@S@CFileImagePal#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@CDDSurface@F@SaveTga#*1C#*$@S@CFileImagePal#I#	keep	boolean, b32 true/false now
+constants	value:c:@S@CDDSurface@F@BlitDirect#*c#$@E@RasterRowOrder#	keep	boolean result, tested with ! now
+constants	value:c:@S@CDDSurface@F@DecodeRun24#*c#	keep	boolean result, tested with ! now
+constants	value:c:@S@CDDSurface@F@DecodeRun8#*c#	keep	boolean result, tested with ! now
+constants	value:c:@S@CDDSurface@F@IsValid#	keep	boolean result, tested with ! now
+constants	value:c:@S@tagBITMAPFILEHEADER@FI@bfOffBits	named	sizeof of the two headers, as CDib::Save8 writes it
+constants	value:c:@S@tagBITMAPFILEHEADER@FI@bfSize/via:+[0]/*[1]	count/size	three bytes a pixel
+constants	value:c:@S@tagBITMAPFILEHEADER@FI@bfSize/via:+[1]	named	sizeof of the two headers, as CDib::Save8 writes it
+constants	value:c:@S@tagBITMAPINFOHEADER@FI@biPlanes	keep	always 1 in a bitmap
+constants	value:c:@S@tagBITMAPINFOHEADER@FI@biSizeImage	keep	may be 0 for BI_RGB
+constants	value:c:@U@RecordBytes>#$@S@PidHeader@FI@m_dwords/via:+=	keep	gone: the words are read one by one, as the surviving CDib::InitPid does
+constants	value:c:FileImage.cpp@S@CDDSurface@F@CreateFromBmpData#*$@S@CDirectDrawMgr#*$@S@BmpFileImage#I#I#@convert	keep	boolean, b32 true/false now
+constants	value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@buf/via:*[1]	count/size	three bytes a pixel, one or three apart
+constants	value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@convert	keep	boolean, b32 true/false now
+constants	value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@height/via:+[1]	arithmetic	last minus first plus one
+constants	value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@p/via:-[1]	named	PALETTE_RGB_BYTE_COUNT
+constants	value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@result	keep	boolean, b32 true/false now
+constants	value:c:FileImage.cpp@S@CDDSurface@F@CreateFromPcxData#*$@S@CDirectDrawMgr#*$@S@PcxHeader#I#I#@width/via:+[1]	arithmetic	last minus first plus one
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodeBmp#*$@S@CDirectDrawMgr#*$@S@BmpFileImage#i#@remap	keep	boolean, b32 true/false now
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun1Plane#*c#S0_#I#I#@dstp/via:+=	count/size	three bytes a pixel, one or three apart
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#@base/via:*[1]	count/size	three bytes a pixel, one or three apart
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#@dstp/via:+=	count/size	three bytes a pixel, one or three apart
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodeByteRun3Planes#*c#S0_#I#I#@dstp/via:+[1]	count/size	three bytes a pixel, one or three apart
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@decoded/via:*[1]	count/size	three bytes a pixel, one or three apart
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@height/via:+[1]	arithmetic	last minus first plus one
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@src/via:-[1]	named	PALETTE_RGB_BYTE_COUNT
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodePcx#*$@S@CDirectDrawMgr#*$@S@PcxHeader#i#@width/via:+[1]	arithmetic	last minus first plus one
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodePcxData#*$@S@CDirectDrawMgr#*$@S@PidHeader#I#I#i#@remap	keep	boolean, b32 true/false now
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodePcxData#*$@S@CDirectDrawMgr#*$@S@PidHeader#I#I#i#@src/via:-[1]	named	PALETTE_RGB_BYTE_COUNT
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#@remap	keep	boolean, b32 true/false now
+constants	value:c:FileImage.cpp@S@CDDSurface@F@DecodePid#*$@S@CDirectDrawMgr#*$@S@PidHeader#i#i#@src/via:-[1]	named	PALETTE_RGB_BYTE_COUNT
+constants	value:c:FileImage.cpp@S@CDDSurface@F@SaveBmp#*1C#*$@S@CFileImagePal#I#@mode	keep	boolean, b32 true/false now
+constants	value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@flag	keep	boolean, b32 true/false now
+constants	value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@line/via:*[0]	count/size	three bytes a pixel, one or three apart
+constants	value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@src/via:+=	arithmetic	the next 16-bit pixel
+constants	value:c:FileImage.cpp@S@CDDSurface@F@SaveTga#*1C#*$@S@CFileImagePal#I#@mode	keep	boolean, b32 true/false now
 constants	call:c:@S@zBitSet@F@realloc#i#:argument:1/via:+[1]	arithmetic	room for bit idx is idx + 1 bits
 constants	nodest:BitArray.cpp:extend(u32):trivial-function-literal	arithmetic	one bit shifted to its place
 constants	return:c:@S@zBitSet@F@realloc#i#	keep	int 1 or 0 as the surviving declaration int realloc(unsigned) has it

@@ -130,12 +130,12 @@ public:
     void Unlock();
 
     i32 SaveFile(char* buf, FileImageFormat type, CFileImagePal* pal, i32 flag);
-    i32 SaveDispatch(char* path, CFileImagePal* pal, i32 flag);
+    b32 SaveDispatch(char* path, CFileImagePal* pal, b32 append);
     void Clear(i32 white);
 
-    i32 SaveBmp(const char* path, CFileImagePal* pal, i32 mode);
-    i32 SaveRle16(char* path, CFileImagePal* pal, i32 flag);
-    i32 SaveTga(const char* path, CFileImagePal* pal, i32 mode);
+    b32 SaveBmp(const char* path, CFileImagePal* pal, b32 append);
+    b32 SaveRle16(char* path, CFileImagePal* pal, b32 append);
+    b32 SaveTga(const char* path, CFileImagePal* pal, b32 append);
 
     i32 Resolve(
         class CDirectDrawMgr* manager,
@@ -145,27 +145,26 @@ public:
         u32 colorKey
     );
 
-    i32 DecodeBmp(class CDirectDrawMgr* manager, BmpFileImage* image, u32 dataSize);
-    i32 DecodePcx(class CDirectDrawMgr* manager, struct PcxHeader* image, u32 dataSize);
-    i32 DecodePid(class CDirectDrawMgr* manager, PidHeader* image, u32 dataSize, u32 colorKey);
-    i32 DecodePcxData(
+    b32 DecodeBmp(class CDirectDrawMgr* manager, void* data, u32 dataSize);
+    b32 DecodePcx(class CDirectDrawMgr* manager, void* data, u32 dataSize);
+    b32 DecodePid(class CDirectDrawMgr* manager, void* data, u32 dataSize, u32 colorKey);
+    b32 DecodePcxData(
         class CDirectDrawMgr* manager,
-        PidHeader* image,
+        void* data,
         i32 dataSize,
         i32 surfaceCaps,
         u32 colorKey
     );
 
-    i32 LoadBmp(class CDirectDrawMgr* manager, char* path);
-    i32 LoadPcx(class CDirectDrawMgr* manager, char* path);
-    i32 LoadPid(class CDirectDrawMgr* manager, char* path, u32 colorKey);
+    b32 LoadBmp(class CDirectDrawMgr* manager, char* path);
+    b32 LoadPcx(class CDirectDrawMgr* manager, char* path);
+    b32 LoadPid(class CDirectDrawMgr* manager, char* path, u32 colorKey);
 
     i32 MakeImageKey(class CDirectDrawMgr* manager, char* sFile, u32 colorKey);
-    i32 DecodePcxEx(class CDirectDrawMgr* manager, char* path, i32 surfaceCaps, u32 colorKey);
+    b32 DecodePcxEx(class CDirectDrawMgr* manager, char* path, i32 surfaceCaps, u32 colorKey);
 
-    i32
-    CreateFromBmpData(CDirectDrawMgr* manager, BmpFileImage* image, i32 dataSize, i32 surfaceCaps);
-    i32 CreateFromPcxData(CDirectDrawMgr* manager, PcxHeader* image, i32 dataSize, i32 surfaceCaps);
+    b32 CreateFromBmpData(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps);
+    b32 CreateFromPcxData(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps);
 
     void FlipVertical();
 
@@ -201,16 +200,16 @@ public:
     i32 StretchBlit(CDDSurface* src, RECT* srcRect, RECT* dstRect, i32 mode, i32 colorkey);
 
     void DecodeThunk(i32 x0, i32 y0, i32 x1, i32 y1, i32 halfWidth, i16 color, RECT clip);
-    i32 CreateFromBmpFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);
-    i32 CreateFromPcxFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);
-    i32 Load(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCaps);
+    b32 CreateFromBmpFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);
+    b32 CreateFromPcxFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);
+    b32 Load(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCaps);
 
     i32 Blit(u8* src, ColorDepth bitcount, PALETTEENTRY* palette, RasterRowOrder rowOrder);
     i32 BlitDirect(u8* src, RasterRowOrder rowOrder);
     i32 DecodeRun8(u8* src);
     i32 DecodeRun24(u8* src);
-    i32 DecodeByteRun1Plane(u8* dst, u8* src, i32 width, i32 height);
-    i32 DecodeByteRun3Planes(u8* dst, u8* src, i32 width, i32 height);
+    b32 DecodeByteRun1Plane(u8* dst, u8* src, i32 width, i32 height);
+    b32 DecodeByteRun3Planes(u8* dst, u8* src, i32 width, i32 height);
     void FillPalette(u32 key);
     i32 ShadeRect(i32 pct, RECT* clip);
 

@@ -1,7 +1,5 @@
 #include <StdAfx.h>
 
-#include <Image/FileImage.h>
-
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DirPal.h>
@@ -16,370 +14,357 @@
 #include <ddraw.h>
 #include <string.h>
 
-DATA(0x00283ef0)
-PALETTEENTRY g_paletteRampBuf[0x100];
-DATA(0x002842f0)
-static PALETTEENTRY s_palBmp[0x100];
-DATA(0x002846f0)
-static PALETTEENTRY s_palPcx[0x100];
-DATA(0x00284af0)
-PALETTEENTRY g_grayRamp[0x100];
-DATA(0x00284ef0)
-static PALETTEENTRY s_palPidData[0x100];
-DATA(0x002852f0)
-static PALETTEENTRY s_palPcxData[0x100];
-
-// @early-stop
 RVA(0x00143cf0, 0x16b)
-i32 CDDSurface::CreateFromBmpData(
+b32 CDDSurface::CreateFromBmpData(
     CDirectDrawMgr* manager,
-    BmpFileImage* image,
+    void* data,
     i32 dataSize,
     i32 surfaceCaps
 ) {
-    u8* pData = static_cast<u8*>(static_cast<void*>(image));
-    u8* pStart = pData;
-    BITMAPINFOHEADER* pBmiHdr =
-        static_cast<BITMAPINFOHEADER*>(static_cast<void*>(pData + sizeof(BITMAPFILEHEADER)));
-
-    ColorDepth sourceBitDepth = static_cast<ColorDepth>(pBmiHdr->biBitCount);
-    i32 width = pBmiHdr->biWidth;
-    i32 height = pBmiHdr->biHeight;
-    if (sourceBitDepth != BPP_PALETTED_8 && sourceBitDepth != BPP_RGB_24) {
-        return 0;
+    BmpFileImage* image = static_cast<BmpFileImage*>(data);
+    ColorDepth sourceDepth = static_cast<ColorDepth>(image->m_info.m_bmiHeader.biBitCount);
+    i32 width = image->m_info.m_bmiHeader.biWidth;
+    i32 height = image->m_info.m_bmiHeader.biHeight;
+    if (sourceDepth != BPP_PALETTED_8 && sourceDepth != BPP_RGB_24) {
+        return false;
     }
 
-    i32 convert = 0;
-    ColorDepth displayBitDepth = manager->m_displayColorDepth;
-    if (displayBitDepth != sourceBitDepth) {
-        convert = 1;
+    b32 convert = false;
+    ColorDepth displayDepth = manager->m_displayColorDepth;
+    if (displayDepth != sourceDepth) {
+        convert = true;
     }
-    if (convert && displayBitDepth == BPP_PALETTED_8 && manager->m_hasPalette == false) {
-        return 0;
-    }
-
-    PALETTEENTRY* pal = NULL;
-    if (convert && sourceBitDepth == BPP_PALETTED_8) {
-        RGBQUAD* sourcePalette = image->m_info.m_bmiColors;
-        COPY_BGRX_PALETTE(g_paletteRampBuf, sourcePalette, i, PALETTE_ENTRY_COUNT)
-        pal = g_paletteRampBuf;
-    } else if (convert && displayBitDepth == BPP_PALETTED_8) {
-        pal = manager->GetActivePalette();
+    if (convert && displayDepth == BPP_PALETTED_8 && !manager->m_hasPalette) {
+        return false;
     }
 
-    if (CDDSurface::BlitSurf(manager, width, height, BPP_UNSET, surfaceCaps) == BPP_UNSET) {
-        return 0;
+    PALETTEENTRY* palette = NULL;
+    if (convert && sourceDepth == BPP_PALETTED_8) {
+        DATA(0x00283ef0)
+        static PALETTEENTRY s_palette[PALETTE_ENTRY_COUNT];
+        RGBQUAD* src = image->m_info.m_bmiColors;
+        COPY_BGRX_PALETTE(s_palette, src, i, PALETTE_ENTRY_COUNT)
+        palette = s_palette;
+    } else if (convert && displayDepth == BPP_PALETTED_8) {
+        palette = manager->GetActivePalette();
     }
 
-    pData = pStart + image->m_fh.bfOffBits;
+    if (!CDDSurface::BlitSurf(manager, width, height, BPP_UNSET, surfaceCaps)) {
+        return false;
+    }
+
+    u8* pixels = static_cast<u8*>(data) + image->m_fh.bfOffBits;
     if (convert) {
-        if (Blit(pData, sourceBitDepth, pal, RASTER_ROWS_BOTTOM_UP) == BPP_UNSET) {
-            return 0;
+        if (!Blit(pixels, sourceDepth, palette, RASTER_ROWS_BOTTOM_UP)) {
+            return false;
         }
     } else {
-        if (BlitDirect(pData, RASTER_ROWS_BOTTOM_UP) == 0) {
-            return 0;
+        if (!BlitDirect(pixels, RASTER_ROWS_BOTTOM_UP)) {
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00143e60, 0x15b)
-i32 CDDSurface::CreateFromBmpFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
+b32 CDDSurface::CreateFromBmpFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
     CFile file;
-    if (!file.Open(path, CFile::modeRead, NULL)) {
-        return 0;
+    if (!file.Open(path, CFile::modeRead)) {
+        return false;
     }
-    u32 len = file.GetLength();
-    if (len == 0) {
-        return 0;
+
+    DWORD size = file.GetLength();
+    if (size == 0) {
+        return false;
     }
-    u8* buf = new u8[len];
-    if (buf == NULL) {
-        return 0;
+
+    u8* data = new u8[size];
+    if (data == NULL) {
+        return false;
     }
-    if (file.Read(buf, len) != len) {
-        delete[] buf;
-        return 0;
+    if (file.Read(data, size) != size) {
+        delete[] data;
+        return false;
     }
-    RecordBytes<BmpFileImage> data;
-    data.m_bytes = buf;
-    i32 result = CreateFromBmpData(manager, data.m_rec, len, surfaceCaps);
-    delete[] buf;
-    return result;
+
+    b32 created = CreateFromBmpData(manager, data, size, surfaceCaps);
+    delete[] data;
+    return created;
 }
 
 RVA(0x00143fc0, 0x142)
-i32 CDDSurface::DecodeBmp(CDirectDrawMgr* manager, BmpFileImage* image, u32 dataSize) {
-    BITMAPINFOHEADER* ih = &image->m_info.m_bmiHeader;
-    i32 width = ih->biWidth;
-    ColorDepth bitcount = static_cast<ColorDepth>(ih->biBitCount);
-    i32 height = ih->biHeight;
-    if (m_apiDesc.dwWidth == width && m_apiDesc.dwHeight == height
-        && (bitcount == BPP_PALETTED_8 || bitcount == BPP_RGB_24)) {
-        i32 remap = 0;
-        ColorDepth palBpp = manager->m_displayColorDepth;
-        if (palBpp != bitcount) {
-            remap = 1;
-        }
-        if (!remap || palBpp != BPP_PALETTED_8 || manager->HasPalette() != 0) {
-            PALETTEENTRY* palette = NULL;
-            if (remap && bitcount == BPP_PALETTED_8) {
-                RGBQUAD* src = image->m_info.m_bmiColors;
-                COPY_BGRX_PALETTE(s_palBmp, src, i, 0x100)
-                palette = s_palBmp;
-            } else if (remap && palBpp == BPP_PALETTED_8) {
-                palette = manager->GetActivePalette();
-            }
+b32 CDDSurface::DecodeBmp(CDirectDrawMgr* manager, void* data, u32 dataSize) {
+    BmpFileImage* image = static_cast<BmpFileImage*>(data);
+    i32 width = image->m_info.m_bmiHeader.biWidth;
+    i32 height = image->m_info.m_bmiHeader.biHeight;
+    ColorDepth sourceDepth = static_cast<ColorDepth>(image->m_info.m_bmiHeader.biBitCount);
+    if (GetWidth() != width || GetHeight() != height) {
+        return false;
+    }
+    if (sourceDepth != BPP_PALETTED_8 && sourceDepth != BPP_RGB_24) {
+        return false;
+    }
 
-            RecordBytes<BmpFileImage> data;
-            data.m_rec = image;
-            u8* pixels = data.m_bytes + image->m_fh.bfOffBits;
-            if (remap) {
-                if (Blit(pixels, bitcount, palette, RASTER_ROWS_BOTTOM_UP) == BPP_UNSET) {
-                    return 0;
-                }
-            } else if (BlitDirect(pixels, RASTER_ROWS_BOTTOM_UP) == 0) {
-                return 0;
-            }
-            return 1;
+    b32 convert = false;
+    ColorDepth displayDepth = manager->m_displayColorDepth;
+    if (displayDepth != sourceDepth) {
+        convert = true;
+    }
+    if (convert && displayDepth == BPP_PALETTED_8 && !manager->m_hasPalette) {
+        return false;
+    }
+
+    PALETTEENTRY* palette = NULL;
+    if (convert && sourceDepth == BPP_PALETTED_8) {
+        DATA(0x002842f0)
+        static PALETTEENTRY s_palette[PALETTE_ENTRY_COUNT];
+        RGBQUAD* src = image->m_info.m_bmiColors;
+        COPY_BGRX_PALETTE(s_palette, src, i, PALETTE_ENTRY_COUNT)
+        palette = s_palette;
+    } else if (convert && displayDepth == BPP_PALETTED_8) {
+        palette = manager->GetActivePalette();
+    }
+
+    u8* pixels = static_cast<u8*>(data) + image->m_fh.bfOffBits;
+    if (convert) {
+        if (!Blit(pixels, sourceDepth, palette, RASTER_ROWS_BOTTOM_UP)) {
+            return false;
+        }
+    } else {
+        if (!BlitDirect(pixels, RASTER_ROWS_BOTTOM_UP)) {
+            return false;
         }
     }
-    return 0;
+    return true;
 }
 
 RVA(0x00144110, 0x156)
-i32 CDDSurface::LoadBmp(CDirectDrawMgr* manager, char* path) {
+b32 CDDSurface::LoadBmp(CDirectDrawMgr* manager, char* path) {
     CFile file;
-
-    if (!file.Open(path, CFile::modeRead, NULL)) {
-        return 0;
+    if (!file.Open(path, CFile::modeRead)) {
+        return false;
     }
 
-    u32 len = file.GetLength();
-    if (len == 0) {
-        return 0;
+    DWORD size = file.GetLength();
+    if (size == 0) {
+        return false;
     }
 
-    u8* buf = new u8[len];
-    if (!buf) {
-        return 0;
+    u8* data = new u8[size];
+    if (data == NULL) {
+        return false;
+    }
+    if (file.Read(data, size) != size) {
+        delete[] data;
+        return false;
     }
 
-    if (file.Read(buf, len) != len) {
-        delete[] buf;
-        return 0;
-    }
-
-    RecordBytes<BmpFileImage> data;
-    data.m_bytes = buf;
-    i32 result = DecodeBmp(manager, data.m_rec, len);
-    delete[] buf;
-    return result;
+    b32 loaded = DecodeBmp(manager, data, size);
+    delete[] data;
+    return loaded;
 }
 
 RVA(0x00144270, 0xd2)
-i32 CDDSurface::Load(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCaps) {
-    HRSRC hr = FindResourceA(g_resModule, resourceName, RT_BITMAP);
-    if (!hr) {
-        return 0;
+b32 CDDSurface::Load(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCaps) {
+    HRSRC resource = FindResource(g_resModule, resourceName, RT_BITMAP);
+    if (resource == NULL) {
+        return false;
     }
-    HGLOBAL hg = LoadResource(g_resModule, hr);
-    if (!hg) {
-        return 0;
+    HGLOBAL loaded = LoadResource(g_resModule, resource);
+    if (loaded == NULL) {
+        return false;
     }
 
-    BITMAPINFOHEADER* bih = static_cast<BITMAPINFOHEADER*>(LockResource(hg));
-    if (!bih) {
-        return 0;
+    void* data = LockResource(loaded);
+    if (data == NULL) {
+        return false;
     }
-    i32 width = bih->biWidth;
-    i32 height = bih->biHeight;
-    if (static_cast<ColorDepth>(bih->biBitCount) != BPP_PALETTED_8) {
-        return 0;
+    BITMAPINFOHEADER* bmi = static_cast<BITMAPINFOHEADER*>(data);
+    i32 width = bmi->biWidth;
+    i32 height = bmi->biHeight;
+    if (bmi->biBitCount != IDX(BPP_PALETTED_8)) {
+        return false;
     }
+
     memset(&m_apiDesc, 0, sizeof(m_apiDesc));
-    m_apiDesc.dwSize = sizeof(DDSURFACEDESC);
-    m_apiDesc.ddsCaps.dwCaps = surfaceCaps | DDSCAPS_OFFSCREENPLAIN;
+    m_apiDesc.dwSize = sizeof(m_apiDesc);
     m_apiDesc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
+    m_apiDesc.ddsCaps.dwCaps = surfaceCaps | DDSCAPS_OFFSCREENPLAIN;
     m_apiDesc.dwWidth = width;
     m_apiDesc.dwHeight = height;
     if (!CDDSurface::CreateFromDesc(manager, NULL)) {
-        return 0;
+        return false;
     }
 
-    RecordBytes<BITMAPINFOHEADER> ib;
-    ib.m_rec = bih;
-    BlitDirect(ib.m_bytes + bih->biSize + 256 * sizeof(RGBQUAD), RASTER_ROWS_BOTTOM_UP);
-    return 1;
+    BlitDirect(
+        static_cast<u8*>(data) + bmi->biSize + PALETTE_ENTRY_COUNT * sizeof(RGBQUAD),
+        RASTER_ROWS_BOTTOM_UP
+    );
+    return true;
 }
 
 RVA(0x00144350, 0x5f)
-i32 CDDSurface::SaveDispatch(char* path, CFileImagePal* pal, i32 flag) {
+b32 CDDSurface::SaveDispatch(char* path, CFileImagePal* pal, b32 append) {
     switch (m_bitDepth) {
         case BPP_RGB_24:
-            return SaveTga(path, pal, flag);
+            return SaveTga(path, pal, append);
         case BPP_RGB_16:
-            return SaveRle16(path, pal, flag);
+            return SaveRle16(path, pal, append);
         case BPP_PALETTED_8:
-            return SaveBmp(path, pal, flag);
+            return SaveBmp(path, pal, append);
         default:
-            return 0;
+            return false;
     }
 }
 
 RVA(0x001443b0, 0x284)
-i32 CDDSurface::SaveBmp(const char* path, CFileImagePal* pal, i32 mode) {
-    if (this->IsValid() == 0) {
-        return 0;
+b32 CDDSurface::SaveBmp(const char* path, CFileImagePal* pal, b32 append) {
+    if (!IsValid()) {
+        return false;
     }
     if (path == NULL) {
-        return 0;
+        return false;
     }
-    if (*path == 0) {
-        return 0;
+    if (*path == '\0') {
+        return false;
     }
     if (m_bitDepth != BPP_PALETTED_8) {
-        return 0;
+        return false;
     }
-    CFileImagePal* src = pal;
-    if (src == NULL) {
-        return 0;
+    if (pal == NULL) {
+        return false;
     }
-    if (src->m_srcPalette == NULL) {
-        return 0;
-    }
-
-    Bmp256Info info;
-    memset(&info.m_bmiHeader, 0, sizeof(info.m_bmiHeader));
-    info.m_bmiHeader.biSize = sizeof(info.m_bmiHeader);
-    info.m_bmiHeader.biWidth = m_apiDesc.dwWidth;
-    i32 height = m_apiDesc.dwHeight;
-    info.m_bmiHeader.biHeight = height;
-    info.m_bmiHeader.biPlanes = 1;
-    info.m_bmiHeader.biBitCount = 8;
-    info.m_bmiHeader.biCompression = BI_RGB;
-    info.m_bmiHeader.biSizeImage = 0;
-
-    PALETTEENTRY* spal = src->m_srcPalette;
-    if (spal == NULL) {
-        return 0;
+    if (pal->m_srcPalette == NULL) {
+        return false;
     }
 
-    for (i32 i = 0; i < 0x100; i++) {
-        info.m_bmiColors[i].rgbRed = spal[i].peRed;
-        info.m_bmiColors[i].rgbGreen = spal[i].peGreen;
-        info.m_bmiColors[i].rgbBlue = spal[i].peBlue;
+    Bmp256Info bmi;
+    memset(&bmi.m_bmiHeader, 0, sizeof(bmi.m_bmiHeader));
+    bmi.m_bmiHeader.biSize = sizeof(bmi.m_bmiHeader);
+    bmi.m_bmiHeader.biWidth = GetWidth();
+    bmi.m_bmiHeader.biHeight = GetHeight();
+    bmi.m_bmiHeader.biPlanes = 1;
+    bmi.m_bmiHeader.biBitCount = IDX(BPP_PALETTED_8);
+    bmi.m_bmiHeader.biCompression = BI_RGB;
+    bmi.m_bmiHeader.biSizeImage = 0;
+
+    PALETTEENTRY* pes = pal->m_srcPalette;
+    if (pes == NULL) {
+        return false;
     }
 
-    BmpFileHeaderStamp fh;
-    memset(&fh, 0, sizeof(fh));
-    strcpy(fh.m_bytes, "BM");
-    fh.m_hdr.bfSize = height * m_apiDesc.dwWidth + 0x436;
-    fh.m_hdr.bfOffBits = 0x436;
+    for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
+        bmi.m_bmiColors[i].rgbRed = pes[i].peRed;
+        bmi.m_bmiColors[i].rgbGreen = pes[i].peGreen;
+        bmi.m_bmiColors[i].rgbBlue = pes[i].peBlue;
+    }
 
-    u8* buf = static_cast<u8*>(Lock(NULL));
-    if (buf == NULL) {
-        return 0;
+    BITMAPFILEHEADER bmf;
+    memset(&bmf, 0, sizeof(bmf));
+    // The spelling of the surviving CDib::Save8: proven.
+    strcpy(reinterpret_cast<char*>(&bmf.bfType), "BM");
+    bmf.bfSize = sizeof(bmf) + sizeof(bmi) + GetWidth() * GetHeight();
+    bmf.bfOffBits = sizeof(bmf) + sizeof(bmi);
+
+    u8* bytes = static_cast<u8*>(Lock(NULL));
+    if (bytes == NULL) {
+        return false;
     }
 
     CFile file;
-    if (mode != 0) {
-        if (!file.Open(path, CFile::modeNoTruncate | CFile::modeWrite, NULL)) {
+    if (append) {
+        if (!file.Open(path, CFile::modeNoTruncate | CFile::modeWrite)) {
             Unlock();
-            return 0;
+            return false;
         }
         // SeekToEnd introduces virtual dispatch instead of the direct CFile call.
         file.Seek(0, CFile::end);
     } else {
-        if (!file.Open(path, CFile::modeCreate | CFile::modeWrite, NULL)) {
+        if (!file.Open(path, CFile::modeCreate | CFile::modeWrite)) {
             Unlock();
-            return 0;
+            return false;
         }
     }
 
-    file.Write(&fh.m_hdr, sizeof(fh.m_hdr));
-    file.Write(&info, sizeof(info));
+    file.Write(&bmf, sizeof(bmf));
+    file.Write(&bmi, sizeof(bmi));
 
-    i32 row = m_apiDesc.dwHeight;
-    while (--row >= 0) {
-        file.Write(buf + row * m_apiDesc.lPitch, m_apiDesc.dwWidth);
+    for (i32 y = GetHeight() - 1; y >= 0; y--) {
+        file.Write(&bytes[Scale(y)], GetWidth());
     }
 
     Unlock();
-    return 1;
+    return true;
 }
 
 RVA(0x00144640, 0x2be)
-i32 CDDSurface::SaveRle16(char* path, CFileImagePal* pal, i32 flag) {
-    if (this->IsValid() == 0) {
-        return 0;
+b32 CDDSurface::SaveRle16(char* path, CFileImagePal* pal, b32 append) {
+    if (!IsValid()) {
+        return false;
     }
     if (path == NULL) {
-        return 0;
+        return false;
     }
-    if (*path == 0) {
-        return 0;
+    if (*path == '\0') {
+        return false;
     }
-    if (this->m_bitDepth != BPP_RGB_16) {
-        return 0;
+    if (m_bitDepth != BPP_RGB_16) {
+        return false;
     }
 
-    BITMAPINFO bi;
-    memset(&bi, 0, sizeof(bi));
-    i32 width = this->m_apiDesc.dwWidth;
-    BmpFileHeaderStamp bfh;
-    memset(&bfh, 0, sizeof(bfh));
-    bi.bmiHeader.biCompression = BI_RGB;
-    bi.bmiHeader.biSizeImage = 0;
-    i32 height = this->m_apiDesc.dwHeight;
-    strcpy(bfh.m_bytes, "BM");
-    bi.bmiHeader.biHeight = height;
-    bi.bmiHeader.biSize = sizeof(bi.bmiHeader);
-    bi.bmiHeader.biWidth = width;
-    bi.bmiHeader.biPlanes = 1;
-    bi.bmiHeader.biBitCount = IDX(BPP_RGB_24);
-    bfh.m_hdr.bfSize = height * width * 3 + 0x3a;
-    bfh.m_hdr.bfOffBits = 0x3a;
+    BITMAPINFO bmi;
+    memset(&bmi, 0, sizeof(bmi));
+    bmi.bmiHeader.biSize = sizeof(bmi.bmiHeader);
+    bmi.bmiHeader.biWidth = GetWidth();
+    bmi.bmiHeader.biHeight = GetHeight();
+    bmi.bmiHeader.biPlanes = 1;
+    bmi.bmiHeader.biBitCount = IDX(BPP_RGB_24);
+    bmi.bmiHeader.biCompression = BI_RGB;
+    bmi.bmiHeader.biSizeImage = 0;
 
-    u8* line = new u8[3 * width];
+    BITMAPFILEHEADER bmf;
+    memset(&bmf, 0, sizeof(bmf));
+    // The spelling of the surviving CDib::Save8: proven.
+    strcpy(reinterpret_cast<char*>(&bmf.bfType), "BM");
+    bmf.bfSize = sizeof(bmf) + sizeof(bmi) + GetWidth() * GetHeight() * 3;
+    bmf.bfOffBits = sizeof(bmf) + sizeof(bmi);
+
+    u8* line = new u8[GetWidth() * 3];
     if (line == NULL) {
-        return 0;
+        return false;
     }
 
-    u8* locked = static_cast<u8*>(Lock(NULL));
-    if (locked == NULL) {
+    u8* bytes = static_cast<u8*>(Lock(NULL));
+    if (bytes == NULL) {
         delete[] line;
-        return 0;
+        return false;
     }
 
     CFile file;
-    if (flag != 0) {
-        if (file.Open(path, CFile::modeNoTruncate | CFile::modeWrite, NULL) == false) {
+    if (append) {
+        if (!file.Open(path, CFile::modeNoTruncate | CFile::modeWrite)) {
             Unlock();
             delete[] line;
-            return 0;
+            return false;
         }
         // SeekToEnd introduces virtual dispatch instead of the direct CFile call.
         file.Seek(0, CFile::end);
     } else {
-        if (file.Open(path, CFile::modeCreate | CFile::modeWrite, NULL) == false) {
+        if (!file.Open(path, CFile::modeCreate | CFile::modeWrite)) {
             Unlock();
             delete[] line;
-            return 0;
+            return false;
         }
     }
-    file.Write(&bfh.m_hdr, sizeof(bfh.m_hdr));
-    file.Write(&bi, sizeof(bi));
 
-    i32 row = this->m_apiDesc.dwHeight;
-    while (--row >= 0) {
-        u8* src = locked + row * this->m_apiDesc.lPitch;
-        i32 x = 0;
+    file.Write(&bmf, sizeof(bmf));
+    file.Write(&bmi, sizeof(bmi));
+
+    for (i32 y = GetHeight() - 1; y >= 0; y--) {
+        u16* src = Row16(bytes, y, m_apiDesc.lPitch);
         u8* dst = line;
-        while (x < static_cast<i32>(this->m_apiDesc.dwWidth)) {
-            u16 px = Load16(src);
-            src += 2;
+        for (i32 x = 0; x < GetWidth(); x++) {
+            u16 px = *src++;
             u8 r;
             u8 g;
             u8 b;
@@ -387,322 +372,323 @@ i32 CDDSurface::SaveRle16(char* path, CFileImagePal* pal, i32 flag) {
             *dst++ = b;
             *dst++ = g;
             *dst++ = r;
-            x++;
         }
-        file.Write(line, 3 * this->m_apiDesc.dwWidth);
+        file.Write(line, GetWidth() * 3);
     }
 
     Unlock();
     delete[] line;
-    return 1;
+    return true;
 }
 
 RVA(0x00144900, 0x227)
-i32 CDDSurface::SaveTga(const char* path, CFileImagePal* pal, i32 mode) {
-    static_cast<void>(pal);
-    if (this->IsValid() == 0) {
-        return 0;
+b32 CDDSurface::SaveTga(const char* path, CFileImagePal* pal, b32 append) {
+    if (!IsValid()) {
+        return false;
     }
     if (path == NULL) {
-        return 0;
+        return false;
     }
-    if (*path == 0) {
-        return 0;
+    if (*path == '\0') {
+        return false;
     }
     if (m_bitDepth != BPP_RGB_24) {
-        return 0;
+        return false;
     }
 
-    BITMAPINFO bi;
-    memset(&bi, 0, sizeof(bi));
-    i32 width = m_apiDesc.dwWidth;
-    BmpFileHeaderStamp fh;
-    memset(&fh, 0, sizeof(fh));
-    i32 height = m_apiDesc.dwHeight;
-    bi.bmiHeader.biCompression = BI_RGB;
-    bi.bmiHeader.biSizeImage = 0;
-    strcpy(fh.m_bytes, "BM");
-    bi.bmiHeader.biHeight = height;
-    bi.bmiHeader.biSize = sizeof(bi.bmiHeader);
-    bi.bmiHeader.biWidth = width;
-    fh.m_hdr.bfSize = height * width * 3 + 0x3a;
-    bi.bmiHeader.biPlanes = 1;
-    bi.bmiHeader.biBitCount = IDX(BPP_RGB_24);
-    fh.m_hdr.bfOffBits = 0x3a;
+    BITMAPINFO bmi;
+    memset(&bmi, 0, sizeof(bmi));
+    bmi.bmiHeader.biSize = sizeof(bmi.bmiHeader);
+    bmi.bmiHeader.biWidth = GetWidth();
+    bmi.bmiHeader.biHeight = GetHeight();
+    bmi.bmiHeader.biPlanes = 1;
+    bmi.bmiHeader.biBitCount = IDX(BPP_RGB_24);
+    bmi.bmiHeader.biCompression = BI_RGB;
+    bmi.bmiHeader.biSizeImage = 0;
 
-    u8* buf = static_cast<u8*>(Lock(NULL));
-    if (buf == NULL) {
-        return 0;
+    BITMAPFILEHEADER bmf;
+    memset(&bmf, 0, sizeof(bmf));
+    // The spelling of the surviving CDib::Save8: proven.
+    strcpy(reinterpret_cast<char*>(&bmf.bfType), "BM");
+    bmf.bfSize = sizeof(bmf) + sizeof(bmi) + GetWidth() * GetHeight() * 3;
+    bmf.bfOffBits = sizeof(bmf) + sizeof(bmi);
+
+    u8* bytes = static_cast<u8*>(Lock(NULL));
+    if (bytes == NULL) {
+        return false;
     }
 
     CFile file;
-    if (mode != 0) {
-        if (!file.Open(path, CFile::modeNoTruncate | CFile::modeWrite, NULL)) {
+    if (append) {
+        if (!file.Open(path, CFile::modeNoTruncate | CFile::modeWrite)) {
             Unlock();
-            return 0;
+            return false;
         }
         // SeekToEnd introduces virtual dispatch instead of the direct CFile call.
         file.Seek(0, CFile::end);
     } else {
-        if (!file.Open(path, CFile::modeCreate | CFile::modeWrite, NULL)) {
+        if (!file.Open(path, CFile::modeCreate | CFile::modeWrite)) {
             Unlock();
-            return 0;
+            return false;
         }
     }
 
-    file.Write(&fh.m_hdr, sizeof(fh.m_hdr));
-    file.Write(&bi, sizeof(bi));
+    file.Write(&bmf, sizeof(bmf));
+    file.Write(&bmi, sizeof(bmi));
 
-    for (i32 row = m_apiDesc.dwHeight - 1; row >= 0; row--) {
-        i32 col = 0;
-        if (static_cast<i32>(m_apiDesc.dwWidth) > 0) {
-            do {
-                file.Write(buf + row * m_apiDesc.lPitch, m_apiDesc.dwWidth * 3);
-                ++col;
-            } while (col < static_cast<i32>(m_apiDesc.dwWidth));
+    for (i32 y = GetHeight() - 1; y >= 0; y--) {
+        for (i32 x = 0; x < GetWidth(); x++) {
+            file.Write(&bytes[Scale(y)], GetWidth() * 3);
         }
     }
 
     Unlock();
-    return 1;
+    return true;
 }
 
 RVA(0x00144b30, 0x250)
-i32 CDDSurface::CreateFromPcxData(
+b32 CDDSurface::CreateFromPcxData(
     CDirectDrawMgr* manager,
-    PcxHeader* image,
+    void* data,
     i32 dataSize,
     i32 surfaceCaps
 ) {
+    PcxHeader* image = static_cast<PcxHeader*>(data);
     if (image == NULL) {
-        return 0;
+        return false;
     }
 
-    BYTE* pStart = static_cast<BYTE*>(static_cast<void*>(image));
-    PcxHeader* pPcxHdr = static_cast<PcxHeader*>(static_cast<void*>(pStart));
+    i32 width = image->x1 - image->x0 + 1;
+    i32 height = image->y1 - image->y0 + 1;
 
-    i32 width = pPcxHdr->m_xMax - pPcxHdr->m_xMin + 1;
-    i32 height = pPcxHdr->m_yMax - pPcxHdr->m_yMin + 1;
-
-    ColorDepth sourceBitDepth;
-    if (pPcxHdr->m_planes == PCX_PLANES_PALETTED) {
-        sourceBitDepth = BPP_PALETTED_8;
-    } else if (pPcxHdr->m_planes == PCX_PLANES_RGB) {
-        sourceBitDepth = BPP_RGB_24;
+    ColorDepth sourceDepth;
+    if (image->planes == PCX_PLANES_PALETTED) {
+        sourceDepth = BPP_PALETTED_8;
+    } else if (image->planes == PCX_PLANES_RGB) {
+        sourceDepth = BPP_RGB_24;
     } else {
-        return 0;
+        return false;
     }
 
-    i32 convert = 0;
-    ColorDepth displayBitDepth = manager->m_displayColorDepth;
-    if (displayBitDepth != sourceBitDepth) {
-        convert = 1;
+    b32 convert = false;
+    ColorDepth displayDepth = manager->m_displayColorDepth;
+    if (displayDepth != sourceDepth) {
+        convert = true;
     }
-    if (convert && displayBitDepth == BPP_PALETTED_8 && manager->m_hasPalette == false) {
-        return 0;
+    if (convert && displayDepth == BPP_PALETTED_8 && !manager->m_hasPalette) {
+        return false;
     }
 
     PALETTEENTRY* palette = NULL;
-    if (convert && sourceBitDepth == BPP_PALETTED_8) {
-
-        u8* p = pStart + dataSize - 0x300;
-        COPY_RGB_PALETTE(g_grayRamp, p, i, 0x100)
-        palette = g_grayRamp;
-    } else if (convert && displayBitDepth == BPP_PALETTED_8) {
+    if (convert && sourceDepth == BPP_PALETTED_8) {
+        DATA(0x00284af0)
+        static PALETTEENTRY s_palette[PALETTE_ENTRY_COUNT];
+        u8* src = static_cast<u8*>(data) + dataSize - PALETTE_RGB_BYTE_COUNT;
+        COPY_RGB_PALETTE(s_palette, src, i, PALETTE_ENTRY_COUNT)
+        palette = s_palette;
+    } else if (convert && displayDepth == BPP_PALETTED_8) {
         palette = manager->GetActivePalette();
     }
 
-    if (this->BlitSurf(manager, width, height, BPP_UNSET, surfaceCaps) == BPP_UNSET) {
-        return 0;
+    if (!BlitSurf(manager, width, height, BPP_UNSET, surfaceCaps)) {
+        return false;
     }
 
-    DWORD offset = sizeof(PcxHeader);
-    BYTE* pPacked = &pStart[offset];
-    u8* buf = NULL;
-    i32 result;
-    if (convert == 0) {
-        if (sourceBitDepth == BPP_PALETTED_8) {
-            if (DecodeRun8(pPacked) == 0) {
-                return 0;
+    u8* packed = static_cast<u8*>(data) + sizeof(PcxHeader);
+    u8* pixels = NULL;
+    b32 decoded;
+    if (!convert) {
+        if (sourceDepth == BPP_PALETTED_8) {
+            if (!DecodeRun8(packed)) {
+                return false;
             }
         } else {
-            if (DecodeRun24(pPacked) == 0) {
-                return 0;
+            if (!DecodeRun24(packed)) {
+                return false;
             }
         }
     } else {
-        if (sourceBitDepth == BPP_PALETTED_8) {
+        if (sourceDepth == BPP_PALETTED_8) {
             if (width % 2 != 0) {
-                return 0;
+                return false;
             }
-            buf = new u8[height * width];
-            if (buf == NULL) {
-                return 0;
+            pixels = new u8[width * height];
+            if (pixels == NULL) {
+                return false;
             }
-            result = DecodeByteRun1Plane(buf, pPacked, width, height);
+            decoded = DecodeByteRun1Plane(pixels, packed, width, height);
         } else {
             if (width % 2 != 0) {
-                return 0;
+                return false;
             }
-            buf = new u8[height * width * 3];
-            if (buf == NULL) {
-                return 0;
+            pixels = new u8[width * height * 3];
+            if (pixels == NULL) {
+                return false;
             }
-            result = DecodeByteRun3Planes(buf, pPacked, width, height);
+            decoded = DecodeByteRun3Planes(pixels, packed, width, height);
         }
-        if (result == 0) {
-            delete[] buf;
-            return 0;
+        if (!decoded) {
+            delete[] pixels;
+            return false;
         }
     }
 
     if (convert) {
-        if (Blit(buf, sourceBitDepth, palette, RASTER_ROWS_TOP_DOWN) == BPP_UNSET) {
-            delete[] buf;
-            return 0;
+        if (!Blit(pixels, sourceDepth, palette, RASTER_ROWS_TOP_DOWN)) {
+            delete[] pixels;
+            return false;
         }
     }
-    if (buf != NULL) {
-        delete[] buf;
+    if (pixels != NULL) {
+        delete[] pixels;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00144d80, 0x15b)
-i32 CDDSurface::CreateFromPcxFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
+b32 CDDSurface::CreateFromPcxFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
     CFile file;
-    if (!file.Open(path, CFile::modeRead, NULL)) {
-        return 0;
+    if (!file.Open(path, CFile::modeRead)) {
+        return false;
     }
-    u32 len = file.GetLength();
-    if (len == 0) {
-        return 0;
+
+    DWORD size = file.GetLength();
+    if (size == 0) {
+        return false;
     }
-    RecordBytes<PcxHeader> fileData;
-    fileData.m_bytes = new u8[len];
-    if (fileData.m_bytes == NULL) {
-        return 0;
+
+    u8* data = new u8[size];
+    if (data == NULL) {
+        return false;
     }
-    if (file.Read(fileData.m_bytes, len) != len) {
-        delete[] fileData.m_bytes;
-        return 0;
+    if (file.Read(data, size) != size) {
+        delete[] data;
+        return false;
     }
-    i32 result = CreateFromPcxData(manager, fileData.m_rec, len, surfaceCaps);
-    delete[] fileData.m_bytes;
-    return result;
+
+    b32 created = CreateFromPcxData(manager, data, size, surfaceCaps);
+    delete[] data;
+    return created;
 }
 
 RVA(0x00144ee0, 0x225)
-i32 CDDSurface::DecodePcx(CDirectDrawMgr* manager, PcxHeader* image, u32 dataSize) {
-    if (image != NULL) {
-        i32 width = image->m_xMax - image->m_xMin + 1;
-        i32 height = image->m_yMax - image->m_yMin + 1;
-        GZ_ENUM_STORAGE(PcxPlaneCount, i8) planes = image->m_planes;
+b32 CDDSurface::DecodePcx(CDirectDrawMgr* manager, void* data, u32 dataSize) {
+    PcxHeader* image = static_cast<PcxHeader*>(data);
+    if (image == NULL) {
+        return false;
+    }
 
-        ColorDepth bitcount = BPP_UNSET;
-        if (planes == PCX_PLANES_PALETTED) {
-            bitcount = BPP_PALETTED_8;
-        } else if (planes == PCX_PLANES_RGB) {
-            bitcount = BPP_RGB_24;
+    i32 width = image->x1 - image->x0 + 1;
+    i32 height = image->y1 - image->y0 + 1;
+
+    ColorDepth sourceDepth = BPP_UNSET;
+    if (image->planes == PCX_PLANES_PALETTED) {
+        sourceDepth = BPP_PALETTED_8;
+    } else if (image->planes == PCX_PLANES_RGB) {
+        sourceDepth = BPP_RGB_24;
+    }
+    if (sourceDepth == BPP_UNSET) {
+        return false;
+    }
+    if (GetWidth() != width || GetHeight() != height) {
+        return false;
+    }
+
+    b32 convert = false;
+    ColorDepth displayDepth = manager->m_displayColorDepth;
+    if (displayDepth != sourceDepth) {
+        convert = true;
+    }
+    if (convert && displayDepth == BPP_PALETTED_8 && !manager->m_hasPalette) {
+        return false;
+    }
+
+    PALETTEENTRY* palette = NULL;
+    if (convert && sourceDepth == BPP_PALETTED_8) {
+        DATA(0x002846f0)
+        static PALETTEENTRY s_palette[PALETTE_ENTRY_COUNT];
+        u8* src = static_cast<u8*>(data) + dataSize - PALETTE_RGB_BYTE_COUNT;
+        COPY_RGB_PALETTE(s_palette, src, i, PALETTE_ENTRY_COUNT)
+        palette = s_palette;
+    } else if (convert && displayDepth == BPP_PALETTED_8) {
+        palette = manager->GetActivePalette();
+    }
+
+    u8* packed = static_cast<u8*>(data) + sizeof(PcxHeader);
+    u8* pixels = NULL;
+    b32 decoded;
+    if (!convert) {
+        if (sourceDepth == BPP_PALETTED_8) {
+            if (!DecodeRun8(packed)) {
+                return false;
+            }
+        } else {
+            if (!DecodeRun24(packed)) {
+                return false;
+            }
         }
-        if (bitcount != BPP_UNSET && m_apiDesc.dwWidth == width && m_apiDesc.dwHeight == height) {
-            b32 remap = false;
-            ColorDepth palBpp = manager->m_displayColorDepth;
-            if (palBpp != bitcount) {
-                remap = true;
+    } else {
+        if (sourceDepth == BPP_PALETTED_8) {
+            pixels = new u8[width * height];
+            if (pixels == NULL) {
+                return false;
             }
-            if (!remap || palBpp != BPP_PALETTED_8 || manager->m_hasPalette != false) {
-                PALETTEENTRY* palette = NULL;
-                if (remap && bitcount == BPP_PALETTED_8) {
-                    u8* src = static_cast<u8*>(static_cast<void*>(image)) + dataSize - 0x300;
-                    COPY_RGB_PALETTE_DO(s_palPcx, src, i, 0x100)
-                    palette = s_palPcx;
-                } else if (remap && palBpp == BPP_PALETTED_8) {
-                    palette = manager->GetActivePalette();
-                }
-
-                u8* pixels = static_cast<u8*>(static_cast<void*>(image)) + sizeof(PcxHeader);
-                b32 ok;
-                u8* decoded = NULL;
-                if (!remap) {
-                    if (bitcount == BPP_PALETTED_8) {
-                        if (!DecodeRun8(pixels)) {
-                            return 0;
-                        }
-                    } else {
-                        if (!DecodeRun24(pixels)) {
-                            return 0;
-                        }
-                    }
-                } else {
-                    if (bitcount == BPP_PALETTED_8) {
-                        decoded = new u8[width * height];
-                        if (decoded == NULL) {
-                            return 0;
-                        }
-                        ok = DecodeByteRun1Plane(decoded, pixels, width, height);
-                    } else {
-                        decoded = new u8[width * height * 3];
-                        if (decoded == NULL) {
-                            return 0;
-                        }
-                        ok = DecodeByteRun3Planes(decoded, pixels, width, height);
-                    }
-                    if (!ok) {
-                        delete[] decoded;
-                        return 0;
-                    }
-                }
-
-                if (remap) {
-                    if (!Blit(decoded, bitcount, palette, RASTER_ROWS_TOP_DOWN)) {
-                        delete[] decoded;
-                        return 0;
-                    }
-                }
-                if (decoded) {
-                    delete[] decoded;
-                }
-                return 1;
+            decoded = DecodeByteRun1Plane(pixels, packed, width, height);
+        } else {
+            pixels = new u8[width * height * 3];
+            if (pixels == NULL) {
+                return false;
             }
+            decoded = DecodeByteRun3Planes(pixels, packed, width, height);
+        }
+        if (!decoded) {
+            delete[] pixels;
+            return false;
         }
     }
-    return 0;
+
+    if (convert) {
+        if (!Blit(pixels, sourceDepth, palette, RASTER_ROWS_TOP_DOWN)) {
+            delete[] pixels;
+            return false;
+        }
+    }
+    if (pixels != NULL) {
+        delete[] pixels;
+    }
+    return true;
 }
 
 RVA(0x00145110, 0x156)
-i32 CDDSurface::LoadPcx(CDirectDrawMgr* manager, char* path) {
+b32 CDDSurface::LoadPcx(CDirectDrawMgr* manager, char* path) {
     CFile file;
-
-    if (!file.Open(path, CFile::modeRead, NULL)) {
-        return 0;
+    if (!file.Open(path, CFile::modeRead)) {
+        return false;
     }
 
-    u32 len = file.GetLength();
-    if (len == 0) {
-        return 0;
+    DWORD size = file.GetLength();
+    if (size == 0) {
+        return false;
     }
 
-    RecordBytes<PcxHeader> fileData;
-    fileData.m_bytes = new u8[len];
-    if (!fileData.m_bytes) {
-        return 0;
+    u8* data = new u8[size];
+    if (data == NULL) {
+        return false;
+    }
+    if (file.Read(data, size) != size) {
+        delete[] data;
+        return false;
     }
 
-    if (file.Read(fileData.m_bytes, len) != len) {
-        delete[] fileData.m_bytes;
-        return 0;
-    }
-
-    i32 result = DecodePcx(manager, fileData.m_rec, len);
-    delete[] fileData.m_bytes;
-    return result;
+    b32 loaded = DecodePcx(manager, data, size);
+    delete[] data;
+    return loaded;
 }
 
 #pragma optimize("", off)
 
 RVA(0x00145270, 0x17a)
-i32 CDDSurface::DecodeByteRun1Plane(u8* dstBuf, u8* src, i32 width, i32 height) {
+b32 CDDSurface::DecodeByteRun1Plane(u8* dstBuf, u8* src, i32 width, i32 height) {
     u8* sp;
     i32 y;
     u8 tok;
@@ -712,10 +698,10 @@ i32 CDDSurface::DecodeByteRun1Plane(u8* dstBuf, u8* src, i32 width, i32 height) 
     i32 len;
     i32 cols;
     if (dstBuf == NULL) {
-        return 0;
+        return false;
     }
     if (src == NULL) {
-        return 0;
+        return false;
     }
     hold = 0;
     sp = src;
@@ -725,11 +711,11 @@ i32 CDDSurface::DecodeByteRun1Plane(u8* dstBuf, u8* src, i32 width, i32 height) 
         cols = width;
         DECODE_BYTE_RUN_LINE(dstp, sp, cols, hold, tok, len, k, 1);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x001453f0, 0x3ac)
-i32 CDDSurface::DecodeByteRun3Planes(u8* dstBuf, u8* src, i32 width, i32 height) {
+b32 CDDSurface::DecodeByteRun3Planes(u8* dstBuf, u8* src, i32 width, i32 height) {
     u8* sp;
     i32 y;
     u8 tok;
@@ -740,10 +726,10 @@ i32 CDDSurface::DecodeByteRun3Planes(u8* dstBuf, u8* src, i32 width, i32 height)
     i32 cols;
     i32 base;
     if (dstBuf == NULL) {
-        return 0;
+        return false;
     }
     if (src == NULL) {
-        return 0;
+        return false;
     }
     hold = 0;
     sp = src;
@@ -760,30 +746,33 @@ i32 CDDSurface::DecodeByteRun3Planes(u8* dstBuf, u8* src, i32 width, i32 height)
         cols = width;
         DECODE_BYTE_RUN_LINE(dstp, sp, cols, hold, tok, len, k, 3);
     }
-    return 1;
+    return true;
 }
 
 #pragma optimize("", on)
 
 RVA(0x001457a0, 0x22c)
-i32 CDDSurface::DecodePcxData(
+b32 CDDSurface::DecodePcxData(
     CDirectDrawMgr* manager,
-    PidHeader* image,
+    void* data,
     i32 dataSize,
     i32 surfaceCaps,
     u32 colorKey
 ) {
-    RecordBytes<PidHeader> record;
-    record.m_rec = image;
-    record.m_dwords++;
+    DWORD* dwords = static_cast<DWORD*>(data);
+    DWORD id = *dwords++;
+    PidFlags flags = static_cast<PidFlags>(*dwords++);
+    DWORD width = *dwords++;
+    DWORD height = *dwords++;
+    DWORD x = *dwords++;
+    DWORD y = *dwords++;
+    DWORD user1 = *dwords++;
+    DWORD user2 = *dwords++;
+    // The packed bytes follow the eight words: proven by CDib::InitPid.
+    u8* packed = reinterpret_cast<u8*>(dwords);
 
-    PidFlags flags = static_cast<PidFlags>(*record.m_dwords++);
-    i32 width = *record.m_dwords++;
-    i32 height = *record.m_dwords++;
-    record.m_dwords += 4;
-
-    if (width & 3) {
-        return 0;
+    if (width % 4 != 0) {
+        return false;
     }
     if (HAS(flags, PID_SYSTEM_MEMORY)) {
         surfaceCaps = (surfaceCaps & ~DDSCAPS_VIDEOMEMORY) | DDSCAPS_SYSTEMMEMORY;
@@ -791,181 +780,186 @@ i32 CDDSurface::DecodePcxData(
         surfaceCaps = surfaceCaps & ~DDSCAPS_SYSTEMMEMORY;
     }
 
-    i32 remap = 0;
+    b32 convert = false;
     PALETTEENTRY* palette = manager->GetActivePalette();
-    ColorDepth displayBitDepth = manager->m_displayColorDepth;
-    if (displayBitDepth != BPP_PALETTED_8) {
-        remap = 1;
+    ColorDepth displayDepth = manager->m_displayColorDepth;
+    if (displayDepth != BPP_PALETTED_8) {
+        convert = true;
     }
 
     if (HAS(flags, PID_EMBEDDED_PALETTE)) {
-        if (static_cast<u32>(dataSize) <= 0x300) {
-            return 0;
+        if (static_cast<u32>(dataSize) <= PALETTE_RGB_BYTE_COUNT) {
+            return false;
         }
 
-        RecordBytes<PidHeader> headerBytes;
-        headerBytes.m_rec = image;
-        u8* src = headerBytes.m_bytes + dataSize - 0x300;
-        COPY_RGB_PALETTE_DO(s_palPcxData, src, i, 0x100)
-        palette = s_palPcxData;
+        DATA(0x002852f0)
+        static PALETTEENTRY s_palette[PALETTE_ENTRY_COUNT];
+        u8* src = static_cast<u8*>(data) + dataSize - PALETTE_RGB_BYTE_COUNT;
+        COPY_RGB_PALETTE(s_palette, src, i, PALETTE_ENTRY_COUNT)
+        palette = s_palette;
     } else {
-        if (remap && palette == NULL) {
-            return 0;
+        if (convert && palette == NULL) {
+            return false;
         }
-        if (remap && displayBitDepth == BPP_PALETTED_8 && manager->m_hasPalette == false) {
-            return 0;
+        if (convert && displayDepth == BPP_PALETTED_8 && !manager->m_hasPalette) {
+            return false;
         }
     }
 
     if (!CDDSurface::BlitSurf(manager, width, height, BPP_UNSET, surfaceCaps)) {
-        return 0;
+        return false;
     }
 
-    u8* decoded = NULL;
-    if (!remap) {
-        if (!DecodeRun8(record.m_bytes)) {
-            return 0;
+    u8* pixels = NULL;
+    if (!convert) {
+        if (!DecodeRun8(packed)) {
+            return false;
         }
     } else {
-        decoded = new u8[height * width];
-        if (!decoded) {
-            return 0;
+        pixels = new u8[width * height];
+        if (pixels == NULL) {
+            return false;
         }
-        if (!DecodeByteRun1Plane(decoded, record.m_bytes, width, height)) {
-            delete[] decoded;
-            return 0;
+        if (!DecodeByteRun1Plane(pixels, packed, width, height)) {
+            delete[] pixels;
+            return false;
         }
     }
 
-    if (remap) {
-        if (!Blit(decoded, BPP_PALETTED_8, palette, RASTER_ROWS_TOP_DOWN)) {
-            delete[] decoded;
-            return 0;
+    if (convert) {
+        if (!Blit(pixels, BPP_PALETTED_8, palette, RASTER_ROWS_TOP_DOWN)) {
+            delete[] pixels;
+            return false;
         }
     }
-    if (decoded) {
-        delete[] decoded;
+    if (pixels != NULL) {
+        delete[] pixels;
     }
     if (HAS(flags, PID_TRANSPARENCY)) {
         FillPalette(colorKey);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x001459d0, 0x135)
-i32 CDDSurface::DecodePcxEx(CDirectDrawMgr* manager, char* path, i32 surfaceCaps, u32 colorKey) {
+b32 CDDSurface::DecodePcxEx(CDirectDrawMgr* manager, char* path, i32 surfaceCaps, u32 colorKey) {
     CFile file;
-
-    if (!file.Open(path, CFile::modeRead, NULL)) {
-        return 0;
+    if (!file.Open(path, CFile::modeRead)) {
+        return false;
     }
 
-    u32 len = file.GetLength();
-    RecordBytes<PidHeader> fileData;
-    fileData.m_bytes = new u8[len];
-    if (!fileData.m_bytes) {
-        return 0;
+    DWORD size = file.GetLength();
+    u8* data = new u8[size];
+    if (data == NULL) {
+        return false;
+    }
+    if (file.Read(data, size) != size) {
+        delete[] data;
+        return false;
     }
 
-    if (file.Read(fileData.m_bytes, len) != len) {
-        delete[] fileData.m_bytes;
-        return 0;
-    }
-
-    i32 result = DecodePcxData(manager, fileData.m_rec, len, surfaceCaps, colorKey);
-    delete[] fileData.m_bytes;
-    return result;
+    b32 created = DecodePcxData(manager, data, size, surfaceCaps, colorKey);
+    delete[] data;
+    return created;
 }
 
 RVA(0x00145b10, 0x1b5)
-i32 CDDSurface::DecodePid(CDirectDrawMgr* manager, PidHeader* image, u32 dataSize, u32 colorKey) {
-    DWORD* pDWord = static_cast<DWORD*>(static_cast<void*>(image));
-    DWORD id = *pDWord++;
-    PidFlags flags2 = static_cast<PidFlags>(*pDWord++);
-    DWORD width = *pDWord++;
-    DWORD height = *pDWord++;
-    DWORD dwX = *pDWord++;
-    DWORD dwY = *pDWord++;
-    DWORD user1 = *pDWord++;
-    DWORD user2 = *pDWord++;
-    u8* pPacked = static_cast<u8*>(static_cast<void*>(pDWord));
+b32 CDDSurface::DecodePid(CDirectDrawMgr* manager, void* data, u32 dataSize, u32 colorKey) {
+    DWORD* dwords = static_cast<DWORD*>(data);
+    DWORD id = *dwords++;
+    PidFlags flags = static_cast<PidFlags>(*dwords++);
+    DWORD width = *dwords++;
+    DWORD height = *dwords++;
+    DWORD x = *dwords++;
+    DWORD y = *dwords++;
+    DWORD user1 = *dwords++;
+    DWORD user2 = *dwords++;
+    // The packed bytes follow the eight words: proven by CDib::InitPid.
+    u8* packed = reinterpret_cast<u8*>(dwords);
 
-    if (!(width & 3) && m_apiDesc.dwWidth == width && m_apiDesc.dwHeight == height) {
-        i32 remap = 0;
-        PALETTEENTRY* palette = manager->GetActivePalette();
-        b32 hasPalette = manager->HasPalette();
-        ColorDepth displayBitDepth = manager->GetDisplayColorDepth();
-        if (displayBitDepth != BPP_PALETTED_8) {
-            remap = 1;
-        }
-
-        if (HAS(flags2, PID_EMBEDDED_PALETTE)) {
-            if (dataSize <= 0x300) {
-                return 0;
-            }
-
-            u8* src = static_cast<u8*>(static_cast<void*>(image)) + dataSize - 0x300;
-            COPY_RGB_PALETTE_DO(s_palPidData, src, i, 0x100)
-            palette = s_palPidData;
-        } else if ((remap && palette == NULL)
-                   || (remap && displayBitDepth == BPP_PALETTED_8 && hasPalette == false)) {
-            return 0;
-        }
-
-        u8* decoded = NULL;
-        if (!remap) {
-            if (!DecodeRun8(pPacked)) {
-                return 0;
-            }
-        } else {
-            decoded = new u8[height * width];
-            if (!decoded) {
-                return 0;
-            }
-            if (!DecodeByteRun1Plane(decoded, pPacked, width, height)) {
-                delete[] decoded;
-                return 0;
-            }
-        }
-
-        if (remap) {
-            if (!Blit(decoded, BPP_PALETTED_8, palette, RASTER_ROWS_TOP_DOWN)) {
-                delete[] decoded;
-                return 0;
-            }
-        }
-        if (decoded) {
-            delete[] decoded;
-        }
-        if (HAS(flags2, PID_TRANSPARENCY)) {
-            FillPalette(colorKey);
-        }
-        return 1;
+    if (width % 4 != 0) {
+        return false;
     }
-    return 0;
+    if (GetWidth() != width || GetHeight() != height) {
+        return false;
+    }
+
+    b32 convert = false;
+    PALETTEENTRY* palette = manager->GetActivePalette();
+    b32 hasPalette = manager->HasPalette();
+    ColorDepth displayDepth = manager->GetDisplayColorDepth();
+    if (displayDepth != BPP_PALETTED_8) {
+        convert = true;
+    }
+
+    if (HAS(flags, PID_EMBEDDED_PALETTE)) {
+        if (dataSize <= PALETTE_RGB_BYTE_COUNT) {
+            return false;
+        }
+
+        DATA(0x00284ef0)
+        static PALETTEENTRY s_palette[PALETTE_ENTRY_COUNT];
+        u8* src = static_cast<u8*>(data) + dataSize - PALETTE_RGB_BYTE_COUNT;
+        COPY_RGB_PALETTE(s_palette, src, i, PALETTE_ENTRY_COUNT)
+        palette = s_palette;
+    } else {
+        if (convert && palette == NULL) {
+            return false;
+        }
+        if (convert && displayDepth == BPP_PALETTED_8 && !hasPalette) {
+            return false;
+        }
+    }
+
+    u8* pixels = NULL;
+    if (!convert) {
+        if (!DecodeRun8(packed)) {
+            return false;
+        }
+    } else {
+        pixels = new u8[width * height];
+        if (pixels == NULL) {
+            return false;
+        }
+        if (!DecodeByteRun1Plane(pixels, packed, width, height)) {
+            delete[] pixels;
+            return false;
+        }
+    }
+
+    if (convert) {
+        if (!Blit(pixels, BPP_PALETTED_8, palette, RASTER_ROWS_TOP_DOWN)) {
+            delete[] pixels;
+            return false;
+        }
+    }
+    if (pixels != NULL) {
+        delete[] pixels;
+    }
+    if (HAS(flags, PID_TRANSPARENCY)) {
+        FillPalette(colorKey);
+    }
+    return true;
 }
 
 RVA(0x00145cd0, 0x130)
-i32 CDDSurface::LoadPid(CDirectDrawMgr* manager, char* path, u32 colorKey) {
+b32 CDDSurface::LoadPid(CDirectDrawMgr* manager, char* path, u32 colorKey) {
     CFile file;
-
-    if (!file.Open(path, CFile::modeRead, NULL)) {
-        return 0;
+    if (!file.Open(path, CFile::modeRead)) {
+        return false;
     }
 
-    u32 len = file.GetLength();
-    RecordBytes<PidHeader> fileData;
-    fileData.m_bytes = new u8[len];
-    if (!fileData.m_bytes) {
-        return 0;
+    DWORD size = file.GetLength();
+    u8* data = new u8[size];
+    if (data == NULL) {
+        return false;
+    }
+    if (file.Read(data, size) != size) {
+        delete[] data;
+        return false;
     }
 
-    if (file.Read(fileData.m_bytes, len) != len) {
-        delete[] fileData.m_bytes;
-        return 0;
-    }
-
-    i32 result = DecodePid(manager, fileData.m_rec, len, colorKey);
-    delete[] fileData.m_bytes;
-    return result;
+    b32 loaded = DecodePid(manager, data, size, colorKey);
+    delete[] data;
+    return loaded;
 }

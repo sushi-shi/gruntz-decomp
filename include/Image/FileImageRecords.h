@@ -11,47 +11,35 @@ struct Bmp256Info {
     RGBQUAD m_bmiColors[256];
 };
 
-union BmpFileHeaderStamp {
-    BITMAPFILEHEADER m_hdr;
-    char m_bytes[0xe];
-};
-
 #pragma pack(push, 1)
 
 struct BmpFileImage {
     BITMAPFILEHEADER m_fh;
     Bmp256Info m_info;
 };
-#pragma pack(pop)
-
-#pragma pack(push, 1)
 
 struct PcxRgb {
-    u8 m_red;
-    u8 m_green;
-    u8 m_blue;
+    u8 red;
+    u8 green;
+    u8 blue;
 };
 
 struct PcxHeader {
-    u8 m_magic;
-    u8 m_version;
-    u8 m_encoding;
-    GZ_ENUM_STORAGE(PcxBitsPerPlane, u8) m_bitsPerPixel;
-    i16 m_xMin;
-    i16 m_yMin;
-    i16 m_xMax;
-    i16 m_yMax;
-    i16 m_xDpi;
-    i16 m_yDpi;
-    PcxRgb m_palette[16];
-    u8 m_reserved;
-    GZ_ENUM_STORAGE(PcxPlaneCount, i8) m_planes;
-    i16 m_bytesPerLine;
-    i16 m_paletteInfo;
-    i16 m_xScreenSize;
-    i16 m_yScreenSize;
-    u8 m_filler[54];
+    i8 manufacturer;
+    i8 version;
+    i8 encoding;
+    GZ_ENUM_STORAGE(PcxBitsPerPlane, u8) bitsPerPixel;
+    i16 x0, y0, x1, y1;
+    i16 xDPI, yDPI;
+    PcxRgb pal16[16];
+    i8 reserved;
+    GZ_ENUM_STORAGE(PcxPlaneCount, i8) planes;
+    i16 bytesPerLine;
+    i16 paletteInfo;
+    i16 xScreenSize, yScreenSize;
+    i8 filler[54];
 };
+
 #pragma pack(pop)
 
 #endif // SRC_IMAGE_CFILEIMAGERECORDS_H

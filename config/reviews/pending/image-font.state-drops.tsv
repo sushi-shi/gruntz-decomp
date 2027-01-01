@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x144ee0	fileimage	?DecodePcx@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z	100.0000	99.8775	same score as before the edit (an unedited dip on main); the order of the two movsx pairs of width and height, which CreateFromPcxData with the same statements has right

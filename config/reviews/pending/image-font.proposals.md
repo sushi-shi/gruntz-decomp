@@ -1,0 +1,61 @@
+# image-font: proposals
+
+## CryptMgr
+
+- `include/CryptMgr/BitStreamBlowfish.h`: delete, with its two includes in
+  `GruntzMgr.cpp` and `ChatBoxOwner.cpp` and their `<CryptMgr/Blowfish.h>`. It
+  declares `BitStreamBlowfishDecode`, which nothing defines or calls.
+
+## zTools
+
+- `include/ZTools/BitSet.h`, `src/ZTools/ZBitSetCtDt.cpp`, `ZBitSetFixup.cpp`,
+  `src/Utils/BitArray.cpp`, `BitArrayStream.cpp`: take the class text of the
+  surviving `ztools.h` (NOLF, blob 8f548108, already the source of `PTree.h`):
+  members `max` and `_body` (one pointer; `body()` returns `&_body` cast for
+  the inline word, no union), `const int UB = 8*sizeof(unsigned)` and
+  `UPB = 8*sizeof(unsigned *)`, the literals `5` and `31`. `Utils/BitArrayWord.h`
+  goes with it.
+- The literals `0xc` and `0x16` of `handle` in `ZBitSetCtDt.cpp` are `ENOMEM`
+  and `EINVAL` of `<errno.h>`, which `ztools.h` includes.
+- Move `src/Utils/BitArray.cpp` and `BitArrayStream.cpp` to `src/ZTools`: two
+  objects of `ztools.lib` (`config/link_archives.tsv`).
+
+## WAP32
+
+- Move `src/Utils/DebugTiming.cpp` to `src/Wap32`: its object arrives inside
+  the span of the archive that holds `GameWnd.cpp` and `GameApp.cpp`
+  (`anon07`, 0x13cf00-0x13e050).
+
+## FEC
+
+- Rename `FecCrypt.{h,cpp}` to `FecMgr.{h,cpp}` and put them beside
+  `SmackMgr`: `CFecMgr` fits retail's jump table, `.FEC` is the movie container
+  (`Gruntz.FEC`), not an encryption, and the object arrives in one archive with
+  `CSmackMgr` (`anon27`, 0x17b510-0x17d8b0).
+- `CFecMgr::CFecMgr()` in `GruntzMgr.cpp` belongs in the class header as an
+  inline constructor beside the inline destructor: a library class has its
+  constructor in the game's object only because that object uses it.
+- `m_openGate` is `m_initialized`, `ReadArchive` is `OpenArchive` (it formats
+  "Opened FEC File %s", and its counterpart is `CreateArchive`), `Lookup` is
+  `SeekFile`. Used by `GruntzMgr.cpp` and `DDPageMgr.cpp`.
+
+## Surface files (DDSurface.h, DIRSURF.cpp, DDSurfaceKinds.cpp)
+
+- The two functions that create a surface from a PID are called
+  `DecodePcxData` and `DecodePcxEx`; they belong to the family
+  `CreateFromBmpData`/`CreateFromBmpFile`, `CreateFromPcxData`/
+  `CreateFromPcxFile`: `CreateFromPidData` and `CreateFromPidFile`.
+- All three writers write a `.BMP`. By the surviving twin `CDib::Save` and
+  `CDib::Save8`: `SaveDispatch` is `Save`, `SaveBmp` is `Save8`, `SaveRle16`
+  is `Save16` (16-bit surface, 24-bit file, no run lengths), `SaveTga` is
+  `Save24`. Their last parameter is `b32 append`; `SaveFile` passes it on.
+- `CFileImagePal` is `CDDPalette`: the one field it has, `PALETTEENTRY*` at
+  0x0c, is `CDDPalette::m_entries`, and `CDib::Save8` takes the library's own
+  palette class at the same place. Delete the class and its `@identity-TODO` in
+  `Image.h`.
+- The loaders take `void* data` now; the `static_cast<PcxHeader*>(data)` and
+  `static_cast<BmpFileImage*>(data)` at their calls are no longer needed, nor
+  the forward declarations of the two structs in `DDSurface.h`.
+- `COPY_RGB_PALETTE_DO` in `DirPal.h` has no user left.
+- `Bmp256Info`: fields `hdr` and `colors`, as `DIB_BMI256` in `dib.h`;
+  `DIRPAL.cpp` uses `m_bmiColors`.
