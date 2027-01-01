@@ -34,7 +34,7 @@ constructors are exact through them.
   evidence of its own.
 - `CKitchenSlime` goes from 99.70 to 99.97 with a by-value
   `Coord TileCenter(x, y)` for its two speed fields.
-- `CLevelPlane::SnapToTileCenter` (0x311e0) and `CGruntzMgr::GetRect` (0x8e3a0)
+- `CPlane::SnapToTileCenter` (0x311e0) and `CGruntzMgr::GetRect` (0x8e3a0)
   return the address of their first argument in EAX: they return a `Coord` and
   a `RECT` by value. `Coord::Set` (0x75a10) returns `this`, so it may be the
   constructor `Coord(i32, i32)`.

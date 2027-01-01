@@ -23,10 +23,10 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   inline in `include/Wwd/WwdGameObjectFamily.h`, call it from
   `SetAnimationByName`, delete the macro header. Check each `SetAnimation`
   call in `Grunt.cpp` afterwards: some may be calls in retail.
-- **One tile probe and one set of resolvers in `CGameLevel`.** `PROBE_TILE`
-  (`include/Gruntz/GameLevel.h`), `CGameLevel::AxisProbe` (`GameLevel.cpp`)
+- **One tile probe and one set of resolvers in `CWorldMgr`.** `PROBE_TILE`
+  (`include/Gruntz/WorldMgr.h`), `CWorldMgr::AxisProbe` (`WorldMgr.cpp`)
   and the inline `BacktrackRightX`/`LeftX`/`BottomY`/`TopY`
-  (`GameLevelMove.cpp`) restate `ResolveRightX`/`LeftX`/`BottomY`/`TopY`
+  (`WorldMgrMove.cpp`) restate `ResolveRightX`/`LeftX`/`BottomY`/`TopY`
   (0x167a20..0x167d80, no caller). One model gives both sets of bytes: the
   resolvers are inline and call an inline probe; expanded inside `MoveStep*`
   the probe sits at inline depth 2 and stays a call to `AxisProbe`, while the
@@ -61,7 +61,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   to `MoveRectAt`/`MoveRectsOverlapAt`. Evidence: the editors label the
   object-record fields Move Rect, Hit Rect, Attack Rect, xMoveRes, yMoveRes
   (`docs/oracles/level-editor-labels.md`), `PlaneObjectRecord` already uses
-  those words, and `CLevelPlane::ReadObjectRecord` copies one into the other.
+  those words, and `CPlane::ReadObjectRecord` copies one into the other.
 - **`WwdHeader` and `WwdPlaneHeader` fields follow the editor labels.**
   `m_levelName` to `m_name` (Name), `m_created` to `m_birth` (Birth),
   `m_tileDirectory` to `m_imageDir` (Image Dir), `m_palette` to `m_palRez`
@@ -69,7 +69,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   `m_imagePrefix` to `m_prefix` (Prefix 1 to 4);
   `WwdPlaneHeader::m_movementXPercent`/`m_movementYPercent` to
   `m_xPercent`/`m_yPercent` (X Percent, Y Percent). Users are in
-  `src/Gruntz/GameLevel.cpp` and the level-plane code.
+  `src/Gruntz/WorldMgr.cpp` and the level-plane code.
 - **The bump family has one word.** `CGameObject::m_collisionLogic` to
   `m_bumpLogic`, `m_hitOther` to `m_bumpSource`, `m_collMask` to
   `m_bumpTypeMask`, `NotifyCollision` to `NotifyBump`, `CollisionBits` to
@@ -85,7 +85,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   `m_posCache` to `m_listPos`: the object's `POSITION` in its owner's list.
 - **`CWwdSpatialMgr::PruneCount` clears.** Rename to `Clear`: it empties the
   three grids, prunes the active group's orphans and returns how many regions
-  it removed (callers in `src/DDrawMgr/LevelPlane.cpp`,
+  it removed (callers in `src/DDrawMgr/Plane.cpp`,
   `DDrawWorkerHost.cpp`).
 - **`CWwdGameObject` is the container object.** Its class id is
   `CLASSID_WWD_CONTAINER_OBJECT`, `CDDrawChildGroup::CreateContainerObject`
@@ -131,7 +131,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
     `RestartAnimation(resetElapsedTime)`.
   - `include/DDrawMgr/LogicRecord.h`: results of `Init` and `Consume`.
   - `include/Image/ImageSet.h`: results of `FindFrame` and `ReloadFrame`.
-  - `include/Gruntz/GameLevel.h`: result of `BroadPhase`.
+  - `include/Gruntz/WorldMgr.h`: result of `BroadPhase`.
   - Overrides of `CWapObj::IsLoaded`/`IsReady`, `CGameObject::Setup`/
     `SerializeDispatch`, the `CGameWnd` handlers, `CGameMgr::Run`/
     `PerFrameTick`/`IsActive`/`HandleCommand` and `CGameApp::Init`/
@@ -152,4 +152,4 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   is a `RECT`; retail copies the 16 bytes as one object.
 - **`CWwdSpatialMgr::Init` takes six `i32*` pairs.** Each is read as `[0]`
   and `[1]` of a width and height: `SIZE*` (or `CSize*`) in
-  `include/Wwd/WwdSpatialMgr.h` and at the caller in `CGameLevel`.
+  `include/Wwd/WwdSpatialMgr.h` and at the caller in `CWorldMgr`.

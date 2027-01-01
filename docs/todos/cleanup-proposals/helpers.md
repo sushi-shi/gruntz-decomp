@@ -8,7 +8,7 @@ cl 5.0 as `gruntz walls inline-trace` prints it.
 
 - **`Brickz.cpp`, `BrickzLoad.cpp` and `GruntzMapMgr.cpp` are one object.** Their
   six functions stand side by side (0x810f0 to 0x82600), only the first has
-  dynamic initializers, and `CGameLevel::LookupTile`, which only
+  dynamic initializers, and `CWorldMgr::LookupTile`, which only
   `BuildCellAttributes` calls among them, is kept behind `Archive`, the last.
   Joined as `GruntzMapMgr.cpp`, no score moves and the kept copy is in place
   (`gruntz exact marks --source` names it today). Rows to change: three in
@@ -16,7 +16,7 @@ cl 5.0 as `gruntz walls inline-trace` prints it.
 
 ## One function under two names
 
-- **0x6b330, `CGameLevel::PointInBounds`, is the kept copy of the free
+- **0x6b330, `CWorldMgr::PointInBounds`, is the kept copy of the free
   `PtInRect(RECT*, int, int)`** of `Globals.h`: it fits (0.20%) with the
   declaration of the surviving NOLF header. So `PLAY_VOICE_IF_VISIBLE` and
   `PLAY_GRUNT_CUE_IF_VISIBLE` are `PlayVoiceInView` and `PlayGruntVoiceInView`
@@ -84,7 +84,7 @@ adds one.
   `DinMgr2.cpp`: in the classes they are kept by the three device files, and
   retail has them in one object.
 - `gruntz-mgr.md`: `IsValid`, the accessor names, `ChangeTile`.
-- `level-map.md`: the position accessors, `AxisProbe`, `GameLevelMove.cpp`,
+- `level-map.md`: the position accessors, `AxisProbe`, `WorldMgrMove.cpp`,
   `GetTileHandle`.
 - `cleanup-grunt.md`, `status-bar.md`, `play-state.md`: the eleven names.
 

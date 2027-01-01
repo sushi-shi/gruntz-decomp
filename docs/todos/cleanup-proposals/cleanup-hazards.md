@@ -24,7 +24,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   `SNAP_OBJECT_TO_TILE_CENTER` and reads the fields directly in retail, so the
   macro needs a second form for it. The callers that pass `&pt` become
   `pt = x->GetScreenPos();`. They were not converted or measured.
-- **Evidence.** The retained body at 0x29a50 (`BattlezMapConfig.cpp`) loads
+- **Evidence.** The retained body at 0x29a50 (`CompConAI.cpp`) loads
   the out pointer into EAX and returns it with `ret 4`: that is a function
   returning a two-word structure, not `void`. Its body is expanded in the
   constructors: there retail keeps the position in EAX and the object in ECX

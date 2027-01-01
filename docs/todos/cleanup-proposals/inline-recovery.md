@@ -32,7 +32,7 @@ ready to land: 4,133 exact there against 4,140 without it.
   `CCoord`, `GruntCoord` and `CGruntCoord` do not. 0x29ac0 beside it is
   likewise `CRect::CRect` of MFC.
 - **Points are returned by value.** `CUserLogic::GetScreenPos` (0x29a50),
-  `CLevelPlane::SnapToTileCenter` (0x311e0) and `CGrunt::EntranceTileOffset`
+  `CPlane::SnapToTileCenter` (0x311e0) and `CGrunt::EntranceTileOffset`
   (0x56f80) leave the hidden pointer in `eax`; the first two are `void f(Coord*)`
   today. The name list has the same from the other side: `struct tagPOINT
   CPlane::Align(int, int)` fits 0x311e0.
@@ -69,7 +69,7 @@ ready to land: 4,133 exact there against 4,140 without it.
   last sound) have the same shape. Nothing says which accessor. The kept copy of
   `GetSound` (0x5b7e0) goes to `GruntCombat.cpp` with the first.
 - `GruntUsingItem`: 77 to 95 less in the function, or about six sites more, in front
-  of the Gauntletz rocks. `CLevelPlane::GetTileHandle` and `SetCell` are
+  of the Gauntletz rocks. `CPlane::GetTileHandle` and `SetCell` are
   right as they are: without their local this function gains 3.5 and `Toggle` and
   `AddObjects` lose their calls. The kept copy of 0xd53a0 goes to `Play.cpp`
   with it.

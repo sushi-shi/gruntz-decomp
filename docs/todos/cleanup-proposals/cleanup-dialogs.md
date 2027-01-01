@@ -17,7 +17,7 @@ lanes, rename files or join units. Remove an item when it is done.
   `"[end]\n"`. The class `CFileLog` is ours: its functions are `CMulti`'s debug
   log, `OpenLogFile`, `CloseLogFile`, `OpenGruntzLog`, `IsLoggingEnabled`, with
   `WriteTag` as `WriteLog`, compiled out in this build. `Multi.h` declares
-  them, `FileStream.h` and its includes in `GameLevel.cpp`, `GruntzMgr.cpp`,
+  them, `FileStream.h` and its includes in `WorldMgr.cpp`, `GruntzMgr.cpp`,
   `Image.h`, `FileMem.h` and five DDrawMgr files go away.
   `SaveGame.h` no longer includes it.
 - `Dialogs.cpp` becomes `BattlezDlg.cpp` and `CustomLevelDlg.cpp`

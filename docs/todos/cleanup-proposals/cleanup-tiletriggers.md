@@ -42,16 +42,16 @@ if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_GREENPYRAMID_UP)
 with these inlines visible:
 
 ```cpp
-inline void CLevelPlane::SetCell(i32 tileX, i32 tileY, i32 tileHandle) {
+inline void CPlane::SetCell(i32 tileX, i32 tileY, i32 tileHandle) {
     i32 index = m_tileRowOffsets[tileY] + tileX;
     m_tileHandles[index] = tileHandle;
 }
-inline i32 CLevelPlane::GetTileHandle(i32 tileX, i32 tileY) {
+inline i32 CPlane::GetTileHandle(i32 tileX, i32 tileY) {
     i32 index = m_tileRowOffsets[tileY] + tileX;
     return m_tileHandles[index];
 }
-CLevelPlane* const& CGameLevel::GetMainPlane() const { return m_mainPlane; }
-inline TileCollisionKind CGameLevel::LookupTile(i32 x, i32 y) {
+CPlane* const& CWorldMgr::GetMainPlane() const { return m_mainPlane; }
+inline TileCollisionKind CWorldMgr::LookupTile(i32 x, i32 y) {
     CLAMP_TILE_TO_PLANE(x, y, GetMainPlane());
     i32 tile = GetMainPlane()->GetTileHandle(x, y);
     if (tile == WWD_TILE_FILLED || tile == s_tileInvisible) {
@@ -62,7 +62,7 @@ inline TileCollisionKind CGameLevel::LookupTile(i32 x, i32 y) {
     return image->GetCollisionAt(0, 0);
 }
 inline void CGruntzMgr::SetTileHandle(i32 x, i32 y, i32 tileHandle) {
-    CLevelPlane* plane = World()->GetLevel()->GetMainPlane();
+    CPlane* plane = World()->GetLevel()->GetMainPlane();
     plane->SetCell(x, y, tileHandle);
     GetTileGrid()->ComputeCellFlags(x, y, tileHandle);
 }
@@ -86,7 +86,7 @@ They replace `SetMainPlaneTile` (`MapCellInline.h`),
   drop).
 - The whole tree was compiled with them on the source before this lane. These
   fell and want the same pass, because they mix a macro with a call:
-  `CGameLevel::CanLandOnPlatform` 89.5 to 77.4, `FreeMove` 96.7 to 93.6
+  `CWorldMgr::CanLandOnPlatform` 89.5 to 77.4, `FreeMove` 96.7 to 93.6
   (`PROBE_TILE` beside `PROBE_TILE_VIA_HANDLE`, which are one lookup by pixel),
   `CGruntzMapMgr::BuildCellAttributes` 97.6 to 85.0 (retail calls `LookupTile`
   there), `HandleToolAnimationCue` 87.8 to 84.3, `HandleTargetSelection` 99.9
@@ -147,7 +147,7 @@ They replace `SetMainPlaneTile` (`MapCellInline.h`),
 - `TileTriggerContainer.cpp`: the results of `UpdateTimedSequence` are
   `TIMED_SEQUENCE_DONE` and `TIMED_SEQUENCE_IDLE`; `BuildSmall` and `Build`
   return b32, so their results are compared with `false`, not `TRIGID_ANY`.
-- `BattlezMapConfig.cpp`: the two loops to 24 over `GetLinkKeys()` go to
+- `CompConAI.cpp`: the two loops to 24 over `GetLinkKeys()` go to
   `TILE_TRIGGER_SWITCH_MAX`.
 - `TerrainTileLoader.cpp` and `TriggerMgr.cpp`: `0x5a` and `0x5b` are
   `ROCKTILE_A_BROKEN` and `ROCKTILE_B_BROKEN` (`ToggleTileId.h`).

@@ -12,7 +12,7 @@ files of other lanes. Remove an item when it is done.
   `CBrickStack::IsClaimCandidate`, `CLatencyList::Dispatch(NetConnectionType)`.
   `b32` parameters: the `clearEndpointFlags` chain, `BeginPickupAnimation`'s
   `forced` and `countStats`, `TryAttackRememberedTarget`'s parameter.
-- `CBattlezAiController` methods defined outside the Battlez files still say
+- `CCompConAI` methods defined outside the Battlez files still say
   `i32` and `return 1`: `StepDefenderUnit` (`GruntStateStep.cpp`),
   `ScanRegion` (`GruntTileScan.cpp`), `RerouteSwitchSeeker` (`TileScan.cpp`).
   Tests of their results written `!= 0`: `Grunt.cpp`, `GruntStateStep.cpp`,
@@ -42,15 +42,14 @@ files of other lanes. Remove an item when it is done.
 
 ## Files and ownership
 
-- `BattlezMapConfig.{h,cpp}` holds `CBattlezAiController` and should be named
-  for it (123 includers). `BattlezRepath.cpp` holds the goo-puddle route,
+- `BattlezRepath.cpp` holds the goo-puddle route,
   `BattlezRetarget.cpp` the spy carrier, `BzKindDispatch.cpp` is
   `CLatencyList::Dispatch`. `BzState.h` declares nothing and only gathers six
   includes for `BootyStateActivate.cpp`.
 - Out-of-line copies of inline functions sit in Battlez files and belong in
   their owners' headers: `CUserLogic::GetScreenPos`,
-  `CGrunt::IsAtSavedScreenPos` and `CLevelPlane::SnapToTileCenter`
-  (`BattlezMapConfig.cpp`), `CGrunt::GetTilePos` (`BattlezUnitStep.cpp`), the
+  `CGrunt::IsAtSavedScreenPos` and `CPlane::SnapToTileCenter`
+  (`CompConAI.cpp`), `CGrunt::GetTilePos` (`BattlezUnitStep.cpp`), the
   two `CGrunt` setters in `BattlezGruntInline.h`.
 - Check the object boundary between `battlezdlgcolors` and `customleveldlg`:
   the `CBattlezDlgCustom` constructor is in the first, the rest of the class

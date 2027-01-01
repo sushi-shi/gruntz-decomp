@@ -77,7 +77,7 @@ Each was measured in the named unit: the callers keep their score, and under
 - `CImage.cpp`: `SetOrigin(desc, format)` in `LoadDispatch`.
 - `WwdGameObjectRender.cpp`: `Clear()` in `CWwdGameObject::Setup`; the macro
   `CLEAR_WWD_GAME_OBJECT_CHILDREN` becomes the body of `Clear`.
-- `LevelPlane.cpp`: `SetTileSizeFromImageSet(set)` in `Read` and
+- `Plane.cpp`: `SetTileSizeFromImageSet(set)` in `Read` and
   `SetTileSizeFromImage(f)` in `SetTileSizeFromImageSet`. `Load` and
   `DeactivateDistantObjects` move by one load order (99.98, 99.93).
 - `SoundMgr.cpp`: `AddCue(cue, key)` in `LoadCueFromSource` and
@@ -119,7 +119,7 @@ By the rule, not measured:
 
 - `DDrawSubMgrPages.h`, `DDrawSurfacePair.h`: `CVirtPage` stands in front of
   `CDDrawFrontSurface`.
-- `DDrawWorkerHost.h`: `CWwdGridIter` and `CWwdSpatialMgr` stand in front of
-  `CLevelPlane`.
+- `Plane.h`: `CWwdGridIter` and `CWwdSpatialMgr` stand in front of
+  `CPlane`.
 - `DDSurface.h`: `~CDDSurface` is defined in front of `Unlock` and `Scale`.
 - `AniElement.h`: `~CAni` is an inline member; `AniMgr.cpp` keeps it.

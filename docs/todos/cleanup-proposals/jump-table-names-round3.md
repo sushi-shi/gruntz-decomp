@@ -30,10 +30,6 @@ and remove it when the source has it.
 | ours | retail | evidence |
 | :-- | :-- | :-- |
 | `struct Coord` | `class CPoint` | `Coord::Set(int, int)` returns `this`: it is the constructor `CPoint(int, int)`, the only name tried (0.22). `GetRandomWaypoint` returns it by value |
-| `struct GruntDirectionCell` | `class CDirection` | `bool operator==(const CDirection&, const CDirection&)` and `operator!=`, free functions, the first spelling of the list for both (0.07 and 0.12). The tree has `CDirection` beside it |
-| `struct BrickzNode` | `struct PATHNODE` | the seven members of `CMapMgr` that mention it fit with it and not without it |
-| `class CLevelPlane` | `class CPlane` | `SetValue`, `GetValue` and `Align`, three narrow slots (0.10, 0.10, 0.02) |
-| `class CGameLevel` | `class CWorldMgr` | `ActivateObjects` and `DeactivateObjects` (0.10 and 0.05) |
 
 - `CPlane::Align` returns a `POINT`, the game's functions a `CPoint`: the engine
   does not use MFC's classes.
@@ -385,8 +381,6 @@ and remove it when the source has it.
 | 0x1fd50 `IsGruntzCDInAnyDrive` | `int CD_ExistGame()` | 0.02 | 0.20 | 37752 | 9 | likely | the file's prefix is `CD_`, with the `Exist` of `CD_ExistFile` and `SF_Exist` |
 | 0x1fd70 `CdFileExists` | `int CD_ExistFile(const char*)` | 0.10 | 0.25 | 5000 | 5 | likely | `ExistFile` with a prefix, as `SF_ExistFile` |
 | 0x1fde0 `CheckCdRomRegistry` | `char CD_GetDriveLetter()` | 0.10 | 0.77 | 9700 | 10 | likely | the prefix of `CD_ExistFile` |
-| 0x3c7f0 `SameGruntDirection` | `bool operator==(const CDirection&, const CDirection&)` | 0.07 | 0.37 | 1 |  | proven | both operators in the plain spelling, the first of the list |
-| 0x3c820 `DifferentGruntDirection` | `bool operator!=(const CDirection&, const CDirection&)` | 0.12 | 0.22 | 1 |  | proven | both operators in the plain spelling, the first of the list |
 | 0x6b330 `CGameLevel::PointInBounds` | `int PtInRect(RECT*, int, int)` | 0.10 | 0.20 | 1 |  | proven | the declaration of NOLF's `Globals.h` |
 | 0xebd30 `Cmd_ResetScroll` | `void ScreenPos_Reset()` | 0.12 | 0.59 | 12 million | 0.1 | proven | all four functions of the file share `ScreenPos_` |
 | 0xebd70 `UpdateMgrScroll` | `void ScreenPos_Update(CGruntzMgr*, CGruntzStatusBar*, int)` | 0.05 | 1.09 | 12 million | 0.1 | proven | all four functions of the file share `ScreenPos_` |

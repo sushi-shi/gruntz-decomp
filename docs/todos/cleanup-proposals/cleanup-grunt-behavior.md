@@ -71,7 +71,7 @@ search for the name.
   `StartDeathMovement`, `UpdatePickupAnimation`; parameters of
   `ResetIdleAnimation` (all), `UpdateArrival` (both), `BeginPickupAnimation`
   (`forced`, `countStats`), `fromProjectile`, `requireTargetAtTile`.
-- `b32` in `MapMgr.h` (`CanStepBetween`), `GameLevel.h` (`PointInBounds`) and
+- `b32` in `MapMgr.h` (`CanStepBetween`), `WorldMgr.h` (`PointInBounds`) and
   `UserLogic.h` (`ApplyAnimation`'s `advanceImmediately`), for the same reason.
 - `b32` for the 0/1 results of `CGrunt::MoveTo`, `IsWithinReach`,
   `IsInToyUseRange`, `ClaimSwitchTile`, `StepCompassMove`, `StepGruntMovement`
@@ -125,7 +125,7 @@ expand. Their place is the class header. This is placement evidence only: with
 `FindAnimation` inline at every site, `StartDeath` and `StartExitAnimation`
 fall to about 89, because our compile expands calls retail keeps.
 
-- `CGameLevel::PointInBounds` (`0x06b330`) to `GameLevel.h`. The macro pairs
+- `CWorldMgr::PointInBounds` (`0x06b330`) to `WorldMgr.h`. The macro pairs
   `PLAY_*_IF_VISIBLE` and `PLAY_*_IN_VIEW` (`GruntSpriteMacros.h`) differ only
   in calling it or expanding it, so they are probably one pair.
 - `AnimationRegistry::FindAnimation` (`0x06b2a0`) to `AnimationRegistry.h`. The
@@ -162,7 +162,7 @@ Replace the numbers below; the group names take the prefix `VOICE_`.
 | `0x335` | `VOICE_CHECKPOINT_BAD` | `TriggerMgrGrid.cpp:834` |
 | `0x33e` | `VOICE_CURSOR_SCARED` | `Play.cpp:481`, `3404` |
 | `0x340` | `VOICE_CURSOR_BAD` | `Play.cpp:2531` |
-| `0x366` | `VOICE_ENEMYDETECT` | `BattlezMapConfig.cpp:2456`; `GruntArrivalScan.cpp:59`; `GruntArrivalUpdate.cpp:118`, `199`; `GruntBrickLayerStep.cpp:112`; `GruntChargeStep.cpp:120`; `GruntDefenseAlt.cpp:201`; `GruntDefenseLean.cpp:73`, `83`; `GruntDefenseStep.cpp:85`, `158`; `GruntDiggerStep.cpp:101`; `GruntGooSuckerStep.cpp:138`; `GruntPeerTracking.cpp:74`; `GruntPhaseStep.cpp:183`; `GruntReticleScan.cpp:132`; `GruntScanTarget.cpp:204`; `GruntSeekTarget.cpp:158`, `205`; `GruntWanderStep.cpp:102` |
+| `0x366` | `VOICE_ENEMYDETECT` | `CompConAI.cpp:2456`; `GruntArrivalScan.cpp:59`; `GruntArrivalUpdate.cpp:118`, `199`; `GruntBrickLayerStep.cpp:112`; `GruntChargeStep.cpp:120`; `GruntDefenseAlt.cpp:201`; `GruntDefenseLean.cpp:73`, `83`; `GruntDefenseStep.cpp:85`, `158`; `GruntDiggerStep.cpp:101`; `GruntGooSuckerStep.cpp:138`; `GruntPeerTracking.cpp:74`; `GruntPhaseStep.cpp:183`; `GruntReticleScan.cpp:132`; `GruntScanTarget.cpp:204`; `GruntSeekTarget.cpp:158`, `205`; `GruntWanderStep.cpp:102` |
 | `0x370` | `VOICE_ENEMYSELECT` | `Grunt.cpp:4161` |
 | `0x371` | `VOICE_ENEMYSELECT2` | `Grunt.cpp:4164` |
 | `0x38e` | `VOICE_GIVETOY` | `TriggerMgrGrid.cpp:1320` |

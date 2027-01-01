@@ -55,7 +55,7 @@ that an unrelated name fits the slot.
 - **Chat box and tab keys.** The input to the chat box, and the selection of a
   status bar tab in the A, S, D and G keys and in `OpenLevelOverlay`, are one
   inline helper each, with the receiver in a local. Not measured.
-- **Not helpers.** The `...OnMainPlane` functions of `CGameLevel` are ordinary
+- **Not helpers.** The `...OnMainPlane` functions of `CWorldMgr` are ordinary
   functions: inline, `OnUpdate` falls to 95.61 and `CWap::LoadSnapshot` from
   97.84 to 96.89. The 14 open-coded tests of `m_mainPlane` stay open-coded: as
   inline members of `CPlay`, `EnterMode` falls from 100 to 87.58.

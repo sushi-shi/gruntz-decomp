@@ -41,8 +41,8 @@ What this lane found and did not do, and why.
 
 ## Source
 
-- `CGameLevel::AxisProbe`, the resolvers and `PROBE_TILE` are probably nested
-  inline members, and `~CGameLevel` and `GetType` inline too: two functions of
+- `CWorldMgr::AxisProbe`, the resolvers and `PROBE_TILE` are probably nested
+  inline members, and `~CWorldMgr` and `GetType` inline too: two functions of
   `gamelevel` are still out of place. Made inline as they are, nine functions
   fell, so it was taken back.
 - `CPlay::SerializeHeader` and `CPreviewState::LoadPreviewImage` are `CState`

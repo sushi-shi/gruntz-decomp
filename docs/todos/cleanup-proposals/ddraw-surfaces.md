@@ -140,8 +140,8 @@ lane's tree and taken out again.
 
 - `FileMem.h`: an enum for the mode of `CArchiver::SetName`, 0 to write and 1 to
   read; `b32` for the virtuals that `DDrawSurfacePair.cpp` defines so.
-- `GameLevel.h`: the level's flag 4 that `CWap::Init`, `Demo.cpp` and
-  `PlayAssetLoad.cpp` set and `GameLevel.cpp` tests needs its name.
+- `WorldMgr.h`: the level's flag 4 that `CWap::Init`, `Demo.cpp` and
+  `PlayAssetLoad.cpp` set and `WorldMgr.cpp` tests needs its name.
 - `CreateOverlay` takes `RenderBufferFlags`; the enum stands in
   `DDrawSurfacePair.h`, which includes the header of `CreateOverlay`.
 - Repeated code that stays: the two `switch` statements of `Refresh` and

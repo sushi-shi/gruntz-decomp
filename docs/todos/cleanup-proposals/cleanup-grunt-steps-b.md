@@ -83,7 +83,7 @@ at 71b593f73 plus this lane, with the change applied and taken out again.
 
 ## Names
 
-- `CBattlezAiController::ScanRegion` is `RouteToNearbyBrick`.
+- `CCompConAI::ScanRegion` is `RouteToNearbyBrick`.
 - `CGruntHealthSprite::HealthUpdate` is `Update`; `CGruntToySprite::m_lastLayer`
   is `m_toyType`.
 - `PRIO` (`ScanGridMacros.h`) ranks a tool: `PICKUP_RANK`. The header scans no

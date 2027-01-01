@@ -28,8 +28,8 @@ lanes, rename files or join units. Remove an item when it is done.
 
 ## Helpers
 
-- `BltToSurface` in `Attract.cpp` is an inline member of `CRenderSurface`
-  (`DDrawSubMgrPages.h`), of the form
+- `BltToSurface` in `State.cpp` is an inline member of `CPage`
+  (`PageMgr.h`), of the form
   `void Blt(CDDSurface* source, RECT* rect = NULL)`. Three fades became exact
   with it. What the bytes need is a second arm that copies the same source
   through the same render surface and is dropped because its argument is
@@ -82,9 +82,9 @@ lanes, rename files or join units. Remove an item when it is done.
 - `CreateOverlay`'s second parameter is `RenderBufferFlags`. Write 0x30000 as
   `RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW` in
   `GruntzMgr.cpp`, `MenuState.cpp` and `Play.cpp`.
-- `WwdFlags` needs a member for bit 4: `CGameLevel::DispatchMove` then calls
+- `WwdFlags` needs a member for bit 4: `CWorldMgr::DispatchMove` then calls
   `ApplyMove` directly. `Demo.cpp` and `PlayAssetLoad.cpp` set it as a bare 4,
-  `GameLevel.cpp` tests it.
+  `WorldMgr.cpp` tests it.
 
 ## Names
 

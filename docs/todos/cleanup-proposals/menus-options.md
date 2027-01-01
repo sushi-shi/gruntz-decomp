@@ -41,8 +41,6 @@ verbs with 65 prefixes on the free functions of the other units gave nothing.
   `IDC_AGAIN`. Two lanes have put them off because the other one holds a user.
   Nobody holds `MultiStartDlg.cpp`, `BattlezDlgColors.cpp` or
   `CheckpointDlg.cpp` now: do it in one commit with `Dialogs.cpp`.
-- `CPlayerSlot::GetBattlezAiController` and its member are `GetCompConAI` and
-  `m_compConAI`, after the class (26 calls).
 
 Leads, one slot each, not applied: `CCheatMgr::AddCheat` as `SetCheat(const
 char*, unsigned int, unsigned long)`, `RegisterCheats` as `SetDefaultCheats`,

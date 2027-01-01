@@ -7,7 +7,7 @@ What this lane found and did not do, and why.
 - **The four functions still kept from another object** (`gruntz exact marks
   --source`) wait for an inline decision, not for a unit: `GetRandomNumber()`
   (0xcd00), `CSoundMgr::GetSound` (0x5b7e0), `CAni::RecordAt` (0x6b270),
-  `CLevelPlane::GetTileHandle` (0xd53a0). The budgets are in `helpers.md`.
+  `CPlane::GetTileHandle` (0xd53a0). The budgets are in `helpers.md`.
 - **`DDSurfaceKinds.cpp` may be four files**, one for each surface class. Cut by
   class the replay keeps retail's order, but nothing in Claw or Get Medieval
   parts them, so it was left.
@@ -16,7 +16,7 @@ What this lane found and did not do, and why.
   direction statics of `statusbaritem` (0x24e5c0 on), not of the status bar,
   whose own stand at 0xfd930. What is left is that `StartDestructWarning` follows
   its class's other methods and no initializer stands in front of it.
-- **`GameLevelMove.cpp` and `WwdSpatialMgr.cpp` are two objects**;
+- **`WorldMgrMove.cpp` and `WwdSpatialMgr.cpp` are two objects**;
   `engine.md` and the two `todo` rows of the names list say one.
   `WwdSpatialMgr.cpp` begins with `CObjectActivationGrid::OnFound` (0x168060).
   `OnFound`, `Init`, the grid's destructors and `FreeGrids` stand together in
@@ -27,10 +27,10 @@ What this lane found and did not do, and why.
 
 ## The precompiled header of the game
 
-- **`GameLevel.h` may be in it.** Retail has `CGameLevel::LookupTile` (0x82600)
+- **`WorldMgr.h` may be in it.** Retail has `CWorldMgr::LookupTile` (0x82600)
   behind the last function of `GruntzMapMgr.cpp`, and only the first one needs it;
-  ours writes it behind the first. Compiled with `GameLevel.h` in
-  `Gruntz/StdAfx.h` it is in place. `CLevelPlane::SetCell` (0x77dc0), which comes
+  ours writes it behind the first. Compiled with `WorldMgr.h` in
+  `Gruntz/StdAfx.h` it is in place. `CPlane::SetCell` (0x77dc0), which comes
   with it, then leaves its place in `gruntmgr`. A precompiled body stands where
   its offset in the header's stream falls among the unit's own, so both can be
   right with more in the header. Not applied: 82 functions below their best
@@ -40,13 +40,11 @@ What this lane found and did not do, and why.
 
 - **`GruntzStatusBar.cpp` does not fit its place** between `StatsMgr.cpp` and
   `StatusBarItem.cpp`; `StatusBar.cpp` does.
-- **Headers that keep an old name or folder.** `BattlezMapConfig.h` holds
-  `CCompConAI` (`CompConAI.h`; 123 files include it, among them those of the
-  inline-recovery lane), `Dialogs.h` the three `CBattlezDlg` classes. The
-  framework's headers with a right name still stand in `include/DDrawMgr`,
+- **Headers that keep an old name or folder.** `Dialogs.h` holds
+  the three `CBattlezDlg` classes. The framework's headers with a right name still stand in `include/DDrawMgr`,
   `include/Gruntz` and `include/Image`: `DynamicMgr.h`, `Logic.h`, `LogicMgr.h`,
   `DDrawPaletteRegistry.h`, `DDrawPaletteResource.h` and their inline headers,
-  `GameLevel.h`, `ImageSets.h`, `TileImageSet.h`, `AniMgr.h`, `SoundMgr.h`,
+  `WorldMgr.h`, `ImageSets.h`, `TileImageSet.h`, `AniMgr.h`, `SoundMgr.h`,
   `Sound.h`, `AniAdvanceCursor.h`, `WwdGrid.h`, `CImage.h`.
 - `CVirtPage::BlitDirtyRect` (0x164650), defined in `DDrawFrontSurface.cpp`, stands
   between two functions of `CDDrawFrontSurface` and is probably its member;

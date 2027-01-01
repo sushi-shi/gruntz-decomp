@@ -37,7 +37,7 @@ inline-trace` prints it.
   and a class fit no more often than chance. With the scheme of the registries
   (`Get<X>` returns a `C<X>*`) the plainest ones left are `CAniPage` and
   `CNode`; `GetStep(int)` fits with `CAniElement*`. Not enough to rename.
-- `CLevelPlane::WorldToViewport` (0xa000) as a member of `CPlane`: 353 of 95,920
+- `CPlane::WorldToViewport` (0xa000) as a member of `CPlane`: 353 of 95,920
   names fit. `WorldToLocal(long*, long*)` is the plainest; a lead only.
 
 ## Outside evidence on the engine's classes
@@ -51,11 +51,11 @@ runtime class names.
 
 ## Helpers
 
-- **`CLevelPlane::WorldToViewport` is an inline member.** Retail keeps its copy
+- **`CPlane::WorldToViewport` is an inline member.** Retail keeps its copy
   among the game's objects (0xa000, ours defines it in `ActionOptions.cpp`), and
   `CDynamicMgr::DrawObjectDebugGeometry` and `DrawObjectSortKeys` hold it expanded
   once each, beside eight calls and one call. Measured with the body in
-  `DDrawWorkerHost.h`: ours expands it three times and twice, so at three places
+  `Plane.h`: ours expands it three times and twice, so at three places
   too many. The six calls in `DrawObjectDebugRect` are right. The two functions fall
   to 62.76 and 34.63 with it, so it waits until they have the inline calls or the
   body cost they lack.
@@ -97,10 +97,10 @@ expanded. `AddCue` in the two loaders, as the flags lane says.
 
 ## Types and headers
 
-- `GameLevel.h`: the three grid cell sizes (`i32[2]`) and the three region sizes
+- `WorldMgr.h`: the three grid cell sizes (`i32[2]`) and the three region sizes
   (`LevelDims`) are `SIZE`. `CWwdSpatialMgr::Init` takes `SIZE*` now, and
   `LoadObjectRecords` and `UpdateActiveRegionSizes` of the plane then lose six and
-  three copies member by member. Users: `GameLevel.cpp`, `GruntzMgr.cpp`.
+  three copies member by member. Users: `WorldMgr.cpp`, `GruntzMgr.cpp`.
 - `DDrawPaletteResource.h`: a name for bit 1 of the four loaders' flag and of
   `m_flags`: take the system's twenty fixed colours
   (`PALETTE_RESOURCE_FLAG_SYSTEM_COLORS`).
@@ -109,10 +109,10 @@ expanded. `AddCue` in the two loaders, as the flags lane says.
   `LoadSnapshot` and of the archive calls is a flag word (`u32`), bit 1 of which
   traces object names; `CDynamicMgr` has it so now, `CWap` still says
   `LogicTypeId`.
-- `DDrawWorkerHost.h` and `Wap32.h`: results that `LevelPlane.cpp` defines as `b32`
+- `Plane.h` and `Wap32.h`: results that `Plane.cpp` defines as `b32`
   are declared `i32`.
 - `struct CWwdSpatialMgr` is a class; the forward declaration in
-  `DDrawWorkerHost.h` changes with it.
+  `Plane.h` changes with it.
 
 ## Files
 
@@ -121,7 +121,6 @@ expanded. `AddCue` in the two loaders, as the flags lane says.
   `WwdGameObjectFamily.h` and `WwdGameObjectFamilyInline.h` declare `CDynamic`,
   `CSprite` and the three classes beside them; `Gruntz/WwdGameObject.h` declares
   the record of a saved object and `CCallbackObject`; `WwdGridShell.h` declares
-  `CObjectActivationGrid`; `DrawSubWorkerInline.h` holds one inline member of
-  `CRenderSurface`.
-- `GameLevelMove.cpp` and `WwdSpatialMgr.cpp` are one object, as the list says
+  `CObjectActivationGrid`.
+- `WorldMgrMove.cpp` and `WwdSpatialMgr.cpp` are one object, as the list says
   already: the grid of the spatial manager stands between the two.

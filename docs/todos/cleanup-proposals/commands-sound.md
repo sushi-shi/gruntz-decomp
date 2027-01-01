@@ -40,7 +40,7 @@ item when it is done.
   get shorter in about ten files. Until then the callers can use
   `VOICE_ANY_VARIANT`, `VOICE_DEFAULT_PRIORITY` and `VOICE_DEFAULT_PERCENT`.
 - **Bare voice groups** in `Play.cpp`, `GruntMgr.cpp`, `GruntMgrGrid.cpp`,
-  `BootyStateActivate.cpp` and `BattlezMapConfig.cpp` have names in
+  `BootyStateActivate.cpp` and `CompConAI.cpp` have names in
   `VoiceGroupId.h`: 0x323 to 0x325 are `VOICE_ACKNOWLEDGE_GOODCOMMAND`,
   `_BADCOMMAND` and `_ATTACKCOMMAND`, 0x33e is `VOICE_CURSOR_SCARED`, 0x340
   `VOICE_CURSOR_BAD`.
