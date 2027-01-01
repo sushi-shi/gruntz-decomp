@@ -458,10 +458,10 @@ struct:CDDPalette	struct	CDDPalette	include/DDrawMgr/DirectDrawMgr.h	57	ours			n
 struct:DDModeInfo	struct	DDModeInfo	include/DDrawMgr/DirectDrawMgr.h	5	ours			not judged: no destructor or default constructor has a jump	6443227697bd	pending	
 struct:DisplayResolution	struct	DisplayResolution	include/DDrawMgr/DirectDrawMgr.h	11	ours			not judged: no destructor or default constructor has a jump	6443227697bd	keep	result of the resolution searches
 file:DynamicMgr.h	file	DynamicMgr.h	include/DDrawMgr/DynamicMgr.h	144	ours				5d1414dfe4c8	keep	inferred: named after its class, which the jump table names (was DDrawChildGroup.h)
-class:CDynamicMgr	class	CDynamicMgr	include/DDrawMgr/DynamicMgr.h	90	ours			not judged: no destructor or default constructor has a jump	b0b3f682799a	keep	inferred: jump table, CSprite* GetNextSprite(); the four engine registries are C<X>Mgr with Get<X>
+class:CDynamicMgr	class	CDynamicMgr	include/DDrawMgr/DynamicMgr.h	89	ours			not judged: no destructor or default constructor has a jump	b0b3f682799a	keep	inferred: jump table, CSprite* GetNextSprite(); the four engine registries are C<X>Mgr with Get<X>
 field:CDynamicMgr::m_activeGameObjectsById	field	CDynamicMgr::m_activeGameObjectsById	include/DDrawMgr/DynamicMgr.h	6	ours				cc304e2d7f4e	rename:m_activeObjectsById	holds CDynamic objects; cross-file
 field:CDynamicMgr::m_list	field	CDynamicMgr::m_list	include/DDrawMgr/DynamicMgr.h	41	ours				cc304e2d7f4e	keep	ours: the active objects in the order of their sort keys
-field:CDynamicMgr::m_registeredGameObjectsById	field	CDynamicMgr::m_registeredGameObjectsById	include/DDrawMgr/DynamicMgr.h	39	ours				cc304e2d7f4e	rename:m_objectsById	every object of the level, the parked ones too; cross-file
+field:CDynamicMgr::m_registeredGameObjectsById	field	CDynamicMgr::m_registeredGameObjectsById	include/DDrawMgr/DynamicMgr.h	41	ours				cc304e2d7f4e	rename:m_objectsById	every object of the level, the parked ones too; cross-file
 field:CDynamicMgr::m_spriteScanCursor	field	CDynamicMgr::m_spriteScanCursor	include/DDrawMgr/DynamicMgr.h	4	ours				cc304e2d7f4e	keep	ours: where GetNextSprite goes on
 field:CDynamicMgr::m_walkCursor	field	CDynamicMgr::m_walkCursor	include/DDrawMgr/DynamicMgr.h	6	ours				cc304e2d7f4e	keep	ours: where NextChild goes on
 method:CDynamicMgr::AddNamedSprite	method	CDynamicMgr::AddNamedSprite	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	renamed from CDynamicMgr::AttachSprite. done: sets a given sprite up with the logic of that name and enters it; LoadObjects only
@@ -511,7 +511,7 @@ method:CDynamicMgr::IsIdUnique	method	CDynamicMgr::IsIdUnique	include/DDrawMgr/D
 method:CDynamicMgr::IsReady	method	CDynamicMgr::IsReady	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	rename:Init	the override of CWapObj::IsReady, whose retail name is Init
 method:CDynamicMgr::IsValid	method	CDynamicMgr::IsValid	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CDynamicMgr::LoadObjects	method	CDynamicMgr::LoadObjects	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	ours: makes the objects of a save game
-method:CDynamicMgr::LookupRegisteredObject	method	CDynamicMgr::LookupRegisteredObject	include/DDrawMgr/DynamicMgr.h	15	ours			not judged: no retail address	8f21f7bdceb1	keep	ours: an object by its object id
+method:CDynamicMgr::LookupRegisteredObject	method	CDynamicMgr::LookupRegisteredObject	include/DDrawMgr/DynamicMgr.h	14	ours			not judged: no retail address	8f21f7bdceb1	keep	ours: an object by its object id
 method:CDynamicMgr::NextChild	method	CDynamicMgr::NextChild	include/DDrawMgr/DynamicMgr.h	57	ours			not judged: no retail address	8f21f7bdceb1	rename:GetNextObject	goes with GetNextSprite; cross-file
 method:CDynamicMgr::NextSpriteChild	method	CDynamicMgr::NextSpriteChild	include/DDrawMgr/DynamicMgr.h	3	ours			out	8f21f7bdceb1	rename:GetNextSprite	jump table: ?GetNextSprite@CDynamicMgr@@QAEPAVCSprite@@XZ fits 0x31250 at 0.05%, the plain one of several hits of a sweep of names; it returns a CSprite*, and with CSprite proven the name says what the function does; likely. cross-file (BattlezMapConfig.cpp)
 method:CDynamicMgr::PruneList	method	CDynamicMgr::PruneList	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	ours: deletes the active objects that do not ask to stay
@@ -614,7 +614,7 @@ method:CLogic::Archive	method	CLogic::Archive	include/DDrawMgr/Logic.h	1	ours			
 method:CLogic::CacheTargetId	method	CLogic::CacheTargetId	include/DDrawMgr/Logic.h	1	ours			not judged: library object	4830e6aea145	pending	
 method:CLogic::Consume	method	CLogic::Consume	include/DDrawMgr/Logic.h	1	ours			not judged: library object	4830e6aea145	pending	
 method:CLogic::Dispatch	method	CLogic::Dispatch	include/DDrawMgr/Logic.h	39	ours			not judged: no retail address	4830e6aea145	pending	
-method:CLogic::EventCode	method	CLogic::EventCode	include/DDrawMgr/Logic.h	12	ours			not judged: no retail address	4830e6aea145	pending	
+method:CLogic::EventCode	method	CLogic::EventCode	include/DDrawMgr/Logic.h	11	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::GetDispatch	method	CLogic::GetDispatch	include/DDrawMgr/Logic.h	28	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::GetSpeed	method	CLogic::GetSpeed	include/DDrawMgr/Logic.h	7	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::GetType	method	CLogic::GetType	include/DDrawMgr/Logic.h	0	ours			not judged: library object	4830e6aea145	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
@@ -1433,7 +1433,7 @@ macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	32	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	112	ours				b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1944	ours				b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1943	ours				b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	3	ours				f082d3d92718	keep	the font file and its renderer: the whole of one archive between NetMgr.lib and the FEC archive (config/link_archives.tsv, anon26)
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	keep	our name: a library class without RTTI or a jump. LithTech's later LithFont shares nothing with it
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	keep	our name: a library class without RTTI or a jump; draws and measures with the font it is given
@@ -2380,11 +2380,11 @@ method:CControlMgr::SetDirectionBits	method	CControlMgr::SetDirectionBits	includ
 method:CControlMgr::Update	method	CControlMgr::Update	include/Gruntz/ControlMgr.h	2	ours			fits	2bfb24085810	proven	jump table: common to the managers
 typedef:InputDirectionBits	typedef	InputDirectionBits	include/Gruntz/ControlMgr.h	0	ours				93f2ca92a0ec	pending	
 file:CoordNode.h	file	CoordNode.h	include/Gruntz/CoordNode.h	142	ours				512cc41e333c	pending	
-field:Coord::m_x	field	Coord::m_x	include/Gruntz/CoordNode.h	889	ours				61112bae0dd4	rename:x	goes with CPoint; branch lane/inline-recovery-cpoint
-field:Coord::m_y	field	Coord::m_y	include/Gruntz/CoordNode.h	883	ours				61112bae0dd4	rename:y	goes with CPoint; branch lane/inline-recovery-cpoint
+field:Coord::m_x	field	Coord::m_x	include/Gruntz/CoordNode.h	910	ours				61112bae0dd4	rename:x	goes with CPoint; branch lane/inline-recovery-cpoint
+field:Coord::m_y	field	Coord::m_y	include/Gruntz/CoordNode.h	903	ours				61112bae0dd4	rename:y	goes with CPoint; branch lane/inline-recovery-cpoint
 macro:UNSET_COORD	macro	UNSET_COORD	include/Gruntz/CoordNode.h	10	ours				0e02dd1c1bb7	pending	
-method:Coord::Set	method	Coord::Set	include/Gruntz/CoordNode.h	59	ours			not judged: no retail address	e60d84fa2e47	todo	CPoint has no Set: each use is a constructor or two assignments; the kept copy 0x75a10 is the constructor, not this
-struct:Coord	struct	Coord	include/Gruntz/CoordNode.h	605	ours			not judged: no destructor or default constructor has a jump	a43d56ba8832	rename:CPoint	MFC's CPoint: the kept constructor at 0x75a10 returns this and ??0CPoint@@QAE@HH@Z fits its slot (0.57%), Coord::Coord, Coord::Set, CCoord, GruntCoord do not; functions return it by value; branch lane/inline-recovery-cpoint has the replacement
+method:Coord::Set	method	Coord::Set	include/Gruntz/CoordNode.h	36	ours			not judged: no retail address	e60d84fa2e47	todo	CPoint has no Set: each use is a constructor or two assignments; the kept copy 0x75a10 is the constructor, not this
+struct:Coord	struct	Coord	include/Gruntz/CoordNode.h	671	ours			not judged: no destructor or default constructor has a jump	a43d56ba8832	rename:CPoint	MFC's CPoint: the kept constructor at 0x75a10 returns this and ??0CPoint@@QAE@HH@Z fits its slot (0.57%), Coord::Coord, Coord::Set, CCoord, GruntCoord do not; functions return it by value; branch lane/inline-recovery-cpoint has the replacement
 file:CoordPool.h	file	CoordPool.h	include/Gruntz/CoordPool.h	107	ours				10192b22cc40	pending	
 function:RecycleCoordList	function	RecycleCoordList	include/Gruntz/CoordPool.h	5	ours			not judged: no retail address	99da60d081fc	pending	
 global:g_coordPool	global	g_coordPool	include/Gruntz/CoordPool.h	75	ours				bb1b54786936	pending	
@@ -3233,7 +3233,7 @@ function:DrawTextToBackSurface	function	DrawTextToBackSurface	include/Gruntz/Gly
 function:DrawTextToOverlaySurface	function	DrawTextToOverlaySurface	include/Gruntz/GlyphStringDraw.h	30	ours			out	39bec0887813	pending	
 typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	207	lineage	nolf-global-point-in-rect			2d2e1469e6f9	auto:lineage	
 file:Grunt.h	file	Grunt.h	include/Gruntz/Grunt.h	59	ours				5dab704e7788	keep	holds CGrunt (RTTI)
-class:CGrunt	class	CGrunt	include/Gruntz/Grunt.h	545	rtti	RTTI class CGrunt		fits	49959b8ddadb	auto:rtti	
+class:CGrunt	class	CGrunt	include/Gruntz/Grunt.h	546	rtti	RTTI class CGrunt		fits	49959b8ddadb	auto:rtti	
 enum:CGruntDirectionData::NameSlot	enum	CGruntDirectionData::NameSlot	include/Gruntz/Grunt.h	0	ours				ecafb2571d1a	keep	names its domain
 enum:GruntAttackPose	enum	GruntAttackPose	include/Gruntz/Grunt.h	2	ours				ecafb2571d1a	keep	names its domain
 enum:GruntIdlePose	enum	GruntIdlePose	include/Gruntz/Grunt.h	0	ours				ecafb2571d1a	keep	names its domain
@@ -3269,9 +3269,9 @@ enumerator:GruntToyPose::GRUNT_TOY1	enumerator	GruntToyPose::GRUNT_TOY1	include/
 enumerator:GruntToyPose::GRUNT_TOY2	enumerator	GruntToyPose::GRUNT_TOY2	include/Gruntz/Grunt.h	9	ours				0930372d5118	proven	the animation suffix SetAnis loads into the slot (_ATTACK1, _IDLE1, _TOY-BREAK, _ITEM2)
 enumerator:GruntToyPose::GRUNT_TOY_BREAK	enumerator	GruntToyPose::GRUNT_TOY_BREAK	include/Gruntz/Grunt.h	4	ours				0930372d5118	proven	the animation suffix SetAnis loads into the slot (_ATTACK1, _IDLE1, _TOY-BREAK, _ITEM2)
 field:CGrunt::m_actionTargetsGrunt	field	CGrunt::m_actionTargetsGrunt	include/Gruntz/Grunt.h	12	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_activePickupType	field	CGrunt::m_activePickupType	include/Gruntz/Grunt.h	79	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_activePickupType	field	CGrunt::m_activePickupType	include/Gruntz/Grunt.h	80	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_activeSpell	field	CGrunt::m_activeSpell	include/Gruntz/Grunt.h	14	ours				ec113c272ff9	todo	retype: cross-file (Grunt.h): SpellId
-field:CGrunt::m_aiState	field	CGrunt::m_aiState	include/Gruntz/Grunt.h	81	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_aiState	field	CGrunt::m_aiState	include/Gruntz/Grunt.h	83	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_aiType	field	CGrunt::m_aiType	include/Gruntz/Grunt.h	49	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_animSetName	field	CGrunt::m_animSetName	include/Gruntz/Grunt.h	148	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_arrivalAction	field	CGrunt::m_arrivalAction	include/Gruntz/Grunt.h	20	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -3281,7 +3281,7 @@ field:CGrunt::m_arrivalPending	field	CGrunt::m_arrivalPending	include/Gruntz/Gru
 field:CGrunt::m_arrivalRerollTiming	field	CGrunt::m_arrivalRerollTiming	include/Gruntz/Grunt.h	20	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_arrivalTargetPx	field	CGrunt::m_arrivalTargetPx	include/Gruntz/Grunt.h	15	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_attackQueued	field	CGrunt::m_attackQueued	include/Gruntz/Grunt.h	35	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_attackTarget	field	CGrunt::m_attackTarget	include/Gruntz/Grunt.h	21	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_attackTarget	field	CGrunt::m_attackTarget	include/Gruntz/Grunt.h	20	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_attackTargetPx	field	CGrunt::m_attackTargetPx	include/Gruntz/Grunt.h	10	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_attackTiming	field	CGrunt::m_attackTiming	include/Gruntz/Grunt.h	6	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_attackWindupActive	field	CGrunt::m_attackWindupActive	include/Gruntz/Grunt.h	38	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -3289,21 +3289,21 @@ field:CGrunt::m_battlezTargetPlayerIndex	field	CGrunt::m_battlezTargetPlayerInde
 field:CGrunt::m_battlezTask	field	CGrunt::m_battlezTask	include/Gruntz/Grunt.h	8	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_blockedVoicePending	field	CGrunt::m_blockedVoicePending	include/Gruntz/Grunt.h	34	ours				ec113c272ff9	rename:m_enemyDetectVoicePending	it gates exactly one voice, 870 = [SG870] ENEMYDETECT in the game attributes file: set when a grunt spawns or goes back to wandering, cleared when the voice is played or no enemy is near
 field:CGrunt::m_bombRunStarting	field	CGrunt::m_bombRunStarting	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_brickPickupType	field	CGrunt::m_brickPickupType	include/Gruntz/Grunt.h	14	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_brickPickupType	field	CGrunt::m_brickPickupType	include/Gruntz/Grunt.h	13	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_busy	field	CGrunt::m_busy	include/Gruntz/Grunt.h	51	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_carriedToyType	field	CGrunt::m_carriedToyType	include/Gruntz/Grunt.h	12	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_cellRemovalNotified	field	CGrunt::m_cellRemovalNotified	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	rename:m_unregisteredFromBoard	says what its accessors say
 field:CGrunt::m_colorIndex	field	CGrunt::m_colorIndex	include/Gruntz/Grunt.h	18	ours				ec113c272ff9	todo	retype: cross-file (Grunt.h): holds a ColorTint, not a PickupType; StepBehavior draws TINT_ORANGE to TINT_CYAN and falls back to TINT_WHITE
 field:CGrunt::m_combatTiming	field	CGrunt::m_combatTiming	include/Gruntz/Grunt.h	4	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_commitPx	field	CGrunt::m_commitPx	include/Gruntz/Grunt.h	22	ours				ec113c272ff9	rename:m_previousTilePx	the tile it left with its last step; SnapBack returns there
-field:CGrunt::m_coordList	field	CGrunt::m_coordList	include/Gruntz/Grunt.h	20	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_coordList	field	CGrunt::m_coordList	include/Gruntz/Grunt.h	19	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_coordRetryCount	field	CGrunt::m_coordRetryCount	include/Gruntz/Grunt.h	11	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_daFlag	field	CGrunt::m_daFlag	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	the state dump prints it as [da=%d]
 field:CGrunt::m_deathAnimStarted	field	CGrunt::m_deathAnimStarted	include/Gruntz/Grunt.h	12	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_deathFrameSetName	field	CGrunt::m_deathFrameSetName	include/Gruntz/Grunt.h	6	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_deathType	field	CGrunt::m_deathType	include/Gruntz/Grunt.h	14	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_defenderPickupType	field	CGrunt::m_defenderPickupType	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_defenderPx	field	CGrunt::m_defenderPx	include/Gruntz/Grunt.h	56	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_defenderPx	field	CGrunt::m_defenderPx	include/Gruntz/Grunt.h	54	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_defenderQueuePosition	field	CGrunt::m_defenderQueuePosition	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_defenderRadius	field	CGrunt::m_defenderRadius	include/Gruntz/Grunt.h	31	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_directionData	field	CGrunt::m_directionData	include/Gruntz/Grunt.h	94	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -3330,7 +3330,7 @@ field:CGrunt::m_idleVariantActive	field	CGrunt::m_idleVariantActive	include/Grun
 field:CGrunt::m_idleWindowTiming	field	CGrunt::m_idleWindowTiming	include/Gruntz/Grunt.h	10	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_inCombat	field	CGrunt::m_inCombat	include/Gruntz/Grunt.h	52	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_killerPlayerIndex	field	CGrunt::m_killerPlayerIndex	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_lastTilePx	field	CGrunt::m_lastTilePx	include/Gruntz/Grunt.h	253	ours				ec113c272ff9	rename:m_tilePx	pixel centre of the tile the grunt occupies in the cell map
+field:CGrunt::m_lastTilePx	field	CGrunt::m_lastTilePx	include/Gruntz/Grunt.h	247	ours				ec113c272ff9	rename:m_tilePx	pixel centre of the tile the grunt occupies in the cell map
 field:CGrunt::m_lowStaminaCued	field	CGrunt::m_lowStaminaCued	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_movePosX	field	CGrunt::m_movePosX	include/Gruntz/Grunt.h	12	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_movePosY	field	CGrunt::m_movePosY	include/Gruntz/Grunt.h	12	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -3338,11 +3338,11 @@ field:CGrunt::m_moveSpeed	field	CGrunt::m_moveSpeed	include/Gruntz/Grunt.h	11	ou
 field:CGrunt::m_neighborScanEnabled	field	CGrunt::m_neighborScanEnabled	include/Gruntz/Grunt.h	19	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_orders	field	CGrunt::m_orders	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	renamed from CGrunt::m_payloads. done: holds GruntOrder records of 44 bytes, made by new with a zeroing constructor
 field:CGrunt::m_passableMask	field	CGrunt::m_passableMask	include/Gruntz/Grunt.h	54	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_pendingPickupType	field	CGrunt::m_pendingPickupType	include/Gruntz/Grunt.h	18	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_pendingPickupType	field	CGrunt::m_pendingPickupType	include/Gruntz/Grunt.h	19	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_pendingTrigger	field	CGrunt::m_pendingTrigger	include/Gruntz/Grunt.h	10	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_pendingTriggerPx	field	CGrunt::m_pendingTriggerPx	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_pickupAnimation	field	CGrunt::m_pickupAnimation	include/Gruntz/Grunt.h	63	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_playerIndex	field	CGrunt::m_playerIndex	include/Gruntz/Grunt.h	100	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_playerIndex	field	CGrunt::m_playerIndex	include/Gruntz/Grunt.h	99	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_poseAttack	field	CGrunt::m_poseAttack	include/Gruntz/Grunt.h	10	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_poseAttackIdle	field	CGrunt::m_poseAttackIdle	include/Gruntz/Grunt.h	6	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_poseDeath	field	CGrunt::m_poseDeath	include/Gruntz/Grunt.h	35	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -3401,7 +3401,7 @@ field:CGrunt::m_toyUseExclusionRect	field	CGrunt::m_toyUseExclusionRect	include/
 field:CGrunt::m_toyUseRect	field	CGrunt::m_toyUseRect	include/Gruntz/Grunt.h	16	ours				ec113c272ff9	rename:m_toyAA	the toy counterpart of the tool area
 field:CGrunt::m_toyVariantThreshold	field	CGrunt::m_toyVariantThreshold	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_triggerMgr	field	CGrunt::m_triggerMgr	include/Gruntz/Grunt.h	151	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_unitIndex	field	CGrunt::m_unitIndex	include/Gruntz/Grunt.h	74	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_unitIndex	field	CGrunt::m_unitIndex	include/Gruntz/Grunt.h	73	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_unusedBattleCell	field	CGrunt::m_unusedBattleCell	include/Gruntz/Grunt.h	8	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_vehicleLoopSound	field	CGrunt::m_vehicleLoopSound	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_walkVoiceTiming	field	CGrunt::m_walkVoiceTiming	include/Gruntz/Grunt.h	4	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -3420,16 +3420,17 @@ field:GruntOrder::m_arguments	field	GruntOrder::m_arguments	include/Gruntz/Grunt
 field:GruntOrder::m_type	field	GruntOrder::m_type	include/Gruntz/Grunt.h	1	ours				ec113c272ff9	pending	
 global:CGrunt::m_stateMap	global	CGrunt::m_stateMap	include/Gruntz/Grunt.h	1	ours				0e195ba36ef3	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGrunt>::s_table)
 macro:STOP_GRUNT_LOOP_SOUNDS	macro	STOP_GRUNT_LOOP_SOUNDS	include/Gruntz/Grunt.h	3	ours				ce2b6e190c89	keep	three sites; DestroyAnims is the same two calls
-method:CGrunt::AddHeadCoord	method	CGrunt::AddHeadCoord	include/Gruntz/Grunt.h	3	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::AddHeadCoord	method	CGrunt::AddHeadCoord	include/Gruntz/Grunt.h	4	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::AddTailCoord	method	CGrunt::AddTailCoord	include/Gruntz/Grunt.h	3	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::AdvanceAlongFacing	method	CGrunt::AdvanceAlongFacing	include/Gruntz/Grunt.h	2	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::AppendCoords	method	CGrunt::AppendCoords	include/Gruntz/Grunt.h	4	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::ApplyCombatHitEffects	method	CGrunt::ApplyCombatHitEffects	include/Gruntz/Grunt.h	1	ours			out	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::ApplyPendingBrick	method	CGrunt::ApplyPendingBrick	include/Gruntz/Grunt.h	2	ours			not judged: no retail address	dfc02efd0d2e	pending	
 method:CGrunt::ApplyPendingPickup	method	CGrunt::ApplyPendingPickup	include/Gruntz/Grunt.h	4	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::ApplyPickupAndClearPending	method	CGrunt::ApplyPickupAndClearPending	include/Gruntz/Grunt.h	2	ours			out	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::Archive	method	CGrunt::Archive	include/Gruntz/Grunt.h	0	ours			fits	dfc02efd0d2e	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CGrunt::ArmCombatTimeout	method	CGrunt::ArmCombatTimeout	include/Gruntz/Grunt.h	6	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
-method:CGrunt::ArrivalCell	method	CGrunt::ArrivalCell	include/Gruntz/Grunt.h	13	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::ArrivalCell	method	CGrunt::ArrivalCell	include/Gruntz/Grunt.h	14	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::Attack	method	CGrunt::Attack	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 18 states of the state map fit by their plain names (was StepAttackFire)
 method:CGrunt::Attack2	method	CGrunt::Attack2	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: with `Attack` (was StepAttackAction)
 method:CGrunt::AttackGrunt	method	CGrunt::AttackGrunt	include/Gruntz/Grunt.h	34	ours			fits	dfc02efd0d2e	keep	inferred: jump table: likely
@@ -3454,7 +3455,7 @@ method:CGrunt::Create	method	CGrunt::Create	include/Gruntz/Grunt.h	0	ours			fits
 method:CGrunt::CreatePowerupSprite	method	CGrunt::CreatePowerupSprite	include/Gruntz/Grunt.h	3	ours			fits	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::Death	method	CGrunt::Death	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 18 states of the state map fit by their plain names (was UpdateDeathAnimation)
 method:CGrunt::Decay	method	CGrunt::Decay	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 18 states of the state map fit by their plain names (was UpdateDecayFade)
-method:CGrunt::DefenderPosition	method	CGrunt::DefenderPosition	include/Gruntz/Grunt.h	5	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::DefenderPosition	method	CGrunt::DefenderPosition	include/Gruntz/Grunt.h	6	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::DeleteHeadOrder	method	CGrunt::DeleteHeadOrder	include/Gruntz/Grunt.h	3	ours			not judged: no retail address	dfc02efd0d2e	keep	renamed from CGrunt::DeleteHeadPayload. done
 method:CGrunt::Deselect	method	CGrunt::Deselect	include/Gruntz/Grunt.h	3	ours			fits	dfc02efd0d2e	proven	jump table: our own name, with `Select`
 method:CGrunt::DestroyAnims	method	CGrunt::DestroyAnims	include/Gruntz/Grunt.h	1	ours			out	dfc02efd0d2e	rename:StopLoopSounds	the body is STOP_GRUNT_LOOP_SOUNDS; no animation is touched (owner Grunt.h, caller TriggerMgr.cpp)
@@ -3473,7 +3474,7 @@ method:CGrunt::FinishActiveAction	method	CGrunt::FinishActiveAction	include/Grun
 method:CGrunt::FinishCombat	method	CGrunt::FinishCombat	include/Gruntz/Grunt.h	41	ours			not judged: no retail address	dfc02efd0d2e	pending	
 method:CGrunt::FinishToobMoveAnimation	method	CGrunt::FinishToobMoveAnimation	include/Gruntz/Grunt.h	1	ours			out	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::Freeze	method	CGrunt::Freeze	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 18 states of the state map fit by their plain names (was UpdateFreezeAnimation)
-method:CGrunt::GetActivePickupType	method	CGrunt::GetActivePickupType	include/Gruntz/Grunt.h	46	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::GetActivePickupType	method	CGrunt::GetActivePickupType	include/Gruntz/Grunt.h	45	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetAiState	method	CGrunt::GetAiState	include/Gruntz/Grunt.h	29	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetAiType	method	CGrunt::GetAiType	include/Gruntz/Grunt.h	1	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetArrivalAction	method	CGrunt::GetArrivalAction	include/Gruntz/Grunt.h	2	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
@@ -3495,7 +3496,7 @@ method:CGrunt::GetHeadCoord	method	CGrunt::GetHeadCoord	include/Gruntz/Grunt.h	1
 method:CGrunt::GetHealth	method	CGrunt::GetHealth	include/Gruntz/Grunt.h	8	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetNextCoord	method	CGrunt::GetNextCoord	include/Gruntz/Grunt.h	13	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetPassableMask	method	CGrunt::GetPassableMask	include/Gruntz/Grunt.h	1	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
-method:CGrunt::GetPlayerIndex	method	CGrunt::GetPlayerIndex	include/Gruntz/Grunt.h	138	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::GetPlayerIndex	method	CGrunt::GetPlayerIndex	include/Gruntz/Grunt.h	139	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetPowerupType	method	CGrunt::GetPowerupType	include/Gruntz/Grunt.h	19	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetRouteBlockedMask	method	CGrunt::GetRouteBlockedMask	include/Gruntz/Grunt.h	2	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetRoutePassableMask	method	CGrunt::GetRoutePassableMask	include/Gruntz/Grunt.h	4	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
@@ -3506,7 +3507,7 @@ method:CGrunt::GetStamina	method	CGrunt::GetStamina	include/Gruntz/Grunt.h	5	our
 method:CGrunt::GetTailCoord	method	CGrunt::GetTailCoord	include/Gruntz/Grunt.h	14	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetTilePos	method	CGrunt::GetTilePos	include/Gruntz/Grunt.h	3	ours			out	dfc02efd0d2e	rename:GetScreenTile	0x31c70 is the kept copy of the inline GetScreenTile with GetScreenPos expanded in it: exact on branch lane/inline-recovery-cpoint
 method:CGrunt::GetToyTimePercent	method	CGrunt::GetToyTimePercent	include/Gruntz/Grunt.h	3	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
-method:CGrunt::GetUnitIndex	method	CGrunt::GetUnitIndex	include/Gruntz/Grunt.h	113	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::GetUnitIndex	method	CGrunt::GetUnitIndex	include/Gruntz/Grunt.h	114	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetUserClassType	method	CGrunt::GetUserClassType	include/Gruntz/Grunt.h	0	ours			fits	dfc02efd0d2e	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CGrunt::GiveItem	method	CGrunt::GiveItem	include/Gruntz/Grunt.h	23	ours			fits	dfc02efd0d2e	proven	jump table: with `LoseItem` (was ApplyPickup)
 method:CGrunt::GruntInRadius	method	CGrunt::GruntInRadius	include/Gruntz/Grunt.h	28	ours			out	dfc02efd0d2e	todo	retype: b32 result: every caller tests it as a boolean; the 11 files of this lane now do
@@ -3539,11 +3540,11 @@ method:CGrunt::IsPtInToyAA	method	CGrunt::IsPtInToyAA	include/Gruntz/Grunt.h	7	o
 method:CGrunt::IsSelected	method	CGrunt::IsSelected	include/Gruntz/Grunt.h	3	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::IsSpawnProtected	method	CGrunt::IsSpawnProtected	include/Gruntz/Grunt.h	4	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::IsUnregisteredFromBoard	method	CGrunt::IsUnregisteredFromBoard	include/Gruntz/Grunt.h	2	ours		accessor:m_cellRemovalNotified	not judged: no retail address	d4c245714abb	keep	with m_unregisteredFromBoard
-method:CGrunt::LastTilePx	method	CGrunt::LastTilePx	include/Gruntz/Grunt.h	65	ours			not judged: no retail address	dfc02efd0d2e	rename:TilePx	with its member
+method:CGrunt::LastTilePx	method	CGrunt::LastTilePx	include/Gruntz/Grunt.h	68	ours			not judged: no retail address	dfc02efd0d2e	rename:TilePx	with its member
 method:CGrunt::Load	method	CGrunt::Load	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: the family Load, fits its slot (2 access forms fit: QM) (was LoadStateRecord)
 method:CGrunt::LoseItem	method	CGrunt::LoseItem	include/Gruntz/Grunt.h	4	ours			fits	dfc02efd0d2e	proven	jump table: with `GiveItem` (was LoseMovementTool)
 method:CGrunt::MarkUnregisteredFromBoard	method	CGrunt::MarkUnregisteredFromBoard	include/Gruntz/Grunt.h	1	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
-method:CGrunt::Move	method	CGrunt::Move	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 3 of 3 (was AdvanceMotion)
+method:CGrunt::Move	method	CGrunt::Move	include/Gruntz/Grunt.h	0	ours			fits	dfc02efd0d2e	proven	jump table: 3 of 3 (was AdvanceMotion)
 method:CGrunt::MoveTo	method	CGrunt::MoveTo	include/Gruntz/Grunt.h	24	ours			out	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::MoveToTile	method	CGrunt::MoveToTile	include/Gruntz/Grunt.h	58	ours			out	dfc02efd0d2e	todo	retype: b32 result: every caller tests it as a boolean; the 11 files of this lane now do
 method:CGrunt::Moving	method	CGrunt::Moving	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 18 states of the state map fit by their plain names (was UpdateWalkAnimation)
@@ -3688,7 +3689,7 @@ enumerator:DWELL_COOLDOWN_MS	enumerator	DWELL_COOLDOWN_MS	include/Gruntz/GruntAi
 enumerator:DWELL_REPATH_MS	enumerator	DWELL_REPATH_MS	include/Gruntz/GruntAiState.h	21	ours				5a30857600f9	pending	
 enumerator:DWELL_SEEK_PATH_MS	enumerator	DWELL_SEEK_PATH_MS	include/Gruntz/GruntAiState.h	11	ours				5a30857600f9	pending	
 enumerator:DWELL_STUCK_RESET_MS	enumerator	DWELL_STUCK_RESET_MS	include/Gruntz/GruntAiState.h	7	ours				5a30857600f9	rename:DWELL_WANDER_MS	every use is the wait before a grunt without an enemy walks to a random point of its extent; nothing is stuck and nothing is reset
-enumerator:GruntAiState::AISTATE_ATTACK	enumerator	GruntAiState::AISTATE_ATTACK	include/Gruntz/GruntAiState.h	26	ours				5a30857600f9	pending	
+enumerator:GruntAiState::AISTATE_ATTACK	enumerator	GruntAiState::AISTATE_ATTACK	include/Gruntz/GruntAiState.h	28	ours				5a30857600f9	pending	
 enumerator:GruntAiState::AISTATE_BATTLEZ_FINAL_ROUTE	enumerator	GruntAiState::AISTATE_BATTLEZ_FINAL_ROUTE	include/Gruntz/GruntAiState.h	5	ours				5a30857600f9	pending	
 enumerator:GruntAiState::AISTATE_BATTLEZ_ROUTE_TARGET	enumerator	GruntAiState::AISTATE_BATTLEZ_ROUTE_TARGET	include/Gruntz/GruntAiState.h	5	ours				5a30857600f9	pending	
 enumerator:GruntAiState::AISTATE_CHASE	enumerator	GruntAiState::AISTATE_CHASE	include/Gruntz/GruntAiState.h	30	ours				5a30857600f9	pending	
@@ -3804,11 +3805,11 @@ method:CGruntHealthSprite::ProcessState	method	CGruntHealthSprite::ProcessState	
 file:GruntIdentity.h	file	GruntIdentity.h	include/Gruntz/GruntIdentity.h	60	ours				7b756822b736	pending	
 enumerator:GRUNT_IDENTITY_COMPONENT_MASK	enumerator	GRUNT_IDENTITY_COMPONENT_MASK	include/Gruntz/GruntIdentity.h	2	ours				24c431a5f6e8	pending	
 enumerator:GRUNT_IDENTITY_PLAYER_SHIFT	enumerator	GRUNT_IDENTITY_PLAYER_SHIFT	include/Gruntz/GruntIdentity.h	2	ours				24c431a5f6e8	pending	
-field:GruntIdentity::m_playerIndex	field	GruntIdentity::m_playerIndex	include/Gruntz/GruntIdentity.h	16	ours				8e72800c4892	pending	
-field:GruntIdentity::m_unitIndex	field	GruntIdentity::m_unitIndex	include/Gruntz/GruntIdentity.h	15	ours				8e72800c4892	pending	
+field:GruntIdentity::m_playerIndex	field	GruntIdentity::m_playerIndex	include/Gruntz/GruntIdentity.h	7	ours				8e72800c4892	pending	
+field:GruntIdentity::m_unitIndex	field	GruntIdentity::m_unitIndex	include/Gruntz/GruntIdentity.h	7	ours				8e72800c4892	pending	
 method:GruntIdentity::UnpackPlayerIndex	method	GruntIdentity::UnpackPlayerIndex	include/Gruntz/GruntIdentity.h	9	ours			not judged: no retail address	e25f1f974c33	pending	
 method:GruntIdentity::UnpackUnitIndex	method	GruntIdentity::UnpackUnitIndex	include/Gruntz/GruntIdentity.h	8	ours			not judged: no retail address	e25f1f974c33	pending	
-struct:GruntIdentity	struct	GruntIdentity	include/Gruntz/GruntIdentity.h	22	ours			not judged: no destructor or default constructor has a jump	8a96b956516a	pending	
+struct:GruntIdentity	struct	GruntIdentity	include/Gruntz/GruntIdentity.h	21	ours			not judged: no destructor or default constructor has a jump	8a96b956516a	pending	
 file:GruntIndicatorSprite.h	file	GruntIndicatorSprite.h	include/Gruntz/GruntIndicatorSprite.h	5	ours				03bd79f679cf	pending	
 file:GruntMgr.h	file	GruntMgr.h	include/Gruntz/GruntMgr.h	51	ours				daf1b93feb03	keep	inferred: named after its class, which the jump table names (was TriggerMgr.h)
 class:CGruntMgr	class	CGruntMgr	include/Gruntz/GruntMgr.h	94	ours			fits	cf5ec0618ca8	proven	jump table: destructor, Init(CWap*), Term, Archive, Save, Load, 25 members, CGrunt::Init(CGruntMgr*, ...)
@@ -3948,14 +3949,14 @@ function:IsCellPassable	function	IsCellPassable	include/Gruntz/GruntMgrRecords.h
 file:GruntMovementInline.h	file	GruntMovementInline.h	include/Gruntz/GruntMovementInline.h	27	ours				94a1455a2d7c	pending	
 function:FindAssignedEnemy	function	FindAssignedEnemy	include/Gruntz/GruntMovementInline.h	2	ours			not judged: no retail address	3176206b9de5	pending	
 function:IsGruntAtSavedScreenPos	function	IsGruntAtSavedScreenPos	include/Gruntz/GruntMovementInline.h	56	ours			not judged: no retail address	3176206b9de5	rename:CGrunt::IsAtSavedScreenPos	one inline member; 0x29a80 is its kept copy behind UpdateAllGruntz; see the proposals
-function:ScreenTile	function	ScreenTile	include/Gruntz/GruntMovementInline.h	73	ours			not judged: no retail address	3176206b9de5	keep	name fits; its CGrunt* body should read the sprite for each coordinate: FindNearestEnemy becomes exact, see proposals
+function:ScreenTile	function	ScreenTile	include/Gruntz/GruntMovementInline.h	80	ours			not judged: no retail address	3176206b9de5	keep	name fits; its CGrunt* body should read the sprite for each coordinate: FindNearestEnemy becomes exact, see proposals
 macro:MIRROR_GRUNT_ACROSS_ARRIVAL	macro	MIRROR_GRUNT_ACROSS_ARRIVAL	include/Gruntz/GruntMovementInline.h	2	ours				fce29ea5a99b	rename:BACK_OFF_FROM_ARRIVAL_CELL	the grunt walks to the tile opposite m_arrivalCell, away from the breakable tile it just bombed or found in its way; stays a macro: as an inline function its ScanCell calls are no longer expanded, retail expands all eight
 macro:RESUME_GRUNT_BATTLEZ_ADVANCE	macro	RESUME_GRUNT_BATTLEZ_ADVANCE	include/Gruntz/GruntMovementInline.h	2	ours				fce29ea5a99b	pending	
 file:GruntMovementMacros.h	file	GruntMovementMacros.h	include/Gruntz/GruntMovementMacros.h	22	ours				164f03efaf43	pending	
 macro:ATTACK_GRUNT	macro	ATTACK_GRUNT	include/Gruntz/GruntMovementMacros.h	26	ours				c5a092b866ab	pending	
 macro:COMMIT_HIT_AND_RUN_ATTACK	macro	COMMIT_HIT_AND_RUN_ATTACK	include/Gruntz/GruntMovementMacros.h	3	ours				c5a092b866ab	pending	
 macro:COPY_LAST_TILE_TO_DEFENDER	macro	COPY_LAST_TILE_TO_DEFENDER	include/Gruntz/GruntMovementMacros.h	0	ours				c5a092b866ab	todo	no user left after this lane; delete
-macro:DECLARE_SNAPPED_SCREEN_PIXEL_PAIR	macro	DECLARE_SNAPPED_SCREEN_PIXEL_PAIR	include/Gruntz/GruntMovementMacros.h	6	ours				c5a092b866ab	pending	
+macro:DECLARE_SNAPPED_SCREEN_PIXEL_PAIR	macro	DECLARE_SNAPPED_SCREEN_PIXEL_PAIR	include/Gruntz/GruntMovementMacros.h	5	ours				c5a092b866ab	pending	
 macro:FIND_NEAREST_ENEMY_AT_TARGET	macro	FIND_NEAREST_ENEMY_AT_TARGET	include/Gruntz/GruntMovementMacros.h	7	ours				c5a092b866ab	pending	
 macro:FIND_NEAREST_ENEMY_AT_TARGET_WITH_FLAG	macro	FIND_NEAREST_ENEMY_AT_TARGET_WITH_FLAG	include/Gruntz/GruntMovementMacros.h	2	ours				c5a092b866ab	keep	retail clears the flag before the search in Hit and Runner and Object Guard, after it in the others
 macro:GRUNT_AT_SAVED_SCREEN_POS	macro	GRUNT_AT_SAVED_SCREEN_POS	include/Gruntz/GruntMovementMacros.h	1	ours				c5a092b866ab	pending	
@@ -3977,7 +3978,7 @@ macro:MV_SE	macro	MV_SE	include/Gruntz/GruntMovementMacros.h	2	ours				c5a092b86
 macro:MV_SW	macro	MV_SW	include/Gruntz/GruntMovementMacros.h	2	ours				c5a092b866ab	pending	
 macro:MV_VEC	macro	MV_VEC	include/Gruntz/GruntMovementMacros.h	0	ours				c5a092b866ab	pending	
 macro:MV_W	macro	MV_W	include/Gruntz/GruntMovementMacros.h	2	ours				c5a092b866ab	pending	
-macro:PIXEL_PAIR_NOT_AT_POSITION	macro	PIXEL_PAIR_NOT_AT_POSITION	include/Gruntz/GruntMovementMacros.h	1	ours				c5a092b866ab	pending	
+macro:PIXEL_PAIR_NOT_AT_POSITION	macro	PIXEL_PAIR_NOT_AT_POSITION	include/Gruntz/GruntMovementMacros.h	0	ours				c5a092b866ab	pending	
 macro:SETDIR	macro	SETDIR	include/Gruntz/GruntMovementMacros.h	18	ours				c5a092b866ab	todo	cross-file (GruntMovementMacros.h, one user): store x before y, as every arm of retail does (86.17 to 86.01), and drop this->
 macro:SET_GRUNT_ARRIVAL_TARGET	macro	SET_GRUNT_ARRIVAL_TARGET	include/Gruntz/GruntMovementMacros.h	0	ours				c5a092b866ab	todo	retail copies the identity as one Coord (Coord targetId = {player, unit}; m_arrivalCell = targetId;), not member by member; no site of this lane uses the macro any more, HitAndRunner and SmartChaser rise without it
 file:GruntNeighborhoodInline.h	file	GruntNeighborhoodInline.h	include/Gruntz/GruntNeighborhoodInline.h	1	ours				31ced3adcdfa	pending	
@@ -4407,7 +4408,7 @@ enumerator:IDC_SETSKILL_SKILL	enumerator	IDC_SETSKILL_SKILL	include/Gruntz/Grunt
 enumerator:WARP_UNSET	enumerator	WARP_UNSET	include/Gruntz/GruntzDebugDialog.h	6	ours				549cea210234	pending	
 function:Debug_GruntTypeDlg	function	Debug_GruntTypeDlg	include/Gruntz/GruntzDebugDialog.h	1	ours			fits	51a9d53981da	proven	jump table: named after the dialog resource, 12 of 12 (was DebugGruntTypeDialogProc)
 file:GruntzMapMgr.h	file	GruntzMapMgr.h	include/Gruntz/GruntzMapMgr.h	103	ours				875445d2d820	keep	named for its class
-class:CGruntzMapMgr	class	CGruntzMapMgr	include/Gruntz/GruntzMapMgr.h	32	rtti	RTTI class CGruntzMapMgr		fits	21d440cf12dc	auto:rtti	
+class:CGruntzMapMgr	class	CGruntzMapMgr	include/Gruntz/GruntzMapMgr.h	30	rtti	RTTI class CGruntzMapMgr		fits	21d440cf12dc	auto:rtti	
 field:CGruntzMapMgr::m_arr	field	CGruntzMapMgr::m_arr	include/Gruntz/GruntzMapMgr.h	11	ours				42cdf75f5cc4	rename:m_exitCells	only MarkExitArea of BrickzLoad.cpp fills it, with the cells around an exit, and empties it again; BrickzLoad.cpp uses it
 field:CGruntzMapMgr::m_reserved90	field	CGruntzMapMgr::m_reserved90	include/Gruntz/GruntzMapMgr.h	5	ours		address-name		bdd045a12b22	rename:m_unusedSaved	zeroed by BuildCellAttributes, saved and loaded, never read; BrickzLoad.cpp uses it
 method:CGruntzMapMgr::AcquireCellOccupancy	method	CGruntzMapMgr::AcquireCellOccupancy	include/Gruntz/GruntzMapMgr.h	8	ours			not judged: no retail address	6bcbcf7bc36a	keep	our name; body in MapCellInline.h
@@ -5767,14 +5768,14 @@ enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_W_2	enumerator	MovingDeathTileS
 enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_W_3	enumerator	MovingDeathTileSetBId::MOVING_DEATH_B_W_3	include/Gruntz/MovingDeathTileId.h	1	ours				768b64fd6e74	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
 enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_W_4	enumerator	MovingDeathTileSetBId::MOVING_DEATH_B_W_4	include/Gruntz/MovingDeathTileId.h	1	ours				768b64fd6e74	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
 file:MovingLogic.h	file	MovingLogic.h	include/Gruntz/MovingLogic.h	130	ours				3fa822f582e0	pending	
-class:CMovingLogic	class	CMovingLogic	include/Gruntz/MovingLogic.h	9	rtti	RTTI class CMovingLogic		fits	2c4275bda43c	auto:rtti	
+class:CMovingLogic	class	CMovingLogic	include/Gruntz/MovingLogic.h	10	rtti	RTTI class CMovingLogic		fits	2c4275bda43c	auto:rtti	
 field:CMovingLogic::m_collisionFlags	field	CMovingLogic::m_collisionFlags	include/Gruntz/MovingLogic.h	8	ours				182385d04a16	pending	
 field:CMovingLogic::m_motion	field	CMovingLogic::m_motion	include/Gruntz/MovingLogic.h	9	ours				182385d04a16	pending	
 field:CMovingLogic::m_moveFlags	field	CMovingLogic::m_moveFlags	include/Gruntz/MovingLogic.h	7	ours				182385d04a16	pending	
 field:CMovingLogic::m_previousScreenPosition	field	CMovingLogic::m_previousScreenPosition	include/Gruntz/MovingLogic.h	14	ours				182385d04a16	pending	
 global:g_defaultMaxStep	global	g_defaultMaxStep	include/Gruntz/MovingLogic.h	1	ours				6cd257bc3f3e	pending	
 method:CMovingLogic::Archive	method	CMovingLogic::Archive	include/Gruntz/MovingLogic.h	1	ours			not judged: library object	90e95a9a3405	keep	inferred: jump table: the family Archive, whose overrides share one signature; this class has no jump of its own (was SerializeDispatch)
-method:CMovingLogic::FinalizeStep	method	CMovingLogic::FinalizeStep	include/Gruntz/MovingLogic.h	0	ours			out	90e95a9a3405	pending	
+method:CMovingLogic::FinalizeStep	method	CMovingLogic::FinalizeStep	include/Gruntz/MovingLogic.h	1	ours			out	90e95a9a3405	pending	
 method:CMovingLogic::GetUserClassType	method	CMovingLogic::GetUserClassType	include/Gruntz/MovingLogic.h	0	ours			fits	90e95a9a3405	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CMovingLogic::Motion	method	CMovingLogic::Motion	include/Gruntz/MovingLogic.h	31	ours			not judged: no retail address	90e95a9a3405	pending	
 method:CMovingLogic::Move	method	CMovingLogic::Move	include/Gruntz/MovingLogic.h	2	ours			not judged: library object	90e95a9a3405	proven	jump table: 3 of 3 (was AdvanceMotion)
@@ -6260,9 +6261,9 @@ struct:NetNormalMsg	struct	NetNormalMsg	include/Gruntz/NetPackets.h	2	ours			not
 union:CNetWireMsg	union	CNetWireMsg	include/Gruntz/NetPackets.h	1	ours				b4e54520a4ef	keep	ours; the views of a received message that CMulti::ProcessMessage uses; casts of its void* would do, see the proposals
 file:ObList.h	file	ObList.h	include/Gruntz/ObList.h	18	ours				0c50b114de78	pending	
 file:ObjTypeRegistrars.h	file	ObjTypeRegistrars.h	include/Gruntz/ObjTypeRegistrars.h	2	ours				b4ac5a8312ae	pending	
-file:ObjectCoordInline.h	file	ObjectCoordInline.h	include/Gruntz/ObjectCoordInline.h	9	ours				a4ace4bcf6a6	pending	
+file:ObjectCoordInline.h	file	ObjectCoordInline.h	include/Gruntz/ObjectCoordInline.h	10	ours				a4ace4bcf6a6	pending	
 function:FrameSize	function	FrameSize	include/Gruntz/ObjectCoordInline.h	0	ours			not judged: no retail address	70a44f42fa02	pending	
-function:ScreenPos	function	ScreenPos	include/Gruntz/ObjectCoordInline.h	22	ours			not judged: no retail address	70a44f42fa02	pending	
+function:ScreenPos	function	ScreenPos	include/Gruntz/ObjectCoordInline.h	25	ours			not judged: no retail address	70a44f42fa02	pending	
 macro:CENTER_OBJECT_ON_TILE	macro	CENTER_OBJECT_ON_TILE	include/Gruntz/ObjectCoordInline.h	9	ours				fdd7fef7d4d0	pending	
 file:ObjectDropper.h	file	ObjectDropper.h	include/Gruntz/ObjectDropper.h	4	ours				3bfcd02bebcd	keep	named for CObjectDropper (RTTI)
 class:CObjectDropper	class	CObjectDropper	include/Gruntz/ObjectDropper.h	11	rtti	RTTI class CObjectDropper		fits	fa8f6177b348	auto:rtti	
@@ -6385,7 +6386,7 @@ enumerator:PickupType::PICKUP_BLUEBRICK	enumerator	PickupType::PICKUP_BLUEBRICK	
 enumerator:PickupType::PICKUP_BOMB	enumerator	PickupType::PICKUP_BOMB	include/Gruntz/PickupType.h	37	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BOOMERANG	enumerator	PickupType::PICKUP_BOOMERANG	include/Gruntz/PickupType.h	20	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BRICK	enumerator	PickupType::PICKUP_BRICK	include/Gruntz/PickupType.h	31	ours				a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_BRICKZ_FIRST	enumerator	PickupType::PICKUP_BRICKZ_FIRST	include/Gruntz/PickupType.h	7	ours				a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_BRICKZ_FIRST	enumerator	PickupType::PICKUP_BRICKZ_FIRST	include/Gruntz/PickupType.h	8	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BRICKZ_LAST	enumerator	PickupType::PICKUP_BRICKZ_LAST	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BROWNBRICK	enumerator	PickupType::PICKUP_BROWNBRICK	include/Gruntz/PickupType.h	5	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_CLUB	enumerator	PickupType::PICKUP_CLUB	include/Gruntz/PickupType.h	14	ours				a97daf280bc3	pending	
@@ -6411,7 +6412,7 @@ enumerator:PickupType::PICKUP_HEALTH1	enumerator	PickupType::PICKUP_HEALTH1	incl
 enumerator:PickupType::PICKUP_HEALTH2	enumerator	PickupType::PICKUP_HEALTH2	include/Gruntz/PickupType.h	5	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_HEALTH3	enumerator	PickupType::PICKUP_HEALTH3	include/Gruntz/PickupType.h	5	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_HELPBOX	enumerator	PickupType::PICKUP_HELPBOX	include/Gruntz/PickupType.h	3	ours				a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_INVALID	enumerator	PickupType::PICKUP_INVALID	include/Gruntz/PickupType.h	13	ours				a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_INVALID	enumerator	PickupType::PICKUP_INVALID	include/Gruntz/PickupType.h	12	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_INVULNERABILITY	enumerator	PickupType::PICKUP_INVULNERABILITY	include/Gruntz/PickupType.h	9	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_JACKINTHEBOX	enumerator	PickupType::PICKUP_JACKINTHEBOX	include/Gruntz/PickupType.h	12	ours				a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_JUMPROPE	enumerator	PickupType::PICKUP_JUMPROPE	include/Gruntz/PickupType.h	12	ours				a97daf280bc3	pending	
@@ -8492,12 +8493,12 @@ class:CUserBase	class	CUserBase	include/Gruntz/UserLogic.h	2	rtti	RTTI class CUs
 class:CUserLogic	class	CUserLogic	include/Gruntz/UserLogic.h	261	rtti	RTTI class CUserLogic		fits	1478f6e8e213	auto:rtti	
 class:CWapX	class	CWapX	include/Gruntz/UserLogic.h	177	rtti	RTTI class CWapX		fits	1478f6e8e213	auto:rtti	
 field:CUserLogic::m_actBits	field	CUserLogic::m_actBits	include/Gruntz/UserLogic.h	3	ours				c17dd26e94db	pending	
-field:CUserLogic::m_deferredCallback	field	CUserLogic::m_deferredCallback	include/Gruntz/UserLogic.h	8	ours				c17dd26e94db	pending	
-field:CUserLogic::m_gatedCallback	field	CUserLogic::m_gatedCallback	include/Gruntz/UserLogic.h	8	ours				c17dd26e94db	pending	
-field:CUserLogic::m_gatedCallbackCode	field	CUserLogic::m_gatedCallbackCode	include/Gruntz/UserLogic.h	10	ours				c17dd26e94db	pending	
+field:CUserLogic::m_deferredCallback	field	CUserLogic::m_deferredCallback	include/Gruntz/UserLogic.h	5	ours				c17dd26e94db	pending	
+field:CUserLogic::m_gatedCallback	field	CUserLogic::m_gatedCallback	include/Gruntz/UserLogic.h	5	ours				c17dd26e94db	pending	
+field:CUserLogic::m_gatedCallbackCode	field	CUserLogic::m_gatedCallbackCode	include/Gruntz/UserLogic.h	8	ours				c17dd26e94db	pending	
 field:CUserLogic::m_logicObject	field	CUserLogic::m_logicObject	include/Gruntz/UserLogic.h	2	ours				c17dd26e94db	pending	
-field:CUserLogic::m_logicRecord	field	CUserLogic::m_logicRecord	include/Gruntz/UserLogic.h	128	ours				c17dd26e94db	pending	
-field:CUserLogic::m_object	field	CUserLogic::m_object	include/Gruntz/UserLogic.h	831	ours				c17dd26e94db	pending	
+field:CUserLogic::m_logicRecord	field	CUserLogic::m_logicRecord	include/Gruntz/UserLogic.h	127	ours				c17dd26e94db	pending	
+field:CUserLogic::m_object	field	CUserLogic::m_object	include/Gruntz/UserLogic.h	829	ours				c17dd26e94db	pending	
 field:CUserLogic::m_previousAnimationActId	field	CUserLogic::m_previousAnimationActId	include/Gruntz/UserLogic.h	112	ours				c17dd26e94db	pending	
 field:CUserLogic::m_reserved2c	field	CUserLogic::m_reserved2c	include/Gruntz/UserLogic.h	5	ours		address-name		d635bc4ed4be	pending	
 field:CWapX::m_blob	field	CWapX::m_blob	include/Gruntz/UserLogic.h	8	ours				c17dd26e94db	pending	
@@ -8544,13 +8545,13 @@ method:CUserLogic::Bump	method	CUserLogic::Bump	include/Gruntz/UserLogic.h	1	our
 method:CUserLogic::Create	method	CUserLogic::Create	include/Gruntz/UserLogic.h	68	ours			fits	8cd747b7efcb	proven	jump table: 2 of 2 (was Activate)
 method:CUserLogic::Deactivate	method	CUserLogic::Deactivate	include/Gruntz/UserLogic.h	68	ours			fits	8cd747b7efcb	proven	jump table: 1 slot (was OnLeaveActiveRegion)
 method:CUserLogic::FinalizeStep	method	CUserLogic::FinalizeStep	include/Gruntz/UserLogic.h	2	ours			out	8cd747b7efcb	pending	
-method:CUserLogic::GetAnimationActName	method	CUserLogic::GetAnimationActName	include/Gruntz/UserLogic.h	54	ours			not judged: no retail address	8cd747b7efcb	pending	
+method:CUserLogic::GetAnimationActName	method	CUserLogic::GetAnimationActName	include/Gruntz/UserLogic.h	55	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CUserLogic::GetScreenPos	method	CUserLogic::GetScreenPos	include/Gruntz/UserLogic.h	14	ours			out	8cd747b7efcb	todo	an inline that returns a CPoint by value (0x29a50 leaves the hidden pointer in eax, reads y before x as the arguments of a constructor); body cost 58; see the proposals
 method:CUserLogic::GetScreenTile	method	CUserLogic::GetScreenTile	include/Gruntz/UserLogic.h	30	ours			not judged: no retail address	8cd747b7efcb	todo	one member with ScanCell and GetTilePos, returns a CPoint by value; 0x31c70 is its kept copy
 method:CUserLogic::GetSpriteObject	method	CUserLogic::GetSpriteObject	include/Gruntz/UserLogic.h	191	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CUserLogic::GetUserClassType	method	CUserLogic::GetUserClassType	include/Gruntz/UserLogic.h	1	ours			fits	8cd747b7efcb	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CUserLogic::Hit	method	CUserLogic::Hit	include/Gruntz/UserLogic.h	1	ours			fits	8cd747b7efcb	proven	jump table: 2 of 2 (was AdvanceAnimation)
-method:CUserLogic::IsAnimationAct	method	CUserLogic::IsAnimationAct	include/Gruntz/UserLogic.h	97	ours			not judged: no retail address	8cd747b7efcb	pending	
+method:CUserLogic::IsAnimationAct	method	CUserLogic::IsAnimationAct	include/Gruntz/UserLogic.h	96	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CUserLogic::IsNotAnimationAct	method	CUserLogic::IsNotAnimationAct	include/Gruntz/UserLogic.h	27	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CUserLogic::LoadGruntTuningConstants	method	CUserLogic::LoadGruntTuningConstants	include/Gruntz/UserLogic.h	0	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CUserLogic::ProcessState	method	CUserLogic::ProcessState	include/Gruntz/UserLogic.h	1	ours			fits	8cd747b7efcb	proven	jump table: 52 of 52 logics (was FireActivation)
@@ -9240,9 +9241,9 @@ function:FillPolygon	function	FillPolygon	include/Image/RasterVtx.h	1	ours			not
 function:RotateRasterize	function	RotateRasterize	include/Image/RasterVtx.h	2	ours			not judged: library object	b7184d8200f0	pending	
 struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no destructor or default constructor has a jump	3b16a4205eb7	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	247	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	3748	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	3750	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	10216	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	10204	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	578	ours				384d2ce2574b	pending	
@@ -9417,7 +9418,7 @@ file:SmackMgrInline.h	file	SmackMgrInline.h	include/Io/SmackMgrInline.h	1	ours		
 file:BDefs.h	file	BDefs.h	include/Lith/BDefs.h	146	ours				f70edb6d4dfd	pending	
 macro:LTCLAMP	macro	LTCLAMP	include/Lith/BDefs.h	1	ours				d98233e542cf	pending	
 macro:ROUND	macro	ROUND	include/Lith/BDefs.h	1	lineage	blowfish-authentic-source-layer			8e605e6dbc03	auto:lineage	
-macro:SQR	macro	SQR	include/Lith/BDefs.h	45	ours				d98233e542cf	pending	
+macro:SQR	macro	SQR	include/Lith/BDefs.h	43	ours				d98233e542cf	pending	
 file:Lith/StdAfx.h	file	StdAfx.h	include/Lith/StdAfx.h	4	ours				3f466a8ccecd	pending	
 file:TypedList.h	file	TypedList.h	include/Lith/TypedList.h	155	ours				c66d46775e27	pending	
 class:CLTList	class	CLTList	include/Lith/TypedList.h	5	ours			not judged: no destructor or default constructor has a jump	3b641cb86825	pending	
@@ -10172,8 +10173,8 @@ file:Dynamic.h	file	Dynamic.h	include/Wap/Dynamic.h	143	ours				0537bc8e5366	kee
 class:CContainerObject	class	CContainerObject	include/Wap/Dynamic.h	22	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdGameObject. done: the class with the child list, CLASSID_WWD_CONTAINER_OBJECT, made by CreateContainerObject. The list's objects are typed CDynamic now, which the jump table proves for every game function that takes one. Ours: no RTTI, no string
 class:CDeferredObject	class	CDeferredObject	include/Wap/Dynamic.h	16	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDeferredObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
 class:CDotObject	class	CDotObject	include/Wap/Dynamic.h	18	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDotObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
-class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	687	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
-class:CSprite	class	CSprite	include/Wap/Dynamic.h	190	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: SetAni(CAni*, int), the result of GetNextSprite
+class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	685	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
+class:CSprite	class	CSprite	include/Wap/Dynamic.h	189	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: SetAni(CAni*, int), the result of GetNextSprite
 field:CContainerObject::m_children	field	CContainerObject::m_children	include/Wap/Dynamic.h	16	ours				e8943393f9e5	keep	renamed from CWwdGameObject::m_children. our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CContainerObject::m_reserved1f8	field	CContainerObject::m_reserved1f8	include/Wap/Dynamic.h	2	ours		address-name		a48dbf1dbd67	todo	renamed from CWwdGameObject::m_reserved1f8. @identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
 field:CDotObject::m_dotColor	field	CDotObject::m_dotColor	include/Wap/Dynamic.h	6	ours				e8943393f9e5	keep	renamed from CWwdDotObject::m_dotColor. our name; fits its readers and writers in this lane; uses in other lanes not re-read
@@ -10498,9 +10499,9 @@ enumerator:SCREEN_HALF_W_PX	enumerator	SCREEN_HALF_W_PX	include/Wap32/ScreenGeom
 enumerator:SCREEN_H_PX	enumerator	SCREEN_H_PX	include/Wap32/ScreenGeometry.h	34	ours				71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:SCREEN_W_PX	enumerator	SCREEN_W_PX	include/Wap32/ScreenGeometry.h	46	ours				71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 file:TileGeometry.h	file	TileGeometry.h	include/Wap32/TileGeometry.h	140	ours				94298d828130	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
-enumerator:TILE_HALF_PX	enumerator	TILE_HALF_PX	include/Wap32/TileGeometry.h	201	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:TILE_MASK_PX	enumerator	TILE_MASK_PX	include/Wap32/TileGeometry.h	63	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:TILE_SHIFT_PX	enumerator	TILE_SHIFT_PX	include/Wap32/TileGeometry.h	463	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:TILE_HALF_PX	enumerator	TILE_HALF_PX	include/Wap32/TileGeometry.h	202	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:TILE_MASK_PX	enumerator	TILE_MASK_PX	include/Wap32/TileGeometry.h	64	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:TILE_SHIFT_PX	enumerator	TILE_SHIFT_PX	include/Wap32/TileGeometry.h	451	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:TILE_SIZE_PX	enumerator	TILE_SIZE_PX	include/Wap32/TileGeometry.h	249	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 function:SquaredDistance	function	SquaredDistance	include/Wap32/TileGeometry.h	17	lineage	reassess-sqr-tile-geometry		not judged: no retail address	ac3fd946a593	auto:lineage	
 macro:CLAMP_UPPER_INPLACE	macro	CLAMP_UPPER_INPLACE	include/Wap32/TileGeometry.h	11	ours				835b602f7db2	keep	our name; no native witness, fits its uses
@@ -10710,7 +10711,7 @@ enumerator:AnimationEventCode::ANIM_EVENT_TOOL_APPLIES	enumerator	AnimationEvent
 file:DynamicMgrLookupInline.h	file	DynamicMgrLookupInline.h	include/Wwd/DynamicMgrLookupInline.h	6	ours				96122731ba5e	keep	renamed from WwdObjMgrInline.h. header named for the one enum, class or helper group it declares; our name, no quoted original
 function:DrawObjectDebugRect	function	DrawObjectDebugRect	include/Wwd/DynamicMgrLookupInline.h	3	ours			not judged: no retail address	adef11188645	keep	our name; no native witness, fits its uses
 function:LookupActiveObject	function	LookupActiveObject	include/Wwd/DynamicMgrLookupInline.h	1	ours			not judged: no retail address	adef11188645	keep	our name; no native witness, fits its uses
-function:LookupObjectById	function	LookupObjectById	include/Wwd/DynamicMgrLookupInline.h	7	ours			not judged: no retail address	adef11188645	keep	our name; no native witness, fits its uses
+function:LookupObjectById	function	LookupObjectById	include/Wwd/DynamicMgrLookupInline.h	9	ours			not judged: no retail address	adef11188645	keep	our name; no native witness, fits its uses
 function:WwdKey	function	WwdKey	include/Wwd/DynamicMgrLookupInline.h	10	ours			not judged: no retail address	adef11188645	keep	object id as the CMapPtrToPtr key
 file:DynamicMgrMacros.h	file	DynamicMgrMacros.h	include/Wwd/DynamicMgrMacros.h	1	ours				360297287d45	keep	renamed from WwdObjMgrMacros.h. header named for the one enum, class or helper group it declares; our name, no quoted original
 macro:PLACE_OBJECT_RECT	macro	PLACE_OBJECT_RECT	include/Wwd/DynamicMgrMacros.h	2	ours				72c94c5637aa	keep	our name; no native witness, fits its uses
@@ -10724,7 +10725,7 @@ enumerator:LogicRecordEvent::ACT_AFTER_SAVE	enumerator	LogicRecordEvent::ACT_AFT
 enumerator:LogicRecordEvent::ACT_HEALTH_DEPLETED	enumerator	LogicRecordEvent::ACT_HEALTH_DEPLETED	include/Wwd/LogicRecordEvent.h	1	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LogicRecordEvent::ACT_LEAVE_ACTIVE_REGION	enumerator	LogicRecordEvent::ACT_LEAVE_ACTIVE_REGION	include/Wwd/LogicRecordEvent.h	71	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LogicRecordEvent::ACT_LIVE	enumerator	LogicRecordEvent::ACT_LIVE	include/Wwd/LogicRecordEvent.h	68	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:LogicRecordEvent::ACT_NONE	enumerator	LogicRecordEvent::ACT_NONE	include/Wwd/LogicRecordEvent.h	4	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:LogicRecordEvent::ACT_NONE	enumerator	LogicRecordEvent::ACT_NONE	include/Wwd/LogicRecordEvent.h	3	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LogicRecordEvent::ACT_OBJECT_REMOVED	enumerator	LogicRecordEvent::ACT_OBJECT_REMOVED	include/Wwd/LogicRecordEvent.h	71	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LogicRecordEvent::ACT_PREPARE_SAVE	enumerator	LogicRecordEvent::ACT_PREPARE_SAVE	include/Wwd/LogicRecordEvent.h	69	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LogicRecordEvent::ACT_UNINITIALISED	enumerator	LogicRecordEvent::ACT_UNINITIALISED	include/Wwd/LogicRecordEvent.h	68	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
@@ -10905,8 +10906,8 @@ field:CRenderState::m_hasShadeOverride	field	CRenderState::m_hasShadeOverride	in
 field:CRenderState::m_imageOffsetX	field	CRenderState::m_imageOffsetX	include/Wwd/RenderState.h	14	ours				4cc8cf505202	pending	
 field:CRenderState::m_imageOffsetY	field	CRenderState::m_imageOffsetY	include/Wwd/RenderState.h	14	ours				4cc8cf505202	pending	
 field:CRenderState::m_level	field	CRenderState::m_level	include/Wwd/RenderState.h	11	ours				4cc8cf505202	pending	
-field:CRenderState::m_screenX	field	CRenderState::m_screenX	include/Wwd/RenderState.h	352	ours				4cc8cf505202	pending	
-field:CRenderState::m_screenY	field	CRenderState::m_screenY	include/Wwd/RenderState.h	367	ours				4cc8cf505202	pending	
+field:CRenderState::m_screenX	field	CRenderState::m_screenX	include/Wwd/RenderState.h	350	ours				4cc8cf505202	pending	
+field:CRenderState::m_screenY	field	CRenderState::m_screenY	include/Wwd/RenderState.h	365	ours				4cc8cf505202	pending	
 field:CRenderState::m_shadeMode	field	CRenderState::m_shadeMode	include/Wwd/RenderState.h	20	ours				4cc8cf505202	pending	
 field:CRenderState::m_shadeTable	field	CRenderState::m_shadeTable	include/Wwd/RenderState.h	8	ours				4cc8cf505202	pending	
 field:CRenderState::m_stateFlags	field	CRenderState::m_stateFlags	include/Wwd/RenderState.h	21	ours				4cc8cf505202	pending	
@@ -10928,8 +10929,8 @@ method:CRenderState::ResetDrawFill	method	CRenderState::ResetDrawFill	include/Ww
 method:CRenderState::SetDrawFill	method	CRenderState::SetDrawFill	include/Wwd/RenderState.h	52	ours			not judged: no retail address	fe1259dc2959	pending	
 method:CRenderState::SetDrawFillReversed	method	CRenderState::SetDrawFillReversed	include/Wwd/RenderState.h	2	ours			not judged: no retail address	fe1259dc2959	pending	
 method:CRenderState::SetPosition	method	CRenderState::SetPosition	include/Wwd/RenderState.h	3	ours			not judged: library object	fe1259dc2959	pending	
-method:CRenderState::SetScreenX	method	CRenderState::SetScreenX	include/Wwd/RenderState.h	70	ours			not judged: no retail address	fe1259dc2959	keep	accessor; replaces three free helpers and a macro
-method:CRenderState::SetScreenY	method	CRenderState::SetScreenY	include/Wwd/RenderState.h	69	ours			not judged: no retail address	fe1259dc2959	keep	accessor; replaces three free helpers and a macro
+method:CRenderState::SetScreenX	method	CRenderState::SetScreenX	include/Wwd/RenderState.h	69	ours			not judged: no retail address	fe1259dc2959	keep	accessor; replaces three free helpers and a macro
+method:CRenderState::SetScreenY	method	CRenderState::SetScreenY	include/Wwd/RenderState.h	68	ours			not judged: no retail address	fe1259dc2959	keep	accessor; replaces three free helpers and a macro
 method:CRenderState::Show	method	CRenderState::Show	include/Wwd/RenderState.h	38	ours			not judged: no retail address	fe1259dc2959	pending	
 method:CRenderState::StopFlashing	method	CRenderState::StopFlashing	include/Wwd/RenderState.h	4	ours			not judged: no retail address	fe1259dc2959	pending	
 method:CRenderState::Unload	method	CRenderState::Unload	include/Wwd/RenderState.h	5	ours			not judged: library object	fe1259dc2959	pending	
@@ -11395,7 +11396,7 @@ method:_zvec::high	method	_zvec::high	include/ZTools/ZVec.h	0	lineage	reassess-z
 method:_zvec::low	method	_zvec::low	include/ZTools/ZVec.h	0	ours			not judged: no retail address	fc3193d3f7f8	pending	
 file:rva.h	file	rva.h	include/rva.h	252	ours				200f902e2fda	pending	
 macro:DATA	macro	DATA	include/rva.h	471	ours				a653078ff8e7	pending	
-macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	2	ours				a653078ff8e7	pending	
+macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	7	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	720	ours				a653078ff8e7	pending	
 macro:RVA	macro	RVA	include/rva.h	3957	ours				a653078ff8e7	pending	
@@ -11696,7 +11697,6 @@ file:Grunt.cpp	file	Grunt.cpp	src/Gruntz/Grunt.cpp	1	ours				3f7f0a1db83b	keep	h
 file:GruntBehavior.cpp	file	GruntBehavior.cpp	src/Gruntz/GruntBehavior.cpp	1	ours				e9455bb745e3	keep	file name fits its content
 function:ClipGruntSearch@GruntBehavior.cpp	function	ClipGruntSearch	src/Gruntz/GruntBehavior.cpp	2	ours			not judged: no retail address	79b9d9d3d474	keep	says what it returns or does
 function:ElapsedPercent@GruntBehavior.cpp	function	ElapsedPercent	src/Gruntz/GruntBehavior.cpp	1	ours			not judged: no retail address	79b9d9d3d474	keep	says what it returns or does
-function:FindRegisteredObject@GruntBehavior.cpp	function	FindRegisteredObject	src/Gruntz/GruntBehavior.cpp	2	ours			not judged: no retail address	79b9d9d3d474	keep	inferred; both users have the same lookup-or-null shape in retail; belongs on CDynamicMgr
 function:OppositeGridIndex@GruntBehavior.cpp	function	OppositeGridIndex	src/Gruntz/GruntBehavior.cpp	2	ours			not judged: no retail address	79b9d9d3d474	keep	flips one grid coordinate of a facing; moved from GruntCombatDirection.h to its only user
 function:PercentOfInterval@GruntBehavior.cpp	function	PercentOfInterval	src/Gruntz/GruntBehavior.cpp	2	ours			not judged: no retail address	79b9d9d3d474	keep	says what it returns or does
 function:RemainingPercent@GruntBehavior.cpp	function	RemainingPercent	src/Gruntz/GruntBehavior.cpp	1	ours			not judged: no retail address	79b9d9d3d474	keep	says what it returns or does

@@ -1,2 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x059230	gruntcombat	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	99.1168	97.6800	edited: one case arm for each AI type, in enum order; the registers of all five arms are retail's with it and of none before (two arms are merged away behind the allocation); the unit index of the lookup behind them is in esi in retail and in ecx here, which turns the scratch registers after it
