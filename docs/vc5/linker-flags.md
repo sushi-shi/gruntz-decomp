@@ -164,6 +164,18 @@ of its inputs, and two links of the same objects are the same file.
 `--host-clock` stamps the present time. Without the library the link still
 runs and says that the stamp is not retail's.
 
+## What the sizes of the sections follow from
+
+- A section of a command-line object gets a fifth of its length behind it, free
+  for the next incremental link.
+- The virtual size of `.reloc` is a fifth above an estimate, not above what the
+  section holds: link.exe counts the objects' absolute relocations, and those
+  that name an absolute symbol count though they leave nothing in the image. cl
+  writes one for each `fs:[0]` of an exception frame (`__except_list`).
+- The fields of the PE header that can differ from retail's while functions are
+  below 100 all restate a section's size or place: the entry point, the size of
+  the relocation directory and the virtual sizes. The checksum is 0 in both.
+
 ## Limits
 
 Do not infer original source ownership from proximity alone, fabricate padding
