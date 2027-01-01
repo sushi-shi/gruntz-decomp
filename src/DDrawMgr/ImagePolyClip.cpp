@@ -96,7 +96,6 @@ b32 PolyIsConvexCW(ClipVtx* verts, i32 count) {
     return dir == POLYGON_WINDING_CLOCKWISE;
 }
 
-// @early-stop
 RVA(0x00145f60, 0x242)
 void ImageRotateBlit(
     i32 destX,
@@ -127,20 +126,24 @@ void ImageRotateBlit(
     }
 
     float rad = rot * -0.0174532925f;
-    float sn = static_cast<float>(sin(rad));
-    float cs = static_cast<float>(cos(rad));
 
     i32 cx = w >> 1;
     i32 cy = h >> 1;
 
     ClipVtx prod[4];
-    prod[0].m_x = prod[3].m_x = -cx * scale;
-    prod[0].m_y = prod[1].m_y = -cy * scale;
-    prod[1].m_x = prod[2].m_x = (w - cx) * scale;
-    prod[2].m_y = prod[3].m_y = (h - cy) * scale;
+    prod[0].m_x = -cx * scale;
+    prod[0].m_y = -cy * scale;
+    prod[1].m_x = (w - cx) * scale;
+    prod[1].m_y = -cy * scale;
+    prod[2].m_x = (w - cx) * scale;
+    prod[2].m_y = (h - cy) * scale;
+    prod[3].m_x = -cx * scale;
+    prod[3].m_y = (h - cy) * scale;
 
     ClipVtx mtx[4];
     for (i32 k = 0; k < 4; k++) {
+        float sn = static_cast<float>(sin(rad));
+        float cs = static_cast<float>(cos(rad));
         mtx[k].m_x = ((prod[k].m_x * cs) + (prod[k].m_y * sn)) + destX;
         mtx[k].m_y = ((prod[k].m_y * cs) - (prod[k].m_x * sn)) + destY;
     }
