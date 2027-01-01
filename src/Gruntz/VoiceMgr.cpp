@@ -8,6 +8,7 @@
 #include <Dsndmgr/SoundStream.h>
 #include <Dsndmgr/StreamFeeder.h>
 #include <Dsndmgr/StreamVoice.h>
+#include <Dsndmgr/VolumeScale.h>
 #include <Enums.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
@@ -16,6 +17,7 @@
 #include <Gruntz/GruntVoice.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/PickupType.h>
+#include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpawnList.h>
 #include <Gruntz/SpawnListInline.h>
 #include <RezMgr/rezmgr.h>
@@ -23,17 +25,63 @@
 
 #include <dsound.h>
 
+GZ_ENUM_CONST_BEGIN(VoiceMgrConstants)
+    VOICE_GROUP_COUNT = 1200,
+    VOICE_STREAM_BUFFER_BYTES = 0x5000,
+    VOICE_STREAM_REFILL_BYTES = 0x1400,
+    VOICE_GROUPS_PER_GRUNT = 20
+GZ_ENUM_CONST_END(VoiceMgrConstants)
+
+GZ_ENUM_CONST_BEGIN(GruntVoiceGroups)
+    VOICES_BABYWALKER = 0 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_BEACHBALL = 1 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_BIGWHEEL = 2 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_BOMB = 3 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_BOOMERANG = 4 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_BRICK = 5 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_CLUB = 6 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_GAUNTLETZ = 7 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_GLOVEZ = 8 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_GOKART = 9 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_GOOBER = 10 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_GRAVITYBOOTZ = 11 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_GUNHAT = 12 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_HAREKRISHNA = 13 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_JACKINTHEBOX = 14 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_JUMPROPE = 15 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_NERFGUN = 16 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_NORMALGRUNT = 17 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_POGOSTICK = 18 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_REAPER = 19 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_ROCK = 20 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_SCROLL = 21 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_SHIELD = 22 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_SHOVEL = 23 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_SPRING = 24 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_SPY = 25 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_SQUEAKTOY = 26 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_SWORD = 27 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_TIMEBOMB = 28 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_TOOB = 29 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_TOOBWATER = 30 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_WAND = 31 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_WARPSTONE = 32 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_WELDER = 33 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_WINGZ = 34 * VOICE_GROUPS_PER_GRUNT,
+    VOICES_YOYO = 35 * VOICE_GROUPS_PER_GRUNT
+GZ_ENUM_CONST_END(GruntVoiceGroups)
+
 RVA(0x0011adc0, 0x44)
-BOOL CVoiceMgr::Init(CGruntzMgr* game) {
+b32 CVoiceMgr::Init(CGruntzMgr* game) {
     if (game == NULL) {
         return false;
     }
     m_world = NULL;
-    CLEAR_VOICE_INDICATORS;
+    memset(m_indicators, 0, sizeof(m_indicators));
     memset(m_streamVoices, 0, sizeof(m_streamVoices));
     m_game = game;
     m_world = game->World();
-    m_voiceVolume = 0x64;
+    m_voiceVolume = VOLUME_PCT_MAX;
     return BuildVoiceGroups() != false;
 }
 
@@ -46,39 +94,34 @@ void CVoiceMgr::Term() {
     }
     m_voiceGroups.RemoveAll();
     if (m_world != NULL && m_world->GetSoundStream() != NULL) {
-        StreamVoice** stream = m_streamVoices;
-        for (i32 k = 0; k < 2; k++) {
-            if (stream[0] != NULL) {
-                m_world->GetSoundStream()->DestroyVoice(stream[0]);
-                stream[0] = NULL;
+        for (i32 k = 0; k < VOICE_SLOT_COUNT; k++) {
+            if (m_streamVoices[k] != NULL) {
+                m_world->GetSoundStream()->DestroyVoice(m_streamVoices[k]);
+                m_streamVoices[k] = NULL;
             }
-            stream++;
         }
     }
     m_game = NULL;
     m_world = NULL;
-    CLEAR_VOICE_INDICATORS;
+    memset(m_indicators, 0, sizeof(m_indicators));
     memset(m_streamVoices, 0, sizeof(m_streamVoices));
 }
 
 RVA(0x0011af00, 0x62)
-BOOL CVoiceMgr::AddVoiceSprites() {
+b32 CVoiceMgr::AddVoiceSprites() {
     ClearVoiceSprites();
-    i32 i = 0;
-    CGruntVoice** slot = m_indicators;
-    for (; i < 2; i++, slot++) {
+    for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
         CDynamic* spr = m_world->ChildGroup()->CreateSprite(
             0,
             0,
             0,
-            0xdbba1,
+            IDX(SORTKEY_GRUNT_VOICE),
             "GruntVoice",
             WWD_GAME_OBJECT_FLAGS_SKIP_SERIALIZATION_WORLD_SPRITE
         );
         spr->GetLogicRecord()->Dispatch(spr);
-        CGruntVoice* got = static_cast<CGruntVoice*>(spr->GetLogicRecord()->UserLogic());
-        *slot = got;
-        if (got == NULL) {
+        m_indicators[i] = static_cast<CGruntVoice*>(spr->GetLogicRecord()->UserLogic());
+        if (m_indicators[i] == NULL) {
             return false;
         }
     }
@@ -87,11 +130,11 @@ BOOL CVoiceMgr::AddVoiceSprites() {
 
 RVA(0x0011af90, 0xb)
 void CVoiceMgr::ClearVoiceSprites() {
-    CLEAR_VOICE_INDICATORS;
+    memset(m_indicators, 0, sizeof(m_indicators));
 }
 
 RVA(0x0011afb0, 0x321)
-BOOL CVoiceMgr::PlayGruntVoice(
+b32 CVoiceMgr::PlayGruntVoice(
     CGrunt* grunt,
     i32 cueId,
     i32 variantIndex,
@@ -112,36 +155,37 @@ BOOL CVoiceMgr::PlayGruntVoice(
     CString cueKey;
     voiceSection.Format("SG%i", voiceGroup);
     cueKey.Format("G%i", cueId);
-    if (percent == -1) {
-        percent = g_buteMgr.GetInt(static_cast<LPCTSTR>(voiceSection), "Per", -1);
-        if (percent == -1) {
-            percent = g_buteMgr.GetInt("GruntPercent", static_cast<LPCTSTR>(cueKey), 0);
+    if (percent == VOICE_DEFAULT_PERCENT) {
+        percent = g_buteMgr.GetInt(voiceSection, "Per", VOICE_DEFAULT_PERCENT);
+        if (percent == VOICE_DEFAULT_PERCENT) {
+            percent = g_buteMgr.GetInt("GruntPercent", cueKey, 0);
         }
     }
     if (percent < 100 && g_gameReg->GetRandomNumber() % 0x65 > percent) {
         return false;
     }
-    if (priority == -1) {
-        priority = g_buteMgr.GetInt(static_cast<LPCTSTR>(voiceSection), "Pri", -1);
-        if (priority == -1) {
-            priority = g_buteMgr.GetInt("GruntPriority", static_cast<LPCTSTR>(cueKey), 1);
+    if (priority == VOICE_DEFAULT_PRIORITY) {
+        priority = g_buteMgr.GetInt(voiceSection, "Pri", VOICE_DEFAULT_PRIORITY);
+        if (priority == VOICE_DEFAULT_PRIORITY) {
+            priority = g_buteMgr.GetInt("GruntPriority", cueKey, 1);
         }
     }
-    for (i32 i = 0; i < 2; i++) {
+    for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
         if (m_indicators[i]->m_priority >= priority) {
             return false;
         }
     }
     CRezItm* source = SelectVoiceVariant(voiceGroup, variantIndex);
-    if (source == NULL || m_world->GetSoundStream() == NULL) {
+    if (source == NULL) {
         return false;
     }
-    CGruntVoice* firstIndicator = m_indicators[0];
-    CGruntVoice* secondIndicator = m_indicators[1];
-    i32 firstPriority = firstIndicator->m_priority;
-    i32 secondPriority = secondIndicator->m_priority;
-    i32 firstSourceObjectId = firstIndicator->m_sourceObjectId;
-    i32 secondSourceObjectId = secondIndicator->m_sourceObjectId;
+    if (m_world->GetSoundStream() == NULL) {
+        return false;
+    }
+    i32 firstPriority = m_indicators[0]->m_priority;
+    i32 secondPriority = m_indicators[1]->m_priority;
+    i32 firstSourceObjectId = m_indicators[0]->m_sourceObjectId;
+    i32 secondSourceObjectId = m_indicators[1]->m_sourceObjectId;
     i32 slotIndex;
     if (firstPriority <= secondPriority) {
         slotIndex = 0;
@@ -167,8 +211,8 @@ BOOL CVoiceMgr::PlayGruntVoice(
     if (m_streamVoices[slotIndex] == NULL) {
         m_streamVoices[slotIndex] = m_world->GetSoundStream()->OpenStream(
             source,
-            0x5000,
-            0x1400,
+            VOICE_STREAM_BUFFER_BYTES,
+            VOICE_STREAM_REFILL_BYTES,
             DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_CTRLDEFAULT,
             0,
             0
@@ -177,73 +221,69 @@ BOOL CVoiceMgr::PlayGruntVoice(
             return false;
         }
     }
-    if (m_streamVoices[slotIndex]->PlaySource(source, m_voiceVolume, 0, 0, false) != 0) {
-        if (m_indicators[slotIndex]->BeginPlayback(
-                grunt->GetSpriteObject()->GetObjectId(),
-                m_streamVoices[slotIndex],
-                priority,
-                VOICE_INDICATOR_AT_LOGIC_OBJECT
-            )) {
-            return true;
-        } else {
-            return false;
-        }
+    if (m_streamVoices[slotIndex]->PlaySource(source, m_voiceVolume, 0, 0, false) == 0) {
+        return false;
     }
-    return false;
+    if (!m_indicators[slotIndex]->BeginPlayback(
+            grunt->GetSpriteObject()->GetObjectId(),
+            m_streamVoices[slotIndex],
+            priority,
+            VOICE_INDICATOR_AT_LOGIC_OBJECT
+        )) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x0011b3b0, 0x338)
-i32 CVoiceMgr::PlayVoice(
+b32 CVoiceMgr::PlayVoice(
     CGrunt* sourceGrunt,
     i32 voiceGroup,
     i32 variantIndex,
-    i32 unpositioned,
+    b32 unpositioned,
     i32 priority,
     i32 percent
 ) {
-    CGruntVoice** indicators = m_indicators;
-    if (indicators[0] == NULL && !AddVoiceSprites()) {
-        return 0;
+    if (m_indicators[0] == NULL && !AddVoiceSprites()) {
+        return false;
     }
-    if (sourceGrunt == NULL && unpositioned == 0) {
-        return 0;
+    if (sourceGrunt == NULL && unpositioned == false) {
+        return false;
     }
     if (!IsVoiceEnabled()) {
-        return 0;
+        return false;
     }
     CString voiceSection;
     voiceSection.Format("SG%i", voiceGroup);
-    if (percent == -1) {
-        percent = g_buteMgr.GetInt(static_cast<LPCTSTR>(voiceSection), "Per", 100);
+    if (percent == VOICE_DEFAULT_PERCENT) {
+        percent = g_buteMgr.GetInt(voiceSection, "Per", 100);
     }
     if (percent < 100 && GetRandomNumber() % 0x65 > percent) {
-        return 0;
+        return false;
     }
-    if (priority == -1) {
-        priority = g_buteMgr.GetInt(static_cast<LPCTSTR>(voiceSection), "Pri", 1);
+    if (priority == VOICE_DEFAULT_PRIORITY) {
+        priority = g_buteMgr.GetInt(voiceSection, "Pri", 1);
     }
-    for (i32 i = 0; i < 2; i++) {
-        if (indicators[i]->m_priority >= priority) {
-            return 0;
+    for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
+        if (m_indicators[i]->m_priority >= priority) {
+            return false;
         }
     }
     i32 sourceObjectId = 0;
-    if (unpositioned == 0 && sourceGrunt != NULL) {
+    if (unpositioned == false && sourceGrunt != NULL) {
         sourceObjectId = sourceGrunt->GetSpriteObject()->GetObjectId();
     }
     CRezItm* source = SelectVoiceVariant(voiceGroup, variantIndex);
     if (source == NULL) {
-        return 0;
+        return false;
     }
     if (m_world->GetSoundStream() == NULL) {
-        return 0;
+        return false;
     }
-    CGruntVoice* firstIndicator = indicators[0];
-    CGruntVoice* secondIndicator = m_indicators[1];
-    i32 firstPriority = firstIndicator->m_priority;
-    i32 secondPriority = secondIndicator->m_priority;
-    i32 firstSourceObjectId = firstIndicator->m_sourceObjectId;
-    i32 secondSourceObjectId = secondIndicator->m_sourceObjectId;
+    i32 firstPriority = m_indicators[0]->m_priority;
+    i32 secondPriority = m_indicators[1]->m_priority;
+    i32 firstSourceObjectId = m_indicators[0]->m_sourceObjectId;
+    i32 secondSourceObjectId = m_indicators[1]->m_sourceObjectId;
     i32 slotIndex;
     if (firstPriority <= secondPriority) {
         slotIndex = 0;
@@ -269,18 +309,18 @@ i32 CVoiceMgr::PlayVoice(
     if (m_streamVoices[slotIndex] == NULL) {
         m_streamVoices[slotIndex] = m_world->GetSoundStream()->OpenStream(
             source,
-            0x5000,
-            0x1400,
+            VOICE_STREAM_BUFFER_BYTES,
+            VOICE_STREAM_REFILL_BYTES,
             DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_CTRLDEFAULT,
             0,
             0
         );
         if (m_streamVoices[slotIndex] == NULL) {
-            return 0;
+            return false;
         }
     }
     if (m_streamVoices[slotIndex]->PlaySource(source, m_voiceVolume, 0, 0, false) == 0) {
-        return 0;
+        return false;
     }
     if (m_indicators[slotIndex]->BeginPlayback(
             sourceObjectId,
@@ -288,59 +328,56 @@ i32 CVoiceMgr::PlayVoice(
             priority,
             VOICE_INDICATOR_AT_LOGIC_OBJECT
         )
-        == 0) {
-        return 0;
+        == false) {
+        return false;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0011b7c0, 0x304)
-i32 CVoiceMgr::PlayVoice(
-    i32 sourceObjectId,
+b32 CVoiceMgr::PlayWarlordVoice(
+    unsigned long sourceObjectId,
     i32 voiceGroup,
     i32 variantIndex,
     i32 priority,
     i32 percent
 ) {
-    CGruntVoice** indicators = m_indicators;
-    if (indicators[0] == NULL && !AddVoiceSprites()) {
-        return 0;
+    if (m_indicators[0] == NULL && !AddVoiceSprites()) {
+        return false;
     }
     if (sourceObjectId == 0) {
-        return 0;
+        return false;
     }
     if (!IsVoiceEnabled()) {
-        return 0;
+        return false;
     }
     CString voiceSection;
     voiceSection.Format("SG%i", voiceGroup);
-    if (percent == -1) {
-        percent = g_buteMgr.GetInt(static_cast<LPCTSTR>(voiceSection), "Per", 100);
+    if (percent == VOICE_DEFAULT_PERCENT) {
+        percent = g_buteMgr.GetInt(voiceSection, "Per", 100);
     }
     if (percent < 100 && GetRandomNumber() % 0x65 > percent) {
-        return 0;
+        return false;
     }
-    if (priority == -1) {
-        priority = g_buteMgr.GetInt(static_cast<LPCTSTR>(voiceSection), "Pri", 1);
+    if (priority == VOICE_DEFAULT_PRIORITY) {
+        priority = g_buteMgr.GetInt(voiceSection, "Pri", 1);
     }
-    for (i32 i = 0; i < 2; i++) {
-        if (indicators[i]->m_priority >= priority) {
-            return 0;
+    for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
+        if (m_indicators[i]->m_priority >= priority) {
+            return false;
         }
     }
     CRezItm* source = SelectVoiceVariant(voiceGroup, variantIndex);
     if (source == NULL) {
-        return 0;
+        return false;
     }
     if (m_world->GetSoundStream() == NULL) {
-        return 0;
+        return false;
     }
-    CGruntVoice* firstIndicator = indicators[0];
-    CGruntVoice* secondIndicator = m_indicators[1];
-    i32 firstPriority = firstIndicator->m_priority;
-    i32 secondPriority = secondIndicator->m_priority;
-    i32 firstSourceObjectId = firstIndicator->m_sourceObjectId;
-    i32 secondSourceObjectId = secondIndicator->m_sourceObjectId;
+    i32 firstPriority = m_indicators[0]->m_priority;
+    i32 secondPriority = m_indicators[1]->m_priority;
+    i32 firstSourceObjectId = m_indicators[0]->m_sourceObjectId;
+    i32 secondSourceObjectId = m_indicators[1]->m_sourceObjectId;
     i32 slotIndex;
     if (firstPriority <= secondPriority) {
         slotIndex = 0;
@@ -366,18 +403,18 @@ i32 CVoiceMgr::PlayVoice(
     if (m_streamVoices[slotIndex] == NULL) {
         m_streamVoices[slotIndex] = m_world->GetSoundStream()->OpenStream(
             source,
-            0x5000,
-            0x1400,
+            VOICE_STREAM_BUFFER_BYTES,
+            VOICE_STREAM_REFILL_BYTES,
             DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_CTRLDEFAULT,
             0,
             0
         );
         if (m_streamVoices[slotIndex] == NULL) {
-            return 0;
+            return false;
         }
     }
     if (m_streamVoices[slotIndex]->PlaySource(source, m_voiceVolume, 0, 0, false) == 0) {
-        return 0;
+        return false;
     }
     if (m_indicators[slotIndex]->BeginPlayback(
             sourceObjectId,
@@ -385,10 +422,10 @@ i32 CVoiceMgr::PlayVoice(
             priority,
             VOICE_INDICATOR_AT_IMAGE_ORIGIN
         )
-        == 0) {
-        return 0;
+        == false) {
+        return false;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0011bba0, 0x280)
@@ -397,92 +434,92 @@ i32 CVoiceMgr::ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId) {
         return 0;
     }
     if (grunt->GetPowerupType() == GRUNT_DEATHTOUCH) {
-        return VOICE_CUES_PER_BAND * 19 + cueId;
+        return VOICES_REAPER + cueId;
     }
     if (grunt->GetPowerupType() == GRUNT_CONVERSION) {
-        return VOICE_CUES_PER_BAND * 13 + cueId;
+        return VOICES_HAREKRISHNA + cueId;
     }
     switch (static_cast<u32>(IDX(grunt->GetActivePickupType()))) {
         case IDX(PICKUP_NONE):
-            return VOICE_CUES_PER_BAND * 17 + cueId;
+            return VOICES_NORMALGRUNT + cueId;
         case IDX(PICKUP_BOMB):
-            return VOICE_CUES_PER_BAND * 3 + cueId;
+            return VOICES_BOMB + cueId;
         case IDX(PICKUP_BOOMERANG):
-            return VOICE_CUES_PER_BAND * 4 + cueId;
+            return VOICES_BOOMERANG + cueId;
         case IDX(PICKUP_BRICK):
-            return VOICE_CUES_PER_BAND * 5 + cueId;
+            return VOICES_BRICK + cueId;
         case IDX(PICKUP_CLUB):
-            return VOICE_CUES_PER_BAND * 6 + cueId;
+            return VOICES_CLUB + cueId;
         case IDX(PICKUP_GAUNTLETZ):
-            return VOICE_CUES_PER_BAND * 7 + cueId;
+            return VOICES_GAUNTLETZ + cueId;
         case IDX(PICKUP_GLOVEZ):
-            return VOICE_CUES_PER_BAND * 8 + cueId;
+            return VOICES_GLOVEZ + cueId;
         case IDX(PICKUP_GOOBER):
-            return VOICE_CUES_PER_BAND * 10 + cueId;
+            return VOICES_GOOBER + cueId;
         case IDX(PICKUP_GRAVITYBOOTZ):
-            return VOICE_CUES_PER_BAND * 11 + cueId;
+            return VOICES_GRAVITYBOOTZ + cueId;
         case IDX(PICKUP_GUNHAT):
-            return VOICE_CUES_PER_BAND * 12 + cueId;
+            return VOICES_GUNHAT + cueId;
         case IDX(PICKUP_NERFGUN):
-            return VOICE_CUES_PER_BAND * 16 + cueId;
+            return VOICES_NERFGUN + cueId;
         case IDX(PICKUP_ROCK):
-            return VOICE_CUES_PER_BAND * 20 + cueId;
+            return VOICES_ROCK + cueId;
         case IDX(PICKUP_SHIELD):
-            return VOICE_CUES_PER_BAND * 22 + cueId;
+            return VOICES_SHIELD + cueId;
         case IDX(PICKUP_SHOVEL):
-            return VOICE_CUES_PER_BAND * 23 + cueId;
+            return VOICES_SHOVEL + cueId;
         case IDX(PICKUP_SPRING):
-            return VOICE_CUES_PER_BAND * 24 + cueId;
+            return VOICES_SPRING + cueId;
         case IDX(PICKUP_SPY):
-            return VOICE_CUES_PER_BAND * 25 + cueId;
+            return VOICES_SPY + cueId;
         case IDX(PICKUP_SWORD):
-            return VOICE_CUES_PER_BAND * 27 + cueId;
+            return VOICES_SWORD + cueId;
         case IDX(PICKUP_TIMEBOMB):
-            return VOICE_CUES_PER_BAND * 28 + cueId;
+            return VOICES_TIMEBOMB + cueId;
         case IDX(PICKUP_TOOB):
             if (grunt->m_toobWaterMode != false) {
-                return VOICE_CUES_PER_BAND * 30 + cueId;
+                return VOICES_TOOBWATER + cueId;
             }
-            return VOICE_CUES_PER_BAND * 29 + cueId;
+            return VOICES_TOOB + cueId;
         case IDX(PICKUP_WAND):
-            return VOICE_CUES_PER_BAND * 31 + cueId;
+            return VOICES_WAND + cueId;
         case IDX(PICKUP_WARPSTONE):
-            return VOICE_CUES_PER_BAND * 32 + cueId;
+            return VOICES_WARPSTONE + cueId;
         case IDX(PICKUP_WELDER):
-            return VOICE_CUES_PER_BAND * 33 + cueId;
+            return VOICES_WELDER + cueId;
         case IDX(PICKUP_WINGZ):
-            return VOICE_CUES_PER_BAND * 34 + cueId;
+            return VOICES_WINGZ + cueId;
         case IDX(PICKUP_BABYWALKER):
-            return cueId;
+            return VOICES_BABYWALKER + cueId;
         case IDX(PICKUP_BEACHBALL):
-            return VOICE_CUES_PER_BAND * 1 + cueId;
+            return VOICES_BEACHBALL + cueId;
         case IDX(PICKUP_BIGWHEEL):
-            return VOICE_CUES_PER_BAND * 2 + cueId;
+            return VOICES_BIGWHEEL + cueId;
         case IDX(PICKUP_GOKART):
-            return VOICE_CUES_PER_BAND * 9 + cueId;
+            return VOICES_GOKART + cueId;
         case IDX(PICKUP_JACKINTHEBOX):
-            return VOICE_CUES_PER_BAND * 14 + cueId;
+            return VOICES_JACKINTHEBOX + cueId;
         case IDX(PICKUP_JUMPROPE):
-            return VOICE_CUES_PER_BAND * 15 + cueId;
+            return VOICES_JUMPROPE + cueId;
         case IDX(PICKUP_POGOSTICK):
-            return VOICE_CUES_PER_BAND * 18 + cueId;
+            return VOICES_POGOSTICK + cueId;
         case IDX(PICKUP_SCROLL):
-            return VOICE_CUES_PER_BAND * 21 + cueId;
+            return VOICES_SCROLL + cueId;
         case IDX(PICKUP_SQUEAKTOY):
-            return VOICE_CUES_PER_BAND * 26 + cueId;
+            return VOICES_SQUEAKTOY + cueId;
         case IDX(PICKUP_YOYO):
-            return VOICE_CUES_PER_BAND * 35 + cueId;
+            return VOICES_YOYO + cueId;
         default:
             return 0;
     }
 }
 
-// @identity-TODO: the one-argument overload shape is inferred from the adjacent picker.
+// @identity-TODO: only the one argument and the zero are known.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0011bec0, 0x5)
-CRezItm* CVoiceMgr::SelectVoiceVariant(i32 voiceGroup) {
-    return NULL;
+b32 CVoiceMgr::UnusedVoiceQuery(i32 unused) {
+    return false;
 }
 
 RVA(0x0011bee0, 0x230)
@@ -502,7 +539,7 @@ CRezItm* CVoiceMgr::SelectVoiceVariant(i32 voiceGroup, i32 variantIndex) {
     }
 
     i32 selectedIndex = variantIndex;
-    if (selectedIndex == -1 || selectedIndex >= group->GetCount()) {
+    if (selectedIndex == VOICE_ANY_VARIANT || selectedIndex >= group->GetCount()) {
         i32 lastIndex = group->GetCount() - 1;
 
         CGruntzMgr* game = g_gameReg;
@@ -527,74 +564,59 @@ CRezItm* CVoiceMgr::SelectVoiceVariant(i32 voiceGroup, i32 variantIndex) {
     if (variant == NULL) {
         return NULL;
     }
-    return m_game->ResourceArchive()->GetRezFromPath(
-        static_cast<LPCTSTR>(variant->GetSetString()),
-        REZ_TAG_WAV
-    );
+    return m_game->ResourceArchive()->GetRezFromPath(variant->GetSetString(), REZ_TAG_WAV);
 }
 
 RVA(0x0011c1a0, 0x46)
-BOOL CVoiceMgr::BuildVoiceGroups() {
+b32 CVoiceMgr::BuildVoiceGroups() {
     m_voiceGroups.RemoveAll();
     m_voiceGroups.SetAtGrow(0, NULL);
-    for (i32 i = 1; i < 0x4b0; i++) {
+    for (i32 i = 1; i < VOICE_GROUP_COUNT; i++) {
         m_voiceGroups.SetAtGrow(i, BuildVoiceGroup(i));
     }
     return true;
 }
 
-// @early-stop
 RVA(0x0011c210, 0x29d)
 CSetList* CVoiceMgr::BuildVoiceGroup(i32 voiceGroup) {
     if (voiceGroup <= 0) {
         return NULL;
     }
-    if (voiceGroup >= 0x4b0) {
+    if (voiceGroup >= VOICE_GROUP_COUNT) {
         return NULL;
     }
 
     CSetList* group = NULL;
     CString fallback, section, key, resourceName;
     section.Format("SG%i", voiceGroup);
-    CString directory = g_buteMgr.GetString(static_cast<LPCTSTR>(section), "DIR", fallback);
-
+    CString directory = g_buteMgr.GetString(section, "DIR", fallback);
     key.Format("S%i", 1);
-    CString soundName =
-        g_buteMgr.GetString(static_cast<LPCTSTR>(section), static_cast<LPCTSTR>(key), fallback);
-
-    i32 missingResource = 0;
+    CString soundName = g_buteMgr.GetString(section, key, fallback);
+    b32 missing = false;
     if (!soundName.IsEmpty()) {
-        group = new CSetList();
-    }
-
-    if (!soundName.IsEmpty()) {
-        i32 i = 1;
-        while (!soundName.IsEmpty() && missingResource == 0) {
-            i++;
-            if (directory.IsEmpty()) {
-                resourceName.Format("VOICES_%s", static_cast<LPCTSTR>(soundName));
-            } else {
-                resourceName.Format(
-                    "VOICES_%s_%s",
-                    static_cast<LPCTSTR>(directory),
-                    static_cast<LPCTSTR>(soundName)
-                );
-            }
-            CRezItm* source = m_game->ResourceArchive()->GetRezFromPath(
-                static_cast<LPCTSTR>(resourceName),
-                REZ_TAG_WAV
-            );
-            if (source != NULL) {
-
-                group->AddSetInfo(resourceName, 0);
-                key.Format("S%i", i);
-                soundName = g_buteMgr.GetString(
-                    static_cast<LPCTSTR>(section),
-                    static_cast<LPCTSTR>(key),
-                    fallback
-                );
-            } else {
-                missingResource = 1;
+        group = new CSetList;
+        if (!soundName.IsEmpty()) {
+            i32 i = 1;
+            while (!soundName.IsEmpty() && missing == false) {
+                i++;
+                if (directory.IsEmpty()) {
+                    resourceName.Format("VOICES_%s", static_cast<LPCTSTR>(soundName));
+                } else {
+                    resourceName.Format(
+                        "VOICES_%s_%s",
+                        static_cast<LPCTSTR>(directory),
+                        static_cast<LPCTSTR>(soundName)
+                    );
+                }
+                CRezItm* source =
+                    m_game->ResourceArchive()->GetRezFromPath(resourceName, REZ_TAG_WAV);
+                if (source != NULL) {
+                    group->AddSetInfo(resourceName, 0);
+                    key.Format("S%i", i);
+                    soundName = g_buteMgr.GetString(section, key, fallback);
+                } else {
+                    missing = true;
+                }
             }
         }
     }
@@ -619,26 +641,23 @@ CSetInfo::CSetInfo(CString name, unsigned long data) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0011c6c0, 0x27)
-i32 CVoiceMgr::IsAnyVoicePlaying() {
-    i32 i = 0;
-    CGruntVoice** indicator = m_indicators;
-    for (; i < 2; i++, indicator++) {
-        if (*indicator != NULL && (*indicator)->m_priority != 0) {
-            return 1;
+b32 CVoiceMgr::IsAnyVoicePlaying() {
+    for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
+        if (m_indicators[i] != NULL && m_indicators[i]->m_priority != 0) {
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0011c700, 0x20)
-i32 CVoiceMgr::IsVoicePlaying(i32 slotIndex) {
-    CGruntVoice* indicator = m_indicators[slotIndex];
-    if (indicator != NULL && indicator->m_priority != 0) {
-        return 1;
+b32 CVoiceMgr::IsVoicePlaying(i32 slotIndex) {
+    if (m_indicators[slotIndex] != NULL && m_indicators[slotIndex]->m_priority != 0) {
+        return true;
     }
-    return 0;
+    return false;
 }
 
 RVA(0x0011c730, 0x5c)
@@ -665,7 +684,7 @@ void CVoiceMgr::StopVoice(i32 sourceObjectId) {
 RVA(0x0011c7b0, 0x2d)
 void CVoiceMgr::StopAll() {
 
-    for (i32 k = 0; k < 2; k++) {
+    for (i32 k = 0; k < VOICE_SLOT_COUNT; k++) {
         if (m_streamVoices[k] != NULL) {
             m_streamVoices[k]->m_feeder.Pause();
         }
@@ -689,6 +708,6 @@ void CVoiceMgr::Reset() {
 }
 
 RVA(0x0011c830, 0x12)
-BOOL CVoiceMgr::IsVoiceEnabled() {
+b32 CVoiceMgr::IsVoiceEnabled() {
     return m_game->IsVoiceEnabled() != false;
 }

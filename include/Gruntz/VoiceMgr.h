@@ -4,22 +4,28 @@
 #include <rva.h>
 
 #include <DDrawMgr/DynamicMgr.h>
+#include <Enums.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/SpawnList.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
 
+class CGrunt;
 class CGruntVoice;
+class CGruntzMgr;
+class CRezItm;
+class CWap;
 struct StreamVoice;
 
-class CGruntzMgr;
-class CWap;
+GZ_ENUM_CONST_BEGIN(VoiceSlots)
+    VOICE_SLOT_COUNT = 2
+GZ_ENUM_CONST_END(VoiceSlots)
 
-enum {
-    VOICE_CUES_PER_BAND = 20
-};
-
-class CGrunt;
+GZ_ENUM_CONST_BEGIN(VoiceDefaults)
+    VOICE_ANY_VARIANT = -1,
+    VOICE_DEFAULT_PRIORITY = -1,
+    VOICE_DEFAULT_PERCENT = -1
+GZ_ENUM_CONST_END(VoiceDefaults)
 
 class CVoiceMgr {
 public:
@@ -34,40 +40,45 @@ public:
         m_voiceVolume = volume;
     }
 
-    BOOL Init(CGruntzMgr* game);
+    b32 Init(CGruntzMgr* game);
     void Term();
-    BOOL AddVoiceSprites();
+    b32 AddVoiceSprites();
     void ClearVoiceSprites();
     i32 ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId);
 
-    class CRezItm* SelectVoiceVariant(i32 voiceGroup, i32 variantIndex);
-    class CRezItm* SelectVoiceVariant(i32 voiceGroup);
-    BOOL BuildVoiceGroups();
+    CRezItm* SelectVoiceVariant(i32 voiceGroup, i32 variantIndex);
+    b32 UnusedVoiceQuery(i32 unused);
+    b32 BuildVoiceGroups();
 
     CSetList* GetVoiceGroup(i32 index) const {
         return static_cast<CSetList*>(m_voiceGroups.GetAt(index));
     }
 
-    BOOL
-    PlayGruntVoice(class CGrunt* grunt, i32 cueId, i32 variantIndex, i32 priority, i32 percent);
+    b32 PlayGruntVoice(CGrunt* grunt, i32 cueId, i32 variantIndex, i32 priority, i32 percent);
 
-    i32 PlayVoice(
+    b32 PlayVoice(
         CGrunt* sourceGrunt,
         i32 voiceGroup,
         i32 variantIndex,
-        i32 unpositioned,
+        b32 unpositioned,
         i32 priority,
         i32 percent
     );
 
-    i32 PlayVoice(i32 sourceObjectId, i32 voiceGroup, i32 variantIndex, i32 priority, i32 percent);
+    b32 PlayWarlordVoice(
+        unsigned long sourceObjectId,
+        i32 voiceGroup,
+        i32 variantIndex,
+        i32 priority,
+        i32 percent
+    );
     CSetList* BuildVoiceGroup(i32 voiceGroup);
-    i32 IsAnyVoicePlaying();
-    i32 IsVoicePlaying(i32 slotIndex);
+    b32 IsAnyVoicePlaying();
+    b32 IsVoicePlaying(i32 slotIndex);
     void StopVoice(i32 sourceObjectId);
     void StopAll();
     void Reset();
-    BOOL IsVoiceEnabled();
+    b32 IsVoiceEnabled();
     RVA(0x00085df0, 0x4a)
     ~CVoiceMgr() {
         Term();
@@ -76,14 +87,12 @@ public:
     CGruntzMgr* m_game;
 
     CWap* m_world;
-    CGruntVoice* m_indicators[2];
+    CGruntVoice* m_indicators[VOICE_SLOT_COUNT];
 
-    StreamVoice* m_streamVoices[2];
+    StreamVoice* m_streamVoices[VOICE_SLOT_COUNT];
 
     CPtrArray m_voiceGroups;
     i32 m_voiceVolume;
 };
-
-#define CLEAR_VOICE_INDICATORS memset(m_indicators, 0, sizeof(m_indicators))
 
 #endif // GRUNTZ_VOICEMGR_H

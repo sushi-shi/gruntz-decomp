@@ -1346,8 +1346,13 @@ i32 CWarlord::Panic() {
             return 0;
         }
         if (m_cooldownTimer.Expired()) {
-            g_gameReg->VoiceMgr()
-                ->PlayVoice(m_object->GetObjectId(), VOICE_WARLORDZSINGLEPLAYER_PANIC, -1, -1, -1);
+            g_gameReg->VoiceMgr()->PlayWarlordVoice(
+                m_object->GetObjectId(),
+                VOICE_WARLORDZSINGLEPLAYER_PANIC,
+                -1,
+                -1,
+                -1
+            );
             m_cooldownTimer.Start(30000);
         }
     }
@@ -1431,7 +1436,7 @@ b32 CWarlord::SetPanic() {
     if (m_deathStarted == false) {
         if (!IsAnimationAct("D")) {
             if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                g_gameReg->VoiceMgr()->PlayVoice(
+                g_gameReg->VoiceMgr()->PlayWarlordVoice(
                     m_object->GetObjectId(),
                     VOICE_WARLORDZSINGLEPLAYER_PANIC,
                     -1,
@@ -1442,7 +1447,7 @@ b32 CWarlord::SetPanic() {
             } else {
                 if (m_notifyTimer.Expired()
                     && g_gameReg->GetTriggerMgr()->GetLocalWarlord() == this) {
-                    g_gameReg->VoiceMgr()->PlayVoice(
+                    g_gameReg->VoiceMgr()->PlayWarlordVoice(
                         m_object->GetObjectId(),
                         VOICE_WARLORDZMULTIPLAYER_PANIC,
                         -1,
@@ -1484,10 +1489,10 @@ b32 CWarlord::SetPanic() {
             i32 x = h->m_screenX;                                                                  \
             i32 y = h->m_screenY;                                                                  \
             if (::PtInRect(g->GetViewBounds(), x, y)) {                                            \
-                g->VoiceMgr()->PlayVoice(h->GetObjectId(), cue, -1, -1, -1);                       \
+                g->VoiceMgr()->PlayWarlordVoice(h->GetObjectId(), cue, -1, -1, -1);                \
             }                                                                                      \
         } else {                                                                                   \
-            g->VoiceMgr()->PlayVoice(m_object->GetObjectId(), (otherCue), -1, -1, -1);             \
+            g->VoiceMgr()->PlayWarlordVoice(m_object->GetObjectId(), (otherCue), -1, -1, -1);      \
         }                                                                                          \
     }
 
@@ -1504,10 +1509,10 @@ b32 CWarlord::SetDeath() {
         i32 x = h->m_screenX;
         i32 y = h->m_screenY;
         if (::PtInRect(g->GetViewBounds(), x, y)) {
-            g->VoiceMgr()->PlayVoice(h->GetObjectId(), m_deathVoice, -1, -1, -1);
+            g->VoiceMgr()->PlayWarlordVoice(h->GetObjectId(), m_deathVoice, -1, -1, -1);
         }
     } else {
-        g->VoiceMgr()->PlayVoice(m_object->GetObjectId(), m_deathVoice, -1, -1, -1);
+        g->VoiceMgr()->PlayWarlordVoice(m_object->GetObjectId(), m_deathVoice, -1, -1, -1);
     }
 
     SwitchAnimation(m_animDeath);
