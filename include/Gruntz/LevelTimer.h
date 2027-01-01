@@ -26,13 +26,12 @@ public:
     i32 Load(CArchiver* ar);
 
     void Start() {
-        m_stamp.m_interval = 0xffffffff;
-        if (m_remainingMs != 0) {
-            m_running = true;
-            m_stamp.m_start = static_cast<u32>(g_frameTime);
+        if (m_remainingMs > 0) {
+            m_stamp.Start(0xffffffff);
             m_countdown.Start(m_remainingMs);
+            m_running = true;
         } else {
-            m_stamp.m_start = static_cast<u32>(g_frameTime);
+            m_stamp.Start(0xffffffff);
         }
     }
 
@@ -59,7 +58,7 @@ public:
     CTimer m_countdown;
     CTimer m_stamp; // interval: only 0/-1 sentinel writes; never read
     b32 m_running;
-    i32 m_remainingMs;
+    u32 m_remainingMs;
 };
 
 #define RESET_TIMER_SPRITES                                                                        \

@@ -139,7 +139,7 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
         }
     }
 
-    u32 t = static_cast<u32>(m_remainingMs);
+    u32 t = m_remainingMs;
     i32 d10min = t / (MILLIS_PER_MINUTE * 10);
     i32 d1min = t / MILLIS_PER_MINUTE % 10;
     if (d1min == 0 && d10min != 0) {
@@ -168,7 +168,7 @@ i32 CLevelTimer::Draw(CVirtPage* target, b32 forceVisible) {
     if (!m_running) {
         return 1;
     }
-    if (forceVisible == false && static_cast<u32>(m_remainingMs) < 0x2710
+    if (forceVisible == false && m_remainingMs < 0x2710
         && static_cast<u32>(g_period500CountdownMs) >= 0xfa) {
         return 1;
     }
@@ -196,7 +196,7 @@ void CLevelTimer::SetTime(unsigned long minutes, unsigned long seconds) {
     clampedMinutes = min(0x63, clampedMinutes);
     u32 clampedSeconds = static_cast<u32>(seconds);
     clampedSeconds = min(0x3b, clampedSeconds);
-    m_remainingMs = static_cast<i32>((clampedMinutes * 60 + clampedSeconds) * MILLIS_PER_SECOND);
+    m_remainingMs = (clampedMinutes * 60 + clampedSeconds) * MILLIS_PER_SECOND;
 }
 
 RVA(0x0009c0e0, 0xa3)
@@ -208,7 +208,7 @@ void CLevelTimer::AddTime(unsigned long minutes, unsigned long seconds) {
     secs = min(0x3b, secs);
     u32 mins = static_cast<u32>(minutes);
     mins = min(0x63, mins);
-    u32 cur = static_cast<u32>(m_remainingMs);
+    u32 cur = m_remainingMs;
     u32 carry = 0;
     u32 onClock;
     if (cur % MILLIS_PER_MINUTE / MILLIS_PER_SECOND + secs > 0x3b) {
