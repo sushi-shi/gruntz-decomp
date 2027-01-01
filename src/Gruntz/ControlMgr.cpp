@@ -112,12 +112,10 @@ i32 CControlMgr::SelectDevices(CDirectInputMgr* manager, InputDeviceSel selectio
 
 RVA(0x000385e0, 0x9f)
 i32 CControlMgr::Update() {
-    CGameDevice* dev = m_primaryDevice;
-    CInputDeviceGroup* group = m_deviceGroup;
-    if (dev) {
-        m_heldButtons = dev->GetHeldButtons();
-        m_pressedButtons = dev->GetPressedButtons();
-    } else if (group != NULL) {
+    if (m_primaryDevice != NULL) {
+        m_heldButtons = m_primaryDevice->GetHeldButtons();
+        m_pressedButtons = m_primaryDevice->GetPressedButtons();
+    } else if (m_deviceGroup != NULL) {
         m_heldButtons = m_keyboard->GetHeldButtons();
         m_pressedButtons = m_keyboard->GetPressedButtons();
         CJoystickDevice* joy = m_joystick;
