@@ -817,7 +817,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
 
     GetCheatMgr()->RegisterCheats();
     m_chatLog = new CChatMgr;
-    if (!ChatLog()->Initialize(5000, 3000)) {
+    if (!ChatLog()->Init(5000, 3000)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1050);
         return false;
     }

@@ -25,13 +25,13 @@ public:
     }
 
     CPtrList m_messages;
-    i32 Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs);
+    b32 Init(unsigned long messageHoldMs, unsigned long crowdedMessageHoldMs);
     void RemoveAll();
     void Term();
-    i32 AddMessage(const char* messageText, GZ_ENUM_PARAM(GameTextFlags, i32) flags, i32 colorTint);
+    b32 AddMessage(const char* messageText, GZ_ENUM_PARAM(GameTextFlags, i32) flags, i32 colorTint);
     void Update(unsigned long deltaMs);
 
-    i32 OnChar(i32 charCode, long keyData);
+    b32 OnChar(i32 charCode, long keyData);
 
     RVA(0x00020ef0, 0x20)
     CString GetInputText() {
@@ -43,21 +43,21 @@ public:
         Term();
     }
 
-    i32 DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format);
+    b32 DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format);
 
-    i32 DrawCursor(HDC hdc, RECT* rect);
+    b32 DrawCursor(HDC hdc, RECT* rect);
 
-    i32 RenderInputText(HDC hdc, i32 maxWidth, RECT* rect);
-    i32 DrawString(const char* text, HDC hdc, RECT* rect, UINT format);
-    i32 DrawCenteredText(
+    b32 RenderInputText(HDC hdc, i32 maxWidth, RECT* rect);
+    b32 DrawString(const char* text, HDC hdc, RECT* rect, UINT format);
+    b32 DrawCenteredString(
         const CString* sourceText,
         HDC hdc,
         RECT* bounds,
-        i32 useMessageFont,
+        b32 useMessageFont,
         i32 red,
         i32 green,
         i32 blue,
-        i32 drawShadow,
+        b32 drawShadow,
         i32 shadowOffsetX,
         i32 shadowOffsetY
     );
@@ -73,11 +73,6 @@ public:
     HFONT m_trainingFont;
     HFONT m_messageFont;
 };
-
-extern i32 g_inputCaretOffsetX;
-extern i32 g_caretBlinkRemainingMs;
-extern b32 g_caretBlinkOn;
-extern i32 g_inputTextDrawFormat;
 
 struct GameTextMessage {
     GameTextFlags m_flags;

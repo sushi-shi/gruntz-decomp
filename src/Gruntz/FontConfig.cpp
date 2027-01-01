@@ -10,10 +10,14 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/ColorTintRef.h>
 #include <Gruntz/FrameClock.h>
+#include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <RectMacros.h>
 
 #include <string.h>
+
+static const i32 s_caretBlinkMs = 200;
+static const i32 s_maxInputLength = 80;
 
 DATA(0x0020c7a8)
 i32 g_inputTextDrawFormat = DT_SINGLELINE;
@@ -25,7 +29,7 @@ DATA(0x0022b43c)
 b32 g_caretBlinkOn = false;
 
 RVA(0x000218e0, 0x1ff)
-i32 CChatMgr::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
+b32 CChatMgr::Init(unsigned long messageHoldMs, unsigned long crowdedMessageHoldMs) {
     m_messageHoldMs = messageHoldMs;
     m_crowdedMessageHoldMs = crowdedMessageHoldMs;
     m_messageElapsedMs = 0;
@@ -33,7 +37,7 @@ i32 CChatMgr::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
     m_inputActive = false;
 
     m_arialFont = CreateFontA(
-        0xc,
+        12,
         8,
         0,
         0,
@@ -50,7 +54,7 @@ i32 CChatMgr::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
     );
     if (!m_arialFont) {
         m_arialFont = CreateFontA(
-            0xc,
+            12,
             8,
             0,
             0,
@@ -72,8 +76,8 @@ i32 CChatMgr::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
     const char* trainingFontFace =
         static_cast<const char*>(g_buteMgr.GetString("Font", "TrainingFont", arial));
     m_trainingFont = CreateFontA(
-        g_buteMgr.GetInt("Font", "TrainingFontHeight", 0x1c),
-        g_buteMgr.GetInt("Font", "TrainingFontWidth", 0xe),
+        g_buteMgr.GetInt("Font", "TrainingFontHeight", 28),
+        g_buteMgr.GetInt("Font", "TrainingFontWidth", 14),
         0,
         0,
         FW_BOLD,
@@ -89,8 +93,8 @@ i32 CChatMgr::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
     );
     if (!m_trainingFont) {
         m_trainingFont = CreateFontA(
-            g_buteMgr.GetInt("Font", "TrainingFontHeight", 0x18),
-            g_buteMgr.GetInt("Font", "TrainingFontWidth", 0x10),
+            g_buteMgr.GetInt("Font", "TrainingFontHeight", 24),
+            g_buteMgr.GetInt("Font", "TrainingFontWidth", 16),
             0,
             0,
             FW_BOLD,
@@ -109,8 +113,8 @@ i32 CChatMgr::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
     const char* messageFontFace =
         static_cast<const char*>(g_buteMgr.GetString("Font", "MessageFont", arial));
     m_messageFont = CreateFontA(
-        g_buteMgr.GetInt("Font", "MessageFontHeight", 0x2a),
-        g_buteMgr.GetInt("Font", "MessageFontWidth", 0x18),
+        g_buteMgr.GetInt("Font", "MessageFontHeight", 42),
+        g_buteMgr.GetInt("Font", "MessageFontWidth", 24),
         0,
         0,
         FW_BOLD,
@@ -126,8 +130,8 @@ i32 CChatMgr::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
     );
     if (!m_messageFont) {
         m_messageFont = CreateFontA(
-            g_buteMgr.GetInt("Font", "MessageFontHeight", 0x2a),
-            g_buteMgr.GetInt("Font", "MessageFontWidth", 0x18),
+            g_buteMgr.GetInt("Font", "MessageFontHeight", 42),
+            g_buteMgr.GetInt("Font", "MessageFontWidth", 24),
             0,
             0,
             FW_BOLD,
@@ -143,7 +147,7 @@ i32 CChatMgr::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
         );
     }
 
-    return 1;
+    return true;
 }
 
 RVA(0x00021b60, 0x4d)
@@ -182,16 +186,16 @@ void CChatMgr::RemoveAll() {
 RVA_COMPGEN(0x00021c40, 0x8, ??1GameTextMessage@@QAE@XZ)
 
 RVA(0x00021c60, 0xde)
-i32 CChatMgr::AddMessage(
+b32 CChatMgr::AddMessage(
     const char* messageText,
     GZ_ENUM_PARAM(GameTextFlags, i32) flags,
     i32 colorTint
 ) {
     if (!messageText) {
-        return 0;
+        return false;
     }
     if (!*messageText) {
-        return 0;
+        return false;
     }
     if (HAS(flags, GAME_TEXT_CLEAR_EXISTING)) {
         POSITION messagePosition = m_messages.GetHeadPosition();
@@ -213,7 +217,7 @@ i32 CChatMgr::AddMessage(
     } else {
         m_messages.AddTail(message);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00021d80, 0x79)
@@ -227,72 +231,60 @@ void CChatMgr::Update(unsigned long deltaMs) {
     }
     m_messageElapsedMs += deltaMs;
 
-    GameTextMessage* expiredMessage;
     if (messageCount > 3) {
-        if (m_messageElapsedMs < m_crowdedMessageHoldMs) {
-            return;
+        if (m_messageElapsedMs >= m_crowdedMessageHoldMs) {
+            GameTextMessage* message = static_cast<GameTextMessage*>(m_messages.RemoveHead());
+            if (message) {
+                message->m_text.Empty();
+                delete message;
+                m_messageElapsedMs = 0;
+            }
         }
-        expiredMessage = static_cast<GameTextMessage*>(m_messages.RemoveHead());
-        if (!expiredMessage) {
-            return;
-        }
-    } else {
-        if (m_messageElapsedMs < m_messageHoldMs) {
-            return;
-        }
-        if (!messageCount) {
-            return;
-        }
-        expiredMessage = static_cast<GameTextMessage*>(m_messages.RemoveHead());
-        if (!expiredMessage) {
-            return;
+    } else if (m_messageElapsedMs >= m_messageHoldMs && messageCount) {
+        GameTextMessage* message = static_cast<GameTextMessage*>(m_messages.RemoveHead());
+        if (message) {
+            message->m_text.Empty();
+            delete message;
+            m_messageElapsedMs = 0;
         }
     }
-    expiredMessage->m_text.Empty();
-    // Retail destroys and frees without a delete-expression null check.
-    expiredMessage->~GameTextMessage();
-    ::operator delete(expiredMessage);
-    m_messageElapsedMs = 0;
 }
 
-// @early-stop
 RVA(0x00021e20, 0x95)
-
-i32 CChatMgr::OnChar(i32 charCode, long keyData) {
-    static_cast<void>(keyData);
+b32 CChatMgr::OnChar(i32 charCode, long keyData) {
     m_inputElapsedMs = 0;
     if (charCode == '\r') {
         if (m_inputActive == false) {
             m_inputActive = true;
             m_messageElapsedMs = 0;
             m_inputElapsedMs = 0;
-            m_inputText = static_cast<const char*>("");
+            m_inputText = "";
         } else {
             if (m_inputText.IsEmpty()) {
-                return 0;
+                return false;
             }
             m_inputActive = false;
-            return 1;
+            return true;
         }
     }
     if (m_inputActive == false) {
-        return 0;
+        return false;
     }
     if (charCode == '\b') {
         i32 len = m_inputText.GetLength();
         if (len <= 0) {
-            return 0;
+            return false;
         }
         m_inputText.GetBufferSetLength(len - 1);
-        return 0;
+        return false;
     }
     if (charCode < ' ' || charCode > 0xff) {
-        return 0;
+        return false;
     }
-    if (m_inputText.GetLength() < 0x50) {
+    if (m_inputText.GetLength() < s_maxInputLength) {
         m_inputText += static_cast<char>(charCode);
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00021ef0, 0x17)
@@ -304,9 +296,9 @@ void CChatMgr::EndInput() {
 }
 
 RVA(0x00021f20, 0x162)
-i32 CChatMgr::DrawCursor(HDC hdc, RECT* rect) {
+b32 CChatMgr::DrawCursor(HDC hdc, RECT* rect) {
     if (hdc == NULL) {
-        return 0;
+        return false;
     }
     CString text(m_inputText);
     if (text.IsEmpty()) {
@@ -324,19 +316,18 @@ i32 CChatMgr::DrawCursor(HDC hdc, RECT* rect) {
         CPen pen(PS_SOLID, 2, RGB(0, 0, 0));
         CPen* saved = dc->SelectObject(&pen);
         dc->MoveTo(rect->left + g_inputCaretOffsetX, rect->top);
-        dc->LineTo(rect->left + g_inputCaretOffsetX, rect->top + 0xc);
+        dc->LineTo(rect->left + g_inputCaretOffsetX, rect->top + 12);
         dc->SelectObject(saved);
     }
-    return 1;
+    return true;
 }
 
 RVA_COMPGEN(0x000220f0, 0x46, ??1CPen@@UAE@XZ)
 
-// @early-stop
 RVA(0x00022160, 0x18e)
-i32 CChatMgr::RenderInputText(HDC hdc, i32 maxWidth, RECT* rect) {
+b32 CChatMgr::RenderInputText(HDC hdc, i32 maxWidth, RECT* rect) {
     if (hdc == NULL) {
-        return 0;
+        return false;
     }
     CString text(m_inputText);
     if (GetAsyncKeyState(VK_CONTROL) & 0x8000) {
@@ -344,20 +335,14 @@ i32 CChatMgr::RenderInputText(HDC hdc, i32 maxWidth, RECT* rect) {
             text.SetAt(i, '*');
         }
     }
-    i32 t;
-    if (g_frameDelta >= static_cast<u32>(g_caretBlinkRemainingMs)) {
-        t = 0;
-    } else {
-        t = g_caretBlinkRemainingMs - g_frameDelta;
-    }
-    g_caretBlinkRemainingMs = t;
-    if (t == 0) {
-        g_caretBlinkRemainingMs = 0xc8;
+    CountDown(g_caretBlinkRemainingMs, g_frameDelta);
+    if (g_caretBlinkRemainingMs == 0) {
+        g_caretBlinkRemainingMs = s_caretBlinkMs;
         g_caretBlinkOn ^= 1;
     }
     if (g_caretBlinkOn != false && text.IsEmpty()) {
         DrawCursor(hdc, rect);
-        return 1;
+        return true;
     }
     HGDIOBJ prev = NULL;
     if (m_arialFont) {
@@ -366,49 +351,27 @@ i32 CChatMgr::RenderInputText(HDC hdc, i32 maxWidth, RECT* rect) {
     if (g_caretBlinkOn) {
         DrawCursor(hdc, rect);
     }
-    int(WINAPI * pDraw)(HDC, LPCSTR, int, LPRECT, UINT) = DrawTextA;
     RECT rc = *rect;
-    pDraw(hdc, text, text.GetLength(), &rc, DT_CALCRECT | DT_SINGLELINE);
+    DrawTextA(hdc, text, text.GetLength(), &rc, DT_CALCRECT | DT_SINGLELINE);
     i32 fmt = ((rc.right - rc.left) > maxWidth) ? DT_RIGHT | DT_SINGLELINE : DT_SINGLELINE;
     g_inputTextDrawFormat = fmt;
-    pDraw(hdc, text, text.GetLength(), rect, fmt);
+    DrawTextA(hdc, text, text.GetLength(), rect, fmt);
     if (prev) {
         SelectObject(hdc, prev);
     }
-    return 1;
+    return true;
 }
 
-typedef enum TextColorRef {
-    TCLR_ORANGE = RGB(255, 128, 0),
-    TCLR_GREEN = RGB(0, 255, 0),
-    TCLR_BLUE = RGB(0, 0, 255),
-    TCLR_RED = RGB(255, 0, 0),
-    TCLR_PURPLE = RGB(128, 0, 128),
-    TCLR_YELLOW = RGB(255, 255, 0),
-    TCLR_ROSE = RGB(255, 0, 128),
-    TCLR_BLACK = RGB(0, 0, 0),
-    TCLR_NAVY = RGB(0, 0, 128),
-    TCLR_DKGREEN = RGB(0, 128, 0),
-    TCLR_TEAL = RGB(0, 128, 128),
-    TCLR_MAROON = RGB(128, 0, 0),
-    TCLR_MAGENTA = RGB(255, 0, 255),
-    TCLR_OLIVE = RGB(128, 128, 0),
-    TCLR_GRAY = RGB(128, 128, 128),
-    TCLR_CYAN = RGB(0, 255, 255),
-    TCLR_WHITE = RGB(255, 255, 255),
-} TextColorRef;
-
 RVA(0x00022360, 0x338)
-i32 CChatMgr::DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format) {
+b32 CChatMgr::DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format) {
     if (hdc == NULL) {
-        return 0;
+        return false;
     }
     if (maxMessages <= 0) {
-        return 0;
+        return false;
     }
-    // The signed maxMessages guard is required; IsEmpty emits a zero-only test.
     if (m_messages.GetCount() <= 0) {
-        return 0;
+        return false;
     }
     while (m_messages.GetCount() > maxMessages) {
         GameTextMessage* expiredMessage = static_cast<GameTextMessage*>(m_messages.RemoveHead());
@@ -419,7 +382,7 @@ i32 CChatMgr::DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format) 
     }
     i32 messageCount = min(maxMessages, m_messages.GetCount());
     if (messageCount <= 0) {
-        return 0;
+        return false;
     }
     RECT measuredBounds;
     RECT messageBounds = *bounds;
@@ -433,18 +396,16 @@ i32 CChatMgr::DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format) 
             static_cast<GameTextMessage*>(m_messages.GetAt(m_messages.FindIndex(messageIndex)));
         if (message != NULL) {
             if (HAS(message->m_flags, GAME_TEXT_SHADOW)) {
-                SetTextColor(hdc, TCLR_BLACK);
+                SetTextColor(hdc, RGB(0, 0, 0));
                 shadowBounds = messageBounds;
                 OFFSET_RECT_X_EDGES(shadowBounds, 1, 1);
                 OFFSET_RECT_Y_EDGES(shadowBounds, 1, 1);
                 DrawTextA(hdc, message->m_text, strlen(message->m_text), &shadowBounds, format);
             }
             if (HAS(message->m_flags, GAME_TEXT_COLORED)) {
-                COLORREF color;
-                color = TintColorRef(static_cast<ColorTint>(message->m_colorTint));
-                SetTextColor(hdc, color);
+                SetTextColor(hdc, TintColorRef(static_cast<ColorTint>(message->m_colorTint)));
             } else {
-                SetTextColor(hdc, TCLR_WHITE);
+                SetTextColor(hdc, RGB(255, 255, 255));
             }
             measuredBounds = messageBounds;
             DrawTextA(
@@ -459,27 +420,27 @@ i32 CChatMgr::DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format) 
             measuredBounds.bottom = bounds->bottom;
             measuredBounds.right = bounds->right;
             messageBounds = measuredBounds;
-            SetTextColor(hdc, TCLR_WHITE);
+            SetTextColor(hdc, RGB(255, 255, 255));
             if (savedFont) {
                 SelectObject(hdc, savedFont);
             }
         }
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00022770, 0x7d)
-i32 CChatMgr::DrawString(const char* text, HDC hdc, RECT* rect, UINT format) {
+b32 CChatMgr::DrawString(const char* text, HDC hdc, RECT* rect, UINT format) {
     if (hdc == NULL) {
-        return 0;
+        return false;
     }
     if (text == NULL) {
-        return 0;
+        return false;
     }
     if (rect == NULL) {
-        return 0;
+        return false;
     }
     HGDIOBJ prev = NULL;
     if (m_arialFont) {
@@ -489,35 +450,35 @@ i32 CChatMgr::DrawString(const char* text, HDC hdc, RECT* rect, UINT format) {
     if (prev) {
         SelectObject(hdc, prev);
     }
-    return 1;
+    return true;
 }
 
 // @early-stop
 RVA(0x00022810, 0x22a)
-i32 CChatMgr::DrawCenteredText(
+b32 CChatMgr::DrawCenteredString(
     const CString* sourceText,
     HDC hdc,
     RECT* bounds,
-    i32 useMessageFont,
+    b32 useMessageFont,
     i32 red,
     i32 green,
     i32 blue,
-    i32 drawShadow,
+    b32 drawShadow,
     i32 shadowOffsetX,
     i32 shadowOffsetY
 ) {
     if (hdc == NULL) {
-        return 0;
+        return false;
     }
     if (bounds == NULL) {
-        return 0;
+        return false;
     }
     if (sourceText == NULL) {
-        return 0;
+        return false;
     }
     HGDIOBJ previousFont = NULL;
     RECT textBounds = *bounds;
-    if (useMessageFont == 0) {
+    if (!useMessageFont) {
         if (m_trainingFont) {
             previousFont = SelectObject(hdc, m_trainingFont);
         }
@@ -532,26 +493,20 @@ i32 CChatMgr::DrawCenteredText(
     DrawTextA(hdc, text, strlen(text), &textBounds, DT_CALCRECT | DT_WORDBREAK | DT_CENTER);
     i32 centerOffsetX = ((bounds->right - bounds->left) - (textBounds.right - textBounds.left)) / 2;
     i32 centerOffsetY = ((bounds->bottom - bounds->top) - (textBounds.bottom - textBounds.top)) / 2;
-    textBounds.right += centerOffsetX;
-    textBounds.left += centerOffsetX;
-    textBounds.bottom += centerOffsetY;
-    textBounds.top += centerOffsetY;
+    OFFSET_RECT_X_EDGES(textBounds, centerOffsetX, centerOffsetX);
+    OFFSET_RECT_Y_EDGES(textBounds, centerOffsetY, centerOffsetY);
     if (drawShadow) {
         SetTextColor(hdc, RGB(0, 0, 0));
-        textBounds.left += shadowOffsetX;
-        textBounds.top += shadowOffsetY;
-        textBounds.right += shadowOffsetX;
-        textBounds.bottom += shadowOffsetY;
+        OFFSET_RECT_X_EDGES(textBounds, shadowOffsetX, shadowOffsetX);
+        OFFSET_RECT_Y_EDGES(textBounds, shadowOffsetY, shadowOffsetY);
         DrawTextA(hdc, text, strlen(text), &textBounds, DT_WORDBREAK | DT_CENTER);
-        textBounds.right -= shadowOffsetX;
-        textBounds.left -= shadowOffsetX;
-        textBounds.bottom -= shadowOffsetY;
-        textBounds.top -= shadowOffsetY;
+        OFFSET_RECT_X_EDGES(textBounds, -shadowOffsetX, -shadowOffsetX);
+        OFFSET_RECT_Y_EDGES(textBounds, -shadowOffsetY, -shadowOffsetY);
     }
     SetTextColor(hdc, RGB(red, green, blue));
     DrawTextA(hdc, text, strlen(text), &textBounds, DT_WORDBREAK | DT_CENTER);
     if (previousFont) {
         SelectObject(hdc, previousFont);
     }
-    return 1;
+    return true;
 }
