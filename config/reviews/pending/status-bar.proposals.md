@@ -8,14 +8,15 @@
   inline budget alone makes the first 8 sites call `GetSound` and `Play`, the
   next 11 expand `GetSound` and call `Play`, and the last 4 expand everything,
   as retail does. The model that gives this:
-  - inline in their class headers: `CSound::Play` (front-end cost 95),
-    `CSoundMgr::GetSound` (46) and `CSoundMgr::PlaySound` (76);
-  - `Play`: two early `return 0`, then
-    `m_sound->AcquireAndPlay(...)`; the time test subtracts `m_lastPlayTimeMs`
-    without a cast;
+  - inline in their class headers: `CSound::Play`, `CSoundMgr::GetSound`
+    (front-end cost 46) and `CSoundMgr::PlaySound` (76);
+  - `Play`: two early `return 0`, then `m_sound->AcquireAndPlay(...)`; the time
+    test subtracts `m_lastPlayTimeMs` without a cast. With the cast it costs 95
+    and one site too many stays a call (97.10);
   - `GetSound`: `void* value = NULL; m_cues.Lookup(key, value);
-    CSound* sound = static_cast<CSound*>(value); return sound;`. Any form that
-    costs 44 to 54 works, one that costs 41 does not (the first 8 sites expand);
+    CSound* sound = static_cast<CSound*>(value); return sound;`. The
+    same without the second local costs 41 and is expanded at the first sites; a
+    form with `if (Lookup)` costs 51 and was lower in all 12 combinations tried;
   - `PlaySound`: `if (!m_silentMode) { CSound* cue = GetSound(key);
     if (cue != NULL) { return cue->Play(g_soundVolumePercent, 0, 0, false); } }
     return 0;`;
@@ -44,7 +45,7 @@
   for `m_screenY`: `SetSpritePos` is exact with two calls and 96.69 with
   `SET_SCREEN_POS`. The lane had to write them as `SetSpriteScreenX` and
   `SetSpriteScreenY` in `GruntzStatusBarInline.h`. Move them into the class and
-  try them at the 59 other uses of `SET_SCREEN_POS`.
+  try them at the 58 uses of `SET_SCREEN_POS`.
 
 ## Units
 
@@ -59,7 +60,7 @@
 
 | ours | retail | chance | support |
 | :-- | :-- | --: | :-- |
-| `SelectToolResource(ResourceSlotRow)` | `int GrabToolChip(int)` | 0.35% | the same pattern fits all three slots; the only sensible one of 22 million patterns |
+| `SelectToolResource(ResourceSlotRow)` | `int GrabToolChip(int)` | 0.35% | the same pattern fits all three slots; the only sensible one among 22 million pairs of words |
 | `SelectToyResource(ResourceSlotRow)` | `int GrabToyChip(int)` | 0.25% | with it |
 | `SelectBrickResource(ResourceSlotRow)` | `int GrabBrickChip(int)` | 0.74% | with it |
 | `SelectGruntOvenForPlacement(int)` | `int GrabGrunt(int)` | 0.77% | the same verb, 19 tries |
@@ -73,7 +74,7 @@
 | `TryDiscardSelectedResourceAt(int, int, int)` | `int ShredChip(int, int, int)` | 0.94% | inferred: `ShredItem`, `Grab...Chip` |
 
 - The constructor of `StatusBarResourceSlot` (0xc86d0, buckets 3197 to 3205) is
-  out of place under that name; 200,000 names built from the words of this class
+  out of place under that name; some 500,000 names built from the words of this class
   gave nothing.
 - `GetDockState()` reads `m_position`, and `SetPos` is proven: `GetPos()`.
 
@@ -83,9 +84,9 @@
   calls retail keeps in `BuildActiveTabContent` (98.08) need 66 to 69 and in
   `AddGameTabItems` (96.31) a function 46 dearer than ours or a cheaper
   `CSBI_RectOnly` or `CSBI_Image` constructor. No single change of the four
-  constructors explains all four builders; with `m_enabled = false` in place of
-  `SetEnabled(false)` (55) the two others stay exact and `BuildActiveTabContent`
-  loses 1.6.
+  constructors explains all four builders; `m_enabled = false` in place of
+  `SetEnabled(false)` (55) makes the two others exact, as the present
+  `== false` in `NEW_STATUS_BAR_ITEM` does, and costs `BuildActiveTabContent` 1.6.
 - `CSBI_WellGoo` can have `void SetLevel(i32)` that stores `m_fillPercent` and
   calls `RequestRedraw()`: `UpdateWell` is exact with it, as it is with the two
   statements on a local pointer that stand there now.
