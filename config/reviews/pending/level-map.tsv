@@ -1,0 +1,226 @@
+list	key	verdict	note
+names	file:GameLevel.h	keep	named for its class, as Monolith names its files
+names	file:GameLevel.cpp	keep	named for its class, as Monolith names its files
+names	file:GameLevelInline.h	keep	the inline helpers of the level code that need the object classes
+names	class:CGameLevel	rename:CWorldMgr	jump table: int CWorldMgr::ActivateObjects() and int CWorldMgr::DeactivateObjects() fit the slots of 0xcedf0 and 0xcee10 together (0.25% and 0.55% in the official window), the only sensible pair with one noun among about 30,000 class names; likely, not proven: the constructor lies in a library object and cannot be tested
+names	class:CLevelPlane	rename:CPlane	jump table: void CPlane::SetValue(int,int,unsigned long) fits 0x77dc0 and unsigned long CPlane::GetValue(int,int) fits 0xd53a0 (0.2% and 0.3%); POINT CPlane::Align(int,int) fits 0x311e0; likely, not proven: no constructor to test
+names	method:CLevelPlane::SetCell	rename:SetValue	jump table: void CPlane::SetValue(int,int,unsigned long) fits 0x77dc0; goes with the class name
+names	method:CLevelPlane::GetTileHandle	rename:GetValue	jump table: unsigned long CPlane::GetValue(int,int) fits 0xd53a0; goes with the class name
+names	method:CLevelPlane::SnapToTileCenter	rename:Align	jump table: struct tagPOINT CPlane::Align(int,int) fits 0x311e0; goes with the class name
+names	enumerator:LEVEL_EXTENDED_PLANE_COUNT	keep	fewer than four planes means no extended planes to read
+names	field:CGameLevel::m_array20	rename:m_unusedArray	renamed: nothing fills or reads the array
+names	field:CGameLevel::m_checksum	keep	the checksum word of the loaded WWD header
+names	field:CGameLevel::m_defaultActiveGridCellSize	keep	cell size of the default grid of CWwdSpatialMgr; a SIZE once LevelPlane.cpp and GruntzMgr.cpp can follow
+names	field:CGameLevel::m_defaultActiveRegionSize	keep	size of the region around the view where default objects are active
+names	field:CGameLevel::m_header	keep	the WWD header as it was read
+names	field:CGameLevel::m_imageSets	keep	the tile image sets of the level
+names	field:CGameLevel::m_largeActiveGridCellSize	keep	as m_defaultActiveGridCellSize, for large objects
+names	field:CGameLevel::m_largeActiveRegionSize	keep	as m_defaultActiveRegionSize, for large objects
+names	field:CGameLevel::m_levelName	keep	the level name of the WWD header
+names	field:CGameLevel::m_mainIndex	keep	index of the main plane in m_planes
+names	field:CGameLevel::m_mainPlane	keep	the plane whose flag word marks it as the main one
+names	field:CGameLevel::m_maxStepX	keep	longest horizontal step MoveToward passes on at once
+names	field:CGameLevel::m_maxStepY	keep	longest vertical step MoveToward passes on at once
+names	field:CGameLevel::m_planes	keep	the planes of the level
+names	field:CGameLevel::m_smallActiveGridCellSize	keep	as m_defaultActiveGridCellSize, for small objects
+names	field:CGameLevel::m_smallActiveRegionSize	keep	as m_defaultActiveRegionSize, for small objects
+names	field:CGameLevel::m_viewportRect	keep	the rectangle of the screen the level draws to
+names	field:LevelDims::m_h	keep	height of a region
+names	field:LevelDims::m_w	keep	width of a region
+names	struct:LevelDims	keep	a width and a height; SIZE once the outside users (GruntzMgr.cpp, LevelPlane.cpp) can follow
+names	macro:PROBE_TILE	todo	the open-coded CGameLevel::AxisProbe; goes when GameLevelMove.cpp, GruntMgr.cpp and Play.cpp call the member (see the proposals)
+names	macro:PROBE_TILE_VIA_HANDLE	todo	the open-coded CGameLevel::AxisProbe; goes when Play.cpp calls the member (see the proposals)
+names	macro:RELEASE_LEVEL_CHILDREN	keep	Unload and ReleaseChildren hold the same loops and retail has no body of a helper
+names	method:CGameLevel::ActivateVisibleObjectsOnMainPlane	rename:ActivateObjects	jump table: int CWorldMgr::ActivateObjects() fits 0xcedf0 together with the class name; cross-file
+names	method:CGameLevel::DeactivateDistantObjectsOnMainPlane	rename:DeactivateObjects	jump table: int CWorldMgr::DeactivateObjects() fits 0xcee10 together with the class name; cross-file
+names	method:CGameLevel::PointInBounds	rename:PtInRect	jump table: the free function BOOL PtInRect(RECT*,int,int) fits 0x6b330; a file-level inline, not a member; the callers stand in the Grunt files
+names	method:CGameLevel::ApplyMove	keep	moves an object and lets the platform carry it
+names	method:CGameLevel::AxisProbe	rename:GetTileAttribute	returns the collision kind of the tile under a world position and has nothing to do with an axis; uses in GameLevelMove.cpp
+names	method:CGameLevel::BacktrackBottomY	todo	a copy of ResolveBottomY that only the front end of cl made; gone once GameLevelMove.cpp is compiled with /Ob2 (see the proposals)
+names	method:CGameLevel::BacktrackLeftX	todo	a copy of ResolveLeftX that only the front end of cl made; gone once GameLevelMove.cpp is compiled with /Ob2 (see the proposals)
+names	method:CGameLevel::BacktrackRightX	todo	a copy of ResolveRightX that only the front end of cl made; gone once GameLevelMove.cpp is compiled with /Ob2 (see the proposals)
+names	method:CGameLevel::BacktrackTopY	todo	a copy of ResolveTopY that only the front end of cl made; gone once GameLevelMove.cpp is compiled with /Ob2 (see the proposals)
+names	method:CGameLevel::CanLandOnPlatform	keep	tests whether an object falls onto the top edge of a platform
+names	method:CGameLevel::CanLoadName	rename:CanLoad	renamed: the last private step of the level's archive, it only tests the archiver
+names	method:CGameLevel::CanSaveName	rename:CanSave	renamed: the first private step of the level's archive, it only tests the archiver
+names	method:CGameLevel::LoadName	rename:Load	renamed: reads the level's state
+names	method:CGameLevel::SaveName	rename:Save	renamed: writes the level's state
+names	method:CGameLevel::ClampSpan	rename:GetTileSpan	renamed: returns the left and right edge of the solid part of a tile
+names	method:CGameLevel::CollisionAtHandle	keep	collision kind of a tile handle at a position inside the tile
+names	method:CGameLevel::DispatchMove	keep	picks the move routine from the object's move flags
+names	method:CGameLevel::FindPlaneByName	keep	finds a plane by its name
+names	method:CGameLevel::FreeMove	rename:CheckFooting	renamed: decides whether a moved object still stands on ground, a platform or a climb
+names	method:CGameLevel::GetPlane	keep	a plane by index or NULL
+names	method:CGameLevel::GetViewportRect	keep	returns m_viewportRect
+names	method:CGameLevel::HoldMove	rename:IsOnPlatform	renamed: tests whether an object still stands on its platform
+names	method:CGameLevel::InflateMainBlock	keep	inflates the packed main block of a WWD file
+names	method:CGameLevel::IsValidWwd	keep	reads the header of a WWD file and tests it
+names	method:CGameLevel::LoadFileWithCoords	rename:LoadFileWithViewport	renamed: loads a level and sets its viewport rectangle
+names	method:CGameLevel::LoadSourceWithCoords	rename:LoadSourceWithViewport	renamed: loads a level and sets its viewport rectangle
+names	method:CGameLevel::LoadWwdWithCoords	rename:LoadWwdWithViewport	renamed: loads a level and sets its viewport rectangle
+names	method:CGameLevel::LoadFromFile	keep	loads a level from a file
+names	method:CGameLevel::LoadFromSource	keep	loads a level from a resource item
+names	method:CGameLevel::LoadWwd	keep	builds the level from a WWD image in memory
+names	method:CGameLevel::LookupTile	keep	collision kind of a map cell; the jump table refuses the name with either class name and gives none back (130,000 tried)
+names	method:CGameLevel::MainPlaneNotify	rename:UpdateActiveRegionSizes	hands the three region sizes of the level to the spatial manager of the main plane; cross-file
+names	method:CGameLevel::NotifyAllPlanes	rename:ResolveColorKeys	lets every plane look up its fill colour again after a palette change; cross-file
+names	method:CGameLevel::VisitVisible	rename:Draw	draws the planes up to the main one, the objects, and the planes behind it; cross-file
+names	method:CGameLevel::MoveAxisAligned	keep	the move of an object without gravity, one axis after the other
+names	method:CGameLevel::MoveClimbing	keep	the move of an object on a climb
+names	method:CGameLevel::MoveFalling	keep	the move of a falling object
+names	method:CGameLevel::MoveGrounded	keep	the move of a standing or walking object
+names	method:CGameLevel::MoveRising	keep	the move of a jumping object
+names	method:CGameLevel::MovePlane	keep	puts a plane at another index
+names	method:CGameLevel::MoveStepXHi	keep	the step to the right of MoveAxisAligned; GameLevelMove.cpp
+names	method:CGameLevel::MoveStepXLo	keep	the step to the left of MoveAxisAligned; GameLevelMove.cpp
+names	method:CGameLevel::MoveStepYHi	keep	the step down of MoveAxisAligned; GameLevelMove.cpp
+names	method:CGameLevel::MoveStepYLo	keep	the step up of MoveAxisAligned; GameLevelMove.cpp
+names	method:CGameLevel::MoveToward	keep	moves an object to a place in steps no longer than m_maxStepX and m_maxStepY
+names	method:CGameLevel::ProbeColumn	rename:GetTileAtHead	renamed: collision kind at the upper edge of the object's rectangle
+names	method:CGameLevel::ProbeFeetKind	rename:GetTileAtFeet	renamed: collision kind at the lower edge of the object's rectangle
+names	method:CGameLevel::ProbeFootBlocked	rename:IsOnFloor	renamed: ground or a climb top under the object
+names	method:CGameLevel::ProbeFootSoft	rename:IsOnGround	renamed: solid ground under the object
+names	method:CGameLevel::ProbeHeadSoft	rename:IsSolidAbove	renamed: a solid tile above the object
+names	method:CGameLevel::ProbeSpanHard	rename:IsTouchingClimb	renamed: a climb tile between the object's head and feet
+names	method:CGameLevel::ProbeStepEdge	rename:IsClimbTop	renamed: the upper end of a climb at a position
+names	method:CGameLevel::ReadImageSet	keep	builds one tile image set from its record
+names	method:CGameLevel::ReadImageSets	keep	builds the tile image sets of the level
+names	method:CGameLevel::ReadObjectPlane	keep	adds an empty plane built from sizes instead of a header
+names	method:CGameLevel::ReadPlane	keep	builds a plane from its header
+names	method:CGameLevel::ReadWwdHeaderName	keep	reads the level name out of a WWD file
+names	method:CGameLevel::ReleaseChildren	keep	deletes the planes and image sets
+names	method:CGameLevel::RemovePlane	keep	deletes a plane by index
+names	method:CGameLevel::ResetMainPlane	keep	looks the main plane up again
+names	method:CGameLevel::ResetSpatialDefaults	rename:SetSpatialDefaults	was a second body of SetSpatialDefaults; one function now
+names	method:CGameLevel::SetSpatialDefaults	keep	sets the default region and grid sizes
+names	method:CGameLevel::ResolveBottomY	keep	lowest free position on the way down; GameLevelMove.cpp
+names	method:CGameLevel::ResolveLeftX	keep	farthest free position on the way left; GameLevelMove.cpp
+names	method:CGameLevel::ResolveRightX	keep	farthest free position on the way right; GameLevelMove.cpp
+names	method:CGameLevel::ResolveTopY	keep	highest free position on the way up; GameLevelMove.cpp
+names	method:CGameLevel::ResolveCeilingCollision	keep	stops a rising object at a ceiling
+names	method:CGameLevel::ResolveFloorCollision	keep	lands a falling object on a floor, climb or platform
+names	method:CGameLevel::ResolveMoveDown	rename:ClimbUp	renamed: y grows downwards, the routine climbs up
+names	method:CGameLevel::ResolveMoveUp	rename:ClimbDown	renamed: y grows downwards, the routine climbs down
+names	method:CGameLevel::ScanRowSpan	rename:IsRowClear	renamed: no solid tile on a row between two columns
+names	method:CGameLevel::ScanSpanTop	rename:StopAtCeiling	renamed: looks for a ceiling above the object and stops it there
+names	method:CGameLevel::SetViewportRect	keep	sets m_viewportRect and the planes' view
+names	method:CGameLevel::SetViewportSize	keep	the same from a width and a height
+names	method:CGameLevel::SetViewportSizeAndUpdatePlanes	keep	a third form that also refreshes the planes
+names	method:CGameLevel::SnapCeilUp	rename:FindCeiling	renamed: lower edge of the solid tile above a position
+names	method:CGameLevel::SnapFloorDown	rename:FindFloor	renamed: upper edge of the solid tile below a position
+names	method:CGameLevel::SpanCheck	rename:FindClimbTop	renamed: looks for the top of a climb between two heights
+names	method:CGameLevel::StepAxisHi	rename:ResolveLeftCollision	renamed: stops a move to the left at a wall
+names	method:CGameLevel::StepAxisLo	rename:ResolveRightCollision	renamed: stops a move to the right at a wall
+names	method:CGameLevel::StepGroundDown	rename:FindClimbBelow	renamed: looks for a climb under the object's feet
+names	method:CGameLevel::StepGroundUp	rename:FindClimbAbove	renamed: looks for a climb in front of the object
+names	method:CGameLevel::SyncAfterMainIndex	rename:DrawAfterMainPlane	renamed: draws the planes behind the main one
+names	method:CGameLevel::SyncToMainIndex	rename:DrawThroughMainPlane	renamed: draws the planes up to the main one
+names	method:CGameLevel::TileImageAt	keep	the image set of a tile handle
+names	method:CGameLevel::TryLandOnPlatform	keep	looks through the platforms for one the object lands on
+names	method:CGameLevel::Unload	keep	proven for the WapObj family by its base class
+names	method:CGameLevel::UpdatePlaneViewports	keep	hands a viewport to every plane
+names	method:CGameLevel::ValidateAllPlanes	keep	lets every plane test its objects
+names	method:CGameLevel::ViewportToWorld	keep	screen position to world position
+names	method:CGameLevel::WalkColumnDown	rename:DropToFloor	renamed: puts the object on the next floor below it
+names	method:CGameLevel::ClimbUp	keep	climbs up to the top of a climb or the wanted height
+names	method:CGameLevel::DeflateMainBlock	keep	counterpart of InflateMainBlock; was the free function WwdFile_CompressMainBlock
+names	method:CGameLevel::FindClimbAbove	keep	looks for a climb in front of the object
+names	method:CGameLevel::FindClimbBelow	keep	looks for a climb under the object's feet
+names	method:CGameLevel::FindClimbTop	keep	looks for the top of a climb between two heights
+names	method:CGameLevel::IsClimbTop	keep	the upper end of a climb at a position
+names	method:CGameLevel::IsSolidAbove	keep	a solid tile above the object
+names	method:CGameLevel::IsTouchingClimb	keep	a climb tile between the object's head and feet
+names	method:CGameLevel::IsOnPlatform	keep	tests whether an object still stands on its platform
+names	method:CGameLevel::SetScrollPosition	keep	scrolls the main plane and lets the others follow
+names	method:CGameLevel::StopAtCeiling	keep	looks for a ceiling above the object and stops it there
+names	function:SetLevelViewport	keep	fills a viewport rectangle from a width and a height
+names	function:ScreenX	keep	screen position of an object; a member of CDynamic later (see the proposals)
+names	function:ScreenY	keep	screen position of an object; a member of CDynamic later (see the proposals)
+names	function:SetScreenX	keep	sets the screen position of an object; a member of CDynamic later (see the proposals)
+names	function:SetScreenY	keep	sets the screen position of an object; a member of CDynamic later (see the proposals)
+names	file:MapMgr.h	keep	named for its class
+names	file:MapMgr.cpp	keep	named for its class
+names	field:CClosedList::m_count	keep	number of records in the block
+names	field:CClosedList::m_freeList	keep	head of the chain of free records
+names	field:CClosedList::m_storage	keep	the allocated block
+names	field:CPathList::m_count	keep	number of records in the block
+names	field:CPathList::m_freeList	keep	head of the chain of free records
+names	field:CPathList::m_storage	keep	the allocated block
+names	field:CMapMgr::m_attrMgr	rename:m_world	a CWap: the world object whose level gives the tile attributes, as CMiniMap::m_world; used by BrickzLoad.cpp and Play.cpp
+names	field:CMapMgr::m_blockedMask	keep	cell flags that stop the running path search
+names	field:CMapMgr::m_bounds	keep	cells the path search may enter
+names	field:CMapMgr::m_cellCount	keep	width times height
+names	field:CMapMgr::m_cellNodePool	rename:m_closedList	renamed: the CClosedList of the search, named for its class
+names	field:CMapMgr::m_cellPool	keep	the block of cells; used by Brickz.cpp and BrickzLoad.cpp
+names	field:CMapMgr::m_diagonalMask	keep	cell flags that forbid a diagonal step past them
+names	field:CMapMgr::m_dirty	keep	set when a cell changed; the path users read it
+names	field:CMapMgr::m_edgeMask	keep	cell flags that always stop a search; set in Brickz.cpp from the occupied bit of the blocked mask
+names	field:CMapMgr::m_goal	keep	the cell the search looks for
+names	field:CMapMgr::m_gridH	keep	height of m_bounds; MapClipInline.h
+names	field:CMapMgr::m_gridW	keep	width of m_bounds; MapClipInline.h
+names	field:CMapMgr::m_height	keep	cells per column
+names	field:CMapMgr::m_nodePool	rename:m_pathList	renamed: the CPathList of the search, named for its class
+names	field:CMapMgr::m_openList	keep	open nodes in the order of their cost
+names	field:CMapMgr::m_passableMask	keep	cell flags that lift a block
+names	field:CMapMgr::m_reserved1c	rename:m_unused	renamed: initialized and reset, never read
+names	field:CMapMgr::m_rows	keep	pointer to the first cell of each row
+names	field:CMapMgr::m_start	keep	the cell the search starts from
+names	field:CMapMgr::m_stepCb	rename:m_doneCallback	renamed: called once, when a search ends
+names	field:CMapMgr::m_width	keep	cells per row
+names	enum:PathCost	keep	cost of one step
+names	enumerator:PATH_COST_STRAIGHT	keep	cost of a step along an axis, and the weight of the estimate
+names	enumerator:PATH_COST_DIAGONAL	keep	cost of a diagonal step
+names	enum:PathNodeCount	keep	sizing of the two pools
+names	enumerator:PATH_NODES_PER_CELL	keep	both pools hold five records for each cell
+names	method:CClosedList::Allocate	rename:Init	jump table: CClosedList::Init(unsigned long) fits 0x9e860, as CPathList::Init(unsigned long) fits 0x9e740 (0.25% each); renamed
+names	method:CPathList::Allocate	rename:Init	jump table: CPathList::Init(unsigned long) fits 0x9e740, as CClosedList::Init(unsigned long) fits 0x9e860 (0.25% each); renamed
+names	method:CClosedList::Init	proven	jump table: CClosedList::Init(unsigned long) fits 0x9e860, as CPathList::Init(unsigned long) fits 0x9e740 (0.25% each)
+names	method:CPathList::Init	proven	jump table: CPathList::Init(unsigned long) fits 0x9e740, as CClosedList::Init(unsigned long) fits 0x9e860 (0.25% each)
+names	method:CClosedList::Pop	keep	takes a free record; body in Brickz.h
+names	method:CClosedList::Push	keep	gives a record back; body in Brickz.h
+names	method:CPathList::Pop	keep	takes a free record; body in Brickz.h
+names	method:CPathList::Push	keep	gives a record back; body in Brickz.h
+names	method:CMapMgr::AllocGrid	rename:Init	jump table: int CMapMgr::Init(unsigned long,unsigned long,void (*)()) fits 0x9ea60 (0.27%), the fourth Init(unsigned long...) of these classes; called from BrickzLoad.cpp
+names	method:CGruntzMapMgr::BuildCellAttributes	rename:Init	jump table: int CGruntzMapMgr::Init(unsigned long,unsigned long) fits 0x810f0 (0.59%) as CMapMgr::Init does 0x9ea60; defined in BrickzLoad.cpp
+names	struct:BrickzNode	rename:PATHNODE	jump table: with this struct seven member functions of CMapMgr fit their slots under plain names (PopOpen, PushOpen, AddToClosed, GetOpenNode, GetClosedNode, RemoveFromOpen, RemoveFromClosed; 0.02% to 1.26% each), the best other of 733,000 type names reaches three; defined in Brickz.h
+names	method:CMapMgr::CanStepBetween	keep	our name; the test of a step between two cells, body in Brickz.h
+names	method:CMapMgr::CellAt	keep	cell with a bounds test
+names	method:CMapMgr::CellAtUnchecked	keep	cell without a bounds test
+names	method:CMapMgr::CellFlagsAt	keep	flags of a cell; the jump table refuses it and gives no single name back
+names	method:CMapMgr::CellFlagsAtUnchecked	keep	flags of a cell without a bounds test
+names	method:CMapMgr::CellTypeAt	keep	collision kind of a cell
+names	method:CMapMgr::ComputeCellFlags	keep	sets the flags of a cell from its tile; the jump table refuses it and gives no single name back
+names	method:CMapMgr::ExpandNeighbor	keep	one step of the search from a node; the jump table refuses it and gives no single name back
+names	method:CMapMgr::FindClosedNode	rename:GetClosedNode	jump table: with struct PATHNODE the name fits 0x9f540 (0.40%); renamed
+names	method:CMapMgr::FindOpenNode	rename:GetOpenNode	jump table: with struct PATHNODE the name fits 0x9f500 (0.35%); renamed
+names	method:CMapMgr::InsertOpenNode	rename:PushOpen	jump table: with struct PATHNODE the name fits 0x9f370 (1.26%); renamed
+names	method:CMapMgr::LinkClosedNode	rename:AddToClosed	jump table: with struct PATHNODE the name fits 0x9f470 (0.02%); renamed
+names	method:CMapMgr::PopBestOpenNode	rename:PopOpen	jump table: with struct PATHNODE the name fits 0x9f430 (0.37%); renamed
+names	method:CMapMgr::RecycleClosedNodes	rename:DeleteClosed	jump table: fits 0x9f5d0 as DeleteOpen fits 0x9f590, both protected (0.27%, 0.25%); renamed
+names	method:CMapMgr::RecycleOpenNodes	rename:DeleteOpen	jump table: fits 0x9f590 as DeleteClosed fits 0x9f5d0, both protected (0.25%, 0.27%); renamed
+names	method:CMapMgr::UnlinkClosedNode	rename:RemoveFromClosed	jump table: with struct PATHNODE the name fits 0x9f710 (0.27%); renamed
+names	method:CMapMgr::UnlinkOpenNode	rename:RemoveFromOpen	jump table: with struct PATHNODE the name fits 0x9f690 (0.27%); renamed
+names	method:CMapMgr::DeleteOpen	proven	jump table: DeleteOpen and DeleteClosed fit their two slots together (0.25%, 0.27%)
+names	method:CMapMgr::DeleteClosed	proven	jump table: DeleteOpen and DeleteClosed fit their two slots together (0.25%, 0.27%)
+names	method:CMapMgr::AddToClosed	proven	jump table: fits 0x9f470 with struct PATHNODE, as six other members do
+names	method:CMapMgr::GetClosedNode	proven	jump table: fits 0x9f540 with struct PATHNODE, as six other members do
+names	method:CMapMgr::GetOpenNode	proven	jump table: fits 0x9f500 with struct PATHNODE, as six other members do
+names	method:CMapMgr::PopOpen	proven	jump table: fits 0x9f430 with struct PATHNODE, as six other members do
+names	method:CMapMgr::PushOpen	proven	jump table: fits 0x9f370 with struct PATHNODE, as six other members do
+names	method:CMapMgr::RemoveFromClosed	proven	jump table: fits 0x9f710 with struct PATHNODE, as six other members do
+names	method:CMapMgr::RemoveFromOpen	proven	jump table: fits 0x9f690 with struct PATHNODE, as six other members do
+names	method:CMapMgr::FindPath	keep	finds a path between two cells; the jump table refuses the name with the three mask types tried
+names	method:CMapMgr::FindPathWithEndpointOverrides	keep	lifts the flags of the two ends before the search; body in Brickz.cpp; no single name given back
+names	method:CMapMgr::GetHeight	keep	returns m_height
+names	method:CMapMgr::GetSearchBounds	keep	returns m_bounds
+names	method:CMapMgr::GetWidth	keep	returns m_width
+names	method:CMapMgr::InSearchBounds	keep	tests a cell against m_bounds
+names	method:CMapMgr::IsCellClear	keep	true where no flag stops a path; a virtual without a caller
+names	method:CMapMgr::IsClaimCandidate	keep	our name; users in the battle files not re-read
+names	method:CMapMgr::LineIsClear	keep	walks a straight line of cells; no caller
+names	method:CMapMgr::ObjectIdAt	keep	object id kept in a cell
+names	method:CMapMgr::SetObjectIdAt	keep	stores an object id in a cell
+names	method:CMapMgr::TileIdAt	keep	tile id kept in a cell
+names	method:CMapMgr::UpdateDiagonals	keep	marks the cells where water may be crossed; body in Brickz.cpp
+names	method:CMapMgr::Load	proven	jump table: fits
+names	method:CMapMgr::Save	proven	jump table: fits

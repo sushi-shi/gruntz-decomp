@@ -21,7 +21,7 @@ class CPathList {
 public:
     CPathList();
     ~CPathList();
-    i32 Allocate(u32 count);
+    b32 Init(unsigned long count);
     void Term();
     inline BrickzNode* Pop();
     inline void Push(BrickzNode* node);
@@ -35,7 +35,7 @@ class CClosedList {
 public:
     CClosedList();
     ~CClosedList();
-    i32 Allocate(u32 count);
+    b32 Init(unsigned long count);
     void Term();
     inline BrickzCellNode* Pop();
     inline void Push(BrickzCellNode* node);
@@ -52,11 +52,11 @@ public:
     ~CMapMgr();
 
     virtual void Term();
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
-    virtual i32 Save(CArchiver*);
-    virtual i32 Load(CArchiver*);
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    virtual b32 Save(CArchiver* ar);
+    virtual b32 Load(CArchiver* ar);
 
-    virtual i32 FindPath(
+    virtual b32 FindPath(
         i32 startX,
         i32 startY,
         i32 goalX,
@@ -66,7 +66,7 @@ public:
         i32 diagonalMask,
         i32 passableMask
     );
-    virtual i32 IsCellClear(i32 x, i32 y);
+    virtual b32 IsCellClear(i32 x, i32 y);
 
     u32 GetWidth() const {
         return m_width;
@@ -80,33 +80,21 @@ public:
     }
 
     void Clip(const tagRECT* r);
-    inline i32 InSearchBounds(i32 x, i32 y) const;
+    inline b32 InSearchBounds(i32 x, i32 y) const;
     void ComputeCellFlags(i32 x, i32 y, i32 tileId);
-    i32 AllocGrid(i32 width, i32 height, void (*callback)());
-    i32 FindPathWithEndpointOverrides(
+    b32 AllocGrid(unsigned long width, unsigned long height, void (*callback)());
+    b32 FindPathWithEndpointOverrides(
         i32 startX,
         i32 startY,
         i32 goalX,
         i32 goalY,
         CPtrList* outPath,
-        i32 clearEndpointFlags,
+        b32 clearEndpointFlags,
         i32 blockedMask,
         i32 passableMask
     );
-    i32 UpdateDiagonals(CGruntzMgr* unused);
-    i32 LineIsClear(i32 x0, i32 y0, i32 x1, i32 y1);
-
-    i32 ExpandNeighbor(BrickzNode* node, i32 dx, i32 dy, i32 cost, i32 diagonal);
-    i32 InsertOpenNode(BrickzNode* node);
-    BrickzNode* PopBestOpenNode();
-    void LinkClosedNode(BrickzNode* node);
-    BrickzNode* FindOpenNode(i32 col, i32 row);
-    BrickzNode* FindClosedNode(i32 col, i32 row);
-    void RecycleOpenNodes();
-    void UnlinkOpenNode(BrickzNode* node);
-    void UnlinkClosedNode(BrickzNode* node, i32 recycleSearchNode);
-
-    void RecycleClosedNodes();
+    b32 UpdateDiagonals(CGruntzMgr* unused);
+    b32 LineIsClear(i32 x0, i32 y0, i32 x1, i32 y1);
 
     i32 CellFlagsAt(i32 x, i32 y);
     i32& CellFlagsAtUnchecked(i32 x, i32 y);
@@ -117,7 +105,7 @@ public:
     i32 TileIdAt(u32 x, u32 y) const;
     i32 ObjectIdAt(u32 x, u32 y) const;
     void SetObjectIdAt(u32 x, u32 y, i32 objectId);
-    i32 CanStepBetween(
+    b32 CanStepBetween(
         i32 sourceX,
         i32 sourceY,
         i32 targetX,
@@ -126,25 +114,33 @@ public:
         i32 passableMask
     ) const;
 
-    BrickzCell* m_cellPool;
+protected:
+    b32 ExpandNeighbor(BrickzNode* node, i32 dx, i32 dy, i32 cost, b32 diagonal);
+    b32 PushOpen(BrickzNode* node);
+    BrickzNode* PopOpen();
+    void AddToClosed(BrickzNode* node);
+    BrickzNode* GetOpenNode(i32 col, i32 row);
+    BrickzNode* GetClosedNode(i32 col, i32 row);
+    void DeleteOpen();
+    void DeleteClosed();
+    void RemoveFromOpen(BrickzNode* node);
+    void RemoveFromClosed(BrickzNode* node, b32 recycleNode);
 
-    union {
-        BrickzCell** m_rows;
-        i32** m_rowInts;
-        char** m_rowBytes;
-    };
+public:
+    BrickzCell* m_cellPool;
+    BrickzCell** m_rows;
     u32 m_width;
     u32 m_height;
     u32 m_cellCount;
     BrickzNode* m_openList;
     // @identity-TODO: initialized and reset to zero; path searches never read it.
-    i32 m_reserved1c;
+    i32 m_unused;
     Coord m_start;
     Coord m_goal;
 
-    CPathList m_nodePool;
-    CClosedList m_cellNodePool;
-    void (*m_stepCb)();
+    CPathList m_pathList;
+    CClosedList m_closedList;
+    void (*m_doneCallback)();
     i32 m_edgeMask;
     i32 m_blockedMask;
     i32 m_passableMask;
@@ -156,10 +152,5 @@ public:
     i32 m_gridH;
     CWap* m_attrMgr;
 };
-
-#define RESET_MAP_ARRAY_STORAGE                                                                    \
-    m_storage = NULL;                                                                              \
-    m_freeList = NULL;                                                                             \
-    m_count = 0
 
 #endif // SRC_GRUNTZ_MAPMGR_H

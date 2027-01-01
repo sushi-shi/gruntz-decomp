@@ -17,9 +17,20 @@
 #include <stdlib.h>
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(PathCost)
+    PATH_COST_STRAIGHT = 2,
+    PATH_COST_DIAGONAL = 3
+GZ_ENUM_CONST_END(PathCost)
+
+GZ_ENUM_CONST_BEGIN(PathNodeCount)
+    PATH_NODES_PER_CELL = 5
+GZ_ENUM_CONST_END(PathNodeCount)
+
 RVA(0x0009e700, 0xd)
 CPathList::CPathList() {
-    RESET_MAP_ARRAY_STORAGE;
+    m_storage = NULL;
+    m_freeList = NULL;
+    m_count = 0;
 }
 
 RVA(0x0009e720, 0x5)
@@ -29,34 +40,34 @@ CPathList::~CPathList() {
 
 // @early-stop
 RVA(0x0009e740, 0x76)
-i32 CPathList::Allocate(u32 count) {
+b32 CPathList::Init(unsigned long count) {
     m_storage = new BrickzNode[count];
     if (m_storage == NULL) {
-        return 0;
+        return false;
     }
 
     m_freeList = m_storage;
-    BrickzNode* e = m_storage;
+    BrickzNode* node = m_storage;
     m_count = count;
-    e->m_openPrev = NULL;
+    node->m_openPrev = NULL;
 
     u32 i = 0;
     if (i < m_count) {
-        BrickzNode* next = e + 1;
+        BrickzNode* next = node + 1;
         do {
-            if (e == m_freeList) {
-                e->m_openPrev = NULL;
+            if (node == m_freeList) {
+                node->m_openPrev = NULL;
             } else {
-                e->m_openPrev = e - 1;
+                node->m_openPrev = node - 1;
             }
-            e->m_openNext = next;
-            ++e;
+            node->m_openNext = next;
+            ++node;
             ++next;
             ++i;
         } while (i < m_count);
     }
     m_freeList[m_count - 1].m_openNext = NULL;
-    return 1;
+    return true;
 }
 
 RVA(0x0009e7e0, 0x29)
@@ -64,12 +75,16 @@ void CPathList::Term() {
     if (m_storage) {
         delete[] m_storage;
     }
-    RESET_MAP_ARRAY_STORAGE;
+    m_storage = NULL;
+    m_freeList = NULL;
+    m_count = 0;
 }
 
 RVA(0x0009e820, 0xd)
 CClosedList::CClosedList() {
-    RESET_MAP_ARRAY_STORAGE;
+    m_storage = NULL;
+    m_freeList = NULL;
+    m_count = 0;
 }
 
 RVA(0x0009e840, 0x5)
@@ -79,35 +94,35 @@ CClosedList::~CClosedList() {
 
 // @early-stop
 RVA(0x0009e860, 0x7a)
-i32 CClosedList::Allocate(u32 count) {
+b32 CClosedList::Init(unsigned long count) {
     m_storage = new BrickzCellNode[count];
     if (m_storage == NULL) {
-        return 0;
+        return false;
     }
 
     m_freeList = m_storage;
-    BrickzCellNode* e = m_storage;
+    BrickzCellNode* node = m_storage;
     m_count = count;
-    e->m_cellPrev = NULL;
+    node->m_cellPrev = NULL;
 
     u32 i = 0;
     if (i < m_count) {
-        BrickzCellNode* next = e + 1;
+        BrickzCellNode* next = node + 1;
         do {
-            if (e == m_freeList) {
-                e->m_cellPrev = NULL;
+            if (node == m_freeList) {
+                node->m_cellPrev = NULL;
             } else {
-                e->m_cellPrev = e - 1;
+                node->m_cellPrev = node - 1;
             }
-            e->m_searchNode = NULL;
-            e->m_cellNext = next;
-            ++e;
+            node->m_searchNode = NULL;
+            node->m_cellNext = next;
+            ++node;
             ++next;
             ++i;
         } while (i < m_count);
     }
     m_freeList[m_count - 1].m_cellNext = NULL;
-    return 1;
+    return true;
 }
 
 RVA(0x0009e900, 0x28)
@@ -115,7 +130,9 @@ void CClosedList::Term() {
     if (m_storage) {
         delete[] m_storage;
     }
-    RESET_MAP_ARRAY_STORAGE;
+    m_storage = NULL;
+    m_freeList = NULL;
+    m_count = 0;
 }
 
 RVA(0x0009e940, 0x73)
@@ -125,7 +142,7 @@ CMapMgr::CMapMgr() {
     m_width = 0;
     m_height = 0;
     m_openList = NULL;
-    m_reserved1c = 0;
+    m_unused = 0;
     m_edgeMask = 0;
     m_diagonalMask = 0;
     m_blockedMask = -1;
@@ -139,33 +156,33 @@ CMapMgr::~CMapMgr() {
 
 // @early-stop
 RVA(0x0009ea60, 0x168)
-i32 CMapMgr::AllocGrid(i32 width, i32 height, void (*callback)()) {
+b32 CMapMgr::AllocGrid(unsigned long width, unsigned long height, void (*callback)()) {
     i32 count = height * width;
     m_width = width;
     m_height = height;
     m_cellCount = count;
     m_cellPool = new BrickzCell[count];
     if (m_cellPool == NULL) {
-        return 0;
+        return false;
     }
     m_rows = new BrickzCell*[height];
     if (m_rows == NULL) {
-        return 0;
+        return false;
     }
     memset(m_cellPool, 0, count * sizeof(BrickzCell));
-    for (u32 i = 0; i < static_cast<u32>(height); i++) {
+    for (u32 i = 0; i < height; i++) {
         m_rows[i] = &m_cellPool[i * width];
     }
-    if (m_nodePool.Allocate(count * 5) == 0) {
-        return 0;
+    if (!m_pathList.Init(count * PATH_NODES_PER_CELL)) {
+        return false;
     }
-    if (m_cellNodePool.Allocate(count * 5) == 0) {
-        return 0;
+    if (!m_closedList.Init(count * PATH_NODES_PER_CELL)) {
+        return false;
     }
-    m_stepCb = callback;
+    m_doneCallback = callback;
 
     Clip(NULL);
-    return 1;
+    return true;
 }
 
 RVA(0x0009ec30, 0x4b)
@@ -177,19 +194,19 @@ void CMapMgr::Term() {
         delete[] m_rows;
     }
 
-    m_nodePool.Term();
-    m_cellNodePool.Term();
+    m_pathList.Term();
+    m_closedList.Term();
 
     m_cellPool = NULL;
     m_rows = NULL;
     m_width = 0;
     m_height = 0;
     m_openList = NULL;
-    m_reserved1c = 0;
+    m_unused = 0;
 }
 
 RVA(0x0009eca0, 0x2bd)
-i32 CMapMgr::FindPath(
+b32 CMapMgr::FindPath(
     i32 startX,
     i32 startY,
     i32 goalX,
@@ -200,211 +217,199 @@ i32 CMapMgr::FindPath(
     i32 passableMask
 ) {
     if (!InSearchBounds(startX, startY)) {
-        return 0;
+        return false;
     }
     if (!InSearchBounds(goalX, goalY)) {
-        return 0;
+        return false;
     }
     m_passableMask = passableMask;
     m_diagonalMask = diagonalMask;
     m_blockedMask = blockedMask;
     i32 goalFlags = m_rows[goalY][goalX].m_flags;
     if ((blockedMask & goalFlags) != 0 && (passableMask & goalFlags) == 0) {
-        return 0;
+        return false;
     }
 
     for (u32 i = 0; i < m_cellCount; i++) {
         m_cellPool[i].m_count = 0;
     }
     if (startX == goalX && startY == goalY) {
-        return 1;
+        return true;
     }
     m_goal.m_x = goalX;
     m_start.m_x = startX;
     m_goal.m_y = goalY;
     m_start.m_y = startY;
 
-    BrickzNode* seed = m_nodePool.Pop();
+    BrickzNode* seed = m_pathList.Pop();
     if (seed == NULL) {
-        return 0;
+        return false;
     }
     seed->m_col = startX;
     seed->m_row = startY;
     seed->m_gCost = 0;
-    i32 deltaY = abs(m_goal.m_y - startY);
-    i32 deltaX = abs(m_goal.m_x - startX);
-    i32 h = (deltaY + deltaX) * 2;
+    i32 h = (abs(m_goal.m_x - startX) + abs(m_goal.m_y - startY)) * PATH_COST_STRAIGHT;
     seed->m_hCost = h;
     seed->m_fCost = h;
     seed->m_openNext = NULL;
     seed->m_openPrev = NULL;
     seed->m_parent = NULL;
-    InsertOpenNode(seed);
-    (&m_rows[startY][startX])->m_count++;
-    BrickzNode* node = NULL;
+    PushOpen(seed);
+    m_rows[startY][startX].m_count++;
     while (m_openList != NULL) {
-        node = PopBestOpenNode();
+        BrickzNode* node = PopOpen();
         BrickzCell* cell = &m_rows[node->m_row][node->m_col];
         cell->m_count--;
         if (node->m_col == m_goal.m_x && node->m_row == m_goal.m_y) {
-            goto reached;
+            BrickzNode* p = node;
+            while (p != NULL) {
+                Coord position;
+                Coord* slot = g_coordPool.PopCopy(*position.Set(p->m_col, p->m_row));
+
+                outPath->AddHead(slot);
+                p = p->m_parent;
+            }
+            if (m_doneCallback != NULL) {
+                m_doneCallback();
+            }
+            m_pathList.Push(node);
+            DeleteOpen();
+            DeleteClosed();
+            return true;
         }
-        ExpandNeighbor(node, 0, 1, 2, 0);
-        ExpandNeighbor(node, 1, 0, 2, 0);
-        ExpandNeighbor(node, 0, -1, 2, 0);
-        ExpandNeighbor(node, -1, 0, 2, 0);
-        ExpandNeighbor(node, 1, 1, 3, 1);
-        ExpandNeighbor(node, 1, -1, 3, 1);
-        ExpandNeighbor(node, -1, -1, 3, 1);
-        ExpandNeighbor(node, -1, 1, 3, 1);
-        LinkClosedNode(node);
+        ExpandNeighbor(node, 0, 1, PATH_COST_STRAIGHT, false);
+        ExpandNeighbor(node, 1, 0, PATH_COST_STRAIGHT, false);
+        ExpandNeighbor(node, 0, -1, PATH_COST_STRAIGHT, false);
+        ExpandNeighbor(node, -1, 0, PATH_COST_STRAIGHT, false);
+        ExpandNeighbor(node, 1, 1, PATH_COST_DIAGONAL, true);
+        ExpandNeighbor(node, 1, -1, PATH_COST_DIAGONAL, true);
+        ExpandNeighbor(node, -1, -1, PATH_COST_DIAGONAL, true);
+        ExpandNeighbor(node, -1, 1, PATH_COST_DIAGONAL, true);
+        AddToClosed(node);
     }
-    node = NULL;
-    RecycleOpenNodes();
-    RecycleClosedNodes();
-    if (m_stepCb != NULL) {
-        m_stepCb();
+    DeleteOpen();
+    DeleteClosed();
+    if (m_doneCallback != NULL) {
+        m_doneCallback();
     }
-    return 0;
-
-reached:
-    BrickzNode* p = node;
-    while (p != NULL) {
-        Coord position;
-        Coord* slot = g_coordPool.PopCopy(*position.Set(p->m_col, p->m_row));
-
-        outPath->AddHead(slot);
-        p = p->m_parent;
-    }
-    if (m_stepCb != NULL) {
-        m_stepCb();
-    }
-    m_nodePool.Push(node);
-    RecycleOpenNodes();
-    RecycleClosedNodes();
-    return 1;
+    return false;
 }
 
 RVA(0x0009f010, 0x2a1)
-i32 CMapMgr::ExpandNeighbor(BrickzNode* node, i32 dx, i32 dy, i32 cost, i32 diagonal) {
+b32 CMapMgr::ExpandNeighbor(BrickzNode* node, i32 dx, i32 dy, i32 cost, b32 diagonal) {
+    i32 gCost = node->m_gCost + cost;
     BrickzNode* open = NULL;
-    i32 ng = node->m_gCost + cost;
-    i32 ncol = node->m_col + dx;
-    i32 nrow = node->m_row + dy;
-    if (!InSearchBounds(ncol, nrow)) {
-        return 1;
+    BrickzNode* closed = NULL;
+    i32 col = node->m_col + dx;
+    i32 row = node->m_row + dy;
+    if (!InSearchBounds(col, row)) {
+        return true;
     }
-    BrickzCell* ncell = &m_rows[nrow][ncol];
-    i32 nflags = ncell->m_flags;
+    BrickzCell* neighbor = &m_rows[row][col];
     BrickzCell* cell = &m_rows[node->m_row][node->m_col];
-    if ((m_edgeMask & nflags) != 0) {
-        return 1;
+    i32 flags = neighbor->m_flags;
+    if ((m_edgeMask & flags) != 0) {
+        return true;
     }
-    if ((m_blockedMask & nflags) != 0 && (m_passableMask & nflags) == 0) {
-        return 1;
+    if ((m_blockedMask & flags) != 0 && (m_passableMask & flags) == 0) {
+        return true;
     }
-    if (diagonal != 0 && m_diagonalMask != 0) {
+    if (diagonal && m_diagonalMask != 0) {
         if (dx > 0 && dy > 0) {
             BrickzCell* verticalNeighbor = cell + m_width;
             BrickzCell* horizontalNeighbor = cell + 1;
             if ((m_diagonalMask & horizontalNeighbor->m_flags) != 0
                 || (m_diagonalMask & verticalNeighbor->m_flags) != 0) {
-                return 1;
+                return true;
             }
         } else if (dx < 0 && dy > 0) {
             BrickzCell* verticalNeighbor = cell + m_width;
             BrickzCell* horizontalNeighbor = cell - 1;
             if ((m_diagonalMask & horizontalNeighbor->m_flags) != 0
                 || (m_diagonalMask & verticalNeighbor->m_flags) != 0) {
-                return 1;
+                return true;
             }
         } else if (dx > 0 && dy < 0) {
             BrickzCell* verticalNeighbor = cell - m_width;
             BrickzCell* horizontalNeighbor = cell + 1;
             if ((m_diagonalMask & horizontalNeighbor->m_flags) != 0
                 || (m_diagonalMask & verticalNeighbor->m_flags) != 0) {
-                return 1;
+                return true;
             }
         } else if (dx < 0 && dy < 0) {
             BrickzCell* verticalNeighbor = cell - m_width;
             BrickzCell* horizontalNeighbor = cell - 1;
             if ((m_diagonalMask & horizontalNeighbor->m_flags) != 0
                 || (m_diagonalMask & verticalNeighbor->m_flags) != 0) {
-                return 1;
+                return true;
             }
         }
     }
-    BrickzNode* closed = NULL;
-    BrickzCellNode* head = ncell->m_head;
-    if (head != NULL) {
-        closed = head->m_searchNode;
+    if (neighbor->m_head != NULL) {
+        closed = neighbor->m_head->m_searchNode;
     }
-    if (closed != NULL) {
-        if (ng >= closed->m_gCost) {
-            return 1;
-        }
+    if (closed != NULL && gCost >= closed->m_gCost) {
+        return true;
     }
-    if (ncell->m_count != 0) {
-        open = FindOpenNode(ncol, nrow);
+    if (neighbor->m_count != 0) {
+        open = GetOpenNode(col, row);
     }
-    if (open != NULL && ng >= open->m_gCost) {
-        return 1;
+    if (open != NULL && gCost >= open->m_gCost) {
+        return true;
     }
-    if (open != NULL && ng < open->m_gCost) {
+    if (open != NULL && gCost < open->m_gCost) {
         if (closed != NULL) {
-            UnlinkClosedNode(closed, 1);
+            RemoveFromClosed(closed, true);
         }
-        UnlinkOpenNode(open);
-        open->m_fCost = ng + open->m_hCost;
+        RemoveFromOpen(open);
+        open->m_fCost = gCost + open->m_hCost;
         open->m_parent = node;
-        open->m_gCost = ng;
-        InsertOpenNode(open);
-        return 1;
+        open->m_gCost = gCost;
+        PushOpen(open);
+        return true;
     }
-    if (closed != NULL && ng < closed->m_gCost) {
-        UnlinkClosedNode(closed, 0);
+    if (closed != NULL && gCost < closed->m_gCost) {
+        RemoveFromClosed(closed, false);
         closed->m_parent = node;
-        closed->m_gCost = ng;
-        closed->m_fCost = closed->m_hCost + ng;
-        InsertOpenNode(closed);
-        ncell->m_count++;
-        return 1;
+        closed->m_gCost = gCost;
+        closed->m_fCost = closed->m_hCost + gCost;
+        PushOpen(closed);
+        neighbor->m_count++;
+        return true;
     }
     if (closed != NULL) {
-        UnlinkClosedNode(closed, 1);
+        RemoveFromClosed(closed, true);
     }
     if (open != NULL) {
-        return 1;
+        return true;
     }
-    BrickzNode* rec = m_nodePool.Pop();
-    if (rec == NULL) {
-        return 0;
+    BrickzNode* added = m_pathList.Pop();
+    if (added == NULL) {
+        return false;
     }
-    rec->m_col = ncol;
-    rec->m_row = nrow;
-    rec->m_gCost = ng;
-    i32 hy = abs(m_goal.m_y - nrow);
-    i32 hx = abs(m_goal.m_x - ncol);
-    i32 h = (hy + hx) * 2;
-    rec->m_parent = node;
-    rec->m_hCost = h;
-    rec->m_fCost = ng + h;
-    rec->m_openNext = NULL;
-    rec->m_openPrev = NULL;
-    rec->m_cellLink = NULL;
-    InsertOpenNode(rec);
-    ncell->m_count++;
-    return 1;
+    added->m_col = col;
+    added->m_row = row;
+    added->m_gCost = gCost;
+    i32 hCost = (abs(m_goal.m_x - col) + abs(m_goal.m_y - row)) * PATH_COST_STRAIGHT;
+    added->m_parent = node;
+    added->m_hCost = hCost;
+    added->m_fCost = hCost + gCost;
+    added->m_openNext = NULL;
+    added->m_openPrev = NULL;
+    added->m_cellLink = NULL;
+    PushOpen(added);
+    neighbor->m_count++;
+    return true;
 }
 
 RVA(0x0009f370, 0x8a)
-i32 CMapMgr::InsertOpenNode(BrickzNode* node) {
+b32 CMapMgr::PushOpen(BrickzNode* node) {
     BrickzNode* cur = m_openList;
     node->m_openPrev = NULL;
     node->m_openNext = NULL;
     if (cur == NULL) {
         m_openList = node;
-        return 1;
+        return true;
     }
     i32 key = node->m_fCost;
     while (cur != NULL) {
@@ -419,20 +424,20 @@ i32 CMapMgr::InsertOpenNode(BrickzNode* node) {
                 node->m_openNext = cur;
                 cur->m_openPrev = node;
             }
-            return 1;
+            return true;
         }
         if (cur->m_openNext == NULL) {
             cur->m_openNext = node;
             node->m_openPrev = cur;
-            return 1;
+            return true;
         }
         cur = cur->m_openNext;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0009f430, 0x2a)
-BrickzNode* CMapMgr::PopBestOpenNode() {
+BrickzNode* CMapMgr::PopOpen() {
     BrickzNode* head = m_openList;
     if (head != NULL) {
         BrickzNode* next = head->m_openNext;
@@ -448,11 +453,10 @@ BrickzNode* CMapMgr::PopBestOpenNode() {
     return head;
 }
 
-// @early-stop
 RVA(0x0009f470, 0x62)
-void CMapMgr::LinkClosedNode(BrickzNode* node) {
+void CMapMgr::AddToClosed(BrickzNode* node) {
     BrickzCellNode** head = &m_rows[node->m_row][node->m_col].m_head;
-    BrickzCellNode* slot = m_cellNodePool.Pop();
+    BrickzCellNode* slot = m_closedList.Pop();
     BrickzCellNode* old = *head;
     if (old == NULL) {
         *head = slot;
@@ -468,7 +472,7 @@ void CMapMgr::LinkClosedNode(BrickzNode* node) {
 }
 
 RVA(0x0009f500, 0x24)
-BrickzNode* CMapMgr::FindOpenNode(i32 col, i32 row) {
+BrickzNode* CMapMgr::GetOpenNode(i32 col, i32 row) {
     BrickzNode* p = m_openList;
     if (p == NULL) {
         return NULL;
@@ -485,7 +489,7 @@ BrickzNode* CMapMgr::FindOpenNode(i32 col, i32 row) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0009f540, 0x40)
-BrickzNode* CMapMgr::FindClosedNode(i32 col, i32 row) {
+BrickzNode* CMapMgr::GetClosedNode(i32 col, i32 row) {
     BrickzCellNode* n = m_rows[row][col].m_head;
     while (n != NULL) {
         BrickzNode* child = n->m_searchNode;
@@ -498,20 +502,20 @@ BrickzNode* CMapMgr::FindClosedNode(i32 col, i32 row) {
 }
 
 RVA(0x0009f590, 0x2f)
-void CMapMgr::RecycleOpenNodes() {
+void CMapMgr::DeleteOpen() {
     BrickzNode* p = m_openList;
     if (p != NULL) {
         do {
             BrickzNode* cur = p;
             p = cur->m_openNext;
-            m_nodePool.Push(cur);
+            m_pathList.Push(cur);
         } while (p != NULL);
     }
     m_openList = NULL;
 }
 
 RVA(0x0009f5d0, 0x81)
-void CMapMgr::RecycleClosedNodes() {
+void CMapMgr::DeleteClosed() {
     BrickzCell* cell = m_cellPool;
     for (u32 i = 0; i < m_width * m_height; i++) {
         BrickzCellNode* node = cell->m_head;
@@ -520,8 +524,8 @@ void CMapMgr::RecycleClosedNodes() {
             BrickzCellNode** link = &cur->m_cellNext;
             node = *link;
             BrickzNode* child = cur->m_searchNode;
-            m_nodePool.Push(child);
-            m_cellNodePool.Push(cur);
+            m_pathList.Push(child);
+            m_closedList.Push(cur);
         }
         cell->m_head = NULL;
         cell++;
@@ -529,7 +533,7 @@ void CMapMgr::RecycleClosedNodes() {
 }
 
 RVA(0x0009f690, 0x5d)
-void CMapMgr::UnlinkOpenNode(BrickzNode* node) {
+void CMapMgr::RemoveFromOpen(BrickzNode* node) {
     if (node->m_openPrev != NULL && node->m_openNext != NULL) {
         node->m_openPrev->m_openNext = node->m_openNext;
         node->m_openNext->m_openPrev = node->m_openPrev;
@@ -548,7 +552,7 @@ void CMapMgr::UnlinkOpenNode(BrickzNode* node) {
 }
 
 RVA(0x0009f710, 0xa7)
-void CMapMgr::UnlinkClosedNode(BrickzNode* node, i32 recycleSearchNode) {
+void CMapMgr::RemoveFromClosed(BrickzNode* node, b32 recycleNode) {
     BrickzCellNode** head = &m_rows[node->m_row][node->m_col].m_head;
     BrickzCellNode* slot = node->m_cellLink;
     if (slot->m_cellPrev == NULL && slot->m_cellNext == NULL) {
@@ -569,36 +573,36 @@ void CMapMgr::UnlinkClosedNode(BrickzNode* node, i32 recycleSearchNode) {
     node->m_openPrev = NULL;
     node->m_openNext = NULL;
     node->m_cellLink = NULL;
-    m_cellNodePool.Push(slot);
-    if (recycleSearchNode != 0) {
-        m_nodePool.Push(node);
+    m_closedList.Push(slot);
+    if (recycleNode) {
+        m_pathList.Push(node);
     }
 }
 
 RVA(0x0009f7f0, 0x3b)
-i32 CMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
+b32 CMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_SAVE:
-            if (Save(ar) == 0) {
-                return 0;
+            if (!Save(ar)) {
+                return false;
             }
             break;
         case SERIAL_LOAD:
-            if (Load(ar) == 0) {
-                return 0;
+            if (!Load(ar)) {
+                return false;
             }
             break;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0009f840, 0x110)
-i32 CMapMgr::Save(CArchiver* ar) {
+b32 CMapMgr::Save(CArchiver* ar) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     ar->Write(&m_width, sizeof(m_width));
     ar->Write(&m_height, sizeof(m_height));
@@ -617,13 +621,13 @@ i32 CMapMgr::Save(CArchiver* ar) {
             ar->Write(&m_cellPool[j * m_width + i], sizeof(m_cellPool[j * m_width + i]));
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0009f9a0, 0x12e)
-i32 CMapMgr::Load(CArchiver* ar) {
+b32 CMapMgr::Load(CArchiver* ar) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     ar->Read(&m_width, sizeof(m_width));
     ar->Read(&m_height, sizeof(m_height));
@@ -643,5 +647,5 @@ i32 CMapMgr::Load(CArchiver* ar) {
             m_cellPool[j * m_width + i].m_head = NULL;
         }
     }
-    return 1;
+    return true;
 }
