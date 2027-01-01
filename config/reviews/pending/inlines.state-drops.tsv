@@ -1,6 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x0f0130	gruntgauntletzstep	?UpdateGauntletz@CGrunt@@QAEHXZ	100.0000	99.1091	the count: IsValidTile in place of its two tests changes no instruction; exact with 192 to 384 names more in front
-0x0ed9f0	grunthitandrunnerstep	?StepHitAndRunnerBehavior@CGrunt@@QAEHXZ	100.0000	99.9375	the count: IsValidTile in place of its two tests changes no instruction; exact with 192 to 384 names more in front
-0x0f2b20	gruntscrollzstep	?UpdateScrollz@CGrunt@@QAEHXZ	100.0000	99.9185	the count: IsValidTile in place of its two tests changes no instruction; exact with 192 to 384 names more in front
-0x0f42f0	gruntsmartchaserstep	?UpdateSmartChaser@CGrunt@@QAEHXZ	100.0000	99.6265	the count: IsValidTile in place of its two tests changes no instruction; exact with 192 to 384 names more in front
-0x0f8240	gruntwandzstep	?UpdateWandz@CGrunt@@QAEHXZ	100.0000	99.9052	the count: IsValidTile in place of its two tests changes no instruction; exact with 192 to 384 names more in front
