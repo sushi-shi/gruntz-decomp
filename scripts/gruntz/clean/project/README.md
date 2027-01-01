@@ -46,8 +46,26 @@ To compile without launching:
 nix develop path:. -c python3 build.py
 ```
 
-The executable is `build/GRUNTZ.EXE`. `--jobs N` controls compiler concurrency.
-Objects are cached against source, header, build-script and toolchain inputs.
+The executable is `build/GRUNTZ.EXE`, with its map beside it. `--jobs N`
+controls compiler concurrency. Objects are cached against source, header,
+build-script and toolchain inputs.
+
+The same source always gives the same executable, in any directory and at any
+time. The compiler sees the project as drive `G:`, and its clock and the
+linker's stand at the second the original was linked.
+
+`build.json` is the project file:
+
+- `units`: every source with its compiler flags and, in `pch`, the precompiled
+  header it starts from (`auto`: it precompiles its own headers);
+- `pch`: the precompiled headers;
+- `link`: the link line. `objects` stand on the command line in that order.
+  `libraries` are searched in that order; one with `members` is built from
+  these objects, and the linker takes only what is needed from it.
+
+The order is the original's and decides where everything stands in the
+executable. To add a source file, add it to `units`. It is linked last until
+`link` names it.
 
 ## What's included
 
@@ -56,9 +74,14 @@ libraries are written from the export tables of the real DLLs, which Nix
 fetches from pinned sources; the same DLLs are installed when you launch.
 Game data stays outside the source tree.
 
+`scripts/gruntzbuild/linker.py` runs a copy of the compiler's own `link.exe`
+that sorts with the C library of its time. With Wine's it would put the import
+tables in another order.
+
 Generation preserves the existing compiler, platform APIs and source behavior.
 This is a base for further development, not a modern compiler or platform port.
-Export verification compiles and links; it does not launch or validate gameplay.
+Export verification compiles, links and compares the objects and the link with
+the reconstruction's; it does not launch or validate gameplay.
 
 Project code is covered by `LICENSE`. Vendored SDK headers and zlib retain their
 own notices. Icons, cursors and other game resources retain their original ownership.

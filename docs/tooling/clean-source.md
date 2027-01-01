@@ -25,17 +25,38 @@ branch and checks a fresh clone of it; see [branches](ripple.md).
 
 The lexer removes project comments and `RVA`, `DATA`, compiler-generated and
 dynamic-initializer labels. `DATA_COMPGEN` becomes its value expression;
-`OVERRIDE` disappears for VC5. `rva.h` includes become `Ints.h` includes so
-integer types remain available. Strings and license notices survive; unknown
+`OVERRIDE` disappears for VC5. `rva.h` becomes `ProjectInts.h`, which brings
+the integer types and nothing else. It stays a header of its own because cl 5.0
+counts each header file it opens as one
+[name in front](../vc5/names-in-front.md), and without it a few functions
+compile differently. Strings and license notices survive; unknown
 annotation forms fail generation. Vendor files retain their original contents.
 The source manifest supplies compilation units and compiler flags. Matching
 configuration, annotations, score tables, analysis tools and test suites are
 excluded. The exported flake has only the pinned Nixpkgs input and build tools.
 
 The shared Nix toolchain definition and low-level Wine compiler/resource/linker
-bridges are reused. Exported builds use their own Wine prefix and ordinary
-object/resource linking, without retail layout controls. No retail executable
-is read during generation or building.
+bridges are reused. Exported builds use their own Wine prefix. No retail
+executable is read during generation or building.
+
+## The link
+
+The project links on the [link line of `gruntz link`](../vc5/linker-flags.md).
+What that line needs from this repository goes along as generated input:
+
+| In the project | Made from | Holds |
+| --- | --- | --- |
+| `build.json`, `link.objects` | `config/retail/link_order.tsv`, `object_after` in `config/units.toml` | the command line's objects in order, the precompiled header's among them |
+| `build.json`, `link.libraries` | `config/link_archives.tsv`, `link_order.tsv` | every library in search order; for an archive of our objects, its members in order |
+| `build.json`, `link.time` | the second in retail's PE header | where the linker's and the compiler's clocks stand |
+| `build.json`, `pch` and each unit's `pch` | `config/units.toml` | the precompiled header, and the units that start from it or precompile their own |
+| `build.json`, each unit's `names_in_front` | `config/exact/names-in-front.tsv` | the unit's count; only for a unit with a row, and `names_in_front.py` comes with it |
+| `scripts/gruntzbuild/linker.py` | `gruntz.graph.link` | the copy of link.exe bound to the period `qsort`, and the frozen clock |
+| `scripts/gruntzbuild/pch.py` | `gruntz.graph.pch` | the precompiled-header flags |
+
+No retail address goes along. The two Python modules are cut out of ours
+definition by definition at export time (`PARTS` in `gruntz.clean`), so there is
+no second version to keep in step; the export fails when a definition is gone.
 
 Miles and Smacker import libraries are written by the reconstruction's own
 [import_library.py](../../scripts/gruntz/tool/import_library.py) from the export
@@ -43,17 +64,47 @@ tables of the real DLLs, so every import has the hint it has in retail. The
 build shell and the launcher get the DLLs through the shared `nix/runtime.nix`
 pins; game data is supplied locally and stays outside the export.
 
-`--verify` enters the exported project's own Nix shell and compiles and links
-`build/GRUNTZ.EXE`. It does not launch the game or claim gameplay verification.
-From the output directory, the same build is:
+## The image
+
+Every clone of one export builds the same `build/GRUNTZ.EXE`, wherever it is
+and whenever it runs: the compiler sees the project as drive `G:` of its own
+prefix, with its clock standing still. Both reach the objects otherwise. cl 5.0
+orders some COMDATs (vtables, RTTI records, inline functions) by the addresses
+of its own allocations, which the length of the source's path moves, and the
+name of an unnamed namespace holds the path and the time of the compile.
+
+Macros, labels and comments move those addresses too. So the objects of the
+cleaned source hold what the reconstruction's objects hold, and in some units
+the COMDATs stand in another order; the image then differs from
+`GRUNTZ.candidate.EXE` in jump-table slots, addresses and RTTI order. For the
+same reason `gruntz link` itself gives another image in a checkout with a path
+of another length.
+
+`--verify` therefore checks the two halves, in the project's own Nix shell:
+
+1. it builds the project and runs `gruntz link` here;
+2. every object has to be the reconstruction's: the same sections, bytes,
+   relocations with their referents, and symbols, with every function of the
+   source in the same place. Only shared COMDATs may stand in another order
+   (`gruntz.clean.objects`);
+3. the project links the reconstruction's objects
+   (`build.py --objects build/objdiff/base`), and that image has to be
+   `GRUNTZ.candidate.EXE` byte for byte;
+4. it prints whether the project's own image is the candidate as well, and if
+   not, the first difference and the units whose COMDATs moved.
+
+The files exported have to be those of the checkout: a clean one at `--ref`, or
+`--working-tree`. It does not launch the game or claim gameplay verification.
+From the output directory, the build is:
 
 ```sh
 nix develop path:. -c python3 build.py --jobs 4
 ```
 
 Source changes rebuild their objects; header, build-support or toolchain-path
-changes invalidate all objects. Resources and import libraries are rebuilt on
-each invocation. The current compiler, MFC and DirectX APIs remain part of the
+changes invalidate all objects. Resources, archives and import libraries are
+rebuilt on each invocation. A unit that `link` does not name is linked last and
+printed. The current compiler, MFC and DirectX APIs remain part of the
 source base; compiler modernization and platform porting are subsequent work.
 
 To build and play from the exported source directory:

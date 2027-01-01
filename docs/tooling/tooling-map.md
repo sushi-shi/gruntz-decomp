@@ -277,13 +277,14 @@ offsets/types/identities/addends. A state-bearing exact candidate is retained as
 
 `gruntz clean [--ref REVISION | --working-tree] [--out DIRECTORY] [--verify]`
 is owned by `gruntz.clean`. It generates one source-only C++ project with a
-separate build; see [source export](clean-source.md).
+separate build on the link line of `gruntz link`, and `--verify` compares the
+two; see [source export](clean-source.md).
 
 ## Branch flow
 
 | verb | module | what it does |
 | :-- | :-- | :-- |
-| `gruntz ripple status\|export\|merge` | `gruntz.ripple` | the branch roles of `config/branches.toml` (decomp -> source -> engine -> new-world): which role is behind its upstream, `gruntz clean` output as the next commit of the generated source branch with its checks on a fresh clone, and a checked merge of a role's upstream; local unless `--push --yes-push` ([branches](ripple.md)) |
+| `gruntz ripple status\|export\|merge` | `gruntz.ripple` | the branch roles of `config/branches.toml` (decomp -> source -> engine -> new-world): which role is behind its upstream, `gruntz clean` output as the next commit of the generated source branch once its checks passed on a fresh clone (`--fresh`: as the first commit of a new history), and a checked merge of a role's upstream; local unless `--push --yes-push` ([branches](ripple.md)) |
 
 ## The read-only query surfaces
 

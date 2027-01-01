@@ -123,8 +123,8 @@ same copy.
 - **Not every lost match is the count.** A function that does not change with
   any count wants something else: memory the front end took, the order of
   declarations, or its own text.
-- **The standalone export is not told.** `gruntz clean` builds with the plain
-  compiler, so there the functions of `turns` come out a little differently,
-  as they do here without the row: two loads or two registers change places.
+- **The standalone export is told too.** `gruntz clean` puts a unit's count
+  into the project's `build.json` and ships `gruntz.names_in_front.compiler`
+  with it, as long as the table has a row; without rows neither is there.
 - **`gruntz permute state` is not told either**: it compiles disposable
   copies of a source and reports their states against the plain compiler.
