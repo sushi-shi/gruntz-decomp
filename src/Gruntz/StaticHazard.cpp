@@ -70,7 +70,7 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_tileCol = ScreenPos(m_object).m_x >> TILE_SHIFT_PX;
     m_tileRow = ScreenPos(m_object).m_y >> TILE_SHIFT_PX;
     m_object->SetHealth(0);
-    switch (g_gameReg->GetCurrentState()->m_levelArea) {
+    switch (g_gameReg->GetCurrentState()->GetLevelArea()) {
         case AREA_TROUBLE_IN_THE_TROPICZ:
         case AREA_HIGH_ON_SWEETZ:
         case AREA_MINIATURE_MASTERZ:
@@ -86,7 +86,7 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_object->m_hitRect.bottom = m_object->m_hitRect.top + 2 * HAZARD_AREA_HALF_PX;
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
-    m_object->m_animationCursor.SetConsumeAnimationEvents(false);
+    m_object->GetAnimationCursor().SetConsumeAnimationEvents(false);
     m_object->SetSmarts(IDX(g_nHazardDeath));
     m_activeWindow = 0;
     m_idleWindow = m_object->GetDamage();
