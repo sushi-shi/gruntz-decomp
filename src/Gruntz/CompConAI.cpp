@@ -3183,11 +3183,7 @@ RVA(0x00030f20, 0x16d)
 Coord CCompConAI::GetRandomWaypoint(CGrunt* unit, i32 targetPlayerIndex) {
     Coord result;
     if (targetPlayerIndex < 0 || targetPlayerIndex >= PLAYER_SLOT_COUNT) {
-        CDynamic* object = unit->GetSpriteObject();
-        i32 currentTileX = object->m_screenX >> TILE_SHIFT_PX;
-        i32 currentTileY = object->m_screenY >> TILE_SHIFT_PX;
-        result.Set(currentTileX, currentTileY);
-        return result;
+        return ScreenTile(unit);
     }
     Coord current = ScreenTile(unit);
     i32 tileX = current.m_x;
