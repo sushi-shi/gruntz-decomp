@@ -1055,7 +1055,7 @@ b32 CGrunt::StepGruntMovement() {
     }
 
     m_reserved210 = 0;
-    m_gruntMgr->StepOffTile(this, m_tilePx.m_x, m_tilePx.m_y);
+    m_gruntMgr->StepOffTile(this, m_tilePx);
     m_coordRetryCount = 0;
     SetDirection(1000, direction);
     m_previousTilePx = m_tilePx;
@@ -2050,7 +2050,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             } else {
                 SetIdle(true, false, false);
                 if (m_betweenTiles == false) {
-                    m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+                    m_gruntMgr->StepOnTile(this, m_tilePx);
                 }
             }
         }
@@ -2060,9 +2060,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         );
         if (tk == TILEKIND_CHECKPOINT || tk == TILEKIND_CHECKPOINT_UP) {
             if (IsGruntAtSavedScreenPos(this)) {
-                Coord tile = TilePx();
-                m_gruntMgr->StepOffTile(this, tile.m_x, tile.m_y);
-                m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+                m_gruntMgr->StepOffTile(this, m_tilePx);
+                m_gruntMgr->StepOnTile(this, m_tilePx);
             }
         }
     } else {
@@ -2176,9 +2175,8 @@ b32 CGrunt::SetCarriedToy(PickupType toyType) {
     );
     if (tileKind == TILEKIND_CHECKPOINT || tileKind == TILEKIND_CHECKPOINT_UP) {
         if (IsGruntAtSavedScreenPos(this)) {
-            Coord tile = TilePx();
-            m_gruntMgr->StepOffTile(this, tile.m_x, tile.m_y);
-            m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+            m_gruntMgr->StepOffTile(this, m_tilePx);
+            m_gruntMgr->StepOnTile(this, m_tilePx);
         }
     }
     return true;
@@ -2290,7 +2288,7 @@ b32 CGrunt::SnapBack(b32 clearArrivalState) {
 
     StopGrunt(clearArrivalState, 1);
     if (m_betweenTiles != false) {
-        m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+        m_gruntMgr->StepOnTile(this, m_tilePx);
         m_betweenTiles = false;
     }
     return true;
@@ -2305,7 +2303,7 @@ void CGrunt::SnapForward(b32 clearArrivalState) {
     StopGrunt(clearArrivalState, 1);
     if (m_betweenTiles != false) {
 
-        m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+        m_gruntMgr->StepOnTile(this, m_tilePx);
         m_betweenTiles = false;
     }
 }
@@ -2618,7 +2616,7 @@ b32 CGrunt::StepToyMovement() {
         }
     }
 
-    m_gruntMgr->StepOffTile(this, m_tilePx.m_x, m_tilePx.m_y);
+    m_gruntMgr->StepOffTile(this, m_tilePx);
     SetDirection(1000, facing);
     m_previousTilePx = m_tilePx;
     i32 oldY = m_tilePx.m_y >> TILE_SHIFT_PX;
@@ -2672,7 +2670,7 @@ b32 CGrunt::StepBombRun() {
         return false;
     }
 
-    m_gruntMgr->StepOffTile(this, m_tilePx.m_x, m_tilePx.m_y);
+    m_gruntMgr->StepOffTile(this, m_tilePx);
 
     m_previousTilePx = m_tilePx;
     Coord oldCell = ScreenTile(TilePx());
@@ -2758,7 +2756,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
     }
     FinishCombat();
     Coord pos = ScreenPos(m_object);
-    m_gruntMgr->StepOffTile(this, pos.m_x, pos.m_y);
+    m_gruntMgr->StepOffTile(this, pos);
     {
         DECLARE_TILE_CENTER_PIXEL_PAIR(spawnPx, spawnPy, tileX, tileY)
         m_object->m_screenX = spawnPx;

@@ -325,7 +325,7 @@ i32 CGruntMgr::AddGrunt(
                 if (inWater != false) {
                     logic->SetToobWaterMode(true);
                 }
-                StepOnTile(logic, x, y);
+                StepOnTile(logic, Coord(x, y));
             }
 
             m_units[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = logic;
@@ -498,7 +498,7 @@ b32 CGruntMgr::SelectGrunt(i32 playerIndex, i32 unitIndex, b32 extendSelection, 
 
 // @early-stop
 RVA(0x0006c130, 0xe38)
-b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
+b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
 
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
 
@@ -507,7 +507,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
     }
 
     CWorldMgr* level = m_world->GetLevel();
-    TileCollisionKind tag = level->GetTileAttribute(x, y);
+    TileCollisionKind tag = level->GetTileAttribute(px.m_x, px.m_y);
 
     CTileTriggerSwitchLogic* sw;
     POSITION pos;
@@ -517,14 +517,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
     switch (tag) {
         case TILEKIND_TIME_SWITCH:
             sw = play->GetTileTriggers()->FindSwitchLogic(
-                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_TIME_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_TIME_SWITCH
                 );
@@ -550,8 +550,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for switch at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_TIME_TRIGGER
                 );
@@ -561,14 +561,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
 
         case TILEKIND_SECRET_SWITCH:
             sw = play->GetTileTriggers()->FindSwitchLogic(
-                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_SECRET_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_SECRET_SWITCH
                 );
@@ -587,8 +587,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for switch at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_SECRET_TRIGGER
                 );
@@ -602,7 +602,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 if (::PtInRect(g_gameReg->GetViewBounds(), cueX, cueY)) {
                     g_gameReg->GetVoiceMgr()->PlayVoice(g, 0x3f2, -1, 0, -1, -1);
                 }
-            } else if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
+            } else if (::PtInRect(g_gameReg->GetViewBounds(), px.m_x, px.m_y)) {
                 g_gameReg->GetVoiceMgr()->PlayVoice(NULL, 0x3f2, -1, 1, -1, -1);
             }
             return true;
@@ -611,14 +611,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
         case TILEKIND_SWITCH_B:
         case TILEKIND_SWITCH_C:
             sw = play->GetTileTriggers()->FindSwitchLogic(
-                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_SWITCH
                 );
@@ -640,8 +640,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for switch at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_TRIGGER
                 );
@@ -651,14 +651,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
 
         case TILEKIND_MULTI_SWITCH:
             sw = play->GetTileTriggers()->FindSwitchLogic(
-                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_MULTI_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_MULTI_SWITCH
                 );
@@ -683,8 +683,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for switch at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_MULTI_TRIGGER
                 );
@@ -694,14 +694,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
 
         case TILEKIND_EXCLUSIVE_SWITCH:
             sw = play->GetTileTriggers()->FindSwitchLogic(
-                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_EXCLUSIVE_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_EXCLUSIVE_SWITCH
                 );
@@ -725,8 +725,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for switch at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_EXCLUSIVE_TRIGGER
                 );
@@ -740,7 +740,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(Coord(x, y - TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->MoveTo(Coord(px.m_x, px.m_y - TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_RIGHT_A:
@@ -749,7 +749,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(Coord(x + TILE_SIZE_PX, y), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->MoveTo(Coord(px.m_x + TILE_SIZE_PX, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_DOWN_A:
@@ -758,7 +758,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(Coord(x, y + TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->MoveTo(Coord(px.m_x, px.m_y + TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_LEFT_A:
@@ -767,7 +767,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(Coord(x - TILE_SIZE_PX, y), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->MoveTo(Coord(px.m_x - TILE_SIZE_PX, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_CURRENT:
@@ -775,19 +775,43 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 g->SetBusy(true);
                 switch (g->m_facing.m_direction) {
                     case DIR_NORTH:
-                        g->MoveTo(Coord(x, y - TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->MoveTo(
+                            Coord(px.m_x, px.m_y - TILE_SIZE_PX),
+                            ARRIVAL_ACTION_NONE,
+                            -1,
+                            1,
+                            0
+                        );
                         break;
                     case DIR_EAST:
-                        g->MoveTo(Coord(x + TILE_SIZE_PX, y), ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->MoveTo(
+                            Coord(px.m_x + TILE_SIZE_PX, px.m_y),
+                            ARRIVAL_ACTION_NONE,
+                            -1,
+                            1,
+                            0
+                        );
                         break;
                     case DIR_SOUTH:
-                        g->MoveTo(Coord(x, y + TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->MoveTo(
+                            Coord(px.m_x, px.m_y + TILE_SIZE_PX),
+                            ARRIVAL_ACTION_NONE,
+                            -1,
+                            1,
+                            0
+                        );
                         break;
                     case DIR_WEST:
-                        g->MoveTo(Coord(x - TILE_SIZE_PX, y), ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->MoveTo(
+                            Coord(px.m_x - TILE_SIZE_PX, px.m_y),
+                            ARRIVAL_ACTION_NONE,
+                            -1,
+                            1,
+                            0
+                        );
                         break;
                     default:
-                        g->MoveTo(Coord(x, y), ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->MoveTo(Coord(px.m_x, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
                         break;
                 }
                 return true;
@@ -797,8 +821,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
             CTileTriggerLogic* logic = play->GetTileTriggers()->AddTrigger(
                 tag,
                 TRIGID_CRUMBLE_TRIGGER,
-                x >> TILE_SHIFT_PX,
-                y >> TILE_SHIFT_PX,
+                px.m_x >> TILE_SHIFT_PX,
+                px.m_y >> TILE_SHIFT_PX,
                 0,
                 0x9d,
                 0,
@@ -812,8 +836,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
         }
 
         case TILEKIND_CRUMBLEDEATHBRIDGE: {
-            i32 tileX = x >> TILE_SHIFT_PX;
-            i32 tileY = y >> TILE_SHIFT_PX;
+            i32 tileX = px.m_x >> TILE_SHIFT_PX;
+            i32 tileY = px.m_y >> TILE_SHIFT_PX;
             i32 tileToken = 0x75;
             if (play->GetLevelArea() > AREA_TILESET_A_LAST) {
                 tileToken = 0x72;
@@ -841,14 +865,14 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 return false;
             }
             sw = play->GetTileTriggers()->FindSwitchLogic(
-                CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
+                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_CHECKPOINT_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for plate at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_CHECKPOINT
                 );
@@ -891,8 +915,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for plate at: x=%d, y=%d",
-                    x,
-                    y,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_CHECKPOINT_TRIGGER
                 );
@@ -904,21 +928,21 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
 
 // @early-stop
 RVA(0x0006d300, 0x5db)
-b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
+b32 CGruntMgr::StepOffTile(CGrunt* g, Coord px) {
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     CWorldMgr* view = m_world->GetLevel();
-    TileCollisionKind kind = view->GetTileAttribute(sx, sy);
+    TileCollisionKind kind = view->GetTileAttribute(px.m_x, px.m_y);
     switch (kind) {
         case TILEKIND_TIME_SWITCH_UP: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
-                CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_TIME_SWITCH
             );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    sx,
-                    sy,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_TIME_SWITCH
                 );
@@ -929,14 +953,14 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
         }
         case TILEKIND_SWITCH_A_UP: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
-                CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    sx,
-                    sy,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_TOGGLE_SWITCH
                 );
@@ -947,14 +971,14 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
         }
         case TILEKIND_SWITCH_B_UP: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
-                CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    sx,
-                    sy,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_HOLD_SWITCH
                 );
@@ -980,8 +1004,8 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
             if (found == false) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No trigger logic found for switch at: x=%d, y=%d",
-                    sx,
-                    sy,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_APPLY_HOLD_TRIGGER
                 );
@@ -992,14 +1016,14 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
         case TILEKIND_MULTI_SWITCH_UP: {
             CTileMultiTriggerSwitchLogic* obj =
                 static_cast<CTileMultiTriggerSwitchLogic*>(play->GetTileTriggers()->FindSwitchLogic(
-                    CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                    CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                     TRIGID_MULTI_SWITCH
                 ));
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    sx,
-                    sy,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_MULTI_SWITCH
                 );
@@ -1024,8 +1048,8 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
                 if (found == false) {
                     REPORT_TILE_TRIGGER_ERROR(
                         "No trigger logic found for switch at: x=%d, y=%d",
-                        sx,
-                        sy,
+                        px.m_x,
+                        px.m_y,
                         TRIGERR_LINK_BROKEN,
                         TRIGSITE_APPLY_MULTI_TRIGGER
                     );
@@ -1048,15 +1072,15 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
             }
             CCheckpointTriggerSwitchLogic* obj = static_cast<CCheckpointTriggerSwitchLogic*>(
                 play->GetTileTriggers()->FindSwitchLogic(
-                    CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                    CellKey(px.m_x >> TILE_SHIFT_PX, px.m_y >> TILE_SHIFT_PX),
                     TRIGID_CHECKPOINT_SWITCH
                 )
             );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
-                    sx,
-                    sy,
+                    px.m_x,
+                    px.m_y,
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_CHECKPOINT
                 );
@@ -3296,7 +3320,7 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
         return;
     }
     if (grunt->m_betweenTiles == false) {
-        this->StepOffTile(grunt, grunt->m_tilePx.m_x, grunt->m_tilePx.m_y);
+        this->StepOffTile(grunt, grunt->m_tilePx);
     }
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(
         grunt->TilePx().m_x >> TILE_SHIFT_PX,

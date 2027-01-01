@@ -103,7 +103,7 @@ inline void CGrunt::SettleTubeMove() {
 
 inline void CGrunt::SettleKnockback() {
     SnapForward(1);
-    m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+    m_gruntMgr->StepOnTile(this, m_tilePx);
 }
 
 inline bool CGrunt::SettleActiveKnockback() {

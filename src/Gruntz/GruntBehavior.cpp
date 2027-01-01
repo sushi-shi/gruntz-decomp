@@ -829,7 +829,7 @@ void CGrunt::Move() {
     }
     if (GRUNT_AT_SAVED_SCREEN_POS(this)) {
         if (m_betweenTiles != false) {
-            m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+            m_gruntMgr->StepOnTile(this, m_tilePx);
             m_betweenTiles = false;
 
             if (m_arrivalAction != ARRIVAL_ACTION_NONE) {
@@ -843,23 +843,25 @@ void CGrunt::Move() {
                             i32 x = (otherPxX & ~TILE_MASK_PX) + TILE_HALF_PX;
                             i32 y = (otherPxY & ~TILE_MASK_PX) + TILE_HALF_PX;
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
-                                m_defenderPx.Set(x, y);
+                                m_defenderPx.m_x = x;
+                                m_defenderPx.m_y = y;
                                 if (MoveTo(m_defenderPx, ARRIVAL_ACTION_USE_TOOL, -1, true, 0)
                                     == 0) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
                             }
 
-                            Coord last = other->TilePx();
+                            i32 lastPxX = other->TilePx().m_x;
+                            i32 lastPxY = other->TilePx().m_y;
                             i32 targetPxX;
                             i32 targetPxY;
                             if (IsPtInToolAA(x, y) != 0) {
                                 targetPxX = otherPxX;
                                 targetPxY = otherPxY;
-                            } else if (IsPtInToolAA(last.m_x, last.m_y) != 0) {
+                            } else if (IsPtInToolAA(lastPxX, lastPxY) != 0) {
                                 other->SnapForward(false);
-                                targetPxX = last.m_x;
-                                targetPxY = last.m_y;
+                                targetPxX = lastPxX;
+                                targetPxY = lastPxY;
                             } else {
                                 targetPxX = m_arrivalTargetPx.x;
                                 targetPxY = m_arrivalTargetPx.y;
@@ -887,23 +889,25 @@ void CGrunt::Move() {
                             i32 x = (otherPxX & ~TILE_MASK_PX) + TILE_HALF_PX;
                             i32 y = (otherPxY & ~TILE_MASK_PX) + TILE_HALF_PX;
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
-                                m_defenderPx.Set(x, y);
+                                m_defenderPx.m_x = x;
+                                m_defenderPx.m_y = y;
                                 if (MoveTo(m_defenderPx, ARRIVAL_ACTION_USE_TOY, -1, true, 0)
                                     == 0) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
                             }
 
-                            Coord last = other->TilePx();
+                            i32 lastPxX = other->TilePx().m_x;
+                            i32 lastPxY = other->TilePx().m_y;
                             i32 targetPxX;
                             i32 targetPxY;
                             if (IsPtInToyAA(x, y) != 0) {
                                 targetPxX = otherPxX;
                                 targetPxY = otherPxY;
-                            } else if (IsPtInToyAA(last.m_x, last.m_y) != 0) {
+                            } else if (IsPtInToyAA(lastPxX, lastPxY) != 0) {
                                 other->SnapForward(false);
-                                targetPxX = last.m_x;
-                                targetPxY = last.m_y;
+                                targetPxX = lastPxX;
+                                targetPxY = lastPxY;
                             } else {
                                 targetPxX = m_arrivalTargetPx.x;
                                 targetPxY = m_arrivalTargetPx.y;
@@ -1658,7 +1662,7 @@ i32 CGrunt::UsingToy() {
         );
         if (flags & IDX(CELL_FLAG_ARROW)) {
             StopGrunt(true, true);
-            m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+            m_gruntMgr->StepOnTile(this, m_tilePx);
             return 0;
         }
         m_object->SetSortKey(m_object->m_screenY + 100000);
@@ -1945,7 +1949,7 @@ i32 CGrunt::MovingToy() {
         );
         if (flags & IDX(CELL_FLAG_ARROW)) {
             StopGrunt(true, true);
-            m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+            m_gruntMgr->StepOnTile(this, m_tilePx);
         }
         return 0;
     }
@@ -2160,7 +2164,7 @@ i32 CGrunt::Struck() {
     );
     if (flags & IDX(CELL_FLAG_ARROW)) {
         StopGrunt(true, true);
-        m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+        m_gruntMgr->StepOnTile(this, m_tilePx);
         return 0;
     }
     if (m_neighborScanEnabled == false && m_tileMoveCommitted != false) {
@@ -2185,7 +2189,7 @@ i32 CGrunt::MovingStruck() {
     SnapForward(true);
     StopGrunt(true, true);
 
-    m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+    m_gruntMgr->StepOnTile(this, m_tilePx);
     if (m_health <= 0) {
         m_entranceCommitted = false;
         m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, m_killerPlayerIndex);
@@ -2930,7 +2934,7 @@ i32 CGrunt::Enter() {
             ->AcquireCellOccupancy(newTileX, newTileY, m_playerIndex, m_unitIndex);
         m_tilePx.m_x = newPxX;
         m_tilePx.m_y = newPxY;
-        m_gruntMgr->StepOnTile(this, newPxX, newPxY);
+        m_gruntMgr->StepOnTile(this, Coord(newPxX, newPxY));
 
         COMPLETE_ENTRANCE_COMMIT();
     }
@@ -3132,7 +3136,7 @@ i32 CGrunt::UsingScroll() {
     );
     if (flags & IDX(CELL_FLAG_ARROW)) {
         StopGrunt(true, true);
-        m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+        m_gruntMgr->StepOnTile(this, m_tilePx);
         return 0;
     }
 
@@ -3205,7 +3209,7 @@ i32 CGrunt::Freeze() {
             Coord tile = ScreenTile(TilePx());
             i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(tile.m_x, tile.m_y);
             if (flags & IDX(CELL_FLAG_ARROW)) {
-                m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+                m_gruntMgr->StepOnTile(this, m_tilePx);
             }
             return 0;
         }
@@ -3378,7 +3382,7 @@ b32 CGrunt::SetMovingDeath() {
         newGrid->AcquireCellOccupancy(newTx, newTy, m_playerIndex, m_unitIndex);                   \
         m_tilePx.m_x = newX;                                                                       \
         m_tilePx.m_y = newY;                                                                       \
-        m_gruntMgr->StepOnTile(this, newX, newY);                                                  \
+        m_gruntMgr->StepOnTile(this, Coord(newX, newY));                                           \
         COMPLETE_ENTRANCE_COMMIT();                                                                \
     } while (0)
 

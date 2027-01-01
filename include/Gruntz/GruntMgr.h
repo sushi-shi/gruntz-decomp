@@ -185,7 +185,7 @@ public:
     void ClearCameraSprite();
     void StopCameraTracking();
 
-    b32 StepOffTile(CGrunt* g, i32 sx, i32 sy);
+    b32 StepOffTile(CGrunt* g, Coord px);
 
     i32 UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY);
     i32 UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY);
@@ -283,7 +283,7 @@ public:
 
     CGrunt* GetClosestGrunt(i32 x, i32 y);
 
-    b32 StepOnTile(CGrunt* g, i32 x, i32 y);
+    b32 StepOnTile(CGrunt* g, Coord px);
 
     CGruntMgr() {
         g_curPlayer = 0;

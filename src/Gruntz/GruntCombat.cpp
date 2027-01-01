@@ -596,7 +596,7 @@ b32 CGrunt::ApplyCombatHitEffects(
     }
 
     if (m_betweenTiles == false) {
-        m_gruntMgr->StepOffTile(this, m_tilePx.m_x, m_tilePx.m_y);
+        m_gruntMgr->StepOffTile(this, m_tilePx);
     }
     Coord oldTile = ScreenTile(TilePx());
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldTile.m_x, oldTile.m_y);
@@ -675,7 +675,7 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
 
     if (m_betweenTiles != false) {
         Coord pos = ScreenPos(m_object);
-        m_gruntMgr->StepOnTile(this, pos.m_x, pos.m_y);
+        m_gruntMgr->StepOnTile(this, pos);
         m_betweenTiles = false;
     }
     m_inCombat = true;
