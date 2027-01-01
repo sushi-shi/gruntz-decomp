@@ -163,5 +163,14 @@ class NameTests(unittest.TestCase):
         self.assertFalse(P.ob1(["/Od"]))
 
 
+class OutOfOrder(unittest.TestCase):
+    def test_counts_what_has_to_move(self):
+        self.assertEqual(P.out_of_order([]), 0)
+        self.assertEqual(P.out_of_order([1, 2, 5]), 0)
+        # a block that stands too early counts with all its members
+        self.assertEqual(P.out_of_order([1, 7, 8, 2, 3, 4]), 2)
+        self.assertEqual(P.out_of_order([3, 2, 1]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -27,11 +27,14 @@ here edits source or profiles.
         /O2 without /Op; a body set where retail stores and reloads where we
         do not is the evidence a profile control (--try) can test.
   gruntz walls patterns flags --try UNIT[,UNIT] | --profile NAME
-                              [--drop FLAG] [--add FLAG] [--jobs N]
-        A/B control: compile the units with the changed profile into
+                              [--drop FLAG] [--add FLAG] [--pch P]
+                              [--jobs N]
+        A/B control: compile the units with the changed profile (and with
+        their precompiled header, made again for it) into
         build/patterns/flags/, normalize them against the delinked targets
         the build uses, score them with objdiff, and print every function
-        whose score moves against the current report.
+        whose score moves against the current report, and every unit whose
+        object has another number of functions out of retail's order.
 
   gruntz walls patterns inline [--unit U] [--limit N] [--json]
         Call-set asymmetries aggregated per callee: calls we emit where the
@@ -662,14 +665,43 @@ def render_flags(result) -> None:
               f"{r['profile']:14} {r['function']}  [{keys}]")
 
 
+def out_of_order(places: list[int]) -> int:
+    """How many items have to move to bring `places` into rising order."""
+    from bisect import bisect_left
+    tails = []
+    for place in places:
+        at = bisect_left(tails, place)
+        tails[at:at + 1] = [place]
+    return len(places) - len(tails)
+
+
+def order_of(units: list[str], folder) -> dict[str, int]:
+    """{unit: functions of its object in `folder` out of retail's order}."""
+    from gruntz import model
+    from gruntz.core.coff import Coff
+    from gruntz.walls import emission
+    found = emission.compare((f for f in model.resolve().functions if f.unit in units),
+                             lambda unit: Coff(folder / f"{unit}.obj"))
+    places = defaultdict(list)
+    for row in found["bodies"]:
+        if "section" in row:
+            places[row["unit"]].append((row["section"], row["offset"], row["rva"]))
+    return {unit: out_of_order([rva for *_, rva in sorted(at)])
+            for unit, at in places.items()}
+
+
 def try_flags(units: list[str], drop: list[str], add: list[str], *,
-              jobs: int = 4) -> list[dict]:
+              pch: str | None = None, jobs: int = 4) -> list[dict]:
     """Compile each unit with its profile changed, normalize and score it as
-    the build does, and return the functions whose score moves."""
+    the build does, and return the functions whose score moves and the units
+    whose functions stand in another number of wrong places. `pch` replaces
+    the units' own key: a name of a [pch.*] row, "auto" for /YX, "none" for no
+    precompiled header."""
     from concurrent.futures import ThreadPoolExecutor
 
     from gruntz import graph, manifest, names_in_front
     from gruntz.compare import normalize, project
+    from gruntz.graph import pch as images
     from gruntz.tool import ToolError, cl, objdiff
     from gruntz.verify import scores
     from gruntz.verify.baseline import load as load_ledger
@@ -682,19 +714,43 @@ def try_flags(units: list[str], drop: list[str], add: list[str], *,
     base_dir, compare_dir = work / "base", work / "compare"
     base_dir.mkdir(parents=True)
 
+    def changed(unit) -> list[str]:
+        return [f for f in profiles[by_unit[unit]["flags"]] if f not in drop] + list(add)
+
+    def header_of(unit) -> str | None:
+        name = pch or by_unit[unit].get("pch")
+        return None if name == "none" else name
+
+    # cl refuses an image made with other code generation options, so a
+    # changed profile gets images of its own.
+    made = {}
+    for unit in units:
+        name, told = header_of(unit), names_in_front.told(unit)
+        key = (name, by_unit[unit]["flags"], told)
+        if name in (None, images.AUTO) or key in made:
+            continue
+        row = images.table(manifest.load())[name]
+        made[key] = (row["header"], work / "pch" / f"{name}.{key[1]}.{told}.pch")
+        images.create(REPO / row["source"], made[key][1], row["header"], changed(unit),
+                      names_in_front=told)
+
     def one(unit):
-        spec = by_unit[unit]
-        # A changed profile cannot start from the project's precompiled
-        # header (cl refuses the image), so only an unchanged one uses it.
-        flags = ([f for f in profiles[spec["flags"]] if f not in drop] + list(add)
-                 + names_in_front.cl_flags(unit))
-        if not drop and not add:
-            from gruntz.graph import pch
-            flags += pch.ensure(unit, names_in_front=names_in_front.told(unit))
+        name, told = header_of(unit), names_in_front.told(unit)
+        flags = changed(unit) + names_in_front.cl_flags(unit)
+        if name == images.AUTO:
+            (work / "pch").mkdir(exist_ok=True)
+            image = (images.AUTO, work / "pch" / f"{unit}.auto.pch")
+        else:
+            image = made.get((name, by_unit[unit]["flags"], told))
+        if image:
+            flags += images.use_flags(*image)
         try:
-            cl.compile(REPO / spec["source"], base_dir / f"{unit}.obj", flags)
+            cl.compile(REPO / by_unit[unit]["source"], base_dir / f"{unit}.obj", flags)
         except ToolError as exc:
             return unit, str(exc)
+        finally:
+            if name == images.AUTO:
+                image[1].unlink(missing_ok=True)
         return unit, None
 
     errors = []
@@ -702,6 +758,7 @@ def try_flags(units: list[str], drop: list[str], add: list[str], *,
         for unit, error in pool.map(one, units):
             if error:
                 errors.append({"unit": unit, "error": error})
+    shutil.rmtree(work / "pch", ignore_errors=True)
     built = [u for u in units if (base_dir / f"{u}.obj").is_file()
              and normalize.target_object(target_dir, u) is not None]
     if not built:
@@ -713,6 +770,9 @@ def try_flags(units: list[str], drop: list[str], add: list[str], *,
     before = scores.functions(scores.load())
     ledger = load_ledger()
     rows = list(errors)
+    order = order_of(built, REPO / graph.BASE_DIR), order_of(built, base_dir)
+    rows += [{"unit": unit, "order_before": order[0].get(unit), "order_after": now}
+             for unit, now in sorted(order[1].items()) if order[0].get(unit) != now]
     for (unit, name), pct in sorted(after.items()):
         old = before.get((unit, name))
         if old is not None and abs(pct - old) <= 1e-6:
@@ -735,6 +795,11 @@ def render_try(rows) -> None:
     new = sum(1 for r in rows if "symbol" in r and r["before"] is None)
     print(f"== {len(moved)} function(s) move: {better} better, {worse} worse"
           + (f"; {new} unscored before" if new else ""))
+    for r in rows:
+        if "order_after" in r:
+            print(f"  {r['unit']}: {r['order_before']} -> {r['order_after']} function(s) "
+                  "of the object out of retail's order")
+    rows = [r for r in rows if "order_after" not in r]
     for r in sorted(rows, key=lambda r: ("symbol" in r, (r.get("after") or 0)
                                          - (r.get("before") or 0))):
         if "error" in r:
@@ -1015,6 +1080,8 @@ def _parser() -> argparse.ArgumentParser:
                            help="with --try: a flag to remove")
             p.add_argument("--add", action="append", default=[],
                            help="with --try: a flag to add")
+            p.add_argument("--pch", help="with --try: `auto` (/YX), `none` or a [pch.*] "
+                                         "row, in place of the unit's own `pch`")
             p.add_argument("--jobs", type=int, default=4)
     return ap
 
@@ -1032,10 +1099,15 @@ def main(argv=None) -> int:
                 return 2
             units += [u["unit"] for u in manifest.units()
                       if u["flags"] == args.profile and u["unit"] not in units]
-        if not (args.drop or args.add):
-            print("[patterns] --try needs --drop or --add", file=sys.stderr)
+        if not (args.drop or args.add or args.pch):
+            print("[patterns] --try needs --drop, --add or --pch", file=sys.stderr)
             return 2
-        rows = try_flags(units, args.drop, args.add, jobs=args.jobs)
+        from gruntz.graph import pch
+        named = {"none", pch.AUTO, *pch.table()}
+        if args.pch and args.pch not in named:
+            print(f"[patterns] --pch: one of {', '.join(sorted(named))}", file=sys.stderr)
+            return 2
+        rows = try_flags(units, args.drop, args.add, pch=args.pch, jobs=args.jobs)
         print(json.dumps(rows, indent=1)) if args.json else render_try(rows)
         return 0
     fns = list(functions({args.unit} if args.unit else None))

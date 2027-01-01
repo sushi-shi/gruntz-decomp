@@ -54,9 +54,16 @@ unrelated bodies. Rows carry the retail RVA and the current MAX.
 ```sh
 gruntz walls patterns flags --try spotlight,imagepolyclip --add /Op
 gruntz walls patterns flags --profile cpp-noeh --add /GX
+gruntz walls patterns flags --try dsndmgr,rezmgr --drop /O2 --add /Ox --add /Gf  # /O2 without /Gy
+gruntz walls patterns flags --try gamelevel --pch none
 ```
 
-`--profile NAME` adds every unit of that profile. Objects, normalized copies
+`--profile NAME` adds every unit of that profile. `--pch` takes `auto` (`/YX`),
+`none` or a `[pch.*]` row in place of the units' own; a unit with a precompiled
+header gets an image made with the changed flags. Besides the scores it prints
+each unit whose object has another number of functions out of retail's order:
+packaging (`/Gy`) and precompiled headers show there and in no score
+([the settings of each project](../vc5/project-settings.md)). Objects, normalized copies
 and the report go to `build/patterns/flags/`; the build's own objects and
 report are untouched. Moves are measured against the current
 `build/objdiff/compare-new/report.json`, so build first. A control with a
