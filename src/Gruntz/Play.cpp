@@ -4135,7 +4135,7 @@ b32 CPlay::AddGruntz() {
         CLogic* logicRecord = object->GetLogicRecord();
         LogicRecordDispatchFn dispatch = logicRecord->GetDispatch();
         if (dispatch == GruntStartingPoint) {
-            DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, x, y)
+            DECLARE_TILE_CENTER(object, x, y)
             i32 unitIndex = m_mgr->GetGruntMgr()->AddGrunt(
                 object->GetSmarts(),
                 x,
@@ -4167,7 +4167,7 @@ b32 CPlay::AddGruntz() {
                    && object->GetSmarts() == g_curPlayer) {
             CPlayerSlot* player = &g_gameReg->GetPlayer(g_curPlayer);
             if (player != NULL && placedCount < player->GetMaxGruntz()) {
-                DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, x, y)
+                DECLARE_TILE_CENTER(object, x, y)
                 m_mgr->GetCommandMgr()->PlaceGrunt(object->GetSmarts(), x, y);
                 placedCount++;
             }
@@ -4900,7 +4900,7 @@ b32 CPlay::AddEnemyGruntz() {
         if (object->GetSmarts() == g_curPlayer) {
             continue;
         }
-        DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, x, y)
+        DECLARE_TILE_CENTER(object, x, y)
         if (m_mgr->GetGruntMgr()->AddGrunt(
                 object->GetSmarts(),
                 x,

@@ -3,7 +3,7 @@
 
 // These macros preserve nested call boundaries in Update, UpdateUnits
 // and ApplyPickup.
-#define RECYCLE_GRUNT_COORDS(grunt)                                                                \
+#define DELETE_GRUNT_PATH_LIST(grunt)                                                              \
     {                                                                                              \
         POSITION node = (grunt)->CoordHead();                                                      \
         while (node != NULL) {                                                                     \

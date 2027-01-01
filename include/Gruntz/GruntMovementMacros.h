@@ -20,7 +20,7 @@
     object->m_screenX != m_tilePx.m_x || object->m_screenY != m_tilePx.m_y
 
 #define GRUNT_X_AT_SAVED_POS(x, grunt) ((x) == (grunt)->m_tilePx.m_x)
-#define DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, pixelX, pixelY)                                  \
+#define DECLARE_TILE_CENTER(object, pixelX, pixelY)                                                \
     i32 pixelX = (object->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;                               \
     i32 pixelY = (object->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
 
@@ -52,23 +52,23 @@
     m_arrivalCell.m_x = target->GetPlayerIndex();                                                  \
     m_arrivalCell.m_y = target->GetUnitIndex()
 
-#define FIND_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)                                              \
+#define FIND_CLOSEST_ENEMY(grunt, inToolArea)                                                      \
     CGrunt* grunt = m_gruntMgr->GetClosestEnemyGrunt(this);                                        \
-    i32 atTarget = 0;                                                                              \
-    MARK_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)
+    i32 inToolArea = 0;                                                                            \
+    MARK_ENEMY_IN_TOOL_AREA(grunt, inToolArea)
 
-#define FIND_NEAREST_ENEMY_AT_TARGET_WITH_FLAG(grunt, atTarget)                                    \
+#define FIND_NEAREST_ENEMY_AT_TARGET_WITH_FLAG(grunt, inToolArea)                                  \
     CGrunt* grunt = m_gruntMgr->GetClosestEnemyGrunt(this);                                        \
-    MARK_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)
+    MARK_ENEMY_IN_TOOL_AREA(grunt, inToolArea)
 
-#define MARK_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)                                              \
+#define MARK_ENEMY_IN_TOOL_AREA(grunt, inToolArea)                                                 \
     if (grunt != NULL) {                                                                           \
         if (IsGruntAtSavedScreenPos(grunt)                                                         \
             && IsPtInToolAA(                                                                       \
                    grunt->GetSpriteObject()->m_screenX,                                            \
                    grunt->GetSpriteObject()->m_screenY                                             \
                ) != 0) {                                                                           \
-            atTarget = 1;                                                                          \
+            inToolArea = 1;                                                                        \
         }                                                                                          \
     }
 

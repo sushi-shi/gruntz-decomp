@@ -903,7 +903,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
             if (sw->m_requiredPickupType == 0) {
                 sw->SetDown();
             } else {
-                if (sw->m_requiredPickupType == IDX(EQUIPPED_TOOL_TERNARY_LE(g))
+                if (sw->m_requiredPickupType == IDX(ACTIVE_OR_SAVED_TOOL(g))
                     || sw->m_requiredPickupType == IDX(g->GetCarriedToyType())) {
                     sw->SetDown();
                 } else {
@@ -2856,7 +2856,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
         return true;
     }
 
-    PickupType toolType = EQUIPPED_TOOL_TERNARY_GT(grunt);
+    PickupType toolType = SAVED_OR_ACTIVE_TOOL(grunt);
 
     if (targetsGrunt != false) {
         if (targetingCursorId == 0) {
@@ -3089,9 +3089,9 @@ b32 CGruntMgr::OnAction(
                     if (selectedGrunt != hit) {
                         break;
                     }
-                    PickupType v = EQUIPPED_TOOL_TERNARY_LE(hit);
+                    PickupType v = ACTIVE_OR_SAVED_TOOL(hit);
                     if (v != PICKUP_SPY) {
-                        PickupType pickupType = EQUIPPED_TOOL_TERNARY_LE(hit);
+                        PickupType pickupType = ACTIVE_OR_SAVED_TOOL(hit);
                         if (pickupType != PICKUP_WAND) {
                             break;
                         }
@@ -4207,8 +4207,8 @@ b32 CGruntMgr::ConvertGrunt(
         return false;
     }
     CDynamic* sourceObject = sourceGrunt->GetSpriteObject();
-    DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(sourceObject, spawnX, spawnY)
-    PickupType toolType = EQUIPPED_TOOL_TERNARY_GT(sourceGrunt);
+    DECLARE_TILE_CENTER(sourceObject, spawnX, spawnY)
+    PickupType toolType = SAVED_OR_ACTIVE_TOOL(sourceGrunt);
     PickupType carriedToyType = sourceGrunt->GetCarriedToyType();
     this->RemoveGrunt(srcPlayerIndex, srcUnitIndex, DEATH_DROP, dstPlayerIndex);
     CDynamicMgr* spriteGroup = m_world->GetDynamicMgr();

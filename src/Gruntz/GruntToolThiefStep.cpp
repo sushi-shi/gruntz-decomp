@@ -75,7 +75,7 @@ b32 CGrunt::UpdateToolThief() {
     }
 
     if (GetEquippedToolType() != PICKUP_NONE) {
-        FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
+        FIND_CLOSEST_ENEMY(enemy, atTarget)
 
         if (IsInCombat() != false) {
             if (IsAttackQueued() == false) {
@@ -135,14 +135,14 @@ b32 CGrunt::UpdateToolThief() {
                 CGrunt* candidate = g_gameReg->GetGruntMgr()->UnitAt(0, unit);
                 if (candidate != NULL && candidate->IsEntranceCommitted() != false) {
                     PickupType active = candidate->GetActivePickupType();
-                    if (EQUIPPED_TOOL_OF_TERNARY_LE(candidate, active) != PICKUP_NONE
-                        && EQUIPPED_TOOL_OF_TERNARY_LE(candidate, active) != PICKUP_WARPSTONE
-                        && EQUIPPED_TOOL_OF_TERNARY_LE(candidate, active) != PICKUP_BOMB) {
+                    if (ACTIVE_OR_SAVED_TOOL_OF(candidate, active) != PICKUP_NONE
+                        && ACTIVE_OR_SAVED_TOOL_OF(candidate, active) != PICKUP_WARPSTONE
+                        && ACTIVE_OR_SAVED_TOOL_OF(candidate, active) != PICKUP_BOMB) {
                         b32 seekable = true;
                         if (candidate->GetPowerupType() == GRUNT_GHOST) {
                             seekable = false;
                         }
-                        if (EQUIPPED_TOOL_OF_TERNARY_LE(candidate, active) == PICKUP_WARPSTONE) {
+                        if (ACTIVE_OR_SAVED_TOOL_OF(candidate, active) == PICKUP_WARPSTONE) {
                             seekable = false;
                         }
                         if (seekable) {

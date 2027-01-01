@@ -43,7 +43,7 @@
 RVA(0x000ef6b0, 0x61d)
 b32 CGrunt::UpdateDumbChaser() {
     m_defenderPx = m_tilePx;
-    FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
+    FIND_CLOSEST_ENEMY(enemy, atTarget)
 
     if (IsInCombat() != false) {
         if (IsAttackQueued() == false) {

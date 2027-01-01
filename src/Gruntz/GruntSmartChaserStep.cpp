@@ -88,7 +88,7 @@ b32 CGrunt::UpdateSmartChaser() {
     }
 
     b32 atTarget = false;
-    MARK_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
+    MARK_ENEMY_IN_TOOL_AREA(enemy, atTarget)
 
     if (IsInCombat() != false) {
         if (IsAttackQueued() == false) {

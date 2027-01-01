@@ -444,13 +444,13 @@ b32 CCompConAI::Update() {
                 switch (mode) {
                     case PICKUP_WINGZ: {
                         if (!unit->CoordsEmpty()) {
-                            RECYCLE_GRUNT_COORDS(unit)
+                            DELETE_GRUNT_PATH_LIST(unit)
                         }
                         break;
                     }
                     case PICKUP_TOOB: {
                         if (!unit->CoordsEmpty()) {
-                            RECYCLE_GRUNT_COORDS(unit)
+                            DELETE_GRUNT_PATH_LIST(unit)
                         }
                         break;
                     }
@@ -933,7 +933,7 @@ b32 CCompConAI::UpdateAllGruntz() {
         }
         m_mapMgr->SetClipRect(NULL);
         b32 hasWingz = false;
-        if (EQUIPPED_TOOL_TERNARY_GT(unit) == PICKUP_WINGZ) {
+        if (SAVED_OR_ACTIVE_TOOL(unit) == PICKUP_WINGZ) {
             hasWingz = true;
         }
         if (!routed) {
@@ -1087,7 +1087,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
     CPoint pathHead = *static_cast<CPoint*>(path->GetHead());
     CPoint current = unit->GetCurLocation();
     MapCell pathHeadCell = m_mapMgr->CellAt(pathHead.x, pathHead.y);
-    PickupType prim = EQUIPPED_TOOL_TERNARY_LE(unit);
+    PickupType prim = ACTIVE_OR_SAVED_TOOL(unit);
 
     MapCell currentCell = m_mapMgr->CellAt(unit->GetCurLocation().x, unit->GetCurLocation().y);
 
@@ -1887,10 +1887,10 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     i32 ownFlags = m_mapMgr->CellAt(first.x, first.y).m_flags;
 
     i32 maskFlags = ownFlags & BRICKZ_CELL_UNOCCUPIED_MASK;
-    PickupType type = EQUIPPED_TOOL_TERNARY_LE(g);
+    PickupType type = ACTIVE_OR_SAVED_TOOL(g);
 
     if ((dest.m_flags & IDX(CELL_FLAG_SPIKES)) && g->GetAiState() == AISTATE_RETURN
-        && EQUIPPED_TOOL_TERNARY_GT(g) != PICKUP_GRAVITYBOOTZ) {
+        && SAVED_OR_ACTIVE_TOOL(g) != PICKUP_GRAVITYBOOTZ) {
         if (ownFlags & IDX(CELL_FLAG_GAUNTLET_BRICK)) {
             CRect scan(
                 g->GetCurLocation().x - 1,
@@ -2406,13 +2406,13 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             m_mapMgr->SetClipRect(&box);
 
             i32 flags = 0;
-            if (EQUIPPED_TOOL_TERNARY_LE(unit) == PICKUP_TOOB) {
+            if (ACTIVE_OR_SAVED_TOOL(unit) == PICKUP_TOOB) {
                 flags = BATTLEZ_ROUTE_TOOB_TRAVERSAL;
             }
-            if (EQUIPPED_TOOL_TERNARY_LE(unit) == PICKUP_WINGZ) {
+            if (ACTIVE_OR_SAVED_TOOL(unit) == PICKUP_WINGZ) {
                 flags = BATTLEZ_ROUTE_WINGZ_TRAVERSAL;
             }
-            if (EQUIPPED_TOOL_TERNARY_LE(unit) == PICKUP_SPRING) {
+            if (ACTIVE_OR_SAVED_TOOL(unit) == PICKUP_SPRING) {
                 flags = BATTLEZ_ROUTE_SPRING_TRAVERSAL;
             }
             if (RouteUnitTo(

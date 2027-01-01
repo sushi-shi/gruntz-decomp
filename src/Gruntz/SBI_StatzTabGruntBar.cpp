@@ -225,7 +225,7 @@ b32 CSBI_StatzTabGruntBar::UpdateIcons() {
         toyIconIndex = SMALLICON_NONE;
         groupMarker = 0;
 
-        if (EQUIPPED_TOOL_TERNARY_LE(unit) != PICKUP_NONE) {
+        if (ACTIVE_OR_SAVED_TOOL(unit) != PICKUP_NONE) {
             toolIconIndex = IDX(unit->GetActivePickupType());
             if (unit->GetActivePickupType() > PICKUP_EQUIPPABLE_LAST) {
                 toolIconIndex = IDX(unit->GetSavedToolType());

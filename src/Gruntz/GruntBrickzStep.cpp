@@ -54,7 +54,7 @@ b32 CGrunt::UpdateBrickz() {
     i32 tileX = GetCurLocation().x;
     i32 tileY = GetCurLocation().y;
 
-    FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
+    FIND_CLOSEST_ENEMY(enemy, atTarget)
 
     if (IsInCombat() != false) {
         if (IsAttackQueued() == false) {
