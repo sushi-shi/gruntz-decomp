@@ -525,13 +525,16 @@ shell) to read as close to Rust as the language allows: 4-space indent, 100-col
 lines, attached braces *including on function definitions* (`int f() {`), `&`/`*`
 bound to the type (`int* p`), a hanging-close (BlockIndent) wrap with function
 *declaration* params one-per-line (call args and data arrays stay bin-packed, so
-GUID/byte tables don't explode), and braces on every control body. The full
+GUID/byte tables don't explode). The full
 config — and the deliberate decompile-specific deviations — lives in the root
 **`.clang-format`**.
 
-Formatting is **whitespace-only ⇒ matching-neutral**: it never changes the COFF
-bytes objdiff compares (the one parser-visible case, `> >` vs `>>` for MSVC 5.0,
-is pinned by `Standard: c++03`).
+Formatting is **whitespace-only**, so it never changes the COFF bytes objdiff
+compares (the one parser-visible case, `> >` vs `>>` for MSVC 5.0, is pinned by
+`Standard: c++03`). It does not insert braces: cl 5.0 charges an inline body 2
+more per pair of braces around one statement, which changes which calls it
+expands; whether a one-statement body has braces is therefore evidence, not
+style.
 
 **You normally never run it by hand.** A repo-tracked **pre-commit hook**
 (`.githooks/pre-commit`) runs `clang-format` over staged `src/`+`include/` files

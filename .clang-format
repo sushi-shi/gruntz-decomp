@@ -1,5 +1,6 @@
-# Rust-like clang-format style for the reconstructed C++. Whitespace-only =>
-# matching-NEUTRAL. Applied by .githooks/pre-commit; rationale in docs/tooling/build-system.md.
+# Rust-like clang-format style for the reconstructed C++. Whitespace-only, so
+# the compiled code does not change. Applied by .githooks/pre-commit; rationale
+# in docs/tooling/build-system.md.
 ---
 Language: Cpp
 BasedOnStyle: LLVM
@@ -24,7 +25,9 @@ MaxEmptyLinesToKeep: 1
 
 # --- braces: attach everything, like Rust ----------------------------------
 BreakBeforeBraces: Attach
-InsertBraces: true
+# Braces are not inserted: cl 5.0 charges an inline body 2 more per pair of
+# braces around one statement, so adding them changes which calls it expands.
+InsertBraces: false
 Cpp11BracedListStyle: true
 InsertTrailingCommas: Wrapped
 
