@@ -1,0 +1,40 @@
+list	key	verdict	note
+names	field:CLogic::m_pad3c	rename:m_minZ	inferred: the two values behind minX, maxX, minY, maxY; the record's points have a third coordinate (Claw adds 0x54 to the sort key)
+names	field:CLogic::m_reserved40	rename:m_maxZ	inferred with m_minZ
+names	field:CLogic::m_pad54	rename:m_sortKeyOffset	Claw (1998-01-06, 0x476d3d) adds it to the sprite's sort key
+names	field:CLogic::m_reserved58	rename:m_offsetX	Claw (0x45d002) places the sprite at the other object's x plus this
+names	field:CLogic::m_reserved5c	rename:m_offsetY	Claw (0x45d00a) places the sprite at the other object's y plus this
+names	field:CLogic::m_reserved60	rename:m_offsetZ	inferred: behind m_offsetX and m_offsetY
+names	field:CLogic::m_reserved84	rename:m_scratch1	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reserved88	rename:m_scratch2	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reserved8c	rename:m_scratch3	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reserved90	rename:m_scratch4	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reserved94	rename:m_scratch5	Claw keeps the index of the sprite's present point in it (0x40cb4a, 0x464176)
+names	field:CLogic::m_reserved98	rename:m_scratch6	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reserved9c	rename:m_scratch7	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reserveda0	rename:m_scratch8	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reserveda4	rename:m_scratch9	Claw keeps a played-once flag in it (0x40dc5e)
+names	field:CLogic::m_reserveda8	rename:m_scratch10	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reservedac	rename:m_scratch11	Claw keeps a reached flag in it (0x4a01df)
+names	field:CLogic::m_reservedb0	rename:m_scratch12	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reservedb4	rename:m_scratch13	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_padc0	rename:m_scratch14	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reservedc4	rename:m_scratch15	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reservedd0	rename:m_scratchRect1	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_reservede0	rename:m_scratchRect2	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_pad110	rename:m_scratchRect3	saved in one piece of 16 bytes between the rectangles
+names	field:CLogic::m_reserved120	rename:m_scratchRect4	saved and loaded, used by no build of Gruntz: a scratch value of the library's logic record, as Claw's logic procedures use the members at these offsets
+names	field:CLogic::m_pad134	rename:m_scratchDelay1	Claw counts it down by the frame time as it does the member in front (0x40d7e2)
+names	field:CLogic::m_reserved138	rename:m_scratchDelay2	Claw counts it down by the frame time (0x4a0145)
+names	field:CLogic::m_reserved13c	rename:m_scratchDelay3	inferred: between the delays and the floats
+names	field:CLogic::m_reserved140	rename:m_scratchFloat1	a float: Claw keeps a slope in it (0x40cda0)
+names	field:CLogic::m_reserved144	rename:m_scratchFloat2	between two proven floats
+names	field:CLogic::m_reserved148	rename:m_scratchFloat3	between two proven floats
+names	field:CLogic::m_reserved14c	rename:m_scratchFloat4	between two proven floats
+names	field:CLogic::m_reserved150	rename:m_scratchFloat5	between two proven floats
+names	field:CLogic::m_reserved154	rename:m_scratchFloat6	between two proven floats
+names	field:CLogic::m_reserved158	rename:m_scratchFloat7	between two proven floats
+names	field:CLogic::m_reserved15c	rename:m_scratchFloat8	between two proven floats
+names	field:CLogic::m_reserved160	rename:m_scratchFloat9	a float: Claw keeps the speed along x in it (0x4a04ea)
+names	field:CLogic::m_reserved164	rename:m_scratchFloat10	a float: Claw keeps the speed along y in it (0x4a0528)
+names	field:CLogic::m_reserved16c	rename:m_scratchPointer	a pointer: not saved, and Claw keeps a coordinate list in it (0x475fd8)

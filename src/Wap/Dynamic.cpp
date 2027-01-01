@@ -473,7 +473,7 @@ b32 CLogic::Init(LogicRecordDispatchFn dispatch, i32 flags) {
     m_maxX = 0;
     m_maxY = 0;
     m_positionedSound = NULL;
-    m_reserved16c = 0;
+    m_scratchPointer = NULL;
     m_userFlags = 0;
     return true;
 }
