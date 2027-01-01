@@ -16,7 +16,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/WorldMgr.h>
-#include <Io/FileMem.h>
 #include <SafeDelete.h>
 #include <Wap/Dynamic.h>
 #include <Wap/ImageSetMgr.h>
@@ -26,6 +25,7 @@
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/VirtPage.h>
+#include <Io/FileMem.h>
 
 #include <dsound.h>
 #include <string.h>
