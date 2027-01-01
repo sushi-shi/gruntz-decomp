@@ -63,6 +63,7 @@ digest of all its inputs ([store.py](../../scripts/gruntz/core/store.py)):
 | `object` | a unit's object | its include closure, `vendor/`, flags, told count, the precompiled header's digest, the spelling of its path, the toolchain, the modules that run cl |
 | `fragment` | a unit's claim fragment | the closure, the clang flags, the extraction's modules; the object too when a `DATA_COMPGEN` pin is proven against it |
 | `declarations`, `constants`, `layout` | one unit's libclang scan for the review lists and the data gates | the closure, the flags, the scan's modules |
+| `scores` | every function's score after a `gruntz build` of a commit, for `gruntz verify status --since REV` | the git objects of what the build reads |
 | `measure`, `rel32`, `library` | counts of a certified function; retail's call sites; the toolchain's import tables | the objects or files they are read from, and the modules |
 
 Nothing is found by name or time stamp. A digest is taken before a compile and

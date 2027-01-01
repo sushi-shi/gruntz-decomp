@@ -44,6 +44,7 @@ gruntz init                     # once: the build wine prefix
 gruntz match <unit|source>...   # fast loop: only these units, no gates
 gruntz match <unit> --try FILE  # score another source of the unit, tree untouched
 gruntz build                    # cl -> labels -> model -> delink -> compare
+gruntz build --moved            # + every function whose score moved since the bank
 gruntz build verify             # + MAX gate and gate tiers (merge preparation)
 gruntz match                    # the full build, then the summary for the CHANGED units
 ```
@@ -96,6 +97,33 @@ well. Quoted includes are found
 beside FILE, then in the unit's own directory; headers are the tree's. A row
 marked `*` differs between the columns. Functions are scored under the names the
 build's labels give them, so one that FILE renames scores 0.
+
+## What a header edit moves
+
+`gruntz match` compiles the units you name. An edited inline body or
+declaration also reaches the other units that include the header, so build the
+tree and ask before you commit:
+
+```sh
+gruntz build --moved                     # build, then every function that moved
+gruntz verify status --moved             # the same without building
+gruntz verify status --since main        # against the build of a commit
+```
+
+It lists each function whose score differs from the one at the last bank, by
+unit, with the score before and now, the banked MAX and the changed files the
+unit reads. Units whose own source changed come first, then the units that only
+saw a header or a setting change; the last line has the totals. `[edited]`
+marks a function whose own text changed (a change the source fingerprint takes
+for a rename, such as two swapped assignments, carries no mark).
+`--since-bank` lists only the unedited functions.
+
+`--since REV` needs the scores of that commit. Every `gruntz build` of a tree
+with nothing uncommitted under `src/`, `include/`, `vendor/`,
+`config/retail/`, `config/units.toml` and the names-in-front table keeps its
+scores in [the store](worktrees.md#the-store), where every worktree finds them
+by the contents of those files. A landing builds such a tree, so `main` has
+scores as a rule. Otherwise the command says so and exits 2.
 
 ## Incrementality: what re-runs after an edit
 

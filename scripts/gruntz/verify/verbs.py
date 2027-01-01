@@ -255,14 +255,23 @@ def cmd_status(argv) -> int:
                     help="list only the UNEDITED functions whose score differs "
                          "from the banked one, by unit, with the unit's inputs "
                          "that changed since the bank")
+    ap.add_argument("--moved", action="store_true",
+                    help="list EVERY function whose score differs from the "
+                         "banked one, edited or not: the units whose own source "
+                         "changed first, then those that only saw a header "
+                         "change, and a line with the totals")
+    ap.add_argument("--since", metavar="REV", default="",
+                    help="like --moved, against the scores of the build of REV, "
+                         "which any worktree keeps when it builds a commit")
     a = ap.parse_args(argv)
     a.report = Path(a.report) if a.report else None
-    if a.since_bank:
+    if a.since_bank or a.moved or a.since:
         from gruntz.verify import fingerprints, moved
         fingerprints.regenerate()
         _doc, cur, base_funcs, fp, _stale, rvas = load_state(a.report)
         _warn_stale_report(a.report)
-        return moved.report(cur, base_funcs, fp, rvas)
+        return moved.report(cur, base_funcs, fp, rvas,
+                            every=a.moved or bool(a.since), since=a.since)
     a.strict = False          # status never gates; _report reads the field
     _report(a, gate=False)
     return 0

@@ -141,6 +141,10 @@ def build_main(argv: list[str] | None = None) -> int:
     ap.add_argument("--force-delink", action="store_true",
                     help="drop the delink stamp so the delinker re-runs even "
                          "though bindings.tsv did not change")
+    ap.add_argument("--moved", action="store_true",
+                    help="then list every function whose score differs from the "
+                         "banked one, and whether its unit's own source or only "
+                         "a header changed (`gruntz verify status --moved`)")
     a = ap.parse_args(argv)
     configure_if_needed(a.reconfigure)
     if a.force_delink:
@@ -148,6 +152,11 @@ def build_main(argv: list[str] | None = None) -> int:
     rc = ninja(a.targets, jobs=a.jobs, verbose=a.verbose)
     if not rc and not a.targets:
         print_told_summary()
+        from gruntz.verify import moved
+        moved.keep()
+    if not rc and a.moved:
+        from gruntz.verify.verbs import cmd_status
+        return cmd_status(["--moved"])
     return rc
 
 
