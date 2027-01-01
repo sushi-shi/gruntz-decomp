@@ -12,7 +12,8 @@ a row are a window, and there are 128.
 
     1  each of the two counts alone: every one of our window, and one of every
        other
-    2  nothing exact yet: the whole of each window that gave other code, then
+    2  nothing exact yet: the whole of each window that gave other code, and each
+       count with which key 65,536 falls between two names of the function; then
        every code that one count gives with every code that the other gives
     3  nothing exact yet: the two counts moved together, as names in front of
        the function move them, again with the whole windows that give other code
@@ -43,11 +44,15 @@ from gruntz.names_in_front.table import EXACT, PERIOD, WINDOWS
 Point = tuple[int, int, int]
 NAMES, MADE, HEADERS = range(3)
 OURS: Point = (0, 0, 0)
+#: At each multiple of it a key starts again from 0 in a hash.
+BOUNDARY = 0x10000
 #: One count of every window but ours.
 FAR = [PERIOD * number for number in range(1, WINDOWS)]
 #: So far is the key of one name moved, to see whether it matters: to other
 #: values of each of its bits.
 MOVES = [sign * (1 << bit) for bit in range(13) for sign in (1, -1)]
+#: No function has so many names; the next one is then in another file.
+MOST_NAMES = 2000
 #: The most points of one step for one function.
 PRODUCTS = 4000
 #: So many codes of one function are compared with retail: those that differ
@@ -90,6 +95,9 @@ class Function:
     #: step 5 has looked.
     headers: tuple[tuple[str, int], ...] | None = None
     sayable: bool = True        # whether these keys give the code of `final`
+    #: Where the names of the next function begin, of each kind: between `count`
+    #: and there are the function's own.
+    ends: tuple[int, int] = (0, 0)
     #: The move of the names in front that the functions of the unit agree on.
     agreed: int = 0
 
@@ -166,11 +174,23 @@ class Function:
         return self._missing([point for kind in self.kinds
                               for point in line(kind, OURS, alone(kind))])
 
+    def _across(self, kinds: tuple[int, ...]) -> list[int]:
+        """The counts at which some names of the function have passed the boundary
+        and others have not. They are as many as it has names."""
+        found: set[int] = set()
+        for kind in set(kinds) & {NAMES, MADE}:
+            first, end = self.count[kind], self.ends[kind]
+            if first and end - first < MOST_NAMES:
+                found.update(n for key in range(first, end + 1)
+                             for n in [-key % BOUNDARY] if n)
+        return sorted(found)
+
     def _moved(self, *kinds: int) -> list[Point]:
-        """What is missing of a move of these kinds together: our window and one
-        count of every other, then the whole of each window that gave other code."""
+        """What is missing of a move of these kinds together: our window, one
+        count of every other and those across the boundary, then the whole of
+        each window that gave other code."""
         near = window(kinds[0], 0)
-        if points := self._missing(together(kinds, [*near, *FAR])):
+        if points := self._missing(together(kinds, [*near, *FAR, *self._across(kinds)])):
             return points
         far: dict[str, int] = {}
         for number in (0, *FAR):
@@ -275,6 +295,13 @@ def row(rva: int, unit: str, name: str, function: Function) -> table.Row | None:
 # --------------------------------------------------------------------------- #
 # the run over a unit
 # --------------------------------------------------------------------------- #
+def ends(counts: dict[str, Count], name: str) -> tuple[int, int]:
+    """Where the next function's names begin, of each kind."""
+    own = counts[name]
+    return tuple(min((count[kind] for count in counts.values() if count[kind] > own[kind]),
+                     default=own[kind] + MOST_NAMES) for kind in (NAMES, MADE))
+
+
 def replace_headers(count: Count, keys: dict[str, int]) -> Count:
     return count._replace(headers=tuple(sorted(keys.items())), shift=0)
 
@@ -302,12 +329,15 @@ class Search:
         from gruntz.names_in_front import trial
         key = trial.key(unit)
         functions = loaded(trial.saved(unit), key)
-        if functions is not None and not self._next(functions, more) and not (
+        if functions is not None and all(any(f.ends) for f in functions.values()) \
+                and not self._next(functions, more) and not (
                 more is None and any(f.headers is None for f in functions.values())):
             return functions
         with trial.front(unit) as front:
             if functions is None:
                 functions = self._begin(front)
+            for name, function in functions.items():
+                function.ends = ends(front.counts, name)
             self._singles(front, functions)
             self._save(unit, key, functions)
             while points := self._next(functions, more):
@@ -449,7 +479,7 @@ class Search:
         from gruntz.names_in_front import trial
         trial.save(unit, {"key": key, "functions": {
             name: {"count": [f.count.names, f.count.made], "scores": f.scores, "apart": f.apart, "headers": f.headers,
-                   "sayable": f.sayable,
+                   "sayable": f.sayable, "ends": f.ends,
                    "points": [[*point, digest] for point, digest in sorted(f.points.items())]}
             for name, f in functions.items()}})
 
@@ -461,5 +491,5 @@ def loaded(data: dict | None, key: str | None) -> dict[str, Function] | None:
     return {name: Function(Count(*f["count"]), {tuple(point): digest for *point, digest in f["points"]},
                            dict(f["scores"]), dict(f["apart"]),
                            None if f["headers"] is None else tuple(map(tuple, f["headers"])),
-                           f["sayable"])
+                           f["sayable"], tuple(f.get("ends", (0, 0))))
             for name, f in data["functions"].items()}

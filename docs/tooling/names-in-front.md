@@ -37,13 +37,24 @@ functions of a unit are searched together, since what one is told changes no
 other, and each is compared with retail as `gruntz match` does:
 
 1. each count alone: the next 512, and one count out of each of the 127
-   further windows of 512;
-2. while none is exact, the other windows at the places where the first one gave
-   other code, then the two counts together;
-3. while none is exact, the names in front: their keys, all moved together by -256
+   further windows of 512, which together are the 65,536 values that the sixteen
+   bits of a hash have;
+2. while none is exact, the whole of each window that gave other code, and every
+   count at which key 65,536 falls between two names of the function; then the two
+   counts together, each code of the one with each of the other;
+3. while none is exact, both counts moved by the same number, as real names in
+   front of the function move them;
+4. while none is exact, the names in front: their keys, all moved together by -256
    to 255 and into the other windows, alone and with the two counts;
-4. around an exact place, the whole window of each kind. The told count is the
+5. around an exact place, the whole window of each kind. The told count is the
    middle of its run.
+
+**What "no count" means.** A function that the findings call never exact, or
+changed by no count, went through steps 1 to 4. So for each of the two counts
+alone, for both moved together and for the names in front, every window of the
+65,536 values was entered, and searched whole where it gave other code than ours.
+A told count may have any of these values; there is no limit at 511. Not tried
+are the further pairs of two counts that only together give another code.
 
 Of each different code that comes out, the one comparison with retail is that
 of `gruntz match`; of more than 48 codes of one function, the 48 that differ
@@ -194,9 +205,9 @@ unit together.
   of a run; telling `CGrunt::MoveTo` some counts turns `CGrunt::Init`. The check
   compares every other function of a unit with the plain compiler's and names
   one that changed.
-- **Not every pair is tried**: of each window but ours only the places at
-  which ours gave other code, and of the two kinds together only the counts that
-  give different code alone.
+- **Not every pair of counts is tried**
+  ([what a verdict covers](#the-command)): there are more than four thousand
+  million.
 - **Private names.** The back end numbers its labels (`$L`, `$T`) with the same
   counter, so a told function can renumber those of later ones. They are
   static and reach no image, and the comparison rewrites them on both sides.

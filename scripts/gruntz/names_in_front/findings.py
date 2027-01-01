@@ -15,10 +15,10 @@ state only. What a count is: [the mechanism](../vc5/names-in-front.md); the
 command: [names in front](../tooling/names-in-front.md).
 
 Every function that is below 100 without a row of
-`{names_in_front.TABLE_REL}`, tried with the next {table.PERIOD} counts of names in
-front of it and of names the back end made before it, with every further window of
-so many up to 65,000, with other keys for the names of headers, and with these
-together:
+`{names_in_front.TABLE_REL}`, tried over the whole range of 65,536 values that a
+count can matter with: names in front of it, names the back end made before it,
+both together, and other keys for the names of headers
+([what a verdict covers](../tooling/names-in-front.md#the-command)):
 
 - **Exact with a count**: it has a row. Its source is right as far as its code
   can say; leave it alone. Scores here are those without the row, and *More than

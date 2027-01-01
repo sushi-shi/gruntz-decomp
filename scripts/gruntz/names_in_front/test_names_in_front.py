@@ -19,13 +19,14 @@ from gruntz.names_in_front.search import FAR, Function
 OURS = Count(40000, 50000)
 
 
-def tried(code, count: Count = OURS, exact=(), score=99.0, headers=None) -> Function:
+def tried(code, count: Count = OURS, exact=(), score=99.0, headers=None,
+          ends=(0, 0)) -> Function:
     """A function searched to the end. `code(names, made)` is its code, followed
     by what `headers(shift)` gives; the codes in `exact` are retail's."""
     two, headers = code, headers or (lambda shift: "")
     def code(names, made, shift):
         return two(names, made) + headers(shift)
-    function = Function(count, {(0, 0, 0): code(0, 0, 0)})
+    function = Function(count, {(0, 0, 0): code(0, 0, 0)}, ends=ends)
     for _round in range(20):
         points = function.wanted()
         for point in points:
@@ -103,6 +104,20 @@ class Searching(unittest.TestCase):
                          exact="b")
         names, made, _headers = function.settled()
         self.assertTrue(names > 6000 and names % 2)
+
+    def test_the_boundary_between_two_names_of_the_function(self):
+        # 20 names, and the code is retail's only while the seventh to the
+        # tenth are the last that have not passed 65,536
+        def code(names, made):
+            return "b" if 7 <= 65536 - (40000 + names) <= 10 else "a"
+        function = Function(OURS, {(0, 0, 0): "a"}, ends=(40020, 50030))
+        self.assertEqual(function._across((0,)), list(range(25516, 25537)))
+        self.assertEqual(function._across((1,)), list(range(15506, 15537)))
+        self.assertEqual(function._across((2,)), [])
+        function = tried(code, exact="b", ends=(40020, 50030))
+        self.assertEqual(code(*function.settled()[:2]), "b")
+        self.assertEqual(search.ends({"f": OURS, "g": Count(40020, 49000), "h": Count(40090, 50030)},
+                                     "f"), (40020, 50030))
 
     def test_both_counts_moved_together(self):
         # both past the boundary, and then the low bits of their sum
