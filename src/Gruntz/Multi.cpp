@@ -264,12 +264,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     m_chatBox = new CGruntzChatBox();
 
     if (!m_chatBox->Init(m_world, m_mgr->ChatLog())) {
-        CGruntzChatBox* chatBox = m_chatBox;
-        if (chatBox != NULL) {
-            chatBox->Term();
-            delete chatBox;
-            m_chatBox = NULL;
-        }
+        SAFE_DELETE(m_chatBox)
         return false;
     }
     m_chatBox->SetInputActive(false);

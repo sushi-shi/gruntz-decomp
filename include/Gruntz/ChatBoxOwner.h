@@ -28,6 +28,9 @@ public:
         m_originY = 0;
         m_layout = CHATBOX_WITH_RIGHT_STATUSBAR;
     }
+    ~CGruntzChatBox() {
+        Term();
+    }
 
     b32 Init(CWap* world, CChatMgr* gameText);
 

@@ -255,12 +255,7 @@ b32 CPlay::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
 
     m_chatBox = new CGruntzChatBox;
     if (!m_chatBox->Init(m_world, m_mgr->ChatLog())) {
-        CGruntzChatBox* chatBox = m_chatBox;
-        if (chatBox) {
-            chatBox->Term();
-            delete chatBox;
-            m_chatBox = NULL;
-        }
+        SAFE_DELETE(m_chatBox)
         return false;
     }
     m_chatBox->SetInputActive(false);
@@ -336,12 +331,7 @@ void CPlay::Term() {
         m_mgr->ChatLog()->RemoveAll();
     }
     SAFE_DELETE(m_statusBar)
-    CGruntzChatBox* chatBox = m_chatBox;
-    if (chatBox) {
-        chatBox->Term();
-        delete chatBox;
-        m_chatBox = NULL;
-    }
+    SAFE_DELETE(m_chatBox)
     SAFE_DELETE(m_tileTriggers)
     FreeLevelTimer();
     FreeStartMarkers();
