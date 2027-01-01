@@ -220,6 +220,15 @@ both, and not `/Ox`, which holds neither.
 
 - **Gruntz: `/Yu`**, one header for the project
   ([what it held](../todos/exact-link.md#source-preludes-and-precompiled-headers)).
+  Which MFC headers it held beyond `<afxwin.h>` is not shown. `<afxext.h>` stands in
+  the surviving `stdafx.h` of ButeMgr, dibmgr, RegMgr and of Shogo's and Blood
+  II's servers, and nothing in retail contradicts it here. No set of MFC headers
+  explains the function order of `battlezdlg`, `chatmgr` or `gruntzmgr`: what
+  MFC reads behind `<afxwin.h>` moves neither the bodies of `CPen`, `CRgn` and `CWnd` in
+  the header's stream nor those of the unit in its own. The guard bytes want more
+  static members in front than ours have
+  ([the counter](data-layout.md#which-name-is-hashed)), and no such set gives their
+  number either.
 - **`/YX`** for DinMgr2, Dsndmgr, DDrawMgr, NetMgr and the world framework: the inline
   members of each unit's own header classes stand behind its functions, in the
   order of the classes. In DinMgr2 it cannot have been a shared header:

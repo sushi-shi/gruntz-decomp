@@ -58,6 +58,21 @@ function-local static is interned under its decorated name, so the class, the
 enclosing function's signature and its lexical scope number all take part.
 `c2` adds the leading `_` and the `$S<n>` suffix afterwards.
 
+The number in a guard byte's hashed name (`$S1` above, `$S217` for a file-scope
+static) comes from one counter that also numbers the `_$E<n>` helpers. It is
+not [the count of names](names-in-front.md):
+
+| in front | adds |
+| :-- | --: |
+| a static data member of a class, defined or not | 1 |
+| a static object with a constructor; also with a destructor | 3; 5 |
+| a function, type, enum, nameless union, variable, `<windows.h>` | 0 |
+| `<afxwin.h>`; `<afxcmn.h>`, `<afxext.h>`, `<afxdisp.h>` behind it | 115; 25, 43, 5 |
+| `<afxole.h>` behind `<afxwin.h>` (it reads `<afxext.h>`) | 86 |
+
+So the place of a guard byte in retail's `.bss` tells how many of these stood in
+front of it, as far as the names of its neighbours are right.
+
 A namespace-scope global lives in the namespace's own table. Its members are
 emitted together, at the position the namespace's identifier takes in the
 global walk; the size of the inner table is not established.
