@@ -1550,11 +1550,14 @@ i32 CGrunt::Init(
                 m_aiType = AI_POSTGUARD;
             } else {
                 Coord defender;
-                m_defenderPx = *defender.Set(
+                defender.Set(
                     (defenderQueuePosition << TILE_SHIFT_PX) + TILE_HALF_PX,
                     (defenderPickupType << TILE_SHIFT_PX) + TILE_HALF_PX
                 );
-                MoveTo(defender.m_x, defender.m_y - TILE_SIZE_PX, 0, -1, 1, 0);
+                m_defenderPx = defender;
+                Coord approach;
+                approach.Set(defender.m_x, defender.m_y - TILE_SIZE_PX);
+                MoveTo(approach.m_x, approach.m_y, ARRIVAL_ACTION_NONE, -1, 1, 0);
             }
             break;
         case AI_DEFENDER:
