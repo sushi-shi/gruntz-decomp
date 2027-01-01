@@ -47,7 +47,6 @@ b32 CFecMgr::CloseArchive() {
     return false;
 }
 
-// @early-stop
 RVA(0x0017b5f0, 0x249)
 b32 CFecMgr::ReadArchive(const char* name) {
     if (name == NULL) {
@@ -100,11 +99,12 @@ b32 CFecMgr::ReadArchive(const char* name) {
     m_offsets.Add(FEC_ENTRY_TABLE_OFFSET + sizeof(m_entry) + m_entry.m_padding - FEC_PADDING_BIAS);
 
     for (u16 i = 1; i < m_header.m_fileCount; i++) {
-        u32 fileSize = m_entry.m_fileSize;
-        if (m_file.Seek(fileSize, CFile::current) != m_offsets[i - 1] + fileSize) {
+        if (m_file.Seek(m_entry.m_fileSize, CFile::current)
+            != m_offsets[i - 1] + m_entry.m_fileSize) {
             CloseArchive();
             return false;
         }
+        u32 fileSize = m_entry.m_fileSize;
         memset(&m_entry, 0, sizeof(m_entry));
         if (m_file.Read(&m_entry, sizeof(m_entry)) != sizeof(m_entry)) {
             CloseArchive();
