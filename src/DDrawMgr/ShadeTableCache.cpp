@@ -20,7 +20,7 @@
 #include <string.h>
 
 DATA(0x002bf224)
-PALETTEENTRY* g_pal = NULL;
+static PALETTEENTRY* s_pal = NULL;
 
 RVA(0x0014de30, 0x1a)
 CShadeTableCache::CShadeTableCache() {
@@ -62,7 +62,7 @@ CShadeTable* CShadeTableCache::FlashTable(
         return NULL;
     }
     i32 total = darkRampSteps + brightRampSteps;
-    if (!t->Set(total * PALETTE_ENTRY_COUNT, 0)) {
+    if (!t->Set(total * PALETTE_ENTRY_COUNT)) {
         return NULL;
     }
 
@@ -145,12 +145,12 @@ CShadeTable* CShadeTableCache::FlashTable(
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0014e540, 0x2ea)
 CShadeTable*
-CShadeTableCache::HsvShiftTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gamma, i32 baseArg) {
+CShadeTableCache::BrightRampTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gamma, i32 baseArg) {
     CShadeTable* t = new CShadeTable;
     if (!t) {
         return NULL;
     }
-    if (!t->Set(steps * PALETTE_ENTRY_COUNT, 0)) {
+    if (!t->Set(steps * PALETTE_ENTRY_COUNT)) {
         return NULL;
     }
 
@@ -184,34 +184,33 @@ CShadeTableCache::HsvShiftTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gamma
 }
 
 RVA(0x0014e830, 0x1b9)
-CShadeTable* CShadeTableCache::HueRampTable(PALETTEENTRY* pal, i32 steps, i32 packedColor) {
+CShadeTable* CShadeTableCache::HueRampTable(PALETTEENTRY* pal, i32 steps, COLORREF color) {
     CShadeTable* t = new CShadeTable;
     if (!t) {
         return NULL;
     }
-    if (!t->Set(steps * PALETTE_ENTRY_COUNT, 0)) {
+    if (!t->Set(steps * PALETTE_ENTRY_COUNT)) {
         return NULL;
     }
 
     m_arr.Add(t);
     u8* data = t->GetData();
-    u32 rgb = static_cast<u32>(packedColor);
     for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
         for (i32 j = 0; j < steps; j++) {
             float t1 = static_cast<float>(j) / static_cast<float>(steps);
             u8 rn = static_cast<u8>(INTERPOLATE(
                 static_cast<float>(pal[i].peRed),
-                static_cast<float>(GetRValue(rgb)),
+                static_cast<float>(GetRValue(color)),
                 t1
             ));
             u8 gn = static_cast<u8>(INTERPOLATE(
                 static_cast<float>(pal[i].peGreen),
-                static_cast<float>(GetGValue(rgb)),
+                static_cast<float>(GetGValue(color)),
                 t1
             ));
             u8 bn = static_cast<u8>(INTERPOLATE(
                 static_cast<float>(pal[i].peBlue),
-                static_cast<float>(GetBValue(rgb)),
+                static_cast<float>(GetBValue(color)),
                 t1
             ));
             data[i * steps + j] = static_cast<u8>(FindNearestColor(pal, rn, gn, bn));
@@ -223,12 +222,12 @@ CShadeTable* CShadeTableCache::HueRampTable(PALETTEENTRY* pal, i32 steps, i32 pa
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0014e9f0, 0x208)
-CShadeTable* CShadeTableCache::GammaTable(PALETTEENTRY* pal, i32 wRow, i32 wCol) {
+CShadeTable* CShadeTableCache::BlendTable(PALETTEENTRY* pal, i32 wRow, i32 wCol) {
     CShadeTable* t = new CShadeTable;
     if (!t) {
         return NULL;
     }
-    if (!t->Set(PALETTE_ENTRY_COUNT * PALETTE_ENTRY_COUNT, 0)) {
+    if (!t->Set(PALETTE_ENTRY_COUNT * PALETTE_ENTRY_COUNT)) {
         return NULL;
     }
 
@@ -254,13 +253,13 @@ CShadeTable* CShadeTableCache::LumaSortTable(PALETTEENTRY* pal) {
     if (!t) {
         return NULL;
     }
-    if (!t->Set(PALETTE_ENTRY_COUNT * 2, 0)) {
+    if (!t->Set(PALETTE_ENTRY_COUNT * 2)) {
         return NULL;
     }
 
     m_arr.Add(t);
     u8* data = t->GetData();
-    g_pal = pal;
+    s_pal = pal;
     for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
         data[i] = static_cast<u8>(i);
     }
@@ -280,13 +279,13 @@ RVA(0x0014ed10, 0xcc)
 i32 __cdecl CShadeTableCache::CompareLuma(const void* a, const void* b) {
     u8 ia = *static_cast<const u8*>(a);
     u8 ib = *static_cast<const u8*>(b);
-    float redA = g_pal[ia].peRed * 0.5859375f;
-    float greenA = g_pal[ia].peGreen * 0.296875f;
-    float blueA = g_pal[ia].peBlue * 0.109375f;
+    float redA = s_pal[ia].peRed * 0.5859375f;
+    float greenA = s_pal[ia].peGreen * 0.296875f;
+    float blueA = s_pal[ia].peBlue * 0.109375f;
     u8 lumaA = static_cast<u8>(redA + greenA + blueA);
-    float redB = g_pal[ib].peRed * 0.5859375f;
-    float greenB = g_pal[ib].peGreen * 0.296875f;
-    float blueB = g_pal[ib].peBlue * 0.109375f;
+    float redB = s_pal[ib].peRed * 0.5859375f;
+    float greenB = s_pal[ib].peGreen * 0.296875f;
+    float blueB = s_pal[ib].peBlue * 0.109375f;
     u8 lumaB = static_cast<u8>(redB + greenB + blueB);
     if (lumaA < lumaB) {
         return -1;
@@ -305,13 +304,13 @@ CShadeTable* CShadeTableCache::HueSortTable(PALETTEENTRY* pal) {
     if (!t) {
         return NULL;
     }
-    if (!t->Set(PALETTE_ENTRY_COUNT * 2, 0)) {
+    if (!t->Set(PALETTE_ENTRY_COUNT * 2)) {
         return NULL;
     }
 
     m_arr.Add(t);
     u8* data = t->GetData();
-    g_pal = pal;
+    s_pal = pal;
     for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
         data[i] = static_cast<u8>(i);
     }
@@ -334,7 +333,7 @@ CShadeTable* CShadeTableCache::GreyTable() {
     if (!t) {
         return NULL;
     }
-    if (!t->Set(PIXEL16_VALUE_COUNT * sizeof(u16), 0)) {
+    if (!t->Set(PIXEL16_VALUE_COUNT * sizeof(u16))) {
         delete t;
         return NULL;
     }
@@ -366,7 +365,7 @@ CShadeTable* CShadeTableCache::AddTable(float scale) {
     if (!t) {
         return NULL;
     }
-    if (!t->Set(PIXEL16_VALUE_COUNT * sizeof(u16), 0)) {
+    if (!t->Set(PIXEL16_VALUE_COUNT * sizeof(u16))) {
         delete t;
         return NULL;
     }
@@ -402,12 +401,12 @@ CShadeTable* CShadeTableCache::AddTable(float scale) {
 }
 
 RVA(0x0014f310, 0x297)
-CShadeTable* CShadeTableCache::SubTable(i32 color) {
+CShadeTable* CShadeTableCache::SubTable(COLORREF color) {
     CShadeTable* t = new CShadeTable;
     if (!t) {
         return NULL;
     }
-    if (!t->Set(PIXEL16_VALUE_COUNT * sizeof(u16), 0)) {
+    if (!t->Set(PIXEL16_VALUE_COUNT * sizeof(u16))) {
         delete t;
         return NULL;
     }
@@ -417,10 +416,9 @@ CShadeTable* CShadeTableCache::SubTable(i32 color) {
     i32 subb = 0;
     i32 subg = 0;
     i32 subr = 0;
-    u32 rgb = static_cast<u32>(color);
-    i32 cb = GetBValue(rgb);
-    i32 cg = GetGValue(rgb);
-    i32 cr = GetRValue(rgb);
+    i32 cb = GetBValue(color);
+    i32 cg = GetGValue(color);
+    i32 cr = GetRValue(color);
 
     for (i32 level = PIXEL_NIBBLE_MASK; level > -1; level--) {
         for (i32 r = 0; r < PIXEL_NIBBLE_VALUE_COUNT; r++) {
@@ -454,7 +452,7 @@ CShadeTable* CShadeTableCache::AlphaTable(PALETTEENTRY* pal) {
     if (!t) {
         return NULL;
     }
-    if (!t->Set(PALETTE_ENTRY_COUNT * sizeof(u16), 0)) {
+    if (!t->Set(PALETTE_ENTRY_COUNT * sizeof(u16))) {
         delete t;
         return NULL;
     }
@@ -471,7 +469,7 @@ RVA(0x0014f6c0, 0x1e1)
 CShadeTable* CShadeTableCache::AddFromArray(CString name) {
     CShadeTable* t = new CShadeTable;
     m_arr.Add(t);
-    if (!t->LoadFromFile(name, 0)) {
+    if (!t->LoadFromFile(name)) {
         FindRemove(t);
         return NULL;
     }
@@ -484,7 +482,7 @@ RVA(0x0014f8b0, 0x1b0)
 CShadeTable* CShadeTableCache::AddFromBuffer(u8* data, i32 size) {
     CShadeTable* t = new CShadeTable;
     m_arr.Add(t);
-    if (!t->LoadFromMem(data, size, 0)) {
+    if (!t->LoadFromMem(data, size)) {
         FindRemove(t);
         return NULL;
     }
@@ -496,8 +494,8 @@ i32 __cdecl CShadeTableCache::CompareHue(const void* a, const void* b) {
     u8 ia = *static_cast<const u8*>(a);
     u8 ib = *static_cast<const u8*>(b);
     ColorHSV ha, hb;
-    ha = RgbToHsv(RGB(g_pal[ia].peRed, g_pal[ia].peGreen, g_pal[ia].peBlue));
-    hb = RgbToHsv(RGB(g_pal[ib].peRed, g_pal[ib].peGreen, g_pal[ib].peBlue));
+    ha = RgbToHsv(RGB(s_pal[ia].peRed, s_pal[ia].peGreen, s_pal[ia].peBlue));
+    hb = RgbToHsv(RGB(s_pal[ib].peRed, s_pal[ib].peGreen, s_pal[ib].peBlue));
     if (ha.m_h < hb.m_h) {
         return -1;
     }
@@ -520,10 +518,10 @@ CShadeTable* CShadeTableCache::FindByKey(i32 key) {
 }
 
 RVA(0x0014fb80, 0x68)
-void CShadeTableCache::FindRemove(CShadeTable* key) {
+void CShadeTableCache::FindRemove(CShadeTable* t) {
     i32 n = m_arr.GetSize();
     for (i32 i = 0; i < n; i++) {
-        if (m_arr[i] == key) {
+        if (m_arr[i] == t) {
             m_arr[i]->Free();
             delete m_arr[i];
             m_arr.RemoveAt(i);
@@ -547,7 +545,7 @@ i32 __cdecl CShadeTableCache::FindNearestColor(PALETTEENTRY* pal, u8 r, u8 g, u8
 }
 
 RVA(0x0014fcc0, 0x16d)
-ColorHSV RgbToHsv(u32 color) {
+ColorHSV RgbToHsv(COLORREF color) {
     ColorHSV hsv;
     float v = static_cast<float>(max(max(GetRValue(color), GetGValue(color)), GetBValue(color)));
     float mn = static_cast<float>(min(min(GetRValue(color), GetGValue(color)), GetBValue(color)));

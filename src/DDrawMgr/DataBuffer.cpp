@@ -20,7 +20,7 @@ CShadeTable::~CShadeTable() {
 }
 
 RVA(0x001501a0, 0x44)
-b32 CShadeTable::Set(u32 size, i32 id) {
+b32 CShadeTable::Set(u32 size, i32 key) {
     if (m_data) {
         delete[] m_data;
     }
@@ -30,42 +30,42 @@ b32 CShadeTable::Set(u32 size, i32 id) {
         return false;
     }
     m_alloc = true;
-    m_key = id;
+    m_key = key;
     return true;
 }
 
 RVA(0x001501f0, 0x54)
-b32 CShadeTable::ReadFrom(CFile* file, i32 id) {
+b32 CShadeTable::ReadFrom(CFile* file, i32 key) {
     file->Read(&m_size, sizeof(m_size));
-    if (!Set(m_size, id)) {
+    if (!Set(m_size, key)) {
         return false;
     }
     file->Read(m_data, m_size);
     m_alloc = true;
-    m_key = id;
+    m_key = key;
     return true;
 }
 
 RVA(0x00150250, 0xd1)
-b32 CShadeTable::LoadFromFile(CString path, i32 id) {
+b32 CShadeTable::LoadFromFile(CString path, i32 key) {
     CFile file;
     if (!file.Open(path, CFile::modeRead, NULL)) {
         return false;
     }
-    b32 ok = ReadFrom(&file, id);
+    b32 ok = ReadFrom(&file, key);
     file.Close();
     m_alloc = ok;
-    m_key = id;
+    m_key = key;
     return ok;
 }
 
 RVA(0x00150330, 0x87)
-b32 CShadeTable::LoadFromMem(u8* buf, u32 len, i32 id) {
+b32 CShadeTable::LoadFromMem(u8* buf, u32 len, i32 key) {
     CMemFile file(1024);
     file.Attach(buf, len);
-    b32 ok = ReadFrom(&file, id);
+    b32 ok = ReadFrom(&file, key);
     m_alloc = ok;
-    m_key = id;
+    m_key = key;
     return ok;
 }
 

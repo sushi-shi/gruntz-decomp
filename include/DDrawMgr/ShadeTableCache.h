@@ -42,12 +42,12 @@ struct CShadeTable {
 
     CShadeTable();
     ~CShadeTable();
-    b32 Set(u32 size, i32 id);
+    b32 Set(u32 size, i32 key = 0);
     void Free();
 
-    b32 LoadFromFile(CString path, i32 id);
-    b32 LoadFromMem(u8* buf, u32 len, i32 id);
-    b32 ReadFrom(CFile* file, i32 id);
+    b32 LoadFromFile(CString path, i32 key = 0);
+    b32 LoadFromMem(u8* buf, u32 len, i32 key = 0);
+    b32 ReadFrom(CFile* file, i32 key = 0);
     b32 SaveToFile(CString path);
 };
 
@@ -62,16 +62,16 @@ public:
 
     CShadeTable*
     FlashTable(PALETTEENTRY* pal, i32 darkRampSteps, i32 brightRampSteps, i32 startPct, i32 endPct);
-    CShadeTable* HsvShiftTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gamma, i32 baseArg);
-    CShadeTable* HueRampTable(PALETTEENTRY* pal, i32 steps, i32 packedColor);
-    CShadeTable* GammaTable(PALETTEENTRY* pal, i32 wRow, i32 wCol);
+    CShadeTable* BrightRampTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gamma, i32 baseArg);
+    CShadeTable* HueRampTable(PALETTEENTRY* pal, i32 steps, COLORREF color);
+    CShadeTable* BlendTable(PALETTEENTRY* pal, i32 wRow, i32 wCol);
     CShadeTable* LumaSortTable(PALETTEENTRY* pal);
     CShadeTable* HueSortTable(PALETTEENTRY* pal);
     CShadeTable* AddFromArray(CString name);
     CShadeTable* AddFromBuffer(u8* data, i32 size);
     CShadeTable* GreyTable();
     CShadeTable* AddTable(float scale);
-    CShadeTable* SubTable(i32 color);
+    CShadeTable* SubTable(COLORREF color);
     CShadeTable* AlphaTable(PALETTEENTRY* pal);
     CShadeTable* FindByKey(i32 key);
     void FindRemove(CShadeTable* t);
