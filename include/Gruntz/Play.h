@@ -50,6 +50,17 @@ class CImageSet;
 
 class CPlayerSlot;
 
+GZ_ENUM_CONST_BEGIN(ScrollEdge)
+    SCROLL_EDGE_LEFT = 1,
+    SCROLL_EDGE_TOP = 2,
+    SCROLL_EDGE_RIGHT = 4,
+    SCROLL_EDGE_BOTTOM = 8
+GZ_ENUM_CONST_END(ScrollEdge)
+
+GZ_ENUM_CONST_BEGIN(CameraBookmarkLimit)
+    MAX_CAMERA_BOOKMARKS = 4
+GZ_ENUM_CONST_END(CameraBookmarkLimit)
+
 class CPlay : public CState {
 public:
     inline void SetSavedGameTimeMs(u32 timeMs);
