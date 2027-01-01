@@ -148,6 +148,11 @@ def _data_coverage():
     return data_coverage.gate_findings()
 
 
+def _eh_data():
+    from gruntz.verify import eh_data
+    return eh_data.gate_findings()
+
+
 def _link_tier():
     from gruntz.verify import link_tier
     return link_tier.gate_findings()
@@ -178,6 +183,8 @@ TIERS: dict[str, list[tuple[str, object]]] = {
         ("data-relocs", _data_relocs),
         ("data-access", _data_access),
         ("data-coverage", _data_coverage),
+        # Exception tables are data that no score covers, either.
+        ("eh-data", _eh_data),
     ],
     "full": [
         ("vtables", _vtables),

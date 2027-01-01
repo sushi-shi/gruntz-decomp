@@ -3,17 +3,12 @@ rva	size	unit	function	max	compared	same	gruntz	claw	medieval	reading
 0x1b690	2016	bootystate	?UpdateWarp@CBootyState@@QAEHXZ	99.42	1638	v101,europe,poland	same v101			
 0x22810	554	chatmgr	?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z	97.42	502		same-mix demo: 3 of 192 instructions differ, 0 numbers differ			3 instructions with other registers or in another place, none added
 0x24dc0	344	compconai	??0CCompConAI@@QAE@XZ	96.03	320	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
-0x25020	2436	compconai	?Init@CCompConAI@@QAEHPAVCGruntzMgr@@HH@Z	98.65	1560	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
+0x25020	2436	compconai	?Init@CCompConAI@@QAEHPAVCGruntzMgr@@HH@Z	98.58	1560	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
 0x26470	669	compconai	?TrySpawnGrunt@CCompConAI@@QAEHH@Z	99.11	615	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
-0x267c0	10320	compconai	?UpdateAllGruntz@CCompConAI@@QAEHXZ	99.89	9132	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
-0x29b40	2067	compconai	?ValidateUnitPath@CCompConAI@@QAEHPAVCGrunt@@@Z	99.53	1899	v101,europe,poland	changed demo: 33 of 665 instructions differ, 1 number differs			only in retail: 4 push, 3 mov, 3 je, 1 test, 1 call, ...; only there: 1 lea
-0x2a570	1222	compconai	?RepathAroundBlockedTiles@CCompConAI@@QAEHPAVCGrunt@@@Z	99.98	1086	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
-0x2c690	3508	compconai	?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z	94.34	3156	v101,europe,poland	changed demo: 99 of 1078 instructions differ, 133 numbers differ			only in retail: 4 mov, 2 push, 2 jmp, 1 call, 1 jg; only there: 1 jle; the locals lie in another order
-0x2dfa0	805	compconai	?ResolveTileClaim@CCompConAI@@QAEHPAVCGrunt@@UCoord@@H@Z	99.13	731	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
-0x2e3a0	2017	compconai	?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z	99.95	1845	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
-0x2f620	2161	compconai	?GiveRandomResource@CCompConAI@@QAEHPAVCGrunt@@@Z	98.51	1905	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
+0x267c0	10320	compconai	?UpdateAllGruntz@CCompConAI@@QAEHXZ	99.98	9132	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
+0x2c690	3508	compconai	?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z	94.65	3156	v101,europe,poland	changed demo: 99 of 1078 instructions differ, 133 numbers differ			only in retail: 4 mov, 2 push, 2 jmp, 1 call, 1 jg; only there: 1 jle; the locals lie in another order
+0x2e3a0	2017	compconai	?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z	99.97	1845	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
 0x30730	474	compconai	?AlertToIntruder@CCompConAI@@QAEHHHHH@Z	97.28	470	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
-0x32060	1981	battlezattackstep	?AdvanceToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z	96.69	1838	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
 0x33520	3011	battlezdefenderstep	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	99.29	2611	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			
 0x358a0	726	battlezspystep	?UpdateSpyzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z	99.91	663	demo	same-mix demo-1999-01: 8 of 227 instructions differ, 0 numbers differ			8 instructions with other registers or in another place, none added
 0x35f10	341	battlezswitchstep	?RerouteSwitchSeeker@CCompConAI@@QAEHPAVCGrunt@@@Z	99.90	327	demo,demo-1999-01,v101,demo-1999-02,europe,poland	same demo			

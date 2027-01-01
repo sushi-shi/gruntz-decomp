@@ -97,7 +97,7 @@ Every counterpart carries a reading of its difference:
 | the same instructions | another layout or another constant; the build says what retail says |
 | operand order only, or operands or locals exchanged | a second compile of the same source; the count of names in front decides |
 | other registers, or another place | a second compile, or a small change of the source |
-| only in retail, only there | another revision, with what was added |
+| only in retail, only there | another revision, with what was added; sometimes only another count |
 
 `same-shape` can still be a second compile: when two members or two locals
 have changed places with each other, the reading says so. The numbers that
@@ -226,11 +226,17 @@ Against another game the numbers may differ, but only as its class layout makes
 them: each pair has to occur in a function that differs from retail by layout
 alone. The score says nothing here: a function at 67 can have the right source.
 
-What it proves is that our statements are those of a real build. Retail then
-differs by the count of names in front, or by a change Monolith made between the
-two; where only operand order, registers or places differ the count is likelier.
-Two versions that alternate over the dates of the builds are counts, since a
-revision does not go back. Named functions are listed with every version.
+What it proves is that our statements are those of a real build. Being
+another build's version, or near one, cannot tell the count of names in front
+from a change Monolith made between that build and retail, even where the
+builds fall into an older and a newer group by date and where instructions
+differ and not only their order: `CPlane::Draw` is within a few instructions of
+every Claw up to 1998-02-19, far from retail, and exact against retail at the
+counts 71 to 218 with its source unchanged. Only a scan of the counts decides
+(`gruntz names-in-front`). Versions that alternate over the dates of the builds
+point to the count, since a revision seldom goes back.
+
+Functions named on the command line are listed with every version.
 
 It reads `build/objdiff/base`, so build or `gruntz match` the unit first.
 

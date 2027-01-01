@@ -211,14 +211,14 @@ class Retail:
 
     def stub(self, rva: int, size: int) -> int | None:
         code = self.read(rva, size)
-        for at in range(size - 4):
-            if code[at] != PUSH_IMM32:
-                continue
+        at = code.find(PUSH_IMM32)
+        while 0 <= at < size - 4:
             place = struct.unpack_from("<I", code, at + 1)[0] \
                 - self.pe.image_base
             if self.text[0] <= place < self.text[1] - STUB_SIZE \
                     and self.is_stub(place):
                 return place
+            at = code.find(PUSH_IMM32, at + 1)
         return None
 
     def is_stub(self, place: int) -> bool:

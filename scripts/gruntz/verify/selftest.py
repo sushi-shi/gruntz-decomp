@@ -989,6 +989,59 @@ class LibraryLabelsControls(unittest.TestCase):
             self.assertEqual(ll.read_allow(Path(td) / "absent"), set())
 
 
+class EhDataControls(unittest.TestCase):
+    """A function at MAX 100 with other exception tables than retail's has to
+    fail, and the list that admits it has to shrink again."""
+    NAME = "?Load@CThing@@QAEHXZ"
+
+    def _row(self, found, best=100.0, rva=0x1000):
+        from gruntz.verify.eh_data import Row
+        return Row(rva, "thing", self.NAME, 100.0, best, None, None, found)
+
+    def test_a_difference_at_max_100_is_a_finding(self):
+        from gruntz.verify import eh_data
+        bad = eh_data.judge([self._row(["retail has one more state"])], [], {})
+        self.assertEqual(len(bad), 1)
+        self.assertIn(self.NAME, bad[0])
+        self.assertIn("retail has one more state", bad[0])
+
+    def test_equal_tables_and_functions_below_max_100_are_clean(self):
+        from gruntz.verify import eh_data
+        self.assertEqual(eh_data.judge([self._row([]),
+                                        self._row(["x"], 99.5, 0x2000)], [], {}),
+                         [])
+
+    def test_what_cannot_be_compared_is_a_finding(self):
+        from gruntz.verify import eh_data
+        self.assertEqual(len(eh_data.judge([], ["thing: no object"], {})), 1)
+
+    def test_the_admitted_list_is_exact(self):
+        from gruntz.verify import eh_data
+        differs = [self._row(["retail has one more state"])]
+        allow = {0x1000: (self.NAME, "a TRACE not recovered")}
+        self.assertEqual(eh_data.judge(differs, [], allow), [])
+        for rows, listed, said in (
+                ([self._row([])], allow, "drop the entry"),
+                ([], allow, "drop the entry"),
+                ([self._row(["x"], 99.5)], allow, "drop the entry"),
+                (differs, {0x1000: ("?Other@@YAXXZ", "why")}, "correct the entry"),
+                (differs, {0x1000: (self.NAME, " ")}, "without a reason")):
+            with self.subTest(said):
+                bad = eh_data.judge(rows, [], listed)
+                self.assertEqual(len(bad), 1)
+                self.assertIn(said, bad[0])
+
+    def test_the_list_is_read_from_its_table(self):
+        from gruntz.verify import eh_data
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "allow.tsv"
+            path.write_text("# note\nrva\tfunction\treason\n"
+                            "0x001000\t?f@@YAXXZ\twhy\n0x2000\t?g@@YAXXZ\n")
+            self.assertEqual(eh_data.read_allow(path), {
+                0x1000: ("?f@@YAXXZ", "why"), 0x2000: ("?g@@YAXXZ", "")})
+            self.assertEqual(eh_data.read_allow(Path(td) / "absent"), {})
+
+
 class TuOrderControls(unittest.TestCase):
     def test_descending_file_order_is_a_violation(self):
         from gruntz.verify.tu_order import Entry, check_intra

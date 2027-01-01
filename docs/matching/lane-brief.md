@@ -153,7 +153,8 @@ workers own other units and may be editing them right now.
   <rva>` says whether your code already is another build's version.
 - `gruntz walls eh <rva>` when a function has an exception frame: once at the
   start, where a difference in the states is a missing or surplus object, and
-  again when it reaches 100, before you call it done. `--try` works.
+  again when it reaches 100, before you call it done: `gruntz build verify`
+  fails on a difference there. `--try` works.
 - `gruntz sema xref`, `gruntz sema disasm`, `gruntz sema class`: the retail
   image, assembly only.
 

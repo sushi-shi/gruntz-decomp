@@ -60,5 +60,6 @@ docs/todos/eh-data.tsv`: the functions whose exception tables differ from
 retail's, with the number of states and try blocks on both sides and the first
 difference in words. A row at score 100 makes the matched link differ from
 retail; a row below 100 says which object the source lacks. Equal functions
-are not listed (`--all` shows them). `gruntz walls eh <rva>` shows a row in
+are not listed (`--all` shows them). The gate admits a function at MAX 100 only
+through `config/cleanliness/eh-data-exceptions.tsv`. `gruntz walls eh <rva>` shows a row in
 full.

@@ -84,7 +84,8 @@ written once, for no game in particular.
   and what differs is not a statement to change.
 - Ask whose version your candidate is: `gruntz sibling ours <rva>`. Code that is
   another build's, instruction for instruction, has that build's source; do not
-  rewrite it for retail's operand order.
+  rewrite it for retail's operand order. Whether the rest is the count of names
+  in front or a later change of the source, only a scan of the counts tells.
 - Of several revisions take the one nearest to retail in date and in the
   number of differing instructions; what an older one lacks was added later
   and stands together in the source.

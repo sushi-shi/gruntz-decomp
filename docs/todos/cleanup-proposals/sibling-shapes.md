@@ -1,10 +1,10 @@
 # Functions below 100 and their versions in the other builds
 
 From `gruntz sibling census --unmatched` and `gruntz sibling ours`; the whole
-table is [sibling-shapes.tsv](../sibling-shapes.tsv). 111 functions are below
+table is [sibling-shapes.tsv](../sibling-shapes.tsv). 106 functions are below
 MAX 100. 36 of them stand in Claw or Get Medieval: 28 as a second compiled
 version, 8 only with retail's instructions. Another Gruntz build holds a second
-version of 30. To read one: `gruntz sibling diff <rva> <build> --context 2`; its
+version of 29. To read one: `gruntz sibling diff <rva> <build> --context 2`; its
 head lists the places in retail that differ, as the addresses below.
 
 ## Our source already gives another build's version
@@ -26,9 +26,7 @@ callees are not compared, and another game's member offsets are its own).
 
 Our statements are therefore those of a real build. What is left is either the
 count of names in front, or a change Monolith made between that build and
-retail; the comparison alone does not say which. Where only operand order, registers
-or places differ the count is likelier; the two `ConvertRowDouble` functions
-have other instructions in retail (next section), which speaks for a revision.
+retail; the comparison does not say which, and a scan of the counts does.
 
 Nearer to another build than to retail, without being it:
 
@@ -42,9 +40,8 @@ Nearer to another build than to retail, without being it:
 | 0x862f0 | `CGruntzMgr::OnCommand` | 99.92 | 23 (europe, poland) | 51 |
 | 0x14e540 | `CShadeTableCache::BrightRampTable` | 87.53 | 19 (claw-1997-09-09 to claw-1998-02-19) | 45 |
 
-`CPlane::Draw` dates its own change: every Claw up to 1998-02-19 has one version,
-which is ours within a few instructions, and Claw 1.3 of 1998-04-03, every Get
-Medieval and retail have the other. What we lack was written between the two.
+`CPlane::Draw` is exact against retail at the counts 71 to 218 with its source
+unchanged, so its nearness to a Claw is the count and no change of the source.
 
 ## A second compile of the same source
 
@@ -62,10 +59,11 @@ other build.
 | 0x17f660 | `CFaderFlat::RenderFrame` | 99.27 | claw-1998-04-03, gm-1999-03-18 | four places add and subtract the same terms in another order; the locals in another order |
 | 0x13f460 | `CDirectDrawSurface::ShadeRect` | 94.59 | gm-1998-04-29 | the three table terms of the blended pixel in another order, and the mask that goes with it, in both loops |
 
-## Another revision
+## Other instructions
 
-Instructions differ. What both keep is the source; the difference is what
-changed between the games. The addresses are retail's, with the number of
+Instructions differ, by a change of the source between the games or by the
+count, which can change instructions as well (`CPlane::Draw`, a count case, is
+in this list). What both versions keep is the source. The addresses are retail's, with the number of
 instructions retail has there and how many the other build has (`16/3`).
 
 ### The five shade tables: explained, and no lead
@@ -84,9 +82,9 @@ What the other builds say about the five beyond that:
   Get Medieval builds, registers and frame included. The count of names in
   front did not move them in any build we hold, so what separates us is
   probably our spelling.
-- `BrightRampTable` and `BlendTable` are count cases. Claw has retail's
+- `BrightRampTable` and `BlendTable` look like count cases. Claw has retail's
   `BrightRampTable` in 1997-07 and again in 1998-04 and another version in
-  between, and a revision does not go back. Ours is 19 instructions from that
+  between, and a revision seldom goes back. Ours is 19 instructions from that
   other version and 45 from retail's. `BlendTable` has three versions in Claw; ours is the one of
   claw-1998-02-19 and claw-1998-04-03 but for the additional argument.
 

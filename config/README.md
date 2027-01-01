@@ -58,6 +58,10 @@ merged per row; remeasure the merged tree rather than taking one side wholesale.
   rows: `AMBIG` static-library labels that game code references and that
   could not be resolved. Gate policy, not retail labeling.
 
+- **`eh-data-exceptions.tsv`** — the eh-data gate's admitted functions: at
+  MAX 100 with exception tables that differ from retail's, each with the
+  reason. An entry whose tables agree again fails the gate.
+
 ## `reviews/` review lists
 
 One row per reviewed item. The owning tool regenerates the mechanical columns

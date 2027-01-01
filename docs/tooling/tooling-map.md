@@ -82,7 +82,7 @@ all read).
 | tier | gates |
 | :-- | :-- |
 | **fast** — text/ledger, plus the current base-object artifact census | `board` `vtable-bans` `casts` `compiler-artifacts` `enum-domains` `label-style` `include-order` |
-| **normal** — model/layout joins | `unique-names` `library-overlap` `library-labels` `tu-order` `data-tu-order` `dead-code` `undefined-closure` `review-claims` `data-relocs` `data-access` `data-coverage` |
+| **normal** — model/layout joins | `unique-names` `library-overlap` `library-labels` `tu-order` `data-tu-order` `dead-code` `undefined-closure` `review-claims` `data-relocs` `data-access` `data-coverage` `eh-data` |
 | **full** — binary evidence | `vtables` `alloc-size` `assert-relocs` `caller-callee` |
 | **link** — the candidate image | `link-tier` (link defects + section census + reloc-masked image diff) |
 
@@ -92,12 +92,14 @@ against retail, the symbol accounting, order and masked content, plus the
 thunk, import, resource and relocation tables, and in how many bytes the two
 images differ and why (see [candidate-image checks](image-diff.md)).
 
-`gruntz verify eh-data [--unmatched] [--all] [--tsv PATH] [--gate]` is a
-report as well, in no tier: every function whose exception tables (states,
-what undoes each, try blocks) differ from retail's, in words. objdiff does not
-score them, so it is the only check of a function at 100 short of the
-[matched link](exact-link.md#as-if-every-function-matched). `--gate` fails
-when a function at 100 differs.
+`gruntz verify eh-data [--unmatched] [--all] [--tsv PATH]` compares every
+function's exception tables (states, what undoes each, try blocks) with
+retail's and says in words what differs. objdiff does not score them, so it is
+the only check of a function at 100 short of the
+[matched link](exact-link.md#as-if-every-function-matched). As a gate it fails
+on a function at MAX 100 whose tables differ and which
+`config/cleanliness/eh-data-exceptions.tsv` does not admit, and on an entry
+there that is no longer needed.
 
 `fast,normal` is the default and is what the graph's `verify_check` edge runs
 (`gruntz build verify`, merge preparation only);

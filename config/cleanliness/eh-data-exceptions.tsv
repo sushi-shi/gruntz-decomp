@@ -1,0 +1,5 @@
+# Functions at MAX 100 whose exception tables differ from retail's although
+# their code is equal. The eh-data gate admits exactly these, and fails on an
+# entry whose tables agree: drop it then. `gruntz walls eh <rva>` shows both.
+rva	function	reason
+0x0d2dd0	?AddObjects@CPlay@@QAEHXZ	retail has one more state without an action, behind the others: an object in code the compiler removed, such as a TRACE whose argument makes a CString; its place and wording are not recovered
