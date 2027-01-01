@@ -106,9 +106,9 @@ the same amount, for every count from 0 to 511:
 | `CDib::FillRect` | `imagepool` | 5 to 20, then every 32 | 256 | 32 |
 | `CLevelPlane::ActivateVisibleObjects` | `levelplane` | 3 to 10, then every 16 | 256 | 16 |
 | `CImageSet::GetMemoryUsage` | `wwdgameobject` | 1 to 4, then every 8 | 256 | 8 |
-| `CDynamicMgr::SumWeighted` | `wwdobjmgr` | 57 to 72, then every 128 | 64 | 128 |
+| `CDynamicMgr::SumWeighted` | `dynamicmgr` | 57 to 72, then every 128 | 64 | 128 |
 | `CMiniMap::BuildHoneyPalette` | `lightfxrender` | 5, then every 16 | 32 | 16 |
-| `CLevelTimer::AddTime` | `spriteloaders` | 12, 28, 44, 52, 60, then nearly every 64 | 39 | 512 |
+| `CLevelTimer::AddTime` | `leveltimer` | 12, 28, 44, 52, 60, then nearly every 64 | 39 | 512 |
 
 - **A choice is right for half of the counts.** The plain case is one choice
   that holds for a run of counts and fails for the next run of the same
@@ -116,7 +116,7 @@ the same amount, for every count from 0 to 511:
   several such choices is retail's where all of them are right at once: a
   quarter, an eighth or a sixteenth of the counts, in short runs.
 - **Most of it comes again 512 later.** The whole objects of `butemgr`,
-  `visualandmarkerlogic` and `statereleaseresources` are the same with N and
+  `visualandmarkerlogic` and `state` are the same with N and
   with N + 512 names, section by section, for every N tried, and for
   `butemgr` also with 1,024 to 65,536 more. With 16, 64, 128 or 256 more
   `butemgr` is not.

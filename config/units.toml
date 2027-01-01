@@ -212,105 +212,105 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "grunttilescan"
-source = "src/Gruntz/GruntTileScan.cpp"
+unit = "battlezbrickstep"
+source = "src/Gruntz/BattlezBrickStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntarrivalscan"
-source = "src/Gruntz/GruntArrivalScan.cpp"
+unit = "gruntbombzstep"
+source = "src/Gruntz/GruntBombzStep.cpp"
 flags = "cpp-rtti" # REHOME M2: merged the arrival-band over-split files; Reticle/StepTimeBomberBehavior need /GX
 pch = "gruntz"
 
 
 [[unit]]
-unit = "gruntbricklayerstep"
-source = "src/Gruntz/GruntBrickLayerStep.cpp"
+unit = "gruntbrickzstep"
+source = "src/Gruntz/GruntBrickzStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntwanderstep"
-source = "src/Gruntz/GruntWanderStep.cpp"
+unit = "grunthitandrunnerstep"
+source = "src/Gruntz/GruntHitAndRunnerStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntreticlescan"
-source = "src/Gruntz/GruntReticleScan.cpp"
+unit = "gruntdefenderstep"
+source = "src/Gruntz/GruntDefenderStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntchargestep"
-source = "src/Gruntz/GruntChargeStep.cpp"
+unit = "gruntdumbchaserstep"
+source = "src/Gruntz/GruntDumbChaserStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntarrivalupdate"
-source = "src/Gruntz/GruntArrivalUpdate.cpp"
+unit = "gruntgauntletzstep"
+source = "src/Gruntz/GruntGauntletzStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntgoosuckerstep"
-source = "src/Gruntz/GruntGooSuckerStep.cpp"
+unit = "gruntgooberzstep"
+source = "src/Gruntz/GruntGooberzStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntdefensealt"
-source = "src/Gruntz/GruntDefenseAlt.cpp"
+unit = "gruntobjectguardstep"
+source = "src/Gruntz/GruntObjectGuardStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntarrivalneighbor"
-source = "src/Gruntz/GruntArrivalNeighbor.cpp"
+unit = "gruntpostguardstep"
+source = "src/Gruntz/GruntPostGuardStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntdefensestep"
-source = "src/Gruntz/GruntDefenseStep.cpp"
+unit = "gruntscrollzstep"
+source = "src/Gruntz/GruntScrollzStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntdiggerstep"
-source = "src/Gruntz/GruntDiggerStep.cpp"
+unit = "gruntshovelzstep"
+source = "src/Gruntz/GruntShovelzStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntscantarget"
-source = "src/Gruntz/GruntScanTarget.cpp"
+unit = "gruntsmartchaserstep"
+source = "src/Gruntz/GruntSmartChaserStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntphasestep"
-source = "src/Gruntz/GruntPhaseStep.cpp"
+unit = "grunttimebombzstep"
+source = "src/Gruntz/GruntTimeBombzStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntseektarget"
-source = "src/Gruntz/GruntSeekTarget.cpp"
+unit = "grunttoolthiefstep"
+source = "src/Gruntz/GruntToolThiefStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntpeertracking"
-source = "src/Gruntz/GruntPeerTracking.cpp"
+unit = "grunttoyerstep"
+source = "src/Gruntz/GruntToyerStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntdefenselean"
-source = "src/Gruntz/GruntDefenseLean.cpp"
+unit = "gruntwandzstep"
+source = "src/Gruntz/GruntWandzStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 [[unit]]
@@ -707,8 +707,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "battlezunitstep"
-source = "src/Gruntz/BattlezUnitStep.cpp"
+unit = "battlezattackstep"
+source = "src/Gruntz/BattlezAttackStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -719,8 +719,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "battlezrepath"
-source = "src/Gruntz/BattlezRepath.cpp"
+unit = "battlezgoostep"
+source = "src/Gruntz/BattlezGooStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -731,8 +731,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "battlezretarget"
-source = "src/Gruntz/BattlezRetarget.cpp"
+unit = "battlezspystep"
+source = "src/Gruntz/BattlezSpyStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1118,8 +1118,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "tilescan"
-source = "src/Gruntz/TileScan.cpp"
+unit = "battlezswitchstep"
+source = "src/Gruntz/BattlezSwitchStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1401,8 +1401,8 @@ flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "gruntstatestep"
-source = "src/Gruntz/GruntStateStep.cpp"
+unit = "battlezdefenderstep"
+source = "src/Gruntz/BattlezDefenderStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

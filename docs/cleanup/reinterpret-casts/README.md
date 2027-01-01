@@ -92,8 +92,8 @@ contract and provenance. Source line numbers can move.
 | [src/Gruntz/MultiStartDlg.cpp:91](../../../src/Gruntz/MultiStartDlg.cpp#L91) | `reinterpret_cast<LONG>(MultiMapComboEditProc)` | [win32-procedures](win32-procedures.md) |
 | [src/Gruntz/MultiStartDlg.cpp:99](../../../src/Gruntz/MultiStartDlg.cpp#L99) | `reinterpret_cast<LPCTSTR>(lParam)` | [win32-procedures](win32-procedures.md) |
 | [src/Gruntz/MultiStartDlg.cpp:613](../../../src/Gruntz/MultiStartDlg.cpp#L613) | `reinterpret_cast<LPARAM>(buffer)` | [win32-procedures](win32-procedures.md) |
-| [src/Gruntz/SFSelectDevice.cpp:86](../../../src/Gruntz/SFSelectDevice.cpp#L86) | `reinterpret_cast<SFMANAGER*>(GetProcAddress(g_sfDll, "SFManager"))` | [soundfont-callbacks](soundfont-callbacks.md) |
-| [src/Gruntz/SFSelectDevice.cpp:95](../../../src/Gruntz/SFSelectDevice.cpp#L95) | `reinterpret_cast<PDWORD>(&g_sfDevice)` | [soundfont-callbacks](soundfont-callbacks.md) |
+| [src/Gruntz/SoundFont.cpp:86](../../../src/Gruntz/SoundFont.cpp#L86) | `reinterpret_cast<SFMANAGER*>(GetProcAddress(g_sfDll, "SFManager"))` | [soundfont-callbacks](soundfont-callbacks.md) |
+| [src/Gruntz/SoundFont.cpp:95](../../../src/Gruntz/SoundFont.cpp#L95) | `reinterpret_cast<PDWORD>(&g_sfDevice)` | [soundfont-callbacks](soundfont-callbacks.md) |
 | [src/Gruntz/SerialObjectFactory.cpp:339](../../../src/Gruntz/SerialObjectFactory.cpp#L339) | `reinterpret_cast<i32>(payload)` | [integer-payloads](integer-payloads.md) |
 | [src/Gruntz/Utils.cpp:192](../../../src/Gruntz/Utils.cpp#L192) | `reinterpret_cast<CREATESNAPSHOT>(GetProcAddress(hKernel, "CreateToolhelp32Snapshot"))` | [win32-procedures](win32-procedures.md) |
 | [src/Gruntz/Utils.cpp:198](../../../src/Gruntz/Utils.cpp#L198) | `reinterpret_cast<PROCESSWALK>(GetProcAddress(hKernel, "Process32First"))` | [win32-procedures](win32-procedures.md) |

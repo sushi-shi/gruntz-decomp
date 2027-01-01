@@ -58,7 +58,7 @@ units, even after an edit of a header that other units include, and prints for
 each one:
 
 ```
-soundfontpath: 4/5 at MAX 100, 1 below 100 now, 1 moved in this run
+soundfont: 4/5 at MAX 100, 1 below 100 now, 1 moved in this run
   below 100 now:
         now     max    peak  rva       function
       50.00  100.00  100.00  0x0f8ea0  ?SoundFontDeviceReady@@YAHXZ
