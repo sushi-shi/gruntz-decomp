@@ -108,6 +108,10 @@
         # an `UNPROVISIONED_` referent (bail names the rva + the remedy), and
         # the writable-statics fallback's no-symbol case bails the same way
         # instead of silently DROPPING the relocation from the emitted object.
+        # Section order: the relocations of the data sections were walked in the
+        # order of a HashMap, which is another one in each run, and an undefined
+        # symbol enters the table at its first relocation. Walk them in section
+        # order, so the same inputs give the same objects.
         patches = [
           ./nix/patches/vostok-data-manifest-folded-comdat.patch
           ./nix/patches/vostok-ilt-thunk-resolution.patch
@@ -117,6 +121,7 @@
           ./nix/patches/vostok-data-hypothesis-must-contain.patch
           ./nix/patches/vostok-canonical-alias-owner.patch
           ./nix/patches/vostok-unprovisioned-identity-refusal.patch
+          ./nix/patches/vostok-section-order.patch
         ];
       };
 

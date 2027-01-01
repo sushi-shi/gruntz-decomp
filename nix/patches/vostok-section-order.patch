@@ -1,0 +1,24 @@
+--- a/src/object_files.rs	2027-01-01 04:36:32.414846376 +0100
++++ b/src/object_files.rs	2027-01-01 04:36:33.299200114 +0100
+@@ -976,13 +976,16 @@
+         relocs_rva: &BTreeMap<usize, RelocKind>,
+         data_manifest: &DataManifest,
+     ) -> anyhow::Result<()> {
+-        let sections = self
++        // In the order of the sections: an undefined symbol enters the table at
++        // its first relocation, and a HashMap iterates in another order each run.
++        let mut sections = self
+             .topology_sections
+-            .values()
+-            .copied()
+-            .filter(|section| section.rva.is_some())
++            .iter()
++            .filter(|(_, section)| section.rva.is_some())
++            .map(|(ordinal, section)| (*ordinal, *section))
+             .collect::<Vec<_>>();
+-        for section in sections {
++        sections.sort_unstable_by_key(|(ordinal, _)| *ordinal);
++        for (_, section) in sections {
+             let rva = section.rva.unwrap();
+             let end = rva.checked_add(section.size).unwrap();
+             let sites = relocs_rva.range(rva..end);

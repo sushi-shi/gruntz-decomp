@@ -72,9 +72,9 @@ Where a landing's 31 seconds go: build and proof 8, link and its tier 1, lists
   of them at one job. Slots are exact and cost nothing when the machine is
   free.
 - **The delink always runs in a landing.** It reads the base objects beside the
-  label bindings its edge is keyed on, and costs five seconds. The delinker
-  writes the undefined symbols of about 57 units in another order each time, so
-  those units are normalized and measured again.
+  label bindings its edge is keyed on, and costs five seconds. The same inputs
+  give the same objects, and a unit whose object did not change is not
+  normalized again.
 
 ## Measuring again
 
