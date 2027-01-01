@@ -39,12 +39,12 @@ b32 CMultiPlayer::Init(CMulti* owner, CPlayerSlot* player, i32 state) {
         return false;
     }
     m_state = static_cast<NetSlotState>(state);
-    m_isDraining = false;
-    m_drainSequence = 0;
+    m_dropping = false;
+    m_dropNetFrame = 0;
     m_player = player;
-    m_latency = 0;
-    m_contiguousSequence = 0;
-    m_peerWindowBase = 0;
+    m_msSinceMessage = 0;
+    m_readyNetFrame = 0;
+    m_ackNetFrame = 0;
     m_owner = owner;
     ClearCommandWindow();
     return true;
@@ -53,30 +53,31 @@ b32 CMultiPlayer::Init(CMulti* owner, CPlayerSlot* player, i32 state) {
 RVA(0x000c0bb0, 0x47)
 void CMultiPlayer::Term() {
     m_state = NETSLOT_EMPTY;
-    m_isDraining = false;
-    m_drainSequence = 0;
+    m_dropping = false;
+    m_dropNetFrame = 0;
     m_player = NULL;
-    m_latency = 0;
-    m_contiguousSequence = 0;
-    m_peerWindowBase = 0;
+    m_msSinceMessage = 0;
+    m_readyNetFrame = 0;
+    m_ackNetFrame = 0;
     m_owner = NULL;
     ClearCommandWindow();
 }
 
 RVA(0x000c0c20, 0x3f)
 void CMultiPlayer::Reset() {
-    m_isDraining = false;
-    m_drainSequence = 0;
-    m_latency = 0;
-    m_contiguousSequence = 0;
-    m_peerWindowBase = 0;
+    m_dropping = false;
+    m_dropNetFrame = 0;
+    m_msSinceMessage = 0;
+    m_readyNetFrame = 0;
+    m_ackNetFrame = 0;
     ClearCommandWindow();
 }
 
-inline void CMultiPlayer::QueueRecord(GruntRec* record, u8 entryCount, u8* cursor, i32 remaining) {
-    AddRecord(record);
+inline void
+CMultiPlayer::QueueNetFrame(NetFrame* frame, u8 commandCount, u8* cursor, i32 remaining) {
+    AddNetFrame(frame);
 
-    for (i32 i = entryCount & 0xff; i > 0; i--) {
+    for (i32 i = commandCount & 0xff; i > 0; i--) {
         u8 commandKind = *cursor;
         CGruntzCommand* command;
         if (commandKind & IDX(COMMAND_RECORD_SINGLE)) {
@@ -100,104 +101,104 @@ b32 CMultiPlayer::ProcessPacket(i32 playerId, u8* packet, i32 packetSize) {
         return false;
     }
     u8 flags = *packet;
-    b32 isDrainPacket = (flags & NET_COMMAND_DROP) != 0;
+    b32 isDropPacket = (flags & NET_COMMAND_DROP) != 0;
     u8* cursor = packet + 1;
-    if (m_state != NETSLOT_ACTIVE) {
+    if (m_state != NETSLOT_REMOTE) {
         return true;
     }
     if (flags & NET_PACKET_APPLICATION) {
         return m_owner->ProcessMessage(m_player->GetNetworkPlayerId(), packet, packetSize);
     }
-    if (!isDrainPacket && m_isDraining) {
+    if (!isDropPacket && m_dropping) {
         return true;
     }
-    if (isDrainPacket && !m_isDraining) {
+    if (isDropPacket && !m_dropping) {
         return true;
     }
 
     i32 remaining = packetSize - 1;
-    if (isDrainPacket) {
+    if (isDropPacket) {
         cursor++;
         remaining--;
     }
 
-    i32 sequence = PeekI32(cursor);
-    cursor += sizeof(sequence);
-    i32 windowBase = PeekI32(cursor);
-    cursor += sizeof(windowBase);
-    i32 checksum = PeekI32(cursor);
-    cursor += sizeof(checksum);
+    i32 netFrame = PeekI32(cursor);
+    cursor += sizeof(netFrame);
+    i32 ackNetFrame = PeekI32(cursor);
+    cursor += sizeof(ackNetFrame);
+    u32 syncCRC = ReadPackedDWORD(cursor);
+    cursor += sizeof(syncCRC);
     remaining -= 3 * sizeof(i32);
-    u8 entryCount = *cursor;
+    u8 commandCount = *cursor;
     cursor++;
     remaining--;
 
-    if (m_isDraining && isDrainPacket) {
-        CMultiPlayer* slot = m_owner->Session()->FindSlotByPlayerId(playerId);
+    if (m_dropping && isDropPacket) {
+        CMultiPlayer* slot = m_owner->MultiMgr()->FindPlayerById(playerId);
         if (slot == NULL) {
             return false;
         }
         i32 ackPlayerIndex = slot->GetPlayer()->GetPlayerIndex();
         if (flags & NET_COMMAND_DROP_LAST) {
-            m_drainAckFlags[ackPlayerIndex & 0xff] = 1;
-            if (sequence > m_drainSequence) {
-                m_drainSequence = sequence;
+            m_dropAcks[ackPlayerIndex & 0xff] = true;
+            if (netFrame > m_dropNetFrame) {
+                m_dropNetFrame = netFrame;
             }
         }
     }
 
-    RecordPeerWindowBase(windowBase);
+    SetNetFrameAck(ackNetFrame);
     if (flags & NET_COMMAND_ADVANCE_2) {
-        AddAdvance(PeerReceivedAhead(), windowBase + 2);
+        AddAdvance(AckAdvance(), ackNetFrame + 2);
     } else if (flags & NET_COMMAND_ADVANCE_3) {
-        AddAdvance(PeerReceivedAhead(), windowBase + 3);
+        AddAdvance(AckAdvance(), ackNetFrame + 3);
     }
-    RemoveAdvance(PeerReceivedAhead(), windowBase + 1);
+    RemoveAdvance(AckAdvance(), ackNetFrame + 1);
 
-    if (HasReceivedThrough(sequence)) {
+    if (IsNetFrameReady(netFrame)) {
         return true;
     }
-    if (IsAdvance(ReceivedAhead(), sequence)) {
+    if (IsAdvance(ReadyAdvance(), netFrame)) {
         return true;
     }
-    RecordReceivedSequence(sequence);
+    SetNetFrameReady(netFrame);
 
-    GruntRec* record = AllocateGruntRecord(0);
-    record->m_entryCount = entryCount;
-    record->m_checksum = checksum;
-    record->m_sequence = sequence;
-    record->m_payloadLength = remaining;
-    memcpy(record->m_payload, cursor, remaining);
-    QueueRecord(record, entryCount, cursor, remaining);
+    NetFrame* frame = AllocateNetFrame(false);
+    frame->m_commandCount = commandCount;
+    frame->m_syncCRC = syncCRC;
+    frame->m_netFrame = netFrame;
+    frame->m_payloadLength = remaining;
+    memcpy(frame->m_payload, cursor, remaining);
+    QueueNetFrame(frame, commandCount, cursor, remaining);
     return true;
 }
 
 // @early-stop
 RVA(0x000c0f10, 0x6e)
-void CMultiPlayer::RecordReceivedSequence(i32 sequence) {
-    if (m_contiguousSequence + 1 == sequence) {
-        RemoveAdvance(ReceivedAhead(), m_contiguousSequence);
-        m_contiguousSequence++;
-        while (IsAdvance(ReceivedAhead(), m_contiguousSequence + 1)) {
-            m_contiguousSequence++;
-            RemoveAdvance(ReceivedAhead(), m_contiguousSequence);
+void CMultiPlayer::SetNetFrameReady(i32 netFrame) {
+    if (m_readyNetFrame + 1 == netFrame) {
+        RemoveAdvance(ReadyAdvance(), m_readyNetFrame);
+        m_readyNetFrame++;
+        while (IsAdvance(ReadyAdvance(), m_readyNetFrame + 1)) {
+            m_readyNetFrame++;
+            RemoveAdvance(ReadyAdvance(), m_readyNetFrame);
         }
     } else {
-        AddAdvance(ReceivedAhead(), sequence);
+        AddAdvance(ReadyAdvance(), netFrame);
     }
 }
 
 RVA(0x000c0fa0, 0x11)
-void CMultiPlayer::RecordPeerWindowBase(i32 sequence) {
-    if (sequence > m_peerWindowBase) {
-        m_peerWindowBase = sequence;
+void CMultiPlayer::SetNetFrameAck(i32 netFrame) {
+    if (netFrame > m_ackNetFrame) {
+        m_ackNetFrame = netFrame;
     }
 }
 
 RVA(0x000c0fd0, 0x24)
-b32 CMultiPlayer::IsAdvance(i32* sequences, i32 sequence) {
+b32 CMultiPlayer::IsAdvance(i32* advance, i32 netFrame) {
     for (i32 i = 0; i < NET_ADVANCE_COUNT; i++) {
-        if (sequence == sequences[i]) {
+        if (netFrame == advance[i]) {
             return true;
         }
     }
@@ -205,44 +206,44 @@ b32 CMultiPlayer::IsAdvance(i32* sequences, i32 sequence) {
 }
 
 RVA(0x000c1010, 0x32)
-void CMultiPlayer::AddAdvance(i32* sequences, i32 sequence) {
-    if (IsAdvance(sequences, sequence)) {
+void CMultiPlayer::AddAdvance(i32* advance, i32 netFrame) {
+    if (IsAdvance(advance, netFrame)) {
         return;
     }
     for (i32 i = 0; i < NET_ADVANCE_COUNT; i++) {
-        if (sequences[i] == NET_ADVANCE_NONE) {
-            sequences[i] = sequence;
+        if (advance[i] == NET_ADVANCE_NONE) {
+            advance[i] = netFrame;
             return;
         }
     }
 }
 
 RVA(0x000c1060, 0x29)
-void CMultiPlayer::RemoveAdvance(i32* sequences, i32 sequence) {
+void CMultiPlayer::RemoveAdvance(i32* advance, i32 netFrame) {
     for (i32 i = 0; i < NET_ADVANCE_COUNT; i++) {
-        if (sequence == sequences[i]) {
-            sequences[i] = NET_ADVANCE_NONE;
+        if (netFrame == advance[i]) {
+            advance[i] = NET_ADVANCE_NONE;
             return;
         }
     }
 }
 
 RVA(0x000c10a0, 0x12)
-void CMultiPlayer::ClearAdvance(i32* sequences) {
+void CMultiPlayer::ClearAdvance(i32* advance) {
 
     for (i32 i = 0; i < NET_ADVANCE_COUNT; i++) {
-        sequences[i] = NET_ADVANCE_NONE;
+        advance[i] = NET_ADVANCE_NONE;
     }
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000c10d0, 0x7c)
-char* CMultiPlayer::AdvanceToString(i32* sequences) {
+char* CMultiPlayer::AdvanceToString(i32* advance) {
     g_advanceListBuffer[0] = '\0';
     for (i32 i = 0; i < NET_ADVANCE_COUNT; i++) {
-        if (sequences[i] != NET_ADVANCE_NONE) {
-            wsprintfA(g_advanceNum, "%d,", sequences[i]);
+        if (advance[i] != NET_ADVANCE_NONE) {
+            wsprintfA(g_advanceNum, "%d,", advance[i]);
             strcat(g_advanceListBuffer, g_advanceNum);
         }
     }
@@ -250,33 +251,33 @@ char* CMultiPlayer::AdvanceToString(i32* sequences) {
 }
 
 RVA(0x000c1170, 0x26)
-void CMultiPlayer::AddRecord(GruntRec* record) {
-    if (record != NULL && FindRecord(record->m_sequence) == NULL) {
-        m_records.AddTail(record);
+void CMultiPlayer::AddNetFrame(NetFrame* frame) {
+    if (frame != NULL && FindNetFrame(frame->m_netFrame) == NULL) {
+        m_netFrames.AddTail(frame);
     }
 }
 
 RVA(0x000c11b0, 0x55)
-void CMultiPlayer::RemoveRecord(i32 sequence) {
-    POSITION pos = m_records.GetHeadPosition();
+void CMultiPlayer::RemoveNetFrame(i32 netFrame) {
+    POSITION pos = m_netFrames.GetHeadPosition();
     while (pos != NULL) {
-        GruntRec* record = static_cast<GruntRec*>(m_records.GetNext(pos));
-        if (sequence == record->m_sequence) {
+        NetFrame* frame = static_cast<NetFrame*>(m_netFrames.GetNext(pos));
+        if (netFrame == frame->m_netFrame) {
             if (pos != NULL) {
 
-                m_records.GetPrev(pos);
-                m_records.RemoveAt(pos);
+                m_netFrames.GetPrev(pos);
+                m_netFrames.RemoveAt(pos);
             } else {
-                m_records.RemoveTail();
+                m_netFrames.RemoveTail();
             }
-            RecycleGruntRecord(record);
+            RecycleNetFrame(frame);
             return;
         }
     }
 }
 
 RVA(0x000c1230, 0x55)
-void CMultiPlayer::GetRecordRange(i32* minimum, i32* maximum) {
+void CMultiPlayer::GetNetFrameExtents(i32* minimum, i32* maximum) {
     if (minimum == NULL) {
         return;
     }
@@ -285,54 +286,54 @@ void CMultiPlayer::GetRecordRange(i32* minimum, i32* maximum) {
     }
     *maximum = -INT_MAX;
     *minimum = INT_MAX;
-    POSITION pos = m_records.GetHeadPosition();
+    POSITION pos = m_netFrames.GetHeadPosition();
     if (pos == NULL) {
         *maximum = 0;
         *minimum = 0;
         return;
     }
     do {
-        GruntRec* record = static_cast<GruntRec*>(m_records.GetNext(pos));
-        if (record->m_sequence > *maximum) {
-            *maximum = record->m_sequence;
+        NetFrame* frame = static_cast<NetFrame*>(m_netFrames.GetNext(pos));
+        if (frame->m_netFrame > *maximum) {
+            *maximum = frame->m_netFrame;
         }
-        if (record->m_sequence < *minimum) {
-            *minimum = record->m_sequence;
+        if (frame->m_netFrame < *minimum) {
+            *minimum = frame->m_netFrame;
         }
     } while (pos != NULL);
 }
 
 RVA(0x000c12b0, 0x1f)
-GruntRec* CMultiPlayer::FindRecord(i32 sequence) {
-    POSITION pos = m_records.GetHeadPosition();
+NetFrame* CMultiPlayer::FindNetFrame(i32 netFrame) {
+    POSITION pos = m_netFrames.GetHeadPosition();
     while (pos != NULL) {
-        GruntRec* record = static_cast<GruntRec*>(m_records.GetNext(pos));
-        if (sequence == record->m_sequence) {
-            return record;
+        NetFrame* frame = static_cast<NetFrame*>(m_netFrames.GetNext(pos));
+        if (netFrame == frame->m_netFrame) {
+            return frame;
         }
     }
     return NULL;
 }
 
 RVA(0x000c12e0, 0x2c)
-void CMultiPlayer::ClearRecords() {
-    while (!m_records.IsEmpty()) {
-        GruntRec* record = static_cast<GruntRec*>(m_records.RemoveHead());
-        if (record != NULL) {
-            RecycleGruntRecord(record);
+void CMultiPlayer::ClearNetFrames() {
+    while (!m_netFrames.IsEmpty()) {
+        NetFrame* frame = static_cast<NetFrame*>(m_netFrames.RemoveHead());
+        if (frame != NULL) {
+            RecycleNetFrame(frame);
         }
     }
 }
 
 RVA(0x000c1320, 0x4a)
-b32 CMultiPlayer::DrainAcknowledged() {
+b32 CMultiPlayer::IsDropAcknowledged() {
     if (m_owner == NULL) {
         return false;
     }
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        CMultiPlayer* slot = &m_owner->Session()->m_slots[i];
-        if (slot != NULL && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() == false
-            && m_drainAckFlags[i] == 0) {
+        CMultiPlayer* slot = &m_owner->MultiMgr()->m_players[i];
+        if (slot != NULL && slot->m_state == NETSLOT_REMOTE && slot->IsDropping() == false
+            && m_dropAcks[i] == false) {
             return false;
         }
     }
@@ -341,8 +342,8 @@ b32 CMultiPlayer::DrainAcknowledged() {
 
 RVA(0x000c1390, 0x15)
 void CMultiPlayer::Drop() {
-    if (m_isDraining == false) {
-        m_isDraining = true;
-        m_drainSequence = m_contiguousSequence;
+    if (m_dropping == false) {
+        m_dropping = true;
+        m_dropNetFrame = m_readyNetFrame;
     }
 }

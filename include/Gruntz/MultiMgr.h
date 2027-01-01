@@ -8,30 +8,31 @@
 #include <Gruntz/PlayerSlot.h>
 #include <Ints.h>
 
-#include <dplay.h>
-
 class CGruntzCommand;
 class CGruntzMgr;
 class CMulti;
 class CNetMgr;
 class CPlayer;
-struct CNetPacketPrefix;
 
-GZ_ENUM_CONST_BEGIN(NetCommandRecordLayout)
-    NET_COMMAND_RING = 128,
-    NET_COMMAND_RECORD_PAYLOAD_BYTES = 0x400
-GZ_ENUM_CONST_END(NetCommandRecordLayout)
+GZ_ENUM_CONST_BEGIN(NetFrameLayout)
+    NET_FRAME_RING = 128,
+    NET_FRAME_PAYLOAD_BYTES = 0x400
+GZ_ENUM_CONST_END(NetFrameLayout)
 
-struct GruntRec {
-    i32 m_sequence;
-    i32 m_checksum;
-    u8 m_entryCount;
+// The commands a player gave for one net frame, which lasts as many game frames
+// as the command delay.
+struct NetFrame {
+    i32 m_netFrame;
+    u32 m_syncCRC;
+    u8 m_commandCount;
     i32 m_payloadLength;
-    u8 m_payload[NET_COMMAND_RECORD_PAYLOAD_BYTES];
+    u8 m_payload[NET_FRAME_PAYLOAD_BYTES];
+
+    static CPtrList s_freeList;
 };
 
-GruntRec* AllocateGruntRecord(i32 clear);
-void RecycleGruntRecord(GruntRec* record);
+NetFrame* AllocateNetFrame(b32 clear);
+void RecycleNetFrame(NetFrame* frame);
 
 class CMultiMgr {
 public:
@@ -46,52 +47,61 @@ public:
     void Clear();
 
     i32 ReceiveMessages(unsigned long elapsedMs);
-    b32 Dispatch(i32 senderId, CNetPacketPrefix* message, i32 messageSize);
-    b32 DispatchSystemMessage(LPDPMSG_GENERIC message, i32 messageSize);
 
+protected:
+    b32 ProcessMessage(unsigned long senderId, void* message, unsigned long messageSize);
+    b32 ProcessSystemMessage(void* message, unsigned long messageSize);
+
+public:
     i32 SendMessages();
     i32 SendDropMessages();
-    b32 SendDropMessage(i32 sequence, GruntRec* record, u8 flags, i32 sourceSlot, i32 recipientId);
+    b32 SendDropMessage(
+        i32 netFrame,
+        NetFrame* frame,
+        u8 flags,
+        i32 droppedPlayerIndex,
+        i32 recipientId
+    );
     i32 SendNormalMessages();
-    b32 SendNormalMessage(CMultiPlayer* slot, i32 sequence);
+    b32 SendNormalMessage(CMultiPlayer* player, i32 netFrame);
 
     CMultiPlayer* AddPlayer(i32 index, i32 state);
-    CMultiPlayer* FindSlotByPlayerId(i32 playerId);
+    CMultiPlayer* FindPlayerById(i32 playerId);
     void CheckDroppedPlayers();
-    CMultiPlayer* GetDeadPlayer(unsigned long latencyThreshold);
-    b32 IsEveryoneAlive(unsigned long latencyLimit);
+    CMultiPlayer* GetDeadPlayer(unsigned long timeoutMs);
+    b32 IsEveryoneAlive(unsigned long timeoutMs);
     void KeepEveryoneAlive();
 
     b32 AdvanceFrame();
-    b32 ReadyForSequence(i32 sequence);
-    b32 AllPeerWindowsReached(i32 sequence);
-    void RecordSequenceForAllSlots(i32 sequence);
-    void RecordPeerWindowForAllSlots(i32 sequence);
-    void ScheduleCommand(CGruntzCommand* command, u8 tickOffset);
-    CGruntzCommand* GetCommandAtTick(i32 commandTick);
+    b32 IsEveryoneNetFrameReady(i32 netFrame);
+    b32 IsEveryoneNetFrameAck(i32 netFrame);
+    void SetEveryoneNetFrameReady(i32 netFrame);
+    void SetEveryoneNetFrameAck(i32 netFrame);
+    void SetFrameCommand(CGruntzCommand* command, u8 frameOffset);
+    CGruntzCommand* GetFrameCommand(u8 frame);
 
-    b32 VerifyChecksums();
-    i32 ComputeChecksum();
-    void BuildGruntzCrcInfo();
+    b32 CheckSyncCRC();
+    unsigned long CalcSyncCRC();
+    void DisplayDebugInfo();
 
     void SetLocalPlayer(CPlayer* player) {
         m_localPlayer = player;
     }
-    i32 GetCommandTick() const {
-        return m_commandTick;
+    i32 GetGameFrame() const {
+        return m_gameFrame;
     }
 
     CGruntzMgr* m_mgr;
     CMulti* m_owner;
     CNetMgr* m_netMgr;
     CPlayer* m_localPlayer;
-    i32 m_commandTick;
-    b32 m_batchBuilt;
-    i32 m_sequence;
-    i32 m_commandPeriod;
-    CMultiPlayer m_slots[PLAYER_SLOT_COUNT];
-    CGruntzCommand* m_commandByTick[NET_COMMAND_RING];
-    GruntRec m_commandRecords[NET_COMMAND_RING];
+    i32 m_gameFrame;
+    b32 m_netFrameBuilt;
+    i32 m_netFrame;
+    i32 m_cmdDelay;
+    CMultiPlayer m_players[PLAYER_SLOT_COUNT];
+    CGruntzCommand* m_frameCommands[NET_FRAME_RING];
+    NetFrame m_netFrames[NET_FRAME_RING];
 };
 
 #endif // GRUNTZ_NET_MULTIMGR_H

@@ -971,7 +971,7 @@ void CMultiStartDlg::OnUpdate() {
     } else {
         g_multi->ReceiveMessages();
         if (g_multi->m_dynCmdDelay) {
-            g_multi->AutoTuneCmdDelay();
+            g_multi->CalcGameSettings();
         }
     }
     if (++g_netStatsTick > 3) {

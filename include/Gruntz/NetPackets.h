@@ -10,8 +10,6 @@
 #include <Gruntz/PlayerSlot.h>
 #include <Ints.h>
 
-#include <dplay.h>
-
 GZ_ENUM_CONST_BEGIN(NetPacketLayout)
     NET_PLAYER_NAME_BYTES = 20,
     NET_LEVEL_NAME_BYTES = 128,
@@ -47,7 +45,7 @@ struct CNetChatPacket {
 struct CNetVersionPacket {
     GZ_ENUM_STORAGE(NetPacketFlags, u8) m_flags;
     NetMsgId m_messageId;
-    i32 m_butePos;
+    i32 m_buteChecksum;
     i32 m_cfgWord;
     // @identity-TODO: sent zero by SendVersionInfo and ignored by HandleVersionCheck;
     // the transmitted packet size and following version fields require this storage.
@@ -122,36 +120,27 @@ struct CNetPlayerTablePacket {
 #pragma pack(push, 1)
 struct NetNormalMsg {
     u8 m_flags;
-    i32 m_sequence;
-    i32 m_windowBase;
-    i32 m_checksum;
-    u8 m_entryCount;
+    i32 m_netFrame;
+    i32 m_ackNetFrame;
+    u32 m_syncCRC;
+    u8 m_commandCount;
     u8 m_payload[NET_COMMAND_WIRE_BUFFER_BYTES - 3 * sizeof(i32) - 2 * sizeof(u8)];
 };
 
 struct NetDropMsg {
     u8 m_flags;
     u8 m_slot;
-    i32 m_sequence;
-    i32 m_windowBase;
-    i32 m_checksum;
-    u8 m_entryCount;
+    i32 m_netFrame;
+    i32 m_ackNetFrame;
+    u32 m_syncCRC;
+    u8 m_commandCount;
     u8 m_payload[NET_COMMAND_WIRE_BUFFER_BYTES - 3 * sizeof(i32) - 3 * sizeof(u8)];
 };
 #pragma pack(pop)
 
-struct CNetPacketPrefix {
-    u8 m_routeFlags;
-    u8 m_routeSlot;
-};
-
 union CNetWireMsg {
     u8* m_bytes;
     CNetMsg* m_msg;
-    CNetPacketPrefix* m_prefix;
-    LPDPMSG_GENERIC m_system;
-    LPDPMSG_CREATEPLAYERORGROUP m_playerCreated;
-    LPDPMSG_DESTROYPLAYERORGROUP m_playerDestroyed;
     CNetPlayerRegistrationPacket* m_playerRegistration;
     CNetPlayerUpdatePacket* m_playerUpdate;
     CNetPlayerTablePacket* m_playerTable;

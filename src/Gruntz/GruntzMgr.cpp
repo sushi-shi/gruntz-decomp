@@ -2638,16 +2638,16 @@ RVA(0x0008e980, 0x11e)
 b32 CGruntzMgr::FinishLevel(b32 pauseGame, b32 pauseMusic) {
     if (m_curState && m_curState->GetType() == GAMESTATE_MULTI) {
         i32 activePlayers = 0;
-        CMultiMgr* session = static_cast<CMulti*>(m_curState)->Session();
+        CMultiMgr* multiMgr = static_cast<CMulti*>(m_curState)->MultiMgr();
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
-            CMultiPlayer* player = &session->m_slots[i];
-            if (player != NULL && player->m_state == NETSLOT_ACTIVE) {
+            CMultiPlayer* player = &multiMgr->m_players[i];
+            if (player != NULL && player->m_state == NETSLOT_REMOTE) {
                 activePlayers++;
             }
         }
         if (activePlayers > 0) {
             m_frameGate = true;
-            static_cast<CMulti*>(m_curState)->RequestMultiplayerPause();
+            static_cast<CMulti*>(m_curState)->OnPause();
             m_frameGate = false;
             return true;
         }

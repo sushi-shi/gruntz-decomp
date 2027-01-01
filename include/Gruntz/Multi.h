@@ -58,7 +58,7 @@ GZ_ENUM_CONST_END(MultiStringId)
 class CMulti : public CPlay {
 public:
     CMulti() {
-        m_session = NULL;
+        m_multiMgr = NULL;
         m_netMgr = NULL;
         m_savedEffectsEnabled = true;
         m_usesCustomLevel = false;
@@ -86,7 +86,7 @@ public:
     }
     RVA(0x0008d220, 0xa)
     virtual i32 GetGameFrameNumber() OVERRIDE {
-        return m_session->GetCommandTick();
+        return m_multiMgr->GetGameFrame();
     }
     virtual b32 SetLevel(i32 level, i32 unused) OVERRIDE;
     virtual void UnloadLevel() OVERRIDE;
@@ -95,8 +95,8 @@ public:
     CGruntzMgr* Mgr() {
         return m_mgr;
     }
-    CMultiMgr* Session() {
-        return m_session;
+    CMultiMgr* MultiMgr() {
+        return m_multiMgr;
     }
 
     b32 SetupNetworkConnection();
@@ -107,7 +107,6 @@ public:
     b32 JoinLobbySession();
     CSession* CreateSession();
     b32 OnJoinConfirm(HWND hDlg);
-    b32 ShowMultiStartDlg();
     void SaveDelaySettings();
     b32 UpdateLocalPlayer();
     b32 RestartLevel(i32 level);
@@ -177,7 +176,7 @@ public:
 
     i32 ReceiveMessages();
     b32 ProcessMessage(unsigned long senderId, void* packet, unsigned long packetSize);
-    b32 HandleSystemMessage(LPDPMSG_GENERIC message, i32 unusedMessageSize);
+    b32 ProcessSystemMessage(void* message, unsigned long messageSize);
 
     b32 SendToOthers(unsigned long messageId, unsigned long flags);
     b32 SendDataToOthers(CNetMsg* packet, unsigned long flags);
@@ -210,7 +209,7 @@ public:
     void AppendEditLine(HWND edit, const char* str);
     b32 SendPause();
     b32 AnnounceOptionsClosed();
-    b32 RequestMultiplayerPause();
+    b32 OnPause();
 
     b32 HandlePlayerCreated(LPDPMSG_CREATEPLAYERORGROUP message);
     b32 RemovePlayer(unsigned long playerId);
@@ -252,17 +251,18 @@ public:
 
     void ReportMaxAckLatency();
     u32 GetMaxAckLatency();
-    b32 AutoTuneCmdDelay();
+    b32 CalcGameSettings();
 
     void WriteTag(const char*);
 
 private:
     b32 HostSession();
     b32 JoinSession();
+    b32 StartSession();
     b32 CreateMultiMgr();
 
 public:
-    CMultiMgr* m_session;
+    CMultiMgr* m_multiMgr;
     CNetMgr* m_netMgr;
     b32 m_isHost;
     b32 m_sessionTerminated;
@@ -300,7 +300,7 @@ public:
     i32 m_waitDialogReply;
     // @identity-TODO: nothing reads or writes this word.
     i32 m_reserved5c8;
-    i32 m_processedCommandTick;
+    i32 m_processedGameFrame;
     // @identity-TODO: session reset only zeroes this word.
     i32 m_reserved5d0;
     i32 m_sendCountdownMs;

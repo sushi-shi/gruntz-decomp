@@ -9,15 +9,13 @@
 
 class CMulti;
 class CPlayerSlot;
-struct GruntRec;
+struct NetFrame;
 
 GZ_ENUM_BEGIN(NetSlotState)
     NETSLOT_EMPTY = 0,
     NETSLOT_INACTIVE = 1,
-    NETSLOT_DONE = NETSLOT_INACTIVE,
     NETSLOT_LOCAL = 2,
-    NETSLOT_REMOTE = 3,
-    NETSLOT_ACTIVE = NETSLOT_REMOTE
+    NETSLOT_REMOTE = 3
 GZ_ENUM_END(NetSlotState)
 
 GZ_ENUM_CONST_BEGIN(NetAdvance)
@@ -35,66 +33,66 @@ public:
     void Reset();
     void Clear();
     void ClearCommandWindow() {
-        ClearRecords();
+        ClearNetFrames();
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
-            m_drainAckFlags[i] = 0;
+            m_dropAcks[i] = false;
         }
-        ClearAdvance(ReceivedAhead());
-        ClearAdvance(PeerReceivedAhead());
+        ClearAdvance(ReadyAdvance());
+        ClearAdvance(AckAdvance());
     }
 
     b32 ProcessPacket(i32 playerId, u8* packet, i32 packetSize);
-    inline void QueueRecord(GruntRec* record, u8 entryCount, u8* cursor, i32 remaining);
-    void RecordReceivedSequence(i32 sequence);
-    void RecordPeerWindowBase(i32 sequence);
+    inline void QueueNetFrame(NetFrame* frame, u8 commandCount, u8* cursor, i32 remaining);
+    void SetNetFrameReady(i32 netFrame);
+    void SetNetFrameAck(i32 netFrame);
 
-    b32 IsAdvance(i32* sequences, i32 sequence);
-    void AddAdvance(i32* sequences, i32 sequence);
-    void RemoveAdvance(i32* sequences, i32 sequence);
-    void ClearAdvance(i32* sequences);
-    char* AdvanceToString(i32* sequences);
+    b32 IsAdvance(i32* advance, i32 netFrame);
+    void AddAdvance(i32* advance, i32 netFrame);
+    void RemoveAdvance(i32* advance, i32 netFrame);
+    void ClearAdvance(i32* advance);
+    char* AdvanceToString(i32* advance);
 
-    void AddRecord(GruntRec* record);
-    void RemoveRecord(i32 sequence);
-    void GetRecordRange(i32* minimum, i32* maximum);
-    GruntRec* FindRecord(i32 sequence);
-    void ClearRecords();
+    void AddNetFrame(NetFrame* frame);
+    void RemoveNetFrame(i32 netFrame);
+    void GetNetFrameExtents(i32* minimum, i32* maximum);
+    NetFrame* FindNetFrame(i32 netFrame);
+    void ClearNetFrames();
 
-    b32 DrainAcknowledged();
+    b32 IsDropAcknowledged();
     void Drop();
 
     CString GetName();
     CPlayerSlot* const& GetPlayer() const {
         return m_player;
     }
-    b32 IsDraining() const {
-        return m_isDraining;
+    b32 IsDropping() const {
+        return m_dropping;
     }
-    i32* ReceivedAhead() {
-        return m_receivedAhead;
+    i32* ReadyAdvance() {
+        return m_readyAdvance;
     }
-    i32* PeerReceivedAhead() {
-        return m_peerReceivedAhead;
+    i32* AckAdvance() {
+        return m_ackAdvance;
     }
-    i32 GetContiguousSequence() const {
-        return m_contiguousSequence;
+    i32 GetReadyNetFrame() const {
+        return m_readyNetFrame;
     }
-    b32 HasReceivedThrough(i32 sequence) const {
-        return !(m_contiguousSequence < sequence);
+    b32 IsNetFrameReady(i32 netFrame) const {
+        return !(m_readyNetFrame < netFrame);
     }
 
     NetSlotState m_state;
-    b32 m_isDraining;
-    i32 m_drainSequence;
+    b32 m_dropping;
+    i32 m_dropNetFrame;
     CPlayerSlot* m_player;
-    i32 m_latency;
-    i32 m_contiguousSequence;
-    i32 m_peerWindowBase;
+    i32 m_msSinceMessage;
+    i32 m_readyNetFrame;
+    i32 m_ackNetFrame;
     CMulti* m_owner;
-    CPtrList m_records;
-    b32 m_drainAckFlags[PLAYER_SLOT_COUNT];
-    i32 m_receivedAhead[NET_ADVANCE_COUNT];
-    i32 m_peerReceivedAhead[NET_ADVANCE_COUNT];
+    CPtrList m_netFrames;
+    b32 m_dropAcks[PLAYER_SLOT_COUNT];
+    i32 m_readyAdvance[NET_ADVANCE_COUNT];
+    i32 m_ackAdvance[NET_ADVANCE_COUNT];
 };
 
 #endif // GRUNTZ_NET_MULTIPLAYER_H

@@ -293,7 +293,7 @@ BOOL CALLBACK Multi_DropPlayerDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPa
             }
             Multi_Dlg_OnTimer(hDlg, g_currentMulti);
             Multi_DropPlayerDlg_UpdateButtons(hDlg, g_currentMulti);
-            if (g_currentMulti->Session()->IsEveryoneAlive(10000)) {
+            if (g_currentMulti->MultiMgr()->IsEveryoneAlive(10000)) {
                 PostMessageA(hDlg, WM_COMMAND, IDX(IDC_NET_CONTINUE), 0);
             }
             return true;
