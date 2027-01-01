@@ -36,7 +36,7 @@ inline b32 IsCellPassable(i32 flags, i32 blockedMask, i32 passableMask) {
     return true;
 }
 
-GruntDirectionCell __stdcall FindDetourStep(
+CDirection __stdcall FindDetourStep(
     CGrunt* grunt,
     i32 goalX,
     i32 goalY,

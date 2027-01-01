@@ -747,7 +747,7 @@ void CGrunt::FinalizeStep(char* name) {
         }
     }
     if (IsAnimationAct("O") && !IsGruntAtSavedScreenPos(this)) {
-        GruntDirectionCell opposite = m_facing;
+        CDirection opposite = m_facing;
         opposite.m_row = OppositeGridIndex(opposite.m_row);
         opposite.m_column = OppositeGridIndex(opposite.m_column);
         double dirX = DirectionData(opposite)->m_motion.m_direction.m_x;
@@ -1819,7 +1819,7 @@ void CGrunt::ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 pla
         return;
     }
 
-    GruntDirectionCell cell = m_facing;
+    CDirection cell = m_facing;
     if (m_wwdObject->GetAnimationCursor().GetAnimation() != AT(m_poseIdle, GRUNT_IDLE1)) {
         switch (m_facing.m_direction) {
             case DIR_NORTHEAST:

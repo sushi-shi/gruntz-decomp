@@ -364,7 +364,7 @@ void CGrunt::SetAnis(b32 toyMode, b32 mobileToy) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0004a780, 0x1ec)
-GruntDirectionCell* CGrunt::GetDirectionTo(CGrunt* other, bool preferDiagonal) {
+CDirection* CGrunt::GetDirectionTo(CGrunt* other, bool preferDiagonal) {
     if (other == NULL) {
         return &None;
     }
@@ -479,8 +479,8 @@ b32 CGrunt::IntersectsTileObjectAxes() {
 }
 
 RVA(0x0004ac10, 0x402)
-void CGrunt::SetFacing(i32 unused, GruntDirectionCell facing) {
-    if (SameGruntDirection(&m_facing, &facing)) {
+void CGrunt::SetFacing(i32 unused, CDirection facing) {
+    if (m_facing == facing) {
         return;
     }
     if (IsAnimationAct("F")) {
@@ -918,7 +918,7 @@ b32 CGrunt::StepGruntMovement() {
     }
 
     Coord current = ScreenTile(this);
-    GruntDirectionCell direction;
+    CDirection direction;
     direction = MovementDirection(current, step);
     Coord target(
         (step.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -2391,7 +2391,7 @@ b32 CGrunt::StepCompassMove() {
     i32 lastTileY = tile.m_y >> TILE_SHIFT_PX;
     b32 found = false;
     Coord next;
-    GruntDirectionCell facing;
+    CDirection facing;
 
     if (map->CellFlagsAt(lastTileX, lastTileY) & IDX(CELL_FLAG_ARROW)) {
 

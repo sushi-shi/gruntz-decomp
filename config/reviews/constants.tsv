@@ -269,15 +269,15 @@ call:c:@S@CGrunt@F@SnapForward#I#:argument:1	call	call CGrunt::SnapForward(b32):
 unparsed:GruntActionInline.h	unparsed	include/Gruntz/GruntActionInline.h		0,1,100000	7	include/Gruntz/GruntActionInline.h	1		0	a8172c0211e9	pending	
 value:c:GruntActionInline.h@S@CGrunt@F@SettleTubeMove#@redo	value	value SettleTubeMove::redo	i32	0,1	2	include/Gruntz/GruntActionInline.h	1		0	79f9964d6034	pending	
 unparsed:GruntConfigMacros.h	unparsed	include/Gruntz/GruntConfigMacros.h		1	1	include/Gruntz/GruntConfigMacros.h	1		0	2f3afc41c67b	keep	default of the ToolAA key of the attributes file: one tile each way
-value:c:GruntDirStatics.h@E	value	value E	GruntDirectionCell	1,2	2	include/Gruntz/GruntDirStatics.h	1		1	86469fbeb9e3	pending	
-value:c:GruntDirStatics.h@N	value	value N	GruntDirectionCell	0,1	2	include/Gruntz/GruntDirStatics.h	1	DIR_NORTH=1	1	e4cd8d6482f0	pending	
-value:c:GruntDirStatics.h@NE	value	value NE	GruntDirectionCell	0,2	2	include/Gruntz/GruntDirStatics.h	1	DIR_NORTHEAST=2	1	b859fd256f7f	pending	
-value:c:GruntDirStatics.h@NW	value	value NW	GruntDirectionCell	0	2	include/Gruntz/GruntDirStatics.h	1		1	55ebd1940685	pending	
-value:c:GruntDirStatics.h@None	value	value None	GruntDirectionCell	1	2	include/Gruntz/GruntDirStatics.h	1		1	d5cbf41c9f50	pending	
-value:c:GruntDirStatics.h@S	value	value S	GruntDirectionCell	1,2	2	include/Gruntz/GruntDirStatics.h	1		1	7b76c95aa846	pending	
-value:c:GruntDirStatics.h@SE	value	value SE	GruntDirectionCell	2	2	include/Gruntz/GruntDirStatics.h	1		1	8119b1fb2a38	pending	
-value:c:GruntDirStatics.h@SW	value	value SW	GruntDirectionCell	0,2	2	include/Gruntz/GruntDirStatics.h	1		1	ecc664ee5e52	pending	
-value:c:GruntDirStatics.h@W	value	value W	GruntDirectionCell	0,1	2	include/Gruntz/GruntDirStatics.h	1		1	341eecfcb90a	pending	
+value:c:GruntDirStatics.h@E	value	value E	CDirection	1,2	2	include/Gruntz/GruntDirStatics.h	1		1	86469fbeb9e3	pending	
+value:c:GruntDirStatics.h@N	value	value N	CDirection	0,1	2	include/Gruntz/GruntDirStatics.h	1	DIR_NORTH=1	1	e4cd8d6482f0	pending	
+value:c:GruntDirStatics.h@NE	value	value NE	CDirection	0,2	2	include/Gruntz/GruntDirStatics.h	1	DIR_NORTHEAST=2	1	b859fd256f7f	pending	
+value:c:GruntDirStatics.h@NW	value	value NW	CDirection	0	2	include/Gruntz/GruntDirStatics.h	1		1	55ebd1940685	pending	
+value:c:GruntDirStatics.h@None	value	value None	CDirection	1	2	include/Gruntz/GruntDirStatics.h	1		1	d5cbf41c9f50	pending	
+value:c:GruntDirStatics.h@S	value	value S	CDirection	1,2	2	include/Gruntz/GruntDirStatics.h	1		1	7b76c95aa846	pending	
+value:c:GruntDirStatics.h@SE	value	value SE	CDirection	2	2	include/Gruntz/GruntDirStatics.h	1		1	8119b1fb2a38	pending	
+value:c:GruntDirStatics.h@SW	value	value SW	CDirection	0,2	2	include/Gruntz/GruntDirStatics.h	1		1	ecc664ee5e52	pending	
+value:c:GruntDirStatics.h@W	value	value W	CDirection	0,1	2	include/Gruntz/GruntDirStatics.h	1		1	341eecfcb90a	pending	
 extent:c:@S@CGruntMgr@FI@m_reserved274	extent	extent CGruntMgr::m_reserved274	char[16]	16	1	include/Gruntz/GruntMgr.h	1		0	4862114e6e7a	count/size	16 save-streamed bytes nothing reads; the member keeps its @identity-TODO
 value:c:@g_curPlayer	value	value g_curPlayer	i32	0	2	include/Gruntz/GruntMgr.h	2		0	565f976570fd	keep	the first player slot as the start value of g_curPlayer; PLAYER_SLOT_0 would need its PlayerSlot type, see the CurPlayer.h owner
 call:c:@S@CGruntMgr@F@DeselectGrunt#I#I#I#:argument:3	call	call CGruntMgr::DeselectGrunt(i32, i32, b32):argument:3	b32	1	1	include/Gruntz/GruntMovementInline.h	1		0	e3ef990f0085	auto:proven-replacement	
@@ -1910,7 +1910,7 @@ call:c:@S@CMapMgr@F@FindPathWithEndpointOverrides#I#I#I#I#*$@S@CPtrList#I#I#I#:a
 call:c:@S@CMapMgr@F@FindPathWithEndpointOverrides#I#I#I#I#*$@S@CPtrList#I#I#I#:argument:8	call	call CMapMgr::FindPathWithEndpointOverrides(i32, i32, i32, i32, CPtrList *, b32, i32, i32):argument:8	i32	0	4	src/Gruntz/CompConAI.cpp	1		0	96d37d2a6676	keep	the empty passable mask
 call:c:@S@CRect@F@CRect#I#I#I#I#:argument:1/via:-[1]	call	call CRect::CRect(int, int, int, int):argument:1 via -[1]	int	1,2,3,4,5,7,8	10	src/Gruntz/CompConAI.cpp	5		0	ff78d34c7c86	arithmetic	half extents of a tile search box
 call:c:@S@CRect@F@CRect#I#I#I#I#:argument:2/via:-[1]	call	call CRect::CRect(int, int, int, int):argument:2 via -[1]	int	1,2,3,4,5,7,8	10	src/Gruntz/CompConAI.cpp	5		0	bfe9f2cb8b43	keep	item coordinates in the bar
-extent:c:CompConAI.cpp@s_gruntDirSpare	extent	extent s_gruntDirSpare	GruntDirectionCell[3]	3	1	src/Gruntz/CompConAI.cpp	1		0	8ecdd5de5ae4	keep	renamed from extent:c:BattlezMapConfig.cpp@s_gruntDirSpare. 0x24 unreferenced bytes modelled as three cells; @identity-TODO added
+extent:c:CompConAI.cpp@s_gruntDirSpare	extent	extent s_gruntDirSpare	CDirection[3]	3	1	src/Gruntz/CompConAI.cpp	1		0	8ecdd5de5ae4	keep	renamed from extent:c:BattlezMapConfig.cpp@s_gruntDirSpare. 0x24 unreferenced bytes modelled as three cells; @identity-TODO added
 nodest:CompConAI.cpp:RouteToLinkedSwitch(CGrunt *, i32, i32):comparison-or-bound	nodest	RouteToLinkedSwitch(CGrunt *, i32, i32): comparison-or-bound		24	2	src/Gruntz/CompConAI.cpp	1		0	1ebdd41543a9	count/size	renamed from nodest:BattlezMapConfig.cpp:RouteToLinkedSwitch(CGrunt *, i32, i32):comparison-or-bound. new key after this lane's rename (nodest:BattlezMapConfig.cpp:PathToNeares): extent of CTileTriggerLogic::m_linkKeys[24] (TileTriggerLogic.h, other lane); proposal: a named extent there
 nodest:CompConAI.cpp:RouteToNearbyEnemy(CGrunt *):comparison-or-bound	nodest	RouteToNearbyEnemy(CGrunt *): comparison-or-bound		100	1	src/Gruntz/CompConAI.cpp	1		0	7df7ad385c8c	keep	renamed from nodest:BattlezMapConfig.cpp:RouteToNearbyEnemy(CGrunt *):comparison-or-bound. milliseconds of dwell, written in decimal
 nodest:CompConAI.cpp:UpdateAllGruntz():trivial-function-literal	nodest	UpdateAllGruntz(): trivial-function-literal		0	1	src/Gruntz/CompConAI.cpp	1		0	3df670f0a353	keep	renamed from nodest:BattlezMapConfig.cpp:UpdateAllGruntz():trivial-function-literal. renamed from UpdateUnits(): trivial-function-literal. a counter starts at zero
@@ -2167,10 +2167,10 @@ return:c:@F@DemoSign#*$@S@CDynamic#	return	return DemoSign(CDynamic *)	i32	1	1	s
 value:c:@S@CDemo@FI@m_demoCountdownMs	value	value CDemo::m_demoCountdownMs	u32	0,1200000	2	src/Gruntz/Demo.cpp	1		0	dca7f09ac7bc	keep	20 minutes in ms
 value:c:Demo.cpp@F@DemoMover#*$@S@CDynamic#@i	value	value DemoMover::i	i32	0	1	src/Gruntz/Demo.cpp	1		0	7ae324710325	auto:loop-counter	
 value:c:Demo.cpp@S@CDemo@F@OnUpdate#@i	value	value OnUpdate::i	i32	0	1	src/Gruntz/Demo.cpp	1		0	075395f6da11	auto:loop-counter	
-initializer:c:@g_directionClockwiseTable	initializer	initializer g_directionClockwiseTable	CDirection[9]	0,1,2	18	src/Gruntz/Direction.cpp	1	DIR_CENTER=0;DIR_NORTH=1;DIR_NORTHEAST=2	9	d9ebe55ea981	keep	row and column of the cell; the third value is the DIR_ enumerator
-initializer:c:@g_directionCounterclockwiseTable	initializer	initializer g_directionCounterclockwiseTable	CDirection[9]	0,1,2	18	src/Gruntz/Direction.cpp	1	DIR_CENTER=0;DIR_NORTH=1;DIR_NORTHEAST=2	9	530765addb0f	keep	row and column of the cell; the third value is the DIR_ enumerator
-operand(>):c:Direction.cpp@S@GruntDirectionCell@F@RotateClockwise#I#@steps	operand(>)	operand(>) RotateClockwise::steps	i32	0	1	src/Gruntz/Direction.cpp	1		0	9bb9d83ca33a	auto:sign-test	
-operand(>):c:Direction.cpp@S@GruntDirectionCell@F@RotateCounterclockwise#I#@steps	operand(>)	operand(>) RotateCounterclockwise::steps	i32	0	1	src/Gruntz/Direction.cpp	1		0	7a4a3a9fc402	auto:sign-test	
+initializer:c:@g_directionClockwiseTable	initializer	initializer g_directionClockwiseTable	DirectionCell[9]	0,1,2	18	src/Gruntz/Direction.cpp	1	DIR_CENTER=0;DIR_NORTH=1;DIR_NORTHEAST=2	9	d9ebe55ea981	keep	row and column of the cell; the third value is the DIR_ enumerator
+initializer:c:@g_directionCounterclockwiseTable	initializer	initializer g_directionCounterclockwiseTable	DirectionCell[9]	0,1,2	18	src/Gruntz/Direction.cpp	1	DIR_CENTER=0;DIR_NORTH=1;DIR_NORTHEAST=2	9	530765addb0f	keep	row and column of the cell; the third value is the DIR_ enumerator
+operand(>):c:Direction.cpp@S@CDirection@F@RotateClockwise#I#@steps	operand(>)	operand(>) RotateClockwise::steps	i32	0	1	src/Gruntz/Direction.cpp	1		0	f2d898635d3a	auto:sign-test	
+operand(>):c:Direction.cpp@S@CDirection@F@RotateCounterclockwise#I#@steps	operand(>)	operand(>) RotateCounterclockwise::steps	i32	0	1	src/Gruntz/Direction.cpp	1		0	0366cdfac392	auto:sign-test	
 call:c:@F@GetDlgItemTextA:argument:4/via:-[1]	call	call GetDlgItemTextA(HWND, int, LPSTR, int):argument:4 via -[1]	int	1	1	src/Gruntz/Edit_Attribs.cpp	1		0	fc99ca928a14	auto:sizeof-arithmetic	
 call:c:@S@istream@F@read#*C#I#:argument:2/via:-[1]	call	call istream::read(char *, int):argument:2 via -[1]	int	1	1	src/Gruntz/Edit_Attribs.cpp	1		0	4e69e7e8822a	auto:sizeof-arithmetic	
 extent:c:@g_attribsText	extent	extent g_attribsText	char[65536]	65536	1	src/Gruntz/Edit_Attribs.cpp	1		0	ddb7bf5537c2	count/size	64 KB text buffer
@@ -2275,7 +2275,7 @@ call:c:@S@CDynamic@F@SetSmarts#I#:argument:1	call	call CDynamic::SetSmarts(i32):
 call:c:@S@CDynamicMgr@F@CreateSprite#I#I#I#I#*1C#I#:argument:1	call	call CDynamicMgr::CreateSprite(i32, i32, i32, i32, const char *, i32):argument:1	i32	0,1	29	src/Gruntz/Grunt.cpp	13		0	22c448783c9f	keep	object id 0: no id of its own
 call:c:@S@CDynamicMgr@F@CreateSprite#I#I#I#I#*1C#I#:argument:3/via:-[1]	call	call CDynamicMgr::CreateSprite(i32, i32, i32, i32, const char *, i32):argument:3 via -[1]	i32	25,32,38	5	src/Gruntz/Grunt.cpp	1		0	06194a9b3729	arithmetic	pixels above the grunt at which its bars stand
 call:c:@S@CGrunt@F@CreatePowerupSprite#I#:argument:1	call	call CGrunt::CreatePowerupSprite(i32):argument:1	i32	1,2,3	3	src/Gruntz/Grunt.cpp	1		0	ce6fa2aea7c1	keep	which powerup sprite: 1 Roidz, 2 Super Speed, 3 Reactive Armor; CGruntPowerupSprite owns the domain
-call:c:@S@CGrunt@F@SetFacing#I#$@S@GruntDirectionCell#:argument:1	call	call CGrunt::SetFacing(i32, GruntDirectionCell):argument:1	i32	1000	19	src/Gruntz/Grunt.cpp	1		0	fee7e4da321c	keep	SetFacing never reads its first parameter; every caller passes 1000
+call:c:@S@CGrunt@F@SetFacing#I#$@S@CDirection#:argument:1	call	call CGrunt::SetFacing(i32, CDirection):argument:1	i32	1000	19	src/Gruntz/Grunt.cpp	1		0	8d64d7e4c8e9	keep	renamed from call CGrunt::SetFacing(i32, GruntDirectionCell):argument:1. SetFacing never reads its first parameter; every caller passes 1000
 call:c:@S@CGruntMgr@F@ApplyGruntAreaEffect#I#I#I#$@E@GruntAreaEffectKind#I#:argument:5/via:UNARY_OPERATOR	call	call CGruntMgr::ApplyGruntAreaEffect(i32, i32, i32, GruntAreaEffectKind, i32):argument:5 via UNARY_OPERATOR	i32	-1	6	src/Gruntz/Grunt.cpp	3		0	4e5ab7bbf7fe	keep	no single player: every grunt in the radius
 call:c:@S@CMapMgr@F@CellTypeAt#I#I#1:argument:1/via:+[1]	call	call CMapMgr::CellTypeAt(i32, i32):argument:1 via +[1]	i32	1	1	src/Gruntz/Grunt.cpp	1		0	5ed30fd3132f	arithmetic	the neighbouring cell
 call:c:@S@CMapMgr@F@CellTypeAt#I#I#1:argument:1/via:-[1]	call	call CMapMgr::CellTypeAt(i32, i32):argument:1 via -[1]	i32	1	1	src/Gruntz/Grunt.cpp	1		0	f08ad5163bf9	arithmetic	the neighbouring cell

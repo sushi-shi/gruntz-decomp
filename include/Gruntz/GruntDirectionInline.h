@@ -4,7 +4,7 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 
-inline GruntDirectionCell MovementDirection(const Coord& from, const Coord& to) {
+inline CDirection MovementDirection(const Coord& from, const Coord& to) {
     if (to.m_x > from.m_x) {
         if (to.m_y > from.m_y) {
             return SE;

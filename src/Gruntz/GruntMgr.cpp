@@ -1633,7 +1633,7 @@ done:
 
 // @early-stop
 RVA(0x0006f2f0, 0x5248)
-GruntDirectionCell __stdcall FindDetourStep(
+CDirection __stdcall FindDetourStep(
     CGrunt* grunt,
     i32 goalX,
     i32 goalY,

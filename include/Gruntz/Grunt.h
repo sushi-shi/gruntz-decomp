@@ -449,7 +449,7 @@ public:
 
     b32 PathScan();
 
-    GruntDirectionCell* GetDirectionTo(CGrunt* other, bool preferDiagonal);
+    CDirection* GetDirectionTo(CGrunt* other, bool preferDiagonal);
 
     b32 IntersectsTileObjectAxes();
 
@@ -606,7 +606,7 @@ public:
         return m_deathAnimStarted;
     }
 
-    CGruntDirectionData* DirectionData(GruntDirectionCell direction) {
+    CGruntDirectionData* DirectionData(CDirection direction) {
         return &m_directionData[3 * direction.m_row + direction.m_column];
     }
     CGruntDirectionData* FacingData() {
@@ -675,7 +675,7 @@ public:
     i32 m_reserved430;
     i32 m_startingItemId;
     i32 m_recordedFrameTick;
-    GruntDirectionCell m_facing;
+    CDirection m_facing;
     CString m_frameSetName;
     CString m_deathFrameSetName;
     i32 m_arrivalAction;
@@ -786,7 +786,7 @@ public:
     i32 Attack2();
 
     void FaceTowardPixel(i32 x, i32 y);
-    void SetFacing(i32 unused, GruntDirectionCell facing);
+    void SetFacing(i32 unused, CDirection facing);
     void PlaySelectionVoice(b32 isOwnedByLocalPlayer);
     b32 UpdatePostGuard();
     i32 UsingBomb();
@@ -919,9 +919,6 @@ public:
     );
     b32 UpdateDefender();
 };
-
-bool SameGruntDirection(const GruntDirectionCell* a, const GruntDirectionCell* b);
-bool DifferentGruntDirection(const GruntDirectionCell* a, const GruntDirectionCell* b);
 
 #define STOP_GRUNT_LOOP_SOUNDS                                                                     \
     StopVehicleLoopSound();                                                                        \

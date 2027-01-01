@@ -24,18 +24,16 @@ class CDynamic;
 GZ_ENUM_FORWARD(SerialMode);
 GZ_ENUM_FORWARD(LogicTypeId);
 
-class CDirection {
-public:
-    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
-
+struct DirectionCell {
     i32 m_row;
     i32 m_column;
     GruntDirection m_direction;
 };
 
-struct GruntDirectionCell : public CDirection {
-    GruntDirectionCell() {}
-    GruntDirectionCell(i32 row_, i32 column_, GruntDirection direction_) {
+class CDirection : public DirectionCell {
+public:
+    CDirection() {}
+    CDirection(i32 row_, i32 column_, GruntDirection direction_) {
         m_row = row_;
         m_column = column_;
         m_direction = direction_;
@@ -43,6 +41,10 @@ struct GruntDirectionCell : public CDirection {
 
     void RotateClockwise(i32 steps);
     void RotateCounterclockwise(i32 steps);
+    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
 };
+
+bool operator==(const CDirection& a, const CDirection& b);
+bool operator!=(const CDirection& a, const CDirection& b);
 
 #endif // GRUNTZ_GRUNTZ_GRUNTDIRECTION_H

@@ -2704,8 +2704,8 @@ method:CDroppedObjectShadow::Idle	method	CDroppedObjectShadow::Idle	include/Grun
 method:CDroppedObjectShadow::ProcessState	method	CDroppedObjectShadow::ProcessState	include/Gruntz/DroppedObjectShadow.h	0	ours			fits	fc756c882bb3	proven	jump table: 52 of 52 logics (was FireActivation)
 file:EditTextDlg.h	file	EditTextDlg.h	include/Gruntz/EditTextDlg.h	2	ours				20be1f3d0a00	keep	declares the two text-edit dialog procedures and their control
 enumerator:IDC_EDIT_TEXT	enumerator	IDC_EDIT_TEXT	include/Gruntz/EditTextDlg.h	4	ours				416b29a8c012	keep	the edit control of both dialogs; MFC prefix of a control id
-function:Edit_AttribsDlg	function	Edit_AttribsDlg	include/Gruntz/EditTextDlg.h	0	ours			fits	dd3b9cc625a3	pending	renamed from function:Edit_AttribsDlg@DirCellMethods.cpp. reopened (was keep; changed: owner) renamed from EditAttribsDlgProc. inferred from the EDIT_ATTRIBS template and the file it edits
-function:Edit_RectsDlg	function	Edit_RectsDlg	include/Gruntz/EditTextDlg.h	0	ours			fits	dd3b9cc625a3	pending	renamed from function:Edit_RectsDlg@DirCellMethods.cpp. reopened (was keep; changed: owner) renamed from EditRectsDlgProc. inferred from the EDIT_RECTS template and the file it edits
+function:Edit_AttribsDlg	function	Edit_AttribsDlg	include/Gruntz/EditTextDlg.h	0	ours			fits	dd3b9cc625a3	keep	renamed from EditAttribsDlgProc. inferred from the EDIT_ATTRIBS template and the file it edits
+function:Edit_RectsDlg	function	Edit_RectsDlg	include/Gruntz/EditTextDlg.h	0	ours			fits	dd3b9cc625a3	keep	renamed from EditRectsDlgProc. inferred from the EDIT_RECTS template and the file it edits
 file:EnemyAiType.h	file	EnemyAiType.h	include/Gruntz/EnemyAiType.h	26	ours				6e10ab9ec23e	pending	
 enum:EnemyAiType	enum	EnemyAiType	include/Gruntz/EnemyAiType.h	6	ours				0ed81e94c4a7	pending	
 enumerator:EnemyAiType::AI_BATTLEZ_PATH	enumerator	EnemyAiType::AI_BATTLEZ_PATH	include/Gruntz/EnemyAiType.h	17	ours				b22281201681	pending	
@@ -3418,8 +3418,6 @@ field:CGruntDirectionData::m_names	field	CGruntDirectionData::m_names	include/Gr
 field:CGruntDirectionData::m_rects	field	CGruntDirectionData::m_rects	include/Gruntz/Grunt.h	12	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:GruntOrder::m_arguments	field	GruntOrder::m_arguments	include/Gruntz/Grunt.h	0	ours				ec113c272ff9	pending	
 field:GruntOrder::m_type	field	GruntOrder::m_type	include/Gruntz/Grunt.h	1	ours				ec113c272ff9	pending	
-function:DifferentGruntDirection	function	DifferentGruntDirection	include/Gruntz/Grunt.h	0	ours			out	e4b760430d1d	keep	says what it returns
-function:SameGruntDirection	function	SameGruntDirection	include/Gruntz/Grunt.h	1	ours			out	e4b760430d1d	keep	says what it returns
 global:CGrunt::m_stateMap	global	CGrunt::m_stateMap	include/Gruntz/Grunt.h	1	ours				0e195ba36ef3	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGrunt>::s_table)
 macro:STOP_GRUNT_LOOP_SOUNDS	macro	STOP_GRUNT_LOOP_SOUNDS	include/Gruntz/Grunt.h	3	ours				ce2b6e190c89	keep	three sites; DestroyAnims is the same two calls
 method:CGrunt::AddHeadCoord	method	CGrunt::AddHeadCoord	include/Gruntz/Grunt.h	3	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
@@ -3758,7 +3756,7 @@ global:SE	global	SE	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	pro
 global:SW	global	SW	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirSouthWest)
 global:W	global	W	include/Gruntz/GruntDirStatics.h	27	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirWest)
 file:GruntDirection.h	file	GruntDirection.h	include/Gruntz/GruntDirection.h	107	ours				54009db10ece	pending	
-class:CDirection	class	CDirection	include/Gruntz/GruntDirection.h	6	ours			not judged: no destructor or default constructor has a jump	d538dbba8d9a	keep	inferred: jump table, one Archive slot (likely)
+class:CDirection	class	CDirection	include/Gruntz/GruntDirection.h	34	ours			not judged: no destructor or default constructor has a jump	d538dbba8d9a	proven	jump table: operator== and operator!= on two references to it are free functions in the plain spelling (0.07% and 0.12%, the first of the list for both), and its Archive fits
 enum:GruntDirection	enum	GruntDirection	include/Gruntz/GruntDirection.h	9	ours				487816b7826d	pending	
 enumerator:GruntDirection::DIR_CENTER	enumerator	GruntDirection::DIR_CENTER	include/Gruntz/GruntDirection.h	3	ours				30fbaec5686e	pending	
 enumerator:GruntDirection::DIR_COUNT	enumerator	GruntDirection::DIR_COUNT	include/Gruntz/GruntDirection.h	2	ours				30fbaec5686e	pending	
@@ -3771,13 +3769,13 @@ enumerator:GruntDirection::DIR_SOUTH	enumerator	GruntDirection::DIR_SOUTH	includ
 enumerator:GruntDirection::DIR_SOUTHEAST	enumerator	GruntDirection::DIR_SOUTHEAST	include/Gruntz/GruntDirection.h	15	ours				30fbaec5686e	pending	
 enumerator:GruntDirection::DIR_SOUTHWEST	enumerator	GruntDirection::DIR_SOUTHWEST	include/Gruntz/GruntDirection.h	15	ours				30fbaec5686e	pending	
 enumerator:GruntDirection::DIR_WEST	enumerator	GruntDirection::DIR_WEST	include/Gruntz/GruntDirection.h	15	ours				30fbaec5686e	pending	
-field:CDirection::m_column	field	CDirection::m_column	include/Gruntz/GruntDirection.h	15	ours				59dbc1cb565f	pending	
-field:CDirection::m_direction	field	CDirection::m_direction	include/Gruntz/GruntDirection.h	21	ours				59dbc1cb565f	pending	
-field:CDirection::m_row	field	CDirection::m_row	include/Gruntz/GruntDirection.h	15	ours				59dbc1cb565f	pending	
+field:DirectionCell::m_column	field	DirectionCell::m_column	include/Gruntz/GruntDirection.h	15	ours				59dbc1cb565f	pending	
+field:DirectionCell::m_direction	field	DirectionCell::m_direction	include/Gruntz/GruntDirection.h	21	ours				59dbc1cb565f	pending	
+field:DirectionCell::m_row	field	DirectionCell::m_row	include/Gruntz/GruntDirection.h	15	ours				59dbc1cb565f	pending	
 method:CDirection::Archive	method	CDirection::Archive	include/Gruntz/GruntDirection.h	1	ours			fits	c92695e92f3e	proven	jump table: the family Archive, fits its slot (was Serialize)
-method:GruntDirectionCell::RotateClockwise	method	GruntDirectionCell::RotateClockwise	include/Gruntz/GruntDirection.h	0	ours			out	c92695e92f3e	pending	
-method:GruntDirectionCell::RotateCounterclockwise	method	GruntDirectionCell::RotateCounterclockwise	include/Gruntz/GruntDirection.h	0	ours			out	c92695e92f3e	pending	
-struct:GruntDirectionCell	struct	GruntDirectionCell	include/Gruntz/GruntDirection.h	33	ours			not judged: no destructor or default constructor has a jump	c1553125a286	pending	
+method:CDirection::RotateClockwise	method	CDirection::RotateClockwise	include/Gruntz/GruntDirection.h	0	ours			out	c92695e92f3e	pending	
+method:CDirection::RotateCounterclockwise	method	CDirection::RotateCounterclockwise	include/Gruntz/GruntDirection.h	0	ours			out	c92695e92f3e	pending	
+struct:DirectionCell	struct	DirectionCell	include/Gruntz/GruntDirection.h	5	ours			not judged: no destructor or default constructor has a jump	c1553125a286	keep	the rows of the two rotation tables, which retail holds as initialized data: a class with constructors would fill them at start-up
 file:GruntDirectionInline.h	file	GruntDirectionInline.h	include/Gruntz/GruntDirectionInline.h	1	ours				e3819183593e	keep	named for what it declares
 function:MovementDirection	function	MovementDirection	include/Gruntz/GruntDirectionInline.h	2	ours			not judged: no retail address	0b9e0d58a807	keep	says what it returns
 file:GruntEntranceArrival.h	file	GruntEntranceArrival.h	include/Gruntz/GruntEntranceArrival.h	2	ours				dbf4b645f270	pending	
@@ -11447,7 +11445,7 @@ file:DDRAWMGR.cpp	file	DDRAWMGR.cpp	src/DDrawMgr/DDRAWMGR.cpp	1	string	DDRAWMGR.
 global:g_directDraw@DDRAWMGR.cpp	global	g_directDraw	src/DDrawMgr/DDRAWMGR.cpp	3	ours				09ba79abda1d	keep	read with every reader and writer in the lane; the name fits
 global:g_driverGuid@DDRAWMGR.cpp	global	g_driverGuid	src/DDrawMgr/DDRAWMGR.cpp	3	ours				09ba79abda1d	keep	the GUID of the driver whose callback made the DirectDraw object; Init passes it to CreateDevice, CreateDirectDrawVia sets it
 global:g_modeArray@DDRAWMGR.cpp	global	g_modeArray	src/DDrawMgr/DDRAWMGR.cpp	5	ours				09ba79abda1d	keep	read with every reader and writer in the lane; the name fits
-global:g_restoreHandler@DDRAWMGR.cpp	global	g_restoreHandler	src/DDrawMgr/DDRAWMGR.cpp	3	ours				09ba79abda1d	pending	renamed from global:g_restoreHandler. reopened (was keep; changed: owner) the log line calls it restore handler
+global:g_restoreHandler@DDRAWMGR.cpp	global	g_restoreHandler	src/DDrawMgr/DDRAWMGR.cpp	3	ours				09ba79abda1d	keep	the log line calls it restore handler
 macro:DDRAWMGR_FILE@DDRAWMGR.cpp	macro	DDRAWMGR_FILE	src/DDrawMgr/DDRAWMGR.cpp	9	ours				aef888d4765c	keep	the __FILE__ text of the retail error reports
 file:DDSurfaceKinds.cpp	file	DDSurfaceKinds.cpp	src/DDrawMgr/DDSurfaceKinds.cpp	1	ours				5ecf52d370ee	keep	names what the unit holds; no string quotes a file name
 file:DDrawMgrReportError.cpp	file	DDrawMgrReportError.cpp	src/DDrawMgr/DDrawMgrReportError.cpp	1	ours				82cc729569aa	keep	names what the unit holds; no string quotes a file name
@@ -11601,10 +11599,10 @@ global:s_warpStonePos@BootyState.cpp	global	s_warpStonePos	src/Gruntz/BootyState
 macro:STAT@BootyState.cpp	macro	STAT	src/Gruntz/BootyState.cpp	18	ours				a521cff3afc9	keep	the value of the current area or of the level
 file:ChatBox.cpp	file	ChatBox.cpp	src/Gruntz/ChatBox.cpp	1	ours				e0912b0b27e7	keep	renamed from ChatBoxOwner.cpp. done: ChatBox.cpp, holds CGruntzChatBox
 file:ChatMgr.cpp	file	ChatMgr.cpp	src/Gruntz/ChatMgr.cpp	1	ours				8e9d425b9988	keep	renamed from FontConfig.cpp. done: ChatMgr.cpp, after the class and its place between ChatBox.cpp and CheatMgr.cpp
-global:g_caretBlinkOn@ChatMgr.cpp	global	g_caretBlinkOn	src/Gruntz/ChatMgr.cpp	3	ours				6ea5b1a3d929	pending	renamed from global:g_caretBlinkOn@FontConfig.cpp. renamed from global:g_caretBlinkOn. reopened (was keep; changed: owner) says what it holds; the header extern is gone, only this file uses it
-global:g_caretBlinkRemainingMs@ChatMgr.cpp	global	g_caretBlinkRemainingMs	src/Gruntz/ChatMgr.cpp	3	ours				6ea5b1a3d929	pending	renamed from global:g_caretBlinkRemainingMs@FontConfig.cpp. renamed from global:g_caretBlinkRemainingMs. reopened (was keep; changed: owner) says what it holds; the header extern is gone, only this file uses it
-global:g_inputCaretOffsetX@ChatMgr.cpp	global	g_inputCaretOffsetX	src/Gruntz/ChatMgr.cpp	4	ours				6ea5b1a3d929	pending	renamed from global:g_inputCaretOffsetX@FontConfig.cpp. renamed from global:g_inputCaretOffsetX. reopened (was keep; changed: owner) says what it holds; the header extern is gone, only this file uses it
-global:g_inputTextDrawFormat@ChatMgr.cpp	global	g_inputTextDrawFormat	src/Gruntz/ChatMgr.cpp	1	ours				6ea5b1a3d929	pending	renamed from global:g_inputTextDrawFormat@FontConfig.cpp. renamed from global:g_inputTextDrawFormat. reopened (was keep; changed: owner) says what it holds; the header extern is gone, only this file uses it
+global:g_caretBlinkOn@ChatMgr.cpp	global	g_caretBlinkOn	src/Gruntz/ChatMgr.cpp	3	ours				6ea5b1a3d929	keep	says what it holds; the header extern is gone, only this file uses it
+global:g_caretBlinkRemainingMs@ChatMgr.cpp	global	g_caretBlinkRemainingMs	src/Gruntz/ChatMgr.cpp	3	ours				6ea5b1a3d929	keep	says what it holds; the header extern is gone, only this file uses it
+global:g_inputCaretOffsetX@ChatMgr.cpp	global	g_inputCaretOffsetX	src/Gruntz/ChatMgr.cpp	4	ours				6ea5b1a3d929	keep	says what it holds; the header extern is gone, only this file uses it
+global:g_inputTextDrawFormat@ChatMgr.cpp	global	g_inputTextDrawFormat	src/Gruntz/ChatMgr.cpp	1	ours				6ea5b1a3d929	keep	says what it holds; the header extern is gone, only this file uses it
 global:s_caretBlinkMs@ChatMgr.cpp	global	s_caretBlinkMs	src/Gruntz/ChatMgr.cpp	1	ours				6ea5b1a3d929	pending	
 global:s_maxInputLength@ChatMgr.cpp	global	s_maxInputLength	src/Gruntz/ChatMgr.cpp	1	ours				6ea5b1a3d929	pending	
 file:CheatMgr.cpp	file	CheatMgr.cpp	src/Gruntz/CheatMgr.cpp	1	ours				8bbc9e0ef1eb	keep	our name, after its class
@@ -11648,16 +11646,16 @@ global:g_hwndSoundVolume@Config_Audio.cpp	global	g_hwndSoundVolume	src/Gruntz/Co
 global:g_hwndVoice@Config_Audio.cpp	global	g_hwndVoice	src/Gruntz/Config_Audio.cpp	5	ours				f51254a123e5	keep	renamed from global:g_hwndVoice@VideoConfig.cpp. renamed from g_optHwndVoice. done: control 1141, group box Voicez
 global:g_hwndVoiceVolume@Config_Audio.cpp	global	g_hwndVoiceVolume	src/Gruntz/Config_Audio.cpp	3	ours				f51254a123e5	keep	renamed from global:g_hwndVoiceVolume@VideoConfig.cpp. renamed from g_optHwndVoiceVolume. done: control 1142
 global:g_resolution@Config_Audio.cpp	global	g_resolution	src/Gruntz/Config_Audio.cpp	8	ours				f51254a123e5	keep	renamed from global:g_resolution@VideoConfig.cpp. renamed from g_videoResolutionMode. done: the Resolution the dialog chose; GetResolution and the slider speak of the resolution
-global:s_bOrgEasy@Config_Audio.cpp	global	s_bOrgEasy	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	pending	renamed from global:s_bOrgEasy@VideoConfig.cpp. renamed from global:s_bOrgEasy. reopened (was proven; changed: owner) bss order: nine statics with the stem Org in order (was g_savedEasyMode)
-global:s_bOrgMusic@Config_Audio.cpp	global	s_bOrgMusic	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	pending	renamed from global:s_bOrgMusic@VideoConfig.cpp. renamed from global:s_bOrgMusic. reopened (was proven; changed: owner) bss order: nine statics with the stem Org in order (was g_savedMusicEnabled)
-global:s_bOrgSound@Config_Audio.cpp	global	s_bOrgSound	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	pending	renamed from global:s_bOrgSound@VideoConfig.cpp. renamed from global:s_bOrgSound. reopened (was proven; changed: owner) bss order: nine statics with the stem Org in order (was g_savedSoundEnabled)
-global:s_bOrgVoice@Config_Audio.cpp	global	s_bOrgVoice	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	pending	renamed from global:s_bOrgVoice@VideoConfig.cpp. renamed from global:s_bOrgVoice. reopened (was proven; changed: owner) bss order: nine statics with the stem Org in order (was g_savedVoiceEnabled)
+global:s_bOrgEasy@Config_Audio.cpp	global	s_bOrgEasy	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	proven	bss order: nine statics with the stem Org in order (was g_savedEasyMode)
+global:s_bOrgMusic@Config_Audio.cpp	global	s_bOrgMusic	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	proven	bss order: nine statics with the stem Org in order (was g_savedMusicEnabled)
+global:s_bOrgSound@Config_Audio.cpp	global	s_bOrgSound	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	proven	bss order: nine statics with the stem Org in order (was g_savedSoundEnabled)
+global:s_bOrgVoice@Config_Audio.cpp	global	s_bOrgVoice	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	proven	bss order: nine statics with the stem Org in order (was g_savedVoiceEnabled)
 global:s_nOrgMidiPlaying@Config_Audio.cpp	global	s_nOrgMidiPlaying	src/Gruntz/Config_Audio.cpp	1	ours				f51254a123e5	keep	renamed from global:s_nOrgMidiPlaying@VideoConfig.cpp. renamed from g_unusedMusicEnabledSnapshot. done: inferred. The stem Org of its nine neighbours and the .bss order (bucket 0x5d in 0x57 to 0x69); nothing reads it
-global:s_nOrgMusicVolume@Config_Audio.cpp	global	s_nOrgMusicVolume	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	pending	renamed from global:s_nOrgMusicVolume@VideoConfig.cpp. renamed from global:s_nOrgMusicVolume. reopened (was proven; changed: owner) bss order: nine statics with the stem Org in order (was g_savedMidiVolume)
-global:s_nOrgRes@Config_Audio.cpp	global	s_nOrgRes	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	pending	renamed from global:s_nOrgRes@VideoConfig.cpp. renamed from global:s_nOrgRes. reopened (was proven; changed: owner) bss order: nine statics with the stem Org in order (was g_savedResolutionMode)
-global:s_nOrgScrollSpeed@Config_Audio.cpp	global	s_nOrgScrollSpeed	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	pending	renamed from global:s_nOrgScrollSpeed@VideoConfig.cpp. renamed from global:s_nOrgScrollSpeed. reopened (was proven; changed: owner) bss order: nine statics with the stem Org in order (was g_savedScrollSpeed)
-global:s_nOrgSoundVolume@Config_Audio.cpp	global	s_nOrgSoundVolume	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	pending	renamed from global:s_nOrgSoundVolume@VideoConfig.cpp. renamed from global:s_nOrgSoundVolume. reopened (was proven; changed: owner) bss order: nine statics with the stem Org in order (was g_savedSoundVolume)
-global:s_nOrgVoiceVolume@Config_Audio.cpp	global	s_nOrgVoiceVolume	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	pending	renamed from global:s_nOrgVoiceVolume@VideoConfig.cpp. renamed from global:s_nOrgVoiceVolume. reopened (was proven; changed: owner) bss order: nine statics with the stem Org in order (was g_savedVoiceVolume)
+global:s_nOrgMusicVolume@Config_Audio.cpp	global	s_nOrgMusicVolume	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	proven	bss order: nine statics with the stem Org in order (was g_savedMidiVolume)
+global:s_nOrgRes@Config_Audio.cpp	global	s_nOrgRes	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	proven	bss order: nine statics with the stem Org in order (was g_savedResolutionMode)
+global:s_nOrgScrollSpeed@Config_Audio.cpp	global	s_nOrgScrollSpeed	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	proven	bss order: nine statics with the stem Org in order (was g_savedScrollSpeed)
+global:s_nOrgSoundVolume@Config_Audio.cpp	global	s_nOrgSoundVolume	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	proven	bss order: nine statics with the stem Org in order (was g_savedSoundVolume)
+global:s_nOrgVoiceVolume@Config_Audio.cpp	global	s_nOrgVoiceVolume	src/Gruntz/Config_Audio.cpp	2	ours				f51254a123e5	proven	bss order: nine statics with the stem Org in order (was g_savedVoiceVolume)
 global:s_scrollPage@Config_Audio.cpp	global	s_scrollPage	src/Gruntz/Config_Audio.cpp	3	ours				f51254a123e5	pending	
 typedef:ConfigAudioDlgId@Config_Audio.cpp	typedef	ConfigAudioDlgId	src/Gruntz/Config_Audio.cpp	0	ours				e71cc278185e	keep	the control ids of Config_AudioDlg
 file:Config_Display.cpp	file	Config_Display.cpp	src/Gruntz/Config_Display.cpp	1	ours				7a210b39dac5	keep	renamed from VideoOptions.cpp. done: Config_Display.cpp, after its dialog; in front of ConMgr.cpp in the link order
@@ -11685,11 +11683,11 @@ file:Direction.cpp	file	Direction.cpp	src/Gruntz/Direction.cpp	1	ours				c907c01
 global:g_directionClockwiseTable@Direction.cpp	global	g_directionClockwiseTable	src/Gruntz/Direction.cpp	1	ours				62a0dacfae22	keep	renamed from global:g_directionClockwiseTable@DirCellMethods.cpp. ours; says what the table maps to
 global:g_directionCounterclockwiseTable@Direction.cpp	global	g_directionCounterclockwiseTable	src/Gruntz/Direction.cpp	1	ours				62a0dacfae22	keep	renamed from global:g_directionCounterclockwiseTable@DirCellMethods.cpp. ours; says what the table maps to
 file:Edit_Attribs.cpp	file	Edit_Attribs.cpp	src/Gruntz/Edit_Attribs.cpp	1	ours				0cd9513d89ba	keep	holds the EDIT_ATTRIBS dialog; its own .bss block in retail; inferred
-global:g_attribsLength@Edit_Attribs.cpp	global	g_attribsLength	src/Gruntz/Edit_Attribs.cpp	4	ours				d56e0d46aef1	pending	renamed from global:g_attribsLength@DirCellMethods.cpp. reopened (was keep; changed: owner) inferred, see its globals row
-global:g_attribsText@Edit_Attribs.cpp	global	g_attribsText	src/Gruntz/Edit_Attribs.cpp	8	ours				d56e0d46aef1	pending	renamed from global:g_attribsText@DirCellMethods.cpp. reopened (was keep; changed: owner) inferred, see its globals row
+global:g_attribsLength@Edit_Attribs.cpp	global	g_attribsLength	src/Gruntz/Edit_Attribs.cpp	4	ours				d56e0d46aef1	keep	inferred, see its globals row
+global:g_attribsText@Edit_Attribs.cpp	global	g_attribsText	src/Gruntz/Edit_Attribs.cpp	8	ours				d56e0d46aef1	keep	inferred, see its globals row
 file:Edit_Rects.cpp	file	Edit_Rects.cpp	src/Gruntz/Edit_Rects.cpp	1	ours				3e4362ccbc18	keep	holds the EDIT_RECTS dialog; its own .bss block in retail; inferred
-global:g_dwRectsLength@Edit_Rects.cpp	global	g_dwRectsLength	src/Gruntz/Edit_Rects.cpp	4	ours				fff333a4dc6d	pending	renamed from global:g_dwRectsLength@DirCellMethods.cpp. reopened (was keep; changed: owner) inferred, see its globals row
-global:g_dwRectsText@Edit_Rects.cpp	global	g_dwRectsText	src/Gruntz/Edit_Rects.cpp	8	ours				fff333a4dc6d	pending	renamed from global:g_dwRectsText@DirCellMethods.cpp. reopened (was keep; changed: owner) inferred, see its globals row
+global:g_dwRectsLength@Edit_Rects.cpp	global	g_dwRectsLength	src/Gruntz/Edit_Rects.cpp	4	ours				fff333a4dc6d	keep	inferred, see its globals row
+global:g_dwRectsText@Edit_Rects.cpp	global	g_dwRectsText	src/Gruntz/Edit_Rects.cpp	8	ours				fff333a4dc6d	keep	inferred, see its globals row
 file:EffectLogic.cpp	file	EffectLogic.cpp	src/Gruntz/EffectLogic.cpp	1	ours				8eff565dd0aa	keep	the unit of Particlez and Explosion; its original file name is not in the executable
 file:FortressLogic.cpp	file	FortressLogic.cpp	src/Gruntz/FortressLogic.cpp	1	ours				b0906206227c	keep	one retail object of several logics; its own name is unknown
 macro:PLAY_WARLORD_VOICE@FortressLogic.cpp	macro	PLAY_WARLORD_VOICE	src/Gruntz/FortressLogic.cpp	3	ours				953d42926d9f	keep	three users; the death state written through it scores 98.16, so its copy stays written out
@@ -11749,21 +11747,21 @@ enumerator:GRUNTZ_PERIODIC_TIMER_MS@GruntzMgr.cpp	enumerator	GRUNTZ_PERIODIC_TIM
 enumerator:IDS_CHEATED_CANNOT_SAVE@GruntzMgr.cpp	enumerator	IDS_CHEATED_CANNOT_SAVE	src/Gruntz/GruntzMgr.cpp	2	ours				25d0943ae28f	pending	
 function:BeginLog@GruntzMgr.cpp	function	BeginLog	src/Gruntz/GruntzMgr.cpp	0	ours			fits	2350ac5310cd	proven	jump table, with EndLog (0.84% and 0.12%)
 function:EndLog@GruntzMgr.cpp	function	EndLog	src/Gruntz/GruntzMgr.cpp	0	ours			fits	2350ac5310cd	proven	jump table, with BeginLog
-global:g_debugGruntMoveBottom@GruntzMgr.cpp	global	g_debugGruntMoveBottom	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_debugGruntMoveBottom. reopened (was rename:g_rcGMove; changed: owner) proposal: one RECT, see the proposals
-global:g_debugGruntMoveLeft@GruntzMgr.cpp	global	g_debugGruntMoveLeft	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_debugGruntMoveLeft. reopened (was rename:g_rcGMove; changed: owner) proposal: one RECT, see the proposals
-global:g_debugGruntMoveRight@GruntzMgr.cpp	global	g_debugGruntMoveRight	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_debugGruntMoveRight. reopened (was rename:g_rcGMove; changed: owner) proposal: one RECT, see the proposals
-global:g_debugGruntMoveTop@GruntzMgr.cpp	global	g_debugGruntMoveTop	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_debugGruntMoveTop. reopened (was rename:g_rcGMove; changed: owner) proposal: one RECT, see the proposals
+global:g_debugGruntMoveBottom@GruntzMgr.cpp	global	g_debugGruntMoveBottom	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	rename:g_rcGMove	proposal: one RECT, see the proposals
+global:g_debugGruntMoveLeft@GruntzMgr.cpp	global	g_debugGruntMoveLeft	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	rename:g_rcGMove	proposal: one RECT, see the proposals
+global:g_debugGruntMoveRight@GruntzMgr.cpp	global	g_debugGruntMoveRight	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	rename:g_rcGMove	proposal: one RECT, see the proposals
+global:g_debugGruntMoveTop@GruntzMgr.cpp	global	g_debugGruntMoveTop	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	rename:g_rcGMove	proposal: one RECT, see the proposals
 global:g_graphicsRestoreEnabled@GruntzMgr.cpp	global	g_graphicsRestoreEnabled	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	keep	guards RestoreGameGraphics against itself
 global:g_logFile@GruntzMgr.cpp	global	g_logFile	src/Gruntz/GruntzMgr.cpp	4	ours				c00dfe90b312	keep	what BeginLog opens; g_fp fits the .bss window (800 in 787..840), lead
 global:g_nDvdMovieNumbers@GruntzMgr.cpp	global	g_nDvdMovieNumbers	src/Gruntz/GruntzMgr.cpp	0	ours				c00dfe90b312	keep	renamed from g_unreferencedGruntzMgrValues. done: the values are 1 to 10 at MovieId + 1 and -1 where no movie is
-global:g_nGAIType@GruntzMgr.cpp	global	g_nGAIType	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_nGAIType. reopened (was proven; changed: owner) bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntAiType)
-global:g_nGCol@GruntzMgr.cpp	global	g_nGCol	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_nGCol. reopened (was proven; changed: owner) bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntColumn)
-global:g_nGColor@GruntzMgr.cpp	global	g_nGColor	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_nGColor. reopened (was proven; changed: owner) bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntColor)
-global:g_nGPlayer@GruntzMgr.cpp	global	g_nGPlayer	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_nGPlayer. reopened (was proven; changed: owner) bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntPlayer)
-global:g_nGRadius@GruntzMgr.cpp	global	g_nGRadius	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_nGRadius. reopened (was proven; changed: owner) bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntRadius)
-global:g_nGRow@GruntzMgr.cpp	global	g_nGRow	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_nGRow. reopened (was proven; changed: owner) bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntRow)
-global:g_nGTool@GruntzMgr.cpp	global	g_nGTool	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_nGTool. reopened (was proven; changed: owner) bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntTool)
-global:g_nGToy@GruntzMgr.cpp	global	g_nGToy	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_nGToy. reopened (was proven; changed: owner) bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntToy)
+global:g_nGAIType@GruntzMgr.cpp	global	g_nGAIType	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntAiType)
+global:g_nGCol@GruntzMgr.cpp	global	g_nGCol	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntColumn)
+global:g_nGColor@GruntzMgr.cpp	global	g_nGColor	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntColor)
+global:g_nGPlayer@GruntzMgr.cpp	global	g_nGPlayer	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntPlayer)
+global:g_nGRadius@GruntzMgr.cpp	global	g_nGRadius	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntRadius)
+global:g_nGRow@GruntzMgr.cpp	global	g_nGRow	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntRow)
+global:g_nGTool@GruntzMgr.cpp	global	g_nGTool	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntTool)
+global:g_nGToy@GruntzMgr.cpp	global	g_nGToy	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntToy)
 file:GruntzStatusBar.cpp	file	GruntzStatusBar.cpp	src/Gruntz/GruntzStatusBar.cpp	1	ours				5769dd99f367	keep	inferred: named after its class, which the jump table names (was StatusBarMgr.cpp)
 file:GruntzWnd.cpp	file	GruntzWnd.cpp	src/Gruntz/GruntzWnd.cpp	1	ours				166c596111c0	keep	the class it defines
 file:HazardLogic.cpp	file	HazardLogic.cpp	src/Gruntz/HazardLogic.cpp	1	ours				8406bbee2e4a	keep	the unit of the six level hazards of one retail object; its original file name is not in the executable
@@ -12042,7 +12040,7 @@ file:rezmgr.cpp	file	rezmgr.cpp	src/RezMgr/rezmgr.cpp	1	lineage	src-libs-rezmgr-
 macro:TRACE@rezmgr.cpp	macro	TRACE	src/RezMgr/rezmgr.cpp	1	lineage	src-libs-rezmgr-rezmgr-cpp			7ed9eea12ba4	auto:lineage	
 file:DDrawShadeBlit.cpp	file	DDrawShadeBlit.cpp	src/ShadeBlit/DDrawShadeBlit.cpp	1	ours				88d195523077	keep	names what the unit holds; no string quotes a file name
 global:PID_SHADE_FILE_FLAGS@DDrawShadeBlit.cpp	global	PID_SHADE_FILE_FLAGS	src/ShadeBlit/DDrawShadeBlit.cpp	2	ours				3fd3164acfa8	keep	new: the flag word SavePid gives a file, 0x3d
-global:g_scratch@DDrawShadeBlit.cpp	global	g_scratch	src/ShadeBlit/DDrawShadeBlit.cpp	40	ours				3fd3164acfa8	pending	renamed from global:g_scratch. reopened (was keep; changed: owner) read with every reader and writer in the lane; the name fits
+global:g_scratch@DDrawShadeBlit.cpp	global	g_scratch	src/ShadeBlit/DDrawShadeBlit.cpp	40	ours				3fd3164acfa8	keep	read with every reader and writer in the lane; the name fits
 global:s_dstByLevelShadeTable@DDrawShadeBlit.cpp	global	s_dstByLevelShadeTable	src/ShadeBlit/DDrawShadeBlit.cpp	2	ours				3fd3164acfa8	keep	renamed from g_dstByLevelShadeTable. done: file static
 global:s_dstBySrc16ShadeTable@DDrawShadeBlit.cpp	global	s_dstBySrc16ShadeTable	src/ShadeBlit/DDrawShadeBlit.cpp	2	ours				3fd3164acfa8	keep	renamed from g_dstBySrc16ShadeTable. done: file static
 global:s_dstBySrcShadeTable@DDrawShadeBlit.cpp	global	s_dstBySrcShadeTable	src/ShadeBlit/DDrawShadeBlit.cpp	2	ours				3fd3164acfa8	keep	renamed from g_dstBySrcShadeTable. done: file static

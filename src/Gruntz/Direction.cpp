@@ -10,7 +10,7 @@
 #include <Io/FileMem.h>
 
 DATA(0x0020d008)
-CDirection g_directionClockwiseTable[DIR_COUNT] = {
+DirectionCell g_directionClockwiseTable[DIR_COUNT] = {
     {0, 1, DIR_NORTH},
     {0, 2, DIR_NORTHEAST},
     {1, 2, DIR_EAST},
@@ -22,7 +22,7 @@ CDirection g_directionClockwiseTable[DIR_COUNT] = {
     {2, 1, DIR_SOUTH},
 };
 DATA(0x0020d078)
-CDirection g_directionCounterclockwiseTable[DIR_COUNT] = {
+DirectionCell g_directionCounterclockwiseTable[DIR_COUNT] = {
     {1, 0, DIR_WEST},
     {0, 0, DIR_NORTHWEST},
     {0, 1, DIR_NORTH},
@@ -35,24 +35,24 @@ CDirection g_directionCounterclockwiseTable[DIR_COUNT] = {
 };
 
 RVA(0x0003c7f0, 0x18)
-bool SameGruntDirection(const GruntDirectionCell* a, const GruntDirectionCell* b) {
-    return a->m_direction == b->m_direction;
+bool operator==(const CDirection& a, const CDirection& b) {
+    return a.m_direction == b.m_direction;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0003c820, 0x18)
-bool DifferentGruntDirection(const GruntDirectionCell* a, const GruntDirectionCell* b) {
-    return a->m_direction != b->m_direction;
+bool operator!=(const CDirection& a, const CDirection& b) {
+    return a.m_direction != b.m_direction;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0003c850, 0x38)
-void GruntDirectionCell::RotateClockwise(i32 steps) {
+void CDirection::RotateClockwise(i32 steps) {
     if (steps > 0) {
         do {
-            CDirection next =
+            DirectionCell next =
                 g_directionClockwiseTable[m_row * GRUNT_DIRECTION_GRID_WIDTH + m_column];
             m_row = next.m_row;
             m_column = next.m_column;
@@ -64,10 +64,10 @@ void GruntDirectionCell::RotateClockwise(i32 steps) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0003c8a0, 0x38)
-void GruntDirectionCell::RotateCounterclockwise(i32 steps) {
+void CDirection::RotateCounterclockwise(i32 steps) {
     if (steps > 0) {
         do {
-            CDirection next =
+            DirectionCell next =
                 g_directionCounterclockwiseTable[m_row * GRUNT_DIRECTION_GRID_WIDTH + m_column];
             m_row = next.m_row;
             m_column = next.m_column;

@@ -180,7 +180,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
   builds of the game can say what they were. Until then the lengths are told
   as `room` rows; no row may become a fake global in the source.
 - Order inside an object: `gruntz verify bss-order`. The nine
-  `GruntDirectionCell` header statics are out of retail's order in every unit,
+  `CDirection` header statics are out of retail's order in every unit,
   so their names are not the original ones.
 
 ## Not started

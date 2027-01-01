@@ -98,7 +98,7 @@ rva	unit	function	lost_max	cur	cause
 0x062110	gruntbehavior	?UpdateArrival@CGrunt@@QAEHHH@Z	99.9775	98.2545	compiler state: register choice and the order of four loads, every call agrees
 0x06dae0	gruntmgr	?UseTool@CGruntMgr@@QAEHHHHH@Z	90.2044	87.4484	every call agrees; the point has constructors now, which moves the coordinate temporaries
 0x06e120	gruntmgr	?UseToy@CGruntMgr@@QAEHHHHH@Z	96.8207	94.9633	every call agrees; the point has constructors now, which moves the coordinate temporaries
-0x06f2f0	gruntmgr	?FindDetourStep@@YG?AUGruntDirectionCell@@PAVCGrunt@@HHHHW4GruntDirection@@PAUCoord@@PAH@Z	99.5973	99.2849	one step macro and constructor temporaries give retail frame and its 75 constructor calls; one CellFlagsAt is a call too many
+0x06f2f0	gruntmgr	?FindDetourStep@@YG?AVCDirection@@PAVCGrunt@@HHHHW4GruntDirection@@PAUCoord@@PAH@Z	99.5973	99.2849	one step macro and constructor temporaries give retail frame and its 75 constructor calls; one CellFlagsAt is a call too many
 0x09eca0	mapmgr	?FindPath@CMapMgr@@UAEHHHHHPAVCPtrList@@HHH@Z	98.1780	98.1326	compiler state; its points are constructed
 0x0df050	projectile	?Init@CProjectile@@UAEHHHHHHHH@Z	99.9589	99.9384	compiler state after the sound helpers lost the braces of our formatter
 0x0f0e20	gruntgooberzstep	?UpdateGooberz@CGrunt@@QAEHXZ	97.9793	95.6593	inline budget: ScanCell costs 12 too much for its empty point, until GetScreenPos returns by value
