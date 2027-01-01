@@ -4252,19 +4252,20 @@ b32 CGruntMgr::DoRandomColors(i32 skipPlayerIndex, b32 enable) {
     return true;
 }
 
-// @early-stop
 RVA(0x0007c3d0, 0x1d0)
 void CGruntMgr::BeginLevelFinish(FinishLevelReason reason) {
     switch (reason) {
         case FINISH_REASON_WARPSTONE_EXIT:
             if (m_finishState != FINISH_STATE_DEFEAT) {
-                CSound* p = m_world->GetSoundMgr()->GetSound("GAME_FINISHLEVEL");
-                StartFinishDelay(p->GetSound()->GetDurationMs() + 500);
+                StartFinishDelay(
+                    m_world->GetSoundMgr()
+                        ->GetSound("GAME_FINISHLEVEL")
+                        ->GetSound()
+                        ->GetDurationMs()
+                    + 500
+                );
                 m_world->GetSoundMgr()->PlaySound("GAME_FINISHLEVEL");
                 m_finishState = FINISH_STATE_VICTORY;
-                m_playerControlEnabled = false;
-                m_finishReason = reason;
-                return;
             }
             break;
         case FINISH_REASON_WARPSTONE_RESET:
