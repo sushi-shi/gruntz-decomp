@@ -1,3 +1,4 @@
 rva	unit	function	lost_max	cur	cause
 0x14c9f0	ddrawshadeblit	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z	94.3936	93.0678	edited: the three channels are locals as in the doubled rows; exact at 30 of the first 512 counts (145 to 151, 159, 177 to 183, 255, 273 to 279), at none before
 0x14d950	ddrawshadeblit	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z	98.1524	97.5884	edited: byte sizes as count * 2 like its three siblings; exact at the same counts as before (15, 24, 48, 366, 399 and more)
+0x180640	faderlight	?RenderFrame@CFaderLight@@UAEXI@Z	99.4447	99.0807	edited: the row has a value at its declaration; exact at 356 of the first 512 counts (4 to 15, 20 to 31 and more), at none before
