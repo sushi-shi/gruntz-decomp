@@ -1,13 +1,14 @@
 # Start a change on the branch that owns it. `gruntz ripple` carries it
 # downstream (docs/tooling/ripple.md, .agents/skills/ripple/SKILL.md).
 #
-#   decomp --export--> source --merge--> engine --merge--> new-world
+#   decomp --export--> source --merge--> monolith
 #
 # A role is a job. `branch` is the local branch that does it, and
 # `remote_branch` its name on the remote; leave `remote_branch` out while the
 # branch is not there, and nothing can push it. `planned = true` marks a role
-# whose branch is not established: it is reported and never acted on, and
-# `today` names the branch that holds its work until then.
+# that cannot take its upstream's work yet: it is reported and never acted on.
+# `holds` is what the branch has until then, and `paused = true` says that
+# nobody works on it.
 # `edge` says how a role takes the work of its `upstream`:
 #   export  generated from the upstream by `gruntz clean`, one commit per export
 #   merge   a Git merge of the upstream's tip
@@ -19,8 +20,8 @@
 # A check runs in a fresh checkout of the result. `run` is a command and
 # `output` a file it has to leave there. On the export edge two checks need no
 # command: `generated = true` compares the checkout with the exporter's file
-# list, `candidate = true` the built checkout's objects and link with those of
-# `gruntz link` on the exported commit.
+# list, `candidate = true` the built checkout's objects, link and image with
+# those of `gruntz link` on the exported commit.
 
 remote = "origin"
 
@@ -32,8 +33,8 @@ owns = "The reconstruction that matches retail GRUNTZ.EXE: labelled source, evid
 [role.source]
 branch = "source"
 # No `remote_branch` yet, so nothing can push this role. The branch of this
-# name on the remote is a hand-made snapshot, which the port branches descend
-# from; no export builds on it.
+# name on the remote is a hand-made snapshot, which monolith descends from; no
+# export builds on it.
 upstream = "decomp"
 edge = "export"
 first_export = "fresh"
@@ -49,34 +50,26 @@ run = ["nix", "develop", "path:.", "-c", "python3", "build.py"]
 output = "build/GRUNTZ.EXE"
 
 [[role.source.check]]
-name = "the objects and the link are gruntz link's"
+name = "the objects, the link and the image are gruntz link's"
 candidate = true
 
-[role.engine]
-branch = "engine"
+[role.monolith]
+branch = "monolith"
+remote_branch = "monolith"
+# It stands on the hand-made snapshot of source and shares nothing with the
+# generated history, so it cannot merge an export before it is carried over.
 planned = true
+paused = true
+holds = "the port"
 upstream = "source"
 edge = "merge"
-owns = "Small hand-written improvements of the source. Behaviour stays; machine code may change."
+owns = "All work on the game itself: improvements of the source, large refactors, and the port to other compilers and platforms."
 
-[[role.engine.check]]
+[[role.monolith.check]]
 name = "compiles and links GRUNTZ.EXE"
 run = ["nix", "develop", "path:.", "-c", "python3", "build.py"]
 output = "build/GRUNTZ.EXE"
 
-[role.new-world]
-branch = "new-world"
-planned = true
-today = "port-gameplay-presentation"
-upstream = "engine"
-edge = "merge"
-owns = "Large refactors and the port to other compilers and platforms."
-
-[[role.new-world.check]]
-name = "compiles and links GRUNTZ.EXE"
-run = ["nix", "develop", "path:.", "-c", "python3", "build.py"]
-output = "build/GRUNTZ.EXE"
-
-[[role.new-world.check]]
+[[role.monolith.check]]
 name = "every unit compiles with Clang"
 run = ["nix", "develop", "path:.", "-c", "python3", "build-clang.py"]

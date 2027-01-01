@@ -35,28 +35,22 @@ generated = true
 name = "builds"
 run = ["build"]
 
-[role.engine]
-branch = "engine"
-ENGINE_STATE
+[role.monolith]
+branch = "monolith"
+MONOLITH_STATE
 upstream = "source"
 edge = "merge"
-[[role.engine.check]]
+[[role.monolith.check]]
 name = "builds"
 run = ["build"]
-
-[role.new-world]
-branch = "new-world"
-planned = true
-today = "port"
-upstream = "engine"
-edge = "merge"
 """
+PLANNED = 'planned = true\npaused = true\nholds = "the port"\nremote_branch = "monolith"'
 
 
-def graph(source_remote=False, engine="planned = true", first="fresh"):
+def graph(source_remote=False, monolith=PLANNED, first="fresh"):
     text = GRAPH.replace("SOURCE_REMOTE", 'remote_branch = "source"' if source_remote else "")
     text = text.replace('first_export = "fresh"', f'first_export = "{first}"' if first else "")
-    return ripple.load(text.replace("ENGINE_STATE", engine))
+    return ripple.load(text.replace("MONOLITH_STATE", monolith))
 
 
 def fake_export(root, commit, out):
@@ -121,14 +115,14 @@ class RepoCase(unittest.TestCase):
 
     def hand_made(self):
         """A source branch no export made, and two branches of work on it: the
-        commits of source and of port."""
+        commits of source and of monolith."""
         tree = self.git("rev-parse", "HEAD^{tree}")
         snapshot = self.git("commit-tree", "-m", "hand-made", tree)
         self.git("update-ref", "refs/heads/source", snapshot)
-        for name in ("port", "port-other"):
+        for name in ("monolith", "topic"):
             self.git("update-ref", f"refs/heads/{name}",
                      self.git("commit-tree", "-p", snapshot, "-m", name, tree))
-        return snapshot, self.ref("port")
+        return snapshot, self.ref("monolith")
 
     def refs(self):
         return dict(line.split(" ") for line in self.git(
@@ -156,10 +150,12 @@ class RepoCase(unittest.TestCase):
 class Configuration(unittest.TestCase):
     def test_the_repository_configuration(self):
         loaded = ripple.load_file(Path(__file__).resolve().parents[3])
-        self.assertEqual(list(loaded.roles), ["decomp", "source", "engine", "new-world"])
+        self.assertEqual(list(loaded.roles), ["decomp", "source", "monolith"])
         self.assertEqual([(edge.name, edge.kind) for edge in loaded.edges],
-                         [("decomp -> source", "export"), ("source -> engine", "merge"),
-                          ("engine -> new-world", "merge")])
+                         [("decomp -> source", "export"), ("source -> monolith", "merge")])
+        port = loaded.roles["monolith"]
+        self.assertEqual((port.branch, port.remote_branch, port.planned, port.paused),
+                         ("monolith", "monolith", True, True))
         self.assertTrue(all(edge.checks for edge in loaded.edges))
         self.assertTrue(all(role.owns for role in loaded.roles.values()))
         self.assertEqual(loaded.roles["source"].first_export, "fresh")
@@ -169,7 +165,7 @@ class Configuration(unittest.TestCase):
     def test_rejected_configurations(self):
         base = '[role.a]\nbranch = "a"\n'
         for text in ('[role.a]\n',
-                     base + 'planned = true\nremote_branch = "a"\n',
+                     base + 'holds = "work"\n', base + 'paused = true\n',
                      base + 'upstream = "b"\nedge = "merge"\n',
                      base + '[role.b]\nbranch = "b"\nupstream = "a"\n',
                      base + '[role.b]\nbranch = "b"\nupstream = "a"\nedge = "mirror"\n',
@@ -232,27 +228,29 @@ class Status(RepoCase):
 
     def test_work_that_descends_from_the_pre_export_snapshot_is_said_so(self):
         snapshot, port = self.hand_made()
-        said = (f"descends from the pre-export source snapshot {snapshot[:9]}; rebasing it onto "
-                "the generated history is an owner decision")
+        self.publish("monolith")
+        said = ("planned; level with origin/monolith; holds the port; descends from the "
+                f"pre-export source snapshot {snapshot[:9]}; carrying it onto the generated "
+                "history is an owner decision; paused")
         for when in ("before the first export", "after it"):
             with self.subTest(when=when):
                 _rc, report = self.status(graph())
-                role = report["roles"][3]
-                self.assertEqual(role["snapshot"], snapshot)
-                self.assertIn(f"today: port {port[:9]}, which {said}", role["relation"])
-                self.assertEqual([report["roles"][at]["snapshot"] for at in range(3)], [None] * 3)
+                role = report["roles"][2]
+                self.assertEqual((role["snapshot"], role["relation"]), (snapshot, said))
+                self.assertEqual([report["roles"][at]["snapshot"] for at in range(2)], [None] * 2)
             if when.startswith("before"):
                 self.assertEqual(self.export(fresh=True), 0)
         # On the generated history there is nothing left to say.
-        self.git("branch", "-f", "port", "source")
+        self.git("branch", "-f", "monolith", "source")
         _rc, report = self.status(graph())
-        self.assertIsNone(report["roles"][3]["snapshot"])
-        self.assertNotIn("descends", report["roles"][3]["relation"])
+        self.assertIsNone(report["roles"][2]["snapshot"])
+        self.assertNotIn("descends", report["roles"][2]["relation"])
+        self.assertEqual(self.ref("refs/heads/topic^"), snapshot)
 
     def test_merge_edge_counts_the_upstream_commits_not_merged(self):
-        established = graph(engine="")
+        established = graph(monolith="")
         self.export()
-        self.git("branch", "engine", "source")
+        self.git("branch", "monolith", "source")
         rc, report = self.status(established)
         self.assertEqual((rc, report["edges"][1]["state"]), (0, "level"))
         self.decomp("second")
@@ -262,26 +260,25 @@ class Status(RepoCase):
         rc, report = self.status(established)
         self.assertEqual((rc, report["edges"][1]["state"], report["edges"][1]["missing"]),
                          (1, "behind", 2))
-        self.git("branch", "-f", "engine", "main")
+        self.git("branch", "-f", "monolith", "main")
         rc, report = self.status(established)
         self.assertTrue(report["edges"][1]["unrelated"])
 
     def test_planned_roles_are_reported_and_never_fail(self):
         self.export()
-        self.git("branch", "port", "source")
         rc, report = self.status(graph())
         self.assertEqual(rc, 0)
-        self.assertEqual([edge["state"] for edge in report["edges"]],
-                         ["level", "planned", "planned"])
-        self.assertIn(f"today: port {self.ref('source')[:9]}", report["roles"][3]["relation"])
+        self.assertEqual([edge["state"] for edge in report["edges"]], ["level", "planned"])
+        self.assertEqual(report["roles"][2]["relation"], "planned; does not exist")
         # A planned branch that exists and is behind is still only reported.
-        self.git("branch", "engine", "source")
+        self.git("branch", "monolith", "source")
         self.decomp("second")
         self.export()
         rc, report = self.status(graph())
         self.assertEqual((rc, report["edges"][1]["state"], report["edges"][1]["missing"]),
                          (0, "planned", 1))
-        self.assertTrue(report["roles"][2]["relation"].startswith("planned; local only"))
+        self.assertEqual(report["roles"][2]["relation"],
+                         "planned; local only; holds the port; paused")
 
     def test_local_and_remote_tips(self):
         self.publish("main")
@@ -507,7 +504,7 @@ class FreshExport(RepoCase):
         source = after.pop("refs/heads/source")
         self.assertEqual(after.pop(self.backup), self.snapshot)
         before.pop("refs/heads/source")
-        self.assertEqual(after, before)         # every port branch among them
+        self.assertEqual(after, before)         # monolith and topic among them
         git = ripple.Git(self.root)
         self.assertEqual(self.git("rev-list", "--count", "source"), "1")
         self.assertIsNone(git.merge_base(source, self.snapshot))
@@ -523,7 +520,7 @@ class FreshExport(RepoCase):
         with self.assertRaisesRegex(RippleError, "holds an export"):
             self.export(fresh=True)
         self.assertEqual(self.refs(), before)
-        self.assertEqual(before["refs/heads/port"], self.port)
+        self.assertEqual(before["refs/heads/monolith"], self.port)
 
     def test_a_failed_check_leaves_every_ref(self):
         before = self.refs()
@@ -570,10 +567,9 @@ class FreshExport(RepoCase):
 
     def test_planned_roles_stay_refused(self):
         self.assertEqual(self.export(fresh=True), 0)
-        for name in ("engine", "new-world"):
-            with self.assertRaisesRegex(RippleError, "planned"):
-                self.merge(name, graph())
-        self.assertEqual(self.ref("port"), self.port)
+        with self.assertRaisesRegex(RippleError, "planned"):
+            self.merge("monolith", graph())
+        self.assertEqual(self.ref("monolith"), self.port)
 
 
 class Push(RepoCase):
@@ -595,13 +591,13 @@ class Push(RepoCase):
     def test_the_command_line_refuses_too(self):
         (self.root / "config").mkdir()
         (self.root / ripple.CONFIG).write_text(GRAPH.replace("SOURCE_REMOTE", "")
-                                               .replace("ENGINE_STATE", "planned = true"))
+                                               .replace("MONOLITH_STATE", "planned = true"))
         self.git("add", "config")
         self.git("commit", "-q", "-m", "configuration")
         with mock.patch("sys.stderr"):
             self.assertEqual(ripple.main(["export", "--push", "--yes-push", "--scratch",
                                           str(self.scratch)], root=self.root), 2)
-            self.assertEqual(ripple.main(["merge", "engine", "--scratch", str(self.scratch)],
+            self.assertEqual(ripple.main(["merge", "monolith", "--scratch", str(self.scratch)],
                                          root=self.root), 2)
             self.assertEqual(ripple.main(["merge", "source"], root=self.root), 2)
         self.assertIsNone(self.ref("refs/heads/source"))
@@ -639,7 +635,7 @@ class Push(RepoCase):
 
     def test_a_role_can_have_another_name_on_the_remote(self):
         renamed = ripple.load(GRAPH.replace("SOURCE_REMOTE", 'remote_branch = "generated"')
-                              .replace("ENGINE_STATE", "planned = true"))
+                              .replace("MONOLITH_STATE", "planned = true"))
         self.publish("main")
         self.assertEqual(self.export(renamed, push=True, yes_push=True), 0)
         self.assertEqual(self.origin_ref("generated"), self.ref("source"))
@@ -649,90 +645,93 @@ class Push(RepoCase):
 class Merge(RepoCase):
     def setUp(self):
         super().setUp()
-        self.graph = graph(engine="")
+        self.graph = graph(monolith="")
         self.export()
 
-    def start_engine(self):
-        self.git("branch", "engine", "source")
-        tree = self.top / "engine"
-        self.git("worktree", "add", "-q", str(tree), "engine")
-        (tree / "engine.cpp").write_text("hand-written\n")
-        self.git("add", "engine.cpp", cwd=tree)
-        self.git("commit", "-q", "-m", "engine work", cwd=tree)
+    def start_monolith(self):
+        self.git("branch", "monolith", "source")
+        tree = self.top / "monolith"
+        self.git("worktree", "add", "-q", str(tree), "monolith")
+        (tree / "monolith.cpp").write_text("hand-written\n")
+        self.git("add", "monolith.cpp", cwd=tree)
+        self.git("commit", "-q", "-m", "monolith work", cwd=tree)
         self.git("worktree", "remove", str(tree))
 
     def test_a_planned_role_is_explained_and_nothing_is_touched(self):
+        self.start_monolith()
+        self.publish("main", "source", "monolith")
         before = self.git("for-each-ref")
-        for name in ("engine", "new-world"):
-            with self.subTest(name=name), self.assertRaises(RippleError) as raised:
-                self.merge(name, graph())
-            self.assertIn("planned", str(raised.exception))
+        # Its branch is on the remote, and no flag pushes it while it is planned.
+        for flags in ({}, {"push": True, "yes_push": True}):
+            with self.subTest(flags=flags), self.assertRaises(RippleError) as raised:
+                self.merge("monolith", graph(), **flags)
             self.assertIn("nothing was touched", str(raised.exception))
-        self.assertIn("its work is on port today", str(raised.exception))
+            self.assertIn("monolith: planned; level with origin/monolith; holds the port; paused",
+                          str(raised.exception))
         self.assertEqual(self.git("for-each-ref"), before)
         self.assertEqual(list(self.scratch.glob("merge-*")), [])
 
     def test_merge_takes_the_upstream_tip_and_runs_the_checks(self):
-        self.start_engine()
-        work = self.ref("engine")
+        self.start_monolith()
+        work = self.ref("monolith")
         self.decomp("second")
         self.export()
         seen = []
 
         def runner(check, tree, log, generated=None):
-            seen.append((check.name, tree, (tree / "engine.cpp").is_file(),
+            seen.append((check.name, tree, (tree / "monolith.cpp").is_file(),
                          (tree / "src/game.cpp").read_text()))
             return CheckResult(check, "passed")
 
-        self.assertEqual(self.merge("engine", self.graph, runner=runner), 0)
-        self.assertEqual(self.git("rev-list", "--parents", "-1", "engine").split()[1:],
+        self.assertEqual(self.merge("monolith", self.graph, runner=runner), 0)
+        self.assertEqual(self.git("rev-list", "--parents", "-1", "monolith").split()[1:],
                          [work, self.ref("source")])
-        self.assertEqual(seen, [("builds", self.scratch / "merge-engine", True,
+        self.assertEqual(seen, [("builds", self.scratch / "merge-monolith", True,
                                  "RVA(1, 2) second\n")])
-        self.assertFalse((self.scratch / "merge-engine").exists())
+        self.assertFalse((self.scratch / "merge-monolith").exists())
         self.assertEqual(self.status(self.graph)[0], 0)
-        merged = self.ref("engine")
-        self.assertEqual(self.merge("engine", self.graph), 0)
-        self.assertEqual(self.ref("engine"), merged)
+        merged = self.ref("monolith")
+        self.assertEqual(self.merge("monolith", self.graph), 0)
+        self.assertEqual(self.ref("monolith"), merged)
 
     def test_a_conflict_stops_with_the_checkout_left(self):
-        self.git("branch", "engine", "source")
-        tree = self.top / "engine"
-        self.git("worktree", "add", "-q", str(tree), "engine")
-        (tree / "src/game.cpp").write_text("engine's version\n")
-        self.git("commit", "-q", "-am", "engine edit", cwd=tree)
+        self.git("branch", "monolith", "source")
+        tree = self.top / "monolith"
+        self.git("worktree", "add", "-q", str(tree), "monolith")
+        (tree / "src/game.cpp").write_text("monolith's version\n")
+        self.git("commit", "-q", "-am", "monolith edit", cwd=tree)
         self.git("worktree", "remove", str(tree))
         self.decomp("second")
         self.export()
-        self.assertEqual(self.merge("engine", self.graph), 1)
-        checkout = self.scratch / "merge-engine"
+        self.assertEqual(self.merge("monolith", self.graph), 1)
+        checkout = self.scratch / "merge-monolith"
         self.assertTrue(any("src/game.cpp" in line for line in self.lines))
         self.assertTrue(any(f"resolve them in {checkout}" in line for line in self.lines))
         with self.assertRaisesRegex(RippleError, "middle of a merge"):
-            self.merge("engine", self.graph)
+            self.merge("monolith", self.graph)
         (checkout / "src/game.cpp").write_text("both\n")
-        self.git("commit", "-q", "-am", "Merge source into engine", cwd=checkout)
-        self.assertEqual(self.merge("engine", self.graph), 0)
-        self.assertEqual(self.git("show", "engine:src/game.cpp"), "both")
+        self.git("commit", "-q", "-am", "Merge source into monolith", cwd=checkout)
+        self.assertEqual(self.merge("monolith", self.graph), 0)
+        self.assertEqual(self.git("show", "monolith:src/game.cpp"), "both")
         self.assertFalse(checkout.exists())
 
     def test_a_failed_check_leaves_the_merge_local(self):
-        self.start_engine()
-        self.publish("main", "source", "engine")
-        published = self.ref("refs/remotes/origin/engine")
+        self.start_monolith()
+        self.publish("main", "source", "monolith")
+        published = self.ref("refs/remotes/origin/monolith")
         self.decomp("second")
         self.export()
-        allowed = graph(source_remote=True, engine='remote_branch = "engine"')
+        allowed = graph(source_remote=True, monolith='remote_branch = "monolith"')
         self.publish("main", "source")
-        self.assertEqual(self.merge("engine", allowed, runner=failing, push=True,
+        self.assertEqual(self.merge("monolith", allowed, runner=failing, push=True,
                                     yes_push=True), 1)
-        self.assertTrue((self.scratch / "merge-engine").is_dir())
-        self.assertEqual(self.ref("refs/heads/engine", cwd=self.origin), published)
-        self.assertEqual(self.merge("engine", allowed, push=True, yes_push=True), 0)
-        self.assertEqual(self.ref("refs/heads/engine", cwd=self.origin), self.ref("engine"))
+        self.assertTrue((self.scratch / "merge-monolith").is_dir())
+        self.assertEqual(self.ref("refs/heads/monolith", cwd=self.origin), published)
+        self.assertEqual(self.merge("monolith", allowed, push=True, yes_push=True), 0)
+        self.assertEqual(self.ref("refs/heads/monolith", cwd=self.origin), self.ref("monolith"))
 
     def test_refusals(self):
-        self.start_engine()
+        self.start_monolith()
         with self.assertRaisesRegex(RippleError, "by export, not merge"):
             self.merge("source", self.graph)
         with self.assertRaisesRegex(RippleError, "no role"):
@@ -740,15 +739,15 @@ class Merge(RepoCase):
         with self.assertRaisesRegex(RippleError, "no upstream"):
             self.merge("decomp", self.graph)
         with self.assertRaisesRegex(RippleError, "lists no remote_branch"):
-            self.merge("engine", self.graph, push=True, yes_push=True)
+            self.merge("monolith", self.graph, push=True, yes_push=True)
         (self.root / "untracked.cpp").write_text("new\n")
         with self.assertRaisesRegex(RippleError, "dirty"):
-            self.merge("engine", self.graph)
+            self.merge("monolith", self.graph)
         (self.root / "untracked.cpp").unlink()
-        self.git("branch", "-f", "engine", "main")
+        self.git("branch", "-f", "monolith", "main")
         with self.assertRaisesRegex(RippleError, "shares no history"):
-            self.merge("engine", self.graph)
-        self.assertEqual(list(self.scratch.glob("merge-engine")), [])
+            self.merge("monolith", self.graph)
+        self.assertEqual(list(self.scratch.glob("merge-monolith")), [])
 
 
 if __name__ == "__main__":

@@ -5,9 +5,9 @@
     gruntz ripple export --fresh [--fetch] [--scratch DIR]
     gruntz ripple merge ROLE [--fetch] [--scratch DIR] [--push --yes-push]
 
-config/branches.toml names four roles and the branch that does each today:
+config/branches.toml names three roles and the branch that does each:
 
-    decomp --export--> source --merge--> engine --merge--> new-world
+    decomp --export--> source --merge--> monolith
 
 * export (decomp -> source): `gruntz clean` generates the source project from
   the decomp commit; its output becomes one more commit of the source branch,
@@ -19,12 +19,13 @@ config/branches.toml names four roles and the branch that does each today:
   the old tip stays under refs/backup/. config/branches.toml has to declare it
   (`first_export = "fresh"`), and a branch whose history holds an export is
   never started again.
-* merge (source -> engine -> new-world): the role's branch merges its
-  upstream's tip in a checkout under the scratch directory and runs its checks.
+* merge (source -> monolith): the role's branch merges its upstream's tip in
+  a checkout under the scratch directory and runs its checks.
 
 `status` prints one line per role and one per edge. Exit 0 when every edge
 between established roles is level, 1 when one is behind, 2 on an error. A
-role marked `planned` is reported and never counted or acted on.
+role marked `planned` cannot take its upstream's work yet: it is reported and
+never counted or acted on.
 
 `export` and `merge` work under build/ripple/ (`--scratch DIR` moves that) and
 exit 1 when they stop at a conflict or a failed check, 2 when they refuse.
@@ -85,8 +86,9 @@ class Role:
     upstream: str | None = None
     edge: str | None = None
     checks: tuple[Check, ...] = ()
-    today: str | None = None
     first_export: str | None = None     # how an export treats a branch it did not make
+    holds: str = ""                     # what a planned role's branch has until then
+    paused: bool = False                # nobody works on a planned role's branch
 
 
 @dataclass(frozen=True)
@@ -162,8 +164,9 @@ def load(text: str) -> Graph:
         if not entry.get("branch"):
             raise RippleError(f"{CONFIG}: role {key} needs `branch`")
         planned = bool(entry.get("planned", False))
-        if planned and "remote_branch" in entry:
-            raise RippleError(f"{CONFIG}: role {key} is planned, so it has no `remote_branch`")
+        if not planned and ("holds" in entry or "paused" in entry):
+            raise RippleError(f"{CONFIG}: role {key}: `holds` and `paused` say how a planned "
+                              "role stands")
         upstream, kind = entry.get("upstream"), entry.get("edge")
         if (upstream is None) != (kind is None):
             raise RippleError(f"{CONFIG}: role {key}: `upstream` and `edge` go together")
@@ -178,8 +181,8 @@ def load(text: str) -> Graph:
                               f"and is one of {', '.join(FIRST_EXPORTS)}")
         roles[key] = Role(key, entry["branch"], entry.get("remote_branch"), planned,
                           entry.get("owns", ""), upstream, kind,
-                          _checks(key, kind, entry.get("check", [])), entry.get("today"),
-                          first)
+                          _checks(key, kind, entry.get("check", [])), first,
+                          entry.get("holds", ""), bool(entry.get("paused", False)))
     for role in roles.values():
         if role.upstream is not None and role.upstream not in roles:
             raise RippleError(f"{CONFIG}: role {role.key} names an unknown upstream "
@@ -291,7 +294,6 @@ class Tip:
     remote: str | None
     ahead: int = 0               # local commits the remote lacks
     behind: int = 0              # remote commits the local lacks
-    today: str | None = None     # the commit of the role's `today` branch
     snapshot: str | None = None  # the hand-made source commit a planned role's work is on
 
     @property
@@ -303,16 +305,9 @@ class Tip:
 
     def relation(self) -> str:
         role, name = self.role, self.remote_name
-        descent = (f"descends from the pre-export source snapshot {short(self.snapshot)}; "
-                   "rebasing it onto the generated history is an owner decision"
-                   if self.snapshot else "")
         if self.local is None and self.remote is None:
-            text = "does not exist" if role.planned else "MISSING: neither local nor " + name
-            if role.today:
-                text += (f" (today: {role.today} {short(self.today)}"
-                         + (f", which {descent})" if descent else ")") if self.today
-                         else f" (today: {role.today}, which does not exist here)")
-            return f"planned; {text}" if role.planned else text
+            return "planned; does not exist" if role.planned else \
+                "MISSING: neither local nor " + name
         if self.local is None:
             text = f"{name} only"
         elif self.remote is None:
@@ -327,22 +322,21 @@ class Tip:
             text = f"local and {name} diverged ({self.ahead} ahead, {self.behind} behind)"
         if self.remote is not None and role.remote_branch is None:
             text += f"; {CONFIG} lists no remote_branch for it"
-        if descent:
-            text += f"; {descent}"
-        return f"planned; {text}" if role.planned else text
+        if role.holds:
+            text += f"; holds {role.holds}"
+        if self.snapshot:
+            text += (f"; descends from the pre-export source snapshot {short(self.snapshot)}; "
+                     "carrying it onto the generated history is an owner decision")
+        return "planned; " * role.planned + text + "; paused" * role.paused
 
 
 def tip(git: Git, graph: Graph, role: Role) -> Tip:
     name = f"{graph.remote}/{role.remote_branch or role.branch}"
     local, remote = git.commit(local_ref(role)), git.commit(remote_ref(graph, role))
-    today = None
-    if role.today:
-        today = (git.commit(f"refs/heads/{role.today}")
-                 or git.commit(f"refs/remotes/{graph.remote}/{role.today}"))
     if local and remote and local != remote:
         return Tip(role, name, local, remote, git.count(local, f"^{remote}"),
-                   git.count(remote, f"^{local}"), today)
-    return Tip(role, name, local, remote, today=today)
+                   git.count(remote, f"^{local}"))
+    return Tip(role, name, local, remote)
 
 
 # ------------------------------------------------------------------ status
@@ -450,8 +444,7 @@ def collect(git: Git, graph: Graph) -> tuple[list, list]:
     tips = {key: tip(git, graph, role) for key, role in graph.roles.items()}
     for key, found in tips.items():
         if found.role.planned:
-            tips[key] = replace(found, snapshot=snapshot_under(git, graph,
-                                                               found.commit or found.today))
+            tips[key] = replace(found, snapshot=snapshot_under(git, graph, found.commit))
     edges = []
     for edge in graph.edges:
         up, down = tips[edge.up.key].commit, tips[edge.down.key].commit
@@ -926,18 +919,17 @@ def conflicted(git: Git, tree: Path) -> list[str]:
     return git.out("diff", "--name-only", "--diff-filter=U", cwd=tree).splitlines()
 
 
-def explain_planned(graph: Graph, edge: Edge) -> str:
+def explain_planned(git: Git, graph: Graph, edge: Edge) -> str:
     """What a planned edge lacks before `merge` can act on it."""
-    lines = [f"{edge.name} is planned in {CONFIG}; nothing was touched. Missing:"]
+    lines = [f"{edge.name} is planned in {CONFIG}; nothing was touched:"]
     for role in (edge.up, edge.down):
-        if not role.planned:
-            continue
-        lines.append(f"  the {role.key} role: no established branch {role.branch}"
-                     + (f" (its work is on {role.today} today)" if role.today else ""))
-    lines.append(f"To establish a role, create its branch from its upstream's tip (or rename "
-                 f"the branch that holds its work, rebased onto the generated history when it "
-                 f"descends from the pre-export snapshot), then remove `planned = true` from "
-                 f"its entry in {CONFIG}. Which branches get which names is the owner's decision")
+        if role.planned:
+            found = tip(git, graph, role)
+            found = replace(found, snapshot=snapshot_under(git, graph, found.commit))
+            lines.append(f"  {role.branch}: {found.relation()}")
+    lines.append(f"To establish a role, create its branch from its upstream's tip, or carry the "
+                 f"work its branch holds onto the generated history, then remove "
+                 f"`planned = true` from its entry in {CONFIG}. When is the owner's decision")
     return "\n".join(lines)
 
 
@@ -949,9 +941,9 @@ def merge(root: Path, graph: Graph, name: str, *, push: bool = False, yes_push: 
     if edge.kind != "merge":
         raise RippleError(f"{down.key} takes its work by {edge.kind}, not merge "
                           f"(`gruntz ripple {edge.kind}`); it never takes a hand-made commit")
-    if edge.planned:
-        raise RippleError(explain_planned(graph, edge))
     git = Git(root)
+    if edge.planned:
+        raise RippleError(explain_planned(git, graph, edge))
     require_push_allowed(graph, down, push, yes_push)
     if git.dirty():
         raise RippleError("refusing to run in a dirty checkout: commit or remove the changes "
@@ -1021,7 +1013,7 @@ def main(argv=None, root: Path | None = None) -> int:
                        ("merge", "merge the upstream role's tip into ROLE and check it")):
         p = sub.add_parser(name, help=text)
         if name == "merge":
-            p.add_argument("role", help="engine to merge source, new-world to merge engine")
+            p.add_argument("role", help="the role that takes the work: monolith merges source")
         else:
             p.add_argument("--fresh", action="store_true",
                            help="the first export onto a branch this tool did not make: start a "

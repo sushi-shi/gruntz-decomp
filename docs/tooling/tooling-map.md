@@ -304,7 +304,7 @@ two; see [source export](clean-source.md).
 
 | verb | module | what it does |
 | :-- | :-- | :-- |
-| `gruntz ripple status\|export\|merge` | `gruntz.ripple` | the branch roles of `config/branches.toml` (decomp -> source -> engine -> new-world): which role is behind its upstream, `gruntz clean` output as the next commit of the generated source branch once its checks passed on a fresh clone (`--fresh`: as the first commit of a new history), and a checked merge of a role's upstream; local unless `--push --yes-push` ([branches](ripple.md)) |
+| `gruntz ripple status\|export\|merge` | `gruntz.ripple` | the branch roles of `config/branches.toml` (decomp -> source -> monolith): which role is behind its upstream, `gruntz clean` output as the next commit of the generated source branch once its checks passed on a fresh clone (`--fresh`: as the first commit of a new history), and a checked merge of a role's upstream; local unless `--push --yes-push` ([branches](ripple.md)) |
 
 ## The read-only query surfaces
 
