@@ -114,8 +114,8 @@ field:TranType::A	field	TranType::A	include/ButeMgr/TranType.h	2	ours				9ba1c98
 field:TranType::ActionType	field	TranType::ActionType	include/ButeMgr/TranType.h	1	ours				9ba1c9811af7	pending	
 field:TranType::B	field	TranType::B	include/ButeMgr/TranType.h	1	ours				9ba1c9811af7	pending	
 struct:TranType	struct	TranType	include/ButeMgr/TranType.h	1	lineage	bute-scanner-source-layer		not judged: no destructor or default constructor has a jump	a5ee181f5fc7	auto:lineage	
-file:ComOutRef.h	file	ComOutRef.h	include/ComOutRef.h	8	ours				0797d24802be	pending	
-class:ComOutRef	class	ComOutRef	include/ComOutRef.h	6	ours			not judged: no destructor or default constructor has a jump	d135f3c28a53	pending	
+file:ComOutRef.h	file	ComOutRef.h	include/ComOutRef.h	7	ours				0797d24802be	pending	
+class:ComOutRef	class	ComOutRef	include/ComOutRef.h	5	ours			not judged: no destructor or default constructor has a jump	d135f3c28a53	pending	
 field:ComOutRef::m_asTyped	field	ComOutRef::m_asTyped	include/ComOutRef.h	0	ours				3100a0f18750	pending	
 field:ComOutRef::m_asVoid	field	ComOutRef::m_asVoid	include/ComOutRef.h	0	ours				3100a0f18750	pending	
 function:PtrOut	function	PtrOut	include/ComOutRef.h	0	ours			not judged: no retail address	dd2765b553ce	pending	
@@ -195,7 +195,7 @@ macro:BLEND565_GREEN_INDEX	macro	BLEND565_GREEN_INDEX	include/DDrawMgr/BlendTabl
 macro:BLEND565_RED_INDEX	macro	BLEND565_RED_INDEX	include/DDrawMgr/BlendTable.h	7	ours				8487da0f11b5	pending	
 macro:BLEND_BLUE_INDEX	macro	BLEND_BLUE_INDEX	include/DDrawMgr/BlendTable.h	14	ours				8487da0f11b5	pending	
 file:ColorDepth.h	file	ColorDepth.h	include/DDrawMgr/ColorDepth.h	175	ours				3e32a7c9f70c	pending	
-enum:ColorDepth	enum	ColorDepth	include/DDrawMgr/ColorDepth.h	83	ours				786f43a481d7	pending	
+enum:ColorDepth	enum	ColorDepth	include/DDrawMgr/ColorDepth.h	87	ours				786f43a481d7	pending	
 enumerator:ColorDepth::BPP_MONO_1	enumerator	ColorDepth::BPP_MONO_1	include/DDrawMgr/ColorDepth.h	2	ours				e0d1e9502c30	pending	
 enumerator:ColorDepth::BPP_PALETTED_2	enumerator	ColorDepth::BPP_PALETTED_2	include/DDrawMgr/ColorDepth.h	2	ours				e0d1e9502c30	pending	
 enumerator:ColorDepth::BPP_PALETTED_4	enumerator	ColorDepth::BPP_PALETTED_4	include/DDrawMgr/ColorDepth.h	2	ours				e0d1e9502c30	pending	
@@ -226,13 +226,13 @@ enumerator:FileImageFormat::FMT_BMP	enumerator	FileImageFormat::FMT_BMP	include/
 enumerator:FileImageFormat::FMT_PCX	enumerator	FileImageFormat::FMT_PCX	include/DDrawMgr/DDSurface.h	6	ours				65f4d7fa0b1f	pending	
 enumerator:FileImageFormat::FMT_PID	enumerator	FileImageFormat::FMT_PID	include/DDrawMgr/DDSurface.h	10	ours				65f4d7fa0b1f	pending	
 enumerator:FileImageFormat::FMT_RID	enumerator	FileImageFormat::FMT_RID	include/DDrawMgr/DDSurface.h	6	ours				65f4d7fa0b1f	pending	
-enumerator:PID_EMBEDDED_PALETTE	enumerator	PID_EMBEDDED_PALETTE	include/DDrawMgr/DDSurface.h	5	ours				65f4d7fa0b1f	pending	
+enumerator:PID_EMBEDDED_PALETTE	enumerator	PID_EMBEDDED_PALETTE	include/DDrawMgr/DDSurface.h	6	ours				65f4d7fa0b1f	pending	
 enumerator:PID_FILL_IS_WORD	enumerator	PID_FILL_IS_WORD	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	pending	
-enumerator:PID_GRAMMAR_SKIPRUN	enumerator	PID_GRAMMAR_SKIPRUN	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
+enumerator:PID_GRAMMAR_SKIPRUN	enumerator	PID_GRAMMAR_SKIPRUN	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	pending	
 enumerator:PID_SRC_8BPP	enumerator	PID_SRC_8BPP	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
 enumerator:PID_SRC_8BPP_SHADE	enumerator	PID_SRC_8BPP_SHADE	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	pending	
-enumerator:PID_SYSTEM_MEMORY	enumerator	PID_SYSTEM_MEMORY	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
-enumerator:PID_TRANSPARENCY	enumerator	PID_TRANSPARENCY	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	pending	
+enumerator:PID_SYSTEM_MEMORY	enumerator	PID_SYSTEM_MEMORY	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	pending	
+enumerator:PID_TRANSPARENCY	enumerator	PID_TRANSPARENCY	include/DDrawMgr/DDSurface.h	3	ours				65f4d7fa0b1f	pending	
 enumerator:PID_VIDEO_MEMORY	enumerator	PID_VIDEO_MEMORY	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
 field:CDDSurface::m_apiDesc	field	CDDSurface::m_apiDesc	include/DDrawMgr/DDSurface.h	159	ours				5f8bb4b2280f	pending	
 field:CDDSurface::m_bitDepth	field	CDDSurface::m_bitDepth	include/DDrawMgr/DDSurface.h	10	ours				5f8bb4b2280f	pending	
@@ -393,44 +393,36 @@ struct:CTransientPixel	struct	CTransientPixel	include/DDrawMgr/DDrawPlacedWorker
 file:DDrawPolyFill.h	file	DDrawPolyFill.h	include/DDrawMgr/DDrawPolyFill.h	1	ours				f662d7a9b706	pending	
 file:DDrawShadeBlit.h	file	DDrawShadeBlit.h	include/DDrawMgr/DDrawShadeBlit.h	6	ours				e8e56f77faf1	keep	names what the unit holds; no string quotes a file name
 class:CDDrawShadeBlit	class	CDDrawShadeBlit	include/DDrawMgr/DDrawShadeBlit.h	33	ours			not judged: no destructor or default constructor has a jump	6ca7b524e97f	keep	read with every reader and writer in the lane; the name fits
-enumerator:SHADE16_LEVEL_INDEX_SHIFT	enumerator	SHADE16_LEVEL_INDEX_SHIFT	include/DDrawMgr/DDrawShadeBlit.h	4	ours				ec2d98a05f1e	pending	
-enumerator:SHADE16_LEVEL_SHIFT	enumerator	SHADE16_LEVEL_SHIFT	include/DDrawMgr/DDrawShadeBlit.h	4	ours				ec2d98a05f1e	pending	
-enumerator:SHADE_LIGHT_MAX	enumerator	SHADE_LIGHT_MAX	include/DDrawMgr/DDrawShadeBlit.h	2	ours				ec2d98a05f1e	pending	
+enumerator:SHADE16_LEVEL_INDEX_SHIFT	enumerator	SHADE16_LEVEL_INDEX_SHIFT	include/DDrawMgr/DDrawShadeBlit.h	4	ours				ec2d98a05f1e	keep	one light level of a 16-bit table holds 4096 colours
+enumerator:SHADE16_LEVEL_SHIFT	enumerator	SHADE16_LEVEL_SHIFT	include/DDrawMgr/DDrawShadeBlit.h	4	ours				ec2d98a05f1e	keep	the light level is the high four bits of the source byte
+enumerator:SHADE_LIGHT_MAX	enumerator	SHADE_LIGHT_MAX	include/DDrawMgr/DDrawShadeBlit.h	2	ours				ec2d98a05f1e	keep	the light value at which SHADE_LERP_LEVEL gives the source
 enumerator:SHADE_LIGHT_MIDPOINT	enumerator	SHADE_LIGHT_MIDPOINT	include/DDrawMgr/DDrawShadeBlit.h	1	ours				ec2d98a05f1e	keep	fits every use
 enumerator:SHADE_RLE_MAX_RUN	enumerator	SHADE_RLE_MAX_RUN	include/DDrawMgr/DDrawShadeBlit.h	2	ours				ec2d98a05f1e	keep	fits every use
 enumerator:SHADE_RLE_TRANSPARENT_FLAG	enumerator	SHADE_RLE_TRANSPARENT_FLAG	include/DDrawMgr/DDrawShadeBlit.h	48	ours				ec2d98a05f1e	keep	fits every use
-field:CDDrawShadeBlit::m_blueTable	field	CDDrawShadeBlit::m_blueTable	include/DDrawMgr/DDrawShadeBlit.h	13	ours				4f87633cd5c3	pending	
+field:CDDrawShadeBlit::m_blueTable	field	CDDrawShadeBlit::m_blueTable	include/DDrawMgr/DDrawShadeBlit.h	13	ours				4f87633cd5c3	keep	one blend level of g_BlendBlue
 field:CDDrawShadeBlit::m_colorKey	field	CDDrawShadeBlit::m_colorKey	include/DDrawMgr/DDrawShadeBlit.h	8	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_doubleScanlines	field	CDDrawShadeBlit::m_doubleScanlines	include/DDrawMgr/DDrawShadeBlit.h	11	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-field:CDDrawShadeBlit::m_drawType	field	CDDrawShadeBlit::m_drawType	include/DDrawMgr/DDrawShadeBlit.h	10	ours				4f87633cd5c3	rename:m_shadeMode	proposal: its type is ShadeMode; same outside users as m_palDescr
-field:CDDrawShadeBlit::m_dstBpp	field	CDDrawShadeBlit::m_dstBpp	include/DDrawMgr/DDrawShadeBlit.h	41	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-field:CDDrawShadeBlit::m_greenTable	field	CDDrawShadeBlit::m_greenTable	include/DDrawMgr/DDrawShadeBlit.h	13	ours				4f87633cd5c3	pending	
+field:CDDrawShadeBlit::m_drawType	field	CDDrawShadeBlit::m_drawType	include/DDrawMgr/DDrawShadeBlit.h	15	ours				4f87633cd5c3	rename:m_shadeMode	proposal: its type is ShadeMode; same outside users as m_palDescr
+field:CDDrawShadeBlit::m_dstBpp	field	CDDrawShadeBlit::m_dstBpp	include/DDrawMgr/DDrawShadeBlit.h	32	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
+field:CDDrawShadeBlit::m_greenTable	field	CDDrawShadeBlit::m_greenTable	include/DDrawMgr/DDrawShadeBlit.h	13	ours				4f87633cd5c3	keep	one blend level of g_BlendGreen
 field:CDDrawShadeBlit::m_height	field	CDDrawShadeBlit::m_height	include/DDrawMgr/DDrawShadeBlit.h	11	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-field:CDDrawShadeBlit::m_isRgb555	field	CDDrawShadeBlit::m_isRgb555	include/DDrawMgr/DDrawShadeBlit.h	8	ours				4f87633cd5c3	pending	
+field:CDDrawShadeBlit::m_isRgb555	field	CDDrawShadeBlit::m_isRgb555	include/DDrawMgr/DDrawShadeBlit.h	8	ours				4f87633cd5c3	keep	the destination is 5-5-5 and not 5-6-5
 field:CDDrawShadeBlit::m_light	field	CDDrawShadeBlit::m_light	include/DDrawMgr/DDrawShadeBlit.h	16	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_palDescr	field	CDDrawShadeBlit::m_palDescr	include/DDrawMgr/DDrawShadeBlit.h	29	ours				4f87633cd5c3	rename:m_shadeTable	proposal: it is a CShadeTable, and SBI_WellGoo.cpp, SBI_WarlordHead.cpp, WwdGameObject.cpp and GruntzMgr.cpp use it
 field:CDDrawShadeBlit::m_palette	field	CDDrawShadeBlit::m_palette	include/DDrawMgr/DDrawShadeBlit.h	25	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-field:CDDrawShadeBlit::m_redTable	field	CDDrawShadeBlit::m_redTable	include/DDrawMgr/DDrawShadeBlit.h	13	ours				4f87633cd5c3	pending	
-field:CDDrawShadeBlit::m_rleData	field	CDDrawShadeBlit::m_rleData	include/DDrawMgr/DDrawShadeBlit.h	168	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
+field:CDDrawShadeBlit::m_redTable	field	CDDrawShadeBlit::m_redTable	include/DDrawMgr/DDrawShadeBlit.h	13	ours				4f87633cd5c3	keep	one blend level of g_BlendRed
+field:CDDrawShadeBlit::m_rleData	field	CDDrawShadeBlit::m_rleData	include/DDrawMgr/DDrawShadeBlit.h	146	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_rleLen	field	CDDrawShadeBlit::m_rleLen	include/DDrawMgr/DDrawShadeBlit.h	28	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-field:CDDrawShadeBlit::m_srcBpp	field	CDDrawShadeBlit::m_srcBpp	include/DDrawMgr/DDrawShadeBlit.h	52	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
+field:CDDrawShadeBlit::m_srcBpp	field	CDDrawShadeBlit::m_srcBpp	include/DDrawMgr/DDrawShadeBlit.h	50	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_width	field	CDDrawShadeBlit::m_width	include/DDrawMgr/DDrawShadeBlit.h	45	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-field:PidWriteHeader::m_fill	field	PidWriteHeader::m_fill	include/DDrawMgr/DDrawShadeBlit.h	2	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:PidWriteHeader::m_flags	field	PidWriteHeader::m_flags	include/DDrawMgr/DDrawShadeBlit.h	5	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-field:PidWriteHeader::m_formatTag	field	PidWriteHeader::m_formatTag	include/DDrawMgr/DDrawShadeBlit.h	1	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:PidWriteHeader::m_height	field	PidWriteHeader::m_height	include/DDrawMgr/DDrawShadeBlit.h	1	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
+field:PidWriteHeader::m_id	field	PidWriteHeader::m_id	include/DDrawMgr/DDrawShadeBlit.h	1	ours				4f87633cd5c3	keep	renamed from PidWriteHeader::m_formatTag. done: CDib::InitPid of the surviving dibmgr reads the words as id, flags, width, height, x, y, user1, user2
 field:PidWriteHeader::m_offsetX	field	PidWriteHeader::m_offsetX	include/DDrawMgr/DDrawShadeBlit.h	1	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:PidWriteHeader::m_offsetY	field	PidWriteHeader::m_offsetY	include/DDrawMgr/DDrawShadeBlit.h	1	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-field:PidWriteHeader::m_reserved1c	field	PidWriteHeader::m_reserved1c	include/DDrawMgr/DDrawShadeBlit.h	1	ours		address-name		c33e4d26faf1	keep	SavePid writes zero and no decoder reads it
+field:PidWriteHeader::m_user1	field	PidWriteHeader::m_user1	include/DDrawMgr/DDrawShadeBlit.h	2	ours				4f87633cd5c3	keep	renamed from PidWriteHeader::m_fill. done: as m_id; it holds the key index under IDF_KEYINDEX
+field:PidWriteHeader::m_user2	field	PidWriteHeader::m_user2	include/DDrawMgr/DDrawShadeBlit.h	1	ours				4f87633cd5c3	keep	renamed from PidWriteHeader::m_reserved1c. done: as m_id; resolves the identity marker
 field:PidWriteHeader::m_width	field	PidWriteHeader::m_width	include/DDrawMgr/DDrawShadeBlit.h	1	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-global:g_dstByLevelShadeTable	global	g_dstByLevelShadeTable	include/DDrawMgr/DDrawShadeBlit.h	2	ours				08c26959487d	keep	read with every reader and writer in the lane; the name fits
-global:g_dstBySrc16ShadeTable	global	g_dstBySrc16ShadeTable	include/DDrawMgr/DDrawShadeBlit.h	2	ours				08c26959487d	keep	read with every reader and writer in the lane; the name fits
-global:g_dstBySrcShadeTable	global	g_dstBySrcShadeTable	include/DDrawMgr/DDrawShadeBlit.h	2	ours				08c26959487d	keep	read with every reader and writer in the lane; the name fits
-global:g_greyShadeTable	global	g_greyShadeTable	include/DDrawMgr/DDrawShadeBlit.h	5	ours				08c26959487d	keep	read with every reader and writer in the lane; the name fits
-global:g_lerpLevelShadeTable	global	g_lerpLevelShadeTable	include/DDrawMgr/DDrawShadeBlit.h	2	ours				08c26959487d	keep	read with every reader and writer in the lane; the name fits
-global:g_palette16ShadeTable	global	g_palette16ShadeTable	include/DDrawMgr/DDrawShadeBlit.h	4	ours				08c26959487d	keep	read with every reader and writer in the lane; the name fits
-global:g_scratch	global	g_scratch	include/DDrawMgr/DDrawShadeBlit.h	40	ours				08c26959487d	keep	read with every reader and writer in the lane; the name fits
-global:g_srcByLevelShadeTable	global	g_srcByLevelShadeTable	include/DDrawMgr/DDrawShadeBlit.h	2	ours				08c26959487d	keep	read with every reader and writer in the lane; the name fits
 method:CDDrawShadeBlit::Blit	method	CDDrawShadeBlit::Blit	include/DDrawMgr/DDrawShadeBlit.h	6	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
 method:CDDrawShadeBlit::BlitAt	method	CDDrawShadeBlit::BlitAt	include/DDrawMgr/DDrawShadeBlit.h	0	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
 method:CDDrawShadeBlit::BlitCopyForward	method	CDDrawShadeBlit::BlitCopyForward	include/DDrawMgr/DDrawShadeBlit.h	1	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
@@ -441,20 +433,20 @@ method:CDDrawShadeBlit::Build	method	CDDrawShadeBlit::Build	include/DDrawMgr/DDr
 method:CDDrawShadeBlit::BuildFromSurface	method	CDDrawShadeBlit::BuildFromSurface	include/DDrawMgr/DDrawShadeBlit.h	0	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
 method:CDDrawShadeBlit::BuildRle	method	CDDrawShadeBlit::BuildRle	include/DDrawMgr/DDrawShadeBlit.h	1	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
 method:CDDrawShadeBlit::ConvertRow	method	CDDrawShadeBlit::ConvertRow	include/DDrawMgr/DDrawShadeBlit.h	5	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
-method:CDDrawShadeBlit::ConvertRowDouble	method	CDDrawShadeBlit::ConvertRowDouble	include/DDrawMgr/DDrawShadeBlit.h	5	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
-method:CDDrawShadeBlit::ConvertRowDoubleFwd	method	CDDrawShadeBlit::ConvertRowDoubleFwd	include/DDrawMgr/DDrawShadeBlit.h	5	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
-method:CDDrawShadeBlit::ConvertRowFlip	method	CDDrawShadeBlit::ConvertRowFlip	include/DDrawMgr/DDrawShadeBlit.h	5	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
-method:CDDrawShadeBlit::CopyRow	method	CDDrawShadeBlit::CopyRow	include/DDrawMgr/DDrawShadeBlit.h	5	ours			not judged: no retail address	c6c21d9c9a3e	pending	
-method:CDDrawShadeBlit::CopyRowFlip	method	CDDrawShadeBlit::CopyRowFlip	include/DDrawMgr/DDrawShadeBlit.h	5	ours			not judged: no retail address	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
+method:CDDrawShadeBlit::ConvertRowDoubleForward	method	CDDrawShadeBlit::ConvertRowDoubleForward	include/DDrawMgr/DDrawShadeBlit.h	5	ours			not judged: library object	c6c21d9c9a3e	keep	renamed from CDDrawShadeBlit::ConvertRowDoubleFwd. done: the pair of ConvertRowDoubleMirrored
+method:CDDrawShadeBlit::ConvertRowDoubleMirrored	method	CDDrawShadeBlit::ConvertRowDoubleMirrored	include/DDrawMgr/DDrawShadeBlit.h	5	ours			not judged: library object	c6c21d9c9a3e	keep	renamed from CDDrawShadeBlit::ConvertRowDouble. done: only BlitShadedMirrored calls it
+method:CDDrawShadeBlit::ConvertRowMirrored	method	CDDrawShadeBlit::ConvertRowMirrored	include/DDrawMgr/DDrawShadeBlit.h	5	ours			not judged: library object	c6c21d9c9a3e	keep	renamed from CDDrawShadeBlit::ConvertRowFlip. done: BlitShadedMirrored calls it; flip means upside down in this class
+method:CDDrawShadeBlit::CopyRow	method	CDDrawShadeBlit::CopyRow	include/DDrawMgr/DDrawShadeBlit.h	5	ours			not judged: no retail address	c6c21d9c9a3e	keep	one opaque run, left to right; the pair of CopyRowMirrored
+method:CDDrawShadeBlit::CopyRowMirrored	method	CDDrawShadeBlit::CopyRowMirrored	include/DDrawMgr/DDrawShadeBlit.h	5	ours			not judged: no retail address	c6c21d9c9a3e	keep	renamed from CDDrawShadeBlit::CopyRowFlip. done: BlitCopyMirrored calls it; flip means upside down in this class
 method:CDDrawShadeBlit::Decompress	method	CDDrawShadeBlit::Decompress	include/DDrawMgr/DDrawShadeBlit.h	0	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
 method:CDDrawShadeBlit::EncodeRle16	method	CDDrawShadeBlit::EncodeRle16	include/DDrawMgr/DDrawShadeBlit.h	1	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
 method:CDDrawShadeBlit::LoadFromFile	method	CDDrawShadeBlit::LoadFromFile	include/DDrawMgr/DDrawShadeBlit.h	0	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
 method:CDDrawShadeBlit::SavePid	method	CDDrawShadeBlit::SavePid	include/DDrawMgr/DDrawShadeBlit.h	0	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
 method:CDDrawShadeBlit::Select	method	CDDrawShadeBlit::Select	include/DDrawMgr/DDrawShadeBlit.h	7	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
-method:CDDrawShadeBlit::Teardown	method	CDDrawShadeBlit::Teardown	include/DDrawMgr/DDrawShadeBlit.h	1	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
+method:CDDrawShadeBlit::Teardown	method	CDDrawShadeBlit::Teardown	include/DDrawMgr/DDrawShadeBlit.h	1	ours			not judged: library object	c6c21d9c9a3e	rename:~CDDrawShadeBlit	proposal: it is the destructor. CImage::Unload calls it and then operator delete under one null test, which is what delete m_owned compiles to (measured); CImage.cpp is on another lane
 method:CDDrawShadeBlit::WritePidFile	method	CDDrawShadeBlit::WritePidFile	include/DDrawMgr/DDrawShadeBlit.h	1	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
 struct:PidWriteHeader	struct	PidWriteHeader	include/DDrawMgr/DDrawShadeBlit.h	4	ours			not judged: no destructor or default constructor has a jump	7ae4e7f923fe	keep	read with every reader and writer in the lane; the name fits
-typedef:ShadeRect	typedef	ShadeRect	include/DDrawMgr/DDrawShadeBlit.h	30	ours				d942319f42a4	keep	fits every use
+typedef:ShadeRect	typedef	ShadeRect	include/DDrawMgr/DDrawShadeBlit.h	8	ours				d942319f42a4	rename:RECT	proposal: an alias of tagRECT that only CImage.cpp still uses; drop it there and here
 file:DDrawSubMgrPages.h	file	DDrawSubMgrPages.h	include/DDrawMgr/DDrawSubMgrPages.h	47	ours				64b6f1268ece	pending	
 class:CDDrawFrontSurface	class	CDDrawFrontSurface	include/DDrawMgr/DDrawSubMgrPages.h	14	ours			not judged: no destructor or default constructor has a jump	976ad345e945	pending	
 class:CDisplayBuffers	class	CDisplayBuffers	include/DDrawMgr/DDrawSubMgrPages.h	33	ours			not judged: no destructor or default constructor has a jump	976ad345e945	pending	
@@ -571,7 +563,7 @@ method:CWap::ShutdownSound	method	CWap::ShutdownSound	include/DDrawMgr/DDrawSurf
 method:CWap::SoundRegistry	method	CWap::SoundRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	337	ours			not judged: no retail address	cf0a8494f607	pending	
 struct:CSnapshotHeader	struct	CSnapshotHeader	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours			not judged: no destructor or default constructor has a jump	0eaddd15e1ed	pending	
 typedef:DDrawSurfaceMgrFlags	typedef	DDrawSurfaceMgrFlags	include/DDrawMgr/DDrawSurfaceMgr.h	11	ours				c611e7cd2658	pending	
-typedef:SurfaceRestoreFn	typedef	SurfaceRestoreFn	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				c611e7cd2658	pending	
+typedef:SurfaceRestoreFn	typedef	SurfaceRestoreFn	include/DDrawMgr/DDrawSurfaceMgr.h	5	ours				c611e7cd2658	pending	
 typedef:WorldSerializationCallback	typedef	WorldSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	7	ours				c611e7cd2658	pending	
 file:DDrawSurfaceMgrInline.h	file	DDrawSurfaceMgrInline.h	include/DDrawMgr/DDrawSurfaceMgrInline.h	1	ours				4a58634e1dbe	keep	inline members of the classes CWap owns
 file:DDrawSurfacePair.h	file	DDrawSurfacePair.h	include/DDrawMgr/DDrawSurfacePair.h	34	ours				24313a8326be	pending	
@@ -596,7 +588,7 @@ method:CVirtPage::SetGeom	method	CVirtPage::SetGeom	include/DDrawMgr/DDrawSurfac
 method:CVirtPage::Unload	method	CVirtPage::Unload	include/DDrawMgr/DDrawSurfacePair.h	2	ours			not judged: library object	8a5dc62c5fb7	pending	
 typedef:RenderBufferFlags	typedef	RenderBufferFlags	include/DDrawMgr/DDrawSurfacePair.h	3	ours				b22c365270f9	pending	
 file:DDrawWorker.h	file	DDrawWorker.h	include/DDrawMgr/DDrawWorker.h	155	ours				f7069926c3df	pending	
-class:CImageSet	class	CImageSet	include/DDrawMgr/DDrawWorker.h	150	ours			not judged: no destructor or default constructor has a jump	2781835557a0	pending	
+class:CImageSet	class	CImageSet	include/DDrawMgr/DDrawWorker.h	145	ours			not judged: no destructor or default constructor has a jump	2781835557a0	pending	
 field:CImageSet::m_frames	field	CImageSet::m_frames	include/DDrawMgr/DDrawWorker.h	41	ours				f75870348fa9	pending	
 field:CImageSet::m_maxIndex	field	CImageSet::m_maxIndex	include/DDrawMgr/DDrawWorker.h	13	ours				f75870348fa9	pending	
 field:CImageSet::m_minIndex	field	CImageSet::m_minIndex	include/DDrawMgr/DDrawWorker.h	15	ours				f75870348fa9	pending	
@@ -725,101 +717,91 @@ method:CTransientDrawList::IsReady	method	CTransientDrawList::IsReady	include/DD
 method:CTransientDrawList::IsValid	method	CTransientDrawList::IsValid	include/DDrawMgr/DDrawWorkerList.h	0	ours			not judged: library object	e10fbed0bfdb	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CTransientDrawList::RenderAndPrune	method	CTransientDrawList::RenderAndPrune	include/DDrawMgr/DDrawWorkerList.h	2	ours			not judged: library object	e10fbed0bfdb	pending	
 method:CTransientDrawList::Unload	method	CTransientDrawList::Unload	include/DDrawMgr/DDrawWorkerList.h	1	ours			not judged: library object	e10fbed0bfdb	pending	
-file:DDrawWorkerRegistry.h	file	DDrawWorkerRegistry.h	include/DDrawMgr/DDrawWorkerRegistry.h	40	ours				90d112258615	pending	
-class:CImageSetRegistry	class	CImageSetRegistry	include/DDrawMgr/DDrawWorkerRegistry.h	40	ours			not judged: no destructor or default constructor has a jump	abab73274ec7	pending	
-field:CImageSetRegistry::m_imageSetsByName	field	CImageSetRegistry::m_imageSetsByName	include/DDrawMgr/DDrawWorkerRegistry.h	33	ours				d4721b39c5aa	pending	
-method:CImageSetRegistry::ClearImageSets	method	CImageSetRegistry::ClearImageSets	include/DDrawMgr/DDrawWorkerRegistry.h	2	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::CreateBlankFrameByKey	method	CImageSetRegistry::CreateBlankFrameByKey	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::CreateBlankFrameForImageSet	method	CImageSetRegistry::CreateBlankFrameForImageSet	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::CreateDescriptorFrameByKey	method	CImageSetRegistry::CreateDescriptorFrameByKey	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::CreateDescriptorFrameForImageSet	method	CImageSetRegistry::CreateDescriptorFrameForImageSet	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::FindFrameIdentity	method	CImageSetRegistry::FindFrameIdentity	include/DDrawMgr/DDrawWorkerRegistry.h	27	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::GetMemoryUsageByPrefix	method	CImageSetRegistry::GetMemoryUsageByPrefix	include/DDrawMgr/DDrawWorkerRegistry.h	6	ours			not judged: library object	c584e067ef35	pending	
+file:DDrawWorkerRegistry.h	file	DDrawWorkerRegistry.h	include/DDrawMgr/DDrawWorkerRegistry.h	40	ours				90d112258615	rename:ImageSetRegistry.h	proposal with the .cpp: the class is CImageSetRegistry and nothing here is a worker
+class:CImageSetRegistry	class	CImageSetRegistry	include/DDrawMgr/DDrawWorkerRegistry.h	40	ours			not judged: no destructor or default constructor has a jump	abab73274ec7	rename:CImageSetMgr	proposal, inferred: the jump table proves CSoundMgr, CAniMgr, CLogicMgr and the sprite manager as C<X>Mgr; no jump mentions this one. 9 files name it
+field:CImageSetRegistry::m_imageSetsByName	field	CImageSetRegistry::m_imageSetsByName	include/DDrawMgr/DDrawWorkerRegistry.h	33	ours				d4721b39c5aa	keep	the map from name to CImageSet
+method:CImageSetRegistry::ClearImageSets	method	CImageSetRegistry::ClearImageSets	include/DDrawMgr/DDrawWorkerRegistry.h	2	ours			not judged: library object	c584e067ef35	keep	deletes every set
+method:CImageSetRegistry::CreateBlankFrameByKey	method	CImageSetRegistry::CreateBlankFrameByKey	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	keep	CreateBlankFrame of the named set, which it makes when missing
+method:CImageSetRegistry::CreateBlankFrameForImageSet	method	CImageSetRegistry::CreateBlankFrameForImageSet	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	keep	CreateBlankFrame of the given set
+method:CImageSetRegistry::CreateDescriptorFrameByKey	method	CImageSetRegistry::CreateDescriptorFrameByKey	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	keep	CreateDescriptorFrame of the named set, which it makes when missing
+method:CImageSetRegistry::CreateDescriptorFrameForImageSet	method	CImageSetRegistry::CreateDescriptorFrameForImageSet	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	keep	CreateDescriptorFrame of the given set
+method:CImageSetRegistry::FindFrameIdentity	method	CImageSetRegistry::FindFrameIdentity	include/DDrawMgr/DDrawWorkerRegistry.h	27	ours			not judged: library object	c584e067ef35	keep	name and index of a frame, for the saved games
+method:CImageSetRegistry::GetMemoryUsageByPrefix	method	CImageSetRegistry::GetMemoryUsageByPrefix	include/DDrawMgr/DDrawWorkerRegistry.h	6	ours			not judged: library object	c584e067ef35	keep	sum over the sets whose name begins so, or all
 method:CImageSetRegistry::GetType	method	CImageSetRegistry::GetType	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
-method:CImageSetRegistry::HasWithPrefix	method	CImageSetRegistry::HasWithPrefix	include/DDrawMgr/DDrawWorkerRegistry.h	14	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::InsertFrameByKey	method	CImageSetRegistry::InsertFrameByKey	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::InsertFrameForImageSet	method	CImageSetRegistry::InsertFrameForImageSet	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::IsReady	method	CImageSetRegistry::IsReady	include/DDrawMgr/DDrawWorkerRegistry.h	1	ours			not judged: library object	c584e067ef35	pending	
+method:CImageSetRegistry::HasWithPrefix	method	CImageSetRegistry::HasWithPrefix	include/DDrawMgr/DDrawWorkerRegistry.h	14	ours			not judged: library object	c584e067ef35	keep	as in CAniMgr and CSoundMgr
+method:CImageSetRegistry::InsertFrameByKey	method	CImageSetRegistry::InsertFrameByKey	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	keep	InsertFrame of the named set, which it makes when missing
+method:CImageSetRegistry::InsertFrameForImageSet	method	CImageSetRegistry::InsertFrameForImageSet	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	keep	InsertFrame of the given set
+method:CImageSetRegistry::IsReady	method	CImageSetRegistry::IsReady	include/DDrawMgr/DDrawWorkerRegistry.h	1	ours			not judged: library object	c584e067ef35	keep	override of CWapObj; clears the blit effects
 method:CImageSetRegistry::IsValid	method	CImageSetRegistry::IsValid	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
-method:CImageSetRegistry::LoadFrameByKey	method	CImageSetRegistry::LoadFrameByKey	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::LoadFrameForImageSet	method	CImageSetRegistry::LoadFrameForImageSet	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::LoadImageSetsFromDirectory	method	CImageSetRegistry::LoadImageSetsFromDirectory	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::LoadImageSetsFromTree	method	CImageSetRegistry::LoadImageSetsFromTree	include/DDrawMgr/DDrawWorkerRegistry.h	18	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::ReloadImageSetsFromTree	method	CImageSetRegistry::ReloadImageSetsFromTree	include/DDrawMgr/DDrawWorkerRegistry.h	11	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::RemoveByKey	method	CImageSetRegistry::RemoveByKey	include/DDrawMgr/DDrawWorkerRegistry.h	1	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::RemoveImageSet	method	CImageSetRegistry::RemoveImageSet	include/DDrawMgr/DDrawWorkerRegistry.h	1	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::RemoveWithPrefix	method	CImageSetRegistry::RemoveWithPrefix	include/DDrawMgr/DDrawWorkerRegistry.h	8	ours			not judged: library object	c584e067ef35	pending	
-method:CImageSetRegistry::Unload	method	CImageSetRegistry::Unload	include/DDrawMgr/DDrawWorkerRegistry.h	1	ours			not judged: library object	c584e067ef35	pending	
+method:CImageSetRegistry::LoadFrameByKey	method	CImageSetRegistry::LoadFrameByKey	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	keep	LoadFrame of the named set, which it makes when missing
+method:CImageSetRegistry::LoadFrameForImageSet	method	CImageSetRegistry::LoadFrameForImageSet	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	keep	LoadFrame of the given set
+method:CImageSetRegistry::LoadImageSetsFromDirectory	method	CImageSetRegistry::LoadImageSetsFromDirectory	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			not judged: library object	c584e067ef35	keep	LoadImageSetsFromTree of a named directory
+method:CImageSetRegistry::LoadImageSetsFromTree	method	CImageSetRegistry::LoadImageSetsFromTree	include/DDrawMgr/DDrawWorkerRegistry.h	18	ours			not judged: library object	c584e067ef35	keep	one set for every directory below, named with the separator
+method:CImageSetRegistry::ReloadImageSetsFromTree	method	CImageSetRegistry::ReloadImageSetsFromTree	include/DDrawMgr/DDrawWorkerRegistry.h	11	ours			not judged: library object	c584e067ef35	keep	the same walk over sets that exist
+method:CImageSetRegistry::RemoveByKey	method	CImageSetRegistry::RemoveByKey	include/DDrawMgr/DDrawWorkerRegistry.h	1	ours			not judged: library object	c584e067ef35	keep	deletes the named set
+method:CImageSetRegistry::RemoveImageSet	method	CImageSetRegistry::RemoveImageSet	include/DDrawMgr/DDrawWorkerRegistry.h	1	ours			not judged: library object	c584e067ef35	keep	deletes the given set
+method:CImageSetRegistry::RemoveWithPrefix	method	CImageSetRegistry::RemoveWithPrefix	include/DDrawMgr/DDrawWorkerRegistry.h	8	ours			not judged: library object	c584e067ef35	keep	as in CAniMgr and CSoundMgr
+method:CImageSetRegistry::Unload	method	CImageSetRegistry::Unload	include/DDrawMgr/DDrawWorkerRegistry.h	1	ours			not judged: library object	c584e067ef35	keep	override of CWapObj
 file:DirPal.h	file	DirPal.h	include/DDrawMgr/DirPal.h	3	ours				bb56cbed05c3	keep	names what the unit holds; no string quotes a file name
-field:LogPal256::m_lp	field	LogPal256::m_lp	include/DDrawMgr/DirPal.h	1	ours				b037fdf1c559	keep	read with every reader and writer in the lane; the name fits
-field:LogPal256::m_palNumEntries	field	LogPal256::m_palNumEntries	include/DDrawMgr/DirPal.h	3	ours				b037fdf1c559	keep	read with every reader and writer in the lane; the name fits
-field:LogPal256::m_palPalEntry	field	LogPal256::m_palPalEntry	include/DDrawMgr/DirPal.h	12	ours				b037fdf1c559	keep	read with every reader and writer in the lane; the name fits
-field:LogPal256::m_palVersion	field	LogPal256::m_palVersion	include/DDrawMgr/DirPal.h	2	ours				b037fdf1c559	keep	read with every reader and writer in the lane; the name fits
+field:LogPal256::numEntries	field	LogPal256::numEntries	include/DDrawMgr/DirPal.h	3	ours				b037fdf1c559	keep	renamed from LogPal256::m_palNumEntries. read with every reader and writer in the lane; the name fits
+field:LogPal256::pes	field	LogPal256::pes	include/DDrawMgr/DirPal.h	12	ours				b037fdf1c559	keep	renamed from LogPal256::m_palPalEntry. read with every reader and writer in the lane; the name fits
+field:LogPal256::version	field	LogPal256::version	include/DDrawMgr/DirPal.h	2	ours				b037fdf1c559	keep	renamed from LogPal256::m_palVersion. read with every reader and writer in the lane; the name fits
 global:g_resModule	global	g_resModule	include/DDrawMgr/DirPal.h	4	ours				5154b8a2bfee	keep	read with every reader and writer in the lane; the name fits
 macro:COPY_BGRX_PALETTE	macro	COPY_BGRX_PALETTE	include/DDrawMgr/DirPal.h	4	ours				efe861d0f271	keep	does what its name says at every use
 macro:COPY_RGB_PALETTE	macro	COPY_RGB_PALETTE	include/DDrawMgr/DirPal.h	8	ours				efe861d0f271	keep	does what its name says at every use
 macro:COPY_RGB_PALETTE_DO	macro	COPY_RGB_PALETTE_DO	include/DDrawMgr/DirPal.h	3	ours				efe861d0f271	keep	does what its name says at every use
-union:LogPal256	union	LogPal256	include/DDrawMgr/DirPal.h	2	ours				617aba05e681	keep	read with every reader and writer in the lane; the name fits
+struct:LogPal256	struct	LogPal256	include/DDrawMgr/DirPal.h	2	ours			not judged: no destructor or default constructor has a jump	f4cc4a64d5aa	keep	renamed from union:LogPal256. read with every reader and writer in the lane; the name fits
 file:DirectDrawMgr.h	file	DirectDrawMgr.h	include/DDrawMgr/DirectDrawMgr.h	20	ours				56c1ec62747f	pending	
-field:CDDPalette::m_active	field	CDDPalette::m_active	include/DDrawMgr/DirectDrawMgr.h	9	ours				146fc94c6050	pending	
-field:CDDPalette::m_colorCount	field	CDDPalette::m_colorCount	include/DDrawMgr/DirectDrawMgr.h	9	ours				146fc94c6050	pending	
-field:CDDPalette::m_durationMs	field	CDDPalette::m_durationMs	include/DDrawMgr/DirectDrawMgr.h	9	ours				146fc94c6050	pending	
-field:CDDPalette::m_entries	field	CDDPalette::m_entries	include/DDrawMgr/DirectDrawMgr.h	51	ours				146fc94c6050	pending	
-field:CDDPalette::m_firstColorIndex	field	CDDPalette::m_firstColorIndex	include/DDrawMgr/DirectDrawMgr.h	13	ours				146fc94c6050	pending	
-field:CDDPalette::m_fixedColor	field	CDDPalette::m_fixedColor	include/DDrawMgr/DirectDrawMgr.h	7	ours				146fc94c6050	pending	
-field:CDDPalette::m_lastElapsedMs	field	CDDPalette::m_lastElapsedMs	include/DDrawMgr/DirectDrawMgr.h	5	ours				146fc94c6050	pending	
-field:CDDPalette::m_palette	field	CDDPalette::m_palette	include/DDrawMgr/DirectDrawMgr.h	19	ours				146fc94c6050	pending	
-field:CDDPalette::m_pos	field	CDDPalette::m_pos	include/DDrawMgr/DirectDrawMgr.h	4	ours				146fc94c6050	pending	
-field:CDDPalette::m_readbackEntries	field	CDDPalette::m_readbackEntries	include/DDrawMgr/DirectDrawMgr.h	8	ours				146fc94c6050	pending	
-field:CDDPalette::m_reserved	field	CDDPalette::m_reserved	include/DDrawMgr/DirectDrawMgr.h	2	ours				146fc94c6050	pending	
-field:CDDPalette::m_sourcePalette	field	CDDPalette::m_sourcePalette	include/DDrawMgr/DirectDrawMgr.h	20	ours				146fc94c6050	pending	
-field:CDDPalette::m_startTimeMs	field	CDDPalette::m_startTimeMs	include/DDrawMgr/DirectDrawMgr.h	3	ours				146fc94c6050	pending	
-field:CDDPalette::m_targetPalette	field	CDDPalette::m_targetPalette	include/DDrawMgr/DirectDrawMgr.h	10	ours				146fc94c6050	pending	
+field:CDDPalette::m_active	field	CDDPalette::m_active	include/DDrawMgr/DirectDrawMgr.h	9	ours				146fc94c6050	keep	a fade is running
+field:CDDPalette::m_colorCount	field	CDDPalette::m_colorCount	include/DDrawMgr/DirectDrawMgr.h	9	ours				146fc94c6050	keep	range of the running fade
+field:CDDPalette::m_durationMs	field	CDDPalette::m_durationMs	include/DDrawMgr/DirectDrawMgr.h	9	ours				146fc94c6050	keep	length of the running fade
+field:CDDPalette::m_entries	field	CDDPalette::m_entries	include/DDrawMgr/DirectDrawMgr.h	48	ours				146fc94c6050	keep	the 256 entries as last set
+field:CDDPalette::m_firstColorIndex	field	CDDPalette::m_firstColorIndex	include/DDrawMgr/DirectDrawMgr.h	13	ours				146fc94c6050	keep	range of the running fade
+field:CDDPalette::m_fixedColor	field	CDDPalette::m_fixedColor	include/DDrawMgr/DirectDrawMgr.h	7	ours				146fc94c6050	keep	target colour of the running fade
+field:CDDPalette::m_lastElapsedMs	field	CDDPalette::m_lastElapsedMs	include/DDrawMgr/DirectDrawMgr.h	5	ours				146fc94c6050	keep	time of the last step
+field:CDDPalette::m_palette	field	CDDPalette::m_palette	include/DDrawMgr/DirectDrawMgr.h	19	ours				146fc94c6050	keep	the IDirectDrawPalette
+field:CDDPalette::m_pos	field	CDDPalette::m_pos	include/DDrawMgr/DirectDrawMgr.h	4	ours				146fc94c6050	keep	its position in CDirectDrawMgr::m_palettes
+field:CDDPalette::m_readbackEntries	field	CDDPalette::m_readbackEntries	include/DDrawMgr/DirectDrawMgr.h	8	ours				146fc94c6050	keep	entries read back by GetEntries
+field:CDDPalette::m_reserved	field	CDDPalette::m_reserved	include/DDrawMgr/DirectDrawMgr.h	2	ours				146fc94c6050	todo	the constructor and Destroy zero it and nothing reads it; Claw and Get Medieval hold the same bytes
+field:CDDPalette::m_sourcePalette	field	CDDPalette::m_sourcePalette	include/DDrawMgr/DirectDrawMgr.h	14	ours				146fc94c6050	keep	entries at the start of the fade
+field:CDDPalette::m_startTimeMs	field	CDDPalette::m_startTimeMs	include/DDrawMgr/DirectDrawMgr.h	3	ours				146fc94c6050	keep	timeGetTime at the start of the fade
+field:CDDPalette::m_targetPalette	field	CDDPalette::m_targetPalette	include/DDrawMgr/DirectDrawMgr.h	10	ours				146fc94c6050	keep	target entries of the running fade, NULL for a fixed colour
 field:DDModeInfo::m_bpp	field	DDModeInfo::m_bpp	include/DDrawMgr/DirectDrawMgr.h	6	ours				146fc94c6050	pending	
 field:DDModeInfo::m_height	field	DDModeInfo::m_height	include/DDrawMgr/DirectDrawMgr.h	3	ours				146fc94c6050	pending	
 field:DDModeInfo::m_width	field	DDModeInfo::m_width	include/DDrawMgr/DirectDrawMgr.h	3	ours				146fc94c6050	pending	
-field:DdDriverEnumFn::m_body	field	DdDriverEnumFn::m_body	include/DDrawMgr/DirectDrawMgr.h	1	ours				146fc94c6050	pending	
-field:DdDriverEnumFn::m_sdk	field	DdDriverEnumFn::m_sdk	include/DDrawMgr/DirectDrawMgr.h	1	ours				146fc94c6050	pending	
-field:DdModeEnumFn::m_body	field	DdModeEnumFn::m_body	include/DDrawMgr/DirectDrawMgr.h	1	ours				146fc94c6050	pending	
-field:DdModeEnumFn::m_sdk	field	DdModeEnumFn::m_sdk	include/DDrawMgr/DirectDrawMgr.h	1	ours				146fc94c6050	pending	
-field:DisplayResolution::m_height	field	DisplayResolution::m_height	include/DDrawMgr/DirectDrawMgr.h	8	ours				146fc94c6050	pending	
-field:DisplayResolution::m_width	field	DisplayResolution::m_width	include/DDrawMgr/DirectDrawMgr.h	8	ours				146fc94c6050	pending	
-function:BuildColorChannelTables	function	BuildColorChannelTables	include/DDrawMgr/DirectDrawMgr.h	2	ours			not judged: library object	bc48cae90979	pending	
-function:CreateDirectDrawVia	function	CreateDirectDrawVia	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	bc48cae90979	pending	
-function:DDrawLogLine	function	DDrawLogLine	include/DDrawMgr/DirectDrawMgr.h	22	ours			not judged: library object	bc48cae90979	pending	
-function:DdEnumModesCallback	function	DdEnumModesCallback	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	bc48cae90979	pending	
-function:RestoreLostSurfaces	function	RestoreLostSurfaces	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	bc48cae90979	pending	
-global:g_directDrawMgr	global	g_directDrawMgr	include/DDrawMgr/DirectDrawMgr.h	6	ours				7de965c9dbf1	pending	
-global:g_restoreHandler	global	g_restoreHandler	include/DDrawMgr/DirectDrawMgr.h	3	ours				7de965c9dbf1	pending	
-method:CDDPalette::Apply	method	CDDPalette::Apply	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::BlendRange	method	CDDPalette::BlendRange	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::CaptureSystemPalette	method	CDDPalette::CaptureSystemPalette	include/DDrawMgr/DirectDrawMgr.h	4	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::Create	method	CDDPalette::Create	include/DDrawMgr/DirectDrawMgr.h	7	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::CreateFromTrailing	method	CDDPalette::CreateFromTrailing	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::CreateRGB	method	CDDPalette::CreateRGB	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::Destroy	method	CDDPalette::Destroy	include/DDrawMgr/DirectDrawMgr.h	6	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::DumpEntries	method	CDDPalette::DumpEntries	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::FadeRange	method	CDDPalette::FadeRange	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::FadeToPalette	method	CDDPalette::FadeToPalette	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::Flush	method	CDDPalette::Flush	include/DDrawMgr/DirectDrawMgr.h	3	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::GetEntries	method	CDDPalette::GetEntries	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::LoadBmp	method	CDDPalette::LoadBmp	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::LoadDefault	method	CDDPalette::LoadDefault	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::LoadFromFile	method	CDDPalette::LoadFromFile	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::LoadPal	method	CDDPalette::LoadPal	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::LoadPcx	method	CDDPalette::LoadPcx	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::SetAndNotify	method	CDDPalette::SetAndNotify	include/DDrawMgr/DirectDrawMgr.h	5	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::SetEntriesQuad	method	CDDPalette::SetEntriesQuad	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::SetEntriesRGB	method	CDDPalette::SetEntriesRGB	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::SetRange	method	CDDPalette::SetRange	include/DDrawMgr/DirectDrawMgr.h	2	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::StartFadeToColor	method	CDDPalette::StartFadeToColor	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::StartFadeToPalette	method	CDDPalette::StartFadeToPalette	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	pending	
-method:CDDPalette::Tick	method	CDDPalette::Tick	include/DDrawMgr/DirectDrawMgr.h	2	ours			not judged: library object	c3ea45f21a6c	pending	
-struct:CDDPalette	struct	CDDPalette	include/DDrawMgr/DirectDrawMgr.h	62	ours			not judged: no destructor or default constructor has a jump	6443227697bd	pending	
+field:DisplayResolution::m_height	field	DisplayResolution::m_height	include/DDrawMgr/DirectDrawMgr.h	8	ours				146fc94c6050	keep	-1 when nothing fits
+field:DisplayResolution::m_width	field	DisplayResolution::m_width	include/DDrawMgr/DirectDrawMgr.h	8	ours				146fc94c6050	keep	-1 when nothing fits
+function:BuildColorChannelTables	function	BuildColorChannelTables	include/DDrawMgr/DirectDrawMgr.h	2	ours			not judged: library object	bc48cae90979	keep	fills the blend tables after the channel shifts change
+function:CreateDirectDrawVia	function	CreateDirectDrawVia	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	bc48cae90979	keep	the DDENUMCALLBACK that asks the factory of Init for a DirectDraw object; now has the SDK signature
+function:DDrawLogLine	function	DDrawLogLine	include/DDrawMgr/DirectDrawMgr.h	22	ours			not judged: library object	bc48cae90979	keep	empty in retail; the log strings of the library go through it
+function:DdEnumModesCallback	function	DdEnumModesCallback	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	bc48cae90979	keep	the DDENUMMODESCALLBACK of EnumerateDisplayModes; now has the SDK signature
+function:RestoreLostSurfaces	function	RestoreLostSurfaces	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	bc48cae90979	keep	calls the restore handler; its log line says restore handler
+global:g_directDrawMgr	global	g_directDrawMgr	include/DDrawMgr/DirectDrawMgr.h	6	ours				7de965c9dbf1	keep	CreateDevice stores this, Clear resets it
+method:CDDPalette::Apply	method	CDDPalette::Apply	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	keep	writes the entries GetEntries read back into the palette object; dead in retail
+method:CDDPalette::BlendRange	method	CDDPalette::BlendRange	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	keep	one step of a percent blend of a range towards a colour
+method:CDDPalette::CaptureSystemPalette	method	CDDPalette::CaptureSystemPalette	include/DDrawMgr/DirectDrawMgr.h	4	ours			not judged: library object	c3ea45f21a6c	rename:MakeIdentity	proposal: body of CDibPal::MakeIdentity (surviving source, lineage row 973) plus writing the entries back; AniRecord.cpp calls it
+method:CDDPalette::Create	method	CDDPalette::Create	include/DDrawMgr/DirectDrawMgr.h	7	ours			not judged: library object	c3ea45f21a6c	keep	makes the palette object from 256 entries
+method:CDDPalette::CreateFromTrailing	method	CDDPalette::CreateFromTrailing	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	keep	from the 768 RGB bytes that end a file image
+method:CDDPalette::CreateRGB	method	CDDPalette::CreateRGB	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	keep	from 768 RGB bytes
+method:CDDPalette::Destroy	method	CDDPalette::Destroy	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	rename:Term	proposal: the sister class CDibPal of dibmgr has ~CDibPal() { Term(); }, the same inline destructor; inferred
+method:CDDPalette::DumpEntries	method	CDDPalette::DumpEntries	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	keep	logs the 256 entries
+method:CDDPalette::FadeRange	method	CDDPalette::FadeRange	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	keep	blocking fade of a range to a colour
+method:CDDPalette::FadeToPalette	method	CDDPalette::FadeToPalette	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	keep	blocking fade of a range to other entries
+method:CDDPalette::Flush	method	CDDPalette::Flush	include/DDrawMgr/DirectDrawMgr.h	3	ours			not judged: library object	c3ea45f21a6c	keep	ends a running fade on its target
+method:CDDPalette::GetEntries	method	CDDPalette::GetEntries	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	keep	reads the entries of the palette object back
+method:CDDPalette::LoadBmp	method	CDDPalette::LoadBmp	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	keep	palette of a .BMP; CDibPal says InitBmp
+method:CDDPalette::LoadFromFile	method	CDDPalette::LoadFromFile	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	keep	dispatch on the extension; CDibPal says Init
+method:CDDPalette::LoadPal	method	CDDPalette::LoadPal	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	keep	768 bytes of a .PAL; CDibPal says InitPal
+method:CDDPalette::LoadPcx	method	CDDPalette::LoadPcx	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	keep	last 768 bytes of a .PCX; CDibPal says InitPcx
+method:CDDPalette::LoadRes	method	CDDPalette::LoadRes	include/DDrawMgr/DirectDrawMgr.h	1	ours			not judged: library object	c3ea45f21a6c	keep	renamed from CDDPalette::LoadDefault. done: it loads a PALETTE resource by name; the sister CDibPal::InitRes does the same after the same extension dispatch
+method:CDDPalette::SetEntries	method	CDDPalette::SetEntries	include/DDrawMgr/DirectDrawMgr.h	5	ours			not judged: library object	c3ea45f21a6c	pending	
+method:CDDPalette::SetRange	method	CDDPalette::SetRange	include/DDrawMgr/DirectDrawMgr.h	2	ours			not judged: library object	c3ea45f21a6c	keep	one colour for a range
+method:CDDPalette::StartFadeToColor	method	CDDPalette::StartFadeToColor	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	keep	starts the fade that Tick runs
+method:CDDPalette::StartFadeToPalette	method	CDDPalette::StartFadeToPalette	include/DDrawMgr/DirectDrawMgr.h	0	ours			not judged: library object	c3ea45f21a6c	keep	starts the fade that Tick runs
+method:CDDPalette::Tick	method	CDDPalette::Tick	include/DDrawMgr/DirectDrawMgr.h	2	ours			not judged: library object	c3ea45f21a6c	keep	one step of the running fade
+struct:CDDPalette	struct	CDDPalette	include/DDrawMgr/DirectDrawMgr.h	62	ours			not judged: no destructor or default constructor has a jump	6443227697bd	keep	inferred from CDDSurface; the library has no RTTI and no jump, so no build tests it
 struct:DDModeInfo	struct	DDModeInfo	include/DDrawMgr/DirectDrawMgr.h	5	ours			not judged: no destructor or default constructor has a jump	6443227697bd	pending	
-struct:DisplayResolution	struct	DisplayResolution	include/DDrawMgr/DirectDrawMgr.h	12	ours			not judged: no destructor or default constructor has a jump	6443227697bd	pending	
-union:DdDriverEnumFn	union	DdDriverEnumFn	include/DDrawMgr/DirectDrawMgr.h	1	ours				38184911393e	pending	
-union:DdModeEnumFn	union	DdModeEnumFn	include/DDrawMgr/DirectDrawMgr.h	1	ours				38184911393e	pending	
+struct:DisplayResolution	struct	DisplayResolution	include/DDrawMgr/DirectDrawMgr.h	11	ours			not judged: no destructor or default constructor has a jump	6443227697bd	keep	result of the resolution searches
 file:DrawSubWorkerInline.h	file	DrawSubWorkerInline.h	include/DDrawMgr/DrawSubWorkerInline.h	2	ours				66ec0fa39ae8	pending	
 file:DynamicMgr.h	file	DynamicMgr.h	include/DDrawMgr/DynamicMgr.h	149	ours				5d1414dfe4c8	keep	inferred: named after its class, which the jump table names (was DDrawChildGroup.h)
 class:CDynamicMgr	class	CDynamicMgr	include/DDrawMgr/DynamicMgr.h	90	ours			not judged: no destructor or default constructor has a jump	b0b3f682799a	keep	inferred: jump table, CSprite* GetNextSprite(); the four engine registries are C<X>Mgr with Get<X>
@@ -1035,9 +1017,9 @@ enumerator:PIXEL16_VALUE_COUNT	enumerator	PIXEL16_VALUE_COUNT	include/DDrawMgr/P
 enumerator:PIXEL16_VALUE_MASK	enumerator	PIXEL16_VALUE_MASK	include/DDrawMgr/PixelShift.h	0	ours				4714f0ac3664	keep	no reader left; removing it changes no meaning
 enumerator:PIXEL24_BYTES_PER_PIXEL	enumerator	PIXEL24_BYTES_PER_PIXEL	include/DDrawMgr/PixelShift.h	7	ours				4714f0ac3664	keep	fits every use
 enumerator:PIXEL32_BYTES_PER_PIXEL	enumerator	PIXEL32_BYTES_PER_PIXEL	include/DDrawMgr/PixelShift.h	4	ours				4714f0ac3664	keep	fits every use
-enumerator:PIXEL8_BYTES_PER_PIXEL	enumerator	PIXEL8_BYTES_PER_PIXEL	include/DDrawMgr/PixelShift.h	19	ours				4714f0ac3664	keep	fits every use
+enumerator:PIXEL8_BYTES_PER_PIXEL	enumerator	PIXEL8_BYTES_PER_PIXEL	include/DDrawMgr/PixelShift.h	20	ours				4714f0ac3664	keep	fits every use
 enumerator:PIXEL_BITS_PER_BYTE	enumerator	PIXEL_BITS_PER_BYTE	include/DDrawMgr/PixelShift.h	1	ours				4714f0ac3664	keep	fits every use
-enumerator:PIXEL_BYTE_MASK	enumerator	PIXEL_BYTE_MASK	include/DDrawMgr/PixelShift.h	9	ours				4714f0ac3664	keep	fits every use
+enumerator:PIXEL_BYTE_MASK	enumerator	PIXEL_BYTE_MASK	include/DDrawMgr/PixelShift.h	6	ours				4714f0ac3664	keep	fits every use
 enumerator:PIXEL_NIBBLE_BITS	enumerator	PIXEL_NIBBLE_BITS	include/DDrawMgr/PixelShift.h	3	ours				4714f0ac3664	keep	fits every use
 enumerator:PIXEL_NIBBLE_MASK	enumerator	PIXEL_NIBBLE_MASK	include/DDrawMgr/PixelShift.h	11	ours				4714f0ac3664	keep	fits every use
 enumerator:PIXEL_NIBBLE_MIDPOINT	enumerator	PIXEL_NIBBLE_MIDPOINT	include/DDrawMgr/PixelShift.h	3	ours				4714f0ac3664	keep	fits every use
@@ -1071,19 +1053,19 @@ enumerator:RasterRowOrder::RASTER_ROWS_BOTTOM_UP	enumerator	RasterRowOrder::RAST
 enumerator:RasterRowOrder::RASTER_ROWS_TOP_DOWN	enumerator	RasterRowOrder::RASTER_ROWS_TOP_DOWN	include/DDrawMgr/RasterRowOrder.h	4	ours				612b302ade22	pending	
 file:ResolveNodeMacros.h	file	ResolveNodeMacros.h	include/DDrawMgr/ResolveNodeMacros.h	1	ours				2310494e58eb	pending	
 macro:SET_POSITION_AND_RESET_RENDER_PASSES	macro	SET_POSITION_AND_RESET_RENDER_PASSES	include/DDrawMgr/ResolveNodeMacros.h	5	ours				3023c6d85b9c	pending	
-file:ShadeMode.h	file	ShadeMode.h	include/DDrawMgr/ShadeMode.h	167	ours				bb1210ae6001	pending	
-enum:ShadeMode	enum	ShadeMode	include/DDrawMgr/ShadeMode.h	22	ours				772fbb335ec4	pending	
-enumerator:ShadeMode::SHADE_ALPHA_16	enumerator	ShadeMode::SHADE_ALPHA_16	include/DDrawMgr/ShadeMode.h	9	ours				9adf9fa50808	pending	
-enumerator:ShadeMode::SHADE_COPY	enumerator	ShadeMode::SHADE_COPY	include/DDrawMgr/ShadeMode.h	8	ours				9adf9fa50808	pending	
-enumerator:ShadeMode::SHADE_DST_BY_LEVEL	enumerator	ShadeMode::SHADE_DST_BY_LEVEL	include/DDrawMgr/ShadeMode.h	8	ours				9adf9fa50808	pending	
-enumerator:ShadeMode::SHADE_DST_BY_SRC	enumerator	ShadeMode::SHADE_DST_BY_SRC	include/DDrawMgr/ShadeMode.h	9	ours				9adf9fa50808	pending	
-enumerator:ShadeMode::SHADE_DST_BY_SRC_16	enumerator	ShadeMode::SHADE_DST_BY_SRC_16	include/DDrawMgr/ShadeMode.h	25	ours				9adf9fa50808	pending	
-enumerator:ShadeMode::SHADE_FILL_LEVEL	enumerator	ShadeMode::SHADE_FILL_LEVEL	include/DDrawMgr/ShadeMode.h	2	ours				9adf9fa50808	pending	
-enumerator:ShadeMode::SHADE_GREY_TABLE	enumerator	ShadeMode::SHADE_GREY_TABLE	include/DDrawMgr/ShadeMode.h	2	ours				9adf9fa50808	pending	
-enumerator:ShadeMode::SHADE_LERP_LEVEL	enumerator	ShadeMode::SHADE_LERP_LEVEL	include/DDrawMgr/ShadeMode.h	4	ours				9adf9fa50808	pending	
-enumerator:ShadeMode::SHADE_PAL_16	enumerator	ShadeMode::SHADE_PAL_16	include/DDrawMgr/ShadeMode.h	57	ours				9adf9fa50808	pending	
-enumerator:ShadeMode::SHADE_PAL_ALPHA_16	enumerator	ShadeMode::SHADE_PAL_ALPHA_16	include/DDrawMgr/ShadeMode.h	14	ours				9adf9fa50808	pending	
-enumerator:ShadeMode::SHADE_SRC_BY_LEVEL	enumerator	ShadeMode::SHADE_SRC_BY_LEVEL	include/DDrawMgr/ShadeMode.h	4	ours				9adf9fa50808	pending	
+file:ShadeMode.h	file	ShadeMode.h	include/DDrawMgr/ShadeMode.h	167	ours				bb1210ae6001	keep	holds the one enum
+enum:ShadeMode	enum	ShadeMode	include/DDrawMgr/ShadeMode.h	21	ours				772fbb335ec4	keep	the type of CDDrawShadeBlit::m_drawType; every arm of the four row converters read
+enumerator:ShadeMode::SHADE_ALPHA_16	enumerator	ShadeMode::SHADE_ALPHA_16	include/DDrawMgr/ShadeMode.h	9	ours				9adf9fa50808	keep	16-bit source over 16-bit destination through the blend tables
+enumerator:ShadeMode::SHADE_COPY	enumerator	ShadeMode::SHADE_COPY	include/DDrawMgr/ShadeMode.h	8	ours				9adf9fa50808	keep	plain copy, no table
+enumerator:ShadeMode::SHADE_DST_BY_LEVEL	enumerator	ShadeMode::SHADE_DST_BY_LEVEL	include/DDrawMgr/ShadeMode.h	8	ours				9adf9fa50808	keep	table[destination][light]
+enumerator:ShadeMode::SHADE_DST_BY_SRC	enumerator	ShadeMode::SHADE_DST_BY_SRC	include/DDrawMgr/ShadeMode.h	9	ours				9adf9fa50808	keep	table[destination][source]
+enumerator:ShadeMode::SHADE_DST_BY_SRC_16	enumerator	ShadeMode::SHADE_DST_BY_SRC_16	include/DDrawMgr/ShadeMode.h	25	ours				9adf9fa50808	keep	the 8-bit source is a light level over the 16-bit destination
+enumerator:ShadeMode::SHADE_FILL_LEVEL	enumerator	ShadeMode::SHADE_FILL_LEVEL	include/DDrawMgr/ShadeMode.h	2	ours				9adf9fa50808	keep	writes the light value
+enumerator:ShadeMode::SHADE_GREY_TABLE	enumerator	ShadeMode::SHADE_GREY_TABLE	include/DDrawMgr/ShadeMode.h	2	ours				9adf9fa50808	rename:SHADE_RGB444_TABLE	proposal: no drawing mode, only the slot SetShadeDescr stores the pixel to 4-4-4 index table in; LightMgr.cpp passes it
+enumerator:ShadeMode::SHADE_LERP_LEVEL	enumerator	ShadeMode::SHADE_LERP_LEVEL	include/DDrawMgr/ShadeMode.h	4	ours				9adf9fa50808	keep	between destination and source by luma rank
+enumerator:ShadeMode::SHADE_PAL_16	enumerator	ShadeMode::SHADE_PAL_16	include/DDrawMgr/ShadeMode.h	57	ours				9adf9fa50808	keep	8-bit source through a 16-bit palette
+enumerator:ShadeMode::SHADE_PAL_ALPHA_16	enumerator	ShadeMode::SHADE_PAL_ALPHA_16	include/DDrawMgr/ShadeMode.h	14	ours				9adf9fa50808	keep	SHADE_PAL_16, then SHADE_ALPHA_16
+enumerator:ShadeMode::SHADE_SRC_BY_LEVEL	enumerator	ShadeMode::SHADE_SRC_BY_LEVEL	include/DDrawMgr/ShadeMode.h	4	ours				9adf9fa50808	keep	table[source][light]
 file:ShadeTableCache.h	file	ShadeTableCache.h	include/DDrawMgr/ShadeTableCache.h	167	ours				313f2389f366	keep	names what the unit holds; no string quotes a file name
 class:CShadeTableCache	class	CShadeTableCache	include/DDrawMgr/ShadeTableCache.h	32	ours			not judged: no destructor or default constructor has a jump	7c0a91813875	keep	read with every reader and writer in the lane; the name fits
 enumerator:FLASH_SHADE_BRIGHT_RAMP_STEPS	enumerator	FLASH_SHADE_BRIGHT_RAMP_STEPS	include/DDrawMgr/ShadeTableCache.h	1	ours				3390914f758f	keep	fits every use
@@ -1109,24 +1091,24 @@ method:CShadeTable::SaveToFile	method	CShadeTable::SaveToFile	include/DDrawMgr/S
 method:CShadeTable::Set	method	CShadeTable::Set	include/DDrawMgr/ShadeTableCache.h	11	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
 method:CShadeTableCache::AddFromArray	method	CShadeTableCache::AddFromArray	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	rename:AddFromFile	proposal: the argument is a path given to CShadeTable::LoadFromFile; FaderShape.cpp calls it
 method:CShadeTableCache::AddFromBuffer	method	CShadeTableCache::AddFromBuffer	include/DDrawMgr/ShadeTableCache.h	0	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
-method:CShadeTableCache::AddTable	method	CShadeTableCache::AddTable	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
-method:CShadeTableCache::AlphaTable	method	CShadeTableCache::AlphaTable	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
+method:CShadeTableCache::AddTable	method	CShadeTableCache::AddTable	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	rename:BrightenTable	proposal: multiplies every 4-4-4 colour by 1 + level * scale / 255; LightMgr.cpp calls it
+method:CShadeTableCache::AlphaTable	method	CShadeTableCache::AlphaTable	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	rename:Palette16Table	proposal: the 256 palette entries as 16-bit pixels, the table of SHADE_PAL_16; SpriteRefTable.cpp calls it
+method:CShadeTableCache::BlendTable	method	CShadeTableCache::BlendTable	include/DDrawMgr/ShadeTableCache.h	0	ours			not judged: library object	e6ebd335a456	keep	renamed from CShadeTableCache::GammaTable. done: the weighted mean of every pair of palette entries; no gamma in it
+method:CShadeTableCache::BrightRampTable	method	CShadeTableCache::BrightRampTable	include/DDrawMgr/ShadeTableCache.h	0	ours			not judged: library object	e6ebd335a456	keep	renamed from CShadeTableCache::HsvShiftTable. done: a brightness ramp that rises more for dark entries; no HSV in it
 method:CShadeTableCache::CompareHue	method	CShadeTableCache::CompareHue	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
 method:CShadeTableCache::CompareLuma	method	CShadeTableCache::CompareLuma	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
 method:CShadeTableCache::FindByKey	method	CShadeTableCache::FindByKey	include/DDrawMgr/ShadeTableCache.h	0	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
 method:CShadeTableCache::FindNearestColor	method	CShadeTableCache::FindNearestColor	include/DDrawMgr/ShadeTableCache.h	5	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
 method:CShadeTableCache::FindRemove	method	CShadeTableCache::FindRemove	include/DDrawMgr/ShadeTableCache.h	4	ours			not judged: library object	e6ebd335a456	rename:Remove	proposal: SpriteRef.cpp calls it
 method:CShadeTableCache::FlashTable	method	CShadeTableCache::FlashTable	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
-method:CShadeTableCache::FreeTables	method	CShadeTableCache::FreeTables	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	pending	
-method:CShadeTableCache::GammaTable	method	CShadeTableCache::GammaTable	include/DDrawMgr/ShadeTableCache.h	0	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
-method:CShadeTableCache::GreyTable	method	CShadeTableCache::GreyTable	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
-method:CShadeTableCache::HsvShiftTable	method	CShadeTableCache::HsvShiftTable	include/DDrawMgr/ShadeTableCache.h	0	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
-method:CShadeTableCache::HueRampTable	method	CShadeTableCache::HueRampTable	include/DDrawMgr/ShadeTableCache.h	2	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
+method:CShadeTableCache::FreeTables	method	CShadeTableCache::FreeTables	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	keep	frees and removes every table
+method:CShadeTableCache::GreyTable	method	CShadeTableCache::GreyTable	include/DDrawMgr/ShadeTableCache.h	1	ours			not judged: library object	e6ebd335a456	rename:Rgb444Table	proposal: maps every 16-bit pixel to its 4-4-4 index; LightMgr.cpp calls it
+method:CShadeTableCache::HueRampTable	method	CShadeTableCache::HueRampTable	include/DDrawMgr/ShadeTableCache.h	2	ours			not judged: library object	e6ebd335a456	rename:ColorRampTable	proposal: a ramp from every palette entry to one colour, no hue in it; FaderLight.cpp and FaderRadial.cpp call it
 method:CShadeTableCache::HueSortTable	method	CShadeTableCache::HueSortTable	include/DDrawMgr/ShadeTableCache.h	0	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
 method:CShadeTableCache::Init	method	CShadeTableCache::Init	include/DDrawMgr/ShadeTableCache.h	2	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
 method:CShadeTableCache::LumaSortTable	method	CShadeTableCache::LumaSortTable	include/DDrawMgr/ShadeTableCache.h	0	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
-method:CShadeTableCache::SubTable	method	CShadeTableCache::SubTable	include/DDrawMgr/ShadeTableCache.h	9	ours			not judged: library object	e6ebd335a456	keep	read with every reader and writer in the lane; the name fits
-struct:CShadeTable	struct	CShadeTable	include/DDrawMgr/ShadeTableCache.h	148	ours			not judged: no destructor or default constructor has a jump	3c8791b02a53	keep	read with every reader and writer in the lane; the name fits
+method:CShadeTableCache::SubTable	method	CShadeTableCache::SubTable	include/DDrawMgr/ShadeTableCache.h	9	ours			not judged: library object	e6ebd335a456	rename:TintTable	proposal: blends every 4-4-4 colour towards the given one in sixteen levels, nothing is subtracted; LightMgr.cpp calls it
+struct:CShadeTable	struct	CShadeTable	include/DDrawMgr/ShadeTableCache.h	141	ours			not judged: no destructor or default constructor has a jump	3c8791b02a53	keep	read with every reader and writer in the lane; the name fits
 typedef:CShadeTableArray	typedef	CShadeTableArray	include/DDrawMgr/ShadeTableCache.h	1	ours				d705c7b5e29f	keep	fits every use
 file:WallProject.h	file	WallProject.h	include/DDrawMgr/WallProject.h	2	ours				d5b837b5363b	keep	names what the unit holds; no string quotes a file name
 function:ProjectWallQuad	function	ProjectWallQuad	include/DDrawMgr/WallProject.h	1	ours			not judged: library object	417940b22317	keep	read with every reader and writer in the lane; the name fits
@@ -1135,7 +1117,7 @@ global:g_rasterZero	global	g_rasterZero	include/DDrawMgr/WallProject.h	5	ours			
 global:g_wallHalf	global	g_wallHalf	include/DDrawMgr/WallProject.h	1	ours				9a34f17ae319	todo	proposal: probably a pooled 0.5f literal; the definition is in ImagePolyClip.cpp
 file:WorkerLookup.h	file	WorkerLookup.h	include/DDrawMgr/WorkerLookup.h	25	ours				95f3049a86d0	pending	
 file:WorldInitError.h	file	WorldInitError.h	include/DDrawMgr/WorldInitError.h	167	ours				3b920f849602	pending	
-enum:DDrawDeviceError	enum	DDrawDeviceError	include/DDrawMgr/WorldInitError.h	2	ours				a82ebad5076c	pending	
+enum:DDrawDeviceError	enum	DDrawDeviceError	include/DDrawMgr/WorldInitError.h	3	ours				a82ebad5076c	pending	
 enum:WorldInitError	enum	WorldInitError	include/DDrawMgr/WorldInitError.h	1	ours				a82ebad5076c	pending	
 enum:WorldInitReportTag	enum	WorldInitReportTag	include/DDrawMgr/WorldInitError.h	2	ours				a82ebad5076c	pending	
 enumerator:DDrawDeviceError::DDRAWERR_CAPABILITIES	enumerator	DDrawDeviceError::DDRAWERR_CAPABILITIES	include/DDrawMgr/WorldInitError.h	1	ours				76c436c7e9b1	pending	
@@ -1143,7 +1125,7 @@ enumerator:DDrawDeviceError::DDRAWERR_COLOR_MASKS	enumerator	DDrawDeviceError::D
 enumerator:DDrawDeviceError::DDRAWERR_COOPERATIVE_LEVEL	enumerator	DDrawDeviceError::DDRAWERR_COOPERATIVE_LEVEL	include/DDrawMgr/WorldInitError.h	2	ours				76c436c7e9b1	pending	
 enumerator:DDrawDeviceError::DDRAWERR_CREATE	enumerator	DDrawDeviceError::DDRAWERR_CREATE	include/DDrawMgr/WorldInitError.h	2	ours				76c436c7e9b1	pending	
 enumerator:DDrawDeviceError::DDRAWERR_DISPLAY_MODE	enumerator	DDrawDeviceError::DDRAWERR_DISPLAY_MODE	include/DDrawMgr/WorldInitError.h	3	ours				76c436c7e9b1	pending	
-enumerator:DDrawDeviceError::DDRAWERR_NONE	enumerator	DDrawDeviceError::DDRAWERR_NONE	include/DDrawMgr/WorldInitError.h	8	ours				76c436c7e9b1	pending	
+enumerator:DDrawDeviceError::DDRAWERR_NONE	enumerator	DDrawDeviceError::DDRAWERR_NONE	include/DDrawMgr/WorldInitError.h	3	ours				76c436c7e9b1	pending	
 enumerator:DDrawDeviceError::DDRAWERR_QUERY_INTERFACE	enumerator	DDrawDeviceError::DDRAWERR_QUERY_INTERFACE	include/DDrawMgr/WorldInitError.h	1	ours				76c436c7e9b1	pending	
 enumerator:WorldInitError::WORLDERR_ANIM_REGISTRY	enumerator	WorldInitError::WORLDERR_ANIM_REGISTRY	include/DDrawMgr/WorldInitError.h	1	ours				76c436c7e9b1	pending	
 enumerator:WorldInitError::WORLDERR_BACK_DIMENSIONS	enumerator	WorldInitError::WORLDERR_BACK_DIMENSIONS	include/DDrawMgr/WorldInitError.h	1	ours				76c436c7e9b1	pending	
@@ -1178,15 +1160,15 @@ class:CDDrawPrimarySurface	class	CDDrawPrimarySurface	include/DDrawMgr/ddrawmgr.
 class:CDDrawZBufferSurface	class	CDDrawZBufferSurface	include/DDrawMgr/ddrawmgr.h	7	ours			not judged: no destructor or default constructor has a jump	f144836efdb6	keep	read with every reader and writer in the lane; the name fits
 class:CDirectDrawMgr	class	CDirectDrawMgr	include/DDrawMgr/ddrawmgr.h	156	string	word in: CDirectDrawMgr::GetGDISurface() - Cannot get the GDI surface!		not judged: no destructor or default constructor has a jump	086cae0b564d	proven	quoted by the error report strings of the executable
 field:CDirectDrawMgr::m_bankSwitchedCaps	field	CDirectDrawMgr::m_bankSwitchedCaps	include/DDrawMgr/ddrawmgr.h	3	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
-field:CDirectDrawMgr::m_caps	field	CDirectDrawMgr::m_caps	include/DDrawMgr/ddrawmgr.h	0	ours				3b690e71628b	pending	
+field:CDirectDrawMgr::m_caps	field	CDirectDrawMgr::m_caps	include/DDrawMgr/ddrawmgr.h	0	ours				3b690e71628b	todo	no function of retail reads or writes it; only the third DDCAPS between m_helCaps and m_surfaces is proven by the layout
 field:CDirectDrawMgr::m_device	field	CDirectDrawMgr::m_device	include/DDrawMgr/ddrawmgr.h	23	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_directDraw1	field	CDirectDrawMgr::m_directDraw1	include/DDrawMgr/ddrawmgr.h	4	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_displayColorDepth	field	CDirectDrawMgr::m_displayColorDepth	include/DDrawMgr/ddrawmgr.h	13	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
-field:CDirectDrawMgr::m_displayModes	field	CDirectDrawMgr::m_displayModes	include/DDrawMgr/ddrawmgr.h	13	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
+field:CDirectDrawMgr::m_displayModes	field	CDirectDrawMgr::m_displayModes	include/DDrawMgr/ddrawmgr.h	12	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_driverCaps	field	CDirectDrawMgr::m_driverCaps	include/DDrawMgr/ddrawmgr.h	6	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_hasPalette	field	CDirectDrawMgr::m_hasPalette	include/DDrawMgr/ddrawmgr.h	11	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_helCaps	field	CDirectDrawMgr::m_helCaps	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
-field:CDirectDrawMgr::m_lastError	field	CDirectDrawMgr::m_lastError	include/DDrawMgr/ddrawmgr.h	14	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
+field:CDirectDrawMgr::m_lastError	field	CDirectDrawMgr::m_lastError	include/DDrawMgr/ddrawmgr.h	4	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_palette	field	CDirectDrawMgr::m_palette	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_paletteTag	field	CDirectDrawMgr::m_paletteTag	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	stored next to the palette from the caller's last argument; no reader names it
 field:CDirectDrawMgr::m_palettes	field	CDirectDrawMgr::m_palettes	include/DDrawMgr/ddrawmgr.h	6	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
@@ -1208,7 +1190,7 @@ method:CDirectDrawMgr::ClearPalettes	method	CDirectDrawMgr::ClearPalettes	includ
 method:CDirectDrawMgr::ClearSurfaces	method	CDirectDrawMgr::ClearSurfaces	include/DDrawMgr/ddrawmgr.h	1	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::ComputeColorMasks	method	CDirectDrawMgr::ComputeColorMasks	include/DDrawMgr/ddrawmgr.h	1	ours			not judged: library object	85a6d83cf855	keep	computes the shift globals from the display mode's channel masks
 method:CDirectDrawMgr::ConfigureSurface	method	CDirectDrawMgr::ConfigureSurface	include/DDrawMgr/ddrawmgr.h	2	ours			not judged: library object	85a6d83cf855	rename:SetDisplayMode	proposal: it calls IDirectDraw2::SetDisplayMode with its five arguments; used by GruntzMgr.cpp and DDrawSurfacePair.cpp
-method:CDirectDrawMgr::Create24BitPrimarySurface	method	CDirectDrawMgr::Create24BitPrimarySurface	include/DDrawMgr/ddrawmgr.h	2	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
+method:CDirectDrawMgr::Create24BitPrimarySurface	method	CDirectDrawMgr::Create24BitPrimarySurface	include/DDrawMgr/ddrawmgr.h	2	ours			not judged: library object	85a6d83cf855	rename:CreateFlippingPrimarySurface	proposal: it asks for DDSCAPS_COMPLEX, DDSCAPS_FLIP and a back buffer count, and for no depth; DDrawSurfacePair.cpp calls it
 method:CDirectDrawMgr::CreateDevice	method	CDirectDrawMgr::CreateDevice	include/DDrawMgr/ddrawmgr.h	3	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::CreateFileSurfaceFromDesc	method	CDirectDrawMgr::CreateFileSurfaceFromDesc	include/DDrawMgr/ddrawmgr.h	0	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::CreateKeyedSurface	method	CDirectDrawMgr::CreateKeyedSurface	include/DDrawMgr/ddrawmgr.h	4	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
@@ -1233,7 +1215,7 @@ method:CDirectDrawMgr::FlipToGDISurface	method	CDirectDrawMgr::FlipToGDISurface	
 method:CDirectDrawMgr::FreeDisplayModes	method	CDirectDrawMgr::FreeDisplayModes	include/DDrawMgr/ddrawmgr.h	2	ours			not judged: no retail address	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::GetActivePalette	method	CDirectDrawMgr::GetActivePalette	include/DDrawMgr/ddrawmgr.h	6	ours			not judged: no retail address	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::GetAvailableVidMem	method	CDirectDrawMgr::GetAvailableVidMem	include/DDrawMgr/ddrawmgr.h	0	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
-method:CDirectDrawMgr::GetCapsChecked	method	CDirectDrawMgr::GetCapsChecked	include/DDrawMgr/ddrawmgr.h	2	ours			out	85a6d83cf855	keep	reports a failure of IDirectDraw2::GetCaps; its retained copy is in GruntzMgr.cpp
+method:CDirectDrawMgr::GetCapsChecked	method	CDirectDrawMgr::GetCapsChecked	include/DDrawMgr/ddrawmgr.h	2	ours			out	85a6d83cf855	rename:UpdateCaps	proposal, inferred: protected HRESULT UpdateCaps() fits the slot of this inline of ddrawmgr.h and no public form does; its two calls in a row with dropped results are two public inlines around it
 method:CDirectDrawMgr::GetDirectDraw	method	CDirectDrawMgr::GetDirectDraw	include/DDrawMgr/ddrawmgr.h	7	ours		accessor:m_device	not judged: no retail address	1132c50bafd5	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::GetDisplayColorDepth	method	CDirectDrawMgr::GetDisplayColorDepth	include/DDrawMgr/ddrawmgr.h	1	ours			not judged: no retail address	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::GetDisplayMode	method	CDirectDrawMgr::GetDisplayMode	include/DDrawMgr/ddrawmgr.h	0	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
@@ -1262,8 +1244,10 @@ method:CDirectDrawMgr::SetDisplayPaletteDirect	method	CDirectDrawMgr::SetDisplay
 method:CDirectDrawMgr::SetDisplayPaletteFrom	method	CDirectDrawMgr::SetDisplayPaletteFrom	include/DDrawMgr/ddrawmgr.h	0	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::SetDisplayPaletteFromRgb	method	CDirectDrawMgr::SetDisplayPaletteFromRgb	include/DDrawMgr/ddrawmgr.h	2	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::SetDisplayPaletteFromTrailingRgb	method	CDirectDrawMgr::SetDisplayPaletteFromTrailingRgb	include/DDrawMgr/ddrawmgr.h	0	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
+method:CDirectDrawMgr::SetInitError	method	CDirectDrawMgr::SetInitError	include/DDrawMgr/ddrawmgr.h	6	ours			not judged: no retail address	85a6d83cf855	keep	new: the first error stays, seven places wrote it out; CWap::SetInitError is the same member of the sister class
 method:CDirectDrawMgr::ShouldSwapDisplayModes	method	CDirectDrawMgr::ShouldSwapDisplayModes	include/DDrawMgr/ddrawmgr.h	1	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
 method:CDirectDrawMgr::WrapAttachedSurface	method	CDirectDrawMgr::WrapAttachedSurface	include/DDrawMgr/ddrawmgr.h	2	ours			not judged: library object	85a6d83cf855	keep	read with every reader and writer in the lane; the name fits
+typedef:DirectDrawFactoryFn	typedef	DirectDrawFactoryFn	include/DDrawMgr/ddrawmgr.h	4	ours				448ff1a8c3e0	keep	new: the function Init hands to DirectDrawEnumerate as its context; the four SDK callback parameters fix its type
 file:Dib.h	file	Dib.h	include/DibMgr/Dib.h	4	lineage	src-libs-dibmgr-dib-h			546453f3ccb9	auto:lineage	
 class:CDib	class	CDib	include/DibMgr/Dib.h	64	lineage	src-libs-dibmgr-dib-h		not judged: no destructor or default constructor has a jump	693e1284acf0	auto:lineage	
 field:CDib::m_bPalOwner	field	CDib::m_bPalOwner	include/DibMgr/Dib.h	4	lineage	src-libs-dibmgr-dib-h			d22027571f2d	auto:lineage	
@@ -1802,7 +1786,7 @@ macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	34	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	136	ours				b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1868	ours				b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1873	ours				b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	2	ours				f082d3d92718	pending	
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	pending	
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	pending	
@@ -5820,7 +5804,7 @@ field:CLightMgr::m_greyTable	field	CLightMgr::m_greyTable	include/Gruntz/LightMg
 field:CLightMgr::m_owner	field	CLightMgr::m_owner	include/Gruntz/LightMgr.h	1	ours				56b902b281b5	pending	
 field:CLightMgr::m_tables	field	CLightMgr::m_tables	include/Gruntz/LightMgr.h	26	ours				56b902b281b5	pending	
 field:CLightMgr::m_world	field	CLightMgr::m_world	include/Gruntz/LightMgr.h	3	ours				56b902b281b5	pending	
-function:SetShadeDescr	function	SetShadeDescr	include/Gruntz/LightMgr.h	1	ours			not judged: library object	05787b153d05	pending	
+function:SetShadeDescr	function	SetShadeDescr	include/Gruntz/LightMgr.h	1	ours			not judged: library object	05787b153d05	rename:SetDefaultShadeTable	proposal: Select takes the table it stored when its own argument is NULL; LightMgr.cpp calls it and LightMgr.h declares it
 method:CLightMgr::ApplyShadeTable	method	CLightMgr::ApplyShadeTable	include/Gruntz/LightMgr.h	2	ours			out	27cde916a5d3	pending	
 method:CLightMgr::GetShadeTable	method	CLightMgr::GetShadeTable	include/Gruntz/LightMgr.h	18	ours			not judged: no retail address	27cde916a5d3	pending	
 method:CLightMgr::Init	method	CLightMgr::Init	include/Gruntz/LightMgr.h	1	ours			fits	27cde916a5d3	proven	jump table: 2 of 2
@@ -9569,15 +9553,15 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours				
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours				d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours				d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	238	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	3331	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	3360	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	55	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	11143	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	11022	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	14	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	568	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1372	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1365	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
-typedef:u8	typedef	u8	include/Ints.h	862	ours				384d2ce2574b	pending	
+typedef:u8	typedef	u8	include/Ints.h	872	ours				384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	90	ours				96f42def7bbf	pending	
 class:CArchiver	class	CArchiver	include/Io/FileMem.h	333	ours			not judged: no destructor or default constructor has a jump	00744439eeba	proven	jump table: 125 slots, every Archive, Save and Load
 class:CFileMem	class	CFileMem	include/Io/FileMem.h	9	ours			not judged: no destructor or default constructor has a jump	00744439eeba	pending	
@@ -10260,7 +10244,7 @@ enumerator:NetSlotState::NETSLOT_INACTIVE	enumerator	NetSlotState::NETSLOT_INACT
 enumerator:NetSlotState::NETSLOT_LOCAL	enumerator	NetSlotState::NETSLOT_LOCAL	include/NetMgr/NetSlotState.h	1	ours				e126746c1ac9	pending	
 enumerator:NetSlotState::NETSLOT_REMOTE	enumerator	NetSlotState::NETSLOT_REMOTE	include/NetMgr/NetSlotState.h	2	ours				e126746c1ac9	pending	
 file:Pix16.h	file	Pix16.h	include/Pix16.h	20	ours				a4aad1df807c	pending	
-class:RecordBytes	class	RecordBytes	include/Pix16.h	24	ours			not judged: no destructor or default constructor has a jump	11e30891699b	pending	
+class:RecordBytes	class	RecordBytes	include/Pix16.h	23	ours			not judged: no destructor or default constructor has a jump	11e30891699b	pending	
 field:Pix16CPtr::m_bytes	field	Pix16CPtr::m_bytes	include/Pix16.h	1	ours				1302d61b02f5	pending	
 field:Pix16CPtr::m_chars	field	Pix16CPtr::m_chars	include/Pix16.h	2	ours				1302d61b02f5	pending	
 field:Pix16CPtr::m_dwords	field	Pix16CPtr::m_dwords	include/Pix16.h	0	ours				1302d61b02f5	pending	
@@ -10276,7 +10260,7 @@ field:RecordBytes::m_chars	field	RecordBytes::m_chars	include/Pix16.h	0	ours				
 field:RecordBytes::m_dwords	field	RecordBytes::m_dwords	include/Pix16.h	0	ours				1302d61b02f5	pending	
 field:RecordBytes::m_rec	field	RecordBytes::m_rec	include/Pix16.h	0	ours				1302d61b02f5	pending	
 function:Load16	function	Load16	include/Pix16.h	1	ours			not judged: no retail address	55263c26be4b	pending	
-function:Pix16	function	Pix16	include/Pix16.h	11	ours			not judged: no retail address	55263c26be4b	pending	
+function:Pix16	function	Pix16	include/Pix16.h	9	ours			not judged: no retail address	55263c26be4b	pending	
 function:Row16	function	Row16	include/Pix16.h	6	ours			not judged: no retail address	55263c26be4b	pending	
 function:Span16	function	Span16	include/Pix16.h	4	ours			not judged: no retail address	55263c26be4b	pending	
 function:Store16	function	Store16	include/Pix16.h	0	ours			not judged: no retail address	55263c26be4b	pending	
@@ -11574,31 +11558,45 @@ file:AniMgr.cpp	file	AniMgr.cpp	src/DDrawMgr/AniMgr.cpp	1	ours				a81d563d8668	k
 file:AniRecord.cpp	file	AniRecord.cpp	src/DDrawMgr/AniRecord.cpp	1	ours				6683e56f3877	pending	
 file:DDPageMgr.cpp	file	DDPageMgr.cpp	src/DDrawMgr/DDPageMgr.cpp	1	ours				f272436a66f6	pending	
 file:DDRAWMGR.cpp	file	DDRAWMGR.cpp	src/DDrawMgr/DDRAWMGR.cpp	1	string	DDRAWMGR.CPP			c82664fe0669	auto:string	
-global:g_directDraw@DDRAWMGR.cpp	global	g_directDraw	src/DDrawMgr/DDRAWMGR.cpp	2	ours				09ba79abda1d	keep	read with every reader and writer in the lane; the name fits
-global:g_driverGuid@DDRAWMGR.cpp	global	g_driverGuid	src/DDrawMgr/DDRAWMGR.cpp	3	ours				09ba79abda1d	pending	
+global:g_directDraw@DDRAWMGR.cpp	global	g_directDraw	src/DDrawMgr/DDRAWMGR.cpp	3	ours				09ba79abda1d	keep	read with every reader and writer in the lane; the name fits
+global:g_driverGuid@DDRAWMGR.cpp	global	g_driverGuid	src/DDrawMgr/DDRAWMGR.cpp	3	ours				09ba79abda1d	keep	the GUID of the driver whose callback made the DirectDraw object; Init passes it to CreateDevice, CreateDirectDrawVia sets it
 global:g_modeArray@DDRAWMGR.cpp	global	g_modeArray	src/DDrawMgr/DDRAWMGR.cpp	5	ours				09ba79abda1d	keep	read with every reader and writer in the lane; the name fits
+global:g_restoreHandler@DDRAWMGR.cpp	global	g_restoreHandler	src/DDrawMgr/DDRAWMGR.cpp	3	ours				09ba79abda1d	pending	renamed from global:g_restoreHandler. reopened (was keep; changed: owner) the log line calls it restore handler
 macro:DDRAWMGR_FILE@DDRAWMGR.cpp	macro	DDRAWMGR_FILE	src/DDrawMgr/DDRAWMGR.cpp	9	ours				aef888d4765c	keep	the __FILE__ text of the retail error reports
 file:DDSurfaceKinds.cpp	file	DDSurfaceKinds.cpp	src/DDrawMgr/DDSurfaceKinds.cpp	1	ours				5ecf52d370ee	keep	names what the unit holds; no string quotes a file name
 file:DDrawMgrReportError.cpp	file	DDrawMgrReportError.cpp	src/DDrawMgr/DDrawMgrReportError.cpp	1	ours				82cc729569aa	keep	names what the unit holds; no string quotes a file name
 function:SetDDrawReportModes@DDrawMgrReportError.cpp	function	SetDDrawReportModes	src/DDrawMgr/DDrawMgrReportError.cpp	0	ours			not judged: library object	1f817deba25f	keep	read with every reader and writer in the lane; the name fits
-global:g_ddBeepEnabled@DDrawMgrReportError.cpp	global	g_ddBeepEnabled	src/DDrawMgr/DDrawMgrReportError.cpp	2	ours				10fde50b25af	keep	read with every reader and writer in the lane; the name fits
-global:g_ddLogEnabled@DDrawMgrReportError.cpp	global	g_ddLogEnabled	src/DDrawMgr/DDrawMgrReportError.cpp	3	ours				10fde50b25af	keep	read with every reader and writer in the lane; the name fits
-global:g_ddMsgBoxEnabled@DDrawMgrReportError.cpp	global	g_ddMsgBoxEnabled	src/DDrawMgr/DDrawMgrReportError.cpp	3	ours				10fde50b25af	keep	read with every reader and writer in the lane; the name fits
-global:g_ddTraceEnabled@DDrawMgrReportError.cpp	global	g_ddTraceEnabled	src/DDrawMgr/DDrawMgrReportError.cpp	2	ours				10fde50b25af	pending	
+global:s_beepEnabled@DDrawMgrReportError.cpp	global	s_beepEnabled	src/DDrawMgr/DDrawMgrReportError.cpp	2	ours				10fde50b25af	keep	renamed from g_ddBeepEnabled. done: as s_logEnabled
+global:s_logEnabled@DDrawMgrReportError.cpp	global	s_logEnabled	src/DDrawMgr/DDrawMgrReportError.cpp	3	ours				10fde50b25af	keep	renamed from g_ddLogEnabled. done: a file static like the same four flags of the sound, input and network reporters; fits retail's .bss order
+global:s_msgBoxEnabled@DDrawMgrReportError.cpp	global	s_msgBoxEnabled	src/DDrawMgr/DDrawMgrReportError.cpp	3	ours				10fde50b25af	keep	renamed from g_ddMsgBoxEnabled. done: as s_logEnabled
+global:s_traceEnabled@DDrawMgrReportError.cpp	global	s_traceEnabled	src/DDrawMgr/DDrawMgrReportError.cpp	2	ours				10fde50b25af	keep	renamed from g_ddTraceEnabled. done: as s_logEnabled
 file:DDrawShadeBlit.cpp	file	DDrawShadeBlit.cpp	src/DDrawMgr/DDrawShadeBlit.cpp	1	ours				88d195523077	keep	names what the unit holds; no string quotes a file name
+global:PID_SHADE_FILE_FLAGS@DDrawShadeBlit.cpp	global	PID_SHADE_FILE_FLAGS	src/DDrawMgr/DDrawShadeBlit.cpp	2	ours				3fd3164acfa8	keep	new: the flag word SavePid gives a file, 0x3d
+global:g_scratch@DDrawShadeBlit.cpp	global	g_scratch	src/DDrawMgr/DDrawShadeBlit.cpp	40	ours				3fd3164acfa8	pending	renamed from global:g_scratch. reopened (was keep; changed: owner) read with every reader and writer in the lane; the name fits
+global:s_dstByLevelShadeTable@DDrawShadeBlit.cpp	global	s_dstByLevelShadeTable	src/DDrawMgr/DDrawShadeBlit.cpp	2	ours				3fd3164acfa8	keep	renamed from g_dstByLevelShadeTable. done: file static
+global:s_dstBySrc16ShadeTable@DDrawShadeBlit.cpp	global	s_dstBySrc16ShadeTable	src/DDrawMgr/DDrawShadeBlit.cpp	2	ours				3fd3164acfa8	keep	renamed from g_dstBySrc16ShadeTable. done: file static
+global:s_dstBySrcShadeTable@DDrawShadeBlit.cpp	global	s_dstBySrcShadeTable	src/DDrawMgr/DDrawShadeBlit.cpp	2	ours				3fd3164acfa8	keep	renamed from g_dstBySrcShadeTable. done: file static
+global:s_lerpLevelShadeTable@DDrawShadeBlit.cpp	global	s_lerpLevelShadeTable	src/DDrawMgr/DDrawShadeBlit.cpp	2	ours				3fd3164acfa8	keep	renamed from g_lerpLevelShadeTable. done: file static
+global:s_palette16ShadeTable@DDrawShadeBlit.cpp	global	s_palette16ShadeTable	src/DDrawMgr/DDrawShadeBlit.cpp	4	ours				3fd3164acfa8	keep	renamed from g_palette16ShadeTable. done: file static
+global:s_rgb444ShadeTable@DDrawShadeBlit.cpp	global	s_rgb444ShadeTable	src/DDrawMgr/DDrawShadeBlit.cpp	5	ours				3fd3164acfa8	keep	renamed from g_greyShadeTable. done: it maps a 16-bit pixel to a 4-4-4 colour index, nothing grey; file static
+global:s_srcByLevelShadeTable@DDrawShadeBlit.cpp	global	s_srcByLevelShadeTable	src/DDrawMgr/DDrawShadeBlit.cpp	2	ours				3fd3164acfa8	keep	renamed from g_srcByLevelShadeTable. done: file static
+macro:SHADE_RUN@DDrawShadeBlit.cpp	macro	SHADE_RUN	src/DDrawMgr/DDrawShadeBlit.cpp	10	ours				417aae6bca42	keep	new: one run of a shaded blit, ten identical blocks before
 file:DDrawSubMgrPages.cpp	file	DDrawSubMgrPages.cpp	src/DDrawMgr/DDrawSubMgrPages.cpp	1	ours				7bbac49e343a	pending	
 function:CopyFrontSurface@DDrawSubMgrPages.cpp	function	CopyFrontSurface	src/DDrawMgr/DDrawSubMgrPages.cpp	4	ours			not judged: no retail address	5235cde6a121	pending	
 function:IsOverlayLoaded@DDrawSubMgrPages.cpp	function	IsOverlayLoaded	src/DDrawMgr/DDrawSubMgrPages.cpp	2	ours			not judged: no retail address	5235cde6a121	pending	
 file:DDrawSurfaceMgr.cpp	file	DDrawSurfaceMgr.cpp	src/DDrawMgr/DDrawSurfaceMgr.cpp	1	ours				9915f91dd7ff	pending	
 function:LoadRecordFile@DDrawSurfaceMgr.cpp	function	LoadRecordFile	src/DDrawMgr/DDrawSurfaceMgr.cpp	0	ours			not judged: library object	8834f30fc618	pending	
 file:DDrawSurfacePair.cpp	file	DDrawSurfacePair.cpp	src/DDrawMgr/DDrawSurfacePair.cpp	1	ours				98d7ce36dc3c	pending	
-file:DDrawWorkerRegistry.cpp	file	DDrawWorkerRegistry.cpp	src/DDrawMgr/DDrawWorkerRegistry.cpp	1	ours				46e98e921d45	pending	
+file:DDrawWorkerRegistry.cpp	file	DDrawWorkerRegistry.cpp	src/DDrawMgr/DDrawWorkerRegistry.cpp	1	ours				46e98e921d45	rename:ImageSetRegistry.cpp	proposal with the .h
+function:MapGetNext@DDrawWorkerRegistry.cpp	function	MapGetNext	src/DDrawMgr/DDrawWorkerRegistry.cpp	5	ours			not judged: no retail address	09b7b5d4f54f	keep	new: as MapLookup
+function:MapLookup@DDrawWorkerRegistry.cpp	function	MapLookup	src/DDrawMgr/DDrawWorkerRegistry.cpp	6	ours			not judged: no retail address	09b7b5d4f54f	keep	new: the CMapStringToOb form of the two helpers of Utils/MapTyped.h; proposal to move it there
 file:DIRPAL.cpp	file	DIRPAL.cpp	src/DDrawMgr/DIRPAL.cpp	1	string	DIRPAL.CPP			32a8d392d9d4	auto:string	
-function:BlackoutSystemPalette@DIRPAL.cpp	function	BlackoutSystemPalette	src/DDrawMgr/DIRPAL.cpp	0	ours			not judged: library object	268ab5a97805	keep	read with every reader and writer in the lane; the name fits
+function:ClearSystemPalette@DIRPAL.cpp	function	ClearSystemPalette	src/DDrawMgr/DIRPAL.cpp	0	ours			not judged: library object	268ab5a97805	keep	renamed from BlackoutSystemPalette. done: body of CDibPal::ClearSystemPalette (surviving source, lineage row 972)
 macro:DIRPAL_FILE@DIRPAL.cpp	macro	DIRPAL_FILE	src/DDrawMgr/DIRPAL.cpp	10	ours				500c2aa4c37f	keep	the __FILE__ text of the retail error reports
+macro:FADE_CHANNEL@DIRPAL.cpp	macro	FADE_CHANNEL	src/DDrawMgr/DIRPAL.cpp	15	ours				500c2aa4c37f	keep	new: one step of a colour channel, fifteen times before
 file:DIRSURF.cpp	file	DIRSURF.cpp	src/DDrawMgr/DIRSURF.cpp	1	string	DIRSURF.CPP			a79698309577	auto:string	
 macro:DIRSURF_FILE@DIRSURF.cpp	macro	DIRSURF_FILE	src/DDrawMgr/DIRSURF.cpp	16	ours				2ce22b826cb8	keep	the __FILE__ text of the retail error reports
-file:DataBuffer.cpp	file	DataBuffer.cpp	src/DDrawMgr/DataBuffer.cpp	1	ours				161f277c375f	keep	names what the unit holds; no string quotes a file name
+file:DataBuffer.cpp	file	DataBuffer.cpp	src/DDrawMgr/DataBuffer.cpp	1	ours				161f277c375f	rename:ShadeTable.cpp	proposal: the unit holds the methods of CShadeTable and nothing else
 file:Fader.cpp	file	Fader.cpp	src/DDrawMgr/Fader.cpp	1	ours				3526c6fbb746	keep	one retail object, named for its class
 file:FaderFlat.cpp	file	FaderFlat.cpp	src/DDrawMgr/FaderFlat.cpp	1	ours				15e2c743f272	keep	one retail object, named for its class
 file:FaderLight.cpp	file	FaderLight.cpp	src/DDrawMgr/FaderLight.cpp	1	ours				21bb5c2c6c14	keep	one retail object, named for its class
@@ -11612,7 +11610,7 @@ file:FaderSine.cpp	file	FaderSine.cpp	src/DDrawMgr/FaderSine.cpp	1	ours				69a41
 file:LevelPlane.cpp	file	LevelPlane.cpp	src/DDrawMgr/LevelPlane.cpp	1	ours				5e5ddc8e3139	pending	
 function:ReadPlaneString@LevelPlane.cpp	function	ReadPlaneString	src/DDrawMgr/LevelPlane.cpp	4	ours			not judged: no retail address	2eebef2ce4bb	pending	
 file:ShadeTableCache.cpp	file	ShadeTableCache.cpp	src/DDrawMgr/ShadeTableCache.cpp	1	ours				eb375b6028e1	keep	names what the unit holds; no string quotes a file name
-global:g_pal@ShadeTableCache.cpp	global	g_pal	src/DDrawMgr/ShadeTableCache.cpp	10	ours				cc0e3c8709bb	keep	read with every reader and writer in the lane; the name fits
+global:s_pal@ShadeTableCache.cpp	global	s_pal	src/DDrawMgr/ShadeTableCache.cpp	10	ours				cc0e3c8709bb	keep	renamed from g_pal. done: a file static
 file:SoundMgr.cpp	file	SoundMgr.cpp	src/DDrawMgr/SoundMgr.cpp	1	ours				3027893901f6	keep	named for its class CSoundMgr; inferred
 file:Dib.cpp	file	Dib.cpp	src/DibMgr/Dib.cpp	1	lineage	src-libs-dibmgr-dib-cpp			dfe9b294bc6f	auto:lineage	
 macro:RGB_TO_16@Dib.cpp	macro	RGB_TO_16	src/DibMgr/Dib.cpp	1	lineage	src-libs-dibmgr-dib-cpp			585cb947c43a	auto:lineage	

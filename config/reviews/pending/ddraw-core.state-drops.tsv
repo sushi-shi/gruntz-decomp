@@ -1,4 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x14a200	ddrawshadeblit	?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDDSurface@@0H@Z	94.6774	93.5703	compiler state: the register choice of the expanded ConvertRow moves with the unit; with the redundant casts gone from the whole unit and nothing else it scores 94.90, with this function alone edited 93.59, and SHADE_RUN or its text makes no difference
-0x14b770	ddrawshadeblit	?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDDSurface@@0H@Z	95.0922	94.6455	compiler state, as BlitShadedForward: 95.09 with only the casts gone, 95.07 with this function alone edited; the rest comes from LoadFromFile and CopyRowMirrored in front
-0x14e9f0	shadetablecache	?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z	100.0000	90.2743	the key of CShadeTable::Set became a default argument, same instructions; the function already compiled to 90.27 on main and only the recorded best of the old text was 100
