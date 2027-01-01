@@ -496,7 +496,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
     CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
 
     if (g != NULL) {
-        g->m_neighborScanEnabled = true;
+        g->SetNeighborScanEnabled(true);
     }
 
     CWorldMgr* level = m_world->GetLevel();
@@ -1249,7 +1249,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
                     || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
                     return UNIT_ACTION_REFUSED;
                 }
-                AddInGameIcon(PICKUP_WARPSTONE, bx, by, 0, grunt->m_warpstoneAnchorIndex, 0);
+                AddInGameIcon(PICKUP_WARPSTONE, bx, by, 0, grunt->GetWarpstoneAnchorIndex(), 0);
                 grunt->TurnToFace(bx, by);
                 grunt->FinishCombat();
                 grunt->GiveItem(PICKUP_NONE, 1, 0, 0);
@@ -1316,7 +1316,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         PickupType kind = grunt->GetCarriedToyType();
         i32 scrollSpell = 0;
         if (kind == PICKUP_SCROLL) {
-            scrollSpell = grunt->m_scrollSpell;
+            scrollSpell = grunt->GetScrollSpell();
         }
         if (SpawnToyBox(destination.x, destination.y, playerIndex, kind, scrollSpell) == false) {
             return UNIT_ACTION_REFUSED;
@@ -1325,10 +1325,10 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
         grunt->TurnToFace(destination.x, destination.y);
         if (grunt->IsInCombat() != false && grunt->IsAttackQueued() == false) {
-            grunt->m_busy = false;
-            grunt->m_attackWindupActive = false;
-            grunt->m_attackQueued = false;
-            grunt->m_inCombat = false;
+            grunt->SetBusy(false);
+            grunt->SetAttackWindupActive(false);
+            grunt->SetAttackQueued(false);
+            grunt->SetInCombat(false);
             grunt->SetIdle(true, false, false);
         }
         grunt->AcquireToy(IDX(PICKUP_NONE));
@@ -1349,15 +1349,15 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
 
     scrollSpell = 0;
     if (grunt->GetCarriedToyType() == PICKUP_SCROLL) {
-        scrollSpell = grunt->m_scrollSpell;
+        scrollSpell = grunt->GetScrollSpell();
     }
     grunt->TurnToFace(destination.x, destination.y);
-    grunt->m_attackQueued = false;
+    grunt->SetAttackQueued(false);
     if (grunt->IsInCombat() != false) {
-        grunt->m_busy = false;
-        grunt->m_attackWindupActive = false;
-        grunt->m_attackQueued = false;
-        grunt->m_inCombat = false;
+        grunt->SetBusy(false);
+        grunt->SetAttackWindupActive(false);
+        grunt->SetAttackQueued(false);
+        grunt->SetInCombat(false);
         grunt->SetIdle(true, false, false);
     }
 
@@ -1412,8 +1412,8 @@ void CGruntMgr::CheckExitLevel(i32 x, i32 y, const RECT* tileExtents) {
     }
     if (grunt->IsNotAnimationAct("B") && grunt->GetEquippedToolType() == PICKUP_WARPSTONE) {
         CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
-        g_pGruntzMgr->m_statsMgr->m_elapsedTimeMs += play->m_levelTimer->GetElapsedMs();
-        play->m_levelTimer->Stop();
+        g_pGruntzMgr->m_statsMgr->m_elapsedTimeMs += play->GetLevelTimer()->GetElapsedMs();
+        play->GetLevelTimer()->Stop();
         play->CancelDefeatCountdown();
         ExitGruntz(g_curPlayer);
     }
@@ -1468,8 +1468,8 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
     }
     if (count <= 1) {
         CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
-        if (m_finishState == FINISH_STATE_DEFEAT && play->m_statusBar->m_dialogActive == false
-            && play->m_statusBar->m_quitDialogActive == false && m_localWarlord == NULL) {
+        if (m_finishState == FINISH_STATE_DEFEAT && play->GetStatusBar()->IsDialogActive() == false
+            && play->GetStatusBar()->IsQuitDialogActive() == false && m_localWarlord == NULL) {
             if (m_finishDelayTiming.Expired()) {
                 play->OpenLevelOverlay(false);
             }
@@ -1487,7 +1487,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
         if (m_finishDelayTiming.Expired()) {
             if (g_pGruntzMgr->GetGameMode() == GAMEMODE_MULTIPLAYER) {
 
-                (static_cast<CMulti*>(g_pGruntzMgr->GetCurrentState()))->m_roundComplete = true;
+                (static_cast<CMulti*>(g_pGruntzMgr->GetCurrentState()))->SetRoundComplete(true);
             }
             (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->OpenLevelOverlay(false);
             m_finishCheckActive = false;
@@ -1573,7 +1573,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
             m_actionOptionsMenu->Update(deltaMs);
         }
         if (g_pGruntzMgr->GetGameMode() == GAMEMODE_BATTLEZ) {
-            if (obj->m_levelTimeExpired != false && m_unitCountByPlayer[g_curPlayer] == 0) {
+            if (obj->IsLevelTimeExpired() != false && m_unitCountByPlayer[g_curPlayer] == 0) {
                 BeginLevelFinish(FINISH_REASON_TIME_EXPIRED);
                 return 0;
             }
@@ -1582,7 +1582,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
             if (m_unitCountByPlayer[g_curPlayer] != 0) {
                 return 0;
             }
-            if (obj->m_levelTimeExpired != false) {
+            if (obj->IsLevelTimeExpired() != false) {
                 BeginLevelFinish(FINISH_REASON_TIME_EXPIRED);
             } else {
                 BeginLevelFinish(FINISH_REASON_NO_GRUNTZ_REMAIN);
@@ -1591,12 +1591,12 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
         }
 
         if (m_gooTimer.Expired()) {
-            obj->m_statusBar->AddWellGoo(1);
+            obj->GetStatusBar()->AddWellGoo(1);
             m_gooTimer.Start(g_ButeMgr.GetDword("Multiplayer", "TimePerGoo", 0x258));
         }
 
         if (m_resourceTimer.Expired()) {
-            obj->m_statusBar->StartGruntMachine();
+            obj->GetStatusBar()->StartGruntMachine();
             m_resourceTimer.Start(g_ButeMgr.GetDword("Multiplayer", "TimePerResource", 0x7530));
         }
 
@@ -2782,7 +2782,7 @@ b32 CGruntMgr::AddCameraSprite() {
     i32 width = g_pGruntzMgr->m_modeSize.cx;
     i32 height = g_pGruntzMgr->m_modeSize.cy;
     i32 x, y;
-    switch ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->m_statusBar->GetPos()) {
+    switch ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->GetStatusBar()->GetPos()) {
         case STATUSBAR_DOCK_LEFT:
         case STATUSBAR_HIDDEN:
             x = width - 40;
@@ -3241,7 +3241,7 @@ void CGruntMgr::FoundWarpStone(i32 worldX, i32 worldY) {
     }
     CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
     CString name;
-    name.Format("Level%i", play->m_levelIndex);
+    name.Format("Level%i", play->GetLevelIndex());
     WarpStoneFragment fragment = static_cast<WarpStoneFragment>(
         g_ButeMgr.GetInt("WarpStone", static_cast<const char*>(name))
     );
@@ -3256,8 +3256,8 @@ void CGruntMgr::FoundWarpStone(i32 worldX, i32 worldY) {
     LONG viewportX = worldX;
     LONG viewportY = worldY;
     level->WorldToViewport(&viewportX, &viewportY);
-    CGruntzStatusBar* statusBar = play->m_statusBar;
-    if (statusBar->m_layoutLocked == false) {
+    CGruntzStatusBar* statusBar = play->GetStatusBar();
+    if (statusBar->IsLayoutLocked() == false) {
         if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
             statusBar->Restore();
         }
@@ -3267,8 +3267,8 @@ void CGruntMgr::FoundWarpStone(i32 worldX, i32 worldY) {
         statusBar->SetGameTabContent(GAME_TAB_MENU, true);
         statusBar->Redraw();
     }
-    if (play->m_statusBar->AddFlyingWarpStone(viewportX, viewportY, fragment) != false) {
-        play->m_statusBar->m_layoutLocked = true;
+    if (play->GetStatusBar()->AddFlyingWarpStone(viewportX, viewportY, fragment) != false) {
+        play->GetStatusBar()->SetLayoutLocked(true);
     } else {
         AddWarpStoneFragment(fragment);
     }
@@ -3284,17 +3284,17 @@ void CGruntMgr::LostWarpStone() {
         return;
     }
     CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
-    CGruntzStatusBar* statusBar = play->m_statusBar;
+    CGruntzStatusBar* statusBar = play->GetStatusBar();
     SAFE_DELETE(statusBar->m_warpStoneFly);
-    play->m_statusBar->m_layoutLocked = false;
+    play->GetStatusBar()->SetLayoutLocked(false);
     if (m_collectedWarpStoneFragments.GetSize() > 0) {
         // Retail bug: a piece that is still flying to the status bar is not in the list yet, and
         // the last piece of an earlier level is taken away in its place.
         m_collectedWarpStoneFragments.RemoveAt(m_collectedWarpStoneFragments.GetUpperBound(), 1);
-        statusBar = play->m_statusBar;
+        statusBar = play->GetStatusBar();
         if (statusBar->GetPos() != STATUSBAR_HIDDEN && statusBar->GetActiveTab() == TAB_GAME) {
             statusBar->RemoveAllItems(false);
-            play->m_statusBar->RestoreAllItems();
+            play->GetStatusBar()->RestoreAllItems();
         }
     }
     if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
@@ -3346,7 +3346,7 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
     if (grunt->IsUnregisteredFromBoard() != false) {
         return;
     }
-    if (grunt->m_betweenTiles == false) {
+    if (grunt->IsBetweenTiles() == false) {
         this->StepOffTile(grunt, grunt->m_tilePx);
     }
     g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(
@@ -4084,7 +4084,7 @@ b32 CGruntMgr::AffectGruntzInRadius(
 RVA(0x0007be10, 0x34)
 void CGruntMgr::ResetActionCursor() {
     CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
-    if (m_targetingCursorId == 0 && play->m_cursorTargetValid == false) {
+    if (m_targetingCursorId == 0 && play->IsCursorTargetValid() == false) {
         return;
     }
     play->SetCursor(0, false);
@@ -4260,15 +4260,15 @@ b32 CGruntMgr::DoRandomColors(i32 skipPlayerIndex, b32 enable) {
                 if (grunt != NULL) {
                     if (enable != false) {
                         i32 colorIndex = GetRandom(TINT_COUNT - 1);
-                        if (grunt->m_savedColorIndex == -1) {
-                            grunt->m_savedColorIndex = IDX(grunt->GetColorIndex());
+                        if (grunt->GetSavedColorIndex() == -1) {
+                            grunt->SetSavedColorIndex(IDX(grunt->GetColorIndex()));
                         }
                         grunt->SetColor(colorIndex);
                         (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
                             ->DoRandomColors(true);
-                    } else if (grunt->m_savedColorIndex != -1) {
-                        grunt->SetColor(grunt->m_savedColorIndex);
-                        grunt->m_savedColorIndex = -1;
+                    } else if (grunt->GetSavedColorIndex() != -1) {
+                        grunt->SetColor(grunt->GetSavedColorIndex());
+                        grunt->SetSavedColorIndex(-1);
                     }
                 }
             }
@@ -4402,7 +4402,7 @@ b32 CGruntMgr::AddInGameIcon(
 
                 CState* state = g_pGruntzMgr->GetCurrentState();
                 CString levelKey;
-                levelKey.Format("Level%i", state->m_levelIndex);
+                levelKey.Format("Level%i", state->GetLevelIndex());
                 imageSetName.Format(
                     "GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ%i",
                     g_ButeMgr.GetInt("WarpStone", static_cast<const char*>(levelKey))
@@ -4764,12 +4764,12 @@ void CGruntMgr::RestartLoopingSounds() {
     }
     CState* state = g_pGruntzMgr->GetCurState();
     if (state != NULL) {
-        CGruntzStatusBar* statusBar = (static_cast<CPlay*>(state))->m_statusBar;
+        CGruntzStatusBar* statusBar = (static_cast<CPlay*>(state))->GetStatusBar();
         if (statusBar != NULL) {
-            CDirectSoundBuffer* destructWarningSound = statusBar->m_destructWarningSound;
+            CDirectSoundBuffer* destructWarningSound = statusBar->GetDestructWarningSound();
             if (destructWarningSound != NULL) {
                 destructWarningSound->Stop();
-                statusBar->m_destructWarningSound = NULL;
+                statusBar->SetDestructWarningSound(NULL);
             }
         }
     }

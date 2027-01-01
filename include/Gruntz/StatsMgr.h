@@ -41,6 +41,13 @@ public:
     void SetCustomLevel(b32 customLevel) {
         m_isCustomLevel = customLevel;
     }
+    b32 IsWarpLetterFound() const {
+        return m_warpLetterFound;
+    }
+    i32 GetElapsedTimeMs() const {
+        return m_elapsedTimeMs;
+    }
+
     void AddAvailableSecret() {
         ++m_secretsAvailable;
     }

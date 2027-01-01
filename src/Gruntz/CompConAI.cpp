@@ -620,7 +620,7 @@ b32 CCompConAI::UpdateAllGruntz() {
         if (unit != NULL && !unit->IsArrivalRerollPending()) {
             RouteToNearbyPickup(unit);
             if (unit->IsInCombat() != false && unit->IsAnimationAct("A")) {
-                unit->m_attackQueued = false;
+                unit->SetAttackQueued(false);
                 unit->FinishCombat();
                 return true;
             }

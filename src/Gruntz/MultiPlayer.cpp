@@ -158,14 +158,14 @@ b32 CMultiPlayer::ProcessMsg(unsigned long playerId, u8* packet, unsigned long p
         if (commandKind & IDX(COMMAND_RECORD_SINGLE)) {
             CGruntzSingleCommand* command = CGruntzSingleCommand::GetFreeCommand();
             i32 consumed = command->In(packet, packetSize);
-            command->m_submitFlags = COMMAND_SUBMIT_SCHEDULED;
+            command->SetSubmitFlags(COMMAND_SUBMIT_SCHEDULED);
             packetSize -= consumed;
             packet += consumed;
             m_owner->Mgr()->GetCommandMgr()->AddCommand(false, command);
         } else if (commandKind & IDX(COMMAND_RECORD_MULTI)) {
             CGruntzMultiCommand* command = CGruntzMultiCommand::GetFreeCommand();
             i32 consumed = command->In(packet, packetSize);
-            command->m_submitFlags = COMMAND_SUBMIT_SCHEDULED;
+            command->SetSubmitFlags(COMMAND_SUBMIT_SCHEDULED);
             packetSize -= consumed;
             packet += consumed;
             m_owner->Mgr()->GetCommandMgr()->AddCommand(false, command);

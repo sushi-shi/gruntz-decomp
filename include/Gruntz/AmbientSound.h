@@ -80,7 +80,7 @@ public:
                 return;
             }
             if (g_pGruntzMgr->IsSoundEnabled() == false
-                || g_pGruntzMgr->m_ambientSoundMgr->IsEnabled() == false) {
+                || g_pGruntzMgr->GetAmbientSoundMgr()->IsEnabled() == false) {
                 return;
             }
             if (rampMs == 0) {

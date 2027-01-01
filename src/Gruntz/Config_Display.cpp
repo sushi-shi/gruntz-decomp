@@ -35,7 +35,7 @@ void Display_FillDialog(HWND hDlg) {
     if (g_pGruntzMgr == NULL) {
         return;
     }
-    CheckDlgButton(hDlg, 0x46f, g_pGruntzMgr->m_isHighDetail);
+    CheckDlgButton(hDlg, 0x46f, g_pGruntzMgr->IsHighDetail());
     CheckDlgButton(hDlg, 0x4d5, g_pGruntzMgr->IsEffectsEnabled());
 }
 
@@ -44,6 +44,6 @@ void Display_ReadDialog(HWND hDlg) {
     if (g_pGruntzMgr == NULL) {
         return;
     }
-    g_pGruntzMgr->m_isHighDetail = IsDlgButtonChecked(hDlg, 0x46f);
+    g_pGruntzMgr->SetHighDetail(IsDlgButtonChecked(hDlg, 0x46f));
     g_pGruntzMgr->SetEffectsEnabled(IsDlgButtonChecked(hDlg, 0x4d5));
 }

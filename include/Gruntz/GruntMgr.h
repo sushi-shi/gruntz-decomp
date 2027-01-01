@@ -63,6 +63,28 @@ public:
         m_localWarlord = warlord;
     }
 
+    void SetTeleportWanted(b32 teleportWanted) {
+        m_teleportWanted = teleportWanted;
+    }
+    void SetRollingballWanted(b32 rollingballWanted) {
+        m_rollingballWanted = rollingballWanted;
+    }
+    b32 IsCameraTrackingActive() const {
+        return m_cameraTrackingActive;
+    }
+    void SetLevelWarpStoneCollected(b32 levelWarpStoneCollected) {
+        m_levelWarpStoneCollected = levelWarpStoneCollected;
+    }
+    void SetTargetingCursorId(i32 targetingCursorId) {
+        m_targetingCursorId = targetingCursorId;
+    }
+    CActionOptions* GetActionOptionsMenu() const {
+        return m_actionOptionsMenu;
+    }
+    CSprite* GetCameraSprite() const {
+        return m_cameraSprite;
+    }
+
     FinishLevelState GetFinishState() const {
         return m_finishState;
     }

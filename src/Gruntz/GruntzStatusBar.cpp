@@ -87,7 +87,7 @@ b32 CGruntzStatusBar::Init(CWap* world) {
     m_world = world;
     m_restorePosition = STATUSBAR_DOCK_RIGHT;
     m_position = STATUSBAR_DOCK_RIGHT;
-    tagSIZE screenSize = g_pGruntzMgr->m_modeSize;
+    tagSIZE screenSize = g_pGruntzMgr->GetModeSize();
     SetRect(&m_barRect, screenSize.cx - STATUSBAR_WIDTH_PX, 0, screenSize.cx, SCREEN_H_PX);
     m_redrawFrames = 0;
     m_collapsedSpriteX = screenSize.cx - 0x45;
@@ -181,7 +181,7 @@ b32 CGruntzStatusBar::Init(CWap* world) {
     percent = g_ButeMgr.GetInt("Multiplayer", "Wingz");
     m_toolThresholds[20] = m_toolThresholds[19] + percent;
     SetMenuItemState(SBICMD_TAB_GAME, MENUITEM_SELECTED);
-    if ((static_cast<CRegMgr*>(g_pGruntzMgr->m_settings))
+    if ((static_cast<CRegMgr*>(g_pGruntzMgr->GetSettings()))
             ->Get("StatusBar Position", IDX(STATUSBAR_DOCK_RIGHT))
         == IDX(STATUSBAR_DOCK_LEFT)) {
         GoLeft();
@@ -191,7 +191,8 @@ b32 CGruntzStatusBar::Init(CWap* world) {
 
 RVA(0x000fe350, 0x6d)
 void CGruntzStatusBar::Term() {
-    (static_cast<CRegMgr*>(g_pGruntzMgr->m_settings))->Set("StatusBar Position", IDX(m_position));
+    (static_cast<CRegMgr*>(g_pGruntzMgr->GetSettings()))
+        ->Set("StatusBar Position", IDX(m_position));
     RemoveAllItems(false);
     ClearRewardQueue();
 }
@@ -244,7 +245,7 @@ b32 CGruntzStatusBar::GoRight() {
     }
     RemoveAllItems(true);
 
-    tagSIZE screenSize = g_pGruntzMgr->m_modeSize;
+    tagSIZE screenSize = g_pGruntzMgr->GetModeSize();
     SetRect(&m_barRect, screenSize.cx - STATUSBAR_WIDTH_PX, 0, screenSize.cx, SCREEN_H_PX);
     SetPos(STATUSBAR_DOCK_RIGHT);
     (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->RestoreViewport();
@@ -1113,7 +1114,7 @@ void CGruntzStatusBar::RemoveSelectedTabItems() {
 RVA(0x00100cb0, 0x8b)
 b32 CGruntzStatusBar::Redraw() {
     if (m_position == STATUSBAR_HIDDEN) {
-        tagSIZE screenSize = g_pGruntzMgr->m_modeSize;
+        tagSIZE screenSize = g_pGruntzMgr->GetModeSize();
         m_collapsedSpriteX = screenSize.cx - 0x45;
         m_collapsedSpriteY = screenSize.cy - 0x30;
         SetSpritePos(m_collapsedSpriteX, m_collapsedSpriteY);
@@ -2276,7 +2277,7 @@ b32 CGruntzStatusBar::AddStatusBarSprite() {
     if (m_collapsedSprite != NULL) {
         return false;
     }
-    tagSIZE screenSize = g_pGruntzMgr->m_modeSize;
+    tagSIZE screenSize = g_pGruntzMgr->GetModeSize();
     CLAMP_UPPER_INPLACE(m_collapsedSpriteX, screenSize.cx - 0x22);
     if (m_collapsedSpriteY > screenSize.cy - 9) {
         m_collapsedSpriteY = screenSize.cy - 0x22;
@@ -3796,7 +3797,7 @@ b32 CFlyingWarpStone::Update(unsigned long dt) {
     if (currentX == m_targetX && currentY == m_targetY) {
         WarpStoneFragment fragment = m_fragment;
         g_pGruntzMgr->GetGruntMgr()->AddWarpStoneFragment(fragment);
-        m_owner->m_layoutLocked = false;
+        m_owner->SetLayoutLocked(false);
         if (m_owner->GetPos() != STATUSBAR_HIDDEN && m_owner->GetActiveTab() == TAB_GAME) {
             m_owner->RemoveAllItems(false);
             m_owner->RestoreAllItems();
@@ -4224,7 +4225,7 @@ void CGruntzStatusBar::CycleMultiplayerPlayer(b32 reverse) {
 
 RVA(0x0010b5d0, 0xdd)
 b32 CGruntzStatusBar::GrabToolChip(i32 row) {
-    if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->m_playerCommandPending == false
+    if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->IsPlayerCommandPending() == false
         && m_resourceChips[RESOURCE_TOOLZ][row].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
                 ->SelectCursor(m_resourceChips[RESOURCE_TOOLZ][row].m_frameIndex)) {
@@ -4240,7 +4241,7 @@ b32 CGruntzStatusBar::GrabToolChip(i32 row) {
 
 RVA(0x0010b6f0, 0xdd)
 b32 CGruntzStatusBar::GrabToyChip(i32 row) {
-    if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->m_playerCommandPending == false
+    if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->IsPlayerCommandPending() == false
         && m_resourceChips[RESOURCE_TOYZ][row].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
                 ->SelectCursor(m_resourceChips[RESOURCE_TOYZ][row].m_frameIndex)) {
@@ -4256,7 +4257,7 @@ b32 CGruntzStatusBar::GrabToyChip(i32 row) {
 
 RVA(0x0010b810, 0xdd)
 b32 CGruntzStatusBar::GrabBrickChip(i32 row) {
-    if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->m_playerCommandPending == false
+    if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->IsPlayerCommandPending() == false
         && m_resourceChips[RESOURCE_BRICKZ][row].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
                 ->SelectCursor(m_resourceChips[RESOURCE_BRICKZ][row].m_frameIndex)) {
@@ -4272,7 +4273,7 @@ b32 CGruntzStatusBar::GrabBrickChip(i32 row) {
 
 RVA(0x0010b930, 0x1a7)
 b32 CGruntzStatusBar::GrabGrunt(i32 idx) {
-    if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->m_playerCommandPending == false) {
+    if ((static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->IsPlayerCommandPending() == false) {
         if (idx == GRUNT_OVEN_ANY_READY) {
             for (i32 slot = 0; slot < GRUNT_OVEN_COUNT; slot++) {
                 if (m_gruntOvenSlots[slot].m_state == GRUNT_OVEN_READY) {

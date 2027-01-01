@@ -2005,10 +2005,10 @@ i32 CGrunt::Exit() {
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_deathType == GRUNT_DEATH_WARPOUT) {
             CState* state = g_pGruntzMgr->GetCurrentState();
-            i32 world = state->m_levelIndex + 100;
+            i32 world = state->GetLevelIndex() + 100;
             CString worldName;
             worldName.Format("WORLDZ\\LEVEL%i", world);
-            CRezItm* level = state->m_levelResources->GetRezFromPath(
+            CRezItm* level = state->GetLevelResources()->GetRezFromPath(
                 static_cast<LPCTSTR>(worldName),
                 REZ_TAG_WWD
             );
@@ -2555,7 +2555,7 @@ b32 CGrunt::SetAcquireItem(
             CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
             CAni* pickupAnimation = FindAnimation("GRUNTZ_PICKUPS_MEGAPHONE");
             m_pickupAnimation = pickupAnimation;
-            PickupType n = static_cast<PickupType>(play->m_statusBar->GetNextItem());
+            PickupType n = static_cast<PickupType>(play->GetStatusBar()->GetNextItem());
             if (countStats != false) {
                 if (n >= PICKUP_EQUIPPABLE_FIRST && n <= PICKUP_EQUIPPABLE_LAST
                     && n != PICKUP_WARPSTONE) {

@@ -314,7 +314,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (GetSmarts() == IDX(PICKUP_WARPSTONE) && g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
         CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
         CString levelTag;
-        levelTag.Format("Level%i", play->m_levelIndex);
+        levelTag.Format("Level%i", play->GetLevelIndex());
         CString imageSetName;
         i32 fragment = g_ButeMgr.GetInt("WarpStone", levelTag);
         imageSetName.Format("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ%i", fragment);
@@ -549,7 +549,7 @@ b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
                 if (pickupType == PICKUP_WARPSTONE) {
                     CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
                     if (grunt != NULL) {
-                        grunt->m_warpstoneAnchorIndex = m_object->m_health;
+                        grunt->SetWarpstoneAnchorIndex(m_object->m_health);
                     }
                 }
                 PlayPickupSound();

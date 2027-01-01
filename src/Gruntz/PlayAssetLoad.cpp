@@ -315,7 +315,7 @@ RVA(0x000dbc80, 0x309)
 i32 CPlay::LoadWorld(i32 unused) {
     m_world->GetLevel()->ReleaseChildren();
     if (!m_mgr->m_strWorldFile.IsEmpty()) {
-        if (m_mgr->m_isBuiltInBattlezLevel != false) {
+        if (m_mgr->IsBuiltInBattlezLevel() != false) {
             CString key = "BATTLEZ_" + m_mgr->GetExternalWorld();
             CRezItm* node = m_gameResources->GetRezFromPath(key, REZ_TAG_WWD);
             if (node == NULL) {
@@ -324,7 +324,7 @@ i32 CPlay::LoadWorld(i32 unused) {
             if (m_world->GetLevel()->LoadFromSource(node) == 0) {
                 return 0;
             }
-        } else if (m_mgr->m_isBuiltInMultiplayerLevel != false) {
+        } else if (m_mgr->IsBuiltInMultiplayerLevel() != false) {
             CString key = "MULTI_" + m_mgr->GetExternalWorld();
             CRezItm* node = m_gameResources->GetRezFromPath(key, REZ_TAG_WWD);
             if (node == NULL) {

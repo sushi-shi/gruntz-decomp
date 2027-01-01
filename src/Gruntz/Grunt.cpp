@@ -1972,8 +1972,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         }
         case PICKUP_MEGAPHONE: {
             CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
-            CGruntzStatusBar* sb = play->m_statusBar;
-            if (sb->m_layoutLocked == false) {
+            CGruntzStatusBar* sb = play->GetStatusBar();
+            if (sb->IsLayoutLocked() == false) {
                 if (sb->GetPos() == STATUSBAR_HIDDEN) {
                     sb->Restore();
                 }
@@ -1984,7 +1984,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             }
             // Retail bug: this runs the machine of the player at this computer, whoever picked the
             // megaphone up. It should run only when m_playerIndex is the local player.
-            play->m_statusBar->StartGruntMachine();
+            play->GetStatusBar()->StartGruntMachine();
             return true;
         }
         case PICKUP_RANDOMCOLORZ: {

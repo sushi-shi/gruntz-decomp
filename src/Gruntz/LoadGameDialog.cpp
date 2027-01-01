@@ -26,7 +26,7 @@ BOOL CALLBACK SaveMgr_LoadDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
             if (wParam == IDCANCEL || wParam == IDOK) {
                 CPlay* play = g_pGruntzMgr->FindPlayState();
                 if (play) {
-                    play->m_redrawFrames = 2;
+                    play->SetRedrawFrames(2);
                 }
                 EndDialog(hDlg, 0);
                 return true;

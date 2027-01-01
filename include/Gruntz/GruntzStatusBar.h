@@ -221,6 +221,46 @@ public:
     StatusBarDock GetPos() const {
         return m_position;
     }
+    b32 IsLayoutLocked() const {
+        return m_layoutLocked;
+    }
+    void SetLayoutLocked(b32 layoutLocked) {
+        m_layoutLocked = layoutLocked;
+    }
+    b32 IsDialogActive() const {
+        return m_dialogActive;
+    }
+    void SetDialogActive(b32 dialogActive) {
+        m_dialogActive = dialogActive;
+    }
+    b32 IsQuitDialogActive() const {
+        return m_quitDialogActive;
+    }
+    void SetQuitDialogActive(b32 quitDialogActive) {
+        m_quitDialogActive = quitDialogActive;
+    }
+    CDirectSoundBuffer* GetDestructWarningSound() const {
+        return m_destructWarningSound;
+    }
+    void SetDestructWarningSound(CDirectSoundBuffer* destructWarningSound) {
+        m_destructWarningSound = destructWarningSound;
+    }
+    void SetDisplayHeight(i32 displayHeight) {
+        m_displayHeight = displayHeight;
+    }
+    b32 IsObserveAvailable() const {
+        return m_observeAvailable;
+    }
+    b32 AreGameplayControlsDisabled() const {
+        return m_gameplayControlsDisabled;
+    }
+    ResourceSlotRow GetSelectedResourceRow() const {
+        return m_selectedResourceRow;
+    }
+    CSprite* GetCollapsedSprite() const {
+        return m_collapsedSprite;
+    }
+
     StatusBarTab GetActiveTab() const {
         return m_activeTab;
     }

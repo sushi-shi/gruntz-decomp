@@ -174,6 +174,16 @@ public:
     CGruntzMgr* GetGameManager() {
         return m_mgr;
     }
+    i32 GetLevelIndex() const {
+        return m_levelIndex;
+    }
+    CRezDir* GetLevelResources() const {
+        return m_levelResources;
+    }
+    void SetReturningToMenu(b32 returningToMenu) {
+        m_returningToMenu = returningToMenu;
+    }
+
     LevelArea GetLevelArea() const {
         return m_levelArea;
     }

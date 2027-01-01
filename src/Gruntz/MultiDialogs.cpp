@@ -190,7 +190,7 @@ BOOL CALLBACK Multi_SyncDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
         case WM_COMMAND:
             if (wParam == IDX(IDC_NET_RESTART)) {
                 KillTimer(hDlg, NET_DIALOG_TIMER);
-                if (g_currentMulti->m_isHost) {
+                if (g_currentMulti->IsHost()) {
                     g_currentMulti
                         ->SendDataToOthers(NETMSG_WAIT_DIALOG_REPLY, wParam, DPSEND_GUARANTEED);
                 }
@@ -199,7 +199,7 @@ BOOL CALLBACK Multi_SyncDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
             }
             if (wParam == IDX(IDC_NET_CONTINUE)) {
                 KillTimer(hDlg, NET_DIALOG_TIMER);
-                if (g_currentMulti->m_isHost) {
+                if (g_currentMulti->IsHost()) {
                     g_currentMulti
                         ->SendDataToOthers(NETMSG_WAIT_DIALOG_REPLY, wParam, DPSEND_GUARANTEED);
                 }
@@ -208,7 +208,7 @@ BOOL CALLBACK Multi_SyncDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
             }
             if (wParam == IDX(IDC_NET_ABORT)) {
                 KillTimer(hDlg, NET_DIALOG_TIMER);
-                if (g_currentMulti->m_isHost) {
+                if (g_currentMulti->IsHost()) {
                     g_currentMulti
                         ->SendDataToOthers(NETMSG_WAIT_DIALOG_REPLY, wParam, DPSEND_GUARANTEED);
                 }
@@ -240,8 +240,8 @@ void Multi_SyncDlg_Init(HWND hDlg, CMulti* multi) {
 RVA(0x000be030, 0x49)
 void Multi_SyncDlg_UpdateButtons(HWND hDlg, CMulti* multi) {
     if (hDlg && multi) {
-        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_RESTART)), multi->m_isHost);
-        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_CONTINUE)), multi->m_isHost);
+        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_RESTART)), multi->IsHost());
+        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_CONTINUE)), multi->IsHost());
     }
 }
 
@@ -285,7 +285,7 @@ BOOL CALLBACK Multi_DropPlayerDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPa
             }
             break;
         case WM_TIMER:
-            if (g_currentMulti->m_pollAbort) {
+            if (g_currentMulti->IsPollAborted()) {
                 KillTimer(hDlg, NET_DIALOG_TIMER);
                 EndDialog(hDlg, IDX(IDC_NET_CONTINUE));
                 return true;
@@ -340,10 +340,10 @@ void Multi_Dlg_OnTimer(HWND hDlg, CMulti* multi) {
     if (hDlg && multi) {
         NetLobby::g_sessionFlag = 0;
         multi->ReceiveMessages();
-        if (multi->m_waitDialogReplyReceived) {
+        if (multi->IsWaitDialogReplyReceived()) {
             KillTimer(hDlg, NET_DIALOG_TIMER);
-            EndDialog(hDlg, multi->m_waitDialogReply);
-        } else if (g_currentMulti->m_sessionTerminated) {
+            EndDialog(hDlg, multi->GetWaitDialogReply());
+        } else if (g_currentMulti->IsSessionTerminated()) {
             KillTimer(hDlg, NET_DIALOG_TIMER);
             multi->DisplayError("The game session has been terminated", 0);
             EndDialog(hDlg, IDX(IDC_NET_ABORT));
@@ -370,7 +370,7 @@ BOOL CALLBACK Multi_DropInDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
         case WM_COMMAND:
             if (wParam == IDX(IDC_NET_DROPIN_ACCEPT)) {
                 KillTimer(hDlg, NET_DIALOG_TIMER);
-                if (g_currentMulti->m_isHost) {
+                if (g_currentMulti->IsHost()) {
                     g_currentMulti
                         ->SendDataToOthers(NETMSG_WAIT_DIALOG_REPLY, wParam, DPSEND_GUARANTEED);
                 }
@@ -379,7 +379,7 @@ BOOL CALLBACK Multi_DropInDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
             }
             if (wParam == IDX(IDC_NET_DROPIN_REJECT)) {
                 KillTimer(hDlg, NET_DIALOG_TIMER);
-                if (g_currentMulti->m_isHost) {
+                if (g_currentMulti->IsHost()) {
                     g_currentMulti
                         ->SendDataToOthers(NETMSG_WAIT_DIALOG_REPLY, wParam, DPSEND_GUARANTEED);
                 }
@@ -388,7 +388,7 @@ BOOL CALLBACK Multi_DropInDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
             }
             if (wParam == IDX(IDC_NET_ABORT)) {
                 KillTimer(hDlg, NET_DIALOG_TIMER);
-                if (g_currentMulti->m_isHost) {
+                if (g_currentMulti->IsHost()) {
                     g_currentMulti
                         ->SendDataToOthers(NETMSG_WAIT_DIALOG_REPLY, wParam, DPSEND_GUARANTEED);
                 }
@@ -429,7 +429,7 @@ void Multi_DropInDlg_Init(HWND hDlg, CMulti* multi) {
 RVA(0x000be820, 0x49)
 void Multi_DropInDlg_UpdateButtons(HWND hDlg, CMulti* multi) {
     if (hDlg && multi) {
-        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_DROPIN_ACCEPT)), multi->m_isHost);
-        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_DROPIN_REJECT)), multi->m_isHost);
+        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_DROPIN_ACCEPT)), multi->IsHost());
+        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_DROPIN_REJECT)), multi->IsHost());
     }
 }

@@ -334,7 +334,7 @@ i32 CCheckpointTrigger::Unset() {
     SET_ANIMATION_ACT("B");
     SwitchAnimationByName("GAME_CHECKPOINTFLAGSET", 0);
 
-    if (play->m_levelTimer != NULL) {
+    if (play->GetLevelTimer() != NULL) {
         i32 minutes = m_object->GetScore();
         i32 seconds = m_object->GetPoints();
         if (g_pGruntzMgr->IsEasyMode()) {
@@ -345,7 +345,7 @@ i32 CCheckpointTrigger::Unset() {
                 seconds -= 60;
             }
         }
-        play->m_levelTimer->AddTime(minutes, seconds);
+        play->GetLevelTimer()->AddTime(minutes, seconds);
     }
 
     PlaySound("GAME_FLAGRISE");

@@ -208,7 +208,7 @@ b32 CPlay::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     if (player == NULL) {
         return false;
     }
-    player->m_active = true;
+    player->SetActive(true);
     player->SetHumanControlled(true);
     m_tinyViewportCurseActive = false;
     m_darknessCurseActive = false;
@@ -298,7 +298,7 @@ void CPlay::Term() {
     }
     m_saveSlot.m_flags = SAVESLOT_EMPTY;
     for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
-        g_pGruntzMgr->GetPlayer(playerIndex).m_active = false;
+        g_pGruntzMgr->GetPlayer(playerIndex).SetActive(false);
     }
     if (m_mgr && m_mgr->GetChatMgr()) {
         m_mgr->GetChatMgr()->RemoveAll();
@@ -351,7 +351,7 @@ b32 CPlay::OnEnter(i32 previousState) {
     m_selectionDragActive = false;
     if (m_loadingScreenVisible == false) {
         if (previousState != GAMESTATE_HELP) {
-            m_mgr->m_ambientSoundMgr->Restart();
+            m_mgr->GetAmbientSoundMgr()->Restart();
         }
         m_mgr->GetGruntMgr()->RestartLoopingSounds();
         m_mgr->GetVoiceMgr()->StopAll();
@@ -706,7 +706,7 @@ i32 CPlay::UpdateLogic() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000c9e40, 0x1d7)
 b32 CPlay::ProfileInputFrame() {
-    m_mgr->m_ambientSoundMgr->SetPosition(
+    m_mgr->GetAmbientSoundMgr()->SetPosition(
         m_world->m_level->m_mainPlane->GetScrollPixelX(),
         m_world->m_level->m_mainPlane->GetScrollPixelY()
     );
@@ -785,7 +785,7 @@ b32 CPlay::ProfileDeltaFrame() {
         UpdateWorldFrame();
     }
     updateMs = timeGetTime() - updateMs;
-    m_mgr->m_ambientSoundMgr->SetPosition(
+    m_mgr->GetAmbientSoundMgr()->SetPosition(
         m_world->m_level->m_mainPlane->GetScrollPixelX(),
         m_world->m_level->m_mainPlane->GetScrollPixelY()
     );
@@ -835,7 +835,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
 
     m_world->GetSoundMgr()->StopAllStreams();
     m_mgr->GetMidiMgr()->ClearSequences();
-    m_mgr->m_ambientSoundMgr->RemoveAll();
+    m_mgr->GetAmbientSoundMgr()->RemoveAll();
     m_mgr->GetVoiceMgr()->StopAll();
     m_mgr->GetVoiceMgr()->ClearVoiceSprites();
     m_mgr->DefVideoResolution(false);
@@ -860,12 +860,12 @@ b32 CPlay::SetLevel(i32 level, i32) {
         if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
             player->Init(playerIndex);
             if (playerIndex == 0) {
-                player->m_active = true;
-                player->m_joined = true;
+                player->SetActive(true);
+                player->SetJoinedRound(true);
             }
         } else {
-            player->m_dropped = false;
-            player->m_joined = player->IsActive();
+            player->SetDropped(false);
+            player->SetJoinedRound(player->IsActive());
             player->SetEliminated(false);
         }
     }
@@ -887,11 +887,11 @@ b32 CPlay::SetLevel(i32 level, i32) {
     g_pGruntzMgr->GetCommandMgr()->RecycleQueuedCommands();
     g_frameTicks = 0;
     m_returnToMenuOnComplete = false;
-    m_mgr->m_isCustomLevel = false;
+    m_mgr->SetCustomLevel(false);
 
     if (!m_mgr->m_strWorldFile.IsEmpty()) {
-        if (m_mgr->m_isBuiltInBattlezLevel != false) {
-            CRezDir* levels = m_mgr->m_resourceArchive->GetDirFromPath("GAME_BATTLEZ");
+        if (m_mgr->IsBuiltInBattlezLevel() != false) {
+            CRezDir* levels = m_mgr->GetRezMgr()->GetDirFromPath("GAME_BATTLEZ");
             if (levels == NULL) {
                 return false;
             }
@@ -909,8 +909,8 @@ b32 CPlay::SetLevel(i32 level, i32) {
             }
             level = atoi(digits);
             item->UnLoad();
-        } else if (m_mgr->m_isBuiltInMultiplayerLevel != false) {
-            CRezDir* levels = m_mgr->m_resourceArchive->GetDirFromPath("GAME_MULTI");
+        } else if (m_mgr->IsBuiltInMultiplayerLevel() != false) {
+            CRezDir* levels = m_mgr->GetRezMgr()->GetDirFromPath("GAME_MULTI");
             if (levels == NULL) {
                 return false;
             }
@@ -931,7 +931,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
         } else {
             level = Custom_GetWorldLevel(m_mgr->GetExternalWorld());
             m_returnToMenuOnComplete = true;
-            m_mgr->m_isCustomLevel = true;
+            m_mgr->SetCustomLevel(true);
         }
 
         m_levelIndex = level;
@@ -985,7 +985,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
 
     if (!m_mgr->m_strWorldFile.IsEmpty()) {
         if (m_mgr->IsBuiltInBattlezLevel() == false
-            && m_mgr->m_isBuiltInMultiplayerLevel == false) {
+            && m_mgr->IsBuiltInMultiplayerLevel() == false) {
             sprintf(name, "CUSTOMLEVEL");
         }
     } else if (level > IDX(QUESTLEVEL_LAST)) {
@@ -1350,7 +1350,7 @@ void CPlay::ClearLevelState() {
     ForwardReady();
     m_world->GetSoundMgr()->StopAllStreams();
     m_mgr->GetMidiMgr()->ClearSequences();
-    m_mgr->m_ambientSoundMgr->RemoveAll();
+    m_mgr->GetAmbientSoundMgr()->RemoveAll();
     m_mgr->GetVoiceMgr()->ClearVoiceSprites();
     g_pGruntzMgr->GetGruntMgr()->RestartLoopingSounds();
     m_world->GetLevel()->ReleaseChildren();
@@ -1369,7 +1369,7 @@ void CPlay::ClearLevelState() {
     CGruntMgr* triggerManager = m_mgr->GetGruntMgr();
 
     triggerManager->m_collectedWarpStoneFragments.RemoveAll();
-    triggerManager->m_levelWarpStoneCollected = false;
+    triggerManager->SetLevelWarpStoneCollected(false);
     m_mgr->GetGruntMgr()->m_puddles.RemoveAll();
     m_mgr->GetGruntMgr()->SetLocalWarlord(NULL);
     (static_cast<CTransientDrawList*>(m_world->m_transientDrawList))->Clear();
@@ -1400,7 +1400,7 @@ void CPlay::TermLevelResources() {
     if (m_mgr) {
         m_mgr->GetMidiMgr()->ClearSequences();
 
-        m_mgr->m_ambientSoundMgr->RemoveAll();
+        m_mgr->GetAmbientSoundMgr()->RemoveAll();
     }
     if (m_world) {
         m_world->GetImageRegistry()->ClearImageSets();
@@ -1565,8 +1565,9 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         return true;
     }
 
-    if (GetStatusBar()->m_dialogActive != false || GetStatusBar()->m_quitDialogActive != false) {
-        if (GetStatusBar()->m_quitDialogActive != false) {
+    if (GetStatusBar()->IsDialogActive() != false
+        || GetStatusBar()->IsQuitDialogActive() != false) {
+        if (GetStatusBar()->IsQuitDialogActive() != false) {
             if (vk == 'Y' || vk == VK_RETURN) {
                 if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
                     m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
@@ -1633,7 +1634,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             }
             if (vk == 'O') {
                 if (m_mgr->GetGameMode() != GAMEMODE_QUESTZ
-                    && GetStatusBar()->m_observeAvailable != false) {
+                    && GetStatusBar()->IsObserveAvailable() != false) {
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     CloseLevelOverlay(0);
                 }
@@ -1846,12 +1847,12 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
 
     if (vk == 'A') {
-        if (GetStatusBar()->m_gameplayControlsDisabled != false) {
+        if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
         CGruntzStatusBar* statusBar = m_statusBar;
-        if (statusBar->m_layoutLocked != false) {
+        if (statusBar->IsLayoutLocked() != false) {
             return true;
         }
         if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
@@ -1871,12 +1872,12 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             g_pGruntzMgr->SetSound(g_pGruntzMgr->IsSoundEnabled() == false);
             return true;
         }
-        if (GetStatusBar()->m_gameplayControlsDisabled != false) {
+        if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
         CGruntzStatusBar* statusBar = m_statusBar;
-        if (statusBar->m_layoutLocked != false) {
+        if (statusBar->IsLayoutLocked() != false) {
             return true;
         }
         if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
@@ -1892,12 +1893,12 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
 
     if (vk == 'D') {
-        if (GetStatusBar()->m_gameplayControlsDisabled != false) {
+        if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
         CGruntzStatusBar* statusBar = m_statusBar;
-        if (statusBar->m_layoutLocked != false) {
+        if (statusBar->IsLayoutLocked() != false) {
             return true;
         }
         if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
@@ -1913,7 +1914,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
 
     if (vk == 'F') {
-        if (GetStatusBar()->m_gameplayControlsDisabled != false) {
+        if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
             return true;
         }
         if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
@@ -1927,12 +1928,12 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
 
     if (vk == 'G') {
-        if (GetStatusBar()->m_gameplayControlsDisabled != false) {
+        if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
             return true;
         }
         m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
         CGruntzStatusBar* statusBar = m_statusBar;
-        if (statusBar->m_layoutLocked != false) {
+        if (statusBar->IsLayoutLocked() != false) {
             return true;
         }
         if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
@@ -2097,7 +2098,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         }
     } else if (m_pickupPlacementActive != false) {
         i32 pickup = m_selectedCursorId;
-        ResourceSlotRow row = GetStatusBar()->m_selectedResourceRow;
+        ResourceSlotRow row = GetStatusBar()->GetSelectedResourceRow();
         i32 column;
         if (pickup >= IDX(PICKUP_BRICKZ_FIRST)) {
             column = 2;
@@ -2169,9 +2170,9 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         }
     }
 
-    g_pGruntzMgr->GetGruntMgr()->m_targetingCursorId = 0;
+    g_pGruntzMgr->GetGruntMgr()->SetTargetingCursorId(0);
     SetCursor(IDX(CURSOR_POINTER), false);
-    if (GetStatusBar()->m_gameplayControlsDisabled != false) {
+    if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
         return true;
     }
     switch (vk) {
@@ -2369,12 +2370,12 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     if (m_statusBar->GetPos() == STATUSBAR_HIDDEN) {
         if (m_statusBar->HitTestCollapsedSprite(x, y)) {
             m_statusBarDragActive = true;
-            m_statusBarDragOffsetX = m_statusBar->m_collapsedSprite == NULL
+            m_statusBarDragOffsetX = m_statusBar->GetCollapsedSprite() == NULL
                                          ? 0
-                                         : m_statusBar->m_collapsedSprite->m_screenX - x;
-            m_statusBarDragOffsetY = m_statusBar->m_collapsedSprite == NULL
+                                         : m_statusBar->GetCollapsedSprite()->m_screenX - x;
+            m_statusBarDragOffsetY = m_statusBar->GetCollapsedSprite() == NULL
                                          ? 0
-                                         : m_statusBar->m_collapsedSprite->m_screenY - y;
+                                         : m_statusBar->GetCollapsedSprite()->m_screenY - y;
             return true;
         }
     } else {
@@ -2404,7 +2405,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                 g_pGruntzMgr->GetGruntMgr()
                     ->OnAction(tileX, tileY, 0, 0, false, TARGET_SELECTION_TOY, true);
             }
-            g_pGruntzMgr->GetGruntMgr()->m_targetingCursorId = 0;
+            g_pGruntzMgr->GetGruntMgr()->SetTargetingCursorId(0);
             SetCursor(IDX(CURSOR_POINTER), false);
             m_selectionAnchorX = x;
             m_selectionAnchorY = y;
@@ -2634,8 +2635,8 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
             m_tileClick.x = (point.x & ~TILE_MASK_PX) + TILE_HALF_PX;
             m_tileClick.y = (point.y & ~TILE_MASK_PX) + TILE_HALF_PX;
             CGruntMgr* gruntMgr = m_mgr->GetGruntMgr();
-            if (gruntMgr->m_actionOptionsMenu != NULL
-                && gruntMgr->m_actionOptionsMenu->IsActive() != false) {
+            if (gruntMgr->GetActionOptionsMenu() != NULL
+                && gruntMgr->GetActionOptionsMenu()->IsActive() != false) {
                 gruntMgr->ActionOptionsOff();
                 return true;
             }
@@ -2954,7 +2955,7 @@ b32 CPlay::OnNextLevel() {
 
         m_world->GetSoundMgr()->StopAllStreams();
         m_mgr->GetMidiMgr()->ClearSequences();
-        m_mgr->m_ambientSoundMgr->RemoveAll();
+        m_mgr->GetAmbientSoundMgr()->RemoveAll();
         m_mgr->GetVoiceMgr()->ClearVoiceSprites();
         PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
         return true;
@@ -2981,7 +2982,7 @@ void CPlay::DrawCustomLevelBanner() {
         }
         CString levelName;
         if (m_mgr->IsBuiltInBattlezLevel() == false
-            && m_mgr->m_isBuiltInMultiplayerLevel == false) {
+            && m_mgr->IsBuiltInMultiplayerLevel() == false) {
             levelName = GetMapBaseName(worldFile);
         } else {
             levelName = worldFile;
@@ -3821,7 +3822,7 @@ b32 CPlay::ProcessGruntzCommand(
                 if (grunt->IsGuarding() != true) {
                     BEGIN_GUARD(grunt);
                 }
-                grunt->m_guardCommandPending = false;
+                grunt->SetGuardCommandPending(false);
             }
             break;
         }
@@ -4962,7 +4963,7 @@ b32 CPlay::OnStatusBarMove(i32 dock, i32) {
         }
     }
 
-    if (m_mgr->GetGruntMgr()->m_cameraSprite != NULL) {
+    if (m_mgr->GetGruntMgr()->GetCameraSprite() != NULL) {
         m_mgr->GetGruntMgr()->ClearCameraSprite();
         m_mgr->GetGruntMgr()->AddCameraSprite();
     }
@@ -5092,12 +5093,12 @@ b32 CPlay::StartGame() {
     CGruntMgr* gruntMgr = m_mgr->GetGruntMgr();
     gruntMgr->m_finishCheckActive = true;
     gruntMgr->m_finishState = FINISH_STATE_ACTIVE;
-    gruntMgr->m_targetingCursorId = 0;
+    gruntMgr->SetTargetingCursorId(0);
     gruntMgr->m_gooTimer.Clear();
     gruntMgr->m_resourceTimer.Clear();
     gruntMgr->m_finishReason = FINISH_REASON_NONE;
-    gruntMgr->m_rollingballWanted = false;
-    gruntMgr->m_teleportWanted = false;
+    gruntMgr->SetRollingballWanted(false);
+    gruntMgr->SetTeleportWanted(false);
     gruntMgr->m_playerControlEnabled = true;
     return true;
 }
@@ -5124,11 +5125,11 @@ b32 CPlay::OpenLevelOverlay(b32 showQuitConfirmation) {
     }
     m_statusBar->Pause(true);
     CGruntzStatusBar* statusBar = m_statusBar;
-    statusBar->m_dialogActive = true;
-    statusBar->m_quitDialogActive = showQuitConfirmation;
+    statusBar->SetDialogActive(true);
+    statusBar->SetQuitDialogActive(showQuitConfirmation);
     statusBar->RemoveAllItems(false);
     statusBar->RestoreAllItems();
-    statusBar->m_layoutLocked = true;
+    statusBar->SetLayoutLocked(true);
     statusBar->Redraw();
     m_savedGameTimeMs = g_frameTime;
     return true;
@@ -6473,7 +6474,7 @@ b32 CPlay::ResetCursor() {
     if (g_pGruntzMgr->GetGruntMgr()->IsTargeting() != false) {
         changed = true;
     }
-    g_pGruntzMgr->GetGruntMgr()->m_targetingCursorId = 0;
+    g_pGruntzMgr->GetGruntMgr()->SetTargetingCursorId(0);
     SetCursor(IDX(CURSOR_POINTER), false);
     return changed;
 }
@@ -6481,8 +6482,8 @@ b32 CPlay::ResetCursor() {
 RVA(0x000da3b0, 0x6e)
 b32 CPlay::CanQuickSave() {
     if (m_loadingScreenVisible == false && m_waitingForStart == false && m_levelOverlayOpen == false
-        && m_defeatCountdownActive == false && m_statusBar->m_layoutLocked == false
-        && m_statusBar->m_dialogActive == false && m_statusBar->m_quitDialogActive == false
+        && m_defeatCountdownActive == false && m_statusBar->IsLayoutLocked() == false
+        && m_statusBar->IsDialogActive() == false && m_statusBar->IsQuitDialogActive() == false
         && g_pGruntzMgr->IsPaused() == false
         && g_pGruntzMgr->GetGruntMgr()->IsPlayerControlEnabled() != false) {
         return true;

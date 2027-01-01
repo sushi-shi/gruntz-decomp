@@ -46,10 +46,10 @@
 RVA(0x000f9ea0, 0x21d)
 b32 CState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     m_mgr = gameManager;
-    m_resourceArchive = gameManager->m_resourceArchive;
+    m_resourceArchive = gameManager->GetRezMgr();
     m_world = gameManager->World();
 
-    m_faderMgr = gameManager->m_faderMgr;
+    m_faderMgr = gameManager->GetFaderMgr();
     m_levelIndex = levelIndex;
     m_unusedIndex1 = -1;
     m_unusedIndex2 = -1;
@@ -87,7 +87,7 @@ b32 CState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
         m_world->GetAniMgr()->LoadFromTree(animationResources, "GAME", "_");
     }
 
-    if (!m_mgr->GruntPalettes()->BuildToolToyColorTable(m_mgr->m_resourceArchive)) {
+    if (!m_mgr->GruntPalettes()->BuildToolToyColorTable(m_mgr->GetRezMgr())) {
         return false;
     }
     if (m_cursorSavedSurfaces[0] == NULL && m_cursorSavedSurfaces[1] == NULL) {

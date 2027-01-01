@@ -977,18 +977,18 @@ void CGruntzMgr::UpdateStats() {
     }
 
     if (!GetCheatMgr()->HasUsedCheats()) {
-        m_statsMgr->UpdateLevelStats(currentState->m_levelIndex, false);
+        m_statsMgr->UpdateLevelStats(currentState->GetLevelIndex(), false);
         g_pGruntzMgr->m_saveMgr->UpdateMaxLevel(
-            static_cast<QuestLevel>(currentState->m_levelIndex)
+            static_cast<QuestLevel>(currentState->GetLevelIndex())
         );
         g_pGruntzMgr->m_saveMgr->UpdateLastLevel(
             static_cast<QuestLevel>(
-                (currentState->m_levelIndex % IDX(QUESTLEVEL_TRAINING_LAST)) + 1
+                (currentState->GetLevelIndex() % IDX(QUESTLEVEL_TRAINING_LAST)) + 1
             )
         );
         g_pGruntzMgr->m_saveMgr->Save(NULL, IDX(IDS_SAVING_GAME));
     }
-    m_statsMgr->SetLevel(currentState->m_levelIndex);
+    m_statsMgr->SetLevel(currentState->GetLevelIndex());
     m_statsMgr->SetCustomLevel(false);
 }
 
@@ -1002,11 +1002,11 @@ void CGruntzMgr::FinalizeLevelAndShowResults() {
         SetGameState(GAMESTATE_BOOTY, 1, false, 0);
         return;
     }
-    g_pGruntzMgr->m_statsMgr->SetLevel(currentState->m_levelIndex);
+    g_pGruntzMgr->m_statsMgr->SetLevel(currentState->GetLevelIndex());
     if (m_gameMode == GAMEMODE_BATTLEZ) {
 
         g_pGruntzMgr->m_statsMgr->m_elapsedTimeMs +=
-            static_cast<CPlay*>(currentState)->m_levelTimer->GetElapsedMs();
+            static_cast<CPlay*>(currentState)->GetLevelTimer()->GetElapsedMs();
         SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
         return;
     }
@@ -1190,7 +1190,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             if (!play) {
                 return false;
             }
-            play->m_levelTimer->Stop();
+            play->GetLevelTimer()->Stop();
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
             AddChatText("Ah, who needed that stupid timer anyway?");
             return true;
@@ -1288,7 +1288,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             if (!play) {
                 return false;
             }
-            play->m_statusBar->StartDestructWarning(4999);
+            play->GetStatusBar()->StartDestructWarning(4999);
             AddChatText(
                 "My name is Kevin Lambert.  You typed in my cheat "
                 "code.  Prepare to die."
@@ -1306,10 +1306,10 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             if (!play) {
                 return false;
             }
-            if (!play->m_statusBar) {
+            if (!play->GetStatusBar()) {
                 return false;
             }
-            play->m_statusBar->AddWellGoo(GRUNT_WELL_FULL);
+            play->GetStatusBar()->AddWellGoo(GRUNT_WELL_FULL);
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
             AddChatText("May your Wellz be full of Goo!");
             return true;
@@ -1971,7 +1971,7 @@ b32 CGruntzMgr::SetGameState(i32 stateId, i32 level, b32 keepCurrent, i32) {
     GameStateId previousState = GAMESTATE_NONE;
     if (m_curState != NULL) {
         previousState = static_cast<GameStateId>(m_curState->GetType());
-        i32 currentLevel = m_curState->m_levelIndex;
+        i32 currentLevel = m_curState->GetLevelIndex();
         m_curState->OnExit(stateId);
         if (keepCurrent) {
             AddPrevState(m_curState);
@@ -2137,7 +2137,7 @@ b32 CGruntzMgr::SetNextGameLevel() {
     }
     m_strWorldFile.Empty();
     CState* state = m_curState;
-    i32 next = state->m_levelIndex + 1;
+    i32 next = state->GetLevelIndex() + 1;
     if (next > IDX(QUESTLEVEL_TRAINING_LAST)) {
         next = IDX(QUESTLEVEL_FIRST);
     }
@@ -2161,7 +2161,7 @@ b32 CGruntzMgr::SetPreviousGameLevel() {
     }
     m_strWorldFile.Empty();
     CState* state = m_curState;
-    i32 prev = state->m_levelIndex - 1;
+    i32 prev = state->GetLevelIndex() - 1;
     if (prev <= 0) {
         prev = IDX(QUESTLEVEL_TRAINING_LAST);
     }
@@ -2359,11 +2359,11 @@ b32 CGruntzMgr::SetVideoResolution(i32 width, i32 height, b32 save) {
                 if (width > plane->GetPlanePixelWidth() || height > plane->GetPlanePixelHeight()) {
                     CPlay* play = static_cast<CPlay*>(m_curState);
                     play->RestoreViewport();
-                    if (play->m_statusBar != NULL) {
-                        play->m_statusBar->m_displayHeight = m_modeSize.cy;
-                        if (play->m_statusBar->GetPos() == STATUSBAR_DOCK_RIGHT) {
-                            play->m_statusBar->GoLeft();
-                            play->m_statusBar->GoRight();
+                    if (play->GetStatusBar() != NULL) {
+                        play->GetStatusBar()->SetDisplayHeight(m_modeSize.cy);
+                        if (play->GetStatusBar()->GetPos() == STATUSBAR_DOCK_RIGHT) {
+                            play->GetStatusBar()->GoLeft();
+                            play->GetStatusBar()->GoRight();
                             DisplayMessage(
                                 "This map is too small to be displayed under your "
                                 "desired video resolution. Default resolution will "
@@ -2371,9 +2371,9 @@ b32 CGruntzMgr::SetVideoResolution(i32 width, i32 height, b32 save) {
                             );
                             return false;
                         }
-                        if (play->m_statusBar->GetPos() == STATUSBAR_DOCK_LEFT) {
-                            play->m_statusBar->GoRight();
-                            play->m_statusBar->GoLeft();
+                        if (play->GetStatusBar()->GetPos() == STATUSBAR_DOCK_LEFT) {
+                            play->GetStatusBar()->GoRight();
+                            play->GetStatusBar()->GoLeft();
                         }
                     }
                     DisplayMessage(
@@ -2398,14 +2398,14 @@ b32 CGruntzMgr::SetVideoResolution(i32 width, i32 height, b32 save) {
         }
         CPlay* play = static_cast<CPlay*>(m_curState);
         play->RestoreViewport();
-        if (play->m_statusBar != NULL) {
-            play->m_statusBar->m_displayHeight = height;
-            if (play->m_statusBar->GetPos() == STATUSBAR_DOCK_RIGHT) {
-                play->m_statusBar->GoLeft();
-                play->m_statusBar->GoRight();
-            } else if (play->m_statusBar->GetPos() == STATUSBAR_DOCK_LEFT) {
-                play->m_statusBar->GoRight();
-                play->m_statusBar->GoLeft();
+        if (play->GetStatusBar() != NULL) {
+            play->GetStatusBar()->SetDisplayHeight(height);
+            if (play->GetStatusBar()->GetPos() == STATUSBAR_DOCK_RIGHT) {
+                play->GetStatusBar()->GoLeft();
+                play->GetStatusBar()->GoRight();
+            } else if (play->GetStatusBar()->GetPos() == STATUSBAR_DOCK_LEFT) {
+                play->GetStatusBar()->GoRight();
+                play->GetStatusBar()->GoLeft();
             }
         }
     }
@@ -2522,18 +2522,18 @@ BOOL CALLBACK Debug_PositionDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPara
                     sprintf(
                         szValue,
                         "Level %i Warp X",
-                        g_pGruntzMgr->GetCurrentState()->m_levelIndex
+                        g_pGruntzMgr->GetCurrentState()->GetLevelIndex()
                     );
-                    g_pGruntzMgr->m_settings->Set(szValue, x);
+                    g_pGruntzMgr->GetSettings()->Set(szValue, x);
                     sprintf(
                         szValue,
                         "Level %i Warp Y",
-                        g_pGruntzMgr->GetCurrentState()->m_levelIndex
+                        g_pGruntzMgr->GetCurrentState()->GetLevelIndex()
                     );
-                    g_pGruntzMgr->m_settings->Set(szValue, y);
-                    g_pGruntzMgr->m_settings->Set(
+                    g_pGruntzMgr->GetSettings()->Set(szValue, y);
+                    g_pGruntzMgr->GetSettings()->Set(
                         "Last Warp Level",
-                        g_pGruntzMgr->GetCurrentState()->m_levelIndex
+                        g_pGruntzMgr->GetCurrentState()->GetLevelIndex()
                     );
                 }
                 EndDialog(hDlg, true);
@@ -2573,7 +2573,7 @@ BOOL CALLBACK Debug_JumpLevelDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
             SetDlgItemInt(
                 hDlg,
                 IDC_JUMPLEVEL_LEVEL,
-                g_pGruntzMgr->GetCurrentState()->m_levelIndex,
+                g_pGruntzMgr->GetCurrentState()->GetLevelIndex(),
                 false
             );
             return true;
@@ -2608,7 +2608,7 @@ BOOL CALLBACK Debug_SkillDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) 
             SetDlgItemInt(
                 hDlg,
                 IDC_SETSKILL_SKILL,
-                g_pGruntzMgr->GetCurrentState()->m_levelIndex,
+                g_pGruntzMgr->GetCurrentState()->GetLevelIndex(),
                 false
             );
             return true;
@@ -2633,7 +2633,7 @@ b32 CGruntzMgr::Pause(b32 pauseGame, b32 pauseMusic) {
         CMultiMgr* multiMgr = static_cast<CMulti*>(m_curState)->MultiMgr();
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
             CMultiPlayer* player = &multiMgr->m_players[i];
-            if (player != NULL && player->m_state == NETSLOT_REMOTE) {
+            if (player != NULL && player->GetState() == NETSLOT_REMOTE) {
                 activePlayers++;
             }
         }
@@ -2686,9 +2686,9 @@ b32 CGruntzMgr::Pause(b32 pauseGame, b32 pauseMusic) {
 RVA(0x0008eaf0, 0x10b)
 b32 CGruntzMgr::WarpToPosition() {
     char key[64];
-    sprintf(key, "Level %i Warp X", g_pGruntzMgr->GetCurrentState()->m_levelIndex);
+    sprintf(key, "Level %i Warp X", g_pGruntzMgr->GetCurrentState()->GetLevelIndex());
     i32 x = m_settings->Get(key, WARP_UNSET);
-    sprintf(key, "Level %i Warp Y", g_pGruntzMgr->GetCurrentState()->m_levelIndex);
+    sprintf(key, "Level %i Warp Y", g_pGruntzMgr->GetCurrentState()->GetLevelIndex());
     i32 y = m_settings->Get(key, WARP_UNSET);
     if (x != WARP_UNSET && y != WARP_UNSET) {
         if (m_curState->GetType() != GAMESTATE_PLAY) {
@@ -2702,7 +2702,7 @@ b32 CGruntzMgr::WarpToPosition() {
                 return true;
             }
         } else {
-            m_settings->Set("Last Warp Level", m_curState->m_levelIndex);
+            m_settings->Set("Last Warp Level", m_curState->GetLevelIndex());
             return true;
         }
     }
@@ -3345,8 +3345,8 @@ i32 CGruntzMgr::DoDialog(const char* tmpl, DLGPROC dlgProc, b32 notify) {
     ResetGameTime();
     CPlay* play = static_cast<CPlay*>(GetCurState());
     if (play) {
-        if (play->m_statusBar) {
-            play->m_statusBar->Redraw();
+        if (play->GetStatusBar()) {
+            play->GetStatusBar()->Redraw();
         }
         play->FinishSelectionDrag();
     }
@@ -3393,8 +3393,8 @@ i32 CGruntzMgr::DoDialogMFC(CDialog* dlg, b32 notify) {
 
     CPlay* play = static_cast<CPlay*>(GetCurState());
     if (play) {
-        if (play->m_statusBar) {
-            play->m_statusBar->Redraw();
+        if (play->GetStatusBar()) {
+            play->GetStatusBar()->Redraw();
         }
         play->FinishSelectionDrag();
     }
@@ -4469,7 +4469,7 @@ void CGruntzMgr::ResetPlayers() {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CPlayerSlot* player = &m_players[i];
         if (player != NULL) {
-            player->m_active = false;
+            player->SetActive(false);
             player->SetEliminated(false);
         }
     }

@@ -23,7 +23,7 @@ i32 CLightMgr::Init(CGruntzMgr* gameMgr, unsigned long flags) {
     m_gameMgr = gameMgr;
     m_flags = flags;
     m_world = gameMgr->World();
-    m_cache = gameMgr->m_shadeCache;
+    m_cache = gameMgr->GetShadeCache();
 
     if (!m_cache) {
         return 0;

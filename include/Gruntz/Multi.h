@@ -153,6 +153,64 @@ public:
     b32 IsGameStarted() const {
         return m_gameStarted;
     }
+    void SetRoundComplete(b32 roundComplete) {
+        m_roundComplete = roundComplete;
+    }
+    b32 IsPollAborted() const {
+        return m_pollAbort;
+    }
+    b32 IsWaitDialogReplyReceived() const {
+        return m_waitDialogReplyReceived;
+    }
+    i32 GetWaitDialogReply() const {
+        return m_waitDialogReply;
+    }
+    b32 IsSessionTerminated() const {
+        return m_sessionTerminated;
+    }
+    b32 UsesCustomLevel() const {
+        return m_usesCustomLevel;
+    }
+    CNetMgr* GetNetMgr() const {
+        return m_netMgr;
+    }
+    b32 IsLobbyLaunch() const {
+        return m_lobbyLaunch;
+    }
+    b32 IsDynCmdDelay() const {
+        return m_dynCmdDelay;
+    }
+    i32 GetLocalPlayerId() const {
+        return m_localPlayerId;
+    }
+    CPlayer* GetLocalPlayer() const {
+        return m_localPlayer;
+    }
+    b32 IsColorSelectionRejected() const {
+        return m_colorSelectionRejected;
+    }
+    void SetColorSelectionRejected(b32 colorSelectionRejected) {
+        m_colorSelectionRejected = colorSelectionRejected;
+    }
+    b32 IsRemovedByHost() const {
+        return m_removedByHost;
+    }
+    b32 IsGameClosed() const {
+        return m_gameClosed;
+    }
+    b32 IsGameFull() const {
+        return m_gameFull;
+    }
+    b32 IsVersionMismatch() const {
+        return m_versionMismatch;
+    }
+    b32 AreGameSettingsUpdated() const {
+        return m_gameSettingsUpdated;
+    }
+    b32 DoLevelChecksumsMatch() const {
+        return m_levelChecksumsMatch;
+    }
+
     RVA(0x000c4e00, 0x7)
     i32 GetCmdDelay() {
         return m_cmdDelay;

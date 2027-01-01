@@ -32,10 +32,10 @@ inline void CPlay::UpdateAmbientMusic() {
             char sequenceName[64];
             wsprintfA(sequenceName, "AMBIENT%d", GetMidi());
             if (g_pGruntzMgr->m_musicEnabled != false) {
-                m_mgr->m_midi->PlaySequence(sequenceName, true);
+                m_mgr->GetMidiMgr()->PlaySequence(sequenceName, true);
             } else {
-                m_mgr->m_midi->SelectSequence(sequenceName);
-                m_mgr->m_midi->SetCurrentLooping(true);
+                m_mgr->GetMidiMgr()->SelectSequence(sequenceName);
+                m_mgr->GetMidiMgr()->SetCurrentLooping(true);
             }
             m_introMusicComplete = true;
         }

@@ -140,6 +140,40 @@ public:
         return m_maxGruntz;
     }
 
+    void SetColor(ColorTint color) {
+        m_color = color;
+    }
+    void SetDifficulty(BattlezDifficulty difficulty) {
+        m_difficulty = difficulty;
+    }
+    void SetMaxGruntz(i32 maxGruntz) {
+        m_maxGruntz = maxGruntz;
+    }
+    void SetActive(b32 active) {
+        m_active = active;
+    }
+    b32 IsReady() const {
+        return m_ready;
+    }
+    void SetReady(b32 ready) {
+        m_ready = ready;
+    }
+    void SetDropped(b32 dropped) {
+        m_dropped = dropped;
+    }
+    void SetJoinedRound(b32 joined) {
+        m_joined = joined;
+    }
+    void SetNetworkPlayerId(i32 networkPlayerId) {
+        m_networkPlayerId = networkPlayerId;
+    }
+    b32 IsOptionsPresenceCounted() const {
+        return m_optionsPresenceCounted;
+    }
+    void SetOptionsPresenceCounted(b32 optionsPresenceCounted) {
+        m_optionsPresenceCounted = optionsPresenceCounted;
+    }
+
     CCompConAI* GetCompConAI() {
         return &m_compConAI;
     }

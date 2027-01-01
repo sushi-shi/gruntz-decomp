@@ -87,9 +87,6 @@ public:
     void SetCompletedFinalLevel(b32 completed) {
         m_completedFinalLevel = completed;
     }
-    void SetReturningToMenu(b32 returning) {
-        m_returningToMenu = returning;
-    }
     void SetInitialFramePending(b32 pending) {
         m_initialFramePending = pending;
     }
@@ -99,6 +96,25 @@ public:
     }
     CTriggerMgr* GetTileTriggers() const {
         return m_tileTriggers;
+    }
+
+    CLevelTimer* GetLevelTimer() const {
+        return m_levelTimer;
+    }
+    b32 IsLevelTimeExpired() const {
+        return m_levelTimeExpired;
+    }
+    void SetLevelTimeExpired(b32 levelTimeExpired) {
+        m_levelTimeExpired = levelTimeExpired;
+    }
+    b32 IsCursorTargetValid() const {
+        return m_cursorTargetValid;
+    }
+    b32 IsPlayerCommandPending() const {
+        return m_playerCommandPending;
+    }
+    void SetRedrawFrames(i32 redrawFrames) {
+        m_redrawFrames = redrawFrames;
     }
 
     QuestLevel CurrentQuestLevel() const {

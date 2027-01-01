@@ -351,7 +351,7 @@ void CAmbientSound::Update(i32 x, i32 y, b32 immediate) {
             return;
         }
         if (g_pGruntzMgr->IsSoundEnabled() == false
-            || g_pGruntzMgr->m_ambientSoundMgr->IsEnabled() == false) {
+            || g_pGruntzMgr->GetAmbientSoundMgr()->IsEnabled() == false) {
             return;
         }
         if (immediate != false) {
@@ -468,10 +468,10 @@ i32 AmbientSound(CDynamic* obj) {
             if (record->m_minX > 0 || record->m_maxX > 0) {
                 SetRect(&region, record->m_minX, record->m_minY, record->m_maxX, record->m_maxY);
             }
-            if (g_pGruntzMgr->m_ambientSoundMgr != NULL) {
+            if (g_pGruntzMgr->GetAmbientSoundMgr() != NULL) {
                 CAmbientSound* placed;
                 if (obj->m_moveRect.top > 0) {
-                    placed = g_pGruntzMgr->m_ambientSoundMgr->AddRandom(
+                    placed = g_pGruntzMgr->GetAmbientSoundMgr()->AddRandom(
                         cue->GetSound(),
                         VOLUME_PCT_MAX,
                         &region,
@@ -484,7 +484,7 @@ i32 AmbientSound(CDynamic* obj) {
                     );
                 } else {
                     placed =
-                        g_pGruntzMgr->m_ambientSoundMgr
+                        g_pGruntzMgr->GetAmbientSoundMgr()
                             ->Add(cue->GetSound(), VOLUME_PCT_MAX, &region, obj->GetDamage(), 0);
                 }
                 if (placed != NULL && obj->m_attackRect.top > 0) {
@@ -526,7 +526,7 @@ i32 SpotAmbientSound(CDynamic* obj) {
             record->m_positionedSound = NULL;
             CSound* cue = sprite->m_soundCue;
             if (cue != NULL && g_pGruntzMgr != NULL) {
-                CAmbientSoundMgr* worldSounds = g_pGruntzMgr->m_ambientSoundMgr;
+                CAmbientSoundMgr* worldSounds = g_pGruntzMgr->GetAmbientSoundMgr();
                 if (worldSounds != NULL) {
                     POINT position;
                     position.x = obj->m_screenX;
@@ -549,7 +549,7 @@ i32 SpotAmbientSound(CDynamic* obj) {
         case ACT_LEAVE_ACTIVE_REGION: {
             CAmbientPosSound* sound = record->m_positionedSound;
             if (sound != NULL) {
-                g_pGruntzMgr->m_ambientSoundMgr->Remove(sound);
+                g_pGruntzMgr->GetAmbientSoundMgr()->Remove(sound);
                 record->m_positionedSound = NULL;
                 record->SetState(AMBIENT_SOUND_UNPLACED);
             }

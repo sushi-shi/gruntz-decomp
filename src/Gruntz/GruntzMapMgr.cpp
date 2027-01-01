@@ -37,7 +37,7 @@
 
 RVA(0x000810f0, 0xa80)
 i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
-    m_world = g_pGruntzMgr->m_world;
+    m_world = g_pGruntzMgr->World();
     CPlane* grid = m_world->m_level->m_mainPlane;
     if (grid == NULL) {
         return 0;
@@ -206,9 +206,9 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
         }
     }
 
-    CDynamicMgr* childGroup = g_pGruntzMgr->m_world->m_dynamicMgr;
+    CDynamicMgr* childGroup = g_pGruntzMgr->World()->m_dynamicMgr;
     for (CDynamic* obj = childGroup->GetFirstObject(); obj != NULL;
-         obj = g_pGruntzMgr->m_world->m_dynamicMgr->GetNextObject()) {
+         obj = g_pGruntzMgr->World()->m_dynamicMgr->GetNextObject()) {
 
         if (obj->m_logicRecord->m_dispatch == &ExitTrigger) {
             i32 tileX = obj->m_screenX / TILE_SIZE_PX;

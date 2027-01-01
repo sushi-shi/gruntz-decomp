@@ -102,7 +102,7 @@ b32 CSaveMgr::Save(char* savePath, i32 messageId) {
             return false;
         }
         if (!SaveOverlayBufferShot(
-                g_pGruntzMgr->m_settings,
+                g_pGruntzMgr->GetSettings(),
                 g_pGruntzMgr,
                 SCREEN_HALF_W_PX,
                 SCREEN_HALF_H_PX,
@@ -146,7 +146,7 @@ b32 CSaveMgr::InitializeNamedSlot(SaveSlot* slot, const char* name, CGruntzMgr* 
         return false;
     }
     slot->m_flags = SAVESLOT_PRESENT;
-    slot->m_levelId = static_cast<CPlay*>(mgr->GetCurrentState())->m_levelIndex;
+    slot->m_levelId = static_cast<CPlay*>(mgr->GetCurrentState())->GetLevelIndex();
     slot->m_count = 0;
     slot->m_active = true;
     if (mgr->GetCheatMgr()->HasUsedCheats()) {

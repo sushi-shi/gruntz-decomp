@@ -97,11 +97,11 @@ b32 CCommandMgr::ProcessAllCommands(i32 scheduleSlot) {
     for (i = 0; i < m_queuedCommands.GetCount(); i++) {
         POSITION pos = m_queuedCommands.FindIndex(i);
         CGruntzCommand* command = static_cast<CGruntzCommand*>(m_queuedCommands.GetAt(pos));
-        if ((command->m_submitFlags & COMMAND_SUBMIT_IMMEDIATE)
-            || ((command->m_submitFlags & COMMAND_SUBMIT_SCHEDULED)
-                && command->m_scheduleSlot == scheduleSlot)) {
+        if ((command->GetSubmitFlags() & COMMAND_SUBMIT_IMMEDIATE)
+            || ((command->GetSubmitFlags() & COMMAND_SUBMIT_SCHEDULED)
+                && command->GetScheduleSlot() == scheduleSlot)) {
             if (isMultiplayer) {
-                commandsByPlayer[command->m_playerIndex] = command;
+                commandsByPlayer[command->GetPlayerIndex()] = command;
             } else {
                 command->Process(play);
                 command->Free();
@@ -127,7 +127,8 @@ void CCommandMgr::RemoveCommand(u8 playerIndex, u8 scheduleSlot) {
     for (i32 i = 0; i < m_queuedCommands.GetCount(); i++) {
         POSITION pos = m_queuedCommands.FindIndex(i);
         CGruntzCommand* command = static_cast<CGruntzCommand*>(m_queuedCommands.GetAt(pos));
-        if (command->m_scheduleSlot == scheduleSlot && command->m_playerIndex == playerIndex) {
+        if (command->GetScheduleSlot() == scheduleSlot
+            && command->GetPlayerIndex() == playerIndex) {
             m_queuedCommands.RemoveAt(pos);
             command->Free();
             return;
@@ -210,9 +211,9 @@ void CCommandMgr::AddCommand(b32 isLocalCommand, CGruntzCommand* command) {
     }
     if (isLocalCommand) {
         if (m_manager->GetCurrentState()->GetType() == GAMESTATE_PLAY) {
-            command->m_submitFlags = COMMAND_SUBMIT_IMMEDIATE;
+            command->SetSubmitFlags(COMMAND_SUBMIT_IMMEDIATE);
         } else if (m_manager->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
-            command->m_submitFlags = COMMAND_SUBMIT_PENDING_SLOT;
+            command->SetSubmitFlags(COMMAND_SUBMIT_PENDING_SLOT);
         }
         m_pendingLocalCommands.AddTail(command);
     }
@@ -227,7 +228,7 @@ void CCommandMgr::AddCommand(
     u16 screenY,
     u8 scheduleSlot
 ) {
-    CWorldMgr* level = m_manager->m_world->GetLevel();
+    CWorldMgr* level = m_manager->World()->GetLevel();
     CPoint point = level->ViewportToWorld(CPoint(screenX, screenY));
     point.x = (point.x & ~TILE_MASK_PX) + TILE_HALF_PX;
     point.y = (point.y & ~TILE_MASK_PX) + TILE_HALF_PX;

@@ -298,6 +298,52 @@ public:
     b32 IsGuarding() const {
         return m_guarding;
     }
+    void SetAttackQueued(b32 attackQueued) {
+        m_attackQueued = attackQueued;
+    }
+    i32 GetWingzTimePercent() const {
+        return m_wingzTime;
+    }
+    b32 IsNeighborScanEnabled() const {
+        return m_neighborScanEnabled;
+    }
+    void SetNeighborScanEnabled(b32 neighborScanEnabled) {
+        m_neighborScanEnabled = neighborScanEnabled;
+    }
+    i32 GetWarpstoneAnchorIndex() const {
+        return m_warpstoneAnchorIndex;
+    }
+    void SetWarpstoneAnchorIndex(i32 warpstoneAnchorIndex) {
+        m_warpstoneAnchorIndex = warpstoneAnchorIndex;
+    }
+    i32 GetScrollSpell() const {
+        return m_scrollSpell;
+    }
+    void SetAttackWindupActive(b32 attackWindupActive) {
+        m_attackWindupActive = attackWindupActive;
+    }
+    void SetInCombat(b32 inCombat) {
+        m_inCombat = inCombat;
+    }
+    b32 IsBetweenTiles() const {
+        return m_betweenTiles;
+    }
+    i32 GetSavedColorIndex() const {
+        return m_savedColorIndex;
+    }
+    void SetSavedColorIndex(i32 savedColorIndex) {
+        m_savedColorIndex = savedColorIndex;
+    }
+    b32 GetDaFlag() const {
+        return m_daFlag;
+    }
+    void SetGuardCommandPending(b32 guardCommandPending) {
+        m_guardCommandPending = guardCommandPending;
+    }
+    b32 IsInToobWaterMode() const {
+        return m_toobWaterMode;
+    }
+
     b32 IsSpawnProtected() const {
         return m_spawnProtectionActive;
     }

@@ -208,16 +208,16 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     m_netMgr = new CNetMgr();
     g_netMgr = m_netMgr;
 
-    m_mgr->m_modalBusy = true;
+    m_mgr->SetModalBusy(true);
     if (m_mgr->IsLobbyLaunch()) {
         if (!SetupLobbyConnection()) {
-            m_mgr->m_modalBusy = false;
+            m_mgr->SetModalBusy(false);
             Term();
             return false;
         }
     } else {
         if (!SetupNetworkConnection()) {
-            m_mgr->m_modalBusy = false;
+            m_mgr->SetModalBusy(false);
             while (ShowCursor(false) >= 0) {
             }
             return false;
@@ -227,7 +227,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     if (m_isHost) {
         m_gameSettingsUpdated = true;
     }
-    m_mgr->m_modalBusy = false;
+    m_mgr->SetModalBusy(false);
     memset(&m_saveSlot, 0, sizeof(m_saveSlot));
     m_savedEffectsEnabled = m_mgr->IsEffectsEnabled();
     m_mgr->SetEffectsEnabled(true);
@@ -249,10 +249,10 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     }
 
     if (m_usesCustomLevel) {
-        m_mgr->m_isBuiltInMultiplayerLevel = false;
+        m_mgr->SetBuiltInMultiplayerLevel(false);
         m_mgr->m_strWorldFile = "custom\\" + GetCustomLevelName();
     } else {
-        m_mgr->m_isBuiltInMultiplayerLevel = true;
+        m_mgr->SetBuiltInMultiplayerLevel(true);
         m_mgr->m_strWorldFile = GetLevelName();
     }
     if (m_mgr->GetExternalWorld().IsEmpty()) {
@@ -476,10 +476,10 @@ b32 CMulti::OnUpdate() {
                 static_cast<CGruntzCommand*>(commandManager->m_pendingLocalCommands.RemoveHead());
         }
         if (command) {
-            command->m_submitFlags = COMMAND_SUBMIT_SCHEDULED;
+            command->SetSubmitFlags(COMMAND_SUBMIT_SCHEDULED);
 
             i32 scheduleSlot = (m_processedGameFrame + m_cmdDelay * 2) % NET_FRAME_RING;
-            command->m_scheduleSlot = static_cast<u8>(scheduleSlot);
+            command->SetScheduleSlot(static_cast<u8>(scheduleSlot));
         }
         m_multiMgr->SetFrameCommand(command, static_cast<u8>(m_cmdDelay * 2));
     }
@@ -609,14 +609,14 @@ void CMulti::DrawGameFrame() {
         m_statusBar->Redraw();
     }
     if (m_selectionDragActive == false) {
-        if (m_mgr->m_gruntMgr->m_cameraTrackingActive) {
-            m_mgr->m_gruntMgr->UpdateCameraTracking();
+        if (m_mgr->GetGruntMgr()->IsCameraTrackingActive()) {
+            m_mgr->GetGruntMgr()->UpdateCameraTracking();
         } else {
             LoadScrollSpeedOptions();
         }
     }
     ShowCursorSnapSprite();
-    m_mgr->m_ambientSoundMgr->SetPosition(
+    m_mgr->GetAmbientSoundMgr()->SetPosition(
         m_world->m_level->m_mainPlane->GetScrollPixelX(),
         m_world->m_level->m_mainPlane->GetScrollPixelY()
     );
@@ -646,7 +646,7 @@ void CMulti::DrawGameFrame() {
     }
     m_chatBox->Draw(backBuffer);
     DrawDebugStats();
-    m_mgr->m_gruntMgr->DrawActionOptions();
+    m_mgr->GetGruntMgr()->DrawActionOptions();
     UpdateCursor(g_frameDelta);
     DrawCursor(backBuffer);
     if (m_selectionDragActive) {
@@ -674,7 +674,7 @@ void CMulti::DrawGameFrame() {
 
 RVA(0x000b72c0, 0x30b)
 b32 CMulti::SetupLobbyConnection() {
-    m_mgr->m_isLobbyLaunch = 0;
+    m_mgr->SetLobbyLaunch(0);
     m_lobbyLaunch = true;
     if (!m_netMgr) {
         return false;
@@ -684,7 +684,7 @@ b32 CMulti::SetupLobbyConnection() {
     if (!m_stateResources) {
         return false;
     }
-    i32 titleNumber = g_pGruntzMgr->m_numRuns % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->GetNumRuns() % g_nAttractScreens + 1;
     CString title;
     title.Format("TITLE%d", titleNumber);
 
@@ -699,11 +699,11 @@ b32 CMulti::SetupLobbyConnection() {
     m_stateResources = savedResources;
     while (ShowCursor(true) < 0) {
     }
-    IDirectPlayLobby* lobby = m_mgr->m_lobby;
+    IDirectPlayLobby* lobby = m_mgr->GetLobby();
     if (!lobby) {
         return false;
     }
-    LPDPLCONNECTION connection = m_mgr->m_connSettings;
+    LPDPLCONNECTION connection = m_mgr->GetConnSettings();
     if (!connection) {
         return false;
     }
@@ -788,7 +788,7 @@ CNetService* CMulti::SelectNetworkService() {
 
     if (g_hostServicesMode) {
         if (DoDialog("MULTI_HOSTSERVICES", Multi_ServiceDlg, false) != 0) {
-            CRegMgr* store = m_mgr->m_settings;
+            CRegMgr* store = m_mgr->GetSettings();
             if (store != NULL && g_serviceId != NET_SERVICE_NONE) {
                 store->Set("Service", g_serviceId);
                 {
@@ -801,7 +801,7 @@ CNetService* CMulti::SelectNetworkService() {
         }
     } else {
         if (DoDialog("MULTI_JOINSERVICES", Multi_ServiceDlg, false) != 0) {
-            CRegMgr* store = m_mgr->m_settings;
+            CRegMgr* store = m_mgr->GetSettings();
             if (store != NULL) {
                 if (g_serviceId != NET_SERVICE_NONE) {
                     store->Set("Service", g_serviceId);
@@ -834,9 +834,9 @@ BOOL CALLBACK Multi_ServiceDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam
             }
 
             DWORD size = 10;
-            g_pGruntzMgr->m_settings->Get("Player Name", nameBuf, size, "Player");
+            g_pGruntzMgr->GetSettings()->Get("Player Name", nameBuf, size, "Player");
             size = 64;
-            g_pGruntzMgr->m_settings->Get("Game Name", gameBuf, size, "Multiplayer Gruntz");
+            g_pGruntzMgr->GetSettings()->Get("Game Name", gameBuf, size, "Multiplayer Gruntz");
 
             HWND nameEdit = GetDlgItem(hDlg, IDC_NET_PLAYER_NAME);
             Edit_LimitText(nameEdit, 9);
@@ -1030,7 +1030,7 @@ b32 CMulti::HostSession() {
         m_resendDelay = 10;
     }
 
-    CRegMgr* cfg = m_mgr->m_settings;
+    CRegMgr* cfg = m_mgr->GetSettings();
     CString cmdDelayName = m_providerConfigPrefix + "_CmdDelay";
     CString resendName = m_providerConfigPrefix + "_Resend";
     CString dynCmdDelayName = m_providerConfigPrefix + "_DynCmdDelay";
@@ -1044,7 +1044,7 @@ b32 CMulti::HostSession() {
     CPlayerSlot* hostPlayer = m_mgr->m_players;
 
     hostPlayer->m_name = GetPlayerName();
-    hostPlayer->m_color = TINT_ORANGE;
+    hostPlayer->SetColor(TINT_ORANGE);
 
     CSession* session = CreateSession();
     if (session == NULL) {
@@ -1056,7 +1056,7 @@ b32 CMulti::HostSession() {
 
 RVA(0x000b85a0, 0xd2)
 void CMulti::SaveDelaySettings() {
-    CRegMgr* reg = g_pGruntzMgr->m_settings;
+    CRegMgr* reg = g_pGruntzMgr->GetSettings();
 
     CString cmdDelayName = m_providerConfigPrefix + "_CmdDelay";
     CString resendName = m_providerConfigPrefix + "_Resend";
@@ -1077,7 +1077,7 @@ b32 CMulti::StartSession() {
             if (player == NULL) {
                 return false;
             }
-            player->m_active = false;
+            player->SetActive(false);
             CPlayerSlot::SetColorAvail(IDX(player->GetColor()), true);
             SendPlayerTable(NULL);
         }
@@ -1439,7 +1439,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
         if (senderPlayer != NULL) {
             CMultiPlayer* slot = m_multiMgr->FindPlayerById(senderPlayer->GetPlayerId());
             if (slot != NULL) {
-                slot->m_msSinceMessage = 0;
+                slot->SetMsSinceMessage(0);
             }
         }
     }
@@ -1472,8 +1472,8 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             if (player == NULL) {
                 return true;
             }
-            if (player->m_optionsPresenceCounted == false) {
-                player->m_optionsPresenceCounted = true;
+            if (player->IsOptionsPresenceCounted() == false) {
+                player->SetOptionsPresenceCounted(true);
                 g_playersInOptionsCount++;
             }
             DoOptionzDialog();
@@ -1488,10 +1488,10 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             if (player == NULL) {
                 return true;
             }
-            if (player->m_optionsPresenceCounted == false) {
+            if (player->IsOptionsPresenceCounted() == false) {
                 break;
             }
-            player->m_optionsPresenceCounted = false;
+            player->SetOptionsPresenceCounted(false);
             g_playersInOptionsCount--;
             break;
         }
@@ -1797,11 +1797,11 @@ b32 CMulti::RemovePlayer(unsigned long playerId) {
         return false;
     }
 
-    if (slot->m_optionsPresenceCounted) {
-        slot->m_optionsPresenceCounted = false;
+    if (slot->IsOptionsPresenceCounted()) {
+        slot->SetOptionsPresenceCounted(false);
         g_playersInOptionsCount--;
     }
-    slot->m_active = false;
+    slot->SetActive(false);
     CPlayerSlot::SetColorAvail(IDX(slot->GetColor()), true);
 
     CString line = slot->GetName() + " has left the game.";
@@ -1825,8 +1825,8 @@ void CMulti::OnDropPlayer(unsigned long playerId) {
         if (slot != NULL) {
             slot->Drop();
             slot->Reset();
-            slot->m_state = NETSLOT_INACTIVE;
-            slot->GetPlayer()->m_dropped = true;
+            slot->SetState(NETSLOT_INACTIVE);
+            slot->GetPlayer()->SetDropped(true);
         }
         return;
     }
@@ -1899,7 +1899,7 @@ b32 CMulti::SendPlayerTable(CPlayer* recipient) {
             packet.m_rows[i].m_humanControlled = humanControlled;
             BattlezDifficulty difficulty = player->GetDifficulty();
             packet.m_rows[i].m_difficulty = difficulty;
-            b32 ready = player->m_ready;
+            b32 ready = player->IsReady();
             packet.m_rows[i].m_ready = ready;
             i32 maxGruntz = player->GetMaxGruntz();
             packet.m_rows[i].m_maxGruntz = maxGruntz;
@@ -1932,18 +1932,18 @@ b32 CMulti::ApplyPlayerTable(CNetPlayerTablePacket* packet) {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CPlayerSlot* player = &m_mgr->GetPlayer(i);
         if (player != NULL) {
-            player->m_active = packet->m_rows[i].m_active;
-            player->m_color = static_cast<ColorTint>(packet->m_rows[i].m_color);
+            player->SetActive(packet->m_rows[i].m_active);
+            player->SetColor(static_cast<ColorTint>(packet->m_rows[i].m_color));
             player->SetHumanControlled(packet->m_rows[i].m_humanControlled);
-            player->m_difficulty = static_cast<BattlezDifficulty>(packet->m_rows[i].m_difficulty);
+            player->SetDifficulty(static_cast<BattlezDifficulty>(packet->m_rows[i].m_difficulty));
             if (packet->m_rows[i].m_ready) {
-                player->m_ready = true;
+                player->SetReady(true);
             } else {
-                player->m_ready = false;
+                player->SetReady(false);
             }
-            player->m_maxGruntz = packet->m_rows[i].m_maxGruntz;
+            player->SetMaxGruntz(packet->m_rows[i].m_maxGruntz);
             player->m_name = packet->m_rows[i].m_name;
-            player->m_networkPlayerId = packet->m_rows[i].m_networkPlayerId;
+            player->SetNetworkPlayerId(packet->m_rows[i].m_networkPlayerId);
             if (m_isHost == false && player->IsActive()) {
                 CPlayerSlot::SetColorAvail(IDX(player->GetColor()), false);
             }
@@ -2001,12 +2001,12 @@ b32 CMulti::RegisterPlayer(
     CPlayerSlot::SetColorAvail(IDX(color), false);
 
     slot->m_name = CString(name);
-    slot->m_color = color;
+    slot->SetColor(color);
     slot->SetHumanControlled(humanControlled);
-    slot->m_difficulty = difficulty;
-    slot->m_ready = false;
-    slot->m_networkPlayerId = networkPlayerId;
-    slot->m_active = true;
+    slot->SetDifficulty(difficulty);
+    slot->SetReady(false);
+    slot->SetNetworkPlayerId(networkPlayerId);
+    slot->SetActive(true);
     slot->m_latency.Clear();
     return true;
 }
@@ -2035,7 +2035,7 @@ b32 CMulti::DeactivatePlayer(i32 slotIndex) {
     if (player->IsActive() == false) {
         return false;
     }
-    player->m_active = false;
+    player->SetActive(false);
     CPlayerSlot::SetColorAvail(IDX(player->GetColor()), true);
     return true;
 }
@@ -2124,7 +2124,7 @@ b32 CMulti::SendPlayerUpdate(CPlayerSlot* player) {
     packet.m_humanControlled = humanControlled;
     BattlezDifficulty difficulty = player->GetDifficulty();
     packet.m_difficulty = difficulty;
-    b32 ready = player->m_ready;
+    b32 ready = player->IsReady();
     packet.m_ready = ready;
     packet.m_active = true;
     i32 maxGruntz = player->GetMaxGruntz();
@@ -2151,17 +2151,17 @@ b32 CMulti::ApplyPlayerUpdate(CNetPlayerUpdatePacket* packet) {
     }
 
     player->m_name = packet->m_name;
-    player->m_color = static_cast<ColorTint>(packet->m_color);
-    player->m_difficulty = static_cast<BattlezDifficulty>(packet->m_difficulty);
+    player->SetColor(static_cast<ColorTint>(packet->m_color));
+    player->SetDifficulty(static_cast<BattlezDifficulty>(packet->m_difficulty));
     if (packet->m_ready) {
-        player->m_ready = true;
+        player->SetReady(true);
     } else {
-        player->m_ready = false;
+        player->SetReady(false);
     }
-    player->m_maxGruntz = packet->m_maxGruntz;
+    player->SetMaxGruntz(packet->m_maxGruntz);
     player->SetHumanControlled(packet->m_humanControlled);
-    player->m_networkPlayerId = packet->m_networkPlayerId;
-    player->m_active = true;
+    player->SetNetworkPlayerId(packet->m_networkPlayerId);
+    player->SetActive(true);
     return true;
 }
 
@@ -2341,7 +2341,7 @@ void CMulti::RecordPlayerReady(CPlayer* unusedPlayer, unsigned long playerId) {
     i32 remoteCount = 0;
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* player = &m_multiMgr->m_players[i];
-        if (player != NULL && player->m_state == NETSLOT_REMOTE) {
+        if (player != NULL && player->GetState() == NETSLOT_REMOTE) {
             remoteCount++;
         }
     }
@@ -2372,7 +2372,7 @@ b32 CMulti::WaitForOtherPlayers() {
         i32 remoteCount = 0;
         for (i32 j = 0; j < PLAYER_SLOT_COUNT; j++) {
             CMultiPlayer* slot = &m_multiMgr->m_players[j];
-            if (slot != NULL && slot->m_state == NETSLOT_REMOTE) {
+            if (slot != NULL && slot->GetState() == NETSLOT_REMOTE) {
                 remoteCount++;
             }
         }
@@ -2403,7 +2403,7 @@ b32 CMulti::WaitForOtherPlayers() {
                 CountDown(abort, elapsed);
                 for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
                     CMultiPlayer* slot = &m_multiMgr->m_players[i];
-                    if (slot->m_state == NETSLOT_REMOTE) {
+                    if (slot->GetState() == NETSLOT_REMOTE) {
                         slot->m_msSinceMessage += elapsed;
                     }
                 }
@@ -2576,11 +2576,11 @@ void CMultiMgr::Clear() {
     i32 i;
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        slot->m_state = NETSLOT_EMPTY;
+        slot->SetState(NETSLOT_EMPTY);
         slot->m_dropping = false;
         slot->m_dropNetFrame = 0;
         slot->m_player = NULL;
-        slot->m_msSinceMessage = 0;
+        slot->SetMsSinceMessage(0);
         slot->m_readyNetFrame = 0;
         slot->m_ackNetFrame = 0;
         slot->m_owner = NULL;
@@ -2702,7 +2702,7 @@ b32 CMulti::HostLobbySession() {
     m_cmdDelay = 5;
     m_resendDelay = 60;
 
-    CRegMgr* cfg = m_mgr->m_settings;
+    CRegMgr* cfg = m_mgr->GetSettings();
     CString cmdDelayName = m_providerConfigPrefix + "_CmdDelay";
     CString resendName = m_providerConfigPrefix + "_Resend";
     CString dynCmdDelayName = m_providerConfigPrefix + "_DynCmdDelay";
@@ -2716,7 +2716,7 @@ b32 CMulti::HostLobbySession() {
     CPlayerSlot* hostPlayer = m_mgr->m_players;
 
     hostPlayer->m_name = GetPlayerName();
-    hostPlayer->m_color = TINT_ORANGE;
+    hostPlayer->SetColor(TINT_ORANGE);
 
     m_localPlayer = m_netMgr->CreatePlayer(hostPlayer->GetName(), "", NULL);
     if (m_localPlayer == NULL) {

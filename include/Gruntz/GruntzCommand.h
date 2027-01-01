@@ -41,6 +41,22 @@ public:
 
     GruntzCommandSubmitFlags m_submitFlags;
 
+    GruntzCommandSubmitFlags GetSubmitFlags() const {
+        return m_submitFlags;
+    }
+    void SetSubmitFlags(GruntzCommandSubmitFlags submitFlags) {
+        m_submitFlags = submitFlags;
+    }
+    u8 GetScheduleSlot() const {
+        return m_scheduleSlot;
+    }
+    void SetScheduleSlot(u8 scheduleSlot) {
+        m_scheduleSlot = scheduleSlot;
+    }
+    u8 GetPlayerIndex() const {
+        return m_playerIndex;
+    }
+
     virtual ~CGruntzCommand() {}
 
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) = 0;

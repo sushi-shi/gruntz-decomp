@@ -67,6 +67,25 @@ public:
     b32 IsDropping() const {
         return m_dropping;
     }
+    NetSlotState GetState() const {
+        return m_state;
+    }
+    void SetState(NetSlotState state) {
+        m_state = state;
+    }
+    i32 GetMsSinceMessage() const {
+        return m_msSinceMessage;
+    }
+    void SetMsSinceMessage(i32 msSinceMessage) {
+        m_msSinceMessage = msSinceMessage;
+    }
+    i32 GetDropNetFrame() const {
+        return m_dropNetFrame;
+    }
+    i32 GetAckNetFrame() const {
+        return m_ackNetFrame;
+    }
+
     i32* ReadyAdvance() {
         return m_readyAdvance;
     }

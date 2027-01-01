@@ -433,7 +433,7 @@ i32 CVoiceMgr::ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId) {
         case IDX(PICKUP_TIMEBOMB):
             return VOICES_TIMEBOMB + cueId;
         case IDX(PICKUP_TOOB):
-            if (grunt->m_toobWaterMode != false) {
+            if (grunt->IsInToobWaterMode() != false) {
                 return VOICES_TOOBWATER + cueId;
             }
             return VOICES_TOOB + cueId;

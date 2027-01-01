@@ -167,7 +167,7 @@ b32 CMenuState::OnEnter(i32 previousState) {
     char titleName[32];
 
     if (previousState != GAMESTATE_ATTRACT) {
-        i32 titleNumber = g_pGruntzMgr->m_numRuns % g_nAttractScreens + 1;
+        i32 titleNumber = g_pGruntzMgr->GetNumRuns() % g_nAttractScreens + 1;
         sprintf(stateName, "STATEZ_ATTRACT");
         sprintf(titleName, "TITLE%d", titleNumber);
 
@@ -313,7 +313,7 @@ b32 CMenuState::OnRebuild() {
 
     World()->GetPageMgr()->GetBackPage()->GetSurface()->Fill(0);
 
-    i32 titleNumber = g_pGruntzMgr->m_numRuns % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->GetNumRuns() % g_nAttractScreens + 1;
     sprintf(stateName, "STATEZ_ATTRACT");
     sprintf(titleName, "TITLE%d", titleNumber);
 

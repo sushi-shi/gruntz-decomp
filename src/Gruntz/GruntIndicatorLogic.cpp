@@ -313,7 +313,7 @@ CGruntWingzTimeSprite::CGruntWingzTimeSprite(CDynamic* obj) : CGruntHealthSprite
 
 RVA(0x0007fd90, 0xd)
 i32 CGruntWingzTimeSprite::GetValue(CGrunt* grunt) {
-    return grunt->m_wingzTime;
+    return grunt->GetWingzTimePercent();
 }
 
 RVA(0x0007fdb0, 0x166)

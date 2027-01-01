@@ -1438,7 +1438,7 @@ b32 CBootyState::OnUpdate() {
                         } else {
                             text = "WARP letterz not recovered! No cheatz for you.";
                         }
-                    } else if (g_pGruntzMgr->GetStatsMgr()->m_warpLetterFound) {
+                    } else if (g_pGruntzMgr->GetStatsMgr()->IsWarpLetterFound()) {
                         text = "Keep finding those WARP letterz!";
                     } else {
                         text = "Collect all four WARP letterz to receive secret bonus!";
@@ -1595,7 +1595,7 @@ void CBootyState::UpdateText() {
                 } else {
                     text = "WARP letterz not recovered! No cheatz for you.";
                 }
-            } else if (g_pGruntzMgr->GetStatsMgr()->m_warpLetterFound) {
+            } else if (g_pGruntzMgr->GetStatsMgr()->IsWarpLetterFound()) {
                 text = "Keep finding those WARP letterz!";
             } else {
                 text = "Collect all four WARP letterz to receive secret bonus!";
@@ -2422,7 +2422,7 @@ b32 CMultiBootyState::OnUpdate() {
     m_world->GetDynamicMgr()->UpdateObjects(true);
     m_world->GetDynamicMgr()->RenderChildren(m_world->GetPageMgr()->GetBackPage());
 
-    u32 seconds = g_pGruntzMgr->GetStatsMgr()->m_elapsedTimeMs / MILLIS_PER_SECOND;
+    u32 seconds = g_pGruntzMgr->GetStatsMgr()->GetElapsedTimeMs() / MILLIS_PER_SECOND;
     CString text;
     RECT rect;
     SetRect(&rect, 8, 65, 203, 174);

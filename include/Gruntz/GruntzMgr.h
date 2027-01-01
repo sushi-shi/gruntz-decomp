@@ -413,6 +413,52 @@ public:
         m_isEasyMode = easyMode;
     }
 
+    CAmbientSoundMgr* GetAmbientSoundMgr() const {
+        return m_ambientSoundMgr;
+    }
+    i32 GetNumRuns() const {
+        return m_numRuns;
+    }
+    CRegMgr* GetSettings() const {
+        return m_settings;
+    }
+    b32 IsHighDetail() const {
+        return m_isHighDetail;
+    }
+    void SetHighDetail(b32 isHighDetail) {
+        m_isHighDetail = isHighDetail;
+    }
+    CShadeTableCache* GetShadeCache() const {
+        return m_shadeCache;
+    }
+    void SetModalBusy(b32 modalBusy) {
+        m_modalBusy = modalBusy;
+    }
+    b32 IsBuiltInMultiplayerLevel() const {
+        return m_isBuiltInMultiplayerLevel;
+    }
+    void SetBuiltInMultiplayerLevel(b32 isBuiltInMultiplayerLevel) {
+        m_isBuiltInMultiplayerLevel = isBuiltInMultiplayerLevel;
+    }
+    void SetLobbyLaunch(b32 isLobbyLaunch) {
+        m_isLobbyLaunch = isLobbyLaunch;
+    }
+    IDirectPlayLobby* GetLobby() const {
+        return m_lobby;
+    }
+    LPDPLCONNECTION GetConnSettings() const {
+        return m_connSettings;
+    }
+    void SetCustomLevel(b32 isCustomLevel) {
+        m_isCustomLevel = isCustomLevel;
+    }
+    CFaderMgr* GetFaderMgr() const {
+        return m_faderMgr;
+    }
+    void SetCheckpointPrompts(b32 checkpointPrompts) {
+        m_checkpointPrompts = checkpointPrompts;
+    }
+
     CStatsMgr* GetStatsMgr() const {
         return m_statsMgr;
     }

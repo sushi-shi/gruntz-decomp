@@ -104,7 +104,7 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
 
         Stop();
         CPlay* ls = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
-        ls->m_levelTimeExpired = true;
+        ls->SetLevelTimeExpired(true);
         ls->m_messageBlinkTimer.Start(0x1f4);
         g_pGruntzMgr->GetGruntMgr()->StartPlayerDefeatSequence(g_curPlayer);
         CPlayerSlot* slot = &g_pGruntzMgr->GetPlayer(g_curPlayer);

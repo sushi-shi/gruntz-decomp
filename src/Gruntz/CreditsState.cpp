@@ -284,7 +284,7 @@ b32 CCreditsState::InitAttractTitle() {
     }
     char attractPath[32];
     char titleName[32];
-    i32 titleNumber = g_pGruntzMgr->m_numRuns % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->GetNumRuns() % g_nAttractScreens + 1;
     sprintf(attractPath, "STATEZ_ATTRACT");
     sprintf(titleName, "TITLE%d", titleNumber);
     CRezDir* creditsResources = m_stateResources;

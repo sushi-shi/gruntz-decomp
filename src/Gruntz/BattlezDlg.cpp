@@ -56,7 +56,7 @@ RVA_COMPGEN(0x00014c90, 0x47, ??1CBattlezDlg@@UAE@XZ)
 
 RVA(0x00014d00, 0xa68)
 void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
-    CRegMgr* reg = g_pGruntzMgr->m_settings;
+    CRegMgr* reg = g_pGruntzMgr->GetSettings();
     char text[256];
     i32 i;
 
@@ -70,7 +70,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             sprintf(text, "LastColour%d", i);
             g_lastColours[i] =
                 static_cast<ColorTint>(reg->Get(text, IDX(g_pGruntzMgr->GetPlayer(i).GetColor())));
-            g_pGruntzMgr->GetPlayer(i).m_color = g_lastColours[i];
+            g_pGruntzMgr->GetPlayer(i).SetColor(g_lastColours[i]);
         }
 
         CEdit* mapEdit = static_cast<CEdit*>(GetMapEdit());
@@ -81,7 +81,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         mapEdit->SetWindowTextA("");
 
         CComboBox* mapCombo = static_cast<CComboBox*>(GetDlgItem(IDX(IDC_MAPLIST)));
-        CRezDir* worlds = m_gameManager->m_resourceArchive->GetDirFromPath("GAME_BATTLEZ");
+        CRezDir* worlds = m_gameManager->GetRezMgr()->GetDirFromPath("GAME_BATTLEZ");
         if (worlds == NULL) {
             return;
         }
@@ -130,15 +130,16 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         SetType(3, IDX(PLAYER_TYPE_COMPUTER_NORMAL));
 
         if (g_battlezResetOptions) {
-            m_gameManager->GetPlayer(1).m_difficulty = BZDIFF_NORMAL;
-            m_gameManager->GetPlayer(2).m_difficulty = BZDIFF_NORMAL;
-            m_gameManager->GetPlayer(3).m_difficulty = BZDIFF_NORMAL;
+            m_gameManager->GetPlayer(1).SetDifficulty(BZDIFF_NORMAL);
+            m_gameManager->GetPlayer(2).SetDifficulty(BZDIFF_NORMAL);
+            m_gameManager->GetPlayer(3).SetDifficulty(BZDIFF_NORMAL);
         } else {
             for (i = 1; i < PLAYER_SLOT_COUNT; i++) {
                 if (g_lastDiffs[i] != s_noComputerPlayer) {
                     SetType(i, g_lastDiffs[i] + IDX(PLAYER_TYPE_COMPUTER_EASY));
-                    m_gameManager->GetPlayer(i).m_difficulty =
-                        static_cast<BattlezDifficulty>(g_lastDiffs[i]);
+                    m_gameManager->GetPlayer(i).SetDifficulty(
+                        static_cast<BattlezDifficulty>(g_lastDiffs[i])
+                    );
                 } else {
                     SetType(i, IDX(PLAYER_TYPE_NONE));
                 }
@@ -156,11 +157,11 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             if (!g_battlezResetOptions) {
                 SetMaxGruntz(i, g_lastMaxGruntz[i]);
-                m_gameManager->GetPlayer(i).m_maxGruntz = g_lastMaxGruntz[i];
+                m_gameManager->GetPlayer(i).SetMaxGruntz(g_lastMaxGruntz[i]);
             }
             CPlayerSlot* player = &m_gameManager->GetPlayer(i);
             if (player != NULL) {
-                player->m_active = true;
+                player->SetActive(true);
             }
         }
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
@@ -238,10 +239,10 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                 SetMaxGruntz(1, 1);
                 SetMaxGruntz(2, 1);
                 SetMaxGruntz(3, 1);
-                m_gameManager->GetPlayer(0).m_maxGruntz = 15;
-                m_gameManager->GetPlayer(1).m_maxGruntz = 1;
-                m_gameManager->GetPlayer(2).m_maxGruntz = 1;
-                m_gameManager->GetPlayer(3).m_maxGruntz = 1;
+                m_gameManager->GetPlayer(0).SetMaxGruntz(15);
+                m_gameManager->GetPlayer(1).SetMaxGruntz(1);
+                m_gameManager->GetPlayer(2).SetMaxGruntz(1);
+                m_gameManager->GetPlayer(3).SetMaxGruntz(1);
                 for (i = 1; i < PLAYER_SLOT_COUNT; i++) {
                     SetType(i, IDX(PLAYER_TYPE_COMPUTER_EASY));
                     GetNameEditCtrl(i)->EnableWindow(true);
@@ -272,18 +273,19 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             i32 selection = GetTypeComboBox(i)->GetCurSel();
             if (selection != IDX(PLAYER_TYPE_NONE)) {
-                m_gameManager->GetPlayer(i).m_active = true;
-                m_gameManager->GetPlayer(i).m_difficulty =
-                    static_cast<BattlezDifficulty>(selection - IDX(PLAYER_TYPE_COMPUTER_EASY));
+                m_gameManager->GetPlayer(i).SetActive(true);
+                m_gameManager->GetPlayer(i).SetDifficulty(
+                    static_cast<BattlezDifficulty>(selection - IDX(PLAYER_TYPE_COMPUTER_EASY))
+                );
             } else {
-                m_gameManager->GetPlayer(i).m_active = false;
-                m_gameManager->GetPlayer(i).m_difficulty = BZDIFF_NORMAL;
+                m_gameManager->GetPlayer(i).SetActive(false);
+                m_gameManager->GetPlayer(i).SetDifficulty(BZDIFF_NORMAL);
             }
         }
         if (g_battlezResetOptions) {
             g_battlezResetOptions = false;
         }
-        CRegMgr* settings = g_pGruntzMgr->m_settings;
+        CRegMgr* settings = g_pGruntzMgr->GetSettings();
         g_ButeMgr.GetDword("Battlez", "DefaultMaxGruntz", 8);
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             sprintf(text, "LastMaxGruntz%d", i);
@@ -493,12 +495,12 @@ void CBattlezDlg::UpdatePlayerSlotEnabled(i32 slot) {
     if (typeControl->GetCurSel() != IDX(PLAYER_TYPE_NONE)) {
         nameControl->EnableWindow(true);
         colorControl->EnableWindow(true);
-        player->m_active = true;
+        player->SetActive(true);
         maxGruntzControl->EnableWindow(true);
     } else {
         nameControl->EnableWindow(false);
         colorControl->EnableWindow(false);
-        player->m_active = false;
+        player->SetActive(false);
         maxGruntzControl->EnableWindow(false);
     }
 }
@@ -735,7 +737,7 @@ i32 CBattlezDlg::GetLocalSlot() {
 
 RVA(0x00017460, 0x22)
 b32 CBattlezDlg::ChangeColor(i32 slot, i32 color) {
-    m_gameManager->GetPlayer(slot).m_color = static_cast<ColorTint>(color);
+    m_gameManager->GetPlayer(slot).SetColor(static_cast<ColorTint>(color));
     return true;
 }
 
@@ -769,20 +771,20 @@ void CBattlezDlg::HandleNameChange(i32 slot) {}
 
 RVA(0x00017560, 0x28)
 void CBattlezDlg::OnSelchangeMaxgruntz1() {
-    g_pGruntzMgr->GetPlayer(0).m_maxGruntz = GetMaxGruntzComboBox(0)->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(0).SetMaxGruntz(GetMaxGruntzComboBox(0)->GetCurSel() + 1);
 }
 
 RVA(0x000175a0, 0x28)
 void CBattlezDlg::OnSelchangeMaxgruntz2() {
-    g_pGruntzMgr->GetPlayer(1).m_maxGruntz = GetMaxGruntzComboBox(1)->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(1).SetMaxGruntz(GetMaxGruntzComboBox(1)->GetCurSel() + 1);
 }
 
 RVA(0x000175e0, 0x28)
 void CBattlezDlg::OnSelchangeMaxgruntz3() {
-    g_pGruntzMgr->GetPlayer(2).m_maxGruntz = GetMaxGruntzComboBox(2)->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(2).SetMaxGruntz(GetMaxGruntzComboBox(2)->GetCurSel() + 1);
 }
 
 RVA(0x00017620, 0x28)
 void CBattlezDlg::OnSelchangeMaxgruntz4() {
-    g_pGruntzMgr->GetPlayer(3).m_maxGruntz = GetMaxGruntzComboBox(3)->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(3).SetMaxGruntz(GetMaxGruntzComboBox(3)->GetCurSel() + 1);
 }

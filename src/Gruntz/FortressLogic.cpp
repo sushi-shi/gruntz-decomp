@@ -264,7 +264,7 @@ CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SwitchAnimationByName("GAME_CYCLE100", 0);
     m_warlordLogic = NULL;
     CPlayerSlot* slot = &g_pGruntzMgr->m_players[m_object->m_smarts];
-    if (slot->m_active == false) {
+    if (slot->IsActive() == false) {
         m_active = false;
         return;
     }
@@ -283,11 +283,11 @@ CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
         m_warlordLogic = static_cast<CWarlord*>(e->GetLogicRecord()->UserLogic());
         if (m_object->m_smarts == g_curPlayer) {
-            g_pGruntzMgr->GetGruntMgr()->m_localWarlord = m_warlordLogic;
+            g_pGruntzMgr->GetGruntMgr()->SetLocalWarlord(m_warlordLogic);
         }
         CPlayerSlot* slot2 = &g_pGruntzMgr->m_players[m_object->m_smarts];
         if (slot2 != NULL) {
-            slot2->m_warlordObjectId = e->GetObjectId();
+            slot2->SetWarlordObjectId(e->GetObjectId());
         }
     }
     m_active = true;
@@ -834,7 +834,7 @@ i32 CTeleporter::Idle() {
         i32 y = o->m_screenY;
         i32 x = o->m_screenX;
         if (::PtInRect(g_pGruntzMgr->GetViewBounds(), x, y)) {
-            g_pGruntzMgr->GetGruntMgr()->m_teleportWanted = true;
+            g_pGruntzMgr->GetGruntMgr()->SetTeleportWanted(true);
         }
     }
     if (m_armed == false) {
@@ -901,7 +901,8 @@ i32 CTeleporter::Idle() {
     m_closing = true;
     if (grunt == g_pGruntzMgr->GetGruntMgr()->SoleSelectedGrunt() && playerIndex == g_curPlayer) {
         CDynamic* g = grunt->GetSpriteObject();
-        static_cast<CPlay*>(g_pGruntzMgr->m_curState)->SetViewCenter(g->m_screenX, g->m_screenY);
+        static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
+            ->SetViewCenter(g->m_screenX, g->m_screenY);
     }
     return 0;
 }
@@ -1291,7 +1292,7 @@ i32 CWarlord::Panic() {
         }
     } else {
 
-        if (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())->m_levelTimer->GetRemainingMs()
+        if (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())->GetLevelTimer()->GetRemainingMs()
             == 0) {
             SetMoving();
             return 0;

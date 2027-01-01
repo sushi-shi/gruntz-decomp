@@ -57,7 +57,7 @@ b32 CMultiMgr::Init(CGruntzMgr* mgr, CMulti* owner, CNetMgr* netMgr) {
     m_owner = owner;
     m_netMgr = netMgr;
     Reset();
-    m_cmdDelay = owner->m_cmdDelay;
+    m_cmdDelay = owner->GetCmdDelay();
     return true;
 }
 
@@ -75,9 +75,9 @@ void CMultiMgr::Term() {
         CMultiPlayer* slot = &m_players[i];
         slot->m_dropping = false;
         slot->m_dropNetFrame = 0;
-        slot->m_state = NETSLOT_EMPTY;
+        slot->SetState(NETSLOT_EMPTY);
         slot->m_player = NULL;
-        slot->m_msSinceMessage = 0;
+        slot->SetMsSinceMessage(0);
         slot->m_readyNetFrame = 0;
         slot->m_ackNetFrame = 0;
         slot->m_owner = NULL;
@@ -142,14 +142,14 @@ void CMultiMgr::DisplayDebugInfo() {
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
         for (i32 g = 0; g < TM_UNITS_PER_PLAYER; g++) {
 
-            CGrunt* grunt = m_owner->Mgr()->m_gruntMgr->UnitAt(player, g);
+            CGrunt* grunt = m_owner->Mgr()->GetGruntMgr()->UnitAt(player, g);
             if (grunt == NULL) {
                 continue;
             }
             i32 rnd = rand();
             PickupType type = grunt->GetActivePickupType();
             i32 wp = WeaponPriority(type);
-            b32 da = grunt->m_daFlag;
+            b32 da = grunt->GetDaFlag();
             PickupType toy = grunt->GetCarriedToyType();
             PickupType tool = grunt->ResolveEquippedToolType(type);
             wsprintfA(
@@ -168,11 +168,11 @@ void CMultiMgr::DisplayDebugInfo() {
                 toy,
                 da,
                 wp,
-                grunt->m_inCombat,
+                grunt->IsInCombat(),
                 grunt->IsAttackQueued(),
                 grunt->GetArrivalAction(),
                 grunt->IsAttackWindupActive(),
-                grunt->m_neighborScanEnabled,
+                grunt->IsNeighborScanEnabled(),
                 rnd
             );
             info += "\n";
@@ -203,7 +203,7 @@ void RecycleNetFrame(NetFrame* frame) {
 RVA(0x000bf5a0, 0x110)
 i32 CMultiMgr::ReceiveMessages(unsigned long elapsedMs) {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        if (m_players[i].m_state == NETSLOT_REMOTE) {
+        if (m_players[i].GetState() == NETSLOT_REMOTE) {
             m_players[i].m_msSinceMessage += elapsedMs;
         }
     }
@@ -214,7 +214,7 @@ i32 CMultiMgr::ReceiveMessages(unsigned long elapsedMs) {
     DPID senderId = 0;
     DWORD messageSize = sizeof(g_gameRecvBuf);
     i32 received = 0;
-    while (status == DP_OK && availableCount > 0 && m_owner->m_pollAbort == false) {
+    while (status == DP_OK && availableCount > 0 && m_owner->IsPollAborted() == false) {
         messageSize = sizeof(g_gameRecvBuf);
         status = m_netMgr->ReceiveMessage(&senderId, m_localPlayer, g_gameRecvBuf, &messageSize);
         if (status == DP_OK) {
@@ -240,7 +240,7 @@ b32 CMultiMgr::ProcessMessage(unsigned long senderId, void* message, unsigned lo
     if (!slot) {
         return false;
     }
-    slot->m_msSinceMessage = 0;
+    slot->SetMsSinceMessage(0);
 
     NetDropMsg* dropMsg = static_cast<NetDropMsg*>(message);
     if (!(dropMsg->m_flags & NET_PACKET_APPLICATION) && (dropMsg->m_flags & NET_COMMAND_DROP)) {
@@ -321,12 +321,12 @@ i32 CMultiMgr::SendDropMessages() {
     i32 count = 0;
     CMultiPlayer* source = m_players;
     for (i32 sourceIndex = 0; sourceIndex < PLAYER_SLOT_COUNT; sourceIndex++, source++) {
-        if (source && source->m_state == NETSLOT_REMOTE && source->IsDropping()) {
+        if (source && source->GetState() == NETSLOT_REMOTE && source->IsDropping()) {
             i32 firstNetFrame, lastNetFrame;
             source->GetNetFrameExtents(&firstNetFrame, &lastNetFrame);
             for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
                 CMultiPlayer* recipient = &m_players[i];
-                if (recipient && recipient->m_state == NETSLOT_REMOTE
+                if (recipient && recipient->GetState() == NETSLOT_REMOTE
                     && recipient->IsDropping() == false) {
                     for (i32 netFrame = firstNetFrame; netFrame <= lastNetFrame; netFrame++) {
                         NetFrame* frame = source->FindNetFrame(netFrame);
@@ -390,7 +390,7 @@ i32 CMultiMgr::SendNormalMessages() {
     i32 count = 0;
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot && slot->m_state == NETSLOT_REMOTE && slot->IsDropping() == false) {
+        if (slot && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false) {
             i32 netFrame = m_netFrame + 2;
             // Retail bug: SendMessages has set m_netFrameBuilt just before it calls this, so this
             // is never true. The frame that is ready goes out one frame later than it could.
@@ -400,25 +400,29 @@ i32 CMultiMgr::SendNormalMessages() {
                 }
             }
             netFrame = m_netFrame + 1;
-            if (slot->m_ackNetFrame < netFrame && !slot->IsAdvance(slot->AckAdvance(), netFrame)) {
+            if (slot->GetAckNetFrame() < netFrame
+                && !slot->IsAdvance(slot->AckAdvance(), netFrame)) {
                 if (SendNormalMessage(slot, netFrame)) {
                     count++;
                 }
             }
             netFrame = m_netFrame;
-            if (slot->m_ackNetFrame < netFrame && !slot->IsAdvance(slot->AckAdvance(), netFrame)) {
+            if (slot->GetAckNetFrame() < netFrame
+                && !slot->IsAdvance(slot->AckAdvance(), netFrame)) {
                 if (SendNormalMessage(slot, netFrame)) {
                     count++;
                 }
             }
             netFrame = m_netFrame - 1;
-            if (slot->m_ackNetFrame < netFrame && !slot->IsAdvance(slot->AckAdvance(), netFrame)) {
+            if (slot->GetAckNetFrame() < netFrame
+                && !slot->IsAdvance(slot->AckAdvance(), netFrame)) {
                 if (SendNormalMessage(slot, netFrame)) {
                     count++;
                 }
             }
             netFrame = m_netFrame - 2;
-            if (slot->m_ackNetFrame < netFrame && !slot->IsAdvance(slot->AckAdvance(), netFrame)) {
+            if (slot->GetAckNetFrame() < netFrame
+                && !slot->IsAdvance(slot->AckAdvance(), netFrame)) {
                 if (SendNormalMessage(slot, netFrame)) {
                     count++;
                 }
@@ -478,7 +482,7 @@ CMultiPlayer* CMultiMgr::AddPlayer(i32 index, i32 state) {
 RVA(0x000c0070, 0x15)
 void CMultiMgr::SetEveryoneLagTime() {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        m_players[i].m_msSinceMessage = 0;
+        m_players[i].SetMsSinceMessage(0);
     }
 }
 
@@ -501,7 +505,7 @@ void CMultiMgr::CheckDroppedPlayers() {
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
             CMultiPlayer* slot = &m_players[i];
             if (slot) {
-                NetSlotState state = slot->m_state;
+                NetSlotState state = slot->GetState();
                 if (state == NETSLOT_REMOTE && slot->IsDropping()) {
                     drainingCount++;
                 }
@@ -514,22 +518,22 @@ void CMultiMgr::CheckDroppedPlayers() {
     if (activeCount == 0) {
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
             CMultiPlayer* slot = &m_players[i];
-            if (slot && slot->m_state == NETSLOT_REMOTE) {
+            if (slot && slot->GetState() == NETSLOT_REMOTE) {
                 slot->Reset();
                 CPlayerSlot* player = slot->GetPlayer();
-                slot->m_state = NETSLOT_INACTIVE;
-                player->m_dropped = true;
+                slot->SetState(NETSLOT_INACTIVE);
+                player->SetDropped(true);
             }
         }
     } else if (drainingCount != 0) {
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
             CMultiPlayer* slot = &m_players[i];
-            if (slot && slot->m_state == NETSLOT_REMOTE && slot->IsDropping()
-                && m_netFrame > slot->m_dropNetFrame + 2) {
+            if (slot && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping()
+                && m_netFrame > slot->GetDropNetFrame() + 2) {
                 slot->Reset();
                 CPlayerSlot* player = slot->GetPlayer();
-                slot->m_state = NETSLOT_INACTIVE;
-                player->m_dropped = true;
+                slot->SetState(NETSLOT_INACTIVE);
+                player->SetDropped(true);
             }
         }
     }
@@ -549,7 +553,7 @@ b32 CMultiMgr::AdvanceFrame() {
     }
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot && slot->m_state == NETSLOT_REMOTE && slot->IsDropping() == false) {
+        if (slot && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false) {
             slot->RemoveNetFrame(m_netFrame - 4);
         }
     }
@@ -564,15 +568,15 @@ b32 CMultiMgr::IsEveryoneNetFrameReady(i32 netFrame) {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
         if (slot != NULL) {
-            if (slot->m_state == NETSLOT_REMOTE && !slot->IsDropping()) {
+            if (slot->GetState() == NETSLOT_REMOTE && !slot->IsDropping()) {
                 if (!slot->IsNetFrameReady(netFrame)) {
                     return false;
                 }
-            } else if (slot->m_state == NETSLOT_REMOTE && slot->IsDropping()) {
+            } else if (slot->GetState() == NETSLOT_REMOTE && slot->IsDropping()) {
                 if (!slot->IsDropAcknowledged()) {
                     return false;
                 }
-                if (slot->m_dropNetFrame != slot->GetReadyNetFrame()) {
+                if (slot->GetDropNetFrame() != slot->GetReadyNetFrame()) {
                     return false;
                 }
             }
@@ -587,8 +591,8 @@ RVA(0x000c0320, 0x37)
 b32 CMultiMgr::IsEveryoneNetFrameAck(i32 netFrame) {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot != NULL && slot->m_state == NETSLOT_REMOTE && slot->IsDropping() == false
-            && slot->m_ackNetFrame < netFrame) {
+        if (slot != NULL && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false
+            && slot->GetAckNetFrame() < netFrame) {
             return false;
         }
     }
@@ -601,7 +605,7 @@ RVA(0x000c0370, 0x28)
 void CMultiMgr::SetEveryoneNetFrameReady(i32 netFrame) {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot->m_state == NETSLOT_REMOTE) {
+        if (slot->GetState() == NETSLOT_REMOTE) {
             slot->SetNetFrameReady(netFrame);
         }
     }
@@ -613,7 +617,7 @@ RVA(0x000c03b0, 0x28)
 void CMultiMgr::SetEveryoneNetFrameAck(i32 netFrame) {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot->m_state == NETSLOT_REMOTE) {
+        if (slot->GetState() == NETSLOT_REMOTE) {
             slot->SetNetFrameAck(netFrame);
         }
     }
@@ -634,8 +638,8 @@ CMultiPlayer* CMultiMgr::GetDeadPlayer(unsigned long timeoutMs) {
 
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot && slot->m_state == NETSLOT_REMOTE && slot->IsDropping() == false
-            && static_cast<u32>(slot->m_msSinceMessage) > timeoutMs) {
+        if (slot && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false
+            && static_cast<u32>(slot->GetMsSinceMessage()) > timeoutMs) {
             return slot;
         }
     }
@@ -646,8 +650,8 @@ RVA(0x000c04a0, 0x37)
 b32 CMultiMgr::IsEveryoneAlive(unsigned long timeoutMs) {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_players[i];
-        if (slot != NULL && slot->m_state == NETSLOT_REMOTE && slot->IsDropping() == false
-            && static_cast<u32>(slot->m_msSinceMessage) > timeoutMs) {
+        if (slot != NULL && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false
+            && static_cast<u32>(slot->GetMsSinceMessage()) > timeoutMs) {
             return false;
         }
     }
@@ -661,7 +665,7 @@ b32 CMultiMgr::CheckSyncCRC() {
     if (expected != NULL) {
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
             CMultiPlayer* slot = &m_players[i];
-            if (slot != NULL && slot->m_state == NETSLOT_REMOTE && slot->IsDropping() == false) {
+            if (slot != NULL && slot->GetState() == NETSLOT_REMOTE && slot->IsDropping() == false) {
                 NetFrame* received = slot->FindNetFrame(netFrame);
                 if (received != NULL && received->m_syncCRC != expected->m_syncCRC) {
                     return false;
@@ -677,7 +681,7 @@ unsigned long CMultiMgr::CalcSyncCRC() {
     u32 sum = 0;
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
         for (i32 g = 0; g < TM_UNITS_PER_PLAYER; g++) {
-            CGrunt* grunt = m_owner->Mgr()->m_gruntMgr->UnitAt(player, g);
+            CGrunt* grunt = m_owner->Mgr()->GetGruntMgr()->UnitAt(player, g);
             if (grunt != NULL) {
                 sum += grunt->GetHealth();
                 sum += grunt->GetSpriteObject()->m_screenX;
@@ -692,16 +696,16 @@ unsigned long CMultiMgr::CalcSyncCRC() {
                 PickupType effective = grunt->ResolveEquippedToolType(carried);
                 sum += IDX(effective);
                 sum += IDX(grunt->GetCarriedToyType());
-                sum += grunt->m_daFlag;
+                sum += grunt->GetDaFlag();
                 sum += grunt->IsEntranceCommitted();
                 sum += grunt->IsBusy();
                 i32 priority = WeaponPriority(carried);
                 sum += priority;
-                sum += grunt->m_inCombat;
+                sum += grunt->IsInCombat();
                 sum += grunt->IsAttackQueued();
                 sum += grunt->GetArrivalAction();
-                sum += grunt->m_attackWindupActive;
-                sum += grunt->m_neighborScanEnabled;
+                sum += grunt->IsAttackWindupActive();
+                sum += grunt->IsNeighborScanEnabled();
                 sum += g_frameTime;
                 sum += rand();
             }
