@@ -194,7 +194,7 @@ b32 CGrunt::UpdateGauntletz() {
         if ((cell.m_flags & IDX(CELL_FLAG_BREAKABLE)) != 0) {
             StopGrunt(1, 1);
             if (!CoordsEmpty()) {
-                RecycleCoords();
+                DeletePathList();
             }
             g_gameReg->GetGruntMgr()->UseTool(
                 m_playerIndex,

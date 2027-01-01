@@ -14,7 +14,7 @@ GZ_ENUM_CONST_BEGIN(StatzTabArrowFrame)
 GZ_ENUM_CONST_END(StatzTabArrowFrame)
 
 RVA(0x000ea0f0, 0x5c)
-void CSBI_StatzTabArrow::SetUnsampledDirection(StatusBarDock position, b32 animate) {
+void CSBI_StatzTabArrow::SetIn(GZ_ENUM_PARAM(StatusBarDock, i32) position, b32 animate) {
     if (position == STATUSBAR_DOCK_RIGHT) {
         if (!animate) {
             SetRange(STATZ_ARROW_RIGHT, SBI_DEFAULT, 0, false, SBI_DEFAULT);
@@ -31,7 +31,7 @@ void CSBI_StatzTabArrow::SetUnsampledDirection(StatusBarDock position, b32 anima
 }
 
 RVA(0x000ea170, 0x5c)
-void CSBI_StatzTabArrow::SetSampledDirection(StatusBarDock position, b32 animate) {
+void CSBI_StatzTabArrow::SetOut(GZ_ENUM_PARAM(StatusBarDock, i32) position, b32 animate) {
     if (position == STATUSBAR_DOCK_RIGHT) {
         if (!animate) {
             SetRange(STATZ_ARROW_LEFT, SBI_DEFAULT, 0, false, SBI_DEFAULT);

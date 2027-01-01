@@ -81,11 +81,11 @@ void CCheatMgr::SetDefaultCheats() {
     AddNonCheat("\x8a\x8d\x7f\x92\x86\x89\x81", IDX(CHEAT_BUILD_INFO));
     AddNonCheat("\x8a\x8d\x94\x86\x89\x81\x94\x7e\x80\x88\x96", IDX(CHEAT_WILD_WACKY));
     AddNonCheat("\x8a\x8d\x94\x7e\x94\x7e\x94\x7e\x94\x7e\x94\x7e\x94\x7e", IDX(CHEAT_WAWA));
-    LoadCheatConfig();
+    AddButeCheatz();
 }
 
 RVA(0x00022e60, 0x1be)
-void CCheatMgr::LoadCheatConfig() {
+void CCheatMgr::AddButeCheatz() {
     CString noText = "";
     CString section;
     SYSTEMTIME now;

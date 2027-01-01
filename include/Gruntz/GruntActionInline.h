@@ -126,6 +126,6 @@ inline bool CGrunt::SettleActiveKnockback() {
     }                                                                                              \
     HideToyTimeSprite();                                                                           \
     m_toyTime = 0;                                                                                 \
-    StopVehicleLoopSound();
+    StopLoopingToySound();
 
 #endif // GRUNTZ_GRUNTACTIONINLINE_H

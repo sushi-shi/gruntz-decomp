@@ -16,7 +16,7 @@
 #include <stdlib.h>
 
 static inline void ClearBattlezRoute(CGrunt* unit) {
-    unit->RecycleCoords();
+    unit->DeletePathList();
     UNSET_COORD(unit->m_arrivalCell);
 }
 
@@ -118,6 +118,6 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
         return true;
     }
     unit->m_arrivalCell = Coord(unit->m_arrivalCell.m_x, 1);
-    unit->RecycleCoords();
+    unit->DeletePathList();
     return true;
 }

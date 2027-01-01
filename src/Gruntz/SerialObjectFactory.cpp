@@ -522,7 +522,7 @@ GZ_ENUM_CONST_END(SerialSyncMarker)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00013610, 0x8c)
-b32 SerializeSyncMarker(CArchiver* ar, i32 mode, const char* file, i32 line) {
+b32 Archive_Assert(CArchiver* ar, i32 mode, const char* file, i32 line) {
     if (mode == SERIAL_SAVE) {
         i32 marker = g_syncCount + SERIAL_SYNC_MARKER_BASE;
         ar->Write(&marker, sizeof(marker));

@@ -680,9 +680,9 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         return false;
     }
     m_ambientSoundMgr->SetEnabled(ambientEnabled);
-    SetSoundVolume(soundVolume);
+    SetMasterSoundVolume(soundVolume);
 
-    SetVoiceVolume(voiceVolume);
+    SetMasterVoiceVolume(voiceVolume);
     m_scrollSpeed = scrollSpeed;
 
     g_inputMgr = new CDirectInputMgr;
@@ -924,7 +924,7 @@ void CGruntzMgr::Term() {
         }
         m_settings->Set("Enable TrueColor", static_cast<DWORD>(false));
     }
-    ClearStateStack();
+    TermPrevStates();
     SAFE_DELETE(m_curState)
     SAFE_DELETE(m_gruntPalettes)
     SAFE_DELETE(m_gruntMgr)
@@ -1029,12 +1029,12 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
         case CHEAT_TRAITOR_MODE:
             g_traitorMode ^= 1;
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
-            ShowToggleMessage("Traitor Mode", g_traitorMode);
+            AddChatStateText("Traitor Mode", g_traitorMode);
             return true;
         case CHEAT_OBJECT_COUNT_DISPLAY:
             g_debugDisplayFlags ^= DEBUG_DISPLAY_OBJECT_COUNT;
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
-            ShowToggleMessage(
+            AddChatStateText(
                 "Object Count Display",
                 HAS(g_debugDisplayFlags, DEBUG_DISPLAY_OBJECT_COUNT)
             );
@@ -1042,7 +1042,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
         case CHEAT_WORLD_POSITION_DISPLAY:
             g_debugDisplayFlags ^= DEBUG_DISPLAY_WORLD_POSITION;
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
-            ShowToggleMessage(
+            AddChatStateText(
                 "World Position Display",
                 HAS(g_debugDisplayFlags, DEBUG_DISPLAY_WORLD_POSITION)
             );
@@ -1050,7 +1050,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
         case CHEAT_FRAME_RATE_DISPLAY:
             g_debugDisplayFlags ^= DEBUG_DISPLAY_FRAME_RATE;
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
-            ShowToggleMessage(
+            AddChatStateText(
                 "Frame Rate Display",
                 HAS(g_debugDisplayFlags, DEBUG_DISPLAY_FRAME_RATE)
             );
@@ -1075,7 +1075,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
         case CHEAT_ELAPSED_TIME_DISPLAY:
             g_debugDisplayFlags ^= DEBUG_DISPLAY_ELAPSED_TIME;
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
-            ShowToggleMessage(
+            AddChatStateText(
                 "Elapsed Time Display",
                 HAS(g_debugDisplayFlags, DEBUG_DISPLAY_ELAPSED_TIME)
             );
@@ -1301,7 +1301,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
         case CHEAT_GOO_PUDDLEZ:
             g_gooPuddlez ^= 1;
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
-            ShowToggleMessage("Goo puddlez", g_gooPuddlez);
+            AddChatStateText("Goo puddlez", g_gooPuddlez);
             return true;
         case CHEAT_FILL_GOO: {
             CPlay* play = FindPlayState();
@@ -1319,12 +1319,12 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
         case CHEAT_GRUNT_CREATION:
             g_gruntCreation ^= 1;
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
-            ShowToggleMessage("Grunt creation", g_gruntCreation);
+            AddChatStateText("Grunt creation", g_gruntCreation);
             return true;
         case CHEAT_GRUNT_DESTRUCTION:
             g_gruntDestruction ^= 1;
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
-            ShowToggleMessage("Grunt destruction", g_gruntDestruction);
+            AddChatStateText("Grunt destruction", g_gruntDestruction);
             return true;
         case CHEAT_CHEATELSON:
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
@@ -1379,7 +1379,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
         case CHEAT_EXPLOSIONZ:
             g_explosionz ^= 1;
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
-            ShowToggleMessage("Explosionz", g_explosionz);
+            AddChatStateText("Explosionz", g_explosionz);
             break;
         default:
             return false;
@@ -1976,11 +1976,11 @@ b32 CGruntzMgr::SetGameState(i32 stateId, i32 level, b32 keepCurrent, i32) {
         } else {
             delete m_curState;
             m_curState = NULL;
-            ClearStateStack();
+            TermPrevStates();
             m_curState = NULL;
         }
     } else if (!keepCurrent) {
-        ClearStateStack();
+        TermPrevStates();
     }
 
     if (m_delayedQuitPending) {
@@ -2536,7 +2536,7 @@ void CGruntzMgr::DoCheckpointDialog() {
         return;
     }
     CCheckpointDlg dlg(NULL);
-    if (RunMfcDialog(&dlg, false) == IDOK) {
+    if (DoDialogMFC(&dlg, false) == IDOK) {
         SendMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_SAVE_GAME), 0);
     }
 }
@@ -2658,7 +2658,7 @@ b32 CGruntzMgr::Pause(b32 pauseGame, b32 pauseMusic) {
     if (IsSoundEnabled()) {
         m_ambientSoundMgr->Restart();
         if (m_gruntMgr && IsSoundEnabled()) {
-            m_gruntMgr->StopLoopSounds();
+            m_gruntMgr->RestartLoopingSounds();
         }
     }
     m_curState->UnPause();
@@ -2927,7 +2927,7 @@ b32 CGruntzMgr::ToggleUploading() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0008f320, 0x3)
-b32 CGruntzMgr::RejectWorldFileCommand() {
+b32 CGruntzMgr::DoExternalWorld() {
     return false;
 }
 
@@ -2938,7 +2938,7 @@ b32 CGruntzMgr::DoExternalLevel() {
         && state != GAMESTATE_DEMO) {
         return false;
     }
-    CString name = RunCustomWorldDialog(m_gameWnd->GetHwnd(), NULL);
+    CString name = Custom_GetWorldFile(m_gameWnd->GetHwnd(), NULL);
     if (name.IsEmpty()) {
         return false;
     }
@@ -3119,7 +3119,7 @@ b32 CGruntzMgr::AddChatText(const char* msg) {
 }
 
 RVA(0x0008f9f0, 0x3e)
-b32 CGruntzMgr::ShowToggleMessage(char* itemName, b32 on) {
+b32 CGruntzMgr::AddChatStateText(char* itemName, b32 on) {
     if (on) {
         sprintf(g_msgScratch, "%s is ON", itemName);
     } else {
@@ -3300,7 +3300,7 @@ i32 CGruntzMgr::DoDialog(const char* tmpl, DLGPROC dlgProc, b32 notify) {
         GetVoiceMgr()->StopAll();
     }
     if (m_gruntMgr && IsSoundEnabled()) {
-        m_gruntMgr->StopLoopSounds();
+        m_gruntMgr->RestartLoopingSounds();
     }
     if (m_world) {
         if (notify && m_curState && m_curState->GetType() != GAMESTATE_MENU) {
@@ -3341,12 +3341,12 @@ i32 CGruntzMgr::DoDialog(const char* tmpl, DLGPROC dlgProc, b32 notify) {
 }
 
 RVA(0x000903f0, 0x10c)
-i32 CGruntzMgr::RunMfcDialog(CDialog* dlg, b32 notify) {
+i32 CGruntzMgr::DoDialogMFC(CDialog* dlg, b32 notify) {
     if (m_voiceMgr) {
         GetVoiceMgr()->StopAll();
     }
     if (m_gruntMgr && IsSoundEnabled()) {
-        m_gruntMgr->StopLoopSounds();
+        m_gruntMgr->RestartLoopingSounds();
     }
     if (m_world) {
         if (notify && m_curState && m_curState->GetType() != GAMESTATE_MENU) {
@@ -3505,7 +3505,7 @@ b32 CGruntzMgr::RemovePrevState(CState* state) {
 }
 
 RVA(0x00090a50, 0x40)
-void CGruntzMgr::ClearStateStack() {
+void CGruntzMgr::TermPrevStates() {
     for (i32 i = 0; i < m_stateStack.GetSize(); i++) {
         CState* state = static_cast<CState*>(m_stateStack.GetAt(i));
         if (state) {
@@ -3889,7 +3889,7 @@ b32 CGruntzMgr::MakeRezPath() {
 }
 
 RVA(0x000919d0, 0x30)
-void CGruntzMgr::SetSoundVolume(i32 volume) {
+void CGruntzMgr::SetMasterSoundVolume(i32 volume) {
     m_soundVolume = volume;
     if (m_world && World()->GetSoundMgr()) {
         g_soundVolumePercent = volume;
@@ -3901,13 +3901,12 @@ void CGruntzMgr::SetSoundVolume(i32 volume) {
 }
 
 RVA(0x00091a10, 0x17)
-i32 CGruntzMgr::SetVoiceVolume(i32 volume) {
+void CGruntzMgr::SetMasterVoiceVolume(i32 volume) {
     m_voiceVolume = volume;
     CVoiceMgr* voiceManager = m_voiceMgr;
     if (voiceManager) {
         voiceManager->SetVolume(volume);
     }
-    return volume;
 }
 
 RVA(0x00091a40, 0x2f9)
@@ -3966,7 +3965,7 @@ b32 CGruntzMgr::SetDepth(i32 depth) {
         return false;
     }
     m_ambientSoundMgr->SetEnabled(m_isAmbientEnabled);
-    SetSoundVolume(m_soundVolume);
+    SetMasterSoundVolume(m_soundVolume);
     return true;
 }
 
@@ -4426,7 +4425,7 @@ void CGruntzMgr::RemoveAllPlayers() {
 }
 
 RVA(0x00092e30, 0x39)
-i32 CGruntzMgr::CountActivePlayers(b32 includeComputerPlayers) {
+i32 CGruntzMgr::GetNumPlayersPlaying(b32 includeComputerPlayers) {
     i32 count = 0;
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CPlayerSlot* slot = &m_players[i];
@@ -4468,7 +4467,7 @@ b32 CGruntzMgr::DoBattlezLevel() {
         return false;
     }
     ResetPlayerColorAvailability();
-    if (RunMfcDialog(&dlg, true) != IDOK) {
+    if (DoDialogMFC(&dlg, true) != IDOK) {
         return false;
     }
     if (dlg.m_usesCustomMap) {

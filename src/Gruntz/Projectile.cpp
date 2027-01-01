@@ -456,7 +456,7 @@ b32 CBoomerang::Init(
     if (sourceGrunt != NULL) {
         double holdMs = timePerTile * m_flightDist / TILE_HALF_PX;
         sourceGrunt->StartHold(static_cast<i32>(holdMs + 500));
-        sourceGrunt->RecycleCoords();
+        sourceGrunt->DeletePathList();
     }
     m_returning = false;
     return true;

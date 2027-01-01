@@ -39,7 +39,7 @@
     do {                                                                                           \
         ATTACK_GRUNT(target);                                                                      \
         m_neighborScanEnabled = false;                                                             \
-        RecycleCoords();                                                                           \
+        DeletePathList();                                                                          \
         m_aiState = AISTATE_RETREAT;                                                               \
     } while (0)
 

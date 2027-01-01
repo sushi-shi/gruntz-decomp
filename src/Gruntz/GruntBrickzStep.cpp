@@ -49,7 +49,7 @@ b32 CGrunt::UpdateBrickz() {
     }
     m_defenderPx = m_tilePx;
     CMapMgr* grid = g_gameReg->GetMapMgr();
-    grid->Clip(NULL);
+    grid->SetClipRect(NULL);
 
     i32 tileX = GetScreenTile().m_x;
     i32 tileY = GetScreenTile().m_y;
@@ -81,11 +81,11 @@ b32 CGrunt::UpdateBrickz() {
         if (m_attackWindupActive == false && m_stamina >= STAMINA_FULL) {
             if (atTarget) {
                 ATTACK_GRUNT(enemy);
-                RecycleCoords();
+                DeletePathList();
                 return true;
             }
         } else if (atTarget) {
-            RecycleCoords();
+            DeletePathList();
             return true;
         }
     } else {
@@ -129,7 +129,7 @@ b32 CGrunt::UpdateBrickz() {
 
             i32 best = INT_MAX;
             Coord bestTile(-1, -1);
-            grid->Clip(&search);
+            grid->SetClipRect(&search);
             for (i32 row = search.top; row < search.bottom; row++) {
                 BrickzCell* cell = &grid->m_rows[row][search.left];
                 for (i32 col = search.left; col < search.right; col++) {
@@ -159,7 +159,7 @@ b32 CGrunt::UpdateBrickz() {
                     MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetBlockedMask(), 1, 0);
                 }
             }
-            grid->Clip(NULL);
+            grid->SetClipRect(NULL);
             ResetDwell();
         }
         return true;

@@ -140,7 +140,7 @@ public:
     void AddWellGoo(i32 delta);
     void SubtractWellGoo(i32 delta);
     void SetWellGooLevel(i32 value);
-    void SetWellLevel(i32 value);
+    void ForceWellGooLevel(i32 value);
     void UpdateStatusSystems();
     void Reset();
     void ToggleSideTab(i32 unitIndex);

@@ -18,7 +18,7 @@ typedef enum StartUpStringId {
 } StartUpStringId;
 
 RVA(0x0001f9b0, 0x2d2)
-b32 StartUpPrompt(HWND hWnd) {
+b32 CD_VerifyGame(HWND hWnd) {
     if (CD_ExistGame()) {
         g_spawnMode = false;
         return true;

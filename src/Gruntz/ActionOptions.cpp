@@ -266,7 +266,7 @@ i32 CActionOptions::GetAction(i32 mx, i32 my) {
 }
 
 RVA(0x000097f0, 0x8)
-void CActionOptions::Deactivate() {
+void CActionOptions::TurnOff() {
     m_active = false;
 }
 

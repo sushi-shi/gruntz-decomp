@@ -64,7 +64,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     );
     delete[] pInfo;
 
-    if (!StartUpPrompt(NULL)) {
+    if (!CD_VerifyGame(NULL)) {
         return 0;
     }
 

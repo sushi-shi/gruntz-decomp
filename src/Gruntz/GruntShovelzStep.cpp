@@ -47,7 +47,7 @@ b32 CGrunt::UpdateShovelz() {
         return true;
     }
     CMapMgr* grid = g_gameReg->GetMapMgr();
-    grid->Clip(NULL);
+    grid->SetClipRect(NULL);
 
     i32 tileX = GetScreenTile().m_x;
     i32 tileY = GetScreenTile().m_y;
@@ -118,7 +118,7 @@ b32 CGrunt::UpdateShovelz() {
 
             i32 best = INT_MAX;
             Coord bestTile(-1, -1);
-            grid->Clip(&search);
+            grid->SetClipRect(&search);
             for (i32 row = search.top; row < search.bottom; row++) {
                 BrickzCell* cell = &grid->CellAtUnchecked(search.left, row);
                 for (i32 col = search.left; col < search.right; col++) {
@@ -146,7 +146,7 @@ b32 CGrunt::UpdateShovelz() {
                     MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetBlockedMask(), 1, 0);
                 }
             }
-            grid->Clip(NULL);
+            grid->SetClipRect(NULL);
             ResetDwell();
         }
         return true;

@@ -53,7 +53,7 @@ DATA(0x0022c274)
 HWND g_customLevelList = NULL;
 
 RVA(0x0003ad90, 0x97)
-CString RunCustomWorldDialog(HWND parent, CString* outSource) {
+CString Custom_GetWorldFile(HWND parent, CString* outSource) {
     g_customLevelPath.Empty();
     if (parent == NULL) {
         parent = g_gameReg->GetGameWindow()->GetHwnd();
@@ -211,7 +211,7 @@ b32 ReadDialog(HWND hDlg) {
 }
 
 RVA(0x0003b470, 0x13a)
-i32 WwdFile::ValidateMainBlock(CString name) {
+i32 Custom_GetWorldLevel(CString name) {
     char levelName[256];
 
     if (name.IsEmpty()) {
@@ -322,7 +322,7 @@ CString BuildCustomWwdPath(CString name) {
 }
 
 RVA(0x0003bb50, 0x128)
-CString WwdFile::GetMapBaseName(CString path) {
+CString GetMapBaseName(CString path) {
     CString result = path;
     i32 pathLength = path.GetLength();
     if (pathLength == 0) {

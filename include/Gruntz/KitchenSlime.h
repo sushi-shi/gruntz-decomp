@@ -28,7 +28,7 @@ public:
     static void BuildStateMap();
     virtual void ProcessState(u32 id) OVERRIDE;
     i32 Idle();
-    b32 StartNextTile();
+    b32 SetNextDestination();
     CKitchenSlime() {}
     CKitchenSlime(CDynamic* obj);
 

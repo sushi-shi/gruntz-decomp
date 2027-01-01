@@ -147,7 +147,7 @@ public:
     }
 
     void WorldToViewport(LONG* x, LONG* y) {
-        m_mainPlane->WorldToViewport(x, y);
+        m_mainPlane->WorldToLocal(x, y);
     }
 
     RVA(0x00082600, 0x73)

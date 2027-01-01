@@ -9,7 +9,7 @@
 #include <Gruntz/TypeKeyColl.h>
 
 RVA(0x00034460, 0x3fc)
-inline b32 CCompConAI::CanIssueAiOrders(CGrunt* unit) {
+inline b32 CCompConAI::IsGruntIdle(CGrunt* unit) {
     if (unit == NULL) {
         return false;
     }

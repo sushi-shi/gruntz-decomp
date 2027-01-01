@@ -53,7 +53,7 @@
 #include <string.h>
 
 RVA(0x000350d0, 0xfa)
-b32 CCompConAI::RouteToNearestGooPuddle(CGrunt* unit) {
+b32 CCompConAI::UpdateGooberGrunt(CGrunt* unit) {
     if (static_cast<u32>(unit->GetDwell()) > static_cast<u32>(m_gooPuddleSearchDelay)) {
         POSITION pos = m_gruntMgr->GetPuddleHeadPosition();
         CGruntPuddle* best = NULL;

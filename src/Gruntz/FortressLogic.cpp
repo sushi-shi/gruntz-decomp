@@ -503,7 +503,7 @@ i32 CExitTrigger::Idle() {
                     }
                 }
             }
-            g_gameReg->GetGruntMgr()->StartPlayerVictorySequence(m_object->GetSmarts());
+            g_gameReg->GetGruntMgr()->ExitGruntz(m_object->GetSmarts());
         }
     }
     return 0;
@@ -907,7 +907,7 @@ i32 CTeleporter::Idle() {
     m_closing = true;
     if (grunt == g_gameReg->GetGruntMgr()->SoleSelectedGrunt() && playerIndex == g_curPlayer) {
         CDynamic* g = grunt->GetSpriteObject();
-        static_cast<CPlay*>(g_gameReg->m_curState)->SetCameraPosition(g->m_screenX, g->m_screenY);
+        static_cast<CPlay*>(g_gameReg->m_curState)->SetViewCenter(g->m_screenX, g->m_screenY);
     }
     return 0;
 }

@@ -34,13 +34,13 @@ inline void CUserLogic::BuildLogicTypeTable(CDynamic* obj) {
 }
 
 RVA(0x00008b50, 0x3)
-inline void CUserLogic::StepBehavior(char* animationActName) {}
+inline void CUserLogic::PreprocessState(char* animationActName) {}
 
 RVA(0x00008b70, 0x3)
 inline void CUserLogic::ProcessState(u32) {}
 
 RVA(0x00008b90, 0x40)
-inline void CUserLogic::FinalizeStep(char*) {
+inline void CUserLogic::PostprocessState(char*) {
     if (m_deferredCallback == NULL) {
         return;
     }

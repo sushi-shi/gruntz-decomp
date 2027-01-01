@@ -20,6 +20,7 @@ public:
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
 
     b32 Init(unsigned long width, unsigned long height);
+    b32 IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1);
 
     inline i32 TileIdAt(u32 x, u32 y) const;
     inline i32 OccupantAt(u32 x, u32 y) const;

@@ -115,14 +115,14 @@ BOOL CALLBACK Config_AudioDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
             switch (wParam) {
                 case IDCANCEL:
                     if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
-                        static_cast<CMulti*>(g_gameReg->GetCurrentState())->AnnounceOptionsClosed();
+                        static_cast<CMulti*>(g_gameReg->GetCurrentState())->SendExitOptionz();
                     }
                     Audio_RestoreSettings();
                     EndDialog(hDlg, 0);
                     return true;
                 case IDOK: {
                     if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
-                        static_cast<CMulti*>(g_gameReg->GetCurrentState())->AnnounceOptionsClosed();
+                        static_cast<CMulti*>(g_gameReg->GetCurrentState())->SendExitOptionz();
                     }
                     Audio_ReadDialog(hDlg);
                     EndDialog(hDlg, 1);
@@ -257,12 +257,12 @@ void Audio_ReadDialog(HWND hDlg) {
             g_gameReg->SetSound(IsDlgButtonChecked(hDlg, IDC_SOUND));
             i32 volume = GetScrollBarPos(hDlg, IDC_SOUND_VOLUME);
             if (volume >= 0 && volume <= 100) {
-                g_gameReg->SetSoundVolume(volume);
+                g_gameReg->SetMasterSoundVolume(volume);
             }
             g_gameReg->SetVoiceEnabled(IsDlgButtonChecked(hDlg, IDC_VOICE));
             volume = GetScrollBarPos(hDlg, IDC_VOICE_VOLUME);
             if (volume >= 0 && volume <= 100) {
-                g_gameReg->SetVoiceVolume(volume);
+                g_gameReg->SetMasterVoiceVolume(volume);
             }
         }
         if (!g_disableAudio && !g_disableMusic && g_gameReg->GetMidiMgr()->m_midiAvailable) {
@@ -289,9 +289,9 @@ void Audio_RestoreSettings() {
     if (!g_disableAudio) {
         if (!g_disableSound) {
             g_gameReg->SetSound(s_bOrgSound);
-            g_gameReg->SetSoundVolume(s_nOrgSoundVolume);
+            g_gameReg->SetMasterSoundVolume(s_nOrgSoundVolume);
             g_gameReg->SetVoiceEnabled(s_bOrgVoice);
-            g_gameReg->SetVoiceVolume(s_nOrgVoiceVolume);
+            g_gameReg->SetMasterVoiceVolume(s_nOrgVoiceVolume);
         }
         if (!g_disableAudio && !g_disableMusic && g_gameReg->GetMidiMgr()->m_midiAvailable) {
             g_gameReg->SetMusic(s_bOrgMusic);
@@ -467,7 +467,7 @@ void UpdateScrollBar(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
         return;
     }
     if (hCtrl == GetDlgItem(hDlg, IDC_VOICE_VOLUME)) {
-        g_gameReg->SetVoiceVolume(pos);
+        g_gameReg->SetMasterVoiceVolume(pos);
         if (code == SB_THUMBTRACK) {
             return;
         }
@@ -475,7 +475,7 @@ void UpdateScrollBar(HWND hDlg, HWND hCtrl, i32 code, i32 pos) {
         return;
     }
     if (hCtrl == GetDlgItem(hDlg, IDC_SOUND_VOLUME)) {
-        g_gameReg->SetSoundVolume(pos);
+        g_gameReg->SetMasterSoundVolume(pos);
         if (code == SB_THUMBTRACK) {
             return;
         }

@@ -796,7 +796,7 @@ CKitchenSlime::CKitchenSlime(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     }
 
     m_overshoot = 0.0;
-    if (StartNextTile() == false) {
+    if (SetNextDestination() == false) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     }
     SET_ANIMATION_ACT("A");
@@ -843,7 +843,7 @@ i32 CKitchenSlime::Idle() {
         }
     }
 
-    if (IsObjectAt(m_object, m_target) && StartNextTile() == false) {
+    if (IsObjectAt(m_object, m_target) && SetNextDestination() == false) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         return 0;
     }
@@ -911,7 +911,7 @@ b32 CKitchenSlime::Archive(CArchiver* stream, i32 mode, u32 typeId, long object)
 }
 
 RVA(0x000b3160, 0x35c)
-b32 CKitchenSlime::StartNextTile() {
+b32 CKitchenSlime::SetNextDestination() {
     i32 oldDirection = m_object->GetSmarts();
 
     Coord tile;
@@ -1084,7 +1084,7 @@ CPathHazard::CPathHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         record->SetSpeed(g_buteMgr.GetDword("Hazardz", "PathHazardTimePerTile", 1000));
     }
 
-    if (StartWaypointMovement() == false) {
+    if (SetNextDestination() == false) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     } else {
         SET_ANIMATION_ACT("A");
@@ -1179,7 +1179,7 @@ i32 CPathHazard::Moving() {
             SET_ANIMATION_ACT("B");
             return 0;
         }
-        StartWaypointMovement();
+        SetNextDestination();
         return 0;
     }
 
@@ -1235,7 +1235,7 @@ i32 CPathHazard::Pause() {
     if (m_waypointPauseTimer.Expired()) {
         CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
         m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
-        StartWaypointMovement();
+        SetNextDestination();
         SET_ANIMATION_ACT("A");
         m_flashActive = false;
     }
@@ -1262,7 +1262,7 @@ b32 CPathHazard::AdvanceWaypoint() {
 }
 
 RVA(0x000b47e0, 0x170)
-b32 CPathHazard::StartWaypointMovement() {
+b32 CPathHazard::SetNextDestination() {
     m_target.m_x = m_waypoints[m_waypointIndex].x;
     m_target.m_y = m_waypoints[m_waypointIndex].y;
 

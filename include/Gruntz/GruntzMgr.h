@@ -168,7 +168,7 @@ public:
     CState* GetPrevState();
     void AddPrevState(CState* state);
     b32 RemovePrevState(CState* state);
-    void ClearStateStack();
+    void TermPrevStates();
     b32 CanPlayMovies();
     CState* FindState(i32 stateId);
 
@@ -178,9 +178,9 @@ public:
     b32 ToggleMiddlePlane();
     b32 ToggleBottomPlane();
     b32 ToggleUploading();
-    b32 RejectWorldFileCommand();
+    b32 DoExternalWorld();
     b32 AddChatText(const char* msg);
-    b32 ShowToggleMessage(char* itemName, b32 on);
+    b32 AddChatStateText(char* itemName, b32 on);
 
     b32 IsMoviePathValid();
     void ReportWorldStatus(WorldInitReportTag tag);
@@ -253,11 +253,11 @@ public:
     i32 GetVoiceVolume() const {
         return m_voiceVolume;
     }
-    i32 SetVoiceVolume(i32 volume);
+    void SetMasterVoiceVolume(i32 volume);
     i32 GetSoundVolume() const {
         return m_soundVolume;
     }
-    void SetSoundVolume(i32 volume);
+    void SetMasterSoundVolume(i32 volume);
 
     b32 HandleCheat(GruntzCommandId command);
     void PlaySoundInView(const char* key, i32 x, i32 y) {
@@ -297,7 +297,7 @@ public:
 
     void DisplayMessage(const char* msg);
 
-    i32 RunMfcDialog(CDialog* dlg, b32 notify);
+    i32 DoDialogMFC(CDialog* dlg, b32 notify);
     b32 Pause(b32 pauseGame, b32 pauseMusic);
     b32 FillSaveInfo(SaveSlot* slot, const char* name);
     CSaveMgr* GetSaveMgr() const {
@@ -370,7 +370,7 @@ public:
         const CString& val,
         i32 unusedG
     );
-    i32 CountActivePlayers(b32 includeComputerPlayers);
+    i32 GetNumPlayersPlaying(b32 includeComputerPlayers);
 
     CPlayerSlot* FindPlayerByNetworkId(i32 networkPlayerId);
     b32 RemovePlayer(u32 slot);
@@ -567,7 +567,7 @@ extern DebugDisplayFlags g_debugDisplayFlags;
 extern i32 g_warpX;
 extern i32 g_warpY;
 
-CString RunCustomWorldDialog(HWND parent, CString* out);
+CString Custom_GetWorldFile(HWND parent, CString* out);
 b32 __stdcall GetPortalPath(char* path);
 
 char GetGruntzDriveLetter();

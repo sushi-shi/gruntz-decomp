@@ -67,7 +67,7 @@ public:
 
     b32 UpdateCameraTracking();
 
-    void CloseActionOptionsMenu();
+    void ActionOptionsOff();
 
     b32 DrawActionOptions();
 
@@ -80,7 +80,7 @@ public:
 
     b32 IsGruntSelected(i32 playerIndex, i32 unitIndex);
 
-    b32 StartPlayerVictorySequence(i32 playerIndex);
+    b32 ExitGruntz(i32 playerIndex);
 
     i32 GetGroup(i32 playerIndex, i32 unitIndex);
 
@@ -123,7 +123,7 @@ public:
 
     i32 NearestOtherPlayerUnitDistSq(i32 skipPlayerIndex, i32 px, i32 py);
 
-    void StopLoopSounds();
+    void RestartLoopingSounds();
 
     b32 RemoveAllGruntz(i32 playerSelector);
 
@@ -211,7 +211,7 @@ public:
         RECT* collisionBounds
     );
 
-    void EnqueueSelectedMove(b32 isLocalCommand, i32 targetX, i32 targetY);
+    void MoveSelectedGruntzToLocation(b32 isLocalCommand, i32 targetX, i32 targetY);
     void EnqueueSelectedToolUse(b32 isLocalCommand, i32 targetX, i32 targetY, b32 targetIsGrunt);
 
     b32 OnMouseMove(i32 x, i32 y);
@@ -271,11 +271,11 @@ public:
 
     b32 GruntUsingItem(i32 playerIndex, i32 unitIndex, i32 tileX, i32 tileY, i32 toolType, i32 cue);
 
-    b32 ApplyGruntAreaEffect(
+    b32 AffectGruntzInRadius(
         i32 x,
         i32 y,
         i32 radiusTiles,
-        GruntAreaEffectKind effect,
+        GZ_ENUM_PARAM(GruntAreaEffectKind, i32) effect,
         i32 killerPlayerIndex
     );
 

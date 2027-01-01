@@ -135,10 +135,10 @@ public:
     i32 LoadObjectRecords(const char* recordCursor, i32 objectCount);
     i32 ReadObjectRecord(const PlaneObjectRecord* record);
 
-    void WorldToViewport(LONG* px, LONG* py);
-    void WorldToViewport(RECT* rect) {
-        WorldToViewport(&rect->left, &rect->top);
-        WorldToViewport(&rect->right, &rect->bottom);
+    void WorldToLocal(LONG* px, LONG* py);
+    void WorldToLocal(RECT* rect) {
+        WorldToLocal(&rect->left, &rect->top);
+        WorldToLocal(&rect->right, &rect->bottom);
     }
 
     POINT Align(i32 x, i32 y);
@@ -190,7 +190,7 @@ public:
 };
 
 RVA(0x0000a000, 0xac)
-inline void CPlane::WorldToViewport(LONG* px, LONG* py) {
+inline void CPlane::WorldToLocal(LONG* px, LONG* py) {
     if (m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
         if (*px < 0) {
             *px += m_planePixelWidth;

@@ -12,7 +12,7 @@ modelling question in a named direction:
                     where retail's declares two scalars
   UNDER-AGGREGATED  retail copies, we do not - the mirror
 
-CGrunt::StepBombRun 0x52c70 is the worked positive and is the fixture the
+CGrunt::SetBombDestination 0x52c70 is the worked positive and is the fixture the
 `--control` self-test runs: retail stores the two halves straight out of EBX
 and EDI with a `mov ecx,esi` BETWEEN them, and the `Coord next` model we had
 reloaded the struct's frame home into an adjacent store pair instead.
@@ -32,7 +32,7 @@ cost a false row before it was separated out:
          63 instructions on both sides and the pair reads COPY on one side and
          SEP on the other purely from that rotation.
   COPYF  a frame-sourced copy is also what a SPILL of two scalars looks like:
-         cl gives them adjacent slots. StepBombRun still reads copy-shape
+         cl gives them adjacent slots. SetBombDestination still reads copy-shape
          under the two-scalar model that its own default arm proves correct.
   COPYM  a member-sourced copy is also what `a->x = b->x; a->y = b->y;` looks
          like once the scheduler pairs the loads.
@@ -406,7 +406,7 @@ def _parse(text):
     return out
 
 
-#: StepBombRun 0x52c70: the `Coord next` model we had, and retail
+#: SetBombDestination 0x52c70: the `Coord next` model we had, and retail
 FIXTURE_AGGREGATE = """
 mov DWORD PTR [esp+0x18],ebx
 mov DWORD PTR [esp+0x1c],edi

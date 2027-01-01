@@ -44,7 +44,7 @@ RVA(0x000f71c0, 0x721)
 b32 CGrunt::UpdateToolThief() {
     m_defenderPx = m_tilePx;
     if (!CoordsEmpty() && g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x) == NULL) {
-        RecycleCoords();
+        DeletePathList();
         m_arrivalCell.m_x = 0;
     }
 
@@ -60,12 +60,12 @@ b32 CGrunt::UpdateToolThief() {
                     GiveItem(tool, 1, 0, 0);
                     target->GiveItem(PICKUP_NONE, 1, 0, 0);
                     m_aiState = AISTATE_COOLDOWN;
-                    RecycleCoords();
+                    DeletePathList();
                     return true;
                 }
             }
         } else {
-            RecycleCoords();
+            DeletePathList();
             m_arrivalCell.m_x = -1;
             return true;
         }

@@ -205,7 +205,7 @@ b32 CCreditsState::OnUpdate() {
     if (m_fxEnabled) {
         CMidi* monolithSequence = GetGameManager()->GetMidiMgr()->FindSequence("MONOLITH");
         if (monolithSequence && !monolithSequence->IsPlaying()) {
-            LoadCreditzAssets();
+            ToggleCheat();
         }
     }
     return true;
@@ -259,7 +259,7 @@ b32 CCreditsState::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     POINT point = {x, y};
     RECT danceCorner = {0, 0, 100, 100};
     if (PtInRect(&danceCorner, point)) {
-        LoadCreditzAssets();
+        ToggleCheat();
         return true;
     }
     if (m_previousStateId == GAMESTATE_MENU) {
@@ -341,7 +341,7 @@ b32 CCreditsState::UpdateCredits() {
         if (g_clipRegionEnabled != false) {
             SelectClipRgn(hdc, m_clipRegion);
         }
-        COLORREF oldColor = SetTextColor(hdc, FlashColor());
+        COLORREF oldColor = SetTextColor(hdc, GetCurrentColor());
         DrawTextA(hdc, m_caption, -1, &m_drawRect, DT_WORDBREAK | DT_EXPANDTABS);
         SetTextColor(hdc, oldColor);
         if (m_fxEnabled != false && m_fadeCountdown != 0) {
@@ -431,7 +431,7 @@ b32 CCreditsState::UpdateMovie() {
 }
 
 RVA(0x00039d00, 0x8c)
-i32 CCreditsState::FlashColor() {
+unsigned long CCreditsState::GetCurrentColor() {
     i32 color = RGB(255, 255, 255);
     if (m_fxEnabled) {
         if (m_flashTimer == 0) {
@@ -449,7 +449,7 @@ i32 CCreditsState::FlashColor() {
 }
 
 RVA(0x00039dc0, 0x10b)
-void CCreditsState::LoadCreditzAssets() {
+void CCreditsState::ToggleCheat() {
     m_fxEnabled = !m_fxEnabled;
     if (m_fxEnabled) {
         m_flashTimer = 0;

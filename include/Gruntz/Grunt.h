@@ -236,7 +236,7 @@ public:
         return LOGIC_GRUNT;
     }
 
-    virtual void StepBehavior(char* animationActName) OVERRIDE;
+    virtual void PreprocessState(char* animationActName) OVERRIDE;
 
     virtual void ProcessState(u32 id) OVERRIDE;
 
@@ -394,7 +394,7 @@ public:
 
     b32 IsPtInToolAA(i32 x, i32 y);
 
-    void RecycleCoords();
+    void DeletePathList();
     void RecycleHeadCoord();
     b32 IsPtInToyAA(i32 x, i32 y);
     void SetAttackTargetIdentity(i32 playerIndex, i32 unitIndex);
@@ -410,7 +410,7 @@ public:
     b32 UpdateSmartChaser();
     i32 AttackIdle();
 
-    b32 StepToyMovement();
+    b32 SetRandomDestination();
 
     i32 SetFreeze();
 
@@ -425,7 +425,7 @@ public:
     void ClearWingz();
     b32 SetWingz(b32 enable);
 
-    b32 CastSpell(i32 spellOverride);
+    b32 CastRandomSpell(i32 spellOverride);
 
     i32 Death();
     i32 Decay();
@@ -449,7 +449,7 @@ public:
 
     void FaceTowardTile(i32 tileX, i32 tileY);
     void SnapForward(b32 clearArrivalState);
-    b32 StepBombRun();
+    b32 SetBombDestination();
     b32
     SetGruntActionTarget(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY);
     void SnapGrunt(b32 clearArrivalState);
@@ -773,18 +773,24 @@ public:
 
     void StopGrunt(b32 clearArrivalState, b32 recycleRoute);
 
-    void EnsureVehicleLoopSound(const char* key);
+protected:
+    void StartLoopingToySound(const char* key);
+
+public:
     i32 UsingScroll();
     b32 Save(CArchiver* ar);
 
     b32 Load(CArchiver* ar);
     b32 Select();
-    void StopVehicleLoopSound();
-    void StopPowerupLoopSound();
-    void RestartLoopingSounds();
-    void StopLoopSounds();
 
-    void EnsurePowerupLoopSound(const char* key);
+protected:
+    void StopLoopingToySound();
+    void StopLoopingPowerupSound();
+    void StartLoopingPowerupSound(const char* key);
+
+public:
+    void RestartLoopingSounds();
+    void StopAllLoopingSounds();
 
     b32 CanUseItem();
     Coord* GetTileAhead(Coord* out);
@@ -805,18 +811,18 @@ public:
         i32 otherUnitIndex
     );
 
-    b32 ApplyCombatHitEffects(
-        PickupType attackKind,
+    b32 OnStruck(
+        GZ_ENUM_PARAM(PickupType, i32) attackKind,
         i32 struckPose,
         i32 srcPlayerIndex,
         i32 srcUnitIndex,
         i32 srcPxX,
         i32 srcPxY,
         b32 fromProjectile,
-        PickupType attackerPowerupType
+        GZ_ENUM_PARAM(PickupType, i32) attackerPowerupType
     );
 
-    i32 StartToyUseAnimation(b32 walking, b32 commit);
+    i32 SetUsingToy(b32 walking, b32 commit);
 
     b32 MoveTo(
         Coord targetPx,
@@ -825,7 +831,7 @@ public:
         b32 clearEndpointFlags,
         i32 extraPassableMask
     );
-    b32 StepGruntMovement();
+    b32 SetCurrentDestination();
     inline void AdvanceAlongFacing();
     b32 Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole);
 
@@ -879,7 +885,7 @@ public:
 
     i32 StartBombGruntRun();
 
-    virtual void FinalizeStep(char* name) OVERRIDE;
+    virtual void PostprocessState(char* name) OVERRIDE;
 
     i32 UsingToy();
     i32 Moving();
@@ -944,7 +950,7 @@ public:
 };
 
 #define STOP_GRUNT_LOOP_SOUNDS                                                                     \
-    StopVehicleLoopSound();                                                                        \
-    StopPowerupLoopSound()
+    StopLoopingToySound();                                                                         \
+    StopLoopingPowerupSound()
 
 #endif // SRC_GRUNTZ_GRUNT_H

@@ -1002,7 +1002,7 @@ b32 CBrickzLogic::Destroy(CGrunt* grunt) {
             grunt->GiveItem(PICKUP_NONE, 1, 0, 0);
             grunt->SetBusy(false);
         } else if (brokenBrick == BRICKTILE_BLUE_1) {
-            g_gameReg->GetGruntMgr()->ApplyGruntAreaEffect(
+            g_gameReg->GetGruntMgr()->AffectGruntzInRadius(
                 (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
                 (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX,
                 1,

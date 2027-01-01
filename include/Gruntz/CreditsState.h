@@ -55,10 +55,10 @@ public:
 private:
     i32 UpdateMovie();
 
-public:
-    i32 FlashColor();
+    unsigned long GetCurrentColor();
 
-    void LoadCreditzAssets();
+public:
+    void ToggleCheat();
 
     b32 m_musicStarted;
     i32 m_flashColor;

@@ -238,7 +238,7 @@ void CGrunt::Create() {
     )
 
 static inline void ClipGruntSearch(const RECT* bounds) {
-    g_gameReg->GetMapMgr()->Clip(bounds);
+    g_gameReg->GetMapMgr()->SetClipRect(bounds);
 }
 
 #define HIDE_AND_CLEAR_GRUNT_SPRITE(sprite)                                                        \
@@ -251,7 +251,7 @@ static inline void ClipGruntSearch(const RECT* bounds) {
 // One scratch register in front of the first look-up of the animation, the register of
 // the tool's reach, and the operand order of the health after a conversion tick.
 RVA(0x0005d210, 0x1554)
-void CGrunt::StepBehavior(char*) {
+void CGrunt::PreprocessState(char*) {
     if (m_selectionClickResetTimer.Expired()) {
         m_selectionClickCount = 0;
     }
@@ -718,19 +718,19 @@ static inline i32 OppositeGridIndex(i32 index) {
     }
 }
 RVA(0x0005ecd0, 0x4f3)
-void CGrunt::FinalizeStep(char* name) {
-    CMovingLogic::FinalizeStep(name);
+void CGrunt::PostprocessState(char* name) {
+    CMovingLogic::PostprocessState(name);
     if (m_vehicleLoopSound != NULL) {
         if (IsNotAnimationAct("L") && IsNotAnimationAct("G")) {
-            StopVehicleLoopSound();
+            StopLoopingToySound();
         }
     }
     if (m_powerupLoopSound != NULL) {
         if (m_powerupType == GRUNT_NORMAL) {
-            StopPowerupLoopSound();
+            StopLoopingPowerupSound();
         } else {
             if (!::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
-                StopPowerupLoopSound();
+                StopLoopingPowerupSound();
             }
         }
     }
@@ -933,13 +933,13 @@ void CGrunt::Move() {
             return;
         }
         if (IsAnimationAct("L")) {
-            if (!StepToyMovement()) {
+            if (!SetRandomDestination()) {
                 m_toyTiming.m_interval = 0;
             }
             return;
         }
         if (IsAnimationAct("M")) {
-            if (!StepBombRun()) {
+            if (!SetBombDestination()) {
                 m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
             }
             return;
@@ -950,7 +950,7 @@ void CGrunt::Move() {
             SetIdle(true, false, false);
             return;
         }
-        if (!StepGruntMovement()) {
+        if (!SetCurrentDestination()) {
             return;
         }
     }
@@ -1508,9 +1508,9 @@ i32 CGrunt::Attack() {
 }
 
 RVA(0x00062110, 0x5bc)
-i32 CGrunt::StartToyUseAnimation(b32 walking, b32 commit) {
+i32 CGrunt::SetUsingToy(b32 walking, b32 commit) {
     if (commit != false) {
-        StopVehicleLoopSound();
+        StopLoopingToySound();
         if (m_arrivalAction == ARRIVAL_ACTION_USE_TOY && m_actionTargetsGrunt != false) {
             CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
             if (target != NULL) {
@@ -1531,7 +1531,7 @@ i32 CGrunt::StartToyUseAnimation(b32 walking, b32 commit) {
         m_busy = true;
         StopGrunt(true, true);
 
-        RecycleCoords();
+        DeletePathList();
 
         m_toyBreakStarted = false;
         HideHealthSprite();
@@ -1665,9 +1665,9 @@ i32 CGrunt::UsingToy() {
         PlayGruntVoiceInView(GRUNT_VOICE_TOYBREAK);
         return 0;
     }
-    StopVehicleLoopSound();
+    StopLoopingToySound();
     if (event == ANIM_EVENT_KEY_FRAME) {
-        StartToyUseAnimation(false, false);
+        SetUsingToy(false, false);
     }
     return 0;
 }
@@ -1944,7 +1944,7 @@ i32 CGrunt::MovingToy() {
 
             PlayGruntVoiceInView(GRUNT_VOICE_TOYBREAK);
         }
-        StopVehicleLoopSound();
+        StopLoopingToySound();
         return 0;
     }
 
@@ -1954,12 +1954,12 @@ i32 CGrunt::MovingToy() {
 
     if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
         if (m_activePickupType == PICKUP_GOKART) {
-            EnsureVehicleLoopSound("GRUNTZ_GOKARTGRUNT_GOKARTGRUNTLOOP");
+            StartLoopingToySound("GRUNTZ_GOKARTGRUNT_GOKARTGRUNTLOOP");
         } else if (m_activePickupType == PICKUP_BIGWHEEL) {
-            EnsureVehicleLoopSound("GRUNTZ_BIGWHEELGRUNT_BIGWHEELGRUNTLOOP");
+            StartLoopingToySound("GRUNTZ_BIGWHEELGRUNT_BIGWHEELGRUNTLOOP");
         }
     } else {
-        StopVehicleLoopSound();
+        StopLoopingToySound();
     }
     return 0;
 }
@@ -2080,7 +2080,7 @@ i32 CGrunt::SetStruck(
     if (GRUNT_NOT_AT_SAVED_SCREEN_POS(this)) {
         SnapGrunt(true);
     }
-    if (ApplyCombatHitEffects(
+    if (OnStruck(
             static_cast<PickupType>(attackKind),
             struckPose,
             srcPlayerIndex,
@@ -2286,7 +2286,7 @@ i32 CGrunt::UsingItem() {
                 ShowStaminaSprite();
             }
             if (m_activePickupType == PICKUP_WAND) {
-                CastSpell(m_activeSpell);
+                CastRandomSpell(m_activeSpell);
                 i32 health = m_health - g_buteMgr.GetInt("WANDGRUNT", "HealthLoss", 25);
                 m_health = Max(0, health);
                 if (m_health <= 0) {
@@ -3103,9 +3103,9 @@ i32 CGrunt::UsingScroll() {
 
         m_toyBreakStarted = true;
         if (m_activeSpell != IDX(SPELL_RANDOM)) {
-            CastSpell(m_activeSpell);
+            CastRandomSpell(m_activeSpell);
         } else {
-            CastSpell(m_scrollSpell);
+            CastRandomSpell(m_scrollSpell);
         }
         return 0;
     }

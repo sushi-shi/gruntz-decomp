@@ -66,8 +66,8 @@ public:
         Term();
     }
 
-    void SetUnsampledDirection(StatusBarDock position, b32 animate);
-    void SetSampledDirection(StatusBarDock position, b32 animate);
+    void SetIn(GZ_ENUM_PARAM(StatusBarDock, i32) position, b32 animate);
+    void SetOut(GZ_ENUM_PARAM(StatusBarDock, i32) position, b32 animate);
 };
 
 #endif // GRUNTZ_SBI_IMAGESETANI_H

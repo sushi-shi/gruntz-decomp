@@ -32,7 +32,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
             i32 flags = grid->CellFlagsAt(col, row);
             if ((flags & IDX(CELL_FLAG_GAUNTLET_BRICK))
                 && grid->CellAtUnchecked(col, row).m_typeCode == TILEKIND_GAUNTLET_BRICK_C) {
-                unit->RecycleCoords();
+                unit->DeletePathList();
                 return true;
             }
         }
@@ -66,7 +66,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
                                         0,
                                         0
                                     )) {
-                                    m_mapMgr->Clip(NULL);
+                                    m_mapMgr->SetClipRect(NULL);
                                     return true;
                                 }
                                 attempts++;
@@ -81,7 +81,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
                                         0,
                                         0
                                     )) {
-                                    m_mapMgr->Clip(NULL);
+                                    m_mapMgr->SetClipRect(NULL);
                                     return true;
                                 }
                                 attempts++;
@@ -91,7 +91,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
                     }
                 }
             }
-            m_mapMgr->Clip(NULL);
+            m_mapMgr->SetClipRect(NULL);
             if (GetAttackWaypointCount() != 0) {
                 Coord* waypoint = GetAttackWaypoint(rand() % GetAttackWaypointCount());
                 unit->MoveToTile(waypoint->m_x, waypoint->m_y, 0, BATTLEZ_BLOCKED_TERRAIN, 0, 0);

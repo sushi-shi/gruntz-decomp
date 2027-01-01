@@ -344,8 +344,8 @@ CMultiPlayer::~CMultiPlayer() {
 }
 
 RVA(0x000b6310, 0x5)
-void CMulti::UnloadLevel() {
-    CPlay::UnloadLevel();
+void CMulti::TermLevel() {
+    CPlay::TermLevel();
 }
 
 RVA(0x000b6330, 0x89)
@@ -428,7 +428,7 @@ b32 CMulti::SetLevel(i32 level, i32 unused) {
             player->GetCompConAI()->Deactivate();
         }
     }
-    StartLevelPlay();
+    StartGame();
     srand(m_rngSeed);
     g_frameDelta = 0;
     g_lastNow = 0;
@@ -622,7 +622,7 @@ void CMulti::DrawGameFrame() {
             LoadScrollSpeedOptions();
         }
     }
-    UpdateCursorSnap();
+    ShowCursorSnapSprite();
     m_mgr->m_ambientSoundMgr->SetPosition(
         m_world->m_level->m_mainPlane->GetScrollPixelX(),
         m_world->m_level->m_mainPlane->GetScrollPixelY()
@@ -1077,7 +1077,7 @@ void CMulti::SaveDelaySettings() {
 RVA(0x000b86c0, 0x206)
 b32 CMulti::StartSession() {
     CMultiStartDlg dlg(m_mgr, NULL);
-    i32 result = m_mgr->RunMfcDialog(&dlg, false);
+    i32 result = m_mgr->DoDialogMFC(&dlg, false);
     g_netMessageEditHwnd = NULL;
     if (result != IDOK) {
         if (m_isHost) {
@@ -1563,7 +1563,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             if (IsGameStarted()) {
                 break;
             }
-            if (m_mgr->CountActivePlayers(true) >= PLAYER_SLOT_COUNT) {
+            if (m_mgr->GetNumPlayersPlaying(true) >= PLAYER_SLOT_COUNT) {
                 break;
             }
 
@@ -1865,7 +1865,7 @@ b32 CMulti::HandlePlayerCreated(LPDPMSG_CREATEPLAYERORGROUP message) {
     }
     if (m_customLevelVerificationPending == false && m_gameStarted == false) {
         if (m_isHost) {
-            if (m_mgr->CountActivePlayers(true) >= PLAYER_SLOT_COUNT) {
+            if (m_mgr->GetNumPlayersPlaying(true) >= PLAYER_SLOT_COUNT) {
                 SendToPlayer(message->dpId, NETMSG_GAME_FULL, DPSEND_GUARANTEED);
                 return false;
             }
@@ -1979,7 +1979,7 @@ b32 CMulti::RegisterPlayer(
     i32 preferredPlayerIndex,
     i32 networkPlayerId
 ) {
-    if (m_mgr->CountActivePlayers(true) >= PLAYER_SLOT_COUNT) {
+    if (m_mgr->GetNumPlayersPlaying(true) >= PLAYER_SLOT_COUNT) {
         return false;
     }
 
@@ -2187,7 +2187,7 @@ b32 CMulti::SendPause() {
 }
 
 RVA(0x000bb120, 0x44)
-b32 CMulti::AnnounceOptionsClosed() {
+b32 CMulti::SendExitOptionz() {
     g_optionsClosedMsg.m_messageId = NETMSG_OPTIONS_CLOSED;
     g_optionsClosedMsg.m_flags |= NET_PACKET_APPLICATION;
     g_optionsClosedMsg.m_value = 0;
@@ -2854,7 +2854,7 @@ b32 CMulti::CalcGameSettings() {
     u32 tuned = ping / 30 + 2;
     i32 cmdDelay = max(3u, tuned);
 
-    i32 playerCount = m_mgr->CountActivePlayers(false);
+    i32 playerCount = m_mgr->GetNumPlayersPlaying(false);
 
     i32 extra = playerCount > 2 ? 2 : 1;
     cmdDelay += extra;

@@ -35,7 +35,6 @@ public:
 
     b32 Update(i32 elapsedMs, b32 forceRefresh);
     b32 Draw(CVirtPage* target, RECT* bounds);
-    void DrawBorderRaw(RECT* rect, char* pixels, u16 color);
     void DrawBorder(RECT* rect, CVirtPage* target, u16 color);
 
     b32 SetTileSetColors(i32 area);
@@ -55,6 +54,7 @@ public:
 private:
     b32 CreateSurface();
     void RemoveSurface();
+    void DrawRect(RECT* rect, unsigned char* pixels, u16 color);
 
     b32 SetTileSet1Colors();
     b32 SetTileSet2Colors();

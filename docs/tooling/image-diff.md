@@ -130,7 +130,7 @@ gruntz verify thunk-order --words words.txt --class CCompConAI
 # names made of a word: {Word} with a capital, {word} as listed
 gruntz verify thunk-order --words words.txt --class CPlay --pattern 'Get{Word}' 'Set{Word}'
 # chosen functions: all overloads of Class::Method, all classes of *::Method
-gruntz verify thunk-order --words words.txt --functions '*::FinalizeStep' --together
+gruntz verify thunk-order --words words.txt --functions '*::PostprocessState' --together
 # one word for a pair: each function has its own pattern
 gruntz verify thunk-order --words words.txt --together --functions 'CPlay::GetA=Get{Word}' 'CPlay::SetA=Set{Word}'
 # other result and parameter types, constness and access as well

@@ -16,7 +16,7 @@
 
 static inline void CancelQueuedSpawn(CGrunt* unit) {
     unit->SetBattlezTask(BZTASK_ADVANCE);
-    unit->RecycleCoords();
+    unit->DeletePathList();
     UNSET_COORD(unit->m_arrivalCell);
     unit->SetAiState(AISTATE_SEEK);
     unit->ResetDwell();

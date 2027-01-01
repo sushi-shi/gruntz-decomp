@@ -10,7 +10,7 @@ inline void CGrunt::RecycleHeadCoord() {
 }
 
 RVA(0x000343f0, 0x47)
-inline void CGrunt::RecycleCoords() {
+inline void CGrunt::DeletePathList() {
     if (CoordsEmpty()) {
         return;
     }

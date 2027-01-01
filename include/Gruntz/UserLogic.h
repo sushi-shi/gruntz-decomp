@@ -64,11 +64,11 @@ public:
     }
     virtual ~CUserLogic() OVERRIDE {}
 
-    virtual void StepBehavior(char* animationActName);
+    virtual void PreprocessState(char* animationActName);
 
     virtual void ProcessState(u32 id);
 
-    virtual void FinalizeStep(char* name);
+    virtual void PostprocessState(char* name);
 
     RVA(0x000088d0, 0x1)
     virtual void Create() {}

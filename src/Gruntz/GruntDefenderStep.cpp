@@ -89,12 +89,12 @@ b32 CGrunt::UpdateDefender() {
         if (m_attackWindupActive == false && m_stamina >= STAMINA_FULL) {
             if (atTarget) {
                 ATTACK_GRUNT(enemy);
-                RecycleCoords();
+                DeletePathList();
                 return true;
             }
         } else {
             if (atTarget) {
-                RecycleCoords();
+                DeletePathList();
                 return true;
             }
         }
@@ -199,11 +199,11 @@ b32 CGrunt::UpdateDefender() {
                                     }
                                 } else {
                                     StopGrunt(1, 1);
-                                    RecycleCoords();
+                                    DeletePathList();
                                 }
                             } else {
                                 StopGrunt(1, 1);
-                                RecycleCoords();
+                                DeletePathList();
                             }
                             return true;
                         }
@@ -231,6 +231,6 @@ b32 CGrunt::UpdateDefender() {
         }
     }
 
-    g_gameReg->GetMapMgr()->Clip(NULL);
+    g_gameReg->GetMapMgr()->SetClipRect(NULL);
     return true;
 }

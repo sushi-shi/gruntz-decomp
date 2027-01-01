@@ -158,7 +158,7 @@ b32 CMapMgr::Init(unsigned long width, unsigned long height, void (*callback)())
     }
     m_doneCallback = callback;
 
-    Clip(NULL);
+    SetClipRect(NULL);
     return true;
 }
 

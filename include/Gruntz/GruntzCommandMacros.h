@@ -66,7 +66,7 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
         if (selected->GetPlayerIndex() != g_curPlayer) {                                           \
             return false;                                                                          \
         }                                                                                          \
-        if (!selected->CastSpell(IDX(spell))) {                                                    \
+        if (!selected->CastRandomSpell(IDX(spell))) {                                              \
             return false;                                                                          \
         }                                                                                          \
         World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");                                      \

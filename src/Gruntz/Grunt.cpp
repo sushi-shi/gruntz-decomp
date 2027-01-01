@@ -233,7 +233,7 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
 
 RVA(0x00048360, 0x7e)
 void CGrunt::Term() {
-    RecycleCoords();
+    DeletePathList();
 
     while (HeadOrder() != NULL) {
         DeleteHeadOrder();
@@ -597,7 +597,7 @@ b32 CGrunt::MoveTo(
 ) {
     m_pendingTrigger = false;
     if (GetAnimationActName() != "D" || targetPx != m_destinationPx) {
-        RecycleCoords();
+        DeletePathList();
 
         Coord start = ScreenTile(TilePx());
         Coord goal(targetPx.m_x, targetPx.m_y);
@@ -656,7 +656,7 @@ b32 CGrunt::MoveTo(
                             && !detour.IsEmpty()) {
                             if (detour.GetCount() <= stepCount + 3) {
                                 g_coordPool.Push(detour.RemoveHead());
-                                RecycleCoords();
+                                DeletePathList();
                                 AppendCoords(detour);
                             } else {
                                 RecycleCoordList(detour);
@@ -898,7 +898,7 @@ b32 CGrunt::MoveTo(
 // coordinates of the spring's step and the flags are kept in other registers, and two of
 // the equal exits are shared with each other's partner.
 RVA(0x0004c170, 0xbe7)
-b32 CGrunt::StepGruntMovement() {
+b32 CGrunt::SetCurrentDestination() {
     Coord destination = DestinationPx();
     if (m_tilePx != destination) {
         if (m_aiType == AI_BATTLEZ_PATH) {
@@ -1126,7 +1126,7 @@ void CGrunt::StopGrunt(b32 clearArrivalState, b32 recycleRoute) {
         m_actionTargetsGrunt = false;
     }
     if (recycleRoute && m_aiType != AI_BATTLEZ_PATH && !CoordsEmpty()) {
-        RecycleCoords();
+        DeletePathList();
     }
 }
 
@@ -1588,7 +1588,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_toolConfigured = true;
             if (m_aiType == AI_BATTLEZ_PATH) {
                 if (m_battlezTask != BZTASK_ADVANCE) {
-                    RecycleCoords();
+                    DeletePathList();
                     while (HeadOrder() != NULL) {
                         DeleteHeadOrder();
                     }
@@ -1890,8 +1890,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_passableMask = 0;
             m_powerupType = GRUNT_CONVERSION;
             m_powerupTiming.Start(g_buteMgr.GetDword("Powerupz", "ConversionTime", 500));
-            StopPowerupLoopSound();
-            EnsurePowerupLoopSound("GAME_CONVERSIONLOOP");
+            StopLoopingPowerupSound();
+            StartLoopingPowerupSound("GAME_CONVERSIONLOOP");
             break;
         }
         case PICKUP_DEATHTOUCH: {
@@ -1909,8 +1909,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
-            StopPowerupLoopSound();
-            EnsurePowerupLoopSound("GAME_DEATHTOUCHLOOP");
+            StopLoopingPowerupSound();
+            StartLoopingPowerupSound("GAME_DEATHTOUCHLOOP");
             break;
         }
         case PICKUP_GHOST: {
@@ -1923,8 +1923,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
-            StopPowerupLoopSound();
-            EnsurePowerupLoopSound("GAME_GHOSTLOOP");
+            StopLoopingPowerupSound();
+            StartLoopingPowerupSound("GAME_GHOSTLOOP");
             return true;
         }
         case PICKUP_INVULNERABILITY: {
@@ -1934,8 +1934,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
-            StopPowerupLoopSound();
-            EnsurePowerupLoopSound("GAME_INVULNERABILITYLOOP");
+            StopLoopingPowerupSound();
+            StartLoopingPowerupSound("GAME_INVULNERABILITYLOOP");
             return true;
         }
         case PICKUP_REACTIVEARMOR: {
@@ -1946,8 +1946,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
-            StopPowerupLoopSound();
-            EnsurePowerupLoopSound("GAME_REACTIVEARMORLOOP");
+            StopLoopingPowerupSound();
+            StartLoopingPowerupSound("GAME_REACTIVEARMORLOOP");
             return true;
         }
         case PICKUP_ROIDZ: {
@@ -1958,8 +1958,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
-            StopPowerupLoopSound();
-            EnsurePowerupLoopSound("GAME_ROIDZLOOP");
+            StopLoopingPowerupSound();
+            StartLoopingPowerupSound("GAME_ROIDZLOOP");
             return true;
         }
         case PICKUP_SUPERSPEED: {
@@ -1973,8 +1973,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             SetAttributes();
             SetImages(false, false);
             SetAnis(false, false);
-            StopPowerupLoopSound();
-            EnsurePowerupLoopSound("GAME_SUPERSPEEDLOOP");
+            StopLoopingPowerupSound();
+            StartLoopingPowerupSound("GAME_SUPERSPEEDLOOP");
             return true;
         }
         case PICKUP_MEGAPHONE: {
@@ -2093,7 +2093,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             }
         }
     } else {
-        StartToyUseAnimation(mobileToy, true);
+        SetUsingToy(mobileToy, true);
     }
     if (m_selected != false) {
         if (m_playerIndex == g_curPlayer) {
@@ -2406,7 +2406,7 @@ b32 CGrunt::IsPtInToyAA(i32 x, i32 y) {
 }
 
 RVA(0x00051c00, 0xd20)
-b32 CGrunt::StepToyMovement() {
+b32 CGrunt::SetRandomDestination() {
     Coord tile = TilePx();
     i32 lastTileX = m_tilePx.m_x >> TILE_SHIFT_PX;
     i32 lastTileY = m_tilePx.m_y >> TILE_SHIFT_PX;
@@ -2646,7 +2646,7 @@ b32 CGrunt::StepToyMovement() {
 }
 
 RVA(0x00052c70, 0x1e0)
-b32 CGrunt::StepBombRun() {
+b32 CGrunt::SetBombDestination() {
     Coord tile = TilePx();
     Coord next;
     switch (m_facing.m_direction) {
@@ -2783,7 +2783,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
         g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
         m_tilePx.Set(-1, -1);
         StopGrunt(true, true);
-        RecycleCoords();
+        DeletePathList();
         if (m_aiType == AI_BATTLEZ_PATH) {
             m_aiState = AISTATE_SEEK;
             m_routePassableMask = 0;
@@ -3188,7 +3188,7 @@ b32 CGrunt::Load(CArchiver* ar) {
         }
     }
 
-    RecycleCoords();
+    DeletePathList();
 
     i32 count;
     ar->Read(&count, sizeof(count));
@@ -3310,7 +3310,7 @@ void CGrunt::CalcSpeed(double dt) {
 }
 
 RVA(0x00057100, 0x590)
-b32 CGrunt::CastSpell(i32 spellOverride) {
+b32 CGrunt::CastRandomSpell(i32 spellOverride) {
     SpellId spell = static_cast<SpellId>(spellOverride);
     if (spellOverride == IDX(SPELL_RANDOM)) {
         i32 spellCount = SPELL_COUNT_QUESTZ;
@@ -3340,7 +3340,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
                 9,
                 true
             );
-            return m_gruntMgr->ApplyGruntAreaEffect(
+            return m_gruntMgr->AffectGruntzInRadius(
                 m_tilePx.m_x,
                 m_tilePx.m_y,
                 g_buteMgr.GetInt("Spellz", "FreezeRadius", 8),
@@ -3359,7 +3359,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
                 2,
                 true
             );
-            return m_gruntMgr->ApplyGruntAreaEffect(
+            return m_gruntMgr->AffectGruntzInRadius(
                 m_tilePx.m_x,
                 m_tilePx.m_y,
                 g_buteMgr.GetInt("Spellz", "HealthRadius", 8),
@@ -3395,7 +3395,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
                 7,
                 true
             );
-            return m_gruntMgr->ApplyGruntAreaEffect(
+            return m_gruntMgr->AffectGruntzInRadius(
                 m_tilePx.m_x,
                 m_tilePx.m_y,
                 g_buteMgr.GetInt("Spellz", "ToyzRadius", 8),
@@ -3414,7 +3414,7 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
                 3,
                 true
             );
-            return m_gruntMgr->ApplyGruntAreaEffect(
+            return m_gruntMgr->AffectGruntzInRadius(
                 m_tilePx.m_x,
                 m_tilePx.m_y,
                 g_buteMgr.GetInt("Spellz", "TeleportRadius", 8),
@@ -3577,7 +3577,7 @@ b32 CGrunt::DropTool() {
 }
 
 RVA(0x00057b70, 0x77)
-void CGrunt::EnsureVehicleLoopSound(const char* key) {
+void CGrunt::StartLoopingToySound(const char* key) {
     CDirectSoundBuffer*& sound = m_vehicleLoopSound;
     if (sound != NULL) {
         return;
@@ -3601,7 +3601,7 @@ void CGrunt::EnsureVehicleLoopSound(const char* key) {
 }
 
 RVA(0x00057c10, 0x1e)
-void CGrunt::StopVehicleLoopSound() {
+void CGrunt::StopLoopingToySound() {
     CDirectSoundBuffer* sound = m_vehicleLoopSound;
     if (sound) {
         sound->Stop();
@@ -3610,7 +3610,7 @@ void CGrunt::StopVehicleLoopSound() {
 }
 
 RVA(0x00057c40, 0x71)
-void CGrunt::EnsurePowerupLoopSound(const char* key) {
+void CGrunt::StartLoopingPowerupSound(const char* key) {
     CDirectSoundBuffer*& sound = m_powerupLoopSound;
     if (sound != NULL) {
         return;
@@ -3630,7 +3630,7 @@ void CGrunt::EnsurePowerupLoopSound(const char* key) {
 }
 
 RVA(0x00057ce0, 0x1e)
-void CGrunt::StopPowerupLoopSound() {
+void CGrunt::StopLoopingPowerupSound() {
     CDirectSoundBuffer* sound = m_powerupLoopSound;
     if (sound) {
         sound->Stop();
@@ -3656,7 +3656,7 @@ void CGrunt::RestartLoopingSounds() {
 }
 
 RVA(0x00057d80, 0x11)
-void CGrunt::StopLoopSounds() {
+void CGrunt::StopAllLoopingSounds() {
     STOP_GRUNT_LOOP_SOUNDS;
 }
 
@@ -3675,7 +3675,7 @@ b32 CGrunt::FindDetour() {
 
     {
         CRect searchBounds(start.m_x - 2, start.m_y - 2, start.m_x + 2, start.m_y + 2);
-        map->Clip(&searchBounds);
+        map->SetClipRect(&searchBounds);
     }
 
     Coord target = *GetTailCoord();
@@ -3707,7 +3707,7 @@ b32 CGrunt::FindDetour() {
                             detour.AddTail(g_coordPool.PopCopy(*rest));
                         }
 
-                        RecycleCoords();
+                        DeletePathList();
 
                         POSITION detourPosition = detour.GetHeadPosition();
                         while (detourPosition) {
@@ -3720,7 +3720,7 @@ b32 CGrunt::FindDetour() {
                         }
                         RECYCLE_HEAD_COORD(detour)
                         detour.RemoveAll();
-                        map->Clip(NULL);
+                        map->SetClipRect(NULL);
                         return true;
                     }
                 } else {
@@ -3730,17 +3730,17 @@ b32 CGrunt::FindDetour() {
         }
 
         if (failures == GRUNT_DETOUR_MAX_FAILURES) {
-            map->Clip(NULL);
+            map->SetClipRect(NULL);
             break;
         }
     }
 
-    map->Clip(NULL);
+    map->SetClipRect(NULL);
 
     CRect nearTarget(target.m_x - 4, target.m_y - 4, target.m_x + 4, target.m_y + 4);
     if (::PtInRect(&nearTarget, start.m_x, start.m_y)) {
 
-        map->Clip(&nearTarget);
+        map->SetClipRect(&nearTarget);
 
         for (i32 dy = -1; dy < 2; dy++) {
             for (i32 dx = -1; dx < 2; dx++) {
@@ -3777,7 +3777,7 @@ b32 CGrunt::FindDetour() {
                         RECYCLE_HEAD_COORD(detour)
                         if (!detour.IsEmpty()) {
 
-                            RecycleCoords();
+                            DeletePathList();
 
                             POSITION detourPosition = detour.GetHeadPosition();
                             while (detourPosition) {
@@ -3806,17 +3806,17 @@ b32 CGrunt::FindDetour() {
                                     }
                                 }
                             }
-                            map->Clip(NULL);
+                            map->SetClipRect(NULL);
                             return true;
                         }
                     }
-                    map->Clip(NULL);
+                    map->SetClipRect(NULL);
                     return false;
                 }
             }
         }
     }
-    map->Clip(NULL);
+    map->SetClipRect(NULL);
     return false;
 }
 

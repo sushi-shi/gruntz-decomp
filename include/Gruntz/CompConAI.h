@@ -32,7 +32,7 @@ public:
     void Term();
     b32 AddGruntz();
     void Deactivate();
-    b32 QueueForTool(CGrunt* unit, PickupType tool);
+    b32 SetMode(CGrunt* unit, GZ_ENUM_PARAM(PickupType, i32) tool);
     b32 PathCrossesSwitch(CGrunt* unit);
     b32 IsCoordOccupied(CGrunt* selfUnit, i32 tileX, i32 tileY);
     b32 Archive(CArchiver* ar, i32 mode, u32, long);
@@ -40,8 +40,8 @@ public:
     b32 Save(CArchiver* ar);
     b32 Load(CArchiver* ar);
     b32 AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32 tileX, i32 tileY);
-    b32 TryResurrectGruntAt(i32 tileX, i32 tileY);
-    b32 RouteToNearestGooPuddle(CGrunt* unit);
+    b32 ResurrectGrunt(i32 tileX, i32 tileY);
+    b32 UpdateGooberGrunt(CGrunt* unit);
     b32 HasAvailableGooPuddleAt(i32 tileX, i32 tileY);
     b32 UpdateShovelzGrunt(CGrunt* unit);
     Coord GetRandomWaypoint(CGrunt* unit, i32 targetPlayerIndex);
@@ -67,7 +67,7 @@ public:
 
     b32 RouteUnitToGoal(CGrunt* unit, Coord goal, i32 blockedMask, i32 passableMask);
     b32 TrySpawnGrunt(b32 allowReserved);
-    b32 CanIssueAiOrders(CGrunt* unit);
+    b32 IsGruntIdle(CGrunt* unit);
     b32 Update();
     b32 GiveRandomResource(CGrunt* unit);
 

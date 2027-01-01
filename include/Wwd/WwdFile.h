@@ -145,11 +145,7 @@ struct WwdTileDescTable {
 
 class CArchiver;
 
-class WwdFile {
-public:
-    static i32 ValidateMainBlock(CString name);
-
-    static CString GetMapBaseName(CString path);
-};
+i32 Custom_GetWorldLevel(CString name);
+CString GetMapBaseName(CString path);
 
 #endif // SRC_WWD_WWDFILE_H

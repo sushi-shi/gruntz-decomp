@@ -66,7 +66,7 @@ public:
         return m_name;
     }
     b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
-    b32 Deactivate();
+    b32 DeactivateCompCon();
     CString GetDefaultPlayerName(i32);
 
     b32 IsHumanControlled() const {

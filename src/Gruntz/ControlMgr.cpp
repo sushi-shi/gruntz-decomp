@@ -19,14 +19,14 @@ i32 CControlMgr::Init(CDirectInputMgr* manager, i32 selection) {
     if (!SelectDevices(manager, static_cast<InputDeviceSel>(selection))) {
         return 0;
     }
-    ConfigureGameplayKeys();
+    SetDefaultKeys();
     Reset();
     Update();
     return 1;
 }
 
 RVA(0x00038340, 0x46)
-void CControlMgr::ConfigureGameplayKeys() {
+void CControlMgr::SetDefaultKeys() {
     if (m_keyboard) {
         m_keyboard->SetKeyBinding(INPUT_BINDING_BUTTON0, VK_SHIFT);
         m_keyboard->SetKeyBinding(INPUT_BINDING_BUTTON1, VK_RETURN);

@@ -354,7 +354,7 @@ i32 CMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00082250, 0x17c)
-i32 CMapMgr::LineIsClear(i32 x0, i32 y0, i32 x1, i32 y1) {
+i32 CGruntzMapMgr::IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1) {
     if (x0 == x1 && y0 == y1) {
         return 1;
     }

@@ -38,7 +38,7 @@ public:
     i32 Draw();
     i32 OnMouseMove(i32 mx, i32 my);
     i32 GetAction(i32 mx, i32 my);
-    void Deactivate();
+    void TurnOff();
     i32 Save(CArchiver* ar);
     i32 Init();
 

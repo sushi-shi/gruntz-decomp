@@ -479,7 +479,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
             if (obj->HasHitRect()) {
                 RECT rc;
                 PlaceObjectRect(rc, obj, obj->m_hitRect);
-                view->WorldToViewport(&rc);
+                view->WorldToLocal(&rc);
                 drawHost->DrawBox(&rc, 0xff);
             }
         }
@@ -493,7 +493,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
             if (obj->HasAttackRect()) {
                 RECT rc;
                 PlaceObjectRect(rc, obj, obj->m_attackRect);
-                view->WorldToViewport(&rc);
+                view->WorldToLocal(&rc);
                 drawHost->DrawBox(&rc, 0xff);
             }
         }
@@ -507,7 +507,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
             if (obj->HasMoveRect()) {
                 RECT rc;
                 PlaceObjectRect(rc, obj, obj->m_moveRect);
-                view->WorldToViewport(&rc);
+                view->WorldToLocal(&rc);
                 drawHost->DrawBox(&rc, 0xff);
             }
         }
@@ -521,7 +521,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
             if (obj->m_screenX != COORD_UNSET) {
                 LONG x = obj->m_screenX;
                 LONG y = obj->m_screenY;
-                view->WorldToViewport(&x, &y);
+                view->WorldToLocal(&x, &y);
                 drawHost->DrawCross(x, y);
             }
         }
@@ -547,7 +547,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
             RECT box;
             SetRect(&box, x - 0x20, y + 8, x + 0x20, y + 0x20);
             RECT rc = box;
-            view->WorldToViewport(&rc);
+            view->WorldToLocal(&rc);
             if (fr->GetShadeBlitter() != NULL) {
                 drawHost->DrawLabel(&rc, "RLE");
             } else if (fr->m_surface != NULL
@@ -584,7 +584,7 @@ void CDynamicMgr::DrawObjectSortKeys() {
         rc.top = box.top;
         rc.right = box.right;
         rc.bottom = box.bottom;
-        view->WorldToViewport(&rc);
+        view->WorldToLocal(&rc);
         drawHost->DrawCount(&rc, obj->GetSortKey());
     }
 }

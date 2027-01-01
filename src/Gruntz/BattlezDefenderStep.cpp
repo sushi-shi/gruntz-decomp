@@ -41,7 +41,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
         CGrunt* target =
             FindNearestEnemyInBox(searchTile, m_defenderSearchRadiusX, m_defenderSearchRadiusY);
         if (target != NULL) {
-            defender->RecycleCoords();
+            defender->DeletePathList();
 
             i32 blockedMask =
                 BATTLEZ_BLOCKED_TERRAIN
@@ -57,7 +57,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                     defender->GetScreenTile().m_y + 5
                 );
                 blockedMask |= BRICKZ_CELL_OCCUPIED;
-                m_mapMgr->Clip(&searchBounds);
+                m_mapMgr->SetClipRect(&searchBounds);
             }
             {
                 Coord targetTile;
@@ -69,7 +69,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                 }
             }
             if (manhattanDistance <= 10) {
-                m_mapMgr->Clip(NULL);
+                m_mapMgr->SetClipRect(NULL);
             }
         }
     } else {
@@ -77,9 +77,9 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
         if (target != NULL) {
             CDynamic* targetSprite = target->GetSpriteObject();
             if (defender->IsPtInToolAA(targetSprite->m_screenX, targetSprite->m_screenY)) {
-                defender->RecycleCoords();
+                defender->DeletePathList();
                 defender->SetArrivalCell(Coord(-1, -1));
-                if (CanIssueAiOrders(defender)) {
+                if (IsGruntIdle(defender)) {
                     HandleUnitContact(defender, target);
                 }
                 defender->SetAiState(AISTATE_SEEK);
@@ -103,9 +103,9 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                     defender->ResetDwell();
                     defender->SetArrivalCell(Coord(-1, -1));
                     defender->SetAiState(AISTATE_SEEK);
-                    defender->RecycleCoords();
+                    defender->DeletePathList();
                 } else {
-                    defender->RecycleCoords();
+                    defender->DeletePathList();
                     i32 blockedMask =
                         BATTLEZ_BLOCKED_TERRAIN
                         | IDX(CELL_FLAG_SWITCH | CELL_FLAG_REVEALED_POWERUP | CELL_FLAG_SPIKES);
@@ -120,7 +120,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                             defender->GetScreenTile().m_y + 5
                         );
                         blockedMask |= BRICKZ_CELL_OCCUPIED;
-                        m_mapMgr->Clip(&searchBounds);
+                        m_mapMgr->SetClipRect(&searchBounds);
                     }
                     {
                         Coord targetTile;
@@ -138,7 +138,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                         }
                     }
                     if (manhattanDistance <= 10) {
-                        m_mapMgr->Clip(NULL);
+                        m_mapMgr->SetClipRect(NULL);
                     }
                 }
                 defender->ResetDwell();
@@ -146,11 +146,11 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
         } else {
             defender->SetArrivalCell(Coord(-1, -1));
             defender->SetAiState(AISTATE_SEEK);
-            defender->RecycleCoords();
+            defender->DeletePathList();
         }
     }
 
-    if (CanIssueAiOrders(defender)) {
+    if (IsGruntIdle(defender)) {
         if (defender->CoordsEmpty()
             && static_cast<u32>(defender->GetDwell())
                    > static_cast<u32>(m_idleAttackWaypointDelay)) {

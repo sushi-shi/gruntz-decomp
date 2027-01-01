@@ -95,7 +95,7 @@ public:
         return m_bounds;
     }
 
-    void Clip(const tagRECT* r);
+    void SetClipRect(CRect* r);
     inline b32 InSearchBounds(i32 x, i32 y) const;
     void ComputeCellFlags(i32 x, i32 y, i32 tileId);
     b32 Init(unsigned long width, unsigned long height, void (*callback)());
@@ -110,7 +110,6 @@ public:
         i32 passableMask
     );
     b32 UpdateDiagonals(CGruntzMgr* unused);
-    b32 LineIsClear(i32 x0, i32 y0, i32 x1, i32 y1);
 
     i32 CellFlagsAt(i32 x, i32 y);
     i32& CellFlagsAtUnchecked(i32 x, i32 y);

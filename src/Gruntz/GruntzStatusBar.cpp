@@ -463,14 +463,14 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                             m_destructWarningClock.Start(
                                 g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
                             );
-                            playState->SetDefeatCountdown(true, 2999);
+                            playState->StartWarning(true, 2999);
                         } else {
                             m_destructWarningState = DESTRUCT_WARNING_INACTIVE;
                             m_destructButtonFrame = DESTRUCT_FRAME_IDLE;
                             if (m_destructButtonImage) {
                                 m_destructButtonImage->SetFrameIndex(IDX(DESTRUCT_FRAME_IDLE));
                             }
-                            playState->SetDefeatCountdown(false, 2999);
+                            playState->StartWarning(false, 2999);
                         }
                     }
                     return true;
@@ -1121,49 +1121,49 @@ b32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
                 return true;
             }
             m_statzTabButton->SetState(itemState, true);
-            m_gruntzTabButton->ClearMatchingState(itemState);
-            m_resourceTabButton->ClearMatchingState(itemState);
-            m_multiTabButton->ClearMatchingState(itemState);
-            m_gameTabButton->ClearMatchingState(itemState);
+            m_gruntzTabButton->UnsetState(itemState);
+            m_resourceTabButton->UnsetState(itemState);
+            m_multiTabButton->UnsetState(itemState);
+            m_gameTabButton->UnsetState(itemState);
             break;
         case SBICMD_TAB_GRUNTZ:
             if (m_layoutLocked) {
                 return true;
             }
-            m_statzTabButton->ClearMatchingState(itemState);
+            m_statzTabButton->UnsetState(itemState);
             m_gruntzTabButton->SetState(itemState, true);
-            m_resourceTabButton->ClearMatchingState(itemState);
-            m_multiTabButton->ClearMatchingState(itemState);
-            m_gameTabButton->ClearMatchingState(itemState);
+            m_resourceTabButton->UnsetState(itemState);
+            m_multiTabButton->UnsetState(itemState);
+            m_gameTabButton->UnsetState(itemState);
             break;
         case SBICMD_TAB_RESOURCE:
             if (m_layoutLocked) {
                 return true;
             }
-            m_statzTabButton->ClearMatchingState(itemState);
-            m_gruntzTabButton->ClearMatchingState(itemState);
+            m_statzTabButton->UnsetState(itemState);
+            m_gruntzTabButton->UnsetState(itemState);
             m_resourceTabButton->SetState(itemState, true);
-            m_multiTabButton->ClearMatchingState(itemState);
-            m_gameTabButton->ClearMatchingState(itemState);
+            m_multiTabButton->UnsetState(itemState);
+            m_gameTabButton->UnsetState(itemState);
             break;
         case SBICMD_TAB_MULTIPLAYER:
             if (m_layoutLocked) {
                 return true;
             }
-            m_statzTabButton->ClearMatchingState(itemState);
-            m_gruntzTabButton->ClearMatchingState(itemState);
-            m_resourceTabButton->ClearMatchingState(itemState);
+            m_statzTabButton->UnsetState(itemState);
+            m_gruntzTabButton->UnsetState(itemState);
+            m_resourceTabButton->UnsetState(itemState);
             m_multiTabButton->SetState(itemState, true);
-            m_gameTabButton->ClearMatchingState(itemState);
+            m_gameTabButton->UnsetState(itemState);
             break;
         case SBICMD_TAB_GAME:
             if (m_layoutLocked) {
                 return true;
             }
-            m_statzTabButton->ClearMatchingState(itemState);
-            m_gruntzTabButton->ClearMatchingState(itemState);
-            m_resourceTabButton->ClearMatchingState(itemState);
-            m_multiTabButton->ClearMatchingState(itemState);
+            m_statzTabButton->UnsetState(itemState);
+            m_gruntzTabButton->UnsetState(itemState);
+            m_resourceTabButton->UnsetState(itemState);
+            m_multiTabButton->UnsetState(itemState);
             m_gameTabButton->SetState(itemState, true);
             break;
         case SBICMD_PAUSE:
@@ -1171,65 +1171,65 @@ b32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
                 return true;
             }
             m_gameResumePauseButton->SetState(itemState, true);
-            m_gameLoadButton->ClearMatchingState(itemState);
-            m_gameSaveButton->ClearMatchingState(itemState);
-            m_gameSettingsButton->ClearMatchingState(itemState);
-            m_gameHelpButton->ClearMatchingState(itemState);
-            m_gameQuitButton->ClearMatchingState(itemState);
+            m_gameLoadButton->UnsetState(itemState);
+            m_gameSaveButton->UnsetState(itemState);
+            m_gameSettingsButton->UnsetState(itemState);
+            m_gameHelpButton->UnsetState(itemState);
+            m_gameQuitButton->UnsetState(itemState);
             break;
         case SBICMD_LOAD_GAME:
             if (m_layoutLocked) {
                 return true;
             }
-            m_gameResumePauseButton->ClearMatchingState(itemState);
+            m_gameResumePauseButton->UnsetState(itemState);
             m_gameLoadButton->SetState(itemState, true);
-            m_gameSaveButton->ClearMatchingState(itemState);
-            m_gameSettingsButton->ClearMatchingState(itemState);
-            m_gameHelpButton->ClearMatchingState(itemState);
-            m_gameQuitButton->ClearMatchingState(itemState);
+            m_gameSaveButton->UnsetState(itemState);
+            m_gameSettingsButton->UnsetState(itemState);
+            m_gameHelpButton->UnsetState(itemState);
+            m_gameQuitButton->UnsetState(itemState);
             break;
         case SBICMD_SAVE_GAME:
             if (m_layoutLocked) {
                 return true;
             }
-            m_gameResumePauseButton->ClearMatchingState(itemState);
-            m_gameLoadButton->ClearMatchingState(itemState);
+            m_gameResumePauseButton->UnsetState(itemState);
+            m_gameLoadButton->UnsetState(itemState);
             m_gameSaveButton->SetState(itemState, true);
-            m_gameSettingsButton->ClearMatchingState(itemState);
-            m_gameHelpButton->ClearMatchingState(itemState);
-            m_gameQuitButton->ClearMatchingState(itemState);
+            m_gameSettingsButton->UnsetState(itemState);
+            m_gameHelpButton->UnsetState(itemState);
+            m_gameQuitButton->UnsetState(itemState);
             break;
         case SBICMD_SETTINGS:
             if (m_layoutLocked) {
                 return true;
             }
-            m_gameResumePauseButton->ClearMatchingState(itemState);
-            m_gameLoadButton->ClearMatchingState(itemState);
-            m_gameSaveButton->ClearMatchingState(itemState);
+            m_gameResumePauseButton->UnsetState(itemState);
+            m_gameLoadButton->UnsetState(itemState);
+            m_gameSaveButton->UnsetState(itemState);
             m_gameSettingsButton->SetState(itemState, true);
-            m_gameHelpButton->ClearMatchingState(itemState);
-            m_gameQuitButton->ClearMatchingState(itemState);
+            m_gameHelpButton->UnsetState(itemState);
+            m_gameQuitButton->UnsetState(itemState);
             break;
         case SBICMD_BOOTY_STATE:
             if (m_layoutLocked) {
                 return true;
             }
-            m_gameResumePauseButton->ClearMatchingState(itemState);
-            m_gameLoadButton->ClearMatchingState(itemState);
-            m_gameSaveButton->ClearMatchingState(itemState);
-            m_gameSettingsButton->ClearMatchingState(itemState);
+            m_gameResumePauseButton->UnsetState(itemState);
+            m_gameLoadButton->UnsetState(itemState);
+            m_gameSaveButton->UnsetState(itemState);
+            m_gameSettingsButton->UnsetState(itemState);
             m_gameHelpButton->SetState(itemState, true);
-            m_gameQuitButton->ClearMatchingState(itemState);
+            m_gameQuitButton->UnsetState(itemState);
             break;
         case SBICMD_QUIT:
             if (m_layoutLocked) {
                 return true;
             }
-            m_gameResumePauseButton->ClearMatchingState(itemState);
-            m_gameLoadButton->ClearMatchingState(itemState);
-            m_gameSaveButton->ClearMatchingState(itemState);
-            m_gameSettingsButton->ClearMatchingState(itemState);
-            m_gameHelpButton->ClearMatchingState(itemState);
+            m_gameResumePauseButton->UnsetState(itemState);
+            m_gameLoadButton->UnsetState(itemState);
+            m_gameSaveButton->UnsetState(itemState);
+            m_gameSettingsButton->UnsetState(itemState);
+            m_gameHelpButton->UnsetState(itemState);
             m_gameQuitButton->SetState(itemState, true);
             break;
         case SBICMD_GAME_TAB:
@@ -1242,20 +1242,20 @@ b32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
             if (m_endPrimaryButton) {
                 m_endPrimaryButton->SetState(itemState, true);
             }
-            m_endSecondaryButton->ClearMatchingState(itemState);
+            m_endSecondaryButton->UnsetState(itemState);
             break;
         case SBICMD_DIALOG_SECONDARY:
             if (m_endPrimaryButton) {
-                m_endPrimaryButton->ClearMatchingState(itemState);
+                m_endPrimaryButton->UnsetState(itemState);
             }
             m_endSecondaryButton->SetState(itemState, true);
             break;
         case SBICMD_DIALOG_YES:
             m_confirmYesButton->SetState(itemState, true);
-            m_confirmNoButton->ClearMatchingState(itemState);
+            m_confirmNoButton->UnsetState(itemState);
             break;
         case SBICMD_DIALOG_NO:
-            m_confirmYesButton->ClearMatchingState(itemState);
+            m_confirmYesButton->UnsetState(itemState);
             m_confirmNoButton->SetState(itemState, true);
             break;
     }
@@ -1266,53 +1266,53 @@ RVA(0x00101420, 0x110)
 b32 CGruntzStatusBar::ClearButtonHighlights(StatusBarTab tab) {
     if (tab == TAB_ALL || tab == TAB_CONTROLS) {
         if (m_statzTabButton) {
-            m_statzTabButton->ClearHighlight();
+            m_statzTabButton->Unhighlight();
         }
         if (m_gruntzTabButton) {
-            m_gruntzTabButton->ClearHighlight();
+            m_gruntzTabButton->Unhighlight();
         }
         if (m_resourceTabButton) {
-            m_resourceTabButton->ClearHighlight();
+            m_resourceTabButton->Unhighlight();
         }
         if (m_multiTabButton) {
-            m_multiTabButton->ClearHighlight();
+            m_multiTabButton->Unhighlight();
         }
         if (m_gameTabButton) {
-            m_gameTabButton->ClearHighlight();
+            m_gameTabButton->Unhighlight();
         }
     }
     if (tab == TAB_GAME || tab == TAB_ALL) {
         if (m_gameResumePauseButton) {
-            m_gameResumePauseButton->ClearHighlight();
+            m_gameResumePauseButton->Unhighlight();
         }
         if (m_gameLoadButton) {
-            m_gameLoadButton->ClearHighlight();
+            m_gameLoadButton->Unhighlight();
         }
         if (m_gameSaveButton) {
-            m_gameSaveButton->ClearHighlight();
+            m_gameSaveButton->Unhighlight();
         }
         if (m_gameSettingsButton) {
-            m_gameSettingsButton->ClearHighlight();
+            m_gameSettingsButton->Unhighlight();
         }
         if (m_gameHelpButton) {
-            m_gameHelpButton->ClearHighlight();
+            m_gameHelpButton->Unhighlight();
         }
         if (m_gameQuitButton) {
-            m_gameQuitButton->ClearHighlight();
+            m_gameQuitButton->Unhighlight();
         }
     }
     if (tab == TAB_DIALOG || tab == TAB_ALL) {
         if (m_endPrimaryButton) {
-            m_endPrimaryButton->ClearHighlight();
+            m_endPrimaryButton->Unhighlight();
         }
         if (m_endSecondaryButton) {
-            m_endSecondaryButton->ClearHighlight();
+            m_endSecondaryButton->Unhighlight();
         }
         if (m_confirmYesButton) {
-            m_confirmYesButton->ClearHighlight();
+            m_confirmYesButton->Unhighlight();
         }
         if (m_confirmNoButton) {
-            m_confirmNoButton->ClearHighlight();
+            m_confirmNoButton->Unhighlight();
         }
     }
     return true;
@@ -1534,7 +1534,7 @@ void CGruntzStatusBar::Pause(b32 show) {
         SetMenuItemState(SBICMD_TAB_GAME, MENUITEM_SELECTED);
     }
     if (m_gameResumePauseButton) {
-        m_gameResumePauseButton->ResolveFrame(
+        m_gameResumePauseButton->SetImage(
             "GAME_STATUSBAR_TABZ_GAMETAB_RESUME",
             IDX(MENUITEM_NORMAL)
         );
@@ -1547,7 +1547,7 @@ void CGruntzStatusBar::Pause(b32 show) {
 RVA(0x00102200, 0x37)
 void CGruntzStatusBar::UnPause() {
     if (m_gameResumePauseButton) {
-        m_gameResumePauseButton->ResolveFrame(
+        m_gameResumePauseButton->SetImage(
             "GAME_STATUSBAR_TABZ_GAMETAB_PAUSE",
             IDX(MENUITEM_NORMAL)
         );
@@ -2097,9 +2097,9 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 m_statzTabArrows[i] = sampleArrow;
                 AddTabItem(TAB_STATZ, sampleArrow);
                 if (m_sideTabModes[i] != STATUS_SAMPLE_NONE) {
-                    sampleArrow->SetSampledDirection(m_position, false);
+                    sampleArrow->SetOut(m_position, false);
                 } else {
-                    sampleArrow->SetUnsampledDirection(m_position, false);
+                    sampleArrow->SetIn(m_position, false);
                 }
                 gruntBar = new CSBI_StatzTabGruntBar;
                 if (!gruntBar->Init(
@@ -2272,7 +2272,7 @@ b32 CGruntzStatusBar::AddSideTab(i32 unitIndex, i32 sampleMode) {
         sideTab->m_sampleMode = static_cast<StatusSampleMode>(sampleMode);
         sideTab->SetEnabled(true);
         if (m_activeTab == TAB_STATZ) {
-            m_statzTabArrows[unitIndex]->SetSampledDirection(m_position, true);
+            m_statzTabArrows[unitIndex]->SetOut(m_position, true);
             g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_STATZTABTOGGLE");
         }
     }
@@ -2287,7 +2287,7 @@ b32 CGruntzStatusBar::HideSideTab(i32 unitIndex) {
         sideTab->m_sampleMode = STATUS_SAMPLE_NONE;
         sideTab->SetEnabled(false);
         if (m_activeTab == TAB_STATZ) {
-            m_statzTabArrows[unitIndex]->SetUnsampledDirection(m_position, true);
+            m_statzTabArrows[unitIndex]->SetIn(m_position, true);
             g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_STATZTABTOGGLE");
         }
     }
@@ -2385,7 +2385,7 @@ void CGruntzStatusBar::UpdateWell() {
     if (m_gruntWellLevel == GRUNT_WELL_FULL) {
         if (StartNextOven()) {
             changed = true;
-            SetWellLevel(GRUNT_WELL_EMPTY);
+            ForceWellGooLevel(GRUNT_WELL_EMPTY);
         }
     }
     if (changed) {
@@ -2470,7 +2470,7 @@ void CGruntzStatusBar::SetWellGooLevel(i32 value) {
 }
 
 RVA(0x001057d0, 0x13)
-void CGruntzStatusBar::SetWellLevel(i32 value) {
+void CGruntzStatusBar::ForceWellGooLevel(i32 value) {
     m_gruntWellTargetLevel = value;
     m_gruntWellLevel = value;
 }
@@ -2482,7 +2482,7 @@ b32 CGruntzStatusBar::SelectUnitAndCenterCamera(i32 unitIndex, b32 trackUnit) {
         CGrunt* grunt = g_gameReg->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
         if (grunt != NULL) {
             (static_cast<CPlay*>(g_gameReg->GetCurrentState()))
-                ->SetCameraPosition(
+                ->SetViewCenter(
                     grunt->GetSpriteObject()->m_screenX,
                     grunt->GetSpriteObject()->m_screenY
                 );
@@ -4281,6 +4281,6 @@ void CGruntzStatusBar::StartDestructWarning(i32 countdownMs) {
     m_destructWarningState = DESTRUCT_WARNING_FORWARD;
     m_destructButtonFrame = DESTRUCT_FRAME_WARNING_FIRST;
     m_destructWarningClock.Start(g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50));
-    play->SetDefeatCountdown(true, countdownMs);
+    play->StartWarning(true, countdownMs);
     LockDestructButton(false);
 }

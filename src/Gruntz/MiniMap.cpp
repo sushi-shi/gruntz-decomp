@@ -229,7 +229,7 @@ b32 CMiniMap::Draw(CVirtPage* target, RECT* bounds) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000a3a20, 0xe2)
-void CMiniMap::DrawBorderRaw(RECT* rect, char* pixels, u16 color) {
+void CMiniMap::DrawRect(RECT* rect, unsigned char* pixels, u16 color) {
     i32 width = rect->right - rect->left + 1;
 
     u16* topPixels = Pix16(pixels + m_surface->PixelOffset(rect->left, rect->top));
@@ -993,7 +993,7 @@ b32 CMiniMap::OnLButtonDown(u16, i32 cursorX, i32 cursorY) {
 
     CPlay* play = static_cast<CPlay*>(m_gameMgr->GetCurrentState());
     if (play != NULL) {
-        play->SetCameraPosition(
+        play->SetViewCenter(
             cell.m_x * TILE_SIZE_PX + TILE_HALF_PX,
             cell.m_y * TILE_SIZE_PX + TILE_HALF_PX
         );
@@ -1046,7 +1046,7 @@ b32 CMiniMap::OnMouseMove(u16, i32 cursorX, i32 cursorY) {
     }
     CPlay* play = static_cast<CPlay*>(m_gameMgr->GetCurrentState());
     if (play != NULL) {
-        play->SetCameraPosition(
+        play->SetViewCenter(
             cell.m_x * TILE_SIZE_PX + TILE_HALF_PX,
             cell.m_y * TILE_SIZE_PX + TILE_HALF_PX
         );

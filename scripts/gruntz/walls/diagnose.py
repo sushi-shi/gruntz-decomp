@@ -91,7 +91,7 @@ def _jump_table_bytes(rel: dict, own: str) -> set[int]:
     a call: the table is DATA embedded in .text, and objdump decodes it as
     instructions - some entry bytes decode as `call`, which used to inflate
     the call count and read as a false INLINE/CALL-SET wall on switch-heavy
-    functions (CGrunt::StepToyMovement reported 24 vs 22 calls; both are 22)."""
+    functions (CGrunt::SetRandomDestination reported 24 vs 22 calls; both are 22)."""
     covered: set[int] = set()
     for off, (tgt, _addend) in rel.items():
         if tgt == own:

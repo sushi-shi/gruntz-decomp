@@ -110,7 +110,7 @@ public:
     }
 
     RVA(0x0008c6b0, 0x3)
-    virtual b32 UnusedStateAction() {
+    virtual b32 UpdateMenu() {
         return false;
     }
 

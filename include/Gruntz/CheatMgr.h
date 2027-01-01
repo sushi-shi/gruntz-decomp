@@ -44,7 +44,7 @@ public:
     }
 
     void SetDefaultCheats();
-    void LoadCheatConfig();
+    void AddButeCheatz();
     b32 TryCheat(CString code);
     RVA(0x00085e60, 0x4a)
     ~CCheatMgr() {

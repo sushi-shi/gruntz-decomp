@@ -52,7 +52,7 @@ b32 CSBI_MenuItem::Init(
     m_redrawFrames = 0;
     m_state = MENUITEM_NORMAL;
     SetEnabled(true);
-    if (!ResolveFrame(key, frameIndex)) {
+    if (!SetImage(key, frameIndex)) {
         return false;
     }
     return true;
@@ -69,7 +69,7 @@ b32 CSBI_MenuItem::Update(unsigned long) {
 }
 
 RVA(0x000e81e0, 0x8b)
-b32 CSBI_MenuItem::ResolveFrame(const char* key, i32 frameIndex) {
+b32 CSBI_MenuItem::SetImage(const char* key, i32 frameIndex) {
     if (key == NULL) {
         return false;
     }
@@ -129,7 +129,7 @@ b32 CSBI_MenuItem::SetState(SbiMenuItemState state, b32 playHighlightSound) {
 }
 
 RVA(0x000e8480, 0x4a)
-b32 CSBI_MenuItem::ClearMatchingState(SbiMenuItemState stateToClear) {
+b32 CSBI_MenuItem::UnsetState(GZ_ENUM_PARAM(SbiMenuItemState, i32) stateToClear) {
     if (stateToClear == MENUITEM_NORMAL || m_stateFrames == NULL) {
         return false;
     }
@@ -143,7 +143,7 @@ b32 CSBI_MenuItem::ClearMatchingState(SbiMenuItemState stateToClear) {
 }
 
 RVA(0x000e84f0, 0x16)
-b32 CSBI_MenuItem::ClearHighlight() {
+b32 CSBI_MenuItem::Unhighlight() {
     if (m_state != MENUITEM_HIGHLIGHT) {
         return true;
     }

@@ -72,7 +72,7 @@ inline void CGrunt::RepathToward(CGrunt* target) {
         (grunt)->SetAiState(AISTATE_SEEK);                                                         \
         (grunt)->SetBattlezTask(BZTASK_ADVANCE);                                                   \
         (grunt)->SetDefenderPosition(Coord(-1, -1));                                               \
-        (grunt)->RecycleCoords();                                                                  \
+        (grunt)->DeletePathList();                                                                 \
     } while (0)
 
 #define BACK_OFF_FROM_ARRIVAL_CELL()                                                               \

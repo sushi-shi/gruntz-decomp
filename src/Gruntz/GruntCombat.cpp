@@ -216,15 +216,15 @@ b32 CGrunt::HandleCombatContact(
 // The map of the knock-back test has ecx and its blocked mask ebp in retail; the
 // row of the new tile waits on the stack there.
 RVA(0x000597a0, 0x13c0)
-b32 CGrunt::ApplyCombatHitEffects(
-    PickupType attackKind,
+b32 CGrunt::OnStruck(
+    GZ_ENUM_PARAM(PickupType, i32) attackKind,
     i32 struckPose,
     i32 srcPlayerIndex,
     i32 srcUnitIndex,
     i32 srcPxX,
     i32 srcPxY,
     b32 fromProjectile,
-    PickupType attackerPowerupType
+    GZ_ENUM_PARAM(PickupType, i32) attackerPowerupType
 ) {
     if (GetPowerupType() == GRUNT_INVULNERABLE && GetActivePickupType() != PICKUP_BOMB) {
         return true;
@@ -616,7 +616,7 @@ b32 CGrunt::ApplyCombatHitEffects(
     m_movePosY = static_cast<double>(m_object->m_screenY);
 
     if (!CoordsEmpty()) {
-        RecycleCoords();
+        DeletePathList();
     }
     m_betweenTiles = false;
 

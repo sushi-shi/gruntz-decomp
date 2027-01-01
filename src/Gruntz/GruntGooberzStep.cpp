@@ -66,7 +66,7 @@ b32 CGrunt::UpdateGooberz() {
     }
     m_defenderPx = m_tilePx;
     CMapMgr* grid = g_gameReg->GetMapMgr();
-    grid->Clip(NULL);
+    grid->SetClipRect(NULL);
 
     i32 tileX = GetScreenTile().m_x;
     i32 tileY = GetScreenTile().m_y;
@@ -98,11 +98,11 @@ b32 CGrunt::UpdateGooberz() {
         if (m_attackWindupActive == false && m_stamina >= STAMINA_FULL) {
             if (atTarget) {
                 ATTACK_GRUNT(enemy);
-                RecycleCoords();
+                DeletePathList();
                 return true;
             }
         } else if (atTarget) {
-            RecycleCoords();
+            DeletePathList();
             return true;
         }
     } else {
@@ -144,7 +144,7 @@ b32 CGrunt::UpdateGooberz() {
         if (!search.IntersectRect(&area, &map)) {
             search = area;
         }
-        grid->Clip(&search);
+        grid->SetClipRect(&search);
 
         i32 best = INT_MAX;
         Coord bestTile(0, 0);
@@ -162,7 +162,7 @@ b32 CGrunt::UpdateGooberz() {
                         TileCenterPixel(puddleX),
                         TileCenterPixel(puddleY)
                     );
-                    grid->Clip(NULL);
+                    grid->SetClipRect(NULL);
                     return true;
                 }
                 Coord tile(m_object->m_screenX, m_object->m_screenY);
@@ -188,7 +188,7 @@ b32 CGrunt::UpdateGooberz() {
                 MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetBlockedMask(), 1, 0);
             }
         }
-        grid->Clip(NULL);
+        grid->SetClipRect(NULL);
     } else {
         Coord* step = GetHeadCoord();
         if (!IsPuddleAt(step->m_x, step->m_y)) {

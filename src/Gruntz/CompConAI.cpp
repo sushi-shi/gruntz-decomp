@@ -595,17 +595,17 @@ b32 CCompConAI::UpdateAllGruntz() {
                 Coord current;
                 unit->GetScreenTile(&current);
                 if (current == next) {
-                    unit->RecycleCoords();
+                    unit->DeletePathList();
                     return true;
                 }
             }
             if (unit->GetEquippedToolType() == PICKUP_BRICK
                 && unit->GetBattlezTask() == BZTASK_DEFEND) {
                 unit->SetBattlezTask(BZTASK_CARRY_BRICK);
-                unit->RecycleCoords();
+                unit->DeletePathList();
             }
 
-            if (CanIssueAiOrders(unit)) {
+            if (IsGruntIdle(unit)) {
                 if (unit->GetEquippedToolType() == PICKUP_BRICK && unit->GetAiType() == AI_DEFENDER
                     && unit->GetAiState() == AISTATE_BATTLEZ_ROUTE_TARGET) {
                     unit->BeginPickupAnimation(PICKUP_NONE, 1, 0, 0, 1);
@@ -617,7 +617,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 if (!(flags & IDX(CELL_FLAG_SWITCH))) {
                     unit->SetBattlezTask(BZTASK_ADVANCE);
                     unit->SetArrivalCell(Coord(-1, -1));
-                    unit->RecycleCoords();
+                    unit->DeletePathList();
                     unit->SetRoutePassableMask(0);
                     unit->SetAiState(AISTATE_SEEK);
                 }
@@ -626,7 +626,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 && unit->GetBattlezTask() == BZTASK_CARRY_SPY) {
                 unit->SetBattlezTask(BZTASK_ADVANCE);
                 unit->SetArrivalCell(Coord(-1, -1));
-                unit->RecycleCoords();
+                unit->DeletePathList();
                 unit->SetRoutePassableMask(0);
                 unit->SetAiState(AISTATE_SEEK);
             }
@@ -634,7 +634,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             if (unit->GetEquippedToolType() == PICKUP_GOOBER) {
                 BattlezTask battleTask = unit->GetBattlezTask();
                 if (battleTask != BZTASK_CARRY_GOOBER && battleTask != BZTASK_ASSIGNED_TARGET) {
-                    unit->RecycleCoords();
+                    unit->DeletePathList();
                     unit->SetArrivalCell(Coord(-1, -1));
                     unit->SetBattlezTask(BZTASK_CARRY_GOOBER);
                 }
@@ -644,7 +644,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 && unit->GetBattlezTask() == BZTASK_CARRY_GOOBER) {
                 unit->SetBattlezTask(BZTASK_ADVANCE);
                 unit->SetArrivalCell(Coord(-1, -1));
-                unit->RecycleCoords();
+                unit->DeletePathList();
                 unit->SetRoutePassableMask(0);
                 unit->SetAiState(AISTATE_SEEK);
             }
@@ -673,7 +673,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                     unit->GetScreenTile().m_x + 2,
                     unit->GetScreenTile().m_y + 2
                 );
-                m_mapMgr->Clip(&box);
+                m_mapMgr->SetClipRect(&box);
                 for (i32 row = scan.top; row < scan.bottom; row++) {
                     for (i32 col = scan.left; col < scan.right; col++) {
                         if (static_cast<u32>(col) >= m_mapMgr->GetWidth()
@@ -697,7 +697,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0
                                    ) != 0) {
                                 DelayOrdersAfterEscape(unit);
-                                m_mapMgr->Clip(NULL);
+                                m_mapMgr->SetClipRect(NULL);
                                 return true;
                             }
                             Coord bottom(probeX, unit->GetScreenTile().m_y + 2);
@@ -711,7 +711,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0
                                    ) != 0) {
                                 DelayOrdersAfterEscape(unit);
-                                m_mapMgr->Clip(NULL);
+                                m_mapMgr->SetClipRect(NULL);
                                 return true;
                             }
                         }
@@ -729,7 +729,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0
                                    ) != 0) {
                                 DelayOrdersAfterEscape(unit);
-                                m_mapMgr->Clip(NULL);
+                                m_mapMgr->SetClipRect(NULL);
                                 return true;
                             }
                             // The right-side bounds check still passes the left column to MoveToTile.
@@ -744,16 +744,16 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0
                                    ) != 0) {
                                 DelayOrdersAfterEscape(unit);
-                                m_mapMgr->Clip(NULL);
+                                m_mapMgr->SetClipRect(NULL);
                                 return true;
                             }
                         }
-                        m_mapMgr->Clip(NULL);
+                        m_mapMgr->SetClipRect(NULL);
                         return true;
                     }
                 }
             }
-            m_mapMgr->Clip(NULL);
+            m_mapMgr->SetClipRect(NULL);
 
             b32 special = true;
             if (!IsGruntAtSavedScreenPos(unit)) {
@@ -784,7 +784,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 }
             }
 
-            if (CanIssueAiOrders(unit)) {
+            if (IsGruntIdle(unit)) {
                 for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
                     if (player != m_playerIndex) {
                         for (i32 j = 0; j < TM_UNITS_PER_PLAYER; ++j) {
@@ -818,7 +818,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 routed = true;
             }
         }
-        if (!CanIssueAiOrders(unit)
+        if (!IsGruntIdle(unit)
             || static_cast<u32>(m_roundRobinTick) % TM_UNITS_PER_PLAYER != static_cast<u32>(i)) {
             continue;
         }
@@ -869,10 +869,10 @@ b32 CCompConAI::UpdateAllGruntz() {
             ResolveArrival(unit);
         }
 
-        if (!CanIssueAiOrders(unit)) {
+        if (!IsGruntIdle(unit)) {
             continue;
         }
-        m_mapMgr->Clip(NULL);
+        m_mapMgr->SetClipRect(NULL);
         b32 hasWingz = false;
         if (EQUIPPED_TOOL_TERNARY_GT(unit) == PICKUP_WINGZ) {
             hasWingz = true;
@@ -892,7 +892,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                     AdvanceToEnemyBase(unit);
                     break;
                 case BZTASK_CARRY_GOOBER:
-                    RouteToNearestGooPuddle(unit);
+                    UpdateGooberGrunt(unit);
                     break;
                 case BZTASK_CHECK_QUEUED_SPAWN:
                     UpdateGauntletzGrunt(unit);
@@ -916,7 +916,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             i32 dy = abs(next.m_y - current.m_y);
             i32 dx = abs(next.m_x - current.m_x);
             if (dx >= 2 || dy >= 2) {
-                unit->RecycleCoords();
+                unit->DeletePathList();
                 continue;
             }
 
@@ -1007,13 +1007,13 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
     i32 dx = abs(step.m_x - unit->GetScreenTile().m_x);
     i32 dy = abs(step.m_y - unit->GetScreenTile().m_y);
     if (dx >= 2 || dy >= 2) {
-        unit->RecycleCoords();
+        unit->DeletePathList();
         return false;
     }
 
     i32 tile0 = m_mapMgr->CellFlagsAt(step.m_x, step.m_y);
     if (static_cast<u8>(tile0) == IDX(CELL_FLAG_SOLID)) {
-        unit->RecycleCoords();
+        unit->DeletePathList();
         return false;
     }
 
@@ -1038,7 +1038,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
         );
         if (rec->GetType() == TRIGID_HOLD_SWITCH) {
             unit->SetAiState(AISTATE_SEEK);
-            unit->RecycleCoords();
+            unit->DeletePathList();
             unit->SetBattlezTask(BZTASK_SEEK_SWITCH);
             unit->ResetDwell();
             return false;
@@ -1078,7 +1078,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             pathHead.m_y * TILE_SIZE_PX + TILE_HALF_PX
         );
         unit->SetAiState(AISTATE_SEEK);
-        unit->RecycleCoords();
+        unit->DeletePathList();
         return false;
     }
     if ((pathHeadFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && PathCrossesSwitch(unit) == false
@@ -1125,16 +1125,16 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             }
             if ((pathHeadFlags & IDX(CELL_FLAG_WATER)) && unit->GetAiState() != AISTATE_RETURN) {
                 if (GetRandom(4)) {
-                    QueueForTool(unit, PICKUP_TOOB);
+                    SetMode(unit, PICKUP_TOOB);
                 } else {
-                    QueueForTool(unit, PICKUP_WINGZ);
+                    SetMode(unit, PICKUP_WINGZ);
                 }
             }
             if (pathHeadFlags & IDX(CELL_FLAG_DEATH)) {
                 if (unit->GetAiState() == AISTATE_RETURN) {
                     return false;
                 }
-                QueueForTool(unit, PICKUP_WINGZ);
+                SetMode(unit, PICKUP_WINGZ);
                 return false;
             }
             return false;
@@ -1147,7 +1147,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
         if (unit->GetAiState() == AISTATE_RETURN) {
             return false;
         }
-        QueueForTool(unit, PICKUP_GAUNTLETZ);
+        SetMode(unit, PICKUP_GAUNTLETZ);
         return false;
     }
     if (pathHeadFlags & IDX(CELL_FLAG_REVEALED_POWERUP)) {
@@ -1158,7 +1158,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             if (unit->GetAiState() == AISTATE_RETURN) {
                 return false;
             }
-            QueueForTool(unit, PICKUP_SHOVEL);
+            SetMode(unit, PICKUP_SHOVEL);
             return false;
         }
     }
@@ -1188,7 +1188,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
                         ox * TILE_SIZE_PX + TILE_HALF_PX,
                         oy * TILE_SIZE_PX + TILE_HALF_PX
                     );
-                    unit->RecycleCoords();
+                    unit->DeletePathList();
                     m_spawnTimer += m_gruntCreationTime >> 2;
                     return true;
                 }
@@ -1209,7 +1209,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
     Coord center = unit->GetScreenTile();
     {
         CRect box(center.m_x - 6, center.m_y - 6, center.m_x + 6, center.m_y + 6);
-        m_mapMgr->Clip(&box);
+        m_mapMgr->SetClipRect(&box);
     }
     Coord tail = *unit->GetTailCoord();
     u32 iter = 0;
@@ -1259,7 +1259,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
             list.AddTail(g_coordPool.PopCopy(*static_cast<Coord*>(coordList->GetNext(node))));
         }
 
-        unit->RecycleCoords();
+        unit->DeletePathList();
 
         POSITION qp = list.GetHeadPosition();
         while (qp != NULL) {
@@ -1269,7 +1269,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
             }
         }
 
-        m_mapMgr->Clip(NULL);
+        m_mapMgr->SetClipRect(NULL);
         Coord destination = *unit->GetTailCoord();
         unit->SetDestinationPx(
             (destination.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -1279,7 +1279,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
         return true;
     }
 
-    m_mapMgr->Clip(NULL);
+    m_mapMgr->SetClipRect(NULL);
     return false;
 }
 
@@ -1421,7 +1421,7 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
         actor->GetScreenTile().m_x + 5,
         actor->GetScreenTile().m_y + 5
     );
-    m_mapMgr->Clip(&box);
+    m_mapMgr->SetClipRect(&box);
     RouteUnitTo(
         actor,
         goalX,
@@ -1430,7 +1430,7 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
         0,
         0
     );
-    m_mapMgr->Clip(NULL);
+    m_mapMgr->SetClipRect(NULL);
     return true;
 }
 
@@ -1661,7 +1661,7 @@ b32 CCompConAI::AcceptAlways(CGrunt*) {
 }
 
 RVA(0x0002c0a0, 0x78)
-b32 CCompConAI::QueueForTool(CGrunt* unit, PickupType tool) {
+b32 CCompConAI::SetMode(CGrunt* unit, PickupType tool) {
     if (unit->GetAiState() == AISTATE_RETURN) {
         return true;
     }
@@ -1695,7 +1695,7 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
         unit->GetScreenTile().m_x + 4,
         unit->GetScreenTile().m_y + 4
     );
-    m_mapMgr->Clip(&box);
+    m_mapMgr->SetClipRect(&box);
 
     CDynamicMgr* coll = m_game->World()->GetDynamicMgr();
     CSprite* g = coll->GetFirstSprite();
@@ -1762,7 +1762,7 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
                             0
                         )
                         != false) {
-                        m_mapMgr->Clip(NULL);
+                        m_mapMgr->SetClipRect(NULL);
                         return true;
                     }
                 } else {
@@ -1777,7 +1777,7 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
                                 0
                             )
                             != false) {
-                            m_mapMgr->Clip(NULL);
+                            m_mapMgr->SetClipRect(NULL);
                             return true;
                         }
                     }
@@ -1787,7 +1787,7 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
 
         g = m_game->World()->GetDynamicMgr()->GetNextSprite();
     }
-    m_mapMgr->Clip(NULL);
+    m_mapMgr->SetClipRect(NULL);
     return false;
 }
 
@@ -1837,7 +1837,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                 g->GetScreenTile().m_x + 2,
                 g->GetScreenTile().m_y + 2
             );
-            m_mapMgr->Clip(&scan);
+            m_mapMgr->SetClipRect(&scan);
 
             // Byte-evidenced: one rectangle, copied member by member.
             static_cast<RECT&>(scan) = m_mapMgr->GetSearchBounds();
@@ -1872,7 +1872,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                                 && !path.IsEmpty()) {
                                 RECYCLE_HEAD_COORD(path)
                                 if (!path.IsEmpty()) {
-                                    g->RecycleCoords();
+                                    g->DeletePathList();
                                     POSITION step = path.GetHeadPosition();
                                     while (step != NULL) {
                                         g->AddTailCoord(static_cast<Coord*>(path.GetNext(step)));
@@ -1884,7 +1884,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                                         nt.m_x,
                                         nt.m_y
                                     )
-                                    m_mapMgr->Clip(NULL);
+                                    m_mapMgr->SetClipRect(NULL);
                                     return true;
                                 }
                             }
@@ -1894,7 +1894,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
             }
         }
 
-        m_mapMgr->Clip(NULL);
+        m_mapMgr->SetClipRect(NULL);
     }
 
     if ((dest.m_flags & IDX(CELL_FLAG_SWITCH)) && g->GetBattlezTask() != BZTASK_SEEK_SWITCH) {
@@ -1905,7 +1905,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         CTileTriggerSwitchLogic* r = m_tileTriggers->FindSwitchLogic(key, TRIGID_ANY);
         if (r->GetType() == TRIGID_HOLD_SWITCH) {
             g->SetAiState(AISTATE_SEEK);
-            g->RecycleCoords();
+            g->DeletePathList();
             g->SetBattlezTask(BZTASK_SEEK_SWITCH);
             g->ResetDwell();
             return false;
@@ -1915,7 +1915,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     if ((maskFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && type == PICKUP_BRICK
         && g->GetBattlezTask() == BZTASK_CARRY_BRICK) {
         UseToolAt(g, first);
-        g->RecycleCoords();
+        g->DeletePathList();
         return false;
     }
 
@@ -1923,10 +1923,10 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         && g->GetBattlezTask() == BZTASK_CARRY_BRICK) {
         if (m_mapMgr->CellTypeAt(first.m_x, first.m_y) != TILEKIND_GAUNTLET_BRICK_C) {
             UseToolAt(g, first);
-            g->RecycleCoords();
+            g->DeletePathList();
             return false;
         }
-        g->RecycleCoords();
+        g->DeletePathList();
         return false;
     }
 
@@ -1938,7 +1938,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         if (RouteToLinkedSwitch(g, first) != false) {
             return true;
         }
-        QueueForTool(g, PICKUP_TOOB);
+        SetMode(g, PICKUP_TOOB);
     }
 
     if (maskFlags & IDX(CELL_FLAG_BREAKABLE)) {
@@ -1978,7 +1978,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
             CBrickzLogic* r = m_tileTriggers->FindBrickStackAt(first.m_x, first.m_y);
             if (r != NULL) {
                 if (r->IsRevealedToPlayer(m_playerIndex) != 0) {
-                    g->RecycleCoords();
+                    g->DeletePathList();
                     ResolveTileClaim(g, first, true);
                     return true;
                 }
@@ -1991,7 +1991,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     if (maskFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) {
         PickupType t = g->GetEquippedToolType();
         if (t == PICKUP_SPY) {
-            g->RecycleCoords();
+            g->DeletePathList();
             ResolveTileClaim(g, first, true);
             return true;
         }
@@ -2034,7 +2034,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         if (flag == false) {
             return true;
         }
-        QueueForTool(g, PICKUP_GAUNTLETZ);
+        SetMode(g, PICKUP_GAUNTLETZ);
         return false;
     }
 
@@ -2045,7 +2045,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                 UseToolAt(g, first);
                 return false;
             }
-            QueueForTool(g, PICKUP_SHOVEL);
+            SetMode(g, PICKUP_SHOVEL);
             return false;
         }
     }
@@ -2241,7 +2241,7 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied
         unit->GetScreenTile().m_x + 8,
         bottom + 8
     );
-    m_mapMgr->Clip(&box);
+    m_mapMgr->SetClipRect(&box);
     // Byte-evidenced: the tile goes over whole, without a copy of its halves.
     ClaimTilesAround(unit, reinterpret_cast<POINT&>(cell), requireUnoccupied);
     b32 searching = g_battlezClaimSearchActive;
@@ -2279,12 +2279,12 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied
         }
     }
 
-    m_mapMgr->Clip(NULL);
+    m_mapMgr->SetClipRect(NULL);
     return true;
 }
 
 static inline void FinishRoute(CMapMgr* map, CGrunt* unit) {
-    map->Clip(NULL);
+    map->SetClipRect(NULL);
     unit->ResetDwell();
 }
 
@@ -2335,7 +2335,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
     }
     if (best != NULL) {
         if (static_cast<u32>(unit->GetDwell()) > 100) {
-            m_mapMgr->Clip(&box);
+            m_mapMgr->SetClipRect(&box);
 
             i32 flags = 0;
             if (EQUIPPED_TOOL_TERNARY_LE(unit) == PICKUP_TOOB) {
@@ -2416,7 +2416,7 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, Coord tile)
         if (found) {
             if (IsCoordOccupied(unit, target.m_x, target.m_y)) {
 
-                unit->RecycleCoords();
+                unit->DeletePathList();
                 unit->SetAiState(AISTATE_SEEK);
                 return true;
             }
@@ -2446,7 +2446,7 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, Coord tile)
     i32 r = GetRandom(TM_UNITS_PER_PLAYER - 1);
     for (i32 scanned = 0; scanned < TM_UNITS_PER_PLAYER; scanned++) {
         CGrunt* cand = m_gruntMgr->UnitAt(m_playerIndex, r);
-        if (CanIssueAiOrders(cand) && cand != unit && cand->GetAiState() != AISTATE_RETURN
+        if (IsGruntIdle(cand) && cand != unit && cand->GetAiState() != AISTATE_RETURN
             && cand->GetAiState() != AISTATE_RETREAT) {
             i32 dx = abs(ScreenTile(cand).m_x - ScreenTile(unit).m_x);
             i32 dy = abs(ScreenTile(cand).m_y - ScreenTile(unit).m_y);
@@ -2476,8 +2476,8 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, Coord tile)
                     if (!list.IsEmpty()) {
                         RECYCLE_HEAD_COORD(list)
                         if (!list.IsEmpty()) {
-                            unit->RecycleCoords();
-                            cand->RecycleCoords();
+                            unit->DeletePathList();
+                            cand->DeletePathList();
                             POSITION step = list.GetHeadPosition();
                             while (step != NULL) {
                                 cand->AddTailCoord(static_cast<Coord*>(list.GetNext(step)));
@@ -2615,7 +2615,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
                 }
                 u->BeginPickupAnimation(PICKUP_BRICK, 1, 0, 0, 1);
                 u->SetBattlezTask(BZTASK_CARRY_BRICK);
-                u->RecycleCoords();
+                u->DeletePathList();
             }
             return true;
         }
@@ -2626,10 +2626,10 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
         }
         if (mode != PICKUP_TOOB) {
             if (mode == PICKUP_WINGZ) {
-                unit->RecycleCoords();
+                unit->DeletePathList();
             }
         } else {
-            unit->RecycleCoords();
+            unit->DeletePathList();
         }
     }
 
@@ -2681,7 +2681,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
 }
 
 static inline void AdoptBattlezRoute(CGrunt* unit, CPtrList& path) {
-    unit->RecycleCoords();
+    unit->DeletePathList();
     POSITION pos = path.GetHeadPosition();
     while (pos != NULL) {
         Coord* step = static_cast<Coord*>(path.GetNext(pos));
@@ -2917,7 +2917,7 @@ b32 CCompConAI::AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32, i32) 
 }
 
 RVA(0x00030990, 0x11b)
-b32 CCompConAI::TryResurrectGruntAt(i32 tileX, i32 tileY) {
+b32 CCompConAI::ResurrectGrunt(i32 tileX, i32 tileY) {
     i32 occupied = 0;
     CGrunt** units = m_gruntMgr->PlayerUnits(m_playerIndex);
     for (i32 unitsRemaining = TM_UNITS_PER_PLAYER; unitsRemaining != 0; unitsRemaining--) {
@@ -3056,7 +3056,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, Coord tile) {
             RECYCLE_HEAD_COORD(list)
             if (!list.IsEmpty()) {
 
-                unit->RecycleCoords();
+                unit->DeletePathList();
 
                 unit->AppendCoords(list);
                 Coord destination = *unit->GetTailCoord();

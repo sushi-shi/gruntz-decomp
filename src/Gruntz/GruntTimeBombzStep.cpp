@@ -114,7 +114,7 @@ b32 CGrunt::UpdateTimeBombz() {
                     m_arrivalCell.m_x + 5,
                     m_arrivalCell.m_y + 5
                 );
-                g_gameReg->GetMapMgr()->Clip(&box);
+                g_gameReg->GetMapMgr()->SetClipRect(&box);
 
                 CDWordArray ring;
                 ring.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y - 2));
@@ -146,14 +146,14 @@ b32 CGrunt::UpdateTimeBombz() {
                             if (MoveToTile(col, row, 0, GetBlockedMask(), 1, 0)) {
                                 m_aiState = AISTATE_COOLDOWN;
                                 ResetDwell();
-                                g_gameReg->GetMapMgr()->Clip(NULL);
+                                g_gameReg->GetMapMgr()->SetClipRect(NULL);
                                 return true;
                             }
                         }
                     }
                     ring.RemoveAt(choice, 1);
                 }
-                g_gameReg->GetMapMgr()->Clip(NULL);
+                g_gameReg->GetMapMgr()->SetClipRect(NULL);
                 m_aiState = AISTATE_SEEK;
             }
             break;
@@ -173,7 +173,7 @@ b32 CGrunt::UpdateTimeBombz() {
         Coord next = *GetCoordAt(pos);
         if ((g_gameReg->GetMapMgr()->CellFlagsAt(next.m_x, next.m_y) & IDX(CELL_FLAG_BREAKABLE))
             != 0) {
-            RecycleCoords();
+            DeletePathList();
             g_gameReg->GetGruntMgr()->UseTool(
                 m_playerIndex,
                 m_unitIndex,
@@ -190,7 +190,7 @@ b32 CGrunt::UpdateTimeBombz() {
         if ((g_gameReg->GetMapMgr()->CellFlagsAt(step.m_x, step.m_y) & IDX(CELL_FLAG_BREAKABLE))
             != 0) {
             SetArrivalCell(step);
-            RecycleCoords();
+            DeletePathList();
             m_aiState = AISTATE_BACK_OFF_THEN_SEEK;
         }
     }

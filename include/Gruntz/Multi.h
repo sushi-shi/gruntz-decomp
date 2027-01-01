@@ -89,7 +89,11 @@ public:
         return m_multiMgr->GetGameFrame();
     }
     virtual b32 SetLevel(i32 level, i32 unused) OVERRIDE;
-    virtual void UnloadLevel() OVERRIDE;
+
+private:
+    virtual void TermLevel() OVERRIDE;
+
+public:
     virtual void UpdateGameplayInput() OVERRIDE;
 
     CGruntzMgr* Mgr() {
@@ -216,7 +220,7 @@ public:
     b32 SendChatMessage(char* text, b32 prefixPlayerName, b32 echoLocally, HWND edit);
     void AppendEditLine(HWND edit, const char* str);
     b32 SendPause();
-    b32 AnnounceOptionsClosed();
+    b32 SendExitOptionz();
     b32 OnPause();
 
     b32 HandlePlayerCreated(LPDPMSG_CREATEPLAYERORGROUP message);

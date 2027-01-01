@@ -35,7 +35,7 @@ public:
 
     i32 SelectDevices(CDirectInputMgr* manager, InputDeviceSel selection);
 
-    void ConfigureGameplayKeys();
+    void SetDefaultKeys();
 
     i32 Update();
 

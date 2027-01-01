@@ -50,7 +50,7 @@ public:
 
     virtual b32 AdvanceWaypoint();
 
-    virtual b32 StartWaypointMovement();
+    virtual b32 SetNextDestination();
 
     RVA(0x00013230, 0x8)
     virtual b32 HandleCollision(i32 playerIndex, i32 unitIndex) {

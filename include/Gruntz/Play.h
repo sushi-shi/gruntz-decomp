@@ -148,11 +148,11 @@ public:
     virtual b32 SetLevel(i32 level, i32 unused);
 
     virtual b32 UpdateDrag(i32 keyFlags, i32 x, i32 y);
-    virtual void UnloadLevel();
+    virtual void TermLevel();
     virtual void ClearLevelState();
     virtual void ModeCleanup();
 
-    virtual b32 DrawStateMessage();
+    virtual b32 ShowPauseScreen();
 
     virtual void OnSharedAssetDirectoriesResolved();
 
@@ -226,7 +226,7 @@ public:
     inline void UpdateAmbientMusic();
     inline void DrawVisibleWorld();
     inline void DrawWorldView();
-    void UpdateCursorSnap();
+    void ShowCursorSnapSprite();
     b32 DoBlackScreen(b32 active);
     b32 SetTinyViewportCurse(b32 active);
     b32 DoScreenShake(b32 active);
@@ -246,19 +246,19 @@ public:
 
     void DrawDebugStats();
 
-    b32 LoadCursorAnimation(
+protected:
+    b32 SetCursorImages(
         const char* spriteKey,
         i32 initialFrame,
         b32 animate,
-        i32 frameDelayMs,
+        unsigned long frameDelayMs,
         b32 tintForPlayer
     );
 
-protected:
     b32 UpdateCursor(unsigned long elapsedMs);
 
 public:
-    b32 SetCameraPosition(i32 worldX, i32 worldY);
+    b32 SetViewCenter(i32 worldX, i32 worldY);
 
     b32 OnStatusBarMove(i32 dock, i32 unused);
 
@@ -297,7 +297,7 @@ public:
     i32 ClearPlacedObjects();
     b32 ResetCursor();
 
-    b32 SetDefeatCountdown(b32 active, i32 durationMs);
+    b32 StartWarning(b32 active, i32 durationMs);
     inline void CancelDefeatCountdown();
     b32 CanQuickSave();
     b32 FinishSelectionDrag();
@@ -323,8 +323,11 @@ protected:
 
 public:
     b32 EnterMode(GameStateId previousState);
-    b32 StartLevelPlay();
 
+protected:
+    b32 StartGame();
+
+public:
     b32 CanCreateGrunt(i32 x, i32 y, i32* outX, i32* outY);
 
     b32 AddEnemyGruntz();
@@ -460,7 +463,7 @@ public:
     b32 LoadScrollSpeedOptions();
     i32 LoadGrunt(i32 gruntType, i32 loadAssets, i32 showLoadingText, CMulti* multiplayerSession);
 
-    b32 BuildRockAndCoveredPowerupLogics();
+    b32 LoadTriggers();
     b32 RandomizePlayerAssignments();
 };
 

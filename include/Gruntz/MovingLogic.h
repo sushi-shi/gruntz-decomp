@@ -25,8 +25,8 @@ public:
     }
 
     RVA(0x00013c70, 0x47)
-    virtual void FinalizeStep(char* name) OVERRIDE {
-        CUserLogic::FinalizeStep(name);
+    virtual void PostprocessState(char* name) OVERRIDE {
+        CUserLogic::PostprocessState(name);
         Move();
     }
 
