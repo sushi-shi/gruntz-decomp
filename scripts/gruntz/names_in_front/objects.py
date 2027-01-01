@@ -123,6 +123,36 @@ def copies(data: bytes, wanted) -> dict[str, list[Copy]]:
     return found
 
 
+def bodies(data: bytes, name: str) -> list[tuple[bytes, dict[int, tuple[str, int]]]]:
+    """(the code, {site: (what its relocation names, 0)}) of each copy of `name`,
+    in the form that gruntz.walls reads a function of a normalized object in: a
+    place inside the function is the function's own name, and the code has the
+    offset. The number of a private name is left out (`masked`)."""
+    obj = ObjectCopy(data)
+    by_index = {symbol.index: symbol for symbol in obj.symbols}
+    section = next((s for s in obj.sections if s.first == name and s.flags & CODE
+                    and not s.parent), None)
+    if section is None:
+        return []
+    at = obj._header(section.number)
+    size, start, table = struct.unpack_from("<III", obj.data, at + 16)
+    count, = struct.unpack_from("<H", obj.data, at + 32)
+    begins = sorted({s.value for s in section.symbols if s.name == name})
+    code = bytearray(obj.data[start:start + size])
+    named: list[dict] = [{} for _ in begins]
+    for k in range(count):
+        site, index, _kind = struct.unpack_from("<IIH", obj.data, table + RELOCATION * k)
+        symbol, number = by_index[index], bisect.bisect_right(begins, site) - 1
+        target = masked(symbol.name)
+        if symbol.section == section.number and symbol.storage in (STATIC, LABEL):
+            target = name
+            inside = struct.unpack_from("<I", code, site)[0] + symbol.value - begins[number]
+            struct.pack_into("<I", code, site, inside & 0xFFFFFFFF)
+        named[number][site - begins[number]] = target, 0
+    return [(bytes(code[begin:end]).rstrip(b"\x90\xcc"), sites)
+            for begin, end, sites in zip(begins, [*begins[1:], size], named)]
+
+
 def _bare(code: bytes, sites) -> bytes:
     """Code with nothing where a relocation stands, without what fills up the
     place behind it."""

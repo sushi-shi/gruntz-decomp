@@ -13,6 +13,11 @@
    compiled from: where its body begins in the front end's stream, which
    orders the list, and its flags (bit 0: the stream of the precompiled
    header).
+   GRUNTZ_C2_KEYS names one function (`*`: each) and records every comparison
+   of operands by their sort keys in it: the operation, the keys, the operands.
+   GRUNTZ_C2_TURN records nothing and names a file of lines `copy key key`: in
+   the copy-th compile of that function (from 1), two operands with these keys,
+   in hex, stand the other way round.
 
    GRUNTZ_C2_FORCE (tracing only) names a rule file that overrides chosen
    inline decisions at the budget compare, one rule per line:
@@ -81,12 +86,15 @@ static void logSymbol(const unsigned char *record)
     fprintf(g_log, "sym %08lx %s\n", (unsigned long)record, recordName(record));
 }
 
+static void beginKeys(void);
+
 static void __cdecl logRoot(const unsigned char *const *function)
 {
     int i;
     g_root = *function;
     for (i = 0; i < g_ruleCount; i++)
         g_rules[i].seen = 0;
+    beginKeys();
     logSymbol(g_root);
     fprintf(g_log, "main %08lx cb=%d handle=%lx flags=%lx\n", (unsigned long)g_root,
             *(const short *)(g_root + RECORD_CB),
@@ -703,6 +711,235 @@ static const struct Hook g_stackHooks[] = {
     { 0x42b897, "\xa1\xc0\x10\x49\x00", 5, hookHomes },
 };
 
+/* The sort keys of operands (docs/vc5/names-in-front.md). 0x40922a sorts
+   the operands of a commutative operation by the comparison at 0x408d58. Two
+   more places, 0x4058dc and 0x465eed, call it for the two operands of an
+   operation, to choose which is evaluated first. An operand has its key at +0xc:
+   the depth, the number of leaves, sixteen bits of a hash. The hash of a
+   temporary is its number (+0x1c), and that of a name its key (+0x28). */
+#define KEY(node) (*(const unsigned long *)((node) + 0xc))
+#define KIND(node) ((node)[8])
+#define FIELD(node, at) (*(const unsigned char *const *)((node) + (at)))
+#define COMPARE 0x408d58
+#define MAX_TURNS 4096
+#define MAX_NODES 3000
+
+struct Turn {
+    long copy;
+    unsigned long one;
+    unsigned long other;
+};
+
+static char g_keysOf[2048];
+static long g_keysCopy;
+static int g_keysOn;
+static struct Turn g_turns[MAX_TURNS];
+static int g_turnCount;
+static int g_turning;
+static int g_nodes;
+static long g_order;
+static unsigned long g_resumeSort = 0x40922f;
+
+static void beginKeys(void)
+{
+    g_keysOn = *g_keysOf
+        && (!strcmp(g_keysOf, "*") || !strcmp(g_keysOf, recordName(g_root)));
+    if (g_keysOn)
+        fprintf(g_log, "keys %ld %s\n", ++g_keysCopy, recordName(g_root));
+}
+
+static int isBad(const unsigned char *node)
+{
+    return (unsigned long)node < 0x10000 || IsBadReadPtr(node, 0x30);
+}
+
+/* A variable: a temporary with its number, or a name with its key. */
+static void logVariable(const unsigned char *variable)
+{
+    const unsigned char *record;
+    if (isBad(variable)) {
+        fputs("?", g_log);
+        return;
+    }
+    if (variable[4] == 3) {
+        fprintf(g_log, "t%lu", *(const unsigned long *)(variable + 0x1c));
+        return;
+    }
+    record = FIELD(variable, 8);
+    if (!isBad(record))
+        record = FIELD(record, 0);
+    if (isBad(record))
+        fprintf(g_log, "?%d", variable[4]);
+    else
+        fprintf(g_log, "%s#%lx", recordName(record), *(const unsigned long *)(record + 0x28));
+}
+
+/* An operand as an expression: t7 a temporary, t7:=x one that stands for x,
+   name#key, $7 a constant, [disp+base+index] a place in memory, (op x y). */
+static void logOperand(const unsigned char *node)
+{
+    const unsigned char *at;
+    int kind;
+    if (isBad(node) || ++g_nodes > MAX_NODES) {
+        fputs("?", g_log);
+        return;
+    }
+    kind = KIND(node);
+    if (kind >= 1 && kind <= 3) {
+        at = FIELD(node, 0x14);
+        logVariable(at);
+        if (kind != 3 && !isBad(at) && FIELD(at, 0x14)) {
+            fputs(":=", g_log);
+            logOperand(FIELD(at, 0x14));
+        }
+    } else if (kind == 4) {
+        at = FIELD(node, 0x14);
+        if (isBad(at))
+            fputs("?", g_log);
+        else
+            fprintf(g_log, "&%s#%lx", recordName(at), *(const unsigned long *)(at + 0x28));
+    } else if (kind == 5 || kind == 6) {
+        fprintf(g_log, "[$%lx", *(const unsigned long *)(node + 0x20));
+        if (FIELD(node, 0x24)) {
+            fputc(' ', g_log);
+            logOperand(FIELD(node, 0x24));
+        }
+        if (FIELD(node, 0x28)) {
+            fputs(" *", g_log);
+            logOperand(FIELD(node, 0x28));
+        }
+        fputc(']', g_log);
+    } else if (kind == 7) {
+        fprintf(g_log, "$%lx", *(const unsigned long *)(node + 0x18));
+    } else if (kind >= 8 && kind <= 10) {
+        fprintf(g_log, "!%d", kind);
+    } else {
+        fprintf(g_log, "(%lx", *(const unsigned long *)(node + 4));
+        for (at = FIELD(node, 0x18); at && !isBad(at); at = FIELD(at, 0)) {
+            fputc(' ', g_log);
+            logOperand(at);
+        }
+        fputc(')', g_log);
+    }
+}
+
+static void logKey(const unsigned char *node)
+{
+    g_nodes = 0;
+    fprintf(g_log, "operand %08lx %x ", KEY(node), *(const unsigned short *)(node + 10));
+    logOperand(node);
+    fputc('\n', g_log);
+}
+
+/* What is left unused in the block of 32 numbers that temporaries, and that
+   names, take theirs from, and the next block's first number (0x401c98). */
+static void logOrdered(const char *what, const unsigned char *parent)
+{
+    const unsigned long *temporaries = *(const unsigned long *const *)0x48e2c8;
+    const unsigned long *names = *(const unsigned long *const *)0x48e2d0;
+    fprintf(g_log, "%s %lx %x %u %lu %lu %lu\n", what, *(const unsigned long *)(parent + 4),
+            *(const unsigned short *)(parent + 10), *(const unsigned short *)(parent + 0x10),
+            *(const unsigned long *)0x48fa90,
+            temporaries ? (temporaries[2] - temporaries[1]) / 0x50 : 0,
+            names ? (names[2] - names[1]) / 0x50 : 0);
+}
+
+/* `saved`: what pushad and pushfd left: flags, EDI, ESI, EBP, ESP, EBX, EDX,
+   ECX, EAX, and the address that the sort or the comparison returns to. */
+static void __cdecl logSort(const unsigned long *saved)
+{
+    DWORD error = GetLastError();
+    const unsigned char *node = (const unsigned char *)saved[7];
+    unsigned long from = saved[9];
+    if (g_keysOn && !g_turning && saved[6] == COMPARE && node) {
+        logOrdered("sort", (const unsigned char *)(from == 0x4052f9 ? saved[5]
+                            : from == 0x407303 ? saved[2] : saved[3]));
+        for (; node; node = FIELD(node, 0))
+            logKey(node);
+    }
+    SetLastError(error);
+}
+
+static void __cdecl compareKeys(const unsigned long *saved)
+{
+    const unsigned char *one = (const unsigned char *)saved[7];
+    const unsigned char *other = (const unsigned char *)saved[6];
+    unsigned long from = saved[9], a = KEY(one), b = KEY(other);
+    int i;
+    g_order = a > b ? -1 : a < b;
+    if (!g_keysOn)
+        return;
+    if (!g_turning && (from == 0x4058e1 || from == 0x465ef2)) {
+        DWORD error = GetLastError();
+        logOrdered("pair", (const unsigned char *)saved[5]);
+        logKey(one);
+        logKey(other);
+        SetLastError(error);
+    }
+    for (i = 0; i < g_turnCount; i++)
+        if (g_turns[i].copy == g_keysCopy
+            && (g_turns[i].one == a && g_turns[i].other == b
+                || g_turns[i].one == b && g_turns[i].other == a)) {
+            g_order = -g_order;
+            return;
+        }
+}
+
+static int loadTurns(const char *path)
+{
+    FILE *file = fopen(path, "r");
+    struct Turn *turn = g_turns;
+    if (!file)
+        return 0;
+    g_turning = 1;
+    while (g_turnCount < MAX_TURNS
+           && fscanf(file, "%ld %lx %lx", &turn->copy, &turn->one, &turn->other) == 3) {
+        turn++;
+        g_turnCount++;
+    }
+    fclose(file);
+    return 1;
+}
+
+static __declspec(naked) void hookSort(void)
+{
+    __asm {
+        pushad
+        pushfd
+        mov eax, esp
+        push eax
+        call logSort
+        add esp, 4
+        popfd
+        popad
+        sub esp, 0ch
+        push ebx
+        push ebp
+        jmp dword ptr [g_resumeSort]
+    }
+}
+
+static __declspec(naked) void hookCompare(void)
+{
+    __asm {
+        pushad
+        pushfd
+        mov eax, esp
+        push eax
+        call compareKeys
+        add esp, 4
+        popfd
+        popad
+        mov eax, g_order
+        ret
+    }
+}
+
+static const struct Hook g_keyHooks[] = {
+    { 0x40922a, "\x83\xec\x0c\x53\x55", 5, hookSort },
+    { COMPARE, "\x8b\x41\x0c\x8b\x4a\x0c", 6, hookCompare },
+};
+
 static const struct Hook g_orderHooks[] = {
     { 0x42056b, "\x89\x31\x89\x46\x66", 5, hookPlace },
 };
@@ -795,7 +1032,14 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
             fclose(g_log);
             return FALSE;
         }
+        GetEnvironmentVariable("GRUNTZ_C2_KEYS", g_keysOf, sizeof g_keysOf);
+        if (GetEnvironmentVariable("GRUNTZ_C2_TURN", path, sizeof path) && !loadTurns(path)) {
+            fprintf(g_log, "refused unreadable list of turned operands\n");
+            fclose(g_log);
+            return FALSE;
+        }
         if (!INSTALL(g_hooks)
+            || (*g_keysOf && !INSTALL(g_keyHooks))
             || (GetEnvironmentVariable("GRUNTZ_C2_COLORS", path, sizeof path)
                 && !INSTALL(g_colorHooks))
             || (GetEnvironmentVariable("GRUNTZ_C2_REGISTERS", path, sizeof path)

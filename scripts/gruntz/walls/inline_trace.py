@@ -43,6 +43,7 @@ import os
 import re
 import shutil
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 
 from gruntz.core.paths import BUILD, REPO
@@ -106,15 +107,42 @@ def _told_overlay(told: dict) -> Path:
     return copy
 
 
+#: What the shim reads.
+SETTINGS = ("GRUNTZ_C2_TRACE", "GRUNTZ_C2_FORCE", "GRUNTZ_C2_REGISTERS", "GRUNTZ_C2_STACK",
+            "GRUNTZ_C2_COLORS", "GRUNTZ_C2_ORDER", "GRUNTZ_C2_KEYS", "GRUNTZ_C2_TURN")
+
+
+@contextmanager
+def settings(env: dict[str, str]):
+    """The shim's settings for one compile, and no others."""
+    previous = {key: os.environ.pop(key, None) for key in SETTINGS}
+    os.environ.update(env)
+    try:
+        yield
+    finally:
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
+
+def turn_lines(turns: list[tuple]) -> str:
+    return "".join(f"{copy} {one:x} {other:x}\n" for copy, one, other in turns)
+
+
 def compile_traced(src: Path, flags: list[str], out: Path,
                    rules: list[str] | None = None, *, registers: bool = False,
                    stack: bool = False, colors: bool = False,
-                   order: bool = False, told: dict | None = None) -> str:
+                   order: bool = False, told: dict | None = None,
+                   keys: str | None = None, turns: list[tuple] | None = None) -> str:
     """Compile `src` through the traced back end, which is told the counts of
     `told`; returns the trace text.
 
     `rules` (shim rule lines: root, owner, callee, occurrence, E|K) force
-    those inline decisions. Register and stack traces observe a normal compile."""
+    those inline decisions. Register and stack traces observe a normal compile.
+    `keys` names the function whose operand orders are recorded, `turns` those
+    that are turned in it instead: (which compile of it, a key, another)."""
     from gruntz.tool import cl
     from gruntz.tool.wine import winepath
 
@@ -124,6 +152,12 @@ def compile_traced(src: Path, flags: list[str], out: Path,
     log = out.with_suffix(".trace")
     log.unlink(missing_ok=True)
     env = {"GRUNTZ_C2_TRACE": winepath(log)}
+    if keys is not None:
+        env["GRUNTZ_C2_KEYS"] = keys
+    if turns is not None:
+        turn_file = out.with_suffix(".turns")
+        turn_file.write_text(turn_lines(turns))
+        env["GRUNTZ_C2_TURN"] = winepath(turn_file)
     if registers or colors:
         env["GRUNTZ_C2_REGISTERS"] = "1"
     if colors:
@@ -136,18 +170,8 @@ def compile_traced(src: Path, flags: list[str], out: Path,
         rule_file = out.with_suffix(".rules")
         rule_file.write_text("".join(f"{line}\n" for line in rules))
         env["GRUNTZ_C2_FORCE"] = winepath(rule_file)
-    previous = {key: os.environ.pop(key, None) for key in
-                ("GRUNTZ_C2_TRACE", "GRUNTZ_C2_FORCE", "GRUNTZ_C2_REGISTERS",
-                 "GRUNTZ_C2_STACK", "GRUNTZ_C2_COLORS", "GRUNTZ_C2_ORDER")}
-    os.environ.update(env)
-    try:
+    with settings(env):
         cl.compile(src, out, [*flags, f"/B2{winepath(c2)}"])
-    finally:
-        for key, value in previous.items():
-            if value is None:
-                os.environ.pop(key, None)
-            else:
-                os.environ[key] = value
     if not log.is_file():
         raise ValueError("the traced c2.exe wrote no log")
     return log.read_text(encoding="latin1")

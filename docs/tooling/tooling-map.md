@@ -126,6 +126,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls diagnose <fn>` | `gruntz.walls.diagnose` | classify one wall: referent → inline/call-set → cfg → regalloc |
 | `gruntz walls diagnose <fn> --source` | `gruntz.walls.source` | first differing byte or relocation beside verified candidate source lines. Add `--asm` for the whole pair |
 | `gruntz walls diff <fn> [-C N] [--summary]` | `gruntz.walls.wholediff` | the whole function, ours and retail's aligned, every differing instruction marked with its class, and the count of each class ([below](#the-whole-function)) |
+| `gruntz walls keys <fn> [--all]` | `gruntz.walls.operand_keys` | the orders of two operands that are not retail's, the compiler's sort key of each operand, and whether the count of names or the numbers of temporaries would give retail's ([below](#the-order-of-operands)) |
 | `gruntz walls switchmap <fn>` | `gruntz.walls.switchmap` | switch jump tables: cases whose arm mapping differs from retail (`--all`: every sub-100 row) |
 | `gruntz walls inline-model` | `gruntz.walls.inline_model` | the cl 5.0 inline-budget model (`--gap`, `--measure-cb`) |
 | `gruntz walls register-trace <unit> --root <name>` | `gruntz.walls.register_trace` | observe VC5 scratch requests and add `--colors` or `--blocks` for global allocation in the same verified compile |
@@ -165,7 +166,7 @@ and cannot establish the spelling or line numbers of the original source.
 ### Trials
 
 `diff`, `diagnose` (with `--asm` and `--source`), `semdiff`, `register-trace`,
-`stack-trace`, `inline-trace` and `inline-solve` take the `--try` of
+`stack-trace`, `keys`, `inline-trace` and `inline-solve` take the `--try` of
 [`gruntz match`](build-system.md#the-matching-loop-gruntz-match-unit): another
 source of the unit, or another header, compiled beside the tree. None of them
 needs the file to be put into the tree first, and nothing of the tree or the
@@ -239,6 +240,49 @@ several the nearest counts. A row that differs in both can differ in another
 way. Here a moved instruction is one row, the one at retail's place. The tree's
 rows are those of the last build, and the tool says when the unit has been
 edited since.
+
+### The order of operands
+
+The compiler puts the operands of `+ * & | ^` in the order of a sort key, and
+evaluates the one with the larger key first
+([the key](../vc5/names-in-front.md#where-a-key-decides-code)). Of operands with
+one depth and as many leaves only a hash decides, made of the keys of names and
+the numbers of temporaries. `gruntz walls keys <fn>` turns each such order
+around in a traced compile, one at a time, and compares the code with retail's:
+
+```
+?UnregisterUnit@CGruntMgr@@QAEXHHH@Z  0x079fb0  [gruntmgr]
+  493 comparisons of sort keys; 8 orders that only a hash decides, 1 of them change the code when turned
+  2 difference(s) from retail; 1 order(s) turned leave 0. 1 by temporaries only
+
++0x92  operands of +, GruntMgr.cpp:3328: turned, fixes 2 row(s), adds 0
+  retail  t248
+            depth 0, leaves 1, hash 00f8: t248
+          [t249]
+            depth 0, leaves 1, hash 01db: t249
+  ours    [t249], then t248
+
+temporaries only in 1 of them: no count of names helps. Expressions or locals are missing, or too many, in front of +0x92
+    the numbers from t248 on (first used at GruntMgr.cpp:3328) have to be higher by 7 to 256; every other order that changes the code stays
+```
+
+- `t248` is a temporary with its number, `[x]` a value in memory. `grunt #71604`
+  is a name with its key.
+- *A name decides*: the output says how many names more in front of everything
+  give retail's order. The source is right as far as this order says.
+- *Temporaries only*: the numbers begin anew in each function, so the cause is
+  in the function's own text, in front of the place. They are given out
+  [in blocks of 32](../vc5/names-in-front.md#where-a-key-decides-code): 32 higher
+  is one block more, for names or for temporaries; a number below that is so
+  many temporaries more in the same block.
+- *None of them brings the code nearer to retail's*: the differences are no
+  order of operands by a hash, and neither the count nor the number of
+  temporaries is to blame for them.
+
+An order that is turned is a diagnostic, like a decision forced by
+`inline-reach`. `--all` lists every order that changes the code, `--json` has all
+of it. A function takes as many compiles of itself as it has such orders, in few
+runs of the back end: from half a minute to some minutes on a busy machine.
 
 When calls, branches and operands agree but scratch registers differ, run
 `gruntz walls register-trace <unit> --root <name>`. The filter matches a

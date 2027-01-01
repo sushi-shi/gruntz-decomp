@@ -11,6 +11,9 @@
     gruntz walls diff <fn>        the WHOLE function, ours and retail's aligned,
                                   each differing instruction marked with its
                                   class (register, order, operand, call, ...)
+    gruntz walls keys <fn>        the orders of two operands that are not
+                                  retail's, their sort keys, and whether a count
+                                  of names or other temporaries would turn them
     gruntz walls inline-model     the cl 5.0 inline-budget model. `--gap <rva>`
                                   names the call-set delta and reports the base
                                   obj's candidacy evidence. A defined COMDAT
@@ -72,8 +75,8 @@
                                   the comment above the RVA() pin AND the
                                   review ledger row - screened before any A/B
 
-diagnose, diff, semdiff, eh, register-trace, stack-trace, inline-trace and
-inline-solve take `--try [PLACE=]FILE`: the same answer for another source of
+diagnose, diff, keys, semdiff, eh, register-trace, stack-trace, inline-trace
+and inline-solve take `--try [PLACE=]FILE`: the same answer for another source of
 the unit, or another header, with the tree and the build left as they are.
 
 The worklist is derived from the compare report every time. The review
@@ -107,6 +110,7 @@ _SUBS = {"inventory": "gruntz.walls.inventory",
          "valuetemp": "gruntz.walls.valuetemp",
          "global-refs": "gruntz.walls.global_refs",
          "diff": "gruntz.walls.wholediff",
+         "keys": "gruntz.walls.operand_keys",
          "semdiff": "gruntz.walls.semdiff",
          "semsweep": "gruntz.walls.semdiff",
          "emission": "gruntz.walls.emission",

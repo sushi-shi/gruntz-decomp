@@ -49,6 +49,10 @@ class Variant(NamedTuple):
     told: dict = {}            # {function: the counts of names it is told}
 
 
+#: The tree as it is, compiled again beside the build.
+TREE = Variant("the tree", None, {})
+
+
 def variant(text: str) -> Variant:
     """The type of a `--try` argument; ValueError says what is wrong."""
     from gruntz.names_in_front.table import parsed
@@ -233,7 +237,7 @@ def tried(unit: str, one: Variant):
     from gruntz.graph import trial_names
     from gruntz.tool import ToolError
     source, headers = part_of(unit, one)
-    if source is None and not headers and not one.told:
+    if source is None and not headers and one.files and not one.told:
         raise ToolError(f"{unit} reads none of {', '.join(one.files)}")
     try:
         with built(unit, SCRATCH / f"{unit}.{os.getpid()}", source=source, files=headers,

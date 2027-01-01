@@ -148,6 +148,11 @@ workers own other units and may be editing them right now.
 - `gruntz walls diff <rva> --try FILE --against-tree` shows which differing rows
   that trial fixes and adds; `diagnose`, `semdiff`, `register-trace` and
   `stack-trace` take `--try` too. Never swap a trial into the tree to look at it.
+- `gruntz walls keys <rva>` says for two operands in the wrong order whether the
+  count of names can turn them, or only other temporaries in front of the place,
+  and by how many numbers; and when no order of operands is to blame at all
+  ([the order of operands](../tooling/tooling-map.md#the-order-of-operands)). Run
+  it first when `walls diff` shows only registers, order or base and index.
 - `gruntz build --moved` after a header edit lists what moved, split into
   units whose own source changed and units that only saw the header.
 - `gruntz sibling find <rva>` and `gruntz sibling diff <rva> <build>

@@ -44,48 +44,60 @@ class Front(NamedTuple):
 def _streams(unit: str, folder: Path, source: Path | None) -> tuple[str, ...]:
     """The unit's streams as `folder`/il*; the line that cl gives c2.exe. With
     `source` those of a copy, compiled under the unit's own path below."""
-    from gruntz.core import slots
     from gruntz.graph import pch
     from gruntz.manifest import by_unit, flag_profiles
-    from gruntz.tool import ToolError, cl
-    from gruntz.tool.wine import boot, run, winepath
+    from gruntz.tool.wine import winepath
 
-    spec = by_unit()[unit]
-    image = pch.for_unit(unit)
-    if image and image[0] == pch.AUTO:
-        image = (pch.AUTO, folder / f"{unit}.pch")
-    flags = [*flag_profiles()[spec["flags"]], *(pch.use_flags(*image) if image else []),
-             "/Bd", f"/d1il{winepath(folder / 'il')}"]
+    spec, flags = by_unit()[unit], []
     compiled_ = REPO / spec["source"]
     if source is not None:
         flags.append(f"/I{winepath(compiled_.parent)}")
         compiled_ = folder / spec["source"]
         compiled_.parent.mkdir(parents=True)
         shutil.copyfile(source, compiled_)
+    return streams(unit, folder, compiled_, [*flag_profiles()[spec["flags"]], *flags],
+                   pch.for_unit(unit))
+
+
+def streams(unit: str, folder: Path, source: Path, flags: list[str],
+            image: tuple | None) -> tuple[str, ...]:
+    """The streams that the front end makes of `source`, which stands where it is,
+    as `folder`/il*; the line that cl gives c2.exe."""
+    from gruntz.core import slots
+    from gruntz.graph import pch
+    from gruntz.tool import ToolError, cl
+    from gruntz.tool.wine import boot, run, winepath
+
+    if image and image[0] == pch.AUTO:
+        image = (pch.AUTO, folder / f"{unit}.pch")
+    flags = [*flags, *(pch.use_flags(*image) if image else []),
+             "/Bd", f"/d1il{winepath(folder / 'il')}"]
     boot()
     with slots.hold():
         # cl looks for the streams where it would have put them and stops.
-        output, _rc = run(cl.command(compiled_, folder / f"{unit}.obj", flags),
-                          cwd=folder)
+        output, _rc = run(cl.command(source, folder / f"{unit}.obj", flags), cwd=folder)
     line = re.search(r"`(\S*\\c2\.exe -il .*)'", output)
     if line is None or not (folder / "ilex").is_file():
         raise ToolError(f"{unit}: cl made no streams:\n{output[-2000:]}")
     return tuple(line[1].split())
 
 
-def compiled(front: Front, counts: dict, search: bool = False,
-             ask: bool = False) -> tuple[bytes, str]:
+def compiled(front: Front, counts: dict, search: bool = False, ask: bool = False,
+             beside: dict[str, Path] | None = None) -> tuple[bytes, str]:
     """(the unit's object with these counts told, what the back end printed).
     With `search` a function has a list of counts and is compiled with each;
-    with `ask` the back end prints the names in front whose keys it reads."""
+    with `ask` the back end prints the names in front whose keys it reads.
+    `beside` is what the back end finds beside itself, {name: file}, in place of
+    its library (gruntz.walls.inline_trace has one that traces)."""
     from gruntz.core import slots
     from gruntz.graph.cc import coff_defect, stabilise
     from gruntz.tool import ToolError, cl
-    from gruntz.tool.wine import era_tool, run, winepath
+    from gruntz.tool.wine import boot, era_tool, run, winepath
 
     place = front.folder / f"{os.getpid():08d}"
     copy, out = place / compiler.BACK_END, place / f"{front.unit}.obj"
-    compiler.place(copy.with_name(compiler.LIBRARY), era_tool(compiler.LIBRARY).read_bytes())
+    for name, library in (beside or {compiler.LIBRARY: era_tool(compiler.LIBRARY)}).items():
+        compiler.place(copy.with_name(name), library.read_bytes())
     stock = era_tool(compiler.BACK_END).read_bytes()
     compiler.place(copy, compiler.searching(stock, counts, ask) if search
                    else compiler.back_end(stock, counts))
@@ -95,6 +107,7 @@ def compiled(front: Front, counts: dict, search: bool = False,
     line[line.index("-il") + 1] = winepath(front.folder / "il")
     line = [f"-Fo{winepath(out)}" if word.startswith("-Fo") else word for word in line]
     with slots.hold():
+        boot()                  # the server may have gone while this one waited
         output, rc = run(cl.clocked(line), cwd=place, success=out)
     data = stabilise(out.read_bytes()) if out.is_file() else b""
     if defect := coff_defect(data):

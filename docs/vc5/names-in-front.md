@@ -69,6 +69,12 @@ The key is read for this at `0x40548e` and `0x4054b8`. In two more places,
 `0x41802d` and `0x418035`, its six low bits choose one of 64 lists of names at
 `0x494250`, which the register allocator walks.
 
+**Numbers come in blocks of 32** (`0x40c75a`, drawn from at `0x401c98`).
+Temporaries, names, constants and shared expressions each draw from a block of
+their own and get the next free block of the function when it is used up. So a
+local more moves the temporaries behind it by nothing, or by 32 where it opens a
+block; a temporary more moves those behind it in its block by one.
+
 **Temporaries have numbers of their own.** A value that the compiler shares by
 itself is numbered as the function needs it, beginning anew in each function. Where
 two operands hold only temporaries, no count moves their order. Another number of
