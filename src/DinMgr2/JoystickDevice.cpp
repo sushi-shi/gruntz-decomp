@@ -9,34 +9,37 @@
 #include <string.h>
 
 RVA(0x00134630, 0x98)
-i32 CJoystickDevice::CreateDevice(IDirectInputA* di, const GUID* guid, HWND owner, u32 flags) {
+b32 CJoystickDevice::CreateDevice(IDirectInputA* di, const GUID* guid, HWND owner, u32 flags) {
     if (di == NULL) {
-        return 0;
+        return false;
     }
     if (owner == NULL) {
-        return 0;
+        return false;
     }
-    if (CGameDevice::Create(di, guid, owner) == 0) {
-        return 0;
+    if (!CGameDevice::Create(di, guid, owner)) {
+        return false;
     }
     m_createFlags = flags;
-    if (SetDataFormat(&c_dfDIJoystick2) == 0) {
-        return 0;
+    if (!SetDataFormat(&c_dfDIJoystick2)) {
+        return false;
     }
     u8* state = new u8[sizeof(DIJOYSTATE2)];
     if (state == NULL) {
-        return 0;
+        return false;
     }
     m_stateBuffer = state;
     m_stateBufferSize = sizeof(DIJOYSTATE2);
-    if (SetCooperativeLevel(DISCL_NONEXCLUSIVE | DISCL_FOREGROUND) == 0) {
-        return 0;
+    if (!SetCooperativeLevel(DISCL_NONEXCLUSIVE | DISCL_FOREGROUND)) {
+        return false;
     }
-    return ConfigureAxes() != 0;
+    if (!ConfigureAxes()) {
+        return false;
+    }
+    return true;
 }
 RVA(0x001346d0, 0x33)
 void CJoystickDevice::ReleaseDevices() {
-    if (m_stateBuffer) {
+    if (m_stateBuffer != NULL) {
         delete[] static_cast<u8*>(m_stateBuffer);
         m_stateBuffer = NULL;
         m_stateBufferSize = 0;
@@ -45,9 +48,9 @@ void CJoystickDevice::ReleaseDevices() {
 }
 
 RVA(0x00134710, 0xb2)
-i32 CJoystickDevice::ConfigureAxes() {
+b32 CJoystickDevice::ConfigureAxes() {
     if (m_device2 == NULL) {
-        return 0;
+        return false;
     }
     DIPROPRANGE range;
     range.diph.dwSize = sizeof(range);
@@ -56,34 +59,34 @@ i32 CJoystickDevice::ConfigureAxes() {
     range.diph.dwHow = DIPH_BYOFFSET;
     range.lMin = JOYSTICK_AXIS_MIN;
     range.lMax = JOYSTICK_AXIS_MAX;
-    if (SetProperty(DIPROP_RANGE, &range.diph) == 0) {
-        return 0;
+    if (!SetProperty(DIPROP_RANGE, &range.diph)) {
+        return false;
     }
     range.diph.dwObj = DIJOFS_Y;
-    if (SetProperty(DIPROP_RANGE, &range.diph) == 0) {
-        return 0;
+    if (!SetProperty(DIPROP_RANGE, &range.diph)) {
+        return false;
     }
     if (SetPropertyDword(DIPROP_DEADZONE, DIJOFS_X, DIPH_BYOFFSET, JOYSTICK_DEADZONE_50_PERCENT)
         == 0) {
-        return 0;
+        return false;
     }
     return SetPropertyDword(DIPROP_DEADZONE, DIJOFS_Y, DIPH_BYOFFSET, JOYSTICK_DEADZONE_50_PERCENT)
            != 0;
 }
 
 RVA(0x001347d0, 0x40a)
-i32 CJoystickDevice::Poll() {
+b32 CJoystickDevice::Poll() {
     m_pressedButtons = 0;
     m_heldButtons = 0;
-    if (PollDevice() == 0) {
-        return 0;
+    if (!PollDevice()) {
+        return false;
     }
     if (ReadState() == NULL) {
-        return 0;
+        return false;
     }
     DIJOYSTATE2* js = static_cast<DIJOYSTATE2*>(m_stateBuffer);
     if (js == NULL) {
-        return 0;
+        return false;
     }
     if (js->lX < 0) {
         m_pressedButtons |= IDX(INPUT_LEFT);
@@ -142,5 +145,5 @@ i32 CJoystickDevice::Poll() {
     UPDATE_BUTTON_EDGE(INPUT_RIGHT);
     UPDATE_BUTTON_EDGE(INPUT_UP);
     UPDATE_BUTTON_EDGE(INPUT_DOWN);
-    return 1;
+    return true;
 }

@@ -1,4 +1,8 @@
 list	key	verdict	note
+globals	0x00253aa4	relink	done: file static of DinMgr2ReportError.cpp, initialised to false as in the DDrawMgr reporter; with that the unit's .bss order fits
+globals	0x00253aa8	relink	done: file static of DinMgr2ReportError.cpp, initialised to false as in the DDrawMgr reporter; with that the unit's .bss order fits
+globals	0x00253aac	relink	done: file static of DinMgr2ReportError.cpp, initialised to false as in the DDrawMgr reporter; with that the unit's .bss order fits
+globals	0x00253ab0	relink	done: file static of DinMgr2ReportError.cpp, initialised to false as in the DDrawMgr reporter; with that the unit's .bss order fits
 globals	0x00253c4c	relink	done: file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits
 globals	0x00253c50	relink	done: file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits
 globals	0x00253c54	relink	done: file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits
@@ -21,6 +25,23 @@ globals	0x002bf6f8	relink	done: file static, its only readers are the two functi
 globals	0x002bf6fc	ok	read by Multi.cpp; proposed name in devices.proposals.md
 globals	0x002bf700	ok	initialised to "": with that retail's order of the unit fits, 8 of 8
 globals	0x002bf740	relink	done: file static s_szMsg, initialised to ""; the external name g_szMsg is free again
+names	file:DinInputConstants.h	keep	named for what it holds
+names	enumerator:DINPUT_STATE_PRESSED	keep	fits every use
+names	enumerator:JOYSTICK_AXIS_MAX	keep	fits every use
+names	enumerator:JOYSTICK_AXIS_MIN	keep	fits every use
+names	enumerator:JOYSTICK_DEADZONE_50_PERCENT	keep	fits every use
+names	enumerator:KEYBOARD_STATE_BUFFER_SIZE	keep	fits every use
+names	file:DinMgr2/InputDeviceGroup.h	keep	named for what it holds
+names	class:CInputDeviceGroup	keep	read with every reader and writer; the name fits
+names	field:CInputDeviceGroup::m_count	keep	read with every reader and writer; the name fits
+names	field:CInputDeviceGroup::m_items	keep	read with every reader and writer; the name fits
+names	field:CInputDeviceGroup::m_reserved00	todo	cleared by the constructor and FillFrom, read by nothing in the three games
+names	method:CInputDeviceGroup::Add	keep	read with every reader and writer; the name fits
+names	method:CInputDeviceGroup::Clear	keep	read with every reader and writer; the name fits
+names	method:CInputDeviceGroup::FillFrom	keep	read with every reader and writer; the name fits
+names	method:CInputDeviceGroup::GetAt	keep	read with every reader and writer; the name fits
+names	method:CInputDeviceGroup::GetCount	keep	read with every reader and writer; the name fits
+names	method:CInputDeviceGroup::GetData	keep	hands out the array of devices; ControlMgr.cpp walks it
 names	file:DSndErr.h	keep	named for what it holds
 names	function:ConfigureSoundErrorReporting	rename:SetDSoundReportModes	done; the setters of the three sister reporters are named so
 names	function:ReportSoundError	keep	fits: every caller reports a DirectSound result with it
@@ -36,6 +57,20 @@ names	field:SoundVolumeRamp::m_targetVolumePct	keep	fits the constructor, Tick a
 names	method:SoundVolumeRamp::Stop	keep	the one task of the manager: it moves a buffer's volume to a target over a time
 names	method:SoundVolumeRamp::Tick	keep	the one task of the manager: it moves a buffer's volume to a target over a time
 names	struct:SoundVolumeRamp	keep	the one task of the manager: it moves a buffer's volume to a target over a time
+names	file:Gruntz/InputDeviceGroup.h	keep	named for what it holds
+names	global:g_joystickDevices	keep	read with every reader and writer; the name fits
+names	file:InputDeviceSel.h	keep	named for what it holds
+names	enum:InputDeviceSel	keep	fits every use
+names	enumerator:InputDeviceSel::INPUTDEV_JOYSTICK1	keep	fits every use
+names	enumerator:InputDeviceSel::INPUTDEV_JOYSTICK2	keep	fits every use
+names	enumerator:InputDeviceSel::INPUTDEV_JOYSTICK3	keep	fits every use
+names	enumerator:InputDeviceSel::INPUTDEV_JOYSTICK4	keep	fits every use
+names	enumerator:InputDeviceSel::INPUTDEV_KEYBOARD	keep	fits every use
+names	enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1	keep	fits every use
+names	enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1_MOUSE	keep	fits every use
+names	enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_MOUSE	keep	fits every use
+names	enumerator:InputDeviceSel::INPUTDEV_NONE	keep	fits every use
+names	enumerator:InputDeviceSel::INPUTDEV_SELECTABLE_END	keep	gone: a second name for 6, used nowhere
 names	file:Midi.h	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
 names	class:MidiSequence	rename:CMidi	cross-file: CreditsState.cpp, GruntzMgr.cpp, Play.h. Inferred: Midi.cpp holds the class as Dib.cpp holds CDib and MidiMgr.cpp CMidiMgr
 names	field:MidiSequence::m_looping	keep	read with every reader and writer in the library; the name fits
@@ -114,6 +149,19 @@ names	file:NetProviderFindKind.h	keep	named for what it holds
 names	enumerator:NETPROVIDER_FIND_GENERIC	rename:NETPROVIDER_FIND_ENGAGE	done; Claw 1.3 passes 5 for the Engage provider
 names	enumerator:NETPROVIDER_FIND_IPX	keep	FindProvider tests this kind of provider for it
 names	enumerator:NETPROVIDER_FIND_TCPIP	keep	FindProvider tests this kind of provider for it
+names	macro:DINMGR2_FILE@DinMgr2.cpp	proven	retail quotes the path
+names	file:DinMgr2ReportError.cpp	keep	our name for a retail object; no string quotes one
+names	function:SetDInputReportModes@DinMgr2ReportError.cpp	keep	the setters of the three sister reporters are named so
+names	global:g_dinputBeepEnabled@DinMgr2ReportError.cpp	rename:s_beepEnabled	done: file static; the sister reporters have the same four modes in the same order
+names	global:g_dinputLogEnabled@DinMgr2ReportError.cpp	rename:s_logEnabled	done: file static; the sister reporters have the same four modes in the same order
+names	global:g_dinputMsgBoxEnabled@DinMgr2ReportError.cpp	rename:s_msgBoxEnabled	done: file static; the sister reporters have the same four modes in the same order
+names	global:g_dinputThirdEnabled@DinMgr2ReportError.cpp	rename:s_traceEnabled	done: file static; the sister reporters have the same four modes in the same order
+names	file:GameDevice.cpp	keep	our name for a retail object; no string quotes one
+names	macro:INPUTDEVICE_FILE@InputDevice.cpp	proven	retail quotes the path
+names	file:InputDeviceGroup.cpp	keep	our name for a retail object; no string quotes one
+names	file:JoystickDevice.cpp	keep	our name for a retail object; no string quotes one
+names	file:KeyboardDevice.cpp	keep	our name for a retail object; no string quotes one
+names	file:MouseDevice.cpp	keep	our name for a retail object; no string quotes one
 names	file:DSMStrm.cpp	proven	softsound.dll of the May 1998 dev pack quotes C:\proj\DSndMgr\DSMStrm.cpp
 names	file:DSndErr.cpp	proven	softsound.dll of the May 1998 dev pack quotes C:\proj\DSndMgr\dsnderr.cpp
 names	macro:DSNDMGSR_FILE@DSndMgSR.cpp	proven	retail quotes the path
@@ -131,6 +179,8 @@ names	global:g_debugOutputEnabled@NetMgrReportError.cpp	rename:s_traceEnabled	do
 names	global:g_hr@NetMgrReportError.cpp	rename:s_hr	done: file static
 names	global:g_logEnabled@NetMgrReportError.cpp	rename:s_logEnabled	done: file static
 names	global:g_msgBoxEnabled@NetMgrReportError.cpp	rename:s_msgBoxEnabled	done: file static
+constants	extent:c:@S@CInputDeviceGroup@FI@m_items	named	INPUT_GROUP_MAX_DEVICES
+constants	nodest:InputDeviceGroup.h:CInputDeviceGroup():trivial-function-literal	count/size	an empty group
 constants	extent:c:@S@MidiSequence@FI@m_name	count/size	text buffer
 constants	nodest:Midi.h:MidiSequence():trivial-function-literal	keep	the terminating NUL: no name
 constants	return:c:@S@MidiSequence@F@IsMidiSequence#	keep	b32: false and true
@@ -138,6 +188,82 @@ constants	value:c:@S@MidiSequence@FI@m_tempoPct	keep	100 per cent, as recorded; 
 constants	value:c:@S@MidiSequence@FI@m_volumePct	keep	silence, full volume or the centre: both ends of the scale are special cases
 constants	return:c:@S@CMidiMgr@F@IsCurrentPlaying#/via:CONDITIONAL_OPERATOR	keep	b32: false and true
 constants	preprocessor:DPlaySessionFlags.h	keep	gone with the file: the SDK's dplay.h defines the flags
+constants	call:c:@S@CDirectInputMgr@F@CreateDeviceGroup#**$@S@CGameDevice#I#I#:argument:2	count/size	the six devices of the overload; the array is initialised as one now and its length is sizeof
+constants	extent:c:DinMgr2.cpp@S@CDirectInputMgr@F@CreateDeviceGroup#*$@S@CGameDevice#S0_#S0_#S0_#S0_#S0_#I#@buf	count/size	the six devices of the overload; the array is initialised as one now and its length is sizeof
+constants	index:c:DinMgr2.cpp@S@CDirectInputMgr@F@CreateDeviceGroup#*$@S@CGameDevice#S0_#S0_#S0_#S0_#S0_#I#@buf	count/size	the six devices of the overload; the array is initialised as one now and its length is sizeof
+constants	return:c:@S@CDirectInputMgr@F@Create#*$@S@HWND__#*$@S@HINSTANCE__#i#	keep	b32: false and true
+constants	return:c:@S@CDirectInputMgr@F@EnumerateJoysticks#i#	keep	b32: false and true
+constants	return:c:@S@CDirectInputMgr@F@InitializeKeyboard#i#	keep	b32: false and true
+constants	return:c:@S@CDirectInputMgr@F@InitializeMouse#i#	keep	b32: false and true
+constants	return:c:@S@CGameDevice@F@ResetState#	keep	b32: false and true
+constants	value:c:@S@CDirectInputMgr@F@InitializeKeyboard#i#	keep	b32 result, tested with ! now
+constants	value:c:@S@CDirectInputMgr@F@InitializeMouse#i#	keep	b32 result, tested with ! now
+constants	value:c:@S@CDirectInputMgr@F@PollJoysticks#	keep	b32 result, tested with ! now
+constants	value:c:@S@CDirectInputMgr@F@ResetJoystickStates#	keep	b32 result, tested with ! now
+constants	value:c:@S@CGameDevice@F@Poll#	keep	b32 result, tested with ! now
+constants	value:c:@S@CGameDevice@F@ResetState#	keep	b32 result, tested with ! now
+constants	value:c:@S@CInputDeviceGroup@F@FillFrom#**$@S@CGameDevice#I#I#	keep	b32 result, tested with ! now
+constants	value:c:@S@CJoystickDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	keep	b32 result, tested with ! now
+constants	value:c:@S@CKeyboardDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	keep	b32 result, tested with ! now
+constants	value:c:@S@CKeyboardDevice@F@Poll#	keep	b32 result, tested with ! now
+constants	value:c:@S@CMouseDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	keep	b32 result, tested with ! now
+constants	value:c:@S@CMouseDevice@F@Poll#	keep	b32 result, tested with ! now
+constants	value:c:DinMgr2.cpp@S@CDirectInputMgr@F@Create#*$@S@HWND__#*$@S@HINSTANCE__#i#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:DinMgr2.cpp@S@CDirectInputMgr@F@EnumerateJoysticks#i#@hr	sdk:DP_OK	compared with DP_OK
+constants	extent:c:DinMgr2ReportError.cpp@S@CDirectInputMgr@F@GetErrorString#*C#I#I#S@szCode	count/size	text buffer
+constants	extent:c:DinMgr2ReportError.cpp@S@CDirectInputMgr@F@GetErrorString#*C#I#I#S@szLine	count/size	text buffer
+constants	extent:c:DinMgr2ReportError.cpp@S@CDirectInputMgr@F@GetErrorString#*C#I#I#S@szMsg	count/size	text buffer
+constants	return:c:@S@CGameDevice@F@Create#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#	keep	b32: false and true
+constants	value:c:@S@CInputDevice@F@Create#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#	keep	b32 result, tested with ! now
+constants	call:c:@S@CDirectInputMgr@F@GetErrorString#*C#I#I#S:argument:2	keep	the __LINE__ of the original statement
+constants	return:c:@S@CInputDevice@F@Acquire#	keep	b32: false and true
+constants	return:c:@S@CInputDevice@F@Create#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#	keep	b32: false and true
+constants	return:c:@S@CInputDevice@F@Escape#*$@S@DIEFFESCAPE#	keep	b32: false and true
+constants	return:c:@S@CInputDevice@F@PollDevice#	keep	b32: false and true
+constants	return:c:@S@CInputDevice@F@SetCooperativeLevel#i#	keep	b32: false and true
+constants	return:c:@S@CInputDevice@F@SetDataFormat#*1$@S@_DIDATAFORMAT#	keep	b32: false and true
+constants	return:c:@S@CInputDevice@F@SetProperty#&1$@S@_GUID#*1$@S@DIPROPHEADER#	keep	b32: false and true
+constants	value:c:@S@CInputDevice@F@Acquire#	keep	b32 result, tested with ! now
+constants	value:c:@S@DIDEVCAPS@FI@dwSize	count/size	sizeof(m_deviceInfo) now: the wrong structure's size, kept as retail has it
+constants	value:c:@S@DIPROPHEADER@FI@dwSize	count/size	sizeof(m_deviceInfo) now: the wrong structure's size, kept as retail has it
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@Acquire#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@Create#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@Escape#*$@S@DIEFFESCAPE#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@GetCapabilities#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@GetDeviceInfo#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@GetProperty#&1$@S@_GUID#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@PollDevice#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@ReadState#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@SetCooperativeLevel#i#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@SetDataFormat#*1$@S@_DIDATAFORMAT#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@SetProperty#&1$@S@_GUID#*1$@S@DIPROPHEADER#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:InputDevice.cpp@S@CInputDevice@F@Unacquire#@hr	sdk:DP_OK	compared with DP_OK
+constants	operand(<):c:InputDeviceGroup.cpp@S@CInputDeviceGroup@F@Clear#@j	named	INPUT_GROUP_MAX_DEVICES
+constants	operand(<):c:InputDeviceGroup.cpp@S@CInputDeviceGroup@F@FillFrom#**$@S@CGameDevice#I#I#@j	named	INPUT_GROUP_MAX_DEVICES
+constants	operand(>=):c:@S@CInputDeviceGroup@FI@m_count	named	INPUT_GROUP_MAX_DEVICES
+constants	operand(>=):c:InputDeviceGroup.cpp@S@CInputDeviceGroup@F@FillFrom#**$@S@CGameDevice#I#I#@n	named	INPUT_GROUP_MAX_DEVICES
+constants	return:c:@S@CInputDeviceGroup@F@Add#*$@S@CGameDevice#	keep	b32: false and true
+constants	return:c:@S@CInputDeviceGroup@F@FillFrom#**$@S@CGameDevice#I#I#	keep	b32: false and true
+constants	value:c:@S@CInputDeviceGroup@FI@m_count	count/size	an empty group
+constants	value:c:@S@CInputDeviceGroup@FI@m_reserved00	count/size	an empty group
+constants	index:c:@S@DIJOYSTATE2@FI@rgbButtons	count/size	the button's number, beside INPUT_BUTTON<n>
+constants	return:c:@S@CJoystickDevice@F@ConfigureAxes#	keep	b32: false and true
+constants	return:c:@S@CJoystickDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	keep	b32: false and true
+constants	return:c:@S@CJoystickDevice@F@Poll#	keep	b32: false and true
+constants	value:c:@S@CGameDevice@F@Create#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#	keep	b32 result, tested with ! now
+constants	value:c:@S@CInputDevice@F@PollDevice#	keep	b32 result, tested with ! now
+constants	value:c:@S@CInputDevice@F@SetCooperativeLevel#i#	keep	b32 result, tested with ! now
+constants	value:c:@S@CInputDevice@F@SetDataFormat#*1$@S@_DIDATAFORMAT#	keep	b32 result, tested with ! now
+constants	value:c:@S@CInputDevice@F@SetProperty#&1$@S@_GUID#*1$@S@DIPROPHEADER#	keep	b32 result, tested with ! now
+constants	value:c:@S@CInputDevice@F@SetPropertyDword#&1$@S@_GUID#i#i#i#	keep	b32 result, tested with ! now
+constants	value:c:@S@CInputDevice@FI@m_stateBufferSize	count/size	bytes
+constants	value:c:@S@CJoystickDevice@F@ConfigureAxes#	keep	b32 result, tested with ! now
+constants	return:c:@S@CKeyboardDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	keep	b32: false and true
+constants	return:c:@S@CKeyboardDevice@F@Poll#	keep	b32: false and true
+constants	index:c:@S@_DIMOUSESTATE@FI@rgbButtons	count/size	the button's number, beside INPUT_BUTTON<n>
+constants	return:c:@S@CMouseDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	keep	b32: false and true
+constants	return:c:@S@CMouseDevice@F@Poll#	keep	b32: false and true
+constants	value:c:@S@CMouseDevice@F@IsReady#	keep	b32 result, tested with ! now
 constants	call:c:@S@CDirectSoundBuffer@F@Lock#i#i#**c#*l#S0_#S2_#i#:argument:7	keep	SDK: no lock flags
 constants	call:c:@S@CDirectSoundBuffer@F@SetCurrentPosition#i#:argument:1	keep	the start of the buffer
 constants	call:c:@S@CDirectSoundMgrStream@F@Term#I#:argument:1	keep	BOOL now: FALSE and TRUE
@@ -390,6 +516,132 @@ constants	extent:c:@g_szMsg	count/size	text buffer
 constants	extent:c:NetMgrReportError.cpp@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S@szLine	count/size	text buffer
 constants	value:c:@g_code	keep	no error yet
 constants	value:c:@g_hr	sdk:DP_OK	no error yet
+names	class:CGameDevice	proven	Get Medieval holds its RTTI
+names	class:CInputDevice	proven	Get Medieval holds its RTTI
+names	class:CJoystickDevice	keep	named for what it is; no build names it
+names	class:CKeyboardBindings	keep	named for what it is; no build names it
+names	class:CKeyboardDevice	proven	Get Medieval holds its RTTI
+names	class:CMouseDevice	keep	named for what it is; no build names it
+names	enum:InputBindingSlot	keep	read with every reader and writer in the library; the name fits
+names	enumerator:DIN_CREATE_ASYNC_KEYBOARD	keep	read with every reader and writer in the library; the name fits
+names	enumerator:DIN_CREATE_NO_JOYSTICKS	keep	read with every reader and writer in the library; the name fits
+names	enumerator:DIN_CREATE_NO_KEYBOARD	keep	read with every reader and writer in the library; the name fits
+names	enumerator:DIN_CREATE_NO_MOUSE	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BINDING_COUNT	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BUTTON0	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BUTTON1	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BUTTON2	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BUTTON3	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BUTTON4	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BUTTON5	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BUTTON6	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BUTTON7	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BUTTON8	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BUTTON9	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_BUTTON_MASK	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_DOWN	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_LEFT	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_RIGHT	keep	read with every reader and writer in the library; the name fits
+names	enumerator:INPUT_UP	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_BUTTON0	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_BUTTON1	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_BUTTON2	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_BUTTON3	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_BUTTON4	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_BUTTON5	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_BUTTON6	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_BUTTON7	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_BUTTON8	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_DOWN	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_LEFT	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_RIGHT	keep	read with every reader and writer in the library; the name fits
+names	enumerator:InputBindingSlot::INPUT_BINDING_UP	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectInputMgr::m_deviceGroups	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectInputMgr::m_directInput	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectInputMgr::m_flags	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectInputMgr::m_hinst	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectInputMgr::m_joysticks	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectInputMgr::m_keyboard	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectInputMgr::m_mouse	keep	read with every reader and writer in the library; the name fits
+names	field:CDirectInputMgr::m_owner	keep	read with every reader and writer in the library; the name fits
+names	field:CInputDevice::m_buttonLatch	keep	read with every reader and writer in the library; the name fits
+names	field:CInputDevice::m_caps	keep	read with every reader and writer in the library; the name fits
+names	field:CInputDevice::m_device	keep	read with every reader and writer in the library; the name fits
+names	field:CInputDevice::m_device2	keep	read with every reader and writer in the library; the name fits
+names	field:CInputDevice::m_deviceInfo	keep	read with every reader and writer in the library; the name fits
+names	field:CInputDevice::m_heldButtons	keep	read with every reader and writer in the library; the name fits
+names	field:CInputDevice::m_hwnd	keep	read with every reader and writer in the library; the name fits
+names	field:CInputDevice::m_padc	todo	unread storage in this game
+names	field:CInputDevice::m_pressedButtons	keep	read with every reader and writer in the library; the name fits
+names	field:CInputDevice::m_prop	keep	read with every reader and writer in the library; the name fits
+names	field:CInputDevice::m_stateBuffer	keep	read with every reader and writer in the library; the name fits
+names	field:CInputDevice::m_stateBufferSize	keep	read with every reader and writer in the library; the name fits
+names	field:CJoystickDevice::m_createFlags	keep	read with every reader and writer in the library; the name fits
+names	field:CKeyboardBindings::m_keys	keep	read with every reader and writer in the library; the name fits
+names	field:CKeyboardDevice::m_createFlags	keep	read with every reader and writer in the library; the name fits
+names	field:CKeyboardDevice::m_keyBindings	keep	read with every reader and writer in the library; the name fits
+names	field:CMouseDevice::m_createFlags	keep	read with every reader and writer in the library; the name fits
+names	field:CMouseDevice::m_pad2b8	todo	unread storage in this game
+names	field:DinJoystickEnumFn::m_body	todo	unused now: the callback has the type EnumDevices wants; take it out with the header
+names	field:DinJoystickEnumFn::m_sdk	todo	unused now: the callback has the type EnumDevices wants; take it out with the header
+names	function:DinEnumJoystickCallback	keep	read with every reader and writer in the library; the name fits
+names	macro:DIRECTINPUT_VERSION	keep	read with every reader and writer in the library; the name fits
+names	macro:UPDATE_BUTTON_EDGE	rename:UpdateButtonEdge	not applied; an inline member, see the proposals: with it the keyboard's Poll needs no block of its own
+names	method:CDirectInputMgr::Create	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::CreateDeviceGroup	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::EnumerateJoysticks	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::FreeDeviceGroups	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::GetErrorString	rename:ReportError	done; it returns nothing and reports, as CDirectDrawMgr::ReportError and CNetMgr::ReportError do
+names	method:CDirectInputMgr::GetJoystick	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::GetKeyboard	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::GetMouse	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::InitializeKeyboard	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::InitializeMouse	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::PollAll	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::PollJoysticks	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::ReadAll	rename:PollKeyboardAndMouse	not applied, GruntzMgr.cpp and Play.cpp call it; it polls the two and clears the joysticks
+names	method:CDirectInputMgr::ResetJoystickStates	keep	read with every reader and writer in the library; the name fits
+names	method:CDirectInputMgr::Shutdown	keep	read with every reader and writer in the library; the name fits
+names	method:CGameDevice::Create	keep	read with every reader and writer in the library; the name fits
+names	method:CGameDevice::Poll	keep	read with every reader and writer in the library; the name fits
+names	method:CGameDevice::ReleaseDevices	keep	read with every reader and writer in the library; the name fits
+names	method:CGameDevice::ResetState	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::Acquire	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::Create	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::Escape	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::GetCapabilities	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::GetDeviceInfo	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::GetHeldButtons	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::GetPressedButtons	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::GetProperty	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::IsValid	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::PollDevice	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::ReadState	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::ReleaseDevices	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::SetCooperativeLevel	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::SetDataFormat	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::SetProperty	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::SetPropertyDword	keep	read with every reader and writer in the library; the name fits
+names	method:CInputDevice::Unacquire	keep	read with every reader and writer in the library; the name fits
+names	method:CJoystickDevice::ConfigureAxes	keep	read with every reader and writer in the library; the name fits
+names	method:CJoystickDevice::CreateDevice	keep	read with every reader and writer in the library; the name fits
+names	method:CJoystickDevice::Poll	keep	read with every reader and writer in the library; the name fits
+names	method:CJoystickDevice::ReleaseDevices	keep	read with every reader and writer in the library; the name fits
+names	method:CKeyboardBindings::Clear	keep	read with every reader and writer in the library; the name fits
+names	method:CKeyboardDevice::ConfigureDefaultBindings	keep	read with every reader and writer in the library; the name fits
+names	method:CKeyboardDevice::CreateDevice	keep	read with every reader and writer in the library; the name fits
+names	method:CKeyboardDevice::Poll	keep	read with every reader and writer in the library; the name fits
+names	method:CKeyboardDevice::ReleaseDevices	keep	read with every reader and writer in the library; the name fits
+names	method:CKeyboardDevice::SetKeyBinding	keep	read with every reader and writer in the library; the name fits
+names	method:CMouseDevice::CreateDevice	keep	read with every reader and writer in the library; the name fits
+names	method:CMouseDevice::IsReady	keep	read with every reader and writer in the library; the name fits
+names	method:CMouseDevice::Poll	keep	read with every reader and writer in the library; the name fits
+names	method:CMouseDevice::ReleaseDevices	keep	read with every reader and writer in the library; the name fits
+names	typedef:DirectInputCreateFlags	keep	read with every reader and writer in the library; the name fits
+names	typedef:InputButtonFlags	keep	read with every reader and writer in the library; the name fits
+names	union:DinJoystickEnumFn	todo	unused now: the callback has the type EnumDevices wants; take it out with the header
+names	file:InputMgrPtr.h	keep	read with every reader and writer in the library; the name fits
+names	global:g_inputMgr	keep	read with every reader and writer in the library; the name fits
 names	class:SoundBufferInstance	keep	named for what it is; no build or source names it
 names	class:SoundSample	keep	named for what it is; no build or source names it
 names	field:CDirectSoundBuffer::m_baseFrequency	keep	read with every reader and writer in the library; the name fits

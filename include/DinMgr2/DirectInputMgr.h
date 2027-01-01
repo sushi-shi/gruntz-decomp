@@ -103,7 +103,7 @@ public:
         i32 unused
     );
 
-    static void GetErrorString(char* file, i32 line, i32 hr);
+    static void ReportError(char* file, i32 line, HRESULT hr);
 
     IDirectInputA* m_directInput;
 

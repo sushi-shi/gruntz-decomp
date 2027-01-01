@@ -140,3 +140,62 @@ which of them were left.
   nothing tests it.
 - `m_midiAvailable` is read by `VideoConfig.cpp` itself (3 sites): an accessor
   `IsEnabled()` beside `SetEnabled()` would hide it.
+
+## DinMgr2
+
+`DirectInputMgr.h` is in no lane's list; twenty-one sources include it, so only
+the declaration of `ReportError` was changed here. Together the next three were
+compiled in all of them: every function of the library stays exact, no best
+score falls anywhere, and `CGruntzMgr::Setup` rises from 99.17 to 99.41.
+
+- **The edge helper is an inline member, not a macro.** In place of
+  `UPDATE_BUTTON_EDGE`, in `CInputDevice`:
+
+  ```cpp
+  void UpdateButtonEdge(u32 bit) {
+      if (m_heldButtons & bit) {
+          if (m_buttonLatch & bit) {
+              m_pressedButtons &= ~bit;
+          } else {
+              m_buttonLatch |= bit;
+          }
+      } else {
+          m_buttonLatch &= ~bit;
+      }
+  }
+  ```
+
+  called as `UpdateButtonEdge(IDX(INPUT_BUTTON0))`. Retail's keyboard `Poll`
+  tests button 7 against a register that still holds 0x80 from the key tests.
+  The macro puts the constant in the instruction; a parameter, like the block
+  with a local `bit` that stands in `KeyboardDevice.cpp` for it now, does not.
+  With the member that block goes away and the twelve calls are alike.
+- **Inline destructors**: `~CKeyboardDevice` (0x133300), `~CJoystickDevice`
+  (0x133460), `~CMouseDevice` (0x1334f0) and `CGameDevice::ResetState`
+  (0x1332c0) belong in the class bodies. They stand in retail's `DinMgr2`
+  object behind every plain function, among the deleting destructors and the
+  header's other inlines, and not in the objects of their own classes.
+- **`DinJoystickEnumFn`**, the union around the callback, has no user any more:
+  `DinEnumJoystickCallback` has the type `EnumDevices` takes.
+- **Typed flags**: `DirectInputCreateFlags` for `m_flags`, both
+  `m_createFlags`-style members and the `flags` parameters; the casts at each
+  `HAS` go away. `GruntzMgr.cpp` passes them.
+- **Return types**, same bytes: `b32` for every `i32` result of the library's
+  classes except `GetDeviceInfo` and its like; the definitions say so already.
+- **`CDirectInputMgr::ReadAll`** polls the keyboard and the mouse and clears
+  the joysticks: `PollKeyboardAndMouse`. `GruntzMgr.cpp` and `Play.cpp` call it.
+- **Two unread spans have the size of an SDK type**: `m_padc` of `CInputDevice`
+  is 0x10 bytes before the device information, a `GUID`; `m_pad2b8` of
+  `CMouseDevice` is 0x10 bytes, a `DIMOUSESTATE`. Leads, no build reads them.
+- `CInputDeviceGroup::Poll()` and `IsPressed()` of `cleanup-menus.md` and
+  `cleanup-states.md` cannot have their bodies in `InputDeviceGroup.h`, which
+  only names `CGameDevice`: declare them there and define them in
+  `DirectInputMgr.h` behind that class.
+
+## All four libraries
+
+- **Objects without function packaging.** In `NetMgr.cpp`, `DinMgr2.cpp` and
+  `MidiMgr.cpp` retail has every inline function behind the last plain one; in
+  `DSndMgr.cpp` they stand between the plain functions, where cl emits them.
+  That is what a library built without `/Gy` leaves. `/O2` implies `/Gy` in our
+  flags. A lead for the exact link, not tried.

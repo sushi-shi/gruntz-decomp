@@ -9,34 +9,37 @@
 #include <string.h>
 
 RVA(0x001342c0, 0x95)
-i32 CMouseDevice::CreateDevice(IDirectInputA* di, const GUID* guid, HWND owner, u32 flags) {
+b32 CMouseDevice::CreateDevice(IDirectInputA* di, const GUID* guid, HWND owner, u32 flags) {
     if (di == NULL) {
-        return 0;
+        return false;
     }
     if (owner == NULL) {
-        return 0;
+        return false;
     }
-    if (CGameDevice::Create(di, guid, owner) == 0) {
-        return 0;
+    if (!CGameDevice::Create(di, guid, owner)) {
+        return false;
     }
     m_createFlags = flags;
-    if (SetDataFormat(&c_dfDIMouse) == 0) {
-        return 0;
+    if (!SetDataFormat(&c_dfDIMouse)) {
+        return false;
     }
     u8* state = new u8[sizeof(DIMOUSESTATE)];
     if (state == NULL) {
-        return 0;
+        return false;
     }
     m_stateBuffer = state;
     m_stateBufferSize = sizeof(DIMOUSESTATE);
-    if (SetCooperativeLevel(DISCL_NONEXCLUSIVE | DISCL_FOREGROUND) == 0) {
-        return 0;
+    if (!SetCooperativeLevel(DISCL_NONEXCLUSIVE | DISCL_FOREGROUND)) {
+        return false;
     }
-    return IsReady() != 0;
+    if (!IsReady()) {
+        return false;
+    }
+    return true;
 }
 RVA(0x00134360, 0x33)
 void CMouseDevice::ReleaseDevices() {
-    if (m_stateBuffer) {
+    if (m_stateBuffer != NULL) {
         delete[] static_cast<u8*>(m_stateBuffer);
         m_stateBuffer = NULL;
         m_stateBufferSize = 0;
@@ -45,20 +48,20 @@ void CMouseDevice::ReleaseDevices() {
 }
 
 RVA(0x001343a0, 0xb)
-i32 CMouseDevice::IsReady() {
+b32 CMouseDevice::IsReady() {
     return m_device2 != NULL;
 }
 
 RVA(0x001343b0, 0x27e)
-i32 CMouseDevice::Poll() {
+b32 CMouseDevice::Poll() {
     m_pressedButtons = 0;
     m_heldButtons = 0;
     if (ReadState() == NULL) {
-        return 0;
+        return false;
     }
     DIMOUSESTATE* ms = static_cast<DIMOUSESTATE*>(m_stateBuffer);
     if (ms == NULL) {
-        return 0;
+        return false;
     }
     if (ms->lX < 0) {
         m_pressedButtons |= IDX(INPUT_LEFT);
@@ -93,5 +96,5 @@ i32 CMouseDevice::Poll() {
     UPDATE_BUTTON_EDGE(INPUT_RIGHT);
     UPDATE_BUTTON_EDGE(INPUT_UP);
     UPDATE_BUTTON_EDGE(INPUT_DOWN);
-    return 1;
+    return true;
 }

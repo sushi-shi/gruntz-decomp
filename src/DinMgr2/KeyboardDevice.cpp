@@ -9,31 +9,31 @@
 #include <string.h>
 
 RVA(0x00133b50, 0x97)
-i32 CKeyboardDevice::CreateDevice(IDirectInputA* di, const GUID* guid, HWND owner, u32 flags) {
+b32 CKeyboardDevice::CreateDevice(IDirectInputA* di, const GUID* guid, HWND owner, u32 flags) {
     if (di == NULL) {
-        return 0;
+        return false;
     }
     if (owner == NULL) {
-        return 0;
+        return false;
     }
-    if (CGameDevice::Create(di, guid, owner) == 0) {
-        return 0;
+    if (!CGameDevice::Create(di, guid, owner)) {
+        return false;
     }
     m_createFlags = flags;
     ConfigureDefaultBindings();
-    if (SetDataFormat(&c_dfDIKeyboard) == 0) {
-        return 0;
+    if (!SetDataFormat(&c_dfDIKeyboard)) {
+        return false;
     }
-    if (SetCooperativeLevel(DISCL_NONEXCLUSIVE | DISCL_FOREGROUND) == 0) {
-        return 0;
+    if (!SetCooperativeLevel(DISCL_NONEXCLUSIVE | DISCL_FOREGROUND)) {
+        return false;
     }
     u8* state = new u8[KEYBOARD_STATE_BUFFER_SIZE];
     if (state == NULL) {
-        return 0;
+        return false;
     }
     m_stateBuffer = state;
     m_stateBufferSize = KEYBOARD_STATE_BUFFER_SIZE;
-    return 1;
+    return true;
 }
 
 RVA(0x00133bf0, 0x33)
@@ -74,12 +74,12 @@ void CKeyboardDevice::ConfigureDefaultBindings() {
 }
 
 RVA(0x00133d00, 0x55e)
-i32 CKeyboardDevice::Poll() {
+b32 CKeyboardDevice::Poll() {
     m_pressedButtons = 0;
     m_heldButtons = 0;
     if (!HAS(static_cast<DirectInputCreateFlags>(m_createFlags), DIN_CREATE_ASYNC_KEYBOARD)) {
         if (ReadState() == NULL) {
-            return 0;
+            return false;
         }
     }
     if (HAS(static_cast<DirectInputCreateFlags>(m_createFlags), DIN_CREATE_ASYNC_KEYBOARD)) {
@@ -172,71 +172,14 @@ i32 CKeyboardDevice::Poll() {
     }
 
     m_heldButtons = m_pressedButtons;
-    if (m_heldButtons & IDX(INPUT_BUTTON0)) {
-        if (m_buttonLatch & IDX(INPUT_BUTTON0)) {
-            m_pressedButtons &= ~IDX(INPUT_BUTTON0);
-        } else {
-            m_buttonLatch |= IDX(INPUT_BUTTON0);
-        }
-    } else {
-        m_buttonLatch &= ~IDX(INPUT_BUTTON0);
-    }
-    if (m_heldButtons & IDX(INPUT_BUTTON1)) {
-        if (m_buttonLatch & IDX(INPUT_BUTTON1)) {
-            m_pressedButtons &= ~IDX(INPUT_BUTTON1);
-        } else {
-            m_buttonLatch |= IDX(INPUT_BUTTON1);
-        }
-    } else {
-        m_buttonLatch &= ~IDX(INPUT_BUTTON1);
-    }
-    if (m_heldButtons & IDX(INPUT_BUTTON2)) {
-        if (m_buttonLatch & IDX(INPUT_BUTTON2)) {
-            m_pressedButtons &= ~IDX(INPUT_BUTTON2);
-        } else {
-            m_buttonLatch |= IDX(INPUT_BUTTON2);
-        }
-    } else {
-        m_buttonLatch &= ~IDX(INPUT_BUTTON2);
-    }
-    if (m_heldButtons & IDX(INPUT_BUTTON3)) {
-        if (m_buttonLatch & IDX(INPUT_BUTTON3)) {
-            m_pressedButtons &= ~IDX(INPUT_BUTTON3);
-        } else {
-            m_buttonLatch |= IDX(INPUT_BUTTON3);
-        }
-    } else {
-        m_buttonLatch &= ~IDX(INPUT_BUTTON3);
-    }
-    if (m_heldButtons & IDX(INPUT_BUTTON4)) {
-        if (m_buttonLatch & IDX(INPUT_BUTTON4)) {
-            m_pressedButtons &= ~IDX(INPUT_BUTTON4);
-        } else {
-            m_buttonLatch |= IDX(INPUT_BUTTON4);
-        }
-    } else {
-        m_buttonLatch &= ~IDX(INPUT_BUTTON4);
-    }
-    if (m_heldButtons & IDX(INPUT_BUTTON5)) {
-        if (m_buttonLatch & IDX(INPUT_BUTTON5)) {
-            m_pressedButtons &= ~IDX(INPUT_BUTTON5);
-        } else {
-            m_buttonLatch |= IDX(INPUT_BUTTON5);
-        }
-    } else {
-        m_buttonLatch &= ~IDX(INPUT_BUTTON5);
-    }
-    if (m_heldButtons & IDX(INPUT_BUTTON6)) {
-        if (m_buttonLatch & IDX(INPUT_BUTTON6)) {
-            m_pressedButtons &= ~IDX(INPUT_BUTTON6);
-        } else {
-            m_buttonLatch |= IDX(INPUT_BUTTON6);
-        }
-    } else {
-        m_buttonLatch &= ~IDX(INPUT_BUTTON6);
-    }
+    UPDATE_BUTTON_EDGE(INPUT_BUTTON0);
+    UPDATE_BUTTON_EDGE(INPUT_BUTTON1);
+    UPDATE_BUTTON_EDGE(INPUT_BUTTON2);
+    UPDATE_BUTTON_EDGE(INPUT_BUTTON3);
+    UPDATE_BUTTON_EDGE(INPUT_BUTTON4);
+    UPDATE_BUTTON_EDGE(INPUT_BUTTON5);
+    UPDATE_BUTTON_EDGE(INPUT_BUTTON6);
     {
-
         u32 bit = IDX(INPUT_BUTTON7);
         if (m_heldButtons & bit) {
             if (m_buttonLatch & bit) {
@@ -248,41 +191,9 @@ i32 CKeyboardDevice::Poll() {
             m_buttonLatch &= ~bit;
         }
     }
-    if (m_heldButtons & IDX(INPUT_LEFT)) {
-        if (m_buttonLatch & IDX(INPUT_LEFT)) {
-            m_pressedButtons &= ~IDX(INPUT_LEFT);
-        } else {
-            m_buttonLatch |= IDX(INPUT_LEFT);
-        }
-    } else {
-        m_buttonLatch &= ~IDX(INPUT_LEFT);
-    }
-    if (m_heldButtons & IDX(INPUT_RIGHT)) {
-        if (m_buttonLatch & IDX(INPUT_RIGHT)) {
-            m_pressedButtons &= ~IDX(INPUT_RIGHT);
-        } else {
-            m_buttonLatch |= IDX(INPUT_RIGHT);
-        }
-    } else {
-        m_buttonLatch &= ~IDX(INPUT_RIGHT);
-    }
-    if (m_heldButtons & IDX(INPUT_UP)) {
-        if (m_buttonLatch & IDX(INPUT_UP)) {
-            m_pressedButtons &= ~IDX(INPUT_UP);
-        } else {
-            m_buttonLatch |= IDX(INPUT_UP);
-        }
-    } else {
-        m_buttonLatch &= ~IDX(INPUT_UP);
-    }
-    if (m_heldButtons & IDX(INPUT_DOWN)) {
-        if (m_buttonLatch & IDX(INPUT_DOWN)) {
-            m_pressedButtons &= ~IDX(INPUT_DOWN);
-        } else {
-            m_buttonLatch |= IDX(INPUT_DOWN);
-        }
-    } else {
-        m_buttonLatch &= ~IDX(INPUT_DOWN);
-    }
-    return 1;
+    UPDATE_BUTTON_EDGE(INPUT_LEFT);
+    UPDATE_BUTTON_EDGE(INPUT_RIGHT);
+    UPDATE_BUTTON_EDGE(INPUT_UP);
+    UPDATE_BUTTON_EDGE(INPUT_DOWN);
+    return true;
 }

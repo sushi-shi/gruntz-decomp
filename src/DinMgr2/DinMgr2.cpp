@@ -17,37 +17,37 @@
 #define DINMGR2_FILE "C:\\Proj\\DinMgr2\\DinMgr2.cpp"
 
 RVA(0x00132ce0, 0xae)
-i32 CDirectInputMgr::Create(HWND owner, HINSTANCE hinst, u32 flags) {
+b32 CDirectInputMgr::Create(HWND owner, HINSTANCE hinst, u32 flags) {
     if (owner == NULL) {
-        return 0;
+        return false;
     }
     if (hinst == NULL) {
-        return 0;
+        return false;
     }
-    i32 hr = DirectInputCreateA(hinst, DIRECTINPUT_VERSION, &m_directInput, NULL);
-    if (hr != 0) {
-        GetErrorString(DINMGR2_FILE, 50, hr);
-        return 0;
+    HRESULT hr = DirectInputCreateA(hinst, DIRECTINPUT_VERSION, &m_directInput, NULL);
+    if (hr != DI_OK) {
+        ReportError(DINMGR2_FILE, 50, hr);
+        return false;
     }
     m_owner = owner;
     m_hinst = hinst;
     m_flags = flags;
     if (!HAS(static_cast<DirectInputCreateFlags>(flags), DIN_CREATE_NO_KEYBOARD)) {
-        if (InitializeKeyboard(flags) == 0) {
-            return 0;
+        if (!InitializeKeyboard(flags)) {
+            return false;
         }
     }
     if (!HAS(static_cast<DirectInputCreateFlags>(m_flags), DIN_CREATE_NO_MOUSE)) {
-        if (InitializeMouse(flags) == 0) {
-            return 0;
+        if (!InitializeMouse(flags)) {
+            return false;
         }
     }
     if (!HAS(static_cast<DirectInputCreateFlags>(m_flags), DIN_CREATE_NO_JOYSTICKS)) {
-        if (EnumerateJoysticks(flags) == 0) {
-            return 0;
+        if (!EnumerateJoysticks(flags)) {
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00132d90, 0x82)
@@ -59,10 +59,7 @@ void CDirectInputMgr::Shutdown() {
     SAFE_DELETE(m_keyboard);
     i32 n = m_joysticks.GetSize();
     for (i32 i = 0; i < n; i++) {
-        CJoystickDevice* d = GetJoystick(i);
-        if (d != NULL) {
-            delete d;
-        }
+        delete GetJoystick(i);
     }
     m_joysticks.RemoveAll();
     FreeDeviceGroups();
@@ -71,59 +68,50 @@ void CDirectInputMgr::Shutdown() {
 }
 
 RVA(0x00132e20, 0xb1)
-i32 CDirectInputMgr::InitializeKeyboard(u32 flags) {
-    IDirectInputA* di = m_directInput;
-    if (di == NULL) {
-        return 0;
+b32 CDirectInputMgr::InitializeKeyboard(u32 flags) {
+    if (m_directInput == NULL) {
+        return false;
     }
-    CKeyboardDevice* keyboard = new CKeyboardDevice;
-    m_keyboard = keyboard;
-    if (keyboard->CreateDevice(m_directInput, &GUID_SysKeyboard, m_owner, flags) == 0) {
-        if (m_keyboard != NULL) {
-            delete m_keyboard;
-        }
+    m_keyboard = new CKeyboardDevice;
+    if (!m_keyboard->CreateDevice(m_directInput, &GUID_SysKeyboard, m_owner, flags)) {
+        delete m_keyboard;
         m_keyboard = NULL;
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00132ee0, 0x9a)
-i32 CDirectInputMgr::InitializeMouse(u32 flags) {
-    IDirectInputA* di = m_directInput;
-    if (di == NULL) {
-        return 0;
+b32 CDirectInputMgr::InitializeMouse(u32 flags) {
+    if (m_directInput == NULL) {
+        return false;
     }
-    CMouseDevice* mouse = new CMouseDevice;
-    m_mouse = mouse;
-    if (mouse->CreateDevice(m_directInput, &GUID_SysMouse, m_owner, flags) == 0) {
-        if (m_mouse != NULL) {
-            delete m_mouse;
-        }
+    m_mouse = new CMouseDevice;
+    if (!m_mouse->CreateDevice(m_directInput, &GUID_SysMouse, m_owner, flags)) {
+        delete m_mouse;
         m_mouse = NULL;
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00132f80, 0x3d)
-i32 CDirectInputMgr::EnumerateJoysticks(u32) {
-    IDirectInputA* di = m_directInput;
-    if (di == NULL) {
-        return 0;
+b32 CDirectInputMgr::EnumerateJoysticks(u32) {
+    if (m_directInput == NULL) {
+        return false;
     }
-    DinJoystickEnumFn cb;
-    cb.m_body = DinEnumJoystickCallback;
-    i32 hr = di->EnumDevices(DIDEVTYPE_JOYSTICK, cb.m_sdk, this, DIEDFL_ATTACHEDONLY);
-    if (hr != 0) {
-        GetErrorString(DINMGR2_FILE, 251, hr);
-        return 0;
+    HRESULT hr =
+        m_directInput
+            ->EnumDevices(DIDEVTYPE_JOYSTICK, DinEnumJoystickCallback, this, DIEDFL_ATTACHEDONLY);
+    if (hr != DI_OK) {
+        ReportError(DINMGR2_FILE, 251, hr);
+        return false;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00132fc0, 0xb8)
-i32 __stdcall DinEnumJoystickCallback(LPCDIDEVICEINSTANCEA instance, void* ref) {
+BOOL __stdcall DinEnumJoystickCallback(LPCDIDEVICEINSTANCEA instance, LPVOID ref) {
     if (instance == NULL) {
         return DIENUM_CONTINUE;
     }
@@ -132,12 +120,13 @@ i32 __stdcall DinEnumJoystickCallback(LPCDIDEVICEINSTANCEA instance, void* ref) 
         return DIENUM_CONTINUE;
     }
     CJoystickDevice* joystick = new CJoystickDevice;
-    if (joystick
-            ->CreateDevice(mgr->m_directInput, &instance->guidInstance, mgr->m_owner, mgr->m_flags)
-        == 0) {
-        if (joystick != NULL) {
-            delete joystick;
-        }
+    if (!joystick->CreateDevice(
+            mgr->m_directInput,
+            &instance->guidInstance,
+            mgr->m_owner,
+            mgr->m_flags
+        )) {
+        delete joystick;
         return DIENUM_CONTINUE;
     }
     if (joystick != NULL) {
@@ -147,7 +136,7 @@ i32 __stdcall DinEnumJoystickCallback(LPCDIDEVICEINSTANCEA instance, void* ref) 
 }
 
 RVA(0x00133080, 0x4a)
-i32 CDirectInputMgr::PollAll() {
+b32 CDirectInputMgr::PollAll() {
     b32 failed = false;
     if (m_keyboard != NULL && m_keyboard->Poll() == 0) {
         failed = true;
@@ -155,14 +144,14 @@ i32 CDirectInputMgr::PollAll() {
     if (m_mouse != NULL && m_mouse->Poll() == 0) {
         failed = true;
     }
-    if (PollJoysticks() == 0) {
+    if (!PollJoysticks()) {
         failed = true;
     }
-    return failed == false;
+    return !failed;
 }
 
 RVA(0x001330d0, 0x3a)
-i32 CDirectInputMgr::PollJoysticks() {
+b32 CDirectInputMgr::PollJoysticks() {
     b32 failed = false;
     i32 n = m_joysticks.GetSize();
     for (i32 i = 0; i < n; i++) {
@@ -171,11 +160,11 @@ i32 CDirectInputMgr::PollJoysticks() {
             failed = true;
         }
     }
-    return failed == false;
+    return !failed;
 }
 
 RVA(0x00133110, 0x4a)
-i32 CDirectInputMgr::ReadAll() {
+b32 CDirectInputMgr::ReadAll() {
     b32 failed = false;
     if (m_keyboard != NULL && m_keyboard->Poll() == 0) {
         failed = true;
@@ -183,14 +172,14 @@ i32 CDirectInputMgr::ReadAll() {
     if (m_mouse != NULL && m_mouse->Poll() == 0) {
         failed = true;
     }
-    if (ResetJoystickStates() == 0) {
+    if (!ResetJoystickStates()) {
         failed = true;
     }
-    return failed == false;
+    return !failed;
 }
 
 RVA(0x00133160, 0x3a)
-i32 CDirectInputMgr::ResetJoystickStates() {
+b32 CDirectInputMgr::ResetJoystickStates() {
     b32 failed = false;
     i32 n = m_joysticks.GetSize();
     for (i32 i = 0; i < n; i++) {
@@ -199,7 +188,7 @@ i32 CDirectInputMgr::ResetJoystickStates() {
             failed = true;
         }
     }
-    return failed == false;
+    return !failed;
 }
 
 RVA(0x001331a0, 0x37)
@@ -221,7 +210,7 @@ CInputDeviceGroup* CDirectInputMgr::CreateDeviceGroup(CGameDevice** devices, i32
         return NULL;
     }
     CInputDeviceGroup* group = new CInputDeviceGroup;
-    if (group->FillFrom(devices, n, unused) == 0) {
+    if (!group->FillFrom(devices, n, unused)) {
         if (group != NULL) {
             group->Clear();
             delete group;
@@ -242,22 +231,16 @@ CInputDeviceGroup* CDirectInputMgr::CreateDeviceGroup(
     CGameDevice* dev5,
     i32 unused
 ) {
-    CGameDevice* buf[6];
-    buf[0] = dev0;
-    buf[1] = dev1;
-    buf[2] = dev2;
-    buf[3] = dev3;
-    buf[4] = dev4;
-    buf[5] = dev5;
-    return CreateDeviceGroup(buf, 6, unused);
+    CGameDevice* devices[] = {dev0, dev1, dev2, dev3, dev4, dev5};
+    return CreateDeviceGroup(devices, sizeof(devices) / sizeof(devices[0]), unused);
 }
 
 RVA(0x001332c0, 0x1e)
-i32 CGameDevice::ResetState() {
+b32 CGameDevice::ResetState() {
     m_buttonLatch = -1;
     m_pressedButtons = 0;
     m_heldButtons = 0;
-    return 1;
+    return true;
 }
 
 RVA_COMPGEN(0x001332e0, 0x1e, ??_GCKeyboardDevice@@UAEPAXI@Z)
