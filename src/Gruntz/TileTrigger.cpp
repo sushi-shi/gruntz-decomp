@@ -52,8 +52,8 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
 #include <Wwd/AniInline.h>
-#include <Wwd/LevelPlane.h>
 #include <Wwd/LogicRecordEvent.h>
+#include <Wwd/Plane.h>
 #include <ZTools/ZDArray.h>
 
 #include <string.h>

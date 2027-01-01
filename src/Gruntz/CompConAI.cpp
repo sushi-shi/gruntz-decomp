@@ -61,7 +61,7 @@
 #include <Lith/BDefs.h>
 #include <RectMacros.h>
 #include <Wap32/TileGeometry.h>
-#include <Wwd/LevelPlane.h>
+#include <Wwd/Plane.h>
 #include <Wwd/WwdFile.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
@@ -3270,7 +3270,7 @@ template void FreeNodePool<Coord>::Push(void* p);
 RVA_COMPGEN(0x000311b0, 0x14, ?Push@?$FreeNodePool@UCoord@@@@QAEXPAX@Z)
 
 RVA(0x000311e0, 0x4c)
-void CLevelPlane::SnapToTileCenter(Coord* out, i32 x, i32 y) {
+void CPlane::SnapToTileCenter(Coord* out, i32 x, i32 y) {
     Coord result;
     i32 sx = m_shiftX;
     i32 sy = m_shiftY;

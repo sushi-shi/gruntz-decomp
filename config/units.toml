@@ -416,8 +416,8 @@ flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
-unit = "levelplane"
-source = "src/Wwd/LevelPlane.cpp"
+unit = "plane"
+source = "src/Wwd/Plane.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 

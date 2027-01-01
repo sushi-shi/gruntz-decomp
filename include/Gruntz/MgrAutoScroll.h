@@ -7,6 +7,6 @@ extern i32 g_screenShakeAmplitudeX;
 extern i32 g_screenShakeAmplitudeY;
 extern i32 g_screenShakeMinDelayMs;
 extern i32 g_screenShakeMaxDelayMs;
-class CLevelPlane;
-extern CLevelPlane* g_backView;
+class CPlane;
+extern CPlane* g_backView;
 #endif // GRUNTZ_GRUNTZ_MGRAUTOSCROLL_H

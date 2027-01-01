@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_WWD_LEVELPLANE_H
-#define GRUNTZ_WWD_LEVELPLANE_H
+#ifndef GRUNTZ_WWD_PLANE_H
+#define GRUNTZ_WWD_PLANE_H
 
 #include <rva.h>
 
@@ -28,7 +28,7 @@ struct PlaneObjectRecord;
 struct WwdPlaneHeader;
 
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
-class CLevelPlane : public CWapObj {
+class CPlane : public CWapObj {
 public:
     LevelCoordRect* GetPlaneViewRect() {
         return &m_planeViewRect;
@@ -55,8 +55,8 @@ public:
         return m_tileRows;
     }
 
-    CLevelPlane(CWap* owner, i32 id, i32 flags);
-    virtual ~CLevelPlane() OVERRIDE;
+    CPlane(CWap* owner, i32 id, i32 flags);
+    virtual ~CPlane() OVERRIDE;
 
     RVA(0x00163a90, 0x17)
     virtual b32 IsValid() OVERRIDE {
@@ -204,4 +204,4 @@ public:
     CLAMP_TO_EXTENT(pixelX, (plane)->GetPlanePixelWidth())                                         \
     CLAMP_TO_EXTENT(pixelY, (plane)->GetPlanePixelHeight())
 
-#endif // GRUNTZ_WWD_LEVELPLANE_H
+#endif // GRUNTZ_WWD_PLANE_H

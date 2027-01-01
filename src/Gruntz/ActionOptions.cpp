@@ -19,8 +19,8 @@
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
-#include <Wwd/LevelPlane.h>
 #include <Wwd/PageMgr.h>
+#include <Wwd/Plane.h>
 #include <Wwd/WwdFile.h>
 
 #include <string.h>
@@ -378,7 +378,7 @@ i32 CActionOptions::Load(CArchiver* s) {
 }
 
 RVA(0x0000a000, 0xac)
-void CLevelPlane::WorldToViewport(LONG* px, LONG* py) {
+void CPlane::WorldToViewport(LONG* px, LONG* py) {
     if (m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
         if (*px < 0) {
             *px += m_planePixelWidth;

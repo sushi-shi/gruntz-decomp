@@ -129,14 +129,14 @@ i32 DemoMover(CDynamic* owner) {
             }
 
             CGameLevel* level = record->GetWorld()->GetLevel();
-            CLevelPlane* mainPlane = level->m_mainPlane;
+            CPlane* mainPlane = level->m_mainPlane;
             mainPlane->SetScrollPosition(cameraX, cameraY);
 
             i32 scrollX = level->m_mainPlane->GetScrollPixelX();
             i32 scrollY = level->m_mainPlane->GetScrollPixelY();
             for (i32 i = 0; i < level->m_planes.GetSize(); i++) {
                 if (i != level->m_mainIndex) {
-                    CLevelPlane* plane = static_cast<CLevelPlane*>(level->m_planes[i]);
+                    CPlane* plane = static_cast<CPlane*>(level->m_planes[i]);
                     plane->SetScrollPosition(scrollX, scrollY);
                 }
             }

@@ -1,6 +1,6 @@
 # WWD byte storage and record views
 
-This family contains eight spelled casts: six in `GameLevel.cpp` and two in `LevelPlane.cpp`. The decompression result still passes through an intermediate `WwdHeader*`. That detour is a retained reconstruction choice, not an SDK requirement or evidence that a C++ header object was constructed inside the buffer. The table accounts for every expression.
+This family contains eight spelled casts: six in `GameLevel.cpp` and two in `Plane.cpp`. The decompression result still passes through an intermediate `WwdHeader*`. That detour is a retained reconstruction choice, not an SDK requirement or evidence that a C++ header object was constructed inside the buffer. The table accounts for every expression.
 
 ## Every site
 
@@ -12,8 +12,8 @@ This family contains eight spelled casts: six in `GameLevel.cpp` and two in `Lev
 | W4: [plane headers](../../../src/Wwd/GameLevel.cpp#L166) | `reinterpret_cast<const WwdPlaneHeader*>(block + source->m_planesOffset)` | `char*` at a file offset → record pointer, then a contiguous plane-record walk. |
 | W5: [tile-description table](../../../src/Wwd/GameLevel.cpp#L177) | `reinterpret_cast<WwdTileDescTable*>(block + source->m_tileDescriptionsOffset)` | `char*` at a file offset → count/header and variable descriptor tail. |
 | W6: [InflateMainBlock](../../../src/Wwd/GameLevel.cpp#L1537) | `reinterpret_cast<Bytef*>(src) + src->m_headerSize` | `WwdHeader*` → unsigned-byte pointer, then skip the file header to obtain zlib input. |
-| W7: [CLevelPlane::Read](../../../src/Wwd/LevelPlane.cpp#L124) | `reinterpret_cast<const i32*>(blockBase + pd->m_tilesOffset)` | `const char*` → `const i32*`; copy the serialized tile-handle run into an owned integer array. |
-| W8: [LoadObjectRecords](../../../src/Wwd/LevelPlane.cpp#L545) | `reinterpret_cast<const PlaneObjectRecord*>(recordCursor)` | `const char*` → fixed object-record prefix followed by four length-counted strings. |
+| W7: [CPlane::Read](../../../src/Wwd/Plane.cpp#L124) | `reinterpret_cast<const i32*>(blockBase + pd->m_tilesOffset)` | `const char*` → `const i32*`; copy the serialized tile-handle run into an owned integer array. |
+| W8: [LoadObjectRecords](../../../src/Wwd/Plane.cpp#L545) | `reinterpret_cast<const PlaneObjectRecord*>(recordCursor)` | `const char*` → fixed object-record prefix followed by four length-counted strings. |
 
 ## Allocation and ownership chain
 
@@ -21,7 +21,7 @@ This family contains eight spelled casts: six in `GameLevel.cpp` and two in `Lev
 
 For compressed input, [LoadWwd](../../../src/Wwd/GameLevel.cpp#L140) allocates a separate `Bytef[]`, copies/inflates into it, and frees it at the success/failure exits. Header metadata continues to be read from the original `source`; plane/table offsets use the decompressed `block`. W2 holds the returned address as `WwdHeader*`, checks it for null, then W3 converts it to the byte cursor. The intermediate pointer is never dereferenced as a header. Its static type establishes neither construction nor ownership; `buf`/`ehAlloc` remains the allocation owner.
 
-[CLevelPlane::Read](../../../src/Wwd/LevelPlane.cpp#L121) copies the tile run into its own `new i32[]`. [ReadObjectRecord](../../../src/Wwd/LevelPlane.cpp#L565) constructs a sprite and local `CString` values from the input, then initializes owned object fields; it does not intentionally retain `recordCursor`. Plane/table views must not outlive the source or inflate buffer. The separately owned tile/object state is what survives parsing.
+[CPlane::Read](../../../src/Wwd/Plane.cpp#L121) copies the tile run into its own `new i32[]`. [ReadObjectRecord](../../../src/Wwd/Plane.cpp#L565) constructs a sprite and local `CString` values from the input, then initializes owned object fields; it does not intentionally retain `recordCursor`. Plane/table views must not outlive the source or inflate buffer. The separately owned tile/object state is what survives parsing.
 
 ## Safety and open contracts
 
@@ -33,7 +33,7 @@ For compressed input, [LoadWwd](../../../src/Wwd/GameLevel.cpp#L140) allocates a
 
 **W7: tile integers.** The destination is a real integer array. The source is still serialized bytes, and direct `i32` loads depend on the target's little-endian representation and alignment behavior. Rows-times-columns multiplication, the allocation extent, and `m_tilesOffset + byteCount` are not checked against the input allocation. A plausible field type or matching size is not sufficient to establish those bounds.
 
-**W8: variable object records.** The fixed prefix is followed by string lengths supplied by the record. Successive cursors advance by `0x11c` plus those lengths, with no alignment rounding. Thus even an aligned first record does not establish aligned later records. x86 can perform the corresponding unaligned loads, but that does not make arbitrary typed-pointer dereferences portable. [ReadPlaneString](../../../src/Wwd/LevelPlane.cpp#L554) also copies an unchecked positive length into a 0x400-byte local buffer and appends a terminator. The record-count loop carries no end pointer. These are concrete unchecked assumptions in current source, not protections supplied by the cast.
+**W8: variable object records.** The fixed prefix is followed by string lengths supplied by the record. Successive cursors advance by `0x11c` plus those lengths, with no alignment rounding. Thus even an aligned first record does not establish aligned later records. x86 can perform the corresponding unaligned loads, but that does not make arbitrary typed-pointer dereferences portable. [ReadPlaneString](../../../src/Wwd/Plane.cpp#L554) also copies an unchecked positive length into a 0x400-byte local buffer and appends a terminator. The record-count loop carries no end pointer. These are concrete unchecked assumptions in current source, not protections supplied by the cast.
 
 Further limits: `LoadWwd` copies its complete header after only an upper-bound header-size check, not a file-length check. W5 forms `rec->m_descriptors` before its null checks, which cannot validate an offset into the allocation. `InflateMainBlock` uses the header's main-block length as both the input length passed to zlib and the expected output length; available compressed input length is not supplied independently. Its size-test polarity and those arguments are explicitly described as retail behavior in the introducing reconstruction commit below. This audit did not re-disassemble every unchecked access; absent checks must not all be labeled either newly invented bugs or proven retail bugs by association.
 

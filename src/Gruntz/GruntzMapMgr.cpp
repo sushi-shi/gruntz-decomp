@@ -30,7 +30,7 @@
 #include <Io/FileMem.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
-#include <Wwd/LevelPlane.h>
+#include <Wwd/Plane.h>
 #include <Wwd/WwdFile.h>
 
 #include <stddef.h>
@@ -39,7 +39,7 @@
 RVA(0x000810f0, 0xa80)
 i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
     m_attrMgr = g_gameReg->m_world;
-    CLevelPlane* grid = m_attrMgr->m_level->m_mainPlane;
+    CPlane* grid = m_attrMgr->m_level->m_mainPlane;
     if (grid == NULL) {
         return 0;
     }

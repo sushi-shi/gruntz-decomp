@@ -10721,87 +10721,6 @@ file:DynamicMgrMacros.h	file	DynamicMgrMacros.h	include/Wwd/DynamicMgrMacros.h	1
 macro:PLACE_OBJECT_RECT	macro	PLACE_OBJECT_RECT	include/Wwd/DynamicMgrMacros.h	2	ours				72c94c5637aa	keep	our name; no native witness, fits its uses
 macro:REGISTER_CHILD_OBJECT_ID	macro	REGISTER_CHILD_OBJECT_ID	include/Wwd/DynamicMgrMacros.h	2	ours				72c94c5637aa	keep	our name; no native witness, fits its uses
 macro:REMOVE_ACTIVE_OBJECT_AT	macro	REMOVE_ACTIVE_OBJECT_AT	include/Wwd/DynamicMgrMacros.h	2	ours				72c94c5637aa	keep	our name; no native witness, fits its uses
-file:LevelPlane.h	file	LevelPlane.h	include/Wwd/LevelPlane.h	119	ours				0a49b3bdac2d	keep	renamed from DDrawWorkerHost.h. done: LevelPlane.h, after CLevelPlane
-class:CLevelPlane	class	CLevelPlane	include/Wwd/LevelPlane.h	103	ours			not judged: no destructor or default constructor has a jump	81d2d4d5bddb	rename:CPlane	jump table: SetValue (0.20%), GetValue (0.30%) and Align (1.0%) fit CPlane, plain names for SetCell, GetTileHandle and SnapToTileCenter; the editors say Plane; no constructor or destructor of the class has a jump; likely
-field:CLevelPlane::m_fillFx	field	CLevelPlane::m_fillFx	include/Wwd/LevelPlane.h	15	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_imageSets	field	CLevelPlane::m_imageSets	include/Wwd/LevelPlane.h	4	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_movementXPercent	field	CLevelPlane::m_movementXPercent	include/Wwd/LevelPlane.h	8	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_movementYPercent	field	CLevelPlane::m_movementYPercent	include/Wwd/LevelPlane.h	8	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_planeName	field	CLevelPlane::m_planeName	include/Wwd/LevelPlane.h	7	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_planePixelHeight	field	CLevelPlane::m_planePixelHeight	include/Wwd/LevelPlane.h	20	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_planePixelWidth	field	CLevelPlane::m_planePixelWidth	include/Wwd/LevelPlane.h	20	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_planeViewRect	field	CLevelPlane::m_planeViewRect	include/Wwd/LevelPlane.h	55	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_scrollCenterX	field	CLevelPlane::m_scrollCenterX	include/Wwd/LevelPlane.h	18	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_scrollCenterY	field	CLevelPlane::m_scrollCenterY	include/Wwd/LevelPlane.h	18	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_scrollPixelX	field	CLevelPlane::m_scrollPixelX	include/Wwd/LevelPlane.h	7	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_scrollPixelY	field	CLevelPlane::m_scrollPixelY	include/Wwd/LevelPlane.h	6	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_scrollScaleX	field	CLevelPlane::m_scrollScaleX	include/Wwd/LevelPlane.h	8	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_scrollScaleY	field	CLevelPlane::m_scrollScaleY	include/Wwd/LevelPlane.h	8	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_shiftX	field	CLevelPlane::m_shiftX	include/Wwd/LevelPlane.h	11	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_shiftY	field	CLevelPlane::m_shiftY	include/Wwd/LevelPlane.h	10	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_spatialMgr	field	CLevelPlane::m_spatialMgr	include/Wwd/LevelPlane.h	29	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_tileColumns	field	CLevelPlane::m_tileColumns	include/Wwd/LevelPlane.h	19	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_tileHandles	field	CLevelPlane::m_tileHandles	include/Wwd/LevelPlane.h	22	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_tileHeightPx	field	CLevelPlane::m_tileHeightPx	include/Wwd/LevelPlane.h	15	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_tileRect	field	CLevelPlane::m_tileRect	include/Wwd/LevelPlane.h	7	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_tileRowOffsets	field	CLevelPlane::m_tileRowOffsets	include/Wwd/LevelPlane.h	15	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_tileRows	field	CLevelPlane::m_tileRows	include/Wwd/LevelPlane.h	17	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_tileWidthPx	field	CLevelPlane::m_tileWidthPx	include/Wwd/LevelPlane.h	17	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_viewHalfHeight	field	CLevelPlane::m_viewHalfHeight	include/Wwd/LevelPlane.h	3	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_viewHalfWidth	field	CLevelPlane::m_viewHalfWidth	include/Wwd/LevelPlane.h	3	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_viewportHeight	field	CLevelPlane::m_viewportHeight	include/Wwd/LevelPlane.h	5	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_viewportRect	field	CLevelPlane::m_viewportRect	include/Wwd/LevelPlane.h	24	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_viewportWidth	field	CLevelPlane::m_viewportWidth	include/Wwd/LevelPlane.h	5	ours				0d429f3d5c45	pending	
-field:CLevelPlane::m_zCoord	field	CLevelPlane::m_zCoord	include/Wwd/LevelPlane.h	8	ours				0d429f3d5c45	pending	
-macro:CLAMP_PIXEL_TO_PLANE	macro	CLAMP_PIXEL_TO_PLANE	include/Wwd/LevelPlane.h	2	ours				4e3e19fc05f7	pending	
-macro:CLAMP_TILE_TO_PLANE	macro	CLAMP_TILE_TO_PLANE	include/Wwd/LevelPlane.h	2	ours				4e3e19fc05f7	pending	
-macro:CLAMP_TO_EXTENT	macro	CLAMP_TO_EXTENT	include/Wwd/LevelPlane.h	0	ours				4e3e19fc05f7	pending	
-macro:TILE_SHIFT_INTO	macro	TILE_SHIFT_INTO	include/Wwd/LevelPlane.h	4	ours				4e3e19fc05f7	pending	
-method:CLevelPlane::ActivateAllObjects	method	CLevelPlane::ActivateAllObjects	include/Wwd/LevelPlane.h	0	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::ActivateKeepActiveObjects	method	CLevelPlane::ActivateKeepActiveObjects	include/Wwd/LevelPlane.h	2	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::ActivateVisibleObjects	method	CLevelPlane::ActivateVisibleObjects	include/Wwd/LevelPlane.h	9	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::Archive	method	CLevelPlane::Archive	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	keep	inferred: jump table: the family Archive, whose overrides share one signature; this class has no jump of its own (was SerializeDispatch)
-method:CLevelPlane::CanLoad	method	CLevelPlane::CanLoad	include/Wwd/LevelPlane.h	0	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::CanSave	method	CLevelPlane::CanSave	include/Wwd/LevelPlane.h	0	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::DeactivateDistantObjects	method	CLevelPlane::DeactivateDistantObjects	include/Wwd/LevelPlane.h	9	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::Draw	method	CLevelPlane::Draw	include/Wwd/LevelPlane.h	4	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::GetPlanePixelHeight	method	CLevelPlane::GetPlanePixelHeight	include/Wwd/LevelPlane.h	14	ours			not judged: no retail address	2c6e89df78ca	pending	
-method:CLevelPlane::GetPlanePixelWidth	method	CLevelPlane::GetPlanePixelWidth	include/Wwd/LevelPlane.h	14	ours			not judged: no retail address	2c6e89df78ca	pending	
-method:CLevelPlane::GetPlaneViewRect	method	CLevelPlane::GetPlaneViewRect	include/Wwd/LevelPlane.h	24	ours			not judged: no retail address	2c6e89df78ca	pending	
-method:CLevelPlane::GetScrollPixelX	method	CLevelPlane::GetScrollPixelX	include/Wwd/LevelPlane.h	16	ours			not judged: no retail address	2c6e89df78ca	pending	
-method:CLevelPlane::GetScrollPixelY	method	CLevelPlane::GetScrollPixelY	include/Wwd/LevelPlane.h	15	ours			not judged: no retail address	2c6e89df78ca	pending	
-method:CLevelPlane::GetTileColumns	method	CLevelPlane::GetTileColumns	include/Wwd/LevelPlane.h	6	ours			not judged: no retail address	2c6e89df78ca	pending	
-method:CLevelPlane::GetTileHandle	method	CLevelPlane::GetTileHandle	include/Wwd/LevelPlane.h	16	ours			out	2c6e89df78ca	rename:GetValue	jump table: unsigned long CPlane::GetValue(int,int) fits 0xd53a0; goes with the class name
-method:CLevelPlane::GetTileRows	method	CLevelPlane::GetTileRows	include/Wwd/LevelPlane.h	6	ours			not judged: no retail address	2c6e89df78ca	pending	
-method:CLevelPlane::GetType	method	CLevelPlane::GetType	include/Wwd/LevelPlane.h	0	ours			not judged: library object	2c6e89df78ca	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
-method:CLevelPlane::ImageSetAt	method	CLevelPlane::ImageSetAt	include/Wwd/LevelPlane.h	11	ours			not judged: no retail address	2c6e89df78ca	pending	
-method:CLevelPlane::InitGeometry	method	CLevelPlane::InitGeometry	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::IsValid	method	CLevelPlane::IsValid	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
-method:CLevelPlane::Load	method	CLevelPlane::Load	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::LoadObjectRecords	method	CLevelPlane::LoadObjectRecords	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::Prune	method	CLevelPlane::Prune	include/Wwd/LevelPlane.h	2	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::Read	method	CLevelPlane::Read	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::ReadObjectRecord	method	CLevelPlane::ReadObjectRecord	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::ResolveColorKey	method	CLevelPlane::ResolveColorKey	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::Save	method	CLevelPlane::Save	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::SetCell	method	CLevelPlane::SetCell	include/Wwd/LevelPlane.h	5	ours			out	2c6e89df78ca	rename:SetValue	jump table: void CPlane::SetValue(int,int,unsigned long) fits 0x77dc0; goes with the class name
-method:CLevelPlane::SetImageSetByName	method	CLevelPlane::SetImageSetByName	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::SetScrollPosition	method	CLevelPlane::SetScrollPosition	include/Wwd/LevelPlane.h	10	ours			not judged: no retail address	2c6e89df78ca	pending	
-method:CLevelPlane::SetTileSize	method	CLevelPlane::SetTileSize	include/Wwd/LevelPlane.h	2	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::SetTileSizeFromImage	method	CLevelPlane::SetTileSizeFromImage	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::SetTileSizeFromImageSet	method	CLevelPlane::SetTileSizeFromImageSet	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::SetViewportRect	method	CLevelPlane::SetViewportRect	include/Wwd/LevelPlane.h	3	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::SnapToTileCenter	method	CLevelPlane::SnapToTileCenter	include/Wwd/LevelPlane.h	1	ours			out	2c6e89df78ca	rename:Align	jump table: struct tagPOINT CPlane::Align(int,int) fits 0x311e0 (1.0%); goes with the class name
-method:CLevelPlane::Unload	method	CLevelPlane::Unload	include/Wwd/LevelPlane.h	0	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::UnusedPlaneHook	method	CLevelPlane::UnusedPlaneHook	include/Wwd/LevelPlane.h	0	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::UpdateActiveRegionSizes	method	CLevelPlane::UpdateActiveRegionSizes	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::UpdatePlaneViewRect	method	CLevelPlane::UpdatePlaneViewRect	include/Wwd/LevelPlane.h	2	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::ValidateTiles	method	CLevelPlane::ValidateTiles	include/Wwd/LevelPlane.h	1	ours			not judged: library object	2c6e89df78ca	pending	
-method:CLevelPlane::WorldToViewport	method	CLevelPlane::WorldToViewport	include/Wwd/LevelPlane.h	18	ours			out	2c6e89df78ca	pending	
-typedef:LevelCoordRect	typedef	LevelCoordRect	include/Wwd/LevelPlane.h	36	ours				67ce7cdabd35	pending	
-file:LevelPlaneDrawMacros.h	file	LevelPlaneDrawMacros.h	include/Wwd/LevelPlaneDrawMacros.h	1	ours				d068f605b6bb	keep	renamed from DDrawWorkerHostDrawMacros.h. done: LevelPlaneDrawMacros.h
-macro:DRAW_CELL	macro	DRAW_CELL	include/Wwd/LevelPlaneDrawMacros.h	9	ours				2603e634d2a4	keep	ours: draws one tile, fills it or leaves it out; nine times in Draw
-file:LevelPlaneInline.h	file	LevelPlaneInline.h	include/Wwd/LevelPlaneInline.h	1	ours				d1468f420b87	keep	inline members of CLevelPlane
 file:LogicRecordEvent.h	file	LogicRecordEvent.h	include/Wwd/LogicRecordEvent.h	145	ours				56c932f176c9	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enum:LogicRecordEvent	enum	LogicRecordEvent	include/Wwd/LogicRecordEvent.h	2	ours				497678500d9e	keep	our name; no native witness, fits its uses
 enumerator:LogicRecordEvent::ACT_AFTER_LOAD	enumerator	LogicRecordEvent::ACT_AFTER_LOAD	include/Wwd/LogicRecordEvent.h	69	ours				b5fa902ce58a	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
@@ -10899,6 +10818,87 @@ method:CPageMgr::Unload	method	CPageMgr::Unload	include/Wwd/PageMgr.h	1	ours			n
 method:CPageMgr::UnloadOverlay	method	CPageMgr::UnloadOverlay	include/Wwd/PageMgr.h	0	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::UnloadOverlay. does what it says; read with every caller
 file:PageMgrInline.h	file	PageMgrInline.h	include/Wwd/PageMgrInline.h	2	ours				68d0345fcf89	pending	
 function:FlipFrontAndRestoreOverlay	function	FlipFrontAndRestoreOverlay	include/Wwd/PageMgrInline.h	3	ours			not judged: no retail address	6922b48d7fa6	pending	reopened (was rename:FlipPages; changed: owner) proposal: an inline member of CDisplayBuffers; the overlay is copied to the back buffer, not restored
+file:Plane.h	file	Plane.h	include/Wwd/Plane.h	119	ours				9457efe25933	keep	named for its class, as Monolith names its files
+class:CPlane	class	CPlane	include/Wwd/Plane.h	103	ours			not judged: no destructor or default constructor has a jump	d06b69883855	proven	jump table: SetValue (0.10%), GetValue (0.10%) and Align (0.02%) fit their narrow slots with this class, plain names all three; the level editors say Plane
+field:CPlane::m_fillFx	field	CPlane::m_fillFx	include/Wwd/Plane.h	15	ours				81bd1575a655	pending	
+field:CPlane::m_imageSets	field	CPlane::m_imageSets	include/Wwd/Plane.h	4	ours				81bd1575a655	pending	
+field:CPlane::m_movementXPercent	field	CPlane::m_movementXPercent	include/Wwd/Plane.h	8	ours				81bd1575a655	pending	
+field:CPlane::m_movementYPercent	field	CPlane::m_movementYPercent	include/Wwd/Plane.h	8	ours				81bd1575a655	pending	
+field:CPlane::m_planeName	field	CPlane::m_planeName	include/Wwd/Plane.h	7	ours				81bd1575a655	pending	
+field:CPlane::m_planePixelHeight	field	CPlane::m_planePixelHeight	include/Wwd/Plane.h	20	ours				81bd1575a655	pending	
+field:CPlane::m_planePixelWidth	field	CPlane::m_planePixelWidth	include/Wwd/Plane.h	20	ours				81bd1575a655	pending	
+field:CPlane::m_planeViewRect	field	CPlane::m_planeViewRect	include/Wwd/Plane.h	55	ours				81bd1575a655	pending	
+field:CPlane::m_scrollCenterX	field	CPlane::m_scrollCenterX	include/Wwd/Plane.h	18	ours				81bd1575a655	pending	
+field:CPlane::m_scrollCenterY	field	CPlane::m_scrollCenterY	include/Wwd/Plane.h	18	ours				81bd1575a655	pending	
+field:CPlane::m_scrollPixelX	field	CPlane::m_scrollPixelX	include/Wwd/Plane.h	7	ours				81bd1575a655	pending	
+field:CPlane::m_scrollPixelY	field	CPlane::m_scrollPixelY	include/Wwd/Plane.h	6	ours				81bd1575a655	pending	
+field:CPlane::m_scrollScaleX	field	CPlane::m_scrollScaleX	include/Wwd/Plane.h	8	ours				81bd1575a655	pending	
+field:CPlane::m_scrollScaleY	field	CPlane::m_scrollScaleY	include/Wwd/Plane.h	8	ours				81bd1575a655	pending	
+field:CPlane::m_shiftX	field	CPlane::m_shiftX	include/Wwd/Plane.h	11	ours				81bd1575a655	pending	
+field:CPlane::m_shiftY	field	CPlane::m_shiftY	include/Wwd/Plane.h	10	ours				81bd1575a655	pending	
+field:CPlane::m_spatialMgr	field	CPlane::m_spatialMgr	include/Wwd/Plane.h	29	ours				81bd1575a655	pending	
+field:CPlane::m_tileColumns	field	CPlane::m_tileColumns	include/Wwd/Plane.h	19	ours				81bd1575a655	pending	
+field:CPlane::m_tileHandles	field	CPlane::m_tileHandles	include/Wwd/Plane.h	22	ours				81bd1575a655	pending	
+field:CPlane::m_tileHeightPx	field	CPlane::m_tileHeightPx	include/Wwd/Plane.h	15	ours				81bd1575a655	pending	
+field:CPlane::m_tileRect	field	CPlane::m_tileRect	include/Wwd/Plane.h	7	ours				81bd1575a655	pending	
+field:CPlane::m_tileRowOffsets	field	CPlane::m_tileRowOffsets	include/Wwd/Plane.h	15	ours				81bd1575a655	pending	
+field:CPlane::m_tileRows	field	CPlane::m_tileRows	include/Wwd/Plane.h	17	ours				81bd1575a655	pending	
+field:CPlane::m_tileWidthPx	field	CPlane::m_tileWidthPx	include/Wwd/Plane.h	17	ours				81bd1575a655	pending	
+field:CPlane::m_viewHalfHeight	field	CPlane::m_viewHalfHeight	include/Wwd/Plane.h	3	ours				81bd1575a655	pending	
+field:CPlane::m_viewHalfWidth	field	CPlane::m_viewHalfWidth	include/Wwd/Plane.h	3	ours				81bd1575a655	pending	
+field:CPlane::m_viewportHeight	field	CPlane::m_viewportHeight	include/Wwd/Plane.h	5	ours				81bd1575a655	pending	
+field:CPlane::m_viewportRect	field	CPlane::m_viewportRect	include/Wwd/Plane.h	24	ours				81bd1575a655	pending	
+field:CPlane::m_viewportWidth	field	CPlane::m_viewportWidth	include/Wwd/Plane.h	5	ours				81bd1575a655	pending	
+field:CPlane::m_zCoord	field	CPlane::m_zCoord	include/Wwd/Plane.h	8	ours				81bd1575a655	pending	
+macro:CLAMP_PIXEL_TO_PLANE	macro	CLAMP_PIXEL_TO_PLANE	include/Wwd/Plane.h	2	ours				25147d3fbdbb	pending	
+macro:CLAMP_TILE_TO_PLANE	macro	CLAMP_TILE_TO_PLANE	include/Wwd/Plane.h	2	ours				25147d3fbdbb	pending	
+macro:CLAMP_TO_EXTENT	macro	CLAMP_TO_EXTENT	include/Wwd/Plane.h	0	ours				25147d3fbdbb	pending	
+macro:TILE_SHIFT_INTO	macro	TILE_SHIFT_INTO	include/Wwd/Plane.h	4	ours				25147d3fbdbb	pending	
+method:CPlane::ActivateAllObjects	method	CPlane::ActivateAllObjects	include/Wwd/Plane.h	0	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::ActivateKeepActiveObjects	method	CPlane::ActivateKeepActiveObjects	include/Wwd/Plane.h	2	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::ActivateVisibleObjects	method	CPlane::ActivateVisibleObjects	include/Wwd/Plane.h	9	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::Archive	method	CPlane::Archive	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	keep	renamed from CLevelPlane::Archive. inferred: jump table: the family Archive, whose overrides share one signature; this class has no jump of its own (was SerializeDispatch)
+method:CPlane::CanLoad	method	CPlane::CanLoad	include/Wwd/Plane.h	0	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::CanSave	method	CPlane::CanSave	include/Wwd/Plane.h	0	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::DeactivateDistantObjects	method	CPlane::DeactivateDistantObjects	include/Wwd/Plane.h	9	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::Draw	method	CPlane::Draw	include/Wwd/Plane.h	4	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::GetPlanePixelHeight	method	CPlane::GetPlanePixelHeight	include/Wwd/Plane.h	14	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::GetPlanePixelWidth	method	CPlane::GetPlanePixelWidth	include/Wwd/Plane.h	14	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::GetPlaneViewRect	method	CPlane::GetPlaneViewRect	include/Wwd/Plane.h	24	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::GetScrollPixelX	method	CPlane::GetScrollPixelX	include/Wwd/Plane.h	16	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::GetScrollPixelY	method	CPlane::GetScrollPixelY	include/Wwd/Plane.h	15	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::GetTileColumns	method	CPlane::GetTileColumns	include/Wwd/Plane.h	6	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::GetTileHandle	method	CPlane::GetTileHandle	include/Wwd/Plane.h	16	ours			out	2352bf02d9f9	rename:GetValue	renamed from CLevelPlane::GetTileHandle. jump table: unsigned long CPlane::GetValue(int,int) fits 0xd53a0; goes with the class name
+method:CPlane::GetTileRows	method	CPlane::GetTileRows	include/Wwd/Plane.h	6	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::GetType	method	CPlane::GetType	include/Wwd/Plane.h	0	ours			not judged: library object	2352bf02d9f9	proven	renamed from CLevelPlane::GetType. jump table: CImage::GetType with IsValid; the overrides of one virtual
+method:CPlane::ImageSetAt	method	CPlane::ImageSetAt	include/Wwd/Plane.h	11	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::InitGeometry	method	CPlane::InitGeometry	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::IsValid	method	CPlane::IsValid	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	proven	renamed from CLevelPlane::IsValid. jump table: CImage::IsValid with GetType; the overrides of one virtual
+method:CPlane::Load	method	CPlane::Load	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::LoadObjectRecords	method	CPlane::LoadObjectRecords	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::Prune	method	CPlane::Prune	include/Wwd/Plane.h	2	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::Read	method	CPlane::Read	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::ReadObjectRecord	method	CPlane::ReadObjectRecord	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::ResolveColorKey	method	CPlane::ResolveColorKey	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::Save	method	CPlane::Save	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::SetCell	method	CPlane::SetCell	include/Wwd/Plane.h	5	ours			out	2352bf02d9f9	rename:SetValue	renamed from CLevelPlane::SetCell. jump table: void CPlane::SetValue(int,int,unsigned long) fits 0x77dc0; goes with the class name
+method:CPlane::SetImageSetByName	method	CPlane::SetImageSetByName	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::SetScrollPosition	method	CPlane::SetScrollPosition	include/Wwd/Plane.h	10	ours			not judged: no retail address	2352bf02d9f9	pending	
+method:CPlane::SetTileSize	method	CPlane::SetTileSize	include/Wwd/Plane.h	2	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::SetTileSizeFromImage	method	CPlane::SetTileSizeFromImage	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::SetTileSizeFromImageSet	method	CPlane::SetTileSizeFromImageSet	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::SetViewportRect	method	CPlane::SetViewportRect	include/Wwd/Plane.h	3	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::SnapToTileCenter	method	CPlane::SnapToTileCenter	include/Wwd/Plane.h	1	ours			out	2352bf02d9f9	rename:Align	renamed from CLevelPlane::SnapToTileCenter. jump table: struct tagPOINT CPlane::Align(int,int) fits 0x311e0 (1.0%); goes with the class name
+method:CPlane::Unload	method	CPlane::Unload	include/Wwd/Plane.h	0	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::UnusedPlaneHook	method	CPlane::UnusedPlaneHook	include/Wwd/Plane.h	0	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::UpdateActiveRegionSizes	method	CPlane::UpdateActiveRegionSizes	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::UpdatePlaneViewRect	method	CPlane::UpdatePlaneViewRect	include/Wwd/Plane.h	2	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::ValidateTiles	method	CPlane::ValidateTiles	include/Wwd/Plane.h	1	ours			not judged: library object	2352bf02d9f9	pending	
+method:CPlane::WorldToViewport	method	CPlane::WorldToViewport	include/Wwd/Plane.h	18	ours			out	2352bf02d9f9	pending	
+typedef:LevelCoordRect	typedef	LevelCoordRect	include/Wwd/Plane.h	36	ours				87f57ea147a5	pending	
+file:PlaneDrawMacros.h	file	PlaneDrawMacros.h	include/Wwd/PlaneDrawMacros.h	1	ours				8ad68208b995	keep	the drawing macros of CPlane
+macro:DRAW_CELL	macro	DRAW_CELL	include/Wwd/PlaneDrawMacros.h	9	ours				6db1405da16c	keep	ours: draws one tile, fills it or leaves it out; nine times in Draw
+file:PlaneInline.h	file	PlaneInline.h	include/Wwd/PlaneInline.h	1	ours				4ff62bb06ae6	keep	inline members of CPlane
 file:RenderState.h	file	RenderState.h	include/Wwd/RenderState.h	148	ours				114b9b4bb151	keep	renamed from ResolveNode.h. done: RenderState.h, after CRenderState
 class:CRenderState	class	CRenderState	include/Wwd/RenderState.h	36	ours			not judged: no destructor or default constructor has a jump	292f10f39652	pending	
 field:CRenderState::m_clip	field	CRenderState::m_clip	include/Wwd/RenderState.h	58	ours				4cc8cf505202	pending	
@@ -12090,12 +12090,12 @@ file:DynamicMgr.cpp	file	DynamicMgr.cpp	src/Wwd/DynamicMgr.cpp	1	ours				cf359f4
 file:FileMem.cpp	file	FileMem.cpp	src/Wwd/FileMem.cpp	1	ours				40621987dd51	keep	one class, one object of the framework: pulled in retail's order by a request of its own
 file:GameLevel.cpp	file	GameLevel.cpp	src/Wwd/GameLevel.cpp	1	ours				b50975b62326	keep	named for its class, as Monolith names its files
 file:GameLevelMove.cpp	file	GameLevelMove.cpp	src/Wwd/GameLevelMove.cpp	1	ours				f0a7c8549b01	todo	not a file of its own: retail lays out ApplyMove..BroadPhase, CObjectActivationGrid::OnFound, CWwdSpatialMgr::Init, the grid destructors, then every function of WwdSpatialMgr.cpp, then ??_GCWwdGrid and ??1CWwdGrid, which this file pins after them: one translation unit; merge with WwdSpatialMgr.cpp (both in this lane, needs config/units.toml)
-file:LevelPlane.cpp	file	LevelPlane.cpp	src/Wwd/LevelPlane.cpp	1	ours				5e5ddc8e3139	todo	CPlane is the likely class name, so Plane.cpp
-function:ReadPlaneString@LevelPlane.cpp	function	ReadPlaneString	src/Wwd/LevelPlane.cpp	4	ours			not judged: no retail address	2eebef2ce4bb	keep	ours: one of the four strings behind an object record
 file:Logic.cpp	file	Logic.cpp	src/Wwd/Logic.cpp	1	ours				cc842122da2d	keep	one class, one object of the framework: pulled in retail's order by a request of its own
 file:LogicMgr.cpp	file	LogicMgr.cpp	src/Wwd/LogicMgr.cpp	1	ours				0809887b2a34	keep	one class, one object of the framework: pulled in retail's order by a request of its own
 file:PageMgr.cpp	file	PageMgr.cpp	src/Wwd/PageMgr.cpp	1	ours				f3634e4d2b3f	keep	renamed from DDrawSubMgrPages.cpp. done: PageMgr.cpp, with the class
 file:PixelTileImageSet.cpp	file	PixelTileImageSet.cpp	src/Wwd/PixelTileImageSet.cpp	1	ours				a634efd2219a	pending	
+file:Plane.cpp	file	Plane.cpp	src/Wwd/Plane.cpp	1	ours				1fcc68cb3e40	keep	named for its class, as Monolith names its files
+function:ReadPlaneString@Plane.cpp	function	ReadPlaneString	src/Wwd/Plane.cpp	4	ours			not judged: no retail address	c1e79979e25a	keep	renamed from function:ReadPlaneString@LevelPlane.cpp. ours: one of the four strings behind an object record
 file:RectTileImageSet.cpp	file	RectTileImageSet.cpp	src/Wwd/RectTileImageSet.cpp	1	ours				afd6ad381b27	pending	
 file:RenderState.cpp	file	RenderState.cpp	src/Wwd/RenderState.cpp	1	ours				69ca5420e952	keep	one class, one object of the framework: pulled in retail's order by a request of its own
 global:DEFAULT_FLASH_INTERVAL_MS@RenderState.cpp	global	DEFAULT_FLASH_INTERVAL_MS	src/Wwd/RenderState.cpp	1	ours				cb842848502e	keep	named constant of this lane

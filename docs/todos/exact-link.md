@@ -160,7 +160,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
   * `ambientsoundmgr` from `bootystate` (`CGruntzMgr::GetRandomNumber()`,
     `0x00cd00`), `gruntcombat` from `gruntzmgr` (`CSoundMgr::GetSound`,
     `0x05b7e0`), `gruntbehavior` from `aniadvancecursor` (`CAni::RecordAt`,
-    `0x06b270`), `play` from `gruntmgr` (`CLevelPlane::GetTileHandle`,
+    `0x06b270`), `play` from `gruntmgr` (`CPlane::GetTileHandle`,
     `0x0d53a0`). In each a function of the first unit calls the inline member in
     retail and holds it expanded in ours.
 - `.bss`: storage retail keeps that no retail instruction reads or writes, so

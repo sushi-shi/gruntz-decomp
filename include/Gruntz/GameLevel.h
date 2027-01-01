@@ -9,7 +9,7 @@
 #include <Gruntz/TileCollisionKind.h>
 #include <Wap32/Object.h>
 #include <Wap32/WapObj.h>
-#include <Wwd/LevelPlane.h>
+#include <Wwd/Plane.h>
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdTileHandle.h>
 
@@ -94,12 +94,12 @@ public:
         i32 scrollY = m_mainPlane->GetScrollPixelY();
         for (i32 i = 0; i < m_planes.GetSize(); i++) {
             if (i != m_mainIndex) {
-                static_cast<CLevelPlane*>(m_planes[i])->SetScrollPosition(scrollX, scrollY);
+                static_cast<CPlane*>(m_planes[i])->SetScrollPosition(scrollX, scrollY);
             }
         }
     }
 
-    CLevelPlane* ReadObjectPlane(
+    CPlane* ReadObjectPlane(
         i32 tileColumns,
         i32 tileRows,
         i32 tileWidthPx,
@@ -108,11 +108,10 @@ public:
         i32 movementYPercent,
         const char* name
     );
-    CLevelPlane* FindPlaneByName(const char* name);
-    CLevelPlane* GetPlane(i32 index) {
-        return (index >= 0 && index < m_planes.GetSize())
-                   ? static_cast<CLevelPlane*>(m_planes[index])
-                   : NULL;
+    CPlane* FindPlaneByName(const char* name);
+    CPlane* GetPlane(i32 index) {
+        return (index >= 0 && index < m_planes.GetSize()) ? static_cast<CPlane*>(m_planes[index])
+                                                          : NULL;
     }
 
     void VisitVisible(CVirtPage* target, CDynamicMgr* objects);
@@ -124,7 +123,7 @@ public:
     i32 ActivateVisibleObjectsOnMainPlane();
     i32 DeactivateDistantObjectsOnMainPlane();
 
-    CLevelPlane* const& GetMainPlane() const {
+    CPlane* const& GetMainPlane() const {
         return m_mainPlane;
     }
 
@@ -171,7 +170,7 @@ private:
     b32 Load(CArchiver* ar);
     b32 CanLoad(CArchiver* ar);
 
-    CLevelPlane* ReadPlane(const WwdPlaneHeader* header, const char* block, RECT* unused);
+    CPlane* ReadPlane(const WwdPlaneHeader* header, const char* block, RECT* unused);
     i32 ReadImageSets(const WwdTileDescTable* table, char* cursor);
     CTileImageSet* ReadImageSet(WwdTileImageRecord* record);
 
@@ -237,7 +236,7 @@ public:
     CObArray m_unusedArray;
     CObArray m_planes;
     CObArray m_imageSets;
-    CLevelPlane* m_mainPlane;
+    CPlane* m_mainPlane;
     i32 m_mainIndex;
     i32 m_maxStepX;
     i32 m_maxStepY;
@@ -262,7 +261,7 @@ inline CGameLevel::~CGameLevel() {
 RVA(0x00161270, 0xb2)
 inline TileCollisionKind CGameLevel::AxisProbe(i32 x, i32 y) {
     CLAMP_PIXEL_TO_PLANE(x, y, m_mainPlane);
-    CLevelPlane* plane = m_mainPlane;
+    CPlane* plane = m_mainPlane;
     i32 tileX = x >> plane->m_shiftX;
     i32 tileY = y >> plane->m_shiftY;
     i32 subX = x - (tileX << plane->m_shiftX);
@@ -277,7 +276,7 @@ inline TileCollisionKind CGameLevel::AxisProbe(i32 x, i32 y) {
 #define RELEASE_LEVEL_CHILDREN                                                                     \
     i32 i;                                                                                         \
     for (i = 0; i < m_planes.GetSize(); i++) {                                                     \
-        CLevelPlane* child = static_cast<CLevelPlane*>(m_planes.GetAt(i));                         \
+        CPlane* child = static_cast<CPlane*>(m_planes.GetAt(i));                                   \
         if (child) {                                                                               \
             delete child;                                                                          \
         }                                                                                          \

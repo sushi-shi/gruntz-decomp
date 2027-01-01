@@ -19,9 +19,9 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/Object.h>
 #include <Wap32/TileGeometry.h>
-#include <Wwd/LevelPlane.h>
 #include <Wwd/MoveFlags.h>
 #include <Wwd/MoveMode.h>
+#include <Wwd/Plane.h>
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdObjectType.h>
 
@@ -295,8 +295,8 @@ CTileImageSet* CGameLevel::ReadImageSet(WwdTileImageRecord* record) {
 }
 
 RVA(0x0015d8d0, 0xc3)
-CLevelPlane* CGameLevel::ReadPlane(const WwdPlaneHeader* header, const char* block, RECT*) {
-    CLevelPlane* plane = new CLevelPlane(GetWorld(), m_planes.GetSize(), 0);
+CPlane* CGameLevel::ReadPlane(const WwdPlaneHeader* header, const char* block, RECT*) {
+    CPlane* plane = new CPlane(GetWorld(), m_planes.GetSize(), 0);
     if (!plane->Read(header, block, &m_viewportRect)) {
         delete plane;
         return NULL;
@@ -311,7 +311,7 @@ CLevelPlane* CGameLevel::ReadPlane(const WwdPlaneHeader* header, const char* blo
 }
 
 RVA(0x0015d9a0, 0xdc)
-CLevelPlane* CGameLevel::ReadObjectPlane(
+CPlane* CGameLevel::ReadObjectPlane(
     i32 tileColumns,
     i32 tileRows,
     i32 tileWidthPx,
@@ -320,7 +320,7 @@ CLevelPlane* CGameLevel::ReadObjectPlane(
     i32 movementYPercent,
     const char* name
 ) {
-    CLevelPlane* plane = new CLevelPlane(GetWorld(), m_planes.GetSize(), 0);
+    CPlane* plane = new CPlane(GetWorld(), m_planes.GetSize(), 0);
     if (!plane->InitGeometry(
             tileColumns,
             tileRows,
@@ -347,7 +347,7 @@ RVA(0x0015da80, 0x47)
 void CGameLevel::UpdatePlaneViewports(LevelCoordRect* viewport) {
     m_viewportRect = *viewport;
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
-        static_cast<CLevelPlane*>(m_planes[i])->SetViewportRect(viewport);
+        static_cast<CPlane*>(m_planes[i])->SetViewportRect(viewport);
     }
 }
 
@@ -356,7 +356,7 @@ void CGameLevel::UpdatePlaneViewports(LevelCoordRect* viewport) {
 RVA(0x0015dad0, 0x2c)
 void CGameLevel::DrawThroughMainPlane(CVirtPage* target) {
     for (i32 i = 0; i <= m_mainIndex; i++) {
-        static_cast<CLevelPlane*>(m_planes[i])->Draw(target);
+        static_cast<CPlane*>(m_planes[i])->Draw(target);
     }
 }
 
@@ -365,7 +365,7 @@ void CGameLevel::DrawThroughMainPlane(CVirtPage* target) {
 RVA(0x0015db00, 0x2e)
 void CGameLevel::DrawAfterMainPlane(CVirtPage* target) {
     for (i32 i = m_mainIndex + 1; i < m_planes.GetSize(); i++) {
-        static_cast<CLevelPlane*>(m_planes[i])->Draw(target);
+        static_cast<CPlane*>(m_planes[i])->Draw(target);
     }
 }
 
@@ -373,7 +373,7 @@ void CGameLevel::DrawAfterMainPlane(CVirtPage* target) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015db30, 0xae)
 b32 CGameLevel::RemovePlane(i32 index) {
-    CLevelPlane* plane = GetPlane(index);
+    CPlane* plane = GetPlane(index);
     if (plane == NULL) {
         return false;
     }
@@ -401,7 +401,7 @@ b32 CGameLevel::MovePlane(i32 from, i32 to) {
         if (from == to) {
             return true;
         }
-        CLevelPlane* plane = GetPlane(from);
+        CPlane* plane = GetPlane(from);
         if (plane != NULL) {
             m_planes.RemoveAt(from);
             m_planes.InsertAt(to, plane);
@@ -421,7 +421,7 @@ void CGameLevel::ResetMainPlane() {
     m_mainIndex = -1;
     m_mainPlane = NULL;
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
-        static_cast<CLevelPlane*>(m_planes[i])->ClearFlags(IDX(WWD_PLANE_FLAG_MAIN_PLANE));
+        static_cast<CPlane*>(m_planes[i])->ClearFlags(IDX(WWD_PLANE_FLAG_MAIN_PLANE));
     }
 }
 
@@ -461,9 +461,9 @@ void CGameLevel::VisitVisible(CVirtPage* target, CDynamicMgr* objects) {
 }
 
 RVA(0x0015dde0, 0x5c)
-CLevelPlane* CGameLevel::FindPlaneByName(const char* name) {
+CPlane* CGameLevel::FindPlaneByName(const char* name) {
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
-        CLevelPlane* plane = GetPlane(i);
+        CPlane* plane = GetPlane(i);
         if (stricmp(name, plane->m_planeName) == 0) {
             return plane;
         }
@@ -1168,7 +1168,7 @@ b32 CGameLevel::IsOnPlatform(
 RVA(0x0015ffe0, 0x99)
 b32 CGameLevel::GetTileSpan(i32 x, i32 y, i32* left, i32* right) {
     CLAMP_PIXEL_TO_PLANE(x, y, m_mainPlane);
-    CLevelPlane* plane = m_mainPlane;
+    CPlane* plane = m_mainPlane;
     i32 tileX = x >> plane->m_shiftX;
     i32 tileY = y >> plane->m_shiftY;
     i32 tileLeft = tileX << plane->m_shiftX;
@@ -1386,7 +1386,7 @@ b32 CGameLevel::ValidateAllPlanes(char* errorText) {
         *errorText = '\0';
     }
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
-        if (!static_cast<CLevelPlane*>(m_planes[i])->ValidateTiles(errorText)) {
+        if (!static_cast<CPlane*>(m_planes[i])->ValidateTiles(errorText)) {
             valid = false;
         }
     }
@@ -1396,7 +1396,7 @@ b32 CGameLevel::ValidateAllPlanes(char* errorText) {
 RVA(0x00160f40, 0x23)
 void CGameLevel::NotifyAllPlanes() {
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
-        static_cast<CLevelPlane*>(m_planes[i])->ResolveColorKey();
+        static_cast<CPlane*>(m_planes[i])->ResolveColorKey();
     }
 }
 

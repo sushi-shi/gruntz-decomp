@@ -4,7 +4,7 @@
 #include <Ints.h>
 #include <Utils/MapTyped.h>
 #include <Wap/Dynamic.h>
-#include <Wwd/LevelPlane.h>
+#include <Wwd/Plane.h>
 #include <Wwd/VirtPage.h>
 
 inline void* WwdKey(CDynamic* o) {
@@ -13,7 +13,7 @@ inline void* WwdKey(CDynamic* o) {
 }
 
 static inline void
-DrawObjectDebugRect(CDynamic* obj, const RECT& objectRect, CLevelPlane* view, CVirtPage* drawHost) {
+DrawObjectDebugRect(CDynamic* obj, const RECT& objectRect, CPlane* view, CVirtPage* drawHost) {
     i32 ox = obj->m_screenX;
     RECT rc;
     rc.left = objectRect.left + ox;

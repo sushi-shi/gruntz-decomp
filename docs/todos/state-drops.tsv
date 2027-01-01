@@ -5,7 +5,7 @@ rva	unit	function	lost_max	cur	cause
 0x175e00	dib	?InitBmp@CDib@@QAEHPAEPAUHDC__@@K@Z	100.0000	99.6154	surviving dibmgr text; one commutative operand order
 0x15ff20	gamelevel	?HoldMove@CGameLevel@@AAEHPAVCDynamic@@0HHH@Z	100.0000	99.9767	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
 0x119b50	gruntvoice	??0CVoiceTrigger@@QAE@PAVCDynamic@@@Z	98.3167	92.5083	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
-0x163300	levelplane	?ActivateVisibleObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	compiler state: three locals went; with the old statements in the present file it has the same 99.93; names-in-front.md lists it as exact for half of the counts
+0x163300	plane	?ActivateVisibleObjects@CPlane@@QAEHXZ	100.0000	99.9286	compiler state: three locals went; with the old statements in the present file it has the same 99.93; names-in-front.md lists it as exact for half of the counts
 0x10ee20	tilelogicpump	??0CCheckpointTrigger@@QAE@PAVCDynamic@@@Z	99.9398	99.8675	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
 0x078a50	gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	86.8701	86.8051	compiler state, no statement of its own at fault: LookupTile is the inline member, and two renames; it stood at 86.81 before
 0x15a210	wwdobjmgr	?DrawObjectDebugGeometry@CDynamicMgr@@QAEXXZ	97.8145	95.5362	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
@@ -39,7 +39,7 @@ rva	unit	function	lost_max	cur	cause
 0x04b370	grunt	?MoveTo@CGrunt@@QAEHHHHHHH@Z	32.52	0.00	structured form of the same operations: as many aligned instructions (210 against 207) and no objdiff score below its threshold
 0x051c00	grunt	?StepCompassMove@CGrunt@@QAEHXZ	85.16	73.29	compiler state: names of locals and enumerators only; the same source scores 85.16 or 73.29 with the number of names in front
 0x0fe6b0	gruntzstatusbar	?Draw@CGruntzStatusBar@@QAEHXZ	100.0000	99.7895	compiler state: two loads of the CDisplayBuffers locals swap with the image anchors; the text before this lane scores the same 99.79 in this place
-0x163af0	levelplane	??1CLevelPlane@@UAE@XZ	100.0000	98.1333	inline in its header, in the object retail has it in; same statements, one exception-state store less behind the precompiled headers
+0x163af0	plane	??1CPlane@@UAE@XZ	100.0000	98.1333	inline in its header, in the object retail has it in; same statements, one exception-state store less behind the precompiled headers
 0x160080	gamelevel	?IsOnGround@CGameLevel@@QAEHPAVCDynamic@@H@Z	100.0000	99.9863	edited: calls of the tile probe in place of its macro; same bytes as before the edit, which was at 99.9863: two loads in the other order
 0x160450	gamelevel	?IsSolidAbove@CGameLevel@@QAEHPAVCDynamic@@H@Z	100.0000	99.9770	edited: one call of the tile probe in place of its macro; same bytes as before the edit, which was at 99.9770: two loads in the other order
 0xa5310	lightfxrender	?SetTileSet3Colors@CMiniMap@@AAEHXZ	99.3762	99.3135	edited: locals named for the tiles they colour, decimal tile ids, SetTileColor a member; same bytes as before the edit: operands of an or in the other order
@@ -90,8 +90,8 @@ rva	unit	function	lost_max	cur	cause
 0x0c0590	multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	96.4730	96.4122	compiler state, no statement of its own at fault: it compiled to 96.41 before this lane too; only its name and result type changed, which starts its best score anew
 0x15a210	dynamicmgr	?DrawObjectDebugGeometry@CDynamicMgr@@QAEXXZ	97.8145	95.5362	compiler state: with its old statements (CSprite* and the casts) in the present file it has the same 95.54
 0x15aaf0	dynamicmgr	?ComputeChecksum@CDynamicMgr@@QAEHXZ	100.0000	99.9259	compiler state: renamed (was SumWeighted), its list object is a CDynamic; with the old statements in the present file it has the same 99.93
-0x163370	levelplane	?DeactivateDistantObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	compiler state: with its old statements alone it has the same 99.93; one local more in ActivateVisibleObjects, in front of it, makes it exact
-0x163780	levelplane	?Save@CLevelPlane@@QAEHPAVCArchiver@@@Z	100.0000	99.9833	compiler state: with its old statements in the present file it has the same 99.98; old statements in the two functions in front make it exact and lower Load
+0x163370	plane	?DeactivateDistantObjects@CPlane@@QAEHXZ	100.0000	99.9286	compiler state: with its old statements alone it has the same 99.93; one local more in ActivateVisibleObjects, in front of it, makes it exact
+0x163780	plane	?Save@CPlane@@QAEHPAVCArchiver@@@Z	100.0000	99.9833	compiler state: with its old statements in the present file it has the same 99.98; old statements in the two functions in front make it exact and lower Load
 0x0267c0	compconai	?UpdateAllGruntz@CCompConAI@@QAEHXZ	97.6693	97.3437	inline budget: one Push too many called; the point has constructors now
 0x033520	battlezdefenderstep	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	99.9948	99.2848	inline budget; the point has constructors now
 0x0358a0	battlezspystep	?SendSpyToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z	95.0000	88.6212	inline budget 2 short inside the first RecycleCoords: the point has constructors now, which count as calls

@@ -97,7 +97,7 @@ the one of 1998-01-06. So `WwdSpatialMgr.cpp` begins with `OnFound`.
 The second test is the replay of the library search (`python3 -m
 gruntz.graph.archives`): cut at the right places, each object is pulled by a
 request of its own, in retail's order. It tells wrong cuts: `cimage`,
-`gamelevel`, `dynamicmgr` and `levelplane`, cut in the middle, all leave the
+`gamelevel`, `dynamicmgr` and `plane`, cut in the middle, all leave the
 order, while the cuts between classes in the world framework, `Font` and
 NetMgr's nodes keep it.
 

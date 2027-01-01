@@ -280,7 +280,7 @@ public:
     b32 SetupBattlez();
     RVA(0x00111ec0, 0x37)
     void ChangeTile(i32 x, i32 y, i32 tileHandle) {
-        CLevelPlane* plane = World()->GetLevel()->GetMainPlane();
+        CPlane* plane = World()->GetLevel()->GetMainPlane();
         plane->SetCell(x, y, tileHandle);
         GetMapMgr()->ComputeCellFlags(x, y, tileHandle);
     }

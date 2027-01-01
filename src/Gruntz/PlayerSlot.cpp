@@ -95,8 +95,8 @@
 #include <Wap32/Object.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
-#include <Wwd/LevelPlane.h>
 #include <Wwd/PageMgr.h>
+#include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WwdFile.h>

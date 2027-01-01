@@ -83,7 +83,7 @@ b32 CTileTriggerSwitchLogic::Setup(
 
 RVA(0x00110570, 0xfb)
 b32 CTileTriggerSwitchLogic::SetDown() {
-    CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
+    CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->GetTileHandle(m_tileX, m_tileY) + 1;
     g_gameReg->ChangeTile(m_tileX, m_tileY, tile);
 
@@ -94,7 +94,7 @@ b32 CTileTriggerSwitchLogic::SetDown() {
 
 RVA(0x001106b0, 0xf4)
 b32 CTileTriggerSwitchLogic::SetUp() {
-    CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
+    CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->GetTileHandle(m_tileX, m_tileY) - 1;
     g_gameReg->ChangeTile(m_tileX, m_tileY, tile);
 
@@ -614,7 +614,7 @@ b32 CCoveredPowerupLogic::UncoverPickup(TileCollisionKind tileKind) {
     } else {
         switch (tileKind) {
             case TILEKIND_COVERED_POWERUP: {
-                CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
+                CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
                 i32 tile = plane->GetTileHandle(m_tileX, m_tileY) + 1;
                 g_gameReg->ChangeTile(m_tileX, m_tileY, tile);
                 break;
@@ -690,7 +690,7 @@ b32 CTileSecretTriggerLogic::Toggle() {
         g_gameReg->ReportError(IDX(IDS_DEFAULT_ERROR), IDX(TRIGSITE_SECRET_NO_TILE));
         return false;
     }
-    CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
+    CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->GetTileHandle(m_tileX, m_tileY);
     g_gameReg->ChangeTile(m_tileX, m_tileY, oldTile);
     m_tileToken = tile;
@@ -783,7 +783,7 @@ b32 CCheckpointTriggerSwitchLogic::BuildSmall(
 
 RVA(0x00112b70, 0x5a)
 b32 CCheckpointTriggerSwitchLogic::SetDown() {
-    CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
+    CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->GetTileHandle(m_tileX, m_tileY) + 1;
     g_gameReg->ChangeTile(m_tileX, m_tileY, tile);
     m_active = true;
@@ -792,7 +792,7 @@ b32 CCheckpointTriggerSwitchLogic::SetDown() {
 
 RVA(0x00112bf0, 0x5e)
 b32 CCheckpointTriggerSwitchLogic::SetUp() {
-    CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
+    CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->GetTileHandle(m_tileX, m_tileY) - 1;
     g_gameReg->ChangeTile(m_tileX, m_tileY, tile);
     m_active = false;
@@ -882,7 +882,7 @@ b32 CBrickzLogic::SetTile(i32 brickTile) {
         }
     }
 
-    CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
+    CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     if (plane->GetTileHandle(m_tileX, m_tileY) == IDX(brickTile)) {
         return false;
     }

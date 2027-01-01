@@ -29,9 +29,9 @@
 #include <Wap32/WapObj.h>
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/DynamicMgrMacros.h>
-#include <Wwd/LevelPlane.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/PageMgr.h>
+#include <Wwd/Plane.h>
 #include <Wwd/RenderState.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WwdFile.h>
@@ -52,7 +52,7 @@ RVA(0x001591f0, 0x54)
 void CDynamicMgr::DestroyChildren() {
     CGameLevel* level = GetWorld()->GetLevel();
     if (level != NULL) {
-        CLevelPlane* plane = level->m_mainPlane;
+        CPlane* plane = level->m_mainPlane;
         if (plane != NULL) {
             plane->Prune();
         }
@@ -472,7 +472,7 @@ RVA(0x0015a210, 0x432)
 void CDynamicMgr::DrawObjectDebugGeometry() {
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_HIT_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
-        CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
+        CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
             CDynamic* obj = NextChild(pos);
@@ -483,7 +483,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
     }
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ATTACK_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
-        CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
+        CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
             CDynamic* obj = NextChild(pos);
@@ -494,7 +494,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
     }
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_MOVE_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
-        CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
+        CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
             CDynamic* obj = NextChild(pos);
@@ -505,7 +505,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
     }
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ORIGIN)) {
         POSITION pos = m_list.GetHeadPosition();
-        CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
+        CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
             CDynamic* obj = NextChild(pos);
@@ -548,7 +548,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_SURFACE_MEMORY)) {
         POSITION pos = m_list.GetHeadPosition();
         CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
-        CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
+        CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         while (pos != NULL) {
             CDynamic* obj = NextChild(pos);
             if (obj->m_screenX == COORD_UNSET) {
@@ -593,7 +593,7 @@ void CDynamicMgr::DrawObjectSortKeys() {
         return;
     }
     POSITION pos = m_list.GetHeadPosition();
-    CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
+    CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
     CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
     while (pos != NULL) {
         CDynamic* obj = NextChild(pos);

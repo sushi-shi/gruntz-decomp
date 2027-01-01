@@ -133,7 +133,7 @@ and both with the one setting no other project has. Their files stand in
 | | span | units | contents |
 | :-- | :-- | :-- | :-- |
 | `Wap` | 0x1504d0 to 0x1588f0 | `sprite`, `dynamic`, `imageset`, `animgr`, `cimage`, `imagesetmgr`, `wap`, `soundmgr`, `sound`; inferred: `wwdgrid` | `CSprite`, `CDynamic`, `CImageSet`; `CAniMgr`; `CImage`; `CImageSetMgr`; `CWap`; `CSoundMgr`, `CSound`; `CWwdGrid` |
-| `Wwd` | 0x1588f0 to 0x169000 | `pagemgr`, `dynamicmgr`, `aniadvancecursor`, `gamelevel`, `levelplane`, `transientdrawlist`, `virtpage`, `ddrawfrontsurface`, `renderstate`, `logic`, `logicmgr`, `ani`, `ddrawpaletteregistry`, `filemem`, `transientitems`, `dotobject`, `containerobject`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `gamelevelmove`, `wwdspatialmgr`, `aniframerecord`, `ddrawpaletteresource` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CGameLevel`; `CLevelPlane`; the draw list, the pages, `CRenderState`, `CLogic`, `CLogicMgr`, `CAni`, the palettes, `CFileMem`, the transient items; `CDotObject`, `CContainerObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord`, `CDDrawPaletteResource` |
+| `Wwd` | 0x1588f0 to 0x169000 | `pagemgr`, `dynamicmgr`, `aniadvancecursor`, `gamelevel`, `plane`, `transientdrawlist`, `virtpage`, `ddrawfrontsurface`, `renderstate`, `logic`, `logicmgr`, `ani`, `ddrawpaletteregistry`, `filemem`, `transientitems`, `dotobject`, `containerobject`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `gamelevelmove`, `wwdspatialmgr`, `aniframerecord`, `ddrawpaletteresource` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CGameLevel`; `CPlane`; the draw list, the pages, `CRenderState`, `CLogic`, `CLogicMgr`, `CAni`, the palettes, `CFileMem`, the transient items; `CDotObject`, `CContainerObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord`, `CDDrawPaletteResource` |
 
 The boundary is behind `CSound`: only `CSoundMgr` asks for it, so it
 comes last in its library, and retail has the pages behind it. `wwdgrid` arrives
@@ -150,7 +150,7 @@ Both have witnesses for `/Ob2`, a body that nothing in its own object calls:
 | | `CSoundMgr::AddCue` (0x157ec0) | `LoadCueFromSource`, `LoadCueFromFile` |
 | `Wwd` | `CDynamicMgr::CreateNamedContainerObject` (0x159a10) | `LoadObjects` |
 | | `CGameLevel::FindFloor` (0x15f090) | `ClimbUp` |
-| | `CLevelPlane::SetTileSizeFromImageSet` (0x161fa0) | `Read` |
+| | `CPlane::SetTileSizeFromImageSet` (0x161fa0) | `Read` |
 | | `CLogic::CacheTargetId` (0x164920) | `Archive` |
 | | `CContainerObject::Clear` (0x166810) | `Setup` |
 | | `CGameLevel::ResolveRightX` (0x167a20) and its three sisters | the four `MoveStep` functions |

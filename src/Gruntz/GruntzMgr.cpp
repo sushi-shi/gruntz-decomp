@@ -2367,7 +2367,7 @@ b32 CGruntzMgr::SetVideoResolution(i32 width, i32 height, b32 save) {
     }
     if (m_curState->GetType() == GAMESTATE_PLAY || m_curState->GetType() == GAMESTATE_MULTI) {
         if (m_world->GetLevel() != NULL) {
-            CLevelPlane* plane = m_world->GetLevel()->m_mainPlane;
+            CPlane* plane = m_world->GetLevel()->m_mainPlane;
             if (plane != NULL) {
                 if (width > plane->GetPlanePixelWidth() || height > plane->GetPlanePixelHeight()) {
                     CPlay* play = static_cast<CPlay*>(m_curState);
@@ -2515,7 +2515,7 @@ BOOL CALLBACK Debug_PositionDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPara
 
     switch (msg) {
         case WM_INITDIALOG: {
-            CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
+            CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
             i32 x = plane->GetScrollPixelX();
             i32 y = plane->GetScrollPixelY();
             SetDlgItemInt(hDlg, IDC_POSITION_X, x, false);
@@ -2850,7 +2850,7 @@ b32 CGruntzMgr::ToggleTopPlane() {
             if (idx == LEVEL_EXTENDED_PLANE_COUNT) {
                 idx--;
             }
-            CLevelPlane* plane = level->GetPlane(idx - 1);
+            CPlane* plane = level->GetPlane(idx - 1);
             if (plane && !(plane->m_flags & IDX(WWD_PLANE_FLAG_MAIN_PLANE))) {
                 plane->m_flags ^= IDX(WWD_PLANE_FLAG_NO_DRAW);
                 return true;
@@ -2867,7 +2867,7 @@ b32 CGruntzMgr::ToggleMiddlePlane() {
     if (IsValid() && m_world) {
         CGameLevel* level = World()->GetLevel();
         if (level) {
-            CLevelPlane* plane = level->m_mainPlane;
+            CPlane* plane = level->m_mainPlane;
             if (plane) {
                 plane->m_flags ^= IDX(WWD_PLANE_FLAG_NO_DRAW);
                 return true;
@@ -2884,7 +2884,7 @@ b32 CGruntzMgr::ToggleBottomPlane() {
     if (IsValid() && m_world) {
         CGameLevel* level = World()->GetLevel();
         if (level) {
-            CLevelPlane* plane = level->GetPlane(0);
+            CPlane* plane = level->GetPlane(0);
             if (plane && !(plane->m_flags & IDX(WWD_PLANE_FLAG_MAIN_PLANE))) {
                 plane->m_flags ^= IDX(WWD_PLANE_FLAG_NO_DRAW);
                 return true;
@@ -3624,9 +3624,9 @@ b32 CGruntzMgr::ToggleMonolithOverlay() {
     }
     i32 width = frame->GetWidth();
     i32 height = frame->GetHeight();
-    CLevelPlane* plane = m_world->GetLevel()->FindPlaneByName("MONOLITH");
+    CPlane* plane = m_world->GetLevel()->FindPlaneByName("MONOLITH");
     if (plane == NULL) {
-        CLevelPlane* newPlane =
+        CPlane* newPlane =
             m_world->GetLevel()->ReadObjectPlane(32, 32, width, height, -25, -25, "MONOLITH");
         if (newPlane == NULL) {
             return false;

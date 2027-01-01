@@ -1039,7 +1039,7 @@ i32 CSecretTeleporterTrigger::Idle() {
             CGruntzMgr* g = g_gameReg;
             i32 ey = eo->m_screenY;
             i32 ex = eo->m_screenX;
-            CLevelPlane* rc = g->World()->GetLevel()->m_mainPlane;
+            CPlane* rc = g->World()->GetLevel()->m_mainPlane;
             if (::PtInRect(rc->GetPlaneViewRect(), ex, ey)) {
                 g->GetVoiceMgr()->PlayVoice(hit, VOICE_SECRETSPOT, -1, false, -1, -1);
             }

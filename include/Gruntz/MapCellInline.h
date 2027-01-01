@@ -10,7 +10,7 @@
 #include <Gruntz/MapCellFlags.h>
 #include <Wap/Dynamic.h>
 #include <Wap32/TileGeometry.h>
-#include <Wwd/LevelPlane.h>
+#include <Wwd/Plane.h>
 
 inline SIZE
 CGruntzMapMgr::GetGridSize() const {

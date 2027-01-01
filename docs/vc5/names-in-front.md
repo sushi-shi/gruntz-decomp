@@ -104,7 +104,7 @@ the same amount, for every count from 0 to 511:
 | `CInitLevel::IsSameWorld` | `initlevel` | 139 to 394 | 256 | 512 |
 | `CDib::Fill` | `imagepool` | 22 to 85, then every 128 | 256 | 128 |
 | `CDib::FillRect` | `imagepool` | 5 to 20, then every 32 | 256 | 32 |
-| `CLevelPlane::ActivateVisibleObjects` | `levelplane` | 3 to 10, then every 16 | 256 | 16 |
+| `CPlane::ActivateVisibleObjects` | `plane` | 3 to 10, then every 16 | 256 | 16 |
 | `CImageSet::GetMemoryUsage` | `imageset` | 1 to 4, then every 8 | 256 | 8 |
 | `CDynamicMgr::SumWeighted` | `dynamicmgr` | 57 to 72, then every 128 | 64 | 128 |
 | `CMiniMap::BuildHoneyPalette` | `minimap` | 5, then every 16 | 32 | 16 |

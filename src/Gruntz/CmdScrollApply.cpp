@@ -34,7 +34,7 @@ void Cmd_ResetScroll() {
 }
 RVA(0x000ebd70, 0x366)
 void UpdateMgrScroll(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) {
-    CLevelPlane* v = pm->World()->GetLevel()->m_mainPlane;
+    CPlane* v = pm->World()->GetLevel()->m_mainPlane;
     i32 scrollX = v->GetScrollPixelX();
     i32 scrollY = v->GetScrollPixelY();
 
@@ -64,7 +64,7 @@ void UpdateMgrScroll(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) 
     if (scrollX < cx - 1) {
         scrollX = cx - 1;
     }
-    CLevelPlane* boundsPlane = pm->World()->GetLevel()->m_mainPlane;
+    CPlane* boundsPlane = pm->World()->GetLevel()->m_mainPlane;
     CLAMP_UPPER_INPLACE(scrollX, boundsPlane->GetPlanePixelWidth() - cx);
     if (scrollY < cy - 1) {
         scrollY = cy - 1;
@@ -76,10 +76,10 @@ void UpdateMgrScroll(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) 
     g_lastScrollX = scrollX;
     g_lastScrollY = scrollY;
 
-    CLevelPlane* scrollPlane = pm->World()->GetLevel()->m_mainPlane;
+    CPlane* scrollPlane = pm->World()->GetLevel()->m_mainPlane;
     scrollPlane->SetScrollPosition(scrollX, scrollY);
 
-    CLevelPlane* gm = g_backView;
+    CPlane* gm = g_backView;
     if (gm != NULL) {
         i32 nx = gm->GetScrollPixelX();
         i32 ny = gm->GetScrollPixelY();
@@ -90,7 +90,7 @@ void UpdateMgrScroll(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) 
         if (g_scrollPace.Expired()) {
             nx += g_buteMgr.GetDword("BackPlane", "ScrollDistX");
             ny += g_buteMgr.GetDword("BackPlane", "ScrollDistY");
-            CLevelPlane* g2 = g_backView;
+            CPlane* g2 = g_backView;
             g2->SetScrollPosition(nx, ny);
             g_scrollPace.Start(g_buteMgr.GetDword("BackPlane", "ScrollTime"));
         }

@@ -38,7 +38,7 @@
 #include <Wap32/Object.h>
 #include <Wap32/WapObjInline.h>
 #include <Wwd/Ani.h>
-#include <Wwd/LevelPlane.h>
+#include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/TransientItems.h>
 #include <Wwd/VirtPage.h>

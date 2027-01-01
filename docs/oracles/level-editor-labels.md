@@ -31,7 +31,7 @@ values `10` to `154`.
 
 ## Object flags (dialog "Object Flags", load `0x402020`, store `0x402230`)
 
-The object record carries four flag words. `CLevelPlane::ReadObjectRecord`
+The object record carries four flag words. `CPlane::ReadObjectRecord`
 skips the add flags, ORs the dynamic flags into the game object's flag word,
 stores the draw flags in `m_stateFlags` and the user flags in the logic
 record.

@@ -123,8 +123,8 @@
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgrLookupInline.h>
-#include <Wwd/LevelPlane.h>
 #include <Wwd/PageMgr.h>
+#include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WwdFile.h>
@@ -190,7 +190,7 @@ DATA(0x00212618)
 static i32 s_lastLevelIndex = -1;
 
 DATA(0x0024c27c)
-CLevelPlane* g_backView = NULL;
+CPlane* g_backView = NULL;
 DATA(0x0024c284)
 static u32 s_deactivateProfileMs = 0;
 DATA(0x0024c288)
@@ -1159,7 +1159,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     DiscardQueuedInput();
     m_mgr->GetMapMgr()->Term();
 
-    CLevelPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
+    CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
     if (!m_mgr->GetMapMgr()
              ->BuildCellAttributes(mainPlane->GetTileColumns(), mainPlane->GetTileRows())) {
         return false;
@@ -1777,7 +1777,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
 
     if (vk == VK_SPACE) {
         if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) {
-            CLevelPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
+            CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
             i32 scrollX = mainPlane->GetScrollPixelX();
             i32 scrollY = mainPlane->GetScrollPixelY();
             Coord* bookmark;
@@ -2795,7 +2795,7 @@ void CPlay::DisplayDebugInfo() {
         strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_WORLD_POSITION)) {
-        CLevelPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
+        CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
         sprintf(text, " Pos = %i,%i", mainPlane->GetScrollPixelX(), mainPlane->GetScrollPixelY());
         strcat(line, text);
     }
@@ -2894,7 +2894,7 @@ void CPlay::DrawDebugStats() {
         strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_WORLD_POSITION)) {
-        CLevelPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
+        CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
         sprintf(text, " Pos = %i,%i", mainPlane->GetScrollPixelX(), mainPlane->GetScrollPixelY());
         strcat(line, text);
     }
@@ -3581,7 +3581,7 @@ b32 CPlay::LoadScrollSpeedOptions() {
     static i32 s_scrollSpeedRange = ReadScrollSpeedRange();
 
     b32 scrolled = false;
-    CLevelPlane* mainPlane = m_mgr->World()->GetLevel()->m_mainPlane;
+    CPlane* mainPlane = m_mgr->World()->GetLevel()->m_mainPlane;
     i32 scrollX = mainPlane->GetScrollPixelX();
     i32 scrollY = mainPlane->GetScrollPixelY();
     double speedFraction = m_mgr->GetScrollSpeed() * 0.01;
@@ -4729,7 +4729,7 @@ b32 CPlay::AddObjects() {
                 m_startMarkers.Add(marker);
             }
         } else if (dispatch == Brickz) {
-            CLevelPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
+            CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
             i32 tile = mainPlane->GetTileHandle(object->GetSpeedX(), object->GetSpeedY());
             if (tile >= IDX(BRICKTILE_BROWN_1) && tile <= IDX(BRICKTILE_BLACK_3_TOP)) {
                 if (m_tileTriggers->AddBrickz(

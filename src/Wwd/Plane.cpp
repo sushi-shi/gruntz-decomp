@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Wwd/LevelPlane.h>
+#include <Wwd/Plane.h>
 
 #include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DDSurface.h>
@@ -28,9 +28,9 @@
 #include <Wap/WapFindInline.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
-#include <Wwd/LevelPlaneDrawMacros.h>
-#include <Wwd/LevelPlaneInline.h>
 #include <Wwd/PageMgr.h>
+#include <Wwd/PlaneDrawMacros.h>
+#include <Wwd/PlaneInline.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WwdSpatialMgr.h>
 
@@ -40,8 +40,7 @@
 #include <string.h>
 
 RVA(0x001615a0, 0x9a)
-CLevelPlane::CLevelPlane(CWap* owner, i32 id, i32 flags)
-    : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
+CPlane::CPlane(CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
 
     m_tileHandles = NULL;
     m_tileRowOffsets = NULL;
@@ -55,7 +54,7 @@ CLevelPlane::CLevelPlane(CWap* owner, i32 id, i32 flags)
 
 // @early-stop
 RVA(0x00161640, 0x3a2)
-b32 CLevelPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect* bounds) {
+b32 CPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect* bounds) {
     if (pd->m_headerSize != WWD_PLANE_HEADER_SIZE) {
         return false;
     }
@@ -136,7 +135,7 @@ b32 CLevelPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoor
 
 // @early-stop
 RVA(0x001619f0, 0x1f7)
-b32 CLevelPlane::InitGeometry(
+b32 CPlane::InitGeometry(
     i32 tileColumns,
     i32 tileRows,
     i32 tileWidthPx,
@@ -188,7 +187,7 @@ b32 CLevelPlane::InitGeometry(
 }
 
 RVA(0x00161bf0, 0x5e)
-void CLevelPlane::Unload() {
+void CPlane::Unload() {
     Prune();
     CWwdSpatialMgr* g = m_spatialMgr;
     delete g;
@@ -205,13 +204,13 @@ void CLevelPlane::Unload() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161c50, 0x3f)
-void CLevelPlane::SetImageSetByName(char index, const char* key) {
+void CPlane::SetImageSetByName(char index, const char* key) {
     m_imageSets.SetAtGrow(index, GetWorld()->FindImageSet(key));
 }
 
 // @early-stop
 RVA(0x00161c90, 0x1e4)
-void CLevelPlane::UpdatePlaneViewRect() {
+void CPlane::UpdatePlaneViewRect() {
     WwdPlaneFlags flags = static_cast<WwdPlaneFlags>(m_flags);
     i32 wrapX, wrapY;
     wrapX = HAS(flags, WWD_PLANE_FLAG_X_WRAPPING);
@@ -287,7 +286,7 @@ void CLevelPlane::UpdatePlaneViewRect() {
 }
 
 RVA(0x00161e80, 0x79)
-void CLevelPlane::SetViewportRect(LevelCoordRect* coords) {
+void CPlane::SetViewportRect(LevelCoordRect* coords) {
     if (coords->left != COORD_UNSET) {
         LevelCoordRect local;
         CopyRect(&local, coords);
@@ -301,7 +300,7 @@ void CLevelPlane::SetViewportRect(LevelCoordRect* coords) {
 }
 
 RVA(0x00161f00, 0x75)
-void CLevelPlane::SetTileSize(i32 tileWidthPx, i32 tileHeightPx) {
+void CPlane::SetTileSize(i32 tileWidthPx, i32 tileHeightPx) {
     m_tileWidthPx = tileWidthPx;
     m_tileHeightPx = tileHeightPx;
     SET_RECT_COMPONENTS(m_tileRect, 0, 0, tileWidthPx, tileHeightPx);
@@ -315,14 +314,14 @@ void CLevelPlane::SetTileSize(i32 tileWidthPx, i32 tileHeightPx) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161f80, 0x14)
-void CLevelPlane::SetTileSizeFromImage(CImage* image) {
+void CPlane::SetTileSizeFromImage(CImage* image) {
     SetTileSize(image->GetWidth(), image->GetHeight());
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161fa0, 0x6c)
-void CLevelPlane::SetTileSizeFromImageSet(CImageSet* set) {
+void CPlane::SetTileSizeFromImageSet(CImageSet* set) {
     for (i32 i = 0; i < set->m_frames.GetSize(); i++) {
         if (set->GetAt(i) != NULL) {
             CImage* f = set->GetAt(i);
@@ -334,7 +333,7 @@ void CLevelPlane::SetTileSizeFromImageSet(CImageSet* set) {
 
 // @early-stop
 RVA(0x00162010, 0x8bd)
-void CLevelPlane::Draw(CVirtPage* ctx) {
+void CPlane::Draw(CVirtPage* ctx) {
     if ((m_flags & IDX(WWD_PLANE_FLAG_NO_DRAW)) != 0) {
         return;
     }
@@ -441,7 +440,7 @@ void CLevelPlane::Draw(CVirtPage* ctx) {
 #undef DRAW_CELL
 
 RVA(0x001628d0, 0x12)
-i32 CLevelPlane::Prune() {
+i32 CPlane::Prune() {
     if (m_spatialMgr == NULL) {
         return 0;
     }
@@ -450,7 +449,7 @@ i32 CLevelPlane::Prune() {
 
 // @early-stop
 RVA(0x001628f0, 0x1fc)
-b32 CLevelPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
+b32 CPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
     if (recordCursor == NULL) {
         return false;
     }
@@ -556,7 +555,7 @@ static inline void ReadPlaneString(char* buf, const char*& cursor, i32 len) {
 
 // @early-stop
 RVA(0x00162af0, 0x806)
-i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
+i32 CPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     if (record == NULL) {
         return 0;
     }
@@ -714,7 +713,7 @@ i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
 }
 
 RVA(0x00163300, 0x70)
-i32 CLevelPlane::ActivateVisibleObjects() {
+i32 CPlane::ActivateVisibleObjects() {
     if (m_spatialMgr == NULL) {
         return 0;
     }
@@ -734,7 +733,7 @@ i32 CLevelPlane::ActivateVisibleObjects() {
 }
 
 RVA(0x00163370, 0x70)
-i32 CLevelPlane::DeactivateDistantObjects() {
+i32 CPlane::DeactivateDistantObjects() {
     if (m_spatialMgr == NULL) {
         return 0;
     }
@@ -754,7 +753,7 @@ i32 CLevelPlane::DeactivateDistantObjects() {
 }
 
 RVA(0x001633e0, 0x12)
-i32 CLevelPlane::ActivateKeepActiveObjects() {
+i32 CPlane::ActivateKeepActiveObjects() {
     if (m_spatialMgr == NULL) {
         return 0;
     }
@@ -764,7 +763,7 @@ i32 CLevelPlane::ActivateKeepActiveObjects() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00163400, 0x12)
-i32 CLevelPlane::ActivateAllObjects() {
+i32 CPlane::ActivateAllObjects() {
     if (m_spatialMgr == NULL) {
         return 0;
     }
@@ -772,7 +771,7 @@ i32 CLevelPlane::ActivateAllObjects() {
 }
 
 RVA(0x00163420, 0xf0)
-void CLevelPlane::UpdateActiveRegionSizes() {
+void CPlane::UpdateActiveRegionSizes() {
     if (m_spatialMgr == NULL) {
         return;
     }
@@ -810,7 +809,7 @@ void CLevelPlane::UpdateActiveRegionSizes() {
 
 // @early-stop
 RVA(0x00163510, 0x156)
-b32 CLevelPlane::ValidateTiles(char* errOut) {
+b32 CPlane::ValidateTiles(char* errOut) {
     if (!IsValid()) {
         return false;
     }
@@ -862,7 +861,7 @@ b32 CLevelPlane::ValidateTiles(char* errOut) {
 }
 
 RVA(0x00163670, 0x95)
-void CLevelPlane::ResolveColorKey() {
+void CPlane::ResolveColorKey() {
     ColorDepth format = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->m_bpp;
     if (format == BPP_PALETTED_8) {
         return;
@@ -893,7 +892,7 @@ void CLevelPlane::ResolveColorKey() {
 }
 
 RVA(0x00163710, 0x60)
-b32 CLevelPlane::Archive(CArchiver* ar, i32 mode, u32, long) {
+b32 CPlane::Archive(CArchiver* ar, i32 mode, u32, long) {
     if (!ar) {
         return false;
     }
@@ -923,12 +922,12 @@ b32 CLevelPlane::Archive(CArchiver* ar, i32 mode, u32, long) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00163770, 0xe)
-b32 CLevelPlane::CanSave(CArchiver* s) {
+b32 CPlane::CanSave(CArchiver* s) {
     return s != NULL;
 }
 
 RVA(0x00163780, 0x134)
-b32 CLevelPlane::Save(CArchiver* s) {
+b32 CPlane::Save(CArchiver* s) {
     if (s == NULL) {
         return false;
     }
@@ -956,7 +955,7 @@ b32 CLevelPlane::Save(CArchiver* s) {
 }
 
 RVA(0x001638c0, 0x140)
-b32 CLevelPlane::Load(CArchiver* s) {
+b32 CPlane::Load(CArchiver* s) {
     if (s == NULL) {
         return false;
     }
@@ -988,11 +987,11 @@ b32 CLevelPlane::Load(CArchiver* s) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00163a00, 0xe)
-b32 CLevelPlane::CanLoad(CArchiver* s) {
+b32 CPlane::CanLoad(CArchiver* s) {
     return s != NULL;
 }
 
 RVA_COMPGEN(0x00163a10, 0x7, ??1CWwdGridIter@@UAE@XZ)
 RVA_COMPGEN(0x00163a20, 0x1e, ??_GCWwdGridIter@@UAEPAXI@Z)
 RVA_COMPGEN(0x00163a40, 0x41, ??1CWwdSpatialMgr@@QAE@XZ)
-RVA_COMPGEN(0x00163ad0, 0x1e, ??_GCLevelPlane@@UAEPAXI@Z)
+RVA_COMPGEN(0x00163ad0, 0x1e, ??_GCPlane@@UAEPAXI@Z)

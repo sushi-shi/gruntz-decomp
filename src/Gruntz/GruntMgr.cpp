@@ -2723,7 +2723,7 @@ b32 CGruntMgr::UpdateCameraTracking() {
         UnitAt(m_cameraTargetIdentity.m_x, m_cameraTargetIdentity.m_y)->GetSpriteObject();
     i32 y = targetObject->m_screenY;
     i32 x = targetObject->m_screenX;
-    CLevelPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
+    CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
     mainPlane->SetScrollPosition(x, y);
     return true;
 }
@@ -2957,7 +2957,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                         grunt->GetSpriteObject()->m_screenY
                     };
                     m_world->GetLevel()->m_mainPlane->WorldToViewport(&source.x, &source.y);
-                    CLevelPlane* plane = m_world->GetLevel()->m_mainPlane;
+                    CPlane* plane = m_world->GetLevel()->m_mainPlane;
                     i32 dx = x;
                     i32 dy = y;
                     WwdPlaneFlags wflags = static_cast<WwdPlaneFlags>(plane->m_flags);
@@ -4591,7 +4591,7 @@ b32 CGruntMgr::SelectGroup(i32 slot) {
     RECT bbox;
     bbox.right = 0;
     bbox.bottom = 0;
-    CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
+    CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     bbox.left = plane->GetPlanePixelWidth() - 1;
     bbox.top = plane->GetPlanePixelHeight() - 1;
     do {
@@ -4635,7 +4635,7 @@ b32 CGruntMgr::CenterOnGroup(b32 trackUnit) {
     }
     RECT bbox;
     i32 count = 0;
-    CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
+    CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     bbox.left = plane->GetPlanePixelWidth() - 1;
     bbox.top = plane->GetPlanePixelHeight() - 1;
     bbox.right = 0;

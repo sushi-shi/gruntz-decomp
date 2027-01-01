@@ -192,7 +192,7 @@
 172	dynamicmgr	0x001591e0	0x0015c282	lib	Wwd	78	position
 173	aniadvancecursor	0x0015c290	0x0015ccc8	lib	Wwd	14	position
 174	gamelevel	0x0015ccd0	0x0016159b	lib	Wwd	91	position
-175	levelplane	0x001615a0	0x00163bbd	lib	Wwd	26	position
+175	plane	0x001615a0	0x00163bbd	lib	Wwd	26	position
 176	transientdrawlist	0x00163bc0	0x00163c8c	lib	Wwd	3	position
 177	virtpage	0x00163c90	0x00164499	lib	Wwd	11	position
 178	ddrawfrontsurface	0x001644a0	0x0016478e	lib	Wwd	4	position
