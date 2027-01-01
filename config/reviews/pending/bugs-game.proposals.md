@@ -1,0 +1,38 @@
+# The original's bugs in the game's units: what was not marked
+
+Remarks that start `Retail bug:` stand in the source of every function whose
+statement is retail's. This list holds the rest.
+
+## 1. Leads for the matching lanes: suspected faults in functions below 100
+
+- `CGruntMgr::GruntUsingItem` (spy arm, four places): when the object of a cell is
+  gone, `SetObjectIdAt(tileX, tileY, 0)` clears the spy's own tile; the object
+  was read at `(x, y)`. Probably retail's own slip: mark it when the function
+  is exact. In the same arm the light and the peek sprite of the left column
+  take `SORTKEY_GRUNT_HUD` and `SORTKEY_OVERLAY` the other way round than the
+  rows do.
+- `CGrunt::StepHitAndRunnerBehavior` (HIST 100): `GetRandom(3) + tileY - 2` gives
+  -2..1, so the grunt backs off further up and left than down and right.
+- `CGrunt::UpdateGooberz`: the same area as `UpdateBrickz` (`tileX + r`, `tileY + r`
+  without + 1), so the last column and row of the radius are left out; and the
+  same `m_enemyDetectVoicePending = false` with no enemy near.
+
+## 2. Doubtful cases, not marked
+
+- `CGruntzStatusBar::UpdateConveyorBelts`: the arms for dropping, backing up,
+  retracting and returning test `m_clock.Expired()` and never start the clock
+  again, so only the first frame waits `ConveyorBeltDelay`; the machines beside
+  them start their clock for every frame. Retail bug, or meant: a belt that
+  runs at the speed of the game.
+- `CGruntzStatusBar::AddStatusBarSprite`: x is clamped at `cx - 0x22`, y is tested
+  at `cy - 9` and set to `cy - 0x22`. Every caller places the sprite itself.
+- `CGrunt::UpdatePostGuard`: in the state every post guard starts in
+  (`AISTATE_SEEK`) it does nothing; only a blow puts it into `AISTATE_ATTACK`.
+  Retail bug, or meant: a guard that never strikes first.
+- `CGruntMgr::AddGrunt`: wand and scroll gruntz both get `TINT_DKYELLOW`; every
+  other kind of computer grunt has a colour of its own.
+- `SF_Init`: `g_sfDeviceRatings` has 16 places and the number of devices is not
+  held to it.
+
+## 3. Statements of exact functions that look like a fault of ours
+

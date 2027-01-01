@@ -89,6 +89,8 @@ b32 CGrunt::UpdateBrickz() {
             return true;
         }
     } else {
+        // Retail bug: with no enemy near the cry should be made ready again. Nothing here sets it,
+        // so a brick layer that has seen no enemy at once never cries out.
         m_enemyDetectVoicePending = false;
     }
 
@@ -120,6 +122,8 @@ b32 CGrunt::UpdateBrickz() {
     if (CoordsEmpty()) {
         if (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
             i32 r = GetDefenderRadius();
+            // Retail bug: the right and the lower edge are left out below, so the last column and
+            // row of the radius are never searched. The area should end at r + 1.
             CRect area(tileX - r, tileY - r, tileX + r, tileY + r);
             CRect map(0, 0, grid->GetWidth(), grid->GetHeight());
             CRect search;

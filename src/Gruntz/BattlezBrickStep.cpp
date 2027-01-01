@@ -38,6 +38,8 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
         }
         if (unit->GetDwell() > static_cast<u32>(m_nearbyRouteSearchDelay) && unit->CoordsEmpty()) {
             i32 tileY = unit->GetScreenTileY();
+            // Retail bug: the right and the lower edge are left out below, so the grunt looks 5
+            // tiles to the left and up but 4 to the right and down.
             CRect box(
                 unit->GetCurLocation().x - 5,
                 unit->GetCurLocation().y - 5,

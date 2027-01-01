@@ -99,6 +99,8 @@ b32 CGrunt::UpdateDefender() {
             }
         }
     } else {
+        // Retail bug: with no enemy near the cry should be made ready again. Nothing here sets it,
+        // so a defender that has seen no enemy at once never cries out.
         m_enemyDetectVoicePending = false;
     }
 

@@ -163,6 +163,8 @@ b32 CSBI_WellGoo::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             SERIAL_READ_FRAME_REF(ar, world, m_bottomImage);
             return true;
         case SERIAL_POSTLOAD: {
+            // Retail bug: Init has made a surface already, and it is lost here without being
+            // removed.
             m_fillSurface = g_gameReg->World()
                                 ->GetDirectDrawMgr()
                                 ->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, -1);

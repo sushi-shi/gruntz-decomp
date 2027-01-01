@@ -97,6 +97,7 @@ i32 SF_Init() {
     }
 
     g_sfDevice->SF_GetNumDevs(&g_sfDeviceCount);
+    // Retail bug: the library stays loaded when there is no device. The other failures free it.
     if (g_sfDeviceCount == 0) {
         return 0;
     }

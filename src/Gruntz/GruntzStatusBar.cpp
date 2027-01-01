@@ -717,6 +717,8 @@ b32 CGruntzStatusBar::OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY) {
             SetMenuItemState(command, MENUITEM_HIGHLIGHT);
             return true;
         }
+        // Retail bug: this names the game tab a second time, so a dialog button stays lit when the
+        // pointer goes straight to a button outside the dialog. It should be TAB_DIALOG.
         UnhighlightAllMenuItems(TAB_GAME);
     }
     return true;
@@ -2450,6 +2452,8 @@ b32 CGruntzStatusBar::StartNextOven() {
 
 RVA(0x00105750, 0x1f)
 void CGruntzStatusBar::AddWellGoo(i32 delta) {
+    // Retail bug: the goo is added to the level the well shows now and not to the one it is rising
+    // to, so what is still flowing in is lost. It should start from m_gruntWellTargetLevel.
     i32 level = m_gruntWellLevel + delta;
     level = min(level, GRUNT_WELL_FULL);
     m_gruntWellTargetLevel = level;
@@ -2992,6 +2996,9 @@ void CGruntzStatusBar::UpdateNextItem() {
             break;
         case NEXT_ITEM_DROPPING: {
             if (m_nextItemClock.Expired()) {
+                // Retail bug: the second key has a stray parenthesis and is never found, so the
+                // lower edge, which decides when the chip has landed, falls 2 pixels at every
+                // speed.
                 OFFSET_RECT_Y_EDGES(
                     m_nextItemRect,
                     g_ButeMgr.GetInt("StatusBar", "FallingItemSpeed", 2),
@@ -4167,6 +4174,8 @@ void CGruntzStatusBar::CycleMultiplayerPlayer(b32 reverse) {
         return;
     }
     if (reverse) {
+        // Retail bug: going back counts up, too, and this way has no upper end: behind the fourth
+        // player the tab reads gruntz that do not exist. It should be --.
         if (++m_multiplayerPlayerIndex < 0) {
             m_multiplayerPlayerIndex = 3;
         }

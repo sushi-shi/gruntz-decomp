@@ -272,6 +272,8 @@ i32 CGruntMgr::AddGrunt(
             colorIndex = defaultColorIndex;
         }
 
+        // Retail bug: when the player has all the gruntz allowed, the sprite made above stays in
+        // the world. It should be deleted as it is below when Init fails, or not be made.
         if (m_unitCountByPlayer[playerIndex] < game->GetPlayer(playerIndex).GetMaxGruntz()) {
             if (game->GetPlayer(playerIndex).IsActive() != false
                 || (playerIndex != g_curPlayer
@@ -483,6 +485,9 @@ b32 CGruntMgr::SelectGrunt(i32 playerIndex, i32 unitIndex, b32 extendSelection, 
             return true;
         }
     }
+    // Retail bug: with keepSelected a grunt that is selected already is entered a second time.
+    // Only one entry goes when it dies, and the next order follows the other one to no grunt at
+    // all.
     CPoint* slot = g_coordPool.PopCopy(CPoint(playerIndex, unitIndex));
     m_selectedUnitIds.AddTail(slot);
 
@@ -832,6 +837,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
                 }
             }
 
+        // Retail bug: the arrow above has no return for a rolling ball or a dying grunt, so it
+        // runs in here and crumbles into water. The other arrows do nothing for them.
         case TILEKIND_CRUMBLEWATERBRIDGE: {
             CTileTriggerLogic* logic = play->GetTileTriggers()->AddTrigger(
                 tag,
@@ -1510,6 +1517,9 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
         if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
             i32 idx = obj->ClearPlacedObjects();
             if (idx != -1) {
+                // Retail bug: this is the fourth player, where the loop above ended, and not the
+                // winner. The winner's warlord and gruntz celebrate only if the fourth player is
+                // still in the game, and then it is the fourth player's warlord that does.
                 CPlayerSlot* lastSlot = pslot;
                 i32 i;
                 for (i = 0; i < 4; i++) {
@@ -1555,6 +1565,9 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                         }
                     }
                 }
+                // Retail bug: i is 4 behind the loop and no player, so the capture is recorded in
+                // the row of the next player, and for the fourth one in the table of collected
+                // tools.
                 g_gameReg->GetStatsMgr()->RecordFlagCapture(idx, i);
                 return 0;
             }
@@ -1932,6 +1945,8 @@ CGrunt* CGruntMgr::FindGruntInArea(
     i32 x = tcol - tileExtents->left - 1;
     i32 xEnd = tileExtents->right + tcol + 1;
 
+    // Retail bug: the ends are compared without a sign. In the first column x begins at -1 and
+    // nothing is searched, and the same goes for the first row below.
     if (static_cast<u32>(x) <= static_cast<u32>(xEnd)) {
         do {
             i32 y = trow - tileExtents->top - 1;
@@ -2529,10 +2544,13 @@ CGrunt* CGruntMgr::GetClosestFriendlyGrunt(CGrunt* g) {
     i32 tileY = lastTilePx.y >> TILE_SHIFT_PX;
     for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
         CGrunt* candidate = UnitAt(playerIndex, unitIndex);
+        // Retail bug: the grunt itself is among the candidates and always the closest one.
         if (candidate != NULL) {
             i32 dx = candidate->GetCurLocation().x - tileX;
             i32 dy = candidate->GetCurLocation().y - tileY;
             i32 d = SquaredDistance(dx, dy);
+            // Retail bug: d is the square of the distance, and the radius is doubled here instead
+            // of squared.
             if (d < bestDist && d < g->GetDefenderRadius() * 2) {
                 best = candidate;
                 bestDist = d;
@@ -2647,6 +2665,8 @@ void CGruntMgr::DeselectAllGruntz() {
     }
     m_selectedUnitIds.RemoveAll();
     ResetActionCursor();
+    // Retail bug: only the camera's picture goes; the view keeps following the grunt that was
+    // deselected, even when it dies. DeselectGrunt calls StopCameraTracking.
     ClearCameraSprite();
 }
 
@@ -3262,6 +3282,8 @@ void CGruntMgr::LostWarpStone() {
     SAFE_DELETE(statusBar->m_warpStoneFly);
     play->m_statusBar->m_layoutLocked = false;
     if (m_collectedWarpStoneFragments.GetSize() > 0) {
+        // Retail bug: a piece that is still flying to the status bar is not in the list yet, and
+        // the last piece of an earlier level is taken away in its place.
         m_collectedWarpStoneFragments.RemoveAt(m_collectedWarpStoneFragments.GetUpperBound(), 1);
         statusBar = play->m_statusBar;
         if (statusBar->GetPos() != STATUSBAR_HIDDEN && statusBar->GetActiveTab() == TAB_GAME) {
@@ -3833,6 +3855,8 @@ b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killer
             if (TileCenterPixel(tx) < TILE_HALF_PX || TileCenterPixel(ty) < TILE_HALF_PX) {
                 continue;
             }
+            // Retail bug: tile numbers are held against the size of the level in pixels, so no
+            // tile behind the right or the lower edge is ever left out.
             if (tx >= m_world->GetLevel()->m_mainPlane->GetPlanePixelWidth()
                 || ty >= m_world->GetLevel()->m_mainPlane->GetPlanePixelHeight()) {
                 continue;
@@ -4083,6 +4107,8 @@ b32 CGruntMgr::RessurectGruntzInRadius(i32 centerX, i32 centerY, i32 radiusTiles
         i32 tileX = puddle->GetTileX();
         i32 tileY = puddle->GetTileY();
         CPoint pt(tileX, tileY);
+        // Retail bug: a rectangle does not hold its right and its lower edge, so the puddles on
+        // those two sides stay where they are. The rectangle should end at the radius + 1.
         if (!rect.PtInRect(pt)) {
             continue;
         }
