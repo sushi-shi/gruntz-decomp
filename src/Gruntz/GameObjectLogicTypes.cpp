@@ -12,135 +12,263 @@
 
 RVA(0x0000a3b0, 0x6e2)
 void AddLogics(CWap* ctx) {
-    ctx->GetLogicMgr()->RegisterLogicType(AniCycle, "AniCycle", 2);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(AniCycle, "AniCycle", IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION));
     CAniCycle::BuildStateMap();
     ctx->GetLogicMgr()->RegisterLogicType(DoNothingNormal, "DoNothingNormal", 0);
-    ctx->GetLogicMgr()->RegisterLogicType(DoNothing, "DoNothing", 2);
-    ctx->GetLogicMgr()->RegisterLogicType(SimpleAnimation, "SimpleAnimation", 2);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(DoNothing, "DoNothing", IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION));
+    ctx->GetLogicMgr()->RegisterLogicType(
+        SimpleAnimation,
+        "SimpleAnimation",
+        IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
+    );
     CSimpleAnimation::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(MenuSparkle, "MenuSparkle", 2);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(MenuSparkle, "MenuSparkle", IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION));
     CMenuSparkle::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(FrontCandy, "FrontCandy", 2);
-    ctx->GetLogicMgr()->RegisterLogicType(BehindCandy, "BehindCandy", 2);
-    ctx->GetLogicMgr()->RegisterLogicType(FrontCandyAni, "FrontCandyAni", 2);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(FrontCandy, "FrontCandy", IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION));
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(BehindCandy, "BehindCandy", IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION));
+    ctx->GetLogicMgr()->RegisterLogicType(
+        FrontCandyAni,
+        "FrontCandyAni",
+        IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
+    );
     CFrontCandyAni::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(BehindCandyAni, "BehindCandyAni", 2);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        BehindCandyAni,
+        "BehindCandyAni",
+        IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
+    );
     CBehindCandyAni::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(EyeCandy, "EyeCandy", 2);
-    ctx->GetLogicMgr()->RegisterLogicType(EyeCandyAni, "EyeCandyAni", 2);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(EyeCandy, "EyeCandy", IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION));
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(EyeCandyAni, "EyeCandyAni", IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION));
     CEyeCandyAni::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(Grunt, "Grunt", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(Grunt, "Grunt", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CGrunt::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GlobalAmbientSound, "GlobalAmbientSound", 4);
-    ctx->GetLogicMgr()->RegisterLogicType(AmbientSound, "AmbientSound", 1);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        GlobalAmbientSound,
+        "GlobalAmbientSound",
+        IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE)
+    );
+    ctx->GetLogicMgr()->RegisterLogicType(
+        AmbientSound,
+        "AmbientSound",
+        IDX(LOGIC_RECORD_FLAG_LARGE_ACTIVE_REGION)
+    );
     ctx->GetLogicMgr()->RegisterLogicType(AmbientPosSound, "AmbientPosSound", 0);
     ctx->GetLogicMgr()->RegisterLogicType(SpotAmbientSound, "SpotAmbientSound", 0);
-    ctx->GetLogicMgr()->RegisterLogicType(ActionArea, "ActionArea", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(ActionArea, "ActionArea", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CActionArea::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(StatusBarSprite, "StatusBarSprite", 2);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        StatusBarSprite,
+        "StatusBarSprite",
+        IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
+    );
     CStatusBarSprite::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(Particlez, "Particlez", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(Particlez, "Particlez", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CParticlez::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(Explosion, "Explosion", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(Explosion, "Explosion", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CExplosion::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GruntSelectedSprite, "GruntSelectedSprite", 2);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        GruntSelectedSprite,
+        "GruntSelectedSprite",
+        IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
+    );
     CGruntSelectedSprite::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GruntHealthSprite, "GruntHealthSprite", 2);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        GruntHealthSprite,
+        "GruntHealthSprite",
+        IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
+    );
     CGruntHealthSprite::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GruntStaminaSprite, "GruntStaminaSprite", 2);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        GruntStaminaSprite,
+        "GruntStaminaSprite",
+        IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
+    );
     CGruntHealthSprite::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GruntToySprite, "GruntToySprite", 2);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        GruntToySprite,
+        "GruntToySprite",
+        IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
+    );
     CGruntToySprite::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GruntToyTimeSprite, "GruntToyTimeSprite", 2);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        GruntToyTimeSprite,
+        "GruntToyTimeSprite",
+        IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
+    );
     CGruntHealthSprite::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GruntWingzTimeSprite, "GruntWingzTimeSprite", 2);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        GruntWingzTimeSprite,
+        "GruntWingzTimeSprite",
+        IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
+    );
     CGruntHealthSprite::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GruntPowerupSprite, "GruntPowerupSprite", 2);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        GruntPowerupSprite,
+        "GruntPowerupSprite",
+        IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
+    );
     CGruntPowerupSprite::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(ToyPeek, "ToyPeek", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(ToyPeek, "ToyPeek", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CToyPeek::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(TileTriggerSwitch, "TileTriggerSwitch", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        TileTriggerSwitch,
+        "TileTriggerSwitch",
+        IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE)
+    );
     CTileTriggerSwitch::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(TileTrigger, "TileTrigger", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(TileTrigger, "TileTrigger", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CTileTrigger::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(TileSecretTrigger, "TileSecretTrigger", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        TileSecretTrigger,
+        "TileSecretTrigger",
+        IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE)
+    );
     CTileTrigger::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(Brickz, "Brickz", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(Brickz, "Brickz", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CBrickz::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(TileTriggerTransition, "TileTriggerTransition", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        TileTriggerTransition,
+        "TileTriggerTransition",
+        IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE)
+    );
     CTileTriggerTransition::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GruntStartingPoint, "GruntStartingPoint", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        GruntStartingPoint,
+        "GruntStartingPoint",
+        IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE)
+    );
     CGruntStartingPoint::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GruntCreationPoint, "GruntCreationPoint", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        GruntCreationPoint,
+        "GruntCreationPoint",
+        IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE)
+    );
     CGruntCreationPoint::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(FortressFlag, "FortressFlag", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(FortressFlag, "FortressFlag", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CFortressFlag::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(ExitTrigger, "ExitTrigger", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(ExitTrigger, "ExitTrigger", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CExitTrigger::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GiantRock, "GiantRock", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(GiantRock, "GiantRock", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CTileTrigger::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(CoveredPowerup, "CoveredPowerup", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(CoveredPowerup, "CoveredPowerup", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CTileTrigger::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(InGameIcon, "InGameIcon", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(InGameIcon, "InGameIcon", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CInGameIcon::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(InGameText, "InGameText", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(InGameText, "InGameText", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CInGameText::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(Wormhole, "Wormhole", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(Wormhole, "Wormhole", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CWormhole::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GruntPuddle, "GruntPuddle", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(GruntPuddle, "GruntPuddle", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CGruntPuddle::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(RollingBall, "RollingBall", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(RollingBall, "RollingBall", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CRollingBall::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(ObjectDropper, "ObjectDropper", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(ObjectDropper, "ObjectDropper", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CObjectDropper::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(DroppedObject, "DroppedObject", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(DroppedObject, "DroppedObject", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CDroppedObject::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(DroppedObjectShadow, "DroppedObjectShadow", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        DroppedObjectShadow,
+        "DroppedObjectShadow",
+        IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE)
+    );
     CDroppedObjectShadow::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(CheckpointTrigger, "CheckpointTrigger", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        CheckpointTrigger,
+        "CheckpointTrigger",
+        IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE)
+    );
     CCheckpointTrigger::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(Teleporter, "Teleporter", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(Teleporter, "Teleporter", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CTeleporter::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(SecretTeleporterTrigger, "SecretTeleporterTrigger", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        SecretTeleporterTrigger,
+        "SecretTeleporterTrigger",
+        IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE)
+    );
     CSecretTeleporterTrigger::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(SecretLevelTrigger, "SecretLevelTrigger", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(
+        SecretLevelTrigger,
+        "SecretLevelTrigger",
+        IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE)
+    );
     CSecretLevelTrigger::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(Projectile, "Projectile", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(Projectile, "Projectile", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CProjectile::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(Boomerang, "Boomerang", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(Boomerang, "Boomerang", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CProjectile::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(StaticHazard, "StaticHazard", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(StaticHazard, "StaticHazard", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CStaticHazard::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(ToobSpikez, "ToobSpikez", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(ToobSpikez, "ToobSpikez", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CToobSpikez::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(TimeBomb, "TimeBomb", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(TimeBomb, "TimeBomb", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CTimeBomb::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(SpotLight, "SpotLight", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(SpotLight, "SpotLight", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CSpotLight::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(KitchenSlime, "KitchenSlime", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(KitchenSlime, "KitchenSlime", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CKitchenSlime::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(SingleAnimation, "SingleAnimation", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(SingleAnimation, "SingleAnimation", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CSingleAnimation::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(WayPoint, "WayPoint", 4);
-    ctx->GetLogicMgr()->RegisterLogicType(Warlord, "Warlord", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(WayPoint, "WayPoint", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
+    ctx->GetLogicMgr()->RegisterLogicType(Warlord, "Warlord", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CWarlord::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(PathHazard, "PathHazard", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(PathHazard, "PathHazard", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CPathHazard::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(RainCloud, "RainCloud", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(RainCloud, "RainCloud", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CPathHazard::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(UFO, "UFO", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(UFO, "UFO", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CPathHazard::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GruntVoice, "GruntVoice", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(GruntVoice, "GruntVoice", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CGruntVoice::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(WarpStonePad, "WarpStonePad", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(WarpStonePad, "WarpStonePad", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CWarpStonePad::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(GuardPoint, "GuardPoint", 4);
-    ctx->GetLogicMgr()->RegisterLogicType(VoiceTrigger, "VoiceTrigger", 4);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(GuardPoint, "GuardPoint", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(VoiceTrigger, "VoiceTrigger", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CVoiceTrigger::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(LevelTime, "LevelTime", 4);
-    ctx->GetLogicMgr()->RegisterLogicType(CursorSnapSprite, "CursorSnapSprite", 1);
+    ctx->GetLogicMgr()
+        ->RegisterLogicType(LevelTime, "LevelTime", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
+    ctx->GetLogicMgr()->RegisterLogicType(
+        CursorSnapSprite,
+        "CursorSnapSprite",
+        IDX(LOGIC_RECORD_FLAG_LARGE_ACTIVE_REGION)
+    );
     CCursorSnapSprite::BuildStateMap();
-    ctx->GetLogicMgr()->RegisterLogicType(LightFx, "LightFx", 4);
+    ctx->GetLogicMgr()->RegisterLogicType(LightFx, "LightFx", IDX(LOGIC_RECORD_FLAG_KEEP_ACTIVE));
     CLightFx::BuildStateMap();
     ctx->GetLogicMgr()->RegisterLogicType(DemoMover, "DemoMover", 0);
     ctx->GetLogicMgr()->RegisterLogicType(DemoSign, "DemoSign", 0);
