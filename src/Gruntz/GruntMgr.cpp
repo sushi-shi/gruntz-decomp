@@ -2808,7 +2808,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
             play->SetCursor(IDX(toyType) + kPickupCursorIdBase, true);
         } else {
             CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
-            i32 flags = grid->CellFlagsAt(tx, ty);
+            i32 flags = grid->CellFlagsAt(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX);
             if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
                 play->SetCursor(targetingCursorId, false);
             } else {
@@ -2975,7 +2975,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                     break;
                 }
                 CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
-                i32 flags = grid->CellFlagsAt(tx, ty);
+                i32 flags = grid->CellFlagsAt(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX);
                 if ((flags & BRICKZ_BLOCKED_MASK) == 0 && (flags & IDX(CELL_FLAG_DEATH)) == 0) {
                     play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
                     return true;
