@@ -5,6 +5,8 @@
                                 it, make it again, or list what it cannot say
     gruntz link --exact [KINDS] link copies of the objects with the table
                                 applied, to build/exe/GRUNTZ.exact.EXE
+    gruntz link --matched       the same with retail's version of every function
+                                that does not match yet: what else differs?
     gruntz verify link-tier --segments --exact
                                 how far that image is from retail
 

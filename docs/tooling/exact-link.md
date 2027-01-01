@@ -26,6 +26,8 @@ gruntz exact marks --write                      # the table made again
 gruntz link --exact                             # the told link
 gruntz verify link-tier --segments --exact      # how far its image is from retail
 gruntz verify link-tier --segments --exact --things   # and what is left, thing by thing
+gruntz link --matched                           # the same image as if every function matched
+gruntz verify link-tier --segments --matched --things # what then still differs
 gruntz exact marks                              # every row right, needed, none missing? rc 1 if not
 gruntz exact marks --source                     # what no row can say: work for the source
 gruntz link --exact --kinds thunk               # only these kinds of rows (thunk, bss, order, mention)
@@ -162,6 +164,24 @@ Both segment reports end with the same table
 
 The verdict line says both with the number of rows told. The table shrinks by
 itself, so the two numbers to watch are the bytes thing by thing and the rows.
+
+## As if every function matched
+
+While a function has another length than retail's, everything behind it stands
+elsewhere, and the exact image cannot say whether anything else is wrong.
+`gruntz link --matched` answers that
+([matched.py](../../scripts/gruntz/exact/matched.py)). It takes the objects of
+the last exact link and puts into every function that is not retail's yet
+retail's bytes, the names its fields refer to and its exception parts. The
+inline functions that only such a function calls come and go with it, and the
+symbols it mentions stand where cl would write them. The result is an image of
+its own, `build/exe/GRUNTZ.matched.EXE`. What it has different from retail is in
+no function: a table of a wrong length, a definition in another place, an
+object that arrives elsewhere, exception tables of a function whose code is
+right. Nothing of it goes into a source, a score or another link.
+
+A function that scores 100 can still differ there: objdiff compares code, and
+the unwind tables and funclets of a function are not part of its score.
 
 ## Limits
 

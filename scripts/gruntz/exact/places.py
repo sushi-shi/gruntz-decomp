@@ -165,7 +165,14 @@ def _storage(comparison, copies, members) -> list[tuple[str, int, int | None]]:
                 continue
             mine = own is not None and own.number == number
             start = None if mine else starts.get((member.label, number))
-            if mine or start is not None:
-                out.append((rva, unit if mine else "", section["alignment"], start))
-    return [(unit, align, start) for _rva, unit, align, start in
-            sorted(out, key=lambda row: row[0])]
+            out.append((rva, unit if mine else "", section["alignment"], start))
+    # storage that nothing names has no partner; a library's sections are not
+    # padded, so it stands as far in front of the next one as ours does
+    line, behind = [], None
+    for rva, unit, align, start in sorted(out, key=lambda row: -row[0]):
+        if start is None and not unit:
+            start = behind and behind[1] - (behind[0] - rva)
+        if unit or start is not None:
+            line.append((unit, align, start))
+        behind = None if unit or start is None else (rva, start)
+    return line[::-1]

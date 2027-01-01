@@ -609,6 +609,19 @@ def _exact(marks, objs_dir: Path, line: dict) -> dict:
     return candidate(apply.EXE, apply.COPIES, **line)
 
 
+def matched(**line) -> dict:
+    """Link the exact link's objects with retail's version of every function
+    that does not match yet: what differs then is in no function."""
+    from gruntz.exact import matched as bodies
+    world = bodies.prepare()
+    print(f"[link] matched: {world.taken} function(s) with retail's bytes, "
+          f"{world.lent} inline function(s) kept where retail keeps them, in "
+          f"copies under {bodies.OBJECTS.relative_to(REPO)}")
+    for what in world.trouble:
+        print(f"[link] matched: {what}")
+    return candidate(bodies.EXE, bodies.OBJECTS, **line)
+
+
 def main() -> int:
     import argparse
     from gruntz import graph
@@ -650,9 +663,13 @@ def main() -> int:
                     help="link copies of the objects to which "
                          "config/exact/link-marks.tsv is applied, to "
                          "build/exe/GRUNTZ.exact.EXE")
+    ap.add_argument("--matched", action="store_true",
+                    help="link the objects of the last --exact link with "
+                         "retail's version of every function that does not "
+                         "match yet, to build/exe/GRUNTZ.matched.EXE")
     ap.add_argument("--kinds", default="", metavar="K[,K]",
                     help="with --exact: only these kinds of rows "
-                         "(thunk, bss, order)")
+                         "(thunk, bss, order, mention)")
     ap.add_argument("--marks", type=Path, metavar="TABLE",
                     help="with --exact: another table")
     ap.add_argument("--dry-run", action="store_true",
@@ -665,7 +682,15 @@ def main() -> int:
         ap.error("--exact links retail's line: not with --order, --obj or --flat")
     if (a.kinds or a.marks) and not a.exact:
         ap.error("--kinds and --marks belong to --exact")
+    if a.matched and (a.exact or a.order or a.obj or a.flat):
+        ap.error("--matched follows an --exact link and takes no objects")
     try:
+        if a.matched:
+            matched(res=a.res, extra_libs=a.lib, plan=a.plan,
+                    host_qsort=a.host_qsort, host_clock=a.host_clock,
+                    incremental=not a.no_incremental, base=a.base,
+                    keep_all=a.keep_all, extra_flags=extra, dry_run=a.dry_run)
+            return 0
         if a.exact:
             exact(a.objs_dir, a.kinds, a.marks, res=a.res, extra_libs=a.lib,
                   plan=a.plan, host_qsort=a.host_qsort, host_clock=a.host_clock,

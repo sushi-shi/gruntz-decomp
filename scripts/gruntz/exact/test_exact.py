@@ -19,6 +19,7 @@ from gruntz.exact import (apply, marks, mentions, places, sections, storage,
                           table, thunks)
 from gruntz.exact import variables as var
 from gruntz.exact.copy import ObjectCopy
+from gruntz.exact.rebuild import Rebuild
 from gruntz.exact.sections import Move
 from gruntz.exact.table import BSS, EVERY, MENTION, ORDER, THUNK, Mark
 from gruntz.exact.variables import Told, Variable
@@ -528,6 +529,70 @@ class Mentions(unittest.TestCase):
         new, used = apply.changed("asks", asking("_a", "_b"), [row])
         self.assertEqual(used, {row})
         self.assertEqual(mentions.undefined(ObjectCopy(new)), ["_b", "_a"])
+
+
+def with_library() -> bytes:
+    """`_f` calls `_inner`, an inline function that calls `_far`, and names
+    `_x`; `_g` names `_y` and `_x`."""
+    return coff(
+        [code((1, "_inner", CALL), (8, "_x", WHOLE), fill=1),
+         code((2, "_far", CALL), fill=2),
+         code((1, "_y", WHOLE), (6, "_x", WHOLE), fill=3)],
+        [(".text", 0, 1, 3, 1, 0), ("_f", 0, 1, 2, None, 0),
+         ("_x", 0, 0, 2, None, 0),
+         (".text", 0, 2, 3, 2, 0), ("_inner", 0, 2, 2, None, 0),
+         ("_far", 0, 0, 2, None, 0),
+         (".text", 0, 3, 3, 1, 0), ("_g", 0, 3, 2, None, 0),
+         ("_y", 0, 0, 2, None, 0)])
+
+
+class Rebuilding(unittest.TestCase):
+    def names(self, obj: Rebuild) -> list[str]:
+        return [r.name for r in obj.records if r.name != ".text"]
+
+    def test_an_object_is_written_as_it_was_read(self):
+        for data in (sample(), with_library()):
+            new = Rebuild(data).data()
+            self.assertEqual(relocations(new), relocations(data))
+            a, b = ObjectCopy(data), ObjectCopy(new)
+            self.assertEqual(
+                [(s.name, s.value, s.section) for s in a.symbols],
+                [(s.name, s.value, s.section) for s in b.symbols])
+            self.assertEqual([(s.size, s.parent, s.selection) for s in a.sections],
+                             [(s.size, s.parent, s.selection) for s in b.sections])
+
+    def test_new_contents_bring_their_mentions_and_drop_the_old(self):
+        obj = Rebuild(with_library())
+        part = obj.parts[0]
+        obj.fill(part, b"\xAA" * 32, [(4, obj.external("_new"), WHOLE),
+                                      (12, obj.external("_y"), WHOLE)])
+        self.assertEqual(obj.prune({"_inner"}), ["_inner"])
+        obj.settle()
+        # of one function's the last one named comes first; _x is first needed
+        # by _g now, and nothing calls _inner or _far any more
+        self.assertEqual(self.names(obj), ["_f", "_y", "_new", "_g", "_x"])
+        found = ObjectCopy(obj.data())
+        self.assertEqual([s.size for s in found.sections], [32, 16])
+        self.assertEqual(relocations(obj.data())[".text", b"\xAA" * 32],
+                         {4: "_new", 12: "_y"})
+
+    def test_a_function_of_another_object_gets_its_section(self):
+        obj, other = Rebuild(with_library()), Rebuild(sample())
+        source = other.parts[0]
+        obj.lend("_lent", source, obj.parts[2],
+                 [(8, obj.external("_x"), WHOLE)])
+        found = ObjectCopy(obj.data())
+        self.assertEqual([s.first for s in found.sections],
+                         ["_f", "_inner", "_lent", "_g"])
+        self.assertEqual(found.sections[2].selection, 2)
+
+    def test_the_kept_name_of_a_shared_inline_is_not_pruned(self):
+        obj = Rebuild(with_library())
+        obj.fill(obj.parts[0], b"\xAA" * 16, [(1, obj.external("_inner"), CALL)])
+        self.assertEqual(obj.prune({"_inner"}), [])
+        obj = Rebuild(with_library())
+        obj.fill(obj.parts[0], b"\xAA" * 16, [])
+        self.assertEqual(obj.prune(set()), [])
 
 
 class Distance(unittest.TestCase):

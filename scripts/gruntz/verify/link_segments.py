@@ -846,14 +846,16 @@ def by_neighbour(retail: Side, cand: Side) -> list[Item]:
     the same neighbour as in our image. An unpaired candidate item is laid at
     its distance from the paired one before or behind it and kept when the
     bytes, and everything they name, agree. Bytes that could be padding prove
-    nothing."""
+    nothing, and uninitialised storage has none."""
     out = []
     for seg, rows in cand.segments.items():
+        if seg == ".bss":
+            continue
         for k, item in enumerate(rows):
             if item.pair is not None or item.kind in SPECIAL or not item.size:
                 continue
-            if seg != ".bss" and not (cand.pe.read(item.rva, item.size)
-                                      or b"").strip(b"\0\xcc\x90"):
+            if not (cand.pe.read(item.rva, item.size)
+                    or b"").strip(b"\0\xcc\x90"):
                 continue
             for near in (rows[k - 1] if k else None,
                          rows[k + 1] if k + 1 < len(rows) else None):
@@ -990,6 +992,17 @@ def fold_room(retail: Side, cand: Side) -> tuple[int, int]:
             size += sum(row.foot for row in inner)
     if gone:
         retail.drop(gone)
+    # the other way round for storage nothing names: retail's room holds it
+    ours = set()
+    rows = cand.segments.get(".bss", [])
+    for item, behind in zip(rows, rows[1:]):
+        if item.pair is not None and behind.pair is None and behind.size \
+                and behind.kind not in SPECIAL \
+                and item.foot + behind.foot == item.pair.foot:
+            ours.add(id(behind))
+    if ours:
+        cand.drop(ours)
+        cand.relay()
     return len(gone), size
 
 
@@ -1839,19 +1852,23 @@ def own_members(mapfile, archives: Path):
 
 
 def load(cand_exe: Path | None = None, cand_map: Path | None = None,
-         exact: bool = False) -> Comparison:
+         exact: bool = False, matched: bool = False) -> Comparison:
     """Build the comparison from the standard build outputs; `exact` reads the
     image of `gruntz link --exact`, whose objects are told copies and whose
-    functions can have stand-in names."""
+    functions can have stand-in names; `matched` the one of `gruntz link
+    --matched`."""
     import os
     from gruntz.core.pe import Pe, image
     from gruntz.model import _SIZE_AUTHORITY, resolve
     base_dir, spelled = BUILD / "objdiff/base", str
     sources = [*base_dir.glob("*.obj")]
-    if exact:
+    if exact or matched:
         from gruntz.exact import apply, table, thunks
-        cand_exe = cand_exe or apply.EXE
-        base_dir, spelled = apply.COPIES, thunks.real_name
+        from gruntz.exact import matched as bodies
+        home = bodies if matched else apply
+        cand_exe = cand_exe or home.EXE
+        base_dir = bodies.OBJECTS if matched else apply.COPIES
+        spelled = thunks.real_name
         sources.append(table.TABLE)
     cand_exe = cand_exe or BUILD / "exe/GRUNTZ.candidate.EXE"
     cand_map = cand_map or cand_exe.with_suffix(".map")
@@ -2365,6 +2382,10 @@ def main(argv=None) -> int:
     ap.add_argument("--exact", action="store_true",
                     help="the image of `gruntz link --exact`, whose objects "
                          "were told config/exact/link-marks.tsv")
+    ap.add_argument("--matched", action="store_true",
+                    help="the image of `gruntz link --matched`: the exact one "
+                         "with retail's version of every function that does "
+                         "not match yet")
     ap.add_argument("--things", nargs="?", const="order,size,other",
                     metavar="CAUSES",
                     help="list what the distance table counts thing by thing; "
@@ -2372,15 +2393,16 @@ def main(argv=None) -> int:
                          "but unmatched)")
     a = ap.parse_args(argv)
     causes = tuple(c for c in (a.things or "").split(",") if c)
-    exe = a.exe or BUILD / f"exe/GRUNTZ.{'exact' if a.exact else 'candidate'}.EXE"
+    kind = "matched" if a.matched else "exact" if a.exact else "candidate"
+    exe = a.exe or BUILD / f"exe/GRUNTZ.{kind}.EXE"
     if not exe.is_file() or not exe.with_suffix(".map").is_file():
         print(f"link-segments: no candidate image and map at {exe} - run "
-              f"`gruntz link{' --exact' if a.exact else ''}` first",
-              file=sys.stderr)
+              f"`gruntz link{'' if kind == 'candidate' else f' --{kind}'}` "
+              "first", file=sys.stderr)
         return 0
-    comp = load(exe, exact=a.exact)
+    comp = load(exe, exact=a.exact, matched=a.matched)
     told = ""
-    if a.exact:
+    if a.exact or a.matched:
         from gruntz.exact import apply
         told = apply.told_last()
         told = f"with {told} told" if told else ""

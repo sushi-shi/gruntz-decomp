@@ -9,7 +9,7 @@ Inside `nix develop`:
 gruntz link
 gruntz verify link-tier
 gruntz verify link-tier --census
-gruntz verify link-tier --segments [--exact] [--things] [--tsv DIR] [--top N]
+gruntz verify link-tier --segments [--exact|--matched] [--things] [--tsv DIR] [--top N]
 ```
 
 ## The gate
@@ -224,7 +224,9 @@ named (`--things unmatched,order,size,other`). With `--tsv` all rows are in
 
 `--exact` reads the image of `gruntz link --exact`, whose objects were told an
 order ([the exact link](exact-link.md)). Its stand-in names are shown as the
-names they stand for.
+names they stand for. `--matched` reads the image of `gruntz link --matched`, in
+which every function that does not match yet has retail's bytes
+([why](exact-link.md#as-if-every-function-matched)).
 
 ### How items are paired
 

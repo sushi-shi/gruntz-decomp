@@ -307,6 +307,8 @@ def main(argv=None) -> int:
                          " order, content) and stop; a report, exit 0")
     ap.add_argument("--exact", action="store_true",
                     help="with --segments: the image of `gruntz link --exact`")
+    ap.add_argument("--matched", action="store_true",
+                    help="with --segments: the image of `gruntz link --matched`")
     ap.add_argument("--tsv", metavar="DIR",
                     help="with --segments: also write the detailed rows to DIR")
     ap.add_argument("--top", type=int, metavar="N",
@@ -323,9 +325,11 @@ def main(argv=None) -> int:
             (["--tsv", a.tsv] if a.tsv else [])
             + (["--top", str(a.top)] if a.top else [])
             + (["--things", a.things] if a.things else [])
-            + (["--exact"] if a.exact else []))
-    if a.tsv or a.top or a.exact or a.things:
-        ap.error("--tsv, --top, --exact and --things belong to --segments")
+            + (["--exact"] if a.exact else [])
+            + (["--matched"] if a.matched else []))
+    if a.tsv or a.top or a.exact or a.matched or a.things:
+        ap.error("--tsv, --top, --exact, --matched and --things belong to "
+                 "--segments")
     if a.census:
         print(f"{'section':<10} {'retail':>10} {'candidate':>10} {'delta':>9}")
         for n, r, c in census():
