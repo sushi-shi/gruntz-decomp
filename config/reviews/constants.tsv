@@ -340,15 +340,15 @@ unparsed:GruntActionInline.h	unparsed	include/Gruntz/GruntActionInline.h		0,1,10
 value:c:GruntActionInline.h@S@CGrunt@F@RestorePreviousAppearance#@name	value	value RestorePreviousAppearance::name	char *	0	1	include/Gruntz/GruntActionInline.h	1		0	963634af0be6	pending	
 value:c:GruntActionInline.h@S@CGrunt@F@SettleTubeMove#@redo	value	value SettleTubeMove::redo	i32	0,1	2	include/Gruntz/GruntActionInline.h	1		0	79f9964d6034	pending	
 unparsed:GruntConfigMacros.h	unparsed	include/Gruntz/GruntConfigMacros.h		1	1	include/Gruntz/GruntConfigMacros.h	1		0	2f3afc41c67b	pending	
-value:c:GruntDirStatics.h@s_gruntDirCenter	value	value s_gruntDirCenter	GruntDirectionCell	1	2	include/Gruntz/GruntDirStatics.h	1		1	bfe4ddfe61e2	pending	
-value:c:GruntDirStatics.h@s_gruntDirEast	value	value s_gruntDirEast	GruntDirectionCell	1,2	2	include/Gruntz/GruntDirStatics.h	1		1	3d1de5bd964b	pending	
-value:c:GruntDirStatics.h@s_gruntDirNorth	value	value s_gruntDirNorth	GruntDirectionCell	0,1	2	include/Gruntz/GruntDirStatics.h	1	DIR_NORTH=1	1	3d7ee5bbd22e	pending	
-value:c:GruntDirStatics.h@s_gruntDirNorthEast	value	value s_gruntDirNorthEast	GruntDirectionCell	0,2	2	include/Gruntz/GruntDirStatics.h	1	DIR_NORTHEAST=2	1	2d7452639dd7	pending	
-value:c:GruntDirStatics.h@s_gruntDirNorthWest	value	value s_gruntDirNorthWest	GruntDirectionCell	0	2	include/Gruntz/GruntDirStatics.h	1		1	806900c29abc	pending	
-value:c:GruntDirStatics.h@s_gruntDirSouth	value	value s_gruntDirSouth	GruntDirectionCell	1,2	2	include/Gruntz/GruntDirStatics.h	1		1	48ace78bb8aa	pending	
-value:c:GruntDirStatics.h@s_gruntDirSouthEast	value	value s_gruntDirSouthEast	GruntDirectionCell	2	2	include/Gruntz/GruntDirStatics.h	1		1	3b6f91639b7f	pending	
-value:c:GruntDirStatics.h@s_gruntDirSouthWest	value	value s_gruntDirSouthWest	GruntDirectionCell	0,2	2	include/Gruntz/GruntDirStatics.h	1		1	3bfee7896067	pending	
-value:c:GruntDirStatics.h@s_gruntDirWest	value	value s_gruntDirWest	GruntDirectionCell	0,1	2	include/Gruntz/GruntDirStatics.h	1		1	ee7473d0066d	pending	
+value:c:GruntDirStatics.h@E	value	value E	GruntDirectionCell	1,2	2	include/Gruntz/GruntDirStatics.h	1		1	86469fbeb9e3	pending	
+value:c:GruntDirStatics.h@N	value	value N	GruntDirectionCell	0,1	2	include/Gruntz/GruntDirStatics.h	1	DIR_NORTH=1	1	e4cd8d6482f0	pending	
+value:c:GruntDirStatics.h@NE	value	value NE	GruntDirectionCell	0,2	2	include/Gruntz/GruntDirStatics.h	1	DIR_NORTHEAST=2	1	b859fd256f7f	pending	
+value:c:GruntDirStatics.h@NW	value	value NW	GruntDirectionCell	0	2	include/Gruntz/GruntDirStatics.h	1		1	55ebd1940685	pending	
+value:c:GruntDirStatics.h@None	value	value None	GruntDirectionCell	1	2	include/Gruntz/GruntDirStatics.h	1		1	d5cbf41c9f50	pending	
+value:c:GruntDirStatics.h@S	value	value S	GruntDirectionCell	1,2	2	include/Gruntz/GruntDirStatics.h	1		1	7b76c95aa846	pending	
+value:c:GruntDirStatics.h@SE	value	value SE	GruntDirectionCell	2	2	include/Gruntz/GruntDirStatics.h	1		1	8119b1fb2a38	pending	
+value:c:GruntDirStatics.h@SW	value	value SW	GruntDirectionCell	0,2	2	include/Gruntz/GruntDirStatics.h	1		1	ecc664ee5e52	pending	
+value:c:GruntDirStatics.h@W	value	value W	GruntDirectionCell	0,1	2	include/Gruntz/GruntDirStatics.h	1		1	341eecfcb90a	pending	
 extent:c:@S@CGruntMgr@FI@m_reserved274	extent	extent CGruntMgr::m_reserved274	char[16]	16	1	include/Gruntz/GruntMgr.h	1		0	4862114e6e7a	count/size	16 save-streamed bytes nothing reads; the member keeps its @identity-TODO
 value:c:@S@CPtrList@F@GetCount#1	value	value CPtrList::GetCount()	int	1	2	include/Gruntz/GruntMgr.h	2		0	965ae6b7460f	count/size	exactly one unit selected; a list count
 value:c:@g_curPlayer	value	value g_curPlayer	i32	0	3	include/Gruntz/GruntMgr.h	3		0	565f976570fd	keep	the first player slot as the start value of g_curPlayer; PLAYER_SLOT_0 would need its PlayerSlot type, see the CurPlayer.h owner
@@ -987,9 +987,9 @@ value:c:@S@CDirectDrawMgr@FI@m_bankSwitchedCaps	value	value CDirectDrawMgr::m_ba
 value:c:@S@CDirectDrawMgr@FI@m_paletteTag	value	value CDirectDrawMgr::m_paletteTag	i32	0	2	src/DDrawMgr/DDRAWMGR.cpp	1		0	c5cd49126eed	keep	cleared word
 value:c:@S@DisplayResolution@FI@m_height/via:UNARY_OPERATOR	value	value DisplayResolution::m_height via UNARY_OPERATOR	i32	-1	3	src/DDrawMgr/DDRAWMGR.cpp	1		0	294e0f6c7168	keep	-1: not found
 value:c:@S@DisplayResolution@FI@m_width/via:UNARY_OPERATOR	value	value DisplayResolution::m_width via UNARY_OPERATOR	i32	-1	3	src/DDrawMgr/DDRAWMGR.cpp	1		0	ffc1bbb012f4	keep	-1: not found
-value:c:@g_bDown/via:-[0]	value	value g_bDown via -[0]	i32	8	2	src/DDrawMgr/DDRAWMGR.cpp	2		0	ff0ac6b54ce1	named	eight bits of a channel minus the mask's width
-value:c:@g_gDown/via:-[0]	value	value g_gDown via -[0]	i32	8	2	src/DDrawMgr/DDRAWMGR.cpp	2		0	40b434efb299	named	eight bits of a channel minus the mask's width
-value:c:@g_rDown/via:-[0]	value	value g_rDown via -[0]	i32	8	2	src/DDrawMgr/DDRAWMGR.cpp	2		0	59dccb56b2cf	named	eight bits of a channel minus the mask's width
+value:c:@g_dwRightShiftB/via:-[0]	value	value g_dwRightShiftB via -[0]	i32	8	2	src/DDrawMgr/DDRAWMGR.cpp	2		0	581e3639c259	named	renamed from value g_bDown via -[0]. eight bits of a channel minus the mask's width
+value:c:@g_dwRightShiftG/via:-[0]	value	value g_dwRightShiftG via -[0]	i32	8	2	src/DDrawMgr/DDRAWMGR.cpp	2		0	b17e9dd9e4e8	named	renamed from value g_gDown via -[0]. eight bits of a channel minus the mask's width
+value:c:@g_dwRightShiftR/via:-[0]	value	value g_dwRightShiftR via -[0]	i32	8	2	src/DDrawMgr/DDRAWMGR.cpp	2		0	caac0908ac1f	named	renamed from value g_rDown via -[0]. eight bits of a channel minus the mask's width
 value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@bit	value	value ComputeColorMasks::bit	i32	0	3	src/DDrawMgr/DDRAWMGR.cpp	1		0	4591a67a5d17	auto:loop-counter	
 value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@count	value	value ComputeColorMasks::count	i32	0	3	src/DDrawMgr/DDRAWMGR.cpp	1		0	76314ca14aaf	auto:local-zero-init	
 value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@firstBit/via:UNARY_OPERATOR	value	value ComputeColorMasks::firstBit via UNARY_OPERATOR	i32	-1	6	src/DDrawMgr/DDRAWMGR.cpp	1		0	9203997d668d	pending	
@@ -2260,10 +2260,10 @@ call:c:@S@CAmbientSound@F@FadePlayback#I#I#I#:argument:2	call	call CAmbientSound
 call:c:@S@CAmbientSound@F@FadePlayback#I#I#I#:argument:3	call	call CAmbientSound::FadePlayback(b32, i32, i32):argument:3	i32	1000	2	src/Gruntz/AmbientSoundMgr.cpp	1		0	a5b848f73e6c	pending	
 call:c:@S@CAmbientSound@F@SetVolumeLevel#I#I#I#:argument:1	call	call CAmbientSound::SetVolumeLevel(i32, i32, b32):argument:1	i32	0,100	3	src/Gruntz/AmbientSoundMgr.cpp	1		0	945652db4243	pending	
 call:c:@S@CAmbientSound@F@SetVolumeLevel#I#I#I#:argument:2	call	call CAmbientSound::SetVolumeLevel(i32, i32, b32):argument:2	i32	0,1000	3	src/Gruntz/AmbientSoundMgr.cpp	1		0	d5fce8ce88eb	pending	
-call:c:@S@CAmbientSoundMgr@F@CreateAmbientFromSound#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#I#:argument:2	call	call CAmbientSoundMgr::CreateAmbientFromSound(CDirectSoundBuffer *, i32, RECT *, i32, i32):argument:2	i32	100	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	c8dd84bebb66	pending	
-call:c:@S@CAmbientSoundMgr@F@CreateAmbientFromSound#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#I#:argument:5	call	call CAmbientSoundMgr::CreateAmbientFromSound(CDirectSoundBuffer *, i32, RECT *, i32, i32):argument:5	i32	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	206228440de0	pending	
-call:c:@S@CAmbientSoundMgr@F@CreateRandomFromSound#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#I#I#I#I#I#:argument:2	call	call CAmbientSoundMgr::CreateRandomFromSound(CDirectSoundBuffer *, i32, RECT *, i32, i32, i32, i32, i32, i32):argument:2	i32	100	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	c06b7261ca6b	pending	
-call:c:@S@CAmbientSoundMgr@F@CreateRandomFromSound#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#I#I#I#I#I#:argument:9	call	call CAmbientSoundMgr::CreateRandomFromSound(CDirectSoundBuffer *, i32, RECT *, i32, i32, i32, i32, i32, i32):argument:9	i32	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	15638addba06	pending	
+call:c:@S@CAmbientSoundMgr@F@Add#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#l#:argument:2	call	call CAmbientSoundMgr::Add(CDirectSoundBuffer *, i32, RECT *, i32, unsigned long):argument:2	i32	100	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	36b94d41355e	pending	
+call:c:@S@CAmbientSoundMgr@F@Add#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#l#:argument:5	call	call CAmbientSoundMgr::Add(CDirectSoundBuffer *, i32, RECT *, i32, unsigned long):argument:5	unsigned long	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	b7c7c53610f0	pending	
+call:c:@S@CAmbientSoundMgr@F@AddRandom#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#l#l#l#l#l#:argument:2	call	call CAmbientSoundMgr::AddRandom(CDirectSoundBuffer *, i32, RECT *, i32, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long):argument:2	i32	100	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	a917f4aa22a9	pending	
+call:c:@S@CAmbientSoundMgr@F@AddRandom#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#l#l#l#l#l#:argument:9	call	call CAmbientSoundMgr::AddRandom(CDirectSoundBuffer *, i32, RECT *, i32, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long):argument:9	unsigned long	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	35bcec60d1b0	pending	
 call:c:@S@CDirectSoundBuffer@F@ApplyAndPlay#I#I#I#I#:argument:1	call	call CDirectSoundBuffer::ApplyAndPlay(i32, i32, i32, b32):argument:1	i32	1,100	7	src/Gruntz/AmbientSoundMgr.cpp	2		0	338067cd7d31	pending	
 call:c:@S@CDirectSoundBuffer@F@ApplyAndPlay#I#I#I#I#:argument:3	call	call CDirectSoundBuffer::ApplyAndPlay(i32, i32, i32, b32):argument:3	i32	0	15	src/Gruntz/AmbientSoundMgr.cpp	6		0	8a4d03a6c2ae	pending	
 call:c:@S@CLogic@F@SetEventCode#I#:argument:1	call	call CLogic::SetEventCode(i32):argument:1	i32	0,5	3	src/Gruntz/AmbientSoundMgr.cpp	1	DEMO_MOVER_CHOOSE_TARGET=0;GAME_ICON_FLASH_ACTIVE=5	3	8671473cdf37	pending	
@@ -2278,15 +2278,15 @@ operand(>):c:AmbientSoundMgr.cpp@S@CAmbientPosSound@F@Update#I#I#I#@pan	operand(
 operand(>):c:AmbientSoundMgr.cpp@S@CAmbientPosSound@F@Update#I#I#I#@vol	operand(>)	operand(>) Update::vol	i32	100	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	a0ac3f931d3f	pending	
 return:c:@F@AmbientSound#*$@S@CDynamic#	return	return AmbientSound(CDynamic *)	i32	1	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	6c8fdb27c9a2	pending	
 return:c:@F@SpotAmbientSound#*$@S@CDynamic#	return	return SpotAmbientSound(CDynamic *)	i32	1	4	src/Gruntz/AmbientSoundMgr.cpp	1		0	d7ae2ff54fd2	pending	
-return:c:@S@CAmbientPosSound@F@InitFromKey#*$@S@CSoundMgr#*1C#I#I#*$@S@AmbientPoint#I#	return	return CAmbientPosSound::InitFromKey(CSoundMgr *, const char *, i32, i32, AmbientPoint *, i32)	i32	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	64048e88fe05	pending	
-return:c:@S@CAmbientPosSound@F@InitFromSound#*$@S@CDirectSoundBuffer#I#I#*$@S@AmbientPoint#I#	return	return CAmbientPosSound::InitFromSound(CDirectSoundBuffer *, i32, i32, AmbientPoint *, i32)	i32	0,1	3	src/Gruntz/AmbientSoundMgr.cpp	1		0	6ca216ca898f	pending	
-return:c:@S@CAmbientSound@F@InitFromKey#*$@S@CSoundMgr#*1C#I#I#*$@S@tagRECT#I#	return	return CAmbientSound::InitFromKey(CSoundMgr *, const char *, i32, i32, RECT *, i32)	i32	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	0c34d00dce62	pending	
-return:c:@S@CAmbientSound@F@InitFromSound#*$@S@CDirectSoundBuffer#I#I#*$@S@tagRECT#I#	return	return CAmbientSound::InitFromSound(CDirectSoundBuffer *, i32, i32, RECT *, i32)	i32	0,1	2	src/Gruntz/AmbientSoundMgr.cpp	1		0	f6d0dc4e3877	pending	
+return:c:@S@CAmbientPosSound@F@Init#*$@S@CDirectSoundBuffer#I#I#*$@S@tagPOINT#I#	return	return CAmbientPosSound::Init(CDirectSoundBuffer *, i32, i32, POINT *, i32)	i32	0,1	3	src/Gruntz/AmbientSoundMgr.cpp	1		0	db98a90205b7	pending	
+return:c:@S@CAmbientPosSound@F@Init#*$@S@CSoundMgr#*1C#I#I#*$@S@tagPOINT#I#	return	return CAmbientPosSound::Init(CSoundMgr *, const char *, i32, i32, POINT *, i32)	i32	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	b9c844470bfc	pending	
+return:c:@S@CAmbientSound@F@Init#*$@S@CDirectSoundBuffer#I#I#*$@S@tagRECT#I#	return	return CAmbientSound::Init(CDirectSoundBuffer *, i32, i32, RECT *, i32)	i32	0,1	2	src/Gruntz/AmbientSoundMgr.cpp	1		0	f6088117e7e1	pending	
+return:c:@S@CAmbientSound@F@Init#*$@S@CSoundMgr#*1C#I#I#*$@S@tagRECT#I#	return	return CAmbientSound::Init(CSoundMgr *, const char *, i32, i32, RECT *, i32)	i32	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	c1e6a8110bf3	pending	
 return:c:@S@CAmbientSoundMgr@F@Init#*$@S@CSoundMgr#I#	return	return CAmbientSoundMgr::Init(CSoundMgr *, i32)	i32	0,1	2	src/Gruntz/AmbientSoundMgr.cpp	1		0	e74c6115c64b	pending	
-value:c:@S@CAmbientPosSound@F@InitFromKey#*$@S@CSoundMgr#*1C#I#I#*$@S@AmbientPoint#I#	value	value CAmbientPosSound::InitFromKey(CSoundMgr *, const char *, i32, i32, AmbientPoint *, i32)	i32	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	8a2e59adad14	pending	
-value:c:@S@CAmbientPosSound@F@InitFromSound#*$@S@CDirectSoundBuffer#I#I#*$@S@AmbientPoint#I#	value	value CAmbientPosSound::InitFromSound(CDirectSoundBuffer *, i32, i32, AmbientPoint *, i32)	i32	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	194e21a78e3c	pending	
-value:c:@S@CAmbientSound@F@InitFromKey#*$@S@CSoundMgr#*1C#I#I#*$@S@tagRECT#I#	value	value CAmbientSound::InitFromKey(CSoundMgr *, const char *, i32, i32, RECT *, i32)	i32	0	2	src/Gruntz/AmbientSoundMgr.cpp	1		0	6d445b4d17cc	pending	
-value:c:@S@CAmbientSound@F@InitFromSound#*$@S@CDirectSoundBuffer#I#I#*$@S@tagRECT#I#	value	value CAmbientSound::InitFromSound(CDirectSoundBuffer *, i32, i32, RECT *, i32)	i32	0	2	src/Gruntz/AmbientSoundMgr.cpp	1		0	236995e86961	pending	
+value:c:@S@CAmbientPosSound@F@Init#*$@S@CDirectSoundBuffer#I#I#*$@S@tagPOINT#I#	value	value CAmbientPosSound::Init(CDirectSoundBuffer *, i32, i32, POINT *, i32)	i32	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	396804b8996f	pending	
+value:c:@S@CAmbientPosSound@F@Init#*$@S@CSoundMgr#*1C#I#I#*$@S@tagPOINT#I#	value	value CAmbientPosSound::Init(CSoundMgr *, const char *, i32, i32, POINT *, i32)	i32	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	128a0a5bb14b	pending	
+value:c:@S@CAmbientSound@F@Init#*$@S@CDirectSoundBuffer#I#I#*$@S@tagRECT#I#	value	value CAmbientSound::Init(CDirectSoundBuffer *, i32, i32, RECT *, i32)	i32	0	2	src/Gruntz/AmbientSoundMgr.cpp	1		0	e05ec958ff4f	pending	
+value:c:@S@CAmbientSound@F@Init#*$@S@CSoundMgr#*1C#I#I#*$@S@tagRECT#I#	value	value CAmbientSound::Init(CSoundMgr *, const char *, i32, i32, RECT *, i32)	i32	0	2	src/Gruntz/AmbientSoundMgr.cpp	1		0	203fb258037d	pending	
 value:c:@S@CAmbientSound@FI@m_panPercent	value	value CAmbientSound::m_panPercent	i32	0	2	src/Gruntz/AmbientSoundMgr.cpp	1		0	8915362ba144	pending	
 value:c:@S@CAmbientSound@FI@m_volumeLevel	value	value CAmbientSound::m_volumeLevel	i32	0,100	4	src/Gruntz/AmbientSoundMgr.cpp	2		0	eef8efdb16fc	pending	
 value:c:@S@CAmbientSoundMgr@FI@m_listenerX	value	value CAmbientSoundMgr::m_listenerX	i32	0	1	src/Gruntz/AmbientSoundMgr.cpp	1		0	7f820d546c52	pending	
@@ -4273,19 +4273,19 @@ value:c:@S@CState@F@OnRebuild#	value	value CState::OnRebuild()	i32	0	1	src/Grunt
 value:c:@S@CStatsMgr@F@Archive#*$@S@CArchiver#I#i#L#	value	value CStatsMgr::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	8d7e5fc5e3a2	pending	
 value:c:@S@CWap@F@Init#*$@S@HWND__#I#I#$@E@ColorDepth#I#	value	value CWap::Init(HWND, i32, i32, ColorDepth, i32)	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	335fc69be8b3	auto:zero-count-compare	
 value:c:@g_attractStateCount	value	value g_attractStateCount	i32	0	2	src/Gruntz/GruntzMgr.cpp	1		0	992ff4f051be	pending	
-value:c:@g_debugGruntAiType	value	value g_debugGruntAiType	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	9ba8e1ad7319	pending	
-value:c:@g_debugGruntColor	value	value g_debugGruntColor	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	a7c4ea678b24	pending	
-value:c:@g_debugGruntColumn	value	value g_debugGruntColumn	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	ff722bc4c80e	pending	
 value:c:@g_debugGruntMoveBottom	value	value g_debugGruntMoveBottom	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	21755d08d7b8	pending	
 value:c:@g_debugGruntMoveLeft	value	value g_debugGruntMoveLeft	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	7701fef851fd	pending	
 value:c:@g_debugGruntMoveRight	value	value g_debugGruntMoveRight	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	1380d23256f1	pending	
 value:c:@g_debugGruntMoveTop	value	value g_debugGruntMoveTop	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	34d15c9aff52	pending	
-value:c:@g_debugGruntPlayer	value	value g_debugGruntPlayer	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	07a990de7268	pending	
-value:c:@g_debugGruntRadius	value	value g_debugGruntRadius	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	a0568fc55b9c	pending	
-value:c:@g_debugGruntRow	value	value g_debugGruntRow	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	51fc9ddd4b7a	pending	
-value:c:@g_debugGruntTool	value	value g_debugGruntTool	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	3f7a01e81110	pending	
-value:c:@g_debugGruntToy	value	value g_debugGruntToy	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	6e8932989afd	pending	
 value:c:@g_localVersion	value	value g_localVersion	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	6f03f56ce1de	pending	
+value:c:@g_nGAIType	value	value g_nGAIType	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	442a308f6172	pending	
+value:c:@g_nGCol	value	value g_nGCol	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	a1be9486474b	pending	
+value:c:@g_nGColor	value	value g_nGColor	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	2a14e5e97e29	pending	
+value:c:@g_nGPlayer	value	value g_nGPlayer	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	637a79115d3a	pending	
+value:c:@g_nGRadius	value	value g_nGRadius	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	ccaf22679511	pending	
+value:c:@g_nGRow	value	value g_nGRow	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	429b2cfc8983	pending	
+value:c:@g_nGTool	value	value g_nGTool	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	e2669335913d	pending	
+value:c:@g_nGToy	value	value g_nGToy	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	ec2b60587f9e	pending	
 value:c:@g_remoteVersion	value	value g_remoteVersion	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	7a5d84381950	pending	
 value:c:@g_surfaceColorKey	value	value g_surfaceColorKey	i32	0,16711812	4	src/Gruntz/GruntzMgr.cpp	3		0	9a316140f49a	pending	
 value:c:GruntzMgr.cpp@F@LaunchPortalExe#*C#@bufSize	value	value LaunchPortalExe::bufSize	DWORD	222	1	src/Gruntz/GruntzMgr.cpp	1		0	07480097a446	pending	
@@ -6679,10 +6679,10 @@ operand(>=):c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@sv	operand(>=
 return:c:@F@GetDialogScrollPosition#*$@S@HWND__#I#	return	return GetDialogScrollPosition(HWND, i32)	i32	0	1	src/Gruntz/VideoConfig.cpp	1		0	ca87a382b4b9	pending	
 value:c:@S@tagSCROLLINFO@FI@nMin	value	value tagSCROLLINFO::nMin	int	1	1	src/Gruntz/VideoConfig.cpp	1		0	b6f08c5d6311	pending	
 value:c:@S@tagSCROLLINFO@FI@nPage	value	value tagSCROLLINFO::nPage	UINT	10	1	src/Gruntz/VideoConfig.cpp	1		0	d150559c4bbf	pending	
-value:c:@g_savedMidiVolume	value	value g_savedMidiVolume	i32	0	1	src/Gruntz/VideoConfig.cpp	1		0	ea8f591bb272	pending	
-value:c:@g_savedScrollSpeed	value	value g_savedScrollSpeed	i32	0	1	src/Gruntz/VideoConfig.cpp	1		0	0602c9cff730	pending	
-value:c:@g_savedSoundVolume	value	value g_savedSoundVolume	i32	0	1	src/Gruntz/VideoConfig.cpp	1		0	9d7c089e1f8d	pending	
-value:c:@g_savedVoiceVolume	value	value g_savedVoiceVolume	i32	0	1	src/Gruntz/VideoConfig.cpp	1		0	13cb0173bbeb	pending	
+value:c:@s_nOrgMusicVolume	value	value s_nOrgMusicVolume	i32	0	1	src/Gruntz/VideoConfig.cpp	1		0	da9caf5e0735	pending	
+value:c:@s_nOrgScrollSpeed	value	value s_nOrgScrollSpeed	i32	0	1	src/Gruntz/VideoConfig.cpp	1		0	11da101138c4	pending	
+value:c:@s_nOrgSoundVolume	value	value s_nOrgSoundVolume	i32	0	1	src/Gruntz/VideoConfig.cpp	1		0	827289997e54	pending	
+value:c:@s_nOrgVoiceVolume	value	value s_nOrgVoiceVolume	i32	0	1	src/Gruntz/VideoConfig.cpp	1		0	0e6f72107c2a	pending	
 value:c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@mv	value	value ReadMenuOptionsDialog::mv	i32	1136	1	src/Gruntz/VideoConfig.cpp	1		0	6afb78c6a1c2	pending	
 value:c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@pv	value	value ReadMenuOptionsDialog::pv	i32	1138	1	src/Gruntz/VideoConfig.cpp	1		0	a10f9d0c088c	pending	
 value:c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@qv	value	value ReadMenuOptionsDialog::qv	i32	1144	1	src/Gruntz/VideoConfig.cpp	1		0	71761f9e226b	pending	

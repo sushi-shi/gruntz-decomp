@@ -17,6 +17,7 @@ GZ_ENUM_CONST_END(KitchenSlimeDirection)
 
 class CKitchenSlime : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     virtual b32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x000130b0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {

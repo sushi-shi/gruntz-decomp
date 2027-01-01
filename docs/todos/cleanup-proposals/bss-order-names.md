@@ -24,61 +24,12 @@ a row when the source has it.
 
 ## Header statics
 
-`GruntDirStatics.h`, in 106 units. The eight letters are the whole names,
-without any prefix.
-
-| ours | original | bucket | status |
-| :-- | :-- | --: | :-- |
-| `s_gruntDirEast` | `E` | 69 | proven |
-| `s_gruntDirNorth` | `N` | 78 | proven |
-| `s_gruntDirSouth` | `S` | 83 | proven |
-| `s_gruntDirWest` | `W` | 87 | proven |
-| `s_gruntDirNorthEast` | `NE` | 385 | proven |
-| `s_gruntDirNorthWest` | `NW` | 403 | proven |
-| `s_gruntDirSouthEast` | `SE` | 406 | proven |
-| `s_gruntDirSouthWest` | `SW` | 424 | proven |
-| `s_gruntDirCenter` | `None` | 424 | lead |
-
-- The state maps of the logics (next section) stand among the nine and bound
-  them: `E` to `W` in 17..139, `NE` in 383..398, `NW` and `SE` in 398..410,
-  `SW` in 421..430.
-- 490,824 prefixes, each with the letters and with 16 other sets of endings
-  (`East`, `EAST`, `Right`, row and column digits, ...), were tried against
-  these bounds. Ten fit. The empty prefix is one; the others are `d3dx`,
-  `RAS1_DRV_OBJ_M_`, `b1ba5`, `Nobuyuki` and the like.
-- The centre hashes to 421..424. Of 63 words for "middle", "none" and "stay"
-  only `None` does. It shares the bucket of `SW` and stands in front of it, as
-  the name declared later does. Chance 0.4%.
-
 `MainMenuBuilder.h` or whichever header the menu state and the menu builder
 share (see [cleanup-menus.md](cleanup-menus.md)): `g_versionRect` and
 `g_menuTextRect` are two copies of one `static CRect`. Window 0..69 (6.8%):
 `s_rcVersion` (59), the first name tried. Lead.
 
 ## Class statics
-
-**`m_stateMap` is a public static member of each logic.** Proven for 49 of the
-51; the other two, `CCursorSnapSprite` and `CStatusBarSprite`, stand alone in
-their units. Of 245,411 identifiers (Monolith's sources and our tree) it is the
-only one that puts all 169 neighbouring pairs in the 15 other units in order;
-of 4,000 picked at random the best reaches 151.
-
-| ours | original |
-| :-- | :-- |
-| `CActRegPool<CX>::s_table` | `static zDArray<int (CUserLogic::*)()> CX::m_stateMap`, public |
-
-The same test proves the rest of the decorated name: with `protected` or
-`private`, with `CUserBase` for `CUserLogic`, with a `void` handler, or with
-another array class at least 26 pairs fail. Done for the fortress, marker and
-candy logics; still to do for `CInGameIcon`, `CToyPeek`, `CInGameText`,
-`CGruntVoice`, `CVoiceTrigger`, `CProjectile`, `CTimeBomb`, `CGrunt`,
-`CObjectDropper`, `CDroppedObject`, `CDroppedObjectShadow`, `CExplosion`,
-`CParticlez`, `CCursorSnapSprite`, `CStaticHazard`, `CToobSpikez`,
-`CWarpStonePad`, `CTileTriggerTransition`, `CTileTriggerSwitch`, `CBrickz`,
-`CCheckpointTrigger`, `CTileTrigger`, `CLightFx`, `CActionArea`,
-`CGruntPowerupSprite`, `CGruntToySprite`, `CGruntHealthSprite`,
-`CGruntSelectedSprite`, `CSpotLight`, `CRollingBall`, `CKitchenSlime`,
-`CPathHazard` and `CStatusBarSprite`.
 
 | ours | proposed | evidence | status |
 | :-- | :-- | :-- | :-- |
@@ -92,18 +43,7 @@ Every slot of this range is known, also those our tree defines in other files
 
 | ours | proposed | bucket | window | chance | tries | status |
 | :-- | :-- | --: | :-- | --: | --: | :-- |
-| `g_debugGruntRow` | `g_nGRow` | 96 | 87..98 | family | | proven |
-| `g_debugGruntToy` | `g_nGToy` | 133 | 98..385 | family | | proven |
-| `g_debugGruntPlayer` | `g_nGPlayer` | 147 | | family | | proven |
-| `g_debugGruntRadius` | `g_nGRadius` | 420 | 406..424 | family | | proven |
-| `g_debugGruntTool` | `g_nGTool` | 473 | 424..1023 | family | | proven |
-| `g_debugGruntColor` | `g_nGColor` | 485 | | family | | proven |
-| `g_debugGruntColumn` | `g_nGCol` | 879 | | family | | proven |
-| `g_debugGruntAiType` | `g_nGAIType` | 996 | | family | | proven |
-| `g_gruntzWinApp` | `theApp` | 98 | 96..133 | 3.7% | 1 | proven, the name AppWizard writes |
 | `g_debugGruntMoveLeft`, `...Top`, `...Right`, `...Bottom` | one `RECT g_rcGMove` | 993 | 977..996 | 2.0% | 2 | likely; `g_rcGRect` (889) if `g_nHazardDeath` is wrong |
-| `g_areaHazardDeath` | `g_nHazardDeath` | 977 | 879..996 | 11% | 1 | likely, with `g_rcGMove` |
-| `g_profileTextLine1` to `8` | `g_sDebug1` to `8` | 840..855 | 485..879 | 0.6% | 4 | likely |
 | `g_areaPitDeath` | `g_nTileDeath` | 358 | 147..385 | 23% | 2 | lead |
 | `g_buteMgr` | `g_ButeMgr` | 723 | 485..840 | 35% | 1 | lead; `g_buteMgr` does not fit |
 | `g_msgScratch` | `g_szMsg` (684), `g_szBuf` (499) | | 485..840 | 35% | 2 | lead |
@@ -111,7 +51,7 @@ Every slot of this range is known, also those our tree defines in other files
 | `g_screenShakeAmplitudeX`, `g_screenShakeAmplitudeY` | `g_nScreenShakeXMax`, `g_nScreenShakeYMax` | 415, 472 | 406..420, 424..473 | 0.13% | 40 | lead |
 | `g_screenShakeMinDelayMs`, `g_screenShakeMaxDelayMs` | `g_nScreenShakeDelayMin`, `...DelayMax` | 773, 787 | 485..840, in order | 8.3% | 8 | lead |
 
-- **The eight `g_nG` names** are the labels of the dialog `DEBUG_GRUNTTYPE` word
+- **The eight `g_nG` names** (applied) are the labels of the dialog `DEBUG_GRUNTTYPE` word
   for word (`Player:`, `Tool:`, `Toy:`, `AI Type:`, `Col:`, `Row:`, `Radius:`,
   `Color:`) behind one prefix, `G` for grunt. Of 749,176 other prefixes 19 put
   all eight in order: `bAllocate`, and 18 short ones like `nAmp` and `lLcd` that
@@ -142,24 +82,6 @@ Windows for the globals still without a name, for a later search:
 
 ## `VideoConfig.cpp`: the options as the dialog found them
 
-**File statics with the stem `Org`.** Proven: nine members in order, one of
-them in a window of 1.9%. Of 1,045 million consistent ways to spell the nine
-(70 stems, 22 pairs of type prefixes, spellings of each option) 16 fit, and
-this one is the plainest: the words are those of the registry keys, two of them
-shortened. About 65,000 spellings are as plain, at a chance of 2 in 100 million each.
-
-| ours | original | bucket |
-| :-- | :-- | --: |
-| `g_savedScrollSpeed` | `s_nOrgScrollSpeed` | 105 |
-| `g_savedSoundVolume` | `s_nOrgSoundVolume` | 304 |
-| `g_savedEasyMode` | `s_bOrgEasy` | 324 |
-| `g_savedSoundEnabled` | `s_bOrgSound` | 389 |
-| `g_savedVoiceVolume` | `s_nOrgVoiceVolume` | 510 |
-| `g_savedResolutionMode` | `s_nOrgRes` | 569 |
-| `g_savedMidiVolume` | `s_nOrgMusicVolume` | 691 |
-| `g_savedMusicEnabled` | `s_bOrgMusic` | 834 |
-| `g_savedVoiceEnabled` | `s_bOrgVoice` | 1007 |
-
 `g_unusedMusicEnabledSnapshot`, the second copy of the music flag, hashes to
 87..105. Nothing with `Music`, `Midi` or `Ambient` stands out
 (`s_nOrgMidiPlaying` is the nearest).
@@ -180,7 +102,6 @@ each, and most are wide.
 
 | unit | ours | proposed | bucket | window | chance | tries |
 | :-- | :-- | :-- | --: | :-- | --: | --: |
-| `dirsurf` | `g_rUp`, `g_gUp`, `g_bUp`, `g_rDown`, `g_gDown`, `g_bDown` | `g_dwLeftShiftR`, `G`, `B`, `g_dwRightShiftR`, `G`, `B` (*likely*) | 490..722 | 427..1023, in order | 0.03% | 96 |
 | `dirsurf` | `g_lut16` | `g_pal16` | 439 | 427..490 | 6.2% | 18 |
 | `multistartdlg` | `g_multiState` | `g_pMulti` or `s_pMulti` | 324, 298 | 87..385 | 29% | 3 |
 | `netlobbydialogs` | `g_dropInPlayerName` | `g_sDropIn` | 30 | 0..69 | 6.8% | 2 |

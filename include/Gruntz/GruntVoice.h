@@ -20,6 +20,7 @@ class CGruntVoice : public CUserLogic, public CWapX {
     inline b32 PositionIndicatorAtSourceObject();
 
 public:
+    static CActReg m_stateMap;
     static void BuildStateMap();
     CGruntVoice(CDynamic* obj);
 

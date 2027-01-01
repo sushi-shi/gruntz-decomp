@@ -15,6 +15,7 @@ GZ_ENUM_CONST_END(ExplosionScore)
 
 class CExplosion : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     static void BuildStateMap();
     RVA(0x00012e00, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {

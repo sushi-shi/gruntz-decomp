@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
@@ -11,6 +12,7 @@ class CArchiver;
 
 class CDroppedObjectShadow : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00012620, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {

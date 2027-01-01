@@ -18,11 +18,6 @@ GZ_ENUM_CONST_END(AmbientSoundActState)
 #include <Lith/BDefs.h>
 #include <Wap32/CoordUnset.h>
 
-struct AmbientPoint {
-    i32 m_x;
-    i32 m_y;
-};
-
 class CSoundMgr;
 
 class CAmbientSound : public CUserBase {
@@ -79,7 +74,7 @@ public:
 
     void SetMasterVolume(i32 masterVolume);
 
-    i32 InitFromKey(
+    i32 Init(
         CSoundMgr* cueRegistry,
         const char* key,
         i32 volumeLevel,
@@ -87,7 +82,7 @@ public:
         RECT* region,
         i32 volumeScale
     );
-    i32 InitFromSound(
+    i32 Init(
         CDirectSoundBuffer* sound,
         i32 volumeLevel,
         i32 masterVolume,
@@ -110,23 +105,23 @@ class CAmbientPosSound : public CAmbientSound {
 public:
     virtual void Update(i32 x, i32 y, b32 immediate) OVERRIDE;
 
-    i32 InitFromKey(
+    i32 Init(
         CSoundMgr* cueRegistry,
         const char* key,
         i32 volumeLevel,
         i32 masterVolume,
-        AmbientPoint* position,
+        POINT* position,
         i32 volumeScale
     );
-    i32 InitFromSound(
+    i32 Init(
         CDirectSoundBuffer* sound,
         i32 volumeLevel,
         i32 masterVolume,
-        AmbientPoint* position,
+        POINT* position,
         i32 volumeScale
     );
 
-    AmbientPoint m_position;
+    POINT m_position;
 };
 
 #endif // GRUNTZ_CAMBIENTSOUND_H

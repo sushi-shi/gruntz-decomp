@@ -247,12 +247,12 @@ b32 CProjectile::Init(
     return true;
 }
 
-RVA_DYNINIT(0x000df900, 0xa, CActRegPool<CProjectile>::s_table)
-RVA_DYNINIT(0x000df920, 0x15, CActRegPool<CProjectile>::s_table)
-RVA_DYNINIT(0x000df950, 0xe, CActRegPool<CProjectile>::s_table)
-RVA_DYNINIT(0x000df970, 0x1f, CActRegPool<CProjectile>::s_table)
-template<> DATA(0x0024c758)
-CActReg CActRegPool<CProjectile>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000df900, 0xa, CProjectile::m_stateMap)
+RVA_DYNINIT(0x000df920, 0x15, CProjectile::m_stateMap)
+RVA_DYNINIT(0x000df950, 0xe, CProjectile::m_stateMap)
+RVA_DYNINIT(0x000df970, 0x1f, CProjectile::m_stateMap)
+DATA(0x0024c758)
+CActReg CProjectile::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000df9a0, 0x102)
 void CProjectile::ProcessState(u32 id) {
@@ -262,7 +262,7 @@ void CProjectile::ProcessState(u32 id) {
 RVA(0x000dfb00, 0x18d)
 void CProjectile::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CProjectile>::s_table[id] = static_cast<CActHandler>(&CProjectile::Idle);
+    CProjectile::m_stateMap[id] = static_cast<CActHandler>(&CProjectile::Idle);
 }
 
 RVA(0x000dfd00, 0x70c)
@@ -692,12 +692,12 @@ b32 CBoomerang::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     return CProjectile::Archive(ar, mode, typeId, object) != false;
 }
 
-RVA_DYNINIT(0x000e1790, 0xa, CActRegPool<CTimeBomb>::s_table)
-RVA_DYNINIT(0x000e17b0, 0x15, CActRegPool<CTimeBomb>::s_table)
-RVA_DYNINIT(0x000e17e0, 0xe, CActRegPool<CTimeBomb>::s_table)
-RVA_DYNINIT(0x000e1800, 0x1f, CActRegPool<CTimeBomb>::s_table)
-template<> DATA(0x0024c780)
-CActReg CActRegPool<CTimeBomb>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000e1790, 0xa, CTimeBomb::m_stateMap)
+RVA_DYNINIT(0x000e17b0, 0x15, CTimeBomb::m_stateMap)
+RVA_DYNINIT(0x000e17e0, 0xe, CTimeBomb::m_stateMap)
+RVA_DYNINIT(0x000e1800, 0x1f, CTimeBomb::m_stateMap)
+DATA(0x0024c780)
+CActReg CTimeBomb::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000e1830, 0x102)
 void CTimeBomb::ProcessState(u32 id) {
@@ -707,7 +707,7 @@ void CTimeBomb::ProcessState(u32 id) {
 RVA(0x000e1990, 0x18d)
 void CTimeBomb::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CTimeBomb>::s_table[id] = static_cast<CActHandler>(&CTimeBomb::Idle);
+    CTimeBomb::m_stateMap[id] = static_cast<CActHandler>(&CTimeBomb::Idle);
 }
 
 // @early-stop

@@ -12,6 +12,7 @@ class CArchiver;
 
 class CDroppedObject : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
 
     i32 AdvanceImpactAnimation();

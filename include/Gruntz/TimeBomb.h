@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Gruntz/ActReg.h>
 #include <Gruntz/ClockInterval.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
@@ -11,6 +12,7 @@
 
 class CTimeBomb : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x00012a20, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {

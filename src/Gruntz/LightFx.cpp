@@ -41,12 +41,12 @@ CLightFx::CLightFx(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CW
     m_shadeTableIndex = 2;
     m_deleteWhenComplete = true;
 }
-RVA_DYNINIT(0x0009d120, 0xa, CActRegPool<CLightFx>::s_table)
-RVA_DYNINIT(0x0009d140, 0x15, CActRegPool<CLightFx>::s_table)
-RVA_DYNINIT(0x0009d170, 0xe, CActRegPool<CLightFx>::s_table)
-RVA_DYNINIT(0x0009d190, 0x1f, CActRegPool<CLightFx>::s_table)
-template<> DATA(0x00245ad0)
-CActReg CActRegPool<CLightFx>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0009d120, 0xa, CLightFx::m_stateMap)
+RVA_DYNINIT(0x0009d140, 0x15, CLightFx::m_stateMap)
+RVA_DYNINIT(0x0009d170, 0xe, CLightFx::m_stateMap)
+RVA_DYNINIT(0x0009d190, 0x1f, CLightFx::m_stateMap)
+DATA(0x00245ad0)
+CActReg CLightFx::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0009d1c0, 0x102)
 void CLightFx::ProcessState(u32 id) {
@@ -56,7 +56,7 @@ void CLightFx::ProcessState(u32 id) {
 RVA(0x0009d320, 0x18d)
 void CLightFx::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CLightFx>::s_table[id]) = static_cast<i32 (CUserLogic::*)()>(&CLightFx::Idle);
+    (CLightFx::m_stateMap[id]) = static_cast<i32 (CUserLogic::*)()>(&CLightFx::Idle);
 }
 
 // @early-stop

@@ -88,12 +88,12 @@ CGruntSelectedSprite::CGruntSelectedSprite(CDynamic* obj)
     m_object->SetSortKey(SORTKEY_GRUNT_SELECTED);
 }
 
-RVA_DYNINIT(0x0007e5c0, 0xa, CActRegPool<CGruntSelectedSprite>::s_table)
-RVA_DYNINIT(0x0007e5e0, 0x15, CActRegPool<CGruntSelectedSprite>::s_table)
-RVA_DYNINIT(0x0007e610, 0xe, CActRegPool<CGruntSelectedSprite>::s_table)
-RVA_DYNINIT(0x0007e630, 0x1f, CActRegPool<CGruntSelectedSprite>::s_table)
-template<> DATA(0x00244da8)
-CActReg CActRegPool<CGruntSelectedSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0007e5c0, 0xa, CGruntSelectedSprite::m_stateMap)
+RVA_DYNINIT(0x0007e5e0, 0x15, CGruntSelectedSprite::m_stateMap)
+RVA_DYNINIT(0x0007e610, 0xe, CGruntSelectedSprite::m_stateMap)
+RVA_DYNINIT(0x0007e630, 0x1f, CGruntSelectedSprite::m_stateMap)
+DATA(0x00244da8)
+CActReg CGruntSelectedSprite::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0007e660, 0x102)
 void CGruntSelectedSprite::ProcessState(u32 id) {
@@ -103,7 +103,7 @@ void CGruntSelectedSprite::ProcessState(u32 id) {
 RVA(0x0007e7c0, 0x18d)
 void CGruntSelectedSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CGruntSelectedSprite>::s_table[id]) =
+    (CGruntSelectedSprite::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CGruntSelectedSprite::Idle);
 }
 
@@ -157,12 +157,12 @@ CGruntHealthSprite::CGruntHealthSprite(CDynamic* obj)
     m_yOffset = -25;
 }
 
-RVA_DYNINIT(0x0007ecd0, 0xa, CActRegPool<CGruntHealthSprite>::s_table)
-RVA_DYNINIT(0x0007ecf0, 0x15, CActRegPool<CGruntHealthSprite>::s_table)
-RVA_DYNINIT(0x0007ed20, 0xe, CActRegPool<CGruntHealthSprite>::s_table)
-RVA_DYNINIT(0x0007ed40, 0x1f, CActRegPool<CGruntHealthSprite>::s_table)
-template<> DATA(0x00244d80)
-CActReg CActRegPool<CGruntHealthSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0007ecd0, 0xa, CGruntHealthSprite::m_stateMap)
+RVA_DYNINIT(0x0007ecf0, 0x15, CGruntHealthSprite::m_stateMap)
+RVA_DYNINIT(0x0007ed20, 0xe, CGruntHealthSprite::m_stateMap)
+RVA_DYNINIT(0x0007ed40, 0x1f, CGruntHealthSprite::m_stateMap)
+DATA(0x00244d80)
+CActReg CGruntHealthSprite::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0007ed70, 0x102)
 void CGruntHealthSprite::ProcessState(u32 id) {
@@ -172,7 +172,7 @@ void CGruntHealthSprite::ProcessState(u32 id) {
 RVA(0x0007eed0, 0x18d)
 void CGruntHealthSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CGruntHealthSprite>::s_table[id]) =
+    (CGruntHealthSprite::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CGruntHealthSprite::Idle);
 }
 
@@ -236,12 +236,12 @@ CGruntToySprite::CGruntToySprite(CDynamic* obj)
     m_lastLayer = PICKUP_NONE;
 }
 
-RVA_DYNINIT(0x0007f520, 0xa, CActRegPool<CGruntToySprite>::s_table)
-RVA_DYNINIT(0x0007f540, 0x15, CActRegPool<CGruntToySprite>::s_table)
-RVA_DYNINIT(0x0007f570, 0xe, CActRegPool<CGruntToySprite>::s_table)
-RVA_DYNINIT(0x0007f590, 0x1f, CActRegPool<CGruntToySprite>::s_table)
-template<> DATA(0x00244d58)
-CActReg CActRegPool<CGruntToySprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0007f520, 0xa, CGruntToySprite::m_stateMap)
+RVA_DYNINIT(0x0007f540, 0x15, CGruntToySprite::m_stateMap)
+RVA_DYNINIT(0x0007f570, 0xe, CGruntToySprite::m_stateMap)
+RVA_DYNINIT(0x0007f590, 0x1f, CGruntToySprite::m_stateMap)
+DATA(0x00244d58)
+CActReg CGruntToySprite::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0007f5c0, 0x102)
 void CGruntToySprite::ProcessState(u32 id) {
@@ -251,8 +251,7 @@ void CGruntToySprite::ProcessState(u32 id) {
 RVA(0x0007f720, 0x18d)
 void CGruntToySprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CGruntToySprite>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CGruntToySprite::Idle);
+    (CGruntToySprite::m_stateMap[id]) = static_cast<i32 (CUserLogic::*)()>(&CGruntToySprite::Idle);
 }
 
 RVA(0x0007f920, 0x21)
@@ -348,12 +347,12 @@ CGruntPowerupSprite::CGruntPowerupSprite(CDynamic* obj)
     Hide();
 }
 
-RVA_DYNINIT(0x0007ff80, 0xa, CActRegPool<CGruntPowerupSprite>::s_table)
-RVA_DYNINIT(0x0007ffa0, 0x15, CActRegPool<CGruntPowerupSprite>::s_table)
-RVA_DYNINIT(0x0007ffd0, 0xe, CActRegPool<CGruntPowerupSprite>::s_table)
-RVA_DYNINIT(0x0007fff0, 0x1f, CActRegPool<CGruntPowerupSprite>::s_table)
-template<> DATA(0x00244d30)
-CActReg CActRegPool<CGruntPowerupSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0007ff80, 0xa, CGruntPowerupSprite::m_stateMap)
+RVA_DYNINIT(0x0007ffa0, 0x15, CGruntPowerupSprite::m_stateMap)
+RVA_DYNINIT(0x0007ffd0, 0xe, CGruntPowerupSprite::m_stateMap)
+RVA_DYNINIT(0x0007fff0, 0x1f, CGruntPowerupSprite::m_stateMap)
+DATA(0x00244d30)
+CActReg CGruntPowerupSprite::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00080020, 0x102)
 void CGruntPowerupSprite::ProcessState(u32 id) {
@@ -363,7 +362,7 @@ void CGruntPowerupSprite::ProcessState(u32 id) {
 RVA(0x00080180, 0x18d)
 void CGruntPowerupSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CGruntPowerupSprite>::s_table[id]) =
+    (CGruntPowerupSprite::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CGruntPowerupSprite::Idle);
 }
 

@@ -88,7 +88,7 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     m_object->m_animationCursor.SetConsumeAnimationEvents(false);
-    m_object->SetSmarts(IDX(g_areaHazardDeath));
+    m_object->SetSmarts(IDX(g_nHazardDeath));
     m_activeWindow = 0;
     m_idleWindow = m_object->GetDamage();
     m_pulseEpoch = g_frameTime;
@@ -107,12 +107,12 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE
     }
 }
 
-RVA_DYNINIT(0x000fbb50, 0xa, CActRegPool<CStaticHazard>::s_table)
-RVA_DYNINIT(0x000fbb70, 0x15, CActRegPool<CStaticHazard>::s_table)
-RVA_DYNINIT(0x000fbba0, 0xe, CActRegPool<CStaticHazard>::s_table)
-RVA_DYNINIT(0x000fbbc0, 0x1f, CActRegPool<CStaticHazard>::s_table)
-template<> DATA(0x0024e3d0)
-CActReg CActRegPool<CStaticHazard>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000fbb50, 0xa, CStaticHazard::m_stateMap)
+RVA_DYNINIT(0x000fbb70, 0x15, CStaticHazard::m_stateMap)
+RVA_DYNINIT(0x000fbba0, 0xe, CStaticHazard::m_stateMap)
+RVA_DYNINIT(0x000fbbc0, 0x1f, CStaticHazard::m_stateMap)
+DATA(0x0024e3d0)
+CActReg CStaticHazard::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000fbbf0, 0x102)
 void CStaticHazard::ProcessState(u32 id) {
@@ -122,11 +122,10 @@ void CStaticHazard::ProcessState(u32 id) {
 RVA(0x000fbd50, 0x2ac)
 void CStaticHazard::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CStaticHazard>::s_table[id] = static_cast<CActHandler>(&CStaticHazard::Idle);
+    CStaticHazard::m_stateMap[id] = static_cast<CActHandler>(&CStaticHazard::Idle);
 
     ACT_NAME_ID(id2, "B")
-    CActRegPool<CStaticHazard>::s_table[id2] =
-        static_cast<CActHandler>(&CStaticHazard::UpdateActiveState);
+    CStaticHazard::m_stateMap[id2] = static_cast<CActHandler>(&CStaticHazard::UpdateActiveState);
 }
 
 RVA(0x000fc0b0, 0xb2)

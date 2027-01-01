@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <Enums.h>
+#include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
@@ -14,6 +15,7 @@ GZ_ENUM_CONST_END(CheckpointTriggerLimits)
 
 class CCheckpointTrigger : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00011430, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {

@@ -36,37 +36,39 @@ GZ_ENUM_CONST_BEGIN(PixelFormat16Constants)
     RGB16_BLUE_TO_4_SHIFT = 1
 GZ_ENUM_CONST_END(PixelFormat16Constants)
 
-extern i32 g_rUp;
-extern i32 g_gUp;
-extern i32 g_bUp;
-extern i32 g_rDown;
-extern i32 g_gDown;
-extern i32 g_bDown;
+extern i32 g_dwLeftShiftR;
+extern i32 g_dwLeftShiftG;
+extern i32 g_dwLeftShiftB;
+extern i32 g_dwRightShiftR;
+extern i32 g_dwRightShiftG;
+extern i32 g_dwRightShiftB;
 
 inline void UnpackPixel16(u16 pixel, u8& red, u8& green, u8& blue) {
-    red = static_cast<u8>((static_cast<u8>((pixel >> g_rUp)) << g_rDown));
-    green = static_cast<u8>((static_cast<u8>((pixel >> g_gUp)) << g_gDown));
-    blue = static_cast<u8>((static_cast<u8>(pixel) << g_bDown));
+    red = static_cast<u8>((static_cast<u8>((pixel >> g_dwLeftShiftR)) << g_dwRightShiftR));
+    green = static_cast<u8>((static_cast<u8>((pixel >> g_dwLeftShiftG)) << g_dwRightShiftG));
+    blue = static_cast<u8>((static_cast<u8>(pixel) << g_dwRightShiftB));
 }
 
 inline u16 PackPixel16(u8 red, u8 green, u8 blue) {
-    u16 value = static_cast<u8>(blue >> g_bDown);
-    value |= static_cast<u16>(static_cast<u8>(red >> g_rDown) << g_rUp);
-    value |= static_cast<u16>(static_cast<u8>(green >> g_gDown) << g_gUp);
+    u16 value = static_cast<u8>(blue >> g_dwRightShiftB);
+    value |= static_cast<u16>(static_cast<u8>(red >> g_dwRightShiftR) << g_dwLeftShiftR);
+    value |= static_cast<u16>(static_cast<u8>(green >> g_dwRightShiftG) << g_dwLeftShiftG);
     return value;
 }
 
 inline u16 PackRgb16(i32 r, i32 g, i32 b) {
-    u16 color =
-        static_cast<u16>(((r >> g_rDown) << g_rUp) | ((g >> g_gDown) << g_gUp) | (b >> g_bDown));
+    u16 color = static_cast<u16>(
+        ((r >> g_dwRightShiftR) << g_dwLeftShiftR) | ((g >> g_dwRightShiftG) << g_dwLeftShiftG)
+        | (b >> g_dwRightShiftB)
+    );
     return color;
 }
 
 static inline u16 PackPalEntry16(u8 r, u8 g, u8 b) {
     return static_cast<u16>(
-        (static_cast<u16>(static_cast<u8>(r >> g_rDown)) << g_rUp)
-        | (static_cast<u16>(static_cast<u8>(g >> g_gDown)) << g_gUp)
-        | static_cast<u16>(static_cast<u8>(b >> g_bDown))
+        (static_cast<u16>(static_cast<u8>(r >> g_dwRightShiftR)) << g_dwLeftShiftR)
+        | (static_cast<u16>(static_cast<u8>(g >> g_dwRightShiftG)) << g_dwLeftShiftG)
+        | static_cast<u16>(static_cast<u8>(b >> g_dwRightShiftB))
     );
 }
 

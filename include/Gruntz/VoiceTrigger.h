@@ -3,12 +3,14 @@
 
 #include <rva.h>
 
+#include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 
 class CVoiceTrigger : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     CVoiceTrigger();
     CVoiceTrigger(CDynamic* obj);
 

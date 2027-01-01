@@ -182,8 +182,8 @@ b32 CDDrawPrimarySurface::InstallColorFormat() {
         }
         mask >>= 1;
     }
-    g_rDown = 8 - count;
-    g_rUp = firstBit;
+    g_dwRightShiftR = 8 - count;
+    g_dwLeftShiftR = firstBit;
 
     mask = m_apiDesc.ddpfPixelFormat.dwGBitMask;
     count = 0;
@@ -197,8 +197,8 @@ b32 CDDrawPrimarySurface::InstallColorFormat() {
         }
         mask >>= 1;
     }
-    g_gDown = 8 - count;
-    g_gUp = firstBit;
+    g_dwRightShiftG = 8 - count;
+    g_dwLeftShiftG = firstBit;
 
     mask = m_apiDesc.ddpfPixelFormat.dwBBitMask;
     count = 0;
@@ -212,8 +212,8 @@ b32 CDDrawPrimarySurface::InstallColorFormat() {
         }
         mask >>= 1;
     }
-    g_bDown = 8 - count;
-    g_bUp = firstBit;
+    g_dwRightShiftB = 8 - count;
+    g_dwLeftShiftB = firstBit;
 
     BuildColorChannelTables();
     return true;

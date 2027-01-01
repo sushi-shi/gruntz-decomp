@@ -85,7 +85,7 @@ def mask(name: str) -> str:
 # VC5 appends a per-object counter. The model may keep the bare suffix
 # or identify a header copy by its retail address in the source spelling.
 _NAMED_STATIC = re.compile(r"^.+\$S[0-9]*$")
-_DELINKED_STATIC_COPY = re.compile(r"^\?(?P<stem>s_\w+?)_[0-9a-f]{5,7}@@3.+A$")
+_DELINKED_STATIC_COPY = re.compile(r"^\?(?P<stem>[A-Za-z_]\w*?)_[0-9a-f]{5,7}@@3.+A$")
 
 
 def static_key(name: str) -> str | None:

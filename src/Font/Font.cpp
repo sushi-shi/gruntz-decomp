@@ -262,9 +262,11 @@ void FontRenderer::DrawGlyphRun(
     i32 green = GetGValue(m_color);
     i32 blue = GetBValue(m_color);
     u16 packedColor =
-        (static_cast<u8>((static_cast<u8>(red) >> static_cast<u8>(g_rDown))) << g_rUp)
-        | (static_cast<u8>((static_cast<u8>(green) >> static_cast<u8>(g_gDown))) << g_gUp)
-        | (static_cast<u8>(blue) >> static_cast<u8>(g_bDown));
+        (static_cast<u8>((static_cast<u8>(red) >> static_cast<u8>(g_dwRightShiftR)))
+         << g_dwLeftShiftR)
+        | (static_cast<u8>((static_cast<u8>(green) >> static_cast<u8>(g_dwRightShiftG)))
+           << g_dwLeftShiftG)
+        | (static_cast<u8>(blue) >> static_cast<u8>(g_dwRightShiftB));
 
     i32 rightClipPixels = 0;
     i32 firstGlyphColumn = 0;

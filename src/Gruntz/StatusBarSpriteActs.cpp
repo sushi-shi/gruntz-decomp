@@ -32,12 +32,12 @@ CStatusBarSprite::CStatusBarSprite(CDynamic* obj)
     m_object->SetSortKey(SORTKEY_OVERLAY);
 }
 
-RVA_DYNINIT(0x0010c410, 0xa, CActRegPool<CStatusBarSprite>::s_table)
-RVA_DYNINIT(0x0010c430, 0x15, CActRegPool<CStatusBarSprite>::s_table)
-RVA_DYNINIT(0x0010c460, 0xe, CActRegPool<CStatusBarSprite>::s_table)
-RVA_DYNINIT(0x0010c480, 0x1f, CActRegPool<CStatusBarSprite>::s_table)
-template<> DATA(0x0024e670)
-CActReg CActRegPool<CStatusBarSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0010c410, 0xa, CStatusBarSprite::m_stateMap)
+RVA_DYNINIT(0x0010c430, 0x15, CStatusBarSprite::m_stateMap)
+RVA_DYNINIT(0x0010c460, 0xe, CStatusBarSprite::m_stateMap)
+RVA_DYNINIT(0x0010c480, 0x1f, CStatusBarSprite::m_stateMap)
+DATA(0x0024e670)
+CActReg CStatusBarSprite::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010c4b0, 0x102)
 void CStatusBarSprite::ProcessState(u32 id) {
@@ -47,7 +47,7 @@ void CStatusBarSprite::ProcessState(u32 id) {
 RVA(0x0010c610, 0x18d)
 void CStatusBarSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CStatusBarSprite>::s_table[id]) =
+    (CStatusBarSprite::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CStatusBarSprite::Idle);
 }
 

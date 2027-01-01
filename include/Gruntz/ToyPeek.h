@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Gruntz/ActReg.h>
 #include <Gruntz/ClockInterval.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
@@ -10,6 +11,7 @@
 
 class CToyPeek : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     static void BuildStateMap();
     virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
 

@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <Enums.h>
+#include <Gruntz/ActReg.h>
 #include <Gruntz/DoubleVector.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
@@ -20,6 +21,7 @@ GZ_ENUM_CONST_END(SpotLightDirection)
 
 class CSpotLight : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     static void BuildStateMap();
     virtual b32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
 

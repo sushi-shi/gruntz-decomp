@@ -909,8 +909,8 @@ b32 CDirectDrawMgr::ComputeColorMasks() {
         }
         mask >>= 1;
     }
-    g_rUp = firstBit;
-    g_rDown = 8 - count;
+    g_dwLeftShiftR = firstBit;
+    g_dwRightShiftR = 8 - count;
 
     mask = desc.ddpfPixelFormat.dwGBitMask;
     count = 0;
@@ -924,8 +924,8 @@ b32 CDirectDrawMgr::ComputeColorMasks() {
         }
         mask >>= 1;
     }
-    g_gUp = firstBit;
-    g_gDown = 8 - count;
+    g_dwLeftShiftG = firstBit;
+    g_dwRightShiftG = 8 - count;
 
     mask = desc.ddpfPixelFormat.dwBBitMask;
     count = 0;
@@ -939,8 +939,8 @@ b32 CDirectDrawMgr::ComputeColorMasks() {
         }
         mask >>= 1;
     }
-    g_bUp = firstBit;
-    g_bDown = 8 - count;
+    g_dwLeftShiftB = firstBit;
+    g_dwRightShiftB = 8 - count;
 
     BuildColorChannelTables();
     return true;

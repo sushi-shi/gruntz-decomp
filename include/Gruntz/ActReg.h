@@ -15,12 +15,8 @@ GZ_ENUM_CONST_END(ActIdRange)
 
 typedef zDArray<CActHandler> CActReg;
 
-template<class Tag> struct CActRegPool {
-    static CActReg s_table;
-};
-
 template<class Logic> inline void DispatchRegisteredAct(Logic* logic, i32 id) {
-    CActReg& acts = CActRegPool<Logic>::s_table;
+    CActReg& acts = Logic::m_stateMap;
     if (acts[id] != NULL) {
         CActHandler handler = acts[id];
         (logic->*handler)();

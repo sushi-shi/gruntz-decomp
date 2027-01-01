@@ -35,12 +35,12 @@ CCursorSnapSprite::CCursorSnapSprite(CDynamic* obj)
     Hide();
 }
 
-RVA_DYNINIT(0x0003a510, 0xa, CActRegPool<CCursorSnapSprite>::s_table)
-RVA_DYNINIT(0x0003a530, 0x15, CActRegPool<CCursorSnapSprite>::s_table)
-RVA_DYNINIT(0x0003a560, 0xe, CActRegPool<CCursorSnapSprite>::s_table)
-RVA_DYNINIT(0x0003a580, 0x1f, CActRegPool<CCursorSnapSprite>::s_table)
-template<> DATA(0x0022bfa0)
-CActReg CActRegPool<CCursorSnapSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0003a510, 0xa, CCursorSnapSprite::m_stateMap)
+RVA_DYNINIT(0x0003a530, 0x15, CCursorSnapSprite::m_stateMap)
+RVA_DYNINIT(0x0003a560, 0xe, CCursorSnapSprite::m_stateMap)
+RVA_DYNINIT(0x0003a580, 0x1f, CCursorSnapSprite::m_stateMap)
+DATA(0x0022bfa0)
+CActReg CCursorSnapSprite::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0003a5b0, 0x102)
 void CCursorSnapSprite::ProcessState(u32 id) {
@@ -50,8 +50,7 @@ void CCursorSnapSprite::ProcessState(u32 id) {
 RVA(0x0003a710, 0x18d)
 void CCursorSnapSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CCursorSnapSprite>::s_table[id] =
-        static_cast<CActHandler>(&CCursorSnapSprite::Idle);
+    CCursorSnapSprite::m_stateMap[id] = static_cast<CActHandler>(&CCursorSnapSprite::Idle);
 }
 
 RVA(0x0003a910, 0x17)

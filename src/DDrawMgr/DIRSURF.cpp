@@ -49,18 +49,18 @@ u16 g_BlendRed[BLEND_LEVEL_COUNT][BLEND_CHANNEL_VALUE_COUNT][BLEND_CHANNEL_VALUE
 DATA(0x00283ca0)
 u16 g_lut16[256];
 DATA(0x00283ea0)
-i32 g_rUp;
+i32 g_dwLeftShiftR;
 DATA(0x00283ea4)
-i32 g_gUp;
+i32 g_dwLeftShiftG;
 DATA(0x00283ea8)
-i32 g_bUp;
+i32 g_dwLeftShiftB;
 
 DATA(0x00283eac)
-i32 g_rDown;
+i32 g_dwRightShiftR;
 DATA(0x00283eb0)
-i32 g_gDown;
+i32 g_dwRightShiftG;
 DATA(0x00283eb4)
-i32 g_bDown;
+i32 g_dwRightShiftB;
 
 RVA(0x0013e0a0, 0x27)
 b32 CDDSurface::CreateFromDesc(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
@@ -808,7 +808,7 @@ void BuildColorChannelTables() {
                                 + dst * level / BLEND_LEVEL_COUNT;
                     g_BlendRed[level][dst][src] = static_cast<u16>(value << RGB555_RED_UP);
                     g_BlendGreen[level][dst][src] = static_cast<u16>(value << PIXEL16_GREEN_UP);
-                    g_BlendBlue[level][dst][src] = static_cast<u16>(value << g_bUp);
+                    g_BlendBlue[level][dst][src] = static_cast<u16>(value << g_dwLeftShiftB);
                 }
             }
         }
@@ -818,9 +818,10 @@ void BuildColorChannelTables() {
                 for (i32 src = 0; src < BLEND_CHANNEL_VALUE_COUNT; src++) {
                     i32 value = src * (BLEND_LEVEL_COUNT - level) / BLEND_LEVEL_COUNT
                                 + dst * level / BLEND_LEVEL_COUNT;
-                    g_BlendRed[level][dst][src] = static_cast<u16>(value << g_rUp);
-                    g_BlendGreen[level][dst][src] = static_cast<u16>((value << g_gUp) << 1);
-                    g_BlendBlue[level][dst][src] = static_cast<u16>(value << g_bUp);
+                    g_BlendRed[level][dst][src] = static_cast<u16>(value << g_dwLeftShiftR);
+                    g_BlendGreen[level][dst][src] =
+                        static_cast<u16>((value << g_dwLeftShiftG) << 1);
+                    g_BlendBlue[level][dst][src] = static_cast<u16>(value << g_dwLeftShiftB);
                 }
             }
         }

@@ -15,6 +15,7 @@ GZ_ENUM_CONST_END(StaticHazardConstants)
 
 class CStaticHazard : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     RVA(0x00012ae0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_STATICHAZARD;

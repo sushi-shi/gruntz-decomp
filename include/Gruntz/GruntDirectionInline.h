@@ -7,26 +7,26 @@
 inline GruntDirectionCell MovementDirection(const Coord& from, const Coord& to) {
     if (to.m_x > from.m_x) {
         if (to.m_y > from.m_y) {
-            return s_gruntDirSouthEast;
+            return SE;
         }
         if (to.m_y == from.m_y) {
-            return s_gruntDirEast;
+            return E;
         }
-        return s_gruntDirNorthEast;
+        return NE;
     }
     if (to.m_x < from.m_x) {
         if (to.m_y > from.m_y) {
-            return s_gruntDirSouthWest;
+            return SW;
         }
         if (to.m_y == from.m_y) {
-            return s_gruntDirWest;
+            return W;
         }
-        return s_gruntDirNorthWest;
+        return NW;
     }
     if (to.m_y < from.m_y) {
-        return s_gruntDirNorth;
+        return N;
     }
-    return s_gruntDirSouth;
+    return S;
 }
 
 #endif // GRUNTZ_GRUNTDIRECTIONINLINE_H

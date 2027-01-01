@@ -131,3 +131,4 @@ rva	unit	function	lost_max	cur
 0x1660f0	wwdgameobjectrender	?Render@CWwdDotObject@@UAEXPAVCVirtPage@@@Z	100.0000	99.8378
 0x159f00	wwdobjmgr	?CollideBroadcast@CDynamicMgr@@UAEXXZ	100.0000	99.8571
 0x15a210	wwdobjmgr	?DrawObjectDebugGeometry@CDynamicMgr@@QAEXXZ	97.8145	95.5362
+0x15b020	wwdobjmgr	?SerializeObjects@CDynamicMgr@@QAEHPAVCArchiver@@W4LogicTypeId@@@Z	100.0000	85.1392

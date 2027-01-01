@@ -11,7 +11,6 @@ class CAmbientSound;
 
 class CAmbientPosSound;
 class CRandomAmbientSound;
-struct AmbientPoint;
 
 class CAmbientSoundMgr {
 public:
@@ -26,57 +25,51 @@ public:
     CAmbientSoundMgr();
     ~CAmbientSoundMgr();
 
-    CAmbientSound* CreateAmbientFromKey(
-        const char* key,
+    CAmbientSound*
+    Add(const char* key, i32 volumeLevel, RECT* region, i32 volumeScale, unsigned long unused);
+    CAmbientSound*
+    Add(CDirectSoundBuffer* sound,
         i32 volumeLevel,
         RECT* region,
         i32 volumeScale,
-        i32 unused
-    );
-    CAmbientSound* CreateAmbientFromSound(
-        CDirectSoundBuffer* sound,
-        i32 volumeLevel,
-        RECT* region,
-        i32 volumeScale,
-        i32 unused
-    );
-    CAmbientPosSound* CreatePositionedFromKey(
+        unsigned long unused);
+    CAmbientPosSound* AddPos(
         const char* key,
         i32 volumeLevel,
-        AmbientPoint* position,
+        POINT* position,
         i32 volumeScale,
-        i32 unused
+        unsigned long unused
     );
-    CAmbientPosSound* CreatePositionedFromSound(
+    CAmbientPosSound* AddPos(
         CDirectSoundBuffer* sound,
         i32 volumeLevel,
-        AmbientPoint* position,
+        POINT* position,
         i32 volumeScale,
-        i32 unused
+        unsigned long unused
     );
 
-    CRandomAmbientSound* CreateRandomFromSound(
+    CRandomAmbientSound* AddRandom(
         CDirectSoundBuffer* sound,
         i32 volumeLevel,
         RECT* region,
         i32 volumeScale,
-        i32 playDurationMin,
-        i32 playDurationMax,
-        i32 silenceDurationMin,
-        i32 silenceDurationMax,
-        i32 unused
+        unsigned long playDurationMin,
+        unsigned long playDurationMax,
+        unsigned long silenceDurationMin,
+        unsigned long silenceDurationMax,
+        unsigned long unused
     );
 
-    CRandomAmbientSound* CreateRandomFromKey(
+    CRandomAmbientSound* AddRandom(
         const char* key,
         i32 volumeLevel,
         RECT* region,
         i32 volumeScale,
-        i32 playDurationMin,
-        i32 playDurationMax,
-        i32 silenceDurationMin,
-        i32 silenceDurationMax,
-        i32 unused
+        unsigned long playDurationMin,
+        unsigned long playDurationMax,
+        unsigned long silenceDurationMin,
+        unsigned long silenceDurationMax,
+        unsigned long unused
     );
 
     CSoundMgr* m_cueRegistry;

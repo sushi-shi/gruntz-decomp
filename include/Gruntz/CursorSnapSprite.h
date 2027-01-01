@@ -10,6 +10,7 @@
 
 class CCursorSnapSprite : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     static void BuildStateMap();
     RVA(0x00011860, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {

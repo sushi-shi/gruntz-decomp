@@ -1061,12 +1061,12 @@ function:PackPalEntry16	function	PackPalEntry16	include/DDrawMgr/PixelShift.h	7	
 function:PackPixel16	function	PackPixel16	include/DDrawMgr/PixelShift.h	2	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
 function:PackRgb16	function	PackRgb16	include/DDrawMgr/PixelShift.h	174	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
 function:UnpackPixel16	function	UnpackPixel16	include/DDrawMgr/PixelShift.h	6	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
-global:g_bDown	global	g_bDown	include/DDrawMgr/PixelShift.h	18	ours				2afe8b482dfc	rename:g_dwRightShiftB	proposal, inferred from bss order
-global:g_bUp	global	g_bUp	include/DDrawMgr/PixelShift.h	4	ours				2afe8b482dfc	rename:g_dwLeftShiftB	proposal, inferred from bss order
-global:g_gDown	global	g_gDown	include/DDrawMgr/PixelShift.h	18	ours				2afe8b482dfc	rename:g_dwRightShiftG	proposal, inferred from bss order
-global:g_gUp	global	g_gUp	include/DDrawMgr/PixelShift.h	19	ours				2afe8b482dfc	rename:g_dwLeftShiftG	proposal, inferred from bss order
-global:g_rDown	global	g_rDown	include/DDrawMgr/PixelShift.h	18	ours				2afe8b482dfc	rename:g_dwRightShiftR	proposal, inferred from bss order
-global:g_rUp	global	g_rUp	include/DDrawMgr/PixelShift.h	19	ours				2afe8b482dfc	rename:g_dwLeftShiftR	proposal, inferred from bss order
+global:g_dwLeftShiftB	global	g_dwLeftShiftB	include/DDrawMgr/PixelShift.h	4	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_bUp)
+global:g_dwLeftShiftG	global	g_dwLeftShiftG	include/DDrawMgr/PixelShift.h	19	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_gUp)
+global:g_dwLeftShiftR	global	g_dwLeftShiftR	include/DDrawMgr/PixelShift.h	19	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_rUp)
+global:g_dwRightShiftB	global	g_dwRightShiftB	include/DDrawMgr/PixelShift.h	18	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_bDown)
+global:g_dwRightShiftG	global	g_dwRightShiftG	include/DDrawMgr/PixelShift.h	18	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_gDown)
+global:g_dwRightShiftR	global	g_dwRightShiftR	include/DDrawMgr/PixelShift.h	18	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_rDown)
 file:RasterRowOrder.h	file	RasterRowOrder.h	include/DDrawMgr/RasterRowOrder.h	193	ours				ab97714c3725	pending	
 enum:RasterRowOrder	enum	RasterRowOrder	include/DDrawMgr/RasterRowOrder.h	16	ours				ce5ece110e4f	pending	
 enumerator:RasterRowOrder::RASTER_ROWS_BOTTOM_UP	enumerator	RasterRowOrder::RASTER_ROWS_BOTTOM_UP	include/DDrawMgr/RasterRowOrder.h	12	ours				612b302ade22	pending	
@@ -1870,12 +1870,10 @@ file:ActNameRegistry.h	file	ActNameRegistry.h	include/Gruntz/ActNameRegistry.h	2
 macro:ACT_NAME_ID	macro	ACT_NAME_ID	include/Gruntz/ActNameRegistry.h	32	ours				72e1d177f787	pending	
 macro:REGISTER_ACT	macro	REGISTER_ACT	include/Gruntz/ActNameRegistry.h	51	ours				72e1d177f787	pending	
 file:ActReg.h	file	ActReg.h	include/Gruntz/ActReg.h	74	ours				141af92b38d5	pending	
-class:CActRegPool	class	CActRegPool	include/Gruntz/ActReg.h	74	ours			not judged: no destructor or default constructor has a jump	d242694771d4	pending	
 enumerator:ACT_ID_FIRST	enumerator	ACT_ID_FIRST	include/Gruntz/ActReg.h	52	ours				14ea94ba88dd	pending	
 enumerator:ACT_ID_LAST	enumerator	ACT_ID_LAST	include/Gruntz/ActReg.h	51	ours				14ea94ba88dd	pending	
 function:DispatchRegisteredAct	function	DispatchRegisteredAct	include/Gruntz/ActReg.h	0	ours			not judged: no retail address	9956cf650290	pending	
-global:CActRegPool::s_table	global	CActRegPool::s_table	include/Gruntz/ActReg.h	0	ours				d803bf0575c2	pending	
-typedef:CActReg	typedef	CActReg	include/Gruntz/ActReg.h	72	ours				822c54cbe94d	pending	
+typedef:CActReg	typedef	CActReg	include/Gruntz/ActReg.h	103	ours				822c54cbe94d	pending	
 file:ActRegistry.h	file	ActRegistry.h	include/Gruntz/ActRegistry.h	165	ours				a241d078433d	pending	
 function:ActFindId	function	ActFindId	include/Gruntz/ActRegistry.h	187	ours			not judged: no retail address	16fcfe4a8cf2	pending	
 function:ActInsertId	function	ActInsertId	include/Gruntz/ActRegistry.h	83	ours			not judged: no retail address	16fcfe4a8cf2	pending	
@@ -1887,6 +1885,7 @@ enumerator:ActionAreaColor::ACTION_AREA_BLUE	enumerator	ActionAreaColor::ACTION_
 enumerator:ActionAreaColor::ACTION_AREA_RED	enumerator	ActionAreaColor::ACTION_AREA_RED	include/Gruntz/ActionArea.h	1	ours				537de2416b74	keep	new key; named after GAME_ACTIONAREA_RED
 field:CActionArea::m_dimming	field	CActionArea::m_dimming	include/Gruntz/ActionArea.h	8	ours				1182036ff909	keep	which half of the pulse runs; now b32
 field:CActionArea::m_pulseTimer	field	CActionArea::m_pulseTimer	include/Gruntz/ActionArea.h	7	ours				1182036ff909	keep	half a pulse, 500 ms
+global:CActionArea::m_stateMap	global	CActionArea::m_stateMap	include/Gruntz/ActionArea.h	1	ours				8716058f1075	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CActionArea>::s_table)
 method:CActionArea::Archive	method	CActionArea::Archive	include/Gruntz/ActionArea.h	0	ours			fits	3b2677c63cb6	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CActionArea::BuildStateMap	method	CActionArea::BuildStateMap	include/Gruntz/ActionArea.h	1	ours			fits	3b2677c63cb6	proven	jump table: the family BuildStateMap, 5 of 5 with CInGameIcon, CToyPeek, CInGameText, CCursorSnapSprite (was CProjActObj::RegisterType)
 method:CActionArea::GetUserClassType	method	CActionArea::GetUserClassType	include/Gruntz/ActionArea.h	0	ours			fits	3b2677c63cb6	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -1940,8 +1939,6 @@ file:AmbientSound.h	file	AmbientSound.h	include/Gruntz/AmbientSound.h	1	ours				
 class:CAmbientPosSound	class	CAmbientPosSound	include/Gruntz/AmbientSound.h	14	rtti	RTTI class CAmbientPosSound		fits	144c492fdf3d	auto:rtti	
 class:CAmbientSound	class	CAmbientSound	include/Gruntz/AmbientSound.h	28	rtti	RTTI class CAmbientSound		fits	144c492fdf3d	auto:rtti	
 enumerator:AMBIENT_SOUND_ACTIVE	enumerator	AMBIENT_SOUND_ACTIVE	include/Gruntz/AmbientSound.h	1	ours				f447d04a2252	pending	
-field:AmbientPoint::m_x	field	AmbientPoint::m_x	include/Gruntz/AmbientSound.h	3	ours				9ee35cdbc5ab	pending	
-field:AmbientPoint::m_y	field	AmbientPoint::m_y	include/Gruntz/AmbientSound.h	2	ours				9ee35cdbc5ab	pending	
 field:CAmbientPosSound::m_position	field	CAmbientPosSound::m_position	include/Gruntz/AmbientSound.h	4	ours				9ee35cdbc5ab	pending	
 field:CAmbientSound::m_isPlaying	field	CAmbientSound::m_isPlaying	include/Gruntz/AmbientSound.h	24	ours				9ee35cdbc5ab	pending	
 field:CAmbientSound::m_listNode	field	CAmbientSound::m_listNode	include/Gruntz/AmbientSound.h	10	ours				9ee35cdbc5ab	pending	
@@ -1952,19 +1949,16 @@ field:CAmbientSound::m_secondaryRegion	field	CAmbientSound::m_secondaryRegion	in
 field:CAmbientSound::m_sound	field	CAmbientSound::m_sound	include/Gruntz/AmbientSound.h	32	ours				9ee35cdbc5ab	pending	
 field:CAmbientSound::m_volumeLevel	field	CAmbientSound::m_volumeLevel	include/Gruntz/AmbientSound.h	19	ours				9ee35cdbc5ab	pending	
 field:CAmbientSound::m_volumeScale	field	CAmbientSound::m_volumeScale	include/Gruntz/AmbientSound.h	4	ours				9ee35cdbc5ab	pending	
-method:CAmbientPosSound::InitFromKey	method	CAmbientPosSound::InitFromKey	include/Gruntz/AmbientSound.h	1	ours			out	b25678c48416	pending	
-method:CAmbientPosSound::InitFromSound	method	CAmbientPosSound::InitFromSound	include/Gruntz/AmbientSound.h	2	ours			out	b25678c48416	pending	
+method:CAmbientPosSound::Init	method	CAmbientPosSound::Init	include/Gruntz/AmbientSound.h	3	ours			fits	b25678c48416	proven	jump table: 4 of 4, Init of the two ambient sounds (was InitFromSound)
 method:CAmbientPosSound::Update	method	CAmbientPosSound::Update	include/Gruntz/AmbientSound.h	0	ours			fits	b25678c48416	pending	
 method:CAmbientSound::FadePlayback	method	CAmbientSound::FadePlayback	include/Gruntz/AmbientSound.h	4	ours			out	b25678c48416	pending	
-method:CAmbientSound::InitFromKey	method	CAmbientSound::InitFromKey	include/Gruntz/AmbientSound.h	2	ours			out	b25678c48416	pending	
-method:CAmbientSound::InitFromSound	method	CAmbientSound::InitFromSound	include/Gruntz/AmbientSound.h	3	ours			out	b25678c48416	pending	
+method:CAmbientSound::Init	method	CAmbientSound::Init	include/Gruntz/AmbientSound.h	5	ours			fits	b25678c48416	proven	jump table: 4 of 4, Init of the two ambient sounds (was InitFromSound)
 method:CAmbientSound::IsListenerInRange	method	CAmbientSound::IsListenerInRange	include/Gruntz/AmbientSound.h	1	ours			not judged: no retail address	b25678c48416	pending	
 method:CAmbientSound::ScaleVolume	method	CAmbientSound::ScaleVolume	include/Gruntz/AmbientSound.h	8	ours			not judged: no retail address	b25678c48416	pending	
 method:CAmbientSound::SetMasterVolume	method	CAmbientSound::SetMasterVolume	include/Gruntz/AmbientSound.h	1	ours			fits	b25678c48416	proven	jump table: the manager has the same member (was ApplyMasterVolume)
 method:CAmbientSound::SetVolumeLevel	method	CAmbientSound::SetVolumeLevel	include/Gruntz/AmbientSound.h	3	ours			out	b25678c48416	pending	
 method:CAmbientSound::StartPlayback	method	CAmbientSound::StartPlayback	include/Gruntz/AmbientSound.h	0	ours			out	b25678c48416	pending	
 method:CAmbientSound::Update	method	CAmbientSound::Update	include/Gruntz/AmbientSound.h	2	ours			fits	b25678c48416	pending	
-struct:AmbientPoint	struct	AmbientPoint	include/Gruntz/AmbientSound.h	10	ours			not judged: no destructor or default constructor has a jump	54c0d3f2d357	pending	
 file:AmbientSoundMgr.h	file	AmbientSoundMgr.h	include/Gruntz/AmbientSoundMgr.h	7	ours				1b10050aac53	keep	inferred: named after its class, which the jump table names (was WorldSoundSet.h)
 class:CAmbientSoundMgr	class	CAmbientSoundMgr	include/Gruntz/AmbientSoundMgr.h	23	ours			fits	4ff24afd1e88	proven	jump table: destructor, Init, Term and 10 members
 field:CAmbientSoundMgr::m_cueRegistry	field	CAmbientSoundMgr::m_cueRegistry	include/Gruntz/AmbientSoundMgr.h	16	ours				3eaadd489ae4	pending	
@@ -1974,12 +1968,9 @@ field:CAmbientSoundMgr::m_listenerX	field	CAmbientSoundMgr::m_listenerX	include/
 field:CAmbientSoundMgr::m_listenerY	field	CAmbientSoundMgr::m_listenerY	include/Gruntz/AmbientSoundMgr.h	3	ours				3eaadd489ae4	pending	
 field:CAmbientSoundMgr::m_masterVolume	field	CAmbientSoundMgr::m_masterVolume	include/Gruntz/AmbientSoundMgr.h	9	ours				3eaadd489ae4	pending	
 global:g_posSoundReq	global	g_posSoundReq	include/Gruntz/AmbientSoundMgr.h	2	ours				c0f973f42cd5	pending	
-method:CAmbientSoundMgr::CreateAmbientFromKey	method	CAmbientSoundMgr::CreateAmbientFromKey	include/Gruntz/AmbientSoundMgr.h	0	ours			out	b0cb3e97cf3d	pending	
-method:CAmbientSoundMgr::CreateAmbientFromSound	method	CAmbientSoundMgr::CreateAmbientFromSound	include/Gruntz/AmbientSoundMgr.h	1	ours			out	b0cb3e97cf3d	pending	
-method:CAmbientSoundMgr::CreatePositionedFromKey	method	CAmbientSoundMgr::CreatePositionedFromKey	include/Gruntz/AmbientSoundMgr.h	0	ours			out	b0cb3e97cf3d	pending	
-method:CAmbientSoundMgr::CreatePositionedFromSound	method	CAmbientSoundMgr::CreatePositionedFromSound	include/Gruntz/AmbientSoundMgr.h	1	ours			out	b0cb3e97cf3d	pending	
-method:CAmbientSoundMgr::CreateRandomFromKey	method	CAmbientSoundMgr::CreateRandomFromKey	include/Gruntz/AmbientSoundMgr.h	0	ours			out	b0cb3e97cf3d	pending	
-method:CAmbientSoundMgr::CreateRandomFromSound	method	CAmbientSoundMgr::CreateRandomFromSound	include/Gruntz/AmbientSoundMgr.h	1	ours			out	b0cb3e97cf3d	pending	
+method:CAmbientSoundMgr::Add	method	CAmbientSoundMgr::Add	include/Gruntz/AmbientSoundMgr.h	1	ours			fits	b0cb3e97cf3d	proven	jump table: 2 of 2, by key and by buffer (was CreateAmbientFromSound)
+method:CAmbientSoundMgr::AddPos	method	CAmbientSoundMgr::AddPos	include/Gruntz/AmbientSoundMgr.h	1	ours			fits	b0cb3e97cf3d	proven	jump table: 2 of 2, by key and by buffer (was CreatePositionedFromSound)
+method:CAmbientSoundMgr::AddRandom	method	CAmbientSoundMgr::AddRandom	include/Gruntz/AmbientSoundMgr.h	1	ours			fits	b0cb3e97cf3d	proven	jump table: 2 of 2, by key and by buffer (was CreateRandomFromSound)
 method:CAmbientSoundMgr::Init	method	CAmbientSoundMgr::Init	include/Gruntz/AmbientSoundMgr.h	2	ours			fits	b0cb3e97cf3d	pending	renamed from CCommandMgr::SetManager. retail's jump table (gruntz verify thunk-order): CCommandMgr::Init(CGruntzMgr*) fits (0.3 percent)
 method:CAmbientSoundMgr::RemoveAll	method	CAmbientSoundMgr::RemoveAll	include/Gruntz/AmbientSoundMgr.h	5	ours			fits	b0cb3e97cf3d	proven	jump table: common to the managers (was Teardown)
 method:CAmbientSoundMgr::Resume	method	CAmbientSoundMgr::Resume	include/Gruntz/AmbientSoundMgr.h	6	ours			out	b0cb3e97cf3d	pending	
@@ -2023,7 +2014,7 @@ method:CAniAdvanceCursor::Unload	method	CAniAdvanceCursor::Unload	include/Gruntz
 file:AniAdvanceCursorInline.h	file	AniAdvanceCursorInline.h	include/Gruntz/AniAdvanceCursorInline.h	12	ours				16b91eb66fbd	pending	
 file:AniCycle.h	file	AniCycle.h	include/Gruntz/AniCycle.h	4	ours				d825e8a83a4a	keep	named for what it declares
 class:CAniCycle	class	CAniCycle	include/Gruntz/AniCycle.h	9	rtti	RTTI class CAniCycle		fits	2320534451e3	auto:rtti	
-global:CAniCycle::m_stateMap	global	CAniCycle::m_stateMap	include/Gruntz/AniCycle.h	3	ours				360fcc0fdde5	pending	
+global:CAniCycle::m_stateMap	global	CAniCycle::m_stateMap	include/Gruntz/AniCycle.h	3	ours				360fcc0fdde5	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CAniCycle>::s_table)
 method:CAniCycle::Archive	method	CAniCycle::Archive	include/Gruntz/AniCycle.h	0	ours			fits	bd7b0e3f9baa	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CAniCycle::BuildStateMap	method	CAniCycle::BuildStateMap	include/Gruntz/AniCycle.h	1	ours			fits	bd7b0e3f9baa	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CAniCycle::GetUserClassType	method	CAniCycle::GetUserClassType	include/Gruntz/AniCycle.h	0	ours			fits	bd7b0e3f9baa	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -2364,7 +2355,7 @@ method:CBehindCandy::Archive	method	CBehindCandy::Archive	include/Gruntz/BehindC
 method:CBehindCandy::GetUserClassType	method	CBehindCandy::GetUserClassType	include/Gruntz/BehindCandy.h	0	ours			fits	f97805e50846	proven	jump table: 70 of 70 (was GetTypeTag)
 file:BehindCandyAni.h	file	BehindCandyAni.h	include/Gruntz/BehindCandyAni.h	4	ours				e5c65ebbb8fc	keep	named for what it declares
 class:CBehindCandyAni	class	CBehindCandyAni	include/Gruntz/BehindCandyAni.h	9	rtti	RTTI class CBehindCandyAni		fits	5e9e471ca1a8	auto:rtti	
-global:CBehindCandyAni::m_stateMap	global	CBehindCandyAni::m_stateMap	include/Gruntz/BehindCandyAni.h	3	ours				e414370059f1	pending	
+global:CBehindCandyAni::m_stateMap	global	CBehindCandyAni::m_stateMap	include/Gruntz/BehindCandyAni.h	3	ours				e414370059f1	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CBehindCandyAni>::s_table)
 method:CBehindCandyAni::Archive	method	CBehindCandyAni::Archive	include/Gruntz/BehindCandyAni.h	0	ours			fits	f11523e68f93	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CBehindCandyAni::BuildStateMap	method	CBehindCandyAni::BuildStateMap	include/Gruntz/BehindCandyAni.h	1	ours			fits	f11523e68f93	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CBehindCandyAni::GetUserClassType	method	CBehindCandyAni::GetUserClassType	include/Gruntz/BehindCandyAni.h	0	ours			fits	f11523e68f93	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -2525,6 +2516,7 @@ enumerator:BridgeTileId::BRIDGETILE_WATER_UP_ALT	enumerator	BridgeTileId::BRIDGE
 file:BzState.h	file	BzState.h	include/Gruntz/BzState.h	1	ours				d7d686c9dd6f	todo	declares nothing, only includes; its one includer is BootyStateActivate.cpp (other lane). Proposal: delete it and include the six headers there
 file:CBrickz.h	file	CBrickz.h	include/Gruntz/CBrickz.h	7	ours				a08e9c44cfee	keep	holds CBrickz; Brickz.h is the path cells' header
 class:CBrickz	class	CBrickz	include/Gruntz/CBrickz.h	9	rtti	RTTI class CBrickz		fits	ce782c1fd497	auto:rtti	
+global:CBrickz::m_stateMap	global	CBrickz::m_stateMap	include/Gruntz/CBrickz.h	1	ours				3e6baed19f48	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CBrickz>::s_table)
 method:CBrickz::Archive	method	CBrickz::Archive	include/Gruntz/CBrickz.h	0	ours			fits	628cbdaf5646	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CBrickz::BuildStateMap	method	CBrickz::BuildStateMap	include/Gruntz/CBrickz.h	1	ours			fits	628cbdaf5646	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CBrickz::GetUserClassType	method	CBrickz::GetUserClassType	include/Gruntz/CBrickz.h	0	ours			fits	628cbdaf5646	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -2589,6 +2581,7 @@ class:CCheckpointTrigger	class	CCheckpointTrigger	include/Gruntz/CheckpointTrigg
 enumerator:CHECKPOINT_SWITCH_MAX	enumerator	CHECKPOINT_SWITCH_MAX	include/Gruntz/CheckpointTrigger.h	2	ours				4cbfc9843991	pending	
 field:CCheckpointTrigger::m_switchCount	field	CCheckpointTrigger::m_switchCount	include/Gruntz/CheckpointTrigger.h	10	ours				885aa7e51a20	keep	fits every reader and writer; ours
 field:CCheckpointTrigger::m_switchKeys	field	CCheckpointTrigger::m_switchKeys	include/Gruntz/CheckpointTrigger.h	24	ours				885aa7e51a20	keep	fits every reader and writer; ours
+global:CCheckpointTrigger::m_stateMap	global	CCheckpointTrigger::m_stateMap	include/Gruntz/CheckpointTrigger.h	2	ours				28b6c5a951ae	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CCheckpointTrigger>::s_table)
 method:CCheckpointTrigger::Archive	method	CCheckpointTrigger::Archive	include/Gruntz/CheckpointTrigger.h	0	ours			fits	9557fa93e502	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CCheckpointTrigger::BuildStateMap	method	CCheckpointTrigger::BuildStateMap	include/Gruntz/CheckpointTrigger.h	1	ours			fits	9557fa93e502	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CCheckpointTrigger::GetUserClassType	method	CCheckpointTrigger::GetUserClassType	include/Gruntz/CheckpointTrigger.h	0	ours			fits	9557fa93e502	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -2716,6 +2709,7 @@ file:CurPlayer.h	file	CurPlayer.h	include/Gruntz/CurPlayer.h	71	ours				a3a9acc7
 global:g_curPlayer	global	g_curPlayer	include/Gruntz/CurPlayer.h	134	ours				25ba65b8d0b8	pending	
 file:CursorSnapSprite.h	file	CursorSnapSprite.h	include/Gruntz/CursorSnapSprite.h	4	ours				18982bb6861a	keep	named for CCursorSnapSprite (RTTI)
 class:CCursorSnapSprite	class	CCursorSnapSprite	include/Gruntz/CursorSnapSprite.h	10	rtti	RTTI class CCursorSnapSprite		fits	7cd44319d07d	auto:rtti	
+global:CCursorSnapSprite::m_stateMap	global	CCursorSnapSprite::m_stateMap	include/Gruntz/CursorSnapSprite.h	1	ours				20112d2754e9	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CCursorSnapSprite>::s_table)
 method:CCursorSnapSprite::Archive	method	CCursorSnapSprite::Archive	include/Gruntz/CursorSnapSprite.h	0	ours			fits	0e24e72600ba	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CCursorSnapSprite::BuildStateMap	method	CCursorSnapSprite::BuildStateMap	include/Gruntz/CursorSnapSprite.h	1	ours			fits	0e24e72600ba	proven	jump table: 16 of 16; a static member, not a free function (was RegisterCursorSnapActions)
 method:CCursorSnapSprite::GetUserClassType	method	CCursorSnapSprite::GetUserClassType	include/Gruntz/CursorSnapSprite.h	0	ours			fits	0e24e72600ba	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -2992,6 +2986,7 @@ class:CDroppedObject	class	CDroppedObject	include/Gruntz/DroppedObject.h	15	rtti
 field:CDroppedObject::m_fallSpeed	field	CDroppedObject::m_fallSpeed	include/Gruntz/DroppedObject.h	6	ours				f12cb814f5fd	keep	new key, was m_timePerTile: pixels per millisecond
 field:CDroppedObject::m_fallY	field	CDroppedObject::m_fallY	include/Gruntz/DroppedObject.h	7	ours				f12cb814f5fd	keep	the falling y as a double
 field:CDroppedObject::m_landY	field	CDroppedObject::m_landY	include/Gruntz/DroppedObject.h	12	ours				f12cb814f5fd	keep	the y it stops at
+global:CDroppedObject::m_stateMap	global	CDroppedObject::m_stateMap	include/Gruntz/DroppedObject.h	2	ours				55aa6ec32597	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CDroppedObject>::s_table)
 method:CDroppedObject::AdvanceImpactAnimation	method	CDroppedObject::AdvanceImpactAnimation	include/Gruntz/DroppedObject.h	1	ours			out	df28c4c36e66	keep	act "B", what AdvanceFall switches to on landing; no candidate name fits the slot
 method:CDroppedObject::Archive	method	CDroppedObject::Archive	include/Gruntz/DroppedObject.h	0	ours			fits	df28c4c36e66	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CDroppedObject::BuildStateMap	method	CDroppedObject::BuildStateMap	include/Gruntz/DroppedObject.h	1	ours			fits	df28c4c36e66	proven	jump table: 32 of 32 logics (was RegisterActs)
@@ -3001,6 +2996,7 @@ method:CDroppedObject::Hit	method	CDroppedObject::Hit	include/Gruntz/DroppedObje
 method:CDroppedObject::ProcessState	method	CDroppedObject::ProcessState	include/Gruntz/DroppedObject.h	0	ours			fits	df28c4c36e66	proven	jump table: 52 of 52 logics (was FireActivation)
 file:DroppedObjectShadow.h	file	DroppedObjectShadow.h	include/Gruntz/DroppedObjectShadow.h	4	ours				47a92193e22e	keep	named for CDroppedObjectShadow (RTTI)
 class:CDroppedObjectShadow	class	CDroppedObjectShadow	include/Gruntz/DroppedObjectShadow.h	11	rtti	RTTI class CDroppedObjectShadow		fits	6e08da6702d9	auto:rtti	
+global:CDroppedObjectShadow::m_stateMap	global	CDroppedObjectShadow::m_stateMap	include/Gruntz/DroppedObjectShadow.h	1	ours				f8ae10922f26	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CDroppedObjectShadow>::s_table)
 method:CDroppedObjectShadow::Archive	method	CDroppedObjectShadow::Archive	include/Gruntz/DroppedObjectShadow.h	0	ours			fits	fc756c882bb3	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CDroppedObjectShadow::BuildStateMap	method	CDroppedObjectShadow::BuildStateMap	include/Gruntz/DroppedObjectShadow.h	1	ours			fits	fc756c882bb3	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CDroppedObjectShadow::GetUserClassType	method	CDroppedObjectShadow::GetUserClassType	include/Gruntz/DroppedObjectShadow.h	0	ours			fits	fc756c882bb3	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -3055,7 +3051,7 @@ file:ExitTrigger.h	file	ExitTrigger.h	include/Gruntz/ExitTrigger.h	5	ours				a21
 class:CExitTrigger	class	CExitTrigger	include/Gruntz/ExitTrigger.h	10	rtti	RTTI class CExitTrigger		fits	92d8b5288db8	auto:rtti	
 field:CExitTrigger::m_active	field	CExitTrigger::m_active	include/Gruntz/ExitTrigger.h	9	ours				af6a657949c9	pending	
 field:CExitTrigger::m_warlordLogic	field	CExitTrigger::m_warlordLogic	include/Gruntz/ExitTrigger.h	15	ours				af6a657949c9	keep	the warlord created on the fort
-global:CExitTrigger::m_stateMap	global	CExitTrigger::m_stateMap	include/Gruntz/ExitTrigger.h	3	ours				e0575fbc03a0	pending	
+global:CExitTrigger::m_stateMap	global	CExitTrigger::m_stateMap	include/Gruntz/ExitTrigger.h	3	ours				e0575fbc03a0	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CExitTrigger>::s_table)
 method:CExitTrigger::Archive	method	CExitTrigger::Archive	include/Gruntz/ExitTrigger.h	0	ours			fits	77edb4204e7e	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CExitTrigger::BuildStateMap	method	CExitTrigger::BuildStateMap	include/Gruntz/ExitTrigger.h	1	ours			fits	77edb4204e7e	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CExitTrigger::GetUserClassType	method	CExitTrigger::GetUserClassType	include/Gruntz/ExitTrigger.h	0	ours			fits	77edb4204e7e	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -3064,6 +3060,7 @@ method:CExitTrigger::ProcessState	method	CExitTrigger::ProcessState	include/Grun
 file:Explosion.h	file	Explosion.h	include/Gruntz/Explosion.h	4	ours				9a39400ec969	keep	named for its class, which RTTI proves
 class:CExplosion	class	CExplosion	include/Gruntz/Explosion.h	10	rtti	RTTI class CExplosion		fits	f533f864d7b6	auto:rtti	
 enumerator:EXPLOSION_HITS_AREA	enumerator	EXPLOSION_HITS_AREA	include/Gruntz/Explosion.h	1	ours				218f4defd726	pending	
+global:CExplosion::m_stateMap	global	CExplosion::m_stateMap	include/Gruntz/Explosion.h	1	ours				f5afb53dfeb6	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CExplosion>::s_table)
 method:CExplosion::Archive	method	CExplosion::Archive	include/Gruntz/Explosion.h	0	ours			fits	489e9a27549c	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CExplosion::BuildStateMap	method	CExplosion::BuildStateMap	include/Gruntz/Explosion.h	1	ours			fits	489e9a27549c	proven	jump table: 16 of 16; a static member, not a free function (was RegisterExplosionActions)
 method:CExplosion::GetUserClassType	method	CExplosion::GetUserClassType	include/Gruntz/Explosion.h	0	ours			fits	489e9a27549c	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -3075,7 +3072,7 @@ method:CEyeCandy::Archive	method	CEyeCandy::Archive	include/Gruntz/EyeCandy.h	0	
 method:CEyeCandy::GetUserClassType	method	CEyeCandy::GetUserClassType	include/Gruntz/EyeCandy.h	0	ours			fits	80830719cf93	proven	jump table: 70 of 70 (was GetTypeTag)
 file:EyeCandyAni.h	file	EyeCandyAni.h	include/Gruntz/EyeCandyAni.h	4	ours				1868a769881b	keep	named for what it declares
 class:CEyeCandyAni	class	CEyeCandyAni	include/Gruntz/EyeCandyAni.h	9	rtti	RTTI class CEyeCandyAni		fits	0af5d29a5f06	auto:rtti	
-global:CEyeCandyAni::m_stateMap	global	CEyeCandyAni::m_stateMap	include/Gruntz/EyeCandyAni.h	3	ours				f3385342c94e	pending	
+global:CEyeCandyAni::m_stateMap	global	CEyeCandyAni::m_stateMap	include/Gruntz/EyeCandyAni.h	3	ours				f3385342c94e	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CEyeCandyAni>::s_table)
 method:CEyeCandyAni::Archive	method	CEyeCandyAni::Archive	include/Gruntz/EyeCandyAni.h	0	ours			fits	2995d0c811a5	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CEyeCandyAni::BuildStateMap	method	CEyeCandyAni::BuildStateMap	include/Gruntz/EyeCandyAni.h	1	ours			fits	2995d0c811a5	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CEyeCandyAni::GetUserClassType	method	CEyeCandyAni::GetUserClassType	include/Gruntz/EyeCandyAni.h	0	ours			fits	2995d0c811a5	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -3380,7 +3377,7 @@ function:InitializeFonts	function	InitializeFonts	include/Gruntz/Fonts.h	1	ours	
 global:g_fontsInitialized	global	g_fontsInitialized	include/Gruntz/Fonts.h	2	ours				7ba724960374	pending	
 file:FortressFlag.h	file	FortressFlag.h	include/Gruntz/FortressFlag.h	5	ours				d90014a9e303	keep	named for what it declares
 class:CFortressFlag	class	CFortressFlag	include/Gruntz/FortressFlag.h	10	rtti	RTTI class CFortressFlag		fits	837808b3434f	auto:rtti	
-global:CFortressFlag::m_stateMap	global	CFortressFlag::m_stateMap	include/Gruntz/FortressFlag.h	3	ours				0999188f79ac	pending	
+global:CFortressFlag::m_stateMap	global	CFortressFlag::m_stateMap	include/Gruntz/FortressFlag.h	3	ours				0999188f79ac	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CFortressFlag>::s_table)
 method:CFortressFlag::Archive	method	CFortressFlag::Archive	include/Gruntz/FortressFlag.h	0	ours			fits	caabf0a9b3c8	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CFortressFlag::BuildStateMap	method	CFortressFlag::BuildStateMap	include/Gruntz/FortressFlag.h	1	ours			fits	caabf0a9b3c8	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CFortressFlag::GetUserClassType	method	CFortressFlag::GetUserClassType	include/Gruntz/FortressFlag.h	0	ours			fits	caabf0a9b3c8	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -3412,7 +3409,7 @@ method:CFrontCandy::Archive	method	CFrontCandy::Archive	include/Gruntz/FrontCand
 method:CFrontCandy::GetUserClassType	method	CFrontCandy::GetUserClassType	include/Gruntz/FrontCandy.h	0	ours			fits	430aab81055a	proven	jump table: 70 of 70 (was GetTypeTag)
 file:FrontCandyAni.h	file	FrontCandyAni.h	include/Gruntz/FrontCandyAni.h	4	ours				3531108a65cb	keep	named for what it declares
 class:CFrontCandyAni	class	CFrontCandyAni	include/Gruntz/FrontCandyAni.h	9	rtti	RTTI class CFrontCandyAni		fits	969928f5659a	auto:rtti	
-global:CFrontCandyAni::m_stateMap	global	CFrontCandyAni::m_stateMap	include/Gruntz/FrontCandyAni.h	3	ours				591433b057d4	pending	
+global:CFrontCandyAni::m_stateMap	global	CFrontCandyAni::m_stateMap	include/Gruntz/FrontCandyAni.h	3	ours				591433b057d4	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CFrontCandyAni>::s_table)
 method:CFrontCandyAni::Archive	method	CFrontCandyAni::Archive	include/Gruntz/FrontCandyAni.h	0	ours			fits	b3c8065e8de7	proven	jump table: the family Archive, fits its slot (2 access forms fit: UA) (was SerializeDispatch)
 method:CFrontCandyAni::BuildStateMap	method	CFrontCandyAni::BuildStateMap	include/Gruntz/FrontCandyAni.h	1	ours			fits	b3c8065e8de7	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CFrontCandyAni::GetUserClassType	method	CFrontCandyAni::GetUserClassType	include/Gruntz/FrontCandyAni.h	0	ours			fits	b3c8065e8de7	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -3845,16 +3842,16 @@ enumerator:GameTabContent::GAME_TAB_MENU	enumerator	GameTabContent::GAME_TAB_MEN
 enumerator:GameTabContent::GAME_TAB_MISSION_STATUS	enumerator	GameTabContent::GAME_TAB_MISSION_STATUS	include/Gruntz/GameTabContent.h	2	ours				6c306bd03410	pending	
 file:GameText.h	file	GameText.h	include/Gruntz/GameText.h	7	ours				dd9c9043b36c	pending	
 global:g_areaNames	global	g_areaNames	include/Gruntz/GameText.h	1	ours				33a5e70cdf81	pending	
-global:g_gruntzWinApp	global	g_gruntzWinApp	include/Gruntz/GameText.h	1	ours				33a5e70cdf81	pending	
 global:g_msgCaption	global	g_msgCaption	include/Gruntz/GameText.h	0	ours				33a5e70cdf81	pending	
-global:g_profileTextLine1	global	g_profileTextLine1	include/Gruntz/GameText.h	7	ours				33a5e70cdf81	pending	
-global:g_profileTextLine2	global	g_profileTextLine2	include/Gruntz/GameText.h	4	ours				33a5e70cdf81	pending	
-global:g_profileTextLine3	global	g_profileTextLine3	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	pending	
-global:g_profileTextLine4	global	g_profileTextLine4	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	pending	
-global:g_profileTextLine5	global	g_profileTextLine5	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	pending	
-global:g_profileTextLine6	global	g_profileTextLine6	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	pending	
-global:g_profileTextLine7	global	g_profileTextLine7	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	pending	
-global:g_profileTextLine8	global	g_profileTextLine8	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	pending	
+global:g_sDebug1	global	g_sDebug1	include/Gruntz/GameText.h	7	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine1)
+global:g_sDebug2	global	g_sDebug2	include/Gruntz/GameText.h	4	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine2)
+global:g_sDebug3	global	g_sDebug3	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine3)
+global:g_sDebug4	global	g_sDebug4	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine4)
+global:g_sDebug5	global	g_sDebug5	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine5)
+global:g_sDebug6	global	g_sDebug6	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine6)
+global:g_sDebug7	global	g_sDebug7	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine7)
+global:g_sDebug8	global	g_sDebug8	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine8)
+global:theApp	global	theApp	include/Gruntz/GameText.h	1	ours				33a5e70cdf81	proven	bss order: the name AppWizard writes, window of 3.7% (was g_gruntzWinApp)
 file:GlyphStringDraw.h	file	GlyphStringDraw.h	include/Gruntz/GlyphStringDraw.h	47	ours				95a2205309c8	pending	
 function:DrawTextToBackSurface	function	DrawTextToBackSurface	include/Gruntz/GlyphStringDraw.h	3	ours			out	39bec0887813	pending	
 function:DrawTextToOverlaySurface	function	DrawTextToOverlaySurface	include/Gruntz/GlyphStringDraw.h	30	ours			out	39bec0887813	pending	
@@ -4048,6 +4045,7 @@ field:CGruntDirectionData::m_rects	field	CGruntDirectionData::m_rects	include/Gr
 function:DifferentGruntDirection	function	DifferentGruntDirection	include/Gruntz/Grunt.h	0	ours			out	e4b760430d1d	pending	
 function:GruntScratchTeardown	function	GruntScratchTeardown	include/Gruntz/Grunt.h	0	ours			not judged: no retail address	e4b760430d1d	todo	declared in Grunt.h, GruntEntranceMove.h and GruntEntranceArrival.h, defined and called nowhere: delete the declaration and the two headers that hold nothing else
 function:SameGruntDirection	function	SameGruntDirection	include/Gruntz/Grunt.h	1	ours			out	e4b760430d1d	pending	
+global:CGrunt::m_stateMap	global	CGrunt::m_stateMap	include/Gruntz/Grunt.h	1	ours				0e195ba36ef3	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGrunt>::s_table)
 global:g_gruntSpawnClock	global	g_gruntSpawnClock	include/Gruntz/Grunt.h	0	ours				0e195ba36ef3	pending	
 global:g_movingSeed	global	g_movingSeed	include/Gruntz/Grunt.h	0	ours				0e195ba36ef3	pending	
 global:g_slopeNegHalf	global	g_slopeNegHalf	include/Gruntz/Grunt.h	6	ours				0e195ba36ef3	pending	
@@ -4343,7 +4341,7 @@ macro:RECYCLE_GRUNT_COORDS_VIA_NEXTDATA	macro	RECYCLE_GRUNT_COORDS_VIA_NEXTDATA	
 macro:RECYCLE_HEAD_COORD	macro	RECYCLE_HEAD_COORD	include/Gruntz/GruntCoordRecycleMacros.h	9	ours				9a86760cb0f1	pending	
 file:GruntCreationPoint.h	file	GruntCreationPoint.h	include/Gruntz/GruntCreationPoint.h	5	ours				19dde0fbe0ea	keep	named for what it declares
 class:CGruntCreationPoint	class	CGruntCreationPoint	include/Gruntz/GruntCreationPoint.h	10	rtti	RTTI class CGruntCreationPoint		fits	b33f707c9fa1	auto:rtti	
-global:CGruntCreationPoint::m_stateMap	global	CGruntCreationPoint::m_stateMap	include/Gruntz/GruntCreationPoint.h	3	ours				19f836d7898c	pending	
+global:CGruntCreationPoint::m_stateMap	global	CGruntCreationPoint::m_stateMap	include/Gruntz/GruntCreationPoint.h	3	ours				19f836d7898c	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGruntCreationPoint>::s_table)
 method:CGruntCreationPoint::Archive	method	CGruntCreationPoint::Archive	include/Gruntz/GruntCreationPoint.h	0	ours			fits	a58fdd0ee252	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CGruntCreationPoint::BuildStateMap	method	CGruntCreationPoint::BuildStateMap	include/Gruntz/GruntCreationPoint.h	1	ours			fits	a58fdd0ee252	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CGruntCreationPoint::GetUserClassType	method	CGruntCreationPoint::GetUserClassType	include/Gruntz/GruntCreationPoint.h	0	ours			fits	a58fdd0ee252	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -4370,15 +4368,15 @@ enumerator:GruntDeathType::DEATH_SINK	enumerator	GruntDeathType::DEATH_SINK	incl
 enumerator:GruntDeathType::DEATH_SQUASH	enumerator	GruntDeathType::DEATH_SQUASH	include/Gruntz/GruntDeathType.h	8	ours				dd8f8cad9427	pending	
 enumerator:GruntDeathType::GRUNT_DEATH_WARPOUT	enumerator	GruntDeathType::GRUNT_DEATH_WARPOUT	include/Gruntz/GruntDeathType.h	1	ours				dd8f8cad9427	pending	
 file:GruntDirStatics.h	file	GruntDirStatics.h	include/Gruntz/GruntDirStatics.h	106	ours				6b725e1cd216	pending	
-global:s_gruntDirCenter	global	s_gruntDirCenter	include/Gruntz/GruntDirStatics.h	21	ours				011656c3d4e0	pending	
-global:s_gruntDirEast	global	s_gruntDirEast	include/Gruntz/GruntDirStatics.h	27	ours				011656c3d4e0	pending	
-global:s_gruntDirNorth	global	s_gruntDirNorth	include/Gruntz/GruntDirStatics.h	29	ours				011656c3d4e0	pending	
-global:s_gruntDirNorthEast	global	s_gruntDirNorthEast	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	pending	
-global:s_gruntDirNorthWest	global	s_gruntDirNorthWest	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	pending	
-global:s_gruntDirSouth	global	s_gruntDirSouth	include/Gruntz/GruntDirStatics.h	31	ours				011656c3d4e0	pending	
-global:s_gruntDirSouthEast	global	s_gruntDirSouthEast	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	pending	
-global:s_gruntDirSouthWest	global	s_gruntDirSouthWest	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	pending	
-global:s_gruntDirWest	global	s_gruntDirWest	include/Gruntz/GruntDirStatics.h	27	ours				011656c3d4e0	pending	
+global:E	global	E	include/Gruntz/GruntDirStatics.h	27	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirEast)
+global:N	global	N	include/Gruntz/GruntDirStatics.h	29	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirNorth)
+global:NE	global	NE	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirNorthEast)
+global:NW	global	NW	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirNorthWest)
+global:None	global	None	include/Gruntz/GruntDirStatics.h	21	ours				011656c3d4e0	keep	inferred: bss order; the only one of 63 words in its window, and 22 more units fit with it (was s_gruntDirCenter)
+global:S	global	S	include/Gruntz/GruntDirStatics.h	31	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirSouth)
+global:SE	global	SE	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirSouthEast)
+global:SW	global	SW	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirSouthWest)
+global:W	global	W	include/Gruntz/GruntDirStatics.h	27	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirWest)
 file:GruntDirection.h	file	GruntDirection.h	include/Gruntz/GruntDirection.h	115	ours				54009db10ece	pending	
 class:CDirection	class	CDirection	include/Gruntz/GruntDirection.h	6	ours			not judged: no destructor or default constructor has a jump	d538dbba8d9a	keep	inferred: jump table, one Archive slot (likely)
 enum:GruntDirection	enum	GruntDirection	include/Gruntz/GruntDirection.h	10	ours				487816b7826d	pending	
@@ -4416,6 +4414,7 @@ class:CGruntHealthSprite	class	CGruntHealthSprite	include/Gruntz/GruntHealthSpri
 field:CGruntHealthSprite::m_displayedValue	field	CGruntHealthSprite::m_displayedValue	include/Gruntz/GruntHealthSprite.h	11	ours				4a866b321058	pending	
 field:CGruntHealthSprite::m_gruntIdentity	field	CGruntHealthSprite::m_gruntIdentity	include/Gruntz/GruntHealthSprite.h	8	ours				4a866b321058	pending	
 field:CGruntHealthSprite::m_yOffset	field	CGruntHealthSprite::m_yOffset	include/Gruntz/GruntHealthSprite.h	9	ours				4a866b321058	pending	
+global:CGruntHealthSprite::m_stateMap	global	CGruntHealthSprite::m_stateMap	include/Gruntz/GruntHealthSprite.h	1	ours				7512fafce968	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGruntHealthSprite>::s_table)
 method:CGruntHealthSprite::Archive	method	CGruntHealthSprite::Archive	include/Gruntz/GruntHealthSprite.h	0	ours			fits	518f2f99bb2b	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CGruntHealthSprite::BuildStateMap	method	CGruntHealthSprite::BuildStateMap	include/Gruntz/GruntHealthSprite.h	4	ours			fits	518f2f99bb2b	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CGruntHealthSprite::GetUserClassType	method	CGruntHealthSprite::GetUserClassType	include/Gruntz/GruntHealthSprite.h	0	ours			fits	518f2f99bb2b	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -4615,6 +4614,7 @@ file:GruntPowerupSprite.h	file	GruntPowerupSprite.h	include/Gruntz/GruntPowerupS
 class:CGruntPowerupSprite	class	CGruntPowerupSprite	include/Gruntz/GruntPowerupSprite.h	14	rtti	RTTI class CGruntPowerupSprite		fits	090c27698a2a	auto:rtti	
 field:CGruntPowerupSprite::m_gruntIdentity	field	CGruntPowerupSprite::m_gruntIdentity	include/Gruntz/GruntPowerupSprite.h	7	ours				b01e822ef432	pending	
 field:CGruntPowerupSprite::m_powerupId	field	CGruntPowerupSprite::m_powerupId	include/Gruntz/GruntPowerupSprite.h	6	ours				b01e822ef432	pending	
+global:CGruntPowerupSprite::m_stateMap	global	CGruntPowerupSprite::m_stateMap	include/Gruntz/GruntPowerupSprite.h	1	ours				18149389607f	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGruntPowerupSprite>::s_table)
 method:CGruntPowerupSprite::Archive	method	CGruntPowerupSprite::Archive	include/Gruntz/GruntPowerupSprite.h	0	ours			fits	381bcb1dc65f	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CGruntPowerupSprite::BuildStateMap	method	CGruntPowerupSprite::BuildStateMap	include/Gruntz/GruntPowerupSprite.h	1	ours			fits	381bcb1dc65f	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CGruntPowerupSprite::GetUserClassType	method	CGruntPowerupSprite::GetUserClassType	include/Gruntz/GruntPowerupSprite.h	0	ours			fits	381bcb1dc65f	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -4631,7 +4631,7 @@ field:CGruntPuddle::m_playerIndex	field	CGruntPuddle::m_playerIndex	include/Grun
 field:CGruntPuddle::m_tileX	field	CGruntPuddle::m_tileX	include/Gruntz/GruntPuddle.h	7	ours				6d061c846736	rename:m_tile	with m_tileY one Coord m_tile: CellTargetable is exact only when the puddle tile is compared as a Coord
 field:CGruntPuddle::m_tileY	field	CGruntPuddle::m_tileY	include/Gruntz/GruntPuddle.h	7	ours				6d061c846736	rename:m_tile	see CGruntPuddle::m_tileX
 function:CellTargetable	function	CellTargetable	include/Gruntz/GruntPuddle.h	1	ours			out	5fe3bdd77ab4	rename:IsPuddleAt	tests only whether a goo puddle that is not pending lies on the tile; retype to b32 IsPuddleAt(Coord tile), see proposals
-global:CGruntPuddle::m_stateMap	global	CGruntPuddle::m_stateMap	include/Gruntz/GruntPuddle.h	4	ours				a66cee1b282f	pending	
+global:CGruntPuddle::m_stateMap	global	CGruntPuddle::m_stateMap	include/Gruntz/GruntPuddle.h	4	ours				a66cee1b282f	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGruntPuddle>::s_table)
 method:CGruntPuddle::Archive	method	CGruntPuddle::Archive	include/Gruntz/GruntPuddle.h	0	ours			fits	2871e43b4c06	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CGruntPuddle::BuildStateMap	method	CGruntPuddle::BuildStateMap	include/Gruntz/GruntPuddle.h	1	ours			fits	2871e43b4c06	proven	jump table: 16 of 16; a static member, not a free function (was RegisterLogic)
 method:CGruntPuddle::GetColorIndex	method	CGruntPuddle::GetColorIndex	include/Gruntz/GruntPuddle.h	2	ours			not judged: no retail address	2871e43b4c06	keep	reads the member it names
@@ -4655,6 +4655,7 @@ function:CanEnterCell	function	CanEnterCell	include/Gruntz/GruntRouteInline.h	3	
 file:GruntSelectedSprite.h	file	GruntSelectedSprite.h	include/Gruntz/GruntSelectedSprite.h	5	ours				ffeb348f2724	pending	
 class:CGruntSelectedSprite	class	CGruntSelectedSprite	include/Gruntz/GruntSelectedSprite.h	14	rtti	RTTI class CGruntSelectedSprite		fits	f4f2db64764e	auto:rtti	
 field:CGruntSelectedSprite::m_gruntIdentity	field	CGruntSelectedSprite::m_gruntIdentity	include/Gruntz/GruntSelectedSprite.h	7	ours				1928d795edde	pending	
+global:CGruntSelectedSprite::m_stateMap	global	CGruntSelectedSprite::m_stateMap	include/Gruntz/GruntSelectedSprite.h	1	ours				1666e1fe1aea	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGruntSelectedSprite>::s_table)
 method:CGruntSelectedSprite::Archive	method	CGruntSelectedSprite::Archive	include/Gruntz/GruntSelectedSprite.h	0	ours			fits	93f0451b82d4	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CGruntSelectedSprite::BuildStateMap	method	CGruntSelectedSprite::BuildStateMap	include/Gruntz/GruntSelectedSprite.h	1	ours			fits	93f0451b82d4	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CGruntSelectedSprite::GetUserClassType	method	CGruntSelectedSprite::GetUserClassType	include/Gruntz/GruntSelectedSprite.h	0	ours			fits	93f0451b82d4	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -4676,7 +4677,7 @@ method:CGruntStaminaSprite::GetUserClassType	method	CGruntStaminaSprite::GetUser
 method:CGruntStaminaSprite::GetValue	method	CGruntStaminaSprite::GetValue	include/Gruntz/GruntStaminaSprite.h	0	ours			fits	ca0d054fc832	proven	jump table: 4 of 4 (was GetDisplayedValue)
 file:GruntStartingPoint.h	file	GruntStartingPoint.h	include/Gruntz/GruntStartingPoint.h	5	ours				65315aa8b363	keep	named for what it declares
 class:CGruntStartingPoint	class	CGruntStartingPoint	include/Gruntz/GruntStartingPoint.h	9	rtti	RTTI class CGruntStartingPoint		fits	15a57cdad9c3	auto:rtti	
-global:CGruntStartingPoint::m_stateMap	global	CGruntStartingPoint::m_stateMap	include/Gruntz/GruntStartingPoint.h	3	ours				d2c1e6e5b3e3	pending	
+global:CGruntStartingPoint::m_stateMap	global	CGruntStartingPoint::m_stateMap	include/Gruntz/GruntStartingPoint.h	3	ours				d2c1e6e5b3e3	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGruntStartingPoint>::s_table)
 method:CGruntStartingPoint::Archive	method	CGruntStartingPoint::Archive	include/Gruntz/GruntStartingPoint.h	0	ours			fits	014c377c0ba1	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CGruntStartingPoint::BuildStateMap	method	CGruntStartingPoint::BuildStateMap	include/Gruntz/GruntStartingPoint.h	1	ours			fits	014c377c0ba1	proven	jump table: 16 of 16; a static member, not a free function (was RegisterGruntStartingPointActions)
 method:CGruntStartingPoint::GetUserClassType	method	CGruntStartingPoint::GetUserClassType	include/Gruntz/GruntStartingPoint.h	0	ours			fits	014c377c0ba1	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -4689,6 +4690,7 @@ file:GruntToySprite.h	file	GruntToySprite.h	include/Gruntz/GruntToySprite.h	5	ou
 class:CGruntToySprite	class	CGruntToySprite	include/Gruntz/GruntToySprite.h	14	rtti	RTTI class CGruntToySprite		fits	c2e08d96fd62	auto:rtti	
 field:CGruntToySprite::m_gruntIdentity	field	CGruntToySprite::m_gruntIdentity	include/Gruntz/GruntToySprite.h	7	ours				0926d45d462b	pending	
 field:CGruntToySprite::m_lastLayer	field	CGruntToySprite::m_lastLayer	include/Gruntz/GruntToySprite.h	7	ours				0926d45d462b	rename:m_toyType	proposal: the PickupType of the toy whose icon is shown; no layer
+global:CGruntToySprite::m_stateMap	global	CGruntToySprite::m_stateMap	include/Gruntz/GruntToySprite.h	1	ours				41184c54fbd8	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGruntToySprite>::s_table)
 method:CGruntToySprite::Archive	method	CGruntToySprite::Archive	include/Gruntz/GruntToySprite.h	0	ours			fits	b1f19a054533	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CGruntToySprite::BuildStateMap	method	CGruntToySprite::BuildStateMap	include/Gruntz/GruntToySprite.h	1	ours			fits	b1f19a054533	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CGruntToySprite::GetUserClassType	method	CGruntToySprite::GetUserClassType	include/Gruntz/GruntToySprite.h	0	ours			fits	b1f19a054533	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -4708,6 +4710,7 @@ field:CGruntVoice::m_positionMode	field	CGruntVoice::m_positionMode	include/Grun
 field:CGruntVoice::m_priority	field	CGruntVoice::m_priority	include/Gruntz/GruntVoice.h	15	ours				2b55515f9f2b	pending	
 field:CGruntVoice::m_sourceObjectId	field	CGruntVoice::m_sourceObjectId	include/Gruntz/GruntVoice.h	14	ours				2b55515f9f2b	pending	
 field:CGruntVoice::m_stream	field	CGruntVoice::m_stream	include/Gruntz/GruntVoice.h	5	ours				2b55515f9f2b	pending	
+global:CGruntVoice::m_stateMap	global	CGruntVoice::m_stateMap	include/Gruntz/GruntVoice.h	2	ours				be80ff70d968	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGruntVoice>::s_table)
 method:CGruntVoice::BeginPlayback	method	CGruntVoice::BeginPlayback	include/Gruntz/GruntVoice.h	3	ours			out	8f860d1d8333	pending	
 method:CGruntVoice::BuildStateMap	method	CGruntVoice::BuildStateMap	include/Gruntz/GruntVoice.h	1	ours			fits	8f860d1d8333	proven	jump table: 16 of 16; a static member, not a free function (was RegisterGruntVoiceActions)
 method:CGruntVoice::Idle	method	CGruntVoice::Idle	include/Gruntz/GruntVoice.h	1	ours			fits	8f860d1d8333	proven	jump table: state "A", as the third list says (was HideIndicator)
@@ -5005,18 +5008,18 @@ macro:PLAY_MOVIE_KEEP_CURSOR	macro	PLAY_MOVIE_KEEP_CURSOR	include/Gruntz/GruntzC
 macro:WARP_TO_LEVEL	macro	WARP_TO_LEVEL	include/Gruntz/GruntzCommandMacros.h	69	ours				13ddab57630b	pending	
 file:GruntzDebugDialog.h	file	GruntzDebugDialog.h	include/Gruntz/GruntzDebugDialog.h	1	ours				c959d6e7c8d6	pending	
 function:Debug_GruntTypeDlg	function	Debug_GruntTypeDlg	include/Gruntz/GruntzDebugDialog.h	1	ours			fits	51a9d53981da	proven	jump table: named after the dialog resource, 12 of 12 (was DebugGruntTypeDialogProc)
-global:g_debugGruntAiType	global	g_debugGruntAiType	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
-global:g_debugGruntColor	global	g_debugGruntColor	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
-global:g_debugGruntColumn	global	g_debugGruntColumn	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
 global:g_debugGruntMoveBottom	global	g_debugGruntMoveBottom	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
 global:g_debugGruntMoveLeft	global	g_debugGruntMoveLeft	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
 global:g_debugGruntMoveRight	global	g_debugGruntMoveRight	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
 global:g_debugGruntMoveTop	global	g_debugGruntMoveTop	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
-global:g_debugGruntPlayer	global	g_debugGruntPlayer	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
-global:g_debugGruntRadius	global	g_debugGruntRadius	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
-global:g_debugGruntRow	global	g_debugGruntRow	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
-global:g_debugGruntTool	global	g_debugGruntTool	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
-global:g_debugGruntToy	global	g_debugGruntToy	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	pending	
+global:g_nGAIType	global	g_nGAIType	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntAiType)
+global:g_nGCol	global	g_nGCol	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntColumn)
+global:g_nGColor	global	g_nGColor	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntColor)
+global:g_nGPlayer	global	g_nGPlayer	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntPlayer)
+global:g_nGRadius	global	g_nGRadius	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntRadius)
+global:g_nGRow	global	g_nGRow	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntRow)
+global:g_nGTool	global	g_nGTool	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntTool)
+global:g_nGToy	global	g_nGToy	include/Gruntz/GruntzDebugDialog.h	3	ours				e731632a3749	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntToy)
 file:GruntzMapMgr.h	file	GruntzMapMgr.h	include/Gruntz/GruntzMapMgr.h	117	ours				875445d2d820	pending	
 class:CGruntzMapMgr	class	CGruntzMapMgr	include/Gruntz/GruntzMapMgr.h	37	rtti	RTTI class CGruntzMapMgr		fits	21d440cf12dc	auto:rtti	
 field:CGruntzMapMgr::m_arr	field	CGruntzMapMgr::m_arr	include/Gruntz/GruntzMapMgr.h	17	ours				42cdf75f5cc4	pending	
@@ -5693,6 +5696,7 @@ field:CInGameIcon::m_colorCycleTimer	field	CInGameIcon::m_colorCycleTimer	includ
 field:CInGameIcon::m_glitterSprite	field	CInGameIcon::m_glitterSprite	include/Gruntz/InGameIcon.h	10	ours				8c154d589f5d	keep	the glitter over a powerup or curse
 field:CInGameIcon::m_pickupSoundCue	field	CInGameIcon::m_pickupSoundCue	include/Gruntz/InGameIcon.h	10	ours				8c154d589f5d	keep	played when a grunt takes the icon
 field:CInGameIcon::m_respawnTimer	field	CInGameIcon::m_respawnTimer	include/Gruntz/InGameIcon.h	3	ours				8c154d589f5d	keep	new key, was m_driftTiming
+global:CInGameIcon::m_stateMap	global	CInGameIcon::m_stateMap	include/Gruntz/InGameIcon.h	2	ours				7c2a9cba3441	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CInGameIcon>::s_table)
 method:CInGameIcon::ApplyPickupPalette	method	CInGameIcon::ApplyPickupPalette	include/Gruntz/InGameIcon.h	3	ours			out	726b95140001	rename:SetColor	proposal: int SetColor() fits the slot (0.42%, one slot); it sets the shade table of a toy box, scroll or wand. TerrainTileLoader.cpp calls it
 method:CInGameIcon::Archive	method	CInGameIcon::Archive	include/Gruntz/InGameIcon.h	0	ours			fits	726b95140001	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CInGameIcon::BuildStateMap	method	CInGameIcon::BuildStateMap	include/Gruntz/InGameIcon.h	1	ours			fits	726b95140001	proven	jump table: 16 of 16; a static member, not a free function (was RegisterIconActions)
@@ -5710,6 +5714,7 @@ file:InGameText.h	file	InGameText.h	include/Gruntz/InGameText.h	4	ours				2635e3
 class:CInGameText	class	CInGameText	include/Gruntz/InGameText.h	11	rtti	RTTI class CInGameText		fits	db8d06eccaac	auto:rtti	
 field:CInGameText::m_lastReaderPlayerIndex	field	CInGameText::m_lastReaderPlayerIndex	include/Gruntz/InGameText.h	7	ours				d89805edbc49	keep	the grunt that read the book last, -1 for none
 field:CInGameText::m_lastReaderUnitIndex	field	CInGameText::m_lastReaderUnitIndex	include/Gruntz/InGameText.h	9	ours				d89805edbc49	keep	the grunt that read the book last, -1 for none
+global:CInGameText::m_stateMap	global	CInGameText::m_stateMap	include/Gruntz/InGameText.h	1	ours				ae74904d97ae	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CInGameText>::s_table)
 method:CInGameText::Archive	method	CInGameText::Archive	include/Gruntz/InGameText.h	0	ours			fits	09037ed51a48	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CInGameText::BuildStateMap	method	CInGameText::BuildStateMap	include/Gruntz/InGameText.h	1	ours			fits	09037ed51a48	proven	jump table: 16 of 16; a static member, not a free function (was RegisterTextLogic)
 method:CInGameText::GetUserClassType	method	CInGameText::GetUserClassType	include/Gruntz/InGameText.h	0	ours			fits	09037ed51a48	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -5798,6 +5803,7 @@ field:CKitchenSlime::m_posX	field	CKitchenSlime::m_posX	include/Gruntz/KitchenSl
 field:CKitchenSlime::m_posY	field	CKitchenSlime::m_posY	include/Gruntz/KitchenSlime.h	14	ours				51299bea1083	keep	exact position in pixels
 field:CKitchenSlime::m_speed	field	CKitchenSlime::m_speed	include/Gruntz/KitchenSlime.h	6	ours				51299bea1083	keep	pixels per millisecond
 field:CKitchenSlime::m_target	field	CKitchenSlime::m_target	include/Gruntz/KitchenSlime.h	26	ours				51299bea1083	pending	
+global:CKitchenSlime::m_stateMap	global	CKitchenSlime::m_stateMap	include/Gruntz/KitchenSlime.h	1	ours				16ac38b7dbf2	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CKitchenSlime>::s_table)
 method:CKitchenSlime::Archive	method	CKitchenSlime::Archive	include/Gruntz/KitchenSlime.h	0	ours			fits	999cdb310762	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CKitchenSlime::BuildStateMap	method	CKitchenSlime::BuildStateMap	include/Gruntz/KitchenSlime.h	1	ours			fits	999cdb310762	proven	jump table: the family, 2 more (was RegisterType)
 method:CKitchenSlime::GetUserClassType	method	CKitchenSlime::GetUserClassType	include/Gruntz/KitchenSlime.h	0	ours			fits	999cdb310762	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -5834,6 +5840,7 @@ class:CLightFx	class	CLightFx	include/Gruntz/LightFx.h	16	rtti	RTTI class CLight
 field:CLightFx::m_deleteWhenComplete	field	CLightFx::m_deleteWhenComplete	include/Gruntz/LightFx.h	7	ours				0c9041cbbb5d	pending	
 field:CLightFx::m_shadeTableIndex	field	CLightFx::m_shadeTableIndex	include/Gruntz/LightFx.h	7	ours				0c9041cbbb5d	pending	
 function:CreateLightFx	function	CreateLightFx	include/Gruntz/LightFx.h	15	ours			not judged: no retail address	2e0b60ae87e8	pending	
+global:CLightFx::m_stateMap	global	CLightFx::m_stateMap	include/Gruntz/LightFx.h	1	ours				f8e11027079c	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CLightFx>::s_table)
 method:CLightFx::Archive	method	CLightFx::Archive	include/Gruntz/LightFx.h	0	ours			fits	39cda98d9dd3	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CLightFx::BuildStateMap	method	CLightFx::BuildStateMap	include/Gruntz/LightFx.h	1	ours			fits	39cda98d9dd3	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CLightFx::GetUserClassType	method	CLightFx::GetUserClassType	include/Gruntz/LightFx.h	0	ours			fits	39cda98d9dd3	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -6193,7 +6200,7 @@ method:CMenuPage::UpdateItems	method	CMenuPage::UpdateItems	include/Gruntz/MenuP
 typedef:MenuPageFlags	typedef	MenuPageFlags	include/Gruntz/MenuPage.h	1	ours				f92f52c3e33c	keep	last parameter of CMenuPage::Configure
 file:MenuSparkle.h	file	MenuSparkle.h	include/Gruntz/MenuSparkle.h	4	ours				b8e578cf0039	keep	named for what it declares
 class:CMenuSparkle	class	CMenuSparkle	include/Gruntz/MenuSparkle.h	10	rtti	RTTI class CMenuSparkle		fits	b414f7d0a3a9	auto:rtti	
-global:CMenuSparkle::m_stateMap	global	CMenuSparkle::m_stateMap	include/Gruntz/MenuSparkle.h	3	ours				ff3a36cb24f2	pending	
+global:CMenuSparkle::m_stateMap	global	CMenuSparkle::m_stateMap	include/Gruntz/MenuSparkle.h	3	ours				ff3a36cb24f2	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CMenuSparkle>::s_table)
 method:CMenuSparkle::Archive	method	CMenuSparkle::Archive	include/Gruntz/MenuSparkle.h	0	ours			fits	619979c4065f	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CMenuSparkle::BuildStateMap	method	CMenuSparkle::BuildStateMap	include/Gruntz/MenuSparkle.h	1	ours			fits	619979c4065f	proven	jump table: 16 of 16; a static member, not a free function (was RegisterMenuSparkleActions)
 method:CMenuSparkle::GetUserClassType	method	CMenuSparkle::GetUserClassType	include/Gruntz/MenuSparkle.h	0	ours			fits	619979c4065f	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -6692,6 +6699,7 @@ field:CObjectDropper::m_scrollMode	field	CObjectDropper::m_scrollMode	include/Gr
 field:CObjectDropper::m_speed	field	CObjectDropper::m_speed	include/Gruntz/ObjectDropper.h	6	ours				b6d601bd5fcc	keep	pixels per millisecond
 field:CObjectDropper::m_travelDx	field	CObjectDropper::m_travelDx	include/Gruntz/ObjectDropper.h	10	ours				b6d601bd5fcc	keep	-1, 0 or 1 along the row
 field:CObjectDropper::m_travelDy	field	CObjectDropper::m_travelDy	include/Gruntz/ObjectDropper.h	10	ours				b6d601bd5fcc	keep	-1, 0 or 1 along the column
+global:CObjectDropper::m_stateMap	global	CObjectDropper::m_stateMap	include/Gruntz/ObjectDropper.h	1	ours				5f2c2b6f7f22	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CObjectDropper>::s_table)
 method:CObjectDropper::Archive	method	CObjectDropper::Archive	include/Gruntz/ObjectDropper.h	0	ours			fits	44ab493a2304	proven	jump table: the family Archive, fits its slot (2 access forms fit: UI) (was SerializeDispatch)
 method:CObjectDropper::BuildStateMap	method	CObjectDropper::BuildStateMap	include/Gruntz/ObjectDropper.h	1	ours			fits	44ab493a2304	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CObjectDropper::GetUserClassType	method	CObjectDropper::GetUserClassType	include/Gruntz/ObjectDropper.h	0	ours			fits	44ab493a2304	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -6700,6 +6708,7 @@ method:CObjectDropper::ProcessState	method	CObjectDropper::ProcessState	include/
 file:Particlez.h	file	Particlez.h	include/Gruntz/Particlez.h	10	ours				695b19549f81	keep	named for its class, which RTTI proves
 class:CParticlez	class	CParticlez	include/Gruntz/Particlez.h	10	rtti	RTTI class CParticlez		fits	e1ccd7e5c93a	auto:rtti	
 function:CreateParticlez	function	CreateParticlez	include/Gruntz/Particlez.h	9	ours			not judged: no retail address	cabbd922ae7a	keep	makes a sprite of the Particlez logic; nine sites in six units
+global:CParticlez::m_stateMap	global	CParticlez::m_stateMap	include/Gruntz/Particlez.h	1	ours				5ef745607775	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CParticlez>::s_table)
 method:CParticlez::Archive	method	CParticlez::Archive	include/Gruntz/Particlez.h	0	ours			fits	c28aab660a38	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CParticlez::BuildStateMap	method	CParticlez::BuildStateMap	include/Gruntz/Particlez.h	1	ours			fits	c28aab660a38	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CParticlez::GetUserClassType	method	CParticlez::GetUserClassType	include/Gruntz/Particlez.h	0	ours			fits	c28aab660a38	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -6729,6 +6738,7 @@ field:CPathHazard::m_waypointCount	field	CPathHazard::m_waypointCount	include/Gr
 field:CPathHazard::m_waypointIndex	field	CPathHazard::m_waypointIndex	include/Gruntz/PathHazard.h	10	ours				1fd502086e00	keep	current waypoint
 field:CPathHazard::m_waypointPauseTimer	field	CPathHazard::m_waypointPauseTimer	include/Gruntz/PathHazard.h	3	ours				1fd502086e00	keep	pause at a waypoint, the record field Damage in milliseconds
 field:CPathHazard::m_waypoints	field	CPathHazard::m_waypoints	include/Gruntz/PathHazard.h	34	ours				1fd502086e00	keep	start position and up to twelve tiles from the object record rectangles
+global:CPathHazard::m_stateMap	global	CPathHazard::m_stateMap	include/Gruntz/PathHazard.h	2	ours				ae4824761b07	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CPathHazard>::s_table)
 method:CPathHazard::AdvanceWaypoint	method	CPathHazard::AdvanceWaypoint	include/Gruntz/PathHazard.h	1	ours			out	f3542029c191	keep	steps to the next waypoint and wraps
 method:CPathHazard::Archive	method	CPathHazard::Archive	include/Gruntz/PathHazard.h	2	ours			fits	f3542029c191	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CPathHazard::BuildStateMap	method	CPathHazard::BuildStateMap	include/Gruntz/PathHazard.h	3	ours			fits	f3542029c191	proven	jump table: 16 of 16; a static member, not a free function (was RegisterPathHazardActions)
@@ -6964,7 +6974,6 @@ function:LayerBlitFrame	function	LayerBlitFrame	include/Gruntz/Play.h	6	ours			o
 function:SetPlayerColorAvailable	function	SetPlayerColorAvailable	include/Gruntz/Play.h	13	ours			out	3372ce713b09	pending	
 function:StartScreenShake	function	StartScreenShake	include/Gruntz/Play.h	1	ours			out	3372ce713b09	pending	
 function:UpdateMgrScroll	function	UpdateMgrScroll	include/Gruntz/Play.h	6	ours			out	3372ce713b09	pending	
-global:g_areaHazardDeath	global	g_areaHazardDeath	include/Gruntz/Play.h	8	ours				325e02760f98	pending	
 global:g_areaPitDeath	global	g_areaPitDeath	include/Gruntz/Play.h	10	ours				325e02760f98	pending	
 global:g_colorNames	global	g_colorNames	include/Gruntz/Play.h	1	ours				325e02760f98	pending	
 global:g_deactivateProfileMs	global	g_deactivateProfileMs	include/Gruntz/Play.h	4	ours				325e02760f98	pending	
@@ -6972,6 +6981,7 @@ global:g_difficultyNames	global	g_difficultyNames	include/Gruntz/Play.h	1	ours		
 global:g_flipProfileMs	global	g_flipProfileMs	include/Gruntz/Play.h	4	ours				325e02760f98	pending	
 global:g_lastLevelNum	global	g_lastLevelNum	include/Gruntz/Play.h	7	ours				325e02760f98	pending	
 global:g_levelBias100	global	g_levelBias100	include/Gruntz/Play.h	5	ours				325e02760f98	pending	
+global:g_nHazardDeath	global	g_nHazardDeath	include/Gruntz/Play.h	8	ours				325e02760f98	keep	inferred: bss order, likely (was g_areaHazardDeath)
 global:g_playerColorAvailable	global	g_playerColorAvailable	include/Gruntz/Play.h	4	ours				325e02760f98	pending	
 global:g_skipNextRestoreMessage	global	g_skipNextRestoreMessage	include/Gruntz/Play.h	4	ours				325e02760f98	pending	
 method:CPlay::AddGruntz	method	CPlay::AddGruntz	include/Gruntz/Play.h	1	ours			fits	10251683e091	proven	jump table: with `CGruntMgr::AddGrunt` (was PlaceStartGruntz)
@@ -7254,6 +7264,7 @@ field:CProjectile::m_targetPxX	field	CProjectile::m_targetPxX	include/Gruntz/Pro
 field:CProjectile::m_targetPxY	field	CProjectile::m_targetPxY	include/Gruntz/Projectile.h	21	ours				5552690e05e6	keep	centre of the target tile
 field:CProjectile::m_timePerTile	field	CProjectile::m_timePerTile	include/Gruntz/Projectile.h	12	ours				5552690e05e6	keep	milliseconds, from the *ProjectileTimePerTile attributes
 field:CProjectile::m_weaponType	field	CProjectile::m_weaponType	include/Gruntz/Projectile.h	9	ours				5552690e05e6	keep	PickupType of the tool
+global:CProjectile::m_stateMap	global	CProjectile::m_stateMap	include/Gruntz/Projectile.h	1	ours				31c7b6f8682c	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CProjectile>::s_table)
 method:CProjectile::Archive	method	CProjectile::Archive	include/Gruntz/Projectile.h	1	ours			fits	59e0f1dfef62	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CProjectile::BuildStateMap	method	CProjectile::BuildStateMap	include/Gruntz/Projectile.h	2	ours			fits	59e0f1dfef62	proven	jump table: the family, 2 more (was RegisterType)
 method:CProjectile::GetUserClassType	method	CProjectile::GetUserClassType	include/Gruntz/Projectile.h	0	ours			fits	59e0f1dfef62	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -7479,6 +7490,7 @@ field:CRollingBall::m_speed	field	CRollingBall::m_speed	include/Gruntz/RollingBa
 field:CRollingBall::m_stepDirX	field	CRollingBall::m_stepDirX	include/Gruntz/RollingBall.h	14	ours				2edb147762fd	keep	-1, 0 or 1: direction of the current step
 field:CRollingBall::m_stepDirY	field	CRollingBall::m_stepDirY	include/Gruntz/RollingBall.h	14	ours				2edb147762fd	keep	-1, 0 or 1: direction of the current step
 field:CRollingBall::m_target	field	CRollingBall::m_target	include/Gruntz/RollingBall.h	52	ours				2edb147762fd	keep	centre of the tile the ball rolls to
+global:CRollingBall::m_stateMap	global	CRollingBall::m_stateMap	include/Gruntz/RollingBall.h	1	ours				2775591239b4	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CRollingBall>::s_table)
 method:CRollingBall::Archive	method	CRollingBall::Archive	include/Gruntz/RollingBall.h	0	ours			fits	84bdfe7be536	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CRollingBall::BuildStateMap	method	CRollingBall::BuildStateMap	include/Gruntz/RollingBall.h	1	ours			fits	84bdfe7be536	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CRollingBall::GetUserClassType	method	CRollingBall::GetUserClassType	include/Gruntz/RollingBall.h	0	ours			fits	84bdfe7be536	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -7825,7 +7837,7 @@ global:g_serializedScrollReservedSecond	global	g_serializedScrollReservedSecond	
 struct:ScrollPace	struct	ScrollPace	include/Gruntz/ScrollState.h	2	ours			not judged: no destructor or default constructor has a jump	6034c790a1eb	pending	
 file:SecretLevelTrigger.h	file	SecretLevelTrigger.h	include/Gruntz/SecretLevelTrigger.h	5	ours				d77f24a8c7c6	keep	named for what it declares
 class:CSecretLevelTrigger	class	CSecretLevelTrigger	include/Gruntz/SecretLevelTrigger.h	10	rtti	RTTI class CSecretLevelTrigger		fits	6fc4f7b3d23d	auto:rtti	
-global:CSecretLevelTrigger::m_stateMap	global	CSecretLevelTrigger::m_stateMap	include/Gruntz/SecretLevelTrigger.h	3	ours				f602a337703f	pending	
+global:CSecretLevelTrigger::m_stateMap	global	CSecretLevelTrigger::m_stateMap	include/Gruntz/SecretLevelTrigger.h	3	ours				f602a337703f	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CSecretLevelTrigger>::s_table)
 method:CSecretLevelTrigger::Archive	method	CSecretLevelTrigger::Archive	include/Gruntz/SecretLevelTrigger.h	0	ours			fits	c47cc308a2e7	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CSecretLevelTrigger::BuildStateMap	method	CSecretLevelTrigger::BuildStateMap	include/Gruntz/SecretLevelTrigger.h	1	ours			fits	c47cc308a2e7	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CSecretLevelTrigger::GetUserClassType	method	CSecretLevelTrigger::GetUserClassType	include/Gruntz/SecretLevelTrigger.h	0	ours			fits	c47cc308a2e7	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -7833,7 +7845,7 @@ method:CSecretLevelTrigger::Idle	method	CSecretLevelTrigger::Idle	include/Gruntz
 method:CSecretLevelTrigger::ProcessState	method	CSecretLevelTrigger::ProcessState	include/Gruntz/SecretLevelTrigger.h	0	ours			fits	c47cc308a2e7	proven	jump table: 52 of 52 logics (was FireActivation)
 file:SecretTeleporterTrigger.h	file	SecretTeleporterTrigger.h	include/Gruntz/SecretTeleporterTrigger.h	5	ours				f216d0901af2	keep	named for what it declares
 class:CSecretTeleporterTrigger	class	CSecretTeleporterTrigger	include/Gruntz/SecretTeleporterTrigger.h	9	rtti	RTTI class CSecretTeleporterTrigger		fits	4fa84dba7830	auto:rtti	
-global:CSecretTeleporterTrigger::m_stateMap	global	CSecretTeleporterTrigger::m_stateMap	include/Gruntz/SecretTeleporterTrigger.h	3	ours				ae9ec9251cf5	pending	
+global:CSecretTeleporterTrigger::m_stateMap	global	CSecretTeleporterTrigger::m_stateMap	include/Gruntz/SecretTeleporterTrigger.h	3	ours				ae9ec9251cf5	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CSecretTeleporterTrigger>::s_table)
 method:CSecretTeleporterTrigger::Archive	method	CSecretTeleporterTrigger::Archive	include/Gruntz/SecretTeleporterTrigger.h	0	ours			fits	d80960b41ac4	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CSecretTeleporterTrigger::BuildStateMap	method	CSecretTeleporterTrigger::BuildStateMap	include/Gruntz/SecretTeleporterTrigger.h	1	ours			fits	d80960b41ac4	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CSecretTeleporterTrigger::GetUserClassType	method	CSecretTeleporterTrigger::GetUserClassType	include/Gruntz/SecretTeleporterTrigger.h	0	ours			fits	d80960b41ac4	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -7890,7 +7902,7 @@ field:CShapeFaderConfig::m_useShadeTable	field	CShapeFaderConfig::m_useShadeTabl
 field:CShapeFaderConfig::m_warpSurface	field	CShapeFaderConfig::m_warpSurface	include/Gruntz/ShapeFaderConfig.h	3	ours				a8cc826623ec	pending	
 file:SimpleAnimation.h	file	SimpleAnimation.h	include/Gruntz/SimpleAnimation.h	4	ours				6039e1bed627	keep	named for what it declares
 class:CSimpleAnimation	class	CSimpleAnimation	include/Gruntz/SimpleAnimation.h	9	rtti	RTTI class CSimpleAnimation		fits	8e0d8862316d	auto:rtti	
-global:CSimpleAnimation::m_stateMap	global	CSimpleAnimation::m_stateMap	include/Gruntz/SimpleAnimation.h	3	ours				18005b823174	pending	
+global:CSimpleAnimation::m_stateMap	global	CSimpleAnimation::m_stateMap	include/Gruntz/SimpleAnimation.h	3	ours				18005b823174	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CSimpleAnimation>::s_table)
 method:CSimpleAnimation::Archive	method	CSimpleAnimation::Archive	include/Gruntz/SimpleAnimation.h	0	ours			fits	bdd12c106237	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CSimpleAnimation::BuildStateMap	method	CSimpleAnimation::BuildStateMap	include/Gruntz/SimpleAnimation.h	1	ours			fits	bdd12c106237	proven	jump table: 16 of 16; a static member, not a free function (was RegisterSimpleAnimLogic)
 method:CSimpleAnimation::GetUserClassType	method	CSimpleAnimation::GetUserClassType	include/Gruntz/SimpleAnimation.h	0	ours			fits	bdd12c106237	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -7898,7 +7910,7 @@ method:CSimpleAnimation::ProcessState	method	CSimpleAnimation::ProcessState	incl
 method:CSimpleAnimation::Wait	method	CSimpleAnimation::Wait	include/Gruntz/SimpleAnimation.h	1	ours			fits	bdd12c106237	proven	jump table: 8 of 8, the candy and cycle animations wait in their one state (was AdvanceAnim)
 file:SingleAnimation.h	file	SingleAnimation.h	include/Gruntz/SingleAnimation.h	4	ours				fdc8909a207e	keep	named for what it declares
 class:CSingleAnimation	class	CSingleAnimation	include/Gruntz/SingleAnimation.h	9	rtti	RTTI class CSingleAnimation		fits	3d1fb1a512a6	auto:rtti	
-global:CSingleAnimation::m_stateMap	global	CSingleAnimation::m_stateMap	include/Gruntz/SingleAnimation.h	3	ours				d3caa98d0969	pending	
+global:CSingleAnimation::m_stateMap	global	CSingleAnimation::m_stateMap	include/Gruntz/SingleAnimation.h	3	ours				d3caa98d0969	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CSingleAnimation>::s_table)
 method:CSingleAnimation::Archive	method	CSingleAnimation::Archive	include/Gruntz/SingleAnimation.h	0	ours			fits	40e0112ed65c	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CSingleAnimation::BuildStateMap	method	CSingleAnimation::BuildStateMap	include/Gruntz/SingleAnimation.h	1	ours			fits	40e0112ed65c	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CSingleAnimation::GetUserClassType	method	CSingleAnimation::GetUserClassType	include/Gruntz/SingleAnimation.h	0	ours			fits	40e0112ed65c	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -7906,7 +7918,7 @@ method:CSingleAnimation::Idle	method	CSingleAnimation::Idle	include/Gruntz/Singl
 method:CSingleAnimation::ProcessState	method	CSingleAnimation::ProcessState	include/Gruntz/SingleAnimation.h	0	ours			fits	40e0112ed65c	proven	jump table: 52 of 52 logics (was FireActivation)
 file:SingleFrameMessage.h	file	SingleFrameMessage.h	include/Gruntz/SingleFrameMessage.h	2	ours				d9c71f945343	keep	named for what it declares
 class:CSingleFrameMessage	class	CSingleFrameMessage	include/Gruntz/SingleFrameMessage.h	8	rtti	RTTI class CSingleFrameMessage		fits	eb8345c6518f	auto:rtti	
-global:CSingleFrameMessage::m_stateMap	global	CSingleFrameMessage::m_stateMap	include/Gruntz/SingleFrameMessage.h	3	ours				1029f6bd018f	pending	
+global:CSingleFrameMessage::m_stateMap	global	CSingleFrameMessage::m_stateMap	include/Gruntz/SingleFrameMessage.h	3	ours				1029f6bd018f	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CSingleFrameMessage>::s_table)
 method:CSingleFrameMessage::Archive	method	CSingleFrameMessage::Archive	include/Gruntz/SingleFrameMessage.h	0	ours			fits	f878f1ac0cf7	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CSingleFrameMessage::BuildStateMap	method	CSingleFrameMessage::BuildStateMap	include/Gruntz/SingleFrameMessage.h	0	ours			fits	f878f1ac0cf7	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CSingleFrameMessage::GetUserClassType	method	CSingleFrameMessage::GetUserClassType	include/Gruntz/SingleFrameMessage.h	0	ours			fits	f878f1ac0cf7	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -8074,6 +8086,7 @@ field:CSpotLight::m_orbitOffset	field	CSpotLight::m_orbitOffset	include/Gruntz/S
 field:CSpotLight::m_position	field	CSpotLight::m_position	include/Gruntz/SpotLight.h	20	ours				1e05a4dabcb3	keep	exact position of the light
 field:CSpotLight::m_targetPlayerIndex	field	CSpotLight::m_targetPlayerIndex	include/Gruntz/SpotLight.h	10	ours				1e05a4dabcb3	keep	the caught unit
 field:CSpotLight::m_targetUnitIndex	field	CSpotLight::m_targetUnitIndex	include/Gruntz/SpotLight.h	9	ours				1e05a4dabcb3	keep	the caught unit
+global:CSpotLight::m_stateMap	global	CSpotLight::m_stateMap	include/Gruntz/SpotLight.h	2	ours				aa3bf4afdd55	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CSpotLight>::s_table)
 method:CSpotLight::Archive	method	CSpotLight::Archive	include/Gruntz/SpotLight.h	0	ours			fits	ad3c21086b63	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CSpotLight::BuildStateMap	method	CSpotLight::BuildStateMap	include/Gruntz/SpotLight.h	1	ours			fits	ad3c21086b63	proven	jump table: 16 of 16; a static member, not a free function (was RegisterSpotLightActions)
 method:CSpotLight::GetUserClassType	method	CSpotLight::GetUserClassType	include/Gruntz/SpotLight.h	0	ours			fits	ad3c21086b63	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -8216,6 +8229,7 @@ field:CStaticHazard::m_pulseEpoch	field	CStaticHazard::m_pulseEpoch	include/Grun
 field:CStaticHazard::m_tileCol	field	CStaticHazard::m_tileCol	include/Gruntz/StaticHazard.h	9	ours				8f750b505d54	keep	tile column of the hazard, index into the map grid
 field:CStaticHazard::m_tileRow	field	CStaticHazard::m_tileRow	include/Gruntz/StaticHazard.h	9	ours				8f750b505d54	keep	tile row of the hazard, index into the map grid
 function:StaticHazard	function	StaticHazard	include/Gruntz/StaticHazard.h	1	string	word in: StaticHazard		fits	b0b0097caf22	proven	jump table: 74 of 74 dispatchers carry the registered name (was DispatchStaticHazardLogic)
+global:CStaticHazard::m_stateMap	global	CStaticHazard::m_stateMap	include/Gruntz/StaticHazard.h	2	ours				6ad890f04926	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CStaticHazard>::s_table)
 method:CStaticHazard::Archive	method	CStaticHazard::Archive	include/Gruntz/StaticHazard.h	0	ours			fits	6dfdd25d3a11	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CStaticHazard::BuildStateMap	method	CStaticHazard::BuildStateMap	include/Gruntz/StaticHazard.h	1	ours			fits	6dfdd25d3a11	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CStaticHazard::GetUserClassType	method	CStaticHazard::GetUserClassType	include/Gruntz/StaticHazard.h	0	ours			fits	6dfdd25d3a11	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -8357,6 +8371,7 @@ file:StatusBarSerialMacros.h	file	StatusBarSerialMacros.h	include/Gruntz/StatusB
 macro:SER	macro	SER	include/Gruntz/StatusBarSerialMacros.h	32	ours				023a051a3a7a	pending	
 file:StatusBarSprite.h	file	StatusBarSprite.h	include/Gruntz/StatusBarSprite.h	4	ours				d5c76d5b0e89	pending	
 class:CStatusBarSprite	class	CStatusBarSprite	include/Gruntz/StatusBarSprite.h	10	rtti	RTTI class CStatusBarSprite		fits	fe185309d449	auto:rtti	
+global:CStatusBarSprite::m_stateMap	global	CStatusBarSprite::m_stateMap	include/Gruntz/StatusBarSprite.h	1	ours				37ead16f1811	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CStatusBarSprite>::s_table)
 method:CStatusBarSprite::Archive	method	CStatusBarSprite::Archive	include/Gruntz/StatusBarSprite.h	0	ours			fits	2200b272d398	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CStatusBarSprite::BuildStateMap	method	CStatusBarSprite::BuildStateMap	include/Gruntz/StatusBarSprite.h	1	ours			fits	2200b272d398	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CStatusBarSprite::GetUserClassType	method	CStatusBarSprite::GetUserClassType	include/Gruntz/StatusBarSprite.h	0	ours			fits	2200b272d398	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -8460,7 +8475,7 @@ enumerator:TeleporterKind::TELEPORTER_SINGLE_USE	enumerator	TeleporterKind::TELE
 field:CTeleporter::m_armed	field	CTeleporter::m_armed	include/Gruntz/Teleporter.h	7	ours				4f91f72efe9a	keep	true until a grunt has gone through
 field:CTeleporter::m_closing	field	CTeleporter::m_closing	include/Gruntz/Teleporter.h	8	ours				4f91f72efe9a	pending	
 field:CTeleporter::m_openTimer	field	CTeleporter::m_openTimer	include/Gruntz/Teleporter.h	3	ours				4f91f72efe9a	pending	
-global:CTeleporter::m_stateMap	global	CTeleporter::m_stateMap	include/Gruntz/Teleporter.h	4	ours				78ca17c73821	pending	
+global:CTeleporter::m_stateMap	global	CTeleporter::m_stateMap	include/Gruntz/Teleporter.h	4	ours				78ca17c73821	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CTeleporter>::s_table)
 method:CTeleporter::Archive	method	CTeleporter::Archive	include/Gruntz/Teleporter.h	0	ours			fits	a629fac319da	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CTeleporter::BuildStateMap	method	CTeleporter::BuildStateMap	include/Gruntz/Teleporter.h	1	ours			fits	a629fac319da	proven	jump table: 16 of 16; a static member, not a free function (was CTeleporter_RegisterActs)
 method:CTeleporter::GetUserClassType	method	CTeleporter::GetUserClassType	include/Gruntz/Teleporter.h	0	ours			fits	a629fac319da	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -8687,6 +8702,7 @@ method:CTileTriggerLogic::Update	method	CTileTriggerLogic::Update	include/Gruntz
 file:TileTriggerLogicInline.h	file	TileTriggerLogicInline.h	include/Gruntz/TileTriggerLogicInline.h	1	ours				fd4248f66ba9	keep	the inline bodies of TileTriggerLogic.h that need the frame clock
 file:TileTriggerSwitch.h	file	TileTriggerSwitch.h	include/Gruntz/TileTriggerSwitch.h	4	ours				6e44c401a4c3	keep	holds CTileTriggerSwitch
 class:CTileTriggerSwitch	class	CTileTriggerSwitch	include/Gruntz/TileTriggerSwitch.h	9	rtti	RTTI class CTileTriggerSwitch		fits	e8117c703cf9	auto:rtti	
+global:CTileTriggerSwitch::m_stateMap	global	CTileTriggerSwitch::m_stateMap	include/Gruntz/TileTriggerSwitch.h	1	ours				4a704be620eb	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CTileTriggerSwitch>::s_table)
 method:CTileTriggerSwitch::Archive	method	CTileTriggerSwitch::Archive	include/Gruntz/TileTriggerSwitch.h	0	ours			fits	c42e5b9a0f45	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CTileTriggerSwitch::BuildStateMap	method	CTileTriggerSwitch::BuildStateMap	include/Gruntz/TileTriggerSwitch.h	1	ours			fits	c42e5b9a0f45	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CTileTriggerSwitch::GetUserClassType	method	CTileTriggerSwitch::GetUserClassType	include/Gruntz/TileTriggerSwitch.h	0	ours			fits	c42e5b9a0f45	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -8734,6 +8750,7 @@ method:CTileTriggerSwitchLogic::SetUp	method	CTileTriggerSwitchLogic::SetUp	incl
 method:CTileTriggerSwitchLogic::Setup	method	CTileTriggerSwitchLogic::Setup	include/Gruntz/TileTriggerSwitchLogic.h	1	ours			out	82604f52932a	rename:CTileTriggerSwitchLogic::Init	int Init(CGruntMgr*, int, int, int, int, int, unsigned long, int) fits the slot (1.0%); inferred; goes with the class name of the owner
 file:TileTriggerTransition.h	file	TileTriggerTransition.h	include/Gruntz/TileTriggerTransition.h	7	ours				8cae331760de	keep	holds CTileTriggerTransition
 class:CTileTriggerTransition	class	CTileTriggerTransition	include/Gruntz/TileTriggerTransition.h	14	rtti	RTTI class CTileTriggerTransition		fits	564dc7244552	auto:rtti	
+global:CTileTriggerTransition::m_stateMap	global	CTileTriggerTransition::m_stateMap	include/Gruntz/TileTriggerTransition.h	1	ours				e9522484eb5f	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CTileTriggerTransition>::s_table)
 method:CTileTriggerTransition::Archive	method	CTileTriggerTransition::Archive	include/Gruntz/TileTriggerTransition.h	0	ours			fits	674e3141bd44	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CTileTriggerTransition::BuildStateMap	method	CTileTriggerTransition::BuildStateMap	include/Gruntz/TileTriggerTransition.h	1	ours			fits	674e3141bd44	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CTileTriggerTransition::GetUserClassType	method	CTileTriggerTransition::GetUserClassType	include/Gruntz/TileTriggerTransition.h	0	ours			fits	674e3141bd44	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -8744,6 +8761,7 @@ file:TimeBomb.h	file	TimeBomb.h	include/Gruntz/TimeBomb.h	4	ours				e960f885402f
 class:CTimeBomb	class	CTimeBomb	include/Gruntz/TimeBomb.h	11	rtti	RTTI class CTimeBomb		fits	3c8ddc31c890	auto:rtti	
 field:CTimeBomb::m_fastPhase	field	CTimeBomb::m_fastPhase	include/Gruntz/TimeBomb.h	8	ours				05c4c9923306	keep	GAME_TIMEBOMBFAST runs, the next expiry explodes
 field:CTimeBomb::m_phaseTimer	field	CTimeBomb::m_phaseTimer	include/Gruntz/TimeBomb.h	5	ours				05c4c9923306	keep	time left in the slow or fast phase
+global:CTimeBomb::m_stateMap	global	CTimeBomb::m_stateMap	include/Gruntz/TimeBomb.h	1	ours				cca214540c48	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CTimeBomb>::s_table)
 method:CTimeBomb::Archive	method	CTimeBomb::Archive	include/Gruntz/TimeBomb.h	0	ours			fits	1793e27b09a5	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CTimeBomb::BuildStateMap	method	CTimeBomb::BuildStateMap	include/Gruntz/TimeBomb.h	1	ours			fits	1793e27b09a5	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CTimeBomb::GetUserClassType	method	CTimeBomb::GetUserClassType	include/Gruntz/TimeBomb.h	0	ours			fits	1793e27b09a5	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -8802,6 +8820,7 @@ enumerator:RockTileId::ROCKTILE_A_BROKEN	enumerator	RockTileId::ROCKTILE_A_BROKE
 enumerator:RockTileId::ROCKTILE_B_BROKEN	enumerator	RockTileId::ROCKTILE_B_BROKEN	include/Gruntz/ToggleTileId.h	1	ours				6c20b1e47e2a	pending	
 file:ToobSpikez.h	file	ToobSpikez.h	include/Gruntz/ToobSpikez.h	4	ours				bf887756d5c3	keep	named for its class, which RTTI proves
 class:CToobSpikez	class	CToobSpikez	include/Gruntz/ToobSpikez.h	10	rtti	RTTI class CToobSpikez		fits	c55756401104	auto:rtti	
+global:CToobSpikez::m_stateMap	global	CToobSpikez::m_stateMap	include/Gruntz/ToobSpikez.h	1	ours				eee8f5fec5b9	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CToobSpikez>::s_table)
 method:CToobSpikez::Archive	method	CToobSpikez::Archive	include/Gruntz/ToobSpikez.h	0	ours			fits	988d2c9ec31b	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CToobSpikez::BuildStateMap	method	CToobSpikez::BuildStateMap	include/Gruntz/ToobSpikez.h	1	ours			fits	988d2c9ec31b	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CToobSpikez::GetUserClassType	method	CToobSpikez::GetUserClassType	include/Gruntz/ToobSpikez.h	0	ours			fits	988d2c9ec31b	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -8810,6 +8829,7 @@ method:CToobSpikez::ProcessState	method	CToobSpikez::ProcessState	include/Gruntz
 file:ToyPeek.h	file	ToyPeek.h	include/Gruntz/ToyPeek.h	4	ours				11e9a32d33b9	keep	named for CToyPeek (RTTI)
 class:CToyPeek	class	CToyPeek	include/Gruntz/ToyPeek.h	11	rtti	RTTI class CToyPeek		fits	ac43f9b31b2d	auto:rtti	
 field:CToyPeek::m_countdownTiming	field	CToyPeek::m_countdownTiming	include/Gruntz/ToyPeek.h	3	ours				bd8c25b5ab22	keep	the 5000 ms a peek stays
+global:CToyPeek::m_stateMap	global	CToyPeek::m_stateMap	include/Gruntz/ToyPeek.h	1	ours				1f22c14ea35a	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CToyPeek>::s_table)
 method:CToyPeek::Archive	method	CToyPeek::Archive	include/Gruntz/ToyPeek.h	0	ours			fits	90d7992a156c	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CToyPeek::BuildStateMap	method	CToyPeek::BuildStateMap	include/Gruntz/ToyPeek.h	1	ours			fits	90d7992a156c	proven	jump table: 16 of 16; a static member, not a free function (was RegisterIconState)
 method:CToyPeek::GetUserClassType	method	CToyPeek::GetUserClassType	include/Gruntz/ToyPeek.h	0	ours			fits	90d7992a156c	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -8889,6 +8909,7 @@ field:CWapX::m_gameObject	field	CWapX::m_gameObject	include/Gruntz/UserLogic.h	3
 field:CWapX::m_ownerLogicRecord	field	CWapX::m_ownerLogicRecord	include/Gruntz/UserLogic.h	17	ours				c17dd26e94db	pending	
 field:CWapX::m_previousAnimation	field	CWapX::m_previousAnimation	include/Gruntz/UserLogic.h	13	ours				c17dd26e94db	pending	
 field:CWapX::m_wwdObject	field	CWapX::m_wwdObject	include/Gruntz/UserLogic.h	329	ours				c17dd26e94db	pending	
+global:CTileTrigger::m_stateMap	global	CTileTrigger::m_stateMap	include/Gruntz/UserLogic.h	1	ours				cb51ab2c0411	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CTileTrigger>::s_table)
 global:g_logicTypesRegistered	global	g_logicTypesRegistered	include/Gruntz/UserLogic.h	6	ours				cb51ab2c0411	pending	
 macro:ADVANCE_CURRENT_ANIMATION_CURSOR	macro	ADVANCE_CURRENT_ANIMATION_CURSOR	include/Gruntz/UserLogic.h	5	ours				87824320a920	pending	
 macro:APPLY_FIRST_ANIMATION_FRAME_SPRITE	macro	APPLY_FIRST_ANIMATION_FRAME_SPRITE	include/Gruntz/UserLogic.h	3	ours				87824320a920	pending	
@@ -8950,7 +8971,7 @@ method:CWapX::Show	method	CWapX::Show	include/Gruntz/UserLogic.h	4	ours			not ju
 method:CWapX::SwitchAnimation	method	CWapX::SwitchAnimation	include/Gruntz/UserLogic.h	43	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CWapX::SwitchAnimationAndMaybeAdvance	method	CWapX::SwitchAnimationAndMaybeAdvance	include/Gruntz/UserLogic.h	15	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CWapX::SwitchAnimationByName	method	CWapX::SwitchAnimationByName	include/Gruntz/UserLogic.h	54	ours			not judged: no retail address	8cd747b7efcb	pending	
-typedef:CActHandler	typedef	CActHandler	include/Gruntz/UserLogic.h	78	ours				9a86839d711d	pending	
+typedef:CActHandler	typedef	CActHandler	include/Gruntz/UserLogic.h	79	ours				9a86839d711d	pending	
 typedef:CUserLogic::ActCallback	typedef	CUserLogic::ActCallback	include/Gruntz/UserLogic.h	2	ours				9a86839d711d	pending	
 file:Utils.h	file	Utils.h	include/Gruntz/Utils.h	9	ours				aa61755c7eea	pending	
 function:BlockScreenSaver	function	BlockScreenSaver	include/Gruntz/Utils.h	8	ours			out	b038a17c856b	pending	
@@ -8983,16 +9004,16 @@ function:ReadMenuOptionsDialog	function	ReadMenuOptionsDialog	include/Gruntz/Vid
 function:SaveVideoCheckboxes	function	SaveVideoCheckboxes	include/Gruntz/VideoConfig.h	1	ours			out	029e659853e1	pending	
 function:SaveVideoResolutionConfig	function	SaveVideoResolutionConfig	include/Gruntz/VideoConfig.h	1	ours			out	029e659853e1	pending	
 function:ScrollDialog	function	ScrollDialog	include/Gruntz/VideoConfig.h	1	ours			out	029e659853e1	pending	
-global:g_savedEasyMode	global	g_savedEasyMode	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	pending	
-global:g_savedMidiVolume	global	g_savedMidiVolume	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	pending	
-global:g_savedMusicEnabled	global	g_savedMusicEnabled	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	pending	
-global:g_savedResolutionMode	global	g_savedResolutionMode	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	pending	
-global:g_savedScrollSpeed	global	g_savedScrollSpeed	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	pending	
-global:g_savedSoundEnabled	global	g_savedSoundEnabled	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	pending	
-global:g_savedSoundVolume	global	g_savedSoundVolume	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	pending	
-global:g_savedVoiceEnabled	global	g_savedVoiceEnabled	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	pending	
-global:g_savedVoiceVolume	global	g_savedVoiceVolume	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	pending	
 global:g_unusedMusicEnabledSnapshot	global	g_unusedMusicEnabledSnapshot	include/Gruntz/VideoConfig.h	1	ours				387578f36f4b	pending	
+global:s_bOrgEasy	global	s_bOrgEasy	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	proven	bss order: nine statics with the stem Org in order (was g_savedEasyMode)
+global:s_bOrgMusic	global	s_bOrgMusic	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	proven	bss order: nine statics with the stem Org in order (was g_savedMusicEnabled)
+global:s_bOrgSound	global	s_bOrgSound	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	proven	bss order: nine statics with the stem Org in order (was g_savedSoundEnabled)
+global:s_bOrgVoice	global	s_bOrgVoice	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	proven	bss order: nine statics with the stem Org in order (was g_savedVoiceEnabled)
+global:s_nOrgMusicVolume	global	s_nOrgMusicVolume	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	proven	bss order: nine statics with the stem Org in order (was g_savedMidiVolume)
+global:s_nOrgRes	global	s_nOrgRes	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	proven	bss order: nine statics with the stem Org in order (was g_savedResolutionMode)
+global:s_nOrgScrollSpeed	global	s_nOrgScrollSpeed	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	proven	bss order: nine statics with the stem Org in order (was g_savedScrollSpeed)
+global:s_nOrgSoundVolume	global	s_nOrgSoundVolume	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	proven	bss order: nine statics with the stem Org in order (was g_savedSoundVolume)
+global:s_nOrgVoiceVolume	global	s_nOrgVoiceVolume	include/Gruntz/VideoConfig.h	2	ours				387578f36f4b	proven	bss order: nine statics with the stem Org in order (was g_savedVoiceVolume)
 file:View.h	file	View.h	include/Gruntz/View.h	46	ours				3a60d97de991	pending	
 file:ViewportResizeMode.h	file	ViewportResizeMode.h	include/Gruntz/ViewportResizeMode.h	44	ours				eca7e32b4a86	pending	
 enum:ViewportResizeMode	enum	ViewportResizeMode	include/Gruntz/ViewportResizeMode.h	2	ours				efdcbe169653	pending	
@@ -9217,6 +9238,7 @@ method:CVoiceMgr::StopVoice	method	CVoiceMgr::StopVoice	include/Gruntz/VoiceMgr.
 method:CVoiceMgr::Term	method	CVoiceMgr::Term	include/Gruntz/VoiceMgr.h	1	ours			fits	47b56df189ce	proven	jump table: common to the managers (was Clear)
 file:VoiceTrigger.h	file	VoiceTrigger.h	include/Gruntz/VoiceTrigger.h	4	ours				fc8820f4356a	pending	
 class:CVoiceTrigger	class	CVoiceTrigger	include/Gruntz/VoiceTrigger.h	11	rtti	RTTI class CVoiceTrigger		fits	96693adf2f8a	auto:rtti	
+global:CVoiceTrigger::m_stateMap	global	CVoiceTrigger::m_stateMap	include/Gruntz/VoiceTrigger.h	1	ours				abe7d65bd46e	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CVoiceTrigger>::s_table)
 method:CVoiceTrigger::Archive	method	CVoiceTrigger::Archive	include/Gruntz/VoiceTrigger.h	0	ours			fits	72b9ae5a025f	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CVoiceTrigger::BuildStateMap	method	CVoiceTrigger::BuildStateMap	include/Gruntz/VoiceTrigger.h	1	ours			fits	72b9ae5a025f	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CVoiceTrigger::GetUserClassType	method	CVoiceTrigger::GetUserClassType	include/Gruntz/VoiceTrigger.h	0	ours			fits	72b9ae5a025f	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -9238,7 +9260,7 @@ field:CWarlord::m_deathVoice	field	CWarlord::m_deathVoice	include/Gruntz/Warlord
 field:CWarlord::m_idleAnims	field	CWarlord::m_idleAnims	include/Gruntz/Warlord.h	13	ours				e8270892511b	keep	IDLE1 to 4; IDLE1 is never picked
 field:CWarlord::m_notifyTimer	field	CWarlord::m_notifyTimer	include/Gruntz/Warlord.h	4	ours				e8270892511b	keep	interval of the attack message
 field:CWarlord::m_warlordName	field	CWarlord::m_warlordName	include/Gruntz/Warlord.h	24	ours				e8270892511b	keep	WARLORDZ_ key of the warlord
-global:CWarlord::m_stateMap	global	CWarlord::m_stateMap	include/Gruntz/Warlord.h	8	ours				590e1196a15a	pending	
+global:CWarlord::m_stateMap	global	CWarlord::m_stateMap	include/Gruntz/Warlord.h	8	ours				590e1196a15a	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CWarlord>::s_table)
 method:CWarlord::Archive	method	CWarlord::Archive	include/Gruntz/Warlord.h	0	ours			fits	ef6438924c07	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CWarlord::BattleCry	method	CWarlord::BattleCry	include/Gruntz/Warlord.h	1	ours			fits	ef6438924c07	pending	
 method:CWarlord::BuildStateMap	method	CWarlord::BuildStateMap	include/Gruntz/Warlord.h	1	ours			fits	ef6438924c07	proven	jump table: 16 of 16; a static member, not a free function (was RegisterWarlordActions)
@@ -9282,6 +9304,7 @@ enumerator:WarpStoneFragment::WARPSTONE_FRAGMENT_SECOND	enumerator	WarpStoneFrag
 enumerator:WarpStoneFragment::WARPSTONE_FRAGMENT_THIRD	enumerator	WarpStoneFragment::WARPSTONE_FRAGMENT_THIRD	include/Gruntz/WarpStoneFragment.h	3	ours				927c62ecd0d0	pending	
 file:WarpStonePad.h	file	WarpStonePad.h	include/Gruntz/WarpStonePad.h	4	ours				c1f71022d504	keep	holds CWarpStonePad
 class:CWarpStonePad	class	CWarpStonePad	include/Gruntz/WarpStonePad.h	9	rtti	RTTI class CWarpStonePad		fits	d246eb7da207	auto:rtti	
+global:CWarpStonePad::m_stateMap	global	CWarpStonePad::m_stateMap	include/Gruntz/WarpStonePad.h	1	ours				0d0586930613	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CWarpStonePad>::s_table)
 method:CWarpStonePad::Archive	method	CWarpStonePad::Archive	include/Gruntz/WarpStonePad.h	0	ours			fits	6a3172e5e33c	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CWarpStonePad::BuildStateMap	method	CWarpStonePad::BuildStateMap	include/Gruntz/WarpStonePad.h	1	ours			fits	6a3172e5e33c	proven	jump table: 32 of 32 logics (was RegisterActs)
 method:CWarpStonePad::GetUserClassType	method	CWarpStonePad::GetUserClassType	include/Gruntz/WarpStonePad.h	0	ours			fits	6a3172e5e33c	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -9302,7 +9325,7 @@ global:g_versionMinor	global	g_versionMinor	include/Gruntz/WinMain.h	3	ours				a
 file:Wnd.h	file	Wnd.h	include/Gruntz/Wnd.h	1	ours				15fd32a978fc	pending	
 file:Wormhole.h	file	Wormhole.h	include/Gruntz/Wormhole.h	5	ours				dee77af3c2e9	keep	named for what it declares
 class:CWormhole	class	CWormhole	include/Gruntz/Wormhole.h	10	rtti	RTTI class CWormhole		fits	100ebfaaff30	auto:rtti	
-global:CWormhole::m_stateMap	global	CWormhole::m_stateMap	include/Gruntz/Wormhole.h	3	ours				b8b2927bfec4	pending	
+global:CWormhole::m_stateMap	global	CWormhole::m_stateMap	include/Gruntz/Wormhole.h	3	ours				b8b2927bfec4	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CWormhole>::s_table)
 method:CWormhole::Archive	method	CWormhole::Archive	include/Gruntz/Wormhole.h	0	ours			fits	dcea31734b1a	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CWormhole::BuildStateMap	method	CWormhole::BuildStateMap	include/Gruntz/Wormhole.h	1	ours			fits	dcea31734b1a	proven	jump table: 16 of 16; a static member, not a free function (was RegisterWormholeLogic)
 method:CWormhole::GetUserClassType	method	CWormhole::GetUserClassType	include/Gruntz/Wormhole.h	0	ours			fits	dcea31734b1a	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -9537,7 +9560,7 @@ global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours				
 file:Ints.h	file	Ints.h	include/Ints.h	260	ours				147c9098506d	pending	
 typedef:b32	typedef	b32	include/Ints.h	2025	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	65	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	13090	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	13060	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	24	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	579	ours				384d2ce2574b	pending	
@@ -11475,7 +11498,7 @@ typedef:stvf_t	typedef	stvf_t	include/ZTools/PTree.h	3	ours				9e6dc51ec9ca	pend
 typedef:vf_t	typedef	vf_t	include/ZTools/PTree.h	0	ours				9e6dc51ec9ca	pending	
 file:PlacementNew.h	file	PlacementNew.h	include/ZTools/PlacementNew.h	165	ours				f3066c1e88af	pending	
 file:ZDArray.h	file	ZDArray.h	include/ZTools/ZDArray.h	165	ours				0be9600823d4	pending	
-class:zDArray	class	zDArray	include/ZTools/ZDArray.h	7	rtti	RTTI template zDArray		not judged: no destructor or default constructor has a jump	89f6301121cf	auto:rtti	
+class:zDArray	class	zDArray	include/ZTools/ZDArray.h	8	rtti	RTTI template zDArray		not judged: no destructor or default constructor has a jump	89f6301121cf	auto:rtti	
 method:zDArray::extend	method	zDArray::extend	include/ZTools/ZDArray.h	0	ours			not judged: no retail address	f56cb29bd9ce	pending	
 file:ZVec.h	file	ZVec.h	include/ZTools/ZVec.h	168	ours				e224902c6bc1	pending	
 class:_zdvec	class	_zdvec	include/ZTools/ZVec.h	4	rtti	RTTI class _zdvec		not judged: no destructor or default constructor has a jump	18d938a61df5	auto:rtti	
@@ -11628,7 +11651,6 @@ file:ActionArea.cpp	file	ActionArea.cpp	src/Gruntz/ActionArea.cpp	1	ours				784d
 enumerator:ACTION_AREA_LIGHT_MIN@ActionArea.cpp	enumerator	ACTION_AREA_LIGHT_MIN	src/Gruntz/ActionArea.cpp	2	ours				1d2f532b8450	keep	new key; darkest light level of the pulse
 enumerator:ACTION_AREA_LIGHT_RANGE@ActionArea.cpp	enumerator	ACTION_AREA_LIGHT_RANGE	src/Gruntz/ActionArea.cpp	2	ours				1d2f532b8450	keep	new key; the pulse adds up to this
 enumerator:ACTION_AREA_PULSE_MS@ActionArea.cpp	enumerator	ACTION_AREA_PULSE_MS	src/Gruntz/ActionArea.cpp	3	ours				1d2f532b8450	keep	new key; period and divisor of the pulse
-global:CActRegPool::s_table@ActionArea.cpp	global	CActRegPool::s_table	src/Gruntz/ActionArea.cpp	1	ours				96db6c5d3f89	keep	member of the act-pool template, named in ActReg.h (other lane)
 file:ActionOptions.cpp	file	ActionOptions.cpp	src/Gruntz/ActionOptions.cpp	1	ours				9d1e60dbbf90	keep	inferred: named after its class, which the jump table names (was ActionOptionsMenuBar.cpp)
 file:AdvancedOptions.cpp	file	AdvancedOptions.cpp	src/Gruntz/AdvancedOptions.cpp	1	ours				aebecbe2fb66	pending	
 enum:AdvancedOptionsDlgId@AdvancedOptions.cpp	enum	AdvancedOptionsDlgId	src/Gruntz/AdvancedOptions.cpp	0	ours				50310c4ebf25	pending	
@@ -11720,7 +11742,6 @@ global:s_msToSeconds@CreditsState.cpp	global	s_msToSeconds	src/Gruntz/CreditsSta
 global:s_screenHeight@CreditsState.cpp	global	s_screenHeight	src/Gruntz/CreditsState.cpp	3	ours				e57d7d844d3a	keep	480.0
 global:s_scrollPixelsPerMs@CreditsState.cpp	global	s_scrollPixelsPerMs	src/Gruntz/CreditsState.cpp	2	ours				e57d7d844d3a	keep	0.025
 file:CursorSnapSprite.cpp	file	CursorSnapSprite.cpp	src/Gruntz/CursorSnapSprite.cpp	1	ours				6c77f1a06815	keep	named for its one class (RTTI)
-global:CActRegPool::s_table@CursorSnapSprite.cpp	global	CActRegPool::s_table	src/Gruntz/CursorSnapSprite.cpp	1	ours				a98bce3b0742	keep	member of the act-pool template, named in ActReg.h (other lane)
 file:CustomLevelDlg.cpp	file	CustomLevelDlg.cpp	src/Gruntz/CustomLevelDlg.cpp	1	ours				96d8822f4814	rename:BattlezDlgCustom.cpp	holds CBattlezDlgCustom (RTTI) and nothing else; the custom-level dialog of the quests is CustomWorldDialog.cpp; see proposals
 file:CustomWorldDialog.cpp	file	CustomWorldDialog.cpp	src/Gruntz/CustomWorldDialog.cpp	1	ours				2c4869beb0db	keep	the CUSTOM_WORLD dialog
 function:BuildCustomWwdPath@CustomWorldDialog.cpp	function	BuildCustomWwdPath	src/Gruntz/CustomWorldDialog.cpp	0	ours			out	8563a400bf2d	keep	completes a level name to <cwd>\CUSTOM\<name>.WWD
@@ -11755,9 +11776,7 @@ global:g_directionCounterclockwiseTable@DirCellMethods.cpp	global	g_directionCou
 global:g_dwRectsLength@DirCellMethods.cpp	global	g_dwRectsLength	src/Gruntz/DirCellMethods.cpp	4	ours				74b241c38855	keep	inferred, see its globals row
 global:g_dwRectsText@DirCellMethods.cpp	global	g_dwRectsText	src/Gruntz/DirCellMethods.cpp	8	ours				74b241c38855	keep	inferred, see its globals row
 file:DroppedObject.cpp	file	DroppedObject.cpp	src/Gruntz/DroppedObject.cpp	1	ours				44363400fbc0	keep	holds CObjectDropper, CDroppedObject and CDroppedObjectShadow; one retail object
-global:CActRegPool::s_table@DroppedObject.cpp	global	CActRegPool::s_table	src/Gruntz/DroppedObject.cpp	4	ours				a4afd5b5ddb8	keep	member of the act-pool template, named in ActReg.h (other lane)
 file:EffectLogic.cpp	file	EffectLogic.cpp	src/Gruntz/EffectLogic.cpp	1	ours				8eff565dd0aa	keep	the unit of Particlez and Explosion; its original file name is not in the executable
-global:CActRegPool::s_table@EffectLogic.cpp	global	CActRegPool::s_table	src/Gruntz/EffectLogic.cpp	2	ours				48fb58b96369	todo	CActRegPool::s_table is our template; its name leaves some of the unit tables out of the .bss order, see the proposals
 file:EngStrRenderText.cpp	file	EngStrRenderText.cpp	src/Gruntz/EngStrRenderText.cpp	1	ours				72c84a33fa55	pending	
 file:FileStream.cpp	file	FileStream.cpp	src/Gruntz/FileStream.cpp	1	ours				c719667f0979	todo	tail of Multi.cpp: CMulti's debug log; see proposals
 function:FileLogNoOp@FileStream.cpp	function	FileLogNoOp	src/Gruntz/FileStream.cpp	0	ours			out	111260da2f14	todo	an empty external function behind the log functions; no caller proves a name
@@ -11809,7 +11828,6 @@ function:FindRegisteredObject@GruntBehavior.cpp	function	FindRegisteredObject	sr
 function:OppositeGridIndex@GruntBehavior.cpp	function	OppositeGridIndex	src/Gruntz/GruntBehavior.cpp	2	ours			not judged: no retail address	79b9d9d3d474	keep	flips one grid coordinate of a facing; moved from GruntCombatDirection.h to its only user
 function:PercentOfInterval@GruntBehavior.cpp	function	PercentOfInterval	src/Gruntz/GruntBehavior.cpp	2	ours			not judged: no retail address	79b9d9d3d474	keep	says what it returns or does
 function:RemainingPercent@GruntBehavior.cpp	function	RemainingPercent	src/Gruntz/GruntBehavior.cpp	1	ours			not judged: no retail address	79b9d9d3d474	keep	says what it returns or does
-global:CActRegPool::s_table@GruntBehavior.cpp	global	CActRegPool::s_table	src/Gruntz/GruntBehavior.cpp	1	ours				37996026b3ad	keep	act table of the pool
 macro:COMPLETE_ENTRANCE_COMMIT@GruntBehavior.cpp	macro	COMPLETE_ENTRANCE_COMMIT	src/Gruntz/GruntBehavior.cpp	1	ours				27888f4d63de	keep	says what it expands to
 macro:FINISH_ENTRANCE_DROP@GruntBehavior.cpp	macro	FINISH_ENTRANCE_DROP	src/Gruntz/GruntBehavior.cpp	1	ours				27888f4d63de	keep	says what it expands to
 macro:RESOLVE_ENTRANCE_OCCUPANT@GruntBehavior.cpp	macro	RESOLVE_ENTRANCE_OCCUPANT	src/Gruntz/GruntBehavior.cpp	1	ours				27888f4d63de	keep	says what it expands to
@@ -11826,7 +11844,6 @@ file:GruntIndicatorLogic.cpp	file	GruntIndicatorLogic.cpp	src/Gruntz/GruntIndica
 enumerator:METER_FRAME_EMPTY@GruntIndicatorLogic.cpp	enumerator	METER_FRAME_EMPTY	src/Gruntz/GruntIndicatorLogic.cpp	1	ours				3be240e861ab	keep	ours; last frame of a meter image set, shown at 0 percent
 enumerator:METER_FRAME_FULL@GruntIndicatorLogic.cpp	enumerator	METER_FRAME_FULL	src/Gruntz/GruntIndicatorLogic.cpp	4	ours				3be240e861ab	keep	ours; first frame of a meter image set, shown at 100 percent
 function:MeterFrame@GruntIndicatorLogic.cpp	function	MeterFrame	src/Gruntz/GruntIndicatorLogic.cpp	2	ours			not judged: no retail address	a1fc3a150b77	keep	ours; the percent-to-frame expression that stood in two functions; both stay exact
-global:CActRegPool::s_table@GruntIndicatorLogic.cpp	global	CActRegPool::s_table	src/Gruntz/GruntIndicatorLogic.cpp	4	ours				eab1d0bbb9cc	keep	ours; the act table of one class; the name belongs to ActReg.h
 file:GruntMgr.cpp	file	GruntMgr.cpp	src/Gruntz/GruntMgr.cpp	1	ours				f80174e4cc53	keep	inferred: named after its class, which the jump table names (was TriggerMgr.cpp)
 file:GruntMgrGrid.cpp	file	GruntMgrGrid.cpp	src/Gruntz/GruntMgrGrid.cpp	1	ours				c708b3154ffa	keep	inferred: named after its class, which the jump table names (was TriggerMgrGrid.cpp)
 macro:CANCEL_UNIT_TOOL_EFFECTS@GruntMgrGrid.cpp	macro	CANCEL_UNIT_TOOL_EFFECTS	src/Gruntz/GruntMgrGrid.cpp	3	ours				ebaf5f62e9fa	keep	names what it expands to
@@ -11845,7 +11862,6 @@ function:ClearAssignedEnemy@GruntStateStep.cpp	function	ClearAssignedEnemy	src/G
 function:SetAssignedEnemy@GruntStateStep.cpp	function	SetAssignedEnemy	src/Gruntz/GruntStateStep.cpp	1	ours			not judged: no retail address	682ae6f66d6f	keep	ours; fits its caller
 file:GruntTileScan.cpp	file	GruntTileScan.cpp	src/Gruntz/GruntTileScan.cpp	1	ours				d6169a22d748	rename:BattlezBrickStep.cpp	the Battlez handler objects 20-28 link in the order Attack, Brick, Defender, (queued spawn), Goo, (reserve), Spy, Switch: holds the BZTASK_CARRY_BRICK handler
 file:GruntVoice.cpp	file	GruntVoice.cpp	src/Gruntz/GruntVoice.cpp	1	ours				708ef9b0291f	pending	
-global:CActRegPool::s_table@GruntVoice.cpp	global	CActRegPool::s_table	src/Gruntz/GruntVoice.cpp	3	ours				dc29ef34a83f	pending	
 file:GruntWanderStep.cpp	file	GruntWanderStep.cpp	src/Gruntz/GruntWanderStep.cpp	1	ours				b98b22457c18	rename:GruntHitAndRunnerStep.cpp	retail links the AI step objects in the order of their AI types' names (SBI_WarlordHead < 16 objects < SplashState); confirmed from the code: holds only StepHitAndRunnerBehavior
 file:GruntzApp.cpp	file	GruntzApp.cpp	src/Gruntz/GruntzApp.cpp	1	ours				48a2214a4f4c	keep	the class it defines
 enum:GruntzAppResId@GruntzApp.cpp	enum	GruntzAppResId	src/Gruntz/GruntzApp.cpp	0	ours				423636054a84	keep	control ids of the file's dialogs
@@ -11866,13 +11882,11 @@ file:GruntzStatusBar.cpp	file	GruntzStatusBar.cpp	src/Gruntz/GruntzStatusBar.cpp
 file:GruntzWnd.cpp	file	GruntzWnd.cpp	src/Gruntz/GruntzWnd.cpp	1	ours				166c596111c0	keep	the class it defines
 file:HazardLogic.cpp	file	HazardLogic.cpp	src/Gruntz/HazardLogic.cpp	1	ours				8406bbee2e4a	keep	the unit of the six level hazards of one retail object; its original file name is not in the executable
 function:IsObjectAt@HazardLogic.cpp	function	IsObjectAt	src/Gruntz/HazardLogic.cpp	2	ours			not judged: no retail address	431facd628ba	pending	
-global:CActRegPool::s_table@HazardLogic.cpp	global	CActRegPool::s_table	src/Gruntz/HazardLogic.cpp	6	ours				e900e37cb496	todo	CActRegPool::s_table is our template; its name leaves some of the unit tables out of the .bss order, see the proposals
 file:HelpState.cpp	file	HelpState.cpp	src/Gruntz/HelpState.cpp	1	ours				adcf010ab54e	keep	holds CHelpState; the other states' inline members moved to their headers
 file:InGameIcon.cpp	file	InGameIcon.cpp	src/Gruntz/InGameIcon.cpp	1	ours				063b02868dfd	keep	holds CInGameIcon, CInGameText and CToyPeek; one retail object
 enumerator:TOY_PEEK_DURATION_MS@InGameIcon.cpp	enumerator	TOY_PEEK_DURATION_MS	src/Gruntz/InGameIcon.cpp	1	ours				e8b68fe791ad	keep	new key; how long a peek stays
 enumerator:TOY_PEEK_RISE_PX@InGameIcon.cpp	enumerator	TOY_PEEK_RISE_PX	src/Gruntz/InGameIcon.cpp	2	ours				e8b68fe791ad	keep	new key; the peek stands this far above its toy box, Update adds it back
 function:GivePickup@InGameIcon.cpp	function	GivePickup	src/Gruntz/InGameIcon.cpp	1	ours			not judged: no retail address	6157b543d46d	keep	new key; proposal: inline member of CGruntMgr, four sites in three units
-global:CActRegPool::s_table@InGameIcon.cpp	global	CActRegPool::s_table	src/Gruntz/InGameIcon.cpp	4	ours				0e7240ba41d3	keep	member of the act-pool template, named in ActReg.h (other lane)
 file:InitLevel.cpp	file	InitLevel.cpp	src/Gruntz/InitLevel.cpp	1	ours				f2ad7c4331f8	keep	inferred: named after its class, which the jump table names (was AreaMgr.cpp)
 file:InputDeviceConfig.cpp	file	InputDeviceConfig.cpp	src/Gruntz/InputDeviceConfig.cpp	1	ours				5a0e27bd279b	pending	
 function:PopulateInputDeviceCombo@InputDeviceConfig.cpp	function	PopulateInputDeviceCombo	src/Gruntz/InputDeviceConfig.cpp	0	ours			out	346029d43fc8	pending	
@@ -11884,7 +11898,6 @@ function:BeginLog@LevelRezPath.cpp	function	BeginLog	src/Gruntz/LevelRezPath.cpp
 function:EndLog@LevelRezPath.cpp	function	EndLog	src/Gruntz/LevelRezPath.cpp	0	ours			fits	ff5062c20511	proven	jump table: fits with BeginLog (was CloseDebugLog)
 global:g_logFile@LevelRezPath.cpp	global	g_logFile	src/Gruntz/LevelRezPath.cpp	4	ours				74cdcf02dc40	pending	
 file:LightFx.cpp	file	LightFx.cpp	src/Gruntz/LightFx.cpp	1	ours				4bb46ba2e030	pending	
-global:CActRegPool::s_table@LightFx.cpp	global	CActRegPool::s_table	src/Gruntz/LightFx.cpp	1	ours				8018b16cd7f2	pending	
 file:LightMgr.cpp	file	LightMgr.cpp	src/Gruntz/LightMgr.cpp	1	ours				8c3a8ab1d3d2	keep	inferred: named after its class, which the jump table names (was LightFxMgr.cpp)
 file:LoadGameMenu.cpp	file	LoadGameMenu.cpp	src/Gruntz/LoadGameMenu.cpp	1	ours				4a5a752568c6	rename:LoadGameDialog.cpp	holds the GAME_LOAD dialog procedure and its helpers, the twin of SaveGameDialogs.cpp; no menu in it
 global:s_loadDlgSaveGame@LoadGameMenu.cpp	global	s_loadDlgSaveGame	src/Gruntz/LoadGameMenu.cpp	3	ours				4db72751323f	pending	
@@ -11973,7 +11986,6 @@ function:ReadScrollSpeedRange@Play.cpp	function	ReadScrollSpeedRange	src/Gruntz/
 global:g_customLevelText@Play.cpp	global	g_customLevelText	src/Gruntz/Play.cpp	2	ours				5e67943527f8	pending	
 file:PlayAssetLoad.cpp	file	PlayAssetLoad.cpp	src/Gruntz/PlayAssetLoad.cpp	1	ours				f985ee9f12cd	pending	
 file:Projectile.cpp	file	Projectile.cpp	src/Gruntz/Projectile.cpp	1	ours				804e43c147bd	keep	holds CProjectile, CBoomerang and CTimeBomb; one retail object
-global:CActRegPool::s_table@Projectile.cpp	global	CActRegPool::s_table	src/Gruntz/Projectile.cpp	2	ours				b3a6c7693883	keep	member of the act-pool template, named in ActReg.h (other lane)
 file:RectTileImageSet.cpp	file	RectTileImageSet.cpp	src/Gruntz/RectTileImageSet.cpp	1	ours				afd6ad381b27	pending	
 file:SBI_GruntMachine.cpp	file	SBI_GruntMachine.cpp	src/Gruntz/SBI_GruntMachine.cpp	1	ours				0094b9456a88	keep	named for its one class (RTTI)
 file:SBI_Image.cpp	file	SBI_Image.cpp	src/Gruntz/SBI_Image.cpp	1	ours				321db8bd1aa9	keep	named for its one class (RTTI)
@@ -12032,13 +12044,11 @@ typedef:StartUpStringId@StartUpPrompt.cpp	typedef	StartUpStringId	src/Gruntz/Sta
 file:StateDispatch.cpp	file	StateDispatch.cpp	src/Gruntz/StateDispatch.cpp	1	ours				d895ec9cfc6c	rename:LevelTime.cpp	the object holds only CLevelTime (constructor and logic dispatch); header LevelTime.h
 file:StateReleaseResources.cpp	file	StateReleaseResources.cpp	src/Gruntz/StateReleaseResources.cpp	1	ours				2cfc27516e8b	rename:State.cpp	one function of CState between GameAssetNamespaces.cpp and Attract.cpp; the three are one object, see proposals
 file:StaticHazard.cpp	file	StaticHazard.cpp	src/Gruntz/StaticHazard.cpp	1	ours				3552047b0604	keep	one class per retail object, named for the registered logic
-global:CActRegPool::s_table@StaticHazard.cpp	global	CActRegPool::s_table	src/Gruntz/StaticHazard.cpp	2	ours				5fa9d42f228e	todo	CActRegPool::s_table is our template; its name leaves some of the unit tables out of the .bss order, see the proposals
 macro:SWITCH_HAZARD_ANIMATION@StaticHazard.cpp	macro	SWITCH_HAZARD_ANIMATION	src/Gruntz/StaticHazard.cpp	6	ours				c664ff8cd21e	pending	
 macro:UPDATE_HAZARD_TILE_FLAGS@StaticHazard.cpp	macro	UPDATE_HAZARD_TILE_FLAGS	src/Gruntz/StaticHazard.cpp	4	ours				c664ff8cd21e	pending	
 file:StatsMgr.cpp	file	StatsMgr.cpp	src/Gruntz/StatsMgr.cpp	1	ours				31cb974a8579	keep	inferred: named after its class, which the jump table names (was GameStats.cpp)
 file:StatusBarItem.cpp	file	StatusBarItem.cpp	src/Gruntz/StatusBarItem.cpp	1	ours				1fcfb2558aeb	keep	named for its one class (RTTI)
 file:StatusBarSpriteActs.cpp	file	StatusBarSpriteActs.cpp	src/Gruntz/StatusBarSpriteActs.cpp	1	ours				88be0fe35662	keep	the logic of CStatusBarSprite (RTTI) and its act table; one retail object
-global:CActRegPool::s_table@StatusBarSpriteActs.cpp	global	CActRegPool::s_table	src/Gruntz/StatusBarSpriteActs.cpp	1	ours				d5e6274812ea	keep	member of the act-pool template, named in ActReg.h (other lane)
 file:StdAfx.cpp	file	StdAfx.cpp	src/Gruntz/StdAfx.cpp	1	ours				74d6562af3bd	pending	
 file:StreamRecordLoaders.cpp	file	StreamRecordLoaders.cpp	src/Gruntz/StreamRecordLoaders.cpp	1	ours				30196b24993e	pending	
 file:TerrainTileLoader.cpp	file	TerrainTileLoader.cpp	src/Gruntz/TerrainTileLoader.cpp	1	ours				f3614c6e6350	pending	
@@ -12046,11 +12056,9 @@ function:LookupSpyObject@TerrainTileLoader.cpp	function	LookupSpyObject	src/Grun
 function:RevealSpyTile@TerrainTileLoader.cpp	function	RevealSpyTile	src/Gruntz/TerrainTileLoader.cpp	4	ours			not judged: no retail address	584b47b7dbee	pending	
 function:ShowSpyToy@TerrainTileLoader.cpp	function	ShowSpyToy	src/Gruntz/TerrainTileLoader.cpp	4	ours			not judged: no retail address	584b47b7dbee	pending	
 file:TileLogicPump.cpp	file	TileLogicPump.cpp	src/Gruntz/TileLogicPump.cpp	1	ours				d822b5d81e54	rename:TileTrigger.cpp	the unit holds CTileTrigger, CTileTriggerSwitch, CCheckpointTrigger and the objects beside them, no pump; see proposals
-global:CActRegPool::s_table@TileLogicPump.cpp	global	CActRegPool::s_table	src/Gruntz/TileLogicPump.cpp	7	ours				ed29e66577da	todo	ours; the table of a class's states (BuildStateMap fills it); the name belongs to ActReg.h
 file:TileScan.cpp	file	TileScan.cpp	src/Gruntz/TileScan.cpp	1	ours				c85dc5b209f2	rename:BattlezSwitchStep.cpp	the Battlez handler objects 20-28 link in the order Attack, Brick, Defender, (queued spawn), Goo, (reserve), Spy, Switch: holds the BZTASK_SEEK_SWITCH handler
 file:TileTriggerSwitchLogic.cpp	file	TileTriggerSwitchLogic.cpp	src/Gruntz/TileTriggerSwitchLogic.cpp	1	ours				d2e38b4f55ef	keep	holds the switch logics first, then the trigger and brick logics
 file:ToobSpikez.cpp	file	ToobSpikez.cpp	src/Gruntz/ToobSpikez.cpp	1	ours				77cf24e0a199	keep	one class per retail object, named for the registered logic
-global:CActRegPool::s_table@ToobSpikez.cpp	global	CActRegPool::s_table	src/Gruntz/ToobSpikez.cpp	1	ours				0e4f53277a9a	todo	CActRegPool::s_table is our template; its name leaves some of the unit tables out of the .bss order, see the proposals
 file:TriggerMgr.cpp	file	TriggerMgr.cpp	src/Gruntz/TriggerMgr.cpp	1	ours				3a2f02e6f095	keep	inferred: named after its class, which the jump table names (was TileTriggerContainer.cpp)
 function:DrawCenteredPageText@TriggerMgr.cpp	function	DrawCenteredPageText	src/Gruntz/TriggerMgr.cpp	0	ours			out	20225f37b7f6	pending	
 macro:DESERIALIZE_TRIGGER_LOGIC@TriggerMgr.cpp	macro	DESERIALIZE_TRIGGER_LOGIC	src/Gruntz/TriggerMgr.cpp	13	ours				7989ca7f0143	pending	

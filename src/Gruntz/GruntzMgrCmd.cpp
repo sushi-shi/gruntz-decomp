@@ -117,14 +117,14 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                     case CHEAT_BRICK_TEXT_DISPLAY:
                         g_debugDisplayFlags ^= DEBUG_DISPLAY_TIMING;
                         g_debugDisplayFlags &= ~DEBUG_DISPLAY_TIMING_ALTERNATE;
-                        g_profileTextLine1.Empty();
-                        g_profileTextLine2.Empty();
+                        g_sDebug1.Empty();
+                        g_sDebug2.Empty();
                         PLAY_CUE("GAME_MINORCHEAT");
                         break;
                     case CHEAT_BRICK_TEXT_ALT_DISPLAY:
                         g_debugDisplayFlags ^= DEBUG_DISPLAY_TIMING_ALTERNATE;
                         g_debugDisplayFlags &= ~DEBUG_DISPLAY_TIMING;
-                        g_profileTextLine1.Empty();
+                        g_sDebug1.Empty();
                         PLAY_CUE("GAME_MINORCHEAT");
                         break;
                     case CHEAT_ELAPSED_TIME_DISPLAY:

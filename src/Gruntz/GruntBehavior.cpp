@@ -115,36 +115,36 @@
 #include <stdlib.h>
 #include <string.h>
 
-RVA_DYNINIT(0x0005b820, 0x5, s_gruntDirNorth)
-RVA_DYNINIT(0x0005b840, 0x1a, s_gruntDirNorth)
-RVA_DYNINIT(0x0005b870, 0x5, s_gruntDirNorthEast)
-RVA_DYNINIT(0x0005b890, 0x1a, s_gruntDirNorthEast)
-RVA_DYNINIT(0x0005b8c0, 0x5, s_gruntDirEast)
-RVA_DYNINIT(0x0005b8e0, 0x1f, s_gruntDirEast)
-RVA_DYNINIT(0x0005b910, 0x5, s_gruntDirSouthEast)
-RVA_DYNINIT(0x0005b930, 0x1a, s_gruntDirSouthEast)
-RVA_DYNINIT(0x0005b960, 0x5, s_gruntDirSouth)
-RVA_DYNINIT(0x0005b980, 0x1f, s_gruntDirSouth)
-RVA_DYNINIT(0x0005b9b0, 0x5, s_gruntDirSouthWest)
-RVA_DYNINIT(0x0005b9d0, 0x1f, s_gruntDirSouthWest)
-RVA_DYNINIT(0x0005ba00, 0x5, s_gruntDirWest)
-RVA_DYNINIT(0x0005ba20, 0x1f, s_gruntDirWest)
-RVA_DYNINIT(0x0005ba50, 0x5, s_gruntDirNorthWest)
-RVA_DYNINIT(0x0005ba70, 0x17, s_gruntDirNorthWest)
-RVA_DYNINIT(0x0005baa0, 0x5, s_gruntDirCenter)
-RVA_DYNINIT(0x0005bac0, 0x1a, s_gruntDirCenter)
+RVA_DYNINIT(0x0005b820, 0x5, N)
+RVA_DYNINIT(0x0005b840, 0x1a, N)
+RVA_DYNINIT(0x0005b870, 0x5, NE)
+RVA_DYNINIT(0x0005b890, 0x1a, NE)
+RVA_DYNINIT(0x0005b8c0, 0x5, E)
+RVA_DYNINIT(0x0005b8e0, 0x1f, E)
+RVA_DYNINIT(0x0005b910, 0x5, SE)
+RVA_DYNINIT(0x0005b930, 0x1a, SE)
+RVA_DYNINIT(0x0005b960, 0x5, S)
+RVA_DYNINIT(0x0005b980, 0x1f, S)
+RVA_DYNINIT(0x0005b9b0, 0x5, SW)
+RVA_DYNINIT(0x0005b9d0, 0x1f, SW)
+RVA_DYNINIT(0x0005ba00, 0x5, W)
+RVA_DYNINIT(0x0005ba20, 0x1f, W)
+RVA_DYNINIT(0x0005ba50, 0x5, NW)
+RVA_DYNINIT(0x0005ba70, 0x17, NW)
+RVA_DYNINIT(0x0005baa0, 0x5, None)
+RVA_DYNINIT(0x0005bac0, 0x1a, None)
 
 RVA(0x0005baf0, 0xf4)
 i32 Grunt(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGrunt)
 }
 
-RVA_DYNINIT(0x0005bc30, 0xa, CActRegPool<CGrunt>::s_table)
-RVA_DYNINIT(0x0005bc50, 0x15, CActRegPool<CGrunt>::s_table)
-RVA_DYNINIT(0x0005bc80, 0xe, CActRegPool<CGrunt>::s_table)
-RVA_DYNINIT(0x0005bca0, 0x1f, CActRegPool<CGrunt>::s_table)
-template<> DATA(0x00244af0)
-CActReg CActRegPool<CGrunt>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0005bc30, 0xa, CGrunt::m_stateMap)
+RVA_DYNINIT(0x0005bc50, 0x15, CGrunt::m_stateMap)
+RVA_DYNINIT(0x0005bc80, 0xe, CGrunt::m_stateMap)
+RVA_DYNINIT(0x0005bca0, 0x1f, CGrunt::m_stateMap)
+DATA(0x00244af0)
+CActReg CGrunt::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0005bcd0, 0x102)
 void CGrunt::ProcessState(u32 id) {
@@ -153,7 +153,7 @@ void CGrunt::ProcessState(u32 id) {
 
 RVA(0x0005be30, 0x9e5)
 void CGrunt::BuildStateMap() {
-    CActReg& registry = CActRegPool<CGrunt>::s_table;
+    CActReg& registry = CGrunt::m_stateMap;
     REGISTER_ACT(registry, "A", &CGrunt::Idle);
     REGISTER_ACT(registry, "B", &CGrunt::Exit);
     REGISTER_ACT(registry, "C", &CGrunt::Death);
@@ -180,36 +180,32 @@ void CGrunt::Create() {
     double diagonal = sqrt(2.0);
     double unit = 1.0 / diagonal;
 
-    VEC2_SET(DirectionData(s_gruntDirNorth)->m_motion.m_direction, 0.0, -1.0);
-    VEC2_SET(DirectionData(s_gruntDirNorth)->m_motion.m_step, 0.0, -0.5);
+    VEC2_SET(DirectionData(N)->m_motion.m_direction, 0.0, -1.0);
+    VEC2_SET(DirectionData(N)->m_motion.m_step, 0.0, -0.5);
 
-    VEC2_SET(DirectionData(s_gruntDirNorthEast)->m_motion.m_direction, unit, -1.0 / diagonal);
-    VEC2_SET(DirectionData(s_gruntDirNorthEast)->m_motion.m_step, 0.5, -0.5);
+    VEC2_SET(DirectionData(NE)->m_motion.m_direction, unit, -1.0 / diagonal);
+    VEC2_SET(DirectionData(NE)->m_motion.m_step, 0.5, -0.5);
 
-    VEC2_SET(DirectionData(s_gruntDirEast)->m_motion.m_direction, 1.0, 0.0);
-    VEC2_SET(DirectionData(s_gruntDirEast)->m_motion.m_step, 0.5, 0.0);
+    VEC2_SET(DirectionData(E)->m_motion.m_direction, 1.0, 0.0);
+    VEC2_SET(DirectionData(E)->m_motion.m_step, 0.5, 0.0);
 
-    VEC2_SET(DirectionData(s_gruntDirSouthEast)->m_motion.m_direction, unit, unit);
-    VEC2_SET(DirectionData(s_gruntDirSouthEast)->m_motion.m_step, 0.5, 0.5);
+    VEC2_SET(DirectionData(SE)->m_motion.m_direction, unit, unit);
+    VEC2_SET(DirectionData(SE)->m_motion.m_step, 0.5, 0.5);
 
-    VEC2_SET(DirectionData(s_gruntDirSouth)->m_motion.m_direction, 0.0, 1.0);
-    VEC2_SET(DirectionData(s_gruntDirSouth)->m_motion.m_step, 0.0, 0.5);
+    VEC2_SET(DirectionData(S)->m_motion.m_direction, 0.0, 1.0);
+    VEC2_SET(DirectionData(S)->m_motion.m_step, 0.0, 0.5);
 
-    VEC2_SET(DirectionData(s_gruntDirSouthWest)->m_motion.m_direction, -1.0 / diagonal, unit);
-    VEC2_SET(DirectionData(s_gruntDirSouthWest)->m_motion.m_step, -0.5, 0.5);
+    VEC2_SET(DirectionData(SW)->m_motion.m_direction, -1.0 / diagonal, unit);
+    VEC2_SET(DirectionData(SW)->m_motion.m_step, -0.5, 0.5);
 
-    VEC2_SET(DirectionData(s_gruntDirWest)->m_motion.m_direction, -1.0, 0.0);
-    VEC2_SET(DirectionData(s_gruntDirWest)->m_motion.m_step, -0.5, 0.0);
+    VEC2_SET(DirectionData(W)->m_motion.m_direction, -1.0, 0.0);
+    VEC2_SET(DirectionData(W)->m_motion.m_step, -0.5, 0.0);
 
-    VEC2_SET(
-        DirectionData(s_gruntDirNorthWest)->m_motion.m_direction,
-        -1.0 / diagonal,
-        -1.0 / diagonal
-    );
-    VEC2_SET(DirectionData(s_gruntDirNorthWest)->m_motion.m_step, -0.5, -0.5);
+    VEC2_SET(DirectionData(NW)->m_motion.m_direction, -1.0 / diagonal, -1.0 / diagonal);
+    VEC2_SET(DirectionData(NW)->m_motion.m_step, -0.5, -0.5);
 
-    VEC2_SET(DirectionData(s_gruntDirCenter)->m_motion.m_direction, 0.0, 0.0);
-    VEC2_SET(DirectionData(s_gruntDirCenter)->m_motion.m_step, 0.0, 0.0);
+    VEC2_SET(DirectionData(None)->m_motion.m_direction, 0.0, 0.0);
+    VEC2_SET(DirectionData(None)->m_motion.m_step, 0.0, 0.0);
 
     CSprite* sprite = m_object;
     i32 screenX = sprite->m_screenX;
@@ -1857,14 +1853,14 @@ void CGrunt::ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 pla
     if (m_wwdObject->GetAnimationCursor().GetAnimation() != AT(m_poseIdle, GRUNT_IDLE1)) {
         switch (m_facing.m_direction) {
             case DIR_NORTHEAST:
-                cell = s_gruntDirEast;
+                cell = E;
                 break;
             case DIR_SOUTHEAST:
             case DIR_SOUTHWEST:
-                cell = s_gruntDirSouth;
+                cell = S;
                 break;
             case DIR_NORTHWEST:
-                cell = s_gruntDirWest;
+                cell = W;
                 break;
             default:
                 break;

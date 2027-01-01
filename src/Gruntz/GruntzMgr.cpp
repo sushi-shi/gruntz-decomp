@@ -142,12 +142,12 @@ CString g_areaNames[8] = {
     "Gruntz in Space",
 };
 
-RVA_DYNINIT(0x00082a80, 0xa, g_gruntzWinApp)
-RVA_DYNINIT(0x00082aa0, 0x10, g_gruntzWinApp)
-RVA_DYNINIT(0x00082ac0, 0xe, g_gruntzWinApp)
-RVA_DYNINIT(0x00082ae0, 0xa, g_gruntzWinApp)
+RVA_DYNINIT(0x00082a80, 0xa, theApp)
+RVA_DYNINIT(0x00082aa0, 0x10, theApp)
+RVA_DYNINIT(0x00082ac0, 0xe, theApp)
+RVA_DYNINIT(0x00082ae0, 0xa, theApp)
 DATA(0x002451a8)
-CWinApp g_gruntzWinApp("Gruntz");
+CWinApp theApp("Gruntz");
 
 DATA(0x00245270)
 GruntDeathType g_areaPitDeath;
@@ -164,66 +164,66 @@ i32 g_screenShakeMinDelayMs;
 DATA(0x0024550c)
 i32 g_screenShakeMaxDelayMs;
 
-RVA_DYNINIT(0x00082b80, 0xa, g_profileTextLine1)
-RVA_DYNINIT(0x00082ba0, 0xa, g_profileTextLine1)
-RVA_DYNINIT(0x00082bc0, 0xe, g_profileTextLine1)
-RVA_DYNINIT(0x00082be0, 0xa, g_profileTextLine1)
+RVA_DYNINIT(0x00082b80, 0xa, g_sDebug1)
+RVA_DYNINIT(0x00082ba0, 0xa, g_sDebug1)
+RVA_DYNINIT(0x00082bc0, 0xe, g_sDebug1)
+RVA_DYNINIT(0x00082be0, 0xa, g_sDebug1)
 DATA(0x00245524)
-CString g_profileTextLine1;
+CString g_sDebug1;
 
-RVA_DYNINIT(0x00082c00, 0xa, g_profileTextLine2)
-RVA_DYNINIT(0x00082c20, 0xa, g_profileTextLine2)
-RVA_DYNINIT(0x00082c40, 0xe, g_profileTextLine2)
-RVA_DYNINIT(0x00082c60, 0xa, g_profileTextLine2)
+RVA_DYNINIT(0x00082c00, 0xa, g_sDebug2)
+RVA_DYNINIT(0x00082c20, 0xa, g_sDebug2)
+RVA_DYNINIT(0x00082c40, 0xe, g_sDebug2)
+RVA_DYNINIT(0x00082c60, 0xa, g_sDebug2)
 DATA(0x00245528)
-CString g_profileTextLine2;
+CString g_sDebug2;
 
-RVA_DYNINIT(0x00082c80, 0xa, g_profileTextLine3)
-RVA_DYNINIT(0x00082ca0, 0xa, g_profileTextLine3)
-RVA_DYNINIT(0x00082cc0, 0xe, g_profileTextLine3)
-RVA_DYNINIT(0x00082ce0, 0xa, g_profileTextLine3)
+RVA_DYNINIT(0x00082c80, 0xa, g_sDebug3)
+RVA_DYNINIT(0x00082ca0, 0xa, g_sDebug3)
+RVA_DYNINIT(0x00082cc0, 0xe, g_sDebug3)
+RVA_DYNINIT(0x00082ce0, 0xa, g_sDebug3)
 DATA(0x0024552c)
-CString g_profileTextLine3;
+CString g_sDebug3;
 
-RVA_DYNINIT(0x00082d00, 0xa, g_profileTextLine4)
-RVA_DYNINIT(0x00082d20, 0xa, g_profileTextLine4)
-RVA_DYNINIT(0x00082d40, 0xe, g_profileTextLine4)
-RVA_DYNINIT(0x00082d60, 0xa, g_profileTextLine4)
+RVA_DYNINIT(0x00082d00, 0xa, g_sDebug4)
+RVA_DYNINIT(0x00082d20, 0xa, g_sDebug4)
+RVA_DYNINIT(0x00082d40, 0xe, g_sDebug4)
+RVA_DYNINIT(0x00082d60, 0xa, g_sDebug4)
 DATA(0x00245530)
-CString g_profileTextLine4;
+CString g_sDebug4;
 
-RVA_DYNINIT(0x00082d80, 0xa, g_profileTextLine5)
-RVA_DYNINIT(0x00082da0, 0xa, g_profileTextLine5)
-RVA_DYNINIT(0x00082dc0, 0xe, g_profileTextLine5)
-RVA_DYNINIT(0x00082de0, 0xa, g_profileTextLine5)
+RVA_DYNINIT(0x00082d80, 0xa, g_sDebug5)
+RVA_DYNINIT(0x00082da0, 0xa, g_sDebug5)
+RVA_DYNINIT(0x00082dc0, 0xe, g_sDebug5)
+RVA_DYNINIT(0x00082de0, 0xa, g_sDebug5)
 DATA(0x00245514)
-CString g_profileTextLine5;
+CString g_sDebug5;
 
-RVA_DYNINIT(0x00082e00, 0xa, g_profileTextLine6)
-RVA_DYNINIT(0x00082e20, 0xa, g_profileTextLine6)
-RVA_DYNINIT(0x00082e40, 0xe, g_profileTextLine6)
-RVA_DYNINIT(0x00082e60, 0xa, g_profileTextLine6)
+RVA_DYNINIT(0x00082e00, 0xa, g_sDebug6)
+RVA_DYNINIT(0x00082e20, 0xa, g_sDebug6)
+RVA_DYNINIT(0x00082e40, 0xe, g_sDebug6)
+RVA_DYNINIT(0x00082e60, 0xa, g_sDebug6)
 DATA(0x00245518)
-CString g_profileTextLine6;
+CString g_sDebug6;
 
-RVA_DYNINIT(0x00082e80, 0xa, g_profileTextLine7)
-RVA_DYNINIT(0x00082ea0, 0xa, g_profileTextLine7)
-RVA_DYNINIT(0x00082ec0, 0xe, g_profileTextLine7)
-RVA_DYNINIT(0x00082ee0, 0xa, g_profileTextLine7)
+RVA_DYNINIT(0x00082e80, 0xa, g_sDebug7)
+RVA_DYNINIT(0x00082ea0, 0xa, g_sDebug7)
+RVA_DYNINIT(0x00082ec0, 0xe, g_sDebug7)
+RVA_DYNINIT(0x00082ee0, 0xa, g_sDebug7)
 DATA(0x0024551c)
-CString g_profileTextLine7;
+CString g_sDebug7;
 
-RVA_DYNINIT(0x00082f00, 0xa, g_profileTextLine8)
-RVA_DYNINIT(0x00082f20, 0xa, g_profileTextLine8)
-RVA_DYNINIT(0x00082f40, 0xe, g_profileTextLine8)
-RVA_DYNINIT(0x00082f60, 0xa, g_profileTextLine8)
+RVA_DYNINIT(0x00082f00, 0xa, g_sDebug8)
+RVA_DYNINIT(0x00082f20, 0xa, g_sDebug8)
+RVA_DYNINIT(0x00082f40, 0xe, g_sDebug8)
+RVA_DYNINIT(0x00082f60, 0xa, g_sDebug8)
 DATA(0x00245520)
-CString g_profileTextLine8;
+CString g_sDebug8;
 
 DATA(0x00245534)
 i32 g_attractStateCount = 0;
 DATA(0x0024553c)
-GruntDeathType g_areaHazardDeath = DEATH_DROP;
+GruntDeathType g_nHazardDeath = DEATH_DROP;
 
 RVA_DYNINIT(0x00082f80, 0xa, g_coordPool)
 RVA_DYNINIT(0x00082fa0, 0x17, g_coordPool)
@@ -236,19 +236,19 @@ DATA(0x002452d8)
 char g_msgScratch[256];
 
 DATA(0x002451a4)
-i32 g_debugGruntRow;
+i32 g_nGRow;
 DATA(0x00245268)
-i32 g_debugGruntToy;
+i32 g_nGToy;
 DATA(0x0024526c)
-i32 g_debugGruntPlayer;
+i32 g_nGPlayer;
 DATA(0x002452a8)
-i32 g_debugGruntRadius;
+i32 g_nGRadius;
 DATA(0x002452d0)
-i32 g_debugGruntTool;
+i32 g_nGTool;
 DATA(0x002452d4)
-i32 g_debugGruntColor;
+i32 g_nGColor;
 DATA(0x00245538)
-i32 g_debugGruntColumn;
+i32 g_nGCol;
 DATA(0x00245558)
 i32 g_debugGruntMoveLeft;
 DATA(0x0024555c)
@@ -258,7 +258,7 @@ i32 g_debugGruntMoveRight;
 DATA(0x00245564)
 i32 g_debugGruntMoveBottom;
 DATA(0x00245568)
-i32 g_debugGruntAiType;
+i32 g_nGAIType;
 
 DATA(0x002455e8)
 b32 g_monolithOverlayVisible;
@@ -445,14 +445,14 @@ i32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     g_enableEmulation = m_settings->Get("Enable Emulation", 0);
     m_isCheckpointPrompts = m_settings->Get("Checkpoint Prompts", 1);
     g_enableHiColor = true;
-    g_debugGruntPlayer = 0;
-    g_debugGruntTool = 0;
-    g_debugGruntToy = 0;
-    g_debugGruntAiType = 0;
-    g_debugGruntColumn = 0;
-    g_debugGruntRow = 0;
-    g_debugGruntColor = 1;
-    g_debugGruntRadius = 0;
+    g_nGPlayer = 0;
+    g_nGTool = 0;
+    g_nGToy = 0;
+    g_nGAIType = 0;
+    g_nGCol = 0;
+    g_nGRow = 0;
+    g_nGColor = 1;
+    g_nGRadius = 0;
     g_debugGruntMoveLeft = 0;
     g_debugGruntMoveRight = 0;
     g_debugGruntMoveTop = 0;
@@ -548,7 +548,7 @@ i32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         m_reservedb4 = 0;
     }
 
-    g_gruntzWinApp.m_hInstance = m_owner->m_hInstance;
+    theApp.m_hInstance = m_owner->m_hInstance;
     char dpBuf[256];
     strcpy(dpBuf, szCmdLine);
     AfxWinInit(m_owner->m_hInstance, NULL, dpBuf, SW_SHOWNORMAL);
@@ -2802,9 +2802,9 @@ i32 CGruntzMgr::ConfigureSurfaceColorKey(ColorDepth depth) {
             return 1;
 
         case BPP_RGB_16: {
-            i32 packed = static_cast<u16>(((0xff >> g_rDown) << g_rUp));
-            packed |= static_cast<u16>(((0 >> g_gDown) << g_gUp));
-            packed |= static_cast<u16>((0x84 >> g_bDown));
+            i32 packed = static_cast<u16>(((0xff >> g_dwRightShiftR) << g_dwLeftShiftR));
+            packed |= static_cast<u16>(((0 >> g_dwRightShiftG) << g_dwLeftShiftG));
+            packed |= static_cast<u16>((0x84 >> g_dwRightShiftB));
             g_surfaceColorKey = packed;
             return 1;
         }
@@ -3488,14 +3488,14 @@ RVA(0x00092ab0, 0x20d)
 BOOL CALLBACK Debug_GruntTypeDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
-            SetDlgItemInt(hDlg, 0x4db, g_debugGruntPlayer, false);
-            SetDlgItemInt(hDlg, 0x4da, g_debugGruntTool, false);
-            SetDlgItemInt(hDlg, 0x4dc, g_debugGruntToy, false);
-            SetDlgItemInt(hDlg, 0x4dd, g_debugGruntAiType, false);
-            SetDlgItemInt(hDlg, 0x4de, g_debugGruntColumn, false);
-            SetDlgItemInt(hDlg, 0x4df, g_debugGruntRow, false);
-            SetDlgItemInt(hDlg, 0x4e0, g_debugGruntColor, false);
-            SetDlgItemInt(hDlg, 0x4e9, g_debugGruntRadius, false);
+            SetDlgItemInt(hDlg, 0x4db, g_nGPlayer, false);
+            SetDlgItemInt(hDlg, 0x4da, g_nGTool, false);
+            SetDlgItemInt(hDlg, 0x4dc, g_nGToy, false);
+            SetDlgItemInt(hDlg, 0x4dd, g_nGAIType, false);
+            SetDlgItemInt(hDlg, 0x4de, g_nGCol, false);
+            SetDlgItemInt(hDlg, 0x4df, g_nGRow, false);
+            SetDlgItemInt(hDlg, 0x4e0, g_nGColor, false);
+            SetDlgItemInt(hDlg, 0x4e9, g_nGRadius, false);
             SetDlgItemInt(hDlg, 0x4e3, g_debugGruntMoveLeft, false);
             SetDlgItemInt(hDlg, 0x4e4, g_debugGruntMoveRight, false);
             SetDlgItemInt(hDlg, 0x4e5, g_debugGruntMoveTop, false);
@@ -3507,14 +3507,14 @@ BOOL CALLBACK Debug_GruntTypeDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
                 return true;
             }
             if (wParam == IDOK) {
-                g_debugGruntPlayer = GetDlgItemInt(hDlg, 0x4db, NULL, false);
-                g_debugGruntTool = GetDlgItemInt(hDlg, 0x4da, NULL, false);
-                g_debugGruntToy = GetDlgItemInt(hDlg, 0x4dc, NULL, false);
-                g_debugGruntAiType = GetDlgItemInt(hDlg, 0x4dd, NULL, false);
-                g_debugGruntColumn = GetDlgItemInt(hDlg, 0x4de, NULL, false);
-                g_debugGruntRow = GetDlgItemInt(hDlg, 0x4df, NULL, false);
-                g_debugGruntColor = GetDlgItemInt(hDlg, 0x4e0, NULL, false);
-                g_debugGruntRadius = GetDlgItemInt(hDlg, 0x4e9, NULL, false);
+                g_nGPlayer = GetDlgItemInt(hDlg, 0x4db, NULL, false);
+                g_nGTool = GetDlgItemInt(hDlg, 0x4da, NULL, false);
+                g_nGToy = GetDlgItemInt(hDlg, 0x4dc, NULL, false);
+                g_nGAIType = GetDlgItemInt(hDlg, 0x4dd, NULL, false);
+                g_nGCol = GetDlgItemInt(hDlg, 0x4de, NULL, false);
+                g_nGRow = GetDlgItemInt(hDlg, 0x4df, NULL, false);
+                g_nGColor = GetDlgItemInt(hDlg, 0x4e0, NULL, false);
+                g_nGRadius = GetDlgItemInt(hDlg, 0x4e9, NULL, false);
                 g_debugGruntMoveLeft = GetDlgItemInt(hDlg, 0x4e3, NULL, false);
                 g_debugGruntMoveRight = GetDlgItemInt(hDlg, 0x4e4, NULL, false);
                 g_debugGruntMoveTop = GetDlgItemInt(hDlg, 0x4e5, NULL, false);

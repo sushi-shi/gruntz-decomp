@@ -35,12 +35,12 @@ CToobSpikez::CToobSpikez(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BAS
     m_object->SetSortKey(SORTKEY_TOOB_SPIKE);
 }
 
-RVA_DYNINIT(0x001147c0, 0xa, CActRegPool<CToobSpikez>::s_table)
-RVA_DYNINIT(0x001147e0, 0x15, CActRegPool<CToobSpikez>::s_table)
-RVA_DYNINIT(0x00114810, 0xe, CActRegPool<CToobSpikez>::s_table)
-RVA_DYNINIT(0x00114830, 0x1f, CActRegPool<CToobSpikez>::s_table)
-template<> DATA(0x0024e978)
-CActReg CActRegPool<CToobSpikez>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x001147c0, 0xa, CToobSpikez::m_stateMap)
+RVA_DYNINIT(0x001147e0, 0x15, CToobSpikez::m_stateMap)
+RVA_DYNINIT(0x00114810, 0xe, CToobSpikez::m_stateMap)
+RVA_DYNINIT(0x00114830, 0x1f, CToobSpikez::m_stateMap)
+DATA(0x0024e978)
+CActReg CToobSpikez::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00114860, 0x102)
 void CToobSpikez::ProcessState(u32 id) {
@@ -50,7 +50,7 @@ void CToobSpikez::ProcessState(u32 id) {
 RVA(0x001149c0, 0x18d)
 void CToobSpikez::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CToobSpikez>::s_table[id] = static_cast<CActHandler>(&CToobSpikez::Idle);
+    CToobSpikez::m_stateMap[id] = static_cast<CActHandler>(&CToobSpikez::Idle);
 }
 
 RVA(0x00114bc0, 0x17)

@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <Enums.h>
+#include <Gruntz/ActReg.h>
 #include <Gruntz/ClockInterval.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/GameRegistry.h>
@@ -32,6 +33,7 @@ GZ_ENUM_END(InGameTextVisibility)
 
 class CInGameIcon : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     static void BuildStateMap();
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00011cb0, 0x6)

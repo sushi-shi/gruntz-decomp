@@ -135,24 +135,24 @@
 #include <stdlib.h>
 #include <string.h>
 
-RVA_DYNINIT(0x00047740, 0x5, s_gruntDirNorth)
-RVA_DYNINIT(0x00047760, 0x1a, s_gruntDirNorth)
-RVA_DYNINIT(0x00047790, 0x5, s_gruntDirNorthEast)
-RVA_DYNINIT(0x000477b0, 0x1a, s_gruntDirNorthEast)
-RVA_DYNINIT(0x000477e0, 0x5, s_gruntDirEast)
-RVA_DYNINIT(0x00047800, 0x1f, s_gruntDirEast)
-RVA_DYNINIT(0x00047830, 0x5, s_gruntDirSouthEast)
-RVA_DYNINIT(0x00047850, 0x1a, s_gruntDirSouthEast)
-RVA_DYNINIT(0x00047880, 0x5, s_gruntDirSouth)
-RVA_DYNINIT(0x000478a0, 0x1f, s_gruntDirSouth)
-RVA_DYNINIT(0x000478d0, 0x5, s_gruntDirSouthWest)
-RVA_DYNINIT(0x000478f0, 0x1f, s_gruntDirSouthWest)
-RVA_DYNINIT(0x00047920, 0x5, s_gruntDirWest)
-RVA_DYNINIT(0x00047940, 0x1f, s_gruntDirWest)
-RVA_DYNINIT(0x00047970, 0x5, s_gruntDirNorthWest)
-RVA_DYNINIT(0x00047990, 0x17, s_gruntDirNorthWest)
-RVA_DYNINIT(0x000479c0, 0x5, s_gruntDirCenter)
-RVA_DYNINIT(0x000479e0, 0x1a, s_gruntDirCenter)
+RVA_DYNINIT(0x00047740, 0x5, N)
+RVA_DYNINIT(0x00047760, 0x1a, N)
+RVA_DYNINIT(0x00047790, 0x5, NE)
+RVA_DYNINIT(0x000477b0, 0x1a, NE)
+RVA_DYNINIT(0x000477e0, 0x5, E)
+RVA_DYNINIT(0x00047800, 0x1f, E)
+RVA_DYNINIT(0x00047830, 0x5, SE)
+RVA_DYNINIT(0x00047850, 0x1a, SE)
+RVA_DYNINIT(0x00047880, 0x5, S)
+RVA_DYNINIT(0x000478a0, 0x1f, S)
+RVA_DYNINIT(0x000478d0, 0x5, SW)
+RVA_DYNINIT(0x000478f0, 0x1f, SW)
+RVA_DYNINIT(0x00047920, 0x5, W)
+RVA_DYNINIT(0x00047940, 0x1f, W)
+RVA_DYNINIT(0x00047970, 0x5, NW)
+RVA_DYNINIT(0x00047990, 0x17, NW)
+RVA_DYNINIT(0x000479c0, 0x5, None)
+RVA_DYNINIT(0x000479e0, 0x1a, None)
 
 DATA(0x001e9750)
 const double g_slopeNegHalf = -0.5;
@@ -170,7 +170,7 @@ b32 g_traitorMode;
 
 RVA(0x00047a10, 0x770)
 CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner, CMovingLogic::GRUNT_SCALE), CWapX(owner) {
-    m_facing = s_gruntDirSouth;
+    m_facing = S;
     m_startingItemId = m_object->m_powerup;
     m_recordedFrameTick = g_frameTicks;
     m_object->SetMoveMode(MOVE_GROUNDED);
@@ -398,19 +398,19 @@ void CGrunt::SetAnis(i32 toyMode, i32 mobileToy) {
 RVA(0x0004a780, 0x1ec)
 GruntDirectionCell* MotionEntity::GetDirectionTo(MotionEntity* other, char exact) {
     if (other == NULL) {
-        return &s_gruntDirCenter;
+        return &None;
     }
     i32 horizontalDelta = static_cast<i32>((other->m_positionX - m_positionX));
     double otherY = other->m_positionY;
     i32 verticalDelta = static_cast<i32>((m_positionY - otherY));
     if (horizontalDelta == 0) {
         if (verticalDelta > 0) {
-            return &s_gruntDirNorth;
+            return &N;
         }
         if (verticalDelta < 0) {
-            return &s_gruntDirSouth;
+            return &S;
         }
-        return &s_gruntDirCenter;
+        return &None;
     }
 
     char onCell = exact;
@@ -424,51 +424,51 @@ GruntDirectionCell* MotionEntity::GetDirectionTo(MotionEntity* other, char exact
 
     if (verticalDelta >= 0 && horizontalDelta > 0) {
         if (onCell) {
-            return &s_gruntDirNorthEast;
+            return &NE;
         }
         if (ratio <= g_slopePosHalf) {
-            return &s_gruntDirEast;
+            return &E;
         }
         if (ratio <= s_slopePosTwo) {
-            return &s_gruntDirNorthEast;
+            return &NE;
         }
-        return &s_gruntDirNorth;
+        return &N;
     }
     if (verticalDelta >= 0 && horizontalDelta < 0) {
         if (onCell) {
-            return &s_gruntDirNorthWest;
+            return &NW;
         }
         if (ratio <= s_slopeNegTwo) {
-            return &s_gruntDirNorth;
+            return &N;
         }
         if (ratio <= g_slopeNegHalf) {
-            return &s_gruntDirNorthWest;
+            return &NW;
         }
-        return &s_gruntDirWest;
+        return &W;
     }
     if (verticalDelta <= 0 && horizontalDelta > 0) {
         if (onCell) {
-            return &s_gruntDirSouthEast;
+            return &SE;
         }
         if (ratio <= s_slopeNegTwo) {
-            return &s_gruntDirSouth;
+            return &S;
         }
         if (ratio <= g_slopeNegHalf) {
-            return &s_gruntDirSouthEast;
+            return &SE;
         }
-        return &s_gruntDirEast;
+        return &E;
     }
 
     if (onCell) {
-        return &s_gruntDirSouthWest;
+        return &SW;
     }
     if (ratio <= g_slopePosHalf) {
-        return &s_gruntDirWest;
+        return &W;
     }
     if (ratio <= s_slopePosTwo) {
-        return &s_gruntDirSouthWest;
+        return &SW;
     }
-    return &s_gruntDirSouth;
+    return &S;
 }
 
 // @dead-code
@@ -2419,9 +2419,9 @@ void CGrunt::FaceTowardPixel(i32 x, i32 y) {
 
     if (dx == 0) {
         if (y > h->m_screenY) {
-            SetFacing(1000, s_gruntDirSouth);
+            SetFacing(1000, S);
         } else if (y < h->m_screenY) {
-            SetFacing(1000, s_gruntDirNorth);
+            SetFacing(1000, N);
         }
         return;
     }
@@ -2429,33 +2429,33 @@ void CGrunt::FaceTowardPixel(i32 x, i32 y) {
     float ratio = static_cast<float>(dy) / dx;
     if (ratio > 2.0f || ratio < -2.0f) {
         if (y > h->m_screenY) {
-            SetFacing(1000, s_gruntDirSouth);
+            SetFacing(1000, S);
         } else {
-            SetFacing(1000, s_gruntDirNorth);
+            SetFacing(1000, N);
         }
         return;
     }
     if (ratio <= g_slopePosHalf && ratio >= g_slopeNegHalf) {
         if (x > cx) {
-            SetFacing(1000, s_gruntDirEast);
+            SetFacing(1000, E);
         } else {
-            SetFacing(1000, s_gruntDirWest);
+            SetFacing(1000, W);
         }
         return;
     }
     if (ratio > g_slopePosHalf) {
         if (x > cx) {
-            SetFacing(1000, s_gruntDirSouthEast);
+            SetFacing(1000, SE);
         } else {
-            SetFacing(1000, s_gruntDirNorthWest);
+            SetFacing(1000, NW);
         }
         return;
     }
     if (ratio < g_slopeNegHalf) {
         if (x > cx) {
-            SetFacing(1000, s_gruntDirNorthEast);
+            SetFacing(1000, NE);
         } else {
-            SetFacing(1000, s_gruntDirSouthWest);
+            SetFacing(1000, SW);
         }
     }
 }
@@ -2624,71 +2624,71 @@ i32 CGrunt::StepCompassMove() {
             case TILEKIND_ARROW_UP_B:
                 tile.m_y -= 0x20;
                 next = tile;
-                facing = GruntDirectionCell(s_gruntDirNorth);
+                facing = GruntDirectionCell(N);
                 break;
             case TILEKIND_ARROW_RIGHT_A:
             case TILEKIND_ARROW_RIGHT_B:
                 tile.m_x += 0x20;
                 next = tile;
-                facing = GruntDirectionCell(s_gruntDirEast);
+                facing = GruntDirectionCell(E);
                 break;
             case TILEKIND_ARROW_DOWN_A:
             case TILEKIND_ARROW_DOWN_B:
                 tile.m_y += 0x20;
                 next = tile;
-                facing = GruntDirectionCell(s_gruntDirSouth);
+                facing = GruntDirectionCell(S);
                 break;
             case TILEKIND_ARROW_LEFT_A:
             case TILEKIND_ARROW_LEFT_B:
                 tile.m_x -= 0x20;
                 next = tile;
-                facing = GruntDirectionCell(s_gruntDirWest);
+                facing = GruntDirectionCell(W);
                 break;
             case TILEKIND_ARROW_CURRENT:
                 switch (m_facing.m_direction) {
                     case DIR_NORTH:
                         tile.m_y -= 0x20;
                         next = tile;
-                        facing = GruntDirectionCell(s_gruntDirNorth);
+                        facing = GruntDirectionCell(N);
                         break;
                     case DIR_EAST:
                         tile.m_x += 0x20;
                         next = tile;
-                        facing = GruntDirectionCell(s_gruntDirEast);
+                        facing = GruntDirectionCell(E);
                         break;
                     case DIR_SOUTH:
                         tile.m_y += 0x20;
                         next = tile;
-                        facing = GruntDirectionCell(s_gruntDirSouth);
+                        facing = GruntDirectionCell(S);
                         break;
                     case DIR_WEST:
                         tile.m_x -= 0x20;
                         next = tile;
-                        facing = GruntDirectionCell(s_gruntDirWest);
+                        facing = GruntDirectionCell(W);
                         break;
                     case DIR_NORTHEAST:
                         tile.m_x += 0x20;
                         tile.m_y -= 0x20;
                         next = tile;
-                        facing = GruntDirectionCell(s_gruntDirNorthEast);
+                        facing = GruntDirectionCell(NE);
                         break;
                     case DIR_SOUTHEAST:
                         tile.m_x += 0x20;
                         tile.m_y += 0x20;
                         next = tile;
-                        facing = GruntDirectionCell(s_gruntDirSouthEast);
+                        facing = GruntDirectionCell(SE);
                         break;
                     case DIR_SOUTHWEST:
                         tile.m_x -= 0x20;
                         tile.m_y += 0x20;
                         next = tile;
-                        facing = GruntDirectionCell(s_gruntDirSouthWest);
+                        facing = GruntDirectionCell(SW);
                         break;
                     case DIR_NORTHWEST:
                         tile.m_x -= 0x20;
                         tile.m_y -= 0x20;
                         next = tile;
-                        facing = GruntDirectionCell(s_gruntDirNorthWest);
+                        facing = GruntDirectionCell(NW);
                         break;
                     default:
                         next = tile;
@@ -2736,35 +2736,35 @@ i32 CGrunt::StepCompassMove() {
                 switch (m_facing.m_direction) {
                     case DIR_NORTH:
                         next.Set(tile.m_x, tile.m_y - 0x20);
-                        facing = s_gruntDirNorth;
+                        facing = N;
                         break;
                     case DIR_NORTHEAST:
                         next.Set(tile.m_x + 0x20, tile.m_y - 0x20);
-                        facing = s_gruntDirNorthEast;
+                        facing = NE;
                         break;
                     case DIR_EAST:
                         next.Set(tile.m_x + 0x20, tile.m_y);
-                        facing = s_gruntDirEast;
+                        facing = E;
                         break;
                     case DIR_SOUTHEAST:
                         next.Set(tile.m_x + 0x20, tile.m_y + 0x20);
-                        facing = s_gruntDirSouthEast;
+                        facing = SE;
                         break;
                     case DIR_SOUTH:
                         next.Set(tile.m_x, tile.m_y + 0x20);
-                        facing = s_gruntDirSouth;
+                        facing = S;
                         break;
                     case DIR_SOUTHWEST:
                         next.Set(tile.m_x - 0x20, tile.m_y + 0x20);
-                        facing = s_gruntDirSouthWest;
+                        facing = SW;
                         break;
                     case DIR_WEST:
                         next.Set(tile.m_x - 0x20, tile.m_y);
-                        facing = s_gruntDirWest;
+                        facing = W;
                         break;
                     case DIR_NORTHWEST:
                         next.Set(tile.m_x - 0x20, tile.m_y - 0x20);
-                        facing = s_gruntDirNorthWest;
+                        facing = NW;
                         break;
                     default:
                         next = tile;
@@ -2809,35 +2809,35 @@ i32 CGrunt::StepCompassMove() {
                 switch (static_cast<GruntDirection>(dir)) {
                     case DIR_NORTH:
                         next.Set(tile.m_x, tile.m_y - 0x20);
-                        facing = s_gruntDirNorth;
+                        facing = N;
                         break;
                     case DIR_NORTHEAST:
                         next.Set(tile.m_x + 0x20, tile.m_y - 0x20);
-                        facing = s_gruntDirNorthEast;
+                        facing = NE;
                         break;
                     case DIR_EAST:
                         next.Set(tile.m_x + 0x20, tile.m_y);
-                        facing = s_gruntDirEast;
+                        facing = E;
                         break;
                     case DIR_SOUTHEAST:
                         next.Set(tile.m_x + 0x20, tile.m_y + 0x20);
-                        facing = s_gruntDirSouthEast;
+                        facing = SE;
                         break;
                     case DIR_SOUTH:
                         next.Set(tile.m_x, tile.m_y + 0x20);
-                        facing = s_gruntDirSouth;
+                        facing = S;
                         break;
                     case DIR_SOUTHWEST:
                         next.Set(tile.m_x - 0x20, tile.m_y + 0x20);
-                        facing = s_gruntDirSouthWest;
+                        facing = SW;
                         break;
                     case DIR_WEST:
                         next.Set(tile.m_x - 0x20, tile.m_y);
-                        facing = s_gruntDirWest;
+                        facing = W;
                         break;
                     case DIR_NORTHWEST:
                         next.Set(tile.m_x - 0x20, tile.m_y - 0x20);
-                        facing = s_gruntDirNorthWest;
+                        facing = NW;
                         break;
                 }
                 Coord targetCell = ScreenTile(next);

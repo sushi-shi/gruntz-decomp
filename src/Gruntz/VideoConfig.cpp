@@ -38,23 +38,23 @@ Resolution g_videoResolutionMode = RES_640X480;
 DATA(0x0022bd64)
 b32 g_unusedMusicEnabledSnapshot = false;
 DATA(0x0022bd68)
-i32 g_savedScrollSpeed = 0;
+i32 s_nOrgScrollSpeed = 0;
 DATA(0x0022bd6c)
-i32 g_savedSoundVolume = 0;
+i32 s_nOrgSoundVolume = 0;
 DATA(0x0022bd70)
-b32 g_savedEasyMode = false;
+b32 s_bOrgEasy = false;
 DATA(0x0022bd84)
-b32 g_savedSoundEnabled = false;
+b32 s_bOrgSound = false;
 DATA(0x0022bdc4)
-i32 g_savedVoiceVolume = 0;
+i32 s_nOrgVoiceVolume = 0;
 DATA(0x0022bdc8)
-Resolution g_savedResolutionMode = RES_UNSET;
+Resolution s_nOrgRes = RES_UNSET;
 DATA(0x0022bdcc)
-i32 g_savedMidiVolume = 0;
+i32 s_nOrgMusicVolume = 0;
 DATA(0x0022bdd0)
-b32 g_savedMusicEnabled = false;
+b32 s_bOrgMusic = false;
 DATA(0x0022bdd4)
-b32 g_savedVoiceEnabled = false;
+b32 s_bOrgVoice = false;
 
 DATA(0x0022bdd8)
 HWND g_optHwndMusic = NULL;
@@ -218,16 +218,16 @@ void LoadGameOptionsToDialog(HWND hDlg) {
     if (g_gameReg == NULL) {
         return;
     }
-    g_savedEasyMode = g_gameReg->GetEasyMode();
-    g_savedSoundVolume = g_gameReg->GetSoundVolume();
-    g_savedSoundEnabled = g_gameReg->IsSoundEnabled();
-    g_savedVoiceVolume = g_gameReg->GetVoiceVolume();
-    g_savedVoiceEnabled = g_gameReg->IsVoiceEnabled();
-    g_savedMidiVolume = g_gameReg->GetMidiManager()->GetMasterVolume();
-    g_savedMusicEnabled = g_gameReg->IsMusicEnabled();
-    g_savedScrollSpeed = g_gameReg->GetScrollSpeed();
+    s_bOrgEasy = g_gameReg->GetEasyMode();
+    s_nOrgSoundVolume = g_gameReg->GetSoundVolume();
+    s_bOrgSound = g_gameReg->IsSoundEnabled();
+    s_nOrgVoiceVolume = g_gameReg->GetVoiceVolume();
+    s_bOrgVoice = g_gameReg->IsVoiceEnabled();
+    s_nOrgMusicVolume = g_gameReg->GetMidiManager()->GetMasterVolume();
+    s_bOrgMusic = g_gameReg->IsMusicEnabled();
+    s_nOrgScrollSpeed = g_gameReg->GetScrollSpeed();
     g_unusedMusicEnabledSnapshot = g_gameReg->IsMusicEnabled();
-    g_savedResolutionMode = static_cast<Resolution>(GetResolution());
+    s_nOrgRes = static_cast<Resolution>(GetResolution());
     g_videoResolutionMode = static_cast<Resolution>(GetResolution());
 
     CheckDlgButton(hDlg, 0x455, g_gameReg->GetEasyMode());
@@ -284,25 +284,25 @@ void ApplyGameOptions() {
     if (g_gameReg == NULL) {
         return;
     }
-    b32 easyMode = g_savedEasyMode;
+    b32 easyMode = s_bOrgEasy;
     g_gameReg->m_isEasyMode = easyMode;
-    g_videoResolutionMode = g_savedResolutionMode;
+    g_videoResolutionMode = s_nOrgRes;
     if (g_disableAudio == false) {
         if (g_disableSound == false) {
-            g_gameReg->SetSound(g_savedSoundEnabled);
-            g_gameReg->SetSoundVolume(g_savedSoundVolume);
-            b32 voiceEnabled = g_savedVoiceEnabled;
+            g_gameReg->SetSound(s_bOrgSound);
+            g_gameReg->SetSoundVolume(s_nOrgSoundVolume);
+            b32 voiceEnabled = s_bOrgVoice;
             g_gameReg->m_isVoiceEnabled = voiceEnabled;
-            i32 voiceVolume = g_savedVoiceVolume;
+            i32 voiceVolume = s_nOrgVoiceVolume;
             g_gameReg->SetVoiceVolume(voiceVolume);
         }
         if (g_disableAudio == false && g_disableMusic == false
             && g_gameReg->GetMidiManager()->m_midiAvailable != false) {
-            g_gameReg->SetMusic(g_savedMusicEnabled);
-            g_gameReg->GetMidiManager()->SetMasterVolume(g_savedMidiVolume);
+            g_gameReg->SetMusic(s_bOrgMusic);
+            g_gameReg->GetMidiManager()->SetMasterVolume(s_nOrgMusicVolume);
         }
     }
-    g_gameReg->SetScrollSpeed(g_savedScrollSpeed);
+    g_gameReg->SetScrollSpeed(s_nOrgScrollSpeed);
 }
 
 RVA(0x00036d00, 0x40)

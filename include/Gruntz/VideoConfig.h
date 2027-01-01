@@ -5,15 +5,15 @@
 #include <Ints.h>
 
 extern b32 g_unusedMusicEnabledSnapshot;
-extern i32 g_savedScrollSpeed;
-extern i32 g_savedSoundVolume;
-extern b32 g_savedEasyMode;
-extern b32 g_savedSoundEnabled;
-extern i32 g_savedVoiceVolume;
-extern Resolution g_savedResolutionMode;
-extern i32 g_savedMidiVolume;
-extern b32 g_savedMusicEnabled;
-extern b32 g_savedVoiceEnabled;
+extern i32 s_nOrgScrollSpeed;
+extern i32 s_nOrgSoundVolume;
+extern b32 s_bOrgEasy;
+extern b32 s_bOrgSound;
+extern i32 s_nOrgVoiceVolume;
+extern Resolution s_nOrgRes;
+extern i32 s_nOrgMusicVolume;
+extern b32 s_bOrgMusic;
+extern b32 s_bOrgVoice;
 
 void LoadGameOptionsToDialog(HWND hDlg);
 void ReadMenuOptionsDialog(HWND hDlg);

@@ -415,12 +415,12 @@ b32 CInGameIcon::ApplyPickupPalette() {
     return true;
 }
 
-RVA_DYNINIT(0x000977e0, 0xa, CActRegPool<CInGameIcon>::s_table)
-RVA_DYNINIT(0x00097800, 0x15, CActRegPool<CInGameIcon>::s_table)
-RVA_DYNINIT(0x00097830, 0xe, CActRegPool<CInGameIcon>::s_table)
-RVA_DYNINIT(0x00097850, 0x1f, CActRegPool<CInGameIcon>::s_table)
-template<> DATA(0x002458b0)
-CActReg CActRegPool<CInGameIcon>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000977e0, 0xa, CInGameIcon::m_stateMap)
+RVA_DYNINIT(0x00097800, 0x15, CInGameIcon::m_stateMap)
+RVA_DYNINIT(0x00097830, 0xe, CInGameIcon::m_stateMap)
+RVA_DYNINIT(0x00097850, 0x1f, CInGameIcon::m_stateMap)
+DATA(0x002458b0)
+CActReg CInGameIcon::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00097880, 0x102)
 void CInGameIcon::ProcessState(u32 id) {
@@ -430,18 +430,18 @@ void CInGameIcon::ProcessState(u32 id) {
 RVA(0x000979e0, 0x2ac)
 void CInGameIcon::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CInGameIcon>::s_table[id] = static_cast<CActHandler>(&CInGameIcon::Idle);
+    CInGameIcon::m_stateMap[id] = static_cast<CActHandler>(&CInGameIcon::Idle);
 
     ACT_NAME_ID(id2, "B")
-    CActRegPool<CInGameIcon>::s_table[id2] = static_cast<CActHandler>(&CInGameIcon::UpdateRespawn);
+    CInGameIcon::m_stateMap[id2] = static_cast<CActHandler>(&CInGameIcon::UpdateRespawn);
 }
 
-RVA_DYNINIT(0x00097d40, 0xa, CActRegPool<CToyPeek>::s_table)
-RVA_DYNINIT(0x00097d60, 0x15, CActRegPool<CToyPeek>::s_table)
-RVA_DYNINIT(0x00097d90, 0xe, CActRegPool<CToyPeek>::s_table)
-RVA_DYNINIT(0x00097db0, 0x1f, CActRegPool<CToyPeek>::s_table)
-template<> DATA(0x00245928)
-CActReg CActRegPool<CToyPeek>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x00097d40, 0xa, CToyPeek::m_stateMap)
+RVA_DYNINIT(0x00097d60, 0x15, CToyPeek::m_stateMap)
+RVA_DYNINIT(0x00097d90, 0xe, CToyPeek::m_stateMap)
+RVA_DYNINIT(0x00097db0, 0x1f, CToyPeek::m_stateMap)
+DATA(0x00245928)
+CActReg CToyPeek::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00097de0, 0x102)
 void CToyPeek::ProcessState(u32 id) {
@@ -451,7 +451,7 @@ void CToyPeek::ProcessState(u32 id) {
 RVA(0x00097f40, 0x18d)
 void CToyPeek::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CToyPeek>::s_table[id] = static_cast<CActHandler>(&CToyPeek::Idle);
+    CToyPeek::m_stateMap[id] = static_cast<CActHandler>(&CToyPeek::Idle);
 }
 
 // @early-stop
@@ -708,12 +708,12 @@ CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BAS
     m_lastReaderUnitIndex = -1;
 }
 
-RVA_DYNINIT(0x000993c0, 0xa, CActRegPool<CInGameText>::s_table)
-RVA_DYNINIT(0x000993e0, 0x15, CActRegPool<CInGameText>::s_table)
-RVA_DYNINIT(0x00099410, 0xe, CActRegPool<CInGameText>::s_table)
-RVA_DYNINIT(0x00099430, 0x1f, CActRegPool<CInGameText>::s_table)
-template<> DATA(0x00245950)
-CActReg CActRegPool<CInGameText>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000993c0, 0xa, CInGameText::m_stateMap)
+RVA_DYNINIT(0x000993e0, 0x15, CInGameText::m_stateMap)
+RVA_DYNINIT(0x00099410, 0xe, CInGameText::m_stateMap)
+RVA_DYNINIT(0x00099430, 0x1f, CInGameText::m_stateMap)
+DATA(0x00245950)
+CActReg CInGameText::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00099460, 0x102)
 void CInGameText::ProcessState(u32 id) {
@@ -723,7 +723,7 @@ void CInGameText::ProcessState(u32 id) {
 RVA(0x000995c0, 0x18d)
 void CInGameText::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CInGameText>::s_table[id] = static_cast<CActHandler>(&CInGameText::Idle);
+    CInGameText::m_stateMap[id] = static_cast<CActHandler>(&CInGameText::Idle);
 }
 
 RVA(0x000997c0, 0x1e7)

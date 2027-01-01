@@ -814,7 +814,7 @@ i32 CPlay::ProfileInputFrame() {
     m_statusBar->Draw();
     statusBarMs = static_cast<i32>(tg() - static_cast<u32>(statusBarMs));
 
-    g_profileTextLine1.Format(
+    g_sDebug1.Format(
         "Input=%i, Activate=%i, Deact=%i, Update=%i, HitTest=%i, Draw=%i, Fixed=%i, "
         "StatusBar=%i, Flip=%i  ",
         activateMs,
@@ -865,7 +865,7 @@ i32 CPlay::ProfileDeltaFrame() {
     u32 t2 = tg();
     DrawVisibleWorld();
     i32 presentMs = static_cast<i32>((tg() - t2));
-    g_profileTextLine1.Format(
+    g_sDebug1.Format(
         "Delta=%i, Update=%i, Draw=%i, NumUpdates=%i    ",
         static_cast<i32>(g_frameDelta),
         renderMs,
@@ -1064,31 +1064,31 @@ i32 CPlay::SetLevel(i32 level, i32) {
                 break;
             case AREA_TROUBLE_IN_THE_TROPICZ:
                 g_areaPitDeath = DEATH_BURN;
-                g_areaHazardDeath = DEATH_BURN;
+                g_nHazardDeath = DEATH_BURN;
                 break;
             case AREA_HIGH_ON_SWEETZ:
                 g_areaPitDeath = DEATH_FALL;
-                g_areaHazardDeath = DEATH_BURN;
+                g_nHazardDeath = DEATH_BURN;
                 break;
             case AREA_HIGH_ROLLERZ:
                 g_areaPitDeath = DEATH_FALL;
-                g_areaHazardDeath = DEATH_QUICKFALL;
+                g_nHazardDeath = DEATH_QUICKFALL;
                 break;
             case AREA_HONEY_I_SHRUNK_THE_GRUNTZ:
                 g_areaPitDeath = DEATH_MELT;
-                g_areaHazardDeath = DEATH_ELECTROCUTE;
+                g_nHazardDeath = DEATH_ELECTROCUTE;
                 break;
             case AREA_MINIATURE_MASTERZ:
                 g_areaPitDeath = DEATH_SINK;
-                g_areaHazardDeath = DEATH_EXPLODE;
+                g_nHazardDeath = DEATH_EXPLODE;
                 break;
             case AREA_GRUNTZ_IN_SPACE:
                 g_areaPitDeath = DEATH_FALL2;
-                g_areaHazardDeath = DEATH_EXPLODE;
+                g_nHazardDeath = DEATH_EXPLODE;
                 break;
             default:
                 g_areaPitDeath = DEATH_SINK;
-                g_areaHazardDeath = DEATH_DROP;
+                g_nHazardDeath = DEATH_DROP;
                 break;
         }
     }
@@ -3119,29 +3119,29 @@ void CPlay::DrawDebugStatsFull() {
 
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_PROFILE_TEXT)) {
         SetBkMode(hdc, OPAQUE);
-        if (!g_profileTextLine1.IsEmpty()) {
-            TextOutA(hdc, 0, 0x00, g_profileTextLine1, g_profileTextLine1.GetLength());
+        if (!g_sDebug1.IsEmpty()) {
+            TextOutA(hdc, 0, 0x00, g_sDebug1, g_sDebug1.GetLength());
         }
-        if (!g_profileTextLine2.IsEmpty()) {
-            TextOutA(hdc, 0, 0x10, g_profileTextLine2, g_profileTextLine2.GetLength());
+        if (!g_sDebug2.IsEmpty()) {
+            TextOutA(hdc, 0, 0x10, g_sDebug2, g_sDebug2.GetLength());
         }
-        if (!g_profileTextLine3.IsEmpty()) {
-            TextOutA(hdc, 0, 0x20, g_profileTextLine3, g_profileTextLine3.GetLength());
+        if (!g_sDebug3.IsEmpty()) {
+            TextOutA(hdc, 0, 0x20, g_sDebug3, g_sDebug3.GetLength());
         }
-        if (!g_profileTextLine4.IsEmpty()) {
-            TextOutA(hdc, 0, 0x30, g_profileTextLine4, g_profileTextLine4.GetLength());
+        if (!g_sDebug4.IsEmpty()) {
+            TextOutA(hdc, 0, 0x30, g_sDebug4, g_sDebug4.GetLength());
         }
-        if (!g_profileTextLine5.IsEmpty()) {
-            TextOutA(hdc, 0, 0x40, g_profileTextLine5, g_profileTextLine5.GetLength());
+        if (!g_sDebug5.IsEmpty()) {
+            TextOutA(hdc, 0, 0x40, g_sDebug5, g_sDebug5.GetLength());
         }
-        if (!g_profileTextLine6.IsEmpty()) {
-            TextOutA(hdc, 0, 0x50, g_profileTextLine6, g_profileTextLine6.GetLength());
+        if (!g_sDebug6.IsEmpty()) {
+            TextOutA(hdc, 0, 0x50, g_sDebug6, g_sDebug6.GetLength());
         }
-        if (!g_profileTextLine7.IsEmpty()) {
-            TextOutA(hdc, 0, 0x60, g_profileTextLine7, g_profileTextLine7.GetLength());
+        if (!g_sDebug7.IsEmpty()) {
+            TextOutA(hdc, 0, 0x60, g_sDebug7, g_sDebug7.GetLength());
         }
-        if (!g_profileTextLine8.IsEmpty()) {
-            TextOutA(hdc, 0, 0x70, g_profileTextLine8, g_profileTextLine8.GetLength());
+        if (!g_sDebug8.IsEmpty()) {
+            TextOutA(hdc, 0, 0x70, g_sDebug8, g_sDebug8.GetLength());
         }
     }
     surface->GetDirectDrawSurface()->ReleaseDC(hdc);

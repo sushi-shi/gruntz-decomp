@@ -41,24 +41,24 @@
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
-RVA_DYNINIT(0x00119350, 0x5, s_gruntDirNorth)
-RVA_DYNINIT(0x00119370, 0x1a, s_gruntDirNorth)
-RVA_DYNINIT(0x001193a0, 0x5, s_gruntDirNorthEast)
-RVA_DYNINIT(0x001193c0, 0x1a, s_gruntDirNorthEast)
-RVA_DYNINIT(0x001193f0, 0x5, s_gruntDirEast)
-RVA_DYNINIT(0x00119410, 0x1f, s_gruntDirEast)
-RVA_DYNINIT(0x00119440, 0x5, s_gruntDirSouthEast)
-RVA_DYNINIT(0x00119460, 0x1a, s_gruntDirSouthEast)
-RVA_DYNINIT(0x00119490, 0x5, s_gruntDirSouth)
-RVA_DYNINIT(0x001194b0, 0x1f, s_gruntDirSouth)
-RVA_DYNINIT(0x001194e0, 0x5, s_gruntDirSouthWest)
-RVA_DYNINIT(0x00119500, 0x1f, s_gruntDirSouthWest)
-RVA_DYNINIT(0x00119530, 0x5, s_gruntDirWest)
-RVA_DYNINIT(0x00119550, 0x1f, s_gruntDirWest)
-RVA_DYNINIT(0x00119580, 0x5, s_gruntDirNorthWest)
-RVA_DYNINIT(0x001195a0, 0x17, s_gruntDirNorthWest)
-RVA_DYNINIT(0x001195d0, 0x5, s_gruntDirCenter)
-RVA_DYNINIT(0x001195f0, 0x1a, s_gruntDirCenter)
+RVA_DYNINIT(0x00119350, 0x5, N)
+RVA_DYNINIT(0x00119370, 0x1a, N)
+RVA_DYNINIT(0x001193a0, 0x5, NE)
+RVA_DYNINIT(0x001193c0, 0x1a, NE)
+RVA_DYNINIT(0x001193f0, 0x5, E)
+RVA_DYNINIT(0x00119410, 0x1f, E)
+RVA_DYNINIT(0x00119440, 0x5, SE)
+RVA_DYNINIT(0x00119460, 0x1a, SE)
+RVA_DYNINIT(0x00119490, 0x5, S)
+RVA_DYNINIT(0x001194b0, 0x1f, S)
+RVA_DYNINIT(0x001194e0, 0x5, SW)
+RVA_DYNINIT(0x00119500, 0x1f, SW)
+RVA_DYNINIT(0x00119530, 0x5, W)
+RVA_DYNINIT(0x00119550, 0x1f, W)
+RVA_DYNINIT(0x00119580, 0x5, NW)
+RVA_DYNINIT(0x001195a0, 0x17, NW)
+RVA_DYNINIT(0x001195d0, 0x5, None)
+RVA_DYNINIT(0x001195f0, 0x1a, None)
 
 struct CString;
 
@@ -111,12 +111,12 @@ CVoiceTrigger::CVoiceTrigger(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE
         m_object->m_screenY + (m_object->m_extent.bottom << TILE_SHIFT_PX) + 7;
 }
 
-RVA_DYNINIT(0x00119da0, 0xa, CActRegPool<CGruntVoice>::s_table)
-RVA_DYNINIT(0x00119dc0, 0x15, CActRegPool<CGruntVoice>::s_table)
-RVA_DYNINIT(0x00119df0, 0xe, CActRegPool<CGruntVoice>::s_table)
-RVA_DYNINIT(0x00119e10, 0x1f, CActRegPool<CGruntVoice>::s_table)
-template<> DATA(0x002514d8)
-CActReg CActRegPool<CGruntVoice>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x00119da0, 0xa, CGruntVoice::m_stateMap)
+RVA_DYNINIT(0x00119dc0, 0x15, CGruntVoice::m_stateMap)
+RVA_DYNINIT(0x00119df0, 0xe, CGruntVoice::m_stateMap)
+RVA_DYNINIT(0x00119e10, 0x1f, CGruntVoice::m_stateMap)
+DATA(0x002514d8)
+CActReg CGruntVoice::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00119e40, 0x102)
 void CGruntVoice::ProcessState(u32 actionId) {
@@ -126,18 +126,18 @@ void CGruntVoice::ProcessState(u32 actionId) {
 RVA(0x00119fa0, 0x2ac)
 void CGruntVoice::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CGruntVoice>::s_table[id] = static_cast<CActHandler>(&CGruntVoice::Idle);
+    CGruntVoice::m_stateMap[id] = static_cast<CActHandler>(&CGruntVoice::Idle);
 
     ACT_NAME_ID(id2, "B")
-    CActRegPool<CGruntVoice>::s_table[id2] = static_cast<CActHandler>(&CGruntVoice::Play);
+    CGruntVoice::m_stateMap[id2] = static_cast<CActHandler>(&CGruntVoice::Play);
 }
 
-RVA_DYNINIT(0x0011a300, 0xa, CActRegPool<CVoiceTrigger>::s_table)
-RVA_DYNINIT(0x0011a320, 0x15, CActRegPool<CVoiceTrigger>::s_table)
-RVA_DYNINIT(0x0011a350, 0xe, CActRegPool<CVoiceTrigger>::s_table)
-RVA_DYNINIT(0x0011a370, 0x1f, CActRegPool<CVoiceTrigger>::s_table)
-template<> DATA(0x00251500)
-CActReg CActRegPool<CVoiceTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0011a300, 0xa, CVoiceTrigger::m_stateMap)
+RVA_DYNINIT(0x0011a320, 0x15, CVoiceTrigger::m_stateMap)
+RVA_DYNINIT(0x0011a350, 0xe, CVoiceTrigger::m_stateMap)
+RVA_DYNINIT(0x0011a370, 0x1f, CVoiceTrigger::m_stateMap)
+DATA(0x00251500)
+CActReg CVoiceTrigger::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0011a3a0, 0x102)
 void CVoiceTrigger::ProcessState(u32 actionId) {
@@ -147,8 +147,7 @@ void CVoiceTrigger::ProcessState(u32 actionId) {
 RVA(0x0011a500, 0x18d)
 void CVoiceTrigger::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CVoiceTrigger>::s_table[id] =
-        static_cast<i32 (CUserLogic::*)()>(&CVoiceTrigger::Idle);
+    CVoiceTrigger::m_stateMap[id] = static_cast<i32 (CUserLogic::*)()>(&CVoiceTrigger::Idle);
 }
 
 RVA(0x0011a700, 0xae)

@@ -17,6 +17,7 @@
 #include <Wwd/WwdGameObjectFlags.h>
 #include <ZTools/BitSet.h>
 
+template<class T> class zDArray;
 class CDynamic;
 class CSound;
 class CVirtPage;
@@ -323,6 +324,7 @@ public:
 
 class CTileTrigger : public CUserLogic, public CWapX {
 public:
+    static zDArray<CActHandler> m_stateMap;
     RVA(0x000111d0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_TILETRIGGER;

@@ -79,41 +79,41 @@
         this->m_facing = (cell);                                                                   \
     } while (0)
 
-#define MV_VEC(V) m_facing = s_gruntDir##V
+#define MV_VEC(V) m_facing = V
 
 #define MV_N                                                                                       \
-    MV_VEC(North);                                                                                 \
+    MV_VEC(N);                                                                                     \
     m_lastTilePx.m_y -= 0x10
 
 #define MV_S                                                                                       \
-    MV_VEC(South);                                                                                 \
+    MV_VEC(S);                                                                                     \
     m_lastTilePx.m_y += 0x10
 
 #define MV_E                                                                                       \
-    MV_VEC(East);                                                                                  \
+    MV_VEC(E);                                                                                     \
     m_lastTilePx.m_x += 0x10
 
 #define MV_W                                                                                       \
-    MV_VEC(West);                                                                                  \
+    MV_VEC(W);                                                                                     \
     m_lastTilePx.m_x -= 0x10
 
 #define MV_NE                                                                                      \
-    MV_VEC(NorthEast);                                                                             \
+    MV_VEC(NE);                                                                                    \
     m_lastTilePx.m_x += 0x10;                                                                      \
     m_lastTilePx.m_y -= 0x10
 
 #define MV_NW                                                                                      \
-    MV_VEC(NorthWest);                                                                             \
+    MV_VEC(NW);                                                                                    \
     m_lastTilePx.m_x -= 0x10;                                                                      \
     m_lastTilePx.m_y -= 0x10
 
 #define MV_SE                                                                                      \
-    MV_VEC(SouthEast);                                                                             \
+    MV_VEC(SE);                                                                                    \
     m_lastTilePx.m_x += 0x10;                                                                      \
     m_lastTilePx.m_y += 0x10
 
 #define MV_SW                                                                                      \
-    MV_VEC(SouthWest);                                                                             \
+    MV_VEC(SW);                                                                                    \
     m_lastTilePx.m_x -= 0x10;                                                                      \
     m_lastTilePx.m_y += 0x10
 

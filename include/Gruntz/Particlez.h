@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <DDrawMgr/DynamicMgr.h>
+#include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
@@ -12,6 +13,7 @@
 
 class CParticlez : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     CParticlez() {}
     CParticlez(CDynamic* obj);
 

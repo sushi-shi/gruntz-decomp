@@ -12,6 +12,7 @@ class CArchiver;
 
 class CInGameText : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     static void BuildStateMap();
     virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x00011d70, 0x6)

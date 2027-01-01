@@ -294,7 +294,7 @@ GruntDirectionCell __stdcall FindDetourStep(
     i32 sideY;
     Coord entrance = grunt->EntrancePx();
     if (entrance.m_x == goalX && entrance.m_y == goalY) {
-        return s_gruntDirCenter;
+        return None;
     }
     i32 blockedMask = grunt->GetArrivalFlags() | BRICKZ_CELL_OCCUPIED;
     i32 lastX = grunt->m_lastTilePx.m_x;
@@ -326,11 +326,11 @@ GruntDirectionCell __stdcall FindDetourStep(
                         );
                         if ((sideY & BRICKZ_CELL_ROUTE_MASKB) != 0
                             && (sideX & BRICKZ_CELL_ROUTE_MASKB) != 0) {
-                            return s_gruntDirNorthWest;
+                            return NW;
                         }
                     }
                 }
-                TRY_DETOUR_STEP(northEastGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
+                TRY_DETOUR_STEP(northEastGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
                 {
                     *pCell =
                         *northEastGoalNorthEastStep.Set(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX);
@@ -354,12 +354,12 @@ GruntDirectionCell __stdcall FindDetourStep(
                         );
                         if ((sideY & BRICKZ_CELL_ROUTE_MASKB) != 0
                             && (sideX & BRICKZ_CELL_ROUTE_MASKB) != 0) {
-                            return s_gruntDirNorthEast;
+                            return NE;
                         }
                     }
                 }
-                TRY_DETOUR_STEP(northEastGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
-                return s_gruntDirCenter;
+                TRY_DETOUR_STEP(northEastGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                return None;
             } else if (grunt->EntrancePx().m_x > goalX) {
                 TRY_DETOUR_DIAGONAL(
                     northWestGoalNorthEastStep,
@@ -367,19 +367,19 @@ GruntDirectionCell __stdcall FindDetourStep(
                     northWestGoalNorthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthEast
+                    NE
                 );
-                TRY_DETOUR_STEP(northWestGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
+                TRY_DETOUR_STEP(northWestGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(
                     northWestGoalNorthWestStep,
                     northWestGoalNorthWestNorthSide,
                     northWestGoalNorthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthWest
+                    NW
                 );
-                TRY_DETOUR_STEP(northWestGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
-                return s_gruntDirCenter;
+                TRY_DETOUR_STEP(northWestGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                return None;
             } else {
                 TRY_DETOUR_DIAGONAL(
                     northAlignedGoalNorthWestStep,
@@ -387,7 +387,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                     northAlignedGoalNorthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthWest
+                    NW
                 );
                 TRY_DETOUR_DIAGONAL(
                     northAlignedGoalNorthEastStep,
@@ -395,21 +395,11 @@ GruntDirectionCell __stdcall FindDetourStep(
                     northAlignedGoalNorthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthEast
+                    NE
                 );
-                TRY_DETOUR_STEP(
-                    northAlignedGoalWestStep,
-                    lastX - TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirWest
-                );
-                TRY_DETOUR_STEP(
-                    northAlignedGoalEastStep,
-                    lastX + TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirEast
-                );
-                return s_gruntDirCenter;
+                TRY_DETOUR_STEP(northAlignedGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                TRY_DETOUR_STEP(northAlignedGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                return None;
             }
             break;
         case DIR_SOUTH:
@@ -420,19 +410,19 @@ GruntDirectionCell __stdcall FindDetourStep(
                     southEastGoalSouthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthWest
+                    SW
                 );
-                TRY_DETOUR_STEP(southEastGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
+                TRY_DETOUR_STEP(southEastGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL(
                     southEastGoalSouthEastStep,
                     southEastGoalSouthEastSouthSide,
                     southEastGoalSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
-                TRY_DETOUR_STEP(southEastGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
-                return s_gruntDirCenter;
+                TRY_DETOUR_STEP(southEastGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
+                return None;
             } else if (grunt->EntrancePx().m_x > goalX) {
                 TRY_DETOUR_DIAGONAL(
                     southWestGoalSouthEastStep,
@@ -440,18 +430,18 @@ GruntDirectionCell __stdcall FindDetourStep(
                     southWestGoalSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
-                TRY_DETOUR_STEP(southWestGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
+                TRY_DETOUR_STEP(southWestGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(
                     southWestGoalSouthWestStep,
                     southWestGoalSouthWestSouthSide,
                     southWestGoalSouthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthWest
+                    SW
                 );
-                TRY_DETOUR_STEP(southWestGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
+                TRY_DETOUR_STEP(southWestGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
             } else {
                 TRY_DETOUR_DIAGONAL(
                     southAlignedGoalSouthWestStep,
@@ -459,7 +449,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                     southAlignedGoalSouthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthWest
+                    SW
                 );
                 TRY_DETOUR_DIAGONAL(
                     southAlignedGoalSouthEastStep,
@@ -467,20 +457,10 @@ GruntDirectionCell __stdcall FindDetourStep(
                     southAlignedGoalSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
-                TRY_DETOUR_STEP(
-                    southAlignedGoalWestStep,
-                    lastX - TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirWest
-                );
-                TRY_DETOUR_STEP(
-                    southAlignedGoalEastStep,
-                    lastX + TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirEast
-                );
+                TRY_DETOUR_STEP(southAlignedGoalWestStep, lastX - TILE_SIZE_PX, lastY, W);
+                TRY_DETOUR_STEP(southAlignedGoalEastStep, lastX + TILE_SIZE_PX, lastY, E);
             }
             break;
         case DIR_EAST:
@@ -491,29 +471,19 @@ GruntDirectionCell __stdcall FindDetourStep(
                     eastSouthGoalNorthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthEast
+                    NE
                 );
-                TRY_DETOUR_STEP(
-                    eastSouthGoalNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
+                TRY_DETOUR_STEP(eastSouthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(
                     eastSouthGoalSouthEastStep,
                     eastSouthGoalSouthEastSouthSide,
                     eastSouthGoalSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
-                TRY_DETOUR_STEP(
-                    eastSouthGoalSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
-                return s_gruntDirCenter;
+                TRY_DETOUR_STEP(eastSouthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                return None;
             } else if (grunt->EntrancePx().m_y > goalY) {
                 TRY_DETOUR_DIAGONAL(
                     eastNorthGoalSouthEastStep,
@@ -521,29 +491,19 @@ GruntDirectionCell __stdcall FindDetourStep(
                     eastNorthGoalSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
-                TRY_DETOUR_STEP(
-                    eastNorthGoalSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
+                TRY_DETOUR_STEP(eastNorthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(
                     eastNorthGoalNorthEastStep,
                     eastNorthGoalNorthEastNorthSide,
                     eastNorthGoalNorthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthEast
+                    NE
                 );
-                TRY_DETOUR_STEP(
-                    eastNorthGoalNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
-                return s_gruntDirCenter;
+                TRY_DETOUR_STEP(eastNorthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                return None;
             } else {
                 TRY_DETOUR_DIAGONAL(
                     eastAlignedGoalNorthEastStep,
@@ -551,7 +511,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                     eastAlignedGoalNorthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthEast
+                    NE
                 );
                 TRY_DETOUR_DIAGONAL(
                     eastAlignedGoalSouthEastStep,
@@ -559,21 +519,11 @@ GruntDirectionCell __stdcall FindDetourStep(
                     eastAlignedGoalSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
-                TRY_DETOUR_STEP(
-                    eastAlignedGoalNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
-                TRY_DETOUR_STEP(
-                    eastAlignedGoalSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
-                return s_gruntDirCenter;
+                TRY_DETOUR_STEP(eastAlignedGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_STEP(eastAlignedGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                return None;
             }
             break;
         case DIR_WEST:
@@ -584,14 +534,9 @@ GruntDirectionCell __stdcall FindDetourStep(
                     westSouthGoalNorthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthWest
+                    NW
                 );
-                TRY_DETOUR_STEP(
-                    westSouthGoalNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
+                TRY_DETOUR_STEP(westSouthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
                 {
                     *pCell =
                         *westSouthGoalSouthWestStep.Set(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX);
@@ -615,17 +560,12 @@ GruntDirectionCell __stdcall FindDetourStep(
                         );
                         if ((sideY & BRICKZ_CELL_ROUTE_MASKB) != 0
                             && (sideX & BRICKZ_CELL_ROUTE_MASKB) != 0) {
-                            return s_gruntDirSouthWest;
+                            return SW;
                         }
                     }
                 }
-                TRY_DETOUR_STEP(
-                    westSouthGoalSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
-                return s_gruntDirCenter;
+                TRY_DETOUR_STEP(westSouthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                return None;
             } else if (grunt->EntrancePx().m_y > goalY) {
                 TRY_DETOUR_DIAGONAL(
                     westNorthGoalSouthWestStep,
@@ -633,28 +573,18 @@ GruntDirectionCell __stdcall FindDetourStep(
                     westNorthGoalSouthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthWest
+                    SW
                 );
-                TRY_DETOUR_STEP(
-                    westNorthGoalSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
+                TRY_DETOUR_STEP(westNorthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(
                     westNorthGoalNorthWestStep,
                     westNorthGoalNorthWestNorthSide,
                     westNorthGoalNorthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthWest
+                    NW
                 );
-                TRY_DETOUR_STEP(
-                    westNorthGoalNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
+                TRY_DETOUR_STEP(westNorthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
             } else {
                 TRY_DETOUR_DIAGONAL(
                     westAlignedGoalNorthWestStep,
@@ -662,7 +592,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                     westAlignedGoalNorthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthWest
+                    NW
                 );
                 TRY_DETOUR_DIAGONAL(
                     westAlignedGoalSouthWestStep,
@@ -670,97 +600,57 @@ GruntDirectionCell __stdcall FindDetourStep(
                     westAlignedGoalSouthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthWest
+                    SW
                 );
-                TRY_DETOUR_STEP(
-                    westAlignedGoalNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
-                TRY_DETOUR_STEP(
-                    westAlignedGoalSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
+                TRY_DETOUR_STEP(westAlignedGoalNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_STEP(westAlignedGoalSouthStep, lastX, lastY + TILE_SIZE_PX, S);
             }
             break;
         case DIR_NORTHEAST: {
             i32 deltaY = goalY - grunt->EntrancePx().m_y;
             i32 deltaX = grunt->EntrancePx().m_x - goalX;
             if (deltaX < deltaY) {
-                TRY_DETOUR_STEP(
-                    northEastXDeltaLessNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
+                TRY_DETOUR_STEP(northEastXDeltaLessNorthStep, lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(
                     northEastXDeltaLessNorthWestStep,
                     northEastXDeltaLessNorthWestNorthSide,
                     northEastXDeltaLessNorthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthWest
+                    NW
                 );
-                TRY_DETOUR_STEP(
-                    northEastXDeltaLessEastStep,
-                    lastX + TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirEast
-                );
+                TRY_DETOUR_STEP(northEastXDeltaLessEastStep, lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(
                     northEastXDeltaLessSouthEastStep,
                     northEastXDeltaLessSouthEastSouthSide,
                     northEastXDeltaLessSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
             } else if (deltaX > deltaY) {
-                TRY_DETOUR_STEP(
-                    northEastXDeltaGreaterEastStep,
-                    lastX + TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirEast
-                );
+                TRY_DETOUR_STEP(northEastXDeltaGreaterEastStep, lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(
                     northEastXDeltaGreaterSouthEastStep,
                     northEastXDeltaGreaterSouthEastSouthSide,
                     northEastXDeltaGreaterSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
-                TRY_DETOUR_STEP(
-                    northEastXDeltaGreaterNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
+                TRY_DETOUR_STEP(northEastXDeltaGreaterNorthStep, lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(
                     northEastXDeltaGreaterNorthWestStep,
                     northEastXDeltaGreaterNorthWestNorthSide,
                     northEastXDeltaGreaterNorthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthWest
+                    NW
                 );
-                return s_gruntDirCenter;
+                return None;
             } else {
-                TRY_DETOUR_STEP(
-                    northEastEqualDeltasNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
-                TRY_DETOUR_STEP(
-                    northEastEqualDeltasEastStep,
-                    lastX + TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirEast
-                );
+                TRY_DETOUR_STEP(northEastEqualDeltasNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_STEP(northEastEqualDeltasEastStep, lastX + TILE_SIZE_PX, lastY, E);
                 {
                     *pCell = *northEastEqualDeltasNorthWestStep.Set(
                         lastX - TILE_SIZE_PX,
@@ -793,7 +683,7 @@ GruntDirectionCell __stdcall FindDetourStep(
 
                         if ((sideY & BRICKZ_CELL_ROUTE_MASKB) != 0
                             && (sideX & BRICKZ_CELL_ROUTE_MASKB) != 0) {
-                            return s_gruntDirNorthWest;
+                            return NW;
                         }
                     }
                 }
@@ -803,7 +693,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                     northEastEqualDeltasSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
             }
             break;
@@ -812,85 +702,55 @@ GruntDirectionCell __stdcall FindDetourStep(
             i32 deltaY = grunt->EntrancePx().m_y - goalY;
             i32 deltaX = grunt->EntrancePx().m_x - goalX;
             if (deltaX < deltaY) {
-                TRY_DETOUR_STEP(
-                    southEastXDeltaLessSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
+                TRY_DETOUR_STEP(southEastXDeltaLessSouthStep, lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL_COPY(
                     southEastXDeltaLessSouthWestStep,
                     southEastXDeltaLessSouthWestSouthSide,
                     southEastXDeltaLessSouthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthWest
+                    SW
                 );
-                TRY_DETOUR_STEP(
-                    southEastXDeltaLessEastStep,
-                    lastX + TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirEast
-                );
+                TRY_DETOUR_STEP(southEastXDeltaLessEastStep, lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL_COPY(
                     southEastXDeltaLessNorthEastStep,
                     southEastXDeltaLessNorthEastNorthSide,
                     southEastXDeltaLessNorthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthEast
+                    NE
                 );
-                return s_gruntDirCenter;
+                return None;
             } else if (deltaX > deltaY) {
-                TRY_DETOUR_STEP(
-                    southEastXDeltaGreaterEastStep,
-                    lastX + TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirEast
-                );
+                TRY_DETOUR_STEP(southEastXDeltaGreaterEastStep, lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL_COPY(
                     southEastXDeltaGreaterNorthEastStep,
                     southEastXDeltaGreaterNorthEastNorthSide,
                     southEastXDeltaGreaterNorthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthEast
+                    NE
                 );
-                TRY_DETOUR_STEP(
-                    southEastXDeltaGreaterSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
+                TRY_DETOUR_STEP(southEastXDeltaGreaterSouthStep, lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL_COPY(
                     southEastXDeltaGreaterSouthWestStep,
                     southEastXDeltaGreaterSouthWestSouthSide,
                     southEastXDeltaGreaterSouthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthWest
+                    SW
                 );
-                return s_gruntDirCenter;
+                return None;
             } else {
-                TRY_DETOUR_STEP(
-                    southEastEqualDeltasSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
-                TRY_DETOUR_STEP(
-                    southEastEqualDeltasEastStep,
-                    lastX + TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirEast
-                );
+                TRY_DETOUR_STEP(southEastEqualDeltasSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                TRY_DETOUR_STEP(southEastEqualDeltasEastStep, lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL_COPY(
                     southEastEqualDeltasSouthWestStep,
                     southEastEqualDeltasSouthWestSouthSide,
                     southEastEqualDeltasSouthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthWest
+                    SW
                 );
                 TRY_DETOUR_DIAGONAL_COPY(
                     southEastEqualDeltasNorthEastStep,
@@ -898,7 +758,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                     southEastEqualDeltasNorthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthEast
+                    NE
                 );
             }
             break;
@@ -907,84 +767,54 @@ GruntDirectionCell __stdcall FindDetourStep(
             i32 deltaY = goalY - grunt->EntrancePx().m_y;
             i32 deltaX = goalX - grunt->EntrancePx().m_x;
             if (deltaX < deltaY) {
-                TRY_DETOUR_STEP(
-                    northWestXDeltaLessNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
+                TRY_DETOUR_STEP(northWestXDeltaLessNorthStep, lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL_COPY(
                     northWestXDeltaLessNorthEastStep,
                     northWestXDeltaLessNorthEastNorthSide,
                     northWestXDeltaLessNorthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthEast
+                    NE
                 );
-                TRY_DETOUR_STEP(
-                    northWestXDeltaLessWestStep,
-                    lastX - TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirWest
-                );
+                TRY_DETOUR_STEP(northWestXDeltaLessWestStep, lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL_COPY(
                     northWestXDeltaLessSouthWestStep,
                     northWestXDeltaLessSouthWestSouthSide,
                     northWestXDeltaLessSouthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthWest
+                    SW
                 );
             } else if (deltaX > deltaY) {
-                TRY_DETOUR_STEP(
-                    northWestXDeltaGreaterWestStep,
-                    lastX - TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirWest
-                );
+                TRY_DETOUR_STEP(northWestXDeltaGreaterWestStep, lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL_COPY(
                     northWestXDeltaGreaterSouthWestStep,
                     northWestXDeltaGreaterSouthWestSouthSide,
                     northWestXDeltaGreaterSouthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthWest
+                    SW
                 );
-                TRY_DETOUR_STEP(
-                    northWestXDeltaGreaterNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
+                TRY_DETOUR_STEP(northWestXDeltaGreaterNorthStep, lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL_COPY(
                     northWestXDeltaGreaterNorthEastStep,
                     northWestXDeltaGreaterNorthEastNorthSide,
                     northWestXDeltaGreaterNorthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthEast
+                    NE
                 );
-                return s_gruntDirCenter;
+                return None;
             } else {
-                TRY_DETOUR_STEP(
-                    northWestEqualDeltasNorthStep,
-                    lastX,
-                    lastY - TILE_SIZE_PX,
-                    s_gruntDirNorth
-                );
-                TRY_DETOUR_STEP(
-                    northWestEqualDeltasWestStep,
-                    lastX - TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirWest
-                );
+                TRY_DETOUR_STEP(northWestEqualDeltasNorthStep, lastX, lastY - TILE_SIZE_PX, N);
+                TRY_DETOUR_STEP(northWestEqualDeltasWestStep, lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL_COPY(
                     northWestEqualDeltasNorthEastStep,
                     northWestEqualDeltasNorthEastNorthSide,
                     northWestEqualDeltasNorthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthEast
+                    NE
                 );
                 TRY_DETOUR_DIAGONAL_COPY(
                     northWestEqualDeltasSouthWestStep,
@@ -992,9 +822,9 @@ GruntDirectionCell __stdcall FindDetourStep(
                     northWestEqualDeltasSouthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthWest
+                    SW
                 );
-                return s_gruntDirCenter;
+                return None;
             }
             break;
         }
@@ -1002,85 +832,55 @@ GruntDirectionCell __stdcall FindDetourStep(
             i32 deltaY = grunt->EntrancePx().m_y - goalY;
             i32 deltaX = goalX - grunt->EntrancePx().m_x;
             if (deltaX < deltaY) {
-                TRY_DETOUR_STEP(
-                    southWestXDeltaLessSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
+                TRY_DETOUR_STEP(southWestXDeltaLessSouthStep, lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL_COPY(
                     southWestXDeltaLessSouthEastStep,
                     southWestXDeltaLessSouthEastSouthSide,
                     southWestXDeltaLessSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
-                TRY_DETOUR_STEP(
-                    southWestXDeltaLessWestStep,
-                    lastX - TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirWest
-                );
+                TRY_DETOUR_STEP(southWestXDeltaLessWestStep, lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL_COPY(
                     southWestXDeltaLessNorthWestStep,
                     southWestXDeltaLessNorthWestNorthSide,
                     southWestXDeltaLessNorthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthWest
+                    NW
                 );
-                return s_gruntDirCenter;
+                return None;
             } else if (deltaX > deltaY) {
-                TRY_DETOUR_STEP(
-                    southWestXDeltaGreaterWestStep,
-                    lastX - TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirWest
-                );
+                TRY_DETOUR_STEP(southWestXDeltaGreaterWestStep, lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL_COPY(
                     southWestXDeltaGreaterNorthWestStep,
                     southWestXDeltaGreaterNorthWestNorthSide,
                     southWestXDeltaGreaterNorthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthWest
+                    NW
                 );
-                TRY_DETOUR_STEP(
-                    southWestXDeltaGreaterSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
+                TRY_DETOUR_STEP(southWestXDeltaGreaterSouthStep, lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL_COPY(
                     southWestXDeltaGreaterSouthEastStep,
                     southWestXDeltaGreaterSouthEastSouthSide,
                     southWestXDeltaGreaterSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
-                return s_gruntDirCenter;
+                return None;
             } else {
-                TRY_DETOUR_STEP(
-                    southWestEqualDeltasSouthStep,
-                    lastX,
-                    lastY + TILE_SIZE_PX,
-                    s_gruntDirSouth
-                );
-                TRY_DETOUR_STEP(
-                    southWestEqualDeltasWestStep,
-                    lastX - TILE_SIZE_PX,
-                    lastY,
-                    s_gruntDirWest
-                );
+                TRY_DETOUR_STEP(southWestEqualDeltasSouthStep, lastX, lastY + TILE_SIZE_PX, S);
+                TRY_DETOUR_STEP(southWestEqualDeltasWestStep, lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL_COPY(
                     southWestEqualDeltasSouthEastStep,
                     southWestEqualDeltasSouthEastSouthSide,
                     southWestEqualDeltasSouthEastEastSide,
                     lastX + TILE_SIZE_PX,
                     lastY + TILE_SIZE_PX,
-                    s_gruntDirSouthEast
+                    SE
                 );
                 TRY_DETOUR_DIAGONAL_COPY(
                     southWestEqualDeltasNorthWestStep,
@@ -1088,7 +888,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                     southWestEqualDeltasNorthWestWestSide,
                     lastX - TILE_SIZE_PX,
                     lastY - TILE_SIZE_PX,
-                    s_gruntDirNorthWest
+                    NW
                 );
             }
             break;
@@ -1096,7 +896,7 @@ GruntDirectionCell __stdcall FindDetourStep(
         default:
             break;
     }
-    return s_gruntDirCenter;
+    return None;
 }
 
 // @early-stop

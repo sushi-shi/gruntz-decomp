@@ -49,12 +49,12 @@ CActionArea::CActionArea(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BAS
 RVA_COMPGEN(0x00007fa0, 0x1e, ??_GCActionArea@@UAEPAXI@Z)
 RVA_COMPGEN(0x00007fd0, 0x44, ??1CActionArea@@UAE@XZ)
 
-RVA_DYNINIT(0x00008040, 0xa, CActRegPool<CActionArea>::s_table)
-RVA_DYNINIT(0x00008060, 0x15, CActRegPool<CActionArea>::s_table)
-RVA_DYNINIT(0x00008090, 0xe, CActRegPool<CActionArea>::s_table)
-RVA_DYNINIT(0x000080b0, 0x1f, CActRegPool<CActionArea>::s_table)
-template<> DATA(0x00229388)
-CActReg CActRegPool<CActionArea>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x00008040, 0xa, CActionArea::m_stateMap)
+RVA_DYNINIT(0x00008060, 0x15, CActionArea::m_stateMap)
+RVA_DYNINIT(0x00008090, 0xe, CActionArea::m_stateMap)
+RVA_DYNINIT(0x000080b0, 0x1f, CActionArea::m_stateMap)
+DATA(0x00229388)
+CActReg CActionArea::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000080e0, 0x102)
 void CActionArea::ProcessState(u32 id) {
@@ -65,7 +65,7 @@ RVA(0x00008240, 0x18d)
 void CActionArea::BuildStateMap() {
     ACT_NAME_ID(id, "A")
 
-    CActRegPool<CActionArea>::s_table[id] = static_cast<CActHandler>(&CActionArea::Idle);
+    CActionArea::m_stateMap[id] = static_cast<CActHandler>(&CActionArea::Idle);
 }
 
 RVA(0x00008440, 0xfe)

@@ -114,12 +114,12 @@ CWarpStonePad::CWarpStonePad(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE
     SET_ANIMATION_ACT("A");
 }
 
-RVA_DYNINIT(0x0010d820, 0xa, CActRegPool<CWarpStonePad>::s_table)
-RVA_DYNINIT(0x0010d840, 0x15, CActRegPool<CWarpStonePad>::s_table)
-RVA_DYNINIT(0x0010d870, 0xe, CActRegPool<CWarpStonePad>::s_table)
-RVA_DYNINIT(0x0010d890, 0x1f, CActRegPool<CWarpStonePad>::s_table)
-template<> DATA(0x0024e6a0)
-CActReg CActRegPool<CWarpStonePad>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0010d820, 0xa, CWarpStonePad::m_stateMap)
+RVA_DYNINIT(0x0010d840, 0x15, CWarpStonePad::m_stateMap)
+RVA_DYNINIT(0x0010d870, 0xe, CWarpStonePad::m_stateMap)
+RVA_DYNINIT(0x0010d890, 0x1f, CWarpStonePad::m_stateMap)
+DATA(0x0024e6a0)
+CActReg CWarpStonePad::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010d8c0, 0x102)
 void CWarpStonePad::ProcessState(u32 id) {
@@ -128,7 +128,7 @@ void CWarpStonePad::ProcessState(u32 id) {
 
 RVA(0x0010da20, 0x18d)
 void CWarpStonePad::BuildStateMap() {
-    REGISTER_ACT(CActRegPool<CWarpStonePad>::s_table, "A", &CWarpStonePad::Idle);
+    REGISTER_ACT(CWarpStonePad::m_stateMap, "A", &CWarpStonePad::Idle);
 }
 
 RVA(0x0010dc20, 0x3)
@@ -146,12 +146,12 @@ CTileTriggerSwitch::CTileTriggerSwitch(CDynamic* obj)
     Hide();
 }
 
-RVA_DYNINIT(0x0010de00, 0xa, CActRegPool<CTileTriggerSwitch>::s_table)
-RVA_DYNINIT(0x0010de20, 0x15, CActRegPool<CTileTriggerSwitch>::s_table)
-RVA_DYNINIT(0x0010de50, 0xe, CActRegPool<CTileTriggerSwitch>::s_table)
-RVA_DYNINIT(0x0010de70, 0x1f, CActRegPool<CTileTriggerSwitch>::s_table)
-template<> DATA(0x0024e798)
-CActReg CActRegPool<CTileTriggerSwitch>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0010de00, 0xa, CTileTriggerSwitch::m_stateMap)
+RVA_DYNINIT(0x0010de20, 0x15, CTileTriggerSwitch::m_stateMap)
+RVA_DYNINIT(0x0010de50, 0xe, CTileTriggerSwitch::m_stateMap)
+RVA_DYNINIT(0x0010de70, 0x1f, CTileTriggerSwitch::m_stateMap)
+DATA(0x0024e798)
+CActReg CTileTriggerSwitch::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010dea0, 0x102)
 void CTileTriggerSwitch::ProcessState(u32 id) {
@@ -160,7 +160,7 @@ void CTileTriggerSwitch::ProcessState(u32 id) {
 
 RVA(0x0010e000, 0x18d)
 void CTileTriggerSwitch::BuildStateMap() {
-    REGISTER_ACT(CActRegPool<CTileTriggerSwitch>::s_table, "A", &CTileTriggerSwitch::Idle);
+    REGISTER_ACT(CTileTriggerSwitch::m_stateMap, "A", &CTileTriggerSwitch::Idle);
 }
 
 RVA(0x0010e200, 0x3)
@@ -183,12 +183,12 @@ CTileTrigger::CTileTrigger(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_B
     m_object->m_id = CellKey(tileX, tileY);
 }
 
-RVA_DYNINIT(0x0010e400, 0xa, CActRegPool<CTileTrigger>::s_table)
-RVA_DYNINIT(0x0010e420, 0x15, CActRegPool<CTileTrigger>::s_table)
-RVA_DYNINIT(0x0010e450, 0xe, CActRegPool<CTileTrigger>::s_table)
-RVA_DYNINIT(0x0010e470, 0x1f, CActRegPool<CTileTrigger>::s_table)
-template<> DATA(0x0024e810)
-CActReg CActRegPool<CTileTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0010e400, 0xa, CTileTrigger::m_stateMap)
+RVA_DYNINIT(0x0010e420, 0x15, CTileTrigger::m_stateMap)
+RVA_DYNINIT(0x0010e450, 0xe, CTileTrigger::m_stateMap)
+RVA_DYNINIT(0x0010e470, 0x1f, CTileTrigger::m_stateMap)
+DATA(0x0024e810)
+CActReg CTileTrigger::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010e4a0, 0x102)
 void CTileTrigger::ProcessState(u32 id) {
@@ -197,7 +197,7 @@ void CTileTrigger::ProcessState(u32 id) {
 
 RVA(0x0010e600, 0x18d)
 void CTileTrigger::BuildStateMap() {
-    REGISTER_ACT(CActRegPool<CTileTrigger>::s_table, "A", &CTileTrigger::Idle);
+    REGISTER_ACT(CTileTrigger::m_stateMap, "A", &CTileTrigger::Idle);
 }
 
 // @early-stop
@@ -215,12 +215,12 @@ CBrickz::CBrickz(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWap
     m_object->m_id = CellKey(tileX, tileY);
 }
 
-RVA_DYNINIT(0x0010e9e0, 0xa, CActRegPool<CBrickz>::s_table)
-RVA_DYNINIT(0x0010ea00, 0x15, CActRegPool<CBrickz>::s_table)
-RVA_DYNINIT(0x0010ea30, 0xe, CActRegPool<CBrickz>::s_table)
-RVA_DYNINIT(0x0010ea50, 0x1f, CActRegPool<CBrickz>::s_table)
-template<> DATA(0x0024e7c0)
-CActReg CActRegPool<CBrickz>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0010e9e0, 0xa, CBrickz::m_stateMap)
+RVA_DYNINIT(0x0010ea00, 0x15, CBrickz::m_stateMap)
+RVA_DYNINIT(0x0010ea30, 0xe, CBrickz::m_stateMap)
+RVA_DYNINIT(0x0010ea50, 0x1f, CBrickz::m_stateMap)
+DATA(0x0024e7c0)
+CActReg CBrickz::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010ea80, 0x102)
 void CBrickz::ProcessState(u32 id) {
@@ -229,7 +229,7 @@ void CBrickz::ProcessState(u32 id) {
 
 RVA(0x0010ebe0, 0x18d)
 void CBrickz::BuildStateMap() {
-    REGISTER_ACT(CActRegPool<CBrickz>::s_table, "A", &CBrickz::Idle);
+    REGISTER_ACT(CBrickz::m_stateMap, "A", &CBrickz::Idle);
 }
 
 RVA(0x0010ede0, 0x3)
@@ -293,12 +293,12 @@ CCheckpointTrigger::CCheckpointTrigger(CDynamic* obj)
     }
 }
 
-RVA_DYNINIT(0x0010f140, 0xa, CActRegPool<CCheckpointTrigger>::s_table)
-RVA_DYNINIT(0x0010f160, 0x15, CActRegPool<CCheckpointTrigger>::s_table)
-RVA_DYNINIT(0x0010f190, 0xe, CActRegPool<CCheckpointTrigger>::s_table)
-RVA_DYNINIT(0x0010f1b0, 0x1f, CActRegPool<CCheckpointTrigger>::s_table)
-template<> DATA(0x0024e7e8)
-CActReg CActRegPool<CCheckpointTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0010f140, 0xa, CCheckpointTrigger::m_stateMap)
+RVA_DYNINIT(0x0010f160, 0x15, CCheckpointTrigger::m_stateMap)
+RVA_DYNINIT(0x0010f190, 0xe, CCheckpointTrigger::m_stateMap)
+RVA_DYNINIT(0x0010f1b0, 0x1f, CCheckpointTrigger::m_stateMap)
+DATA(0x0024e7e8)
+CActReg CCheckpointTrigger::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010f1e0, 0x102)
 void CCheckpointTrigger::ProcessState(u32 id) {
@@ -307,8 +307,8 @@ void CCheckpointTrigger::ProcessState(u32 id) {
 
 RVA(0x0010f340, 0x2ac)
 void CCheckpointTrigger::BuildStateMap() {
-    REGISTER_ACT(CActRegPool<CCheckpointTrigger>::s_table, "A", &CCheckpointTrigger::Unset);
-    REGISTER_ACT(CActRegPool<CCheckpointTrigger>::s_table, "B", &CCheckpointTrigger::Set);
+    REGISTER_ACT(CCheckpointTrigger::m_stateMap, "A", &CCheckpointTrigger::Unset);
+    REGISTER_ACT(CCheckpointTrigger::m_stateMap, "B", &CCheckpointTrigger::Set);
 }
 
 RVA(0x0010f6a0, 0x235)
@@ -437,12 +437,12 @@ CTileTriggerTransition::CTileTriggerTransition(CDynamic* obj)
     m_object->SetSortKey(0);
 }
 
-RVA_DYNINIT(0x0010fc70, 0xa, CActRegPool<CTileTriggerTransition>::s_table)
-RVA_DYNINIT(0x0010fc90, 0x15, CActRegPool<CTileTriggerTransition>::s_table)
-RVA_DYNINIT(0x0010fcc0, 0xe, CActRegPool<CTileTriggerTransition>::s_table)
-RVA_DYNINIT(0x0010fce0, 0x1f, CActRegPool<CTileTriggerTransition>::s_table)
-template<> DATA(0x0024e720)
-CActReg CActRegPool<CTileTriggerTransition>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0010fc70, 0xa, CTileTriggerTransition::m_stateMap)
+RVA_DYNINIT(0x0010fc90, 0x15, CTileTriggerTransition::m_stateMap)
+RVA_DYNINIT(0x0010fcc0, 0xe, CTileTriggerTransition::m_stateMap)
+RVA_DYNINIT(0x0010fce0, 0x1f, CTileTriggerTransition::m_stateMap)
+DATA(0x0024e720)
+CActReg CTileTriggerTransition::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010fd10, 0x102)
 void CTileTriggerTransition::ProcessState(u32 id) {
@@ -451,7 +451,7 @@ void CTileTriggerTransition::ProcessState(u32 id) {
 
 RVA(0x0010fe70, 0x18d)
 void CTileTriggerTransition::BuildStateMap() {
-    REGISTER_ACT(CActRegPool<CTileTriggerTransition>::s_table, "A", &CTileTriggerTransition::Idle);
+    REGISTER_ACT(CTileTriggerTransition::m_stateMap, "A", &CTileTriggerTransition::Idle);
 }
 
 RVA(0x00110070, 0x71)

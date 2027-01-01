@@ -10,6 +10,7 @@
 
 class CToobSpikez : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     CToobSpikez() {}
     CToobSpikez(CDynamic* obj);
 

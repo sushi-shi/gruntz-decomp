@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <Enums.h>
+#include <Gruntz/ActReg.h>
 #include <Gruntz/ClockInterval.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
@@ -19,6 +20,8 @@ GZ_ENUM_END(ObjectDropScope)
 
 class CObjectDropper : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
+
 public:
     RVA(0x000124a0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {

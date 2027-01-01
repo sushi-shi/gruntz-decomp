@@ -35,24 +35,24 @@
 
 #include <stddef.h>
 
-RVA_DYNINIT(0x00046580, 0x5, s_gruntDirNorth)
-RVA_DYNINIT(0x000465a0, 0x1a, s_gruntDirNorth)
-RVA_DYNINIT(0x000465d0, 0x5, s_gruntDirNorthEast)
-RVA_DYNINIT(0x000465f0, 0x1a, s_gruntDirNorthEast)
-RVA_DYNINIT(0x00046620, 0x5, s_gruntDirEast)
-RVA_DYNINIT(0x00046640, 0x1f, s_gruntDirEast)
-RVA_DYNINIT(0x00046670, 0x5, s_gruntDirSouthEast)
-RVA_DYNINIT(0x00046690, 0x1a, s_gruntDirSouthEast)
-RVA_DYNINIT(0x000466c0, 0x5, s_gruntDirSouth)
-RVA_DYNINIT(0x000466e0, 0x1f, s_gruntDirSouth)
-RVA_DYNINIT(0x00046710, 0x5, s_gruntDirSouthWest)
-RVA_DYNINIT(0x00046730, 0x1f, s_gruntDirSouthWest)
-RVA_DYNINIT(0x00046760, 0x5, s_gruntDirWest)
-RVA_DYNINIT(0x00046780, 0x1f, s_gruntDirWest)
-RVA_DYNINIT(0x000467b0, 0x5, s_gruntDirNorthWest)
-RVA_DYNINIT(0x000467d0, 0x17, s_gruntDirNorthWest)
-RVA_DYNINIT(0x00046800, 0x5, s_gruntDirCenter)
-RVA_DYNINIT(0x00046820, 0x1a, s_gruntDirCenter)
+RVA_DYNINIT(0x00046580, 0x5, N)
+RVA_DYNINIT(0x000465a0, 0x1a, N)
+RVA_DYNINIT(0x000465d0, 0x5, NE)
+RVA_DYNINIT(0x000465f0, 0x1a, NE)
+RVA_DYNINIT(0x00046620, 0x5, E)
+RVA_DYNINIT(0x00046640, 0x1f, E)
+RVA_DYNINIT(0x00046670, 0x5, SE)
+RVA_DYNINIT(0x00046690, 0x1a, SE)
+RVA_DYNINIT(0x000466c0, 0x5, S)
+RVA_DYNINIT(0x000466e0, 0x1f, S)
+RVA_DYNINIT(0x00046710, 0x5, SW)
+RVA_DYNINIT(0x00046730, 0x1f, SW)
+RVA_DYNINIT(0x00046760, 0x5, W)
+RVA_DYNINIT(0x00046780, 0x1f, W)
+RVA_DYNINIT(0x000467b0, 0x5, NW)
+RVA_DYNINIT(0x000467d0, 0x17, NW)
+RVA_DYNINIT(0x00046800, 0x5, None)
+RVA_DYNINIT(0x00046820, 0x1a, None)
 
 RVA(0x00046850, 0xf1)
 i32 Particlez(CDynamic* owner) {
@@ -73,12 +73,12 @@ CParticlez::CParticlez(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE)
     m_object->m_dirty.Validate();
 }
 
-RVA_DYNINIT(0x00046c90, 0xa, CActRegPool<CParticlez>::s_table)
-RVA_DYNINIT(0x00046cb0, 0x15, CActRegPool<CParticlez>::s_table)
-RVA_DYNINIT(0x00046ce0, 0xe, CActRegPool<CParticlez>::s_table)
-RVA_DYNINIT(0x00046d00, 0x1f, CActRegPool<CParticlez>::s_table)
-template<> DATA(0x00244870)
-CActReg CActRegPool<CParticlez>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x00046c90, 0xa, CParticlez::m_stateMap)
+RVA_DYNINIT(0x00046cb0, 0x15, CParticlez::m_stateMap)
+RVA_DYNINIT(0x00046ce0, 0xe, CParticlez::m_stateMap)
+RVA_DYNINIT(0x00046d00, 0x1f, CParticlez::m_stateMap)
+DATA(0x00244870)
+CActReg CParticlez::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00046d30, 0x102)
 void CParticlez::ProcessState(u32 id) {
@@ -88,7 +88,7 @@ void CParticlez::ProcessState(u32 id) {
 RVA(0x00046e90, 0x18d)
 void CParticlez::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CParticlez>::s_table[id] = static_cast<CActHandler>(&CParticlez::Idle);
+    CParticlez::m_stateMap[id] = static_cast<CActHandler>(&CParticlez::Idle);
 }
 
 RVA(0x00047090, 0x39)
@@ -108,12 +108,12 @@ CExplosion::CExplosion(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE)
     m_object->m_dirty.Validate();
 }
 
-RVA_DYNINIT(0x000472b0, 0xa, CActRegPool<CExplosion>::s_table)
-RVA_DYNINIT(0x000472d0, 0x15, CActRegPool<CExplosion>::s_table)
-RVA_DYNINIT(0x00047300, 0xe, CActRegPool<CExplosion>::s_table)
-RVA_DYNINIT(0x00047320, 0x1f, CActRegPool<CExplosion>::s_table)
-template<> DATA(0x002447f8)
-CActReg CActRegPool<CExplosion>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000472b0, 0xa, CExplosion::m_stateMap)
+RVA_DYNINIT(0x000472d0, 0x15, CExplosion::m_stateMap)
+RVA_DYNINIT(0x00047300, 0xe, CExplosion::m_stateMap)
+RVA_DYNINIT(0x00047320, 0x1f, CExplosion::m_stateMap)
+DATA(0x002447f8)
+CActReg CExplosion::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00047350, 0x102)
 void CExplosion::ProcessState(u32 id) {
@@ -123,7 +123,7 @@ void CExplosion::ProcessState(u32 id) {
 RVA(0x000474b0, 0x18d)
 void CExplosion::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CExplosion>::s_table[id] = static_cast<CActHandler>(&CExplosion::Idle);
+    CExplosion::m_stateMap[id] = static_cast<CActHandler>(&CExplosion::Idle);
 }
 
 RVA(0x000476b0, 0x69)

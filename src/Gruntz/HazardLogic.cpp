@@ -152,12 +152,12 @@ CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_B
     m_overshoot = 0.0;
 }
 
-RVA_DYNINIT(0x000afd40, 0xa, CActRegPool<CRollingBall>::s_table)
-RVA_DYNINIT(0x000afd60, 0x15, CActRegPool<CRollingBall>::s_table)
-RVA_DYNINIT(0x000afd90, 0xe, CActRegPool<CRollingBall>::s_table)
-RVA_DYNINIT(0x000afdb0, 0x1f, CActRegPool<CRollingBall>::s_table)
-template<> DATA(0x002461b0)
-CActReg CActRegPool<CRollingBall>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000afd40, 0xa, CRollingBall::m_stateMap)
+RVA_DYNINIT(0x000afd60, 0x15, CRollingBall::m_stateMap)
+RVA_DYNINIT(0x000afd90, 0xe, CRollingBall::m_stateMap)
+RVA_DYNINIT(0x000afdb0, 0x1f, CRollingBall::m_stateMap)
+DATA(0x002461b0)
+CActReg CRollingBall::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000afde0, 0x102)
 void CRollingBall::ProcessState(u32 id) {
@@ -167,7 +167,7 @@ void CRollingBall::ProcessState(u32 id) {
 RVA(0x000aff40, 0x18d)
 void CRollingBall::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CRollingBall>::s_table[id] = static_cast<CActHandler>(&CRollingBall::Idle);
+    CRollingBall::m_stateMap[id] = static_cast<CActHandler>(&CRollingBall::Idle);
 }
 
 RVA(0x000b0140, 0xba8)
@@ -595,12 +595,12 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE)
     }
 }
 
-RVA_DYNINIT(0x000b1590, 0xa, CActRegPool<CSpotLight>::s_table)
-RVA_DYNINIT(0x000b15b0, 0x15, CActRegPool<CSpotLight>::s_table)
-RVA_DYNINIT(0x000b15e0, 0xe, CActRegPool<CSpotLight>::s_table)
-RVA_DYNINIT(0x000b1600, 0x1f, CActRegPool<CSpotLight>::s_table)
-template<> DATA(0x00246188)
-CActReg CActRegPool<CSpotLight>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000b1590, 0xa, CSpotLight::m_stateMap)
+RVA_DYNINIT(0x000b15b0, 0x15, CSpotLight::m_stateMap)
+RVA_DYNINIT(0x000b15e0, 0xe, CSpotLight::m_stateMap)
+RVA_DYNINIT(0x000b1600, 0x1f, CSpotLight::m_stateMap)
+DATA(0x00246188)
+CActReg CSpotLight::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000b1630, 0x102)
 void CSpotLight::ProcessState(u32 id) {
@@ -610,10 +610,10 @@ void CSpotLight::ProcessState(u32 id) {
 RVA(0x000b1790, 0x2ac)
 void CSpotLight::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CSpotLight>::s_table[id] = static_cast<CActHandler>(&CSpotLight::Idle);
+    CSpotLight::m_stateMap[id] = static_cast<CActHandler>(&CSpotLight::Idle);
 
     ACT_NAME_ID(id2, "B")
-    CActRegPool<CSpotLight>::s_table[id2] = static_cast<CActHandler>(&CSpotLight::UpdateHolding);
+    CSpotLight::m_stateMap[id2] = static_cast<CActHandler>(&CSpotLight::UpdateHolding);
 }
 
 RVA(0x000b1af0, 0x318)
@@ -817,12 +817,12 @@ CKitchenSlime::CKitchenSlime(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE
     CLEAR_OBJECT_AREA
 }
 
-RVA_DYNINIT(0x000b28a0, 0xa, CActRegPool<CKitchenSlime>::s_table)
-RVA_DYNINIT(0x000b28c0, 0x15, CActRegPool<CKitchenSlime>::s_table)
-RVA_DYNINIT(0x000b28f0, 0xe, CActRegPool<CKitchenSlime>::s_table)
-RVA_DYNINIT(0x000b2910, 0x1f, CActRegPool<CKitchenSlime>::s_table)
-template<> DATA(0x00246228)
-CActReg CActRegPool<CKitchenSlime>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000b28a0, 0xa, CKitchenSlime::m_stateMap)
+RVA_DYNINIT(0x000b28c0, 0x15, CKitchenSlime::m_stateMap)
+RVA_DYNINIT(0x000b28f0, 0xe, CKitchenSlime::m_stateMap)
+RVA_DYNINIT(0x000b2910, 0x1f, CKitchenSlime::m_stateMap)
+DATA(0x00246228)
+CActReg CKitchenSlime::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000b2940, 0x102)
 void CKitchenSlime::ProcessState(u32 id) {
@@ -833,7 +833,7 @@ RVA(0x000b2aa0, 0x18d)
 void CKitchenSlime::BuildStateMap() {
     ACT_NAME_ID(id, "A")
 
-    CActRegPool<CKitchenSlime>::s_table[id] = static_cast<CActHandler>(&CKitchenSlime::Idle);
+    CKitchenSlime::m_stateMap[id] = static_cast<CActHandler>(&CKitchenSlime::Idle);
 }
 
 RVA(0x000b2ca0, 0x29c)
@@ -1109,12 +1109,12 @@ CPathHazard::CPathHazard(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BAS
     }
 }
 
-RVA_DYNINIT(0x000b3ac0, 0xa, CActRegPool<CPathHazard>::s_table)
-RVA_DYNINIT(0x000b3ae0, 0x15, CActRegPool<CPathHazard>::s_table)
-RVA_DYNINIT(0x000b3b10, 0xe, CActRegPool<CPathHazard>::s_table)
-RVA_DYNINIT(0x000b3b30, 0x1f, CActRegPool<CPathHazard>::s_table)
-template<> DATA(0x00246250)
-CActReg CActRegPool<CPathHazard>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000b3ac0, 0xa, CPathHazard::m_stateMap)
+RVA_DYNINIT(0x000b3ae0, 0x15, CPathHazard::m_stateMap)
+RVA_DYNINIT(0x000b3b10, 0xe, CPathHazard::m_stateMap)
+RVA_DYNINIT(0x000b3b30, 0x1f, CPathHazard::m_stateMap)
+DATA(0x00246250)
+CActReg CPathHazard::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000b3b60, 0x102)
 void CPathHazard::ProcessState(u32 id) {
@@ -1124,11 +1124,10 @@ void CPathHazard::ProcessState(u32 id) {
 RVA(0x000b3cc0, 0x2ac)
 void CPathHazard::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CPathHazard>::s_table[id] =
-        static_cast<CActHandler>(&CPathHazard::HandleMovementAct);
+    CPathHazard::m_stateMap[id] = static_cast<CActHandler>(&CPathHazard::HandleMovementAct);
 
     ACT_NAME_ID(id2, "B")
-    CActRegPool<CPathHazard>::s_table[id2] = static_cast<CActHandler>(&CPathHazard::HandlePauseAct);
+    CPathHazard::m_stateMap[id2] = static_cast<CActHandler>(&CPathHazard::HandlePauseAct);
 }
 
 inline b32 CPathHazard::CheckGruntContact() {

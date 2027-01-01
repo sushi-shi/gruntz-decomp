@@ -87,24 +87,24 @@
 #include <stdlib.h>
 #include <string.h>
 
-RVA_DYNINIT(0x00058f60, 0x5, s_gruntDirNorth)
-RVA_DYNINIT(0x00058f80, 0x1a, s_gruntDirNorth)
-RVA_DYNINIT(0x00058fb0, 0x5, s_gruntDirNorthEast)
-RVA_DYNINIT(0x00058fd0, 0x1a, s_gruntDirNorthEast)
-RVA_DYNINIT(0x00059000, 0x5, s_gruntDirEast)
-RVA_DYNINIT(0x00059020, 0x1f, s_gruntDirEast)
-RVA_DYNINIT(0x00059050, 0x5, s_gruntDirSouthEast)
-RVA_DYNINIT(0x00059070, 0x1a, s_gruntDirSouthEast)
-RVA_DYNINIT(0x000590a0, 0x5, s_gruntDirSouth)
-RVA_DYNINIT(0x000590c0, 0x1f, s_gruntDirSouth)
-RVA_DYNINIT(0x000590f0, 0x5, s_gruntDirSouthWest)
-RVA_DYNINIT(0x00059110, 0x1f, s_gruntDirSouthWest)
-RVA_DYNINIT(0x00059140, 0x5, s_gruntDirWest)
-RVA_DYNINIT(0x00059160, 0x1f, s_gruntDirWest)
-RVA_DYNINIT(0x00059190, 0x5, s_gruntDirNorthWest)
-RVA_DYNINIT(0x000591b0, 0x17, s_gruntDirNorthWest)
-RVA_DYNINIT(0x000591e0, 0x5, s_gruntDirCenter)
-RVA_DYNINIT(0x00059200, 0x1a, s_gruntDirCenter)
+RVA_DYNINIT(0x00058f60, 0x5, N)
+RVA_DYNINIT(0x00058f80, 0x1a, N)
+RVA_DYNINIT(0x00058fb0, 0x5, NE)
+RVA_DYNINIT(0x00058fd0, 0x1a, NE)
+RVA_DYNINIT(0x00059000, 0x5, E)
+RVA_DYNINIT(0x00059020, 0x1f, E)
+RVA_DYNINIT(0x00059050, 0x5, SE)
+RVA_DYNINIT(0x00059070, 0x1a, SE)
+RVA_DYNINIT(0x000590a0, 0x5, S)
+RVA_DYNINIT(0x000590c0, 0x1f, S)
+RVA_DYNINIT(0x000590f0, 0x5, SW)
+RVA_DYNINIT(0x00059110, 0x1f, SW)
+RVA_DYNINIT(0x00059140, 0x5, W)
+RVA_DYNINIT(0x00059160, 0x1f, W)
+RVA_DYNINIT(0x00059190, 0x5, NW)
+RVA_DYNINIT(0x000591b0, 0x17, NW)
+RVA_DYNINIT(0x000591e0, 0x5, None)
+RVA_DYNINIT(0x00059200, 0x1a, None)
 
 // Percent of health lost: [defender's tool][attacker's tool].
 DATA(0x001e9788)
@@ -481,95 +481,63 @@ b32 CGrunt::ApplyCombatHitEffects(
     if (attackKind == PICKUP_WINGZ) {
         switch (static_cast<GruntDirection>(rand() % IDX(DIR_RING_COUNT) + IDX(DIR_NORTH))) {
             case DIR_NORTHEAST:
-                SETDIR(
-                    s_gruntDirSouthWest,
-                    m_lastTilePx.m_x + TILE_SIZE_PX,
-                    m_lastTilePx.m_y - TILE_SIZE_PX
-                );
+                SETDIR(SW, m_lastTilePx.m_x + TILE_SIZE_PX, m_lastTilePx.m_y - TILE_SIZE_PX);
                 break;
             case DIR_EAST:
-                SETDIR(s_gruntDirWest, m_lastTilePx.m_x + TILE_SIZE_PX, m_lastTilePx.m_y);
+                SETDIR(W, m_lastTilePx.m_x + TILE_SIZE_PX, m_lastTilePx.m_y);
                 break;
             case DIR_SOUTHEAST:
-                SETDIR(
-                    s_gruntDirNorthWest,
-                    m_lastTilePx.m_x + TILE_SIZE_PX,
-                    m_lastTilePx.m_y + TILE_SIZE_PX
-                );
+                SETDIR(NW, m_lastTilePx.m_x + TILE_SIZE_PX, m_lastTilePx.m_y + TILE_SIZE_PX);
                 break;
             case DIR_SOUTH:
-                SETDIR(s_gruntDirNorth, m_lastTilePx.m_x, m_lastTilePx.m_y + TILE_SIZE_PX);
+                SETDIR(N, m_lastTilePx.m_x, m_lastTilePx.m_y + TILE_SIZE_PX);
                 break;
             case DIR_SOUTHWEST:
-                SETDIR(
-                    s_gruntDirNorthEast,
-                    m_lastTilePx.m_x - TILE_SIZE_PX,
-                    m_lastTilePx.m_y + TILE_SIZE_PX
-                );
+                SETDIR(NE, m_lastTilePx.m_x - TILE_SIZE_PX, m_lastTilePx.m_y + TILE_SIZE_PX);
                 break;
             case DIR_WEST:
-                SETDIR(s_gruntDirEast, m_lastTilePx.m_x - TILE_SIZE_PX, m_lastTilePx.m_y);
+                SETDIR(E, m_lastTilePx.m_x - TILE_SIZE_PX, m_lastTilePx.m_y);
                 break;
             case DIR_NORTHWEST:
-                SETDIR(
-                    s_gruntDirSouthEast,
-                    m_lastTilePx.m_x - TILE_SIZE_PX,
-                    m_lastTilePx.m_y - TILE_SIZE_PX
-                );
+                SETDIR(SE, m_lastTilePx.m_x - TILE_SIZE_PX, m_lastTilePx.m_y - TILE_SIZE_PX);
                 break;
             default:
-                SETDIR(s_gruntDirSouth, m_lastTilePx.m_x, m_lastTilePx.m_y - TILE_SIZE_PX);
+                SETDIR(S, m_lastTilePx.m_x, m_lastTilePx.m_y - TILE_SIZE_PX);
                 break;
         }
     } else if (dx == 0) {
         if (srcPxY > m_object->m_screenY) {
-            SETDIR(s_gruntDirSouth, m_lastTilePx.m_x, m_lastTilePx.m_y - TILE_SIZE_PX);
+            SETDIR(S, m_lastTilePx.m_x, m_lastTilePx.m_y - TILE_SIZE_PX);
         } else if (srcPxY < m_object->m_screenY) {
-            SETDIR(s_gruntDirNorth, m_lastTilePx.m_x, m_lastTilePx.m_y + TILE_SIZE_PX);
+            SETDIR(N, m_lastTilePx.m_x, m_lastTilePx.m_y + TILE_SIZE_PX);
         }
     } else {
         float slope = static_cast<float>(dy) / dx;
         if (slope > 2.0f || slope < -2.0f) {
             if (srcPxY > m_object->m_screenY) {
-                SETDIR(s_gruntDirSouth, m_lastTilePx.m_x, m_lastTilePx.m_y - TILE_SIZE_PX);
+                SETDIR(S, m_lastTilePx.m_x, m_lastTilePx.m_y - TILE_SIZE_PX);
             } else {
-                SETDIR(s_gruntDirNorth, m_lastTilePx.m_x, m_lastTilePx.m_y + TILE_SIZE_PX);
+                SETDIR(N, m_lastTilePx.m_x, m_lastTilePx.m_y + TILE_SIZE_PX);
             }
         } else if (slope > 0.5 || slope < -0.5) {
             if (slope > 0.5) {
                 if (srcPxX > m_object->m_screenX) {
-                    SETDIR(
-                        s_gruntDirSouthEast,
-                        m_lastTilePx.m_x - TILE_SIZE_PX,
-                        m_lastTilePx.m_y - TILE_SIZE_PX
-                    );
+                    SETDIR(SE, m_lastTilePx.m_x - TILE_SIZE_PX, m_lastTilePx.m_y - TILE_SIZE_PX);
                 } else {
-                    SETDIR(
-                        s_gruntDirNorthWest,
-                        m_lastTilePx.m_x + TILE_SIZE_PX,
-                        m_lastTilePx.m_y + TILE_SIZE_PX
-                    );
+                    SETDIR(NW, m_lastTilePx.m_x + TILE_SIZE_PX, m_lastTilePx.m_y + TILE_SIZE_PX);
                 }
             } else if (slope < -0.5) {
                 if (srcPxX > m_object->m_screenX) {
-                    SETDIR(
-                        s_gruntDirNorthEast,
-                        m_lastTilePx.m_x - TILE_SIZE_PX,
-                        m_lastTilePx.m_y + TILE_SIZE_PX
-                    );
+                    SETDIR(NE, m_lastTilePx.m_x - TILE_SIZE_PX, m_lastTilePx.m_y + TILE_SIZE_PX);
                 } else {
-                    SETDIR(
-                        s_gruntDirSouthWest,
-                        m_lastTilePx.m_x + TILE_SIZE_PX,
-                        m_lastTilePx.m_y - TILE_SIZE_PX
-                    );
+                    SETDIR(SW, m_lastTilePx.m_x + TILE_SIZE_PX, m_lastTilePx.m_y - TILE_SIZE_PX);
                 }
             }
         } else {
             if (srcPxX > m_object->m_screenX) {
-                SETDIR(s_gruntDirEast, m_lastTilePx.m_x - TILE_SIZE_PX, m_lastTilePx.m_y);
+                SETDIR(E, m_lastTilePx.m_x - TILE_SIZE_PX, m_lastTilePx.m_y);
             } else {
-                SETDIR(s_gruntDirWest, m_lastTilePx.m_x + TILE_SIZE_PX, m_lastTilePx.m_y);
+                SETDIR(W, m_lastTilePx.m_x + TILE_SIZE_PX, m_lastTilePx.m_y);
             }
         }
     }

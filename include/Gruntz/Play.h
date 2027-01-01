@@ -441,7 +441,7 @@ extern i32 g_flipProfileMs;
 extern b32 g_playerColorAvailable[TINT_COUNT];
 
 extern i32 g_lastLevelNum;
-extern GruntDeathType g_areaHazardDeath;
+extern GruntDeathType g_nHazardDeath;
 extern b32 g_levelBias100;
 extern char* g_colorNames[];
 extern char* g_difficultyNames[];

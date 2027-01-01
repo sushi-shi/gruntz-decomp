@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <Enums.h>
+#include <Gruntz/ActReg.h>
 #include <Gruntz/ClockInterval.h>
 #include <Gruntz/HaznColl.h>
 #include <Gruntz/LogicTypeId.h>
@@ -18,6 +19,7 @@ GZ_ENUM_END(ActionAreaColor)
 
 class CActionArea : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     static void BuildStateMap();
     CActionArea() {}
     CActionArea(CDynamic* obj);

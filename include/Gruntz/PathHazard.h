@@ -5,6 +5,7 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
+#include <Gruntz/ActReg.h>
 #include <Gruntz/ClockInterval.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/FrameClock.h>
@@ -27,6 +28,7 @@ GZ_ENUM_CONST_END(RainCloudShade)
 
 class CPathHazard : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     static void BuildStateMap();
     virtual b32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
 

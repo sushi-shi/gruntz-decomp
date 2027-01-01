@@ -3,12 +3,14 @@
 
 #include <rva.h>
 
+#include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 
 class CTileTriggerSwitch : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     RVA(0x00011030, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_TILETRIGGERSWITCH;

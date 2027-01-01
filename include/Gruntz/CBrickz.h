@@ -3,12 +3,14 @@
 
 #include <rva.h>
 
+#include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 
 class CBrickz : public CUserLogic, public CWapX {
 public:
+    static CActReg m_stateMap;
     CBrickz() {}
     CBrickz(CDynamic* obj);
 

@@ -117,12 +117,12 @@ CObjectDropper::CObjectDropper(CDynamic* obj)
     SET_OBJECT_AREA(1)
 }
 
-RVA_DYNINIT(0x000c5ee0, 0xa, CActRegPool<CObjectDropper>::s_table)
-RVA_DYNINIT(0x000c5f00, 0x15, CActRegPool<CObjectDropper>::s_table)
-RVA_DYNINIT(0x000c5f30, 0xe, CActRegPool<CObjectDropper>::s_table)
-RVA_DYNINIT(0x000c5f50, 0x1f, CActRegPool<CObjectDropper>::s_table)
-template<> DATA(0x0024be90)
-CActReg CActRegPool<CObjectDropper>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000c5ee0, 0xa, CObjectDropper::m_stateMap)
+RVA_DYNINIT(0x000c5f00, 0x15, CObjectDropper::m_stateMap)
+RVA_DYNINIT(0x000c5f30, 0xe, CObjectDropper::m_stateMap)
+RVA_DYNINIT(0x000c5f50, 0x1f, CObjectDropper::m_stateMap)
+DATA(0x0024be90)
+CActReg CObjectDropper::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000c5f80, 0x102)
 void CObjectDropper::ProcessState(u32 id) {
@@ -132,7 +132,7 @@ void CObjectDropper::ProcessState(u32 id) {
 RVA(0x000c60e0, 0x18d)
 void CObjectDropper::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CObjectDropper>::s_table[id] = static_cast<CActHandler>(&CObjectDropper::Idle);
+    CObjectDropper::m_stateMap[id] = static_cast<CActHandler>(&CObjectDropper::Idle);
 }
 
 RVA(0x000c62e0, 0x2dd)
@@ -279,12 +279,12 @@ CDroppedObject::CDroppedObject(CDynamic* obj)
     m_fallSpeed = static_cast<double>(TILE_SIZE_PX) / timePerTile;
 }
 
-RVA_DYNINIT(0x000c6b30, 0xa, CActRegPool<CDroppedObject>::s_table)
-RVA_DYNINIT(0x000c6b50, 0x15, CActRegPool<CDroppedObject>::s_table)
-RVA_DYNINIT(0x000c6b80, 0xe, CActRegPool<CDroppedObject>::s_table)
-RVA_DYNINIT(0x000c6ba0, 0x1f, CActRegPool<CDroppedObject>::s_table)
-template<> DATA(0x0024bed8)
-CActReg CActRegPool<CDroppedObject>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000c6b30, 0xa, CDroppedObject::m_stateMap)
+RVA_DYNINIT(0x000c6b50, 0x15, CDroppedObject::m_stateMap)
+RVA_DYNINIT(0x000c6b80, 0xe, CDroppedObject::m_stateMap)
+RVA_DYNINIT(0x000c6ba0, 0x1f, CDroppedObject::m_stateMap)
+DATA(0x0024bed8)
+CActReg CDroppedObject::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000c6bd0, 0x102)
 void CDroppedObject::ProcessState(u32 id) {
@@ -294,10 +294,10 @@ void CDroppedObject::ProcessState(u32 id) {
 RVA(0x000c6d30, 0x2ac)
 void CDroppedObject::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CDroppedObject>::s_table[id] = static_cast<CActHandler>(&CDroppedObject::Dropping);
+    CDroppedObject::m_stateMap[id] = static_cast<CActHandler>(&CDroppedObject::Dropping);
 
     ACT_NAME_ID(id2, "B")
-    CActRegPool<CDroppedObject>::s_table[id2] =
+    CDroppedObject::m_stateMap[id2] =
         static_cast<CActHandler>(&CDroppedObject::AdvanceImpactAnimation);
 }
 
@@ -399,12 +399,12 @@ CDroppedObjectShadow::CDroppedObjectShadow(CDynamic* obj)
     m_object->SetSortKey(SORTKEY_ACTOR_BEHIND);
 }
 
-RVA_DYNINIT(0x000c76b0, 0xa, CActRegPool<CDroppedObjectShadow>::s_table)
-RVA_DYNINIT(0x000c76d0, 0x15, CActRegPool<CDroppedObjectShadow>::s_table)
-RVA_DYNINIT(0x000c7700, 0xe, CActRegPool<CDroppedObjectShadow>::s_table)
-RVA_DYNINIT(0x000c7720, 0x1f, CActRegPool<CDroppedObjectShadow>::s_table)
-template<> DATA(0x0024bf00)
-CActReg CActRegPool<CDroppedObjectShadow>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000c76b0, 0xa, CDroppedObjectShadow::m_stateMap)
+RVA_DYNINIT(0x000c76d0, 0x15, CDroppedObjectShadow::m_stateMap)
+RVA_DYNINIT(0x000c7700, 0xe, CDroppedObjectShadow::m_stateMap)
+RVA_DYNINIT(0x000c7720, 0x1f, CDroppedObjectShadow::m_stateMap)
+DATA(0x0024bf00)
+CActReg CDroppedObjectShadow::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000c7750, 0x102)
 void CDroppedObjectShadow::ProcessState(u32 id) {
@@ -414,8 +414,7 @@ void CDroppedObjectShadow::ProcessState(u32 id) {
 RVA(0x000c78b0, 0x18d)
 void CDroppedObjectShadow::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CDroppedObjectShadow>::s_table[id] =
-        static_cast<CActHandler>(&CDroppedObjectShadow::Idle);
+    CDroppedObjectShadow::m_stateMap[id] = static_cast<CActHandler>(&CDroppedObjectShadow::Idle);
 }
 
 RVA(0x000c7ab0, 0x67)
