@@ -23,7 +23,6 @@
 #include <Wap/WapFindInline.h>
 #include <Wwd/PageMgr.h>
 
-// @early-stop
 RVA(0x000e8a70, 0x18c)
 b32 CSBI_GruntMachine::Init(
     CGruntzStatusBar* owner,
@@ -40,11 +39,11 @@ b32 CSBI_GruntMachine::Init(
     }
     m_redrawFrames = 0;
     SetEnabled(true);
-    m_backgroundImage = world->FindFrame("GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINEBACKGROUND", 1);
+    m_backgroundImage = m_world->FindFrame("GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINEBACKGROUND", 1);
     if (m_backgroundImage == NULL) {
         return false;
     }
-    m_machineFrames = m_world->FindImageSet(key);
+    m_machineFrames = m_world->GetImageRegistry()->FindImageSet(key);
     if (m_machineFrames == NULL) {
         return false;
     }

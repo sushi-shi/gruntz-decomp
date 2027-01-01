@@ -6,8 +6,12 @@
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 
+inline CImageSet* CImageSetMgr::FindImageSet(LPCTSTR name) {
+    return MapFind<CImageSet>(m_imageSetsByName, name);
+}
+
 inline CImageSet* CWap::FindImageSet(LPCTSTR name) {
-    return MapFind<CImageSet>(m_imageRegistry->m_imageSetsByName, name);
+    return GetImageRegistry()->FindImageSet(name);
 }
 
 inline CImage* CWap::FindFrame(LPCTSTR name, i32 index) {

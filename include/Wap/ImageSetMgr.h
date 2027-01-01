@@ -66,6 +66,8 @@ public:
 
     CMapStringToOb m_imageSetsByName;
 
+    inline CImageSet* FindImageSet(LPCTSTR name);
+
     i32 RemoveWithPrefix(const char* prefix, const char* separator);
 
     i32 GetMemoryUsageByPrefix(const char* prefix, b32 raw);

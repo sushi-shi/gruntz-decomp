@@ -32,7 +32,6 @@ GZ_ENUM_CONST_BEGIN(SelectedBarFrame)
     SELECTED_BAR_LAST = 10
 GZ_ENUM_CONST_END(SelectedBarFrame)
 
-// @early-stop
 RVA(0x000ea1f0, 0x1fa)
 b32 CSBI_StatzTabGruntBar::Init(
     CGruntzStatusBar* owner,
@@ -50,7 +49,7 @@ b32 CSBI_StatzTabGruntBar::Init(
     }
     m_redrawFrames = 0;
     SetEnabled(true);
-    m_iconFrames = world->FindImageSet(key);
+    m_iconFrames = m_world->FindImageSet(key);
     if (m_iconFrames == NULL) {
         return false;
     }
@@ -64,7 +63,8 @@ b32 CSBI_StatzTabGruntBar::Init(
     }
 
     if (showSelectionGroup) {
-        m_selectionFrames = m_world->FindImageSet("GAME_STATUSBAR_TABZ_STATZTAB_SELECTEDBAR");
+        m_selectionFrames =
+            m_world->GetImageRegistry()->FindImageSet("GAME_STATUSBAR_TABZ_STATZTAB_SELECTEDBAR");
         if (m_selectionFrames == NULL) {
             return false;
         }
@@ -74,7 +74,9 @@ b32 CSBI_StatzTabGruntBar::Init(
         }
         m_toyBackgroundImage = m_iconFrames->GetAt(SMALLICON_CELL_MIDDLE);
     } else {
-        m_selectionFrames = m_world->FindImageSet("GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_SELECTEDBAR");
+        m_selectionFrames = m_world->GetImageRegistry()->FindImageSet(
+            "GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_SELECTEDBAR"
+        );
         if (m_selectionFrames == NULL) {
             return false;
         }
