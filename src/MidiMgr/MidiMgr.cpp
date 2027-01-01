@@ -13,22 +13,22 @@ DATA(0x00253c5c)
 HMDIDRIVER g_ailMidiDriver = NULL;
 
 RVA(0x00138490, 0x5e)
-i32 CMidiMgr::Initialize(HINSTANCE instanceHandle, HWND ownerWindow, b32 disableMidi) {
+b32 CMidiMgr::Initialize(HINSTANCE instanceHandle, HWND ownerWindow, b32 disableMidi) {
     m_instanceHandle = instanceHandle;
     m_ownerWindow = ownerWindow;
     m_currentSequence = NULL;
-    SetEnabled(true);
+    m_midiAvailable = true;
     SetMidiResourceModule(instanceHandle);
-    if (disableMidi != false) {
-        SetEnabled(false);
+    if (disableMidi) {
+        m_midiAvailable = false;
     } else {
         AIL_startup();
-        if (AIL_midiOutOpen(&g_ailMidiDriver, NULL, static_cast<i32>(MIDI_MAPPER)) != 0
+        if (AIL_midiOutOpen(&g_ailMidiDriver, NULL, static_cast<i32>(MIDI_MAPPER)) != AIL_NO_ERROR
             || g_ailMidiDriver == NULL) {
-            SetEnabled(false);
+            m_midiAvailable = false;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x001384f0, 0x3b)
@@ -50,15 +50,13 @@ void CMidiMgr::ClearSequences() {
         m_currentSequence->End();
     }
     POSITION pos = m_sequences.GetStartPosition();
-    if (pos != static_cast<POSITION>(0)) {
-        do {
-            CString key;
-            CObject* sequenceObject = NULL;
-            m_sequences.GetNextAssoc(pos, key, sequenceObject);
-            if (sequenceObject != NULL) {
-                delete static_cast<MidiSequence*>(sequenceObject);
-            }
-        } while (pos != static_cast<POSITION>(0));
+    while (pos != NULL) {
+        CString key;
+        CObject* sequenceObject = NULL;
+        m_sequences.GetNextAssoc(pos, key, sequenceObject);
+        if (sequenceObject != NULL) {
+            delete static_cast<MidiSequence*>(sequenceObject);
+        }
     }
     m_sequences.RemoveAll();
     m_currentSequence = NULL;
@@ -66,11 +64,11 @@ void CMidiMgr::ClearSequences() {
 
 RVA(0x001385e0, 0x85)
 MidiSequence* CMidiMgr::LoadFile(const char* path, const char* name) {
-    if (m_midiAvailable == false) {
+    if (!m_midiAvailable) {
         return NULL;
     }
     MidiSequence* sequence = new MidiSequence();
-    if (sequence->LoadFile(path, name) == 0) {
+    if (!sequence->Init(path, name)) {
         delete sequence;
         return NULL;
     }
@@ -80,11 +78,11 @@ MidiSequence* CMidiMgr::LoadFile(const char* path, const char* name) {
 
 RVA(0x00138670, 0x8a)
 MidiSequence* CMidiMgr::LoadBuffer(const void* data, u32 dataBytes, const char* name) {
-    if (m_midiAvailable == false) {
+    if (!m_midiAvailable) {
         return NULL;
     }
     MidiSequence* sequence = new MidiSequence();
-    if (sequence->LoadBuffer(data, dataBytes, name) == 0) {
+    if (!sequence->Init(data, dataBytes, name)) {
         delete sequence;
         return NULL;
     }
@@ -97,7 +95,7 @@ void CMidiMgr::RegisterSequence(MidiSequence* sequence) {
     if (sequence == NULL) {
         return;
     }
-    if (m_midiAvailable == false) {
+    if (!m_midiAvailable) {
         return;
     }
     m_sequences.SetAt(sequence->GetName(), sequence);
@@ -108,7 +106,7 @@ void CMidiMgr::RegisterSequence(MidiSequence* sequence) {
 
 RVA(0x00138730, 0x41)
 MidiSequence* CMidiMgr::FindSequence(const char* name) {
-    if (!IsInitialized()) {
+    if (!IsValid()) {
         return NULL;
     }
     if (name == NULL) {
@@ -125,56 +123,56 @@ MidiSequence* CMidiMgr::FindSequence(const char* name) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00138780, 0x5b)
-i32 CMidiMgr::LoadAndPlayFile(const char* path, b32 looping, const char* name) {
-    if (m_midiAvailable == false) {
-        return 0;
+b32 CMidiMgr::LoadAndPlayFile(const char* path, b32 looping, const char* name) {
+    if (!m_midiAvailable) {
+        return false;
     }
     MidiSequence* sequence = LoadFile(path, name);
     if (sequence == NULL) {
-        return 0;
+        return false;
     }
     EndAndClearCurrent();
-    if (sequence->Play(m_ownerWindow, looping) == 0) {
-        return 0;
+    if (!sequence->Play(m_ownerWindow, looping)) {
+        return false;
     }
     m_currentSequence = sequence;
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001387e0, 0x60)
-i32 CMidiMgr::LoadAndPlayBuffer(const void* data, u32 dataBytes, b32 looping, const char* name) {
-    if (m_midiAvailable == false) {
-        return 0;
+b32 CMidiMgr::LoadAndPlayBuffer(const void* data, u32 dataBytes, b32 looping, const char* name) {
+    if (!m_midiAvailable) {
+        return false;
     }
     MidiSequence* sequence = LoadBuffer(data, dataBytes, name);
     if (sequence == NULL) {
-        return 0;
+        return false;
     }
     EndAndClearCurrent();
-    if (sequence->Play(m_ownerWindow, looping) == 0) {
-        return 0;
+    if (!sequence->Play(m_ownerWindow, looping)) {
+        return false;
     }
     m_currentSequence = sequence;
-    return 1;
+    return true;
 }
 
 RVA(0x00138840, 0x56)
-i32 CMidiMgr::PlaySequence(const char* name, b32 looping) {
-    if (m_midiAvailable == false) {
-        return 0;
+b32 CMidiMgr::PlaySequence(const char* name, b32 looping) {
+    if (!m_midiAvailable) {
+        return false;
     }
     MidiSequence* sequence = FindSequence(name);
     if (sequence == NULL) {
-        return 0;
+        return false;
     }
     EndAndClearCurrent();
-    if (sequence->Play(m_ownerWindow, looping) == 0) {
-        return 0;
+    if (!sequence->Play(m_ownerWindow, looping)) {
+        return false;
     }
     m_currentSequence = sequence;
-    return 1;
+    return true;
 }
 
 RVA(0x001388a0, 0x18)
@@ -186,34 +184,34 @@ void CMidiMgr::EndAndClearCurrent() {
 }
 
 RVA(0x001388c0, 0x2a)
-i32 CMidiMgr::RestartCurrent(b32 looping) {
+b32 CMidiMgr::RestartCurrent(b32 looping) {
     if (m_currentSequence == NULL) {
-        return 0;
+        return false;
     }
     m_currentSequence->End();
     return m_currentSequence->Play(m_ownerWindow, looping);
 }
 
 RVA(0x001388f0, 0xf)
-i32 CMidiMgr::PauseCurrent() {
+b32 CMidiMgr::PauseCurrent() {
     if (m_currentSequence == NULL) {
-        return 0;
+        return false;
     }
     return m_currentSequence->Pause();
 }
 
 RVA(0x00138900, 0x19)
-i32 CMidiMgr::ResumeCurrent(i32 resumeAll) {
+b32 CMidiMgr::ResumeCurrent(b32 resumeAll) {
     if (m_currentSequence == NULL) {
-        return 0;
+        return false;
     }
     return m_currentSequence->Resume(resumeAll);
 }
 
 RVA(0x00138920, 0xf)
-i32 CMidiMgr::EndCurrent() {
+b32 CMidiMgr::EndCurrent() {
     if (m_currentSequence == NULL) {
-        return 0;
+        return false;
     }
     return m_currentSequence->End();
 }
@@ -221,9 +219,9 @@ i32 CMidiMgr::EndCurrent() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00138930, 0xf)
-i32 CMidiMgr::RestartCurrentIfIdle() {
+b32 CMidiMgr::RestartCurrentIfIdle() {
     if (m_currentSequence == NULL) {
-        return 0;
+        return false;
     }
     return m_currentSequence->RestartIfIdle();
 }
@@ -232,12 +230,12 @@ RVA(0x00138940, 0x3)
 void CMidiMgr::HandleMciNotify(WPARAM notifyCode, LPARAM deviceId) {}
 
 RVA(0x00138950, 0x70)
-i32 CMidiMgr::SetMasterVolume(i32 volumePct) {
+b32 CMidiMgr::SetMasterVolume(i32 volumePct) {
     if (g_ailMidiDriver == NULL) {
-        return 0;
+        return false;
     }
     AIL_set_XMIDI_master_volume(g_ailMidiDriver, PercentToMidiVolume(volumePct));
-    return 1;
+    return true;
 }
 
 RVA(0x001389c0, 0x47)

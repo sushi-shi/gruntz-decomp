@@ -113,3 +113,30 @@ call there, which gives the following.
   retail and names three old CRT spellings that would add them. In this file it
   is `_filelength(_fileno(file))`, twice. Spelled `filelength`, the referent
   takes the old name, which the comparison would report; not tried.
+
+## MidiMgr
+
+The debug build of this library (`midimgr\Midi.cpp` and `MidiMgr.cpp` in the
+Gruntz launcher) is another revision: it plays through MCI command strings and
+keeps the sequences in an array as well. Order of functions, slots, counters
+and most bodies are the same. Its assertions are not taken over: where it
+asserts `IsValid()`, the revision in the game returns instead, so nothing says
+which of them were left.
+
+- **`MidiSequence` is `CMidi`** (inferred: `Midi.cpp` holds it as `Dib.cpp`
+  holds `CDib`, and the two libraries are by one hand). Users outside the lane:
+  `CreditsState.cpp` (6), `GruntzMgr.cpp` (1), `Play.h` (2).
+- **`CMidiMgr::Initialize` and `Shutdown` are `Init` and `Term`** (inferred).
+  The debug `Init` begins with the three assertions of `CDibMgr::Init`:
+  `!IsValid()`, the instance, the window. One caller each, in
+  `GruntzMgr.cpp`. `IsValid` of both classes, and `Init`, `InitRes` and `Term`
+  of the sequence, are applied.
+- **`Init` of the sequence was two overloads**, and the vtable proves one name:
+  the slot of the buffer version stands before the file version's, the bodies
+  the other way round, and cl 5.0 reverses the slots of overloads declared
+  together. Declared file first and both called `Init`, our vtable is retail's.
+  For the manager's `LoadFile`, `LoadBuffer` and `RegisterSequence` the same
+  style suggests three overloads of `AddMidi` (`CDibMgr::AddDib` has five);
+  nothing tests it.
+- `m_midiAvailable` is read by `VideoConfig.cpp` itself (3 sites): an accessor
+  `IsEnabled()` beside `SetEnabled()` would hide it.

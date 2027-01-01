@@ -18,15 +18,15 @@ public:
         Shutdown();
     }
 
-    i32 Initialize(HINSTANCE instanceHandle, HWND ownerWindow, b32 disableMidi);
+    b32 Initialize(HINSTANCE instanceHandle, HWND ownerWindow, b32 disableMidi);
     void Shutdown();
     void ClearSequences();
 
-    i32 SetMasterVolume(i32 volumePct);
+    b32 SetMasterVolume(i32 volumePct);
     void SetEnabled(b32 enabled) {
         m_midiAvailable = enabled;
     }
-    b32 IsInitialized() const {
+    b32 IsValid() const {
         return m_ownerWindow != NULL;
     }
     i32 GetMasterVolume();
@@ -34,19 +34,19 @@ public:
     MidiSequence* LoadBuffer(const void* data, u32 dataBytes, const char* name);
     void RegisterSequence(MidiSequence* sequence);
     MidiSequence* FindSequence(const char* name);
-    i32 LoadAndPlayFile(const char* path, b32 looping, const char* name);
-    i32 LoadAndPlayBuffer(const void* data, u32 dataBytes, b32 looping, const char* name);
-    i32 PlaySequence(const char* name, b32 looping);
+    b32 LoadAndPlayFile(const char* path, b32 looping, const char* name);
+    b32 LoadAndPlayBuffer(const void* data, u32 dataBytes, b32 looping, const char* name);
+    b32 PlaySequence(const char* name, b32 looping);
     void EndAndClearCurrent();
-    i32 RestartCurrent(b32 looping);
-    i32 PauseCurrent();
-    i32 ResumeCurrent(i32 resumeAll);
-    i32 EndCurrent();
-    i32 RestartCurrentIfIdle();
+    b32 RestartCurrent(b32 looping);
+    b32 PauseCurrent();
+    b32 ResumeCurrent(b32 resumeAll);
+    b32 EndCurrent();
+    b32 RestartCurrentIfIdle();
     void HandleMciNotify(WPARAM notifyCode, LPARAM deviceId);
 
-    i32 IsCurrentPlaying() {
-        return m_currentSequence ? m_currentSequence->IsPlaying() : 0;
+    b32 IsCurrentPlaying() {
+        return m_currentSequence ? m_currentSequence->IsPlaying() : false;
     }
     void SelectSequence(const char* name) {
         MidiSequence* sequence = FindSequence(name);

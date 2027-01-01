@@ -4,6 +4,9 @@ globals	0x00253c50	relink	done: file static of DSndErr.cpp, initialised to FALSE
 globals	0x00253c54	relink	done: file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits
 globals	0x00253c58	relink	done: file static of DSndErr.cpp, initialised to FALSE as in the DDrawMgr reporter; with that the unit's .bss order fits
 globals	0x00253ab8	relink	done: file static s_volumeTable; no other object refers to it
+globals	0x00253c60	relink	done: file static s_sequenceCounter of Midi.cpp, its only user
+globals	0x00253c64	ok	set through the inline SetMidiResourceModule by MidiMgr.cpp; the debug build calls the same setter from the manager's Init
+globals	0x00253c5c	ok	defined in MidiMgr.cpp, read by Midi.cpp and by the manager's inline constructor in GruntzMgr.cpp
 globals	0x00224d58	ok	the library's own copy of the SDK provider GUID; written once in NetMgr.cpp, read by NetMgrNodes.cpp through NetGuids.h
 globals	0x00224d68	ok	the library's own copy of the SDK provider GUID; written once in NetMgr.cpp, read by NetMgrNodes.cpp through NetGuids.h
 globals	0x00224d78	ok	the library's own copy of the SDK provider GUID; written once in NetMgr.cpp, read by NetMgrNodes.cpp through NetGuids.h
@@ -33,6 +36,68 @@ names	field:SoundVolumeRamp::m_targetVolumePct	keep	fits the constructor, Tick a
 names	method:SoundVolumeRamp::Stop	keep	the one task of the manager: it moves a buffer's volume to a target over a time
 names	method:SoundVolumeRamp::Tick	keep	the one task of the manager: it moves a buffer's volume to a target over a time
 names	struct:SoundVolumeRamp	keep	the one task of the manager: it moves a buffer's volume to a target over a time
+names	file:Midi.h	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
+names	class:MidiSequence	rename:CMidi	cross-file: CreditsState.cpp, GruntzMgr.cpp, Play.h. Inferred: Midi.cpp holds the class as Dib.cpp holds CDib and MidiMgr.cpp CMidiMgr
+names	field:MidiSequence::m_looping	keep	read with every reader and writer in the library; the name fits
+names	field:MidiSequence::m_name	keep	read with every reader and writer in the library; the name fits
+names	field:MidiSequence::m_ownedData	keep	read with every reader and writer in the library; the name fits
+names	field:MidiSequence::m_ownerWindow	keep	read with every reader and writer in the library; the name fits
+names	field:MidiSequence::m_pauseDepth	keep	read with every reader and writer in the library; the name fits
+names	field:MidiSequence::m_sequenceHandle	keep	read with every reader and writer in the library; the name fits
+names	field:MidiSequence::m_tempoPct	keep	read with every reader and writer in the library; the name fits
+names	field:MidiSequence::m_volumePct	keep	read with every reader and writer in the library; the name fits
+names	function:SetMidiResourceModule	keep	read with every reader and writer in the library; the name fits
+names	global:g_ailMidiDriver	keep	read with every reader and writer in the library; the name fits
+names	global:g_midiResourceModule	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::End	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::GetName	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::IsLoaded	rename:IsValid	done; inferred: the debug build asserts it at the head of each method as CDib and CDibMgr assert IsValid()
+names	method:MidiSequence::IsMidiSequence	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::IsPlaying	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::LoadBuffer	rename:Init	done; its slot stands before LoadFile's though its body follows: cl 5.0 reverses the slots of two overloads of one name. Init as in CDib
+names	method:MidiSequence::LoadFile	rename:Init	done; the overload declared first, see LoadBuffer
+names	method:MidiSequence::LoadResource	rename:InitRes	done; inferred: CDib's file Init calls InitRes the same way
+names	method:MidiSequence::Pause	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::Play	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::RestartIfIdle	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::Resume	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::SetLooping	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::SetTempoPercent	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::SetVolumePercent	keep	read with every reader and writer in the library; the name fits
+names	method:MidiSequence::Unload	rename:Term	done; inferred: CDib and CDibMgr end with Term, called from their destructors
+names	typedef:HSEQUENCE	proven	the SDK's name in mss.h
+names	typedef:MidiDriverHandle	rename:HMDIDRIVER	done; the SDK's name in mss.h
+names	file:MidiMgr.h	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
+names	field:CMidiMgr::m_currentSequence	keep	read with every reader and writer in the library; the name fits
+names	field:CMidiMgr::m_instanceHandle	keep	read with every reader and writer in the library; the name fits
+names	field:CMidiMgr::m_midiAvailable	keep	read with every reader and writer in the library; the name fits
+names	field:CMidiMgr::m_ownerWindow	keep	read with every reader and writer in the library; the name fits
+names	field:CMidiMgr::m_sequences	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::ClearSequences	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::EndAndClearCurrent	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::EndCurrent	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::FindSequence	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::GetMasterVolume	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::HandleMciNotify	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::Initialize	rename:Init	cross-file: GruntzMgr.cpp calls it; inferred, with IsValid
+names	method:CMidiMgr::IsCurrentPlaying	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::IsInitialized	rename:IsValid	done; inferred: the debug Init asserts !IsValid(), the instance and the window, the three lines of CDibMgr::Init
+names	method:CMidiMgr::LoadAndPlayBuffer	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::LoadAndPlayFile	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::LoadBuffer	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::LoadFile	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::PauseCurrent	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::PlaySequence	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::RegisterSequence	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::RestartCurrent	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::RestartCurrentIfIdle	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::ResumeCurrent	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::SelectSequence	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::SetCurrentLooping	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::SetCurrentVolumePercent	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::SetEnabled	keep	GruntzMgr.cpp turns music off with it; the member says whether MIDI can be used
+names	method:CMidiMgr::SetMasterVolume	keep	read with every reader and writer in the library; the name fits
+names	method:CMidiMgr::Shutdown	rename:Term	cross-file: GruntzMgr.cpp's copy of the destructor calls it; inferred, with IsValid
 names	file:DPlaySessionFlags.h	todo	gone: the SDK's dplay.h defines all four flags
 names	file:NetGuids.h	keep	named for what it holds
 names	global:g_directPlayIpxProviderGuid	keep	the service provider it holds: same bytes as the SDK's DPSPGUID
@@ -54,6 +119,9 @@ names	file:DSndErr.cpp	proven	softsound.dll of the May 1998 dev pack quotes C:\p
 names	macro:DSNDMGSR_FILE@DSndMgSR.cpp	proven	retail quotes the path
 names	global:g_volumeTable@DSndMgr.cpp	rename:s_volumeTable	done: file static
 names	macro:DSNDMGR_FILE@DSndMgr.cpp	proven	retail quotes the path
+names	file:Midi.cpp	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
+names	global:g_midiSequenceCounter@Midi.cpp	keep	read with every reader and writer in the library; the name fits
+names	file:MidiMgr.cpp	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
 names	function:PlayerIdOf@NetMgr.cpp	keep	the id of a player that may be NULL; five calls
 names	macro:NETMGR_FILE@NetMgr.cpp	proven	retail quotes the path
 names	file:NetMgrNodes.cpp	keep	our name for a retail object; no string quotes one
@@ -63,6 +131,12 @@ names	global:g_debugOutputEnabled@NetMgrReportError.cpp	rename:s_traceEnabled	do
 names	global:g_hr@NetMgrReportError.cpp	rename:s_hr	done: file static
 names	global:g_logEnabled@NetMgrReportError.cpp	rename:s_logEnabled	done: file static
 names	global:g_msgBoxEnabled@NetMgrReportError.cpp	rename:s_msgBoxEnabled	done: file static
+constants	extent:c:@S@MidiSequence@FI@m_name	count/size	text buffer
+constants	nodest:Midi.h:MidiSequence():trivial-function-literal	keep	the terminating NUL: no name
+constants	return:c:@S@MidiSequence@F@IsMidiSequence#	keep	b32: false and true
+constants	value:c:@S@MidiSequence@FI@m_tempoPct	keep	100 per cent, as recorded; the header does not include VolumeScale.h
+constants	value:c:@S@MidiSequence@FI@m_volumePct	keep	silence, full volume or the centre: both ends of the scale are special cases
+constants	return:c:@S@CMidiMgr@F@IsCurrentPlaying#/via:CONDITIONAL_OPERATOR	keep	b32: false and true
 constants	preprocessor:DPlaySessionFlags.h	keep	gone with the file: the SDK's dplay.h defines the flags
 constants	call:c:@S@CDirectSoundBuffer@F@Lock#i#i#**c#*l#S0_#S2_#i#:argument:7	keep	SDK: no lock flags
 constants	call:c:@S@CDirectSoundBuffer@F@SetCurrentPosition#i#:argument:1	keep	the start of the buffer
@@ -216,6 +290,43 @@ constants	value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I
 constants	value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@TickVolumeRamps#I#@timestampMs/via:UNARY_OPERATOR	keep	BOOL result, tested with ! now
 constants	value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@VolumeToAttenuation#I#S@volumePct	keep	BOOL result, tested with ! now
 constants	value:c:DSndMgr.cpp@S@SoundVolumeRamp@F@SoundVolumeRamp#I#I#I#*$@S@CDirectSoundBuffer#I#I#@startTime/via:UNARY_OPERATOR	keep	-1 asks for timeGetTime(); the debug build passes and tests it the same way
+constants	call:c:@F@AIL_init_sequence:argument:3	keep	SDK: the first sequence of the file
+constants	call:c:@F@AIL_set_sequence_loop_count:argument:2	named	MIDI_LOOP_FOREVER and MIDI_PLAY_ONCE in Midi.cpp
+constants	operand(<):c:Midi.cpp@S@MidiSequence@F@LoadBuffer#*1v#i#*1C#@dataBytes	count/size	too short for the four-byte tag a MIDI or XMIDI file begins with
+constants	operand(<):c:Midi.cpp@S@MidiSequence@F@LoadFile#*1C#S0_#@length	count/size	too short for the four-byte tag a MIDI or XMIDI file begins with
+constants	return:c:@S@MidiSequence@F@End#	keep	b32: false and true
+constants	return:c:@S@MidiSequence@F@IsPlaying#	keep	b32: false and true
+constants	return:c:@S@MidiSequence@F@LoadBuffer#*1v#i#*1C#	keep	b32: false and true
+constants	return:c:@S@MidiSequence@F@LoadFile#*1C#S0_#	keep	b32: false and true
+constants	return:c:@S@MidiSequence@F@LoadResource#*1C#S0_#	keep	b32: false and true
+constants	return:c:@S@MidiSequence@F@Pause#	keep	b32: false and true
+constants	return:c:@S@MidiSequence@F@Play#*$@S@HWND__#I#	keep	b32: false and true
+constants	return:c:@S@MidiSequence@F@RestartIfIdle#	keep	b32: false and true
+constants	return:c:@S@MidiSequence@F@Resume#I#	keep	b32: false and true
+constants	return:c:@S@MidiSequence@F@SetLooping#I#	keep	b32: false and true
+constants	return:c:@S@MidiSequence@F@SetTempoPercent#I#I#	keep	b32: false and true
+constants	return:c:@S@MidiSequence@F@SetVolumePercent#I#I#	keep	b32: false and true
+constants	value:c:@F@AIL_init_sequence	keep	SDK: 0 is failure here
+constants	value:c:@S@MidiSequence@F@IsLoaded#	keep	b32 result, tested with ! now
+constants	value:c:@S@MidiSequence@FI@m_pauseDepth	count/size	pauses not yet resumed
+constants	value:c:@g_midiSequenceCounter	count/size	a counter
+constants	value:c:Midi.cpp@S@MidiSequence@F@Resume#I#@resumeAll	keep	b32 now
+constants	nodest:MidiMgr.cpp:FindSequence(const char *):trivial-function-literal	keep	the terminating NUL: no name
+constants	return:c:@S@CMidiMgr@F@EndCurrent#	keep	b32: false and true
+constants	return:c:@S@CMidiMgr@F@Initialize#*$@S@HINSTANCE__#*$@S@HWND__#I#	keep	b32: false and true
+constants	return:c:@S@CMidiMgr@F@LoadAndPlayBuffer#*1v#i#I#*1C#	keep	b32: false and true
+constants	return:c:@S@CMidiMgr@F@LoadAndPlayFile#*1C#I#S0_#	keep	b32: false and true
+constants	return:c:@S@CMidiMgr@F@PauseCurrent#	keep	b32: false and true
+constants	return:c:@S@CMidiMgr@F@PlaySequence#*1C#I#	keep	b32: false and true
+constants	return:c:@S@CMidiMgr@F@RestartCurrent#I#	keep	b32: false and true
+constants	return:c:@S@CMidiMgr@F@RestartCurrentIfIdle#	keep	b32: false and true
+constants	return:c:@S@CMidiMgr@F@ResumeCurrent#I#	keep	b32: false and true
+constants	return:c:@S@CMidiMgr@F@SetMasterVolume#I#	keep	b32: false and true
+constants	value:c:@F@AIL_midiOutOpen	sdk:AIL_NO_ERROR	compared with it now
+constants	value:c:@S@MidiSequence@F@LoadBuffer#*1v#i#*1C#	keep	b32 result, tested with ! now
+constants	value:c:@S@MidiSequence@F@LoadFile#*1C#S0_#	keep	b32 result, tested with ! now
+constants	value:c:@S@MidiSequence@F@Play#*$@S@HWND__#I#	keep	b32 result, tested with ! now
+constants	value:c:MidiMgr.cpp@S@CMidiMgr@F@ClearSequences#@pos/via:CXX_STATIC_CAST_EXPR	keep	NULL now
 constants	call:c:@S@CNetMgr@F@AddPlayer#l#*1C#S0_#l#:argument:4	keep	DPNAME flags: none are defined
 constants	call:c:@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S:argument:2	keep	the __LINE__ of the original statement
 constants	call:c:@S@IDirectPlay4@F@CreatePlayer#*l#*$@SA@DPNAME#*v#S3_#l#l#:argument:5	keep	SDK: the size of no player data, and no flags
