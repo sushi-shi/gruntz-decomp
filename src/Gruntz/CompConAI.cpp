@@ -825,11 +825,11 @@ b32 CCompConAI::UpdateAllGruntz() {
         if (unit->GetEquippedToolType() == PICKUP_WAND && unit->GetHealth() > 26
             && rand() % g_battlezWandUseChanceDenominator == 0) {
             i32 radius = g_buteMgr.GetInt("Spellz", "SpellRadius", 8);
-            CDynamic* sprite = unit->GetSpriteObject();
-            Coord upperLeft(sprite->m_screenX, sprite->m_screenY);
-            Coord lowerRight(sprite->m_screenX, sprite->m_screenY);
-            ScreenTile(&upperLeft);
+            Coord lowerRight;
+            unit->GetScreenPos(&lowerRight);
+            Coord upperLeft = lowerRight;
             ScreenTile(&lowerRight);
+            ScreenTile(&upperLeft);
             CRect spell(
                 upperLeft.m_x - radius,
                 upperLeft.m_y - radius,
