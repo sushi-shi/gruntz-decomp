@@ -127,8 +127,7 @@ b32 CWorldMgr::LoadWwd(WwdHeader* hdr) {
     m_header = *header;
 
     Bytef* inflated = NULL;
-    u32* flags = &header->m_flags;
-    if (*flags & IDX(WWD_FLAG_COMPRESS)) {
+    if (header->m_flags & IDX(WWD_FLAG_COMPRESS)) {
         u32 size = header->m_mainBlockLength + header->m_headerSize + 32;
         Bytef* buffer = new Bytef[size + 32];
         if (buffer == NULL) {
@@ -145,7 +144,7 @@ b32 CWorldMgr::LoadWwd(WwdHeader* hdr) {
     }
 
     strcpy(m_levelName, header->m_levelName);
-    m_flags = *flags;
+    SetFlags(header->m_flags);
     m_checksum = header->m_checksum;
 
     // Byte-forced view of packed WWD storage.
@@ -154,10 +153,7 @@ b32 CWorldMgr::LoadWwd(WwdHeader* hdr) {
         reinterpret_cast<const WwdPlaneHeader*>(block + header->m_planesOffset);
     for (u32 i = 0; i < header->m_numPlanes; i++, planeHeader++) {
         if (ReadPlane(planeHeader, block, &m_viewportRect) == NULL) {
-            if (inflated != NULL) {
-                delete[] inflated;
-            }
-            return false;
+            goto fail;
         }
     }
 
@@ -166,10 +162,7 @@ b32 CWorldMgr::LoadWwd(WwdHeader* hdr) {
         WwdTileDescTable* table =
             reinterpret_cast<WwdTileDescTable*>(block + header->m_tileDescriptionsOffset);
         if (ReadImageSets(table, table->m_descriptors) < 0) {
-            if (inflated != NULL) {
-                delete[] inflated;
-            }
-            return false;
+            goto fail;
         }
     }
 
@@ -179,6 +172,12 @@ b32 CWorldMgr::LoadWwd(WwdHeader* hdr) {
         delete[] inflated;
     }
     return true;
+
+fail:
+    if (inflated != NULL) {
+        delete[] inflated;
+    }
+    return false;
 }
 
 RVA(0x0015d500, 0x127)

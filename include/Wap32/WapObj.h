@@ -90,6 +90,10 @@ public:
         m_world = owner;
     }
 
+    void SetFlags(i32 flags) {
+        m_flags = flags;
+    }
+
     void AddFlags(i32 flags) {
         m_flags |= flags;
     }
