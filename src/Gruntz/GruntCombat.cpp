@@ -213,8 +213,8 @@ b32 CGrunt::HandleCombatContact(
 }
 
 // @early-stop
-// The blocked mask is worked out in front of the first test in retail; the stack
-// slots of the sound look-ups stand in another order.
+// The map of the knock-back test has ecx and its blocked mask ebp in retail; the
+// row of the new tile waits on the stack there.
 RVA(0x000597a0, 0x13c0)
 b32 CGrunt::ApplyCombatHitEffects(
     PickupType attackKind,
@@ -226,7 +226,7 @@ b32 CGrunt::ApplyCombatHitEffects(
     b32 fromProjectile,
     PickupType attackerPowerupType
 ) {
-    if (m_powerupType == GRUNT_INVULNERABLE && m_activePickupType != PICKUP_BOMB) {
+    if (GetPowerupType() == GRUNT_INVULNERABLE && GetActivePickupType() != PICKUP_BOMB) {
         return true;
     }
 
@@ -260,8 +260,7 @@ b32 CGrunt::ApplyCombatHitEffects(
         if (fromProjectile == false) {
             CGrunt* enemy = m_gruntMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
             if (enemy != NULL && enemy->IsEntranceCommitted() != false) {
-                i32 enemyHealth = enemy->GetHealth() - damage * 3;
-                enemyHealth = max(0, enemyHealth);
+                i32 enemyHealth = max(0, enemy->GetHealth() - damage * 3);
                 enemy->SetHealth(enemyHealth);
                 if (enemyHealth <= 0) {
                     m_gruntMgr->RemoveGrunt(srcPlayerIndex, srcUnitIndex, DEATH_NORMAL, -1);
@@ -282,9 +281,7 @@ b32 CGrunt::ApplyCombatHitEffects(
         m_killerPlayerIndex = srcPlayerIndex;
     }
 
-    i32 screenX = m_object->m_screenX;
-    i32 screenY = m_object->m_screenY;
-    if (::PtInRect(g_gameReg->GetViewBounds(), screenX, screenY)) {
+    if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
         CSound* cue;
         if (attackerPowerupType == GRUNT_DEATHTOUCH) {
             cue = g_gameReg->World()->GetSoundMgr()->GetSound("GAME_DEATHTOUCHHIT");
@@ -579,13 +576,11 @@ b32 CGrunt::ApplyCombatHitEffects(
         }
     }
 
-    i32 newTileY = newPos.m_y >> TILE_SHIFT_PX;
-    i32 newTileX = newPos.m_x >> TILE_SHIFT_PX;
     if (!g_gameReg->GetMapMgr()->CanStepBetween(
             m_tilePx.m_x >> TILE_SHIFT_PX,
             m_tilePx.m_y >> TILE_SHIFT_PX,
-            newTileX,
-            newTileY,
+            newPos.m_x >> TILE_SHIFT_PX,
+            newPos.m_y >> TILE_SHIFT_PX,
             m_blockedMask | BRICKZ_CELL_OCCUPIED,
             m_passableMask | PASSABLE_FLAGS_INVOLUNTARY
         )) {
@@ -597,8 +592,12 @@ b32 CGrunt::ApplyCombatHitEffects(
     }
     Coord oldTile = ScreenTile(TilePx());
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldTile.m_x, oldTile.m_y);
-    g_gameReg->GetMapMgr()
-        ->AcquireCellOccupancy(newTileX, newTileY, GetPlayerIndex(), GetUnitIndex());
+    g_gameReg->GetMapMgr()->AcquireCellOccupancy(
+        newPos.m_x >> TILE_SHIFT_PX,
+        newPos.m_y >> TILE_SHIFT_PX,
+        m_playerIndex,
+        m_unitIndex
+    );
 
     if (!CoordsEmpty()) {
         AddHeadCoord(
@@ -608,10 +607,8 @@ b32 CGrunt::ApplyCombatHitEffects(
 
     m_tilePx = newPos;
     SET_ANIMATION_ACT("O");
-    double distanceX = m_tilePx.m_x;
-    distanceX -= m_object->m_screenX;
-    double distanceY = m_tilePx.m_y;
-    distanceY -= m_object->m_screenY;
+    double distanceX = static_cast<double>(m_tilePx.m_x) - m_object->m_screenX;
+    double distanceY = static_cast<double>(m_tilePx.m_y) - m_object->m_screenY;
     double distance = sqrt(distanceX * distanceX + distanceY * distanceY);
     m_moveSpeed =
         distance / static_cast<double>(g_buteMgr.GetDword("Grunt", "KnockBackTimePerTile", 200));

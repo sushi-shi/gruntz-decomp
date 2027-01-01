@@ -2,6 +2,7 @@
 #define GRUNTZ_MAPTRAVERSALINLINE_H
 
 #include <Gruntz/Brickz.h>
+#include <Gruntz/GruntRouteInline.h>
 
 inline b32 CMapMgr::CanStepBetween(
     i32 sourceX,
@@ -19,11 +20,7 @@ inline b32 CMapMgr::CanStepBetween(
     }
     BrickzCell** rows = m_rows;
     BrickzCell* target = &rows[targetY][targetX];
-    i32 blocked = blockedMask & target->m_flags;
-    if (blocked & BRICKZ_CELL_OCCUPIED) {
-        return false;
-    }
-    if (blocked != 0 && (target->m_flags & passableMask) == 0) {
+    if (!CAN_ENTER_CELL(target->m_flags, blockedMask, passableMask)) {
         return false;
     }
     BrickzCell* source = &rows[sourceY][sourceX];

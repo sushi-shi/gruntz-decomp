@@ -2542,14 +2542,12 @@ b32 CGrunt::StepToyMovement() {
                         break;
                 }
                 Coord targetCell = ScreenTile(next);
-                CMapMgr* mapMgr = g_gameReg->GetMapMgr();
-                i32 blockedMask = m_blockedMask | BRICKZ_CELL_OCCUPIED;
-                if (mapMgr->CanStepBetween(
+                if (g_gameReg->GetMapMgr()->CanStepBetween(
                         lastTileX,
                         lastTileY,
                         targetCell.m_x,
                         targetCell.m_y,
-                        blockedMask,
+                        m_blockedMask | BRICKZ_CELL_OCCUPIED,
                         m_passableMask | PASSABLE_FLAGS_INVOLUNTARY
                     )
                     != false) {
@@ -2612,14 +2610,12 @@ b32 CGrunt::StepToyMovement() {
                         break;
                 }
                 Coord targetCell = ScreenTile(next);
-                CMapMgr* mapMgr = g_gameReg->GetMapMgr();
-                i32 blockedMask = m_blockedMask | BRICKZ_CELL_OCCUPIED;
-                if (mapMgr->CanStepBetween(
+                if (g_gameReg->GetMapMgr()->CanStepBetween(
                         lastTileX,
                         lastTileY,
                         targetCell.m_x,
                         targetCell.m_y,
-                        blockedMask,
+                        m_blockedMask | BRICKZ_CELL_OCCUPIED,
                         m_passableMask | PASSABLE_FLAGS_INVOLUNTARY
                     )
                     != false) {
