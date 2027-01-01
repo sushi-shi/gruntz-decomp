@@ -256,4 +256,6 @@ inline CState::CState() {
     m_cursorY = 0;
 }
 
+extern b32 g_skipNextRestoreMessage;
+
 #endif // GRUNTZ_GRUNTZ_CSTATE_H

@@ -344,7 +344,7 @@ BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);
 void FillSessionList(HWND hList, CNetMgr* manager);
 void Multi_UpdateSelection(HWND hDlg, HWND hList);
 
-extern i32 g_battlezTurnPlayerIndex;
+extern i32 g_roundStartTimeMs;
 extern i32 g_dropPlayerId;
 extern CString g_dropPlayerName;
 extern HWND g_netMessageEditHwnd;

@@ -24,11 +24,6 @@ public:
     i32 m_maxHeight;
 };
 
-extern Font g_largeFont;
-extern Font g_mediumFont;
-extern Font g_smallFont;
-extern Font g_tinyFont;
-
 class CDirectDrawSurface;
 
 class FontRenderer {

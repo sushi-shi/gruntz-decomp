@@ -18,6 +18,4 @@ extern CString g_sDebug5;
 extern CString g_sDebug6;
 extern CString g_sDebug7;
 extern CString g_sDebug8;
-
-extern char g_msgCaption[];
 #endif // SRC_GRUNTZ_GAMETEXT_H

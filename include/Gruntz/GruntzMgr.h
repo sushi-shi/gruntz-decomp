@@ -588,24 +588,20 @@ inline void CGrunt::ResetToyMovement() {
     m_passableMask = 0;
 }
 
-extern i32 g_roundStartTimeMs;
-
 b32 RestoreGameGraphics();
 
-extern b32 g_monolithOverlayVisible;
+extern GruntDeathType g_areaPitDeath;
+extern GruntDeathType g_nHazardDeath;
 
-extern char g_szMsg[256];
+extern b32 g_isSecretLevel;
+extern i32 g_battlezTurnPlayerIndex;
 
 extern b32 g_gruntDestruction;
 extern b32 g_gruntCreation;
 extern b32 g_gooPuddlez;
 extern b32 g_explosionz;
-extern b32 g_resolutionChanged;
 
 extern DebugDisplayFlags g_debugDisplayFlags;
-
-extern i32 g_warpX;
-extern i32 g_warpY;
 
 CString Custom_GetWorldFile(HWND parent, CString* out);
 b32 __stdcall GetPortalPath(char* path);

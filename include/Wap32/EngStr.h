@@ -37,7 +37,4 @@ i32 DrawTextToFrontSurface(
     i32 centerText
 );
 
-class FontRenderer;
-extern FontRenderer g_textRenderer;
-
 #endif // GRUNTZ_WAP32_ENGSTR_H

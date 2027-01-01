@@ -527,17 +527,12 @@ void SetPlayerColorAvailable(ColorTint color, b32 available);
 i32 IsPlayerColorAvailable(ColorTint color);
 void ResetPlayerColorAvailability();
 
-extern GruntDeathType g_areaPitDeath;
+extern i32 g_warpX;
+extern i32 g_warpY;
 
-extern b32 g_skipNextRestoreMessage;
-extern b32 g_playerColorAvailable[TINT_COUNT];
-
-extern GruntDeathType g_nHazardDeath;
 GZ_ENUM_CONST_BEGIN(SecretLevel)
     SECRET_LEVEL_OFFSET = 100
 GZ_ENUM_CONST_END(SecretLevel)
-
-extern b32 g_isSecretLevel;
 
 CString GetColorName(i32 colorIdx, b32 upper);
 CString GetDifficultyName(i32 diffIdx, b32 upper);
