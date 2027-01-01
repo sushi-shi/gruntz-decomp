@@ -34,6 +34,9 @@ public:
     void SetConsumeAnimationEvents(b32 consume) {
         m_consumeEvents = consume;
     }
+    void SetPendingEventCode(i32 code) {
+        m_pendingEventCode = code;
+    }
     inline b32 IsComplete() const;
     void SetAnimation(CAni* animation);
     void RestartAnimation(b32 resetElapsedTime);

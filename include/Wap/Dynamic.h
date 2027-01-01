@@ -329,11 +329,11 @@ public:
         m_imageOffsetY = y;
     }
     void MoveBy(i32 dx, i32 dy) {
-        if (HAS(m_stateFlags, SPRITE_STATE_MIRROR)) {
-            m_screenX -= dx;
-        } else {
-            m_screenX += dx;
-        }
+        m_screenX += dx;
+        m_screenY += dy;
+    }
+    void MoveByMirrored(i32 dx, i32 dy) {
+        m_screenX -= dx;
         m_screenY += dy;
     }
     RVA(0x0015cc50, 0x38)

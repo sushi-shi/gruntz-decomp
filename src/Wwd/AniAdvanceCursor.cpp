@@ -97,7 +97,7 @@ inline void CAniAdvanceCursor::RestartAtSecond() {
         m_finished = false;
         m_recordDurationRemaining = 0;
         m_currentEventCode = m_pendingEventCode;
-        m_pendingEventCode = m_currentRecord->m_eventCode;
+        SetPendingEventCode(m_currentRecord->m_eventCode);
     }
 }
 
@@ -170,10 +170,17 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 );
                 break;
             case WWDPOS_MOVE_RELATIVE:
-                m_sprite->MoveBy(
-                    m_currentRecord->m_positionParameterX,
-                    m_currentRecord->m_positionParameterY
-                );
+                if (HAS(m_sprite->m_stateFlags, SPRITE_STATE_MIRROR)) {
+                    m_sprite->MoveByMirrored(
+                        m_currentRecord->m_positionParameterX,
+                        m_currentRecord->m_positionParameterY
+                    );
+                } else {
+                    m_sprite->MoveBy(
+                        m_currentRecord->m_positionParameterX,
+                        m_currentRecord->m_positionParameterY
+                    );
+                }
                 break;
             case WWDPOS_MOVE_ABSOLUTE:
                 m_sprite->SetScreenX(m_currentRecord->m_positionParameterX);
@@ -220,8 +227,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             }
             case WWDLOOP_AT_FIRST: {
                 CSprite* loopSprite = m_sprite;
-                CImageSet* imageSet = loopSprite->GetImageSet();
-                if (loopSprite->GetFrameIndex() == imageSet->GetMinIndex()) {
+                if (loopSprite->GetImageSet()->GetMinIndex() == loopSprite->GetFrameIndex()) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
                         AdvanceToNextRecord();
                     }
@@ -230,8 +236,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             }
             case WWDLOOP_AT_LAST: {
                 CSprite* loopSprite = m_sprite;
-                CImageSet* imageSet = loopSprite->GetImageSet();
-                if (loopSprite->GetFrameIndex() == imageSet->GetMaxIndex()) {
+                if (loopSprite->GetFrameIndex() == loopSprite->GetImageSet()->GetMaxIndex()) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
                         AdvanceToNextRecord();
                     }
@@ -240,8 +245,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             }
             case WWDLOOP_AFTER_FIRST: {
                 CSprite* loopSprite = m_sprite;
-                CImageSet* imageSet = loopSprite->GetImageSet();
-                if (loopSprite->GetFrameIndex() == imageSet->GetMinIndex() + 1) {
+                if (loopSprite->GetFrameIndex() == loopSprite->GetImageSet()->GetMinIndex() + 1) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
                         AdvanceToNextRecord();
                     }
@@ -255,8 +259,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             case WWDLOOP_BEFORE_LAST: {
                 CSprite* loopSprite = m_sprite;
-                CImageSet* imageSet = loopSprite->GetImageSet();
-                if (loopSprite->GetFrameIndex() == imageSet->GetMaxIndex() - 1) {
+                if (loopSprite->GetFrameIndex() == loopSprite->GetImageSet()->GetMaxIndex() - 1) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
                         AdvanceToNextRecord();
                     }

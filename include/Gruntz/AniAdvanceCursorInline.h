@@ -18,7 +18,7 @@ inline void CAniAdvanceCursor::AdvanceToNextRecord() {
     }
     if (m_currentRecord != NULL) {
         m_currentEventCode = m_pendingEventCode;
-        m_pendingEventCode = m_currentRecord->m_eventCode;
+        SetPendingEventCode(m_currentRecord->m_eventCode);
     }
 }
 
