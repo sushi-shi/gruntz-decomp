@@ -2270,8 +2270,8 @@ call:c:@S@CRect@F@CRect#I#I#I#I#:argument:2	call	call CRect::CRect(int, int, int
 call:c:@S@CRect@F@CRect#I#I#I#I#:argument:2/via:UNARY_OPERATOR	call	call CRect::CRect(int, int, int, int):argument:2 via UNARY_OPERATOR	int	-1	5	src/Gruntz/Grunt.cpp	1		0	2c03694e29c2	arithmetic	one tile each way, and the empty rectangle
 call:c:@S@CRect@F@CRect#I#I#I#I#:argument:3	call	call CRect::CRect(int, int, int, int):argument:3	int	0,1	35	src/Gruntz/Grunt.cpp	1		0	44a3ef2bf27d	arithmetic	one tile each way, and the empty rectangle
 call:c:@S@CRect@F@CRect#I#I#I#I#:argument:4	call	call CRect::CRect(int, int, int, int):argument:4	int	0,1	35	src/Gruntz/Grunt.cpp	1		0	a8d4bde7f25b	arithmetic	one tile each way, and the empty rectangle
-call:c:@S@Coord@F@Set#I#I#:argument:1/via:UNARY_OPERATOR	call	call Coord::Set(i32, i32):argument:1 via UNARY_OPERATOR	i32	-1	4	src/Gruntz/Grunt.cpp	1		0	6175f676cbe0	pending	reopened (was keep; changed: sites) -1 is the unset-coordinate sentinel; UNSET_COORD (CoordNode.h) is the shared spelling, these sites need the open form for their codegen
-call:c:@S@Coord@F@Set#I#I#:argument:2/via:UNARY_OPERATOR	call	call Coord::Set(i32, i32):argument:2 via UNARY_OPERATOR	i32	-1	4	src/Gruntz/Grunt.cpp	1		0	1705d2b091cc	pending	reopened (was keep; changed: sites) -1 is the unset-coordinate sentinel; UNSET_COORD (CoordNode.h) is the shared spelling, these sites need the open form for their codegen
+call:c:@S@Coord@F@Set#I#I#:argument:1/via:UNARY_OPERATOR	call	call Coord::Set(i32, i32):argument:1 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/Grunt.cpp	1		0	912369f2180a	pending	reopened (was keep; changed: sites) -1 is the unset-coordinate sentinel; UNSET_COORD (CoordNode.h) is the shared spelling, these sites need the open form for their codegen
+call:c:@S@Coord@F@Set#I#I#:argument:2/via:UNARY_OPERATOR	call	call Coord::Set(i32, i32):argument:2 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/Grunt.cpp	1		0	643bec3f7849	pending	reopened (was keep; changed: sites) -1 is the unset-coordinate sentinel; UNSET_COORD (CoordNode.h) is the shared spelling, these sites need the open form for their codegen
 extent:c:Grunt.cpp@S@CGrunt@F@MoveTo#I#I#I#I#I#I#@savedFlags	extent	extent MoveTo::savedFlags	i32[3][3]	3	2	src/Gruntz/Grunt.cpp	1		0	d03f1cfc7f47	count/size	renamed from extent MoveTo::saved. the 3x3 cells round a giant rock
 index:c:@S@CGrunt@FI@m_directionData	index	index CGrunt::m_directionData		0,1,2,3,4,5,6,7,8	90	src/Gruntz/Grunt.cpp	2		0	f3d44bc70b8b	keep	the nine directions in grid order; each line names its direction
 index:c:@S@CGruntDirectionData@FI@m_rects	index	index CGruntDirectionData::m_rects		0,1,2	12	src/Gruntz/Grunt.cpp	1		0	82047a8d35df	keep	three rectangles that only Save and Load touch
@@ -2328,8 +2328,10 @@ value:c:@S@CWapX@F@Archive#*$@S@CArchiver#I#i#L#	value	value CWapX::Archive(CArc
 value:c:@S@GruntOrder@FI@m_type	value	value GruntOrder::m_type	i32	9	1	src/Gruntz/Grunt.cpp	1		0	6256bc3ff9ce	pending	
 value:c:@S@tagPOINT@FI@x/via:+[1]	value	value tagPOINT::x via +[1]	LONG	1000	3	src/Gruntz/Grunt.cpp	1		1	b08ff346f5b5	arithmetic	half length of the probing lines
 value:c:@S@tagPOINT@FI@x/via:-[1]	value	value tagPOINT::x via -[1]	LONG	1000	3	src/Gruntz/Grunt.cpp	1		0	82e9091104f9	arithmetic	half length of the probing lines
+value:c:@S@tagPOINT@FI@x/via:UNARY_OPERATOR	value	value tagPOINT::x via UNARY_OPERATOR	LONG	-1	2	src/Gruntz/Grunt.cpp	2		0	b4968bdfeac3	pending	
 value:c:@S@tagPOINT@FI@y/via:+[1]	value	value tagPOINT::y via +[1]	LONG	1000	3	src/Gruntz/Grunt.cpp	1		1	8cb69f612225	arithmetic	half length of the probing lines
 value:c:@S@tagPOINT@FI@y/via:-[1]	value	value tagPOINT::y via -[1]	LONG	1000	3	src/Gruntz/Grunt.cpp	1		0	087d686a75a8	arithmetic	half length of the probing lines
+value:c:@S@tagPOINT@FI@y/via:UNARY_OPERATOR	value	value tagPOINT::y via UNARY_OPERATOR	LONG	-1	2	src/Gruntz/Grunt.cpp	2		0	8f5e6a697041	pending	
 value:c:Grunt.cpp@S@CGrunt@F@CastSpell#I#@eastBall	value	value CastSpell::eastBall	CSprite *	0	2	src/Gruntz/Grunt.cpp	1		1	49e86e752202	keep	object id, sort key and smarts arguments of CreateSprite
 value:c:Grunt.cpp@S@CGrunt@F@CastSpell#I#@northBall	value	value CastSpell::northBall	CSprite *	0	2	src/Gruntz/Grunt.cpp	1		1	e32973962409	keep	object id, sort key and smarts arguments of CreateSprite
 value:c:Grunt.cpp@S@CGrunt@F@CastSpell#I#@southBall	value	value CastSpell::southBall	CSprite *	0	2	src/Gruntz/Grunt.cpp	1		1	0e69c911ff34	keep	object id, sort key and smarts arguments of CreateSprite
@@ -2460,6 +2462,8 @@ value:c:@S@CProjectile@F@Init#I#I#I#I#I#I#I#	value	value CProjectile::Init(i32, 
 value:c:@S@CRenderState@FI@m_flashCountdown	value	value CRenderState::m_flashCountdown	i32	0	2	src/Gruntz/GruntBehavior.cpp	2		0	94370cdcee94	keep	flash at once
 value:c:@S@CRenderState@FI@m_flashInterval	value	value CRenderState::m_flashInterval	i32	125	1	src/Gruntz/GruntBehavior.cpp	1		0	c1356a0cab4d	named	DEFAULT_FLASH_INTERVAL_MS here; 125 is GruntBehavior.cpp's
 value:c:@S@CTimer@F@Remaining#1	value	value CTimer::Remaining()	u32	0	3	src/Gruntz/GruntBehavior.cpp	1		0	4fadbaf2cabc	auto:zero-count-compare	
+value:c:@S@tagPOINT@FI@x	value	value tagPOINT::x	LONG	0	1	src/Gruntz/GruntBehavior.cpp	1		1	80ee430c463a	pending	
+value:c:@S@tagPOINT@FI@y	value	value tagPOINT::y	LONG	0	1	src/Gruntz/GruntBehavior.cpp	1		1	decb8b49efe6	pending	
 value:c:GruntBehavior.cpp@S@CGrunt@F@Attack#@downtime	value	value Attack::downtime	u32	0	1	src/Gruntz/GruntBehavior.cpp	1		0	e3e3b11678ff	auto:local-zero-init	
 value:c:GruntBehavior.cpp@S@CGrunt@F@Attack#@sprite	value	value Attack::sprite	CSprite *	0	4	src/Gruntz/GruntBehavior.cpp	1		1	f817f15b3dc3	keep	null arguments of CreateSprite
 value:c:GruntBehavior.cpp@S@CGrunt@F@BeginPickupAnimation#$@E@PickupType#I#I#I#I#@id	value	value BeginPickupAnimation::id	i32	0	2	src/Gruntz/GruntBehavior.cpp	1		88	1c7a89577b31	keep	no object, or no voice
@@ -3059,8 +3063,8 @@ call:c:@S@CSBI_WarlordHead@F@Init#*$@S@CGruntzStatusBar#*$@S@CWap#I#I#$@S@CRect#
 call:c:@S@CSBI_WarlordHead@F@Init#*$@S@CGruntzStatusBar#*$@S@CWap#I#I#$@S@CRect#*1C#I#l#:argument:8	call	call CSBI_WarlordHead::Init(CGruntzStatusBar *, CWap *, i32, i32, CRect, const char *, i32, unsigned long):argument:8	unsigned long	0	4	src/Gruntz/GruntzStatusBar.cpp	1		0	1be7b64c9705	keep	unused flags parameter of Init, 0
 call:c:@S@CTimer@F@Archive#*$@S@CArchiver#I#i#L#:argument:4	call	call CTimer::Archive(CArchiver *, i32, u32, long):argument:4	long	0	10	src/Gruntz/GruntzStatusBar.cpp	1	NULL=0	1	677902bfd42d	pending	
 call:c:@S@CWap@F@FindFrame#*1C#I#:argument:2/via:+[1]	call	call CWap::FindFrame(LPCTSTR, i32):argument:2 via +[1]	i32	1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	27d6d6aea751	pending	
-call:c:@S@Coord@F@Set#I#I#:argument:1	call	call Coord::Set(i32, i32):argument:1	i32	0,52,101,105	5	src/Gruntz/GruntzStatusBar.cpp	2		0	c5ce0b09bec5	keep	item coordinates in the bar
-call:c:@S@Coord@F@Set#I#I#:argument:2	call	call Coord::Set(i32, i32):argument:2	i32	0,38,41,80,84	5	src/Gruntz/GruntzStatusBar.cpp	2		0	1e980f224cd6	keep	item coordinates in the bar
+call:c:@S@Coord@F@Set#I#I#:argument:1	call	call Coord::Set(i32, i32):argument:1	i32	52,101,105	4	src/Gruntz/GruntzStatusBar.cpp	1		0	fa37029764ea	pending	reopened (was keep; changed: values) item coordinates in the bar
+call:c:@S@Coord@F@Set#I#I#:argument:2	call	call Coord::Set(i32, i32):argument:2	i32	38,41,80,84	4	src/Gruntz/GruntzStatusBar.cpp	1		0	8415188bb56b	pending	reopened (was keep; changed: values) item coordinates in the bar
 index:c:@S@CGruntzStatusBar@FI@m_brickThresholds	index	index CGruntzStatusBar::m_brickThresholds		0,1,2,3	11	src/Gruntz/GruntzStatusBar.cpp	1		0	06fc23932cfe	pending	
 index:c:@S@CGruntzStatusBar@FI@m_categoryThresholds	index	index CGruntzStatusBar::m_categoryThresholds		0,1,2	8	src/Gruntz/GruntzStatusBar.cpp	1		0	580706ad096b	pending	
 index:c:@S@CGruntzStatusBar@FI@m_toolThresholds	index	index CGruntzStatusBar::m_toolThresholds		0,1,2,3,4,5,6,7,8,9,10,11,+9	62	src/Gruntz/GruntzStatusBar.cpp	1		0	f04af43bcf9f	pending	renamed from index CGruntzStatusBar::m_randomRewardThresholds. reopened (was keep; changed: sites) running sums in the order of the attributes file, four arrays now
@@ -3968,8 +3972,6 @@ value:c:@S@CState@FI@m_statusBarDragOffsetX/via:CONDITIONAL_OPERATOR	value	value
 value:c:@S@CState@FI@m_statusBarDragOffsetY/via:CONDITIONAL_OPERATOR	value	value CState::m_statusBarDragOffsetY via CONDITIONAL_OPERATOR	i32	0	1	src/Gruntz/Play.cpp	1		0	56d94d481e8a	keep	no offset
 value:c:@S@Coord@FI@m_x	value	value Coord::m_x	i32	0,16	5	src/Gruntz/Play.cpp	2		2	143e5d4da686	keep	TILE_HALF_PX where it is the middle of a tile; else a plain coordinate
 value:c:@S@Coord@FI@m_y	value	value Coord::m_y	i32	0,1,16	5	src/Gruntz/Play.cpp	2		1	8ff6f9b9b550	keep	TILE_HALF_PX where it is the middle of a tile; else a plain coordinate
-value:c:@S@tagPOINT@FI@x/via:UNARY_OPERATOR	value	value tagPOINT::x via UNARY_OPERATOR	LONG	-1	1	src/Gruntz/Play.cpp	1		0	dcb637f37836	pending	
-value:c:@S@tagPOINT@FI@y/via:UNARY_OPERATOR	value	value tagPOINT::y via UNARY_OPERATOR	LONG	-1	1	src/Gruntz/Play.cpp	1		0	727b4209aa76	pending	
 value:c:@S@tagRECT@FI@bottom/via:+[1]/-[0]//[1]	value	value tagRECT::bottom via +[1]/-[0]//[1]	LONG	2	1	src/Gruntz/Play.cpp	1		0	5edd19641d0e	keep	distance in pixels from the edge or the centre
 value:c:@S@tagRECT@FI@left	value	value tagRECT::left	LONG	0,1,109,150	73	src/Gruntz/Play.cpp	28	CLEAR_OBJECT_AREA=0	3	8c3b37bc28f8	keep	coordinates of many functions
 value:c:@S@tagRECT@FI@left/via:-[1]//[1]	value	value tagRECT::left via -[1]//[1]	LONG	2	1	src/Gruntz/Play.cpp	1		0	daaf31442b7e	keep	distance in pixels from the edge or the centre

@@ -1,5 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x04b370	grunt	?MoveTo@CGrunt@@QAEHHHHHHH@Z	31.8033	0.0000	edited: m_arrivalTargetPx is a POINT and is set by its two members; 322 aligned instructions against 321 before, so no worse, but objdiff gives no score below its threshold; no count of names in front changes it
-0x062110	gruntbehavior	?StartToyUseAnimation@CGrunt@@QAEHHH@Z	99.9775	98.2800	the count: the edited source is exact when the unit is told 2 to 7, 16, 32, 64, 128 or 256 names more, and 98.28 with 0 or 1 (13 counts tried); 98.25 was what the banked source gave after the last renames
-0x0b4020	hazardlogic	?Moving@CPathHazard@@UAEHXZ	100.0000	99.9899	the count: same code as before the edit (the three vectors); exact when the unit is told 7, 16 or 32 names more, 99.99 with 0 to 6, 64, 128 and 256
-0x05f310	gruntbehavior	?Move@CGrunt@@UAEXXZ	98.0032	97.6015	the count: m_arrivalTargetPx and its neighbours are POINT, the score is the one it had before the edit; 98.00 and 97.60 alternate with the names in front

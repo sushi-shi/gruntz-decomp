@@ -1,95 +1,73 @@
-# Proposals: the grunt's matching lane
+# Proposals: the grunt's matching lane, second round
 
 ## Ledgers
 
-- `docs/todos/rule-exceptions.tsv`: both rows of `0x052fb0` `Teleport` describe
-  code that is gone; `SetSmarts` is called and the function is exact. One new
-  row: `0x052fb0`, plain member access, `m_object->m_screenX` and `m_screenY`
-  are assigned directly; `SetScreenX` and `SetScreenY` are two inline sites more
-  and then one `operator[]` is called that retail expands.
+- `docs/todos/state-drops.tsv`: the `0x059230` `HandleCombatContact` row is dropped
+  here; the function is exact. The point copied in front of its lookup was ours, and
+  what the first round said about the register of the unit index is wrong.
 
-## `GameSerializationCallback` is exact with two changes that go in together
+## The count
 
-Measured as headers on `serialobjectfactory` (99.99 to 100.00, every other row of
-the unit held, on main at `f2708088e` plus this lane):
+Exact with their source unchanged when the unit is told more names in front; left
+alone.
 
-- **Four points of `CGrunt` have no constructor**: `m_reserved1dc`,
-  `m_arrivalTargetPx`, `m_toolTargetTile` and `m_pendingTriggerPx` are `POINT`.
-  They are the only four that no function copies or assigns as a whole. Each
-  point member with a constructor costs 11 in `CGrunt()`; 44 less puts
-  `CCoveredPowerup` (79 of 79) and `CGruntToyTimeSprite` (78 of 79) right.
-  `ToolTargetTile()` then returns `Coord(m_toolTargetTile.x, m_toolTargetTile.y)`.
-- **`CPathHazard` has three `DoubleVector2`**: position, unit and round bias, as
-  `CBoomerang` and `CSpotLight` have. Without them the 44 reach the end of the
-  function, `CVoiceTrigger()` (59 of 79) expands and its kept copy 0x13470 is lost.
-  At least 25 and at most 103 are wanted behind the sprites. Two pairs of
-  `CKitchenSlime` were only tried together with others.
-- Not `CProjectile`: with its three pairs as vectors its kept constructor 0x126e0
-  falls from 100 to 21.70.
+- `UpdateBrickz` (`gruntbrickzstep`), 99.98 now: 12 to 18, 20 to 30, 44 to 46, 60 to 62, 76 to 82, 84 to 94, 108 to 126,
+  140 to 143, 148 to 152, 156 to 158, 172 to 174, 188 to 190, 204 to 207, 212 to
+  216, 220 to 222, 236 to 238, 244 to 248, 252 to 254, 268 to 271, 276 to 277.
+  Counts 0 to 277 and 384 were tried.
+- `StartToyUseAnimation` (`gruntbehavior`), 98.28 now: 2 to 7, 16, 32, 64, 128 and 256,
+  of 0 to 7, 16, 32, 64, 128, 256. It read 100 until the last renames came in front.
+  `SetEnter` is exact at 0 and not at 128 and 256, so 2 to 64 suits both.
+- `CPathHazard::Moving` (`hazardlogic`), 99.99 now: 7, 16 and 32, of 0 to 7, 16, 32,
+  64, 128, 256.
+- `UpdateShovelz` (`gruntshovelzstep`), 99.98 now: 3 to 11 and 256, of 0 to 15, 32,
+  64, 96, 128, 192, 256, 384.
 
-Users to change: `GruntBehavior.cpp`, `Grunt.cpp`, `GruntMgr.cpp` (two writes of
-`m_pendingTriggerPx`), and the path hazard's own functions. Not applied here,
-because the last two are other lanes' bodies.
+The counts in this file were scanned before the last rename landing, but for
+`StartToyUseAnimation`; that landing shifts them.
 
-`CGrunt(CDynamic*)` and `CMovingLogic(CDynamic*)` decide nothing about such members:
-`SetMaxStep` (53) stays a call while the grunt's constructor has 39 sites or more,
-and it has 51.
+Changed by the count and exact at none of the 78 counts tried (0 to 15 and every
+eighth up to 504), with the worst and best score:
 
-## After the position is returned by value
+- `SegmentCrossesRect` 92.17 to 97.34; `GruntInRadius` 99.55 to 99.59; `StepBehavior` 93.78
+  to 94.76; `Move` 97.60 to 98.00; `Init` 97.12 to 97.23; `StepToyMovement` 73.60 to
+  86.02; `MoveTo` up to 31.80.
+- `UpdateGooberz`: 98.60 to 98.62; `UpdateSmartChaser`: 99.18 to 99.57;
+  `CMotionMgr::Step`: 89.06 to 89.93 (the 23 counts above only).
 
-Lane C has `Coord GetScreenPos()` and `GetScreenTile()` in work. Measured with that
-form here: `UpdateGooberz` 95.66 to 96.81, `UpdateTimeBombz` stays at 93.17. A tile
-costs 52 then and 58 now; the bomb step wants 46, so that the first `CRect` inside
-the first `Clip` gets its 60.
+Not changed by any count tried, so the count is not their problem: `AttackGrunt`,
+`BeginAttack`, `ApplyCombatHitEffects` (215 counts); `SetFreeze`, `SetIdle`, `Exit`,
+`SetWingz`, `SetAttack`, `SetMoving`, `Freeze`, `Enter`, `FinishActiveAction`,
+`FinalizeStep`, `SetUsingItem`, `GiveItem`, `SetCarriedToy`, `StepBombRun`,
+`StepGruntMovement`, `FindDetour` (those 78 counts); `UpdateToolThief`, `UpdateTimeBombz`,
+`UpdateObjectGuard` (23 counts).
 
-## What a constructed point explains
+## What was tried in this round
 
-`next = Coord(x, y - TILE_SIZE_PX)` adds -32, `Set` and the steps in place subtract 32.
-It settled `StepBombRun`, `StepToyMovement` and the knock-back of
-`ApplyCombatHitEffects`, where its 18 calls also supply the inline sites that were
-missing behind `GAME_CONVERSIONHIT`: no further accessor is wanted in the 41 sound
-lines. `ProcessGruntzCommand` (28 short) and `OnKeyDown` (16 short) have the same
-shape and are worth the same test.
+- `Exit`: the world number stands in front of `this` in the allocation queue of
+  retail. Six forms of the number, the state and the guard are the same or worse.
+- `SetIdle`: the same between the pose number and the constant 0. Six forms worse.
+- `SetWingz`: the output argument of the first `FindAnimation` is cleared in front of
+  one push in retail and behind it here. Read only.
+- `SetFreeze`, `AttackGrunt`, `BeginAttack`: one more setter around the value, as the
+  library lane found elsewhere, gives the same code or worse in fifteen forms.
+- `UpdateSmartChaser`: the player index is taken out of the loop in front of the
+  tile in retail. Twelve forms of the tile worse or the same.
+- `UpdateToolThief` (98.27): retail loads both coordinates of the candidate first.
+- `FindDetour`: 88.20 and 92.68 come from the same text, and a trial file with another
+  name gives a third value, so a trial's score says nothing here.
+- `CMotionMgr::Step` (89.93): as long as retail; the loads of `0.0` and the square
+  of the speed stand otherwise on the floating-point stack.
+- `MoveTo`: retail has one walk step, entered from the first path, from the reroute
+  and twice from the last retry, and the shared ending right behind it, all in front
+  of the retries. cl moves ours behind the last `goto`. A loop with the walk on top
+  (`for (;;)`) aligns 335 instructions against 321 but makes a value of the first
+  result, which retail tests directly, and the walk still moves. Not applied.
 
-An act compared by name (`GetAnimationActName() == "O"`) leaves twice the share to
-its `operator[]` that `IsAnimationAct("O")` does; both exist, and the budget tells
-which stands where.
+## `GameSerializationCallback` is exact
 
-## Open, and why
-
-- `HandleCombatContact`, `StartToyUseAnimation`: the unit index of `UnitAt(m_arrivalCell...)`
-  is a variable with a register of its own in one and a scratch value in the other,
-  each time the reverse of ours from the same line. Compiler state.
-- `Freeze`, `Enter`, `SetMoving`, `FinishActiveAction`: the width in `CellFlagsAt` is
-  compared from memory in retail and loaded first here; eleven spellings of the tile are
-  the same or worse.
-- `SetFreeze` (one register pair), `GruntInRadius` (four shifts), `AttackGrunt` and
-  `BeginAttack` (one store, one load out of order), `SetAttack` (two equal arms merged
-  in retail), `SetCarriedToy` and `GiveItem` (the switch calls behind the position
-  test), `UpdateObjectGuard` (one reload): bounded.
-- `Init`: retail's frame has 8 bytes more that nothing uses, one unnamed point, and
-  the constant 1 in a register for the last call and the returns. Sixteen forms
-  tried.
-- `SetUsingItem`: 96.81 without `pose = GRUNT_ITEM1` in the second arm, but retail
-  has that store, so it stays at 96.30.
-- `StepGruntMovement`: not solved. Retail spills the column of the direction and keeps
-  the row in a register, ours the other way round.
-- `Move`, `SegmentCrossesRect`: the differences were read and the forms tried are worse.
-- `UpdateSmartChaser`, `UpdateToolThief`, `StepHitAndRunnerBehavior`, `UpdateBrickz`:
-  only the list of differences was read (registers, stack slots, load order; one
-  extra block in the first). Nothing was tried.
-- `MoveTo`: only the constructed point was tried. `FindDetour` and `CMotionMgr::Step`
-  were not worked on.
-
-## Tool
-
-`fp_pool_rows` (`scripts/gruntz/delink/data_manifest.py`) names pooled floats by
-pairing a function's absolute relocations with retail's, and clips ours at retail's
-length. A candidate that is longer loses the end of its switch tables and the build
-stops with UNPROVISIONED. `ApplyCombatHitEffects` carries five `DATA_COMPGEN` pins for
-that reason; they can go when it is no longer than retail or the clip is the
-candidate's own end.
-
-## Rule exceptions to add
-
-- `0x0597a0`: the five pins above.
+Done: `m_reserved1dc`, `m_arrivalTargetPx`, `m_toolTargetTile` and `m_pendingTriggerPx`
+of `CGrunt` are `POINT`, and `CPathHazard` has three `DoubleVector2`. Two details the
+first round had wrong or open: `ToolTargetTile()` returns the `POINT` itself (a `Coord`
+built from it costs `MoveUnitTo` and `UseToy` their copies), and the hazard keeps its
+code in all 29 lines that use the vectors. The section of the first round on it can go.
