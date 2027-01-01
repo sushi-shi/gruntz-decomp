@@ -155,8 +155,6 @@ public:
         return TileImageAt(handle)->GetCollisionAt(x, y);
     }
 
-    static b32 PointInBounds(const LevelCoordRect* r, i32 x, i32 y);
-
     i32 MoveToward(CDynamic* object, i32 destX, i32 destY, i32 moveFlags);
 
     TileCollisionKind GetTileAtFeet(CDynamic* object, i32 deltaX);

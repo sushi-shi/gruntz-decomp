@@ -37,7 +37,6 @@
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
-#include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntRouteInline.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMapMgr.h>

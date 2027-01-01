@@ -45,7 +45,6 @@
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
-#include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntPowerupSprite.h>
 #include <Gruntz/GruntRouteInline.h>
 #include <Gruntz/GruntSelectedSprite.h>
@@ -484,33 +483,31 @@ void CGrunt::SetFacing(i32 unused, GruntDirectionCell facing) {
     if (SameGruntDirection(&m_facing, &facing)) {
         return;
     }
-    if (GetAnimationActName() == "F") {
+    if (IsAnimationAct("F")) {
         return;
     }
 
-    if (GetAnimationActName() != "D") {
-        if (!(GetAnimationActName() == "A" || GetAnimationActName() == "K")) {
-            if (GetAnimationActName() == "E") {
-                SwitchAnimation(m_poseAttackIdle);
-                DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)
-                SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
-            } else if (GetAnimationActName() == "I" || GetAnimationActName() == "M") {
-                m_facing = facing;
-                SwitchAnimation(AT(m_poseIdle, GRUNT_IDLE2));
-                ResetIdleAnimation(true, false, false);
-                return;
-            } else {
-                SwitchAnimation(m_poseWalk);
-                SetImageSetByName(DirectionData(facing)->WalkName().GetBuffer(0));
-            }
-        } else {
-            SwitchAnimationAndMaybeAdvance(AT(m_poseIdle, GRUNT_IDLE1), 0);
+    if (IsNotAnimationAct("D")) {
+        if (IsAnimationAct("A") || IsAnimationAct("K")) {
+            SetAni(AT(m_poseIdle, GRUNT_IDLE1), false);
             DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)
             SetImageFrameByName(DirectionData(facing)->IdleName().GetBuffer(0), frame);
+        } else if (IsAnimationAct("E")) {
+            SetAni(m_poseAttackIdle, false);
+            DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)
+            SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
+        } else if (IsAnimationAct("I") || IsAnimationAct("M")) {
+            m_facing = facing;
+            SetAni(AT(m_poseIdle, GRUNT_IDLE2), false);
+            ResetIdleAnimation(true, false, false);
+            return;
+        } else {
+            SetAni(m_poseWalk, false);
+            m_wwdObject->SetImageSetByName(DirectionData(facing)->WalkName().GetBuffer(0));
         }
     } else {
-        SwitchAnimation(m_poseWalk);
-        SetImageSetByName(DirectionData(facing)->WalkName().GetBuffer(0));
+        SetAni(m_poseWalk, false);
+        m_wwdObject->SetImageSetByName(DirectionData(facing)->WalkName().GetBuffer(0));
     }
     m_facing = facing;
 }
@@ -1098,7 +1095,7 @@ b32 CGrunt::StepGruntMovement() {
         return true;
     }
     if (usingSpring) {
-        SwitchAnimation(m_poseWalk);
+        SetAni(m_poseWalk, false);
     }
     return true;
 }
@@ -1203,8 +1200,8 @@ b32 CGrunt::ShowToyTimeSprite() {
         return false;
     }
 
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_staminaSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_wingzTimeSprite)
+    HideStaminaSprite();
+    HideWingzTimeSprite();
 
     m_toyTimeSprite = g_gameReg->World()->ChildGroup()->CreateSprite(
         0,
@@ -1233,7 +1230,7 @@ b32 CGrunt::ShowWingzTimeSprite() {
         return false;
     }
 
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
+    HideToyTimeSprite();
 
     m_wingzTimeSprite = g_gameReg->World()->ChildGroup()->CreateSprite(
         0,
@@ -2054,12 +2051,10 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             DECLARE_FIRST_ANIMATION_FRAME(handle, el, first)
             SetImageFrameByName(FacingData()->StruckName().GetBuffer(0), handle);
         } else {
-            if (m_inCombat != false && m_attackQueued == false) {
-                RESET_GRUNT_COMBAT_STATE(this)
-            }
+            FinishCombat();
             if (GetAnimationActName() == "D") {
                 SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
-                SwitchAnimation(m_poseWalk);
+                SetAni(m_poseWalk, false);
             } else {
                 ResetIdleAnimation(true, false, false);
                 if (m_arrivalPending == false) {
@@ -2108,13 +2103,11 @@ b32 CGrunt::SetToobWaterMode(b32 isWater) {
     SetImages(false, false);
     SetAnis(false, false);
 
-    if (m_inCombat != false && m_attackQueued == false) {
-        RESET_GRUNT_COMBAT_STATE(this)
-    }
+    FinishCombat();
 
     if (GetAnimationActName() == "D") {
         SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
-        SwitchAnimation(m_poseWalk);
+        SetAni(m_poseWalk, false);
         return true;
     }
     ResetIdleAnimation(true, false, false);
@@ -2778,7 +2771,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
         } else if (GetAnimationActName() == "Q") {
             return true;
         } else if (GetAnimationActName() == "J") {
-            RestorePreviousAppearance();
+            RESTORE_PREVIOUS_APPEARANCE();
             ApplyPendingPickup();
         } else if (GetAnimationActName() == "N") {
             SettleTubeMove();
@@ -2791,9 +2784,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
     if (m_wingzEnabled != false) {
         SetWingz(false);
     }
-    if (m_inCombat != false && m_attackQueued == false) {
-        RESET_GRUNT_COMBAT_STATE(this)
-    }
+    FinishCombat();
     m_triggerMgr->ApplySwitch(this, m_object->m_screenX, m_object->m_screenY);
     {
         DECLARE_TILE_CENTER_PIXEL_PAIR(spawnPx, spawnPy, tileX, tileY)
@@ -3871,12 +3862,4 @@ void CGrunt::PlaySelectionVoice(b32 isOwnedByLocalPlayer) {
     }
     m_selectionClickCount = 0;
     PlayVoiceInView(VOICE_ACKNOWLEDGE_SELECTGRUNT3);
-}
-
-RVA(0x00058b60, 0x2d)
-void CSprite::SetAni(CAni* animation, b32 advanceImmediately) {
-    m_animationCursor.SetAnimation(animation);
-    if (advanceImmediately) {
-        m_animationCursor.Advance(g_engineFrameDelta);
-    }
 }

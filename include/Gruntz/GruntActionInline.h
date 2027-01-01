@@ -6,7 +6,6 @@
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementMacros.h>
-#include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SpriteRefTable.h>
@@ -36,25 +35,22 @@ inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
 inline void CGrunt::ClearWingz() {
     m_wingzEnabled = false;
     m_wingzTiming.Stop();
-    HideSprite(m_wingzTimeSprite);
+    HideWingzTimeSprite();
 }
 
-inline void CGrunt::RestorePreviousAppearance() {
-    m_busy = false;
-    bool previousWasWalk = (::GetAnimationActName(m_previousAnimationActId) == "D");
-    if (previousWasWalk) {
-        if (m_inCombat != false && m_attackQueued == false) {
-            RESET_GRUNT_COMBAT_STATE(this)
-        }
-        m_tileMoveCommitted = false;
-        SET_ANIMATION_ACT("D");
-        SwitchAnimation(m_poseWalk);
-        char* name = FacingData()->WalkName().GetBuffer(0);
-        SetImageSetByName(name);
-    } else {
-        ResetIdleAnimation(1, 0, 0);
-    }
-}
+#define RESTORE_PREVIOUS_APPEARANCE()                                                              \
+    do {                                                                                           \
+        m_busy = false;                                                                            \
+        if (::GetAnimationActName(m_previousAnimationActId) == "D") {                              \
+            FinishCombat();                                                                        \
+            m_tileMoveCommitted = false;                                                           \
+            SET_ANIMATION_ACT("D");                                                                \
+            SetAni(m_poseWalk, false);                                                             \
+            SetImageSetByName(FacingData()->WalkName().GetBuffer(0));                              \
+        } else {                                                                                   \
+            ResetIdleAnimation(true, false, false);                                                \
+        }                                                                                          \
+    } while (0)
 
 inline void CGrunt::ApplyPendingPickup() {
     PickupType mode = m_pendingPickupType;
@@ -118,7 +114,7 @@ inline bool CGrunt::SettleActiveKnockback() {
         CSprite* object = m_object;                                                                \
         object->SetSortKey(sortKey);                                                               \
     }                                                                                              \
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)                                                   \
+    HideToyTimeSprite();                                                                           \
     m_toyTime = 0;                                                                                 \
     StopVehicleLoopSound();
 

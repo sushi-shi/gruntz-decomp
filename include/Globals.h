@@ -3,9 +3,18 @@
 
 #include <math.h>
 
-inline BOOL PtInRect(RECT* pRect, int x, int y) {
-    return x < pRect->right && x >= pRect->left && y < pRect->bottom && y >= pRect->top;
+// clang-format off: an inserted brace pair makes the body dearer in the inline budget
+RVA(0x0006b330, 0x2a)
+inline BOOL PtInRect(RECT* pRect, int x, int y)
+{
+	if((x >= pRect->right) || (x < pRect->left) ||
+	   (y >= pRect->bottom) || (y < pRect->top))
+	   return FALSE;
+
+	return TRUE;
 }
+// clang-format on
+
 template<class TYPE> class CRange {
 public:
     CRange() {}

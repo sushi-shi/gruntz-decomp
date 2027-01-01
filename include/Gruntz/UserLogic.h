@@ -6,6 +6,7 @@
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Enums.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
@@ -273,8 +274,6 @@ public:
 
     i32 Archive(CArchiver* archive, i32 mode, u32 unusedTypeId, long object);
 
-    void SetAni(class CAni* animation, i32 advanceImmediately);
-
     CDynamic* m_gameObject;
     CSprite* m_wwdObject;
 
@@ -303,19 +302,19 @@ public:
         m_wwdObject->SetImageSetByName(name);
     }
 
-    void SwitchAnimation(CAni* anim) {
-        m_previousAnimation = m_wwdObject->m_animationCursor.GetAnimation();
-        m_wwdObject->m_animationCursor.SetAnimation(anim);
-    }
-
-    void SwitchAnimationAndMaybeAdvance(CAni* anim, i32 advanceImmediately) {
+    RVA(0x0006b2e0, 0x39)
+    void SetAni(CAni* animation, b32 advanceImmediately) {
         m_previousAnimation = m_wwdObject->GetAnimationCursor().GetAnimation();
-        m_wwdObject->SetAni(anim, advanceImmediately);
+        m_wwdObject->SetAni(animation, advanceImmediately);
     }
 
     i32 SwitchAnimationByName(const char* key, i32 advanceImmediately) {
         m_previousAnimation = m_wwdObject->GetAnimationCursor().GetAnimation();
         return m_wwdObject->SetAnimationByName(key, advanceImmediately);
+    }
+
+    CAni* FindAnimation(const char* key) const {
+        return m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(key);
     }
 
     CSound* GetSound(const char* key) const {

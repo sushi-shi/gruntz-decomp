@@ -7,6 +7,7 @@
 #include <DDrawMgr/Logic.h>
 #include <Enums.h>
 #include <Gruntz/AniAdvanceCursor.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/WwdGridIter.h>
@@ -308,7 +309,13 @@ public:
     void SetImageSetByName(const char* name);
     b32 SetAnimationByName(const char* key, b32 advanceImmediately);
     b32 SetSoundCueByName(const char* name);
-    void SetAni(CAni* animation, b32 advanceImmediately);
+    RVA(0x00058b60, 0x2d)
+    void SetAni(CAni* animation, b32 advanceImmediately) {
+        m_animationCursor.SetAnimation(animation);
+        if (advanceImmediately) {
+            m_animationCursor.Advance(g_engineFrameDelta);
+        }
+    }
     b32 IntersectsViewport();
 
     void SetImageOffset(i32 x, i32 y) {

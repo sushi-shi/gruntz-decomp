@@ -78,14 +78,13 @@ inline void CProjectile::StopSound() {
     }
 }
 
-inline void CProjectile::SetFlightAnimation(i32 index) {
-    if (m_wwdObject->GetAnimationCursor().GetAnimation() != m_animations[index]) {
-        SwitchAnimation(m_animations[index]);
-        if (m_shadow != NULL) {
-            m_shadow->GetAnimationCursor().SetAnimation(m_animations[index]);
-        }
+#define SET_FLIGHT_ANIMATION(index)                                                                \
+    if (m_wwdObject->GetAnimationCursor().GetAnimation() != m_animations[index]) {                 \
+        SetAni(m_animations[index], false);                                                        \
+        if (m_shadow != NULL) {                                                                    \
+            m_shadow->SetAni(m_animations[index], false);                                          \
+        }                                                                                          \
     }
-}
 
 RVA(0x000de8a0, 0xf4)
 i32 Projectile(CDynamic* owner) {
@@ -190,27 +189,18 @@ b32 CProjectile::Init(
             return false;
     }
 
-    m_animations[0] =
-        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "1");
+    m_animations[0] = FindAnimation(key + "1");
     if (m_animations[0] == NULL) {
         return false;
     }
-    m_animations[1] =
-        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "2");
-    m_animations[2] =
-        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "3");
-    m_animations[3] =
-        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "4");
-    m_animations[4] =
-        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "5");
-    m_animations[PROJECTILE_ANIM_IMPACT] = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        key + "IMPACT"
-    );
-    m_animations[PROJECTILE_ANIM_FALL] =
-        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, key + "FALL");
+    m_animations[1] = FindAnimation(key + "2");
+    m_animations[2] = FindAnimation(key + "3");
+    m_animations[3] = FindAnimation(key + "4");
+    m_animations[4] = FindAnimation(key + "5");
+    m_animations[PROJECTILE_ANIM_IMPACT] = FindAnimation(key + "IMPACT");
+    m_animations[PROJECTILE_ANIM_FALL] = FindAnimation(key + "FALL");
 
-    SwitchAnimation(m_animations[0]);
+    SetAni(m_animations[0], false);
     SetImageSetByName(key + "_OBJECT");
 
     u32 totalTime = tileCount * m_timePerTile;
@@ -317,23 +307,23 @@ void CProjectile::Move() {
             if (dist >= m_flightDist * 0.9 || dist < m_flightDist * 0.1) {
                 offX = 4;
                 offY = -4;
-                SetFlightAnimation(0);
+                SET_FLIGHT_ANIMATION(0)
             } else if (dist >= m_flightDist * 0.8 || dist < m_flightDist * 0.2) {
                 offX = 8;
                 offY = -8;
-                SetFlightAnimation(1);
+                SET_FLIGHT_ANIMATION(1)
             } else if (dist >= m_flightDist * 0.7 || dist < m_flightDist * 0.3) {
                 offX = 12;
                 offY = -12;
-                SetFlightAnimation(2);
+                SET_FLIGHT_ANIMATION(2)
             } else if (dist >= m_flightDist * 0.6 || dist < m_flightDist * 0.4) {
                 offX = 16;
                 offY = -16;
-                SetFlightAnimation(3);
+                SET_FLIGHT_ANIMATION(3)
             } else {
                 offX = 20;
                 offY = -20;
-                SetFlightAnimation(4);
+                SET_FLIGHT_ANIMATION(4)
             }
         }
         m_object->SetScreenX(offX + m_curX);
@@ -402,13 +392,13 @@ void CProjectile::Move() {
     }
     if (falls != false) {
         if (m_animations[PROJECTILE_ANIM_FALL] != NULL) {
-            SwitchAnimation(m_animations[PROJECTILE_ANIM_FALL]);
+            SetAni(m_animations[PROJECTILE_ANIM_FALL], false);
         } else {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }
     } else {
         if (m_animations[PROJECTILE_ANIM_IMPACT] != NULL) {
-            SwitchAnimation(m_animations[PROJECTILE_ANIM_IMPACT]);
+            SetAni(m_animations[PROJECTILE_ANIM_IMPACT], false);
         } else {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }

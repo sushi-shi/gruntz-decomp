@@ -67,7 +67,7 @@
         g_serialCounter++;                                                                         \
         (ar)->Read(name, SERIAL_NAME_LEN);                                                         \
         if (strlen(name) != 0) {                                                                   \
-            (field) = MapFind<CAni>((mgr)->GetAnimationRegistry()->m_animations, name);            \
+            (field) = (mgr)->GetAnimationRegistry()->FindAnimation(name);                          \
         } else {                                                                                   \
             (field) = NULL;                                                                        \
         }                                                                                          \

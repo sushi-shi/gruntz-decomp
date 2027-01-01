@@ -43,7 +43,6 @@
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
-#include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntRouteInline.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzCommandId.h>
@@ -244,15 +243,6 @@ static inline i32 ElapsedPercent(const CTimer& timer) {
     return PercentOfInterval(timer, timer.Elapsed());
 }
 
-static inline void ExpireBattlezCombatState(CGrunt* grunt) {
-    if (grunt->IsInCombat() != false && grunt->GetStamina() >= STAMINA_FULL
-        && (grunt->IsAnimationAct("E") || grunt->IsAnimationAct("A"))) {
-        if (grunt->m_inCombat != false && grunt->m_attackQueued == false) {
-            RESET_GRUNT_COMBAT_STATE(grunt)
-        }
-    }
-}
-
 static inline CDynamic* FindRegisteredObject(CDynamicMgr* group, i32 objectId) {
     CDynamic* object = NULL;
     if (!group->LookupRegisteredObject(objectId, object)) {
@@ -264,6 +254,12 @@ static inline CDynamic* FindRegisteredObject(CDynamicMgr* group, i32 objectId) {
 static inline void ClipGruntSearch(const RECT* bounds) {
     g_gameReg->GetMapMgr()->Clip(bounds);
 }
+
+#define HIDE_AND_CLEAR_GRUNT_SPRITE(sprite)                                                        \
+    if (sprite) {                                                                                  \
+        sprite->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);                               \
+        sprite = NULL;                                                                             \
+    }
 
 RVA(0x0005d210, 0x1554)
 void CGrunt::StepBehavior(char*) {
@@ -545,7 +541,7 @@ void CGrunt::StepBehavior(char*) {
                         }
                     }
                 } else if (m_inCombat != false && m_attackQueued == false
-                           && m_attackWindupActive == false && GetStamina() >= STAMINA_FULL
+                           && m_attackWindupActive == false && m_stamina >= STAMINA_FULL
                            && m_neighborScanEnabled != false) {
                     TryAttackRememberedTarget(false);
                 }
@@ -554,7 +550,7 @@ void CGrunt::StepBehavior(char*) {
         }
     }
 
-    if (GetToyTimePercent() > 0) {
+    if (m_toyTime > 0) {
         m_toyTime = RemainingPercent(m_toyTiming);
         if (m_toyTiming.Remaining() == 0) {
             m_toyTime = 0;
@@ -562,13 +558,13 @@ void CGrunt::StepBehavior(char*) {
         }
     }
 
-    if (GetStamina() < STAMINA_FULL) {
+    if (m_stamina < STAMINA_FULL) {
         if (m_attackTiming.Remaining() == 0) {
             m_stamina = STAMINA_FULL;
         } else {
             m_stamina = ElapsedPercent(m_attackTiming);
         }
-        if (GetStamina() == STAMINA_FULL) {
+        if (m_stamina == STAMINA_FULL) {
             HIDE_AND_CLEAR_GRUNT_SPRITE(m_staminaSprite)
         }
     }
@@ -585,11 +581,12 @@ void CGrunt::StepBehavior(char*) {
     }
 
     if (m_aiType == AI_BATTLEZ_PATH) {
-        ExpireBattlezCombatState(this);
-    } else if (IsCombatTimeoutExpired()) {
-        if (m_inCombat != false && m_attackQueued == false) {
-            RESET_GRUNT_COMBAT_STATE(this)
+        if (m_inCombat != false && m_stamina >= STAMINA_FULL
+            && (IsAnimationAct("E") || IsAnimationAct("A"))) {
+            FinishCombat();
         }
+    } else if (IsCombatTimeoutExpired()) {
+        FinishCombat();
         if (m_selected == false && m_hudRetireTiming.Expired()) {
             HIDE_AND_CLEAR_GRUNT_SPRITE(m_healthSprite)
             HIDE_AND_CLEAR_GRUNT_SPRITE(m_toySprite)
@@ -689,7 +686,7 @@ void CGrunt::StepBehavior(char*) {
         }
     }
 
-    if (m_pendingTrigger != false && GetStamina() >= STAMINA_FULL) {
+    if (m_pendingTrigger != false && m_stamina >= STAMINA_FULL) {
         m_triggerMgr
             ->UseTool(m_playerIndex, m_unitIndex, m_pendingTriggerPx.m_x, m_pendingTriggerPx.m_y);
         m_pendingTrigger = false;
@@ -1005,18 +1002,16 @@ i32 CGrunt::SetDeath(i32 deathType, i32 killerPlayerIndex) {
     m_health = 0;
     m_entranceCommitted = false;
 
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_healthSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_staminaSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toySprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_wingzTimeSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_powerupSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_selectedSprite)
+    HideHealthSprite();
+    HideStaminaSprite();
+    HideToySprite();
+    HideToyTimeSprite();
+    HideWingzTimeSprite();
+    HidePowerupSprite();
+    HideSelectedSprite();
 
-    if (m_inCombat != false && m_attackQueued == false) {
-        RESET_GRUNT_COMBAT_STATE(this)
-    }
-    m_triggerMgr->DeselectGrunt(m_playerIndex, m_unitIndex, true);
+    FinishCombat();
+    m_triggerMgr->DeselectGrunt(GetPlayerIndex(), GetUnitIndex(), true);
 
     SET_ANIMATION_ACT("C");
 
@@ -1028,207 +1023,183 @@ i32 CGrunt::SetDeath(i32 deathType, i32 killerPlayerIndex) {
         g_gameReg->GetStatsMgr()->IncreaseKillz(killerPlayerIndex, m_playerIndex);
     }
 
+    i32 frame;
     switch (deathType) {
         case DEATH_SQUASH:
             if (m_activePickupType == PICKUP_BOMB) {
-                SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-                APPLY_NAME_INLINE(static_cast<const char*>(m_deathFrameSetName));
-                PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_DEATH);
+                SetAni(m_poseDeath, false);
+                SetImageSetByName(m_deathFrameSetName);
+                PlayGruntVoiceInView(GRUNT_VOICE_DEATH);
                 deathType = DEATH_NORMAL;
                 break;
             }
-            m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
-                "GRUNTZ_DEATHZ_SQUASH"
-            );
-            SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_SQUASH", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_SQUASH);
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_SQUASH");
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_SQUASH", frame);
+            PlayVoiceInView(VOICE_DEATHZ_SQUASH);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             break;
 
         case DEATH_DROP:
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             break;
 
         case DEATH_SINK:
-            m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
-                "GRUNTZ_DEATHZ_SINK"
-            );
-            SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_SINK", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_SINK);
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_SINK");
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_SINK", frame);
+            PlayVoiceInView(VOICE_DEATHZ_SINK);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             SetMovingDeath();
             break;
 
         case DEATH_HOLE:
-            m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
-                "GRUNTZ_DEATHZ_HOLE"
-            );
-            SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_HOLE", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_HOLE);
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_HOLE");
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_HOLE", frame);
+            PlayVoiceInView(VOICE_DEATHZ_HOLE);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             break;
 
         case DEATH_SHATTER:
-            m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
-                "GRUNTZ_DEATHZ_SHATTER"
-            );
-            SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FREEZE", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_EXPLODE);
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_SHATTER");
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_FREEZE", frame);
+            PlayVoiceInView(VOICE_DEATHZ_EXPLODE);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             break;
 
         case DEATH_BURN:
-            m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
-                "GRUNTZ_DEATHZ_BURN"
-            );
-            SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_BURN", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_BURN);
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_BURN");
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_BURN", frame);
+            PlayVoiceInView(VOICE_DEATHZ_BURN);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             break;
 
         case DEATH_QUICKFALL:
             SNAP_OBJECT_TO_TILE_CENTER(m_object)
-            m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
-                "GRUNTZ_DEATHZ_QUICKFALL"
-            );
-            SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FALL", DEATH_FRAME());
+            m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_QUICKFALL");
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_FALL", frame);
             m_object->SetSortKey(-1);
-            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_HOLE);
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            PlayVoiceInView(VOICE_DEATHZ_HOLE);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             break;
 
         case DEATH_FALL: {
             CMapMgr* grid = g_gameReg->GetMapMgr();
-            TileCollisionKind tileKind = grid->CellTypeAt(
-                m_object->m_screenX >> TILE_SHIFT_PX,
-                m_object->m_screenY >> TILE_SHIFT_PX
-            );
+            i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
+            i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
+            TileCollisionKind tileKind = grid->CellTypeAt(tileX, tileY);
             i32 voiceGroup = VOICE_DEATHZ_FALL;
             if (tileKind == TILEKIND_DEATHBRIDGE_UP || tileKind == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
                 voiceGroup = VOICE_DEATHZ_HOLE;
-                m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
-                    "GRUNTZ_DEATHZ_QUICKFALL"
-                );
+                m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_QUICKFALL");
                 m_object->SetSortKey(-1);
                 SNAP_OBJECT_TO_TILE_CENTER(m_object)
             } else {
-                m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
-                    "GRUNTZ_DEATHZ_FALL"
-                );
+                m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_FALL");
             }
-            SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FALL", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(voiceGroup);
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_FALL", frame);
+            PlayVoiceInView(voiceGroup);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             SetMovingDeath();
             break;
         }
 
         case DEATH_FALL2: {
             CMapMgr* grid = g_gameReg->GetMapMgr();
-            TileCollisionKind tileKind = grid->CellTypeAt(
-                m_object->m_screenX >> TILE_SHIFT_PX,
-                m_object->m_screenY >> TILE_SHIFT_PX
-            );
+            i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
+            i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
+            TileCollisionKind tileKind = grid->CellTypeAt(tileX, tileY);
             i32 voiceGroup = VOICE_DEATHZ_FALL;
             if (tileKind == TILEKIND_DEATHBRIDGE_UP || tileKind == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
                 voiceGroup = VOICE_DEATHZ_HOLE;
-                m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
-                    "GRUNTZ_DEATHZ_QUICKFALL2"
-                );
+                m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_QUICKFALL2");
                 m_object->SetSortKey(-1);
                 SNAP_OBJECT_TO_TILE_CENTER(m_object)
             } else {
-                m_poseDeath = MapFind<CAni>(
-                    m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-                    "GRUNTZ_DEATHZ_FALL2"
-                );
+                m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_FALL2");
             }
-            SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FALL", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(voiceGroup);
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_FALL", frame);
+            PlayVoiceInView(voiceGroup);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             SetMovingDeath();
             break;
         }
 
         case DEATH_ELECTROCUTE:
-            m_poseDeath = MapFind<CAni>(
-                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-                "GRUNTZ_DEATHZ_ELECTROCUTE"
-            );
-            SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_ELECTROCUTE", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_ELECTROCUTE);
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_ELECTROCUTE");
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_ELECTROCUTE", frame);
+            PlayVoiceInView(VOICE_DEATHZ_ELECTROCUTE);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             break;
 
         case DEATH_MELT:
             SnapForward(true);
-            m_poseDeath = MapFind<CAni>(
-                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-                "GRUNTZ_DEATHZ_MELT"
-            );
-            SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_MELT", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_MELT);
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_MELT");
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_MELT", frame);
+            PlayVoiceInView(VOICE_DEATHZ_MELT);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             break;
 
         case DEATH_KAROKE:
-            m_poseDeath = MapFind<CAni>(
-                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-                "GRUNTZ_DEATHZ_KAROKE"
-            );
-            SwitchAnimationAndMaybeAdvance(m_poseDeath, false);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_KAROKE", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_KARAOKE);
+            m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_KAROKE");
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_KAROKE", frame);
+            PlayVoiceInView(VOICE_DEATHZ_KARAOKE);
             break;
 
         case DEATH_EXPLODE:
             if (m_activePickupType == PICKUP_BOMB) {
-                SwitchAnimation(m_poseDeath);
-                APPLY_NAME_INLINE(static_cast<const char*>(m_deathFrameSetName));
-                PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_DEATH);
+                SetAni(m_poseDeath, false);
+                SetImageSetByName(m_deathFrameSetName);
+                PlayGruntVoiceInView(GRUNT_VOICE_DEATH);
                 deathType = DEATH_NORMAL;
                 break;
             }
-            m_poseDeath = MapFind<CAni>(
-                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-                "GRUNTZ_DEATHZ_EXPLODE"
-            );
-            SwitchAnimation(m_poseDeath);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_EXPLODE", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_EXPLODE);
-            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
+            m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_EXPLODE");
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_EXPLODE", frame);
+            PlayVoiceInView(VOICE_DEATHZ_EXPLODE);
+            m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             break;
 
         case DEATH_DRAIN:
-            m_poseDeath = MapFind<CAni>(
-                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-                "GRUNTZ_EXITZ_DRAIN"
-            );
-            SwitchAnimation(m_poseDeath);
-            APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_EXITZ", DEATH_FRAME());
+            m_poseDeath = FindAnimation("GRUNTZ_EXITZ_DRAIN");
+            SetAni(m_poseDeath, false);
+            frame = DEATH_FRAME();
+            m_wwdObject->SetImageFrameByName("GRUNTZ_EXITZ", frame);
             SET_ANIMATION_ACT("B");
             break;
 
         default:
-            SwitchAnimation(m_poseDeath);
-            APPLY_NAME_INLINE(static_cast<const char*>(m_deathFrameSetName));
+            SetAni(m_poseDeath, false);
+            SetImageSetByName(m_deathFrameSetName);
             PlayGruntVoiceInView(GRUNT_VOICE_DEATH);
 
             if (m_activePickupType == PICKUP_WARPSTONE
                 && g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
                 SwitchAnimationByName("GRUNTZ_NORMALGRUNT_DEATH", false);
-                APPLY_NAME_INLINE("GRUNTZ_NORMALGRUNT_DEATH");
+                SetImageSetByName("GRUNTZ_NORMALGRUNT_DEATH");
             }
             break;
     }
@@ -1317,7 +1288,7 @@ i32 CGrunt::Decay() {
 
 RVA(0x000616e0, 0xa8)
 i32 CGrunt::SetAttackIdle() {
-    SwitchAnimation(m_poseAttackIdle);
+    SetAni(m_poseAttackIdle, false);
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
 
@@ -1406,7 +1377,7 @@ i32 CGrunt::SetAttack(i32 targetPlayerIndex, i32 targetUnitIndex) {
 
     m_object->SetSortKey(m_object->m_screenY + 100033);
 
-    SwitchAnimation(AT(m_poseAttack, pose));
+    SetAni(AT(m_poseAttack, pose), false);
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
 
@@ -1419,7 +1390,7 @@ RVA(0x00061bc0, 0xb2)
 i32 CGrunt::StartRangedAttackAnimation() {
     SET_ANIMATION_ACT("F");
 
-    SwitchAnimation(AT(m_poseAttack, GRUNT_ATTACK2));
+    SetAni(AT(m_poseAttack, GRUNT_ATTACK2), false);
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
 
@@ -1591,24 +1562,23 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
             }
         }
 
-        if (m_inCombat != false && m_attackQueued == false) {
-            RESET_GRUNT_COMBAT_STATE(this)
-        }
+        FinishCombat();
         m_busy = true;
         SetEntrancePos(true, true);
 
         RecycleCoords();
 
         m_toyBreakStarted = false;
-        HIDE_AND_CLEAR_GRUNT_SPRITE(m_healthSprite)
-        HIDE_AND_CLEAR_GRUNT_SPRITE(m_toySprite)
+        HideHealthSprite();
+        HideToySprite();
 
         if (m_activePickupType == PICKUP_SCROLL) {
             SET_ANIMATION_ACT("P");
             i32 toyPose = GetRandom(IDX(GRUNT_TOY2));
-            SwitchAnimationAndMaybeAdvance(m_poseToy[toyPose], false);
+            SetAni(m_poseToy[toyPose], false);
 
-            DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
+            i32 frame =
+                m_wwdObject->m_animationCursor.GetAnimation()->RecordAt(0)->GetFrameParameter();
             SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
 
             i32 firstVoice =
@@ -1616,7 +1586,7 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
             i32 activeSpell = m_activeSpell;
             if (activeSpell != IDX(SPELL_RANDOM)) {
                 i32 voiceGroup = firstVoice + activeSpell - IDX(SPELL_FREEZE);
-                PLAY_VOICE_IF_VISIBLE(voiceGroup);
+                PlayVoiceInView(voiceGroup);
             } else {
                 if (m_scrollSpell == IDX(SPELL_RANDOM)) {
                     i32 spellCount = SPELL_COUNT_QUESTZ;
@@ -1626,7 +1596,7 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
                     m_scrollSpell = GetRandom(IDX(SPELL_FREEZE), spellCount);
                 }
                 i32 voiceGroup = firstVoice + m_scrollSpell - IDX(SPELL_FREEZE);
-                PLAY_VOICE_IF_VISIBLE(voiceGroup);
+                PlayVoiceInView(voiceGroup);
             }
             return 0;
         }
@@ -1639,11 +1609,9 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
     if (walking != false) {
 
         m_toyTileIndex = 0;
-        if (m_inCombat != false && m_attackQueued == false) {
-            RESET_GRUNT_COMBAT_STATE(this)
-        }
+        FinishCombat();
         SET_ANIMATION_ACT("L");
-        SwitchAnimation(m_poseWalk);
+        SetAni(m_poseWalk, false);
         SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
 
         DWORD toyTimeMs = g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
@@ -1680,8 +1648,8 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
 
     CAni* toyAnimation = m_poseToy[toyPose];
     if (m_wwdObject->GetAnimationCursor().GetAnimation() != toyAnimation) {
-        SwitchAnimation(toyAnimation);
-        DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
+        SetAni(toyAnimation, false);
+        i32 frame = m_wwdObject->m_animationCursor.GetAnimation()->RecordAt(0)->GetFrameParameter();
         SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
     }
 
@@ -1691,6 +1659,13 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
         PlayGruntVoiceInView(GRUNT_VOICE_TOY2);
     }
     return 0;
+}
+
+inline void CGrunt::SetToyBreakPose() {
+    SetAni(AT(m_poseToy, GRUNT_TOY_BREAK), false);
+    DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)
+    char* name = m_frameSetName.GetBuffer(0);
+    m_wwdObject->SetImageFrameByName(name, frame);
 }
 
 RVA(0x00062840, 0x25d)
@@ -1719,10 +1694,8 @@ i32 CGrunt::UsingToy() {
     }
 
     if (m_toyTiming.Expired() && m_toyBreakStarted == false && event == ANIM_EVENT_COMPLETE) {
-        HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
-        SwitchAnimation(AT(m_poseToy, GRUNT_TOY_BREAK));
-        DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-        SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
+        HideToyTimeSprite();
+        SetToyBreakPose();
         m_toyBreakStarted = true;
         PlayGruntVoiceInView(GRUNT_VOICE_TOYBREAK);
         return 0;
@@ -1795,7 +1768,7 @@ void CGrunt::ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 pla
     b32 animationChanged = false;
 
     if (IsNotAnimationAct("A") && chooseIdleVariant == false) {
-        SwitchAnimation(AT(m_poseIdle, GRUNT_IDLE1));
+        SetAni(AT(m_poseIdle, GRUNT_IDLE1), false);
         m_idleWindowTiming.Start(15000);
         i32 idleDelay = static_cast<i32>(g_buteMgr.GetDword("Grunt", "IdleDelay", 30000));
         m_idleDelayTiming.Start(30000 + GetRandom(0, idleDelay));
@@ -1808,36 +1781,36 @@ void CGrunt::ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 pla
             }
             idle = GetRandom(IDX(GRUNT_IDLE2), idle);
             if (playVoiceCue != false) {
-                g_gameReg->GetRandomNumber();
+                i32 roll = g_gameReg->GetRandomNumber(0, 100);
                 b32 focused = (m_playerIndex == g_curPlayer);
                 if (focused && idle > 90) {
-                    PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_IDLE1);
+                    PlayGruntVoiceInView(GRUNT_VOICE_IDLE1);
                 } else if (focused || m_activePickupType != PICKUP_NONE) {
                     switch (idle) {
                         case IDX(GRUNT_IDLE2):
-                            PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_IDLE2);
+                            PlayGruntVoiceInView(GRUNT_VOICE_IDLE2);
                             break;
                         case IDX(GRUNT_IDLE3):
-                            PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_IDLE3);
+                            PlayGruntVoiceInView(GRUNT_VOICE_IDLE3);
                             break;
                         default:
                             break;
                     }
                 }
             }
-            SwitchAnimation(m_poseIdle[idle]);
+            SetAni(m_poseIdle[idle], false);
             m_idleVariantActive = true;
             animationChanged = true;
         } else {
             if (m_wwdObject->GetAnimationCursor().GetAnimation() != AT(m_poseIdle, GRUNT_IDLE1)) {
-                SwitchAnimation(AT(m_poseIdle, GRUNT_IDLE1));
+                SetAni(AT(m_poseIdle, GRUNT_IDLE1), false);
                 i32 idleDelay = static_cast<i32>(g_buteMgr.GetDword("Grunt", "IdleDelay", 30000));
                 animationChanged = true;
                 m_idleDelayTiming.Start(GetRandom(20000, idleDelay));
             }
         }
     } else {
-        SwitchAnimation(AT(m_poseIdle, GRUNT_IDLE1));
+        SetAni(AT(m_poseIdle, GRUNT_IDLE1), false);
     }
 
     SET_ANIMATION_ACT("A");
@@ -1866,7 +1839,8 @@ void CGrunt::ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 pla
 
     {
         CString imageSetName =
-            m_directionData[GRUNT_DIRECTION_GRID_WIDTH * cell.m_row + cell.m_column].IdleName();
+            AT(m_directionData[GRUNT_DIRECTION_GRID_WIDTH * cell.m_row + cell.m_column].m_names,
+               CGruntDirectionData::NAME_IDLE);
 
         APPLY_FIRST_ANIMATION_FRAME_SPRITE(imageSetName, animation, record)
     }
@@ -1931,9 +1905,7 @@ i32 CGrunt::SetMoving() {
     if (IsAnimationAct("I")) {
         CancelToolAnimationEffects();
     }
-    if (m_inCombat != false && m_attackQueued == false) {
-        RESET_GRUNT_COMBAT_STATE(this)
-    }
+    FinishCombat();
     m_tileMoveCommitted = false;
     if (CoordsEmpty()) {
         return 0;
@@ -1944,7 +1916,7 @@ i32 CGrunt::SetMoving() {
     i32 targetCellFlags = tileGrid->CellFlagsAt(targetCoord->m_x, targetCoord->m_y);
     if (!(targetCellFlags & BRICKZ_CELL_OCCUPIED)) {
         SET_ANIMATION_ACT("D");
-        SwitchAnimation(m_poseWalk);
+        SetAni(m_poseWalk, false);
         SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
         return 0;
     } else {
@@ -1955,7 +1927,7 @@ i32 CGrunt::SetMoving() {
         }
         m_busy = true;
         SET_ANIMATION_ACT("D");
-        SwitchAnimation(m_poseWalk);
+        SetAni(m_poseWalk, false);
         SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
         return 0;
     }
@@ -2008,13 +1980,10 @@ i32 CGrunt::MovingToy() {
 
     if (m_toyTiming.Expired()) {
         if (m_toyBreakStarted == false && IsGruntAtSavedScreenPos(this)) {
-            HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
+            HideToyTimeSprite();
             SetEntrancePos(true, true);
             m_toyBreakStarted = true;
-            SwitchAnimationAndMaybeAdvance(AT(m_poseToy, GRUNT_TOY_BREAK), false);
-
-            DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-            SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
+            SetToyBreakPose();
 
             PlayGruntVoiceInView(GRUNT_VOICE_TOYBREAK);
         }
@@ -2051,18 +2020,16 @@ i32 CGrunt::SetExit() {
     m_entranceCommitted = false;
     m_deathAnimStarted = true;
 
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_healthSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_staminaSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toySprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_wingzTimeSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_powerupSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_selectedSprite)
+    HideHealthSprite();
+    HideStaminaSprite();
+    HideToySprite();
+    HideToyTimeSprite();
+    HideWingzTimeSprite();
+    HidePowerupSprite();
+    HideSelectedSprite();
 
     m_powerupType = GRUNT_NORMAL;
-    if (m_inCombat != false && m_attackQueued == false) {
-        RESET_GRUNT_COMBAT_STATE(this)
-    }
+    FinishCombat();
 
     SetBusyAndDeselect();
 
@@ -2071,20 +2038,17 @@ i32 CGrunt::SetExit() {
     CAni* exitAnimation;
     i32 roll = GetRandom(480);
     if (roll > 320) {
-        exitAnimation =
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation("GRUNTZ_EXITZ_ONE");
-        PLAY_VOICE_IF_VISIBLE(VOICE_EXITZ_ONE);
+        exitAnimation = FindAnimation("GRUNTZ_EXITZ_ONE");
+        PlayVoiceInView(VOICE_EXITZ_ONE);
     } else if (roll > 160) {
-        exitAnimation =
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation("GRUNTZ_EXITZ_TWO");
-        PLAY_VOICE_IF_VISIBLE(VOICE_EXITZ_TWO);
+        exitAnimation = FindAnimation("GRUNTZ_EXITZ_TWO");
+        PlayVoiceInView(VOICE_EXITZ_TWO);
     } else {
-        exitAnimation =
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation("GRUNTZ_EXITZ_THREE");
-        PLAY_VOICE_IF_VISIBLE(VOICE_EXITZ_THREE);
+        exitAnimation = FindAnimation("GRUNTZ_EXITZ_THREE");
+        PlayVoiceInView(VOICE_EXITZ_THREE);
     }
 
-    CWapX::SetAni(exitAnimation, false);
+    SetAni(exitAnimation, false);
     i32 frame = m_wwdObject->GetAnimationCursor().GetAnimation()->RecordAt(0)->GetFrameParameter();
     SetImageFrameByName("GRUNTZ_EXITZ", frame);
     return 0;
@@ -2146,7 +2110,7 @@ i32 CGrunt::SetStruck(
             m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_SHATTER, srcPlayerIndex);
             return 0;
         } else if (IsAnimationAct("J")) {
-            RestorePreviousAppearance();
+            RESTORE_PREVIOUS_APPEARANCE();
             ApplyPendingPickup();
         } else if (IsAnimationAct("N")) {
             SettleTubeMove();
@@ -2196,7 +2160,7 @@ i32 CGrunt::SetStruck(
     }
 
     m_attackWindupActive = false;
-    SwitchAnimation(m_poseStruck[struckPose]);
+    SetAni(m_poseStruck[struckPose], false);
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
 
@@ -2276,29 +2240,27 @@ i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
     if (IsAnimationAct("I")) {
         CancelToolAnimationEffects();
     } else {
-        PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_ITEM);
+        PlayGruntVoiceInView(GRUNT_VOICE_ITEM);
     }
 
     FaceTowardTile(tileX, tileY);
     m_toolTargetTile.m_x = tileX;
     m_toolTargetTile.m_y = tileY;
-    if (m_inCombat != false && m_attackQueued == false) {
-        RESET_GRUNT_COMBAT_STATE(this)
-    }
+    FinishCombat();
 
     GruntItemPose pose = GRUNT_ITEM1;
-    if (m_activePickupType == PICKUP_BOMB) {
+    if (GetActivePickupType() == PICKUP_BOMB) {
         SET_ANIMATION_ACT("M");
         m_object->StopFlashing();
         m_timePerTile = g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100);
         m_busy = true;
         m_bombRunStarting = true;
         SetEntrancePos(true, true);
-    } else if (m_activePickupType == PICKUP_TOOB) {
+    } else if (GetActivePickupType() == PICKUP_TOOB) {
         m_busy = true;
         SET_ANIMATION_ACT("N");
         m_toobWaterMode = m_toobWaterMode == false;
-    } else if (m_activePickupType == PICKUP_WAND) {
+    } else if (GetActivePickupType() == PICKUP_WAND) {
         i32 firstVoice;
         if (GetRandom(99) < 80) {
             pose = GRUNT_ITEM2;
@@ -2328,7 +2290,7 @@ i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
         SetEntrancePos(true, true);
     }
 
-    SwitchAnimation(AT(m_poseItem, pose));
+    SetAni(AT(m_poseItem, pose), false);
 
     SetImageSetByName(FacingData()->ItemName().GetBuffer(0));
     return 0;
@@ -2455,9 +2417,7 @@ b32 CGrunt::BeginPickupAnimation(
     if (m_wingzEnabled != false) {
         return false;
     }
-    if (m_inCombat != false && m_attackQueued == false) {
-        RESET_GRUNT_COMBAT_STATE(this)
-    }
+    FinishCombat();
     if (m_activePickupType == PICKUP_WARPSTONE) {
         if (type >= PICKUP_EQUIPPABLE_FIRST && type <= PICKUP_EQUIPPABLE_LAST) {
             return false;
@@ -2626,10 +2586,7 @@ b32 CGrunt::BeginPickupAnimation(
             break;
         case PICKUP_MEGAPHONE: {
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            CAni* pickupAnimation = MapFind<CAni>(
-                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-                "GRUNTZ_PICKUPS_MEGAPHONE"
-            );
+            CAni* pickupAnimation = FindAnimation("GRUNTZ_PICKUPS_MEGAPHONE");
             m_pickupAnimation = pickupAnimation;
             PickupType n = static_cast<PickupType>(play->m_statusBar->GetNextItem());
             if (countStats != false) {
@@ -2822,12 +2779,12 @@ b32 CGrunt::BeginPickupAnimation(
     m_busy = true;
     m_pendingPickupType = type;
     m_helpMessageId = helpMessageId;
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_healthSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_staminaSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toySprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_wingzTimeSprite)
-    SwitchAnimation(m_pickupAnimation);
+    HideHealthSprite();
+    HideStaminaSprite();
+    HideToySprite();
+    HideToyTimeSprite();
+    HideWingzTimeSprite();
+    SetAni(m_pickupAnimation, false);
     SetImageSetByName("GRUNTZ_PICKUPS");
     return true;
 }
@@ -2840,7 +2797,7 @@ b32 CGrunt::UpdatePickupAnimation() {
         return false;
     }
 
-    RestorePreviousAppearance();
+    RESTORE_PREVIOUS_APPEARANCE();
 
     if (m_selected != false) {
         ShowHealthSprite();
@@ -2910,51 +2867,36 @@ i32 CGrunt::SetEnter(i32 mode) {
 
         i32 roll = GetRandom(0, 480);
         if (roll > 320) {
-            entranceAnimation = MapFind<CAni>(
-                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-                "GRUNTZ_ENTRANCEZ_ONE"
-            );
+            entranceAnimation = FindAnimation("GRUNTZ_ENTRANCEZ_ONE");
             if (playVoice != false) {
                 g_gameReg->GetVoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_ONE, -1, false, -1, -1);
             }
             imageSetName = "GRUNTZ_ENTRANCEZ";
         } else if (roll > 160) {
-            entranceAnimation = MapFind<CAni>(
-                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-                "GRUNTZ_ENTRANCEZ_TWO"
-            );
+            entranceAnimation = FindAnimation("GRUNTZ_ENTRANCEZ_TWO");
             if (playVoice != false) {
                 g_gameReg->GetVoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_TWO, -1, false, -1, -1);
             }
             imageSetName = "GRUNTZ_ENTRANCEZ";
         } else {
-            entranceAnimation = MapFind<CAni>(
-                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-                "GRUNTZ_ENTRANCEZ_THREE"
-            );
+            entranceAnimation = FindAnimation("GRUNTZ_ENTRANCEZ_THREE");
             if (playVoice != false) {
                 g_gameReg->GetVoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_THREE, -1, false, -1, -1);
             }
             imageSetName = "GRUNTZ_ENTRANCEZ";
         }
     } else if (mode == GRUNT_ENTRANCE_DROP) {
-        entranceAnimation = MapFind<CAni>(
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-            "GRUNTZ_ENTRANCEZ_DROP"
-        );
+        entranceAnimation = FindAnimation("GRUNTZ_ENTRANCEZ_DROP");
         imageSetName = "GRUNTZ_ENTRANCEZ_DROP";
     } else {
-        entranceAnimation = MapFind<CAni>(
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-            "GRUNTZ_ENTRANCEZ_RESSURECT"
-        );
+        entranceAnimation = FindAnimation("GRUNTZ_ENTRANCEZ_RESSURECT");
         imageSetName = "GRUNTZ_DEATHZ_MELT";
     }
 
     if (entranceAnimation == NULL) {
         ResetIdleAnimation(true, false, false);
     } else {
-        SwitchAnimation(entranceAnimation);
+        SetAni(entranceAnimation, false);
         APPLY_FIRST_ANIMATION_FRAME_SPRITE(imageSetName, animation, record)
     }
     return 0;
@@ -2980,10 +2922,7 @@ i32 CGrunt::SetEnter(i32 mode) {
         m_entranceCommitted = true;                                                                \
         m_object->SetSortKey(m_object->m_screenY + 100000);                                        \
         if (m_wwdObject->GetAnimationCursor().GetAnimation()                                       \
-            == MapFind<CAni>(                                                                      \
-                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,                     \
-                "GRUNTZ_ENTRANCEZ_DROP"                                                            \
-            )) {                                                                                   \
+            == FindAnimation("GRUNTZ_ENTRANCEZ_DROP")) {                                           \
             if (m_playerIndex == g_curPlayer) {                                                    \
                 g_gameReg->GetVoiceMgr()->PlayVoice(this, VOICE_CURSOR_GOOD, -1, false, -1, -1);   \
                 m_triggerMgr->SelectGrunt(m_playerIndex, m_unitIndex, false, false);               \
@@ -3039,7 +2978,7 @@ i32 CGrunt::UsingBomb() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         m_bombRunStarting = false;
-        SwitchAnimation(AT(m_poseItem, GRUNT_ITEM2));
+        SetAni(AT(m_poseItem, GRUNT_ITEM2), false);
 
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
 
@@ -3070,17 +3009,15 @@ i32 CGrunt::UsingBomb() {
 RVA(0x00068520, 0x2a2)
 i32 CGrunt::StartBombGruntRun() {
     FinishActiveAction();
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_healthSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_staminaSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toySprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_wingzTimeSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_powerupSprite)
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_selectedSprite)
+    HideHealthSprite();
+    HideStaminaSprite();
+    HideToySprite();
+    HideToyTimeSprite();
+    HideWingzTimeSprite();
+    HidePowerupSprite();
+    HideSelectedSprite();
     m_powerupType = GRUNT_NORMAL;
-    if (m_inCombat != false && m_attackQueued == false) {
-        RESET_GRUNT_COMBAT_STATE(this)
-    }
+    FinishCombat();
     SetBusyAndDeselect();
     SnapForward(true);
     SetEntrancePos(true, true);
@@ -3088,8 +3025,8 @@ i32 CGrunt::StartBombGruntRun() {
         m_triggerMgr->SpawnExplosion(m_object->m_screenX, m_object->m_screenY, -1, 0);
         return 0;
     }
-    i32 tileX = GetRandom(-1, 1);
-    i32 tileY = GetRandom(-1, 1);
+    i32 tileX = rand() % 3 - 1;
+    i32 tileY = rand() % 3 - 1;
     if (tileX == 0 && tileY == 0) {
         tileX = 1;
     }
@@ -3102,7 +3039,7 @@ i32 CGrunt::StartBombGruntRun() {
     m_timePerTile = g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100);
     m_bombRunStarting = true;
     PlayGruntVoiceInView(GRUNT_VOICE_ITEM);
-    SwitchAnimation(AT(m_poseItem, GRUNT_ITEM1));
+    SetAni(AT(m_poseItem, GRUNT_ITEM1), false);
     SetImageSetByName(FacingData()->ItemName().GetBuffer(0));
     return 0;
 }
@@ -3134,14 +3071,8 @@ b32 CGrunt::SetWingz(b32 enable) {
         m_directionData[7].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTH_ITEM";
         m_directionData[8].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_ITEM";
 
-        m_poseWalk = MapFind<CAni>(
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-            "GRUNTZ_WINGZGRUNT_ITEM"
-        );
-        AT(m_poseIdle, GRUNT_IDLE1) = MapFind<CAni>(
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-            "GRUNTZ_WINGZGRUNT_ITEM"
-        );
+        m_poseWalk = FindAnimation("GRUNTZ_WINGZGRUNT_ITEM");
+        AT(m_poseIdle, GRUNT_IDLE1) = FindAnimation("GRUNTZ_WINGZGRUNT_ITEM");
         AT(m_poseIdle, GRUNT_IDLE2) = AT(m_poseIdle, GRUNT_IDLE1);
         AT(m_poseIdle, GRUNT_IDLE3) = NULL;
         AT(m_poseIdle, GRUNT_IDLE4) = NULL;
@@ -3149,7 +3080,9 @@ b32 CGrunt::SetWingz(b32 enable) {
 
         PlayGruntVoiceInView(GRUNT_VOICE_ITEM);
     } else {
-        ClearWingz();
+        m_wingzEnabled = false;
+        m_wingzTiming.Stop();
+        HideWingzTimeSprite();
 
         m_directionData[0].WalkName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_WALK";
         m_directionData[1].WalkName() = "GRUNTZ_WINGZGRUNT_NORTH_WALK";
@@ -3170,43 +3103,27 @@ b32 CGrunt::SetWingz(b32 enable) {
         m_directionData[7].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTH_IDLE";
         m_directionData[8].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_IDLE";
 
-        m_poseWalk = MapFind<CAni>(
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-            "GRUNTZ_WINGZGRUNT_WALK"
-        );
-        AT(m_poseIdle, GRUNT_IDLE1) = MapFind<CAni>(
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-            "GRUNTZ_WINGZGRUNT_IDLE1"
-        );
-        AT(m_poseIdle, GRUNT_IDLE2) = MapFind<CAni>(
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-            "GRUNTZ_WINGZGRUNT_IDLE2"
-        );
-        AT(m_poseIdle, GRUNT_IDLE3) = MapFind<CAni>(
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-            "GRUNTZ_WINGZGRUNT_IDLE3"
-        );
-        AT(m_poseIdle, GRUNT_IDLE4) = MapFind<CAni>(
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-            "GRUNTZ_WINGZGRUNT_IDLE4"
-        );
-        AT(m_poseIdle, GRUNT_IDLE5) = MapFind<CAni>(
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-            "GRUNTZ_WINGZGRUNT_IDLE5"
-        );
+        m_poseWalk = FindAnimation("GRUNTZ_WINGZGRUNT_WALK");
+        AT(m_poseIdle, GRUNT_IDLE1) = FindAnimation("GRUNTZ_WINGZGRUNT_IDLE1");
+        AT(m_poseIdle, GRUNT_IDLE2) = FindAnimation("GRUNTZ_WINGZGRUNT_IDLE2");
+        AT(m_poseIdle, GRUNT_IDLE3) = FindAnimation("GRUNTZ_WINGZGRUNT_IDLE3");
+        AT(m_poseIdle, GRUNT_IDLE4) = FindAnimation("GRUNTZ_WINGZGRUNT_IDLE4");
+        AT(m_poseIdle, GRUNT_IDLE5) = FindAnimation("GRUNTZ_WINGZGRUNT_IDLE5");
     }
 
     if (IsAnimationAct("D")) {
-        SwitchAnimation(m_poseWalk);
+        SetAni(m_poseWalk, false);
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-        SetImageFrameByName(FacingData()->WalkName().GetBuffer(0), frame);
+        char* name = AT(FacingData()->m_names, CGruntDirectionData::NAME_WALK).GetBuffer(0);
+        m_wwdObject->SetImageFrameByName(name, frame);
         return true;
     }
 
     if (IsAnimationAct("A")) {
-        SwitchAnimation(AT(m_poseIdle, GRUNT_IDLE1));
+        SetAni(AT(m_poseIdle, GRUNT_IDLE1), false);
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-        SetImageFrameByName(FacingData()->IdleName().GetBuffer(0), frame);
+        char* name = AT(FacingData()->m_names, CGruntDirectionData::NAME_IDLE).GetBuffer(0);
+        m_wwdObject->SetImageFrameByName(name, frame);
     }
     return true;
 }
@@ -3219,11 +3136,7 @@ i32 CGrunt::UsingScroll() {
     }
 
     if (m_toyBreakStarted == false) {
-        SwitchAnimation(AT(m_poseToy, GRUNT_TOY_BREAK));
-
-        DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-
-        SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
+        SetToyBreakPose();
 
         m_toyBreakStarted = true;
         if (m_activeSpell != IDX(SPELL_RANDOM)) {
@@ -3279,7 +3192,7 @@ i32 CGrunt::SetFreeze() {
         } else if (IsAnimationAct("O")) {
             SettleKnockback();
         } else if (IsAnimationAct("J")) {
-            RestorePreviousAppearance();
+            RESTORE_PREVIOUS_APPEARANCE();
             ApplyPendingPickup();
         } else if (IsAnimationAct("N")) {
             SettleTubeMove();
@@ -3294,9 +3207,7 @@ i32 CGrunt::SetFreeze() {
     HIDE_AND_CLEAR_GRUNT_SPRITE(m_toySprite)
     HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
     HIDE_AND_CLEAR_GRUNT_SPRITE(m_wingzTimeSprite)
-    if (m_inCombat != false && m_attackQueued == false) {
-        RESET_GRUNT_COMBAT_STATE(this)
-    }
+    FinishCombat();
     SetBusyAndDeselect();
     SET_ANIMATION_ACT("Q");
     m_object->SetSortKey(m_object->m_screenY + 100000);
@@ -3307,6 +3218,8 @@ i32 CGrunt::SetFreeze() {
     m_freezeDelayDone = true;
     return 0;
 }
+
+#undef HIDE_AND_CLEAR_GRUNT_SPRITE
 
 RVA(0x00069d60, 0x1e1)
 i32 CGrunt::Freeze() {
@@ -3517,7 +3430,7 @@ b32 CGrunt::FinishActiveAction() {
             return true;
         }
         if (IsAnimationAct("J")) {
-            RestorePreviousAppearance();
+            RESTORE_PREVIOUS_APPEARANCE();
             ApplyPendingPickup();
             return true;
         }
@@ -3541,25 +3454,4 @@ RVA(0x0006b260, 0x5)
 i32 CGrunt::Attack2() {
 
     return Attack();
-}
-
-RVA(0x0006b2a0, 0x23)
-CAni* CAniMgr::FindAnimation(const char* key) {
-    CAni* animation = MapFind<CAni>(m_animations, key);
-    return animation;
-}
-
-RVA(0x0006b2e0, 0x39)
-void CWapX::SetAni(CAni* animation, b32 advanceImmediately) {
-    m_previousAnimation = m_wwdObject->GetAnimationCursor().GetAnimation();
-    CAniAdvanceCursor* cursor = &m_wwdObject->GetAnimationCursor();
-    cursor->SetAnimation(animation);
-    if (advanceImmediately != false) {
-        cursor->Advance(g_engineFrameDelta);
-    }
-}
-
-RVA(0x0006b330, 0x2a)
-b32 CGameLevel::PointInBounds(const LevelCoordRect* r, i32 x, i32 y) {
-    return x < r->right && x >= r->left && y < r->bottom && y >= r->top;
 }

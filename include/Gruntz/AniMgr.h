@@ -18,7 +18,13 @@ public:
     virtual b32 IsReady() OVERRIDE;
     virtual void Unload() OVERRIDE;
 
-    CAni* FindAnimation(const char* key);
+    RVA(0x0006b2a0, 0x23)
+    CAni* FindAnimation(const char* key) {
+        void* value = NULL;
+        m_animations.Lookup(key, value);
+        CAni* animation = static_cast<CAni*>(value);
+        return animation;
+    }
     void RemoveAnimation(CAni* target);
     void ClearAnimations();
     i32 RemoveWithPrefix(const char* prefix, const char* separator);

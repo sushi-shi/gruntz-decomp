@@ -42,7 +42,6 @@
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntNeighborhoodInline.h>
 #include <Gruntz/GruntPickupInline.h>
-#include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzCommandId.h>
@@ -1213,9 +1212,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
                 }
                 SpawnPickup(PICKUP_WARPSTONE, bx, by, 0, grunt->m_warpstoneAnchorIndex, 0);
                 grunt->FaceTowardPixel(bx, by);
-                if (grunt->IsInCombat() != false && grunt->IsAttackQueued() == false) {
-                    RESET_GRUNT_COMBAT_STATE(grunt)
-                }
+                grunt->FinishCombat();
                 grunt->GiveItem(PICKUP_NONE, 1, 0, 0);
                 return UNIT_ACTION_DONE;
             }
@@ -1297,9 +1294,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
 
         CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
         grunt->FaceTowardPixel(destination.m_x, destination.m_y);
-        if (grunt->IsInCombat() != false && grunt->IsAttackQueued() == false) {
-            RESET_GRUNT_COMBAT_STATE(grunt)
-        }
+        grunt->FinishCombat();
         grunt->SetCarriedToy(PICKUP_NONE);
         return UNIT_ACTION_DONE;
     }
@@ -1322,9 +1317,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     }
     grunt->FaceTowardPixel(destination.m_x, destination.m_y);
     grunt->m_attackQueued = false;
-    if (grunt->IsInCombat() != false) {
-        RESET_GRUNT_COMBAT_STATE(grunt)
-    }
+    grunt->FinishCombat();
 
     CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
     if (hit->GiveItem(grunt->GetCarriedToyType(), 1, scrollSpell, 0) != false) {

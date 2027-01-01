@@ -144,6 +144,14 @@ class CGrunt : public CMovingLogic, public CWapX {
 public:
     static CActReg m_stateMap;
     static void BuildStateMap();
+    inline void HideHealthSprite();
+    inline void HideStaminaSprite();
+    inline void HideToySprite();
+    inline void HideToyTimeSprite();
+    inline void HideWingzTimeSprite();
+    inline void HidePowerupSprite();
+    inline void HideSelectedSprite();
+    inline void SetToyBreakPose();
     inline void PlayVoiceInView(i32 tag);
     inline void PlayGruntVoiceInView(i32 cue);
     inline PickupType ResolveEquippedToolType(PickupType activePickupType) const;
@@ -287,6 +295,10 @@ public:
 
     i32 GetDwell() const {
         return m_dwell;
+    }
+
+    void SetDwell(i32 dwell) {
+        m_dwell = dwell;
     }
 
     void ResetDwell() {
@@ -702,6 +714,16 @@ public:
     void SetImages(b32 toyMode, b32 mobileToy);
     void ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue);
 
+    void FinishCombat() {
+        if (m_inCombat != false && m_attackQueued == false) {
+            m_busy = false;
+            m_attackWindupActive = false;
+            m_attackQueued = false;
+            m_inCombat = false;
+            ResetIdleAnimation(true, false, false);
+        }
+    }
+
     b32 IsArrivalRerollPending() {
         return !m_arrivalRerollTiming.Expired();
     }
@@ -804,7 +826,6 @@ public:
 
     b32 FinishActiveAction();
 
-    void RestorePreviousAppearance();
     void ApplyPendingPickup();
 
     i32 SetMoving();

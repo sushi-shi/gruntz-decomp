@@ -82,15 +82,9 @@ void CLightFx::Init(
     m_shadeTableIndex = shadeTableIndex;
     m_deleteWhenComplete = deleteWhenComplete;
 
-    CAni* node =
-        MapFind<CAni>(m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations, animationName);
+    CAni* node = FindAnimation(animationName);
     if (node != NULL) {
-        SwitchAnimation(
-            MapFind<CAni>(
-                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-                animationName
-            )
-        );
+        SetAni(FindAnimation(animationName), false);
         SetIdle();
     }
 }

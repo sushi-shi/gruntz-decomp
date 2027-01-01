@@ -42,7 +42,6 @@ public:
     void ScanTargets(b32 returned);
     b32 StartSoundLoop(const char* key);
     void StopSound();
-    void SetFlightAnimation(i32 index);
     virtual void Move() OVERRIDE;
 
     PickupType m_weaponType;

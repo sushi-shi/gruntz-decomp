@@ -1092,50 +1092,17 @@ CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     g_gameReg->GetCurrentState()->SetAssetGroupLoaded(m_warlordName, 1, 0, NULL);
 
-    m_idleAnims[0] = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        "GRUNTZ_" + m_warlordName + "_IDLE1"
-    );
-    m_idleAnims[1] = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        "GRUNTZ_" + m_warlordName + "_IDLE2"
-    );
-    m_idleAnims[2] = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        "GRUNTZ_" + m_warlordName + "_IDLE3"
-    );
-    m_idleAnims[3] = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        "GRUNTZ_" + m_warlordName + "_IDLE4"
-    );
-    m_battlecryAnims[0] = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        "GRUNTZ_" + m_warlordName + "_BATTLECRY1"
-    );
-    m_battlecryAnims[1] = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        "GRUNTZ_" + m_warlordName + "_BATTLECRY2"
-    );
-    m_battlecryAnims[2] = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        "GRUNTZ_" + m_warlordName + "_BATTLECRY3"
-    );
-    m_animJoy = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        "GRUNTZ_" + m_warlordName + "_JOY"
-    );
-    m_animDeath = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        "GRUNTZ_" + m_warlordName + "_DEATH"
-    );
-    m_animMoving = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        "GRUNTZ_" + m_warlordName + "_MOVING"
-    );
-    m_animPanic = MapFind<CAni>(
-        m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        "GRUNTZ_" + m_warlordName + "_PANIC"
-    );
+    m_idleAnims[0] = FindAnimation("GRUNTZ_" + m_warlordName + "_IDLE1");
+    m_idleAnims[1] = FindAnimation("GRUNTZ_" + m_warlordName + "_IDLE2");
+    m_idleAnims[2] = FindAnimation("GRUNTZ_" + m_warlordName + "_IDLE3");
+    m_idleAnims[3] = FindAnimation("GRUNTZ_" + m_warlordName + "_IDLE4");
+    m_battlecryAnims[0] = FindAnimation("GRUNTZ_" + m_warlordName + "_BATTLECRY1");
+    m_battlecryAnims[1] = FindAnimation("GRUNTZ_" + m_warlordName + "_BATTLECRY2");
+    m_battlecryAnims[2] = FindAnimation("GRUNTZ_" + m_warlordName + "_BATTLECRY3");
+    m_animJoy = FindAnimation("GRUNTZ_" + m_warlordName + "_JOY");
+    m_animDeath = FindAnimation("GRUNTZ_" + m_warlordName + "_DEATH");
+    m_animMoving = FindAnimation("GRUNTZ_" + m_warlordName + "_MOVING");
+    m_animPanic = FindAnimation("GRUNTZ_" + m_warlordName + "_PANIC");
 
     m_notifyTimer.Clear();
     m_deathStarted = false;
@@ -1418,7 +1385,7 @@ b32 CWarlord::SetMoving() {
 
     SetImageSetByName("GRUNTZ_" + m_warlordName + "_MOVING");
 
-    SwitchAnimation(m_animMoving);
+    SetAni(m_animMoving, false);
 
     SET_ANIMATION_ACT("B");
 
@@ -1465,7 +1432,7 @@ b32 CWarlord::SetPanic() {
                 m_cooldownTimer.Start(GetRandom(6000, 30000) * 10);
             }
 
-            SwitchAnimation(m_animPanic);
+            SetAni(m_animPanic, false);
 
             SetImageSetByName("GRUNTZ_" + m_warlordName + "_PANIC");
 
@@ -1511,7 +1478,7 @@ b32 CWarlord::SetDeath() {
         g->GetVoiceMgr()->PlayWarlordVoice(m_object->GetObjectId(), m_deathVoice, -1, -1, -1);
     }
 
-    SwitchAnimation(m_animDeath);
+    SetAni(m_animDeath, false);
 
     SetImageSetByName("GRUNTZ_" + m_warlordName + "_DEATH");
 
@@ -1527,7 +1494,7 @@ b32 CWarlord::SetJoy() {
 
     PLAY_WARLORD_VOICE(VOICE_WARLORDZSINGLEPLAYER_JOY, VOICE_WARLORDZMULTIPLAYER_JOY);
 
-    SwitchAnimation(m_animJoy);
+    SetAni(m_animJoy, false);
 
     SetImageSetByName("GRUNTZ_" + m_warlordName + "_JOY");
 
@@ -1548,7 +1515,7 @@ b32 CWarlord::SetIdle() {
         idx + VOICE_WARLORDZMULTIPLAYER_IDLE2 - 1
     );
 
-    SwitchAnimation(m_idleAnims[idx]);
+    SetAni(m_idleAnims[idx], false);
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
 
@@ -1572,7 +1539,7 @@ b32 CWarlord::SetBattleCry() {
         idx + VOICE_WARLORDZMULTIPLAYER_BATTLECRY1
     );
 
-    SwitchAnimation(m_battlecryAnims[idx]);
+    SetAni(m_battlecryAnims[idx], false);
 
     SetImageSetByName("GRUNTZ_" + m_warlordName + "_BATTLECRY");
 

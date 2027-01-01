@@ -33,7 +33,6 @@
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
-#include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntRouteInline.h>
 #include <Gruntz/GruntToolInline.h>
@@ -623,12 +622,8 @@ b32 CCompConAI::UpdateAllGruntz() {
         if (unit != NULL && !unit->IsArrivalRerollPending()) {
             RouteToNearbyPickup(unit);
             if (unit->IsInCombat() != false && unit->IsAnimationAct("A")) {
-                b32 inCombat = unit->IsInCombat();
                 unit->m_attackQueued = false;
-                if (inCombat == false) {
-                    return true;
-                }
-                RESET_GRUNT_COMBAT_STATE(unit)
+                unit->FinishCombat();
                 return true;
             }
             if (!unit->CoordsEmpty()) {
