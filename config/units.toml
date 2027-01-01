@@ -204,6 +204,12 @@ flags = "cpp"
 pch = "auto"
 
 [[unit]]
+unit = "animatedmenuitem"
+source = "src/Menu/AnimatedMenuItem.cpp"
+flags = "cpp"
+pch = "auto"
+
+[[unit]]
 unit = "shadetable"
 source = "src/ShadeTable/ShadeTable.cpp"
 flags = "cpp"

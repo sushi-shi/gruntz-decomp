@@ -112,7 +112,7 @@ that the units' header classes were in one; that it was `/YX` and not a shared
 | Font | `font`, `fontrenderer` | `cpp` | 1 P | - | `/YX` or `/Yu` P | P |
 | the coder and the Smacker manager (`SmackMgr`) | `fecmgr`; `smackmgr` | `cpp` | 1 P | - | - | P |
 | the faders (`FaderMgr`) | `fadermgr`, the eight `fader*`, `scattersamples` | `cpp` | 1 P | P | - | P |
-| the menus (`Menu`) | `menutree`, `menupage`, `menuitem` | `cpp` | 1 P | - | `/YX` or `/Yu` P | P |
+| the menus (`Menu`) | `menutree`, `menupage`, `menuitem`, `animatedmenuitem` | `cpp` | 1 P | - | `/YX` or `/Yu` P | P |
 | zlib (in `Menu`) | the twelve C files | `c` | 1 P | - | - | |
 
 The last four units of DDrawMgr are its own: each holds the methods of one
