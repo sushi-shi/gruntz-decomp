@@ -12,6 +12,7 @@
 #include <Gruntz/GameTabContent.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/LogicTypeId.h>
+#include <Gruntz/PickupType.h>
 #include <Gruntz/SbiBeltPhase.h>
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SbiFallingItemState.h>
@@ -59,8 +60,8 @@ struct StatusBarResourceSlot {
 };
 
 // @identity-TODO: original record spelling is unavailable.
-struct ResourceMachineAnimation {
-    i32 m_state;
+struct GruntMachineAnimation {
+    GruntMachineState m_state;
 
     i32 m_frameIndex;
     CTimer m_clock;
@@ -262,10 +263,10 @@ public:
     CPtrList m_tabLists[STATUSBAR_TAB_LIST_COUNT];
     StatusBarTab m_activeTab;
     GameTabContent m_gameTabContent;
-    StatusSampleMode m_unitSampleModes[TM_UNITS_PER_PLAYER];
-    CSBI_SideTab* m_unitSideTabs[TM_UNITS_PER_PLAYER];
+    StatusSampleMode m_sideTabModes[TM_UNITS_PER_PLAYER];
+    CSBI_SideTab* m_sideTabs[TM_UNITS_PER_PLAYER];
 
-    CSBI_StatzTabArrow* m_unitSampleArrows[TM_UNITS_PER_PLAYER];
+    CSBI_StatzTabArrow* m_statzTabArrows[TM_UNITS_PER_PLAYER];
     CSBI_MenuItem* m_statzTabButton;
     CSBI_MenuItem* m_resourceTabButton;
     CSBI_MenuItem* m_gruntzTabButton;
@@ -291,18 +292,18 @@ public:
     i32 m_gruntWellLevel;
     i32 m_gruntWellTargetLevel;
 
-    // @identity-TODO: constructor and SerializeClockPair prove both clock objects;
-    // only m_reserved2b0 is additionally reset, and neither drives a status-bar action.
+    // @identity-TODO: the constructor and Archive prove two clocks; only m_reserved2b0
+    // is reset as well, and nothing reads either.
     CTimer m_reserved2a0;
     CTimer m_reserved2b0;
 
     StatusBarResourceSlot m_conveyorBelts[RESOURCE_CATEGORY_COUNT];
     CSBI_ImageSet* m_conveyorBeltImages[RESOURCE_CATEGORY_COUNT];
 
-    ResourceMachineAnimation m_rightMachine;
-    ResourceMachineAnimation m_leftMachine;
-    CSBI_GruntMachine* m_gruntMachineImage;
-    // @identity-TODO: both words are save-streamed without a status-bar consumer.
+    GruntMachineAnimation m_rightMachine;
+    GruntMachineAnimation m_leftMachine;
+    CSBI_GruntMachine* m_gruntMachine;
+    // @identity-TODO: saved and loaded, read nowhere.
     i32 m_reserved34c;
     i32 m_reserved350;
     b32 m_gameplayControlsDisabled;
@@ -316,13 +317,13 @@ public:
     StatusBarResourceSlot m_resourceChips[RESOURCE_CATEGORY_COUNT][RESOURCE_ROW_COUNT];
     CSBI_ImageSet* m_resourceChipImages[RESOURCE_CATEGORY_COUNT][RESOURCE_ROW_COUNT];
     NextItemState m_nextItemState;
-    i32 m_nextItem;
+    PickupType m_nextItem;
     CTimer m_nextItemClock;
     CSBI_ImageSet* m_nextItemImage;
     // @identity-TODO: unaccessed word required by m_fallingItemState's retail offset.
     char m_pad4e4[0x4e8 - 0x4e4];
     FallingItemState m_fallingItemState;
-    i32 m_fallingItem;
+    PickupType m_fallingItem;
     CTimer m_fallingItemClock;
     CSBI_ImageSet* m_fallingItemImage;
     RECT m_fallingItemRect;
@@ -332,7 +333,7 @@ public:
     i32 m_pendingItemCount;
 
     CPtrArray m_rewardQueue;
-    // @identity-TODO: initialized to 1 and save-streamed; reward processing never reads it.
+    // @identity-TODO: set to 1, saved and loaded, read nowhere.
     i32 m_reserved544;
 
     Coord* GetReward(i32 index) const {
@@ -365,7 +366,7 @@ public:
     i32 m_displayHeight;
     CDirectSoundBuffer* m_destructWarningSound;
 
-    CSBI_WarlordHead* m_multiplayerHeadButtons[4];
+    CSBI_WarlordHead* m_warlordHeads[4];
     i32 m_multiplayerPlayerIndex;
 };
 
@@ -396,20 +397,20 @@ inline CGruntzStatusBar::CGruntzStatusBar() {
     m_quitConfirmationActive = false;
     m_displayHeight = 480;
     m_multiplayerPlayerIndex = 0;
-    memset(m_unitSampleModes, 0, sizeof(m_unitSampleModes));
-    memset(m_unitSideTabs, 0, sizeof(m_unitSideTabs));
-    memset(m_unitSampleArrows, 0, sizeof(m_unitSampleArrows));
+    memset(m_sideTabModes, 0, sizeof(m_sideTabModes));
+    memset(m_sideTabs, 0, sizeof(m_sideTabs));
+    memset(m_statzTabArrows, 0, sizeof(m_statzTabArrows));
     memset(m_gruntOvenImages, 0, sizeof(m_gruntOvenImages));
     memset(m_conveyorBeltImages, 0, sizeof(m_conveyorBeltImages));
     memset(m_resourceChipImages, 0, sizeof(m_resourceChipImages));
-    memset(m_multiplayerHeadButtons, 0, sizeof(m_multiplayerHeadButtons));
+    memset(m_warlordHeads, 0, sizeof(m_warlordHeads));
     m_resourceMainBackground = NULL;
     m_resourceUpperBackground = NULL;
     m_resourceWindowBackground = NULL;
     m_resourceMachineFramework = NULL;
     m_nextItemImage = NULL;
     m_fallingItemImage = NULL;
-    m_gruntMachineImage = NULL;
+    m_gruntMachine = NULL;
     m_destructButtonImage = NULL;
     m_gruntWellBackground = NULL;
     m_gruntWellGoo = NULL;
