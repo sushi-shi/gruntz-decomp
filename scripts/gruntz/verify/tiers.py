@@ -71,9 +71,9 @@ def _include_order():
 
 
 def _unique_names():
-    from gruntz.verify import unique_names
+    from gruntz.verify import stale_names, unique_names
     bad, _n = unique_names.findings()
-    return bad
+    return bad + stale_names.findings()
 
 
 def _library_overlap():

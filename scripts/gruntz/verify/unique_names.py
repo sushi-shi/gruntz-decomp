@@ -1,6 +1,6 @@
 """gruntz.verify.unique_names - Model-consistency FATALs (normal tier).
 
-Three checks, all pure Model joins:
+Three checks that are pure Model joins, and one of two tables:
 
   * NAME INJECTIVITY (ported verify_unique_names): MSVC5 keeps ONE COMDAT
     copy per symbol name, so N retail bodies at N RVAs had N DISTINCT names.
@@ -12,6 +12,9 @@ Three checks, all pure Model joins:
     crossing, claim off the census, phantom shadow, ...) is a FATAL here -
     the model records them, this gate fails on them.
   * NEVER VACUOUS: zero claimed functions means the extraction itself broke.
+  * NO STALE ROW: every decorated name in config/retail/data_vtables.tsv and
+    data_compgen.tsv is one that the tree's objects have
+    (gruntz.verify.stale_names). A rename in the source does not reach them.
 
     python3 -m gruntz.verify.unique_names
 """
@@ -59,7 +62,9 @@ def main(argv=None) -> int:
     argparse.ArgumentParser(
         prog="gruntz verify unique-names", description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter).parse_args(argv)
+    from gruntz.verify import stale_names
     bad, n = findings()
+    bad += stale_names.findings()
     for b in bad:
         print(b, file=sys.stderr)
     if bad:
@@ -67,7 +72,7 @@ def main(argv=None) -> int:
               file=sys.stderr)
         return 1
     print(f"unique-names: OK - {n} fn claims, every mangled name at exactly "
-          f"one RVA, 0 model violations")
+          f"one RVA, 0 model violations, no stale name in the data tables")
     return 0
 
 

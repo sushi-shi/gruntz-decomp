@@ -70,6 +70,14 @@ from the `DATA_COMPGEN` macro:
 - `class=copy` identifies per-TU copies of header statics. The emitting TU is
   part of the identity.
 
+These rows and those of
+[config/retail/data_vtables.tsv](../../config/retail/data_vtables.tsv) hold
+decorated names that no source line spells, so a rename in the source does not
+reach them, and every function that refers to such a datum then reads as
+mismatched. `gruntz verify unique-names` (normal tier) holds each name against
+the symbols of the tree's objects and names the rows that are stale. Rename a
+class together with its rows.
+
 Do not manufacture a guard global or source alias to make the model bind.
 Linkage and all emitters decide whether state is shared or per-TU.
 
@@ -142,6 +150,7 @@ unchanged.
 Run inside `nix develop`, after `gruntz build`:
 
 ```sh
+gruntz verify unique-names
 gruntz verify data-relocs
 gruntz verify data-access
 gruntz verify data-coverage
