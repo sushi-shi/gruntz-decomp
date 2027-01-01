@@ -86,14 +86,14 @@ RVA(0x00163e50, 0x8b)
 b32 CVirtPage::LoadImage(CRezItm* src) {
     BEGIN_FILE_IMAGE_PARSE(src, format, data)
     b32 loaded =
-        m_surface->Resolve(GetWorld()->GetDeviceManager(), data, format, src->GetSize(), 0);
+        m_surface->LoadFromMemory(GetWorld()->GetDeviceManager(), data, format, src->GetSize(), 0);
     src->UnLoad();
     return loaded;
 }
 
 RVA(0x00163ee0, 0x19)
 b32 CVirtPage::LoadImageFile(char* path) {
-    return m_surface->MakeImageKey(GetWorld()->GetDeviceManager(), path, 0);
+    return m_surface->LoadFromFile(GetWorld()->GetDeviceManager(), path, 0);
 }
 
 RVA(0x00163f00, 0x40)

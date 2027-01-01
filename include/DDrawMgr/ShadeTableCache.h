@@ -63,18 +63,18 @@ public:
     CShadeTable*
     FlashTable(PALETTEENTRY* pal, i32 darkRampSteps, i32 brightRampSteps, i32 startPct, i32 endPct);
     CShadeTable* BrightRampTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gamma, i32 baseArg);
-    CShadeTable* HueRampTable(PALETTEENTRY* pal, i32 steps, COLORREF color);
+    CShadeTable* ColorRampTable(PALETTEENTRY* pal, i32 steps, COLORREF color);
     CShadeTable* BlendTable(PALETTEENTRY* pal, i32 wRow, i32 wCol);
     CShadeTable* LumaSortTable(PALETTEENTRY* pal);
     CShadeTable* HueSortTable(PALETTEENTRY* pal);
-    CShadeTable* AddFromArray(CString name);
+    CShadeTable* AddFromFile(CString name);
     CShadeTable* AddFromBuffer(u8* data, i32 size);
-    CShadeTable* GreyTable();
-    CShadeTable* AddTable(float scale);
-    CShadeTable* SubTable(COLORREF color);
-    CShadeTable* AlphaTable(PALETTEENTRY* pal);
+    CShadeTable* Rgb444Table();
+    CShadeTable* BrightenTable(float scale);
+    CShadeTable* TintTable(COLORREF color);
+    CShadeTable* Palette16Table(PALETTEENTRY* pal);
     CShadeTable* FindByKey(i32 key);
-    void FindRemove(CShadeTable* t);
+    void Remove(CShadeTable* t);
 
     static i32 __cdecl CompareLuma(const void* a, const void* b);
 

@@ -29,7 +29,7 @@ void CDDrawPaletteRegistry::Unload() {
 
 RVA(0x001658c0, 0xcc)
 CDDrawPaletteResource*
-CDDrawPaletteRegistry::LoadPaletteFromSource(CRezItm* src, const char* key, i32 flags) {
+CDDrawPaletteRegistry::LoadPalette(CRezItm* src, const char* key, i32 flags) {
     u8* data = src->Load();
     if (data == NULL) {
         return NULL;

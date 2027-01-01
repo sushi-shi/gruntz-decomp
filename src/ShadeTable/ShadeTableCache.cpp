@@ -186,7 +186,7 @@ CShadeTableCache::BrightRampTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gam
 
 // @early-stop
 RVA(0x0014e830, 0x1b9)
-CShadeTable* CShadeTableCache::HueRampTable(PALETTEENTRY* pal, i32 steps, COLORREF color) {
+CShadeTable* CShadeTableCache::ColorRampTable(PALETTEENTRY* pal, i32 steps, COLORREF color) {
     CShadeTable* t = new CShadeTable;
     if (!t) {
         return NULL;
@@ -330,7 +330,7 @@ CShadeTable* CShadeTableCache::HueSortTable(PALETTEENTRY* pal) {
 
 // @early-stop
 RVA(0x0014eef0, 0x183)
-CShadeTable* CShadeTableCache::GreyTable() {
+CShadeTable* CShadeTableCache::Rgb444Table() {
     CShadeTable* t = new CShadeTable;
     if (!t) {
         return NULL;
@@ -362,7 +362,7 @@ CShadeTable* CShadeTableCache::GreyTable() {
 
 // @early-stop
 RVA(0x0014f080, 0x283)
-CShadeTable* CShadeTableCache::AddTable(float scale) {
+CShadeTable* CShadeTableCache::BrightenTable(float scale) {
     CShadeTable* t = new CShadeTable;
     if (!t) {
         return NULL;
@@ -404,7 +404,7 @@ CShadeTable* CShadeTableCache::AddTable(float scale) {
 
 // @early-stop
 RVA(0x0014f310, 0x297)
-CShadeTable* CShadeTableCache::SubTable(COLORREF color) {
+CShadeTable* CShadeTableCache::TintTable(COLORREF color) {
     CShadeTable* t = new CShadeTable;
     if (!t) {
         return NULL;
@@ -450,7 +450,7 @@ CShadeTable* CShadeTableCache::SubTable(COLORREF color) {
 }
 
 RVA(0x0014f5b0, 0x10a)
-CShadeTable* CShadeTableCache::AlphaTable(PALETTEENTRY* pal) {
+CShadeTable* CShadeTableCache::Palette16Table(PALETTEENTRY* pal) {
     CShadeTable* t = new CShadeTable;
     if (!t) {
         return NULL;
@@ -469,11 +469,11 @@ CShadeTable* CShadeTableCache::AlphaTable(PALETTEENTRY* pal) {
 }
 
 RVA(0x0014f6c0, 0x1e1)
-CShadeTable* CShadeTableCache::AddFromArray(CString name) {
+CShadeTable* CShadeTableCache::AddFromFile(CString name) {
     CShadeTable* t = new CShadeTable;
     m_arr.Add(t);
     if (!t->LoadFromFile(name)) {
-        FindRemove(t);
+        Remove(t);
         return NULL;
     }
     return t;
@@ -486,7 +486,7 @@ CShadeTable* CShadeTableCache::AddFromBuffer(u8* data, i32 size) {
     CShadeTable* t = new CShadeTable;
     m_arr.Add(t);
     if (!t->LoadFromMem(data, size)) {
-        FindRemove(t);
+        Remove(t);
         return NULL;
     }
     return t;
@@ -521,7 +521,7 @@ CShadeTable* CShadeTableCache::FindByKey(i32 key) {
 }
 
 RVA(0x0014fb80, 0x68)
-void CShadeTableCache::FindRemove(CShadeTable* t) {
+void CShadeTableCache::Remove(CShadeTable* t) {
     i32 n = m_arr.GetSize();
     for (i32 i = 0; i < n; i++) {
         if (m_arr[i] == t) {

@@ -19,11 +19,11 @@ b32 CFileImageSurface::LoadKeyed(
     i32 caps,
     i32 colorKey
 ) {
-    if (!CDDSurface::BlitSurf(manager, width, height, bitDepth, caps | DDSCAPS_OFFSCREENPLAIN)) {
+    if (!CDDSurface::Init(manager, width, height, bitDepth, caps | DDSCAPS_OFFSCREENPLAIN)) {
         return false;
     }
     if (colorKey != -1) {
-        FillPalette(colorKey);
+        SetSrcColorKey(colorKey);
     }
     return true;
 }
@@ -43,7 +43,7 @@ b32 CFileImageSurface::ResolveEx(
     i32 adjustedCaps = surfaceCaps | DDSCAPS_OFFSCREENPLAIN;
     switch (format) {
         case FMT_PID:
-            if (!DecodePcxData(
+            if (!InitPid(
                     manager,
                     static_cast<PidHeader*>(data),
                     dataSize,
@@ -54,22 +54,12 @@ b32 CFileImageSurface::ResolveEx(
             }
             break;
         case FMT_PCX:
-            if (!CreateFromPcxData(
-                    manager,
-                    static_cast<PcxHeader*>(data),
-                    dataSize,
-                    adjustedCaps
-                )) {
+            if (!InitPcx(manager, static_cast<PcxHeader*>(data), dataSize, adjustedCaps)) {
                 return false;
             }
             break;
         case FMT_BMP:
-            if (!CreateFromBmpData(
-                    manager,
-                    static_cast<BmpFileImage*>(data),
-                    dataSize,
-                    adjustedCaps
-                )) {
+            if (!InitBmp(manager, static_cast<BmpFileImage*>(data), dataSize, adjustedCaps)) {
                 return false;
             }
             break;
@@ -77,7 +67,7 @@ b32 CFileImageSurface::ResolveEx(
             return false;
     }
     if (colorKey != -1 && format != FMT_PID) {
-        FillPalette(colorKey);
+        SetSrcColorKey(colorKey);
     }
     return true;
 }
@@ -93,23 +83,23 @@ b32 CFileImageSurface::LoadByExt(
     b32 applyColorKey = true;
     char* pExt = strrchr(sFile, '.');
     if (pExt && stricmp(pExt, ".BMP") == 0) {
-        if (!CreateFromBmpFile(manager, sFile, surfaceCaps)) {
+        if (!InitBmp(manager, sFile, surfaceCaps)) {
             return false;
         }
     } else if (pExt && stricmp(pExt, ".PCX") == 0) {
-        if (!CreateFromPcxFile(manager, sFile, surfaceCaps)) {
+        if (!InitPcx(manager, sFile, surfaceCaps)) {
             return false;
         }
     } else if (pExt && stricmp(pExt, ".PID") == 0) {
-        if (!DecodePcxEx(manager, sFile, surfaceCaps, colorKey)) {
+        if (!InitPid(manager, sFile, surfaceCaps, colorKey)) {
             return false;
         }
         applyColorKey = false;
-    } else if (!Load(manager, sFile, surfaceCaps)) {
+    } else if (!InitRes(manager, sFile, surfaceCaps)) {
         return false;
     }
     if (colorKey != -1 && applyColorKey) {
-        FillPalette(colorKey);
+        SetSrcColorKey(colorKey);
     }
     return true;
 }
@@ -125,7 +115,7 @@ b32 CDDrawOverlaySurface::CreateOverlay(CDirectDrawMgr* manager, i32 width, i32 
     desc.ddckCKSrcBlt.dwColorSpaceHighValue = 1;
     desc.dwSize = sizeof(desc);
     desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
-    return CDDSurface::CreateFromDesc(manager, &desc) != 0;
+    return CDDSurface::Init(manager, &desc) != 0;
 }
 
 RVA(0x00148ac0, 0x2b)
@@ -151,7 +141,7 @@ b32 CDDrawPrimarySurface::CreatePrimary(
     m_apiDesc.ddsCaps.dwCaps = caps | DDSCAPS_PRIMARYSURFACE;
     m_apiDesc.dwFlags = descFlags;
     m_apiDesc.dwBackBufferCount = backBufferCount;
-    if (!CDDSurface::CreateFromDesc(manager, NULL)) {
+    if (!CDDSurface::Init(manager, NULL)) {
         return false;
     }
     InstallColorFormat();
@@ -159,8 +149,8 @@ b32 CDDrawPrimarySurface::CreatePrimary(
 }
 
 RVA(0x00148b50, 0x2c)
-b32 CDDrawPrimarySurface::CreateFromDesc(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
-    if (!CDDSurface::CreateFromDesc(manager, desc)) {
+b32 CDDrawPrimarySurface::Init(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
+    if (!CDDSurface::Init(manager, desc)) {
         return false;
     }
     InstallColorFormat();
@@ -237,10 +227,10 @@ b32 CDDrawZBufferSurface::CreateZBuffer(
     desc.dwZBufferBitDepth = zBufferBitDepth;
     desc.dwSize = sizeof(desc);
     desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_ZBUFFERBITDEPTH;
-    return CDDSurface::CreateFromDesc(manager, &desc) != 0;
+    return CDDSurface::Init(manager, &desc) != 0;
 }
 
 RVA(0x00148cc0, 0x18)
-b32 CDDrawZBufferSurface::CreateFromDesc(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
-    return CDDSurface::CreateFromDesc(manager, desc) != 0;
+b32 CDDrawZBufferSurface::Init(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
+    return CDDSurface::Init(manager, desc) != 0;
 }

@@ -66,7 +66,7 @@ b32 CDDrawFrontSurface::Init(i32 w, i32 h, ColorDepth bpp) {
     if (HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
         backBufferCount = 2;
     }
-    m_surface = deviceManager->Create24BitPrimarySurface(backBufferCount);
+    m_surface = deviceManager->CreateFlippingPrimarySurface(backBufferCount);
     if (m_surface != NULL && m_surface->IsValid()) {
         return true;
     }
@@ -102,14 +102,14 @@ b32 CDDrawFrontSurface::Resize(i32 w, i32 h, ColorDepth bpp) {
     }
     manager->RemoveSurface(m_surface);
     m_surface = NULL;
-    if (manager->ConfigureSurface(w, h, bpp, 0, 0) != DD_OK) {
+    if (manager->SetDisplayMode(w, h, bpp, 0, 0) != DD_OK) {
         return false;
     }
     i32 backBufferCount = 1;
     if (HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
         backBufferCount = 2;
     }
-    m_surface = manager->Create24BitPrimarySurface(backBufferCount);
+    m_surface = manager->CreateFlippingPrimarySurface(backBufferCount);
     if (m_surface == NULL) {
         return false;
     }

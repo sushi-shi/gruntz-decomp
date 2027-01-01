@@ -121,7 +121,7 @@ b32 CFaderShape::Init(CFaderConfig* pInit) {
             m_ownsTable = false;
             m_shadeTable = init->m_shadeTable;
         } else if (access(init->m_shadeTablePath, 0) == 0) {
-            m_shadeTable = m_cache.AddFromArray(init->m_shadeTablePath);
+            m_shadeTable = m_cache.AddFromFile(init->m_shadeTablePath);
             if (m_shadeTable == NULL) {
                 m_useShadeTable = false;
             }

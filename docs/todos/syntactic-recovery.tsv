@@ -33,7 +33,7 @@ rva	unit	function	lost_max	cur
 0x17f660	faderflat	?RenderFrame@CFaderFlat@@UAEXH@Z	93.6582	90.9745
 0x180640	faderlight	?RenderFrame@CFaderLight@@UAEXH@Z	95.6062	93.3553
 0x17b5f0	feccrypt	?ReadArchive@CFecMgr@@QAEHPBD@Z	86.2571	86.0114
-0x144640	fileimage	?SaveRle16@CDDSurface@@QAEHPADPAVCFileImagePal@@H@Z	98.4739	98.4360
+0x144640	fileimage	?SaveBmp16@CDDSurface@@QAEHPADPAVCFileImagePal@@H@Z	98.4739	98.4360
 0x179e70	font	?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDDSurface@@VCRect@@HHH@Z	99.9583	94.3796
 0x17a460	font	?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDDSurface@@VCRect@@HHH@Z	100.0000	99.4530
 0x022810	fontconfig	?DrawCenteredText@CChatMgr@@QAEHPBVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z	94.0260	93.9167
@@ -120,7 +120,7 @@ rva	unit	function	lost_max	cur
 0x0e82a0	sbi_menuitem	?Draw@CSBI_MenuItem@@UAEHXZ	100.0000	74.0714
 0x0ea6c0	sbi_statztabgruntbar	?UpdateIcons@CSBI_StatzTabGruntBar@@QAEHXZ	91.3681	91.2857
 0x0eb880	sbi_warlordhead	?Draw@CSBI_WarlordHead@@UAEHXZ	100.0000	96.5811
-0x14eef0	shadetablecache	?GreyTable@CShadeTableCache@@QAEPAUCShadeTable@@XZ	97.5379	81.0985
+0x14eef0	shadetablecache	?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ	97.5379	81.0985
 0x09c0e0	spriteloaders	?AddTime@CLevelTimer@@QAEXKK@Z	100.0000	99.8214
 0x0e2df0	spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	83.1877
 0x01f9b0	startupprompt	?StartUpPrompt@@YAHPAUHWND__@@@Z	100.0000	95.9158

@@ -28,47 +28,47 @@ i32 CLightMgr::Init(CGruntzMgr* gameMgr, unsigned long owner) {
     if (!m_cache) {
         return 0;
     }
-    m_greyTable = m_cache->GreyTable();
+    m_greyTable = m_cache->Rgb444Table();
     if (!m_greyTable) {
         return 0;
     }
-    m_tables[0] = m_cache->AddTable(2.0f);
+    m_tables[0] = m_cache->BrightenTable(2.0f);
     if (!m_tables[0]) {
         return 0;
     }
-    m_tables[1] = m_cache->SubTable(RGB(255, 0, 0));
+    m_tables[1] = m_cache->TintTable(RGB(255, 0, 0));
     if (!m_tables[1]) {
         return 0;
     }
-    m_tables[2] = m_cache->SubTable(RGB(0, 255, 0));
+    m_tables[2] = m_cache->TintTable(RGB(0, 255, 0));
     if (!m_tables[1]) {
         return 0;
     }
-    m_tables[3] = m_cache->SubTable(RGB(0, 0, 255));
+    m_tables[3] = m_cache->TintTable(RGB(0, 0, 255));
     if (!m_tables[3]) {
         return 0;
     }
-    m_tables[4] = m_cache->SubTable(RGB(255, 255, 0));
+    m_tables[4] = m_cache->TintTable(RGB(255, 255, 0));
     if (!m_tables[4]) {
         return 0;
     }
-    m_tables[5] = m_cache->SubTable(RGB(32, 32, 32));
+    m_tables[5] = m_cache->TintTable(RGB(32, 32, 32));
     if (!m_tables[5]) {
         return 0;
     }
-    m_tables[6] = m_cache->SubTable(RGB(128, 128, 255));
+    m_tables[6] = m_cache->TintTable(RGB(128, 128, 255));
     if (!m_tables[6]) {
         return 0;
     }
-    m_tables[7] = m_cache->SubTable(RGB(192, 0, 192));
+    m_tables[7] = m_cache->TintTable(RGB(192, 0, 192));
     if (!m_tables[7]) {
         return 0;
     }
-    m_tables[8] = m_cache->SubTable(RGB(192, 96, 0));
+    m_tables[8] = m_cache->TintTable(RGB(192, 96, 0));
     if (!m_tables[8]) {
         return 0;
     }
-    m_tables[9] = m_cache->SubTable(RGB(192, 192, 192));
+    m_tables[9] = m_cache->TintTable(RGB(192, 192, 192));
     if (!m_tables[9]) {
         return 0;
     }

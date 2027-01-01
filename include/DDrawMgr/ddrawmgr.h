@@ -25,7 +25,7 @@ public:
 
 class CDDrawPrimarySurface : public CDDSurface {
 public:
-    virtual b32 CreateFromDesc(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
+    virtual b32 Init(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
     virtual b32
     CreatePrimary(CDirectDrawMgr* manager, i32 caps, i32 descFlags, i32 backBufferCount);
@@ -34,7 +34,7 @@ public:
 
 class CDDrawZBufferSurface : public CDDSurface {
 public:
-    virtual b32 CreateFromDesc(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
+    virtual b32 Init(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
 
     virtual b32 CreateZBuffer(
@@ -172,7 +172,7 @@ public:
     CDDSurface* CreateOverlaySurfaceFromDesc(const DDSURFACEDESC* desc);
     CDDSurface* CreatePrimarySurface(i32 caps, i32 descFlags, i32 backBufferCount);
     CDDSurface* CreatePrimarySurfaceFromDesc(const DDSURFACEDESC* desc);
-    CDDSurface* Create24BitPrimarySurface(i32 backBufferCount);
+    CDDSurface* CreateFlippingPrimarySurface(i32 backBufferCount);
     CDDSurface* CreateZBufferSurface(
         i32 width,
         i32 height,
@@ -201,7 +201,7 @@ public:
 
     b32 ComputeColorMasks();
 
-    HRESULT ConfigureSurface(i32 width, i32 height, ColorDepth bpp, i32 refreshRate, i32 flags);
+    HRESULT SetDisplayMode(i32 width, i32 height, ColorDepth bpp, i32 refreshRate, i32 flags);
 
     IDirectDraw2* m_device;
 

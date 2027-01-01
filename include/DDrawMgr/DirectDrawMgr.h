@@ -34,7 +34,7 @@ public:
     }
 
     ~CDDPalette() {
-        Destroy();
+        Term();
     }
 
     b32 LoadFromFile(IDirectDraw2* dd, char* sFile, u32 flags);
@@ -46,7 +46,7 @@ public:
     b32 CreateFromTrailing(IDirectDraw2* dd, void* data, u32 size, u32 flags);
     b32 LoadPal(IDirectDraw2* dd, char* filename, u32 flags);
     b32 LoadRes(IDirectDraw2* dd, char* filename, u32 flags);
-    void Destroy();
+    void Term();
     void GetEntries();
 
     HRESULT SetEntries(u32 start, u32 count, PALETTEENTRY* entries, i32 flags);
@@ -64,7 +64,7 @@ public:
     void FadeToPalette(i32 start, i32 count, PALETTEENTRY* target, i32 durationMs);
     void Apply(i32 flags);
     HRESULT SetRange(i32 start, i32 count, u8 r, u8 g, u8 b, u32 flags);
-    b32 CaptureSystemPalette();
+    b32 MakeIdentity();
     void DumpEntries();
 
     POSITION m_pos;

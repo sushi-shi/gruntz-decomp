@@ -262,8 +262,13 @@ b32 CImage::Reload(CRezItm* src, b32 keyed) {
         return false;
     }
 
-    return m_surface
-        ->Resolve(GetWorld()->GetDeviceManager(), data, format, src->GetSize(), g_surfaceColorKey);
+    return m_surface->LoadFromMemory(
+        GetWorld()->GetDeviceManager(),
+        data,
+        format,
+        src->GetSize(),
+        g_surfaceColorKey
+    );
 }
 
 RVA(0x00153470, 0x31a)

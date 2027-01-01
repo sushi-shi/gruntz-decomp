@@ -263,7 +263,7 @@ b32 CGruntzStatusBar::Draw() {
                 below.top = m_barRect.bottom;
                 below.right = m_barRect.right;
                 below.bottom = m_displayHeight;
-                backSurface->Restore(&below, 0);
+                backSurface->FillRect(&below, 0);
             }
             CImageSet* mainBar = m_world->FindImageSet("GAME_STATUSBAR_MAINBAR");
             if (mainBar) {

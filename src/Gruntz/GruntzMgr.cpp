@@ -3206,7 +3206,7 @@ b32 CGruntzMgr::PlayMovie(i32 entryId) {
             m_gameWnd->GetHwnd(),
             dd2,
             front->GetDirectDrawSurface(),
-            front->GetDescription(),
+            front->GetDesc(),
             dsound
         )) {
         MovieOpenFlags openFlags = m_isInterlaced ? MOVIE_OPEN_INTERLACED : MOVIE_OPEN_DEFAULT;

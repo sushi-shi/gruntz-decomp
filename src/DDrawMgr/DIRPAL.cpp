@@ -61,7 +61,7 @@ b32 CDDPalette::CreateRGB(IDirectDraw2* dd, u8* rgb, u32 flags) {
 }
 
 RVA(0x00147530, 0x54)
-void CDDPalette::Destroy() {
+void CDDPalette::Term() {
     m_pos = NULL;
     m_reserved = 0;
     if (m_palette != NULL) {
@@ -466,7 +466,7 @@ void CDDPalette::FadeToPalette(i32 start, i32 count, PALETTEENTRY* target, i32 d
 }
 
 RVA(0x001485b0, 0x162)
-b32 CDDPalette::CaptureSystemPalette() {
+b32 CDDPalette::MakeIdentity() {
     HDC hDC = CreateDCA("DISPLAY", NULL, NULL, NULL);
     if (hDC) {
         i32 nNumPalColors = GetDeviceCaps(hDC, SIZEPALETTE);

@@ -106,7 +106,7 @@ b32 CDirectDrawMgr::CreateDevice(
     EnumerateDisplayModes();
 
     if (width > 0 && height > 0) {
-        hr = ConfigureSurface(width, height, bpp, 0, 0);
+        hr = SetDisplayMode(width, height, bpp, 0, 0);
         if (hr != DD_OK) {
             ReportError(DDRAWMGR_FILE, 194, hr);
             SetInitError(DDRAWERR_DISPLAY_MODE);
@@ -198,7 +198,7 @@ void CDirectDrawMgr::NoOpSurfacePoolHook() {}
 RVA(0x001421a0, 0xbe)
 CDDSurface* CDirectDrawMgr::CreateSurfaceFromDesc(const DDSURFACEDESC* desc) {
     CDDSurface* item = new CDDSurface;
-    if (!item->CreateFromDesc(this, desc)) {
+    if (!item->Init(this, desc)) {
         delete item;
         return NULL;
     }
@@ -244,7 +244,7 @@ CDirectDrawMgr::CreateKeyedSurface(i32 width, i32 height, ColorDepth bitDepth, i
 RVA(0x001424a0, 0xbe)
 CDDSurface* CDirectDrawMgr::CreateFileSurfaceFromDesc(const DDSURFACEDESC* desc) {
     CFileImageSurface* item = new CFileImageSurface;
-    if (!item->CreateFromDesc(this, desc)) {
+    if (!item->Init(this, desc)) {
         delete item;
         return NULL;
     }
@@ -317,7 +317,7 @@ RVA_COMPGEN(0x00142820, 0x53, ??1CDDrawOverlaySurface@@UAE@XZ)
 RVA(0x00142880, 0xbe)
 CDDSurface* CDirectDrawMgr::CreateOverlaySurfaceFromDesc(const DDSURFACEDESC* desc) {
     CDDrawOverlaySurface* item = new CDDrawOverlaySurface;
-    if (!item->CreateFromDesc(this, desc)) {
+    if (!item->Init(this, desc)) {
         delete item;
         return NULL;
     }
@@ -347,7 +347,7 @@ RVA_COMPGEN(0x00142a40, 0x53, ??1CDDrawPrimarySurface@@UAE@XZ)
 RVA(0x00142aa0, 0xca)
 CDDSurface* CDirectDrawMgr::CreatePrimarySurfaceFromDesc(const DDSURFACEDESC* desc) {
     CDDrawPrimarySurface* item = new CDDrawPrimarySurface;
-    if (!item->CreateFromDesc(this, desc)) {
+    if (!item->Init(this, desc)) {
         delete item;
         return NULL;
     }
@@ -357,7 +357,7 @@ CDDSurface* CDirectDrawMgr::CreatePrimarySurfaceFromDesc(const DDSURFACEDESC* de
 }
 
 RVA(0x00142b70, 0xce)
-CDDSurface* CDirectDrawMgr::Create24BitPrimarySurface(i32 backBufferCount) {
+CDDSurface* CDirectDrawMgr::CreateFlippingPrimarySurface(i32 backBufferCount) {
     CDDrawPrimarySurface* item = new CDDrawPrimarySurface;
     if (!item->CreatePrimary(
             this,
@@ -401,7 +401,7 @@ RVA_COMPGEN(0x00142d40, 0x53, ??1CDDrawZBufferSurface@@UAE@XZ)
 RVA(0x00142da0, 0xbe)
 CDDSurface* CDirectDrawMgr::CreateZBufferSurfaceFromDesc(const DDSURFACEDESC* desc) {
     CDDrawZBufferSurface* item = new CDDrawZBufferSurface;
-    if (!item->CreateFromDesc(this, desc)) {
+    if (!item->Init(this, desc)) {
         delete item;
         return NULL;
     }
@@ -675,7 +675,7 @@ CDDSurface* CDirectDrawMgr::WrapAttachedSurface(CDDSurface* srcSurface, i32 caps
     }
 
     CDDSurface* item = new CDDSurface;
-    if (!item->Refresh(attached)) {
+    if (!item->Init(attached)) {
         delete item;
         return NULL;
     }
@@ -906,13 +906,8 @@ b32 CDirectDrawMgr::ComputeColorMasks() {
 }
 
 RVA(0x00143c20, 0x84)
-HRESULT CDirectDrawMgr::ConfigureSurface(
-    i32 width,
-    i32 height,
-    ColorDepth bpp,
-    i32 refreshRate,
-    i32 flags
-) {
+HRESULT
+CDirectDrawMgr::SetDisplayMode(i32 width, i32 height, ColorDepth bpp, i32 refreshRate, i32 flags) {
     HRESULT hr = m_device->SetDisplayMode(width, height, IDX(bpp), refreshRate, flags);
     if (hr != DD_OK) {
         ReportError(DDRAWMGR_FILE, 2210, hr);

@@ -18,7 +18,7 @@ RVA_COMPGEN(0x0017e480, 0x1e, ??_GCFader@@UAEPAXI@Z)
 RVA(0x0017e4a0, 0x69)
 CFader::~CFader() {
     if (m_shadeTable && m_ownsTable) {
-        m_cache.FindRemove(m_shadeTable);
+        m_cache.Remove(m_shadeTable);
         m_shadeTable = NULL;
     }
 }

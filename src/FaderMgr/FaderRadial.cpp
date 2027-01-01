@@ -31,7 +31,7 @@ b32 CFaderRadial::Init(CFaderConfig* pInit) {
     SelectSource(m_sourceSurface, init->m_sourceSurface);
 
     if (init->m_shadeTable == NULL) {
-        m_shadeTable = m_cache.HueRampTable(init->m_palette->m_entries, 16, 0);
+        m_shadeTable = m_cache.ColorRampTable(init->m_palette->m_entries, 16, 0);
         m_ownsTable = true;
     } else {
         m_shadeTable = init->m_shadeTable;

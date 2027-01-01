@@ -290,7 +290,7 @@ CGruntPalette* CGruntPaletteTable::Add(char* szName, ColorTint kind) {
     if (!entries) {
         return NULL;
     }
-    CShadeTable* alpha = m_shadeCache->AlphaTable(entries);
+    CShadeTable* alpha = m_shadeCache->Palette16Table(entries);
     if (!alpha) {
         return NULL;
     }
@@ -349,5 +349,5 @@ i32 CGruntPaletteTable::LoadGruntzPalette(CRezMgr* src, const char* name) {
     if (!pal) {
         return 0;
     }
-    return m_spriteMgrHolder->m_paletteRegistry->LoadPaletteFromSource(pal, NULL, 0) != NULL;
+    return m_spriteMgrHolder->m_paletteRegistry->LoadPalette(pal, NULL, 0) != NULL;
 }

@@ -238,7 +238,7 @@ RVA(0x000e32e0, 0x25)
 void CGruntPalette::Free() {
     CShadeTableCache* cache = m_cache;
     if (cache && m_shadeTable) {
-        cache->FindRemove(m_shadeTable);
+        cache->Remove(m_shadeTable);
         m_cache = NULL;
         m_shadeTable = NULL;
     }

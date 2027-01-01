@@ -3401,7 +3401,7 @@ b32 CPlay::DrawCursor(CVirtPage* page) {
 
     if (m_drewThisFrame != false) {
         CRect viewport(m_world->GetLevel()->GetViewportRect());
-        surface->DecodeThunk(
+        surface->DrawWall(
             m_pathPreviewSource.x,
             m_pathPreviewSource.y,
             m_pathPreviewDestination.x,
@@ -6059,7 +6059,7 @@ b32 CPlay::DrawDarknessView() {
     RECT viewport = world->GetLevel()->GetViewportRect();
     viewport.right++;
     viewport.bottom++;
-    backBuffer->GetSurface()->Restore(&viewport, 0);
+    backBuffer->GetSurface()->FillRect(&viewport, 0);
 
     POSITION pos = objects->GetHeadPosition();
     while (pos != NULL) {

@@ -60,7 +60,7 @@ b32 CFaderLight::Init(CFaderConfig* pInit) {
     if (m_edgeWidth > 0) {
         if (init->m_shadeTable == NULL) {
             PALETTEENTRY* entries = m_palette->m_entries;
-            m_shadeTable = m_cache.HueRampTable(entries, m_edgeWidth, 0);
+            m_shadeTable = m_cache.ColorRampTable(entries, m_edgeWidth, 0);
             m_ownsTable = true;
         } else {
             m_shadeTable = init->m_shadeTable;

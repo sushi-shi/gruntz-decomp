@@ -15,12 +15,7 @@
 #include <string.h>
 
 RVA(0x00143cf0, 0x16b)
-b32 CDDSurface::CreateFromBmpData(
-    CDirectDrawMgr* manager,
-    void* data,
-    i32 dataSize,
-    i32 surfaceCaps
-) {
+b32 CDDSurface::InitBmp(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps) {
     BmpFileImage* image = static_cast<BmpFileImage*>(data);
     ColorDepth sourceDepth = static_cast<ColorDepth>(image->m_info.m_bmiHeader.biBitCount);
     i32 width = image->m_info.m_bmiHeader.biWidth;
@@ -49,7 +44,7 @@ b32 CDDSurface::CreateFromBmpData(
         palette = manager->GetActivePalette();
     }
 
-    if (!CDDSurface::BlitSurf(manager, width, height, BPP_UNSET, surfaceCaps)) {
+    if (!CDDSurface::Init(manager, width, height, BPP_UNSET, surfaceCaps)) {
         return false;
     }
 
@@ -67,7 +62,7 @@ b32 CDDSurface::CreateFromBmpData(
 }
 
 RVA(0x00143e60, 0x15b)
-b32 CDDSurface::CreateFromBmpFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
+b32 CDDSurface::InitBmp(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
     CFile file;
     if (!file.Open(path, CFile::modeRead)) {
         return false;
@@ -87,7 +82,7 @@ b32 CDDSurface::CreateFromBmpFile(CDirectDrawMgr* manager, const char* path, i32
         return false;
     }
 
-    b32 created = CreateFromBmpData(manager, data, size, surfaceCaps);
+    b32 created = InitBmp(manager, data, size, surfaceCaps);
     delete[] data;
     return created;
 }
@@ -166,7 +161,7 @@ b32 CDDSurface::LoadBmp(CDirectDrawMgr* manager, char* path) {
 }
 
 RVA(0x00144270, 0xd2)
-b32 CDDSurface::Load(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCaps) {
+b32 CDDSurface::InitRes(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCaps) {
     HRSRC resource = FindResource(g_resModule, resourceName, RT_BITMAP);
     if (resource == NULL) {
         return false;
@@ -193,7 +188,7 @@ b32 CDDSurface::Load(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCap
     m_apiDesc.ddsCaps.dwCaps = surfaceCaps | DDSCAPS_OFFSCREENPLAIN;
     m_apiDesc.dwWidth = width;
     m_apiDesc.dwHeight = height;
-    if (!CDDSurface::CreateFromDesc(manager, NULL)) {
+    if (!CDDSurface::Init(manager, NULL)) {
         return false;
     }
 
@@ -205,21 +200,21 @@ b32 CDDSurface::Load(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCap
 }
 
 RVA(0x00144350, 0x5f)
-b32 CDDSurface::SaveDispatch(char* path, CFileImagePal* pal, b32 append) {
+b32 CDDSurface::SaveBmp(char* path, CFileImagePal* pal, b32 append) {
     switch (m_bitDepth) {
         case BPP_RGB_24:
-            return SaveTga(path, pal, append);
+            return SaveBmp24(path, pal, append);
         case BPP_RGB_16:
-            return SaveRle16(path, pal, append);
+            return SaveBmp16(path, pal, append);
         case BPP_PALETTED_8:
-            return SaveBmp(path, pal, append);
+            return SaveBmp8(path, pal, append);
         default:
             return false;
     }
 }
 
 RVA(0x001443b0, 0x284)
-b32 CDDSurface::SaveBmp(const char* path, CFileImagePal* pal, b32 append) {
+b32 CDDSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }
@@ -291,7 +286,7 @@ b32 CDDSurface::SaveBmp(const char* path, CFileImagePal* pal, b32 append) {
     file.Write(&bmi, sizeof(bmi));
 
     for (i32 y = GetHeight() - 1; y >= 0; y--) {
-        file.Write(&bytes[Scale(y)], GetWidth());
+        file.Write(&bytes[GetRowOffset(y)], GetWidth());
     }
 
     Unlock();
@@ -300,7 +295,7 @@ b32 CDDSurface::SaveBmp(const char* path, CFileImagePal* pal, b32 append) {
 
 // @early-stop
 RVA(0x00144640, 0x2be)
-b32 CDDSurface::SaveRle16(char* path, CFileImagePal* pal, b32 append) {
+b32 CDDSurface::SaveBmp16(char* path, CFileImagePal* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }
@@ -384,7 +379,7 @@ b32 CDDSurface::SaveRle16(char* path, CFileImagePal* pal, b32 append) {
 }
 
 RVA(0x00144900, 0x227)
-b32 CDDSurface::SaveTga(const char* path, CFileImagePal* pal, b32 append) {
+b32 CDDSurface::SaveBmp24(const char* path, CFileImagePal* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }
@@ -440,7 +435,7 @@ b32 CDDSurface::SaveTga(const char* path, CFileImagePal* pal, b32 append) {
 
     for (i32 y = GetHeight() - 1; y >= 0; y--) {
         for (i32 x = 0; x < GetWidth(); x++) {
-            file.Write(&bytes[Scale(y)], GetWidth() * 3);
+            file.Write(&bytes[GetRowOffset(y)], GetWidth() * 3);
         }
     }
 
@@ -449,12 +444,7 @@ b32 CDDSurface::SaveTga(const char* path, CFileImagePal* pal, b32 append) {
 }
 
 RVA(0x00144b30, 0x250)
-b32 CDDSurface::CreateFromPcxData(
-    CDirectDrawMgr* manager,
-    void* data,
-    i32 dataSize,
-    i32 surfaceCaps
-) {
+b32 CDDSurface::InitPcx(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps) {
     PcxHeader* image = static_cast<PcxHeader*>(data);
     if (image == NULL) {
         return false;
@@ -492,7 +482,7 @@ b32 CDDSurface::CreateFromPcxData(
         palette = manager->GetActivePalette();
     }
 
-    if (!BlitSurf(manager, width, height, BPP_UNSET, surfaceCaps)) {
+    if (!Init(manager, width, height, BPP_UNSET, surfaceCaps)) {
         return false;
     }
 
@@ -548,7 +538,7 @@ b32 CDDSurface::CreateFromPcxData(
 }
 
 RVA(0x00144d80, 0x15b)
-b32 CDDSurface::CreateFromPcxFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
+b32 CDDSurface::InitPcx(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps) {
     CFile file;
     if (!file.Open(path, CFile::modeRead)) {
         return false;
@@ -568,7 +558,7 @@ b32 CDDSurface::CreateFromPcxFile(CDirectDrawMgr* manager, const char* path, i32
         return false;
     }
 
-    b32 created = CreateFromPcxData(manager, data, size, surfaceCaps);
+    b32 created = InitPcx(manager, data, size, surfaceCaps);
     delete[] data;
     return created;
 }
@@ -754,7 +744,7 @@ b32 CDDSurface::DecodeByteRun3Planes(u8* dstBuf, u8* src, i32 width, i32 height)
 #pragma optimize("", on)
 
 RVA(0x001457a0, 0x22c)
-b32 CDDSurface::DecodePcxData(
+b32 CDDSurface::InitPid(
     CDirectDrawMgr* manager,
     void* data,
     i32 dataSize,
@@ -808,7 +798,7 @@ b32 CDDSurface::DecodePcxData(
         }
     }
 
-    if (!CDDSurface::BlitSurf(manager, width, height, BPP_UNSET, surfaceCaps)) {
+    if (!CDDSurface::Init(manager, width, height, BPP_UNSET, surfaceCaps)) {
         return false;
     }
 
@@ -838,13 +828,13 @@ b32 CDDSurface::DecodePcxData(
         delete[] pixels;
     }
     if (HAS(flags, PID_TRANSPARENCY)) {
-        FillPalette(colorKey);
+        SetSrcColorKey(colorKey);
     }
     return true;
 }
 
 RVA(0x001459d0, 0x135)
-b32 CDDSurface::DecodePcxEx(CDirectDrawMgr* manager, char* path, i32 surfaceCaps, u32 colorKey) {
+b32 CDDSurface::InitPid(CDirectDrawMgr* manager, char* path, i32 surfaceCaps, u32 colorKey) {
     CFile file;
     if (!file.Open(path, CFile::modeRead)) {
         return false;
@@ -860,7 +850,7 @@ b32 CDDSurface::DecodePcxEx(CDirectDrawMgr* manager, char* path, i32 surfaceCaps
         return false;
     }
 
-    b32 created = DecodePcxData(manager, data, size, surfaceCaps, colorKey);
+    b32 created = InitPid(manager, data, size, surfaceCaps, colorKey);
     delete[] data;
     return created;
 }
@@ -939,7 +929,7 @@ b32 CDDSurface::DecodePid(CDirectDrawMgr* manager, void* data, u32 dataSize, u32
         delete[] pixels;
     }
     if (HAS(flags, PID_TRANSPARENCY)) {
-        FillPalette(colorKey);
+        SetSrcColorKey(colorKey);
     }
     return true;
 }

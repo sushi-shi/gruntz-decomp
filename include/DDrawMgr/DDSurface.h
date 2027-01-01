@@ -72,23 +72,21 @@ public:
     CDDSurface();
 
     virtual ~CDDSurface();
-    virtual i32 Refresh(IDirectDrawSurface* surface);
-
-    virtual i32 CreateFromDesc(CDirectDrawMgr* manager, const DDSURFACEDESC* desc);
-    virtual i32
-    BlitSurf(CDirectDrawMgr* manager, i32 width, i32 height, ColorDepth bitDepth, i32 caps);
-    virtual void FreeSurfaces();
+    virtual i32 Init(CDirectDrawMgr* manager, i32 width, i32 height, ColorDepth bitDepth, i32 caps);
+    virtual i32 Init(CDirectDrawMgr* manager, const DDSURFACEDESC* desc);
+    virtual i32 Init(IDirectDrawSurface* surface);
+    virtual void Term();
     virtual i32 IsValid();
 
     virtual DDSurfacePoolKind GetPoolKind();
-    virtual i32 RestoreLost();
-    virtual i32 BlitIntoDesc(CDirectDrawMgr* manager);
+    virtual i32 RestoreSurface();
+    virtual i32 CreateSurface(CDirectDrawMgr* manager);
 
     IDirectDrawSurface* GetDirectDrawSurface() const {
         return m_ddSurface;
     }
 
-    const DDSURFACEDESC& GetDescription() const {
+    const DDSURFACEDESC& GetDesc() const {
         return m_apiDesc;
     }
 
@@ -108,18 +106,18 @@ public:
     u8 GetPixel(i32 x, i32 y);
     void PutPixel(i32 x, i32 y, u8 color);
     i32 SetPalette(CDDPalette* palette, i32 unused);
-    i32 Restore(RECT* dstRect, i32 fillColor);
+    i32 FillRect(RECT* dstRect, i32 fillColor);
     i32 Flip(CDDSurface* target);
 
-    void ReloadImageCache();
-    CDDSurface* GetElementAt(i32 i);
+    void EnumAttachedSurfaces();
+    CDDSurface* GetAttachedSurface(i32 i);
     i32 SetColorKey(u32 flags, DDCOLORKEY* key);
 
     i32 SetColorKeyVal(u32 flags, u32 key);
     i32 SetColorKeyRange(u32 flags, u32 lo, u32 hi);
     i32 SetDestColorKey(u32 key);
 
-    void WaitFlip();
+    void WaitForFlip();
     i32 Blt(CDDSurface* src);
     i32 BltEx(RECT* dstRect, CDDSurface* src, RECT* srcRect, u32 flags, DDBLTFX* fx);
     i32 BltFast(u32 x, u32 y, CDDSurface* src, RECT* srcRect, u32 trans);
@@ -134,18 +132,18 @@ public:
     ColorDepth GetBitDepth() {
         return m_bitDepth;
     }
-    i32 Scale(i32 n);
+    i32 GetRowOffset(i32 n);
     void Unlock();
 
     i32 SaveFile(char* buf, FileImageFormat type, CFileImagePal* pal, i32 flag);
-    b32 SaveDispatch(char* path, CFileImagePal* pal, b32 append);
+    b32 SaveBmp(char* path, CFileImagePal* pal, b32 append);
     void Clear(i32 white);
 
-    b32 SaveBmp(const char* path, CFileImagePal* pal, b32 append);
-    b32 SaveRle16(char* path, CFileImagePal* pal, b32 append);
-    b32 SaveTga(const char* path, CFileImagePal* pal, b32 append);
+    b32 SaveBmp8(const char* path, CFileImagePal* pal, b32 append);
+    b32 SaveBmp16(char* path, CFileImagePal* pal, b32 append);
+    b32 SaveBmp24(const char* path, CFileImagePal* pal, b32 append);
 
-    i32 Resolve(
+    i32 LoadFromMemory(
         class CDirectDrawMgr* manager,
         void* data,
         FileImageFormat format,
@@ -156,27 +154,22 @@ public:
     b32 DecodeBmp(class CDirectDrawMgr* manager, void* data, u32 dataSize);
     b32 DecodePcx(class CDirectDrawMgr* manager, void* data, u32 dataSize);
     b32 DecodePid(class CDirectDrawMgr* manager, void* data, u32 dataSize, u32 colorKey);
-    b32 DecodePcxData(
-        class CDirectDrawMgr* manager,
-        void* data,
-        i32 dataSize,
-        i32 surfaceCaps,
-        u32 colorKey
-    );
+    b32
+    InitPid(class CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps, u32 colorKey);
 
     b32 LoadBmp(class CDirectDrawMgr* manager, char* path);
     b32 LoadPcx(class CDirectDrawMgr* manager, char* path);
     b32 LoadPid(class CDirectDrawMgr* manager, char* path, u32 colorKey);
 
-    i32 MakeImageKey(class CDirectDrawMgr* manager, char* sFile, u32 colorKey);
-    b32 DecodePcxEx(class CDirectDrawMgr* manager, char* path, i32 surfaceCaps, u32 colorKey);
+    i32 LoadFromFile(class CDirectDrawMgr* manager, char* sFile, u32 colorKey);
+    b32 InitPid(class CDirectDrawMgr* manager, char* path, i32 surfaceCaps, u32 colorKey);
 
-    b32 CreateFromBmpData(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps);
-    b32 CreateFromPcxData(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps);
+    b32 InitBmp(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps);
+    b32 InitPcx(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps);
 
     void FlipVertical();
 
-    i32 RotateBlit(
+    i32 ScaleBlit(
         CDDSurface* src,
         i32* pivot,
         i32 destX,
@@ -185,7 +178,7 @@ public:
         i32 mode,
         i32 colorkey
     );
-    i32 ScaleBlit(
+    i32 RotateBlit(
         CDDSurface* src,
         i32* pivot,
         i32 destX,
@@ -207,10 +200,10 @@ public:
 
     i32 StretchBlit(CDDSurface* src, RECT* srcRect, RECT* dstRect, i32 mode, i32 colorkey);
 
-    void DecodeThunk(i32 x0, i32 y0, i32 x1, i32 y1, i32 halfWidth, i16 color, RECT clip);
-    b32 CreateFromBmpFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);
-    b32 CreateFromPcxFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);
-    b32 Load(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCaps);
+    void DrawWall(i32 x0, i32 y0, i32 x1, i32 y1, i32 halfWidth, i16 color, RECT clip);
+    b32 InitBmp(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);
+    b32 InitPcx(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);
+    b32 InitRes(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCaps);
 
     i32 Blit(u8* src, ColorDepth bitcount, PALETTEENTRY* palette, RasterRowOrder rowOrder);
     i32 BlitDirect(u8* src, RasterRowOrder rowOrder);
@@ -218,7 +211,7 @@ public:
     i32 DecodeRun24(u8* src);
     b32 DecodeByteRun1Plane(u8* dst, u8* src, i32 width, i32 height);
     b32 DecodeByteRun3Planes(u8* dst, u8* src, i32 width, i32 height);
-    void FillPalette(u32 key);
+    void SetSrcColorKey(u32 key);
     i32 ShadeRect(i32 pct, RECT* clip);
 
     i32 Blit248(u8* src, PALETTEENTRY* palette, RasterRowOrder rowOrder);
@@ -268,7 +261,7 @@ inline CDDSurface::CDDSurface() {
 }
 
 inline CDDSurface::~CDDSurface() {
-    FreeSurfaces();
+    Term();
 }
 
 RVA(0x001413b0, 0xf)
@@ -277,7 +270,7 @@ inline void CDDSurface::Unlock() {
 }
 
 RVA(0x001413c0, 0xb)
-inline i32 CDDSurface::Scale(i32 n) {
+inline i32 CDDSurface::GetRowOffset(i32 n) {
     return m_apiDesc.lPitch * n;
 }
 
@@ -307,6 +300,7 @@ extern u16 g_lut16[256];
 
 extern CPtrArray g_imageCache;
 
-HRESULT __stdcall EnumSurfacesCallback(IDirectDrawSurface* surf, DDSURFACEDESC* desc, void* ctx);
+HRESULT __stdcall
+EnumAttachedSurfacesCallback(IDirectDrawSurface* surf, DDSURFACEDESC* desc, void* ctx);
 
 #endif // DDRAWMGR_CDDSURFACE_H
