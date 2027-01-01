@@ -2907,7 +2907,6 @@ b32 CCompConAI::IsCoordOccupied(CGrunt* selfUnit, i32 qx, i32 qy) {
     return false;
 }
 
-// @early-stop
 RVA(0x00030730, 0x1da)
 b32 CCompConAI::AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32, i32) {
     if (m_active == false) {
@@ -2947,33 +2946,32 @@ b32 CCompConAI::AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32, i32) 
                 assign = false;
             }
         }
-        if (assign == false) {
-            continue;
-        }
-        CPoint current = ScreenTile(unit);
-        if (unit->GetBattlezTask() == BZTASK_ADVANCE && unit->GetBattlezTargetPlayerIndex() != -1) {
-            CPoint marker = m_game->GetPlayer(unit->GetBattlezTargetPlayerIndex())
-                                .GetCompConAI()
-                                ->GetBaseTile();
-            i32 dx = marker.x - current.x;
-            i32 dy = marker.y - current.y;
-            dx = abs(dx);
-            dy = abs(dy);
+        if (assign) {
+            CPoint current = ScreenTile(unit);
+            if (unit->GetBattlezTask() == BZTASK_ADVANCE
+                && unit->GetBattlezTargetPlayerIndex() != -1) {
+                CPoint marker = m_game->GetPlayer(unit->GetBattlezTargetPlayerIndex())
+                                    .GetCompConAI()
+                                    ->GetBaseTile();
+                i32 dx = marker.x - current.x;
+                i32 dy = marker.y - current.y;
+                dx = abs(dx);
+                dy = abs(dy);
 
-            if (SquaredDistance(dx, dy) <= 25) {
-                assign = false;
+                if (SquaredDistance(dx, dy) <= 25) {
+                    assign = false;
+                }
             }
         }
-        if (assign == false) {
-            continue;
+        if (assign) {
+            unit->SetBattlezTask(BZTASK_ASSIGNED_TARGET);
+            unit->SetArrivalCell(target);
+            unit->SetAiState(AISTATE_ATTACK);
+            unit->SetRouteBlockedMask(
+                BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES)
+            );
+            unit->SetRoutePassableMask(0);
         }
-        unit->SetBattlezTask(BZTASK_ASSIGNED_TARGET);
-        unit->SetArrivalCell(target);
-        unit->SetAiState(AISTATE_ATTACK);
-        unit->SetRouteBlockedMask(
-            BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES)
-        );
-        unit->SetRoutePassableMask(0);
     }
     return true;
 }
