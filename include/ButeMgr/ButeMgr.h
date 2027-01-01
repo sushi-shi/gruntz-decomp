@@ -332,6 +332,6 @@ inline bool CButeMgr::Parse(CString sAttributeFilename, int decryptCode) {
     return retVal;
 }
 
-extern CButeMgr g_buteMgr;
+extern CButeMgr g_ButeMgr;
 
 #endif

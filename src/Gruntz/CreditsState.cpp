@@ -302,7 +302,7 @@ b32 CCreditsState::InitAttractTitle() {
     }
     m_stateResources = creditsResources;
     CDirectDrawSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
-    surface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
+    surface->ShadeRect(g_ButeMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
     m_world->GetPageMgr()->CopyBackToOverlay();
     DissolveFadeIn(80, 1000, 0, true);
     return true;

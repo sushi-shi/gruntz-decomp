@@ -64,9 +64,9 @@ void ScreenPos_Update(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag)
         CountDown(g_screenShakeDelayRemainingMs, g_frameDelta);
         if (g_screenShakeDelayRemainingMs == 0) {
             g_screenShakeDelayRemainingMs =
-                pm->GetRandomNumber(g_screenShakeMinDelayMs, g_screenShakeMaxDelayMs);
-            i32 jitterX = pm->GetRandomNumber(-g_screenShakeAmplitudeX, g_screenShakeAmplitudeX);
-            i32 jitterY = pm->GetRandomNumber(-g_screenShakeAmplitudeY, g_screenShakeAmplitudeY);
+                pm->GetRandomNumber(g_nScreenShakeDelayMin, g_nScreenShakeDelayMax);
+            i32 jitterX = pm->GetRandomNumber(-g_nScreenShakeXMax, g_nScreenShakeXMax);
+            i32 jitterY = pm->GetRandomNumber(-g_nScreenShakeYMax, g_nScreenShakeYMax);
             scrollX += jitterX;
             scrollY += jitterY;
         }
@@ -110,11 +110,11 @@ void ScreenPos_Update(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag)
             ny = static_cast<i32>((static_cast<float>(ny) - static_cast<float>(deltaY) * -0.05f));
         }
         if (g_scrollPace.Expired()) {
-            nx += g_buteMgr.GetDword("BackPlane", "ScrollDistX");
-            ny += g_buteMgr.GetDword("BackPlane", "ScrollDistY");
+            nx += g_ButeMgr.GetDword("BackPlane", "ScrollDistX");
+            ny += g_ButeMgr.GetDword("BackPlane", "ScrollDistY");
             CPlane* g2 = g_backView;
             g2->SetScrollPosition(nx, ny);
-            g_scrollPace.Start(g_buteMgr.GetDword("BackPlane", "ScrollTime"));
+            g_scrollPace.Start(g_ButeMgr.GetDword("BackPlane", "ScrollTime"));
         }
     }
 
@@ -138,10 +138,10 @@ void ScreenPos_Shake(
 ) {
     i32 endTime = durationMs + g_frameTime;
     g_screenShakeEndTime = max(g_screenShakeEndTime, static_cast<u32>(endTime));
-    g_screenShakeAmplitudeX = amplitudeX;
-    g_screenShakeAmplitudeY = amplitudeY;
-    g_screenShakeMinDelayMs = minDelayMs;
-    g_screenShakeMaxDelayMs = maxDelayMs;
+    g_nScreenShakeXMax = amplitudeX;
+    g_nScreenShakeYMax = amplitudeY;
+    g_nScreenShakeDelayMin = minDelayMs;
+    g_nScreenShakeDelayMax = maxDelayMs;
 }
 
 RVA(0x000ec230, 0x11c)

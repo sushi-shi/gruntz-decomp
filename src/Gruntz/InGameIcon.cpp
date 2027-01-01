@@ -322,7 +322,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         CString levelTag;
         levelTag.Format("Level%i", play->m_levelIndex);
         CString imageSetName;
-        i32 fragment = g_buteMgr.GetInt("WarpStone", levelTag);
+        i32 fragment = g_ButeMgr.GetInt("WarpStone", levelTag);
         imageSetName.Format("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ%i", fragment);
         m_object->SetImageSetByName(imageSetName);
         m_object->m_health = fragment;

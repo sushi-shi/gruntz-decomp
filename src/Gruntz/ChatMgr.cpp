@@ -75,10 +75,10 @@ b32 CChatMgr::Init(unsigned long messageHoldMs, unsigned long crowdedMessageHold
     CString arial("ARIAL");
 
     const char* trainingFontFace =
-        static_cast<const char*>(g_buteMgr.GetString("Font", "TrainingFont", arial));
+        static_cast<const char*>(g_ButeMgr.GetString("Font", "TrainingFont", arial));
     m_trainingFont = CreateFontA(
-        g_buteMgr.GetInt("Font", "TrainingFontHeight", 28),
-        g_buteMgr.GetInt("Font", "TrainingFontWidth", 14),
+        g_ButeMgr.GetInt("Font", "TrainingFontHeight", 28),
+        g_ButeMgr.GetInt("Font", "TrainingFontWidth", 14),
         0,
         0,
         FW_BOLD,
@@ -94,8 +94,8 @@ b32 CChatMgr::Init(unsigned long messageHoldMs, unsigned long crowdedMessageHold
     );
     if (!m_trainingFont) {
         m_trainingFont = CreateFontA(
-            g_buteMgr.GetInt("Font", "TrainingFontHeight", 24),
-            g_buteMgr.GetInt("Font", "TrainingFontWidth", 16),
+            g_ButeMgr.GetInt("Font", "TrainingFontHeight", 24),
+            g_ButeMgr.GetInt("Font", "TrainingFontWidth", 16),
             0,
             0,
             FW_BOLD,
@@ -112,10 +112,10 @@ b32 CChatMgr::Init(unsigned long messageHoldMs, unsigned long crowdedMessageHold
     }
 
     const char* messageFontFace =
-        static_cast<const char*>(g_buteMgr.GetString("Font", "MessageFont", arial));
+        static_cast<const char*>(g_ButeMgr.GetString("Font", "MessageFont", arial));
     m_messageFont = CreateFontA(
-        g_buteMgr.GetInt("Font", "MessageFontHeight", 42),
-        g_buteMgr.GetInt("Font", "MessageFontWidth", 24),
+        g_ButeMgr.GetInt("Font", "MessageFontHeight", 42),
+        g_ButeMgr.GetInt("Font", "MessageFontWidth", 24),
         0,
         0,
         FW_BOLD,
@@ -131,8 +131,8 @@ b32 CChatMgr::Init(unsigned long messageHoldMs, unsigned long crowdedMessageHold
     );
     if (!m_messageFont) {
         m_messageFont = CreateFontA(
-            g_buteMgr.GetInt("Font", "MessageFontHeight", 42),
-            g_buteMgr.GetInt("Font", "MessageFontWidth", 24),
+            g_ButeMgr.GetInt("Font", "MessageFontHeight", 42),
+            g_ButeMgr.GetInt("Font", "MessageFontWidth", 24),
             0,
             0,
             FW_BOLD,

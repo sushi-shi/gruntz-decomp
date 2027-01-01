@@ -3000,7 +3000,7 @@ void CMulti::SendVersionInfo(CPlayer* recipient) {
     packet.m_flags |= NET_PACKET_APPLICATION;
     packet.m_cfgWord = g_cfgWord;
     packet.m_gameVersion = g_gameVersion;
-    packet.m_buteChecksum = g_buteMgr.GetChecksum();
+    packet.m_buteChecksum = g_ButeMgr.GetChecksum();
     packet.m_rezSync = g_rezSync;
     packet.m_messageId = NETMSG_VERSION_INFO;
 

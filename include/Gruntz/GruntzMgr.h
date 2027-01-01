@@ -554,7 +554,7 @@ b32 RestoreGameGraphics();
 
 extern b32 g_monolithOverlayVisible;
 
-extern char g_msgScratch[256];
+extern char g_szMsg[256];
 
 extern b32 g_gruntDestruction;
 extern b32 g_gruntCreation;

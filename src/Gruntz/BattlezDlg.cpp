@@ -26,9 +26,9 @@
 static const i32 s_noComputerPlayer = -1;
 
 DATA(0x00229c50)
-ColorTint g_lastColours[PLAYER_SLOT_COUNT];
+ColorTint g_nLastColours[PLAYER_SLOT_COUNT];
 DATA(0x00229cf0)
-i32 g_lastDiffs[PLAYER_SLOT_COUNT];
+i32 g_nLastDiffs[PLAYER_SLOT_COUNT];
 DATA(0x00229d00)
 i32 g_lastMaxGruntz[PLAYER_SLOT_COUNT];
 
@@ -74,16 +74,16 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
     i32 i;
 
     if (!pDX->m_bSaveAndValidate) {
-        i32 defaultMax = g_buteMgr.GetDword("Battlez", "DefaultMaxGruntz", 8);
+        i32 defaultMax = g_ButeMgr.GetDword("Battlez", "DefaultMaxGruntz", 8);
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             sprintf(text, "LastMaxGruntz%d", i);
             g_lastMaxGruntz[i] = reg->Get(text, defaultMax);
             sprintf(text, "LastDiff%d", i);
-            g_lastDiffs[i] = reg->Get(text, IDX(BZDIFF_NORMAL));
+            g_nLastDiffs[i] = reg->Get(text, IDX(BZDIFF_NORMAL));
             sprintf(text, "LastColour%d", i);
-            g_lastColours[i] =
+            g_nLastColours[i] =
                 static_cast<ColorTint>(reg->Get(text, IDX(g_gameReg->GetPlayer(i).GetColor())));
-            g_gameReg->GetPlayer(i).m_color = g_lastColours[i];
+            g_gameReg->GetPlayer(i).m_color = g_nLastColours[i];
         }
 
         CEdit* mapEdit = static_cast<CEdit*>(GetMapEdit());
@@ -148,10 +148,10 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             m_gameManager->GetPlayer(3).m_difficulty = BZDIFF_NORMAL;
         } else {
             for (i = 1; i < PLAYER_SLOT_COUNT; i++) {
-                if (g_lastDiffs[i] != s_noComputerPlayer) {
-                    SetType(i, g_lastDiffs[i] + IDX(PLAYER_TYPE_COMPUTER_EASY));
+                if (g_nLastDiffs[i] != s_noComputerPlayer) {
+                    SetType(i, g_nLastDiffs[i] + IDX(PLAYER_TYPE_COMPUTER_EASY));
                     m_gameManager->GetPlayer(i).m_difficulty =
-                        static_cast<BattlezDifficulty>(g_lastDiffs[i]);
+                        static_cast<BattlezDifficulty>(g_nLastDiffs[i]);
                 } else {
                     SetType(i, IDX(PLAYER_TYPE_NONE));
                 }
@@ -292,7 +292,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             g_battlezResetOptions = false;
         }
         CRegMgr* settings = g_gameReg->m_settings;
-        g_buteMgr.GetDword("Battlez", "DefaultMaxGruntz", 8);
+        g_ButeMgr.GetDword("Battlez", "DefaultMaxGruntz", 8);
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             sprintf(text, "LastMaxGruntz%d", i);
             settings->Set(text, GetMaxGruntz(i));

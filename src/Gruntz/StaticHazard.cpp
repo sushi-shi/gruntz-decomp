@@ -94,7 +94,7 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     CAni* entry = g_gameReg->World()->GetAniMgr()->GetAni("LEVEL_STATICHAZARDGO");
     if (entry != NULL) {
         i32 durationMs = entry->GetDurationMs();
-        m_activeWindow = g_buteMgr.GetInt("Hazardz", "AniPad", 100) + durationMs;
+        m_activeWindow = g_ButeMgr.GetInt("Hazardz", "AniPad", 100) + durationMs;
     } else {
         g_gameReg->ReportError(IDX(IDS_DEFAULT_ERROR), 0x461);
     }

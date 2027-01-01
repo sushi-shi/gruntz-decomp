@@ -135,7 +135,7 @@ CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     CLogic* record = m_object->GetLogicRecord();
     i32 timePerTile = record->GetSpeed();
     if (timePerTile == 0) {
-        timePerTile = g_buteMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
+        timePerTile = g_ButeMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
     }
     if (g_gameReg->IsEasyMode() && m_object->GetSmarts() != 1) {
         timePerTile += 1000;
@@ -278,7 +278,7 @@ i32 CRollingBall::Idle() {
                         return 0;
                     }
                     DWORD timePerTile =
-                        g_buteMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
+                        g_ButeMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
                     m_speed = 16.0 / static_cast<double>(timePerTile);
 
                     CMapMgr* grid = g_gameReg->GetMapMgr();
@@ -566,7 +566,7 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     if (m_object->GetDamage() == 0) {
         m_orbitAngularVelocity =
-            3.1415927 / static_cast<double>(g_buteMgr.GetDword("Hazardz", "SpotLightTime", 3000));
+            3.1415927 / static_cast<double>(g_ButeMgr.GetDword("Hazardz", "SpotLightTime", 3000));
     } else {
         m_orbitAngularVelocity =
             3.1415927 / static_cast<double>(static_cast<u32>(m_object->GetDamage()));
@@ -1011,7 +1011,7 @@ b32 CKitchenSlime::SetNextDestination() {
 
     u32 timePerTile = m_object->GetLogicRecord()->GetSpeed();
     if (timePerTile == 0) {
-        timePerTile = g_buteMgr.GetDword("Hazardz", "KitchenSlimeTimePerTile", 1000);
+        timePerTile = g_ButeMgr.GetDword("Hazardz", "KitchenSlimeTimePerTile", 1000);
     }
 
     m_target = tile;
@@ -1081,7 +1081,7 @@ CPathHazard::CPathHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     CLogic* record = m_object->GetLogicRecord();
     if (record->GetSpeed() == 0) {
-        record->SetSpeed(g_buteMgr.GetDword("Hazardz", "PathHazardTimePerTile", 1000));
+        record->SetSpeed(g_ButeMgr.GetDword("Hazardz", "PathHazardTimePerTile", 1000));
     }
 
     if (SetNextDestination() == false) {
@@ -1245,7 +1245,7 @@ i32 CPathHazard::Pause() {
 RVA(0x000b4640, 0x104)
 b32 CRainCloud::HandleCollision(i32 playerIndex, i32 unitIndex) {
     m_flashActive = true;
-    m_flashTimer.Start(g_buteMgr.GetDword("Hazardz", "RainCloudFlashTime", 2000));
+    m_flashTimer.Start(g_ButeMgr.GetDword("Hazardz", "RainCloudFlashTime", 2000));
     g_gameReg->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_ELECTROCUTE, -1);
 
     g_gameReg->PlaySoundInView("LEVEL_CLOUDHAZARDKILL", m_object->m_screenX, m_object->m_screenY);

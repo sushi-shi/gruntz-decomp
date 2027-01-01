@@ -185,12 +185,12 @@ b32 CMenuState::OnEnter(i32 previousState) {
         m_stateResources = menuResources;
 
         CDirectDrawSurface* backSurface = World()->GetPageMgr()->GetBackPage()->GetSurface();
-        backSurface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
+        backSurface->ShadeRect(g_ButeMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
         World()->GetPageMgr()->CopyBackToOverlay();
     } else {
         World()->GetPageMgr()->CopyFrontToOverlay();
         CDirectDrawSurface* overlaySurface = World()->GetPageMgr()->GetOverlayPage()->GetSurface();
-        overlaySurface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
+        overlaySurface->ShadeRect(g_ButeMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
         World()->GetPageMgr()->CopyOverlayToBack();
     }
 
@@ -331,7 +331,7 @@ b32 CMenuState::OnRebuild() {
     m_stateResources = menuResources;
 
     CDirectDrawSurface* backSurface = World()->GetPageMgr()->GetBackPage()->GetSurface();
-    backSurface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
+    backSurface->ShadeRect(g_ButeMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
     World()->GetPageMgr()->CopyBackToOverlay();
 
     DissolveFadeIn(80, 1000, 0, true);

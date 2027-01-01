@@ -1193,7 +1193,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     for (; stage < m_levelIndex; stage++) {
         key.Format("Level%i", stage);
         g_gameReg->GetGruntMgr()->AddWarpStoneFragment(
-            static_cast<WarpStoneFragment>(g_buteMgr.GetInt("WarpStone", key))
+            static_cast<WarpStoneFragment>(g_ButeMgr.GetInt("WarpStone", key))
         );
     }
     m_statusBar->ResetForLevel(m_levelIndex);
@@ -3544,15 +3544,15 @@ b32 CPlay::RestoreCursorBackground() {
 }
 
 static inline i32 ReadScrollSpeedRange() {
-    i32 maxSpeed = g_buteMgr.GetInt("Optionz", "MaxScrollSpeed");
-    return maxSpeed - g_buteMgr.GetInt("Optionz", "MinScrollSpeed");
+    i32 maxSpeed = g_ButeMgr.GetInt("Optionz", "MaxScrollSpeed");
+    return maxSpeed - g_ButeMgr.GetInt("Optionz", "MinScrollSpeed");
 }
 
 // @early-stop
 RVA(0x000d12b0, 0x2d5)
 b32 CPlay::LoadScrollSpeedOptions() {
     DATA(0x0024c274)
-    static i32 s_minScrollSpeed = g_buteMgr.GetInt("Optionz", "MinScrollSpeed");
+    static i32 s_minScrollSpeed = g_ButeMgr.GetInt("Optionz", "MinScrollSpeed");
     DATA(0x0024c270)
     static i32 s_scrollSpeedRange = ReadScrollSpeedRange();
 

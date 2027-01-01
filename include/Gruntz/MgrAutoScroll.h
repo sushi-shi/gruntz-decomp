@@ -3,10 +3,10 @@
 
 #include <rva.h>
 
-extern i32 g_screenShakeAmplitudeX;
-extern i32 g_screenShakeAmplitudeY;
-extern i32 g_screenShakeMinDelayMs;
-extern i32 g_screenShakeMaxDelayMs;
+extern i32 g_nScreenShakeXMax;
+extern i32 g_nScreenShakeYMax;
+extern i32 g_nScreenShakeDelayMin;
+extern i32 g_nScreenShakeDelayMax;
 class CPlane;
 extern CPlane* g_backView;
 #endif // GRUNTZ_GRUNTZ_MGRAUTOSCROLL_H

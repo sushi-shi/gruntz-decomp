@@ -537,7 +537,7 @@ void Info_InitDialog(HWND hDlg, CSaveMgr* saveGame, SaveSlot* slot) {
                                    : (level - 1) % QUESTLEVEL_PER_AREA + 1,
             IsTrainingLevel(level)
                 ? static_cast<const char*>(CString("Training"))
-                : static_cast<const char*>(g_areaNames[(level - 1) / QUESTLEVEL_PER_AREA])
+                : static_cast<const char*>(g_strAreaNames[(level - 1) / QUESTLEVEL_PER_AREA])
         );
     } else if (slot->m_isBattlez && !slot->m_isCustom) {
         wsprintfA(title, "Battlez: %s", slot->m_levelName);

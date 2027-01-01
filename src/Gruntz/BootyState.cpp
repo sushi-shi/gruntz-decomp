@@ -266,10 +266,10 @@ b32 CBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousState
         CString desc;
         for (i32 i = 0; i < BOOTY_CHEAT_COUNT; i++) {
             key.Format("A%dC%d", i / BOOTY_CHEATS_PER_AREA + 1, i % BOOTY_CHEATS_PER_AREA + 1);
-            i32 id = g_buteMgr.GetInt(bootyCheatz, key, 1);
+            i32 id = g_ButeMgr.GetInt(bootyCheatz, key, 1);
             key.Format("Cheat%i", id);
-            text = g_buteMgr.GetString(key, "Text", empty);
-            desc = g_buteMgr.GetString(key, "Desc", empty);
+            text = g_ButeMgr.GetString(key, "Text", empty);
+            desc = g_ButeMgr.GetString(key, "Desc", empty);
             strcpy(s_cheatInfo[i].m_encodedCode, text);
             strcpy(s_cheatInfo[i].m_description, desc);
         }
@@ -784,7 +784,7 @@ b32 CBootyState::InitScores() {
     }
     CLightMgr* lightMgr = g_gameReg->GetLightMgr();
     CShadeTable* secretShadeTable =
-        lightMgr->GetShadeTable(g_buteMgr.GetInt("Wormhole", "SecretColor", LMCT_RED));
+        lightMgr->GetShadeTable(g_ButeMgr.GetInt("Wormhole", "SecretColor", LMCT_RED));
     m_scoreIcons[IDX(BOOTYSTAT_SECRETZ)]->SetImageSetByName("GAME_WORMHOLE");
     m_scoreIcons[IDX(BOOTYSTAT_SECRETZ)]->SetAnimationByName("GAME_TELEPORTER", false);
     m_scoreIcons[IDX(BOOTYSTAT_SECRETZ)]->Hide();

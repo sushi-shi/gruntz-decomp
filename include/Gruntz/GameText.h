@@ -5,7 +5,7 @@
 
 #include <Gruntz/String.h>
 
-extern CString g_areaNames[8];
+extern CString g_strAreaNames[8];
 
 class CWinApp;
 extern CWinApp theApp;

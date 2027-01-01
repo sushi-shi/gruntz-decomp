@@ -521,7 +521,7 @@ CWormhole::CWormhole(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     CShadeTable* color;
     if (kind == -1) {
         CLightMgr* lightFxMgr = g_gameReg->GetLightMgr();
-        color = lightFxMgr->GetShadeTable(g_buteMgr.GetInt("Wormhole", "EntranceColor", 3));
+        color = lightFxMgr->GetShadeTable(g_ButeMgr.GetInt("Wormhole", "EntranceColor", 3));
     } else {
         color = g_gameReg->GetLightMgr()->GetShadeTable(kind);
     }
@@ -536,7 +536,7 @@ b32 CWormhole::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         CShadeTable* color;
         if (kind == -1) {
             CLightMgr* lightFxMgr = g_gameReg->GetLightMgr();
-            color = lightFxMgr->GetShadeTable(g_buteMgr.GetInt("Wormhole", "EntranceColor", 3));
+            color = lightFxMgr->GetShadeTable(g_ButeMgr.GetInt("Wormhole", "EntranceColor", 3));
         } else {
             color = g_gameReg->GetLightMgr()->GetShadeTable(kind);
         }
@@ -741,17 +741,17 @@ void CTeleporter::SetColor() {
     if (kind == TELEPORTER_SECRET) {
 
         if (m_object->GetHealth() == 0) {
-            m_object->SetHealth(g_buteMgr.GetInt("Wormhole", "SecretColor", 1));
+            m_object->SetHealth(g_ButeMgr.GetInt("Wormhole", "SecretColor", 1));
         }
     } else if (kind == TELEPORTER_SINGLE_USE) {
 
         if (m_object->GetHealth() == 0) {
-            m_object->SetHealth(g_buteMgr.GetInt("Wormhole", "SingleUseColor", 2));
+            m_object->SetHealth(g_ButeMgr.GetInt("Wormhole", "SingleUseColor", 2));
         }
     } else {
 
         if (m_object->GetHealth() == 0) {
-            m_object->SetHealth(g_buteMgr.GetInt("Wormhole", "NormalColor", 4));
+            m_object->SetHealth(g_ButeMgr.GetInt("Wormhole", "NormalColor", 4));
         }
     }
 
@@ -1266,7 +1266,7 @@ i32 CWarlord::Moving() {
         CSprite* o = m_object;
         i32 dist = reg->GetGruntMgr()
                        ->NearestOtherPlayerUnitDistSq(o->GetSmarts(), o->m_screenX, o->m_screenY);
-        if (dist < g_buteMgr.GetInt("Warlordz", "PanicRadius", 64)) {
+        if (dist < g_ButeMgr.GetInt("Warlordz", "PanicRadius", 64)) {
             SetPanic();
             return 0;
         }
@@ -1292,7 +1292,7 @@ i32 CWarlord::Panic() {
         CSprite* o = m_object;
         i32 dist = g_gameReg->GetGruntMgr()
                        ->NearestOtherPlayerUnitDistSq(o->GetSmarts(), o->m_screenX, o->m_screenY);
-        if (dist >= g_buteMgr.GetInt("Warlordz", "PanicRadius", 64)) {
+        if (dist >= g_ButeMgr.GetInt("Warlordz", "PanicRadius", 64)) {
             SetJoy();
             return 0;
         }
@@ -1416,12 +1416,12 @@ b32 CWarlord::SetPanic() {
                     static CString s_alert("ALERT - Your Fort is under attack!");
                     g_gameReg->GetChatMgr()->AddString(
                         static_cast<LPCTSTR>(
-                            g_buteMgr.GetString("Warlordz", "NotifyString", s_alert)
+                            g_ButeMgr.GetString("Warlordz", "NotifyString", s_alert)
                         ),
                         GAME_TEXT_FLAGS_NONE,
                         0x11
                     );
-                    m_notifyTimer.Start(g_buteMgr.GetInt("Warlordz", "NotifyTimer", 6000));
+                    m_notifyTimer.Start(g_ButeMgr.GetInt("Warlordz", "NotifyTimer", 6000));
                 }
                 m_cooldownTimer.Start(GetRandom(6000, 30000) * 10);
             }

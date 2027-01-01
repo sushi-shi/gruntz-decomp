@@ -91,21 +91,21 @@ void CCheatMgr::AddButeCheatz() {
     SYSTEMTIME now;
     GetLocalTime(&now);
 
-    for (i32 i = 1; i <= g_buteMgr.GetInt("Cheatz", "NumCheatz", 0); i++) {
+    for (i32 i = 1; i <= g_ButeMgr.GetInt("Cheatz", "NumCheatz", 0); i++) {
         section.Format("Cheat%i", i);
-        i32 expMonth = g_buteMgr.GetInt(section, "ExpMonth", 0);
-        i32 expYear = g_buteMgr.GetInt(section, "ExpYear", 0);
+        i32 expMonth = g_ButeMgr.GetInt(section, "ExpMonth", 0);
+        i32 expYear = g_ButeMgr.GetInt(section, "ExpYear", 0);
         if (expMonth == 0 || expYear == 0 || expYear > now.wYear || expMonth > now.wMonth) {
-            if (g_buteMgr.Exist(section, "Text")) {
-                if (g_buteMgr.GetInt(section, "NonCheat", 0) == 1) {
+            if (g_ButeMgr.Exist(section, "Text")) {
+                if (g_ButeMgr.GetInt(section, "NonCheat", 0) == 1) {
                     AddNonCheat(
-                        g_buteMgr.GetString(section, "Text", noText),
-                        g_buteMgr.GetInt(section, "Value", IDX(CHEAT_KEVIN_LAMBERT))
+                        g_ButeMgr.GetString(section, "Text", noText),
+                        g_ButeMgr.GetInt(section, "Value", IDX(CHEAT_KEVIN_LAMBERT))
                     );
                 } else {
                     SetCheat(
-                        g_buteMgr.GetString(section, "Text", noText),
-                        g_buteMgr.GetInt(section, "Value", IDX(CHEAT_KEVIN_LAMBERT)),
+                        g_ButeMgr.GetString(section, "Text", noText),
+                        g_ButeMgr.GetInt(section, "Value", IDX(CHEAT_KEVIN_LAMBERT)),
                         CHEAT_ENTRY_NO_FLAGS
                     );
                 }

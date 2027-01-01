@@ -312,7 +312,7 @@ i32 CGruntMgr::AddGrunt(
                     logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     return -1;
                 }
-                hole->SetSmarts(g_buteMgr.GetInt("Wormhole", "EntranceColor", 0xe));
+                hole->SetSmarts(g_ButeMgr.GetInt("Wormhole", "EntranceColor", 0xe));
             } else if (mode == GRUNT_ENTRANCE_RESURRECT || mode == GRUNT_ENTRANCE_DROP) {
 
                 if (mode == GRUNT_ENTRANCE_RESURRECT) {
@@ -851,7 +851,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 0,
                 0x9d,
                 0,
-                g_buteMgr.GetDword("Hazardz", "CrumbleTileDelay"),
+                g_ButeMgr.GetDword("Hazardz", "CrumbleTileDelay"),
                 0
             );
             if (logic != NULL) {
@@ -875,7 +875,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 0,
                 tileToken,
                 0,
-                g_buteMgr.GetDword("Hazardz", "CrumbleTileDelay"),
+                g_ButeMgr.GetDword("Hazardz", "CrumbleTileDelay"),
                 0
             );
             if (logic != NULL) {
@@ -1596,12 +1596,12 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
 
         if (m_gooTimer.Expired()) {
             obj->m_statusBar->AddWellGoo(1);
-            m_gooTimer.Start(g_buteMgr.GetDword("Multiplayer", "TimePerGoo", 0x258));
+            m_gooTimer.Start(g_ButeMgr.GetDword("Multiplayer", "TimePerGoo", 0x258));
         }
 
         if (m_resourceTimer.Expired()) {
             obj->m_statusBar->StartGruntMachine();
-            m_resourceTimer.Start(g_buteMgr.GetDword("Multiplayer", "TimePerResource", 0x7530));
+            m_resourceTimer.Start(g_ButeMgr.GetDword("Multiplayer", "TimePerResource", 0x7530));
         }
 
         for (i32 i = 0; i < 4; i++) {
@@ -3229,7 +3229,7 @@ void CGruntMgr::FoundWarpStone(i32 worldX, i32 worldY) {
     CString name;
     name.Format("Level%i", play->m_levelIndex);
     WarpStoneFragment fragment = static_cast<WarpStoneFragment>(
-        g_buteMgr.GetInt("WarpStone", static_cast<const char*>(name))
+        g_ButeMgr.GetInt("WarpStone", static_cast<const char*>(name))
     );
     if (worldX >= g_gameReg->GetViewBounds()->right || worldX < g_gameReg->GetViewBounds()->left
         || worldY >= g_gameReg->GetViewBounds()->bottom
@@ -4106,8 +4106,8 @@ b32 CGruntMgr::RessurectGruntzInRadius(i32 centerX, i32 centerY, i32 radiusTiles
 
         if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
             if (player->IsHumanControlled() == false) {
-                aiType = g_buteMgr.GetInt("Grunt", "RessurectAIType");
-                aiRadius = g_buteMgr.GetInt("Grunt", "RessurectAIRadius");
+                aiType = g_ButeMgr.GetInt("Grunt", "RessurectAIType");
+                aiRadius = g_ButeMgr.GetInt("Grunt", "RessurectAIRadius");
             }
             if (AddGrunt(
                     playerIndex,
@@ -4384,7 +4384,7 @@ b32 CGruntMgr::AddInGameIcon(
                 levelKey.Format("Level%i", state->m_levelIndex);
                 imageSetName.Format(
                     "GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ%i",
-                    g_buteMgr.GetInt("WarpStone", static_cast<const char*>(levelKey))
+                    g_ButeMgr.GetInt("WarpStone", static_cast<const char*>(levelKey))
                 );
             } else {
                 imageSetName.Format("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ%i", warpstoneVariant);
@@ -4487,7 +4487,7 @@ b32 CGruntMgr::AddInGameIcon(
                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
             );
             if (timeBomb) {
-                timeBomb->SetDamage(g_buteMgr.GetDword("Powerupz", "CoveredTimeBombTime", 0x7d0));
+                timeBomb->SetDamage(g_ButeMgr.GetDword("Powerupz", "CoveredTimeBombTime", 0x7d0));
             }
             return timeBomb != NULL;
         }

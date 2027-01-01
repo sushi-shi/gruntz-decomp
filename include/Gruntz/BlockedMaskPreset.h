@@ -66,7 +66,7 @@ inline void CGrunt::ResetToyMovement() {
                 break;                                                                             \
             default:                                                                               \
                 (grunt)->m_defenderRadius =                                                        \
-                    g_buteMgr.GetInt("Grunt", "PlayerDefenderRadius", 3) + 1;                      \
+                    g_ButeMgr.GetInt("Grunt", "PlayerDefenderRadius", 3) + 1;                      \
                 break;                                                                             \
         }                                                                                          \
         (grunt)->SetAiType(AI_DEFENDER);                                                           \

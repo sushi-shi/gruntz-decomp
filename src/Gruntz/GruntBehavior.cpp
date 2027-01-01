@@ -268,16 +268,16 @@ void CGrunt::PreprocessState(char*) {
             if (sprite->GetShadeMode() == SHADE_PAL_ALPHA_16) {
                 SET_DRAW_FILL_MODE(sprite, SHADE_PAL_16);
             } else {
-                i32 fade = g_buteMgr.GetInt("Grunt", "FadeTransparency", 192);
+                i32 fade = g_ButeMgr.GetInt("Grunt", "FadeTransparency", 192);
                 sprite = m_object;
                 SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
             }
-            i32 flash = g_buteMgr.GetInt("Grunt", "SafeFlashTime", 50);
-            if (g_buteMgr.GetInt("Grunt", "AccelerateFlash", 0) == 1) {
+            i32 flash = g_ButeMgr.GetInt("Grunt", "SafeFlashTime", 50);
+            if (g_ButeMgr.GetInt("Grunt", "AccelerateFlash", 0) == 1) {
                 u32 elapsed = m_entranceTiming.Elapsed();
 
                 double span =
-                    static_cast<double>(g_buteMgr.GetDword("Grunt", "EntranceSafeTime", 5000));
+                    static_cast<double>(g_ButeMgr.GetDword("Grunt", "EntranceSafeTime", 5000));
                 double fraction = static_cast<double>(elapsed) / span - 1.0;
                 flash = static_cast<i32>(SQR(fraction) * 750.0);
             }
@@ -596,7 +596,7 @@ void CGrunt::PreprocessState(char*) {
                 m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
                 return;
             }
-            m_powerupTiming.Start(g_buteMgr.GetDword("Powerupz", "ConversionTime", 500));
+            m_powerupTiming.Start(g_ButeMgr.GetDword("Powerupz", "ConversionTime", 500));
             return;
         }
         if (m_powerupType == GRUNT_INVULNERABLE && m_shimmerTiming.Expired()) {
@@ -618,7 +618,7 @@ void CGrunt::PreprocessState(char*) {
                 u32 fadeMs = m_powerupTiming.Remaining();
                 i32 fade = static_cast<i32>(
                     static_cast<double>(
-                        g_buteMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 256)
+                        g_ButeMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 256)
                     )
                     * static_cast<double>(fadeMs) * 0.0003333333333333333
                 );
@@ -1227,7 +1227,7 @@ i32 CGrunt::Death() {
         || m_deathType == DEATH_SHATTER) {
         SET_ANIMATION_ACT("R");
         UnregisterFromBoard(false);
-        i32 decayTime = static_cast<i32>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000));
+        i32 decayTime = static_cast<i32>(g_ButeMgr.GetDword("Grunt", "DecayTime", 3000));
         if (m_object->GetShadeMode() == SHADE_PAL_ALPHA_16) {
             u32 startTime = g_frameTime - m_object->m_fillFraction * decayTime / 256;
             m_idleWindowTiming.m_interval = static_cast<u32>(decayTime);
@@ -1239,7 +1239,7 @@ i32 CGrunt::Death() {
         CSprite* sprite = m_object;
         i32 fade = static_cast<i32>(
             static_cast<double>(elapsed) * 256.0
-            / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000))
+            / static_cast<double>(g_ButeMgr.GetDword("Grunt", "DecayTime", 3000))
         );
         SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
         return 0;
@@ -1262,7 +1262,7 @@ i32 CGrunt::Decay() {
     CSprite* sprite = m_object;
     i32 fade = static_cast<i32>(
         static_cast<double>(elapsed) * 256.0
-        / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000))
+        / static_cast<double>(g_ButeMgr.GetDword("Grunt", "DecayTime", 3000))
     );
     SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
     return 0;
@@ -1489,7 +1489,7 @@ i32 CGrunt::Attack() {
 
         m_busy = true;
         u32 downtime =
-            g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "AttackDowntime");
+            g_ButeMgr.GetDword(static_cast<const char*>(m_animSetName), "AttackDowntime");
         if (m_powerupType == GRUNT_ROIDZ) {
             downtime = 0;
         }
@@ -1577,7 +1577,7 @@ i32 CGrunt::SetUsingToy(b32 walking, b32 commit) {
             }
             return 0;
         }
-        DWORD toyTimeMs = g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
+        DWORD toyTimeMs = g_ButeMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
         m_toyTiming.Start(toyTimeMs);
         m_toyTime = 100;
         ShowToyTimeSprite();
@@ -1591,7 +1591,7 @@ i32 CGrunt::SetUsingToy(b32 walking, b32 commit) {
         SetAni(m_poseWalk, false);
         SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
 
-        DWORD toyTimeMs = g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
+        DWORD toyTimeMs = g_ButeMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
         m_idleDelayTiming.Start(toyTimeMs >> 1);
         return 0;
     }
@@ -1740,7 +1740,7 @@ i32 CGrunt::SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
     if (IsNotAnimationAct("A") && chooseIdleVariant == false) {
         SetAni(AT(m_poseIdle, GRUNT_IDLE1), false);
         m_idleWindowTiming.Start(15000);
-        i32 idleDelay = static_cast<i32>(g_buteMgr.GetDword("Grunt", "IdleDelay", 30000));
+        i32 idleDelay = static_cast<i32>(g_ButeMgr.GetDword("Grunt", "IdleDelay", 30000));
         m_idleDelayTiming.Start(30000 + GetRandom(0, idleDelay));
         animationChanged = true;
     } else if (AT(m_poseIdle, GRUNT_IDLE2) != NULL) {
@@ -1775,7 +1775,7 @@ i32 CGrunt::SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
             if (m_wwdObject->GetAnimationCursor().GetAnimation() != AT(m_poseIdle, GRUNT_IDLE1)) {
                 SetAni(AT(m_poseIdle, GRUNT_IDLE1), false);
                 animationChanged = true;
-                i32 idleDelay = static_cast<i32>(g_buteMgr.GetDword("Grunt", "IdleDelay", 30000));
+                i32 idleDelay = static_cast<i32>(g_ButeMgr.GetDword("Grunt", "IdleDelay", 30000));
                 m_idleDelayTiming.Start(GetRandom(20000, idleDelay));
             }
         }
@@ -2231,7 +2231,7 @@ i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
     if (GetActivePickupType() == PICKUP_BOMB) {
         SET_ANIMATION_ACT("M");
         m_object->StopFlashing();
-        m_timePerTile = g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100);
+        m_timePerTile = g_ButeMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100);
         m_busy = true;
         m_bombRunStarting = true;
         StopGrunt(true, true);
@@ -2287,7 +2287,7 @@ i32 CGrunt::UsingItem() {
         if (cue == ANIM_EVENT_TOOL_APPLIES) {
             m_busy = true;
             u32 downtime =
-                g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "ItemDowntime");
+                g_ButeMgr.GetDword(static_cast<const char*>(m_animSetName), "ItemDowntime");
             if (m_powerupType == GRUNT_ROIDZ) {
                 downtime = 0;
             }
@@ -2299,7 +2299,7 @@ i32 CGrunt::UsingItem() {
             }
             if (m_activePickupType == PICKUP_WAND) {
                 CastRandomSpell(m_activeSpell);
-                i32 health = m_health - g_buteMgr.GetInt("WANDGRUNT", "HealthLoss", 25);
+                i32 health = m_health - g_ButeMgr.GetInt("WANDGRUNT", "HealthLoss", 25);
                 m_health = Max(0, health);
                 if (m_health <= 0) {
                     m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
@@ -2914,7 +2914,7 @@ i32 CGrunt::SetEnter(i32 mode) {
                 m_gruntMgr->SelectGrunt(m_playerIndex, m_unitIndex, false, false);                 \
             }                                                                                      \
             m_spawnProtectionActive = true;                                                        \
-            m_entranceTiming.Start(g_buteMgr.GetDword("Grunt", "EntranceSafeTime", 5000));         \
+            m_entranceTiming.Start(g_ButeMgr.GetDword("Grunt", "EntranceSafeTime", 5000));         \
             m_flashTiming.Stop();                                                                  \
         } else if (m_gruntMgr->IsGruntSelected(m_playerIndex, m_unitIndex)) {                      \
             Select();                                                                              \
@@ -3021,7 +3021,7 @@ i32 CGrunt::StartBombGruntRun() {
     m_toolTargetTile.x = tileX;
     m_toolTargetTile.y = tileY;
     SET_ANIMATION_ACT("M");
-    m_timePerTile = g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100);
+    m_timePerTile = g_ButeMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100);
     m_bombRunStarting = true;
     PlayGruntVoiceInView(GRUNT_VOICE_ITEM);
     SetAni(AT(m_poseItem, GRUNT_ITEM1), false);
@@ -3225,7 +3225,7 @@ i32 CGrunt::Freeze() {
             return 0;
         }
         SwitchAnimationByName("GRUNTZ_DEATHZ_SPARKLE", false);
-        m_idleDelayTiming.Start(g_buteMgr.GetDword("Spellz", "FreezeDelay", 10000));
+        m_idleDelayTiming.Start(g_ButeMgr.GetDword("Spellz", "FreezeDelay", 10000));
         m_freezeDelayDone = false;
     }
     if (m_freezeDelayDone == false && m_idleDelayTiming.Expired()) {
@@ -3251,7 +3251,7 @@ i32 CGrunt::MovingDeath() {
 
 RVA(0x0006a060, 0x520)
 b32 CGrunt::SetMovingDeath() {
-    m_moveSpeed = 16.0 / static_cast<double>(g_buteMgr.GetDword("Grunt", "MovingDeathTime", 1000));
+    m_moveSpeed = 16.0 / static_cast<double>(g_ButeMgr.GetDword("Grunt", "MovingDeathTime", 1000));
 
     CGruntzMgr* game = g_gameReg;
     CState* state = game->GetCurrentState();

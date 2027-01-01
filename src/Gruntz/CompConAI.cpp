@@ -143,15 +143,15 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
     m_tileTriggers = m_play->GetTileTriggers();
     m_active = true;
 
-    m_gruntCreationTime = g_buteMgr.GetDword("Battlez", "GruntCreationTime", 10000);
-    m_resourceCreationTime = g_buteMgr.GetDword("Battlez", "ResourceCreationTime", 10000);
-    m_gauntletzChance = g_buteMgr.GetDword("Battlez", "GauntletzChance", 50);
-    m_shovelzChance = g_buteMgr.GetDword("Battlez", "ShovelzChance", 50);
-    m_spyzChance = g_buteMgr.GetDword("Battlez", "SpyzChance", 50);
-    m_brickzChance = g_buteMgr.GetDword("Battlez", "BrickzChance", 50);
-    m_gooberzChance = g_buteMgr.GetDword("Battlez", "GooberzChance", 50);
-    m_gruntRatio = g_buteMgr.GetDword("Battlez", "GruntRatio", 25);
-    m_defenderChance = g_buteMgr.GetDword("Battlez", "DefenderChance", 50);
+    m_gruntCreationTime = g_ButeMgr.GetDword("Battlez", "GruntCreationTime", 10000);
+    m_resourceCreationTime = g_ButeMgr.GetDword("Battlez", "ResourceCreationTime", 10000);
+    m_gauntletzChance = g_ButeMgr.GetDword("Battlez", "GauntletzChance", 50);
+    m_shovelzChance = g_ButeMgr.GetDword("Battlez", "ShovelzChance", 50);
+    m_spyzChance = g_ButeMgr.GetDword("Battlez", "SpyzChance", 50);
+    m_brickzChance = g_ButeMgr.GetDword("Battlez", "BrickzChance", 50);
+    m_gooberzChance = g_ButeMgr.GetDword("Battlez", "GooberzChance", 50);
+    m_gruntRatio = g_ButeMgr.GetDword("Battlez", "GruntRatio", 25);
+    m_defenderChance = g_ButeMgr.GetDword("Battlez", "DefenderChance", 50);
 
     for (CDynamic* cur = mgr->World()->GetDynamicMgr()->GetFirstObject(); cur != NULL;
          cur = mgr->World()->GetDynamicMgr()->GetNextObject()) {
@@ -188,19 +188,19 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
 
     switch (difficulty) {
         case BZDIFF_EASY: {
-            g_buteMgr.GetInt("Battlez", "EasyDifficulty", 100);
+            g_ButeMgr.GetInt("Battlez", "EasyDifficulty", 100);
             g_battlezWandUseChanceDenominator = 20;
             break;
         }
         case BZDIFF_NORMAL: {
-            i32 r = g_buteMgr.GetInt("Battlez", "NormalDifficulty", 50);
+            i32 r = g_ButeMgr.GetInt("Battlez", "NormalDifficulty", 50);
             g_battlezWandUseChanceDenominator = 10;
             m_gruntCreationTime = static_cast<u32>(r * (m_gruntCreationTime * 0.01f));
             m_resourceCreationTime = static_cast<u32>(r * (m_resourceCreationTime * 0.01f));
             break;
         }
         case BZDIFF_HARD: {
-            i32 r = g_buteMgr.GetInt("Battlez", "HardDifficulty", 25);
+            i32 r = g_ButeMgr.GetInt("Battlez", "HardDifficulty", 25);
             g_battlezWandUseChanceDenominator = 5;
             m_gruntCreationTime = static_cast<u32>(r * (m_gruntCreationTime * 0.01f));
             m_resourceCreationTime = static_cast<u32>(r * (m_resourceCreationTime * 0.01f));
@@ -224,45 +224,45 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
     m_assignedTargetMaxDistance = m_mapMgr->GetWidth() >> 2;
     m_roundRobinTick = 0;
 
-    m_toolzPct = g_buteMgr.GetInt("Battlez", "ToolzPercent");
-    m_toyzPct = m_toolzPct + g_buteMgr.GetInt("Battlez", "ToyzPercent");
-    m_brickzPct = m_toyzPct + g_buteMgr.GetInt("Battlez", "BrickzPercent");
-    m_redBrickPct = g_buteMgr.GetInt("Battlez", "RedBrick");
-    m_blueBrickPct = m_redBrickPct + g_buteMgr.GetInt("Battlez", "BlueBrick");
-    m_goldBrickPct = m_blueBrickPct + g_buteMgr.GetInt("Battlez", "GoldBrick");
-    m_blackBrickPct = m_goldBrickPct + g_buteMgr.GetInt("Battlez", "BlackBrick");
-    m_babyWalkerzPct = g_buteMgr.GetInt("Battlez", "BabyWalkerz");
-    m_beachBallzPct = m_babyWalkerzPct + g_buteMgr.GetInt("Battlez", "BeachBallz");
-    m_bigWheelzPct = m_beachBallzPct + g_buteMgr.GetInt("Battlez", "BigWheelz");
-    m_goKartzPct = m_bigWheelzPct + g_buteMgr.GetInt("Battlez", "GoKartz");
-    m_jackInTheBoxzPct = m_goKartzPct + g_buteMgr.GetInt("Battlez", "JackInTheBoxz");
-    m_jumpRopezPct = m_jackInTheBoxzPct + g_buteMgr.GetInt("Battlez", "JumpRopez");
-    m_pogoStickzPct = m_jumpRopezPct + g_buteMgr.GetInt("Battlez", "PogoStickz");
-    m_scrollzPct = m_pogoStickzPct + g_buteMgr.GetInt("Battlez", "Scrollz");
-    m_squeakToyzPct = m_scrollzPct + g_buteMgr.GetInt("Battlez", "SqueakToyz");
-    m_yoyozPct = m_squeakToyzPct + g_buteMgr.GetInt("Battlez", "Yoyoz");
+    m_toolzPct = g_ButeMgr.GetInt("Battlez", "ToolzPercent");
+    m_toyzPct = m_toolzPct + g_ButeMgr.GetInt("Battlez", "ToyzPercent");
+    m_brickzPct = m_toyzPct + g_ButeMgr.GetInt("Battlez", "BrickzPercent");
+    m_redBrickPct = g_ButeMgr.GetInt("Battlez", "RedBrick");
+    m_blueBrickPct = m_redBrickPct + g_ButeMgr.GetInt("Battlez", "BlueBrick");
+    m_goldBrickPct = m_blueBrickPct + g_ButeMgr.GetInt("Battlez", "GoldBrick");
+    m_blackBrickPct = m_goldBrickPct + g_ButeMgr.GetInt("Battlez", "BlackBrick");
+    m_babyWalkerzPct = g_ButeMgr.GetInt("Battlez", "BabyWalkerz");
+    m_beachBallzPct = m_babyWalkerzPct + g_ButeMgr.GetInt("Battlez", "BeachBallz");
+    m_bigWheelzPct = m_beachBallzPct + g_ButeMgr.GetInt("Battlez", "BigWheelz");
+    m_goKartzPct = m_bigWheelzPct + g_ButeMgr.GetInt("Battlez", "GoKartz");
+    m_jackInTheBoxzPct = m_goKartzPct + g_ButeMgr.GetInt("Battlez", "JackInTheBoxz");
+    m_jumpRopezPct = m_jackInTheBoxzPct + g_ButeMgr.GetInt("Battlez", "JumpRopez");
+    m_pogoStickzPct = m_jumpRopezPct + g_ButeMgr.GetInt("Battlez", "PogoStickz");
+    m_scrollzPct = m_pogoStickzPct + g_ButeMgr.GetInt("Battlez", "Scrollz");
+    m_squeakToyzPct = m_scrollzPct + g_ButeMgr.GetInt("Battlez", "SqueakToyz");
+    m_yoyozPct = m_squeakToyzPct + g_ButeMgr.GetInt("Battlez", "Yoyoz");
 
-    m_bombzPct = g_buteMgr.GetInt("Battlez", "Bombz");
-    m_boomerangzPct = m_bombzPct + g_buteMgr.GetInt("Battlez", "Boomerangz");
-    m_toolBrickzPct = m_boomerangzPct + g_buteMgr.GetInt("Battlez", "Brickz");
-    m_clubzPct = m_toolBrickzPct + g_buteMgr.GetInt("Battlez", "Clubz");
-    m_gauntletzPct = m_clubzPct + g_buteMgr.GetInt("Battlez", "Gauntletz");
-    m_glovezPct = m_gauntletzPct + g_buteMgr.GetInt("Battlez", "Glovez");
-    m_gooberzPct = m_glovezPct + g_buteMgr.GetInt("Battlez", "Gooberz");
-    m_gravityBootzPct = m_gooberzPct + g_buteMgr.GetInt("Battlez", "GravityBootz");
-    m_gunHatzPct = m_gravityBootzPct + g_buteMgr.GetInt("Battlez", "GunHatz");
-    m_nerfGunzPct = m_gunHatzPct + g_buteMgr.GetInt("Battlez", "NerfGunz");
-    m_rockzPct = m_nerfGunzPct + g_buteMgr.GetInt("Battlez", "Rockz");
-    m_shieldzPct = m_rockzPct + g_buteMgr.GetInt("Battlez", "Shieldz");
-    m_shovelzPct = m_shieldzPct + g_buteMgr.GetInt("Battlez", "Shovelz");
-    m_springzPct = m_shovelzPct + g_buteMgr.GetInt("Battlez", "Springz");
-    m_spyzPct = m_springzPct + g_buteMgr.GetInt("Battlez", "Spyz");
-    m_swordzPct = m_spyzPct + g_buteMgr.GetInt("Battlez", "Swordz");
-    m_timeBombzPct = m_swordzPct + g_buteMgr.GetInt("Battlez", "TimeBombz");
-    m_toobzPct = m_timeBombzPct + g_buteMgr.GetInt("Battlez", "Toobz");
-    m_wandzPct = m_toobzPct + g_buteMgr.GetInt("Battlez", "Wandz");
-    m_welderzPct = m_wandzPct + g_buteMgr.GetInt("Battlez", "Welderz");
-    m_wingzPct = m_welderzPct + g_buteMgr.GetInt("Battlez", "Wingz");
+    m_bombzPct = g_ButeMgr.GetInt("Battlez", "Bombz");
+    m_boomerangzPct = m_bombzPct + g_ButeMgr.GetInt("Battlez", "Boomerangz");
+    m_toolBrickzPct = m_boomerangzPct + g_ButeMgr.GetInt("Battlez", "Brickz");
+    m_clubzPct = m_toolBrickzPct + g_ButeMgr.GetInt("Battlez", "Clubz");
+    m_gauntletzPct = m_clubzPct + g_ButeMgr.GetInt("Battlez", "Gauntletz");
+    m_glovezPct = m_gauntletzPct + g_ButeMgr.GetInt("Battlez", "Glovez");
+    m_gooberzPct = m_glovezPct + g_ButeMgr.GetInt("Battlez", "Gooberz");
+    m_gravityBootzPct = m_gooberzPct + g_ButeMgr.GetInt("Battlez", "GravityBootz");
+    m_gunHatzPct = m_gravityBootzPct + g_ButeMgr.GetInt("Battlez", "GunHatz");
+    m_nerfGunzPct = m_gunHatzPct + g_ButeMgr.GetInt("Battlez", "NerfGunz");
+    m_rockzPct = m_nerfGunzPct + g_ButeMgr.GetInt("Battlez", "Rockz");
+    m_shieldzPct = m_rockzPct + g_ButeMgr.GetInt("Battlez", "Shieldz");
+    m_shovelzPct = m_shieldzPct + g_ButeMgr.GetInt("Battlez", "Shovelz");
+    m_springzPct = m_shovelzPct + g_ButeMgr.GetInt("Battlez", "Springz");
+    m_spyzPct = m_springzPct + g_ButeMgr.GetInt("Battlez", "Spyz");
+    m_swordzPct = m_spyzPct + g_ButeMgr.GetInt("Battlez", "Swordz");
+    m_timeBombzPct = m_swordzPct + g_ButeMgr.GetInt("Battlez", "TimeBombz");
+    m_toobzPct = m_timeBombzPct + g_ButeMgr.GetInt("Battlez", "Toobz");
+    m_wandzPct = m_toobzPct + g_ButeMgr.GetInt("Battlez", "Wandz");
+    m_welderzPct = m_wandzPct + g_ButeMgr.GetInt("Battlez", "Welderz");
+    m_wingzPct = m_welderzPct + g_ButeMgr.GetInt("Battlez", "Wingz");
 
     m_blockedVoiceTiming.Clear();
     return true;
@@ -824,7 +824,7 @@ b32 CCompConAI::UpdateAllGruntz() {
         }
         if (unit->GetEquippedToolType() == PICKUP_WAND && unit->GetHealth() > 26
             && rand() % g_battlezWandUseChanceDenominator == 0) {
-            i32 radius = g_buteMgr.GetInt("Spellz", "SpellRadius", 8);
+            i32 radius = g_ButeMgr.GetInt("Spellz", "SpellRadius", 8);
             Coord lowerRight;
             unit->GetPos(&lowerRight);
             Coord upperLeft = lowerRight;

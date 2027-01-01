@@ -611,7 +611,7 @@ b32 CGrunt::OnStruck(
     double distanceY = static_cast<double>(m_tilePx.m_y) - m_object->m_screenY;
     double distance = sqrt(distanceX * distanceX + distanceY * distanceY);
     m_moveSpeed =
-        distance / static_cast<double>(g_buteMgr.GetDword("Grunt", "KnockBackTimePerTile", 200));
+        distance / static_cast<double>(g_ButeMgr.GetDword("Grunt", "KnockBackTimePerTile", 200));
     m_movePosX = static_cast<double>(m_object->m_screenX);
     m_movePosY = static_cast<double>(m_object->m_screenY);
 

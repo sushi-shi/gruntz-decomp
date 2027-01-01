@@ -47,15 +47,15 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     CMapMgr::Init(width, height, NULL);
     m_unusedSaved = 0;
 
-    i32 weight = g_buteMgr.GetInt("Brickz", "Brown");
+    i32 weight = g_ButeMgr.GetInt("Brickz", "Brown");
     i32 brownThreshold = weight;
-    weight += g_buteMgr.GetInt("Brickz", "Red");
+    weight += g_ButeMgr.GetInt("Brickz", "Red");
     i32 redThreshold = weight;
-    weight += g_buteMgr.GetInt("Brickz", "Blue");
+    weight += g_ButeMgr.GetInt("Brickz", "Blue");
     i32 blueThreshold = weight;
-    weight += g_buteMgr.GetInt("Brickz", "Gold");
+    weight += g_ButeMgr.GetInt("Brickz", "Gold");
     i32 goldThreshold = weight;
-    i32 totalWeight = weight + g_buteMgr.GetInt("Brickz", "Black");
+    i32 totalWeight = weight + g_ButeMgr.GetInt("Brickz", "Black");
 
     BrickzCell* cell = m_cellPool;
     for (u32 tileY = 0; tileY < m_height; tileY++) {

@@ -246,7 +246,7 @@ void CGrunt::SetAttributes() {
     m_reserved418 = 0;
 
     m_timePerTile =
-        g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "TimePerTile", 1000);
+        g_ButeMgr.GetDword(static_cast<const char*>(m_animSetName), "TimePerTile", 1000);
 
     if (m_powerupType == GRUNT_SUPERSPEED) {
         m_timePerTile >>= 1;
@@ -1865,17 +1865,17 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             break;
         }
         case PICKUP_HEALTH1: {
-            i32 h = g_buteMgr.GetInt("Powerupz", "Health1", 25) + m_health;
+            i32 h = g_ButeMgr.GetInt("Powerupz", "Health1", 25) + m_health;
             m_health = min(h, HEALTH_FULL);
             return true;
         }
         case PICKUP_HEALTH2: {
-            i32 h = g_buteMgr.GetInt("Powerupz", "Health2", 25) + m_health;
+            i32 h = g_ButeMgr.GetInt("Powerupz", "Health2", 25) + m_health;
             m_health = min(h, HEALTH_FULL);
             return true;
         }
         case PICKUP_HEALTH3: {
-            i32 h = g_buteMgr.GetInt("Powerupz", "Health3", 25) + m_health;
+            i32 h = g_ButeMgr.GetInt("Powerupz", "Health3", 25) + m_health;
             m_health = min(h, HEALTH_FULL);
             return true;
         }
@@ -1889,7 +1889,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             BlockQuestzExitArea(this);
             m_passableMask = 0;
             m_powerupType = GRUNT_CONVERSION;
-            m_powerupTiming.Start(g_buteMgr.GetDword("Powerupz", "ConversionTime", 500));
+            m_powerupTiming.Start(g_ButeMgr.GetDword("Powerupz", "ConversionTime", 500));
             StopLoopingPowerupSound();
             StartLoopingPowerupSound("GAME_CONVERSIONLOOP");
             break;
@@ -1905,7 +1905,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_passableMask = 0;
             m_powerupType = GRUNT_DEATHTOUCH;
             if (m_powerupDuration == 0) {
-                m_powerupDuration = g_buteMgr.GetDword("Powerupz", "DeathTouchTime", 20000);
+                m_powerupDuration = g_ButeMgr.GetDword("Powerupz", "DeathTouchTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
@@ -1915,11 +1915,11 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         }
         case PICKUP_GHOST: {
             m_powerupType = GRUNT_GHOST;
-            i32 t = g_buteMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 224);
+            i32 t = g_ButeMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 224);
             CSprite* object = m_object;
             SET_DRAW_FILL_FRACTION(object, SHADE_PAL_ALPHA_16, t);
             if (m_powerupDuration == 0) {
-                m_powerupDuration = g_buteMgr.GetDword("Powerupz", "GhostTime", 20000);
+                m_powerupDuration = g_ButeMgr.GetDword("Powerupz", "GhostTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
@@ -1930,7 +1930,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_INVULNERABILITY: {
             m_powerupType = GRUNT_INVULNERABLE;
             if (m_powerupDuration == 0) {
-                m_powerupDuration = g_buteMgr.GetDword("Powerupz", "InvulnerabilityTime", 20000);
+                m_powerupDuration = g_ButeMgr.GetDword("Powerupz", "InvulnerabilityTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
@@ -1942,7 +1942,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_powerupType = GRUNT_REACTIVEARMOR;
             CreatePowerupSprite(3);
             if (m_powerupDuration == 0) {
-                m_powerupDuration = g_buteMgr.GetDword("Powerupz", "ReactiveArmorTime", 20000);
+                m_powerupDuration = g_ButeMgr.GetDword("Powerupz", "ReactiveArmorTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
@@ -1954,7 +1954,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_powerupType = GRUNT_ROIDZ;
             CreatePowerupSprite(1);
             if (m_powerupDuration == 0) {
-                m_powerupDuration = g_buteMgr.GetDword("Powerupz", "RoidzTime", 20000);
+                m_powerupDuration = g_ButeMgr.GetDword("Powerupz", "RoidzTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
@@ -1966,7 +1966,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_powerupType = GRUNT_SUPERSPEED;
             CreatePowerupSprite(2);
             if (m_powerupDuration == 0) {
-                m_powerupDuration = g_buteMgr.GetDword("Powerupz", "SuperSpeedTime", 20000);
+                m_powerupDuration = g_ButeMgr.GetDword("Powerupz", "SuperSpeedTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
             m_shimmerTiming.Stop();
@@ -2032,8 +2032,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_STOPWATCH: {
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
             if (play->m_levelTimer != NULL) {
-                i32 mins = g_buteMgr.GetInt("Powerupz", "StopwatchMinutes", 1);
-                i32 secs = g_buteMgr.GetInt("Powerupz", "StopwatchSeconds", 0);
+                i32 mins = g_ButeMgr.GetInt("Powerupz", "StopwatchMinutes", 1);
+                i32 secs = g_ButeMgr.GetInt("Powerupz", "StopwatchSeconds", 0);
                 if (g_gameReg->IsEasyMode()) {
                     secs += secs;
                     mins += mins;
@@ -2506,7 +2506,7 @@ b32 CGrunt::SetRandomDestination() {
                 default:
                     break;
             }
-            u32 toyTiles = g_buteMgr.GetDword(static_cast<LPCTSTR>(toyName), "ToyTiles", 1);
+            u32 toyTiles = g_ButeMgr.GetDword(static_cast<LPCTSTR>(toyName), "ToyTiles", 1);
             if (m_toyTileIndex < toyTiles) {
                 switch (m_facing.m_direction) {
                     case DIR_NORTH:
@@ -2799,9 +2799,9 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
             );
             if (spawned != NULL) {
                 if (useSecretColor != false) {
-                    spawned->SetSmarts(g_buteMgr.GetInt("Wormhole", "SecretColor", 1));
+                    spawned->SetSmarts(g_ButeMgr.GetInt("Wormhole", "SecretColor", 1));
                 } else {
-                    spawned->SetSmarts(g_buteMgr.GetInt("Wormhole", "EntranceColor", 3));
+                    spawned->SetSmarts(g_ButeMgr.GetInt("Wormhole", "EntranceColor", 3));
                 }
             }
         }
@@ -3216,7 +3216,7 @@ b32 CGrunt::Load(CArchiver* ar) {
 
     if (m_powerupType == GRUNT_GHOST) {
         CSprite* ghost = m_object;
-        i32 alpha = g_buteMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 224);
+        i32 alpha = g_ButeMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 224);
         SET_DRAW_FILL_FRACTION(ghost, SHADE_PAL_ALPHA_16, alpha);
     }
     return true;
@@ -3343,7 +3343,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             return m_gruntMgr->AffectGruntzInRadius(
                 m_tilePx.m_x,
                 m_tilePx.m_y,
-                g_buteMgr.GetInt("Spellz", "FreezeRadius", 8),
+                g_ButeMgr.GetInt("Spellz", "FreezeRadius", 8),
                 GRUNT_AREA_EFFECT_FREEZE,
                 -1
             );
@@ -3362,7 +3362,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             return m_gruntMgr->AffectGruntzInRadius(
                 m_tilePx.m_x,
                 m_tilePx.m_y,
-                g_buteMgr.GetInt("Spellz", "HealthRadius", 8),
+                g_ButeMgr.GetInt("Spellz", "HealthRadius", 8),
                 GRUNT_AREA_EFFECT_HEAL,
                 -1
             );
@@ -3381,7 +3381,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             return m_gruntMgr->RessurectGruntzInRadius(
                 m_tilePx.m_x,
                 m_tilePx.m_y,
-                g_buteMgr.GetInt("Spellz", "RessurectionRadius", 8)
+                g_ButeMgr.GetInt("Spellz", "RessurectionRadius", 8)
             );
         }
         case SPELL_RANDOM_TOYZ: {
@@ -3398,7 +3398,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             return m_gruntMgr->AffectGruntzInRadius(
                 m_tilePx.m_x,
                 m_tilePx.m_y,
-                g_buteMgr.GetInt("Spellz", "ToyzRadius", 8),
+                g_ButeMgr.GetInt("Spellz", "ToyzRadius", 8),
                 GRUNT_AREA_EFFECT_GIVE_TOY,
                 -1
             );
@@ -3417,7 +3417,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             return m_gruntMgr->AffectGruntzInRadius(
                 m_tilePx.m_x,
                 m_tilePx.m_y,
-                g_buteMgr.GetInt("Spellz", "TeleportRadius", 8),
+                g_ButeMgr.GetInt("Spellz", "TeleportRadius", 8),
                 GRUNT_AREA_EFFECT_TELEPORT,
                 -1
             );
@@ -3445,11 +3445,11 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             northBall->SetImageSetByName("LEVEL_ROLLINGBALL_NORTH");
             CLogic* northBallLogic = northBall->GetLogicRecord();
             northBallLogic->SetSpeed(
-                static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
+                static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
             );
             northBall->SetSmarts(0);
             northBall->SetPoints(
-                static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzTime", 1000))
+                static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
 
             CSprite* eastBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
@@ -3463,11 +3463,11 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             eastBall->SetImageSetByName("LEVEL_ROLLINGBALL_EAST");
             CLogic* eastBallLogic = eastBall->GetLogicRecord();
             eastBallLogic->SetSpeed(
-                static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
+                static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
             );
             eastBall->SetSmarts(0);
             eastBall->SetPoints(
-                static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzTime", 1000))
+                static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
 
             CSprite* southBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
@@ -3481,11 +3481,11 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             southBall->SetImageSetByName("LEVEL_ROLLINGBALL_SOUTH");
             CLogic* southBallLogic = southBall->GetLogicRecord();
             southBallLogic->SetSpeed(
-                static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
+                static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
             );
             southBall->SetSmarts(0);
             southBall->SetPoints(
-                static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzTime", 1000))
+                static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
 
             CSprite* westBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
@@ -3499,11 +3499,11 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             westBall->SetImageSetByName("LEVEL_ROLLINGBALL_WEST");
             CLogic* westBallLogic = westBall->GetLogicRecord();
             westBallLogic->SetSpeed(
-                static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
+                static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
             );
             westBall->SetSmarts(0);
             westBall->SetPoints(
-                static_cast<i32>(g_buteMgr.GetDword("Spellz", "RollingBallzTime", 1000))
+                static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
             return true;
         }

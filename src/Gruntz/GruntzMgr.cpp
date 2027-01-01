@@ -133,12 +133,12 @@
 #include <strstrea.h>
 #include <time.h>
 
-RVA_DYNINIT(0x00082970, 0xa, g_areaNames)
-RVA_DYNINIT(0x00082990, 0x79, g_areaNames)
-RVA_DYNINIT(0x00082a30, 0xe, g_areaNames)
-RVA_DYNINIT(0x00082a50, 0x14, g_areaNames)
+RVA_DYNINIT(0x00082970, 0xa, g_strAreaNames)
+RVA_DYNINIT(0x00082990, 0x79, g_strAreaNames)
+RVA_DYNINIT(0x00082a30, 0xe, g_strAreaNames)
+RVA_DYNINIT(0x00082a50, 0x14, g_strAreaNames)
 DATA(0x002454e8)
-CString g_areaNames[8] = {
+CString g_strAreaNames[8] = {
     "Rocky Roadz",
     "Gruntziclez",
     "Trouble in the Tropicz",
@@ -159,21 +159,21 @@ CWinApp theApp("Gruntz");
 DATA(0x00245270)
 GruntDeathType g_areaPitDeath;
 
-RVA_DYNINIT(0x00082b00, 0xa, g_buteMgr)
-RVA_DYNINIT(0x00082b20, 0xa, g_buteMgr)
-RVA_DYNINIT(0x00082b40, 0xe, g_buteMgr)
-RVA_DYNINIT(0x00082b60, 0xa, g_buteMgr)
+RVA_DYNINIT(0x00082b00, 0xa, g_ButeMgr)
+RVA_DYNINIT(0x00082b20, 0xa, g_ButeMgr)
+RVA_DYNINIT(0x00082b40, 0xe, g_ButeMgr)
+RVA_DYNINIT(0x00082b60, 0xa, g_ButeMgr)
 DATA(0x002453d8)
-CButeMgr g_buteMgr;
+CButeMgr g_ButeMgr;
 
 DATA(0x002452a4)
-i32 g_screenShakeAmplitudeX;
+i32 g_nScreenShakeXMax;
 DATA(0x002452cc)
-i32 g_screenShakeAmplitudeY;
+i32 g_nScreenShakeYMax;
 DATA(0x00245508)
-i32 g_screenShakeMinDelayMs;
+i32 g_nScreenShakeDelayMin;
 DATA(0x0024550c)
-i32 g_screenShakeMaxDelayMs;
+i32 g_nScreenShakeDelayMax;
 
 DATA(0x00245510)
 FILE* g_logFile;
@@ -250,7 +250,7 @@ DATA(0x00245550)
 i32 g_cfgWord;
 
 DATA(0x002452d8)
-char g_msgScratch[256];
+char g_szMsg[256];
 
 DATA(0x002451a4)
 i32 g_nGRow;
@@ -267,13 +267,7 @@ i32 g_nGColor;
 DATA(0x00245538)
 i32 g_nGCol;
 DATA(0x00245558)
-i32 g_debugGruntMoveLeft;
-DATA(0x0024555c)
-i32 g_debugGruntMoveTop;
-DATA(0x00245560)
-i32 g_debugGruntMoveRight;
-DATA(0x00245564)
-i32 g_debugGruntMoveBottom;
+RECT g_rcGMove;
 DATA(0x00245568)
 i32 g_nGAIType;
 
@@ -497,10 +491,10 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     g_nGRow = 0;
     g_nGColor = 1;
     g_nGRadius = 0;
-    g_debugGruntMoveLeft = 0;
-    g_debugGruntMoveRight = 0;
-    g_debugGruntMoveTop = 0;
-    g_debugGruntMoveBottom = 0;
+    g_rcGMove.left = 0;
+    g_rcGMove.right = 0;
+    g_rcGMove.top = 0;
+    g_rcGMove.bottom = 0;
 
     b32 musicEnabled = m_settings->Get("Music", IsMusicEnabled());
     b32 soundEnabled = m_settings->Get("Sound", IsSoundEnabled());
@@ -787,8 +781,8 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         if (0) {
             AfxTrace("%s\n", static_cast<LPCTSTR>(CString("parsing ") + "GAME_ATTRIBUTEZ"));
         }
-        g_buteMgr.Init(&::DisplayMessage);
-        if (!g_buteMgr.Parse(stream, "1212C")) {
+        g_ButeMgr.Init(&::DisplayMessage);
+        if (!g_ButeMgr.Parse(stream, "1212C")) {
             ReportError(IDX(IDS_INITIALIZE_GAME), 1048);
             return false;
         }
@@ -807,7 +801,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         return false;
     }
     g_rezSync =
-        static_cast<i32>(g_buteMgr.GetDword("General", "RezSync", static_cast<u32>(g_rezSync)));
+        static_cast<i32>(g_ButeMgr.GetDword("General", "RezSync", static_cast<u32>(g_rezSync)));
     m_voiceMgr = new CVoiceMgr;
     if (!GetVoiceMgr()->Init(this)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1119);
@@ -3121,11 +3115,11 @@ b32 CGruntzMgr::AddChatText(const char* msg) {
 RVA(0x0008f9f0, 0x3e)
 b32 CGruntzMgr::AddChatStateText(char* itemName, b32 on) {
     if (on) {
-        sprintf(g_msgScratch, "%s is ON", itemName);
+        sprintf(g_szMsg, "%s is ON", itemName);
     } else {
-        sprintf(g_msgScratch, "%s is OFF", itemName);
+        sprintf(g_szMsg, "%s is OFF", itemName);
     }
-    return AddChatText(g_msgScratch);
+    return AddChatText(g_szMsg);
 }
 
 RVA(0x0008fa40, 0x16)
@@ -4351,10 +4345,10 @@ BOOL CALLBACK Debug_GruntTypeDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
             SetDlgItemInt(hDlg, IDC_GRUNTTYPE_ROW, g_nGRow, false);
             SetDlgItemInt(hDlg, IDC_GRUNTTYPE_COLOR, g_nGColor, false);
             SetDlgItemInt(hDlg, IDC_GRUNTTYPE_RADIUS, g_nGRadius, false);
-            SetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_LEFT, g_debugGruntMoveLeft, false);
-            SetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_RIGHT, g_debugGruntMoveRight, false);
-            SetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_TOP, g_debugGruntMoveTop, false);
-            SetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_BOTTOM, g_debugGruntMoveBottom, false);
+            SetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_LEFT, g_rcGMove.left, false);
+            SetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_RIGHT, g_rcGMove.right, false);
+            SetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_TOP, g_rcGMove.top, false);
+            SetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_BOTTOM, g_rcGMove.bottom, false);
             return true;
         case WM_COMMAND:
             if (wParam == IDCANCEL) {
@@ -4370,11 +4364,10 @@ BOOL CALLBACK Debug_GruntTypeDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
                 g_nGRow = GetDlgItemInt(hDlg, IDC_GRUNTTYPE_ROW, NULL, false);
                 g_nGColor = GetDlgItemInt(hDlg, IDC_GRUNTTYPE_COLOR, NULL, false);
                 g_nGRadius = GetDlgItemInt(hDlg, IDC_GRUNTTYPE_RADIUS, NULL, false);
-                g_debugGruntMoveLeft = GetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_LEFT, NULL, false);
-                g_debugGruntMoveRight = GetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_RIGHT, NULL, false);
-                g_debugGruntMoveTop = GetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_TOP, NULL, false);
-                g_debugGruntMoveBottom =
-                    GetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_BOTTOM, NULL, false);
+                g_rcGMove.left = GetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_LEFT, NULL, false);
+                g_rcGMove.right = GetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_RIGHT, NULL, false);
+                g_rcGMove.top = GetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_TOP, NULL, false);
+                g_rcGMove.bottom = GetDlgItemInt(hDlg, IDC_GRUNTTYPE_MOVE_BOTTOM, NULL, false);
                 EndDialog(hDlg, true);
                 return true;
             }
@@ -4635,10 +4628,10 @@ b32 CGruntzMgr::Save(CArchiver* ar) {
     ar->Write(&g_explosionz, sizeof(g_explosionz));
     ar->Write(&m_isEasyMode, sizeof(m_isEasyMode));
     ar->Write(&g_monolithOverlayVisible, sizeof(g_monolithOverlayVisible));
-    ar->Write(&g_screenShakeAmplitudeX, sizeof(g_screenShakeAmplitudeX));
-    ar->Write(&g_screenShakeAmplitudeY, sizeof(g_screenShakeAmplitudeY));
-    ar->Write(&g_screenShakeMinDelayMs, sizeof(g_screenShakeMinDelayMs));
-    ar->Write(&g_screenShakeMaxDelayMs, sizeof(g_screenShakeMaxDelayMs));
+    ar->Write(&g_nScreenShakeXMax, sizeof(g_nScreenShakeXMax));
+    ar->Write(&g_nScreenShakeYMax, sizeof(g_nScreenShakeYMax));
+    ar->Write(&g_nScreenShakeDelayMin, sizeof(g_nScreenShakeDelayMin));
+    ar->Write(&g_nScreenShakeDelayMax, sizeof(g_nScreenShakeDelayMax));
     ar->Write(&g_warpX, sizeof(g_warpX));
     ar->Write(&g_warpY, sizeof(g_warpY));
     return true;
@@ -4682,10 +4675,10 @@ b32 CGruntzMgr::Load(CArchiver* ar) {
     ar->Read(&g_explosionz, sizeof(g_explosionz));
     ar->Read(&m_isEasyMode, sizeof(m_isEasyMode));
     ar->Read(&g_monolithOverlayVisible, sizeof(g_monolithOverlayVisible));
-    ar->Read(&g_screenShakeAmplitudeX, sizeof(g_screenShakeAmplitudeX));
-    ar->Read(&g_screenShakeAmplitudeY, sizeof(g_screenShakeAmplitudeY));
-    ar->Read(&g_screenShakeMinDelayMs, sizeof(g_screenShakeMinDelayMs));
-    ar->Read(&g_screenShakeMaxDelayMs, sizeof(g_screenShakeMaxDelayMs));
+    ar->Read(&g_nScreenShakeXMax, sizeof(g_nScreenShakeXMax));
+    ar->Read(&g_nScreenShakeYMax, sizeof(g_nScreenShakeYMax));
+    ar->Read(&g_nScreenShakeDelayMin, sizeof(g_nScreenShakeDelayMin));
+    ar->Read(&g_nScreenShakeDelayMax, sizeof(g_nScreenShakeDelayMax));
     ar->Read(&g_warpX, sizeof(g_warpX));
     ar->Read(&g_warpY, sizeof(g_warpY));
     return true;

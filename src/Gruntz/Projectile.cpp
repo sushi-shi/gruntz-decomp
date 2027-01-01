@@ -149,33 +149,33 @@ b32 CProjectile::Init(
     switch (weaponType) {
         case PICKUP_ROCK:
             key = "GRUNTZ_ROCKGRUNT_PROJECTILE";
-            m_timePerTile = g_buteMgr.GetDword("Projectile", "RockProjectileTimePerTile", 3000);
+            m_timePerTile = g_ButeMgr.GetDword("Projectile", "RockProjectileTimePerTile", 3000);
             m_isArcing = true;
             break;
         case PICKUP_GUNHAT:
             key = "GRUNTZ_GUNHATGRUNT_PROJECTILE";
-            m_timePerTile = g_buteMgr.GetDword("Projectile", "GunhatProjectileTimePerTile", 3000);
+            m_timePerTile = g_ButeMgr.GetDword("Projectile", "GunhatProjectileTimePerTile", 3000);
             m_isArcing = true;
             break;
         case PICKUP_BOOMERANG:
             key = "GRUNTZ_BOOMERANGGRUNT_PROJECTILE";
             m_timePerTile =
-                g_buteMgr.GetDword("Projectile", "BoomerangProjectileTimePerTile", 3000);
+                g_ButeMgr.GetDword("Projectile", "BoomerangProjectileTimePerTile", 3000);
             m_isArcing = false;
             break;
         case PICKUP_NERFGUN:
             key = "GRUNTZ_NERFGUNGRUNT_PROJECTILE";
-            m_timePerTile = g_buteMgr.GetDword("Projectile", "NerfGunProjectileTimePerTile", 3000);
+            m_timePerTile = g_ButeMgr.GetDword("Projectile", "NerfGunProjectileTimePerTile", 3000);
             m_isArcing = true;
             break;
         case PICKUP_WELDER:
             key = "GRUNTZ_WELDERGRUNT_PROJECTILE";
-            m_timePerTile = g_buteMgr.GetDword("Projectile", "WelderProjectileTimePerTile", 3000);
+            m_timePerTile = g_ButeMgr.GetDword("Projectile", "WelderProjectileTimePerTile", 3000);
             m_isArcing = true;
             break;
         case PICKUP_WINGZ: {
             key = "GRUNTZ_WINGZGRUNT_PROJECTILE";
-            m_timePerTile = g_buteMgr.GetDword("Projectile", "WingzProjectileTimePerTile", 3000);
+            m_timePerTile = g_ButeMgr.GetDword("Projectile", "WingzProjectileTimePerTile", 3000);
             StartSoundLoop("GRUNTZ_WINGZGRUNT_WINGZGRUNTLOOP");
             m_isArcing = false;
             i32 tileDx = abs((m_targetPxX >> TILE_SHIFT_PX) - GetTileX());
@@ -718,7 +718,7 @@ CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         m_fastPhase = true;
     } else {
         SwitchAnimationByName("GAME_TIMEBOMBSLOW", false);
-        m_phaseTimer.Start(g_buteMgr.GetDword("Projectile", "TimeBombSlowTime", 4000));
+        m_phaseTimer.Start(g_ButeMgr.GetDword("Projectile", "TimeBombSlowTime", 4000));
         m_fastPhase = false;
     }
     Coord tileCoord(m_object->m_screenX, m_object->m_screenY);
@@ -746,7 +746,7 @@ i32 CTimeBomb::Idle() {
     if (m_phaseTimer.Expired()) {
         if (m_fastPhase == false) {
             SwitchAnimationByName("GAME_TIMEBOMBFAST", false);
-            m_phaseTimer.Start(g_buteMgr.GetDword("Projectile", "TimeBombFastTime", 1000));
+            m_phaseTimer.Start(g_ButeMgr.GetDword("Projectile", "TimeBombFastTime", 1000));
             m_fastPhase = true;
         } else {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));

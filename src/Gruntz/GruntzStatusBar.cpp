@@ -108,46 +108,46 @@ b32 CGruntzStatusBar::Init(CWap* world) {
     m_pendingItemCount = 0;
     m_dialogActive = false;
     m_quitDialogActive = false;
-    m_categoryThresholds[0] = g_buteMgr.GetInt("Multiplayer", "ToolzPercent");
+    m_categoryThresholds[0] = g_ButeMgr.GetInt("Multiplayer", "ToolzPercent");
     m_categoryThresholds[1] =
-        m_categoryThresholds[0] + g_buteMgr.GetInt("Multiplayer", "ToyzPercent");
+        m_categoryThresholds[0] + g_ButeMgr.GetInt("Multiplayer", "ToyzPercent");
     m_categoryThresholds[2] =
-        m_categoryThresholds[1] + g_buteMgr.GetInt("Multiplayer", "BrickzPercent");
-    m_brickThresholds[0] = g_buteMgr.GetInt("Multiplayer", "RedBrick");
-    m_brickThresholds[1] = m_brickThresholds[0] + g_buteMgr.GetInt("Multiplayer", "BlueBrick");
-    m_brickThresholds[2] = m_brickThresholds[1] + g_buteMgr.GetInt("Multiplayer", "GoldBrick");
-    m_brickThresholds[3] = m_brickThresholds[2] + g_buteMgr.GetInt("Multiplayer", "BlackBrick");
-    m_toyThresholds[0] = g_buteMgr.GetInt("Multiplayer", "BabyWalkerz");
-    m_toyThresholds[1] = m_toyThresholds[0] + g_buteMgr.GetInt("Multiplayer", "BeachBallz");
-    m_toyThresholds[2] = m_toyThresholds[1] + g_buteMgr.GetInt("Multiplayer", "BigWheelz");
-    m_toyThresholds[3] = m_toyThresholds[2] + g_buteMgr.GetInt("Multiplayer", "GoKartz");
-    m_toyThresholds[4] = m_toyThresholds[3] + g_buteMgr.GetInt("Multiplayer", "JackInTheBoxz");
-    m_toyThresholds[5] = m_toyThresholds[4] + g_buteMgr.GetInt("Multiplayer", "JumpRopez");
-    m_toyThresholds[6] = m_toyThresholds[5] + g_buteMgr.GetInt("Multiplayer", "PogoStickz");
-    m_toyThresholds[7] = m_toyThresholds[6] + g_buteMgr.GetInt("Multiplayer", "Scrollz");
-    m_toyThresholds[8] = m_toyThresholds[7] + g_buteMgr.GetInt("Multiplayer", "SqueakToyz");
-    m_toyThresholds[9] = m_toyThresholds[8] + g_buteMgr.GetInt("Multiplayer", "Yoyoz");
-    m_toolThresholds[0] = g_buteMgr.GetInt("Multiplayer", "Bombz");
-    m_toolThresholds[1] = m_toolThresholds[0] + g_buteMgr.GetInt("Multiplayer", "Boomerangz");
-    m_toolThresholds[2] = m_toolThresholds[1] + g_buteMgr.GetInt("Multiplayer", "Brickz");
-    m_toolThresholds[3] = m_toolThresholds[2] + g_buteMgr.GetInt("Multiplayer", "Clubz");
-    m_toolThresholds[4] = m_toolThresholds[3] + g_buteMgr.GetInt("Multiplayer", "Gauntletz");
-    m_toolThresholds[5] = m_toolThresholds[4] + g_buteMgr.GetInt("Multiplayer", "Glovez");
-    m_toolThresholds[6] = m_toolThresholds[5] + g_buteMgr.GetInt("Multiplayer", "Gooberz");
-    m_toolThresholds[7] = m_toolThresholds[6] + g_buteMgr.GetInt("Multiplayer", "GravityBootz");
-    m_toolThresholds[8] = m_toolThresholds[7] + g_buteMgr.GetInt("Multiplayer", "GunHatz");
-    m_toolThresholds[9] = m_toolThresholds[8] + g_buteMgr.GetInt("Multiplayer", "NerfGunz");
-    m_toolThresholds[10] = m_toolThresholds[9] + g_buteMgr.GetInt("Multiplayer", "Rockz");
-    m_toolThresholds[11] = m_toolThresholds[10] + g_buteMgr.GetInt("Multiplayer", "Shieldz");
-    m_toolThresholds[12] = m_toolThresholds[11] + g_buteMgr.GetInt("Multiplayer", "Shovelz");
-    m_toolThresholds[13] = m_toolThresholds[12] + g_buteMgr.GetInt("Multiplayer", "Springz");
-    m_toolThresholds[14] = m_toolThresholds[13] + g_buteMgr.GetInt("Multiplayer", "Spyz");
-    m_toolThresholds[15] = m_toolThresholds[14] + g_buteMgr.GetInt("Multiplayer", "Swordz");
-    m_toolThresholds[16] = m_toolThresholds[15] + g_buteMgr.GetInt("Multiplayer", "TimeBombz");
-    m_toolThresholds[17] = m_toolThresholds[16] + g_buteMgr.GetInt("Multiplayer", "Toobz");
-    m_toolThresholds[18] = m_toolThresholds[17] + g_buteMgr.GetInt("Multiplayer", "Wandz");
-    m_toolThresholds[19] = m_toolThresholds[18] + g_buteMgr.GetInt("Multiplayer", "Welderz");
-    m_toolThresholds[20] = m_toolThresholds[19] + g_buteMgr.GetInt("Multiplayer", "Wingz");
+        m_categoryThresholds[1] + g_ButeMgr.GetInt("Multiplayer", "BrickzPercent");
+    m_brickThresholds[0] = g_ButeMgr.GetInt("Multiplayer", "RedBrick");
+    m_brickThresholds[1] = m_brickThresholds[0] + g_ButeMgr.GetInt("Multiplayer", "BlueBrick");
+    m_brickThresholds[2] = m_brickThresholds[1] + g_ButeMgr.GetInt("Multiplayer", "GoldBrick");
+    m_brickThresholds[3] = m_brickThresholds[2] + g_ButeMgr.GetInt("Multiplayer", "BlackBrick");
+    m_toyThresholds[0] = g_ButeMgr.GetInt("Multiplayer", "BabyWalkerz");
+    m_toyThresholds[1] = m_toyThresholds[0] + g_ButeMgr.GetInt("Multiplayer", "BeachBallz");
+    m_toyThresholds[2] = m_toyThresholds[1] + g_ButeMgr.GetInt("Multiplayer", "BigWheelz");
+    m_toyThresholds[3] = m_toyThresholds[2] + g_ButeMgr.GetInt("Multiplayer", "GoKartz");
+    m_toyThresholds[4] = m_toyThresholds[3] + g_ButeMgr.GetInt("Multiplayer", "JackInTheBoxz");
+    m_toyThresholds[5] = m_toyThresholds[4] + g_ButeMgr.GetInt("Multiplayer", "JumpRopez");
+    m_toyThresholds[6] = m_toyThresholds[5] + g_ButeMgr.GetInt("Multiplayer", "PogoStickz");
+    m_toyThresholds[7] = m_toyThresholds[6] + g_ButeMgr.GetInt("Multiplayer", "Scrollz");
+    m_toyThresholds[8] = m_toyThresholds[7] + g_ButeMgr.GetInt("Multiplayer", "SqueakToyz");
+    m_toyThresholds[9] = m_toyThresholds[8] + g_ButeMgr.GetInt("Multiplayer", "Yoyoz");
+    m_toolThresholds[0] = g_ButeMgr.GetInt("Multiplayer", "Bombz");
+    m_toolThresholds[1] = m_toolThresholds[0] + g_ButeMgr.GetInt("Multiplayer", "Boomerangz");
+    m_toolThresholds[2] = m_toolThresholds[1] + g_ButeMgr.GetInt("Multiplayer", "Brickz");
+    m_toolThresholds[3] = m_toolThresholds[2] + g_ButeMgr.GetInt("Multiplayer", "Clubz");
+    m_toolThresholds[4] = m_toolThresholds[3] + g_ButeMgr.GetInt("Multiplayer", "Gauntletz");
+    m_toolThresholds[5] = m_toolThresholds[4] + g_ButeMgr.GetInt("Multiplayer", "Glovez");
+    m_toolThresholds[6] = m_toolThresholds[5] + g_ButeMgr.GetInt("Multiplayer", "Gooberz");
+    m_toolThresholds[7] = m_toolThresholds[6] + g_ButeMgr.GetInt("Multiplayer", "GravityBootz");
+    m_toolThresholds[8] = m_toolThresholds[7] + g_ButeMgr.GetInt("Multiplayer", "GunHatz");
+    m_toolThresholds[9] = m_toolThresholds[8] + g_ButeMgr.GetInt("Multiplayer", "NerfGunz");
+    m_toolThresholds[10] = m_toolThresholds[9] + g_ButeMgr.GetInt("Multiplayer", "Rockz");
+    m_toolThresholds[11] = m_toolThresholds[10] + g_ButeMgr.GetInt("Multiplayer", "Shieldz");
+    m_toolThresholds[12] = m_toolThresholds[11] + g_ButeMgr.GetInt("Multiplayer", "Shovelz");
+    m_toolThresholds[13] = m_toolThresholds[12] + g_ButeMgr.GetInt("Multiplayer", "Springz");
+    m_toolThresholds[14] = m_toolThresholds[13] + g_ButeMgr.GetInt("Multiplayer", "Spyz");
+    m_toolThresholds[15] = m_toolThresholds[14] + g_ButeMgr.GetInt("Multiplayer", "Swordz");
+    m_toolThresholds[16] = m_toolThresholds[15] + g_ButeMgr.GetInt("Multiplayer", "TimeBombz");
+    m_toolThresholds[17] = m_toolThresholds[16] + g_ButeMgr.GetInt("Multiplayer", "Toobz");
+    m_toolThresholds[18] = m_toolThresholds[17] + g_ButeMgr.GetInt("Multiplayer", "Wandz");
+    m_toolThresholds[19] = m_toolThresholds[18] + g_ButeMgr.GetInt("Multiplayer", "Welderz");
+    m_toolThresholds[20] = m_toolThresholds[19] + g_ButeMgr.GetInt("Multiplayer", "Wingz");
     SetMenuItemState(SBICMD_TAB_GAME, MENUITEM_SELECTED);
     if ((static_cast<CRegMgr*>(g_gameReg->m_settings))
             ->Get("StatusBar Position", IDX(STATUSBAR_DOCK_RIGHT))
@@ -461,7 +461,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                             m_destructWarningState = DESTRUCT_WARNING_FORWARD;
                             m_destructButtonFrame = DESTRUCT_FRAME_WARNING_FIRST;
                             m_destructWarningClock.Start(
-                                g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
+                                g_ButeMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
                             );
                             playState->StartWarning(true, 2999);
                         } else {
@@ -2355,7 +2355,7 @@ void CGruntzStatusBar::UpdateOvens() {
     for (i32 i = 0; i < GRUNT_OVEN_COUNT; i++) {
         if (m_gruntOvenSlots[i].m_state == GRUNT_OVEN_COOKING) {
             i32 frameIndex = m_gruntOvenSlots[i].m_cookingClock.Elapsed()
-                                 / g_buteMgr.GetDword("StatusBar", "GruntOvenDelay", 200)
+                                 / g_ButeMgr.GetDword("StatusBar", "GruntOvenDelay", 200)
                              + 1;
             if (frameIndex >= GRUNT_OVEN_FRAME_READY) {
                 m_gruntOvenSlots[i].m_state = GRUNT_OVEN_READY;
@@ -2536,7 +2536,7 @@ void CGruntzStatusBar::UpdateConveyorBelts() {
                         m_conveyorBelts[i].m_frameIndex = BELT_DROP_LAST;
                         m_conveyorBelts[i].m_state = IDX(BELT_DROPPED);
                         m_conveyorBelts[i].m_clock.Start(
-                            g_buteMgr.GetDword("StatusBar", "ConveyorBeltHoldDelay", 500)
+                            g_ButeMgr.GetDword("StatusBar", "ConveyorBeltHoldDelay", 500)
                         );
                         SetFallingItem(
                             IDX(m_nextItem),
@@ -2561,11 +2561,11 @@ void CGruntzStatusBar::UpdateConveyorBelts() {
                         m_conveyorBelts[i].m_frameIndex = BELT_RETRACT_LAST;
                         m_conveyorBelts[i].m_state = IDX(BELT_RETRACTED);
                         m_conveyorBelts[i].m_clock.Start(
-                            g_buteMgr.GetDword("StatusBar", "ConveyorBeltHoldInDelay", 500)
+                            g_ButeMgr.GetDword("StatusBar", "ConveyorBeltHoldInDelay", 500)
                         );
                         m_nextItemState = NEXT_ITEM_DROPPING;
                         m_nextItemClock.Start(
-                            g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50)
+                            g_ButeMgr.GetDword("StatusBar", "FallingItemDelay", 50)
                         );
                     }
                 }
@@ -2606,11 +2606,11 @@ void CGruntzStatusBar::UpdateGruntMachine() {
                     SetRightMachine(
                         RIGHT_MACHINE_RUNNING_FIRST,
                         MACHINE_RIGHT_RUNNING,
-                        g_buteMgr.GetDword("StatusBar", "RightMachineRunningDelay", 125)
+                        g_ButeMgr.GetDword("StatusBar", "RightMachineRunningDelay", 125)
                     );
                 } else {
                     m_rightMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "RightMachineRunningDelay", 125)
+                        g_ButeMgr.GetDword("StatusBar", "RightMachineRunningDelay", 125)
                     );
                 }
             }
@@ -2621,7 +2621,7 @@ void CGruntzStatusBar::UpdateGruntMachine() {
                     SetRightMachine(RIGHT_MACHINE_RUNNING_FIRST, MACHINE_STOPPED, INT_MAX);
                 } else {
                     m_rightMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "RightMachineSpewingDelay", 125)
+                        g_ButeMgr.GetDword("StatusBar", "RightMachineSpewingDelay", 125)
                     );
                 }
             }
@@ -2635,11 +2635,11 @@ void CGruntzStatusBar::UpdateGruntMachine() {
                     SetLeftMachine(
                         LEFT_MACHINE_SNOOZING_FIRST,
                         MACHINE_SNOOZING,
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
+                        g_ButeMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
                     );
                 } else {
                     m_leftMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
+                        g_ButeMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
                     );
                 }
             }
@@ -2650,23 +2650,23 @@ void CGruntzStatusBar::UpdateGruntMachine() {
                     SetLeftMachine(
                         LEFT_MACHINE_WHEEL_FIRST,
                         MACHINE_TURNING_WHEEL,
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 100)
+                        g_ButeMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 100)
                     );
                     SetRightMachine(
                         RIGHT_MACHINE_RUNNING_FIRST,
                         MACHINE_RIGHT_RUNNING,
-                        g_buteMgr.GetDword("StatusBar", "RightMachineRunningDelay", 125)
+                        g_ButeMgr.GetDword("StatusBar", "RightMachineRunningDelay", 125)
                     );
                     for (i32 i = 0; i < RESOURCE_CATEGORY_COUNT; i++) {
                         m_conveyorBelts[i].m_state = IDX(BELT_RUNNING);
                         m_conveyorBelts[i].m_frameIndex = BELT_RUNNING_FIRST;
                     }
                     m_nextItemState = NEXT_ITEM_ENTERING;
-                    m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemDelay", 100));
+                    m_nextItemClock.Start(g_ButeMgr.GetDword("StatusBar", "NextItemDelay", 100));
                     PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_REZMACHINE");
                 } else {
                     m_leftMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineWakingDelay", 100)
+                        g_ButeMgr.GetDword("StatusBar", "LeftMachineWakingDelay", 100)
                     );
                 }
             }
@@ -2677,11 +2677,11 @@ void CGruntzStatusBar::UpdateGruntMachine() {
                     SetLeftMachine(
                         LEFT_MACHINE_WHEEL_FIRST,
                         MACHINE_TURNING_WHEEL,
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 100)
+                        g_ButeMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 100)
                     );
                 } else {
                     m_leftMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 100)
+                        g_ButeMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 100)
                     );
                 }
             }
@@ -2709,18 +2709,18 @@ void CGruntzStatusBar::UpdateGruntMachine() {
                         PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_REZBELTDROP");
                     }
                     m_conveyorBelts[category].m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "ConveyorBeltDelay", 100)
+                        g_ButeMgr.GetDword("StatusBar", "ConveyorBeltDelay", 100)
                     );
                 }
                 if (m_leftMachine.m_frameIndex > LEFT_MACHINE_LEVER_LAST) {
                     SetLeftMachine(
                         LEFT_MACHINE_SNOOZING_FIRST,
                         MACHINE_SNOOZING,
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
+                        g_ButeMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
                     );
                 } else {
                     m_leftMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineLeverDelay", 100)
+                        g_ButeMgr.GetDword("StatusBar", "LeftMachineLeverDelay", 100)
                     );
                 }
             }
@@ -2748,7 +2748,7 @@ void CGruntzStatusBar::ResetGruntMachine() {
     SetLeftMachine(
         LEFT_MACHINE_SNOOZING_FIRST,
         MACHINE_SNOOZING,
-        g_buteMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
+        g_ButeMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
     );
     SetRightMachine(RIGHT_MACHINE_RUNNING_FIRST, MACHINE_STOPPED, INT_MAX);
     if (m_gruntMachine) {
@@ -2904,11 +2904,11 @@ void CGruntzStatusBar::UpdateNextItem() {
             if (m_nextItemClock.Expired()) {
                 OFFSET_RECT_X_EDGES(
                     m_nextItemRect,
-                    g_buteMgr.GetInt("StatusBar", "NextItemSpeed", 2),
-                    g_buteMgr.GetInt("StatusBar", "NextItemSpeed", 2)
+                    g_ButeMgr.GetInt("StatusBar", "NextItemSpeed", 2),
+                    g_ButeMgr.GetInt("StatusBar", "NextItemSpeed", 2)
                 );
                 moved = true;
-                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemDelay", 100));
+                m_nextItemClock.Start(g_ButeMgr.GetDword("StatusBar", "NextItemDelay", 100));
             }
             if (m_nextItemRect.left >= 0x6d) {
                 m_nextItemRect.left = 0x6d;
@@ -2916,7 +2916,7 @@ void CGruntzStatusBar::UpdateNextItem() {
                 moved = true;
                 m_nextItemState = NEXT_ITEM_IN_MACHINE;
                 m_nextItemClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "NextItemInMachineTime", 2000)
+                    g_ButeMgr.GetDword("StatusBar", "NextItemInMachineTime", 2000)
                 );
             }
             redraw = true;
@@ -2926,28 +2926,28 @@ void CGruntzStatusBar::UpdateNextItem() {
                 SetRightMachine(
                     RIGHT_MACHINE_SPEWING_FIRST,
                     MACHINE_RIGHT_SPEWING,
-                    g_buteMgr.GetDword("StatusBar", "RightMachineSpewingDelay", 125)
+                    g_ButeMgr.GetDword("StatusBar", "RightMachineSpewingDelay", 125)
                 );
                 m_nextItemState = NEXT_ITEM_WAITING;
-                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemWaitTime", 500));
+                m_nextItemClock.Start(g_ButeMgr.GetDword("StatusBar", "NextItemWaitTime", 500));
             }
             break;
         case NEXT_ITEM_WAITING:
             if (m_nextItemClock.Expired()) {
                 m_nextItemState = NEXT_ITEM_FALLING;
                 PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_CHIPFALLOUT");
-                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50));
+                m_nextItemClock.Start(g_ButeMgr.GetDword("StatusBar", "FallingItemDelay", 50));
             }
             break;
         case NEXT_ITEM_FALLING:
             if (m_nextItemClock.Expired()) {
                 OFFSET_RECT_Y_EDGES(
                     m_nextItemRect,
-                    g_buteMgr.GetInt("StatusBar", "FallingItemSpeed", 2),
-                    g_buteMgr.GetInt("StatusBar", "FallingItemSpeed", 2)
+                    g_ButeMgr.GetInt("StatusBar", "FallingItemSpeed", 2),
+                    g_ButeMgr.GetInt("StatusBar", "FallingItemSpeed", 2)
                 );
                 moved = true;
-                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50));
+                m_nextItemClock.Start(g_ButeMgr.GetDword("StatusBar", "FallingItemDelay", 50));
             }
             if (m_nextItemRect.bottom >= 0x11c) {
                 m_nextItemRect.bottom = 0x11c;
@@ -2955,7 +2955,7 @@ void CGruntzStatusBar::UpdateNextItem() {
                 moved = true;
                 PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_CHIPLAND");
                 m_nextItemState = NEXT_ITEM_TRAVELLING;
-                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemDelay", 100));
+                m_nextItemClock.Start(g_ButeMgr.GetDword("StatusBar", "NextItemDelay", 100));
                 if (m_nextItem >= PICKUP_BRICKZ_FIRST) {
                     m_nextItemTargetX = 0x6d;
                 } else if (m_nextItem >= PICKUP_TOYZ_FIRST) {
@@ -2970,11 +2970,11 @@ void CGruntzStatusBar::UpdateNextItem() {
             if (m_nextItemClock.Expired()) {
                 OFFSET_RECT_X_EDGES(
                     m_nextItemRect,
-                    -g_buteMgr.GetInt("StatusBar", "NextItemSpeed", 2),
-                    -g_buteMgr.GetInt("StatusBar", "NextItemSpeed", 2)
+                    -g_ButeMgr.GetInt("StatusBar", "NextItemSpeed", 2),
+                    -g_ButeMgr.GetInt("StatusBar", "NextItemSpeed", 2)
                 );
                 moved = true;
-                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemDelay", 100));
+                m_nextItemClock.Start(g_ButeMgr.GetDword("StatusBar", "NextItemDelay", 100));
             }
             if (m_nextItemRect.left <= m_nextItemTargetX) {
                 m_nextItemRect.left = m_nextItemTargetX;
@@ -2984,7 +2984,7 @@ void CGruntzStatusBar::UpdateNextItem() {
                 SetLeftMachine(
                     LEFT_MACHINE_LEVER_FIRST,
                     MACHINE_LEVER,
-                    g_buteMgr.GetDword("StatusBar", "LeftMachineLeverDelay", 100)
+                    g_ButeMgr.GetDword("StatusBar", "LeftMachineLeverDelay", 100)
                 );
                 m_nextItemState = NEXT_ITEM_IDLE;
             }
@@ -2994,11 +2994,11 @@ void CGruntzStatusBar::UpdateNextItem() {
             if (m_nextItemClock.Expired()) {
                 OFFSET_RECT_Y_EDGES(
                     m_nextItemRect,
-                    g_buteMgr.GetInt("StatusBar", "FallingItemSpeed", 2),
-                    g_buteMgr.GetInt("StatusBar", "(FallingItemSpeed", 2)
+                    g_ButeMgr.GetInt("StatusBar", "FallingItemSpeed", 2),
+                    g_ButeMgr.GetInt("StatusBar", "(FallingItemSpeed", 2)
                 );
                 moved = true;
-                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50));
+                m_nextItemClock.Start(g_ButeMgr.GetDword("StatusBar", "FallingItemDelay", 50));
             }
             i32 category = GetResourceCategory(IDX(m_nextItem));
             i32 row;
@@ -3036,7 +3036,7 @@ RVA(0x00107590, 0xc4)
 b32 CGruntzStatusBar::SetFallingItem(i32 pickup, i32 barX, i32 barY) {
     m_fallingItem = static_cast<PickupType>(pickup);
     m_fallingItemState = FALLING_ITEM_DESCENDING;
-    m_fallingItemClock.Start(g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50));
+    m_fallingItemClock.Start(g_ButeMgr.GetDword("StatusBar", "FallingItemDelay", 50));
     m_fallingItemRect.left = barX - 0xc;
     m_fallingItemRect.top = barY - 0xc;
     m_fallingItemRect.right = barX + 0xc;
@@ -3062,8 +3062,8 @@ void CGruntzStatusBar::UpdateFallingItem() {
     b32 redraw = false;
     if (m_fallingItemState == FALLING_ITEM_DESCENDING
         || m_fallingItemState == FALLING_ITEM_GRINDING) {
-        u32 frameDelayMs = g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50);
-        i32 pixelsPerStep = g_buteMgr.GetInt("StatusBar", "FallingItemSpeed", 4);
+        u32 frameDelayMs = g_ButeMgr.GetDword("StatusBar", "FallingItemDelay", 50);
+        i32 pixelsPerStep = g_ButeMgr.GetInt("StatusBar", "FallingItemSpeed", 4);
 
         if (m_fallingItemRect.top >= 0x1c7) {
             m_fallingItemState = FALLING_ITEM_INACTIVE;
@@ -3073,8 +3073,8 @@ void CGruntzStatusBar::UpdateFallingItem() {
                 PLAY_TAB_SOUND(TAB_RESOURCE, "GAME_REZGRINDING");
                 m_fallingItemState = FALLING_ITEM_GRINDING;
             }
-            frameDelayMs = g_buteMgr.GetDword("StatusBar", "FallingItemShredderDelay", 100);
-            pixelsPerStep = g_buteMgr.GetInt("StatusBar", "FallingItemShredderSpeed", 2);
+            frameDelayMs = g_ButeMgr.GetDword("StatusBar", "FallingItemShredderDelay", 100);
+            pixelsPerStep = g_ButeMgr.GetInt("StatusBar", "FallingItemShredderSpeed", 2);
         }
 
         if (m_fallingItemClock.Expired()) {
@@ -3136,7 +3136,7 @@ b32 CGruntzStatusBar::StartGruntMachine() {
         SetLeftMachine(
             LEFT_MACHINE_WAKING_FIRST,
             MACHINE_WAKING,
-            g_buteMgr.GetDword("StatusBar", "LeftMachineWakingDelay", 100)
+            g_ButeMgr.GetDword("StatusBar", "LeftMachineWakingDelay", 100)
         );
         m_gruntMachineRunning = true;
     } else {
@@ -3170,12 +3170,12 @@ void CGruntzStatusBar::ResetForLevel(i32) {
 
     GameModeId mode = g_gameReg->GetGameMode();
     if (mode == GAMEMODE_MULTIPLAYER) {
-        for (i32 i = 0; i < g_buteMgr.GetInt("Multiplayer", "StartingGruntz", 0); i++) {
+        for (i32 i = 0; i < g_ButeMgr.GetInt("Multiplayer", "StartingGruntz", 0); i++) {
             m_gruntOvenSlots[i].m_frameIndex = GRUNT_OVEN_FRAME_READY;
             m_gruntOvenSlots[i].m_state = GRUNT_OVEN_READY;
         }
     } else if (mode == GAMEMODE_BATTLEZ) {
-        for (i32 i = 0; i < g_buteMgr.GetInt("Battlez", "StartingGruntz", 0); i++) {
+        for (i32 i = 0; i < g_ButeMgr.GetInt("Battlez", "StartingGruntz", 0); i++) {
             m_gruntOvenSlots[i].m_frameIndex = GRUNT_OVEN_FRAME_READY;
             m_gruntOvenSlots[i].m_state = GRUNT_OVEN_READY;
         }
@@ -3688,7 +3688,7 @@ b32 CFlyingWarpStone::Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 frag
     i32 deltaX = m_targetX - srcX;
     i32 deltaY = m_targetY - srcY;
     double dist = sqrt(static_cast<double>(SquaredDistance(deltaX, deltaY)));
-    m_speedPixelsPerMs = dist / g_buteMgr.GetDword("WarpStone", "FlyTime", 1500);
+    m_speedPixelsPerMs = dist / g_ButeMgr.GetDword("WarpStone", "FlyTime", 1500);
     m_xDirection = deltaX / dist;
     m_yDirection = deltaY / dist;
 
@@ -4123,7 +4123,7 @@ void CGruntzStatusBar::UpdateDestructButton() {
                     m_destructWarningState = DESTRUCT_WARNING_REVERSE;
                 }
                 m_destructWarningClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
+                    g_ButeMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
                 );
                 if (m_destructButtonImage) {
                     m_destructButtonImage->SetFrameIndex(IDX(m_destructButtonFrame));
@@ -4139,7 +4139,7 @@ void CGruntzStatusBar::UpdateDestructButton() {
                     m_destructWarningState = DESTRUCT_WARNING_FORWARD;
                 }
                 m_destructWarningClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
+                    g_ButeMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
                 );
                 if (m_destructButtonImage) {
                     m_destructButtonImage->SetFrameIndex(IDX(m_destructButtonFrame));
@@ -4280,7 +4280,7 @@ void CGruntzStatusBar::StartDestructWarning(i32 countdownMs) {
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     m_destructWarningState = DESTRUCT_WARNING_FORWARD;
     m_destructButtonFrame = DESTRUCT_FRAME_WARNING_FIRST;
-    m_destructWarningClock.Start(g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50));
+    m_destructWarningClock.Start(g_ButeMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50));
     play->StartWarning(true, countdownMs);
     LockDestructButton(false);
 }

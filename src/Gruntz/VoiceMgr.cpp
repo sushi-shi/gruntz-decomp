@@ -109,18 +109,18 @@ b32 CVoiceMgr::PlayGruntVoice(
     voiceSection.Format("SG%i", voiceGroup);
     cueKey.Format("G%i", cueId);
     if (percent == VOICE_DEFAULT_PERCENT) {
-        percent = g_buteMgr.GetInt(voiceSection, "Per", VOICE_DEFAULT_PERCENT);
+        percent = g_ButeMgr.GetInt(voiceSection, "Per", VOICE_DEFAULT_PERCENT);
         if (percent == VOICE_DEFAULT_PERCENT) {
-            percent = g_buteMgr.GetInt("GruntPercent", cueKey, 0);
+            percent = g_ButeMgr.GetInt("GruntPercent", cueKey, 0);
         }
     }
     if (percent < 100 && g_gameReg->GetRandomNumber(0, 100) > percent) {
         return false;
     }
     if (priority == VOICE_DEFAULT_PRIORITY) {
-        priority = g_buteMgr.GetInt(voiceSection, "Pri", VOICE_DEFAULT_PRIORITY);
+        priority = g_ButeMgr.GetInt(voiceSection, "Pri", VOICE_DEFAULT_PRIORITY);
         if (priority == VOICE_DEFAULT_PRIORITY) {
-            priority = g_buteMgr.GetInt("GruntPriority", cueKey, 1);
+            priority = g_ButeMgr.GetInt("GruntPriority", cueKey, 1);
         }
     }
     for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
@@ -209,13 +209,13 @@ b32 CVoiceMgr::PlayVoice(
     CString voiceSection;
     voiceSection.Format("SG%i", voiceGroup);
     if (percent == VOICE_DEFAULT_PERCENT) {
-        percent = g_buteMgr.GetInt(voiceSection, "Per", 100);
+        percent = g_ButeMgr.GetInt(voiceSection, "Per", 100);
     }
     if (percent < 100 && g_gameReg->GetRandomNumber(0, 100) > percent) {
         return false;
     }
     if (priority == VOICE_DEFAULT_PRIORITY) {
-        priority = g_buteMgr.GetInt(voiceSection, "Pri", 1);
+        priority = g_ButeMgr.GetInt(voiceSection, "Pri", 1);
     }
     for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
         if (m_voiceSprites[i]->GetPriority() >= priority) {
@@ -307,13 +307,13 @@ b32 CVoiceMgr::PlayWarlordVoice(
     CString voiceSection;
     voiceSection.Format("SG%i", voiceGroup);
     if (percent == VOICE_DEFAULT_PERCENT) {
-        percent = g_buteMgr.GetInt(voiceSection, "Per", 100);
+        percent = g_ButeMgr.GetInt(voiceSection, "Per", 100);
     }
     if (percent < 100 && g_gameReg->GetRandomNumber(0, 100) > percent) {
         return false;
     }
     if (priority == VOICE_DEFAULT_PRIORITY) {
-        priority = g_buteMgr.GetInt(voiceSection, "Pri", 1);
+        priority = g_ButeMgr.GetInt(voiceSection, "Pri", 1);
     }
     for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
         if (m_voiceSprites[i]->GetPriority() >= priority) {
@@ -533,9 +533,9 @@ CSetList* CVoiceMgr::AddSetList(i32 voiceGroup) {
     CSetList* group = NULL;
     CString fallback, section, key, resourceName;
     section.Format("SG%i", voiceGroup);
-    CString directory = g_buteMgr.GetString(section, "DIR", fallback);
+    CString directory = g_ButeMgr.GetString(section, "DIR", fallback);
     key.Format("S%i", 1);
-    CString soundName = g_buteMgr.GetString(section, key, fallback);
+    CString soundName = g_ButeMgr.GetString(section, key, fallback);
     b32 missing = false;
     if (!soundName.IsEmpty()) {
         group = new CSetList;
@@ -556,7 +556,7 @@ CSetList* CVoiceMgr::AddSetList(i32 voiceGroup) {
                 if (source != NULL) {
                     group->AddSetInfo(resourceName, 0);
                     key.Format("S%i", i);
-                    soundName = g_buteMgr.GetString(section, key, fallback);
+                    soundName = g_ButeMgr.GetString(section, key, fallback);
                 } else {
                     missing = true;
                 }

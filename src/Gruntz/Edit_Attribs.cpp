@@ -43,7 +43,7 @@ BOOL CALLBACK Edit_AttribsDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
                     g_attribsLength = strlen(g_attribsText);
                     out.write(g_attribsText, g_attribsLength);
                     out.close();
-                    g_buteMgr.Parse("Attributez.txt");
+                    g_ButeMgr.Parse("Attributez.txt");
                     EndDialog(hDlg, 1);
                     return true;
                 }
