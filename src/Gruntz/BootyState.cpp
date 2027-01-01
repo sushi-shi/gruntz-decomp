@@ -1730,7 +1730,6 @@ b32 CBootyState::OnKeyDown(i32 virtualKey, long keyData) {
     return HandleContinueInput();
 }
 
-// @early-stop
 RVA(0x0001d440, 0xd7d)
 b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     i32 i;

@@ -4177,7 +4177,6 @@ b32 CPlay::AddGruntz() {
     return true;
 }
 
-// @early-stop
 RVA(0x000d2dd0, 0x1e40)
 b32 CPlay::AddObjects() {
     i32 guardPointCounts[PLAYER_SLOT_COUNT];
@@ -4910,7 +4909,6 @@ b32 CPlay::AddEnemyGruntz() {
     return true;
 }
 
-// @early-stop
 RVA(0x000d5b20, 0xbb)
 b32 CPlay::OnStatusBarMove(i32 dock, i32) {
     SIZE
@@ -5017,7 +5015,6 @@ b32 CPlay::CanCreateGrunt(i32 x, i32 y, i32* outX, i32* outY) {
     return false;
 }
 
-// @early-stop
 RVA(0x000d60b0, 0x2cd)
 b32 CPlay::StartLevelPlay() {
     char sequenceName[64];
@@ -5130,7 +5127,6 @@ b32 CPlay::CloseLevelOverlay(i32) {
     return true;
 }
 
-// @early-stop
 RVA(0x000d65d0, 0x7cc)
 b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAssetGroups) {
     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {

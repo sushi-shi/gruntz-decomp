@@ -1430,7 +1430,6 @@ i32 CMulti::ReceiveMessages() {
     return received;
 }
 
-// @early-stop
 RVA(0x000b9750, 0x810)
 b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long packetSize) {
     CNetWireMsg wire;

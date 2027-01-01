@@ -4710,7 +4710,6 @@ b32 CGruntzMgr::IsCustomBattlezLevel(CString path) {
     return false;
 }
 
-// @early-stop
 RVA(0x00093d40, 0x473)
 unsigned long CGruntzMgr::GetLevelCRC(
     b32 useDirectLevelReference,
