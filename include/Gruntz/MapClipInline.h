@@ -4,7 +4,7 @@
 #include <Gruntz/MapMgr.h>
 
 RVA(0x0002b340, 0xaa)
-inline void CMapMgr::SetClipRect(CRect* src) {
+inline void CMapMgr::SetClipRect(const RECT* src) {
     CRect bounds(0, 0, m_width, m_height);
     RECT clip;
     if (src != NULL) {

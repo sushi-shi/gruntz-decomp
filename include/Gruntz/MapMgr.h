@@ -95,7 +95,7 @@ public:
         return m_bounds;
     }
 
-    void SetClipRect(CRect* r);
+    void SetClipRect(const tagRECT* r);
     inline b32 InSearchBounds(i32 x, i32 y) const;
     void ComputeCellFlags(i32 x, i32 y, i32 tileId);
     b32 Init(unsigned long width, unsigned long height, void (*callback)());
