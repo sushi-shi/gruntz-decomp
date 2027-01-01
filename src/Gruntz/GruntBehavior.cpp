@@ -793,12 +793,11 @@ void CGrunt::Move() {
                         (reroutedDestinationTile.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
                     );
                     if (!CoordsEmpty()) {
-                        Coord* reroutedNextTile = GetHeadCoord();
-                        i32 reroutedCellFlags = g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(
-                            reroutedNextTile->m_x,
-                            reroutedNextTile->m_y
-                        );
-                        if (!(reroutedCellFlags & BRICKZ_CELL_OCCUPIED)) {
+                        Coord* reroutedHead = GetHeadCoord();
+                        Coord reroutedNextTile(reroutedHead->m_x, reroutedHead->m_y);
+                        if (!(g_gameReg->GetMapMgr()
+                                  ->CellFlagsAtUnchecked(reroutedNextTile.m_x, reroutedNextTile.m_y)
+                              & BRICKZ_CELL_OCCUPIED)) {
                             m_coordRetryCount = 0;
                             SetMoving();
                         }
@@ -815,24 +814,24 @@ void CGrunt::Move() {
             if (IsNotAnimationAct("M")) {
                 return;
             }
-            if (m_bombRunStarting != false) {
+            if (m_bombRunStarting) {
                 return;
             }
-        } else if (m_toyBreakStarted != false) {
+        } else if (m_toyBreakStarted) {
             return;
         }
     }
     if (GRUNT_AT_SAVED_SCREEN_POS(this)) {
-        if (m_betweenTiles != false) {
+        if (m_betweenTiles) {
             m_gruntMgr->StepOnTile(this, m_tilePx);
             m_betweenTiles = false;
 
             if (m_arrivalAction != ARRIVAL_ACTION_NONE) {
                 i32 result = -1;
                 if (m_arrivalAction == ARRIVAL_ACTION_USE_TOOL) {
-                    if (m_actionTargetsGrunt != false) {
+                    if (m_actionTargetsGrunt) {
                         CGrunt* other = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-                        if (other != NULL) {
+                        if (other) {
                             i32 otherPxX = other->m_object->m_screenX;
                             i32 otherPxY = other->m_object->m_screenY;
                             i32 x = (otherPxX & ~TILE_MASK_PX) + TILE_HALF_PX;
@@ -875,9 +874,9 @@ void CGrunt::Move() {
                         );
                     }
                 } else if (m_arrivalAction == ARRIVAL_ACTION_USE_TOY) {
-                    if (m_actionTargetsGrunt != false) {
+                    if (m_actionTargetsGrunt) {
                         CGrunt* other = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-                        if (other != NULL) {
+                        if (other) {
                             i32 otherPxX = other->m_object->m_screenX;
                             i32 otherPxY = other->m_object->m_screenY;
                             i32 x = (otherPxX & ~TILE_MASK_PX) + TILE_HALF_PX;
