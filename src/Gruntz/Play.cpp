@@ -3444,7 +3444,7 @@ b32 CPlay::UpdateDrag(i32 keyFlags, i32 x, i32 y) {
     LevelCoordRect viewport = m_world->GetLevel()->GetViewportRect();
     if (x >= viewport.left && x <= viewport.right && y >= viewport.top && y <= viewport.bottom) {
         if (m_cursorOverStatusBar != false) {
-            m_statusBar->ClearButtonHighlights(TAB_ALL);
+            m_statusBar->UnhighlightAllMenuItems(TAB_ALL);
         }
         m_cursorOverStatusBar = false;
         if (m_selectionDragActive != false) {

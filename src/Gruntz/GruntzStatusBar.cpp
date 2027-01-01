@@ -689,12 +689,12 @@ RVA(0x000ff9f0, 0xe4)
 b32 CGruntzStatusBar::OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY) {
     CStatusBarItem* item = GetItemByPoint(screenX, screenY);
     if (item == NULL) {
-        ClearButtonHighlights(TAB_ALL);
+        UnhighlightAllMenuItems(TAB_ALL);
         return true;
     }
     item->OnMouseMove(keyFlags, screenX, screenY);
     if (item->GetKind() != SBI_KIND_MENU_ITEM) {
-        ClearButtonHighlights(TAB_ALL);
+        UnhighlightAllMenuItems(TAB_ALL);
         return true;
     }
     SbiCommandId command = item->GetCommandId();
@@ -702,14 +702,14 @@ b32 CGruntzStatusBar::OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY) {
         if (command >= SBICMD_TAB_FIRST && command <= SBICMD_TAB_LAST) {
             SetMenuItemState(command, MENUITEM_HIGHLIGHT);
         } else {
-            ClearButtonHighlights(TAB_CONTROLS);
+            UnhighlightAllMenuItems(TAB_CONTROLS);
         }
     }
     if (m_activeTab == TAB_GAME) {
         if (item->GetTab() == TAB_GAME) {
             SetMenuItemState(command, MENUITEM_HIGHLIGHT);
         } else {
-            ClearButtonHighlights(TAB_GAME);
+            UnhighlightAllMenuItems(TAB_GAME);
         }
     }
     if (m_dialogActive) {
@@ -717,7 +717,7 @@ b32 CGruntzStatusBar::OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY) {
             SetMenuItemState(command, MENUITEM_HIGHLIGHT);
             return true;
         }
-        ClearButtonHighlights(TAB_GAME);
+        UnhighlightAllMenuItems(TAB_GAME);
     }
     return true;
 }
@@ -1103,7 +1103,7 @@ b32 CGruntzStatusBar::Redraw() {
         }
     }
 
-    ClearButtonHighlights(TAB_ALL);
+    UnhighlightAllMenuItems(TAB_ALL);
     m_redrawFrames = SBI_REDRAW_FRAMES;
     return true;
 }
@@ -1263,7 +1263,7 @@ b32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
 }
 
 RVA(0x00101420, 0x110)
-b32 CGruntzStatusBar::ClearButtonHighlights(StatusBarTab tab) {
+b32 CGruntzStatusBar::UnhighlightAllMenuItems(GZ_ENUM_PARAM(StatusBarTab, i32) tab) {
     if (tab == TAB_ALL || tab == TAB_CONTROLS) {
         if (m_statzTabButton) {
             m_statzTabButton->Unhighlight();

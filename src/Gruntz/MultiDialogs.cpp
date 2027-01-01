@@ -33,7 +33,7 @@ CString g_dropInPlayerName;
 RVA(0x000bd850, 0x141)
 BOOL CALLBACK Multi_PauseDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     NetLobby::g_curDlg = hDlg;
-    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+    if (PreventScreenSaver(hDlg, msg, wParam, lParam)) {
         return true;
     }
     switch (msg) {
@@ -86,7 +86,7 @@ void Multi_PauseDlg_UpdateButtons(HWND, CMulti*) {}
 RVA(0x000bda70, 0xda)
 BOOL CALLBACK Multi_OptionzDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     NetLobby::g_curDlg = hDlg;
-    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+    if (PreventScreenSaver(hDlg, msg, wParam, lParam)) {
         return true;
     }
     switch (msg) {
@@ -131,7 +131,7 @@ void Multi_OptionzDlg_UpdateButtons(HWND, CMulti*) {}
 RVA(0x000bdc00, 0x10c)
 BOOL CALLBACK Multi_MenuDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     NetLobby::g_curDlg = hDlg;
-    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+    if (PreventScreenSaver(hDlg, msg, wParam, lParam)) {
         return true;
     }
     switch (msg) {
@@ -179,7 +179,7 @@ void Multi_MenuDlg_UpdateButtons(HWND, CMulti*) {}
 RVA(0x000bddd0, 0x193)
 BOOL CALLBACK Multi_SyncDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     NetLobby::g_curDlg = hDlg;
-    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+    if (PreventScreenSaver(hDlg, msg, wParam, lParam)) {
         return true;
     }
     switch (msg) {
@@ -249,7 +249,7 @@ void Multi_SyncDlg_UpdateButtons(HWND hDlg, CMulti* multi) {
 RVA(0x000be0a0, 0x1c7)
 BOOL CALLBACK Multi_DropPlayerDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     NetLobby::g_curDlg = hDlg;
-    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+    if (PreventScreenSaver(hDlg, msg, wParam, lParam)) {
         return true;
     }
     switch (msg) {
@@ -359,7 +359,7 @@ void Multi_Dlg_OnTimer(HWND hDlg, CMulti* multi) {
 RVA(0x000be550, 0x193)
 BOOL CALLBACK Multi_DropInDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     NetLobby::g_curDlg = hDlg;
-    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+    if (PreventScreenSaver(hDlg, msg, wParam, lParam)) {
         return true;
     }
     switch (msg) {

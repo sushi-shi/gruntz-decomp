@@ -365,7 +365,7 @@ void DissectTime(DWORD dwTime, int* pHour, int* pMin, int* pSec) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001192a0, 0x1d)
-void TerminateString(char* text, i32 limit) {
+void TruncString(char* text, i32 limit) {
     i32 i = 0;
     while (i < limit && *text != 0) {
         text++;
@@ -375,7 +375,7 @@ void TerminateString(char* text, i32 limit) {
 }
 
 RVA(0x001192d0, 0x39)
-BOOL BlockScreenSaver(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL PreventScreenSaver(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     if (msg == WM_SYSCOMMAND) {
         i32 sc = wParam & 0xfff0;
         if (sc == SC_SCREENSAVE || sc == SC_MONITORPOWER) {

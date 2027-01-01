@@ -250,9 +250,9 @@ public:
 
     void RecordPlayerReady(CPlayer* unusedPlayer, unsigned long playerId);
     b32 WaitForOtherPlayers();
-    b32 ArePlayersReady(CSession* session, CPlayer* localPlayer);
+    b32 CheckForSessionStart(CSession* session, CPlayer* localPlayer);
 
-    b32 WaitForGameSettings();
+    b32 GetGameSettingsFromHost();
     b32 SendGameSettings(CPlayer* recipient);
     b32 ApplyGameSettings(CNetGameSettingsPacket* config);
     b32 VerifyCustomLevel(CSession* session, CPlayer* localPlayer);
@@ -261,7 +261,11 @@ public:
     void HandleVersionCheck(CNetVersionPacket* packet);
 
     void ReportMaxAckLatency();
-    u32 GetMaxAckLatency();
+
+private:
+    unsigned long GetPlayerLagTime();
+
+public:
     b32 CalcGameSettings();
 
     void OpenLogFile(char* path);

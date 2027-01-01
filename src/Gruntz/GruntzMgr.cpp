@@ -457,7 +457,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1122);
         return false;
     }
-    if (!InitializeFonts()) {
+    if (!Tools_Init()) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1123);
         return false;
     }
@@ -885,7 +885,7 @@ void CGruntzMgr::Term() {
     if (m_world) {
         World()->SetRestoreHandler(NULL);
     }
-    FreeFontsMemory();
+    Tools_Term();
     if (m_settings) {
         m_settings->Set("Num Runs", m_numRuns);
         m_settings->Set("Num Movies", m_numMovies);

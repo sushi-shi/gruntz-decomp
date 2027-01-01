@@ -20,7 +20,7 @@ BOOL GetProcessModule(DWORD dwPID, DWORD dwModuleID, tagMODULEENTRY32* lpMe32, D
 
 CString TimeToString(DWORD dwTime);
 void DissectTime(DWORD dwTime, int* pHour, int* pMin, int* pSec);
-void TerminateString(char* text, i32 limit);
-BOOL BlockScreenSaver(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
+void TruncString(char* text, i32 limit);
+BOOL PreventScreenSaver(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 #endif // GRUNTZ_GRUNTZ_UTILS_H

@@ -194,7 +194,7 @@ public:
     b32 GrabToyChip(i32 row);
     b32 GrabBrickChip(i32 row);
     b32 SetGameTabContent(GameTabContent content, b32 forceReload);
-    b32 ClearButtonHighlights(StatusBarTab tab);
+    b32 UnhighlightAllMenuItems(GZ_ENUM_PARAM(StatusBarTab, i32) tab);
     i32 HitTestSideTabs(i32 screenX, i32 screenY);
     b32 Save(CArchiver* ar);
     b32 Load(CArchiver* ar);

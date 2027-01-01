@@ -358,7 +358,7 @@ DATA(0x0024eb14)
 b32 g_fontsInitialized = false;
 
 RVA(0x00115810, 0xa3)
-i32 InitializeFonts() {
+i32 Tools_Init() {
 
     if (!g_fontsInitialized) {
         if (!g_largeFont.LoadFont("large.fnt")) {
@@ -380,7 +380,7 @@ i32 InitializeFonts() {
 }
 
 RVA(0x001158f0, 0x2e)
-i32 FreeFontsMemory() {
+i32 Tools_Term() {
     g_largeFont.FreeMemory();
     g_mediumFont.FreeMemory();
     g_smallFont.FreeMemory();

@@ -826,7 +826,7 @@ BOOL CALLBACK Multi_ServiceDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam
     char nameBuf[10];
     char gameBuf[68];
     NetLobby::g_curDlg = hDlg;
-    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+    if (PreventScreenSaver(hDlg, msg, wParam, lParam)) {
         return TRUE;
     }
 
@@ -936,7 +936,7 @@ b32 CMulti::JoinSession() {
 RVA(0x000b8020, 0x22f)
 BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     NetLobby::g_curDlg = hDlg;
-    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+    if (PreventScreenSaver(hDlg, msg, wParam, lParam)) {
         return TRUE;
     }
     switch (msg) {
@@ -1268,7 +1268,7 @@ b32 CMulti::VerifyCustomLevel(CSession* session, CPlayer* localPlayer) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000b9180, 0x4a)
-b32 CMulti::ArePlayersReady(CSession* session, CPlayer* localPlayer) {
+b32 CMulti::CheckForSessionStart(CSession* session, CPlayer* localPlayer) {
     if (session == NULL) {
         return false;
     }
@@ -2745,7 +2745,7 @@ b32 CMulti::JoinLobbySession() {
 
     i32 playerId = m_localPlayer->GetPlayerId();
     m_localPlayerId = playerId;
-    if (!WaitForGameSettings()) {
+    if (!GetGameSettingsFromHost()) {
         return false;
     }
 
@@ -2798,7 +2798,7 @@ b32 CMulti::CreateHostPlayer(
 }
 
 RVA(0x000bca50, 0x155)
-b32 CMulti::WaitForGameSettings() {
+b32 CMulti::GetGameSettingsFromHost() {
     if (m_netMgr == NULL) {
         return false;
     }
@@ -2850,7 +2850,7 @@ b32 CMulti::CalcGameSettings() {
         return true;
     }
 
-    u32 ping = GetMaxAckLatency();
+    u32 ping = GetPlayerLagTime();
     u32 tuned = ping / 30 + 2;
     i32 cmdDelay = max(3u, tuned);
 
@@ -2938,12 +2938,12 @@ b32 CMulti::ResetPlayerCommands(i32 playerId) {
 
 RVA(0x000bd000, 0x19)
 void CMulti::ReportMaxAckLatency() {
-    u32 latency = GetMaxAckLatency();
+    u32 latency = GetPlayerLagTime();
     SendDataToOthers(NETMSG_ACK_LATENCY_REPORT, latency, 0);
 }
 
 RVA(0x000bd030, 0x5d)
-u32 CMulti::GetMaxAckLatency() {
+unsigned long CMulti::GetPlayerLagTime() {
     u32 max = 0;
 
     if (m_isHost) {
