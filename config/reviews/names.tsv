@@ -529,7 +529,7 @@ enumerator:DYNAMIC_MGR_FLAG_DEBUG_ORIGIN	enumerator	DYNAMIC_MGR_FLAG_DEBUG_ORIGI
 enumerator:DYNAMIC_MGR_FLAG_DEBUG_SORT_KEY	enumerator	DYNAMIC_MGR_FLAG_DEBUG_SORT_KEY	include/DDrawMgr/DynamicMgrFlags.h	2	ours				c48059c75c5a	keep	renamed from DDRAW_CHILD_GROUP_FLAG_DEBUG_SORT_KEY. flags of CDynamicMgr; cross-file (Play.cpp)
 enumerator:DYNAMIC_MGR_FLAG_DEBUG_SURFACE_MEMORY	enumerator	DYNAMIC_MGR_FLAG_DEBUG_SURFACE_MEMORY	include/DDrawMgr/DynamicMgrFlags.h	1	ours				c48059c75c5a	keep	renamed from DDRAW_CHILD_GROUP_FLAG_DEBUG_SURFACE_MEMORY. flags of CDynamicMgr; goes with its five neighbours
 typedef:DynamicMgrFlags	typedef	DynamicMgrFlags	include/DDrawMgr/DynamicMgrFlags.h	0	ours				2812810c4d73	keep	renamed from DDrawChildGroupFlags. the header is named so already; goes with the enumerators
-file:DynamicMgrScanInline.h	file	DynamicMgrScanInline.h	include/DDrawMgr/DynamicMgrScanInline.h	1	ours				48bd8ad165b7	keep	inferred: named after its class, which the jump table names (was DDrawChildGroupScanInline.h)
+file:DynamicMgrScanInline.h	file	DynamicMgrScanInline.h	include/DDrawMgr/DynamicMgrScanInline.h	128	ours				48bd8ad165b7	keep	inferred: named after its class, which the jump table names (was DDrawChildGroupScanInline.h)
 file:Logic.h	file	Logic.h	include/DDrawMgr/Logic.h	145	ours				71f7eb143865	keep	inferred: named after its class, which the jump table names (was LogicRecord.h)
 class:CLogic	class	CLogic	include/DDrawMgr/Logic.h	170	ours			not judged: no destructor or default constructor has a jump	2d85a38ac3e2	keep	inferred: jump table, CLogic* GetLogic(const char*); the four engine registries are C<X>Mgr with Get<X>
 field:CLogic::m_counter	field	CLogic::m_counter	include/DDrawMgr/Logic.h	5	ours				8b3ad8933a1d	pending	
@@ -1492,7 +1492,7 @@ file:ActReg.h	file	ActReg.h	include/Gruntz/ActReg.h	70	ours				141af92b38d5	pend
 enumerator:ACT_ID_FIRST	enumerator	ACT_ID_FIRST	include/Gruntz/ActReg.h	52	ours				14ea94ba88dd	pending	
 enumerator:ACT_ID_LAST	enumerator	ACT_ID_LAST	include/Gruntz/ActReg.h	51	ours				14ea94ba88dd	pending	
 function:DispatchRegisteredAct	function	DispatchRegisteredAct	include/Gruntz/ActReg.h	0	ours			not judged: no retail address	9956cf650290	pending	
-typedef:CActReg	typedef	CActReg	include/Gruntz/ActReg.h	103	ours				822c54cbe94d	pending	
+typedef:CActReg	typedef	CActReg	include/Gruntz/ActReg.h	104	ours				822c54cbe94d	pending	
 file:ActRegistry.h	file	ActRegistry.h	include/Gruntz/ActRegistry.h	139	ours				a241d078433d	pending	
 function:ActFindId	function	ActFindId	include/Gruntz/ActRegistry.h	191	ours			not judged: no retail address	16fcfe4a8cf2	pending	
 function:ActInsertId	function	ActInsertId	include/Gruntz/ActRegistry.h	83	ours			not judged: no retail address	16fcfe4a8cf2	pending	
@@ -2419,6 +2419,9 @@ file:CoordPool.h	file	CoordPool.h	include/Gruntz/CoordPool.h	108	ours				10192b2
 function:RecycleCoordList	function	RecycleCoordList	include/Gruntz/CoordPool.h	5	ours			not judged: no retail address	99da60d081fc	pending	
 global:g_coordPool	global	g_coordPool	include/Gruntz/CoordPool.h	75	ours				bb1b54786936	pending	
 typedef:CoordPoolNode	typedef	CoordPoolNode	include/Gruntz/CoordPool.h	0	ours				1765a5de061e	pending	
+file:CoveredPowerup.h	file	CoveredPowerup.h	include/Gruntz/CoveredPowerup.h	2	ours				90b8faa32d82	pending	
+class:CCoveredPowerup	class	CCoveredPowerup	include/Gruntz/CoveredPowerup.h	3	rtti	RTTI class CCoveredPowerup		fits	ce54a1a6b14d	auto:rtti	
+method:CCoveredPowerup::GetUserClassType	method	CCoveredPowerup::GetUserClassType	include/Gruntz/CoveredPowerup.h	0	ours			fits	ffd8479f53ce	pending	reopened (was proven; changed: owner) jump table: 70 of 70 (was GetTypeTag)
 file:CreditsState.h	file	CreditsState.h	include/Gruntz/CreditsState.h	2	ours				bd55a621cd0f	pending	
 class:CCreditsState	class	CCreditsState	include/Gruntz/CreditsState.h	17	rtti	RTTI class CCreditsState		fits	a95ac6546559	auto:rtti	
 field:CCreditsState::m_caption	field	CCreditsState::m_caption	include/Gruntz/CreditsState.h	3	ours				6cde8799c3c9	pending	
@@ -3272,10 +3275,13 @@ global:g_sDebug6	global	g_sDebug6	include/Gruntz/GameText.h	3	ours				33a5e70cdf
 global:g_sDebug7	global	g_sDebug7	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine7)
 global:g_sDebug8	global	g_sDebug8	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine8)
 global:theApp	global	theApp	include/Gruntz/GameText.h	1	ours				33a5e70cdf81	proven	bss order: the name AppWizard writes, window of 3.7% (was g_gruntzWinApp)
+file:GiantRock.h	file	GiantRock.h	include/Gruntz/GiantRock.h	2	ours				607388cee9a7	pending	
+class:CGiantRock	class	CGiantRock	include/Gruntz/GiantRock.h	3	rtti	RTTI class CGiantRock		fits	f244066ae095	auto:rtti	
+method:CGiantRock::GetUserClassType	method	CGiantRock::GetUserClassType	include/Gruntz/GiantRock.h	0	ours			fits	b119b53efc2b	pending	reopened (was proven; changed: owner) jump table: 70 of 70 (was GetTypeTag)
 file:GlyphStringDraw.h	file	GlyphStringDraw.h	include/Gruntz/GlyphStringDraw.h	37	ours				95a2205309c8	pending	
 function:DrawTextToBackSurface	function	DrawTextToBackSurface	include/Gruntz/GlyphStringDraw.h	3	ours			out	39bec0887813	pending	
 function:DrawTextToOverlaySurface	function	DrawTextToOverlaySurface	include/Gruntz/GlyphStringDraw.h	30	ours			out	39bec0887813	pending	
-typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	203	lineage	nolf-global-point-in-rect			2d2e1469e6f9	auto:lineage	
+typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	189	lineage	nolf-global-point-in-rect			2d2e1469e6f9	auto:lineage	
 file:Grunt.h	file	Grunt.h	include/Gruntz/Grunt.h	59	ours				5dab704e7788	keep	holds CGrunt (RTTI)
 class:CGrunt	class	CGrunt	include/Gruntz/Grunt.h	544	rtti	RTTI class CGrunt		fits	49959b8ddadb	auto:rtti	
 enum:CGruntDirectionData::NameSlot	enum	CGruntDirectionData::NameSlot	include/Gruntz/Grunt.h	0	ours				ecafb2571d1a	keep	names its domain
@@ -8073,7 +8079,7 @@ method:CTeleporter::SetColor	method	CTeleporter::SetColor	include/Gruntz/Telepor
 method:CTeleporter::SetOpen	method	CTeleporter::SetOpen	include/Gruntz/Teleporter.h	2	ours			fits	a629fac319da	pending	
 file:TextBounds.h	file	TextBounds.h	include/Gruntz/TextBounds.h	1	ours				5139f6e518c2	keep	named for what it holds
 function:GetTextBounds	function	GetTextBounds	include/Gruntz/TextBounds.h	3	ours			not judged: no retail address	2f59ff37fa6a	keep	renamed from GET_TEXT_BOUNDS. done; an inline function gives the same bytes
-file:TileCollisionKind.h	file	TileCollisionKind.h	include/Gruntz/TileCollisionKind.h	127	ours				669cb8376069	pending	
+file:TileCollisionKind.h	file	TileCollisionKind.h	include/Gruntz/TileCollisionKind.h	145	ours				669cb8376069	pending	
 enum:TileCollisionKind	enum	TileCollisionKind	include/Gruntz/TileCollisionKind.h	52	ours				9b6db4b246bc	pending	
 enumerator:TileCollisionKind::TILEKIND_AI_PATH_BLOCKER	enumerator	TileCollisionKind::TILEKIND_AI_PATH_BLOCKER	include/Gruntz/TileCollisionKind.h	2	ours				2ed4e398de7b	pending	
 enumerator:TileCollisionKind::TILEKIND_ARROW_CURRENT	enumerator	TileCollisionKind::TILEKIND_ARROW_CURRENT	include/Gruntz/TileCollisionKind.h	3	ours				2ed4e398de7b	pending	
@@ -8150,7 +8156,7 @@ file:TileCoordMacros.h	file	TileCoordMacros.h	include/Gruntz/TileCoordMacros.h	5
 macro:DECLARE_TILE_CENTER_PIXEL_PAIR	macro	DECLARE_TILE_CENTER_PIXEL_PAIR	include/Gruntz/TileCoordMacros.h	5	ours				5bfa16c224f5	keep	says what it expands to
 macro:DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST	macro	DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST	include/Gruntz/TileCoordMacros.h	0	ours				5bfa16c224f5	keep	one user stores y first in retail
 macro:SET_TILE_CENTER_PIXEL_PAIR	macro	SET_TILE_CENTER_PIXEL_PAIR	include/Gruntz/TileCoordMacros.h	2	ours				5bfa16c224f5	keep	says what it expands to
-file:TileImageSet.h	file	TileImageSet.h	include/Gruntz/TileImageSet.h	121	ours				08718484d44e	keep	CTileImageSet, the base that CGameLevel's inline members use; the derived classes stand behind CGameLevel
+file:TileImageSet.h	file	TileImageSet.h	include/Gruntz/TileImageSet.h	143	ours				08718484d44e	keep	CTileImageSet, the base that CGameLevel's inline members use; the derived classes stand behind CGameLevel
 class:CTileImageSet	class	CTileImageSet	include/Gruntz/TileImageSet.h	14	ours			not judged: no destructor or default constructor has a jump	38594b9750f2	pending	
 enumerator:TILE_IMAGESET_DOUBLE	enumerator	TILE_IMAGESET_DOUBLE	include/Gruntz/TileImageSet.h	2	editor	level-editor-labels.md			c3e61d45bfa5	auto:editor	
 enumerator:TILE_IMAGESET_MASK	enumerator	TILE_IMAGESET_MASK	include/Gruntz/TileImageSet.h	2	editor	level-editor-labels.md			c3e61d45bfa5	auto:editor	
@@ -8168,17 +8174,21 @@ method:CTileImageSet::GetKind	method	CTileImageSet::GetKind	include/Gruntz/TileI
 method:CTileImageSet::GetStride	method	CTileImageSet::GetStride	include/Gruntz/TileImageSet.h	1	ours			not judged: no retail address	b317de354f28	pending	
 method:CTileImageSet::Parse	method	CTileImageSet::Parse	include/Gruntz/TileImageSet.h	1	ours			not judged: no retail address	b317de354f28	pending	
 struct:WwdTileImageRecord	struct	WwdTileImageRecord	include/Gruntz/TileImageSet.h	13	ours			not judged: no destructor or default constructor has a jump	7061f1ee882e	pending	
+file:TileSecretTrigger.h	file	TileSecretTrigger.h	include/Gruntz/TileSecretTrigger.h	2	ours				cc90241d4150	pending	
+class:CTileSecretTrigger	class	CTileSecretTrigger	include/Gruntz/TileSecretTrigger.h	3	rtti	RTTI class CTileSecretTrigger		fits	cdfba7ae26d9	auto:rtti	
+method:CTileSecretTrigger::GetUserClassType	method	CTileSecretTrigger::GetUserClassType	include/Gruntz/TileSecretTrigger.h	0	ours			fits	ac7e73d14469	pending	reopened (was proven; changed: owner) jump table: 70 of 70 (was GetTypeTag)
 file:TileSnapMacros.h	file	TileSnapMacros.h	include/Gruntz/TileSnapMacros.h	6	ours				9c690cedeb45	pending	
 macro:SNAP_OBJECT_TO_TILE_CENTER	macro	SNAP_OBJECT_TO_TILE_CENTER	include/Gruntz/TileSnapMacros.h	3	ours				36d4b012944d	pending	
 macro:SNAP_OBJECT_TO_TILE_CENTER_COPY	macro	SNAP_OBJECT_TO_TILE_CENTER_COPY	include/Gruntz/TileSnapMacros.h	0	ours				36d4b012944d	pending	
 macro:SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS	macro	SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS	include/Gruntz/TileSnapMacros.h	4	ours				36d4b012944d	pending	
-file:TileTrigger.h	file	TileTrigger.h	include/Gruntz/TileTrigger.h	2	ours				5899def07e86	keep	the logics derived from CTileTrigger
-class:CCoveredPowerup	class	CCoveredPowerup	include/Gruntz/TileTrigger.h	3	rtti	RTTI class CCoveredPowerup		fits	75d9c3ba1ba6	auto:rtti	
-class:CGiantRock	class	CGiantRock	include/Gruntz/TileTrigger.h	3	rtti	RTTI class CGiantRock		fits	75d9c3ba1ba6	auto:rtti	
-class:CTileSecretTrigger	class	CTileSecretTrigger	include/Gruntz/TileTrigger.h	3	rtti	RTTI class CTileSecretTrigger		fits	75d9c3ba1ba6	auto:rtti	
-method:CCoveredPowerup::GetUserClassType	method	CCoveredPowerup::GetUserClassType	include/Gruntz/TileTrigger.h	0	ours			fits	df318fdc19ab	proven	jump table: 70 of 70 (was GetTypeTag)
-method:CGiantRock::GetUserClassType	method	CGiantRock::GetUserClassType	include/Gruntz/TileTrigger.h	0	ours			fits	df318fdc19ab	proven	jump table: 70 of 70 (was GetTypeTag)
-method:CTileSecretTrigger::GetUserClassType	method	CTileSecretTrigger::GetUserClassType	include/Gruntz/TileTrigger.h	0	ours			fits	df318fdc19ab	proven	jump table: 70 of 70 (was GetTypeTag)
+file:TileTrigger.h	file	TileTrigger.h	include/Gruntz/TileTrigger.h	4	ours				5899def07e86	keep	the logics derived from CTileTrigger
+class:CTileTrigger	class	CTileTrigger	include/Gruntz/TileTrigger.h	18	rtti	RTTI class CTileTrigger		fits	75d9c3ba1ba6	auto:rtti	
+global:CTileTrigger::m_stateMap	global	CTileTrigger::m_stateMap	include/Gruntz/TileTrigger.h	1	ours				6b4a39d52dbb	pending	reopened (was proven; changed: owner) bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CTileTrigger>::s_table)
+method:CTileTrigger::Archive	method	CTileTrigger::Archive	include/Gruntz/TileTrigger.h	0	ours			fits	df318fdc19ab	pending	reopened (was proven; changed: owner) jump table: the family Archive, fits its slot (was SerializeDispatch)
+method:CTileTrigger::BuildStateMap	method	CTileTrigger::BuildStateMap	include/Gruntz/TileTrigger.h	4	ours			fits	df318fdc19ab	pending	reopened (was proven; changed: owner) jump table: 32 of 32 logics (was RegisterActs)
+method:CTileTrigger::GetUserClassType	method	CTileTrigger::GetUserClassType	include/Gruntz/TileTrigger.h	0	ours			fits	df318fdc19ab	pending	reopened (was proven; changed: owner) jump table: 70 of 70 (was GetTypeTag)
+method:CTileTrigger::Idle	method	CTileTrigger::Idle	include/Gruntz/TileTrigger.h	1	ours			fits	df318fdc19ab	pending	reopened (was proven; changed: owner) jump table: state "A", as the third list says (was AdvanceAnim)
+method:CTileTrigger::ProcessState	method	CTileTrigger::ProcessState	include/Gruntz/TileTrigger.h	0	ours			fits	df318fdc19ab	pending	reopened (was proven; changed: owner) jump table: 52 of 52 logics (was FireActivation)
 file:TileTriggerErrorMacros.h	file	TileTriggerErrorMacros.h	include/Gruntz/TileTriggerErrorMacros.h	1	ours				98b0c2e9da57	keep	names what the file holds
 macro:REPORT_TILE_TRIGGER_ERROR	macro	REPORT_TILE_TRIGGER_ERROR	include/Gruntz/TileTriggerErrorMacros.h	20	ours				298ee099f081	keep	names what it expands to
 file:TileTriggerLogic.h	file	TileTriggerLogic.h	include/Gruntz/TileTriggerLogic.h	104	ours				5eacbfa6114e	keep	CTileTriggerLogic and its derived logics
@@ -8469,7 +8479,6 @@ method:CUFO::Archive	method	CUFO::Archive	include/Gruntz/Ufo.h	0	ours			fits	aa2
 method:CUFO::GetUserClassType	method	CUFO::GetUserClassType	include/Gruntz/Ufo.h	0	ours			fits	aa2b18ffbc26	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CUFO::Moving	method	CUFO::Moving	include/Gruntz/Ufo.h	0	ours			fits	aa2b18ffbc26	proven	jump table: 3 of 3 (was UpdateMovement)
 file:UserLogic.h	file	UserLogic.h	include/Gruntz/UserLogic.h	139	ours				336ce941ac99	pending	
-class:CTileTrigger	class	CTileTrigger	include/Gruntz/UserLogic.h	18	rtti	RTTI class CTileTrigger		fits	1478f6e8e213	auto:rtti	
 class:CUserBase	class	CUserBase	include/Gruntz/UserLogic.h	2	rtti	RTTI class CUserBase		fits	1478f6e8e213	auto:rtti	
 class:CUserLogic	class	CUserLogic	include/Gruntz/UserLogic.h	258	rtti	RTTI class CUserLogic		fits	1478f6e8e213	auto:rtti	
 class:CWapX	class	CWapX	include/Gruntz/UserLogic.h	177	rtti	RTTI class CWapX		fits	1478f6e8e213	auto:rtti	
@@ -8487,7 +8496,6 @@ field:CWapX::m_gameObject	field	CWapX::m_gameObject	include/Gruntz/UserLogic.h	3
 field:CWapX::m_ownerLogicRecord	field	CWapX::m_ownerLogicRecord	include/Gruntz/UserLogic.h	17	ours				c17dd26e94db	pending	
 field:CWapX::m_previousAnimation	field	CWapX::m_previousAnimation	include/Gruntz/UserLogic.h	10	ours				c17dd26e94db	pending	
 field:CWapX::m_wwdObject	field	CWapX::m_wwdObject	include/Gruntz/UserLogic.h	210	ours				c17dd26e94db	pending	
-global:CTileTrigger::m_stateMap	global	CTileTrigger::m_stateMap	include/Gruntz/UserLogic.h	1	ours				cb51ab2c0411	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CTileTrigger>::s_table)
 global:g_logicTypesRegistered	global	g_logicTypesRegistered	include/Gruntz/UserLogic.h	5	ours				cb51ab2c0411	pending	
 macro:ADVANCE_CURRENT_ANIMATION_CURSOR	macro	ADVANCE_CURRENT_ANIMATION_CURSOR	include/Gruntz/UserLogic.h	5	ours				87824320a920	pending	
 macro:APPLY_FIRST_ANIMATION_FRAME_SPRITE	macro	APPLY_FIRST_ANIMATION_FRAME_SPRITE	include/Gruntz/UserLogic.h	3	ours				87824320a920	pending	
@@ -8507,11 +8515,6 @@ macro:SET_ANIMATION_ACT	macro	SET_ANIMATION_ACT	include/Gruntz/UserLogic.h	99	ou
 macro:SET_OBJECT_AREA	macro	SET_OBJECT_AREA	include/Gruntz/UserLogic.h	3	ours				87824320a920	pending	
 macro:SET_OBJECT_FLAGS_INLINE	macro	SET_OBJECT_FLAGS_INLINE	include/Gruntz/UserLogic.h	0	ours				87824320a920	pending	
 macro:USERLOGIC_ATTACH_TO_OBJECT	macro	USERLOGIC_ATTACH_TO_OBJECT	include/Gruntz/UserLogic.h	1	ours				87824320a920	pending	
-method:CTileTrigger::Archive	method	CTileTrigger::Archive	include/Gruntz/UserLogic.h	0	ours			fits	8cd747b7efcb	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
-method:CTileTrigger::BuildStateMap	method	CTileTrigger::BuildStateMap	include/Gruntz/UserLogic.h	4	ours			fits	8cd747b7efcb	proven	jump table: 32 of 32 logics (was RegisterActs)
-method:CTileTrigger::GetUserClassType	method	CTileTrigger::GetUserClassType	include/Gruntz/UserLogic.h	0	ours			fits	8cd747b7efcb	proven	jump table: 70 of 70 (was GetTypeTag)
-method:CTileTrigger::Idle	method	CTileTrigger::Idle	include/Gruntz/UserLogic.h	1	ours			fits	8cd747b7efcb	proven	jump table: state "A", as the third list says (was AdvanceAnim)
-method:CTileTrigger::ProcessState	method	CTileTrigger::ProcessState	include/Gruntz/UserLogic.h	0	ours			fits	8cd747b7efcb	proven	jump table: 52 of 52 logics (was FireActivation)
 method:CUserBase::Archive	method	CUserBase::Archive	include/Gruntz/UserLogic.h	0	ours			fits	8cd747b7efcb	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CUserBase::GetUserClassType	method	CUserBase::GetUserClassType	include/Gruntz/UserLogic.h	0	ours			fits	8cd747b7efcb	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CUserLogic::Archive	method	CUserLogic::Archive	include/Gruntz/UserLogic.h	59	ours			not judged: library object	8cd747b7efcb	keep	inferred: jump table: the family Archive, whose overrides share one signature; this class has no jump of its own (was SerializeDispatch)
@@ -8551,7 +8554,7 @@ method:CWapX::SetImageSetByName	method	CWapX::SetImageSetByName	include/Gruntz/U
 method:CWapX::SetObjectFlags	method	CWapX::SetObjectFlags	include/Gruntz/UserLogic.h	116	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CWapX::Show	method	CWapX::Show	include/Gruntz/UserLogic.h	5	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CWapX::SwitchAnimationByName	method	CWapX::SwitchAnimationByName	include/Gruntz/UserLogic.h	56	ours			not judged: no retail address	8cd747b7efcb	pending	
-typedef:CActHandler	typedef	CActHandler	include/Gruntz/UserLogic.h	79	ours				9a86839d711d	pending	
+typedef:CActHandler	typedef	CActHandler	include/Gruntz/UserLogic.h	78	ours				9a86839d711d	pending	
 typedef:CUserLogic::ActCallback	typedef	CUserLogic::ActCallback	include/Gruntz/UserLogic.h	2	ours				9a86839d711d	pending	
 file:Utils.h	file	Utils.h	include/Gruntz/Utils.h	9	ours				aa61755c7eea	pending	
 function:BlockScreenSaver	function	BlockScreenSaver	include/Gruntz/Utils.h	8	ours			out	b038a17c856b	pending	
@@ -8919,7 +8922,7 @@ global:g_hInstance	global	g_hInstance	include/Gruntz/WinMain.h	6	ours				ae81f08
 global:g_versionMajor	global	g_versionMajor	include/Gruntz/WinMain.h	3	ours				ae81f083c213	pending	
 global:g_versionMid	global	g_versionMid	include/Gruntz/WinMain.h	3	ours				ae81f083c213	pending	
 global:g_versionMinor	global	g_versionMinor	include/Gruntz/WinMain.h	3	ours				ae81f083c213	pending	
-file:WorldMgr.h	file	WorldMgr.h	include/Gruntz/WorldMgr.h	118	ours				9e9e4564c84f	keep	named for its class, as Monolith names its files
+file:WorldMgr.h	file	WorldMgr.h	include/Gruntz/WorldMgr.h	140	ours				9e9e4564c84f	keep	named for its class, as Monolith names its files
 class:CWorldMgr	class	CWorldMgr	include/Gruntz/WorldMgr.h	126	ours			not judged: no destructor or default constructor has a jump	b069a76ecba3	proven	jump table: ActivateObjects (0.10%) and DeactivateObjects (0.05%), a pair in plain words, fit their narrow slots with this class
 enumerator:LEVEL_EXTENDED_PLANE_COUNT	enumerator	LEVEL_EXTENDED_PLANE_COUNT	include/Gruntz/WorldMgr.h	1	ours				92c352f7f369	keep	fewer than four planes means no extended planes to read
 field:CWorldMgr::m_checksum	field	CWorldMgr::m_checksum	include/Gruntz/WorldMgr.h	2	ours				6585a813fa13	keep	renamed from CGameLevel::m_checksum. the checksum word of the loaded WWD header
@@ -10753,7 +10756,7 @@ file:ObjectActivationGrid.h	file	ObjectActivationGrid.h	include/Wwd/ObjectActiva
 method:CObjectActivationGrid::OnFound	method	CObjectActivationGrid::OnFound	include/Wwd/ObjectActivationGrid.h	0	ours			not judged: library object	fb860d12541a	keep	override of the CWwdGrid callback
 struct:CObjectActivationGrid	struct	CObjectActivationGrid	include/Wwd/ObjectActivationGrid.h	4	ours			not judged: no destructor or default constructor has a jump	39b6628fed3a	todo	@identity-TODO stays: CWwdGrid subclass whose OnFound puts the found object back into the active list; no RTTI (engine library), no string; Claw and Get Medieval hold the same destructor bytes
 file:PageInline.h	file	PageInline.h	include/Wwd/PageInline.h	2	ours				17a53db8b9e6	keep	renamed from RenderSurfaceInline.h. renamed from DrawSubWorkerInline.h. done: RenderSurfaceInline.h; one inline member of CRenderSurface
-file:PageMgr.h	file	PageMgr.h	include/Wwd/PageMgr.h	56	ours				7267d47158c2	keep	renamed from DDrawSubMgrPages.h. done: PageMgr.h; the pages' manager and their base
+file:PageMgr.h	file	PageMgr.h	include/Wwd/PageMgr.h	147	ours				7267d47158c2	keep	renamed from DDrawSubMgrPages.h. done: PageMgr.h; the pages' manager and their base
 class:CPage	class	CPage	include/Wwd/PageMgr.h	29	ours			not judged: no destructor or default constructor has a jump	c20315f60e46	proven	Claw RTTI gives CVirtPage the bases CPage, CWapObj, CObject, and slot 9 of its vtable (1998-01-06, 0x51c114) is the first Init of this class, byte for byte
 class:CPageMgr	class	CPageMgr	include/Wwd/PageMgr.h	32	ours			not judged: no destructor or default constructor has a jump	c20315f60e46	keep	renamed from CDisplayBuffers. done: CPageMgr, inferred: it makes the three pages, beside CDynamicMgr, CLogicMgr, CAniMgr and CSoundMgr
 enum:DDrawPageKind	enum	DDrawPageKind	include/Wwd/PageMgr.h	5	ours				de10cda2d828	keep	the id a page is made with and tests
@@ -10802,7 +10805,7 @@ method:CPageMgr::Term	method	CPageMgr::Term	include/Wwd/PageMgr.h	1	ours			not j
 method:CPageMgr::UnloadOverlay	method	CPageMgr::UnloadOverlay	include/Wwd/PageMgr.h	0	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::UnloadOverlay. does what it says; read with every caller
 file:PageMgrInline.h	file	PageMgrInline.h	include/Wwd/PageMgrInline.h	2	ours				68d0345fcf89	pending	
 function:FlipFrontAndRestoreOverlay	function	FlipFrontAndRestoreOverlay	include/Wwd/PageMgrInline.h	3	ours			not judged: no retail address	6922b48d7fa6	pending	reopened (was rename:FlipPages; changed: owner) proposal: an inline member of CDisplayBuffers; the overlay is copied to the back buffer, not restored
-file:Plane.h	file	Plane.h	include/Wwd/Plane.h	120	ours				9457efe25933	keep	named for its class, as Monolith names its files
+file:Plane.h	file	Plane.h	include/Wwd/Plane.h	142	ours				9457efe25933	keep	named for its class, as Monolith names its files
 class:CPlane	class	CPlane	include/Wwd/Plane.h	101	ours			not judged: no destructor or default constructor has a jump	d06b69883855	proven	jump table: SetValue (0.10%), GetValue (0.10%) and Align (0.02%) fit their narrow slots with this class, plain names all three; the level editors say Plane
 field:CPlane::m_fillFx	field	CPlane::m_fillFx	include/Wwd/Plane.h	15	ours				81bd1575a655	pending	
 field:CPlane::m_imageSets	field	CPlane::m_imageSets	include/Wwd/Plane.h	4	ours				81bd1575a655	pending	
@@ -10962,7 +10965,7 @@ method:CTransientPixel::Render	method	CTransientPixel::Render	include/Wwd/Transi
 method:CTransientPixel::Term	method	CTransientPixel::Term	include/Wwd/TransientItems.h	1	ours			not judged: library object	d113ac8f95d3	pending	
 struct:CTransientImage	struct	CTransientImage	include/Wwd/TransientItems.h	22	ours			not judged: no destructor or default constructor has a jump	3e387298c6bd	pending	
 struct:CTransientPixel	struct	CTransientPixel	include/Wwd/TransientItems.h	10	ours			not judged: no destructor or default constructor has a jump	3e387298c6bd	pending	
-file:VirtPage.h	file	VirtPage.h	include/Wwd/VirtPage.h	45	ours				e25ae660a089	keep	renamed from DDrawSurfacePair.h. done: VirtPage.h; CVirtPage and the front page
+file:VirtPage.h	file	VirtPage.h	include/Wwd/VirtPage.h	146	ours				e25ae660a089	keep	renamed from DDrawSurfacePair.h. done: VirtPage.h; CVirtPage and the front page
 class:CFrontPage	class	CFrontPage	include/Wwd/VirtPage.h	13	ours			not judged: no destructor or default constructor has a jump	bda991a0d574	keep	renamed from CDDrawFrontSurface. inferred: the third page, beside CVirtPage under CPage; its own name is in no RTTI
 class:CVirtPage	class	CVirtPage	include/Wwd/VirtPage.h	210	ours			not judged: no destructor or default constructor has a jump	bda991a0d574	keep	inferred: jump table, Draw of CLevelTimer, CMiniMap and CGruntzChatBox, protected CPlay::DrawCursor(CVirtPage*); Claw's RTTI names a CVirtPage
 enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	enumerator	RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	include/Wwd/VirtPage.h	6	ours				85306d87775d	keep	the flags of CVirtPage::Init
@@ -11015,7 +11018,7 @@ enumerator:WwdAnimStepMode::WWDSTEP_LAST	enumerator	WwdAnimStepMode::WWDSTEP_LAS
 enumerator:WwdAnimStepMode::WWDSTEP_NEXT	enumerator	WwdAnimStepMode::WWDSTEP_NEXT	include/Wwd/WwdAnimStepMode.h	1	ours				d9cc89ebd842	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WwdAnimStepMode::WWDSTEP_PREV	enumerator	WwdAnimStepMode::WWDSTEP_PREV	include/Wwd/WwdAnimStepMode.h	1	ours				d9cc89ebd842	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WwdAnimStepMode::WWDSTEP_SET	enumerator	WwdAnimStepMode::WWDSTEP_SET	include/Wwd/WwdAnimStepMode.h	1	ours				d9cc89ebd842	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-file:WwdFile.h	file	WwdFile.h	include/Wwd/WwdFile.h	118	ours				df0e9c3834a9	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+file:WwdFile.h	file	WwdFile.h	include/Wwd/WwdFile.h	140	ours				df0e9c3834a9	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 class:WwdFile	class	WwdFile	include/Wwd/WwdFile.h	4	ours			not judged: no destructor or default constructor has a jump	6c8a0120e575	todo	two static functions grouped as a class; defined outside the lane
 enumerator:WWD_PLANE_HEADER_SIZE	enumerator	WWD_PLANE_HEADER_SIZE	include/Wwd/WwdFile.h	1	ours				8e19a0e9f35d	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 field:PlaneObjectRecord::m_addFlags	field	PlaneObjectRecord::m_addFlags	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
@@ -11123,7 +11126,7 @@ struct:WwdHeader	struct	WwdHeader	include/Wwd/WwdFile.h	26	ours			not judged: no
 struct:WwdPlaneHeader	struct	WwdPlaneHeader	include/Wwd/WwdFile.h	6	ours			not judged: no destructor or default constructor has a jump	0c9325b1e340	keep	our name; no native witness, fits its uses
 struct:WwdTileDescTable	struct	WwdTileDescTable	include/Wwd/WwdFile.h	4	ours			not judged: no destructor or default constructor has a jump	0c9325b1e340	keep	our name; no native witness, fits its uses
 typedef:Bytef	typedef	Bytef	include/Wwd/WwdFile.h	4	ours				816d720f1d10	todo	hand-rolled zlib type (u8); include <zlib.h> instead; note zlib uLong is unsigned long, ours is u32 (cross-file: GameLevel.h uses Bytef)
-file:WwdFlags.h	file	WwdFlags.h	include/Wwd/WwdFlags.h	118	ours				cfc8ac139a42	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+file:WwdFlags.h	file	WwdFlags.h	include/Wwd/WwdFlags.h	140	ours				cfc8ac139a42	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:WWD_FLAG_COMPRESS	enumerator	WWD_FLAG_COMPRESS	include/Wwd/WwdFlags.h	2	editor	level-editor-labels.md			f0a3c40193c6	auto:editor	
 enumerator:WWD_FLAG_USE_Z_COORDS	enumerator	WWD_FLAG_USE_Z_COORDS	include/Wwd/WwdFlags.h	1	editor	level-editor-labels.md			f0a3c40193c6	auto:editor	
 typedef:WwdFlags	typedef	WwdFlags	include/Wwd/WwdFlags.h	0	ours				e824745f3c37	keep	our name; no native witness, fits its uses
@@ -11172,7 +11175,7 @@ enumerator:WWD_OBJECT_TYPE_SHOT	enumerator	WWD_OBJECT_TYPE_SHOT	include/Wwd/WwdO
 enumerator:WWD_OBJECT_TYPE_SPECIAL	enumerator	WWD_OBJECT_TYPE_SPECIAL	include/Wwd/WwdObjectType.h	3	editor	level-editor-labels.md			e25dbaacce70	auto:editor	
 enumerator:WWD_OBJECT_TYPE_USER_1	enumerator	WWD_OBJECT_TYPE_USER_1	include/Wwd/WwdObjectType.h	2	editor	level-editor-labels.md			e25dbaacce70	auto:editor	
 typedef:WwdObjectType	typedef	WwdObjectType	include/Wwd/WwdObjectType.h	13	ours				fa168092bfb2	keep	our name; no native witness, fits its uses
-file:WwdPlaneFlags.h	file	WwdPlaneFlags.h	include/Wwd/WwdPlaneFlags.h	120	ours				0c79e753a233	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+file:WwdPlaneFlags.h	file	WwdPlaneFlags.h	include/Wwd/WwdPlaneFlags.h	142	ours				0c79e753a233	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:WWD_PLANE_FLAG_AUTO_TILE_SIZE	enumerator	WWD_PLANE_FLAG_AUTO_TILE_SIZE	include/Wwd/WwdPlaneFlags.h	1	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
 enumerator:WWD_PLANE_FLAG_MAIN_PLANE	enumerator	WWD_PLANE_FLAG_MAIN_PLANE	include/Wwd/WwdPlaneFlags.h	8	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
 enumerator:WWD_PLANE_FLAG_NO_DRAW	enumerator	WWD_PLANE_FLAG_NO_DRAW	include/Wwd/WwdPlaneFlags.h	7	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
@@ -11222,7 +11225,7 @@ method:CWwdSpatialMgr::SetLargeRegionSize	method	CWwdSpatialMgr::SetLargeRegionS
 method:CWwdSpatialMgr::SetSmallRegionSize	method	CWwdSpatialMgr::SetSmallRegionSize	include/Wwd/WwdSpatialMgr.h	2	ours			not judged: no retail address	1623de110203	pending	
 struct:CWwdSpatialMgr	struct	CWwdSpatialMgr	include/Wwd/WwdSpatialMgr.h	20	ours			not judged: no destructor or default constructor has a jump	af5f675dd8ee	keep	our name; no native witness, fits its uses
 file:WwdSpatialMgrInline.h	file	WwdSpatialMgrInline.h	include/Wwd/WwdSpatialMgrInline.h	1	ours				ac4760697eaa	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
-file:WwdTileHandle.h	file	WwdTileHandle.h	include/Wwd/WwdTileHandle.h	118	ours				c8402e6b8633	keep	the special values of a tile handle
+file:WwdTileHandle.h	file	WwdTileHandle.h	include/Wwd/WwdTileHandle.h	140	ours				c8402e6b8633	keep	the special values of a tile handle
 enumerator:WWD_TILE_FILLED	enumerator	WWD_TILE_FILLED	include/Wwd/WwdTileHandle.h	14	editor	level-editor-labels.md			bb7ed7aad885	auto:editor	
 enumerator:WWD_TILE_IMAGE_SET_INDEX_MASK	enumerator	WWD_TILE_IMAGE_SET_INDEX_MASK	include/Wwd/WwdTileHandle.h	13	ours				8243c0639f75	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 file:BitSet.h	file	BitSet.h	include/ZTools/BitSet.h	148	ours				9b130c2e0d5b	pending	
@@ -11362,7 +11365,7 @@ typedef:stvf_t	typedef	stvf_t	include/ZTools/PTree.h	3	ours				9e6dc51ec9ca	pend
 typedef:vf_t	typedef	vf_t	include/ZTools/PTree.h	0	ours				9e6dc51ec9ca	pending	
 file:PlacementNew.h	file	PlacementNew.h	include/ZTools/PlacementNew.h	139	ours				f3066c1e88af	pending	
 file:ZDArray.h	file	ZDArray.h	include/ZTools/ZDArray.h	139	ours				0be9600823d4	pending	
-class:zDArray	class	zDArray	include/ZTools/ZDArray.h	8	rtti	RTTI template zDArray		not judged: no destructor or default constructor has a jump	89f6301121cf	auto:rtti	
+class:zDArray	class	zDArray	include/ZTools/ZDArray.h	7	rtti	RTTI template zDArray		not judged: no destructor or default constructor has a jump	89f6301121cf	auto:rtti	
 method:zDArray::extend	method	zDArray::extend	include/ZTools/ZDArray.h	0	ours			not judged: no retail address	f56cb29bd9ce	pending	
 file:ZVec.h	file	ZVec.h	include/ZTools/ZVec.h	142	ours				e224902c6bc1	pending	
 class:_zdvec	class	_zdvec	include/ZTools/ZVec.h	4	rtti	RTTI class _zdvec		not judged: no destructor or default constructor has a jump	18d938a61df5	auto:rtti	
