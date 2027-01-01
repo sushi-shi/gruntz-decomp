@@ -9,7 +9,6 @@
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SetList.h>
-#include <Gruntz/SetListInline.h>
 #include <Gruntz/SoundMgr.h>
 #include <Image/CImage.h>
 #include <RezMgr/rezmgr.h>

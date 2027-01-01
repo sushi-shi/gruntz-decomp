@@ -5,6 +5,7 @@
 
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordNode.h>
+#include <Gruntz/CoordPool.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
@@ -22,8 +23,13 @@
 #include <Gruntz/Timer.h>
 #include <Gruntz/View.h>
 #include <Gruntz/ViewportResizeMode.h>
+#include <Gruntz/WorldMgr.h>
 #include <Wap/Wap.h>
+#include <Wwd/PageMgr.h>
+#include <Wwd/TransientDrawList.h>
 #include <Wwd/WwdObjectType.h>
+
+#include <string.h>
 
 class CMidiMgr;
 class CMidi;
@@ -72,11 +78,21 @@ GZ_ENUM_CONST_END(CameraBookmarkLimit)
 
 class CPlay : public CState {
 public:
-    inline void SetSavedGameTimeMs(u32 timeMs);
-    inline void ClearSaveSlot();
-    inline void SetCompletedFinalLevel(b32 completed);
-    inline void SetReturningToMenu(b32 returning);
-    inline void SetInitialFramePending(b32 pending);
+    void SetSavedGameTimeMs(u32 timeMs) {
+        m_savedGameTimeMs = timeMs;
+    }
+    void ClearSaveSlot() {
+        memset(&m_saveSlot, 0, sizeof(m_saveSlot));
+    }
+    void SetCompletedFinalLevel(b32 completed) {
+        m_completedFinalLevel = completed;
+    }
+    void SetReturningToMenu(b32 returning) {
+        m_returningToMenu = returning;
+    }
+    void SetInitialFramePending(b32 pending) {
+        m_initialFramePending = pending;
+    }
 
     CGruntzStatusBar* GetStatusBar() const {
         return m_statusBar;
@@ -199,9 +215,32 @@ public:
     i32 CameraBookmarkCount() {
         return m_cameraBookmarks.GetSize();
     }
-    inline void FreeLevelTimer();
-    inline void FreeStartMarkers();
-    inline void FreePlacedObjectCells(i32 group);
+    void FreeLevelTimer() {
+        CLevelTimer* timer = m_levelTimer;
+        if (timer != NULL) {
+            timer->Term();
+            delete timer;
+            m_levelTimer = NULL;
+        }
+    }
+    void FreeStartMarkers() {
+        for (i32 i = 0; i < StartMarkerCount(); i++) {
+            Coord* node = StartMarkerAt(i);
+            if (node != NULL) {
+                g_coordPool.Push(node);
+            }
+        }
+        m_startMarkers.RemoveAll();
+    }
+    void FreePlacedObjectCells(i32 group) {
+        for (i32 i = 0; i < PlacedObjectCellCount(group); i++) {
+            Coord* node = PlacedObjectCellAt(group, i);
+            if (node != NULL) {
+                g_coordPool.Push(node);
+            }
+        }
+        m_placedObjectCells[group].RemoveAll();
+    }
 
 protected:
     b32 RestoreCursorBackground();
@@ -228,8 +267,20 @@ public:
     b32 ChangeView();
     i32 GetMidi();
     inline void UpdateAmbientMusic();
-    inline void DrawVisibleWorld();
-    inline void DrawWorldView();
+    void DrawVisibleWorld() {
+        m_world->m_level->Draw(m_world->GetPageMgr()->GetBackPage(), m_world->GetDynamicMgr());
+        m_world->m_transientDrawList->RenderAndPrune(
+            m_world->GetPageMgr()->GetBackPage(),
+            m_world->GetPageMgr()->GetOverlayPage()
+        );
+    }
+    void DrawWorldView() {
+        if (m_darknessCurseActive != false) {
+            DrawDarknessView();
+        } else {
+            DrawVisibleWorld();
+        }
+    }
     void ShowCursorSnapSprite();
     b32 DoBlackScreen(b32 active);
     b32 SetTinyViewportCurse(b32 active);

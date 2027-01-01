@@ -4,12 +4,15 @@
 #include <rva.h>
 
 #include <Enums.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Ints.h>
+
+#include <string.h>
 
 class CTriggerMgr;
 struct tagRECT;
@@ -103,12 +106,28 @@ public:
         i32 tileX,
         i32 tileY,
         i32 cellKey,
-        const tagRECT* rects,
+        const RECT* rects,
         i32 tileToken,
         i32 dutyOnSpan,
         i32 leadInSpan,
         i32 dutyOffSpan
-    );
+    ) {
+        if (m_initialized != false) {
+            return false;
+        }
+        memcpy(m_linkKeys, rects, sizeof(m_linkKeys));
+        return Setup(
+            owner,
+            typeTag,
+            tileX,
+            tileY,
+            cellKey,
+            tileToken,
+            dutyOnSpan,
+            leadInSpan,
+            dutyOffSpan
+        );
+    }
 
     b32 Setup(
         CTriggerMgr* owner,
@@ -120,7 +139,28 @@ public:
         i32 dutyOnSpan,
         i32 leadInSpan,
         i32 dutyOffSpan
-    );
+    ) {
+        if (m_initialized != false) {
+            return false;
+        }
+        m_typeId = typeTag;
+        m_tileX = tileX;
+        m_tileY = tileY;
+        m_cellKey = cellKey;
+        m_owner = owner;
+        m_initialized = true;
+        m_startClock = g_frameTime;
+        m_dutyOn = false;
+        m_dutyOnSpan = dutyOnSpan;
+        m_replacementTile = tileToken;
+        m_leadInSpan = leadInSpan;
+        m_dutyOffSpan = dutyOffSpan;
+        if (typeTag != TRIGID_COVERED_POWERUP && m_dutyOffSpan == 0) {
+            m_dutyOffSpan = dutyOnSpan;
+        }
+        m_startClock = g_frameTime;
+        return true;
+    }
 
     b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
     b32 Save(CArchiver* s);
@@ -183,7 +223,29 @@ public:
         PickupType pickupType,
         i32 textId,
         i32 pickupFaceDirection
-    );
+    ) {
+        if (m_initialized != false) {
+            return false;
+        }
+        memcpy(m_replacementTiles, replacementTiles, sizeof(m_replacementTiles));
+        m_pickupType = pickupType;
+        m_textId = textId;
+        m_typeId = TRIGID_GIANT_ROCK;
+        m_tileX = tileX;
+        m_tileY = tileY;
+        m_cellKey = cellKey;
+        m_owner = owner;
+        m_initialized = true;
+        m_startClock = g_frameTime;
+        m_dutyOn = false;
+        m_dutyOnSpan = 0;
+        m_replacementTile = 0;
+        m_leadInSpan = 0;
+        m_dutyOffSpan = 0;
+        m_startClock = g_frameTime;
+        m_dutyOffSpan = pickupFaceDirection;
+        return true;
+    }
 
     b32 Destroy();
 

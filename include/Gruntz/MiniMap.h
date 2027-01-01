@@ -41,8 +41,21 @@ public:
     void SetTileColor(unsigned long tile, u16 color) {
         m_tileColors[tile] = color;
     }
-    void SetTileColors(unsigned long x1, unsigned long x2, u16 color);
-    void GetTileColor(i32 tileId, u16& color);
+    RVA(0x000a4840, 0x32)
+    void SetTileColors(unsigned long x1, unsigned long x2, u16 color) {
+        if (x1 <= x2) {
+            for (; x1 <= x2; x1++) {
+                m_tileColors[x1] = color;
+            }
+        }
+    }
+    void GetTileColor(i32 tileId, u16& color) {
+        if (static_cast<u32>(tileId) >= MINIMAP_TILE_COLOR_COUNT) {
+            color = 0;
+        } else {
+            color = m_tileColors[tileId];
+        }
+    }
 
     b32 OnLButtonDown(u16 unusedFlags, i32 cursorX, i32 cursorY);
     b32 OnLButtonUp(u16 unusedFlags, i32 unusedX, i32 unusedY);

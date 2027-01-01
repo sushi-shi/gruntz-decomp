@@ -17,7 +17,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SetList.h>
-#include <Gruntz/SetListInline.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>

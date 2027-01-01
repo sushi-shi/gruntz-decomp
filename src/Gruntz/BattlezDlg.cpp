@@ -39,18 +39,6 @@ b32 g_battlezResetOptions;
 
 static LRESULT CALLBACK BattlezMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
-inline CWnd* CBattlezDlg::GetMapEdit() {
-    return GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
-}
-
-inline void CBattlezDlg::UpdateOkButton() {
-    if (GetType(1) || GetType(2) || GetType(3)) {
-        GetDlgItem(IDOK)->EnableWindow(true);
-    } else {
-        GetDlgItem(IDOK)->EnableWindow(false);
-    }
-}
-
 RVA_COMPGEN(0x00014b10, 0x5, ?OnPaint@CWnd@@IAEXXZ)
 
 RVA(0x00014b30, 0x64)

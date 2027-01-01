@@ -111,9 +111,15 @@ public:
     );
 
     i32 UpdateIcons();
-
     static b32
-    UpdateIconImage(CImageSet* const& frames, i32 frameIndex, i32& previousIndex, CImage*& image);
+    UpdateIconImage(CImageSet* const& frames, i32 frameIndex, i32& previousIndex, CImage*& image) {
+        if (previousIndex == frameIndex) {
+            return false;
+        }
+        image = frames->GetAt(frameIndex);
+        previousIndex = frameIndex;
+        return true;
+    }
 
     CImage* m_healthBackgroundImage;
     CImage* m_healthIconImage;

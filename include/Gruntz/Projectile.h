@@ -41,7 +41,12 @@ public:
     i32 Idle();
     void ScanTargets(b32 returned);
     b32 StartSoundLoop(const char* key);
-    void StopSound();
+    void StopSound() {
+        if (m_sound != NULL) {
+            m_sound->Stop();
+            m_sound = NULL;
+        }
+    }
     virtual void Move() OVERRIDE;
 
     PickupType m_weaponType;

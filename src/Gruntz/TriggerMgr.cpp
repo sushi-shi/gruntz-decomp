@@ -14,7 +14,6 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TileTriggerLogic.h>
-#include <Gruntz/TileTriggerLogicInline.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>

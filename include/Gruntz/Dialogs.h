@@ -5,6 +5,7 @@
 
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
+#include <Gruntz/MultiStartDlgCtrlId.h>
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/ObList.h>
 #include <Gruntz/PlayerSlot.h>
@@ -67,8 +68,16 @@ GZ_ENUM_CONST_END(MultiStartTimerId)
 class CConMgr;
 
 class CBattlezDlg : public CDialog {
-    inline CWnd* GetMapEdit();
-    inline void UpdateOkButton();
+    CWnd* GetMapEdit() {
+        return GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
+    }
+    void UpdateOkButton() {
+        if (GetType(1) || GetType(2) || GetType(3)) {
+            GetDlgItem(IDOK)->EnableWindow(true);
+        } else {
+            GetDlgItem(IDOK)->EnableWindow(false);
+        }
+    }
 
 public:
     enum {

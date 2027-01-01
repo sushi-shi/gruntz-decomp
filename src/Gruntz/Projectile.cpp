@@ -71,13 +71,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-inline void CProjectile::StopSound() {
-    if (m_sound != NULL) {
-        m_sound->Stop();
-        m_sound = NULL;
-    }
-}
-
 #define SET_FLIGHT_ANIMATION(index)                                                                \
     if (m_wwdObject->GetAnimationCursor().GetAnimation() != m_animations[index]) {                 \
         SetAni(m_animations[index], false);                                                        \

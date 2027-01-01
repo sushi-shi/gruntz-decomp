@@ -27,35 +27,6 @@
         g_gameReg->GetGruntMgr()->SelectGroup(slot);                                               \
     }
 
-inline void CPlay::FreeLevelTimer() {
-    CLevelTimer* timer = m_levelTimer;
-    if (timer != NULL) {
-        timer->Term();
-        delete timer;
-        m_levelTimer = NULL;
-    }
-}
-
-inline void CPlay::FreeStartMarkers() {
-    for (i32 i = 0; i < StartMarkerCount(); i++) {
-        Coord* node = StartMarkerAt(i);
-        if (node != NULL) {
-            g_coordPool.Push(node);
-        }
-    }
-    m_startMarkers.RemoveAll();
-}
-
-inline void CPlay::FreePlacedObjectCells(i32 group) {
-    for (i32 i = 0; i < PlacedObjectCellCount(group); i++) {
-        Coord* node = PlacedObjectCellAt(group, i);
-        if (node != NULL) {
-            g_coordPool.Push(node);
-        }
-    }
-    m_placedObjectCells[group].RemoveAll();
-}
-
 inline void CPlay::UpdateAmbientMusic() {
     if (m_introMusicComplete == false) {
         if (m_introMusicTimer.Expired()) {
@@ -70,42 +41,6 @@ inline void CPlay::UpdateAmbientMusic() {
             m_introMusicComplete = true;
         }
     }
-}
-
-inline void CPlay::DrawVisibleWorld() {
-    m_world->m_level->Draw(m_world->GetPageMgr()->GetBackPage(), m_world->GetDynamicMgr());
-    m_world->m_transientDrawList->RenderAndPrune(
-        m_world->GetPageMgr()->GetBackPage(),
-        m_world->GetPageMgr()->GetOverlayPage()
-    );
-}
-
-inline void CPlay::DrawWorldView() {
-    if (m_darknessCurseActive != false) {
-        DrawDarknessView();
-    } else {
-        DrawVisibleWorld();
-    }
-}
-
-inline void CPlay::SetInitialFramePending(b32 pending) {
-    m_initialFramePending = pending;
-}
-
-inline void CPlay::SetReturningToMenu(b32 returning) {
-    m_returningToMenu = returning;
-}
-
-inline void CPlay::SetCompletedFinalLevel(b32 completed) {
-    m_completedFinalLevel = completed;
-}
-
-inline void CPlay::ClearSaveSlot() {
-    memset(&m_saveSlot, 0, sizeof(m_saveSlot));
-}
-
-inline void CPlay::SetSavedGameTimeMs(u32 timeMs) {
-    m_savedGameTimeMs = timeMs;
 }
 
 #endif // GRUNTZ_GRUNTZ_PLAYINLINE_H

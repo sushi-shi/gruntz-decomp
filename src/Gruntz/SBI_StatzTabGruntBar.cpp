@@ -199,20 +199,6 @@ b32 CSBI_StatzTabGruntBar::Draw() {
     return true;
 }
 
-inline b32 CSBI_StatzTabGruntBar::UpdateIconImage(
-    CImageSet* const& frames,
-    i32 frameIndex,
-    i32& previousIndex,
-    CImage*& image
-) {
-    if (previousIndex == frameIndex) {
-        return false;
-    }
-    image = frames->GetAt(frameIndex);
-    previousIndex = frameIndex;
-    return true;
-}
-
 RVA(0x000ea6c0, 0x237)
 b32 CSBI_StatzTabGruntBar::UpdateIcons() {
     b32 iconsChanged = false;

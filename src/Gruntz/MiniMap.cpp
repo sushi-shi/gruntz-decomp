@@ -95,14 +95,6 @@ b32 CMiniMap::CreateSurface() {
     return true;
 }
 
-inline void CMiniMap::GetTileColor(i32 tileId, u16& color) {
-    if (static_cast<u32>(tileId) >= MINIMAP_TILE_COLOR_COUNT) {
-        color = 0;
-    } else {
-        color = m_tileColors[tileId];
-    }
-}
-
 // @early-stop
 RVA(0x000a3460, 0x2f3)
 b32 CMiniMap::Update(i32 elapsedMs, b32 forceRefresh) {
@@ -418,15 +410,6 @@ b32 CMiniMap::SetTileSet1Colors() {
     SetTileColors(215, 216, checkpointSwitch);
     SetTileColors(92, 95, ground);
     return true;
-}
-
-RVA(0x000a4840, 0x32)
-inline void CMiniMap::SetTileColors(unsigned long x1, unsigned long x2, u16 color) {
-    if (x1 <= x2) {
-        for (; x1 <= x2; x1++) {
-            m_tileColors[x1] = color;
-        }
-    }
 }
 
 RVA(0x000a4890, 0x852)

@@ -51,9 +51,29 @@ public:
     CSetInfo* NextEntry(POSITION& pos) {
         return static_cast<CSetInfo*>(m_entries.GetNext(pos));
     }
-    CSetInfo* FirstEntry();
-    CSetInfo* NextEntry();
-    CSetInfo* GetEntry(i32 index);
+    CSetInfo* FirstEntry() {
+        m_cursor = m_entries.GetHeadPosition();
+        if (!m_cursor) {
+            return NULL;
+        }
+        return NextEntry();
+    }
+    CSetInfo* NextEntry() {
+        if (!m_cursor) {
+            return NULL;
+        }
+        return NextEntry(m_cursor);
+    }
+    CSetInfo* GetEntry(i32 index) {
+        if (index >= GetCount()) {
+            return NULL;
+        }
+        CSetInfo* entry = FirstEntry();
+        for (i32 remaining = index; remaining > 0; remaining--) {
+            entry = NextEntry();
+        }
+        return entry;
+    }
     POSITION m_cursor;
     i32 m_lastPicked;
 };
