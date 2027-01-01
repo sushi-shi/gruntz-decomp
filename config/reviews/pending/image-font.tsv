@@ -205,6 +205,9 @@ names	struct:BmpFileImage	keep	the library's copy of the record; Monolith's two 
 names	struct:PcxHeader	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
 names	struct:PcxRgb	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
 names	union:BmpFileHeaderStamp	todo	deleted: the plain BITMAPFILEHEADER with strcpy on bfType, as the surviving CDib::Save8 writes it, gives the same bytes
+names	file:ImageClipMacros.h	keep	the two macros of the eight blits of CImage
+names	macro:DECLARE_CLIPPED_IMAGE_RECT	keep	the same text in eight blits; a macro, because it declares the locals that the rest of the function uses. No other build keeps a helper for it
+names	macro:DECLARE_IMAGE_DEST_EXTENTS	keep	the same text in eight blits; a macro, because it declares the locals that the rest of the function uses. No other build keeps a helper for it
 names	file:PolygonWinding.h	keep	the one enum of PolyIsConvexCW
 names	enum:PolygonWinding	keep	the sign of a cross product and no sign yet
 names	enumerator:PolygonWinding::POLYGON_WINDING_CLOCKWISE	keep	see the enum
@@ -269,6 +272,10 @@ constants	extent:c:@S@PcxHeader@FI@m_filler	count/size	fills the PCX header up t
 constants	extent:c:@S@PcxHeader@FI@m_palette	count/size	the 16 colours of the PCX header
 constants	extent:c:@U@BmpFileHeaderStamp@FI@m_bytes	count/size	deleted with the union
 constants	preprocessor:FileImageRecords.h	keep	pack(1): file records
+constants	unparsed:ImageClipMacros.h	arithmetic	last pixel against one past it, and the edge of the surface
+constants	call:c:@F@memcpy:argument:3/via:*[0]/*[0]	keep	surviving blowfish.cpp and cryptmgr.cpp: sizes of the tables and of one block
+constants	call:c:@F@memcpy:argument:3/via:*[0]/*[1]	keep	surviving blowfish.cpp and cryptmgr.cpp: sizes of the tables and of one block
+constants	call:c:@F@memcpy:argument:3/via:*[0]/+[1]	keep	surviving blowfish.cpp and cryptmgr.cpp: sizes of the tables and of one block
 constants	extent:c:@U@aword@FI@m_byte	keep	surviving blowfish.cpp, word for word
 constants	extent:c:Blowfish.cpp@s_bf_P/via:+[1]	keep	surviving blowfish.cpp, word for word
 constants	extent:c:Blowfish.cpp@s_bf_P_Orig/via:+[1]	keep	surviving blowfish.cpp, word for word
@@ -291,6 +298,10 @@ constants	value:c:@U@aword@S@Blowfish.cpp@486@FI@m_byte3	keep	surviving blowfish
 constants	value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@i/via:+=	keep	surviving blowfish.cpp, word for word
 constants	value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j/via:%[0]/+[1]	keep	surviving blowfish.cpp, word for word
 constants	value:c:Blowfish.cpp@F@InitializeBlowfish#*1C#S#@j/via:+=	keep	surviving blowfish.cpp, word for word
+constants	call:c:@F@memcpy:argument:3	keep	surviving blowfish.cpp and cryptmgr.cpp: sizes of the tables and of one block
+constants	call:c:@F@memset:argument:3	keep	surviving cryptmgr.cpp: one block
+constants	call:c:@S@istream@F@read#*C#I#:argument:2	count/size	one Blowfish block in cryptmgr.cpp, a buffer in ButeMgr.cpp
+constants	call:c:@S@ostream@F@write#*1C#I#:argument:2	count/size	one Blowfish block
 constants	extent:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@buf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
 constants	extent:c:CryptMgr.cpp@S@CCryptMgr@F@Decrypt#&$@S@istream#&$@S@ostream#@tbuf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes
 constants	extent:c:CryptMgr.cpp@S@CCryptMgr@F@Encrypt#&$@S@istream#&$@S@ostream#@buf	keep	surviving cryptmgr.cpp, word for word: one Blowfish block of eight bytes

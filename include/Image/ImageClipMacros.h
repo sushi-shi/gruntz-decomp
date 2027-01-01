@@ -10,8 +10,8 @@
     i32 right = m_width + x - 1;                                                                   \
     i32 bottom = m_height + y - 1
 
-#define DECLARE_CLIPPED_IMAGE_RECT(rectType, rect, info, dst, x, y, right, bottom, width, height)  \
-    rectType rect;                                                                                 \
+#define DECLARE_CLIPPED_IMAGE_RECT(rect, info, dst, x, y, right, bottom, width, height)            \
+    RECT rect;                                                                                     \
     rect.left = x;                                                                                 \
     rect.top = y;                                                                                  \
     rect.right = right;                                                                            \

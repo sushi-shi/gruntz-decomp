@@ -415,7 +415,7 @@ void CImage::BlitMirrorInvert(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_screenX - m_originX - info->m_imageOffsetX - m_anchorX;
     LONG y = info->m_screenY - m_originY - info->m_imageOffsetY - m_anchorY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
-    DECLARE_CLIPPED_IMAGE_RECT(RECT, d, info, dst, x, y, right, bottom, w, h)
+    DECLARE_CLIPPED_IMAGE_RECT(d, info, dst, x, y, right, bottom, w, h)
     RECT s;
     s.left = right - d.right;
     s.top = bottom - d.bottom;
@@ -435,7 +435,7 @@ void CImage::BlitMirror(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_screenX - info->m_imageOffsetX - m_anchorX - m_originX;
     LONG y = m_originY - m_anchorY + info->m_imageOffsetY + info->m_screenY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
-    DECLARE_CLIPPED_IMAGE_RECT(RECT, d, info, dst, x, y, right, bottom, w, h)
+    DECLARE_CLIPPED_IMAGE_RECT(d, info, dst, x, y, right, bottom, w, h)
     RECT s;
     SET_RECT_COMPONENTS(s, right - d.right, d.top - y, s.left + w, s.top + h);
     d.right += 1;
@@ -452,7 +452,7 @@ void CImage::BlitInvert(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_imageOffsetX - m_anchorX + m_originX + info->m_screenX;
     LONG y = info->m_screenY - m_originY - m_anchorY - info->m_imageOffsetY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
-    DECLARE_CLIPPED_IMAGE_RECT(RECT, d, info, dst, x, y, right, bottom, w, h)
+    DECLARE_CLIPPED_IMAGE_RECT(d, info, dst, x, y, right, bottom, w, h)
     RECT s;
     SET_RECT_COMPONENTS(s, d.left - x, bottom - d.bottom, s.left + w, s.top + h);
     d.right += 1;
@@ -469,8 +469,8 @@ void CImage::BlitShade(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_screenX - m_anchorX + m_originX + info->m_imageOffsetX;
     LONG y = info->m_screenY - m_anchorY + m_originY + info->m_imageOffsetY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
-    DECLARE_CLIPPED_IMAGE_RECT(ShadeRect, d, info, dst, x, y, right, bottom, w, h)
-    ShadeRect s;
+    DECLARE_CLIPPED_IMAGE_RECT(d, info, dst, x, y, right, bottom, w, h)
+    RECT s;
     s.left = d.left - x;
     s.top = d.top - y;
     s.right = s.left + w - 1;
@@ -488,8 +488,8 @@ void CImage::BlitShadeMirrorInvert(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_screenX - m_originX - m_anchorX - info->m_imageOffsetX;
     LONG y = info->m_screenY - m_originY - m_anchorY - info->m_imageOffsetY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
-    DECLARE_CLIPPED_IMAGE_RECT(ShadeRect, d, info, dst, x, y, right, bottom, w, h)
-    ShadeRect s;
+    DECLARE_CLIPPED_IMAGE_RECT(d, info, dst, x, y, right, bottom, w, h)
+    RECT s;
     s.left = right - d.right;
     s.top = bottom - d.bottom;
     s.right = s.left + w - 1;
@@ -506,8 +506,8 @@ void CImage::BlitShadeMirror(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_screenX - m_anchorX - info->m_imageOffsetX - m_originX;
     LONG y = m_originY + info->m_imageOffsetY + info->m_screenY - m_anchorY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
-    DECLARE_CLIPPED_IMAGE_RECT(ShadeRect, d, info, dst, x, y, right, bottom, w, h)
-    ShadeRect s;
+    DECLARE_CLIPPED_IMAGE_RECT(d, info, dst, x, y, right, bottom, w, h)
+    RECT s;
     s.left = d.left - x;
     s.top = d.top - y;
     s.right = s.left + w - 1;
@@ -524,8 +524,8 @@ void CImage::BlitShadeInvert(CRenderState* info, CVirtPage* dst) {
     LONG x = info->m_imageOffsetX + m_originX + info->m_screenX - m_anchorX;
     LONG y = info->m_screenY - m_originY - info->m_imageOffsetY - m_anchorY;
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
-    DECLARE_CLIPPED_IMAGE_RECT(ShadeRect, d, info, dst, x, y, right, bottom, w, h)
-    ShadeRect s;
+    DECLARE_CLIPPED_IMAGE_RECT(d, info, dst, x, y, right, bottom, w, h)
+    RECT s;
     s.left = d.left - x;
     s.top = bottom - d.bottom;
     s.right = s.left + w - 1;
