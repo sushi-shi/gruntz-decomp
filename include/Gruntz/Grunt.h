@@ -434,7 +434,7 @@ public:
     i32 SetDeath(i32 deathType, i32 killerPlayerIndex);
 
     b32 SetAcquireItem(
-        GZ_ENUM_PARAM(PickupType, i32) type,
+        i32 type,
         b32 forced,
         i32 helpMessageId,
         unsigned long pickupParam,
@@ -445,7 +445,7 @@ public:
 
     b32 GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer);
 
-    b32 AcquireTool(GZ_ENUM_PARAM(PickupType, i32) pickupType);
+    b32 AcquireTool(i32 pickupType);
 
     void FaceTowardTile(i32 tileX, i32 tileY);
     void SnapForward(b32 clearArrivalState);
@@ -812,14 +812,14 @@ public:
     );
 
     b32 OnStruck(
-        GZ_ENUM_PARAM(PickupType, i32) attackKind,
+        i32 attackKind,
         i32 struckPose,
         i32 srcPlayerIndex,
         i32 srcUnitIndex,
         i32 srcPxX,
         i32 srcPxY,
         b32 fromProjectile,
-        GZ_ENUM_PARAM(PickupType, i32) attackerPowerupType
+        i32 attackerPowerupType
     );
 
     i32 SetUsingToy(b32 walking, b32 commit);
@@ -930,7 +930,7 @@ public:
     }
     inline i32 GetSquaredTileDistance(CGrunt* other);
 
-    b32 AcquireToy(GZ_ENUM_PARAM(PickupType, i32) toyType);
+    b32 AcquireToy(i32 toyType);
 
     b32 Init(
         class CGruntMgr* board,

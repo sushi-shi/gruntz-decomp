@@ -406,7 +406,7 @@ b32 CCompConAI::Update() {
                 } else {
                     unit->SetAiState(AISTATE_SEEK);
                 }
-                unit->SetAcquireItem(unit->GetDefenderPickupType(), 1, 0, 0, 1);
+                unit->SetAcquireItem(IDX(unit->GetDefenderPickupType()), 1, 0, 0, 1);
 
                 switch (mode) {
                     case PICKUP_WINGZ: {
@@ -608,7 +608,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             if (IsGruntIdle(unit)) {
                 if (unit->GetEquippedToolType() == PICKUP_BRICK && unit->GetAiType() == AI_DEFENDER
                     && unit->GetAiState() == AISTATE_BATTLEZ_ROUTE_TARGET) {
-                    unit->SetAcquireItem(PICKUP_NONE, 1, 0, 0, 1);
+                    unit->SetAcquireItem(IDX(PICKUP_NONE), 1, 0, 0, 1);
                 }
             }
             if (unit->GetBattlezTask() == BZTASK_SEEK_SWITCH) {
@@ -2613,7 +2613,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
                 if (u->IsInCombat() != false) {
                     continue;
                 }
-                u->SetAcquireItem(PICKUP_BRICK, 1, 0, 0, 1);
+                u->SetAcquireItem(IDX(PICKUP_BRICK), 1, 0, 0, 1);
                 u->SetBattlezTask(BZTASK_CARRY_BRICK);
                 u->DeletePathList();
             }
@@ -2621,7 +2621,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
         }
 
         if (unit->GetEquippedToolType() == PICKUP_NONE) {
-            unit->SetAcquireItem(mode, 1, 0, 0, 1);
+            unit->SetAcquireItem(IDX(mode), 1, 0, 0, 1);
             return true;
         }
         if (mode != PICKUP_TOOB) {
@@ -2656,7 +2656,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
         } else {
             mode = roll > m_squeakToyzPct ? PICKUP_YOYO : PICKUP_SQUEAKTOY;
         }
-        unit->SetAcquireItem(mode, 1, 0, 0, 1);
+        unit->SetAcquireItem(IDX(mode), 1, 0, 0, 1);
         return true;
     } else {
 

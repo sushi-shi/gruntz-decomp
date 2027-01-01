@@ -75,7 +75,7 @@ inline void CGrunt::ApplyPendingPickup() {
         return;
     }
     if (mode >= PICKUP_TOYZ_FIRST) {
-        AcquireToy(mode);
+        AcquireToy(IDX(mode));
         return;
     }
     GiveItem(mode, 1, 0, 1);

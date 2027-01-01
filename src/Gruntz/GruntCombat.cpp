@@ -217,20 +217,20 @@ b32 CGrunt::HandleCombatContact(
 // row of the new tile waits on the stack there.
 RVA(0x000597a0, 0x13c0)
 b32 CGrunt::OnStruck(
-    GZ_ENUM_PARAM(PickupType, i32) attackKind,
+    i32 attackKind,
     i32 struckPose,
     i32 srcPlayerIndex,
     i32 srcUnitIndex,
     i32 srcPxX,
     i32 srcPxY,
     b32 fromProjectile,
-    GZ_ENUM_PARAM(PickupType, i32) attackerPowerupType
+    i32 attackerPowerupType
 ) {
     if (GetPowerupType() == GRUNT_INVULNERABLE && GetActivePickupType() != PICKUP_BOMB) {
         return true;
     }
 
-    if (attackerPowerupType == GRUNT_CONVERSION) {
+    if (attackerPowerupType == IDX(GRUNT_CONVERSION)) {
         CGrunt* enemy = m_gruntMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
         if (enemy != NULL
             && m_gruntMgr->ConvertGrunt(
@@ -253,7 +253,7 @@ b32 CGrunt::OnStruck(
         damage = halfDamage + halfDamage % 5;
     }
 
-    if (attackerPowerupType == GRUNT_DEATHTOUCH) {
+    if (attackerPowerupType == IDX(GRUNT_DEATHTOUCH)) {
         damage = HEALTH_FULL;
     } else if (m_powerupType == GRUNT_REACTIVEARMOR) {
         damage = static_cast<i32>(static_cast<float>(damage) * DATA_COMPGEN(0x001e999c, 0.25f));
@@ -283,18 +283,18 @@ b32 CGrunt::OnStruck(
 
     if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
         CSound* cue;
-        if (attackerPowerupType == GRUNT_DEATHTOUCH) {
+        if (attackerPowerupType == IDX(GRUNT_DEATHTOUCH)) {
             cue = g_gameReg->World()->GetSoundMgr()->GetSound("GAME_DEATHTOUCHHIT");
-        } else if (attackKind == PICKUP_NERFGUN || attackKind == PICKUP_GLOVEZ
-                   || attackKind == PICKUP_WINGZ) {
+        } else if (attackKind == IDX(PICKUP_NERFGUN) || attackKind == IDX(PICKUP_GLOVEZ)
+                   || attackKind == IDX(PICKUP_WINGZ)) {
             if (m_activePickupType == PICKUP_GRAVITYBOOTZ) {
                 cue = g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_BLOCKBODY2");
             } else {
                 cue = g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM2");
             }
         } else if (m_activePickupType == PICKUP_GUNHAT) {
-            if (attackKind == PICKUP_GAUNTLETZ || attackKind == PICKUP_SHOVEL
-                || attackKind == PICKUP_SPRING || attackKind == PICKUP_CLUB) {
+            if (attackKind == IDX(PICKUP_GAUNTLETZ) || attackKind == IDX(PICKUP_SHOVEL)
+                || attackKind == IDX(PICKUP_SPRING) || attackKind == IDX(PICKUP_CLUB)) {
                 cue = g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM4");
             } else {
                 cue = g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM3");
@@ -314,7 +314,7 @@ b32 CGrunt::OnStruck(
         } else if (m_activePickupType == PICKUP_TOOB && m_toobWaterMode != false) {
             cue = g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_TOOBGRUNT_TOOBZGRUNTUI1B");
         } else {
-            switch (attackKind) {
+            switch (static_cast<PickupType>(attackKind)) {
                 case PICKUP_NONE:
                     if (struckPose == IDX(GRUNT_STRUCK1)) {
                         cue = g_gameReg->World()->GetSoundMgr()->GetSound(
@@ -489,9 +489,9 @@ b32 CGrunt::OnStruck(
         }
     }
 
-    if (!(attackKind == PICKUP_GLOVEZ || attackKind == PICKUP_NERFGUN
-          || attackKind == PICKUP_WINGZ)) {
-        if (attackKind != PICKUP_WELDER) {
+    if (!(attackKind == IDX(PICKUP_GLOVEZ) || attackKind == IDX(PICKUP_NERFGUN)
+          || attackKind == IDX(PICKUP_WINGZ))) {
+        if (attackKind != IDX(PICKUP_WELDER)) {
             return true;
         }
         if (m_health > 0) {
@@ -512,7 +512,7 @@ b32 CGrunt::OnStruck(
     i32 dy = srcPxY - m_object->m_screenY;
     i32 dx = srcPxX - m_object->m_screenX;
     Coord newPos;
-    if (attackKind == PICKUP_WINGZ) {
+    if (attackKind == IDX(PICKUP_WINGZ)) {
         switch (static_cast<GruntDirection>(rand() % IDX(DIR_RING_COUNT) + IDX(DIR_NORTH))) {
             case DIR_NORTHEAST:
                 SETDIR(SW, m_tilePx.m_x + TILE_SIZE_PX, m_tilePx.m_y - TILE_SIZE_PX);

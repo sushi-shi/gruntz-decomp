@@ -1341,7 +1341,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
             grunt->m_inCombat = false;
             grunt->SetIdle(true, false, false);
         }
-        grunt->AcquireToy(PICKUP_NONE);
+        grunt->AcquireToy(IDX(PICKUP_NONE));
         return UNIT_ACTION_DONE;
     }
 
@@ -1373,7 +1373,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
 
     CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
     if (hit->GiveItem(grunt->GetCarriedToyType(), 1, scrollSpell, 0) != false) {
-        grunt->AcquireToy(PICKUP_NONE);
+        grunt->AcquireToy(IDX(PICKUP_NONE));
 
         if (hit->GetPlayerIndex() != playerIndex) {
             grunt->PlayVoiceInView(0x38e);

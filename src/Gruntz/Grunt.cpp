@@ -1393,7 +1393,7 @@ b32 CGrunt::Init(
     m_savedColorIndex = -1;
     m_lowStaminaCued = false;
     m_battlezTargetPlayerIndex = -1;
-    AcquireToy(static_cast<PickupType>(carriedToyType));
+    AcquireToy(carriedToyType);
     GiveItem(typeKind, true, IDX(SPELL_RANDOM), false);
     if (span != NULL) {
         SET_RECT_XY_EXTENTS(
@@ -2134,7 +2134,7 @@ b32 CGrunt::SetToobWaterMode(b32 isWater) {
 }
 
 RVA(0x00050ca0, 0x2b)
-b32 CGrunt::AcquireTool(GZ_ENUM_PARAM(PickupType, i32) pickupType) {
+b32 CGrunt::AcquireTool(i32 pickupType) {
 
     i32 applied = GiveItem(pickupType, false, IDX(SPELL_RANDOM), false);
     m_pendingPickupType = PICKUP_INVALID;
@@ -2143,13 +2143,13 @@ b32 CGrunt::AcquireTool(GZ_ENUM_PARAM(PickupType, i32) pickupType) {
 }
 
 RVA(0x00050ce0, 0x3c4)
-b32 CGrunt::AcquireToy(GZ_ENUM_PARAM(PickupType, i32) toyType) {
+b32 CGrunt::AcquireToy(i32 toyType) {
     m_carriedToyType = static_cast<PickupType>(toyType);
     m_pendingPickupType = PICKUP_INVALID;
 
     CString name;
 
-    switch (toyType) {
+    switch (static_cast<PickupType>(toyType)) {
         case PICKUP_BABYWALKER:
             INIT_TOY_USE_RECTS();
             name = "BABYWALKERGRUNT";

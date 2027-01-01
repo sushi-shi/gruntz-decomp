@@ -16,7 +16,7 @@ inline b32 CGruntMgr::GivePickup(
     if (grunt == NULL || !grunt->IsEntranceCommitted()) {
         return false;
     }
-    return grunt->SetAcquireItem(type, fresh, 0, param, countStats);
+    return grunt->SetAcquireItem(IDX(type), fresh, 0, param, countStats);
 }
 
 #endif // GRUNTZ_GRUNTMGRPICKUPINLINE_H

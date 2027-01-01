@@ -2093,14 +2093,14 @@ i32 CGrunt::SetStruck(
         SnapGrunt(true);
     }
     if (OnStruck(
-            static_cast<PickupType>(attackKind),
+            attackKind,
             struckPose,
             srcPlayerIndex,
             srcUnitIndex,
             srcPxX,
             srcPxY,
             fromProjectile,
-            static_cast<PickupType>(attackerPowerupType)
+            attackerPowerupType
         )
         == 0) {
         return 0;
@@ -2368,7 +2368,7 @@ i32 CGrunt::FinishToobMoveAnimation() {
 
 RVA(0x00065e80, 0x14a0)
 b32 CGrunt::SetAcquireItem(
-    GZ_ENUM_PARAM(PickupType, i32) type,
+    i32 type,
     b32 forced,
     i32 helpMessageId,
     unsigned long pickupParam,
@@ -2390,7 +2390,7 @@ b32 CGrunt::SetAcquireItem(
     if (m_busy != false) {
         return false;
     }
-    if (type >= PICKUP_COLORBRICK_FIRST && type <= PICKUP_BRICKZ_LAST) {
+    if (type >= IDX(PICKUP_COLORBRICK_FIRST) && type <= IDX(PICKUP_BRICKZ_LAST)) {
         if (GetEquippedToolType() != PICKUP_BRICK) {
             return false;
         }
@@ -2403,31 +2403,32 @@ b32 CGrunt::SetAcquireItem(
     }
     FinishCombat();
     if (m_activePickupType == PICKUP_WARPSTONE) {
-        if (type >= PICKUP_EQUIPPABLE_FIRST && type <= PICKUP_EQUIPPABLE_LAST) {
+        if (type >= IDX(PICKUP_EQUIPPABLE_FIRST) && type <= IDX(PICKUP_EQUIPPABLE_LAST)) {
             return false;
         }
-        if (type >= PICKUP_TIMEDPOWERUP_FIRST && type <= PICKUP_TIMEDPOWERUP_LAST) {
+        if (type >= IDX(PICKUP_TIMEDPOWERUP_FIRST) && type <= IDX(PICKUP_TIMEDPOWERUP_LAST)) {
             return false;
         }
     }
     if (countStats != false) {
-        if (type >= PICKUP_EQUIPPABLE_FIRST && type <= PICKUP_EQUIPPABLE_LAST
-            && type != PICKUP_WARPSTONE) {
+        if (type >= IDX(PICKUP_EQUIPPABLE_FIRST) && type <= IDX(PICKUP_EQUIPPABLE_LAST)
+            && type != IDX(PICKUP_WARPSTONE)) {
             g_gameReg->GetStatsMgr()->m_toolzCollected++;
             g_gameReg->GetStatsMgr()->RecordToolPickup(
                 m_playerIndex,
                 static_cast<PickupType>(type)
             );
-        } else if (type >= PICKUP_TOYZ_FIRST && type <= PICKUP_TOYZ_LAST) {
+        } else if (type >= IDX(PICKUP_TOYZ_FIRST) && type <= IDX(PICKUP_TOYZ_LAST)) {
             g_gameReg->GetStatsMgr()->m_toyzCollected++;
             g_gameReg->GetStatsMgr()->RecordToyPickup(m_playerIndex, static_cast<PickupType>(type));
-        } else if (type >= PICKUP_TIMEDPOWERUP_FIRST && type <= PICKUP_TIMEDPOWERUP_LAST) {
+        } else if (type >= IDX(PICKUP_TIMEDPOWERUP_FIRST)
+                   && type <= IDX(PICKUP_TIMEDPOWERUP_LAST)) {
             g_gameReg->GetStatsMgr()->m_powerupzCollected++;
             g_gameReg->GetStatsMgr()->RecordTimedPowerupPickup(
                 m_playerIndex,
                 static_cast<PickupType>(type)
             );
-        } else if (type >= PICKUP_CURSEZ_FIRST && type <= PICKUP_CURSEZ_LAST) {
+        } else if (type >= IDX(PICKUP_CURSEZ_FIRST) && type <= IDX(PICKUP_CURSEZ_LAST)) {
             g_gameReg->GetStatsMgr()->RecordCursePickup(
                 m_playerIndex,
                 static_cast<PickupType>(type)
@@ -2439,7 +2440,7 @@ b32 CGrunt::SetAcquireItem(
 
     i32 id = 0;
     b32 alwaysPlay = false;
-    switch (type) {
+    switch (static_cast<PickupType>(type)) {
         case PICKUP_NONE:
             return true;
         case PICKUP_BOMB:
@@ -2802,15 +2803,15 @@ b32 CGrunt::AcquireItem() {
         return false;
     }
     if (mode >= PICKUP_POWERUPZ_FIRST) {
-        return AcquireTool(mode);
+        return AcquireTool(IDX(mode));
     }
     if (mode >= PICKUP_BRICKZ_FIRST) {
         return ApplyPendingBrick();
     }
     if (mode >= PICKUP_TOYZ_FIRST) {
-        return AcquireToy(mode);
+        return AcquireToy(IDX(mode));
     }
-    return AcquireTool(mode);
+    return AcquireTool(IDX(mode));
 }
 
 RVA(0x00067b00, 0x92)
