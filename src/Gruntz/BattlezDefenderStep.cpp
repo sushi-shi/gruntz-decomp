@@ -153,17 +153,19 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
 
     if (CanIssueAiOrders(defender)) {
         if (defender->CoordsEmpty()
-            && static_cast<u32>(defender->GetDwell()) > static_cast<u32>(m_idleAttackWaypointDelay)
-            && GetAttackWaypointCount() != 0) {
-            Coord* attackWaypoint = GetAttackWaypoint(rand() % GetAttackWaypointCount());
-            defender->MoveToTile(
-                attackWaypoint->m_x,
-                attackWaypoint->m_y,
-                0,
-                BATTLEZ_BLOCKED_TERRAIN,
-                0,
-                0
-            );
+            && static_cast<u32>(defender->GetDwell())
+                   > static_cast<u32>(m_idleAttackWaypointDelay)) {
+            if (GetAttackWaypointCount() != 0) {
+                Coord* attackWaypoint = GetAttackWaypoint(rand() % GetAttackWaypointCount());
+                defender->MoveToTile(
+                    attackWaypoint->m_x,
+                    attackWaypoint->m_y,
+                    0,
+                    BATTLEZ_BLOCKED_TERRAIN,
+                    0,
+                    0
+                );
+            }
             defender->ResetDwell();
         }
     }
