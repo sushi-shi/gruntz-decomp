@@ -996,7 +996,6 @@ void CCompConAI::RerouteIdleUnit(
     );
 }
 
-// @early-stop
 RVA(0x00029b40, 0x813)
 b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
     CPtrList* coordList = &unit->m_coordList;
@@ -1018,11 +1017,13 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
         return false;
     }
 
-    BrickzCell firstCell = m_mapMgr->CellAt(unit->GetHeadCoord()->m_x, unit->GetHeadCoord()->m_y);
-    if (coordList->IsEmpty()) {
+    Coord first = *static_cast<Coord*>(coordList->GetHead());
+    BrickzCell firstCell = m_mapMgr->CellAt(first.m_x, first.m_y);
+    CPtrList* path = unit->GetCoordList();
+    if (path->IsEmpty()) {
         return false;
     }
-    Coord pathHead = *static_cast<Coord*>(coordList->GetHead());
+    Coord pathHead = *static_cast<Coord*>(path->GetHead());
     Coord current = unit->GetScreenTile();
     BrickzCell pathHeadCell = m_mapMgr->CellAt(pathHead.m_x, pathHead.m_y);
     PickupType prim = EQUIPPED_TOOL_TERNARY_LE(unit);
