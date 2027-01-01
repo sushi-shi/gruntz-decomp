@@ -214,6 +214,8 @@ void CLevelTimer::AddTime(unsigned long minutes, unsigned long seconds) {
     }
 
     onClock = cur / MILLIS_PER_MINUTE;
+    // Retail bug: the minute that the seconds carry over is left out of the test. 50:30 and 49:40
+    // make 100:10, and the clock shows 00:10 then.
     if (onClock + mins > 0x63) {
         mins = 0x63 - onClock - carry;
     }

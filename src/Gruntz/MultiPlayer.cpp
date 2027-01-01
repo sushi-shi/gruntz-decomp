@@ -128,6 +128,8 @@ b32 CMultiPlayer::ProcessMsg(unsigned long playerId, u8* packet, unsigned long p
     SetNetFrameAck(ackNetFrame);
     if (flags & NET_COMMAND_ADVANCE_2) {
         AddAdvance(AckAdvance(), ackNetFrame + 2);
+        // Retail bug: SendNormalMessage may set both flags, and then the second one is passed over
+        // here. The frame it names is sent again for nothing.
     } else if (flags & NET_COMMAND_ADVANCE_3) {
         AddAdvance(AckAdvance(), ackNetFrame + 3);
     }
@@ -146,6 +148,8 @@ b32 CMultiPlayer::ProcessMsg(unsigned long playerId, u8* packet, unsigned long p
     frame->m_syncCRC = syncCRC;
     frame->m_netFrame = netFrame;
     frame->m_payloadLength = packetSize;
+    // Retail bug: nobody checks the length the packet came with. One that is too short has gone
+    // below zero above, and one that is too long runs over the end of the frame.
     memcpy(frame->m_payload, packet, packetSize);
     AddNetFrame(frame);
 

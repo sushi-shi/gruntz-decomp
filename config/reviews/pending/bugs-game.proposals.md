@@ -38,6 +38,30 @@ statement is retail's. This list holds the rest.
   `GetRandom(5) + row - 3` gives -3 to 2, which is not even around the middle.
 - `CGrunt::OnStruck` (GruntCombat.cpp): the easy mode rounds with `halfDamage + halfDamage % 5`,
   which is no rounding to five (8 gives 11). A kill by reactive armour is credited to -1, nobody.
+- `CPlay::OnKeyDown` (Play.cpp): with the mission page open, `S` finishes the level and has no
+  `return`, so the key goes on to the resource tab as well. In the placement of a toy chip the third
+  row tests only `VK_CLEAR` and not `VK_NUMPAD5`, as the other rows test both keys: with Num Lock
+  on, 5 puts the chip back and takes it again at once. `VK_NUMPAD0` is missing beside `VK_INSERT`,
+  though `VK_DECIMAL` stands beside `VK_DELETE`.
+- `CPlay::ProcessGruntzCommand` (Play.cpp), `PLAYERCMD_PLACE_GRUNT`: the sound GAME_BADSELECT is
+  played whoever the order came from. Every other answer here asks for `g_curPlayer` first.
+- `CCompConAI::Init`: `m_idleWanderRangeY` is taken from the width of the map and should be the
+  height. The value of "EasyDifficulty" is read and thrown away, while the two other grades use
+  theirs. `g_battlezWandUseChanceDenominator` is one global for all computer players, so the last
+  one set up decides for the others, too.
+- `CCompConAI::UpdateAllGruntz`: the action "C" is tested twice in the list before the flight from a
+  time bomb, where the other lists have "I". Many arms leave with `return true` and not `continue`,
+  so the gruntz behind them in the list are not updated in that frame.
+- `CCompConAI::ResolveArrival`: `MoveToTile` gets the difference of two tiles where it wants a tile.
+  `rowCell` is not moved on in the scan, so every column asks for the cell of the first one (perhaps
+  OUR fault). The loop over the nine tiles around a rock returns with the first valid one.
+- `CCompConAI::FindClosestGrunt`, `RouteToNearbyEnemy`: `PtInRect` leaves out the right and the
+  lower edge, so the search reaches one tile less on these sides.
+- `CCompConAI::AlertToIntruder`: for an intruder that advances, `ArrivalCell().x` is compared with
+  the player. An advancing grunt keeps its target in `m_battlezTargetPlayerIndex`, and its arrival
+  cell is -1, so a computer player is never alarmed by the advancing gruntz of another one.
+- `CGruntzMapMgr::Init`: exit cells outside the map are not given back to the pool.
+- `CRollingBall::Idle`: `m_fallLatch` is tested and never set.
 
 ## 2. Doubtful cases, not marked
 
@@ -72,6 +96,38 @@ statement is retail's. This list holds the rest.
 - `CGrunt::GiveItem` (Grunt.cpp): the conversion always runs for its own time and ignores the
   duration the level gives, as the other powerups do not. Retail bug, or meant.
 - `CGrunt::SetIdle` and `SetAnis`: the idle poses 4 and 5 are loaded and never chosen.
+- `CMultiBootyState`, `CBootyState::ShowSecretz`: both arms of the title are the same, "Secret Bonus
+  Acquired:". Retail bug, or meant: one of them may have been the plural.
+- `CState::OnRestore` (State.cpp): `m_cursorSavedSurfaceValid[1]` is set to true where
+  `CPlay::EnterMode` sets both to false. Retail bug, or meant: with a back buffer in system memory
+  only the first one is used. The picture is drawn over at once, so nobody sees it.
+- `CAttract::OnUpdate`: `m_titleCountdownMs` is set and counted down, and nothing happens at 0.
+  Retail bug, or meant: the title may have led to the demo once.
+- `CCreditsState::ToggleCheat`: the song is played although the music is switched off, which
+  `OnUpdate` asks for. Retail bug, or meant.
+- `CPlay::SetLevel`: two areas do not set `g_nHazardDeath`. They have no hazards of their own, so
+  the value left from the level before is never used unless a level maker puts one there.
+- `CPlay::SetSoundDelays`: GRUNTZ_DEATHZ_DEATHZUNFREEZE1A stands twice. The freezing sounds are 1A
+  and 2A, so the second was probably meant for 2A, if there is such a sound.
+- `CPlay::ClearPlacedObjects`: a pad whose tile names an object that is gone is taken out of the
+  list for good. Retail bug, or meant.
+- `CPlay::GetMidi`: the tune of battles is drawn once for the whole run of the program, since the
+  variable is static. Retail bug, or meant.
+- `CPlay::AddObjects`: a switch under an uncovered powerup looks at the tile beneath, a trigger does
+  not. Retail bug, or meant.
+- `CExitTrigger::Idle`: a computer player that conquers a fort gets its creation points, but its own
+  list of them is not extended, so it never uses them. Retail bug, or meant.
+- `CSecretLevelTrigger::Idle`: a grunt without the right tool uses the trigger up. Retail bug, or
+  meant as the only chance.
+- `CWarlord::SetIdle`: the first idle animation is loaded and never chosen.
+- `Multi_DropPlayerDlg`: the answer of one player goes to all, so the one who chooses to leave sends
+  everybody home who has the dialog open. Retail bug, or meant.
+- `FillSessionList` and the timer of `Multi_JoinDlg`: the line stays selected and not the game, so
+  another game may be under it after a refresh.
+- `ScreenPos_Update`: the shaking is added to the place of the camera and never taken back, so the
+  view drifts. Retail bug, or meant.
+- `ExistProcess` (Utils.cpp): the snapshot stays open when the process is found. The program ends
+  right after that.
 
 ## 3. Statements of exact functions that look like a fault of ours
 

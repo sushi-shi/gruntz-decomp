@@ -223,6 +223,8 @@ i32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b3
     i32 dx = x - src->GetAnchorX();
     i32 dy = y - src->GetAnchorY();
     RECT rc;
+    // Retail bug: a rectangle does not hold its right and its lower edge, so the last column and
+    // the last row of the picture are never drawn.
     SetRect(&rc, 0, 0, src->GetWidth() - 1, src->GetHeight() - 1);
     RECT rc2 = rc;
     u32 flags = DDBLTFAST_WAIT;

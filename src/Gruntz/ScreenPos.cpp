@@ -109,6 +109,9 @@ void ScreenPos_Update(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag)
             nx = static_cast<i32>((static_cast<float>(nx) - static_cast<float>(deltaX) * -0.05f));
             ny = static_cast<i32>((static_cast<float>(ny) - static_cast<float>(deltaY) * -0.05f));
         }
+        // Retail bug: the place worked out above is used only here. In every frame between two
+        // steps of its own the background does not follow the camera, and that part of the way is
+        // lost.
         if (g_scrollPace.Expired()) {
             nx += g_ButeMgr.GetDword("BackPlane", "ScrollDistX");
             ny += g_ButeMgr.GetDword("BackPlane", "ScrollDistY");

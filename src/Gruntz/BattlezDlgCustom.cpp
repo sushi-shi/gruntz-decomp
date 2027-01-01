@@ -61,6 +61,8 @@ void CBattlezDlgCustom::DoDataExchange(CDataExchange* pDX) {
                 }
             }
         }
+        // Retail bug: the search is never closed with _findclose. Every time the dialog opens one
+        // more handle stays open.
         list->SetCurSel(0);
     } else {
         i32 sel = list->GetCurSel();

@@ -244,6 +244,8 @@ b32 CMultiMgr::ProcessMessage(unsigned long senderId, void* message, unsigned lo
 
     NetDropMsg* dropMsg = static_cast<NetDropMsg*>(message);
     if (!(dropMsg->m_flags & NET_PACKET_APPLICATION) && (dropMsg->m_flags & NET_COMMAND_DROP)) {
+        // Retail bug: the number comes out of the packet and is not held against the four players
+        // there are.
         slot = &m_players[dropMsg->m_slot];
         if (!slot) {
             return false;
@@ -390,6 +392,8 @@ i32 CMultiMgr::SendNormalMessages() {
         CMultiPlayer* slot = &m_players[i];
         if (slot && slot->m_state == NETSLOT_REMOTE && slot->IsDropping() == false) {
             i32 netFrame = m_netFrame + 2;
+            // Retail bug: SendMessages has set m_netFrameBuilt just before it calls this, so this
+            // is never true. The frame that is ready goes out one frame later than it could.
             if (m_netFrameBuilt == false && (m_gameFrame + 1) % m_cmdDelay == 0) {
                 if (SendNormalMessage(slot, netFrame)) {
                     count++;

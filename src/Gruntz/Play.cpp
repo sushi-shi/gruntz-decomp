@@ -6366,9 +6366,10 @@ b32 CPlay::DrawLevelInfoText() {
 
     if (!g_gameReg->GetExternalWorld().IsEmpty()) {
         char worldFileName[128];
-        // Retail bug: the file name is used as the format, so a percent sign in the name of a
-        // custom level spoils the title or ends the game. The name is also cut at its first dot
-        // and not at the last.
+        // Retail bug: the whole path of a custom level is used as the format and put into 128
+        // characters. A percent sign in it spoils the title or ends the game, and a long path runs
+        // over the end. Below it is cut at its first dot, so with a dot in the name of a folder
+        // that folder is shown.
         wsprintfA(worldFileName, g_gameReg->GetExternalWorld());
         if (strchr(worldFileName, '.')) {
             *strchr(worldFileName, '.') = 0;

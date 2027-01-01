@@ -1220,6 +1220,8 @@ i32 CPathHazard::Pause() {
     }
 
     if (m_waypointPauseTimer.Expired()) {
+        // Retail bug: every hazard with a path gets here, not only the rain cloud. A UFO that has
+        // waited at a point is drawn like a cloud from then on.
         CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
         m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
         SetNextDestination();

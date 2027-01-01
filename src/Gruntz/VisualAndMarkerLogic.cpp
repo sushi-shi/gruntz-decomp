@@ -401,8 +401,9 @@ b32 CMenuSparkle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Write(&s_maxSparkleDelayMs, sizeof(s_maxSparkleDelayMs));
             break;
         case SERIAL_LOAD:
-            // Unsafe archive path: retail passes read-only storage to Read.
-            // Writing to the const objects modeled here is undefined behavior and may fault.
+            // Retail bug: the two limits are constants, and reading them back writes into
+            // read-only memory. They should not be in the file at all. No menu is ever saved, so
+            // this does not run.
             ar->Read(const_cast<i32*>(&s_minSparkleDelayMs), sizeof(s_minSparkleDelayMs));
             ar->Read(const_cast<i32*>(&s_maxSparkleDelayMs), sizeof(s_maxSparkleDelayMs));
             break;
@@ -426,6 +427,8 @@ i32 CMenuSparkle::Wait() {
         if (cursor != NULL) {
             cursor->RestartAnimation(1);
         }
+        // Retail bug: the time until the next sparkle goes into another member than the one the
+        // constructor sets and the count above runs down. That one stays at 0.
         m_ownerLogicRecord->m_timeDelay = GetRandom(s_minSparkleDelayMs, s_maxSparkleDelayMs);
     }
     return 0;

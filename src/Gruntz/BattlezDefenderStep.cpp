@@ -101,6 +101,8 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                     }
                     defender->ResetDwell();
                     defender->SetArrivalCell(CPoint(-1, -1));
+                    // Retail bug: with this goes the way back to a guard post that has just been
+                    // found above. The defender stays where the chase has ended.
                     defender->SetAiState(AISTATE_SEEK);
                     defender->DeletePathList();
                 } else {

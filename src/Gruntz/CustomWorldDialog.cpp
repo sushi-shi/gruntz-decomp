@@ -144,6 +144,8 @@ b32 InitDialog(HWND hDlg) {
             bContinue = false;
         }
     }
+    // Retail bug: the search is never closed with _findclose. Every time the dialog opens one more
+    // handle stays open.
     chdir("..");
     return true;
 }
