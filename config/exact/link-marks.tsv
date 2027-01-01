@@ -19,6 +19,7 @@ thunk	serialobjectfactory	0x00d2a0	?GameSerializationCallback@@YAHPAVCWap@@PAVCA
 thunk	serialobjectfactory	0x00f400	??0CGruntDirectionData@@QAE@XZ	-	-	$at$01alIu1g	the original name
 thunk	serialobjectfactory	0x00f430	??1CGruntDirectionData@@QAE@XZ	-	-	$at$37lK9C1R	the original name
 thunk	serialobjectfactory	0x010d80	?GetUserClassType@CTeleporter@@UAEKXZ	-	-	$at$fpBVORc3	the original name of this one or of the one that fits beside it
+thunk	serialobjectfactory	0x011730	?GetUserClassType@CTileTriggerTransition@@UAEKXZ	-	-	$at$7eY9w3cV	the original name of this one or of the one that fits beside it
 thunk	serialobjectfactory	0x013610	?SerializeSyncMarker@@YAHPAVCArchiver@@HPBDH@Z	-	-	$at$OnBHOr1B	the original name
 thunk	serialobjectfactory	0x013c70	?FinalizeStep@CMovingLogic@@UAEXPAD@Z	-	-	$at$trt0QC4F	the original name
 thunk	attract	0x013fb0	?Init@CAttract@@UAEHPAVCGruntzMgr@@HH@Z	-	-	$at$WshTvA1f	the original name of this one or of the one that fits beside it
@@ -762,16 +763,15 @@ bss	winmain	0x251600	g_pApp	-	-	room 0x8	the unused storage retail keeps behind 
 bss	winmain	0x251618	g_appResHandle	-	-	room 0xb	the unused storage retail keeps behind it
 bss	dirsurf	0x253c88	g_imageCache	-	-	bucket 0x016	the original name
 bss	dirsurf	0x283ca0	g_lut16	-	-	bucket 0x1ca	the original name
-bss	fileimage	0x283ef0	g_paletteRampBuf	-	-	bucket 0x037	the original name
-bss	fileimage	0x2842f0	s_palBmp	-	-	bucket 0x06e	the original name
-bss	fileimage	0x2846f0	s_palPcx	-	-	bucket 0x0a5	the original name
-bss	imagepolyclip	0x2856f8	g_rasterEdgeR	-	-	bucket 0x400	the original name
-bss	imagepolyclip	0x2a1708	g_rasterOddClipPassBuffer	-	-	bucket 0x403	the original name
-bss	imagepolyclip	0x2a21f8	g_rasterEvenClipPassBuffer	-	-	bucket 0x403	the original name
-bss	imagepolyclip	0x2a2cf0	g_rasterEdgeL	-	-	bucket 0x404	the original name
-bss	cimage	0x2bf2a0	?s_clip@?1??RenderFrame@CImage@@QAEXPAVCVirtPage@@HHH@Z@4VCRenderState@@A	-	-	bucket 0x3a3	the original name
-bss	cimage	0x2bf314	?$S@?1??RenderFrame@CImage@@QAEXPAVCVirtPage@@HHH@Z@4EA	-	-	bucket 0x3d1	the number of declarations in front of it
-bss	cimage	0x2bf2a0	?s_clip@?1??RenderFrame@CImage@@QAEXPAVCVirtPage@@HHH@Z@4VCRenderState@@A	-	-	room 0x74	its real length
+bss	fileimage	0x283ef0	?s_palette@?1??CreateFromBmpData@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXHH@Z@4PAUtagPALETTEENTRY@@A	-	-	bucket 0x092	the original name
+bss	fileimage	0x2842f0	?s_palette@?1??DecodeBmp@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z@4PAUtagPALETTEENTRY@@A	-	-	bucket 0x124	the original name
+bss	fileimage	0x284ef0	?s_palette@?1??DecodePid@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXII@Z@4PAUtagPALETTEENTRY@@A	-	-	bucket 0x2a9	the original name
+bss	imagepolyclip	0x2856f8	s_leftEdge	-	-	bucket 0x401	the original name
+bss	imagepolyclip	0x2a1708	s_clipOdd	-	-	bucket 0x404	the original name
+bss	imagepolyclip	0x2a21f8	s_clipEven	-	-	bucket 0x404	the original name
+bss	imagepolyclip	0x2a2cf0	s_rightEdge	-	-	bucket 0x405	the original name
+bss	cimage	0x2bf314	?$S@?1??RenderFrame@CImage@@QAEXPAVCVirtPage@@HHH@Z@4EA	-	-	bucket 0x3d4	the number of declarations in front of it
+bss	cimage	0x2bf2a0	?s_state@?1??RenderFrame@CImage@@QAEXPAVCVirtPage@@HHH@Z@4VCRenderState@@A	-	-	room 0x74	its real length
 bss	dynamicmgr	0x2bf388	?$S@?1??UpdateObjects@CDynamicMgr@@UAEXH@Z@4EA	-	-	bucket 0x008	the number of declarations in front of it
 bss	minerr	0x2bf420	?ef@zMinErr@@0P6AXPBDH@ZA	-	-	room 0x8	the unused storage retail keeps behind it
 bss	ehctdt	0x2bf498	?dl@zErrHandler@@0PAV_dhandler@@A	-	-	bucket 0x123	the original name
@@ -793,7 +793,6 @@ order	serialobjectfactory	0x013c40	.text:??_GCMovingLogic@@UAEPAXI@Z	-	.text:??1
 order	serialobjectfactory	0x013c70	.text:?FinalizeStep@CMovingLogic@@UAEXPAD@Z	-	.text:??_GCMovingLogic@@UAEPAXI@Z	-	where the compiler first needs it
 order	dialogs	0x014b10	.text:?OnPaint@CWnd@@IAEXXZ	-	.text:_$E#18	-	where the compiler first needs it
 order	dialogs	0x014c20	.text:?BeginModalState@CWnd@@UAEXXZ	.text:?EndModalState@CWnd@@UAEXXZ	.text:?Dump@CObject@@UBEXAAVCDumpContext@@@Z	-	where the compiler first needs it
-order	chatboxowner	0x021280	.text:?out_waiting@streambuf@@QBEHXZ	-	.text:?Update@CGruntzChatBox@@QAEHK@Z	-	where the compiler first needs it
 order	fontconfig	0x0220f0	.text:??1CPen@@UAE@XZ	-	.text:?DrawCursor@CChatMgr@@QAEHPAUHDC__@@PAUtagRECT@@@Z	-	where the compiler first needs it
 order	commandmgr	0x024260	.text:?Term@CGruntzSingleCommand@@UAEHXZ	.text:?Free@CGruntzSingleCommand@@UAEXXZ	.text:?GetFreeCommand@CGruntzSingleCommand@@SAPAV1@XZ	-	where the compiler first needs it
 order	commandmgr	0x024310	.text:?Term@CGruntzCommand@@UAEHXZ	-	.text:??1CGruntzSingleCommand@@UAE@XZ	-	where the compiler first needs it
@@ -899,12 +898,12 @@ order	serialobjectfactory	0x1f3cc0	.rdata$r:??_R1A@?0A@A@CMovingLogic@@8	-	.rdat
 order	serialobjectfactory	0x1f3ce0	.rdata$r:??_R2CMovingLogic@@8	.rdata$r:??_R4CMovingLogic@@6B@	.rdata$r:??_R1A@?0A@A@CMovingLogic@@8	-	the declarations in front of it: the records follow a table walk
 order	dialogs	0x1f3ee0	.rdata$r:??_R2CObject@@8	.rdata$r:??_R4CObject@@6B@	.rdata$r:??_R4CBattlezDlg@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f4528	.rdata$r:??_R2CPlay@@8	.rdata$r:??_R4CPlay@@6B@	.rdata$r:??_R4CGruntzMapMgr@@6B@	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x1f4568	.rdata$r:??_R1A@?0A@A@CDemo@@8	.rdata$r:??_R1A@?0A@A@CPlay@@8	.rdata$r:??_R4CPlay@@6B@	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x1f4568	.rdata$r:??_R1A@?0A@A@CDemo@@8	.rdata$r:??_R4CDemo@@6B@	.rdata$r:??_R4CPlay@@6B@	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x1f45c8	.rdata$r:??_R1A@?0A@A@CPlay@@8	-	.rdata$r:??_R4CDemo@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f45e8	.rdata$r:??_R1A@?0A@A@CMulti@@8	.rdata$r:??_R4CMulti@@6B@	.rdata$r:??_R1A@?0A@A@CPlay@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f4648	.rdata$r:??_R1A@?0A@A@CBootyState@@8	.rdata$r:??_R4CBootyState@@6B@	.rdata$r:??_R4CMulti@@6B@	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x1f46a8	.rdata$r:??_R1A@?0A@A@CSplashState@@8	.rdata$r:??_R4CHelpState@@6B@	.rdata$r:??_R4CBootyState@@6B@	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x1f4768	.rdata$r:??_R2CState@@8	.rdata$r:??_R4CState@@6B@	.rdata$r:??_R4CHelpState@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f4800	.rdata$r:??_R1A@?0A@A@CCreditsState@@8	.rdata$r:??_R4CCreditsState@@6B@	.rdata$r:??_R4CMenuState@@6B@	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x1f4860	.rdata$r:??_R1A@?0A@A@CAttract@@8	.rdata$r:??_R4CAttract@@6B@	.rdata$r:??_R4CCreditsState@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x1f4c50	.rdata$r:??_R1A@?0A@A@CSBI_Image@@8	.rdata$r:??_R4CSBI_MenuItem@@6B@	-	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x1f4cd8	.rdata$r:??_R1A@?0A@A@CStatusBarItem@@8	.rdata$r:??_R1A@?0A@A@CSBI_RectOnly@@8	.rdata$r:??_R4CSBI_MenuItem@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x1f4f58	.rdata$r:??_R1A@?0A@A@CSBI_GruntMachine@@8	.rdata$r:??_R4CSBI_WellGoo@@6B@	.rdata$r:??_R4CSBI_WarlordHead@@6B@	-	the declarations in front of it: the records follow a table walk
@@ -957,11 +956,12 @@ order	serialobjectfactory	0x20b400	.data:??_R0?AVCToobSpikez@@@8	-	.data:??_R0?A
 order	serialobjectfactory	0x20b420	.data:??_R0?AVCSingleFrameMessage@@@8	-	.data:??_R0?AVCToobSpikez@@@8	-	the declarations in front of it: the records follow a table walk
 order	serialobjectfactory	0x20b490	.data:??_R0?AVCTileTriggerTransition@@@8	-	.data:??_R0?AVCToyPeek@@@8	-	the declarations in front of it: the records follow a table walk
 order	serialobjectfactory	0x20b4e8	.data:??_R0?AVCMovingLogic@@@8	-	.data:??_R0?AVCFortressFlag@@@8	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x210980	.data:??_R0?AVCDemo@@@8	.data:??_R0?AVCPlay@@@8	.data:??_C@_0BA@GKLM@GAME_MINORCHEAT?$AA@	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x210980	.data:??_R0?AVCDemo@@@8	-	.data:??_C@_0BA@GKLM@GAME_MINORCHEAT?$AA@	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x210998	.data:??_R0?AVCPlay@@@8	-	.data:??_R0?AVCDemo@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x2109b0	.data:??_R0?AVCMulti@@@8	-	.data:??_R0?AVCPlay@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x2109d0	.data:??_R0?AVCBootyState@@@8	-	.data:??_R0?AVCMulti@@@8	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x2109f0	.data:??_R0?AVCSplashState@@@8	.data:??_R0?AVCHelpState@@@8	.data:??_R0?AVCBootyState@@@8	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x210a50	.data:??_R0?AVCCreditsState@@@8	-	.data:??_R0?AVCMenuState@@@8	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x210a30	.data:??_R0?AVCMenuState@@@8	-	.data:??_R0?AVCHelpState@@@8	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x210a78	.data:??_R0?AVCAttract@@@8	-	.data:??_R0?AVCCreditsState@@@8	-	the declarations in front of it: the records follow a table walk
 order	play	0x212620	.data:??_C@_0GD@JPOJ@Input?$DN?$CFi?0?5Activate?$DN?$CFi?0?5Deact?$DN?$CFi?0@	.data:??_C@_08JJGA@Stage?5?$CFd?$AA@	.data:?g_warpX@@3HA	-	where the compiler first needs it
 order	gruntzstatusbar	0x214038	.data:??_R0?AVCSBI_Image@@@8	.data:??_R0?AVCSBI_MenuItem@@@8	.data:??_C@_0O@DJJE@GAME_DESTRUCT?$AA@	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x214390	.data:??_R0?AVCSBI_GruntMachine@@@8	.data:??_R0?AVCSBI_WellGoo@@@8	.data:??_R0?AVCSBI_WarlordHead@@@8	-	the declarations in front of it: the records follow a table walk
