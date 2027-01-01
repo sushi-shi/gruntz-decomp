@@ -25,10 +25,14 @@ public:
     i32 Save(CArchiver* ar);
     i32 Load(CArchiver* ar);
 
+    u32 GetRemainingMs() const {
+        return m_remainingMs;
+    }
+
     void Start() {
-        if (m_remainingMs > 0) {
+        if (GetRemainingMs() != 0) {
             m_stamp.Start(0xffffffff);
-            m_countdown.Start(m_remainingMs);
+            m_countdown.Start(GetRemainingMs());
             m_running = true;
         } else {
             m_stamp.Start(0xffffffff);
