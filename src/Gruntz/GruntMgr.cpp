@@ -2130,10 +2130,12 @@ i32 CGruntMgr::GruntUsingItem(
             if (cue != ANIM_EVENT_TOOL_APPLIES) {
                 return 1;
             }
-            for (i32 ring = 0, span = 1; ring < 2; ring++, span += 2) {
+            for (i32 ring = 0; ring < 2; ring++) {
+                i32 span = ring * 2 + 1;
+                i32 left = tileX - ring - 1;
                 i32 firstRow = tileY - ring;
                 for (i32 col = 0; col < span + 2; col++) {
-                    i32 x = tileX - ring - 1 + col;
+                    i32 x = left + col;
                     i32 y = firstRow - 1;
                     if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
                         && playerIndex == g_curPlayer) {
@@ -2249,7 +2251,7 @@ i32 CGruntMgr::GruntUsingItem(
 
                 for (i32 row = 0; row < span; row++) {
                     i32 y = firstRow + row;
-                    i32 x = tileX - ring - 1;
+                    i32 x = left;
                     if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
                         && playerIndex == g_curPlayer) {
                         CreateLightFx(
