@@ -7475,7 +7475,7 @@ function:GameSerializationCallback	function	GameSerializationCallback	include/Gr
 file:SerialRecordMacros.h	file	SerialRecordMacros.h	include/Gruntz/SerialRecordMacros.h	3	ours				4628aa25c4ad	pending	
 macro:READCSTR	macro	READCSTR	include/Gruntz/SerialRecordMacros.h	3	ours				5686313f63f2	pending	
 macro:SERIALREF	macro	SERIALREF	include/Gruntz/SerialRecordMacros.h	1	ours				5686313f63f2	pending	
-file:SerialRecords.h	file	SerialRecords.h	include/Gruntz/SerialRecords.h	60	ours				80d99fa8c1f2	keep	file name fits its content
+file:SerialRecords.h	file	SerialRecords.h	include/Gruntz/SerialRecords.h	128	ours				80d99fa8c1f2	keep	file name fits its content
 function:SerializeClockPair	function	SerializeClockPair	include/Gruntz/SerialRecords.h	15	ours			not judged: no retail address	9d911098ea61	keep	streams a CTimer, which is a pair of clock values
 file:SerialRefLookup.h	file	SerialRefLookup.h	include/Gruntz/SerialRefLookup.h	128	ours				56e8b6f17b11	pending	
 function:LookupSpriteObjectById	function	LookupSpriteObjectById	include/Gruntz/SerialRefLookup.h	15	ours			not judged: no retail address	19e0a8ba6f43	pending	
@@ -8351,7 +8351,7 @@ method:CTimeBomb::BuildStateMap	method	CTimeBomb::BuildStateMap	include/Gruntz/T
 method:CTimeBomb::GetUserClassType	method	CTimeBomb::GetUserClassType	include/Gruntz/TimeBomb.h	0	ours			fits	1793e27b09a5	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CTimeBomb::Idle	method	CTimeBomb::Idle	include/Gruntz/TimeBomb.h	1	ours			fits	1793e27b09a5	proven	jump table: state "A", as the third list says (was UpdateCountdown)
 method:CTimeBomb::ProcessState	method	CTimeBomb::ProcessState	include/Gruntz/TimeBomb.h	0	ours			fits	1793e27b09a5	proven	jump table: 52 of 52 logics (was FireActivation)
-file:Timer.h	file	Timer.h	include/Gruntz/Timer.h	110	ours				5527a97ebf9c	keep	Timer.h holds CTimer (was ClockInterval.h); CLevelTimer stands in LevelTimer.h
+file:Timer.h	file	Timer.h	include/Gruntz/Timer.h	129	ours				5527a97ebf9c	keep	Timer.h holds CTimer (was ClockInterval.h); CLevelTimer stands in LevelTimer.h
 class:CTimer	class	CTimer	include/Gruntz/Timer.h	58	ours			not judged: no destructor or default constructor has a jump	96dd5cf9476b	keep	inferred: jump table, one Archive slot (likely)
 field:CTimer::m_interval	field	CTimer::m_interval	include/Gruntz/Timer.h	20	ours				5951b7b3c29b	keep	g_scrollPace is a CTimer now; the field keeps its name
 field:CTimer::m_intervalHi	field	CTimer::m_intervalHi	include/Gruntz/Timer.h	3	ours				5951b7b3c29b	pending	
