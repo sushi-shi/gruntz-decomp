@@ -54,25 +54,6 @@ public:
         return m_brickTile;
     }
 
-    b32 IsClaimCandidate(i32 playerIndex) const {
-        BrickTileId id = GetBrickTile();
-        b32 revealed = IsRevealedToPlayer(playerIndex);
-        b32 candidate = false;
-        if (revealed == false) {
-            candidate = true;
-        }
-        if (revealed != false) {
-            if (id == BRICKTILE_RED_1 || id == BRICKTILE_RED_2_TOP || id == BRICKTILE_RED_3_TOP
-                || id == BRICKTILE_BLACK_1 || id == BRICKTILE_BLACK_2_TOP
-                || id == BRICKTILE_BLACK_3_TOP || id == BRICKTILE_BLUE_1
-                || id == BRICKTILE_BLUE_2_TOP || id == BRICKTILE_BLUE_3_TOP
-                || id == BRICKTILE_BROWN_1 || id == BRICKTILE_BROWN_2 || id == BRICKTILE_BROWN_3) {
-                candidate = true;
-            }
-        }
-        return candidate;
-    }
-
     b32 SetTile(i32 brickTile);
 
     b32 Destroy(CGrunt* grunt);

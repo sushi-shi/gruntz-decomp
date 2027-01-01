@@ -75,9 +75,7 @@
 DATA(0x0022b6dc)
 b32 g_battlezClaimSearchActive;
 DATA(0x0022b730)
-i32 g_battlezClaimTargetCol;
-DATA(0x0022b734)
-i32 g_battlezClaimTargetRow;
+POINT g_battlezClaimTarget;
 DATA(0x0022b738)
 i32 g_battlezWandUseChanceDenominator;
 
@@ -2165,10 +2163,9 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     return true;
 }
 
-inline void CCompConAI::SetClaimTarget(i32 col, i32 row) {
+inline void CCompConAI::SetClaimTarget(POINT cell) {
     g_battlezClaimSearchActive = false;
-    g_battlezClaimTargetCol = col;
-    g_battlezClaimTargetRow = row;
+    g_battlezClaimTarget = cell;
 }
 
 // @identity-TODO: retail has 0x24 bytes of .bss that nothing reads or writes and
@@ -2183,35 +2180,34 @@ static inline b32 CanClaimDiagonal(const CMapMgr* grid, i32 x, i32 y) {
            && grid->IsClaimCandidate(x, y);
 }
 
-// @early-stop
 RVA(0x0002d800, 0x605)
-void CCompConAI::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUnoccupied) {
+void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupied) {
     if (g_battlezClaimSearchActive == false) {
         return;
     }
     const MapCellFlags blocked = CELL_FLAG_SOLID | CELL_FLAG_DEATH | CELL_FLAG_GAUNTLET_BRICK;
-    i32 flags = m_mapMgr->m_rows[row][col].m_flags;
+    i32 flags = m_mapMgr->m_rows[cell.y][cell.x].m_flags;
     if (flags & IDX(CELL_FLAG_HIDDEN_POWERUP)) {
         CPtrList powerupPath(10);
         Coord start = ScreenTile(unit);
         if (m_mapMgr->FindPathWithEndpointOverrides(
                 start.m_x,
                 start.m_y,
-                col,
-                row,
+                cell.x,
+                cell.y,
                 &powerupPath,
                 1,
                 IDX(blocked | CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD),
                 0
             )
             != 0) {
-            SetClaimTarget(col, row);
+            SetClaimTarget(cell);
             RecycleCoordList(powerupPath);
             return;
         }
     }
     if (flags & IDX(CELL_FLAG_GAUNTLET_BRICK)) {
-        CBrickzLogic* stack = m_tileTriggers->FindBrickStackAt(col, row);
+        CBrickzLogic* stack = m_tileTriggers->FindBrickStackAt(cell.x, cell.y);
         if (requireUnoccupied != false) {
             if (stack != NULL && stack->IsRevealedToPlayer(m_playerIndex) == 0) {
                 CPtrList hiddenPath(10);
@@ -2219,27 +2215,42 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUno
                 if (m_mapMgr->FindPathWithEndpointOverrides(
                         start.m_x,
                         start.m_y,
-                        col,
-                        row,
+                        cell.x,
+                        cell.y,
                         &hiddenPath,
                         1,
                         IDX(blocked),
                         0
                     )
                     != 0) {
-                    SetClaimTarget(col, row);
+                    SetClaimTarget(cell);
                     RecycleCoordList(hiddenPath);
                 }
             }
         } else if (stack != NULL) {
-            if (stack->IsClaimCandidate(m_playerIndex) != 0) {
+            BrickTileId id = stack->GetBrickTile();
+            b32 candidate = false;
+            if (stack->IsRevealedToPlayer(m_playerIndex) == false) {
+                candidate = true;
+            }
+            if (stack->IsRevealedToPlayer(m_playerIndex) != false) {
+                if (id == BRICKTILE_RED_1 || id == BRICKTILE_RED_2_TOP || id == BRICKTILE_RED_3_TOP
+                    || id == BRICKTILE_BLACK_1 || id == BRICKTILE_BLACK_2_TOP
+                    || id == BRICKTILE_BLACK_3_TOP || id == BRICKTILE_BLUE_1
+                    || id == BRICKTILE_BLUE_2_TOP || id == BRICKTILE_BLUE_3_TOP
+                    || id == BRICKTILE_BROWN_1 || id == BRICKTILE_BROWN_2
+                    || id == BRICKTILE_BROWN_3) {
+                    candidate = true;
+                }
+            }
+            if (candidate != false) {
                 CPtrList brickPath(10);
                 Coord start = ScreenTile(unit);
                 if (m_mapMgr->FindPathWithEndpointOverrides(
                         start.m_x,
                         start.m_y,
-                        col,
-                        row,
+                        cell.x,
+                        cell.y,
                         &brickPath,
                         1,
                         IDX(blocked),
@@ -2247,7 +2258,7 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUno
                     )
                     != 0) {
                     if (!brickPath.IsEmpty()) {
-                        SetClaimTarget(col, row);
+                        SetClaimTarget(cell);
                         RecycleCoordList(brickPath);
                     }
                 }
@@ -2255,37 +2266,45 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUno
         }
     }
 
-    m_mapMgr->m_rows[row][col].m_flags |= IDX(CELL_FLAG_CLAIM_VISITED);
+    m_mapMgr->m_rows[cell.y][cell.x].m_flags |= IDX(CELL_FLAG_CLAIM_VISITED);
 
-    i32 left = col - 1;
-    i32 right = col + 1;
-    i32 above = row - 1;
-    i32 below = row + 1;
-    if (static_cast<u32>(left) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(left, row)) {
-        ClaimTilesAround(unit, left, row, requireUnoccupied);
+    i32 left = cell.x - 1;
+    i32 right = cell.x + 1;
+    i32 above = cell.y - 1;
+    i32 below = cell.y + 1;
+    if (static_cast<u32>(left) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(left, cell.y)) {
+        POINT next = {left, cell.y};
+        ClaimTilesAround(unit, next, requireUnoccupied);
     }
-    if (static_cast<u32>(right) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(right, row)) {
-        ClaimTilesAround(unit, right, row, requireUnoccupied);
+    if (static_cast<u32>(right) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(right, cell.y)) {
+        POINT next = {right, cell.y};
+        ClaimTilesAround(unit, next, requireUnoccupied);
     }
     // The two vertical neighbors also use the grid width.
-    if (static_cast<u32>(above) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(col, above)) {
-        ClaimTilesAround(unit, col, above, requireUnoccupied);
+    if (static_cast<u32>(above) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(cell.x, above)) {
+        POINT next = {cell.x, above};
+        ClaimTilesAround(unit, next, requireUnoccupied);
     }
-    if (static_cast<u32>(below) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(col, below)) {
-        ClaimTilesAround(unit, col, below, requireUnoccupied);
+    if (static_cast<u32>(below) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(cell.x, below)) {
+        POINT next = {cell.x, below};
+        ClaimTilesAround(unit, next, requireUnoccupied);
     }
     if (CanClaimDiagonal(m_mapMgr, right, above)) {
-        ClaimTilesAround(unit, right, above, requireUnoccupied);
+        POINT next = {right, above};
+        ClaimTilesAround(unit, next, requireUnoccupied);
     }
     if (CanClaimDiagonal(m_mapMgr, right, below)) {
-        ClaimTilesAround(unit, right, below, requireUnoccupied);
+        POINT next = {right, below};
+        ClaimTilesAround(unit, next, requireUnoccupied);
     }
     if (CanClaimDiagonal(m_mapMgr, left, below)) {
-        ClaimTilesAround(unit, left, below, requireUnoccupied);
+        POINT next = {left, below};
+        ClaimTilesAround(unit, next, requireUnoccupied);
     }
 
     if (CanClaimDiagonal(m_mapMgr, left, above)) {
-        ClaimTilesAround(unit, left, above, requireUnoccupied);
+        POINT next = {left, above};
+        ClaimTilesAround(unit, next, requireUnoccupied);
     }
 }
 
@@ -2301,23 +2320,25 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied
         bottom + 8
     );
     m_mapMgr->Clip(&box);
-    ClaimTilesAround(unit, cell.m_x, cell.m_y, requireUnoccupied);
+    POINT start = {cell.m_x, cell.m_y};
+    ClaimTilesAround(unit, start, requireUnoccupied);
     if (g_battlezClaimSearchActive == false) {
         cell = unit->DestinationPx();
-        Coord entranceTile = ScreenTile(cell);
+        Coord entranceTile(cell.m_x >> TILE_SHIFT_PX, cell.m_y >> TILE_SHIFT_PX);
         b32 restoreEntrance =
             (m_mapMgr->CellFlagsAt(entranceTile.m_x, entranceTile.m_y) & IDX(CELL_FLAG_SWITCH))
             != 0;
         if (!unit->CoordsEmpty()) {
             Coord* tail = unit->GetTailCoord();
             if (m_mapMgr->CellFlagsAt(tail->m_x, tail->m_y) & IDX(CELL_FLAG_SWITCH)) {
-                cell = *tail;
                 restoreEntrance = true;
+                cell = *tail;
             }
         }
+        POINT target = g_battlezClaimTarget;
         unit->MoveToTile(
-            g_battlezClaimTargetCol,
-            g_battlezClaimTargetRow,
+            target.x,
+            target.y,
             0,
             BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_REVEALED_POWERUP),
             1,

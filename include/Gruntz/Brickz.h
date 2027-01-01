@@ -111,10 +111,10 @@ inline i32 CMapMgr::TileIdAt(u32 x, u32 y) const {
 }
 
 inline b32 CMapMgr::IsClaimCandidate(i32 x, i32 y) const {
-    i32 flags = m_rows[y][x].m_flags;
-    return !(flags & IDX(CELL_FLAG_CLAIM_VISITED))
-           && ((flags & IDX(CELL_FLAG_GAUNTLET_BRICK | CELL_FLAG_HIDDEN_POWERUP))
-               || m_rows[y][x].m_typeCode == TILEKIND_AI_PATH_BLOCKER);
+    const BrickzCell& cell = m_rows[y][x];
+    return !(cell.m_flags & IDX(CELL_FLAG_CLAIM_VISITED))
+           && ((cell.m_flags & IDX(CELL_FLAG_GAUNTLET_BRICK | CELL_FLAG_HIDDEN_POWERUP))
+               || cell.m_typeCode == TILEKIND_AI_PATH_BLOCKER);
 }
 
 inline BrickzCell& CMapMgr::CellAtUnchecked(i32 x, i32 y) {
