@@ -70,8 +70,15 @@ def dossier(rva: int, refs: bool = False, depth: int = 0) -> tuple[list[str], in
                        + ("  (EXACT)" if pct >= 100.0 else "") + where)
         if not rows and b.unit and rep.exists:
             out.append("  match     : (no row in report.json for this symbol)")
-        callers = len(img.call_index.get(b.rva, ()))
-        out.append(f"  callers   : {callers} direct rel32 site(s)")
+        from gruntz.sema.xref import call_sites, jumps
+        sites = call_sites(b.rva)
+        jumped = sum(1 for _site, _op, via in sites if via is not None)
+        out.append(f"  callers   : {len(sites)} rel32 site(s)"
+                   + (f", {jumped} of them via its jump" if jumped else ""))
+        stored = sum(len(img.refs_to_range(at, at + 1)) for at in jumps(b.rva))
+        if stored:
+            out.append(f"  stored    : {stored} relocated reference(s) to its jump "
+                       "(a vtable slot, a table of functions)")
     nrefs = len(img.refs_to_range(b.rva, b.rva + max(b.size, 1)))
     out.append(f"  refs      : {nrefs} relocated reference(s) into this row"
                + ("" if not nrefs else "   (`sema xref` names them)"))

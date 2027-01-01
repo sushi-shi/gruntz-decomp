@@ -16,12 +16,18 @@ Two edge kinds, both from the retail image:
     `push offset fn` registration and every global operand, and it is why a
     function with no rel32 caller is still reached. Both views print by
     default; --flat drops the reference list, --tree adds caller ancestry.
+
+Retail's incremental link puts a five-byte jump in front of every function of
+the game's own objects, and everything outside the function's object goes
+through it. Both views look through the jump: what reaches the jump reaches the
+function, and is marked `via jump`.
 """
 
 from __future__ import annotations
 
 import struct
 import sys
+from collections import Counter
 
 from gruntz.sema import run
 from gruntz.sema.image import retail
@@ -53,29 +59,60 @@ def site_where(rva: int, offsets: bool = True) -> str:
             + (f" ({b.unit})" if b.unit else ""))
 
 
-def callers(target: int, raw: bool = False) -> list[str]:
-    img = retail()
-    sites = img.call_index.get(target, [])
-    if not sites:
-        return ["  (no direct call/jmp rel32 site in .text)"]
-    out, seen = [], set()
-    for site, op in sorted(sites):
-        kind = "call" if op == 0xE8 else "jmp "
-        if raw:
-            out.append(f"  {kind} @0x{site:06x}  {site_where(site)}")
-            continue
-        where = site_where(site, offsets=False)     # one line per caller
-        if (kind, where) not in seen:
-            seen.add((kind, where))
-            n = sum(1 for s, o in sites
-                    if o == op and site_where(s, offsets=False) == where)
-            out.append(f"  {kind} {where}" + (f"   (x{n})" if n > 1 else ""))
+def _is_jump(site: int, target: int) -> bool:
+    """Whether the `jmp` at `site` is a linker thunk of `target`."""
+    owner = index().owner(site)
+    return retail().jmp_target(site) == target \
+        and (owner is None or owner.kind == "thunk")
+
+
+def jumps(target: int) -> list[int]:
+    """The linker's jumps that lead to `target`, one behind another included."""
+    out, left = [], [target]
+    while left:
+        at = left.pop()
+        for site, _op in sorted(retail().call_index.get(at, ())):
+            if site not in out and site != target and _is_jump(site, at):
+                out.append(site)
+                left.append(site)
     return out
 
 
+def call_sites(target: int) -> list[tuple[int, int, int | None]]:
+    """[(site, opcode, the jump it goes through or None)] of every rel32 call
+    or jump to `target`, the linker's own jumps taken out."""
+    through = jumps(target)
+    return sorted((site, op, None if at == target else at)
+                  for at in (target, *through)
+                  for site, op in retail().call_index.get(at, ())
+                  if site not in through)
+
+
+def callers(target: int, raw: bool = False) -> list[str]:
+    sites, through = call_sites(target), jumps(target)
+    out = []
+    if not sites:
+        out.append("  (no direct call/jmp rel32 site in .text)" if not through else
+                   "  (no call/jmp rel32 site in .text, directly or through its jump "
+                   + ", ".join(f"@0x{at:06x}" for at in through) + ")")
+
+    def line(op: int, where: str, via: int | None, n: int = 1) -> str:
+        return (f"  {'call' if op == 0xE8 else 'jmp '} {where}"
+                + (f"   (x{n})" if n > 1 else "")
+                + ("" if via is None else "   via jump" if len(through) == 1 else
+                   f"   via jump @0x{via:06x}"))
+    if raw:
+        return out + [line(op, f"@0x{site:06x}  {site_where(site)}", via)
+                      for site, op, via in sites]
+    grouped = Counter((op, site_where(site, offsets=False), via)
+                      for site, op, via in sites)
+    return out + [line(*key, n) for key, n in grouped.items()]  # one per caller
+
+
 def references(target: int, size: int) -> list[str]:
-    """Relocated references to `target`, then the ones landing in its interior
-    (a stored `clip+0x64` references clip's extent, not its address)."""
+    """Relocated references to `target`, then those to the linker's jumps in
+    front of it, then the ones landing in its interior (a stored `clip+0x64`
+    references clip's extent, not its address)."""
     img = retail()
     refs = img.refs_to_range(target, max(target + size, target + 1))
     exact = [(s, t) for s, t in refs if t == target]
@@ -94,6 +131,12 @@ def references(target: int, size: int) -> list[str]:
     if exact:
         rows(exact, f"  -- {len(exact)} relocated reference(s) to this address "
                     "(vtable slot / fn-ptr table / address-taking / operand):")
+    for at in jumps(target) if img.is_text(target) else ():
+        stored = img.refs_to_range(at, at + 1)
+        if stored:
+            rows([(site, target) for site, _tgt in stored],
+                 f"  -- {len(stored)} relocated reference(s) via jump @0x{at:06x} "
+                 "(vtable slot / fn-ptr table / address-taking):")
     if interior:
         rows(interior, f"  -- {len(interior)} reference(s) into its interior "
                        f"(+0x{interior[0][1] - target:x}"
@@ -245,11 +288,7 @@ def query(targets: list[str], *, mode: str = "default", raw: bool = False,
                     lines = callers(rva, raw=raw)
                 if not flat:
                     lines += references(rva, size)
-            found = bool((is_effectively_reached(rva, size)
-                          if mode == "tree"
-                          else retail().call_index.get(rva)
-                          or retail().refs_to_range(rva, rva + max(size, 1)))
-                         or mode == "callees")
+            found = mode == "callees" or is_effectively_reached(rva, size)
             print("\n".join(lines) if lines else "  (nothing reaches this address)")
             hit += bool(found)
     return 0 if hit else 1

@@ -431,7 +431,7 @@ green light, not a check.
 gruntz sema rva     0x00080850    # address dossier: winning binding, aliases, channel, match%
 gruntz sema disasm  0x0008c750    # annotated retail i386 assembly  [--lite --blocks --switch]
 gruntz sema dump    0x0008c750    # raw bytes + relocation targets + asm
-gruntz sema xref    0x00080850    # callers, callees, referent sites
+gruntz sema xref    0x00080850    # callers and referent sites, also those through the linker's jump
 gruntz sema strings 0x00080850    # strings a function reaches; --find TEXT reverses it
 gruntz sema vtable  0x001e8754    # a vtable's slots / who holds a function
 gruntz sema class   CGrunt        # every vtable the class holds, slot by slot
