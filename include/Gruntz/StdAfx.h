@@ -9,11 +9,23 @@
 // has CPlane's in front of CDynamicMgr's, CSprite's in front of CMotionMgr's, those
 // in front of CUserLogic's, and CTimer::Archive behind them.
 
-// afxext.h and afxdisp.h are the two lines of the AppWizard's stdafx.h that
-// <StdAfx.h> leaves out. The servers of Shogo and Blood II have them.
-#include <StdAfx.h>
+// The MFC lines are those of the stdafx.h that the AppWizard of Visual C++ 5.0
+// wrote for Monolith's programs of the time; the servers of Shogo and Blood II and
+// ModelEdit survive with them, in this order. afxtempl.h is the project's own.
+#define VC_EXTRALEAN
+
+#include <afxwin.h>
 #include <afxext.h>
 #include <afxdisp.h>
+#include <afxcmn.h>
+#include <afxtempl.h>
+
+// Clang's header mirror qualifies VC5's implicit member-pointer addresses.
+#ifdef __clang__
+#define MFC_MESSAGE_MAP_CLASS(theClass) typedef theClass MfcMessageMapClass;
+#else
+#define MFC_MESSAGE_MAP_CLASS(theClass)
+#endif
 
 #include <ButeMgr/ButeMgr.h>
 #include <Wap/Wap.h>
