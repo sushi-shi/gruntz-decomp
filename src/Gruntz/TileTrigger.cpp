@@ -30,7 +30,6 @@
 #include <Gruntz/LevelTimer.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/MapCellInline.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/Play.h>

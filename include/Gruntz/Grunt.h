@@ -33,8 +33,8 @@
 #include <Gruntz/Timer.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameReg.h>
-#include <Wap32/TileGeometry.h>
 #include <Ints.h>
+#include <Wap32/TileGeometry.h>
 
 #include <stdlib.h>
 #include <string.h>

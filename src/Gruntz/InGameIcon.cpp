@@ -29,7 +29,6 @@
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
-#include <Gruntz/MapCellInline.h>
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>

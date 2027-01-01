@@ -19,7 +19,6 @@
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelArea.h>
-#include <Gruntz/MapCellInline.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteTeamColorVariant.h>

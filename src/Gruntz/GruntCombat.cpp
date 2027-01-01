@@ -43,7 +43,6 @@
 #include <Gruntz/LightFx.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/MapCellFlags.h>
-#include <Gruntz/MapCellInline.h>
 #include <Gruntz/MotionMgr.h>
 #include <Gruntz/MovingLogicSerial.h>
 #include <Gruntz/PickupType.h>

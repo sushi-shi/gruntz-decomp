@@ -61,7 +61,6 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/MapCellFlags.h>
-#include <Gruntz/MapCellInline.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/MotionMgr.h>
 #include <Gruntz/MovingLogicSerial.h>

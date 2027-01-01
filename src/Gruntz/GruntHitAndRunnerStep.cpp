@@ -102,9 +102,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (static_cast<u32>(destination.m_x) < g_gameReg->GetMapMgr()->GetWidth()
-                        && static_cast<u32>(destination.m_y)
-                               < g_gameReg->GetMapMgr()->GetHeight()) {
+                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.m_x, destination.m_y)) {
                         MoveToTile(destination.m_x, destination.m_y, 0, GetBlockedMask(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
@@ -199,8 +197,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                     }
                 }
                 if (clearOfTarget != false
-                    && static_cast<u32>(retreatX) < g_gameReg->GetMapMgr()->GetWidth()
-                    && static_cast<u32>(retreatY) < g_gameReg->GetMapMgr()->GetHeight()) {
+                    && g_gameReg->GetMapMgr()->IsValidTile(retreatX, retreatY)) {
                     MoveToTile(retreatX, retreatY, 0, GetBlockedMask(), 1, 0);
                 }
             }

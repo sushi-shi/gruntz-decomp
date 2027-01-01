@@ -364,6 +364,18 @@ inline i32 CMapMgr::ObjectIdAt(u32 x, u32 y) const {
     return 0;
 }
 
+inline void CMapMgr::SetCellFlags(u32 x, u32 y, i32 flags) {
+    if (x < m_width && y < m_height) {
+        m_rows[y][x].m_flags |= flags;
+    }
+}
+
+inline void CMapMgr::ClearCellFlags(u32 x, u32 y, i32 flags) {
+    if (x < m_width && y < m_height) {
+        m_rows[y][x].m_flags &= ~flags;
+    }
+}
+
 inline void CMapMgr::SetObjectIdAt(u32 x, u32 y, i32 objectId) {
     if (x < m_width && y < m_height) {
         m_rows[y][x].m_objectId = objectId;

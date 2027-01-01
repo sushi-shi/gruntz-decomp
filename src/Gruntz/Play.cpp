@@ -4726,8 +4726,7 @@ b32 CPlay::AddObjects() {
                 for (i32 dy = -1; dy < 2; dy++) {
                     i32 y = centerY + dy;
                     CGruntzMapMgr* mapMgr = g_gameReg->GetMapMgr();
-                    if (static_cast<u32>(x) >= mapMgr->GetWidth()
-                        || static_cast<u32>(y) >= mapMgr->GetHeight()) {
+                    if (!mapMgr->IsValidTile(x, y)) {
                         continue;
                     }
                     i32 flag;
@@ -4748,21 +4747,15 @@ b32 CPlay::AddObjects() {
                             break;
                     }
                     guardPointCounts[object->GetSmarts()]++;
-                    mapMgr = g_gameReg->GetMapMgr();
-                    if (static_cast<u32>(x) < mapMgr->GetWidth()
-                        && static_cast<u32>(y) < mapMgr->GetHeight()) {
-                        mapMgr->CellFlagsAtUnchecked(x, y) |= flag;
-                    }
+                    g_gameReg->GetMapMgr()->SetCellFlags(x, y, flag);
                 }
             }
         } else if (dispatch == ToobSpikez) {
-            CGruntzMapMgr* mapMgr = g_gameReg->GetMapMgr();
-            i32 tileY = object->GetScreenY() >> TILE_SHIFT_PX;
-            i32 tileX = object->GetScreenX() >> TILE_SHIFT_PX;
-            if (static_cast<u32>(tileX) < mapMgr->GetWidth()
-                && static_cast<u32>(tileY) < mapMgr->GetHeight()) {
-                mapMgr->CellFlagsAtUnchecked(tileX, tileY) |= 0x2000000;
-            }
+            g_gameReg->GetMapMgr()->SetCellFlags(
+                object->GetScreenX() >> TILE_SHIFT_PX,
+                object->GetScreenY() >> TILE_SHIFT_PX,
+                0x2000000
+            );
         } else if (dispatch == WarpStonePad) {
             if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
                 Coord* cell = g_coordPool.Pop();

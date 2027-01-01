@@ -2116,8 +2116,7 @@ DATA(0x0022b73c)
 static CDirection s_gruntDirSpare[3];
 
 static inline b32 CanClaimDiagonal(const CMapMgr* grid, i32 x, i32 y) {
-    return static_cast<u32>(x) < grid->GetWidth() && static_cast<u32>(y) < grid->GetHeight()
-           && grid->IsClaimCandidate(x, y);
+    return grid->IsValidTile(x, y) && grid->IsClaimCandidate(x, y);
 }
 
 RVA(0x0002d800, 0x605)

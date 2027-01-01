@@ -139,8 +139,7 @@ b32 CGrunt::UpdateTimeBombz() {
                     i32 col = HIWORD(tile);
                     i32 row = LOWORD(tile);
                     CMapMgr* grid = g_gameReg->GetMapMgr();
-                    if (static_cast<u32>(col) < g_gameReg->GetMapMgr()->GetWidth()
-                        && static_cast<u32>(row) < g_gameReg->GetMapMgr()->GetHeight()) {
+                    if (g_gameReg->GetMapMgr()->IsValidTile(col, row)) {
                         i32 flags = grid->CellFlagsAt(col, row);
                         if ((flags & BRICKZ_BLOCKED_MASK) == 0) {
                             if (MoveToTile(col, row, 0, GetBlockedMask(), 1, 0)) {

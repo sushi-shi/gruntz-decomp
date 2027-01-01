@@ -117,8 +117,7 @@ b32 CGrunt::UpdateDefender() {
                 CDWordArray savedFlags;
                 for (i32 saveY = searchBounds.top; saveY < searchBounds.bottom + 1; saveY++) {
                     for (i32 saveX = searchBounds.left; saveX < searchBounds.right + 1; saveX++) {
-                        if (static_cast<u32>(saveX) < g_gameReg->GetMapMgr()->GetWidth()
-                            && static_cast<u32>(saveY) < g_gameReg->GetMapMgr()->GetHeight()) {
+                        if (g_gameReg->GetMapMgr()->IsValidTile(saveX, saveY)) {
                             savedFlags.Add(g_gameReg->GetMapMgr()->CellFlagsAt(saveX, saveY));
                         }
                     }
@@ -129,13 +128,11 @@ b32 CGrunt::UpdateDefender() {
                 for (i32 x = postX - m_defenderRadius; x < postX + m_defenderRadius + 1; x++) {
                     i32 top = postY - m_defenderRadius;
                     i32 bottom = postY + m_defenderRadius;
-                    if (static_cast<u32>(x) < g_gameReg->GetMapMgr()->GetWidth()
-                        && static_cast<u32>(top) < g_gameReg->GetMapMgr()->GetHeight()
+                    if (g_gameReg->GetMapMgr()->IsValidTile(x, top)
                         && (x != enemyTile.m_x || top != enemyTile.m_y)) {
                         g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(x, top) = IDX(CELL_FLAG_SOLID);
                     }
-                    if (static_cast<u32>(x) < g_gameReg->GetMapMgr()->GetWidth()
-                        && static_cast<u32>(bottom) < g_gameReg->GetMapMgr()->GetHeight()
+                    if (g_gameReg->GetMapMgr()->IsValidTile(x, bottom)
                         && (x != enemyTile.m_x || bottom != enemyTile.m_y)) {
                         g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(x, bottom) =
                             IDX(CELL_FLAG_SOLID);
@@ -144,14 +141,12 @@ b32 CGrunt::UpdateDefender() {
                 for (i32 y = postY - m_defenderRadius; y < postY + m_defenderRadius + 1; y++) {
                     i32 left = postX - m_defenderRadius;
                     i32 right = postX + m_defenderRadius;
-                    if (static_cast<u32>(left) < g_gameReg->GetMapMgr()->GetWidth()
-                        && static_cast<u32>(y) < g_gameReg->GetMapMgr()->GetHeight()
+                    if (g_gameReg->GetMapMgr()->IsValidTile(left, y)
                         && (left != enemyTile.m_x || y != enemyTile.m_y)) {
                         g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(left, y) =
                             IDX(CELL_FLAG_SOLID);
                     }
-                    if (static_cast<u32>(right) < g_gameReg->GetMapMgr()->GetWidth()
-                        && static_cast<u32>(y) < g_gameReg->GetMapMgr()->GetHeight()
+                    if (g_gameReg->GetMapMgr()->IsValidTile(right, y)
                         && (right != enemyTile.m_x || y != enemyTile.m_y)) {
                         g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(right, y) =
                             IDX(CELL_FLAG_SOLID);
@@ -165,8 +160,7 @@ b32 CGrunt::UpdateDefender() {
                      restoreY++) {
                     for (i32 restoreX = searchBounds.left; restoreX < searchBounds.right + 1;
                          restoreX++) {
-                        if (static_cast<u32>(restoreX) < g_gameReg->GetMapMgr()->GetWidth()
-                            && static_cast<u32>(restoreY) < g_gameReg->GetMapMgr()->GetHeight()) {
+                        if (g_gameReg->GetMapMgr()->IsValidTile(restoreX, restoreY)) {
                             g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(restoreX, restoreY) =
                                 savedFlags.GetAt(saved++);
                         }

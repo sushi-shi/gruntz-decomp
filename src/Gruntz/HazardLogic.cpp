@@ -185,12 +185,7 @@ i32 CRollingBall::Idle() {
         if (m_lifeTimer.Expired()) {
             anim->SetImageSetByName("LEVEL_ROLLINGBALL_EXPLOSION");
             SwitchAnimationByName("LEVEL_ROLLINGBALLEXPLOSION", 0);
-            CMapMgr* map = g_gameReg->GetMapMgr();
-            i32 tileY = GetTileY();
-            i32 tileX = GetTileX();
-            if (static_cast<u32>(tileX) < map->m_width && static_cast<u32>(tileY) < map->m_height) {
-                map->CellFlagsAtUnchecked(tileX, tileY) &= 0xefffffff;
-            }
+            g_gameReg->GetMapMgr()->ClearCellFlags(GetTileX(), GetTileY(), 0x10000000);
             m_isEnding = true;
         }
     }
@@ -219,10 +214,7 @@ i32 CRollingBall::Idle() {
 
         i32 tileX = m_target.m_x >> TILE_SHIFT_PX;
         i32 tileY = m_target.m_y >> TILE_SHIFT_PX;
-        CMapMgr* map = g_gameReg->GetMapMgr();
-        if (static_cast<u32>(tileX) < map->m_width && static_cast<u32>(tileY) < map->m_height) {
-            map->CellFlagsAtUnchecked(tileX, tileY) &= 0xefffffff;
-        }
+        g_gameReg->GetMapMgr()->ClearCellFlags(tileX, tileY, 0x10000000);
         i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
 
         if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
@@ -457,13 +449,11 @@ i32 CRollingBall::Idle() {
         m_posX += m_object->m_screenX;
         m_posY += m_object->m_screenY;
         m_overshoot = 0.0;
-        CMapMgr* grid = g_gameReg->GetMapMgr();
-        i32 targetTileX = m_target.m_x >> TILE_SHIFT_PX;
-        i32 targetTileY = m_target.m_y >> TILE_SHIFT_PX;
-        if (static_cast<u32>(targetTileX) < grid->m_width
-            && static_cast<u32>(targetTileY) < grid->m_height) {
-            grid->CellFlagsAtUnchecked(targetTileX, targetTileY) |= 0x10000000;
-        }
+        g_gameReg->GetMapMgr()->SetCellFlags(
+            m_target.m_x >> TILE_SHIFT_PX,
+            m_target.m_y >> TILE_SHIFT_PX,
+            0x10000000
+        );
     }
 
     double step = static_cast<double>(g_frameDelta) * m_speed;

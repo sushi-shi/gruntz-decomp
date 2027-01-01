@@ -120,6 +120,8 @@ public:
     i32 TileIdAt(u32 x, u32 y) const;
     i32 ObjectIdAt(u32 x, u32 y) const;
     void SetObjectIdAt(u32 x, u32 y, i32 objectId);
+    void SetCellFlags(u32 x, u32 y, i32 flags);
+    void ClearCellFlags(u32 x, u32 y, i32 flags);
     b32 CanStepBetween(
         i32 sourceX,
         i32 sourceY,

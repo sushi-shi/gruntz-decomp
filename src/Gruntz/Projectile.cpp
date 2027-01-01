@@ -36,7 +36,6 @@
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
-#include <Gruntz/MapCellInline.h>
 #include <Gruntz/Particlez.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
@@ -716,10 +715,7 @@ CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     }
     Coord tileCoord(m_object->m_screenX, m_object->m_screenY);
     ScreenTile(&tileCoord);
-    CMapMgr* tileGrid = g_gameReg->GetMapMgr();
-    if (tileCoord.m_x < tileGrid->GetWidth() && tileCoord.m_y < tileGrid->GetHeight()) {
-        tileGrid->CellFlagsAtUnchecked(tileCoord.m_x, tileCoord.m_y) |= IDX(CELL_FLAG_TIME_BOMB);
-    }
+    g_gameReg->GetMapMgr()->SetCellFlags(tileCoord.m_x, tileCoord.m_y, IDX(CELL_FLAG_TIME_BOMB));
     m_object->m_smarts = -1;
 }
 
@@ -731,7 +727,11 @@ i32 CTimeBomb::Idle() {
     );
     if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-        TBombGridClear(m_object);
+        g_gameReg->GetMapMgr()->ClearCellFlags(
+            m_object->m_screenX >> TILE_SHIFT_PX,
+            m_object->m_screenY >> TILE_SHIFT_PX,
+            IDX(CELL_FLAG_TIME_BOMB)
+        );
         return 0;
     }
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
@@ -743,7 +743,11 @@ i32 CTimeBomb::Idle() {
             m_fastPhase = true;
         } else {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-            TBombGridClear(m_object);
+            g_gameReg->GetMapMgr()->ClearCellFlags(
+                m_object->m_screenX >> TILE_SHIFT_PX,
+                m_object->m_screenY >> TILE_SHIFT_PX,
+                IDX(CELL_FLAG_TIME_BOMB)
+            );
             g_gameReg->GetGruntMgr()
                 ->MakeExplosion(m_object->m_screenX, m_object->m_screenY, m_object->GetSmarts(), 1);
         }
