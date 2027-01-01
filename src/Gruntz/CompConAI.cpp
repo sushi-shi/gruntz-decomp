@@ -1304,9 +1304,8 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
 }
 
 RVA(0x0002ab80, 0x15e)
-CGrunt* CCompConAI::FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH) {
-    RECT rect;
-    SET_RECT_COMPONENTS(rect, cx - halfW, cy - halfH, cx + halfW, cy + halfH);
+CGrunt* CCompConAI::FindNearestEnemyInBox(Coord center, i32 halfW, i32 halfH) {
+    CRect rect(center.m_x - halfW, center.m_y - halfH, center.m_x + halfW, center.m_y + halfH);
     CGrunt* best = NULL;
     i32 bestDist = INT_MAX;
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
@@ -1322,9 +1321,7 @@ CGrunt* CCompConAI::FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH) 
                 continue;
             }
             Coord tile = ScreenTile(u);
-            POINT wpt;
-            wpt.y = tile.m_y;
-            wpt.x = tile.m_x;
+            CPoint wpt(tile.m_x, tile.m_y);
             if (!PtInRect(&rect, wpt)) {
                 continue;
             }
@@ -1337,17 +1334,15 @@ CGrunt* CCompConAI::FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH) 
             if (keep == false) {
                 continue;
             }
-            i32 dx = abs(u->GetScreenTileX() - cx);
-            i32 dy = abs(u->GetScreenTileY() - cy);
-            i32 dist = dx + dy;
-            if (dist >= bestDist) {
-                continue;
+            i32 dx = abs(ScreenTile(u).m_x - center.m_x);
+            i32 dy = abs(ScreenTile(u).m_y - center.m_y);
+            if (dx + dy < bestDist) {
+                if (u->IsInCombat() != false) {
+                    rand();
+                }
+                best = u;
+                bestDist = dx + dy;
             }
-            if (u->IsInCombat() != false) {
-                rand();
-            }
-            best = u;
-            bestDist = dist;
         }
     }
     return best;

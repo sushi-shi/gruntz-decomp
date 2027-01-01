@@ -36,8 +36,7 @@ inline CGrunt* CCompConAI::FindNearbyEnemy(CGrunt* unit) {
     unit->GetScreenPos(&searchTile);
     ScreenTile(&searchTile);
     return FindNearestEnemyInBox(
-        searchTile.m_x,
-        searchTile.m_y,
+        searchTile,
         static_cast<i32>(static_cast<u32>(width) / 3),
         static_cast<i32>(static_cast<u32>(height) / 3)
     );

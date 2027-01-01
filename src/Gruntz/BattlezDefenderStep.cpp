@@ -39,12 +39,8 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
     if (state != AISTATE_ATTACK) {
         Coord searchTile;
         defender->GetScreenTile(&searchTile);
-        CGrunt* target = FindNearestEnemyInBox(
-            searchTile.m_x,
-            searchTile.m_y,
-            m_defenderSearchRadiusX,
-            m_defenderSearchRadiusY
-        );
+        CGrunt* target =
+            FindNearestEnemyInBox(searchTile, m_defenderSearchRadiusX, m_defenderSearchRadiusY);
         if (target != NULL) {
             defender->RecycleCoords();
 

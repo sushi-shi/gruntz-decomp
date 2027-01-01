@@ -75,7 +75,7 @@ public:
     b32 UpdateSpyzGrunt(CGrunt* unit);
     b32 UpdateAllGruntz();
     b32 RepathAroundBlockedTiles(CGrunt* unit);
-    CGrunt* FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH);
+    CGrunt* FindNearestEnemyInBox(Coord center, i32 halfW, i32 halfH);
     CGrunt* FindNearbyEnemy(CGrunt* unit);
     i32 ChooseOpponent() const;
     bool IsEnemyInRect(const CRect& rect);
