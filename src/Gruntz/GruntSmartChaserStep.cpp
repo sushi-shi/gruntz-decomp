@@ -45,11 +45,12 @@ b32 CGrunt::UpdateSmartChaser() {
     m_defenderPx = m_tilePx;
     CGrunt* enemy = NULL;
     i32 best = INT_MAX;
+    i32 playerIndex = m_playerIndex;
     Coord lastTile = TilePx();
     i32 tileX = lastTile.m_x >> TILE_SHIFT_PX;
     i32 tileY = lastTile.m_y >> TILE_SHIFT_PX;
     for (i32 candidatePlayer = 0; candidatePlayer < PLAYER_SLOT_COUNT; candidatePlayer++) {
-        if (candidatePlayer == m_playerIndex) {
+        if (candidatePlayer == playerIndex) {
             continue;
         }
         for (i32 candidateUnit = 0; candidateUnit < TM_UNITS_PER_PLAYER; candidateUnit++) {
@@ -80,7 +81,8 @@ b32 CGrunt::UpdateSmartChaser() {
     );
     if (enemy != NULL) {
         Coord enemyTile = enemy->GetScreenTile();
-        if (!box.PtInRect(CPoint(enemyTile.m_x, enemyTile.m_y))) {
+        b32 inBox = box.PtInRect(CPoint(enemyTile.m_x, enemyTile.m_y));
+        if (inBox == false) {
             enemy = NULL;
         }
     }
