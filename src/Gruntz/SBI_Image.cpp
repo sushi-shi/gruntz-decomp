@@ -4,7 +4,6 @@
 
 #include <Gruntz/SBI_Image.h>
 
-#include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/GameRegistry.h>
@@ -22,6 +21,7 @@
 #include <Io/FileMem.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wwd/PageMgr.h>
 
 #include <string.h>

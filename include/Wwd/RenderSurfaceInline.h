@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_DDRAWMGR_DRAWSUBWORKERINLINE_H
-#define GRUNTZ_DDRAWMGR_DRAWSUBWORKERINLINE_H
+#ifndef GRUNTZ_WWD_RENDERSURFACEINLINE_H
+#define GRUNTZ_WWD_RENDERSURFACEINLINE_H
 
 #include <DDrawMgr/DDSurface.h>
 #include <Ints.h>
@@ -14,4 +14,4 @@ inline void CRenderSurface::BlitDirtyRect(CVirtPage* other, const POINT& pos, co
     m_surface->BltEx(&rc, other->GetSurface(), &rc, DDBLT_WAIT, NULL);
 }
 
-#endif // GRUNTZ_DDRAWMGR_DRAWSUBWORKERINLINE_H
+#endif // GRUNTZ_WWD_RENDERSURFACEINLINE_H

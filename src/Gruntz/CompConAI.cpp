@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawWorkerHost.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/DynamicMgrScanInline.h>
 #include <Globals.h>
@@ -63,6 +62,7 @@
 #include <Lith/BDefs.h>
 #include <RectMacros.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/LevelPlane.h>
 #include <Wwd/WwdFile.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>

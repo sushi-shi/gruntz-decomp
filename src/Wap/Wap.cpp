@@ -18,6 +18,7 @@
 #include <Gruntz/SoundMgr.h>
 #include <Io/FileMem.h>
 #include <SafeDelete.h>
+#include <Wap/Dynamic.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/WapInline.h>
 #include <Wap32/Object.h>
@@ -25,7 +26,6 @@
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/VirtPage.h>
-#include <Wwd/WwdObjMgr.h>
 
 #include <dsound.h>
 #include <string.h>

@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_MAPCELLINLINE_H
 #define GRUNTZ_GRUNTZ_MAPCELLINLINE_H
 
-#include <DDrawMgr/DDrawWorkerHost.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -9,8 +8,9 @@
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/MapCellFlags.h>
+#include <Wap/Dynamic.h>
 #include <Wap32/TileGeometry.h>
-#include <Wwd/WwdGameObjectFamily.h>
+#include <Wwd/LevelPlane.h>
 
 inline SIZE
 CGruntzMapMgr::GetGridSize() const {

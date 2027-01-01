@@ -2,7 +2,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/WorkerLookup.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/GameRegistry.h>
@@ -16,11 +15,12 @@
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wwd/PageMgr.h>
 
 // @early-stop

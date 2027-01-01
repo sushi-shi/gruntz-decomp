@@ -9,7 +9,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/UserLogic.h>
-#include <Wwd/WwdGameObjectFamily.h>
+#include <Wap/Dynamic.h>
 
 class CParticlez : public CUserLogic, public CWapX {
 public:

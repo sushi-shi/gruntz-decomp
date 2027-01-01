@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawWorkerHost.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
@@ -79,7 +78,6 @@
 #include <Gruntz/Warlord.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <MidiMgr/MidiMgr.h>
@@ -87,6 +85,8 @@
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Dynamic.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
@@ -94,11 +94,11 @@
 #include <Wap32/Object.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/LevelPlane.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WwdFile.h>
-#include <Wwd/WwdGameObjectFamily.h>
 
 #include <ddraw.h>
 #include <new>

@@ -94,10 +94,10 @@
 #include <RectMacros.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Dynamic.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdFile.h>
-#include <Wwd/WwdGameObjectFamily.h>
 
 #include <limits.h>
 #include <stddef.h>

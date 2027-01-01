@@ -57,7 +57,7 @@ contract and provenance. Source line numbers can move.
 | [include/Utils/MapTyped.h:8](../../../include/Utils/MapTyped.h#L8) | `reinterpret_cast<void*&>(out)` | [typed-maps](typed-maps.md) |
 | [include/Utils/MapTyped.h:45](../../../include/Utils/MapTyped.h#L45) | `reinterpret_cast<void*>(id)` | [typed-maps](typed-maps.md) |
 | [include/Utils/MapTyped.h:45](../../../include/Utils/MapTyped.h#L45) | `reinterpret_cast<void*&>(out)` | [typed-maps](typed-maps.md) |
-| [include/Wwd/WwdObjMgrInline.h:13](../../../include/Wwd/WwdObjMgrInline.h#L13) | `reinterpret_cast<void*>(o->GetObjectId())` | [typed-maps](typed-maps.md) |
+| [include/Wwd/DynamicMgrLookupInline.h:13](../../../include/Wwd/DynamicMgrLookupInline.h#L13) | `reinterpret_cast<void*>(o->GetObjectId())` | [typed-maps](typed-maps.md) |
 | [include/ZTools/PTree.h:147](../../../include/ZTools/PTree.h#L147) | `reinterpret_cast<dtorf_t>(dtf)` | [ztools-callbacks](ztools-callbacks.md) |
 | [include/ZTools/PTree.h:159](../../../include/ZTools/PTree.h#L159) | `reinterpret_cast<stvf_t>(vf)` | [ztools-callbacks](ztools-callbacks.md) |
 | [include/ZTools/ZVec.h:19](../../../include/ZTools/ZVec.h#L19) | `reinterpret_cast<char*>(ZVEC_NO_SCRATCH_ADDRESS)` | [ztools-identities](ztools-identities.md) |

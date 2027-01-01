@@ -17,10 +17,10 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <Ints.h>
 #include <RectMacros.h>
 #include <RegMgr/RegMgr.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>

@@ -2,12 +2,12 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/AniRecord.h>
-#include <Gruntz/AniElement.h>
-#include <Gruntz/AniRecordView.h>
+#include <Wwd/Ani.h>
+
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
+#include <Wwd/AniFrameRecord.h>
 
 // The ten words that CAniFrameRecord::Parse reads in front of the cue names.
 const i32 ANI_FRAME_RECORD_BYTES = 10 * sizeof(i16);

@@ -10,7 +10,6 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
-#include <Gruntz/AniElement.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/ArrivalFlagsPreset.h>
 #include <Gruntz/BattlezMapConfig.h>
@@ -73,12 +72,13 @@
 #include <Lith/BDefs.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 #include <Wap32/Object.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/Ani.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>
-#include <Wwd/WwdGameObjectFamily.h>
 
 #include <math.h>
 #include <stdlib.h>

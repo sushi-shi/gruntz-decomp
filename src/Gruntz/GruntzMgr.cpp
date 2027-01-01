@@ -14,13 +14,13 @@
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 #include <Wap/Wap.h>
-#include <DDrawMgr/DDrawWorker.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/PixelShift.h>
 #include <DDrawMgr/ShadeTableCache.h>
-#include <DDrawMgr/WorkerLookup.h>
+#include <Wap/WapFindInline.h>
 #include <DinMgr2/InputMgrPtr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
@@ -92,7 +92,6 @@
 #include <Gruntz/Config_Audio.h>
 #include <Gruntz/Warlord.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Io/SmackMgr.h>
@@ -111,7 +110,7 @@
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/Wap32.h>
 #include <Wwd/WwdFile.h>
-#include <Wwd/WwdGameObjectFamily.h>
+#include <Wap/Dynamic.h>
 // The state and manager headers stand in retail's class-definition order: cl emits
 // the inline members of a unit in that order (include-order-pinned.tsv).
 #include <Gruntz/Play.h>

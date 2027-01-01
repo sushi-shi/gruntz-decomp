@@ -3,8 +3,8 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawWorker.h>
 #include <Ints.h>
+#include <Wap/ImageSet.h>
 
 class CImage;
 

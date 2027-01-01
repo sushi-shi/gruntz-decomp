@@ -5,8 +5,8 @@
 #include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
+#include <Wap/Dynamic.h>
 #include <Wwd/LogicRecordEvent.h>
-#include <Wwd/WwdGameObjectFamily.h>
 
 #define LOGIC_RECORD_DISPATCH(LEAF)                                                                \
     CLogic* record = owner->GetLogicRecord();                                                      \

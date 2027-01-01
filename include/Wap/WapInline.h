@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/DDrawPaletteRegistry.h>
-#include <DDrawMgr/DDrawWorker.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/LogicMgr.h>
 #include <Gruntz/AniMgr.h>
@@ -13,13 +12,14 @@
 #include <Ints.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
+#include <Wap/DynamicInline.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/WapObjInline.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/TransientItems.h>
-#include <Wwd/WwdGameObjectFamilyInline.h>
 
 RVA(0x00157060, 0x16)
 inline b32 CTransientDrawItem::IsValid() {

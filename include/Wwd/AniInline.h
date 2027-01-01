@@ -1,8 +1,8 @@
-#ifndef GRUNTZ_ANIELEMENTINLINE_H
-#define GRUNTZ_ANIELEMENTINLINE_H
+#ifndef GRUNTZ_WWD_ANIINLINE_H
+#define GRUNTZ_WWD_ANIINLINE_H
 
-#include <DDrawMgr/AniRecord.h>
-#include <Gruntz/AniElement.h>
+#include <Wwd/Ani.h>
+#include <Wwd/AniFrameRecord.h>
 
 #include <stddef.h>
 
@@ -14,4 +14,4 @@ inline CAniFrameRecord* CAni::RecordAt(i32 index) const {
     return NULL;
 }
 
-#endif // GRUNTZ_ANIELEMENTINLINE_H
+#endif // GRUNTZ_WWD_ANIINLINE_H

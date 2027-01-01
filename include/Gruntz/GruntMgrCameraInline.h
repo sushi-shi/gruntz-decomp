@@ -2,7 +2,7 @@
 #define GRUNTZ_GRUNTMGRCAMERAINLINE_H
 
 #include <Gruntz/GruntMgr.h>
-#include <Wwd/WwdGameObjectFamily.h>
+#include <Wap/Dynamic.h>
 
 inline void CGruntMgr::ClearCameraSprite() {
     if (m_cameraSprite != NULL) {

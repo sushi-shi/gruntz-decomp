@@ -4,8 +4,6 @@
 
 #include <Gruntz/SBI_MenuItem.h>
 
-#include <DDrawMgr/DDrawWorker.h>
-#include <DDrawMgr/WorkerLookup.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Globals.h>
 #include <Gruntz/FrameClock.h>
@@ -26,8 +24,10 @@
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wwd/PageMgr.h>
 
 RVA(0x000e80e0, 0x8c)

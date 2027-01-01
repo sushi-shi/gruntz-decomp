@@ -1044,7 +1044,7 @@ rva	size	name	owner	class
 0x002bf6d0	0x10	_?defVal@?1??GetRect@CButeMgr@@QAEAAVCRect@@PBD0@Z@4V3@A$S	butemgr	copy
 0x002c127d	0x1	??_B?1??GetRandomNumber@CGruntzMgr@@QAEHXZ@51	include/Gruntz/GruntzMgr.h:CGruntzMgr::GetRandomNumber	common
 0x002c1288	0x4	?s_holdrand@?1??GetRandomNumber@CGruntzMgr@@QAEHXZ@4JA	include/Gruntz/GruntzMgr.h:CGruntzMgr::GetRandomNumber	common
-0x002c278c	0x1	??_B?1??GetRandomNumber@CAniFrameRecord@@QAEHXZ@51	include/Gruntz/AniRecordView.h:CAniFrameRecord::GetRandomNumber	common
-0x002c2798	0x4	?s_holdrand@?1??GetRandomNumber@CAniFrameRecord@@QAEHXZ@4JA	include/Gruntz/AniRecordView.h:CAniFrameRecord::GetRandomNumber	common
+0x002c278c	0x1	??_B?1??GetRandomNumber@CAniFrameRecord@@QAEHXZ@51	include/Wwd/AniFrameRecord.h:CAniFrameRecord::GetRandomNumber	common
+0x002c2798	0x4	?s_holdrand@?1??GetRandomNumber@CAniFrameRecord@@QAEHXZ@4JA	include/Wwd/AniFrameRecord.h:CAniFrameRecord::GetRandomNumber	common
 0x002c279c	0x1	??_B?1??GetRandomNumber@CFaderSine@@QAEHXZ@51	include/Gruntz/FaderSubtypes.h:CFaderSine::GetRandomNumber	common
 0x002c27a8	0x4	?s_holdrand@?1??GetRandomNumber@CFaderSine@@QAEHXZ@4JA	include/Gruntz/FaderSubtypes.h:CFaderSine::GetRandomNumber	common

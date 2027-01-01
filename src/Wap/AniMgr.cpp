@@ -2,13 +2,13 @@
 
 #include <rva.h>
 
-#include <Gruntz/AniElement.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/SoundMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 #include <Wap/Wap.h>
+#include <Wwd/Ani.h>
 
 #include <stdio.h>
 #include <string.h>
@@ -198,7 +198,3 @@ CString CAniMgr::FindAnimationKey(CAni* target) {
 }
 
 RVA_COMPGEN(0x00152e10, 0x1e, ??_GCAni@@UAEPAXI@Z)
-RVA(0x00152e30, 0x53)
-CAni::~CAni() {
-    DeleteAll();
-}

@@ -2,35 +2,36 @@
 
 #include <rva.h>
 
+#include <Wwd/LevelPlane.h>
+
 #include <DDrawMgr/DDrawPaletteRegistry.h>
-#include <DDrawMgr/DDrawWorkerHost.h>
-#include <DDrawMgr/DDrawWorkerHostDrawMacros.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
-#include <DDrawMgr/LevelPlaneInline.h>
 #include <DDrawMgr/LogicMgr.h>
 #include <DDrawMgr/LogicMgrFindInline.h>
 #include <DDrawMgr/PixelShift.h>
-#include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/WwdGameObject.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <Io/FileMem.h>
 #include <MakeRect.h>
 #include <RectMacros.h>
+#include <Wap/CallbackObject.h>
+#include <Wap/DynamicInline.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/LevelPlaneDrawMacros.h>
+#include <Wwd/LevelPlaneInline.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
-#include <Wwd/WwdGameObjectFamilyInline.h>
 #include <Wwd/WwdSpatialMgr.h>
 
 #include <new>

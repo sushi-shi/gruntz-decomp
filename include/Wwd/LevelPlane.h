@@ -1,13 +1,13 @@
-#ifndef GRUNTZ_CDDRAWWORKERHOST_H
-#define GRUNTZ_CDDRAWWORKERHOST_H
+#ifndef GRUNTZ_WWD_LEVELPLANE_H
+#define GRUNTZ_WWD_LEVELPLANE_H
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawWorker.h>
 #include <Enums.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
+#include <Wap/ImageSet.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/WwdPlaneFlags.h>
 
@@ -204,4 +204,4 @@ public:
     CLAMP_TO_EXTENT(pixelX, (plane)->GetPlanePixelWidth())                                         \
     CLAMP_TO_EXTENT(pixelY, (plane)->GetPlanePixelHeight())
 
-#endif // GRUNTZ_CDDRAWWORKERHOST_H
+#endif // GRUNTZ_WWD_LEVELPLANE_H

@@ -1,12 +1,12 @@
-#ifndef GRUNTZ_CANIELEMENT_H
-#define GRUNTZ_CANIELEMENT_H
+#ifndef GRUNTZ_WWD_ANI_H
+#define GRUNTZ_WWD_ANI_H
 
 #include <rva.h>
 
-#include <Gruntz/AniRecordView.h>
 #include <Ints.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/Object.h>
+#include <Wwd/AniFrameRecord.h>
 
 class CRezItm;
 
@@ -28,7 +28,10 @@ public:
         m_flags = 0;
         m_name = NULL;
     }
-    virtual ~CAni() OVERRIDE;
+    RVA(0x00152e30, 0x53)
+    virtual ~CAni() OVERRIDE {
+        DeleteAll();
+    }
     inline CAniFrameRecord* RecordAt(i32 index) const;
     i32 Build(CSoundMgr* soundRegistry, u8* data, i32 flags);
     i32 LoadResource(CSoundMgr* soundRegistry, CRezItm* entry, i32 flags);
@@ -47,4 +50,4 @@ public:
     i32 m_durationMs;
 };
 
-#endif // GRUNTZ_CANIELEMENT_H
+#endif // GRUNTZ_WWD_ANI_H

@@ -12,7 +12,7 @@
 #include <Wap32/Object.h>
 #include <Wwd/MoveFlags.h>
 #include <Wwd/MoveMode.h>
-#include <Wwd/WwdGridShell.h>
+#include <Wwd/ObjectActivationGrid.h>
 #include <Wwd/WwdSpatialMgr.h>
 
 RVA(0x00167130, 0x83)

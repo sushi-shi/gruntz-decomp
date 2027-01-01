@@ -1,12 +1,11 @@
-#ifndef GRUNTZ_WWD_WWDOBJMGRINLINE_H
-#define GRUNTZ_WWD_WWDOBJMGRINLINE_H
+#ifndef GRUNTZ_WWD_DYNAMICMGRLOOKUPINLINE_H
+#define GRUNTZ_WWD_DYNAMICMGRLOOKUPINLINE_H
 
-#include <DDrawMgr/DDrawWorkerHost.h>
 #include <Ints.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Dynamic.h>
+#include <Wwd/LevelPlane.h>
 #include <Wwd/VirtPage.h>
-#include <Wwd/WwdGameObjectFamily.h>
-#include <Wwd/WwdObjMgr.h>
 
 inline void* WwdKey(CDynamic* o) {
     // API-forced: CMapPtrToPtr keys an integer id through its void* key.
@@ -43,4 +42,4 @@ inline CDynamic* LookupActiveObject(CMapPtrToPtr& map, void* key) {
     return found;
 }
 
-#endif // GRUNTZ_WWD_WWDOBJMGRINLINE_H
+#endif // GRUNTZ_WWD_DYNAMICMGRLOOKUPINLINE_H

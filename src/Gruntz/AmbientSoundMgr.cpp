@@ -18,8 +18,8 @@
 #include <Lith/BDefs.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Dynamic.h>
 #include <Wap32/CoordUnset.h>
-#include <Wwd/WwdGameObjectFamily.h>
 
 #include <math.h>
 #include <new>

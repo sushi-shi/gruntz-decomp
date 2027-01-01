@@ -7,8 +7,6 @@
 #include <DDrawMgr/Logic.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
-#include <Gruntz/AniElement.h>
-#include <Gruntz/AniElementInline.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -18,20 +16,21 @@
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteStateFlags.h>
-#include <Gruntz/WwdGameObject.h>
 #include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
+#include <Wap/CallbackObject.h>
+#include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/Ani.h>
+#include <Wwd/AniInline.h>
+#include <Wwd/AnimationEventCode.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderState.h>
-#include <Wwd/WwdAniDrawValue.h>
 #include <Wwd/WwdAnimStepMode.h>
-#include <Wwd/WwdGameObjectFamily.h>
-#include <Wwd/WwdObjMgr.h>
 
 #include <string.h>
 

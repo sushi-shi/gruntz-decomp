@@ -4,8 +4,8 @@
 #include <Gruntz/CoordNode.h>
 #include <Image/CImage.h>
 #include <Ints.h>
+#include <Wap/Dynamic.h>
 #include <Wap32/TileGeometry.h>
-#include <Wwd/WwdGameObjectFamily.h>
 
 inline Coord ScreenPos(const CDynamic* object) {
     Coord pos;

@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_WWD_WWDGAMEOBJECTFAMILYINLINE_H
-#define GRUNTZ_WWD_WWDGAMEOBJECTFAMILYINLINE_H
+#ifndef GRUNTZ_WAP_DYNAMICINLINE_H
+#define GRUNTZ_WAP_DYNAMICINLINE_H
 
 #include <rva.h>
 
@@ -9,12 +9,12 @@
 #include <Gruntz/WwdGridIter.h>
 #include <Image/CImage.h>
 #include <Ints.h>
+#include <Wap/Dynamic.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 #include <Wap32/WapObjInline.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderState.h>
-#include <Wwd/WwdGameObjectFamily.h>
 
 RVA(0x0015b2a0, 0xb)
 inline WwdGridNode::WwdGridNode() {
@@ -324,4 +324,4 @@ inline void CDotObject::Unload() {
     CDynamic::Unload();
 }
 
-#endif // GRUNTZ_WWD_WWDGAMEOBJECTFAMILYINLINE_H
+#endif // GRUNTZ_WAP_DYNAMICINLINE_H

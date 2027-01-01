@@ -1,9 +1,8 @@
-#ifndef GRUNTZ_WWD_WWDGAMEOBJECTFAMILY_H
-#define GRUNTZ_WWD_WWDGAMEOBJECTFAMILY_H
+#ifndef GRUNTZ_WAP_DYNAMIC_H
+#define GRUNTZ_WAP_DYNAMIC_H
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawWorker.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Enums.h>
@@ -12,12 +11,12 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/WwdGridIter.h>
 #include <Ints.h>
+#include <Wap/ImageSet.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/RenderState.h>
 #include <Wwd/WwdGameObjectFlags.h>
 #include <Wwd/WwdObjectType.h>
-#include <Wwd/WwdObjMgr.h>
 
 GZ_ENUM_FORWARD(MoveMode);
 
@@ -29,6 +28,8 @@ class CImageSet;
 class CImage;
 class CSound;
 class CAni;
+
+extern i32 g_wwdObjIdCounter;
 
 class CDynamic : public CRenderState {
 public:
@@ -460,4 +461,4 @@ inline CDynamic* CDynamicMgr::HeadChild() const {
     return static_cast<CDynamic*>(m_list.GetHead());
 }
 
-#endif // GRUNTZ_WWD_WWDGAMEOBJECTFAMILY_H
+#endif // GRUNTZ_WAP_DYNAMIC_H

@@ -1,9 +1,9 @@
 #ifndef GRUNTZ_ANIADVANCECURSORINLINE_H
 #define GRUNTZ_ANIADVANCECURSORINLINE_H
 
-#include <DDrawMgr/AniRecord.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/AniElementInline.h>
+#include <Wwd/AniFrameRecord.h>
+#include <Wwd/AniInline.h>
 
 inline b32 CAniAdvanceCursor::IsComplete() const {
     return m_finished && m_recordDurationRemaining == 0;

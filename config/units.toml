@@ -115,6 +115,11 @@ source = "src/Wap32/GameApp.cpp"
 flags = "cpp"
 
 [[unit]]
+unit = "gamemgr"
+source = "src/Wap32/GameMgr.cpp"
+flags = "cpp"
+
+[[unit]]
 unit = "soundfont"
 source = "src/Gruntz/SoundFont.cpp"
 flags = "cpp-rtti"
@@ -881,8 +886,14 @@ flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
-unit = "anirecord"
-source = "src/Wwd/AniRecord.cpp"
+unit = "aniframerecord"
+source = "src/Wwd/AniFrameRecord.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "ddrawpaletteresource"
+source = "src/Wwd/DDrawPaletteResource.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
@@ -899,8 +910,20 @@ flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
-unit = "wwdgameobject"
-source = "src/Wap/WwdGameObject.cpp"
+unit = "sprite"
+source = "src/Wap/Sprite.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "dynamic"
+source = "src/Wap/Dynamic.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "imageset"
+source = "src/Wap/ImageSet.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
@@ -911,15 +934,27 @@ flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
-unit = "wwdgameobjectrender"
-source = "src/Wwd/WwdGameObjectRender.cpp"
+unit = "dotobject"
+source = "src/Wwd/DotObject.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "containerobject"
+source = "src/Wwd/ContainerObject.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
 unit = "soundmgr"
 source = "src/Wap/SoundMgr.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "sound"
+source = "src/Wap/Sound.cpp"
+flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]

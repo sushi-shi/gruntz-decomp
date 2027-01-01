@@ -8,8 +8,6 @@
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawPaletteRegistry.h>
-#include <DDrawMgr/DDrawWorker.h>
-#include <DDrawMgr/DDrawWorkerHost.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/LogicMgr.h>
@@ -18,7 +16,6 @@
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/AniElement.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
@@ -34,11 +31,14 @@
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/Object.h>
 #include <Wap32/WapObjInline.h>
+#include <Wwd/Ani.h>
+#include <Wwd/LevelPlane.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/TransientItems.h>
 #include <Wwd/VirtPage.h>

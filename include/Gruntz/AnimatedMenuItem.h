@@ -6,8 +6,8 @@
 #include <Enums.h>
 #include <Gruntz/MenuItem.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <Ints.h>
+#include <Wap/ImageSet.h>
 
 class CMenuPage;
 

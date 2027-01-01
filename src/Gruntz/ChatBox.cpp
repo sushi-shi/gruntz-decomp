@@ -7,9 +7,7 @@
 #include <ButeMgr/ButeMgr.h>
 #include <CryptMgr/BitStreamBlowfish.h>
 #include <CryptMgr/Blowfish.h>
-#include <DDrawMgr/DDrawWorker.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/WorkerLookup.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/GameRegistry.h>
@@ -22,8 +20,10 @@
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wwd/VirtPage.h>
 
 #include <ddraw.h>

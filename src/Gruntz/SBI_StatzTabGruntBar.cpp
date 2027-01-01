@@ -2,7 +2,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
@@ -19,11 +18,12 @@
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wwd/PageMgr.h>
 
 GZ_ENUM_CONST_BEGIN(SelectedBarFrame)

@@ -2,7 +2,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawWorkerHost.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DDSurfaceCaps.h>
 #include <DDrawMgr/DynamicMgr.h>
@@ -20,22 +19,22 @@
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/WwdGameObject.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
+#include <Wap/CallbackObject.h>
+#include <Wap/Dynamic.h>
+#include <Wap/DynamicInline.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/DynamicMgrLookupInline.h>
+#include <Wwd/DynamicMgrMacros.h>
+#include <Wwd/LevelPlane.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/RenderState.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WwdFile.h>
-#include <Wwd/WwdGameObjectFamily.h>
-#include <Wwd/WwdGameObjectFamilyInline.h>
-#include <Wwd/WwdObjMgr.h>
-#include <Wwd/WwdObjMgrInline.h>
-#include <Wwd/WwdObjMgrMacros.h>
 
 #include <new>
 

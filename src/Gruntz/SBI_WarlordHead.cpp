@@ -12,10 +12,11 @@
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Gruntz/WarlordHeadState.h>
+#include <Image/CImage.h>
 #include <Image/CImageShade.h>
-#include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/ImageSet.h>
 #include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>
 

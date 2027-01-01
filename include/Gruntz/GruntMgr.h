@@ -20,7 +20,7 @@
 #include <Gruntz/TriggerGridDimensions.h>
 #include <Gruntz/WarpStoneFragment.h>
 #include <Ints.h>
-#include <Wwd/WwdAniDrawValue.h>
+#include <Wwd/AnimationEventCode.h>
 
 class CGrunt;
 class CWarlord;

@@ -6,7 +6,7 @@
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntCoordInline.h>
 #include <Gruntz/GruntMgr.h>
-#include <Wwd/WwdAniDrawValue.h>
+#include <Wwd/AnimationEventCode.h>
 
 inline i32 IsGruntAtSavedScreenPos(CGrunt* grunt) {
     return grunt->GetSpriteObject()->m_screenX == grunt->m_lastTilePx.m_x

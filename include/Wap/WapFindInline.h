@@ -1,8 +1,8 @@
-#ifndef DDRAWMGR_WORKERLOOKUP_H
-#define DDRAWMGR_WORKERLOOKUP_H
+#ifndef GRUNTZ_WAP_WAPFINDINLINE_H
+#define GRUNTZ_WAP_WAPFINDINLINE_H
 
-#include <DDrawMgr/DDrawWorker.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 
@@ -18,4 +18,4 @@ inline CImage* CWap::FindFrame(LPCTSTR name, i32 index) {
     return imageSet->GetAt(index);
 }
 
-#endif // DDRAWMGR_WORKERLOOKUP_H
+#endif // GRUNTZ_WAP_WAPFINDINLINE_H

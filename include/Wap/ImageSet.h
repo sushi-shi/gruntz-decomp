@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_CDDRAWWORKER_H
-#define GRUNTZ_CDDRAWWORKER_H
+#ifndef GRUNTZ_WAP_IMAGESET_H
+#define GRUNTZ_WAP_IMAGESET_H
 
 #include <rva.h>
 
@@ -115,13 +115,4 @@ inline i32 CImageSet::SetKey(const char* src) {
 #define IMAGE_SET_FRAME_AT_UNCHECKED(imageSet, index)                                              \
     static_cast<CImage*>(imageSet->m_frames.GetAt(index))
 
-#define ADD_FRAME_AT(elem, index)                                                                  \
-    m_frames.SetAtGrow(index, elem);                                                               \
-    if (index < m_minIndex) {                                                                      \
-        m_minIndex = index;                                                                        \
-    }                                                                                              \
-    if (index > m_maxIndex) {                                                                      \
-        m_maxIndex = index;                                                                        \
-    }
-
-#endif // GRUNTZ_CDDRAWWORKER_H
+#endif // GRUNTZ_WAP_IMAGESET_H

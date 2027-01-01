@@ -6,7 +6,7 @@
 #include <DDrawMgr/LogicFlags.h>
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/UserLogic.h>
-#include <Wwd/WwdGameObjectFamily.h>
+#include <Wap/Dynamic.h>
 #include <Wwd/WwdGameObjectFlags.h>
 
 template<class Logic> inline void CheckLargeAnimation(Logic* logic) {

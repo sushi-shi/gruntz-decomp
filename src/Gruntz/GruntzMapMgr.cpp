@@ -5,7 +5,6 @@
 #include <Gruntz/GruntzMapMgr.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DDrawWorkerHost.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
@@ -31,6 +30,7 @@
 #include <Io/FileMem.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/LevelPlane.h>
 #include <Wwd/WwdFile.h>
 
 #include <stddef.h>

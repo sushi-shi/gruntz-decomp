@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_CANIRECORDVIEW_H
-#define GRUNTZ_CANIRECORDVIEW_H
+#ifndef GRUNTZ_WWD_ANIFRAMERECORD_H
+#define GRUNTZ_WWD_ANIFRAMERECORD_H
 
 #include <rva.h>
 
@@ -94,4 +94,6 @@ public:
     CSound** m_cues;
 };
 
-#endif // GRUNTZ_CANIRECORDVIEW_H
+extern i32 g_aniParsedCueListBytes;
+
+#endif // GRUNTZ_WWD_ANIFRAMERECORD_H

@@ -5,10 +5,10 @@
 #include <Wwd/TransientItems.h>
 
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Image/CImage.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wwd/VirtPage.h>
 
 RVA(0x00165fa0, 0x93)

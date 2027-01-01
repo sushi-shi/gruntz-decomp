@@ -5,15 +5,15 @@
 #include <Wwd/WwdSpatialMgr.h>
 
 #include <DDrawMgr/DynamicMgr.h>
-#include <Gruntz/WwdGameObject.h>
 #include <Gruntz/WwdGrid.h>
 #include <Gruntz/WwdGridIter.h>
 #include <RectMacros.h>
 #include <SafeDelete.h>
+#include <Wap/CallbackObject.h>
 #include <Wap/Wap.h>
 #include <Wap32/Object.h>
 #include <Wwd/LogicRecordEvent.h>
-#include <Wwd/WwdGridShell.h>
+#include <Wwd/ObjectActivationGrid.h>
 #include <Wwd/WwdSpatialMgrInline.h>
 
 RVA(0x00168060, 0x18)

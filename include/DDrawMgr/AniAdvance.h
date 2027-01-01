@@ -4,9 +4,9 @@
 #include <rva.h>
 
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/AniRecordView.h>
 #include <Gruntz/Sprite.h>
 #include <Ints.h>
+#include <Wwd/AniFrameRecord.h>
 
 class SoundSample;
 

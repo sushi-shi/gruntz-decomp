@@ -2,8 +2,6 @@
 
 #include <Gruntz/ActionOptions.h>
 
-#include <DDrawMgr/DDrawWorkerHost.h>
-#include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegistry.h>
@@ -20,6 +18,8 @@
 #include <Io/FileMem.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
+#include <Wwd/LevelPlane.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/WwdFile.h>
 

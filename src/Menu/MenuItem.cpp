@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawWorker.h>
-#include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Gruntz/AnimatedMenuItem.h>
 #include <Gruntz/ChatBox.h>
@@ -12,8 +10,10 @@
 #include <Gruntz/MenuPage.h>
 #include <Gruntz/MenuTree.h>
 #include <Image/CImage.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wap32/CoordUnset.h>
 
 #include <stdio.h>

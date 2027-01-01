@@ -10,7 +10,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
-#include <Wwd/WwdGameObjectFamily.h>
+#include <Wap/Dynamic.h>
 
 class CLightFx : public CUserLogic, public CWapX {
 public:

@@ -4,7 +4,6 @@
 
 #include <Gruntz/SBI_SideTab.h>
 
-#include <DDrawMgr/WorkerLookup.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -23,11 +22,12 @@
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarItem.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wwd/PageMgr.h>
 
 RVA(0x000e9600, 0x18c)

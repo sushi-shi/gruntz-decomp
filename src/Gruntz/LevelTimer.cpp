@@ -4,8 +4,6 @@
 
 #include <Gruntz/LevelTimer.h>
 
-#include <DDrawMgr/DDrawWorker.h>
-#include <DDrawMgr/WorkerLookup.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
@@ -27,8 +25,10 @@
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/PageMgr.h>
 

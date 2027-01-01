@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_WWD_WWDOBJMGRMACROS_H
-#define GRUNTZ_WWD_WWDOBJMGRMACROS_H
+#ifndef GRUNTZ_WWD_DYNAMICMGRMACROS_H
+#define GRUNTZ_WWD_DYNAMICMGRMACROS_H
 
 #define REGISTER_CHILD_OBJECT_ID(obj) m_registeredGameObjectsById[WwdKey(obj)] = obj
 
@@ -13,4 +13,4 @@
     m_list.RemoveAt(pos);                                                                          \
     m_activeGameObjectsById.RemoveKey(WwdKey(obj))
 
-#endif // GRUNTZ_WWD_WWDOBJMGRMACROS_H
+#endif // GRUNTZ_WWD_DYNAMICMGRMACROS_H

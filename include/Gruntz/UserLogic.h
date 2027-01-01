@@ -13,9 +13,9 @@
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/WwdGridIter.h>
+#include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>
-#include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdGameObjectFlags.h>
 #include <ZTools/BitSet.h>
 

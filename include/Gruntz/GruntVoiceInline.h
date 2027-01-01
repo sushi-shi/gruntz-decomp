@@ -10,8 +10,8 @@
 #include <Gruntz/UserLogic.h>
 #include <Image/CImage.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
-#include <Wwd/WwdGameObjectFamily.h>
 
 inline b32 CGruntVoice::PositionIndicatorAtLogicObject() {
     CDynamic* resolved = LookupSpriteObjectById(

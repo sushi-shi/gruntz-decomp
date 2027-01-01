@@ -4,14 +4,13 @@
 
 #include <Wap/ImageSetMgr.h>
 
-#include <DDrawMgr/DDrawWorker.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Gruntz/MapStringToOb.h>
 #include <Gruntz/StateId.h>
 #include <Gruntz/String.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <RezMgr/rezmgr.h>
+#include <Wap/ImageSet.h>
 #include <Wap32/WapObjInline.h>
 
 #include <ddraw.h>

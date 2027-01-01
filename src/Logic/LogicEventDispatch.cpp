@@ -10,7 +10,7 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Io/FileMem.h>
-#include <Wwd/WwdGameObjectFamily.h>
+#include <Wap/Dynamic.h>
 #include <ZTools/PTree.h>
 #include <ZTools/ZDArray.h>
 

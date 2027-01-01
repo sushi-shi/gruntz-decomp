@@ -4,7 +4,6 @@
 
 #include <Gruntz/SBI_ImageSet.h>
 
-#include <DDrawMgr/WorkerLookup.h>
 #include <Globals.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -20,6 +19,7 @@
 #include <Io/FileMem.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wwd/PageMgr.h>
 
 RVA(0x000e72f0, 0xc4)

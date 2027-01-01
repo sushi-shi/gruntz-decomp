@@ -13,8 +13,6 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
-#include <Gruntz/AniElement.h>
-#include <Gruntz/AniElementInline.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/ArrivalFlagsPreset.h>
 #include <Gruntz/BattlezMapConfig.h>
@@ -87,7 +85,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Image/ImageSet.h>
+#include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
@@ -97,14 +95,17 @@
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
+#include <Wap/Dynamic.h>
+#include <Wap/ImageSet.h>
 #include <Wap/Wap.h>
 #include <Wap32/Object.h>
 #include <Wap32/TileGeometry.h>
 #include <Wap32/Wap32.h>
+#include <Wwd/Ani.h>
+#include <Wwd/AniInline.h>
+#include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>
-#include <Wwd/WwdGameObjectFamily.h>
-#include <Wwd/WwdObjMgrInline.h>
 #include <ZTools/ZDArray.h>
 
 #include <math.h>

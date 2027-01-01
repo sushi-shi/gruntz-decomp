@@ -2,9 +2,7 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawWorker.h>
 #include <DDrawMgr/DirectDrawMgr.h>
-#include <DDrawMgr/WorkerLookup.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
@@ -13,10 +11,11 @@
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
+#include <Wap/WapFindInline.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/PageMgrInline.h>
 #include <Wwd/VirtPage.h>

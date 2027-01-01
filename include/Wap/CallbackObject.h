@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_WWDGAMEOBJECT_H
-#define GRUNTZ_WWDGAMEOBJECT_H
+#ifndef GRUNTZ_WAP_CALLBACKOBJECT_H
+#define GRUNTZ_WAP_CALLBACKOBJECT_H
 
 #include <rva.h>
 
@@ -40,4 +40,4 @@ public:
     virtual i32 GetSerialTypeId();
 };
 
-#endif // GRUNTZ_WWDGAMEOBJECT_H
+#endif // GRUNTZ_WAP_CALLBACKOBJECT_H

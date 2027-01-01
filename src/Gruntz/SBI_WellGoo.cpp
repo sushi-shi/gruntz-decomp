@@ -4,7 +4,6 @@
 
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CurPlayer.h>
@@ -22,6 +21,7 @@
 #include <Io/FileMem.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 
 GZ_ENUM_CONST_BEGIN(WellGooFrame)
     WELL_GOO_FRAME_BOTTOM = 2,

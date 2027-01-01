@@ -2,24 +2,18 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/WorkerLookup.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Dsndmgr/VolumeScale.h>
-#include <Enums.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
-#include <Pix16.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Wap.h>
 #include <Wap32/WapObjInline.h>
-#include <Wwd/TransientDrawList.h>
 
 #include <dsound.h>
-
-#define SAMPLE_BUFFER_CAPS                                                                         \
-    (DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_CTRLDEFAULT | DSBCAPS_LOCSOFTWARE | DSBCAPS_STATIC)
 
 DATA(0x0021ab20)
 b32 g_soundEnabled = true;
@@ -124,7 +118,7 @@ CSound* CSoundMgr::LoadCueFromSource(const char* key, CRezItm* source) {
         delete cue;
         return NULL;
     }
-    ADD_SOUND_CUE_ENTRY(cue, key);
+    AddCue(cue, key);
     return cue;
 }
 
@@ -143,7 +137,7 @@ CSound* CSoundMgr::LoadCueFromFile(const char* key, char* path) {
         delete cue;
         return NULL;
     }
-    ADD_SOUND_CUE_ENTRY(cue, key);
+    AddCue(cue, key);
     return cue;
 }
 
@@ -164,7 +158,8 @@ CSound* CSoundMgr::LoadNamedCue(CRezItm* source) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00157ec0, 0x20)
 void CSoundMgr::AddCue(CSound* cue, const char* key) {
-    ADD_SOUND_CUE_ENTRY(cue, key);
+    m_cues[key] = cue;
+    cue->m_replayDelayMs = m_defaultReplayDelayMs;
 }
 
 RVA(0x00157ee0, 0x1c6)
@@ -377,91 +372,3 @@ CString CSoundMgr::FindCueKey(CSound* target) {
 }
 
 RVA_COMPGEN(0x00158660, 0x1e, ??_GCSound@@UAEPAXI@Z)
-
-// @dead-code
-// Zero-ref: retail has no caller or address-taking reference.
-RVA(0x001586e0, 0x34)
-b32 CSound::LoadFromWave(RiffWaveHeader* riff) {
-    CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
-    if (!dev) {
-        return false;
-    }
-    m_sound = dev->LoadSample(riff, SAMPLE_BUFFER_CAPS, 0);
-    return m_sound != NULL;
-}
-
-RVA(0x00158720, 0x34)
-b32 CSound::LoadFromFile(char* path) {
-    CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
-    if (!dev) {
-        return false;
-    }
-    m_sound = dev->LoadSampleFile(path, SAMPLE_BUFFER_CAPS, 0);
-    return m_sound != NULL;
-}
-
-RVA(0x00158760, 0x59)
-b32 CSound::LoadFromSource(CRezItm* source) {
-    u8* blob = source->Load();
-    if (blob == NULL) {
-        return false;
-    }
-    CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
-    b32 loaded;
-    if (dev == NULL) {
-        loaded = false;
-    } else {
-        RecordBytes<RiffWaveHeader> riff;
-        riff.m_bytes = blob;
-        m_sound = dev->LoadSample(riff.m_rec, SAMPLE_BUFFER_CAPS, 0);
-        loaded = m_sound != NULL;
-    }
-    source->UnLoad();
-    return loaded;
-}
-
-RVA(0x001587c0, 0x23)
-void CSound::Unload() {
-    if (m_sound != NULL) {
-        CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
-        if (dev != NULL) {
-            dev->DestroyBuffer(m_sound);
-            m_sound = NULL;
-        }
-    }
-}
-
-RVA(0x001587f0, 0xf1)
-b32 CSound::PlaySpatialized(i32 sourceX, i32 listenerX, i32 maxPanOffsetPx, i32 fullPanOffsetPx) {
-    if (!g_soundEnabled) {
-        return false;
-    }
-    if (listenerX <= 0) {
-        listenerX = GetWorld()->GetLevel()->m_mainPlane->GetScrollPixelX();
-    }
-    if (maxPanOffsetPx <= 0) {
-        maxPanOffsetPx = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->GetWidth() * 4;
-    }
-    if (fullPanOffsetPx <= 0) {
-        fullPanOffsetPx = GetWorld()->GetDisplayBuffers()->GetFrontSurface()->GetWidth() / 3;
-    }
-
-    i32 panOffsetPx = sourceX - listenerX;
-    if (panOffsetPx >= 0) {
-        if (panOffsetPx >= maxPanOffsetPx || panOffsetPx >= fullPanOffsetPx) {
-            panOffsetPx = min(maxPanOffsetPx, fullPanOffsetPx);
-        }
-    } else {
-        i32 absPanOffsetPx = abs(panOffsetPx);
-        if (absPanOffsetPx >= maxPanOffsetPx || absPanOffsetPx >= fullPanOffsetPx) {
-            panOffsetPx = -min(maxPanOffsetPx, fullPanOffsetPx);
-        }
-    }
-    i32 panPercent = (panOffsetPx * VOLUME_PCT_MAX) / fullPanOffsetPx;
-
-    i32 volumePercent = abs(VOLUME_PCT_MAX);
-    if (g_soundVolumePercent != VOLUME_PCT_MAX) {
-        volumePercent = static_cast<i32>(volumePercent * (g_soundVolumePercent * 0.01f));
-    }
-    return m_sound->AcquireAndPlay(volumePercent, panPercent, 0, false);
-}

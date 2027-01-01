@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_DDRAWMGR_DDRAWWORKERHOSTDRAWMACROS_H
-#define GRUNTZ_DDRAWMGR_DDRAWWORKERHOSTDRAWMACROS_H
+#ifndef GRUNTZ_WWD_LEVELPLANEDRAWMACROS_H
+#define GRUNTZ_WWD_LEVELPLANEDRAWMACROS_H
 
 #define DRAW_CELL(handle, xp, yp, srcp)                                                            \
     do {                                                                                           \
@@ -18,4 +18,4 @@
         }                                                                                          \
     } while (0)
 
-#endif // GRUNTZ_DDRAWMGR_DDRAWWORKERHOSTDRAWMACROS_H
+#endif // GRUNTZ_WWD_LEVELPLANEDRAWMACROS_H

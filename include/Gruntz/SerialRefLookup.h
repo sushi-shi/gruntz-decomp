@@ -2,7 +2,7 @@
 #define GRUNTZ_SERIALREFLOOKUP_H
 
 #include <Utils/MapTyped.h>
-#include <Wwd/WwdGameObjectFamily.h>
+#include <Wap/Dynamic.h>
 
 inline CSprite* LookupSpriteObjectById(CMapPtrToPtr& byId, i32 objectId) {
     CDynamic* found = NULL;

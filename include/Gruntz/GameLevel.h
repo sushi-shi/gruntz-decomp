@@ -3,13 +3,13 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawWorkerHost.h>
 #include <Enums.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Wap32/Object.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/LevelPlane.h>
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdTileHandle.h>
 

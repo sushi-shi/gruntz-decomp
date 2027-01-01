@@ -8,7 +8,8 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Image/ImageSet.h>
+#include <Image/CImage.h>
+#include <Wap/ImageSet.h>
 
 #include <string.h>
 

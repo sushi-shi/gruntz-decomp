@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawWorker.h>
-#include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/MenuItemState.h>
@@ -11,8 +9,10 @@
 #include <Gruntz/MenuTree.h>
 #include <Gruntz/Sprite.h>
 #include <Image/CImage.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wwd/PageMgr.h>
 
 #include <new>

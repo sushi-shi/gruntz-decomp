@@ -1,10 +1,10 @@
 #ifndef GRUNTZ_GRUNTZ_SERIALWORKERREFMACROS_H
 #define GRUNTZ_GRUNTZ_SERIALWORKERREFMACROS_H
 
-#include <DDrawMgr/WorkerLookup.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
 #include <Utils/MapTyped.h>
+#include <Wap/WapFindInline.h>
 
 #include <string.h>
 

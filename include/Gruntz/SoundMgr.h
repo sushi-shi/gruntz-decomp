@@ -106,8 +106,4 @@ public:
     i32 m_defaultReplayDelayMs;
 };
 
-#define ADD_SOUND_CUE_ENTRY(cue, key)                                                              \
-    m_cues[key] = cue;                                                                             \
-    cue->m_replayDelayMs = m_defaultReplayDelayMs
-
 #endif // GRUNTZ_SOUNDMGR_H

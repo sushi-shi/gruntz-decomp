@@ -14,9 +14,9 @@
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/Timer.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <Ints.h>
 #include <MakeRect.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>

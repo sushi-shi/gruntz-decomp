@@ -4,10 +4,8 @@
 
 #include <Gruntz/GruntzStatusBar.h>
 
-#include <DDrawMgr/DDrawWorker.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DynamicMgr.h>
-#include <DDrawMgr/WorkerLookup.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/StreamFeeder.h>
 #include <Enums.h>
@@ -64,7 +62,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WarlordHeadState.h>
 #include <Image/CImage.h>
-#include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <MakeRect.h>
@@ -73,8 +70,10 @@
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WapFindInline.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/PageMgr.h>

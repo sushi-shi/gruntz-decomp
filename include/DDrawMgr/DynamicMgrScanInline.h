@@ -2,7 +2,7 @@
 #define GRUNTZ_DYNAMICMGRSCANINLINE_H
 
 #include <DDrawMgr/DynamicMgr.h>
-#include <Wwd/WwdGameObjectFamily.h>
+#include <Wap/Dynamic.h>
 
 RVA(0x00031250, 0x33)
 inline CDynamic* CDynamicMgr::NextSpriteChild() {

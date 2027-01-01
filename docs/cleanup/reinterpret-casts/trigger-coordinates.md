@@ -11,7 +11,7 @@ The former comments described this alias as proven. That wording establishes nei
 
 ## Callee and ownership contract
 
-[CLevelPlane::WorldToViewport](../../../src/Gruntz/ActionOptions.cpp#L381), declared in [DDrawWorkerHost.h](../../../include/DDrawMgr/DDrawWorkerHost.h#L120), takes `LONG* px, LONG* py`. It repeatedly reads and writes both pointees while wrapping coordinates and translating from world to viewport space. It is not merely copying bytes, retaining an opaque address, or returning a pointer without dereferencing it.
+[CLevelPlane::WorldToViewport](../../../src/Gruntz/ActionOptions.cpp#L381), declared in [LevelPlane.h](../../../include/Wwd/LevelPlane.h#L120), takes `LONG* px, LONG* py`. It repeatedly reads and writes both pointees while wrapping coordinates and translating from world to viewport space. It is not merely copying bytes, retaining an opaque address, or returning a pointer without dereferencing it.
 
 The caller owns both by-value arguments for its entire invocation. In the affected tool-targeting arm it transforms a source `POINT` normally, then transforms the destination argument slots before checking reach and storing the preview destination. There is no allocation or escaped temporary. On x86 VC5 both scalar types are four-byte aligned and four bytes wide, but `int` and `long` remain distinct C++ types. Access through `long*` does not become legitimate solely because their representations match. The issue is incompatible typed access, not constness, lifetime or a short buffer.
 

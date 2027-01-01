@@ -14,7 +14,6 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
-#include <Gruntz/AniElement.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/Boomerang.h>
 #include <Gruntz/Brickz.h>
@@ -63,6 +62,7 @@
 #include <Utils/Square.h>
 #include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/Ani.h>
 #include <Wwd/MoveMode.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>

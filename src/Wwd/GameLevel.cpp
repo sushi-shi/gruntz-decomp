@@ -2,7 +2,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawWorkerHost.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
@@ -20,6 +19,7 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/Object.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/LevelPlane.h>
 #include <Wwd/MoveFlags.h>
 #include <Wwd/MoveMode.h>
 #include <Wwd/WwdFile.h>
