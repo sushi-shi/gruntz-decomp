@@ -154,15 +154,6 @@ RVA_DYNINIT(0x00047990, 0x17, NW)
 RVA_DYNINIT(0x000479c0, 0x5, None)
 RVA_DYNINIT(0x000479e0, 0x1a, None)
 
-DATA(0x001e9750)
-const double g_slopeNegHalf = -0.5;
-DATA(0x001e9758)
-const double g_slopePosHalf = 0.5;
-DATA(0x001e9760)
-const double s_slopePosTwo = 2.0;
-DATA(0x001e9768)
-const double s_slopeNegTwo = -2.0;
-
 RVA(0x00047a10, 0x770)
 CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner, CMovingLogic::GRUNT_SCALE), CWapX(owner) {
     m_facing = S;
@@ -369,16 +360,13 @@ void CGrunt::SetAnis(i32 toyMode, i32 mobileToy) {
         i32 toy2FrameCount = AT(m_poseToy, GRUNT_TOY2)->m_records.GetSize();
 
         if (toy1FrameCount < toy2FrameCount) {
-            double frameShare =
-                100.0 / (static_cast<double>(toy2FrameCount) / toy1FrameCount - -1.0)
-                - g_slopeNegHalf;
-            i32 frameSharePct = static_cast<i32>(frameShare);
-            m_toyVariantThreshold = 100 - frameSharePct;
+            double toy1Percent =
+                100.0 / (static_cast<double>(toy2FrameCount) / toy1FrameCount + 1.0);
+            m_toyVariantThreshold = 100 - static_cast<i32>(toy1Percent + 0.5);
         } else {
-            m_toyVariantThreshold = static_cast<i32>(
-                (100.0 / (static_cast<double>(toy1FrameCount) / toy2FrameCount - -1.0)
-                 - g_slopeNegHalf)
-            );
+            double toy2Percent =
+                100.0 / (static_cast<double>(toy1FrameCount) / toy2FrameCount + 1.0);
+            m_toyVariantThreshold = static_cast<i32>(toy2Percent + 0.5);
         }
     }
 
@@ -421,10 +409,10 @@ GruntDirectionCell* MotionEntity::GetDirectionTo(MotionEntity* other, char exact
         if (onCell) {
             return &NE;
         }
-        if (ratio <= g_slopePosHalf) {
+        if (ratio <= 0.5) {
             return &E;
         }
-        if (ratio <= s_slopePosTwo) {
+        if (ratio <= 2.0) {
             return &NE;
         }
         return &N;
@@ -433,10 +421,10 @@ GruntDirectionCell* MotionEntity::GetDirectionTo(MotionEntity* other, char exact
         if (onCell) {
             return &NW;
         }
-        if (ratio <= s_slopeNegTwo) {
+        if (ratio <= -2.0) {
             return &N;
         }
-        if (ratio <= g_slopeNegHalf) {
+        if (ratio <= -0.5) {
             return &NW;
         }
         return &W;
@@ -445,10 +433,10 @@ GruntDirectionCell* MotionEntity::GetDirectionTo(MotionEntity* other, char exact
         if (onCell) {
             return &SE;
         }
-        if (ratio <= s_slopeNegTwo) {
+        if (ratio <= -2.0) {
             return &S;
         }
-        if (ratio <= g_slopeNegHalf) {
+        if (ratio <= -0.5) {
             return &SE;
         }
         return &E;
@@ -457,10 +445,10 @@ GruntDirectionCell* MotionEntity::GetDirectionTo(MotionEntity* other, char exact
     if (onCell) {
         return &SW;
     }
-    if (ratio <= g_slopePosHalf) {
+    if (ratio <= 0.5) {
         return &W;
     }
-    if (ratio <= s_slopePosTwo) {
+    if (ratio <= 2.0) {
         return &SW;
     }
     return &S;
@@ -2430,7 +2418,7 @@ void CGrunt::FaceTowardPixel(i32 x, i32 y) {
         }
         return;
     }
-    if (ratio <= g_slopePosHalf && ratio >= g_slopeNegHalf) {
+    if (ratio <= 0.5 && ratio >= -0.5) {
         if (x > cx) {
             SetFacing(1000, E);
         } else {
@@ -2438,7 +2426,7 @@ void CGrunt::FaceTowardPixel(i32 x, i32 y) {
         }
         return;
     }
-    if (ratio > g_slopePosHalf) {
+    if (ratio > 0.5) {
         if (x > cx) {
             SetFacing(1000, SE);
         } else {
@@ -2446,7 +2434,7 @@ void CGrunt::FaceTowardPixel(i32 x, i32 y) {
         }
         return;
     }
-    if (ratio < g_slopeNegHalf) {
+    if (ratio < -0.5) {
         if (x > cx) {
             SetFacing(1000, NE);
         } else {

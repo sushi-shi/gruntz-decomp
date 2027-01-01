@@ -59,9 +59,6 @@ class CVoiceMgr;
 CString __stdcall operator+(const char* lhs, const CString& rhs);
 CString __stdcall operator+(const CString& lhs, const char* rhs);
 
-extern const double g_slopeNegHalf;
-extern const double g_slopePosHalf;
-
 class CGrunt;
 
 GZ_ENUM_CONST_BEGIN(GruntDirectionGrid)
@@ -120,8 +117,6 @@ struct CGruntDirectionData {
 
     i32 Load(class CArchiver* ar);
 };
-
-extern u32 g_gruntSpawnClock;
 
 class CProjectile;
 
@@ -929,8 +924,6 @@ typedef i32 (CGrunt::*GruntActHandler)();
 
 bool SameGruntDirection(const GruntDirectionCell* a, const GruntDirectionCell* b);
 bool DifferentGruntDirection(const GruntDirectionCell* a, const GruntDirectionCell* b);
-
-static void GruntScratchTeardown();
 
 #define STOP_GRUNT_LOOP_SOUNDS                                                                     \
     StopVehicleLoopSound();                                                                        \
