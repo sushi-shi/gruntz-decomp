@@ -176,6 +176,18 @@ class FileTests(unittest.TestCase):
         self.assertEqual([row["key"] for row in ledger.select(
             s, rows, files=("One.cpp",))], ["defined"])
 
+    def test_several_files_are_one_question(self):
+        import argparse
+        parser = argparse.ArgumentParser()
+        ledger.add_arguments(parser, "things")
+        args = parser.parse_args(["--todo", "--file", "One.h", "Two.cpp", "--file", "x/Four.h"])
+        self.assertEqual(args.file, ["One.h", "Two.cpp", "x/Four.h"])
+        rows = ledger.merge(spec(), [], [
+            current(key=name, owner=f"src/A/{name}") for name in
+            ("One.h", "Two.cpp", "Three.h")]).rows
+        self.assertEqual([row["key"] for row in ledger.select(
+            spec(), rows, files=tuple(args.file))], ["One.h", "Two.cpp"])
+
     def test_unit_lane_is_the_source_and_its_same_stem_headers(self):
         self.assertEqual(
             ledger.unit_files("src/G/Grunt.cpp", [

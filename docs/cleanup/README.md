@@ -24,14 +24,17 @@ Run everything inside `nix develop` with `GRUNTZ_DIR` set to the worktree.
 ```sh
 gruntz verify globals --todo --unit grunt        # pending rows of one unit
 gruntz verify names --todo --file Grunt.h        # pending rows of one file
-gruntz verify constants --todo --file Grunt.cpp
+gruntz verify constants --todo --file Grunt.cpp Grunt.h GruntInline.h
 gruntz verify names --stats                      # totals of the list
 ```
 
 `--todo` and `--stats` read the committed list and parse nothing. A lane is a
 unit or a file: `--unit U` selects by the owning unit (for names and numbers,
-the unit's source file and the headers of the same stem), `--file F` by path
-or basename. Every row has exactly one owner, so two lanes never share a row.
+the unit's source file and the headers of the same stem), `--file F...` by
+paths or basenames. Every row has exactly one owner, so two lanes never share a
+row. The rows are the only thing on stdout: from outside the dev shell,
+`nix develop --command gruntz verify names --todo ... 2>/dev/null` gives the
+table without the shell's banner.
 
 ## Recording a verdict
 

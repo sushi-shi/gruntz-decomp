@@ -644,16 +644,17 @@ def main(argv=None) -> int:
         print("\n".join(ledger.stats_lines(SPEC, committed, flag_lines)))
         return 0
     if args.todo:
-        files = (args.file,) if args.file else ()
+        files = tuple(args.file)
         if args.unit:
             from gruntz import manifest
             source = manifest.by_unit().get(args.unit, {}).get("source", "")
             if not source:
                 print(f"[names] FATAL: no unit {args.unit!r} in config/units.toml")
                 return 2
-            files = ledger.unit_files(source, (row["owner"] for row in committed))
+            files += ledger.unit_files(source, (row["owner"] for row in committed))
         return ledger.print_todo(
-            SPEC, committed, unit="", files=files, scope=args.unit or args.file,
+            SPEC, committed, unit="", files=files,
+            scope=", ".join(filter(None, [args.unit, *args.file])),
             show=("key", "kind", "name", "owner", "uses", "provenance", "flags",
                   "thunk", "note"))
     rows, census = current_rows(jobs=max(1, args.jobs), use_cache=not args.no_cache)

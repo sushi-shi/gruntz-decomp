@@ -293,22 +293,22 @@ def print_stats() -> int:
     return 0
 
 
-def print_todo(*, unit: str, file: str) -> int:
+def print_todo(*, unit: str, files: tuple[str, ...]) -> int:
     try:
         rows = ledger.load(SPEC)
     except ValueError as exc:
         print(f"[constants] FATAL: {exc}")
         return 2
-    files = (file,) if file else ()
+    scope = ", ".join(filter(None, [unit, *files]))
     if unit:
         from gruntz import manifest
         source = manifest.by_unit().get(unit, {}).get("source", "")
         if not source:
             print(f"[constants] FATAL: no unit {unit!r} in config/units.toml")
             return 2
-        files = ledger.unit_files(source, (row["owner"] for row in rows))
+        files += ledger.unit_files(source, (row["owner"] for row in rows))
     return ledger.print_todo(
-        SPEC, rows, files=files, scope=unit or file,
+        SPEC, rows, files=files, scope=scope,
         show=("key", "kind", "destination", "type", "values", "sites", "owner",
               "candidates", "note"))
 

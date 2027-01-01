@@ -177,8 +177,9 @@ def _dispatch(argv: list[str]) -> int:
         except ToolError as e:
             print(f"[init] {e}", file=sys.stderr)
             return 1
-        print("[init] build wine prefix OK (the graph/init steps grow with "
-              "the rebuild)")
+        # The dev shell runs this at every entry: stdout belongs to the command
+        # that `nix develop --command` is given.
+        print("[init] build wine prefix OK", file=sys.stderr)
         return 0
     if cmd == "tool":
         if not rest or rest[0] not in TOOLS:

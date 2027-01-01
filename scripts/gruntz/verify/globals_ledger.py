@@ -480,7 +480,7 @@ def main(argv=None) -> int:
     if args.todo:
         return ledger.print_todo(
             SPEC, committed, unit=args.unit,
-            files=(args.file,) if args.file else (),
+            files=tuple(args.file),
             show=("key", "name", "linkage", "storage", "unit", "file", "defined",
                   "declared", "externs", "order", "bss", "link", "note"))
     rows, census = current_rows(jobs=max(1, args.jobs), use_cache=not args.no_cache)

@@ -1037,9 +1037,9 @@ def main(argv=None) -> int:
                         help="print the pending rows of the review list (no scan)")
     parser.add_argument("--unit", default="",
                         help="with --todo: only groups owned by this unit's source")
-    parser.add_argument("--file", default="",
-                        help="with --todo: only groups owned by this file "
-                             "(path or basename)")
+    parser.add_argument("--file", nargs="+", action="extend", default=[],
+                        help="with --todo: only groups owned by these files "
+                             "(paths or basenames)")
     parser.add_argument("--stats", action="store_true",
                         help="print verdict totals of the review list (no scan)")
     from gruntz.verify import ledger_renames
@@ -1050,7 +1050,8 @@ def main(argv=None) -> int:
         if args.stats:
             return constants_ledger.print_stats()
         if args.todo:
-            return constants_ledger.print_todo(unit=args.unit, file=args.file)
+            return constants_ledger.print_todo(unit=args.unit,
+                                               files=tuple(args.file))
         return constants_ledger.run(args, jobs=max(1, args.jobs),
                                     extend=args.extend_ledger, gate=args.gate,
                                     sites_report=not args.no_report)

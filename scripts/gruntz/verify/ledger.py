@@ -343,8 +343,8 @@ def add_arguments(parser, noun: str) -> None:
                         help="print the pending rows of the committed list (no scan)")
     parser.add_argument("--unit", default="",
                         help="with --todo: only rows owned by this unit")
-    parser.add_argument("--file", default="",
-                        help="with --todo: only rows of this file (path or basename)")
+    parser.add_argument("--file", nargs="+", action="extend", default=[],
+                        help="with --todo: only rows of these files (paths or basenames)")
     parser.add_argument("--stats", action="store_true",
                         help="print verdict and check totals of the committed list "
                              "(no scan)")
@@ -358,7 +358,7 @@ def print_todo(spec: Spec, rows: list[dict], *, unit: str = "", files=(),
     print("\t".join(show))
     for row in chosen:
         print("\t".join(row.get(column, "") for column in show))
-    scope = scope or unit or ";".join(files)
+    scope = scope or unit or ", ".join(files)
     print(f"[{spec.name}] {len(chosen)} pending row(s)"
           + (f" for {scope}" if scope else ""), file=sys.stderr)
     return 0
