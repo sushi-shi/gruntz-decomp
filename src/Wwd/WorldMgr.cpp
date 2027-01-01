@@ -1284,6 +1284,7 @@ Bytef* CWorldMgr::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
     memcpy(dest, src, src->m_headerSize);
     dest += src->m_headerSize;
     destLen -= src->m_headerSize;
+    // Not recovered text: retail shows that a test ended the block here, not which one.
     if (destLen < src->m_mainBlockLength) {
         TRACE("the buffer is too small for the main block\n");
     }

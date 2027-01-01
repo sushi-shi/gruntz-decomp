@@ -75,6 +75,7 @@ b32 PolyIsConvexCW(ClipVtx* verts, i32 count) {
         dy1 = y1 - y0;
         dx2 = v2->m_x - x0;
         dy2 = v2->m_y - y0;
+        // Not recovered text: this TRACE, its condition and words are ours, for one dead lea.
         if (dx1 == 0.0f && dy1 == 0.0f) {
             TRACE("two points of the polygon coincide\n");
         }
