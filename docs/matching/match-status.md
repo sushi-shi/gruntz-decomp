@@ -29,7 +29,8 @@ for migration, not the active cache location.
 
 `gruntz verify bank` is an explicit ledger-writing operation. Review and stage
 the corresponding source snapshot first; do not bank an unexplained mismatch.
-A normal build can refresh the README score block without banking the ledger.
+A build writes neither the README score block nor the ledger: `gruntz verify
+bank` writes both, and `gruntz verify readme` the block alone.
 
 An exact score is evidence about the compared body and referents, not proof of
 all source identities, callers, or runtime behavior. A historical peak is not a

@@ -21,7 +21,9 @@ the same score.
 
 ## Syntactic recovery
 
-`syntactic-recovery.tsv` is written by `gruntz match`. A row is a function an
+`syntactic-recovery.tsv` is written by `gruntz match UNIT... --record`, run on
+the source that is going to be committed; without `--record` the command names
+the functions and writes nothing. A row is a function an
 edit left at the same CUR while its new source hash lowered MAX from
 `lost_max` (the peak stays in HIST). The matching loop never works these; a
 separate fuzzy syntactic recovery pass looks for a spelling of the current

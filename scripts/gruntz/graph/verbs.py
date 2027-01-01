@@ -268,12 +268,13 @@ def previous_report() -> "match_report.Previous":
 
 
 def match_units(units: list[str], *, jobs: int | None, verbose: bool,
-                every: bool = False) -> int:
+                every: bool = False, record: bool = False) -> int:
     """The fast loop: compile, label, delink, and compare only `units`.
 
     Every other unit keeps its last-built objects, claims, and scores, even
     when an edited header would change them; `gruntz build` refreshes them.
-    No gates. `every` lists the exact functions too.
+    No gates. `every` lists the exact functions too; `record` is
+    `print_unit_functions`'s.
     """
     import time
 
@@ -307,7 +308,7 @@ def match_units(units: list[str], *, jobs: int | None, verbose: bool,
     objdiff.report(REPO / graph.COMPARE_DIR, report_path)
 
     after = scores.functions(scores.load(report_path))
-    print_unit_functions(units, after, previous, every=every)
+    print_unit_functions(units, after, previous, every=every, record=record)
     print(f"\n[match] {', '.join(units)} in {time.monotonic() - started:.1f}s"
           + (" (labels changed: delinked)" if bindings_changed else ""))
     return 0
@@ -319,8 +320,9 @@ LISTED_UNITS = 8
 
 
 def print_unit_functions(units: list[str], after: dict, previous, *,
-                         every: bool = False) -> None:
-    """Each unit's report (gruntz.graph.match_report)."""
+                         every: bool = False, record: bool = False) -> None:
+    """Each unit's report (gruntz.graph.match_report). Writes no tracked file
+    unless `record` is given, which files the resets in RECOVERY_TODO."""
     from contextlib import redirect_stdout
     from io import StringIO
 
@@ -342,7 +344,13 @@ def print_unit_functions(units: list[str], after: dict, previous, *,
             unit, rows, told=told.get(unit, []), every=every,
             table=len(units) <= LISTED_UNITS)))
         resets += [(f.rva, unit, f.name, f.best, f.now) for f in rows if f.kind == "reset"]
-    record_resets(resets)
+    if resets and record:
+        record_resets(resets)
+        print(f"\n[match] {len(resets)} reset(s) recorded in "
+              f"{RECOVERY_TODO.relative_to(REPO)}")
+    elif resets:
+        print(f"\n[match] {len(resets)} reset(s); `--record` adds them to "
+              f"{RECOVERY_TODO.relative_to(REPO)}")
 
 
 def built_from_the_tree(unit: str) -> bool:
@@ -399,8 +407,6 @@ RECOVERY_TODO = REPO / "docs/todos/syntactic-recovery.tsv"
 
 def record_resets(resets: list) -> None:
     """Add or update one row per reset function, keeping the highest lost MAX."""
-    if not resets:
-        return
     header = "rva\tunit\tfunction\tlost_max\tcur\n"
     rows: dict[tuple[str, str], list[str]] = {}
     if RECOVERY_TODO.exists():
@@ -439,6 +445,10 @@ def match_main(argv: list[str] | None = None) -> int:
     ap.add_argument("--scores", action="store_true",
                     help="list every function of the unit(s), not only those "
                          "below 100")
+    ap.add_argument("--record", action="store_true",
+                    help="write the `reset` functions into "
+                         "docs/todos/syntactic-recovery.tsv (before a commit; "
+                         "without it a run writes no tracked file)")
     ap.add_argument("--try", dest="tries", metavar="FILE", type=Path,
                     action="append", default=[],
                     help="with one unit: compile FILE in place of the unit's "
@@ -459,7 +469,8 @@ def match_main(argv: list[str] | None = None) -> int:
             ap.error("--try compiles another source of ONE unit; name it")
         return try_sources(units[0], a.tries, every=a.scores)
     if units:
-        return match_units(units, jobs=a.jobs, verbose=a.verbose, every=a.scores)
+        return match_units(units, jobs=a.jobs, verbose=a.verbose, every=a.scores,
+                           record=a.record)
 
     from gruntz.verify import scores
     before, previous = object_census(), previous_report()
@@ -490,7 +501,7 @@ def match_main(argv: list[str] | None = None) -> int:
         print_summary(report, all_units=False)
     elif a.functions:
         print_unit_functions(changed, scores.functions(scores.load(report_path)),
-                             previous, every=a.scores)
+                             previous, every=a.scores, record=a.record)
     else:
         print_changed(report, changed, functions=False)
     print_told_summary()

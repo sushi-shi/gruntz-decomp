@@ -42,9 +42,9 @@ build/objdiff/report.json), config/match_baseline.tsv, the Model
 (gruntz.model.resolve) for rva/unit joins, config/units.toml for the module
 rollup, and git for the bankable-tree precondition only.
 
-Writes: config/match_baseline.tsv from `bank` ONLY, README.md's marked
-block from `readme` (a default build edge), `check`, and `bank`, and each gate's committed floor from its own `--update` bless ONLY -
-never from a gate run. Gates otherwise write nothing but build/gen/ scratch
+Writes: config/match_baseline.tsv from `bank` ONLY, README.md's marked block
+from `bank` and `readme` ONLY, and each gate's committed floor from its own
+`--update` bless ONLY - never from a gate run or a build edge. Gates otherwise write nothing but build/gen/ scratch
 (the fingerprint cache, the .LIB symbol cache, the layout and data-access
 maps), which is derived and regenerated.
 """

@@ -79,6 +79,10 @@ soundfontpath: 4/5 at MAX 100, 1 below 100 now, 1 moved in this run
   takes its new score as MAX: `up`, `drop`, `edited` (still below 100), or
   `reset` when its score held and only the new source hash lowers MAX.
 
+No run writes a tracked file. `--record` adds the `reset` functions to
+`docs/todos/syntactic-recovery.tsv` ([todo ledgers](../todos/README.md)): give
+it once, on the source that is going to be committed.
+
 A renamed function keeps its earlier score and its banked row: both are joined
 by retail address when the name is new.
 
@@ -649,6 +653,7 @@ and everything under `build/`.
 
 ## Current status
 
-Run `gruntz verify status` for live scores. A normal build can refresh the
-README's derived score block; only explicit banking writes the match ledger.
+Run `gruntz verify status` for live scores. `gruntz verify bank` writes the
+match ledger and the README's derived score block; `gruntz verify readme` writes
+the block alone. No build and no `gruntz match` writes either.
 Do not maintain another score snapshot here or hand-edit between the markers.

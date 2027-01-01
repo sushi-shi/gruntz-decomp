@@ -261,13 +261,11 @@ def cmd_status(argv) -> int:
 def refresh_readme_block(report=None) -> bool:
     """Re-render README's score block from the CURRENT report + banked ledger.
 
-    The block is a pure function of those two, so it has no reason to be
-    stale - yet it used to move only at `bank`, a deliberate manual act,
-    so every build silently left it describing an older tree and readers
-    (humans and agents) quoted numbers that were no longer true. The
-    ledger stays manual; only this derived block refreshes. README.md is
-    deliberately outside BANK_INPUT_PATHS, so writing it can never block
-    banking.
+    `bank` writes the block beside the ledger it describes, and `gruntz
+    verify readme` writes it alone. No build edge and no gate does: README.md
+    is a tracked file, and an experiment must leave the tree as it found it.
+    README.md is deliberately outside BANK_INPUT_PATHS, so writing it can
+    never block banking.
     """
     from gruntz.model import resolve
     from gruntz.verify.universe import engine_universe
@@ -307,8 +305,6 @@ def cmd_check(argv) -> int:
                          "fast|normal|full|link, or 'none' (default: "
                          "fast,normal - what the graph's check edge runs; "
                          "full/link are opt-in)")
-    ap.add_argument("--no-readme", action="store_true",
-                    help="do not refresh README's derived score block")
     a = ap.parse_args(argv)
     a.report = Path(a.report) if a.report else None
     # validate --tier BEFORE the MAX gate: an unknown tier used to be reported
@@ -316,8 +312,6 @@ def cmd_check(argv) -> int:
     from gruntz.verify import tiers
     tier_names = tiers.parse_tiers(a.tier)
     rc = _report(a, gate=True)
-    if not a.no_readme and refresh_readme_block(a.report):
-        print(f"README score block refreshed ({rm.README.relative_to(REPO)})")
     failed = tiers.run(tier_names)
     if failed:
         print(f"\nTIER GATES FAILED: {failed} gate(s) - fix the finding, "
