@@ -92,6 +92,13 @@ against retail, the symbol accounting, order and masked content, plus the
 thunk, import, resource and relocation tables, and in how many bytes the two
 images differ and why (see [candidate-image checks](image-diff.md)).
 
+`gruntz verify eh-data [--unmatched] [--all] [--tsv PATH] [--gate]` is a
+report as well, in no tier: every function whose exception tables (states,
+what undoes each, try blocks) differ from retail's, in words. objdiff does not
+score them, so it is the only check of a function at 100 short of the
+[matched link](exact-link.md#as-if-every-function-matched). `--gate` fails
+when a function at 100 differs.
+
 `fast,normal` is the default and is what the graph's `verify_check` edge runs
 (`gruntz build verify`, merge preparation only);
 `full` and `link` opt in. Every gate returns findings and writes nothing —
@@ -128,6 +135,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls inline-solve` | `gruntz.walls.inline_solve` | replay a traced root and search the edits that give retail's call set (`--what-if`, `--check`) |
 | `gruntz walls inline-reach` | `gruntz.walls.inline_reach` | force retail's inline decisions through the traced `c2.exe` and score: is a wall inline-budget alone? |
 | `gruntz walls aggregate-copies` | `gruntz.walls.aggregate_copies` | `rep movs` count sieve — source/CFG lead; rule out merged duplicate blocks before inferring an object |
+| `gruntz walls eh <fn>` | `gruntz.walls.eh` | the function's exception tables, ours beside retail's: the objects, temporaries and `new`s it has to undo, also below 100 |
 | `gruntz walls eh-frame` | `gruntz.walls.eh_frame` | `/GX` frame-presence + unwind-state sieve, cause-tagged |
 | `gruntz walls global-refs` | `gruntz.walls.global_refs` | global read-COUNT sieve (the cached-global bug class) |
 | `gruntz walls stale-markers` | `gruntz.walls.stale_markers` | `@early-stop` markers sitting on 100% bodies |

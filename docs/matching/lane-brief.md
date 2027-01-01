@@ -129,7 +129,10 @@ workers own other units and may be editing them right now.
   temporaries in it no count helps, and an expression or local earlier in the
   function is missing or surplus (`docs/todos/cleanup-proposals/d3.md`).
 - **Exception tables are not scored.** A function at 100 can still have wrong
-  ones; `gruntz link --matched` shows them.
+  ones (`gruntz walls eh`). They number the objects, temporaries and `new`s in
+  the order of the source, so a state too few names a missing object below 100
+  too. A state without an action is an object in code the compiler removed,
+  such as a TRACE whose argument makes a CString.
 
 ## Tools
 
@@ -147,6 +150,9 @@ workers own other units and may be editing them right now.
   class layout differs. A second compiled version of the same source decides
   between spellings retail cannot tell apart; look your functions up in
   `docs/todos/cleanup-proposals/sibling-shapes.md` first.
+- `gruntz walls eh <rva>` when a function has an exception frame: once at the
+  start, where a difference in the states is a missing or surplus object, and
+  again when it reaches 100, before you call it done. `--try` works.
 - `gruntz sema xref`, `gruntz sema disasm`, `gruntz sema class`: the retail
   image, assembly only.
 

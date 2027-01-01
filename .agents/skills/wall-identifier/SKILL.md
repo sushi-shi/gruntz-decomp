@@ -33,7 +33,8 @@ Per class, once the class is known:
 - inline / call-set: `gruntz walls inline-trace <unit> --root <name>`,
   `gruntz walls inline-solve <rva>`, `gruntz walls inline-reach <rva>`
   (`docs/tooling/inline-solver.md`).
-- cleanup lifetimes: `gruntz walls eh-frame`.
+- cleanup lifetimes: `gruntz walls eh <rva>` for the decoded tables of one
+  function, `gruntz walls eh-frame` for the state stores in the code.
 - register / schedule: `gruntz walls register-trace <unit> --root <name>`
   (`--blocks`, `--colors`) and `gruntz walls stack-trace <unit> --root <name>`
   (`docs/tooling/tooling-map.md`).
@@ -41,7 +42,7 @@ Per class, once the class is known:
   `gruntz walls aggregate-copies`, `gruntz walls global-refs`,
   `gruntz walls patterns` (`docs/tooling/pattern-sweeps.md`).
 
-`diagnose`, `diff`, `semdiff`, `register-trace`, `stack-trace`, `inline-trace`
+`diagnose`, `diff`, `semdiff`, `eh`, `register-trace`, `stack-trace`, `inline-trace`
 and `inline-solve` take `--try FILE`: the same answer for another source or
 header, with the tree left as it is.
 
@@ -148,6 +149,9 @@ behind a call-set, CFG or stack difference. Read them before trying
 spellings. Inspect construction, destruction, throwing calls, scope and
 inlining together; frame presence or a state-store count alone is not an
 object census (`docs/vc5/patterns/eh-frame-presence-is-a-source-fact.md`).
+The unwind map itself (`gruntz walls eh <rva>`) is stronger than the stores: it
+has one state per object or `new`, with what undoes it, whatever the code
+looks like.
 Never fabricate a destructible local to obtain a frame.
 
 ## Doctrine

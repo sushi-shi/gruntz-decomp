@@ -181,7 +181,10 @@ object that arrives elsewhere, exception tables of a function whose code is
 right. Nothing of it goes into a source, a score or another link.
 
 A function that scores 100 can still differ there: objdiff compares code, and
-the unwind tables and funclets of a function are not part of its score.
+the unwind tables and funclets of a function are not part of its score. The
+matched link hides the same fault below 100, where it takes retail's tables.
+`gruntz verify eh-data` compares the tables of every function without a link
+and says what differs; `gruntz walls eh <function>` shows them side by side.
 
 ## Limits
 

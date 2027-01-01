@@ -53,6 +53,9 @@
                                   the callee over the whole image
     gruntz walls valuetemp        by-value struct temp sieve: an inlined
                                   accessor's dead half-store in the frame
+    gruntz walls eh <fn>          the exception tables, ours beside retail's:
+                                  the objects, temporaries and `new`s the
+                                  function has to undo, also below 100
     gruntz walls eh-frame         /GX frame-presence + unwind-state sieve,
                                   cause-tagged (inline/merge/state-flow/object)
     gruntz walls global-refs      global read-COUNT sieve (the cached-global
@@ -69,7 +72,7 @@
                                   the comment above the RVA() pin AND the
                                   review ledger row - screened before any A/B
 
-diagnose, diff, semdiff, register-trace, stack-trace, inline-trace and
+diagnose, diff, semdiff, eh, register-trace, stack-trace, inline-trace and
 inline-solve take `--try [PLACE=]FILE`: the same answer for another source of
 the unit, or another header, with the tree and the build left as they are.
 
@@ -97,6 +100,7 @@ _SUBS = {"inventory": "gruntz.walls.inventory",
          "inline-solve": "gruntz.walls.inline_solve",
          "inline-reach": "gruntz.walls.inline_reach",
          "aggregate-copies": "gruntz.walls.aggregate_copies",
+         "eh": "gruntz.walls.eh",
          "eh-frame": "gruntz.walls.eh_frame",
          "aggscan": "gruntz.walls.aggscan",
          "aggdecl": "gruntz.walls.aggdecl",

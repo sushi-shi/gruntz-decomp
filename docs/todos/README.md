@@ -52,3 +52,13 @@ docs/todos/sibling-shapes.tsv`: for each function below MAX 100 the builds that
 hold it unchanged, and per family (Gruntz, Claw, Get Medieval) the version that
 says most about the source, with the number of instructions and numbers that
 differ. The columns are described in `docs/tooling/sibling.md`.
+
+## Exception tables
+
+`eh-data.tsv` is written by `gruntz verify eh-data --tsv
+docs/todos/eh-data.tsv`: the functions whose exception tables differ from
+retail's, with the number of states and try blocks on both sides and the first
+difference in words. A row at score 100 makes the matched link differ from
+retail; a row below 100 says which object the source lacks. Equal functions
+are not listed (`--all` shows them). `gruntz walls eh <rva>` shows a row in
+full.

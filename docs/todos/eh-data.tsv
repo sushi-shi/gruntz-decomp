@@ -1,0 +1,4 @@
+# gruntz verify eh-data: the functions whose exception tables (states, actions, try blocks) differ from retail's. `-` is a side without an exception frame.
+rva	unit	function	score	max	states_ours	states_retail	tries_ours	tries_retail	difference
+0x0d2dd0	play	?AddObjects@CPlay@@QAEHXZ	100.00	100.00	22	23	0	0	retail has one more state, 22, which has no action (an object in code the compiler removed, such as the argument of a TRACE); ours lacks it behind its state 21
+0x102250	gruntzstatusbar	?AddSelectedTabItems@CGruntzStatusBar@@QAEHXZ	98.08	98.08	23	25	0	0	retail has 2 more states among its states 2 to 14, each of which frees the memory of a `new` whose constructor did not finish (operator delete); ours has 11 there

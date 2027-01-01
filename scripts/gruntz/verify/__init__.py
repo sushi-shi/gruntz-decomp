@@ -100,7 +100,8 @@ _GATES = {"board": "gruntz.verify.board", "bans": "gruntz.verify.bans",
           "data-coverage": "gruntz.verify.data_coverage",
           "library-data-refs": "gruntz.verify.library_data_refs",
           "layout": "gruntz.verify.layout",
-          "link-tier": "gruntz.verify.link_tier"}
+          "link-tier": "gruntz.verify.link_tier",
+          "eh-data": "gruntz.verify.eh_data"}
 
 #: runnable as `gruntz verify <name>` but in NO tier: read-only oracles, not
 #: gates. `vtable-scan` enumerates the image's vtables (verify.vtables is the
@@ -112,11 +113,12 @@ _QUERY_ONLY = ("layout", "library-data-refs", "unit-names", "vtable-scan")
 #: Audits that are deliberately explicit and not part of a normal build tier:
 #: `constants`, `enum-reuse`, `globals` and `names` parse the whole source
 #: tree; `bss-order` and `thunk-order` report on the names of .bss globals and
-#: of functions and fail only under their own --gate. `globals`, `names` and
+#: of functions, `eh-data` on exception tables, and fail only under their own
+#: --gate. `globals`, `names` and
 #: `constants --ledger` keep the cleanup review lists of config/reviews in step
 #: with source.
-_STANDALONE = ("bss-order", "constants", "enum-reuse", "globals", "names",
-               "thunk-order")
+_STANDALONE = ("bss-order", "constants", "eh-data", "enum-reuse", "globals",
+               "names", "thunk-order")
 
 #: tier label -> verb, where the two spellings differ. gruntz.verify.tiers
 #: labels the bans row `vtable-bans` (so do docs/tooling/tooling-map.md and every
