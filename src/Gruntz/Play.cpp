@@ -2035,10 +2035,10 @@ i32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
                 return 1;
             }
-            CGameLevel* level = m_mgr->m_world->GetLevel();
-            LevelCoordRect viewport = level->GetViewportRect();
+            LevelCoordRect viewport = m_mgr->m_world->GetLevel()->GetViewportRect();
             if (::PtInRect(&viewport, m_cursorX, m_cursorY)) {
-                CPoint point = level->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
+                CPoint point =
+                    m_mgr->m_world->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
                 m_mgr->GetTriggerMgr()->AddGruntPuddle(point.x, point.y, 0, 0, true, 25);
             }
         }
