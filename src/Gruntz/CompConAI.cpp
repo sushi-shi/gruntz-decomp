@@ -1853,8 +1853,6 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
 
     Coord first = *static_cast<Coord*>(coordList->GetHead());
 
-    Coord a;
-    Coord b;
     BrickzCell dest = m_mapMgr->CellAt(g->GetScreenTile().m_x, g->GetScreenTile().m_y);
     i32 ownFlags = m_mapMgr->CellAt(first.m_x, first.m_y).m_flags;
 
@@ -1867,7 +1865,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
             {
                 CRect box(
                     g->GetScreenTile().m_x - 1,
-                    g->GetScreenTileY() - 1,
+                    ScreenTile(g).m_y - 1,
                     g->GetScreenTile().m_x + 2,
                     g->GetScreenTile().m_y + 2
                 );
@@ -1877,7 +1875,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
             RECT scan = m_mapMgr->GetSearchBounds();
 
             if (g->MoveToTile(
-                    g->GetScreenTile().m_x - first.m_x,
+                    g->GetTileX() - first.m_x,
                     g->GetScreenTile().m_y - first.m_y,
                     0,
                     BATTLEZ_BLOCKED_TERRAIN | BRICKZ_CELL_OCCUPIED,
@@ -1908,12 +1906,12 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                                 if (!path.IsEmpty()) {
                                     g->RecycleCoords();
                                     g->AppendCoords(path);
-                                    Coord* nt = g->GetTailCoord();
+                                    Coord nt = *g->GetTailCoord();
                                     SET_TILE_CENTER_PIXEL_PAIR(
                                         g->m_destinationPx.m_x,
                                         g->m_destinationPx.m_y,
-                                        nt->m_x,
-                                        nt->m_y
+                                        nt.m_x,
+                                        nt.m_y
                                     )
                                     m_mapMgr->Clip(NULL);
                                     return true;
@@ -2004,10 +2002,17 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                             if (cf & BRICKZ_BLOCKED_MASK) {
                                 return true;
                             }
-                            DECLARE_TILE_CENTER_PIXEL_PAIR(hitX, hitY, col, row)
-                            if (g->IsPtInToolAA(hitX, hitY) != 0) {
-                                m_gruntMgr
-                                    ->UseTool(g->GetPlayerIndex(), g->GetUnitIndex(), hitX, hitY);
+                            if (g->IsPtInToolAA(
+                                    (col << TILE_SHIFT_PX) + TILE_HALF_PX,
+                                    (row << TILE_SHIFT_PX) + TILE_HALF_PX
+                                )
+                                != 0) {
+                                m_gruntMgr->UseTool(
+                                    g->GetPlayerIndex(),
+                                    g->GetUnitIndex(),
+                                    (col << TILE_SHIFT_PX) + TILE_HALF_PX,
+                                    (row << TILE_SHIFT_PX) + TILE_HALF_PX
+                                );
                             }
                             return true;
                         }

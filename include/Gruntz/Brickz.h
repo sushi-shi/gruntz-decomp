@@ -122,15 +122,12 @@ inline BrickzCell& CMapMgr::CellAtUnchecked(i32 x, i32 y) {
 }
 
 inline BrickzCell CMapMgr::CellAt(i32 x, i32 y) {
-    BrickzCell cell;
-    const BrickzCell* source;
     if (static_cast<u32>(x) < m_width && static_cast<u32>(y) < m_height) {
-        source = &m_rows[y][x];
-    } else {
-        memset(&cell, 1, sizeof(cell));
-        source = &cell;
+        return m_rows[y][x];
     }
-    return *source;
+    BrickzCell cell;
+    memset(&cell, 1, sizeof(cell));
+    return cell;
 }
 
 RVA(0x00077790, 0x4f0)
