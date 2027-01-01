@@ -66,6 +66,40 @@ inline CVirtPage::~CVirtPage() {
     Unload();
 }
 
+class CDDrawFrontSurface : public CRenderSurface {
+public:
+    CDDrawFrontSurface(CWap* owner, i32 id, i32 flags) : CRenderSurface(owner, id, flags) {
+        m_surface = NULL;
+    }
+
+    virtual ~CDDrawFrontSurface() OVERRIDE;
+
+    RVA(0x00159150, 0x24)
+    virtual b32 IsValid() OVERRIDE {
+        return m_surface != NULL && CRenderSurface::IsValid();
+    }
+    virtual void Unload() OVERRIDE;
+    RVA(0x00159180, 0x6)
+    virtual unsigned long GetType() OVERRIDE {
+        return CLASSID_FRONT_SURFACE;
+    }
+
+    virtual b32 Init(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
+    virtual b32 Resize(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
+
+    b32 RestoreIfLost();
+};
+
+RVA(0x001591b0, 0x19)
+inline CDDrawFrontSurface::~CDDrawFrontSurface() {
+    Unload();
+}
+
+RVA(0x001591d0, 0x8)
+inline void CDDrawFrontSurface::Unload() {
+    m_width = 0;
+}
+
 inline void CopyPage(CVirtPage* dst, CVirtPage* src) {
     dst->GetSurface()->BltFast(0, 0, src->GetSurface(), &src->m_srcRect, DDBLTFAST_WAIT);
 }

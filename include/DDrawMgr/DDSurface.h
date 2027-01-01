@@ -258,6 +258,19 @@ inline i32 CDDSurface::GetHeight() {
     return m_apiDesc.dwHeight;
 }
 
+inline CDDSurface::CDDSurface() {
+    m_ddSurface = NULL;
+    m_ddSurfaceBack = NULL;
+    m_pos = NULL;
+    m_dontOwn = 0;
+    m_bitDepth = BPP_UNSET;
+    m_restoreCallback = NULL;
+}
+
+inline CDDSurface::~CDDSurface() {
+    FreeSurfaces();
+}
+
 RVA(0x001413b0, 0xf)
 inline void CDDSurface::Unlock() {
     m_ddSurface->Unlock(NULL);
@@ -288,19 +301,6 @@ inline void CDDSurface::PutPixel(i32 x, i32 y, u8 color) {
         bits[offset] = color;
         Unlock();
     }
-}
-
-inline CDDSurface::CDDSurface() {
-    m_ddSurface = NULL;
-    m_ddSurfaceBack = NULL;
-    m_pos = NULL;
-    m_dontOwn = 0;
-    m_bitDepth = BPP_UNSET;
-    m_restoreCallback = NULL;
-}
-
-inline CDDSurface::~CDDSurface() {
-    FreeSurfaces();
 }
 
 extern u16 g_lut16[256];

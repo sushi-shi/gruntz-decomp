@@ -12,6 +12,7 @@
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawShadeBlit.h>
 #include <Wwd/PageMgr.h>
+#include <Wwd/VirtPage.h>
 #include <Wap/Wap.h>
 #include <DDrawMgr/DDrawWorker.h>
 #include <Wap/ImageSetMgr.h>
