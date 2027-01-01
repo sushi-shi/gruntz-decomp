@@ -102,6 +102,11 @@ public:
         return m_focusY;
     }
 
+    void SetFocus(i32 x, i32 y) {
+        m_focusX = x;
+        m_focusY = y;
+    }
+
     ColorTint GetColor() const {
         return m_color;
     }

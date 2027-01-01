@@ -104,6 +104,19 @@ RVA_DYNINIT(0x0003d230, 0x17, NW)
 RVA_DYNINIT(0x0003d260, 0x5, None)
 RVA_DYNINIT(0x0003d280, 0x1a, None)
 
+inline CDynamic* ObjectOrNull(CDynamic* object) {
+    if (object == NULL) {
+        return NULL;
+    }
+    return object;
+}
+
+inline void SetPlayerOf(CDynamic* object, i32 player) {
+    if (object != NULL) {
+        object->SetSmarts(player);
+    }
+}
+
 RVA(0x0003d2b0, 0xf1)
 i32 GruntStartingPoint(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntStartingPoint)
@@ -259,7 +272,6 @@ i32 CGruntCreationPoint::Idle() {
     return 0;
 }
 
-// @early-stop
 RVA(0x0003ecf0, 0x292)
 CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
@@ -274,19 +286,17 @@ CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         m_active = false;
         return;
     }
-    Coord focus = ScreenPos(m_object);
-    slot->m_focusX = focus.m_x;
-    slot->m_focusY = focus.m_y;
+    slot->SetFocus(ScreenPos(m_object).m_x, ScreenPos(m_object).m_y);
     CDynamic* e = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
         0,
-        m_object->m_screenX,
-        m_object->m_screenY,
+        ScreenPos(m_object).m_x,
+        ScreenPos(m_object).m_y,
         0,
         "Warlord",
         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
     );
     if (e != NULL) {
-        e->SetSmarts(m_object->m_smarts);
+        SetPlayerOf(e, m_object->m_smarts);
         e->GetLogicRecord()->Dispatch(e);
 
         m_warlordLogic = static_cast<CWarlord*>(e->GetLogicRecord()->UserLogic());
@@ -1043,7 +1053,6 @@ i32 CSecretTeleporterTrigger::Idle() {
     return 0;
 }
 
-// @early-stop
 RVA(0x00042d40, 0x750)
 CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     CENTER_OBJECT_ON_TILE(m_object);
@@ -1051,8 +1060,9 @@ CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_object->SetSortKey(SORTKEY_WARLORD);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
-    WarlordOwner owner = static_cast<WarlordOwner>(m_object->GetSmarts());
-    i32 cfg = IDX(g_gameReg->GetPlayer(IDX(owner)).GetColor());
+    i32 owner = m_object->GetSmarts();
+    i32 warlord = owner + 1;
+    i32 cfg = IDX(g_gameReg->GetPlayer(owner).GetColor());
     if (cfg < 0 || cfg >= TINT_COUNT) {
         cfg = 0;
     }
@@ -1062,20 +1072,20 @@ CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     }
     m_object->SetDrawFill(SHADE_PAL_16, sel);
 
-    switch (owner) {
-        case WARLORDZ_KING:
+    switch (warlord) {
+        case IDX(WARLORDZ_KING) + 1:
             m_warlordName = "WARLORDZ_KING";
             m_deathVoice = VOICE_DEATHZKING;
             break;
-        case WARLORDZ_NAPOLEAN:
+        case IDX(WARLORDZ_NAPOLEAN) + 1:
             m_warlordName = "WARLORDZ_NAPOLEAN";
             m_deathVoice = VOICE_DEATHNAPOLEAN;
             break;
-        case WARLORDZ_PATTON:
+        case IDX(WARLORDZ_PATTON) + 1:
             m_warlordName = "WARLORDZ_PATTON";
             m_deathVoice = VOICE_DEATHZPATTON;
             break;
-        case WARLORDZ_VIKING:
+        case IDX(WARLORDZ_VIKING) + 1:
             m_warlordName = "WARLORDZ_VIKING";
             m_deathVoice = VOICE_DEATHZVIKING;
             break;
@@ -1537,7 +1547,6 @@ b32 CWarlord::SetBattleCry() {
     return true;
 }
 
-// @early-stop
 RVA(0x00045d30, 0x220)
 CFortressFlag::CFortressFlag(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_object->SetSortKey(
@@ -1563,7 +1572,7 @@ CFortressFlag::CFortressFlag(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SwitchAnimationByName("GAME_CYCLE100", 0);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
-    i32 idx = IDX(g_gameReg->m_players[m_object->m_smarts].m_color);
+    i32 idx = IDX(g_gameReg->m_players[ObjectOrNull(m_object)->m_smarts].m_color);
     CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(idx, 0);
     m_object->SetDrawFill(SHADE_PAL_16, sel);
 }
