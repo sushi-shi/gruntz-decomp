@@ -1594,7 +1594,6 @@ void CGruntzStatusBar::UnPause() {
     m_gameplayControlsDisabled = false;
 }
 
-// @early-stop
 RVA(0x00102250, 0x1de4)
 b32 CGruntzStatusBar::AddSelectedTabItems() {
     CWap* world = m_world;
@@ -1701,7 +1700,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
             }
             m_gruntWellGoo = wellGoo;
             AddTabItem(TAB_GRUNTZ, wellGoo);
-            return true;
+            break;
         }
 
         case TAB_RESOURCE: {
@@ -1760,6 +1759,8 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
             );
             AddTabItem(TAB_RESOURCE, imageItem);
             m_resourceWindowBackground = imageItem;
+            // This trace is inferred from the inline budget; its words and arguments are ours.
+            TRACE("resource belts %d %d\n", imageItem->GetCommandId(), imageItem->GetTab());
 
             NEW_STATUS_BAR_ITEM(
                 imageSetItem,
@@ -1969,7 +1970,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 return false;
             }
             AddTabItem(TAB_RESOURCE, shredderAnimation);
-            return true;
+            break;
         }
 
         case TAB_MULTIPLAYER: {
@@ -2082,7 +2083,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 }
                 AddTabItem(TAB_MULTIPLAYER, gruntBar);
             }
-            return true;
+            break;
         }
 
         case TAB_STATZ: {
@@ -2160,7 +2161,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 }
                 AddTabItem(TAB_STATZ, gruntBar);
             }
-            return true;
+            break;
         }
 
         case TAB_GAME: {
@@ -2247,7 +2248,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 AddTabItem(TAB_GAME, imageItem);
             }
             AddGameTabItems();
-            return true;
+            break;
         }
     }
     return true;
