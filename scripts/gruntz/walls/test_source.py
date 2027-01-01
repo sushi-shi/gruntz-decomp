@@ -1,5 +1,5 @@
 """Small COFF controls for candidate source annotations, without a compiler."""
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import struct
 import tempfile
 import unittest
@@ -56,6 +56,27 @@ class CandidateLines(unittest.TestCase):
         self.assertEqual(labels[5], ["include/draw.h:3  return g();"])
         path = "Z:" + (self.root / FILE).as_posix().replace("/", "\\")
         self.assertEqual(source._owner(path, FILE), FILE)
+
+    def test_the_files_of_a_trial_are_read_where_they_lie(self):
+        work = self.root / "build/try/u.1"
+        for path, text in ((FILE, "// trial\nint f() {\n    return h();\n}\n"),
+                           ("include/new.h", "// new\nint n() {\n    return 1;\n}\n")):
+            (work / path).parent.mkdir(parents=True)
+            (work / path).write_text(text)
+        (self.root / "include/new.h").write_text("")
+        labels = source.verified_lines(debug_object(), compared(), NAME, FILE, work)
+        self.assertEqual(labels[5], ["src/demo.cpp:3  return h();"])
+        for path in (FILE, "include/new.h"):
+            drive = "Z:" + (work / path).as_posix().replace("/", "\\")
+            self.assertEqual(source._owner(drive, FILE, work), path)
+        with self.assertRaises(ValueError):    # without the trial it is unknown
+            source._owner(r"INCLUDE\New.h", FILE)
+
+    def test_the_checkout_can_have_a_drive_of_its_own(self):
+        with patch.object(source, "_drive_path", lambda _folder: PureWindowsPath("G:\\")):
+            self.assertEqual(source._owner(r"G:\src\demo.cpp", FILE), FILE)
+            with self.assertRaisesRegex(ValueError, "not below"):
+                source._owner(r"Z:\src\demo.cpp", FILE)
 
     def test_refuse_unrelated_sources_and_invalid_lines(self):
         for other in ("other.cpp", "../demo.cpp", r"C:\src\demo.cpp", r"Z:\src\demo.cpp"):

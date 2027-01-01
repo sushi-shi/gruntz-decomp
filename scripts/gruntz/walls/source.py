@@ -2,7 +2,8 @@
 
 As in HoMM3's sema diff, compile a separate debug object. Only attach its
 lines after checking the actual normalized code and ordered relocations.
-Nothing from this compilation enters the matching build.
+Nothing from this compilation enters the matching build. A trial
+(gruntz.graph.trial) is labelled from its own files the same way.
 """
 
 from __future__ import annotations
@@ -85,27 +86,53 @@ def line_records(obj: CoffObject, name: str) -> tuple[str, int, list[tuple[int, 
     return filename, first, rows
 
 
-def _owner(filename: str, source: str) -> str:
-    """A retained header body may have a different .file than its caller."""
-    path = PureWindowsPath(filename)
+def _drive_path(folder: Path) -> PureWindowsPath:
+    """The folder as cl was given it: below the drive of the checkout, or Z:."""
+    from gruntz.tool import ToolError
+    from gruntz.tool.wine import winepath
+    try:
+        return PureWindowsPath(winepath(folder))
+    except ToolError:                      # no wine prefix here
+        return PureWindowsPath("Z:" + folder.as_posix())
+
+
+def _owner(filename: str, source: str, work: Path | None = None) -> str:
+    """A retained header body may have a different .file than its caller. The
+    files of a trial lie below `work` as they do in the tree."""
+    path, allowed = PureWindowsPath(filename), [source]
     if path.is_absolute():
-        path = path.relative_to(PureWindowsPath("Z:" + REPO.as_posix()))
-    allowed = [source] if path == PureWindowsPath(source) else Scanner().headers(source)
+        roots = [_drive_path(folder) for folder in (work, REPO) if folder]
+        root = next((r for r in roots if path.is_relative_to(r)), None)
+        if root is None:
+            raise ValueError(f"/Z7 file {filename!r} is not below the checkout")
+        path = path.relative_to(root)
+    if path != PureWindowsPath(source):
+        scanner = Scanner()
+        allowed = scanner.headers(source)
+        if work is not None:               # its files can include others
+            placed = [str(p.relative_to(work)) for p in (work / "include").rglob("*.h")]
+            allowed = {*allowed, *placed, *(
+                header for rel in (source, *placed)
+                for header in scanner.headers(str((work / rel).relative_to(REPO))))}
     matches = [dep for dep in allowed if PureWindowsPath(dep) == path]
     if len(matches) != 1 or not (REPO / matches[0]).resolve().is_relative_to(REPO):
         raise ValueError(f"/Z7 file {filename!r} is not a unique dependency of {source}")
     return matches[0]
 
 
-def verified_lines(debug: bytes, base: bytes, name: str, source: str) -> dict[int, list[str]]:
-    """Use the project's existing identities for volatile labels on both sides."""
+def verified_lines(debug: bytes, base: bytes, name: str, source: str,
+                   work: Path | None = None) -> dict[int, list[str]]:
+    """Use the project's existing identities for volatile labels on both sides.
+    `work` holds the files of a trial."""
     filename, begin, records = line_records(CoffObject(debug), name)
     normalized = CoffObject(canonicalize_coff(debug).data)
     if _signature(normalized, name) != _signature(CoffObject(base), name):
         raise ValueError("the /Z7 code or relocations differ from the compared object"
                          " (refresh the pair with gruntz match)")
-    owner = _owner(filename, source)
-    text = (REPO / owner).read_text(errors="replace").splitlines()
+    owner = _owner(filename, source, work)
+    place = next(folder / owner for folder in (work, REPO)
+                 if folder and (folder / owner).is_file())
+    text = place.read_text(errors="replace").splitlines()
     labels: dict[int, list[str]] = {}
     if not 1 <= begin <= len(text):
         raise ValueError(f"/Z7 opening line {begin} outside {owner}")
@@ -120,11 +147,18 @@ def verified_lines(debug: bytes, base: bytes, name: str, source: str) -> dict[in
     return labels
 
 
-def load(unit: str, name: str, base: Path) -> dict[int, list[str]]:
+def load(unit: str, name: str, base: Path, made=None) -> dict[int, list[str]]:
+    """The lines of a function in the unit's source, or in the trial `made`."""
     spec = manifest.by_unit()[unit]
     flags = manifest.flag_profiles()[spec["flags"]]
     with tempfile.TemporaryDirectory(dir=BUILD, prefix="source-lines-") as directory:
         obj = Path(directory) / (unit + ".obj")
+        if made is not None:
+            from gruntz.graph.trial_names import renamed
+            from gruntz.walls.inline_trace import trial_flags
+            cl.compile(made.source, obj, [*trial_flags(made), "/Z7"])
+            return verified_lines(renamed(obj.read_bytes(), made.names), base.read_bytes(),
+                                  name, spec["source"], made.work)
         # cl takes the project's image without debug records (C4650) and
         # writes the same code from it.
         from gruntz.graph import pch

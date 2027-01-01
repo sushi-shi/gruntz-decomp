@@ -28,6 +28,8 @@ EXACT = 100.0
 #: Below this the line of a function also says how many of its instructions
 #: stand beside retail's: objdiff gives every version of a hard function 0.00.
 HARD = 50.0
+#: So many notes of a trial are printed; a renamed class can have a hundred.
+NOTES = 12
 
 Key = tuple[str, str]                      # (unit, decorated name)
 
@@ -170,13 +172,15 @@ def hard(scores: dict[str, float]) -> list[str]:
 
 def trial_lines(unit: str, trials: list[tuple[str, str, dict[str, float]]],
                 tree: dict[str, float], bank: dict, rvas: dict[Key, int], *,
-                every: bool = False, tallies: dict[str, dict] = {}) -> list[str]:
+                every: bool = False, tallies: dict[str, dict] = {},
+                notes: dict[str, list[str]] = {}) -> list[str]:
     """Alternative sources, each (column head, file, scores), against the
     tree's last scores: every function that
     is below 100 in some column or differs between two (all with `every`).
-    The names are those of the build's labels: a function the trial renames or
-    no longer emits scores 0. `tallies` holds {column head: {function: its
-    aligned instructions}} of the hard ones."""
+    The names are those of the build's labels, for a function the trial renames
+    too; one it no longer emits scores 0. `tallies` holds {column head:
+    {function: its aligned instructions}} of the hard ones, `notes` lines to
+    print below a column's own."""
     lines = [f"{unit}: {len(tree)} function(s) in the tree, "
              f"{sum(pct >= EXACT for pct in tree.values())} exact"]
     columns = [scores for _head, _path, scores in trials]
@@ -185,6 +189,10 @@ def trial_lines(unit: str, trials: list[tuple[str, str, dict[str, float]]],
         deltas = [scores.get(name, 0.0) - pct for name, pct in tree.items()]
         lines.append(f"  {head}: {path}: {sum(pct >= EXACT for pct in scores.values())} exact, "
                      f"{sum(d > EPS for d in deltas)} up, {sum(d < -EPS for d in deltas)} down")
+        said = notes.get(head, [])
+        lines += [f"    {line}" for line in said[:NOTES]]
+        if len(said) > NOTES:
+            lines.append(f"    ... and {len(said) - NOTES} more")
     shown = []
     for name in sorted({*tree, *(name for scores in columns for name in scores)}):
         values = [scores.get(name) for scores in columns] + [tree.get(name)]

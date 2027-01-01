@@ -14,10 +14,13 @@ the project's precompiled header gets an image of its own.
 
 The steps of `gruntz match` on a private copy of one unit's pairing: trials run
 side by side and never touch the tree, build/objdiff or the ninja state. The
-retail objects are the ones the last build delinked, so a function is scored
-under the name the build's labels give it. `gruntz match --try`,
-`gruntz walls inline-trace --try`, `inline-solve --try` and `gruntz
-names-in-front` compile through here.
+retail objects are the ones the last build delinked. A function is paired with
+retail's by its RVA label in the trial first and by its name second
+(gruntz.graph.trial_names), so a trial may change a signature.
+
+Every verb with a `--try` compiles through here: it takes the option from
+`option`, and shows each trial with `show`, or collects them with `each`.
+`gruntz names-in-front` scores its counts here too.
 """
 
 from __future__ import annotations
@@ -73,8 +76,24 @@ class Built(NamedTuple):
     given: str                 # the trial as it was written
     source: Path               # the file that cl was given
     flags: list                # of the unit, without the told count and the pch
-    object: Path               # as cl wrote it, until `normalize`
+    object: Path               # as cl wrote it
     pch: tuple | None = None   # (header, image) it was compiled from
+    beside: tuple = ()         # folders of the source's quoted includes
+    names: dict = {}           # {name here: name of the build} of the functions
+                               # that only their label pairs with retail's
+
+    @property
+    def pair(self) -> Path:
+        """The normalized pair, laid out as build/objdiff/compare-new is, once
+        `normalize` made it."""
+        return self.work / "pair"
+
+    def relabelled(self, only: str | None = None) -> list[str]:
+        """What to say about the functions that were paired by their label, or
+        about one of them."""
+        return [f"paired by its RVA label: {theirs} is {ours} in the trial"
+                for ours, theirs in sorted(self.names.items(), key=lambda row: row[1])
+                if only in (None, theirs)]
 
 
 @contextmanager
@@ -133,14 +152,15 @@ def built(unit: str, work: Path, *, source: Path | None = None,
     if files and source is None:
         source = own
     shutil.rmtree(work, ignore_errors=True)
+    beside = ()
     try:
         if source is not None:
             from gruntz.tool.wine import winepath
             compiled = work / spec["source"]
             compiled.parent.mkdir(parents=True)
             shutil.copyfile(source, compiled)
-            flags += [f"/I{winepath(folder.resolve())}"
-                      for folder in dict.fromkeys((source.parent, own.parent))]
+            beside = tuple(dict.fromkeys((source.parent.resolve(), own.parent)))
+            flags += [f"/I{winepath(folder)}" for folder in beside]
         for place, path in files.items():
             (work / place).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, work / place)
@@ -148,27 +168,32 @@ def built(unit: str, work: Path, *, source: Path | None = None,
         with _searched_first(work / "include" if files else None):
             image = _image(unit, work, files, profile, names_in_front)
             compile_unit(compiled, out, flags, names_in_front=names_in_front, pch=image)
-            yield Built(unit, work, given, compiled, flags, out, image)
+            yield Built(unit, work, given, compiled, flags, out, image, beside)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
 
 def normalize(made: Built) -> None:
-    """Pair the trial's object with retail's, both normalized in `work`."""
+    """Pair the trial's object with retail's, both normalized in `made.pair`."""
     from gruntz.compare import normalize as pairing
-    pairing.normalize(made.work / "base", REPO / graph.TARGET_DIR, made.work,
+    from gruntz.graph import trial_names
+    named = made.work / "named" / f"{made.unit}.obj"
+    named.parent.mkdir(exist_ok=True)
+    named.write_bytes(trial_names.renamed(made.object.read_bytes(), made.names))
+    pairing.normalize(named.parent, REPO / graph.TARGET_DIR, made.pair,
                       [made.unit], quiet=True)
 
 
 def score(made: Built) -> dict[str, float]:
-    """{function: percent} of a trial that is not normalized yet."""
+    """{function: percent} of a trial that is not normalized yet, under the
+    names of the build."""
     from gruntz.compare import project
     from gruntz.tool import objdiff
     from gruntz.verify import scores as report
     normalize(made)
-    project.project([made.unit], REPO / graph.TARGET_DIR, made.work)
+    project.project([made.unit], REPO / graph.TARGET_DIR, made.pair)
     found = report.functions(report.load(
-        objdiff.report(made.work, made.work / "report.json")))
+        objdiff.report(made.pair, made.pair / "report.json")))
     return {name: pct for (owner, name), pct in found.items() if owner == made.unit}
 
 
@@ -196,8 +221,9 @@ def part_of(unit: str, one: Variant) -> tuple[Path | None, dict]:
 @contextmanager
 def tried(unit: str, one: Variant):
     """The unit built with the trial's files, told the count the build tells
-    it."""
+    it, its functions joined to retail's."""
     from gruntz import names_in_front
+    from gruntz.graph import trial_names
     from gruntz.tool import ToolError
     source, headers = part_of(unit, one)
     if source is None and not headers:
@@ -205,6 +231,11 @@ def tried(unit: str, one: Variant):
     try:
         with built(unit, SCRATCH / f"{unit}.{os.getpid()}", source=source, files=headers,
                    names_in_front=names_in_front.told(unit), given=one.given) as made:
+            try:
+                made = made._replace(names=trial_names.names(made, one.files))
+            except trial_names.Unreadable as error:
+                print(f"{one.given}: {error}, so its functions are paired by name alone",
+                      file=sys.stderr)
             yield made
     finally:
         try:
@@ -213,7 +244,7 @@ def tried(unit: str, one: Variant):
             pass
 
 
-def argument(text: str) -> Variant:
+def _argument(text: str) -> Variant:
     """`variant` for argparse."""
     import argparse
     try:
@@ -227,6 +258,13 @@ HELP = ("compile FILE in place of the unit's source, or PLACE=FILE (such as "
         "include/Gruntz/Foo.h=/tmp/Foo.h) in place of a file of the tree; a comma "
         "joins several files into one trial. Neither the tree nor the build "
         "changes. Repeat it to compare trials")
+
+
+def option(parser, what: str) -> None:
+    """Give a verb its `--try`, as `args.tries`; `what` it does with a trial."""
+    parser.add_argument("--try", dest="tries", metavar="[PLACE=]FILE[,...]",
+                        type=_argument, action="append", default=[],
+                        help=f"{what}: {HELP}")
 
 
 def missing(trials: list[Variant], verb: str) -> bool:
@@ -252,3 +290,23 @@ def each(unit: str, trials: list[Variant], verb: str, use) -> tuple[list, int]:
             failed += 1
             print(f"[{verb}] {one.given}: {error}", file=sys.stderr)
     return found, failed
+
+
+def show(unit: str, trials: list[Variant], verb: str, use, *, heading: bool = True,
+         only: str | None = None) -> int:
+    """Let `use(built)` print each trial, under a heading of its own unless the
+    output is data. `only` is the function that the verb is about. The exit
+    code: 2 for a file that is not there, 1 when a trial has no answer."""
+    from gruntz.tool import ToolError
+    if missing(trials, verb):
+        return 2
+
+    def shown(made):
+        if heading:
+            print("\n".join([f"== {made.given}", *(f"  {x}" for x in made.relabelled(only))]),
+                  flush=True)
+        try:
+            use(made)
+        except (OSError, ValueError, SystemExit) as error:
+            raise ToolError(str(error)) from None
+    return 1 if each(unit, trials, verb, shown)[1] else 0

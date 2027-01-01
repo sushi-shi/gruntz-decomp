@@ -41,6 +41,10 @@ Per class, once the class is known:
   `gruntz walls aggregate-copies`, `gruntz walls global-refs`,
   `gruntz walls patterns` (`docs/tooling/pattern-sweeps.md`).
 
+`diagnose`, `diff`, `semdiff`, `register-trace`, `stack-trace`, `inline-trace`
+and `inline-solve` take `--try FILE`: the same answer for another source or
+header, with the tree left as it is.
+
 `gruntz walls` and `gruntz sema` exit 1 to answer "differs"; that is a
 result, not a failed command.
 

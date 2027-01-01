@@ -341,23 +341,38 @@ def load(unit: str, *, refresh: bool = False) -> dict:
     return trace_unit(unit)
 
 
-def trace_trial(made) -> dict:
-    """The trace of a source `gruntz.graph.trial` has just built. The traced
-    compile has to reproduce the trial's own object."""
+def trial_flags(made) -> list[str]:
+    """Everything that a source `gruntz.graph.trial` has just built was compiled
+    with: the told count and the precompiled header too."""
     from gruntz import names_in_front
     from gruntz.graph import pch
-    from gruntz.tool import ToolError
-
-    unit = made.unit
-    image = [] if made.pch is None else pch.ensure(unit) if made.pch[0] == pch.AUTO \
+    image = [] if made.pch is None else pch.ensure(made.unit) if made.pch[0] == pch.AUTO \
         else pch.use_flags(*made.pch)
-    flags = [*made.flags, *names_in_front.cl_flags(unit), *image]
-    out = made.work / "trace" / f"{unit}.obj"
-    out.parent.mkdir()
-    text = compile_traced(made.source, flags, out)
+    return [*made.flags, *names_in_front.cl_flags(made.unit), *image]
+
+
+def compile_trial(made, **kinds) -> str:
+    """The trace text of a trial; `kinds` are those of `compile_traced`. The
+    traced compile has to reproduce the trial's own object."""
+    from gruntz.tool import ToolError
+    out = made.work / "trace" / f"{made.unit}.obj"
+    out.parent.mkdir(exist_ok=True)
+    text = compile_traced(made.source, trial_flags(made), out, **kinds)
     if _comparable(out.read_bytes()) != _comparable(made.object.read_bytes()):
         raise ToolError("the traced object differs from the untraced one")
-    return dict(parse(text), unit=unit)
+    return text
+
+
+def trace_trial(made) -> dict:
+    """The inline decisions of a trial, under the names of the build."""
+    from gruntz.graph.trial_names import translator
+    named = translator(made.names)
+    report = dict(parse(compile_trial(made)), unit=made.unit)
+    for root in report["roots"]:
+        root["symbol"] = named(root["symbol"])
+        for site in root["sites"]:
+            site.update(symbol=named(site["symbol"]), owner=named(site["owner"]))
+    return report
 
 
 def verdict(site: dict) -> str:
@@ -413,8 +428,9 @@ def try_sources(unit: str, files: list, needle: str | None) -> int:
         except SystemExit as error:
             print(f"{error}\nevery root is listed: there is no trace of the tree "
                   "to compare with", file=sys.stderr)
-    found, failed = trial.each(unit, files, "inline-trace", trace_trial)
-    for _number, path, report in found:
+    found, failed = trial.each(unit, files, "inline-trace",
+                               lambda made: (trace_trial(made), made.relabelled()))
+    for _number, path, (report, relabelled) in found:
         if tree is None:
             print(f"== {path}")
         else:
@@ -422,6 +438,7 @@ def try_sources(unit: str, files: list, needle: str | None) -> int:
             print(f"== {path}: {len(roots)} root(s) decide otherwise than the "
                   f"tree's, {costs} more differ in a cost only")
             report = dict(report, roots=roots)
+        print("".join(f"  {line}\n" for line in relabelled), end="")
         _print(report, needle)
     return 1 if failed else 0
 
@@ -437,10 +454,8 @@ def main(argv=None) -> int:
                     help="the list of functions by the place of their bodies, "
                          "which decides their order in the object")
     from gruntz.graph import trial
-    ap.add_argument("--try", dest="tries", metavar="[PLACE=]FILE[,...]",
-                    type=trial.argument, action="append", default=[],
-                    help="trace a trial: " + trial.HELP + ". Without --root, print "
-                         "the roots that decide otherwise than the tree's")
+    trial.option(ap, "trace a trial (without --root, the roots that decide "
+                     "otherwise than the tree's)")
     args = ap.parse_args(argv)
     if args.order:
         if args.tries or args.json:

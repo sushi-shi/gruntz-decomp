@@ -3,8 +3,8 @@
 import unittest
 
 from gruntz.walls.semdiff import Line
-from gruntz.walls.wholediff import (align, counts, instructions, listing, summary,
-                                    tally)
+from gruntz.walls.wholediff import (against, against_lines, align, counts, instructions,
+                                    listing, summary, tally)
 
 ME = "?Fn@C@@QAEHXZ"
 
@@ -80,6 +80,40 @@ class Branches(unittest.TestCase):
         ours = side("test eax,eax", "je 0xc", "inc ecx", "ret")
         self.assertEqual(marks(ours, side("test eax,eax", "je 0x8", "inc ecx", "ret")), " B  ")
         self.assertEqual(marks(ours, side("test eax,eax", "jne 0xc", "inc ecx", "ret")), " B  ")
+
+
+class AgainstTheTree(unittest.TestCase):
+    RETAIL = ("push ebx", "mov eax,DWORD PTR [esi+0x10]", "add ecx,0x8", "mov edx,edi", "ret")
+
+    def held(self, tree, trial):
+        retail = side(*self.RETAIL)
+        return against(align(side(*tree), retail), align(side(*trial), retail))
+
+    def test_fixed_added_and_still_different_rows(self):
+        tree = ("push ebx", "mov ecx,DWORD PTR [esi+0x10]", "add ecx,0x4", "mov edx,edi", "ret")
+        trial = ("push ebx", "mov eax,DWORD PTR [esi+0x10]", "add ecx,0x6", "mov edx,ebx", "ret")
+        found = self.held(tree, trial)
+        self.assertEqual([row.retail.addr for row in found.fixed], [4])
+        self.assertEqual([row.retail.addr for row in found.added], [12])
+        self.assertEqual(found.both, 1)
+        lines = against_lines(found)
+        self.assertIn("fixes 1, adds 1, 1 differ in both", lines[0])
+        self.assertEqual([line[0] for line in lines[1:]], [" ", "R", " ", "R"])
+        self.assertEqual(len(against_lines(found, rows=False)), 1)
+
+    def test_an_instruction_only_we_have_is_known_by_its_text(self):
+        tree = (*self.RETAIL[:2], "cdq", *self.RETAIL[2:])
+        trial = (*self.RETAIL[:3], "cdq", "nop", *self.RETAIL[3:])
+        found = self.held(tree, trial)
+        self.assertEqual((found.fixed, found.both), ([], 1))
+        self.assertEqual([row.ours.text for row in found.added], ["nop"])
+        found = self.held(tree, self.RETAIL)
+        self.assertEqual([row.ours.text for row in found.fixed], ["cdq"])
+
+    def test_a_moved_instruction_is_one_row(self):
+        trial = ("push ebx", "add ecx,0x8", "mov eax,DWORD PTR [esi+0x10]", "mov edx,edi", "ret")
+        found = self.held(self.RETAIL, trial)
+        self.assertEqual([row.mark for row in found.added], ["O"])
 
 
 class Listing(unittest.TestCase):

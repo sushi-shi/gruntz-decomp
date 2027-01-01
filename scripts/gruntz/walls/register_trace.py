@@ -1,7 +1,10 @@
 """Inspect cl 5.0 local register requests in a verified build of one unit.
 
     gruntz walls register-trace <unit> [--root TEXT] [--colors] [--blocks] [--json]
+    gruntz walls register-trace <unit> --try FILE [--root TEXT] ...
 
+`--try` traces another source of the unit, or another header, without touching
+the tree (gruntz.graph.trial).
 The order is C2 selector order, before final scheduling. A named local can
 use a globally assigned register where a direct operand makes a request here.
 Compare the first changed request with the corresponding load in both objects.
@@ -154,6 +157,15 @@ def trace_unit(unit: str, *, colors: bool = False) -> list[dict]:
         return parse(log, colors=colors)
 
 
+def trace_trial(made, *, colors: bool = False) -> list[dict]:
+    """The register decisions of a trial, under the names of the build."""
+    from gruntz.graph.trial_names import translator
+    named = translator(made.names)
+    roots = parse(inline_trace.compile_trial(made, registers=True, colors=colors),
+                  colors=colors)
+    return [dict(root, symbol=named(root["symbol"])) for root in roots]
+
+
 def _operand(r: dict) -> str:
     if r["opcode"] != 1:
         return f"op {r['opcode']}"
@@ -162,6 +174,16 @@ def _operand(r: dict) -> str:
     if r["kind"] == 0x121:
         return "symbol"
     return f"source {r['kind']:#x}"
+
+
+def _print(roots: list[dict], blocks: bool) -> None:
+    for root in roots:
+        print(f"{root['symbol']}  {len(root['requests'])} local requests")
+        if "colors" in root:
+            _print_colors(root["colors"], blocks)
+        for i, r in enumerate(root["requests"], 1):
+            print(f"  #{i:<4} group {r['group']:<5} {_operand(r):<18} "
+                  f"cursor {r['before']} -> {r['after']}   chose {r['chosen']}")
 
 
 def main(argv=None) -> int:
@@ -174,26 +196,29 @@ def main(argv=None) -> int:
     ap.add_argument("--blocks", action="store_true",
                     help="also show each block's contribution to priority (implies --colors)")
     ap.add_argument("--json", action="store_true")
+    from gruntz.graph import trial
+    trial.option(ap, "trace a trial")
     args = ap.parse_args(argv)
+    colors = args.colors or args.blocks
+
+    def wanted(roots: list[dict]) -> list[dict]:
+        roots = [r for r in roots if not args.root or args.root in r["symbol"]]
+        if not roots:
+            raise ValueError(f"no allocation pass for {args.root!r} in {args.unit}")
+        return roots
+    if args.tries:
+        if args.json:
+            ap.error("--try prints text")
+        return trial.show(args.unit, args.tries, "register-trace", lambda made: _print(
+            wanted(trace_trial(made, colors=colors)), args.blocks))
     try:
-        roots = trace_unit(args.unit, colors=args.colors or args.blocks)
+        roots = wanted(trace_unit(args.unit, colors=colors))
     except ValueError as exc:
         print(f"[register-trace] {exc}", file=sys.stderr)
-        return 2
-    if args.root:
-        roots = [r for r in roots if args.root in r["symbol"]]
-    if not roots:
-        print(f"no allocation pass for {args.root!r} in {args.unit}", file=sys.stderr)
         return 2
     if args.json:
         print(json.dumps(dict(unit=args.unit, roots=roots), indent=1))
         return 0
     print(f"{args.unit}  verified against the build object")
-    for root in roots:
-        print(f"{root['symbol']}  {len(root['requests'])} local requests")
-        if "colors" in root:
-            _print_colors(root["colors"], args.blocks)
-        for i, r in enumerate(root["requests"], 1):
-            print(f"  #{i:<4} group {r['group']:<5} {_operand(r):<18} "
-                  f"cursor {r['before']} -> {r['after']}   chose {r['chosen']}")
+    _print(roots, args.blocks)
     return 0

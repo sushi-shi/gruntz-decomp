@@ -819,7 +819,7 @@ def _rewrite_jump_table_relocations(
     return bytes(data), tuple(rewrites)
 
 
-def _rewrite_names(coff: CoffObject, renames: dict[int, str]) -> bytes:
+def rewrite_names(coff: CoffObject, renames: dict[int, str]) -> bytes:
     data = bytearray(coff.data[:coff.string_offset])
     strings = bytearray(struct.pack("<I", 4))
     offsets: dict[bytes, int] = {}
@@ -1715,7 +1715,7 @@ def canonicalize_coff(payload: bytes) -> CanonicalizedObject:
         except UnicodeDecodeError:
             renames[symbol.index] = raw.decode("latin-1").encode("utf-8").decode("latin-1")
 
-    normalized = _rewrite_names(coff, renames)
+    normalized = rewrite_names(coff, renames)
     normalized, jump_table_rewrites = _rewrite_jump_table_relocations(
         coff, normalized)
     if dup_retargets:

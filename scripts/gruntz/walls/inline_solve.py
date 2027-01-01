@@ -753,22 +753,14 @@ def solve(token: str, args) -> int:
 def try_sources(located, args) -> int:
     """Solve the function as alternative sources of its unit have it."""
     from gruntz.graph import trial
-    from gruntz.tool import ToolError
     from gruntz.walls import inline_trace
-    if trial.missing(args.tries, "inline-solve"):
-        return 2
 
     def use(made):
         report = inline_trace.trace_trial(made)
         trial.normalize(made)
-        if not args.json:
-            print(f"== {made.given}")
-        try:
-            solve_traced(located, report, args, pair=made.work)
-        except SystemExit as error:
-            raise ToolError(str(error)) from None
-    _found, failed = trial.each(located.unit, args.tries, "inline-solve", use)
-    return 1 if failed else 0
+        solve_traced(located, report, args, pair=made.pair)
+    return trial.show(located.unit, args.tries, "inline-solve", use,
+                      heading=not args.json, only=located.name)
 
 
 def solve_traced(located, report: dict, args, pair=None) -> int:
@@ -871,9 +863,7 @@ def main(argv=None) -> int:
     ap.add_argument("--cost", action="append", default=[], metavar="TEXT:CB")
     ap.add_argument("--json", action="store_true")
     from gruntz.graph import trial
-    ap.add_argument("--try", dest="tries", metavar="[PLACE=]FILE[,...]",
-                    type=trial.argument, action="append", default=[],
-                    help="solve the function as a trial has it: " + trial.HELP)
+    trial.option(ap, "solve the function as a trial has it")
     args = ap.parse_args(argv)
     if args.tries and (args.check or args.check_all or args.refresh):
         ap.error("--try goes with a function, and is never cached")

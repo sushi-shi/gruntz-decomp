@@ -28,7 +28,9 @@ code is 1. `inline-trace --try` compares each file with the tree's trace and
 prints only the roots whose sites or decisions differ; with `--root TEXT` it
 prints those roots whatever they decide. A trial's trace is checked against
 the trial's own untraced object and is not cached. `inline-solve --try` takes
-retail's calls from the last build.
+retail's calls from the last build. Both print the names of the build, also for
+a function whose signature the trial changes; its `RVA()` label says which one
+it is, and the output says so.
 
 ## The traced back end
 

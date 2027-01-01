@@ -69,6 +69,10 @@
                                   the comment above the RVA() pin AND the
                                   review ledger row - screened before any A/B
 
+diagnose, diff, semdiff, register-trace, stack-trace, inline-trace and
+inline-solve take `--try [PLACE=]FILE`: the same answer for another source of
+the unit, or another header, with the tree and the build left as they are.
+
 The worklist is derived from the compare report every time. The review
 ledger records reviewer progress and invalidates each row when its source
 hash changes; it is not evidence that a reconstruction is correct.

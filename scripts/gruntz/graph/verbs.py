@@ -429,7 +429,7 @@ def try_sources(units: list[str], trials: list, *, every: bool) -> int:
     def use(made):
         scored = trial.score(made)
         return scored, wholediff.tallies(made.unit, wanted.union(
-            match_report.hard(scored)), made.work)
+            match_report.hard(scored)), made.pair), made.relabelled()
 
     started = time.monotonic()
     if trial.missing(trials, "match"):
@@ -448,12 +448,13 @@ def try_sources(units: list[str], trials: list, *, every: bool) -> int:
         if not found:
             continue
         heads = [f"try{number}" if len(trials) > 1 else "try" for number, *_rest in found]
-        tallies = {head: counted for head, (_n, _given, (_s, counted)) in zip(heads, found)}
+        tallies = {head: counted for head, (_n, _given, (_s, counted, _l)) in zip(heads, found)}
         # the tree's own count beside every one a trial has
         tallies["tree"] = wholediff.tallies(unit, set().union(wanted, *tallies.values()))
         print("\n".join(match_report.trial_lines(
-            unit, [(head, given, scored) for head, (_n, given, (scored, _c))
-                   in zip(heads, found)], tree, bank, rvas, every=every, tallies=tallies)))
+            unit, [(head, given, scored) for head, (_n, given, (scored, _c, _l))
+                   in zip(heads, found)], tree, bank, rvas, every=every, tallies=tallies,
+            notes={head: lines for head, (_n, _given, (_s, _c, lines)) in zip(heads, found)})))
         if not built_from_the_tree(unit):
             print(f"[match] the tree column is the last build's; {unit} or a header of "
                   f"it has been edited since (`gruntz match {unit}` refreshes it)")
@@ -515,10 +516,7 @@ def match_main(argv: list[str] | None = None) -> int:
                          "without it a run writes no tracked file)")
     from gruntz.graph import trial
     from gruntz.manifest import unit_names
-    ap.add_argument("--try", dest="tries", metavar="[PLACE=]FILE[,...]",
-                    type=trial.argument, action="append", default=[],
-                    help="score a trial against retail beside the tree's scores: "
-                         + trial.HELP)
+    trial.option(ap, "score a trial against retail beside the tree's scores")
     ap.add_argument("--units", dest="more", metavar="A[,B]", type=unit_names,
                     action="extend", default=[],
                     help="more units, for a header that several include")

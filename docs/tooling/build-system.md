@@ -124,11 +124,31 @@ below `include/` or `src/`; a comma joins several files into one trial. cl
 searches the replaced headers first, and a header of the precompiled header
 gets an image of its own. A unit that does not include the header is named and
 left out. Repeat `--try` to compare trials: one that does not compile is
-reported, the others are still scored, and the exit code is 1. [`gruntz walls
-inline-trace` and `inline-solve`](inline-solver.md) take the same `--try`.
-Quoted includes are found beside FILE, then in the unit's own directory. A row
-marked `*` differs between the columns. Functions are scored under the names the
-build's labels give them, so one that FILE renames scores 0.
+reported, the others are still scored, and the exit code is 1. Quoted includes
+are found beside FILE, then in the unit's own directory. A row marked `*`
+differs between the columns.
+
+A function of a trial is paired with retail's by its `RVA()` label first and by
+its decorated name second, so a trial may change a signature or rename a method.
+The output names every function that only its label paired:
+
+```
+    paired by its RVA label: ?Update@CMiniMap@@QAEHHH@Z is ?Update@CMiniMap@@QAEHIH@Z in the trial
+```
+
+The rows keep the names of the build. A call of such a function counts as the
+same call; when another unit defines it, its label is read from that unit's
+source with the trial's files, so give a changed header together with the source
+that defines the method: `src/Gruntz/MiniMap.cpp=A,include/Gruntz/MiniMap.h=B`.
+clang reads the labels. A trial that cl takes and clang does not is paired by
+name alone, and says so. A function without a label, or one that the trial no
+longer has, scores 0. What follows from a renamed class but has no label of its
+own (its vtable, its RTTI) still differs.
+
+The tools that say why a candidate differs take the same `--try` and pair the
+same way: [`gruntz walls diff`, `diagnose`, `semdiff`, `register-trace` and
+`stack-trace`](tooling-map.md#trials), [`inline-trace` and
+`inline-solve`](inline-solver.md).
 
 ## What a header edit moves
 

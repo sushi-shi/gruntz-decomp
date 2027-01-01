@@ -86,8 +86,11 @@ not prove identical side-effect reachability. Moving SelectUnit across the
 current-player guard in UpdateEntranceAnimation preserved both. Audit branch
 destinations and per-edge call traces.
 
-    gruntz walls semdiff <rva|name> [--top N] [--all]
+    gruntz walls semdiff <rva|name> [--top N] [--all] [--try FILE ...]
     gruntz walls semsweep <tsv> [--first N] [--last N] [--fp-only]
+
+`--try FILE` compares another source of the unit, or another header, without
+touching the tree (gruntz.graph.trial).
 
 semsweep screens a worklist (the `walls inventory` TSV shape: unit, name,
 rva, pct, size, class, detail) and prints ONE line per row unless the row has
@@ -421,8 +424,8 @@ def _seq_report(label: str, rb: list, rt: list, ctx: int = 6) -> int:
     return len(ops)
 
 
-def adjudicate(token: str, top: int = 30, show_all: bool = False) -> int:
-    b, lb, lt = pair_lines(token)
+def adjudicate(b, lb: list[Line], lt: list[Line], top: int = 30,
+               show_all: bool = False) -> int:
     ebp = ebp_is_frame(lb, lt)
     fb, ft = features(lb, b.name, ebp), features(lt, b.name, ebp)
     exc = exclusive(fb, ft)
@@ -510,8 +513,27 @@ def main(argv=None) -> int:
     ap.add_argument("--top", type=int, default=30)
     ap.add_argument("--all", action="store_true",
                     help="print identical sections too")
+    from gruntz.graph import trial
+    trial.option(ap, "compare the function as a trial has it")
     args = ap.parse_args(argv)
-    return adjudicate(args.token, args.top, args.all)
+    if args.tries:
+        return try_pairs(args.token, args.tries, "semdiff", lambda b, made: adjudicate(
+            b, *function_lines(b.unit, b.name, made.pair), args.top, args.all))
+    return adjudicate(*pair_lines(args.token), args.top, args.all)
+
+
+def try_pairs(token: str, trials: list, verb: str, use) -> int:
+    """`use(binding, built)` for one claimed function in each trial, whose
+    normalized pair stands in `built.pair`."""
+    from gruntz.graph import trial
+    b, why = _locate(token)
+    if b is None:
+        raise SystemExit(f"[{verb}] {why}")
+
+    def paired(made):
+        trial.normalize(made)
+        use(b, made)
+    return trial.show(b.unit, trials, verb, paired, only=b.name)
 
 
 def sweep_main(argv=None) -> int:

@@ -201,7 +201,8 @@ score down), `reset` (the edit left CUR where it was and only the new source
 hash lowered MAX; filed in `docs/todos/syntactic-recovery.tsv` by a run with
 `--record`, not chased here), `edited`, and `new`. `--try FILE` scores another
 source for the unit without touching the tree, and `gruntz walls diff <rva>`
-shows the whole function on both sides. Check that output before claiming a
+shows the whole function on both sides; with `--try FILE --against-tree` it
+shows which differing rows the trial fixes and adds. Check that output before claiming a
 collateral loss, including for a shared helper's other callers. Never edit a
 score by hand.
 

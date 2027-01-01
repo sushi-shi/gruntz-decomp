@@ -1,6 +1,10 @@
 """Show VC5 stack slots, their offsets and the values assigned to each.
 
     gruntz walls stack-trace <unit> [--root TEXT] [--json]
+    gruntz walls stack-trace <unit> --try FILE [--root TEXT]
+
+`--try` traces another source of the unit, or another header, without touching
+the tree (gruntz.graph.trial).
 
 C2 variable indices are local to one allocation pass. The blocked set belongs
 to the whole slot and can include its own members. Offsets use C2's frame
@@ -95,6 +99,14 @@ def trace_unit(unit: str) -> list[dict]:
         return parse(log)
 
 
+def trace_trial(made) -> list[dict]:
+    """The stack slots of a trial, under the names of the build."""
+    from gruntz.graph.trial_names import translator
+    named = translator(made.names)
+    return [dict(root, symbol=named(root["symbol"]))
+            for root in parse(inline_trace.compile_trial(made, stack=True))]
+
+
 def _print(root: dict) -> None:
     values = root["values"]
 
@@ -119,15 +131,27 @@ def main(argv=None) -> int:
     ap.add_argument("unit", type=unit_name)
     ap.add_argument("--root", help="only functions whose mangled name contains TEXT")
     ap.add_argument("--json", action="store_true", help="include slot interference sets")
+    from gruntz.graph import trial
+    trial.option(ap, "trace a trial")
     args = ap.parse_args(argv)
+
+    def wanted(roots: list[dict]) -> list[dict]:
+        roots = [r for r in roots if not args.root or args.root in r["symbol"]]
+        if not roots:
+            raise ValueError(f"no stack assignment pass for {args.root or args.unit!r}")
+        return roots
+
+    def show(made) -> None:
+        for root in wanted(trace_trial(made)):
+            _print(root)
+    if args.tries:
+        if args.json:
+            ap.error("--try prints text")
+        return trial.show(args.unit, args.tries, "stack-trace", show)
     try:
-        roots = trace_unit(args.unit)
+        roots = wanted(trace_unit(args.unit))
     except ValueError as exc:
         print(f"[stack-trace] {exc}", file=sys.stderr)
-        return 2
-    roots = [r for r in roots if not args.root or args.root in r["symbol"]]
-    if not roots:
-        print(f"no stack assignment pass for {args.root or args.unit!r}", file=sys.stderr)
         return 2
     if args.json:
         print(json.dumps(dict(unit=args.unit, roots=roots), indent=1))

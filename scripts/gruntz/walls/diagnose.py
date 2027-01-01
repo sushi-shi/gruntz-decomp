@@ -6,6 +6,9 @@
               aligns the whole function.
     --source  Show the first difference with candidate VC5 /Z7 lines.
               With --asm, show the full annotated pair.
+    --try FILE  Diagnose the function as another source of its unit has it,
+              or PLACE=FILE for another header, without touching the tree
+              (gruntz.graph.trial).
 
 The ladder (AGENTS.md): the FIRST divergence class decides the wall.
 
@@ -193,34 +196,44 @@ def _locate(token: str, named: tuple | None = None):
     return None, f"{token!r} names {len(hits)} claimed functions: {where}"
 
 
-def diagnose(token: str, show_asm: bool = False, *, show_source: bool = False) -> int:
-    b, why = _locate(token)
-    if b is None:
-        print(f"[diagnose] {why}")
+def diagnose(token: str, show_asm: bool = False, *, show_source: bool = False,
+             tries: list = ()) -> int:
+    from gruntz.tool import ToolError
+    try:
+        if tries:
+            from gruntz.walls.semdiff import try_pairs
+            return try_pairs(token, tries, "diagnose", lambda b, made: _report(
+                b, show_asm, show_source, made))
+        b, why = _locate(token)
+        if b is None:
+            raise ValueError(why)
+        _report(b, show_asm, show_source)
+    except (OSError, ValueError, ToolError) as e:
+        print(f"[diagnose] {e}")
         return 2
-    base_p = NORM / "base" / f"{b.unit}.obj"
-    tgt_p = next((p for p in (NORM / "target" / f"{b.unit}.c.obj",
-                              NORM / "target" / f"{b.unit}.obj") if p.is_file()),
+    return 0
+
+
+def _report(b, show_asm: bool, show_source: bool, made=None) -> None:
+    """Print the diagnosis of one function from the build's normalized pair, or
+    from that of a trial. ValueError and ToolError say why there is none."""
+    norm = made.pair if made else NORM
+    base_p = norm / "base" / f"{b.unit}.obj"
+    tgt_p = next((p for p in (norm / "target" / f"{b.unit}.c.obj",
+                              norm / "target" / f"{b.unit}.obj") if p.is_file()),
                  None)
     if not base_p.is_file() or tgt_p is None:
-        print(f"[diagnose] normalized pair missing for {b.unit} - run "
-              f"`gruntz compare` first")
-        return 2
+        raise ValueError(f"normalized pair missing for {b.unit} - run "
+                         f"`gruntz compare` first")
 
-    from gruntz.tool import ToolError
     sides = {}
     for tag, path in (("base", base_p), ("target", tgt_p)):
         payload, rel, size = _find_function(Obj(path), b.name)
         if payload is None:
-            print(f"[diagnose] {tag} obj does not define {b.name}")
-            return 2
-        try:
-            table = _jump_table_bytes(rel, b.name)
-            sides[tag] = (payload, rel, size,
-                          *_skeleton(payload, rel, data=table))
-        except ToolError as e:
-            print(f"[diagnose] {e}")
-            return 2
+            raise ValueError(f"{tag} obj does not define {b.name}")
+        table = _jump_table_bytes(rel, b.name)
+        sides[tag] = (payload, rel, size,
+                      *_skeleton(payload, rel, data=table))
 
     (bp, brel, bsz, bmask, bcall, bbr, bret, bins, basm) = sides["base"]
     (tp, trel, tsz, tmask, tcall, tbr, tret, tins, tasm) = sides["target"]
@@ -273,18 +286,15 @@ def diagnose(token: str, show_asm: bool = False, *, show_source: bool = False) -
         print("  class: NONE - the normalized pair is identical; the score "
               "gap is outside this function (pairing, data, or unit-level)")
 
-    _prior_class(b.rva, wall)
+    if made is None:                       # a review is of the tree's body
+        _prior_class(b.rva, wall)
 
     if wall in ("cfg", "regalloc", "inline"):
         _duplicate_tail_probe(basm, tasm, wall)
 
     if show_source:
         from gruntz.walls import source
-        try:
-            labels = source.load(b.unit, b.name, base_p)
-        except (OSError, ValueError, ToolError) as e:
-            print(f"[source] {e}")
-            return 2
+        labels = source.load(b.unit, b.name, base_p, made)
         first = source.first_difference(bp, tp, brel, trel)
         if first is not None:
             print(f"  first differing byte or relocation at +{first:#x}")
@@ -297,9 +307,8 @@ def diagnose(token: str, show_asm: bool = False, *, show_source: bool = False) -
         print("\n".join("  " + ln for ln in basm.splitlines()[:60]))
         print("  --- target ---")
         print("\n".join("  " + ln for ln in tasm.splitlines()[:60]))
-        print(f"  the first 60 lines of each side; `gruntz walls diff 0x{b.rva:06x}` "
-              f"aligns the whole function")
-    return 0
+        print(f"  the first 60 lines of each side; `gruntz walls diff 0x{b.rva:06x}"
+              f"{' --try ' + made.given if made else ''}` aligns the whole function")
 
 
 def prior_class_note(row, fresh: bool, wall: str) -> str | None:
@@ -499,8 +508,10 @@ def main(argv=None) -> int:
     ap.add_argument("--source", action="store_true",
                     help="show verified candidate lines near the first difference "
                          "(with --asm, print the full pair)")
+    from gruntz.graph import trial
+    trial.option(ap, "diagnose the function as a trial has it")
     a = ap.parse_args(argv)
-    return diagnose(a.token, a.asm, show_source=a.source)
+    return diagnose(a.token, a.asm, show_source=a.source, tries=a.tries)
 
 
 if __name__ == "__main__":

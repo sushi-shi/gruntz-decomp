@@ -63,7 +63,12 @@ workers own other units and may be editing them right now.
 ## Tools
 
 - `gruntz match <unit> --try FILE` scores another source for the unit without
-  touching the tree; `--try include/X.h=FILE --units A,B` a header variant.
+  touching the tree; `--try include/X.h=FILE --units A,B` a header variant. A
+  function keeps its row when the trial changes its signature: the `RVA()` label
+  pairs it.
+- `gruntz walls diff <rva> --try FILE --against-tree` shows which differing rows
+  that trial fixes and adds; `diagnose`, `semdiff`, `register-trace` and
+  `stack-trace` take `--try` too. Never swap a trial into the tree to look at it.
 - `gruntz build --moved` after a header edit lists what moved, split into
   units whose own source changed and units that only saw the header.
 - `gruntz sibling find <rva>` and `gruntz sibling diff <rva> <build>`: the

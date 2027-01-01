@@ -20,7 +20,7 @@ The loop is one directed graph, emitted into `build/build.ninja` and run by
 | `gruntz build` | `gruntz.graph.verbs` | configure-if-needed, then ninja's default target |
 | `gruntz match <unit\|source>... [--scores]` | `gruntz.graph.verbs` | the fast matching loop: compile, label, delink (only when labels changed), and compare **only** the named units; prints the functions below 100 now, the ones that moved in this run, and the MAX changes ([the loop](build-system.md#the-matching-loop-gruntz-match-unit)); no gates |
 | the "fast gates" line of `gruntz match <unit>` | `gruntz.verify.unit_gates` | the per-file gates of the fast tier on the unit's own files ([which ones](build-system.md#the-matching-loop-gruntz-match-unit)) |
-| `gruntz match <unit> --try [PLACE=]FILE` | `gruntz.graph.trial` | score another source of the unit, or another header in the place of the tree's (`--units A,B` for several units), beside the tree's scores, without touching the tree or the build. Repeat `--try` for several files; one that does not compile is reported (exit 1) and the others are still scored. `gruntz walls inline-trace` and `inline-solve` take `--try` too |
+| `gruntz match <unit> --try [PLACE=]FILE` | `gruntz.graph.trial` | score another source of the unit, or another header in the place of the tree's (`--units A,B` for several units), beside the tree's scores, without touching the tree or the build. Repeat `--try` for several files; one that does not compile is reported (exit 1) and the others are still scored. A function is paired by its `RVA()` label first and by its name second (`gruntz.graph.trial_names`). [The walls tools that read a candidate](#trials) take `--try` too |
 | `gruntz match` | `gruntz.graph.verbs` | without units: the full build, then the compare summary for the units whose **objects changed** |
 | `gruntz names-in-front [--write] [--state-drops] [UNIT...]` | `gruntz.names_in_front` | the count of names the compiler is told in front of a unit: `--write` tries the counts and makes `config/exact/names-in-front.tsv` (resumable; `--units-from FILE`), bare checks every row, with units shows what each function allows, `--state-drops` says which lost scores of `docs/todos/` a count brings back ([names in front](names-in-front.md)) |
 | `gruntz link` | `gruntz.graph.link` | PHASE 2, opt-in: base objs (+ `.res`) → `GRUNTZ.candidate.EXE` + `.map`, on retail's link line ([candidate linking](../vc5/linker-flags.md)) |
@@ -152,6 +152,32 @@ header function uses its own `.file` when it names a project dependency.
 instructions can move across statements. These locations describe our C++
 and cannot establish the spelling or line numbers of the original source.
 
+### Trials
+
+`diff`, `diagnose` (with `--asm` and `--source`), `semdiff`, `register-trace`,
+`stack-trace`, `inline-trace` and `inline-solve` take the `--try` of
+[`gruntz match`](build-system.md#the-matching-loop-gruntz-match-unit): another
+source of the unit, or another header, compiled beside the tree. None of them
+needs the file to be put into the tree first, and nothing of the tree or the
+build changes.
+
+```sh
+gruntz walls diff 0x0a3460 --try /tmp/MiniMap.cpp --against-tree -C 2
+gruntz walls diff 0x0a3460 --try /tmp/A.cpp --try /tmp/B.cpp --summary
+gruntz walls diagnose 0x0a3460 --try /tmp/MiniMap.cpp --source
+gruntz walls semdiff 0x0a3460 --try include/Gruntz/MiniMap.h=/tmp/MiniMap.h
+gruntz walls register-trace minimap --root Update --colors --try /tmp/MiniMap.cpp
+```
+
+Each trial is printed below a line `== FILE`. One that does not compile, or does
+not define the function, is reported and the next one shown; the exit code is
+then 1. A function is paired with retail's by its `RVA()` label first, so the
+trial may change its signature, and the output says when the label decided. The
+names printed are those of the build. `--source` shows the lines of the trial's
+own files, checked against the trial's object, and the traces are checked
+against it too. `diagnose` leaves the `prior:` line out: a review is of the
+tree's body.
+
 ### The whole function
 
 `gruntz walls diff <fn>` lists every instruction of both sides, aligned, from
@@ -184,6 +210,25 @@ is no difference. `-C 3` shows the differences with three rows around each,
 beside them, of the longer side. The pair is that of the last `gruntz match` of the
 unit. The marks say what differs, not why: many `R` rows usually follow from
 one `O`, `V`, `<` or `>` above them, so read from the top.
+
+`--try FILE` lists the function as FILE has it. With `--against-tree`, and
+always with several `--try`, each trial is also held against the tree's own
+rows, before its listing:
+
+```
+  against the tree: fixes 5, adds 2, 12 differ in both
+  fixed, as the tree has them:
+R   18  mov eax,DWORD PTR [ecx+0x60]                 |   1b  mov ecx,DWORD PTR [ecx+0x60]
+...
+  added:
+```
+
+Two rows are the same when they stand at the same instruction of retail. An
+instruction that only ours has is the same when the other source has it too; of
+several the nearest counts. A row that differs in both can differ in another
+way. Here a moved instruction is one row, the one at retail's place. The tree's
+rows are those of the last build, and the tool says when the unit has been
+edited since.
 
 When calls, branches and operands agree but scratch registers differ, run
 `gruntz walls register-trace <unit> --root <name>`. The filter matches a

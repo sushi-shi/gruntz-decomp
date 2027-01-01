@@ -1,6 +1,7 @@
 """gruntz walls diff - one whole function, ours and retail's, side by side.
 
     gruntz walls diff <rva|mangled|CClass::Member> [--context N] [--summary]
+    gruntz walls diff <...> --try FILE [--try FILE ...] [--against-tree]
 
 Every instruction of both sides in one aligned listing, from the normalized
 pair objdiff scored. A row that agrees shows the instruction once (`=` stands
@@ -22,6 +23,13 @@ Branch displacements are compared by where they lead, so an instruction of
 another size above them makes no difference. Switch tables are data and are not
 listed (`gruntz walls switchmap`). The classes say what differs and not why:
 `walls diagnose` names the wall, `walls semdiff` compares the operands as sets.
+
+`--try FILE` compares another source of the unit, or another header, without
+touching the tree (gruntz.graph.trial). With several, or with --against-tree,
+each is also held against the tree: which of the tree's differing rows it
+fixes and which rows differ only in it. Rows are the same when they stand at
+the same instruction of retail; an instruction that only we have is the same
+when the other source has it too, near there.
 """
 
 from __future__ import annotations
@@ -32,7 +40,7 @@ from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from typing import NamedTuple
 
-from gruntz.walls.semdiff import Line, pair_lines
+from gruntz.walls.semdiff import Line, function_lines, pair_lines, try_pairs
 
 SAME, REGISTER, STACK, ORDER, OPERAND, CALL, REFERENT, BRANCH, OURS, RETAIL = \
     " ", "R", "S", "O", "V", "C", "G", "B", "<", ">"
@@ -279,6 +287,52 @@ def summary(rows: list[Row]) -> str:
         or "no difference"
 
 
+class Against(NamedTuple):
+    """The differing rows of a trial, held against the tree's."""
+    fixed: list[Row]              # of the tree, and no difference in the trial
+    added: list[Row]              # of the trial, and no difference in the tree
+    both: int                     # how many differ in both
+
+
+def _places(rows: list[Row]) -> tuple[dict, dict]:
+    """({offset in retail: its row}, {instruction: [(offset in retail before it,
+    its row)]}) of the differing rows: those at an instruction of retail, and
+    those that only we have. Our side of a moved instruction is left out; its
+    row at retail's place says the same."""
+    at, placed, surplus = -1, {}, defaultdict(list)
+    for row in rows:
+        if row.retail is not None:
+            at = row.retail.addr
+            if row.mark != SAME:
+                placed[at] = row
+        elif row.mark == OURS:
+            surplus[_exact(row.ours)].append((at, row))
+    return placed, surplus
+
+
+def against(tree: list[Row], trial: list[Row]) -> Against:
+    """What a trial does to the tree's differences."""
+    was, had = _places(tree)
+    now, has = _places(trial)
+    fixed = [(at, 0, row) for at, row in was.items() if at not in now]
+    added = [(at, 0, row) for at, row in now.items() if at not in was]
+    both = len(was.keys() & now.keys())
+    for insn in had.keys() | has.keys():
+        old, new = list(had.get(insn, ())), list(has.get(insn, ()))
+        while old and new:                 # the nearest two are the same row
+            i, j = min(((i, j) for i in range(len(old)) for j in range(len(new))),
+                       key=lambda p: (abs(old[p[0]][0] - new[p[1]][0]), p))
+            del old[i], new[j]
+            both += 1
+        fixed += [(at, 1, row) for at, row in old]
+        added += [(at, 1, row) for at, row in new]
+
+    def ordered(found: list) -> list[Row]:
+        return [row for _at, _side, row in sorted(
+            found, key=lambda f: (f[0], f[1], f[2].ours.addr if f[2].ours else 0))]
+    return Against(ordered(fixed), ordered(added), both)
+
+
 WIDTH = 50
 
 
@@ -290,6 +344,17 @@ def _cell(insn: Insn | None, whole: bool) -> str:
         ref = insn.ref if whole or len(insn.ref) <= 40 else insn.ref[:37] + "..."
         text += f"  {{{ref}}}"
     return text
+
+
+def _line(row: Row) -> str:
+    mark, ours, retail, elsewhere = row
+    left = f"{ours.addr:4x}  {_cell(ours, mark != SAME)}" if ours else ""
+    right = (f"{retail.addr:4x}  {'=' if mark == SAME else _cell(retail, True)}"
+             if retail else "")
+    if elsewhere is not None:
+        note = f"[{'retail' if ours else 'ours'} {elsewhere:x}]"
+        left, right = (left, note) if ours else (note, right)
+    return f"{mark} {left:<{WIDTH}} | {right}".rstrip()
 
 
 def listing(rows: list[Row], context: int | None = None) -> list[str]:
@@ -304,17 +369,39 @@ def listing(rows: list[Row], context: int | None = None) -> list[str]:
         if index != last + 1:
             lines.append("    ...")
         last = index
-        mark, ours, retail, elsewhere = rows[index]
-        left = f"{ours.addr:4x}  {_cell(ours, mark != SAME)}" if ours else ""
-        right = (f"{retail.addr:4x}  {'=' if mark == SAME else _cell(retail, True)}"
-                 if retail else "")
-        if elsewhere is not None:
-            note = f"[{'retail' if ours else 'ours'} {elsewhere:x}]"
-            left, right = (left, note) if ours else (note, right)
-        lines.append(f"{mark} {left:<{WIDTH}} | {right}".rstrip())
+        lines.append(_line(rows[index]))
     if last != len(rows) - 1:
         lines.append("    ...")
     return lines
+
+
+def aligned(name: str, ours: list[Line], retail: list[Line]) -> list[Row]:
+    return align(instructions(ours, name), instructions(retail, name))
+
+
+def against_lines(found: Against, *, rows: bool = True) -> list[str]:
+    lines = [f"  against the tree: fixes {len(found.fixed)}, adds {len(found.added)}, "
+             f"{found.both} differ in both"]
+    for head, part in (("fixed, as the tree has them", found.fixed),
+                       ("added", found.added)) if rows else ():
+        if part:
+            lines += [f"  {head}:", *map(_line, part)]
+    return lines
+
+
+def report(binding, rows: list[Row], args, tree: list[Row] | None = None) -> None:
+    """Print one comparison; `tree` holds the tree's rows to compare it with."""
+    ours = sum(row.ours is not None for row in rows)
+    retail = sum(row.retail is not None for row in rows)
+    found = tally(rows)
+    print(f"{binding.name}  0x{binding.rva:06x}  [{binding.unit}]")
+    print(f"  ours {ours} instructions, retail {retail}: {found}; {summary(rows)}")
+    if tree is not None:
+        print("\n".join(against_lines(against(tree, rows), rows=not args.summary)))
+    if args.summary or found.same == ours == retail:
+        return
+    print(f"  {'ours':<{WIDTH}} | retail")
+    print("\n".join(listing(rows, args.context)))
 
 
 def main(argv=None) -> int:
@@ -326,18 +413,29 @@ def main(argv=None) -> int:
                          "(default: the whole function)")
     ap.add_argument("--summary", action="store_true",
                     help="only the counts of each class of difference")
+    ap.add_argument("--against-tree", action="store_true",
+                    help="with --try: the rows that the trial fixes and adds, compared "
+                         "with the tree (several trials are always compared so)")
+    from gruntz.graph import trial
+    trial.option(ap, "compare the function as a trial has it")
     args = ap.parse_args(argv)
-    binding, ours, retail = pair_lines(args.token)
-    a, b = instructions(ours, binding.name), instructions(retail, binding.name)
-    rows = align(a, b)
-    found = tally(rows)
-    print(f"{binding.name}  0x{binding.rva:06x}  [{binding.unit}]")
-    print(f"  ours {len(a)} instructions, retail {len(b)}: {found}; {summary(rows)}")
-    if args.summary or found.same == len(a) == len(b):
+    if args.against_tree and not args.tries:
+        ap.error("--against-tree goes with --try")
+    if not args.tries:
+        binding, *sides = pair_lines(args.token)
+        report(binding, aligned(binding.name, *sides), args)
         return 0
-    print(f"  {'ours':<{WIDTH}} | retail")
-    print("\n".join(listing(rows, args.context)))
-    return 0
+    tree = None
+    if args.against_tree or len(args.tries) > 1:
+        binding, *sides = pair_lines(args.token)
+        tree = aligned(binding.name, *sides)
+        from gruntz.graph.verbs import built_from_the_tree
+        if not built_from_the_tree(binding.unit):
+            print(f"[diff] the tree's rows are the last build's; {binding.unit} or a header "
+                  f"of it has been edited since (`gruntz match {binding.unit}` refreshes it)")
+    return try_pairs(args.token, args.tries, "diff", lambda binding, made: report(
+        binding, aligned(binding.name, *function_lines(binding.unit, binding.name, made.pair)),
+        args, tree))
 
 
 if __name__ == "__main__":
