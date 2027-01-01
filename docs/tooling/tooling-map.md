@@ -43,6 +43,7 @@ all read).
 | verb | module | what it does |
 | :-- | :-- | :-- |
 | `gruntz verify status` | `gruntz.verify.verbs` | current summary + the rva-keyed regression report; always exit 0 |
+| `gruntz verify status --since-bank` | `gruntz.verify.moved` | the unedited functions whose score differs from the banked one, by unit, with the unit's changed source, headers and settings (the files the fewest units read first) |
 | `gruntz verify check` | `gruntz.verify.verbs` | the same computation as a GATE; `--tier fast\|normal\|full\|link` runs the gate tiers |
 | `gruntz verify bank` | `gruntz.verify.verbs` | MANUAL: update `config/match_baseline.tsv` + the README score block |
 | `gruntz verify readme` | `gruntz.verify.verbs` | re-render the README score block alone, from the current report + ledger; no build edge or gate writes it |

@@ -251,8 +251,18 @@ def cmd_status(argv) -> int:
                          "build/objdiff/compare-new/report.json)")
     ap.add_argument("--all", action="store_true",
                     help="list MOVED/RENAMED/REMOVED/KNOWN-ABSENT rows too")
+    ap.add_argument("--since-bank", action="store_true",
+                    help="list only the UNEDITED functions whose score differs "
+                         "from the banked one, by unit, with the unit's inputs "
+                         "that changed since the bank")
     a = ap.parse_args(argv)
     a.report = Path(a.report) if a.report else None
+    if a.since_bank:
+        from gruntz.verify import fingerprints, moved
+        fingerprints.regenerate()
+        _doc, cur, base_funcs, fp, _stale, rvas = load_state(a.report)
+        _warn_stale_report(a.report)
+        return moved.report(cur, base_funcs, fp, rvas)
     a.strict = False          # status never gates; _report reads the field
     _report(a, gate=False)
     return 0
