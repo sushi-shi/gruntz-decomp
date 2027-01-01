@@ -2818,12 +2818,10 @@ b32 CGrunt::GruntInRadius(i32 playerIndex, i32 unitIndex) {
     CGrunt* other = m_triggerMgr->UnitAt(playerIndex, unitIndex);
     if (other != NULL && other->IsEntranceCommitted() != false
         && other->GetPowerupType() != GRUNT_GHOST) {
-        i32 otherTileX = other->m_lastTilePx.m_x >> TILE_SHIFT_PX;
-        i32 otherTileY = other->m_lastTilePx.m_y >> TILE_SHIFT_PX;
-        i32 defenderTileX = m_defenderPx.m_x >> TILE_SHIFT_PX;
-        i32 defenderTileY = m_defenderPx.m_y >> TILE_SHIFT_PX;
-        i32 dx = otherTileX - defenderTileX;
-        i32 dy = otherTileY - defenderTileY;
+        Coord otherTile = ScreenTile(other->LastTilePx());
+        Coord defenderTile = ScreenTile(DefenderPosition());
+        i32 dy = otherTile.m_y - defenderTile.m_y;
+        i32 dx = otherTile.m_x - defenderTile.m_x;
         i32 reach = m_defenderRadius + m_reachRect.right;
         i32 distance = abs(SquaredDistance(dy, dx));
         return distance < SQR(reach);
